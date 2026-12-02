@@ -129,3 +129,18 @@ unavailable and GPU model/VRAM remain unverified. The desktop guide lists
 64 GB minimum RAM and 1 TB workspace. Prioritize WEB beta and CPU geometry
 preparation while desktop hardware eligibility is unresolved. Next: reproduce
 the existing geometry controls in an isolated Ubuntu workspace.
+
+## Desktop pilot on the 32 GB machine
+
+The operator accepts slower execution and requests a desktop trial on this
+machine. Keep APP in scope alongside WEB. A 1,576-byte synthetic hollow-section
+GLB was streamed to Ubuntu. Python parsed the GLB header and JSON, found one
+mesh, and reproduced the local SHA-256. This establishes input integrity only.
+
+Before the APP trial, identify actual VRAM and a compatible NVIDIA driver.
+When the official installer is available, record whether it enforces the memory
+minimum. If installation and startup succeed, run one texture-free mesh and
+one job at a time. Record peak host memory, swap, GPU memory, elapsed time,
+exit status and output integrity. Increase input size only after the previous
+job completes. Preserve any refusal or out-of-memory diagnostic. An 8 GiB
+swap partition is available; assess actual pressure before considering changes.
