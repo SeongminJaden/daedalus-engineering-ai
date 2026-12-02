@@ -118,3 +118,14 @@ were read on 2026-12-02.
 - Next: complete verified SSH authentication and inspect the target read-only.
   Extend CAD sampling beyond this one-family pilot without claiming that the
   thirteen-family engine has been reproduced.
+
+## Ubuntu inventory — 2026-12-02
+
+Dedicated-key SSH login succeeded after out-of-band host-key verification.
+The target runs Ubuntu 24.04.5 LTS x86_64, Python 3.12.3, 24 available CPU
+threads and 30 GiB usable RAM. Its workspace filesystem has 875 GiB free.
+The NVIDIA display device (PCI 10de:2d59) is bound to nouveau. nvidia-smi is
+unavailable and GPU model/VRAM remain unverified. The desktop guide lists
+64 GB minimum RAM and 1 TB workspace. Prioritize WEB beta and CPU geometry
+preparation while desktop hardware eligibility is unresolved. Next: reproduce
+the existing geometry controls in an isolated Ubuntu workspace.
