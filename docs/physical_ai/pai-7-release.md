@@ -1,43 +1,43 @@
-# PAI-7 · 공개 벤치마크와 배포
+# PAI-7 · Public benchmark & release
 
-Status: **PLANNED** · 기준일: 2026-12-02 · 의존: PAI-2, PAI-3
+Status: **PLANNED** · As of: 2026-12-02 · Depends on: PAI-2, PAI-3
 
-[전체 로드맵](README.md) · [연구 근거](research.md) · [데이터셋 계약](dataset.md)
+[Full roadmap](README.md) · [Research basis](research.md) · [Dataset contract](dataset.md)
 
-## 목적
+## Objective
 
-재현 가능한 데이터·평가·문서를 공개하고 근거에 기반한 외부 기여를 가능하게 한다.
+Publish reproducible data, evaluations and documentation that enable evidence-based contributions.
 
-## 재사용할 구현
+## Existing implementation to reuse
 
 - [`docs/physical_ai`](../../docs/physical_ai)
 - [`site`](../../site)
 - [`scripts`](../../scripts)
 
-## 개발 작업
+## Development tasks
 
-- [ ] 코드와 공개 가능한 합성 데이터의 라이선스·출처를 구분하고 모델/텍스처/외부 CAD 권리를 각각 점검한다.
-- [ ] 데이터는 release artifact 또는 적절한 dataset host로 배포하며 Git에는 소형 fixture·명세·manifest만 둔다.
-- [ ] 기본 실행, 비교 기준선, 환경 잠금, 데이터 split, 누락·거부·실패율을 함께 공개한다.
-- [ ] 홈페이지는 구현·실험·계획을 분리하고 페이즈 문서와 논문으로 연결한다. 스폰서·파트너·성능 주장은 확인된 것만 게시한다.
-- [ ] Greneta에는 최소 재현, 예상/실제 결과, 수정 버전 재검증을 제출한다. 유효 기여 산정은 운영진 기준을 따른다.
-- [ ] PAI-4/5/6 결과는 해당 gate 통과 후 별도 버전으로 추가한다. 초기 벤치마크 공개가 실물 검증을 요구하거나 대신하지 않는다.
+- [ ] Distinguish code licenses from licenses for publishable synthetic data. Check model, texture and external CAD rights separately.
+- [ ] Distribute datasets as release artifacts or through an appropriate dataset host. Keep only small fixtures, specifications and manifests in Git.
+- [ ] Publish basic runs, comparison baselines, pinned environments, dataset splits and missing/refused/failed request rates together.
+- [ ] The website must distinguish implementation, experiments and plans, and link to phase documents and papers. Publish only verified sponsorship, partnership and performance claims.
+- [ ] Submit minimal reproductions, expected/actual outcomes and fix verification to Greneta. The organizer determines what counts as a valid contribution.
+- [ ] Add PAI-4/5/6 results in separate versions after their gates pass. The first benchmark release neither requires nor substitutes for physical validation.
 
-## 산출물
+## Deliverables
 
-- 버전 있는 공개 benchmark, dataset card, 재현 가이드
-- GitHub Pages 홈페이지와 문서 탐색 경로
+- A versioned public benchmark, dataset card and reproduction guide
+- A GitHub Pages website and documentation navigation
 
-## 완료 판정과 반례
+## Acceptance gates and counterexamples
 
-- [ ] 새 환경에서 작은 예제를 실행할 수 있고 링크·파일·해시가 일치한다.
-- [ ] 미구현 기능은 계획으로, 문서의 과거 실행 수치는 과거 결과로 명시한다.
-- [ ] 데이터 공개가 가능하지 않은 입력은 공개 artifact에서 제외된다.
+- [ ] A small example runs in a fresh environment, with matching links, files and hashes.
+- [ ] Unimplemented capabilities are labeled as plans; historical run counts are labeled as historical results.
+- [ ] Inputs without publication rights are excluded from public artifacts.
 
-## 범위와 한계
+## Scope and limitations
 
-홈페이지 게시와 문서 작성만으로 이 페이즈 전체가 완료되는 것은 아니다.
+Publishing the website and documentation alone does not complete this entire phase.
 
-## 검증 기록
+## Verification log
 
-아직 이 페이즈의 구현·실행 결과가 없다. 완료할 때 commit, 환경, 명령, 입력 해시, 결과·실패, artifact 위치를 기록한다. 체크리스트는 실행 근거 없이 체크하지 않는다.
+No implementation or execution results exist for this phase yet. On completion, record the commit, environment, commands, input hashes, results/failures and artifact locations. Check items only when supported by execution evidence.

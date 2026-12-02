@@ -3,3 +3,6 @@
 .dataset-grid p,.phase-content p{font-size:16px}
 .fact-grid span,.tag,.phase-id,.paper-list span,.paper-list p,.pipeline button span,.header nav,.evidence-note{font-size:14px}
 @media(max-width:700px){.pipeline button span{font-size:14px;line-height:1.5}.pipeline button{padding-inline:8px}.roadmap-list summary{grid-template-columns:64px 1fr 18px}}
+
+/* Architecture figure and English research copy. */
+.architecture figure{margin:2rem 0 1.5rem}.architecture figure img{display:block;width:100%;height:auto;border:1px solid #365448;border-radius:8px}.architecture figcaption{font-size:14px;line-height:1.6;color:#a6b9ad;margin-top:1rem;max-width:85ch}.hero h1{font-size:clamp(48px,5.3vw,78px);line-height:1.04}.phase-title{overflow-wrap:anywhere}@media(max-width:700px){.hero h1{font-size:clamp(42px,10vw,60px)}.architecture figure{overflow-x:auto}.architecture figure img{min-width:760px}.architecture figcaption{min-width:0}}

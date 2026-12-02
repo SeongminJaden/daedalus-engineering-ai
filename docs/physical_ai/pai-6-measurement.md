@@ -1,41 +1,41 @@
-# PAI-6 · 실측 보정과 현실 검증
+# PAI-6 · Measurement & real-world checks
 
-Status: **PLANNED** · 기준일: 2026-12-02 · 의존: PAI-3
+Status: **PLANNED** · As of: 2026-12-02 · Depends on: PAI-3
 
-[전체 로드맵](README.md) · [연구 근거](research.md) · [데이터셋 계약](dataset.md)
+[Full roadmap](README.md) · [Research basis](research.md) · [Dataset contract](dataset.md)
 
-## 목적
+## Objective
 
-시뮬레이션에서 확인한 가설을 측정 가능한 실물 실험으로 좁혀 검증한다.
+Narrow simulation hypotheses into measurable physical experiments and validate them.
 
-## 재사용할 구현
+## Existing implementation to reuse
 
 - [`docs/measurement_guideline.md`](../../docs/measurement_guideline.md)
 - [`core/materials`](../../core/materials)
 - [`brain/semantic/evidence.py`](../../brain/semantic/evidence.py)
 
-## 개발 작업
+## Development tasks
 
-- [ ] 제작·실험은 담당자가 수행한다. 간단한 공차 게이지, 집기 대상 또는 삽입 부품부터 시작하고 도면·공정·치수 측정을 기록한다.
-- [ ] 질량·치수·마찰·강성·감쇠 등 실제 측정 가능한 파라미터를 식별하고 측정 불확실성을 남긴다. 재료 이름에서 접촉 마찰을 추정해 확정값으로 쓰지 않는다.
-- [ ] 보정용 실험과 검증용 실험을 분리하고 동일 관측에 맞춘 모델을 그 관측으로 검증했다고 하지 않는다.
-- [ ] 실물/시뮬레이션의 성공·힘·궤적 차이와 공차를 비교하고 조건별 적용 범위를 작성한다.
-- [ ] 특정 측정으로 검증된 주장만 실험 근거에 연결한다. 하나의 부품 시험으로 전체 자산 묶음이나 로봇을 인증하지 않는다.
+- [ ] Assign fabrication and experiments to a responsible operator. Start with a simple tolerance gauge, grasp target or insertion part; record drawings, processes and dimensional measurements.
+- [ ] Identify measurable parameters such as mass, dimensions, friction, stiffness and damping, with measurement uncertainty. Material names alone do not establish contact friction.
+- [ ] Separate calibration and validation experiments. Fitting a model to an observation does not independently validate it against that same observation.
+- [ ] Compare physical/simulated success, forces, trajectories and tolerances; document the applicable conditions.
+- [ ] Attach experimental evidence only to claims supported by that measurement. A single part test cannot certify the entire asset collection or robot.
 
-## 산출물
+## Deliverables
 
-- 측정 원본·기기·교정·불확실성·조건이 있는 evidence bundle
-- 보정 전후 결과와 독립 검증 세트
+- An evidence bundle with raw measurements, instruments, calibration, uncertainty and conditions
+- Before/after calibration results and an independent validation set
 
-## 완료 판정과 반례
+## Acceptance gates and counterexamples
 
-- [ ] 물리시험 근거 없이는 EXPERIMENTALLY_VALIDATED가 부여되지 않는다.
-- [ ] 조립·접촉 결과에 대한 예측 오차와 적용 범위를 독립 holdout에서 보고한다.
+- [ ] EXPERIMENTALLY_VALIDATED cannot be assigned without physical-test evidence.
+- [ ] Report assembly/contact prediction errors and applicability on an independent holdout.
 
-## 범위와 한계
+## Scope and limitations
 
-베타 마감에 맞추기 위해 실험 검증을 형식적으로 완료 처리하지 않는다. 장비·제작이 없으면 이 단계는 대기한다.
+Do not mark physical validation complete merely to meet the beta deadline. Without fabrication and equipment, this phase remains pending.
 
-## 검증 기록
+## Verification log
 
-아직 이 페이즈의 구현·실행 결과가 없다. 완료할 때 commit, 환경, 명령, 입력 해시, 결과·실패, artifact 위치를 기록한다. 체크리스트는 실행 근거 없이 체크하지 않는다.
+No implementation or execution results exist for this phase yet. On completion, record the commit, environment, commands, input hashes, results/failures and artifact locations. Check items only when supported by execution evidence.

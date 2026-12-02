@@ -1,85 +1,90 @@
-# Daedalus Physical AI roadmap
+# Physical AI research and development roadmap
 
-**계획 기준일: 2026-12-02.** 이 문서는 연구·제품·구현 계획이다. 아래 PAI 페이즈는 전부 PLANNED이며 기존 P0–P9 및 수치해석 단계와 다른 트랙이다. 문서 작성이나 홈페이지 게시를 기능 구현 완료로 보지 않는다.
+**Reference date: 2026-12-02.** This document specifies a proposed research and implementation program. All PAI phases are **PLANNED**. They are separate from the historical P0–P9 and numerical-analysis tracks. Publication of these specifications does not establish implementation or experimental completion.
 
-## 제품 방향
+## Research objective
 
-Daedalus를 **공학적 근거를 보존하며 로봇이 사용할 자산·작업·데이터를 생성하고 검증하는 설계 시스템**으로 확장한다. 원래 설계 에이전트의 구조·재료·제조 검증을 유지하면서 시뮬레이션 상호작용과 학습까지 연결한다.
+Extend Daedalus from engineering design and verification to the generation and evaluation of simulation assets and robot interaction data. Structural, material and manufacturing constraints remain part of the design problem.
 
-첫 사용자는 산업 조작·조립·그리퍼/지그 설계 개발자다. 첫 공개 사례는 구멍·축·접촉면을 가진 합성 부품의 압축이 집기와 삽입에 미치는 영향이다. Greneta 베타는 이 파이프라인을 실제 도구로 평가하는 기회이며 제품의 유일한 목적이나 필수 종속성이 아니다. 제휴 또는 수상을 주장하지 않는다.
+The initial application is rigid industrial manipulation: assembly parts, gripper fingers and fixtures. The first study examines the effect of mesh and texture optimization on parts with holes, shafts and contact surfaces. Greneta provides a prospective evaluation tool; the architecture does not require it. No partnership or award is implied.
 
-**핵심 질문:** 더 작은 자산으로 동일한 로봇 작업 품질을 유지하면서 데이터 생성·평가 비용을 줄일 수 있는가? 압축률과 속도 향상은 아직 측정하지 않았다.
+**Research question:** Under which geometric, representational and task conditions can asset size be reduced without exceeding a predefined degradation in robot task performance?
 
-## 현재 코드에서 확인한 기반
+Compression ratio, runtime gains and learning benefits have not yet been measured in Daedalus.
 
-Audit: `289c244ab8c091e35539afb22623f4f4dcded739`. 소스·기존 테스트·기존 실행 문서를 읽은 정적 점검이며 신규 GPU/솔버 실행 검증은 아니다.
+## System architecture
 
-| 항목 | 존재하는 구현 | 남은 간극 |
+![Daedalus architecture: existing engineering components and proposed Physical AI extensions](../../site/architecture.svg)
+
+The diagram distinguishes existing source modules from proposed integration. An arrow denotes intended data flow, not evidence that the complete pipeline has run. See the [architecture specification](architecture.md) for interfaces, evidence levels and evaluation controls.
+
+## Implementation baseline
+
+Source audit: `289c244ab8c091e35539afb22623f4f4dcded739`. Findings below derive from source code, existing tests and historical execution records. No new GPU or solver execution was performed for this audit.
+
+| Component | Existing implementation | Required extension |
 |---|---|---|
-| 합성 부품 | `core/part_dataset/families.py`: 13종, seed 기반 생성, 닫힌형 부피 기준 | 짝을 이룬 조립 공차, 작업 의미·접촉영역 |
-| 데이터 생성 | `engine.py`: STEP 왕복·피처 검사, JSONL, optional Gmsh/CalculiX 라벨 | 로봇 관측·행동 에피소드와 이미지 데이터가 아님 |
-| 메시 | `pointcloud.py`: tessellation·point sampling; `mesh_fallback.py`: STL | UV/PBR/텍스처와 Greneta 지원 포맷의 bundle |
-| 물리 라벨 | 해석 및 solver label, mesh sensitivity, provenance | 실측 마찰·접촉·관성 불확실성 및 작업 성공 판정 |
-| 로봇 표현 | `core/assembly/urdf.py`: 관절·관성; optional envelope boxes | CAD에 일치하는 정밀 visual/collision; 실제 effort/velocity 제한 |
-| 접촉 | `nodes/mujoco_node.py`: 기초 강체 접촉 시험 | 일반 자산 집기·삽입, 센서, 정책 평가 |
-| 위상 결과 | `optimization/topology/export.py`: voxel surface/STL | 비다양체 가능성; 임의 형상의 깨끗한 STEP을 보장하지 않음 |
-| 시뮬레이터 | 기존 MuJoCo·Gazebo 경로 | Isaac Sim/Arena 통합·호환 환경은 새 검증 필요 |
+| Synthetic parts | `core/part_dataset/families.py`: 13 families, seeded generation, closed-form volume checks | Paired assembly clearances, task semantics, contact regions |
+| Dataset generation | `engine.py`: STEP round-trip and feature checks, JSONL, optional Gmsh/CalculiX labels | Robot observation/action episodes and image data |
+| Mesh conversion | `pointcloud.py`: tessellation and sampling; `mesh_fallback.py`: STL | UV/PBR/textures and supported-format packaging |
+| Physics labels | Analytical and solver labels, mesh sensitivity, provenance | Measured contact/friction, inertia uncertainty, task outcomes |
+| Robot representation | `core/assembly/urdf.py`: joints, inertia, optional envelope boxes | CAD-derived visual/collision geometry, sourced effort/velocity limits |
+| Contact tests | `nodes/mujoco_node.py`: basic rigid-contact tests | General asset grasping/insertion, sensors, policy evaluation |
+| Topology output | `optimization/topology/export.py`: voxel surface/STL | Non-manifold checks; arbitrary clean STEP is not guaranteed |
+| Simulators | Existing MuJoCo and Gazebo paths | Separately verified Isaac Sim/Arena integration and environments |
 
-기존 [데이터셋 기록](../dataset_spec.md)의 2026-09-03 실행은 6,430개의 solver-labelled 결과와 재료 스케일링을 합친 **113,152개 행**을 보고한다. 이는 113,152개의 독립 CAD/메시나 로봇 시연이 아니다. 파일은 Git에 포함되지 않으며 이번 작업에서 재실행하지 않았다. 분류기가 인식하는 최초 5개 패밀리와 생성기의 13개 패밀리도 다르다.
+The [historical dataset record](../dataset_spec.md), dated 2026-09-03, reports 6,430 solver-labelled results and material-scaled derivatives totaling **113,152 rows**. These are not 113,152 independent CAD assets, meshes or robot demonstrations. Dataset files are not included in Git and were not regenerated during this work. The classifier covers the original five families; the generator contains thirteen.
 
-## 페이즈와 의존관계
+## Development phases
 
-- **[PAI-0 · 환경과 근거 기준선](pai-0-baseline.md)** — 기존 구현을 재현하고 기능·장비·데이터의 실제 상태를 고정한다. 코드가 있다는 사실과 이 환경에서 실행됐다는 사실을 분리한다.
-- **[PAI-1 · 시뮬레이션 자산 계약](pai-1-assets.md)** — 설계 원본에서 시각 메시·충돌 형상·물성·기능 영역을 함께 추적하는 자산 번들을 만든다.
-- **[PAI-2 · 압축과 기능 보존 벤치마크](pai-2-compression.md)** — 압축률·처리 비용·기하 오차·기능 손실을 연결해 어떤 자산에서 어떤 최적화가 유효한지 밝힌다.
-- **[PAI-3 · 접촉과 로봇 작업 평가](pai-3-interaction.md)** — 기하학적으로 비슷한 결과가 실제 시뮬레이션 작업에서도 같은 의미인지 평가한다.
-- **[PAI-4 · 작업 시연과 학습 데이터](pai-4-demonstrations.md)** — 자산 목록을 관측·행동·성공 판정이 있는 학습 가능한 에피소드로 확장한다.
-- **[PAI-5 · 설계와 제어의 공동 최적화](pai-5-codesign.md)** — 로봇이 더 잘 다루는 부품과 도구를 설계하면서 공학적 제약을 유지한다.
-- **[PAI-6 · 실측 보정과 현실 검증](pai-6-measurement.md)** — 시뮬레이션에서 확인한 가설을 측정 가능한 실물 실험으로 좁혀 검증한다.
-- **[PAI-7 · 공개 벤치마크와 배포](pai-7-release.md)** — 재현 가능한 데이터·평가·문서를 공개하고 근거에 기반한 외부 기여를 가능하게 한다.
-
-```mermaid
-flowchart LR
-  P0[PAI-0 기준선] --> P1[PAI-1 자산 계약]
-  P1 --> P2[PAI-2 압축 평가]
-  P2 --> P3[PAI-3 작업 평가]
-  P3 --> P4[PAI-4 학습 데이터]
-  P4 --> P5[PAI-5 설계·제어]
-  P3 --> P6[PAI-6 실측]
-  P2 --> P7[PAI-7 공개]
-  P3 --> P7
-```
-
-## 8주 제안 일정: 고정 납기 아닌 gate 기반 계획
-
-| 기간 | 초점 | 진행 조건 |
+| Phase | Scope | Dependencies |
 |---|---|---|
-| 12월 2–6일 | PAI-0, PAI-1 명세·소규모 자산 | 환경/포맷/기여 규칙 확인 |
-| 12월 7–20일 | PAI-1, PAI-2 첫 benchmark | 65개 기준 자산; 실패도 보존 |
-| 12월 21일–1월 10일 | PAI-3 접촉·집기·삽입 | 원본 과제가 먼저 안정적으로 작동 |
-| 1월 11–24일 | PAI-4 소규모 episode와 수정 재검증 | 의미 있는 기본 정책/제어기 확보 |
-| 1월 25–30일 | PAI-7 비교 보고서와 재현 묶음 | 주장별 evidence·라이선스 검토 |
-| 이후 또는 장비 확보 후 | PAI-5 공동 최적화, PAI-6 실측 | 앞선 gate와 실험 자원 확보 |
+| [PAI-0](pai-0-baseline.md) | Reproducible baseline | None |
+| [PAI-1](pai-1-assets.md) | Simulation asset contract | PAI-0 |
+| [PAI-2](pai-2-compression.md) | Compression and fidelity | PAI-1 |
+| [PAI-3](pai-3-interaction.md) | Interaction evaluation | PAI-1, PAI-2 |
+| [PAI-4](pai-4-demonstrations.md) | Demonstrations and learning | PAI-3 |
+| [PAI-5](pai-5-codesign.md) | Design–control co-design | PAI-3, PAI-4 |
+| [PAI-6](pai-6-measurement.md) | Measurement and physical validation | PAI-3 |
+| [PAI-7](pai-7-release.md) | Public benchmark and release | PAI-2, PAI-3 |
 
-단일 개발자에게 위 범위가 과하면 PAI-4 이후를 미룬다. 베타의 필수 성과는 PAI-0–3의 정확한 비교·실패 재현·수정 확인이다. 낮은 성능의 장비에서는 CAD/메시 생성·정적 평가를 먼저 하고, 카메라와 병렬 평가를 별도 적합 장비에서 실행한다. 특정 GPU 구매는 이 로드맵의 전제조건이 아니다.
+Each phase specifies implementation tasks, deliverables, acceptance tests and limitations. All remain planned.
 
-## 무엇이 도움이 되는가
+## Proposed evaluation schedule
 
-- **Greneta:** 기능상 중요한 형상의 실패 경계, 재현 자산, 크기·품질·비용의 관계, 수정 회귀 검사. 단순 중복 업로드를 늘리지 않는다.
-- **Daedalus:** 설계 산출물이 실제 시뮬레이션에서 쓰이는지 검사하는 gate, 불확실성과 실패 사례 축적, 그리퍼·지그 공동 설계의 평가 기반.
-- **학습:** 다양성을 통제한 자산과 성공/실패 에피소드. 일반화 향상은 holdout 평가 전에는 가설이다.
-- **연구:** 표현 크기와 작업 품질의 관계를 분리하는 공개 benchmark. 독창성·논문 채택·베타 순위는 보장하지 않는다.
+Dates are provisional; progression depends on the acceptance gates.
 
-### 중단 또는 범위 축소 조건
+| Period | Scope | Entry condition |
+|---|---|---|
+| Dec 2–6, 2026 | PAI-0; PAI-1 specification and small asset batch | Confirm environment, formats and contribution rules |
+| Dec 7–20, 2026 | PAI-1; first PAI-2 benchmark | 65 reference assets, including failed cases |
+| Dec 21, 2026–Jan 10, 2027 | PAI-3 contact, grasping and insertion | Stable original-asset task baseline |
+| Jan 11–24, 2027 | Small PAI-4 episode study; regression checks | A usable reference controller or policy |
+| Jan 25–30, 2027 | PAI-7 comparative report and reproduction package | Claim-specific evidence and publication rights |
+| Subsequent work | PAI-5 co-design; PAI-6 measurements | Prerequisite gates and experimental resources |
 
-포맷 미지원이면 지원 포맷 adapter부터 검증한다. 파일 압축만 되고 런타임 메모리는 같으면 전송·저장 이득만 보고한다. 고정 collision을 쓰는 시뮬레이터에서 visual 변경만 한 결과를 접촉 성능으로 해석하지 않는다. 원본 과제가 불안정하면 압축 비교를 멈추고 수치/제어 기준선을 수리한다. 품질 또는 실용적 비용 개선이 없으면 데이터량을 늘리기 전에 가설을 수정한다.
+If implementation capacity is insufficient, defer PAI-4 and subsequent extensions. The initial beta contribution is a reproducible PAI-0–3 comparison, with failure cases and verification of fixes. CAD generation and static evaluation can precede camera-based parallel evaluation on suitable equipment. A new GPU purchase is not a prerequisite.
 
-## 관련 문서
+The current environment is Ubuntu 24.04. Support for both Ubuntu 24.04 and 26.04 is planned; compatibility with 26.04 requires separate verification.
 
-- [연구 근거와 논문의 한계](research.md)
-- [데이터셋 종류·스키마·분할·평가 설계](dataset.md)
-- [기존 CAD 지식 로드맵](../roadmap_knowledge_layer.md)
-- [기존 실측 가이드](../measurement_guideline.md)
-- [사이트 유지보수](../../site/README.md)
+## Expected utility and falsifiable claims
 
-상태 변경 시 개별 페이즈 문서, `roadmap.json`, README 요약을 함께 갱신한다. 홈페이지는 `python3 scripts/build_project_site.py`로 manifest에서 재생성한다.
+- **Optimization-tool evaluation:** locate failures in functionally important geometry, provide minimal reproductions, and measure size–quality–cost trade-offs. Duplicate uploads are not a research contribution.
+- **Engineering workflow:** test whether generated designs remain usable in simulation, retain uncertainty and failure records, and establish evaluation criteria for gripper/fixture design.
+- **Robot learning:** produce controlled geometric variation and success/failure episodes. Improved generalization remains a hypothesis until held-out evaluation.
+- **Research contribution:** separate representation size from task performance in a reproducible benchmark. Novelty, publication acceptance and beta ranking are unresolved.
+
+## Stop and revision criteria
+
+Unsupported formats require adapter validation before comparison. If only stored/transferred bytes decrease, report that result without claiming runtime memory savings. Visual-only changes with a fixed collider do not establish changes in contact dynamics. If original-asset tasks are unstable, suspend compression comparisons and repair the numerical/control baseline. If quality or practical cost does not improve, revise the hypothesis before increasing dataset size.
+
+## Supporting specifications
+
+- [System architecture and interfaces](architecture.md)
+- [Research basis and limitations](research.md)
+- [Dataset schema, splits and evaluation](dataset.md)
+- [Existing CAD knowledge roadmap](../roadmap_knowledge_layer.md)
+- [Physical measurement guideline](../measurement_guideline.md)
+- [Website maintenance](../../site/README.md)
+
+When phase status changes, update the phase specification, `roadmap.json` and README summary together. Regenerate the website with `python3 scripts/build_project_site.py`.

@@ -452,6 +452,12 @@ Physical validation still requires measured physical evidence.
 
 ---
 
+### System architecture
+
+![Daedalus system architecture](site/architecture.svg)
+
+Existing engineering modules and proposed Physical AI interfaces are distinguished in the diagram. Arrows specify data flow; they do not establish end-to-end execution. [Architecture and interface specification](docs/physical_ai/architecture.md). All PAI phases remain planned.
+
 ## Roadmap
 
 The following records the earlier engineering tracks. The new PAI track above

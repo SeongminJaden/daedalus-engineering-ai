@@ -6,6 +6,8 @@ repository is SIMULATED or below; nothing has been physically tested.
 
 ## Documentation update · 2026-12-02
 
+The public site and new Physical AI specifications are in English, with research-oriented wording. Added the system architecture diagram and interface specification. Existing modules and planned integration remain explicitly separated. Custom-domain setup was skipped at the user's request; retain the current GitHub Pages URL.
+
 Added a planned Physical AI track, research review, dataset contract and eight
 phase specifications under `docs/physical_ai/`. README/KR/DESIGN link to it.
 Added a static project website and GitHub Pages branch publication from `/docs`. These are documentation

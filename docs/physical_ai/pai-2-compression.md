@@ -1,43 +1,43 @@
-# PAI-2 · 압축과 기능 보존 벤치마크
+# PAI-2 · Compression & fidelity
 
-Status: **PLANNED** · 기준일: 2026-12-02 · 의존: PAI-1
+Status: **PLANNED** · As of: 2026-12-02 · Depends on: PAI-1
 
-[전체 로드맵](README.md) · [연구 근거](research.md) · [데이터셋 계약](dataset.md)
+[Full roadmap](README.md) · [Research basis](research.md) · [Dataset contract](dataset.md)
 
-## 목적
+## Objective
 
-압축률·처리 비용·기하 오차·기능 손실을 연결해 어떤 자산에서 어떤 최적화가 유효한지 밝힌다.
+Connect compression ratio, processing cost, geometric error and functional loss to identify which optimizations work for which assets.
 
-## 재사용할 구현
+## Existing implementation to reuse
 
 - [`core/part_dataset/families.py`](../../core/part_dataset/families.py)
 - [`core/part_dataset/pointcloud.py`](../../core/part_dataset/pointcloud.py)
 - [`geometry/cad_export/mesh_fallback.py`](../../geometry/cad_export/mesh_fallback.py)
 
-## 개발 작업
+## Development tasks
 
-- [ ] 처음에는 13개 패밀리 × 5개 고정 파라미터 세트 = 65개 고유 형상을 사용한다. 원본 + 3개 최적화 설정의 260개 표현은 서로 다른 260개 자산이 아니다.
-- [ ] 그리네타, 원본, 표준 QEM 단순화 기준선을 비교한다. 가능할 때만 FA-QEM/DiffSimp를 추가하고 코드 가용성·라이선스·예산을 먼저 확인한다.
-- [ ] mesh-only, texture-only, combined 조건을 나누고 출력 바이트 수와 삼각형 수의 각각 맞춘 비교를 제공한다. 동일 예산이 불가능하면 Pareto 곡선으로 보고한다.
-- [ ] 전체 표면 오차 외에 구멍 직경·최소벽·홈·접촉면·노멀·UV seam의 국소 오차를 측정한다. watertight/non-manifold/연결성 실패는 별도 레이블이다.
-- [ ] 냉시작 로딩, 최적화 시간, 디코딩, 런타임 RAM/VRAM, 렌더링, 물리 step을 분리한다. 전송 바이트 감소가 런타임 VRAM 감소를 뜻하지 않는다.
-- [ ] 원본↔원본 null test, 단위 오류 positive control, tessellation-only control을 둔다. 파일명·소재 라벨만 바꾼 중복은 별도 기여로 제출하지 않는다.
+- [ ] Start with 13 families × 5 fixed parameter sets = 65 unique geometries. Original plus three optimization settings produces 260 representations, not 260 distinct assets.
+- [ ] Compare Greneta with the original and a standard QEM baseline. Add FA-QEM/DiffSimp only after checking code availability, licenses and compute budget.
+- [ ] Separate mesh-only, texture-only and combined conditions. Provide comparisons matched by output bytes and by triangle count separately; use Pareto curves when exact budget matching is impossible.
+- [ ] Measure local errors in hole diameter, minimum wall thickness, grooves, contact surfaces, normals and UV seams alongside global surface error. Label watertightness, non-manifold and connectivity failures separately.
+- [ ] Separate cold loading, optimization time, decoding, runtime RAM/VRAM, rendering and physics steps. Fewer transfer bytes do not necessarily mean less runtime VRAM.
+- [ ] Include original-to-original null tests, a unit-error positive control and a tessellation-only control. Do not submit filename or material-label duplicates as separate contributions.
 
-## 산출물
+## Deliverables
 
-- 65개 원본과 파생 표현 manifest, 로컬 비교 보고서
-- 실패 원인별 최소 재현 패키지와 정상 개선 사례
+- A manifest for 65 originals and their derivatives, with a local comparison report
+- Minimal reproductions grouped by failure cause, plus successful improvements
 
-## 완료 판정과 반례
+## Acceptance gates and counterexamples
 
-- [ ] 파일 크기 감소와 기능 보존을 동시에 보여주는 Pareto 보고서가 생성된다.
-- [ ] 원본 입력부터 이미 손상된 사례와 Greneta 변환 중 생긴 문제를 분리한다.
-- [ ] 최적화 전후 비교가 같은 자산·카메라·재질·환경에서 재현된다.
+- [ ] A Pareto report shows file size and functional preservation together.
+- [ ] Already-damaged inputs are distinguished from defects introduced during Greneta conversion.
+- [ ] Before/after comparisons reproduce with the same asset, camera, material and environment.
 
-## 범위와 한계
+## Scope and limitations
 
-그리네타의 원래 지원 범위를 벗어난 입력 거부는 결함으로 단정하지 않는다. 작은 CAD를 불필요하게 세분화한 사례만으로 대용량 성능을 주장하지 않는다.
+Rejecting an input outside Greneta's supported scope is not automatically a defect. Unnecessary subdivision of small CAD models alone does not establish large-scale performance.
 
-## 검증 기록
+## Verification log
 
-아직 이 페이즈의 구현·실행 결과가 없다. 완료할 때 commit, 환경, 명령, 입력 해시, 결과·실패, artifact 위치를 기록한다. 체크리스트는 실행 근거 없이 체크하지 않는다.
+No implementation or execution results exist for this phase yet. On completion, record the commit, environment, commands, input hashes, results/failures and artifact locations. Check items only when supported by execution evidence.

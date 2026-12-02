@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="780" viewBox="0 0 1200 780" role="img" aria-labelledby="title desc">
+<title id="title">Daedalus system architecture</title><desc id="desc">Existing engineering modules above; planned Physical AI integration below. CAD produces asset bundles, compression variants enter task evaluation, and episodes support learning. Co-design returns constrained candidates to engineering evaluation. Independent physical measurements are required for experimental validation.</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#a6c78f"/></marker></defs>
+<style>text{font-family:Arial,Helvetica,sans-serif;fill:#e6eee8}.label{font-size:13px;letter-spacing:1.5px;fill:#b9d99e}.heading{font-size:19px;font-weight:600}.body{font-size:15px;fill:#bbcabe}.small{font-size:13px;fill:#a6b9ad}.box{fill:#18271f;stroke:#91af82;stroke-width:1.5}.planned{fill:#14231d;stroke:#91af82;stroke-width:1.5;stroke-dasharray:6 5}.flow{fill:none;stroke:#a6c78f;stroke-width:1.5;marker-end:url(#arrow)}.proposed{stroke-dasharray:5 5}</style>
+<rect width="1200" height="780" rx="10" fill="#101914"/>
+<text x="36" y="40" font-size="24" font-weight="600">Daedalus / System architecture</text>
+<text x="36" y="66" class="small">Source-module baseline and proposed integration · 2026-12-02</text>
+<text x="36" y="104" class="label">EXISTING ENGINEERING MODULES</text>
+
+<rect x="36" y="122" width="255" height="140" rx="7" class="box"/>
+<text x="52" y="152" class="heading">Problem specification</text>
+<text x="52" y="180" class="body">Engineering IR</text>
+<text x="52" y="203" class="body">Requirements / constraints</text>
+<text x="52" y="226" class="body">Design Genome variables</text>
+<rect x="327" y="122" width="255" height="140" rx="7" class="box"/>
+<text x="343" y="152" class="heading">Geometry generation</text>
+<text x="343" y="180" class="body">13 parametric families</text>
+<text x="343" y="203" class="body">B-rep / STEP / PartRecord</text>
+<text x="343" y="226" class="body">Tessellation and STL</text>
+<rect x="618" y="122" width="255" height="140" rx="7" class="box"/>
+<text x="634" y="152" class="heading">Engineering evaluation</text>
+<text x="634" y="180" class="body">Applicable physics solvers</text>
+<text x="634" y="203" class="body">Mesh sensitivity / refusals</text>
+<text x="634" y="226" class="body">Surrogate screening</text>
+<rect x="909" y="122" width="255" height="140" rx="7" class="box"/>
+<text x="925" y="152" class="heading">Evidence storage</text>
+<text x="925" y="180" class="body">Engineering Brain</text>
+<text x="925" y="203" class="body">Provenance / evidence level</text>
+<text x="925" y="226" class="body">Design experience</text>
+<path d="M291 192 H321" class="flow "/>
+<path d="M582 192 H612" class="flow "/>
+<path d="M873 192 H903" class="flow "/>
+<text x="327" y="354" class="label">PROPOSED PHYSICAL AI INTEGRATION</text>
+<rect x="36" y="376" width="255" height="140" rx="7" class="planned"/>
+<text x="52" y="406" class="heading">Asset contract / PAI-1</text>
+<text x="52" y="434" class="body">Visual / collision / properties</text>
+<text x="52" y="457" class="body">Functional regions / frames</text>
+<text x="52" y="480" class="body">Source identity and hashes</text>
+<rect x="327" y="376" width="255" height="140" rx="7" class="planned"/>
+<text x="343" y="406" class="heading">Representation / PAI-2</text>
+<text x="343" y="434" class="body">Greneta or QEM adapters</text>
+<text x="343" y="457" class="body">Geometry / texture fidelity</text>
+<text x="343" y="480" class="body">Bytes / memory / runtime</text>
+<rect x="618" y="376" width="255" height="140" rx="7" class="planned"/>
+<text x="634" y="406" class="heading">Task evaluation / PAI-3</text>
+<text x="634" y="434" class="body">MuJoCo baseline</text>
+<text x="634" y="457" class="body">Proposed Isaac Sim / Arena</text>
+<text x="634" y="480" class="body">Paired trials and controls</text>
+<rect x="909" y="376" width="255" height="140" rx="7" class="planned"/>
+<text x="925" y="406" class="heading">Episodes / PAI-4</text>
+<text x="925" y="434" class="body">Observations / actions</text>
+<text x="925" y="457" class="body">Success / failure / timing</text>
+<text x="925" y="480" class="body">Held-out learning evaluation</text>
+<path d="M291 446 H321" class="flow proposed"/>
+<path d="M582 446 H612" class="flow proposed"/>
+<path d="M873 446 H903" class="flow proposed"/>
+<path d="M454 262 V305 H163 V370" class="flow proposed"/>
+<text x="470" y="310" class="small">Derived assets; source CAD retained</text>
+<rect x="36" y="609" width="450" height="111" rx="7" class="planned"/>
+<text x="52" y="639" class="heading">Design–control co-design / PAI-5</text>
+<text x="52" y="667" class="body">Fixed engineering constraints; equal compute budgets</text>
+<text x="52" y="690" class="body">Candidate screening → solver and task verification</text>
+<rect x="530" y="609" width="330" height="111" rx="7" class="planned"/>
+<text x="546" y="639" class="heading">Physical validation / PAI-6</text>
+<text x="546" y="667" class="body">Measured parameters / uncertainty</text>
+<text x="546" y="690" class="body">Separate calibration and validation</text>
+<rect x="904" y="609" width="260" height="111" rx="7" class="planned"/>
+<text x="920" y="639" class="heading">Release / PAI-7</text>
+<text x="920" y="667" class="body">Reproduction package</text>
+<text x="920" y="690" class="body">Licenses / dataset card</text>
+<path d="M745 516 V557 H260 V603" class="flow proposed"/>
+<text x="284" y="550" class="small">Task outcomes → constrained search</text>
+<path d="M36 664 H17 V282 H163 V268" class="flow proposed"/>
+<path d="M695 609 V570 H800 V522" class="flow proposed"/>
+<path d="M850 516 V580 H1036 V603" class="flow proposed"/>
+<text x="36" y="752" class="small">Solid outline: existing module · Dashed outline/arrow: proposed integration · No physical validation claimed</text></svg>
