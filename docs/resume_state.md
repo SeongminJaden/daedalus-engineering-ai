@@ -6,7 +6,7 @@ repository is SIMULATED or below; nothing has been physically tested.
 
 ## Active beta implementation · 2026-12-02
 
-Read `docs/physical_ai/execution_log.md` before the next scheduled run. A durable checkout and lightweight STL-to-GLB preparation tool now exist. Four targeted tests passed on macOS arm64. This does not complete any PAI phase or validate AeroPyle, Ubuntu, GPU execution or physical performance.
+Read `docs/physical_ai/execution_log.md` before the next scheduled run. A durable checkout and lightweight STL-to-GLB preparation tool now exist. Twelve targeted preparation/collection/CAD tests passed on macOS arm64; the hollow-section STEP-to-GLB pilot preserves lineage. This does not complete any PAI phase or validate AeroPyle, Ubuntu, GPU execution or physical performance.
 
 ## Documentation update · 2026-12-02
 

@@ -42,3 +42,20 @@ bounds. Existing output directories are refused. Tool/version/job identifiers
 are operator declarations, not independently authenticated service records.
 Size and bounds do not establish fidelity, task success or runtime speed.
 An identity/null control must report zero byte reduction. No files are uploaded.
+
+## CAD reference with preserved lineage
+
+The optional CAD path reuses the existing hollow-section exporter. It validates
+STEP volume, tessellates the reimported STEP, and records hashes connecting STEP,
+STL and GLB. It covers one family, not the full part-dataset engine.
+
+```bash
+uv pip install --python .venv/bin/python -r requirements-cad.txt
+env -u PYTHONPATH .venv/bin/python scripts/prepare_beta_cad.py \
+  artifacts/beta/hollow_001 --length .1 --width .02 --height .03 --wall .002
+```
+
+Dimensions are metres; default tessellation tolerance is 0.01 mm. The existing
+CAD generator uses Y-up, retained in the output. No solver labels, texture,
+collision mesh or robot task is generated. An interrupted case retains its
+parameters and failure record; use a new case directory for a deliberate retry.

@@ -96,3 +96,25 @@ were read on 2026-12-02.
   instruction. SSH details remain pending; no repeated request was sent.
 - Next independent task: connect preserved CAD/STEP sources to the existing
   lightweight pipeline, with explicit tessellation settings and family identity.
+
+## CAD preparation checkpoint — 2026-12-02
+
+- Installed the repository's optional CAD dependency in the local venv:
+  build123d 0.13.0 with cadquery-ocp-novtk 8.0.1.1.0.
+- Added `scripts/prepare_beta_cad.py`, reusing the existing hollow-section CAD
+  exporter. Preserves parameters, STEP, tessellated STL, GLB, file hashes and
+  linear/angular tessellation settings. Reimports STEP before tessellation and
+  checks analytic, STEP and GLB volumes. It covers one family only.
+- Targeted suite: **12 passed in 3.01 s** after restart. The added independent
+  slab-decomposition reference checks a hollow section; invalid wall dimensions
+  are refused before output creation. No solver or robot-task suite was run.
+- Artifact `artifacts/beta/hollow_20261202_001/`: dimensions 0.1 × 0.02 × 0.03 m,
+  wall 0.002 m; analytic and STEP volume 0.0000184 m³. GLB volume relative error
+  2.849037284979872e-7. No AeroPyle optimization or physical test was performed.
+- SSH installation instructions were supplied. The user provided a target
+  account/address in chat and moved the Mac onto the same local network.
+  The target SSH port is now reachable. First-use server fingerprint comparison
+  is awaiting user confirmation; no host trust or authentication was changed.
+- Next: complete verified SSH authentication and inspect the target read-only.
+  Extend CAD sampling beyond this one-family pilot without claiming that the
+  thirteen-family engine has been reproduced.
