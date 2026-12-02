@@ -79,3 +79,20 @@ were read on 2026-12-02.
    job IDs, timings, byte counts, topology/feature checks and failure reasons.
 5. Before beta access, run local controls. After verified access, run one supported
    GLB workflow, collect the result, then expand to distinct functional cases.
+
+## Scheduled preparation checkpoint — 2026-12-02, 18:02 KST
+
+- Added `scripts/collect_beta_result.py` for manually obtained GLB results. It
+  verifies source hashes, records operator-declared job/tool/version, preserves
+  result bytes and source manifest, and computes size/count/bounds statistics.
+  It does not infer fidelity, task success, runtime gains or actual beta execution.
+- Combined preparation/collection tests: **7 passed in 0.19 s** on macOS arm64.
+  Additional controls reject a changed source and preserve an existing report.
+- Executed `local_null_001` in
+  `artifacts/beta/preflight_20261202/null_result/`: identical 1,528-byte inputs,
+  12 triangles each, zero byte reduction. This was a local identity control,
+  not an AeroPyle run.
+- Registration is complete; corrected the scheduler's stale password-handoff
+  instruction. SSH details remain pending; no repeated request was sent.
+- Next independent task: connect preserved CAD/STEP sources to the existing
+  lightweight pipeline, with explicit tessellation settings and family identity.
