@@ -25,6 +25,8 @@ optimize, learn) to design a robot part, accumulating what it learns in an
 
 The agent and its CLI are branded **Daedalus**.
 
+[Project website](https://SeongminJaden.github.io/daedalus-engineering-ai/) · [한국어 소개](KR.md) · [Physical AI development plan](docs/physical_ai/README.md)
+
 ---
 
 ## Status
@@ -411,7 +413,49 @@ command. Proposed direction:
 
 ---
 
+## Physical AI roadmap · December 2026
+
+The next direction is **engineering-grounded assets, interaction benchmarks,
+and robot-learning data**, extending the existing design and evidence stack.
+Research cutoff: **2026-12-02**. All PAI phases below are **planned**; this
+roadmap is not a claim that robot-policy training or Isaac integration ships today.
+
+The current source already provides **13 parametric part families**, STEP
+round-trip checks, tessellation/STL, and optional physics labels. The historical
+113,152-row dataset includes material-scaled records; it is **not** 113,152
+independent meshes or robot demonstrations. Current URDF geometry can use coarse
+bounding envelopes, not a general exact-CAD collision pipeline.
+
+| Phase | Deliverable | State |
+|---|---|---|
+| [PAI-0](docs/physical_ai/pai-0-baseline.md) | Reproducible baseline | planned |
+| [PAI-1](docs/physical_ai/pai-1-assets.md) | Simulation asset contract | planned |
+| [PAI-2](docs/physical_ai/pai-2-compression.md) | Compression & fidelity | planned |
+| [PAI-3](docs/physical_ai/pai-3-interaction.md) | Interaction evaluation | planned |
+| [PAI-4](docs/physical_ai/pai-4-demonstrations.md) | Demonstrations & learning | planned |
+| [PAI-5](docs/physical_ai/pai-5-codesign.md) | Design–control co-design | planned |
+| [PAI-6](docs/physical_ai/pai-6-measurement.md) | Measurement & real-world checks | planned |
+| [PAI-7](docs/physical_ai/pai-7-release.md) | Public benchmark & release | planned |
+
+Start with rigid industrial parts, grasping and insertion. Preserve the exact CAD
+reference; compare visual-only, collision-only and combined optimization before
+claiming task fidelity or runtime savings. Greneta is an optional beta evaluation
+target, not a dependency or a claimed partnership. Large-model pretraining and
+full humanoid stacks are outside the first delivery.
+
+See the [phase-by-phase development plan](docs/physical_ai/README.md),
+[dataset and evaluation contract](docs/physical_ai/dataset.md), and
+[research review](docs/physical_ai/research.md) covering SimScale (Nov 30),
+Lab2Sim (Nov 25), DiffSimp (Nov 23), RoboSnap, GAUGE and related official tools.
+Each phase has reuse points, tasks, artifacts, acceptance gates and limits.
+Physical validation still requires measured physical evidence.
+
+---
+
 ## Roadmap
+
+The following records the earlier engineering tracks. The new PAI track above
+has its own identifiers and does not renumber these historical phases.
 
 Two ladders, climbed in order. Nothing on either is claimed until it is
 measured.

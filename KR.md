@@ -25,6 +25,10 @@
 
 에이전트와 CLI의 브랜드는 **Daedalus**이다.
 
+[프로젝트 홈페이지](https://SeongminJaden.github.io/daedalus-engineering-ai/) · [Physical AI 로드맵과 페이즈별 개발 문서](docs/physical_ai/README.md)
+
+**2026-12-02 확장 계획:** PAI-0 기준선, PAI-1 시뮬레이션 자산, PAI-2 압축·기능 보존, PAI-3 작업 평가, PAI-4 시연·학습 데이터, PAI-5 설계·제어 공동 최적화, PAI-6 실측, PAI-7 공개 벤치마크. 전부 계획 단계다. 현재 13종 부품 생성·STEP·물리 라벨 기반을 재사용하며, 정책 학습·정밀 충돌·Isaac 통합은 추가 개발 대상이다. [논문 근거](docs/physical_ai/research.md)와 [데이터셋 설계](docs/physical_ai/dataset.md)를 함께 제공한다.
+
 ---
 
 ## 현재 상태

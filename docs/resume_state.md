@@ -4,6 +4,19 @@ Read this first after a restart. It is rewritten at the end of every unit of
 work, so whatever it says is the latest known state. Everything in the
 repository is SIMULATED or below; nothing has been physically tested.
 
+## Documentation update · 2026-12-02
+
+Added a planned Physical AI track, research review, dataset contract and eight
+phase specifications under `docs/physical_ai/`. README/KR/DESIGN link to it.
+Added a static project website and GitHub Pages branch publication from `/docs`. These are documentation
+and publication changes; no new physics, robot-learning or simulator capability
+has been implemented. No new full solver-suite run is claimed. The historical
+runtime and test counts below remain records of prior work.
+
+Source audit: 289c244ab8c091e35539afb22623f4f4dcded739. The remote default branch
+observed for this documentation task is `master`; the older origin/main note
+below is historical and must not be used to choose a push target.
+
 ## Where things stand
 
 - Branch `master`, remote `origin/main`. Commit after every unit of work, push

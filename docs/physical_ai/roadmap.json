@@ -1,0 +1,94 @@
+{
+  "as_of": "2026-12-02",
+  "phases": [
+    {
+      "id": "PAI-0",
+      "title": "환경과 근거 기준선",
+      "title_en": "Reproducible baseline",
+      "path": "pai-0-baseline.md",
+      "status": "planned",
+      "depends_on": [],
+      "summary": "기존 구현을 재현하고 기능·장비·데이터의 실제 상태를 고정한다. 코드가 있다는 사실과 이 환경에서 실행됐다는 사실을 분리한다."
+    },
+    {
+      "id": "PAI-1",
+      "title": "시뮬레이션 자산 계약",
+      "title_en": "Simulation asset contract",
+      "path": "pai-1-assets.md",
+      "status": "planned",
+      "depends_on": [
+        "PAI-0"
+      ],
+      "summary": "설계 원본에서 시각 메시·충돌 형상·물성·기능 영역을 함께 추적하는 자산 번들을 만든다."
+    },
+    {
+      "id": "PAI-2",
+      "title": "압축과 기능 보존 벤치마크",
+      "title_en": "Compression & fidelity",
+      "path": "pai-2-compression.md",
+      "status": "planned",
+      "depends_on": [
+        "PAI-1"
+      ],
+      "summary": "압축률·처리 비용·기하 오차·기능 손실을 연결해 어떤 자산에서 어떤 최적화가 유효한지 밝힌다."
+    },
+    {
+      "id": "PAI-3",
+      "title": "접촉과 로봇 작업 평가",
+      "title_en": "Interaction evaluation",
+      "path": "pai-3-interaction.md",
+      "status": "planned",
+      "depends_on": [
+        "PAI-1",
+        "PAI-2"
+      ],
+      "summary": "기하학적으로 비슷한 결과가 실제 시뮬레이션 작업에서도 같은 의미인지 평가한다."
+    },
+    {
+      "id": "PAI-4",
+      "title": "작업 시연과 학습 데이터",
+      "title_en": "Demonstrations & learning",
+      "path": "pai-4-demonstrations.md",
+      "status": "planned",
+      "depends_on": [
+        "PAI-3"
+      ],
+      "summary": "자산 목록을 관측·행동·성공 판정이 있는 학습 가능한 에피소드로 확장한다."
+    },
+    {
+      "id": "PAI-5",
+      "title": "설계와 제어의 공동 최적화",
+      "title_en": "Design–control co-design",
+      "path": "pai-5-codesign.md",
+      "status": "planned",
+      "depends_on": [
+        "PAI-3",
+        "PAI-4"
+      ],
+      "summary": "로봇이 더 잘 다루는 부품과 도구를 설계하면서 공학적 제약을 유지한다."
+    },
+    {
+      "id": "PAI-6",
+      "title": "실측 보정과 현실 검증",
+      "title_en": "Measurement & real-world checks",
+      "path": "pai-6-measurement.md",
+      "status": "planned",
+      "depends_on": [
+        "PAI-3"
+      ],
+      "summary": "시뮬레이션에서 확인한 가설을 측정 가능한 실물 실험으로 좁혀 검증한다."
+    },
+    {
+      "id": "PAI-7",
+      "title": "공개 벤치마크와 배포",
+      "title_en": "Public benchmark & release",
+      "path": "pai-7-release.md",
+      "status": "planned",
+      "depends_on": [
+        "PAI-2",
+        "PAI-3"
+      ],
+      "summary": "재현 가능한 데이터·평가·문서를 공개하고 근거에 기반한 외부 기여를 가능하게 한다."
+    }
+  ]
+}
