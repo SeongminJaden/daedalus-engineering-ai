@@ -34,9 +34,11 @@ remain outstanding. The full solver suite was not run on this macOS host.
 ## Registration and access
 
 - Luma approval was observed in the user's browser mail account.
-- GRENETA signup email verification succeeded. The verification message was in
-  spam. Signup is waiting for the user to set a password and finish registration.
-  Do not resend verification codes unless the current session requires it.
+- GRENETA signup completed by the user and authenticated navigation was verified.
+  The verification message was in spam. Do not repeat signup or request codes.
+- The authenticated APP download page currently says the installer is coming
+  soon. No installer command is available. It lists one PC per account and a
+  root-installed license runtime; choose the Ubuntu target before activation.
 - The connected Gmail integration did not show the user's relevant messages;
   the open browser mailbox did. Do not assume the connector is this mailbox.
 - The user wants SSH setup assistance. No Ubuntu host is configured in this
@@ -66,7 +68,8 @@ were read on 2026-12-02.
 
 ## Next units
 
-1. Confirm completed signup without handling the user's new password.
+1. Registration is complete. Check actual beta access when the announced window
+   arrives; do not repeatedly poll the unavailable installer every ten minutes.
 2. Establish SSH to the user-designated Ubuntu host; verify host identity before
    accepting an unfamiliar host key. Inspect OS, GPU, driver, disk and repository
    state with read-only commands. Do not overwrite a remote checkout.
