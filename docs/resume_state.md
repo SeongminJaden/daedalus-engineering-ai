@@ -4,6 +4,10 @@ Read this first after a restart. It is rewritten at the end of every unit of
 work, so whatever it says is the latest known state. Everything in the
 repository is SIMULATED or below; nothing has been physically tested.
 
+## Active beta implementation · 2026-12-02
+
+Read `docs/physical_ai/execution_log.md` before the next scheduled run. A durable checkout and lightweight STL-to-GLB preparation tool now exist. Four targeted tests passed on macOS arm64. This does not complete any PAI phase or validate AeroPyle, Ubuntu, GPU execution or physical performance.
+
 ## Documentation update · 2026-12-02
 
 The public site and new Physical AI specifications are in English, with research-oriented wording. Added the system architecture diagram and interface specification. Existing modules and planned integration remain explicitly separated. Custom-domain setup was skipped at the user's request; retain the current GitHub Pages URL.

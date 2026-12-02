@@ -1,6 +1,6 @@
 # Physical AI research and development roadmap
 
-**Reference date: 2026-12-02.** This document specifies a proposed research and implementation program. All PAI phases are **PLANNED**. They are separate from the historical P0–P9 and numerical-analysis tracks. Publication of these specifications does not establish implementation or experimental completion.
+**Reference date: 2026-12-02.** This document specifies a proposed research and implementation program. The phase specifications remain **PLANNED**; initial local preparation is recorded separately below. They are separate from the historical P0–P9 and numerical-analysis tracks. Publication of these specifications does not establish implementation or experimental completion.
 
 ## Research objective
 
@@ -88,3 +88,7 @@ Unsupported formats require adapter validation before comparison. If only stored
 - [Website maintenance](../../site/README.md)
 
 When phase status changes, update the phase specification, `roadmap.json` and README summary together. Regenerate the website with `python3 scripts/build_project_site.py`.
+
+## Initial implementation checkpoint
+
+A lightweight STL-to-GLB preparation tool and four targeted local tests are available. This partial implementation does not satisfy the PAI-0/1 acceptance gates. See [local preparation](local_preparation.md) and the [execution ledger](execution_log.md).

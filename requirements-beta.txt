@@ -1,0 +1,4 @@
+# Lightweight local asset preparation; no CUDA or CAD kernel required.
+numpy==2.5.5
+trimesh==5.2.2
+pytest==9.2.0

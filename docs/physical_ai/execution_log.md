@@ -1,0 +1,78 @@
+# Beta execution ledger
+
+## Current checkpoint — 2026-12-02
+
+Durable checkout: `/Users/ruellelabs/Desktop/git/daedalus-engineering-ai`.
+Use this checkout, not the historical `/tmp/daedalus-roadmap-20261202` copy.
+Local artifacts: `artifacts/beta/`; ignored by Git. Never store credentials,
+verification codes, personal inbox content or private host addresses in this log.
+
+The user requested recurring work every ten minutes. The Codex heartbeat
+`daedalus-aeropyle-beta-research` is active. Each invocation should inspect this
+ledger and current work before starting a bounded, non-overlapping unit.
+
+## Implemented and executed
+
+- Added `scripts/prepare_beta_asset.py`: single-solid STL to GLB, explicit m/mm
+  units and y/z up axis, source preservation, hashes, environment versions,
+  transform matrix and output bounds/volume. Rejects invalid topology and
+  existing output directories; preserves failed run diagnostics.
+- Added `requirements-beta.txt` for lightweight preparation without the CUDA
+  stack. Installed in this checkout's `.venv` (Python 3.12, macOS arm64).
+- `env -u PYTHONPATH .venv/bin/python -m pytest tests/test_beta_asset.py -q`:
+  **4 passed**. Tests cover analytic volume and asymmetric transformed bounds,
+  metre-scale input, open-mesh refusal and overwrite prevention.
+- Generated an analytic box control in
+  `artifacts/beta/preflight_20261202/bundle/`: 12 triangles, approximately
+  0.000024 m³. Input STL: 684 bytes; output GLB: 1,528 bytes. This is format
+  conversion, not compression. No optimization benefit is claimed.
+
+These checks do not complete PAI-0 or PAI-1. The 13-family CAD regeneration,
+STEP reference linkage, collision contract, functional annotations and textures
+remain outstanding. The full solver suite was not run on this macOS host.
+
+## Registration and access
+
+- Luma approval was observed in the user's browser mail account.
+- GRENETA signup email verification succeeded. The verification message was in
+  spam. Signup is waiting for the user to set a password and finish registration.
+  Do not resend verification codes unless the current session requires it.
+- The connected Gmail integration did not show the user's relevant messages;
+  the open browser mailbox did. Do not assume the connector is this mailbox.
+- The user wants SSH setup assistance. No Ubuntu host is configured in this
+  Mac's SSH configuration. Await Ubuntu username, address and whether it shares
+  the Mac's network. Do not request passwords or private keys in chat.
+- Accessible local host: Darwin arm64. It cannot validate the Ubuntu/NVIDIA APP.
+  No remote GPU connection or APP installation has been performed.
+
+## Guide-derived constraints
+
+[Tester guide](https://app.notion.com/p/AeroPyle-Beta-Tester-Guide-42adb5e2c21a811a94a1f04bb60f2979)
+and [APP guide](https://app.notion.com/p/Getting-started-with-AeroPyle-English-42adb5e2c21a814eb812d312ebe06951)
+were read on 2026-12-02.
+
+- APP first-input workflow uses GLB; Ubuntu 24.04 x86_64 and NVIDIA SM 80, 86,
+  89 or 120 are listed. Installer includes CUDA 12.8 runtime. Confirm all driver,
+  VRAM and installed-build requirements on the actual target.
+- Use the official account-specific download instructions only after access.
+- Nonduplicate authorized workflow cases and reproducible evidence matter more
+  than upload counts. Do not automate uploads without organizer permission.
+- Optimizer logs are automatic; issue reports/screenshots are manual. Original
+  meshes/textures for reproduction are optional.
+- Email says access on Dec 6 and testing from Dec 7. The guide contains conflicting
+  dates. A later Luma update observed in the inbox lists Dec 8, 2026 00:00 through
+  Feb 7, 2027 23:59 GMT+9. Preserve the timezone discrepancy and verify the actual
+  access window; do not silently rewrite all schedules as settled.
+
+## Next units
+
+1. Confirm completed signup without handling the user's new password.
+2. Establish SSH to the user-designated Ubuntu host; verify host identity before
+   accepting an unfamiliar host key. Inspect OS, GPU, driver, disk and repository
+   state with read-only commands. Do not overwrite a remote checkout.
+3. Add CAD/STEP-to-mesh lineage and regenerate one sample per family with explicit
+   persistent STEP paths. Preserve refusals. Install only needed dependencies.
+4. Add a batch manifest and result-ingestion schema with original/variant identity,
+   job IDs, timings, byte counts, topology/feature checks and failure reasons.
+5. Before beta access, run local controls. After verified access, run one supported
+   GLB workflow, collect the result, then expand to distinct functional cases.
