@@ -2294,3 +2294,15 @@ PyYAML (`yaml`). No dependencies were installed to mask this environment
 state. The missing packages and full-suite limitation should be resolved in a
 properly provisioned development environment before claiming repository-wide
 test coverage.
+
+## Public GitHub Pages release — 2026-12-08
+
+Published the English README, updated PAI-3/PAI-4 research gates, synthetic
+asset packages, evaluators and eight selected research references to the
+public repository. GitHub Pages is configured for `master` / `docs`; its API
+reported build status `built` for commit
+`d594d449f2d9dccafe602972380aaec19fb7e6ce`. The project page is
+https://seongminjaden.github.io/daedalus-engineering-ai/. The worktree was
+clean after publication. Next beta service action is to inspect the existing
+account workspace and visible credit preflight when an authenticated session
+is available; stop before any credit-consuming run whose amount is unknown.
