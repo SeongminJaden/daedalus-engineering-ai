@@ -1,6 +1,6 @@
 # PAI-3 · Interaction evaluation
 
-Status: **PLANNED** · As of: 2026-12-02 · Depends on: PAI-1, PAI-2
+Status: **PLANNED** · As of: 2026-12-08 · Depends on: PAI-1, PAI-2
 
 [Full roadmap](README.md) · [Research basis](research.md) · [Dataset contract](dataset.md)
 
@@ -24,6 +24,17 @@ Test whether geometrically similar outputs preserve their meaning in simulated r
 - [ ] Pair runs by initial state and policy. Fix timestep, solver tolerance, friction and contact parameters, and measure numerical sensitivity.
 - [ ] Use 10 seeds for initial smoke tests. Choose final trial counts from the minimum detectable effect and confidence-interval width; ten successes do not establish preservation.
 - [ ] Use RGB/RGB-D policies when evaluating visual conditions. State-input policy results cannot establish that textures have no effect.
+- [ ] Freeze a task card with standard initial/final states, independent
+  completion evidence, permitted/prohibited actions, time budget and
+  environment/checker hashes.
+- [ ] Keep the CAD clearance sweep as a static geometry baseline. Before
+  scaling the first simulated task, review at least 20 pilot attempts spanning
+  success, failure, timeout, reset and boundary states. Require predeclared
+  agreement between labels and objective evidence (proposed gate: ≥98%).
+- [ ] Record native stage outcomes and ordered progress alongside binary
+  success, so partial completion and failure causes remain observable.
+- [ ] Separate demonstration-backed task assets from an evaluation-only
+  holdout of unseen assets or relations; do not tune on the holdout.
 
 ## Deliverables
 
@@ -35,10 +46,17 @@ Test whether geometrically similar outputs preserve their meaning in simulated r
 - [ ] Shrunken holes, inverted axes and collision representation errors cause detectable failures.
 - [ ] Report success-rate differences in percentage points with confidence intervals. Set acceptable degradation before seeing results.
 - [ ] Across engines, compare changes relative to each engine's original baseline. Agreement between engines alone is not physical ground truth.
+- [ ] A task enters larger episode collection only after the task card, checker and independent evidence pass the pilot qualification gate.
 
 ## Scope and limitations
 
 General-purpose humanoids, fluids, cloth and deformable bodies are outside the initial scope. Complete a rigid industrial manipulation baseline first.
+
+HandsOn motivates stage-level checkers and an evaluation-only transfer suite;
+its 18,000 demonstrations and results are not targets or replications here.
+PhyVisGen's reported sim-to-real results rely on validated contact and visual
+pipelines outside this phase's initial scope. No physical-transfer claim
+follows from MuJoCo success.
 
 ## Verification log
 

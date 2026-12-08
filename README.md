@@ -415,9 +415,35 @@ command. Proposed direction:
 
 ## Physical AI roadmap · December 2026
 
+**Does a mesh conversion change whether a pin fits?** A fixed CPU evaluator
+checks rigid insertion through two synthetic CAD bores. On the flange, the
+centered pin clears the fine mesh by 12.94 µm and intersects the coarse mesh
+by 48.57 µm. Each download includes the STEP, both GLBs, executable evaluator
+and six labelled cases. [Gear blank](docs/physical_ai/gear-clearance-pilot-001.zip) ·
+[Flange transfer case](docs/physical_ai/flange-clearance-transfer-001.zip) ·
+[Dataset and protocol](docs/physical_ai/dataset.md)
+
+A 61-point offset audit on the gear blank shows why a few binary labels can
+miss a functional change. Source, QEM and direct meshes agreed at offsets 0,
+10 and 30 µm, but direct tessellation moved the interpolated zero-clearance
+boundary 8.21 µm earlier. The local selector retained QEM and rejected the
+direct mesh on the denser protocol. This is a synthetic geometric result, not
+an AeroPyle output or a physical insertion measurement. The full grid replayed
+exactly on macOS and Ubuntu 24.04.5. [Sensitivity record](docs/physical_ai/gear_offset_sensitivity_001.json)
+
+A separate keyed-shaft, slotted-hub and key case adds explicit orientation
+constraints and 36 tolerance-sensitive static poses. Categorical CAD labels
+matched on macOS and Ubuntu 24.04.5, although the independently regenerated
+shaft meshes differed in a sampled surface comparison by up to 62.23 µm.
+One canonical GLB set now transfers byte-for-byte with verified hashes. The
+[candidate dataset](docs/physical_ai/keyed-shaft-assembly-001.zip) is a local
+geometry benchmark only; it has not been run through AeroPyle, a simulator or
+a physical robot.
+
+
 The next direction is **engineering-grounded assets, interaction benchmarks,
 and robot-learning data**, extending the existing design and evidence stack.
-Research cutoff: **2026-12-02**. All PAI phases below are **planned**; this
+Research cutoff: **2026-12-08**. All PAI phases below are **planned**; this
 roadmap is not a claim that robot-policy training or Isaac integration ships today.
 
 The current source already provides **13 parametric part families**, STEP
@@ -425,6 +451,11 @@ round-trip checks, tessellation/STL, and optional physics labels. The historical
 113,152-row dataset includes material-scaled records; it is **not** 113,152
 independent meshes or robot demonstrations. Current URDF geometry can use coarse
 bounding envelopes, not a general exact-CAD collision pipeline.
+
+On a 32 GB Ubuntu 24.04.5 workstation, the Daedalus CPU collector archived a
+1,310,720-triangle GLB with a median peak RSS of 477.1 MiB across three runs.
+AeroPyle APP memory use and physical assembly performance await measurement.
+[Workstation measurements and procedure](docs/physical_ai/local_preparation.md#result-collection-on-the-32-gb-ubuntu-workstation)
 
 | Phase | Deliverable | State |
 |---|---|---|
@@ -445,9 +476,10 @@ full humanoid stacks are outside the first delivery.
 
 See the [phase-by-phase development plan](docs/physical_ai/README.md),
 [dataset and evaluation contract](docs/physical_ai/dataset.md), and
-[research review](docs/physical_ai/research.md) covering SimScale (Nov 30),
-Lab2Sim (Nov 25), DiffSimp (Nov 23), RoboSnap, GAUGE and related official tools.
-Each phase has reuse points, tasks, artifacts, acceptance gates and limits.
+[research review](docs/physical_ai/research.md) covering HandsOn, PhyVisGen,
+SCOUT, RoboKit, HuGEM, RoboBuilder, SimScale, Lab2Sim, DiffSimp, RoboSnap,
+GAUGE and related official tools. Each phase has reuse points, tasks, artifacts,
+acceptance gates and limits.
 Physical validation still requires measured physical evidence.
 
 ---

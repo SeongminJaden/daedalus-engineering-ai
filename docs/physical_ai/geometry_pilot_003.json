@@ -1,0 +1,67 @@
+{
+  "batch_id": "geometry_pilot_003",
+  "stage": "pre_access_holdout",
+  "benchmark_family": "coaxial_pin_insertion",
+  "selection_note": "Independent gear-blank CAD identity relative to the flange pilot; same rigid insertion benchmark family, useful as a cross-family holdout rather than a separate task family.",
+  "source_package": "gear-clearance-pilot-001.zip",
+  "source_package_sha256": "1eba223c36559ed6208fd81cbd82fb6da674d4a08a76a7eb22faddbe5033969e",
+  "related_package_with_same_mesh": "clearance-comparison-001.zip",
+  "related_package_sha256": "115466dedce115974fd477cce966170e1b8597e4098ce24e25cd8f510a2f8348",
+  "sensitivity_audit": "gear_offset_sensitivity_001.json",
+  "sensitivity_audit_sha256": "86e32ab84283af39517e1b835167c966b8353e5dd206e888f734989902420fed",
+  "sensitivity_audit_protocol_sha256": "e605f87fedf13fbe3d47e16f000341296b5a706253f40dbc05c971b188cba9a7",
+  "cases": [
+    {
+      "case_id": "gear_blank_pin_insertion_20261208_001",
+      "source_id": "gear_blank-c03ea4b5ea",
+      "use_case": "Synthetic gear-blank hub inserted over a fixed shaft with lateral offsets; rigid geometric decision proxy.",
+      "source_step_sha256": "94bcb182fac37a24d698220e084f4db455faece3c2aa03d8c75d0fea51306005",
+      "input_path": "gear-clearance-pilot-001.zip!/input.glb",
+      "sha256": "439c1dd2e7e14cbc21f2a649101caf2f98efcaf96aef3aa76d4c00258a62ee32",
+      "bytes": 28208,
+      "triangles": 1512,
+      "unit": "m",
+      "frame": "Metres; X insertion axis and +Y lateral offset, as defined by the evaluator.",
+      "insertion_axis": "X",
+      "lateral_offset_axis": "Y",
+      "protocol": {
+        "sha256": "8018b6db421df6e63ec8f5339d37cb9b362491b2cf773aa402470ed88322a3c0",
+        "pin_radius_m": 0.01938239813911283,
+        "offset_y_um": [
+          0,
+          10,
+          30
+        ]
+      },
+      "input_expected_gap_um": [
+        18.96643167679374,
+        8.967751986145577,
+        -11.032248013853607
+      ],
+      "input_expected_passes": [
+        true,
+        true,
+        false
+      ],
+      "control": {
+        "sha256": "6050af4b0503f5bb4af4b0fffd5fb74705220264e7420750c4e5582314591ee5",
+        "bytes": 14156,
+        "triangles": 732,
+        "expected_gap_um": [
+          -20.24381384616025,
+          -30.242791050315297,
+          -50.24279105031448
+        ],
+        "expected_passes": [
+          false,
+          false,
+          false
+        ]
+      },
+      "rights": "Apache-2.0",
+      "evidence": "synthetic_rigid_geometry; no simulator, policy or physical insertion",
+      "web_format_support": "unverified",
+      "submission_rule": "At most one WEB optimizer job for this source mesh. Do not submit a second copy from clearance-comparison-001.zip; keep control.glb local."
+    }
+  ]
+}

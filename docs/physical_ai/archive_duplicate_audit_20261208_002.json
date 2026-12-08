@@ -1,0 +1,1982 @@
+{
+  "schema_version": 1,
+  "archives_checked": [
+    "docs/physical_ai/clearance-comparison-001.zip",
+    "docs/physical_ai/flange-budget-001.zip",
+    "docs/physical_ai/flange-clearance-transfer-001.zip",
+    "docs/physical_ai/gear-clearance-pilot-001.zip",
+    "docs/physical_ai/pixel-holdout-001.zip",
+    "docs/physical_ai/pixel-integration-001.zip",
+    "docs/physical_ai/pixel-midwidth-001.zip",
+    "docs/physical_ai/robot-flange-insertion-001.zip"
+  ],
+  "asset_extensions_checked": [
+    ".3mf",
+    ".bin",
+    ".dae",
+    ".exr",
+    ".fbx",
+    ".glb",
+    ".gltf",
+    ".hdr",
+    ".jpeg",
+    ".jpg",
+    ".ktx2",
+    ".mtl",
+    ".obj",
+    ".ply",
+    ".png",
+    ".step",
+    ".stl",
+    ".stp",
+    ".tif",
+    ".tiff",
+    ".usd",
+    ".usda",
+    ".usdc",
+    ".usdz",
+    ".webp"
+  ],
+  "duplicate_source_ids": [
+    {
+      "value": "flange-80642c957a",
+      "occurrences": [
+        {
+          "archive": "docs/physical_ai/flange-clearance-transfer-001.zip",
+          "member": "control-manifest.json"
+        },
+        {
+          "archive": "docs/physical_ai/flange-clearance-transfer-001.zip",
+          "member": "input-manifest.json"
+        },
+        {
+          "archive": "docs/physical_ai/flange-clearance-transfer-001.zip",
+          "member": "part.json"
+        },
+        {
+          "archive": "docs/physical_ai/robot-flange-insertion-001.zip",
+          "member": "control-manifest.json"
+        },
+        {
+          "archive": "docs/physical_ai/robot-flange-insertion-001.zip",
+          "member": "dataset-manifest.json"
+        },
+        {
+          "archive": "docs/physical_ai/robot-flange-insertion-001.zip",
+          "member": "input-manifest.json"
+        },
+        {
+          "archive": "docs/physical_ai/robot-flange-insertion-001.zip",
+          "member": "part.json"
+        }
+      ]
+    }
+  ],
+  "duplicate_source_sha256": [
+    {
+      "value": "14ce099d34f09a7f83aaa126cec019463456feddb5d2271c85e013c0b16e3062",
+      "occurrences": [
+        {
+          "archive": "docs/physical_ai/flange-clearance-transfer-001.zip",
+          "member": "input-manifest.json"
+        },
+        {
+          "archive": "docs/physical_ai/robot-flange-insertion-001.zip",
+          "member": "dataset-manifest.json"
+        },
+        {
+          "archive": "docs/physical_ai/robot-flange-insertion-001.zip",
+          "member": "input-manifest.json"
+        }
+      ]
+    },
+    {
+      "value": "2c28b06a7b0801f4c28d693edaf3f696e215a512b06d67cb2f22dc4d0f2a46f0",
+      "occurrences": [
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-integration-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-integration-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-integration-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-integration-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-integration-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-integration-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-integration-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-integration-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-integration-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-integration-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-integration-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-integration-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-integration-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-integration-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-integration-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-integration-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-midwidth-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-midwidth-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-midwidth-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-midwidth-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-midwidth-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-midwidth-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-midwidth-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-midwidth-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-midwidth-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-midwidth-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-midwidth-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-midwidth-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-midwidth-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-midwidth-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-midwidth-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-midwidth-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-midwidth-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-midwidth-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-midwidth-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-midwidth-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-midwidth-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-midwidth-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-midwidth-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-midwidth-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-midwidth-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-midwidth-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-midwidth-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-midwidth-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-midwidth-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-midwidth-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-midwidth-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-midwidth-001.zip",
+          "member": "cases.json"
+        }
+      ]
+    },
+    {
+      "value": "36f5c12402dddf8a5aaae6040021a9e1cc4933a63295728c6233c699c2c8e5d0",
+      "occurrences": [
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-integration-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-integration-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-integration-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-integration-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-integration-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-integration-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-integration-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-integration-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-integration-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-integration-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-integration-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-integration-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-integration-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-integration-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-integration-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-integration-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-midwidth-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-midwidth-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-midwidth-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-midwidth-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-midwidth-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-midwidth-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-midwidth-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-midwidth-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-midwidth-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-midwidth-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-midwidth-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-midwidth-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-midwidth-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-midwidth-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-midwidth-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-midwidth-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-midwidth-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-midwidth-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-midwidth-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-midwidth-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-midwidth-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-midwidth-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-midwidth-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-midwidth-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-midwidth-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-midwidth-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-midwidth-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-midwidth-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-midwidth-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-midwidth-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-midwidth-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-midwidth-001.zip",
+          "member": "cases.json"
+        }
+      ]
+    },
+    {
+      "value": "593c4893daf019904c6fbddcfff29e45b16519196390c47215bce7a5cbab6c2c",
+      "occurrences": [
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-integration-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-integration-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-integration-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-integration-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-integration-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-integration-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-integration-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-integration-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-integration-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-integration-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-integration-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-integration-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-integration-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-integration-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-integration-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-integration-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-midwidth-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-midwidth-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-midwidth-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-midwidth-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-midwidth-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-midwidth-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-midwidth-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-midwidth-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-midwidth-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-midwidth-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-midwidth-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-midwidth-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-midwidth-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-midwidth-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-midwidth-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-midwidth-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-midwidth-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-midwidth-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-midwidth-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-midwidth-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-midwidth-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-midwidth-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-midwidth-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-midwidth-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-midwidth-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-midwidth-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-midwidth-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-midwidth-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-midwidth-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-midwidth-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-midwidth-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-midwidth-001.zip",
+          "member": "cases.json"
+        }
+      ]
+    },
+    {
+      "value": "908ee2ff420fa361b7c7782b616a15d4791492f136594b82f1e8a731d8f3a61c",
+      "occurrences": [
+        {
+          "archive": "docs/physical_ai/flange-clearance-transfer-001.zip",
+          "member": "control-manifest.json"
+        },
+        {
+          "archive": "docs/physical_ai/robot-flange-insertion-001.zip",
+          "member": "control-manifest.json"
+        }
+      ]
+    },
+    {
+      "value": "d34e6c432ad07fd93cce48d9efbb473687a9fab7051eb897183af3e8a0645036",
+      "occurrences": [
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-holdout-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-integration-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-integration-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-integration-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-integration-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-integration-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-integration-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-integration-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-integration-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-integration-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-integration-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-integration-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-integration-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-integration-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-integration-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-integration-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-integration-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-midwidth-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-midwidth-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-midwidth-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-midwidth-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-midwidth-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-midwidth-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-midwidth-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-midwidth-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-midwidth-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-midwidth-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-midwidth-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-midwidth-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-midwidth-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-midwidth-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-midwidth-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-midwidth-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-midwidth-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-midwidth-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-midwidth-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-midwidth-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-midwidth-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-midwidth-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-midwidth-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-midwidth-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-midwidth-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-midwidth-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-midwidth-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-midwidth-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-midwidth-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-midwidth-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-midwidth-001.zip",
+          "member": "cases.json"
+        },
+        {
+          "archive": "docs/physical_ai/pixel-midwidth-001.zip",
+          "member": "cases.json"
+        }
+      ]
+    }
+  ],
+  "duplicate_asset_sha256": [
+    {
+      "value": "439c1dd2e7e14cbc21f2a649101caf2f98efcaf96aef3aa76d4c00258a62ee32",
+      "occurrences": [
+        {
+          "archive": "docs/physical_ai/clearance-comparison-001.zip",
+          "member": "gear/source.glb"
+        },
+        {
+          "archive": "docs/physical_ai/gear-clearance-pilot-001.zip",
+          "member": "input.glb"
+        }
+      ]
+    },
+    {
+      "value": "7019f64939b3fec929b214e792a019e1dc5b59d185a810e60947111ff7bb486a",
+      "occurrences": [
+        {
+          "archive": "docs/physical_ai/clearance-comparison-001.zip",
+          "member": "flange/source.glb"
+        },
+        {
+          "archive": "docs/physical_ai/flange-clearance-transfer-001.zip",
+          "member": "input.glb"
+        },
+        {
+          "archive": "docs/physical_ai/robot-flange-insertion-001.zip",
+          "member": "input.glb"
+        }
+      ]
+    },
+    {
+      "value": "ba1eb964f3b5bd735832ec82a2924686d795bcb27f465602f18570c933dd32ab",
+      "occurrences": [
+        {
+          "archive": "docs/physical_ai/flange-clearance-transfer-001.zip",
+          "member": "source.step"
+        },
+        {
+          "archive": "docs/physical_ai/robot-flange-insertion-001.zip",
+          "member": "source.step"
+        }
+      ]
+    },
+    {
+      "value": "dcec933d13af65a968f4fbb4c9a882f140b06804a484f7bed25ba24d471db31d",
+      "occurrences": [
+        {
+          "archive": "docs/physical_ai/flange-clearance-transfer-001.zip",
+          "member": "control.glb"
+        },
+        {
+          "archive": "docs/physical_ai/robot-flange-insertion-001.zip",
+          "member": "control.glb"
+        }
+      ]
+    }
+  ],
+  "warnings": [],
+  "status": "duplicates_found",
+  "run_id": "archive_duplicate_audit_20261208_002",
+  "input_archive_bytes": 691544,
+  "tool_sha256": "09dd4171e3aa1b2211e6fb11950c78532d586702347ef6fc138d843b8b63debd"
+}

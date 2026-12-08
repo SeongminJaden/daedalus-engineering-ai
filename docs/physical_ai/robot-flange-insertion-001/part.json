@@ -1,0 +1,151 @@
+{
+  "features": [
+    {
+      "axis": [
+        1.0,
+        0.0,
+        2.22044604925e-16
+      ],
+      "diameter_m": 0.008712657458378001,
+      "kind": "hole",
+      "point_on_axis_m": [
+        -0.010858649688210001,
+        -0.02269060027239,
+        0.039301272526021995
+      ]
+    },
+    {
+      "axis": [
+        1.0,
+        0.0,
+        2.22044604925e-16
+      ],
+      "diameter_m": 0.008712657458378001,
+      "kind": "hole",
+      "point_on_axis_m": [
+        -0.010858649688210001,
+        -0.04538120054478,
+        1.940937328804e-18
+      ]
+    },
+    {
+      "axis": [
+        1.0,
+        0.0,
+        2.22044604925e-16
+      ],
+      "diameter_m": 0.008712657458378001,
+      "kind": "hole",
+      "point_on_axis_m": [
+        -0.010858649688210001,
+        -0.02269060027239,
+        -0.039301272526020004
+      ]
+    },
+    {
+      "axis": [
+        1.0,
+        0.0,
+        2.22044604925e-16
+      ],
+      "diameter_m": 0.008712657458378001,
+      "kind": "hole",
+      "point_on_axis_m": [
+        -0.010858649688210001,
+        0.022690600272393,
+        0.039301272526021995
+      ]
+    },
+    {
+      "axis": [
+        1.0,
+        0.0,
+        2.22044604925e-16
+      ],
+      "diameter_m": 0.07757242535337,
+      "kind": "hole",
+      "point_on_axis_m": [
+        -0.010858649688210001,
+        0.0,
+        -2.4111045800400002e-18
+      ]
+    },
+    {
+      "axis": [
+        1.0,
+        0.0,
+        2.22044604925e-16
+      ],
+      "diameter_m": 0.008712657458378001,
+      "kind": "hole",
+      "point_on_axis_m": [
+        -0.010858649688210001,
+        0.022690600272393,
+        -0.039301272526020004
+      ]
+    },
+    {
+      "axis": [
+        1.0,
+        0.0,
+        2.22044604925e-16
+      ],
+      "diameter_m": 0.008712657458378001,
+      "kind": "hole",
+      "point_on_axis_m": [
+        -0.010858649688210001,
+        0.045381200544787,
+        -3.61665687006e-18
+      ]
+    }
+  ],
+  "geometry": {
+    "bounding_box_m": [
+      0.010858649688229027,
+      0.152305396429622,
+      0.152305396429622
+    ],
+    "centre_of_mass_m": [
+      0.005429324844109496,
+      -5.948166303822731e-17,
+      -2.4211684772572306e-15
+    ],
+    "surface_area_m2": 0.035895221946164055,
+    "volume_m3": 0.00014262826802077775
+  },
+  "labels": {
+    "parameters": {
+      "bolt_circle_radius_m": 0.045381200544786934,
+      "bolt_count": 6.0,
+      "bolt_radius_m": 0.004356328729188503,
+      "bore_radius_m": 0.03878621267668535,
+      "family": "flange",
+      "note": "the parameters that built the part; exact by construction",
+      "outer_radius_m": 0.07615269821481141,
+      "thickness_m": 0.01085864968821931
+    }
+  },
+  "material_id": "",
+  "notes": "flange: a disc with a central bore and a bolt circle; the axis is x. read from flange-80642c957a.step, unit 0.001 m, solid 1 of 1; analyzer volume agrees with the closed form to 2.7e-15",
+  "part_id": "flange-80642c957a",
+  "provenance": {
+    "generator": "flange",
+    "kind": "synthetic_parametric",
+    "licence": {
+      "identifier": "Apache-2.0",
+      "notes": "",
+      "redistributable": true,
+      "url": "https://www.apache.org/licenses/LICENSE-2.0"
+    },
+    "retrieved": "",
+    "source": "daedalus synthetic engine"
+  },
+  "schema_version": "0.1.0",
+  "topology": {
+    "edges": 24,
+    "faces": 10,
+    "shells": 1,
+    "solids": 1,
+    "vertices": 16
+  }
+}

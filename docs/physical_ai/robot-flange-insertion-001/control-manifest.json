@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "source_id": "flange-80642c957a",
+  "licence_declared_by_operator": "Apache-2.0",
+  "evidence": "GEOMETRY_ROUNDTRIP_ONLY",
+  "source_sha256": "908ee2ff420fa361b7c7782b616a15d4791492f136594b82f1e8a731d8f3a61c",
+  "glb_sha256": "dcec933d13af65a968f4fbb4c9a882f140b06804a484f7bed25ba24d471db31d",
+  "source_unit": "mm",
+  "source_up_axis": "y",
+  "output_unit": "m",
+  "output_up_axis": "y",
+  "source_to_output": [
+    [
+      0.001,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.001,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.001,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "triangles": 1376,
+  "bounds_m": [
+    [
+      -1.6892745335284485e-17,
+      -0.07613406330347061,
+      -0.07615269720554352
+    ],
+    [
+      0.010858649387955666,
+      0.07613406330347061,
+      0.07607816159725189
+    ]
+  ],
+  "signed_volume_m3": 0.00014251956080442682,
+  "source_bytes": 68884,
+  "glb_bytes": 25616,
+  "textures": false,
+  "collision_validated": false,
+  "aeropyle_tested": false,
+  "physical_validation": false,
+  "environment": {
+    "os": "Linux",
+    "architecture": "x86_64",
+    "python": "3.12.3",
+    "numpy": "2.5.5",
+    "trimesh": "5.2.2"
+  },
+  "tool_sha256": "4b9099a972049f1d40e8efd0fcca02052f8e117f9bdf3a80605129e0474f3928"
+}

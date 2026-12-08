@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-02",
+  "as_of": "2026-12-08",
   "phases": [
     {
       "id": "PAI-0",
@@ -42,7 +42,7 @@
         "PAI-1",
         "PAI-2"
       ],
-      "summary": "Test whether geometrically similar outputs preserve their meaning in simulated robot tasks."
+      "summary": "Qualify one rigid assembly task with an independent checker, stage-level outcomes and held-out asset relations before scaling simulation episodes."
     },
     {
       "id": "PAI-4",
@@ -53,7 +53,7 @@
       "depends_on": [
         "PAI-3"
       ],
-      "summary": "Extend asset collections into trainable episodes with observations, actions and success criteria."
+      "summary": "Build a small, audited episode set with demonstration-backed core tasks and evaluation-only asset/relation transfer; keep synthetic simulation evidence separate from physical validation."
     },
     {
       "id": "PAI-5",

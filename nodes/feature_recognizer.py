@@ -277,10 +277,11 @@ def _count_tangent_neighbours(face, edge_map) -> int:
     """
     from OCP.BRepAdaptor import BRepAdaptor_Curve
     from OCP.TopoDS import TopoDS
+    as_face = getattr(TopoDS, 'Face_s', None) or TopoDS.Face
 
     neighbours = []
     for index in range(1, edge_map.Extent() + 1):
-        faces = [TopoDS.Face_s(f) for f in edge_map.FindFromIndex(index)]
+        faces = [as_face(f) for f in edge_map.FindFromIndex(index)]
         if len(faces) != 2:
             continue
         if not any(f.IsSame(face) for f in faces):
@@ -289,7 +290,8 @@ def _count_tangent_neighbours(face, edge_map) -> int:
         if other.IsSame(face):
             continue                       # a seam, not a neighbour
 
-        curve = BRepAdaptor_Curve(TopoDS.Edge_s(edge_map.FindKey(index)))
+        as_edge = getattr(TopoDS, 'Edge_s', None) or TopoDS.Edge
+        curve = BRepAdaptor_Curve(as_edge(edge_map.FindKey(index)))
         point = curve.Value(0.5 * (curve.FirstParameter()
                                    + curve.LastParameter()))
         here = _outward_normal_at(face, point)
@@ -316,16 +318,22 @@ def recognise(shape, unit_to_metres: float = 1.0) -> FeatureReport:
     from OCP.TopAbs import TopAbs_EDGE, TopAbs_FACE
     from OCP.TopExp import TopExp, TopExp_Explorer
     from OCP.TopoDS import TopoDS
-    from OCP.TopTools import TopTools_IndexedDataMapOfShapeListOfShape
+    as_face = getattr(TopoDS, 'Face_s', None) or TopoDS.Face
+    try:
+        from OCP.TopTools import TopTools_IndexedDataMapOfShapeListOfShape as EdgeFaceMap
+    except ImportError:
+        from OCP.OCP.collections import (
+            IndexedDataMap_TopoDS_Shape_List_TopoDS_Shape_TopTools_ShapeMapHasher as EdgeFaceMap,
+        )
 
-    edge_map = TopTools_IndexedDataMapOfShapeListOfShape()
+    edge_map = EdgeFaceMap()
     TopExp.MapShapesAndAncestors_s(shape, TopAbs_EDGE, TopAbs_FACE, edge_map)
 
     holes, fillets, unclassified = [], [], 0
     explorer = TopExp_Explorer(shape, TopAbs_FACE)
     seen = []
     while explorer.More():
-        face = TopoDS.Face_s(explorer.Current())
+        face = as_face(explorer.Current())
         explorer.Next()
         if any(face.IsSame(f) for f in seen):
             continue

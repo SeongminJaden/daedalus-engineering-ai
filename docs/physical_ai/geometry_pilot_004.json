@@ -1,0 +1,187 @@
+{
+  "batch_id": "geometry_pilot_004",
+  "stage": "local_preparation_crossplatform_replayed",
+  "benchmark_family": "keyed_assembly_static_clearance_and_orientation",
+  "selection_note": "A new assembly semantics case uses the existing keyed_shaft family with a slotted hub and separate key. Its fine clearance and discrete key orientation expose a tolerance-sensitive failure mode distinct from coaxial pin insertion.",
+  "source_package": "keyed-shaft-assembly-001.zip",
+  "source_package_sha256": "3fe60053611c02499dd8c6196d59d22cab9e9525a34f0e7abe34876f4593a81c",
+  "case_id": "keyed_shaft_assembly_df4570bfa42b",
+  "design_sha256": "df4570bfa42b48e16659b6693819c89ff07be13f56e1d1c873405ec365e2d82c",
+  "protocol_sha256": "e0d5a5b06ca872da9c6cda05def1b0d89e79d6c4dbfe0e1f6c03c9d1f1bb5957",
+  "source_id": "keyed_shaft_df4570bfa42b",
+  "rights": "Apache-2.0; all parts are synthetic.",
+  "canonical_inputs": [
+    {
+      "part": "shaft",
+      "path": "inputs/shaft.glb",
+      "sha256": "d32a680be7478d070a1bd7df8f793ea7ee5a776129f8539467c2693977d08f80",
+      "bytes": 14552,
+      "triangles": 752,
+      "unit": "m",
+      "up_axis": "Y"
+    },
+    {
+      "part": "hub",
+      "path": "inputs/hub.glb",
+      "sha256": "e5cb81ef3f329405598ac43954c0be5f7fef2d2d827686613b533ff3a84be7a8",
+      "bytes": 32964,
+      "triangles": 1776,
+      "unit": "m",
+      "up_axis": "Y"
+    },
+    {
+      "part": "key",
+      "path": "inputs/key.glb",
+      "sha256": "ae9b621d54d1b18fc07be1f6ca653a5e62c64b23c882f68924a0cdb26a045dca",
+      "bytes": 1200,
+      "triangles": 12,
+      "unit": "m",
+      "up_axis": "Y"
+    }
+  ],
+  "source_cad": {
+    "shaft": {
+      "step_sha256": "dbbe2f14d3892b9c7a8e1dfbb97bfc30fb6618a155a8de98d551bc7fd5509c3c",
+      "stl_sha256": "c68f4e940f33a18670b1d14ad18fb0ca77165c6667bf0fdc20032f18d081c5cd"
+    },
+    "hub": {
+      "step_sha256": "97d53a0de4ba60a9403e0bbba90567dbf175f04c3d3256f81555fccb313f8199",
+      "stl_sha256": "397e72a8c2242420846a171e18324c07f14cd12534d3fb46d9e46e7a6fb320c8"
+    },
+    "key": {
+      "step_sha256": "ef4efffa53388076eb29ffced52a7b0cb2c4d20931d36693191da6152bfed0fc",
+      "stl_sha256": "7c6e9159988e20e18f0769b6264c4b1db073d48ec05020f1631842b535d8cc72"
+    }
+  },
+  "protocol": {
+    "pose_count": 36,
+    "rotation_x_deg": [
+      0,
+      90,
+      180,
+      270
+    ],
+    "offset_z_um": [
+      -125,
+      -100,
+      -75,
+      -50,
+      0,
+      50,
+      75,
+      100,
+      125
+    ],
+    "local_label_counts": {
+      "clear": 5,
+      "boundary": 2,
+      "interference": 29
+    },
+    "evidence": "native B-rep Boolean intersection and analytic minimum clearance; static rigid geometry only",
+    "minimum_positive_analytic_clearance_margin_um": 25.0
+  },
+  "cross_platform_replay": {
+    "environment": "Ubuntu 24.04.5 LTS; Python 3.12.3; build123d 0.13.0; trimesh 5.2.2; NumPy 2.5.5",
+    "same_design_and_generator": true,
+    "categorical_labels_match": true,
+    "analytic_margin_max_delta_um": 0.0,
+    "max_brep_overlap_volume_delta_mm3": {
+      "shaft_overlap_volume_mm3": 1.8474111129762605e-13,
+      "key_overlap_volume_mm3": 5.115907697472721e-13
+    },
+    "protocol_digest_local": "e0d5a5b06ca872da9c6cda05def1b0d89e79d6c4dbfe0e1f6c03c9d1f1bb5957",
+    "protocol_digest_ubuntu": "396b8ebb5e95e4141ab904ce26c860f3baeef6c73216aeeea924be80b6011675",
+    "protocol_digests_equal": false,
+    "regenerated_glb_hashes_equal": {
+      "shaft": false,
+      "hub": false,
+      "key": true
+    },
+    "shaft_sampled_surface_distance_max_um": {
+      "local_to_ubuntu": 46.59479961072528,
+      "ubuntu_to_local": 62.23142497306942
+    },
+    "canonical_transfer_status": "VERIFIED",
+    "canonical_transfer_file_count": 5,
+    "surface_metric_limit": "vertex, edge-midpoint and triangle-centroid probes; not a certified Hausdorff bound",
+    "shaft_surface_distance_to_minimum_clearance_ratio": 2.4893
+  },
+  "web_format_support": "unverified",
+  "submission_rule": "Do not upload until the authenticated workspace input contract and contribution rules are confirmed; at most one contribution for this fixed source identity.",
+  "aeropyle_tested": false,
+  "simulation": false,
+  "physical_validation": false,
+  "package_archive_audit": {
+    "run_id": "keyed_shaft_assembly_package_audit_20261208_002",
+    "status": "PASS",
+    "archives_checked": 9,
+    "source_id_duplicate_groups": 0,
+    "source_hash_duplicate_groups": 0,
+    "asset_duplicate_groups": 0,
+    "candidate_warning_count": 0
+  },
+  "result_evaluator": {
+    "path": "../../scripts/evaluate_beta_keyed_assembly.py",
+    "test_path": "../../tests/test_beta_keyed_assembly.py",
+    "status": "IMPLEMENTED_AND_TESTED",
+    "metrics": [
+      "file_bytes",
+      "triangle_count",
+      "watertightness",
+      "winding_consistency",
+      "signed_volume",
+      "bounds",
+      "sampled_point_to_triangle_distance"
+    ],
+    "probe_cap_per_direction": 2048,
+    "target_face_cap": 10000,
+    "clearance_scale_um": 25.0,
+    "limitations": "Probe-based geometric screen only; not a certified Hausdorff bound, collision simulation, AeroPyle result or physical measurement.",
+    "test_count": 4,
+    "test_status": "PASS"
+  },
+  "evaluator_crossplatform_replay": {
+    "run_id": "keyed_assembly_evaluator_crossplatform_20261208_001",
+    "status": "PASS",
+    "environment": "Ubuntu 24.04.5 LTS; Python 3.12.3; NumPy 2.5.5; trimesh 5.2.2",
+    "transferred_files_verified": 7,
+    "elapsed_seconds": 1.9176962689962238,
+    "host_total_ram_mib": 31511.8,
+    "peak_child_rss_mib": 99.5,
+    "identity_control_sampled_max_um": 6.490272564593539e-13,
+    "identity_control_byte_reduction": 0,
+    "identity_control_triangle_reduction": 0,
+    "known_translation_control_um": 29.999762773513794,
+    "known_translation_exceeds_25um_clearance_scale": true,
+    "report_sha256": "a18bc8c58b382a758119529ecca822c863d31d1aef1b6f055126441c3b2f3637",
+    "scope": "Offline evaluator portability and control verification only; no AeroPyle optimization, simulation or physical validation."
+  },
+  "evaluator_additional_part_controls": {
+    "run_id": "keyed_assembly_evaluator_crossplatform_20261208_003",
+    "status": "PASS",
+    "superseded_attempt": "keyed_assembly_evaluator_crossplatform_20261208_002",
+    "environment": "Ubuntu 24.04.5 LTS; Python 3.12.3; NumPy 2.5.5; trimesh 5.2.2",
+    "transferred_files_verified": 8,
+    "elapsed_seconds": 1.7090642279945314,
+    "peak_child_rss_mib": 104.01953125,
+    "parts": {
+      "hub": {
+        "sha256": "e5cb81ef3f329405598ac43954c0be5f7fef2d2d827686613b533ff3a84be7a8",
+        "triangles": 1776,
+        "identity_control_sampled_max_um": 8.109830790756185e-13,
+        "byte_reduction": 0,
+        "triangle_reduction": 0
+      },
+      "key": {
+        "sha256": "ae9b621d54d1b18fc07be1f6ca653a5e62c64b23c882f68924a0cdb26a045dca",
+        "triangles": 12,
+        "identity_control_sampled_max_um": 0.0,
+        "byte_reduction": 0,
+        "triangle_reduction": 0
+      }
+    },
+    "report_sha256": "5ec6928c25b2b2367017398e1cd8ca3e6d8d519ed9691cb08635415e0a081347",
+    "scope": "Offline hub/key evaluator portability and identity controls only; no AeroPyle optimization, simulation or physical validation."
+  },
+  "aeropyle_result_evaluated": false
+}

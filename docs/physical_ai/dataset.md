@@ -1,6 +1,6 @@
 # Dataset specification: geometry, interaction and episodes
 
-Status: **PROPOSED** · 2026-12-02 · [Roadmap](README.md)
+Status: **PROPOSED** · 2026-12-08 · [Roadmap](README.md)
 
 ## Existing capability and required extensions
 
@@ -22,7 +22,7 @@ The thirteen families are box, hollow_rect, l_bracket, plate_with_holes, stepped
 - Original plus three optimization settings = up to **260 representations**, subject to the settings exposed by Greneta.
 - A new paired generator must jointly control shaft/socket clearance. Two independently generated parts do not automatically form a valid assembly.
 - Initial task budget: grasping, insertion and placement × 20 assets × 10 initial conditions = **600 attempts**. Shared assets reduce the unique-asset count. Count successful demonstrations, failures and timeouts separately.
-- These are proposed budgets, not completed datasets or contribution counts. Measure baseline cost and effect size before scaling.
+- These are proposed budgets, not completed datasets or contribution counts. The 600-attempt estimate is a ceiling for a later three-task study, not the first batch. Qualify one frozen task with the pilot gate below, then estimate cost and effect size before expanding.
 
 Small CAD parts alone do not represent large-scale 3D workloads. A subsequent set should include workbenches/assemblies, scenes with distinct assets and textured objects with documented provenance and rights. Label artificial subdivision and repeated-asset replication as stress workloads. Distinguish memory shared through instancing from growth in unique assets.
 
@@ -44,6 +44,46 @@ asset_id/
 Required fields include `asset_id`, `parent_asset_id`, generator/version/seed, license/source, unit scale, up axis, coordinate transforms, tessellation error, material properties with per-value provenance/uncertainty, mass/inertia calculation method, collision method, conversion tool/version/settings and input/output hashes. Reuse existing PartRecord and Brain evidence rules. Unknown or assumed friction/damping must not be encoded as measured zero.
 
 Episodes require asset/task/policy/simulator IDs, initial state, timestamps, RGB/depth/segmentation paths where available, q/qd/action, termination reason, success, contact metrics and seed. Missing sensors and unmeasured forces remain explicitly absent.
+
+## Instruction specificity and assembly precision
+
+For a paired-part task, store the high-level goal separately from execution
+constraints such as insertion axis, keyed orientation, approach direction and
+assembly order. Pair both instruction forms with the same asset identity,
+initial state and target transform so that task completion and instruction
+following can be measured independently. The [HuGEM preprint](https://arxiv.org/abs/2612.05026v1)
+uses paired goal and execution instructions for that controlled question.
+
+Define tolerances from the part design or application requirement. Record
+relative-pose error and signed clearance in physical units at fixed thresholds,
+including failures and infeasible outcomes. Prefer a margin or error curve to a
+single pass/fail point; [RoboBuilder](https://arxiv.org/abs/2611.41336v2)
+demonstrates why coarse placement success does not establish precision
+assembly. These fields are a proposed extension. The current clearance pilots
+contain synthetic geometry sweeps, not robot episodes or measured assembly
+performance.
+
+## Task qualification and transfer holdouts
+
+Recent benchmarks separate task feasibility, demonstration coverage and
+generalization evaluation. Before generating robot episodes, freeze a task
+card containing the goal, standardized initial/final states, independent
+completion evidence, permitted/prohibited actions, time budget and hashes for
+the environment and checker. Pilot at least 20 attempts across successful,
+failed, timed-out, reset and boundary conditions. Review label agreement
+against objective evidence before scaling; this project proposes 98% as the
+gate for episode collection. This is an adaptation of the [HandsOn task
+qualification protocol](https://arxiv.org/abs/2610.26765), not a completed
+validation of the Daedalus pilot.
+
+Keep a demonstration-backed core suite separate from evaluation-only asset or
+relation holdouts. Score task success and ordered stage progress independently
+so a single binary outcome does not hide partial completion. All compression,
+material and viewpoint derivatives of a CAD identity stay in its assigned
+split. A robot result without a measured or separately validated physical
+model remains simulation evidence only. The current keyed-shaft data is a
+static geometric clearance benchmark; it contains no demonstration or policy
+episode.
 
 ## Splits and statistical analysis
 
@@ -71,3 +111,126 @@ Separate debugging/tuning examples from a frozen final holdout. Use paired seeds
 ## Greneta evaluation and publication
 
 Distinguish automatic log collection from direct submission of source files. Confirm supported formats, upload scope and automation policy; submit only synthetic data with appropriate publication rights. Group identical APP/WEB inputs as cross-platform comparisons; contribution credit remains the organizer's decision. Retest fixes on the same reproductions and report both failures and successful cases. Research involving 3D Gaussian splatting does not establish 3DGS support in the Mesh/Texture beta.
+
+## Executed clearance dataset pilot, 2026-12-03
+
+The [downloadable pilot](gear-clearance-pilot-001.zip) pairs a seeded source STEP
+and two derived GLBs with six signed clearance labels (two passes, four
+failures), the virtual-pin protocol and its evaluator. The geometry generator
+produced the CAD record; a separate geometric sweep produced the task labels.
+All six rows share one part identity. The package demonstrates delivery and
+replay of labelled geometry. It has no independent test split or robot
+trajectory. A consumer pilot should hold out new CAD identities, reproduce
+labels using the supplied protocol and compare user decisions with and
+without the labels. Buyer demand and willingness to pay remain untested.
+
+For a separate robot imitation-learning release, record controller actions
+and time-aligned simulator observations or replayable states. Verify that
+an external loader can read one complete episode before scaling the run.
+[ManiSkill demonstration format](https://github.com/mani-skill/ManiSkill/blob/main/docs/source/user_guide/datasets/demos.md)
+
+## Cross-family clearance transfer, 2026-12-03
+
+The [flange case](flange-clearance-transfer-001.zip) uses the byte-identical
+gear-blank evaluator, nominal radial clearance and three lateral offsets.
+Only the CAD-derived pin radius changes. We selected the central bore of a
+previously generated flange before observing its clearance labels. The fine
+mesh returned +12.94, +2.95 and −17.05 µm; the coarse mesh returned −48.57,
+−58.56 and −78.55 µm in offset order (0, 10, 30 µm). The archive and all
+six mesh references passed integrity checks after transfer. These two CAD
+identities support a reproducible cross-family example. Statistical
+generalization and robot execution remain open questions.
+
+AssemblyBench evaluates physically plausible part motions, and RoboBuilder
+examines the precision of robotic assembly. Here the experimental variable
+is the mesh representation supplied to an otherwise fixed insertion test.
+[AssemblyBench, CVPR 2026](https://openaccess.thecvf.com/content/CVPR2026/papers/Li_AssemblyBench_Physics-Aware_Assembly_of_Complex_Industrial_Objects_CVPR_2026_paper.pdf) ·
+[RoboBuilder, November 2026 preprint](https://arxiv.org/abs/2611.41336)
+
+## Near-budget mesh comparison
+
+The [two-part replay package](clearance-comparison-001.zip) contains six
+GLBs, their pin protocols, a CPU evaluator and eighteen reference gaps.
+At comparable triangle counts (flange 3,792/3,800; gear blank 986/984,
+QEM/direct), the flange changed classification between methods at two of
+three offsets. The gear blank retained its classification at all three.
+The two CAD identities limit inference about other assemblies.
+
+The packaged sweep was replayed with NumPy 2.5.5 and trimesh 5.2.2 on
+Ubuntu x86-64 (CPython 3.12.3) and macOS arm64 (CPython 3.12.13). A clean
+Mac environment containing only those two packages reproduced the six GLB
+digests, all 18 signed gaps and their pass/fail labels.
+
+A post-hoc sensitivity audit sampled the gear insertion offset from 0 to
+30 µm in 0.5 µm steps. At the original three offsets, source, QEM and direct
+tessellation had identical binary labels. On the denser grid, the interpolated
+zero-gap offset was 18.968 µm for source and QEM, but 10.757 µm for direct
+tessellation. The direct mesh therefore changes the clearance boundary by
+8.211 µm despite matching those three sparse labels. The task-aware selector
+selected the 18,512-byte QEM mesh (34.4% fewer bytes than source) and rejected
+the 18,708-byte direct mesh for a changed clearance decision. This remains a
+synthetic rigid-geometry result, not a physical tolerance claim. The offset
+grid is exploratory and is preserved separately from the frozen protocol.
+The 61-point replay matched exactly at stored precision on macOS arm64 and
+Ubuntu 24.04.5 (CPython 3.12.3, NumPy 2.5.5, trimesh 5.2.2). See the
+[sensitivity record](gear_offset_sensitivity_001.json).
+
+## A closed mesh can still reverse an insertion decision
+
+[Download the flange experiment](flange-budget-001.zip) to replay eight
+QEM budgets against one 4,056-triangle source. Extract the archive and run
+`python sweep.py 2800.glb protocol.json`, then repeat with `3200.glb`.
+A positive signed gap indicates clearance during rigid axial translation.
+
+| Triangles | GLB bytes | Centered gap (µm) | Interpretation |
+| ---: | ---: | ---: | --- |
+| 4,056 | 73,916 | +18.89 | Source |
+| 1,328 | 24,524 | withheld | Two non-manifold edges |
+| 1,600 | 29,420 | −142.22 | Interference |
+| 2,000 | 36,620 | −42.92 | Interference |
+| 2,400 | 43,820 | −30.17 | Interference |
+| 2,800 | 51,020 | −14.89 | Interference |
+| 3,200 | 58,220 | +18.89 | All three source decisions preserved |
+| 3,600 | 65,424 | +18.89 | All three source decisions preserved |
+| 3,900 | 70,824 | +18.89 | All three source decisions preserved |
+
+The smallest passing file in this exploratory sweep saved 21.2% of the
+source bytes. The fixed pin offsets were 0, 10 and 30 µm. Other offsets,
+bolt holes and physical contact remain outside this test. Budget selection
+used the measured outcomes, so this case belongs in the development set
+for any future adaptive selection study.
+
+### Select a smaller mesh under fixed insertion decisions
+
+Extract the flange archive into a directory and run the following command
+there with NumPy and trimesh installed. Substitute the checkout path.
+
+```sh
+python /path/to/daedalus/scripts/select_clearance_mesh.py protocol.json source.glb [0-9]*.glb
+```
+
+The JSON report identifies the smallest candidate by file size among
+strictly smaller files with matching pass/fail signs, connected component
+count and Euler characteristic. Indexed faces must be watertight and
+consistently wound. Inputs share an aligned metre frame and the pin travels
+parallel to X. These checks cover the specified offsets only. The CLI
+returns status 2 and a null selection when all candidates are rejected.
+
+The selector measures each distinct candidate SHA-256 once per invocation.
+`requested_count` counts supplied paths, including unreadable files.
+`unique_file_count` counts distinct readable byte streams, including rejected
+meshes. `paths_by_sha256` preserves repeated requests in order within each
+group. The per-path `candidates` array retains individual failure reasons.
+A byte-level digest identifies a file representation. Count independent
+CAD designs by their parent identities when reporting dataset diversity.
+
+
+## Flange insertion replay audit — 2026-12-08
+
+The [expanded replay package](robot-flange-insertion-001.zip) contains a synthetic flange and fixed-pin insertion evaluator. An identity audit found that it is the same case already packaged in [flange-clearance-transfer-001.zip](flange-clearance-transfer-001.zip): source ID `flange-80642c957a`, source STL SHA-256 `14ce099d…e3062`, input GLB SHA-256 `7019f649…b486a`, control GLB SHA-256 `dcec933d…31d`, and the same pin radius and three offsets. Do not count or submit it as a second beta case. The newer package adds the source STL and a clearer lineage manifest; it is an offline replay bundle.
+
+The 4,056-triangle input is 73,852 bytes; the 1,376-triangle coarse control is 25,616 bytes. Their signed gaps are +12.943, +2.946, −17.054 µm and −48.566, −58.559, −78.549 µm, respectively, at 0, 10 and 30 µm lateral offsets. Both STL and STEP references are included with separate hashes. These labels come from rigid mesh geometry only; they are not optimizer results, a simulator episode or a physical insertion measurement. Prepare a different source identity and task before considering another WEB contribution.
+
+## Archive-level duplicate audit
+
+Run `python scripts/audit_dataset_duplicates.py <archive.zip> ...` before selecting a beta input. The read-only tool reports source IDs, source-file digests and exact mesh, CAD, buffer and texture asset matches across the supplied ZIPs. Exit status 1 means review the reported overlaps; the tool does not upload, extract or choose a canonical case. A unique mesh hash alone does not establish a distinct research task, so retain a human review of CAD identity and task semantics.

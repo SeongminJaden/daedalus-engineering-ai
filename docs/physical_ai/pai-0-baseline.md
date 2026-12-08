@@ -17,7 +17,7 @@ Reproduce the existing implementation and record the actual state of capabilitie
 
 ## Development tasks
 
-- [ ] Generate at least one example per family across all 13 families with `labelled=False`; preserve STEP, JSONL, seed and commit. Set `step_dir` explicitly: temporary STEP files are otherwise deleted.
+- [x] Generate at least one example per family across all 13 families with `labelled=False`; preserve STEP, JSONL, seed and commit. Set `step_dir` explicitly: temporary STEP files are otherwise deleted.
 - [ ] Run a small `labelled=True` batch only after checking Gmsh and CalculiX availability. Include failures, refusals and retries in the manifest.
 - [ ] Record OS, CPU, RAM, GPU, VRAM, driver, CAD/solver versions and runtime. The current user-specified environment is Ubuntu 24.04; plan support for both 24.04 and 26.04, validating 26.04 separately.
 - [ ] Confirm Greneta formats, batch allowances, valid contribution criteria, APP/WEB duplicate counting and final dates. Implement automated uploads only after the organizer permits them.
@@ -30,8 +30,8 @@ Reproduce the existing implementation and record the actual state of capabilitie
 
 ## Acceptance gates and counterexamples
 
-- [ ] The same seed and commit reproduce geometry parameters and stable asset IDs. Explain nondeterministic CAD file metadata separately.
-- [ ] All 13 families have either a successful result or an explicit refusal reason.
+- [x] The same seed and commit reproduce geometry parameters and stable asset IDs. Explain nondeterministic CAD file metadata separately.
+- [x] All 13 families have either a successful result or an explicit refusal reason.
 - [ ] Missing solvers, unknown properties and unsupported platforms cannot produce a passing result.
 
 ## Scope and limitations
@@ -40,4 +40,34 @@ This phase does not require buying a GPU or recomputing the entire dataset. The 
 
 ## Verification log
 
-No implementation or execution results exist for this phase yet. On completion, record the commit, environment, commands, input hashes, results/failures and artifact locations. Check items only when supported by execution evidence.
+The Ubuntu 24.04.5 workstation has executed 25 targeted beta tests and the
+documented geometry and texture controls. These cover the pilot collection
+pipeline. The 13-family baseline still requires a separate engine run.
+
+On 2026-12-03, the unlabelled engine import at source snapshot 25fd995
+required Pydantic and PyYAML. After installation, package initialization
+imported the embedding module and stopped at a missing PyTorch dependency.
+Generation never started. The seeded replay, per-family outcomes, labelled
+solver run and Ubuntu 26.04 validation remain open. Gmsh and CalculiX
+executables were absent from the tested shell's PATH. [Execution ledger](execution_log.md)
+
+Installing CPU PyTorch 2.15.0 resolved package initialization. Seed 20261203
+then reached STEP export. On the installed OCP build the analyzer encountered
+two binding incompatibilities during STEP readback. Corner-point access
+resolved the bounding-box conversion; topology counting still requires an
+available indexed shape-map implementation. No complete batch was produced.
+
+On Ubuntu, run `pai0_unlabelled_005` completed all 13 families with seed
+20261203 on snapshot 25fd995 plus the STEP analyzer and recognizer binding
+changes. Thirteen STEP files, JSONL and a hash manifest were retained. No
+solver labels were requested. The independent seeded replay is recorded below.
+
+Run `pai0_unlabelled_006` reproduced the 13 identifiers, JSONL bytes and
+all STEP DATA sections. The STEP headers differed only in timestamps. Both
+runs used the same patched source snapshot; the replay report records the
+analyzer and recognizer digests. Solver-labelled validation remains open.
+
+Ubuntu run `pai0_labelled_box_001` verified solver availability and generated
+one labelled box using Gmsh 4.15.2 and CalculiX 2.21. Coarse and fine meshes
+contained 1,075 and 2,424 nodes. The recorded fine-mesh mean tip deflection
+was −30.62 µm at −100 N. This is a simulated label for one case.

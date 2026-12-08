@@ -1,6 +1,6 @@
 # PAI-2 · Compression & fidelity
 
-Status: **PLANNED** · As of: 2026-12-02 · Depends on: PAI-1
+Status: **PLANNED** · As of: 2026-12-08 · Depends on: PAI-1
 
 [Full roadmap](README.md) · [Research basis](research.md) · [Dataset contract](dataset.md)
 
@@ -40,4 +40,6 @@ Rejecting an input outside Greneta's supported scope is not automatically a defe
 
 ## Verification log
 
-No implementation or execution results exist for this phase yet. On completion, record the commit, environment, commands, input hashes, results/failures and artifact locations. Check items only when supported by execution evidence.
+Offline selector evidence exists; Greneta evaluation and the phase acceptance gates remain pending. On the synthetic gear blank, the source and a 986-triangle QEM mesh produced the same clearance gaps on 61 offsets from 0 to 30 µm at 0.5 µm spacing. The grid matched exactly at stored precision on macOS arm64 and Ubuntu 24.04.5. A 984-triangle direct tessellation kept the same labels at the original three offsets but moved the interpolated zero-clearance boundary by 8.21 µm; the selector rejected it on the dense protocol. The QEM GLB was 18,512 bytes, 34.37% smaller than the 28,208-byte source. The targeted selector suite passed (2 tests). See the [frozen candidate](geometry_pilot_003.json), [sensitivity record](gear_offset_sensitivity_001.json) and [execution ledger](execution_log.md).
+
+This is a local Daedalus/QEM comparison on synthetic rigid geometry. It is not an AeroPyle optimizer result, simulator episode, physical tolerance measurement or robot insertion. The 0.5 µm grid is a secondary sensitivity audit; the primary package protocol remains frozen at 0, 10 and 30 µm. Keep the phase planned until supported formats, AeroPyle outputs, matched-byte comparisons and evidence gates are complete.

@@ -8,7 +8,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
-import shutil
+import io
 from pathlib import Path
 
 import numpy as np
@@ -20,6 +20,24 @@ def digest(path):
         return hashlib.file_digest(stream, 'sha256').hexdigest()
 
 
+def edges_are_paired(mesh):
+    """Return whether every undirected edge occurs exactly twice."""
+    faces = mesh.faces
+    if not len(faces) or faces.min() < 0 or faces.max() > np.iinfo(np.uint32).max:
+        return bool(mesh.is_watertight)
+    if len(faces) % 2:
+        return False
+    keys = np.empty(3 * len(faces), dtype=np.uint64)
+    for column in range(3):
+        a, b = faces[:, column], faces[:, (column + 1) % 3]
+        low = np.minimum(a, b).astype(np.uint64)
+        high = np.maximum(a, b).astype(np.uint64)
+        keys[column::3] = (low << 32) | high
+    keys.sort()
+    # Consecutive pairs must match, and neighboring pairs must be distinct.
+    return bool(np.all(keys[::2] == keys[1::2]) and np.all(keys[1:-1:2] != keys[2::2]))
+
+
 def collect(bundle: Path, result: Path, output: Path, *, job_id: str,
             tool: str, version: str) -> dict:
     bundle, result, output = map(Path, (bundle, result, output))
@@ -28,38 +46,49 @@ def collect(bundle: Path, result: Path, output: Path, *, job_id: str,
     if result.suffix.lower() != '.glb':
         raise ValueError('Only GLB results are supported')
     manifest_path = bundle / 'manifest.json'
-    manifest = json.loads(manifest_path.read_text())
+    manifest_bytes = manifest_path.read_bytes()
+    manifest = json.loads(manifest_bytes)
     source = bundle / 'visual.glb'
     if manifest.get('glb_sha256') != digest(source):
         raise ValueError('Source GLB does not match its manifest')
     if manifest.get('output_unit') != 'm' or manifest.get('output_up_axis') != 'y':
         raise ValueError('Source bundle must declare metre units and Y-up')
     source_mesh = trimesh.load_scene(source, process=False).to_mesh()
+    source_triangles = len(source_mesh.faces)
+    source_bounds = source_mesh.bounds.tolist()
+    del source_mesh
     # Capture the exact bytes subsequently parsed and stored, avoiding a changing
     # result file producing metadata for a different artifact.
     payload = result.read_bytes()
-    import io
-    mesh = trimesh.load_scene(io.BytesIO(payload), file_type='glb', process=False).to_mesh()
-    if not len(mesh.faces) or not np.isfinite(mesh.vertices).all():
-        raise ValueError('Result must contain finite, nonempty triangle geometry')
     report = {
         'schema_version': 1, 'job_id': job_id, 'tool': tool, 'tool_version': version,
         'source_id': manifest['source_id'],
-        'source_manifest_sha256': digest(manifest_path),
+        'source_manifest_sha256': hashlib.sha256(manifest_bytes).hexdigest(),
         'source_glb_sha256': manifest['glb_sha256'],
         'result_glb_sha256': hashlib.sha256(payload).hexdigest(),
         'source_bytes': source.stat().st_size, 'result_bytes': len(payload),
-        'byte_reduction_fraction': 1 - len(payload) / source.stat().st_size,
-        'source_triangles': len(source_mesh.faces), 'result_triangles': len(mesh.faces),
-        'source_bounds_m': source_mesh.bounds.tolist(), 'result_bounds_m': mesh.bounds.tolist(),
-        'result_watertight': bool(mesh.is_watertight),
-        'fidelity_evaluated': False, 'task_success_evaluated': False,
-        'runtime_measured': False, 'physical_validation': False,
-        'provenance_note': 'Tool/version/job ID supplied by operator; not service-verified',
     }
     output.mkdir(parents=True, exist_ok=False)
     (output / 'result.glb').write_bytes(payload)
-    shutil.copyfile(manifest_path, output / 'source_manifest.json')
+    (output / 'source_manifest.json').write_bytes(manifest_bytes)
+    try:
+        mesh = trimesh.load_scene(io.BytesIO(payload), file_type='glb', process=False).to_mesh()
+        del payload
+        if not len(mesh.faces) or not np.isfinite(mesh.vertices).all():
+            raise ValueError('Result must contain finite, nonempty triangle geometry')
+    except Exception as exc:
+        failure = dict(report, stage='parse_result', error_type=type(exc).__name__, error=str(exc))
+        (output / 'failure.json').write_text(json.dumps(failure, indent=2) + '\n')
+        raise
+    report.update({
+        'byte_reduction_fraction': 1 - report['result_bytes'] / report['source_bytes'],
+        'source_triangles': source_triangles, 'result_triangles': len(mesh.faces),
+        'source_bounds_m': source_bounds, 'result_bounds_m': mesh.bounds.tolist(),
+        'result_watertight': edges_are_paired(mesh),
+        'fidelity_evaluated': False, 'task_success_evaluated': False,
+        'runtime_measured': False, 'physical_validation': False,
+        'provenance_note': 'Tool/version/job ID supplied by operator; not service-verified',
+    })
     (output / 'report.json').write_text(json.dumps(report, indent=2) + '\n')
     return report
 

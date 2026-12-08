@@ -1,6 +1,6 @@
 # PAI-4 · Demonstrations & learning
 
-Status: **PLANNED** · As of: 2026-12-02 · Depends on: PAI-3
+Status: **PLANNED** · As of: 2026-12-08 · Depends on: PAI-3
 
 [Full roadmap](README.md) · [Research basis](research.md) · [Dataset contract](dataset.md)
 
@@ -20,8 +20,14 @@ Extend asset collections into trainable episodes with observations, actions and 
 - [ ] Synchronize RGB/depth, q/qd, actions, timestamps, instructions, success labels and asset/task/environment hashes. Pin the version of the selected training format, such as LeRobot.
 - [ ] Split source CAD identities and parameter families into train/validation/test before deriving compression, material or viewpoint variants; keep all derivatives in the same split.
 - [ ] Compare a fixed state-based controller, simple behavior cloning and a selected pretrained VLA adapter progressively. Do not pretrain a new VLA from scratch.
+- [ ] Keep demonstration-backed core tasks separate from an evaluation-only
+  asset/relation transfer suite. Report native task success and ordered stage
+  progress separately.
 - [ ] Randomize materials, friction, lighting, cameras, backgrounds and poses within justified ranges. Record seeds, correlations and distributions; retain failures and refusals.
 - [ ] Use three tasks × 20 assets × 10 initial conditions as the initial budget: 600 attempts, not 600 successful demonstrations. Scale only after measurement.
+- [ ] Qualify each new task with a frozen task card, independent completion
+  evidence and a reviewed pilot spanning success, failure, timeout, reset and
+  boundary conditions before scaling demonstrations.
 
 ## Deliverables
 
@@ -33,10 +39,14 @@ Extend asset collections into trainable episodes with observations, actions and 
 - [ ] Compression derivatives and material-scaled rows cannot leak between train and test.
 - [ ] Report performance on unseen geometries and parameter ranges separately from training cost.
 - [ ] Additional frames of the same asset are not counted as greater geometric diversity.
+- [ ] No demonstration, compression derivative or material/view variant of an asset identity appears in an evaluation-only split.
 
 ## Scope and limitations
 
-SimScale results apply to that paper's evaluated conditions. Do not present its numbers as reproduced Daedalus results.
+SimScale, HandsOn and PhyVisGen results apply to their papers' evaluated
+conditions. Do not present their numbers as reproduced Daedalus results.
+Synthetic-only policy training and sim-to-real transfer remain future
+hypotheses requiring separate hardware evidence.
 
 ## Verification log
 

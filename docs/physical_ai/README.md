@@ -1,6 +1,6 @@
 # Physical AI research and development roadmap
 
-**Reference date: 2026-12-02.** This document specifies a proposed research and implementation program. The phase specifications remain **PLANNED**; initial local preparation is recorded separately below. They are separate from the historical P0–P9 and numerical-analysis tracks. Publication of these specifications does not establish implementation or experimental completion.
+**Reference date: 2026-12-08.** This document specifies a proposed research and implementation program. The phase specifications remain **PLANNED**; initial local preparation is recorded separately below. They are separate from the historical P0–P9 and numerical-analysis tracks. Publication of these specifications does not establish implementation or experimental completion.
 
 ## Research objective
 
@@ -10,7 +10,9 @@ The initial application is rigid industrial manipulation: assembly parts, grippe
 
 **Research question:** Under which geometric, representational and task conditions can asset size be reduced without exceeding a predefined degradation in robot task performance?
 
-Compression ratio, runtime gains and learning benefits have not yet been measured in Daedalus.
+The literature review now includes recent precision-assembly and instruction-granularity work. The immediate dataset extension is to pair goal and execution constraints on the same assembly case and measure tolerance-conditioned outcomes. Tactile perception, robot demonstrations and policy learning remain later work, not current Daedalus capabilities.
+
+The 32 GB Ubuntu pilot measured CPU collection of synthetic GLBs at 327,680 and 1,310,720 triangles. Median peak RSS was 181.9 and 477.1 MiB, respectively. Identity collection preserves the input bytes. Measurements of AeroPyle optimization, robot task performance and policy learning remain pending. [Workstation procedure and timings](local_preparation.md#result-collection-on-the-32-gb-ubuntu-workstation)
 
 ## System architecture
 
@@ -92,3 +94,5 @@ When phase status changes, update the phase specification, `roadmap.json` and RE
 ## Initial implementation checkpoint
 
 A lightweight STL-to-GLB preparation tool and four targeted local tests are available. This partial implementation does not satisfy the PAI-0/1 acceptance gates. See [local preparation](local_preparation.md) and the [execution ledger](execution_log.md).
+
+The latest local dataset pilot is a synthetic keyed-shaft assembly with a 36-pose, tolerance-sensitive static geometry protocol. The offline package has no duplicate source IDs, source hashes or asset bytes across the nine archived cases checked. Its package, cross-platform replay, canonical input hashes and returned-mesh evaluator are documented in [local preparation](local_preparation.md#keyed-shaft-assembly-candidate-cross-platform-replay). The service has not been run with this package.

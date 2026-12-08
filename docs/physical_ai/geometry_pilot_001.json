@@ -1,0 +1,68 @@
+{
+  "batch_id": "geometry_pilot_001",
+  "stage": "pre_access",
+  "input_unit": "m",
+  "up_axis": "Y",
+  "cases": [
+    {
+      "case_id": "thin_wall_20261202_001",
+      "source_id": "hollow_rect_c0db1494b96a3484",
+      "input_path": "thin_wall_20261202_001/bundle/visual.glb",
+      "sha256": "7f477bafa765bcd6717351890d47dbe769738bb92355730aa8862ddcb7d9ad79",
+      "bytes": 1576,
+      "triangles": 32,
+      "checks": {
+        "axial_fractions": [
+          0.25,
+          0.5,
+          0.75
+        ],
+        "opening_yz_mm": [
+          29,
+          19
+        ],
+        "wall_mm": 0.5,
+        "geometry_control": "inner_face_shift_001/paired_sections_001.json"
+      }
+    },
+    {
+      "case_id": "nut_m6_001",
+      "source_id": "hex_nut_m6_001",
+      "input_path": "nut_m6_001/bundle/visual.glb",
+      "sha256": "942e80395722f6c96865f764e1b6c9d441555e85bb3712f3becf17112c8dda8b",
+      "bytes": 10476,
+      "triangles": 528,
+      "checks": {
+        "axis": "Y",
+        "center_xz_mm": [
+          0,
+          0
+        ],
+        "gauge_diameters_mm": [
+          5.9,
+          5.96,
+          6.02
+        ],
+        "baseline_clears": [
+          true,
+          true,
+          false
+        ],
+        "geometry_control": "coaxial_gauge_001.json",
+        "reference_bounds_m": [
+          [
+            -0.005773502867668867,
+            0,
+            -0.004999999888241291
+          ],
+          [
+            0.005773502867668867,
+            0.005200000014156103,
+            0.004999999888241291
+          ]
+        ],
+        "bounds_review_threshold_mm": 0.01
+      }
+    }
+  ]
+}

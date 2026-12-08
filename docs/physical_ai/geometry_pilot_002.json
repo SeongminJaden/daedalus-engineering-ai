@@ -1,0 +1,64 @@
+{
+  "batch_id": "geometry_pilot_002",
+  "stage": "offline_replay_duplicate",
+  "duplicate_checked_against": "flange-clearance-transfer-001.zip",
+  "cases": [
+    {
+      "case_id": "robot_flange_insertion_20261208_001",
+      "duplicate_of": "flange-clearance-transfer-001.zip",
+      "source_id": "flange-80642c957a",
+      "use_case": "Synthetic robotic flange insertion under lateral pin offset; geometric decision proxy only",
+      "source_stl_sha256": "14ce099d34f09a7f83aaa126cec019463456feddb5d2271c85e013c0b16e3062",
+      "source_step_sha256": "ba1eb964f3b5bd735832ec82a2924686d795bcb27f465602f18570c933dd32ab",
+      "input_path": "pai0_flange_web_20261208_001/archive/input.glb",
+      "sha256": "7019f64939b3fec929b214e792a019e1dc5b59d185a810e60947111ff7bb486a",
+      "bytes": 73852,
+      "triangles": 4056,
+      "unit": "m",
+      "up_axis": "Y",
+      "insertion_axis": "X",
+      "lateral_offset_axis": "Y",
+      "protocol": {
+        "pin_radius_m": 0.03876121267668535,
+        "offset_y_um": [
+          0,
+          10,
+          30
+        ]
+      },
+      "input_expected_gap_um": [
+        12.943181869971843,
+        2.9461289233964627,
+        -17.05387107660272
+      ],
+      "input_expected_passes": [
+        true,
+        true,
+        false
+      ],
+      "control": {
+        "sha256": "dcec933d13af65a968f4fbb4c9a882f140b06804a484f7bed25ba24d471db31d",
+        "bytes": 25616,
+        "triangles": 1376,
+        "expected_gap_um": [
+          -48.5663616048293,
+          -58.558707046962866,
+          -78.54922144728826
+        ],
+        "expected_passes": [
+          false,
+          false,
+          false
+        ]
+      },
+      "rights": "Apache-2.0",
+      "evidence": "synthetic_rigid_geometry; no physical insertion",
+      "web_format_support": "unverified",
+      "control_path": "pai0_flange_web_20261208_001/archive/control.glb",
+      "protocol_path": "pai0_flange_web_20261208_001/archive/protocol.json",
+      "source_stl_path": "pai0_flange_web_20261208_001/source.stl",
+      "source_step_path": "pai0_flange_web_20261208_001/archive/source.step",
+      "submission_rule": "Do not submit as a separate case: source, input, control and insertion protocol match flange-clearance-transfer-001.zip."
+    }
+  ]
+}

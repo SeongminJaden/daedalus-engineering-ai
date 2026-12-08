@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "dataset_id": "robot_flange_insertion_20261208_001",
+  "submission_status": "offline_replay_duplicate_do_not_submit",
+  "duplicate_of": "flange-clearance-transfer-001.zip",
+  "task": "Rigid axial insertion of a synthetic robot flange over a fixed pin, with lateral offsets.",
+  "data_kind": "synthetic_parametric_geometry",
+  "license": "Apache-2.0",
+  "source_id": "flange-80642c957a",
+  "source_stl_sha256": "14ce099d34f09a7f83aaa126cec019463456feddb5d2271c85e013c0b16e3062",
+  "source_step_sha256": "ba1eb964f3b5bd735832ec82a2924686d795bcb27f465602f18570c933dd32ab",
+  "source_step_note": "Separate CAD reference bundled with its own digest; the preparation manifest source_sha256 identifies source.stl.",
+  "unit": "m",
+  "up_axis": "Y",
+  "insertion_axis": "X",
+  "lateral_offset_axis": "Y",
+  "input": {
+    "file": "input.glb",
+    "sha256": "7019f64939b3fec929b214e792a019e1dc5b59d185a810e60947111ff7bb486a",
+    "bytes": 73852,
+    "triangles": 4056,
+    "linear_tolerance_mm": 0.002,
+    "angular_tolerance_rad": 0.1,
+    "reference_gaps_um": [
+      12.943181869971843,
+      2.9461289233964627,
+      -17.05387107660272
+    ],
+    "reference_passes": [
+      true,
+      true,
+      false
+    ]
+  },
+  "control": {
+    "file": "control.glb",
+    "sha256": "dcec933d13af65a968f4fbb4c9a882f140b06804a484f7bed25ba24d471db31d",
+    "bytes": 25616,
+    "triangles": 1376,
+    "linear_tolerance_mm": 0.002,
+    "angular_tolerance_rad": 1.0,
+    "reference_gaps_um": [
+      -48.5663616048293,
+      -58.558707046962866,
+      -78.54922144728826
+    ],
+    "reference_passes": [
+      false,
+      false,
+      false
+    ]
+  },
+  "protocol": {
+    "file": "protocol.json",
+    "sha256": "336855a0c6fca67af8e1a5ed605e9a5c76796e4b93d59fb84f8282731838ff6d",
+    "pin_radius_m": 0.03876121267668535,
+    "offset_y_um": [
+      0,
+      10,
+      30
+    ]
+  },
+  "evidence_limits": [
+    "All labels are computed from the supplied meshes.",
+    "No simulator task or policy evaluation was performed.",
+    "No physical insertion or tolerance-stack measurement was performed.",
+    "One CAD identity; not an independent train/test split.",
+    "Same source identity, input, control and insertion protocol as flange-clearance-transfer-001.zip; not a separate beta case.",
+    "AeroPyle has not processed either mesh; WEB GLB support remains unverified."
+  ]
+}

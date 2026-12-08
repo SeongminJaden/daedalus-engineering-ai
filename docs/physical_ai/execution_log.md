@@ -2,7 +2,7 @@
 
 ## Current checkpoint — 2026-12-02
 
-Durable checkout: `/Users/ruellelabs/Desktop/git/daedalus-engineering-ai`.
+Durable checkout: `repository root (absolute local path omitted)`.
 Use this checkout, not the historical `/tmp/daedalus-roadmap-20261202` copy.
 Local artifacts: `artifacts/beta/`; ignored by Git. Never store credentials,
 verification codes, personal inbox content or private host addresses in this log.
@@ -144,3 +144,2153 @@ one job at a time. Record peak host memory, swap, GPU memory, elapsed time,
 exit status and output integrity. Increase input size only after the previous
 job completes. Preserve any refusal or out-of-memory diagnostic. An 8 GiB
 swap partition is available; assess actual pressure before considering changes.
+
+## Ubuntu GPU inventory and thin-wall control — 2026-12-02
+
+After reboot, nvidia-smi reported a GeForce RTX 5060 Laptop GPU, driver
+595.99.02 and 8,151 MiB VRAM. The performance power profile persisted. The
+device falls below the published APP threshold of 16 GB VRAM.
+
+On Ubuntu, source snapshot 25fd995 and build123d 0.13.0 generated a hollow
+section measuring 120 × 20 × 30 mm with 0.5 mm walls. Under the run directory
+`~/daedalus-beta/thin_wall_20261202_001`, the analytic volume was
+5.88e-6 m³ and the GLB relative volume error was 1.1541e-7. The GLB SHA-256 was
+`7f477bafa765bcd6717351890d47dbe769738bb92355730aa8862ddcb7d9ad79`.
+This CPU round trip measures aggregate volume preservation. Local wall thickness,
+opening clearance and AeroPyle performance remain unmeasured. Next, measure the
+inner and outer cross sections against their CAD dimensions on this control.
+
+## Thin-wall cross sections on Ubuntu — 2026-12-02
+
+At 25%, 50% and 75% of the source GLB length, each axial plane intersected
+two closed polylines. Their Y and Z extents reproduced the 30 × 20 mm outer
+section and 29 × 19 mm opening. All four face offsets measured 0.500000082 mm.
+Maximum absolute error across the sampled dimensions was 8.35e-7 mm, within
+the 0.001 mm numerical acceptance threshold. The measurements apply to the
+three sampled planes of the uncompressed synthetic mesh.
+
+The initial trimesh path traversal required the optional NetworkX package.
+Direct inspection of the section entities verified endpoint closure with the
+existing environment. Per-plane dimensions and the input digest are preserved
+in the Ubuntu run directory as `cross_section_001.json`. Next, exercise the
+measurement on a perturbed copy with one displaced internal face and confirm
+that it detects the local dimensional change before scoring optimized meshes.
+
+## Single-face displacement control on Ubuntu — 2026-12-02
+
+A synthetic variant of the thin-wall GLB displaced the positive-Y internal
+face by −0.200 mm. After GLB serialization and reload, each of the three
+axial sections showed a 0.19999966 mm increase in the positive-Y wall offset
+and a corresponding decrease in opening height. The other three offsets
+matched the baseline exactly. Outer dimensions agreed within 0.001 mm.
+
+The variant and per-plane deltas are stored under
+`thin_wall_20261202_001/inner_face_shift_001/` on Ubuntu. Variant SHA-256:
+`eefa1668d5eb87bcd1ebf700b400e7fafef2f01ec232d63f6a06754782b82dff`.
+This control establishes sensitivity to a full-length planar displacement.
+A localized defect between sampled planes remains outside its coverage.
+Next, package the control and measurement as a repeatable paired evaluation
+with input digests and explicit reporting of missing or open section loops.
+
+## Paired section evaluation — 2026-12-02
+
+Run `python scripts/compare_beta_sections.py source.glb variant.glb` in the
+beta environment. The JSON report contains both input hashes, the source-fixed
+X coordinates, contour status, dimensions and variant-minus-source differences.
+The method assumes metre-scale GLBs aligned to a common frame. It measures
+axis-aligned contour envelopes at three planes.
+
+On Ubuntu the tool recovered the 0.19999966 mm wall offset change at all three
+planes of the displacement control. The report is stored alongside the variant
+as `paired_sections_001.json`. Three macOS controls exercised a missed plane,
+a filled cavity and an open side wall. Each produced its expected diagnostic.
+Next, evaluate a different feature family with an independently specified CAD
+reference before extending the beta case set.
+
+## CPU loader memory control — 2026-12-02
+
+On the 32 GB workstation, a fresh Python process loaded the 1,576-byte
+thin-wall GLB, counted 32 triangles and verified watertightness. GNU time
+reported peak resident memory of 86,060 KiB for the timed command. The
+monitor observed completion in 0.332 s including polling delay. Five
+host-wide snapshots (one before launch) recorded zero swap in use and
+15 MiB of GPU memory in use. These samples can miss short-lived peaks.
+
+The command, source hash, samples and exit status are preserved on Ubuntu at
+`thin_wall_20261202_001/memory_control_001/report.json`. This CPU loader run
+establishes the measurement procedure; AeroPyle startup and optimizer resource
+requirements remain unmeasured. Use one input per trial when beta access opens.
+
+## Unthreaded M6 nut envelope — 2026-12-02
+
+Ubuntu run `~/daedalus-beta/nut_m6_001` used the existing hex-nut builder
+with 10 mm across flats, 5.2 mm height and a 6 mm cylindrical bore. The
+reference volume, computed from six triangles minus the circular bore, was
+303.306674 mm³. The reimported STEP agreed within 1e-8 relative error.
+Tessellation at 0.01 mm linear and 0.1 rad angular tolerance produced a
+528-triangle, 10,476-byte GLB with volume 303.367608 mm³ (+0.0201%).
+The report preserves the STEP and GLB hashes in `reference.json`.
+
+This synthetic case introduces a curved bore in a faceted exterior. Threads
+and chamfers are omitted. No beta service or physical hardware interaction
+was exercised. Next, measure the mesh bore's minimum centered clearance
+against the 3 mm CAD radius before evaluating any optimized variant.
+
+## Centered bore clearance before optimization — 2026-12-02
+
+At 25%, 50% and 75% of the M6 envelope height, the shortest distance from
+the CAD axis to a segment of the inner GLB contour was 2.99906736 mm. The
+mesh therefore reduced the available radius by 0.933 µm relative to the
+3 mm CAD circle before optimization. The 126 circumferential stations on the
+base rim predict an apothem of 2.99906755 mm for a regular inscribed polygon.
+The measured and predicted radii differed by less than 0.000001 mm.
+
+Ubuntu evidence: `nut_m6_001/centered_bore_001.json`, with the source hash,
+plane positions as height fractions and per-plane measurements. This geometric
+baseline addresses a centered circular probe at three sections. Next, evaluate
+a deliberately coarser tessellation of the same STEP and quantify the change
+in triangle count, bytes and centered clearance against this baseline.
+
+## Coarse tessellation and centered clearance — 2026-12-02
+
+Reimporting the same M6 STEP with 0.10 mm linear and 0.6 rad angular
+tessellation tolerances reduced the mesh from 528 to 108 triangles and the
+GLB from 10,476 to 2,912 bytes (72.2% smaller). The bore retained 21 rim
+stations. Its minimum centered radius was 2.96649237 mm at each of the three
+sampled heights, a loss of 32.575 µm relative to the fine mesh. The measured
+radius agreed with the 21-sided regular polygon apothem within 0.00001 mm.
+
+The Ubuntu report `nut_m6_001/coarse_001/report.json` records the shared
+STEP hash, both GLB hashes, tessellation settings and per-plane measurements.
+This is a CAD tessellation control. Next, test a centered 5.96 mm cylindrical
+gauge against both meshes to determine whether this geometric difference
+changes the predicted fit in a rigid, coaxial insertion.
+
+## Full-height coaxial gauge control — 2026-12-02
+
+The straight axial sweep of a rigid circular gauge was evaluated against
+all triangles projected onto the XZ plane. Distances to projected edges
+include their endpoints; triangles containing the projected axis imply zero
+clearance. For a 5.96 mm gauge the signed radial margin was +19.067 µm in
+the fine M6 mesh and −13.508 µm in the coarse mesh. A 5.90 mm gauge cleared
+both representations; a 6.02 mm gauge intersected both. Ubuntu report:
+`nut_m6_001/coaxial_gauge_001.json`.
+
+The 5.96 mm diameter was selected after observing the two meshes to
+demonstrate sensitivity. This geometric classification assumes perfect
+alignment and rigid bodies. It provides no measured assembly success rate.
+For a prospective comparison, retain these three fixed diameters when the
+same source GLB is processed by AeroPyle, and report all outcomes.
+
+## Fixed manual pilot inputs — 2026-12-02
+
+[Batch manifest](geometry_pilot_001.json) identifies two distinct synthetic
+source GLBs and their dimensional controls. Input paths are relative to the
+Ubuntu beta workspace; control paths are relative to the case directory.
+Both file lengths and SHA-256 digests were checked against the preparation
+manifests. The displaced wall and coarse nut remain local sensitivity controls.
+
+Process the thin-wall case first. Record any import refusal as an outcome.
+For each returned GLB, preserve the bytes and job metadata before measuring
+paired sections or the three fixed gauges. Keep the source frame fixed and
+record any unit or orientation mismatch. No optimizer job has been submitted
+in this batch. Next, reproduce the M6 gauge evaluation through a repository
+command that can accept a returned GLB.
+
+## Reproducible M6 gauge evaluation — 2026-12-02
+
+Run `python scripts/evaluate_beta_gauges.py returned.glb` in the beta
+environment. The command reads the three diameters from the pilot manifest.
+Its JSON records the evaluated and reference hashes, mesh bounds, minimum
+axis distance and each signed radial margin. Triangle projection uses batches
+of 8,192 faces to bound intermediate array sizes.
+
+The macOS command reproduced all six Ubuntu control margins and clearance
+classifications from the preserved fine and coarse GLBs. Confirm common frame
+and intact geometry before interpreting a positive margin; a displaced mesh
+can leave the fixed axis unobstructed. Next, test whether the paired workflow
+flags a frame mismatch before interpreting a candidate's clearance.
+
+## Gauge frame screening — 2026-12-02
+
+The M6 evaluator now compares the candidate axis-aligned bounds with the
+verified source bounds before reporting clearance. A change greater than
+0.01 mm at any bound yields `review_bounds` and an empty gauge list. This
+pilot review threshold is an operator choice. Shape changes can also trigger
+review; identical bounds alone cannot establish registration.
+
+CLI controls retained the previous six classifications on the fine and coarse
+meshes. A 20 mm lateral translation and a 1,000-fold scale error independently
+triggered review. Next, apply the same unit and frame review when ingesting an
+actual beta output and retain its original bytes for inspection.
+
+## Collection-to-gauge rehearsal — 2026-12-02
+
+The macOS checkout received the preserved fine and coarse M6 controls from
+Ubuntu. Run `artifacts/beta/m6_ingestion_control_001` exercised the manual
+collection CLI followed by gauge evaluation directly on the archived result.
+The archived GLB and source manifest matched the input files byte for byte.
+The collector and gauge reports identified the same result SHA-256. All three
+signed margins matched the independently stored Ubuntu control report.
+The bounds review passed, and the 5.96 mm gauge still showed interference
+despite the mesh remaining watertight.
+
+The job identity explicitly records local CAD tessellation. Next, exercise
+the corresponding archive-to-section workflow on the displaced-wall control.
+
+## Collection-to-section rehearsal — 2026-12-02
+
+Run `artifacts/beta/wall_ingestion_control_001` archived the Ubuntu synthetic
+displaced-wall GLB and measured the archived bytes against its source. The
+collected variant matched the input byte for byte. The collector and section
+reports agreed on its digest. The complete three-plane JSON reproduced the
+Ubuntu report, including the 0.19999966 mm reduction in opening height and
+zero change in opening width at each plane.
+
+Both fixed pilot cases now have local archive-to-evaluation controls. Next,
+exercise the evidence path for a malformed or unreadable returned GLB,
+including retention of its original bytes and a machine-readable diagnostic.
+
+## Malformed result retention — 2026-12-02
+
+The collector now archives readable result bytes and the exact source manifest
+before decoding the result geometry. A decoder or empty-geometry failure
+produces `failure.json` with job identity, hashes, byte counts, stage and
+exception details; the CLI propagates the error. A regression control truncated
+a synthetic GLB to eight bytes and verified the original payload, its SHA-256,
+the manifest copy and the absence of a success report. Source trust checks
+still precede output creation. All 13 targeted CAD, asset and collection tests
+passed on macOS. This exercise used local data only.
+
+Next, exercise an interrupted or refused job with no downloadable output;
+such an event needs a separate record from a malformed file.
+
+## Interrupted worker with no output — 2026-12-02
+
+In `artifacts/beta/no_output_timeout_control_001` a local worker emitted a
+start marker and slept. A one-second timeout terminated and reaped the worker
+after 1.003 s of observed wall time. Its working directory was empty. The
+event record preserves the command, time limit, elapsed time, diagnostic
+digest and planned input digest. The input was never consumed. Both the
+service job ID and result hash are null. The saved log digest was recomputed
+after writing. This control applies only to local interruption reporting.
+
+Next, consolidate the fixed pilot inputs, collection commands and failure
+records into a short operator procedure for the first manual service run.
+
+## Manual pilot procedure — 2026-12-02
+
+The [operator procedure](local_preparation.md#first-manual-aeropyle-pilot)
+now connects input selection, one-job execution, resource observations,
+result preservation and case-specific measurement. It specifies how to
+record a service refusal, an unavailable build identifier and a returned
+file that fails decoding. All three documented CLI entry points accepted
+their help invocation on macOS. Service UI steps await access.
+
+Next, check the archived pilot inputs against the manifest using the
+operator's documented sequence from a fresh Ubuntu evaluation workspace.
+
+## Ubuntu operator rehearsal — 2026-12-02
+
+A fresh workspace at `~/daedalus-beta/operator_rehearsal_001` used copies of
+the current pilot manifest and three CLI scripts with the existing Ubuntu
+virtual environment. Both source GLBs matched their frozen digests before
+collection. The archived displaced-wall (1,620 bytes) and coarse-nut
+(2,912 bytes) results matched their local control inputs byte for byte.
+All three wall sections and all three coarse-nut gauge outcomes reproduced
+the stored controls. The workspace retains each archive and evaluation JSON.
+
+No service job was created. Next, extend pre-access preparation to a textured
+synthetic asset and evaluate texture preservation independently of geometry.
+
+## Embedded texture control — 2026-12-02
+
+Ubuntu run `~/daedalus-beta/texture_card_001` generated a 64 mm square
+two-triangle patch and a 64 × 64 RGB texture with coordinate ramps and
+alternating high-contrast cells. The GLB was 1,460 bytes, SHA-256
+`b0e999ec753f440954bc575b04da36f1be7903bcc38e6317d7547132bfde0d74`.
+Following the primitive's base-color material binding to its embedded PNG
+recovered every channel exactly across 4,096 pixels. The input image and
+decoded RGB bytes shared the digest recorded in the run report.
+
+This open surface is a separate texture control. It does not enter the
+closed-solid geometry pilot. Pixel equality establishes image preservation;
+UV placement, rendered appearance and optimizer behavior remain unmeasured.
+Next, hold the image and geometry fixed while changing UV orientation to
+check that a placement metric detects a change missed by image hashes.
+
+## UV placement sensitivity — 2026-12-02
+
+Ubuntu control `texture_card_001/mirror_u_001` replaced each U coordinate by
+1 − U. Bytes outside the UV array, including the embedded image, were identical.
+Two fixed barycentric probes per triangle sampled the nearest texel. All four
+probes detected the horizontal mirror. At the first point RGB changed from
+(196, 136, 0) to (56, 136, 255). The green channel, which depends on V alone,
+remained unchanged at all four points. The report retains both GLB digests,
+triangle indices, weights and sample values.
+
+This comparison assumes unchanged topology and uses no renderer. Next, anchor
+the same probes in surface coordinates so a triangle reorder cannot invalidate
+correspondence when comparing an optimized result.
+
+## Texture probes in surface coordinates — 2026-12-02
+
+Four probe positions were fixed in metres in the planar card's scene frame.
+At each point, solving for barycentric weights on the containing triangle
+and sampling the nearest texel reproduced the previous RGB measurement.
+Reversing the traversal order of the two faces preserved all four readings.
+The mirrored UV variant still changed all four readings with reversed order.
+Both GLB digests and the fixed coordinates are recorded in the Ubuntu file
+`texture_card_001/world_probes_001.json`.
+
+This test covers interior points on a planar surface. Next, switch the
+diagonal of the square while retaining the affine UV field, and test
+whether the probes remain stable after changing triangle connectivity.
+
+## Alternative triangulation of the texture card — 2026-12-02
+
+Replacing diagonal (0, 2) with (1, 3) in the GLB index buffer retained
+the original vertices, texture coordinates and embedded image. After loading
+the modified GLB on Ubuntu, each fixed surface point lay inside one triangle
+and reproduced its reference RGB triplet. The report and modified GLB are
+in `texture_card_001/diagonal_001`. This four-point result covers the
+planar card with an affine UV map. Next, package the original, mirror and
+alternative triangulation as regression inputs for a reusable probe evaluator.
+
+## Texture regression inputs — 2026-12-02
+
+The macOS checkout now holds the original, U-mirrored and retriangulated
+cards at `artifacts/beta/texture_regression_001`. Each GLB is 1,460 bytes.
+All three distinct file digests matched their Ubuntu reports. The decoded
+source PNG matched the recorded RGB digest. The local `regression.json`
+binds each file to four expected RGB triplets at shared positions in metres.
+The alternate triangulation expectations also matched its separate report.
+Next, run a reusable evaluator against these archived inputs, including a
+case with a missing base-color texture to exercise its diagnostic path.
+
+## Planar texture probe CLI — 2026-12-02
+
+Run `python scripts/evaluate_beta_texture.py regression.json candidate.glb`
+in the beta environment for the single-material planar card. The command
+reports the candidate digest, probe positions and nearest raw RGB texels.
+Across the original, mirrored and retriangulated files, all twelve readings
+matched the frozen Ubuntu expectations. An otherwise identical card exported
+without a texture returned `missing_texture_or_uv` and zero observations.
+The local evidence lives under `texture_regression_001/cli_evaluation_001`
+in the beta artifacts directory. The metric is limited to interior UVs and
+unique interior surface hits; it does not simulate lighting or filtering.
+Next, exercise the out-of-surface diagnostic and publish the probe positions
+and reference values alongside the operator procedure for this separate case.
+
+## Texture probe coverage diagnostics — 2026-12-02
+
+The repository probe manifest reproduced the four archived RGB triplets.
+A separate mixed-coverage run retained one interior observation and reported
+zero hits for two probes: one beyond the card edge and one 1 mm above the
+card plane. Neither missing observation received an RGB value. The report
+is preserved at `texture_regression_001/outside_surface_001/result.json`
+in the local beta artifacts directory. The operator procedure links the
+reference manifest and evaluator. Next, check whether UV or image resizing
+that changes color only slightly can be distinguished from a missing reading.
+
+## Texture downsampling control — 2026-12-02
+
+Box-filtering the synthetic image from 64 × 64 to 32 × 32 retained four
+measurable surface probes. Reloading the GLB confirmed the new image size and
+identical vertex positions, triangle indices and UV coordinates. At every
+probe, red and green differed from the reference by two 8-bit levels each;
+blue was unchanged. The mean absolute difference across the twelve measured
+channel values was 1.33 levels. This statistic describes only the four fixed
+points. The earlier off-surface control yielded missing observations.
+
+The local variant and signed per-channel deltas are stored under
+`artifacts/beta/texture_regression_001/downsample_box_001`. Next, ensure
+the texture case can be regenerated from source in a clean checkout.
+
+## Texture regeneration from source — 2026-12-02
+
+A standalone generator and explicit Pillow dependency now accompany the texture
+case. In an empty temporary directory on macOS, the generator reproduced all
+4,096 RGB pixels, the index, position and UV buffers, and all four reference
+probe colors. It used the existing beta Python environment. The encoded PNG
+buffer differed from the archived Ubuntu file, producing a different GLB hash.
+The frozen source digest remains unchanged. Next, run this generator on Ubuntu
+and compare its encoded output with the original Ubuntu artifact.
+
+## Ubuntu texture regeneration — 2026-12-02
+
+Running the repository generator on Ubuntu with Pillow 13.0.0 and trimesh
+5.2.2 reproduced both the source PNG and complete GLB byte for byte. The
+regenerated GLB under `~/daedalus-beta/texture_regenerated_001` matched the
+frozen SHA-256 in the texture probe manifest. Together with the macOS run,
+this establishes exact reproduction on the original workstation and matching
+geometry, UVs and decoded pixels across the two tested environments.
+
+Next, prepare the textured case for result collection by linking its original
+GLB and pixel reference to a source manifest accepted by the collector.
+
+## Textured source bundle and collection — 2026-12-02
+
+The texture generator now writes a source manifest linking the GLB, encoded
+PNG and decoded RGB8 pixels by SHA-256. It records pixel dimensions and the
+scene's unit and up axis. Ubuntu run `texture_source_bundle_001` reproduced
+the frozen GLB. The collector accepted the U-mirror control and preserved
+both its bytes and the source manifest byte for byte in
+`texture_archive_control_001`. Both files were 1,460 bytes with two triangles
+and identical bounds despite their different UV placement.
+
+Next, evaluate the archived result using the probe manifest on Ubuntu and
+link coverage and RGB differences to the collector's result digest.
+
+## Archived texture evaluation on Ubuntu — 2026-12-02
+
+The probe evaluator consumed the archived U-mirrored GLB. The candidate hash
+matched both the collector report and the retained result bytes. All four
+fixed positions returned their independently recorded mirrored RGB values.
+The signed changes relative to the original were (−140, 0, 255), (−4, 0, 255),
+(100, 0, −255) and (84, 0, 255), in manifest order. The report at
+`texture_archive_evaluation_001/comparison.json` records the job, both hashes,
+coverage and deltas. This completes the local texture collection rehearsal.
+Next, assess a combined curved-geometry and texture case with known UV seams
+to extend coverage beyond the planar card before beta access.
+
+## Curved UV seam control — 2026-12-03
+
+Ubuntu run `curved_seam_001` generated the open lateral surface of a cylinder
+with a 25 mm radius, 40 mm height and 32 facets around the circumference. The
+3,504-byte GLB retained 64 triangles and the original card's decoded RGB pixels.
+At the bottom of the longitudinal seam, two coincident vertices retained
+distinct U coordinates of 0 and 1. Maximum radial error at vertices was
+1.16e-9 m. The ideal inscribed polygon's mid-facet radial deficit is 0.1204 mm;
+this last value is an analytic prediction. The run report records the digests.
+
+Next, sample fixed positions on both sides of the seam and test whether a
+deliberately collapsed UV seam changes placement with the image held fixed.
+
+## Collapsed cylindrical UV seam — 2026-12-03
+
+Setting U from 1 to 0 on the two end-of-wrap vertices preserved the reloaded
+vertex positions, face indices and decoded RGB image. At two interior probes
+on the edited side, the red channel changed from 248 to 140 and from 252 to
+88. Two probes on the opposite side retained their original RGB triplets.
+The Ubuntu report at `curved_seam_001/collapse_u_001/report.json` preserves
+the source and variant digests, probe positions, weights and observations.
+The comparison uses fixed face correspondence. Next, evaluate the same points
+using a three-dimensional point-to-triangle lookup independent of face order.
+
+## Three-dimensional surface probe lookup — 2026-12-03
+
+The texture evaluator now solves barycentric coordinates in three dimensions.
+It requires a nondegenerate triangle, an interior hit and a reconstructed
+position within 1 nm of the supplied point. In the macOS rehearsal, both
+face orders reproduced all eight previously recorded RGB measurements on
+the original cylinder and its seam-collapse variant. The twelve planar-card
+control readings also matched their references. Reports and source digests
+are preserved in `artifacts/beta/curve_lookup_001/results.json`.
+
+The lookup assumes a shared coordinate frame. A surface displacement beyond
+the tolerance can leave a probe unobserved. Next, quantify missing coverage
+under a known surface displacement before interpreting appearance changes.
+
+## Geometric displacement and texture coverage — 2026-12-03
+
+A radial scale of 1.004 increased the nominal cylinder radius from 25.0 to
+25.1 mm. After export and reload, the UV coordinates and decoded texture
+were unchanged. All four original scene positions had zero interior hits.
+Applying the known radial scale to the probe coordinates restored four of
+four observations, each matching its original RGB triplet. This mapping
+uses the imposed control transform; its availability cannot be assumed for
+an optimizer output. Both sets of observations and file hashes are stored
+in `artifacts/beta/curve_lookup_001/radius_shift_001/report.json`.
+
+Next, consolidate observed coverage and per-channel changes into a paired
+texture report so unobserved probes remain visible in the denominator.
+
+## Paired texture coverage — 2026-12-03
+
+The optional reference argument on the texture CLI records observed pairs
+against all requested positions. The U-mirror control yielded four pairs
+out of four, reproducing all twelve signed channel differences. The untextured
+candidate yielded zero pairs out of four, with an explicit diagnostic at
+each position and no numerical color differences. Reports are retained in
+`texture_regression_001/paired_cli_001` under local beta artifacts.
+Next, verify mixed coverage in one paired report using partial surface loss.
+
+## Partial surface loss control — 2026-12-03
+
+Removing the second triangle of the two-triangle texture card left two of
+four fixed probes measurable. Both retained probes had RGB difference
+(0, 0, 0). Each probe over the removed triangle recorded zero hits and no
+color difference field; the source still provided all four reference colors.
+The macOS run stores the altered GLB and paired report in
+`artifacts/beta/texture_regression_001/partial_surface_001`. A zero color
+difference over the observed subset can thus coexist with missing coverage.
+Next, include these mixed-coverage expectations in automated regression tests.
+
+## Mixed-coverage CLI regression — 2026-12-03
+
+A regression test now generates the textured card in a temporary directory,
+removes one triangle and invokes the paired CLI. It checks probe order, all
+four reference RGB triplets, two measured pairs with zero differences, and
+two explicit misses without a color difference field. All 14 beta preparation
+and collection tests passed on macOS in 3.99 s. The test uses generated inputs
+and the repository probe manifest. Next, run the same suite against the
+Ubuntu source snapshot with the current beta changes in an isolated directory.
+
+## Isolated Ubuntu regression suite — 2026-12-03
+
+All 14 beta tests passed in 1.46 s on Ubuntu using the existing virtual
+environment. The initial clone of the saved Git bundle failed during parent
+object traversal. A fresh directory populated from a local Git archive of
+25fd995 and the current beta file changes supplied the tested source.
+The original workstation checkout was untouched. JUnit evidence is stored at
+`~/daedalus-beta/beta_suite_20261203_001/results.xml`. These tests exercise
+local preparation and collection; the vendor application was not executed.
+Next, inventory the pilot assets and their diagnostic controls for the beta
+feedback form, linking each claim to its recorded comparison.
+
+## Feedback evidence inventory — 2026-12-03
+
+The operator procedure indexes four synthetic cases by measurable feature,
+local sensitivity control and prospective service measurement. The archived
+section, gauge, mirror and seam reports were reread to check the reported
+effects. The inventory describes preparation for manual feedback. No vendor
+job or external feedback submission occurred. Next, assess the peak memory
+of a larger synthetic input on the 32 GB workstation to complement the
+existing 1,576-byte CPU loading baseline.
+
+## CPU memory control at 327,680 triangles — 2026-12-03
+
+On the 32 GB Ubuntu workstation, three fresh Python processes sequentially
+loaded a 5,899,072-byte synthetic icosphere GLB and checked watertightness.
+Each recovered 163,842 vertices and 327,680 triangles. GNU time reported
+peak RSS of 202,588, 202,492 and 202,636 KiB and elapsed times of 0.43, 0.41
+and 0.42 s. Generation ran outside the timed processes; filesystem caches
+were not reset. The source, digest and per-run timings are retained under
+`~/daedalus-beta/icosphere_memory_001`. These measurements cover CPU
+loading and topology checks. AeroPyle resource use remains unmeasured.
+
+Next, compare the collector's peak RSS on this input against single-file
+loading using an identity result, preserving the source hash and job label.
+
+## Identity collection at 327,680 triangles — 2026-12-03
+
+Three sequential fresh collector processes on Ubuntu archived the same
+5,899,072-byte GLB as source and result. Peak RSS was 247,384, 247,536 and
+247,432 KiB. Wall times were 0.49, 0.48 and 0.48 s. Median peak RSS exceeded
+the earlier single-file loading control by 44,844 KiB (43.8 MiB). This is a
+comparison of the complete commands, including parsing and topology checks.
+
+Each archived result retained the source digest, 327,680 triangles and zero
+byte reduction. The Ubuntu comparison under
+`icosphere_memory_001/collector_control_001` records each job ID, the input
+and collector hashes and the timing samples. Next, inspect collector object
+lifetimes for an opportunity to reduce peak memory while preserving checks.
+
+## Collector object lifetime control — 2026-12-03
+
+The collector now retains the source bounds and triangle count before dropping
+its source mesh reference, and releases the raw result payload after parsing.
+All 14 targeted tests passed on macOS. On Ubuntu, the same three identity
+jobs produced identical JSON reports and archived result hashes. Peak RSS was
+247,400, 247,448 and 247,320 KiB. The median fell by only 32 KiB, smaller
+than the within-series spread, so this experiment shows no meaningful peak
+RSS improvement. All three elapsed times were 0.48 s.
+
+The comparison is recorded in `icosphere_memory_001/collector_lifetime_001`.
+Next, measure RSS by collection stage to identify which operation accounts
+for the peak before making additional memory changes.
+
+## Collector stage memory trace — 2026-12-03
+
+A fresh Ubuntu process sampled its cumulative RSS high-water mark at Python
+line boundaries in the collector for the same 327,680-triangle identity case.
+Source decoding and scene conversion raised the mark from 84,616 to 130,840
+KiB; result decoding raised it to 136,856 KiB. Evaluating result watertightness
+raised it to 208,976 KiB, the largest observed increment (72,120 KiB).
+These increments are changes in the process high-water mark, not allocation
+sizes. The instrumented process peaked below the earlier uninstrumented CLI
+runs, so the difference between those totals remains unexplained.
+
+The per-line trace and collected identity result are under
+`icosphere_memory_001/collector_stage_001`. Next, repeat attribution using
+the normal CLI entry point and an external process-level peak measurement.
+
+## CLI memory attribution cross-check — 2026-12-03
+
+On Ubuntu, the unchanged collector CLI ran three sequential identity jobs on
+the same 327,680-triangle source. GNU time measured 247,376 KiB and 247,436 KiB
+for the two ordinary runs bracketing the traced run. In the traced CLI, both
+GNU time and the internal high-water sampler reported 247,600 KiB. The largest
+line-level increment, 72,068 KiB, occurred during the watertightness check.
+All three runs preserved the input digest and reported a watertight result.
+
+The trace hook, per-run reports and summary are under
+`icosphere_memory_001/cli_peak_001`. This confirms the stage attribution
+at the normal CLI peak. Next, check the edge counting semantics against
+open and nonmanifold controls before considering a lower-memory alternative.
+
+## Edge incidence controls — 2026-12-03
+
+An independent undirected edge counter agreed with trimesh 5.2.2 on five
+indexed triangle fixtures on Ubuntu. The tetrahedron passed; removing one
+face or duplicating one face of the closed tetrahedron failed. Reversing
+one tetrahedron face retained two incidences per edge and passed the
+watertight check while failing winding consistency. Two coincident triangles
+with identical winding also passed the watertight check. This last fixture
+has zero enclosed volume. A positive collector flag therefore cannot establish
+a usable solid. The vertices, faces, incidence histograms and library results
+are preserved at `~/daedalus-beta/edge_incidence_control_001/report.json`.
+
+Next, compare a compact sorted edge representation with this five-case
+reference and the larger icosphere before changing collector behavior.
+
+## Compact edge representation pilot — 2026-12-03
+
+On Ubuntu, a prototype packed two nonnegative 32-bit vertex indices into
+one 64-bit undirected edge key. Sorting the keys permitted an exact check
+for runs of length two. It matched the five stored fixtures and the
+327,680-triangle sphere. In six interleaved fresh processes, median peak RSS
+for loading and checking the sphere was 202,924 KiB with trimesh and
+138,976 KiB with packed keys (31.5% lower). Median wall times were 0.42
+and 0.37 s respectively. These measurements cover the standalone check;
+the collector still uses trimesh. The benchmark script and timings are at
+`~/daedalus-beta/packed_edges_pilot_001`. Next, compare the predicates on
+degenerate triangles, repeated indices and empty inputs, and define a library
+fallback for indices outside the packed range before considering integration.
+
+## Degenerate edge parity — 2026-12-03
+
+Ubuntu compared the unchanged packed-key prototype with trimesh 5.2.2 on
+706 indexed face sets. The collection included every ordered one-face tuple
+over three index values, every unordered pair of these faces with replacement,
+300 seeded multi-face samples, and one zero-face mesh with four vertices.
+All 705 nonempty cases agreed. The zero-face mesh returned true from trimesh
+and false from the prototype. The collector already rejects zero result faces
+before calculating topology. A general replacement should delegate empty
+meshes and indices outside the unsigned 32-bit range to the library.
+
+The seed, prototype digest and mismatch are recorded in
+`packed_edges_pilot_001/degenerate_parity_001.json`. Next, verify guarded
+integration through the normal collector CLI and measure end-to-end peak RSS.
+
+## End-to-end collector memory reduction — 2026-12-03
+
+The collector now checks edge incidence with sorted 64-bit keys. Empty face
+arrays and indices outside the unsigned 32-bit range use the library path.
+All 14 targeted tests passed on macOS. Six interleaved Ubuntu CLI runs used
+the same 327,680-triangle GLB and operator metadata. Median peak RSS fell from
+247,476 to 186,312 KiB (24.7%); median elapsed time fell from 0.48 to 0.43 s.
+All six reports agreed field for field, and each archived GLB matched the
+source digest. These figures cover Daedalus result collection on one input.
+AeroPyle itself has not been benchmarked. Evidence is under
+`icosphere_memory_001/collector_packed_001`. Next, add persistent regression
+fixtures for the guarded edge predicate before larger-scene measurements.
+
+## Persistent edge predicate controls — 2026-12-03
+
+Five parametrized incidence cases now cover open, closed, coincident and
+overrepresented edges, including four identical faces that would fool a
+pair-only check. Six additional cases supply both possible library results
+for empty, negative-index and above-32-bit inputs to verify delegation.
+All 25 beta tests passed on macOS in 3.74 s. The delegation fixtures test
+dispatch only; they do not allocate meshes with billions of vertices.
+
+Next, repeat the end-to-end Ubuntu comparison at the next icosphere
+subdivision, keeping one process active per run and bounding its runtime.
+
+## Collector scaling at 1,310,720 triangles — 2026-12-03
+
+The Ubuntu collector processed a 23,593,796-byte subdivision-8 icosphere.
+Six sequential fresh processes interleaved the library and packed-key paths.
+Median peak RSS fell from 734,144 to 488,560 KiB (33.45%); median wall time
+fell from 0.98 to 0.79 s. Generation was outside the timed runs. All six
+identity reports agreed and all archived results matched the source SHA-256.
+The input, reports, timing samples and summary are under
+`~/daedalus-beta/icosphere_memory_002`. These CPU measurements establish
+a second input scale for Daedalus collection; vendor service memory use
+remains unmeasured. Next, document the two measured scales together in the
+low-memory workstation procedure.
+
+## Low-memory operating points — 2026-12-03
+
+The operator procedure now places both end-to-end CPU collection measurements
+in one table. Recomputing each median from the Ubuntu per-run records confirmed
+181.9 and 477.1 MiB for the current collector. The procedure distinguishes
+these identity controls from the forthcoming APP trial. Next, validate all
+25 current beta tests on Ubuntu using the integrated collector and guarded
+edge regression cases.
+
+## Integrated Ubuntu regression suite — 2026-12-03
+
+All 25 targeted beta tests passed in 1.45 s on Ubuntu. A new source directory
+combined the 25fd995 archive with the current beta scripts, tests and manifests.
+The existing Python environment was reused. The run exercised the integrated
+collector and all eleven added edge predicate cases. The JUnit report is at
+`~/daedalus-beta/beta_suite_20261203_002/results.xml` (SHA-256
+`13c5ea7efa85f163adc53707de498a232942cb4e998781886eda7463cf2b8b40`).
+Next, assess whether an asymmetric mechanical case can exercise both feature
+clearance and texture placement in one optimizer input.
+
+## Combined asymmetric section and texture control — 2026-12-03
+
+Ubuntu run `asymmetric_textured_section_001` applied the synthetic RGB pattern
+to the displaced-wall hollow section using planar XZ texture coordinates.
+The resulting 2,428-byte GLB retained a 28.800 × 19.000 mm opening at each
+of three axial planes. Two fixed points on the outer positive-Y face returned
+RGB (40, 204, 0) and (192, 100, 255), matching direct lookup in the source
+image using the prescribed projection. The run report links the input and
+output hashes, measured sections and probe coordinates. Appearance coverage
+is limited to the two sampled points. Next, perturb only the UVs on this
+combined case and verify the geometry measurements stay invariant.
+
+## UV-only change on the asymmetric section — 2026-12-03
+
+On Ubuntu, reflecting U in the combined asset's texture coordinate buffer
+left all measured outer dimensions, opening dimensions and wall offsets
+unchanged at all three section planes. Both fixed surface probes remained
+measurable. Their signed RGB changes were (+172, 0, +255) and (−132, 0, −255).
+The report under `asymmetric_textured_section_001/mirror_only_001` links both
+sets of readings to the same GLB pair. Next, apply a geometry-only change
+with fixed UVs to check the complementary response.
+
+## Geometry-only change on the textured section — 2026-12-03
+
+Moving the positive-Y inner face inward by a further 0.100 mm changed only
+the position buffer. At each of three planes the opening height decreased
+by 0.09999983 mm and the positive-Y wall thickened by the same amount.
+Outer dimensions, opening width and the other three offsets were unchanged.
+Both fixed outer-face probes retained their reference RGB values. The Ubuntu
+report `asymmetric_textured_section_001/geometry_only_001/report.json`
+retains the hashes and paired observations. Together with the U-mirror
+control, this establishes separate sensitivity at the sampled features.
+Next, freeze the combined case's input hash and predeclared geometry and
+appearance readings for a prospective optimizer comparison.
+
+## Frozen combined-case reference — 2026-12-03
+
+The [combined-case manifest](asymmetric_section_001.json) records the actual
+2,428-byte GLB digest, all three section envelopes and four offsets per
+plane, and two fixed positions with expected RGB readings. Both independent
+perturbation reports identified the same source digest and reproduced every
+source reading in the manifest. The reference precedes any service run.
+Next, package the combined input with its collector source manifest and
+verify identity collection through both feature evaluators.
+
+## Combined-case identity collection — 2026-12-03
+
+Ubuntu run `asymmetric_identity_001` packaged the frozen 2,428-byte GLB with
+a collector manifest that includes the digest of its measurement reference.
+Identity collection retained the input hash and produced zero byte reduction.
+Re-reading the archived candidate reproduced every reference section at all
+three planes and both expected RGB triplets. All paired dimensional and color
+differences were zero. The archive retains the combined evaluation JSON.
+Next, test the case-selection path for an incorrectly paired source manifest
+before using the combined input in a manual beta job.
+
+## Cross-case manifest refusal — 2026-12-03
+
+The Ubuntu collector received the asymmetric section GLB alongside the planar
+card's source manifest in an isolated bundle. It exited with status 1 at the
+source hash check, before creating an archive. Both digests and the exact
+diagnostic are preserved in `asymmetric_manifest_mismatch_001/report.json`.
+This control covers a mismatch between the selected manifest and its source
+file. It does not establish the origin of a service-returned candidate.
+Next, check whether the texture comparison CLI catches a measurement reference
+belonging to a different source when the supplied GLB bundle is valid.
+
+## Measurement-reference identity — 2026-12-03
+
+The paired texture CLI previously read probe positions without checking the
+manifest's declared source digest. It now compares that digest with the
+evaluated reference before emitting a report. A CLI regression exercised a
+valid regenerated source, then changed only its declared reference digest;
+the second call exited unsuccessfully with a mismatch diagnostic and empty
+stdout. All 25 targeted beta tests passed on macOS in 4.26 s. Next, exercise
+the same refusal with the two real pilot manifests on the Ubuntu workstation.
+
+## Ubuntu reference pairing matrix — 2026-12-03
+
+The planar-card and asymmetric-section GLBs were each evaluated against both
+frozen measurement manifests. The two matched identity pairs reproduced all
+four and two reference colors respectively, with zero RGB differences. Both
+crossed pairs exited with status 2 and emitted the reference-hash diagnostic
+on stderr with empty stdout. The four source identities and outcomes are at
+`~/daedalus-beta/reference_matrix_001/results.json`. No service run occurred.
+Next, check whether the current research homepage and README make the
+low-memory hardware results and the limits of pre-access evidence discoverable.
+
+## Research navigation and evidence scope — 2026-12-03
+
+The project README and the research roadmap now link the CPU collector
+measurements to the workstation procedure. The homepage source already links
+the research roadmap. Both relative documentation paths and the destination
+heading were checked locally. The changes are in the working tree; public
+deployment has not been verified. Next, check the phase baseline specification
+against the current reproducibility records and identify unmet exit criteria.
+
+## PAI-0 baseline readiness audit — 2026-12-03
+
+The phase verification log now identifies the completed Ubuntu pilot work
+and the outstanding full-engine gates. An attempted unlabelled engine run
+stopped during package initialization, before output creation. Pydantic
+2.14.4 and PyYAML 6.0.4 were installed in the workstation venv; the remaining
+import failure was torch in the embedding module. No family result or refusal
+was attributed to this environment failure. Next, inspect package import
+dependencies and establish a reproducible CPU path for seed 20261203.
+
+## CPU engine import and STEP readback — 2026-12-03
+
+The CPU-only PyTorch 2.15.0 wheel enabled the normal dataset import.
+The first run reached STEP write/readback but failed converting Bnd_Box.Get's
+return value. Replacing it with CornerMin and CornerMax coordinates in an
+isolated analyzer run passed geometry extraction. The next failure was an
+unavailable TopTools_IndexedMapOfShape import in topology counting.
+Partial outputs remain in pai0_unlabelled_001 and pai0_unlabelled_002 on
+Ubuntu. Neither attempt completed the family batch. Next, verify the OCP
+indexed map API or a compatible topology-count implementation against known
+solid, face and edge counts before retrying.
+
+## Unlabelled CAD baseline across 13 families — 2026-12-03
+
+The installed OCP maps and shape casts were verified against their bound
+signatures. The analyzer counted one solid, six faces and twelve unique edges
+on a box. Two intermediate attempts stopped at adjacency-map and face-cast
+API differences. With compatibility paths in the analyzer and recognizer,
+the normal unlabelled engine completed 13 of 13 families in 1.3 s, with zero
+refusals. Ubuntu run `pai0_unlabelled_005` retained seed 20261203, the JSONL
+digest and individual hashes for thirteen STEP files. The source was 25fd995
+plus the local binding changes. Next, preserve the patch hashes and compare
+a second seeded run's records and stable IDs before closing reproducibility.
+
+## Seeded replay of 13 CAD families — 2026-12-03
+
+Ubuntu run `pai0_unlabelled_006` used seed 20261203 and the same patched
+25fd995 snapshot as run 005. Both produced thirteen parts without refusals.
+Part IDs, JSONL bytes and all thirteen STEP DATA sections matched. None of
+the complete STEP file hashes matched; replacing timestamp strings in the
+headers removed every remaining difference. The replay report records both
+modified module digests, which also matched the working-tree copies. This
+closes the unlabelled replay gate. Next, verify solver availability and run
+a small labelled case with explicit status for each attempted stage.
+
+## First solver-labelled baseline case — 2026-12-03
+
+Before installation, neither the Gmsh Python module nor the ccx executable
+was available. Installed Gmsh 4.15.2 in the project environment and Ubuntu's
+CalculiX 2.21 package. The engine's availability check then passed. A bounded,
+single-threaded box run with seed 20261203 produced one JSONL record and a
+persistent STEP with zero refusals. Solver labelling took 0.259 s. The
+reported mean tip deflection was −30.62 µm under −100 N, with a coarse/fine
+relative difference of 0.162%. The clamped-face peak stress remains mesh
+sensitive. Evidence is stored at `~/daedalus-beta/pai0_labelled_box_001`.
+Next, compare deflection with an independent rectangular cantilever reference
+using the actual dimensions, load direction and material from this run.
+
+## Analytical check of box tip displacement — 2026-12-03
+
+For part `box-5e9b9a190e`, the bending-only prediction was −30.029 µm.
+Including rectangular-section shear (factor 5/6) gave −30.992 µm. The
+simulated mean tip displacement of −30.615 µm differed by 1.95% and
+1.22%, respectively, relative to each analytical prediction. These
+comparisons concern displacement under a single static load. They provide
+no physical measurement of displacement or stress. The Ubuntu run directory
+contains `beam_reference_001.json` (SHA-256
+`b0b0311d7e4d3e9d3313c2118bf027ae6c71fd2d7adb4c5aa1df3ad72fcb4b90`).
+Next, measure peak resident memory and elapsed time for a bounded labelled
+case on the 32 GB workstation before increasing mesh resolution.
+
+## Memory measurement for one labelled box — 2026-12-03
+
+Run `pai0_box_memory_001` stopped during STEP analysis because the unpatched
+checkout could not convert the OCP bounding-box return type. Run
+`pai0_box_memory_002` used the patched checkout, one box, seed 20261203 and
+one thread for OpenMP and BLAS. GNU time recorded 644,196 KiB maximum RSS
+and 2.23 s elapsed, including interpreter startup. Maximum RSS is a process
+high-water mark and does not measure simultaneous whole-job memory. The
+output JSONL SHA-256 matched the earlier labelled baseline byte for byte.
+Both run directories were retained on Ubuntu. Next, measure whole-job
+peak memory across the mesher and solver using an isolated cgroup before
+testing a finer mesh. This measurement covers only the default box.
+
+## Memory-limited replay of the labelled box — 2026-12-03
+
+Ubuntu run `pai0_box_cgroup_001` completed the seeded box in a transient user
+service with a 4 GiB memory limit, swap disabled and a 90 s time limit. The
+kernel's cgroup v2 `memory.peak` read after solver return was 393,981,952
+bytes (375.7 MiB charged to the group). No memory-limit or OOM event occurred.
+The service ran for 2.236 s and reproduced the baseline JSONL digest. This
+was a warm-host run. Shared file-backed pages may be charged elsewhere, so
+the measured peak cannot establish a minimum machine RAM requirement.
+The systemd exit summary reported a conflicting 764.0K peak; the in-process
+reading and limit counters are retained in `metrics.json`. Next, run a paired
+mesh-refinement comparison under the same limit and compare tip displacement.
+
+## Paired box mesh refinement — 2026-12-03
+
+Run `pai0_box_refine_001` used the same archived STEP (SHA-256
+`e8c7208d8d99cd18dcdd102b528f47a3471e9c6264212b75eb28eaf91acaa170`),
+material and −100 N transverse load in two independent 4 GiB cgroups with
+swap disabled. Both runs called the mesher and solver directly. Timings
+below cover that call. Memory is the kernel group peak on a warm host.
+
+| Target (mm) | Nodes | Tip (µm) | Difference from shear-inclusive beam reference | Time (s) | Peak (MiB) |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 11.793 | 2,335 | −30.616 | 1.213% | 0.265 | 184.3 |
+| 8.108 | 6,124 | −30.639 | 1.139% | 0.593 | 230.1 |
+
+Refinement changed the predicted tip by 0.023 µm. Both meshes fit the
+limit. These two observations describe one synthetic beam. Next, prepare
+its surface GLB and evaluate dimensional fidelity against the CAD reference
+before any WEB optimizer submission.
+
+## Surface export of the solver-labelled box — 2026-12-03
+
+Ubuntu run `pai0_box_glb_001` verified the input STEP digest against the
+mesh-refinement experiment and exported its planar faces through STL to
+a metre-scale, Y-up GLB. The reloaded surface had 12 triangles and was
+watertight. Relative to the labelled box dimensions, signed extent errors
+along X, Y and Z were +10.76, −0.04 and +1.39 nm. Relative volume error was
++1.01 × 10⁻⁷. These are numerical export differences for a synthetic box.
+The GLB SHA-256 was
+`500482d0780e972b9a10e2ad710e42975b7d2a4c293e4023f2da145976e9570c`.
+The run retains the STL, GLB bundle and comparison JSON. This minimal mesh
+serves as a dimension and unit control for the WEB experiment. Next, pair
+it with a curved part from the seeded family batch and quantify surface
+approximation error at two tessellation tolerances before submission.
+
+## Curved surface control for the WEB baseline — 2026-12-03
+
+Run `pai0_shaft_glb_001` exported the seeded stepped shaft twice from the
+same STEP file. The angular setting was fixed at 1 rad. After reloading each
+GLB, we intersected the mesh with a plane halfway along each cylindrical
+segment. For each section we compared the CAD radius with the shortest
+distance from its axis to any section edge. Both surfaces were watertight.
+
+| Linear exporter setting (mm) | Triangles | Large radius deficit (µm) | Small radius deficit (µm) | Volume difference from CAD |
+| ---: | ---: | ---: | ---: | ---: |
+| 0.100 | 100 | 168.76 | 74.77 | −3.848% |
+| 0.002 | 284 | 22.10 | 9.79 | −0.507% |
+
+Both linear settings underestimated the measured maximum inward error on
+the larger section. Run-local comparison.json retains the STEP and GLB
+digests. Use the fine GLB as the frozen optimizer input and measure future
+outputs against both that file and the analytic radii. Next, verify a
+section comparison on the unchanged fine GLB and the coarse positive
+control before interpreting any optimizer-induced change.
+
+## Directional section controls for the stepped shaft — 2026-12-03
+
+Run `pai0_shaft_sections_002` verified both archived GLB digests and measured
+the radius on 720 common rays per segment midpoint (0.5° spacing).
+Reloading the fine GLB gave zero difference on every ray. For the coarse
+GLB, signed differences from the fine input ranged from −168.76 to +19.01 µm
+on the larger section and −74.77 to +8.42 µm on the smaller section.
+Root-mean-square differences were 110.60 and 49.00 µm respectively. Positive
+values indicate rays where the coarse polygon extends beyond the fine
+polygon. The reported extrema are sampled at the stated angular spacing.
+
+Run 001 stopped on an unavailable Shapely import. Run 002 used NumPy for
+ray–segment intersection and retained the script and results on Ubuntu.
+Next, package the fine shaft input with its STEP digest, axial stations,
+angular sampling convention and baseline results for manual WEB evaluation.
+
+## Frozen stepped-shaft WEB evaluation packet — 2026-12-03
+
+The Ubuntu archive `pai0_shaft_web_packet_001/stepped_shaft-699591d894.zip`
+contains one candidate input GLB, the coarse control, the source STEP and
+record, the two baseline comparisons, the section protocol and a checksum
+list. Only the GLB under `input/` is designated for manual submission.
+The protocol fixes both X stations and 720 directions in each YZ plane.
+The 9,148-byte archive passed a ZIP integrity check and every listed
+SHA-256 matched after reopening. Archive SHA-256:
+`8984752c902d5c64fc7f3aad3a3a5fb4aa8273b419310b38bbb1aefe56998e1c`.
+No WEB submission occurred. Next, exercise candidate ingestion with this
+packet and the coarse control in an isolated local results directory.
+
+## Manual-result collector rehearsal for the shaft — 2026-12-03
+
+Ubuntu run `pai0_shaft_ingest_001` verified the frozen archive digest and
+passed two controls through the collector. The identity case retained
+6,116 bytes and 284 triangles. The coarse case retained 2,812 bytes and
+100 triangles. Both reports indicated paired edges. The SHA-256 of each
+saved result matched both the supplied GLB and its collector report.
+These are local controls. The change in file size is a consequence of
+tessellation and provides no estimate of AeroPyle performance.
+
+The packet lacks the original source manifest required by the collector.
+This rehearsal recovered that manifest from the fine export directory and
+verified its input digest. Next, produce a self-contained packet revision
+and repeat ingestion using only files inside that archive.
+
+Revision `pai0_shaft_web_packet_002` includes the original manifest under
+reference/source_manifest.json. The 9,956-byte ZIP has SHA-256
+`d9134080a21df071fb1aeeade6860b206c37c0e50e69a6cb0a1344e485d4f9c1`.
+All archived checksums passed. The collector reproduced the coarse digest
+and 100 triangles using only inputs from the reopened archive. Next,
+apply the radial metric to the stored collector artifact via a reusable
+candidate-path interface and compare with the archived control values.
+
+## Candidate-path radial evaluation — 2026-12-03
+
+Ubuntu run `pai0_shaft_metric_001/compare.py` accepts a packet, collector
+report and candidate GLB. It checks both GLB digests against the report,
+reads the stations and angles from the packet and records signed extrema
+and RMS in micrometres. It rejects missing or ambiguous radial intersections.
+The stored identity candidate reproduced zero on both sections. For the
+stored coarse candidate the largest absolute discrepancy across six metrics
+versus the archived control was 4.3 × 10⁻¹⁴ µm. Both checks used previously
+collected synthetic controls. Next, verify refusal on a switched candidate
+and on a missing section, then freeze the evaluator with its control inputs.
+
+## Shaft evaluator refusal controls — 2026-12-03
+
+Ubuntu run `pai0_shaft_refusals_001` paired the identity report with the
+coarse GLB. The evaluator stopped at the digest check. A second control
+translated the identity mesh by +1 m along X and supplied a matching
+synthetic report. Evaluation reached the section stage and rejected the
+missing intersection. Neither refusal emitted a numerical result. Both
+unmodified positive inputs still produced two section measurements.
+The evaluator, frozen input packet, candidates, reports and check outcomes
+are retained in shaft-evaluator.zip (SHA-256
+`e2a1b29d86549e9c84e002674d812fb69bb116414ed607aebd24e58819c3407b`).
+All archive member checksums passed. Next, use the known shaft radii to
+construct a clearance control whose pass/fail threshold falls between
+the fine and coarse section measurements; record the sampling assumptions.
+
+## Section clearance discrimination control — 2026-12-03
+
+Ubuntu run `pai0_shaft_clearance_001` applied a virtual coaxial circular
+bore with radius equal to the CAD section radius plus 25 µm. We selected
+a 70 µm upper clearance threshold using the previously observed range to
+exercise both outcomes. It has no manufacturing or acceptance authority.
+At each cylindrical segment midpoint, every cut edge contributed its
+nearest point and both endpoints to the radial extrema. Axial coverage
+is limited to those two planes.
+
+Minimum gaps rounded to 25.00 µm for all four sections. Maximum gaps
+were 47.10 and 34.79 µm on the fine GLB, versus 193.76 and 99.77 µm on
+the coarse control, in large-to-small section order. Both fine sections
+fell within the synthetic 0–70 µm interval and both coarse sections
+exceeded it. This is a local geometric sensitivity check. Next, add an
+independent curved family with a bore and freeze its clearance criterion
+before comparing candidate tessellations.
+
+## Prospective virtual-pin clearance on a gear blank — 2026-12-03
+
+Run `pai0_gear_bore_001` fixed the virtual pin radius at the CAD bore
+radius less 25 µm before either GLB export. The protocol required
+nonnegative minimum radial clearance at both the disc and hub midpoints.
+Each mesh yielded two closed contours per plane. We measured the minimum
+axis-to-edge distance on the inner contour and subtracted the pin radius.
+
+The 156-triangle export gave −538.94 µm and the 732-triangle export gave
+−20.24 µm at both stations (rounded). Both failed despite positive nominal
+CAD clearance. This is interference in the tessellated cross-sections,
+before optimization. The 732-triangle GLB cannot serve as a passing input
+for this task. The protocol, STEP and GLB digests and unrounded values are
+retained on Ubuntu. Next, keep the pin and criterion fixed, tighten the
+angular tessellation setting and measure whether the source GLB passes.
+
+## Passing gear-blank source for the pin control — 2026-12-03
+
+Ubuntu run `pai0_gear_bore_002` reduced angular tolerance from 1.0 to
+0.1 rad at the same 0.002 mm linear setting. STEP and protocol digests
+matched run 001. Remeasuring the 732-triangle GLB reproduced −20.24 µm
+minimum radial clearance at both stations. The 1,512-triangle GLB
+(28,208 bytes) gave +18.97 µm at both, passing the frozen section criterion.
+Both surfaces were watertight. The passing input digest is
+`439c1dd2e7e14cbc21f2a649101caf2f98efcaf96aef3aa76d4c00258a62ee32`.
+This establishes a local source control for two axial stations. Next,
+extend the clearance test over the complete bore length, including its
+entrance, shoulder transition and exit, before making an insertion claim.
+
+## Continuous coaxial pin sweep through the gear blank — 2026-12-03
+
+Ubuntu run `pai0_gear_axial_001` checked every triangle across the
+35.822 mm axial extent, including end faces and the shoulder. For a rigid
+circular pin translated along the X axis, the swept volume is a cylinder.
+The minimum radius of each triangle is the distance from the origin to its
+filled YZ projection. We checked the interior and edges of each projection
+and exercised the evaluator on an axis-crossing triangle and a degenerate
+projection with a known 2-unit offset. Both GLB digests matched run 002.
+
+With the frozen 19.382398 mm pin radius, the 1,512-face model retained
+18.97 µm minimum radial clearance throughout the sweep. The 732-face
+control had 184 faces entering the swept cylinder, with 20.24 µm maximum
+radial interference. This geometric result assumes perfect coaxial alignment
+and rigid surfaces. Next, freeze the two inputs and sweep evaluator for
+post-optimization comparison, with a lateral-offset control to check
+sensitivity to misalignment.
+
+## Lateral-offset control and frozen bore evaluation packet — 2026-12-03
+
+Ubuntu run `pai0_gear_offset_001` translated the pin axis in +Y while
+keeping its radius and direction fixed. At offsets of 0, 10 and 30 µm,
+the passing input gave minimum signed gaps of +18.97, +8.97 and −11.03 µm.
+The coarse control gave −20.24, −30.24 and −50.24 µm. Both zero-offset
+measurements reproduced the previous full-length sweep. The sign change
+on the fine input demonstrates sensitivity to imposed lateral displacement
+in this fixed direction. No contact forces or physical insertion were measured.
+
+The verified archive gear-sweep.zip includes both meshes, the source
+manifest, protocol, candidate-path evaluator and control results. Archive
+SHA-256: `73c7bc15c30e74acdb02a71d6a3ba37d90e43a532469d50eec05f8baa96aed83`.
+Next, test a candidate with a blocked bore to verify detection of an
+interior obstruction that midpoint-only gauges would miss.
+
+## Interior obstruction missed by midpoint gauges — 2026-12-03
+
+Ubuntu run `pai0_gear_obstruction_001` placed a separate closed 1 mm-radius
+icosphere on the bore axis between the disc and hub midpoints. After GLB
+export and reload, both midpoint contour vertex sets matched the passing
+source to 12 decimal places in metres. Their positive clearance therefore
+survived this perturbation. The full-length sweep detected the obstruction
+at all three lateral offsets. Its minimum axis-to-surface distance was zero
+in each case; subtracting the pin radius yields −19.382398 mm. This metric
+indicates intersection and does not estimate mechanical penetration depth.
+The synthetic inclusion, construction script and comparison are retained
+on Ubuntu. Next, compare with a connected inward protrusion to determine
+whether component count alone could explain the observed detection.
+
+## Connected bore-wall protrusion control — 2026-12-03
+
+Ubuntu run `pai0_gear_connected_001` subdivided a bore-wall triangle and
+displaced the tip of the new patch radially inward by 100 µm between the
+two prescribed stations. After GLB reload, the mesh remained a single
+connected body with paired edges and consistent winding. Measured minimum
+clearance at both midpoints remained +18.97 µm. The full-length centered
+sweep returned −80.36 µm. Thus the two local section gauges and a component
+count would have missed this synthetic defect. The script, candidate and
+results are preserved under the run ID. Next, prepare a compact case index
+linking input hashes, frozen controls and expected outcomes so the operator
+can select distinct WEB cases when access opens.
+
+## Operator index for three seeded cases — 2026-12-03
+
+Added exact workstation paths, input digests, evidence artifacts and
+expected local outcomes to the seeded mechanical geometry section of
+`local_preparation.md`. Rehashed the three GLBs and both evaluator archives
+on Ubuntu. The three input hashes are distinct and match their original
+records. The existing thin-wall pilot remains first in the manual protocol.
+Next, verify that these indexed files are accessible from the machine used
+for the browser session and preserve their digests across that transfer.
+
+## Flange transfer and downloadable dataset — 2026-12-03
+
+Ubuntu run pai0_flange_transfer_001 applied the frozen gear evaluator to
+flange-80642c957a and produced six labelled rows. The dataset specification
+records all six outcomes. On the Mac we verified the archive digest, every
+referenced mesh digest and evaluator byte identity with the gear pilot.
+Next research increment: compare a standard mesh simplifier with source
+tessellation at matched triangle budgets; retain measured bytes and clearance
+labels, then use the same protocol on the first eligible WEB output.
+
+## QEM target shortfall on the flange — 2026-12-03
+
+Ubuntu run `pai0_flange_qem_001` requested 1,376 triangles from the
+4,056-triangle fine source with fast-simplification 0.2.0 (default
+aggressiveness 7). The exported QEM mesh contained 3,792 triangles; the
+matched-budget assertion failed. A target sweep of ±10 faces and a small
+scale/aggressiveness diagnostic did not reach the requested count.
+The original 73,852-byte GLB gave +12.943 µm centered clearance.
+The 68,948-byte QEM output gave −0.163 µm centered clearance and
+−10.160 µm at a 10 µm offset. The 25,616-byte direct tessellation had
+1,376 triangles and −48.566 µm centered clearance. These three outputs
+do not establish a matched-budget ranking. The near-zero centered QEM
+result needs an independent geometric check. The input digests, achieved
+counts, output hashes and all three offsets are in actual_counts.json.
+Next, independently verify the limiting facet and coordinate precision,
+then seek a direct CAD tessellation matching the achieved QEM count.
+
+## Independent witness for centered QEM interference — 2026-12-03
+
+Ubuntu run `pai0_flange_qem_witness_001` rehashed the archived GLB and
+minimized axis distance on every unique edge using 60-digit decimal
+arithmetic. Edge 859–869, shared by faces 930 and 3122 in the loaded mesh,
+reached a signed gap of −0.163085981089 µm at edge fraction 0.545227.
+The witness agrees with the triangle sweep within 10⁻⁷ µm. Both edge
+endpoints round-trip exactly through float32; the combined one-ULP spacing
+of their transverse coordinates is 0.00417 µm. This confirms overlap in
+the stored geometry. It supplies no tolerance estimate for machining,
+physical alignment or the source CAD. Next, vary direct tessellation
+settings to seek 3,792 triangles and report the nearest attainable count
+if the count changes in larger steps.
+
+## Near-budget flange comparison — 2026-12-03
+
+Run `pai0_flange_budget_001` sampled 81 angular settings from 0.1000 to
+0.1160 rad in 0.0002 rad steps with linear tolerance fixed at 0.002 mm.
+The closest observed direct tessellation had 3,800 triangles at 0.1066 rad,
+eight above the QEM output (0.21%). It occupied 69,240 bytes versus 68,948
+bytes for QEM. At 0, 10 and 30 µm offset the direct mesh gave signed radial
+gaps of +11.254, +1.255 and −18.745 µm; QEM gave −0.163, −10.160 and
+−30.159 µm. The first two pass/fail labels differed. This is a near-budget
+comparison for one CAD identity and a discrete settings grid. The run
+retains the grid, selected GLB and digests. Next, repeat the near-budget
+comparison on the gear blank to test whether the label changes transfer.
+
+## Gear-blank replication at comparable mesh budgets — 2026-12-03
+
+Ubuntu run `pai0_gear_budget_001` applied the same QEM implementation to
+the frozen 1,512-face source. A request for 732 triangles produced 986
+(18,512 bytes). The nearest sampled direct CAD export had 984 triangles
+(18,708 bytes) at 0.1535 rad and 0.002 mm. The selection criterion was face
+count alone. Signed gaps at 0, 10 and 30 µm offset were +18.966, +8.968 and
+−11.032 µm after QEM, versus +10.757, +0.757 and −19.243 µm after direct
+tessellation. Both methods gave the same three binary labels. QEM retained
+the fine source gaps to the precision reported. The flange label reversals
+therefore did not recur on this second identity. The workstation report
+retains the input and output hashes, grid and full precision results.
+Next, bundle both comparative cases with their baselines and replay the
+labels from the packaged files before publishing a cross-case summary.
+
+## Two-part comparative dataset replay — 2026-12-03
+
+Ubuntu run pai0_clearance_comparison_001 verified the six input digests,
+packaged the evaluator and protocols, extracted the new ZIP and reran all
+six meshes. All 18 gaps reproduced the reference values exactly on this
+workstation. The Mac copy passed SHA-256 verification. The dataset
+specification links the archive and gives the cross-case outcome. Next,
+capture dependency versions and replay the archive in a clean environment
+to distinguish same-host reproducibility from portability.
+
+## Independent macOS arm64 replay — 2026-12-03
+
+Verified archive SHA-256 before extraction and executed its evaluator in
+isolated Python mode from a fresh Mac virtual environment. Ubuntu used
+CPython 3.12.3; macOS used 3.12.13. Both used NumPy 2.5.5 and trimesh 5.2.2.
+All six file hashes, the three offset values per mesh and all 18 clearance
+signs agreed. The maximum absolute signed-gap difference was 0 µm at the
+stored JSON precision. This covers replay of frozen meshes. Regeneration
+from CAD and performance on independent CAD identities are separate tests.
+Next, derive a preregistered held-out CAD seed and evaluate it without
+tuning offsets or selecting geometries by outcome.
+
+## Prospectively selected CAD identities — 2026-12-03
+
+Ubuntu run `pai0_holdout_001` recorded the design before generating either
+part. The first eight hexadecimal digits of the frozen comparison ZIP digest
+yielded seed 290744030. Both requested families generated one new part
+without refusal. No outcomes were excluded. The linear setting was 0.002 mm
+and the virtual pin radius was 25 µm below each nominal CAD bore radius.
+
+| Held-out part | Angular setting (rad) | Signed gaps at 0, 10, 30 µm Y offset (µm) |
+| --- | ---: | --- |
+| flange-289dfce10c | 0.1 | +18.89, +8.90, −11.10 |
+| flange-289dfce10c | 1.0 | −38.69, −48.68, −68.67 |
+| gear_blank-aefdab7422 | 0.1 | +21.38, +11.38, −8.62 |
+| gear_blank-aefdab7422 | 1.0 | −19.33, −29.29, −49.21 |
+
+These are new identities in the same two families. Both replicated the loss
+of centered clearance during coarse direct tessellation. The experiment
+covers source conversion only. Next, apply the frozen QEM settings to the
+held-out fine inputs and preserve achieved counts and refusals.
+
+## Frozen QEM protocol on the two held-out parts — 2026-12-03
+
+Run `pai0_holdout_qem_001` verified each fine and coarse GLB digest and
+requested the coarse triangle count from QEM at aggressiveness 7.
+The flange reached its 1,328-face target from 4,056 faces. The reloaded
+GLB had two edges with four incident faces each; the other 1,988 edges
+had two. Winding was consistent but the closed-manifold check failed.
+The evaluator refused the mesh and emitted no insertion labels.
+The gear blank went from 1,512 to 1,000 faces against a target of 608.
+Its signed gaps at 0, 10 and 30 µm were +21.379, +11.379 and −8.621 µm,
+preserving all three source labels. Both attempted parts remain in the
+denominator, with one evaluable result and one topology refusal. Next,
+check edge incidence before GLB serialization to locate the first stage
+at which the flange defect appears.
+
+## Locating the flange topology failure — 2026-12-04
+
+Run `pai0_flange_stages_001` reproduced the original 1,328-face GLB digest.
+Two invalid edges were already present in the QEM output before export.
+The source had zero. Seven larger budgets passed the topology checks;
+only three preserved the source decisions at all offsets. The smallest
+observed passing budget was 3,200 faces. On macOS, replay of the archived
+files reproduced the refusal and all 21 candidate gaps within 10⁻⁷ µm.
+The dataset specification links the archive. Next, implement selection
+of the smallest valid file under a fixed clearance criterion, with an
+explicit refusal if no tested candidate qualifies. Evaluate on fresh CAD.
+
+## Executable candidate selection — 2026-12-04
+
+Added scripts/select_clearance_mesh.py and documented its CLI. The initial
+Mac replay exposed an optional SciPy dependency in trimesh body counting.
+A vertex connectivity traversal restored operation in the two-package
+environment. The full eight-candidate replay selected 3200.glb. Restricting
+the inputs to the topology failure and the 2,800-face interference case
+returned an explicit refusal. Both checks used the development archive.
+Next, freeze the selector digest and evaluate a fresh CAD identity.
+
+## Frozen selector on fresh CAD identities — 2026-12-04
+
+Ubuntu run `pai0_selector_transfer_001` fixed selector SHA-256
+`03216e96372e675dc77753e285dcb96a55a2c92630a9eba39fa7b511744de0e3`
+and seed 20261204 before generating two parts. QEM requested 35, 50, 65,
+80 and 95 percent of the source face count per part. Both selected meshes
+preserved the source decisions at 0, 10 and 30 µm offset (pass, pass,
+interference). The archived sweep independently replayed the selected
+hashes and decisions.
+
+| Part | Source bytes | Selected bytes | Achieved faces | Distinct candidate hashes |
+| --- | ---: | ---: | ---: | ---: |
+| flange-233e610032 | 55,616 | 55,244 | 3,032 | 1 |
+| gear_blank-d37afa1e12 | 28,204 | 19,372 | 1,034 | 3 |
+
+The ten requests yielded four distinct outputs. File savings were 0.67%
+and 31.31% respectively. These are local geometric controls. Next, group
+identical candidates by digest in the selector report while retaining all
+requested paths and verify that selection and refusal outcomes are stable.
+
+## Duplicate candidate replay — 2026-12-04
+
+The selector now reuses measurements by candidate SHA-256 within each run.
+Ubuntu replay `pai0_selector_dedup_001` retained all ten input paths and
+reproduced the selected digests and per-path signed gaps. The flange had
+one distinct output and the gear blank had three. This reduced candidate
+evaluations from ten to four. Wall-clock speedup was not measured.
+
+On macOS, the regression test counted evaluator calls for duplicate paths
+and byte-identical copies. It also checked an unreadable path, selection
+of the first eligible copy and explicit refusal. The selector, collection
+and texture suites passed 17 tests and two subtests. Next, evaluate a
+larger textured assembly under a fixed memory budget and retain its peak
+memory, texture fidelity and geometry results.
+
+## Textured flange and pin under a memory cap — 2026-12-04
+
+Ubuntu run `pai0_textured_fit_001` paired the archived flange with a coaxial
+polygonal pin. Three subdivision passes yielded 325,120 triangles across
+two parts. A shared 4,096 × 4,096 synthetic RGB grid includes seeded noise
+and a marker. This stress workload increases sampling density without
+adding CAD detail. Planar YZ projection limits interpretation on sidewalls.
+
+The 50,495,368-byte GLB reloaded with identical triangle indices and decoded
+RGB pixels for both parts. Maximum coordinate and normalized UV differences
+were 3.73 nm and 4.47 × 10⁻⁸. The kernel cgroup recorded 592,691,200 bytes
+peak during generation and verification under a 4 GiB limit with swap disabled.
+No limit or OOM events occurred. Service runtime was 2.525 s. The systemd
+exit summary again disagreed with the live kernel peak. The workstation
+retains build.py, assembly.glb and report.json. Next, downsample the texture
+with geometry fixed and quantify marker loss separately from byte savings.
+
+## Texture resolution and feature scale — 2026-12-04
+
+Ubuntu run `pai0_texture_scale_001` resized the shared RGB texture with
+Lanczos under a 4 GiB cap. Both reloaded parts retained identical vertices,
+faces and UVs at every setting. File sizes use the same exporter, including
+the 4K reference. After bilinear reconstruction at 4K, we measured orange
+marker overlap with the known rectangle (R > 200, G < 160, B < 60) and
+the mean RGB intensity difference between one-pixel horizontal grid rows
+and rows 32 pixels away in the lower half of the image.
+
+| Texture side | GLB bytes | Marker IoU | Grid contrast (8-bit levels) |
+| ---: | ---: | ---: | ---: |
+| 4,096 | 50,495,456 | 1.0000 | 123.05 |
+| 2,048 | 16,345,708 | 0.9918 | 45.23 |
+| 1,024 | 9,099,544 | 0.9834 | 19.76 |
+| 512 | 7,564,072 | 0.9812 | 9.53 |
+
+At 512 pixels the file shrank by 85.0% while grid contrast retained 7.7%
+of baseline. These texture-space measures depend on synthetic noise,
+marker size and grid alignment. Next, test the same features on visible
+surfaces with a fixed camera and verify whether projected markers survive.
+
+## Marker visibility in a fixed front view — 2026-12-04
+
+Ubuntu run `pai0_marker_view_001` verified all four GLB hashes and their
+planar UV maps. The CPU projection looks along −X with +Z up. It fills
+front-cap triangles in depth order on a 1,024 × 1,024 canvas, with the
+assembly spanning 960 pixels. Bilinear RGB sampling uses the original
+orange threshold. The model assumes orthographic projection and unlit
+surfaces. The script and four PNGs remain in the run directory.
+
+The 4K reference contained 8,573 orange pixels, including 1,748 on the pin.
+At 2K and 1K the projected masks matched exactly. At 512 the mask retained
+8,561 pixels, including 1,738 on the pin, with IoU 0.9986 against the 4K
+view. This checks one projected marker at one scale. Next, vary apparent
+object size and subpixel alignment to measure sampling sensitivity for
+the thin grid and marker separately.
+
+## Apparent size and subpixel sampling — 2026-12-04
+
+Ubuntu run `pai0_marker_sampling_001` verified four GLB digests and
+evaluated 64 unlit orthographic projections under a 4 GiB cap. All four
+960-pixel, zero-shift images reproduced the previous PNG pixels exactly.
+At each projected width we shifted the assembly vertically by 0, 0.25,
+0.50 and 0.75 pixels. Marker IoU compares each 512 texture with the 4K
+texture at the same pose. Bright grid counts require all RGB channels
+above 200 in image rows 513 onward (zero-based).
+
+| Projected width (px) | Lowest marker IoU | Highest marker IoU | Bright grid pixels, 4K range |
+| ---: | ---: | ---: | ---: |
+| 960 | 0.9698 | 0.9986 | 616–13,331 |
+| 480 | 0.9517 | 1.0000 | 0–603 |
+| 240 | 0.9111 | 1.0000 | 0–309 |
+| 120 | 0.8207 | 1.0000 | 0 |
+
+No grid pixels crossed the threshold in any 512-texture view. The 4K
+reference also lost all threshold crossings at 120 pixels. Bright counts
+therefore depend on camera sampling even with the source texture fixed.
+These observations use single bilinear samples per pixel. Next, repeat
+with pixel-area averaging and compare phase sensitivity against this run.
+
+## Pixel-area approximation and threshold sensitivity — 2026-12-04
+
+Ubuntu run `pai0_marker_area_001` reproduced all 64 input, width and
+vertical-shift combinations. Each output pixel averages a 4 × 4 grid of
+bilinear samples in encoded RGB before thresholding. This finite sampling
+rule also refines silhouette coverage. Runtime was 35.806 s under a 4 GiB
+cap. The table reports the lowest 512-versus-4K marker IoU across shifts,
+using the same sampling rule for each pair.
+
+| Projected width (px) | Single sample | 16 samples |
+| ---: | ---: | ---: |
+| 960 | 0.9698 | 0.9893 |
+| 480 | 0.9517 | 0.9981 |
+| 240 | 0.9111 | 0.9429 |
+| 120 | 0.8207 | 0.9898 |
+
+All 64 averaged views produced zero bright-grid detections, including
+the 4K controls. The fixed threshold therefore cannot discriminate grid
+preservation under this sampling rule. Next, compare continuous local
+contrast against a matched grid-free control and retain the original
+threshold results for reproducibility.
+
+## Grid contrast against matched noise — 2026-12-04
+
+Ubuntu run `pai0_grid_contrast_001` regenerated the seeded texture and
+verified every decoded RGB image at all four resolutions. The paired control
+retained the noise and orange marker and omitted both grid directions.
+We subtracted the projected control from the gridded image after averaging
+RGB and 16 bilinear samples per pixel. We then subtracted a 3 × 3 local
+mean and measured RMS on fully covered neighborhoods in the lower half.
+The ranges below span four vertical shifts, in encoded 8-bit intensity units.
+
+| Projected width (px) | 4K grid RMS | 512 grid RMS |
+| ---: | ---: | ---: |
+| 960 | 6.69–7.66 | 1.64–1.66 |
+| 480 | 7.51–7.52 | 2.78–2.80 |
+| 240 | 3.39–3.40 | 3.05–3.09 |
+| 120 | 6.88–6.90 | 2.38–2.43 |
+
+The paired metric detected grid energy even where the earlier brightness
+threshold yielded zero pixels. The rebound at 120 pixels warrants a
+sampling convergence check because aliasing can contribute to RMS.
+Next, compare 4 × 4 and 8 × 8 sampling at 120 and 240 pixels using the
+same four shifts. The original threshold measurements remain archived.
+
+## Sampling convergence of grid contrast — 2026-12-04
+
+Run `pai0_grid_convergence_001` repeated the two smallest projected widths
+at three sampling densities, four shifts and four texture resolutions.
+The cropped 4 × 4 replay matched all 32 original valid-pixel counts and RMS
+values within 10⁻⁶. The 96 measurements took 21.6 s under a 4 GiB cap.
+Ranges below span the same four shifts in encoded intensity units.
+
+| Width | Texture | 4 × 4 | 8 × 8 | 16 × 16 |
+| ---: | ---: | ---: | ---: | ---: |
+| 240 | 4K | 3.39–3.40 | 5.28–5.34 | 3.84–3.87 |
+| 120 | 4K | 6.88–6.90 | 2.45–2.46 | 3.83–3.85 |
+| 240 | 512 | 3.05–3.09 | 3.05–3.08 | 3.05–3.08 |
+| 120 | 512 | 2.38–2.43 | 2.22–2.27 | 2.23–2.28 |
+
+The 4K contrast ordering reversed at 8 × 8 and the ranges overlapped at
+16 × 16. The earlier rebound depends on the sampling lattice. The 4K
+estimate remains unconverged. Next, integrate the planar bilinear texture
+over interior pixel footprints to establish a reference independent of
+the regular point grid. Keep boundary pixels outside that comparison.
+
+## Integrated pixel reference on the pin interior — 2026-12-04
+
+Ubuntu run `pai0_grid_integral_001` integrated the bilinear RGB difference
+between the grid and matched noise over each projected pixel. Splitting
+each axis at texel centers makes trapezoidal integration exact for the
+assumed piecewise linear interpolant. Constant, ramp and triangular basis
+checks passed. We restricted both methods to a rectangular interior of the
+front pin cap and excluded the one-pixel neighborhood border. Values are
+local contrast RMS ranges over four shifts, in encoded intensity levels.
+
+| Assembly width | Texture | Integrated | 16 × 16 midpoint sampling |
+| ---: | ---: | ---: | ---: |
+| 120 | 4K | 0.192–0.472 | 2.890–2.968 |
+| 120 | 512 | 0.048–0.055 | 0.055–0.071 |
+| 240 | 4K | 2.921–3.055 | 3.377–3.522 |
+| 240 | 512 | 2.582–2.792 | 2.587–2.796 |
+
+At 120 pixels, regular sampling inflated the apparent 4K grid signal at
+every tested shift. The interior crop and floating-point sampling differ
+from the earlier whole-assembly experiment. Comparisons here use identical
+footprints within each row. Next, validate the integral on selected pixels
+with an independent dense quadrature and preserve this case as an aliasing
+control for future WEB texture evaluations.
+
+## Independent quadrature on archived pixel footprints — 2026-12-04
+
+Ubuntu run `pai0_grid_quadrature_001` sampled two fixed interior pixel
+locations for every texture size, projected width and shift in the integral
+study. Across 64 footprints, the maximum absolute error in the mean grid
+signal fell from 4.4464 at 16 samples per axis to 0.0151 at 256 and
+0.000930 at 1,024. Independent midpoint integration split at every texel
+boundary agreed with the reference within 1.6 × 10⁻¹⁵ intensity levels.
+These errors describe pixel means before the local contrast filter.
+
+The [replay archive](pixel-integration-001.zip) stores the sampled patches,
+bounds, source hashes, references and NumPy/SciPy evaluator. The Mac copy
+passed archive integrity and digest checks. Next, use this control to test
+whether an evaluation pipeline flags undersampling before attributing a
+texture discrepancy to an optimizer.
+
+## Sampling calibration before texture comparison — 2026-12-04
+
+The new NumPy CLI computes uniform bilinear midpoint averages with separable
+weights. At an exploratory tolerance of 0.5 encoded intensity levels it
+flagged 17 of 64 archived footprints at 16 samples per axis and returned
+status 1. At 256 and 1,024 it flagged zero and returned status 0. Maximum
+errors matched the independent Ubuntu quadrature replay within 10⁻¹⁰ on
+macOS. These controls quantify sampler error on the archived inputs.
+Next, test a lower-cost sampling schedule across the same footprints and
+check it on new pixel locations before adopting a default.
+
+## Sampling density on held-out pixel locations — 2026-12-04
+
+The initial 64 footprints selected 64 samples per axis as the lowest
+passing count among 16, 32, 64, 96, 128, 192 and 256. Ubuntu run
+`pai0_grid_holdout_001` froze that choice and the 0.5 intensity tolerance
+before drawing eight additional interior locations per projected width.
+Locations were reused across four shifts and four texture sizes. All 256
+footprints were distinct from the calibration set and share one assembly.
+
+At 64 samples per axis, all 256 passed with maximum absolute error 0.2233.
+At 16 and 32, respectively, 69 and 23 exceeded tolerance. The maximum
+error rose to 0.2695 at 96, consistent with sensitivity to lattice spacing.
+Use 64 as a starting density for these archived views. New projection
+scales require their own calibration. Next, package the held-out fixture
+for portable replay and test an intermediate projected width.
+
+## Sampling error at an intermediate projection scale — 2026-12-04
+
+Ubuntu run `pai0_grid_midwidth_001` retained the prespecified 64 samples
+per axis and tolerance of 0.5 encoded intensity levels. At a projected
+assembly width of 180 pixels, eight interior locations crossed with four
+texture sizes and four shifts yielded 128 footprints. The two earlier
+widths contributed another 256 footprints from `pai0_grid_holdout_001`.
+All views use the same synthetic pin surface. Locations recur across
+conditions, so the counts do not estimate performance across objects.
+
+The [portable replay](local_preparation.md#replay-on-additional-locations-and-a-new-projection-scale)
+on macOS used Python 3.12 and NumPy 2.5.5. Each cell reports the number
+above tolerance and the largest absolute error in parentheses.
+
+| Samples per axis | 120 and 240 px (256 footprints) | 180 px (128 footprints) |
+| ---: | ---: | ---: |
+| 16 | 69 (6.4049) | 38 (6.5681) |
+| 32 | 23 (3.2315) | 10 (1.0109) |
+| 64 | 0 (0.2233) | 0 (0.4405) |
+| 128 | 0 (0.0423) | 0 (0.0419) |
+
+The intermediate view came closest to the threshold at 64 samples per
+axis. Retain 64 for these views and report the measured error alongside
+contrast changes. The two coarser settings triggered the expected nonzero
+exit status in both archives. An independent check split each footprint
+at texel boundaries and integrated each bilinear cell at its midpoint,
+weighted by area. All 384 reference values agreed within 3 × 10⁻¹⁵.
+
+Archive SHA-256 digests matched on Ubuntu and macOS.
+
+| Archive | SHA-256 |
+| --- | --- |
+| [Held-out locations](pixel-holdout-001.zip) | `03273d279c75527882560fef3dfe45eeeb5d8f52a04ce73c36af184de97a6cc1` |
+| [Intermediate view](pixel-midwidth-001.zip) | `9e4b8ec3040abe19b630720b08567042c304dd11257237ab714e56015aea1a77` |
+
+This experiment measures numerical integration error. No optimizer job,
+simulator run or physical measurement was involved. Next, verify the local
+WEB pilot inputs against the frozen geometry manifest and rehearse result
+collection with a clearly labelled identity control before beta access.
+
+## Frozen WEB inputs and identity preflight — 2026-12-08
+
+The two cases in `geometry_pilot_001.json` were checked independently on the
+Ubuntu workstation and macOS checkout. Both copies match the frozen SHA-256,
+byte count and triangle count: thin wall, 1,576 bytes / 32 triangles /
+`7f477bafa765bcd6717351890d47dbe769738bb92355730aa8862dd7c9d9ad79`; M6 nut,
+10,476 bytes / 528 triangles /
+`942e80395722f6c96865f764e1b6c9d441555e85bb3712f3becf17112c8dda8b`.
+
+A byte-for-byte local copy of each input passed through the collector. Both
+reports retained the input digest and recorded zero byte reduction. The thin
+wall evaluator measured all three sections with zero deltas. The M6 gauge
+control returned measured clearances `[true, true, false]`, matching the frozen
+baseline. Rehearsal output is under the ignored local artifact directory
+`artifacts/beta/identity_web_rehearsal_20261208_001/`. These are identity
+controls only; neither file was submitted to AeroPyle. Targeted beta tests
+passed: 25 passed in 4.59 s.
+
+The tester guide identifies the WEB test period as 2026-12-07 through
+2027-01-30 KST and states that ranking combines valid contributions over the
+full period. Its WEB-specific detailed guide is still marked “in preparation.”
+It defines a meaningful test as an authorized, non-duplicate real-world use
+case; repeated copies may not count and repeated uploads can trigger blocking
+or disqualification. Optimizer logs are sent automatically, while issue reports
+are submitted manually. Original files are optional for issue reproduction;
+confidential, personal and third-party-restricted files must not be uploaded.
+The embedded Luma event separately shows registration open through 2027-02-07
+23:59 KST with host approval required. The event window is not the tester-guide
+testing period.
+
+The optimizer route rendered in an isolated in-app browser but showed a Sign in
+control. No dataset upload, optimizer job or issue report was submitted. Continue
+only after an authenticated beta workspace is available; select one unique
+case for the first run and retain its automatic job log separately from any
+manual issue report.
+
+
+## Robot flange insertion preflight — 2026-12-08
+
+The flange case was frozen as `geometry_pilot_002.json` and packaged at
+[robot-flange-insertion-001.zip](robot-flange-insertion-001.zip). The first
+lineage check compared `source_sha256` with the STEP reference and failed.
+Inspection showed the preparation manifest digest identifies `source.stl`;
+the original STL was recovered from the authorized Ubuntu workspace and
+matched SHA-256 `14ce099d34f09a7f83aaa126cec019463456feddb5d2271c85e013c0b16e3062`.
+The separate STEP reference digest is
+`ba1eb964f3b5bd735832ec82a2924686d795bcb27f465602f18570c933dd32ab`. Both
+files are now present with explicit roles in the self-contained package.
+
+The corrected local run `robot_flange_web_preflight_20261208_002` passed
+the source, GLB, collector and evaluator checks. The input hash is
+`7019f64939b3fec929b214e792a019e1dc5b59d185a810e60947111ff7bb486a`
+(73,852 bytes, 4,056 triangles). At Y offsets of 0, 10 and 30 µm, signed
+minimum gaps are +12.943, +2.946 and −17.054 µm. The coarse control hash
+is `dcec933d13af65a968f4fbb4c9a882f140b06804a484f7bed25ba24d471db31d`
+(25,616 bytes, 1,376 triangles); its gaps are −48.566, −58.559 and
+−78.549 µm. A byte-identical collector control retained the input digest
+and zero byte reduction.
+
+Ubuntu 24.04.5 replay `pai0_flange_web_20261208_001` used a new per-run
+virtual environment with Python 3.12.3, NumPy 2.5.5 and trimesh 5.2.2.
+The input and control sweeps reproduced the local SHA-256 values and all
+six gap values. CPU evaluator times were 0.137 s for the input and 0.133 s
+for the control. The system Python lacked these packages; the isolated
+per-run environment avoided changing the system interpreter.
+
+This is a CPU geometry replay and identity collection control. It is not an
+AeroPyle output, simulator episode or physical insertion. No beta job or
+file upload occurred. WEB GLB support remains unverified. Next, use the
+input once in the authenticated WEB workspace after support is confirmed;
+keep the coarse control local and collect the returned result and automatic
+job record separately from any manual issue report.
+
+## Package replay audit and WEB access check — 2026-12-08
+
+The 12-entry `robot-flange-insertion-001.zip` passed a clean extraction audit.
+SHA-256 values for the STL, STEP, input GLB, control GLB and protocol match
+the package manifest. Running the packaged evaluator from the extracted
+directory with the project virtual environment reproduced all six labels in
+`samples.jsonl` within 1e-9 µm. The archive digest is
+`be743f563c2cc598d4d9db0e24eb276a02e189bcc5e7e2b5bd3e3a92aab55e93`.
+This validates package integrity and evaluator reproducibility only; it does
+not establish that AeroPyle accepts GLB or preserves these labels.
+
+A read-only Chrome workspace inspection could not bind to a stable browser
+tab in the available computer-use browser provider. No beta workspace state
+was verified, and no sign-in, upload, optimizer job or report submission was
+attempted. Leave this case queued locally until a stable authenticated WEB
+workspace and GLB acceptance are confirmed; do not repeat the gated attempt
+while those conditions are unchanged.
+
+## Duplicate identity audit and gear holdout — 2026-12-08
+
+An archive-wide GLB digest comparison found that the new robot-flange bundle
+is not a distinct case. Its source ID is `flange-80642c957a`; source STL
+SHA-256 `14ce099d34f09a7f83aaa126cec019463456feddb5d2271c85e013c0b16e3062`,
+input GLB SHA-256
+`7019f64939b3fec929b214e792a019e1dc5b59d185a810e60947111ff7bb486a`,
+control GLB SHA-256
+`dcec933d13af65a968f4fbb4c9a882f140b06804a484f7bed25ba24d471db31d`,
+protocol SHA-256
+`336855a0c6fca67af8e1a5ed605e9a5c76796e4b93d59fb84f8282731838ff6d`,
+pin radius 0.03876121267668535 m and offsets `[0, 10, 30]` µm all match
+`flange-clearance-transfer-001.zip`. The source STL is 202,884 bytes, the
+input is 73,852 bytes and the control is 25,616 bytes. The expanded
+bundle now declares `offline_replay_duplicate_do_not_submit`; the frozen
+record and local-preparation notes prohibit a second submission. No beta
+upload was made. The corrected 12-entry replay archive has SHA-256
+`1e9fe501e1e15ca7e9114365eddd65385e6799d36d5b55cf1ac06035b5ef3ea6`.
+
+The existing gear-blank pilot is a separate CAD identity,
+`gear_blank-c03ea4b5ea`, relative to the flange. The clean-extraction replay
+of `gear-clearance-pilot-001.zip` reproduced all six labels within 1e-9 µm.
+Its input is 28,208 bytes / 1,512 triangles with SHA-256
+`439c1dd2e7e14cbc21f2a649101caf2f98efcaf96aef3aa76d4c00258a62ee32`; the
+local control is 14,156 bytes / 732 triangles with SHA-256
+`6050af4b0503f5bb4af4b0fffd5fb74705220264e7420750c4e5582314591ee5`.
+The source STEP SHA-256 is
+`94bcb182fac37a24d698220e084f4db455faece3c2aa03d8c75d0fea51306005`; the
+canonical package SHA-256 is
+`1eba223c36559ed6208fd81cbd82fb6da674d4a08a76a7eb22faddbe5033969e` and
+the related archive SHA-256 is
+`115466dedce115974fd477cce966170e1b8597e4098ce24e25cd8f510a2f8348`.
+The gear input also appears byte-for-byte in `clearance-comparison-001.zip`,
+so the new `geometry_pilot_003.json` selects one canonical package and
+prohibits a second upload of that mesh. This is a cross-family holdout within
+the same synthetic pin-insertion benchmark, not a new task family.
+
+No AeroPyle output, simulation episode, robot policy run or physical
+measurement exists for either replay package. GLB acceptance and authenticated
+WEB access remain unverified. Next, use at most one gear source upload if the
+workspace and format are confirmed; collect its optimizer output and automatic
+job log separately from manual issue reports.
+
+## Dense gear-offset sensitivity and selector replay — 2026-12-08
+
+For `gear_offset_sensitivity_20261208_001`, the frozen source, QEM and direct
+meshes from `clearance-comparison-001.zip` were re-evaluated at 61 lateral
+offsets from 0 through 30 µm in 0.5 µm steps. The primary three-point labels
+remain unchanged in their original protocol. The interpolated zero-gap
+offsets on the dense grid were 18.967752 µm for source and QEM, versus
+10.757212 µm for direct tessellation, a shift of 8.210540 µm. Across the sampled
+gaps, QEM's maximum absolute error from source was 0 µm; direct tessellation's
+was 8.210540 µm.
+
+The Daedalus `select_clearance_mesh.py` was run against this denser protocol.
+It selected the 18,512-byte QEM candidate (986 triangles) and rejected the
+18,708-byte direct candidate (984 triangles) with
+`clearance_decision_changed`. QEM is 34.37% smaller than the 28,208-byte
+source. On the sparse 0, 10 and 30 µm protocol, both candidates had the same
+binary labels; the denser sweep exposed the shifted decision boundary. The
+full sampled gaps, canonical protocol digest and selector code digest are in
+`gear_offset_sensitivity_001.json` (artifact SHA-256
+`86e32ab84283af39517e1b835167c966b8353e5dd206e888f734989902420fed`).
+The targeted `tests.test_clearance_selection` suite passed (2 tests),
+including a regression check for the dense-grid boundary shift.
+
+This is a local Daedalus selector experiment on synthetic rigid meshes, not an
+AeroPyle result, physical tolerance measurement or robot insertion. The dense
+grid is a secondary sensitivity audit and does not replace the frozen
+three-point dataset. Next, derive offset spacing from a stated task tolerance
+budget and apply that frozen protocol once to an AeroPyle output when WEB
+access and GLB support are confirmed.
+
+## ZIP duplicate preflight tool — 2026-12-08
+
+Added `scripts/audit_dataset_duplicates.py`, a read-only archive audit that
+compares source IDs, declared source-file hashes and exact mesh, CAD, buffer
+and texture bytes across ZIPs. The checked asset suffixes are part of the
+report. The command exits with status 1 when it finds cross-archive overlaps.
+It reports matches for review; it neither uploads nor chooses a canonical
+package. Two tests cover repeated identities/assets across archives and
+repeated geometry confined to one archive.
+
+Run `archive_duplicate_audit_20261208_001` checked all eight local dataset
+ZIPs (691,544 compressed input bytes). It emitted no parse warnings and
+reported one duplicated source ID, six duplicated source-hash groups and four
+exact asset-hash groups. The overlaps include the flange source/control across
+the transfer and replay packages, and the gear source mesh in both the gear
+pilot and comparative archive. The complete relative-path report is
+`archive_duplicate_audit_20261208_001.json` (SHA-256
+`4b607e2a377ec247e3666a4232956b51749c36b3f1067126ed572e43b689b139`). The
+two tests in `tests.test_dataset_duplicate_audit` passed.
+
+This tool identifies byte and manifest-identity overlap, not semantic task
+duplication; a person still needs to review task definitions. No upload was
+made. Next, run the audit across all intended packages before selecting one
+source mesh, then keep only one beta job per source identity unless Greneta
+confirms a different contribution rule.
+
+## Duplicate audit coverage extension — 2026-12-08
+
+Expanded the archive tool to hash common texture, buffer, USD, OBJ and other
+mesh payload extensions in addition to GLB, GLTF, STL and STEP. The JSON
+report records the suffix set so an audit's coverage is explicit. The two
+archive-audit tests and two selector tests passed together: 4 passed with 2
+parameterized subtests.
+
+Run `archive_duplicate_audit_20261208_002` rescanned the same eight ZIPs and
+found the same one source-ID group, six source-hash groups and four exact
+asset-hash groups, with no parse warnings. The updated report is
+`archive_duplicate_audit_20261208_002.json` (SHA-256
+`3153dec6067212ccbca6460ecf0a8d279c8a22acfb6ed2be75bac793eccae11c`). The
+extension did not change the current overlap findings. No upload occurred.
+
+## Public input-format check — 2026-12-08
+
+The public GRENETA page describes a browser-based 3D optimizer and directs
+users to check the workspace for supported files. It lists GLB-to-OBJ/STL/
+USDZ under a separate Web Converter workflow; that does not establish that
+the AeroPyle optimizer accepts GLB input. The page gives no optimizer input
+format list, so `web_format_support` remains `unverified` for the gear pilot.
+The public page labels the product as closed beta, but does not resolve the
+tester guide's conflicting access dates. No workspace or upload was attempted
+in this check. Next, inspect the supported-file control only in the
+authenticated workspace once a stable browser session is available; do not
+submit the mesh until the optimizer's input format is confirmed.
+
+## Beta workflow regression suite — 2026-12-08
+
+The local suite covering result collection, texture checks, mesh selection and
+archive identity auditing passed: 20 tests and 2 parameterized subtests in
+1.46 s. Command:
+`.venv/bin/python -m pytest -q tests/test_beta_collection.py tests/test_beta_texture.py tests/test_clearance_selection.py tests/test_dataset_duplicate_audit.py`.
+This verifies local preparation and collection code only; no AeroPyle job or
+remote optimizer output was available.
+
+## Ubuntu cross-platform gear sensitivity replay — 2026-12-08
+
+The first remote invocation referenced `extracted/gear/sweep.py`; the archive
+stores its evaluator at `extracted/sweep.py`. It exited before producing a
+report. The source ZIP, protocol, selector and extraction were preserved in
+the new run folder. The corrected invocation used the archive-root evaluator
+and wrote a separate report; no existing remote file was replaced.
+
+Run `gear_offset_sensitivity_20261208_001` used the pinned SSH identity and
+the isolated Ubuntu 24.04.5 environment (CPython 3.12.3, NumPy 2.5.5,
+trimesh 5.2.2). Source, QEM and direct sweeps each covered 61 offsets; all
+183 gap values matched the macOS arm64 replay exactly at stored JSON
+precision. The selector again chose QEM and rejected direct tessellation for
+`clearance_decision_changed`. CPU times were 0.151 s for source, 0.145 s for
+QEM, 0.145 s for direct and 0.171 s for the selector. These timings describe
+the local evaluator, not an AeroPyle optimizer or physical system.
+
+The transferred archive SHA-256 was
+`115466dedce115974fd477cce966170e1b8597e4098ce24e25cd8f510a2f8348`; the
+dense protocol SHA-256 was
+`e605f87fedf13fbe3d47e16f000341296b5a706253f40dbc05c971b188cba9a7`.
+The report is preserved locally at
+`artifacts/beta/gear_offset_sensitivity_20261208_001/ubuntu_report.json`
+(SHA-256 `289451253a3001ce5ab0a48858c85142c2875e1fec9fa5992e5177c1e7e5fd2d`)
+and remotely in `~/daedalus-beta/pai0_gear_offset_sensitivity_20261208_001/`.
+No AeroPyle job, simulator episode, policy run or physical insertion occurred.
+
+## Ubuntu cross-platform ZIP duplicate audit — 2026-12-08
+
+Run `archive_duplicate_audit_20261208_001` repeated the read-only audit on the
+verified Ubuntu 24.04.5 LTS workstation (x86_64, CPython 3.12.3). Before
+execution, the host verified all eight transferred ZIP sizes and SHA-256
+digests, the audit script digest, and the macOS reference report digest against
+the transfer manifest. The inputs totalled 691,544 bytes. The audit completed
+in 0.030927 seconds and returned its expected exit code 1, which indicates
+that cross-archive overlaps were found; it emitted no parse warnings.
+
+After normalizing archive paths to package basenames, the Ubuntu report matched
+the macOS report for all duplicate source IDs, source hashes, asset hashes,
+warnings, checked extensions, and overall status. Counts remain one source-ID
+group, six source-hash groups and four exact-asset groups. The local preserved
+report is `artifacts/beta/archive_duplicate_audit_20261208_001/ubuntu_audit_report.json`
+(SHA-256 `1cc4592534f1946883c0c3b0d13c6c2983004dbfa38a7439f0bf400ca13db48a`);
+the matching remote report is in
+`~/daedalus-beta/pai0_dataset_duplicate_audit_20261208_001/`. The
+run-metadata digest is `2f6bf620a6b94111829f61274acd31fc59fec2364edce8ef69e729bf8c67ca69`;
+both local copies were checked against their remote SHA-256 values.
+
+The first local post-transfer assertion used `distribution` for the metadata
+field, while the preserved metadata schema names it `distro`; correcting the
+assertion allowed all report, environment, count and digest checks to pass.
+This was a verification-script field-name mismatch, not an audit execution
+failure. No AeroPyle upload was attempted. These are local archive and
+cross-platform software checks only, not optimizer, simulator or physical
+robot results. A semantic review of the flagged package overlaps follows;
+submission remains gated on confirmed optimizer input formats and the
+organizer's contribution rules.
+
+## Duplicate-audit semantic review — 2026-12-08
+
+The archive audit reports repeated identities and bytes; those matches do not
+by themselves establish repeated benchmark cases. The two flange packages
+share source ID `flange-80642c957a`, source STEP and input/control GLBs. The
+expanded `robot-flange-insertion-001.zip` is already marked as an offline
+replay duplicate; retain `flange-clearance-transfer-001.zip` as the only
+candidate package for that source identity.
+
+The gear source GLB appears both in `gear-clearance-pilot-001.zip` and as one
+component of `clearance-comparison-001.zip`. Treat these as one source
+identity when planning beta contributions; do not submit both as independent
+gear examples. The comparison package also contains the flange source and
+therefore overlaps that identity too.
+
+The three pixel archives deliberately sample four shared synthetic texture
+identities under different widths and locations. Their case counts are 256
+held-out, 64 integration and 128 intermediate-width records. All 448 full case
+records are unique, with zero exact case overlap between any pair of archives.
+The repeated source-hash entries in `cases.json` describe shared base stimuli,
+not repeated cases; the audit's six source-hash groups must therefore not be
+read as six duplicate task groups. Keep the pixel archives as complementary
+evaluation splits pending the beta contribution format. This classification
+is based on archived case equality and declared identities only; it is not a
+claim that Greneta accepts these package formats or counts each split as a
+separate contribution.
+
+No package has been uploaded. Next, confirm optimizer input support in the
+authenticated workspace and obtain contribution-rule clarification before
+selecting any submission set.
+
+## Manual issue record template — 2026-12-08
+
+Added a fill-in record for one reproducible AeroPyle issue at a time. It links
+the local run, service job, source and result hashes, environment, expected and
+observed measurements, reproduction steps, and evidence paths. It distinguishes
+the manual report from service-managed optimizer logs and includes the guide's
+restrictions on confidential and third-party files. No issue report was
+submitted. Next, use the template only after a unique authorized job produces
+an observation that can be reproduced against its frozen local control.
+
+## Literature and dataset protocol update — 2026-12-08
+
+Extended the targeted research cutoff from Dec 2 to Dec 8 using the primary
+arXiv records for HuGEM (submitted Dec 3), RoboBuilder (revised Dec 1) and
+Physical AI through Touch (submitted Dec 1). These works motivate separating
+goal instructions from execution constraints, measuring fine assembly
+tolerances rather than a coarse binary result, and treating tactile evaluation
+as a later distinct evidence stream. They are preprints or a review, not
+reproduced Daedalus findings.
+
+Updated the proposed dataset specification and roadmap summary to include
+paired task instructions and tolerance-conditioned outcomes for a fixed asset,
+initial state and target transform. No policy, episode dataset or tactile
+pipeline was implemented in this update. Existing geometry pilots remain
+synthetic geometric calculations. Next, implement a small keyed-assembly CAD
+case with an explicit orientation constraint, then verify its CAD-to-GLB
+lineage and analytic tolerance labels before treating it as beta-ready.
+
+## Keyed-shaft assembly candidate and cross-platform replay — 2026-12-08
+
+Prepared case `keyed_shaft_assembly_df4570bfa42b` from the existing
+`keyed_shaft` family, with a synthetic slotted hub and separate key. The
+frozen grid has 36 static states: X rotations of 0, 90, 180 and 270 degrees,
+crossed with nine Z offsets from −125 to +125 µm. At 0 degrees, analytic
+clearance labels give five clear, two boundary and two interfering poses.
+Native B-rep intersection checks label all 36 states. This is a rigid CAD
+geometry proxy; it contains no insertion trajectory, contact dynamics,
+simulator or physical observation.
+
+The first family import attempt failed because a direct import resolved the
+wrong module path; adding the repository root then exposed an optional
+`pydantic` dependency unavailable in the environment. The generator now loads
+the family definition by file path, without importing the unrelated dataset
+schema. A first geometry draft placed the hub slot at the origin instead of
+at the hub's axial centre. The B-rep orientation check caught the error; the
+failed output is preserved under local run `_001`, and the corrected hub uses
+the centred slot in subsequent runs. An initial Ubuntu post-run wrapper
+queried package metadata from system Python rather than the project virtual
+environment. CAD generation had succeeded; package metadata is now queried
+from the pinned virtual environment.
+
+The `_002` replay exposed two methodological issues. First, a STEP-imported
+key/hub Boolean returned an indeterminate null result for a rotated contact
+case even though the corresponding native solids reported about
+`333.32 mm^3` of overlap. STEP round-trip volume is checked independently,
+while task labels use native generated B-reps. Second, the coarse `0.01 mm`
+tessellation produced a sampled shaft surface discrepancy of 66.23 µm between
+hosts, larger than the 25 µm minimum positive clearance margin. The sample is
+a probe estimate, not a certified surface-distance bound. It was not accepted
+as a cross-platform interchangeable mesh.
+
+Run `_003` tightened tessellation to `0.001 mm` linear and `0.05 rad` angular
+tolerance. The local generator completed, then source files and manifest were
+hash-verified on Ubuntu 24.04.5 before a bounded 90-second run. Ubuntu
+completed in 1.995 seconds with Python 3.12.3, build123d 0.13.0, trimesh
+5.2.2 and NumPy 2.5.5. All 36 categorical labels, analytic margins, part
+bounds, volumes, watertight flags and triangle counts matched. Protocol JSON
+hashes still differ because native B-rep overlap values differ by at most
+`5.12e-13 mm^3`. Shaft GLB hashes also differ; the tighter mesh still reached
+62.23 µm in one direction of the sampled bidirectional surface comparison.
+Hub surfaces agreed within numerical noise and key GLB bytes matched exactly.
+These results are preserved at
+`artifacts/beta/keyed_shaft_assembly_20261208_003/ubuntu_replay/`.
+
+Selected the local `_003` shaft, hub and key GLBs as one frozen canonical set.
+Their three asset hashes, protocol hash and run-report hash were transferred
+to Ubuntu and verified byte-for-byte. The 120,842-byte candidate package is
+`docs/physical_ai/keyed-shaft-assembly-001.zip`; its case record is
+`docs/physical_ai/geometry_pilot_004.json`. The ZIP CRC and all 36 declared
+member hashes passed. A duplicate audit against all nine archived ZIPs found
+no repeated source ID, source hash, exact asset bytes or parse warnings for
+this case. Other archive overlaps are confined to the previously reviewed
+flange, gear and pixel packages. The full audit is preserved under the local
+run artifacts.
+
+No optimizer, simulator, robot policy or physical trial ran, and no package
+was uploaded. WEB input support and the organizer's package/contribution
+rules were unresolved at that checkpoint. Next, retain this canonical package
+and use one manual WEB evaluation only after the access window and input
+contract are confirmed.
+
+The project README and buildless website now link to this case record and
+candidate archive, state the cross-platform mesh limitation, and show the
+Dec 8 research cutoff with HuGEM, RoboBuilder and Physical AI through Touch.
+`python3 scripts/build_project_site.py` regenerated the preview and Pages
+files; `python3 scripts/build_project_site.py --check` passed. These are local
+working-tree changes; no commit or Pages deployment was made in this run.
+
+## WEB guide and schedule reconciliation — 2026-12-08
+
+Read the current public [Luma event](https://luma.com/h5lf5252), its linked
+[beta guide](https://app.notion.com/p/AeroPyle-Beta-Tester-Guide-42adb5e2c21a811a94a1f04bb60f2979)
+and the English WEB guide. Luma event metadata and its updated event notice
+agree on Dec 7, 2026 00:00 through Feb 7, 2027 23:59 KST. The updated English
+PST interval is Dec 6 07:00 through Feb 7 06:59, which converts to that KST
+interval. The Notion guide contains a separate Dec 7 07:00 PST line, one day
+later; retain that discrepancy rather than shifting the Luma event window.
+The test period is active on this date.
+
+The WEB guide specifies one authorized `.glb` input, server-side GPU
+processing, the `Optimize Asset` operation and GLB output. It explicitly says
+Optimizer jobs consume credits and the preflight screen shows their amount
+before `Optimize with Credits`. No account-specific amount could be checked,
+and no job or credit use occurred. The beta notice says task logs transmit
+automatically, while original issue-reproduction files are optional manual
+uploads; it excludes confidential, personal and third-party-restricted files.
+
+The available Chrome session displayed the public GRENETA sign-in page rather
+than the authenticated workspace. No credentials, new application or password
+reset were attempted, consistent with the completed registration from the
+earlier workflow. Next dependent action is to resume from the existing beta
+account once its authenticated session is available, inspect the job
+preflight and credit amount, and stop before a credit-consuming run until its
+cost is authorized. The synthetic package remains local; no service upload or
+optimizer execution occurred.
+
+## Clearance-margin correction — 2026-12-08
+
+A fresh evaluation of the frozen keyed-assembly analytic function found that
+prior notes used the 50 µm margin at zero and ±50 µm offsets as the smallest
+positive margin. The ±75 µm offsets are also clear and have a 25 µm minimum
+margin; ±100 µm is the boundary and ±125 µm interferes by 25 µm. Corrected the
+package README and local preparation/log wording. This does not change any
+pose class or observed surface comparison. The 62.23 µm sampled shaft
+surface deviation is 2.49 times the true 25 µm smallest positive margin. The
+candidate package SHA-256 is now
+`3fe60053611c02499dd8c6196d59d22cab9e9525a34f0e7abe34876f4593a81c`. ZIP CRC,
+all member hashes and the nine-archive duplicate audit passed again; this
+case still has zero cross-archive source-ID, source-hash and asset-byte matches.
+
+## Keyed-assembly returned-mesh evaluator — 2026-12-08
+
+Implemented `scripts/evaluate_beta_keyed_assembly.py` for one returned `.glb`
+at a time. It verifies the frozen package and part hashes, then reports file
+size, triangle count, topology, volume and bounds. A deterministic sample of
+mesh vertices, unique-edge midpoints and face centers is measured against the
+candidate's triangles. Work is bounded to 2,048 sample points per direction
+and 10,000 target faces; the sample is an approximate screening metric, not a
+certified Hausdorff bound or task-success result. Deviations at or above the
+25 µm smallest positive analytic margin are flagged, while smaller values do
+not certify preserved clearance.
+
+The first implementation used `trimesh.closest_point_naive`. Its identity
+control reported 51.22 µm error for identical shaft bytes, and its known
+30 µm translation control reported 73.03 µm. Both failures exposed unstable
+edge-query results. Replaced it with a bounded vectorized point-to-triangle
+distance calculation. `tests/test_beta_keyed_assembly.py` passes four checks: exact shaft, hub and
+key inputs each report 0 µm, and a known 30 µm translation reports 30 µm and
+exceeds the 25 µm clearance scale. These are local evaluator controls, not
+AeroPyle results. The CLI was also run against the canonical shaft GLB: its
+input hash matched, size and triangle reductions were zero, and the maximum
+probe distance was below `1e-12 µm`.
+
+The updated beta notice defines meaningful data as an authorized,
+non-duplicate real-work use case and says evidence quality outweighs upload
+count. This synthetic Daedalus case is a controlled, unique geometry test;
+whether it qualifies for contribution ranking remains unconfirmed because the
+notice leaves detailed counting rules for final guidance. Keep it as one
+candidate and do not multiply submissions from its three parts or 36 poses.
+
+Next service action remains gated by the missing authenticated Chrome session.
+If the existing account session is restored, inspect the workspace and the
+preflight credit amount, then stop before a credit-consuming operation until
+its cost is authorized. No upload, credit use, simulation or physical test
+occurred in this run.
+
+## Ubuntu replay of returned-mesh evaluator controls — 2026-12-08
+
+Transferred the evaluator, frozen case record and package, two controlled
+candidate meshes, and two local control reports to the verified Ubuntu
+24.04.5 workstation. All seven payload files matched the transfer manifest
+before execution. The manifest SHA-256 was
+`63bba0e1fad225eccfdd8c82288a0bdd1f94c6137e4cbf96f458309b3b04fda9`; the
+returned host report SHA-256 is
+`a18bc8c58b382a758119529ecca822c863d31d1aef1b6f055126441c3b2f3637`.
+
+The bounded two-case replay passed under Python 3.12.3, NumPy 2.5.5 and
+trimesh 5.2.2. It took 1.9177 seconds; the host reported 31,511.8 MiB total
+RAM and 99.5 MiB peak child RSS. The identical shaft bytes produced a
+6.49e-13 µm sampled maximum, zero byte reduction and zero triangle reduction.
+The synthetic shaft translated by 30 µm produced 29.99976 µm and crossed the
+25 µm flag as intended. The report, local comparison and their hashes are
+preserved in the ignored `artifacts/beta` evidence directory; the case record
+contains the verified summary. This establishes only that the local evaluator
+and controls run within a small CPU memory budget on Ubuntu. It is not an
+AeroPyle result, optimization-quality measurement, simulation or physical
+validation. No optimizer job, credit use or upload occurred.
+
+## Ubuntu identity controls for hub and key — 2026-12-08
+
+Extended the CPU-only replay to the other two canonical parts. The first
+runner attempt (`keyed_assembly_evaluator_crossplatform_20261208_002`) ran
+both child evaluations but failed before writing its host report: the wrapper
+queried NumPy distribution metadata through system Python instead of the
+project virtual environment. The failure is preserved in
+`artifacts/beta/keyed_shaft_assembly_20261208_003/ubuntu_replay/evaluator_replay_002_failure.json`;
+no result was inferred from that incomplete wrapper run.
+
+Corrected the wrapper to query the configured virtual environment and reran
+in a new remote directory under
+`keyed_assembly_evaluator_crossplatform_20261208_003`. All eight payload files
+matched their transfer manifest. The hub and key identity controls passed on
+Ubuntu 24.04.5 with Python 3.12.3, NumPy 2.5.5 and trimesh 5.2.2. Sampled
+maximum distances were `8.11e-13 µm` for the 1,776-triangle hub and `0 µm`
+for the 12-triangle key; both had zero byte and triangle reductions. The run
+took 1.7091 seconds and peaked at 104.0 MiB child RSS. Together with the
+previous shaft identity and known-translation controls, all three frozen
+parts now have local and Ubuntu evaluator controls. The replay remains only
+an offline geometry measurement: no AeroPyle result, simulation, policy or
+physical validation was produced, and no upload or credit use occurred. The
+corrected host report SHA-256 is
+`5ec6928c25b2b2367017398e1cd8ca3e6d8d519ed9691cb08635415e0a081347`.
+
+## Physical AI benchmark literature update — 2026-12-08
+
+Reviewed current primary sources for task qualification, synthetic episodes,
+geometry-conditioned optimization and generalization: [HandsOn
+(arXiv:2610.26765)](https://arxiv.org/abs/2610.26765), [PhyVisGen
+(arXiv:2609.25653)](https://arxiv.org/abs/2609.25653), [SCOUT at ICRA
+2026](https://icra2026-rigorous-perception.github.io/pdf/anand2026.pdf) and
+[RoboKit, CoRL 2026 Spotlight](https://arxiv.org/abs/2611.20185v2). The paper
+results remain author-reported; no methods or outcomes were reproduced here.
+
+HandsOn separates demonstration-backed core tasks from evaluation-only
+asset/relation transfer, uses native stage checkers and ordered progress, and
+qualifies tasks with reviewed pilot episodes and independent completion
+evidence. Daedalus PAI-3/4 and the dataset specification now require a frozen
+task card, a minimum 20-attempt pilot that includes failures and boundary
+conditions, independent objective evidence, and a proposed 98% label-agreement
+gate before scaling. The 600-attempt plan is explicitly a later ceiling, not
+the initial batch. PhyVisGen reports 65–95% zero-shot physical success on five
+tasks using IPC contact and scene reconstruction; its soft-gripper and
+hardware regime does not transfer to the current rigid CAD pilot, so no such
+rate is attributed to Daedalus. SCOUT and RoboKit motivate per-task quality
+and compute-cost reporting, but image-to-3D routing and GPU-parallel learning
+remain outside this beta and the current 8 GB GPU budget.
+
+Updated `research.md`, `dataset.md`, PAI-3/PAI-4 specifications and roadmap
+summaries. Added the reviewed literature to the English README and public-site
+research cards. Phase status remains planned; no simulator or robot episodes
+were generated. Next independent implementation gate is a single task card
+and checker pilot; only proceed to MuJoCo attempts after the host and task
+configuration are pinned. No optimizer job, credit use or upload occurred.
+
+## Research and beta regression checks — 2026-12-08
+
+The targeted beta suite passed: 24 tests and two subtests across collection,
+keyed-assembly evaluation, texture evaluation, clearance selection and archive
+duplicate auditing. `git diff --check` passed, and the generated homepage
+matched the site template and roadmap manifest; the two generated HTML pages
+contain the four newly reviewed research links. JSON records parse.
+
+The full repository test command did not reach execution: pytest collection
+reported 79 import errors because the local environment lacks `pydantic` and
+PyYAML (`yaml`). No dependencies were installed to mask this environment
+state. The missing packages and full-suite limitation should be resolved in a
+properly provisioned development environment before claiming repository-wide
+test coverage.

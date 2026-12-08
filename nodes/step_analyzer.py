@@ -179,7 +179,12 @@ def _count_unique(shape, kind) -> int:
     to catch.
     """
     from OCP.TopExp import TopExp
-    from OCP.TopTools import TopTools_IndexedMapOfShape
+    try:
+        from OCP.TopTools import TopTools_IndexedMapOfShape
+    except ImportError:
+        from OCP.OCP.collections import (
+            IndexedMap_TopoDS_Shape_TopTools_ShapeMapHasher as TopTools_IndexedMapOfShape,
+        )
 
     mapping = TopTools_IndexedMapOfShape()
     TopExp.MapShapes_s(shape, kind, mapping)
@@ -233,7 +238,8 @@ def _geometry_of(shape, unit: float) -> GeometrySummary:
     box = Bnd_Box()
     BRepBndLib.Add_s(shape, box)
     box.SetGap(0.0)
-    x0, y0, z0, x1, y1, z1 = box.Get()
+    x0, y0, z0 = box.CornerMin().Coord()
+    x1, y1, z1 = box.CornerMax().Coord()
 
     return GeometrySummary(
         volume_m3=volume.Mass() * unit ** 3,
