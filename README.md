@@ -440,6 +440,13 @@ One canonical GLB set now transfers byte-for-byte with verified hashes. The
 geometry benchmark only; it has not been run through AeroPyle, a simulator or
 a physical robot.
 
+A frozen insertion task card now checks the shaft at seven lateral offsets
+and the key along its axial seating path. The sampled B-rep labels reproduce
+on macOS and Ubuntu 24.04.5. This is waypoint geometry evidence, not a
+continuous collision proof, simulation episode or AeroPyle result.
+[Task card](docs/physical_ai/task_cards/keyed_shaft_insertion_task_001.json) ·
+[Cross-platform report](docs/physical_ai/keyed-shaft-trajectory-sweep-001.json)
+
 
 The next direction is **engineering-grounded assets, interaction benchmarks,
 and robot-learning data**, extending the existing design and evidence stack.

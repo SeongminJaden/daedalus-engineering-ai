@@ -60,4 +60,4 @@ follows from MuJoCo success.
 
 ## Verification log
 
-No implementation or execution results exist for this phase yet. On completion, record the commit, environment, commands, input hashes, results/failures and artifact locations. Check items only when supported by execution evidence.
+A frozen keyed-shaft task card and a CPU-only B-rep kinematic path screen are implemented and replayed on macOS and Ubuntu; see the [cross-platform report](keyed-shaft-trajectory-sweep-001.json). This checks sampled rigid geometry only. No simulator, policy, contact dynamics, AeroPyle optimization or physical insertion has been evaluated, so the phase remains planned. The next gate is a pinned MuJoCo task and checker followed by a reviewed pilot that includes failures and boundary cases.

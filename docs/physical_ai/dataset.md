@@ -85,6 +85,21 @@ model remains simulation evidence only. The current keyed-shaft data is a
 static geometric clearance benchmark; it contains no demonstration or policy
 episode.
 
+### Executed keyed-assembly path screen
+
+The frozen [`keyed_shaft_insertion_task_001` card](task_cards/keyed_shaft_insertion_task_001.json)
+defines axial shaft insertion and subsequent key seating for the synthetic
+shaft, hub and key. A bounded B-rep screen sampled 31 shaft poses at each of
+seven lateral offsets and 16 key positions. macOS and Ubuntu 24.04.5 agreed
+on the clear, boundary and interference labels and first sampled collision
+positions; the key path had zero measured overlap at all waypoints. See the
+[reproducible comparison record](keyed-shaft-trajectory-sweep-001.json).
+
+This is a set of discrete geometric checks, not continuous collision
+detection, contact dynamics, a simulator episode or physical validation. The
+task is suitable for preparing a future simulator checker; it has not yet
+passed the task-qualification pilot or produced learning data.
+
 ## Splits and statistical analysis
 
 Split CAD identities and parameter families before generating material, compression and viewpoint derivatives. Keep derivatives in the same split. Different random seeds alone do not establish independent geometry. Report interpolation holdouts separately from geometry outside the training range; cluster similar shapes to check leakage.

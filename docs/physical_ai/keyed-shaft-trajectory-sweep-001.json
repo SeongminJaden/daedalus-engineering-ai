@@ -1,0 +1,125 @@
+{
+  "run_id": "keyed_shaft_insertion_brep_sweep_20261208_001",
+  "task_id": "keyed_shaft_insertion_task_001",
+  "case_id": "keyed_shaft_assembly_df4570bfa42b",
+  "status": "PASS",
+  "evidence_level": "CAD_BREP_KINEMATIC_SWEEP_SCREEN_ONLY",
+  "inputs": {
+    "task_card_sha256": "5806e92cd7df3c042be96baf88ab486d372a056f3b8a767e381a74a962ca65af",
+    "case_record_sha256": "7d49bd82aba8d42d74e784017ea164d46c7fafb5d434630d45443e22503fec13",
+    "source_package_sha256": "3fe60053611c02499dd8c6196d59d22cab9e9525a34f0e7abe34876f4593a81c",
+    "protocol_sha256": "e0d5a5b06ca872da9c6cda05def1b0d89e79d6c4dbfe0e1f6c03c9d1f1bb5957",
+    "source_step_sha256": {
+      "shaft": "dbbe2f14d3892b9c7a8e1dfbb97bfc30fb6618a155a8de98d551bc7fd5509c3c",
+      "hub": "97d53a0de4ba60a9403e0bbba90567dbf175f04c3d3256f81555fccb313f8199",
+      "key": "ef4efffa53388076eb29ffced52a7b0cb2c4d20931d36693191da6152bfed0fc"
+    },
+    "checker_script_sha256": "9695a3e020060769b281292028874da72dc8f265d9a28a225c92a43fe2d47832",
+    "transfer_manifest_sha256": "bd15100ed7f7a2e77091824bee3288a11e1e4d3d67c906fe1f7659affc41b301"
+  },
+  "protocol": {
+    "shaft_waypoints_per_track": 31,
+    "lateral_offset_controls_um": [
+      -125,
+      -100,
+      -75,
+      0,
+      75,
+      100,
+      125
+    ],
+    "key_waypoints": 16,
+    "boolean_query_count": 249,
+    "boolean_volume_cutoff_mm3": 1e-06
+  },
+  "cross_platform": {
+    "task_case_package_and_STEP_hashes_match": true,
+    "labels_and_first_collision_waypoints_match": true,
+    "maximum_track_overlap_delta_mm3": 2.5579538487363607e-13,
+    "volume_tolerance_mm3": 1e-06,
+    "key_path_passes_both_hosts": true
+  },
+  "tracks": [
+    {
+      "offset_z_um": -125,
+      "label": "interference",
+      "first_collision_x_mm": -58.0,
+      "local_max_overlap_volume_mm3": 6.421778194867272,
+      "ubuntu_max_overlap_volume_mm3": 6.4217781948670165
+    },
+    {
+      "offset_z_um": -100,
+      "label": "boundary",
+      "first_collision_x_mm": null,
+      "local_max_overlap_volume_mm3": 0.0,
+      "ubuntu_max_overlap_volume_mm3": 0.0
+    },
+    {
+      "offset_z_um": -75,
+      "label": "clear",
+      "first_collision_x_mm": null,
+      "local_max_overlap_volume_mm3": 0.0,
+      "ubuntu_max_overlap_volume_mm3": 0.0
+    },
+    {
+      "offset_z_um": 0,
+      "label": "clear",
+      "first_collision_x_mm": null,
+      "local_max_overlap_volume_mm3": 0.0,
+      "ubuntu_max_overlap_volume_mm3": 0.0
+    },
+    {
+      "offset_z_um": 75,
+      "label": "clear",
+      "first_collision_x_mm": null,
+      "local_max_overlap_volume_mm3": 0.0,
+      "ubuntu_max_overlap_volume_mm3": 0.0
+    },
+    {
+      "offset_z_um": 100,
+      "label": "boundary",
+      "first_collision_x_mm": null,
+      "local_max_overlap_volume_mm3": 0.0,
+      "ubuntu_max_overlap_volume_mm3": 0.0
+    },
+    {
+      "offset_z_um": 125,
+      "label": "interference",
+      "first_collision_x_mm": -58.0,
+      "local_max_overlap_volume_mm3": 6.421778194869077,
+      "ubuntu_max_overlap_volume_mm3": 6.421778194868928
+    }
+  ],
+  "key_path": {
+    "status": "PASS",
+    "maximum_hub_overlap_volume_mm3": 0.0,
+    "maximum_shaft_overlap_volume_mm3": 0.0
+  },
+  "environments": {
+    "local": {
+      "os": "macOS-26.5.1-arm64-arm-64bit",
+      "python": "3.12.13",
+      "build123d": "0.13.0",
+      "elapsed_seconds": 0.6172715839929879,
+      "report_sha256": "7d3f2d4d41493cbecc4cb91699ea255d1bd275559270fbca7965f454adc2cb7c"
+    },
+    "ubuntu": {
+      "os": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+      "python": "3.12.3",
+      "build123d": "0.13.0",
+      "elapsed_seconds": 0.6346166530274786,
+      "peak_child_rss_kib": 406380,
+      "report_sha256": "6d11488c145bc3d83cb1cbd18a1326046cd5381176d9dab028007bde64c03fdb",
+      "runner_report_sha256": "2d55ce7b2c31c253e9194e6fe4a9677281567a0d19f0cafbc0ce31fa9ee75b4d"
+    }
+  },
+  "limitations": [
+    "Only static B-rep intersections at the listed waypoints were checked.",
+    "No contact dynamics, forces, friction, compliance, controller or policy was evaluated.",
+    "No AeroPyle optimization or physical insertion was performed.",
+    "This report is a waypoint-based rigid B-rep overlap screen; it is not a continuous collision proof."
+  ],
+  "simulation": false,
+  "physical_validation": false,
+  "aeropyle_tested": false
+}

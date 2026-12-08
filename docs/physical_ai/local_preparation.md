@@ -355,3 +355,27 @@ triangle reductions. The two cases took 1.709 seconds and peaked at 104.0 MiB
 child RSS. All three canonical parts now have exact-byte identity controls on
 both local and Ubuntu evaluators. This verifies the evaluator path only; it
 does not establish optimization quality or task success.
+
+## Keyed-shaft insertion path screen
+
+The [task card](task_cards/keyed_shaft_insertion_task_001.json) fixes the hub,
+inserts the shaft along +X, then slides the key along the axial keyway. The key
+path follows the source CAD: its bounds show an internal, roofed channel, so a
+vertical key drop would not be a valid assembly path. The checker uses the
+frozen STEP files and case labels, permits at most 250 B-rep Boolean queries,
+and stops after 45 seconds. Run locally with:
+
+```sh
+.venv/bin/python -m pytest -q tests/test_beta_assembly_task.py
+.venv/bin/python scripts/sweep_beta_assembly_task.py \
+  --output artifacts/beta/<run-id>/local_report.json
+```
+
+The [comparison record](keyed-shaft-trajectory-sweep-001.json) reports 249
+queries: 31 shaft positions at each of seven lateral offsets and 16 key
+positions. The same frozen source hashes, labels and first sampled collision
+positions were reproduced on macOS and Ubuntu 24.04.5. Clear and boundary
+tracks had zero overlap; ±125 µm interference controls first intersected at
+shaft translation −58 mm and reached about 6.42178 mm³ overlap. The key path
+had zero measured hub and shaft overlap. These are sampled B-rep results, not
+a continuous collision proof, simulation, AeroPyle result or physical test.

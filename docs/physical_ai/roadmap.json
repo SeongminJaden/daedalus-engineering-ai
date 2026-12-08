@@ -42,7 +42,7 @@
         "PAI-1",
         "PAI-2"
       ],
-      "summary": "Qualify one rigid assembly task with an independent checker, stage-level outcomes and held-out asset relations before scaling simulation episodes."
+      "summary": "Qualify one rigid assembly task with an independent checker, stage-level outcomes and held-out asset relations before scaling simulation episodes. A keyed-shaft B-rep path screen is implemented and replayed on macOS and Ubuntu; simulator qualification remains open."
     },
     {
       "id": "PAI-4",

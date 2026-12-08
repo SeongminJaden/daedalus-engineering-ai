@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "task_id": "keyed_shaft_insertion_task_001",
+  "status": "FROZEN_FOR_GEOMETRIC_PATH_PILOT",
+  "case_id": "keyed_shaft_assembly_df4570bfa42b",
+  "design_sha256": "df4570bfa42b48e16659b6693819c89ff07be13f56e1d1c873405ec365e2d82c",
+  "source_package": "../keyed-shaft-assembly-001.zip",
+  "source_package_sha256": "3fe60053611c02499dd8c6196d59d22cab9e9525a34f0e7abe34876f4593a81c",
+  "rights": "Apache-2.0; synthetic geometry declared by project operator",
+  "evidence_level": "TASK_SPECIFICATION_ONLY",
+  "goal": "Insert the keyed shaft along +X into the fixed slotted hub, then slide the key along +X through the axial keyway.",
+  "frames_and_units": {
+    "source_design_unit": "mm",
+    "glb_unit": "m",
+    "shaft_axis": "+X",
+    "hub_axis": "+X",
+    "keyseat_normal": "+Y",
+    "key_axial_insertion_axis": "+X",
+    "lateral_offset_axis": "+Z",
+    "shaft_rotation_about_x_deg": 0,
+    "hub_pose": "fixed at the source origin"
+  },
+  "initial_state": {
+    "shaft_translation_mm": [-60.0, 0.0, 0.0],
+    "key_translation_offset_mm": [-30.0, 0.0, 0.0],
+    "note": "The shaft and key ends are flush with the hub entrance; both begin outside the axial opening."
+  },
+  "goal_state": {
+    "shaft_translation_mm": [0.0, 0.0, 0.0],
+    "key_translation_offset_mm": [0.0, 0.0, 0.0],
+    "shaft_lateral_offset_z_um": 0,
+    "note": "Matches the canonical source-frame pose used by the frozen 36-pose CAD protocol."
+  },
+  "action_constraints": {
+    "shaft_motion": "monotone translation along +X; no rotation or Y/Z motion",
+    "key_motion": "monotone translation along +X after shaft insertion; no rotation or Y/Z motion",
+    "allowed": ["rigid translations along the specified axes"],
+    "forbidden": ["changing part geometry", "penetrating parts", "rotating the shaft or key", "moving the fixed hub"]
+  },
+  "geometric_path_protocol": {
+    "shaft_translation_x_mm": {"start": -60.0, "target": 0.0, "step": 2.0},
+    "key_x_offset_mm": {"start": -30.0, "target": 0.0, "step": 2.0},
+    "shaft_lateral_offset_controls_z_um": [-125, -100, -75, 0, 75, 100, 125],
+    "expected_terminal_labels_by_absolute_offset_um": {
+      "0": "clear",
+      "75": "clear",
+      "100": "boundary",
+      "125": "interference"
+    },
+    "max_brep_boolean_queries": 250,
+    "max_run_seconds": 45
+  },
+  "success_evidence": {
+    "shaft_path": "B-rep intersection volume at each sampled pose; terminal label is cross-checked against the frozen analytic clearance and CAD case record.",
+    "key_path": "B-rep intersection volume against both hub and shaft at each sampled pose; target pose must match the frozen source-frame geometry.",
+    "volume_cutoff_mm3": 0.000001,
+    "boundary_policy": "Zero-volume contact is reported as boundary from the analytic margin; it is not treated as positive clearance."
+  },
+  "not_evaluated": [
+    "contact force or impulse",
+    "friction or compliance",
+    "dynamic stability or time-step sensitivity",
+    "robot kinematics, controller or policy",
+    "visual observations or instruction following",
+    "AeroPyle optimization",
+    "physical insertion or fabricated-part tolerances"
+  ],
+  "simulation": false,
+  "physical_validation": false,
+  "aeropyle_tested": false
+}

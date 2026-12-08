@@ -2301,8 +2301,36 @@ Published the English README, updated PAI-3/PAI-4 research gates, synthetic
 asset packages, evaluators and eight selected research references to the
 public repository. GitHub Pages is configured for `master` / `docs`; its API
 reported build status `built` for commit
-`d594d449f2d9dccafe602972380aaec19fb7e6ce`. The project page is
+`f8d79fdc6ec28f513f9773cb5ac830af7ac692ac`. The project page is
 https://seongminjaden.github.io/daedalus-engineering-ai/. The worktree was
 clean after publication. Next beta service action is to inspect the existing
 account workspace and visible credit preflight when an authenticated session
 is available; stop before any credit-consuming run whose amount is unknown.
+
+## Keyed-shaft task card and cross-platform B-rep path screen — 2026-12-08
+
+Added `task_cards/keyed_shaft_insertion_task_001.json` and a bounded checker
+for the frozen keyed-shaft, slotted-hub and key source. CAD bounds confirmed
+that the keyway is an internal axial channel; the task therefore seats the
+key along +X after shaft insertion rather than dropping it vertically. The
+card pins the package SHA-256
+`3fe60053611c02499dd8c6196d59d22cab9e9525a34f0e7abe34876f4593a81c`, the
+case record, seven lateral controls and the 45-second/250-query limits.
+
+Four unit checks passed. The local B-rep run completed 249 Boolean queries in
+0.6173 seconds on macOS 26.5.1, Python 3.12.13 and build123d 0.13.0. A
+manifest-verified replay on Ubuntu 24.04.5, Python 3.12.3 and build123d 0.13.0
+completed in 0.6346 seconds; child peak RSS was 406,380 KiB. All input hashes,
+labels and first sampled collision positions matched. The ±125 µm controls
+first intersected at shaft translation −58 mm and reached 6.42178 mm³ maximum
+overlap. The ±100 µm tracks were boundary cases, while −75, 0 and +75 µm were
+clear. The 16-point key path had zero measured overlap with both hub and
+inserted shaft. The [comparison record](keyed-shaft-trajectory-sweep-001.json)
+stores report and transfer-manifest hashes and per-track measurements.
+
+This is a waypoint-based B-rep overlap screen; it does not prove collision
+free motion between samples. It is not a physics simulation, policy or
+AeroPyle evaluation, optimizer submission or physical measurement. The PAI-3
+phase remains planned; a pinned simulator task and a reviewed failure-inclusive
+pilot are still required. No remote packages were installed, no service
+credits were used and no beta data was uploaded.
