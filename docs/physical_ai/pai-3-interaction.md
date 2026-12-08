@@ -60,4 +60,8 @@ follows from MuJoCo success.
 
 ## Verification log
 
-A frozen keyed-shaft task card and a CPU-only B-rep kinematic path screen are implemented and replayed on macOS and Ubuntu; see the [cross-platform report](keyed-shaft-trajectory-sweep-001.json). This checks sampled rigid geometry only. No simulator, policy, contact dynamics, AeroPyle optimization or physical insertion has been evaluated, so the phase remains planned. The next gate is a pinned MuJoCo task and checker followed by a reviewed pilot that includes failures and boundary cases.
+A frozen keyed-shaft task card and a CPU-only B-rep kinematic path screen are implemented and replayed on macOS and Ubuntu; see the [cross-platform report](keyed-shaft-trajectory-sweep-001.json). The headless MuJoCo 4.1.0 engine also passes 18 existing contact and energy regression tests on Ubuntu; see the [runtime record](mujoco-runtime-smoke-001.json). These are geometry and engine checks, not an insertion-task simulation or policy evaluation.
+
+MuJoCo collision geoms are convex. Using the hub mesh directly would fill its non-convex axial keyway and invalidate the 25 µm tolerance controls. The next gate is a clearance-preserving convex representation derived from the source profiles, verified against the B-rep cases before a task pilot. The current candidate is [mjfit](https://github.com/younghyopark/mjfit); its suitability for this design remains unverified. PAI-3 remains **PLANNED**.
+
+A pinned `mjfit` 0.1.0 run produced a separate 20 mm round peg/hole model with 25 µm nominal clearance and passed its 54 shape/peg tests. It compiled to 143 collision geoms at the chosen 2.5 µm circle error. This is a third-party generator smoke test, not a keyed-assembly simulation or a success-rate result; see the [probe record](mjfit-clearance-probe-001.json). The upstream full suite could not collect one optional benchmark-report test because `pandas` was not installed; no extra benchmark dependencies were added.

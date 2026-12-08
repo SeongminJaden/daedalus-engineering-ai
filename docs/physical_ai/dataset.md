@@ -100,6 +100,15 @@ detection, contact dynamics, a simulator episode or physical validation. The
 task is suitable for preparing a future simulator checker; it has not yet
 passed the task-qualification pilot or produced learning data.
 
+MuJoCo 4.1.0's headless CPU runtime passes the repository's existing contact
+and energy controls, but its collision geoms are convex. The keyed hub mesh
+cannot be used directly because its convex hull would close the keyway. A
+profile-based convex representation must first reproduce the B-rep labels at
+the 25 µm clearance scale. The proposed [mjfit](https://github.com/younghyopark/mjfit)
+route is not yet verified on this source; no task-level contact episodes have
+been generated. The [engine smoke record](mujoco-runtime-smoke-001.json)
+separates that readiness check from task data.
+
 ## Splits and statistical analysis
 
 Split CAD identities and parameter families before generating material, compression and viewpoint derivatives. Keep derivatives in the same split. Different random seeds alone do not establish independent geometry. Report interpolation holdouts separately from geometry outside the training range; cluster similar shapes to check leakage.

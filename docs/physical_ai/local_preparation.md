@@ -379,3 +379,48 @@ tracks had zero overlap; ±125 µm interference controls first intersected at
 shaft translation −58 mm and reached about 6.42178 mm³ overlap. The key path
 had zero measured hub and shaft overlap. These are sampled B-rep results, not
 a continuous collision proof, simulation, AeroPyle result or physical test.
+
+## Headless MuJoCo runtime readiness
+
+On Ubuntu 24.04.5, `mujoco-core==4.1.0` was installed into a separate Python
+target directory so the project's existing virtual environment stayed
+unchanged. With Python 3.12.3, NumPy 2.5.5 and pytest 9.2.0, the 18 existing
+[`nodes/mujoco_node.py`](../../nodes/mujoco_node.py) contact and energy tests
+passed. The [runtime record](mujoco-runtime-smoke-001.json) also reports a
+headless 1,000-step gravity smoke model. Neither check simulates the keyed
+assembly.
+
+For a host with the repository test environment already installed, install
+the pinned core to an isolated location and run the node controls with:
+
+```sh
+MUJOCO_SITE=/path/to/mujoco-core-site
+.venv/bin/python -m pip install --no-deps --target "$MUJOCO_SITE" \
+  mujoco-core==4.1.0
+PYTHONPATH="$MUJOCO_SITE" .venv/bin/python -m pytest -q tests/test_mujoco.py
+```
+
+MuJoCo uses convex collision geoms. Before using the source hub in a dynamic
+task, derive collision pieces that preserve its non-convex keyway and verify
+the 25 µm boundary against the B-rep record. The candidate [mjfit
+generator](https://github.com/younghyopark/mjfit) has not been tested on this
+assembly.
+
+## Exact-profile generator probe
+
+The [Blind Precise Assembly preprint](https://arxiv.org/abs/2610.23849)
+releases [mjfit](https://github.com/younghyopark/mjfit), which constructs
+convex-prism collision pieces from an extruded profile. The source was pinned
+to commit `5833f465896e1e06bc4be4f003be847f5183a4db`; its MIT licence and
+Python entry point were reviewed. A separate round peg/hole model with a
+20 mm nominal bore, 25 µm clearance and 2.5 µm circle error compiled in
+MuJoCo 4.1.0 and stepped for 1,000 CPU steps. It used 141 profile vertices
+and compiled to 143 geoms. The generator's shape and peg tests passed 54
+checks. See the [probe record](mjfit-clearance-probe-001.json).
+
+The full third-party test collection stopped at `test_benchmark_report.py`
+because the environment lacks its optional `pandas` dependency. That package
+was not installed. This experiment does not represent the Daedalus shaft,
+key or hub, and it does not evaluate insertion success. Next, extract the
+source axial profiles and test whether the pinned generator can preserve the
+frozen B-rep labels at the 25 µm boundary.

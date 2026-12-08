@@ -447,6 +447,17 @@ continuous collision proof, simulation episode or AeroPyle result.
 [Task card](docs/physical_ai/task_cards/keyed_shaft_insertion_task_001.json) ·
 [Cross-platform report](docs/physical_ai/keyed-shaft-trajectory-sweep-001.json)
 
+The headless MuJoCo 4.1.0 CPU runtime also passes 18 existing contact and
+energy controls on Ubuntu 24.04.5. This checks engine readiness only. The
+keyed assembly is not simulated yet: its non-convex hub must be converted to
+collision geoms that preserve the 25 µm source-CAD margin.
+[Runtime evidence](docs/physical_ai/mujoco-runtime-smoke-001.json)
+
+A pinned `mjfit` 0.1.0 probe also compiled a separate 20 mm round-profile
+control at 25 µm clearance; 54 upstream shape and peg tests passed. This does
+not represent the keyed assembly or a Daedalus insertion result.
+[Probe record](docs/physical_ai/mjfit-clearance-probe-001.json)
+
 
 The next direction is **engineering-grounded assets, interaction benchmarks,
 and robot-learning data**, extending the existing design and evidence stack.

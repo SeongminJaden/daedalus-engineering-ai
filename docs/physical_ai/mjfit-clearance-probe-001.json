@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "run_id": "mjfit_clearance_generator_smoke_20261208_001",
+  "status": "PASS_WITH_UPSTREAM_TEST_LIMITATION",
+  "evidence_level": "THIRD_PARTY_GEOMETRY_GENERATOR_SMOKE_ONLY",
+  "upstream": {
+    "project": "mjfit",
+    "version": "0.1.0",
+    "git_commit": "5833f465896e1e06bc4be4f003be847f5183a4db",
+    "license": "MIT",
+    "paper": "https://arxiv.org/abs/2610.23849"
+  },
+  "environment": {
+    "os": "Ubuntu 24.04.5 LTS",
+    "python": "3.12.3",
+    "mujoco_core": "4.1.0",
+    "numpy": "2.5.5",
+    "mapbox_earcut": "2.1.0",
+    "PyYAML": "6.0.4",
+    "pytest": "9.2.0"
+  },
+  "geometry_probe": {
+    "shape": "round peg and hole; separate from the Daedalus keyed-shaft CAD",
+    "nominal_hole_radius_m": 0.01,
+    "clearance_m": 2.5e-05,
+    "circle_polygon_max_error_m": 2.5e-06,
+    "outline_vertex_count": 141,
+    "vertex_radius_min_m": 0.01000248268354618,
+    "vertex_radius_max_m": 0.010002482683546183,
+    "compiled_geom_count": 143,
+    "compiled_body_count": 3
+  },
+  "runtime_probe": {
+    "steps": 1000,
+    "timestep_s": 0.001,
+    "simulated_time_s": 1.0000000000000007,
+    "final_contacts": 4,
+    "final_qpos_finite": true,
+    "renderer_used": false
+  },
+  "upstream_tests": {
+    "selected": "tests/test_shapes.py tests/test_peg.py",
+    "status": "PASS",
+    "passed": 54,
+    "runtime_s": 0.18,
+    "full_suite_status": "COLLECTION_FAILED",
+    "full_suite_failure": "tests/test_benchmark_report.py imports pandas, which is not installed in the existing environment. No optional benchmark dependencies were installed."
+  },
+  "interpretation": "The pinned generator produced and compiled a small-clearance round profile in MuJoCo 4.1 and stepped a separate synthetic model. The 141-edge polygon and 143 collision geoms are a measured representation cost. No insertion-success, force, policy, physical, AeroPyle, or Daedalus keyed-shaft result was evaluated.",
+  "daedalus_case": false,
+  "aeropyle_tested": false,
+  "physical_validation": false
+}

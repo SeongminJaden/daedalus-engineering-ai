@@ -2334,3 +2334,62 @@ AeroPyle evaluation, optimizer submission or physical measurement. The PAI-3
 phase remains planned; a pinned simulator task and a reviewed failure-inclusive
 pilot are still required. No remote packages were installed, no service
 credits were used and no beta data was uploaded.
+
+## MuJoCo 4.1 headless CPU readiness — 2026-12-08
+
+Installed the pinned `mujoco-core==4.1.0` CPU package into a separate target
+directory on the verified Ubuntu 24.04.5 host. This release splits the minimal
+simulation bindings from optional visualization packages; no renderer or GPU
+was installed or used. The package was placed alongside, rather than into,
+the existing project virtual environment. Runtime versions were Python 3.12.3,
+NumPy 2.5.5 and pytest 9.2.0.
+
+A headless sphere-and-plane smoke model completed 1,000 steps at 0.5 ms
+(`0.5 s` simulated). The engine time differed from the expected value by
+`3.33e-16 s`; final sphere height was `0.0196328 m`. The first harness version
+incorrectly required exact floating-point equality and rejected this valid
+step-clock result; a `1e-9 s` tolerance corrected the harness. This was not a
+MuJoCo failure. The existing [`tests/test_mujoco.py`](../../tests/test_mujoco.py)
+suite then passed all 18 contact, incline and energy-stability controls in
+3.43 seconds. The tested source and test file hashes match this repository.
+The [machine-readable record](mujoco-runtime-smoke-001.json) captures these
+checks.
+
+This confirms only engine compatibility and existing solver controls. No
+keyed-shaft task, policy, AeroPyle optimization or physical measurement was
+run. MuJoCo collision geoms are convex; the source hub's convex hull closes
+its axial keyway. The next gate is to derive profile-based convex collision
+pieces, compare their labels with the frozen B-rep 25 µm boundary, and only
+then begin a failure-inclusive task pilot. Reviewed the recent
+[Blind Precise Assembly preprint](https://arxiv.org/abs/2610.23849) and its
+[mjfit implementation](https://github.com/younghyopark/mjfit) as candidates;
+neither has been reproduced or applied to this CAD case. No service credits
+were used and no beta data was uploaded.
+
+## MuJoCo profile-generator compatibility probe — 2026-12-08
+
+Reviewed the [Blind Precise Assembly preprint](https://arxiv.org/abs/2610.23849)
+and its [MIT-licensed `mjfit` implementation](https://github.com/younghyopark/mjfit).
+The authors describe exact convex-prism assemblies for planar outlines and
+report proprioception-only policies with 73% zero-shot real insertion on
+their tested peg shapes. These results are not Daedalus measurements. MuJoCo's
+collision implementation requires non-convex shapes to be represented as a
+union of convex geoms; directly using the keyed hub mesh would replace its
+keyway with a filled convex hull.
+
+Pinned `mjfit` to commit
+`5833f465896e1e06bc4be4f003be847f5183a4db` and tested it against
+`mujoco-core==4.1.0` on Ubuntu 24.04.5. Its round-profile generator compiled a
+separate 20 mm bore control with 25 µm clearance and 2.5 µm circle error into
+143 geoms from 141 profile vertices. A 1,000-step CPU run completed with
+finite state. `tests/test_shapes.py` and `tests/test_peg.py` passed 54 checks
+in 0.18 seconds.
+
+The full external test suite did not collect: `test_benchmark_report.py`
+imports optional `pandas`, which was absent. No benchmark dependencies were
+installed to force collection. This control is not the keyed-shaft CAD and
+does not establish fit success, a robot policy or a physical result. Next,
+derive the keyed shaft and hub axial profiles from source CAD and compare any
+generated convex geometry with the frozen B-rep labels, particularly the
+25 µm boundary. The run details are in
+[`mjfit-clearance-probe-001.json`](mjfit-clearance-probe-001.json).

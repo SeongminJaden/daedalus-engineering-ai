@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "run_id": "mujoco_cpu_runtime_smoke_20261208_001",
+  "status": "PASS",
+  "evidence_level": "ENGINE_SMOKE_AND_EXISTING_NODE_REGRESSION",
+  "host": {
+    "os": "Ubuntu 24.04.5 LTS",
+    "architecture": "x86_64",
+    "python": "3.12.3"
+  },
+  "software": {
+    "mujoco_distribution": "mujoco-core",
+    "mujoco_version": "4.1.0",
+    "numpy": "2.5.5",
+    "pytest": "9.2.0",
+    "renderer": "not installed or used"
+  },
+  "installation_scope": "mujoco-core was installed from its pinned PyPI release into a separate target directory using the existing environment pip. The existing project virtual environment and source tree were not modified.",
+  "headless_gravity_smoke": {
+    "status": "PASS",
+    "model": "one sphere above a plane under gravity; no robot, assembly or rendering",
+    "steps": 1000,
+    "timestep_s": 0.0005,
+    "simulated_time_s": 0.5000000000000003,
+    "time_error_s": 3.3306690738754696e-16,
+    "final_sphere_z_m": 0.01963278515119296,
+    "runtime_s": null
+  },
+  "existing_node_regression": {
+    "path": "../../tests/test_mujoco.py",
+    "sha256": "50c1605213a5a3a77a87a81372ba9249a6ba28d75b6cec835e6af3e89148c734",
+    "node_sha256": "8dd36307a2b296c88fd2aac52d1482fa6d40321af85a760495ceb045ee7d28ad",
+    "result": "18 passed",
+    "runtime_s": 3.43,
+    "scope": "Existing drop, contact, incline, energy-stability and solver controls in nodes/mujoco_node.py."
+  },
+  "diagnostics": {
+    "initial_time_check": "A first smoke script used exact floating-point equality and failed despite a completed run. The check was corrected to a 1e-9 second tolerance; measured error was 3.33e-16 seconds. This was a test-harness assertion, not a simulator failure."
+  },
+  "assembly_task_simulation": false,
+  "robot_policy_evaluation": false,
+  "aeropyle_tested": false,
+  "physical_validation": false,
+  "limitations": [
+    "This only verifies the CPU engine import, stepping, and the existing node controls.",
+    "No keyed-shaft insertion, robot, policy, AeroPyle optimization, or physical measurement was run.",
+    "MuJoCo collision geoms are convex; source mesh collision must be decomposed and checked against the CAD/B-rep clearance labels before task-level simulation."
+  ],
+  "next_gate": "Generate collision geometry that preserves the keyed assembly profile and its 25 micrometre clearance. Validate its geometric outcomes against the frozen B-rep cases before running the task pilot."
+}
