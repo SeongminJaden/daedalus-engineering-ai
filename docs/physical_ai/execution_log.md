@@ -2858,3 +2858,18 @@ inspection and an output size and polygon comparison. My Page displayed
 authorization for automated upload or inspection-stage job quote was observed.
 The quote follows import. A manual import of inspection-stage.glb can advance
 the job to quote review. Keep the downsampled control offline.
+
+## Inspection stage WEB job 348 — 2026-12-09
+
+One interactive UI run used the modeled assembly, Measurement · Digital Twin,
+and GLB output. Jobs displayed COMPLETED in 58 seconds. The quote and balance
+reconciled at 94 − 3 = 91. The returned GLB grew from 7,616 to 10,880 bytes
+while triangles fell from 242 to 234. The inspection-target material references
+a 4 × 4 image in the output versus 128 × 128 in the source. The first local
+attempt lacked DracoPy and was discarded. With DracoPy 2.2.0 the frozen plane
+missed all 32 output target probes. Its surface moved down by 23.396 µm.
+For an explicitly secondary comparison, use the original x and y coordinates
+and the decoded inspection-target plane's z in each mesh. All 32 probes
+resolved in both. Source red values alternated between 255 and 0; the output
+returned 184 at every position. This tests sampled texture content, not camera
+performance. [Hashes and probe samples](inspection-stage-web-348.json).
