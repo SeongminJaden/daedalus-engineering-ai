@@ -2824,3 +2824,24 @@ Two WEB jobs completed, two manual report receipts verified, no organizer
 reply or confirmed fix observed. The displayed balance remained 94 credits.
 No APP job ran. Next prepare the textured multi-part assembly and use a
 degraded inspection target as a local control before service evaluation.
+
+## Camera inspection stage and degraded image control — 2026-12-09
+
+Built a seven-part synthetic inspection stage with a base, post, bracket,
+camera, lens, carrier and textured target. The 64 mm target contains 32
+alternating squares per row. After GLB export and reload, 32 world-space
+probes on the same row yielded 31 threshold crossings and a red-channel range
+of 255. A box-filtered 16 × 16 texture on the same geometry yielded zero
+crossings and zero range. The test samples texture values at the surface;
+it does not simulate optics or establish camera detection performance.
+Two independent builds matched both digests and measurements. The original
+digest differed from every GLB in the top-level study ZIPs.
+
+Rebuild with the requirements-beta environment using
+`python scripts/prepare_inspection_stage.py --output artifacts/beta/inspection-stage-001`.
+Measure a decoded result in the same world frame using
+`python scripts/prepare_inspection_stage.py --measure result.glb`.
+[Measurements](inspection-stage-001.json). Only the full-resolution scene is a
+service candidate. The downsampled copy stays offline. No service run, issue
+report or credit charge occurred. Before submitting, verify the workspace's
+multi-part and texture input guidance and inspect the quoted job cost.
