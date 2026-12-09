@@ -2845,3 +2845,16 @@ Measure a decoded result in the same world frame using
 service candidate. The downsampled copy stays offline. No service run, issue
 report or credit charge occurred. Before submitting, verify the workspace's
 multi-part and texture input guidance and inspect the quoted job cost.
+
+## Inspection stage distribution and WEB preflight — 2026-12-09
+
+The candidate GLB contains seven meshes and one embedded PNG. Its buffer
+requires no external URI. The [replay archive](inspection-stage-001.zip)
+contains the candidate, local control, frozen measurements, evaluator and
+pinned preparation dependencies. Both measurements matched the archived
+records from a fresh extraction. The WEB guide requests visual texture
+inspection and an output size and polygon comparison. My Page displayed
+94 credits and both prior issues still showed New with no reply. No organizer
+authorization for automated upload or inspection-stage job quote was observed.
+The quote follows import. A manual import of inspection-stage.glb can advance
+the job to quote review. Keep the downsampled control offline.
