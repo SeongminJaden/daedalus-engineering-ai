@@ -2873,3 +2873,9 @@ and the decoded inspection-target plane's z in each mesh. All 32 probes
 resolved in both. Source red values alternated between 255 and 0; the output
 returned 184 at every position. This tests sampled texture content, not camera
 performance. [Hashes and probe samples](inspection-stage-web-348.json).
+
+The job-linked SaaS / Optimizer issue was submitted once. My Page listed
+three reports, including the job 348 title about the loss of all 31 checker
+transitions. Jobs 339, 346 and 348 each showed New and no reply. The report
+suggests per-surface texel density or a warning for loss of an inspection
+pattern. Await a response or changed build before repeating this case.
