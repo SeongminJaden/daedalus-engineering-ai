@@ -12,7 +12,9 @@ def cross(a, b):
     return a[..., 0] * b[..., 1] - a[..., 1] * b[..., 0]
 
 
-def evaluate(path):
+def evaluate(path, *, first_stations=64):
+    if not 1 <= first_stations <= 64:
+        raise ValueError("Select between 1 and 64 original axial stations")
     mesh = trimesh.load_scene(path, process=False).to_mesh()
     if not 0 < len(mesh.faces) <= 10_000 or not np.isfinite(mesh.vertices).all():
         raise ValueError("Expected a finite triangle mesh with at most 10,000 faces")
@@ -20,7 +22,7 @@ def evaluate(path):
     rays = np.column_stack((np.cos(angles), np.sin(angles)))
     minimum = np.inf
     ambiguous = 0
-    for z in (np.arange(64) + 0.5) * 0.001 / 64:
+    for z in (np.arange(first_stations) + 0.5) * 0.001 / 64:
         segments = trimesh.intersections.mesh_plane(mesh, [0, 0, 1], [0, 0, z])
         if not len(segments):
             ambiguous += len(rays)
@@ -41,7 +43,7 @@ def evaluate(path):
                 shaft = 4000 + 180 * np.cos(angles[i:i + 32] - 2 * np.pi * z / 0.001)
                 minimum = min(minimum, float((first * 1e6 - shaft)[valid].min()))
     return dict(sha256=hashlib.sha256(path.read_bytes()).hexdigest(),
-                rays=64 * 768, ambiguous_rays=ambiguous,
+                rays=first_stations * 768, ambiguous_rays=ambiguous,
                 sampled_min_gap_um=None if ambiguous else minimum,
                 status="inconclusive" if ambiguous else "measured")
 
@@ -49,4 +51,8 @@ def evaluate(path):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("candidate", type=Path)
-    print(json.dumps(evaluate(parser.parse_args().candidate), allow_nan=False, indent=2))
+    parser.add_argument("--first-stations", type=int, default=64,
+                        help="use the first N original stations, keeping their spacing (default: 64)")
+    args = parser.parse_args()
+    print(json.dumps(evaluate(args.candidate, first_stations=args.first_stations),
+                     allow_nan=False, indent=2))

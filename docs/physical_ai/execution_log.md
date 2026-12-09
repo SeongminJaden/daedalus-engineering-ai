@@ -2698,3 +2698,14 @@ same 48,384 rays all resolved, with minimum radial gaps of +5.707 µm in
 the input and −28.430 µm in the output. This restricted comparison shows
 a local geometric intrusion under prescribed alignment. Preserve the
 full-grid failure alongside it. See [job 346 measurements](helical-sleeve-web-346.json).
+
+## Job 346 shared-section replay
+
+The repository sleeve evaluator accepts `--first-stations 63` to reproduce
+the restricted comparison on the original station coordinates. Omitting
+the option retains the frozen 64-station protocol. Both CLI invocations
+on each of the two GLBs reproduced all four archived records, including
+the full-grid inconclusive result. A zero-station request was rejected.
+This replay used local copies and consumed no credits. Next, compare the
+observed axial shortening with changes in both transverse bounds to
+characterize the optimizer result in the original coordinate frame.
