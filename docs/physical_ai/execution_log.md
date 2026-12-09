@@ -2763,3 +2763,13 @@ six origins yielded intrusion and two yielded positive sampled clearance
 clearance (+1.962 to +2.932 µm). This covers eight discrete phases of a
 single synthetic design. The records include each shift and output digest.
 No new optimizer jobs or credits were used.
+
+## Independent checkout replay for job 346 grid controls
+
+Run `python scripts/replay_beta_sleeve_grid.py` from the repository with
+NumPy and trimesh installed (versions recorded in the comparison archive).
+The script uses the published ascending sleeve and the grid inferred from
+job 346. Temporary GLBs are removed after verification. All 22 records
+matched, including serialized mesh digests, ray counts and sampled gaps.
+Two zero-shift cases appear in both series, giving 20 distinct configurations.
+The replay needs neither a GRENETA account nor the private experiment folder.
