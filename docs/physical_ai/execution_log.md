@@ -3043,3 +3043,24 @@ from −1.714286 to +1.714286 mm along x. A relative volume tolerance of
 Retain signed centroid components when scoring the WEB return. The shifted
 control stayed local. Its GLB SHA-256 was
 `c8c77bd1d7cbeb6babb8f656c0b28a982ee011a663278763ae163cd989ab49ac`.
+
+## Fixed-resolution inspection grid blur — 2026-12-10 KST
+
+For local control `inspection-blur-001`, we applied Pillow GaussianBlur to
+the inspection target's original 128 × 128 texture, exported each scene to
+GLB and sampled the same 32 world positions after reloading. The red-channel
+range is the maximum sample minus the minimum (8-bit levels). Crossings count
+adjacent samples on opposite sides of the 128 threshold.
+
+| Blur radius (pixels) | Red range | Crossings |
+| ---: | ---: | ---: |
+| 0 | 255 | 31 |
+| 2 | 54 | 31 |
+| 4 | 1 | 27 |
+| 8 | 1 | 21 |
+
+At radius 2 the edge count stayed at 31 despite a 79% loss in sampled
+contrast. At radius 4 a one-level difference still produced 27 crossings.
+Report both measurements when evaluating returned inspection textures.
+These four local variants belong to one source lineage. They consumed no
+service credits and provide no evidence of a particular optimizer filter.
