@@ -2879,3 +2879,20 @@ three reports, including the job 348 title about the loss of all 31 checker
 transitions. Jobs 339, 346 and 348 each showed New and no reply. The report
 suggests per-surface texel density or a warning for loss of an inspection
 pattern. Await a response or changed build before repeating this case.
+
+## Eight-blade louver WEB job 350 — 2026-12-09
+
+A single interactive Chrome run used the archived louver-8.glb, Modeled Asset,
+Measurement · Digital Twin, and GLB output. Jobs showed completion in 64 s.
+Three beta credits were charged, leaving 88. The mid-span section at y = 0
+recovered the same eight intervals and seven openings, with identical measured
+endpoints in both assets. All eight mesh names and the 96-triangle total
+survived. This section control does not measure the whole surface.
+
+The GLB grew from 4,752 to 18,040 bytes. The JSON chunk grew by 3,832 bytes
+and the binary chunk by 9,456 bytes. Neither GLB contains images. The returned
+file adds NORMAL and TEXCOORD_0 attributes and uses 32 accessors and buffer
+views versus nine in the input. The documented difference in layout accounts
+for the increase at the chunk level; individual attribute costs were not
+isolated. All three local missing-blade regression tests passed.
+[Measurements and hashes](louver-web-350.json).
