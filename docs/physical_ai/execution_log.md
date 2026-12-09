@@ -2737,3 +2737,16 @@ pipeline stage or establish equality of every surface point. See the
 [job record](helical-sleeve-web-346.json) for grid origin, residuals and
 control digest. Next test finer grid spacings to estimate the resolution
 required by this specific fit check. No additional credits were consumed.
+
+## Job 346 fixed-origin grid refinement
+
+Kept the original sleeve triangles and inferred grid origin fixed. Halved
+the grid spacing five times and compared all six controls at the same 63
+stations. The coarsest control reproduced its recorded digest and gap.
+At 15.260 µm spacing the minimum sampled gap was −1.988 µm; at 7.630 µm
+it was +2.135 µm. At 1.907 µm spacing it rose to +5.435 µm, compared
+with +5.707 µm before rounding. All six controls resolved all 48,384 rays.
+These discrete results depend on grid origin and sample locations. Next
+vary the grid origin at the two spacings adjacent to the sign change.
+The [measurement record](helical-sleeve-web-346.json) includes each GLB
+digest. No service call or credit charge occurred.

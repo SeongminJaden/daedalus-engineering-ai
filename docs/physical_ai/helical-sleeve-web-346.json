@@ -107,5 +107,73 @@
       "sampled_min_gap_um": null,
       "status": "inconclusive"
     }
-  }
+  },
+  "grid_refinement_fixed_origin_63": [
+    {
+      "divisor": 1,
+      "step_um": 61.03888154029846,
+      "measurement": {
+        "sha256": "d369853153c59a77a7467f2c300887b414cd651fb99eb1fbe07c5ab65dcbb6a1",
+        "rays": 48384,
+        "ambiguous_rays": 0,
+        "sampled_min_gap_um": -28.430426898940823,
+        "status": "measured"
+      }
+    },
+    {
+      "divisor": 2,
+      "step_um": 30.51944077014923,
+      "measurement": {
+        "sha256": "e66388081076c4e52560b70859e4710a654e6e69f7eeef394ac39826486bac6a",
+        "rays": 48384,
+        "ambiguous_rays": 0,
+        "sampled_min_gap_um": -10.235856565070208,
+        "status": "measured"
+      }
+    },
+    {
+      "divisor": 4,
+      "step_um": 15.259720385074615,
+      "measurement": {
+        "sha256": "06903b2a94239646efca637e26af1b190a4f5390b3ce2410381f96ea7a59c51f",
+        "rays": 48384,
+        "ambiguous_rays": 0,
+        "sampled_min_gap_um": -1.987531779333949,
+        "status": "measured"
+      }
+    },
+    {
+      "divisor": 8,
+      "step_um": 7.629860192537308,
+      "measurement": {
+        "sha256": "8b997d8af2c653fdb10c39a4ea4f27861217c2c3c5f05e5e6fe028d0eb0565f3",
+        "rays": 48384,
+        "ambiguous_rays": 0,
+        "sampled_min_gap_um": 2.1348140604395667,
+        "status": "measured"
+      }
+    },
+    {
+      "divisor": 16,
+      "step_um": 3.814930096268654,
+      "measurement": {
+        "sha256": "cbb1202ef9b666fa175cad6b03bd6e7b37b8cdf7d3fe8038a4ba2156750fb425",
+        "rays": 48384,
+        "ambiguous_rays": 0,
+        "sampled_min_gap_um": 4.1907562074320595,
+        "status": "measured"
+      }
+    },
+    {
+      "divisor": 32,
+      "step_um": 1.907465048134327,
+      "measurement": {
+        "sha256": "b19527d0fa5478d36ad25b28f75173a4a323bf4c927257a4058c881b7c656977",
+        "rays": 48384,
+        "ambiguous_rays": 0,
+        "sampled_min_gap_um": 5.434645176072081,
+        "status": "measured"
+      }
+    }
+  ]
 }
