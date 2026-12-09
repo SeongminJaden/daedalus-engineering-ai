@@ -3001,3 +3001,16 @@ removing the cavity (192 cm³) or preserving it (168 cm³). The 216 cm³ result
 is an oriented integral with overlapping positive contributions and cannot
 be interpreted as physical material volume. Both [regression checks](../../tests/test_hollow_block.py)
 passed. Apply these distinctions when evaluating the first returned mesh.
+
+## Ubuntu memory measurement for the largest prepared surface — 2026-12-09
+
+The 30 GiB Ubuntu host generated, exported and reloaded the 768-cell surface
+with its 4096 × 4096 texture on CPU. The single Python process took 1.16 s
+and peaked at 786,636 KiB RSS under GNU time. The file contained 1,179,648
+triangles, occupied 26,062,884 bytes and had SHA-256
+`b0092014928e00e70c9e6c5910157127e3a4095960519cf70e843a09ecfcb6fa`.
+The [frozen input](app-stress-inputs-001.json) has the same triangle and
+texture dimensions but a different byte digest. For a paired optimizer
+experiment transfer the frozen bytes and verify their digest. The measured
+memory covers synthetic input preparation only. Desktop optimization time
+and memory remain unmeasured.
