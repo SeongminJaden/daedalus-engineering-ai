@@ -2900,3 +2900,14 @@ isolated. All three local missing-blade regression tests passed.
 The job-linked issue form confirmed submission for job 350. Suggested flagging
 negative size reduction and offering the original alongside the export.
 No organizer acceptance or ranking is inferred from the submission receipt.
+
+## Inspection-stage report replay — 2026-12-09
+
+The [replay command](../../scripts/replay_inspection_stage.py) reads the source
+from the published archive and takes the downloaded job 348 GLB as its only
+argument. With DracoPy 2.2.0 it verified the two input digests, target texture
+dimensions, all four probe records and their threshold crossing counts. The
+offline downsampled fixture was rejected when supplied in place of the WEB
+export. This closes the reproduction gap between the original fixed-plane
+evaluator and the secondary comparison on the returned target plane. Reuse
+the existing issue receipt for follow-up if the organizer requests a replay.
