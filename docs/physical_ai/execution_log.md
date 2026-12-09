@@ -2957,3 +2957,13 @@ jaw intervals and aperture measurements matched the published reference;
 the complete JSON matched byte for byte. This verifies source generation on
 the second platform. Desktop APP optimization remains unmeasured. Retain both
 controls for an authorized desktop comparison on eligible hardware.
+
+## Desktop fallback candidate after WEB job 350 — 2026-12-09
+
+The louver can now support a paired comparison with WEB. For independent
+desktop coverage, the field study identifies a conveyor source from the
+existing workcell archive. Its mid-span section resolves eight rollers with
+seven nominal 10 mm openings. Removing the third roller yields seven occupied
+intervals and a 60 mm gap with the other endpoints unchanged. Both controls
+ran offline. Next apply the same section to a returned desktop mesh once
+entitlement and suitable hardware are available.
