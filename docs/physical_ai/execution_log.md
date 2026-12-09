@@ -2967,3 +2967,12 @@ seven nominal 10 mm openings. Removing the third roller yields seven occupied
 intervals and a 60 mm gap with the other endpoints unchanged. Both controls
 ran offline. Next apply the same section to a returned desktop mesh once
 entitlement and suitable hardware are available.
+
+## Reproducible CPU decoder environment — 2026-12-09
+
+The repository beta requirements now include DracoPy 2.2.0. Previously the
+environment needed a separate decoder installation after trimesh reported
+placeholder coordinates on compressed outputs. Verified all five installed
+package versions against the pins, replayed job 348 against both probe records
+and ran the collection and texture suites (16 passed). Use the repository
+requirements when replaying a compressed return from the desktop or WEB.
