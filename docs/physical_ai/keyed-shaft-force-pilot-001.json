@@ -1,0 +1,104 @@
+{
+  "evidence": "MuJoCo shaft-only simulation with fixed lateral offset",
+  "force_limit_N": 0.2,
+  "timestep_s": 0.001,
+  "target_travel_mm": 61,
+  "horizons_s": [
+    2,
+    2.5,
+    2.5
+  ],
+  "runs": [
+    {
+      "run_id": "keyed_axial_force_001",
+      "source_sha256": "5e4346f08981717dfdcae850020f9c0ebf9ff74ad6af2199a6e09d6e6af90340",
+      "mujoco": "4.1.0",
+      "rows": [
+        {
+          "offset_um": 0,
+          "steps": 2000,
+          "travel_mm": 59.95345415719495,
+          "reached_goal": false,
+          "contact_steps": 0
+        },
+        {
+          "offset_um": -125,
+          "steps": 2000,
+          "travel_mm": 1.0000011352146905,
+          "reached_goal": false,
+          "contact_steps": 1965
+        },
+        {
+          "offset_um": 125,
+          "steps": 2000,
+          "travel_mm": 1.0000012029884577,
+          "reached_goal": false,
+          "contact_steps": 1965
+        }
+      ]
+    },
+    {
+      "run_id": "keyed_axial_force_002",
+      "source_sha256": "5e4346f08981717dfdcae850020f9c0ebf9ff74ad6af2199a6e09d6e6af90340",
+      "mujoco": "4.1.0",
+      "rows": [
+        {
+          "offset_um": 0,
+          "steps": 2035,
+          "travel_mm": 61.00345415719503,
+          "reached_goal": true,
+          "contact_steps": 0
+        },
+        {
+          "offset_um": -125,
+          "steps": 2500,
+          "travel_mm": 1.0000011352146743,
+          "reached_goal": false,
+          "contact_steps": 2465
+        },
+        {
+          "offset_um": 125,
+          "steps": 2500,
+          "travel_mm": 1.0000012029893524,
+          "reached_goal": false,
+          "contact_steps": 2465
+        }
+      ]
+    },
+    {
+      "run_id": "keyed_axial_force_003",
+      "source_sha256": "5e4346f08981717dfdcae850020f9c0ebf9ff74ad6af2199a6e09d6e6af90340",
+      "mujoco": "4.1.0",
+      "rows": [
+        {
+          "offset_um": -75,
+          "steps": 2035,
+          "travel_mm": 61.00345415719503,
+          "reached_goal": true,
+          "contact_steps": 0
+        },
+        {
+          "offset_um": 75,
+          "steps": 2035,
+          "travel_mm": 61.00345415719503,
+          "reached_goal": true,
+          "contact_steps": 0
+        },
+        {
+          "offset_um": -100,
+          "steps": 2500,
+          "travel_mm": 1.012454182174287,
+          "reached_goal": false,
+          "contact_steps": 2465
+        },
+        {
+          "offset_um": 100,
+          "steps": 2500,
+          "travel_mm": 1.054518256696935,
+          "reached_goal": false,
+          "contact_steps": 2465
+        }
+      ]
+    }
+  ]
+}

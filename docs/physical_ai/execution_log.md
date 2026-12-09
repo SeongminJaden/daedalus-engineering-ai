@@ -2393,3 +2393,129 @@ derive the keyed shaft and hub axial profiles from source CAD and compare any
 generated convex geometry with the frozen B-rep labels, particularly the
 25 µm boundary. The run details are in
 [`mjfit-clearance-probe-001.json`](mjfit-clearance-probe-001.json).
+
+## Keyed profile comparison preflight — 2026-12-09
+
+All five local transfer files matched their manifest sizes and SHA-256
+digests. The previous Ubuntu invocation used the system interpreter and
+stopped during import because NumPy was unavailable. It produced no pose
+measurements. The pinned SSH endpoint timed out during today's connection
+attempt. On reconnection, use the interpreter recorded by the successful
+Ubuntu B-rep replay (`source-25fd995/.venv/bin/python`) with the isolated
+MuJoCo dependencies and a fresh output directory. Retain the first attempt.
+
+## Keyed profile comparison on Ubuntu — 2026-12-09
+
+The verified workstation completed the static MuJoCo screen in 0.109 s with
+the existing virtual environment. The 217 shaft poses and 16 key poses
+required 65,955 convex pair distance queries. The earlier B-rep count of 249
+counts each of the two part pairs at each key pose separately.
+
+All seven shaft terminal labels agreed with the frozen CAD reference under
+the 5 µm tolerance. At offsets of −125 and +125 µm the first sampled
+penetration occurred at −58 mm in both representations. All 16 key poses
+passed. The signed terminal gaps at −100 and +100 µm were −2.46 and −0.01 µm.
+The [pose report](keyed-shaft-static-profile-001.json) records each sample.
+The retrieved report and model matched their remote hashes. Contact dynamics
+and AeroPyle optimization remain unmeasured. The next experiment is a
+force-limited insertion trial with aligned and interfering controls.
+
+## Force-limited axial insertion on Ubuntu — 2026-12-09
+
+MuJoCo 4.1.0 integrated one axial slide joint with fixed lateral offset,
+zero gravity, 2 N·s/m damping and a 0.2 N drive limit. The key was removed
+for the shaft-only trial. Starting 1 mm before entry, the aligned shaft
+traveled 59.953 mm in 2 s without contact, short of the 61 mm target.
+The follow-up extended the same controls to 2.5 s. The aligned shaft reached
+61.003 mm at 2.035 s without contact. Both ±125 µm offsets stopped at
+1.000 mm of travel and registered contact in 2,465 of 2,500 steps. The
+fixed lateral guide prevents self-alignment. These six deterministic
+simulation runs cover three configurations and provide no physical
+measurements. The next control is the pair of nominally tangent ±100 µm
+offsets, where the static collider already shows asymmetric signed gaps.
+
+## AeroPyle WEB workspace preflight — 2026-12-09
+
+The authenticated Chrome session opened the Optimizer with 100 credits displayed.
+Its Import 3D screen states that advancing to project definition uploads the
+selected file. The final preflight and review screen was disabled before import.
+The per-job cost remains unknown. No file was uploaded and no job was submitted.
+For the first WEB control, use the frozen keyed hub. Once the user imports it
+manually or organizer permission for automated upload is confirmed, record
+the selected operation, cost and job identifier. Compare the exported GLB with
+the original hub using the existing geometry evaluator. The WEB guide directs
+testers to Jobs and Reports for file size, polygon count and reduction.
+
+## Nominal tangency and positive clearance — 2026-12-09
+
+Four new offsets completed the seven-condition axial simulation panel. Both
+±75 µm controls reached 61 mm at 2.035 s with zero contact steps. At nominal
+tangency (±100 µm), the shaft traveled 1.012 mm at −100 µm and 1.055 mm at
++100 µm over 2.5 s, including the initial 1 mm approach. Each recorded 2,465
+contact steps. The outcome depends on the polygonal collision surfaces and
+the fixed lateral constraint. Physical fit at nominal tangency remains
+unmeasured. The [pilot record](keyed-shaft-force-pilot-001.json) includes
+all three runs with their original horizons. A finer profile discretization
+would test how sensitive the boundary result is to surface approximation.
+
+## WEB keyed hub import — 2026-12-09
+
+Uploaded the single synthetic hub through the workspace UI. Preflight showed
+project Daedalus_Keyed_Hub_001, 32.19 KB, 1,776 source triangles, automatic
+reduction and geometry-only GLB output. The source type was set to Modeled
+Asset. The workspace estimated three seconds for reduction and said credits
+are charged at job start. It displayed no per-job credit amount in preflight.
+The run button was left untouched. Resume this configured job without
+uploading a duplicate after the credit scope is resolved.
+
+## WEB credit ledger — 2026-12-09
+
+Manage test credits from the existing balance. Review the quoted cost before
+submission, use one job per distinct experiment, and reconcile charges with
+the displayed balance. Purchases have no allocated budget.
+
+| Job | Project | Opening credits | Quoted cost | Expected balance |
+| --- | --- | ---: | ---: | ---: |
+| 339 | Daedalus_Keyed_Hub_001 | 100 | 3 | 97 |
+
+Jobs showed a single accepted optimization at 12:43:33. Export was in progress.
+
+Job 339 completed in 54 seconds. After refreshing Jobs the balance was 97,
+matching the quoted 3-credit debit. The downloaded GLB measured 6,892 bytes
+and 728 triangles against 32,964 bytes and 1,776 triangles in the source.
+The first local evaluation lacked the Draco decoder and read placeholder zero
+coordinates. Discard its geometry metrics. Replaying with DracoPy 2.2.0
+produced a 33.10 µm 95th-percentile and 47.96 µm maximum sampled surface
+distance (2,048 samples per direction). These exceed the 25 µm clearance
+control. A localized bore and keyway comparison is needed to establish fit.
+The valid local report is artifacts/beta/web_job_339/decoded.json.
+
+## Job 339 internal dimensions — 2026-12-09
+
+Compared the source and decoded result in the source frame at axial positions
+3, 9, 15, 21 and 27 mm. At each section the first wall hits on opposite
+lateral rays gave the bore span (at y = 0) and slot width (at y = 9 mm).
+An upward ray at z = 0 located the slot roof. The source spans agreed with
+the CAD design within 5 µm. All five sections showed a 5.295 µm increase
+in bore span, a 22.059 µm increase in slot width and a 1.564 µm rise in
+roof height. Width changes combine both walls. Individual side clearance
+and the narrowest off-axis passage still require measurement. The first
+invocation lacked the optional ray index. The successful replay used
+rtree 1.4.1 in an isolated directory and retained the measurements in
+artifacts/beta/web_job_339/sections_002.json. This local analysis used
+zero additional credits.
+
+## Job 339 keyway side clearances — 2026-12-09
+
+Measured lateral distance from the faces of the centered 14 mm design key
+to the first hub wall at seven axial stations and four heights per station
+(56 rays per mesh). Input digests matched the earlier section comparison.
+The original GLB reproduced the nominal 100 µm gap on each side to within
+1 µm. At every sampled station and height the optimized hub gave 125.984 µm
+on the negative-Z side and 96.076 µm on the positive-Z side. Thus a wider
+slot includes a smaller gap on one side. For a key translated +100 µm,
+these sampled faces predict 3.924 µm of lateral interference. This is a
+mesh-to-design distance under prescribed alignment. A full key mesh
+intersection at that offset would independently check the prediction.
+The 56 paired records are in artifacts/beta/web_job_339/key_side_clearance.json.
+The analysis used zero credits.

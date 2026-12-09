@@ -1,0 +1,1077 @@
+{
+  "schema_version": 1,
+  "run_id": "keyed_shaft_mujoco_static_profile_sweep_20261208_001",
+  "status": "PASS",
+  "evidence_level": "MUJOCO_STATIC_PROFILE_COLLISION_SCREEN",
+  "task_id": "keyed_shaft_insertion_task_001",
+  "case_id": "keyed_shaft_assembly_df4570bfa42b",
+  "task_card_sha256": "5806e92cd7df3c042be96baf88ab486d372a056f3b8a767e381a74a962ca65af",
+  "case_record_sha256": "7d49bd82aba8d42d74e784017ea164d46c7fafb5d434630d45443e22503fec13",
+  "source_package_sha256": "3fe60053611c02499dd8c6196d59d22cab9e9525a34f0e7abe34876f4593a81c",
+  "source_step_sha256": {
+    "shaft": "dbbe2f14d3892b9c7a8e1dfbb97bfc30fb6618a155a8de98d551bc7fd5509c3c",
+    "hub": "97d53a0de4ba60a9403e0bbba90567dbf175f04c3d3256f81555fccb313f8199",
+    "key": "ef4efffa53388076eb29ffced52a7b0cb2c4d20931d36693191da6152bfed0fc"
+  },
+  "protocol_sha256": "e0d5a5b06ca872da9c6cda05def1b0d89e79d6c4dbfe0e1f6c03c9d1f1bb5957",
+  "mjfit_version": "0.1.0",
+  "mjfit_commit": "5833f465896e1e06bc4be4f003be847f5183a4db",
+  "mujoco_version": "4.1.0",
+  "mapbox_earcut_version": "2.1.0",
+  "environment": {
+    "os": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+    "python": "3.12.3",
+    "numpy": "2.5.5"
+  },
+  "profile_geometry": {
+    "map": "profile x=source Z, profile y=source Y, extrusion z=source X",
+    "curve_error_bound_um": 2.5,
+    "hub_triangle_prism_count": 283,
+    "shaft_convex_piece_count": 1,
+    "key_convex_piece_count": 1,
+    "shaft_profile_area_mm2": 284.6481944715533,
+    "hub_profile_area_mm2": 360.7479679054235
+  },
+  "query_states": 233,
+  "geom_distance_calls": 65955,
+  "elapsed_seconds": 0.10927224694751203,
+  "compiled_model_sha256": "5e4346f08981717dfdcae850020f9c0ebf9ff74ad6af2199a6e09d6e6af90340",
+  "compiled_model_geoms": 285,
+  "compiled_model_meshes": 285,
+  "shaft_insertion_tracks": [
+    {
+      "offset_z_um": -125,
+      "expected_brep_label": "interference",
+      "mujoco_terminal_label": "interference",
+      "terminal_min_gap_um": -27.451364827356105,
+      "first_penetration_x_mm": -58.0,
+      "brep_first_collision_x_mm": -58.0,
+      "samples": [
+        {
+          "shaft_translation_x_mm": -60.0,
+          "min_hub_shaft_gap_um": 0.0010058283112651667
+        },
+        {
+          "shaft_translation_x_mm": -58.0,
+          "min_hub_shaft_gap_um": -27.451364827356105
+        },
+        {
+          "shaft_translation_x_mm": -56.0,
+          "min_hub_shaft_gap_um": -27.451364827356105
+        },
+        {
+          "shaft_translation_x_mm": -54.0,
+          "min_hub_shaft_gap_um": -27.451364827356105
+        },
+        {
+          "shaft_translation_x_mm": -52.0,
+          "min_hub_shaft_gap_um": -27.451364827356105
+        },
+        {
+          "shaft_translation_x_mm": -50.0,
+          "min_hub_shaft_gap_um": -27.4513648273561
+        },
+        {
+          "shaft_translation_x_mm": -48.0,
+          "min_hub_shaft_gap_um": -27.4513648273561
+        },
+        {
+          "shaft_translation_x_mm": -46.0,
+          "min_hub_shaft_gap_um": -27.4513648273561
+        },
+        {
+          "shaft_translation_x_mm": -44.0,
+          "min_hub_shaft_gap_um": -27.451364827356105
+        },
+        {
+          "shaft_translation_x_mm": -42.0,
+          "min_hub_shaft_gap_um": -27.451364827356105
+        },
+        {
+          "shaft_translation_x_mm": -40.0,
+          "min_hub_shaft_gap_um": -27.451364827356105
+        },
+        {
+          "shaft_translation_x_mm": -38.0,
+          "min_hub_shaft_gap_um": -27.4513648273561
+        },
+        {
+          "shaft_translation_x_mm": -36.0,
+          "min_hub_shaft_gap_um": -27.4513648273561
+        },
+        {
+          "shaft_translation_x_mm": -34.0,
+          "min_hub_shaft_gap_um": -27.4513648273561
+        },
+        {
+          "shaft_translation_x_mm": -32.0,
+          "min_hub_shaft_gap_um": -27.451364827356105
+        },
+        {
+          "shaft_translation_x_mm": -30.0,
+          "min_hub_shaft_gap_um": -27.451364827356105
+        },
+        {
+          "shaft_translation_x_mm": -28.0,
+          "min_hub_shaft_gap_um": -27.451364827356105
+        },
+        {
+          "shaft_translation_x_mm": -26.0,
+          "min_hub_shaft_gap_um": -27.451364827356105
+        },
+        {
+          "shaft_translation_x_mm": -24.0,
+          "min_hub_shaft_gap_um": -27.451364827356105
+        },
+        {
+          "shaft_translation_x_mm": -22.0,
+          "min_hub_shaft_gap_um": -27.4513648273561
+        },
+        {
+          "shaft_translation_x_mm": -20.0,
+          "min_hub_shaft_gap_um": -27.451364827356105
+        },
+        {
+          "shaft_translation_x_mm": -18.0,
+          "min_hub_shaft_gap_um": -27.451364827356105
+        },
+        {
+          "shaft_translation_x_mm": -16.0,
+          "min_hub_shaft_gap_um": -27.451364827356105
+        },
+        {
+          "shaft_translation_x_mm": -14.0,
+          "min_hub_shaft_gap_um": -27.4513648273561
+        },
+        {
+          "shaft_translation_x_mm": -12.0,
+          "min_hub_shaft_gap_um": -27.4513648273561
+        },
+        {
+          "shaft_translation_x_mm": -10.0,
+          "min_hub_shaft_gap_um": -27.451364827356105
+        },
+        {
+          "shaft_translation_x_mm": -8.0,
+          "min_hub_shaft_gap_um": -27.4513648273561
+        },
+        {
+          "shaft_translation_x_mm": -6.0,
+          "min_hub_shaft_gap_um": -27.4513648273561
+        },
+        {
+          "shaft_translation_x_mm": -4.0,
+          "min_hub_shaft_gap_um": -27.4513648273561
+        },
+        {
+          "shaft_translation_x_mm": -2.0,
+          "min_hub_shaft_gap_um": -27.451364827356105
+        },
+        {
+          "shaft_translation_x_mm": 0.0,
+          "min_hub_shaft_gap_um": -27.451364827356105
+        }
+      ]
+    },
+    {
+      "offset_z_um": -100,
+      "expected_brep_label": "boundary",
+      "mujoco_terminal_label": "boundary",
+      "terminal_min_gap_um": -2.45748266944293,
+      "first_penetration_x_mm": null,
+      "brep_first_collision_x_mm": null,
+      "samples": [
+        {
+          "shaft_translation_x_mm": -60.0,
+          "min_hub_shaft_gap_um": 0.0010058283182040606
+        },
+        {
+          "shaft_translation_x_mm": -58.0,
+          "min_hub_shaft_gap_um": -2.4574826694429284
+        },
+        {
+          "shaft_translation_x_mm": -56.0,
+          "min_hub_shaft_gap_um": -2.45748266944293
+        },
+        {
+          "shaft_translation_x_mm": -54.0,
+          "min_hub_shaft_gap_um": -2.45748266944293
+        },
+        {
+          "shaft_translation_x_mm": -52.0,
+          "min_hub_shaft_gap_um": -2.45748266944293
+        },
+        {
+          "shaft_translation_x_mm": -50.0,
+          "min_hub_shaft_gap_um": -2.4574826694429297
+        },
+        {
+          "shaft_translation_x_mm": -48.0,
+          "min_hub_shaft_gap_um": -2.4574826694429284
+        },
+        {
+          "shaft_translation_x_mm": -46.0,
+          "min_hub_shaft_gap_um": -2.4574826694429297
+        },
+        {
+          "shaft_translation_x_mm": -44.0,
+          "min_hub_shaft_gap_um": -2.45748266944293
+        },
+        {
+          "shaft_translation_x_mm": -42.0,
+          "min_hub_shaft_gap_um": -2.45748266944293
+        },
+        {
+          "shaft_translation_x_mm": -40.0,
+          "min_hub_shaft_gap_um": -2.45748266944293
+        },
+        {
+          "shaft_translation_x_mm": -38.0,
+          "min_hub_shaft_gap_um": -2.457482669442929
+        },
+        {
+          "shaft_translation_x_mm": -36.0,
+          "min_hub_shaft_gap_um": -2.457482669442929
+        },
+        {
+          "shaft_translation_x_mm": -34.0,
+          "min_hub_shaft_gap_um": -2.457482669442929
+        },
+        {
+          "shaft_translation_x_mm": -32.0,
+          "min_hub_shaft_gap_um": -2.45748266944293
+        },
+        {
+          "shaft_translation_x_mm": -30.0,
+          "min_hub_shaft_gap_um": -2.45748266944293
+        },
+        {
+          "shaft_translation_x_mm": -28.0,
+          "min_hub_shaft_gap_um": -2.4574826694429284
+        },
+        {
+          "shaft_translation_x_mm": -26.0,
+          "min_hub_shaft_gap_um": -2.4574826694429284
+        },
+        {
+          "shaft_translation_x_mm": -24.0,
+          "min_hub_shaft_gap_um": -2.4574826694429284
+        },
+        {
+          "shaft_translation_x_mm": -22.0,
+          "min_hub_shaft_gap_um": -2.4574826694429284
+        },
+        {
+          "shaft_translation_x_mm": -20.0,
+          "min_hub_shaft_gap_um": -2.4574826694429284
+        },
+        {
+          "shaft_translation_x_mm": -18.0,
+          "min_hub_shaft_gap_um": -2.4574826694429284
+        },
+        {
+          "shaft_translation_x_mm": -16.0,
+          "min_hub_shaft_gap_um": -2.4574826694429284
+        },
+        {
+          "shaft_translation_x_mm": -14.0,
+          "min_hub_shaft_gap_um": -2.457482669442929
+        },
+        {
+          "shaft_translation_x_mm": -12.0,
+          "min_hub_shaft_gap_um": -2.457482669442929
+        },
+        {
+          "shaft_translation_x_mm": -10.0,
+          "min_hub_shaft_gap_um": -2.4574826694429284
+        },
+        {
+          "shaft_translation_x_mm": -8.0,
+          "min_hub_shaft_gap_um": -2.4574826694429284
+        },
+        {
+          "shaft_translation_x_mm": -6.0,
+          "min_hub_shaft_gap_um": -2.4574826694429284
+        },
+        {
+          "shaft_translation_x_mm": -4.0,
+          "min_hub_shaft_gap_um": -2.4574826694429284
+        },
+        {
+          "shaft_translation_x_mm": -2.0,
+          "min_hub_shaft_gap_um": -2.4574826694429275
+        },
+        {
+          "shaft_translation_x_mm": 0.0,
+          "min_hub_shaft_gap_um": -2.45748266944293
+        }
+      ]
+    },
+    {
+      "offset_z_um": -75,
+      "expected_brep_label": "clear",
+      "mujoco_terminal_label": "clear",
+      "terminal_min_gap_um": 22.536399488468504,
+      "first_penetration_x_mm": null,
+      "brep_first_collision_x_mm": null,
+      "samples": [
+        {
+          "shaft_translation_x_mm": -60.0,
+          "min_hub_shaft_gap_um": 22.536399510914208
+        },
+        {
+          "shaft_translation_x_mm": -58.0,
+          "min_hub_shaft_gap_um": 22.53639948846851
+        },
+        {
+          "shaft_translation_x_mm": -56.0,
+          "min_hub_shaft_gap_um": 22.53639948846851
+        },
+        {
+          "shaft_translation_x_mm": -54.0,
+          "min_hub_shaft_gap_um": 22.53639948846851
+        },
+        {
+          "shaft_translation_x_mm": -52.0,
+          "min_hub_shaft_gap_um": 22.53639948846851
+        },
+        {
+          "shaft_translation_x_mm": -50.0,
+          "min_hub_shaft_gap_um": 22.536399488468504
+        },
+        {
+          "shaft_translation_x_mm": -48.0,
+          "min_hub_shaft_gap_um": 22.536399488468504
+        },
+        {
+          "shaft_translation_x_mm": -46.0,
+          "min_hub_shaft_gap_um": 22.536399488468504
+        },
+        {
+          "shaft_translation_x_mm": -44.0,
+          "min_hub_shaft_gap_um": 22.53639948846851
+        },
+        {
+          "shaft_translation_x_mm": -42.0,
+          "min_hub_shaft_gap_um": 22.53639948846851
+        },
+        {
+          "shaft_translation_x_mm": -40.0,
+          "min_hub_shaft_gap_um": 22.53639948846851
+        },
+        {
+          "shaft_translation_x_mm": -38.0,
+          "min_hub_shaft_gap_um": 22.536399488468504
+        },
+        {
+          "shaft_translation_x_mm": -36.0,
+          "min_hub_shaft_gap_um": 22.536399488468504
+        },
+        {
+          "shaft_translation_x_mm": -34.0,
+          "min_hub_shaft_gap_um": 22.536399488468504
+        },
+        {
+          "shaft_translation_x_mm": -32.0,
+          "min_hub_shaft_gap_um": 22.53639948846851
+        },
+        {
+          "shaft_translation_x_mm": -30.0,
+          "min_hub_shaft_gap_um": 22.53639948846851
+        },
+        {
+          "shaft_translation_x_mm": -28.0,
+          "min_hub_shaft_gap_um": 22.53639948846851
+        },
+        {
+          "shaft_translation_x_mm": -26.0,
+          "min_hub_shaft_gap_um": 22.53639948846851
+        },
+        {
+          "shaft_translation_x_mm": -24.0,
+          "min_hub_shaft_gap_um": 22.53639948846851
+        },
+        {
+          "shaft_translation_x_mm": -22.0,
+          "min_hub_shaft_gap_um": 22.536399488468504
+        },
+        {
+          "shaft_translation_x_mm": -20.0,
+          "min_hub_shaft_gap_um": 22.53639948846851
+        },
+        {
+          "shaft_translation_x_mm": -18.0,
+          "min_hub_shaft_gap_um": 22.536399488468504
+        },
+        {
+          "shaft_translation_x_mm": -16.0,
+          "min_hub_shaft_gap_um": 22.53639948846851
+        },
+        {
+          "shaft_translation_x_mm": -14.0,
+          "min_hub_shaft_gap_um": 22.536399488468508
+        },
+        {
+          "shaft_translation_x_mm": -12.0,
+          "min_hub_shaft_gap_um": 22.536399488468508
+        },
+        {
+          "shaft_translation_x_mm": -10.0,
+          "min_hub_shaft_gap_um": 22.53639948846851
+        },
+        {
+          "shaft_translation_x_mm": -8.0,
+          "min_hub_shaft_gap_um": 22.536399488468504
+        },
+        {
+          "shaft_translation_x_mm": -6.0,
+          "min_hub_shaft_gap_um": 22.536399488468504
+        },
+        {
+          "shaft_translation_x_mm": -4.0,
+          "min_hub_shaft_gap_um": 22.536399488468504
+        },
+        {
+          "shaft_translation_x_mm": -2.0,
+          "min_hub_shaft_gap_um": 22.536399488468504
+        },
+        {
+          "shaft_translation_x_mm": 0.0,
+          "min_hub_shaft_gap_um": 22.536399488468504
+        }
+      ]
+    },
+    {
+      "offset_z_um": 0,
+      "expected_brep_label": "clear",
+      "mujoco_terminal_label": "clear",
+      "terminal_min_gap_um": 97.51804596220629,
+      "first_penetration_x_mm": null,
+      "brep_first_collision_x_mm": null,
+      "samples": [
+        {
+          "shaft_translation_x_mm": -60.0,
+          "min_hub_shaft_gap_um": 97.51804596739348
+        },
+        {
+          "shaft_translation_x_mm": -58.0,
+          "min_hub_shaft_gap_um": 97.51804596220629
+        },
+        {
+          "shaft_translation_x_mm": -56.0,
+          "min_hub_shaft_gap_um": 97.51804596220629
+        },
+        {
+          "shaft_translation_x_mm": -54.0,
+          "min_hub_shaft_gap_um": 97.51804596220629
+        },
+        {
+          "shaft_translation_x_mm": -52.0,
+          "min_hub_shaft_gap_um": 97.51804596220629
+        },
+        {
+          "shaft_translation_x_mm": -50.0,
+          "min_hub_shaft_gap_um": 97.51804596220627
+        },
+        {
+          "shaft_translation_x_mm": -48.0,
+          "min_hub_shaft_gap_um": 97.51804596220627
+        },
+        {
+          "shaft_translation_x_mm": -46.0,
+          "min_hub_shaft_gap_um": 97.51804596220627
+        },
+        {
+          "shaft_translation_x_mm": -44.0,
+          "min_hub_shaft_gap_um": 97.51804596220629
+        },
+        {
+          "shaft_translation_x_mm": -42.0,
+          "min_hub_shaft_gap_um": 97.51804596220629
+        },
+        {
+          "shaft_translation_x_mm": -40.0,
+          "min_hub_shaft_gap_um": 97.51804596220629
+        },
+        {
+          "shaft_translation_x_mm": -38.0,
+          "min_hub_shaft_gap_um": 97.51804596220629
+        },
+        {
+          "shaft_translation_x_mm": -36.0,
+          "min_hub_shaft_gap_um": 97.51804596220627
+        },
+        {
+          "shaft_translation_x_mm": -34.0,
+          "min_hub_shaft_gap_um": 97.51804596220627
+        },
+        {
+          "shaft_translation_x_mm": -32.0,
+          "min_hub_shaft_gap_um": 97.51804596220627
+        },
+        {
+          "shaft_translation_x_mm": -30.0,
+          "min_hub_shaft_gap_um": 97.51804596220627
+        },
+        {
+          "shaft_translation_x_mm": -28.0,
+          "min_hub_shaft_gap_um": 97.51804596220629
+        },
+        {
+          "shaft_translation_x_mm": -26.0,
+          "min_hub_shaft_gap_um": 97.51804596220629
+        },
+        {
+          "shaft_translation_x_mm": -24.0,
+          "min_hub_shaft_gap_um": 97.51804596220629
+        },
+        {
+          "shaft_translation_x_mm": -22.0,
+          "min_hub_shaft_gap_um": 97.51804596220629
+        },
+        {
+          "shaft_translation_x_mm": -20.0,
+          "min_hub_shaft_gap_um": 97.51804596220629
+        },
+        {
+          "shaft_translation_x_mm": -18.0,
+          "min_hub_shaft_gap_um": 97.51804596220629
+        },
+        {
+          "shaft_translation_x_mm": -16.0,
+          "min_hub_shaft_gap_um": 97.51804596220629
+        },
+        {
+          "shaft_translation_x_mm": -14.0,
+          "min_hub_shaft_gap_um": 97.51804596220629
+        },
+        {
+          "shaft_translation_x_mm": -12.0,
+          "min_hub_shaft_gap_um": 97.51804596220629
+        },
+        {
+          "shaft_translation_x_mm": -10.0,
+          "min_hub_shaft_gap_um": 97.51804596220629
+        },
+        {
+          "shaft_translation_x_mm": -8.0,
+          "min_hub_shaft_gap_um": 97.51804596220629
+        },
+        {
+          "shaft_translation_x_mm": -6.0,
+          "min_hub_shaft_gap_um": 97.51804596220629
+        },
+        {
+          "shaft_translation_x_mm": -4.0,
+          "min_hub_shaft_gap_um": 97.51804596220629
+        },
+        {
+          "shaft_translation_x_mm": -2.0,
+          "min_hub_shaft_gap_um": 97.51804596220629
+        },
+        {
+          "shaft_translation_x_mm": 0.0,
+          "min_hub_shaft_gap_um": 97.51804596220629
+        }
+      ]
+    },
+    {
+      "offset_z_um": 75,
+      "expected_brep_label": "clear",
+      "mujoco_terminal_label": "clear",
+      "terminal_min_gap_um": 24.983104814172602,
+      "first_penetration_x_mm": null,
+      "brep_first_collision_x_mm": null,
+      "samples": [
+        {
+          "shaft_translation_x_mm": -60.0,
+          "min_hub_shaft_gap_um": 24.983104834420097
+        },
+        {
+          "shaft_translation_x_mm": -58.0,
+          "min_hub_shaft_gap_um": 24.9831048141726
+        },
+        {
+          "shaft_translation_x_mm": -56.0,
+          "min_hub_shaft_gap_um": 24.983104814172602
+        },
+        {
+          "shaft_translation_x_mm": -54.0,
+          "min_hub_shaft_gap_um": 24.983104814172602
+        },
+        {
+          "shaft_translation_x_mm": -52.0,
+          "min_hub_shaft_gap_um": 24.983104814172602
+        },
+        {
+          "shaft_translation_x_mm": -50.0,
+          "min_hub_shaft_gap_um": 24.983104814172602
+        },
+        {
+          "shaft_translation_x_mm": -48.0,
+          "min_hub_shaft_gap_um": 24.983104814172602
+        },
+        {
+          "shaft_translation_x_mm": -46.0,
+          "min_hub_shaft_gap_um": 24.983104814172602
+        },
+        {
+          "shaft_translation_x_mm": -44.0,
+          "min_hub_shaft_gap_um": 24.9831048141726
+        },
+        {
+          "shaft_translation_x_mm": -42.0,
+          "min_hub_shaft_gap_um": 24.9831048141726
+        },
+        {
+          "shaft_translation_x_mm": -40.0,
+          "min_hub_shaft_gap_um": 24.9831048141726
+        },
+        {
+          "shaft_translation_x_mm": -38.0,
+          "min_hub_shaft_gap_um": 24.983104814172602
+        },
+        {
+          "shaft_translation_x_mm": -36.0,
+          "min_hub_shaft_gap_um": 24.983104814172602
+        },
+        {
+          "shaft_translation_x_mm": -34.0,
+          "min_hub_shaft_gap_um": 24.983104814172602
+        },
+        {
+          "shaft_translation_x_mm": -32.0,
+          "min_hub_shaft_gap_um": 24.983104814172602
+        },
+        {
+          "shaft_translation_x_mm": -30.0,
+          "min_hub_shaft_gap_um": 24.983104814172602
+        },
+        {
+          "shaft_translation_x_mm": -28.0,
+          "min_hub_shaft_gap_um": 24.9831048141726
+        },
+        {
+          "shaft_translation_x_mm": -26.0,
+          "min_hub_shaft_gap_um": 24.9831048141726
+        },
+        {
+          "shaft_translation_x_mm": -24.0,
+          "min_hub_shaft_gap_um": 24.9831048141726
+        },
+        {
+          "shaft_translation_x_mm": -22.0,
+          "min_hub_shaft_gap_um": 24.983104814172602
+        },
+        {
+          "shaft_translation_x_mm": -20.0,
+          "min_hub_shaft_gap_um": 24.983104814172602
+        },
+        {
+          "shaft_translation_x_mm": -18.0,
+          "min_hub_shaft_gap_um": 24.983104814172602
+        },
+        {
+          "shaft_translation_x_mm": -16.0,
+          "min_hub_shaft_gap_um": 24.983104814172602
+        },
+        {
+          "shaft_translation_x_mm": -14.0,
+          "min_hub_shaft_gap_um": 24.983104814172602
+        },
+        {
+          "shaft_translation_x_mm": -12.0,
+          "min_hub_shaft_gap_um": 24.983104814172602
+        },
+        {
+          "shaft_translation_x_mm": -10.0,
+          "min_hub_shaft_gap_um": 24.9831048141726
+        },
+        {
+          "shaft_translation_x_mm": -8.0,
+          "min_hub_shaft_gap_um": 24.983104814172602
+        },
+        {
+          "shaft_translation_x_mm": -6.0,
+          "min_hub_shaft_gap_um": 24.983104814172602
+        },
+        {
+          "shaft_translation_x_mm": -4.0,
+          "min_hub_shaft_gap_um": 24.983104814172602
+        },
+        {
+          "shaft_translation_x_mm": -2.0,
+          "min_hub_shaft_gap_um": 24.983104814172602
+        },
+        {
+          "shaft_translation_x_mm": 0.0,
+          "min_hub_shaft_gap_um": 24.983104814172602
+        }
+      ]
+    },
+    {
+      "offset_z_um": 100,
+      "expected_brep_label": "boundary",
+      "mujoco_terminal_label": "boundary",
+      "terminal_min_gap_um": -0.010777334750413613,
+      "first_penetration_x_mm": null,
+      "brep_first_collision_x_mm": null,
+      "samples": [
+        {
+          "shaft_translation_x_mm": -60.0,
+          "min_hub_shaft_gap_um": 0.0010058283407554658
+        },
+        {
+          "shaft_translation_x_mm": -58.0,
+          "min_hub_shaft_gap_um": -0.01077733475041361
+        },
+        {
+          "shaft_translation_x_mm": -56.0,
+          "min_hub_shaft_gap_um": -0.010777334750413613
+        },
+        {
+          "shaft_translation_x_mm": -54.0,
+          "min_hub_shaft_gap_um": -0.010777334750413613
+        },
+        {
+          "shaft_translation_x_mm": -52.0,
+          "min_hub_shaft_gap_um": -0.010777334750413385
+        },
+        {
+          "shaft_translation_x_mm": -50.0,
+          "min_hub_shaft_gap_um": -0.010777334750413613
+        },
+        {
+          "shaft_translation_x_mm": -48.0,
+          "min_hub_shaft_gap_um": -0.010777334750413613
+        },
+        {
+          "shaft_translation_x_mm": -46.0,
+          "min_hub_shaft_gap_um": -0.010777334750413613
+        },
+        {
+          "shaft_translation_x_mm": -44.0,
+          "min_hub_shaft_gap_um": -0.010777334750413392
+        },
+        {
+          "shaft_translation_x_mm": -42.0,
+          "min_hub_shaft_gap_um": -0.010777334750413392
+        },
+        {
+          "shaft_translation_x_mm": -40.0,
+          "min_hub_shaft_gap_um": -0.01077733475041361
+        },
+        {
+          "shaft_translation_x_mm": -38.0,
+          "min_hub_shaft_gap_um": -0.010777334750413613
+        },
+        {
+          "shaft_translation_x_mm": -36.0,
+          "min_hub_shaft_gap_um": -0.010777334750413389
+        },
+        {
+          "shaft_translation_x_mm": -34.0,
+          "min_hub_shaft_gap_um": -0.010777334750413389
+        },
+        {
+          "shaft_translation_x_mm": -32.0,
+          "min_hub_shaft_gap_um": -0.010777334750413389
+        },
+        {
+          "shaft_translation_x_mm": -30.0,
+          "min_hub_shaft_gap_um": -0.010777334750413613
+        },
+        {
+          "shaft_translation_x_mm": -28.0,
+          "min_hub_shaft_gap_um": -0.01077733475041361
+        },
+        {
+          "shaft_translation_x_mm": -26.0,
+          "min_hub_shaft_gap_um": -0.01077733475041361
+        },
+        {
+          "shaft_translation_x_mm": -24.0,
+          "min_hub_shaft_gap_um": -0.01077733475041361
+        },
+        {
+          "shaft_translation_x_mm": -22.0,
+          "min_hub_shaft_gap_um": -0.010777334750413613
+        },
+        {
+          "shaft_translation_x_mm": -20.0,
+          "min_hub_shaft_gap_um": -0.010777334750413613
+        },
+        {
+          "shaft_translation_x_mm": -18.0,
+          "min_hub_shaft_gap_um": -0.010777334750413613
+        },
+        {
+          "shaft_translation_x_mm": -16.0,
+          "min_hub_shaft_gap_um": -0.010777334750413613
+        },
+        {
+          "shaft_translation_x_mm": -14.0,
+          "min_hub_shaft_gap_um": -0.010777334750413613
+        },
+        {
+          "shaft_translation_x_mm": -12.0,
+          "min_hub_shaft_gap_um": -0.010777334750413613
+        },
+        {
+          "shaft_translation_x_mm": -10.0,
+          "min_hub_shaft_gap_um": -0.01077733475041361
+        },
+        {
+          "shaft_translation_x_mm": -8.0,
+          "min_hub_shaft_gap_um": -0.010777334750413613
+        },
+        {
+          "shaft_translation_x_mm": -6.0,
+          "min_hub_shaft_gap_um": -0.010777334750413613
+        },
+        {
+          "shaft_translation_x_mm": -4.0,
+          "min_hub_shaft_gap_um": -0.010777334750413613
+        },
+        {
+          "shaft_translation_x_mm": -2.0,
+          "min_hub_shaft_gap_um": -0.010777334750413613
+        },
+        {
+          "shaft_translation_x_mm": 0.0,
+          "min_hub_shaft_gap_um": -0.010777334750413613
+        }
+      ]
+    },
+    {
+      "offset_z_um": 125,
+      "expected_brep_label": "interference",
+      "mujoco_terminal_label": "interference",
+      "terminal_min_gap_um": -25.00457184163097,
+      "first_penetration_x_mm": -58.0,
+      "brep_first_collision_x_mm": -58.0,
+      "samples": [
+        {
+          "shaft_translation_x_mm": -60.0,
+          "min_hub_shaft_gap_um": 0.0010058282436109511
+        },
+        {
+          "shaft_translation_x_mm": -58.0,
+          "min_hub_shaft_gap_um": -25.004571841630963
+        },
+        {
+          "shaft_translation_x_mm": -56.0,
+          "min_hub_shaft_gap_um": -25.00457184163097
+        },
+        {
+          "shaft_translation_x_mm": -54.0,
+          "min_hub_shaft_gap_um": -25.00457184163097
+        },
+        {
+          "shaft_translation_x_mm": -52.0,
+          "min_hub_shaft_gap_um": -25.00457184163097
+        },
+        {
+          "shaft_translation_x_mm": -50.0,
+          "min_hub_shaft_gap_um": -25.00457184163097
+        },
+        {
+          "shaft_translation_x_mm": -48.0,
+          "min_hub_shaft_gap_um": -25.00457184163097
+        },
+        {
+          "shaft_translation_x_mm": -46.0,
+          "min_hub_shaft_gap_um": -25.00457184163097
+        },
+        {
+          "shaft_translation_x_mm": -44.0,
+          "min_hub_shaft_gap_um": -25.004571841630963
+        },
+        {
+          "shaft_translation_x_mm": -42.0,
+          "min_hub_shaft_gap_um": -25.004571841630963
+        },
+        {
+          "shaft_translation_x_mm": -40.0,
+          "min_hub_shaft_gap_um": -25.004571841630963
+        },
+        {
+          "shaft_translation_x_mm": -38.0,
+          "min_hub_shaft_gap_um": -25.00457184163097
+        },
+        {
+          "shaft_translation_x_mm": -36.0,
+          "min_hub_shaft_gap_um": -25.00457184163097
+        },
+        {
+          "shaft_translation_x_mm": -34.0,
+          "min_hub_shaft_gap_um": -25.00457184163097
+        },
+        {
+          "shaft_translation_x_mm": -32.0,
+          "min_hub_shaft_gap_um": -25.00457184163097
+        },
+        {
+          "shaft_translation_x_mm": -30.0,
+          "min_hub_shaft_gap_um": -25.00457184163097
+        },
+        {
+          "shaft_translation_x_mm": -28.0,
+          "min_hub_shaft_gap_um": -25.004571841630963
+        },
+        {
+          "shaft_translation_x_mm": -26.0,
+          "min_hub_shaft_gap_um": -25.004571841630963
+        },
+        {
+          "shaft_translation_x_mm": -24.0,
+          "min_hub_shaft_gap_um": -25.004571841630963
+        },
+        {
+          "shaft_translation_x_mm": -22.0,
+          "min_hub_shaft_gap_um": -25.00457184163097
+        },
+        {
+          "shaft_translation_x_mm": -20.0,
+          "min_hub_shaft_gap_um": -25.00457184163097
+        },
+        {
+          "shaft_translation_x_mm": -18.0,
+          "min_hub_shaft_gap_um": -25.00457184163097
+        },
+        {
+          "shaft_translation_x_mm": -16.0,
+          "min_hub_shaft_gap_um": -25.00457184163097
+        },
+        {
+          "shaft_translation_x_mm": -14.0,
+          "min_hub_shaft_gap_um": -25.00457184163097
+        },
+        {
+          "shaft_translation_x_mm": -12.0,
+          "min_hub_shaft_gap_um": -25.00457184163097
+        },
+        {
+          "shaft_translation_x_mm": -10.0,
+          "min_hub_shaft_gap_um": -25.004571841630963
+        },
+        {
+          "shaft_translation_x_mm": -8.0,
+          "min_hub_shaft_gap_um": -25.00457184163097
+        },
+        {
+          "shaft_translation_x_mm": -6.0,
+          "min_hub_shaft_gap_um": -25.00457184163097
+        },
+        {
+          "shaft_translation_x_mm": -4.0,
+          "min_hub_shaft_gap_um": -25.00457184163097
+        },
+        {
+          "shaft_translation_x_mm": -2.0,
+          "min_hub_shaft_gap_um": -25.00457184163097
+        },
+        {
+          "shaft_translation_x_mm": 0.0,
+          "min_hub_shaft_gap_um": -25.00457184163097
+        }
+      ]
+    }
+  ],
+  "key_seating_path": {
+    "status": "PASS",
+    "samples": [
+      {
+        "key_x_offset_mm": -30.0,
+        "min_hub_key_gap_um": 99.99982800296823,
+        "min_shaft_key_gap_um": 0.0010058283129998902
+      },
+      {
+        "key_x_offset_mm": -28.0,
+        "min_hub_key_gap_um": 99.99982800072003,
+        "min_shaft_key_gap_um": -9.028489761364611e-05
+      },
+      {
+        "key_x_offset_mm": -26.0,
+        "min_hub_key_gap_um": 99.99982800072003,
+        "min_shaft_key_gap_um": -9.028489761364611e-05
+      },
+      {
+        "key_x_offset_mm": -24.0,
+        "min_hub_key_gap_um": 99.99982800072003,
+        "min_shaft_key_gap_um": -9.028489761364611e-05
+      },
+      {
+        "key_x_offset_mm": -22.0,
+        "min_hub_key_gap_um": 99.99982800072003,
+        "min_shaft_key_gap_um": -9.028489761364611e-05
+      },
+      {
+        "key_x_offset_mm": -20.0,
+        "min_hub_key_gap_um": 99.99982800072003,
+        "min_shaft_key_gap_um": -9.028489761364611e-05
+      },
+      {
+        "key_x_offset_mm": -18.0,
+        "min_hub_key_gap_um": 99.99982800072003,
+        "min_shaft_key_gap_um": -9.028489761364611e-05
+      },
+      {
+        "key_x_offset_mm": -16.0,
+        "min_hub_key_gap_um": 99.99982800072003,
+        "min_shaft_key_gap_um": -9.028489761364611e-05
+      },
+      {
+        "key_x_offset_mm": -14.0,
+        "min_hub_key_gap_um": 99.99982800072003,
+        "min_shaft_key_gap_um": -9.028489761364611e-05
+      },
+      {
+        "key_x_offset_mm": -12.0,
+        "min_hub_key_gap_um": 99.99982800072003,
+        "min_shaft_key_gap_um": -9.028489761364611e-05
+      },
+      {
+        "key_x_offset_mm": -10.0,
+        "min_hub_key_gap_um": 99.99982800072003,
+        "min_shaft_key_gap_um": -9.028489761364611e-05
+      },
+      {
+        "key_x_offset_mm": -8.0,
+        "min_hub_key_gap_um": 99.99982800072003,
+        "min_shaft_key_gap_um": -9.028489761364611e-05
+      },
+      {
+        "key_x_offset_mm": -6.0,
+        "min_hub_key_gap_um": 99.99982800072003,
+        "min_shaft_key_gap_um": -9.028489761364611e-05
+      },
+      {
+        "key_x_offset_mm": -4.0,
+        "min_hub_key_gap_um": 99.99982800072003,
+        "min_shaft_key_gap_um": -9.028489761364611e-05
+      },
+      {
+        "key_x_offset_mm": -2.0,
+        "min_hub_key_gap_um": 99.99982800072003,
+        "min_shaft_key_gap_um": -9.028489761364611e-05
+      },
+      {
+        "key_x_offset_mm": 0.0,
+        "min_hub_key_gap_um": 99.99982836308077,
+        "min_shaft_key_gap_um": -9.028489761364611e-05
+      }
+    ]
+  },
+  "limitations": [
+    "Only static MuJoCo signed geom distances at discrete poses were queried; no mj_step was run in this task screen.",
+    "Polygonal circular profiles are bounded at 2.5 \u00b5m; the task boundary tolerance is 5 \u00b5m.",
+    "The profile model is derived from the frozen procedural dimensions; no visual mesh, robot controller, policy, contact-force calibration or physical evidence is used.",
+    "This is not an AeroPyle result."
+  ],
+  "static_pose_collision_screen": true,
+  "dynamics_integrated": false,
+  "robot_policy_evaluation": false,
+  "aeropyle_tested": false,
+  "physical_validation": false
+}
