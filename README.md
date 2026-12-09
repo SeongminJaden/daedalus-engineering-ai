@@ -415,6 +415,8 @@ command. Proposed direction:
 
 ## Physical AI roadmap · December 2026
 
+[Desktop APP field study, workcell inputs and mesh–texture load matrix](docs/physical_ai/app-field-study.md)
+
 **Does a mesh conversion change whether a pin fits?** A fixed CPU evaluator
 checks rigid insertion through two synthetic CAD bores. On the flange, the
 centered pin clears the fine mesh by 12.94 µm and intersects the coarse mesh

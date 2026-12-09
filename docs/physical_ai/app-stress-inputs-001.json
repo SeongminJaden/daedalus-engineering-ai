@@ -1,0 +1,77 @@
+{
+  "stage": "offline input",
+  "cases": [
+    {
+      "file": "surface-128-512.glb",
+      "cells": 128,
+      "pixels": 512,
+      "triangles": 32768,
+      "bytes": 729988,
+      "sha256": "7cb0ba7098002dc6d8d0d5052795f3ecffa2657644a2e3625927768e78b31c3f"
+    },
+    {
+      "file": "surface-128-2048.glb",
+      "cells": 128,
+      "pixels": 2048,
+      "triangles": 32768,
+      "bytes": 755948,
+      "sha256": "e8741cd872946d08dd6cf4863e0a6dc995f4874ce4f2f3714efed770c9485f7a"
+    },
+    {
+      "file": "surface-128-4096.glb",
+      "cells": 128,
+      "pixels": 4096,
+      "triangles": 32768,
+      "bytes": 825808,
+      "sha256": "d162e8fc4bd8dca2871b8788fa33571d5db311603a0b7c22a51ea4eaa2c3879d"
+    },
+    {
+      "file": "surface-384-512.glb",
+      "cells": 384,
+      "pixels": 512,
+      "triangles": 294912,
+      "bytes": 6507408,
+      "sha256": "1ed83ab7d50785b9c35455dab556fa0d6f0fafb4d10afd99b455df26948a74ce"
+    },
+    {
+      "file": "surface-384-2048.glb",
+      "cells": 384,
+      "pixels": 2048,
+      "triangles": 294912,
+      "bytes": 6533368,
+      "sha256": "b76b5b3b5810f197594051808109929fe0872450f3503dc5098c95b39b90d80f"
+    },
+    {
+      "file": "surface-384-4096.glb",
+      "cells": 384,
+      "pixels": 4096,
+      "triangles": 294912,
+      "bytes": 6603228,
+      "sha256": "be3eb130d010bb1d02eaca17bf0a04a09daf548b8c417cd8d230b002f25762b0"
+    },
+    {
+      "file": "surface-768-512.glb",
+      "cells": 768,
+      "pixels": 512,
+      "triangles": 1179648,
+      "bytes": 25986964,
+      "sha256": "3d7076efdd4061faa3574dd6fc5c9781fde7880e0ee75dcf01f7855eb2b628e6"
+    },
+    {
+      "file": "surface-768-2048.glb",
+      "cells": 768,
+      "pixels": 2048,
+      "triangles": 1179648,
+      "bytes": 26012928,
+      "sha256": "ca4ea2b7410a23fb272f5ed41ee9b889e28d8b05e51505a091a2af77d676c047"
+    },
+    {
+      "file": "surface-768-4096.glb",
+      "cells": 768,
+      "pixels": 4096,
+      "triangles": 1179648,
+      "bytes": 26082788,
+      "sha256": "955e7c2d910fa95b860b96c03e4803e6c253b13461f01b1ed0560e9fcfa6844a"
+    }
+  ]
+}

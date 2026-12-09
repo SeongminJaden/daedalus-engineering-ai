@@ -2787,3 +2787,15 @@ on-disk driver was 595.112.07. No APP installer, license activation or
 optimization was run. Approval for the APP track remains unverified. Next
 verify entitlement and provision a qualifying workstation before comparing
 APP and WEB on the same source and evaluation protocol.
+
+
+## Desktop APP workcell and load controls — 2026-12-09
+
+Generated and reloaded 18 small workcell GLBs covering six synthetic families.
+Two independent builds produced the same ZIP digest. None of its 18 GLB
+digests matched the 22 distinct GLB digests in the other top-level Physical AI
+ZIP archives. Generated and reloaded nine additional mesh/texture load inputs
+(100,038,428 bytes combined). These are offline controls. No APP run or
+submission occurred. At the next scheduled check, advance the louver evaluator
+and its missing-blade control while APP access is outstanding.
+[Protocol and data](app-field-study.md).
