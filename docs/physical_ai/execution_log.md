@@ -2773,3 +2773,17 @@ job 346. Temporary GLBs are removed after verification. All 22 records
 matched, including serialized mesh digests, ray counts and sampled gaps.
 Two zero-shift cases appear in both series, giving 20 distinct configurations.
 The replay needs neither a GRENETA account nor the private experiment folder.
+
+## Desktop APP eligibility — 2026-12-09
+
+The official [Linux download page](https://greneta.ai/download) now shows the
+install workflow. APP selection on Luma and host approval are required.
+Published minima include Ubuntu 24.04 LTS, 12 cores / 24 threads, 64 GB RAM,
+16 GB NVIDIA VRAM, driver 570.26 or later and 1 TB of workspace. Our host
+reported Ubuntu 24.04.5, 24 cores / 24 threads, 30 GiB usable RAM and 869 GiB
+free on the home filesystem. Its prior GPU reading was 8,151 MiB. Fresh
+NVML enumeration failed: the loaded kernel module was 595.99.02 while the
+on-disk driver was 595.112.07. No APP installer, license activation or
+optimization was run. Approval for the APP track remains unverified. Next
+verify entitlement and provision a qualifying workstation before comparing
+APP and WEB on the same source and evaluation protocol.
