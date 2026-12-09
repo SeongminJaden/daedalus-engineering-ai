@@ -113,6 +113,8 @@ separates that readiness check from task data.
 
 Split CAD identities and parameter families before generating material, compression and viewpoint derivatives. Keep derivatives in the same split. Different random seeds alone do not establish independent geometry. Report interpolation holdouts separately from geometry outside the training range; cluster similar shapes to check leakage.
 
+For generated assets, preserve the generator revision and parameter values when grouping by source lineage. In the 768-cell, 4096-pixel surface trial, independent exports had distinct GLB hashes despite identical triangle indices, UV coordinates and decoded pixels. Only 2,110 of 591,361 vertices differed, by at most 0.47 nm in z. Assign both exports to one case and one split. For a paired APP/WEB run, copy the frozen GLB and match its SHA-256 before comparing outputs. [Cross-host measurements](execution_log.md#cross-host-surface-comparison--2026-12-09) · [Frozen input hashes](app-stress-inputs-001.json)
+
 Separate debugging/tuning examples from a frozen final holdout. Use paired seeds, asset-level bootstrap or suitable paired statistics, and report effect sizes, confidence intervals and trial counts. Thousands of frames from one asset are not independent trials. Report solver refusals, invalid meshes, timeouts and infeasible tasks against the denominator of all requests.
 
 ## Experimental comparisons

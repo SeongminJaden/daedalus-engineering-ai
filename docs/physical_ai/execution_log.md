@@ -3023,3 +3023,11 @@ and decoded texture pixels matched exactly. Of 591,361 vertices, 2,110
 differed in z only. Maximum absolute z difference was 4.657 × 10⁻¹⁰ m.
 The two inputs are geometrically close but byte-distinct. Count them as one
 procedural case and retain the frozen input digest for paired APP/WEB testing.
+
+## Frozen input transfer and dataset split — 2026-12-09
+
+The 26,082,788-byte frozen surface was copied to the Ubuntu workstation
+and its SHA-256 matched the published input. The [dataset split protocol](dataset.md#splits-and-statistical-analysis)
+now uses this measured cross-host example to distinguish file identity from
+source lineage. Both regenerated exports belong to the same split. Use the
+verified frozen copy when an eligible APP/WEB measurement is available.
