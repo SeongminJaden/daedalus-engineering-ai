@@ -3064,3 +3064,16 @@ contrast. At radius 4 a one-level difference still produced 27 crossings.
 Report both measurements when evaluating returned inspection textures.
 These four local variants belong to one source lineage. They consumed no
 service credits and provide no evidence of a particular optimizer filter.
+
+## Conveyor end coverage — 2026-12-10 KST
+
+In local control `conveyor-short-roller-001`, we loaded the archived
+`conveyor-8.glb` and scaled the third roller (`conveyor-0002`) by 0.75
+along y about the origin. This shortened it from 400 to 300 mm while
+preserving the original mid-span section. Using the existing section
+evaluator on the exported GLB, all eight projected roller intervals matched
+the source exactly at y = 50 and 200 mm. At y = 350 mm, the count fell from
+eight to seven and the widest opening grew from 10 to 60 mm. Include the
+350 mm section in the first APP comparison to detect a shortened roller.
+The control GLB SHA-256 was
+`d279ded09a803f3588a6d8f86898f2ee11788941537626a9f57da577d17cb51d`.
