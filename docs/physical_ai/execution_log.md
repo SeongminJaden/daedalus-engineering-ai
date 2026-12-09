@@ -2948,3 +2948,12 @@ instances or explicitly listing flattened nodes in the export report.
 The README now links each of the five measured jobs to its raw record. The
 project homepage links to this comparison. All five JSON links resolved in
 the checkout and the regenerated Pages output passed the site build check.
+
+## Ubuntu gripper source replay — 2026-12-09
+
+The Ubuntu 24.04.5 workstation independently generated the nominal and
+collapsed grippers using its existing CPU environment. Both GLB digests,
+jaw intervals and aperture measurements matched the published reference;
+the complete JSON matched byte for byte. This verifies source generation on
+the second platform. Desktop APP optimization remains unmeasured. Retain both
+controls for an authorized desktop comparison on eligible hardware.
