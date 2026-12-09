@@ -2976,3 +2976,17 @@ placeholder coordinates on compressed outputs. Verified all five installed
 package versions against the pins, replayed job 348 against both probe records
 and ran the collection and texture suites (16 passed). Use the repository
 requirements when replaying a compressed return from the desktop or WEB.
+
+## Off-centre cavity control — 2026-12-09
+
+A synthetic 80 × 60 × 40 mm block contains an enclosed 40 × 30 × 20 mm
+cavity centred 12 mm along x. The analytical signed volume is 168 cm³ and
+the uniform-density centroid is −1.714286 mm on x. Removing the inner shell
+produces 192 cm³ and a centred reference with identical exterior bounds.
+The reloaded GLBs matched both analytical predictions. This case tests a
+geometric prerequisite for mass-property estimation. Density and physical
+mass have not been measured. Next compare the hollow input with one WEB
+return and retain the solid as a local control. If export yields an open
+surface, mark volume and centroid inconclusive. No service credits used.
+[Generator and evaluator](../../scripts/prepare_hollow_block.py) ·
+[Source and solid control](hollow-block-001.json).
