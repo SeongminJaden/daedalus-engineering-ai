@@ -2799,3 +2799,15 @@ ZIP archives. Generated and reloaded nine additional mesh/texture load inputs
 submission occurred. At the next scheduled check, advance the louver evaluator
 and its missing-blade control while APP access is outstanding.
 [Protocol and data](app-field-study.md).
+
+## Louver mid-span identity and omission controls — 2026-12-09
+
+The section evaluator recovered 4, 8 and 16 occupied x intervals at y = 0 m
+from the archived GLBs. Removing the third blade yielded 3, 7 and 15 intervals
+with all surviving endpoints unchanged. The y = 0.21 m control missed every
+blade as expected. A 10 nm nominal-width tolerance initially failed on the
+16-blade GLB (maximum deviation 12.9 nm); the test uses 20 nm for the stored
+binary32 source coordinates. These local section measurements assume aligned
+world frames and do not establish volumetric connectivity. Three regression
+cases passed. Next evaluate the inspection-grid source and a degraded control.
+[Evaluator](../../scripts/evaluate_app_louver.py) · [Controls](../../tests/test_app_louver.py)
