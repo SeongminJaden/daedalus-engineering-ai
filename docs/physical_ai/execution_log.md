@@ -3031,3 +3031,15 @@ and its SHA-256 matched the published input. The [dataset split protocol](datase
 now uses this measured cross-host example to distinguish file identity from
 source lineage. Both regenerated exports belong to the same split. Use the
 verified frozen copy when an eligible APP/WEB measurement is available.
+
+## Cavity displacement control — 2026-12-10 KST
+
+For local control `hollow-block-cavity-shift-001`, we translated the eight
+inner-shell vertices by −24 mm along x, moving the cavity centre from +12
+to −12 mm. The reloaded GLBs had identical exterior bounds and signed
+volumes of 167.999987 and 167.999986 cm³. The uniform-density centroid moved
+from −1.714286 to +1.714286 mm along x. A relative volume tolerance of
+10⁻⁶ accepts both geometries despite the 3.428572 mm centroid displacement.
+Retain signed centroid components when scoring the WEB return. The shifted
+control stayed local. Its GLB SHA-256 was
+`c8c77bd1d7cbeb6babb8f656c0b28a982ee011a663278763ae163cd989ab49ac`.
