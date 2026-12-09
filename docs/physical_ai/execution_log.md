@@ -2990,3 +2990,14 @@ return and retain the solid as a local control. If export yields an open
 surface, mark volume and centroid inconclusive. No service credits used.
 [Generator and evaluator](../../scripts/prepare_hollow_block.py) ·
 [Source and solid control](hollow-block-001.json).
+
+## Cavity orientation and closure checks — 2026-12-09
+
+Deleting one triangle from the hollow reference made the evaluator reject
+mass-property measurement. Reversing only the cavity faces retained closure
+but increased the signed integral to 216 cm³ and shifted the signed centroid
+to +1.3333 mm. In this fixture these identify a different failure from
+removing the cavity (192 cm³) or preserving it (168 cm³). The 216 cm³ result
+is an oriented integral with overlapping positive contributions and cannot
+be interpreted as physical material volume. Both [regression checks](../../tests/test_hollow_block.py)
+passed. Apply these distinctions when evaluating the first returned mesh.
