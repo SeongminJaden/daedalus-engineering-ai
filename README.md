@@ -417,6 +417,20 @@ command. Proposed direction:
 
 [Desktop APP field study, workcell inputs and mesh–texture load matrix](docs/physical_ai/app-field-study.md)
 
+### AeroPyle WEB measurements
+
+Each row compares one synthetic source asset with one downloaded GLB. The five jobs use different task checks. They provide case evidence without a population-level failure estimate.
+
+| Asset and WEB job | Measured outcome |
+| --- | --- |
+| [Keyed hub · 339](docs/physical_ai/keyed-hub-web-339-intersection.json) | At +100 µm lateral offset, hub surface area inside the inset key rose from 0 to 85.40 mm². |
+| [Helical sleeve · 346](docs/physical_ai/helical-sleeve-web-346.json) | On 63 shared axial stations the minimum radial gap changed from +5.707 to −28.430 µm. The final station of the original 64-station test fell outside the output. |
+| [Camera inspection stage · 348](docs/physical_ai/inspection-stage-web-348.json) | At 32 corresponding locations on each target plane, the number of red-channel threshold crossings fell from 31 to 0. The target image shrank from 128 × 128 to 4 × 4 pixels. |
+| [Eight-blade louver · 350](docs/physical_ai/louver-web-350.json) | All eight blade intervals matched at mid-span. The GLB grew from 4,752 to 18,040 bytes at an unchanged 96 triangles. |
+| [Parallel gripper · 356](docs/physical_ai/gripper-web-356.json) | Jaw opening changed by −0.0102 µm at the measured pose. The output omitted the named tool frame and stored the jaws as separate meshes. |
+
+### Local CAD controls
+
 **Does a mesh conversion change whether a pin fits?** A fixed CPU evaluator
 checks rigid insertion through two synthetic CAD bores. On the flange, the
 centered pin clears the fine mesh by 12.94 µm and intersects the coarse mesh

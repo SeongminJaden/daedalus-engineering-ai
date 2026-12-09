@@ -2942,3 +2942,9 @@ at this single pose was preserved within the reported aperture difference.
 The job-linked issue was submitted once and its title appeared in My Page's
 issue history with no reply. Suggested preserving assembly hierarchy and mesh
 instances or explicitly listing flattened nodes in the export report.
+
+## WEB case index — 2026-12-09
+
+The README now links each of the five measured jobs to its raw record. The
+project homepage links to this comparison. All five JSON links resolved in
+the checkout and the regenerated Pages output passed the site build check.
