@@ -75,5 +75,37 @@
       10.376796126365662,
       -23.377942852675915
     ]
+  },
+  "coordinate_grid_control": {
+    "step_um": 61.03888154029846,
+    "origin_um": [
+      -4999.999888241291,
+      -4999.999888241291,
+      0.0
+    ],
+    "max_output_residual_um": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "max_source_residual_um": [
+      30.265189707279205,
+      30.265189707279205,
+      23.377942852675915
+    ],
+    "source_snapped_only_63": {
+      "sha256": "d369853153c59a77a7467f2c300887b414cd651fb99eb1fbe07c5ab65dcbb6a1",
+      "rays": 48384,
+      "ambiguous_rays": 0,
+      "sampled_min_gap_um": -28.430426898940823,
+      "status": "measured"
+    },
+    "source_snapped_only_64": {
+      "sha256": "d369853153c59a77a7467f2c300887b414cd651fb99eb1fbe07c5ab65dcbb6a1",
+      "rays": 49152,
+      "ambiguous_rays": 768,
+      "sampled_min_gap_um": null,
+      "status": "inconclusive"
+    }
   }
 }

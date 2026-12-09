@@ -2721,3 +2721,19 @@ optimizer stage responsible. The [job record](helical-sleeve-web-346.json)
 includes all twelve bounds in micrometres. Next inspect whether the
 coordinate levels are consistent with quantization before attributing
 the change to simplification. No new credits were used.
+
+## Job 346 coordinate rounding control
+
+The minimum separation between distinct decoded X coordinates was
+61.03888154 µm. Using that spacing for all three axes and the decoded
+minimum coordinates as origin, every returned coordinate lay on the
+inferred grid. Rounded the original vertices to their nearest grid points,
+retained all 1,728 original triangle indices, and reloaded the control GLB.
+On the 63 shared stations its minimum gap matched the WEB result at
+−28.43043 µm. The 64-station test also reproduced the 768 unresolved rays.
+Thus rounding the source coordinates alone sufficed to reproduce these
+two outcomes for this asset. The control does not identify the internal
+pipeline stage or establish equality of every surface point. See the
+[job record](helical-sleeve-web-346.json) for grid origin, residuals and
+control digest. Next test finer grid spacings to estimate the resolution
+required by this specific fit check. No additional credits were consumed.
