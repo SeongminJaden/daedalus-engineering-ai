@@ -1,0 +1,83 @@
+{
+  "job": 356,
+  "elapsed_s": 70,
+  "credit_cost": 3,
+  "balance_after": 85,
+  "source": {
+    "sha256": "3d19da497a6431362b9705cf33eb73acae4c71826cf68c3c1da950e64c3ea3f3",
+    "bytes": 1904,
+    "shared_finger_mesh": true,
+    "intervals_m": {
+      "left": [
+        -0.028000000189989827,
+        -0.019999999810010216
+      ],
+      "right": [
+        0.01999999981001016,
+        0.02800000018998977
+      ]
+    },
+    "signed_aperture_m": 0.03999999962002038,
+    "nodes": [
+      {
+        "name": "tool",
+        "mesh": null,
+        "children": [
+          "palm",
+          "left",
+          "right"
+        ]
+      },
+      {
+        "name": "palm",
+        "mesh": 0,
+        "children": []
+      },
+      {
+        "name": "left",
+        "mesh": 1,
+        "children": []
+      },
+      {
+        "name": "right",
+        "mesh": 1,
+        "children": []
+      }
+    ],
+    "mesh_count": 2
+  },
+  "returned": {
+    "sha256": "0dd61046ac5336860a3f421501a83473d93cab87fa0294a8bcc90ae3e1b51ffa",
+    "bytes": 7008,
+    "shared_finger_mesh": false,
+    "intervals_m": {
+      "left": [
+        -0.027999986126875986,
+        -0.019999986953695092
+      ],
+      "right": [
+        0.02000000246169026,
+        0.028000001634871263
+      ]
+    },
+    "signed_aperture_m": 0.03999998941538535,
+    "nodes": [
+      {
+        "name": "palm",
+        "mesh": 0,
+        "children": []
+      },
+      {
+        "name": "left",
+        "mesh": 1,
+        "children": []
+      },
+      {
+        "name": "right",
+        "mesh": 2,
+        "children": []
+      }
+    ],
+    "mesh_count": 3
+  }
+}

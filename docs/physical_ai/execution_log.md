@@ -2925,3 +2925,16 @@ measurement. The second control stays offline. No WEB or APP run occurred.
 Use the original gripper for one distinct instance-placement experiment.
 [Generator and evaluator](../../scripts/prepare_gripper_instances.py) ·
 [Local reference](gripper-instances-001.json).
+
+## Shared-mesh gripper WEB job 356 — 2026-12-09
+
+The modeled asset ran once with the Measurement · Digital Twin preset and GLB
+output. The job took 70 seconds and the credit balance changed from 88 to 85.
+In the original tool frame the aperture decreased by 0.0102 µm from 40 mm.
+All three named pieces retained 12 triangles each. The serialized input
+contained a tool parent with three children and both jaws referenced mesh 1.
+The returned file contains only palm, left and right, with distinct mesh
+indices 0, 1 and 2. A downstream consumer cannot locate the named tool frame
+or edit both jaws via the original shared mesh reference. Static placement
+at this single pose was preserved within the reported aperture difference.
+[Measurements and raw node references](gripper-web-356.json).
