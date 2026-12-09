@@ -3014,3 +3014,12 @@ texture dimensions but a different byte digest. For a paired optimizer
 experiment transfer the frozen bytes and verify their digest. The measured
 memory covers synthetic input preparation only. Desktop optimization time
 and memory remain unmeasured.
+
+## Cross-host surface comparison — 2026-12-09
+
+Verified the SHA-256 of each platform's 768-cell, 4096-pixel GLB before
+decoding both on the same host. All triangle index triples, UV coordinates
+and decoded texture pixels matched exactly. Of 591,361 vertices, 2,110
+differed in z only. Maximum absolute z difference was 4.657 × 10⁻¹⁰ m.
+The two inputs are geometrically close but byte-distinct. Count them as one
+procedural case and retain the frozen input digest for paired APP/WEB testing.
