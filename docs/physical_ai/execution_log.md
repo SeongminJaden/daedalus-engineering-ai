@@ -2709,3 +2709,15 @@ the full-grid inconclusive result. A zero-station request was rejected.
 This replay used local copies and consumed no credits. Next, compare the
 observed axial shortening with changes in both transverse bounds to
 characterize the optimizer result in the original coordinate frame.
+
+## Job 346 coordinate bounds
+
+Verified both GLB digests and compared the decoded vertex bounds on all
+three axes in the original frame. The lower X, Y and Z bounds matched.
+The X and Y spans each increased by 10.377 µm, while the Z span decreased
+by 23.378 µm. Opposite signs rule out a uniform change in unit scale as
+the sole explanation. These bounding-box changes do not identify the
+optimizer stage responsible. The [job record](helical-sleeve-web-346.json)
+includes all twelve bounds in micrometres. Next inspect whether the
+coordinate levels are consistent with quantization before attributing
+the change to simplification. No new credits were used.
