@@ -175,5 +175,247 @@
         "status": "measured"
       }
     }
+  ],
+  "grid_origin_sweep_63": [
+    {
+      "divisor": 4,
+      "origin_shift_fraction_xyz": [
+        0,
+        0,
+        0
+      ],
+      "measurement": {
+        "sha256": "06903b2a94239646efca637e26af1b190a4f5390b3ce2410381f96ea7a59c51f",
+        "rays": 48384,
+        "ambiguous_rays": 0,
+        "sampled_min_gap_um": -1.987531779333949,
+        "status": "measured"
+      }
+    },
+    {
+      "divisor": 4,
+      "origin_shift_fraction_xyz": [
+        0,
+        0,
+        0.5
+      ],
+      "measurement": {
+        "sha256": "dabc56dbdd274759def9777a832ec84e3419076cc2b905b05ea761bd23014dd4",
+        "rays": 48384,
+        "ambiguous_rays": 0,
+        "sampled_min_gap_um": -1.4520123976772084,
+        "status": "measured"
+      }
+    },
+    {
+      "divisor": 4,
+      "origin_shift_fraction_xyz": [
+        0,
+        0.5,
+        0
+      ],
+      "measurement": {
+        "sha256": "c67e1860e1393925f2ba276a8199eeef8a0b1499246202a796aad0fb5eabfcda",
+        "rays": 48384,
+        "ambiguous_rays": 0,
+        "sampled_min_gap_um": -2.038929757407459,
+        "status": "measured"
+      }
+    },
+    {
+      "divisor": 4,
+      "origin_shift_fraction_xyz": [
+        0,
+        0.5,
+        0.5
+      ],
+      "measurement": {
+        "sha256": "5b1a20721c72c624a35caa873b459fa4c9dc44c9d7648d8bda486a80744aee66",
+        "rays": 48384,
+        "ambiguous_rays": 0,
+        "sampled_min_gap_um": -2.038929757407459,
+        "status": "measured"
+      }
+    },
+    {
+      "divisor": 4,
+      "origin_shift_fraction_xyz": [
+        0.5,
+        0,
+        0
+      ],
+      "measurement": {
+        "sha256": "19ba34f3a3a10905b6c91d4c031160b60e8689d1ee1f68a7ab8a47a52d6f1f58",
+        "rays": 48384,
+        "ambiguous_rays": 0,
+        "sampled_min_gap_um": -2.0389297574083685,
+        "status": "measured"
+      }
+    },
+    {
+      "divisor": 4,
+      "origin_shift_fraction_xyz": [
+        0.5,
+        0,
+        0.5
+      ],
+      "measurement": {
+        "sha256": "41550ea6b7248ba43db42f26dd1671620dc72db64d654979e43c7b0245b17d64",
+        "rays": 48384,
+        "ambiguous_rays": 0,
+        "sampled_min_gap_um": -2.0389297574083685,
+        "status": "measured"
+      }
+    },
+    {
+      "divisor": 4,
+      "origin_shift_fraction_xyz": [
+        0.5,
+        0.5,
+        0
+      ],
+      "measurement": {
+        "sha256": "7c269e2c9cf37152fd9fd8989273b3e11fcd1fde8bda4b3a44de3600fbdf6a58",
+        "rays": 48384,
+        "ambiguous_rays": 0,
+        "sampled_min_gap_um": 0.16664583032843439,
+        "status": "measured"
+      }
+    },
+    {
+      "divisor": 4,
+      "origin_shift_fraction_xyz": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "measurement": {
+        "sha256": "078ad9e6fe363a37483fcdace222ed6cf5c143638694a0f2b957d9192417c614",
+        "rays": 48384,
+        "ambiguous_rays": 0,
+        "sampled_min_gap_um": 1.1310389389982447,
+        "status": "measured"
+      }
+    },
+    {
+      "divisor": 8,
+      "origin_shift_fraction_xyz": [
+        0,
+        0,
+        0
+      ],
+      "measurement": {
+        "sha256": "8b997d8af2c653fdb10c39a4ea4f27861217c2c3c5f05e5e6fe028d0eb0565f3",
+        "rays": 48384,
+        "ambiguous_rays": 0,
+        "sampled_min_gap_um": 2.1348140604395667,
+        "status": "measured"
+      }
+    },
+    {
+      "divisor": 8,
+      "origin_shift_fraction_xyz": [
+        0,
+        0,
+        0.5
+      ],
+      "measurement": {
+        "sha256": "71299f89129d87967f3de3a8549e58e5b74b8596212eead5d09480fc9b02a7d0",
+        "rays": 48384,
+        "ambiguous_rays": 0,
+        "sampled_min_gap_um": 2.9320085037270474,
+        "status": "measured"
+      }
+    },
+    {
+      "divisor": 8,
+      "origin_shift_fraction_xyz": [
+        0,
+        0.5,
+        0
+      ],
+      "measurement": {
+        "sha256": "d6073005360c9f8d9d8bde00016b9a7483729a97213251355bbc053b156b0c29",
+        "rays": 48384,
+        "ambiguous_rays": 0,
+        "sampled_min_gap_um": 2.6910598883641796,
+        "status": "measured"
+      }
+    },
+    {
+      "divisor": 8,
+      "origin_shift_fraction_xyz": [
+        0,
+        0.5,
+        0.5
+      ],
+      "measurement": {
+        "sha256": "bd84459bfe7f9a88acae5051cf2c567cca395b77534bcaea727427cd3710a52d",
+        "rays": 48384,
+        "ambiguous_rays": 0,
+        "sampled_min_gap_um": 2.8130495969508047,
+        "status": "measured"
+      }
+    },
+    {
+      "divisor": 8,
+      "origin_shift_fraction_xyz": [
+        0.5,
+        0,
+        0
+      ],
+      "measurement": {
+        "sha256": "6e42c31ffb912a170dcf3651aa0dbf85f6f4ddbadd0877ad3378188e9cf0fdb4",
+        "rays": 48384,
+        "ambiguous_rays": 0,
+        "sampled_min_gap_um": 2.821288052633463,
+        "status": "measured"
+      }
+    },
+    {
+      "divisor": 8,
+      "origin_shift_fraction_xyz": [
+        0.5,
+        0,
+        0.5
+      ],
+      "measurement": {
+        "sha256": "e6f30da1f3c0c68f83c99c4fdb190aad4268985624ef608f27f30ec18a35ea80",
+        "rays": 48384,
+        "ambiguous_rays": 0,
+        "sampled_min_gap_um": 2.563576762093362,
+        "status": "measured"
+      }
+    },
+    {
+      "divisor": 8,
+      "origin_shift_fraction_xyz": [
+        0.5,
+        0.5,
+        0
+      ],
+      "measurement": {
+        "sha256": "654f01553695f5824e1832494d9ba75b19db4c9d6f5722d58a5d253aaf5f3c55",
+        "rays": 48384,
+        "ambiguous_rays": 0,
+        "sampled_min_gap_um": 1.9621284089362234,
+        "status": "measured"
+      }
+    },
+    {
+      "divisor": 8,
+      "origin_shift_fraction_xyz": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "measurement": {
+        "sha256": "e00a6df143a5c1b495a3a882756e240f452b311e26f3caf89c385dfbdac1f4e3",
+        "rays": 48384,
+        "ambiguous_rays": 0,
+        "sampled_min_gap_um": 1.9621284089362234,
+        "status": "measured"
+      }
+    }
   ]
 }

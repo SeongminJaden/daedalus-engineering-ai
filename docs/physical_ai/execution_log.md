@@ -2750,3 +2750,16 @@ These discrete results depend on grid origin and sample locations. Next
 vary the grid origin at the two spacings adjacent to the sign change.
 The [measurement record](helical-sleeve-web-346.json) includes each GLB
 digest. No service call or credit charge occurred.
+
+## Job 346 grid-origin sensitivity
+
+For each of the two grid spacings adjacent to the earlier sign change,
+shifted the rounding origin by zero or half a grid cell independently on
+X, Y and Z. All eight combinations per spacing retained the input triangle
+indices. Both zero-shift controls reproduced their archived GLB digest and
+measurement. All sixteen runs resolved the same 48,384 rays. At 15.260 µm,
+six origins yielded intrusion and two yielded positive sampled clearance
+(range −2.039 to +1.131 µm). At 7.630 µm all eight had positive sampled
+clearance (+1.962 to +2.932 µm). This covers eight discrete phases of a
+single synthetic design. The records include each shift and output digest.
+No new optimizer jobs or credits were used.
