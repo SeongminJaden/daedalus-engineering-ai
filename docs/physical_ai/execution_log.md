@@ -2519,3 +2519,15 @@ mesh-to-design distance under prescribed alignment. A full key mesh
 intersection at that offset would independently check the prediction.
 The 56 paired records are in artifacts/beta/web_job_339/key_side_clearance.json.
 The analysis used zero credits.
+
+## Independent seated-key intersection check — 2026-12-09
+
+Clipped each source and optimized hub triangle against the six planes of
+the seated rectangular key. The key mesh volume matched its bounding box.
+A 0.1 µm inset on every face excluded nominal contact. At +100 µm lateral
+offset the optimized hub placed 85.401 mm² of surface inside the key,
+while the source had zero. At −100, 0 and +75 µm both meshes returned zero.
+This independent geometric check confirms penetration at the previously
+sampled offset. The reported area measures hub surface inside the inset
+box. Physical insertion forces remain unmeasured. No credits were consumed.
+See the [eight measurements](keyed-hub-web-339-intersection.json).
