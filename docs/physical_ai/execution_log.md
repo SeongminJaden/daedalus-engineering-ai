@@ -2896,3 +2896,7 @@ views versus nine in the input. The documented difference in layout accounts
 for the increase at the chunk level; individual attribute costs were not
 isolated. All three local missing-blade regression tests passed.
 [Measurements and hashes](louver-web-350.json).
+
+The job-linked issue form confirmed submission for job 350. Suggested flagging
+negative size reduction and offering the original alongside the export.
+No organizer acceptance or ranking is inferred from the submission receipt.
