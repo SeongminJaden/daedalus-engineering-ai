@@ -2811,3 +2811,16 @@ binary32 source coordinates. These local section measurements assume aligned
 world frames and do not establish volumetric connectivity. Three regression
 cases passed. Next evaluate the inspection-grid source and a degraded control.
 [Evaluator](../../scripts/evaluate_app_louver.py) · [Controls](../../tests/test_app_louver.py)
+
+## WEB issue receipt for job 346 — 2026-12-09
+
+The loaded Issue Reports table initially contained only job 339. Submitted
+one SaaS / Optimizer report for job 346 with the shared-station result, the
+inconclusive full-grid test, the fixed-topology coordinate rounding control
+and a link to the public reproduction record. Requested a warning when output
+coordinate resolution exceeds the user's dimensional tolerance. The refreshed
+table listed both titles, each marked New with an empty reply indicator.
+Two WEB jobs completed, two manual report receipts verified, no organizer
+reply or confirmed fix observed. The displayed balance remained 94 credits.
+No APP job ran. Next prepare the textured multi-part assembly and use a
+degraded inspection target as a local control before service evaluation.
