@@ -258,3 +258,13 @@ The 4,056-triangle input is 73,852 bytes; the 1,376-triangle coarse control is 2
 ## Archive-level duplicate audit
 
 Run `python scripts/audit_dataset_duplicates.py <archive.zip> ...` before selecting a beta input. The read-only tool reports source IDs, source-file digests and exact mesh, CAD, buffer and texture asset matches across the supplied ZIPs. Exit status 1 means review the reported overlaps; the tool does not upload, extract or choose a canonical case. A unique mesh hash alone does not establish a distinct research task, so retain a human review of CAD identity and task semantics.
+
+## First paired optimizer observations
+
+The [four JSONL records](keyed-hub-web-339-pairs.jsonl) pair the source and
+optimized versions of a single keyed hub at four lateral key offsets. Each
+row records the two mesh hashes and the hub surface area inside the seated
+key after a 0.1 µm inset. The +100 µm row changes from zero to 85.401 mm².
+This label describes a geometric intrusion at a fixed pose. All four records
+share a CAD case and optimizer job. Keep them together when splitting by
+case to prevent the same geometry appearing in training and evaluation.

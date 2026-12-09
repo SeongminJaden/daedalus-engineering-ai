@@ -2531,3 +2531,170 @@ This independent geometric check confirms penetration at the previously
 sampled offset. The reported area measures hub surface inside the inset
 box. Physical insertion forces remain unmeasured. No credits were consumed.
 See the [eight measurements](keyed-hub-web-339-intersection.json).
+
+## Returned-mesh evaluator regression — 2026-12-09
+
+The evaluator now checks each loaded triangle geometry for positive surface
+area before combining parts. On the archived job 339 file, the interpreter
+without DracoPy rejected the zero-coordinate placeholder and emitted no
+JSON report. With DracoPy enabled, the report matched the original decoded
+report byte for byte. No service call or credit charge was required. Next,
+prepare the reproducible keyway comparison for the job's beta feedback form.
+
+## Job 339 manual beta feedback — 2026-12-09
+
+Submitted “Job 339: optimized hub loses positive-Z keyway clearance” through
+the completed job's Report an Issue form. The form listed engine-job-339.log
+as an automatic attachment. The manual description supplied the input and
+output triangle counts, seated-key comparison, negative controls, and a link
+to the frozen public measurements. My Page > Issue Reports displayed the
+submitted title after refresh. Await the organizer's response before any
+follow-up on this ticket. The account displayed 97 monthly credits and zero
+accumulated credits, with monthly credits resetting on day 1 UTC.
+
+## Paired WEB pilot dataset — 2026-12-09
+
+Exported four paired offset observations from the eight original intersection
+measurements for job 339. Checked both mesh digests against local bytes,
+verified identical offset sets and round-tripped all four JSONL rows.
+Exactly one row records a newly introduced intrusion. The case contributes
+one independent geometry family instance. Next, evaluate another distinct
+assembly or clearance family before estimating generalization. No credits used.
+
+## Flange replay boundary control — 2026-12-09
+
+Replayed the archived pin/flange evaluator with two extra positive-Y offsets
+while keeping both meshes and the nominal pin fixed. Both input hashes and
+all six archived gaps matched. For the finer mesh the signed gap was
++0.0461 µm at 12.9 µm offset and −0.0539 µm at 13.0 µm. The coarse mesh
+gave −61.4573 and −61.5573 µm respectively. The bracket describes the
+numerical mesh decision under rigid alignment. The same existing case
+was reused locally and incurred no beta upload or charge. The reports and
+refined protocol are in artifacts/beta/flange_boundary_20261209_001.
+For the next independent case, select new geometry and check the source
+digest against the existing case manifest before allocating credits.
+
+## Helical motion reference control — 2026-12-09
+
+For a prospective single-start threaded pair, tested the coupling between
+axial advance and rotation on an ideal sinusoidal radial profile. One turn
+advances 1 mm. With 180 µm profile amplitude and 25 µm nominal radial gap,
+constant axial registration errors of 0, 10 and 30 µm yield minimum radial
+gaps of +25.000, +13.692 and −8.879 µm. Across 33 screw poses and 2,048
+phase samples, the minima agreed with the closed form within 0.0001 µm.
+These are synthetic analytic controls. Standard thread tolerances, end
+effects, triangle meshes and contact forces are outside this calculation.
+The local replay is artifacts/beta/helical_phase_control_001/replay.py,
+SHA-256 9dbfa075e5e9b5dceb6cbfb3a7b98a760957142c73c733216a5d3f671295ffff.
+Next compare discrete helical meshes to this reference before introducing
+tolerance bands. No optimizer job or credit use occurred.
+
+## Helical bore circumferential resolution — 2026-12-09
+
+Held the external sinusoidal surface analytic and replaced each internal
+bore ring by straight polygon edges. Ray/segment intersections at 3,072
+angles and 16 axial sections reproduced the prescribed radii at the ring
+vertices. At correct registration the analytic radial gap was +25 µm.
+Minimum sampled gaps were −12.50, +15.61 and +22.65 µm at 24, 48 and 96
+edges per ring. At 30 µm axial registration error all three resolutions
+retained the analytic interference sign. This isolates circumferential
+chord error in a synthetic profile. Axial interpolation between rings,
+finite engagement and internal/external tolerance limits remain untested.
+The next comparison should sample triangle interiors between ring planes.
+Replay and results are in artifacts/beta/helical_ring_control_001.
+No external optimization or credit consumption occurred.
+
+## Helical triangle interiors — 2026-12-09
+
+Held the 48-sided rings, analytic external surface and zero axial error fixed.
+Split each strip along either diagonal. At each of 256 axial sections per pitch,
+intersected the sliced triangles with 3,072 rays and checked that every hit lay
+on the selected segment. The 16-layer ring samples reproduced the previous
+ring-only control within 1e-7 µm. With eight layers per pitch, both meshes had
+the same vertices and triangle count. Their sampled minimum radial gaps were
++5.702 and −2.481 µm, despite the +15.614 µm minimum at the ring planes.
+At 16 and 32 layers both diagonals gave positive sampled minima.
+The [eight configurations](helical-triangle-control-001.json) describe an
+ideal sinusoidal surface under rigid alignment. These are sampled extrema.
+The next check is to refine the sampling at the eight-layer sign change
+before choosing an independent WEB input. No credits were used.
+
+## Helical gap sampling refinement — 2026-12-09
+
+For the eight-layer mesh, increased the grid from 256 × 3,072 to
+1,024 × 12,288 axial/angular samples per pitch and diagonal. The nested
+grid retained both signs: +5.70129 µm and −2.48122 µm. The largest change
+from the earlier minimum was 0.00043 µm. These are sampled values. The
+positive result has no certified continuous lower bound. The comparison
+helper initially used a system Python without strict zip support and was
+rerun with the project interpreter against the same saved outputs.
+Next, freeze the mesh generator and paired topology controls before WEB
+evaluation. No upload, credit charge or organizer contact occurred.
+
+## Closed helical sleeve GLB controls — 2026-12-09
+
+Generated two closed, one-pitch sleeves with 48 angular segments and eight
+axial intervals. The inner face diagonal changes between the two files.
+Both GLBs contain 864 identical float32 vertices and 1,728 triangles in
+31,852 bytes. Round-trip loading preserved each face index and vertex and
+confirmed consistently oriented closed volumes. Neither SHA-256 matched
+any of the 24 GLB members in the existing public case archives. They count
+as two representations of one design. Replay and hashes are in
+artifacts/beta/helical_glb_pair_001. Generator SHA-256:
+f0b6205e26ac0957b50fc4b5308d54942e8babcaa505b2726f4edd0b53705bf0.
+Next measure radial gaps directly on the serialized inner faces, excluding
+end caps, before selecting a single WEB input. No credits were used.
+
+## Serialized sleeve cross-section check — 2026-12-09
+
+Verified both frozen GLB hashes and intersected their actual triangles with
+64 interior planes. For each plane, cast 768 radial rays between the prior
+angular sample positions. Every ray intersected two forward wall boundaries.
+The first hit gave sampled minimum gaps of +5.707 µm (ascending) and
+−1.933 µm (descending). Both signs match the finer analytic triangle replay.
+The shifted grid gives discrete extrema and misses the deepest previously
+sampled interference. Select the ascending sleeve as the candidate to test
+whether optimization introduces an intrusion. Retain the descending sleeve
+as the local interference control. No upload or credit use occurred.
+Replay and measurements: artifacts/beta/helical_glb_pair_001/measure_sections.py
+and section_gaps.json. Next adapt the first-hit evaluator to returned meshes
+whose vertex order and triangulation may change.
+
+## Returned sleeve evaluator controls — 2026-12-09
+
+Added scripts/evaluate_beta_helical_sleeve.py for candidate GLBs in the
+original metre-scale frame. Both topology controls reproduced the stored
+sampled gaps. Reversing vertex and face order, with indices remapped,
+retained +5.70679 µm. Translating the sleeve 20 mm along its axis caused
+all 49,152 rays to miss. The evaluator then emitted an inconclusive status
+and a null gap. Ambiguous ray counts are retained for diagnosing returned
+meshes. The next step is to freeze the candidate and evaluator together
+for a reproducible WEB comparison. No upload or credits used.
+
+## Frozen helical WEB comparison package — 2026-12-09
+
+The [25,106-byte comparison archive](helical-sleeve-comparison-001.zip)
+contains the selected ascending input, the descending offline control, their
+generator, evaluator, hashes, library versions and reference measurements.
+Archive SHA-256 is adcc98c4f2db3090b55d173bd49daf05321c5b5d13d72da752e3b5a0a92efae9.
+From a fresh temporary extraction, both evaluator runs matched the frozen
+gaps within 1e-7 µm, with zero ambiguous rays. No credits or uploads were
+used. The paired source baselines are ready for the WEB comparison; retain
+the settings, quoted cost and returned hash when a job is submitted.
+
+## Helical sleeve WEB submission — 2026-12-09
+
+Job 346 used the ascending sleeve from the frozen package (1,728 triangles,
+31,852 bytes). The WEB configuration used Modeled Asset, Measurement · Digital
+Twin, automatic quality limits and GLB output. The confirmation quoted 3
+credits from an opening balance of 97. Jobs showed processing at 14:52:42 KST.
+The descending sleeve remains an offline reference.
+
+Job 346 completed in 50 seconds. Jobs displayed 94 remaining credits. The
+Draco-decoded output had 1,030 triangles and 7,228 bytes. The frozen full
+evaluation was inconclusive: all 768 rays at 992.1875 µm lay above the
+returned sleeve's 976.622 µm axial bound. On the 63 shared stations the
+same 48,384 rays all resolved, with minimum radial gaps of +5.707 µm in
+the input and −28.430 µm in the output. This restricted comparison shows
+a local geometric intrusion under prescribed alignment. Preserve the
+full-grid failure alongside it. See [job 346 measurements](helical-sleeve-web-346.json).

@@ -1,0 +1,43 @@
+{
+  "job": 346,
+  "elapsed_seconds": 50,
+  "credits_before": 97,
+  "credits_after": 94,
+  "source_bytes": 31852,
+  "result_bytes": 7228,
+  "source_triangles": 1728,
+  "result_triangles": 1030,
+  "source": {
+    "sha256": "fcf7143dd1d56630937d8f46350b811df15cda13586733396ede07c204f84c14",
+    "rays": 49152,
+    "ambiguous_rays": 0,
+    "sampled_min_gap_um": 5.706787762695058,
+    "status": "measured"
+  },
+  "result": {
+    "sha256": "42b83c417e37162029d9e9ec3df3e700c7395087aa37ead9d7d3ea273754a7a8",
+    "rays": 49152,
+    "ambiguous_rays": 768,
+    "sampled_min_gap_um": null,
+    "status": "inconclusive"
+  },
+  "shared_sections": {
+    "count": 63,
+    "output_top_um": 976.6221046447754,
+    "last_requested_station_um": 992.1875,
+    "source": {
+      "sha256": "fcf7143dd1d56630937d8f46350b811df15cda13586733396ede07c204f84c14",
+      "rays": 48384,
+      "ambiguous_rays": 0,
+      "sampled_min_gap_um": 5.706787762695058,
+      "status": "measured"
+    },
+    "result": {
+      "sha256": "42b83c417e37162029d9e9ec3df3e700c7395087aa37ead9d7d3ea273754a7a8",
+      "rays": 48384,
+      "ambiguous_rays": 0,
+      "sampled_min_gap_um": -28.430426898940823,
+      "status": "measured"
+    }
+  }
+}

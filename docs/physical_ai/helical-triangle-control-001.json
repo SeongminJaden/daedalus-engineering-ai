@@ -1,0 +1,50 @@
+[
+  {
+    "layers_per_pitch": 4,
+    "diagonal": "ascending",
+    "min_gap_um": -30.54746345843796,
+    "ring_gap_um": 15.613711398813393
+  },
+  {
+    "layers_per_pitch": 4,
+    "diagonal": "descending",
+    "min_gap_um": -45.041385158881894,
+    "ring_gap_um": 15.613711398813393
+  },
+  {
+    "layers_per_pitch": 8,
+    "diagonal": "ascending",
+    "min_gap_um": 5.7017186328967,
+    "ring_gap_um": 15.613711398812484
+  },
+  {
+    "layers_per_pitch": 8,
+    "diagonal": "descending",
+    "min_gap_um": -2.481218236107452,
+    "ring_gap_um": 15.613711398812484
+  },
+  {
+    "layers_per_pitch": 16,
+    "diagonal": "ascending",
+    "min_gap_um": 14.025595258166504,
+    "ring_gap_um": 15.613711398812484
+  },
+  {
+    "layers_per_pitch": 16,
+    "diagonal": "descending",
+    "min_gap_um": 9.876552926228214,
+    "ring_gap_um": 15.613711398812484
+  },
+  {
+    "layers_per_pitch": 32,
+    "diagonal": "ascending",
+    "min_gap_um": 15.52240879422061,
+    "ring_gap_um": 15.61220355902151
+  },
+  {
+    "layers_per_pitch": 32,
+    "diagonal": "descending",
+    "min_gap_um": 13.599385719722704,
+    "ring_gap_um": 15.61220355902151
+  }
+]

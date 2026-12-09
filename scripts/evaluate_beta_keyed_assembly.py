@@ -29,8 +29,13 @@ def _sha256(data: bytes) -> str:
 
 
 def _load_mesh(data: bytes, label: str) -> trimesh.Trimesh:
-    mesh = trimesh.load_scene(
-        io.BytesIO(data), file_type="glb", process=False).to_mesh()
+    scene = trimesh.load_scene(io.BytesIO(data), file_type="glb", process=False)
+    for name, geometry in scene.geometry.items():
+        if isinstance(geometry, trimesh.Trimesh) and not geometry.area > 0:
+            raise ValueError(
+                f"{label} geometry {name!r} has zero or invalid surface area. "
+                "For Draco-compressed GLBs, verify that DracoPy can decode the mesh.")
+    mesh = scene.to_mesh()
     if not isinstance(mesh, trimesh.Trimesh) or not len(mesh.faces):
         raise ValueError(f"{label} is not a nonempty triangle mesh")
     if not np.isfinite(mesh.vertices).all():
