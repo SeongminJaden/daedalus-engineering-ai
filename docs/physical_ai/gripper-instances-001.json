@@ -1,0 +1,34 @@
+{
+  "gripper": {
+    "sha256": "3d19da497a6431362b9705cf33eb73acae4c71826cf68c3c1da950e64c3ea3f3",
+    "bytes": 1904,
+    "shared_finger_mesh": true,
+    "intervals_m": {
+      "left": [
+        -0.028000000189989827,
+        -0.019999999810010216
+      ],
+      "right": [
+        0.01999999981001016,
+        0.02800000018998977
+      ]
+    },
+    "signed_aperture_m": 0.03999999962002038
+  },
+  "collapsed-control": {
+    "sha256": "d96431928c345521bfa5bf9e491f0dbf2c7d328c35d256900696da9b364bae20",
+    "bytes": 1904,
+    "shared_finger_mesh": true,
+    "intervals_m": {
+      "left": [
+        -0.028000000189989827,
+        -0.019999999810010216
+      ],
+      "right": [
+        -0.028000000189989827,
+        -0.019999999810010216
+      ]
+    },
+    "signed_aperture_m": -0.00800000037997961
+  }
+}

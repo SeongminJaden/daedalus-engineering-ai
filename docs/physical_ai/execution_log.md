@@ -2911,3 +2911,17 @@ offline downsampled fixture was rejected when supplied in place of the WEB
 export. This closes the reproduction gap between the original fixed-plane
 evaluator and the secondary comparison on the returned target plane. Reuse
 the existing issue receipt for follow-up if the organizer requests a replay.
+
+## Shared-mesh gripper transforms — 2026-12-09
+
+Prepared a two-finger gripper under a translated mount rotated 37 degrees.
+Both finger nodes reference a single mesh in the serialized GLB. The signed
+jaw opening measured 40 mm along the tool x-axis. A deliberately collapsed
+second instance measured −8 mm under the same test. This screens for loss
+of instance placement; independent output meshes can still preserve the
+opening. The evaluator requires identifiable jaw nodes. If naming changes,
+record the failed correspondence before attempting an independent spatial
+measurement. The second control stays offline. No WEB or APP run occurred.
+Use the original gripper for one distinct instance-placement experiment.
+[Generator and evaluator](../../scripts/prepare_gripper_instances.py) ·
+[Local reference](gripper-instances-001.json).
