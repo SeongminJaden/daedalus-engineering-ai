@@ -3144,3 +3144,21 @@ matched job 386. The mesh had 24 triangles and signed shell volumes of
 record matched the published values within an absolute tolerance of
 1e-10 in its recorded units. This verifies CPU replay on the target OS.
 A paired APP optimizer export still requires an eligible host.
+
+## Straight-line bin access — 2026-12-11 KST
+
+Local control `bin-aisle-offset-001` uses `bin-stack-4.glb` from the
+workcell archive. We translated the four bins centred at y = 0.20 m by
++6 mm on x, exported the GLB and reloaded it. At y = 0, 0.20, 0.40 and
+0.60 m the section evaluator measured the first opening between adjacent
+bins. Each opening was 10.000 mm wide in both files. The width common to
+all four openings (minimum right edge minus maximum left edge) fell from
+10.000 to 4.000 mm. A rigid 5 mm gauge moving parallel to y at fixed x
+fits the source aisle and cannot pass the shifted row on that same type
+of path. This calculation assumes the gauge stays within bin height.
+It does not evaluate a trajectory that steers between rows.
+
+Source SHA-256: `3f4ccd49d875658d760d83215677c428f6c51ffe52d78a91776ccf108cc22e44`.
+Shifted control: `6ce2d00aac89a0d7115e7db0356ca6b448ae5c4f33e00ffe3430737ca796fa17`.
+Use the common width alongside individual gaps when assessing an eligible
+APP bin-stack export. This local calibration used no service credits.
