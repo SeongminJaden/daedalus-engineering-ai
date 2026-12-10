@@ -3215,3 +3215,21 @@ copy 10 mm higher produced 289 ambiguous probes. Both incomplete comparisons
 returned null error statistics. Use this grid on the first eligible APP
 surface export, retaining coverage counts alongside the errors. Features
 between probes can escape detection.
+
+## Mesh-density baselines for surface exports — 2026-12-11 KST
+
+In `surface-density-baseline-001`, each source used the same 512 × 512
+texture and analytical height field. All three regenerated input hashes
+matched the published load matrix. Every mesh covered the same 289 XY
+probes with one unambiguous height per position.
+
+| Cells per side | Source triangles | RMS error (µm) | Maximum sampled absolute error (µm) |
+| ---: | ---: | ---: | ---: |
+| 128 | 32,768 | 16.081 | 36.179 |
+| 384 | 294,912 | 1.689 | 4.170 |
+| 768 | 1,179,648 | 0.418 | 1.013 |
+
+These are source interpolation errors before any optimizer runs. For each
+returned surface, compare against the source at its own mesh density. To
+isolate optimizer displacement from analytical approximation error, compare
+the two interpolated heights at each shared probe before aggregating.
