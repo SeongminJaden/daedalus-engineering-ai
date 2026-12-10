@@ -3325,3 +3325,14 @@ multipliers, colour-space conversion and camera rendering were excluded.
 The result extends the texture evidence to a curved substrate and does not
 justify a second submission for the contrast loss already reported on the
 inspection fixture. No new service run was required.
+
+## Ubuntu replay of surface displacement — 2026-12-11 KST
+
+For `ubuntu-surface-388-001`, the Ubuntu 24.04.5 workstation decoded the
+archived job 388 GLBs in a fresh run directory using the existing DracoPy
+2.2.0 installation. The paired evaluator matched all 289 probes and both
+SHA-256 digests. Output-minus-source height displacement was 0.06203644 mm
+RMS and 0.20079681 mm maximum absolute. All floating-point fields in the
+published returned-surface record agreed within 1e-10 mm. This CPU replay
+verifies the evaluator on the target OS; the desktop optimizer comparison
+still requires an eligible host.
