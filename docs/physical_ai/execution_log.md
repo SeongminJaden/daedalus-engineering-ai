@@ -3262,3 +3262,20 @@ No application-specific tolerance was specified for this surface. Retain
 the measured size–accuracy tradeoff as a reference for a paired APP export.
 No issue was submitted for this observation.
 [Input and output hashes and measurements](surface-web-388.json).
+
+## Surface orientation after WEB optimization — 2026-12-11 KST
+
+For `surface-normal-388-001`, we compared the oriented geometric face
+normals in the archived input and return at the same 289 XY probes used
+for height. Each point lay strictly inside one projected triangle in each
+mesh (minimum barycentric weight above 1e-10). For unit normals a and b
+we measured atan2(‖a × b‖, a · b) in degrees. Comparing the source with
+itself gave zero at every probe.
+
+The median source-to-output angle was 0.775°, the 95th percentile was
+1.820°, and the largest sampled angle was 2.467°. Of 289 probes, 103
+exceeded 1°. This count describes the distribution; no angular acceptance
+limit was specified. A tool aligned to a triangle face at the same XY
+location would receive a different geometric direction after optimization.
+Shading normals, robot motion and physical contact were outside this
+measurement. Use the same positions for the paired desktop comparison.
