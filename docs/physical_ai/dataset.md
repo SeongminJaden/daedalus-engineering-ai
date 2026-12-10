@@ -16,6 +16,17 @@ The thirteen families are box, hollow_rect, l_bracket, plate_with_holes, stepped
 | Episode | Observations, states, actions, time, success/failure | New component | Controllers/policies, retargeting, evaluation and training exporters |
 | Measurement | Dimensions, friction, forces, trajectories, uncertainty | Existing measurement guideline | Fabrication, instrumentation, experiments, evidence ingestion |
 
+## Measured WEB pilot
+
+As of 11 December 2026, seven individually identified WEB jobs have paired source and output measurements. Each record describes one optimizer run on one synthetic asset. Representations, spatial probes and repeated local evaluations share that asset's lineage. Keep them together when constructing a train/test split. The pilot supports evaluation of mesh conversion. Robot demonstrations and physical measurements require separate collection. [Seven cases and their source records](../../README.md#aeropyle-web-measurements)
+
+| Example | Recorded labels | Unit of observation |
+| --- | --- | --- |
+| [Hollow block, job 386](hollow-block-web-386.json) | Closed-shell signed volumes, uniform-density centroid and triangle count | One source/output pair with two shells per representation |
+| [Height field, job 388](surface-web-388.json) | Coverage, RMS and maximum vertical displacement relative to the source | One source/output pair with 289 matched XY positions |
+
+For volume labels, retain the closure check. The open height field has 512 boundary edges in each representation, so material volume is undefined. Store an unavailable value for this target. The closed block provides a positive control. [Open-surface check](execution_log.md#open-surface-volume-report-job-388--2026-12-11-kst)
+
 ## Initial sampling budget
 
 - Thirteen families × five parameter sets = **65 unique CAD assets**.
