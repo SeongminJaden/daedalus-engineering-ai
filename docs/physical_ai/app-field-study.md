@@ -2,7 +2,7 @@
 
 ## Contribution objective
 
-The primary endpoint is a finding that a GRENETA engineer can reproduce from a specific desktop build, input and preset, and that changes a robotics user's choice of asset or compression setting. Keep separate counts of distinct APP workflows completed, findings reproduced, issues acknowledged and fixes retested. The organizer determines eligibility and rank. No APP scoring weights have been verified. APP runs recorded as of 9 December 2026: zero. [Tester guide](https://app.notion.com/p/AeroPyle-Beta-Tester-Guide-42adb5e2c21a811a94a1f04bb60f2979) · [Installer and requirements](https://greneta.ai/download)
+The primary endpoint is a finding that a GRENETA engineer can reproduce from a specific desktop build, input and preset, and that changes a robotics user's choice of asset or compression setting. Keep separate counts of distinct APP workflows completed, findings reproduced, issues acknowledged and fixes retested. The organizer determines eligibility and rank. No APP scoring weights have been verified. As of 11 December 2026, the study has recorded zero desktop optimizer runs. [Tester guide](https://app.notion.com/p/AeroPyle-Beta-Tester-Guide-42adb5e2c21a811a94a1f04bb60f2979) · [Installer and requirements](https://greneta.ai/download)
 
 ## Candidate inputs
 
@@ -10,10 +10,10 @@ Each row has a distinct question. The default workcell archive provides three si
 
 | Input family | Observation after export | Why it matters |
 | --- | --- | --- |
-| Conveyor | Count roller cross-sections and measure the smallest opening against 10 mm | A simplified collision proxy may bridge adjacent rollers |
+| Conveyor | Count roller intervals, measure gaps against 10 mm, and compare the top height of each roller at three stations | [Lowering one roller by 5 mm](execution_log.md#conveyor-roller-height--2026-12-11-kst) left all measured gaps unchanged |
 | Louver | Measure the 1 mm blade thickness and count surviving blades | Thin walls can vanish under simplification |
-| Bin array | Count spatially separated shells and measure the 10 mm aisle | A merged mesh can preserve appearance while closing an access channel |
-| Cable bundle | Count distinct strands and measure diameter against 6 mm | Thin routed components can disappear from a robot scene |
+| Bin array | Count shells and measure both the individual openings and their common width along a straight approach | [Shifting one row by 6 mm](execution_log.md#straight-line-bin-access--2026-12-11-kst) reduced the shared opening to 4 mm while each row retained a 10 mm gap |
+| Cable bundle | Count strands, compare diameters against 6 mm, and track strand order and spacing across the bundle | [Two strands that exchanged order](execution_log.md#cable-routing-across-a-bundle--2026-12-11-kst) remained separated near both ends but overlapped in the middle y projection |
 | Inspection grid | Count transitions along the centre row of the returned texture against the four-pixel reference | Downsampling may erase inspection features |
 | Colour target | Compare decoded horizontal red and vertical green ramps at corresponding UV coordinates | Axis reversal and colour bias have different signatures from blur |
 
