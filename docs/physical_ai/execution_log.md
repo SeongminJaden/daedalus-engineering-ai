@@ -3186,3 +3186,20 @@ No electrical continuity or contact force was measured.
 
 Source SHA-256: `98b71cdb49e78c59a0c00d68a8c3a05bfdf304e071205c1efac6b77a29e039d9`.
 Control SHA-256: `1a5c8c0ce825df3f4d257773b3e99f003081702610fe6c0c1bcf800fbc511e35`.
+
+## Height-field sign control — 2026-12-11 KST
+
+Local control `surface-height-sign-001` used the 128-cell, 512-pixel
+surface from the load matrix. We negated each vertex z coordinate, exported
+the GLB, and reloaded both meshes. At every vertex we compared the stored
+height with 0.005 sin(8πx) cos(6πy) metres. The original and modified meshes
+both had 32,768 triangles and z bounds of −5 to +5 mm. The original RMS
+height residual was below 0.000002 mm. In the sign-reversed control it was
+4.99985 mm, with a maximum absolute residual of 10.000 mm.
+
+The source digest matched the published load matrix. The control SHA-256
+was `1c100ca234a3de381bfef2e9008830bd193d2a37eaba863fc3f890e968e3627c`.
+For a simplified APP export, sample triangle interiors on a fixed XY grid
+before comparing RMS across outputs. Vertex sampling alone changes the
+weight of regions when the optimizer changes vertex density. These numbers
+describe the local control on its unchanged XY grid.
