@@ -54,8 +54,15 @@ both values. On the hollow block, the relative change in net material volume
 was +0.0061%, while the enclosed cavity volume decreased by 0.197%.
 [Height-field record](surface-web-388.json) · [Hollow-block record](hollow-block-web-386.json) · [Seven case summaries](../../README.md#aeropyle-web-measurements)
 
-These single-preset observations provide reference points for the planned
-comparison. The next comparison requires the same source and task probes,
-a QEM output at a matched triangle or byte budget, and separate accounting
-for texture bytes. A paired desktop optimizer run still requires eligible
-hardware. No phase acceptance gate was closed by these pilot observations.
+Local QEM controls bracketed the height-field WEB output at two budgets.
+At 2,825 and 2,827 triangles, the QEM meshes both gave 0.178 mm RMS
+vertical displacement. The 2,826-triangle WEB result gave 0.062 mm. At
+22,100 bytes, the textured QEM package gave 0.527 mm RMS displacement,
+compared with 0.062 mm for the 22,096-byte WEB package. QEM retained the
+512 × 512 image, while WEB baked a 31 × 32 atlas. The byte-budget result
+measures the combined geometry, encoding and texture choices on this asset.
+[Triangle-budget controls](execution_log.md#triangle-budget-qem-comparison-for-web-job-388--2026-12-11-kst) · [Delivered-byte controls](execution_log.md#delivered-byte-comparison-for-web-job-388--2026-12-11-kst)
+
+The remaining comparison requires more source families, multiple presets
+and a paired desktop optimizer run on eligible hardware. The pilot covers
+one surface at both budgets.
