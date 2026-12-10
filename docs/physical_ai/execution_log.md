@@ -3233,3 +3233,15 @@ These are source interpolation errors before any optimizer runs. For each
 returned surface, compare against the source at its own mesh density. To
 isolate optimizer displacement from analytical approximation error, compare
 the two interpolated heights at each shared probe before aggregating.
+
+## Paired height displacement — 2026-12-11 KST
+
+Run `python scripts/evaluate_app_surface.py OUTPUT.glb --reference SOURCE.glb`
+to measure output-minus-source height at each of the 289 fixed XY positions.
+The evaluator reports RMS and maximum absolute displacement separately from
+the candidate's error against the analytical surface. Identity comparison
+gave exactly zero displacement. Translating the 128-cell surface upward
+by 1 mm and reloading the export gave 1.000000005 mm RMS displacement.
+Cropping either input yielded 153 shared positions and null aggregate
+displacement, preserving the distinction between missing coverage and a
+measured zero. This calibration used local synthetic geometry only.
