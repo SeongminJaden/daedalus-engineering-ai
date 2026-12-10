@@ -3295,3 +3295,16 @@ an open-surface explanation for this metric. My Page listed “Job 388:
 volume change reported for an open height field” as New, the sixth issue.
 The observed balance remained 79. Retest the report on the same job after
 a reporting fix; the downloaded geometry need not be optimized again.
+
+## Translation control for the volume report — 2026-12-11 KST
+
+For `open-volume-translation-001`, we evaluated the signed tetrahedral
+sum Σ a · (b × c) / 6 over the oriented triangles of two archived inputs.
+Translating every vertex by +3 mm on z changed the sum for the open
+one-square-metre sheet (job 388 source) by +1,000 cm³. The same translation
+changed the result for the closed hollow block (job 386 source) by less
+than 1e-10 cm³; both readings rounded to 168.000 cm³. Neither translation
+changed the shape. This demonstrates the origin dependence of this volume
+estimator on the sheet. The service's internal estimator is unknown.
+Retain the closed block as a positive control when the reporting fix is
+available. This local calculation required no further service run or issue.
