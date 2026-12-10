@@ -3162,3 +3162,27 @@ Source SHA-256: `3f4ccd49d875658d760d83215677c428f6c51ffe52d78a91776ccf108cc22e4
 Shifted control: `6ce2d00aac89a0d7115e7db0356ca6b448ae5c4f33e00ffe3430737ca796fa17`.
 Use the common width alongside individual gaps when assessing an eligible
 APP bin-stack export. This local calibration used no service credits.
+
+## Cable routing across a bundle — 2026-12-11 KST
+
+Local control `cable-route-swap-001` retains the four named strands in
+`cable-bundle-4.glb`. With coordinates in metres, we added 0.009 x / 0.6
+to y on strand 1 and subtracted the same quantity on strand 2 (zero-based
+indices). We reloaded the exported scene, sectioned each strand in world
+coordinates, and measured the gap between the two middle y intervals.
+Negative values denote projected overlap.
+
+| Section x (mm) | Source gap (mm) | Control gap (mm) |
+| --- | ---: | ---: |
+| 30 | 3.0 | 2.1 |
+| 300 | 3.0 | −6.0 |
+| 570 | 3.0 | 2.1 |
+
+The end sections each showed four separated intervals. Following strand
+identity across sections revealed that the two middle strands exchanged
+order. For an APP return with correspondence available, measure both the
+end ordering and the middle gap. These are geometric routing checks.
+No electrical continuity or contact force was measured.
+
+Source SHA-256: `98b71cdb49e78c59a0c00d68a8c3a05bfdf304e071205c1efac6b77a29e039d9`.
+Control SHA-256: `1a5c8c0ce825df3f4d257773b3e99f003081702610fe6c0c1bcf800fbc511e35`.
