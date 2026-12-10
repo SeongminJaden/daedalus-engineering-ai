@@ -3077,3 +3077,20 @@ eight to seven and the widest opening grew from 10 to 60 mm. Include the
 350 mm section in the first APP comparison to detect a shortened roller.
 The control GLB SHA-256 was
 `d279ded09a803f3588a6d8f86898f2ee11788941537626a9f57da577d17cb51d`.
+
+## Conveyor roller height — 2026-12-11 KST
+
+For local control `conveyor-low-roller-001`, we translated mesh
+`conveyor-0002` in the archived eight-roller conveyor by −0.005 m on z,
+exported the GLB, and compared its sections against the original. At
+y = 0.05, 0.20 and 0.35 m, all eight projected x intervals matched exactly.
+The section evaluator now reports the highest z coordinate in each interval.
+It measured a 5.000 mm drop on the third roller at all three stations, with
+zero change on the other seven to 0.001 mm precision. A section outside
+the conveyor at y = 0.50 m returned an empty height list for both files.
+Control SHA-256: `54bf62f919f9efde3691adc2ec2c7c889faa5caf175d6adc1b8146a073c226af`.
+
+Compare these heights as well as the openings on the first eligible APP
+export. A roller can sit below the nominal support plane while all measured
+openings retain their original width. This run measured digital geometry
+only and consumed no optimizer credits.

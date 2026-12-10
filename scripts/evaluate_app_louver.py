@@ -11,15 +11,18 @@ import trimesh
 def section(blob, section_y):
     mesh = trimesh.load_scene(io.BytesIO(blob), file_type="glb").to_mesh()
     segments = trimesh.intersections.mesh_plane(mesh, [0, 1, 0], [0, section_y, 0])
-    spans = sorted((min(line[:, 0]), max(line[:, 0])) for line in segments)
+    spans = sorted((min(line[:, 0]), max(line[:, 0]), max(line[:, 2])) for line in segments)
     intervals = []
-    for left, right in spans:
+    tops = []
+    for left, right, top in spans:
         if intervals and left <= intervals[-1][1] + 1e-8:
             intervals[-1][1] = max(intervals[-1][1], right)
+            tops[-1] = max(tops[-1], top)
         else:
             intervals.append([left, right])
+            tops.append(top)
     return dict(sha256=hashlib.sha256(blob).hexdigest(), section_y_m=section_y,
-                blade_count=len(intervals), projected_intervals_m=intervals,
+                blade_count=len(intervals), projected_intervals_m=intervals, top_z_m=tops,
                 widths_m=[right - left for left, right in intervals])
 
 
