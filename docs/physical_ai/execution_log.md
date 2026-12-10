@@ -3377,3 +3377,14 @@ contained a 31 × 32 atlas and compressed geometry. Equal total bytes
 therefore compare delivery choices that allocate different amounts to
 geometry and appearance. The differences cannot be attributed to the
 geometry simplifier alone. An eligible desktop run remains pending.
+
+## Closed control in the service report — 2026-12-11 KST
+
+We opened the existing Reports page for hollow-block job 386 to establish
+a closed control for the open-surface issue on job 388. The summary showed
+0.00% volume change. The detailed “Volume vs source” field showed +0.002%,
+consistent with that summary's two decimal places. Our independent
+signed-volume measurement on the downloaded GLBs was +0.0061%. The service
+estimator and its point in the export pipeline are unknown. Retain both
+values with their provenance when checking a future report fix. This was
+a read-only inspection of a completed job.
