@@ -1,6 +1,6 @@
 # PAI-2 · Compression & fidelity
 
-Status: **PLANNED** · As of: 2026-12-08 · Depends on: PAI-1
+Status: **PLANNED** · As of: 2026-12-11 · Depends on: PAI-1
 
 [Full roadmap](README.md) · [Research basis](research.md) · [Dataset contract](dataset.md)
 
@@ -40,6 +40,22 @@ Rejecting an input outside Greneta's supported scope is not automatically a defe
 
 ## Verification log
 
-Offline selector evidence exists; Greneta evaluation and the phase acceptance gates remain pending. On the synthetic gear blank, the source and a 986-triangle QEM mesh produced the same clearance gaps on 61 offsets from 0 to 30 µm at 0.5 µm spacing. The grid matched exactly at stored precision on macOS arm64 and Ubuntu 24.04.5. A 984-triangle direct tessellation kept the same labels at the original three offsets but moved the interpolated zero-clearance boundary by 8.21 µm; the selector rejected it on the dense protocol. The QEM GLB was 18,512 bytes, 34.37% smaller than the 28,208-byte source. The targeted selector suite passed (2 tests). See the [frozen candidate](geometry_pilot_003.json), [sensitivity record](gear_offset_sensitivity_001.json) and [execution ledger](execution_log.md).
+The offline selector measures sensitivity to mesh construction. On the synthetic gear blank, the source and a 986-triangle QEM mesh produced the same clearance gaps on 61 offsets from 0 to 30 µm at 0.5 µm spacing. The grid matched exactly at stored precision on macOS arm64 and Ubuntu 24.04.5. A 984-triangle direct tessellation kept the same labels at the original three offsets but moved the interpolated zero-clearance boundary by 8.21 µm; the selector rejected it on the dense protocol. The QEM GLB was 18,512 bytes, 34.37% smaller than the 28,208-byte source. The targeted selector suite passed (2 tests). See the [frozen candidate](geometry_pilot_003.json), [sensitivity record](gear_offset_sensitivity_001.json) and [execution ledger](execution_log.md).
 
-This is a local Daedalus/QEM comparison on synthetic rigid geometry. It is not an AeroPyle optimizer result, simulator episode, physical tolerance measurement or robot insertion. The 0.5 µm grid is a secondary sensitivity audit; the primary package protocol remains frozen at 0, 10 and 30 µm. Keep the phase planned until supported formats, AeroPyle outputs, matched-byte comparisons and evidence gates are complete.
+This is a local Daedalus/QEM comparison on synthetic rigid geometry. It is not an AeroPyle optimizer result, simulator episode, physical tolerance measurement or robot insertion. The 0.5 µm grid is a secondary sensitivity audit; the primary package protocol remains frozen at 0, 10 and 30 µm. The phase remains planned pending the full sampling and acceptance gates.
+
+### AeroPyle WEB pilot
+
+Seven synthetic assets have downloaded WEB outputs and paired measurements.
+On the height field, the file decreased from 729,988 to 22,096 bytes. At
+289 common XY locations the RMS vertical displacement was 0.0620 mm and
+the largest sampled displacement was 0.2008 mm. Ubuntu CPU replay reproduced
+both values. On the hollow block, the relative change in net material volume
+was +0.0061%, while the enclosed cavity volume decreased by 0.197%.
+[Height-field record](surface-web-388.json) · [Hollow-block record](hollow-block-web-386.json) · [Seven case summaries](../../README.md#aeropyle-web-measurements)
+
+These single-preset observations provide reference points for the planned
+comparison. The next comparison requires the same source and task probes,
+a QEM output at a matched triangle or byte budget, and separate accounting
+for texture bytes. A paired desktop optimizer run still requires eligible
+hardware. No phase acceptance gate was closed by these pilot observations.
