@@ -3336,3 +3336,23 @@ RMS and 0.20079681 mm maximum absolute. All floating-point fields in the
 published returned-surface record agreed within 1e-10 mm. This CPU replay
 verifies the evaluator on the target OS; the desktop optimizer comparison
 still requires an eligible host.
+
+## Triangle-budget QEM comparison for WEB job 388 — 2026-12-11 KST
+
+For `surface-qem-bracket-001`, fast-simplification 0.2.0 simplified the
+same decoded source vertices and faces with default aggressiveness.
+Requesting 2,826 and 2,827 faces produced 2,825 and 2,827 respectively,
+bracketing the WEB export by one face on either side. We exported each
+geometry-only QEM mesh to GLB and compared its interpolated height with the
+source at the same 289 XY probes. All positions were covered.
+
+| Output | Triangles | RMS displacement (mm) | Maximum sampled absolute displacement (mm) |
+| --- | ---: | ---: | ---: |
+| Local QEM, lower count | 2,825 | 0.177632 | 0.619350 |
+| AeroPyle WEB 388 | 2,826 | 0.062036 | 0.200797 |
+| Local QEM, upper count | 2,827 | 0.177633 | 0.619350 |
+
+On this surface the WEB return preserved sampled heights more closely at
+nearly equal face counts. The QEM run omitted appearance attributes, so
+this comparison evaluates geometry only. A matched-byte comparison and
+an APP measurement remain pending.
