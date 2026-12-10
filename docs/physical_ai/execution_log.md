@@ -3308,3 +3308,20 @@ changed the shape. This demonstrates the origin dependence of this volume
 estimator on the sheet. The service's internal estimator is unknown.
 Retain the closed block as a positive control when the reporting fix is
 available. This local calculation required no further service run or issue.
+
+## Texture contrast on the curved surface — 2026-12-11 KST
+
+For `surface-texture-388-001`, we sampled the embedded base-colour images
+at the same 289 world XY positions as the height comparison. Each sample
+used the containing triangle's interpolated UV and the nearest raw RGB
+texel. The source used a 512 × 512 texture and the return used 31 × 32.
+The blue checker channel separated the source probes into 144 dark samples
+(value 0) and 145 bright samples (255). At the corresponding positions in
+the output, their mean blue values were 83.55 and 86.78. The difference in
+group means fell from 255 to 3.23 levels on the eight-bit scale.
+
+This measures encoded image contrast at fixed locations. Lighting, material
+multipliers, colour-space conversion and camera rendering were excluded.
+The result extends the texture evidence to a curved substrate and does not
+justify a second submission for the contrast loss already reported on the
+inspection fixture. No new service run was required.
