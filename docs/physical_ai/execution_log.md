@@ -3279,3 +3279,19 @@ limit was specified. A tool aligned to a triangle face at the same XY
 location would receive a different geometric direction after optimization.
 Shading normals, robot motion and physical contact were outside this
 measurement. Use the same positions for the paired desktop comparison.
+
+## Open-surface volume report, job 388 — 2026-12-11 KST
+
+The service-generated Reports summary displayed surface deviation (p95)
+0.01%, area change 0.01%, and volume change −145454.31%. The input is an
+open height field. After decoding each GLB and merging coincident vertices,
+we counted edges incident on exactly one face: 512 in the source and 512 in
+the output. Both failed the watertightness check. Enclosed volume is
+undefined for these meshes, so the displayed percentage cannot serve as
+a material-volume change.
+
+We filed a separate job-linked issue requesting an unavailable value and
+an open-surface explanation for this metric. My Page listed “Job 388:
+volume change reported for an open height field” as New, the sixth issue.
+The observed balance remained 79. Retest the report on the same job after
+a reporting fix; the downloaded geometry need not be optimized again.
