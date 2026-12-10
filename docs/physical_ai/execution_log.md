@@ -3203,3 +3203,15 @@ For a simplified APP export, sample triangle interiors on a fixed XY grid
 before comparing RMS across outputs. Vertex sampling alone changes the
 weight of regions when the optimizer changes vertex density. These numbers
 describe the local control on its unchanged XY grid.
+
+## Fixed XY probes for surface exports — 2026-12-11 KST
+
+The [surface evaluator](../../scripts/evaluate_app_surface.py) interpolates
+triangle heights at 289 fixed positions and compares them with the analytical
+height field. On the 128-cell source, triangle interpolation gave 0.01608 mm
+RMS error. The sign-reversed control gave 4.98535 mm RMS at the same positions.
+Cropping the mesh near x = 0.5 m left 136 missing probes. Stacking a second
+copy 10 mm higher produced 289 ambiguous probes. Both incomplete comparisons
+returned null error statistics. Use this grid on the first eligible APP
+surface export, retaining coverage counts alongside the errors. Features
+between probes can escape detection.
