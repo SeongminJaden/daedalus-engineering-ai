@@ -3122,3 +3122,13 @@ a net material volume difference of +0.0061%. For a paired APP run, compare
 each shell independently before computing the net volume. The README now
 links all six measured WEB jobs. This comparison reuses the downloaded
 result and consumed no credits.
+
+## Job 386 shell replay — 2026-12-11 KST
+
+The fixture evaluator now exposes the shell comparison for reuse on an APP
+export. Run `python scripts/prepare_hollow_block.py --measure FILE --shells`
+with a trimesh graph backend (SciPy or NetworkX). The command returned the
+complete published source and output measurement objects for job 386,
+including signed component volumes. The solid local control yielded one
+positive component. The open-surface and reversed-cavity tests also passed.
+The default command retains the original output fields.
