@@ -3094,3 +3094,21 @@ Compare these heights as well as the openings on the first eligible APP
 export. A roller can sit below the nominal support plane while all measured
 openings retain their original width. This run measured digital geometry
 only and consumed no optimizer credits.
+
+## Enclosed cavity, WEB job 386 — 2026-12-11 KST
+
+We submitted the hollow block once through the WEB interface using the
+Measurement · Digital Twin preset and GLB output. The quoted and observed
+cost was 3 credits (85 to 82). The job finished in 53 seconds. Both meshes
+contained two closed shells with opposite signed volumes after coincident
+vertices were merged. The returned volume was 168.01026 cm³ versus 167.99999
+cm³ in the source, a relative increase of 0.0061%. The x coordinate of the
+uniform-density centroid moved from −1.71429 to −1.69897 mm. The enclosed
+cavity therefore survived this preset on this input. These measurements
+describe mesh geometry under a uniform-density assumption. Physical mass
+and manufacturing accuracy remain unmeasured.
+
+Retain this as a passing cavity-preservation control for a paired APP test.
+The output grew from 1,272 to 2,280 bytes. Job 350 already documents growth
+on a small untextured mesh, so no duplicate issue was filed.
+[Input and output measurements](hollow-block-web-386.json).
