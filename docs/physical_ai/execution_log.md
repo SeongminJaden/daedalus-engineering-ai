@@ -3132,3 +3132,15 @@ complete published source and output measurement objects for job 386,
 including signed component volumes. The solid local control yielded one
 positive component. The open-surface and reversed-cavity tests also passed.
 The default command retains the original output fields.
+
+## Ubuntu CPU replay of the hollow-block export — 2026-12-11 KST
+
+For `ubuntu-shell-386-001`, the Ubuntu workstation decoded the archived
+WEB return and measured it with the same shell evaluator. Its existing
+environment lacked DracoPy. We installed the pinned 2.2.0 wheel in a
+run-specific directory and loaded it for this process. The output hash
+matched job 386. The mesh had 24 triangles and signed shell volumes of
+−23.95260681 and +191.96286856 cm³. Every numeric field in the returned
+record matched the published values within an absolute tolerance of
+1e-10 in its recorded units. This verifies CPU replay on the target OS.
+A paired APP optimizer export still requires an eligible host.
