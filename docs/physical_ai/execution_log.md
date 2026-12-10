@@ -3356,3 +3356,24 @@ On this surface the WEB return preserved sampled heights more closely at
 nearly equal face counts. The QEM run omitted appearance attributes, so
 this comparison evaluates geometry only. A matched-byte comparison and
 an APP measurement remain pending.
+
+## Delivered-byte comparison for WEB job 388 — 2026-12-11 KST
+
+For `surface-qem-byte-bracket-001`, we applied fast-simplification 0.2.0
+with default aggressiveness to the job 388 source. For each output vertex
+we assigned UV = (x, y), the source surface's parameterization. Trimesh
+exported the textured result as an ordinary GLB. We varied the QEM face
+target until two file sizes bracketed the 22,096-byte WEB return. Each
+source comparison covered all 289 fixed probes.
+
+| Package | Faces | Total bytes | Embedded image bytes | RMS height displacement (mm) |
+| --- | ---: | ---: | ---: | ---: |
+| QEM, target 776 | 775 | 22,056 | 2,760 | 0.52742 |
+| WEB 388 | 2,826 | 22,096 | 930 | 0.06204 |
+| QEM, target 777 | 777 | 22,100 | 2,760 | 0.52683 |
+
+The local packages retained the 512 × 512 source image. The WEB package
+contained a 31 × 32 atlas and compressed geometry. Equal total bytes
+therefore compare delivery choices that allocate different amounts to
+geometry and appearance. The differences cannot be attributed to the
+geometry simplifier alone. An eligible desktop run remains pending.
