@@ -3112,3 +3112,13 @@ Retain this as a passing cavity-preservation control for a paired APP test.
 The output grew from 1,272 to 2,280 bytes. Job 350 already documents growth
 on a small untextured mesh, so no duplicate issue was filed.
 [Input and output measurements](hollow-block-web-386.json).
+
+## Shell-level comparison for job 386 — 2026-12-11 KST
+
+The enclosed void shrank from 24.00000 to 23.95261 cm³ (-0.197%).
+The exterior enclosed volume also shrank, from 191.99999 to 191.96287 cm³.
+Subtracting the void from the exterior partly cancels the changes, leaving
+a net material volume difference of +0.0061%. For a paired APP run, compare
+each shell independently before computing the net volume. The README now
+links all six measured WEB jobs. This comparison reuses the downloaded
+result and consumed no credits.

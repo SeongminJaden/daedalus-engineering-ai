@@ -419,7 +419,7 @@ command. Proposed direction:
 
 ### AeroPyle WEB measurements
 
-Each row compares one synthetic source asset with one downloaded GLB. The five jobs use different task checks. They provide case evidence without a population-level failure estimate.
+Each row compares one synthetic source asset with one downloaded GLB. The jobs use different task checks. They provide case evidence without a population-level failure estimate.
 
 | Asset and WEB job | Measured outcome |
 | --- | --- |
@@ -428,6 +428,7 @@ Each row compares one synthetic source asset with one downloaded GLB. The five j
 | [Camera inspection stage · 348](docs/physical_ai/inspection-stage-web-348.json) | At 32 corresponding locations on each target plane, the number of red-channel threshold crossings fell from 31 to 0. The target image shrank from 128 × 128 to 4 × 4 pixels. |
 | [Eight-blade louver · 350](docs/physical_ai/louver-web-350.json) | All eight blade intervals matched at mid-span. The GLB grew from 4,752 to 18,040 bytes at an unchanged 96 triangles. |
 | [Parallel gripper · 356](docs/physical_ai/gripper-web-356.json) | Jaw opening changed by −0.0102 µm at the measured pose. The output omitted the named tool frame and stored the jaws as separate meshes. |
+| [Hollow block · 386](docs/physical_ai/hollow-block-web-386.json) | The enclosed cavity survived. Its volume decreased by 0.197%, while the net material volume increased by 0.0061%. |
 
 ### Local CAD controls
 
