@@ -1,0 +1,35 @@
+{
+  "job": 388,
+  "preset": "Measurement \u00b7 Digital Twin",
+  "elapsed_seconds": 55,
+  "credits_before": 82,
+  "credits_after": 79,
+  "source_bytes": 729988,
+  "output_bytes": 22096,
+  "source_triangles": 32768,
+  "output_triangles": 2826,
+  "source": {
+    "sha256": "7cb0ba7098002dc6d8d0d5052795f3ecffa2657644a2e3625927768e78b31c3f",
+    "probes": 289,
+    "measured": 289,
+    "missing": 0,
+    "ambiguous": 0,
+    "rms_mm": 0.016081417260416137,
+    "max_abs_mm": 0.03617923952296039
+  },
+  "returned": {
+    "sha256": "8c8bf997beadc80e613a09b21e4388d77edfc836c500340f3a2db4b6934d5cd6",
+    "probes": 289,
+    "measured": 289,
+    "missing": 0,
+    "ambiguous": 0,
+    "rms_mm": 0.06276002845515,
+    "max_abs_mm": 0.22050559637277772,
+    "source_comparison": {
+      "source_sha256": "7cb0ba7098002dc6d8d0d5052795f3ecffa2657644a2e3625927768e78b31c3f",
+      "paired": 289,
+      "rms_mm": 0.06203643767605907,
+      "max_abs_mm": 0.20079680629044852
+    }
+  }
+}

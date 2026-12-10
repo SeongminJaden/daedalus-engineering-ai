@@ -429,6 +429,7 @@ Each row compares one synthetic source asset with one downloaded GLB. The jobs u
 | [Eight-blade louver · 350](docs/physical_ai/louver-web-350.json) | All eight blade intervals matched at mid-span. The GLB grew from 4,752 to 18,040 bytes at an unchanged 96 triangles. |
 | [Parallel gripper · 356](docs/physical_ai/gripper-web-356.json) | Jaw opening changed by −0.0102 µm at the measured pose. The output omitted the named tool frame and stored the jaws as separate meshes. |
 | [Hollow block · 386](docs/physical_ai/hollow-block-web-386.json) | The enclosed cavity survived. Its volume decreased by 0.197%, while the net material volume increased by 0.0061%. |
+| [Height field · 388](docs/physical_ai/surface-web-388.json) | All 289 sampled positions retained a unique height. Relative to the source, RMS displacement was 0.0620 mm and maximum sampled displacement was 0.2008 mm. |
 
 ### Local CAD controls
 

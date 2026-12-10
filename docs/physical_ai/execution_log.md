@@ -3245,3 +3245,20 @@ by 1 mm and reloading the export gave 1.000000005 mm RMS displacement.
 Cropping either input yielded 153 shared positions and null aggregate
 displacement, preserving the distinction between missing coverage and a
 measured zero. This calibration used local synthetic geometry only.
+
+## Sinusoidal surface, WEB job 388 — 2026-12-11 KST
+
+We uploaded the 128-cell, 512-pixel synthetic surface once, selected
+Measurement · Digital Twin with automatic limits and exported GLB. The job
+completed in 55 seconds. The quoted and observed charge was 3 credits
+(82 to 79). File size decreased from 729,988 to 22,096 bytes and triangle
+count from 32,768 to 2,826. Both meshes yielded a unique height at each of
+the 289 fixed positions. Output-minus-source displacement was 0.06204 mm
+RMS and 0.20080 mm maximum absolute at the sampled positions. Against the
+analytical height field the RMS error was 0.01608 mm for the source and
+0.06276 mm for the output.
+
+No application-specific tolerance was specified for this surface. Retain
+the measured size–accuracy tradeoff as a reference for a paired APP export.
+No issue was submitted for this observation.
+[Input and output hashes and measurements](surface-web-388.json).
