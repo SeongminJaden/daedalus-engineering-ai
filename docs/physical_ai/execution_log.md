@@ -4611,3 +4611,26 @@ With a 3 kg outbound load over 1.5 s, the unloaded 1 s return exceeded
 the shoulder's 1 rad/s speed rating at 1.5 rad/s. Extending the return
 to 2 s reduced that peak to 0.75 rad/s and passed all modelled checks
 in the documented example.
+
+### Job 400 · clearance beneath a level platen on three rollers
+
+A horizontally guided 150 × 300 mm rigid platen descended over three
+successive rollers at each of 22 positions. Its Z interval was −350 to
+−50 mm. For each roller we clipped scene triangles to the platen footprint
+and its 50 mm wide roller lane, then found the maximum surface height. The
+highest of the three crowns sets the platen's first-contact height. The
+difference from that height gives the residual vertical gap at each roller.
+
+All 22 source placements had three crowns at the same height. On the WEB
+export, seven placements had a gap above 0.100 mm at one or more rollers.
+The largest gap was 0.141022 mm at roller 6 in the placement spanning
+rollers 5 through 7 (zero-based). These gaps describe first contact for a
+level face. A freely tilting load or compliant rollers require another model.
+A separate barycentric linear program reproduced all 48 crown heights
+within 0.00001 mm. The 0.100 mm threshold is a comparison scale chosen
+for this experiment.
+
+Reproduce with `python -m scripts.measure_roller_platen SOURCE.glb EXPORT.glb`.
+The [measurement file](workcell-web-400-platen.json) records the hashes and
+all individual gaps. My Page showed ten New issues with empty reply fields
+and 58 credits. This offline check incurred no charge.
