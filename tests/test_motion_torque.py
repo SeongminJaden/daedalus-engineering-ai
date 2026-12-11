@@ -301,3 +301,40 @@ def test_return_peak_refinement_replays_independent_reverse_leg():
 def test_flat_torque_traces_add_no_probes():
     report = motion_screen(START, START, 1., RATINGS, refine_peaks=True, samples=5)
     assert report["peak_sample_count"] == 5
+
+
+def test_work_splits_linear_power_crossings_without_cancelling_driving_work():
+    from projects.manipulator.motion_torque import _shaft_energy
+    power = np.array([2., -1., 3.])
+    work = _shaft_energy([0., 3., 5.], power, [2., -2., 4.])
+    # First zero at 2 s, second at 3.5 s. Integrate each signed triangle.
+    assert work == pytest.approx(dict(peak_driving_w=4., peak_braking_w=-2.,
+                                      driving_work_j=4.25, braking_work_j=-.75, net_work_j=3.5))
+
+
+def test_shaft_work_agrees_with_gravity_lift_and_reversed_signed_work():
+    from core.assembly import STANDARD_GRAVITY
+    # At rest at both ends, the extra point mass changes net work by m*g*delta_y.
+    args = dict(start_rad=START, end_rad=END, duration_s=.7, limits_nm=RATINGS, samples=41)
+    unloaded = motion_screen(**args, payload_kg=0.)
+    loaded = motion_screen(**args, payload_kg=3., return_duration_s=1.4)
+    shoulder = loaded["joints"]["j2_shoulder"]
+    delta_work = shoulder["outbound_shaft"]["net_work_j"] - unloaded["joints"]["j2_shoulder"]["outbound_shaft"]["net_work_j"]
+    assert delta_work == pytest.approx(3 * STANDARD_GRAVITY * 1.2 * np.sin(.4), rel=2e-5)
+    assert shoulder["return_shaft"]["net_work_j"] == pytest.approx(-shoulder["outbound_shaft"]["net_work_j"])
+    assert shoulder["return_shaft"]["peak_braking_w"] < 0.
+    for name, row in loaded["joints"].items():
+        if name != "j2_shoulder":
+            assert row["outbound_shaft"]["net_work_j"] == row["return_shaft"]["net_work_j"] == 0.
+
+
+def test_refinement_and_torque_margin_leave_integrated_work_unchanged():
+    base = motion_screen(START, END, .7, RATINGS, margin=1., return_payload_kg=0.)
+    refined = motion_screen(START, END, .7, RATINGS, margin=2., return_payload_kg=0., refine_peaks=True)
+    for j in base["joints"]:
+        for leg in ("outbound_shaft", "return_shaft"):
+            a, b = base["joints"][j][leg], refined["joints"][j][leg]
+            for work in ("driving_work_j", "braking_work_j", "net_work_j"):
+                assert a[work] == b[work]
+            assert b["peak_driving_w"] >= a["peak_driving_w"]
+            assert b["peak_braking_w"] <= a["peak_braking_w"]

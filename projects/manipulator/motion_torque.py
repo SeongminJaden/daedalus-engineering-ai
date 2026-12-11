@@ -78,6 +78,29 @@ def _cycle_rms(fractions, outbound, returning, start_hold, end_hold, outbound_s,
     return np.sqrt(mean_square), period
 
 
+def _shaft_energy(times, power, peak_power):
+    """Integrate signed work on each linear segment of the base power grid."""
+    if not np.isfinite(power).all() or not np.isfinite(peak_power).all():
+        raise ValueError("Nonfinite shaft power along the supplied motion")
+    driving = braking = 0.
+    for dt, left, right in zip(np.diff(times), power[:-1], power[1:], strict=True):
+        if (left < 0 < right) or (right < 0 < left):
+            # Split at the interpolated zero before integrating either sign.
+            pos, neg = max(left, right), min(left, right)
+            driving += .5 * dt * pos * (pos / (pos - neg))
+            braking += .5 * dt * neg * (-neg / (pos - neg))
+        else:
+            work = .5 * dt * (left + right)
+            driving += max(work, 0.)
+            braking += min(work, 0.)
+    if not math.isfinite(driving) or not math.isfinite(braking):
+        raise ValueError("Nonfinite shaft work along the supplied motion")
+    return dict(peak_driving_w=float(max(0., max(peak_power))),
+                peak_braking_w=float(min(0., min(peak_power))),
+                driving_work_j=float(driving), braking_work_j=float(braking),
+                net_work_j=float(driving + braking))
+
+
 def _peak_probes(torques):
     """Estimate the location of each joint's largest observed absolute peak."""
     sites = set()
@@ -217,12 +240,18 @@ def _evaluate_motion(arm, start_rad, end_rad, duration_s, limits_nm, payload_kg,
             peak_return = np.vstack((return_at_pose, probe_return))[order]
     profile = TorqueProfile(times, moving, holding, trajectory)
     rms = profile.rms_torque_nm
+    # For a given spatial pose, the return angular velocity reverses sign.
+    w = fractions[:, None]
+    dq_peak = 30 * w**2 * (1 - w)**2 * delta
+    out_power = moving * trajectory.qd
+    out_peak_power = peak_moving * (dq_peak / duration_s)
     rows = {}
     for j, joint in enumerate(arm.actuated_joints()):
         peak = int(np.argmax(np.abs(peak_moving[:, j])))
         static_nm = margin * float(np.max(np.abs(peak_hold[:, j])))
         moving_nm = margin * abs(float(peak_moving[peak, j]))
-        rows[joint.name] = dict(static_required_nm=static_nm, moving_required_nm=moving_nm,
+        rows[joint.name] = dict(outbound_shaft=_shaft_energy(times, out_power[:, j], out_peak_power[:, j]),
+                                static_required_nm=static_nm, moving_required_nm=moving_nm,
                                 moving_peak_time_s=float(fractions[peak] * duration_s), moving_rms_nm=float(rms[j]),
                                 limit_nm=float(limits[j]), moving_spare_nm=float(limits[j]) - moving_nm)
     report = dict(payload_kg=payload_kg, start_rad=start.tolist(), end_rad=end.tolist(),
@@ -250,7 +279,12 @@ def _evaluate_motion(arm, start_rad, end_rad, duration_s, limits_nm, payload_kg,
     if continuous_limits_nm is not None or return_payload_kg is not None or return_duration_s is not None:
         rms_cycle, period = _cycle_rms(u.ravel(), moving, returning, holding[0], return_hold[-1],
                                        duration_s, return_s, dwell)
+        return_times = u.ravel() * return_s
+        return_velocity = -(30 * u**2 * (1 - u)**2 * delta)[::-1] / return_s
+        back_power = returning * return_velocity
+        back_peak_power = peak_return * (-dq_peak / return_s)
         for j, row in enumerate(rows.values()):
+            row["return_shaft"] = _shaft_energy(return_times, back_power[:, j], back_peak_power[:, j])
             peak = len(peak_return) - 1 - int(np.argmax(np.abs(peak_return[::-1, j])))
             required = margin * abs(float(peak_return[peak, j]))
             row.update(return_peak_required_nm=required, return_peak_time_s=float((1. - fractions[peak]) * return_s),

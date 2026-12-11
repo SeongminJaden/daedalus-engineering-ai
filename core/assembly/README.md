@@ -707,3 +707,35 @@ those positions. RMS integration keeps the original uniform grid.
 This local search can miss a separate peak between coarse samples.
 Agreement with a finer grid is evidence of convergence for a particular
 motion; the reported peaks remain lower bounds on continuous demand.
+
+#### Mechanical work and power at the output shaft
+
+Each joint reports `outbound_shaft` and, when a return leg is requested,
+`return_shaft`. Instantaneous shaft power is signed load torque times
+signed shaft velocity. Positive work supplies mechanical energy; negative
+work absorbs it. A joint holding torque at zero speed contributes zero
+mechanical work, including both endpoint dwells.
+
+For the reference 4 / 4 mm arm, the 0.70 s shoulder move carrying 3 kg
+and the empty 1.40 s return give the following results with 21 samples
+and `--refine-peaks`.
+
+| Shoulder output | Outbound | Return |
+| --- | ---: | ---: |
+| Peak driving power (W) | 52.702 | 0 |
+| Peak braking power (W) | 0 | −3.800 |
+| Driving work (J) | 16.510 | 0 |
+| Braking work (J) | 0 | −2.762 |
+
+Work uses linear interpolation of power on the uniform leg grid, splitting
+segments at zero crossings before integrating the positive and negative
+areas. Net work is their signed sum. Sampled power peaks also include
+any torque-refinement sites; those sites target torque extrema, so finer
+sampling can reveal a larger power peak. All shaft figures use physical
+torque before the design margin. Electrical consumption and recoverable
+braking energy depend on drivetrain and drive electronics efficiency.
+
+Repeating this case with 129 uniform samples and the same refinement gives
+52.712 W and −3.822 W for the two signed peaks. The respective work values
+are 16.51015 J and −2.76215 J. Increasing the grid density changed each
+leg's integrated work by less than 0.0001 J for this trajectory.
