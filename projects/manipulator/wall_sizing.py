@@ -445,10 +445,18 @@ if __name__ == "__main__":
     stand.add_argument("--standoff-m", type=float, help="Nominal distance to plane normal to pointing axis")
     parser.add_argument("--target-offset-limit-m", type=float, help="Allowable lateral error at that plane")
     parser.add_argument("--waypoints", help="JSON file mapping pose names to six joint angles in radians")
+    parser.add_argument("--export-selected", metavar="NEW_DIR",
+                        help="Write nominal upper/forearm STEP solids and arm URDF for the qualifying selection")
     args = parser.parse_args()
     try:
         if args.waypoints:
             args.waypoints = load_waypoints(args.waypoints)
-        print(json.dumps(select_walls(**vars(args)), indent=2, allow_nan=False))
-    except (OSError, ValueError, OverflowError) as exc:
+        export_directory = vars(args).pop("export_selected")
+        report = select_walls(**vars(args))
+        if export_directory:
+            from .wall_export import export_selected
+            export_selected(report["selected"], export_directory)
+            report["export_directory"] = export_directory
+        print(json.dumps(report, indent=2, allow_nan=False))
+    except (OSError, ValueError, OverflowError, ModuleNotFoundError) as exc:
         parser.error(str(exc))

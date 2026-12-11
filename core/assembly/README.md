@@ -1194,3 +1194,26 @@ and actual slenderness. For a plate these are the predicted elastic critical
 stress and material proportional limit. Such findings require another model or
 evidence before the design qualifies. A null mass difference means that the
 catalog contained no qualifying design.
+
+### Exporting selected tube stock and the simulation assembly
+
+```sh
+python -m projects.manipulator.wall_sizing --upper-walls-m .003 .004 --forearm-walls-m .003 \
+  --wall-undersize-m .0002 .0002 --stress-limit-pa 1320000 --tool-limit-m .000060 \
+  --limits-nm 10 32 21 5 8 5 --target-kg 3 --tool-mass-kg .5 --tool-com-m .08 .04 0 \
+  --export-selected output/arm-4-3 > wall-selection.json
+```
+
+This example selects 4 mm upper-arm and 3 mm forearm stock. The export directory
+must be new. STEP export uses the optional CAD kernel in `requirements-cad.txt`.
+Open `upper_arm.step` and `forearm.step` for the two nominal hollow rectangular
+solids in millimetres. The solids represent unmachined stock. The manufacturing
+undersize enters the selection calculations. Drawings for machining, interface
+features and tolerance inspection are separate deliverables.
+
+Load `arm.urdf` for the six-link kinematic tree. Its link masses and inertias use
+the same nominal sections. Visual and collision elements use outer boxes. The
+six moving links sum to 1.950297 kg. The fixed base has a placeholder inertia.
+Tool and payload are external loads in the selection calculation. The export
+records material, density, dimensions, individual tube masses and STEP volumes in
+`manifest.json`, with lengths in metres and volumes in cubic metres.

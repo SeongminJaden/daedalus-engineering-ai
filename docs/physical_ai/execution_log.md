@@ -5171,3 +5171,14 @@ Run `python -m scripts.measure_workcell_pin_depth_map artifacts/beta/complex-wor
 [Per-site depths and cross-check](workcell-web-400-pin-bank-depth.json).
 Eleven WEB reports remained New with empty replies, and the balance
 remained 55 credits. No service run or new manual report was needed.
+
+### Robot design · CAD and URDF handoff for selected wall gauges
+
+The wall-selection command can now export the qualifying nominal gauges
+as hollow tube STEP solids together with a matching URDF and material
+manifest. For the 4 / 3 mm example the upper tube mass is 0.544276 kg,
+the forearm tube mass is 0.302179 kg and the six moving links total
+1.950297 kg. Both solids were imported back into the CAD kernel and their
+volumes agreed with the hollow cross sections and URDF masses. Visual
+and collision geometry in the URDF uses outer envelopes. The STEP parts
+represent unmachined stock. [CLI and handoff scope](../../core/assembly/README.md#exporting-selected-tube-stock-and-the-simulation-assembly).

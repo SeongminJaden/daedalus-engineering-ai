@@ -1,0 +1,53 @@
+"""Read back the artifacts supplied to CAD and simulation consumers."""
+import json
+import subprocess
+import sys
+import xml.etree.ElementTree as ET
+
+import pytest
+
+from geometry.cad_export.hollow_rect import import_step, solid_bounding_box_m, solid_volume_m3
+from geometry.cad_export.kernel import find_kernel
+from projects.manipulator.wall_export import export_selected
+
+
+def test_wall_export_cli_matches_nominal_geometry_and_simulation_mass(tmp_path):
+    kernel = find_kernel()
+    if kernel is None:
+        pytest.skip("optional CAD kernel required for STEP round trip")
+    dest = tmp_path / "arm"
+    result = subprocess.check_output([
+        sys.executable, "-m", "projects.manipulator.wall_sizing", "--upper-walls-m", ".003", ".004",
+        "--forearm-walls-m", ".003", "--wall-undersize-m", ".0002", ".0002",
+        "--limits-nm", "10", "32", "21", "5", "8", "5", "--target-kg", "3", "--tool-mass-kg", ".5",
+        "--tool-com-m", ".08", ".04", "0", "--stress-limit-pa", "1320000", "--tool-limit-m", ".000060",
+        "--export-selected", str(dest)])
+    chosen = json.loads(result)["selected"]
+    doc = json.loads((dest / "manifest.json").read_text())
+    urdf = ET.parse(dest / doc["urdf"])
+    for name, thickness in (("upper_arm", .004), ("forearm", .003)):
+        part = doc["parts"][name]
+        solid = import_step(dest / part["file"], kernel)
+        length, height, width = solid_bounding_box_m(solid, kernel)
+        volume = solid_volume_m3(solid, kernel)
+        expected = length * (height*width - (height-2*thickness)*(width-2*thickness))
+        assert volume == pytest.approx(expected, rel=1e-7)
+        assert part["wall_m"] == thickness
+        mass = float(urdf.find(f".//link[@name='{name}']/inertial/mass").get("value"))
+        assert mass == pytest.approx(volume * doc["density_kg_m3"], rel=1e-9)
+    moving = [joint.find("child").get("link") for joint in urdf.findall("joint") if joint.get("type") == "revolute"]
+    masses = [float(urdf.find(f".//link[@name='{name}']/inertial/mass").get("value")) for name in moving]
+    assert len(masses) == 6 and sum(masses) == pytest.approx(chosen["arm_link_mass_kg"])
+
+
+def test_no_candidate_and_stale_mass_leave_no_bundle(tmp_path):
+    dest = tmp_path / "arm"
+    with pytest.raises(ValueError, match="qualifying"):
+        export_selected(None, dest)
+    stale = dict(passes=True, upper_wall_m=.004, forearm_wall_m=.003, arm_link_mass_kg=0)
+    with pytest.raises(ValueError, match="mass"):
+        export_selected(stale, dest)
+    assert not dest.exists()
+    dest.mkdir()
+    with pytest.raises(FileExistsError):
+        export_selected(stale, dest)
