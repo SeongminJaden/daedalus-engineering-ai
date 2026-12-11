@@ -1,0 +1,38 @@
+{
+  "source_sha256": "6545ebe344f24aa4ec8674245e9aa051c92cdf354dd0d0783d65c48933ab528c",
+  "fast_simplification": "0.1.12",
+  "samples": [
+    {
+      "method": "profile",
+      "requested": 814,
+      "actual": 814,
+      "watertight": true,
+      "peak_deg": 0.0,
+      "above_5_deg": 0
+    },
+    {
+      "method": "quadric",
+      "requested": 814,
+      "actual": 1126,
+      "watertight": true,
+      "peak_deg": 25.340405894924807,
+      "above_5_deg": 16
+    },
+    {
+      "method": "profile",
+      "requested": 2638,
+      "actual": 2638,
+      "watertight": true,
+      "peak_deg": 0.0,
+      "above_5_deg": 0
+    },
+    {
+      "method": "quadric",
+      "requested": 2638,
+      "actual": 2638,
+      "watertight": true,
+      "peak_deg": 4.3852277557441494e-05,
+      "above_5_deg": 0
+    }
+  ]
+}

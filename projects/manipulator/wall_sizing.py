@@ -327,7 +327,7 @@ def _mass_frontier(points, cost):
     return frontier
 
 
-def _frontier_holding_torques(frontier, rows, target, reserve):
+def _frontier_holding_torques(frontier, rows, target, reserve, ratings):
     """Compare margin-adjusted peak holding requirements against the lightest frontier stock."""
     lookup = {(r["upper_wall_m"], r["forearm_wall_m"]):r for r in rows}
     reference = None
@@ -345,6 +345,11 @@ def _frontier_holding_torques(frontier, rows, target, reserve):
             reference = peaks
         for joint, entry in peaks.items():
             entry["delta_vs_lightest_nm"] = entry["required_nm"] - reference[joint]["required_nm"]
+            entry["rating_nm"] = ratings[joint]
+            entry["utilization"] = entry["required_nm"] / ratings[joint]
+        peak = max(entry["utilization"] for entry in peaks.values())
+        point["peak_holding_utilization"] = peak
+        point["governing_holding_joints"] = [joint for joint, entry in peaks.items() if entry["utilization"] == peak]
         point["holding_torques_by_joint"] = peaks
 
 
@@ -925,7 +930,8 @@ def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, 
                                  meets_required_headroom=point["minimum_fractional_headroom"] >= min_stress_displacement_headroom))
     report["mass_common_headroom_frontier"] = _mass_frontier(alternatives, lambda p: -p["minimum_fractional_headroom"])
     if compare_frontier_torques:
-        _frontier_holding_torques(report["mass_common_headroom_frontier"], rows, target_kg, required_reserve_kg)
+        _frontier_holding_torques(report["mass_common_headroom_frontier"], rows, target_kg, required_reserve_kg,
+                                 report["torque_limits_nm"])
     report["mass_common_headroom_upgrades"] = _frontier_upgrades(report["mass_common_headroom_frontier"])
     if best is None:
         misses = []

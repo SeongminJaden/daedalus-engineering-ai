@@ -3045,3 +3045,19 @@ rm "$pose_file"
 The nominal walls govern these holding loads with 21 kg at full extension.
 Extra upper-arm mass increases shoulder demand and leaves the downstream
 elbow demand unchanged. These figures concern static gravity loading.
+
+#### Which joint uses the greatest share of its holding rating?
+
+The frontier torque comparison reports each joint's `rating_nm` and
+`utilization` (factored holding demand divided by that joint's rating).
+Each stock pair's `governing_holding_joints` lists all joints sharing the
+exact maximum. Look up those names in `holding_torques_by_joint` for their
+individual load, wall endpoint and pose witnesses.
+
+In the preceding two-pose command, set `--limits-nm 50 180 121.55 50 60 50`.
+These illustrative ratings isolate a crossover between shoulder and elbow.
+On 1.0 / 1.0 mm stock the elbow governs at **90.9671%** (110.57046 / 121.55
+N·m), just above the shoulder's **90.9576%**. Thickening only the upper
+arm makes the shoulder govern at **90.9767%**. With both walls at 1.2 mm,
+the shoulder reaches **91.0166%**. The three maxima occur at the extended
+nominal geometry with the 21 kg reserve load.

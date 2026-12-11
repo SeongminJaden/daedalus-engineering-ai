@@ -1164,3 +1164,29 @@ def test_frontier_torque_increments_match_reserve_pose_replay_and_upstream_mass(
                           report_holding_torques=True)
     for joint, signed in replay["selected"]["holding_torques_nm"]["extended"].items():
         assert last[joint]["required_nm"] == pytest.approx(abs(signed)*replay["torque_margin"])
+
+
+def test_frontier_joint_utilization_changes_governing_joint_and_retains_exact_ties():
+    ratings = [50,180,121.55,50,60,50]
+    opts = dict(upper_walls_m=[.001,.0012],forearm_walls_m=[.001,.0012],stress_limit_pa=21e6,
+                tool_limit_m=.001,waypoints={"extended":[0]*6,"upright":[0,math.pi/2,0,0,0,0]},
+                target_kg=20.,required_reserve_kg=1.,wall_undersize_m=(.0001,.0001),compare_frontier_torques=True)
+    report = select_walls(**opts, limits_nm=ratings)
+    light, mid, heavy = report["mass_common_headroom_frontier"]
+    for p,j in [(light,"j3_elbow"),(mid,"j2_shoulder"),(heavy,"j2_shoulder")]:
+        assert p["governing_holding_joints"] == [j]
+        entry = p["holding_torques_by_joint"][j]
+        assert p["peak_holding_utilization"] == entry["required_nm"] / report["torque_limits_nm"][j]
+        assert entry["witness"] == dict(load_case="reserve",payload_kg=21.,endpoint="nominal",pose="extended")
+    # Rerun the two largest loads at exactly twice their independently computed holding demand.
+    solo = opts | dict(upper_walls_m=[.001],forearm_walls_m=[.001],target_kg=21.,required_reserve_kg=0.,
+                       wall_undersize_m=(0.,0.),waypoints={"extended":[0]*6})
+    raw = select_walls(**solo,limits_nm=ratings,report_holding_torques=True)
+    signed = raw["selected"]["holding_torques_nm"]["extended"]
+    for i, joint in [(1,"j2_shoulder"), (2,"j3_elbow")]:
+        assert light["holding_torques_by_joint"][joint]["required_nm"] == pytest.approx(abs(signed[joint])*raw["torque_margin"])
+        ratings[i] = 2 * light["holding_torques_by_joint"][joint]["required_nm"]
+    ratings[4] = 1000.
+    ties = select_walls(**solo,limits_nm=ratings)["mass_common_headroom_frontier"][0]
+    assert ties["peak_holding_utilization"] == .5
+    assert ties["governing_holding_joints"] == ["j2_shoulder","j3_elbow"]

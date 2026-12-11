@@ -1038,3 +1038,31 @@ GLB, while its triangle count refers to the selected part only.
 python -m scripts.compare_bushing_context docs/physical_ai/isolated-bushing-415-source.glb \
   artifacts/beta/complex-workcell-001/decoded.glb artifacts/beta/bushing-control-001/bushing-3-0_glb.low.glb
 ```
+
+### Local controls at the service triangle counts
+
+Can an 814-triangle mesh retain the flat inspection annulus? Starting from
+the job 415 source, retain complete profiles on evenly distributed source
+meridians, then collapse one bottom-ring edge to match each service count.
+This construction explicitly preserves the top heights. For comparison,
+run a general quadric simplifier on the same world-space source vertices
+with aggressiveness 7. Measure the same 16 sites using the 1 mm stencil.
+
+| Method | Requested triangles | Actual triangles | Maximum tilt | Sites above 5° |
+| --- | ---: | ---: | ---: | ---: |
+| Profile-preserving | 814 | 814 | 0° | 0 |
+| Local quadric reduction | 814 | 1,126 | 25.340° | 16 |
+| Profile-preserving | 2,638 | 2,638 | 0° | 0 |
+| Local quadric reduction | 2,638 | 2,638 | 0.000044° | 0 |
+
+All four local meshes were watertight. The low-count quadric run stopped
+above its requested count, so it provides a qualitative comparison only.
+The profile control establishes that 814 triangles are sufficient to
+retain this particular planar feature. Other dimensions, including
+roundness of the bore, require separate checks. These local outputs
+provide no evidence about the algorithm used by the service.
+
+With the optional research dependency `fast-simplification==0.1.12`
+installed in an analysis environment, replay with
+`python -m scripts.compare_bushing_triangle_counts docs/physical_ai/isolated-bushing-415-source.glb`.
+[Counts, measurements and source digest](bushing-web-415-count-controls.json).

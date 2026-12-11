@@ -6704,3 +6704,21 @@ GLB with 2,638 triangles. At the same sixteen sites, the peak tilt was
 part of the full-scene export. This control supports the existing report.
 The thirteen reports showed New without replies at the pre-run check.
 [Input, hashes and comparison](pai-2-compression.md#isolated-bushing-versus-the-full-industrial-workcell).
+
+### WEB jobs 400 and 415 · triangle-count controls
+
+A local profile-preserving bushing with 814 triangles retained zero tilt
+at all 16 sites. A general quadric run targeting 814 stopped at 1,126
+triangles and peaked at 25.340°. At 2,638 triangles both controls were
+below 0.00005°. These results concern the inspection annulus only.
+Thirteen reports remained New without replies, with 43 credits available.
+[Matched counts and method](pai-2-compression.md#local-controls-at-the-service-triangle-counts).
+
+### Robot design · governing joint by holding rating
+
+In the illustrative 21 kg example the elbow governs on 1.0 / 1.0 mm
+stock at 90.9671% of its 121.55 N·m rating. With the upper wall at
+1.2 mm, the shoulder governs at 90.9767% of its 180 N·m rating.
+Both walls at 1.2 mm raise the shoulder to 91.0166%. All maxima
+occur at full extension and nominal walls under static gravity load.
+[Joint ratings and calculation](../../core/assembly/README.md#which-joint-uses-the-greatest-share-of-its-holding-rating).
