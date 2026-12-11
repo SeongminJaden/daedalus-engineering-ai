@@ -452,6 +452,22 @@ Replay with Shapely and the archived GLBs:
 `python -m scripts.measure_rail_window_coverage artifacts/beta/complex-workcell-001`.
 [Per-window intersections, sample counts and asset hashes](workcell-web-400-rail-window-coverage.json).
 
+### Does the bench hide the missing rail underside?
+
+The same camera and 1 mm grid viewed each rail first in isolation and then
+with the bench restored at its archived transform. The bench was closer
+than the rail at all 24,400 ray centres on each rail in both files.
+Allowing both bench face orientations gave the same first hits as culling
+back faces. Across both rails, restoring the bench reduced the count of
+sampled export errors greater than 30 mm from 21,369 to zero. The largest
+absolute source-to-export depth difference with the bench present was
+0.002504 mm. Thus this assembled view cannot diagnose the missing faces.
+The comparison isolates the bench and rails and covers a single viewing
+direction. It measures neither support stiffness nor contact pressure.
+
+Run `python -m scripts.measure_rail_bench_occlusion WORKCELL_DIR`.
+[Per-rail counts and asset hashes](workcell-web-400-rail-bench-occlusion.json).
+
 ## Initial sampling budget
 
 - Thirteen families × five parameter sets = **65 unique CAD assets**.

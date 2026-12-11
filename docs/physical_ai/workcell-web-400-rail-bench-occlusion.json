@@ -1,0 +1,50 @@
+{
+  "job": 400,
+  "sha256": {
+    "source": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+    "export": "89ed5d99dfe970c26dd88b38ea7765fd3dc024348ec39515360fcddfe9d5b7b1"
+  },
+  "pitch_mm": 1,
+  "shape_rows_cols": [
+    20,
+    1220
+  ],
+  "rows": [
+    {
+      "asset": "source",
+      "rail": "rail-0",
+      "samples": 24400,
+      "strictly_occluded_by_bench": 24400,
+      "detached_over_30mm": 0,
+      "assembled_over_30mm": 0,
+      "max_abs_assembled_change_mm": 0.0
+    },
+    {
+      "asset": "source",
+      "rail": "rail-1",
+      "samples": 24400,
+      "strictly_occluded_by_bench": 24400,
+      "detached_over_30mm": 0,
+      "assembled_over_30mm": 0,
+      "max_abs_assembled_change_mm": 0.0
+    },
+    {
+      "asset": "export",
+      "rail": "rail-0",
+      "samples": 24400,
+      "strictly_occluded_by_bench": 24400,
+      "detached_over_30mm": 10680,
+      "assembled_over_30mm": 0,
+      "max_abs_assembled_change_mm": 0.0025033950805664062
+    },
+    {
+      "asset": "export",
+      "rail": "rail-1",
+      "samples": 24400,
+      "strictly_occluded_by_bench": 24400,
+      "detached_over_30mm": 10689,
+      "assembled_over_30mm": 0,
+      "max_abs_assembled_change_mm": 0.0025033950805664062
+    }
+  ]
+}

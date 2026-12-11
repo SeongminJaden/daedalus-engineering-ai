@@ -6018,3 +6018,13 @@ For the sampled shoulder/elbow case, a 0.700 mm TCP tolerance admitted
 for display). Forward replay at full precision recovered the 0.700000 mm
 chord bound. The bound concerns rigid kinematics at sampled poses.
 [Inverse sizing and replay commands](../../core/assembly/README.md#joint-backlash-allocation-at-fixed-proportions).
+
+### Job 400 · occlusion control for detached rail inspection
+
+Reinstating only the workcell bench removed all 21,369 depth discrepancies
+above 30 mm in the detached-rail view. The bench occluded both rails on
+every sampled ray in both assets. This distinguishes a detached component
+inspection from an observation available on the assembled conveyor.
+The WEB issue list still showed 11 New reports, empty reply fields and 52
+credits. This offline replay required no upload.
+[Ray counts, scope and reproduction](dataset.md#does-the-bench-hide-the-missing-rail-underside).
