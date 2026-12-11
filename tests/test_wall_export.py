@@ -8,7 +8,7 @@ import pytest
 
 from geometry.cad_export.hollow_rect import import_step, solid_bounding_box_m, solid_volume_m3
 from geometry.cad_export.kernel import find_kernel
-from projects.manipulator.wall_export import export_selected
+from projects.manipulator.wall_export import _check_mass_properties, export_selected
 
 
 def test_wall_export_cli_matches_nominal_geometry_and_simulation_mass(tmp_path):
@@ -35,6 +35,19 @@ def test_wall_export_cli_matches_nominal_geometry_and_simulation_mass(tmp_path):
         assert part["wall_m"] == thickness
         mass = float(urdf.find(f".//link[@name='{name}']/inertial/mass").get("value"))
         assert mass == pytest.approx(volume * doc["density_kg_m3"], rel=1e-9)
+        measured = part["step_readback"]
+        assert measured["center_of_mass_link_m"] == pytest.approx([length/2, 0, 0], abs=1e-9)
+        inertial = urdf.find(f"./link[@name='{name}']/inertial")
+        tensor = measured["centroidal_inertia_kg_m2"]
+        for axis, value in tensor.items():
+            assert value == pytest.approx(float(inertial.find("inertia").get(axis)), abs=1e-12)
+        # Fault injections leave mass/volume intact.
+        inertial.find("inertia").set("ixz", ".00001")
+        with pytest.raises(ValueError, match="centroidal ixz"):
+            _check_mass_properties(dest / part["file"], inertial, doc["density_kg_m3"], kernel)
+        inertial.find("origin").set("xyz", "0 0 0")
+        with pytest.raises(ValueError, match="center of mass"):
+            _check_mass_properties(dest / part["file"], inertial, doc["density_kg_m3"], kernel)
     moving = [joint.find("child").get("link") for joint in urdf.findall("joint") if joint.get("type") == "revolute"]
     masses = [float(urdf.find(f".//link[@name='{name}']/inertial/mass").get("value")) for name in moving]
     assert len(masses) == 6 and sum(masses) == pytest.approx(chosen["arm_link_mass_kg"])

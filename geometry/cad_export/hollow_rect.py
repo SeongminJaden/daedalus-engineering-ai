@@ -146,6 +146,7 @@ def export_step(
     analytic_mass_kg: float | None = None,
     mass_tolerance: float = 1e-6,
     kernel: Kernel | None = None,
+    *, link_frame: bool = False,
 ) -> ExportReport:
     """Write a STEP file and verify it describes the analysed part.
 
@@ -159,6 +160,9 @@ def export_step(
 
     solid = build_solid(length_m, outer_width_m, outer_height_m,
                         wall_thickness_m, kernel)
+    # CadQuery extrudes from the root face. build123d centers its Box on x.
+    if link_frame and kernel.name == "build123d":
+        solid = solid.translate((length_m * METRES_TO_MM / 2, 0, 0))
     volume = solid_volume_m3(solid, kernel)
     expected = analytic_volume(length_m, outer_width_m, outer_height_m,
                                wall_thickness_m)

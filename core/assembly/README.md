@@ -1217,3 +1217,19 @@ six moving links sum to 1.950297 kg. The fixed base has a placeholder inertia.
 Tool and payload are external loads in the selection calculation. The export
 records material, density, dimensions, individual tube masses and STEP volumes in
 `manifest.json`, with lengths in metres and volumes in cubic metres.
+
+The selected STEP solids use the URDF link frame. The root face is at x = 0,
+stock extends along +x, and the height and width run along y and z. After
+writing the STEP and URDF, the exporter reloads both files. OpenCascade volume
+integration gives the STEP mass, link-frame mass center and six independent
+centroidal inertia entries. Each must agree with the corresponding URDF field
+before the export directory is published. The readback appears under
+`parts.<link>.step_readback` in the manifest. For the example above:
+
+| Link | Mass center x (mm) | Ixx (kg·m²) | Iyy (kg·m²) | Izz (kg·m²) |
+| --- | ---: | ---: | ---: | ---: |
+| Upper arm | 96.51923 | 0.000793191 | 0.001997518 | 0.002175975 |
+| Forearm | 82.73077 | 0.000328167 | 0.000810834 | 0.000896151 |
+
+The measured transverse center coordinates and off-diagonal inertia terms are
+zero to numerical precision. The mass integral assumes uniform material density.

@@ -5207,3 +5207,15 @@ depth arrays at roller 12. Run `python -m scripts.measure_pin_inspection_offset 
 [Per-site classification errors at all tested offsets](workcell-web-400-pin-inspection-offset.json).
 Eleven WEB reports were New with empty replies and 55 credits remained.
 No upload or duplicate report was required.
+
+### Robot design · selected STEP and URDF link frames
+
+Readback of the previous selected-stock export exposed an origin mismatch:
+the STEP solids were centered at x = 0 and the URDF used the proximal
+face as its origin. Selected-stock export now writes both in the proximal
+link frame. OpenCascade integrates each re-imported solid and compares
+mass, centre of mass and all six independent centroidal inertia entries
+with the serialized URDF before publishing the bundle. At uniform
+density the corrected upper-arm and forearm centres are respectively
+96.51923 mm and 82.73077 mm along their positive local X axes.
+[Frame convention and independent mass properties](../../core/assembly/README.md#exporting-selected-tube-stock-and-the-simulation-assembly).
