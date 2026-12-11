@@ -4525,3 +4525,40 @@ A full-height obstacle check around individual targets retained all 36
 approach sites at a 43.9 mm gripper radius in both meshes. The tightest
 returned radius was 43.96222 mm. [Sweep and controls](pai-2-compression.md#approach-clearance-for-individual-bushings-in-job-400).
 My Page showed ten New reports, empty replies and 58 credits.
+
+## Continuous descent past the four bin rims in WEB job 400
+
+We extended the three-height check to every triangle surface above
+Y = 790 mm, including the upper lip. At each bin the square remains
+centred on its original axis with faces parallel to X and Z. We clipped
+each candidate triangle at the lower Y plane, then minimized the maximum
+of the absolute X and Z offsets over its projected polygon. A separate
+clip against the fixed 227.930 mm square located the highest point of
+intersection on descent.
+
+| Bin | Source side at contact (mm) | WEB side at contact (mm) | First contact height for the test square in WEB (mm) |
+| --- | ---: | ---: | --- |
+| 0 | 227.999990 | 227.924441 | 826.015294 |
+| 1 | 227.999989 | 227.934828 | Clear to 790 |
+| 2 | 227.999973 | 227.934828 | Clear to 790 |
+| 3 | 228.000035 | 227.934828 | Clear to 790 |
+
+The source cleared the specified test square at all four bins. In the WEB
+export, bin 0 contacted the square at the top of the scene. The other
+three retained 0.004828 mm of total side-length margin. The continuous
+limits agreed with the earlier three-height limits. The small margins
+describe static mesh geometry and an ideal, fixed-centre alignment.
+
+Run `python -m scripts.measure_bin_rim_sweep SOURCE.glb EXPORT.glb`.
+The [sweep record](workcell-web-400-bin-rim-sweep.json) includes input
+digests and full 3D witnesses. Independent barycentric linear programs on
+160 candidate faces in each file reproduced all eight minimum side lengths
+and the fixed-square contact height. A sloping-wall control placed first
+contact between sample planes. A horizontal face spanning the descent
+axis returned zero available width. No new WEB job or credit charge occurred.
+
+At −0.1° and +0.1° yaw the same square contacted every source and export
+tray. In the ideal source the contact side fell to 227.603 mm. A second,
+barycentric linear-program formulation reproduced all 24 continuous yaw
+measurements within 1e-7 mm. [Comparison by yaw](workcell-web-400-bin-yaw.json).
+The ten manual reports remained New with no replies. The balance was 58 credits.

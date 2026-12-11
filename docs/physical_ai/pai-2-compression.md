@@ -248,3 +248,22 @@ slab, independently of the selected tray-rim section planes.
 [Per-site obstacle and closest point](workcell-web-400-pick-clearance.json).
 
 To reproduce, run `python -m scripts.measure_workcell_pick_clearance SOURCE.glb EXPORT.glb`.
+
+### Yaw sensitivity during vertical tray entry
+
+We held each square gripper at its original bin centre and compared fixed
+yaw angles of −0.1°, 0° and +0.1° throughout descent to y = 0.790 m.
+At zero yaw the source admitted a 227.930 mm square in all four trays.
+At either nonzero yaw, the source contact side fell to 227.603 mm in
+all four, so the same square would contact the tray even before any
+optimization. The WEB export reached first contact at 227.528 mm in tray
+0 and 227.538 mm in the other three at either orientation.
+
+For an ideal square opening of width W, the contact side at angle θ is
+W / (|cos θ| + |sin θ|). With W = 228 mm and θ = 0.1°, this gives
+227.603 mm, consistent with the source geometry. These are fixed-pose
+mesh measurements. Actual gripper orientation accuracy and tray tolerances
+require measurement before using this comparison for an insertion decision.
+
+Run `python -m scripts.measure_bin_yaw_clearance SOURCE.glb EXPORT.glb`
+to reproduce the [per-tray yaw measurements](workcell-web-400-bin-yaw.json).

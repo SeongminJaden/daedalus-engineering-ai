@@ -1,0 +1,122 @@
+{
+  "job": 400,
+  "lower_y_m": 0.79,
+  "test_side_mm": 227.93,
+  "centers_xz_m": [
+    [
+      0.06,
+      -0.62
+    ],
+    [
+      0.33,
+      -0.62
+    ],
+    [
+      0.6,
+      -0.62
+    ],
+    [
+      0.87,
+      -0.62
+    ]
+  ],
+  "source": {
+    "sha256": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+    "mesh_top_y_m": 0.8259999752044678,
+    "bins": [
+      {
+        "square_contact_side_mm": 227.99998998641968,
+        "face": 160326,
+        "limiting_xyz_m": [
+          0.17399999499320984,
+          0.79,
+          -0.6320000571012627
+        ],
+        "first_contact_for_test_side": null
+      },
+      {
+        "square_contact_side_mm": 227.9999887943268,
+        "face": 132648,
+        "limiting_xyz_m": [
+          0.2160000056028366,
+          0.8259999752044678,
+          -0.5060000056028366
+        ],
+        "first_contact_for_test_side": null
+      },
+      {
+        "square_contact_side_mm": 227.9999732971192,
+        "face": 104910,
+        "limiting_xyz_m": [
+          0.7139999866485596,
+          0.79,
+          -0.6320000571012627
+        ],
+        "first_contact_for_test_side": null
+      },
+      {
+        "square_contact_side_mm": 228.0000352859497,
+        "face": 77214,
+        "limiting_xyz_m": [
+          0.7559999823570251,
+          0.8259999752044678,
+          -0.5059999823570251
+        ],
+        "first_contact_for_test_side": null
+      }
+    ]
+  },
+  "export": {
+    "sha256": "89ed5d99dfe970c26dd88b38ea7765fd3dc024348ec39515360fcddfe9d5b7b1",
+    "mesh_top_y_m": 0.826015293598175,
+    "bins": [
+      {
+        "square_contact_side_mm": 227.92444109916687,
+        "face": 47475,
+        "limiting_xyz_m": [
+          0.17396222054958344,
+          0.826015293598175,
+          -0.62
+        ],
+        "first_contact_for_test_side": {
+          "face": 47475,
+          "xyz_m": [
+            0.17396499999999998,
+            0.826015293598175,
+            -0.506035
+          ]
+        }
+      },
+      {
+        "square_contact_side_mm": 227.93482780456543,
+        "face": 45684,
+        "limiting_xyz_m": [
+          0.34139489228867703,
+          0.79,
+          -0.5060325860977173
+        ],
+        "first_contact_for_test_side": null
+      },
+      {
+        "square_contact_side_mm": 227.93482780456543,
+        "face": 45643,
+        "limiting_xyz_m": [
+          0.6113887868336507,
+          0.79,
+          -0.5060325860977173
+        ],
+        "first_contact_for_test_side": null
+      },
+      {
+        "square_contact_side_mm": 227.93482780456543,
+        "face": 45603,
+        "limiting_xyz_m": [
+          0.8813826553128441,
+          0.79,
+          -0.5060325860977173
+        ],
+        "first_contact_for_test_side": null
+      }
+    ]
+  }
+}
