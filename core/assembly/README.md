@@ -591,3 +591,31 @@ screen. Up to eight gauges per tube are supported.
 The bending model uses rectangular tube section properties, linear elastic
 beam response and rigid joints. Plate buckling, local joint stresses,
 fatigue and manufacturing minimum wall thickness require separate checks.
+
+#### Manufacturing wall undersize
+
+Add `--wall-undersize-m .0002 .0002` to the nine-pair example to screen
+a 0.2 mm loss in either tube wall at fixed outer dimensions. The nominal
+3 / 3 mm choice gives the following results when each tube independently
+takes its nominal or reduced thickness.
+
+| Actual upper / forearm wall (mm) | Modeled link mass (kg) | Peak root stress (MPa) | Tool bending (µm) |
+| --- | ---: | ---: | ---: |
+| 3.0 / 3.0 | 1.82041 | 1.3120 | 58.813 |
+| 2.8 / 3.0 | 1.79394 | 1.3928 | 61.178 |
+| 3.0 / 2.8 | 1.80126 | 1.3092 | 60.013 |
+| 2.8 / 2.8 | 1.77479 | 1.3898 | 62.374 |
+
+Thinning only the upper arm gives a higher root stress than thinning
+both tubes: the thicker forearm retains more distal weight. With the
+1.32 MPa and 60 µm allowances, **4 / 3 mm** is the lightest nominal pair
+that passes all four endpoints. At 3.8 / 2.8 mm it weighs 1.90549 kg,
+reaches 1.2502 MPa and deflects 53.076 µm.
+
+Selection minimizes nominal link mass. Each endpoint rebuilds the tube
+geometry, mass and section properties and checks torque as well as stress
+and displacement. Candidate scalar measurements refer to nominal geometry;
+pass flags cover all tested endpoints, with measurements and flags for
+each case under `endpoints`. This discrete screen does not establish a
+bound for intermediate wall thicknesses, spatially varying wall loss,
+torsion or local plate buckling.

@@ -50,3 +50,31 @@ def test_wall_catalog_cli_runs():
                                       "--stress-limit-pa", "1e7", "--tool-limit-m", ".001",
                                       "--limits-nm", "10", "32", "21", "5", "8", "5"])
     assert json.loads(result)["selected"]["passes"]
+
+
+def test_wall_undersize_replays_each_discrete_geometry_and_changes_selection():
+    r = select_walls([.003, .004], [.003], wall_undersize_m=(.0002, .0002), **KW)
+    rejected, chosen = r["candidates"]
+    assert rejected["endpoints"]["nominal"]["passes"] and not rejected["passes"]
+    assert not rejected["stress_passes"] and not rejected["bending_passes"]
+    assert set(rejected["failed_endpoints"]) == {"upper_reduced", "forearm_reduced", "both_reduced"}
+    assert r["selected"] == chosen and chosen["upper_wall_m"] == .004
+    for name, point in rejected["endpoints"].items():
+        exact = select_walls([point["upper_wall_m"]], [point["forearm_wall_m"]], **KW)
+        assert point == exact["candidates"][0]
+        if name != "nominal":
+            assert point["arm_link_mass_kg"] < rejected["arm_link_mass_kg"]
+    # The upper-only reduction has higher stress than simultaneous thinning.
+    assert rejected["endpoints"]["upper_reduced"]["peak_root_stress_pa"] > (
+        rejected["endpoints"]["both_reduced"]["peak_root_stress_pa"])
+
+
+def test_only_forearm_tolerance_has_two_unique_endpoints():
+    row = select_walls([.004], [.003], wall_undersize_m=(0., .0002), **KW)["selected"]
+    assert set(row["endpoints"]) == {"nominal", "forearm_reduced"}
+
+
+@pytest.mark.parametrize("loss", [(-.001, 0.), (.004, 0.), (0., float("nan")), (0.,)])
+def test_invalid_wall_undersize(loss):
+    with pytest.raises(ValueError, match="undersize"):
+        select_walls([.004], [.003], wall_undersize_m=loss, **KW)

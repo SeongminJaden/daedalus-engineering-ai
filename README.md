@@ -63,6 +63,12 @@ midpoint reduces the limit to 1.859 kg. A finer local search near that
 midpoint finds a limiting pose at −0.0165 rad and 1.85853 kg. The CLI
 reports the interval for the supplied samples. [Waypoint example](core/assembly/README.md#sampled-joint-paths).
 
+At a 3 kg payload with a 0.5 kg offset tool, the lightest of nine nominal
+wall pairs meeting a 1.32 MPa stress limit and 60 µm bending limit used
+3 mm walls on both links. Checking each tube at nominal and 0.2 mm
+undersize changed the selection to a 4 mm upper arm and a 3 mm forearm.
+[Wall sizing example and endpoint results](core/assembly/README.md#manufacturing-wall-undersize).
+
 For a timed move, the shoulder’s peak demand depends on acceleration.
 Moving a 3 kg point payload through 0.8 rad in 0.7 s required 40.84 N·m
 at the shoulder in a 65-sample calculation. At 1.4 s the same path
