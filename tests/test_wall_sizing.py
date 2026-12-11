@@ -330,3 +330,40 @@ def test_torsion_rotates_downstream_offset_in_bent_pose_and_changes_sign_with_lo
         contributions.append(correction)
     assert np.linalg.norm(contributions[0]) > 1e-8
     assert contributions[0] == pytest.approx(-contributions[1], abs=1e-14)
+
+
+def test_torsional_shear_gate_checks_reduced_wall_and_remains_independent_of_orientation():
+    args = dict(stress_limit_pa=2e6, tool_limit_m=.001, limits_nm=[10,40,25,5,10,5],
+                target_kg=3., tool_mass_kg=1., tool_com_m=(0.,0.,.12), wall_undersize_m=(.0002,.0002),
+                tool_rotation_limit_rad=.01)
+    result = select_walls([.003], [.003,.004], torsional_shear_limit_pa=64000., **args)
+    thin, thick = result["candidates"]
+    assert thin["rotation_passes"] and thin["stress_passes"] and thin["displacement_passes"]
+    assert not thin["passes"] and not thin["shear_passes"]
+    assert thin["endpoints"]["nominal"]["shear_passes"]
+    corner = thin["endpoints"][thin["governing_shear_endpoint"]]
+    assert corner["shear_link"] == "forearm" and corner["shear_pose"] == "extended"
+    from core.assembly import STANDARD_GRAVITY
+    assert corner["peak_torsional_shear_pa"] == pytest.approx(
+        .12*STANDARD_GRAVITY/(2*(.07-.0028)*(.05-.0028)*.0028))
+    assert result["selected"] == thick
+    assert result["displacement_model"] == "tube bending"
+    assert thick["peak_tool_displacement_m"] == select_walls([.003], [.004], **args)["selected"]["peak_tool_displacement_m"]
+
+
+def test_signed_shear_reversal_and_inclusive_bound():
+    args = dict(stress_limit_pa=2e6, tool_limit_m=.001, limits_nm=[10,40,25,5,10,5],
+                tool_mass_kg=1., waypoints={"reach": [0.]*6})
+    def run(z, cap):
+        return select_walls([.003], [.003], **args, tool_com_m=(0.,0.,z), torsional_shear_limit_pa=cap)["candidates"][0]
+    positive = run(.12, 1e6)
+    negative = run(-.12, positive["peak_torsional_shear_pa"])
+    assert negative["signed_torsional_shear_pa"] == pytest.approx(-positive["signed_torsional_shear_pa"])
+    assert negative["shear_passes"]
+    assert run(0., 0.)["shear_passes"]
+
+
+@pytest.mark.parametrize("cap", [-1., float("nan"), float("inf")])
+def test_invalid_torsional_shear_limit(cap):
+    with pytest.raises(ValueError, match="shear"):
+        select_walls([.004], [.004], torsional_shear_limit_pa=cap, **KW)

@@ -25,6 +25,26 @@ def fit(z_extents_mm, centres_mm):
                 blade_shift_limits_at_zero_width_mm=np.column_stack((low, high)).tolist())
 
 
+def pitch_window(extents, width_mm):
+    """Closed pitch interval allowing one common translation, including tangency."""
+    jackets = np.asarray(extents)
+    low = jackets[1:, 1] + width_mm / 2
+    high = jackets[:-1, 0] - width_mm / 2
+    if np.any(low > high):
+        return None
+    # First blade centre C must satisfy low[i] + i*p <= C <= high[i] + i*p.
+    p_min, p_max = 0., float("inf")
+    for i, left in enumerate(low):
+        for j, right in enumerate(high):
+            if i > j:
+                p_max = min(p_max, (right - left) / (i - j))
+            elif i < j:
+                p_min = max(p_min, (right - left) / (i - j))
+    if p_min > p_max:
+        return None
+    return [float(p_min), float(p_max)]
+
+
 def inspect(directory):
     evidence = json.loads((Path(__file__).resolve().parents[1] / "docs/physical_ai" /
                            "workcell-web-400-cable-distance.json").read_text())
@@ -45,7 +65,8 @@ def inspect(directory):
                 z = surface_vertices(mesh, span)[:, 2] * 1000
                 tracks[name] = [float(z.min()), float(z.max())]
         extents = [tracks[f"cable-{i}"] for i in range(8)]
-        result[key] = dict(sha256=digest, cable_z_extents_mm=extents, **fit(extents, centres))
+        result[key] = dict(sha256=digest, cable_z_extents_mm=extents, **fit(extents, centres),
+                           pitch_interval_mm_for_2_60_mm_blades=pitch_window(extents, 2.60))
     return result
 
 

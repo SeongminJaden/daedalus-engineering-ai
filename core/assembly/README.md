@@ -986,3 +986,24 @@ from end constraints. For median-line area A and perimeter p it uses
 `J = 4 A² t / p`, `θ = T L / (G J)` and `τ = T / (2 A t)`. It treats
 thick walls, cutouts, restrained warping, corner stresses and local
 buckling as separate design cases. [MIT Structural Mechanics, Torsion of Thin Closed Sections](https://ocw.mit.edu/courses/16-20-structural-mechanics-fall-2002/a58ea050460c29f7389ff55e084521ed_ho3.pdf)
+
+#### Independent allowable torsional wall shear
+
+For the 1 kg eccentric tool above, replace the pointing and tube-torsion
+flags with `--torsional-shear-limit-pa 64000 --wall-undersize-m .0002
+.0002`. The 64 kPa value is an illustrative design requirement. The
+selector checks absolute wall shear in both tubes at every sampled pose
+and wall endpoint, retaining the governing tube, pose and signed value.
+
+| Nominal upper / forearm (mm) | Peak nominal shear (kPa) | Largest endpoint shear (kPa) | Result |
+| --- | ---: | ---: | --- |
+| 3 / 3 | 62.284 | 66.253 | Reduced forearm exceeds allowance |
+| 3 / 4 | 48.452 | 50.628 | Pass |
+
+With the arm extended, a 2.8 mm forearm wall carries the same 1.176798
+N·m moment as its nominal 3 mm wall, but has less area to carry the
+shear flow. The lightest passing nominal pair is 3 / 4 mm. The shear
+gate can be used alone or with `--tube-torsion`, which independently
+controls the inclusion of twist in displacement and orientation. Normal
+stress and torsional shear receive separate checks. A combined yield or
+fatigue assessment requires an appropriate failure criterion.

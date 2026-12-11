@@ -4920,3 +4920,34 @@ changes the lightest pair meeting a 22 µrad pointing allowance from
 3 / 3 mm to 3 / 4 mm. The 3 / 4 mm pair reaches 21.726 µrad. Per-link
 wall shear is reported separately; the current stress gate checks root
 normal stress. [Assumptions and reproducible example](../../core/assembly/README.md#torsion-of-single-cell-rectangular-tubes).
+
+### Job 400 · separating blade pitch from installation offset
+
+Can the seven-blade separator recover its 2.60 mm blade width with a
+single change in pitch? For blade index i, its centre is C − i p,
+where C is the first blade centre in world Z and p is the uniform pitch.
+Intersecting the fourteen jacket-edge inequalities over C yields the
+complete pitch interval. At an interval endpoint at least one clearance
+is zero. Each pitch can require a different installation offset.
+
+The source admits pitches from 8.933334 to 9.066667 mm and the export
+from 8.979973 to 8.989875 mm (rounded). At 8.984 mm pitch a common
+first-blade centre of Z = 98.433 mm clears both assemblies on the
+950 mm interior span. The nearest side on the export has just
+0.008779 mm clearance. The return therefore admits a rigid head with
+the original blade width when the nominal 9 mm spacing is reduced.
+Independent linear programs reproduced both pitch endpoints for each
+mesh. This is a geometric result about the archived jackets.
+[Replay and complete limits](workcell-web-400-cable-comb.json).
+
+The refreshed report list showed ten New reports and ten empty replies;
+the balance was 55 credits. No service run was needed for this control.
+
+### Robot design · torsional wall shear with manufacturing undersize
+
+The selector accepts an independent allowable wall shear under torsion
+and reports the governing link, pose and thickness endpoint. With a
+64 kPa example allowance, the nominal 3 / 3 mm pair reaches 62.284 kPa,
+but the 2.8 mm forearm reaches 66.253 kPa. The 3 / 4 mm pair remains
+within the limit at 50.628 kPa under the specified undersize.
+[Load case, CLI and assumptions](../../core/assembly/README.md#independent-allowable-torsional-wall-shear).

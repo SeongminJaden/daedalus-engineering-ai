@@ -33,3 +33,12 @@ def test_rigid_comb_has_to_share_one_offset_across_blades():
     assert report["max_independent_common_width_mm"] == pytest.approx(3)
     assert report["max_rigid_width_mm"] == pytest.approx(2)
     assert report["best_rigid_shift_mm"] == pytest.approx(.5)
+
+
+def test_pitch_window_includes_tangency_and_rejects_oversize_blades():
+    from scripts.measure_cable_comb import pitch_window
+
+    walls = [[10, 12], [2, 7], [-3, -1]]
+    assert pitch_window(walls, 3) == pytest.approx([8, 8])
+    assert pitch_window(walls, 2) == pytest.approx([7, 9])
+    assert pitch_window(walls, 3.01) is None
