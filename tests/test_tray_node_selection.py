@@ -85,7 +85,7 @@ def test_four_wall_model_resolves_both_sides_of_the_box_width():
 
 def test_connected_patch_welds_exact_seams_but_preserves_small_gaps():
     import trimesh
-    from scripts.measure_tray_components import component_footprints
+    from scripts.measure_tray_components import connected_patches
 
     # The first two triangles share positions but have independent vertex IDs.
     # The third starts one micrometre beyond the square's right edge.
@@ -93,4 +93,25 @@ def test_connected_patch_welds_exact_seams_but_preserves_small_gaps():
                 (.001,0,0), (.001,0,.001), (0,0,.001),
                 (.001001,0,0), (.002001,0,0), (.001001,0,.001)]
     mesh = trimesh.Trimesh(vertices, [[0,1,2], [3,4,5], [6,7,8]], process=False)
-    assert [patch.area for patch in component_footprints(mesh)] == pytest.approx([1, .5])
+    _, patches = connected_patches(mesh)
+    assert [patch.area for patch, _ in patches] == pytest.approx([1, .5])
+
+
+def test_touching_flap_preserves_box_volume_but_opens_selected_patch():
+    import numpy as np
+    import trimesh
+    from scripts.audit_mesh_seams import incidence, shell_volumes
+    from scripts.measure_tray_components import connected_patches
+
+    cube = trimesh.creation.box(extents=(.01, .01, .01))
+    # Join the flap only at one existing vertex; its other two edges leave
+    # the box surface, so it forms a separate edge-connected shell.
+    mesh = trimesh.Trimesh(
+        np.vstack([cube.vertices, [[.020, .012, .018], [.025, .010, .015]]]),
+        np.vstack([cube.faces, [[0, 8, 9]]]), process=False)
+    vertices, parts = connected_patches(mesh)
+    (_, faces), = parts
+    assert incidence(faces)["single"] == 3
+    volumes = shell_volumes(vertices, faces)
+    assert volumes["excluded_components"] == 1
+    assert volumes["signed_mm3"] == pytest.approx([1000])

@@ -8,6 +8,19 @@
       "components": 1,
       "largest_opening_mm": 240.00000953674316,
       "whole_opening_mm": 240.00000953674316,
+      "largest_edge_incidence": {
+        "single": 0,
+        "same_direction_pairs": 0,
+        "paired": 18,
+        "over_two": 0,
+        "collapsed_faces": 0
+      },
+      "largest_shell_volumes": {
+        "signed_mm3": [
+          345599.00586598605
+        ],
+        "excluded_components": 0
+      },
       "largest_inside_mm2": 57599.99967813492,
       "largest_outside_mm2": 0.004005432187113911,
       "uncovered_mm2": 0.0003218650817871094
@@ -19,6 +32,19 @@
       "components": 1,
       "largest_opening_mm": 240.00000953674316,
       "whole_opening_mm": 240.00000953674316,
+      "largest_edge_incidence": {
+        "single": 0,
+        "same_direction_pairs": 0,
+        "paired": 18,
+        "over_two": 0,
+        "collapsed_faces": 0
+      },
+      "largest_shell_volumes": {
+        "signed_mm3": [
+          345598.9897727787
+        ],
+        "excluded_components": 0
+      },
       "largest_inside_mm2": 57599.99713897705,
       "largest_outside_mm2": 0.0038623809302862355,
       "uncovered_mm2": 0.00286102294921875
@@ -30,6 +56,19 @@
       "components": 1,
       "largest_opening_mm": 240.00003933906555,
       "whole_opening_mm": 240.00003933906555,
+      "largest_edge_incidence": {
+        "single": 0,
+        "same_direction_pairs": 0,
+        "paired": 18,
+        "over_two": 0,
+        "collapsed_faces": 0
+      },
+      "largest_shell_volumes": {
+        "signed_mm3": [
+          345599.0541456084
+        ],
+        "excluded_components": 0
+      },
       "largest_inside_mm2": 57600.0,
       "largest_outside_mm2": 0.011730194470146671,
       "uncovered_mm2": 0.0
@@ -41,6 +80,19 @@
       "components": 1,
       "largest_opening_mm": 240.00000953674316,
       "whole_opening_mm": 240.00000953674316,
+      "largest_edge_incidence": {
+        "single": 0,
+        "same_direction_pairs": 0,
+        "paired": 18,
+        "over_two": 0,
+        "collapsed_faces": 0
+      },
+      "largest_shell_volumes": {
+        "signed_mm3": [
+          345599.0112303884
+        ],
+        "excluded_components": 0
+      },
       "largest_inside_mm2": 57600.0,
       "largest_outside_mm2": 0.004577636806061491,
       "uncovered_mm2": 0.0
@@ -52,6 +104,19 @@
       "components": 30,
       "largest_opening_mm": 240.02143740653992,
       "whole_opening_mm": 322.02254234740946,
+      "largest_edge_incidence": {
+        "single": 8,
+        "same_direction_pairs": 0,
+        "paired": 23,
+        "over_two": 2,
+        "collapsed_faces": 0
+      },
+      "largest_shell_volumes": {
+        "signed_mm3": [
+          348129.6252560179
+        ],
+        "excluded_components": 3
+      },
       "largest_inside_mm2": 57600.0,
       "largest_outside_mm2": 10.285049804369919,
       "uncovered_mm2": 0.0
@@ -63,6 +128,19 @@
       "components": 13,
       "largest_opening_mm": 240.02143740653992,
       "whole_opening_mm": 325.03123601903417,
+      "largest_edge_incidence": {
+        "single": 9,
+        "same_direction_pairs": 0,
+        "paired": 24,
+        "over_two": 2,
+        "collapsed_faces": 0
+      },
+      "largest_shell_volumes": {
+        "signed_mm3": [
+          348129.5928368126
+        ],
+        "excluded_components": 3
+      },
       "largest_inside_mm2": 57599.73964691162,
       "largest_outside_mm2": 10.540037995551899,
       "uncovered_mm2": 0.26035308837890625
@@ -74,6 +152,19 @@
       "components": 13,
       "largest_opening_mm": 240.02143740653992,
       "whole_opening_mm": 264.9984359741211,
+      "largest_edge_incidence": {
+        "single": 14,
+        "same_direction_pairs": 0,
+        "paired": 26,
+        "over_two": 2,
+        "collapsed_faces": 0
+      },
+      "largest_shell_volumes": {
+        "signed_mm3": [
+          348129.61444961594
+        ],
+        "excluded_components": 4
+      },
       "largest_inside_mm2": 57598.2759475708,
       "largest_outside_mm2": 12.007313934500985,
       "uncovered_mm2": 1.7240524291992188
@@ -85,6 +176,17 @@
       "components": 11,
       "largest_opening_mm": 240.02143740653992,
       "whole_opening_mm": 338.04555034811744,
+      "largest_edge_incidence": {
+        "single": 18,
+        "same_direction_pairs": 0,
+        "paired": 21,
+        "over_two": 2,
+        "collapsed_faces": 0
+      },
+      "largest_shell_volumes": {
+        "signed_mm3": [],
+        "excluded_components": 5
+      },
       "largest_inside_mm2": 57596.797943115234,
       "largest_outside_mm2": 13.471011997552296,
       "uncovered_mm2": 3.202056884765625

@@ -6055,3 +6055,12 @@ the upper arm and 2 mm for the forearm. At reserve load, the 3.9/1.9 mm
 endpoint reached 0.326035 µm. Swapping the nominal gauges to 2/4 mm
 reached 0.341186 µm at its undersize endpoint and failed.
 [Load cases, model boundaries and CLI](../../core/assembly/README.md#selecting-tube-walls-with-an-axial-and-bending-displacement-ceiling).
+
+### Job 400 · recovered tray patches and solid volume
+
+All four recovered patches clear the test opening but contain open and
+nonmanifold edges. Without hole repair, the shell audit isolated a closed
+submesh in the first three and none in the fourth. Prior aperture and
+footprint values reproduced identically. The WEB issue list showed 11 New
+reports, empty replies and 52 credits. No new job or manual report.
+[Raw counts, shell volumes and implications](pai-2-compression.md#closed-shells-within-the-recovered-tray-patches).

@@ -402,6 +402,23 @@ should still evaluate each complete named node.
 Replay with `python -m scripts.measure_tray_components WORKCELL_DIR`.
 [Counts, full-node and selected-patch openings, and projected errors](workcell-web-400-tray-components.json).
 
+#### Closed shells within the recovered tray patches
+
+A floor that clears the opening may still be unsuitable as the boundary of
+a solid for mass or inertia calculations. We audited the largest patch on
+each tray after merging exact vertex positions. Every source patch was a
+closed, consistently wound shell, with a volume near 345,599 mm³. Each
+export patch contained two edges incident to more than two faces. Edges
+incident to only one face numbered 8, 9, 14 and 18 for trays 0 through 3.
+
+Splitting at edges using the archived shell audit without hole repair
+isolated one closed shell near 348,130 mm³ in each of the first three
+export patches, roughly 0.73% above source. The fourth yielded five
+excluded components and no qualifying shell. None of the four complete
+patches satisfies the closed-shell check. This observation concerns use
+as a solid boundary; surface contact and level aperture tests have
+different requirements. [Edge counts and shell volumes](workcell-web-400-tray-components.json).
+
 If the isolated case recovers, the [original workcell](workcell-web-400.json)
 tests whether recovery carries over to a mixed scene. Its marker was also
 readable at 24 px in the source, giving five eligible views. Its axle
