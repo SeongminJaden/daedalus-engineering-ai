@@ -1,0 +1,40 @@
+{
+  "sha256": {
+    "workcell.glb": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+    "decoded.glb": "37e6db59740c0376ad0824230ffd6ae00113530ef4f37d8edb8c2a03b02629cb"
+  },
+  "ring_radius_mm": 15,
+  "sites_per_part": 16,
+  "parts": 36,
+  "spans": [
+    {
+      "span_mm": 0.5,
+      "source_max_deg": 0.0,
+      "export_max_deg": 36.2627937831913,
+      "export_sites_above_5_deg": 203,
+      "export_parts_above_5_deg": 32
+    },
+    {
+      "span_mm": 1,
+      "source_max_deg": 0.0,
+      "export_max_deg": 29.1462693038863,
+      "export_sites_above_5_deg": 201,
+      "export_parts_above_5_deg": 32
+    },
+    {
+      "span_mm": 2,
+      "source_max_deg": 0.0,
+      "export_max_deg": 14.350411836399095,
+      "export_sites_above_5_deg": 160,
+      "export_parts_above_5_deg": 32
+    },
+    {
+      "span_mm": 4,
+      "source_max_deg": 0.0,
+      "export_max_deg": 8.585559976690982,
+      "export_sites_above_5_deg": 63,
+      "export_parts_above_5_deg": 28
+    }
+  ],
+  "same_sites_above_5_deg_at_every_span": 47
+}

@@ -6668,3 +6668,19 @@ The intermediate 1.2 / 1.0 mm pair weighs 1.378313 kg and achieves 8.57%
 common headroom. The 1.0 / 1.2 mm pair weighs more and achieves less
 headroom than 1.0 / 1.0 mm, so it is omitted. The frontier flags which of
 the requested 1.38 kg and 10% bounds each alternative meets. [Stock table](../../core/assembly/README.md#intermediate-stock-options-on-the-massheadroom-frontier).
+
+### WEB job 400 · depth-probe span sensitivity
+
+The source remained flat at 0.5, 1, 2 and 4 mm spacing. On the decoded
+mesh, 47 sites exceeded 5° for every spacing; even the 4 mm probe exceeded
+5° at 63 sites on 28 parts. This extends the existing bushing report
+with an offline sensitivity check. All thirteen reports were New with
+no replies, and the balance was 46. [Matched comparison](pai-2-compression.md#probe-spacing-on-the-same-576-bushing-sites).
+
+### Robot design · cost of incremental wall thickness changes
+
+For the 21 kg extended case, switching upper / forearm walls from
+1.0 / 1.0 to 1.2 / 1.0 mm adds 27.956 g and gains 8.229 percentage
+points of common stress/deflection headroom. From there, increasing the
+forearm wall to 1.2 mm adds 20.428 g and gains another 9.174 points.
+[Reproducible design example](../../core/assembly/README.md#incremental-mass-cost-of-the-next-distinct-headroom-improvement).

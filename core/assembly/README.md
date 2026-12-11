@@ -2996,3 +2996,20 @@ Run the preceding 1.38 kg / 10% example and print
 
 The 1.0 / 1.2 mm pair weighs 1.370785 kg and achieves 0.29% common headroom.
 The lighter 1.0 / 1.0 mm pair has more headroom, so the former is dominated.
+
+#### Incremental mass cost of the next distinct headroom improvement
+
+The same report's `mass_common_headroom_upgrades` compares adjacent frontier
+levels. Each entry includes the current and following stock gauges, additional
+link mass in kg and gain in percentage points. Distinct gauges with exactly
+equal mass and headroom share a level. At equal mass a lower-headroom option
+is dominated. A catalog with fewer than two distinct levels has no upgrades.
+
+| Upgrade in the 21 kg example | Extra link mass | Common headroom gain |
+| --- | ---: | ---: |
+| 1.0 / 1.0 → 1.2 / 1.0 mm | 27.956 g | 8.229 percentage points |
+| 1.2 / 1.0 → 1.2 / 1.2 mm | 20.428 g | 9.174 percentage points |
+
+These increments are measured from the preceding stock pair. For example,
+the final step adds 20.428 g to the intermediate arm, while the resulting
+arm exceeds the 1.38 kg budget by 18.741 g.

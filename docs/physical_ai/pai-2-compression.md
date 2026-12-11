@@ -980,3 +980,30 @@ of shading, other workcell occluders, camera noise or hardware compliance.
 ```sh
 python -m scripts.measure_bushing_probe_tilt artifacts/beta/complex-workcell-001
 ```
+
+### Probe spacing on the same 576 bushing sites
+
+Holding the 15 mm sampling ring, its 16 angular locations per part and all
+36 bushings fixed, change only the distance between opposing depth rays.
+The largest tested half-span is 2 mm; the stencil remains inside the flat
+top annulus on the source. All source estimates were 0° at every span.
+
+| Span | Peak export tilt | Export sites above 5° | Bushings with at least one such site |
+| ---: | ---: | ---: | ---: |
+| 0.5 mm | 36.26° | 203 / 576 | 32 / 36 |
+| 1 mm | 29.15° | 201 / 576 | 32 / 36 |
+| 2 mm | 14.35° | 160 / 576 | 32 / 36 |
+| 4 mm | 8.59° | 63 / 576 | 28 / 36 |
+
+Exactly 47 sites exceeded 5° at **all four** spacings. The longer
+baseline reduces the peak estimate but leaves a measurable orientation
+error at some sites. This is a finite-difference estimate on a decoded
+mesh. No tracking, physical contact or sensor noise was modeled.
+A plane with analytic slopes 0.1 and −0.2 reproduced the same expected
+tilt at every spacing. [Measured counts and mesh hashes](workcell-web-400-probe-spans.json).
+
+```sh
+for span in 0.5 1 2 4; do
+  python -m scripts.measure_bushing_probe_tilt artifacts/beta/complex-workcell-001 --span-mm "$span" > "tilt-${span}mm.json"
+done
+```

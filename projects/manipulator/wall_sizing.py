@@ -1,7 +1,7 @@
 """Select upper-arm and forearm tube gauges from a finite candidate set."""
 import argparse
 from dataclasses import replace
-from itertools import product
+from itertools import groupby, pairwise, product
 import json
 import math
 
@@ -325,6 +325,21 @@ def _mass_frontier(points, cost):
         if cost(point) < cost(prior) or (cost(point) == cost(prior) and point["arm_link_mass_kg"] == prior["arm_link_mass_kg"]):
             frontier.append(point)
     return frontier
+
+
+def _frontier_upgrades(frontier):
+    """Compare adjacent distinct mass/headroom levels after dominance filtering."""
+    levels = []
+    for (mass, margin), points in groupby(frontier, key=lambda p: (p["arm_link_mass_kg"], p["minimum_fractional_headroom"])):
+        gauges = [{k:p[k] for k in ("upper_wall_m", "forearm_wall_m")} for p in points]
+        levels.append(dict(mass_kg=mass, headroom_fraction=margin, gauges=gauges))
+    upgrades = []
+    for current, following in pairwise(levels):
+        delta_mass = following["mass_kg"] - current["mass_kg"]
+        gain = following["headroom_fraction"] - current["headroom_fraction"]
+        upgrades.append(dict(current=current, following=following, additional_mass_kg=delta_mass,
+                             gain_percentage_points=100*gain))
+    return upgrades
 
 
 def _payload_tolerance(interval, target):
@@ -887,6 +902,7 @@ def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, 
                                  else point["arm_link_mass_kg"] <= link_mass_budget_kg,
                                  meets_required_headroom=point["minimum_fractional_headroom"] >= min_stress_displacement_headroom))
     report["mass_common_headroom_frontier"] = _mass_frontier(alternatives, lambda p: -p["minimum_fractional_headroom"])
+    report["mass_common_headroom_upgrades"] = _frontier_upgrades(report["mass_common_headroom_frontier"])
     if best is None:
         misses = []
         margin_misses = []

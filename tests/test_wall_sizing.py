@@ -1120,3 +1120,27 @@ def test_mass_frontier_retains_equal_metrics_and_excludes_equal_cost_at_higher_m
               for i,(mass,margin) in enumerate([(1.,.2),(1.,.1),(2.,.2),(2.,.3),(1.,.2)])]
     got = _mass_frontier(points, lambda p: -p["margin"])
     assert [p["upper_wall_m"] for p in got] == [0,4,3]
+
+
+def test_frontier_upgrade_cost_groups_ties_and_drops_same_mass_inferior_stock():
+    from projects.manipulator.wall_sizing import _frontier_upgrades, _mass_frontier
+    points = [dict(arm_link_mass_kg=mass, minimum_fractional_headroom=h, upper_wall_m=g,forearm_wall_m=1)
+              for g,(mass,h) in enumerate([(1.,.25),(1.,.25),(1.,.1),(2.,.5),(2.,.5),(4.,.75)])]
+    frontier = _mass_frontier(points, lambda p:-p["minimum_fractional_headroom"])
+    first, second = _frontier_upgrades(frontier)
+    assert [p["upper_wall_m"] for p in first["current"]["gauges"]] == [0,1]
+    assert [p["upper_wall_m"] for p in first["following"]["gauges"]] == [3,4]
+    assert second["current"] == first["following"]
+    assert first["gain_percentage_points"] == second["gain_percentage_points"] == 25.
+    assert (first["additional_mass_kg"],second["additional_mass_kg"]) == (1.,2.)
+    assert _frontier_upgrades([]) == _frontier_upgrades(frontier[:2]) == []
+
+
+def test_frontier_upgrade_cost_in_twenty_kg_catalog():
+    r = select_walls([.001,.0012],[.001,.0012],21e6,.001,[1000]*6,waypoints={"extended":[0]*6},
+                     target_kg=20.,required_reserve_kg=1.,wall_undersize_m=(.0001,.0001),
+                     link_mass_budget_kg=1.38,min_stress_displacement_headroom=.1)
+    first, second = r["mass_common_headroom_upgrades"]
+    assert first["additional_mass_kg"] == pytest.approx(.02795598443)
+    assert second["additional_mass_kg"] == pytest.approx(.02042801391)
+    assert [p["gain_percentage_points"] for p in (first,second)] == pytest.approx([8.228879888,9.174082998])
