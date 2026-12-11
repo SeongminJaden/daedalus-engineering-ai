@@ -64,8 +64,8 @@ term dominates.
 ## Static payload across poses
 
 For a point mass at the tool, the holding torque at each revolute joint
-is affine in payload mass. The intercept comes from link gravity. The
-slope is the negative transpose of the tool position Jacobian applied to
+is affine in additional payload mass. Link and fixed tool weights contribute
+to the intercept. The slope is the negative transpose of the tool position Jacobian applied to
 gravity. For every supplied pose and joint, solve
 `margin × |intercept + slope × mass| ≤ output limit`. Intersect those
 intervals with nonnegative mass. A folded pose can impose a positive
@@ -95,8 +95,32 @@ python -m projects.manipulator.payload --limits-nm 10 30 18 5 8 5
 | 30 / 6 | 2.795 | Wrist pitch, bent | No |
 | 30 / 8 | 3.098 | Elbow, extended | Yes |
 
-These illustrative limits are joint-side assumptions. The screen includes
-modelled link self-weight and a tip point mass. Drive, wiring and tool
+### Fixed end effector
+
+Pass `tool_mass_kg=0.5, tool_com_m=(0.08, 0.04, 0.0)` to
+`static_payload_envelope` for a 0.5 kg gripper with a centre of mass
+80 mm along local X and 40 mm along local Y from the tool origin. Both
+parameters default to zero. Forward kinematics transforms this point into
+world coordinates at each pose. Its position Jacobian maps the gripper
+weight to the holding torque. The target remains the additional mass
+carried at the tool origin. Include the gripper mass only once in the model.
+
+```sh
+python -m projects.manipulator.payload --limits-nm 10 30 18 5 8 5 --tool-mass-kg 0.5
+python -m projects.manipulator.payload --limits-nm 10 30 18 5 8 5 --tool-mass-kg 0.5 --tool-com-m 0.08 0.04 0
+```
+
+| Gripper configuration | Additional static upper bound (kg) | 3 kg within limits |
+| --- | ---: | --- |
+| Bare arm | 3.098253 | Yes |
+| 0.5 kg at the tool origin | 2.598253 | No |
+| 0.5 kg with the specified offset | 2.499964 | No |
+
+The extended elbow limits all three cases. Moving the gripper centre
+reduces capacity by another 0.098289 kg. The CLI checks the target before
+rounding, so a 2.5 kg target also exceeds the last bound.
+
+These illustrative limits are joint-side assumptions. Drive and wiring
 masses require separate modelling. Unchecked poses, acceleration, thermal
 limits, collisions, strength and deflection can reduce usable capacity.
 The calculation does not establish a rated payload.

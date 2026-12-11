@@ -109,3 +109,66 @@ def test_invalid_margin(margin):
     with pytest.raises(ValueError):
         static_payload_envelope(build_arm(), {"reach": [0., 0.]}, LIMITS,
                                 DENSITY, margin=margin)
+
+
+@pytest.mark.parametrize("offset_y", [-.06, .06])
+def test_tool_offset_rotates_with_bent_forearm(offset_y):
+    # Forearm points up. Local +Y points left, so the tool's horizontal
+    # lever about the shoulder is 0.30 - offset_y, the payload's is 0.30.
+    tool_kg = .5
+    result = static_payload_envelope(
+        build_arm(), {"bent": [0., pi / 2]}, LIMITS, DENSITY, margin=1.3,
+        tool_mass_kg=tool_kg, tool_com_m=(.08, offset_y, 0.))
+    fixed = G * (.15 * M1 + .30 * M2 + tool_kg * (.30 - offset_y))
+    assert result.max_payload_kg == pytest.approx((12. / 1.3 - fixed) / (.30 * G))
+    assert result.limiting_joint == "shoulder"
+
+
+def test_tool_can_overload_vertical_wrist_with_zero_payload_lever():
+    # A 1 kg tool 0.1 m to the left requires 0.981 N m at the elbow.
+    result = static_payload_envelope(
+        build_arm(), {"park": [pi / 2, 0.]}, {"shoulder": 10., "elbow": .9},
+        DENSITY, tool_mass_kg=1., tool_com_m=(0., .1, 0.))
+    assert not result.feasible
+    assert not result.accepts(0.)
+
+
+def test_centred_tool_consumes_its_own_mass_in_additional_capacity():
+    from projects.manipulator.payload import screen
+
+    limits = [10, 30, 18, 5, 8, 5]
+    bare = screen(limits)
+    centred = screen(limits, tool_mass_kg=.5)
+    assert centred["max_payload_kg"] == pytest.approx(bare["max_payload_kg"] - .5)
+    assert bare["target_within_static_limits"]
+    assert not centred["target_within_static_limits"]
+
+
+@pytest.mark.parametrize("mass,offset", [
+    (-.1, [0., 0., 0.]), (nan, [0., 0., 0.]), (inf, [0., 0., 0.]),
+    (1., [0., 0.]), (1., [[0., 0., 0.]]), (1., [0., nan, 0.]), (0., [0., 0., inf]),
+])
+def test_invalid_tool_properties(mass, offset):
+    with pytest.raises(ValueError, match="tool"):
+        static_payload_envelope(build_arm(), {"reach": [0., 0.]}, LIMITS, DENSITY,
+                                tool_mass_kg=mass, tool_com_m=offset)
+
+
+def test_six_axis_cli_reports_tool_and_unrounded_capacity():
+    import json
+    import subprocess
+    import sys
+
+    result = subprocess.check_output([
+        sys.executable, "-m", "projects.manipulator.payload",
+        "--limits-nm", "10", "30", "18", "5", "8", "5",
+        "--tool-mass-kg", "0.5", "--tool-com-m", "0.08", "0.04", "0",
+        "--target-kg", "2.5",
+    ], timeout=15)
+    record = json.loads(result)
+    assert record["tool_mass_kg"] == .5
+    assert record["tool_com_m"] == [.08, .04, 0.]
+    assert record["max_payload_kg"] == pytest.approx(2.49996411135)
+    assert record["limiting_joint"] == "j3_elbow"
+    assert record["limiting_pose"] == "extended"
+    assert not record["target_within_static_limits"]

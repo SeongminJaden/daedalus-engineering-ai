@@ -7,7 +7,8 @@ import math
 
 import numpy as np
 
-from .kinematics import position_jacobian
+from .frames import transform_point
+from .kinematics import forward_kinematics, position_jacobian
 from .model import Assembly, JointType
 from .statics import gravity_vector, joint_torques
 
@@ -35,11 +36,14 @@ def static_payload_envelope(
     density_kg_m3: float,
     *,
     margin: float = 1.0,
+    tool_mass_kg: float = 0.0,
+    tool_com_m: Sequence[float] = (0.0, 0.0, 0.0),
 ) -> PayloadEnvelope:
-    """Evaluate symmetric joint output limits for a point mass at the tool.
+    """Bound additional payload at the tool origin under symmetric torque limits.
 
+    The fixed tool centre of mass is an XYZ offset in the local tool frame.
     Angles follow actuated joint order in radians. The multiplier applies to
-    total holding torque, including link weight. A feasible result with no
+    total holding torque, including link and tool weight. A feasible result with no
     upper bound means these poses impose no finite static torque ceiling.
     """
     joints = assembly.actuated_joints()
@@ -54,6 +58,13 @@ def static_payload_envelope(
     if any(not math.isfinite(v) or v <= 0 for v in limits_nm.values()):
         raise ValueError("Expected finite positive joint output limits")
 
+    if not math.isfinite(tool_mass_kg) or tool_mass_kg < 0:
+        raise ValueError("Expected a finite nonnegative tool mass in kg")
+    tool_com = np.asarray(tool_com_m, dtype=float)
+    if tool_com.shape != (3,) or not np.isfinite(tool_com).all():
+        raise ValueError("Expected three finite tool centre of mass coordinates in metres")
+
+    gravity = gravity_vector()
     lower, upper = 0.0, math.inf
     limiting_joint = limiting_pose = None
     for name, q in poses.items():
@@ -62,7 +73,12 @@ def static_payload_envelope(
                 or not assembly.within_limits(angles)):
             raise ValueError(f"Invalid joint configuration for pose {name!r}")
         bias = joint_torques(assembly, angles, density_kg_m3)
-        slope = -position_jacobian(assembly, angles).T @ gravity_vector()
+        if tool_mass_kg:
+            tool = forward_kinematics(assembly, angles).tool
+            centre = transform_point(tool, tool_com)
+            jacobian = position_jacobian(assembly, angles, point_world=centre)
+            bias -= jacobian.T @ (tool_mass_kg * gravity)
+        slope = -position_jacobian(assembly, angles).T @ gravity
         if not np.isfinite(bias).all() or not np.isfinite(slope).all():
             raise ValueError(f"Nonfinite torque at pose {name!r}")
         for joint, offset, rate in zip(joints, bias, slope):
