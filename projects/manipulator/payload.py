@@ -7,7 +7,7 @@ from pathlib import Path
 
 from core.assembly import static_payload_envelope
 from core.materials import get_material
-from .arm import build_arm, stretched_pose
+from .arm import Section, build_arm, starting_sections, stretched_pose
 from .spec import SPEC
 
 
@@ -65,25 +65,72 @@ def _sample_poses(arm, waypoints, interior_samples):
     return poses
 
 
+def _section_changes(sections, overrides):
+    if not isinstance(overrides, dict) or not overrides:
+        raise ValueError("Provide at least one named Section override")
+    for name, section in overrides.items():
+        if name not in sections:
+            raise ValueError(f"Unknown link {name!r}. Choose from {', '.join(sections)}")
+        if not isinstance(section, Section) or any(
+                type(v) not in (int, float) or not math.isfinite(v) or v <= 0
+                for v in asdict(section).values()):
+            raise ValueError(f"Expected finite positive section dimensions in metres for {name}")
+        reason = section.genome(SPEC.materials["link"]).validity_reason()
+        if reason:
+            raise ValueError(f"Invalid section for {name}: {reason}")
+    return {name: dict(baseline=asdict(sections[name]), candidate=asdict(section))
+            for name, section in overrides.items()}
+
+
+def _parse_sections(rows):
+    if not rows:
+        return None
+    overrides = {}
+    for name, height, width, wall in rows:
+        if name in overrides:
+            raise ValueError(f"Duplicate section override for {name!r}")
+        overrides[name] = Section(float(height), float(width), float(wall))
+    return overrides
+
+
 def screen(limits_nm, target_kg=SPEC.payload_kg, margin=SPEC.torque_margin, *,
            tool_mass_kg=0.0, tool_com_m=(0.0, 0.0, 0.0),
-           waypoints=None, interior_samples=0):
-    arm = build_arm()
+           waypoints=None, interior_samples=0, section_overrides=None):
+    """Screen the reference arm and optionally one combination of link sections."""
+    sections = starting_sections()
+    arm = build_arm(sections)
     names = [joint.name for joint in arm.actuated_joints()]
     limits = dict(zip(names, limits_nm, strict=True))
     if waypoints is None:
         waypoints = {"extended": stretched_pose().tolist(), "bent": [0, .5, -1, 0, .5, 0]}
     poses = _sample_poses(arm, waypoints, interior_samples)
     density = get_material(arm.material_id).density_kg_m3
-    result = static_payload_envelope(arm, poses, limits, density, margin=margin,
-                                     target_kg=target_kg,
-                                     tool_mass_kg=tool_mass_kg, tool_com_m=tool_com_m)
+
+    def evaluate(design):
+        envelope = static_payload_envelope(
+            design, poses, limits, density, margin=margin, target_kg=target_kg,
+            tool_mass_kg=tool_mass_kg, tool_com_m=tool_com_m)
+        return dict(link_mass_kg=design.total_mass_kg(density), **asdict(envelope),
+                    target_within_static_limits=envelope.accepts(target_kg))
+
     analysis = "static gravity at two poses" if len(poses) == 2 else "static gravity at sampled poses"
-    return dict(model=arm.name, analysis=analysis, interior_samples=interior_samples,
-                sample_count=len(poses),
-                tool_mass_kg=tool_mass_kg, tool_com_m=list(tool_com_m),
-                margin=margin, limits_nm=limits, poses_rad=poses,
-                **asdict(result), target_within_static_limits=result.accepts(target_kg))
+    report = dict(model=arm.name, analysis=analysis, interior_samples=interior_samples,
+                  sample_count=len(poses), tool_mass_kg=tool_mass_kg, tool_com_m=list(tool_com_m),
+                  margin=margin, limits_nm=limits, poses_rad=poses)
+    if section_overrides is None:
+        return {**report, **evaluate(arm)}
+
+    changes = _section_changes(sections, section_overrides)
+    candidate_arm = build_arm(sections | section_overrides)
+    baseline = evaluate(arm)
+    candidate = evaluate(candidate_arm)
+    before, after = baseline["max_payload_kg"], candidate["max_payload_kg"]
+    required = {row["joint"]: row["required_nm"] for row in baseline["joint_requirements"]}
+    return dict(**report, sections=changes, baseline=baseline, candidate=candidate,
+                delta_link_mass_kg=candidate["link_mass_kg"] - baseline["link_mass_kg"],
+                delta_max_payload_kg=None if before is None or after is None else after - before,
+                delta_required_nm={row["joint"]: row["required_nm"] - required[row["joint"]]
+                                   for row in candidate["joint_requirements"]})
 
 
 if __name__ == "__main__":
@@ -100,11 +147,15 @@ if __name__ == "__main__":
     parser.add_argument("--waypoints", type=Path, help="JSON object of named J1–J6 angles in radians")
     parser.add_argument("--interior-samples", type=int, default=0,
                         help="Equally spaced interior poses per joint-space segment")
+    parser.add_argument("--compare-section", nargs=4, action="append",
+                        metavar=("LINK", "HEIGHT_M", "WIDTH_M", "WALL_M"),
+                        help="Replace one hollow section in the candidate, repeat for other links")
     args = parser.parse_args()
     try:
         waypoints = load_waypoints(args.waypoints) if args.waypoints else None
         result = screen(args.limits_nm, args.target_kg, args.margin,
                         waypoints=waypoints, interior_samples=args.interior_samples,
+                        section_overrides=_parse_sections(args.compare_section),
                         tool_mass_kg=args.tool_mass_kg, tool_com_m=args.tool_com_m)
         print(json.dumps(result, indent=2, allow_nan=False))
     except (OSError, ValueError, OverflowError, RecursionError) as exc:

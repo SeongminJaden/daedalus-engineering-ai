@@ -191,3 +191,40 @@ and K interior samples per segment, the screen evaluates N + (N − 1)K
 poses. K defaults to zero. The screen allows up to 256 total poses and
 64 KiB of input JSON. These sampled static checks exclude inertial loads
 and cannot certify the continuous path between samples.
+
+### Compare hollow link sections
+
+Use `--compare-section LINK HEIGHT_M WIDTH_M WALL_M` once per changed link.
+Each run compares the starting design with one candidate containing all
+specified replacements. The six supported names are `base_column`,
+`upper_arm`, `forearm`, `wrist_roll_body`, `wrist_pitch_body` and
+`tool_flange`. Use positive outer dimensions and a uniform wall thinner
+than half the smaller outer dimension. Python callers can pass
+`section_overrides={"forearm": Section(.07, .05, .002)}` to `screen` using
+[Section](../../projects/manipulator/arm.py).
+
+These commands reduce the 4 mm walls to 2 mm at fixed outer dimensions.
+Each pair uses the same sampled poses, 3 kg target, 1.3 torque multiplier,
+0.5 kg offset gripper, material, link lengths and joint output limits.
+
+```sh
+python -m projects.manipulator.payload --limits-nm 10 30 18 5 8 5 --tool-mass-kg 0.5 --tool-com-m 0.08 0.04 0 --compare-section forearm 0.07 0.05 0.002
+python -m projects.manipulator.payload --limits-nm 10 30 18 5 8 5 --tool-mass-kg 0.5 --tool-com-m 0.08 0.04 0 --compare-section forearm 0.07 0.05 0.002 --compare-section upper_arm 0.08 0.06 0.002
+```
+
+| Design | Link mass (kg) | Static payload bound (kg) | J2 demand change (N·m) | J3 demand change (N·m) |
+| --- | ---: | ---: | ---: | ---: |
+| Starting sections | 2.043955 | 2.499964 | 0 | 0 |
+| Thinner forearm | 1.853105 | 2.538762 | −0.670968 | −0.201290 |
+| Thinner forearm and upper arm | 1.589214 | 2.538762 | −0.995684 | −0.201290 |
+
+The elbow limits all three designs in the extended pose. Removing material
+upstream of the elbow reduces shoulder demand while leaving elbow demand
+unchanged. None of these designs carries the full 3 kg target under the
+specified static limits.
+
+Link mass sums the six prismatic members and excludes the gripper and
+payload. Deltas subtract the baseline from the candidate. Each joint's
+demand uses its own peak over the shared poses. The payload delta is null
+when either upper bound is unbounded or infeasible. Check structural
+strength, buckling and deflection separately before selecting a thinner wall.
