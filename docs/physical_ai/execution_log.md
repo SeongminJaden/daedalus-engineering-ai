@@ -6037,3 +6037,12 @@ with 2 mm walls. At the illustrative 0.300 µm allowance only the 4 mm design
 passed. Peak forearm root normal stress increased from 41.80 to 76.68 kPa.
 These static calculations include tube self-weight and assume rigid joints.
 [Model, joint angles and CLI replay](../../core/assembly/README.md#elastic-shortening-and-extension-of-thin-arm-tubes).
+
+### Job 400 · recover the tray lift decision by mesh connectivity
+
+Ranking exact-coordinate connected patches by projected area restored the
+250 mm level lift on all four downloaded tray floors. Each selected patch
+still included at least 10.285 mm² beyond the nominal footprint. The WEB
+report page showed 11 New issues, 11 empty replies and 52 credits. This
+local control used the archived pair.
+[Measurements and replay](pai-2-compression.md#selecting-a-connected-tray-patch-for-a-level-lift).

@@ -81,3 +81,16 @@ def test_four_wall_model_resolves_both_sides_of_the_box_width():
     narrow, wide = contacts_at_openings(box.vertices, 0, [239.9, 240.1])
     assert narrow["touched_walls"] == ["zmax", "zmin"]
     assert wide["touched_walls"] == []
+
+
+def test_connected_patch_welds_exact_seams_but_preserves_small_gaps():
+    import trimesh
+    from scripts.measure_tray_components import component_footprints
+
+    # The first two triangles share positions but have independent vertex IDs.
+    # The third starts one micrometre beyond the square's right edge.
+    vertices = [(0,0,0), (.001,0,0), (0,0,.001),
+                (.001,0,0), (.001,0,.001), (0,0,.001),
+                (.001001,0,0), (.002001,0,0), (.001001,0,.001)]
+    mesh = trimesh.Trimesh(vertices, [[0,1,2], [3,4,5], [6,7,8]], process=False)
+    assert [patch.area for patch in component_footprints(mesh)] == pytest.approx([1, .5])

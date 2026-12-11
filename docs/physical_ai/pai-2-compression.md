@@ -382,6 +382,26 @@ tests a level pose; it does not simulate lift forces or orientation changes.
 Run `python -m scripts.replay_tray_apertures DIRECTORY` with the geometry
 dependencies and MuJoCo installed. [Per-wall collision results](workcell-web-400-tray-mujoco.json).
 
+#### Selecting a connected tray patch for a level lift
+
+Can a downstream importer recover the intended floor from a named node?
+We joined triangles sharing any identical world-space vertex, including
+duplicates across primitive boundaries, and ranked the connected patches by
+projected XZ area. Each source floor formed one patch. The exported nodes
+contained 30, 13, 13 and 11 patches respectively. Retaining only the largest
+reduced the minimum square opening to 240.021 mm (rounded) for every
+exported floor, so all four cleared the 250 mm test opening. Before this
+local selection, all four failed. The ranking uses no reference footprint.
+
+Clipping the retained patches to the nominal CAD rectangles revealed
+10.285–13.471 mm² outside the intended floor and up to 3.202 mm² uncovered
+inside. A recovered passage decision therefore leaves residual shape error.
+This is an importer-side control on one return. A future service retest
+should still evaluate each complete named node.
+
+Replay with `python -m scripts.measure_tray_components WORKCELL_DIR`.
+[Counts, full-node and selected-patch openings, and projected errors](workcell-web-400-tray-components.json).
+
 If the isolated case recovers, the [original workcell](workcell-web-400.json)
 tests whether recovery carries over to a mixed scene. Its marker was also
 readable at 24 px in the source, giving five eligible views. Its axle
