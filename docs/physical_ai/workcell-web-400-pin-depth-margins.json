@@ -1,0 +1,49 @@
+{
+  "job": 400,
+  "hashes": {
+    "source": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+    "removed_control": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+    "export": "89ed5d99dfe970c26dd88b38ea7765fd3dc024348ec39515360fcddfe9d5b7b1"
+  },
+  "sites": 48,
+  "axial_offsets": 17,
+  "assumption": "finite additive height error; unchanged pixel positions and validity",
+  "minimum_margins": {
+    "source": {
+      "reference_row_mm": {
+        "margin_mm": 19.999990463256843,
+        "site": "pin-00-0",
+        "offset_mm": -4.0
+      },
+      "pin_vote_mm": {
+        "margin_mm": 25.90127421850241,
+        "site": "pin-05-0",
+        "offset_mm": -4.0
+      }
+    },
+    "removed_control": {
+      "reference_row_mm": {
+        "margin_mm": 19.999990463256843,
+        "site": "pin-00-0",
+        "offset_mm": -4.0
+      },
+      "pin_vote_mm": {
+        "margin_mm": 19.999990463256843,
+        "site": "pin-00-0",
+        "offset_mm": -4.0
+      }
+    },
+    "export": {
+      "reference_row_mm": {
+        "margin_mm": 20.03468036651612,
+        "site": "pin-00-0",
+        "offset_mm": -4.0
+      },
+      "pin_vote_mm": {
+        "margin_mm": 20.03468036651612,
+        "site": "pin-00-0",
+        "offset_mm": -4.0
+      }
+    }
+  }
+}

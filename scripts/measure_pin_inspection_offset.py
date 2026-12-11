@@ -11,14 +11,18 @@ from scripts.measure_workcell_pin_depth_map import local_parts
 from scripts.measure_roller_visibility import depth_map
 
 
+REFERENCE_COLUMNS = (6, 7, 8, 9, 38, 39, 40, 41)
+THRESHOLD_M = .760
+
+
 def register_rows(heights, center):
     """Locate the low deck strip on both sides of the pin; abstain on ambiguity."""
     start, end = center - 14, center + 14
     # Four lateral reference columns per side, approximately 8 mm off axis.
-    refs = heights[start:end, [6, 7, 8, 9, 38, 39, 40, 41]]
+    refs = heights[start:end, REFERENCE_COLUMNS]
     if refs.shape != (28, 8) or not np.isfinite(refs).all():
         return None
-    low = np.all(refs <= .760, axis=1)
+    low = np.all(refs <= THRESHOLD_M, axis=1)
     indices = np.flatnonzero(low)
     if (not len(indices) or indices[0] == 0 or indices[-1] == len(low)-1
             or not np.all(np.diff(indices) == 1)):
@@ -26,7 +30,19 @@ def register_rows(heights, center):
     return start + int(np.rint((indices[0] + indices[-1] + 1) / 2))
 
 
-def inspect(directory, register=False):
+def depth_margins(heights, initial, registered):
+    refs = heights[initial-14:initial+14, REFERENCE_COLUMNS]
+    # A reference row is low iff the largest of its eight samples is low.
+    row_margin = np.min(np.abs(refs.max(axis=1) - THRESHOLD_M))
+    roi = heights[registered-2:registered+2, 22:26].ravel()
+    # A strict majority of 16 requires the ninth largest (eighth smallest).
+    decision_margin = abs(np.sort(roi)[7] - THRESHOLD_M)
+    return dict(reference_row_mm=1000 * row_margin, pin_vote_mm=1000 * decision_margin)
+
+
+def inspect(directory, register=False, bounds=False):
+    if bounds and not register:
+        raise ValueError("Depth bounds require registration")
     reference = json.loads((Path(__file__).resolve().parents[1] / "docs/physical_ai"
                             / "workcell-web-400-pin-bank-depth.json").read_text())
     result = dict(job=400, pitch_mm=.5, roi_pixels=[4, 4], threshold_world_y_mm=760,
@@ -38,6 +54,7 @@ def inspect(directory, register=False):
         if digest != reference["hashes"]["source" if key == "removed_control" else key]:
             raise ValueError("Unexpected workcell GLB")
         scene = trimesh.load_scene(path, process=False)
+        witnesses = {}
         offsets = range(-8, 9)
         rows = {k: dict(offset_mm=.5*k, false_present=[], false_absent=[]) for k in offsets}
         if register:
@@ -61,13 +78,20 @@ def inspect(directory, register=False):
                     if center is None:
                         rows[k]["unresolved"].append(site["pin"])
                         continue
+                if bounds:
+                    margins = depth_margins(heights, height // 2 - k, center)
+                    for name, value in margins.items():
+                        if name not in witnesses or value < witnesses[name]["margin_mm"]:
+                            witnesses[name] = dict(margin_mm=value, site=site["pin"], offset_mm=.5*k)
                 roi = heights[center-2:center+2, 22:26]
                 if roi.shape != (4, 4) or not np.isfinite(roi).all():
                     raise ValueError("Inspection region extends beyond valid depth")
-                present = np.count_nonzero(roi > .760) > roi.size / 2
+                present = np.count_nonzero(roi > THRESHOLD_M) > roi.size / 2
                 if present != expected:
                     rows[k]["false_present" if present else "false_absent"].append(site["pin"])
         result[key] = dict(sha256=digest, sites=len(reference["sites"]), offsets=list(rows.values()))
+        if bounds:
+            result[key]["minimum_depth_margins"] = witnesses
     if register:
         result["registration"] = "midpoint of one bounded low deck band, eight lateral reference columns"
     return result
@@ -77,5 +101,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", type=Path)
     parser.add_argument("--register", action="store_true", help="Recenter the ROI on the adjacent deck band")
+    parser.add_argument("--depth-bounds", action="store_true", help="Include bounded-error margins for registered finite depth samples")
     args = parser.parse_args()
-    print(json.dumps(inspect(args.directory, args.register), indent=2, allow_nan=False))
+    print(json.dumps(inspect(args.directory, args.register or args.depth_bounds, args.depth_bounds), indent=2, allow_nan=False))

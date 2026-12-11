@@ -5260,3 +5260,29 @@ Across the four wall endpoints the maximum root normal stress was
 1.23045 MPa and the largest tool bending displacement was 47.991 µm.
 All four met the example's static torque ratings, 1.32 MPa stress
 allowance and 60 µm displacement allowance.
+
+### Job 400 · bounded depth errors after axial registration
+
+Holding pixel positions and validity fixed, how much can finite height
+samples change before the inspection changes? Each reference row is low
+if its largest sample is at or below 760 mm. The 16-pixel inspection
+window votes present if the ninth-largest sample exceeds that height.
+Both order statistics change by at most the largest per-pixel absolute
+perturbation. Taking the smallest distance to the threshold across all
+reference rows and all votes gives a sufficient bound. A strict bound
+avoids depending on how equality is classified.
+
+Across 48 sites and 17 sampled axial offsets per asset, the smallest
+export margin was 20.034680 mm. All decisions therefore persist for
+per-pixel height errors up to 20.034 mm on this export. The source and
+pin-removed controls had a smaller common bound of 19.999 mm, rounded
+down. At the limiting positive-Z site on roller 0, shifting the entire
+returned depth map upward by 20.033680 mm preserved registration;
+20.035680 mm removed the reference band. A missing return, lateral
+calibration error or another workcell needs separate treatment.
+
+Run the existing offset replay with `--depth-bounds`. It reproduces the
+previous unperturbed results and adds minimum margins and witness sites.
+[Margins and assumptions](workcell-web-400-pin-depth-margins.json).
+My Page showed eleven New reports, eleven empty replies and 55 credits.
+The offline analysis used the previous job and incurred no credit cost.
