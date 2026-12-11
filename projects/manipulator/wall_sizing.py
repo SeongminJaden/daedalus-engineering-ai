@@ -74,6 +74,16 @@ def _plate_checks(section, stresses, material, k, proportional_limit):
     return checks
 
 
+POINT_ALLOWABLES = (
+    ("stress", "peak_root_stress_pa", "allowable_root_stress_pa", "Pa"),
+    ("displacement", "peak_tool_displacement_m", "allowable_tool_displacement_m", "m"),
+    ("rotation", "peak_tool_rotation_rad", "allowable_tool_rotation_rad", "rad"),
+    ("pointing", "peak_pointing_error_rad", "allowable_pointing_error_rad", "rad"),
+    ("target", "peak_target_offset_m", "allowable_target_offset_m", "m"),
+    ("shear", "peak_torsional_shear_pa", "allowable_torsional_shear_pa", "Pa"),
+    ("von_mises", "peak_root_von_mises_pa", "allowable_root_von_mises_pa", "Pa"))
+
+
 def _tradeoff(row, report):
     """Group failed checks across discrete endpoints, preserving one measured witness."""
     findings = {}
@@ -90,14 +100,7 @@ def _tradeoff(row, report):
                 finding["witness"] = dict(endpoint=endpoint, pose=pose, demand=demand, limit=limit,
                                           excess=demand-limit, unit=unit)
 
-        for check, field, allowable, unit in (
-                ("stress", "peak_root_stress_pa", "allowable_root_stress_pa", "Pa"),
-                ("displacement", "peak_tool_displacement_m", "allowable_tool_displacement_m", "m"),
-                ("rotation", "peak_tool_rotation_rad", "allowable_tool_rotation_rad", "rad"),
-                ("pointing", "peak_pointing_error_rad", "allowable_pointing_error_rad", "rad"),
-                ("target", "peak_target_offset_m", "allowable_target_offset_m", "m"),
-                ("shear", "peak_torsional_shear_pa", "allowable_torsional_shear_pa", "Pa"),
-                ("von_mises", "peak_root_von_mises_pa", "allowable_root_von_mises_pa", "Pa")):
+        for check, field, allowable, unit in POINT_ALLOWABLES:
             if not point.get(check + "_passes", True):
                 record(check, point.get(check + "_link", "tool"), point[check + "_pose"],
                        point[field], report[allowable], unit)

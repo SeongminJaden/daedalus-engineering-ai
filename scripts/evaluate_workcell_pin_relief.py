@@ -11,7 +11,26 @@ def relief_mm(patches):
     return 1000 * (quartile - low)
 
 
-def evaluate(archive, labels):
+def registration_sweep(export, truth, threshold, pitch_m, trim):
+    """Translate a fixed-size crop within the stored field, at native pitch."""
+    rows, cols = export.shape[-2:]
+    if (rows, cols) != (32, 48):
+        raise ValueError("Registration sweep requires 32 by 48 site images")
+    offsets = []
+    height, width = rows - 2 * trim, cols - 2 * trim
+    for dz in range(-8, 9):
+        for dx in range(-8, 9):
+            # World Z increases opposite to the image row index.
+            top, left = trim - dz, trim + dx
+            patch = export[:, top:top + height, left:left + width]
+            present = relief_mm(patch) > threshold
+            offsets.append(dict(x_px=dx, z_px=dz,
+                                false_positive=int(np.count_nonzero(present & ~truth)),
+                                false_negative=int(np.count_nonzero(~present & truth))))
+    return dict(patch_shape=[height, width], pitch_m=float(pitch_m), offsets=offsets)
+
+
+def evaluate(archive, labels, *, registration=False):
     rows = [json.loads(line) for line in labels.read_text().splitlines()]
     with np.load(archive, allow_pickle=False) as data:
         if data["site"].tolist() != [r["site"] for r in rows]:
@@ -38,11 +57,21 @@ def evaluate(archive, labels):
                                 false_positive=int(sum(prediction & ~truth)),
                                 true_negative=int(sum(~prediction & ~truth)),
                                 false_negative=int(sum(~prediction & truth))))
-    return dict(source_min_mm=positive, removal_max_mm=negative,
-                threshold_mm=threshold, export_results=results)
+        report = dict(source_min_mm=positive, removal_max_mm=negative,
+                      threshold_mm=threshold, export_results=results)
+        if registration:
+            report["registration"] = [registration_sweep(export, truth, threshold, data["pitch_m"], trim)
+                                      for trim in (8, 11, 12)]
+    return report
 
 
 if __name__ == "__main__":
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--registration", action="store_true",
+                        help="Translate three inspection windows in world X and Z")
+    args = parser.parse_args()
     root = Path(__file__).resolve().parents[1] / "docs/physical_ai"
     print(json.dumps(evaluate(root / "workcell-web-400-pin-rasters.npz",
-                              root / "workcell-web-400-pin-retention.jsonl"), indent=2))
+                              root / "workcell-web-400-pin-retention.jsonl",
+                              registration=args.registration), indent=2))

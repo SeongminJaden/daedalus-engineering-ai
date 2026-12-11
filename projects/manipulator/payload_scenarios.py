@@ -4,7 +4,46 @@ import json
 import math
 
 from .payload import load_waypoints
-from .wall_sizing import displacement_point, add_static_arguments, select_walls
+from .wall_sizing import POINT_ALLOWABLES, add_static_arguments, displacement_point, select_walls
+
+
+def _structural_measurements(point, report):
+    for check, field, allowable, unit in POINT_ALLOWABLES:
+        if allowable in report:
+            details = dict(location=point.get(check+"_link", "tool"), pose=point[check+"_pose"])
+            if check == "target":
+                details["standoff_m"] = point["governing_standoff_m"]
+            yield check, point[field], report[allowable], unit, details
+    for group in ("root_normal", "principal"):
+        for mode, allowable in report.get(group+"_allowables_pa", {}).items():
+            check = f"{group}_{mode}"
+            measure = point[check]
+            details = dict(location=measure["link"], pose=measure["pose"], signed_pa=measure["signed_pa"])
+            if "corner" in measure:
+                details["corner"] = measure["corner"]
+            yield check, measure.get("demand_pa", abs(measure["signed_pa"])), allowable, "Pa", details
+    for link, col in point.get("columns", {}).items():
+        if col["status"] == "passes":
+            yield "column_compression", report["buckling_min_factor"]*col["compression_n"], col["model_capacity_n"], "N", dict(
+                location=link, pose=col["pose"], model=col["model_branch"])
+    for face, plate in point.get("root_plates", {}).items():
+        if plate["status"] == "passes":
+            yield "plate_compression", plate["compression_pa"], plate["ideal_critical_pa"], "Pa", dict(location=face, pose=plate["pose"])
+
+
+def _update_structural_margins(margins, row, report, scenario, center):
+    cases = [("target", report["target_kg"], row)]
+    if "reserve_case" in row:
+        cases.append(("reserve", report["reserve_case_payload_kg"], row["reserve_case"]))
+    for case, mass, result in cases:
+        for endpoint, actual in result.get("endpoints", {"nominal": result}).items():
+            for check, demand, allowable, unit, details in _structural_measurements(actual, report):
+                spare = allowable-demand
+                if check not in margins or spare < margins[check]["spare"]:
+                    margins[check] = dict(demand=demand, allowable=allowable, spare=spare, unit=unit,
+                            witness=dict(scenario=scenario, payload_com_m=center, load_case=case, payload_kg=mass,
+                                         endpoint=endpoint, upper_wall_m=actual["upper_wall_m"],
+                                         forearm_wall_m=actual["forearm_wall_m"], **details))
 
 
 def compare_scenarios(scenarios, *, export_directory=None, **options):
@@ -21,13 +60,16 @@ def compare_scenarios(scenarios, *, export_directory=None, **options):
         centers[name] = list(xyz)
 
     candidates = {}
+    margins = {}
     for name, xyz in centers.items():
         report = select_walls(**options, payload_com_m=xyz)
         for row, summary in zip(report["candidates"], report["tradeoffs"], strict=True):
             gauges = (row["upper_wall_m"], row["forearm_wall_m"])
             item = candidates.setdefault(gauges, dict(upper_wall_m=gauges[0], forearm_wall_m=gauges[1],
                     arm_link_mass_kg=row["arm_link_mass_kg"], failed_scenarios={}, worst_displacement_m=None))
-            if not row["passes"]:
+            if row["passes"]:
+                _update_structural_margins(margins.setdefault(gauges, {}), row, report, name, xyz)
+            else:
                 item["failed_scenarios"][name] = summary["findings"]
             point = displacement_point(row, report["target_kg"], report.get("required_reserve_kg", 0.))
             if item["worst_displacement_m"] is None or point["worst_displacement_m"] > item["worst_displacement_m"]:
@@ -41,6 +83,8 @@ def compare_scenarios(scenarios, *, export_directory=None, **options):
         return (row["worst_displacement_m"], *group) if objective == "min-worst-displacement" else group
 
     selected = min(common, key=rank, default=None)
+    if selected is not None:
+        selected["structural_margins"] = margins[selected["upper_wall_m"], selected["forearm_wall_m"]]
     scope = {k: v for k, v in report.items() if k not in (
         "selected", "candidates", "tradeoffs", "mass_displacement_frontier", "qualified_by_mass",
         "selection_result", "payload_com_m", "link_mass_budget")}
@@ -66,6 +110,7 @@ def compare_scenarios(scenarios, *, export_directory=None, **options):
                 cases[name]["reserve_endpoints"] = reserve.get("endpoints", {"nominal":reserve})
         stock = {k:selected[k] for k in ("upper_wall_m", "forearm_wall_m", "arm_link_mass_kg")}
         handoff = dict(**stock, passes=True, scenario_qualification=dict(scope=scope, cases=cases,
+                       structural_margins=selected["structural_margins"],
                        worst_displacement_m=selected["worst_displacement_m"],
                        displacement_witness=selected["displacement_witness"]))
         if objective == "min-worst-displacement":

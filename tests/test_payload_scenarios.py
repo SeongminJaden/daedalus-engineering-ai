@@ -73,6 +73,7 @@ def test_common_design_export_records_selected_solids_and_every_load_case(tmp_pa
         mass = float(urdf.find(f"./link[@name='{link}']/inertial/mass").get("value"))
         assert part["step_readback"]["mass_kg"] == pytest.approx(mass)
     evidence = manifest["payload_scenario_qualification"]
+    assert evidence["structural_margins"] == selected["structural_margins"]
     assert evidence["scope"]["reserve_case_payload_kg"] == 3.2
     assert evidence["cases"].keys() == {"centered","forward"}
     for name, xyz in CASES:
@@ -105,3 +106,38 @@ def test_stale_scenario_stock_is_rejected_before_publishing(tmp_path):
     with pytest.raises(ValueError, match="differs from selected stock"):
         export_selected(chosen | {"scenario_qualification":assessment}, tmp_path / "stale")
     assert not (tmp_path / "stale").exists()
+
+
+def test_common_structural_margins_use_separate_measured_witnesses_per_limit():
+    opts = OPTIONS | dict(upper_walls_m=[.004],forearm_walls_m=[.003],stress_limit_pa=2e6,tool_limit_m=80e-6,
+                          required_reserve_kg=.2,wall_undersize_m=(.0001,.0001),root_compression_limit_pa=2e6,
+                          principal_tension_limit_pa=3e6, torsional_shear_limit_pa=1e7)
+    margins = compare_scenarios(CASES + [("side",[0,0,.08])], **opts)["selected"]["structural_margins"]
+    assert margins["shear"]["witness"]["scenario"] == "side"
+    assert margins["shear"]["demand"] == pytest.approx(136958.5723)
+    assert set(margins) == {"stress","displacement","principal_tension","root_normal_compression","shear"}
+    stress, displacement = margins["stress"], margins["displacement"]
+    assert stress["spare"] == pytest.approx(628448.4261)
+    assert displacement["spare"] == pytest.approx(21.61164967e-6)
+    assert stress["witness"]["endpoint"] == "forearm_reduced"
+    assert displacement["witness"]["endpoint"] == "both_reduced"
+    assert all(m["spare"] == pytest.approx(m["allowable"]-m["demand"]) for m in margins.values())
+    for measurement in (stress, displacement):
+        assert measurement["witness"]["load_case"] == "reserve" and measurement["witness"]["scenario"] == "forward"
+    # Independently rerun the actual physical geometry and point load named by the witness.
+    w = stress["witness"]
+    single = select_walls(**(opts | dict(upper_walls_m=[w["upper_wall_m"]], forearm_walls_m=[w["forearm_wall_m"]],
+                         wall_undersize_m=(0,0), required_reserve_kg=0, target_kg=w["payload_kg"],
+                         payload_com_m=w["payload_com_m"])))
+    assert single["selected"]["peak_root_stress_pa"] == pytest.approx(stress["demand"])
+
+
+def test_margin_ignores_unloaded_column_without_an_applicable_capacity():
+    from projects.manipulator.payload_scenarios import _structural_measurements
+    point = dict(columns={"upper_arm":{"status":"no_compression"},
+                          "forearm":{"status":"passes","compression_n":10,"model_capacity_n":125,"pose":"up","model_branch":"johnson"}},
+                 root_plates={"upper_arm:+z":{"status":"no_compression"},
+                              "forearm:+z":{"status":"passes","compression_pa":50,"ideal_critical_pa":90,"pose":"up"}})
+    cols, plate = _structural_measurements(point, {"buckling_min_factor":2})
+    assert cols[:4] == ("column_compression",20,125,"N")
+    assert cols[4]["model"] == "johnson" and plate[:4] == ("plate_compression",50,90,"Pa")

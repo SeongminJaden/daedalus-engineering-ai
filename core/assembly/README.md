@@ -1631,3 +1631,31 @@ If no gauge pair passes every location, the export exits with code 2 and
 prints the comparison findings without publishing a directory. The destination
 must be new. This command exports the stock and kinematic model; a posed STEP
 or swept collision assessment requires the separate posed workflow.
+
+#### Structural headroom for the common stock
+
+`selected.structural_margins` identifies the smallest allowable-minus-demand
+value for each enabled structural measure, in its native units. The comparison
+searches every named payload center, target and reserve load, wall endpoint and
+sampled pose. Each measure retains its own witness. Pose qualification and
+static actuator ratings continue to use the same load model. Exported common
+stock carries these margins under `payload_scenario_qualification`.
+
+To reproduce the margins for 4/3 mm stock, run the two-center example with
+`--upper-walls-m .004 --forearm-walls-m .003 --stress-limit-pa 2000000
+--tool-limit-m .000080 --required-reserve-kg .2 --wall-undersize-m .0001 .0001`.
+Both limits are closest at the extended pose with the forward center and 3.2 kg payload.
+
+| Measure | Governing wall condition | Demand | Allowable | Spare |
+| --- | --- | ---: | ---: | ---: |
+| Forearm root stress | Forearm reduced | 1.371552 MPa | 2 MPa | 0.628448 MPa |
+| Tool displacement | Both reduced | 58.388 µm | 80 µm | 21.612 µm |
+
+Adding `--scenario side 0 0 .08 --torsional-shear-limit-pa 10000000` makes
+the lateral center govern shear at 0.136959 MPa while the forward center
+continues to govern root stress and displacement. Optional angular, standoff,
+shear, equivalent stress and directional stress checks use their configured limits. Column compression compares factored load
+with modeled capacity in newtons; root plate compression uses pascals. These
+buckling margins require an applicable compressed member or face. A wholly
+unloaded check has no governing compression margin. Each spare applies to its
+reported quantity and does not represent additional payload in kilograms.

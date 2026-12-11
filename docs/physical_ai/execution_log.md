@@ -5698,3 +5698,25 @@ qualification for each specified centre. At 3 kg, peak displacement was
 The 1.950297 kg value is the total for the six moving links. These
 calculations do not include a hardware load test.
 [Export command and manifest](../../core/assembly/README.md#exporting-the-stock-common-to-all-payload-locations).
+
+### Job 400 · positioning tolerance of the local pin inspector
+
+Translated each of three fixed crops at identical world X and Z offsets
+across 48 sites in the archived rasters. The 16 × 32 crop classified every
+site correctly at all 289 offsets within ±4 mm per axis; the 10 × 26
+crop did so at 185 and the 8 × 24 crop at 139. In the 10 × 26 crop,
+a 0.5 mm axial shift in either direction missed one retained pin.
+This offline study changes inspection coordinates on the same service output.
+My Page showed eleven New issues, no replies and 52 credits. No upload.
+[Method and replay](dataset.md#positioning-error-at-fixed-inspection-size).
+
+### Robot design · distinct governing loads for stress, displacement and shear
+
+With 4/3 mm nominal walls, 0.1 mm wall undersize and 3.2 kg reserve-case
+payload, the extended pose governed three different checks. Forearm root
+stress reached 1.371552 MPa against 2 MPa at the forward centre with only
+the forearm undersized. Tool displacement reached 58.388 µm against 80 µm
+with both walls undersized at the forward centre. Torsional shear instead
+peaked at 0.136959 MPa with the lateral centre and only the forearm
+undersized. All three values are static estimates at the specified cases.
+[Reproduction and margin definitions](../../core/assembly/README.md#structural-headroom-for-the-common-stock).

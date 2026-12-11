@@ -56,3 +56,18 @@ def test_relief_detector_replays_crop_failure_and_cancels_height_offset():
         assert (row["true_negative"], row["false_positive"]) == (44, 0)
     patch = np.arange(48).reshape(1, 6, 8) * 0.001
     np.testing.assert_allclose(relief_mm(patch), relief_mm(patch + 3.2))
+
+
+def test_shifted_windows_use_common_grid_and_world_z_direction():
+    from scripts.evaluate_workcell_pin_relief import evaluate
+
+    report = evaluate(DATA / "workcell-web-400-pin-rasters.npz",
+                      DATA / "workcell-web-400-pin-retention.jsonl", registration=True)
+    for group, expected in zip(report["registration"], [289, 185, 139], strict=True):
+        positions = {(r["x_px"], r["z_px"]): (r["false_positive"], r["false_negative"])
+                     for r in group["offsets"]}
+        assert positions.keys() == {(x, z) for x in range(-8, 9) for z in range(-8, 9)}
+        assert sum(pair == (0, 0) for pair in positions.values()) == expected
+        if group["patch_shape"] == [10, 26]:
+            assert positions[-2, 4] == (0, 1)
+            assert positions[-2, -4] == (0, 0)

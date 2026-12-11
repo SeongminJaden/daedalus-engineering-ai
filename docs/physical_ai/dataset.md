@@ -106,6 +106,26 @@ surfaces included in the crop. This exploratory result uses the same scene
 for method development and evaluation, with ideal heights and known site
 coordinates. It provides no estimate of accuracy on a new scene.
 
+#### Positioning error at fixed inspection size
+
+The `--registration` option translates each crop across the same 17 × 17
+grid in X and Z. Both axes span −4 to +4 mm in 0.5 mm steps. Each
+translation applies to all 48 sites. The source-calibrated 22.753 mm
+threshold, heights and section labels stay fixed.
+
+| Patch (rows × columns) | Offsets with all 48 sites correct | Centred retained pins detected |
+| --- | ---: | ---: |
+| 16 × 32 | 289 / 289 | 4 / 4 |
+| 10 × 26 | 185 / 289 | 4 / 4 |
+| 8 × 24 | 139 / 289 | 0 / 4 |
+
+For the 10 × 26 patch, a half-millimetre displacement along Z in either
+direction missed one of the four pins. The 16 × 32 patch tolerated every
+tested displacement. These counts enumerate correlated windows from one
+workcell, so they do not estimate a camera's success probability. The
+experiment tests integer translations within existing overhead images;
+camera rotation, subpixel interpolation and sensor noise remain unmeasured.
+
 ## Initial sampling budget
 
 - Thirteen families × five parameter sets = **65 unique CAD assets**.
