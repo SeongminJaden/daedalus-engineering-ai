@@ -4175,3 +4175,34 @@ These results apply to parallel axes and sampled heights. To test the
 admitted positions through the full bore, check the saved witness axes
 against faces between the three section planes. The archived WEB result
 supplied all inputs. This calculation used no additional credits.
+
+## Continuous bore clearance in WEB job 400 — 2026-12-11 KST
+
+We held each of the ten previously admitted WEB axes fixed at its measured
+XZ offset. Over the continuous interval from 0.749 to 0.784 m, all ten
+admitted the 9.8 mm radius. Extending the calculation to the nominal
+straight bore between its two chamfers (0.747 to 0.786 m) left four
+admitted axes, at indices 0, 4, 6 and 17. The other six fixed axes fell
+short by 3.50 to 14.91 µm radially. Five limiting points lay within
+0.022 mm of the lower slab boundary. The sixth lay 0.114 mm from the upper
+boundary. All ten identical XZ axes admitted the gauge in the source.
+
+| Geometry and interval | Minimum radius across the ten axes (mm) | Maximum (mm) |
+| --- | ---: | ---: |
+| Source, nominal straight bore | 9.893845 | 9.977697 |
+| WEB export, original sampling span | 9.809142 | 9.834735 |
+| WEB export, nominal straight bore | 9.785094 | 9.819871 |
+
+We clipped triangles to the slab and minimized XZ distance to the fixed
+axis over each projected polygon. Calculations included interior crossings,
+original edges and the new edges introduced by clipping. A 20 mm half-width
+spatial filter exceeded each measured clearance. An independent barycentric
+check placed all 30 limiting points inside their reported triangles.
+Run `python -m scripts.measure_workcell_depth artifacts/beta/complex-workcell-001`
+to reproduce the [axis positions, face indices and limiting points](workcell-web-400-depth.json).
+
+The six interfering axes came from a search at the three sampled heights.
+Their bushings may admit a different XZ offset. A subsequent search could
+optimize each fixed vertical axis over the full 39 mm slab. These static
+mesh measurements omit the end chamfers, gauge tilt, loading and contact
+deformation. No WEB credits were used.
