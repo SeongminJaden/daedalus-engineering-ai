@@ -327,3 +327,20 @@ nominal axis to its contour boundary was 5.9486–5.9487 mm. The WEB export
 produced 12 matches, spanning 5.6656–5.9091 mm. This distance reflects both
 shape and axis displacement. An open trace cannot count as an enclosing
 profile. The check measures only the six specified planes.
+
+On the full workcell, distinguish a surviving pin outline from a pin that
+also meets a radial dimension requirement. Run the profile command with
+`--radial-band-mm 5.75 6.25` on both meshes. The nominal source radius is
+6 mm. The ±0.25 mm band is an analyst-selected screening condition for
+this fixture. Each site must have exactly one enclosing contour at all
+three stations, and its entire boundary must lie in the annulus about
+the nominal axis. The lower bound uses distances to polygon edges and
+the upper bound uses distances to vertices. This criterion combines
+axis displacement and shape error. It samples three planes per pin.
+
+All 48 source sites passed. Four WEB sites retained enclosing contours,
+but none passed the radial band. Across those four sites the smallest
+boundary radius was 5.666 mm and the largest was 6.511 mm. The separately
+decoded WEB geometry gave the same extrema. An optimizer change can thus
+restore the count of visible pins while leaving a dimensional error.
+[Per-pin extrema, asset hashes and bank results](workcell-web-400-pin-radial-band.json).

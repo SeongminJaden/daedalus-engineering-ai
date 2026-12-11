@@ -42,3 +42,20 @@ def stock_clearance(shapes, arm):
     return dict(contact_tolerance_m=CONTACT_TOL_M, overlap_volume_tolerance_m3=VOLUME_TOL_M3,
                 min_distance_m=closest, closest_pairs=[pair["links"] for pair in pairs
                 if pair["distance_m"] <= closest + CONTACT_TOL_M], pairs=pairs)
+
+
+class StockClearanceRejected(ValueError):
+    def __init__(self, assessment):
+        self.assessment = assessment
+        a, b = assessment["closest_pairs"][0]
+        super().__init__(f"Nominal stock clearance rejected: {a} / {b}, "
+                         f"minimum {assessment['measured_min_m']:.9g} m, "
+                         f"required {assessment['required_min_m']:.9g} m")
+
+
+def assess_clearance(measured, required_m):
+    """Require physical separation and an inclusive distance threshold in metres."""
+    failures = [p for p in measured["pairs"] if p["status"] != "separated" or p["distance_m"] < required_m]
+    return dict(passes=not failures, required_min_m=required_m, measured_min_m=measured["min_distance_m"],
+                spare_m=measured["min_distance_m"]-required_m, closest_pairs=measured["closest_pairs"],
+                contact_tolerance_m=measured["contact_tolerance_m"], failed_pairs=failures)

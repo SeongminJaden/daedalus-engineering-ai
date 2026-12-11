@@ -487,6 +487,8 @@ if __name__ == "__main__":
                         help="Also export posed assembly STEP at J1 through J6 angles in radians")
     parser.add_argument("--qualify-export-pose", action="store_true",
                         help="Include the export pose in static catalog selection and save its endpoint checks")
+    parser.add_argument("--min-stock-clearance-m", type=float,
+                        help="Require each non-adjacent pair to be separated and meet this nominal posed gap")
     args = parser.parse_args()
     try:
         if args.waypoints:
@@ -494,6 +496,9 @@ if __name__ == "__main__":
         export_directory = vars(args).pop("export_selected")
         pose = vars(args).pop("export_pose_rad")
         qualify = vars(args).pop("qualify_export_pose")
+        clearance = vars(args).pop("min_stock_clearance_m")
+        if clearance is not None and (pose is None or not math.isfinite(clearance) or clearance < 0):
+            parser.error("--min-stock-clearance-m requires --export-pose-rad and a finite nonnegative value")
         if qualify and pose is None:
             parser.error("--qualify-export-pose requires --export-pose-rad")
         if pose is not None and not export_directory:
@@ -504,8 +509,17 @@ if __name__ == "__main__":
             if report["selected"] is None:
                 print(json.dumps(report, indent=2, allow_nan=False))
                 parser.exit(2, "No qualifying design across the selection poses; no bundle written.\n")
-            export_selected(report["selected"], export_directory, pose_rad=pose,
-                            qualification=report.get("export_pose_qualification"))
+            from .stock_clearance import StockClearanceRejected
+            try:
+                bundle = export_selected(report["selected"], export_directory, pose_rad=pose,
+                                         qualification=report.get("export_pose_qualification"),
+                                         min_stock_clearance_m=clearance)
+            except StockClearanceRejected as exc:
+                report["export_clearance_acceptance"] = exc.assessment
+                print(json.dumps(report, indent=2, allow_nan=False))
+                parser.exit(2, f"{exc}\n")
+            if clearance is not None:
+                report["export_clearance_acceptance"] = bundle["posed_assembly"]["stock_clearance"]["acceptance"]
             report["export_directory"] = export_directory
         print(json.dumps(report, indent=2, allow_nan=False))
     except (OSError, ValueError, OverflowError, ModuleNotFoundError) as exc:

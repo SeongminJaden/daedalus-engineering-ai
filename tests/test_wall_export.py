@@ -22,7 +22,7 @@ def test_wall_export_cli_matches_nominal_geometry_and_simulation_mass(tmp_path):
         "--forearm-walls-m", ".003", "--wall-undersize-m", ".0002", ".0002",
         "--limits-nm", "10", "32", "21", "5", "8", "5", "--target-kg", "3", "--tool-mass-kg", ".5",
         "--tool-com-m", ".08", ".04", "0", "--stress-limit-pa", "1320000", "--tool-limit-m", ".000060",
-        "--export-selected", str(dest), "--export-pose-rad", ".3", ".4", "-.8", ".2", ".5", "-.3", "--qualify-export-pose"])
+        "--export-selected", str(dest), "--export-pose-rad", ".3", ".4", "-.8", ".2", ".5", "-.3", "--qualify-export-pose", "--min-stock-clearance-m", ".060"])
     chosen = json.loads(result)["selected"]
     doc = json.loads((dest / "manifest.json").read_text())
     urdf = ET.parse(dest / doc["urdf"])
@@ -51,6 +51,8 @@ def test_wall_export_cli_matches_nominal_geometry_and_simulation_mass(tmp_path):
             _check_mass_properties(dest / part["file"], inertial, doc["density_kg_m3"], kernel)
     posed = doc["posed_assembly"]
     clearance = posed["stock_clearance"]
+    assert clearance["acceptance"]["passes"] and clearance["acceptance"]["spare_m"] == pytest.approx(.008514362)
+    assert clearance["acceptance"] == json.loads(result)["export_clearance_acceptance"]
     assert len(clearance["pairs"]) == 10
     assert clearance["closest_pairs"] == [["wrist_roll_body", "tool_flange"]]
     assert clearance["min_distance_m"] == pytest.approx(.068514362)
@@ -132,3 +134,38 @@ def test_stock_distance_excludes_the_empty_cavity_and_distinguishes_touch_and_ov
     overlap = _measure(block, box(9,0,0,10,10,10))
     assert overlap["status"] == "overlap" and overlap["distance_m"] == 0
     assert overlap["overlap_volume_m3"] == pytest.approx(100e-9)
+
+
+def test_clearance_gate_rejects_contact_at_zero_and_admits_exact_positive_boundary():
+    from projects.manipulator.stock_clearance import assess_clearance
+    measured = dict(min_distance_m=.01, contact_tolerance_m=1e-8, closest_pairs=[["a", "c"]],
+                    pairs=[dict(links=["a", "c"], distance_m=.01, status="separated")])
+    assert assess_clearance(measured, .01)["passes"]
+    assert not assess_clearance(measured, .010001)["passes"]
+    for status in ("within_contact_tolerance", "overlap"):
+        measured["min_distance_m"] = 0
+        measured["pairs"][0].update(distance_m=0., status=status)
+        assert not assess_clearance(measured, 0)["passes"]
+
+
+def test_clearance_gate_cli_withholds_rejected_bundle(tmp_path):
+    if find_kernel() is None:
+        pytest.skip("optional CAD kernel required")
+    dest = tmp_path / "bundle"
+    cmd = [sys.executable, "-m", "projects.manipulator.wall_sizing", "--upper-walls-m", ".004",
+           "--forearm-walls-m", ".003", "--limits-nm", *(["100"]*6), "--stress-limit-pa", "1e8",
+           "--tool-limit-m", ".1", "--export-selected", str(dest), "--export-pose-rad", "0", "-1.4",
+           "-2.2", "0", "0", "0", "--min-stock-clearance-m", "0"]
+    run = subprocess.run(cmd, capture_output=True, text=True)
+    assert run.returncode == 2 and list(tmp_path.iterdir()) == []
+    failure = json.loads(run.stdout)["export_clearance_acceptance"]
+    pair = next(p for p in failure["failed_pairs"] if p["links"] == ["base_column", "forearm"])
+    assert not failure["passes"] and pair["status"] == "overlap"
+    assert pair["overlap_volume_m3"] == pytest.approx(950.696e-9, rel=1e-5)
+
+
+@pytest.mark.parametrize("threshold,pose", [(0, None), (-1,[0]*6), (float("nan"),[0]*6), (float("inf"),[0]*6)])
+def test_clearance_gate_rejects_invalid_inputs_before_writing(tmp_path, threshold, pose):
+    with pytest.raises(ValueError, match="finite nonnegative"):
+        export_selected({"passes": True}, tmp_path / "arm", pose_rad=pose, min_stock_clearance_m=threshold)
+    assert list(tmp_path.iterdir()) == []

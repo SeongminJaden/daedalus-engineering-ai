@@ -5324,3 +5324,24 @@ between the base and forearm. The manifest records a nearest-point pair
 and common volume for each checked pair. This rigid, single-pose check
 complements the load-case stress and deflection calculations.
 [Model scope and reproduction](../../core/assembly/README.md#non-adjacent-stock-clearance-at-the-exported-pose).
+
+### Job 400 · radial accuracy of the four surviving axle pins
+
+At the six frozen axial sections we measured both radial extremes of each
+closed contour about its nominal axis. All 48 original pins met the chosen
+5.75–6.25 mm band at all three stations on their side. Of the four returned
+pin outlines still identifiable by enclosure, zero met that band. Across
+the four, the extrema reached 5.666 and 6.511 mm. A separate decode of the
+same return reproduced both extrema. This screen measures nominal geometry
+in the GLB. The tolerance is an experimental choice. My Page showed eleven
+New reports with empty replies and 55 credits. No additional job was run.
+[Measurement and repeat procedure](pai-2-compression.md#retesting-the-two-reported-job-400-failures).
+
+### Robot design · clearance as a condition for CAD handoff
+
+The posed STEP exporter accepts a minimum nominal stock clearance. For
+the 4/3 mm example, a 60 mm threshold passed by 8.514 mm. At 70 mm two
+pairs failed, and the exporter reported the affected pairs and their
+witness points without publishing a bundle. Zero still requires separated
+solids. The condition applies to the rigid stock at the specified pose.
+[Usage and model scope](../../core/assembly/README.md#non-adjacent-stock-clearance-at-the-exported-pose).

@@ -1294,3 +1294,19 @@ an observation in the manifest, separate from static load qualification. These
 measurements cover nominal, rigid stock at one pose. Neighboring joint
 interfaces, motors, fasteners, tooling, cables, elastic deflection and swept
 motion between poses are outside the measured geometry.
+
+To use the CAD measurement as an export acceptance criterion, add
+`--min-stock-clearance-m .060` to the posed export command. Every measured pair
+must be separated and have a gap at least as large as the requested value.
+At the example pose, a 60 mm requirement leaves 8.51436 mm spare. A 70 mm
+requirement rejects two pairs: wrist roll body / tool flange and forearm /
+wrist pitch body. The minimum gap misses the target by 1.48564 mm. Even a zero
+requirement rejects contact within the model tolerance and positive-volume
+overlap. Omitting the flag keeps clearance observational.
+
+The selector ranks tubes with the configured static checks. The CAD criterion
+then applies to the selected nominal design at the export pose. On rejection
+the CLI exits with code 2 and prints `export_clearance_acceptance` in its JSON
+report, with failed pairs, witness points and overlap volumes. The bundle stays
+unpublished. On success the same assessment is available in the manifest under
+`posed_assembly.stock_clearance.acceptance`.

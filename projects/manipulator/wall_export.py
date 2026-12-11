@@ -16,7 +16,7 @@ from geometry.cad_export.hollow_rect import export_step, import_step
 from geometry.cad_export.kernel import require_kernel
 from physics.dynamics.inertia import link_inertia
 from .arm import build_arm, starting_sections
-from .stock_clearance import stock_clearance
+from .stock_clearance import StockClearanceRejected, assess_clearance, stock_clearance
 
 
 def _mass_properties(shape, density):
@@ -85,10 +85,13 @@ def _posed_step(bundle, arm, q, density, kernel):
                 stock_clearance=stock_clearance(shapes, arm))
 
 
-def export_selected(selected, directory, *, pose_rad=None, qualification=None):
+def export_selected(selected, directory, *, pose_rad=None, qualification=None, min_stock_clearance_m=None):
     """Publish a new bundle after both solids and the URDF have been written."""
     if selected is None or not selected["passes"]:
         raise ValueError("No qualifying wall pair to export")
+    if min_stock_clearance_m is not None:
+        if pose_rad is None or not math.isfinite(min_stock_clearance_m) or min_stock_clearance_m < 0:
+            raise ValueError("Minimum stock clearance needs a pose and a finite nonnegative threshold in metres")
     dest = Path(directory)
     if dest.exists():
         raise FileExistsError(f"Export directory already exists: {dest}")
@@ -140,6 +143,12 @@ def export_selected(selected, directory, *, pose_rad=None, qualification=None):
                         density_kg_m3=density, arm_link_mass_kg=arm.total_mass_kg(density), parts=parts)
         if pose_rad is not None:
             manifest["posed_assembly"] = _posed_step(bundle, arm, pose_rad, density, kernel)
+            if min_stock_clearance_m is not None:
+                clearance = manifest["posed_assembly"]["stock_clearance"]
+                assessment = assess_clearance(clearance, min_stock_clearance_m)
+                if not assessment["passes"]:
+                    raise StockClearanceRejected(assessment)
+                clearance["acceptance"] = assessment
             manifest["posed_assembly"]["qualification"] = qualification or {"status": "geometry_only"}
         (bundle / "manifest.json").write_text(json.dumps(manifest, indent=2, allow_nan=False) + "\n")
         bundle.rename(dest)

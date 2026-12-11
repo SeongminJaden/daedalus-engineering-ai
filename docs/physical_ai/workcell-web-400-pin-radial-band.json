@@ -1,0 +1,107 @@
+{
+  "job": 400,
+  "radial_band_mm": [
+    5.75,
+    6.25
+  ],
+  "assets": {
+    "workcell.glb": {
+      "sha256": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+      "matched_sections": 144,
+      "minimum_inner_mm": 5.948614676583218,
+      "maximum_outer_mm": 6.000041961738134,
+      "passing_all_stations": {
+        "+Z": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23
+        ],
+        "-Z": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23
+        ]
+      }
+    },
+    "workcell_glb.low.glb": {
+      "sha256": "89ed5d99dfe970c26dd88b38ea7765fd3dc024348ec39515360fcddfe9d5b7b1",
+      "matched_sections": 12,
+      "minimum_inner_mm": 5.665598630498468,
+      "maximum_outer_mm": 6.511030271878626,
+      "passing_all_stations": {
+        "+Z": [],
+        "-Z": []
+      }
+    },
+    "decoded.glb": {
+      "sha256": "37e6db59740c0376ad0824230ffd6ae00113530ef4f37d8edb8c2a03b02629cb",
+      "matched_sections": 12,
+      "minimum_inner_mm": 5.665598630498468,
+      "maximum_outer_mm": 6.511030271878626,
+      "passing_all_stations": {
+        "+Z": [],
+        "-Z": []
+      }
+    }
+  },
+  "export_extents_across_sampled_sections_mm": {
+    "pin-12-1": [
+      5.706431461692912,
+      6.395317097076204
+    ],
+    "pin-13-1": [
+      5.665598630498468,
+      6.361245666361713
+    ],
+    "pin-17-1": [
+      5.722013646997327,
+      6.511030271878626
+    ],
+    "pin-23-1": [
+      5.852726117190031,
+      6.418515703499487
+    ]
+  }
+}
