@@ -194,3 +194,50 @@ def test_angled_tool_local_tcp_matches_direct_fk():
 def test_invalid_tcp_coordinates(tcp):
     with pytest.raises(ValueError,match="TCP"):
         compare_gearboxes(CASES, **STOCK, **MOTOR, gearboxes=[("B",50,.82)], backlash_tcp_m=tcp)
+
+
+def test_backlash_pointing_gate_coaxial_and_transverse():
+    opts = STOCK | (MOTOR | dict(joint="j6_tool_roll"))
+    r = compare_gearboxes(CASES, **opts, gearboxes=[("col",-20,.75),("across",-20,.75)],
+                          gearbox_pointing_checks=[("col",.01,-2,0,0,0.),("across",.01,0,3,0,.003)],
+                          gearbox_backlash_checks=[("across",.01,0.)])
+    col, across = r["options"]
+    assert r["feasible_options"] == ["col"]
+    assert col["backlash"]["pointing"]["centered_axis_error_rad"] == 0
+    assert "centered_tool_error_m" not in col["backlash"]
+    assert across["backlash"]["position_passes"] and not across["backlash"]["passes"]
+    p = across["backlash"]["pointing"]
+    assert p["centered_axis_error_rad"] == pytest.approx(.005)
+    assert p["tool_local_direction"] == [0,1,0] and p["spare_rad"] == pytest.approx(-.002)
+
+
+def test_backlash_pointing_oblique_pose_witness_by_independent_fk():
+    import math
+    import numpy as np
+    from core.assembly.kinematics import forward_kinematics
+    from projects.manipulator.arm import build_arm
+    from projects.manipulator.gearbox_catalog import _backlash_error
+    poses = {"straight":[0]*6,"fold":[.2,.4,1.1,.3,-.6,.7]}
+    direction = [1/3,2/3,2/3]
+    span = .87
+    arm = build_arm()
+    errors = {}
+    for name,q in poses.items():
+        central = forward_kinematics(arm,q).tool[:3,:3] @ direction
+        for sign in (-1,1):
+            moved = q.copy()
+            moved[1] += sign*span/2
+            flank = forward_kinematics(arm,moved).tool[:3,:3] @ direction
+            errors[name,sign] = math.atan2(np.linalg.norm(np.cross(central,flank)),np.dot(central,flank))
+    p = _backlash_error("j2_shoulder",poses,span,None,pointing=(direction,1))["pointing"]
+    assert p["governing_pose"] == max(errors,key=errors.get)[0]
+    for sign in (-1,1):
+        assert p["centered_axis_error_rad"] == pytest.approx(errors[p["governing_pose"],sign],abs=1e-14)
+
+
+@pytest.mark.parametrize("row",[("unknown",.01,1,0,0,.1),("B",.01,0,0,0,.1),
+                                ("B",.01,float("nan"),1,0,.1),("B",.01,1,0,0,-.1),("B",.02,1,0,0,.1)])
+def test_backlash_pointing_validation(row):
+    with pytest.raises(ValueError,match="Pointing|pointing"):
+        compare_gearboxes(CASES, **STOCK, **MOTOR, gearboxes=[("B",50,.82)],
+                          gearbox_backlash_checks=[("B",.01,.001)], gearbox_pointing_checks=[row])

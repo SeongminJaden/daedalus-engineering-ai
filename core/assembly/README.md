@@ -1921,3 +1921,30 @@ the origin has zero translation and passes the 0.150 mm allowance. Placing
 the TCP 40 mm along local y gives a centered error of **0.200 mm**, exceeding
 the same allowance by **0.050 mm**. Removing the TCP option reproduces the
 origin result for the same drive and loads.
+
+#### Directional pointing error from gearbox backlash
+
+Use `--gearbox-pointing NAME FULL_SPAN_RAD UX UY UZ MAX_ERROR_RAD` to check
+the centered angular displacement of a tool-local direction. The program
+normalizes the direction and finds the governing sampled pose. If α is the
+angle from the joint axis to the tool direction and β is the total output
+free play, the maximum centered pointing error is
+`2 asin(|sin α| sin(β/4))`. A rotation about the chosen tool direction
+preserves its pointing even when the tool frame rolls.
+
+```sh
+python -m projects.manipulator.gearbox_catalog --joint j6_tool_roll \
+  --gearbox axial -20 .75 --gearbox radial -20 .75 \
+  --gearbox-pointing axial .010 1 0 0 .003 --gearbox-pointing radial .010 0 1 0 .003 \
+  --motor-rating-nm .87 --joint-speed-rad-s 2 --motor-limit-rad-s 101 \
+  --upper-walls-m .004 --forearm-walls-m .004 --limits-nm 10 40 30 10 15 10 \
+  --stress-limit-pa 2000000 --tool-limit-m .000080 --target-kg 3 --required-reserve-kg .2 \
+  --tool-mass-kg .5 --tool-com-m .08 .04 0 --scenario forward .04 0 .02 --scenario side 0 0 -.08
+```
+
+The two options model the same drive under different tool-axis requirements.
+At 10 mrad full play, local x is coaxial with final roll and retains its
+direction. Local y is transverse and changes by 5 mrad, exceeding the 3 mrad
+allowance by 2 mrad. To assess TCP position as well, supply
+`--gearbox-backlash` with the same full span. Both checks must pass, and each
+records its own governing pose.

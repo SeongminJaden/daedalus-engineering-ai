@@ -142,3 +142,20 @@ def test_rail_section_withholds_thickness_for_a_single_face():
     face = slab.submesh([np.flatnonzero(slab.face_normals[:, 1] > .99)], append=True)
     single = section([("rail", face)], 0, 0)
     assert single["coincident_rays"] == 16 and "thickness_mm" not in single
+
+
+def test_rail_bench_ownership_and_topology_controls():
+    from scripts.measure_rail_section_height import boundary_counts, contact_ownership
+
+    rail = trimesh.creation.box([.04, .06, .04])
+    rail.apply_translation([0, .77, 0])
+    bench = trimesh.creation.box([.04, .04, .04])
+    bench.apply_translation([0, .72, 0])
+    top_only = rail.submesh([np.flatnonzero(rail.face_normals[:, 1] > .99)], append=True)
+    assert boundary_counts(rail)["boundary_edges"] == 0
+    assert boundary_counts(top_only)["boundary_edges"] == 4
+    shared = contact_ownership([("r", rail)], [("b", bench)], 0, 0)
+    assert shared["both"] == 16
+    np.testing.assert_allclose(shared["paired_gap_um"], [0, 0], atol=1e-8)
+    single = contact_ownership([("r", top_only)], [("b", bench)], 0, 0)
+    assert single["bench_only"] == 16 and single["paired_gap_um"] is None

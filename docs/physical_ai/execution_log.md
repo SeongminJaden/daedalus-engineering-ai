@@ -5925,3 +5925,22 @@ At 10 mrad of total final-roll output play the tool-frame origin remains
 on-axis, but a TCP offset 40 mm laterally can move 0.200 mm from centre,
 exceeding a 0.150 mm allowance. Forward kinematics at both flanks confirmed
 the calculation. [Example and coordinate frame](../../core/assembly/README.md#backlash-at-an-offset-tool-center-point).
+
+### Job 400 · rail and bench contact membership
+
+The bench supplied the nominal interface on all 768 return rays. On 348
+the selected rail supplied no lower face within 1 mm of that interface;
+on the remaining 420 both nodes supplied coincident surfaces. Returned rails
+0 and 1 had 12 and 26 boundary edges after exact-position welding, compared
+with zero in the source. This resolves the sampled membership question for
+the 23 incomplete patches. The optimizer's internal mechanism is unknown.
+No new service run or duplicate report. Eleven reports remained New with
+no replies and 52 credits. [Counts and replay](dataset.md#which-mesh-supplies-the-railbench-contact-surface).
+
+### Robot design · gearbox play and tool pointing error
+
+At 10 mrad full final-roll output play, a coaxial tool direction retained
+its pointing while a transverse tool direction moved by 5 mrad from centre.
+The transverse case exceeded a 3 mrad allowance by 2 mrad. Independent
+forward kinematics checked both play flanks, including an oblique tool
+direction. [CLI and assumptions](../../core/assembly/README.md#directional-pointing-error-from-gearbox-backlash).

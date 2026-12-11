@@ -346,6 +346,27 @@ unresolved in the incomplete patches.
 Run `python -m scripts.measure_rail_section_height WORKCELL_DIR ROLLER_DIR`
 against the two archived source/export pairs.
 
+#### Which mesh supplies the rail–bench contact surface?
+
+At each of the 768 XZ samples in job 400 we independently cast upward at
+the named rail and downward at the bench. We counted each surface within
+1 mm of the nominal 740 mm interface. All 768 source rays found both
+surfaces at the same height. In the return, 420 still found both with zero
+measured gap, and 348 found only the bench. None lacked a bench return.
+The 23 incomplete rail patches comprise 20 wholly bench-only patches and
+three with a mix of bench-only and shared hits.
+
+An independent edge count using exact coincident vertex positions found
+12 boundary edges on returned rail 0 and 26 on rail 1, compared with zero
+on both sources. Consequently, the bench can supply the sampled interface
+in the assembled scene while neither returned rail is a closed mesh on its
+own. Extracting a rail for closed-solid volume or mass calculations requires
+a closure check. These observations do not establish how AeroPyle assigned
+the faces or what happens between sampled rays.
+
+[Patch counts, mesh hashes and edge incidences](workcell-web-400-rail-bench-contact.json).
+Run `python -m scripts.measure_rail_section_height --bench-contact WORKCELL_DIR`.
+
 ## Initial sampling budget
 
 - Thirteen families × five parameter sets = **65 unique CAD assets**.
