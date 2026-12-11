@@ -58,12 +58,44 @@ def selected_footprint(blob, name, plane="xz"):
                            triangles=len(triangles), bounds_m=mesh.bounds.tolist())
 
 
-def compare_control(source, returned, plane="xz"):
+def square_opening(footprint):
+    """Minimum square enclosing the XZ projection under yaw and translation."""
+    from scipy.optimize import brentq
+
+    hull = np.asarray(footprint.convex_hull.exterior.coords)
+    points = hull[:-1] - hull[0]
+    edges = np.diff(hull, axis=0)
+    # Support vertices change when a caliper is parallel to a hull edge.
+    turns = np.unique(np.r_[0., np.arctan2(edges[:, 1], edges[:, 0]) % (np.pi / 2), np.pi / 2])
+
+    def spans(theta):
+        c, s = np.cos(theta), np.sin(theta)
+        return np.ptp(points @ np.array([[c, -s], [s, c]]), axis=0)
+
+    def difference(theta):
+        u, v = spans(theta)
+        return u - v
+
+    candidates = list(turns)
+    for a, b in zip(turns, turns[1:]):
+        # Between changes each span is a positive sinusoid and thus concave.
+        # The larger span can attain a new minimum only where the two cross.
+        if difference(a) * difference(b) < 0:
+            candidates.append(brentq(difference, a, b))
+    side, theta = min((float(max(spans(t))), t) for t in candidates)
+    return dict(side_mm=side, yaw_deg=float(np.rad2deg(theta)), aligned_side_mm=float(max(spans(0))))
+
+
+def compare_control(source, returned, plane="xz", opening=False):
+    if opening and plane != "xz":
+        raise ValueError("The vertical passage calculation requires the XZ plane")
     records = []
     projections = []
     for path in (source, returned):
         blob = path.read_bytes()
         area, stats = selected_footprint(blob, "bin-3", plane)
+        if opening:
+            stats["square_opening"] = square_opening(area)
         projections.append(area)
         records.append(dict(sha256=hashlib.sha256(blob).hexdigest(), **stats))
     before, after = projections
@@ -94,11 +126,14 @@ if __name__ == "__main__":
     parser.add_argument("--compare-floor", type=Path, nargs=2, metavar=("SOURCE", "CANDIDATE"),
                         help="Compare actual bin-3 projected footprints in a paired control or retest")
     parser.add_argument("--projection", choices=PROJECTIONS, help="World plane for --compare-floor (default: xz)")
+    parser.add_argument("--square-opening", action="store_true", help="Minimum square aperture for vertical passage, with free yaw and translation")
     args = parser.parse_args()
+    if args.square_opening and (not args.compare_floor or args.projection not in (None, "xz")):
+        parser.error("--square-opening requires --compare-floor in the XZ plane")
     if args.projection and not args.compare_floor:
         parser.error("--projection requires --compare-floor")
     if args.compare_floor and args.directory is None:
-        print(json.dumps(compare_control(*args.compare_floor, plane=args.projection or "xz"), indent=2, allow_nan=False))
+        print(json.dumps(compare_control(*args.compare_floor, plane=args.projection or "xz", opening=args.square_opening), indent=2, allow_nan=False))
         raise SystemExit(0)
     if args.directory is None or args.compare_floor:
         parser.error("Choose a job directory or --compare-floor SOURCE CANDIDATE")

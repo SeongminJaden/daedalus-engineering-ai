@@ -1392,3 +1392,29 @@ The remaining three joints have zero modeled gravity torque on this segment.
 In folded configurations, opposing gravity moments can make a reduced-wall
 endpoint govern. These values describe joint output under static loads;
 motor heating, gearbox efficiency and dynamic torque require separate inputs.
+
+#### Payload range imposed by the joint torque ratings
+
+`sampled_segment.torque_only_payload_interval` gives the range of point masses
+at the tool origin that meet all joint output ratings over the sampled poses and
+manufacturing endpoints. The tool mass and its local center of mass stay fixed.
+For each joint, pose and actual geometry the solver intersects
+
+```
+-rating / margin ≤ fixed_gravity_torque + torque_per_kg × payload_kg ≤ rating / margin
+```
+
+with nonnegative payload. Signed terms allow the payload to counterbalance the
+fixed load, producing a positive minimum payload in some configurations.
+Slopes below 10⁻¹² N·m/kg in absolute value are treated as numerical zero.
+A null upper bound indicates that the specified gravity cases impose no finite
+torque ceiling. Each finite governing joint bound records its sample, joint and
+manufacturing endpoint. A zero lower bound imposed by nonnegative mass has no
+joint witness.
+
+In the preceding 4/3 mm example with 0.1 mm manufacturing undersize, 3 kg target
+and 0.5 kg tool, the torque-only interval is **0 to 3.021077 kg**. The
+horizontal midpoint and nominal geometry reach the wrist pitch rating first.
+This leaves **21.077 g** above the requested target. The reported stress and
+deflection qualification applies at 3 kg; evaluating a different payload
+against those criteria requires another selection run.

@@ -238,6 +238,8 @@ def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, 
                    torque_passes=design["target_within_static_limits"], passes=passed)
         if include_joint_requirements:
             row["joint_requirements"] = design["joint_requirements"]
+            row["torque_payload_bounds"] = {k: design[k] for k in (
+                "min_payload_kg", "max_payload_kg", "min_limiting_joint", "limiting_joint")}
         if not row["torque_passes"]:
             row["overloaded_joints"] = [joint for joint in design["joint_requirements"] if joint["spare_nm"] < 0]
         if buckling_k_factors is not None:
@@ -452,12 +454,24 @@ def select_for_export(options, pose, include_pose, *, configurations=None):
         if sample_names:
             samples = []
             governing_torques = {}
+            capacity = dict(min_payload_kg=0., max_payload_kg=None, lower_witness=None, upper_witness=None,
+                            target_kg=report["target_kg"])
             for i, name in enumerate(sample_names):
                 replay = qualification if name == matched else replay_pose(name)
                 endpoints = {key: dict(peak_root_stress_pa=row["peak_root_stress_pa"],
                                        stress_link=row["stress_link"], peak_tool_displacement_m=row["peak_tool_displacement_m"],
                                        passes=row["passes"]) for key, row in replay["endpoints"].items()}
                 for endpoint, row in replay["endpoints"].items():
+                    bounds = row["torque_payload_bounds"]
+                    witness = dict(sample_index=i, waypoint=name, joints_rad=waypoints[name], endpoint=endpoint,
+                                   upper_wall_m=row["upper_wall_m"], forearm_wall_m=row["forearm_wall_m"])
+                    if bounds["min_payload_kg"] > capacity["min_payload_kg"]:
+                        capacity["min_payload_kg"] = bounds["min_payload_kg"]
+                        capacity["lower_witness"] = dict(**witness, joint=bounds["min_limiting_joint"])
+                    hi = bounds["max_payload_kg"]
+                    if hi is not None and (capacity["max_payload_kg"] is None or hi < capacity["max_payload_kg"]):
+                        capacity["max_payload_kg"] = hi
+                        capacity["upper_witness"] = dict(**witness, joint=bounds["limiting_joint"])
                     for load in row["joint_requirements"]:
                         joint = load["joint"]
                         prior = governing_torques.get(joint)
@@ -466,11 +480,13 @@ def select_for_export(options, pose, include_pose, *, configurations=None):
                                     gravity_magnitude_nm=load["required_nm"]/report["torque_margin"],
                                     required_nm=load["required_nm"],
                                     rating_nm=report["torque_limits_nm"][joint], spare_nm=load["spare_nm"],
-                                    sample_index=i, waypoint=name, joints_rad=waypoints[name], endpoint=endpoint,
-                                    upper_wall_m=row["upper_wall_m"], forearm_wall_m=row["forearm_wall_m"])
+                                    **witness)
                 samples.append(dict(index=i, fraction=i/(len(sample_names)-1), waypoint=name,
                                     joints_rad=waypoints[name], endpoints=endpoints))
+            hi = capacity["max_payload_kg"]
+            capacity["additional_above_target_kg"] = None if hi is None else hi - capacity["target_kg"]
             qualification["sampled_segment"] = dict(status="qualified_static", samples=samples,
+                                                     torque_only_payload_interval=capacity,
                                                      torque_unit="N m", torque_margin=report["torque_margin"],
                                                      governing_joint_torques=governing_torques)
     if sample_names:

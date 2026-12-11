@@ -30,6 +30,8 @@ class PayloadEnvelope:
     limiting_pose: str | None
     target_kg: float | None = None
     joint_requirements: tuple[JointTorqueRequirement, ...] = ()
+    min_limiting_joint: str | None = None
+    min_limiting_pose: str | None = None
 
     def accepts(self, payload_kg: float) -> bool:
         """Check a nonnegative tip mass against the sampled static constraints."""
@@ -83,6 +85,7 @@ def static_payload_envelope(
     gravity = gravity_vector()
     lower, upper = 0.0, math.inf
     limiting_joint = limiting_pose = None
+    min_joint = min_pose = None
     for name, q in poses.items():
         angles = np.asarray(q, dtype=float)
         if (angles.shape != (len(joints),) or not np.isfinite(angles).all()
@@ -117,7 +120,9 @@ def static_payload_envelope(
                 continue
             # A folded link can oppose the payload. Keep both signed bounds.
             lo, hi = sorted(((-limit - offset) / rate, (limit - offset) / rate))
-            lower = max(lower, float(lo))
+            if lo > lower:
+                lower = float(lo)
+                min_joint, min_pose = joint.name, name
             if hi < upper:
                 upper = float(hi)
                 limiting_joint, limiting_pose = joint.name, name
@@ -125,4 +130,4 @@ def static_payload_envelope(
     if not math.isfinite(lower) or lower > upper:
         return PayloadEnvelope(False, None, None, None, None, target_kg, tuple(peaks.values()))
     return PayloadEnvelope(True, lower, upper if math.isfinite(upper) else None,
-                           limiting_joint, limiting_pose, target_kg, tuple(peaks.values()))
+                           limiting_joint, limiting_pose, target_kg, tuple(peaks.values()), min_joint, min_pose)

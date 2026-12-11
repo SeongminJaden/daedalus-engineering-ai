@@ -57,3 +57,16 @@ def test_nested_selection_keeps_parent_transform_but_excludes_parent_mesh(tmp_pa
     assert result["candidate"]["primitives"] == 1
     assert result["gained_mm2"] == pytest.approx(240., abs=.001)
     assert result["lost_mm2"] == pytest.approx(240., abs=.001)
+
+
+def test_square_aperture_can_be_limited_between_hull_edge_angles():
+    import math
+    from shapely.affinity import rotate, translate
+    from shapely.geometry import box
+    from scripts.measure_tray_node_selection import square_opening
+
+    rect = translate(rotate(box(0, 0, 3, 1), 13), 720, -500)
+    result = square_opening(rect)
+    assert result["side_mm"] == pytest.approx(4 / math.sqrt(2))
+    assert result["yaw_deg"] == pytest.approx(58)
+    assert square_opening(box(0, 0, 2, 2))["side_mm"] == pytest.approx(2)

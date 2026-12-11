@@ -5415,3 +5415,27 @@ smallest rating reserve was at wrist pitch: 7.95674 N·m required against
 manufacturing endpoint in the design manifest. These reserves apply to
 the stated static joint-output model and the supplied ratings.
 [Reproduction and load table](../../core/assembly/README.md#governing-actuator-torques-on-the-sampled-segment).
+
+### Job 400 · vertical passage of the selected fourth tray floor
+
+The modeled pick moves the named floor vertically through a 250 mm square
+aperture, allowing lateral translation and yaw before entry. The minimum
+opening increased from 240.00001 mm at source to 338.04555 mm on the WEB
+return. A yaw of 62.177° reduced the export's aligned requirement by
+21.946 mm but could not restore passage. A separate 0.01° grid agreed
+with the support-angle calculation within 0.025 mm. This check covers
+the selected geometry only, with the floor held level.
+[Dimensions and reproducible inputs](workcell-web-400-tray-aperture.json).
+Eleven manual reports remained New without replies and the balance was
+55 credits. This was an offline analysis of the existing export.
+
+### Robot design · payload headroom for the sampled task
+
+For the 4/3 mm design and fixed 0.5 kg tool, the torque-only interval
+over the three sampled poses and four manufacturing endpoints is 0 to
+3.021076812 kg. Wrist pitch governs at the nominal horizontal midpoint.
+Two additional complete selections bracketed this limit: 3.020 kg passed;
+at 3.022 kg the torque criterion failed while worst root stress (1.22019
+MPa) and tool displacement (52.070 µm) remained inside their 1.28 MPa and
+55 µm example limits. These are static results at the specified poses.
+[Method and reproduction](../../core/assembly/README.md#payload-range-imposed-by-the-joint-torque-ratings).

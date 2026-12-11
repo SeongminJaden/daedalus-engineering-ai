@@ -224,6 +224,8 @@ def test_static_clearance_samples_change_wall_selection_and_match_cad_samples(tm
         segment = posed["qualification"]["sampled_segment"]
         static = segment["samples"]
         assert len(segment["governing_joint_torques"]) == 6
+        capacity = segment["torque_only_payload_interval"]
+        assert capacity["max_payload_kg"] >= capacity["target_kg"] and capacity["upper_witness"]["joint"]
         cad = posed["sampled_stock_clearance"]["samples"]
         assert [s["joints_rad"] for s in static] == [c["joints_rad"] for c in cad]
         assert [s["fraction"] for s in static] == [c["fraction"] for c in cad]

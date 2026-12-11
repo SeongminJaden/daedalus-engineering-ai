@@ -48,6 +48,7 @@ def test_counterbalancing_payload_can_require_a_positive_minimum():
                                      DENSITY)
     own_moment = G * (.075 * M1 + .025 * M2)
     assert result.feasible
+    assert (result.min_limiting_joint, result.min_limiting_pose) == ("shoulder", "folded")
     assert result.min_payload_kg == pytest.approx((own_moment - .08) / (.10 * G))
     assert result.max_payload_kg == pytest.approx((own_moment + .08) / (.10 * G))
     assert not result.accepts(0.)

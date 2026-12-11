@@ -329,6 +329,23 @@ produce the returned silhouettes. The projections cannot identify internal
 surfaces hidden in every view.
 [Three-plane replay and control hashes](workcell-web-400-tray-elevations.json).
 
+A second retest criterion asks if the selected floor could pass vertically
+through a 250 mm square opening. Keep the floor level and allow its yaw and
+lateral position to be chosen freely before the lift. Run the paired command
+with `--square-opening`. The original floor requires a 240.00001 mm square;
+the returned node requires at least 338.04555 mm. Keeping the original yaw
+would require 359.99185 mm. The extra selected surfaces thus change the
+modeled passage decision even after alignment. The 250 mm opening is an
+analysis fixture. This screen excludes surrounding workcell obstacles,
+gripper geometry, tilt and clearance allowance.
+
+The minimum uses the convex hull of the projected triangles. Between
+successive hull support changes, each orthogonal span is concave in yaw.
+Check interval ends and orientations where the spans agree. The larger span
+sets the required side. The recorded yaw measures the first aperture edge
+from world +X toward +Z in the original floor coordinates, modulo 90°.
+[Input hashes, yaw and opening widths](workcell-web-400-tray-aperture.json).
+
 If the isolated case recovers, the [original workcell](workcell-web-400.json)
 tests whether recovery carries over to a mixed scene. Its marker was also
 readable at 24 px in the source, giving five eligible views. Its axle

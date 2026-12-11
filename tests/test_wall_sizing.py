@@ -617,7 +617,7 @@ def test_folded_segment_shoulder_torque_governs_at_reduced_stock():
 
     start, end = [0,0,2.7,0,0,0], [0,.15,2.7,0,0,0]
     opts = KW | dict(upper_walls_m=[.004], forearm_walls_m=[.003], waypoints={"a": start},
-                     wall_undersize_m=(.0002,.0002), stress_limit_pa=1e8, tool_limit_m=.1, limits_nm=[100]*6)
+                     wall_undersize_m=(.0002,.0002), stress_limit_pa=1e8, tool_limit_m=.1, limits_nm=[100,9,100,100,100,100])
     report = select_for_export(opts, end, True, configurations=joint_segment_samples(start, end, 3))
     segment = report["export_pose_qualification"]["sampled_segment"]
     torques = segment["governing_joint_torques"]
@@ -647,4 +647,41 @@ def test_folded_segment_shoulder_torque_governs_at_reduced_stock():
     assert segment["torque_unit"] == "N m"
     assert shoulder["gravity_magnitude_nm"] == pytest.approx(abs(mass_moment)*9.80665)
     assert shoulder["required_nm"] == pytest.approx(expected)
-    assert shoulder["rating_nm"] == 100 and shoulder["spare_nm"] == pytest.approx(100 - expected)
+    assert shoulder["rating_nm"] == 9 and shoulder["spare_nm"] == pytest.approx(9 - expected)
+    capacity = segment["torque_only_payload_interval"]
+    assert capacity["upper_witness"]["endpoint"] == "both_reduced"
+    assert capacity["upper_witness"]["joint"] == "j2_shoulder"
+    slope = abs(tip_x - shoulder_x) * 9.80665 * segment["torque_margin"]
+    assert capacity["max_payload_kg"] == pytest.approx(opts["target_kg"] + (9 - expected) / slope)
+
+
+def test_torque_only_sampled_payload_interval_respects_counterbalance_and_near_zero_slopes():
+    from math import pi
+
+    from projects.manipulator.arm import joint_segment_samples
+    from projects.manipulator.wall_sizing import select_for_export
+
+    start, end = [0,-.2,0,0,0,0], [0,.2,0,0,0,0]
+    poses = joint_segment_samples(start, end, 3)
+    opts = KW | dict(upper_walls_m=[.004], forearm_walls_m=[.003], stress_limit_pa=1e8, tool_limit_m=.1,
+                     limits_nm=[100,100,100,100,2,100], tool_com_m=(-1,0,0), waypoints={"start":start},
+                     wall_undersize_m=(.0001,.0001))
+    segment = select_for_export(opts, end, True, configurations=poses)["export_pose_qualification"]["sampled_segment"]
+    capacity = segment["torque_only_payload_interval"]
+    lo, hi = capacity["min_payload_kg"], capacity["max_payload_kg"]
+    assert (lo,hi) == pytest.approx((1.503082483,3.451895121))
+    assert capacity["additional_above_target_kg"] == pytest.approx(hi - opts["target_kg"])
+    for key in ("lower_witness","upper_witness"):
+        assert capacity[key]["joint"] == "j5_wrist_pitch" and capacity[key]["sample_index"] == 1
+
+    # Check both just-inside and just-outside targets on the catalog's normal screening path.
+    for mass, allowed in ((lo-.0001,False), (lo+.0001,True), (hi-.0001,True), (hi+.0001,False)):
+        checked = select_walls(**(opts | dict(target_kg=mass, waypoints={str(i):q for i,q in enumerate(poses)})))
+        assert checked["candidates"][0]["torque_passes"] == allowed
+
+    vertical = [0,pi/2,0,0,0,0]
+    opts.update(waypoints={"up":vertical}, tool_mass_kg=0, limits_nm=[100]*6)
+    result = select_for_export(opts, vertical, True, configurations=[vertical,vertical])
+    cap = result["export_pose_qualification"]["sampled_segment"]["torque_only_payload_interval"]
+    assert cap["min_payload_kg"] == 0
+    assert cap["max_payload_kg"] is None and cap["upper_witness"] is None
