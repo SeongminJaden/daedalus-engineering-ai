@@ -6186,3 +6186,12 @@ displacement ceiling to the same case limits added payload to 4.465013 kg.
 With the much looser 10 mm ceiling, the model reaches the isolated column
 boundary at 7066.802 kg. That extrapolated boundary is not a robot rating.
 [Model, effective lengths and CLI](../../core/assembly/README.md#global-column-compression-over-the-static-payload-interval).
+
+### WEB job 402 · single-frame range availability
+
+Replayed the six archived marker corner records against the renderer's camera
+distances. The source and plain-support control yield identical ranges in the
+four readable views. The returned WEB asset yields zero ranges. Local texture
+restoration yields six ranges, with a +133.33 mm error at 2 m. The organizer
+issue list still showed eleven New reports, zero replies and 52 credits.
+No new upload or charge. [Per-distance results and replay](pai-2-compression.md#marker-range-from-the-job-402-corner-record).

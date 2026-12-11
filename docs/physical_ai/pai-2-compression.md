@@ -610,3 +610,26 @@ the outer bound at any common lateral shift. Their projected vertices
 required outer radii of at least 6.27191, 6.29763 and 6.37030 mm,
 respectively (rounded down). These tests cover the observed planes only.
 [Witness coordinates and source control](workcell-web-400-pin-axis-translation.json).
+
+### Marker range from the job 402 corner record
+
+The overhead camera in `scripts/render_fiducial.py` faces the marker squarely.
+With its 400 px focal length and the 80 mm black border, the range estimate in
+millimetres is 32,000 divided by the mean length of the four detected sides
+in pixels. Only a unique ID 17 supplies a range. Replay the archived corner
+coordinates with `python scripts/marker_range_control.py`.
+
+| Reference distance (mm) | Mixed source (mm) | Plain support control (mm) | WEB export (mm) | Local texture restoration (mm) |
+| ---: | ---: | ---: | ---: | ---: |
+| 250.00 | 251.47 | 251.47 | unavailable | 251.97 |
+| 500.00 | 499.73 | 499.73 | unavailable | 507.94 |
+| 666.67 | 670.05 | 670.05 | unavailable | 680.85 |
+| 1000.00 | 1023.09 | 1023.09 | unavailable | 1032.26 |
+| 1333.33 | unavailable | unavailable | unavailable | 1391.30 |
+| 2000.00 | unavailable | unavailable | unavailable | 2133.33 |
+
+At 1 m the source corners overestimate distance by 23.09 mm. The archived WEB
+export supplies no range at any of the six distances. The local texture
+restoration recovers the identifier even at 2 m, where its range estimate is
+133.33 mm high. These are single-frame synthetic estimates. A retest can
+therefore report both ID recovery and range error for each camera position.
