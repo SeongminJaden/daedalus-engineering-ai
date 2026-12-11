@@ -1,0 +1,81 @@
+{
+  "job": 407,
+  "operation": "Optimize Asset",
+  "target_application": "Measurement \u00b7 Digital Twin",
+  "capture_method": "Unspecified",
+  "elapsed_seconds": 50,
+  "credits_before": 58,
+  "credits_charged": 3,
+  "credits_after": 55,
+  "source": {
+    "sha256": "971d29cff6eedb0780474d30a48cb25d0771e3b71085d3ec74845acd3b1274b4",
+    "bytes": 2500,
+    "nodes": 2,
+    "animation_clips": 1,
+    "channels": [
+      {
+        "clip": "slide",
+        "target": {
+          "node": 0,
+          "path": "translation"
+        }
+      }
+    ]
+  },
+  "export": {
+    "sha256": "71e155fd3f31d5ae93c8a056d36793f5c85059cc10e548945d0a03c90a353d3f",
+    "bytes": 5100,
+    "nodes": 2,
+    "animation_clips": 0,
+    "channels": []
+  },
+  "export_geometry": {
+    "carriage": {
+      "bounds_m": [
+        [
+          -0.019999999552965164,
+          -0.01499481126666069,
+          -0.0099948113784194
+        ],
+        [
+          0.01998046785593033,
+          0.014975279569625854,
+          0.010025941766798496
+        ]
+      ],
+      "triangles": 12
+    },
+    "stop": {
+      "bounds_m": [
+        [
+          0.06002197787165642,
+          -0.019999999552965164,
+          -0.014999999664723873
+        ],
+        [
+          0.07998168468475342,
+          0.01998046785593033,
+          0.014970091171562672
+        ]
+      ],
+      "triangles": 12
+    }
+  },
+  "samples": [
+    {
+      "time_s": 0.0,
+      "source_axis_gap_mm": 39.99999910593033,
+      "export_static_axis_gap_mm": 40.04151001572609
+    },
+    {
+      "time_s": 0.5,
+      "source_axis_gap_mm": 14.99999687075615,
+      "export_static_axis_gap_mm": 40.04151001572609
+    },
+    {
+      "time_s": 1.0,
+      "source_axis_gap_mm": -10.000001639127731,
+      "export_static_axis_gap_mm": 40.04151001572609
+    }
+  ]
+}

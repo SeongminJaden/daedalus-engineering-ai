@@ -4838,3 +4838,29 @@ direction. In the 3 kg example, a 0.950 mrad requirement on direction
 manufacturing endpoints. Roll about that axis is unconstrained in this
 example. A separate full-orientation limit can also be imposed.
 [Model and comparison](../../core/assembly/README.md#pointing-tolerance-for-a-roll-insensitive-tool).
+
+### Job 407 · moving slide loses its translation track
+
+Chrome displayed the current [English WEB guide](https://app.notion.com/p/Getting-started-with-AeroPyle-Web-English-42adb5e2c21a816fb8f3ff74d7171d88).
+It describes creating animations from same-provider rigging results.
+Its Optimizer procedure describes mesh and report outputs; no guarantee
+of input animation retention was identified. The refreshed issue list
+showed ten New manual reports and ten empty replies. The jobs list still
+showed 405, 402 and 400 ahead of earlier runs before submission.
+
+One verified animated-slide GLB entered Optimize Asset with the Measurement
+· Digital Twin target. Job 407 completed in 50 seconds. The quote was
+three credits and the refreshed balance fell from 58 to 55. The output
+preserved the two named mesh nodes, omitted the input translation clip
+and held a static 40.04151 mm gap. At 1 s the source has 10 mm modeled
+interference. The frozen control stayed local. No manual issue was filed.
+[Input controls, observed behavior and measurements](animated-slide-001.md).
+
+### Robot design · tool pointing at a specified standoff
+
+A target-plane placement criterion now combines signed lateral tool
+translation with the first-order change in pointing direction. At
+300 mm standoff with a 782 µm limit, a 3 / 4 mm tube pair passes at
+nominal thickness but fails at a manufacturing endpoint (784.020 µm).
+The 4 / 3 mm pair passes at every tested endpoint (maximum 775.770 µm).
+[Assumptions, example and limiting cases](../../core/assembly/README.md#positioning-a-tool-axis-on-a-target-plane).

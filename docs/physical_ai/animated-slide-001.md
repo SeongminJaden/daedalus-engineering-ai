@@ -1,6 +1,6 @@
 # Translation animation and stop clearance
 
-**WEB status at preparation: pending.** The earlier gripper experiment
+**WEB job 407 completed on 2026-12-11.** The earlier gripper experiment
 measured the placement of two mesh instances in a static assembly (job 356).
 This case asks whether a standard glTF translation track survives optimization
 and still changes a time-dependent clearance measurement.
@@ -52,3 +52,22 @@ animation-capable importer before playback. A static mesh-only conversion
 can discard the very track under test. If output shapes cease to be
 axis-aligned boxes, label bounding-box overlap as a screening measurement
 and confirm actual interference separately.
+
+## Job 407 result
+
+The Optimizer accepted the 2,500-byte input with no preflight advisory.
+We selected Optimize Asset, GLB output and the default Measurement ·
+Digital Twin target. The job completed in 50 s and used three credits
+(58 before and 55 after). The downloaded GLB is 5,100 bytes. Its two
+named mesh nodes survived. Its raw JSON contains no animation clip,
+skin, morph target or node transform. We inspected the original GLB
+before decoding its Draco-compressed positions with trimesh and DracoPy.
+
+The returned carriage has a fixed axial gap of 40.04151 mm at every
+time. At 1 s the source carriage interferes by 10 mm, a change of
+50.04151 mm in signed axial gap. The comparison uses the same two
+object names and checks transverse overlap. The source motion is a
+synthetic kinematic test. The WEB guide describes a separate rigging
+workflow and does not promise clip retention for Optimize Asset.
+We recorded this as observed interoperability behavior and did not
+file a defect. [Hashes, decoded bounds and time samples](animated-slide-web-407.json).

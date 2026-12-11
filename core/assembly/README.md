@@ -897,3 +897,30 @@ undersize. The lightest pair meeting the pointing, position, torque and
 stress requirements is 3 / 4 mm. This is an angular direction check;
 a beam spot offset at a distant target also depends on tool translation
 and the target geometry.
+
+#### Positioning a tool axis on a target plane
+
+For the 550 µm compliant gauge example, replace the full rotation
+criterion with `--pointing-axis 1 0 1 --standoff-m .300
+--target-offset-limit-m .000782`. The nominal target plane is fixed in
+space for each pose, 300 mm forward of the nominal tool origin and
+perpendicular to its nominal pointing axis. The goal is to place the
+axis-plane intersection within a 782 µm radius of the nominal point.
+
+| Nominal upper / forearm (mm) | Nominal offset (µm) | Largest offset among four endpoints (µm) |
+| --- | ---: | ---: |
+| 3 / 3 | 783.506 | 787.818 |
+| 3 / 4 | 780.587 | 784.020 |
+| 4 / 3 | 772.940 | 775.770 |
+| 4 / 4 | 769.922 | 771.859 |
+
+The lightest passing pair is 4 / 3 mm. The 3 / 4 mm pair meets the
+target radius at nominal thickness but misses at a manufacturing endpoint.
+
+For unit axis **a**, translation **t**, small rotation **θ** and
+standoff L, the lateral offset is `t − a(a·t) + L(θ × a)`, expressed
+in nominal tool coordinates. Axial translation has zero first-order
+effect. Lateral translation and angular error can reinforce or cancel
+before the vector norm is taken. Each candidate reports the signed vector
+and governing pose. A zero standoff checks lateral translation alone.
+An independent angular tolerance can be added with `--pointing-limit-rad`.

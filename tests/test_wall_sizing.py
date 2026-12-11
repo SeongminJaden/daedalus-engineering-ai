@@ -186,3 +186,58 @@ def test_pointing_manufacturing_endpoint_can_change_gauge_selection():
 def test_invalid_pointing_inputs(kwargs):
     with pytest.raises(ValueError, match="pointing"):
         select_walls([.004], [.004], **KW, **kwargs)
+
+
+def test_target_plane_formula_matches_exact_ray_plane_first_variation():
+    import numpy as np
+    from core.assembly import forward_kinematics
+    from projects.manipulator.arm import build_arm
+    from projects.manipulator.payload import screen
+    q = [.4, -.35, .27, .8, -.5, .7]
+    axis = np.array([1., 2., -1.])/np.sqrt(6.)
+    r = select_walls([.004], [.004], **(KW | dict(waypoints={"p": q})), pointing_axis=axis,
+                     standoff_m=.3, target_offset_limit_m=.1, tool_rotation_limit_rad=.1)
+    row = r["candidates"][0]
+    from projects.manipulator.arm import starting_sections
+    beam = screen(KW["limits_nm"], target_kg=3., tool_mass_kg=.5, tool_com_m=(.08,.04,0),
+                  waypoints={"p": q}, section_overrides=starting_sections())["candidate"]["tool_bending"]["poses"]["p"]
+    frame = forward_kinematics(build_arm(), q).tool[:3, :3]
+    n = frame @ axis
+    t, rot = np.array(beam["total_world_m"]), np.array(beam["rotation_world_rad"])
+    def intersection(epsilon):
+        angle = epsilon * np.linalg.norm(rot)
+        k = rot / np.linalg.norm(rot)
+        ray = n*np.cos(angle) + np.cross(k, n)*np.sin(angle) + k*(k @ n)*(1-np.cos(angle))
+        origin = epsilon*t
+        return origin + ray*((.3 - origin @ n)/(ray @ n))
+    expected = frame.T @ ((intersection(.01)-intersection(-.01))/.02)
+    assert row["target_offset_tool_m"] == pytest.approx(expected, abs=1e-13)
+    assert np.dot(row["target_offset_tool_m"], axis) == pytest.approx(0., abs=1e-15)
+
+
+def test_plane_error_cancellation_with_reversed_axis_and_zero_distance():
+    args = KW | dict(waypoints={"reach": [0.]*6})
+    def error(axis, length):
+        return select_walls([.004], [.004], **args, pointing_axis=axis,
+                            standoff_m=length, target_offset_limit_m=.1)["candidates"][0]["peak_target_offset_m"]
+    nominal = error([1,0,0], 0.)
+    assert error([-1,0,0], .1) < nominal < error([1,0,0], .1)
+    assert error([0,1,0], 0.) == pytest.approx(0., abs=1e-14)
+
+
+def test_standoff_gate_selects_gauge_across_four_endpoints():
+    args = KW | dict(stress_limit_pa=2e6, tool_limit_m=.00055, wall_undersize_m=(.0002, .0002),
+                     joint_stiffness_nm_rad=[20000, 90000, 30000, 15000, 15000, 10000])
+    out = select_walls([.003,.004], [.003,.004], **args, pointing_axis=(1,0,1),
+                       standoff_m=.3, target_offset_limit_m=.000782)
+    thin = out["candidates"][1]
+    assert thin["endpoints"]["nominal"]["target_passes"] and not thin["target_passes"]
+    assert out["selected"]["upper_wall_m"] == .004 and out["selected"]["forearm_wall_m"] == .003
+
+
+@pytest.mark.parametrize("args", [dict(standoff_m=.2), dict(target_offset_limit_m=.001),
+                                  dict(standoff_m=-1., target_offset_limit_m=.1),
+                                  dict(standoff_m=.2, target_offset_limit_m=float("nan"))])
+def test_invalid_standoff_inputs(args):
+    with pytest.raises(ValueError, match="standoff"):
+        select_walls([.004], [.004], **KW, pointing_axis=(1,0,0), **args)

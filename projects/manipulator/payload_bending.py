@@ -186,7 +186,8 @@ def beam_response(arm, poses, material, target_kg, tool_mass_kg, tool_com_m,
             raise ValueError(f"Nonfinite tool bending displacement at {pose_name}")
         tool_samples[pose_name] = dict(
             direct_world_m=direct.tolist(), from_rotation_world_m=from_rotation.tolist(),
-            total_world_m=total.tolist(), magnitude_m=magnitude, rotation_world_rad=tool_rotation.tolist(),
+            total_world_m=total.tolist(), displacement_tool_m=(pose.tool[:3, :3].T @ total).tolist(),
+            magnitude_m=magnitude, rotation_world_rad=tool_rotation.tolist(),
             rotation_tool_rad=(pose.tool[:3, :3].T @ tool_rotation).tolist())
         if joint_stiffness_nm_rad is not None:
             # Holding torque opposes gravity. Passive twist follows the load.
@@ -209,7 +210,8 @@ def beam_response(arm, poses, material, target_kg, tool_mass_kg, tool_com_m,
                                        per_joint_world_m={j.name: v.tolist() for j, v in
                                                           zip(arm.actuated_joints(), contributions, strict=True)},
                                        joints_world_m=joints_world.tolist(),
-                                       total_world_m=full.tolist(), magnitude_m=magnitude)
+                                       total_world_m=full.tolist(), magnitude_m=magnitude,
+                                       displacement_tool_m=(pose.tool[:3, :3].T @ full).tolist())
     peak_pose = max(tool_samples, key=lambda key: tool_samples[key]["magnitude_m"])
     result = dict(beam_peaks=peaks, tool_bending=dict(
         poses=tool_samples, peak_pose=peak_pose, peak_m=tool_samples[peak_pose]["magnitude_m"]))
