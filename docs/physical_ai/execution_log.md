@@ -4689,3 +4689,14 @@ The [paired figure](workcell-web-400-platen-comparison.png) shows every
 placement. The source and export digests match between the two runs.
 My Page was refreshed and showed ten New reports, ten empty replies and
 58 credits. The separate notice page timed out. No job was submitted.
+
+### Optimizer maintenance notice · 2026-12-11
+
+The authenticated GRENETA page displayed a scheduled maintenance notice
+for the Optimizer tab beginning at 00:00 KST on December 12 (15:00 UTC on
+December 11). GRENETA estimated six hours. Availability after 06:00 KST
+requires confirmation in the workspace. Maintenance alone provides no
+evidence that either reported optimizer failure has been fixed. Defer
+new WEB submissions during downtime and continue offline design work.
+After closing the notice, My Page showed ten New reports, no replies and
+58 credits. No job was submitted.
