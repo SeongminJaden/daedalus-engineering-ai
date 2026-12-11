@@ -4,6 +4,10 @@
     0.747,
     0.79
   ],
+  "inner_span_y_m": [
+    0.749,
+    0.784
+  ],
   "gauge_diameter_mm": 19.2,
   "axis_error_disk_radius_mm": 0.1,
   "source": {
@@ -20,6 +24,7 @@
           0.747,
           -0.5598497614157335
         ],
+        "inner_span_contact_radius_mm": 9.996966249854836,
         "nominal_contact_diameter_mm": 19.993932499709626,
         "clearance_at_error_limit_mm": 0.29696624985481324
       },
@@ -34,6 +39,7 @@
           0.747,
           -0.5598497611019416
         ],
+        "inner_span_contact_radius_mm": 9.996965931372841,
         "nominal_contact_diameter_mm": 19.99393186274584,
         "clearance_at_error_limit_mm": 0.29696593137291993
       },
@@ -48,6 +54,7 @@
           0.747,
           -0.5598497623790665
         ],
+        "inner_span_contact_radius_mm": 9.996964976210911,
         "nominal_contact_diameter_mm": 19.993929952421773,
         "clearance_at_error_limit_mm": 0.2969649762108869
       },
@@ -62,6 +69,7 @@
           0.747,
           -0.6298497542631761
         ],
+        "inner_span_contact_radius_mm": 9.996966249854836,
         "nominal_contact_diameter_mm": 19.993932499709626,
         "clearance_at_error_limit_mm": 0.29696624985481324
       },
@@ -76,6 +84,7 @@
           0.747,
           -0.6298497539493843
         ],
+        "inner_span_contact_radius_mm": 9.996965931372841,
         "nominal_contact_diameter_mm": 19.99393186274584,
         "clearance_at_error_limit_mm": 0.29696593137291993
       },
@@ -90,6 +99,7 @@
           0.747,
           -0.6298497552265091
         ],
+        "inner_span_contact_radius_mm": 9.996964976210911,
         "nominal_contact_diameter_mm": 19.993929952421773,
         "clearance_at_error_limit_mm": 0.2969649762108869
       },
@@ -104,6 +114,7 @@
           0.7665173129698104,
           -0.6801502481210097
         ],
+        "inner_span_contact_radius_mm": 9.996966249854838,
         "nominal_contact_diameter_mm": 19.993932499709622,
         "clearance_at_error_limit_mm": 0.29696624985481146
       },
@@ -118,6 +129,7 @@
           0.747,
           -0.6801502484348015
         ],
+        "inner_span_contact_radius_mm": 9.996965931372834,
         "nominal_contact_diameter_mm": 19.99393186274584,
         "clearance_at_error_limit_mm": 0.29696593137291993
       },
@@ -132,6 +144,7 @@
           0.747,
           -0.6801502471576767
         ],
+        "inner_span_contact_radius_mm": 9.996964976210911,
         "nominal_contact_diameter_mm": 19.993929952421773,
         "clearance_at_error_limit_mm": 0.2969649762108869
       },
@@ -146,6 +159,7 @@
           0.747,
           -0.5598497623790665
         ],
+        "inner_span_contact_radius_mm": 9.996964976210911,
         "nominal_contact_diameter_mm": 19.993929952421738,
         "clearance_at_error_limit_mm": 0.29696497621086915
       },
@@ -160,6 +174,7 @@
           0.747,
           -0.5598497636342252
         ],
+        "inner_span_contact_radius_mm": 9.996966250129278,
         "nominal_contact_diameter_mm": 19.99393250025849,
         "clearance_at_error_limit_mm": 0.29696625012924616
       },
@@ -174,6 +189,7 @@
           0.747,
           -0.557570271074215
         ],
+        "inner_span_contact_radius_mm": 9.996966194603887,
         "nominal_contact_diameter_mm": 19.99393238920776,
         "clearance_at_error_limit_mm": 0.2969661946038805
       },
@@ -188,6 +204,7 @@
           0.747,
           -0.6298497552265091
         ],
+        "inner_span_contact_radius_mm": 9.996964976210911,
         "nominal_contact_diameter_mm": 19.993929952421738,
         "clearance_at_error_limit_mm": 0.29696497621086915
       },
@@ -202,6 +219,7 @@
           0.747,
           -0.6298497564816679
         ],
+        "inner_span_contact_radius_mm": 9.996966250129278,
         "nominal_contact_diameter_mm": 19.99393250025849,
         "clearance_at_error_limit_mm": 0.29696625012924616
       },
@@ -216,6 +234,7 @@
           0.747,
           -0.6265292569866217
         ],
+        "inner_span_contact_radius_mm": 9.99696619894697,
         "nominal_contact_diameter_mm": 19.993932397894014,
         "clearance_at_error_limit_mm": 0.29696619894700726
       },
@@ -230,6 +249,7 @@
           0.7860000133514404,
           -0.6801502471576767
         ],
+        "inner_span_contact_radius_mm": 9.996964976210911,
         "nominal_contact_diameter_mm": 19.993929952421833,
         "clearance_at_error_limit_mm": 0.2969649762109171
       },
@@ -244,6 +264,7 @@
           0.747,
           -0.6801502459025179
         ],
+        "inner_span_contact_radius_mm": 9.996966250129278,
         "nominal_contact_diameter_mm": 19.99393250025849,
         "clearance_at_error_limit_mm": 0.29696625012924616
       },
@@ -258,6 +279,7 @@
           0.747,
           -0.6834707453975641
         ],
+        "inner_span_contact_radius_mm": 9.99696619894701,
         "nominal_contact_diameter_mm": 19.99393239789393,
         "clearance_at_error_limit_mm": 0.29696619894696463
       },
@@ -272,6 +294,7 @@
           0.7860000133514404,
           -0.5531354611165665
         ],
+        "inner_span_contact_radius_mm": 9.996960748173716,
         "nominal_contact_diameter_mm": 19.993921496347436,
         "clearance_at_error_limit_mm": 0.29696074817371854
       },
@@ -286,6 +309,7 @@
           0.7860000133514404,
           -0.5531354611165665
         ],
+        "inner_span_contact_radius_mm": 9.99696074817375,
         "nominal_contact_diameter_mm": 19.993921496347436,
         "clearance_at_error_limit_mm": 0.29696074817371854
       },
@@ -300,6 +324,7 @@
           0.747,
           -0.557880724560779
         ],
+        "inner_span_contact_radius_mm": 9.996952853989724,
         "nominal_contact_diameter_mm": 19.993905707979415,
         "clearance_at_error_limit_mm": 0.29695285398970805
       },
@@ -314,6 +339,7 @@
           0.747,
           -0.6150724491827888
         ],
+        "inner_span_contact_radius_mm": 9.996961467485526,
         "nominal_contact_diameter_mm": 19.993922934970932,
         "clearance_at_error_limit_mm": 0.2969614674854665
       },
@@ -328,6 +354,7 @@
           0.747,
           -0.6249275603539544
         ],
+        "inner_span_contact_radius_mm": 9.996961467485526,
         "nominal_contact_diameter_mm": 19.993922934970932,
         "clearance_at_error_limit_mm": 0.2969614674854665
       },
@@ -342,6 +369,7 @@
           0.7860000133514404,
           -0.6297541438092511
         ],
+        "inner_span_contact_radius_mm": 9.996960967236731,
         "nominal_contact_diameter_mm": 19.993921934473484,
         "clearance_at_error_limit_mm": 0.29696096723674226
       },
@@ -356,6 +384,7 @@
           0.747,
           -0.6850724420302314
         ],
+        "inner_span_contact_radius_mm": 9.996961467485526,
         "nominal_contact_diameter_mm": 19.993922934970932,
         "clearance_at_error_limit_mm": 0.2969614674854665
       },
@@ -370,6 +399,7 @@
           0.747,
           -0.694927553201397
         ],
+        "inner_span_contact_radius_mm": 9.996961467485526,
         "nominal_contact_diameter_mm": 19.993922934970932,
         "clearance_at_error_limit_mm": 0.2969614674854665
       },
@@ -384,6 +414,7 @@
           0.7860000133514404,
           -0.6802458585749347
         ],
+        "inner_span_contact_radius_mm": 9.996960967236731,
         "nominal_contact_diameter_mm": 19.993921934473484,
         "clearance_at_error_limit_mm": 0.29696096723674226
       },
@@ -398,6 +429,7 @@
           0.747,
           -0.5575705299654871
         ],
+        "inner_span_contact_radius_mm": 9.99696615824989,
         "nominal_contact_diameter_mm": 19.99393231649974,
         "clearance_at_error_limit_mm": 0.29696615824987094
       },
@@ -412,6 +444,7 @@
           0.747,
           -0.5575705299654871
         ],
+        "inner_span_contact_radius_mm": 9.99696615824989,
         "nominal_contact_diameter_mm": 19.99393231649974,
         "clearance_at_error_limit_mm": 0.29696615824987094
       },
@@ -426,6 +459,7 @@
           0.747,
           -0.5575705299654872
         ],
+        "inner_span_contact_radius_mm": 9.996966158249942,
         "nominal_contact_diameter_mm": 19.993932316499908,
         "clearance_at_error_limit_mm": 0.2969661582499544
       },
@@ -440,6 +474,7 @@
           0.747,
           -0.6265289088805648
         ],
+        "inner_span_contact_radius_mm": 9.996966158249942,
         "nominal_contact_diameter_mm": 19.993932316499908,
         "clearance_at_error_limit_mm": 0.2969661582499544
       },
@@ -454,6 +489,7 @@
           0.747,
           -0.6217092080464155
         ],
+        "inner_span_contact_radius_mm": 9.996966251718286,
         "nominal_contact_diameter_mm": 19.9939325034366,
         "clearance_at_error_limit_mm": 0.2969662517183004
       },
@@ -468,6 +504,7 @@
           0.747,
           -0.6298497742272127
         ],
+        "inner_span_contact_radius_mm": 9.996966251718286,
         "nominal_contact_diameter_mm": 19.9939325034366,
         "clearance_at_error_limit_mm": 0.2969662517183004
       },
@@ -482,6 +519,7 @@
           0.747,
           -0.683471093503621
         ],
+        "inner_span_contact_radius_mm": 9.99696615824989,
         "nominal_contact_diameter_mm": 19.99393231649974,
         "clearance_at_error_limit_mm": 0.29696615824987094
       },
@@ -496,6 +534,7 @@
           0.747,
           -0.6917092008938581
         ],
+        "inner_span_contact_radius_mm": 9.996966251718286,
         "nominal_contact_diameter_mm": 19.9939325034366,
         "clearance_at_error_limit_mm": 0.2969662517183004
       },
@@ -510,6 +549,7 @@
           0.747,
           -0.6917092008938581
         ],
+        "inner_span_contact_radius_mm": 9.996966251718286,
         "nominal_contact_diameter_mm": 19.9939325034366,
         "clearance_at_error_limit_mm": 0.2969662517183004
       }
@@ -529,6 +569,7 @@
           0.747,
           -0.5571519829146391
         ],
+        "inner_span_contact_radius_mm": 9.776636280063855,
         "nominal_contact_diameter_mm": 19.52084618587051,
         "clearance_at_error_limit_mm": 0.06042309293525569
       },
@@ -543,6 +584,7 @@
           0.747,
           -0.5456890843174322
         ],
+        "inner_span_contact_radius_mm": 9.78544813737486,
         "nominal_contact_diameter_mm": 19.533373277027014,
         "clearance_at_error_limit_mm": 0.06668663851350728
       },
@@ -557,6 +599,7 @@
           0.7861262193528505,
           -0.5585114453053791
         ],
+        "inner_span_contact_radius_mm": 9.748453424631748,
         "nominal_contact_diameter_mm": 19.449342928866216,
         "clearance_at_error_limit_mm": 0.024671464433108165
       },
@@ -571,6 +614,7 @@
           0.747,
           -0.6297478702440454
         ],
+        "inner_span_contact_radius_mm": 9.768224946271328,
         "nominal_contact_diameter_mm": 19.497254538094253,
         "clearance_at_error_limit_mm": 0.04862726904712708
       },
@@ -585,6 +629,7 @@
           0.747,
           -0.6273763140727896
         ],
+        "inner_span_contact_radius_mm": 9.803940687690742,
         "nominal_contact_diameter_mm": 19.57900253263848,
         "clearance_at_error_limit_mm": 0.08950126631924035
       },
@@ -599,6 +644,7 @@
           0.747,
           -0.6283177970253354
         ],
+        "inner_span_contact_radius_mm": 9.797460161761663,
         "nominal_contact_diameter_mm": 19.563936897361458,
         "clearance_at_error_limit_mm": 0.08196844868072936
       },
@@ -613,6 +659,7 @@
           0.747,
           -0.6845151806016964
         ],
+        "inner_span_contact_radius_mm": 9.804362796097468,
         "nominal_contact_diameter_mm": 19.572298464624513,
         "clearance_at_error_limit_mm": 0.08614923231225688
       },
@@ -627,6 +674,7 @@
           0.7860929632562558,
           -0.6950464414328238
         ],
+        "inner_span_contact_radius_mm": 9.761763913679786,
         "nominal_contact_diameter_mm": 19.48308431507889,
         "clearance_at_error_limit_mm": 0.04154215753944576
       },
@@ -641,6 +689,7 @@
           0.747,
           -0.6952641083696173
         ],
+        "inner_span_contact_radius_mm": 9.764851701634024,
         "nominal_contact_diameter_mm": 19.492277106764117,
         "clearance_at_error_limit_mm": 0.04613855338205894
       },
@@ -655,6 +704,7 @@
           0.7860799412137742,
           -0.5404149134573284
         ],
+        "inner_span_contact_radius_mm": 9.744417124205055,
         "nominal_contact_diameter_mm": 19.45962256930314,
         "clearance_at_error_limit_mm": 0.029811284651569986
       },
@@ -669,6 +719,7 @@
           0.7470222862880256,
           -0.5574131635918737
         ],
+        "inner_span_contact_radius_mm": 9.806903619450335,
         "nominal_contact_diameter_mm": 19.59028948587739,
         "clearance_at_error_limit_mm": 0.09514474293869454
       },
@@ -683,6 +734,7 @@
           0.7860520482063293,
           -0.5578260799992694
         ],
+        "inner_span_contact_radius_mm": 9.76419708553533,
         "nominal_contact_diameter_mm": 19.49424225105164,
         "clearance_at_error_limit_mm": 0.04712112552582112
       },
@@ -697,6 +749,7 @@
           0.7860917465852807,
           -0.6286425083875656
         ],
+        "inner_span_contact_radius_mm": 9.691455396235886,
         "nominal_contact_diameter_mm": 19.325225588305855,
         "clearance_at_error_limit_mm": -0.03738720584707203
       },
@@ -711,6 +764,7 @@
           0.7470213581825796,
           -0.6284650587893945
         ],
+        "inner_span_contact_radius_mm": 9.71544834200832,
         "nominal_contact_diameter_mm": 19.38222326963889,
         "clearance_at_error_limit_mm": -0.008888365180555274
       },
@@ -725,6 +779,7 @@
           0.7860079441807615,
           -0.6283635488850655
         ],
+        "inner_span_contact_radius_mm": 9.76627039737038,
         "nominal_contact_diameter_mm": 19.50690570128083,
         "clearance_at_error_limit_mm": 0.05345285064041469
       },
@@ -739,6 +794,7 @@
           0.7860520482063293,
           -0.6949502608426062
         ],
+        "inner_span_contact_radius_mm": 9.708241006997227,
         "nominal_contact_diameter_mm": 19.381511612216194,
         "clearance_at_error_limit_mm": -0.009244193891902702
       },
@@ -753,6 +809,7 @@
           0.7470141002531101,
           -0.6863444467066827
         ],
+        "inner_span_contact_radius_mm": 9.780115996896356,
         "nominal_contact_diameter_mm": 19.549831055330266,
         "clearance_at_error_limit_mm": 0.07491552766513329
       },
@@ -767,6 +824,7 @@
           0.7470106138899367,
           -0.68377430911804
         ],
+        "inner_span_contact_radius_mm": 9.78861548243228,
         "nominal_contact_diameter_mm": 19.538809271740273,
         "clearance_at_error_limit_mm": 0.0694046358701371
       },
@@ -781,6 +839,7 @@
           0.7862145570932866,
           -0.5586592237343796
         ],
+        "inner_span_contact_radius_mm": 9.707750870276675,
         "nominal_contact_diameter_mm": 19.362550436687922,
         "clearance_at_error_limit_mm": -0.018724781656038664
       },
@@ -795,6 +854,7 @@
           0.747,
           -0.5595629718450639
         ],
+        "inner_span_contact_radius_mm": 9.784736928654631,
         "nominal_contact_diameter_mm": 19.535169600998515,
         "clearance_at_error_limit_mm": 0.06758480049925772
       },
@@ -809,6 +869,7 @@
           0.747,
           -0.5593177315963532
         ],
+        "inner_span_contact_radius_mm": 9.729316539063843,
         "nominal_contact_diameter_mm": 19.455470446611905,
         "clearance_at_error_limit_mm": 0.027735223305952766
       },
@@ -823,6 +884,7 @@
           0.7860110956371871,
           -0.6292208392258828
         ],
+        "inner_span_contact_radius_mm": 9.722800305657977,
         "nominal_contact_diameter_mm": 19.387375783000866,
         "clearance_at_error_limit_mm": -0.0063121084995664545
       },
@@ -837,6 +899,7 @@
           0.786238971015213,
           -0.6259205617915184
         ],
+        "inner_span_contact_radius_mm": 9.720835515989906,
         "nominal_contact_diameter_mm": 19.42081547491616,
         "clearance_at_error_limit_mm": 0.01040773745808074
       },
@@ -851,6 +914,7 @@
           0.7472972869873047,
           -0.6288230419158936
         ],
+        "inner_span_contact_radius_mm": 9.686216018569445,
         "nominal_contact_diameter_mm": 19.366475110223355,
         "clearance_at_error_limit_mm": -0.016762444888322042
       },
@@ -865,6 +929,7 @@
           0.747,
           -0.6803357208318663
         ],
+        "inner_span_contact_radius_mm": 9.694652014131497,
         "nominal_contact_diameter_mm": 19.34299780647096,
         "clearance_at_error_limit_mm": -0.02850109676451887
       },
@@ -879,6 +944,7 @@
           0.7858503244052054,
           -0.6861465859547105
         ],
+        "inner_span_contact_radius_mm": 9.749263395232948,
         "nominal_contact_diameter_mm": 19.470048741234283,
         "clearance_at_error_limit_mm": 0.03502437061714189
       },
@@ -893,6 +959,7 @@
           0.7856491804122925,
           -0.6931993365287781
         ],
+        "inner_span_contact_radius_mm": 9.701845586762689,
         "nominal_contact_diameter_mm": 19.379603960506238,
         "clearance_at_error_limit_mm": -0.010198019746880865
       },
@@ -907,6 +974,7 @@
           0.785971462726593,
           -0.5591797777012721
         ],
+        "inner_span_contact_radius_mm": 9.742458799778547,
         "nominal_contact_diameter_mm": 19.46952314199866,
         "clearance_at_error_limit_mm": 0.03476157099933061
       },
@@ -921,6 +989,7 @@
           0.7471403145493704,
           -0.5553699057097137
         ],
+        "inner_span_contact_radius_mm": 9.699914185278248,
         "nominal_contact_diameter_mm": 19.36153757673917,
         "clearance_at_error_limit_mm": -0.01923121163041444
       },
@@ -935,6 +1004,7 @@
           0.7470654586572464,
           -0.543644522378833
         ],
+        "inner_span_contact_radius_mm": 9.726982662087647,
         "nominal_contact_diameter_mm": 19.42432985542019,
         "clearance_at_error_limit_mm": 0.012164927710095336
       },
@@ -949,6 +1019,7 @@
           0.7490343999987654,
           -0.6256064882744152
         ],
+        "inner_span_contact_radius_mm": 9.699437189040728,
         "nominal_contact_diameter_mm": 19.398874378081327,
         "clearance_at_error_limit_mm": -0.0005628109593359965
       },
@@ -963,6 +1034,7 @@
           0.7860127656349002,
           -0.6293659185365663
         ],
+        "inner_span_contact_radius_mm": 9.621520725262952,
         "nominal_contact_diameter_mm": 19.163480551470055,
         "clearance_at_error_limit_mm": -0.11825972426497203
       },
@@ -977,6 +1049,7 @@
           0.7856491804122925,
           -0.6210076212882996
         ],
+        "inner_span_contact_radius_mm": 9.623356472851318,
         "nominal_contact_diameter_mm": 19.216758216348527,
         "clearance_at_error_limit_mm": -0.0916208918257361
       },
@@ -991,6 +1064,7 @@
           0.7857297658920288,
           -0.6994033455848694
         ],
+        "inner_span_contact_radius_mm": 9.677344517822004,
         "nominal_contact_diameter_mm": 19.34033223218271,
         "clearance_at_error_limit_mm": -0.029833883908644415
       },
@@ -1005,6 +1079,7 @@
           0.7472651454808162,
           -0.6881842437769773
         ],
+        "inner_span_contact_radius_mm": 9.63286271131869,
         "nominal_contact_diameter_mm": 19.230803090873838,
         "clearance_at_error_limit_mm": -0.0845984545630806
       },
@@ -1019,6 +1094,7 @@
           0.7856491804122925,
           -0.6990810632705688
         ],
+        "inner_span_contact_radius_mm": 9.704253166010538,
         "nominal_contact_diameter_mm": 19.359501107521922,
         "clearance_at_error_limit_mm": -0.02024944623903871
       }

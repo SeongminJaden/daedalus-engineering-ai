@@ -4742,3 +4742,22 @@ Run `python -m scripts.measure_bushing_entry_depth artifacts/beta/complex-workce
 [Per-site clearance margins and limiting points](workcell-web-400-axis-error.json).
 No new service run or credit charge occurred. My Page could not be refreshed
 while Chrome was being used. Last confirmed balance was 58 credits.
+
+### Job 400 · where the three-section inspection misses interference
+
+At the fixed source axes, a 19.2 mm gauge with a 0.1 mm radial positioning
+allowance requires more than 9.7 mm of radial clearance. The three archived
+sections at Y = 749, 766 and 784 mm classified 27 exported bushings as
+clear. Checking every mesh face throughout the same 749–784 mm span
+produced the same 27 classifications. Extending the check to the actual
+747–790 mm approach left 21 clear. All 36 source sites passed every check.
+
+Thus the six false clearances for this task came from the uninspected ends
+of the approach. At site 13 the limiting point lay at Y = 747.021 mm.
+At sites 15, 18, 21, 26 and 35 the limiting heights were 785.649–786.215 mm.
+The greatest reduction in clearance radius when extending the span across
+all 36 sites was 0.039781 mm. The existing axis-error replay command now
+records both spans. No new service run was needed. Chrome timed out while
+opening the report tab, so the last confirmed credit balance remains 58.
+[Three sections](workcell-web-400-probes.json) ·
+[Continuous spans and limiting points](workcell-web-400-axis-error.json).

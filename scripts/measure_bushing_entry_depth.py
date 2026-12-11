@@ -46,8 +46,9 @@ def entry_bracket(triangles, axis, radius_mm=9.8, top=.790, bottom=.747, toleran
 def axis_margin(triangles, axis, index):
     nearest = face_clearance(triangles, axis, .747, .790)
     radius = nearest["radius_mm"]
+    inner = face_clearance(triangles, axis, .749, .784)
     return dict(index=index, axis_xz_m=axis.tolist(), limiting_point_m=nearest["witness_xyz_m"],
-                nominal_contact_diameter_mm=2 * radius, clearance_at_error_limit_mm=radius - 9.6 - .1)
+                inner_span_contact_radius_mm=inner["radius_mm"], nominal_contact_diameter_mm=2 * radius, clearance_at_error_limit_mm=radius - 9.6 - .1)
 
 
 def compare(directory, axis_error=False):
@@ -56,7 +57,7 @@ def compare(directory, axis_error=False):
     result = dict(job=400, gauge_diameter_mm=19.6, start_y_m=.790, stop_y_m=.747,
                   axes_xz_m=axes.tolist())
     if axis_error:
-        result = dict(job=400, slab_y_m=[.747, .790], gauge_diameter_mm=19.2, axis_error_disk_radius_mm=.1)
+        result = dict(job=400, slab_y_m=[.747, .790], inner_span_y_m=[.749, .784], gauge_diameter_mm=19.2, axis_error_disk_radius_mm=.1)
     for key, file in (("source", "workcell.glb"), ("export", "workcell_glb.low.glb")):
         path = directory / file
         digest = hashlib.sha256(path.read_bytes()).hexdigest()
