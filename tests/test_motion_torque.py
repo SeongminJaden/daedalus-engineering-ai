@@ -618,3 +618,33 @@ def test_cycle_loss_budget_requires_positive_finite_limit(cap):
     with pytest.raises(ValueError, match="positive finite wattage"):
         motion_screen(START,END,1.,RATINGS,motor_curves=[("j2_shoulder",50,2,80,1)],
                       transmission_loss_limits_w=[("j2_shoulder",cap)])
+
+
+def test_cycle_deadline_at_multiple_drive_loss_boundary_and_below():
+    opts = dict(start_rad=[0]*6, end_rad=[0,.5,.1,0,0,0], duration_s=.8, return_duration_s=1.6,
+                limits_nm=[1000]*6, samples=9, endpoint_dwells_s=(.4,.6),
+                motor_curves=[("j2_shoulder",-50,1.5,80,1.), ("j3_elbow",30.,1.5,80,1.)],
+                transmission_efficiencies=[("j2_shoulder",.8,.7), ("j3_elbow",.7,.6)])
+    base = motion_screen(**opts)
+    caps = [(j,base["joints"][j]["motor_curve"]["mechanical_work"]["cycle_loss_j"]/period)
+            for j,period in [("j2_shoulder",4.),("j3_elbow",5.)]]
+    for deadline, feasible in [(5., True), (np.nextafter(5.,0.).item(),False)]:
+        cycle = motion_screen(**opts, transmission_loss_limits_w=caps, max_cycle_time_s=deadline)["cycle"]
+        plan = cycle["time_budget"]
+        assert plan["current_meets_deadline"] and not cycle["passes"]
+        assert plan["loss_schedule_feasible"] is feasible
+        assert plan["minimum_period_for_loss_limits_s"] == 5.
+        assert plan["loss_schedule_slack_s"] == deadline - 5.
+    failed = motion_screen(**(opts | {"limits_nm":[.01]*6}), max_cycle_time_s=5.)["cycle"]
+    assert failed["time_budget"]["loss_schedule_feasible"] and not failed["passes"]
+
+
+def test_deadline_only_honors_existing_dwell_and_current_cycle():
+    opts = dict(start_rad=[0]*6, end_rad=[0]*6, duration_s=1., limits_nm=[1000]*6, endpoint_dwells_s=(.25,.75))
+    exact = motion_screen(**opts,max_cycle_time_s=3.)["cycle"]
+    assert exact["passes"] and exact["time_budget"]["maximum_extra_dwell_s"] == 0.
+    late = motion_screen(**opts,max_cycle_time_s=2.5)["cycle"]
+    assert not late["passes"] and not late["time_budget"]["current_meets_deadline"]
+    assert late["time_budget"]["loss_schedule_slack_s"] == -.5
+    with pytest.raises(ValueError,match="Maximum cycle time"):
+        motion_screen(**opts,max_cycle_time_s=0.)

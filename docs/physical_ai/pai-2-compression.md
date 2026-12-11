@@ -734,3 +734,26 @@ source/export comparisons: 110 clear approaches and 18 contacts. Each of the
 18 first-contact heights agreed within 0.00001 mm. All 18 were in the
 returned mesh at the larger yaw limit. These are deterministic fixture poses,
 so their frequency does not estimate the probability of a robot collision.
+
+### Hinge datum retention in a fixture cover (offline control)
+
+The closed shape of a cover cannot identify which edge carries its hinge.
+Two synthetic assemblies use a 200 mm cover and the same fixed base. Each
+defines a named hinge frame and directly parents the cover to it. One frame
+lies at X = 0 mm; the other lies at X = 200 mm. The closed world-space
+cover vertices match. Neither GLB contains an animation clip.
+
+Generate and reimport both with
+`python -m scripts.prepare_hinge_datum artifacts/beta/hinge-datum-001`.
+A local +90° rotation about the authored hinge Z axis moves the centre of the
+cover's +X end to (0, 200, 0) mm for the left hinge. For the right hinge
+that point lies on the axis and stays at (200, 0, 0) mm. This isolates
+kinematic frame placement from loss of an animation channel in job 407.
+The replay imposes the rotation and does not simulate contact or motor loads.
+
+A future WEB experiment can submit the left-hinge asset alone and retain the
+right-hinge asset as a local control. First verify the current guide, job list,
+quote and file digest. Inspect the returned hierarchy before decoding meshes
+in a tool that might flatten transforms. If the authored hinge cannot be
+identified, record that outcome separately from any measured position error.
+Neither input has been submitted to the service.

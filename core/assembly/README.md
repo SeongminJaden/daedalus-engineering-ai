@@ -2742,3 +2742,30 @@ python -m projects.manipulator.motion_torque \
 With 5.588359 J dissipated over 3.4 s, the shoulder averages **1.643635 W**.
 A **1.2 W** budget needs a **4.656966 s** period, or **1.256966 s** of extra
 dwell. The reported cycle verdict retains all configured motion checks.
+
+#### Can the loss-budget dwell fit the production cycle?
+
+`--max-cycle-time-s` includes outbound travel, return travel and both
+existing dwells. The current cycle must meet this deadline and every configured
+operating limit to pass. The separate `time_budget.loss_schedule_feasible`
+field answers a narrower scheduling question: whether the existing period
+plus the dwell needed by the most restrictive transmission loss budget fits
+the deadline. Other checks, including dwell-dependent motor RMS torque,
+must be evaluated on the actual schedule.
+
+```sh
+for deadline in 4.5 4.7; do
+  python -m projects.manipulator.motion_torque \
+    --start-rad 0 0 0 0 0 0 --end-rad 0 .5 0 0 0 0 \
+    --limits-nm 1000 1000 1000 1000 1000 1000 --payload-kg 3 --samples 9 \
+    --duration-s .8 --return-duration-s 1.6 --endpoint-dwells-s .4 .6 \
+    --motor-curve j2_shoulder -50 1.5 80 1 --transmission-efficiency j2_shoulder .8 .7 \
+    --mean-transmission-loss-limit-w j2_shoulder 1.2 --max-cycle-time-s "$deadline" |
+    python -c 'import json,sys; c=json.load(sys.stdin)["cycle"]; print(c["passes"], c["time_budget"])'
+done
+```
+
+The current 3.4 s cycle meets either deadline but exceeds the 1.2 W loss
+budget. Holding the travel times fixed requires a period of **4.656966 s**.
+A **4.5 s** deadline misses that period by **0.156966 s**. A **4.7 s**
+deadline can accommodate the extra dwell with **0.043034 s** to spare.

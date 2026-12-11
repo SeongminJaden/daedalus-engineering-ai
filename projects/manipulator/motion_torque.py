@@ -200,7 +200,7 @@ def motion_screen(start_rad, end_rad, duration_s, limits_nm, payload_kg=3.,
                   return_duration_s=None, section_overrides=None, refine_peaks=False,
                   driving_power_limit_w=None, braking_power_limit_w=None, acceleration_limits_rad_s2=None,
                   jerk_limits_rad_s3=None, motor_curves=None, braking_curves=None, transmission_efficiencies=None,
-                  transmission_loss_limits_w=None):
+                  transmission_loss_limits_w=None, max_cycle_time_s=None):
     """Screen the reference arm, optionally comparing a second tube design on the same move."""
     sections = starting_sections()
     baseline_arm = build_arm(sections)
@@ -211,7 +211,7 @@ def motion_screen(start_rad, end_rad, duration_s, limits_nm, payload_kg=3.,
                    driving_power_limit_w=driving_power_limit_w, braking_power_limit_w=braking_power_limit_w,
                    acceleration_limits_rad_s2=acceleration_limits_rad_s2, jerk_limits_rad_s3=jerk_limits_rad_s3,
                    motor_curves=motor_curves, braking_curves=braking_curves, transmission_efficiencies=transmission_efficiencies,
-                   transmission_loss_limits_w=transmission_loss_limits_w)
+                   transmission_loss_limits_w=transmission_loss_limits_w, max_cycle_time_s=max_cycle_time_s)
     if section_overrides is None:
         return _evaluate_motion(baseline_arm, **options)
     changes = _section_changes(sections, section_overrides)
@@ -233,7 +233,7 @@ def _evaluate_motion(arm, start_rad, end_rad, duration_s, limits_nm, payload_kg,
                      speed_limits_rad_s, continuous_limits_nm, endpoint_dwells_s, return_payload_kg,
                      return_duration_s, refine_peaks, driving_power_limit_w, braking_power_limit_w,
                      acceleration_limits_rad_s2, jerk_limits_rad_s3, motor_curves, braking_curves, transmission_efficiencies,
-                     transmission_loss_limits_w):
+                     transmission_loss_limits_w, max_cycle_time_s):
     """Sample a quintic time law with zero endpoint velocity and acceleration."""
     start, end, limits = [np.asarray(x, dtype=float) for x in (start_rad, end_rad, limits_nm)]
     if any(v.shape != (arm.dof,) or not np.isfinite(v).all() for v in (start, end, limits)):
@@ -245,6 +245,8 @@ def _evaluate_motion(arm, start_rad, end_rad, duration_s, limits_nm, payload_kg,
     if (not math.isfinite(payload_kg) or payload_kg < 0 or not math.isfinite(margin)
             or margin < 1 or np.any(limits <= 0)):
         raise ValueError("Expected nonnegative finite mass, margin >= 1 and positive torque ratings")
+    if max_cycle_time_s is not None and (not math.isfinite(max_cycle_time_s) or max_cycle_time_s <= 0):
+        raise ValueError("Maximum cycle time must be finite and positive")
     return_s = duration_s if return_duration_s is None else return_duration_s
     if not math.isfinite(return_s) or return_s <= 0:
         raise ValueError("Expected positive finite return duration")
@@ -281,7 +283,7 @@ def _evaluate_motion(arm, start_rad, end_rad, duration_s, limits_nm, payload_kg,
         continuous = np.asarray(continuous_limits_nm, dtype=float)
         if continuous.shape != (arm.dof,) or not np.isfinite(continuous).all() or np.any(continuous <= 0):
             raise ValueError("Expected six positive finite continuous torque ratings in N m")
-    elif np.any(dwell) and return_payload_kg is None and return_duration_s is None and not power_caps and not derivatives and not motor_curves:
+    elif np.any(dwell) and return_payload_kg is None and return_duration_s is None and not power_caps and not derivatives and not motor_curves and max_cycle_time_s is None:
         raise ValueError("Supply continuous ratings, power limits or return leg settings to screen endpoint dwells")
     curves = {}
     names = [j.name for j in arm.actuated_joints()]
@@ -443,7 +445,7 @@ def _evaluate_motion(arm, start_rad, end_rad, duration_s, limits_nm, payload_kg,
                 rows[joint]["motor_curve"]["braking"] = dict(zero_speed_intercept_nm=brakes[joint][0], at_max_speed_nm=brakes[joint][1])
         report["outbound_motor_curve_passes"] = all(rows[j]["motor_curve"]["outbound"]["passes"] for j in curves)
         report["combined_passes"] = report.get("combined_passes", report["moving_passes"]) and report["outbound_motor_curve_passes"]
-    if continuous_limits_nm is not None or return_payload_kg is not None or return_duration_s is not None or power_caps or derivatives or curves:
+    if continuous_limits_nm is not None or return_payload_kg is not None or return_duration_s is not None or power_caps or derivatives or curves or max_cycle_time_s is not None:
         rms_cycle, period = _cycle_rms(u.ravel(), moving, returning, holding[0], return_hold[-1],
                                        duration_s, return_s, dwell)
         return_times = u.ravel() * return_s
@@ -536,6 +538,17 @@ def _evaluate_motion(arm, start_rad, end_rad, duration_s, limits_nm, payload_kg,
                     minimum_extra_stationary_dwell_s=0. if passed else max(0., longest-period),
                     governing_joints=[j for j,c in checks.items() if c["required_period_s"] == longest and longest > 0])
             cycle["passes"] = cycle["passes"] and passed
+        if max_cycle_time_s is not None:
+            minimum_period = float(period)
+            if loss_limits:
+                minimum_period = max(minimum_period, longest)
+            current_passes = bool(period <= max_cycle_time_s)
+            cycle["time_budget"] = dict(limit_s=max_cycle_time_s, current_period_s=float(period),
+                    current_meets_deadline=current_passes, minimum_period_for_loss_limits_s=minimum_period,
+                    maximum_extra_dwell_s=max(0., max_cycle_time_s-float(period)),
+                    loss_schedule_slack_s=max_cycle_time_s-minimum_period,
+                    loss_schedule_feasible=minimum_period <= max_cycle_time_s)
+            cycle["passes"] = cycle["passes"] and current_passes
         report["cycle"] = cycle
     return report
 
@@ -581,6 +594,8 @@ if __name__ == "__main__":
                         help="Moving mechanical efficiencies in (0, 1], ideal zero-speed torque transfer")
     parser.add_argument("--mean-transmission-loss-limit-w", dest="transmission_loss_limits_w", nargs=2, action="append",
                         metavar=("JOINT","WATTS"), help="Maximum cycle-average mechanical loss of a modeled transmission")
+    parser.add_argument("--max-cycle-time-s", type=float,
+                        help="Upper period for both travel legs and dwells, including loss-budget dwell planning")
     parser.add_argument("--samples", type=int, default=21)
     args = parser.parse_args()
     try:

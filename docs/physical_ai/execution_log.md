@@ -6487,3 +6487,22 @@ budget for the 3 kg shoulder requires a period of 4.656966 s for
 1.256966 s of stationary dwell. The limiting joint is reported when
 several transmissions have budgets. Dwell does not repair a failing
 moving torque rating or establish a safe gearbox temperature.
+
+### WEB research · hinge datum with identical closed geometry
+
+Prepared a new offline pair to distinguish retaining a cover's rest shape
+from retaining its authored pivot. After GLB reimport, the cover vertices
+match in world coordinates; a local quarter-turn puts the same end point
+282.843 mm apart between the two controls. Left input SHA-256:
+`4de99dddf1d3d2697f49737c21dc2a89181ea06499f6c65786c2bd2d956ed08d`.
+[Control and proposed service measurement](pai-2-compression.md#hinge-datum-retention-in-a-fixture-cover-offline-control).
+No file was submitted. Eleven WEB reports remained New without replies,
+no relevant fix appeared in the public notice list, and the balance was 52 credits.
+
+### Robot design · fixed-motion cycle deadline with loss-constrained dwell
+
+The 3 kg example needs a minimum 4.656966 s period to meet the 1.2 W
+shoulder gearbox-loss budget. A 4.5 s deadline leaves a 0.156966 s
+shortfall. A 4.7 s deadline leaves 0.043034 s after the required dwell.
+The timing check constrains the existing 0.8 s outbound and 1.6 s
+return legs. Other motion constraints retain their own qualification.
