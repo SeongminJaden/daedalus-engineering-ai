@@ -1,0 +1,60 @@
+{
+  "job": 400,
+  "hashes": {
+    "source": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+    "export": "89ed5d99dfe970c26dd88b38ea7765fd3dc024348ec39515360fcddfe9d5b7b1"
+  },
+  "view": "orthographic +Y",
+  "resolution_px": [
+    48,
+    32
+  ],
+  "pitch_mm": 0.5,
+  "depth_statistics": [
+    "minimum",
+    "median",
+    "maximum"
+  ],
+  "sites": [
+    {
+      "pin": "pin-12-0",
+      "target_m": [
+        0.6,
+        0.78,
+        0.0025
+      ],
+      "source_pin_rays": 240,
+      "export_finite_hits": 240,
+      "source_removal_background": [
+        "bench"
+      ],
+      "source_minus_export_depth_mm": [
+        41.69759124341987,
+        45.18666765683127,
+        46.001783180881105
+      ],
+      "rays_with_export_depth_within_1mm_of_removed": 240,
+      "rays_with_export_depth_within_1mm_of_source": 0
+    },
+    {
+      "pin": "pin-12-1",
+      "target_m": [
+        0.6,
+        0.78,
+        -0.4025
+      ],
+      "source_pin_rays": 240,
+      "export_finite_hits": 240,
+      "source_removal_background": [
+        "bench"
+      ],
+      "source_minus_export_depth_mm": [
+        -0.6393441999281713,
+        -0.09642887147909285,
+        2.3571706849075946
+      ],
+      "rays_with_export_depth_within_1mm_of_removed": 0,
+      "rays_with_export_depth_within_1mm_of_source": 238
+    }
+  ]
+}

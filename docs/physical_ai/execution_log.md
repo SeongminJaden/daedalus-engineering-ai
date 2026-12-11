@@ -5112,3 +5112,28 @@ critical stress of 42.394 MPa. The 2 mm forearm side wall's ideal value
 is above the hypothetical proportional limit, so this elastic screen
 cannot qualify it. Actual imperfections, edge restraint and material
 data would be needed for hardware qualification.
+
+### Job 400 · the bench masks a missing axle pin in a depth-validity check
+
+We repeated the isolated-roller overhead camera geometry on the complete
+workcell, retaining every surface behind roller 12. Each source pin was
+the first surface on 240 rays at 0.5 mm/pixel. Removing just the pin from
+the source exposed the bench on every one of those rays.
+
+In the returned workcell all 480 rays still produced finite depths. At
+the positive-Z site every return agreed with the pin-removed control to
+within 1 mm. Its surface was a median 45.187 mm below the original pin.
+At the negative-Z site 238 of 240 returns agreed with the intact source
+to within 1 mm and none matched the pin-removed control within that band.
+A valid-pixel count alone cannot distinguish these two outcomes. The
+1 mm band is a comparison tolerance for these ideal orthographic maps;
+no sensor noise or physical camera was used.
+
+Twelve ray depths from the two files were independently checked by solving
+for barycentric coordinates directly against the full meshes. Reproduce
+with `python -m scripts.measure_workcell_pin_depth_map artifacts/beta/complex-workcell-001`.
+[Depth differences and controls](workcell-web-400-pin-depth-map.json) ·
+[Matched overhead views](workcell-400-pin-depth.png).
+
+The refreshed WEB issue list contained eleven New reports with empty
+replies and 55 credits. No duplicate run or manual report was submitted.
