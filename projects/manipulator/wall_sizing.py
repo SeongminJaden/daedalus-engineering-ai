@@ -74,6 +74,62 @@ def _plate_checks(section, stresses, material, k, proportional_limit):
     return checks
 
 
+def _tradeoff(row, report):
+    """Group failed checks across discrete endpoints, preserving one measured witness."""
+    findings = {}
+    for endpoint, point in row.get("endpoints", {"nominal": row}).items():
+        if point["passes"]:
+            continue
+
+        def record(check, location, pose, demand, limit, unit, kind="over_limit"):
+            key = (check, location, kind)
+            finding = findings.setdefault(key, dict(check=check, location=location, kind=kind, endpoints=[]))
+            finding["endpoints"].append(endpoint)
+            # Within one check and location, retain the largest excess in native units.
+            if "witness" not in finding or demand-limit > finding["witness"]["excess"]:
+                finding["witness"] = dict(endpoint=endpoint, pose=pose, demand=demand, limit=limit,
+                                          excess=demand-limit, unit=unit)
+
+        for check, field, allowable, unit in (
+                ("stress", "peak_root_stress_pa", "allowable_root_stress_pa", "Pa"),
+                ("displacement", "peak_tool_displacement_m", "allowable_tool_displacement_m", "m"),
+                ("rotation", "peak_tool_rotation_rad", "allowable_tool_rotation_rad", "rad"),
+                ("pointing", "peak_pointing_error_rad", "allowable_pointing_error_rad", "rad"),
+                ("target", "peak_target_offset_m", "allowable_target_offset_m", "m"),
+                ("shear", "peak_torsional_shear_pa", "allowable_torsional_shear_pa", "Pa"),
+                ("von_mises", "peak_root_von_mises_pa", "allowable_root_von_mises_pa", "Pa")):
+            if not point.get(check + "_passes", True):
+                record(check, point.get(check + "_link", "tool"), point[check + "_pose"],
+                       point[field], report[allowable], unit)
+        for joint in point.get("overloaded_joints", []):
+            record("torque", joint["joint"], joint["limiting_pose"], joint["required_nm"],
+                   report["torque_limits_nm"][joint["joint"]], "N m")
+        for mode, allowable in report.get("principal_allowables_pa", {}).items():
+            check = "principal_" + mode
+            principal = point[check]
+            if not principal["passes"]:
+                record(check, principal["link"], principal["pose"], abs(principal["signed_pa"]), allowable, "Pa")
+        for link, col in point.get("columns", {}).items():
+            if col["status"] == "outside_elastic_range":
+                record("column_min_slenderness", link, col["pose"], col["transition_slenderness"],
+                       col["slenderness"], "1", "unassessed")
+            elif not col["qualifies"]:
+                record("column_factored_compression", link, col["pose"],
+                       report["buckling_min_factor"] * col["compression_n"], col["model_capacity_n"], "N")
+        for face, plate in point.get("root_plates", {}).items():
+            if plate["status"] == "outside_elastic_range":
+                record("plate_elastic_range", face, plate["pose"], plate["ideal_critical_pa"],
+                       report["plate_proportional_limit_pa"], "Pa", "unassessed")
+            elif not plate["qualifies"]:
+                record("plate_compression", face, plate["pose"], plate["compression_pa"],
+                       plate["ideal_critical_pa"], "Pa")
+    best = report["selected"]
+    return dict(upper_wall_m=row["upper_wall_m"], forearm_wall_m=row["forearm_wall_m"],
+                passes=row["passes"], selected=row is best, arm_link_mass_kg=row["arm_link_mass_kg"],
+                mass_delta_vs_selected_kg=None if best is None else row["arm_link_mass_kg"]-best["arm_link_mass_kg"],
+                findings=list(findings.values()))
+
+
 def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, limits_nm, *,
                  target_kg=SPEC.payload_kg, tool_mass_kg=0., tool_com_m=(0., 0., 0.), waypoints=None,
                  wall_undersize_m=(0., 0.), joint_stiffness_nm_rad=None, tool_rotation_limit_rad=None,
@@ -179,6 +235,8 @@ def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, 
                    displacement_passes=displacement_ok,
                    stress_passes=stress <= stress_limit_pa, bending_passes=bending["peak_m"] <= tool_limit_m,
                    torque_passes=design["target_within_static_limits"], passes=passed)
+        if not row["torque_passes"]:
+            row["overloaded_joints"] = [joint for joint in design["joint_requirements"] if joint["spare_nm"] < 0]
         if buckling_k_factors is not None:
             columns = {}
             for link, length, k in zip(("upper_arm", "forearm"), (SPEC.upper_arm_m, SPEC.forearm_m),
@@ -342,6 +400,7 @@ def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, 
     if tube_torsion:
         report.pop("allowable_tool_bending_m", None)
         report["displacement_model"] += " and closed-section tube torsion"
+    report["tradeoffs"] = [_tradeoff(row, report) for row in rows]
     return report
 
 

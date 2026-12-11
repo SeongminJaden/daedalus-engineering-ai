@@ -5137,3 +5137,14 @@ with `python -m scripts.measure_workcell_pin_depth_map artifacts/beta/complex-wo
 
 The refreshed WEB issue list contained eleven New reports with empty
 replies and 55 credits. No duplicate run or manual report was submitted.
+
+### Robot design · why a lighter tube pair was rejected
+
+The wall selector now reports the nominal mass difference from the
+selected pair and the governing measurements for each failed check.
+In the documented example, the 3 / 3 mm pair saves 129.884 g relative
+to 4 / 3 mm. Reducing only the upper wall produces the peak stress
+(1.392801 MPa versus 1.32 MPa), while reducing both walls produces
+the peak tool displacement (62.374 µm versus 60 µm). A model outside
+its applicability range has a separate finding from a numerical overload.
+[Command and result interpretation](../../core/assembly/README.md#reading-the-wall-gauge-tradeoff-table).

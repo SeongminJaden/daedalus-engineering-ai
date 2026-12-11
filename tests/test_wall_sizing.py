@@ -562,3 +562,32 @@ def test_plate_qualification_tracks_wall_endpoints_and_omits_inelastic_reserve()
 def test_invalid_plate_parameters(opts):
     with pytest.raises(ValueError, match="plate|Plate"):
         select_walls([.003], [.003], **KW, **opts)
+
+
+def test_tradeoffs_preserve_distinct_governing_geometry_and_mass_tradeoff():
+    report = select_walls([.003, .004], [.003], wall_undersize_m=(.0002, .0002), **KW)
+    thin, chosen = report["tradeoffs"]
+    failures = {r["check"]: r for r in thin["findings"]}
+    assert failures.keys() == {"stress", "displacement"}
+    assert failures["stress"]["witness"]["endpoint"] == "upper_reduced"
+    displacement = failures["displacement"]
+    assert set(displacement["endpoints"]) == {"upper_reduced", "both_reduced", "forearm_reduced"}
+    assert displacement["witness"]["endpoint"] == "both_reduced"
+    assert displacement["witness"]["excess"] == pytest.approx(2.37397e-6, rel=1e-5)
+    assert thin["mass_delta_vs_selected_kg"] == pytest.approx(-.129884, rel=1e-5)
+    assert chosen["selected"] and chosen["findings"] == []
+
+
+def test_tradeoffs_distinguish_model_applicability_from_torque_overload():
+    opts = KW | dict(limits_nm=[.1]*6, waypoints={"up": [0,.9,0,0,0,0]},
+                     buckling_k_factors=(2.,2.), plate_buckling_k=4., plate_proportional_limit_pa=1e6)
+    report = select_walls([.003], [.003], **opts)
+    summary, = report["tradeoffs"]
+    assert summary["mass_delta_vs_selected_kg"] is None and not summary["selected"]
+    findings = summary["findings"]
+    assert {f["check"] for f in findings if f["kind"] == "unassessed"} == {
+        "column_min_slenderness", "plate_elastic_range"}
+    torque = next(f for f in findings if f["check"] == "torque")
+    assert torque["kind"] == "over_limit" and torque["endpoints"] == ["nominal"]
+    assert torque["witness"]["pose"] == "up"
+    assert torque["witness"]["demand"] > torque["witness"]["limit"] == .1

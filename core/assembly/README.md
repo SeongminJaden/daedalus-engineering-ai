@@ -1168,3 +1168,29 @@ This screening assumes initially flat, isotropic, thin plates and a
 user-justified edge restraint. Wall corners, imperfections, shear–compression
 interaction, growth of buckles beyond onset and other stations along the
 member need separate checks. [SSRC stability guide, plate elements in compression](https://www.ce.jhu.edu/cfs/cfslibrary/SSRC%20Guide%202009%20Ch%204%20plates%20Schafer%20version.pdf)
+
+### Reading the wall gauge tradeoff table
+
+The wall selector emits one `tradeoffs` row per nominal gauge pair. To inspect the
+selection and the measurements responsible for rejecting the lighter pair, run
+
+```sh
+python -m projects.manipulator.wall_sizing --upper-walls-m .003 .004 --forearm-walls-m .003 \
+  --wall-undersize-m .0002 .0002 --stress-limit-pa 1320000 --tool-limit-m .000060 \
+  --limits-nm 10 32 21 5 8 5 --target-kg 3 --tool-mass-kg .5 --tool-com-m .08 .04 0 | jq '.tradeoffs'
+```
+
+The 3/3 mm pair saves 129.884 g relative to the selected 4/3 mm pair. At the
+extended pose, reducing the upper wall alone gives the largest root stress,
+1.392801 MPa against 1.32 MPa. Reducing both walls gives the largest tool
+displacement, 62.374 µm against 60 µm. The 4/3 mm pair meets both limits and
+the torque ratings at all four sampled geometry endpoints.
+
+Each finding lists the affected endpoints and retains the largest excess in
+native units for that check and location. An `over_limit` finding compares a
+mechanical demand with its allowance. An `unassessed` finding compares model
+applicability quantities. For the Euler column these are the minimum required
+and actual slenderness. For a plate these are the predicted elastic critical
+stress and material proportional limit. Such findings require another model or
+evidence before the design qualifies. A null mass difference means that the
+catalog contained no qualifying design.
