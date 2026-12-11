@@ -870,3 +870,30 @@ The governing pose for orientation is selected independently of the
 position and stress maxima. This calculation uses beam bending and
 small rotations; tube torsion and local mounting flexibility remain
 outside the model.
+
+#### Pointing tolerance for a roll-insensitive tool
+
+A beam emitter or axisymmetric gripper may tolerate rotation around its
+own pointing direction. Use `--pointing-axis 1 0 1 --pointing-limit-rad
+.000950` with the 550 µm compliant gauge example above, omitting the
+full orientation limit when only pointing matters. The three direction
+components are in the tool frame and are normalized. Both angular limits
+can be supplied when a task specifies both.
+
+For a small tool-frame rotation **θ** and normalized direction **a**,
+the angular deviation is `‖θ × a‖`. Rotation parallel to **a** contributes
+zero, while perpendicular rotation contributes its full magnitude.
+Each manufacturing endpoint and each pose gets its own projection.
+
+| Nominal upper / forearm (mm) | Nominal pointing error (mrad) | Largest endpoint error (mrad) |
+| --- | ---: | ---: |
+| 3 / 3 | 0.946956 | 0.951871 |
+| 3 / 4 | 0.941773 | 0.945524 |
+| 4 / 3 | 0.936489 | 0.939951 |
+| 4 / 4 | 0.931210 | 0.933495 |
+
+At 0.950 mrad the 3 / 3 mm pair passes nominally but fails after wall
+undersize. The lightest pair meeting the pointing, position, torque and
+stress requirements is 3 / 4 mm. This is an angular direction check;
+a beam spot offset at a distant target also depends on tool translation
+and the target geometry.

@@ -5,6 +5,8 @@ from itertools import product
 import json
 import math
 
+import numpy as np
+
 from .arm import starting_sections
 from .payload import load_waypoints, screen
 from .spec import SPEC
@@ -21,12 +23,24 @@ def _gauges(values, section):
 
 def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, limits_nm, *,
                  target_kg=SPEC.payload_kg, tool_mass_kg=0., tool_com_m=(0., 0., 0.), waypoints=None,
-                 wall_undersize_m=(0., 0.), joint_stiffness_nm_rad=None, tool_rotation_limit_rad=None):
+                 wall_undersize_m=(0., 0.), joint_stiffness_nm_rad=None, tool_rotation_limit_rad=None,
+                 pointing_axis=None, pointing_limit_rad=None):
     """Compare catalog pairs at fixed outer dimensions, payload, tool and sampled poses."""
     if any(not math.isfinite(x) or x <= 0 for x in (stress_limit_pa, tool_limit_m)):
         raise ValueError("Supply positive finite allowable stress and displacement limits")
     if tool_rotation_limit_rad is not None and (not math.isfinite(tool_rotation_limit_rad) or tool_rotation_limit_rad < 0):
         raise ValueError("Supply a finite nonnegative allowable tool rotation in radians")
+    if (pointing_axis is None) != (pointing_limit_rad is None):
+        raise ValueError("Supply both a tool-local pointing axis and a pointing limit")
+    if pointing_axis is not None:
+        axis = np.asarray(pointing_axis, dtype=float)
+        if axis.shape != (3,) or not np.isfinite(axis).all() or not np.any(axis):
+            raise ValueError("Supply a finite nonzero three-component pointing axis")
+        if not math.isfinite(pointing_limit_rad) or pointing_limit_rad < 0:
+            raise ValueError("Supply a finite nonnegative pointing limit in radians")
+        # Scale first so very large or small direction vectors normalize safely.
+        axis = axis / np.max(np.abs(axis))
+        axis /= math.hypot(*axis)
     if joint_stiffness_nm_rad is not None and len(joint_stiffness_nm_rad) != SPEC.degrees_of_freedom:
         raise ValueError("Expected six joint stiffnesses in N m/rad")
     sections = starting_sections()
@@ -67,6 +81,13 @@ def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, 
                        rotation_world_rad=response["poses"][pose]["rotation_world_rad"],
                        rotation_passes=angle <= tool_rotation_limit_rad,
                        passes=passed and angle <= tool_rotation_limit_rad)
+        if pointing_axis is not None:
+            angles = {name: math.hypot(*np.cross(r["rotation_tool_rad"], axis))
+                      for name, r in response["poses"].items()}
+            pose = max(angles, key=angles.get)
+            row.update(peak_pointing_error_rad=angles[pose], pointing_pose=pose,
+                       pointing_passes=angles[pose] <= pointing_limit_rad)
+            row["passes"] = row["passes"] and row["pointing_passes"]
         return row, sample
 
     rows = []
@@ -87,6 +108,8 @@ def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, 
                 row[flag] = all(point[flag] for point in endpoints.values())
             if tool_rotation_limit_rad is not None:
                 row["rotation_passes"] = all(point["rotation_passes"] for point in endpoints.values())
+            if pointing_axis is not None:
+                row["pointing_passes"] = all(point["pointing_passes"] for point in endpoints.values())
             row["passes"] = not row["failed_endpoints"]
         rows.append(row)
     best = min((row for row in rows if row["passes"]), key=lambda row: row["arm_link_mass_kg"], default=None)
@@ -96,6 +119,8 @@ def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, 
                 torque_limits_nm=sample["limits_nm"], wall_undersize_m=list(wall_undersize_m))
     if tool_rotation_limit_rad is not None:
         report["allowable_tool_rotation_rad"] = tool_rotation_limit_rad
+    if pointing_axis is not None:
+        report.update(pointing_axis_tool=axis.tolist(), allowable_pointing_error_rad=pointing_limit_rad)
     if joint_stiffness_nm_rad is None:
         report["allowable_tool_bending_m"] = tool_limit_m
         report["displacement_model"] = "tube bending"
@@ -121,6 +146,9 @@ if __name__ == "__main__":
                         help="Positive output stiffnesses for J1 through J6 in N m/rad")
     parser.add_argument("--tool-rotation-limit-rad", type=float,
                         help="Maximum static small-angle tool orientation error in radians")
+    parser.add_argument("--pointing-axis", type=float, nargs=3, metavar=("X", "Y", "Z"),
+                        help="Tool-local pointing direction, normalized internally")
+    parser.add_argument("--pointing-limit-rad", type=float, help="Angular pointing tolerance about that direction")
     parser.add_argument("--waypoints", help="JSON file mapping pose names to six joint angles in radians")
     args = parser.parse_args()
     try:

@@ -4806,3 +4806,35 @@ passed the nominal orientation requirement but exceeded 1.335 mrad at
 a manufacturing endpoint. The 4 / 3 mm pair met both position and
 orientation limits across all tested endpoints and poses.
 [Model assumptions and example](../../core/assembly/README.md#tool-orientation-under-load).
+
+### Job 400 · best common registration for the fourth tray
+
+We searched the full ±0.05 mm X/Z square for a common translation of
+the nine-pin head at fixed yaw. The largest attainable minimum radial
+gap lies between 10.658 and 10.769 µm on the export (outward-rounded
+bounds), versus 396.863 to 396.975 µm on the source. For each cell, the
+minimum gap at its centre plus half its diagonal bounds the best gap
+anywhere inside: translating all axes by a distance can change the
+distance to the nearest fixed mesh point by at most that distance.
+Five refinements after a 20 × 20 initial grid required 720 export
+and 480 source pose evaluations.
+
+At the export witness (X −0.859375 µm, Z +29.453125 µm), an independent
+first-contact descent check cleared all nine pins enlarged radially by
+10.65 µm and detected contact at the limiting pin with 10.77 µm added.
+This bounds ideal geometry over the 43 mm insertion. The result excludes
+tool tilt, compliance, and physical insertion forces.
+
+Reproduce with `python -m scripts.measure_bushing_bank artifacts/beta/complex-workcell-001 --bound-fourth-tray`.
+[Registration witnesses and bounds](workcell-web-400-registration-bound.json).
+The authenticated WEB list showed ten New reports, ten empty replies and
+58 credits. This calculation used the previous download.
+
+### Robot design · pointing direction under static load
+
+The tube selector can now apply a pointing tolerance to a tool-local
+direction. In the 3 kg example, a 0.950 mrad requirement on direction
+(1, 0, 1) selects 3 / 4 mm upper-arm and forearm walls after checking
+manufacturing endpoints. Roll about that axis is unconstrained in this
+example. A separate full-orientation limit can also be imposed.
+[Model and comparison](../../core/assembly/README.md#pointing-tolerance-for-a-roll-insensitive-tool).

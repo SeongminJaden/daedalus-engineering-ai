@@ -145,3 +145,44 @@ def test_tool_rotation_increment_matches_integrated_horizontal_bending_moment(k)
 def test_invalid_rotation_tolerance():
     with pytest.raises(ValueError, match="rotation"):
         select_walls([.004], [.004], tool_rotation_limit_rad=float("nan"), **KW)
+
+
+def test_planar_bending_ignores_roll_and_resolves_oblique_boresight():
+    args = KW | dict(waypoints={"reach": [0.]*6}, tool_rotation_limit_rad=.1,
+                     joint_stiffness_nm_rad=[20000, 90000, 30000, 15000, 15000, 10000])
+    for axis, factor in (([0, 0, 7], 0.), ([3, 0, 0], 1.), ([-2, 0, -2], 2**-.5)):
+        result = select_walls([.004], [.004], **args, pointing_axis=axis, pointing_limit_rad=.1)
+        row = result["candidates"][0]
+        assert row["peak_pointing_error_rad"] == pytest.approx(factor * row["peak_tool_rotation_rad"])
+        assert row["pointing_pose"] == "reach"
+
+
+def test_pointing_uses_tool_frame_in_spatial_pose_and_combines_with_rotation_limit():
+    import numpy as np
+    from core.assembly import forward_kinematics
+    from projects.manipulator.arm import build_arm
+    q = [.4, -.35, .27, .8, -.5, .7]
+    out = select_walls([.004], [.004], **(KW | dict(waypoints={"spatial": q})),
+                       tool_rotation_limit_rad=0., pointing_axis=[0., 1., 0.], pointing_limit_rad=.1)
+    row = out["candidates"][0]
+    world_axis = forward_kinematics(build_arm(), q).tool[:3, 1]
+    expected = np.linalg.norm(np.cross(row["rotation_world_rad"], world_axis))
+    assert row["peak_pointing_error_rad"] == pytest.approx(expected)
+    assert row["pointing_passes"] and not row["rotation_passes"] and out["selected"] is None
+
+
+def test_pointing_manufacturing_endpoint_can_change_gauge_selection():
+    args = KW | dict(stress_limit_pa=2e6, tool_limit_m=.00055, wall_undersize_m=(.0002, .0002),
+                     joint_stiffness_nm_rad=[20000, 90000, 30000, 15000, 15000, 10000])
+    out = select_walls([.003, .004], [.003, .004], **args, pointing_axis=(1, 0, 1), pointing_limit_rad=.00095)
+    row = out["candidates"][0]
+    assert row["endpoints"]["nominal"]["pointing_passes"] and not row["pointing_passes"]
+    assert out["selected"]["upper_wall_m"] == .003 and out["selected"]["forearm_wall_m"] == .004
+
+
+@pytest.mark.parametrize("kwargs", [dict(pointing_axis=[0, 0, 1]), dict(pointing_limit_rad=.01),
+                                    dict(pointing_axis=[0]*3, pointing_limit_rad=.01),
+                                    dict(pointing_axis=[0, 1, 0], pointing_limit_rad=-1.)])
+def test_invalid_pointing_inputs(kwargs):
+    with pytest.raises(ValueError, match="pointing"):
+        select_walls([.004], [.004], **KW, **kwargs)

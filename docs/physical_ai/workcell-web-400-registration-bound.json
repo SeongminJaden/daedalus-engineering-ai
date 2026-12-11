@@ -1,0 +1,48 @@
+{
+  "job": 400,
+  "pin_diameter_mm": 19.2,
+  "slab_y_mm": [
+    747,
+    790
+  ],
+  "source": {
+    "sha256": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+    "trays": [
+      {
+        "tray": 3,
+        "search_half_width_mm": 0.05,
+        "initial_cells_per_axis": 20,
+        "evaluated_poses": 480,
+        "offset_xz_mm": [
+          -7.812500000000217e-05,
+          7.812499999999523e-05
+        ],
+        "limiting_pin_in_tray": 2,
+        "maximum_gap_bounds_mm": [
+          0.39686391702826285,
+          0.39697440246282323
+        ]
+      }
+    ]
+  },
+  "export": {
+    "sha256": "89ed5d99dfe970c26dd88b38ea7765fd3dc024348ec39515360fcddfe9d5b7b1",
+    "trays": [
+      {
+        "tray": 3,
+        "search_half_width_mm": 0.05,
+        "initial_cells_per_axis": 20,
+        "evaluated_poses": 720,
+        "offset_xz_mm": [
+          -0.0008593750000000021,
+          0.029453125
+        ],
+        "limiting_pin_in_tray": 5,
+        "maximum_gap_bounds_mm": [
+          0.010658087736445054,
+          0.010768573171005453
+        ]
+      }
+    ]
+  }
+}
