@@ -2460,3 +2460,30 @@ rm "$pose_file"
 
 Both maxima occur at the extended pose with both walls reduced by 0.1 mm.
 At the tighter limit the original pair exceeds the allowance by 0.009813 mm.
+
+#### Closest stock pair when tool displacement alone exceeds the limit
+
+When the selector finds no qualifying stock, `closest_displacement_only_miss`
+gives the smallest required reduction in worst-case tool displacement among
+pairs that pass every other configured selection gate. A null value means
+no pair qualifies for this diagnostic. Ties resolve by nominal link mass,
+then upper and forearm gauge. The reported reduction measures the design
+shortfall at the existing ceiling.
+
+```sh
+pose_file=$(mktemp)
+printf '%s\n' '{"extended":[0,0,0,0,0,0]}' > "$pose_file"
+python -m projects.manipulator.wall_sizing \
+  --upper-walls-m .001 .0012 --forearm-walls-m .001 .0012 \
+  --waypoints "$pose_file" --target-kg 20 --wall-undersize-m .0001 .0001 \
+  --limits-nm 1000 1000 1000 1000 1000 1000 --stress-limit-pa 100000000 \
+  --plate-buckling-k 4 --plate-proportional-limit-pa 180000000 --plate-min-factor 2 \
+  --tool-limit-m .00075 |
+  python -c 'import json,sys; print(json.load(sys.stdin)["closest_displacement_only_miss"])'
+rm "$pose_file"
+```
+
+At 20 kg, the 1.2 / 1.2 mm pair reaches **0.753343 mm** against a 0.750 mm
+ceiling. It needs **3.343 µm** less tool displacement at the extended pose
+with both walls reduced. Adding a 1.38 kg link mass budget excludes that pair.
+The closest remaining pair, 1.2 / 1.0 mm, needs **59.813 µm** less displacement.

@@ -6262,3 +6262,28 @@ forearm from 1.0 to 1.2 mm. The 1.2 mm upper arm stays selected. The chosen
 design has 0.046657 mm remaining displacement allowance at the tighter
 limit. Its report identifies the extended pose and both reduced walls as
 the governing case.
+
+### WEB job 400 · quantized lateral commands for bin entry
+
+Assume independent X and Z commands on a square grid anchored at each
+nominal bin centre, zero yaw and a 227.930 mm square gauge descending to
+Y = 790 mm. A 10 µm grid clears all four source bins. It clears returned
+bins 1–3 at zero offset, but no command in the ±1 mm search region can
+clear returned bin 0: its necessary X interval lies strictly between
+−8.526 and −2.779 µm. A 5 µm grid admits (−5, 0) µm. A direct sweep of
+the returned triangles at that position yielded a 227.934441 mm contact
+width and no intersection with the test gauge. Actual robot repeatability
+and calibration errors are outside this ideal command-grid calculation.
+
+Replay `python -m scripts.measure_bin_command_grid 10` and repeat with
+`5`. The test uses [archived bounds and verified offsets](workcell-web-400-bin-recenter.json).
+Eleven WEB reports remained New with empty replies, and the displayed
+balance was 52 credits. No upload or charge occurred.
+
+### Robot design · closest stock missing only the displacement requirement
+
+For the 20 kg extended pose and a 0.750 mm limit, the closest otherwise
+qualifying pair has 1.2 mm walls on both links. With both walls reduced by
+0.1 mm it requires a 3.343 µm displacement reduction. A 1.38 kg mass budget
+changes the closest pair to 1.2/1.0 mm; at 1.37 kg no displacement-only
+candidate remains.

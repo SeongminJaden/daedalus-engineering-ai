@@ -536,3 +536,22 @@ def test_selected_displacement_headroom_changes_stock_at_same_payload():
     h = reserve["selected_tool_displacement_headroom"]
     assert h["witness"]["load_case"] == "reserve" and h["witness"]["payload_kg"] == 20.
     assert h["demand_m"] == pytest.approx(.0007533429671)
+
+
+def test_closest_displacement_only_miss_excludes_overbudget_or_other_failures():
+    from projects.manipulator.wall_sizing import select_walls
+
+    opts = dict(upper_walls_m=[.001, .0012], forearm_walls_m=[.001, .0012],
+                stress_limit_pa=1e8, limits_nm=[1000]*6, waypoints={"extended": [0]*6},
+                target_kg=19., required_reserve_kg=1., tool_limit_m=.00075,
+                wall_undersize_m=(.0001, .0001), plate_min_factor=2.,
+                plate_buckling_k=4., plate_proportional_limit_pa=180e6)
+    for budget, forearm, reduction in [(None, .0012, .0000033429671), (1.38, .001, .0000598130283)]:
+        r = select_walls(**opts, link_mass_budget_kg=budget)
+        assert r["selected"] is None
+        miss = r["closest_displacement_only_miss"]
+        assert (miss["upper_wall_m"], miss["forearm_wall_m"]) == (.0012, forearm)
+        assert miss["required_reduction_m"] == pytest.approx(reduction)
+        assert miss["demand_m"] == pytest.approx(miss["limit_m"] + reduction)
+        assert miss["witness"] == dict(load_case="reserve", payload_kg=20., endpoint="both_reduced", pose="extended")
+    assert select_walls(**opts, link_mass_budget_kg=1.37)["closest_displacement_only_miss"] is None

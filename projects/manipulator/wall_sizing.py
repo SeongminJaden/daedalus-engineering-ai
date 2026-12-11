@@ -781,6 +781,20 @@ def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, 
         report["qualified_by_mass"] = [dict(upper_wall_m=r["upper_wall_m"], forearm_wall_m=r["forearm_wall_m"],
                                              arm_link_mass_kg=r["arm_link_mass_kg"])
                                        for r in sorted(rows, key=lambda r: r["arm_link_mass_kg"]) if r["passes"]]
+    if best is None:
+        misses = []
+        for row, summary in zip(rows, report["tradeoffs"]):
+            if {finding["check"] for finding in summary["findings"]} != {"displacement"}:
+                continue
+            if selection_objective == "max-symmetric-payload" and row["payload_tolerance"] is None:
+                continue
+            point = displacement_point(row, target_kg, required_reserve_kg)
+            misses.append(dict(upper_wall_m=row["upper_wall_m"], forearm_wall_m=row["forearm_wall_m"],
+                               arm_link_mass_kg=row["arm_link_mass_kg"], limit_m=tool_limit_m,
+                               demand_m=point["worst_displacement_m"], witness=point["witness"],
+                               required_reduction_m=point["worst_displacement_m"] - tool_limit_m))
+        report["closest_displacement_only_miss"] = min(misses, default=None, key=lambda m: (
+            m["required_reduction_m"], m["arm_link_mass_kg"], m["upper_wall_m"], m["forearm_wall_m"]))
     return report
 
 
