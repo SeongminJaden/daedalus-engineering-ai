@@ -736,3 +736,34 @@ def test_sampled_root_stress_capacity_replays_the_reported_corner_and_endpoint()
         direct = select_walls(**(opts | dict(target_kg=mass, waypoints={str(i):q for i,q in enumerate(poses)})))
         row, = direct["candidates"]
         assert row["stress_passes"] == expected and row["torque_passes"] and row["displacement_passes"]
+
+
+def test_directional_root_allowable_changes_payload_ceiling_and_catalog_findings():
+    from projects.manipulator.arm import joint_segment_samples
+    from projects.manipulator.wall_sizing import select_for_export
+    start, end = [0,-1,0,0,0,0], [0,1,0,0,0,0]
+    poses = joint_segment_samples(start,end,3)
+    opts = KW | dict(upper_walls_m=[.004], forearm_walls_m=[.003], limits_nm=[100]*6, stress_limit_pa=1.25e6,
+                     root_compression_limit_pa=1.23e6, principal_tension_limit_pa=9e6,
+                     tool_limit_m=55e-6, waypoints={"start":start}, wall_undersize_m=(.0001,.0001))
+    r = select_for_export(opts,end,True,configurations=poses)
+    q = r["export_pose_qualification"]
+    assert q["scope"]["principal_allowables_pa"] == {"tension":9e6}
+    assert q["scope"]["root_normal_allowables_pa"] == {"compression":1.23e6}
+    cap = q["sampled_segment"]["torque_displacement_and_root_stress_payload_interval"]
+    hi, witness = cap["max_payload_kg"], cap["upper_witness"]
+    assert hi == pytest.approx(3.053921766) and witness["stress_side"] == "compression"
+    assert witness["signed_stress_pa"] == pytest.approx(-1.23e6) and witness["endpoint"] == "forearm_reduced"
+    for offset, allowed in ((-.0001, True), (.0001, False)):
+        check = select_walls(**(opts | dict(target_kg=hi+offset, waypoints={str(i):q for i,q in enumerate(poses)})))
+        row, = check["candidates"]
+        assert row["root_normal_compression"]["passes"] == allowed and row["stress_passes"] and row["principal_tension"]["passes"]
+        assert row["passes"] == allowed
+        if not allowed:
+            assert [f["check"] for f in check["tradeoffs"][0]["findings"]] == ["root_normal_compression"]
+
+
+@pytest.mark.parametrize("invalid", [{"root_tension_limit_pa": -1}, {"root_compression_limit_pa": float("nan")}])
+def test_invalid_signed_root_allowables(invalid):
+    with pytest.raises(ValueError, match="Root normal"):
+        select_walls([.003], [.003], **KW, **invalid)

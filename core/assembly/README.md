@@ -1459,3 +1459,22 @@ At the horizontal midpoint, the forearm-reduced endpoint (4.0/2.9 mm walls)
 reaches −1.250 MPa at the −y, −z forearm corner. The 3 kg target has 119.001 g
 of headroom across these three criteria. Shear, equivalent stress, buckling
 and other configured checks still apply at the selected target payload only.
+
+#### Different allowable stresses in tension and compression
+
+Add `--root-tension-limit-pa` or `--root-compression-limit-pa` to impose
+additional limits on axial-plus-bending stress. Both arguments are positive
+magnitudes or zero. The required symmetric `--stress-limit-pa` remains an
+upper bound in both directions. At each corner the effective band runs from
+minus the smaller compression limit to plus the smaller tension limit. The
+solver applies this band when selecting the tube pair at the target payload
+and when computing its variable-payload interval. Stress witnesses identify
+the active side and its effective allowable.
+
+In the preceding example keep the symmetric limit at 1.25 MPa and append
+`--root-compression-limit-pa 1230000`. The capacity falls from 3.119001 kg
+to **3.053922 kg**. The horizontal forearm corner reaches −1.23 MPa with the
+4.0/2.9 mm manufacturing endpoint. Tension retains its 1.25 MPa ceiling.
+Separate principal-stress checks include torsional shear and appear as
+`principal_tension` or `principal_compression` in the target-payload results.
+The variable-payload corner assessment covers axial-plus-bending normal stress.

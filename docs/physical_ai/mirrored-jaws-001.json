@@ -1,0 +1,32 @@
+{
+  "mirrored": {
+    "sha256": "6df45411cd9848b758c650ded6eb45c8f77214b33a0d99ae67509a3b070e74ac",
+    "bytes": 1292,
+    "mesh_definitions": 1,
+    "faces": 40,
+    "gap_mm": {
+      "stem": 43.999999947845936,
+      "tip": 30.00000044703484
+    }
+  },
+  "baked": {
+    "sha256": "4921db8a17194f3dea19ce8251bd3fda5a20e3d5310e72bacbf0596ebce3fdca",
+    "bytes": 2156,
+    "mesh_definitions": 2,
+    "faces": 40,
+    "gap_mm": {
+      "stem": 43.999999947845936,
+      "tip": 30.00000044703484
+    }
+  },
+  "unmirrored": {
+    "sha256": "9e88887ee29b5aff11ba2652847f80883722c9285a1141eea2d84c4b4ab93011",
+    "bytes": 1288,
+    "mesh_definitions": 1,
+    "faces": 40,
+    "gap_mm": {
+      "stem": 43.999999947845936,
+      "tip": 37.000000197440386
+    }
+  }
+}

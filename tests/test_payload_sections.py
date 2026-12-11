@@ -393,3 +393,18 @@ def test_signed_root_corner_bounds_have_different_lower_and_upper_witnesses():
     slopes["p"]["upper_arm"]["-y,-z"] = 0.
     assert not root_stress_payload_interval(base, bias, slopes, 2.)["feasible"]
     assert base["max_payload_kg"] == 5.
+
+
+def test_asymmetric_root_band_tracks_compression_and_tension_for_negative_slope():
+    from projects.manipulator.payload_bending import root_stress_payload_interval
+
+    base = dict(feasible=True, min_payload_kg=0., max_payload_kg=None)
+    bias = {"p":{"upper_arm":{"-y,+z":4.}}}
+    slopes = {"p":{"upper_arm":{"-y,+z":-2.}}}
+    # -1 <= 4 - 2m <= 3, with tension still capped by the symmetric 3 Pa limit.
+    bounds = root_stress_payload_interval(base, bias, slopes, 3., tension=5., compression=1.)
+    assert (bounds["min_payload_kg"], bounds["max_payload_kg"]) == (.5,2.5)
+    assert (bounds["min_corner"]["stress_side"], bounds["min_corner"]["signed_stress_pa"]) == ("tension",3.)
+    assert (bounds["max_corner"]["stress_side"], bounds["max_corner"]["signed_stress_pa"]) == ("compression",-1.)
+    slopes["p"]["upper_arm"]["-y,+z"] = 0.
+    assert not root_stress_payload_interval(base, bias, slopes, 5., tension=3.)["feasible"]

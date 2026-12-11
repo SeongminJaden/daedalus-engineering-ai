@@ -109,6 +109,11 @@ def _tradeoff(row, report):
             principal = point[check]
             if not principal["passes"]:
                 record(check, principal["link"], principal["pose"], abs(principal["signed_pa"]), allowable, "Pa")
+        for mode, allowable in report.get("root_normal_allowables_pa", {}).items():
+            check = "root_normal_" + mode
+            item = point[check]
+            if not item["passes"]:
+                record(check, item["link"], item["pose"], item["demand_pa"], allowable, "Pa")
         for link, col in point.get("columns", {}).items():
             if col["status"] == "outside_elastic_range":
                 record("column_min_slenderness", link, col["pose"], col["transition_slenderness"],
@@ -136,6 +141,7 @@ def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, 
                  pointing_axis=None, pointing_limit_rad=None, standoff_m=None, target_offset_limit_m=None,
                  standoff_range_m=None, tube_torsion=False, torsional_shear_limit_pa=None, von_mises_limit_pa=None,
                  principal_tension_limit_pa=None, principal_compression_limit_pa=None,
+                 root_tension_limit_pa=None, root_compression_limit_pa=None,
                  buckling_k_factors=None, buckling_min_factor=None, buckling_model="euler",
                  column_compressive_yield_pa=None, plate_buckling_k=None, plate_proportional_limit_pa=None,
                  include_joint_requirements=False):
@@ -146,6 +152,10 @@ def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, 
         raise ValueError("Supply a finite nonnegative torsional shear stress limit in pascals")
     if von_mises_limit_pa is not None and (not math.isfinite(von_mises_limit_pa) or von_mises_limit_pa < 0):
         raise ValueError("Supply a finite nonnegative von Mises allowable in pascals")
+    normal_limits = {key: value for key, value in (("tension", root_tension_limit_pa),
+                     ("compression", root_compression_limit_pa)) if value is not None}
+    if any(not math.isfinite(v) or v < 0 for v in normal_limits.values()):
+        raise ValueError("Root normal allowables must be finite nonnegative stress magnitudes")
     principal_limits = {key: limit for key, limit in (("tension", principal_tension_limit_pa),
                         ("compression", principal_compression_limit_pa)) if limit is not None}
     if any(not math.isfinite(v) or v < 0 for v in principal_limits.values()):
@@ -222,7 +232,8 @@ def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, 
                         section_overrides=overrides, waypoints=waypoints, joint_stiffness_nm_rad=joint_stiffness_nm_rad,
                         report_tube_torsion=evaluate_torsion or plate_buckling_k is not None,
                         candidate_capacity_check=(displacement_model, tool_limit_m) if include_joint_requirements else None,
-                        candidate_root_stress_limit_pa=stress_limit_pa if include_joint_requirements else None)
+                        candidate_root_stress_limit_pa=stress_limit_pa if include_joint_requirements else None,
+                        root_normal_limits=normal_limits)
         design = sample["candidate"]
         stresses = design["beam_peaks"]
         governing = max(stresses, key=lambda link: stresses[link]["root_normal_stress_pa"])
@@ -239,6 +250,16 @@ def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, 
                    displacement_passes=displacement_ok,
                    stress_passes=stress <= stress_limit_pa, bending_passes=bending["peak_m"] <= tool_limit_m,
                    torque_passes=design["target_within_static_limits"], passes=passed)
+        for mode, limit in normal_limits.items():
+            sign = 1 if mode == "tension" else -1
+            value, name, link, corner = max(
+                ((value, name, link, corner) for name, links in design["root_corner_stresses_pa"].items()
+                 for link, corners in links.items() for corner, value in corners.items()),
+                key=lambda item: sign*item[0])
+            demand = max(0., sign*value)
+            row["root_normal_"+mode] = dict(signed_pa=value, demand_pa=demand, pose=name, link=link, corner=corner,
+                                            spare_pa=limit-demand, passes=demand <= limit)
+            row["passes"] = row["passes"] and demand <= limit
         if include_joint_requirements:
             row["joint_requirements"] = design["joint_requirements"]
             row["combined_payload_bounds"] = design["combined_payload_interval"]
@@ -362,6 +383,10 @@ def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, 
                 corner = max(endpoints, key=lambda name: endpoints[name]["peak_root_von_mises_pa"])
                 row["governing_von_mises_endpoint"] = corner
                 row["von_mises_passes"] = endpoints[corner]["von_mises_passes"]
+            for mode in normal_limits:
+                field = "root_normal_" + mode
+                corner = max(endpoints, key=lambda name: endpoints[name][field]["demand_pa"])
+                row[field] = {**endpoints[corner][field], "endpoint": corner}
             for key in principal_limits:
                 field = f"principal_{key}"
                 corner = max(endpoints, key=lambda name: abs(endpoints[name][field]["signed_pa"]))
@@ -383,6 +408,8 @@ def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, 
         report.update(buckling_k_factors=list(buckling_k_factors), buckling_min_factor=buckling_min_factor, buckling_model=buckling_model)
     if plate_buckling_k is not None:
         report.update(plate_buckling_k=plate_buckling_k, plate_proportional_limit_pa=plate_proportional_limit_pa)
+    if normal_limits:
+        report["root_normal_allowables_pa"] = normal_limits
     if principal_limits:
         report["principal_allowables_pa"] = principal_limits
     if von_mises_limit_pa is not None:
@@ -540,6 +567,8 @@ if __name__ == "__main__":
                         help="Effective-length factors for weak-axis global Euler buckling")
     parser.add_argument("--buckling-min-factor", type=float, help="Minimum modeled column capacity to applied load ratio")
     parser.add_argument("--principal-tension-limit-pa", type=float, help="Allowable tensile principal stress")
+    parser.add_argument("--root-tension-limit-pa", type=float, help="Additional axial-plus-bending root tensile limit in Pa")
+    parser.add_argument("--root-compression-limit-pa", type=float, help="Additional axial-plus-bending root compression magnitude in Pa")
     parser.add_argument("--principal-compression-limit-pa", type=float, help="Allowable compressive principal stress magnitude")
     parser.add_argument("--von-mises-limit-pa", type=float,
                         help="Allowable equivalent stress from co-located root normal stress and torsional shear")

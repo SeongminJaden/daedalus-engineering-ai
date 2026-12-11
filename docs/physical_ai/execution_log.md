@@ -5486,3 +5486,38 @@ horizontal midpoint. Two full forward checks bracketed the solution.
 Their peak tool displacements remained under 55 µm. These are static
 estimates for the specified poses and discrete wall conditions.
 [Load model and command options](../../core/assembly/README.md#payload-range-with-the-tube-root-normal-stress-limit).
+
+### Robot design · independent tension and compression limits
+
+The sampled root normal stress check now accepts separate tensile and
+compressive allowables alongside the symmetric limit. In the 4/3 mm tube
+example, lowering only the compressive allowance from 1.25 to 1.23 MPa
+changed the payload ceiling from 3.119001 to 3.053922 kg. The horizontal
+forearm at its 2.9 mm wall endpoint reached the compressive limit first.
+The interval covers axial and bending normal stress, output torque and
+translation at the specified poses. Principal stress including torsional
+shear remains a separate check at the target load.
+
+### WEB job 409 · handedness of a mirrored gripper finger
+
+A stepped finger is shared by two nodes; the right node reflects it across
+X. A baked local control has the same world-space vertices, while removing
+the reflection widens the tip from 30 to 37 mm without changing the 44 mm
+stem gap. The control changes the fit decision for a laterally positionable
+32 mm wide gauge between the tip faces. The sections are taken at Z = 15
+and 35 mm. They describe the mesh at those heights, not a grasp test.
+
+The official WEB guide requested an authorized GLB and a credit check before
+execution. Jobs 407, 405, 402 and 400 were already present before the new run.
+The optimizer received only the 1,292-byte mirrored input. Preflight noted
+the absence of texture. Optimize Asset / Measurement · Digital Twin quoted
+three credits from 55. Job 409 completed in 58 seconds. The downloaded
+6,532-byte GLB retained 40 triangles across two mesh definitions. Its stem
+and tip gaps were 44.0000 and 30.0000 mm, preserving the source decision.
+The refreshed workspace showed 52 credits. The existing eleven reports
+showed no replies before this run. No new issue was filed for this result.
+
+Generate the matched fixtures with
+`python -m scripts.prepare_mirrored_jaws --output DIRECTORY`; measure
+the downloaded GLB with `--measure FILE`. [Input and local controls](mirrored-jaws-001.json) ·
+[Service receipt and measurements](mirrored-jaws-web-409.json).

@@ -102,7 +102,8 @@ def default_waypoints():
 def screen(limits_nm, target_kg=SPEC.payload_kg, margin=SPEC.torque_margin, *,
            tool_mass_kg=0.0, tool_com_m=(0.0, 0.0, 0.0),
            waypoints=None, interior_samples=0, section_overrides=None, joint_stiffness_nm_rad=None,
-           tool_displacement_limit_m=None, report_tube_torsion=False, candidate_capacity_check=None, candidate_root_stress_limit_pa=None):
+           tool_displacement_limit_m=None, report_tube_torsion=False, candidate_capacity_check=None, candidate_root_stress_limit_pa=None,
+           root_normal_limits=None):
     """Screen the reference arm and optionally one combination of link sections.
 
     report_tube_torsion adds a separate forward response for the wall selector.
@@ -128,9 +129,9 @@ def screen(limits_nm, target_kg=SPEC.payload_kg, margin=SPEC.torque_margin, *,
             tool_mass_kg=tool_mass_kg, tool_com_m=tool_com_m)
         record = dict(link_mass_kg=design.total_mass_kg(density), **asdict(envelope),
                       target_within_static_limits=envelope.accepts(target_kg))
-        if section_overrides is not None or joint_stiffness_nm_rad is not None or report_tube_torsion:
+        if section_overrides is not None or joint_stiffness_nm_rad is not None or report_tube_torsion or root_normal_limits:
             record.update(beam_response(design, poses, material, target_kg, tool_mass_kg, tool_com_m,
-                                        joint_stiffness_nm_rad, tube_torsion=report_tube_torsion))
+                                        joint_stiffness_nm_rad, tube_torsion=report_tube_torsion, root_corners=bool(root_normal_limits)))
         if tool_displacement_limit_m is not None:
             sizing = stiffness_scale_interval(record["tool_bending"]["poses"],
                                              record["tool_with_joint_compliance"]["poses"],
@@ -172,7 +173,7 @@ def screen(limits_nm, target_kg=SPEC.payload_kg, margin=SPEC.torque_margin, *,
             if corners:
                 record["root_stress_combined_interval"] = root_stress_payload_interval(
                     record["combined_payload_interval"], unloaded["root_corner_stresses_pa"],
-                    unit["root_corner_stresses_pa"], candidate_root_stress_limit_pa)
+                    unit["root_corner_stresses_pa"], candidate_root_stress_limit_pa, **(root_normal_limits or {}))
         return record
 
     analysis = "static gravity at two poses" if len(poses) == 2 else "static gravity at sampled poses"

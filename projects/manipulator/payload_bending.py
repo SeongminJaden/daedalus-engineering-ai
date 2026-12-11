@@ -84,8 +84,12 @@ def combined_payload_interval(envelope, unloaded, unit_load, limit_m):
                 min_pose=low_pose, max_pose=high_pose)
 
 
-def root_stress_payload_interval(base_interval, unloaded, unit_load, limit_pa):
-    """Intersect |bias + mass*slope| at the same physical corner for both load cases."""
+def root_stress_payload_interval(base_interval, unloaded, unit_load, limit_pa, *, tension=None, compression=None):
+    """Bound signed axial-plus-bending stresses at matching physical root corners."""
+    if any(not math.isfinite(v) or v < 0 for v in (limit_pa, tension, compression) if v is not None):
+        raise ValueError("Root normal stress limits must be finite nonnegative magnitudes")
+    tension = limit_pa if tension is None else min(limit_pa, tension)
+    compression = limit_pa if compression is None else min(limit_pa, compression)
     result = dict(base_interval)
     if not result["feasible"]:
         return result
@@ -94,19 +98,21 @@ def root_stress_payload_interval(base_interval, unloaded, unit_load, limit_pa):
             for corner, bias in corners.items():
                 slope = unit_load[pose][link][corner]
                 if slope == 0:
-                    if abs(bias) > limit_pa:
+                    if not -compression <= bias <= tension:
                         return dict(feasible=False, min_payload_kg=None, max_payload_kg=None,
                                     reason="Payload-independent root normal stress exceeds its limit")
                     continue
-                roots = sorted(((-limit_pa-bias)/slope, (limit_pa-bias)/slope))
-                for field, mass in zip(("min", "max"), roots):
+                roots = sorted((((-compression-bias)/slope, "compression", compression),
+                                ((tension-bias)/slope, "tension", tension)))
+                for field, (mass, mode, allowable) in zip(("min", "max"), roots):
                     key = field + "_payload_kg"
                     previous = result[key]
                     tighter = mass > previous if field == "min" else previous is None or mass < previous
                     if tighter:
                         result.update({key: mass, field+"_constraint": "root_normal_stress", field+"_pose": pose,
                                        field+"_corner": dict(link=link, corner=corner, bias_pa=bias,
-                                                             slope_pa_per_kg=slope, signed_stress_pa=bias+mass*slope)})
+                                                             slope_pa_per_kg=slope, signed_stress_pa=bias+mass*slope,
+                                                             stress_side=mode, allowable_pa=allowable)})
                 if result["max_payload_kg"] is not None and result["min_payload_kg"] > result["max_payload_kg"]:
                     return dict(feasible=False, min_payload_kg=None, max_payload_kg=None,
                                 reason="Root normal stress and other payload intervals do not overlap")

@@ -1,0 +1,31 @@
+{
+  "job": 409,
+  "operation": "Optimize Asset",
+  "target_application": "Measurement \u00b7 Digital Twin",
+  "elapsed_seconds": 58,
+  "quoted_credits": 3,
+  "credits_before": 55,
+  "credits_after": 52,
+  "source": {
+    "sha256": "6df45411cd9848b758c650ded6eb45c8f77214b33a0d99ae67509a3b070e74ac",
+    "bytes": 1292,
+    "mesh_definitions": 1,
+    "faces": 40,
+    "gap_mm": {
+      "stem": 43.999999947845936,
+      "tip": 30.00000044703484
+    },
+    "extensions_used": []
+  },
+  "export": {
+    "sha256": "c18dc7b544ae4338cae1352a40fcdfa459a4c6e1c77c71e7da217334266b73f3",
+    "bytes": 6532,
+    "mesh_definitions": 2,
+    "faces": 40,
+    "gap_mm": {
+      "stem": 43.99999976158142,
+      "tip": 30.000001192092896
+    },
+    "extensions_used": []
+  }
+}
