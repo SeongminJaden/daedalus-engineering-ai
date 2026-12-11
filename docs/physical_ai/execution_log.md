@@ -3799,3 +3799,37 @@ These simulated highlights depend on lighting, neighbouring reflections
 and surface normals. For the next WEB return, inspect the factor records
 with `--measure` and check for baked texture maps before interpreting
 a change in the paired render. The source alone establishes no WEB defect.
+
+## WEB job 396 — loss of metallic and roughness factors — 2026-12-11 KST
+
+We submitted the single source from `material-spheres-001` through the
+WEB interface with Modeled Asset, Real-time Render, triangles, automatic
+mesh style and quality limits, normal map off and GLB output. Job 396 ran
+for 55 seconds. The quoted and observed cost was three credits (73 to 70).
+The return contained 5,116 triangles in 27,912 bytes, SHA-256
+`7b182ad3dbe0efd741e9fb0ad9a360ea301950203314019ed7baf4213604e990`.
+
+All four materials in the original return JSON specified metallic 0 and
+roughness 1. Each referenced only a base colour texture. Ubuntu Blender
+lacked libextern_draco.so, so we decoded the return with trimesh
+(`load_scene(process=False)`) and exported with normals. For a second
+copy we restored the source factor pairs in increasing x order. The
+binary chunks and all other JSON fields matched between these two copies.
+
+| Cycles view | Median red by sphere, left to right | Saturated red pixel counts |
+| --- | --- | --- |
+| Source | 105, 110, 1, 75 | 20, 0, 50, 0 |
+| Decoded WEB return | 111, 111, 111, 110 | 0, 0, 0, 0 |
+| Restored factors | 106, 110, 1, 75 | 20, 0, 51, 0 |
+
+![Source with two glossy highlights](material-396-source.png)
+![Decoded output with similar shading on all spheres](material-396-decoded.png)
+![Highlights after restoring the material factors](material-396-restored.png)
+
+Restoring the factors recovered both highlights on the returned geometry.
+This is a simulated camera comparison under one light. The WEB issue
+history confirmed the job 396 report with the title “Job 396: Real-time
+Render resets four GLB materials to metallic 0, roughness 1”. The form
+listed engine-job-396.log automatically. All eight manual reports showed
+New and blank replies. Ten WEB jobs have completed. Retest after a relevant
+fix, checking for equivalent texture maps before comparing rendered cues.
