@@ -101,6 +101,22 @@ def _shaft_energy(times, power, peak_power):
                 net_work_j=float(driving + braking))
 
 
+def _arm_shaft(times, power, peak_times, peak_power, joint_work):
+    """Combine synchronized signed shaft powers before finding each extremum."""
+    net = _shaft_energy(times, power.sum(axis=1), peak_power.sum(axis=1))
+    driving = np.maximum(peak_power, 0.).sum(axis=1)
+    braking = np.minimum(peak_power, 0.).sum(axis=1)
+    peak_drive, peak_brake = int(np.argmax(driving)), int(np.argmin(braking))
+    return dict(peak_concurrent_driving_w=float(driving[peak_drive]),
+                peak_concurrent_driving_time_s=float(peak_times[peak_drive]),
+                peak_concurrent_braking_w=float(braking[peak_brake]),
+                peak_concurrent_braking_time_s=float(peak_times[peak_brake]),
+                peak_net_driving_w=net["peak_driving_w"], peak_net_braking_w=net["peak_braking_w"],
+                gross_driving_work_j=math.fsum(r["driving_work_j"] for r in joint_work),
+                gross_braking_work_j=math.fsum(r["braking_work_j"] for r in joint_work),
+                net_work_j=net["net_work_j"])
+
+
 def _peak_probes(torques):
     """Estimate the location of each joint's largest observed absolute peak."""
     sites = set()
@@ -259,6 +275,8 @@ def _evaluate_motion(arm, start_rad, end_rad, duration_s, limits_nm, payload_kg,
                 duration_interval=_duration_interval(peak_hold, peak_inertia, limits / margin, list(rows), fractions),
                 static_passes=all(r["static_required_nm"] <= r["limit_nm"] for r in rows.values()),
                 moving_passes=all(r["moving_spare_nm"] >= 0 for r in rows.values()))
+    report["outbound_arm_shaft"] = _arm_shaft(
+        times, out_power, fractions * duration_s, out_peak_power, [r["outbound_shaft"] for r in rows.values()])
     if refine_peaks:
         report["peak_sample_count"] = len(fractions)
     if speed_limits_rad_s is not None:
@@ -313,6 +331,12 @@ def _evaluate_motion(arm, start_rad, end_rad, duration_s, limits_nm, payload_kg,
                            continuous_spare_nm=float(limit) - required)
             cycle["continuous_passes"] = all(r["continuous_spare_nm"] >= 0 for r in rows.values())
             cycle["passes"] = cycle["passes"] and cycle["continuous_passes"]
+        back = _arm_shaft(return_times, back_power, (1. - fractions[::-1]) * return_s,
+                          back_peak_power[::-1], [r["return_shaft"] for r in rows.values()])
+        cycle["return_arm_shaft"] = back
+        out = report["outbound_arm_shaft"]
+        cycle["shaft_work_j"] = {
+            key: out[key] + back[key] for key in ("gross_driving_work_j", "gross_braking_work_j", "net_work_j")}
         report["cycle"] = cycle
     return report
 

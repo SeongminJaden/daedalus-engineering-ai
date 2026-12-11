@@ -338,3 +338,35 @@ def test_refinement_and_torque_margin_leave_integrated_work_unchanged():
                 assert a[work] == b[work]
             assert b["peak_driving_w"] >= a["peak_driving_w"]
             assert b["peak_braking_w"] <= a["peak_braking_w"]
+
+
+def test_whole_arm_peaks_use_concurrent_powers_and_preserve_work_balance():
+    from projects.manipulator.motion_torque import _arm_shaft, _shaft_energy
+    # A peaks at t=1 and B at t=2. At t=1 B is braking while A drives.
+    times = np.array([0., 1., 2., 3.])
+    watts = np.array([[0., 0.], [10., -7.], [-2., 9.], [0., 0.]])
+    joints = [_shaft_energy(times, p, p) for p in watts.T]
+    arm = _arm_shaft(times, watts, times, watts, joints)
+    assert sum(j["peak_driving_w"] for j in joints) == 19.
+    assert arm["peak_concurrent_driving_w"] == 10.
+    assert arm["peak_concurrent_braking_w"] == -7.
+    assert arm["peak_concurrent_driving_time_s"] == arm["peak_concurrent_braking_time_s"] == 1.
+    assert arm["peak_net_driving_w"] == 7. and arm["peak_net_braking_w"] == 0.
+    assert arm["net_work_j"] == pytest.approx(10.)
+    assert arm["gross_driving_work_j"] + arm["gross_braking_work_j"] == pytest.approx(10.)
+
+
+def test_multijoint_cycle_shaft_work_agrees_with_sum_of_legs_and_independent_reverse_motion():
+    start, end = [0., -.4, .35, 0., 0., 0.], [.6, .4, -.5, 0., .3, 0.]
+    r = motion_screen(start, end, .85, RATINGS, return_duration_s=1.4, return_payload_kg=0.,
+                      endpoint_dwells_s=(.2, .4), refine_peaks=True)
+    out, back = r["outbound_arm_shaft"], r["cycle"]["return_arm_shaft"]
+    assert out["peak_concurrent_driving_w"] == pytest.approx(43.747692)
+    assert out["peak_net_driving_w"] == pytest.approx(18.778208)
+    assert out["peak_concurrent_driving_w"] < sum(
+        j["outbound_shaft"]["peak_driving_w"] for j in r["joints"].values())
+    reverse = motion_screen(end, start, 1.4, RATINGS, payload_kg=0., refine_peaks=True)["outbound_arm_shaft"]
+    for key in ("gross_driving_work_j", "gross_braking_work_j", "net_work_j"):
+        assert back[key] == pytest.approx(reverse[key])
+        assert r["cycle"]["shaft_work_j"][key] == pytest.approx(out[key] + reverse[key])
+    assert r["cycle"]["shaft_work_j"]["net_work_j"] == pytest.approx(5.2401216)

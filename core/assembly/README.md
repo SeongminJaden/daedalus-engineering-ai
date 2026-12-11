@@ -739,3 +739,35 @@ Repeating this case with 129 uniform samples and the same refinement gives
 52.712 W and −3.822 W for the two signed peaks. The respective work values
 are 16.51015 J and −2.76215 J. Increasing the grid density changed each
 leg's integrated work by less than 0.0001 J for this trajectory.
+
+#### Concurrent shaft power across the arm
+
+This four-joint move has some axes driving while others brake.
+
+```bash
+python -m projects.manipulator.motion_torque \
+  --start-rad 0 -.4 .35 0 0 0 --end-rad .6 .4 -.5 0 .3 0 \
+  --duration-s .85 --payload-kg 3 --return-duration-s 1.4 --return-payload-kg 0 \
+  --limits-nm 10 40 26 5 10 5 --samples 21 --refine-peaks
+```
+
+| Mechanical output | Loaded outbound | Empty return |
+| --- | ---: | ---: |
+| Peak concurrent driving (W) | 43.748 | 1.678 |
+| Peak concurrent braking (W) | −25.723 | −3.889 |
+| Peak positive / negative net power (W) | 18.778 / 0 | 0 / −2.222 |
+| Gross driving / braking work (J) | 19.300 / −12.465 | 1.300 / −2.895 |
+| Net work (J) | 6.835 | −1.595 |
+
+For each evaluated time the solver sums positive joint powers, negative
+joint powers and signed joint powers separately, then finds each series'
+extrema. The loaded leg's individual driving peaks sum to 46.097 W at
+different times. Simultaneous driving instead peaks at 43.748 W at
+0.340 s. The entire cycle supplies 20.600 J and absorbs 15.360 J at
+the output shafts, giving 5.240 J net work.
+
+The mechanical totals assume no particular electrical architecture.
+Whether braking at one axis reduces bus demand at another depends on the
+drive topology, efficiency and regeneration or dissipation hardware.
+Power peaks include available refinement sites; work integrates the base
+grid in time and preserves the individual shaft sign crossings.
