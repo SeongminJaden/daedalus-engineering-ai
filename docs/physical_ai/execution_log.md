@@ -6354,3 +6354,23 @@ the supplied 180 N·m rating. Wrist pitch has the smallest absolute spare,
 governing joints and preserves the pose, stock endpoint and load case for
 each peak. Both peaks occur at full extension, nominal walls and reserve load.
 The ratings are design inputs; this example evaluates static holding torque.
+
+### WEB job 400 · allowable resolution of the shared bin datum
+
+Only two shared half-micrometre grid settings satisfy the necessary bounds
+for all four returned bins under ±2.5 µm axis error. Direct sweeps verified
+both; the better setting retains 0.221 µm of geometric clearance beyond
+the allowed error. Integer-micrometre settings cannot satisfy the Z bound.
+[Bounds, offsets and replay](pai-2-compression.md#datum-resolution-for-a-shared-four-bin-insertion).
+The WEB dashboard showed eleven New reports with empty replies and 52
+credits. No new job was submitted.
+
+### Robot design · limiting rated shaft in a geared shoulder
+
+With 20 kg target plus 1 kg reserve, two illustrative 60:1 transmissions
+at 80% efficiency need 3.413 N·m at the motor to hold 163.830 N·m on the
+shoulder. For option A the 4 N·m motor reaches 85.33% utilization. For
+option B the 170 N·m positive output rating reaches 96.37% and sets the
+design limit. The gearbox catalog now identifies the governing rated shaft
+and load witness for the selected tube stock. Results use the supplied
+standstill ratings and a 1.3 static torque margin.

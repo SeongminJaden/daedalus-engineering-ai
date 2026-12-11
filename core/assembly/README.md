@@ -2543,3 +2543,34 @@ For the selected 1.2 / 1.2 mm pair the shoulder uses **91.02%** of its
 the smallest absolute headroom, **8.634 N·m**, on a 52 N·m rating (43.366 N·m
 required, 83.40% utilized). Both peak with the 21 kg reserve at full extension
 and nominal wall thickness. The static margin is 1.3.
+
+#### Standstill rating that governs a gearbox option
+
+For a chosen stock pair, `selected_stock.holding_rating_comparison` ranks
+the modeled motor and gearbox holding constraints by required torque divided
+by the rating on that shaft. The comparison includes supplied symmetric and
+directional output ratings. A zero-rated, unloaded direction passes the
+existing directional check and has an undefined utilization (`null`).
+`governing_checks` retains all exact ties. Motor torque uses the specified
+blocked torque transfer factor and the magnitude of the signed reduction.
+
+```sh
+pose_file=$(mktemp)
+printf '%s\n' '{"extended":[0,0,0,0,0,0]}' > "$pose_file"
+python -m projects.manipulator.gearbox_catalog --scenario center 0 0 0 --joint j2_shoulder \
+  --upper-walls-m .0012 --forearm-walls-m .0012 --waypoints "$pose_file" \
+  --target-kg 20 --required-reserve-kg 1 --wall-undersize-m .0001 .0001 \
+  --limits-nm 50 180 150 50 52 50 --stress-limit-pa 100000000 --tool-limit-m .0008 \
+  --gearbox A -60 .8 --gearbox B 60 .8 --motor-rating-nm 4 \
+  --joint-speed-rad-s 1 --motor-limit-rad-s 100 \
+  --gearbox-output-rating-nm A 220 --gearbox-output-rating-nm B 180 \
+  --gearbox-directional-rating-nm B 170 0 |
+  python -c 'import json,sys; print([(o["name"], o["selected_stock"]["holding_rating_comparison"]["governing_checks"], o["selected_stock"]["holding_rating_comparison"]["peak_utilization"]) for o in json.load(sys.stdin)["options"]])'
+rm "$pose_file"
+```
+
+At 21 kg the extended nominal arm requires **163.830 N·m** at the shoulder,
+including the 1.3 static margin. Both options require **3.413 N·m** at the
+motor. Option A's 4 N·m motor governs at **85.33%**. For option B the
+positive gearbox rating of 170 N·m governs at **96.37%**, so increasing
+only the motor rating would leave its governing utilization unchanged.

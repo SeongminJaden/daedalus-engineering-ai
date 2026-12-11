@@ -277,3 +277,24 @@ def test_inverse_carries_distinct_witnesses_over_sampled_poses():
         assert result["max_full_span_rad"] == min(per_pose.values())
         assert result["governing_pose"] == min(per_pose,key=per_pose.get)
     assert both["checks"]["position"]["governing_pose"] != both["checks"]["pointing"]["governing_pose"]
+
+
+def test_selected_holding_ratings_compare_motor_and_directional_output_utilization():
+    opts = dict(upper_walls_m=[.0012], forearm_walls_m=[.0012],
+                stress_limit_pa=1e8, tool_limit_m=.0008, limits_nm=[50,180,150,50,52,50],
+                waypoints={"extended": [0]*6}, target_kg=20., required_reserve_kg=1.,
+                wall_undersize_m=(.0001,.0001), joint="j2_shoulder", motor_rating_nm=4.,
+                joint_speed_rad_s=1., motor_limit_rad_s=100.)
+    report = compare_gearboxes([("center",[0,0,0])], **opts, gearboxes=[("A",-60,.8),("B",60,.8)],
+            gearbox_output_ratings=[("A",220.),("B",180.)], gearbox_directional_ratings=[("B",170.,0.)])
+    a, b = [o["selected_stock"]["holding_rating_comparison"] for o in report["options"]]
+    assert a["governing_checks"] == ["motor_shaft"]
+    assert b["governing_checks"] == ["gearbox_output_positive"]
+    required = 163.8298334275
+    assert a["peak_utilization"] == pytest.approx(required / (60*.8*4))
+    assert b["peak_utilization"] == pytest.approx(required / 170.)
+    assert b["checks"]["gearbox_output"]["utilization"] == pytest.approx(required / 180.)
+    assert b["checks"]["gearbox_output_negative"]["utilization"] is None
+    for comparison in (a, b):
+        w = comparison["checks"][comparison["governing_checks"][0]]["governing_witness"]
+        assert (w["load_case"], w["pose"], w["endpoint"]) == ("reserve", "extended", "nominal")

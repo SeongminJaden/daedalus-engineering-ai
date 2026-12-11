@@ -641,3 +641,33 @@ to append a candidate column alongside the archived results. A wrong ID, multipl
 IDs or a missed detection yields `NA`. A missing camera position invalidates
 the comparison. The 24 px and 16 px views exceed the source's readable range
 and remain exploratory.
+
+### Datum resolution for a shared four-bin insertion
+
+Can the same calibration offset be entered at finite resolution? We held
+the gauge width at 227.930 mm, yaw at zero, descent floor at Y = 790 mm,
+and allowed independent ±2.5 µm errors on X and Z. Intersecting the
+[necessary wall-point bounds](workcell-web-400-bin-recenter.json) of the
+four returned bins after accounting for those errors restricts any common
+offset to approximately −6.026 < X < −5.279 µm and −0.877 < Z < −0.086 µm.
+Bounds shown here are rounded. No integer-micrometre Z coordinate lies
+inside that interval. On a 0.5 µm grid exactly two common offsets remain.
+We swept the returned triangles for both. For this axis-aligned fixture
+the 227.935 mm square covers every allowed positioning error.
+
+| Shared X, Z offset (µm) | Bins clear out of four | Smallest per-side clearance after allowing the error (µm) |
+| --- | ---: | ---: |
+| −5.5, −0.5 | 4 | 0.221 |
+| −6.0, −0.5 | 4 | 0.026 |
+| −6.0, 0.0 | 0 | −0.086 |
+| −6.0, −1.0 | 0 | −0.123 |
+
+A negative entry expresses a geometric deficit in the widened square's
+half-width. At the original source centres all four uncompressed bins
+admit the same error allowance with zero correction. These figures describe
+the archived surfaces and a grid anchored at nominal zero. They do not
+establish the precision of a controller or a physical calibration.
+
+Run `python -m scripts.measure_bin_rim_sweep SOURCE.glb EXPORT.glb --offset-um -5.5 -0.5 --side-mm 227.935`
+and substitute each table row. The clearance column is one half of the
+smallest reported contact side length minus one half of the test side.

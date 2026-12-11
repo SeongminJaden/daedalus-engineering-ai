@@ -80,6 +80,22 @@ def _backlash_error(joint, poses, full_span, limit, tcp_m=(0.,0.,0.), pointing=N
     return result
 
 
+def _selected_holding_ratings(stock, motor_rating):
+    """Compare dimensionless standstill utilization on each rated shaft."""
+    checks = dict(motor_shaft=dict(required_nm=stock["required_motor_nm"], rating_nm=motor_rating,
+                                   governing_witness=stock["governing_witness"]))
+    if "gearbox_output_holding" in stock:
+        checks["gearbox_output"] = dict(stock["gearbox_output_holding"])
+    for direction, check in stock.get("directional_output_holding", {}).items():
+        checks["gearbox_output_" + direction] = dict(check)
+    for check in checks.values():
+        rating = check["rating_nm"]
+        check["utilization"] = check["required_nm"] / rating if rating else None
+    peak = max(check["utilization"] for check in checks.values() if check["utilization"] is not None)
+    return dict(checks=checks, peak_utilization=peak,
+                governing_checks=[name for name, check in checks.items() if check["utilization"] == peak])
+
+
 def compare_gearboxes(scenarios, *, joint, gearboxes, motor_rating_nm, joint_speed_rad_s,
                       motor_limit_rad_s, gearbox_output_ratings=None, gearbox_directional_ratings=None,
                       gearbox_backlash_checks=None, backlash_tcp_m=(0.,0.,0.), gearbox_pointing_checks=None, **stock_options):
@@ -177,6 +193,10 @@ def compare_gearboxes(scenarios, *, joint, gearboxes, motor_rating_nm, joint_spe
         selected = select_common_stock(eligible, result["scope"]["selection_objective"])
         selected_stock = None if selected is None else {k:selected[k] for k in (
                 "upper_wall_m", "forearm_wall_m", "arm_link_mass_kg", "worst_displacement_m")}
+        if selected_stock is not None:
+            picked = next(stock for stock in stocks if stock["upper_wall_m"] == selected["upper_wall_m"]
+                          and stock["forearm_wall_m"] == selected["forearm_wall_m"])
+            selected_stock["holding_rating_comparison"] = _selected_holding_ratings(picked, rating)
         if selected_stock is not None and "payload_tolerance" in selected:
             selected_stock["payload_tolerance"] = selected["payload_tolerance"]
         options.append(dict(name=name, **drive, speed=speed, stocks=stocks,
