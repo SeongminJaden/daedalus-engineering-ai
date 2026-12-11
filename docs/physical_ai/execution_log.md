@@ -3476,3 +3476,27 @@ We submitted “Job 390: GLB export turns alpha-masked regions opaque” through
 the job's issue form with the automatic engine log. The account listed seven
 reports, all New with empty reply fields. On a corrected build, replay the
 same input and check the four visibility decisions before comparing renders.
+
+## Job 390 in an orthographic camera — 2026-12-11 KST
+
+We rendered the archived pair on Ubuntu 24.04.5 with Blender 4.0.2
+Cycles on CPU. The [camera script](../../scripts/render_alpha_target.py)
+fixes the orthographic view, 160 × 160 resolution, transparent film and
+eight samples per pixel. Ubuntu's Blender package lacked the Draco import
+library. Before rendering the return, we decoded it with glTF Transform CLI
+4.2.1 (`copy`). We checked the triangle indices and positions, embedded JPEG
+bytes and effective alpha mode against the archived export.
+
+| Mean rendered alpha in each band | 0 | 127 | 128 | 255 |
+| --- | ---: | ---: | ---: | ---: |
+| Source | 0.000 | 0.500 | 0.504 | 1.000 |
+| WEB return | 1.000 | 1.000 | 1.000 | 1.000 |
+
+The means use 16 × 96 interior pixels per band. The clear band became
+fully opaque in the rendered export. Both images retained a transparent
+background. Cycles rendered partial coverage in the two intermediate source
+bands, so this camera setup cannot validate the exact glTF MASK cutoff.
+The input material calculation above supplies that separate check. These
+are simulated camera observations. The existing issue covers this finding.
+
+![Source and return camera alpha channels](alpha-390-render.png)
