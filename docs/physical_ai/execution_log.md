@@ -4761,3 +4761,20 @@ records both spans. No new service run was needed. Chrome timed out while
 opening the report tab, so the last confirmed credit balance remains 58.
 [Three sections](workcell-web-400-probes.json) ·
 [Continuous spans and limiting points](workcell-web-400-axis-error.json).
+
+### 2026-12-11 — Joint jerk and a moving-carriage WEB control
+
+The manipulator report now evaluates joint jerk on each quintic move. For
+a 0.8 rad shoulder displacement with a 10 rad/s³ limit, the 1.6 s outbound
+leg reaches 11.718750 rad/s³ and the 1.8 s return reaches 8.230453 rad/s³.
+The minimum duration rises from 1.519671 to 1.686865 s. These values are
+analytic trajectory estimates.
+
+The authenticated WEB issue list still showed ten reports marked New,
+with no replies, and a balance of 58 credits. An independently replayed
+synthetic carriage provides a candidate test of animated clearance.
+Blender measured 40, 15 and −10 mm at 0, 0.5 and 1 s. A frozen carriage
+kept 40 mm at every sample. These are source controls. No upload or
+credit charge occurred. Confirm the service's animation scope before
+interpreting a static export as a failure.
+[Moving-carriage protocol and measured source controls](animated-slide-001.md).

@@ -1,0 +1,54 @@
+# Translation animation and stop clearance
+
+**WEB status at preparation: pending.** The earlier gripper experiment
+measured the placement of two mesh instances in a static assembly (job 356).
+This case asks whether a standard glTF translation track survives optimization
+and still changes a time-dependent clearance measurement.
+
+A synthetic 40 × 30 × 20 mm carriage moves 50 mm along +X toward a fixed
+20 × 40 × 30 mm stop. Two keyframes describe a one-second linear motion.
+The frozen control retains identical buffers, geometry, materials, nodes
+and accessors and omits the animation clip. Both inputs contain 24 triangles.
+
+| Clip time | Moving carriage gap | Frozen carriage gap |
+| ---: | ---: | ---: |
+| 0 s | +40 mm | +40 mm |
+| 0.5 s | +15 mm | +40 mm |
+| 1 s | −10 mm | +40 mm |
+
+Distances are the stop's minimum X minus the carriage's maximum X.
+The boxes overlap along both transverse axes at every sample. On these
+axis-aligned source boxes the final negative gap is a 10 mm modeled
+interference. Contact occurs analytically at 0.8 seconds. No contact
+forces or mechanical dynamics were simulated.
+
+## Reproduction
+
+From the repository root, generate the input pair and inspect the binary
+records. The [local measurements](animated-slide-001.json) include both
+file hashes, channel targets and evaluated bounding boxes from Blender.
+
+```sh
+DIR=artifacts/beta/animated-slide-001
+python -m scripts.prepare_animated_slide --output "$DIR"
+blender -b -t 2 --python-exit-code 1 -P scripts/replay_animated_slide.py -- "$DIR/animated-slide.glb" "$DIR/animated-slide.json"
+blender -b -t 2 --python-exit-code 1 -P scripts/replay_animated_slide.py -- "$DIR/frozen-control.glb" "$DIR/frozen-control.json"
+```
+
+Only the animated input is a WEB candidate. Retain the frozen control
+locally. Check the current WEB documentation and UI for clip support and
+record the available operation and preset before a run. Inspect any raw
+return with `python -m scripts.prepare_animated_slide --inspect RETURN.glb`.
+Record absence of a channel as a structural observation. Classify loss as
+a product defect only when the selected operation promises preservation.
+If the service refuses animated input, preserve the refusal and its quote.
+
+Replay the return at the same times and frame rate. Resolve renamed or
+merged object correspondence before attributing motion to either part.
+The supplied replay covers the original single active clip and named
+objects; it records unresolved correspondence on renamed outputs. Multiple
+returned clips require explicit selection. Decode a compressed mesh in an
+animation-capable importer before playback. A static mesh-only conversion
+can discard the very track under test. If output shapes cease to be
+axis-aligned boxes, label bounding-box overlap as a screening measurement
+and confirm actual interference separately.
