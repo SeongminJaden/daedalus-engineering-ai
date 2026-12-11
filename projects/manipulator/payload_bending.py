@@ -182,6 +182,10 @@ def beam_response(arm, poses, material, target_kg, tool_mass_kg, tool_com_m,
                 stress, translation, rotation = _cantilever(
                     link, mass * local_g, world_to_local @ end_moment,
                     masses[link.name] * local_g, material.axial_modulus_pa())
+                if tube_torsion:
+                    tube = tube_twists[link.name]
+                    tube["root_normal_stress_pa"] = stress
+                    tube["root_von_mises_pa"] = math.hypot(stress, math.sqrt(3.) * tube["shear_stress_pa"])
                 displacement = np.linalg.norm(translation)
                 direct += world_to_local.T @ translation
                 world_rotation = world_to_local.T @ rotation

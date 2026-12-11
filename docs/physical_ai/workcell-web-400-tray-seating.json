@@ -1,0 +1,71 @@
+{
+  "job": 400,
+  "source": {
+    "sha256": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+    "seat_y_mm": 740.0000095367432,
+    "trays": [
+      {
+        "center_x_mm": 60,
+        "up_mm2": 57600.0,
+        "down_mm2": 57599.99967813492,
+        "opposite_face_overlap_mm2": 57599.99967813492,
+        "footprint_mm2": 57600.0
+      },
+      {
+        "center_x_mm": 330,
+        "up_mm2": 57600.0,
+        "down_mm2": 57599.99713897705,
+        "opposite_face_overlap_mm2": 57599.99713897705,
+        "footprint_mm2": 57600.0
+      },
+      {
+        "center_x_mm": 600,
+        "up_mm2": 57600.0,
+        "down_mm2": 57600.0,
+        "opposite_face_overlap_mm2": 57600.0,
+        "footprint_mm2": 57600.0
+      },
+      {
+        "center_x_mm": 870,
+        "up_mm2": 57600.0,
+        "down_mm2": 57600.0,
+        "opposite_face_overlap_mm2": 57600.0,
+        "footprint_mm2": 57600.0
+      }
+    ]
+  },
+  "export": {
+    "sha256": "89ed5d99dfe970c26dd88b38ea7765fd3dc024348ec39515360fcddfe9d5b7b1",
+    "seat_y_mm": 739.9653196334839,
+    "trays": [
+      {
+        "center_x_mm": 60,
+        "up_mm2": 57600.0,
+        "down_mm2": 57600.0,
+        "opposite_face_overlap_mm2": 57600.0,
+        "footprint_mm2": 57600.0
+      },
+      {
+        "center_x_mm": 330,
+        "up_mm2": 57600.0,
+        "down_mm2": 57599.73964691162,
+        "opposite_face_overlap_mm2": 57599.73964691162,
+        "footprint_mm2": 57600.0
+      },
+      {
+        "center_x_mm": 600,
+        "up_mm2": 57600.0,
+        "down_mm2": 57598.2759475708,
+        "opposite_face_overlap_mm2": 57598.2759475708,
+        "footprint_mm2": 57600.0
+      },
+      {
+        "center_x_mm": 870,
+        "up_mm2": 57600.0,
+        "down_mm2": 57596.797943115234,
+        "opposite_face_overlap_mm2": 57596.797943115234,
+        "footprint_mm2": 57600.0
+      }
+    ]
+  }
+}

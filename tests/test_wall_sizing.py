@@ -367,3 +367,36 @@ def test_signed_shear_reversal_and_inclusive_bound():
 def test_invalid_torsional_shear_limit(cap):
     with pytest.raises(ValueError, match="shear"):
         select_walls([.004], [.004], torsional_shear_limit_pa=cap, **KW)
+
+
+def test_von_mises_pairs_normal_and_shear_at_same_root_pose():
+    import math
+    qs = {"extended":[0.]*6, "spatial":[.4,-.35,.27,.8,-.5,.7]}
+    r = select_walls([.003], [.003], 3e6, .005, [100.]*6, tool_mass_kg=1., tool_com_m=(0.,0.,.12),
+                     waypoints=qs, torsional_shear_limit_pa=1e6, von_mises_limit_pa=1.46e6)["candidates"][0]
+    assert (r["shear_link"], r["shear_pose"]) == ("forearm", "spatial")
+    assert (r["von_mises_link"], r["von_mises_pose"]) == ("upper_arm", "extended")
+    # Pairing separately maximized components would spuriously fail this limit.
+    assert math.hypot(r["peak_root_stress_pa"], 3**.5*r["peak_torsional_shear_pa"]) > 1.46e6
+    assert r["von_mises_passes"] and r["passes"]
+    expected = max((s["root_normal_stress_pa"]**2 + 3*s["shear_stress_pa"]**2)**.5
+                   for tubes in r["tube_torsion_by_pose"].values() for s in tubes.values())
+    assert r["peak_root_von_mises_pa"] == pytest.approx(expected)
+
+
+def test_combined_stress_at_manufacturing_endpoint_can_reject_otherwise_passing_pair():
+    r = select_walls([.003,.004], [.003], 1.6e6, .001, [10,40,25,5,10,5], tool_mass_kg=1.,
+                     tool_com_m=(0.,0.,.12), wall_undersize_m=(.0002,.0002), torsional_shear_limit_pa=70000.,
+                     von_mises_limit_pa=1.541e6, tool_rotation_limit_rad=.01)
+    thin = r["candidates"][0]
+    assert thin["endpoints"]["nominal"]["von_mises_passes"] and not thin["passes"]
+    assert thin["stress_passes"] and thin["shear_passes"] and thin["rotation_passes"]
+    worst = thin["endpoints"][thin["governing_von_mises_endpoint"]]
+    assert worst["peak_root_von_mises_pa"] == pytest.approx(1542168.978)
+    assert r["selected"]["upper_wall_m"] == .004
+
+
+@pytest.mark.parametrize("cap", [-1., float("nan"), float("inf")])
+def test_invalid_von_mises_limit(cap):
+    with pytest.raises(ValueError, match="von Mises"):
+        select_walls([.004], [.004], **KW, von_mises_limit_pa=cap)

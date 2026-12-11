@@ -1007,3 +1007,32 @@ gate can be used alone or with `--tube-torsion`, which independently
 controls the inclusion of twist in displacement and orientation. Normal
 stress and torsional shear receive separate checks. A combined yield or
 fatigue assessment requires an appropriate failure criterion.
+
+#### Combined root stress at the same tube and pose
+
+Use the eccentric-tool example with `--stress-limit-pa 1600000
+--torsional-shear-limit-pa 70000 --von-mises-limit-pa 1541000
+--wall-undersize-m .0002 .0002`. These illustrative allowables screen
+axial-plus-bending normal stress, torsional
+wall shear, and their equivalent stress. The equivalent-stress option
+can also be used without a separate shear allowable.
+
+| Nominal upper / forearm (mm) | Nominal von Mises (MPa) | Largest endpoint von Mises (MPa) | Governing tube |
+| --- | ---: | ---: | --- |
+| 3 / 3 | 1.452520 | 1.542169 | Upper arm |
+| 4 / 3 | 1.303511 | 1.382235 | Forearm |
+
+The 3 / 3 mm pair meets both separate component allowables, but its
+2.8 mm upper arm with a nominal forearm reaches 1.542169 MPa in extension.
+The same upper-arm root carries 1.539965 MPa normal stress and 0.047588
+MPa torsional shear. The larger 0.062284 MPa forearm shear belongs to a
+different section. The selector chooses 4 / 3 mm.
+
+Within the model, thin-wall torsional shear magnitude is uniform around
+the perimeter. At the root fibre with the largest absolute axial and
+biaxial bending stress σ, the equivalent stress is
+`sqrt(σ² + 3 τ²)` with that tube's signed torsional shear τ in the same
+pose. Each candidate geometry is evaluated before selecting the largest
+result. Direct transverse shear, local corner and attachment stresses,
+fatigue and buckling are outside this nominal ductile-material screen.
+[Stanford ME111, plane-stress von Mises criterion](https://web.stanford.edu/class/me111/handouts/lecture_21.pdf)

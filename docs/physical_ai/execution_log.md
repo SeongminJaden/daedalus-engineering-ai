@@ -4951,3 +4951,34 @@ and reports the governing link, pose and thickness endpoint. With a
 but the 2.8 mm forearm reaches 66.253 kPa. The 3 / 4 mm pair remains
 within the limit at 50.628 kPa under the specified undersize.
 [Load case, CLI and assumptions](../../core/assembly/README.md#independent-allowable-torsional-wall-shear).
+
+### Job 400 · tray seating planes as a positive control
+
+We compared coincident upward- and downward-facing horizontal surfaces
+within the four 240 × 240 mm nominal tray footprints. For each asset we
+used its own bench-top elevation, unioned world-space triangles by facing
+direction across all primitives, and intersected both unions with each
+footprint. This avoids double counting and remains applicable after
+primitive regrouping. An inclusion–exclusion check agreed at every tray.
+
+The exported seating plane moved down 0.03469 mm. The worst exported
+overlap was 57,596.798 of 57,600 mm² (99.9944%) at the fourth tray,
+versus 57,600 mm² in the source at that position. All four retained
+nearly complete opposing surfaces despite the change in elevation.
+This measures mesh coincidence; it does not establish pressure,
+fixture preload or support stiffness. With the beta geometry environment
+and Shapely 2.1.2, run
+`python -m scripts.measure_tray_seating artifacts/beta/complex-workcell-001`.
+[Hashes, elevations and individual tray areas](workcell-web-400-tray-seating.json).
+
+The authenticated WEB report list showed ten New submissions, ten empty
+reply fields and 55 credits. This control used the existing job 400 files.
+
+### Robot design · combined root stress under an eccentric load
+
+Each manufactured tube geometry now combines its root normal stress
+with its own torsional wall shear in the same pose. At the illustrative
+1.541 MPa equivalent-stress limit, the 3 / 3 mm pair passes both separate
+component checks but reaches 1.542169 MPa with the upper wall undersized.
+The 4 / 3 mm pair reaches 1.382235 MPa at its governing endpoint.
+[Example, failure criterion and exclusions](../../core/assembly/README.md#combined-root-stress-at-the-same-tube-and-pose).
