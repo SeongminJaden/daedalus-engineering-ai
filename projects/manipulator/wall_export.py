@@ -125,6 +125,11 @@ def export_selected(selected, directory, *, pose_rad=None, qualification=None, m
     dest = Path(directory)
     if dest.exists():
         raise FileExistsError(f"Export directory already exists: {dest}")
+    selection_result = selected.get("selection_result")
+    selection_objective = "min-mass" if selection_result is None else "min-worst-displacement"
+    if selection_result is not None and any(selection_result.get(k) != selected[k] for k in
+                                            ("upper_wall_m", "forearm_wall_m", "arm_link_mass_kg")):
+        raise ValueError("Displacement selection result must match the nominal design")
     sections = starting_sections()
     walls = {"upper_arm": selected["upper_wall_m"], "forearm": selected["forearm_wall_m"]}
     for link, wall in walls.items():
@@ -175,8 +180,10 @@ def export_selected(selected, directory, *, pose_rad=None, qualification=None, m
             parts[link.name] = dict(file=filename, length_m=link.length_m, outer_width_m=section.outer_width_m,
                                     outer_height_m=section.outer_height_m, wall_m=section.wall_thickness_m,
                                     mass_kg=solid.mass_kg, volume_m3=solid.volume_m3, step_readback=measured)
-        manifest = dict(geometry="nominal tube stock", urdf="arm.urdf", material=arm.material_id,
+        manifest = dict(selection_objective=selection_objective, geometry="nominal tube stock", urdf="arm.urdf", material=arm.material_id,
                         density_kg_m3=density, arm_link_mass_kg=arm.total_mass_kg(density), parts=parts)
+        if selection_result is not None:
+            manifest["selection_result"] = selection_result
         if pose_rad is not None:
             manifest["posed_assembly"] = _posed_step(bundle, arm, pose_rad, density, kernel)
             clearance = manifest["posed_assembly"]["stock_clearance"]

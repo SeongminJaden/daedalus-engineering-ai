@@ -5608,3 +5608,25 @@ both link mass and worst tool displacement. In the 3.0/3.2 kg example with
 load with both walls undersized. Only the 4/3 mm pair fits the 2 kg link
 budget; the report keeps the heavier alternative visible with its 43.955 g
 budget overrun. [Reproduction and ranking rule](../../core/assembly/README.md#link-mass-versus-worst-tool-displacement).
+
+### Job 400 · replay the four tray decisions in MuJoCo
+
+The four selected source meshes and four returned meshes were queried
+against opposing X and Z planes at their previously calculated minimum
+square orientations. At 250 mm the engine reported no contacts on the
+sources and contact on all exports. Across all eight selections a 0.1 mm
+increase above each predicted minimum cleared the channel; a 0.1 mm
+decrease produced contact. Each channel was compiled at its final width.
+These are static collision queries using archived geometry.
+[Contact sets and file hashes](workcell-web-400-tray-mujoco.json).
+The dashboard still showed eleven New reports, no replies and 52 credits.
+No service job was submitted.
+
+### Robot design · select for worst-case tool displacement
+
+A selectable objective minimizes worst tool displacement among designs
+meeting the load and mass limits. For the same four gauge pairs at a
+2.05 kg budget, the default mass criterion selected 4/3 mm walls. Selecting
+for displacement instead chose 4/4 mm, with 49.721 µm worst displacement
+versus 54.383 µm. The heavier option remained within the budget by 6.045 g.
+Both comparisons use the 3.0 and 3.2 kg load cases and 0.1 mm undersize.

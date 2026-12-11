@@ -70,3 +70,14 @@ def test_square_aperture_can_be_limited_between_hull_edge_angles():
     assert result["side_mm"] == pytest.approx(4 / math.sqrt(2))
     assert result["yaw_deg"] == pytest.approx(58)
     assert square_opening(box(0, 0, 2, 2))["side_mm"] == pytest.approx(2)
+
+
+def test_four_wall_model_resolves_both_sides_of_the_box_width():
+    pytest.importorskip("mujoco")
+    import trimesh
+    from scripts.replay_tray_apertures import contacts_at_openings
+
+    box = trimesh.creation.box(extents=[.200, .010, .240])
+    narrow, wide = contacts_at_openings(box.vertices, 0, [239.9, 240.1])
+    assert narrow["touched_walls"] == ["zmax", "zmin"]
+    assert wide["touched_walls"] == []

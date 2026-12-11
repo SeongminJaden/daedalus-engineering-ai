@@ -371,6 +371,17 @@ The four observations belong to a single export. Reproduce an individual row
 by adding `--floor-node bin-0` (or the corresponding name) to the paired
 `--square-opening` command. [Complete aperture and yaw records](workcell-web-400-all-tray-apertures.json).
 
+At the recorded yaw and centred position, MuJoCo 3.3.7 checked the selected
+mesh from each file against four vertical planes. All four source floors
+cleared the 250 mm channel. All four exported selections contacted its
+walls. Widening each predicted minimum by 0.1 mm cleared every wall;
+narrowing it by 0.1 mm produced contact in all eight cases. Four walls
+define a convex channel, so enclosing the mesh vertices in their convex
+hull preserves the support distances relevant to this check. Each query
+tests a level pose; it does not simulate lift forces or orientation changes.
+Run `python -m scripts.replay_tray_apertures DIRECTORY` with the geometry
+dependencies and MuJoCo installed. [Per-wall collision results](workcell-web-400-tray-mujoco.json).
+
 If the isolated case recovers, the [original workcell](workcell-web-400.json)
 tests whether recovery carries over to a mixed scene. Its marker was also
 readable at 24 px in the source, giving five eligible views. Its axle

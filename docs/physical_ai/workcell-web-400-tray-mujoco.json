@@ -1,0 +1,183 @@
+{
+  "job": 400,
+  "engine": "MuJoCo",
+  "version": "3.3.7",
+  "hashes": {
+    "source": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+    "candidate": "89ed5d99dfe970c26dd88b38ea7765fd3dc024348ec39515360fcddfe9d5b7b1"
+  },
+  "source": {
+    "bin-0": [
+      {
+        "side_mm": 250.0,
+        "touched_walls": []
+      },
+      {
+        "side_mm": 239.90000953674317,
+        "touched_walls": [
+          "xmax",
+          "xmin",
+          "zmax",
+          "zmin"
+        ]
+      },
+      {
+        "side_mm": 240.10000953674316,
+        "touched_walls": []
+      }
+    ],
+    "bin-1": [
+      {
+        "side_mm": 250.0,
+        "touched_walls": []
+      },
+      {
+        "side_mm": 239.90000953674317,
+        "touched_walls": [
+          "xmax",
+          "xmin",
+          "zmax",
+          "zmin"
+        ]
+      },
+      {
+        "side_mm": 240.10000953674316,
+        "touched_walls": []
+      }
+    ],
+    "bin-2": [
+      {
+        "side_mm": 250.0,
+        "touched_walls": []
+      },
+      {
+        "side_mm": 239.90003933906556,
+        "touched_walls": [
+          "xmax",
+          "xmin",
+          "zmax",
+          "zmin"
+        ]
+      },
+      {
+        "side_mm": 240.10003933906555,
+        "touched_walls": []
+      }
+    ],
+    "bin-3": [
+      {
+        "side_mm": 250.0,
+        "touched_walls": []
+      },
+      {
+        "side_mm": 239.90000953674317,
+        "touched_walls": [
+          "xmax",
+          "xmin",
+          "zmax",
+          "zmin"
+        ]
+      },
+      {
+        "side_mm": 240.10000953674316,
+        "touched_walls": []
+      }
+    ]
+  },
+  "export": {
+    "bin-0": [
+      {
+        "side_mm": 250.0,
+        "touched_walls": [
+          "xmax",
+          "xmin",
+          "zmax",
+          "zmin"
+        ]
+      },
+      {
+        "side_mm": 321.92254234740943,
+        "touched_walls": [
+          "xmax",
+          "xmin",
+          "zmax",
+          "zmin"
+        ]
+      },
+      {
+        "side_mm": 322.1225423474095,
+        "touched_walls": []
+      }
+    ],
+    "bin-1": [
+      {
+        "side_mm": 250.0,
+        "touched_walls": [
+          "xmax",
+          "xmin",
+          "zmax",
+          "zmin"
+        ]
+      },
+      {
+        "side_mm": 324.93123601903415,
+        "touched_walls": [
+          "xmax",
+          "xmin",
+          "zmax",
+          "zmin"
+        ]
+      },
+      {
+        "side_mm": 325.1312360190342,
+        "touched_walls": []
+      }
+    ],
+    "bin-2": [
+      {
+        "side_mm": 250.0,
+        "touched_walls": [
+          "xmax",
+          "xmin",
+          "zmax",
+          "zmin"
+        ]
+      },
+      {
+        "side_mm": 264.89843597412107,
+        "touched_walls": [
+          "xmax",
+          "xmin"
+        ]
+      },
+      {
+        "side_mm": 265.0984359741211,
+        "touched_walls": []
+      }
+    ],
+    "bin-3": [
+      {
+        "side_mm": 250.0,
+        "touched_walls": [
+          "xmax",
+          "xmin",
+          "zmax",
+          "zmin"
+        ]
+      },
+      {
+        "side_mm": 337.9455503481174,
+        "touched_walls": [
+          "xmax",
+          "xmin",
+          "zmax",
+          "zmin"
+        ]
+      },
+      {
+        "side_mm": 338.14555034811747,
+        "touched_walls": []
+      }
+    ]
+  }
+}

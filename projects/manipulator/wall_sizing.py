@@ -168,6 +168,19 @@ def _mass_displacement_frontier(rows, target_kg, reserve_kg):
     return frontier
 
 
+def _select_candidate(rows, frontier, objective):
+    if objective == "min-mass":
+        return min((r for r in rows if r["passes"]),
+                   key=lambda r: (r["arm_link_mass_kg"], r["upper_wall_m"], r["forearm_wall_m"]), default=None)
+    point = min((p for p in frontier if p["within_mass_budget"] is not False),
+                key=lambda p: (p["worst_displacement_m"], p["arm_link_mass_kg"], p["upper_wall_m"], p["forearm_wall_m"]),
+                default=None)
+    if point is None:
+        return None
+    return next(r for r in rows if (r["upper_wall_m"], r["forearm_wall_m"]) ==
+                (point["upper_wall_m"], point["forearm_wall_m"]))
+
+
 def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, limits_nm, *,
                  target_kg=SPEC.payload_kg, tool_mass_kg=0., tool_com_m=(0., 0., 0.), waypoints=None,
                  wall_undersize_m=(0., 0.), joint_stiffness_nm_rad=None, tool_rotation_limit_rad=None,
@@ -177,8 +190,11 @@ def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, 
                  root_tension_limit_pa=None, root_compression_limit_pa=None,
                  buckling_k_factors=None, buckling_min_factor=None, buckling_model="euler",
                  column_compressive_yield_pa=None, plate_buckling_k=None, plate_proportional_limit_pa=None,
-                 include_joint_requirements=False, required_reserve_kg=0., link_mass_budget_kg=None):
+                 include_joint_requirements=False, required_reserve_kg=0., link_mass_budget_kg=None,
+                 selection_objective="min-mass"):
     """Compare catalog pairs at fixed outer dimensions, payload, tool and sampled poses."""
+    if selection_objective not in ("min-mass", "min-worst-displacement"):
+        raise ValueError("Unknown wall selection objective")
     if link_mass_budget_kg is not None and (not math.isfinite(link_mass_budget_kg) or link_mass_budget_kg < 0):
         raise ValueError("Link mass budget must be finite and nonnegative in kg")
     if not math.isfinite(required_reserve_kg) or required_reserve_kg < 0:
@@ -449,7 +465,8 @@ def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, 
             row["mass_budget_spare_kg"] = link_mass_budget_kg - row["arm_link_mass_kg"]
             row["passes"] = row["load_cases_pass"] and row["mass_budget_spare_kg"] >= 0
         rows.append(row)
-    best = min((row for row in rows if row["passes"]), key=lambda row: row["arm_link_mass_kg"], default=None)
+    frontier = _mass_displacement_frontier(rows, target_kg, required_reserve_kg)
+    best = _select_candidate(rows, frontier, selection_objective)
     report = dict(selected=best, candidates=rows, allowable_root_stress_pa=stress_limit_pa,
                 allowable_tool_displacement_m=tool_limit_m, target_kg=target_kg, tool_mass_kg=tool_mass_kg,
                 tool_com_m=list(tool_com_m), poses_rad=sample["poses_rad"], torque_margin=sample["margin"],
@@ -490,7 +507,12 @@ def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, 
         report.pop("allowable_tool_bending_m", None)
         report["displacement_model"] += " and closed-section tube torsion"
     report["tradeoffs"] = [_tradeoff(row, report) for row in rows]
-    report["mass_displacement_frontier"] = _mass_displacement_frontier(rows, target_kg, required_reserve_kg)
+    report["mass_displacement_frontier"] = frontier
+    report["selection_objective"] = selection_objective
+    if best is not None and selection_objective == "min-worst-displacement":
+        report["selection_result"] = next(p for p in frontier if (p["upper_wall_m"], p["forearm_wall_m"]) ==
+                                          (best["upper_wall_m"], best["forearm_wall_m"]))
+        best["selection_result"] = report["selection_result"]
     if required_reserve_kg:
         report.update(required_reserve_kg=required_reserve_kg, reserve_case_payload_kg=target_kg + required_reserve_kg)
         for row, summary in zip(rows, report["tradeoffs"]):
@@ -559,7 +581,7 @@ def select_for_export(options, pose, include_pose, *, configurations=None):
             if not row["passes"]:
                 raise ValueError("Pose-specific qualification disagrees with catalog selection")
             result = dict(status="qualified_static", waypoint=name,
-                        scope={k: v for k, v in replay.items() if k not in ("tradeoffs", "selected", "qualified_by_mass", "mass_displacement_frontier")},
+                        scope={k: v for k, v in replay.items() if k not in ("tradeoffs", "selected", "qualified_by_mass", "mass_displacement_frontier", "selection_result")},
                         endpoints=row.get("endpoints", {"nominal": row}))
             if "reserve_case" in row:
                 reserve = row["reserve_case"]
@@ -636,6 +658,8 @@ if __name__ == "__main__":
     parser.add_argument("--tool-limit-m", type=float, required=True)
     parser.add_argument("--limits-nm", type=float, nargs=6, required=True)
     parser.add_argument("--link-mass-budget-kg", type=float, help="Inclusive total nominal mass limit for the six moving links in kg")
+    parser.add_argument("--selection-objective", choices=("min-mass", "min-worst-displacement"), default="min-mass",
+                        help="Choose among designs meeting all enabled checks and the nominal link mass budget")
     parser.add_argument("--required-reserve-kg", type=float, default=0.,
                         help="Require all configured static checks at both target and target plus this reserve in kg")
     parser.add_argument("--target-kg", type=float, default=SPEC.payload_kg)

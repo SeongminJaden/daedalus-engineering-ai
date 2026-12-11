@@ -16,7 +16,7 @@ from scripts.prepare_animated_slide import encode, parse
 PROJECTIONS = {"xz": (0, 2), "xy": (0, 1), "yz": (1, 2)}
 
 
-def selected_footprint(blob, name, plane="xz"):
+def selected_mesh(blob, name):
     doc, binary = parse(blob)
     scene = doc["scenes"][doc.get("scene", 0)]
     nodes = doc["nodes"]
@@ -50,6 +50,11 @@ def selected_footprint(blob, name, plane="xz"):
         child = parent
     scene["nodes"] = [child]
     mesh = trimesh.load_scene(io.BytesIO(encode(doc, binary)), file_type="glb", process=False).to_mesh()
+    return mesh, primitives
+
+
+def selected_footprint(blob, name, plane="xz"):
+    mesh, primitives = selected_mesh(blob, name)
     triangles = mesh.triangles[:, :, PROJECTIONS[plane]] * 1000
     projected = unary_union([p for tri in triangles if (p := Polygon(tri)).area > 0])
     if projected.is_empty and plane == "xz":

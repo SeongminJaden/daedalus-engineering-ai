@@ -876,3 +876,18 @@ def test_load_qualified_frontier_includes_overbudget_improvement_and_measured_wi
     for p in frontier:
         assert p["witness"] == dict(load_case="reserve", payload_kg=3.2, endpoint="both_reduced", pose="extended")
     assert [(r["upper_wall_m"],r["forearm_wall_m"]) for r in report["qualified_by_mass"]] == [(.004,.003)]
+
+
+def test_select_minimum_displacement_respects_budget_and_deterministic_ties():
+    from projects.manipulator.wall_sizing import _mass_displacement_frontier, _select_candidate
+    # Exact equal scores and masses, plus a stiffer over-budget geometry.
+    rows = [dict(upper_wall_m=u, forearm_wall_m=f, arm_link_mass_kg=m, peak_tool_displacement_m=d,
+                 displacement_pose="p", load_cases_pass=True, passes=m<=3, mass_budget_spare_kg=3-m)
+            for u,f,m,d in [(3,2,3,4), (2,4,3,4), (2,3,3,4), (1,3,2,5), (4,4,4,2)]]
+    frontier = _mass_displacement_frontier(rows, 1, 0)
+    assert _select_candidate(rows, frontier, "min-worst-displacement") is rows[2]
+    assert _select_candidate(rows[::-1], frontier[::-1], "min-worst-displacement") is rows[2]
+    assert _select_candidate(rows, frontier, "min-mass") is rows[3]
+    assert _select_candidate([], [], "min-worst-displacement") is None
+    with pytest.raises(ValueError, match="objective"):
+        select_walls([.003], [.003], **KW, selection_objective="unknown")

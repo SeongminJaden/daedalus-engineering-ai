@@ -252,3 +252,30 @@ def test_export_mass_budget_rejection_reports_shortfall_before_cad(tmp_path):
     assert run.returncode == 2 and "exceeds link mass budget" in run.stderr
     assert json.loads(run.stdout)["link_mass_budget"]["minimum_shortfall_kg"] == pytest.approx(.05029698154)
     assert not dest.exists()
+
+
+def test_minimum_displacement_choice_reaches_step_urdf_and_manifest(tmp_path):
+    if find_kernel() is None:
+        pytest.skip("optional CAD kernel required")
+    dest = tmp_path / "stiffer"
+    args = [sys.executable, "-m", "projects.manipulator.wall_sizing", "--upper-walls-m", ".003", ".004",
+            "--forearm-walls-m", ".003", ".004", "--limits-nm", *(["100"]*6), "--stress-limit-pa", "1320000",
+            "--tool-limit-m", ".00006", "--target-kg", "3", "--tool-mass-kg", ".5", "--tool-com-m", ".08", ".04", "0",
+            "--required-reserve-kg", ".2", "--wall-undersize-m", ".0001", ".0001", "--link-mass-budget-kg", "2.05"]
+    default = json.loads(subprocess.check_output(args))
+    assert default["selection_objective"] == "min-mass" and default["selected"]["forearm_wall_m"] == .003
+    report = json.loads(subprocess.check_output(args + ["--selection-objective", "min-worst-displacement",
+                  "--export-selected", str(dest), "--export-pose-rad", *(["0"]*6), "--qualify-export-pose"]))
+    selected = report["selected"]
+    assert selected["upper_wall_m"] == selected["forearm_wall_m"] == .004
+    manifest = json.loads((dest / "manifest.json").read_text())
+    assert manifest["selection_objective"] == report["selection_objective"]
+    assert manifest["selection_result"] == report["selection_result"]
+    score = manifest["selection_result"]
+    assert score["worst_displacement_m"] == pytest.approx(49.721057224e-6)
+    assert score["witness"]["load_case"] == "reserve" and score["witness"]["endpoint"] == "both_reduced"
+    assert manifest["parts"]["forearm"]["wall_m"] == selected["forearm_wall_m"]
+    urdf = ET.parse(dest / "arm.urdf")
+    assert float(urdf.find("./link[@name='forearm']/inertial/mass").get("value")) == pytest.approx(
+        manifest["parts"]["forearm"]["step_readback"]["mass_kg"])
+    assert manifest["posed_assembly"]["qualification"]["endpoints"]["nominal"]["forearm_wall_m"] == .004

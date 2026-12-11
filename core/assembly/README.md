@@ -1540,3 +1540,20 @@ Use the 3.0/3.2 kg reserve example with `--link-mass-budget-kg 2.0` and
 Both maxima occur at the extended pose, at 3.2 kg, with both walls reduced.
 Increasing the forearm from 3 to 4 mm adds 93.658 g and reduces worst displacement
 by 4.662 µm. Only the 4/3 mm design meets this budget.
+
+#### Selecting the smallest worst-case displacement
+
+Add `--selection-objective min-worst-displacement` to choose the qualifying
+pair with the smallest peak tool displacement over the full set of payloads,
+poses and wall tolerance endpoints. A tie goes to the lower nominal mass, then
+the smaller upper-arm gauge, then the smaller forearm gauge. The default
+`min-mass` retains the lightest qualifying design. Both objectives enforce the
+same target, reserve and budget checks.
+
+In the preceding example raise the link budget to 2.05 kg. Minimum mass selects
+4/3 mm at 1.950297 kg and 54.383 µm. Minimum worst displacement selects 4/4 mm
+at 2.043955 kg and 49.721 µm, leaving 6.045 g of mass allowance. At 2.00 kg
+both objectives select 4/3 mm. When `--export-selected` is supplied, the CAD
+solids, URDF and pose qualification use the chosen pair. The manifest records
+the objective and, for a displacement selection, the load case and geometry
+responsible for its score.
