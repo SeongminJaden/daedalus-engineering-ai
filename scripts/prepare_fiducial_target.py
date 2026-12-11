@@ -14,10 +14,14 @@ from PIL import Image
 import trimesh
 
 
-def detected_ids(image, dictionary):
+def detect(image, dictionary):
     detector = cv2.aruco.ArucoDetector(dictionary)
-    _, ids, _ = detector.detectMarkers(np.ascontiguousarray(image))
-    return [] if ids is None else ids.flatten().tolist()
+    corners, ids, _ = detector.detectMarkers(np.ascontiguousarray(image))
+    return ([] if ids is None else ids.flatten().tolist()), corners
+
+
+def detected_ids(image, dictionary):
+    return detect(image, dictionary)[0]
 
 
 def score_views(directory, dictionary):
@@ -27,8 +31,10 @@ def score_views(directory, dictionary):
             if frame.size != (256, 256):
                 raise ValueError(f"Unexpected camera resolution for tag-{width}.png")
             pixels = np.asarray(frame.convert("L"))
-        results[width] = dict(ids=detected_ids(pixels, dictionary),
-                              mirrored_ids=detected_ids(np.fliplr(pixels), dictionary))
+        ids, corners = detect(pixels, dictionary)
+        results[width] = dict(ids=ids, mirrored_ids=detected_ids(np.fliplr(pixels), dictionary))
+        if ids == [17]:
+            results[width]["corners_px"] = corners[0].reshape(4, 2).tolist()
     return results
 
 
@@ -61,6 +67,11 @@ def main():
                 source_ids = reference[width]["ids"]
                 result["source_ids"] = source_ids
                 result["outcome"] = compare_ids(source_ids, result["ids"])
+                if result["outcome"] == "retained":
+                    # OpenCV orders the corners relative to the decoded marker orientation.
+                    delta = np.asarray(result["corners_px"]) - reference[width]["corners_px"]
+                    result["center_shift_px"] = delta.mean(axis=0).tolist()
+                    result["corner_rms_px"] = float(np.sqrt(np.mean(np.sum(delta**2, axis=1))))
         print(json.dumps(results, indent=2))
         return 0
 

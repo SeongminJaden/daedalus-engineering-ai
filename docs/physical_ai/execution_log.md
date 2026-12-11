@@ -3857,3 +3857,31 @@ order, and a tile without shared opaque pixels raised an error.
 All eight reports still showed New with no reply. The balance remained
 70 credits. Use the same camera and pixel mask rule on a future APP
 return if paired input reuse is permitted.
+
+## AprilTag localization at constant identity — 2026-12-11 KST
+
+For `fiducial-003` we reused the six simulated views of the plate with
+SHA-256 `6084c4ea23ca84a1d11ac0215089c8dc3cd2e753d30f61390939a678596ddba9`.
+The paired `--views` and `--reference` command now reports the mean signed
+displacement of the four corners and the root mean square of their
+Euclidean displacements. Correspondence follows the decoded orientation.
+Coordinates increase to the right and down.
+
+| Nominal width (px) | Identity RMS (px) | Translation RMS (px) | Quarter-turn RMS (px) |
+| ---: | ---: | ---: | ---: |
+| 128 | 0 | 5 | 127.25 |
+| 64 | 0 | 5 | 64.04 |
+| 48 | 0 | 5 | 48.02 |
+| 32 | 0 | 5 | 31.29 |
+
+All four views retained ID 17 after a shift of three pixels right and
+four up with white padding. Each measured centre shift was (+3, −4) px.
+A separate 90° counterclockwise rotation about the image centre retained
+the same ID and shifted each centre coordinate by at most one pixel.
+The ordered corners exposed the rotation even when the centre barely moved.
+
+The 24 and 16 px references remained unreadable. The wrong-ID, missing
+and multiple-marker controls produced no displacement estimates. These
+image manipulations calibrate the scorer. They establish no physical pose
+accuracy. Compare both corner and centre displacement on an eligible APP
+export. All eight WEB reports remained New without replies, with 70 credits.
