@@ -1,0 +1,221 @@
+{
+  "source_job": 402,
+  "restored_sha256": "7e4f93752f45666cb2e3bab42d2f3ca17756a34662a247908d9a3e7d3ec11ccc",
+  "records": [
+    {
+      "width_px": 10,
+      "filter": "BOX",
+      "sha256": "4a3efed5ccdba73c9d6f7c022b3290b0e5ee2f418b50a3ac9af0596502d2dc0b",
+      "ids_by_nominal_width_px": {
+        "128": [
+          17
+        ],
+        "64": [
+          17
+        ],
+        "48": [
+          17
+        ],
+        "32": [
+          17
+        ],
+        "24": [],
+        "16": [
+          17
+        ]
+      },
+      "eligible": 4,
+      "retained": 4
+    },
+    {
+      "width_px": 12,
+      "filter": "BOX",
+      "sha256": "f02c10574372ca2dbb6a263ecdcba2c0e6f5e05713cb3adc6f08aa8052c6ddd9",
+      "ids_by_nominal_width_px": {
+        "128": [],
+        "64": [],
+        "48": [],
+        "32": [],
+        "24": [],
+        "16": []
+      },
+      "eligible": 4,
+      "retained": 0
+    },
+    {
+      "width_px": 16,
+      "filter": "BOX",
+      "sha256": "be07405e7262a3bf1724180d1321948cc88296da4277939d78e8eeb7911ff25d",
+      "ids_by_nominal_width_px": {
+        "128": [
+          17
+        ],
+        "64": [
+          17
+        ],
+        "48": [
+          17
+        ],
+        "32": [
+          17
+        ],
+        "24": [],
+        "16": [
+          17
+        ]
+      },
+      "eligible": 4,
+      "retained": 4
+    },
+    {
+      "width_px": 20,
+      "filter": "BOX",
+      "sha256": "f37765cbba792ad4fdcfd1d115e7df4196c3eb9c6e4e98870d969757b1092518",
+      "ids_by_nominal_width_px": {
+        "128": [
+          17
+        ],
+        "64": [
+          17
+        ],
+        "48": [
+          17
+        ],
+        "32": [
+          17
+        ],
+        "24": [
+          17
+        ],
+        "16": [
+          17
+        ]
+      },
+      "eligible": 4,
+      "retained": 4
+    },
+    {
+      "width_px": 24,
+      "filter": "BOX",
+      "sha256": "962a515cb3066fed532e6e9e43abb8abd4eec7b24eca330874eccac931a1e795",
+      "ids_by_nominal_width_px": {
+        "128": [
+          17
+        ],
+        "64": [
+          17
+        ],
+        "48": [
+          17
+        ],
+        "32": [
+          17
+        ],
+        "24": [
+          17
+        ],
+        "16": [
+          17
+        ]
+      },
+      "eligible": 4,
+      "retained": 4
+    },
+    {
+      "width_px": 32,
+      "filter": "BOX",
+      "sha256": "b0160d1987c2922ed5cd5756deee980054a77519f45bfbf12b6303219feafe4d",
+      "ids_by_nominal_width_px": {
+        "128": [
+          17
+        ],
+        "64": [
+          17
+        ],
+        "48": [
+          17
+        ],
+        "32": [
+          17
+        ],
+        "24": [
+          17
+        ],
+        "16": [
+          17
+        ]
+      },
+      "eligible": 4,
+      "retained": 4
+    },
+    {
+      "width_px": 40,
+      "filter": "BOX",
+      "sha256": "baa78423ecc6cb56639f2b538d1fd3f2b3bc7689de96a14192881b52714028c5",
+      "ids_by_nominal_width_px": {
+        "128": [
+          17
+        ],
+        "64": [
+          17
+        ],
+        "48": [
+          17
+        ],
+        "32": [
+          17
+        ],
+        "24": [
+          17
+        ],
+        "16": [
+          17
+        ]
+      },
+      "eligible": 4,
+      "retained": 4
+    },
+    {
+      "width_px": 160,
+      "filter": "BOX",
+      "sha256": "85cfde12dd579d8ccbef82d33ec37501990e7758affc9043d180598e79882230",
+      "ids_by_nominal_width_px": {
+        "128": [
+          17
+        ],
+        "64": [
+          17
+        ],
+        "48": [
+          17
+        ],
+        "32": [
+          17
+        ],
+        "24": [
+          17
+        ],
+        "16": [
+          17
+        ]
+      },
+      "eligible": 4,
+      "retained": 4
+    },
+    {
+      "width_px": 12,
+      "filter": "NEAREST",
+      "sha256": "163b83992ba583ec6c4bbffee639a0e50e9d3156c42dcf5d6313f8bdd1840893",
+      "ids_by_nominal_width_px": {
+        "128": [],
+        "64": [],
+        "48": [],
+        "32": [],
+        "24": [],
+        "16": []
+      },
+      "eligible": 4,
+      "retained": 0
+    }
+  ]
+}

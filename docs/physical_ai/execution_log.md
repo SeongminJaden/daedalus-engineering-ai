@@ -4022,3 +4022,31 @@ Keep this evidence with job 400. No duplicate issue was submitted.
 All nine reports were New without replies. Thirteen jobs have completed.
 Next test the role of sampling density offline against the same camera
 before committing credits to a matched encoding control.
+
+## Marker sampling density after job 402 — 2026-12-11 KST
+
+We varied the square image on the locally restored tag while retaining
+the decoded geometry, UVs and support pixels. The initial export recompressed
+the support JPEG and changed 357 channel values. We discarded that export,
+encoded the decoded support losslessly and checked pixel equality on readback.
+
+Run `python scripts/marker_density_control.py restored.glb controls`
+and repeat with `--nearest` for the matched 12 px control. Each GLB
+was rendered on the Ubuntu CPU using the job 400 overhead camera and
+six nominal widths. [Hashes and decoder outputs](marker-density-001.json)
+
+| Square texture width including margin (px) | Filter | Retained / eligible |
+| --- | --- | --- |
+| 10 | BOX | 4 / 4 |
+| 12 | BOX | 0 / 4 |
+| 12 | NEAREST | 0 / 4 |
+| 16, 20, 24, 32, 40, 160 | BOX | 4 / 4 at each width |
+
+The 160 px replay matched the restored detection record, including corners.
+At 10 px the ten source cells including the border align with individual
+texels. At 12 px the sampling grid cuts across cell boundaries. A larger
+image alone did not guarantee recognition. The WEB atlas used fractional
+UV bounds, so the 10 px result cannot directly predict its behaviour.
+Next compare fixed-size textures at controlled subtexel shifts. No new
+upload was made. All nine reports remained New with no reply and the
+monthly balance was 61 credits.
