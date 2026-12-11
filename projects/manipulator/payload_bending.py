@@ -8,7 +8,7 @@ from core.assembly import (forward_kinematics, geometric_jacobian, gravity_vecto
                            position_jacobian, transform_point)
 
 
-def _cantilever(link, distal_force, distal_moment, own_weight, modulus):
+def _cantilever(link, distal_force, distal_moment, own_weight, modulus, *, root_components=None):
     """Local X along the tube, local Y along section height, local Z along width."""
     length = link.length_m
     props = link.genome.section_properties()
@@ -18,8 +18,11 @@ def _cantilever(link, distal_force, distal_moment, own_weight, modulus):
     # The tube carries its own weight uniformly along the span.
     root_my = my - length * (fz + wz / 2)
     root_mz = mz + length * (fy + wy / 2)
-    root_stress = (abs(distal_force[0] + own_weight[0]) / props.area_m2
-                   + abs(root_mz) / props.s_x_m3 + abs(root_my) / props.s_y_m3)
+    axial = (distal_force[0] + own_weight[0]) / props.area_m2
+    bending = abs(root_mz) / props.s_x_m3 + abs(root_my) / props.s_y_m3
+    root_stress = abs(axial) + bending
+    if root_components is not None:
+        root_components.update(root_normal_max_pa=axial + bending, root_normal_min_pa=axial - bending)
     dy = ((fy / 3 + wy / 8) * length**3 + mz * length**2 / 2) / (modulus * props.i_x_m4)
     dz = ((fz / 3 + wz / 8) * length**3 - my * length**2 / 2) / (modulus * props.i_y_m4)
     # Small-angle rotation about local Z is dy/dx, about Y it is -dz/dx.
@@ -181,9 +184,20 @@ def beam_response(arm, poses, material, target_kg, tool_mass_kg, tool_com_m,
                 local_g = world_to_local @ gravity
                 stress, translation, rotation = _cantilever(
                     link, mass * local_g, world_to_local @ end_moment,
-                    masses[link.name] * local_g, material.axial_modulus_pa())
+                    masses[link.name] * local_g, material.axial_modulus_pa(),
+                    root_components=tube_twists.get(link.name))
                 if tube_torsion:
                     tube = tube_twists[link.name]
+                    shear = tube["shear_stress_pa"]
+                    # Largest principal stress increases with axial normal stress.
+                    # Compression magnitude increases as the normal stress decreases.
+                    for key, normal in (("tension", tube["root_normal_max_pa"]),
+                                        ("compression", -tube["root_normal_min_pa"])):
+                        half = normal / 2
+                        radius = math.hypot(half, shear)
+                        # Avoid cancellation when a large opposing normal load dominates.
+                        magnitude = half + radius if half >= 0 else abs(shear) * (abs(shear) / (radius - half))
+                        tube[f"principal_{key}_pa"] = float(magnitude if key == "tension" else -magnitude)
                     tube["root_normal_stress_pa"] = stress
                     tube["root_von_mises_pa"] = math.hypot(stress, math.sqrt(3.) * tube["shear_stress_pa"])
                 displacement = np.linalg.norm(translation)

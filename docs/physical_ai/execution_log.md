@@ -4982,3 +4982,39 @@ with its own torsional wall shear in the same pose. At the illustrative
 component checks but reaches 1.542169 MPa with the upper wall undersized.
 The 4 / 3 mm pair reaches 1.382235 MPa at its governing endpoint.
 [Example, failure criterion and exclusions](../../core/assembly/README.md#combined-root-stress-at-the-same-tube-and-pose).
+
+### Job 400 · selecting a movable tray floor by its original node name
+
+The four raw glTF tray-floor nodes retain their names. To test selection
+by a robot scene editor, we restricted the active scene roots to each
+exact bin node in turn, kept all its mesh primitives, decoded the
+geometry and unioned the triangles projected onto XZ. A rigid node
+translation moves all geometry in this selection. The nominal footprint
+is the 240 × 240 mm tray floor. This is a node selection test, distinct
+from the coincidence of opposing faces in the full assembled scene.
+
+Source nodes contained 12 triangles each, with under 0.012 mm² of
+projection outside their nominal footprint. The exported nodes contained
+185, 421, 713 and 945 triangles respectively. All four extended beyond
+their nominal footprint, by 2,783.29 to 8,271.88 mm². The fourth floor
+still covered all but 3.20 mm² of its intended footprint. Thus a script
+selecting that floor by name would move additional geometry covering
+14.36% of one nominal floor area. Projected area does not identify which
+original part supplied each triangle.
+
+Raw index accessor counts independently reproduced all eight decoded
+triangle counts. With Shapely 2.1.2 in the beta geometry environment run
+`python -m scripts.measure_tray_node_selection artifacts/beta/complex-workcell-001`.
+[Per-node bounds and footprint areas](workcell-web-400-tray-nodes.json).
+The WEB report list showed ten New reports with empty replies and 55
+credits. We reused the archived job; no new service job or report.
+
+### Robot design · independent tensile and compressive principal stress
+
+The selector checks tensile and compressive principal stresses at the
+root of each link in each pose. In the two-pose example a 3 / 3 mm pair
+exceeds the 0.99 MPa tensile limit when lowered, but remains within the
+1.02 MPa compressive allowance when raised. A 4 / 3 mm pair meets both;
+the forearm governs at ±0.945994 MPa. The compressive check assesses
+material stress; instability requires a separate buckling calculation.
+[Signed results, load case and example](../../core/assembly/README.md#separate-tensile-and-compressive-principal-stress-limits).

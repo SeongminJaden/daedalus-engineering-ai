@@ -400,3 +400,39 @@ def test_combined_stress_at_manufacturing_endpoint_can_reject_otherwise_passing_
 def test_invalid_von_mises_limit(cap):
     with pytest.raises(ValueError, match="von Mises"):
         select_walls([.004], [.004], **KW, von_mises_limit_pa=cap)
+
+
+def test_principal_allowables_select_separate_poses_and_match_tensor_eigenvalues():
+    import numpy as np
+    poses = {"raised": [0,.9,0,0,0,0], "lowered": [0,-.9,0,0,0,0]}
+    r = select_walls([.003,.004], [.003], 3e6, .002, [100.]*6, waypoints=poses,
+                     tool_mass_kg=1., tool_com_m=(0,0,.12), principal_tension_limit_pa=.99e6,
+                     principal_compression_limit_pa=1.02e6)
+    thin = r["candidates"][0]
+    assert not thin["principal_tension"]["passes"] and thin["principal_compression"]["passes"]
+    assert thin["principal_tension"]["pose"] == "lowered"
+    assert thin["principal_compression"]["pose"] == "raised"
+    assert r["selected"]["upper_wall_m"] == .004
+    for tubes in thin["tube_torsion_by_pose"].values():
+        for tube in tubes.values():
+            shear = tube["shear_stress_pa"]
+            for kind, corner, pick in (("tension","max",1), ("compression","min",0)):
+                sigma = tube[f"root_normal_{corner}_pa"]
+                expected = np.linalg.eigvalsh([[sigma,shear],[shear,0.]])[pick]
+                assert tube[f"principal_{kind}_pa"] == pytest.approx(expected)
+
+
+def test_single_principal_gate_governs_reduced_wall_and_emits_json():
+    r = select_walls([.003], [.003], 3e6, .002, [100.]*6, tool_mass_kg=1., tool_com_m=(0,0,.12),
+                     principal_compression_limit_pa=1.5e6, wall_undersize_m=(.0002,.0002))
+    row = r["candidates"][0]
+    assert row["endpoints"]["nominal"]["passes"] and not row["passes"]
+    assert row["principal_compression"]["signed_pa"] < -1.5e6
+    assert "principal_tension" not in row
+    json.dumps(r, allow_nan=False)
+
+
+@pytest.mark.parametrize("kw", [dict(principal_tension_limit_pa=-1.), dict(principal_compression_limit_pa=float("inf"))])
+def test_bad_principal_allowable(kw):
+    with pytest.raises(ValueError, match="Principal stress"):
+        select_walls([.004], [.004], **KW, **kw)

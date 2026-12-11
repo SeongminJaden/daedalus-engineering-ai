@@ -25,7 +25,8 @@ def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, 
                  target_kg=SPEC.payload_kg, tool_mass_kg=0., tool_com_m=(0., 0., 0.), waypoints=None,
                  wall_undersize_m=(0., 0.), joint_stiffness_nm_rad=None, tool_rotation_limit_rad=None,
                  pointing_axis=None, pointing_limit_rad=None, standoff_m=None, target_offset_limit_m=None,
-                 standoff_range_m=None, tube_torsion=False, torsional_shear_limit_pa=None, von_mises_limit_pa=None):
+                 standoff_range_m=None, tube_torsion=False, torsional_shear_limit_pa=None, von_mises_limit_pa=None,
+                 principal_tension_limit_pa=None, principal_compression_limit_pa=None):
     """Compare catalog pairs at fixed outer dimensions, payload, tool and sampled poses."""
     if any(not math.isfinite(x) or x <= 0 for x in (stress_limit_pa, tool_limit_m)):
         raise ValueError("Supply positive finite allowable stress and displacement limits")
@@ -33,7 +34,11 @@ def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, 
         raise ValueError("Supply a finite nonnegative torsional shear stress limit in pascals")
     if von_mises_limit_pa is not None and (not math.isfinite(von_mises_limit_pa) or von_mises_limit_pa < 0):
         raise ValueError("Supply a finite nonnegative von Mises allowable in pascals")
-    evaluate_torsion = tube_torsion or torsional_shear_limit_pa is not None or von_mises_limit_pa is not None
+    principal_limits = {key: limit for key, limit in (("tension", principal_tension_limit_pa),
+                        ("compression", principal_compression_limit_pa)) if limit is not None}
+    if any(not math.isfinite(v) or v < 0 for v in principal_limits.values()):
+        raise ValueError("Principal stress limits must be finite nonnegative magnitudes in pascals")
+    evaluate_torsion = tube_torsion or torsional_shear_limit_pa is not None or von_mises_limit_pa is not None or bool(principal_limits)
     if tool_rotation_limit_rad is not None and (not math.isfinite(tool_rotation_limit_rad) or tool_rotation_limit_rad < 0):
         raise ValueError("Supply a finite nonnegative allowable tool rotation in radians")
     distances = ()
@@ -117,6 +122,15 @@ def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, 
                        von_mises_normal_pa=tube["root_normal_stress_pa"], von_mises_shear_pa=tube["shear_stress_pa"],
                        von_mises_passes=vm <= von_mises_limit_pa)
             row["passes"] = row["passes"] and row["von_mises_passes"]
+        for key, limit in principal_limits.items():
+            field = f"principal_{key}_pa"
+            pose, link, tube = max(
+                ((pose, link, tube) for pose, tubes in row["tube_torsion_by_pose"].items()
+                 for link, tube in tubes.items()), key=lambda point: abs(point[2][field]))
+            demand = tube[field]
+            row[f"principal_{key}"] = dict(signed_pa=demand, pose=pose, link=link,
+                                            spare_pa=limit-abs(demand), passes=abs(demand) <= limit)
+            row["passes"] = row["passes"] and abs(demand) <= limit
         if tool_rotation_limit_rad is not None:
             magnitudes = {name: math.hypot(*r["rotation_world_rad"]) for name, r in response["poses"].items()}
             pose = max(magnitudes, key=magnitudes.get)
@@ -179,6 +193,10 @@ def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, 
                 corner = max(endpoints, key=lambda name: endpoints[name]["peak_root_von_mises_pa"])
                 row["governing_von_mises_endpoint"] = corner
                 row["von_mises_passes"] = endpoints[corner]["von_mises_passes"]
+            for key in principal_limits:
+                field = f"principal_{key}"
+                corner = max(endpoints, key=lambda name: abs(endpoints[name][field]["signed_pa"]))
+                row[field] = {**endpoints[corner][field], "endpoint": corner}
             row["passes"] = not row["failed_endpoints"]
         rows.append(row)
     best = min((row for row in rows if row["passes"]), key=lambda row: row["arm_link_mass_kg"], default=None)
@@ -186,6 +204,8 @@ def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, 
                 allowable_tool_displacement_m=tool_limit_m, target_kg=target_kg, tool_mass_kg=tool_mass_kg,
                 tool_com_m=list(tool_com_m), poses_rad=sample["poses_rad"], torque_margin=sample["margin"],
                 torque_limits_nm=sample["limits_nm"], wall_undersize_m=list(wall_undersize_m))
+    if principal_limits:
+        report["principal_allowables_pa"] = principal_limits
     if von_mises_limit_pa is not None:
         report["allowable_root_von_mises_pa"] = von_mises_limit_pa
     if torsional_shear_limit_pa is not None:
@@ -228,6 +248,8 @@ if __name__ == "__main__":
                         metavar=("UPPER", "FOREARM"), help="Maximum thickness loss at fixed outer dimensions")
     parser.add_argument("--joint-stiffness-nm-rad", type=float, nargs=6,
                         help="Positive output stiffnesses for J1 through J6 in N m/rad")
+    parser.add_argument("--principal-tension-limit-pa", type=float, help="Allowable tensile principal stress")
+    parser.add_argument("--principal-compression-limit-pa", type=float, help="Allowable compressive principal stress magnitude")
     parser.add_argument("--von-mises-limit-pa", type=float,
                         help="Allowable equivalent stress from co-located root normal stress and torsional shear")
     parser.add_argument("--torsional-shear-limit-pa", type=float,

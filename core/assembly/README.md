@@ -1036,3 +1036,37 @@ pose. Each candidate geometry is evaluated before selecting the largest
 result. Direct transverse shear, local corner and attachment stresses,
 fatigue and buckling are outside this nominal ductile-material screen.
 [Stanford ME111, plane-stress von Mises criterion](https://web.stanford.edu/class/me111/handouts/lecture_21.pdf)
+
+#### Separate tensile and compressive principal-stress limits
+
+Use signed principal stresses when the design specifies different
+allowable magnitudes for tension and compression. Each link root has a
+range of axial-plus-bending normal stresses over its corner fibres.
+At each fibre the longitudinal normal stress σ and the same pose's wall
+shear τ give principal stresses `σ/2 ± hypot(σ/2, τ)`. Both are
+monotone in σ, so the highest-normal-stress fibre governs tension and the
+lowest governs compression. Each limit is checked independently across
+links, poses and wall endpoints. [Purdue ME 323, stress transformation](https://www.purdue.edu/freeform/me323/wp-content/uploads/sites/2/2024/04/Equation_sheet_FINAL_EXAM.pdf)
+
+Save the two poses as `poses.json`:
+
+```json
+{"raised":[0,0.9,0,0,0,0],"lowered":[0,-0.9,0,0,0,0]}
+```
+
+```bash
+python -m projects.manipulator.wall_sizing \
+  --upper-walls-m .003 .004 --forearm-walls-m .003 .004 --waypoints poses.json \
+  --stress-limit-pa 3000000 --tool-limit-m .002 --limits-nm 100 100 100 100 100 100 \
+  --target-kg 3 --tool-mass-kg 1 --tool-com-m 0 0 .12 \
+  --principal-tension-limit-pa 990000 --principal-compression-limit-pa 1020000
+```
+
+The 3 / 3 mm pair reaches +1.010456 MPa at the lowered upper arm
+and −1.010456 MPa at the raised upper arm. It fails the 0.99 MPa
+tensile allowable and passes the 1.02 MPa compressive allowable.
+The lightest passing pair is 4 / 3 mm, with extrema of +0.945994 and
+−0.945994 MPa at the forearm. Each principal-stress record gives
+the signed demand, its location and its margin to the supplied limit.
+These are nominal material-stress checks; a compressive allowable does
+not establish the tube's buckling resistance.
