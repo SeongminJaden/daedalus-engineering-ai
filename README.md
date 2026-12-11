@@ -430,6 +430,8 @@ Each row compares one synthetic source asset with one downloaded GLB. The jobs u
 | [Parallel gripper · 356](docs/physical_ai/gripper-web-356.json) | Jaw opening changed by −0.0102 µm at the measured pose. The output omitted the named tool frame and stored the jaws as separate meshes. |
 | [Hollow block · 386](docs/physical_ai/hollow-block-web-386.json) | The enclosed cavity survived. Its volume decreased by 0.197%, while the net material volume increased by 0.0061%. |
 | [Height field · 388](docs/physical_ai/surface-web-388.json) | All 289 sampled positions retained a unique height. Relative to the source, RMS displacement was 0.0620 mm and maximum sampled displacement was 0.2008 mm. |
+| [Alpha mask · 390](docs/physical_ai/alpha-web-390.json) | In a [simulated camera view](docs/physical_ai/alpha-390-render.png), the fully transparent band became opaque. The export used JPEG and omitted the mask mode. |
+| [Vertex labels · 392](docs/physical_ai/labels-web-392.json) | JPEG baking changed all 336 sampled RGB values. Matching each sample to the nearest of four reference colours recovered every label on this strip. |
 
 ### Local CAD controls
 

@@ -1,0 +1,36 @@
+{
+  "job": 390,
+  "preset": "Measurement · Digital Twin",
+  "elapsed_seconds": 48,
+  "credits_before": 79,
+  "credits_after": 76,
+  "source": {
+    "sha256": "8c2f63488aadb1bf978d68057e1dee81f76e3b313630e0f13ff8532b0dcc3c6f",
+    "bytes": 1300,
+    "alpha_mode": "MASK",
+    "alpha_mode_explicit": true,
+    "alpha_cutoff": 0.5,
+    "image_type": "image/png",
+    "simulated_band_mean_alpha": [
+      0.0,
+      0.5004084967320261,
+      0.5037811478758171,
+      1.0
+    ]
+  },
+  "returned": {
+    "sha256": "586bf3927dfd5ddc303f14db3831f7f7bfb4501c7185818f5939b3e2e25b60d4",
+    "bytes": 2008,
+    "alpha_mode": "OPAQUE",
+    "alpha_mode_explicit": false,
+    "alpha_cutoff": null,
+    "image_type": "image/jpeg",
+    "simulated_band_mean_alpha": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  "simulation": "Blender 4.0.2 Cycles CPU, eight samples per pixel. Each band uses 16 × 96 interior pixels. The return was decoded with glTF Transform 4.2.1 before rendering. Intermediate source alpha values reflect the renderer and cannot validate the binary MASK cutoff."
+}

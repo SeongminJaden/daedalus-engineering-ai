@@ -1,0 +1,206 @@
+{
+  "job": 392,
+  "preset": "Measurement · Digital Twin",
+  "elapsed_seconds": 45,
+  "credits_before": 76,
+  "credits_after": 73,
+  "source": {
+    "sha256": "751ae81741918fbb0b6d9f40206c800a8dd2f41f80415bea01cb3f0a48549a54",
+    "bytes": 2084,
+    "triangles": 48,
+    "visual_kind": "vertex",
+    "unique_rgb_by_pad": [
+      [
+        [
+          255,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          255,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          255
+        ]
+      ],
+      [
+        [
+          255,
+          255,
+          0
+        ]
+      ]
+    ]
+  },
+  "returned": {
+    "sha256": "785256a6f824b5becac3a7528620332de9dc9b34b0e82721f2391e548d069a18",
+    "bytes": 16760,
+    "visual_kind": "texture",
+    "counts": [
+      12,
+      12,
+      12,
+      12
+    ],
+    "centroid_rgb_by_pad": [
+      [
+        [
+          255,
+          1,
+          3
+        ]
+      ],
+      [
+        [
+          0,
+          254,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          254
+        ]
+      ],
+      [
+        [
+          255,
+          255,
+          1
+        ]
+      ]
+    ]
+  },
+  "spatial_probes": {
+    "source_sha256": "751ae81741918fbb0b6d9f40206c800a8dd2f41f80415bea01cb3f0a48549a54",
+    "output_sha256": "785256a6f824b5becac3a7528620332de9dc9b34b0e82721f2391e548d069a18",
+    "centre": {
+      "exact": 0,
+      "nearest": 48,
+      "ties": 0,
+      "probes": 48,
+      "confusion": [
+        [
+          12,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          12,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          12,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          12
+        ]
+      ],
+      "probes_by_pad": [
+        12,
+        12,
+        12,
+        12
+      ],
+      "missing_pads": []
+    },
+    "edge": {
+      "exact": 0,
+      "nearest": 144,
+      "ties": 0,
+      "probes": 144,
+      "confusion": [
+        [
+          36,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          36,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          36,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          36
+        ]
+      ],
+      "probes_by_pad": [
+        36,
+        36,
+        36,
+        36
+      ],
+      "missing_pads": []
+    },
+    "corner": {
+      "exact": 0,
+      "nearest": 144,
+      "ties": 0,
+      "probes": 144,
+      "confusion": [
+        [
+          36,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          36,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          36,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          36
+        ]
+      ],
+      "probes_by_pad": [
+        36,
+        36,
+        36,
+        36
+      ],
+      "missing_pads": []
+    }
+  },
+  "method": "Rows follow the source pads in increasing x. Columns follow the same palette order. Samples are correlated within each triangle. The edge and corner probes lie inside the triangle."
+}

@@ -3626,3 +3626,12 @@ four regions with 84 probes per region. These counts measure coverage
 of the four x intervals. They do not establish surface completeness
 within an interval. Check region coverage alongside label accuracy on
 the first eligible APP return.
+
+## WEB measurement index — 2026-12-11 KST
+
+The README now indexes nine synthetic WEB comparisons. We recomputed
+[rendered alpha means](alpha-web-390.json) from the archived PNGs and
+[spatial label counts](labels-web-392.json) from the paired GLBs. All four
+GLB digests matched the job records. We verified the nine table entries,
+their local links and the generated Pages files against the site template.
+The next service check is the organizer response to the outstanding reports.
