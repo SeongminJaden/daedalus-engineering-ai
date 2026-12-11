@@ -60,3 +60,43 @@ sizing. It deliberately does not reproduce the distributed shape of self-weight
 along the span, so a link whose own weight dominates its loading would need a
 distributed-load model instead. For the payload-dominated cases here the tip
 term dominates.
+
+## Static payload across poses
+
+For a point mass at the tool, the holding torque at each revolute joint
+is affine in payload mass. The intercept comes from link gravity. The
+slope is the negative transpose of the tool position Jacobian applied to
+gravity. For every supplied pose and joint, solve
+`margin × |intercept + slope × mass| ≤ output limit`. Intersect those
+intervals with nonnegative mass. A folded pose can impose a positive
+minimum when the payload counterbalances link weight.
+
+Use `static_payload_envelope(assembly, poses, limits_nm, density_kg_m3, margin=1.3)`
+with pose names mapped to joint angles in radians and joint names mapped
+to symmetric output limits. An infeasible interval has no endpoints.
+A feasible interval without a finite upper limit means the sampled poses
+place no upper bound on payload through gravity torque. Rates below
+1e-12 N·m/kg in magnitude are treated as zero.
+
+The [six-axis example](../../projects/manipulator/payload.py) uses the
+starting link sections, a density of 2,670 kg/m³, and two configurations
+in radians, [0, 0, 0, 0, 0, 0] and [0, 0.5, −1, 0, 0.5, 0].
+Run from the repository root with a 3 kg target and a 1.3 torque multiplier.
+
+```sh
+python -m projects.manipulator.payload --limits-nm 10 25 18 5 6 5
+python -m projects.manipulator.payload --limits-nm 10 30 18 5 6 5
+python -m projects.manipulator.payload --limits-nm 10 30 18 5 8 5
+```
+
+| Assumed J2 / J5 limits (N·m) | Static upper bound (kg) | Limiting joint and pose | 3 kg within limits |
+| --- | ---: | --- | --- |
+| 25 / 6 | 2.666 | Shoulder, extended | No |
+| 30 / 6 | 2.795 | Wrist pitch, bent | No |
+| 30 / 8 | 3.098 | Elbow, extended | Yes |
+
+These illustrative limits are joint-side assumptions. The screen includes
+modelled link self-weight and a tip point mass. Drive, wiring and tool
+masses require separate modelling. Unchecked poses, acceleration, thermal
+limits, collisions, strength and deflection can reduce usable capacity.
+The calculation does not establish a rated payload.

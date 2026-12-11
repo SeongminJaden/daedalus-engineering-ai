@@ -6,7 +6,7 @@
 
 # Daedalus Engineering AI
 
-**An autonomous engineering design agent.**
+**Robot design and engineering verification.**
 
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/)
@@ -19,11 +19,22 @@
 
 </div>
 
-Give it an engineering goal and it loops (reason, design, simulate on the GPU,
-optimize, learn) to design a robot part, accumulating what it learns in an
-**Engineering Brain** where every statement carries an explicit evidence level.
+Daedalus helps engineers design robot arms, joints and structural parts.
+It connects kinematics and load cases to link geometry, drivetrain selection,
+structural analysis and CAD export. Simulation datasets support design
+comparisons and regression tests. The Engineering Brain records the evidence
+behind each result.
 
-The agent and its CLI are branded **Daedalus**.
+**Example design decision.** Can a six-axis arm hold 3 kg in both an
+extended and a bent pose? Run the following static screen with illustrative
+joint output limits in N·m, ordered from the base to the tool.
+
+```sh
+python -m projects.manipulator.payload --limits-nm 10 30 18 5 6 5 --target-kg 3 --margin 1.3
+```
+
+The wrist pitch joint limits this example to 2.795 kg in the bent pose.
+[Compare three designs and review model assumptions](core/assembly/README.md#static-payload-across-poses).
 
 [Project website](https://SeongminJaden.github.io/daedalus-engineering-ai/) · [한국어 소개](KR.md) · [Physical AI development plan](docs/physical_ai/README.md)
 

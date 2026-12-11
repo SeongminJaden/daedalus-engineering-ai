@@ -27,6 +27,7 @@ from .kinematics import (
     supporting_joints,
 )
 from .model import Assembly, Joint, JointType, Link
+from .payload import PayloadEnvelope, static_payload_envelope
 from .statics import (
     LinkLoad,
     gravity_vector,
@@ -38,6 +39,7 @@ from .statics import (
 
 __all__ = [
     "Assembly", "GRAVITY_DIRECTION", "IKResult", "Joint", "JointType", "Link",
+    "PayloadEnvelope", "static_payload_envelope",
     "LinkLoad", "Pose", "STANDARD_GRAVITY", "compose", "forward_kinematics",
     "geometric_jacobian", "gravity_vector", "identity", "inverse",
     "inverse_kinematics", "is_rigid_transform", "joint_torques",

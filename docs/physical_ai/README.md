@@ -1,10 +1,19 @@
 # Physical AI research and development roadmap
 
-**Reference date: 2026-12-08.** This document specifies a proposed research and implementation program. The phase specifications remain **PLANNED**; initial local preparation is recorded separately below. They are separate from the historical P0–P9 and numerical-analysis tracks. Publication of these specifications does not establish implementation or experimental completion.
+**Reference date: 2026-12-11.** This document specifies a proposed research and implementation program. The phase specifications remain **PLANNED**; initial local preparation is recorded separately below. They are separate from the historical P0–P9 and numerical-analysis tracks. Publication of these specifications does not establish implementation or experimental completion.
 
 ## Research objective
 
-Extend Daedalus from engineering design and verification to the generation and evaluation of simulation assets and robot interaction data. Structural, material and manufacturing constraints remain part of the design problem.
+Robot design is the primary application. Start with reach, payload and task
+poses. Select link sections and joint output limits, then check structural
+loads, drive requirements and assembly clearances. Use synthetic datasets
+to compare candidate designs under the same conditions.
+
+The [six-axis design example](../../core/assembly/README.md#static-payload-across-poses)
+identifies the limiting joint across specified poses. Next, compare candidate
+link sections under the same payload, include drive and tool masses explicitly,
+and check trajectory torque, deflection and interference before assigning a
+working load. Asset compression is a separate fidelity study.
 
 The initial application is rigid industrial manipulation: assembly parts, gripper fingers and fixtures. The first study examines the effect of mesh and texture optimization on parts with holes, shafts and contact surfaces. Greneta provides a prospective evaluation tool; the architecture does not require it. No partnership or award is implied.
 
@@ -12,7 +21,7 @@ The initial application is rigid industrial manipulation: assembly parts, grippe
 
 The literature review now includes recent precision-assembly and instruction-granularity work. The immediate dataset extension is to pair goal and execution constraints on the same assembly case and measure tolerance-conditioned outcomes. Tactile perception, robot demonstrations and policy learning remain later work, not current Daedalus capabilities.
 
-The 32 GB Ubuntu pilot measured CPU collection of synthetic GLBs at 327,680 and 1,310,720 triangles. Median peak RSS was 181.9 and 477.1 MiB, respectively. Identity collection preserves the input bytes. Measurements of AeroPyle optimization, robot task performance and policy learning remain pending. [Workstation procedure and timings](local_preparation.md#result-collection-on-the-32-gb-ubuntu-workstation)
+The 32 GB Ubuntu pilot measured CPU collection of synthetic GLBs at 327,680 and 1,310,720 triangles. Median peak RSS was 181.9 and 477.1 MiB, respectively. Identity collection preserves the input bytes. [WEB measurements](../../README.md#aeropyle-web-measurements) now cover geometry and simulated perception. Hardware task performance and policy learning remain unverified. [Workstation procedure and timings](local_preparation.md#result-collection-on-the-32-gb-ubuntu-workstation)
 
 ## System architecture
 
