@@ -2834,3 +2834,30 @@ The upper-arm root governs at full extension with the 21 kg reserve load.
 Holding the upper arm at nominal reduces this peak by **1.373482 MPa**.
 Holding the forearm at nominal leaves peak stress unchanged even though it
 reduces the worst tool displacement by 22.193 µm.
+
+#### Which limit governs the selected stock: root stress or tool displacement?
+
+`selected_stress_displacement_comparison` divides the worst absolute root
+normal stress by its stress limit and the worst tool displacement by its
+displacement limit. The larger dimensionless fraction identifies the tighter
+of these two design checks. Exact ties retain both names. Each fraction has
+its own witness because the worst manufacturing endpoint or pose can differ.
+
+```sh
+pose_file=$(mktemp)
+printf '%s\n' '{"extended":[0,0,0,0,0,0],"upright":[0,1.5707963267948966,0,0,0,0]}' > "$pose_file"
+for stress_limit in 100000000 17400000; do
+  python -m projects.manipulator.wall_sizing \
+    --upper-walls-m .0012 --forearm-walls-m .0012 --waypoints "$pose_file" \
+    --target-kg 20 --required-reserve-kg 1 --wall-undersize-m .0001 .0001 \
+    --limits-nm 1000 1000 1000 1000 1000 1000 --stress-limit-pa "$stress_limit" --tool-limit-m .0008 |
+    python -c 'import json,sys; print(json.load(sys.stdin)["selected_stress_displacement_comparison"])'
+done
+rm "$pose_file"
+```
+
+The 21 kg extended pose produces **17.274687 MPa** with the upper tube alone
+undersize and **0.790390 mm** with both tubes undersize. At a 100 MPa allowable,
+stress uses **17.27%** and displacement uses **98.80%** of the 0.80 mm ceiling.
+Reducing the stress allowable to 17.4 MPa raises stress utilization to
+**99.28%** and makes stress the tighter check for the same stock.

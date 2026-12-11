@@ -6564,3 +6564,20 @@ reduced tool displacement by 22.193 µm with no change to governing stress.
 The upper-arm root governed throughout. The static beam model combines
 axial and biaxial bending loads. The CLI example and independent endpoint
 checks are in the [assembly documentation](../../core/assembly/README.md#which-tube-wall-tolerance-contributes-more-to-tool-deflection).
+
+### WEB job 413 · source-frame correction on two workcells
+
+Rebuilding the hierarchy around the retained source frame recovered all
+nine target hits on both workcells. Using the other hinge frame instead
+preserved closed geometry but retained a 282.843 mm corner error at 90°.
+This was an offline correction; the twelve reports remained New without
+replies and the credit balance stayed at 46.
+[Correction and negative control](pai-2-compression.md#restoring-the-inspection-pivot-from-a-retained-design-frame).
+
+### Robot design · governing stress or displacement limit for selected wall stock
+
+At the 21 kg extended pose, peak stress used 17.27% of a 100 MPa allowance,
+while peak tool deflection used 98.80% of the 0.80 mm limit. Tightening
+the stress allowance to 17.4 MPa made stress govern at 99.28%. The peaks
+have different manufacturing conditions: upper wall alone undersize for
+stress, both walls undersize for tool deflection. These are static estimates.

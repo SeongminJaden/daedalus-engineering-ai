@@ -12,7 +12,7 @@ from scripts.measure_roller_visibility import depth_map
 from scripts.prepare_hinge_datum import replay
 
 
-def measure(hinge_dir, cell_dir):
+def measure(hinge_dir, cell_dir, restored=None):
     inputs = {}
     samples = []
     for cell in ("workcell.glb", "decoded.glb"):
@@ -20,8 +20,11 @@ def measure(hinge_dir, cell_dir):
         inputs[cell] = hashlib.sha256(path.read_bytes()).hexdigest()
         scene = trimesh.load_scene(path, process=False)
         meshes = [(mesh.metadata["name"], mesh) for mesh in scene.dump()]
-        for hinge in ("right-hinge.glb", "right-hinge.low.glb"):
-            path = hinge_dir / hinge
+        paths = [hinge_dir / "right-hinge.glb", hinge_dir / "right-hinge.low.glb"]
+        if restored is not None:
+            paths.append(restored)
+        for path in paths:
+            hinge = path.name
             inputs[hinge] = hashlib.sha256(path.read_bytes()).hexdigest()
             _, tip_mm = replay(path)
             # Mount local +X along cell +X, local +Y along cell +Z.
@@ -44,5 +47,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("hinge_dir", type=Path)
     parser.add_argument("cell_dir", type=Path)
+    parser.add_argument("--restored", type=Path, help="Optional locally rebased hinge control")
     args = parser.parse_args()
-    print(json.dumps(measure(args.hinge_dir, args.cell_dir), indent=2))
+    print(json.dumps(measure(args.hinge_dir, args.cell_dir, args.restored), indent=2))

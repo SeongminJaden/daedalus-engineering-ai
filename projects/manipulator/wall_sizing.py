@@ -716,6 +716,12 @@ def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, 
         report["selected_tool_displacement_headroom"] = baseline
         stress = _root_stress_headroom(best, target_kg, required_reserve_kg, stress_limit_pa)
         report["selected_root_normal_stress_headroom"] = stress
+        utilization = dict(root_normal_stress=stress["demand_pa"]/stress_limit_pa,
+                           tool_displacement=baseline["demand_m"]/tool_limit_m)
+        peak = max(utilization.values())
+        report["selected_stress_displacement_comparison"] = dict(
+            utilization=utilization, governing_checks=[k for k, v in utilization.items() if v == peak],
+            witnesses=dict(root_normal_stress=stress["witness"], tool_displacement=baseline["witness"]))
         if du or df:
             fixed = {}
             fixed_stress = {}

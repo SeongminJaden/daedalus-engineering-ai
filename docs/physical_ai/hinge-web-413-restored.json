@@ -1,0 +1,101 @@
+{
+  "sha256": {
+    "workcell.glb": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+    "right-hinge.glb": "2bd2790e7d389ab2ba3d3b3f2e1d3b3cb45288fd0aae8618f97b60cb43b73c05",
+    "right-hinge.low.glb": "101ac328ad75eba15d4b693e9f9f200707626f27beb7e577251d07942b081d10",
+    "restored.glb": "9645f50c154c6afad3ba080a86067420d0bb3117501912b045802eaf138f909d",
+    "decoded.glb": "37e6db59740c0376ad0824230ffd6ae00113530ef4f37d8edb8c2a03b02629cb"
+  },
+  "samples": [
+    {
+      "cell": "workcell.glb",
+      "hinge": "right-hinge.glb",
+      "center_xz_m": [
+        0.345,
+        -0.6199999985098839
+      ],
+      "first_hits": {
+        "bushing-1-4": 9
+      },
+      "top_y_mm": [
+        787.0000004768372,
+        787.0000004768372
+      ]
+    },
+    {
+      "cell": "workcell.glb",
+      "hinge": "right-hinge.low.glb",
+      "center_xz_m": [
+        0.145,
+        -0.41999999701976776
+      ],
+      "first_hits": {
+        "rail-1": 9
+      },
+      "top_y_mm": [
+        800.000011920929,
+        800.000011920929
+      ]
+    },
+    {
+      "cell": "workcell.glb",
+      "hinge": "restored.glb",
+      "center_xz_m": [
+        0.345,
+        -0.6199999970197678
+      ],
+      "first_hits": {
+        "bushing-1-4": 9
+      },
+      "top_y_mm": [
+        787.0000004768372,
+        787.0000004768372
+      ]
+    },
+    {
+      "cell": "decoded.glb",
+      "hinge": "right-hinge.glb",
+      "center_xz_m": [
+        0.345,
+        -0.6199999985098839
+      ],
+      "first_hits": {
+        "bushing-1-4": 9
+      },
+      "top_y_mm": [
+        786.9708876474709,
+        787.1028440385722
+      ]
+    },
+    {
+      "cell": "decoded.glb",
+      "hinge": "right-hinge.low.glb",
+      "center_xz_m": [
+        0.145,
+        -0.41999999701976776
+      ],
+      "first_hits": {
+        "rail-1": 9
+      },
+      "top_y_mm": [
+        799.9908328056335,
+        799.9908328056335
+      ]
+    },
+    {
+      "cell": "decoded.glb",
+      "hinge": "restored.glb",
+      "center_xz_m": [
+        0.345,
+        -0.6199999970197678
+      ],
+      "first_hits": {
+        "bushing-1-4": 9
+      },
+      "top_y_mm": [
+        786.9708874359527,
+        787.1028438726138
+      ]
+    }
+  ]
+}

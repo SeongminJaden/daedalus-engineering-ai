@@ -827,3 +827,27 @@ Run from the repository root with the archived inputs:
 ```sh
 python -m scripts.measure_hinge_workcell artifacts/beta/hinge-datum-001 artifacts/beta/complex-workcell-001
 ```
+
+### Restoring the inspection pivot from a retained design frame
+
+For job 413 the original CAD frame gives an explicit correction. Place a
+parent at that frame and attach the exported moving mesh to it with local
+transform `inverse(parent) × exported_world`. This preserves the cover's
+closed world geometry. The local control reloads the written GLB before
+checking its vertices. On the source and exported workcells, the corrected
+cover aimed all nine rays at the intended bushing. All eight corners agreed
+with the source within 0.000002 mm at −90°, −45°, 0°, 45° and 90°.
+
+Substituting the left-hinge reference as a negative control preserved the
+closed geometry but produced 153.073 mm corner error at 45° and 282.843 mm
+at 90°. The correction therefore requires a separately retained pivot and
+part correspondence. It was applied offline to this fixture. Job 413's
+downloaded file remains the uncorrected service output.
+[First hits and input hashes](hinge-web-413-restored.json).
+
+```sh
+d=artifacts/beta/hinge-datum-001
+out=$(mktemp -d)
+python -m scripts.restore_hinge_datum "$d/right-hinge.glb" "$d/right-hinge.low.glb" "$out/restored.glb"
+python -m scripts.measure_hinge_workcell "$d" artifacts/beta/complex-workcell-001 --restored "$out/restored.glb"
+```

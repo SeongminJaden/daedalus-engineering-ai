@@ -982,3 +982,21 @@ def test_one_wall_nominal_matches_independent_replays_at_selected_stock():
     stress = report["selected_root_normal_stress_with_one_wall_nominal"]
     assert stress["upper_arm"]["reduction_pa"] == pytest.approx(1373482.079)
     assert stress["forearm"]["reduction_pa"] == 0.
+
+
+def test_selected_stress_displacement_utilization_switches_and_exact_ties():
+    opts = dict(upper_walls_m=[.0012], forearm_walls_m=[.0012], limits_nm=[1000]*6,
+                target_kg=20., required_reserve_kg=1., wall_undersize_m=(.0001,.0001),
+                waypoints={"extended": [0]*6, "upright": [0,math.pi/2,0,0,0,0]})
+    base = select_walls(**opts, stress_limit_pa=100e6, tool_limit_m=.0008)
+    stress = base["selected_root_normal_stress_headroom"]["demand_pa"]
+    displacement = base["selected_tool_displacement_headroom"]["demand_m"]
+    for smax, dmax, expected in [(100e6,.0008,["tool_displacement"]),
+                                 (17.4e6,.0008,["root_normal_stress"]),
+                                 (stress,displacement,["root_normal_stress","tool_displacement"])]:
+        report = select_walls(**opts, stress_limit_pa=smax, tool_limit_m=dmax)
+        c = report["selected_stress_displacement_comparison"]
+        assert c["governing_checks"] == expected
+        assert c["utilization"] == dict(root_normal_stress=stress/smax, tool_displacement=displacement/dmax)
+        assert c["witnesses"]["root_normal_stress"]["endpoint"] == "upper_reduced"
+        assert c["witnesses"]["tool_displacement"]["endpoint"] == "both_reduced"
