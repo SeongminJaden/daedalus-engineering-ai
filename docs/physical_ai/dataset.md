@@ -236,6 +236,27 @@ basis for using this fallback on a fixture with unknown backing height.
 Run `python -m scripts.check_pin_inspection_fallback` for job 400. Add
 `--isolated-control DIRECTORY` for the two job 405 source-site controls.
 
+#### Checking the backing before using patch relief
+
+The nominal deck lies at world Y = 740 mm. We admitted the wider relief
+measurement only if the fifth-percentile height of its 16 × 32 patch
+remained in a chosen 739–741 mm band at every allowed integer-pixel shift,
+including ±0.10 mm height error. Otherwise the decision came from the
+crown measurement alone. The band is a fixture-specific assumption.
+A matching low percentile establishes compatibility with the deck height;
+it does not identify the material or prove the surface is flat.
+
+On the job 400 export, all 48 sites passed the backing check and retained
+their section-matched calls over ±4 mm shifts in both axes. On both intact
+job 405 source pins, a 740 mm backing passed. A 775 mm backing failed the
+check: both pins remained present at exact alignment, and both became
+indeterminate under ±4 mm uncertainty. This removed the two false absence
+calls observed with the unrestricted fallback, at the cost of withholding
+the decision when the crown alone was ambiguous.
+
+[Paired results and isolated controls](workcell-web-400-deck-gate.json).
+Add `--check-deck` to the fallback replay command to reproduce the comparison.
+
 ## Initial sampling budget
 
 - Thirteen families × five parameter sets = **65 unique CAD assets**.

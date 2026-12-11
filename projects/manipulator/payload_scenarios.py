@@ -292,11 +292,21 @@ def compare_scenarios(scenarios, *, export_directory=None, static_drives=None, m
     return result
 
 
-if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description=__doc__)
+def add_scenario_arguments(parser):
     add_static_arguments(parser)
     parser.add_argument("--scenario", action="append", required=True, nargs=4, metavar=("NAME", "X", "Y", "Z"),
                         help="Named payload center in tool-local metres, repeat up to eight times")
+
+
+def parse_scenario_arguments(args):
+    if args.waypoints:
+        args.waypoints = load_waypoints(args.waypoints)
+    return [(name, [float(x), float(y), float(z)]) for name, x, y, z in vars(args).pop("scenario")]
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    add_scenario_arguments(parser)
     parser.add_argument("--static-drive", dest="static_drives", action="append", nargs=3,
                         metavar=("JOINT", "SIGNED_RATIO", "STATIC_FACTOR"),
                         help="Estimate motor shaft torque at standstill for this joint; repeat per modeled drive")
@@ -309,9 +319,7 @@ if __name__ == "__main__":
                         help="Write STEP, URDF and qualification for the stock common to every scenario")
     args = parser.parse_args()
     try:
-        if args.waypoints:
-            args.waypoints = load_waypoints(args.waypoints)
-        cases = [(name, [float(x), float(y), float(z)]) for name, x, y, z in vars(args).pop("scenario")]
+        cases = parse_scenario_arguments(args)
         directory = vars(args).pop("export_selected")
         result = compare_scenarios(cases, export_directory=directory, **vars(args))
         print(json.dumps(result, indent=2, allow_nan=False))

@@ -9,6 +9,9 @@ from scripts.evaluate_crown_registration import DATA, classify_interval, evaluat
 from scripts.evaluate_workcell_pin_relief import relief_mm
 
 
+DECK_BAND_MM = (739., 741.)
+
+
 def reconcile(crown, relief):
     """Use the secondary result for abstentions; flag contradictory definite calls."""
     if crown == "indeterminate":
@@ -16,6 +19,15 @@ def reconcile(crown, relief):
     if relief in (crown, "indeterminate"):
         return crown
     return "conflict"
+
+
+def compatible_backing(low, high, error_mm):
+    """Require the entire fifth-percentile height interval inside the nominal deck band."""
+    return (low - error_mm >= DECK_BAND_MM[0]) & (high + error_mm <= DECK_BAND_MM[1])
+
+
+def deck_mm(patches):
+    return 1000 * np.percentile(patches, 5, axis=(-2, -1))
 
 
 def isolated_controls(directory, report):
@@ -42,12 +54,17 @@ def isolated_controls(directory, report):
                 limits = np.array([report["crown_threshold_mm"], report["relief_threshold_mm"]])
                 crown, relief = classify_interval(scores.min(axis=0), scores.max(axis=0), limits,
                                                   report["height_error_mm"]).tolist()
-                rows.append(dict(site=f"pin-12-{side}", backing_mm=height_mm, max_abs_xz_px=radius,
-                                 crown=crown, relief=relief, combined=reconcile(crown, relief)))
+                row = dict(site=f"pin-12-{side}", backing_mm=height_mm, max_abs_xz_px=radius,
+                                 crown=crown, relief=relief, combined=reconcile(crown, relief))
+                if "deck_band_mm" in report:
+                    decks = [deck_mm(image[8-dz:24-dz, 8+x:40+x]) for x in offsets for dz in offsets]
+                    ok = bool(compatible_backing(min(decks), max(decks), report["height_error_mm"]))
+                    row.update(deck_compatible=ok, gated=row["combined"] if ok else crown)
+                rows.append(row)
     return dict(job=405, sha256=hashes, intact_source_controls=rows)
 
 
-def compare(height_error_mm):
+def compare(height_error_mm, *, check_deck=False):
     primary = evaluate(height_error_mm=height_error_mm)
     uncertainty = primary["uncertainty"]
     with np.load(DATA / "workcell-web-400-pin-rasters.npz", allow_pickle=False) as data:
@@ -59,6 +76,9 @@ def compare(height_error_mm):
         export = data["export_y_m"]
         grid = np.array([[relief_mm(export[:, 8-z:24-z, 8+x:40+x]) for x in range(-8, 9)]
                          for z in range(-8, 9)])
+        if check_deck:
+            decks = np.array([[deck_mm(export[:, 8-z:24-z, 8+x:40+x]) for x in range(-8, 9)]
+                              for z in range(-8, 9)])
     windows = []
     for window in uncertainty["windows"]:
         radius = window["max_abs_z_px"]
@@ -70,17 +90,25 @@ def compare(height_error_mm):
         windows.append(dict(max_abs_z_px=radius, crown=crown, relief=secondary.tolist(),
                             combined=combined, resolved=sum(c == "indeterminate" and r in ("present", "absent")
                                                             for c, r in zip(crown, combined, strict=True))))
-    return dict(job=400, sha256=primary["sha256"], sites=uncertainty["sites"], pitch_m=primary["pitch_m"],
+        if check_deck:
+            band = decks[8-radius:9+radius]
+            ok = compatible_backing(band.min(axis=(0, 1)), band.max(axis=(0, 1)), height_error_mm)
+            windows[-1].update(deck_compatible=ok.tolist(), gated=np.where(ok, combined, crown).tolist())
+    result = dict(job=400, sha256=primary["sha256"], sites=uncertainty["sites"], pitch_m=primary["pitch_m"],
                 height_error_mm=height_error_mm, max_abs_x_px=8, relief_threshold_mm=threshold,
                 crown_threshold_mm=primary["threshold_mm"], windows=windows)
+    if check_deck:
+        result["deck_band_mm"] = list(DECK_BAND_MM)
+    return result
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--height-error-mm", type=float, default=.1)
     parser.add_argument("--isolated-control", type=Path, help="Directory with the two archived job 405 GLBs")
+    parser.add_argument("--check-deck", action="store_true", help="Enable relief only within the nominal deck-height band")
     args = parser.parse_args()
-    result = compare(args.height_error_mm)
+    result = compare(args.height_error_mm, check_deck=args.check_deck)
     if args.isolated_control:
         result["isolated_control"] = isolated_controls(args.isolated_control, result)
     print(json.dumps(result, allow_nan=False))

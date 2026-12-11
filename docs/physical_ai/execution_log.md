@@ -5825,3 +5825,24 @@ a minimum magnitude of 50.36526812315391:1. At 50.5:1, all four candidates
 pass and the minimum-displacement objective selects 4/4 mm. At 51:1, the
 required 102 rad/s exceeds the speed limit for every candidate. This screens
 standstill torque and kinematic speed separately. [CLI and comparison](../../core/assembly/README.md#kinematic-speed-limit-on-reduction-ratio).
+
+### Jobs 400 and 405 · qualify the background for the relief fallback
+
+An explicit 739–741 mm band for the nominal 740 mm deck requires all
+permitted shifts and bounded pixel errors to remain compatible with the
+fixture. All 48 workcell calls were preserved. At 775 mm backing, both
+known intact isolated pins remained positive when centred and were withheld
+under ±4 mm uncertainty. The unchecked rule called both absent in the
+latter case. The chosen band is an inspection assumption. The refreshed
+account listed eleven New reports with no replies and 52 credits. No new
+service run or report. [Method and controls](dataset.md#checking-the-backing-before-using-patch-relief).
+
+### Robot design · compare discrete gearbox options for one joint
+
+The 4/4 mm shoulder example compared three specified transmissions with a
+common motor rated at 0.87 N·m standstill and 101 rad/s. The +50:1 option
+at blocked factor 0.80 exceeded the torque rating. The −50:1 option at
+0.82 passed with 0.854981 N·m and 100 rad/s. The +51:1 option at 0.82
+exceeded the speed limit at 102 rad/s. The trials assume equal installed
+mass properties and assess holding and speed separately.
+[Gearbox comparison](../../core/assembly/README.md#discrete-gearbox-options-for-one-joint).

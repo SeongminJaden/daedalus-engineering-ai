@@ -134,3 +134,20 @@ def test_relief_fallback_agrees_on_workcell_but_fails_high_backing_control():
         else:
             assert decision == ("conflict" if row["max_abs_xz_px"] == 0 else "absent")
     assert reconcile("indeterminate", "indeterminate") == "indeterminate"
+
+
+def test_deck_gate_preserves_workcell_calls_and_withholds_high_backing_fallback():
+    from scripts.check_pin_inspection_fallback import compare, compatible_backing
+
+    archive = json.loads((DATA / "workcell-web-400-deck-gate.json").read_text())
+    controls = archive.pop("isolated_control")
+    assert compare(.1, check_deck=True) == archive
+    for w in archive["windows"]:
+        assert all(w["deck_compatible"]) and w["gated"] == w["combined"]
+    for c in controls["intact_source_controls"]:
+        assert c["deck_compatible"] == (c["backing_mm"] == 740)
+        expected = "indeterminate" if c["max_abs_xz_px"] and c["backing_mm"] == 775 else "present"
+        assert c["gated"] == expected
+    assert compatible_backing(739.125, 740.875, .125)
+    assert not compatible_backing(739.124, 740.875, .125)
+    assert not compatible_backing(739.125, 740.876, .125)

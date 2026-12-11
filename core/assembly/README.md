@@ -1787,3 +1787,34 @@ motor torque rating, in which case the lower bound is the modeled 1:1 floor.
 These calculations test holding torque at rest and kinematic speed as separate
 requirements. Evaluating torque available at operating speed requires the
 motor torque–speed curve and the moving load.
+
+#### Discrete gearbox options for one joint
+
+Gearboxes near the same ratio can have different blocked torque transmission
+factors. To compare up to eight named options, supply each signed ratio and
+its own factor. The motor ratings, sampled poses, payload centers and catalog
+of tube wall thicknesses are common to all options. The command lists each
+option that has at least one qualifying stock pair, together with the stock
+selected under the specified objective.
+
+```sh
+python -m projects.manipulator.gearbox_catalog --joint j2_shoulder \
+  --gearbox A 50 .80 --gearbox B -50 .82 --gearbox C 51 .82 \
+  --motor-rating-nm .87 --joint-speed-rad-s 2 --motor-limit-rad-s 101 \
+  --upper-walls-m .004 --forearm-walls-m .004 --limits-nm 10 40 30 10 15 10 \
+  --stress-limit-pa 2000000 --tool-limit-m .000080 --target-kg 3 --required-reserve-kg .2 \
+  --tool-mass-kg .5 --tool-com-m .08 .04 0 --scenario forward .04 0 .02 --scenario side 0 0 -.08
+```
+
+| Option | Signed ratio | Blocked factor | Motor holding demand (N·m) | Motor speed (rad/s) | Result |
+| --- | ---: | ---: | ---: | ---: | --- |
+| A | +50 | 0.80 | 0.87636 | 100 | Holding overload |
+| B | −50 | 0.82 | 0.85498 | 100 | Pass |
+| C | +51 | 0.82 | 0.83822 | 102 | Speed overload |
+
+The same 35.05423 N·m joint demand governs all three options in the extended
+pose, forward payload center, at 3.2 kg. The sign on B reverses the motor
+direction. Gearbox factors and ratings in this example are illustrative.
+The comparison assumes identical installed mass properties; a heavier gearbox
+requires an updated arm load model. Output bearing loads, gearbox capacity
+and the motor's operating torque–speed curve require separate checks.
