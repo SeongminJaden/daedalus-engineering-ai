@@ -3610,3 +3610,19 @@ Run the [paired evaluator](../../scripts/evaluate_label_strip.py) with
 Rows of each confusion matrix follow the reference pad order. Columns
 give the nearest reference colour in that order. Use the same probes for
 a textured APP return if a paired run becomes eligible.
+
+## Spatial coverage and missing labels — 2026-12-11 KST
+
+For local control `label-strip-003` we removed the fourth pad before
+export. All 252 surviving probes retained the correct colour, yet one
+of four required regions was absent. The paired evaluator now records
+per-region counts and zero-based indices of regions with no probes.
+It accepts flat vertex labels as well as the textured WEB return.
+
+The source compared with itself gave 336 exact matches. Reversing the
+vertex colours gave zero. Four black pads produced 336 nearest-colour
+ties and no missing regions. The archived job 392 return retained all
+four regions with 84 probes per region. These counts measure coverage
+of the four x intervals. They do not establish surface completeness
+within an interval. Check region coverage alongside label accuracy on
+the first eligible APP return.

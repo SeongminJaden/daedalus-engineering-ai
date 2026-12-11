@@ -1,4 +1,4 @@
-"""Compare a vertex-labelled reference strip with a textured return at fixed barycentric probes."""
+"""Compare a vertex-labelled reference strip with a returned mesh at fixed barycentric probes."""
 import argparse
 import hashlib
 import io
@@ -9,6 +9,24 @@ import numpy as np
 import trimesh
 
 from prepare_label_strip import measure
+
+
+def probe_colours(part, weights):
+    if part.visual.kind == "vertex":
+        colours = part.visual.vertex_colors[part.faces, :3]
+        if not np.all(colours == colours[:, :1]):
+            raise ValueError("Only flat vertex labels are supported")
+        return np.repeat(colours[:, 0], len(weights), axis=0)
+    if part.visual.kind != "texture" or part.visual.uv is None:
+        raise ValueError("Expected vertex colours or a textured return with UV coordinates")
+    image = part.visual.material.baseColorTexture
+    if image is None:
+        raise ValueError("Missing base-colour image")
+    uv = (weights @ part.visual.uv[part.faces]).reshape(-1, 2)
+    if not np.all((uv >= 0) & (uv < 1)):
+        raise ValueError("Probe outside the texture")
+    col, row = (uv * image.size).astype(int).T
+    return np.asarray(image.convert("RGB"))[image.height - 1 - row, col]
 
 
 def score(source, returned):
@@ -28,29 +46,23 @@ def score(source, returned):
     parts = scene.dump()
     for name, weights in groups.items():
         confusion = np.zeros((4, 4), dtype=int)
+        counts = np.zeros(4, dtype=int)
         exact = ties = 0
         for part in parts:
-            if part.visual.kind != "texture" or part.visual.uv is None:
-                raise ValueError("Expected a textured return with UV coordinates")
-            image = part.visual.material.baseColorTexture
-            if image is None:
-                raise ValueError("Missing base-colour image")
             x = (part.triangles[:, :, 0] @ weights.T).ravel()
             pad = np.rint(x / 0.03).astype(int)
             if not np.all((pad >= 0) & (pad < 4) & (np.abs(x - pad * 0.03) < 0.015)):
                 raise ValueError("Probe outside the four pad regions")
-            uv = (weights @ part.visual.uv[part.faces]).reshape(-1, 2)
-            if not np.all((uv >= 0) & (uv < 1)):
-                raise ValueError("Probe outside the texture")
-            col, row = (uv * image.size).astype(int).T
-            rgb = np.asarray(image.convert("RGB"))[image.height - 1 - row, col]
+            counts += np.bincount(pad, minlength=4)
+            rgb = probe_colours(part, weights)
             distance = np.sum((rgb[:, None] - palette) ** 2, axis=2)
             exact += int(np.count_nonzero(distance[np.arange(len(pad)), pad] == 0))
             unique = (distance == distance.min(axis=1, keepdims=True)).sum(axis=1) == 1
             ties += int(np.count_nonzero(~unique))
             np.add.at(confusion, (pad[unique], distance[unique].argmin(axis=1)), 1)
         report[name] = dict(exact=exact, nearest=int(confusion.trace()), ties=ties,
-                            probes=int(confusion.sum()) + ties, confusion=confusion.tolist())
+                            probes=int(counts.sum()), confusion=confusion.tolist(),
+                            probes_by_pad=counts.tolist(), missing_pads=np.flatnonzero(counts == 0).tolist())
     return report
 
 
