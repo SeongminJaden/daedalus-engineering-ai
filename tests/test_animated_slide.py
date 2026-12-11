@@ -45,3 +45,14 @@ def test_truncated_or_mislabelled_chunk_is_rejected():
     offset = 24 + struct.unpack_from("<I", a, 12)[0]
     with pytest.raises(ValueError):
         parse(a[:offset] + b"TEST" + a[offset + 4:])
+
+
+def test_triangle_contact_rejects_overlapping_boxes_with_disjoint_faces():
+    from scripts.measure_slide_contact import first_contact
+
+    moving = np.array([[[0., 0., 0.], [0., 2., 0.], [0., 0., 2.]]])
+    fixed = moving + [4., 1.5, 1.5]
+    stroke = np.array([10., 0., 0.])
+    assert first_contact(moving, fixed, stroke) is None
+    hit = first_contact(moving, fixed - [0., 1., 1.], stroke)
+    assert hit["stroke_fraction"] == pytest.approx(.4)

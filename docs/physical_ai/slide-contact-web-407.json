@@ -1,0 +1,35 @@
+{
+  "job": 407,
+  "stroke_mm": [
+    50,
+    0,
+    0
+  ],
+  "stroke_duration_s": 1,
+  "source": {
+    "sha256": "971d29cff6eedb0780474d30a48cb25d0771e3b71085d3ec74845acd3b1274b4",
+    "first_contact_under_source_stroke": {
+      "stroke_fraction": 0.7999999821186065,
+      "carriage_face": 3,
+      "stop_face": 0,
+      "point_mm": [
+        59.999998658895485,
+        -14.999999664723871,
+        -9.99999977648258
+      ]
+    }
+  },
+  "export": {
+    "sha256": "71e155fd3f31d5ae93c8a056d36793f5c85059cc10e548945d0a03c90a353d3f",
+    "first_contact_under_source_stroke": {
+      "stroke_fraction": 0.8008302003145215,
+      "carriage_face": 7,
+      "stop_face": 11,
+      "point_mm": [
+        60.021977871656404,
+        -14.994811266660689,
+        -9.994811378419401
+      ]
+    }
+  }
+}

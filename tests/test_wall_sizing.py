@@ -241,3 +241,37 @@ def test_standoff_gate_selects_gauge_across_four_endpoints():
 def test_invalid_standoff_inputs(args):
     with pytest.raises(ValueError, match="standoff"):
         select_walls([.004], [.004], **KW, pointing_axis=(1,0,0), **args)
+
+
+@pytest.mark.parametrize("axis,governs", [([1,0,1], .4), ([-1,0,-1], .1)])
+def test_standoff_interval_bounds_all_sampled_interiors_in_both_directions(axis, governs):
+    args = KW | dict(waypoints={"extended": [0.]*6, "rotated": [.4,-.35,.27,.8,-.5,.7]},
+                     pointing_axis=axis, target_offset_limit_m=.1)
+    interval = select_walls([.004], [.003], **args, standoff_range_m=(.1,.4))["candidates"][0]
+    assert interval["governing_standoff_m"] == governs
+    for d in (.1, .16, .25, .35, .4):
+        scalar = select_walls([.004], [.003], **args, standoff_m=d)["candidates"][0]
+        assert scalar["peak_target_offset_m"] <= interval["peak_target_offset_m"]
+        if d == governs:
+            assert scalar["target_pose"] == interval["target_pose"]
+            assert scalar["target_offset_tool_m"] == interval["target_offset_tool_m"]
+
+
+def test_range_can_reject_single_distance_candidate_and_preserves_point_interval():
+    args = KW | dict(stress_limit_pa=2e6, tool_limit_m=.00055, wall_undersize_m=(.0002,.0002),
+                     joint_stiffness_nm_rad=[20000,90000,30000,15000,15000,10000],
+                     pointing_axis=(1,0,1), target_offset_limit_m=.000875)
+    single = select_walls([.003,.004], [.003], **args, standoff_m=.3)
+    degenerate = select_walls([.003,.004], [.003], **args, standoff_range_m=(.3,.3))
+    assert single["selected"] == degenerate["selected"] and single["selected"]["upper_wall_m"] == .003
+    ranged = select_walls([.003,.004], [.003], **args, standoff_range_m=(.1,.4))
+    assert ranged["selected"]["upper_wall_m"] == .004
+    assert max(p["peak_target_offset_m"] for p in ranged["selected"]["endpoints"].values()) == pytest.approx(.000869765)
+
+
+@pytest.mark.parametrize("kw", [dict(standoff_range_m=(.3,.1)), dict(standoff_range_m=(-.1,.2)),
+                               dict(standoff_range_m=(.1,float("nan"))),
+                               dict(standoff_range_m=(.1,.2), standoff_m=.2)])
+def test_invalid_standoff_interval(kw):
+    with pytest.raises(ValueError, match="[Ss]tandoff"):
+        select_walls([.004], [.004], **KW, pointing_axis=(1,0,0), target_offset_limit_m=.1, **kw)

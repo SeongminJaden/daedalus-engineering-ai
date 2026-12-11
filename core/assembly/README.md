@@ -924,3 +924,32 @@ effect. Lateral translation and angular error can reinforce or cancel
 before the vector norm is taken. Each candidate reports the signed vector
 and governing pose. A zero standoff checks lateral translation alone.
 An independent angular tolerance can be added with `--pointing-limit-rad`.
+
+#### Qualifying a working-distance range
+
+A camera or sensor can operate at several distances in a single task.
+In the 550 µm compliant gauge example use `--pointing-axis 1 0 1
+--standoff-range-m .100 .400 --target-offset-limit-m .000875` in place
+of a single standoff and its tolerance. The closed 100–400 mm range
+must meet an 875 µm radial allowance at every sampled pose and wall
+endpoint.
+
+| Nominal upper / forearm (mm) | Largest offset across poses, wall endpoints and working distance (µm) |
+| --- | ---: |
+| 3 / 3 | 883.006 |
+| 3 / 4 | 878.573 |
+| 4 / 3 | 869.765 |
+| 4 / 4 | 865.209 |
+
+The lightest passing pair is 4 / 3 mm. Its largest offset occurs at
+400 mm. With the opposite tool axis, `--pointing-axis -1 0 -1`, the
+same pair's maximum is 399.789 µm and occurs at **100 mm**. The angular
+and translational contributions now partially cancel as distance increases.
+
+For a fixed pose and geometry the signed target offset is affine in
+distance. The norm at any intermediate distance is therefore no larger
+than the greater endpoint norm, by the triangle inequality. Evaluating
+both endpoints suffices for the entire distance interval in the first-order
+model. The report identifies the governing distance and pose for each
+geometry. Pose coverage and manufacturing wall checks remain discrete.
+A range whose endpoints coincide reproduces the single-distance calculation.

@@ -4864,3 +4864,25 @@ translation with the first-order change in pointing direction. At
 nominal thickness but fails at a manufacturing endpoint (784.020 µm).
 The 4 / 3 mm pair passes at every tested endpoint (maximum 775.770 µm).
 [Assumptions, example and limiting cases](../../core/assembly/README.md#positioning-a-tool-axis-on-a-target-plane).
+
+### Job 407 · isolate mesh shape from the missing motion track
+
+When both carriages received the source motion in a local replay,
+triangle-level contact occurred at 0.800000 s on the source and
+0.800830 s on the downloaded geometry. Both meshes still support the
+contact event, with a 0.04151 mm difference in travel at first touch.
+The original download has no motion track. [Witnesses and replay method](animated-slide-001.md#contact-timing-with-the-source-motion-reapplied-locally).
+
+The authenticated report list showed ten New submissions, ten empty
+reply fields and 55 credits. No new WEB job or manual report was filed.
+
+### Robot design · qualify a range of working distances
+
+The wall selector now checks a continuous standoff interval at each
+sampled pose and wall endpoint. For a 100–400 mm working range, an
+875 µm target radius and tool direction (1, 0, 1), the lightest passing
+upper/forearm pair was 4 / 3 mm. Its worst offset was 869.765 µm at
+400 mm. Reversing the direction moved the worst distance to 100 mm.
+The endpoint argument applies to standoff in the first-order model;
+the calculation still samples robot poses and manufactured geometries.
+[Model and candidate table](../../core/assembly/README.md#qualifying-a-working-distance-range).

@@ -71,3 +71,21 @@ synthetic kinematic test. The WEB guide describes a separate rigging
 workflow and does not promise clip retention for Optimize Asset.
 We recorded this as observed interoperability behavior and did not
 file a defect. [Hashes, decoded bounds and time samples](animated-slide-web-407.json).
+
+### Contact timing with the source motion reapplied locally
+
+Does the change in mesh shape alone prevent impact? We applied the
+same 50 mm, one-second linear translation to each decoded carriage.
+For each of the 144 carriage/stop triangle pairs, a linear program
+minimized travel subject to a point on each face coinciding. The earliest
+feasible pair determines first surface contact. Both resting assemblies
+were initially separated.
+
+The source first touched at 0.800000 s. The exported geometry with
+locally imposed motion touched at 0.800830 s, after another 0.04151 mm
+of travel. Geometry changes therefore delayed contact by 0.830 ms in
+this control. The downloaded GLB itself remains stationary. The test
+computes first geometric contact and does not simulate impact forces.
+
+Run `python -m scripts.measure_slide_contact artifacts/beta/animated-slide-001`.
+[First contact times, face indices and witness points](slide-contact-web-407.json).
