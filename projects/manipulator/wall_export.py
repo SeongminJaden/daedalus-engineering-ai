@@ -16,6 +16,7 @@ from geometry.cad_export.hollow_rect import export_step, import_step
 from geometry.cad_export.kernel import require_kernel
 from physics.dynamics.inertia import link_inertia
 from .arm import build_arm, starting_sections
+from .stock_clearance import stock_clearance
 
 
 def _mass_properties(shape, density):
@@ -59,7 +60,8 @@ def _posed_step(bundle, arm, q, density, kernel):
     solids = imported.solids() if kernel.name == "build123d" else imported.solids().vals()
     if len(solids) != len(arm.links):
         raise ValueError("Posed STEP solid count differs from the assembly")
-    measured = [_mass_properties(s.wrapped, density) for s in solids]
+    measured = [(s.wrapped, *_mass_properties(s.wrapped, density)) for s in solids]
+    shapes = {}
     pose = forward_kinematics(arm, q)
     centers = {}
     for link in arm.links:
@@ -68,17 +70,19 @@ def _posed_step(bundle, arm, q, density, kernel):
         center = transform[:3, 3] + rotation @ link.com_local()
         inertia = rotation @ link_inertia(link, density) @ rotation.T
         # STEP readers may reorder solids. Match by mass, placement and tensor.
-        for i, (mass, observed, tensor) in enumerate(measured):
+        for i, (shape, mass, observed, tensor) in enumerate(measured):
             if (math.isclose(mass, link.mass_kg(density), rel_tol=1e-8)
                     and np.allclose(observed, center, atol=1e-9, rtol=0)
                     and np.allclose(tensor, inertia, atol=1e-12, rtol=1e-8)):
                 centers[link.name] = observed.tolist()
+                shapes[link.name] = shape
                 measured.pop(i)
                 break
         else:
             raise ValueError(f"Posed STEP placement or inertia differs for {link.name}")
     return dict(file=path.name, joints_rad=dict(zip((j.name for j in arm.actuated_joints()), q)),
-                center_of_mass_world_m=centers, tool_position_world_m=pose.tool_position().tolist())
+                center_of_mass_world_m=centers, tool_position_world_m=pose.tool_position().tolist(),
+                stock_clearance=stock_clearance(shapes, arm))
 
 
 def export_selected(selected, directory, *, pose_rad=None, qualification=None):

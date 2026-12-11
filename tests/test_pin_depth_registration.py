@@ -37,3 +37,21 @@ def test_depth_bound_uses_row_maximum_and_ninth_largest_vote():
     np.testing.assert_allclose([margins["reference_row_mm"], margins["pin_vote_mm"]], [10, 5])
     assert (roi - .00499 > .760).sum() == 9
     assert (roi - .00501 > .760).sum() == 8
+
+
+def test_partial_vote_abstains_when_completions_can_disagree():
+    from scripts.measure_pin_inspection_offset import partial_vote
+
+    for high in range(17):
+        for low in range(17 - high):
+            unknown = 16 - high - low
+            roi = np.array([.800] * high + [.760] * low + [np.nan] * unknown).reshape(4, 4)
+            decision, budget = partial_vote(roi)
+            completions = {high + extra >= 9 for extra in range(unknown + 1)}
+            assert decision is (completions.pop() if len(completions) == 1 else None)
+            if decision is not None:
+                supporters = np.flatnonzero(roi.ravel() == (.800 if decision else .760))
+                roi.ravel()[supporters[:budget]] = np.inf
+                assert partial_vote(roi)[0] is decision
+                roi.ravel()[supporters[budget]] = -np.inf
+                assert partial_vote(roi)[0] is None

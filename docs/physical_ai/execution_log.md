@@ -5296,3 +5296,31 @@ checks. The qualified case includes the pose-specific loads and checks
 at each specified manufacturing endpoint. In the 4 / 3 mm example all
 four endpoints passed. Nominal displacement was 45.713 µm and the maximum
 was 47.991 µm with both walls reduced. [CLI and manifest interpretation](../../core/assembly/README.md#qualifying-the-pose-supplied-to-cad).
+
+### Job 400 · missing depth at the registered pin target
+
+Replaying the saved workcell at 48 pin sites and 17 axial offsets per site
+gave an exact dropout bound for the central 4 × 4 pixels. A positive vote
+requires nine observed high returns. A negative vote requires eight observed
+low returns. If neither condition holds, the remaining observations permit
+both outcomes. The inspector can then abstain without imputing a depth.
+Every registered export target tolerated any seven missing returns at a
+present pin, or eight at an absent pin. Source and pin-removed controls
+gave the same respective limits. This calculation holds the registration
+references and surviving depths fixed. It measures simulated missing returns
+on saved geometry. No physical camera was used.
+
+Run the offset replay with `--roi-dropout` to reproduce the
+[limits and witness sites](workcell-web-400-roi-dropout.json). GRENETA My Page
+showed eleven New reports, eleven empty reply fields and 55 credits.
+This analysis used no additional WEB jobs or credits.
+
+### Robot design · nominal clearance at the exported pose
+
+The STEP readback now measures all ten non-adjacent stock pairs. At the
+documented 4/3 mm pose the closest stock faces were 68.514 mm apart. Folding
+the arm to [0, −1.4, −2.2, 0, 0, 0] radians produced a 950.696 mm³ overlap
+between the base and forearm. The manifest records a nearest-point pair
+and common volume for each checked pair. This rigid, single-pose check
+complements the load-case stress and deflection calculations.
+[Model scope and reproduction](../../core/assembly/README.md#non-adjacent-stock-clearance-at-the-exported-pose).

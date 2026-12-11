@@ -40,9 +40,23 @@ def depth_margins(heights, initial, registered):
     return dict(reference_row_mm=1000 * row_margin, pin_vote_mm=1000 * decision_margin)
 
 
-def inspect(directory, register=False, bounds=False):
-    if bounds and not register:
-        raise ValueError("Depth bounds require registration")
+def partial_vote(roi):
+    """Certify the 4 by 4 vote only when every completion agrees."""
+    if roi.shape != (4, 4):
+        raise ValueError("Expected a 4 by 4 inspection region")
+    finite = np.isfinite(roi)
+    high = int(np.count_nonzero(finite & (roi > THRESHOLD_M)))
+    low = int(np.count_nonzero(finite)) - high
+    if high >= 9:
+        return True, high - 9
+    if low >= 8:
+        return False, low - 8
+    return None, None
+
+
+def inspect(directory, register=False, bounds=False, dropout=False):
+    if (bounds or dropout) and not register:
+        raise ValueError("Depth bounds and dropout analysis require registration")
     reference = json.loads((Path(__file__).resolve().parents[1] / "docs/physical_ai"
                             / "workcell-web-400-pin-bank-depth.json").read_text())
     result = dict(job=400, pitch_mm=.5, roi_pixels=[4, 4], threshold_world_y_mm=760,
@@ -55,6 +69,7 @@ def inspect(directory, register=False, bounds=False):
             raise ValueError("Unexpected workcell GLB")
         scene = trimesh.load_scene(path, process=False)
         witnesses = {}
+        dropout_limits = {}
         offsets = range(-8, 9)
         rows = {k: dict(offset_mm=.5*k, false_present=[], false_absent=[]) for k in offsets}
         if register:
@@ -86,12 +101,21 @@ def inspect(directory, register=False, bounds=False):
                 roi = heights[center-2:center+2, 22:26]
                 if roi.shape != (4, 4) or not np.isfinite(roi).all():
                     raise ValueError("Inspection region extends beyond valid depth")
+                if dropout:
+                    vote, budget = partial_vote(roi)
+                    if vote != expected:
+                        raise ValueError("Baseline disagrees with section control")
+                    name = "present" if vote else "absent"
+                    if name not in dropout_limits or budget < dropout_limits[name]["missing_pixels"]:
+                        dropout_limits[name] = dict(missing_pixels=budget, site=site["pin"], offset_mm=.5*k)
                 present = np.count_nonzero(roi > THRESHOLD_M) > roi.size / 2
                 if present != expected:
                     rows[k]["false_present" if present else "false_absent"].append(site["pin"])
         result[key] = dict(sha256=digest, sites=len(reference["sites"]), offsets=list(rows.values()))
         if bounds:
             result[key]["minimum_depth_margins"] = witnesses
+        if dropout:
+            result[key]["roi_dropout_budget"] = dropout_limits
     if register:
         result["registration"] = "midpoint of one bounded low deck band, eight lateral reference columns"
     return result
@@ -102,5 +126,6 @@ if __name__ == "__main__":
     parser.add_argument("directory", type=Path)
     parser.add_argument("--register", action="store_true", help="Recenter the ROI on the adjacent deck band")
     parser.add_argument("--depth-bounds", action="store_true", help="Include bounded-error margins for registered finite depth samples")
+    parser.add_argument("--roi-dropout", action="store_true", help="Bound arbitrary missing target pixels after successful registration")
     args = parser.parse_args()
-    print(json.dumps(inspect(args.directory, args.register or args.depth_bounds, args.depth_bounds), indent=2, allow_nan=False))
+    print(json.dumps(inspect(args.directory, args.register or args.depth_bounds or args.roi_dropout, args.depth_bounds, args.roi_dropout), indent=2, allow_nan=False))

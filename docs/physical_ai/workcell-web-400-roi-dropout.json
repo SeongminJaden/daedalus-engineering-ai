@@ -1,0 +1,41 @@
+{
+  "job": 400,
+  "scope": "Offline target-pixel dropout with finite registration references and unchanged remaining heights",
+  "sites": 48,
+  "offsets_per_site": 17,
+  "source": {
+    "sha256": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+    "minimum_guaranteed_missing_pixels": {
+      "present": {
+        "missing_pixels": 7,
+        "site": "pin-00-0",
+        "offset_mm": -4.0
+      }
+    }
+  },
+  "removed_control": {
+    "sha256": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+    "minimum_guaranteed_missing_pixels": {
+      "absent": {
+        "missing_pixels": 8,
+        "site": "pin-00-0",
+        "offset_mm": -4.0
+      }
+    }
+  },
+  "export": {
+    "sha256": "89ed5d99dfe970c26dd88b38ea7765fd3dc024348ec39515360fcddfe9d5b7b1",
+    "minimum_guaranteed_missing_pixels": {
+      "absent": {
+        "missing_pixels": 8,
+        "site": "pin-00-0",
+        "offset_mm": -4.0
+      },
+      "present": {
+        "missing_pixels": 7,
+        "site": "pin-12-1",
+        "offset_mm": -4.0
+      }
+    }
+  }
+}

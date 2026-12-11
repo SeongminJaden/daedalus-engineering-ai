@@ -50,6 +50,11 @@ def test_wall_export_cli_matches_nominal_geometry_and_simulation_mass(tmp_path):
         with pytest.raises(ValueError, match="center of mass"):
             _check_mass_properties(dest / part["file"], inertial, doc["density_kg_m3"], kernel)
     posed = doc["posed_assembly"]
+    clearance = posed["stock_clearance"]
+    assert len(clearance["pairs"]) == 10
+    assert clearance["closest_pairs"] == [["wrist_roll_body", "tool_flange"]]
+    assert clearance["min_distance_m"] == pytest.approx(.068514362)
+    assert all(p["status"] == "separated" for p in clearance["pairs"])
     qualification = posed["qualification"]
     assert qualification["status"] == "qualified_static"
     assert set(qualification["endpoints"]) == {"nominal", "upper_reduced", "forearm_reduced", "both_reduced"}
@@ -104,3 +109,26 @@ def test_pose_qualification_changes_selection_and_reuses_matching_waypoint(tmp_p
     with pytest.raises(ValueError, match="does not match"):
         export_selected(prior["selected"], tmp_path / "stale", pose_rad=[0]*6,
                         qualification=prior["export_pose_qualification"])
+
+
+def test_stock_distance_excludes_the_empty_cavity_and_distinguishes_touch_and_overlap():
+    pytest.importorskip("OCP")
+    from OCP.BRepAlgoAPI import BRepAlgoAPI_Cut
+    from OCP.BRepPrimAPI import BRepPrimAPI_MakeBox
+    from OCP.gp import gp_Pnt
+    from projects.manipulator.stock_clearance import _measure
+
+    def box(x, y, z, length, height, width):
+        return BRepPrimAPI_MakeBox(gp_Pnt(x,y,z), length,height,width).Shape()
+
+    block = box(0,0,0,10,10,10)
+    tube = BRepAlgoAPI_Cut(block, box(-1,1,1,12,8,8)).Shape()
+    inside_bore = _measure(tube, box(4,4,4,2,2,2))
+    assert inside_bore["distance_m"] == pytest.approx(.003)
+    assert math.dist(*inside_bore["witness_world_m"]) == pytest.approx(.003)
+    assert inside_bore["status"] == "separated"
+    contact = _measure(block, box(10,0,0,10,10,10))
+    assert contact["status"] == "within_contact_tolerance" and contact["overlap_volume_m3"] == 0
+    overlap = _measure(block, box(9,0,0,10,10,10))
+    assert overlap["status"] == "overlap" and overlap["distance_m"] == 0
+    assert overlap["overlap_volume_m3"] == pytest.approx(100e-9)

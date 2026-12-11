@@ -1275,3 +1275,22 @@ joint torque requirements. In the 4/3 mm example the nominal root stress is
 is 29.610 N·m. With both walls reduced, displacement reaches 47.991 µm. These
 values apply to static gravity at the stated pose and the specified discrete
 manufacturing conditions.
+
+#### Non-adjacent stock clearance at the exported pose
+
+Every posed export measures the ten non-adjacent pairs in the re-imported
+six-link assembly. `posed_assembly.stock_clearance` records the minimum distance,
+all closest link pairs within 10 nm of that minimum, and the world coordinates
+of one nearest point on each member of each pair. Distances and coordinates are
+in metres. OpenCascade measures the hollow solids, including their cavities.
+For pairs within the 10 nm contact tolerance, a Boolean intersection distinguishes
+`overlap` (common volume above 10⁻¹⁵ m³) from `within_contact_tolerance`.
+
+At the 4/3 mm example pose the smallest gap is 68.51436 mm between the wrist
+roll body and tool flange. Changing `--export-pose-rad` to
+`0 -1.4 -2.2 0 0 0` brings the base column and forearm into overlap:
+their common volume is 950.696 mm³ and their clearance is zero. Clearance is
+an observation in the manifest, separate from static load qualification. These
+measurements cover nominal, rigid stock at one pose. Neighboring joint
+interfaces, motors, fasteners, tooling, cables, elastic deflection and swept
+motion between poses are outside the measured geometry.
