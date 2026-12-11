@@ -6064,3 +6064,12 @@ submesh in the first three and none in the fourth. Prior aperture and
 footprint values reproduced identically. The WEB issue list showed 11 New
 reports, empty replies and 52 credits. No new job or manual report.
 [Raw counts, shell volumes and implications](pai-2-compression.md#closed-shells-within-the-recovered-tray-patches).
+
+### Robot design · payload interval from axial strain, bending and joint torque
+
+For a 0.300 µm tool displacement ceiling and the two vertical poses, 4 mm
+tube walls admitted 0 to 4.972704 kg of added payload. With 2 mm walls, the
+upper limit fell to 2.363392 kg. Both upper bounds came from displacement.
+The inverse calculation includes link self-weight, fixed tool load and static
+joint torque limits. A separate counterbalance case exhibited a positive
+lower bound. [CLI example and model scope](../../core/assembly/README.md#payload-interval-with-axial-strain-and-bending-at-the-tool-origin).

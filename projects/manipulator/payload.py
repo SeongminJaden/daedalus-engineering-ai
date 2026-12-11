@@ -103,7 +103,7 @@ def screen(limits_nm, target_kg=SPEC.payload_kg, margin=SPEC.torque_margin, *,
            tool_mass_kg=0.0, tool_com_m=(0.0, 0.0, 0.0), payload_com_m=(0., 0., 0.),
            waypoints=None, interior_samples=0, section_overrides=None, joint_stiffness_nm_rad=None,
            tool_displacement_limit_m=None, report_tube_torsion=False, candidate_capacity_check=None, candidate_root_stress_limit_pa=None,
-           root_normal_limits=None, report_holding_torques=False, beam_axial_limit_m=None):
+           root_normal_limits=None, report_holding_torques=False, beam_axial_limit_m=None, beam_axial_capacity=False):
     """Screen the reference arm and optionally one combination of link sections.
 
     report_tube_torsion adds a separate forward response for the wall selector.
@@ -111,6 +111,8 @@ def screen(limits_nm, target_kg=SPEC.payload_kg, margin=SPEC.torque_margin, *,
     candidate_capacity_check selects the displacement response key and tolerance
     for a torque-and-displacement payload interval on the candidate geometry.
     """
+    if beam_axial_capacity and beam_axial_limit_m is None:
+        raise ValueError("Axial capacity requires a beam axial displacement limit")
     if tool_displacement_limit_m is not None and joint_stiffness_nm_rad is None:
         raise ValueError("Provide joint stiffnesses to size against a displacement limit")
     sections = starting_sections()
@@ -162,14 +164,30 @@ def screen(limits_nm, target_kg=SPEC.payload_kg, margin=SPEC.torque_margin, *,
                 displacement_passes=displacement_spare >= 0,
                 displacement_peak_m=response["peak_m"], displacement_peak_pose=response["peak_pose"],
                 displacement_spare_m=displacement_spare)
-        if capacity_check is not None:
-            model, tolerance = capacity_check
+        if capacity_check is not None or beam_axial_capacity:
+            axial_model = "tool_with_beam_axial_strain"
+            model, tolerance = capacity_check or (axial_model, beam_axial_limit_m)
             torsion = model == "tool_with_tube_torsion"
             corners = candidate_root_stress_limit_pa is not None
             unloaded = record if target_kg == 0 and model in record and not corners else beam_response(
-                design, poses, material, 0., tool_mass_kg, tool_com_m, joint_stiffness_nm_rad, tube_torsion=torsion, root_corners=corners, payload_com_m=payload_com_m)
+                design, poses, material, 0., tool_mass_kg, tool_com_m, joint_stiffness_nm_rad, tube_torsion=torsion, root_corners=corners, payload_com_m=payload_com_m,
+                beam_axial_limit_m=beam_axial_limit_m if beam_axial_capacity else None)
             unit = beam_response(design, poses, material, 1., 0., (0., 0., 0.), joint_stiffness_nm_rad,
-                                 include_link_weight=False, tube_torsion=torsion, root_corners=corners, payload_com_m=payload_com_m)
+                                 include_link_weight=False, tube_torsion=torsion, root_corners=corners, payload_com_m=payload_com_m,
+                beam_axial_limit_m=beam_axial_limit_m if beam_axial_capacity else None)
+        if beam_axial_capacity:
+            capacity = combined_payload_interval(envelope, unloaded[axial_model]["poses"],
+                                                 unit[axial_model]["poses"], beam_axial_limit_m)
+            capacity["allowable_m"] = beam_axial_limit_m
+            capacity["target_within_interval"] = (capacity["feasible"] and target_kg >= capacity["min_payload_kg"]
+                    and (capacity["max_payload_kg"] is None or target_kg <= capacity["max_payload_kg"]))
+            for side, joint_name, pose_name in (("min",envelope.min_limiting_joint,envelope.min_limiting_pose),
+                                                ("max",envelope.limiting_joint,envelope.limiting_pose)):
+                if capacity.get(side+"_constraint") == "torque":
+                    capacity[side+"_joint"] = joint_name
+                    capacity[side+"_pose"] = pose_name
+            record["beam_axial_payload_interval"] = capacity
+        if capacity_check is not None:
             record["combined_payload_interval"] = combined_payload_interval(
                 envelope, unloaded[model]["poses"], unit[model]["poses"], tolerance)
             if corners:
@@ -226,6 +244,7 @@ if __name__ == "__main__":
     parser.add_argument("--tool-displacement-limit-m", type=float,
                         help="Size the six stiffnesses together and each joint individually across sampled poses")
     parser.add_argument("--beam-axial-limit-m", type=float, help="Check tool origin displacement from tube bending and axial strain")
+    parser.add_argument("--beam-axial-capacity", action="store_true", help="Intersect sampled joint torque and axial-plus-bending displacement limits over added payload mass")
     args = parser.parse_args()
     try:
         waypoints = load_waypoints(args.waypoints) if args.waypoints else None
@@ -234,6 +253,7 @@ if __name__ == "__main__":
                         section_overrides=_parse_sections(args.compare_section),
                         joint_stiffness_nm_rad=args.joint_stiffness_nm_rad,
                         tool_displacement_limit_m=args.tool_displacement_limit_m, beam_axial_limit_m=args.beam_axial_limit_m,
+                        beam_axial_capacity=args.beam_axial_capacity,
                         tool_mass_kg=args.tool_mass_kg, tool_com_m=args.tool_com_m, payload_com_m=args.payload_com_m)
         print(json.dumps(result, indent=2, allow_nan=False))
     except (OSError, ValueError, OverflowError, RecursionError) as exc:

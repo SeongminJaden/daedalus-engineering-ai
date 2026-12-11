@@ -97,3 +97,44 @@ def test_wall_selector_axial_allowance_exact_boundary():
     demand = r["selected"]["governing_beam_axial"]["demand_m"]
     assert select_walls(**opts,beam_axial_limit_m=demand)["selected"] is not None
     assert select_walls(**opts,beam_axial_limit_m=math.nextafter(demand,0))["selected"] is None
+
+
+def test_axial_capacity_vertical_hand_solution_and_replayed_threshold():
+    arm = build_arm()
+    material = get_material(arm.material_id)
+    q = {"up":[0,math.pi/2,0,0,0,0],"down":[0,-math.pi/2,0,0,0,0]}
+    tol = .3e-6
+    opts = dict(waypoints=q,beam_axial_limit_m=tol,tool_mass_kg=.5)
+    r = screen([100]*6,3.,**opts,beam_axial_capacity=True)
+    interval = r["beam_axial_payload_interval"]
+    assert interval["max_constraint"] == "displacement" and interval["max_pose"] == "up"
+    spring = sum(link.length_m/(material.axial_modulus_pa()*link.genome.section_properties().area_m2)
+                 for link in [arm.link("upper_arm"),arm.link("forearm")])
+    zero = screen([100]*6,0.,**opts)["tool_with_beam_axial_strain"]["peak_m"]
+    upper = interval["max_payload_kg"]
+    assert upper == pytest.approx((tol-zero)/(9.80665*spring),rel=1e-12)
+    for scale,passes in [(.99999,True),(1.00001,False)]:
+        assert screen([100]*6,upper*scale,**opts)["tool_with_beam_axial_strain"]["passes"] == passes
+
+
+def test_axial_capacity_cancellation_and_empty_case():
+    opts = dict(waypoints={"extended":[0]*6}, beam_axial_limit_m=1e-6, beam_axial_capacity=True)
+    no_cancel = screen([100]*6,0.,**opts)["beam_axial_payload_interval"]
+    assert not no_cancel["feasible"] and no_cancel["max_payload_kg"] is None
+    opts["payload_com_m"] = (-.6,0,0)
+    r = screen([100]*6,0.,**opts)
+    span = r["beam_axial_payload_interval"]
+    assert not r["tool_with_beam_axial_strain"]["passes"] and not span["target_within_interval"]
+    assert (span["min_payload_kg"],span["max_payload_kg"]) == pytest.approx((.833898567587,1.25947045794))
+    assert screen([100]*6,1.,**opts)["tool_with_beam_axial_strain"]["passes"]
+    assert not screen([100]*6,1.3,**opts)["tool_with_beam_axial_strain"]["passes"]
+
+
+def test_axial_capacity_can_be_torque_limited_and_requires_allowance():
+    opts = dict(waypoints={"extended":[0]*6},beam_axial_capacity=True)
+    with pytest.raises(ValueError,match="Axial capacity"):
+        screen([100]*6,**opts)
+    r = screen([100,20,100,100,100,100],**opts,beam_axial_limit_m=.01)
+    span = r["beam_axial_payload_interval"]
+    assert span["max_payload_kg"] == r["max_payload_kg"]
+    assert (span["max_constraint"],span["max_pose"],span["max_joint"]) == ("torque","extended","j2_shoulder")

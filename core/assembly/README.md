@@ -2135,3 +2135,33 @@ load and 3.9/1.9 mm actual walls. The upright and downward poses tie in
 magnitude. The first sampled pose, upright, is recorded. The 2/4 mm pair
 passes the target payload and the nominal reserve case but reaches
 **0.341186 µm** with both walls undersize at reserve load.
+
+#### Payload interval with axial strain and bending at the tool origin
+
+Add `--beam-axial-capacity` alongside `--beam-axial-limit-m` to solve for
+the interval of nonnegative added payload masses satisfying both the
+displacement ceiling and the specified static joint torque limits. The
+unloaded vector includes link self-weight and the fixed tool. A second
+load case applies one kilogram at the stated payload center with no other
+weight. At each pose the solver intersects
+`‖unloaded displacement + payload mass × unit displacement‖ ≤ allowance`
+with the current interval. Signed vectors preserve cancellation, including
+cases where a positive payload relieves initial bending.
+
+```sh
+pose_file=$(mktemp)
+printf '%s\n' '{"up":[0,1.5707963267948966,0,0,0,0],"down":[0,-1.5707963267948966,0,0,0,0]}' > "$pose_file"
+python -m projects.manipulator.payload --limits-nm 100 100 100 100 100 100 --target-kg 3 \
+  --waypoints "$pose_file" --compare-section upper_arm .08 .06 .002 --compare-section forearm .07 .05 .002 \
+  --beam-axial-limit-m .0000003 --beam-axial-capacity
+rm "$pose_file"
+```
+
+For the 0.300 µm ceiling, the 4 mm baseline walls admit **0 to 4.972704 kg**.
+The 2 mm walls admit **0 to 2.363392 kg**. Displacement governs both upper
+limits. A separate regression uses a horizontal arm and a payload center
+0.6 m behind its tool origin: zero added mass exceeds the 1 µm ceiling, but
+masses from 0.833899 to 1.259470 kg satisfy it by counteracting self-weight
+bending. These intervals apply to the sampled poses under static gravity with
+rigid joints. Stress, buckling, drive dynamics, joint flexibility and tube
+torsion require their corresponding checks.
