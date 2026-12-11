@@ -22,10 +22,24 @@ def detected_ids(image, dictionary):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("output", type=Path)
+    mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument("output", type=Path, nargs="?")
+    mode.add_argument("--views", type=Path, help="Score a render_fiducial.py directory")
     args = parser.parse_args()
 
     dictionary = cv2.aruco.getPredefinedDictionary(cv2.aruco.DICT_APRILTAG_36h11)
+    if args.views:
+        results = {}
+        for width in (128, 64, 48, 32, 24, 16):
+            with Image.open(args.views / f"tag-{width}.png") as frame:
+                if frame.size != (256, 256):
+                    parser.error(f"Unexpected camera resolution for tag-{width}.png")
+                pixels = np.asarray(frame.convert("L"))
+            results[width] = dict(ids=detected_ids(pixels, dictionary),
+                                  mirrored_ids=detected_ids(np.fliplr(pixels), dictionary))
+        print(json.dumps(results, indent=2))
+        return 0
+
     image = np.full((160, 160), 255, dtype=np.uint8)
     image[16:144, 16:144] = cv2.aruco.generateImageMarker(dictionary, 17, 128)
     uv = np.array([[0., 0.], [1., 0.], [1., 1.], [0., 1.]])

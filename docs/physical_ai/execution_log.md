@@ -3515,3 +3515,26 @@ Reproduce with
 Source SHA-256: `6084c4ea23ca84a1d11ac0215089c8dc3cd2e753d30f61390939a678596ddba9`.
 The next local test is a matched-camera projection of the source at several
 pixel widths to establish which views can be scored before APP optimization.
+
+## AprilTag camera baseline — 2026-12-11 KST
+
+For `fiducial-001`, we rendered six front-facing views of the same GLB
+with Blender 4.0.2 Cycles on the Ubuntu CPU. A 256 × 256 perspective
+camera with a focal length of 400 pixels viewed the 80 mm marker from
+a distance of 32 divided by the nominal marker width in pixels, in metres.
+Uniform illumination and eight samples per pixel were fixed across views.
+
+OpenCV recovered ID 17 at nominal widths of 128, 64, 48 and 32 pixels.
+At 24 and 16 pixels it detected no marker in the source. Horizontal
+reflection of each image produced zero detections across all six views.
+A second source export reproduced the input digest.
+
+```sh
+blender -b -t 2 --python-exit-code 1 -P scripts/render_fiducial.py -- tag17.glb views
+uv run --python 3.12 --script scripts/prepare_fiducial_target.py --views views
+```
+
+On an eligible APP host, compare only the four source-positive views
+for recognition loss. Record a wrong ID separately from a missed detection.
+These six simulations establish a baseline for this camera and sampling
+pattern. No APP or physical camera measurements were collected.
