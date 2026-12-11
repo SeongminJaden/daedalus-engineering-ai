@@ -4075,3 +4075,36 @@ camera and decoder. It does not identify the WEB sampler.
 The next comparison should use the measured UV footprint of job 402
 to separate filtering from atlas allocation. No credits were used.
 All nine WEB reports remained New without replies. The balance was 61.
+
+## Measured atlas footprint after job 402 — 2026-12-11 KST
+
+We kept the decoded marker geometry and its returned UV coordinates.
+The source pattern was rotated to match the recorded vertex correspondence
+and placed on a separate white image using the measured fractional bounds.
+The support kept its decoded pixels. This removes neighbouring atlas content
+and JPEG recompression from the local comparison. Area sampling integrates
+pixel overlap in 8-bit image space. Point sampling uses the texel centre.
+
+| Image dimensions | Marker span including border (texels) | Area retained | Point retained |
+| --- | --- | ---: | ---: |
+| 23 × 27 | 10.19 × 9.84 | 0/4 | 0/4 |
+| 46 × 54 | 20.39 × 19.68 | 4/4 | 4/4 |
+| 92 × 108 | 40.77 × 39.37 | 4/4 | 4/4 |
+
+Run `python scripts/marker_atlas_control.py PAIR_DIR OUTPUT_DIR` with
+the decoded and restored job 402 GLBs. Use the overhead camera from
+job 400 for each output. [Input hashes, variant hashes and detections](marker-atlas-001.json)
+cover 36 Ubuntu CPU renders. The four eligible views had nominal marker
+widths of 128, 64, 48 and 32 pixels. The two smaller reference views
+were excluded before scoring.
+
+At the original footprint both filters lost the ID even without neighbouring
+content. Doubling each image dimension recovered recognition under both
+filters, at four times the image area. This result is specific to the sampled
+views and does not establish a universal minimum or the service filter.
+For a future optimizer retest, record the per-marker texel span and compare
+against the frozen source camera before reporting improvements.
+
+Nine reports still showed New without replies. No credits were used.
+The balance was 61. The next workcell check concerns the 36 bushings in
+job 400. Quantify the effect of lateral axis adjustment on bore clearance.
