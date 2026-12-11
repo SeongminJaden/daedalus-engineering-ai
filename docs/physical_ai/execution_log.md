@@ -3416,3 +3416,16 @@ Source SHA-256: `3d19da497a6431362b9705cf33eb73acae4c71826cf68c3c1da950e64c3ea3f
 Control SHA-256: `f31337bb5c635569adf7f915149cfc1732a9cccefcf397c025740687872facca`.
 For a paired APP gripper run, check the jaw frame axes when correspondence
 exists. This synthetic control involved no service run or robot motion.
+
+## Right jaw axis in WEB job 356 — 2026-12-11 KST
+
+Using the archived GLBs with the published job 356 digests, we decoded the
+world transform of the named right jaw. Its normalized local +x direction
+was (0.798636, 0.601815, 0) in the source and (1, 0, 0) in the return,
+an angle of 37°. The node origin moved from (0.389167, −0.195556,
+0.513000) m to (0, 0, 0) m while the static jaw aperture was preserved.
+A hypothetical 1 mm translation along each node's local +x therefore
+produces world displacement vectors that differ by 0.635 mm in Euclidean
+norm. This calculation describes transform semantics; no controller or
+robot was run. Check the same node axes after a fix to the existing
+hierarchy issue. No new optimizer run or issue submission was required.
