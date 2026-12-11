@@ -8,7 +8,7 @@ from pathlib import Path
 from core.assembly import static_payload_envelope
 from core.materials import get_material
 from .arm import Section, build_arm, starting_sections, stretched_pose
-from .payload_bending import (beam_response, combined_payload_interval, single_joint_intervals,
+from .payload_bending import (beam_response, combined_payload_interval, root_stress_payload_interval, single_joint_intervals,
                               stiffness_scale_interval)
 from .spec import SPEC
 
@@ -102,7 +102,7 @@ def default_waypoints():
 def screen(limits_nm, target_kg=SPEC.payload_kg, margin=SPEC.torque_margin, *,
            tool_mass_kg=0.0, tool_com_m=(0.0, 0.0, 0.0),
            waypoints=None, interior_samples=0, section_overrides=None, joint_stiffness_nm_rad=None,
-           tool_displacement_limit_m=None, report_tube_torsion=False, candidate_capacity_check=None):
+           tool_displacement_limit_m=None, report_tube_torsion=False, candidate_capacity_check=None, candidate_root_stress_limit_pa=None):
     """Screen the reference arm and optionally one combination of link sections.
 
     report_tube_torsion adds a separate forward response for the wall selector.
@@ -162,12 +162,17 @@ def screen(limits_nm, target_kg=SPEC.payload_kg, margin=SPEC.torque_margin, *,
         if capacity_check is not None:
             model, tolerance = capacity_check
             torsion = model == "tool_with_tube_torsion"
-            unloaded = record if target_kg == 0 and model in record else beam_response(
-                design, poses, material, 0., tool_mass_kg, tool_com_m, joint_stiffness_nm_rad, tube_torsion=torsion)
+            corners = candidate_root_stress_limit_pa is not None
+            unloaded = record if target_kg == 0 and model in record and not corners else beam_response(
+                design, poses, material, 0., tool_mass_kg, tool_com_m, joint_stiffness_nm_rad, tube_torsion=torsion, root_corners=corners)
             unit = beam_response(design, poses, material, 1., 0., (0., 0., 0.), joint_stiffness_nm_rad,
-                                 include_link_weight=False, tube_torsion=torsion)
+                                 include_link_weight=False, tube_torsion=torsion, root_corners=corners)
             record["combined_payload_interval"] = combined_payload_interval(
                 envelope, unloaded[model]["poses"], unit[model]["poses"], tolerance)
+            if corners:
+                record["root_stress_combined_interval"] = root_stress_payload_interval(
+                    record["combined_payload_interval"], unloaded["root_corner_stresses_pa"],
+                    unit["root_corner_stresses_pa"], candidate_root_stress_limit_pa)
         return record
 
     analysis = "static gravity at two poses" if len(poses) == 2 else "static gravity at sampled poses"

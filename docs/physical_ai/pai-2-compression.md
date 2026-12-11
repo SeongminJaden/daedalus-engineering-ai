@@ -354,6 +354,23 @@ the same scale; the orange region marks geometry outside the opening in
 the depicted placement. Regenerate from the archived GLBs with
 `python -m scripts.plot_tray_aperture DIRECTORY FIGURE.svg`.
 
+The fourth floor was the reported example. To check whether its passage
+result was representative, we measured all four named floors with the same
+250 mm opening and the same free-yaw search.
+
+| Floor | Source minimum side (mm) | WEB minimum side (mm) |
+| --- | ---: | ---: |
+| bin-0 | 240.00 | 322.02 |
+| bin-1 | 240.00 | 325.03 |
+| bin-2 | 240.00 | 265.00 |
+| bin-3 | 240.00 | 338.05 |
+
+All four source floors passed and none of the returned selections passed.
+Even the least affected floor needed almost 15 mm more than the test opening.
+The four observations belong to a single export. Reproduce an individual row
+by adding `--floor-node bin-0` (or the corresponding name) to the paired
+`--square-opening` command. [Complete aperture and yaw records](workcell-web-400-all-tray-apertures.json).
+
 If the isolated case recovers, the [original workcell](workcell-web-400.json)
 tests whether recovery carries over to a mixed scene. Its marker was also
 readable at 24 px in the source, giving five eligible views. Its axle

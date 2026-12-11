@@ -713,3 +713,26 @@ def test_combined_mass_bound_matches_direct_elastic_response_on_each_side(compli
         point = select_walls(**(opts | dict(target_kg=hi+offset, waypoints={str(i):q for i,q in enumerate(poses)})))
         assert point["candidates"][0]["displacement_passes"] == allowed
         assert point["candidates"][0]["torque_passes"]
+
+
+def test_sampled_root_stress_capacity_replays_the_reported_corner_and_endpoint():
+    from projects.manipulator.arm import joint_segment_samples
+    from projects.manipulator.wall_sizing import select_for_export
+    start, end = [0,-1,0,0,0,0], [0,1,0,0,0,0]
+    poses = joint_segment_samples(start, end, 3)
+    opts = KW | dict(upper_walls_m=[.004], forearm_walls_m=[.003], limits_nm=[100]*6, stress_limit_pa=1.25e6,
+                     tool_limit_m=55e-6, waypoints={"start":start}, wall_undersize_m=(.0001,.0001))
+    result = select_for_export(opts, end, True, configurations=poses)
+    segment = result["export_pose_qualification"]["sampled_segment"]
+    bound = segment["torque_displacement_and_root_stress_payload_interval"]
+    hi = bound["max_payload_kg"]
+    assert hi == pytest.approx(3.119001123)
+    assert hi < segment["torque_and_displacement_payload_interval"]["max_payload_kg"]
+    witness = bound["upper_witness"]
+    assert (witness["sample_index"], witness["endpoint"], witness["link"], witness["corner"]) == (
+        1, "forearm_reduced", "forearm", "-y,-z")
+    assert witness["bias_pa"] + hi*witness["slope_pa_per_kg"] == pytest.approx(-opts["stress_limit_pa"])
+    for mass, expected in ((hi-.0001,True), (hi+.0001,False)):
+        direct = select_walls(**(opts | dict(target_kg=mass, waypoints={str(i):q for i,q in enumerate(poses)})))
+        row, = direct["candidates"]
+        assert row["stress_passes"] == expected and row["torque_passes"] and row["displacement_passes"]

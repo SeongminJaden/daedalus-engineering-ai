@@ -86,14 +86,14 @@ def square_opening(footprint):
     return dict(side_mm=side, yaw_deg=float(np.rad2deg(theta)), aligned_side_mm=float(max(spans(0))))
 
 
-def compare_control(source, returned, plane="xz", opening=False):
+def compare_control(source, returned, plane="xz", opening=False, name="bin-3"):
     if opening and plane != "xz":
         raise ValueError("The vertical passage calculation requires the XZ plane")
     records = []
     projections = []
     for path in (source, returned):
         blob = path.read_bytes()
-        area, stats = selected_footprint(blob, "bin-3", plane)
+        area, stats = selected_footprint(blob, name, plane)
         if opening:
             stats["square_opening"] = square_opening(area)
         projections.append(area)
@@ -124,16 +124,21 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", type=Path, nargs="?", help="Archived job 400 directory")
     parser.add_argument("--compare-floor", type=Path, nargs=2, metavar=("SOURCE", "CANDIDATE"),
-                        help="Compare actual bin-3 projected footprints in a paired control or retest")
+                        help="Compare a named floor in a paired control or retest")
     parser.add_argument("--projection", choices=PROJECTIONS, help="World plane for --compare-floor (default: xz)")
     parser.add_argument("--square-opening", action="store_true", help="Minimum square aperture for vertical passage, with free yaw and translation")
+    parser.add_argument("--floor-node", choices=[f"bin-{i}" for i in range(4)],
+                        help="Floor to compare (default: bin-3)")
     args = parser.parse_args()
+    if args.floor_node and not args.compare_floor:
+        parser.error("--floor-node requires --compare-floor")
     if args.square_opening and (not args.compare_floor or args.projection not in (None, "xz")):
         parser.error("--square-opening requires --compare-floor in the XZ plane")
     if args.projection and not args.compare_floor:
         parser.error("--projection requires --compare-floor")
     if args.compare_floor and args.directory is None:
-        print(json.dumps(compare_control(*args.compare_floor, plane=args.projection or "xz", opening=args.square_opening), indent=2, allow_nan=False))
+        print(json.dumps(compare_control(*args.compare_floor, plane=args.projection or "xz", opening=args.square_opening,
+                                        name=args.floor_node or "bin-3"), indent=2, allow_nan=False))
         raise SystemExit(0)
     if args.directory is None or args.compare_floor:
         parser.error("Choose a job directory or --compare-floor SOURCE CANDIDATE")

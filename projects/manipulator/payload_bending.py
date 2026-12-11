@@ -84,6 +84,35 @@ def combined_payload_interval(envelope, unloaded, unit_load, limit_m):
                 min_pose=low_pose, max_pose=high_pose)
 
 
+def root_stress_payload_interval(base_interval, unloaded, unit_load, limit_pa):
+    """Intersect |bias + mass*slope| at the same physical corner for both load cases."""
+    result = dict(base_interval)
+    if not result["feasible"]:
+        return result
+    for pose, links in unloaded.items():
+        for link, corners in links.items():
+            for corner, bias in corners.items():
+                slope = unit_load[pose][link][corner]
+                if slope == 0:
+                    if abs(bias) > limit_pa:
+                        return dict(feasible=False, min_payload_kg=None, max_payload_kg=None,
+                                    reason="Payload-independent root normal stress exceeds its limit")
+                    continue
+                roots = sorted(((-limit_pa-bias)/slope, (limit_pa-bias)/slope))
+                for field, mass in zip(("min", "max"), roots):
+                    key = field + "_payload_kg"
+                    previous = result[key]
+                    tighter = mass > previous if field == "min" else previous is None or mass < previous
+                    if tighter:
+                        result.update({key: mass, field+"_constraint": "root_normal_stress", field+"_pose": pose,
+                                       field+"_corner": dict(link=link, corner=corner, bias_pa=bias,
+                                                             slope_pa_per_kg=slope, signed_stress_pa=bias+mass*slope)})
+                if result["max_payload_kg"] is not None and result["min_payload_kg"] > result["max_payload_kg"]:
+                    return dict(feasible=False, min_payload_kg=None, max_payload_kg=None,
+                                reason="Root normal stress and other payload intervals do not overlap")
+    return result
+
+
 def stiffness_scale_interval(bending, compliance, limit_m):
     """Intersect ||b + j / scale|| <= limit_m for finite positive scales."""
     if not math.isfinite(limit_m) or limit_m < 0:
@@ -136,7 +165,7 @@ def single_joint_intervals(bending, compliance, stiffness, limit_m):
 
 
 def beam_response(arm, poses, material, target_kg, tool_mass_kg, tool_com_m,
-                  joint_stiffness_nm_rad=None, *, include_link_weight=True, tube_torsion=False):
+                  joint_stiffness_nm_rad=None, *, include_link_weight=True, tube_torsion=False, root_corners=False):
     """Sample gravity loads in the six-axis arm using its rigid forward kinematics."""
     gravity = gravity_vector()
     members = [arm.link(j.child) for j in arm.ordered_joints()]
@@ -145,6 +174,7 @@ def beam_response(arm, poses, material, target_kg, tool_mass_kg, tool_com_m,
     peaks = {}
     tool_samples = {}
     torsion_samples = {}
+    corner_samples = {}
     combined = {}
     if joint_stiffness_nm_rad is not None:
         stiffness = np.asarray(joint_stiffness_nm_rad, dtype=float)
@@ -159,6 +189,7 @@ def beam_response(arm, poses, material, target_kg, tool_mass_kg, tool_com_m,
         torsion_rotation = np.zeros(3)
         torsion_translation = np.zeros(3)
         tube_twists = {}
+        corner_stresses = {}
         # All forces are parallel to gravity. Accumulate distal mass and its
         # first moment in world coordinates, starting with payload and gripper.
         mass = target_kg + tool_mass_kg
@@ -184,10 +215,18 @@ def beam_response(arm, poses, material, target_kg, tool_mass_kg, tool_com_m,
                     tube_twists[link.name] = dict(axial_torque_nm=torque, twist_rad=angle,
                                                  shear_stress_pa=torque / (2 * area * t))
                 local_g = world_to_local @ gravity
+                components = tube_twists.get(link.name, {})
                 stress, translation, rotation = _cantilever(
                     link, mass * local_g, world_to_local @ end_moment,
                     masses[link.name] * local_g, material.axial_modulus_pa(),
-                    root_components=tube_twists.get(link.name))
+                    root_components=components if root_corners or tube_torsion else None)
+                if root_corners:
+                    section = link.genome.section
+                    by = components["normal_gradient_y_pa_m"] * section.outer_height_m / 2
+                    bz = components["normal_gradient_z_pa_m"] * section.outer_width_m / 2
+                    axial = components["axial_stress_pa"]
+                    corner_stresses[link.name] = {"-y,-z": axial-by-bz, "-y,+z": axial-by+bz,
+                                                  "+y,-z": axial+by-bz, "+y,+z": axial+by+bz}
                 if tube_torsion:
                     tube = tube_twists[link.name]
                     shear = tube["shear_stress_pa"]
@@ -218,6 +257,8 @@ def beam_response(arm, poses, material, target_kg, tool_mass_kg, tool_com_m,
                         peak[key + "_pose"] = pose_name
             mass += masses[link.name]
             first_moment += masses[link.name] * transform_point(frame, link.com_local())
+        if root_corners:
+            corner_samples[pose_name] = corner_stresses
         total = direct + from_rotation
         magnitude = math.hypot(*total)
         if not math.isfinite(magnitude):
@@ -264,6 +305,8 @@ def beam_response(arm, poses, material, target_kg, tool_mass_kg, tool_com_m,
     peak_pose = max(tool_samples, key=lambda key: tool_samples[key]["magnitude_m"])
     result = dict(beam_peaks=peaks, tool_bending=dict(
         poses=tool_samples, peak_pose=peak_pose, peak_m=tool_samples[peak_pose]["magnitude_m"]))
+    if root_corners:
+        result["root_corner_stresses_pa"] = corner_samples
     if combined:
         peak = max(combined, key=lambda key: combined[key]["magnitude_m"])
         result["tool_with_joint_compliance"] = dict(

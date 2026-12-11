@@ -1,0 +1,63 @@
+{
+  "job": 400,
+  "opening_side_mm": 250,
+  "selection": "all four named floors",
+  "trays": [
+    {
+      "node": "bin-0",
+      "source": {
+        "side_mm": 240.00000953674316,
+        "yaw_deg": 0.0,
+        "aligned_side_mm": 240.00000953674316
+      },
+      "export": {
+        "side_mm": 322.02254234740946,
+        "yaw_deg": 63.434947603529565,
+        "aligned_side_mm": 330.01939952373505
+      }
+    },
+    {
+      "node": "bin-1",
+      "source": {
+        "side_mm": 240.00000953674316,
+        "yaw_deg": 0.0,
+        "aligned_side_mm": 240.00000953674316
+      },
+      "export": {
+        "side_mm": 325.03123601903417,
+        "yaw_deg": 25.024483877513816,
+        "aligned_side_mm": 340.0101959705353
+      }
+    },
+    {
+      "node": "bin-2",
+      "source": {
+        "side_mm": 240.00003933906555,
+        "yaw_deg": 0.0,
+        "aligned_side_mm": 240.00003933906555
+      },
+      "export": {
+        "side_mm": 264.9984359741211,
+        "yaw_deg": 0.0,
+        "aligned_side_mm": 264.9984359741211
+      }
+    },
+    {
+      "node": "bin-3",
+      "source": {
+        "side_mm": 240.00000953674316,
+        "yaw_deg": 0.0,
+        "aligned_side_mm": 240.00000953674316
+      },
+      "export": {
+        "side_mm": 338.04555034811744,
+        "yaw_deg": 62.17702731522937,
+        "aligned_side_mm": 359.9918484687805
+      }
+    }
+  ],
+  "hashes": {
+    "source": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+    "candidate": "89ed5d99dfe970c26dd88b38ea7765fd3dc024348ec39515360fcddfe9d5b7b1"
+  }
+}

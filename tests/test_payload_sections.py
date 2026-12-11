@@ -377,3 +377,19 @@ def test_combined_payload_capacity_replays_on_both_sides(shoulder_k, constraint,
         repeat = screen(ratings, target_kg=result["max_payload_kg"] + delta, **args)
         assert repeat["combined_payload_interval"] == result
         assert repeat["design_screen"]["passes"] == (delta < 0)
+
+
+def test_signed_root_corner_bounds_have_different_lower_and_upper_witnesses():
+    from projects.manipulator.payload_bending import root_stress_payload_interval
+    base = dict(feasible=True, min_payload_kg=0., max_payload_kg=5.,
+                min_constraint="nonnegative_payload", max_constraint="torque")
+    bias = {"p": {"upper_arm": {"-y,-z": -3., "+y,+z": .5}}}
+    slopes = {"p": {"upper_arm": {"-y,-z": 1., "+y,+z": .5}}}
+    # -3+m enters the symmetric band at m=1. +.5+.5m leaves it at m=3.
+    span = root_stress_payload_interval(base, bias, slopes, 2.)
+    assert (span["min_payload_kg"], span["max_payload_kg"]) == (1.,3.)
+    assert span["min_corner"]["signed_stress_pa"] == -2. and span["min_corner"]["corner"] == "-y,-z"
+    assert span["max_corner"]["signed_stress_pa"] == 2. and span["max_corner"]["corner"] == "+y,+z"
+    slopes["p"]["upper_arm"]["-y,-z"] = 0.
+    assert not root_stress_payload_interval(base, bias, slopes, 2.)["feasible"]
+    assert base["max_payload_kg"] == 5.

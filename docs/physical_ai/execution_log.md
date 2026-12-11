@@ -5460,3 +5460,29 @@ Separate forward evaluations at 3.016 and 3.017 kg gave 51.9916 and
 52.0046 µm respectively. Both met every sampled torque rating; only the
 former met the displacement limit. The interval assumes small elastic
 displacements, fixed tool geometry and the specified static load cases.
+
+### Job 400 · passage comparison across all named tray floors
+
+The previously reported bin-3 was the largest returned floor selection.
+To check selection bias, the same aperture calculation now covers all
+four exact node names in the same files. All source floors fit through the
+250 mm square. The optimized minimum opening widths for bins 0 through 3
+were 322.02, 325.03, 265.00 and 338.05 mm. The modeled decision reversed
+for every tray in this export. No additional service submission was needed.
+[Per-floor yaw and aperture records](workcell-web-400-all-tray-apertures.json).
+The WEB dashboard showed eleven New reports, eleven empty replies and
+55 credits.
+
+### Robot design · root-normal-stress-limited payload
+
+The sampled static capacity now evaluates signed axial and bending stress at
+all four outer corners of each tube root across the manufacturing endpoints.
+With 100 N·m joint ratings, a 55 µm translation tolerance and a 1.25 MPa
+normal stress limit, the 4/3 mm design's capacity fell from 3.247458 kg
+(torque and displacement) to 3.119001 kg across all three criteria. The
+forearm at 2.9 mm wall thickness reached the compressive limit at the
+horizontal midpoint. Two full forward checks bracketed the solution.
+3.118 kg passed at 1.249692 MPa and 3.120 kg failed at 1.250307 MPa.
+Their peak tool displacements remained under 55 µm. These are static
+estimates for the specified poses and discrete wall conditions.
+[Load model and command options](../../core/assembly/README.md#payload-range-with-the-tube-root-normal-stress-limit).

@@ -1440,3 +1440,22 @@ The combined ceiling is **3.247458 kg**, leaving 247.458 g above the 3 kg
 target. At the horizontal midpoint the 3.9/2.9 mm endpoint reaches 55 µm.
 Stress, buckling, angular accuracy and dynamic loading require their own
 qualification at the changed payload.
+
+#### Payload range with the tube root normal stress limit
+
+`torque_displacement_and_root_stress_payload_interval` also enforces the
+configured absolute root normal stress allowable on the upper arm and forearm.
+Each manufacturing endpoint uses its actual wall dimensions. At each of the
+four outer section corners, axial stress and bending about both axes are added
+with their signs intact. The solver bounds the affine stress at each corner
+separately and intersects all eight intervals with the torque and displacement
+limits. A stress witness records local y/z corner signs, signed stress in Pa,
+fixed-load stress in Pa and the coefficient in Pa/kg. Ties retain the first
+evaluated witness.
+
+For the preceding 100 N·m, 55 µm example, specify `--stress-limit-pa 1250000`.
+The extra criterion reduces the ceiling from 3.247458 kg to **3.119001 kg**.
+At the horizontal midpoint, the forearm-reduced endpoint (4.0/2.9 mm walls)
+reaches −1.250 MPa at the −y, −z forearm corner. The 3 kg target has 119.001 g
+of headroom across these three criteria. Shear, equivalent stress, buckling
+and other configured checks still apply at the selected target payload only.
