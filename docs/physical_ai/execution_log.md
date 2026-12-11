@@ -3588,3 +3588,25 @@ and check whether the output exposes vertex labels or baked colours.
 
 Input SHA-256 `751ae81741918fbb0b6d9f40206c800a8dd2f41f80415bea01cb3f0a48549a54`.
 Output SHA-256 `785256a6f824b5becac3a7528620332de9dc9b34b0e82721f2391e548d069a18`.
+
+## Job 392 spatial label controls — 2026-12-11 KST
+
+For `label-strip-002` we reused the archived WEB return. In addition to the
+48 centroids, we sampled three points near the edges and three near the
+corners of every triangle. The barycentric weights were permutations of
+(0.01, 0.495, 0.495) and (0.98, 0.01, 0.01), respectively. Each probe used
+the containing texel at the interpolated UV. The expected class came from
+the nearest pad centre along world x.
+
+Nearest-colour decoding recovered all 144 near-edge and 144 near-corner
+labels. Exact lookup recovered zero. Reversing only the reference palette
+preserved all four colours but reduced correct spatial assignments to zero
+at all 336 probes. Neither comparison produced a distance tie. The counts
+describe correlated samples on four pads. They exclude the exact triangle
+boundaries and filtered camera pixels.
+
+Run the [paired evaluator](../../scripts/evaluate_label_strip.py) with
+`python scripts/evaluate_label_strip.py labels.glb labels_glb.low.glb`.
+Rows of each confusion matrix follow the reference pad order. Columns
+give the nearest reference colour in that order. Use the same probes for
+a textured APP return if a paired run becomes eligible.
