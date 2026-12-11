@@ -5906,3 +5906,22 @@ A 2 mrad option permits 0.600 mm and fails a 0.500 mm positioning limit,
 although both options pass the same motor torque and speed checks.
 Independent forward kinematics checked both play extremes. Elastic link
 deflection remains separate. [Method and example](../../core/assembly/README.md#gearbox-backlash-and-tool-point-error).
+
+### Jobs 400 and 405 · separate rail thickness change from midplane translation
+
+Two-sided probes at 48 rail patches per assembly found a +20.862 µm
+thickness change and +12.398 µm midplane shift on the isolated return.
+The full workcell return had 25 complete patches, with +25.511 µm
+thickness change and −21.935 µm midplane shift. Opposing probes on the
+named rail could not establish thickness on the other 23 patches. The
+next control is to distinguish missing faces from coincident bench surface
+ownership before attributing a service failure. Eleven New reports, eleven
+empty replies and 52 credits; no new submission.
+[Method and paired results](dataset.md#rail-thickness-and-midplane-in-the-two-optimizer-runs).
+
+### Robot design · backlash at an eccentric tool centre point
+
+At 10 mrad of total final-roll output play the tool-frame origin remains
+on-axis, but a TCP offset 40 mm laterally can move 0.200 mm from centre,
+exceeding a 0.150 mm allowance. Forward kinematics at both flanks confirmed
+the calculation. [Example and coordinate frame](../../core/assembly/README.md#backlash-at-an-offset-tool-center-point).

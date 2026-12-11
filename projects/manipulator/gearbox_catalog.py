@@ -3,14 +3,15 @@ import argparse
 import json
 import math
 
-from core.assembly.kinematics import position_jacobian
+from core.assembly.frames import transform_point
+from core.assembly.kinematics import forward_kinematics, position_jacobian
 from .arm import build_arm
 from .payload_scenarios import add_scenario_arguments, compare_scenarios, parse_scenario_arguments, select_common_stock
 
 
-def _backlash_error(joint, poses, full_span, limit):
+def _backlash_error(joint, poses, full_span, limit, tcp_m=(0.,0.,0.)):
     # The translational Jacobian column of a revolute joint has magnitude
-    # equal to the distance between the axis and the tool-frame origin.
+    # equal to the distance between the axis and the specified tool point.
     arm = build_arm()
     index = [j.name for j in arm.actuated_joints()].index(joint)
     radii = {}
@@ -18,17 +19,20 @@ def _backlash_error(joint, poses, full_span, limit):
         # Rigid upstream motion and rotation about this axis preserve radius.
         # Removing them avoids world-frame cancellation for coaxial points.
         relative = [0.] * (index+1) + list(angles[index+1:])
-        radii[name] = math.hypot(*position_jacobian(arm, relative)[:,index])
+        point = transform_point(forward_kinematics(arm, relative).tool, tcp_m)
+        radii[name] = math.hypot(*position_jacobian(arm, relative, point_world=point)[:,index])
     pose = max(radii, key=radii.get)
     error = 2 * radii[pose] * math.sin(full_span/4)
-    return dict(full_span_rad=full_span, max_angle_from_center_rad=full_span/2,
+    if not math.isfinite(error):
+        raise ValueError("Unrepresentable tool-point backlash displacement")
+    return dict(tcp_tool_local_m=list(tcp_m), full_span_rad=full_span, max_angle_from_center_rad=full_span/2,
                 radius_m=radii[pose], centered_tool_error_m=error, allowable_m=limit, spare_m=limit-error,
                 passes=error <= limit, governing_pose=pose, joints_rad=poses[pose])
 
 
 def compare_gearboxes(scenarios, *, joint, gearboxes, motor_rating_nm, joint_speed_rad_s,
                       motor_limit_rad_s, gearbox_output_ratings=None, gearbox_directional_ratings=None,
-                      gearbox_backlash_checks=None, **stock_options):
+                      gearbox_backlash_checks=None, backlash_tcp_m=(0.,0.,0.), **stock_options):
     """Compare labeled signed reductions and blocked torque factors with the same motor."""
     if not 1 <= len(gearboxes) <= 8:
         raise ValueError("Specify one to eight gearbox options")
@@ -49,6 +53,9 @@ def compare_gearboxes(scenarios, *, joint, gearboxes, motor_rating_nm, joint_spe
         if name not in names or name in directional or any(not math.isfinite(v) or v < 0 for v in limits):
             raise ValueError("Directional ratings require a unique named gearbox and finite nonnegative magnitudes")
         directional[name] = limits
+    if (not isinstance(backlash_tcp_m,(list,tuple)) or len(backlash_tcp_m) != 3
+            or any(type(v) not in (int,float) or not math.isfinite(v) for v in backlash_tcp_m)):
+        raise ValueError("Backlash TCP requires three finite tool-local coordinates in metres")
     backlash = {}
     for name, full_span, allowed in gearbox_backlash_checks or ():
         full_span, allowed = float(full_span), float(allowed)
@@ -65,7 +72,7 @@ def compare_gearboxes(scenarios, *, joint, gearboxes, motor_rating_nm, joint_spe
         drive = result["scope"]["rated_static_drives"][joint]
         gain = abs(drive["signed_reduction"] * drive["static_torque_factor"])
         rating = drive["continuous_standstill_rating_nm"]
-        play = _backlash_error(joint, result["scope"]["poses_rad"], *backlash[name]) if name in backlash else None
+        play = _backlash_error(joint, result["scope"]["poses_rad"], *backlash[name], tcp_m=backlash_tcp_m) if name in backlash else None
         stocks = []
         eligible = []
         limit = output_ratings.get(name)
@@ -124,6 +131,8 @@ if __name__ == "__main__":
     parser.add_argument("--gearbox-backlash", dest="gearbox_backlash_checks", action="append", nargs=3,
                         metavar=("NAME","FULL_SPAN_RAD","MAX_TOOL_ERROR_M"),
                         help="Symmetric total output free play and allowable tool-origin displacement from center")
+    parser.add_argument("--backlash-tcp-m", nargs=3, type=float, default=(0.,0.,0.), metavar=("X","Y","Z"),
+                        help="Point for the backlash check, in tool-frame metres, shared by all gearbox options")
     parser.add_argument("--motor-rating-nm", required=True, type=float)
     parser.add_argument("--joint-speed-rad-s", required=True, type=float)
     parser.add_argument("--motor-limit-rad-s", required=True, type=float)

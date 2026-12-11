@@ -157,3 +157,40 @@ def test_backlash_selects_gear_and_zero_span():
 def test_invalid_backlash(checks):
     with pytest.raises(ValueError,match="Backlash"):
         compare_gearboxes(CASES, **STOCK, **MOTOR, gearboxes=[("B",50,.82)], gearbox_backlash_checks=checks)
+
+
+def test_eccentric_tcp_changes_final_roll_backlash_decision_only():
+    opts = STOCK | (MOTOR | dict(joint="j6_tool_roll"))
+    opts.update(gearboxes=[("E",-20,.75)], gearbox_backlash_checks=[("E",.010,.00015)])
+    origin, = compare_gearboxes(CASES, **opts)["options"]
+    eccentric, = compare_gearboxes(CASES, **opts, backlash_tcp_m=[0,.04,0])["options"]
+    assert origin["selected_stock"] and origin["backlash"]["centered_tool_error_m"] == 0
+    assert eccentric["selected_stock"] is None and eccentric["backlash"]["radius_m"] == pytest.approx(.04)
+    assert eccentric["backlash"]["centered_tool_error_m"] == pytest.approx(.0001999997916667318)
+    assert eccentric["backlash"]["tcp_tool_local_m"] == [0,.04,0]
+    assert eccentric["stocks"][0]["required_motor_nm"] == origin["stocks"][0]["required_motor_nm"]
+
+
+def test_angled_tool_local_tcp_matches_direct_fk():
+    import numpy as np
+    from core.assembly.kinematics import forward_kinematics
+    from projects.manipulator.arm import build_arm
+    from projects.manipulator.gearbox_catalog import _backlash_error
+    q = [.21,.27,1.12,.43,-.31,.65]
+    point = [.08,-.035,.056,1]
+    span = .17
+    arm = build_arm()
+    origin = (forward_kinematics(arm,q).tool @ point)[:3]
+    for axis,joint in [(1,"j2_shoulder"),(5,"j6_tool_roll")]:
+        r = _backlash_error(joint,{"angled":q},span,1.,point[:3])
+        for sign in (-1,1):
+            moved = q.copy()
+            moved[axis] += sign*span/2
+            end = (forward_kinematics(arm,moved).tool @ point)[:3]
+            assert r["centered_tool_error_m"] == pytest.approx(np.linalg.norm(end-origin),abs=1e-14)
+
+
+@pytest.mark.parametrize("tcp", [[], [1,0], [0,0,0,0], [float("nan"),0,0], [0,float("inf"),0], [0,"z",0]])
+def test_invalid_tcp_coordinates(tcp):
+    with pytest.raises(ValueError,match="TCP"):
+        compare_gearboxes(CASES, **STOCK, **MOTOR, gearboxes=[("B",50,.82)], backlash_tcp_m=tcp)

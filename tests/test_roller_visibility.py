@@ -129,3 +129,16 @@ def test_paired_rail_datum_detects_reference_surface_shift():
             np.testing.assert_allclose(heights, [765.0228405] * 4, rtol=0, atol=1e-7)
             nominal = [s for s in row["export_sites"] if s["backing_mm"] == 740]
             assert len(nominal) == 4 and all(s["registered_decision"] == "absent" for s in nominal)
+
+
+def test_rail_section_withholds_thickness_for_a_single_face():
+    from scripts.measure_rail_section_height import section
+
+    slab = trimesh.creation.box([.04, .06, .04])
+    slab.apply_translation([0, .77, 0])
+    both = section([("rail", slab)], 0, 0)
+    np.testing.assert_allclose([both["top_mm"], both["bottom_mm"], both["thickness_mm"],
+                                both["midplane_mm"]], [800, 740, 60, 770])
+    face = slab.submesh([np.flatnonzero(slab.face_normals[:, 1] > .99)], append=True)
+    single = section([("rail", face)], 0, 0)
+    assert single["coincident_rays"] == 16 and "thickness_mm" not in single

@@ -1897,3 +1897,27 @@ that point. The geometric screen holds other joints fixed, assumes rigid
 links and gives no credit for mechanical stops. A reversal measured from one
 flank to the other has a different reference. Elastic tool deflection remains
 a separate design constraint.
+
+#### Backlash at an offset tool center point
+
+Set `--backlash-tcp-m X Y Z` to evaluate a rigidly attached tool center point
+(TCP), expressed in metres from the tool-frame origin along the tool's local
+axes. Each sampled configuration transforms the point before evaluating its
+radius about the specified joint. The default is the tool-frame origin.
+This point serves only as the positioning target. Tool and payload centers
+of mass remain separate inputs to the gravity model.
+
+```sh
+python -m projects.manipulator.gearbox_catalog --joint j6_tool_roll \
+  --gearbox E -20 .75 --gearbox-backlash E .010 .00015 --backlash-tcp-m 0 .04 0 \
+  --motor-rating-nm .87 --joint-speed-rad-s 2 --motor-limit-rad-s 101 \
+  --upper-walls-m .004 --forearm-walls-m .004 --limits-nm 10 40 30 10 15 10 \
+  --stress-limit-pa 2000000 --tool-limit-m .000080 --target-kg 3 --required-reserve-kg .2 \
+  --tool-mass-kg .5 --tool-com-m .08 .04 0 --scenario forward .04 0 .02 --scenario side 0 0 -.08
+```
+
+The final roll axis passes through the tool origin. With a 10 mrad full span,
+the origin has zero translation and passes the 0.150 mm allowance. Placing
+the TCP 40 mm along local y gives a centered error of **0.200 mm**, exceeding
+the same allowance by **0.050 mm**. Removing the TCP option reproduces the
+origin result for the same drive and loads.

@@ -320,6 +320,32 @@ shift from a sensor offset. These are ideal mesh ray casts. Add
 `--height-error-mm .01` for the tighter allowance.
 [Paired patches, asset hashes and pin calls](roller-web-405-paired-rail-datum.json).
 
+#### Rail thickness and midplane in the two optimizer runs
+
+We probed each named rail at 24 X stations (0 through 1.15 m at 50 mm
+spacing), using the same 4 × 4 XZ ray grid from above and below. We
+report thickness and midplane only where all 16 rays on that rail meet
+two distinct surface heights. Other scene nodes, including the bench,
+are excluded. These probes inspect the mesh assigned to a rail; they do
+not measure external visibility or physical material thickness.
+
+| Returned geometry | Complete patches out of 48 | Top shift (µm) | Bottom shift (µm) | Thickness change (µm) | Midplane shift (µm) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Job 400, full workcell | 25 | −9.179 | −34.690 | +25.511 | −21.935 |
+| Job 405, isolated roller assembly | 48 | +22.829 | +1.967 | +20.862 | +12.398 |
+
+Values are median return-minus-source differences. Both sources had
+48 complete patches. In the full return, 20 patches had coincident first
+hits on all rays and three had a mixture. We withheld their thickness.
+The isolated top-face shift combines a midplane shift and half the thickness
+change. Transferring that top-face correction to the full workcell would
+even reverse its sign. Shared-face ownership at the bench contact remains
+unresolved in the incomplete patches.
+
+[All patch measurements and hashes](workcell-rail-height-transfer.json).
+Run `python -m scripts.measure_rail_section_height WORKCELL_DIR ROLLER_DIR`
+against the two archived source/export pairs.
+
 ## Initial sampling budget
 
 - Thirteen families × five parameter sets = **65 unique CAD assets**.
