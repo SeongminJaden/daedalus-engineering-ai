@@ -563,3 +563,30 @@ def test_transmission_efficiency_modifies_motor_curve_and_cycle_verdict():
     assert curve["outbound"]["required_nm"] == pytest.approx(.7909112595)
     with pytest.raises(ValueError, match="Transmission efficiency"):
         motion_screen(**opts, transmission_efficiencies=[("j2_shoulder",1.01,1.)])
+
+
+def test_transmission_work_splits_power_zero_and_balances_motor_and_joint_work():
+    from projects.manipulator.motion_torque import _shaft_energy, _transmission_work
+    t = np.array([0., 3.])
+    p = np.array([2., -4.])
+    shaft = _shaft_energy(t, p, p)
+    # Piecewise-linear triangles: +1 J driving, -4 J braking. At .5/.75
+    # efficiency the motor supplies +2 J and absorbs -3 J, leaving 2 J loss.
+    assert _transmission_work(shaft, (.5,.75)) == dict(joint_net_work_j=-3., motor_net_work_j=-1., loss_j=2.)
+    assert _transmission_work(shaft, (1.,1.))["loss_j"] == 0.
+
+
+def test_cycle_transmission_loss_uses_physical_work_and_dwell_time():
+    opts = dict(start_rad=[0]*6, end_rad=[0,.5,0,0,0,0], duration_s=.8, return_duration_s=1.6,
+                limits_nm=[1000]*6, payload_kg=3., samples=9, motor_curves=[("j2_shoulder",-50,1.5,80,1.),
+                ("j3_elbow",30.,1.5,80,1.)], transmission_efficiencies=[("j2_shoulder",.8,.7)])
+    base = motion_screen(**opts)
+    dwell = motion_screen(**opts, margin=2., endpoint_dwells_s=(.4,.6))
+    cycle = dwell["cycle"]["modeled_transmission_loss"]
+    assert cycle["joints"] == ["j2_shoulder", "j3_elbow"]
+    assert cycle["loss_j"] == base["cycle"]["modeled_transmission_loss"]["loss_j"] == pytest.approx(5.588358727)
+    assert cycle["average_w"] == pytest.approx(cycle["loss_j"]/3.4)
+    assert base["cycle"]["modeled_transmission_loss"]["average_w"] == pytest.approx(cycle["loss_j"]/2.4)
+    for leg in ("outbound", "returning"):
+        w = dwell["joints"]["j2_shoulder"]["motor_curve"]["mechanical_work"][leg]
+        assert w["loss_j"] == pytest.approx(w["motor_net_work_j"] - w["joint_net_work_j"])

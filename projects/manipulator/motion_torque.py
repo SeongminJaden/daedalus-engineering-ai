@@ -101,6 +101,19 @@ def _shaft_energy(times, power, peak_power):
                 net_work_j=float(driving + braking))
 
 
+def _transmission_work(shaft, efficiencies):
+    """Apply constant directional efficiencies to the zero-split joint work integral."""
+    driving, braking = shaft["driving_work_j"], shaft["braking_work_j"]
+    eta_drive, eta_back = efficiencies
+    motor_driving = driving / eta_drive
+    motor_braking = braking * eta_back
+    loss = (motor_driving - driving) + (motor_braking - braking)
+    if not math.isfinite(loss):
+        raise ValueError("Nonfinite mechanical transmission loss")
+    return dict(joint_net_work_j=driving + braking, motor_net_work_j=motor_driving + motor_braking,
+                loss_j=loss)
+
+
 def _arm_shaft(times, power, peak_times, peak_power, joint_work):
     """Combine synchronized signed shaft powers before finding each extremum."""
     net = _shaft_energy(times, power.sum(axis=1), peak_power.sum(axis=1))
@@ -482,6 +495,20 @@ def _evaluate_motion(arm, start_rad, end_rad, duration_s, limits_nm, payload_kg,
         out = report["outbound_arm_shaft"]
         cycle["shaft_work_j"] = {
             key: out[key] + back[key] for key in ("gross_driving_work_j", "gross_braking_work_j", "net_work_j")}
+        if curves:
+            loss = 0.
+            for joint in curves:
+                row = rows[joint]
+                eta = efficiencies.get(joint, (1., 1.))
+                out_work = _transmission_work(row["outbound_shaft"], eta)
+                back_work = _transmission_work(row["return_shaft"], eta)
+                joint_loss = out_work["loss_j"] + back_work["loss_j"]
+                row["motor_curve"]["mechanical_work"] = dict(outbound=out_work, returning=back_work,
+                    cycle_loss_j=joint_loss, cycle_average_loss_w=joint_loss/period)
+                loss += joint_loss
+            if not math.isfinite(loss) or not math.isfinite(loss/period):
+                raise ValueError("Nonfinite cycle transmission dissipation")
+            cycle["modeled_transmission_loss"] = dict(joints=list(curves), loss_j=loss, average_w=loss/period)
         report["cycle"] = cycle
     return report
 

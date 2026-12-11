@@ -6452,3 +6452,21 @@ N·m at the motor, leaving 0.04172 N·m of braking headroom. Power lost in
 the transmission reduces the torque reaching the motor during backdrive.
 The model uses ideal holding transfer at zero speed and does not qualify
 the gearbox thermally.
+
+### WEB · cost of reproducing two workcell findings
+
+Compared the job 400, 402 and 405 receipts and verified the published input
+digests, byte lengths and indexed triangle counts. Both component inputs
+were under 0.6% of the full scene's bytes and reproduced their respective
+failures. All three jobs charged three credits each. The WEB dashboard still
+showed eleven New reports without replies and a 52-credit balance. No
+retest was requested or submitted. [Receipts and comparison](pai-2-compression.md#retesting-the-three-job-400-reports).
+
+### Robot design · mechanical energy lost over a geared shoulder cycle
+
+At 80% forward and 70% backdriving efficiency, the 3 kg example dissipates
+2.5402 J outbound and 3.0482 J on return. Including 1.0 s of dwell in the
+3.4 s period gives a mean mechanical dissipation of 1.6436 W for the modeled
+shoulder. The calculation uses unscaled shaft work. The torque rating margin
+does not change physical energy, and stationary dwell contributes zero shaft
+work. This result provides a loss input for a separate thermal model.

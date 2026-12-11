@@ -2690,3 +2690,30 @@ a backdriving efficiency of 0.7 reduces required motor braking torque from
 legs now pass the supplied curves. The reduction in absorbed motor power
 represents mechanical transmission loss. Gearbox thermal capacity and
 electrical recovery would require additional models.
+
+#### Transmission energy loss over a repeated cycle
+
+Each modeled motor curve includes `mechanical_work` at the motor and joint
+shafts for both legs. Work is integrated on the base power grid, splitting
+each linear segment at a power sign change. The driving and braking work are
+then scaled by their respective transmission efficiencies. Their difference
+between the motor and joint shafts gives the mechanical energy dissipated.
+The torque design margin affects rating checks only. Stationary dwells add
+time to the period and zero mechanical work under the assumed holding model.
+
+```sh
+python -m projects.manipulator.motion_torque \
+  --start-rad 0 0 0 0 0 0 --end-rad 0 .5 0 0 0 0 \
+  --limits-nm 1000 1000 1000 1000 1000 1000 --payload-kg 3 --samples 9 \
+  --duration-s .8 --return-duration-s 1.6 --endpoint-dwells-s .4 .6 \
+  --motor-curve j2_shoulder -50 1.5 80 1 --transmission-efficiency j2_shoulder .8 .7 |
+  python -c 'import json,sys; r=json.load(sys.stdin); print(r["joints"]["j2_shoulder"]["motor_curve"]["mechanical_work"], r["cycle"]["modeled_transmission_loss"])'
+```
+
+On the outbound leg, 12.7008 J at the motor delivers 10.1607 J at the joint,
+dissipating **2.5402 J**. On return, the joint supplies 10.1607 J and the motor
+shaft absorbs 7.1125 J, dissipating **3.0482 J**. The modeled shoulder therefore
+dissipates **5.5884 J per cycle**, averaging **1.6436 W** over 3.4 s including
+1.0 s of dwell. The cycle total covers only the joints listed in
+`modeled_transmission_loss.joints`. A thermal prediction also requires
+heat-transfer data and other loss sources such as motor winding resistance.

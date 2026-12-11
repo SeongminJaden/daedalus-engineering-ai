@@ -308,6 +308,22 @@ Real-time Render preset. Each linked record includes the input digest.
 | Axle-pin spans | [Single roller GLB](workcell-roller-405-source.glb), two expected pins. [Job 405 record](roller-web-405.json) | Both central spans absent | Recover a matched pin profile at all three original axial stations on **each** end. Inspect local bridge windows as a cross-check. |
 | Named tray floor | [Flush floor and bench](tray-seat-control-001/flush.glb), 24 source triangles, local control awaiting its first service run | In the archived full scene, selecting `bin-3` gained 8,271.87 mm² and lost 3.20 mm² relative to its source projection | Compare the same named selection's gained and lost XZ area to its source. A missing or ambiguous name leaves the selection unresolved. |
 
+The two component runs retained the marker and axle failures with much smaller
+inputs. Their observed charges and elapsed times provide a baseline for choosing
+a reproducer after a fix.
+
+| Archived run | Input bytes | Input triangles | Elapsed time | Credits charged |
+| --- | ---: | ---: | ---: | ---: |
+| [Full workcell, job 400](workcell-web-400.json) | 1,220,000 | 167,370 | 81 s | 3 |
+| [Marker and support, job 402](marker-web-402.json) | 2,900 | 14 | 49 s | 3 |
+| [Roller, job 405](roller-web-405.json) | 7,232 | 312 | 44 s | 3 |
+
+Each component input was under 0.6% of the full file size. The marker and
+roller runs took 32 and 37 seconds less, respectively. These are individual
+observations; workload and service latency were uncontrolled. All three
+charged the same amount in these runs. A future retest needs the current
+quote and the reproducer that exercises the reported failure.
+
 For the tray report, run `python -m scripts.measure_tray_node_selection --compare-floor SOURCE.glb CANDIDATE.glb`.
 The comparison measures the selected subtree in world coordinates, including its
 descendants and ancestor transforms. A grouped floor can therefore be compared
