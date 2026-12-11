@@ -1684,3 +1684,34 @@ For the 4/3 mm example use 3.0/3.2 kg payloads, 0.1 mm wall undersize,
 The forward payload governs the shoulder. The lateral payload reverses the
 wrist roll holding direction and gives its largest magnitude. Both absolute
 peaks occur at 3.2 kg, nominal stock, in the extended pose.
+
+#### Motor shaft demand for an actively held joint
+
+Append `--static-drive j2_shoulder 50 .80 --static-drive j4_wrist_roll -20 .75`
+to the preceding two-center torque example. Each entry supplies the signed
+motor-to-joint reduction in revolutions per revolution and an assumed
+blocked-output torque transmission factor. A negative ratio reverses the
+positive motor and joint directions. For each modeled drive,
+
+```
+motor holding torque = signed joint holding torque / (signed ratio × static torque factor)
+```
+
+The power efficiency ratio is undefined at standstill because both mechanical
+shaft powers are zero. Supply a factor supported by blocked-output
+measurements or gearhead-specific guidance. The example factors are assumptions
+for a design comparison. The model applies the same factor to both signs of
+active torque and credits no passive holding by a brake or self-locking drive.
+[maxon describes its blocked-state torque approximation](https://support.maxongroup.com/hc/en-us/articles/360006034594-Gearhead-efficiency-at-blocked-state).
+
+| Drive | Motor holding range (N·m) | Required with 1.3 margin (N·m) |
+| --- | ---: | ---: |
+| Shoulder, +50:1, factor 0.80 | +0.55058 to +0.66779 | 0.86812 |
+| Wrist roll, −20:1, factor 0.75 | −0.16737 to +0.04184 | 0.21758 |
+
+`motor_holding_torque_envelope` records the assumed conversion and governing
+load cases in the report and common-stock manifest. It covers only the drives
+specified and preserves the original joint output selection criteria. The
+motor's continuous standstill torque under its actual cooling and current
+limits is a separate rating. Dynamic torque, electrical losses and brake
+capacity are outside this calculation.

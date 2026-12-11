@@ -1,0 +1,163 @@
+{
+  "calibration_job": 400,
+  "geometry_job": 405,
+  "sha256": {
+    "source": "4f8a07c2ae0656a8a4ebd7315a0e7b05f18fa99ae37313571ad0cccb05a3f556",
+    "export": "fcb4e96fe9828b30c1cf55dfd258e7fdd604b9d21d84a474b40a70612dbd7111"
+  },
+  "threshold_mm": 0.7701211850347223,
+  "pitch_mm": 0.5,
+  "shape_rows_cols": [
+    32,
+    48
+  ],
+  "backing_plane_world_y_mm": [
+    740,
+    760,
+    762,
+    763,
+    765,
+    775
+  ],
+  "sites": [
+    {
+      "site": "pin-12-0",
+      "condition": "source",
+      "no_hit_pixels": 240,
+      "crown_height_mm": [
+        1.5402724429486314,
+        1.5402724429486314,
+        1.5402724429486314,
+        1.5402724429486314,
+        1.5402724429486314,
+        1.5402724429486314
+      ],
+      "predicted_present": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "site": "pin-12-0",
+      "condition": "removed",
+      "no_hit_pixels": 480,
+      "crown_height_mm": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "predicted_present": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "site": "pin-12-0",
+      "condition": "export",
+      "no_hit_pixels": 480,
+      "crown_height_mm": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "predicted_present": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "site": "pin-12-1",
+      "condition": "source",
+      "no_hit_pixels": 240,
+      "crown_height_mm": [
+        1.5402724429485204,
+        1.5402724429485204,
+        1.5402724429485204,
+        1.5402724429485204,
+        1.5402724429485204,
+        1.5402724429485204
+      ],
+      "predicted_present": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "site": "pin-12-1",
+      "condition": "removed",
+      "no_hit_pixels": 480,
+      "crown_height_mm": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "predicted_present": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "site": "pin-12-1",
+      "condition": "export",
+      "no_hit_pixels": 480,
+      "crown_height_mm": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "predicted_present": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    }
+  ],
+  "workcell": {
+    "intact_control_min_mm": 1.5402423700694445,
+    "removed_control_max_mm": 0.0,
+    "retained_scores_mm": [
+      1.6505361335675817,
+      1.382161702178808,
+      1.5644121734063043,
+      1.5199414649839649
+    ],
+    "absent_max_mm": 0.0,
+    "false_positive": 0,
+    "false_negative": 0
+  }
+}

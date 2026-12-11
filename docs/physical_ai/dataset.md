@@ -150,6 +150,25 @@ The isolated roller is derived from the same workcell and shares its geometry.
 Replay with `python -m scripts.measure_roller_background_transfer DIRECTORY`
 using the two job 405 GLBs.
 
+#### Local pin profile across backing heights
+
+A second inspection measures the pin crown at its expected axis. On each
+of the four central image rows, average the central two pixels and subtract
+the mean of the equivalent strips 4 mm to either side. The score is the
+median across the rows. Symmetry cancels a flat or linearly sloped surface.
+All three strips require finite depths. This is an exploratory detector
+designed on the same workcell, with a known pin orientation and location.
+
+Intact and pin-removed job 400 controls set a 0.770 mm midpoint threshold.
+The four section-positive export sites scored 1.382 to 1.651 mm, while all
+44 section-negative sites scored zero at the reported precision. On the
+isolated job 405 roller, both intact sites exceeded threshold at every one
+of the six backing heights from 740 to 775 mm. Both removed controls and
+both export sites stayed below threshold throughout. The shapes share a
+parent scene; other pin radii, curved backgrounds and sensor noise need
+separate evaluation. Replay the preceding command with `--crown`.
+[Per-site results and calibration](roller-web-405-crown.json).
+
 ## Initial sampling budget
 
 - Thirteen families × five parameter sets = **65 unique CAD assets**.

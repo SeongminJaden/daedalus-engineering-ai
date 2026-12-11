@@ -72,3 +72,17 @@ def test_isolated_background_sweep_matches_independent_visibility_record():
             assert not any(row["predicted_present"])
             assert row["relief_mm"] == [0.] * 6
         assert row["no_hit_pixels"] == 32 * 48 - hits
+
+
+def test_crown_height_cancels_flat_or_tilted_planes_and_measures_known_profile():
+    import pytest
+    from scripts.measure_roller_background_transfer import crown_height_mm
+
+    z, x = np.mgrid[:32, :48] * .0005
+    tilted = .740 + .02 * x + .05 * z
+    # For y = -k*x², the symmetric chord lies k*offset² below its centre.
+    curved = tilted - 100 * x**2
+    np.testing.assert_allclose(crown_height_mm(np.stack([tilted, curved])), [0., 1.6], atol=1e-11)
+    curved[14, 15] = np.nan
+    with pytest.raises(ValueError, match="finite"):
+        crown_height_mm(curved)

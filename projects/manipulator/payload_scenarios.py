@@ -3,6 +3,7 @@ import argparse
 import json
 import math
 
+from .arm import build_arm
 from .payload import load_waypoints
 from .wall_sizing import POINT_ALLOWABLES, add_static_arguments, displacement_point, select_walls
 
@@ -72,10 +73,44 @@ def _joint_envelope(cases, scope):
     return dict(unit="N m", torque_margin=factor, joints=joints)
 
 
-def compare_scenarios(scenarios, *, export_directory=None, **options):
+def _static_drives(rows):
+    if rows is None:
+        return {}
+    names = {j.name for j in build_arm().actuated_joints()}
+    drives = {}
+    for joint, ratio, factor in rows:
+        if joint not in names or joint in drives:
+            raise ValueError(f"Unknown or repeated static drive joint: {joint!r}")
+        ratio, factor = float(ratio), float(factor)
+        if not math.isfinite(ratio) or abs(ratio) < 1 or not 0 < factor <= 1:
+            raise ValueError("Static drive requires a finite signed reduction of magnitude >= 1 and a factor in (0, 1]")
+        drives[joint] = (ratio, factor)
+    return drives
+
+
+def _motor_envelope(envelope, drives):
+    motors = {}
+    for joint, (ratio, factor) in drives.items():
+        output = envelope["joints"][joint]
+        gain = ratio * factor
+        low, high = ("min", "max") if gain > 0 else ("max", "min")
+        lower = output[low+"_nm"]/gain
+        upper = output[high+"_nm"]/gain
+        required = output["required_nm"]/abs(gain)
+        if not all(math.isfinite(t) for t in (lower, upper, required)):
+            raise ValueError(f"Unrepresentable static motor torque for {joint}")
+        motors[joint] = dict(signed_reduction=ratio, static_torque_factor=factor,
+                min_nm=lower, max_nm=upper, required_nm=required,
+                min_witness=output[low+"_witness"], max_witness=output[high+"_witness"],
+                governing_witness=output["governing_witness"])
+    return dict(unit="N m", torque_margin=envelope["torque_margin"], joints=motors)
+
+
+def compare_scenarios(scenarios, *, export_directory=None, static_drives=None, **options):
     """Select one common geometry for a sequence of (name, tool-local XYZ) load cases."""
     if not 1 <= len(scenarios) <= 8:
         raise ValueError("Specify 1 to 8 named payload CoM scenarios")
+    drives = _static_drives(static_drives)
     centers = {}
     for name, xyz in scenarios:
         if not isinstance(name, str) or not name.strip() or name in centers:
@@ -134,6 +169,8 @@ def compare_scenarios(scenarios, *, export_directory=None, **options):
             if reserve is not None:
                 cases[name]["reserve_endpoints"] = reserve.get("endpoints", {"nominal":reserve})
         selected["holding_torque_envelope"] = _joint_envelope(cases, scope)
+        if drives:
+            selected["motor_holding_torque_envelope"] = _motor_envelope(selected["holding_torque_envelope"], drives)
     if export_directory is not None and selected is not None:
         from .wall_export import export_selected
         stock = {k:selected[k] for k in ("upper_wall_m", "forearm_wall_m", "arm_link_mass_kg")}
@@ -142,6 +179,8 @@ def compare_scenarios(scenarios, *, export_directory=None, **options):
                        holding_torque_envelope=selected["holding_torque_envelope"],
                        worst_displacement_m=selected["worst_displacement_m"],
                        displacement_witness=selected["displacement_witness"]))
+        if drives:
+            handoff["scenario_qualification"]["motor_holding_torque_envelope"] = selected["motor_holding_torque_envelope"]
         if objective == "min-worst-displacement":
             handoff["selection_result"] = dict(**stock, worst_displacement_m=selected["worst_displacement_m"],
                                                witness=selected["displacement_witness"])
@@ -155,6 +194,9 @@ if __name__ == "__main__":
     add_static_arguments(parser)
     parser.add_argument("--scenario", action="append", required=True, nargs=4, metavar=("NAME", "X", "Y", "Z"),
                         help="Named payload center in tool-local metres, repeat up to eight times")
+    parser.add_argument("--static-drive", dest="static_drives", action="append", nargs=3,
+                        metavar=("JOINT", "SIGNED_RATIO", "STATIC_FACTOR"),
+                        help="Estimate motor shaft torque at standstill for this joint; repeat per modeled drive")
     parser.add_argument("--export-selected", metavar="NEW_DIR",
                         help="Write STEP, URDF and qualification for the stock common to every scenario")
     args = parser.parse_args()

@@ -5742,3 +5742,23 @@ roll changed sign across load cases, from −0.628 to +2.511 N·m before
 applying the margin. The exported evidence retains the separate witnesses
 for each extreme. These are static gravity estimates at sampled poses.
 [Load cases and reproduction](../../core/assembly/README.md#signed-joint-holding-torque-across-payload-locations).
+
+### Jobs 400 and 405 · local crown height across backing planes
+
+Replacing the patch relief with a symmetric 4 mm half-chord measurement
+classified all 48 job 400 sites consistently with their section labels.
+At each of six backing heights in job 405, both intact controls remained
+positive and both pin-removed controls and both exports remained negative.
+The new score assumes a known centre and pin axis. An analytic tilted plane
+and a parabola with known chord height checked the sign and units.
+No service retest. The account showed eleven New issues without replies
+and 52 credits.
+[Detector and controls](dataset.md#local-pin-profile-across-backing-heights).
+
+### Robot design · motor shaft torque at standstill
+
+The common-stock example requires 0.86812 N·m at the shoulder motor shaft
+for a +50:1 reduction and assumed blocked-output factor of 0.80. A reversing
+−20:1 wrist drive at a factor of 0.75 requires 0.21758 N·m. Both figures
+include the same 1.3 design margin as the joint calculation. Neither drive
+has been measured under load. [Model and inputs](../../core/assembly/README.md#motor-shaft-demand-for-an-actively-held-joint).

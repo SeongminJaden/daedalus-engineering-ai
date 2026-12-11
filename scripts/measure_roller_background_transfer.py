@@ -11,10 +11,38 @@ from scripts.measure_roller_visibility import depth_map, load_inputs
 DATA = Path(__file__).resolve().parents[1] / "docs/physical_ai"
 
 
-def compare(directory):
+def crown_height_mm(patches):
+    """Median central height above a 4 mm half-chord, for aligned 0.5 mm pixels."""
+    if patches.shape[-2:] != (32, 48):
+        raise ValueError("Expected a 32 by 48 patch")
+    centre, left, right = (patches[..., 14:18, start:start + 2].mean(axis=-1)
+                           for start in (23, 15, 31))
+    if not all(np.isfinite(strip).all() for strip in (centre, left, right)):
+        raise ValueError("All crown samples must have finite heights")
+    return np.median(centre - (left + right) / 2, axis=-1) * 1000
+
+
+def compare(directory, *, crown=False):
     calibration = evaluate(DATA / "workcell-web-400-pin-rasters.npz",
                            DATA / "workcell-web-400-pin-retention.jsonl")
     threshold = calibration["threshold_mm"]
+    score_fn, score_key = relief_mm, "relief_mm"
+    workcell = None
+    if crown:
+        score_fn, score_key = crown_height_mm, "crown_height_mm"
+        with np.load(DATA / "workcell-web-400-pin-rasters.npz", allow_pickle=False) as data:
+            positive = float(score_fn(data["source_y_m"]).min())
+            negative = float(score_fn(data["removed_y_m"]).max())
+            if negative >= positive:
+                raise ValueError("Crown control scores overlap")
+            threshold = (positive + negative) / 2
+            labels = [json.loads(line) for line in (DATA / "workcell-web-400-pin-retention.jsonl").read_text().splitlines()]
+            truth = np.array([row["retained_at_three_sections"] for row in labels])
+            scores = score_fn(data["export_y_m"])
+            workcell = dict(intact_control_min_mm=positive, removed_control_max_mm=negative,
+                            retained_scores_mm=scores[truth].tolist(), absent_max_mm=float(scores[~truth].max()),
+                            false_positive=int(sum((scores > threshold) & ~truth)),
+                            false_negative=int(sum((scores <= threshold) & truth)))
     meshes, hashes = load_inputs(directory)
     expected = json.loads((DATA / "roller-web-405-visibility.json").read_text())["sha256"]
     if hashes != expected:
@@ -32,14 +60,19 @@ def compare(directory):
             finite = np.isfinite(image)
             if not finite.any() or image[finite].min() * 1000 <= max(heights_mm):
                 raise ValueError("Backing-plane sweep must stay below every observed surface")
-            scores = [float(relief_mm(np.where(finite, image, h / 1000))) for h in heights_mm]
+            scores = [float(score_fn(np.where(finite, image, h / 1000))) for h in heights_mm]
             sites.append(dict(site=site, condition=condition, no_hit_pixels=int((~finite).sum()),
-                              relief_mm=scores, predicted_present=[s > threshold for s in scores]))
-    return dict(calibration_job=400, geometry_job=405, sha256=hashes, threshold_mm=threshold,
+                              **{score_key: scores}, predicted_present=[s > threshold for s in scores]))
+    result = dict(calibration_job=400, geometry_job=405, sha256=hashes, threshold_mm=threshold,
                 pitch_mm=.5, shape_rows_cols=[32, 48], backing_plane_world_y_mm=heights_mm, sites=sites)
+    if crown:
+        result["workcell"] = workcell
+    return result
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", type=Path)
-    print(json.dumps(compare(parser.parse_args().directory), indent=2, allow_nan=False))
+    parser.add_argument("--crown", action="store_true", help="Measure pin curvature at its expected axis")
+    args = parser.parse_args()
+    print(json.dumps(compare(args.directory, crown=args.crown), indent=2, allow_nan=False))

@@ -60,7 +60,7 @@ def test_common_design_export_records_selected_solids_and_every_load_case(tmp_pa
     path = tmp_path / "arm"
     options = OPTIONS | dict(stress_limit_pa=1e8, tool_limit_m=.1, required_reserve_kg=.2,
                              wall_undersize_m=(.0001,.0001), selection_objective="min-worst-displacement")
-    result = compare_scenarios(CASES, export_directory=path, **options)
+    result = compare_scenarios(CASES, export_directory=path, static_drives=[("j2_shoulder",50,.8)], **options)
     manifest = json.loads((path / "manifest.json").read_text())
     selected = result["selected"]
     assert selected["upper_wall_m"] == selected["forearm_wall_m"] == .004
@@ -75,6 +75,7 @@ def test_common_design_export_records_selected_solids_and_every_load_case(tmp_pa
     evidence = manifest["payload_scenario_qualification"]
     assert evidence["structural_margins"] == selected["structural_margins"]
     assert evidence["holding_torque_envelope"] == selected["holding_torque_envelope"]
+    assert evidence["motor_holding_torque_envelope"] == selected["motor_holding_torque_envelope"]
     assert evidence["scope"]["reserve_case_payload_kg"] == 3.2
     assert evidence["cases"].keys() == {"centered","forward"}
     for name, xyz in CASES:
@@ -175,3 +176,24 @@ def test_common_holding_torque_retains_negative_governing_corner_in_folded_confi
     assert row["peak_signed_nm"] == row["min_nm"] < 0 and w["endpoint"] == "both_reduced"
     assert w["joints_rad"] == pose and (w["upper_wall_m"],w["forearm_wall_m"]) == pytest.approx((.0038,.0028))
     assert row["required_nm"] == pytest.approx(8.818598352)
+
+
+def test_motor_static_torque_reverses_witnesses_and_applies_margin_once():
+    opts = OPTIONS | dict(upper_walls_m=[.004], forearm_walls_m=[.003], limits_nm=[10,40,30,10,15,10],
+                          stress_limit_pa=2e6,tool_limit_m=80e-6,required_reserve_kg=.2,wall_undersize_m=(.0001,.0001))
+    cases = [("forward",[.04,0,.02]),("side",[0,0,-.08])]
+    result = compare_scenarios(cases, **opts, static_drives=[("j2_shoulder",50,.8),("j4_wrist_roll",-20,.75)])
+    motors = result["selected"]["motor_holding_torque_envelope"]["joints"]
+    shoulder, wrist = motors["j2_shoulder"], motors["j4_wrist_roll"]
+    assert shoulder["required_nm"] == pytest.approx(34.724955209/(50*.8))
+    assert (wrist["min_nm"],wrist["max_nm"]) == pytest.approx((-3.2*9.80665*.08/15,3.2*9.80665*.02/15))
+    assert wrist["min_witness"]["scenario"] == "side" and wrist["max_witness"]["scenario"] == "forward"
+    assert wrist["required_nm"] == pytest.approx(-1.3*wrist["min_nm"])
+    assert set(motors) == {"j2_shoulder","j4_wrist_roll"}
+
+
+@pytest.mark.parametrize("drives", [[("x",50,.8)],[("j2_shoulder",50,.8)]*2,[("j2_shoulder",0,.8)],
+    [("j2_shoulder",float("inf"),1)],[("j2_shoulder",2,0)],[("j2_shoulder",2,1.1)],[("j2_shoulder",2,float("nan"))]])
+def test_invalid_static_drives(drives):
+    with pytest.raises(ValueError,match="drive"):
+        compare_scenarios(CASES, **OPTIONS, static_drives=drives)
