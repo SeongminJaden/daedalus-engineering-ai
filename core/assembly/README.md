@@ -2861,3 +2861,30 @@ undersize and **0.790390 mm** with both tubes undersize. At a 100 MPa allowable,
 stress uses **17.27%** and displacement uses **98.80%** of the 0.80 mm ceiling.
 Reducing the stress allowable to 17.4 MPa raises stress utilization to
 **99.28%** and makes stress the tighter check for the same stock.
+
+#### Catalog stock with the largest stress and deflection margin
+
+`qualified_by_stress_displacement_margin` ranks every eligible stock pair.
+The first entry maximizes the smaller of the fractional stress and deflection
+headrooms. Exact ties prefer lower nominal link mass, then smaller upper and
+forearm wall gauges in that order. Every configured qualification and budget
+gate still applies. The list is empty if no stock is eligible. The normal
+`selected` result continues to follow the configured selection objective.
+
+```sh
+pose_file=$(mktemp)
+printf '%s\n' '{"extended":[0,0,0,0,0,0]}' > "$pose_file"
+python -m projects.manipulator.wall_sizing \
+  --upper-walls-m .001 .0012 --forearm-walls-m .001 .0012 --waypoints "$pose_file" \
+  --target-kg 20 --required-reserve-kg 1 --wall-undersize-m .0001 .0001 \
+  --limits-nm 1000 1000 1000 1000 1000 1000 --stress-limit-pa 21000000 --tool-limit-m .001 |
+  python -c 'import json,sys; r=json.load(sys.stdin); print([(s["upper_wall_m"], s["forearm_wall_m"], s["minimum_fractional_headroom"]) for s in r["qualified_by_stress_displacement_margin"]])'
+rm "$pose_file"
+```
+
+At the 21 kg reserve load, the default minimum-mass choice is the 1.0 / 1.0 mm
+pair (1.350357 kg). Its smaller headroom is **0.34%**. The 1.2 / 1.2 mm pair
+(1.398741 kg) raises that headroom to **17.74%**: root stress uses 82.26%
+of its 21 MPa limit and tool displacement uses 79.04% of its 1 mm limit.
+Adding `--link-mass-budget-kg 1.38` removes the heavier pair. The largest
+remaining margin is **8.57%**, for 1.2 / 1.0 mm stock.

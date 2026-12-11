@@ -264,6 +264,30 @@ def _tool_headroom(row, target_kg, reserve_kg, limit_m, *, endpoints=None):
     return dict(limit_m=limit_m, demand_m=demand, headroom_m=limit_m-demand, witness=point["witness"])
 
 
+def _stress_displacement_comparison(stress, tool):
+    utilization = dict(root_normal_stress=stress["demand_pa"]/stress["limit_pa"],
+                       tool_displacement=tool["demand_m"]/tool["limit_m"])
+    peak = max(utilization.values())
+    return dict(utilization=utilization, governing_checks=[k for k, v in utilization.items() if v == peak],
+                witnesses=dict(root_normal_stress=stress["witness"], tool_displacement=tool["witness"]))
+
+
+def _rank_stress_displacement(rows, target, reserve, stress_limit, tool_limit):
+    ranking = []
+    for row in rows:
+        if not row["passes"] or ("payload_tolerance" in row and row["payload_tolerance"] is None):
+            continue
+        stress = _root_stress_headroom(row, target, reserve, stress_limit)
+        tool = _tool_headroom(row, target, reserve, tool_limit)
+        comparison = _stress_displacement_comparison(stress, tool)
+        peak = max(comparison["utilization"].values())
+        ranking.append(dict(upper_wall_m=row["upper_wall_m"], forearm_wall_m=row["forearm_wall_m"],
+                            arm_link_mass_kg=row["arm_link_mass_kg"], peak_utilization=peak,
+                            minimum_fractional_headroom=1.-peak, **comparison))
+    return sorted(ranking, key=lambda p: (p["peak_utilization"], p["arm_link_mass_kg"],
+                                          p["upper_wall_m"], p["forearm_wall_m"]))
+
+
 def _mass_displacement_frontier(rows, target_kg, reserve_kg):
     """Return load-qualified designs undominated in nominal mass and worst tool displacement."""
     points = []
@@ -711,17 +735,14 @@ def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, 
                 allowable_tool_displacement_m=tool_limit_m, target_kg=target_kg, tool_mass_kg=tool_mass_kg,
                 tool_com_m=list(tool_com_m), payload_com_m=list(payload_com_m), poses_rad=sample["poses_rad"], torque_margin=sample["margin"],
                 torque_limits_nm=sample["limits_nm"], wall_undersize_m=list(wall_undersize_m))
+    report["qualified_by_stress_displacement_margin"] = _rank_stress_displacement(
+        rows, target_kg, required_reserve_kg, stress_limit_pa, tool_limit_m)
     if best is not None:
         baseline = _tool_headroom(best, target_kg, required_reserve_kg, tool_limit_m)
         report["selected_tool_displacement_headroom"] = baseline
         stress = _root_stress_headroom(best, target_kg, required_reserve_kg, stress_limit_pa)
         report["selected_root_normal_stress_headroom"] = stress
-        utilization = dict(root_normal_stress=stress["demand_pa"]/stress_limit_pa,
-                           tool_displacement=baseline["demand_m"]/tool_limit_m)
-        peak = max(utilization.values())
-        report["selected_stress_displacement_comparison"] = dict(
-            utilization=utilization, governing_checks=[k for k, v in utilization.items() if v == peak],
-            witnesses=dict(root_normal_stress=stress["witness"], tool_displacement=baseline["witness"]))
+        report["selected_stress_displacement_comparison"] = _stress_displacement_comparison(stress, baseline)
         if du or df:
             fixed = {}
             fixed_stress = {}

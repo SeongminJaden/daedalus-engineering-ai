@@ -1,0 +1,40 @@
+{
+  "workcell.glb": {
+    "sha256": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+    "directions": {
+      "toward_origin": {
+        "last_initial_all_nine_mm": 4.7,
+        "first_partial_mm": 4.75,
+        "target_hits_at_first_partial": 8,
+        "first_zero_mm": 26.1,
+        "regained_all_nine_after_first_loss": true
+      },
+      "away_from_origin": {
+        "last_initial_all_nine_mm": 9.05,
+        "first_partial_mm": 9.1,
+        "target_hits_at_first_partial": 8,
+        "first_zero_mm": 11.1,
+        "regained_all_nine_after_first_loss": false
+      }
+    }
+  },
+  "decoded.glb": {
+    "sha256": "37e6db59740c0376ad0824230ffd6ae00113530ef4f37d8edb8c2a03b02629cb",
+    "directions": {
+      "toward_origin": {
+        "last_initial_all_nine_mm": 4.75,
+        "first_partial_mm": 4.8,
+        "target_hits_at_first_partial": 8,
+        "first_zero_mm": 26.1,
+        "regained_all_nine_after_first_loss": true
+      },
+      "away_from_origin": {
+        "last_initial_all_nine_mm": 9.15,
+        "first_partial_mm": 9.2,
+        "target_hits_at_first_partial": 8,
+        "first_zero_mm": 11.2,
+        "regained_all_nine_after_first_loss": false
+      }
+    }
+  }
+}

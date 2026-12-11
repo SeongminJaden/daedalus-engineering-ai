@@ -851,3 +851,32 @@ out=$(mktemp -d)
 python -m scripts.restore_hinge_datum "$d/right-hinge.glb" "$d/right-hinge.low.glb" "$out/restored.glb"
 python -m scripts.measure_hinge_workcell "$d" artifacts/beta/complex-workcell-001 --restored "$out/restored.glb"
 ```
+
+### Axial pivot error and inspection target identity
+
+How closely must the supplied pivot match the CAD frame for all nine
+inspection rays to stay on the named bushing? We varied the X coordinate
+of the reconstructed pivot from −40 to +40 mm relative to its correct
+location, in 0.05 mm increments. At a 90° turn, an axial error of +d moves
+the ray footprint by (+d, −d) in workcell XZ. The mount and footprint
+are those of the preceding workcell replay. Each sample casts through
+all overlapping mesh nodes and counts first hits on bushing-1-4.
+
+| Workcell | Pivot direction | Last initial 9/9 sample | First 8/9 sample | First 0/9 sample |
+| --- | --- | ---: | ---: | ---: |
+| Source | Toward origin | 4.70 mm | 4.75 mm | 26.10 mm |
+| Job 400 export | Toward origin | 4.75 mm | 4.80 mm | 26.10 mm |
+| Source | Away from origin | 9.05 mm | 9.10 mm | 11.10 mm |
+| Job 400 export | Away from origin | 9.15 mm | 9.20 mm | 11.20 mm |
+
+Toward the origin, both workcells regained all nine target hits at later
+samples before the footprint left the bushing entirely. A pass at a
+larger offset therefore does not establish that every smaller offset
+passes. Each threshold is a sampled transition for this placement,
+rotation and inspection pattern. The calculations reuse the archived
+geometry and introduce no new optimization job.
+[Input hashes and measurements](hinge-web-413-registration.json).
+
+```sh
+python -m scripts.measure_hinge_registration artifacts/beta/complex-workcell-001
+```

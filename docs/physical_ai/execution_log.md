@@ -6581,3 +6581,19 @@ while peak tool deflection used 98.80% of the 0.80 mm limit. Tightening
 the stress allowance to 17.4 MPa made stress govern at 99.28%. The peaks
 have different manufacturing conditions: upper wall alone undersize for
 stress, both walls undersize for tool deflection. These are static estimates.
+
+### WEB jobs 400 and 413 · inspection sensitivity to axial pivot registration
+
+A 0.05 mm grid of fixture pivot errors found the first loss of a target ray
+at 4.75 mm toward the origin on the source cell and 4.80 mm on the decoded
+export. In the opposite direction the corresponding samples were 9.10 and
+9.20 mm. All rays still hit geometry. [Directional sweep and limitations](pai-2-compression.md#axial-pivot-error-and-inspection-target-identity).
+All twelve manual reports showed New with no replies and the balance was 46.
+
+### Robot design · stock ranking under stress, deflection and mass limits
+
+For the 21 kg extended-arm case with a 21 MPa stress limit and 1 mm
+deflection limit, increasing both nominal walls from 1.0 to 1.2 mm adds
+48.384 g and raises the smaller fractional headroom from 0.34% to 17.74%.
+At a 1.38 kg mass ceiling the largest eligible margin is 8.57%, with
+1.2 mm upper and 1.0 mm forearm walls. [Stock selection and CLI example](../../core/assembly/README.md#catalog-stock-with-the-largest-stress-and-deflection-margin).

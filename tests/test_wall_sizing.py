@@ -1000,3 +1000,29 @@ def test_selected_stress_displacement_utilization_switches_and_exact_ties():
         assert c["utilization"] == dict(root_normal_stress=stress/smax, tool_displacement=displacement/dmax)
         assert c["witnesses"]["root_normal_stress"]["endpoint"] == "upper_reduced"
         assert c["witnesses"]["tool_displacement"]["endpoint"] == "both_reduced"
+
+
+def test_eligible_stress_displacement_ranking_preserves_budget_and_mass_selection():
+    opts = dict(upper_walls_m=[.001,.0012], forearm_walls_m=[.001,.0012], stress_limit_pa=21e6,
+                tool_limit_m=.001, limits_nm=[1000]*6, waypoints={"extended":[0]*6}, target_kg=20.,
+                required_reserve_kg=1., wall_undersize_m=(.0001,.0001))
+    for budget, best_gauges in [(None,(.0012,.0012)), (1.38,(.0012,.001))]:
+        r = select_walls(**opts, link_mass_budget_kg=budget)
+        ranking = r["qualified_by_stress_displacement_margin"]
+        assert len(ranking) == (4 if budget is None else 3)
+        assert (ranking[0]["upper_wall_m"],ranking[0]["forearm_wall_m"]) == best_gauges
+        assert (r["selected"]["upper_wall_m"],r["selected"]["forearm_wall_m"]) == (.001,.001)
+        assert ranking[0]["minimum_fractional_headroom"] == pytest.approx(.177395843 if budget is None else .085655013)
+        assert all(row["peak_utilization"] == max(row["utilization"].values()) for row in ranking)
+    assert select_walls(**opts, link_mass_budget_kg=1.)["qualified_by_stress_displacement_margin"] == []
+
+
+def test_stress_displacement_rank_ties_by_mass_then_gauges():
+    from projects.manipulator.wall_sizing import _rank_stress_displacement
+    point = dict(passes=True,peak_root_stress_pa=2.,stress_link="forearm",stress_pose="horizontal",
+                 peak_tool_displacement_m=.5,displacement_pose="vertical")
+    gauges = [(2.,2.,4.),(1.,3.,4.),(3.,2.,3.)]
+    rows = [dict(point, upper_wall_m=a,forearm_wall_m=b,arm_link_mass_kg=m) for a,b,m in gauges]
+    ranked = _rank_stress_displacement(rows,3.,0.,4.,1.)
+    assert [r["upper_wall_m"] for r in ranked] == [3.,1.,2.]
+    assert all(r["governing_checks"] == ["root_normal_stress","tool_displacement"] for r in ranked)

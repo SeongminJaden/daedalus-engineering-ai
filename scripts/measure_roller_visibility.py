@@ -17,8 +17,14 @@ def depth_map(parts, target, along, toward, pitch=.0005, resolution=(48, 32)):
     width, height = resolution
     u, v = np.meshgrid((np.arange(width) + .5 - width / 2) * pitch + target[axes[0]],
                        (height / 2 - np.arange(height) - .5) * pitch + target[axes[1]])
-    depth = np.full((height, width), -np.inf)
-    owners = np.full((height, width), "", dtype=object)
+    return first_hits(parts, along, toward, u, v)
+
+
+def first_hits(parts, along, toward, u, v):
+    """Cast parallel rays through coordinates on the two perpendicular axes."""
+    axes = [i for i in range(3) if i != along]
+    depth = np.full(u.shape, -np.inf)
+    owners = np.full(u.shape, "", dtype=object)
     for name, mesh in parts:
         for tri in mesh.triangles:
             a, b, c = tri[:, axes]
