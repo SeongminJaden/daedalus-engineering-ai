@@ -6287,3 +6287,37 @@ qualifying pair has 1.2 mm walls on both links. With both walls reduced by
 0.1 mm it requires a 3.343 µm displacement reduction. A 1.38 kg mass budget
 changes the closest pair to 1.2/1.0 mm; at 1.37 kg no displacement-only
 candidate remains.
+
+### WEB job 400 · clearance under bounded command error
+
+For the four bins, allow each axis to deviate independently by up to e
+from its commanded position on the 5 µm grid. At zero yaw the union of all
+possible 227.930 mm gauge footprints is a square of side 227.930 mm + 2e
+(with e expressed in mm). Widening the gauge therefore tests clearance
+at every allowed offset, including the corners of the error box.
+
+With e = 2 µm, all four source and returned bins have a command that
+guarantees passage in this model. With e = 2.5 µm the four source bins
+still clear; no returned bin admits such a command within the ±1 mm search.
+Each returned bin's necessary wall-point intervals, reduced by e at either
+end, exclude all grid points on at least one axis. At returned bin 0 we
+also swept the widened gauge directly against the triangles at the
+previous (−5, 0) µm command: it cleared at 2 µm and met face 47475 at
+Y = 826.015 mm at 2.5 µm. Loss of a guarantee means at least one permitted
+error causes contact. No probability distribution or hardware measurement
+is assumed.
+
+Replay `python -m scripts.measure_bin_command_grid 5 --error-um 2` and repeat
+with `2.5`. The WEB issue dashboard showed eleven New reports, no replies and
+52 credits. The archived output supplied all geometry for this comparison.
+
+### Robot design · governing load at the mass-budget threshold
+
+In a two-pose stock search for 20 kg plus 1 kg reserve and 0.800 mm tool
+displacement, the lightest load-qualified tubes are 1.2/1.2 mm. The
+existing shortfall is 18.740606 g against a 1.38 kg budget. The budget
+diagnostic now also identifies the governing displacement and its load:
+0.790390 mm at the 21 kg reserve, extended pose and both reduced walls.
+Replaying at the exact catalog mass selected the pair with zero spare;
+the next representable lower budget rejected it. These are static model
+and nominal mass results.

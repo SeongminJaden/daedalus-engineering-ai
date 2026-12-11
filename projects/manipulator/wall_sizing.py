@@ -244,6 +244,12 @@ def displacement_point(row, target_kg, reserve_kg):
                 witness=dict(load_case=case, payload_kg=mass, endpoint=endpoint, pose=peak["displacement_pose"]))
 
 
+def _tool_headroom(row, target_kg, reserve_kg, limit_m):
+    point = displacement_point(row, target_kg, reserve_kg)
+    demand = point["worst_displacement_m"]
+    return dict(limit_m=limit_m, demand_m=demand, headroom_m=limit_m-demand, witness=point["witness"])
+
+
 def _mass_displacement_frontier(rows, target_kg, reserve_kg):
     """Return load-qualified designs undominated in nominal mass and worst tool displacement."""
     points = []
@@ -692,10 +698,7 @@ def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, 
                 tool_com_m=list(tool_com_m), payload_com_m=list(payload_com_m), poses_rad=sample["poses_rad"], torque_margin=sample["margin"],
                 torque_limits_nm=sample["limits_nm"], wall_undersize_m=list(wall_undersize_m))
     if best is not None:
-        point = displacement_point(best, target_kg, required_reserve_kg)
-        demand = point["worst_displacement_m"]
-        report["selected_tool_displacement_headroom"] = dict(limit_m=tool_limit_m, demand_m=demand,
-                                                              headroom_m=tool_limit_m-demand, witness=point["witness"])
+        report["selected_tool_displacement_headroom"] = _tool_headroom(best, target_kg, required_reserve_kg, tool_limit_m)
     if capacity_plate:
         report["payload_interval_plate_buckling"] = True
     if capacity_column:
@@ -770,6 +773,9 @@ def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, 
                 minimum_shortfall_kg=None if lightest is None else max(0., -lightest["mass_budget_spare_kg"]),
                 lightest_load_qualified=None if lightest is None else {
                     key: lightest[key] for key in ("upper_wall_m", "forearm_wall_m", "arm_link_mass_kg")})
+        if lightest is not None and lightest["mass_budget_spare_kg"] < 0:
+            report["link_mass_budget"]["lightest_load_qualified_tool_headroom"] = _tool_headroom(
+                lightest, target_kg, required_reserve_kg, tool_limit_m)
         for row, summary in zip(rows, report["tradeoffs"]):
             spare = row["mass_budget_spare_kg"]
             summary.update(load_cases_pass=row["load_cases_pass"], mass_budget_spare_kg=spare)

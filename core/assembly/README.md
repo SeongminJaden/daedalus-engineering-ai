@@ -2487,3 +2487,33 @@ At 20 kg, the 1.2 / 1.2 mm pair reaches **0.753343 mm** against a 0.750 mm
 ceiling. It needs **3.343 µm** less tool displacement at the extended pose
 with both walls reduced. Adding a 1.38 kg link mass budget excludes that pair.
 The closest remaining pair, 1.2 / 1.0 mm, needs **59.813 µm** less displacement.
+
+#### Minimum mass budget for 20 kg plus a 1 kg reserve
+
+Screen the extended and upright poses at 20 and 21 kg. The 0.80 mm tool
+displacement ceiling and plate factor of 2 leave one load-qualified stock
+pair. The sweep below compares a 1.38 kg link budget with the exact nominal
+mass of that pair.
+
+```sh
+pose_file=$(mktemp)
+printf '%s\n' '{"upright":[0,1.5707963267948966,0,0,0,0],"extended":[0,0,0,0,0,0]}' > "$pose_file"
+for budget in 1.38 1.398740606030769; do
+  python -m projects.manipulator.wall_sizing \
+    --upper-walls-m .001 .0012 --forearm-walls-m .001 .0012 \
+    --waypoints "$pose_file" --target-kg 20 --required-reserve-kg 1 --wall-undersize-m .0001 .0001 \
+    --limits-nm 1000 1000 1000 1000 1000 1000 --stress-limit-pa 100000000 --tool-limit-m .0008 \
+    --plate-buckling-k 4 --plate-proportional-limit-pa 180000000 --plate-min-factor 2 \
+    --link-mass-budget-kg "$budget" |
+    python -c 'import json,sys; r=json.load(sys.stdin); print(r["selected"] is not None, r["link_mass_budget"])'
+done
+rm "$pose_file"
+```
+
+The 1.2 / 1.2 mm pair needs **18.740606 g** of additional link mass budget.
+At the exact threshold its mass budget spare is zero. In the rejected report,
+`link_mass_budget.lightest_load_qualified_tool_headroom` identifies the
+limiting tool displacement for this pair. At 21 kg in the extended pose
+with both walls reduced, displacement is **0.790390 mm**, leaving
+**9.610 µm** before the displacement ceiling. Link mass is evaluated at
+nominal geometry and stays constant across poses and payloads.

@@ -1,5 +1,6 @@
 """Catalog tube sizing against structural and actuator limits."""
 import json
+import math
 import subprocess
 import sys
 
@@ -927,3 +928,25 @@ def test_offset_payload_moves_selection_to_a_thicker_upper_arm():
     moved = select_walls(**opts,payload_com_m=(.04,0,.02))
     assert reference["selected"]["upper_wall_m"] == .003 and moved["selected"]["upper_wall_m"] == .004
     assert moved["candidates"][0]["peak_tool_displacement_m"] == pytest.approx(62.95883594e-6)
+
+
+def test_budget_shortfall_replay_matches_governing_displacement_at_reserve():
+    opts = dict(upper_walls_m=[.001, .0012], forearm_walls_m=[.001, .0012],
+                stress_limit_pa=1e8, tool_limit_m=.0008, limits_nm=[1000]*6,
+                waypoints={"upright": [0, math.pi/2, 0, 0, 0, 0], "extended": [0]*6},
+                target_kg=20., required_reserve_kg=1., wall_undersize_m=(.0001, .0001),
+                plate_min_factor=2., plate_buckling_k=4., plate_proportional_limit_pa=180e6)
+    rejected = select_walls(**opts, link_mass_budget_kg=1.38)
+    budget = rejected["link_mass_budget"]
+    stock = budget["lightest_load_qualified"]
+    assert rejected["selected"] is None and budget["load_qualified_count"] == 1
+    assert (stock["upper_wall_m"], stock["forearm_wall_m"]) == (.0012, .0012)
+    threshold = stock["arm_link_mass_kg"]
+    assert threshold - 1.38 == budget["minimum_shortfall_kg"] == pytest.approx(.01874060603)
+    headroom = budget["lightest_load_qualified_tool_headroom"]
+    assert headroom["headroom_m"] == pytest.approx(.00000960950342)
+    assert headroom["witness"] == dict(load_case="reserve", payload_kg=21., endpoint="both_reduced", pose="extended")
+    assert select_walls(**opts, link_mass_budget_kg=math.nextafter(threshold, 0.))["selected"] is None
+    replay = select_walls(**opts, link_mass_budget_kg=threshold)
+    assert replay["selected"]["mass_budget_spare_kg"] == 0.
+    assert replay["selected_tool_displacement_headroom"] == headroom
