@@ -3429,3 +3429,12 @@ produces world displacement vectors that differ by 0.635 mm in Euclidean
 norm. This calculation describes transform semantics; no controller or
 robot was run. Check the same node axes after a fix to the existing
 hierarchy issue. No new optimizer run or issue submission was required.
+
+## Command-line frame replay for job 356 — 2026-12-11 KST
+
+Run `python scripts/prepare_gripper_instances.py --measure FILE --frames`
+on each gripper GLB. The optional output contains both named jaws' full
+local-to-world matrices, with translations in metres. Reading the first
+matrix column for the right jaw reproduced the 37° x-axis difference on
+the archived pair. Omitting the option reproduced the existing measurement
+fields. Use the same command on a corrected export or eligible APP return.
