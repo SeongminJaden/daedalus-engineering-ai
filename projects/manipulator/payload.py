@@ -132,6 +132,21 @@ def screen(limits_nm, target_kg=SPEC.payload_kg, margin=SPEC.torque_margin, *,
                 record["tool_bending"]["poses"], record["tool_with_joint_compliance"]["poses"],
                 dict(zip(names, joint_stiffness_nm_rad, strict=True)), tool_displacement_limit_m)
             record["stiffness_sizing"] = sizing
+
+            # Evaluate the rates actually supplied, even if an upgrade is feasible.
+            response = record["tool_with_joint_compliance"]
+            displacement_spare = tool_displacement_limit_m - response["peak_m"]
+            overloaded = []
+            for row in record["joint_requirements"]:
+                row["limit_nm"] = limits[row["joint"]]
+                if row["spare_nm"] < 0:
+                    overloaded.append(row["joint"])
+            record["design_screen"] = dict(
+                passes=not overloaded and displacement_spare >= 0,
+                torque_passes=not overloaded, overloaded_joints=overloaded,
+                displacement_passes=displacement_spare >= 0,
+                displacement_peak_m=response["peak_m"], displacement_peak_pose=response["peak_pose"],
+                displacement_spare_m=displacement_spare)
         return record
 
     analysis = "static gravity at two poses" if len(poses) == 2 else "static gravity at sampled poses"

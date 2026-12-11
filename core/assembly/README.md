@@ -378,3 +378,28 @@ For both designs, changing J1, J4, J5 or J6 alone cannot meet the
 tolerance. The full-precision J2 and J3 thresholds each reproduce
 0.500 mm when applied individually in the forward model. Catalog
 selection also requires a separate check of the actuator's torque rating.
+
+#### Checking a proposed actuator set
+
+With both output torque ratings and spring rates supplied, the CLI checks
+the proposed actuators at the target payload. The following 3 kg design
+uses a 0.500 mm tool displacement tolerance and a torque margin of 1.3.
+
+```bash
+python -m projects.manipulator.payload --limits-nm 10 32 21 5 8 5 \
+  --target-kg 3 --tool-mass-kg 0.5 --tool-com-m 0.08 0.04 0 \
+  --joint-stiffness-nm-rad 20000 90000 30000 15000 15000 10000 \
+  --tool-displacement-limit-m 0.0005
+```
+
+| Shoulder / elbow ratings (N·m) | Shoulder stiffness (N·m/rad) | Peak displacement (mm) | Result at sampled poses |
+| --- | ---: | ---: | --- |
+| 32 / 21 | 90,000 | 0.49056 | Pass |
+| 30 / 18 | 90,000 | 0.49056 | Shoulder and elbow exceed rating |
+| 32 / 21 | 40,000 | 0.69500 | Displacement exceeds tolerance |
+
+The shoulder and elbow require 31.893 and 20.594 N·m including margin.
+Each `joint_requirements` row gives the requirement, rating, signed spare
+torque and governing pose. `design_screen.passes` requires every rating
+and the maximum sampled tool displacement to pass at the supplied spring
+rates. `stiffness_sizing` evaluates potential changes to those rates.

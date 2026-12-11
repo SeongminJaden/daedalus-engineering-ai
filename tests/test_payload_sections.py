@@ -317,3 +317,30 @@ def test_single_joint_can_have_finite_upper_bound_from_other_joint_cancellation(
     assert (result["one"]["min_scale"], result["one"]["max_scale"]) == pytest.approx((1., 3.))
     assert result["one"]["max_stiffness_nm_rad"] == pytest.approx(30.)
     assert (result["two"]["min_scale"], result["two"]["max_scale"]) == pytest.approx((.5, 1.))
+
+
+@pytest.mark.parametrize("shoulder_rating,elbow_rating,shoulder_k,overloads,displacement_ok", [
+    (32, 21, 90000, [], True),
+    (30, 18, 90000, ["j2_shoulder", "j3_elbow"], True),
+    (32, 21, 40000, [], False),
+    (30, 18, 40000, ["j2_shoulder", "j3_elbow"], False),
+])
+def test_combined_screen_on_supplied_ratings_and_rates(
+        shoulder_rating, elbow_rating, shoulder_k, overloads, displacement_ok):
+    limits = [10, shoulder_rating, elbow_rating, 5, 8, 5]
+    cmd = [sys.executable, "-m", "projects.manipulator.payload", "--limits-nm", *map(str, limits),
+           "--tool-mass-kg", ".5", "--tool-com-m", ".08", ".04", "0", "--target-kg", "3",
+           "--joint-stiffness-nm-rad", "20000", str(shoulder_k), "30000", "15000", "15000",
+           "10000", "--tool-displacement-limit-m", ".0005"]
+    result = json.loads(subprocess.check_output(cmd))
+    verdict = result["design_screen"]
+    assert verdict["passes"] == (not overloads and displacement_ok)
+    assert verdict["torque_passes"] == result["target_within_static_limits"] == (not overloads)
+    assert verdict["overloaded_joints"] == overloads
+    assert verdict["displacement_passes"] == displacement_ok
+    assert verdict["displacement_peak_pose"] == "extended"
+    assert verdict["displacement_spare_m"] == pytest.approx(.0005 - verdict["displacement_peak_m"])
+    for row, limit in zip(result["joint_requirements"], limits, strict=True):
+        assert row["limit_nm"] == limit
+        assert row["spare_nm"] == pytest.approx(limit - row["required_nm"])
+    assert result["stiffness_sizing"]["feasible"]
