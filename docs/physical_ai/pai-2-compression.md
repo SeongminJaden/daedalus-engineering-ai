@@ -280,6 +280,19 @@ a collision probability. Run
 `python -m scripts.measure_bin_pose_tolerance SOURCE.glb EXPORT.glb` to
 reproduce the [pose witnesses](workcell-web-400-bin-pose-tolerance.json).
 
+### First contact across the conveyor
+
+![Largest roller gap by platen placement for the level and freely pitching cases](workcell-web-400-platen-comparison.png)
+
+For the same 22 placements on the WEB export, allowing pitch brought
+placements 0, 7, 14 and 16 below the illustrative 0.100 mm gap threshold.
+Placement 4 crossed in the opposite direction, increasing from 0.0806 to
+0.1584 mm. Placements 5, 6 and 15 exceeded the threshold in both cases.
+The figure pairs results by the first roller under the 150 × 300 mm platen.
+The source mesh gave zero gap for each placement under both conditions.
+[Level measurements](workcell-web-400-platen.json) ·
+[Pitch equilibrium, assumptions and input hashes](workcell-web-400-platen-pitch.json).
+
 ### Retesting the two reported job 400 failures
 
 After a relevant optimizer change, start with the isolated input for the

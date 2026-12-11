@@ -4679,3 +4679,13 @@ the source. [Method and replay command](pai-2-compression.md#retesting-the-two-r
 This offline check used no credits. Chrome accessibility timed out on both
 attempts, so replies and balance were not refreshed. Last confirmed balance
 was 58 credits. Await an applicable organizer change for a service retest.
+
+### Job 400 · paired changes in support across platen placements
+
+Comparing the two archived runs by roller index showed that four placements
+moved below the 0.100 mm gap threshold when pitch was free and one moved
+above it. At placement 4 the gap increased from 0.0806 to 0.1584 mm.
+The [paired figure](workcell-web-400-platen-comparison.png) shows every
+placement. The source and export digests match between the two runs.
+My Page was refreshed and showed ten New reports, ten empty replies and
+58 credits. The separate notice page timed out. No job was submitted.
