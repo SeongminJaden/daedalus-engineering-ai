@@ -844,3 +844,29 @@ at the join, but the one-sided jerk values can jump from zero to the
 segment endpoint value. At a direct reversal the one-sided values can
 also differ between legs. This test bounds those one-sided magnitudes;
 a requirement for continuous jerk or bounded snap needs another time law.
+
+#### Tool orientation under load
+
+For a gripper or camera, a positional tolerance alone leaves orientation
+unconstrained. In the compliant gauge-selection command, set
+`--tool-limit-m .000550 --tool-rotation-limit-rad .001335`. With the
+same 3 kg payload, offset tool and 0.2 mm manufacturing undersize, the
+sampled peak angular errors are:
+
+| Nominal upper / forearm (mm) | Nominal angular error (mrad) | Largest error among four endpoints (mrad) | Angular result |
+| --- | ---: | ---: | --- |
+| 3 / 3 | 1.339198 | 1.346149 | Exceeds limit |
+| 3 / 4 | 1.331868 | 1.337173 | Nominal passes; manufacturing endpoint fails |
+| 4 / 3 | 1.324395 | 1.329291 | Pass |
+| 4 / 4 | 1.316930 | 1.320162 | Pass |
+
+All four pairs meet the 550 µm position allowance in the sampled poses.
+The angular allowance selects 4 / 3 mm as the lightest qualifying pair.
+The model adds upper arm and forearm end-slope vectors in world
+coordinates. With joint springs enabled, the angular Jacobian maps the
+load-induced joint rotations into the same frame before summation.
+The Euclidean norm gives the first-order angular error in radians.
+The governing pose for orientation is selected independently of the
+position and stress maxima. This calculation uses beam bending and
+small rotations; tube torsion and local mounting flexibility remain
+outside the model.

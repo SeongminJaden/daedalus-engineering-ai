@@ -21,10 +21,12 @@ def _gauges(values, section):
 
 def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, limits_nm, *,
                  target_kg=SPEC.payload_kg, tool_mass_kg=0., tool_com_m=(0., 0., 0.), waypoints=None,
-                 wall_undersize_m=(0., 0.), joint_stiffness_nm_rad=None):
+                 wall_undersize_m=(0., 0.), joint_stiffness_nm_rad=None, tool_rotation_limit_rad=None):
     """Compare catalog pairs at fixed outer dimensions, payload, tool and sampled poses."""
     if any(not math.isfinite(x) or x <= 0 for x in (stress_limit_pa, tool_limit_m)):
         raise ValueError("Supply positive finite allowable stress and displacement limits")
+    if tool_rotation_limit_rad is not None and (not math.isfinite(tool_rotation_limit_rad) or tool_rotation_limit_rad < 0):
+        raise ValueError("Supply a finite nonnegative allowable tool rotation in radians")
     if joint_stiffness_nm_rad is not None and len(joint_stiffness_nm_rad) != SPEC.degrees_of_freedom:
         raise ValueError("Expected six joint stiffnesses in N m/rad")
     sections = starting_sections()
@@ -57,6 +59,14 @@ def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, 
                    displacement_passes=displacement_ok,
                    stress_passes=stress <= stress_limit_pa, bending_passes=bending["peak_m"] <= tool_limit_m,
                    torque_passes=design["target_within_static_limits"], passes=passed)
+        if tool_rotation_limit_rad is not None:
+            magnitudes = {name: math.hypot(*r["rotation_world_rad"]) for name, r in response["poses"].items()}
+            pose = max(magnitudes, key=magnitudes.get)
+            angle = magnitudes[pose]
+            row.update(peak_tool_rotation_rad=angle, rotation_pose=pose,
+                       rotation_world_rad=response["poses"][pose]["rotation_world_rad"],
+                       rotation_passes=angle <= tool_rotation_limit_rad,
+                       passes=passed and angle <= tool_rotation_limit_rad)
         return row, sample
 
     rows = []
@@ -75,6 +85,8 @@ def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, 
             row["failed_endpoints"] = [name for name, point in endpoints.items() if not point["passes"]]
             for flag in ("stress_passes", "bending_passes", "displacement_passes", "torque_passes"):
                 row[flag] = all(point[flag] for point in endpoints.values())
+            if tool_rotation_limit_rad is not None:
+                row["rotation_passes"] = all(point["rotation_passes"] for point in endpoints.values())
             row["passes"] = not row["failed_endpoints"]
         rows.append(row)
     best = min((row for row in rows if row["passes"]), key=lambda row: row["arm_link_mass_kg"], default=None)
@@ -82,6 +94,8 @@ def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, 
                 allowable_tool_displacement_m=tool_limit_m, target_kg=target_kg, tool_mass_kg=tool_mass_kg,
                 tool_com_m=list(tool_com_m), poses_rad=sample["poses_rad"], torque_margin=sample["margin"],
                 torque_limits_nm=sample["limits_nm"], wall_undersize_m=list(wall_undersize_m))
+    if tool_rotation_limit_rad is not None:
+        report["allowable_tool_rotation_rad"] = tool_rotation_limit_rad
     if joint_stiffness_nm_rad is None:
         report["allowable_tool_bending_m"] = tool_limit_m
         report["displacement_model"] = "tube bending"
@@ -105,6 +119,8 @@ if __name__ == "__main__":
                         metavar=("UPPER", "FOREARM"), help="Maximum thickness loss at fixed outer dimensions")
     parser.add_argument("--joint-stiffness-nm-rad", type=float, nargs=6,
                         help="Positive output stiffnesses for J1 through J6 in N m/rad")
+    parser.add_argument("--tool-rotation-limit-rad", type=float,
+                        help="Maximum static small-angle tool orientation error in radians")
     parser.add_argument("--waypoints", help="JSON file mapping pose names to six joint angles in radians")
     args = parser.parse_args()
     try:

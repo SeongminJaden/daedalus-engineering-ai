@@ -1,0 +1,634 @@
+{
+  "job": 400,
+  "pin_diameter_mm": 19.2,
+  "slab_y_mm": [
+    747,
+    790
+  ],
+  "source": {
+    "sha256": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+    "trays": [
+      {
+        "tray": 0,
+        "poses": [
+          {
+            "offset_xz_mm": [
+              0.0,
+              0.0
+            ],
+            "minimum_gap_mm": 0.3969649762108869,
+            "limiting_site": 2
+          },
+          {
+            "offset_xz_mm": [
+              0.0,
+              -0.05
+            ],
+            "minimum_gap_mm": 0.34699620845594126,
+            "limiting_site": 2
+          },
+          {
+            "offset_xz_mm": [
+              0.0,
+              0.05
+            ],
+            "minimum_gap_mm": 0.34699620845594126,
+            "limiting_site": 2
+          },
+          {
+            "offset_xz_mm": [
+              -0.05,
+              0.0
+            ],
+            "minimum_gap_mm": 0.3470018054517645,
+            "limiting_site": 1
+          },
+          {
+            "offset_xz_mm": [
+              -0.05,
+              -0.05
+            ],
+            "minimum_gap_mm": 0.32630224148644693,
+            "limiting_site": 1
+          },
+          {
+            "offset_xz_mm": [
+              -0.05,
+              0.05
+            ],
+            "minimum_gap_mm": 0.32630224148644693,
+            "limiting_site": 1
+          },
+          {
+            "offset_xz_mm": [
+              0.05,
+              0.0
+            ],
+            "minimum_gap_mm": 0.3470028845551525,
+            "limiting_site": 0
+          },
+          {
+            "offset_xz_mm": [
+              0.05,
+              -0.05
+            ],
+            "minimum_gap_mm": 0.3263029634054764,
+            "limiting_site": 0
+          },
+          {
+            "offset_xz_mm": [
+              0.05,
+              0.05
+            ],
+            "minimum_gap_mm": 0.3263029634054764,
+            "limiting_site": 0
+          }
+        ]
+      },
+      {
+        "tray": 1,
+        "poses": [
+          {
+            "offset_xz_mm": [
+              0.0,
+              0.0
+            ],
+            "minimum_gap_mm": 0.3969649762108691,
+            "limiting_site": 9
+          },
+          {
+            "offset_xz_mm": [
+              0.0,
+              -0.05
+            ],
+            "minimum_gap_mm": 0.3469962074621904,
+            "limiting_site": 10
+          },
+          {
+            "offset_xz_mm": [
+              0.0,
+              0.05
+            ],
+            "minimum_gap_mm": 0.3469962074621904,
+            "limiting_site": 10
+          },
+          {
+            "offset_xz_mm": [
+              -0.05,
+              0.0
+            ],
+            "minimum_gap_mm": 0.34699627144678225,
+            "limiting_site": 11
+          },
+          {
+            "offset_xz_mm": [
+              -0.05,
+              -0.05
+            ],
+            "minimum_gap_mm": 0.3262932593967882,
+            "limiting_site": 9
+          },
+          {
+            "offset_xz_mm": [
+              -0.05,
+              0.05
+            ],
+            "minimum_gap_mm": 0.3262932593967882,
+            "limiting_site": 9
+          },
+          {
+            "offset_xz_mm": [
+              0.05,
+              0.0
+            ],
+            "minimum_gap_mm": 0.34700371977418243,
+            "limiting_site": 9
+          },
+          {
+            "offset_xz_mm": [
+              0.05,
+              -0.05
+            ],
+            "minimum_gap_mm": 0.326298396779233,
+            "limiting_site": 10
+          },
+          {
+            "offset_xz_mm": [
+              0.05,
+              0.05
+            ],
+            "minimum_gap_mm": 0.326298396779249,
+            "limiting_site": 10
+          }
+        ]
+      },
+      {
+        "tray": 2,
+        "poses": [
+          {
+            "offset_xz_mm": [
+              0.0,
+              0.0
+            ],
+            "minimum_gap_mm": 0.39695285398970803,
+            "limiting_site": 20
+          },
+          {
+            "offset_xz_mm": [
+              0.0,
+              -0.05
+            ],
+            "minimum_gap_mm": 0.34699620545825205,
+            "limiting_site": 18
+          },
+          {
+            "offset_xz_mm": [
+              0.0,
+              0.05
+            ],
+            "minimum_gap_mm": 0.34699620545825205,
+            "limiting_site": 18
+          },
+          {
+            "offset_xz_mm": [
+              -0.05,
+              0.0
+            ],
+            "minimum_gap_mm": 0.346996209444141,
+            "limiting_site": 20
+          },
+          {
+            "offset_xz_mm": [
+              -0.05,
+              -0.05
+            ],
+            "minimum_gap_mm": 0.32628708693756714,
+            "limiting_site": 18
+          },
+          {
+            "offset_xz_mm": [
+              -0.05,
+              0.05
+            ],
+            "minimum_gap_mm": 0.32628708693756714,
+            "limiting_site": 18
+          },
+          {
+            "offset_xz_mm": [
+              0.05,
+              0.0
+            ],
+            "minimum_gap_mm": 0.346996209444141,
+            "limiting_site": 20
+          },
+          {
+            "offset_xz_mm": [
+              0.05,
+              -0.05
+            ],
+            "minimum_gap_mm": 0.32628708693756714,
+            "limiting_site": 18
+          },
+          {
+            "offset_xz_mm": [
+              0.05,
+              0.05
+            ],
+            "minimum_gap_mm": 0.32628708693756714,
+            "limiting_site": 18
+          }
+        ]
+      },
+      {
+        "tray": 3,
+        "poses": [
+          {
+            "offset_xz_mm": [
+              0.0,
+              0.0
+            ],
+            "minimum_gap_mm": 0.3969661582498709,
+            "limiting_site": 27
+          },
+          {
+            "offset_xz_mm": [
+              0.0,
+              -0.05
+            ],
+            "minimum_gap_mm": 0.346996209444141,
+            "limiting_site": 27
+          },
+          {
+            "offset_xz_mm": [
+              0.0,
+              0.05
+            ],
+            "minimum_gap_mm": 0.346996209444141,
+            "limiting_site": 27
+          },
+          {
+            "offset_xz_mm": [
+              -0.05,
+              0.0
+            ],
+            "minimum_gap_mm": 0.346996209444141,
+            "limiting_site": 27
+          },
+          {
+            "offset_xz_mm": [
+              -0.05,
+              -0.05
+            ],
+            "minimum_gap_mm": 0.32630867154423626,
+            "limiting_site": 27
+          },
+          {
+            "offset_xz_mm": [
+              -0.05,
+              0.05
+            ],
+            "minimum_gap_mm": 0.32630867154423626,
+            "limiting_site": 27
+          },
+          {
+            "offset_xz_mm": [
+              0.05,
+              0.0
+            ],
+            "minimum_gap_mm": 0.346996209444141,
+            "limiting_site": 27
+          },
+          {
+            "offset_xz_mm": [
+              0.05,
+              -0.05
+            ],
+            "minimum_gap_mm": 0.32630867154423626,
+            "limiting_site": 27
+          },
+          {
+            "offset_xz_mm": [
+              0.05,
+              0.05
+            ],
+            "minimum_gap_mm": 0.32630867154423626,
+            "limiting_site": 27
+          }
+        ]
+      }
+    ]
+  },
+  "export": {
+    "sha256": "89ed5d99dfe970c26dd88b38ea7765fd3dc024348ec39515360fcddfe9d5b7b1",
+    "trays": [
+      {
+        "tray": 0,
+        "poses": [
+          {
+            "offset_xz_mm": [
+              0.0,
+              0.0
+            ],
+            "minimum_gap_mm": 0.12467146443310817,
+            "limiting_site": 2
+          },
+          {
+            "offset_xz_mm": [
+              0.0,
+              -0.05
+            ],
+            "minimum_gap_mm": 0.08090940308436068,
+            "limiting_site": 2
+          },
+          {
+            "offset_xz_mm": [
+              0.0,
+              0.05
+            ],
+            "minimum_gap_mm": 0.11579605501722412,
+            "limiting_site": 3
+          },
+          {
+            "offset_xz_mm": [
+              -0.05,
+              0.0
+            ],
+            "minimum_gap_mm": 0.09877413684164615,
+            "limiting_site": 7
+          },
+          {
+            "offset_xz_mm": [
+              -0.05,
+              -0.05
+            ],
+            "minimum_gap_mm": 0.05672506959119339,
+            "limiting_site": 2
+          },
+          {
+            "offset_xz_mm": [
+              -0.05,
+              0.05
+            ],
+            "minimum_gap_mm": 0.11671703895918384,
+            "limiting_site": 6
+          },
+          {
+            "offset_xz_mm": [
+              0.05,
+              0.0
+            ],
+            "minimum_gap_mm": 0.12182089481128244,
+            "limiting_site": 1
+          },
+          {
+            "offset_xz_mm": [
+              0.05,
+              -0.05
+            ],
+            "minimum_gap_mm": 0.09925623863685296,
+            "limiting_site": 3
+          },
+          {
+            "offset_xz_mm": [
+              0.05,
+              0.05
+            ],
+            "minimum_gap_mm": 0.09213040171750642,
+            "limiting_site": 3
+          }
+        ]
+      },
+      {
+        "tray": 1,
+        "poses": [
+          {
+            "offset_xz_mm": [
+              0.0,
+              0.0
+            ],
+            "minimum_gap_mm": 0.06261279415292798,
+            "limiting_site": 12
+          },
+          {
+            "offset_xz_mm": [
+              0.0,
+              -0.05
+            ],
+            "minimum_gap_mm": 0.017891434602889333,
+            "limiting_site": 12
+          },
+          {
+            "offset_xz_mm": [
+              0.0,
+              0.05
+            ],
+            "minimum_gap_mm": 0.08055494152646503,
+            "limiting_site": 9
+          },
+          {
+            "offset_xz_mm": [
+              -0.05,
+              0.0
+            ],
+            "minimum_gap_mm": 0.04777151761301113,
+            "limiting_site": 15
+          },
+          {
+            "offset_xz_mm": [
+              -0.05,
+              -0.05
+            ],
+            "minimum_gap_mm": 0.02223035588199096,
+            "limiting_site": 15
+          },
+          {
+            "offset_xz_mm": [
+              -0.05,
+              0.05
+            ],
+            "minimum_gap_mm": 0.07331267934402952,
+            "limiting_site": 15
+          },
+          {
+            "offset_xz_mm": [
+              0.05,
+              0.0
+            ],
+            "minimum_gap_mm": 0.040252114377908654,
+            "limiting_site": 12
+          },
+          {
+            "offset_xz_mm": [
+              0.05,
+              -0.05
+            ],
+            "minimum_gap_mm": -0.004469245172131764,
+            "limiting_site": 12
+          },
+          {
+            "offset_xz_mm": [
+              0.05,
+              0.05
+            ],
+            "minimum_gap_mm": 0.07196351196354378,
+            "limiting_site": 9
+          }
+        ]
+      },
+      {
+        "tray": 2,
+        "poses": [
+          {
+            "offset_xz_mm": [
+              0.0,
+              0.0
+            ],
+            "minimum_gap_mm": 0.07149890323548114,
+            "limiting_site": 24
+          },
+          {
+            "offset_xz_mm": [
+              0.0,
+              -0.05
+            ],
+            "minimum_gap_mm": 0.036553776084710776,
+            "limiting_site": 18
+          },
+          {
+            "offset_xz_mm": [
+              0.0,
+              0.05
+            ],
+            "minimum_gap_mm": 0.021536240360584102,
+            "limiting_site": 24
+          },
+          {
+            "offset_xz_mm": [
+              -0.05,
+              0.0
+            ],
+            "minimum_gap_mm": 0.042620140914735316,
+            "limiting_site": 26
+          },
+          {
+            "offset_xz_mm": [
+              -0.05,
+              -0.05
+            ],
+            "minimum_gap_mm": 0.017109664671146163,
+            "limiting_site": 23
+          },
+          {
+            "offset_xz_mm": [
+              -0.05,
+              0.05
+            ],
+            "minimum_gap_mm": 0.023468161282394817,
+            "limiting_site": 24
+          },
+          {
+            "offset_xz_mm": [
+              0.05,
+              0.0
+            ],
+            "minimum_gap_mm": 0.05891470398810661,
+            "limiting_site": 18
+          },
+          {
+            "offset_xz_mm": [
+              0.05,
+              -0.05
+            ],
+            "minimum_gap_mm": 0.01419326172885782,
+            "limiting_site": 18
+          },
+          {
+            "offset_xz_mm": [
+              0.05,
+              0.05
+            ],
+            "minimum_gap_mm": 0.019604319438663254,
+            "limiting_site": 24
+          }
+        ]
+      },
+      {
+        "tray": 3,
+        "poses": [
+          {
+            "offset_xz_mm": [
+              0.0,
+              0.0
+            ],
+            "minimum_gap_mm": -0.01825972426497202,
+            "limiting_site": 31
+          },
+          {
+            "offset_xz_mm": [
+              0.0,
+              -0.05
+            ],
+            "minimum_gap_mm": -0.06713348570429645,
+            "limiting_site": 31
+          },
+          {
+            "offset_xz_mm": [
+              0.0,
+              0.05
+            ],
+            "minimum_gap_mm": 0.005959642099556461,
+            "limiting_site": 34
+          },
+          {
+            "offset_xz_mm": [
+              -0.05,
+              0.0
+            ],
+            "minimum_gap_mm": -0.041343758424407184,
+            "limiting_site": 32
+          },
+          {
+            "offset_xz_mm": [
+              -0.05,
+              -0.05
+            ],
+            "minimum_gap_mm": -0.056580976866433375,
+            "limiting_site": 31
+          },
+          {
+            "offset_xz_mm": [
+              -0.05,
+              0.05
+            ],
+            "minimum_gap_mm": -0.03594381046384676,
+            "limiting_site": 32
+          },
+          {
+            "offset_xz_mm": [
+              0.05,
+              0.0
+            ],
+            "minimum_gap_mm": -0.033698866591629795,
+            "limiting_site": 34
+          },
+          {
+            "offset_xz_mm": [
+              0.05,
+              -0.05
+            ],
+            "minimum_gap_mm": -0.0776859945421613,
+            "limiting_site": 31
+          },
+          {
+            "offset_xz_mm": [
+              0.05,
+              0.05
+            ],
+            "minimum_gap_mm": -0.04314076992899096,
+            "limiting_site": 34
+          }
+        ]
+      }
+    ]
+  }
+}

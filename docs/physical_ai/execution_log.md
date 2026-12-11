@@ -4778,3 +4778,31 @@ kept 40 mm at every sample. These are source controls. No upload or
 credit charge occurred. Confirm the service's animation scope before
 interpreting a static export as a failure.
 [Moving-carriage protocol and measured source controls](animated-slide-001.md).
+
+### Job 400 · simultaneous insertion with a rigid nine-pin head
+
+Each tray holds a 3 × 3 pattern of bushings on a 70 mm pitch. We placed
+one upright 19.2 mm pin at each source axis and translated the nine pins
+together over a 3 × 3 grid of X and Z offsets (−0.05, 0, +0.05 mm).
+Across the full 43 mm approach, all nine poses cleared each source tray.
+In export tray order the numbers of clear poses were 9, 8, 9 and 1.
+In the fourth tray, nominal registration produced 0.01826 mm interference
+at site 31. A +0.05 mm Z shift cleared all nine pins, with site 34 now
+limiting the radial gap to 0.00596 mm. This is a discrete registration
+study of ideal rigid pins. Neither continuous registration tolerance nor
+insertion force was measured. The zero-offset calculation reproduces all
+72 archived single-site margins within 0.0000001 mm.
+
+Reproduce with `python -m scripts.measure_bushing_bank artifacts/beta/complex-workcell-001`.
+[Source and export hashes, poses and limiting sites](workcell-web-400-nine-pin.json).
+The refreshed WEB issue list showed ten New reports and ten empty reply
+fields, with 58 credits remaining. The analysis reused the archived job.
+
+### Robot design · tool orientation under static load
+
+Tube wall selection now accepts an allowable tool rotation alongside
+the positional allowance. In the 3 kg payload example the 3 / 4 mm pair
+passed the nominal orientation requirement but exceeded 1.335 mrad at
+a manufacturing endpoint. The 4 / 3 mm pair met both position and
+orientation limits across all tested endpoints and poses.
+[Model assumptions and example](../../core/assembly/README.md#tool-orientation-under-load).

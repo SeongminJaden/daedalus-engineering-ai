@@ -4,7 +4,7 @@ import math
 
 import numpy as np
 
-from core.assembly import (forward_kinematics, gravity_vector, joint_torques,
+from core.assembly import (forward_kinematics, geometric_jacobian, gravity_vector, joint_torques,
                            position_jacobian, transform_point)
 
 
@@ -149,6 +149,7 @@ def beam_response(arm, poses, material, target_kg, tool_mass_kg, tool_com_m,
         pose = forward_kinematics(arm, q)
         direct = np.zeros(3)
         from_rotation = np.zeros(3)
+        tool_rotation = np.zeros(3)
         # All forces are parallel to gravity. Accumulate distal mass and its
         # first moment in world coordinates, starting with payload and gripper.
         mass = target_kg + tool_mass_kg
@@ -166,7 +167,9 @@ def beam_response(arm, poses, material, target_kg, tool_mass_kg, tool_com_m,
                     masses[link.name] * local_g, material.axial_modulus_pa())
                 displacement = np.linalg.norm(translation)
                 direct += world_to_local.T @ translation
-                from_rotation += np.cross(world_to_local.T @ rotation, pose.tool_position() - end)
+                world_rotation = world_to_local.T @ rotation
+                tool_rotation += world_rotation
+                from_rotation += np.cross(world_rotation, pose.tool_position() - end)
                 if not math.isfinite(stress) or not math.isfinite(displacement):
                     raise ValueError(f"Nonfinite beam response for {link.name}")
                 peak = peaks.setdefault(link.name, {})
@@ -183,7 +186,7 @@ def beam_response(arm, poses, material, target_kg, tool_mass_kg, tool_com_m,
             raise ValueError(f"Nonfinite tool bending displacement at {pose_name}")
         tool_samples[pose_name] = dict(
             direct_world_m=direct.tolist(), from_rotation_world_m=from_rotation.tolist(),
-            total_world_m=total.tolist(), magnitude_m=magnitude)
+            total_world_m=total.tolist(), magnitude_m=magnitude, rotation_world_rad=tool_rotation.tolist())
         if joint_stiffness_nm_rad is not None:
             # Holding torque opposes gravity. Passive twist follows the load.
             holding = joint_torques(arm, q, density, tip_force_n=target_kg * gravity,
@@ -192,13 +195,15 @@ def beam_response(arm, poses, material, target_kg, tool_mass_kg, tool_com_m,
                 tool_com = transform_point(pose.tool, tool_com_m)
                 holding -= position_jacobian(arm, q, point_world=tool_com).T @ (tool_mass_kg * gravity)
             twists = -holding / stiffness
-            contributions = (position_jacobian(arm, q) * twists).T
+            jac = geometric_jacobian(arm, q)
+            contributions = (jac[:3] * twists).T
+            full_rotation = tool_rotation + jac[3:] @ twists
             joints_world = contributions.sum(axis=0)
             full = total + joints_world
             magnitude = math.hypot(*full)
             if not np.isfinite(twists).all() or not math.isfinite(magnitude):
                 raise ValueError(f"Nonfinite joint compliance response at {pose_name}")
-            combined[pose_name] = dict(twist_rad=twists.tolist(),
+            combined[pose_name] = dict(twist_rad=twists.tolist(), rotation_world_rad=full_rotation.tolist(),
                                        per_joint_world_m={j.name: v.tolist() for j, v in
                                                           zip(arm.actuated_joints(), contributions, strict=True)},
                                        joints_world_m=joints_world.tolist(),

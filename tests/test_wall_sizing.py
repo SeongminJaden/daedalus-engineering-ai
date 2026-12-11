@@ -102,3 +102,46 @@ def test_joint_compliance_changes_wall_selection_at_manufacturing_endpoints():
 def test_wall_selector_rejects_invalid_joint_stiffness(rates):
     with pytest.raises(ValueError, match="stiffness"):
         select_walls([.003], [.003], joint_stiffness_nm_rad=rates, **KW)
+
+
+def test_orientation_qualifies_tube_catalog_and_each_manufacturing_endpoint():
+    args = KW | dict(stress_limit_pa=2e6, tool_limit_m=.00055, wall_undersize_m=(.0002, .0002),
+                     joint_stiffness_nm_rad=[20000, 90000, 30000, 15000, 15000, 10000])
+    report = select_walls([.003, .004], [.003, .004], tool_rotation_limit_rad=.001335, **args)
+    chosen = report["selected"]
+    assert (chosen["upper_wall_m"], chosen["forearm_wall_m"]) == (.004, .003)
+    rejected = report["candidates"][1]
+    assert rejected["torque_passes"] and rejected["displacement_passes"] and rejected["stress_passes"]
+    assert rejected["endpoints"]["nominal"]["rotation_passes"] and not rejected["rotation_passes"]
+    assert max(r["peak_tool_rotation_rad"] for r in rejected["endpoints"].values()) == pytest.approx(.001337173)
+    assert chosen["rotation_pose"] == "extended"
+
+
+@pytest.mark.parametrize("k", [None, [20000, 90000, 30000, 15000, 15000, 10000]])
+def test_tool_rotation_increment_matches_integrated_horizontal_bending_moment(k):
+    from core.assembly import STANDARD_GRAVITY
+    from core.materials import get_material
+    from projects.manipulator.spec import SPEC
+    # Unit additional point payload changes beam slopes by integral M(x)/(EI) dx.
+    reach = SPEC.reach_check_m()
+    arm_length, fore_length = SPEC.upper_arm_m, SPEC.forearm_m
+    modulus = get_material(SPEC.materials["link"]).axial_modulus_pa()
+    integral = 0.
+    for x, length, h, w in ((0., arm_length, .08, .06), (arm_length, fore_length, .07, .05)):
+        second_moment = (w*h**3 - (w-.008)*(h-.008)**3)/12
+        integral += length*(reach - x - length/2)/(modulus*second_moment)
+    if k is not None:
+        wrist_lever = reach - arm_length - fore_length - SPEC.wrist_spacing_m
+        integral += reach/k[1] + (reach-arm_length)/k[2] + wrist_lever/k[4]
+    angles = []
+    for mass in (0., 1.):
+        args = KW | dict(target_kg=mass, waypoints={"extended": [0.]*6}, joint_stiffness_nm_rad=k,
+                         tool_rotation_limit_rad=.1)
+        angles.append(select_walls([.004], [.004], **args)["candidates"][0]["rotation_world_rad"])
+    delta = [b-a for a, b in zip(*angles)]
+    assert delta == pytest.approx([0., 0., -STANDARD_GRAVITY*integral], abs=2e-13)
+
+
+def test_invalid_rotation_tolerance():
+    with pytest.raises(ValueError, match="rotation"):
+        select_walls([.004], [.004], tool_rotation_limit_rad=float("nan"), **KW)
