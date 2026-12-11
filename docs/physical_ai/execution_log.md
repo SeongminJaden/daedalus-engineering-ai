@@ -3438,3 +3438,20 @@ local-to-world matrices, with translations in metres. Reading the first
 matrix column for the right jaw reproduced the 37° x-axis difference on
 the archived pair. Omitting the option reproduced the existing measurement
 fields. Use the same command on a corrected export or eligible APP return.
+
+## Alpha-mask visibility target — 2026-12-11 KST
+
+The [fixture generator](../../scripts/prepare_alpha_target.py) constructs a
+one-metre square with two triangles and a 64 × 16 RGBA texture. RGB is white
+throughout. Four equal-width bands carry alpha bytes 0, 127, 128 and 255.
+For local control `alpha-target-001`, we independently read the serialized
+GLB material and decoded the embedded PNG. At the four band centres, a
+cutoff of 0.5 discarded the first two bands and retained the final two.
+The opaque control retained all four under the glTF material rules. These
+are computed material decisions, with no camera or renderer measurement.
+
+The masked input SHA-256 was `8c2f63488aadb1bf978d68057e1dee81f76e3b313630e0f13ff8532b0dcc3c6f`.
+The opaque control was `cb1ebf275ea28f294b106c47bbe534ed4968426ee5b9931a1104519e59ba346d`.
+For the first service test, submit only the masked input. Compare visibility
+at corresponding world positions using the returned UVs, material factor,
+texture alpha and mode. The opaque variant remains a local control.
