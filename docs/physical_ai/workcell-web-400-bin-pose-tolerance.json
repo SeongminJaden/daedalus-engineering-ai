@@ -1,0 +1,321 @@
+{
+  "job": 400,
+  "side_mm": 225.0,
+  "offset_limit_per_axis_mm": 0.5,
+  "yaw_limit_deg": 0.5,
+  "lowest_y_m": 0.79,
+  "source": {
+    "sha256": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+    "enclosing_side_mm": 227.95490317657269,
+    "tested_extreme_poses_per_tray": 8,
+    "trays": [
+      {
+        "nominal_contact_side_mm": 227.99998998641968,
+        "all_poses_clear_by_enclosure": true,
+        "colliding_extreme_poses": []
+      },
+      {
+        "nominal_contact_side_mm": 227.9999887943268,
+        "all_poses_clear_by_enclosure": true,
+        "colliding_extreme_poses": []
+      },
+      {
+        "nominal_contact_side_mm": 227.9999732971192,
+        "all_poses_clear_by_enclosure": true,
+        "colliding_extreme_poses": []
+      },
+      {
+        "nominal_contact_side_mm": 228.0000352859497,
+        "all_poses_clear_by_enclosure": true,
+        "colliding_extreme_poses": []
+      }
+    ]
+  },
+  "export": {
+    "sha256": "89ed5d99dfe970c26dd88b38ea7765fd3dc024348ec39515360fcddfe9d5b7b1",
+    "enclosing_side_mm": 227.95490317657269,
+    "tested_extreme_poses_per_tray": 8,
+    "trays": [
+      {
+        "nominal_contact_side_mm": 227.92444109916687,
+        "all_poses_clear_by_enclosure": false,
+        "colliding_extreme_poses": [
+          {
+            "offset_xz_mm": [
+              -0.5,
+              -0.5
+            ],
+            "yaw_deg": -0.5,
+            "first_contact_y_m": 0.826015293598175
+          },
+          {
+            "offset_xz_mm": [
+              -0.5,
+              0.5
+            ],
+            "yaw_deg": -0.5,
+            "first_contact_y_m": 0.826015293598175
+          },
+          {
+            "offset_xz_mm": [
+              0.5,
+              -0.5
+            ],
+            "yaw_deg": -0.5,
+            "first_contact_y_m": 0.826015293598175
+          },
+          {
+            "offset_xz_mm": [
+              0.5,
+              0.5
+            ],
+            "yaw_deg": -0.5,
+            "first_contact_y_m": 0.826015293598175
+          },
+          {
+            "offset_xz_mm": [
+              -0.5,
+              -0.5
+            ],
+            "yaw_deg": 0.5,
+            "first_contact_y_m": 0.826015293598175
+          },
+          {
+            "offset_xz_mm": [
+              -0.5,
+              0.5
+            ],
+            "yaw_deg": 0.5,
+            "first_contact_y_m": 0.826015293598175
+          },
+          {
+            "offset_xz_mm": [
+              0.5,
+              -0.5
+            ],
+            "yaw_deg": 0.5,
+            "first_contact_y_m": 0.826015293598175
+          },
+          {
+            "offset_xz_mm": [
+              0.5,
+              0.5
+            ],
+            "yaw_deg": 0.5,
+            "first_contact_y_m": 0.826015293598175
+          }
+        ]
+      },
+      {
+        "nominal_contact_side_mm": 227.93482780456543,
+        "all_poses_clear_by_enclosure": false,
+        "colliding_extreme_poses": [
+          {
+            "offset_xz_mm": [
+              -0.5,
+              -0.5
+            ],
+            "yaw_deg": -0.5,
+            "first_contact_y_m": 0.826015293598175
+          },
+          {
+            "offset_xz_mm": [
+              -0.5,
+              0.5
+            ],
+            "yaw_deg": -0.5,
+            "first_contact_y_m": 0.826015293598175
+          },
+          {
+            "offset_xz_mm": [
+              0.5,
+              -0.5
+            ],
+            "yaw_deg": -0.5,
+            "first_contact_y_m": 0.826015293598175
+          },
+          {
+            "offset_xz_mm": [
+              0.5,
+              0.5
+            ],
+            "yaw_deg": -0.5,
+            "first_contact_y_m": 0.826015293598175
+          },
+          {
+            "offset_xz_mm": [
+              -0.5,
+              -0.5
+            ],
+            "yaw_deg": 0.5,
+            "first_contact_y_m": 0.826015293598175
+          },
+          {
+            "offset_xz_mm": [
+              -0.5,
+              0.5
+            ],
+            "yaw_deg": 0.5,
+            "first_contact_y_m": 0.826015293598175
+          },
+          {
+            "offset_xz_mm": [
+              0.5,
+              -0.5
+            ],
+            "yaw_deg": 0.5,
+            "first_contact_y_m": 0.826015293598175
+          },
+          {
+            "offset_xz_mm": [
+              0.5,
+              0.5
+            ],
+            "yaw_deg": 0.5,
+            "first_contact_y_m": 0.826015293598175
+          }
+        ]
+      },
+      {
+        "nominal_contact_side_mm": 227.93482780456543,
+        "all_poses_clear_by_enclosure": false,
+        "colliding_extreme_poses": [
+          {
+            "offset_xz_mm": [
+              -0.5,
+              -0.5
+            ],
+            "yaw_deg": -0.5,
+            "first_contact_y_m": 0.826015293598175
+          },
+          {
+            "offset_xz_mm": [
+              -0.5,
+              0.5
+            ],
+            "yaw_deg": -0.5,
+            "first_contact_y_m": 0.826015293598175
+          },
+          {
+            "offset_xz_mm": [
+              0.5,
+              -0.5
+            ],
+            "yaw_deg": -0.5,
+            "first_contact_y_m": 0.826015293598175
+          },
+          {
+            "offset_xz_mm": [
+              0.5,
+              0.5
+            ],
+            "yaw_deg": -0.5,
+            "first_contact_y_m": 0.826015293598175
+          },
+          {
+            "offset_xz_mm": [
+              -0.5,
+              -0.5
+            ],
+            "yaw_deg": 0.5,
+            "first_contact_y_m": 0.826015293598175
+          },
+          {
+            "offset_xz_mm": [
+              -0.5,
+              0.5
+            ],
+            "yaw_deg": 0.5,
+            "first_contact_y_m": 0.826015293598175
+          },
+          {
+            "offset_xz_mm": [
+              0.5,
+              -0.5
+            ],
+            "yaw_deg": 0.5,
+            "first_contact_y_m": 0.826015293598175
+          },
+          {
+            "offset_xz_mm": [
+              0.5,
+              0.5
+            ],
+            "yaw_deg": 0.5,
+            "first_contact_y_m": 0.826015293598175
+          }
+        ]
+      },
+      {
+        "nominal_contact_side_mm": 227.93482780456543,
+        "all_poses_clear_by_enclosure": false,
+        "colliding_extreme_poses": [
+          {
+            "offset_xz_mm": [
+              -0.5,
+              -0.5
+            ],
+            "yaw_deg": -0.5,
+            "first_contact_y_m": 0.826015293598175
+          },
+          {
+            "offset_xz_mm": [
+              -0.5,
+              0.5
+            ],
+            "yaw_deg": -0.5,
+            "first_contact_y_m": 0.826015293598175
+          },
+          {
+            "offset_xz_mm": [
+              0.5,
+              -0.5
+            ],
+            "yaw_deg": -0.5,
+            "first_contact_y_m": 0.826015293598175
+          },
+          {
+            "offset_xz_mm": [
+              0.5,
+              0.5
+            ],
+            "yaw_deg": -0.5,
+            "first_contact_y_m": 0.826015293598175
+          },
+          {
+            "offset_xz_mm": [
+              -0.5,
+              -0.5
+            ],
+            "yaw_deg": 0.5,
+            "first_contact_y_m": 0.826015293598175
+          },
+          {
+            "offset_xz_mm": [
+              -0.5,
+              0.5
+            ],
+            "yaw_deg": 0.5,
+            "first_contact_y_m": 0.826015293598175
+          },
+          {
+            "offset_xz_mm": [
+              0.5,
+              -0.5
+            ],
+            "yaw_deg": 0.5,
+            "first_contact_y_m": 0.826015293598175
+          },
+          {
+            "offset_xz_mm": [
+              0.5,
+              0.5
+            ],
+            "yaw_deg": 0.5,
+            "first_contact_y_m": 0.826015293598175
+          }
+        ]
+      }
+    ]
+  }
+}

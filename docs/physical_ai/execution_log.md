@@ -4562,3 +4562,52 @@ tray. In the ideal source the contact side fell to 227.603 mm. A second,
 barycentric linear-program formulation reproduced all 24 continuous yaw
 measurements within 1e-7 mm. [Comparison by yaw](workcell-web-400-bin-yaw.json).
 The ten manual reports remained New with no replies. The balance was 58 credits.
+
+## Lateral alignment of the 227.930 mm square at zero yaw in job 400
+
+Bin 0 admitted the square after shifting its centre **5.653 µm toward −X
+and 0.482 µm toward −Z**. Its minimum clearance per side over the entire
+descent to Y = 790 mm was 2.873 µm in the maximum-coordinate norm. In
+particular, any further centre perturbation with both coordinate changes
+strictly smaller than this margin still leaves the square clear. The
+other three bins retained 2.896 µm at their verified offsets.
+
+| WEB bin | Verified X offset (µm) | Verified Z offset (µm) | Clearance per side (µm) |
+| ---: | ---: | ---: | ---: |
+| 0 | −5.653 | −0.482 | 2.873 |
+| 1 | +28.512 | −0.482 | 2.896 |
+| 2 | +22.405 | −0.482 | 2.896 |
+| 3 | +16.277 | −0.482 | 2.896 |
+
+We searched within ±1 mm of each source centre. At Y = 805 mm, four
+surface points on the original X and Z centre lines bounded the offsets
+of any clear square, since that entire search domain keeps each point
+within the perpendicular span of the square. Bin 0 required X between
+−8.526 and −2.779 µm and Z between −3.377 and +2.414 µm. Endpoint
+contact is excluded for a strictly clear fit. We selected the midpoint of
+each interval and checked all clipped triangles over the full descent.
+The measured clearance equalled the limiting wall-pair bound to within
+1e-7 mm in every bin. These are achievable offsets in an ideal mesh.
+They do not establish positioning repeatability on a physical robot.
+
+Run `python -m scripts.recenter_bin_rim SOURCE.glb EXPORT.glb`.
+The [position and clearance record](workcell-web-400-bin-recenter.json)
+includes the input digests, interval bounds and limiting triangle for each
+fit. An independent face-wise linear program reproduced all eight margins.
+A translated-wall control recovered a known 0.8 mm offset, and a 227 mm
+opening excluded the square over the search domain. No WEB credits were used.
+
+### WEB 400 placement tolerance and Daedalus return timing
+
+A 225 mm square with ±0.5 mm per-axis translation and ±0.5° yaw cleared
+all source trays over the continuous error envelope. On the export all
+32 tray/endpoint combinations contacted the descending square. Independent
+barycentric linear feasibility checks matched all 64 source/export
+classifications. These offline controls used the existing job 400 meshes.
+The issue list showed ten New reports, no replies and 58 remaining credits.
+
+The manipulator timing CLI now accepts an independent return duration.
+With a 3 kg outbound load over 1.5 s, the unloaded 1 s return exceeded
+the shoulder's 1 rad/s speed rating at 1.5 rad/s. Extending the return
+to 2 s reduced that peak to 0.75 rad/s and passed all modelled checks
+in the documented example.

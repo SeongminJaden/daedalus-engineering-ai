@@ -267,3 +267,15 @@ require measurement before using this comparison for an insertion decision.
 
 Run `python -m scripts.measure_bin_yaw_clearance SOURCE.glb EXPORT.glb`
 to reproduce the [per-tray yaw measurements](workcell-web-400-bin-yaw.json).
+
+For a 225 mm square with placement errors of up to 0.5 mm in X and Z and
+0.5° in yaw, the swept horizontal footprint fits inside a centred
+227.954903 mm square. This follows from the rotated width
+`225 × (cos 0.5° + sin 0.5°)` plus 1 mm for translation. All four source
+openings exceeded that width throughout descent to Y = 790 mm. On the
+export, direct triangle intersections confirmed contact in every tray at
+each of the eight extreme combinations. This establishes a loss of the
+source placement tolerance for this synthetic tool. It does not estimate
+a collision probability. Run
+`python -m scripts.measure_bin_pose_tolerance SOURCE.glb EXPORT.glb` to
+reproduce the [pose witnesses](workcell-web-400-bin-pose-tolerance.json).
