@@ -3951,11 +3951,11 @@ through the rollers and cable bundle even if output node names change.
 We submitted the verified workcell once with the job 398 settings.
 Jobs reported 81 seconds. The quote and actual charge both matched
 67 − 3 = 64 credits. The downloaded GLB measured 460,556 bytes with
-50,656 triangles and 114 geometry nodes, down from 1,220,000 bytes,
+50,656 triangles and 103 mesh-bearing glTF nodes, down from 1,220,000 bytes,
 167,370 triangles and 147 geometry nodes. Node counts alone cannot
 identify a missing part. [Digests, sections and detections](workcell-web-400.json)
 
-The tag retained two faces. All 114 output meshes referenced 1 × 1 base
+The tag retained two faces. All 114 output primitives referenced 1 × 1 base
 colour images, including the tag that originally carried 160 × 160 pixels.
 Using the frozen overhead camera after Draco decoding, ID 17 disappeared
 in all five readable source views. We excluded the 16 px reference.
@@ -3984,3 +3984,41 @@ My Page confirmed the job 400 mixed-scene report. The form listed
 engine-job-400.log automatically. All nine manual reports showed New with
 empty replies. Twelve WEB jobs have completed. Next isolate the material
 mix with a smaller scene before increasing load. Do not resubmit job 400.
+
+## WEB job 402 — marker and support — 2026-12-11 KST
+
+The [raw GLB audit](../../core/texture_audit.py) corrected the job 400
+count. Its 103 mesh-bearing nodes referenced 103 mesh definitions with
+114 primitives. Trimesh expanded these into 114 geometry nodes. All 114
+primitives bound a UV set and referenced one of three 1 × 1 images.
+The earlier issue description counted decoded geometries.
+
+We extracted only the vertex-coloured support and UV marker from the
+original scene with `python scripts/isolate_workcell_marker.py workcell.glb mixed.glb`.
+Vertex positions, faces, transforms, marker UVs and pixels matched the
+workcell. The optional `--plain` input stayed local. Both sources decoded
+at 128, 64, 48 and 32 px in the frozen overhead camera. The two smaller
+views were excluded. Only mixed.glb entered WEB with the job 400 settings.
+The job took 49 seconds and cost three credits as quoted (64 to 61).
+
+Both files contained 14 triangles. File size rose from 2,900 to 3,064
+bytes. The two primitives shared a 23 × 27 atlas. The tag spanned only
+0.4432 by 0.3645 in UV coordinates, about 10.2 by 9.8 texels including
+the white margin. None of the four readable views retained ID 17.
+
+For a local intervention we matched the four tag vertices by nearest
+source position (unique matches within 35 µm) and restored their UVs
+and the 160 × 160 image. Both meshes retained identical decoded vertices
+and faces and the plate retained its atlas. Recognition returned in all
+four eligible views. [Image bindings and detections](marker-web-402.json)
+
+![Source at 128 px](marker-402-mixed.png)
+![WEB return at 128 px](marker-402-returned.png)
+![Local restoration at 128 px](marker-402-restored.png)
+
+The two-object scene reproduces recognition loss without reproducing
+the single-texel output. It does not isolate vertex colour as the cause.
+Keep this evidence with job 400. No duplicate issue was submitted.
+All nine reports were New without replies. Thirteen jobs have completed.
+Next test the role of sampling density offline against the same camera
+before committing credits to a matched encoding control.

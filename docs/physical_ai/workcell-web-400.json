@@ -837,12 +837,15 @@
           9.996966251718325,
           9.996966251718325
         ]
-      }
+      },
+      "decoded_geometry_nodes": 147,
+      "mesh_definitions": 147,
+      "primitives": 147
     },
     "export": {
       "bytes": 460556,
       "sha256": "89ed5d99dfe970c26dd88b38ea7765fd3dc024348ec39515360fcddfe9d5b7b1",
-      "nodes": 114,
+      "nodes": 103,
       "triangles": 50656,
       "bounds": [
         [
@@ -1671,7 +1674,10 @@
           9.65565838933735,
           9.704253166010538
         ]
-      }
+      },
+      "decoded_geometry_nodes": 114,
+      "mesh_definitions": 103,
+      "primitives": 114
     }
   },
   "source_views": {

@@ -441,6 +441,7 @@ Each row compares one synthetic source asset with one downloaded GLB. The jobs u
 | [Material spheres · 396](docs/physical_ai/execution_log.md#web-job-396--loss-of-metallic-and-roughness-factors--2026-12-11-kst) | Four distinct materials acquired identical metallic and roughness factors. Restoring those factors reduced smooth-metal mean absolute RGB error from 90.579 to 0.110 in a fixed simulated view. |
 | [AprilTag · 398](docs/physical_ai/fiducial-web-398.json) | All four readable reference views retained ID 17. Corner RMS displacement ranged from 1.50 to 2.29 pixels. Two additional views were readable only after optimization. |
 | [Industrial workcell · 400](docs/physical_ai/workcell-web-400.json) | The marker texture fell to 1 × 1 and all five readable views lost ID 17. The minimum sampled roller gap fell from 10.000 to 9.830 mm. [Paired views and section protocol](docs/physical_ai/execution_log.md#web-job-400--industrial-workcell--2026-12-11-kst) |
+| [Marker and support · 402](docs/physical_ai/marker-web-402.json) | With just 14 triangles, the tag and plate shared a 23 × 27 atlas. Recognition fell from four views to zero. Restoring only the tag image and UVs recovered all four. [Camera comparison](docs/physical_ai/execution_log.md#web-job-402--marker-and-support--2026-12-11-kst) |
 
 ### Local CAD controls
 

@@ -1,0 +1,701 @@
+{
+  "job": 402,
+  "elapsed_seconds": 49,
+  "credits_before": 64,
+  "credits_after": 61,
+  "preset": "Modeled Asset / Real-time Render",
+  "mixed": {
+    "bytes": 2900,
+    "audit": {
+      "sha256": "05b8e52932819fa8b2e8b4e015b0ba92016deee332eadb25583fb25deb95f82b",
+      "mesh_count": 2,
+      "primitive_count": 2,
+      "draco_count": 0,
+      "color_0_count": 1,
+      "base_color_texture_count": 1,
+      "mixed_scene": true,
+      "mixed_primitive_count": 0,
+      "missing_uv_count": 0,
+      "one_pixel_count": 0,
+      "unresolved_count": 0,
+      "primitives": [
+        {
+          "mesh": 0,
+          "primitive": 0,
+          "name": "plate",
+          "color_0": true,
+          "draco": false
+        },
+        {
+          "mesh": 1,
+          "primitive": 0,
+          "name": "tag17",
+          "color_0": false,
+          "draco": false,
+          "image": 0,
+          "resolution_px": [
+            160,
+            160
+          ],
+          "uv": "TEXCOORD_0",
+          "uv_bound": true
+        }
+      ]
+    },
+    "views": {
+      "128": {
+        "ids": [
+          17
+        ],
+        "mirrored_ids": [],
+        "corners_px": [
+          [
+            64.0,
+            64.0
+          ],
+          [
+            191.0,
+            64.0
+          ],
+          [
+            191.0,
+            191.0
+          ],
+          [
+            63.0,
+            191.0
+          ]
+        ]
+      },
+      "64": {
+        "ids": [
+          17
+        ],
+        "mirrored_ids": [],
+        "corners_px": [
+          [
+            95.0,
+            93.0
+          ],
+          [
+            160.0,
+            97.0
+          ],
+          [
+            159.0,
+            159.0
+          ],
+          [
+            96.0,
+            159.0
+          ]
+        ]
+      },
+      "48": {
+        "ids": [
+          17
+        ],
+        "mirrored_ids": [],
+        "corners_px": [
+          [
+            104.0,
+            104.0
+          ],
+          [
+            151.0,
+            104.0
+          ],
+          [
+            150.0,
+            152.0
+          ],
+          [
+            103.0,
+            153.0
+          ]
+        ]
+      },
+      "32": {
+        "ids": [
+          17
+        ],
+        "mirrored_ids": [],
+        "corners_px": [
+          [
+            112.0,
+            112.0
+          ],
+          [
+            142.0,
+            111.0
+          ],
+          [
+            144.0,
+            143.0
+          ],
+          [
+            113.0,
+            144.0
+          ]
+        ]
+      },
+      "24": {
+        "ids": [],
+        "mirrored_ids": []
+      },
+      "16": {
+        "ids": [],
+        "mirrored_ids": []
+      }
+    }
+  },
+  "returned": {
+    "bytes": 3064,
+    "audit": {
+      "sha256": "3740c3c90acc4b786008e1eb4ef1511826ba7efc3409317d6bf857f12341bf3f",
+      "mesh_count": 2,
+      "primitive_count": 2,
+      "draco_count": 2,
+      "color_0_count": 0,
+      "base_color_texture_count": 2,
+      "mixed_scene": false,
+      "mixed_primitive_count": 0,
+      "missing_uv_count": 0,
+      "one_pixel_count": 0,
+      "unresolved_count": 0,
+      "primitives": [
+        {
+          "mesh": 0,
+          "primitive": 0,
+          "name": "tag17",
+          "color_0": false,
+          "draco": true,
+          "image": 0,
+          "resolution_px": [
+            23,
+            27
+          ],
+          "uv": "TEXCOORD_0",
+          "uv_bound": true
+        },
+        {
+          "mesh": 1,
+          "primitive": 0,
+          "name": "plate",
+          "color_0": false,
+          "draco": true,
+          "image": 0,
+          "resolution_px": [
+            23,
+            27
+          ],
+          "uv": "TEXCOORD_0",
+          "uv_bound": true
+        }
+      ]
+    },
+    "views": {
+      "128": {
+        "ids": [],
+        "mirrored_ids": []
+      },
+      "64": {
+        "ids": [],
+        "mirrored_ids": []
+      },
+      "48": {
+        "ids": [],
+        "mirrored_ids": []
+      },
+      "32": {
+        "ids": [],
+        "mirrored_ids": []
+      },
+      "24": {
+        "ids": [],
+        "mirrored_ids": []
+      },
+      "16": {
+        "ids": [],
+        "mirrored_ids": []
+      }
+    },
+    "metrics": {
+      "expected_id": 17,
+      "total_views": 6,
+      "eligible_views": 4,
+      "eligible_rate": 0.6666666666666666,
+      "retention_rate": 0.0,
+      "counts": {
+        "retained": 0,
+        "missed": 4,
+        "wrong_id": 0,
+        "multiple": 0,
+        "excluded_source": 2
+      },
+      "views": {
+        "128": {
+          "source_ids": [
+            17
+          ],
+          "observed_ids": [],
+          "outcome": "missed"
+        },
+        "64": {
+          "source_ids": [
+            17
+          ],
+          "observed_ids": [],
+          "outcome": "missed"
+        },
+        "48": {
+          "source_ids": [
+            17
+          ],
+          "observed_ids": [],
+          "outcome": "missed"
+        },
+        "32": {
+          "source_ids": [
+            17
+          ],
+          "observed_ids": [],
+          "outcome": "missed"
+        },
+        "24": {
+          "source_ids": [],
+          "observed_ids": [],
+          "outcome": "excluded_source"
+        },
+        "16": {
+          "source_ids": [],
+          "observed_ids": [],
+          "outcome": "excluded_source"
+        }
+      }
+    }
+  },
+  "restored": {
+    "bytes": 5064,
+    "audit": {
+      "sha256": "7e4f93752f45666cb2e3bab42d2f3ca17756a34662a247908d9a3e7d3ec11ccc",
+      "mesh_count": 2,
+      "primitive_count": 2,
+      "draco_count": 0,
+      "color_0_count": 0,
+      "base_color_texture_count": 2,
+      "mixed_scene": false,
+      "mixed_primitive_count": 0,
+      "missing_uv_count": 0,
+      "one_pixel_count": 0,
+      "unresolved_count": 0,
+      "primitives": [
+        {
+          "mesh": 0,
+          "primitive": 0,
+          "name": "tag17",
+          "color_0": false,
+          "draco": false,
+          "image": 0,
+          "resolution_px": [
+            160,
+            160
+          ],
+          "uv": "TEXCOORD_0",
+          "uv_bound": true
+        },
+        {
+          "mesh": 1,
+          "primitive": 0,
+          "name": "plate",
+          "color_0": false,
+          "draco": false,
+          "image": 1,
+          "resolution_px": [
+            23,
+            27
+          ],
+          "uv": "TEXCOORD_0",
+          "uv_bound": true
+        }
+      ]
+    },
+    "views": {
+      "128": {
+        "ids": [
+          17
+        ],
+        "mirrored_ids": [],
+        "corners_px": [
+          [
+            64.0,
+            64.0
+          ],
+          [
+            191.0,
+            64.0
+          ],
+          [
+            191.0,
+            191.0
+          ],
+          [
+            64.0,
+            191.0
+          ]
+        ]
+      },
+      "64": {
+        "ids": [
+          17
+        ],
+        "mirrored_ids": [],
+        "corners_px": [
+          [
+            96.0,
+            96.0
+          ],
+          [
+            159.0,
+            96.0
+          ],
+          [
+            159.0,
+            159.0
+          ],
+          [
+            96.0,
+            159.0
+          ]
+        ]
+      },
+      "48": {
+        "ids": [
+          17
+        ],
+        "mirrored_ids": [],
+        "corners_px": [
+          [
+            104.0,
+            104.0
+          ],
+          [
+            151.0,
+            104.0
+          ],
+          [
+            151.0,
+            151.0
+          ],
+          [
+            104.0,
+            151.0
+          ]
+        ]
+      },
+      "32": {
+        "ids": [
+          17
+        ],
+        "mirrored_ids": [],
+        "corners_px": [
+          [
+            112.0,
+            112.0
+          ],
+          [
+            143.0,
+            112.0
+          ],
+          [
+            143.0,
+            143.0
+          ],
+          [
+            112.0,
+            143.0
+          ]
+        ]
+      },
+      "24": {
+        "ids": [
+          17
+        ],
+        "mirrored_ids": [],
+        "corners_px": [
+          [
+            116.0,
+            116.0
+          ],
+          [
+            139.0,
+            116.0
+          ],
+          [
+            139.0,
+            139.0
+          ],
+          [
+            116.0,
+            139.0
+          ]
+        ]
+      },
+      "16": {
+        "ids": [
+          17
+        ],
+        "mirrored_ids": [],
+        "corners_px": [
+          [
+            120.0,
+            120.0
+          ],
+          [
+            135.0,
+            120.0
+          ],
+          [
+            135.0,
+            135.0
+          ],
+          [
+            120.0,
+            135.0
+          ]
+        ]
+      }
+    },
+    "metrics": {
+      "expected_id": 17,
+      "total_views": 6,
+      "eligible_views": 4,
+      "eligible_rate": 0.6666666666666666,
+      "retention_rate": 1.0,
+      "counts": {
+        "retained": 4,
+        "missed": 0,
+        "wrong_id": 0,
+        "multiple": 0,
+        "excluded_source": 2
+      },
+      "views": {
+        "128": {
+          "source_ids": [
+            17
+          ],
+          "observed_ids": [
+            17
+          ],
+          "outcome": "retained",
+          "center_shift_px": [
+            0.25,
+            0.0
+          ],
+          "corner_rms_px": 0.5
+        },
+        "64": {
+          "source_ids": [
+            17
+          ],
+          "observed_ids": [
+            17
+          ],
+          "outcome": "retained",
+          "center_shift_px": [
+            0.0,
+            0.5
+          ],
+          "corner_rms_px": 1.7320508075688772
+        },
+        "48": {
+          "source_ids": [
+            17
+          ],
+          "observed_ids": [
+            17
+          ],
+          "outcome": "retained",
+          "center_shift_px": [
+            0.5,
+            -0.75
+          ],
+          "corner_rms_px": 1.3228756555322954
+        },
+        "32": {
+          "source_ids": [
+            17
+          ],
+          "observed_ids": [
+            17
+          ],
+          "outcome": "retained",
+          "center_shift_px": [
+            -0.25,
+            0.0
+          ],
+          "corner_rms_px": 1.118033988749895
+        },
+        "24": {
+          "source_ids": [],
+          "observed_ids": [
+            17
+          ],
+          "outcome": "excluded_source"
+        },
+        "16": {
+          "source_ids": [],
+          "observed_ids": [
+            17
+          ],
+          "outcome": "excluded_source"
+        }
+      }
+    }
+  },
+  "plain": {
+    "bytes": 2668,
+    "audit": {
+      "sha256": "b132f544721fee359dd07f144344ae6a88166e2038647f9eb7fcbb8df515d17b",
+      "mesh_count": 2,
+      "primitive_count": 2,
+      "draco_count": 0,
+      "color_0_count": 0,
+      "base_color_texture_count": 1,
+      "mixed_scene": false,
+      "mixed_primitive_count": 0,
+      "missing_uv_count": 0,
+      "one_pixel_count": 0,
+      "unresolved_count": 0,
+      "primitives": [
+        {
+          "mesh": 0,
+          "primitive": 0,
+          "name": "plate",
+          "color_0": false,
+          "draco": false
+        },
+        {
+          "mesh": 1,
+          "primitive": 0,
+          "name": "tag17",
+          "color_0": false,
+          "draco": false,
+          "image": 0,
+          "resolution_px": [
+            160,
+            160
+          ],
+          "uv": "TEXCOORD_0",
+          "uv_bound": true
+        }
+      ]
+    },
+    "views": {
+      "128": {
+        "ids": [
+          17
+        ],
+        "mirrored_ids": [],
+        "corners_px": [
+          [
+            64.0,
+            64.0
+          ],
+          [
+            191.0,
+            64.0
+          ],
+          [
+            191.0,
+            191.0
+          ],
+          [
+            63.0,
+            191.0
+          ]
+        ]
+      },
+      "64": {
+        "ids": [
+          17
+        ],
+        "mirrored_ids": [],
+        "corners_px": [
+          [
+            95.0,
+            93.0
+          ],
+          [
+            160.0,
+            97.0
+          ],
+          [
+            159.0,
+            159.0
+          ],
+          [
+            96.0,
+            159.0
+          ]
+        ]
+      },
+      "48": {
+        "ids": [
+          17
+        ],
+        "mirrored_ids": [],
+        "corners_px": [
+          [
+            104.0,
+            104.0
+          ],
+          [
+            151.0,
+            104.0
+          ],
+          [
+            150.0,
+            152.0
+          ],
+          [
+            103.0,
+            153.0
+          ]
+        ]
+      },
+      "32": {
+        "ids": [
+          17
+        ],
+        "mirrored_ids": [],
+        "corners_px": [
+          [
+            112.0,
+            112.0
+          ],
+          [
+            142.0,
+            111.0
+          ],
+          [
+            144.0,
+            143.0
+          ],
+          [
+            113.0,
+            144.0
+          ]
+        ]
+      },
+      "24": {
+        "ids": [],
+        "mirrored_ids": []
+      },
+      "16": {
+        "ids": [],
+        "mirrored_ids": []
+      }
+    }
+  }
+}
