@@ -198,7 +198,7 @@ def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, 
                  root_tension_limit_pa=None, root_compression_limit_pa=None,
                  buckling_k_factors=None, buckling_min_factor=None, buckling_model="euler",
                  column_compressive_yield_pa=None, plate_buckling_k=None, plate_proportional_limit_pa=None,
-                 include_joint_requirements=False, required_reserve_kg=0., link_mass_budget_kg=None,
+                 include_joint_requirements=False, report_holding_torques=False, required_reserve_kg=0., link_mass_budget_kg=None,
                  selection_objective="min-mass"):
     """Compare catalog pairs at fixed outer dimensions, payload, tool and sampled poses."""
     if selection_objective not in ("min-mass", "min-worst-displacement"):
@@ -296,7 +296,7 @@ def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, 
                         report_tube_torsion=evaluate_torsion or plate_buckling_k is not None,
                         candidate_capacity_check=(displacement_model, tool_limit_m) if include_joint_requirements else None,
                         candidate_root_stress_limit_pa=stress_limit_pa if include_joint_requirements else None,
-                        root_normal_limits=normal_limits)
+                        root_normal_limits=normal_limits, report_holding_torques=report_holding_torques)
         design = sample["candidate"]
         stresses = design["beam_peaks"]
         governing = max(stresses, key=lambda link: stresses[link]["root_normal_stress_pa"])
@@ -323,6 +323,8 @@ def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, 
             row["root_normal_"+mode] = dict(signed_pa=value, demand_pa=demand, pose=name, link=link, corner=corner,
                                             spare_pa=limit-demand, passes=demand <= limit)
             row["passes"] = row["passes"] and demand <= limit
+        if report_holding_torques:
+            row["holding_torques_nm"] = design["holding_torques_nm"]
         if include_joint_requirements:
             row["joint_requirements"] = design["joint_requirements"]
             row["combined_payload_bounds"] = design["combined_payload_interval"]

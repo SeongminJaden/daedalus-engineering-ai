@@ -103,7 +103,7 @@ def screen(limits_nm, target_kg=SPEC.payload_kg, margin=SPEC.torque_margin, *,
            tool_mass_kg=0.0, tool_com_m=(0.0, 0.0, 0.0), payload_com_m=(0., 0., 0.),
            waypoints=None, interior_samples=0, section_overrides=None, joint_stiffness_nm_rad=None,
            tool_displacement_limit_m=None, report_tube_torsion=False, candidate_capacity_check=None, candidate_root_stress_limit_pa=None,
-           root_normal_limits=None):
+           root_normal_limits=None, report_holding_torques=False):
     """Screen the reference arm and optionally one combination of link sections.
 
     report_tube_torsion adds a separate forward response for the wall selector.
@@ -123,16 +123,16 @@ def screen(limits_nm, target_kg=SPEC.payload_kg, margin=SPEC.torque_margin, *,
     material = get_material(arm.material_id)
     density = material.density_kg_m3
 
-    def evaluate(design, capacity_check=None):
+    def evaluate(design, capacity_check=None, signed_torques=False):
         envelope = static_payload_envelope(
             design, poses, limits, density, margin=margin, target_kg=target_kg,
             tool_mass_kg=tool_mass_kg, tool_com_m=tool_com_m, payload_com_m=payload_com_m)
         record = dict(link_mass_kg=design.total_mass_kg(density), **asdict(envelope),
                       target_within_static_limits=envelope.accepts(target_kg))
-        if section_overrides is not None or joint_stiffness_nm_rad is not None or report_tube_torsion or root_normal_limits:
+        if section_overrides is not None or joint_stiffness_nm_rad is not None or report_tube_torsion or root_normal_limits or signed_torques:
             record.update(beam_response(design, poses, material, target_kg, tool_mass_kg, tool_com_m,
                                         joint_stiffness_nm_rad, tube_torsion=report_tube_torsion, root_corners=bool(root_normal_limits),
-                                        payload_com_m=payload_com_m))
+                                        payload_com_m=payload_com_m, report_holding_torques=signed_torques))
         if tool_displacement_limit_m is not None:
             sizing = stiffness_scale_interval(record["tool_bending"]["poses"],
                                              record["tool_with_joint_compliance"]["poses"],
@@ -186,12 +186,12 @@ def screen(limits_nm, target_kg=SPEC.payload_kg, margin=SPEC.torque_margin, *,
     if tool_displacement_limit_m is not None:
         report["tool_displacement_limit_m"] = tool_displacement_limit_m
     if section_overrides is None:
-        return {**report, **evaluate(arm, candidate_capacity_check)}
+        return {**report, **evaluate(arm, candidate_capacity_check, report_holding_torques)}
 
     changes = _section_changes(sections, section_overrides)
     candidate_arm = build_arm(sections | section_overrides)
     baseline = evaluate(arm)
-    candidate = evaluate(candidate_arm, candidate_capacity_check)
+    candidate = evaluate(candidate_arm, candidate_capacity_check, report_holding_torques)
     before, after = baseline["max_payload_kg"], candidate["max_payload_kg"]
     required = {row["joint"]: row["required_nm"] for row in baseline["joint_requirements"]}
     return dict(**report, sections=changes, baseline=baseline, candidate=candidate,

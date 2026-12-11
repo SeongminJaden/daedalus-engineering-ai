@@ -172,7 +172,7 @@ def single_joint_intervals(bending, compliance, stiffness, limit_m):
 
 def beam_response(arm, poses, material, target_kg, tool_mass_kg, tool_com_m,
                   joint_stiffness_nm_rad=None, *, include_link_weight=True, tube_torsion=False, root_corners=False,
-                  payload_com_m=(0., 0., 0.)):
+                  payload_com_m=(0., 0., 0.), report_holding_torques=False):
     """Sample gravity loads in the six-axis arm using its rigid forward kinematics."""
     gravity = gravity_vector()
     members = [arm.link(j.child) for j in arm.ordered_joints()]
@@ -182,6 +182,7 @@ def beam_response(arm, poses, material, target_kg, tool_mass_kg, tool_com_m,
     tool_samples = {}
     torsion_samples = {}
     corner_samples = {}
+    torque_samples = {}
     combined = {}
     if joint_stiffness_nm_rad is not None:
         stiffness = np.asarray(joint_stiffness_nm_rad, dtype=float)
@@ -276,7 +277,7 @@ def beam_response(arm, poses, material, target_kg, tool_mass_kg, tool_com_m,
             total_world_m=total.tolist(), displacement_tool_m=(pose.tool[:3, :3].T @ total).tolist(),
             magnitude_m=magnitude, rotation_world_rad=tool_rotation.tolist(),
             rotation_tool_rad=(pose.tool[:3, :3].T @ tool_rotation).tolist())
-        if joint_stiffness_nm_rad is not None:
+        if joint_stiffness_nm_rad is not None or report_holding_torques:
             # Holding torque opposes gravity. Passive twist follows the load.
             holding = joint_torques(arm, q, density, include_gravity=include_link_weight)
             if target_kg:
@@ -284,6 +285,9 @@ def beam_response(arm, poses, material, target_kg, tool_mass_kg, tool_com_m,
             if tool_mass_kg:
                 tool_com = transform_point(pose.tool, tool_com_m)
                 holding -= position_jacobian(arm, q, point_world=tool_com).T @ (tool_mass_kg * gravity)
+            if report_holding_torques:
+                torque_samples[pose_name] = {j.name:float(t) for j,t in zip(arm.actuated_joints(),holding,strict=True)}
+        if joint_stiffness_nm_rad is not None:
             twists = -holding / stiffness
             jac = geometric_jacobian(arm, q)
             contributions = (jac[:3] * twists).T
@@ -314,6 +318,8 @@ def beam_response(arm, poses, material, target_kg, tool_mass_kg, tool_com_m,
     peak_pose = max(tool_samples, key=lambda key: tool_samples[key]["magnitude_m"])
     result = dict(beam_peaks=peaks, tool_bending=dict(
         poses=tool_samples, peak_pose=peak_pose, peak_m=tool_samples[peak_pose]["magnitude_m"]))
+    if report_holding_torques:
+        result["holding_torques_nm"] = torque_samples
     if root_corners:
         result["root_corner_stresses_pa"] = corner_samples
     if combined:

@@ -5720,3 +5720,25 @@ with both walls undersized at the forward centre. Torsional shear instead
 peaked at 0.136959 MPa with the lateral centre and only the forearm
 undersized. All three values are static estimates at the specified cases.
 [Reproduction and margin definitions](../../core/assembly/README.md#structural-headroom-for-the-common-stock).
+
+### Jobs 400 and 405 · backing surface changes the inspection outcome
+
+The frozen job 400 threshold detected both intact pins on the job 405
+source above a 762 mm backing plane and neither above a 763 mm plane.
+Both pins remained visible. The removed-pin controls and returned roller
+remained negative at every tested height. Direct casts against explicit
+backing meshes reproduced all 36 scores. These are local, simulated
+interventions on archived geometry. The official WEB guide still requests
+an authorized GLB and a credit check. My Page listed eleven New reports,
+eleven empty replies and 52 credits. No service job or report was submitted.
+[Cross-job comparison](dataset.md#transfer-to-the-isolated-roller-with-a-known-background).
+
+### Robot design · signed joint holding torque across load cases
+
+For 4/3 mm nominal walls, the 3.2 kg forward load in the extended pose
+required 34.725 N·m at the shoulder after applying the 1.3 design margin,
+leaving 5.275 N·m against the illustrative 40 N·m output rating. Wrist
+roll changed sign across load cases, from −0.628 to +2.511 N·m before
+applying the margin. The exported evidence retains the separate witnesses
+for each extreme. These are static gravity estimates at sampled poses.
+[Load cases and reproduction](../../core/assembly/README.md#signed-joint-holding-torque-across-payload-locations).

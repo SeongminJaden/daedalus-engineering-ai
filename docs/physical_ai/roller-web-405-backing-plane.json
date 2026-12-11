@@ -1,0 +1,150 @@
+{
+  "calibration_job": 400,
+  "geometry_job": 405,
+  "sha256": {
+    "source": "4f8a07c2ae0656a8a4ebd7315a0e7b05f18fa99ae37313571ad0cccb05a3f556",
+    "export": "fcb4e96fe9828b30c1cf55dfd258e7fdd604b9d21d84a474b40a70612dbd7111"
+  },
+  "threshold_mm": 22.753388771852514,
+  "pitch_mm": 0.5,
+  "shape_rows_cols": [
+    32,
+    48
+  ],
+  "backing_plane_world_y_mm": [
+    740,
+    760,
+    762,
+    763,
+    765,
+    775
+  ],
+  "sites": [
+    {
+      "site": "pin-12-0",
+      "condition": "source",
+      "no_hit_pixels": 240,
+      "relief_mm": [
+        45.506801894944715,
+        25.506801894944697,
+        23.506801894944694,
+        22.506801894944694,
+        20.506801894944694,
+        10.506801894944683
+      ],
+      "predicted_present": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "site": "pin-12-0",
+      "condition": "removed",
+      "no_hit_pixels": 480,
+      "relief_mm": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "predicted_present": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "site": "pin-12-0",
+      "condition": "export",
+      "no_hit_pixels": 480,
+      "relief_mm": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "predicted_present": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "site": "pin-12-1",
+      "condition": "source",
+      "no_hit_pixels": 240,
+      "relief_mm": [
+        45.506801894944715,
+        25.506801894944697,
+        23.506801894944694,
+        22.506801894944694,
+        20.506801894944694,
+        10.506801894944683
+      ],
+      "predicted_present": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "site": "pin-12-1",
+      "condition": "removed",
+      "no_hit_pixels": 480,
+      "relief_mm": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "predicted_present": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "site": "pin-12-1",
+      "condition": "export",
+      "no_hit_pixels": 480,
+      "relief_mm": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "predicted_present": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    }
+  ]
+}

@@ -1659,3 +1659,28 @@ with modeled capacity in newtons; root plate compression uses pascals. These
 buckling margins require an applicable compressed member or face. A wholly
 unloaded check has no governing compression margin. Each spare applies to its
 reported quantity and does not represent additional payload in kilograms.
+
+#### Signed joint holding torque across payload locations
+
+`selected.holding_torque_envelope` reports the minimum and maximum signed
+actuator holding torque (N·m) over all named payload centers, poses, target
+and reserve loads, and manufacturing endpoints. Each extreme retains its own
+witness. `required_nm` is the absolute peak multiplied by the configured
+torque margin; `spare_nm` is the joint output rating minus that requirement.
+Signs follow the positive joint axes in the URDF. Static gravity loads are
+included. Drive friction, commanded accelerations and thermal limits require
+separate checks. The CAD manifest stores the same envelope under
+`payload_scenario_qualification`.
+
+For the 4/3 mm example use 3.0/3.2 kg payloads, 0.1 mm wall undersize,
+`--scenario forward .04 0 .02 --scenario side 0 0 -.08` and
+`--limits-nm 10 40 30 10 15 10`, with the preceding 2 MPa/80 µm allowances.
+
+| Actuator | Signed minimum (N·m) | Signed maximum (N·m) | Required at 1.3 margin (N·m) | Spare (N·m) |
+| --- | ---: | ---: | ---: | ---: |
+| Shoulder | 22.02317 | 26.71150 | 34.72496 | 5.27504 |
+| Wrist roll | −0.62763 | 2.51050 | 3.26365 | 6.73635 |
+
+The forward payload governs the shoulder. The lateral payload reverses the
+wrist roll holding direction and gives its largest magnitude. Both absolute
+peaks occur at 3.2 kg, nominal stock, in the extended pose.

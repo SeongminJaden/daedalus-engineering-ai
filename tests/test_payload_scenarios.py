@@ -74,6 +74,7 @@ def test_common_design_export_records_selected_solids_and_every_load_case(tmp_pa
         assert part["step_readback"]["mass_kg"] == pytest.approx(mass)
     evidence = manifest["payload_scenario_qualification"]
     assert evidence["structural_margins"] == selected["structural_margins"]
+    assert evidence["holding_torque_envelope"] == selected["holding_torque_envelope"]
     assert evidence["scope"]["reserve_case_payload_kg"] == 3.2
     assert evidence["cases"].keys() == {"centered","forward"}
     for name, xyz in CASES:
@@ -141,3 +142,36 @@ def test_margin_ignores_unloaded_column_without_an_applicable_capacity():
     cols, plate = _structural_measurements(point, {"buckling_min_factor":2})
     assert cols[:4] == ("column_compression",20,125,"N")
     assert cols[4]["model"] == "johnson" and plate[:4] == ("plate_compression",50,90,"Pa")
+
+
+def test_common_signed_holding_torque_roll_range_matches_offset_weight_moments():
+    scenarios = [("forward",[.04,0,.02]),("side",[0,0,-.08])]
+    opts = OPTIONS | dict(upper_walls_m=[.004],forearm_walls_m=[.003],limits_nm=[10,40,30,10,15,10],
+                          stress_limit_pa=2e6,tool_limit_m=80e-6,required_reserve_kg=.2,
+                          wall_undersize_m=(.0001,.0001))
+    result = compare_scenarios(scenarios,**opts)
+    envelope = result["selected"]["holding_torque_envelope"]
+    assert len(envelope["joints"]) == 6 and envelope["torque_margin"] == 1.3
+    roll = envelope["joints"]["j4_wrist_roll"]
+    # In the extended pose the roll axis is +x. Off-axis downward weight
+    # has positive x moment at +z, so the actuator supplies negative torque.
+    assert roll["min_nm"] == pytest.approx(-3.2*9.80665*.02)
+    assert roll["max_nm"] == pytest.approx(3.2*9.80665*.08)
+    assert roll["min_witness"]["scenario"] == "forward" and roll["max_witness"]["scenario"] == "side"
+    assert roll["governing_witness"]["load_case"] == "reserve"
+    assert roll["spare_nm"] == pytest.approx(10 - 1.3*3.2*9.80665*.08)
+    shoulder = envelope["joints"]["j2_shoulder"]
+    assert shoulder["governing_witness"]["scenario"] == "forward" and shoulder["required_nm"] == pytest.approx(34.724955209)
+    assert shoulder["rating_nm"] == 40 and shoulder["governing_witness"]["pose"] == "extended"
+
+
+def test_common_holding_torque_retains_negative_governing_corner_in_folded_configuration():
+    pose = [0,.15,2.7,0,0,0]
+    opts = OPTIONS | dict(upper_walls_m=[.004],forearm_walls_m=[.003],stress_limit_pa=1e8,tool_limit_m=.1,
+                          waypoints={"folded":pose},wall_undersize_m=(.0002,.0002))
+    result = compare_scenarios([("center",[0,0,0])], **opts)
+    row = result["selected"]["holding_torque_envelope"]["joints"]["j2_shoulder"]
+    w = row["governing_witness"]
+    assert row["peak_signed_nm"] == row["min_nm"] < 0 and w["endpoint"] == "both_reduced"
+    assert w["joints_rad"] == pose and (w["upper_wall_m"],w["forearm_wall_m"]) == pytest.approx((.0038,.0028))
+    assert row["required_nm"] == pytest.approx(8.818598352)

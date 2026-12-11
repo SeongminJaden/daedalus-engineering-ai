@@ -126,6 +126,30 @@ workcell, so they do not estimate a camera's success probability. The
 experiment tests integer translations within existing overhead images;
 camera rotation, subpixel interpolation and sensor noise remain unmeasured.
 
+#### Transfer to the isolated roller with a known background
+
+We kept the workcell threshold at 22.753 mm and rendered the two pin sites
+of the isolated roller from job 405. Empty rays in these overhead views
+have no surface depth. Introducing a horizontal backing plane at a known
+world Y gives them a geometric interpretation. Every tested plane lay
+below the lowest visible source or export surface. All six heights were
+checked against direct ray casting with an explicit backing mesh.
+
+| Plane height (mm) | Relief of each intact source pin (mm) | Intact sites identified | Pin-removed controls identified as absent | Export sites identified as absent |
+| ---: | ---: | ---: | ---: | ---: |
+| 740 | 45.507 | 2/2 | 2/2 | 2/2 |
+| 762 | 23.507 | 2/2 | 2/2 | 2/2 |
+| 763 | 22.507 | 0/2 | 2/2 | 2/2 |
+| 775 | 10.507 | 0/2 | 2/2 | 2/2 |
+
+The intact pins remained visible to 240 rays each. Raising only the simulated
+background by 1 mm between 762 and 763 mm reversed both decisions. A fixed
+relief threshold therefore needs a stated backing height in this fixture.
+The isolated roller is derived from the same workcell and shares its geometry.
+[All six heights, asset hashes and scores](roller-web-405-backing-plane.json).
+Replay with `python -m scripts.measure_roller_background_transfer DIRECTORY`
+using the two job 405 GLBs.
+
 ## Initial sampling budget
 
 - Thirteen families × five parameter sets = **65 unique CAD assets**.

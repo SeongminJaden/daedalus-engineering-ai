@@ -46,6 +46,32 @@ def _update_structural_margins(margins, row, report, scenario, center):
                                          forearm_wall_m=actual["forearm_wall_m"], **details))
 
 
+def _joint_envelope(cases, scope):
+    """Reduce signed actuator holding torques across the selected stock's load cases."""
+    joints = {}
+    for name, case in cases.items():
+        for load, mass in (("target", scope["target_kg"]), ("reserve", scope.get("reserve_case_payload_kg"))):
+            for endpoint, row in case.get(load+"_endpoints", {}).items():
+                for pose, torques in row["holding_torques_nm"].items():
+                    witness = dict(scenario=name, payload_com_m=case["payload_com_m"], load_case=load, payload_kg=mass,
+                                   endpoint=endpoint, upper_wall_m=row["upper_wall_m"], forearm_wall_m=row["forearm_wall_m"],
+                                   pose=pose, joints_rad=scope["poses_rad"][pose])
+                    for joint, value in torques.items():
+                        entry = joints.setdefault(joint, {})
+                        if "min_nm" not in entry or value < entry["min_nm"]:
+                            entry.update(min_nm=value, min_witness=witness)
+                        if "max_nm" not in entry or value > entry["max_nm"]:
+                            entry.update(max_nm=value, max_witness=witness)
+                        if "peak_signed_nm" not in entry or abs(value) > abs(entry["peak_signed_nm"]):
+                            entry.update(peak_signed_nm=value, governing_witness=witness)
+    factor = scope["torque_margin"]
+    for joint, entry in joints.items():
+        required = factor * abs(entry["peak_signed_nm"])
+        rating = scope["torque_limits_nm"][joint]
+        entry.update(required_nm=required, rating_nm=rating, spare_nm=rating-required)
+    return dict(unit="N m", torque_margin=factor, joints=joints)
+
+
 def compare_scenarios(scenarios, *, export_directory=None, **options):
     """Select one common geometry for a sequence of (name, tool-local XYZ) load cases."""
     if not 1 <= len(scenarios) <= 8:
@@ -92,13 +118,12 @@ def compare_scenarios(scenarios, *, export_directory=None, **options):
         scope["link_mass_budget_kg"] = options["link_mass_budget_kg"]
     result = dict(scenarios=centers, scope=scope, selected=selected, common_count=len(common),
                   candidates=list(candidates.values()))
-    if export_directory is not None and selected is not None:
-        from .wall_export import export_selected
+    if selected is not None:
         # Replay only the chosen gauges; each case must describe the same stock.
         gauges = dict(upper_walls_m=[selected["upper_wall_m"]], forearm_walls_m=[selected["forearm_wall_m"]])
         cases = {}
         for name, xyz in centers.items():
-            replay = select_walls(**(options | gauges), payload_com_m=xyz)
+            replay = select_walls(**(options | gauges | {"report_holding_torques":True}), payload_com_m=xyz)
             row = replay["selected"]
             if row is None:
                 raise ValueError(f"Selected stock no longer qualifies in scenario {name!r}")
@@ -108,9 +133,13 @@ def compare_scenarios(scenarios, *, export_directory=None, **options):
             cases[name] = dict(payload_com_m=xyz, target_endpoints=target)
             if reserve is not None:
                 cases[name]["reserve_endpoints"] = reserve.get("endpoints", {"nominal":reserve})
+        selected["holding_torque_envelope"] = _joint_envelope(cases, scope)
+    if export_directory is not None and selected is not None:
+        from .wall_export import export_selected
         stock = {k:selected[k] for k in ("upper_wall_m", "forearm_wall_m", "arm_link_mass_kg")}
         handoff = dict(**stock, passes=True, scenario_qualification=dict(scope=scope, cases=cases,
                        structural_margins=selected["structural_margins"],
+                       holding_torque_envelope=selected["holding_torque_envelope"],
                        worst_displacement_m=selected["worst_displacement_m"],
                        displacement_witness=selected["displacement_witness"]))
         if objective == "min-worst-displacement":

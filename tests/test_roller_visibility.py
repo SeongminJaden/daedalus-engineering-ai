@@ -45,3 +45,30 @@ def test_subpixel_phases_match_direct_rays():
     assert phase_counts(mask, 1)["phases_2x2"] == 0
     mask[:2, :2] = True
     assert phase_counts(mask, 1)["phases_2x2"] == 1
+
+
+def test_isolated_background_sweep_matches_independent_visibility_record():
+    import json
+    from pathlib import Path
+
+    data = Path(__file__).resolve().parents[1] / "docs/physical_ai"
+    sweep = json.loads((data / "roller-web-405-backing-plane.json").read_text())
+    visibility = json.loads((data / "roller-web-405-visibility.json").read_text())
+    assert sweep["sha256"] == visibility["sha256"]
+    overhead = {v["pin"]: v for v in visibility["views"] if v["view"] == "overhead"}
+    assert len(sweep["sites"]) == 6
+    for row in sweep["sites"]:
+        view = overhead[row["site"]]
+        if row["condition"] == "source":
+            hits = view["source_total_hits"]
+            assert view["source_pin_first_hits"] == 240
+            # The fifth percentile tracks the backing height; the 25th percentile
+            # used by the difference stays on the intact geometry.
+            np.testing.assert_allclose(np.diff(row["relief_mm"]), -np.diff(sweep["backing_plane_world_y_mm"]))
+            assert row["predicted_present"] == [True, True, True, False, False, False]
+        else:
+            hits = (view["export_total_hits"] if row["condition"] == "export" else
+                    view["source_total_hits"] - view["misses_after_pin_removal"])
+            assert not any(row["predicted_present"])
+            assert row["relief_mm"] == [0.] * 6
+        assert row["no_hit_pixels"] == 32 * 48 - hits
