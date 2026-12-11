@@ -212,20 +212,22 @@ def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, 
     if du >= min(upper) or df >= min(forearm):
         raise ValueError("Wall undersize must leave positive thickness for every candidate")
 
+    displacement_model = ("tool_with_tube_torsion" if tube_torsion else
+                          "tool_with_joint_compliance" if joint_stiffness_nm_rad is not None else "tool_bending")
+
     def evaluate(a, b):
         overrides = {"upper_arm": replace(sections["upper_arm"], wall_thickness_m=a),
                      "forearm": replace(sections["forearm"], wall_thickness_m=b)}
         sample = screen(limits_nm, target_kg=target_kg, tool_mass_kg=tool_mass_kg, tool_com_m=tool_com_m,
                         section_overrides=overrides, waypoints=waypoints, joint_stiffness_nm_rad=joint_stiffness_nm_rad,
-                        report_tube_torsion=evaluate_torsion or plate_buckling_k is not None)
+                        report_tube_torsion=evaluate_torsion or plate_buckling_k is not None,
+                        candidate_capacity_check=(displacement_model, tool_limit_m) if include_joint_requirements else None)
         design = sample["candidate"]
         stresses = design["beam_peaks"]
         governing = max(stresses, key=lambda link: stresses[link]["root_normal_stress_pa"])
         stress = stresses[governing]["root_normal_stress_pa"]
         bending = design["tool_bending"]
-        response = design.get("tool_with_joint_compliance", bending)
-        if tube_torsion:
-            response = design["tool_with_tube_torsion"]
+        response = design[displacement_model]
         displacement_ok = response["peak_m"] <= tool_limit_m
         passed = stress <= stress_limit_pa and displacement_ok and design["target_within_static_limits"]
         row = dict(upper_wall_m=a, forearm_wall_m=b, arm_link_mass_kg=design["link_mass_kg"],
@@ -238,6 +240,7 @@ def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, 
                    torque_passes=design["target_within_static_limits"], passes=passed)
         if include_joint_requirements:
             row["joint_requirements"] = design["joint_requirements"]
+            row["combined_payload_bounds"] = design["combined_payload_interval"]
             row["torque_payload_bounds"] = {k: design[k] for k in (
                 "min_payload_kg", "max_payload_kg", "min_limiting_joint", "limiting_joint")}
         if not row["torque_passes"]:
@@ -456,6 +459,7 @@ def select_for_export(options, pose, include_pose, *, configurations=None):
             governing_torques = {}
             capacity = dict(min_payload_kg=0., max_payload_kg=None, lower_witness=None, upper_witness=None,
                             target_kg=report["target_kg"])
+            combined = dict(capacity, feasible=True)
             for i, name in enumerate(sample_names):
                 replay = qualification if name == matched else replay_pose(name)
                 endpoints = {key: dict(peak_root_stress_pa=row["peak_root_stress_pa"],
@@ -465,13 +469,20 @@ def select_for_export(options, pose, include_pose, *, configurations=None):
                     bounds = row["torque_payload_bounds"]
                     witness = dict(sample_index=i, waypoint=name, joints_rad=waypoints[name], endpoint=endpoint,
                                    upper_wall_m=row["upper_wall_m"], forearm_wall_m=row["forearm_wall_m"])
-                    if bounds["min_payload_kg"] > capacity["min_payload_kg"]:
-                        capacity["min_payload_kg"] = bounds["min_payload_kg"]
-                        capacity["lower_witness"] = dict(**witness, joint=bounds["min_limiting_joint"])
-                    hi = bounds["max_payload_kg"]
-                    if hi is not None and (capacity["max_payload_kg"] is None or hi < capacity["max_payload_kg"]):
-                        capacity["max_payload_kg"] = hi
-                        capacity["upper_witness"] = dict(**witness, joint=bounds["limiting_joint"])
+                    for span, result in ((bounds, capacity), (row["combined_payload_bounds"], combined)):
+                        if not span.get("feasible", True):
+                            result.update(feasible=False, reason=span["reason"], infeasible_witness=witness)
+                            continue
+                        if span["min_payload_kg"] > result["min_payload_kg"]:
+                            constraint = span.get("min_constraint", "torque")
+                            joint = bounds["min_limiting_joint"] if constraint == "torque" else None
+                            result.update(min_payload_kg=span["min_payload_kg"],
+                                          lower_witness=dict(**witness, constraint=constraint, joint=joint))
+                        hi = span["max_payload_kg"]
+                        if hi is not None and (result["max_payload_kg"] is None or hi < result["max_payload_kg"]):
+                            constraint = span.get("max_constraint", "torque")
+                            joint = bounds["limiting_joint"] if constraint == "torque" else None
+                            result.update(max_payload_kg=hi, upper_witness=dict(**witness, constraint=constraint, joint=joint))
                     for load in row["joint_requirements"]:
                         joint = load["joint"]
                         prior = governing_torques.get(joint)
@@ -483,10 +494,16 @@ def select_for_export(options, pose, include_pose, *, configurations=None):
                                     **witness)
                 samples.append(dict(index=i, fraction=i/(len(sample_names)-1), waypoint=name,
                                     joints_rad=waypoints[name], endpoints=endpoints))
-            hi = capacity["max_payload_kg"]
-            capacity["additional_above_target_kg"] = None if hi is None else hi - capacity["target_kg"]
+            if combined["max_payload_kg"] is not None and combined["min_payload_kg"] > combined["max_payload_kg"]:
+                combined.update(feasible=False, reason="Sample and geometry intervals do not overlap")
+            if not combined["feasible"]:
+                combined.update(min_payload_kg=None, max_payload_kg=None)
+            for result in (capacity, combined):
+                hi = result["max_payload_kg"]
+                result["additional_above_target_kg"] = None if hi is None else hi - result["target_kg"]
             qualification["sampled_segment"] = dict(status="qualified_static", samples=samples,
                                                      torque_only_payload_interval=capacity,
+                                                     torque_and_displacement_payload_interval=combined,
                                                      torque_unit="N m", torque_margin=report["torque_margin"],
                                                      governing_joint_torques=governing_torques)
     if sample_names:

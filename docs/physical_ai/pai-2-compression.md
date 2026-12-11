@@ -346,6 +346,14 @@ sets the required side. The recorded yaw measures the first aperture edge
 from world +X toward +Z in the original floor coordinates, modulo 90°.
 [Input hashes, yaw and opening widths](workcell-web-400-tray-aperture.json).
 
+![Equal-scale overhead projections of the selected source floor and returned geometry against a 250 mm square opening](workcell-web-400-tray-aperture.svg)
+
+Each panel centres the projected bounding box at its minimum-square yaw.
+The shaded regions use the actual projected triangles. The two panels use
+the same scale; the orange region marks geometry outside the opening in
+the depicted placement. Regenerate from the archived GLBs with
+`python -m scripts.plot_tray_aperture DIRECTORY FIGURE.svg`.
+
 If the isolated case recovers, the [original workcell](workcell-web-400.json)
 tests whether recovery carries over to a mixed scene. Its marker was also
 readable at 24 px in the source, giving five eligible views. Its axle

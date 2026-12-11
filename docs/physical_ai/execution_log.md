@@ -5439,3 +5439,24 @@ at 3.022 kg the torque criterion failed while worst root stress (1.22019
 MPa) and tool displacement (52.070 µm) remained inside their 1.28 MPa and
 55 µm example limits. These are static results at the specified poses.
 [Method and reproduction](../../core/assembly/README.md#payload-range-imposed-by-the-joint-torque-ratings).
+
+### Job 400 · visual evidence for the named-floor passage test
+
+The [paired top views](workcell-web-400-tray-aperture.svg) show the actual
+projected triangle unions, positioned at the minimum-square orientations.
+The 250 mm test opening has the same scale in both panels. The orange
+region is the part of the selection outside the opening at that placement.
+The figure generator checks the original GLB digests before rendering.
+The authenticated report page showed eleven New reports, empty replies
+and 55 credits. No further service run or submission was necessary.
+
+### Robot design · displacement-limited payload with manufacturing undersize
+
+Tightening the tool-displacement tolerance from 55 to 52 µm in the preceding
+4/3 mm example gave a combined torque-and-displacement ceiling of 3.016646 kg.
+Both walls at their undersize endpoints (3.9 and 2.9 mm) govern at the
+horizontal midpoint. The torque-only ceiling remains 3.021077 kg.
+Separate forward evaluations at 3.016 and 3.017 kg gave 51.9916 and
+52.0046 µm respectively. Both met every sampled torque rating; only the
+former met the displacement limit. The interval assumes small elastic
+displacements, fixed tool geometry and the specified static load cases.

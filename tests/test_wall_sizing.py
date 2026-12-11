@@ -685,3 +685,31 @@ def test_torque_only_sampled_payload_interval_respects_counterbalance_and_near_z
     cap = result["export_pose_qualification"]["sampled_segment"]["torque_only_payload_interval"]
     assert cap["min_payload_kg"] == 0
     assert cap["max_payload_kg"] is None and cap["upper_witness"] is None
+
+
+@pytest.mark.parametrize("compliant", [False, True])
+def test_combined_mass_bound_matches_direct_elastic_response_on_each_side(compliant):
+    from projects.manipulator.arm import joint_segment_samples
+    from projects.manipulator.wall_sizing import select_for_export
+
+    start, end = [0,-1,0,0,0,0], [0,1,0,0,0,0]
+    opts = KW | dict(upper_walls_m=[.004], forearm_walls_m=[.003], stress_limit_pa=1e9,
+                     tool_limit_m=55e-6, limits_nm=[100]*6, wall_undersize_m=(.0001,.0001))
+    if compliant:
+        start, end = [.2,.3,-.4,.2,.5,-.3], [.4,.8,-1.2,.3,.5,.2]
+        opts.update(tool_limit_m=.0004, tool_com_m=(.08,.04,.06), joint_stiffness_nm_rad=[1e5]*6,
+                    tube_torsion=True, wall_undersize_m=(0.,0.))
+    poses = joint_segment_samples(start,end,3)
+    opts["waypoints"] = {"s":start}
+    report = select_for_export(opts, end, True, configurations=poses)
+    segment = report["export_pose_qualification"]["sampled_segment"]
+    bounds = segment["torque_and_displacement_payload_interval"]
+    hi = bounds["max_payload_kg"]
+    assert bounds["feasible"] and hi == pytest.approx(5.388178608 if compliant else 3.247458427)
+    assert bounds["upper_witness"]["constraint"] == "displacement"
+    assert bounds["upper_witness"]["endpoint"] == ("nominal" if compliant else "both_reduced")
+    assert hi < segment["torque_only_payload_interval"]["max_payload_kg"]
+    for offset, allowed in ((-.0001,True), (.0001,False)):
+        point = select_walls(**(opts | dict(target_kg=hi+offset, waypoints={str(i):q for i,q in enumerate(poses)})))
+        assert point["candidates"][0]["displacement_passes"] == allowed
+        assert point["candidates"][0]["torque_passes"]

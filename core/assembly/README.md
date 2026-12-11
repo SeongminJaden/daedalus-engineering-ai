@@ -1418,3 +1418,25 @@ horizontal midpoint and nominal geometry reach the wrist pitch rating first.
 This leaves **21.077 g** above the requested target. The reported stress and
 deflection qualification applies at 3 kg; evaluating a different payload
 against those criteria requires another selection run.
+
+#### Joint torque and tool displacement at variable payload
+
+The `torque_and_displacement_payload_interval` beside the torque-only result
+also enforces the selected tool translation tolerance. At each sampled pose
+and manufacturing endpoint the solver evaluates two signed world-frame vectors:
+the deformation under link and fixed tool weight, and the response to a 1 kg
+point load at the tool origin with self-weight suppressed. Linear superposition
+gives `d(m) = d_fixed + m × d_unit`. The Euclidean norm must remain within
+the displacement tolerance. The solver intersects that interval with the joint
+torque bounds and with the intervals from all other sampled cases. The
+displacement model follows the selection options for bending, joint springs and
+closed-section torsion. A bound identifies the governing constraint, sample and
+manufacturing endpoint.
+
+For the three-sample shoulder sweep above, use 100 N·m ratings on all six
+joints, 55 µm displacement tolerance, 0.1 mm wall undersize and a new output
+directory. On the selected 4/3 mm design the torque-only ceiling is 11.946926 kg.
+The combined ceiling is **3.247458 kg**, leaving 247.458 g above the 3 kg
+target. At the horizontal midpoint the 3.9/2.9 mm endpoint reaches 55 µm.
+Stress, buckling, angular accuracy and dynamic loading require their own
+qualification at the changed payload.

@@ -102,11 +102,13 @@ def default_waypoints():
 def screen(limits_nm, target_kg=SPEC.payload_kg, margin=SPEC.torque_margin, *,
            tool_mass_kg=0.0, tool_com_m=(0.0, 0.0, 0.0),
            waypoints=None, interior_samples=0, section_overrides=None, joint_stiffness_nm_rad=None,
-           tool_displacement_limit_m=None, report_tube_torsion=False):
+           tool_displacement_limit_m=None, report_tube_torsion=False, candidate_capacity_check=None):
     """Screen the reference arm and optionally one combination of link sections.
 
     report_tube_torsion adds a separate forward response for the wall selector.
     Its optional stiffness sizing retains the original bending-and-joint model.
+    candidate_capacity_check selects the displacement response key and tolerance
+    for a torque-and-displacement payload interval on the candidate geometry.
     """
     if tool_displacement_limit_m is not None and joint_stiffness_nm_rad is None:
         raise ValueError("Provide joint stiffnesses to size against a displacement limit")
@@ -120,7 +122,7 @@ def screen(limits_nm, target_kg=SPEC.payload_kg, margin=SPEC.torque_margin, *,
     material = get_material(arm.material_id)
     density = material.density_kg_m3
 
-    def evaluate(design):
+    def evaluate(design, capacity_check=None):
         envelope = static_payload_envelope(
             design, poses, limits, density, margin=margin, target_kg=target_kg,
             tool_mass_kg=tool_mass_kg, tool_com_m=tool_com_m)
@@ -144,13 +146,7 @@ def screen(limits_nm, target_kg=SPEC.payload_kg, margin=SPEC.torque_margin, *,
 
             # Evaluate the rates actually supplied, even if an upgrade is feasible.
             response = record["tool_with_joint_compliance"]
-            unloaded = (record if target_kg == 0 else beam_response(
-                design, poses, material, 0., tool_mass_kg, tool_com_m, joint_stiffness_nm_rad))
-            unit = beam_response(design, poses, material, 1., 0., (0., 0., 0.),
-                                 joint_stiffness_nm_rad, include_link_weight=False)
-            record["combined_payload_interval"] = combined_payload_interval(
-                envelope, unloaded["tool_with_joint_compliance"]["poses"],
-                unit["tool_with_joint_compliance"]["poses"], tool_displacement_limit_m)
+            capacity_check = ("tool_with_joint_compliance", tool_displacement_limit_m)
             displacement_spare = tool_displacement_limit_m - response["peak_m"]
             overloaded = []
             for row in record["joint_requirements"]:
@@ -163,6 +159,15 @@ def screen(limits_nm, target_kg=SPEC.payload_kg, margin=SPEC.torque_margin, *,
                 displacement_passes=displacement_spare >= 0,
                 displacement_peak_m=response["peak_m"], displacement_peak_pose=response["peak_pose"],
                 displacement_spare_m=displacement_spare)
+        if capacity_check is not None:
+            model, tolerance = capacity_check
+            torsion = model == "tool_with_tube_torsion"
+            unloaded = record if target_kg == 0 and model in record else beam_response(
+                design, poses, material, 0., tool_mass_kg, tool_com_m, joint_stiffness_nm_rad, tube_torsion=torsion)
+            unit = beam_response(design, poses, material, 1., 0., (0., 0., 0.), joint_stiffness_nm_rad,
+                                 include_link_weight=False, tube_torsion=torsion)
+            record["combined_payload_interval"] = combined_payload_interval(
+                envelope, unloaded[model]["poses"], unit[model]["poses"], tolerance)
         return record
 
     analysis = "static gravity at two poses" if len(poses) == 2 else "static gravity at sampled poses"
@@ -174,12 +179,12 @@ def screen(limits_nm, target_kg=SPEC.payload_kg, margin=SPEC.torque_margin, *,
     if tool_displacement_limit_m is not None:
         report["tool_displacement_limit_m"] = tool_displacement_limit_m
     if section_overrides is None:
-        return {**report, **evaluate(arm)}
+        return {**report, **evaluate(arm, candidate_capacity_check)}
 
     changes = _section_changes(sections, section_overrides)
     candidate_arm = build_arm(sections | section_overrides)
     baseline = evaluate(arm)
-    candidate = evaluate(candidate_arm)
+    candidate = evaluate(candidate_arm, candidate_capacity_check)
     before, after = baseline["max_payload_kg"], candidate["max_payload_kg"]
     required = {row["joint"]: row["required_nm"] for row in baseline["joint_requirements"]}
     return dict(**report, sections=changes, baseline=baseline, candidate=candidate,
