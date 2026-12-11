@@ -1339,3 +1339,29 @@ failing sample prevents publication and the JSON output includes each failed
 sample, joint angles, witness points and the minimum gap at every sample.
 `--qualify-export-pose` applies static loads to the export pose. To check loads
 at other configurations, include those angles in the selection waypoints.
+
+#### Selecting wall stock for the sampled segment under gravity
+
+`--qualify-clearance-samples` adds every CAD sample to the wall selector before
+it ranks the gauges. It retains the existing selection waypoints, reuses names
+for identical configurations and also qualifies the final export pose. Stresses
+and tool displacements appear for each sample and each configured manufacturing
+endpoint under `posed_assembly.qualification.sampled_segment`. The enclosing
+qualification scope supplies the payload, tool offset, limits and model.
+All enabled static criteria enter the selection. This samples a succession of
+static configurations under gravity. Acceleration and continuous-path extrema
+need separate analysis.
+
+```sh
+printf '%s\n' '{"start":[0,-1,0,0,0,0]}' > stock-poses.json
+python -m projects.manipulator.wall_sizing --upper-walls-m .003 .004 --forearm-walls-m .003 \
+  --waypoints stock-poses.json --limits-nm 100 100 100 100 100 100 --stress-limit-pa 1280000 \
+  --tool-limit-m .000055 --target-kg 3 --tool-mass-kg .5 --tool-com-m .08 .04 0 \
+  --clearance-from-rad 0 -1 0 0 0 0 --export-pose-rad 0 1 0 0 0 0 \
+  --clearance-samples 3 --qualify-clearance-samples --export-selected output/three-static-samples
+```
+
+With two samples the endpoints select 3/3 mm. With three samples the horizontal
+midpoint puts the same tubes at 1.311977 MPa root stress and 58.813 µm tool
+displacement against limits of 1.28 MPa and 55 µm. The selector then chooses
+4/3 mm, bringing the midpoint to 1.179135 MPa and 50.568 µm.

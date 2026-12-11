@@ -9,7 +9,7 @@ import numpy as np
 
 from core.materials import get_material
 from physics.buckling import analyze_column
-from .arm import starting_sections
+from .arm import joint_segment_samples, starting_sections
 from .payload import default_waypoints, load_waypoints, screen
 from .spec import SPEC
 
@@ -407,19 +407,29 @@ def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, 
     return report
 
 
-def select_for_export(options, pose, include_pose):
-    """Evaluate the catalog, then isolate the chosen design's results at the posed geometry."""
+def select_for_export(options, pose, include_pose, *, configurations=None):
+    """Screen the full catalog, then replay checked export poses for the selected geometry."""
     waypoints = options.get("waypoints")
     if waypoints is not None and (not isinstance(waypoints, dict) or not waypoints):
         raise ValueError("Provide at least one named waypoint")
     waypoints = default_waypoints() if waypoints is None else dict(waypoints)
-    matched = next((name for name, angles in waypoints.items()
-                    if isinstance(angles, (list, tuple)) and list(pose) == list(angles)), None)
-    if include_pose and matched is None:
-        matched = "export_pose"
-        if matched in waypoints:
-            raise ValueError("Waypoint name 'export_pose' already identifies a different pose")
-        waypoints[matched] = list(pose)
+
+    def waypoint(angles, label, include):
+        existing = next((key for key, value in waypoints.items()
+                        if isinstance(value, (list, tuple)) and list(angles) == list(value)), None)
+        if existing is not None or not include:
+            return existing
+        if label in waypoints:
+            raise ValueError(f"Waypoint name {label!r} already identifies a different pose")
+        waypoints[label] = list(angles)
+        return label
+
+    matched = waypoint(pose, "export_pose", include_pose or configurations is not None)
+    sample_names = []
+    if configurations is not None:
+        if not 2 <= len(configurations) <= 17 or list(configurations[-1]) != list(pose):
+            raise ValueError("Static samples must end at the export pose and contain 2 to 17 configurations")
+        sample_names = [waypoint(angles, f"clearance_sample_{i}", True) for i, angles in enumerate(configurations)]
     report = select_walls(**(options | {"waypoints": waypoints}))
     selected = report["selected"]
     if matched is None:
@@ -427,15 +437,30 @@ def select_for_export(options, pose, include_pose):
     elif selected is None:
         qualification = dict(status="no_qualifying_design", waypoint=matched)
     else:
-        replay = select_walls(**(options | dict(upper_walls_m=[selected["upper_wall_m"]],
-                            forearm_walls_m=[selected["forearm_wall_m"]], waypoints={matched: list(pose)},
-                            include_joint_requirements=True)))
-        row, = replay.pop("candidates")
-        if not row["passes"]:
-            raise ValueError("Pose-specific qualification disagrees with catalog selection")
-        qualification = dict(status="qualified_static", waypoint=matched,
-                             scope={k: v for k, v in replay.items() if k not in ("tradeoffs", "selected")},
-                             endpoints=row.get("endpoints", {"nominal": row}))
+        def replay_pose(name):
+            replay = select_walls(**(options | dict(upper_walls_m=[selected["upper_wall_m"]],
+                                forearm_walls_m=[selected["forearm_wall_m"]], waypoints={name: waypoints[name]},
+                                include_joint_requirements=True)))
+            row, = replay.pop("candidates")
+            if not row["passes"]:
+                raise ValueError("Pose-specific qualification disagrees with catalog selection")
+            return dict(status="qualified_static", waypoint=name,
+                        scope={k: v for k, v in replay.items() if k not in ("tradeoffs", "selected")},
+                        endpoints=row.get("endpoints", {"nominal": row}))
+
+        qualification = replay_pose(matched)
+        if sample_names:
+            samples = []
+            for i, name in enumerate(sample_names):
+                replay = qualification if name == matched else replay_pose(name)
+                endpoints = {key: dict(peak_root_stress_pa=row["peak_root_stress_pa"],
+                                       stress_link=row["stress_link"], peak_tool_displacement_m=row["peak_tool_displacement_m"],
+                                       passes=row["passes"]) for key, row in replay["endpoints"].items()}
+                samples.append(dict(index=i, fraction=i/(len(sample_names)-1), waypoint=name,
+                                    joints_rad=waypoints[name], endpoints=endpoints))
+            qualification["sampled_segment"] = dict(status="qualified_static", samples=samples)
+    if sample_names:
+        report["static_segment_waypoints"] = sample_names
     report["export_pose_qualification"] = qualification
     return report
 
@@ -492,6 +517,8 @@ if __name__ == "__main__":
     parser.add_argument("--clearance-from-rad", type=float, nargs=6, metavar="ANGLE",
                         help="Start angles of the linear joint segment ending at the export pose")
     parser.add_argument("--clearance-samples", type=int, help="2 to 17 clearance samples including both endpoints")
+    parser.add_argument("--qualify-clearance-samples", action="store_true",
+                        help="Add every CAD clearance configuration to static wall selection")
     args = parser.parse_args()
     try:
         if args.waypoints:
@@ -502,6 +529,10 @@ if __name__ == "__main__":
         count = vars(args).pop("clearance_samples")
         if (start is not None or count is not None) and (start is None or pose is None or count is None or not 2 <= count <= 17):
             parser.error("Sampled clearance requires --clearance-from-rad, --export-pose-rad and 2 to 17 --clearance-samples")
+        qualify_segment = vars(args).pop("qualify_clearance_samples")
+        if qualify_segment and start is None:
+            parser.error("--qualify-clearance-samples requires a sampled clearance segment")
+        configurations = joint_segment_samples(start, pose, count) if qualify_segment else None
         qualify = vars(args).pop("qualify_export_pose")
         clearance = vars(args).pop("min_stock_clearance_m")
         if clearance is not None and (pose is None or not math.isfinite(clearance) or clearance < 0):
@@ -510,7 +541,7 @@ if __name__ == "__main__":
             parser.error("--qualify-export-pose requires --export-pose-rad")
         if pose is not None and not export_directory:
             parser.error("--export-pose-rad requires --export-selected")
-        report = select_walls(**vars(args)) if pose is None else select_for_export(vars(args), pose, qualify)
+        report = select_walls(**vars(args)) if pose is None else select_for_export(vars(args), pose, qualify, configurations=configurations)
         if export_directory:
             from .wall_export import export_selected
             if report["selected"] is None:

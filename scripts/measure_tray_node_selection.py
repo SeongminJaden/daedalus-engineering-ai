@@ -16,19 +16,42 @@ from scripts.prepare_animated_slide import encode, parse
 def selected_footprint(blob, name):
     doc, binary = parse(blob)
     scene = doc["scenes"][doc.get("scene", 0)]
-    matches = [i for i in scene["nodes"] if doc["nodes"][i].get("name") == name]
+    nodes = doc["nodes"]
+    parents = {}
+    stack = [(root, None) for root in scene["nodes"]]
+    while stack:
+        index, parent = stack.pop()
+        if index in parents:
+            raise ValueError("Active scene contains a cycle or a shared node")
+        parents[index] = parent
+        stack.extend((child, index) for child in nodes[index].get("children", []))
+    matches = [i for i in parents if nodes[i].get("name") == name]
     if len(matches) != 1:
-        raise ValueError(f"Expected one active root named {name!r}; found {len(matches)}")
-    node = doc["nodes"][matches[0]]
-    if "mesh" not in node or node.get("children"):
-        raise ValueError(f"Expected a mesh-only root for {name!r}; resolve hierarchy before comparison")
-    scene["nodes"] = matches
+        raise ValueError(f"Expected one active node named {name!r}; found {len(matches)}")
+    selected = matches[0]
+    stack = [selected]
+    primitives = 0
+    while stack:
+        node = nodes[stack.pop()]
+        stack.extend(node.get("children", []))
+        if "mesh" in node:
+            primitives += len(doc["meshes"][node["mesh"]]["primitives"])
+    if not primitives:
+        raise ValueError(f"No mesh primitives selected by {name!r}")
+    # Keep every transform from the root to the selected subtree. Ancestor
+    # meshes and siblings do not follow a transform applied to the selected node.
+    child = selected
+    while (parent := parents[child]) is not None:
+        nodes[parent].pop("mesh", None)
+        nodes[parent]["children"] = [child]
+        child = parent
+    scene["nodes"] = [child]
     mesh = trimesh.load_scene(io.BytesIO(encode(doc, binary)), file_type="glb", process=False).to_mesh()
     xz = mesh.triangles[:, :, [0, 2]] * 1000
     projected = unary_union([p for tri in xz if (p := Polygon(tri)).area > 0])
     if projected.is_empty:
         raise ValueError(f"No nonzero projected area for {name!r}")
-    return projected, dict(node=name, primitives=len(doc["meshes"][node["mesh"]]["primitives"]),
+    return projected, dict(node=name, primitives=primitives,
                            triangles=len(xz), bounds_m=mesh.bounds.tolist())
 
 

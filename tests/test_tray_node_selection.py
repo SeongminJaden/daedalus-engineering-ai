@@ -30,3 +30,25 @@ def test_ambiguous_names_do_not_produce_a_geometry_measurement():
         node["name"] = "bin-3"
     with pytest.raises(ValueError, match="found 2"):
         selected_footprint(encode(doc, data), "bin-3")
+
+
+def test_nested_selection_keeps_parent_transform_but_excludes_parent_mesh(tmp_path):
+    source = FIXTURES / "flush.glb"
+    doc, data = parse(source.read_bytes())
+    floor = next(i for i, n in enumerate(doc["nodes"]) if n["name"] == "bin-3")
+    bench = next(i for i, n in enumerate(doc["nodes"]) if n["name"] == "bench")
+    # Both leaves instance the original floor mesh. Only one is under bin-3.
+    doc["nodes"][floor]["name"] = "floor leaf"
+    sibling = len(doc["nodes"])
+    doc["nodes"].append(dict(doc["nodes"][floor], name="sibling", translation=[.4, 0, 0]))
+    group = len(doc["nodes"])
+    doc["nodes"].append(dict(name="bin-3", children=[floor]))
+    doc["nodes"][bench].update(children=[group, sibling], translation=[.001, 0, 0])
+    doc["scenes"][0]["nodes"] = [bench]
+    scene = tmp_path / "transformed.glb"
+    scene.write_bytes(encode(doc, data))
+    result = compare_control(source, scene)
+    assert result["candidate"]["triangles"] == result["source"]["triangles"]
+    assert result["candidate"]["primitives"] == 1
+    assert result["gained_mm2"] == pytest.approx(240., abs=.001)
+    assert result["lost_mm2"] == pytest.approx(240., abs=.001)

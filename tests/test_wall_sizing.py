@@ -591,3 +591,17 @@ def test_tradeoffs_distinguish_model_applicability_from_torque_overload():
     assert torque["kind"] == "over_limit" and torque["endpoints"] == ["nominal"]
     assert torque["witness"]["pose"] == "up"
     assert torque["witness"]["demand"] > torque["witness"]["limit"] == .1
+
+
+def test_static_segment_keeps_manufacturing_endpoints_and_named_waypoints():
+    from projects.manipulator.arm import joint_segment_samples
+    from projects.manipulator.wall_sizing import select_for_export
+    start, end = [0,-1,0,0,0,0], [0,1,0,0,0,0]
+    angles = joint_segment_samples(start, end, 3)
+    opts = KW | dict(upper_walls_m=[.004], forearm_walls_m=[.003], waypoints={"start": start, "other": [0,.2,0,0,0,0]},
+                     wall_undersize_m=(.0001,.0001), stress_limit_pa=1e8, tool_limit_m=.1)
+    report = select_for_export(opts, end, False, configurations=angles)
+    assert len(report["poses_rad"]) == 4 and "other" in report["poses_rad"]
+    samples = report["export_pose_qualification"]["sampled_segment"]["samples"]
+    assert all(set(s["endpoints"]) == {"nominal","upper_reduced","forearm_reduced","both_reduced"} for s in samples)
+    assert samples[1]["endpoints"]["both_reduced"]["peak_tool_displacement_m"] > samples[1]["endpoints"]["nominal"]["peak_tool_displacement_m"]

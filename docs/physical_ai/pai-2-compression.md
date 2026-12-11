@@ -293,17 +293,30 @@ The source mesh gave zero gap for each placement under both conditions.
 [Level measurements](workcell-web-400-platen.json) ·
 [Pitch equilibrium, assumptions and input hashes](workcell-web-400-platen-pitch.json).
 
-### Retesting the two reported job 400 failures
+<a id="retesting-the-two-reported-job-400-failures"></a>
+
+### Retesting the three job 400 reports
 
 After a relevant optimizer change, start with the isolated input for the
-affected report. The camera and section tests use different denominators.
+affected report. Keep the camera, axial section and named-node selection criteria separate.
 Compare the new export to its own source under the original Modeled Asset /
 Real-time Render preset. Each linked record includes the input digest.
 
-| Report | Smallest submitted reproducer | Original failure | Evidence of recovery on that reproducer |
+| Report | Isolated input and submission status | Original failure | Evidence of recovery on that reproducer |
 | --- | --- | --- | --- |
 | Marker identity | [Marker and support, job 402](marker-web-402.json), 14 source triangles | ID 17 lost in all four source-readable views | Recover ID 17 alone at each of 128, 64, 48 and 32 px with the frozen overhead camera. Record recovered views individually. |
 | Axle-pin spans | [Single roller, job 405](roller-web-405.json), two expected pins | Both central spans absent | Recover a matched pin profile at all three original axial stations on **each** end. Inspect local bridge windows as a cross-check. |
+| Named tray floor | [Flush floor and bench](tray-seat-control-001/flush.glb), 24 source triangles, local control awaiting its first service run | In the archived full scene, selecting `bin-3` gained 8,271.87 mm² and lost 3.20 mm² relative to its source projection | Compare the same named selection's gained and lost XZ area to its source. A missing or ambiguous name leaves the selection unresolved. |
+
+For the tray report, run `python -m scripts.measure_tray_node_selection --compare-floor SOURCE.glb CANDIDATE.glb`.
+The comparison measures the selected subtree in world coordinates, including its
+descendants and ancestor transforms. A grouped floor can therefore be compared
+to a mesh-bearing source node. The archived source and export selected 12 and
+945 triangles respectively. Changed triangle count alone does not establish
+that the selection grew. If the flush control acquires foreign geometry, the
+[raised control](tray-seat-control-001/raised.glb) separates the surfaces by
+1 mm while preserving their local geometry. If the flush control passes,
+the mixed-scene report still needs its own retest.
 
 If the isolated case recovers, the [original workcell](workcell-web-400.json)
 tests whether recovery carries over to a mixed scene. Its marker was also

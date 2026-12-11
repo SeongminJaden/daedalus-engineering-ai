@@ -202,3 +202,33 @@ def test_invalid_motion_inputs_leave_no_bundle(tmp_path,start,count):
     with pytest.raises(ValueError, match="clearance|Clearance"):
         export_selected(selected, tmp_path / "out", pose_rad=[0]*6, clearance_from_rad=start, clearance_samples=count)
     assert list(tmp_path.iterdir()) == []
+
+
+def test_static_clearance_samples_change_wall_selection_and_match_cad_samples(tmp_path):
+    if find_kernel() is None:
+        pytest.skip("optional CAD kernel required")
+    waypoints = tmp_path / "poses.json"
+    waypoints.write_text('{"start":[0,-1,0,0,0,0]}')
+    cmd = [sys.executable, "-m", "projects.manipulator.wall_sizing", "--upper-walls-m", ".003", ".004",
+           "--forearm-walls-m", ".003", "--limits-nm", *(["100"]*6), "--stress-limit-pa", "1280000",
+           "--tool-limit-m", ".000055", "--target-kg", "3", "--tool-mass-kg", ".5", "--tool-com-m", ".08", ".04", "0",
+           "--export-pose-rad", "0", "1", "0", "0", "0", "0", "--clearance-from-rad", "0", "-1", "0", "0", "0", "0",
+           "--qualify-clearance-samples", "--waypoints", str(waypoints)]
+    for count, upper in ((2,.003), (3,.004)):
+        dest = tmp_path / f"arm-{count}"
+        run = subprocess.run(cmd + ["--clearance-samples", str(count), "--export-selected", str(dest)],
+                             check=True, capture_output=True, text=True)
+        summary = json.loads(run.stdout)
+        assert summary["selected"]["upper_wall_m"] == upper
+        posed = json.loads((dest / "manifest.json").read_text())["posed_assembly"]
+        static = posed["qualification"]["sampled_segment"]["samples"]
+        cad = posed["sampled_stock_clearance"]["samples"]
+        assert [s["joints_rad"] for s in static] == [c["joints_rad"] for c in cad]
+        assert [s["fraction"] for s in static] == [c["fraction"] for c in cad]
+        assert static[0]["waypoint"] == "start" and all(s["endpoints"]["nominal"]["passes"] for s in static)
+        if count == 3:
+            rejected, _ = summary["candidates"]
+            assert not rejected["displacement_passes"] and not rejected["stress_passes"]
+            center = static[1]["endpoints"]["nominal"]
+            assert center["peak_root_stress_pa"] == pytest.approx(1179134.995)
+            assert center["peak_tool_displacement_m"] == pytest.approx(50.56755475e-6)

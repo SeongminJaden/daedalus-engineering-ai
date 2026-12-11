@@ -5366,3 +5366,29 @@ Adding the midpoint exposed 8098.83 mm³ of overlap between the base column
 and forearm. The exporter rejected the handoff. An unobserved interval
 between samples has no clearance guarantee.
 [Example and command](../../core/assembly/README.md#non-adjacent-stock-clearance-at-the-exported-pose).
+
+### Job 400 · named floor retest under a changed scene hierarchy
+
+The tray comparator now follows the selected node through its active scene
+hierarchy. A local control nested the floor under a named group, added a
+second instance as its sibling, and shifted the parent by 1 mm. Only the
+intended floor followed selection, with 240 mm² gained and lost in XZ.
+Replaying the historical full-scene return against the actual source
+footprint gave 8271.8745 mm² gained and 3.2043 mm² lost. These areas
+describe the selected geometry, independently of its node depth in the file.
+
+The [retest protocol](pai-2-compression.md#retesting-the-three-job-400-reports)
+now covers all three job 400 reports. The two-object floor controls remain
+local. My Page showed eleven New reports, no replies and 55 credits.
+
+### Robot design · size link walls for sampled gravity loads
+
+With a 3 kg target payload the start and end poses alone admitted 3/3 mm
+walls. At the horizontal midpoint the same tubes reached 1.312 MPa root
+stress and 58.813 µm tool displacement, exceeding the example limits of
+1.28 MPa and 55 µm. Including the midpoint in selection increased the
+upper wall to 4 mm and kept the forearm at 3 mm. Midpoint stress then fell
+to 1.179 MPa and displacement to 50.568 µm. The CAD and static checks
+share the sampled angles; acceleration and intersample extrema remain
+outside this gravity calculation.
+[Command and load assumptions](../../core/assembly/README.md#selecting-wall-stock-for-the-sampled-segment-under-gravity).

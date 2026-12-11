@@ -15,7 +15,7 @@ from geometry.cad_export.assembly import export_assembly_step
 from geometry.cad_export.hollow_rect import export_step, import_step
 from geometry.cad_export.kernel import require_kernel
 from physics.dynamics.inertia import link_inertia
-from .arm import build_arm, starting_sections
+from .arm import build_arm, joint_segment_samples, starting_sections
 from .stock_clearance import StockClearanceRejected, assess_clearance, stock_clearance
 
 
@@ -85,14 +85,15 @@ def _posed_step(bundle, arm, q, density, kernel):
                 stock_clearance=stock_clearance(shapes, arm))
 
 
-def _sample_motion(bundle, arm, start, end, count, density, kernel, end_clearance, required):
+def _sample_motion(bundle, arm, configurations, density, kernel, end_clearance, required):
+    count = len(configurations)
     samples = []
     with TemporaryDirectory(dir=bundle) as directory:
-        for index, angles in enumerate(np.linspace(start, end, count)):
+        for index, angles in enumerate(configurations):
             clearance = (end_clearance if index == count-1 else
                          _posed_step(Path(directory), arm, angles, density, kernel)["stock_clearance"])
             closest = [p for p in clearance["pairs"] if p["links"] in clearance["closest_pairs"]]
-            sample = dict(index=index, fraction=index/(count-1), joints_rad=angles.tolist(),
+            sample = dict(index=index, fraction=index/(count-1), joints_rad=angles,
                           min_distance_m=clearance["min_distance_m"], closest=closest)
             if required is not None:
                 sample["acceptance"] = assess_clearance(clearance, required)
@@ -136,14 +137,9 @@ def export_selected(selected, directory, *, pose_rad=None, qualification=None, m
         pose_rad = np.asarray(pose_rad, dtype=float)
         if pose_rad.shape != (arm.dof,) or not np.isfinite(pose_rad).all() or not arm.within_limits(pose_rad, tol=0):
             raise ValueError("Export pose must specify six finite joint angles within the joint limits")
+    configurations = None
     if clearance_from_rad is not None or clearance_samples is not None:
-        if (pose_rad is None or clearance_from_rad is None or type(clearance_samples) is not int
-                or not 2 <= clearance_samples <= 17):
-            raise ValueError("Sampled clearance needs start and export poses and 2 to 17 samples")
-        clearance_from_rad = np.asarray(clearance_from_rad, dtype=float)
-        if (clearance_from_rad.shape != (arm.dof,) or not np.isfinite(clearance_from_rad).all()
-                or not arm.within_limits(clearance_from_rad, tol=0)):
-            raise ValueError("Clearance start pose must specify six finite in-range angles")
+        configurations = joint_segment_samples(clearance_from_rad, pose_rad, clearance_samples)
     if qualification is not None and qualification.get("status") != "geometry_only":
         endpoints = qualification.get("endpoints", {})
         nominal = endpoints.get("nominal", {})
@@ -154,6 +150,9 @@ def export_selected(selected, directory, *, pose_rad=None, qualification=None, m
                 or set(endpoints) != set(selected.get("endpoints", {"nominal": selected}))
                 or not all(row.get("passes") for row in endpoints.values())):
             raise ValueError("Pose qualification does not match the selected geometry and export pose")
+    segment = (qualification or {}).get("sampled_segment")
+    if segment and [s["joints_rad"] for s in segment["samples"]] != configurations:
+        raise ValueError("Static qualification samples differ from the CAD segment")
     kernel = require_kernel()
     dest.parent.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(dir=dest.parent) as temporary:
@@ -183,7 +182,7 @@ def export_selected(selected, directory, *, pose_rad=None, qualification=None, m
             clearance = manifest["posed_assembly"]["stock_clearance"]
             if clearance_from_rad is not None:
                 manifest["posed_assembly"]["sampled_stock_clearance"] = _sample_motion(
-                    bundle, arm, clearance_from_rad, pose_rad, clearance_samples, density, kernel,
+                    bundle, arm, configurations, density, kernel,
                     clearance, min_stock_clearance_m)
             elif min_stock_clearance_m is not None:
                 assessment = assess_clearance(clearance, min_stock_clearance_m)

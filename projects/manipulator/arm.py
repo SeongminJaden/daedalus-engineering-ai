@@ -93,3 +93,15 @@ def stretched_pose(spec: ManipulatorSpec = SPEC) -> np.ndarray:
 def payload_force_n(spec: ManipulatorSpec = SPEC) -> np.ndarray:
     # Gravity is -y here, so the payload weight is too.
     return np.array([0.0, -spec.payload_kg * 9.80665, 0.0])
+
+
+def joint_segment_samples(start, end, count):
+    """Bounded joint-linear configurations shared by static sizing and CAD clearance."""
+    if type(count) is not int or not 2 <= count <= 17:
+        raise ValueError("Sampled clearance requires 2 to 17 configurations")
+    arm = build_arm()
+    for angles in (start, end):
+        if (np.shape(angles) != (arm.dof,) or not np.isfinite(angles).all()
+                or not arm.within_limits(angles, tol=0)):
+            raise ValueError("Clearance segment requires six finite in-range angles at both ends")
+    return np.linspace(start, end, count).tolist()
