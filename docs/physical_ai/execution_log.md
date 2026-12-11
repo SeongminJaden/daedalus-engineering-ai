@@ -4667,3 +4667,15 @@ required before returning to the mixed scene. No output was regenerated or
 submitted. The last verified account balance remains 58 credits. This pass
 did not refresh My Page while the shared browser was in use. The next
 service action depends on an organizer reply or relevant optimizer change.
+
+### Job 400 · section profiles around nominal roller-pin axes
+
+For each axle-pin station we tested whether a closed contour encircles the
+source axis and measured the nearest boundary segment. The 144 source and
+12 export matches reproduced every bank, station and index in the archived
+projected-interval record. Among the four surviving negative-Z sites the
+smallest axis-to-boundary distance was 5.6656 mm, versus 5.9486 mm across
+the source. [Method and replay command](pai-2-compression.md#retesting-the-two-reported-job-400-failures).
+This offline check used no credits. Chrome accessibility timed out on both
+attempts, so replies and balance were not refreshed. Last confirmed balance
+was 58 credits. Await an applicable organizer change for a service retest.

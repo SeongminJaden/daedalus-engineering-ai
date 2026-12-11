@@ -305,3 +305,12 @@ atlas size and viewer appearance cannot resolve either task on their own.
 Record the version or organizer reply that triggered the retest, hashes,
 job ID, quoted charge and actual credit change alongside the results.
 The observations above are historical baselines. Recovery remains untested.
+
+Run `python -m scripts.measure_workcell_pin_profiles MESH.glb` on each
+full-scene file to check whether closed section contours enclose the
+original axes. At six axial stations the historical source produced 144
+single-contour matches (48 sites × 3 cuts). The minimum distance from the
+nominal axis to its contour boundary was 5.9486–5.9487 mm. The WEB export
+produced 12 matches, spanning 5.6656–5.9091 mm. This distance reflects both
+shape and axis displacement. An open trace cannot count as an enclosing
+profile. The check measures only the six specified planes.
