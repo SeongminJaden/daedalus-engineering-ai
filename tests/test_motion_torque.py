@@ -67,3 +67,32 @@ def test_motion_cli_emits_json():
                                       "--limits-nm", *map(str, RATINGS), "--duration-s", ".7",
                                       "--samples", "5"])
     assert len(json.loads(result)["joints"]) == 6
+
+
+def test_signed_cancellation_yields_two_duration_bounds():
+    from projects.manipulator.motion_torque import _duration_interval
+    # |3 - 4/T²| <= 1 gives 1 <= T <= sqrt(2).
+    g = np.array([[0.], [3.], [0.]])
+    h = np.array([[0.], [-4.], [0.]])
+    result = _duration_interval(g, h, [1.], ["shoulder"])
+    assert result["min_duration_s"] == pytest.approx(1.)
+    assert result["max_duration_s"] == pytest.approx(np.sqrt(2))
+    assert result["min_at"] == result["max_at"] == {"joint": "shoulder", "path_fraction": .5}
+    h[1] = 4.
+    assert not _duration_interval(g, h, [1.], ["shoulder"])["feasible"]
+    h[1] = 0.
+    assert not _duration_interval(g, h, [1.], ["shoulder"])["feasible"]
+    g[1] = 0.
+    free = _duration_interval(g, h, [1.], ["shoulder"])
+    assert free["min_duration_s"] == 0. and free["max_duration_s"] is None
+
+
+def test_limiting_move_duration_replays_in_full_motion_screen():
+    low = motion_screen(START, END, .7, RATINGS)["duration_interval"]
+    assert low["min_at"] == {"joint": "j2_shoulder", "path_fraction": .25}
+    assert low["min_duration_s"] == pytest.approx(1.10551203483)
+    assert low["max_duration_s"] is None
+    for delta in (-.0001, .0001):
+        report = motion_screen(START, END, low["min_duration_s"] + delta, RATINGS)
+        assert report["moving_passes"] == (delta > 0)
+        assert report["duration_interval"] == low

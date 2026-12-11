@@ -7,7 +7,7 @@ import numpy as np
 
 from core.assembly import gravity_vector, joint_torques, position_jacobian
 from core.materials import get_material
-from physics.dynamics.equations import CHRISTOFFEL_STEP, inverse_dynamics
+from physics.dynamics.equations import CHRISTOFFEL_STEP, coriolis_matrix, mass_matrix
 from physics.dynamics.trajectory import JointTrajectory, TorqueProfile
 from .arm import build_arm, starting_sections
 from .spec import SPEC
@@ -23,6 +23,29 @@ def _point_acceleration(arm, q, qd, qdd, jac):
     derivative = (position_jacobian(arm, q + step * direction)
                   - position_jacobian(arm, q - step * direction)) / (2 * step)
     return jac @ qdd + speed * (derivative @ qd)
+
+
+def _duration_interval(holding, inertia, allowed, joint_names):
+    """Intersect signed torque constraints in x = 1/T² for positive durations."""
+    low, high = 0., math.inf
+    min_at = max_at = None
+    empty = dict(feasible=False, min_duration_s=None, max_duration_s=None)
+    for i, j in np.ndindex(holding.shape):
+        g, h, limit = float(holding[i, j]), float(inertia[i, j]), float(allowed[j])
+        site = dict(joint=joint_names[j], path_fraction=i / (len(holding) - 1))
+        if h == 0:
+            if abs(g) > limit:
+                return dict(**empty, conflict_at=site)
+            continue
+        near, far = sorted(((-limit - g) / h, (limit - g) / h))
+        if near > low:
+            low, max_at = near, site
+        if far < high:
+            high, min_at = far, site
+        if high <= 0 or low > high:
+            return dict(**empty, conflict_at=site)
+    return dict(feasible=True, min_duration_s=1 / math.sqrt(high), min_at=min_at,
+                max_duration_s=1 / math.sqrt(low) if low else None, max_at=max_at)
 
 
 def motion_screen(start_rad, end_rad, duration_s, limits_nm, payload_kg=3.,
@@ -42,22 +65,27 @@ def motion_screen(start_rad, end_rad, duration_s, limits_nm, payload_kg=3.,
     u = np.linspace(0., 1., samples)[:, None]
     delta = end - start
     q = start + (u**3 * (10 - 15*u + 6*u**2)) * delta
-    with np.errstate(over="ignore", invalid="ignore"):
-        qd = 30 * u**2 * (1 - u)**2 * delta / duration_s
-        qdd = 60 * u * (1 - u) * (1 - 2*u) * delta / duration_s / duration_s
-    if not np.isfinite(qd).all() or not np.isfinite(qdd).all():
-        raise ValueError("Duration produces nonfinite trajectory derivatives")
+    # Derivatives in path fraction equal the rates of a one-second reference move.
+    dq = 30 * u**2 * (1 - u)**2 * delta
+    ddq = 60 * u * (1 - u) * (1 - 2*u) * delta
     times = u.ravel() * duration_s
-    trajectory = JointTrajectory(times, q, qd, qdd, "quintic")
-    moving, holding = np.empty_like(q), np.empty_like(q)
+    with np.errstate(over="ignore", invalid="ignore"):
+        trajectory = JointTrajectory(times, q, dq / duration_s, ddq / duration_s / duration_s,
+                                     "quintic")
+    if not np.isfinite(trajectory.qd).all() or not np.isfinite(trajectory.qdd).all():
+        raise ValueError("Duration produces nonfinite trajectory derivatives")
+    inertia, holding = np.empty_like(q), np.empty_like(q)
     density = get_material(arm.material_id).density_kg_m3
     weight = payload_kg * gravity_vector()
     for i in range(samples):
         jac = position_jacobian(arm, q[i])
-        acc = _point_acceleration(arm, q[i], qd[i], qdd[i], jac)
+        acc = _point_acceleration(arm, q[i], dq[i], ddq[i], jac)
         holding[i] = joint_torques(arm, q[i], density, tip_force_n=weight)
-        moving[i] = inverse_dynamics(arm, q[i], qd[i], qdd[i], density,
-                                     tip_force_n=weight - payload_kg * acc)
+        inertia[i] = (mass_matrix(arm, q[i], density) @ ddq[i]
+                      + coriolis_matrix(arm, q[i], dq[i], density) @ dq[i]
+                      + jac.T @ (payload_kg * acc))
+    with np.errstate(over="ignore", invalid="ignore"):
+        moving = holding + inertia / duration_s / duration_s
     if not np.isfinite(moving).all() or not np.isfinite(holding).all():
         raise ValueError("Nonfinite torque along the supplied motion")
     profile = TorqueProfile(times, moving, holding, trajectory)
@@ -72,6 +100,7 @@ def motion_screen(start_rad, end_rad, duration_s, limits_nm, payload_kg=3.,
                                 limit_nm=float(limits[j]), moving_spare_nm=float(limits[j]) - moving_nm)
     return dict(payload_kg=payload_kg, start_rad=start.tolist(), end_rad=end.tolist(),
                 duration_s=duration_s, samples=samples, margin=margin, joints=rows,
+                duration_interval=_duration_interval(holding, inertia, limits / margin, list(rows)),
                 static_passes=all(r["static_required_nm"] <= r["limit_nm"] for r in rows.values()),
                 moving_passes=all(r["moving_spare_nm"] >= 0 for r in rows.values()))
 

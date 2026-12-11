@@ -451,3 +451,26 @@ These are sampled rigid-body estimates. At 81 samples the 0.7 s
 shoulder peak rises from 40.71 to 40.85 N·m. The model omits gearbox
 losses, reflected rotor inertia, friction, payload rotational inertia
 and compliance. Motor thermal duty and joint speed require separate checks.
+
+The command also returns the feasible `duration_interval` for the same
+path, payload, torque margin and sample fractions. The 3 kg example
+above requires at least **1.105512 s**. The shoulder reaches its 32 N·m
+rating one quarter of the way through the move in elapsed time. Repeating
+the motion 0.1 ms faster fails the torque screen. Repeating it 0.1 ms
+slower passes. Both the 21- and 81-sample grids give this boundary.
+
+At each sample the signed torque has the form `g + h/T²`, where g is
+the holding torque and h is the inertial torque for the one-second
+reference move. Intersecting the joint rating inequalities in `1/T²`
+gives all feasible positive durations. Opposing gravity and inertial
+torques can impose a finite maximum as well as a minimum. A null
+maximum means any longer duration remains feasible. A zero lower bound
+denotes an open endpoint. This interval covers the sampled output
+torques; speed, travel between samples and motor thermal limits require
+their own checks.
+
+Grid alignment matters at sub-millisecond precision. A 64-sample grid
+gave 1.105197 s and a 129-sample grid gave 1.105512 s. A separate local
+search of the shoulder demand over time fractions 0.23 to 0.27 found a
+stricter point at 0.246985, requiring 1.105584 s. Report the sample grid
+with any inferred duration and retain margin for between-sample peaks.
