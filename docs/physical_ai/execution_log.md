@@ -3833,3 +3833,27 @@ Render resets four GLB materials to metallic 0, roughness 1”. The form
 listed engine-job-396.log automatically. All eight manual reports showed
 New and blank replies. Ten WEB jobs have completed. Retest after a relevant
 fix, checking for equivalent texture maps before comparing rendered cues.
+
+## Pixelwise comparison for job 396 — 2026-12-11 KST
+
+The three archived views allow a replay without Blender or another upload.
+Run `python scripts/compare_material_views.py docs/physical_ai/material-396-{source,decoded,restored}.png`
+in Bash or Zsh. For each sphere we averaged absolute differences over
+RGB channels and pixels fully opaque in all three images. The same source
+and mask enter both comparisons. Errors are in 8-bit display values.
+
+| Source metallic, roughness | Shared pixels | WEB error | Error after restoring factors |
+| --- | ---: | ---: | ---: |
+| 0, 0.15 | 7,900 | 5.394 | 0.627 |
+| 0, 0.80 | 7,905 | 1.102 | 0.630 |
+| 1, 0.15 | 7,901 | 90.579 | 0.110 |
+| 1, 0.80 | 7,902 | 27.663 | 0.572 |
+
+The largest change occurred on the smooth metal sphere. This comparison
+excludes silhouette changes and measures one simulated view. Identity
+returned zero throughout. Black and white controls gave 255 in either
+order, and a tile without shared opaque pixels raised an error.
+
+All eight reports still showed New with no reply. The balance remained
+70 credits. Use the same camera and pixel mask rule on a future APP
+return if paired input reuse is permitted.
