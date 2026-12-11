@@ -226,5 +226,32 @@ specified static limits.
 Link mass sums the six prismatic members and excludes the gripper and
 payload. Deltas subtract the baseline from the candidate. Each joint's
 demand uses its own peak over the shared poses. The payload delta is null
-when either upper bound is unbounded or infeasible. Check structural
-strength, buckling and deflection separately before selecting a thinner wall.
+when either upper bound is unbounded or infeasible. The comparison also evaluates the two main arm tubes under the target load.
+
+### Thin-link stress and deflection
+
+The two section comparison commands above return `beam_peaks` for the
+upper arm and forearm. The table gives maxima over the extended and bent
+poses for the 3 kg target and the 0.5 kg offset tool. All maxima here
+occur in the extended pose.
+
+| Wall thickness, upper arm / forearm (mm) | Upper arm root stress (MPa) | Upper arm end displacement (µm) | Forearm root stress (MPa) | Forearm end displacement (µm) |
+| --- | ---: | ---: | ---: | ---: |
+| 4 / 4 | 1.041076 | 6.085284 | 0.931839 | 4.456297 |
+| 4 / 2 | 1.019173 | 5.973546 | 1.678522 | 8.060076 |
+| 2 / 2 | 1.858797 | 10.944229 | 1.678522 | 8.060076 |
+
+Each tube is a uniform Euler–Bernoulli cantilever clamped at its own root.
+Local X follows the span, Y the outer height and Z the outer width.
+The load includes uniform tube self-weight, gravity on distal members,
+payload at the tool origin and fixed tool weight at its transformed
+centre of mass. Distal forces and couples act at the tube end. The
+reported root normal stress is the maximum absolute corner stress from
+axial load and biaxial bending. Local end displacement combines both
+transverse bending components. Each metric records its own peak pose.
+
+These are service-load estimates. The joint torque multiplier applies
+only to actuator demand. Physical tool positioning also depends on joint
+and mounting compliance and deflection transmitted from upstream links.
+The beam comparison excludes torsional and shear stress, local stress
+concentrations, buckling, dynamic loads and whole-arm tool displacement.

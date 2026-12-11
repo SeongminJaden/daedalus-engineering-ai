@@ -79,3 +79,58 @@ def test_cli_combines_overrides_and_rejects_duplicates():
                                capture_output=True, text=True, timeout=15)
     assert duplicate.returncode == 2
     assert "Duplicate section" in duplicate.stderr
+
+
+def test_beam_response_matches_cantilever_load_and_couple_superposition():
+    import math
+    import numpy as np
+    from projects.manipulator.arm import build_arm
+    from projects.manipulator.payload_bending import _cantilever
+
+    link = build_arm().link("forearm")
+    b, h, t = .050, .070, .004
+    length, modulus = link.length_m, 69.e9
+    area = b * h - (b - 2*t) * (h - 2*t)
+    iz = (b * h**3 - (b - 2*t) * (h - 2*t)**3) / 12
+    iy = (h * b**3 - (h - 2*t) * (b - 2*t)**3) / 12
+    # Force (3, -4, 6), end couple (7, -2, 5) and total uniform load
+    # (1, -8, 2). Torsion about X does not contribute normal stress.
+    stress, deflection = _cantilever(link, np.array([3., -4., 6.]),
+                                     np.array([7., -2., 5.]), np.array([1., -8., 2.]), modulus)
+    mz_root = 5 - 4*length - 8*length/2
+    my_root = -2 - 6*length - 2*length/2
+    expected_stress = 4/area + abs(mz_root)*h/(2*iz) + abs(my_root)*b/(2*iy)
+    dy = (-4*length**3/3 + 5*length**2/2 - 8*length**3/8) / (modulus*iz)
+    dz = (6*length**3/3 + 2*length**2/2 + 2*length**3/8) / (modulus*iy)
+    assert stress == pytest.approx(expected_stress)
+    assert deflection == pytest.approx(math.hypot(dy, dz))
+
+
+def test_forearm_horizontal_root_stress_cross_checks_elbow_torque():
+    result = screen(LIMITS, **TOOL, section_overrides={"forearm": THIN})
+    for design, wall in (("baseline", .004), ("candidate", .002)):
+        row = result[design]
+        beam = row["beam_peaks"]["forearm"]
+        elbow = next(item for item in row["joint_requirements"] if item["joint"] == "j3_elbow")
+        assert beam["root_normal_stress_pa_pose"] == elbow["limiting_pose"] == "extended"
+        section_modulus = (.05 * .07**3 - (.05 - 2*wall) * (.07 - 2*wall)**3) / (6 * .07)
+        assert beam["root_normal_stress_pa"] == pytest.approx(
+            elbow["required_nm"] / (1.3 * section_modulus))
+    after = result["candidate"]["beam_peaks"]["forearm"]
+    before = result["baseline"]["beam_peaks"]["forearm"]
+    assert 1.80 < after["tip_transverse_deflection_m"] / before["tip_transverse_deflection_m"] < 1.82
+
+
+def test_fixed_tool_centroid_shifts_bending_response_at_equal_mass():
+    def peaks(offset_x):
+        return screen(LIMITS, tool_mass_kg=.5, tool_com_m=(offset_x, 0., 0.),
+                      waypoints={"reach": [0.] * 6}, section_overrides={"forearm": THIN}
+                      )["candidate"]["beam_peaks"]["forearm"]
+
+    centred, remote = peaks(0.), peaks(.08)
+    # Moving the same mass along +X adds only an end couple of m g dx.
+    from core.materials import get_material
+    modulus = get_material(SPEC.materials["link"]).axial_modulus_pa()
+    iz = (.05 * .07**3 - .046 * .066**3) / 12
+    expected = .5 * STANDARD_GRAVITY * .08 * SPEC.forearm_m**2 / (2 * modulus * iz)
+    assert remote["tip_transverse_deflection_m"] - centred["tip_transverse_deflection_m"] == pytest.approx(expected)

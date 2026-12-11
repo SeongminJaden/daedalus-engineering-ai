@@ -8,6 +8,7 @@ from pathlib import Path
 from core.assembly import static_payload_envelope
 from core.materials import get_material
 from .arm import Section, build_arm, starting_sections, stretched_pose
+from .payload_bending import beam_peaks
 from .spec import SPEC
 
 
@@ -104,7 +105,8 @@ def screen(limits_nm, target_kg=SPEC.payload_kg, margin=SPEC.torque_margin, *,
     if waypoints is None:
         waypoints = {"extended": stretched_pose().tolist(), "bent": [0, .5, -1, 0, .5, 0]}
     poses = _sample_poses(arm, waypoints, interior_samples)
-    density = get_material(arm.material_id).density_kg_m3
+    material = get_material(arm.material_id)
+    density = material.density_kg_m3
 
     def evaluate(design):
         envelope = static_payload_envelope(
@@ -124,6 +126,8 @@ def screen(limits_nm, target_kg=SPEC.payload_kg, margin=SPEC.torque_margin, *,
     candidate_arm = build_arm(sections | section_overrides)
     baseline = evaluate(arm)
     candidate = evaluate(candidate_arm)
+    for design, record in ((arm, baseline), (candidate_arm, candidate)):
+        record["beam_peaks"] = beam_peaks(design, poses, material, target_kg, tool_mass_kg, tool_com_m)
     before, after = baseline["max_payload_kg"], candidate["max_payload_kg"]
     required = {row["joint"]: row["required_nm"] for row in baseline["joint_requirements"]}
     return dict(**report, sections=changes, baseline=baseline, candidate=candidate,
