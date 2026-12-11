@@ -3644,3 +3644,25 @@ the job 390 camera figure returned HTTP 200 from GitHub Pages and matched
 the local files byte for byte at revision `f8758fa`. The authenticated
 report view timed out during this check. Recheck replies before scheduling
 any repeat run. No service job was submitted.
+
+## Indexed connectivity of the label strip — 2026-12-11 KST
+
+For `label-strip-004` we examined the archived job 392 pair with trimesh
+5.2.2, loading each scene with processing disabled. In the source, 32
+indexed vertices formed four closed components. In the return, 144
+indexed vertices formed 48 disconnected triangles with 144 singly incident
+edges. A reader relying on shared indices would split each pad into faces.
+
+We grouped world-space positions by exact equality with
+`numpy.unique(vertices, axis=0, return_inverse=True)` and remapped the
+faces in a geometry-only copy. Both files then had 32 unique positions,
+four closed components with consistent winding and zero singly incident
+edges. No tolerance, hole filling or face repair was applied. Per-pad
+signed volumes ranged from 1600.0000 to 1600.0003 mm³ in the source and
+1614.7723 to 1614.7730 mm³ in the return, an increase of about 0.92%.
+The open edges in the indexed representation therefore give no evidence
+of a physical gap. Retain the original UV seams for appearance checks.
+
+The WEB account again displayed seven reports with empty reply fields and
+73 credits. For the first eligible APP comparison, record connectivity
+both before and after grouping identical positions.
