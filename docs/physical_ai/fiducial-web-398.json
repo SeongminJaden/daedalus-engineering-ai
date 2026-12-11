@@ -1,0 +1,365 @@
+{
+  "job": 398,
+  "preset": "Modeled Asset / Real-time Render",
+  "elapsed_seconds": 48,
+  "credits_before": 70,
+  "credits_after": 67,
+  "render": "Blender Cycles CPU, 256 x 256, 400 px focal length, nominal marker widths in pixels",
+  "detector": "OpenCV 4.11.0 DICT_APRILTAG_36h11",
+  "source": {
+    "sha256": "6084c4ea23ca84a1d11ac0215089c8dc3cd2e753d30f61390939a678596ddba9",
+    "bytes": 1712,
+    "triangles": 2,
+    "texture_size_px": [
+      160,
+      160
+    ],
+    "detections": {
+      "128": {
+        "ids": [
+          17
+        ],
+        "mirrored_ids": [],
+        "corners_px": [
+          [
+            64.0,
+            64.0
+          ],
+          [
+            191.0,
+            64.0
+          ],
+          [
+            191.0,
+            191.0
+          ],
+          [
+            63.0,
+            191.0
+          ]
+        ]
+      },
+      "64": {
+        "ids": [
+          17
+        ],
+        "mirrored_ids": [],
+        "corners_px": [
+          [
+            95.0,
+            93.0
+          ],
+          [
+            160.0,
+            97.0
+          ],
+          [
+            159.0,
+            159.0
+          ],
+          [
+            96.0,
+            159.0
+          ]
+        ]
+      },
+      "48": {
+        "ids": [
+          17
+        ],
+        "mirrored_ids": [],
+        "corners_px": [
+          [
+            104.0,
+            104.0
+          ],
+          [
+            151.0,
+            104.0
+          ],
+          [
+            150.0,
+            152.0
+          ],
+          [
+            103.0,
+            153.0
+          ]
+        ]
+      },
+      "32": {
+        "ids": [
+          17
+        ],
+        "mirrored_ids": [],
+        "corners_px": [
+          [
+            112.0,
+            112.0
+          ],
+          [
+            142.0,
+            111.0
+          ],
+          [
+            144.0,
+            143.0
+          ],
+          [
+            113.0,
+            144.0
+          ]
+        ]
+      },
+      "24": {
+        "ids": [],
+        "mirrored_ids": []
+      },
+      "16": {
+        "ids": [],
+        "mirrored_ids": []
+      }
+    }
+  },
+  "export": {
+    "sha256": "264be2a44438685f7f33f390a28a283e2d5867ad364780f36b66c49019732fde",
+    "bytes": 2264,
+    "triangles": 2,
+    "texture_size_px": [
+      21,
+      21
+    ],
+    "detections": {
+      "128": {
+        "ids": [
+          17
+        ],
+        "mirrored_ids": [],
+        "corners_px": [
+          [
+            64.0,
+            63.0
+          ],
+          [
+            192.0,
+            61.0
+          ],
+          [
+            193.0,
+            192.0
+          ],
+          [
+            61.0,
+            190.0
+          ]
+        ]
+      },
+      "64": {
+        "ids": [
+          17
+        ],
+        "mirrored_ids": [],
+        "corners_px": [
+          [
+            96.0,
+            95.0
+          ],
+          [
+            160.0,
+            96.0
+          ],
+          [
+            160.0,
+            160.0
+          ],
+          [
+            95.0,
+            159.0
+          ]
+        ]
+      },
+      "48": {
+        "ids": [
+          17
+        ],
+        "mirrored_ids": [],
+        "corners_px": [
+          [
+            105.0,
+            103.0
+          ],
+          [
+            152.0,
+            103.0
+          ],
+          [
+            151.0,
+            152.0
+          ],
+          [
+            103.0,
+            151.0
+          ]
+        ]
+      },
+      "32": {
+        "ids": [
+          17
+        ],
+        "mirrored_ids": [],
+        "corners_px": [
+          [
+            113.0,
+            111.0
+          ],
+          [
+            144.0,
+            112.0
+          ],
+          [
+            143.0,
+            144.0
+          ],
+          [
+            111.0,
+            143.0
+          ]
+        ]
+      },
+      "24": {
+        "ids": [
+          17
+        ],
+        "mirrored_ids": [],
+        "corners_px": [
+          [
+            116.0,
+            115.0
+          ],
+          [
+            140.0,
+            116.0
+          ],
+          [
+            139.0,
+            140.0
+          ],
+          [
+            115.0,
+            139.0
+          ]
+        ]
+      },
+      "16": {
+        "ids": [
+          17
+        ],
+        "mirrored_ids": [],
+        "corners_px": [
+          [
+            120.0,
+            120.0
+          ],
+          [
+            135.0,
+            120.0
+          ],
+          [
+            135.0,
+            135.0
+          ],
+          [
+            120.0,
+            135.0
+          ]
+        ]
+      }
+    }
+  },
+  "metrics": {
+    "expected_id": 17,
+    "total_views": 6,
+    "eligible_views": 4,
+    "eligible_rate": 0.6666666666666666,
+    "retention_rate": 1.0,
+    "counts": {
+      "retained": 4,
+      "missed": 0,
+      "wrong_id": 0,
+      "multiple": 0,
+      "excluded_source": 2
+    },
+    "views": {
+      "128": {
+        "source_ids": [
+          17
+        ],
+        "observed_ids": [
+          17
+        ],
+        "outcome": "retained",
+        "center_shift_px": [
+          0.25,
+          -1.0
+        ],
+        "corner_rms_px": 2.29128784747792
+      },
+      "64": {
+        "source_ids": [
+          17
+        ],
+        "observed_ids": [
+          17
+        ],
+        "outcome": "retained",
+        "center_shift_px": [
+          0.25,
+          0.5
+        ],
+        "corner_rms_px": 1.5
+      },
+      "48": {
+        "source_ids": [
+          17
+        ],
+        "observed_ids": [
+          17
+        ],
+        "outcome": "retained",
+        "center_shift_px": [
+          0.75,
+          -1.0
+        ],
+        "corner_rms_px": 1.5
+      },
+      "32": {
+        "source_ids": [
+          17
+        ],
+        "observed_ids": [
+          17
+        ],
+        "outcome": "retained",
+        "center_shift_px": [
+          0.0,
+          0.0
+        ],
+        "corner_rms_px": 1.8708286933869707
+      },
+      "24": {
+        "source_ids": [],
+        "observed_ids": [
+          17
+        ],
+        "outcome": "excluded_source"
+      },
+      "16": {
+        "source_ids": [],
+        "observed_ids": [
+          17
+        ],
+        "outcome": "excluded_source"
+      }
+    }
+  }
+}

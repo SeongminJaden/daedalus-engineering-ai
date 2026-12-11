@@ -3885,3 +3885,35 @@ and multiple-marker controls produced no displacement estimates. These
 image manipulations calibrate the scorer. They establish no physical pose
 accuracy. Compare both corner and centre displacement on an eligible APP
 export. All eight WEB reports remained New without replies, with 70 credits.
+
+## WEB job 398 — AprilTag localization — 2026-12-11 KST
+
+The 100 mm plate from `fiducial-001` entered the WEB optimizer once as a
+Modeled Asset with Real-time Render, automatic limits, normal map off and
+GLB output. The job completed in 48 seconds. The quoted three credits
+matched the balance change from 70 to 67. File size increased from 1,712
+to 2,264 bytes. Both meshes contain two triangles. The base colour image
+changed from 160 × 160 to 21 × 21 pixels.
+
+We decoded the returned mesh with trimesh and exported with normals for
+the Ubuntu Cycles renderer. All six rerendered source images matched the
+earlier baseline pixel for pixel. The [paired detection record](fiducial-web-398.json)
+includes the original file digests and the observations used by the
+Daedalus evaluator. To replay without Blender or a service account, run
+
+```python
+import json
+from pathlib import Path
+from core.fiducial import evaluate
+
+case = json.loads(Path("docs/physical_ai/fiducial-web-398.json").read_text())
+result = evaluate(case["source"]["detections"], case["export"]["detections"], expected_id=17)
+assert result == case["metrics"]
+```
+
+ID 17 survived at nominal widths 128, 64, 48 and 32 px. Corner RMS
+displacements were 2.29, 1.50, 1.50 and 1.87 px respectively. At 24 and
+16 px only the return decoded. These two views were excluded from the
+retention denominator. Six simulated views of one plate cannot establish
+a general improvement in detection range. No issue was filed. Use this
+plate as the isolated reference for a cluttered workcell comparison.

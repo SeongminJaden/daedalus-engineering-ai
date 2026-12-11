@@ -415,7 +415,13 @@ command. Proposed direction:
 
 ## Physical AI roadmap · December 2026
 
-[Desktop APP field study, workcell inputs and mesh–texture load matrix](docs/physical_ai/app-field-study.md)
+[Marker evaluation API and CLI](core/fiducial.py) · [Workcell inputs and mesh–texture load matrix](docs/physical_ai/app-field-study.md)
+
+Daedalus evaluates matched marker observations with
+`python -m core.fiducial source.json observed.json --expected-id 17`.
+The evaluator accepts detector outputs from any source. It reports recognition
+conditional on source visibility and measures displacement of corresponding
+corners in pixels. [Input schema and example](docs/physical_ai/pai-2-compression.md)
 
 ### AeroPyle WEB measurements
 
@@ -432,6 +438,8 @@ Each row compares one synthetic source asset with one downloaded GLB. The jobs u
 | [Height field · 388](docs/physical_ai/surface-web-388.json) | All 289 sampled positions retained a unique height. Relative to the source, RMS displacement was 0.0620 mm and maximum sampled displacement was 0.2008 mm. |
 | [Alpha mask · 390](docs/physical_ai/alpha-web-390.json) | In a [simulated camera view](docs/physical_ai/alpha-390-render.png), the fully transparent band became opaque. The export used JPEG and omitted the mask mode. |
 | [Vertex labels · 392](docs/physical_ai/labels-web-392.json) | JPEG baking changed all 336 sampled RGB values. Matching each sample to the nearest of four reference colours recovered every label on this strip. |
+| [Material spheres · 396](docs/physical_ai/execution_log.md#web-job-396--loss-of-metallic-and-roughness-factors--2026-12-11-kst) | Four distinct materials acquired identical metallic and roughness factors. Restoring those factors reduced smooth-metal mean absolute RGB error from 90.579 to 0.110 in a fixed simulated view. |
+| [AprilTag · 398](docs/physical_ai/fiducial-web-398.json) | All four readable reference views retained ID 17. Corner RMS displacement ranged from 1.50 to 2.29 pixels. Two additional views were readable only after optimization. |
 
 ### Local CAD controls
 
