@@ -2429,3 +2429,34 @@ At factor 2, keeping the 1.0 mm upper tube fails the upper-arm +z wall
 compression check with either forearm gauge. The thicker upper tube adds
 27.956 g. Both selected designs reach their largest tool deflection when both
 walls take the full undersize.
+
+#### Selecting stock against a tighter tool deflection limit
+
+At a fixed plate design factor of 2, lowering the tool displacement ceiling
+from 0.85 to 0.80 mm requires a thicker forearm for the same 20 kg payload.
+The report's `selected_tool_displacement_headroom` records the limit minus the
+largest modeled tool displacement across sampled poses, wall endpoints and
+the target and optional reserve loads. All three lengths are in meters.
+
+```sh
+pose_file=$(mktemp)
+printf '%s\n' '{"extended":[0,0,0,0,0,0]}' > "$pose_file"
+for limit in .00085 .00080; do
+  python -m projects.manipulator.wall_sizing \
+    --upper-walls-m .001 .0012 --forearm-walls-m .001 .0012 \
+    --waypoints "$pose_file" --target-kg 20 --wall-undersize-m .0001 .0001 \
+    --limits-nm 1000 1000 1000 1000 1000 1000 --stress-limit-pa 100000000 \
+    --plate-buckling-k 4 --plate-proportional-limit-pa 180000000 --plate-min-factor 2 \
+    --tool-limit-m "$limit" |
+    python -c 'import json,sys; r=json.load(sys.stdin); s=r["selected"]; print(s["upper_wall_m"], s["forearm_wall_m"], r["selected_tool_displacement_headroom"])'
+done
+rm "$pose_file"
+```
+
+| Tool displacement limit | Upper / forearm nominal wall | Worst displacement | Headroom |
+| --- | --- | ---: | ---: |
+| 0.85 mm | 1.2 / 1.0 mm | 0.809813 mm | 0.040187 mm |
+| 0.80 mm | 1.2 / 1.2 mm | 0.753343 mm | 0.046657 mm |
+
+Both maxima occur at the extended pose with both walls reduced by 0.1 mm.
+At the tighter limit the original pair exceeds the allowance by 0.009813 mm.

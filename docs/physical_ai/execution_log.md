@@ -6238,3 +6238,27 @@ plate factor from one to two changes the lightest passing nominal pair
 from 1.0/1.0 mm to 1.2/1.0 mm. Nominal link mass rises by 27.96 g and
 the greatest sampled tool deflection falls from 0.912592 to 0.809813 mm.
 The example uses the same static load and manufacturing endpoints.
+
+### WEB job 409 · lateral positioning tolerance during jaw entry
+
+A 29 mm gauge has 0.5 mm nominal clearance on each side of the 30 mm
+aperture. To test the positioning consequence, we clipped the original and
+returned triangles against the displaced gauge footprint (8 mm thick in Y)
+and advanced its leading face along +Z. Both meshes cleared at lateral
+offsets of −0.4 and +0.4 mm. At −0.6 and +0.6 mm both first touched the
+shoulder at Z = 30.000 mm. A local convex hull per jaw predicted contact
+at 29.571 mm in those two cases. This is a geometric check of the archived
+return, with no friction, compliance or physical trials. The zero-offset
+replay reproduced the original JSON. Reproduce each offset with
+`python -m scripts.measure_jaw_entry artifacts/beta/mirrored-jaws-001 --offset-x-mm 0.6`.
+The WEB dashboard showed eleven New reports with empty replies and 52 credits;
+no new run was submitted.
+
+### Robot design · tool displacement headroom at the governing stock endpoint
+
+With a 20 kg payload and local plate factor of two, changing the allowed
+tool displacement from 0.85 to 0.80 mm changes the lightest qualifying
+forearm from 1.0 to 1.2 mm. The 1.2 mm upper arm stays selected. The chosen
+design has 0.046657 mm remaining displacement allowance at the tighter
+limit. Its report identifies the extended pose and both reduced walls as
+the governing case.

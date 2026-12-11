@@ -512,3 +512,27 @@ def test_plate_factor_selects_heavier_upper_wall_at_fixed_payload():
             assert not row["passes"] and plate["status"] == "over_design_allowable"
         else:
             assert row["passes"] and selected["arm_link_mass_kg"] <= row["arm_link_mass_kg"]
+
+
+def test_selected_displacement_headroom_changes_stock_at_same_payload():
+    from projects.manipulator.wall_sizing import select_walls
+
+    opts = dict(upper_walls_m=[.001, .0012], forearm_walls_m=[.001, .0012],
+                stress_limit_pa=1e8, limits_nm=[1000]*6, waypoints={"extended": [0]*6},
+                target_kg=20., wall_undersize_m=(.0001, .0001), plate_min_factor=2.,
+                plate_buckling_k=4., plate_proportional_limit_pa=180e6)
+    for limit, forearm, expected in [(.00085, .001, .0008098130283),
+                                     (.00080, .0012, .0007533429671)]:
+        r = select_walls(**opts, tool_limit_m=limit)
+        s = r["selected"]
+        assert (s["upper_wall_m"], s["forearm_wall_m"]) == (.0012, forearm)
+        h = r["selected_tool_displacement_headroom"]
+        assert h["limit_m"] == limit and h["demand_m"] == pytest.approx(expected)
+        assert h["headroom_m"] == pytest.approx(limit - expected)
+        assert h["witness"] == dict(load_case="target", payload_kg=20., endpoint="both_reduced", pose="extended")
+        assert h["demand_m"] == max(e["peak_tool_displacement_m"] for e in s["endpoints"].values())
+
+    reserve = select_walls(**(opts | dict(target_kg=19., required_reserve_kg=1.)), tool_limit_m=.0008)
+    h = reserve["selected_tool_displacement_headroom"]
+    assert h["witness"]["load_case"] == "reserve" and h["witness"]["payload_kg"] == 20.
+    assert h["demand_m"] == pytest.approx(.0007533429671)

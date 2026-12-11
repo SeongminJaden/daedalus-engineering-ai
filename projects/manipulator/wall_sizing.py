@@ -691,6 +691,11 @@ def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, 
                 allowable_tool_displacement_m=tool_limit_m, target_kg=target_kg, tool_mass_kg=tool_mass_kg,
                 tool_com_m=list(tool_com_m), payload_com_m=list(payload_com_m), poses_rad=sample["poses_rad"], torque_margin=sample["margin"],
                 torque_limits_nm=sample["limits_nm"], wall_undersize_m=list(wall_undersize_m))
+    if best is not None:
+        point = displacement_point(best, target_kg, required_reserve_kg)
+        demand = point["worst_displacement_m"]
+        report["selected_tool_displacement_headroom"] = dict(limit_m=tool_limit_m, demand_m=demand,
+                                                              headroom_m=tool_limit_m-demand, witness=point["witness"])
     if capacity_plate:
         report["payload_interval_plate_buckling"] = True
     if capacity_column:
