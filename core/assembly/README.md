@@ -619,3 +619,34 @@ pass flags cover all tested endpoints, with measurements and flags for
 each case under `endpoints`. This discrete screen does not establish a
 bound for intermediate wall thicknesses, spatially varying wall loss,
 torsion or local plate buckling.
+
+#### Gauge selection with compliant joints
+
+To include output joint flexibility, give six spring rates in J1 to J6
+order. Each candidate and manufacturing endpoint gets its own gravity
+torques, joint rotations and tool displacement. At each pose the solver
+adds the signed joint and tube displacement vectors in world coordinates
+before computing their magnitude. `--tool-limit-m` then limits the
+combined displacement. Omitting the rates retains the rigid-joint model.
+
+```bash
+python -m projects.manipulator.wall_sizing \
+  --upper-walls-m .003 .004 --forearm-walls-m .003 .004 \
+  --stress-limit-pa 2000000 --tool-limit-m .000500 \
+  --limits-nm 10 32 21 5 8 5 --target-kg 3 \
+  --tool-mass-kg .5 --tool-com-m .08 .04 0 --wall-undersize-m .0002 .0002 \
+  --joint-stiffness-nm-rad 20000 90000 30000 15000 15000 10000
+```
+
+| Nominal upper / forearm (mm) | Nominal tube-only bending (µm) | Nominal total (µm) | Largest total over four endpoints (µm) |
+| --- | ---: | ---: | ---: |
+| 3 / 3 | 58.813 | 499.419 | 502.257 |
+| 3 / 4 | 54.730 | 498.055 | 500.363 |
+| 4 / 3 | 50.568 | 491.993 | 493.784 |
+| 4 / 4 | 46.414 | 490.559 | 491.811 |
+
+At 500 µm the rigid-joint model selects 3 / 3 mm. Including the given
+joint stiffnesses selects 4 / 3 mm. For the 3 / 3 mm pair the nominal
+arm passes, but at 2.8 / 2.8 mm the extended arm exceeds the tolerance
+by 2.257 µm. `displacement_passes` reports the selected model's verdict;
+`bending_passes` retains the tube-only comparison for diagnosis.

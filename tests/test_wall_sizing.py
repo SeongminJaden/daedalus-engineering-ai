@@ -78,3 +78,27 @@ def test_only_forearm_tolerance_has_two_unique_endpoints():
 def test_invalid_wall_undersize(loss):
     with pytest.raises(ValueError, match="undersize"):
         select_walls([.004], [.003], wall_undersize_m=loss, **KW)
+
+
+def test_joint_compliance_changes_wall_selection_at_manufacturing_endpoints():
+    rates = [20000, 90000, 30000, 15000, 15000, 10000]
+    args = KW | dict(stress_limit_pa=2e6, tool_limit_m=.0005, wall_undersize_m=(.0002, .0002))
+    rigid = select_walls([.003, .004], [.003, .004], **args)
+    soft = select_walls([.003, .004], [.003, .004], **args, joint_stiffness_nm_rad=rates)
+    assert rigid["selected"]["upper_wall_m"] == rigid["selected"]["forearm_wall_m"] == .003
+    assert (soft["selected"]["upper_wall_m"], soft["selected"]["forearm_wall_m"]) == (.004, .003)
+    thin = soft["candidates"][0]
+    assert thin["bending_passes"] and thin["torque_passes"] and thin["stress_passes"]
+    assert not thin["displacement_passes"] and not thin["passes"]
+    assert thin["endpoints"]["nominal"]["peak_tool_displacement_m"] == pytest.approx(499.4194e-6)
+    end = thin["endpoints"]["both_reduced"]
+    assert end["peak_tool_displacement_m"] == pytest.approx(502.2571e-6)
+    assert end["displacement_pose"] == "extended"
+    assert end["peak_tool_bending_m"] == rigid["candidates"][0]["endpoints"]["both_reduced"]["peak_tool_bending_m"]
+    assert set(soft["joint_stiffness_nm_rad"].values()) == set(rates)
+
+
+@pytest.mark.parametrize("rates", [[10000.]*5, [10000.]*5 + [0.]])
+def test_wall_selector_rejects_invalid_joint_stiffness(rates):
+    with pytest.raises(ValueError, match="stiffness"):
+        select_walls([.003], [.003], joint_stiffness_nm_rad=rates, **KW)

@@ -21,10 +21,12 @@ def _gauges(values, section):
 
 def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, limits_nm, *,
                  target_kg=SPEC.payload_kg, tool_mass_kg=0., tool_com_m=(0., 0., 0.), waypoints=None,
-                 wall_undersize_m=(0., 0.)):
+                 wall_undersize_m=(0., 0.), joint_stiffness_nm_rad=None):
     """Compare catalog pairs at fixed outer dimensions, payload, tool and sampled poses."""
     if any(not math.isfinite(x) or x <= 0 for x in (stress_limit_pa, tool_limit_m)):
         raise ValueError("Supply positive finite allowable stress and displacement limits")
+    if joint_stiffness_nm_rad is not None and len(joint_stiffness_nm_rad) != SPEC.degrees_of_freedom:
+        raise ValueError("Expected six joint stiffnesses in N m/rad")
     sections = starting_sections()
     upper = _gauges(upper_walls_m, sections["upper_arm"])
     forearm = _gauges(forearm_walls_m, sections["forearm"])
@@ -38,18 +40,22 @@ def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, 
         overrides = {"upper_arm": replace(sections["upper_arm"], wall_thickness_m=a),
                      "forearm": replace(sections["forearm"], wall_thickness_m=b)}
         sample = screen(limits_nm, target_kg=target_kg, tool_mass_kg=tool_mass_kg, tool_com_m=tool_com_m,
-                        section_overrides=overrides, waypoints=waypoints)
+                        section_overrides=overrides, waypoints=waypoints, joint_stiffness_nm_rad=joint_stiffness_nm_rad)
         design = sample["candidate"]
         stresses = design["beam_peaks"]
         governing = max(stresses, key=lambda link: stresses[link]["root_normal_stress_pa"])
         stress = stresses[governing]["root_normal_stress_pa"]
-        displacement = design["tool_bending"]["peak_m"]
-        passed = stress <= stress_limit_pa and displacement <= tool_limit_m and design["target_within_static_limits"]
+        bending = design["tool_bending"]
+        response = design.get("tool_with_joint_compliance", bending)
+        displacement_ok = response["peak_m"] <= tool_limit_m
+        passed = stress <= stress_limit_pa and displacement_ok and design["target_within_static_limits"]
         row = dict(upper_wall_m=a, forearm_wall_m=b, arm_link_mass_kg=design["link_mass_kg"],
                    peak_root_stress_pa=stress, stress_link=governing,
                    stress_pose=stresses[governing]["root_normal_stress_pa_pose"],
-                   peak_tool_bending_m=displacement, bending_pose=design["tool_bending"]["peak_pose"],
-                   stress_passes=stress <= stress_limit_pa, bending_passes=displacement <= tool_limit_m,
+                   peak_tool_bending_m=bending["peak_m"], bending_pose=bending["peak_pose"],
+                   peak_tool_displacement_m=response["peak_m"], displacement_pose=response["peak_pose"],
+                   displacement_passes=displacement_ok,
+                   stress_passes=stress <= stress_limit_pa, bending_passes=bending["peak_m"] <= tool_limit_m,
                    torque_passes=design["target_within_static_limits"], passes=passed)
         return row, sample
 
@@ -67,15 +73,22 @@ def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, 
                 endpoints["both_reduced"] = evaluate(a - du, b - df)[0]
             row["endpoints"] = endpoints
             row["failed_endpoints"] = [name for name, point in endpoints.items() if not point["passes"]]
-            for flag in ("stress_passes", "bending_passes", "torque_passes"):
+            for flag in ("stress_passes", "bending_passes", "displacement_passes", "torque_passes"):
                 row[flag] = all(point[flag] for point in endpoints.values())
             row["passes"] = not row["failed_endpoints"]
         rows.append(row)
     best = min((row for row in rows if row["passes"]), key=lambda row: row["arm_link_mass_kg"], default=None)
-    return dict(selected=best, candidates=rows, allowable_root_stress_pa=stress_limit_pa,
-                allowable_tool_bending_m=tool_limit_m, target_kg=target_kg, tool_mass_kg=tool_mass_kg,
+    report = dict(selected=best, candidates=rows, allowable_root_stress_pa=stress_limit_pa,
+                allowable_tool_displacement_m=tool_limit_m, target_kg=target_kg, tool_mass_kg=tool_mass_kg,
                 tool_com_m=list(tool_com_m), poses_rad=sample["poses_rad"], torque_margin=sample["margin"],
                 torque_limits_nm=sample["limits_nm"], wall_undersize_m=list(wall_undersize_m))
+    if joint_stiffness_nm_rad is None:
+        report["allowable_tool_bending_m"] = tool_limit_m
+        report["displacement_model"] = "tube bending"
+    else:
+        report["joint_stiffness_nm_rad"] = sample["joint_stiffness_nm_rad"]
+        report["displacement_model"] = "tube bending and joint compliance"
+    return report
 
 
 if __name__ == "__main__":
@@ -90,6 +103,8 @@ if __name__ == "__main__":
     parser.add_argument("--tool-com-m", nargs=3, type=float, default=(0., 0., 0.))
     parser.add_argument("--wall-undersize-m", nargs=2, type=float, default=(0., 0.),
                         metavar=("UPPER", "FOREARM"), help="Maximum thickness loss at fixed outer dimensions")
+    parser.add_argument("--joint-stiffness-nm-rad", type=float, nargs=6,
+                        help="Positive output stiffnesses for J1 through J6 in N m/rad")
     parser.add_argument("--waypoints", help="JSON file mapping pose names to six joint angles in radians")
     args = parser.parse_args()
     try:
