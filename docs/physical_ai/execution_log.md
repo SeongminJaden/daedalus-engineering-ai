@@ -3388,3 +3388,15 @@ signed-volume measurement on the downloaded GLBs was +0.0061%. The service
 estimator and its point in the export pipeline are unknown. Retain both
 values with their provenance when checking a future report fix. This was
 a read-only inspection of a completed job.
+
+## WEB issue follow-up and report consistency — 2026-12-11 KST
+
+All six WEB issues (339, 346, 348, 350, 356 and 388) showed New with an
+empty Reply column. In the automatic QA table for job 388, “Open Edges”
+reported all 512 source boundary edges retained and zero new edges.
+“Volume vs source” displayed “-145454.310% · no closed source piece”.
+The summary displayed -145454.31% without the qualification. The detailed
+report therefore already identifies the condition needed to suppress the
+percentage. For a fix check, verify both fields on job 388 and confirm that
+the closed control on job 386 retains a numeric result. This observation
+came from the report UI. No organizer reply or additional charge was recorded.
