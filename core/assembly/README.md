@@ -953,3 +953,36 @@ both endpoints suffices for the entire distance interval in the first-order
 model. The report identifies the governing distance and pose for each
 geometry. Pose coverage and manufacturing wall checks remain discrete.
 A range whose endpoints coincide reproduces the single-distance calculation.
+
+#### Torsion of single-cell rectangular tubes
+
+An offset tool mass can apply torque about the long axis of a link. The
+wall selector's `--tube-torsion` option adds each tube's twist to the tool
+rotation and propagates it to the tool position through the downstream
+lever arm. Position, orientation, pointing and target-plane checks use
+the combined response. Supplied joint springs also remain active.
+
+```bash
+python -m projects.manipulator.wall_sizing \
+  --upper-walls-m .003 .004 --forearm-walls-m .003 .004 \
+  --stress-limit-pa 2000000 --tool-limit-m .001 --limits-nm 10 40 25 5 10 5 \
+  --target-kg 3 --tool-mass-kg 1 --tool-com-m 0 0 .12 \
+  --pointing-axis 0 0 1 --pointing-limit-rad .000022 --tube-torsion
+```
+
+The 1 kg tool with its centre of mass 120 mm off-axis produces 1.176798
+N·m of axial torque in each tube at full extension. With 3 / 3 mm walls
+the peak pointing error rises to 24.731 µrad, exceeding the 22 µrad
+limit. At 3 / 4 mm the upper tube rotates 10.234 µrad and the forearm
+11.492 µrad. Their sum, 21.726 µrad, passes. The 3 / 4 mm pair is the
+lightest passing option. Omitting tube torsion selects 3 / 3 mm for the
+same example. Each manufacturing endpoint recomputes its section and
+loads. Signed per-tube torque, twist and wall shear stress are recorded
+by pose. The stress limit still applies to root normal stress only.
+
+The calculation assumes a uniform thin wall, a closed single cell,
+an isotropic material, a straight prismatic tube and free warping away
+from end constraints. For median-line area A and perimeter p it uses
+`J = 4 A² t / p`, `θ = T L / (G J)` and `τ = T / (2 A t)`. It treats
+thick walls, cutouts, restrained warping, corner stresses and local
+buckling as separate design cases. [MIT Structural Mechanics, Torsion of Thin Closed Sections](https://ocw.mit.edu/courses/16-20-structural-mechanics-fall-2002/a58ea050460c29f7389ff55e084521ed_ho3.pdf)

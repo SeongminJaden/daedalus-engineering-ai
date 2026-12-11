@@ -22,3 +22,14 @@ def test_local_narrowing_away_from_original_stations():
     assert summary(rows)["minimum_x_mm"] == 370
     with pytest.raises(ValueError, match="eight separate"):
         summary([dict(interval_count=7, x_mm=370, gaps_mm=[3.] * 6)])
+
+
+def test_rigid_comb_has_to_share_one_offset_across_blades():
+    from scripts.measure_cable_comb import fit
+
+    # Two equal gaps admit 3 mm blades separately, but their midpoints
+    # are 8 mm apart and the test head holds its blades 9 mm apart.
+    report = fit([[10, 12], [2, 7], [-3, -1]], np.array([8.5, -.5]))
+    assert report["max_independent_common_width_mm"] == pytest.approx(3)
+    assert report["max_rigid_width_mm"] == pytest.approx(2)
+    assert report["best_rigid_shift_mm"] == pytest.approx(.5)

@@ -4886,3 +4886,37 @@ upper/forearm pair was 4 / 3 mm. Its worst offset was 869.765 µm at
 The endpoint argument applies to standoff in the first-order model;
 the calculation still samples robot poses and manufactured geometries.
 [Model and candidate table](../../core/assembly/README.md#qualifying-a-working-distance-range).
+
+### Job 400 · a rigid separator across seven cable gaps
+
+A straight separator spans X = 100–1,050 mm, clear of the end blocks.
+Seven parallel blades on a 9 mm pitch descend vertically between the
+eight cable jackets. Each blade covers the full 950 mm span. First we
+allowed independent lateral adjustment, then constrained the blades to
+one common Z translation. Bounds use the extrema of all jacket faces
+clipped to this span. The study considers the vertical sweep against
+jackets only and excludes baseplate contact and cable deformation.
+
+With independent adjustment, the limiting width was 3.0000 mm on the
+source and 2.65884 mm on the export. The rigid separator's width at first
+contact was 2.99999 mm on the source and 2.56963 mm on the export.
+Consequently seven individual 2.60 mm blades can clear the exported
+jackets, but a rigid head of the same width cannot. Blades 4 and 1
+(zero-based) impose opposing constraints on the common translation.
+A separate linear program over width and common translation reproduced
+both limiting widths to within 0.000001 mm.
+
+Run `python -m scripts.measure_cable_comb artifacts/beta/complex-workcell-001`.
+[Geometry hashes, jacket extrema and registration intervals](workcell-web-400-cable-comb.json).
+The refreshed WEB list contained ten New reports and ten empty replies.
+The analysis reused job 400; the balance remained 55 credits.
+
+### Robot design · torsional compliance under an eccentric tool load
+
+The tube selector now supports thin-wall closed-section torsion. In the
+3 kg payload example, a 1 kg tool mounted 120 mm off-axis applies
+1.176798 N·m about the tube axes at full extension. Including twist
+changes the lightest pair meeting a 22 µrad pointing allowance from
+3 / 3 mm to 3 / 4 mm. The 3 / 4 mm pair reaches 21.726 µrad. Per-link
+wall shear is reported separately; the current stress gate checks root
+normal stress. [Assumptions and reproducible example](../../core/assembly/README.md#torsion-of-single-cell-rectangular-tubes).

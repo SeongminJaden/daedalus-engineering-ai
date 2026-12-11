@@ -98,8 +98,12 @@ def _parse_sections(rows):
 def screen(limits_nm, target_kg=SPEC.payload_kg, margin=SPEC.torque_margin, *,
            tool_mass_kg=0.0, tool_com_m=(0.0, 0.0, 0.0),
            waypoints=None, interior_samples=0, section_overrides=None, joint_stiffness_nm_rad=None,
-           tool_displacement_limit_m=None):
-    """Screen the reference arm and optionally one combination of link sections."""
+           tool_displacement_limit_m=None, report_tube_torsion=False):
+    """Screen the reference arm and optionally one combination of link sections.
+
+    report_tube_torsion adds a separate forward response for the wall selector.
+    Its optional stiffness sizing retains the original bending-and-joint model.
+    """
     if tool_displacement_limit_m is not None and joint_stiffness_nm_rad is None:
         raise ValueError("Provide joint stiffnesses to size against a displacement limit")
     sections = starting_sections()
@@ -118,9 +122,9 @@ def screen(limits_nm, target_kg=SPEC.payload_kg, margin=SPEC.torque_margin, *,
             tool_mass_kg=tool_mass_kg, tool_com_m=tool_com_m)
         record = dict(link_mass_kg=design.total_mass_kg(density), **asdict(envelope),
                       target_within_static_limits=envelope.accepts(target_kg))
-        if section_overrides is not None or joint_stiffness_nm_rad is not None:
+        if section_overrides is not None or joint_stiffness_nm_rad is not None or report_tube_torsion:
             record.update(beam_response(design, poses, material, target_kg, tool_mass_kg, tool_com_m,
-                                        joint_stiffness_nm_rad))
+                                        joint_stiffness_nm_rad, tube_torsion=report_tube_torsion))
         if tool_displacement_limit_m is not None:
             sizing = stiffness_scale_interval(record["tool_bending"]["poses"],
                                              record["tool_with_joint_compliance"]["poses"],

@@ -25,7 +25,7 @@ def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, 
                  target_kg=SPEC.payload_kg, tool_mass_kg=0., tool_com_m=(0., 0., 0.), waypoints=None,
                  wall_undersize_m=(0., 0.), joint_stiffness_nm_rad=None, tool_rotation_limit_rad=None,
                  pointing_axis=None, pointing_limit_rad=None, standoff_m=None, target_offset_limit_m=None,
-                 standoff_range_m=None):
+                 standoff_range_m=None, tube_torsion=False):
     """Compare catalog pairs at fixed outer dimensions, payload, tool and sampled poses."""
     if any(not math.isfinite(x) or x <= 0 for x in (stress_limit_pa, tool_limit_m)):
         raise ValueError("Supply positive finite allowable stress and displacement limits")
@@ -73,13 +73,16 @@ def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, 
         overrides = {"upper_arm": replace(sections["upper_arm"], wall_thickness_m=a),
                      "forearm": replace(sections["forearm"], wall_thickness_m=b)}
         sample = screen(limits_nm, target_kg=target_kg, tool_mass_kg=tool_mass_kg, tool_com_m=tool_com_m,
-                        section_overrides=overrides, waypoints=waypoints, joint_stiffness_nm_rad=joint_stiffness_nm_rad)
+                        section_overrides=overrides, waypoints=waypoints, joint_stiffness_nm_rad=joint_stiffness_nm_rad,
+                        report_tube_torsion=tube_torsion)
         design = sample["candidate"]
         stresses = design["beam_peaks"]
         governing = max(stresses, key=lambda link: stresses[link]["root_normal_stress_pa"])
         stress = stresses[governing]["root_normal_stress_pa"]
         bending = design["tool_bending"]
         response = design.get("tool_with_joint_compliance", bending)
+        if tube_torsion:
+            response = design["tool_with_tube_torsion"]
         displacement_ok = response["peak_m"] <= tool_limit_m
         passed = stress <= stress_limit_pa and displacement_ok and design["target_within_static_limits"]
         row = dict(upper_wall_m=a, forearm_wall_m=b, arm_link_mass_kg=design["link_mass_kg"],
@@ -90,6 +93,8 @@ def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, 
                    displacement_passes=displacement_ok,
                    stress_passes=stress <= stress_limit_pa, bending_passes=bending["peak_m"] <= tool_limit_m,
                    torque_passes=design["target_within_static_limits"], passes=passed)
+        if tube_torsion:
+            row["tube_torsion_by_pose"] = {pose: point["tubes"] for pose, point in response["poses"].items()}
         if tool_rotation_limit_rad is not None:
             magnitudes = {name: math.hypot(*r["rotation_world_rad"]) for name, r in response["poses"].items()}
             pose = max(magnitudes, key=magnitudes.get)
@@ -169,6 +174,9 @@ def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, 
     else:
         report["joint_stiffness_nm_rad"] = sample["joint_stiffness_nm_rad"]
         report["displacement_model"] = "tube bending and joint compliance"
+    if tube_torsion:
+        report.pop("allowable_tool_bending_m", None)
+        report["displacement_model"] += " and closed-section tube torsion"
     return report
 
 
@@ -186,6 +194,8 @@ if __name__ == "__main__":
                         metavar=("UPPER", "FOREARM"), help="Maximum thickness loss at fixed outer dimensions")
     parser.add_argument("--joint-stiffness-nm-rad", type=float, nargs=6,
                         help="Positive output stiffnesses for J1 through J6 in N m/rad")
+    parser.add_argument("--tube-torsion", action="store_true",
+                        help="Include thin-wall closed-section torsion under eccentric gravity loads")
     parser.add_argument("--tool-rotation-limit-rad", type=float,
                         help="Maximum static small-angle tool orientation error in radians")
     parser.add_argument("--pointing-axis", type=float, nargs=3, metavar=("X", "Y", "Z"),

@@ -131,7 +131,7 @@ def single_joint_intervals(bending, compliance, stiffness, limit_m):
 
 
 def beam_response(arm, poses, material, target_kg, tool_mass_kg, tool_com_m,
-                  joint_stiffness_nm_rad=None, *, include_link_weight=True):
+                  joint_stiffness_nm_rad=None, *, include_link_weight=True, tube_torsion=False):
     """Sample gravity loads in the six-axis arm using its rigid forward kinematics."""
     gravity = gravity_vector()
     members = [arm.link(j.child) for j in arm.ordered_joints()]
@@ -139,6 +139,7 @@ def beam_response(arm, poses, material, target_kg, tool_mass_kg, tool_com_m,
     masses = {link.name: link.mass_kg(density) if include_link_weight else 0. for link in members}
     peaks = {}
     tool_samples = {}
+    torsion_samples = {}
     combined = {}
     if joint_stiffness_nm_rad is not None:
         stiffness = np.asarray(joint_stiffness_nm_rad, dtype=float)
@@ -150,6 +151,9 @@ def beam_response(arm, poses, material, target_kg, tool_mass_kg, tool_com_m,
         direct = np.zeros(3)
         from_rotation = np.zeros(3)
         tool_rotation = np.zeros(3)
+        torsion_rotation = np.zeros(3)
+        torsion_translation = np.zeros(3)
+        tube_twists = {}
         # All forces are parallel to gravity. Accumulate distal mass and its
         # first moment in world coordinates, starting with payload and gripper.
         mass = target_kg + tool_mass_kg
@@ -161,6 +165,19 @@ def beam_response(arm, poses, material, target_kg, tool_mass_kg, tool_com_m,
                 world_to_local = frame[:3, :3].T
                 end = transform_point(frame, (link.length_m, 0., 0.))
                 end_moment = np.cross(first_moment - mass * end, gravity)
+                if tube_torsion:
+                    section = link.genome.section
+                    t = section.wall_thickness_m
+                    h, w = section.outer_height_m - t, section.outer_width_m - t
+                    area = h * w
+                    torsion_constant = 4 * area**2 * t / (2 * (h + w))
+                    torque = float(world_to_local[0] @ end_moment)
+                    angle = torque * link.length_m / (material.shear_modulus_pa * torsion_constant)
+                    turn = frame[:3, 0] * angle
+                    torsion_rotation += turn
+                    torsion_translation += np.cross(turn, pose.tool_position() - end)
+                    tube_twists[link.name] = dict(axial_torque_nm=torque, twist_rad=angle,
+                                                 shear_stress_pa=torque / (2 * area * t))
                 local_g = world_to_local @ gravity
                 stress, translation, rotation = _cantilever(
                     link, mass * local_g, world_to_local @ end_moment,
@@ -212,6 +229,17 @@ def beam_response(arm, poses, material, target_kg, tool_mass_kg, tool_com_m,
                                        joints_world_m=joints_world.tolist(),
                                        total_world_m=full.tolist(), magnitude_m=magnitude,
                                        displacement_tool_m=(pose.tool[:3, :3].T @ full).tolist())
+        if tube_torsion:
+            offset = torsion_translation + (full if joint_stiffness_nm_rad is not None else total)
+            angle = torsion_rotation + (full_rotation if joint_stiffness_nm_rad is not None else tool_rotation)
+            if not np.isfinite(offset).all() or not np.isfinite(angle).all():
+                raise ValueError(f"Nonfinite tube torsion response at {pose_name}")
+            torsion_samples[pose_name] = dict(
+                total_world_m=offset.tolist(), magnitude_m=math.hypot(*offset),
+                displacement_tool_m=(pose.tool[:3, :3].T @ offset).tolist(),
+                rotation_world_rad=angle.tolist(), rotation_tool_rad=(pose.tool[:3, :3].T @ angle).tolist(),
+                torsion_rotation_world_rad=torsion_rotation.tolist(),
+                torsion_displacement_world_m=torsion_translation.tolist(), tubes=tube_twists)
     peak_pose = max(tool_samples, key=lambda key: tool_samples[key]["magnitude_m"])
     result = dict(beam_peaks=peaks, tool_bending=dict(
         poses=tool_samples, peak_pose=peak_pose, peak_m=tool_samples[peak_pose]["magnitude_m"]))
@@ -219,6 +247,10 @@ def beam_response(arm, poses, material, target_kg, tool_mass_kg, tool_com_m,
         peak = max(combined, key=lambda key: combined[key]["magnitude_m"])
         result["tool_with_joint_compliance"] = dict(
             poses=combined, peak_pose=peak, peak_m=combined[peak]["magnitude_m"])
+    if torsion_samples:
+        peak = max(torsion_samples, key=lambda key: torsion_samples[key]["magnitude_m"])
+        result["tool_with_tube_torsion"] = dict(
+            poses=torsion_samples, peak_pose=peak, peak_m=torsion_samples[peak]["magnitude_m"])
     return result
 
 

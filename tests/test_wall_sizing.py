@@ -275,3 +275,58 @@ def test_range_can_reject_single_distance_candidate_and_preserves_point_interval
 def test_invalid_standoff_interval(kw):
     with pytest.raises(ValueError, match="[Ss]tandoff"):
         select_walls([.004], [.004], **KW, pointing_axis=(1,0,0), target_offset_limit_m=.1, **kw)
+
+
+def test_closed_tube_twist_from_eccentric_weight_sets_a_new_gauge_requirement():
+    from core.assembly import STANDARD_GRAVITY
+    from core.materials import get_material
+    from projects.manipulator.spec import SPEC
+    kwargs = dict(stress_limit_pa=2e6, tool_limit_m=.001, limits_nm=[10,40,25,5,10,5],
+                  tool_mass_kg=1., tool_com_m=(0.,0.,.12), pointing_axis=(0,0,1), pointing_limit_rad=22e-6)
+    r = select_walls([.003,.004], [.003,.004], **kwargs, tube_torsion=True)
+    chosen = r["selected"]
+    assert (chosen["upper_wall_m"], chosen["forearm_wall_m"]) == (.003,.004)
+    assert not r["candidates"][0]["pointing_passes"]
+    torque = .12 * STANDARD_GRAVITY
+    twist = 0.
+    for link, h, w, t, length in (("upper_arm", .08,.06,.003,SPEC.upper_arm_m),
+                                  ("forearm", .07,.05,.004,SPEC.forearm_m)):
+        area = (h-t)*(w-t)
+        data = chosen["tube_torsion_by_pose"]["extended"][link]
+        assert data["axial_torque_nm"] == pytest.approx(torque)
+        assert 2*area*t*data["shear_stress_pa"] == pytest.approx(torque)
+        # Integrate the wall shear strain around the median-line perimeter.
+        strain = data["shear_stress_pa"]/get_material(SPEC.materials["link"]).shear_modulus_pa
+        turn = strain*2*(h+w-2*t)*length/(2*area)
+        assert data["twist_rad"] == pytest.approx(turn)
+        twist += turn
+    assert chosen["peak_pointing_error_rad"] == pytest.approx(twist)
+    assert chosen["pointing_pose"] == "extended"
+    rigid = select_walls([.003,.004], [.003,.004], **kwargs)
+    assert rigid["selected"]["upper_wall_m"] == rigid["selected"]["forearm_wall_m"] == .003
+
+
+def test_torsion_rotates_downstream_offset_in_bent_pose_and_changes_sign_with_load_offset():
+    import numpy as np
+    from core.assembly import forward_kinematics, transform_point
+    from projects.manipulator.arm import build_arm
+    from projects.manipulator.payload import screen
+    arm = build_arm()
+    q = [0., .2, -.8, 0., .6, 0.]
+    pose = forward_kinematics(arm, q)
+    contributions = []
+    for z in (-.12, .12):
+        r = screen([100.]*6, tool_mass_kg=1., tool_com_m=(0.,0.,z), waypoints={"bent":q},
+                   report_tube_torsion=True, joint_stiffness_nm_rad=[20000.]*6)
+        row = r["tool_with_tube_torsion"]["poses"]["bent"]
+        correction = np.zeros(3)
+        for name, tube in row["tubes"].items():
+            frame = pose.link_transforms[name]
+            end = transform_point(frame, (arm.link(name).length_m,0.,0.))
+            correction += np.cross(frame[:3,0]*tube["twist_rad"], pose.tool_position()-end)
+        assert row["torsion_displacement_world_m"] == pytest.approx(correction, abs=1e-14)
+        reference = r["tool_with_joint_compliance"]["poses"]["bent"]["total_world_m"]
+        assert np.asarray(row["total_world_m"]) - reference == pytest.approx(correction, abs=1e-14)
+        contributions.append(correction)
+    assert np.linalg.norm(contributions[0]) > 1e-8
+    assert contributions[0] == pytest.approx(-contributions[1], abs=1e-14)
