@@ -29,7 +29,8 @@
     "shell_volumes_cm3": [
       -24.000000067055183,
       191.999987125397
-    ]
+    ],
+    "containment_margin_mm": 7.999997586011887
   },
   "returned": {
     "sha256": "d41fcb8605dbf5da7a6d00ec3af4791001e7a12eb6eceb194038f7c46d1e090d",
@@ -56,6 +57,7 @@
     "shell_volumes_cm3": [
       -23.952606814509718,
       191.96286856360481
-    ]
+    ],
+    "containment_margin_mm": 7.996097207069397
   }
 }

@@ -3716,3 +3716,18 @@ stores signed volumes in the [paired report](web-edge-incidence-001.json).
 Containment still requires a separate check before interpreting negative
 volume as a cavity in an unfamiliar asset. Reuse the component check on
 the first eligible APP return. The WEB reply check timed out this cycle.
+
+## Cavity containment in job 386 — 2026-12-11 KST
+
+For the [archived hollow block](hollow-block-web-386.json), we tested
+each inner vertex against every outward face plane of the convex exterior.
+The minimum inward distance decreased from 7.999998 mm to 7.996097 mm.
+Both values are positive, placing the entire triangulated inner shell
+strictly inside the exterior in both files. The change was −3.90 µm.
+
+Translating the original inner shell by 8 mm along positive x produced
+contact at zero margin. A 9 mm translation gave −1.000002 mm while the
+two signed component volumes stayed constant within export precision.
+Use `python scripts/prepare_hollow_block.py --measure FILE.glb --containment`
+for a paired APP return with a convex exterior. The calculation applies
+to the loaded geometry and does not measure a manufactured wall.

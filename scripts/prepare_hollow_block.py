@@ -20,7 +20,19 @@ def build(include_cavity):
     return trimesh.util.concatenate(shells).export(file_type="glb")
 
 
-def measure(blob, *, shells=False):
+def containment_margin_mm(parts):
+    """Minimum inward distance from inner vertices to convex outer face planes."""
+    if len(parts) != 2:
+        raise ValueError("Expected exactly two shells")
+    inner, outer = sorted(parts, key=lambda part: part.volume)
+    if not inner.volume < 0 < outer.volume or not outer.is_convex:
+        raise ValueError("Expected a convex outer shell and an inward-oriented inner shell")
+    normals = outer.face_normals
+    offsets = np.einsum("ij,ij->i", normals, outer.triangles[:, 0])
+    return float(np.min(offsets - inner.vertices @ normals.T) * 1000)
+
+
+def measure(blob, *, shells=False, containment=False):
     mesh = trimesh.load_scene(io.BytesIO(blob), file_type="glb").to_mesh()
     mesh.merge_vertices(merge_tex=True, merge_norm=True)
     if not mesh.is_watertight or not mesh.is_winding_consistent or mesh.volume <= 0:
@@ -29,12 +41,14 @@ def measure(blob, *, shells=False):
                 bounds_mm=(mesh.bounds * 1000).tolist(),
                 signed_volume_cm3=float(mesh.volume * 1e6),
                 centroid_mm=(mesh.center_mass * 1000).tolist())
-    if shells:
+    if shells or containment:
         parts = mesh.split(only_watertight=False, repair=False)
         if not all(part.is_watertight for part in parts):
             raise ValueError("Each shell must be closed")
         result["triangles"] = len(mesh.faces)
         result["shell_volumes_cm3"] = sorted(float(part.volume * 1e6) for part in parts)
+        if containment:
+            result["containment_margin_mm"] = containment_margin_mm(parts)
     return result
 
 
@@ -45,9 +59,13 @@ if __name__ == "__main__":
     mode.add_argument("--measure", type=Path)
     parser.add_argument("--shells", action="store_true",
                         help="Include signed component volumes (requires scipy or networkx)")
+    parser.add_argument("--containment", action="store_true",
+                        help="Measure the signed margin of a two-shell block with a convex exterior")
     args = parser.parse_args()
+    if args.containment and not args.measure:
+        parser.error("--containment requires --measure")
     if args.measure:
-        print(json.dumps(measure(args.measure.read_bytes(), shells=args.shells), indent=2))
+        print(json.dumps(measure(args.measure.read_bytes(), shells=args.shells, containment=args.containment), indent=2))
     else:
         args.output.mkdir(parents=True, exist_ok=True)
         records = {}
