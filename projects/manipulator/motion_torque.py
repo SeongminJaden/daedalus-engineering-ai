@@ -117,6 +117,19 @@ def _arm_shaft(times, power, peak_times, peak_power, joint_work):
                 net_work_j=net["net_work_j"])
 
 
+def _power_screen(shaft, driving_limit_w, braking_limit_w):
+    """Compare nonnegative cap magnitudes to concurrent physical shaft powers."""
+    checks = {}
+    for name, cap in (("driving", driving_limit_w), ("braking", braking_limit_w)):
+        if cap is not None:
+            demand = abs(shaft[f"peak_concurrent_{name}_w"])
+            checks[name] = dict(demand_w=demand, limit_w=cap, spare_w=cap - demand,
+                                peak_time_s=shaft[f"peak_concurrent_{name}_time_s"],
+                                passes=demand <= cap)
+    checks["passes"] = all(check["passes"] for check in checks.values())
+    return checks
+
+
 def _peak_probes(torques):
     """Estimate the location of each joint's largest observed absolute peak."""
     sites = set()
@@ -141,14 +154,16 @@ def _peak_probes(torques):
 def motion_screen(start_rad, end_rad, duration_s, limits_nm, payload_kg=3.,
                   margin=SPEC.torque_margin, samples=21, *, speed_limits_rad_s=None,
                   continuous_limits_nm=None, endpoint_dwells_s=(0., 0.), return_payload_kg=None,
-                  return_duration_s=None, section_overrides=None, refine_peaks=False):
+                  return_duration_s=None, section_overrides=None, refine_peaks=False,
+                  driving_power_limit_w=None, braking_power_limit_w=None):
     """Screen the reference arm, optionally comparing a second tube design on the same move."""
     sections = starting_sections()
     baseline_arm = build_arm(sections)
     options = dict(start_rad=start_rad, end_rad=end_rad, duration_s=duration_s, limits_nm=limits_nm,
                    payload_kg=payload_kg, margin=margin, samples=samples, speed_limits_rad_s=speed_limits_rad_s,
                    continuous_limits_nm=continuous_limits_nm, endpoint_dwells_s=endpoint_dwells_s,
-                   return_payload_kg=return_payload_kg, return_duration_s=return_duration_s, refine_peaks=refine_peaks)
+                   return_payload_kg=return_payload_kg, return_duration_s=return_duration_s, refine_peaks=refine_peaks,
+                   driving_power_limit_w=driving_power_limit_w, braking_power_limit_w=braking_power_limit_w)
     if section_overrides is None:
         return _evaluate_motion(baseline_arm, **options)
     changes = _section_changes(sections, section_overrides)
@@ -168,7 +183,7 @@ def motion_screen(start_rad, end_rad, duration_s, limits_nm, payload_kg=3.,
 
 def _evaluate_motion(arm, start_rad, end_rad, duration_s, limits_nm, payload_kg, margin, samples,
                      speed_limits_rad_s, continuous_limits_nm, endpoint_dwells_s, return_payload_kg,
-                     return_duration_s, refine_peaks):
+                     return_duration_s, refine_peaks, driving_power_limit_w, braking_power_limit_w):
     """Sample a quintic time law with zero endpoint velocity and acceleration."""
     start, end, limits = [np.asarray(x, dtype=float) for x in (start_rad, end_rad, limits_nm)]
     if any(v.shape != (arm.dof,) or not np.isfinite(v).all() for v in (start, end, limits)):
@@ -189,6 +204,10 @@ def _evaluate_motion(arm, start_rad, end_rad, duration_s, limits_nm, payload_kg,
         speeds = np.asarray(speed_limits_rad_s, dtype=float)
         if speeds.shape != (arm.dof,) or not np.isfinite(speeds).all() or np.any(speeds <= 0):
             raise ValueError("Expected six positive finite output speed ratings in rad/s")
+    power_caps = driving_power_limit_w is not None or braking_power_limit_w is not None
+    if any(cap is not None and (not math.isfinite(cap) or cap < 0)
+           for cap in (driving_power_limit_w, braking_power_limit_w)):
+        raise ValueError("Power limits must be finite nonnegative magnitudes in watts")
     dwell = np.asarray(endpoint_dwells_s, dtype=float)
     if dwell.shape != (2,) or not np.isfinite(dwell).all() or np.any(dwell < 0):
         raise ValueError("Expected two finite nonnegative endpoint dwells in seconds")
@@ -196,8 +215,8 @@ def _evaluate_motion(arm, start_rad, end_rad, duration_s, limits_nm, payload_kg,
         continuous = np.asarray(continuous_limits_nm, dtype=float)
         if continuous.shape != (arm.dof,) or not np.isfinite(continuous).all() or np.any(continuous <= 0):
             raise ValueError("Expected six positive finite continuous torque ratings in N m")
-    elif np.any(dwell) and return_payload_kg is None and return_duration_s is None:
-        raise ValueError("Supply continuous torque ratings or return leg settings to screen endpoint dwells")
+    elif np.any(dwell) and return_payload_kg is None and return_duration_s is None and not power_caps:
+        raise ValueError("Supply continuous ratings, power limits or return leg settings to screen endpoint dwells")
     delta = end - start
     density = get_material(arm.material_id).density_kg_m3
     gravity = gravity_vector()
@@ -294,7 +313,11 @@ def _evaluate_motion(arm, start_rad, end_rad, duration_s, limits_nm, payload_kg,
         report["combined_passes"] = report["moving_passes"] and report["speed_passes"]
         report["combined_duration_interval"] = _apply_speed_floor(
             report["duration_interval"], floor_s, list(rows)[index])
-    if continuous_limits_nm is not None or return_payload_kg is not None or return_duration_s is not None:
+    if power_caps:
+        outbound_power = _power_screen(report["outbound_arm_shaft"], driving_power_limit_w, braking_power_limit_w)
+        report["outbound_power_screen"] = outbound_power
+        report["combined_passes"] = report["moving_passes"] and report.get("speed_passes", True) and outbound_power["passes"]
+    if continuous_limits_nm is not None or return_payload_kg is not None or return_duration_s is not None or power_caps:
         rms_cycle, period = _cycle_rms(u.ravel(), moving, returning, holding[0], return_hold[-1],
                                        duration_s, return_s, dwell)
         return_times = u.ravel() * return_s
@@ -334,6 +357,11 @@ def _evaluate_motion(arm, start_rad, end_rad, duration_s, limits_nm, payload_kg,
         back = _arm_shaft(return_times, back_power, (1. - fractions[::-1]) * return_s,
                           back_peak_power[::-1], [r["return_shaft"] for r in rows.values()])
         cycle["return_arm_shaft"] = back
+        if power_caps:
+            return_power = _power_screen(back, driving_power_limit_w, braking_power_limit_w)
+            cycle["outbound_power_passes"] = outbound_power["passes"]
+            cycle["return_power_screen"] = return_power
+            cycle["passes"] = cycle["passes"] and outbound_power["passes"] and return_power["passes"]
         out = report["outbound_arm_shaft"]
         cycle["shaft_work_j"] = {
             key: out[key] + back[key] for key in ("gross_driving_work_j", "gross_braking_work_j", "net_work_j")}
@@ -352,6 +380,10 @@ if __name__ == "__main__":
     parser.add_argument("--return-payload-kg", type=float,
                         help="Return point mass after exchange at the end, defaults to outbound mass")
     parser.add_argument("--margin", type=float, default=SPEC.torque_margin)
+    parser.add_argument("--driving-power-limit-w", type=float,
+                        help="Maximum sum of simultaneous positive output shaft powers in watts")
+    parser.add_argument("--braking-power-limit-w", type=float,
+                        help="Maximum magnitude of simultaneous negative output shaft powers in watts")
     parser.add_argument("--speed-limits-rad-s", type=float, nargs=6,
                         help="Symmetric output speed ratings for J1 through J6 in rad/s")
     parser.add_argument("--continuous-limits-nm", type=float, nargs=6,

@@ -370,3 +370,34 @@ def test_multijoint_cycle_shaft_work_agrees_with_sum_of_legs_and_independent_rev
         assert back[key] == pytest.approx(reverse[key])
         assert r["cycle"]["shaft_work_j"][key] == pytest.approx(out[key] + reverse[key])
     assert r["cycle"]["shaft_work_j"]["net_work_j"] == pytest.approx(5.2401216)
+
+
+def test_gross_power_caps_detect_braking_hidden_by_positive_net_power():
+    start, end = [0., -.4, .35, 0., 0., 0.], [.6, .4, -.5, 0., .3, 0.]
+    args = dict(return_duration_s=1.4, return_payload_kg=0., driving_power_limit_w=45., refine_peaks=True)
+    for cap, passed in ((25., False), (26., True)):
+        r = motion_screen(start, end, .85, [100.]*6, braking_power_limit_w=cap, **args)
+        out = r["outbound_power_screen"]
+        assert r["moving_passes"] and out["driving"]["passes"]
+        assert r["outbound_arm_shaft"]["peak_net_braking_w"] == 0.
+        assert out["braking"]["spare_w"] == pytest.approx(cap - 25.723015)
+        assert out["passes"] is passed and r["combined_passes"] is passed
+        assert r["cycle"]["return_power_screen"]["passes"]
+        assert r["cycle"]["passes"] is passed
+
+
+def test_braking_cap_can_fail_only_on_return_and_zero_cap_allows_no_motion():
+    r = motion_screen(START, END, 1.5, [100.]*6, braking_power_limit_w=0.)
+    assert r["outbound_power_screen"]["passes"] and "driving" not in r["outbound_power_screen"]
+    assert not r["cycle"]["return_power_screen"]["passes"] and not r["cycle"]["passes"]
+    still = motion_screen(START, START, 1., [100.]*6, samples=5, driving_power_limit_w=0.,
+                          braking_power_limit_w=0.)
+    assert still["outbound_power_screen"]["driving"]["spare_w"] == 0.
+    assert still["cycle"]["passes"]
+
+
+@pytest.mark.parametrize("kwargs", [dict(driving_power_limit_w=-.1), dict(braking_power_limit_w=float("nan")),
+                                    dict(driving_power_limit_w=float("inf"))])
+def test_invalid_power_cap(kwargs):
+    with pytest.raises(ValueError, match="Power limits"):
+        motion_screen(START, END, 1., RATINGS, **kwargs)

@@ -771,3 +771,30 @@ Whether braking at one axis reduces bus demand at another depends on the
 drive topology, efficiency and regeneration or dissipation hardware.
 Power peaks include available refinement sites; work integrates the base
 grid in time and preserves the individual shaft sign crossings.
+
+#### Separate caps on concurrent driving and braking power
+
+On the four-joint trajectory above, set the six torque ratings to 100 N·m
+to isolate the power check and add `--driving-power-limit-w 45
+--braking-power-limit-w 25`. Either cap can be supplied alone. Both
+are nonnegative mechanical power magnitudes at the output shafts.
+
+| Leg | Driving demand / cap (W) | Braking demand / cap (W) | Sampled verdict |
+| --- | ---: | ---: | --- |
+| 3 kg outbound | 43.748 / 45 | 25.723 / 25 | Braking exceeds cap by 0.723 W |
+| Empty return | 1.678 / 45 | 3.889 / 25 | Pass |
+
+Increasing the braking cap to 26 W passes the cycle at these sample
+positions. The outbound net power stays nonnegative even when individual
+joints absorb a combined 25.723 W. The cap therefore uses the concurrent
+sum of braking magnitudes. Driving and braking limits are checked before
+any cancellation between axes and use the physical torque without a design
+margin multiplier. Each check reports demand, rating, signed spare power
+and the sampled peak time measured from the beginning of its leg.
+The cycle verdict includes both leg checks. Duration bounds still cover
+the constraints listed in their respective torque and speed reports.
+Sizing electrical supply or dissipation hardware requires a drive model.
+
+A separate run with 129 uniform samples plus torque refinement gave
+43.879 W driving and 25.720 W braking on the loaded leg. The 25 W
+braking limit failed on both grids and the 26 W limit passed on both.
