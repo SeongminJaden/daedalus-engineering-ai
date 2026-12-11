@@ -367,6 +367,28 @@ the faces or what happens between sampled rays.
 [Patch counts, mesh hashes and edge incidences](workcell-web-400-rail-bench-contact.json).
 Run `python -m scripts.measure_rail_section_height --bench-contact WORKCELL_DIR`.
 
+#### Area of the shared rail–bench interface
+
+We projected the upward-facing bench triangles and downward-facing rail
+triangles at the bench-top elevation into XZ, formed polygon unions, and
+clipped them to each rail's own projected top footprint. In the source,
+both surfaces covered the whole footprint of each rail. In the return:
+
+| Rail | Footprint (mm²) | Both surfaces (mm²) | Bench only (mm²) | Both / footprint |
+| --- | ---: | ---: | ---: | ---: |
+| 0 | 24,377.74 | 13,712.68 | 10,665.06 | 56.251% |
+| 1 | 24,377.78 | 13,712.50 | 10,665.28 | 56.250% |
+
+The bench covered both full footprints. Direct sums of the downward-facing
+rail triangle areas agreed with the shared polygon areas to the displayed
+precision. The previous 420/768 shared ray hits (54.688%) sampled centreline
+patches; their frequency is not the area fraction. These measurements
+describe mesh coverage and do not estimate contact pressure or bearing capacity.
+
+[Areas and geometry identities](workcell-web-400-rail-contact-area.json).
+Run `python -m scripts.measure_rail_contact_area WORKCELL_DIR` with NumPy,
+trimesh and Shapely 2.1.2.
+
 ## Initial sampling budget
 
 - Thirteen families × five parameter sets = **65 unique CAD assets**.

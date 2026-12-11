@@ -5944,3 +5944,21 @@ its pointing while a transverse tool direction moved by 5 mrad from centre.
 The transverse case exceeded a 3 mrad allowance by 2 mrad. Independent
 forward kinematics checked both play flanks, including an oblique tool
 direction. [CLI and assumptions](../../core/assembly/README.md#directional-pointing-error-from-gearbox-backlash).
+
+### Job 400 · area of shared and bench-only rail contact
+
+Planar triangle unions gave shared coverage of 56.251% on returned rail 0
+and 56.250% on rail 1, down from 100% on both sources. The rest of each
+projected footprint had a bench face alone. Direct sums of the downward rail
+triangle areas reproduced the two intersection areas. The prior 54.688%
+centreline ray frequency is a different sampling statistic. No new run or
+issue was submitted. Eleven New reports, no replies and 52 credits.
+[Areas, assumptions and replay](dataset.md#area-of-the-shared-railbench-interface).
+
+### Robot design · inverse gearbox backlash specification
+
+With a 40 mm eccentric TCP, the 0.150 mm position tolerance permits
+7.500004 mrad of total output play. The transverse pointing tolerance of
+3 mrad permits 6 mrad, making it the governing requirement. Replaying the
+design with 6 mrad gives 0.120 mm centered tool displacement and 3 mrad
+pointing error. [Design calculation and CLI](../../core/assembly/README.md#sizing-the-allowable-output-backlash-from-tool-tolerances).

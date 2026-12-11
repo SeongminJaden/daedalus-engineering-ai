@@ -1948,3 +1948,29 @@ direction. Local y is transverse and changes by 5 mrad, exceeding the 3 mrad
 allowance by 2 mrad. To assess TCP position as well, supply
 `--gearbox-backlash` with the same full span. Both checks must pass, and each
 records its own governing pose.
+
+#### Sizing the allowable output backlash from tool tolerances
+
+Each backlash report gives `allowable_backlash.max_full_span_rad`, the largest
+total angular play consistent with the configured tolerances over the sampled
+poses. For radius r and position tolerance d, invert the chord as
+`4 asin(min(1, d/(2r)))`. For pointing tolerance θ and transverse direction
+component s, the bound is `4 asin(min(1, sin(θ/2)/s))`. A zero radius or
+transverse component imposes no restriction for its corresponding check.
+Results are capped at the model domain of one full turn. The smaller of the
+two bounds governs, and the report retains a pose witness for each.
+
+```sh
+python -m projects.manipulator.gearbox_catalog --joint j6_tool_roll --gearbox E -20 .75 \
+  --gearbox-backlash E .010 .00015 --backlash-tcp-m 0 .04 0 --gearbox-pointing E .010 0 1 0 .003 \
+  --motor-rating-nm .87 --joint-speed-rad-s 2 --motor-limit-rad-s 101 \
+  --upper-walls-m .004 --forearm-walls-m .004 --limits-nm 10 40 30 10 15 10 \
+  --stress-limit-pa 2000000 --tool-limit-m .000080 --target-kg 3 --required-reserve-kg .2 \
+  --tool-mass-kg .5 --tool-com-m .08 .04 0 --scenario forward .04 0 .02 --scenario side 0 0 -.08
+```
+
+The 40 mm eccentric TCP and 0.150 mm position tolerance permit **7.500004 mrad**
+of full backlash. The transverse tool direction and 3 mrad pointing tolerance
+permit **6.000 mrad**. The 10 mrad gearbox exceeds the combined limit by
+4 mrad. Set both full-span arguments to `.006` to reproduce a passing design
+with 0.120 mm centered position error and 3 mrad centered pointing error.

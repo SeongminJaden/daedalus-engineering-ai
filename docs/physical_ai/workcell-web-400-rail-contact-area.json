@@ -1,0 +1,58 @@
+{
+  "source": {
+    "sha256": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+    "interface_y_mm": 740.0000095367432,
+    "rails": [
+      {
+        "name": "rail-0",
+        "footprint_mm2": 24399.999449402065,
+        "area_mm2": {
+          "both": 24399.999449402065,
+          "rail_only": 0.0,
+          "bench_only": 0.0,
+          "neither": 0.0
+        },
+        "paired_fraction": 1.0
+      },
+      {
+        "name": "rail-1",
+        "footprint_mm2": 24400.011947750434,
+        "area_mm2": {
+          "both": 24400.011947750434,
+          "rail_only": 0.0,
+          "bench_only": 0.0,
+          "neither": 0.0
+        },
+        "paired_fraction": 1.0
+      }
+    ]
+  },
+  "export": {
+    "sha256": "89ed5d99dfe970c26dd88b38ea7765fd3dc024348ec39515360fcddfe9d5b7b1",
+    "interface_y_mm": 739.9653196334839,
+    "rails": [
+      {
+        "name": "rail-0",
+        "footprint_mm2": 24377.742236367798,
+        "area_mm2": {
+          "both": 13712.681286538242,
+          "rail_only": 0.0,
+          "bench_only": 10665.060949829553,
+          "neither": 0.0
+        },
+        "paired_fraction": 0.5625082566539347
+      },
+      {
+        "name": "rail-1",
+        "footprint_mm2": 24377.778595443546,
+        "area_mm2": {
+          "both": 13712.502731778819,
+          "rail_only": 0.0,
+          "bench_only": 10665.275863664725,
+          "neither": 0.0
+        },
+        "paired_fraction": 0.5625000931931438
+      }
+    ]
+  }
+}

@@ -159,3 +159,17 @@ def test_rail_bench_ownership_and_topology_controls():
     np.testing.assert_allclose(shared["paired_gap_um"], [0, 0], atol=1e-8)
     single = contact_ownership([("r", top_only)], [("b", bench)], 0, 0)
     assert single["bench_only"] == 16 and single["paired_gap_um"] is None
+
+
+def test_contact_area_union_deduplicates_triangles_and_requires_opposing_normals():
+    import pytest
+    pytest.importorskip("shapely")
+    from scripts.measure_rail_contact_area import horizontal_union
+
+    slab = trimesh.creation.box([.04, .06, .02])
+    slab.apply_translation([0, .77, 0])
+    duplicated = trimesh.util.concatenate([slab, slab.copy()])
+    lower = horizontal_union(duplicated, .74, -1)
+    upper = horizontal_union(duplicated, .80, 1)
+    assert lower.intersection(upper).area == pytest.approx(800.)
+    assert horizontal_union(duplicated, .74, 1).is_empty

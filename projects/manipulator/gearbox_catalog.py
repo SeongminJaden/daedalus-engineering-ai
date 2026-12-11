@@ -11,6 +11,23 @@ from .arm import build_arm
 from .payload_scenarios import add_scenario_arguments, compare_scenarios, parse_scenario_arguments, select_common_stock
 
 
+def _allowable_span(sine_bound, tolerance, forward):
+    # beta ranges from zero to one full turn; the centered error is monotone.
+    cap = 4 * math.asin(min(1., sine_bound))
+    if forward(cap) <= tolerance:
+        return cap
+    # Keep a rounded inverse reusable in the forward screen, including near
+    # saturation where the inverse sine is poorly conditioned.
+    lo, hi = 0., cap
+    while math.nextafter(lo, hi) < hi:
+        mid = lo + (hi-lo)/2
+        if forward(mid) <= tolerance:
+            lo = mid
+        else:
+            hi = mid
+    return lo
+
+
 def _backlash_error(joint, poses, full_span, limit, tcp_m=(0.,0.,0.), pointing=None):
     arm = build_arm()
     index = [j.name for j in arm.actuated_joints()].index(joint)
@@ -27,10 +44,16 @@ def _backlash_error(joint, poses, full_span, limit, tcp_m=(0.,0.,0.), pointing=N
             direction = frame.tool[:3,:3] @ pointing[0]
             sines[name] = min(1., math.hypot(*np.cross(frame.joint_axes[joint], direction)))
     result = dict(full_span_rad=full_span, max_angle_from_center_rad=full_span/2, passes=True)
-    half_chord = math.sin(full_span/4)
+    bounds = {}
     if radii:
         pose = max(radii, key=radii.get)
-        error = 2 * radii[pose] * half_chord
+        radius = radii[pose]
+        def position_error(span):
+            return 2 * (radius * math.sin(span/4))
+
+        error = position_error(full_span)
+        bound = _allowable_span((limit/radius)/2, limit, position_error) if radius else math.tau
+        bounds["position"] = dict(max_full_span_rad=bound, governing_pose=pose, joints_rad=poses[pose])
         if not math.isfinite(error):
             raise ValueError("Unrepresentable tool-point backlash displacement")
         result.update(tcp_tool_local_m=list(tcp_m), radius_m=radii[pose], centered_tool_error_m=error,
@@ -38,12 +61,22 @@ def _backlash_error(joint, poses, full_span, limit, tcp_m=(0.,0.,0.), pointing=N
                       governing_pose=pose, joints_rad=poses[pose])
     if sines:
         pose = max(sines, key=sines.get)
-        error = 2 * math.asin(half_chord * sines[pose])
+        sensitivity = sines[pose]
+        def axis_error(span):
+            return 2 * math.asin(math.sin(span/4) * sensitivity)
+
+        error = axis_error(full_span)
         cap = pointing[1]
+        bound = _allowable_span(math.sin(cap/2)/sensitivity, cap, axis_error) if sensitivity else math.tau
+        bounds["pointing"] = dict(max_full_span_rad=bound, governing_pose=pose, joints_rad=poses[pose])
         result["pointing"] = dict(tool_local_direction=pointing[0], centered_axis_error_rad=error,
                                   allowable_rad=cap, spare_rad=cap-error, passes=error <= cap,
                                   governing_pose=pose, joints_rad=poses[pose])
         result["passes"] = result["passes"] and error <= cap
+    maximum = min(check["max_full_span_rad"] for check in bounds.values())
+    result["allowable_backlash"] = dict(max_full_span_rad=maximum, spare_full_span_rad=maximum-full_span,
+            governing_checks=[name for name, check in bounds.items() if check["max_full_span_rad"] == maximum]
+            if maximum < math.tau else [], checks=bounds, model_max_full_span_rad=math.tau)
     return result
 
 

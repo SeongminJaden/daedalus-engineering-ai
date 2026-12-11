@@ -241,3 +241,39 @@ def test_backlash_pointing_validation(row):
     with pytest.raises(ValueError,match="Pointing|pointing"):
         compare_gearboxes(CASES, **STOCK, **MOTOR, gearboxes=[("B",50,.82)],
                           gearbox_backlash_checks=[("B",.01,.001)], gearbox_pointing_checks=[row])
+
+
+def test_inverse_backlash_exact_caps_and_shared_endpoint():
+    import math
+    from projects.manipulator.gearbox_catalog import _backlash_error
+    poses = {"folded":[0,.15,2.7,0,0,0],"extended":[0]*6}
+    for pos_cap, axis_cap, active in [(.00015,.003,"pointing"),(.00010,.003,"position")]:
+        def check(span):
+            return _backlash_error("j6_tool_roll",poses,span,pos_cap,(0,.04,0),([0,1,0],axis_cap))
+        b = check(.010)["allowable_backlash"]
+        expected = min(4*math.asin(pos_cap/.08),2*axis_cap)
+        assert b["max_full_span_rad"] == pytest.approx(expected,abs=1e-14)
+        assert b["governing_checks"] == [active]
+        assert check(b["max_full_span_rad"])["passes"] and not check(expected*1.000001)["passes"]
+        for k in ("pointing","position"):
+            assert b["checks"][k]["governing_pose"] in poses
+    q = {"extended":[0]*6}
+    zero = _backlash_error("j6_tool_roll",q,.01,0,(0,.04,0),([0,1,0],0))["allowable_backlash"]
+    assert zero["max_full_span_rad"] == 0 and zero["governing_checks"] == ["position","pointing"]
+    for offset, direction, length, angle in [((0,0,0),[1,0,0],0,0),((0,.04,0),[0,1,0],.1,math.pi)]:
+        free = _backlash_error("j6_tool_roll",q,math.tau,length,offset,(direction,angle))
+        assert free["passes"] and free["allowable_backlash"]["max_full_span_rad"] == math.tau
+        assert free["allowable_backlash"]["governing_checks"] == []
+
+
+def test_inverse_carries_distinct_witnesses_over_sampled_poses():
+    from projects.manipulator.gearbox_catalog import _backlash_error
+    poses = {"straight":[0]*6,"turned":[.21,.27,1.12,.43,-.31,.65]}
+    tcp, axis = (.02,.01,.03), [0,0,1]
+    both = _backlash_error("j2_shoulder",poses,.003,.0002,tcp,(axis,.001))["allowable_backlash"]
+    for name, result in both["checks"].items():
+        per_pose = {p:_backlash_error("j2_shoulder",{p:q},.003,.0002,tcp,(axis,.001))
+                    ["allowable_backlash"]["checks"][name]["max_full_span_rad"] for p,q in poses.items()}
+        assert result["max_full_span_rad"] == min(per_pose.values())
+        assert result["governing_pose"] == min(per_pose,key=per_pose.get)
+    assert both["checks"]["position"]["governing_pose"] != both["checks"]["pointing"]["governing_pose"]
