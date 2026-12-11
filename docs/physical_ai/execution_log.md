@@ -5182,3 +5182,28 @@ the forearm tube mass is 0.302179 kg and the six moving links total
 volumes agreed with the hollow cross sections and URDF masses. Visual
 and collision geometry in the URDF uses outer envelopes. The STEP parts
 represent unmachined stock. [CLI and handoff scope](../../core/assembly/README.md#exporting-selected-tube-stock-and-the-simulation-assembly).
+
+### Job 400 · depth inspection without a source pixel mask
+
+An overhead inspection classified each nominal pin location using a
+4 × 4 pixel window at 0.5 mm/pixel. More than eight pixels above
+world Y = 760 mm counted as present. The threshold is halfway between
+the nominal 740 mm deck and 780 mm pin axis. Only CAD coordinates and
+the candidate depth image enter this rule. Independent three-station
+mesh sections supplied the export reference labels.
+
+Across the eleven discrete Z offsets from −2.5 to +2.5 mm in 0.5 mm
+steps, the test correctly classified all 48 sites in each export view.
+At either ±3 mm offset, every one of the 44 absent pins produced a
+false positive. The four retained sites still tested positive. A separate
+source control removed the inspected pin before each rendering: the
+same ±3 mm offsets then produced 48 false positives, while both ±2.5 mm
+offsets gave zero. Adjacent high surfaces can therefore satisfy the
+height rule even when the pin is absent. These are axial offsets on a
+discrete pixel grid in a synthetic scene, not a calibrated camera tolerance.
+
+Ten directly translated camera views reproduced the corresponding cropped
+depth arrays at roller 12. Run `python -m scripts.measure_pin_inspection_offset artifacts/beta/complex-workcell-001`.
+[Per-site classification errors at all tested offsets](workcell-web-400-pin-inspection-offset.json).
+Eleven WEB reports were New with empty replies and 55 credits remained.
+No upload or duplicate report was required.
