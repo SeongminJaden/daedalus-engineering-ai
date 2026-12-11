@@ -2073,3 +2073,38 @@ spans produces a 0.700000 mm upper bound and a 0.699999972 mm observed
 corner displacement. A zero reference span stays zero at every multiplier.
 When every span is zero, the reported scale is the requested search ceiling.
 These bounds cover the continuous play intervals at the sampled poses.
+
+#### Elastic shortening and extension of thin arm tubes
+
+An upright arm carries gravity mainly as an axial load. The existing bending
+response can approach zero there while the tubes still shorten. Pass
+`--beam-axial-limit-m` to compare the tool-origin displacement from bending
+and axial strain for the baseline and candidate sections.
+
+For each tube, N at the distal end is the signed axial component of all
+downstream gravity forces. N at the root also includes the tube's own weight.
+The local elastic length change is
+`ΔL = (N_root + N_distal) L / (2 E A)` for uniform stock under gravity.
+Compression gives a negative length change. Each member translates its
+downstream tool point along its local axis. The check rotates these vectors
+into world coordinates, adds the existing bending displacement, and takes
+the norm at each pose. The result gives each tube's forces and length change.
+
+```sh
+pose_file=$(mktemp)
+printf '%s\n' '{"up":[0,1.5707963267948966,0,0,0,0],"down":[0,-1.5707963267948966,0,0,0,0]}' > "$pose_file"
+python -m projects.manipulator.payload --limits-nm 100 100 100 100 100 100 --target-kg 3 \
+  --waypoints "$pose_file" --compare-section upper_arm .08 .06 .002 \
+  --compare-section forearm .07 .05 .002 --beam-axial-limit-m .0000003
+rm "$pose_file"
+```
+
+For this illustrative 0.300 µm allowance, the original 4 mm walls pass at
+**0.19844 µm**. With 2 mm walls the two tubes shorten by **0.18733 µm** and
+**0.17612 µm** in the upright pose. The combined tool displacement is
+**0.36345 µm** and exceeds the allowance. In the downward pose each tube
+extends, with the tool displacement again directed along gravity. Tube
+self-weight is recomputed after the section change. This linear, rigid-joint
+comparison covers axial strain and bending of the two tubes. Joint compliance,
+tube twist, local buckling and transverse shear deformation have separate
+physical effects.

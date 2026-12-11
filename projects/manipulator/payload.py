@@ -103,7 +103,7 @@ def screen(limits_nm, target_kg=SPEC.payload_kg, margin=SPEC.torque_margin, *,
            tool_mass_kg=0.0, tool_com_m=(0.0, 0.0, 0.0), payload_com_m=(0., 0., 0.),
            waypoints=None, interior_samples=0, section_overrides=None, joint_stiffness_nm_rad=None,
            tool_displacement_limit_m=None, report_tube_torsion=False, candidate_capacity_check=None, candidate_root_stress_limit_pa=None,
-           root_normal_limits=None, report_holding_torques=False):
+           root_normal_limits=None, report_holding_torques=False, beam_axial_limit_m=None):
     """Screen the reference arm and optionally one combination of link sections.
 
     report_tube_torsion adds a separate forward response for the wall selector.
@@ -129,10 +129,11 @@ def screen(limits_nm, target_kg=SPEC.payload_kg, margin=SPEC.torque_margin, *,
             tool_mass_kg=tool_mass_kg, tool_com_m=tool_com_m, payload_com_m=payload_com_m)
         record = dict(link_mass_kg=design.total_mass_kg(density), **asdict(envelope),
                       target_within_static_limits=envelope.accepts(target_kg))
-        if section_overrides is not None or joint_stiffness_nm_rad is not None or report_tube_torsion or root_normal_limits or signed_torques:
+        if section_overrides is not None or joint_stiffness_nm_rad is not None or report_tube_torsion or root_normal_limits or signed_torques or beam_axial_limit_m is not None:
             record.update(beam_response(design, poses, material, target_kg, tool_mass_kg, tool_com_m,
                                         joint_stiffness_nm_rad, tube_torsion=report_tube_torsion, root_corners=bool(root_normal_limits),
-                                        payload_com_m=payload_com_m, report_holding_torques=signed_torques))
+                                        payload_com_m=payload_com_m, report_holding_torques=signed_torques,
+                                        beam_axial_limit_m=beam_axial_limit_m))
         if tool_displacement_limit_m is not None:
             sizing = stiffness_scale_interval(record["tool_bending"]["poses"],
                                              record["tool_with_joint_compliance"]["poses"],
@@ -224,6 +225,7 @@ if __name__ == "__main__":
                         help="Positive output torsional stiffness in N m/rad for J1 through J6")
     parser.add_argument("--tool-displacement-limit-m", type=float,
                         help="Size the six stiffnesses together and each joint individually across sampled poses")
+    parser.add_argument("--beam-axial-limit-m", type=float, help="Check tool origin displacement from tube bending and axial strain")
     args = parser.parse_args()
     try:
         waypoints = load_waypoints(args.waypoints) if args.waypoints else None
@@ -231,7 +233,7 @@ if __name__ == "__main__":
                         waypoints=waypoints, interior_samples=args.interior_samples,
                         section_overrides=_parse_sections(args.compare_section),
                         joint_stiffness_nm_rad=args.joint_stiffness_nm_rad,
-                        tool_displacement_limit_m=args.tool_displacement_limit_m,
+                        tool_displacement_limit_m=args.tool_displacement_limit_m, beam_axial_limit_m=args.beam_axial_limit_m,
                         tool_mass_kg=args.tool_mass_kg, tool_com_m=args.tool_com_m, payload_com_m=args.payload_com_m)
         print(json.dumps(result, indent=2, allow_nan=False))
     except (OSError, ValueError, OverflowError, RecursionError) as exc:

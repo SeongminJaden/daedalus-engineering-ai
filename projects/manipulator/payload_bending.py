@@ -172,8 +172,10 @@ def single_joint_intervals(bending, compliance, stiffness, limit_m):
 
 def beam_response(arm, poses, material, target_kg, tool_mass_kg, tool_com_m,
                   joint_stiffness_nm_rad=None, *, include_link_weight=True, tube_torsion=False, root_corners=False,
-                  payload_com_m=(0., 0., 0.), report_holding_torques=False):
+                  payload_com_m=(0., 0., 0.), report_holding_torques=False, beam_axial_limit_m=None):
     """Sample gravity loads in the six-axis arm using its rigid forward kinematics."""
+    if beam_axial_limit_m is not None and (not math.isfinite(beam_axial_limit_m) or beam_axial_limit_m < 0):
+        raise ValueError("Axial and bending displacement limit must be finite and nonnegative")
     gravity = gravity_vector()
     members = [arm.link(j.child) for j in arm.ordered_joints()]
     density = material.density_kg_m3
@@ -181,6 +183,7 @@ def beam_response(arm, poses, material, target_kg, tool_mass_kg, tool_com_m,
     peaks = {}
     tool_samples = {}
     torsion_samples = {}
+    axial_samples = {}
     corner_samples = {}
     torque_samples = {}
     combined = {}
@@ -198,6 +201,7 @@ def beam_response(arm, poses, material, target_kg, tool_mass_kg, tool_com_m,
         torsion_translation = np.zeros(3)
         tube_twists = {}
         corner_stresses = {}
+        axial_tubes = {}
         # All forces are parallel to gravity. Accumulate distal mass and its
         # first moment in world coordinates, starting with payload and gripper.
         mass = target_kg + tool_mass_kg
@@ -224,6 +228,14 @@ def beam_response(arm, poses, material, target_kg, tool_mass_kg, tool_com_m,
                     tube_twists[link.name] = dict(axial_torque_nm=torque, twist_rad=angle,
                                                  shear_stress_pa=torque / (2 * area * t))
                 local_g = world_to_local @ gravity
+                if beam_axial_limit_m is not None:
+                    # Axial force varies linearly from the root to the distal end.
+                    axial_root = (mass + masses[link.name]) * local_g[0]
+                    axial_end = mass * local_g[0]
+                    rigidity = material.axial_modulus_pa() * link.genome.section_properties().area_m2
+                    elongation = (axial_root + axial_end) * link.length_m / (2 * rigidity)
+                    axial_tubes[link.name] = dict(root_force_n=float(axial_root), distal_force_n=float(axial_end),
+                            elongation_m=float(elongation), world_m=(frame[:3,0]*elongation).tolist())
                 components = tube_twists.get(link.name, {})
                 stress, translation, rotation = _cantilever(
                     link, mass * local_g, world_to_local @ end_moment,
@@ -269,6 +281,14 @@ def beam_response(arm, poses, material, target_kg, tool_mass_kg, tool_com_m,
         if root_corners:
             corner_samples[pose_name] = corner_stresses
         total = direct + from_rotation
+        if axial_tubes:
+            extension = np.sum([row["world_m"] for row in axial_tubes.values()],axis=0)
+            full_beam = total + extension
+            size = math.hypot(*full_beam)
+            if not math.isfinite(size):
+                raise ValueError("Nonfinite axial and bending displacement")
+            axial_samples[pose_name] = dict(tubes=axial_tubes, axial_world_m=extension.tolist(),
+                    bending_world_m=total.tolist(), total_world_m=full_beam.tolist(), magnitude_m=size)
         magnitude = math.hypot(*total)
         if not math.isfinite(magnitude):
             raise ValueError(f"Nonfinite tool bending displacement at {pose_name}")
@@ -318,6 +338,11 @@ def beam_response(arm, poses, material, target_kg, tool_mass_kg, tool_com_m,
     peak_pose = max(tool_samples, key=lambda key: tool_samples[key]["magnitude_m"])
     result = dict(beam_peaks=peaks, tool_bending=dict(
         poses=tool_samples, peak_pose=peak_pose, peak_m=tool_samples[peak_pose]["magnitude_m"]))
+    if axial_samples:
+        peak = max(axial_samples,key=lambda name:axial_samples[name]["magnitude_m"])
+        demand = axial_samples[peak]["magnitude_m"]
+        result["tool_with_beam_axial_strain"] = dict(poses=axial_samples, peak_pose=peak, peak_m=demand,
+                allowable_m=beam_axial_limit_m, spare_m=beam_axial_limit_m-demand, passes=demand <= beam_axial_limit_m)
     if report_holding_torques:
         result["holding_torques_nm"] = torque_samples
     if root_corners:

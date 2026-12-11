@@ -6028,3 +6028,12 @@ inspection from an observation available on the assembled conveyor.
 The WEB issue list still showed 11 New reports, empty reply fields and 52
 credits. This offline replay required no upload.
 [Ray counts, scope and reproduction](dataset.md#does-the-bench-hide-the-missing-rail-underside).
+
+### Robot design · elastic shortening under a vertical payload
+
+With a 3 kg payload, the sampled upright and inverted arm poses produced
+peak tool displacements of 0.19844 µm with 4 mm tube walls and 0.36345 µm
+with 2 mm walls. At the illustrative 0.300 µm allowance only the 4 mm design
+passed. Peak forearm root normal stress increased from 41.80 to 76.68 kPa.
+These static calculations include tube self-weight and assume rigid joints.
+[Model, joint angles and CLI replay](../../core/assembly/README.md#elastic-shortening-and-extension-of-thin-arm-tubes).
