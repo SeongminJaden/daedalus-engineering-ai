@@ -3666,3 +3666,20 @@ of a physical gap. Retain the original UV seams for appearance checks.
 The WEB account again displayed seven reports with empty reply fields and
 73 credits. For the first eligible APP comparison, record connectivity
 both before and after grouping identical positions.
+
+## Edge incidence across nine WEB exports — 2026-12-11 KST
+
+For `web-edge-incidence-001`, all nine returned GLB digests matched prior
+records. All nine contained singly incident edges when evaluated by index.
+Grouping identical world positions reduced this count to zero for jobs
+339, 346, 350, 356, 386 and 392. The inspection stage (348), height field
+(388) and mask plane (390) retained 4, 512 and 4 such edges respectively.
+No grouped edge occurred more than twice, and no face acquired repeated
+indices. Separate controls detected a three-face edge and a collapsed face.
+
+These results explain why an index-only closure check can exclude usable
+geometry from a collision dataset. Edge pairing alone cannot establish
+consistent orientation, freedom from self-intersection or valid volume.
+Preserve raw indices and score both representations on subsequent returns.
+Run `python scripts/audit_mesh_seams.py FILE.glb` for each export.
+[Measurements and digests](web-edge-incidence-001.json)

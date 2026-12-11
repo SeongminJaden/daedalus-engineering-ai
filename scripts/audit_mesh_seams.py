@@ -1,0 +1,37 @@
+"""Count edge incidences before and after grouping identical world positions."""
+import argparse
+import hashlib
+import io
+import json
+from pathlib import Path
+
+import numpy as np
+import trimesh
+
+
+def incidence(faces):
+    edges = trimesh.geometry.faces_to_edges(faces)
+    edges.sort(axis=1)
+    _, counts = np.unique(edges, axis=0, return_counts=True)
+    return dict(single=int(np.count_nonzero(counts == 1)),
+                paired=int(np.count_nonzero(counts == 2)),
+                over_two=int(np.count_nonzero(counts > 2)),
+                collapsed_faces=int(np.count_nonzero(np.any(np.diff(np.sort(faces, axis=1)) == 0, axis=1))))
+
+
+def audit(path):
+    blob = path.read_bytes()
+    mesh = trimesh.load_scene(io.BytesIO(blob), file_type="glb", process=False).to_mesh()
+    if not len(mesh.faces) or not np.isfinite(mesh.vertices).all():
+        raise ValueError("Expected finite, nonempty triangle geometry")
+    positions, inverse = np.unique(mesh.vertices, axis=0, return_inverse=True)
+    return dict(sha256=hashlib.sha256(blob).hexdigest(), triangles=len(mesh.faces),
+                indexed_vertices=len(mesh.vertices), distinct_positions=len(positions),
+                indexed=incidence(mesh.faces), grouped=incidence(inverse.reshape(-1)[mesh.faces]))
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("glb", type=Path, nargs="+")
+    args = parser.parse_args()
+    print(json.dumps([audit(path) for path in args.glb], indent=2))

@@ -1,0 +1,173 @@
+[
+  {
+    "job": 339,
+    "sha256": "cc307a5f2be023cff9aaa22e5955c148a288191a7d355832da61df8c11ff33e4",
+    "triangles": 728,
+    "indexed_vertices": 890,
+    "distinct_positions": 364,
+    "indexed": {
+      "single": 890,
+      "paired": 647,
+      "over_two": 0,
+      "collapsed_faces": 0
+    },
+    "grouped": {
+      "single": 0,
+      "paired": 1092,
+      "over_two": 0,
+      "collapsed_faces": 0
+    }
+  },
+  {
+    "job": 346,
+    "sha256": "42b83c417e37162029d9e9ec3df3e700c7395087aa37ead9d7d3ea273754a7a8",
+    "triangles": 1030,
+    "indexed_vertices": 1025,
+    "distinct_positions": 515,
+    "indexed": {
+      "single": 888,
+      "paired": 1101,
+      "over_two": 0,
+      "collapsed_faces": 0
+    },
+    "grouped": {
+      "single": 0,
+      "paired": 1545,
+      "over_two": 0,
+      "collapsed_faces": 0
+    }
+  },
+  {
+    "job": 348,
+    "sha256": "c85084809052a7a93a90e9ddb2ee2a34f3553fda308fd653a8097d6eb952cb3d",
+    "triangles": 234,
+    "indexed_vertices": 364,
+    "distinct_positions": 132,
+    "indexed": {
+      "single": 364,
+      "paired": 169,
+      "over_two": 0,
+      "collapsed_faces": 0
+    },
+    "grouped": {
+      "single": 4,
+      "paired": 349,
+      "over_two": 0,
+      "collapsed_faces": 0
+    }
+  },
+  {
+    "job": 350,
+    "sha256": "4130e545032d12bdf405cd1f98bc5c4de14cc1a0c76f0e794adcbb64446a6b78",
+    "triangles": 96,
+    "indexed_vertices": 288,
+    "distinct_positions": 64,
+    "indexed": {
+      "single": 288,
+      "paired": 0,
+      "over_two": 0,
+      "collapsed_faces": 0
+    },
+    "grouped": {
+      "single": 0,
+      "paired": 144,
+      "over_two": 0,
+      "collapsed_faces": 0
+    }
+  },
+  {
+    "job": 356,
+    "sha256": "0dd61046ac5336860a3f421501a83473d93cab87fa0294a8bcc90ae3e1b51ffa",
+    "triangles": 36,
+    "indexed_vertices": 108,
+    "distinct_positions": 24,
+    "indexed": {
+      "single": 108,
+      "paired": 0,
+      "over_two": 0,
+      "collapsed_faces": 0
+    },
+    "grouped": {
+      "single": 0,
+      "paired": 54,
+      "over_two": 0,
+      "collapsed_faces": 0
+    }
+  },
+  {
+    "job": 386,
+    "sha256": "d41fcb8605dbf5da7a6d00ec3af4791001e7a12eb6eceb194038f7c46d1e090d",
+    "triangles": 24,
+    "indexed_vertices": 48,
+    "distinct_positions": 16,
+    "indexed": {
+      "single": 48,
+      "paired": 12,
+      "over_two": 0,
+      "collapsed_faces": 0
+    },
+    "grouped": {
+      "single": 0,
+      "paired": 36,
+      "over_two": 0,
+      "collapsed_faces": 0
+    }
+  },
+  {
+    "job": 388,
+    "sha256": "8c8bf997beadc80e613a09b21e4388d77edfc836c500340f3a2db4b6934d5cd6",
+    "triangles": 2826,
+    "indexed_vertices": 2514,
+    "distinct_positions": 1670,
+    "indexed": {
+      "single": 2004,
+      "paired": 3237,
+      "over_two": 0,
+      "collapsed_faces": 0
+    },
+    "grouped": {
+      "single": 512,
+      "paired": 3983,
+      "over_two": 0,
+      "collapsed_faces": 0
+    }
+  },
+  {
+    "job": 390,
+    "sha256": "586bf3927dfd5ddc303f14db3831f7f7bfb4501c7185818f5939b3e2e25b60d4",
+    "triangles": 2,
+    "indexed_vertices": 4,
+    "distinct_positions": 4,
+    "indexed": {
+      "single": 4,
+      "paired": 1,
+      "over_two": 0,
+      "collapsed_faces": 0
+    },
+    "grouped": {
+      "single": 4,
+      "paired": 1,
+      "over_two": 0,
+      "collapsed_faces": 0
+    }
+  },
+  {
+    "job": 392,
+    "sha256": "785256a6f824b5becac3a7528620332de9dc9b34b0e82721f2391e548d069a18",
+    "triangles": 48,
+    "indexed_vertices": 144,
+    "distinct_positions": 32,
+    "indexed": {
+      "single": 144,
+      "paired": 0,
+      "over_two": 0,
+      "collapsed_faces": 0
+    },
+    "grouped": {
+      "single": 0,
+      "paired": 72,
+      "over_two": 0,
+      "collapsed_faces": 0
+    }
+  }
+]
