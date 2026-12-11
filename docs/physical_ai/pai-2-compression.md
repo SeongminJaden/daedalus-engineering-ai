@@ -304,7 +304,7 @@ Real-time Render preset. Each linked record includes the input digest.
 
 | Report | Isolated input and submission status | Original failure | Evidence of recovery on that reproducer |
 | --- | --- | --- | --- |
-| Marker identity | [Marker and support GLB](workcell-marker-402-source.glb), 14 triangles. [Job 402 record](marker-web-402.json) | ID 17 lost in all four source-readable views | Recover ID 17 alone at each of 128, 64, 48 and 32 px with the frozen overhead camera. Record recovered views individually. |
+| Marker identity | [Marker and support GLB](workcell-marker-402-source.glb), 14 triangles. [Job 402 record](marker-web-402.json) | ID 17 lost in all four source-readable views | Recover ID 17 alone at each of 128, 64, 48 and 32 px with the frozen overhead camera. Record recovered views individually and [compare their range estimates](#marker-range-from-the-job-402-corner-record). |
 | Axle-pin spans | [Single roller GLB](workcell-roller-405-source.glb), two expected pins. [Job 405 record](roller-web-405.json) | Both central spans absent | Recover a matched pin profile at all three original axial stations on **each** end. Inspect local bridge windows as a cross-check. |
 | Named tray floor | [Flush floor and bench](tray-seat-control-001/flush.glb), 24 source triangles, local control awaiting its first service run | In the archived full scene, selecting `bin-3` gained 8,271.87 mm² and lost 3.20 mm² relative to its source projection | Compare the same named selection's gained and lost XZ area to its source. A missing or ambiguous name leaves the selection unresolved. |
 
@@ -633,3 +633,11 @@ export supplies no range at any of the six distances. The local texture
 restoration recovers the identifier even at 2 m, where its range estimate is
 133.33 mm high. These are single-frame synthetic estimates. A retest can
 therefore report both ID recovery and range error for each camera position.
+
+For a service retest, render the returned GLB from the same overhead camera
+and save the six-view JSON emitted by `scripts/prepare_fiducial_target.py --views`.
+Pass that file to `python scripts/marker_range_control.py --candidate-views views.json`
+to append a candidate column alongside the archived results. A wrong ID, multiple
+IDs or a missed detection yields `NA`. A missing camera position invalidates
+the comparison. The 24 px and 16 px views exceed the source's readable range
+and remain exploratory.

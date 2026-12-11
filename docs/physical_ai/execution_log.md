@@ -6204,3 +6204,20 @@ the upper tube wall from 1.0 to 0.9 mm gives a governing local plate stress
 of 34.252297 MPa at 35.022279 kg. An independent interpolation of exterior
 corner stresses verifies the crossing. These values describe the idealized
 static load case. [Assumptions and reproducible example](../../core/assembly/README.md#local-tube-wall-buckling-throughout-the-payload-interval).
+
+### WEB job 402 · comparing the next marker export
+
+The range replay now reads detector output from a candidate render, alongside
+the archived reference and export. Replaying each of the mixed, returned and
+restored records in the candidate column reproduced all six archived values
+or misses. Omitting a camera width rejected the comparison. Eleven reports
+still appeared as New and the displayed balance was 52 credits. No new service
+job was submitted. [Comparison command](pai-2-compression.md#marker-range-from-the-job-402-corner-record).
+
+### Robot design · design factor for local wall buckling
+
+For the extended-arm stock example, a factor of two reduces the allowable
+compressive stress from 34.252 to 17.126 MPa. The corresponding added mass
+limit falls from 35.0223 to 17.3102 kg with self-weight included. The forward
+screen and payload interval both reject the 20 kg target at the reduced wall.
+[CLI example and model applicability](../../core/assembly/README.md#design-factor-for-local-plate-buckling).

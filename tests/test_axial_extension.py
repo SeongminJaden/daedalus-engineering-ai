@@ -451,3 +451,41 @@ def test_plate_applicability_rejects_compression_and_allows_tension():
     assert not up["feasible"] and up["infeasible_witness"]["ideal_critical_pa"] > 1e6
     down = select_walls(**opts,waypoints={"down":[0,-math.pi/2,0,0,0,0]})["selected"]["wall_endpoint_axial_payload_interval"]
     assert down["feasible"] and down["upper_witness"]["constraint"] != "local_plate_buckling"
+
+
+def test_plate_factor_matches_forward_failure_interval_and_tradeoff():
+    from projects.manipulator.wall_sizing import select_walls
+    opts = dict(upper_walls_m=[.001],forearm_walls_m=[.001],stress_limit_pa=1e8,tool_limit_m=.01,
+                limits_nm=[1000]*6,waypoints={"extended":[0]*6},target_kg=20.,wall_undersize_m=(.0001,.0001),
+                beam_axial_limit_m=.1,capacity_plate=True,plate_buckling_k=4.,plate_proportional_limit_pa=180e6)
+    default = select_walls(**opts)
+    assert default == select_walls(**opts,plate_min_factor=1.)
+    r = select_walls(**opts,plate_min_factor=2.)
+    assert default["selected"] and r["selected"] is None
+    s = r["candidates"][0]
+    p = s["endpoints"]["upper_reduced"]["root_plates"]["upper_arm:+z"]
+    w = s["wall_endpoint_axial_payload_interval"]["upper_witness"]
+    assert p["status"] == "over_design_allowable" and p["allowable_compression_pa"] < p["compression_pa"] < p["ideal_critical_pa"]
+    assert w["design_factor"] == 2 and w["allowable_compression_pa"] == p["ideal_critical_pa"]/2
+    assert w["payload_kg"] == pytest.approx((p["ideal_critical_pa"]/2-w["compression_bias_pa"])/w["compression_slope_pa_per_kg"])
+    finding = next(f for f in r["tradeoffs"][0]["findings"] if f["location"] == "upper_arm:+z")
+    assert finding["witness"]["limit"] == p["allowable_compression_pa"]
+
+
+def test_factoring_does_not_bring_inelastic_plate_into_elastic_range():
+    from projects.manipulator.wall_sizing import _plate_checks
+    m = get_material(build_arm().material_id)
+    sec = Section(.08,.06,.001)
+    load = dict(axial_stress_pa=-1e6,normal_gradient_y_pa_m=0.,normal_gradient_z_pa_m=0.)
+    p = _plate_checks(sec,load,m,4,10e6,10.)["+z"]
+    assert p["ideal_critical_pa"]/10 < 10e6 < p["ideal_critical_pa"]
+    assert p["status"] == "outside_elastic_range" and p["allowable_compression_pa"] == 0.
+    tension = _plate_checks(sec,load|{"axial_stress_pa":1e6},m,4,10e6,10.)["+z"]
+    assert tension["status"] == "no_compression" and tension["qualifies"]
+
+
+@pytest.mark.parametrize("factor",[.99,True,float("nan"),float("inf")])
+def test_invalid_plate_design_factor(factor):
+    from projects.manipulator.wall_sizing import select_walls
+    with pytest.raises(ValueError,match="Plate design factor"):
+        select_walls([.001],[.001],1e8,.01,[100]*6,plate_min_factor=factor)

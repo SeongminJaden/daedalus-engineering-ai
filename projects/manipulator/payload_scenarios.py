@@ -32,7 +32,7 @@ def _structural_measurements(point, report):
                 location=link, pose=col["pose"], model=col["model_branch"])
     for face, plate in point.get("root_plates", {}).items():
         if plate["status"] == "passes":
-            yield "plate_compression", plate["compression_pa"], plate["ideal_critical_pa"], "Pa", dict(location=face, pose=plate["pose"])
+            yield "plate_compression", plate["compression_pa"], plate["allowable_compression_pa"], "Pa", dict(location=face, pose=plate["pose"])
 
 
 def _update_structural_margins(margins, row, report, scenario, center):

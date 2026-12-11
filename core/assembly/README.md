@@ -2380,3 +2380,21 @@ This conservative root check assumes uniform compression at the worst edge
 and the face restraint implied by k. It omits rounded corners, imperfections,
 plate interaction, inelastic postbuckling and intermediate wall geometries.
 The command reports a static model interval at the sampled poses.
+
+#### Design factor for local plate buckling
+
+`--plate-min-factor F` requires a critical-to-applied plate compression ratio
+of at least F in the forward stock screen and in `--capacity-plate` payload
+intervals. F defaults to 1 and must be finite and at least 1. The model first
+checks the **unfactored** elastic critical stress against the compressive
+proportional limit. For an applicable face, allowable compression equals
+critical stress divided by F. A factor cannot extend the elastic model into
+the inelastic range.
+
+Repeat the preceding command with `--target-kg 20 --plate-min-factor 2`. In
+the 0.9 mm upper-arm wall the applied compression is **19.727 MPa**. The
+ideal critical stress is **34.252 MPa**, so factor 1 passes with an upper
+mass of **35.0223 kg**. Factor 2 gives a **17.126 MPa** allowable and an
+upper mass of **17.3102 kg**. The 20 kg target now fails at that manufacturing
+endpoint. The interval calculation retains the existing compression from
+self-weight when calculating the new mass limit.
