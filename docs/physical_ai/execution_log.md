@@ -3683,3 +3683,19 @@ consistent orientation, freedom from self-intersection or valid volume.
 Preserve raw indices and score both representations on subsequent returns.
 Run `python scripts/audit_mesh_seams.py FILE.glb` for each export.
 [Measurements and digests](web-edge-incidence-001.json)
+
+## Paired boundary and winding checks — 2026-12-11 KST
+
+We matched the nine original GLBs and nine returns to their recorded
+digests and added the source observations to the [edge report](web-edge-incidence-001.json).
+After exact coordinate grouping, each return had the same number of
+singly incident edges as its source. The 4, 512 and 4 boundary edges of
+jobs 348, 388 and 390 were present in the original meshes. Equal counts
+alone cannot locate a boundary or establish that its shape survived.
+
+No pair of adjacent faces in the grouped meshes traversed a shared
+two-face edge in the same direction. Reversing one tetrahedron face
+created three such conflicts while preserving all six edge pairs.
+This check detects local disagreement. A whole shell can still be
+inverted consistently. Compare signed shell volumes for closed inputs
+before assigning cavity labels.

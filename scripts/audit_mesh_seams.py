@@ -11,9 +11,13 @@ import trimesh
 
 def incidence(faces):
     edges = trimesh.geometry.faces_to_edges(faces)
+    forward = edges[:, 0] < edges[:, 1]
     edges.sort(axis=1)
-    _, counts = np.unique(edges, axis=0, return_counts=True)
+    pairs, inverse, counts = np.unique(edges, axis=0, return_inverse=True, return_counts=True)
+    forward_counts = np.bincount(inverse.reshape(-1), weights=forward)
+    conflicts = (counts == 2) & (forward_counts != 1) & (pairs[:, 0] != pairs[:, 1])
     return dict(single=int(np.count_nonzero(counts == 1)),
+                same_direction_pairs=int(np.count_nonzero(conflicts)),
                 paired=int(np.count_nonzero(counts == 2)),
                 over_two=int(np.count_nonzero(counts > 2)),
                 collapsed_faces=int(np.count_nonzero(np.any(np.diff(np.sort(faces, axis=1)) == 0, axis=1))))
