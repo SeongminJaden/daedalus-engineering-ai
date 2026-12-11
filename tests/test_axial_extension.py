@@ -489,3 +489,26 @@ def test_invalid_plate_design_factor(factor):
     from projects.manipulator.wall_sizing import select_walls
     with pytest.raises(ValueError,match="Plate design factor"):
         select_walls([.001],[.001],1e8,.01,[100]*6,plate_min_factor=factor)
+
+
+def test_plate_factor_selects_heavier_upper_wall_at_fixed_payload():
+    from projects.manipulator.wall_sizing import select_walls
+
+    options = dict(upper_walls_m=[.001, .0012], forearm_walls_m=[.001, .0012],
+                   stress_limit_pa=1e8, tool_limit_m=.01, limits_nm=[1000]*6,
+                   waypoints={"extended": [0]*6}, target_kg=20., wall_undersize_m=(.0001, .0001),
+                   beam_axial_limit_m=.1, capacity_plate=True, plate_buckling_k=4.,
+                   plate_proportional_limit_pa=180e6)
+    baseline = select_walls(**options)["selected"]
+    factored = select_walls(**options, plate_min_factor=2.)
+    selected = factored["selected"]
+    assert (baseline["upper_wall_m"], baseline["forearm_wall_m"]) == (.001, .001)
+    assert (selected["upper_wall_m"], selected["forearm_wall_m"]) == (.0012, .001)
+    assert selected["arm_link_mass_kg"] - baseline["arm_link_mass_kg"] == pytest.approx(.02795598443)
+    assert selected["endpoints"]["both_reduced"]["peak_tool_displacement_m"] == pytest.approx(.0008098130283)
+    for row in factored["candidates"]:
+        if row["upper_wall_m"] == .001:
+            plate = row["endpoints"]["upper_reduced"]["root_plates"]["upper_arm:+z"]
+            assert not row["passes"] and plate["status"] == "over_design_allowable"
+        else:
+            assert row["passes"] and selected["arm_link_mass_kg"] <= row["arm_link_mass_kg"]

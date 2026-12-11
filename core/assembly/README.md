@@ -2398,3 +2398,34 @@ mass of **35.0223 kg**. Factor 2 gives a **17.126 MPa** allowable and an
 upper mass of **17.3102 kg**. The 20 kg target now fails at that manufacturing
 endpoint. The interval calculation retains the existing compression from
 self-weight when calculating the new mass limit.
+
+#### Selecting tube stock for a 20 kg payload
+
+The following sweep offers 1.0 and 1.2 mm nominal walls for both links. It
+selects the lightest passing arm at each design factor. The extended pose,
+payload, external tube dimensions and 0.1 mm wall undersize stay fixed.
+
+```sh
+pose_file=$(mktemp)
+printf '%s\n' '{"extended":[0,0,0,0,0,0]}' > "$pose_file"
+for factor in 1 2; do
+  python -m projects.manipulator.wall_sizing \
+    --upper-walls-m .001 .0012 --forearm-walls-m .001 .0012 \
+    --waypoints "$pose_file" --target-kg 20 --wall-undersize-m .0001 .0001 \
+    --limits-nm 1000 1000 1000 1000 1000 1000 --stress-limit-pa 100000000 \
+    --tool-limit-m .01 --beam-axial-limit-m .1 --capacity-plate \
+    --plate-buckling-k 4 --plate-proportional-limit-pa 180000000 --plate-min-factor "$factor" |
+    python -c 'import json,sys; s=json.load(sys.stdin)["selected"]; print(s["upper_wall_m"], s["forearm_wall_m"], s["arm_link_mass_kg"], max(e["peak_tool_displacement_m"] for e in s["endpoints"].values()))'
+done
+rm "$pose_file"
+```
+
+| Plate factor | Nominal upper / forearm wall | Nominal arm link mass | Largest static tool deflection across wall endpoints |
+| --- | --- | ---: | ---: |
+| 1 | 1.0 / 1.0 mm | 1.350357 kg | 0.912592 mm |
+| 2 | 1.2 / 1.0 mm | 1.378313 kg | 0.809813 mm |
+
+At factor 2, keeping the 1.0 mm upper tube fails the upper-arm +z wall
+compression check with either forearm gauge. The thicker upper tube adds
+27.956 g. Both selected designs reach their largest tool deflection when both
+walls take the full undersize.

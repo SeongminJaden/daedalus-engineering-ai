@@ -6221,3 +6221,20 @@ compressive stress from 34.252 to 17.126 MPa. The corresponding added mass
 limit falls from 35.0223 to 17.3102 kg with self-weight included. The forward
 screen and payload interval both reject the 20 kg target at the reduced wall.
 [CLI example and model applicability](../../core/assembly/README.md#design-factor-for-local-plate-buckling).
+
+### WEB job 407 · publish the moving source assembly
+
+The downloadable 2,500-byte input matches the original job receipt and the
+archived submission byte for byte. Rebuilding the frozen control removed
+the translation clip while retaining the reference geometry. The issue
+dashboard showed eleven New reports with empty replies and 52 credits.
+The public notice list showed no relevant clip-retention update. No service
+job was submitted. [Exact source and replay](animated-slide-001.md#reproduction).
+
+### Robot design · stock choice at 20 kg
+
+Across the four upper-arm/forearm stock combinations, raising the local
+plate factor from one to two changes the lightest passing nominal pair
+from 1.0/1.0 mm to 1.2/1.0 mm. Nominal link mass rises by 27.96 g and
+the greatest sampled tool deflection falls from 0.912592 to 0.809813 mm.
+The example uses the same static load and manufacturing endpoints.

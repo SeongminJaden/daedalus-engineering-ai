@@ -24,6 +24,7 @@ forces or mechanical dynamics were simulated.
 
 ## Reproduction
 
+The [original job 407 input](animated-slide-407-source.glb) contains the moving carriage and stop.
 From the repository root, generate the input pair and inspect the binary
 records. The [local measurements](animated-slide-001.json) include both
 file hashes, channel targets and evaluated bounding boxes from Blender.
@@ -31,6 +32,7 @@ file hashes, channel targets and evaluated bounding boxes from Blender.
 ```sh
 DIR=artifacts/beta/animated-slide-001
 python -m scripts.prepare_animated_slide --output "$DIR"
+cmp "$DIR/animated-slide.glb" docs/physical_ai/animated-slide-407-source.glb
 blender -b -t 2 --python-exit-code 1 -P scripts/replay_animated_slide.py -- "$DIR/animated-slide.glb" "$DIR/animated-slide.json"
 blender -b -t 2 --python-exit-code 1 -P scripts/replay_animated_slide.py -- "$DIR/frozen-control.glb" "$DIR/frozen-control.json"
 ```
