@@ -6771,3 +6771,20 @@ shoulder needs 204.74429 N·m. The 210 N·m candidate is the smallest
 qualifying rating from 200 and 210 N·m. The elbow needs 138.24001 N·m;
 the stronger candidate, 135 N·m, is short by 3.24001 N·m. These are
 illustrative static output ratings supplied by the user in the CLI example.
+
+### WEB jobs 400 and 415 · first contact during coaxial descent
+
+The 19.96 mm pin cleared the source over 43 mm of travel. First contact
+occurred at 3.5273 to 3.5280 mm on the workcell export and 3.9774 to
+3.9782 mm on the isolated export, measured from the same approach plane.
+The authenticated dashboard showed 13 New reports, no replies and 43
+credits. This comparison reused both exports and consumed zero credits.
+[Protocol and controls](pai-2-compression.md#first-contact-on-pin-descent).
+
+### Robot design · one catalog rating across shoulder and elbow
+
+For the 21 kg static load case the smallest shared candidate was 220 N·m,
+compared with 210 and 140 N·m for individually sized axes. The interface
+reports the excess rating on each axis and distinguishes disjoint catalogs
+from an undersized common rating.
+[Design case](../../core/assembly/README.md#common-catalog-output-rating-for-several-axes).

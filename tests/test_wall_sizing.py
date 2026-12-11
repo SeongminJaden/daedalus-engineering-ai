@@ -1260,3 +1260,26 @@ def test_discrete_holding_catalog_inclusive_minimum_and_missing_capacity():
 def test_discrete_holding_catalog_requires_known_joint_and_finite_positive_rating(candidate):
     with pytest.raises(ValueError, match="rating|ratings"):
         select_walls([.0012],[.0012],1e8,.001,[1000]*6, holding_rating_candidates=[candidate])
+
+
+def test_shared_rating_intersects_catalogs_and_reports_per_axis_overhead():
+    from projects.manipulator.wall_sizing import _shared_holding_rating
+    opts = dict(upper_walls_m=[.0012],forearm_walls_m=[.0012],stress_limit_pa=21e6,
+                tool_limit_m=.001,limits_nm=[50,180,121.55,50,60,50],waypoints={"extended":[0]*6},
+                target_kg=21.,holding_rating_reserve=.2)
+    a,b = "j2_shoulder","j3_elbow"
+    candidates = [(a,210),(a,220),(b,140),(b,220)]
+    r = select_walls(**opts,holding_rating_candidates=candidates,shared_rating_joints=[a,b])
+    common = r["shared_holding_rating"]
+    assert common["common_candidate_ratings_nm"] == [220.] and common["selected_rating_nm"] == 220.
+    assert common["extra_vs_individual_nm"] == {a:10., b:80.}
+    catalog = r["holding_rating_catalog"]
+    for values, expected, gap in [([140.,210.],210.,0.),([140.],None,None),([140.,200.],None,common["required_rating_nm"]-200.)]:
+        modified = {a:catalog[a] | {"candidate_ratings_nm":[200.,210.,220.]},
+                    b:catalog[b] | {"candidate_ratings_nm":values}}
+        result = _shared_holding_rating([a,b],modified)
+        assert result["selected_rating_nm"] == expected and result["shortfall_nm"] == gap
+    with pytest.raises(ValueError,match="distinct joints"):
+        _shared_holding_rating([a,a],catalog)
+    no_stock = select_walls(**opts,link_mass_budget_kg=0.,holding_rating_candidates=candidates,shared_rating_joints=[a,b])
+    assert no_stock["shared_holding_rating"]["required_rating_nm"] is None

@@ -1148,3 +1148,26 @@ Independent polygon-to-point distances reproduced both export minima.
 
 Append `--recenter --full-depth` to the original fixed-axis command.
 [Projected and section-based distances](bushing-web-415-full-depth.json).
+
+### First contact on pin descent
+
+A 19.96 mm flat-ended pin descends along the nominal bore axis from
+Y = 0.790 m to 0.747 m. Travel includes the approach from that common
+datum. At each trial depth the calculation clips the mesh triangles to
+the swept axial interval and measures their minimum projected distance
+to the axis. Bisection brackets the first intersection within 0.001 mm.
+
+| Geometry | Travel to first contact from the start plane (mm, bounds rounded outward) |
+| --- | --- |
+| Source | Clear over 43 mm |
+| Local 814 triangles | 3.9715 to 3.9722 |
+| Local 2,638 triangles | Clear over 43 mm |
+| Workcell export, job 400 | 3.5273 to 3.5280 |
+| Isolated export, job 415 | 3.9774 to 3.9782 |
+
+Both service exports change a passing insertion into contact. The workcell
+export predicts contact about 0.45 mm earlier than the isolated export
+of the same bushing. These rigid mesh calculations assume perfect axial
+alignment. Contact force, compliance and physical insertion remain unmeasured.
+Append `--entry --full-depth` to the fixed-axis command to reproduce the
+[travel brackets and input hashes](bushing-web-415-entry.json).

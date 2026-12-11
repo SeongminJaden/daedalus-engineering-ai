@@ -3126,3 +3126,27 @@ rm "$pose_file"
 The shoulder requires 204.74429 N·m, so the catalog selects **210 N·m**.
 The elbow requires 138.24001 N·m; its strongest option, 135 N·m, falls
 short by **3.24001 N·m**.
+
+#### Common catalog output rating for several axes
+
+`--shared-rating-joints JOINT JOINT ...` selects the smallest rating listed
+for every named axis that covers the largest of their common-stock torque
+requirements. The report compares that value with each axis's independently
+selected catalog rating. A disjoint set of catalogs has no common candidate;
+a shared candidate below the requirement has a numerical shortfall. Matching
+static output ratings alone establishes neither mounting compatibility nor
+dynamic performance.
+
+In the preceding three-stock example, supply the following candidates and
+print `shared_holding_rating` from the JSON report.
+
+```sh
+--holding-rating-candidate j2_shoulder 210 --holding-rating-candidate j2_shoulder 220 \
+--holding-rating-candidate j3_elbow 140 --holding-rating-candidate j3_elbow 220 \
+--shared-rating-joints j2_shoulder j3_elbow
+```
+
+The individually selected ratings are 210 N·m for the shoulder and 140 N·m
+for the elbow. **220 N·m** is the smallest common catalog choice for the
+204.74429 N·m governing requirement. Standardizing on it adds **10 N·m** of
+installed shoulder rating and **80 N·m** of installed elbow rating.

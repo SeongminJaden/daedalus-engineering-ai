@@ -377,6 +377,19 @@ def _screen_holding_catalog(candidates, common, joint_names):
     return result
 
 
+def _shared_holding_rating(joints, catalog):
+    if (len(joints) < 2 or len(set(joints)) != len(joints) or any(j not in catalog for j in joints)):
+        raise ValueError("Shared holding rating requires at least two distinct joints with candidate ratings")
+    shared = sorted(set.intersection(*(set(catalog[j]["candidate_ratings_nm"]) for j in joints)))
+    requirements = [catalog[j]["required_rating_nm"] for j in joints]
+    threshold = max(requirements) if all(v is not None for v in requirements) else None
+    selected = None if threshold is None else next((v for v in shared if v >= threshold), None)
+    return dict(joints=list(joints), common_candidate_ratings_nm=shared, required_rating_nm=threshold,
+                selected_rating_nm=selected, shortfall_nm=None if threshold is None or not shared else max(0., threshold-shared[-1]),
+                extra_vs_individual_nm=None if selected is None else {
+                    j:selected-catalog[j]["selected_rating_nm"] for j in joints})
+
+
 def _frontier_holding_torques(frontier, requirements):
     """Compare margin-adjusted peak holding requirements against the lightest frontier stock."""
     reference = None
@@ -488,8 +501,10 @@ def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, 
                  column_compressive_yield_pa=None, plate_buckling_k=None, plate_proportional_limit_pa=None, plate_min_factor=1.,
                  include_joint_requirements=False, report_holding_torques=False, required_reserve_kg=0., link_mass_budget_kg=None,
                  selection_objective="min-mass", min_stress_displacement_headroom=0., compare_frontier_torques=False,
-                 holding_rating_reserve=None, holding_rating_candidates=None):
+                 holding_rating_reserve=None, holding_rating_candidates=None, shared_rating_joints=None):
     """Compare catalog pairs at fixed outer dimensions, payload, tool and sampled poses."""
+    if shared_rating_joints is not None and not holding_rating_candidates:
+        raise ValueError("Shared holding rating requires candidate ratings for the requested joints")
     if holding_rating_candidates and holding_rating_reserve is None:
         holding_rating_reserve = 0.
     if holding_rating_reserve is not None:
@@ -994,6 +1009,8 @@ def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, 
             if holding_rating_candidates:
                 report["holding_rating_catalog"] = _screen_holding_catalog(
                     holding_rating_candidates, joints, report["torque_limits_nm"])
+                if shared_rating_joints is not None:
+                    report["shared_holding_rating"] = _shared_holding_rating(shared_rating_joints, report["holding_rating_catalog"])
     report["mass_common_headroom_upgrades"] = _frontier_upgrades(report["mass_common_headroom_frontier"])
     if best is None:
         misses = []
@@ -1142,6 +1159,8 @@ def add_static_arguments(parser):
     parser.add_argument("--capacity-torsional-shear", action="store_true", help="Apply the torsional shear allowable across the full axial displacement payload interval")
     parser.add_argument("--capacity-root-stress", action="store_true", help="Apply root normal stress limits over the entire torque and axial-displacement payload interval")
     parser.add_argument("--beam-axial-capacity", action="store_true", help="Intersect static torque and axial-plus-bending payload intervals over actual wall endpoints")
+    parser.add_argument("--shared-rating-joints", nargs="+", metavar="JOINT",
+                        help="Select the lowest common catalog output rating for the listed axes")
     parser.add_argument("--holding-rating-candidate", dest="holding_rating_candidates", action="append",
                         nargs=2, metavar=("JOINT","OUTPUT_NM"), help="Candidate static joint output rating, repeat per value")
     parser.add_argument("--holding-rating-reserve", type=float,

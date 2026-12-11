@@ -8,12 +8,13 @@ import numpy as np
 import trimesh
 
 from scripts.compare_bushing_triangle_counts import preserve_profile
+from scripts.measure_bushing_entry_depth import entry_bracket
 from scripts.measure_bushing_probe_tilt import bushings
 from scripts.measure_workcell_bores import measure
 from scripts.select_clearance_mesh import minimum_radius
 
 
-def compare(source, mixed, isolated, *, recenter=False, full_depth=False):
+def compare(source, mixed, isolated, *, recenter=False, full_depth=False, entry=False):
     digest = hashlib.sha256(source.read_bytes()).hexdigest()
     if digest != "6545ebe344f24aa4ec8674245e9aa051c92cdf354dd0d0783d65c48933ab528c":
         raise ValueError("Expected the frozen job 415 source")
@@ -32,6 +33,9 @@ def compare(source, mixed, isolated, *, recenter=False, full_depth=False):
             raise ValueError(f"Could not resolve two closed contours for {label}")
         rows[label] = dict(triangles=len(mesh.faces), bore_radius_mm_by_y_m=radii,
                            minimum_sampled_clearance_um=(min(radii.values())-pin_radius_mm)*1000)
+        if entry:
+            rows[label]["contact_travel_bracket_mm"] = entry_bracket(
+                mesh.triangles, center, radius_mm=pin_radius_mm, top=.790, bottom=.747)
         if recenter:
             result, = measure(mesh, [center], gauge_mm=pin_radius_mm)
             if result is None:
@@ -60,7 +64,8 @@ def compare(source, mixed, isolated, *, recenter=False, full_depth=False):
             if recenter:
                 translated_radius_mm = 1000*minimum_radius(projected-np.asarray(offset)/1000)
                 rows[label]["full_depth_at_section_witness_clearance_um"] = 1000*(translated_radius_mm-pin_radius_mm)
-    return dict(sha256={p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in (source, mixed, isolated)},
+    protocol = {"travel_y_m": [.790, .747]} if entry else {}
+    return dict(**protocol, sha256={p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in (source, mixed, isolated)},
                 pin_diameter_mm=2*pin_radius_mm, axis_xz_m=center.tolist(), results=rows)
 
 
@@ -70,5 +75,6 @@ if __name__ == "__main__":
         parser.add_argument(field, type=Path)
     parser.add_argument("--recenter", action="store_true", help="Search for one lateral offset across all three sections")
     parser.add_argument("--full-depth", action="store_true", help="Measure the cylinder against all projected mesh faces")
+    parser.add_argument("--entry", action="store_true", help="Bracket first contact on descent from Y=0.790 m")
     args = parser.parse_args()
-    print(json.dumps(compare(args.source, args.mixed, args.isolated, recenter=args.recenter, full_depth=args.full_depth), indent=2))
+    print(json.dumps(compare(args.source, args.mixed, args.isolated, recenter=args.recenter, full_depth=args.full_depth, entry=args.entry), indent=2))
