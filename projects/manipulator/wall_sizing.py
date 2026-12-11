@@ -144,8 +144,10 @@ def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, 
                  root_tension_limit_pa=None, root_compression_limit_pa=None,
                  buckling_k_factors=None, buckling_min_factor=None, buckling_model="euler",
                  column_compressive_yield_pa=None, plate_buckling_k=None, plate_proportional_limit_pa=None,
-                 include_joint_requirements=False, required_reserve_kg=0.):
+                 include_joint_requirements=False, required_reserve_kg=0., link_mass_budget_kg=None):
     """Compare catalog pairs at fixed outer dimensions, payload, tool and sampled poses."""
+    if link_mass_budget_kg is not None and (not math.isfinite(link_mass_budget_kg) or link_mass_budget_kg < 0):
+        raise ValueError("Link mass budget must be finite and nonnegative in kg")
     if not math.isfinite(required_reserve_kg) or required_reserve_kg < 0:
         raise ValueError("Required payload reserve must be finite and nonnegative")
     if required_reserve_kg and not math.isfinite(target_kg + required_reserve_kg):
@@ -409,6 +411,10 @@ def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, 
             row["target_payload_passes"] = row["passes"]
             row["reserve_case"] = reserve
             row["passes"] = row["target_payload_passes"] and reserve["passes"]
+        if link_mass_budget_kg is not None:
+            row["load_cases_pass"] = row["passes"]
+            row["mass_budget_spare_kg"] = link_mass_budget_kg - row["arm_link_mass_kg"]
+            row["passes"] = row["load_cases_pass"] and row["mass_budget_spare_kg"] >= 0
         rows.append(row)
     best = min((row for row in rows if row["passes"]), key=lambda row: row["arm_link_mass_kg"], default=None)
     report = dict(selected=best, candidates=rows, allowable_root_stress_pa=stress_limit_pa,
@@ -460,6 +466,21 @@ def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, 
             extra = _tradeoff(row["reserve_case"], report)["findings"]
             summary.update(target_payload_passes=row["target_payload_passes"], reserve_passes=row["reserve_case"]["passes"])
             summary["findings"].extend(dict(f, payload_kg=target_kg+required_reserve_kg, load_case="reserve") for f in extra)
+    if link_mass_budget_kg is not None:
+        load_qualified = [r for r in rows if r["load_cases_pass"]]
+        lightest = min(load_qualified, key=lambda r: r["arm_link_mass_kg"], default=None)
+        report["link_mass_budget"] = dict(limit_kg=link_mass_budget_kg, load_qualified_count=len(load_qualified),
+                minimum_shortfall_kg=None if lightest is None else max(0., -lightest["mass_budget_spare_kg"]),
+                lightest_load_qualified=None if lightest is None else {
+                    key: lightest[key] for key in ("upper_wall_m", "forearm_wall_m", "arm_link_mass_kg")})
+        for row, summary in zip(rows, report["tradeoffs"]):
+            spare = row["mass_budget_spare_kg"]
+            summary.update(load_cases_pass=row["load_cases_pass"], mass_budget_spare_kg=spare)
+            if spare < 0:
+                summary["findings"].append(dict(check="link_mass_budget", kind="over_limit", location="arm_links",
+                        endpoints=["nominal"], witness=dict(endpoint="nominal", pose=None,
+                        demand=row["arm_link_mass_kg"], limit=link_mass_budget_kg, excess=-spare, unit="kg")))
+    if required_reserve_kg or link_mass_budget_kg is not None:
         report["qualified_by_mass"] = [dict(upper_wall_m=r["upper_wall_m"], forearm_wall_m=r["forearm_wall_m"],
                                              arm_link_mass_kg=r["arm_link_mass_kg"])
                                        for r in sorted(rows, key=lambda r: r["arm_link_mass_kg"]) if r["passes"]]
@@ -580,6 +601,7 @@ if __name__ == "__main__":
     parser.add_argument("--stress-limit-pa", type=float, required=True)
     parser.add_argument("--tool-limit-m", type=float, required=True)
     parser.add_argument("--limits-nm", type=float, nargs=6, required=True)
+    parser.add_argument("--link-mass-budget-kg", type=float, help="Inclusive total nominal mass limit for the six moving links in kg")
     parser.add_argument("--required-reserve-kg", type=float, default=0.,
                         help="Require all configured static checks at both target and target plus this reserve in kg")
     parser.add_argument("--target-kg", type=float, default=SPEC.payload_kg)
@@ -658,6 +680,10 @@ if __name__ == "__main__":
             from .wall_export import export_selected
             if report["selected"] is None:
                 print(json.dumps(report, indent=2, allow_nan=False))
+                budget = report.get("link_mass_budget", {})
+                deficit = budget.get("minimum_shortfall_kg")
+                if deficit is not None and deficit > 0:
+                    parser.exit(2, f"Lightest load-qualified design exceeds link mass budget by {deficit:.9g} kg. No bundle written.\n")
                 parser.exit(2, "No qualifying design across the selection poses; no bundle written.\n")
             from .stock_clearance import StockClearanceRejected
             try:

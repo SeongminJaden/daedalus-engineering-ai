@@ -240,3 +240,15 @@ def test_static_clearance_samples_change_wall_selection_and_match_cad_samples(tm
             center = static[1]["endpoints"]["nominal"]
             assert center["peak_root_stress_pa"] == pytest.approx(1179134.995)
             assert center["peak_tool_displacement_m"] == pytest.approx(50.56755475e-6)
+
+
+def test_export_mass_budget_rejection_reports_shortfall_before_cad(tmp_path):
+    dest = tmp_path / "arm"
+    args = [sys.executable, "-m", "projects.manipulator.wall_sizing", "--upper-walls-m", ".004",
+            "--forearm-walls-m", ".003", "--limits-nm", *(["100"]*6), "--stress-limit-pa", "1e8",
+            "--tool-limit-m", ".1", "--required-reserve-kg", ".2", "--link-mass-budget-kg", "1.9",
+            "--export-selected", str(dest)]
+    run = subprocess.run(args, capture_output=True, text=True)
+    assert run.returncode == 2 and "exceeds link mass budget" in run.stderr
+    assert json.loads(run.stdout)["link_mass_budget"]["minimum_shortfall_kg"] == pytest.approx(.05029698154)
+    assert not dest.exists()

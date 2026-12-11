@@ -1501,3 +1501,19 @@ is 4/3 mm (1.950297 kg nominal link mass), followed by 4/4 mm (2.043955 kg).
 Checking both masses preserves the target requirement when added weight
 counterbalances a fixed load. This option checks two discrete loads. The
 variable-payload intervals describe only the criteria named in each interval.
+
+#### Adding a link mass budget
+
+Append `--link-mass-budget-kg 1.90` to the 3.0/3.2 kg reserve example above.
+The budget applies to the total nominal mass of the six moving links. Tool,
+payload, fixed base and unmodelled hardware are outside this figure.
+A pair must satisfy both the budget and the load cases; equality at the mass
+limit passes.
+
+At 1.90 kg no catalog pair qualifies. The lightest pair that passes the
+target and reserve checks is 4/3 mm at 1.950297 kg, so the minimum required
+budget increase is **50.297 g**. The 3/3 mm pair fits the mass budget but
+fails at 3.2 kg. At 2.00 kg, the 4/3 mm pair qualifies with 49.703 g to spare.
+The report's `link_mass_budget` entry identifies the lightest load-qualified
+geometry and its shortfall. A zero shortfall means a pair fits; a null shortfall
+means no candidate passed the load cases at any budget in this catalog.

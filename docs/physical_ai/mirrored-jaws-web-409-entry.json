@@ -1,0 +1,32 @@
+{
+  "job": 409,
+  "gauge_thickness_y_mm": 8,
+  "approach": "+Z, centred on x=y=0",
+  "null_result": "no triangle in the swept gauge footprint",
+  "source": {
+    "sha256": "6df45411cd9848b758c650ded6eb45c8f77214b33a0d99ae67509a3b070e74ac",
+    "by_gauge_width_mm": {
+      "29": {
+        "mesh_z_mm": null,
+        "hull_z_mm": null
+      },
+      "32": {
+        "mesh_z_mm": 29.999999329447746,
+        "hull_z_mm": 25.714285944645518
+      }
+    }
+  },
+  "export": {
+    "sha256": "c18dc7b544ae4338cae1352a40fcdfa459a4c6e1c77c71e7da217334266b73f3",
+    "by_gauge_width_mm": {
+      "29": {
+        "mesh_z_mm": null,
+        "hull_z_mm": null
+      },
+      "32": {
+        "mesh_z_mm": 29.999999329447746,
+        "hull_z_mm": 25.714287256099908
+      }
+    }
+  }
+}

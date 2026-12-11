@@ -37,3 +37,13 @@ def test_opposing_support_area_changes_if_one_jaw_winding_is_inverted():
     bad = contact_pads(mesh)
     assert bad["gap_mm"] == pads["gap_mm"]
     assert bad["opposed_area_mm2"] == 0
+
+
+def test_convex_proxy_fills_recess_before_actual_shoulder():
+    from scripts.measure_jaw_entry import entry
+
+    records = entry(build("baked"))
+    assert records["29"] == {"mesh_z_mm": None, "hull_z_mm": None}
+    assert records["32"]["mesh_z_mm"] == pytest.approx(30)
+    # Convex throat tapers from 44 to 30 mm over the first 30 mm of travel.
+    assert records["32"]["hull_z_mm"] == pytest.approx(30 * (44 - 32) / (44 - 30))

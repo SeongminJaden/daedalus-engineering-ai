@@ -815,3 +815,36 @@ def test_counterbalanced_reserve_case_cannot_rescue_a_failing_target():
     assert not summary["target_payload_passes"] and summary["reserve_passes"]
     assert report["selected"] is None
     assert {(f["load_case"],f["check"]) for f in summary["findings"]} == {("target","torque")}
+
+
+def test_link_mass_budget_shortfall_only_uses_load_qualified_designs():
+    opts = KW | dict(upper_walls_m=[.003,.004], forearm_walls_m=[.003,.004], limits_nm=[100]*6, required_reserve_kg=.2)
+    free = select_walls(**opts)
+    assert select_walls(**opts, link_mass_budget_kg=None) == free
+    eligible = free["selected"]["arm_link_mass_kg"]
+    tight = select_walls(**opts, link_mass_budget_kg=1.90)
+    assert tight["selected"] is None and tight["qualified_by_mass"] == []
+    budget = tight["link_mass_budget"]
+    assert budget["load_qualified_count"] == 2 and budget["minimum_shortfall_kg"] == pytest.approx(eligible - 1.90)
+    assert budget["lightest_load_qualified"] == free["qualified_by_mass"][0]
+    thin = tight["tradeoffs"][0]
+    assert thin["mass_budget_spare_kg"] > 0 and not thin["load_cases_pass"]
+    stock = next(t for t in tight["tradeoffs"] if (t["upper_wall_m"],t["forearm_wall_m"]) == (.004,.003))
+    assert stock["load_cases_pass"] and [f["check"] for f in stock["findings"]] == ["link_mass_budget"]
+    exact = select_walls(**opts, link_mass_budget_kg=eligible)
+    assert exact["selected"]["mass_budget_spare_kg"] == exact["link_mass_budget"]["minimum_shortfall_kg"] == 0
+    assert len(exact["qualified_by_mass"]) == 1
+
+
+def test_mass_budget_shortfall_undefined_if_no_structural_candidate_passes():
+    opts = KW | dict(upper_walls_m=[.003], forearm_walls_m=[.003], stress_limit_pa=1, link_mass_budget_kg=0.)
+    report = select_walls(**opts)
+    assert report["link_mass_budget"] == dict(limit_kg=0., load_qualified_count=0,
+                                             minimum_shortfall_kg=None, lightest_load_qualified=None)
+    assert report["selected"] is None
+
+
+@pytest.mark.parametrize("value", [-1.,float("inf"),float("nan")])
+def test_invalid_link_mass_budget(value):
+    with pytest.raises(ValueError, match="mass budget"):
+        select_walls([.003], [.003], **KW, link_mass_budget_kg=value)

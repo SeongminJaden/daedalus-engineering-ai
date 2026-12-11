@@ -5551,3 +5551,28 @@ The lightest qualifying pair was 4/3 mm (1.950297 kg nominal link mass);
 4/4 mm also passed at 2.043955 kg. The example uses 100 N·m output ratings
 and a fixed 0.5 kg tool. This option evaluates the specified load cases.
 [Reproduction and interpretation](../../core/assembly/README.md#selecting-stock-for-a-required-payload-reserve).
+
+### Job 409 · collision geometry and axial insertion depth
+
+A centred gauge 32 mm wide and 8 mm thick advanced along +Z from the
+stem toward the narrower tips. Triangle clipping gave first contact at
+Z = 30.000 mm on both the archived input and WEB output. As a separate
+local control we replaced each jaw by its convex hull. This bridges the
+recess before the shoulder and gives first contact at 25.714 mm on both
+assets. A 29 mm gauge passed through in all four cases. The 4.286 mm
+early contact is attributable to the local collision representation.
+It is not an observed optimizer error or a physical insertion measurement.
+[Replay values and GLB hashes](mirrored-jaws-web-409-entry.json).
+Run `python -m scripts.measure_jaw_entry artifacts/beta/mirrored-jaws-001`.
+My Page showed eleven New reports without replies and 52 credits. No
+additional service job was needed.
+
+### Robot design · mass budget for load-qualified link stock
+
+With a 1.90 kg link budget and static load cases of 3.0 and 3.2 kg, none of
+the four catalog pairs qualified. The least-mass pair satisfying the loads
+had 4/3 mm walls and required 1.950297 kg of nominal link mass, exceeding
+the budget by 50.297 g. The lighter 3/3 mm pair failed the reserve case.
+This budget covers the six modeled link bodies, excluding drive hardware,
+tool and payload. The report distinguishes exceeding a budget from having
+no load-qualified design in the catalog.
