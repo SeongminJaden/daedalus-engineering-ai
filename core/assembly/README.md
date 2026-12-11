@@ -2517,3 +2517,29 @@ limiting tool displacement for this pair. At 21 kg in the extended pose
 with both walls reduced, displacement is **0.790390 mm**, leaving
 **9.610 µm** before the displacement ceiling. Link mass is evaluated at
 nominal geometry and stays constant across poses and payloads.
+
+#### Which joint runs closest to its static holding rating?
+
+The scenario selector reports two joint names in the selected stock's
+`holding_torque_envelope`. `highest_utilization_joint` maximizes the
+dimensionless required-to-rated torque ratio. `least_spare_joint` minimizes
+rated minus required torque in N·m. Each name indexes the existing `joints`
+table and its governing pose, payload case and wall geometry. Required output
+torque includes the static margin on the absolute gravity moment.
+
+```sh
+pose_file=$(mktemp)
+printf '%s\n' '{"upright":[0,1.5707963267948966,0,0,0,0],"extended":[0,0,0,0,0,0]}' > "$pose_file"
+python -m projects.manipulator.payload_scenarios --scenario center 0 0 0 \
+  --upper-walls-m .001 .0012 --forearm-walls-m .001 .0012 \
+  --waypoints "$pose_file" --target-kg 20 --required-reserve-kg 1 --wall-undersize-m .0001 .0001 \
+  --limits-nm 50 180 150 50 52 50 --stress-limit-pa 100000000 --tool-limit-m .0008 |
+  python -c 'import json,sys; e=json.load(sys.stdin)["selected"]["holding_torque_envelope"]; print([(k, e[k], e["joints"][e[k]]["required_nm"], e["joints"][e[k]]["spare_nm"]) for k in ("highest_utilization_joint","least_spare_joint")])'
+rm "$pose_file"
+```
+
+For the selected 1.2 / 1.2 mm pair the shoulder uses **91.02%** of its
+180 N·m rating (163.830 N·m required, 16.170 N·m spare). Wrist pitch has
+the smallest absolute headroom, **8.634 N·m**, on a 52 N·m rating (43.366 N·m
+required, 83.40% utilized). Both peak with the 21 kg reserve at full extension
+and nominal wall thickness. The static margin is 1.3.

@@ -73,8 +73,11 @@ def _joint_envelope(cases, scope):
     for joint, entry in joints.items():
         required = factor * abs(entry["peak_signed_nm"])
         rating = scope["torque_limits_nm"][joint]
-        entry.update(required_nm=required, rating_nm=rating, spare_nm=rating-required)
-    return dict(unit="N m", torque_margin=factor, joints=joints)
+        entry.update(required_nm=required, rating_nm=rating, spare_nm=rating-required,
+                     utilization=required/rating)
+    return dict(unit="N m", torque_margin=factor, joints=joints,
+                highest_utilization_joint=max(joints, key=lambda joint: joints[joint]["utilization"]),
+                least_spare_joint=min(joints, key=lambda joint: joints[joint]["spare_nm"]))
 
 
 def _static_drives(rows):

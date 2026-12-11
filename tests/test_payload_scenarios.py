@@ -302,3 +302,22 @@ def test_speed_only_bounds_zero_speed_and_validation():
             _drive_speed_checks(rows,drives)
     result = compare_scenarios(CASES, **OPTIONS, static_drives=[(joint,50,.8)], motor_speed_checks=[(joint,2.,101.)])
     assert result["selected"]["reduction_intervals"][joint] == dict(minimum_abs_ratio=1., maximum_abs_ratio=50.5, feasible=True)
+
+
+def test_output_torque_utilization_and_absolute_spare_pick_different_joints():
+    opts = dict(upper_walls_m=[.0012], forearm_walls_m=[.0012],
+                stress_limit_pa=1e8, tool_limit_m=.0008, limits_nm=[50,180,150,50,52,50],
+                waypoints={"upright": [0,1.5707963267948966,0,0,0,0], "extended": [0]*6},
+                target_kg=20., required_reserve_kg=1., wall_undersize_m=(.0001,.0001))
+    envelope = compare_scenarios([("center", [0,0,0])], **opts)["selected"]["holding_torque_envelope"]
+    assert envelope["highest_utilization_joint"] == "j2_shoulder"
+    assert envelope["least_spare_joint"] == "j5_wrist_pitch"
+    shoulder = envelope["joints"]["j2_shoulder"]
+    wrist = envelope["joints"]["j5_wrist_pitch"]
+    assert shoulder["utilization"] == pytest.approx(126.0229487904 * 1.3 / 180)
+    assert wrist["spare_nm"] == pytest.approx(52 - 33.3585389696 * 1.3)
+    assert shoulder["spare_nm"] > wrist["spare_nm"] and shoulder["utilization"] > wrist["utilization"]
+    for joint in (shoulder, wrist):
+        w = joint["governing_witness"]
+        assert (w["scenario"], w["load_case"], w["payload_kg"], w["endpoint"], w["pose"]) == (
+            "center", "reserve", 21., "nominal", "extended")

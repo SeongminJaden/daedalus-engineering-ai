@@ -6321,3 +6321,36 @@ diagnostic now also identifies the governing displacement and its load:
 Replaying at the exact catalog mass selected the pair with zero spare;
 the next representable lower budget rejected it. These are static model
 and nominal mass results.
+
+### WEB job 400 · can one calibrated datum recover all four bin entries?
+
+The 5 µm command grid anchored at the nominal centres could not guarantee
+passage with independent ±2.5 µm positioning errors. The narrowest returned
+bin's verified clearance intervals suggest placing the common bin reference
+at X = −5.65 µm and Z = −0.50 µm relative to nominal. Applying that same
+offset to each nominal centre restores passage in all four returned bins.
+This requires the ability to shift the grid origin between calibrations.
+The tested offset is specific to this archived scene.
+
+Direct triangle sweeps gave lateral clearance of 2.871 µm per side in
+returned bin 0 and 2.877 µm in each remaining bin. The source retained
+at least 29.344 µm at those same positions. To check both sides of the
+returned limit, sweep a 227.935 mm square (the gauge plus ±2.5 µm axis
+error) and then a 227.936 mm square (±3.0 µm): the first cleared all
+four and the second contacted all four. This tests synthetic geometry
+and does not measure a robot's calibration accuracy.
+
+Run `python -m scripts.measure_bin_rim_sweep SOURCE.glb EXPORT.glb --offset-um -5.65 -0.50 --side-mm 227.935`.
+With no optional arguments the command reproduced the archived sweep JSON.
+Eleven WEB reports remained New with no replies and the balance was 52.
+No additional submission was made.
+
+### Robot design · utilization and absolute spare holding torque
+
+For 20 kg plus 1 kg reserve, the selected 1.2/1.2 mm stock needs 163.830 N·m
+at the shoulder including the 1.3 static torque margin. This uses 91.02% of
+the supplied 180 N·m rating. Wrist pitch has the smallest absolute spare,
+8.634 N·m, at 83.40% utilization. The joint envelope now identifies both
+governing joints and preserves the pose, stock endpoint and load case for
+each peak. Both peaks occur at full extension, nominal walls and reserve load.
+The ratings are design inputs; this example evaluates static holding torque.
