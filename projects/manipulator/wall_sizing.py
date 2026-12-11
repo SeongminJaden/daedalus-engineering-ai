@@ -187,7 +187,7 @@ def _payload_tolerance(interval, target):
     result = dict(target_kg=target, symmetric_tolerance_kg=width, min_operating_kg=target-width,
                 max_operating_kg=target+width, limiting_side="lower" if lower_limits else "upper",
                 witness=interval["lower_witness" if lower_limits else "upper_witness"])
-    for field in ("root_normal_allowables_pa","torsional_shear_allowable_pa"):
+    for field in ("root_normal_allowables_pa","torsional_shear_allowable_pa","von_mises_allowable_pa"):
         if field in interval:
             result[field] = interval[field]
     return result
@@ -229,7 +229,7 @@ def _wall_axial_interval(endpoints, target_kg, reserve_kg):
                 continue
             witness = dict(**wall, payload_kg=mass, constraint=span[side+"_constraint"],
                            pose=span[side+"_pose"], joint=span.get(side+"_joint"))
-            for extra in ("_corner","_shear"):
+            for extra in ("_corner","_shear","_von_mises"):
                 if side+extra in span:
                     witness.update(span[side+extra])
             if side == "min" and (lower is None or mass > lower):
@@ -249,7 +249,7 @@ def _wall_axial_interval(endpoints, target_kg, reserve_kg):
 
 def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, limits_nm, *,
                  target_kg=SPEC.payload_kg, tool_mass_kg=0., tool_com_m=(0., 0., 0.), payload_com_m=(0., 0., 0.), waypoints=None,
-                 wall_undersize_m=(0., 0.), joint_stiffness_nm_rad=None, tool_rotation_limit_rad=None, beam_axial_limit_m=None, beam_axial_capacity=False, capacity_root_stress=False, capacity_torsional_shear=False,
+                 wall_undersize_m=(0., 0.), joint_stiffness_nm_rad=None, tool_rotation_limit_rad=None, beam_axial_limit_m=None, beam_axial_capacity=False, capacity_root_stress=False, capacity_torsional_shear=False, capacity_von_mises=False,
                  pointing_axis=None, pointing_limit_rad=None, standoff_m=None, target_offset_limit_m=None,
                  standoff_range_m=None, tube_torsion=False, torsional_shear_limit_pa=None, von_mises_limit_pa=None,
                  principal_tension_limit_pa=None, principal_compression_limit_pa=None,
@@ -263,7 +263,9 @@ def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, 
         raise ValueError("Unknown wall selection objective")
     if capacity_torsional_shear and torsional_shear_limit_pa is None:
         raise ValueError("Full-interval torsional shear requires a torsional shear allowable")
-    if selection_objective == "max-symmetric-payload" or capacity_root_stress or capacity_torsional_shear:
+    if capacity_von_mises and von_mises_limit_pa is None:
+        raise ValueError("Full-interval von Mises stress requires a von Mises allowable")
+    if selection_objective == "max-symmetric-payload" or capacity_root_stress or capacity_torsional_shear or capacity_von_mises:
         beam_axial_capacity = True
     if link_mass_budget_kg is not None and (not math.isfinite(link_mass_budget_kg) or link_mass_budget_kg < 0):
         raise ValueError("Link mass budget must be finite and nonnegative in kg")
@@ -361,7 +363,8 @@ def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, 
                         root_normal_limits=normal_limits, report_holding_torques=report_holding_torques, beam_axial_limit_m=beam_axial_limit_m,
                         beam_axial_capacity=compute_capacity,
                         beam_axial_stress_limit_pa=stress_limit_pa if compute_capacity and capacity_root_stress else None,
-                        beam_axial_shear_limit_pa=torsional_shear_limit_pa if compute_capacity and capacity_torsional_shear else None)
+                        beam_axial_shear_limit_pa=torsional_shear_limit_pa if compute_capacity and capacity_torsional_shear else None,
+                        beam_axial_von_mises_limit_pa=von_mises_limit_pa if compute_capacity and capacity_von_mises else None)
         design = sample["candidate"]
         stresses = design["beam_peaks"]
         governing = max(stresses, key=lambda link: stresses[link]["root_normal_stress_pa"])
@@ -538,6 +541,8 @@ def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, 
         if compute_capacity:
             row["wall_endpoint_axial_payload_interval"] = _wall_axial_interval(
                 row.get("endpoints", {"nominal":nominal}), target_kg, required_reserve_kg)
+            if capacity_von_mises:
+                row["wall_endpoint_axial_payload_interval"]["von_mises_allowable_pa"] = von_mises_limit_pa
             if capacity_torsional_shear:
                 row["wall_endpoint_axial_payload_interval"]["torsional_shear_allowable_pa"] = torsional_shear_limit_pa
             if capacity_root_stress:
@@ -577,6 +582,8 @@ def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, 
                 allowable_tool_displacement_m=tool_limit_m, target_kg=target_kg, tool_mass_kg=tool_mass_kg,
                 tool_com_m=list(tool_com_m), payload_com_m=list(payload_com_m), poses_rad=sample["poses_rad"], torque_margin=sample["margin"],
                 torque_limits_nm=sample["limits_nm"], wall_undersize_m=list(wall_undersize_m))
+    if capacity_von_mises:
+        report["payload_interval_von_mises"] = True
     if capacity_torsional_shear:
         report["payload_interval_torsional_shear"] = True
     if capacity_root_stress:
@@ -773,6 +780,7 @@ def add_static_arguments(parser):
     parser.add_argument("--stress-limit-pa", type=float, required=True)
     parser.add_argument("--tool-limit-m", type=float, required=True)
     parser.add_argument("--beam-axial-limit-m", type=float, help="Separate tool displacement limit from axial strain plus bending of both tubes")
+    parser.add_argument("--capacity-von-mises", action="store_true", help="Apply the same-corner von Mises allowable across the axial displacement payload interval")
     parser.add_argument("--capacity-torsional-shear", action="store_true", help="Apply the torsional shear allowable across the full axial displacement payload interval")
     parser.add_argument("--capacity-root-stress", action="store_true", help="Apply root normal stress limits over the entire torque and axial-displacement payload interval")
     parser.add_argument("--beam-axial-capacity", action="store_true", help="Intersect static torque and axial-plus-bending payload intervals over actual wall endpoints")

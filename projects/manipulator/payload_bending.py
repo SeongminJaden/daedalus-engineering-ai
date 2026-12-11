@@ -145,6 +145,49 @@ def torsional_shear_payload_interval(base_interval, unloaded, unit_load, limit_p
     return result
 
 
+def von_mises_payload_interval(base_interval, unloaded, unit_load, limit_pa):
+    """Intersect same-corner (normal, sqrt(3)*torsional shear) stress disks over mass."""
+    if not math.isfinite(limit_pa) or limit_pa < 0:
+        raise ValueError("Von Mises limit must be finite and nonnegative")
+    result = dict(base_interval)
+    if not result["feasible"]:
+        return result
+    for pose, links in unloaded["root_corner_stresses_pa"].items():
+        for link, corners in links.items():
+            shear = unloaded["tool_with_tube_torsion"]["poses"][pose]["tubes"][link]["shear_stress_pa"]
+            shear_slope = unit_load["tool_with_tube_torsion"]["poses"][pose]["tubes"][link]["shear_stress_pa"]
+            for corner, normal in corners.items():
+                normal_slope = unit_load["root_corner_stresses_pa"][pose][link][corner]
+                bias = np.array([normal, math.sqrt(3.)*shear, 0.])
+                slope = np.array([normal_slope, math.sqrt(3.)*shear_slope, 0.])
+                interval = _line_sphere_interval(bias,slope,limit_pa)
+                details = dict(link=link, corner=corner, normal_bias_pa=normal, shear_bias_pa=shear,
+                               normal_slope_pa_per_kg=normal_slope, shear_slope_pa_per_kg=shear_slope,
+                               allowable_pa=limit_pa)
+                if interval is None:
+                    result.update(feasible=False,min_payload_kg=None,max_payload_kg=None,pose=pose,
+                                  reason="Root von Mises stress has no feasible mass",stress_witness=details)
+                    return result
+                for side, mass in zip(("min","max"),interval):
+                    key = side+"_payload_kg"
+                    prior = result[key]
+                    if (side == "min" and mass > prior) or (side == "max" and math.isfinite(mass)
+                                                            and (prior is None or mass < prior)):
+                        sigma,tau = normal+mass*normal_slope, shear+mass*shear_slope
+                        for old in ("_corner","_shear"):
+                            result.pop(side+old,None)
+                        result.update({key:mass,side+"_constraint":"root_von_mises",side+"_pose":pose,
+                            side+"_von_mises":dict(**details, signed_normal_pa=sigma,signed_shear_pa=tau,
+                                                   von_mises_pa=math.hypot(sigma,math.sqrt(3.)*tau))})
+                low,high = result["min_payload_kg"],result["max_payload_kg"]
+                if high is not None and low > high:
+                    result.update(feasible=False,min_payload_kg=None,max_payload_kg=None,pose=pose,
+                                  reason="Root von Mises and other payload intervals do not overlap",
+                                  stress_witness=dict(**details,conflicting_min_kg=low,conflicting_max_kg=high))
+                    return result
+    return result
+
+
 def stiffness_scale_interval(bending, compliance, limit_m):
     """Intersect ||b + j / scale|| <= limit_m for finite positive scales."""
     if not math.isfinite(limit_m) or limit_m < 0:

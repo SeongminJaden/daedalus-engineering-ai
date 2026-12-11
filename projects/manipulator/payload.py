@@ -9,7 +9,7 @@ from core.assembly import static_payload_envelope
 from core.materials import get_material
 from .arm import Section, build_arm, starting_sections, stretched_pose
 from .payload_bending import (beam_response, combined_payload_interval, root_stress_payload_interval, single_joint_intervals,
-                              stiffness_scale_interval, torsional_shear_payload_interval)
+                              stiffness_scale_interval, torsional_shear_payload_interval, von_mises_payload_interval)
 from .spec import SPEC
 
 
@@ -103,7 +103,7 @@ def screen(limits_nm, target_kg=SPEC.payload_kg, margin=SPEC.torque_margin, *,
            tool_mass_kg=0.0, tool_com_m=(0.0, 0.0, 0.0), payload_com_m=(0., 0., 0.),
            waypoints=None, interior_samples=0, section_overrides=None, joint_stiffness_nm_rad=None,
            tool_displacement_limit_m=None, report_tube_torsion=False, candidate_capacity_check=None, candidate_root_stress_limit_pa=None,
-           root_normal_limits=None, report_holding_torques=False, beam_axial_limit_m=None, beam_axial_capacity=False, beam_axial_stress_limit_pa=None, beam_axial_shear_limit_pa=None):
+           root_normal_limits=None, report_holding_torques=False, beam_axial_limit_m=None, beam_axial_capacity=False, beam_axial_stress_limit_pa=None, beam_axial_shear_limit_pa=None, beam_axial_von_mises_limit_pa=None):
     """Screen the reference arm and optionally one combination of link sections.
 
     report_tube_torsion adds a separate forward response for the wall selector.
@@ -111,7 +111,7 @@ def screen(limits_nm, target_kg=SPEC.payload_kg, margin=SPEC.torque_margin, *,
     candidate_capacity_check selects the displacement response key and tolerance
     for a torque-and-displacement payload interval on the candidate geometry.
     """
-    if beam_axial_stress_limit_pa is not None or beam_axial_shear_limit_pa is not None:
+    if any(v is not None for v in (beam_axial_stress_limit_pa,beam_axial_shear_limit_pa,beam_axial_von_mises_limit_pa)):
         beam_axial_capacity = True
     if beam_axial_capacity and beam_axial_limit_m is None:
         raise ValueError("Axial capacity requires a beam axial displacement limit")
@@ -169,8 +169,8 @@ def screen(limits_nm, target_kg=SPEC.payload_kg, margin=SPEC.torque_margin, *,
         if capacity_check is not None or beam_axial_capacity:
             axial_model = "tool_with_beam_axial_strain"
             model, tolerance = capacity_check or (axial_model, beam_axial_limit_m)
-            torsion = model == "tool_with_tube_torsion" or beam_axial_shear_limit_pa is not None
-            corners = candidate_root_stress_limit_pa is not None or beam_axial_stress_limit_pa is not None
+            torsion = model == "tool_with_tube_torsion" or beam_axial_shear_limit_pa is not None or beam_axial_von_mises_limit_pa is not None
+            corners = candidate_root_stress_limit_pa is not None or beam_axial_stress_limit_pa is not None or beam_axial_von_mises_limit_pa is not None
             unloaded = record if target_kg == 0 and model in record and not corners and (not torsion or "tool_with_tube_torsion" in record) else beam_response(
                 design, poses, material, 0., tool_mass_kg, tool_com_m, joint_stiffness_nm_rad, tube_torsion=torsion, root_corners=corners, payload_com_m=payload_com_m,
                 beam_axial_limit_m=beam_axial_limit_m if beam_axial_capacity else None)
@@ -189,6 +189,9 @@ def screen(limits_nm, target_kg=SPEC.payload_kg, margin=SPEC.torque_margin, *,
                 capacity = torsional_shear_payload_interval(capacity,unloaded["tool_with_tube_torsion"]["poses"],
                         unit["tool_with_tube_torsion"]["poses"],beam_axial_shear_limit_pa)
                 capacity["torsional_shear_allowable_pa"] = beam_axial_shear_limit_pa
+            if beam_axial_von_mises_limit_pa is not None:
+                capacity = von_mises_payload_interval(capacity,unloaded,unit,beam_axial_von_mises_limit_pa)
+                capacity["von_mises_allowable_pa"] = beam_axial_von_mises_limit_pa
             capacity["allowable_m"] = beam_axial_limit_m
             capacity["target_within_interval"] = (capacity["feasible"] and target_kg >= capacity["min_payload_kg"]
                     and (capacity["max_payload_kg"] is None or target_kg <= capacity["max_payload_kg"]))
@@ -258,6 +261,7 @@ if __name__ == "__main__":
     parser.add_argument("--beam-axial-capacity", action="store_true", help="Intersect sampled joint torque and axial-plus-bending displacement limits over added payload mass")
     parser.add_argument("--beam-axial-stress-limit-pa", type=float, help="Include the symmetric root normal stress limit in the axial displacement payload interval")
     parser.add_argument("--beam-axial-shear-limit-pa", type=float, help="Include signed closed-tube torsional shear in the axial displacement payload interval")
+    parser.add_argument("--beam-axial-von-mises-limit-pa", type=float, help="Include co-located normal stress and torsional shear as a von Mises limit throughout the payload interval")
     args = parser.parse_args()
     try:
         waypoints = load_waypoints(args.waypoints) if args.waypoints else None
@@ -267,7 +271,7 @@ if __name__ == "__main__":
                         joint_stiffness_nm_rad=args.joint_stiffness_nm_rad,
                         tool_displacement_limit_m=args.tool_displacement_limit_m, beam_axial_limit_m=args.beam_axial_limit_m,
                         beam_axial_capacity=args.beam_axial_capacity, beam_axial_stress_limit_pa=args.beam_axial_stress_limit_pa,
-                        beam_axial_shear_limit_pa=args.beam_axial_shear_limit_pa,
+                        beam_axial_shear_limit_pa=args.beam_axial_shear_limit_pa, beam_axial_von_mises_limit_pa=args.beam_axial_von_mises_limit_pa,
                         tool_mass_kg=args.tool_mass_kg, tool_com_m=args.tool_com_m, payload_com_m=args.payload_com_m)
         print(json.dumps(result, indent=2, allow_nan=False))
     except (OSError, ValueError, OverflowError, RecursionError) as exc:

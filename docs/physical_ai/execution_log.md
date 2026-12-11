@@ -6157,3 +6157,12 @@ both archived GLBs byte for byte. The paired whole-floor replay with the
 archived service return also reproduced the recorded JSON byte for byte.
 The issue list showed 11 New reports, no replies and 52 credits. No upload.
 [Source asset and reproduction instructions](pai-2-compression.md#offline-replay-with-the-published-workcell).
+
+### Robot design · equivalent stress of a combined bending and torsion load
+
+With the payload centre offset 0.4 m, the 4 mm stock example admitted
+2.262028 kg under separate normal and shear limits. At the same poses and
+wall endpoints a 0.8 MPa von Mises limit reduced capacity to 1.846853 kg.
+The limiting corner was on the 3.6 mm forearm. At 2 kg the separate
+stress checks passed while the combined criterion failed.
+[Load cases, limits and CLI example](../../core/assembly/README.md#combined-normal-stress-and-torsional-shear-over-a-payload-interval).

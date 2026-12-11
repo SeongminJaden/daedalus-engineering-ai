@@ -324,3 +324,48 @@ def test_payload_independent_tube_shear_failure_with_zero_target():
     assert not span["feasible"] and span["pose"] == "extended"
     w = span["stress_witness"]
     assert w["signed_stress_pa"] > w["allowable_pa"] == 1000. and w["stress_side"] == "positive"
+
+
+def test_combined_von_mises_interval_rejects_mass_passing_individual_limits():
+    from projects.manipulator.wall_sizing import select_walls
+    opts = dict(upper_walls_m=[.004],forearm_walls_m=[.004],stress_limit_pa=8e5,tool_limit_m=.001,
+                limits_nm=[100]*6,target_kg=1.,waypoints={"extended":[0]*6},payload_com_m=(0,0,.4),
+                wall_undersize_m=(.0004,.0004),beam_axial_limit_m=.001,torsional_shear_limit_pa=4e5,
+                von_mises_limit_pa=8e5,capacity_root_stress=True,capacity_torsional_shear=True)
+    prior = select_walls(**opts)["selected"]["wall_endpoint_axial_payload_interval"]
+    assert prior["max_payload_kg"] > 2.
+    r = select_walls(**opts,capacity_von_mises=True)
+    span = r["selected"]["wall_endpoint_axial_payload_interval"]
+    w = span["upper_witness"]
+    assert span["max_payload_kg"] == pytest.approx(1.8468527076948067)
+    assert (w["constraint"],w["link"],w["corner"],w["pose"],w["endpoint"]) == (
+            "root_von_mises","forearm","-y,-z","extended","forearm_reduced")
+    arm = build_arm(starting_sections() | {"forearm":Section(.07,.05,w["forearm_wall_m"])})
+    mat = get_material(arm.material_id)
+    for mass in (span["max_payload_kg"],2.):
+        data = beam_response(arm,opts["waypoints"],mat,mass,0,(0,0,0),payload_com_m=opts["payload_com_m"],
+                             root_corners=True,tube_torsion=True)
+        normal = data["root_corner_stresses_pa"]["extended"]["forearm"][w["corner"]]
+        shear = data["tool_with_tube_torsion"]["poses"]["extended"]["tubes"]["forearm"]["shear_stress_pa"]
+        vm = math.sqrt(normal**2 + 3*shear**2)
+        assert abs(normal)<8e5 and abs(shear)<4e5
+        if mass == 2.:
+            assert vm > 8e5
+        else:
+            assert vm == pytest.approx(8e5,rel=1e-12)
+            assert (normal,shear) == pytest.approx((w["signed_normal_pa"],w["signed_shear_pa"]),rel=1e-12)
+
+
+def test_von_mises_interior_interval_and_impassable_constant():
+    from projects.manipulator.payload_bending import von_mises_payload_interval
+    def model(normal,shear):
+        return dict(root_corner_stresses_pa={"p":{"tube":{"c":normal}}},
+                    tool_with_tube_torsion={"poses":{"p":{"tubes":{"tube":{"shear_stress_pa":shear}}}}})
+    base = dict(feasible=True,min_payload_kg=0.,max_payload_kg=None,min_constraint="nonnegative_payload",
+                max_constraint=None,min_pose=None,max_pose=None)
+    # At p=2 the normal component cancels and constant weighted shear is 3.
+    span = von_mises_payload_interval(base,model(-4.,math.sqrt(3.)),model(2.,0.),math.sqrt(10.))
+    assert (span["min_payload_kg"],span["max_payload_kg"]) == pytest.approx((1.5,2.5))
+    assert span["min_von_mises"]["signed_normal_pa"] == pytest.approx(-1)
+    result = von_mises_payload_interval(base,model(7.,0.),model(0.,0.),6.)
+    assert not result["feasible"] and result["stress_witness"]["normal_bias_pa"] == 7

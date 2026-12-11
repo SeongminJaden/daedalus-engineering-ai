@@ -2282,3 +2282,36 @@ The calculation assumes uniform thin walls in a closed, single-cell section.
 The shear check can be combined with full-interval root normal stress.
 Von Mises stress, local buckling and the other point-load checks remain
 evaluated at the specified target and reserve unless explicitly qualified.
+
+#### Combined normal stress and torsional shear over a payload interval
+
+Use `--capacity-von-mises` with `--von-mises-limit-pa` to qualify root
+equivalent stress over the payload interval. For each tube, pose and actual
+wall geometry, the normal stress σ at a specific root corner and the local
+thin-wall torsional shear τ both vary linearly with payload mass. The solver
+intersects the affine line (σ, √3 τ) with the disk of allowable von Mises
+stress, then intersects the resulting intervals across all corners. This
+combines stresses at the same location. A torque in one tube cannot contribute
+to equivalent stress in another. The standalone payload command accepts
+`--beam-axial-von-mises-limit-pa`.
+
+```sh
+pose_file=$(mktemp)
+printf '%s\n' '{"extended":[0,0,0,0,0,0]}' > "$pose_file"
+python -m projects.manipulator.wall_sizing --upper-walls-m .004 --forearm-walls-m .004 \
+  --limits-nm 100 100 100 100 100 100 --stress-limit-pa 800000 --torsional-shear-limit-pa 400000 \
+  --von-mises-limit-pa 800000 --tool-limit-m .001 --beam-axial-limit-m .001 --waypoints "$pose_file" \
+  --target-kg 1 --payload-com-m 0 0 .4 --wall-undersize-m .0004 .0004 \
+  --capacity-root-stress --capacity-torsional-shear --capacity-von-mises
+rm "$pose_file"
+```
+
+With separate normal and torsional shear allowables the maximum mass is
+**2.262028 kg**. The combined 0.8 MPa criterion reduces it to **1.846853 kg**.
+At this mass the extended forearm with a 3.6 mm wall reaches −0.565711 MPa
+normal stress and +0.326584 MPa shear at root corner (−y, −z). Their
+equivalent stress is 0.800000 MPa. At 2 kg each separate allowable is met,
+while the equivalent stress exceeds its limit. The interval applies to the
+sampled poses and endpoint geometries under static gravity. It uses axial
+and bending normal stress and single-cell torsional shear. Transverse shear
+and local stress concentrations are outside this model.
