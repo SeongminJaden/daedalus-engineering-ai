@@ -4249,3 +4249,40 @@ slab constraints. A sheared square channel with a known optimum of 9 mm
 admitted an 8.9 mm radius, excluded 9.1 mm and returned unresolved under
 a one-box budget. Together with the earlier checks this closes the upright
 19.6 mm gauge case for the measured 39 mm span. No WEB credits were used.
+
+## Missing roller-pin spans in WEB job 400 — 2026-12-11 KST
+
+The [earlier section record](workcell-web-400-pins.json) located four
+of the 48 pin profiles. To check whether a modest displacement had moved
+the others past those probes, we searched a continuous volume at each roller
+end. Each window covers 50 mm along the conveyor, 70 mm vertically and the
+middle 3 mm of the 5 mm pin span. Every source window overlapped 48 triangle
+bounds. In 44 returned windows, no triangle bounds overlapped the box.
+Thus no triangle surface crosses any part of those 44 central volumes.
+On the opposite row, roller indices 12, 13, 17 and 23 retained surfaces.
+
+We also searched the whole scene for a displaced pin. Each source pin was
+12 × 12 × 5 mm. The search included every primitive-local connected shell
+whose three bounding-box dimensions lay between 2.5 and 20 mm. Source and
+export yielded 48 and four candidates respectively. The four returned
+centres lay within 0.332 mm of their nearest source centres. Rounding
+positions to six, seven or eight decimal places in metres for vertex
+welding returned the same candidate set. Raw glTF had 48 named pin meshes
+in the source and four in the export, with the same four identities.
+
+A renamed pin translated 70, 20 and 15 mm along X, Y and Z respectively
+left the original window and was recovered by the global search. A smaller
+shift of 22 mm along X and 30 mm along Y still produced local overlap.
+The search can exclude a retained independent shell within the tested
+dimensions elsewhere in the scene. A heavily deformed, fused or split
+pin elsewhere could evade that classification. This measurement establishes
+loss of the original central surface spans. Load transfer would require a
+separate mechanical model.
+
+Run `python -m scripts.measure_workcell_pins artifacts/beta/complex-workcell-001`.
+The [spatial search record](workcell-web-400-pin-search.json) lists file digests,
+candidate counts at each site, world bounds of the candidate shells as centres
+and extents, and the raw mesh names. The My Page issue list confirmed the
+receipt “Job 400: 44 of 48 roller axle pins lose their central span after
+optimization”. Ten reports were listed. The new entry showed New with no
+reply. The monthly balance was 61. This follow-up used the existing job.

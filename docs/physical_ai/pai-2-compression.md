@@ -196,5 +196,5 @@ support positions. They do not measure load transfer or determine whether
 the exporter merged, removed or relocated specific source nodes.
 Reproduce each station with `python -m core.section_clearance FILE.glb --plane z --at STATION --project x --window -.025 1.175 .765 .795`.
 The [station record](workcell-web-400-pins.json) includes all intervals and
-three file digests. This analysis used the archived WEB job. Manual issue
-submission and organizer response remain unconfirmed.
+three file digests. This analysis used the archived WEB job. My Page confirmed receipt of the
+separate roller pin report on December 11. Its status was New with no reply.
