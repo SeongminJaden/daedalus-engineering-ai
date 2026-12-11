@@ -199,7 +199,8 @@ def motion_screen(start_rad, end_rad, duration_s, limits_nm, payload_kg=3.,
                   continuous_limits_nm=None, endpoint_dwells_s=(0., 0.), return_payload_kg=None,
                   return_duration_s=None, section_overrides=None, refine_peaks=False,
                   driving_power_limit_w=None, braking_power_limit_w=None, acceleration_limits_rad_s2=None,
-                  jerk_limits_rad_s3=None, motor_curves=None, braking_curves=None, transmission_efficiencies=None):
+                  jerk_limits_rad_s3=None, motor_curves=None, braking_curves=None, transmission_efficiencies=None,
+                  transmission_loss_limits_w=None):
     """Screen the reference arm, optionally comparing a second tube design on the same move."""
     sections = starting_sections()
     baseline_arm = build_arm(sections)
@@ -209,7 +210,8 @@ def motion_screen(start_rad, end_rad, duration_s, limits_nm, payload_kg=3.,
                    return_payload_kg=return_payload_kg, return_duration_s=return_duration_s, refine_peaks=refine_peaks,
                    driving_power_limit_w=driving_power_limit_w, braking_power_limit_w=braking_power_limit_w,
                    acceleration_limits_rad_s2=acceleration_limits_rad_s2, jerk_limits_rad_s3=jerk_limits_rad_s3,
-                   motor_curves=motor_curves, braking_curves=braking_curves, transmission_efficiencies=transmission_efficiencies)
+                   motor_curves=motor_curves, braking_curves=braking_curves, transmission_efficiencies=transmission_efficiencies,
+                   transmission_loss_limits_w=transmission_loss_limits_w)
     if section_overrides is None:
         return _evaluate_motion(baseline_arm, **options)
     changes = _section_changes(sections, section_overrides)
@@ -230,7 +232,8 @@ def motion_screen(start_rad, end_rad, duration_s, limits_nm, payload_kg=3.,
 def _evaluate_motion(arm, start_rad, end_rad, duration_s, limits_nm, payload_kg, margin, samples,
                      speed_limits_rad_s, continuous_limits_nm, endpoint_dwells_s, return_payload_kg,
                      return_duration_s, refine_peaks, driving_power_limit_w, braking_power_limit_w,
-                     acceleration_limits_rad_s2, jerk_limits_rad_s3, motor_curves, braking_curves, transmission_efficiencies):
+                     acceleration_limits_rad_s2, jerk_limits_rad_s3, motor_curves, braking_curves, transmission_efficiencies,
+                     transmission_loss_limits_w):
     """Sample a quintic time law with zero endpoint velocity and acceleration."""
     start, end, limits = [np.asarray(x, dtype=float) for x in (start_rad, end_rad, limits_nm)]
     if any(v.shape != (arm.dof,) or not np.isfinite(v).all() for v in (start, end, limits)):
@@ -301,6 +304,12 @@ def _evaluate_motion(arm, start_rad, end_rad, duration_s, limits_nm, payload_kg,
         if joint not in curves or joint in efficiencies or not (0 < driving <= 1 and 0 < backdriving <= 1):
             raise ValueError("Transmission efficiency requires a distinct modeled joint and two efficiencies in (0, 1]")
         efficiencies[joint] = (driving, backdriving)
+    loss_limits = {}
+    for joint, limit in transmission_loss_limits_w or ():
+        limit = float(limit)
+        if joint not in curves or joint in loss_limits or not math.isfinite(limit) or limit <= 0.:
+            raise ValueError("Mean transmission loss limit requires a distinct modeled joint and a positive finite wattage")
+        loss_limits[joint] = limit
     delta = end - start
     density = get_material(arm.material_id).density_kg_m3
     gravity = gravity_vector()
@@ -509,6 +518,24 @@ def _evaluate_motion(arm, start_rad, end_rad, duration_s, limits_nm, payload_kg,
             if not math.isfinite(loss) or not math.isfinite(loss/period):
                 raise ValueError("Nonfinite cycle transmission dissipation")
             cycle["modeled_transmission_loss"] = dict(joints=list(curves), loss_j=loss, average_w=loss/period)
+        if loss_limits:
+            checks = {}
+            for joint, cap in loss_limits.items():
+                work = rows[joint]["motor_curve"]["mechanical_work"]
+                required_period = work["cycle_loss_j"] / cap
+                if not math.isfinite(required_period):
+                    raise ValueError("Transmission loss limit requires a nonfinite period")
+                if required_period and work["cycle_loss_j"] / required_period > cap:
+                    required_period = math.nextafter(required_period, math.inf)
+                checks[joint] = dict(limit_w=cap, mean_w=work["cycle_average_loss_w"],
+                                     spare_w=cap-work["cycle_average_loss_w"],
+                                     passes=bool(work["cycle_average_loss_w"] <= cap), required_period_s=required_period)
+            longest = max(check["required_period_s"] for check in checks.values())
+            passed = all(check["passes"] for check in checks.values())
+            cycle["transmission_loss_limits"] = dict(joints=checks, passes=passed,
+                    minimum_extra_stationary_dwell_s=0. if passed else max(0., longest-period),
+                    governing_joints=[j for j,c in checks.items() if c["required_period_s"] == longest and longest > 0])
+            cycle["passes"] = cycle["passes"] and passed
         report["cycle"] = cycle
     return report
 
@@ -552,6 +579,8 @@ if __name__ == "__main__":
     parser.add_argument("--transmission-efficiency", dest="transmission_efficiencies", nargs=3, action="append",
                         metavar=("JOINT","MOTOR_TO_OUTPUT","OUTPUT_TO_MOTOR"),
                         help="Moving mechanical efficiencies in (0, 1], ideal zero-speed torque transfer")
+    parser.add_argument("--mean-transmission-loss-limit-w", dest="transmission_loss_limits_w", nargs=2, action="append",
+                        metavar=("JOINT","WATTS"), help="Maximum cycle-average mechanical loss of a modeled transmission")
     parser.add_argument("--samples", type=int, default=21)
     args = parser.parse_args()
     try:

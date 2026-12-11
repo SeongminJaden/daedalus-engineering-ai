@@ -2717,3 +2717,28 @@ dissipates **5.5884 J per cycle**, averaging **1.6436 W** over 3.4 s including
 1.0 s of dwell. The cycle total covers only the joints listed in
 `modeled_transmission_loss.joints`. A thermal prediction also requires
 heat-transfer data and other loss sources such as motor winding resistance.
+
+#### Minimum extra dwell for a transmission loss budget
+
+`--mean-transmission-loss-limit-w JOINT WATTS` sets a positive cycle-average
+mechanical loss budget for a modeled transmission. Repeat it for each rated
+joint. With fixed travel times and payloads, a drive dissipating E joules
+per cycle needs a period of at least E divided by its watt budget. The
+longest required period governs. The report subtracts the existing cycle
+period, including its current dwells, to obtain the minimum extra stationary
+time. Additional dwell changes the modeled gearbox average. Motor holding
+current and other thermal loads require their own checks.
+
+```sh
+python -m projects.manipulator.motion_torque \
+  --start-rad 0 0 0 0 0 0 --end-rad 0 .5 0 0 0 0 \
+  --limits-nm 1000 1000 1000 1000 1000 1000 --payload-kg 3 --samples 9 \
+  --duration-s .8 --return-duration-s 1.6 --endpoint-dwells-s .4 .6 \
+  --motor-curve j2_shoulder -50 1.5 80 1 --transmission-efficiency j2_shoulder .8 .7 \
+  --mean-transmission-loss-limit-w j2_shoulder 1.2 |
+  python -c 'import json,sys; r=json.load(sys.stdin); print(r["cycle"]["transmission_loss_limits"])'
+```
+
+With 5.588359 J dissipated over 3.4 s, the shoulder averages **1.643635 W**.
+A **1.2 W** budget needs a **4.656966 s** period, or **1.256966 s** of extra
+dwell. The reported cycle verdict retains all configured motion checks.

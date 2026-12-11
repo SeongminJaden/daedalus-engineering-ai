@@ -6470,3 +6470,20 @@ At 80% forward and 70% backdriving efficiency, the 3 kg example dissipates
 shoulder. The calculation uses unscaled shaft work. The torque rating margin
 does not change physical energy, and stationary dwell contributes zero shaft
 work. This result provides a loss input for a separate thermal model.
+
+### WEB · workcell evidence on the project homepage
+
+Added the source/export comparison for the four bin openings to the project
+homepage, with the gauge width, error assumptions and a direct link to the
+128-pose replay. The generated Pages output matched the site template.
+The WEB issue dashboard showed eleven New reports, no replies and 52
+credits. No optimizer job was submitted.
+
+### Robot design · dwell required by a mean transmission-loss budget
+
+With motion legs fixed, the user-specified 1.2 W mean mechanical loss
+budget for the 3 kg shoulder requires a period of 4.656966 s for
+5.588359 J of loss per cycle. The initial 3.4 s schedule needs another
+1.256966 s of stationary dwell. The limiting joint is reported when
+several transmissions have budgets. Dwell does not repair a failing
+moving torque rating or establish a safe gearbox temperature.

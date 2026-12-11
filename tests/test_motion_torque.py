@@ -590,3 +590,31 @@ def test_cycle_transmission_loss_uses_physical_work_and_dwell_time():
     for leg in ("outbound", "returning"):
         w = dwell["joints"]["j2_shoulder"]["motor_curve"]["mechanical_work"][leg]
         assert w["loss_j"] == pytest.approx(w["motor_net_work_j"] - w["joint_net_work_j"])
+
+
+def test_cycle_per_joint_loss_budget_and_dwell_preserve_independent_failures():
+    opts = dict(start_rad=[0]*6, end_rad=[0,.5,.1,0,0,0], duration_s=.8, return_duration_s=1.6,
+                limits_nm=[1000]*6, payload_kg=3., samples=9,
+                motor_curves=[("j2_shoulder",-50,1.5,80,1.), ("j3_elbow",30.,1.5,80,1.)],
+                transmission_efficiencies=[("j2_shoulder",.8,.7), ("j3_elbow",.7,.6)])
+    base = motion_screen(**opts)
+    shoulder, elbow = [base["joints"][j]["motor_curve"]["mechanical_work"]["cycle_loss_j"]
+                       for j in ("j2_shoulder","j3_elbow")]
+    caps = [("j2_shoulder",shoulder/4.), ("j3_elbow",elbow/5.)]
+    r = motion_screen(**opts, transmission_loss_limits_w=caps)
+    b = r["cycle"]["transmission_loss_limits"]
+    assert not b["passes"] and b["governing_joints"] == ["j3_elbow"]
+    assert b["minimum_extra_stationary_dwell_s"] == pytest.approx(2.6)
+    replay = motion_screen(**(opts | {"limits_nm":[.01]*6}), transmission_loss_limits_w=caps,
+                           endpoint_dwells_s=(b["minimum_extra_stationary_dwell_s"],0.))
+    assert replay["cycle"]["transmission_loss_limits"]["passes"] and not replay["cycle"]["passes"]
+    no_loss = motion_screen(**(opts | {"transmission_efficiencies":None}), transmission_loss_limits_w=caps)
+    b = no_loss["cycle"]["transmission_loss_limits"]
+    assert b["passes"] and b["minimum_extra_stationary_dwell_s"] == 0. and b["governing_joints"] == []
+
+
+@pytest.mark.parametrize("cap",[0.,-1.,float("inf"),float("nan")])
+def test_cycle_loss_budget_requires_positive_finite_limit(cap):
+    with pytest.raises(ValueError, match="positive finite wattage"):
+        motion_screen(START,END,1.,RATINGS,motor_curves=[("j2_shoulder",50,2,80,1)],
+                      transmission_loss_limits_w=[("j2_shoulder",cap)])
