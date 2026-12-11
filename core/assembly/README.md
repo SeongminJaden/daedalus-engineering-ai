@@ -474,3 +474,20 @@ gave 1.105197 s and a 129-sample grid gave 1.105512 s. A separate local
 search of the shoulder demand over time fractions 0.23 to 0.27 found a
 stricter point at 0.246985, requiring 1.105584 s. Report the sample grid
 with any inferred duration and retain margin for between-sample peaks.
+
+#### Output shaft speed ratings
+
+Repeat the 3 kg move above with `--speed-limits-rad-s 2 1 2 2 2 2`
+and `--duration-s 1.4`. The shoulder's 1 rad/s rating raises the minimum
+duration from the torque-only 1.105512 s to **1.500000 s**. The proposed
+1.4 s move passes all six torque checks and reaches 1.071429 rad/s at
+the shoulder. At 1.5 s it reaches exactly 1 rad/s and passes both checks.
+
+The quintic's exact peak speed is `15 |Δq| / (8 T)`, halfway through the
+move. This calculation covers the full time interval even on a grid
+that omits its midpoint. The torque margin applies only to torque.
+`combined_duration_interval` intersects the largest speed-derived
+minimum with the sampled torque interval, including any finite torque
+ceiling. Per-joint records report peak speed, rating and signed spare
+speed. The six speed ratings represent constant symmetric output shaft
+limits; motor torque–speed curves require additional drivetrain data.

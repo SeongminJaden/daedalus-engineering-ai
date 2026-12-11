@@ -48,8 +48,24 @@ def _duration_interval(holding, inertia, allowed, joint_names):
                 max_duration_s=1 / math.sqrt(low) if low else None, max_at=max_at)
 
 
+def _apply_speed_floor(torque, floor_s, joint):
+    """Intersect a torque duration interval with the exact speed lower bound."""
+    if not torque["feasible"]:
+        return {**torque, "conflict_constraint": "torque"}
+    upper = torque["max_duration_s"]
+    site = dict(joint=joint, path_fraction=.5)
+    if upper is not None and floor_s > upper:
+        return dict(feasible=False, min_duration_s=None, max_duration_s=None,
+                    conflict_constraint="speed_floor_exceeds_torque_ceiling",
+                    speed_min_duration_s=floor_s, speed_min_at=site,
+                    torque_max_duration_s=upper, torque_max_at=torque["max_at"])
+    if floor_s > torque["min_duration_s"]:
+        return {**torque, "min_duration_s": floor_s, "min_at": site, "min_constraint": "speed"}
+    return {**torque, "min_constraint": "torque" if torque["min_at"] else None}
+
+
 def motion_screen(start_rad, end_rad, duration_s, limits_nm, payload_kg=3.,
-                  margin=SPEC.torque_margin, samples=21):
+                  margin=SPEC.torque_margin, samples=21, *, speed_limits_rad_s=None):
     """Sample a quintic time law with zero endpoint velocity and acceleration."""
     arm = build_arm(starting_sections())
     start, end, limits = [np.asarray(x, dtype=float) for x in (start_rad, end_rad, limits_nm)]
@@ -62,6 +78,10 @@ def motion_screen(start_rad, end_rad, duration_s, limits_nm, payload_kg=3.,
     if (not math.isfinite(payload_kg) or payload_kg < 0 or not math.isfinite(margin)
             or margin < 1 or np.any(limits <= 0)):
         raise ValueError("Expected nonnegative finite mass, margin >= 1 and positive torque ratings")
+    if speed_limits_rad_s is not None:
+        speeds = np.asarray(speed_limits_rad_s, dtype=float)
+        if speeds.shape != (arm.dof,) or not np.isfinite(speeds).all() or np.any(speeds <= 0):
+            raise ValueError("Expected six positive finite output speed ratings in rad/s")
     u = np.linspace(0., 1., samples)[:, None]
     delta = end - start
     q = start + (u**3 * (10 - 15*u + 6*u**2)) * delta
@@ -98,11 +118,27 @@ def motion_screen(start_rad, end_rad, duration_s, limits_nm, payload_kg=3.,
         rows[joint.name] = dict(static_required_nm=static_nm, moving_required_nm=moving_nm,
                                 moving_peak_time_s=float(times[peak]), moving_rms_nm=float(rms[j]),
                                 limit_nm=float(limits[j]), moving_spare_nm=float(limits[j]) - moving_nm)
-    return dict(payload_kg=payload_kg, start_rad=start.tolist(), end_rad=end.tolist(),
+    report = dict(payload_kg=payload_kg, start_rad=start.tolist(), end_rad=end.tolist(),
                 duration_s=duration_s, samples=samples, margin=margin, joints=rows,
                 duration_interval=_duration_interval(holding, inertia, limits / margin, list(rows)),
                 static_passes=all(r["static_required_nm"] <= r["limit_nm"] for r in rows.values()),
                 moving_passes=all(r["moving_spare_nm"] >= 0 for r in rows.values()))
+    if speed_limits_rad_s is not None:
+        # max 30*u²*(1-u)² = 15/8, attained at u=1/2 for every moving joint.
+        maximum = (15 / 8) * np.abs(delta)
+        floors = maximum / speeds
+        if not np.isfinite(floors).all():
+            raise ValueError("Speed ratings produce a nonfinite duration bound")
+        for name, value, limit in zip(rows, maximum / duration_s, speeds, strict=True):
+            rows[name].update(peak_speed_rad_s=float(value), speed_limit_rad_s=float(limit),
+                              speed_spare_rad_s=float(limit - value))
+        index = int(np.argmax(floors))
+        floor_s = float(floors[index])
+        report["speed_passes"] = duration_s >= floor_s
+        report["combined_passes"] = report["moving_passes"] and report["speed_passes"]
+        report["combined_duration_interval"] = _apply_speed_floor(
+            report["duration_interval"], floor_s, list(rows)[index])
+    return report
 
 
 if __name__ == "__main__":
@@ -113,6 +149,8 @@ if __name__ == "__main__":
     parser.add_argument("--duration-s", type=float, required=True)
     parser.add_argument("--payload-kg", type=float, default=3.)
     parser.add_argument("--margin", type=float, default=SPEC.torque_margin)
+    parser.add_argument("--speed-limits-rad-s", type=float, nargs=6,
+                        help="Symmetric output speed ratings for J1 through J6 in rad/s")
     parser.add_argument("--samples", type=int, default=21)
     args = parser.parse_args()
     try:

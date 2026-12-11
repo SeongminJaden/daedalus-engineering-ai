@@ -96,3 +96,32 @@ def test_limiting_move_duration_replays_in_full_motion_screen():
         report = motion_screen(START, END, low["min_duration_s"] + delta, RATINGS)
         assert report["moving_passes"] == (delta > 0)
         assert report["duration_interval"] == low
+
+
+def test_exact_speed_governs_between_even_grid_samples():
+    speeds = [2., 1., 2., 2., 2., 2.]
+    for duration, passed in ((1.4, False), (1.5, True)):
+        result = motion_screen(END, START, duration, RATINGS, samples=20, speed_limits_rad_s=speeds)
+        assert result["moving_passes"]
+        assert result["speed_passes"] is passed and result["combined_passes"] is passed
+        assert result["joints"]["j2_shoulder"]["peak_speed_rad_s"] == pytest.approx(1.5/duration)
+        assert result["joints"]["j1_base_yaw"]["peak_speed_rad_s"] == 0
+        interval = result["combined_duration_interval"]
+        assert interval["min_duration_s"] == 1.5 and interval["max_duration_s"] is None
+        assert interval["min_constraint"] == "speed" and interval["min_at"]["path_fraction"] == .5
+
+
+def test_speed_floor_intersects_finite_torque_ceiling_inclusively():
+    from projects.manipulator.motion_torque import _apply_speed_floor
+    torque = dict(feasible=True, min_duration_s=1., max_duration_s=2.,
+                  min_at={"joint": "a"}, max_at={"joint": "b"})
+    assert _apply_speed_floor(torque, .5, "c")["min_constraint"] == "torque"
+    point = _apply_speed_floor(torque, 2., "c")
+    assert point["feasible"] and point["min_duration_s"] == point["max_duration_s"] == 2.
+    assert not _apply_speed_floor(torque, 2.1, "c")["feasible"]
+
+
+@pytest.mark.parametrize("speeds", [[1.]*5, [0.]*6, [float("nan")]*6, [float("inf")]*6])
+def test_invalid_output_speed_ratings(speeds):
+    with pytest.raises(ValueError, match="speed"):
+        motion_screen(START, END, 1., RATINGS, speed_limits_rad_s=speeds)
