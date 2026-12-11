@@ -823,3 +823,24 @@ The CLI intersects the largest per-joint bound with the speed and sampled
 torque duration bounds. Peak magnitude and signed spare acceleration are
 reported separately on each timed leg. The limits refer to joint output
 coordinates and are symmetric for acceleration and deceleration.
+
+#### Joint jerk limits at move boundaries
+
+Repeat the shoulder acceleration example with `--duration-s 1.6
+--return-duration-s 1.8 --jerk-limits-rad-s3 20 10 20 20 20 20
+--endpoint-dwells-s .5 1`. The shoulder's prescribed 10 rad/s³ limit
+raises the minimum duration from 1.519671 to **1.686865 s**. Outbound
+speed and acceleration pass at 1.6 s, while jerk reaches 11.718750 rad/s³.
+At 1.8 s the return reaches 8.230453 rad/s³ and passes.
+
+For normalized time u, jerk within the segment is
+`60 Δq (1 − 6u + 6u²) / T³`. Its largest absolute value occurs at both
+endpoints and equals `60 |Δq| / T³`. The per-joint minimum time is the
+cube root of `60 |Δq| / j_limit`. The combined interval intersects this
+with the other kinematic bounds and sampled torque constraints.
+
+A dwell has zero jerk. Position, velocity and acceleration are continuous
+at the join, but the one-sided jerk values can jump from zero to the
+segment endpoint value. At a direct reversal the one-sided values can
+also differ between legs. This test bounds those one-sided magnitudes;
+a requirement for continuous jerk or bounded snap needs another time law.

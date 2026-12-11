@@ -438,3 +438,35 @@ def test_return_leg_acceleration_and_other_duration_constraints():
 def test_invalid_acceleration_limits(rates):
     with pytest.raises(ValueError, match="acceleration limits"):
         motion_screen(START, END, 1., RATINGS, acceleration_limits_rad_s2=rates)
+
+
+def test_jerk_floor_at_endpoint_combines_with_other_caps_and_dwells():
+    kwargs = dict(speed_limits_rad_s=[2, 1, 2, 2, 2, 2],
+                  acceleration_limits_rad_s2=[10, 2, 10, 10, 10, 10],
+                  jerk_limits_rad_s3=[20, 10, 20, 20, 20, 20],
+                  return_duration_s=1.8, endpoint_dwells_s=(.5, 1.))
+    r = motion_screen(START, END, 1.6, RATINGS, **kwargs)
+    assert r["speed_passes"] and r["acceleration_passes"] and r["moving_passes"]
+    assert not r["jerk_passes"] and not r["cycle"]["passes"] and r["cycle"]["return_jerk_passes"]
+    interval = r["combined_duration_interval"]
+    assert interval["min_constraint"] == "jerk"
+    assert interval["min_at"] == {"joint": "j2_shoulder", "path_fraction": 0.}
+    assert interval["min_duration_s"] == pytest.approx((48./10.)**(1/3))
+    assert r["joints"]["j2_shoulder"]["peak_jerk_rad_s3"] == pytest.approx(48./1.6**3)
+    assert r["joints"]["j2_shoulder"]["return_peak_jerk_rad_s3"] == pytest.approx(48./1.8**3)
+    assert r["joints"]["j5_wrist_pitch"]["peak_jerk_rad_s3"] == 0.
+    assert motion_screen(END, START, interval["min_duration_s"], RATINGS, **kwargs)["cycle"]["passes"]
+
+
+def test_reverse_only_jerk_failure_and_weaker_jerk_constraint():
+    r = motion_screen(END, START, 2., RATINGS, return_duration_s=1., jerk_limits_rad_s3=[10.]*6)
+    assert r["combined_passes"] and not r["cycle"]["return_jerk_passes"] and not r["cycle"]["passes"]
+    weak = motion_screen(START, END, 1.6, RATINGS, jerk_limits_rad_s3=[100.]*6,
+                         acceleration_limits_rad_s2=[10, 2, 10, 10, 10, 10])
+    assert weak["combined_duration_interval"]["min_constraint"] == "acceleration"
+
+
+@pytest.mark.parametrize("limits", [[1.]*5, [0.]*6, [float("nan")]*6])
+def test_invalid_jerk_limits(limits):
+    with pytest.raises(ValueError, match="jerk limits"):
+        motion_screen(START, END, 1., RATINGS, jerk_limits_rad_s3=limits)
