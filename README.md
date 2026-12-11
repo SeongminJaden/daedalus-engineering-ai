@@ -36,6 +36,26 @@ python -m projects.manipulator.payload --limits-nm 10 30 18 5 6 5 --target-kg 3 
 The wrist pitch joint limits this example to 2.795 kg in the bent pose.
 [Compare three designs and review model assumptions](core/assembly/README.md#static-payload-across-poses).
 
+A second design case adds a 0.5 kg offset tool and a 0.500 mm displacement
+limit. With 4 mm tube walls and joint torque ratings of 10, 30, 18, 5, 8
+and 5 N·m, shoulder stiffness changes which constraint governs the arm.
+
+| Assumed shoulder stiffness (N·m/rad) | Payload at displacement limit (kg) | Payload at torque limit (kg) | First constraint reached |
+| ---: | ---: | ---: | --- |
+| 40,000 | 1.859 | 2.500 | Tool displacement |
+| 86,000 | 3.015 | 2.500 | Elbow torque |
+
+Both rows use the extended and bent poses and a torque margin of 1.3.
+To reproduce a row, run the command below, substituting its shoulder rate
+for 40000. Vary `--target-kg` while checking the peak tool displacement
+against 0.0005 m and the target against the static torque limits. Table
+entries are rounded. The calculation assumes linear springs.
+
+```sh
+python -m projects.manipulator.payload --limits-nm 10 30 18 5 8 5 --target-kg 1.859 --tool-mass-kg 0.5 --tool-com-m 0.08 0.04 0 --joint-stiffness-nm-rad 20000 40000 30000 15000 15000 10000 --tool-displacement-limit-m 0.0005
+```
+
+
 [Project website](https://SeongminJaden.github.io/daedalus-engineering-ai/) · [한국어 소개](KR.md) · [Physical AI development plan](docs/physical_ai/README.md)
 
 ---
@@ -451,7 +471,7 @@ Each row compares one synthetic source asset with one downloaded GLB. The jobs u
 | [Vertex labels · 392](docs/physical_ai/labels-web-392.json) | JPEG baking changed all 336 sampled RGB values. Matching each sample to the nearest of four reference colours recovered every label on this strip. |
 | [Material spheres · 396](docs/physical_ai/execution_log.md#web-job-396--loss-of-metallic-and-roughness-factors--2026-12-11-kst) | Four distinct materials acquired identical metallic and roughness factors. Restoring those factors reduced smooth-metal mean absolute RGB error from 90.579 to 0.110 in a fixed simulated view. |
 | [AprilTag · 398](docs/physical_ai/fiducial-web-398.json) | All four readable reference views retained ID 17. Corner RMS displacement ranged from 1.50 to 2.29 pixels. Two additional views were readable only after optimization. |
-| [Isolated roller · 405](docs/physical_ai/roller-web-405.json) | A five-object control retained neither axle pin across the six measured sections. The same roller in the full workcell retained the negative-Z pin. |
+| [Isolated roller · 405](docs/physical_ai/roller-web-405.json) | A five-object control retained neither axle pin across the six measured sections. The same roller in the full workcell retained the negative-Z pin. [Overhead visibility control](docs/physical_ai/roller-web-405-visibility.png). |
 | [Industrial workcell · 400](docs/physical_ai/workcell-web-400.json) | The marker texture fell to 1 × 1 and all five readable views lost ID 17. Only 4 of 48 expected [roller pin positions](docs/physical_ai/workcell-web-400-pins.json) had surface traces at the three stations in their bank. The minimum sampled roller gap fell from 10.000 to 9.830 mm. At 72 source-aligned positions, the [roller support surface](docs/physical_ai/workcell-400-roller-support.json) fell by 0.009 to 0.270 mm; adjacent rollers differed by up to 0.231 mm at the same station. [Lateral adjustment](docs/physical_ai/workcell-web-400-probes.json) could not recover clearance for a 19.8 mm vertical gauge in any of the 36 returned bushings. Across the [39 mm cylindrical span](docs/physical_ai/workcell-web-400-depth.json), 36 source and five exported bushings admitted an upright 19.6 mm gauge after [lateral realignment](docs/physical_ai/workcell-web-400-depth-search.json). [Paired views and section protocol](docs/physical_ai/execution_log.md#web-job-400--industrial-workcell--2026-12-11-kst) |
 | [Marker and support · 402](docs/physical_ai/marker-web-402.json) | With just 14 triangles, the tag and plate shared a 23 × 27 atlas. Recognition fell from four views to zero. Restoring only the tag image and UVs recovered all four. [Camera comparison](docs/physical_ai/execution_log.md#web-job-402--marker-and-support--2026-12-11-kst) |
 

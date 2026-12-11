@@ -1,0 +1,88 @@
+{
+  "job": 405,
+  "sha256": {
+    "source": "4f8a07c2ae0656a8a4ebd7315a0e7b05f18fa99ae37313571ad0cccb05a3f556",
+    "export": "fcb4e96fe9828b30c1cf55dfd258e7fdd604b9d21d84a474b40a70612dbd7111"
+  },
+  "units": "metres",
+  "pitch_m": 0.0005,
+  "resolution_px": [
+    48,
+    32
+  ],
+  "view_model": "orthographic opaque first surface",
+  "views": [
+    {
+      "pin": "pin-12-0",
+      "target_xyz_m": [
+        0.6,
+        0.78,
+        0.0025
+      ],
+      "view": "overhead",
+      "camera_axis": "Y",
+      "camera_side": 1,
+      "source_pin_first_hits": 240,
+      "changes_after_pin_removal": 240,
+      "misses_after_pin_removal": 240,
+      "export_hits_on_source_pin_rays": 0,
+      "export_misses_on_source_pin_rays": 240,
+      "source_total_hits": 1296,
+      "export_total_hits": 1056
+    },
+    {
+      "pin": "pin-12-0",
+      "target_xyz_m": [
+        0.6,
+        0.78,
+        0.0025
+      ],
+      "view": "outside_rail",
+      "camera_axis": "Z",
+      "camera_side": 1,
+      "source_pin_first_hits": 0,
+      "changes_after_pin_removal": 0,
+      "misses_after_pin_removal": 0,
+      "export_hits_on_source_pin_rays": 0,
+      "export_misses_on_source_pin_rays": 0,
+      "source_total_hits": 1536,
+      "export_total_hits": 1536
+    },
+    {
+      "pin": "pin-12-1",
+      "target_xyz_m": [
+        0.6,
+        0.78,
+        -0.4025
+      ],
+      "view": "overhead",
+      "camera_axis": "Y",
+      "camera_side": 1,
+      "source_pin_first_hits": 240,
+      "changes_after_pin_removal": 240,
+      "misses_after_pin_removal": 240,
+      "export_hits_on_source_pin_rays": 0,
+      "export_misses_on_source_pin_rays": 240,
+      "source_total_hits": 1296,
+      "export_total_hits": 1056
+    },
+    {
+      "pin": "pin-12-1",
+      "target_xyz_m": [
+        0.6,
+        0.78,
+        -0.4025
+      ],
+      "view": "outside_rail",
+      "camera_axis": "Z",
+      "camera_side": -1,
+      "source_pin_first_hits": 0,
+      "changes_after_pin_removal": 0,
+      "misses_after_pin_removal": 0,
+      "export_hits_on_source_pin_rays": 0,
+      "export_misses_on_source_pin_rays": 0,
+      "source_total_hits": 1536,
+      "export_total_hits": 1536
+    }
+  ]
+}

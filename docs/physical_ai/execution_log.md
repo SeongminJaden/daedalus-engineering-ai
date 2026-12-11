@@ -4330,3 +4330,33 @@ identify the optimizer stage responsible. The existing roller-pin issue
 covers this failure. No additional manual report was filed.
 
 [Input and export digests, matched sections and bridge windows](roller-web-405.json)
+
+## Camera visibility of isolated axle pins in WEB job 405 — 2026-12-11 KST
+
+Could a camera facing the assembly observe the missing pins? For each end
+we cast a 48 × 32 orthographic ray grid at 0.5 mm pitch through a crop
+centred on the nominal pin. We recorded the nearest opaque triangle at
+each pixel in the original, the original with that end's pin removed,
+and the WEB export. All three used identical world coordinates. We
+repeated from above (+Y) and from outside the adjacent rail (±Z).
+
+| View at each end | Rays hitting the source pin first | Rays changing on pin removal | Export misses on those source-pin rays |
+| --- | ---: | ---: | ---: |
+| Overhead | 240 | 240 | 240 |
+| Outside adjacent rail | 0 | 0 | — |
+
+Both ends gave identical counts. From above, the disappearing surfaces
+covered 60 mm² of sampled projected area per pin, consistent with the
+12 mm diameter and 5 mm span measured in the source. From outside the rail
+all 1,536 rays in each crop still had a first hit, and removing the source
+pin changed none of their depths. The selective removal control identifies
+which missing surfaces were observable from each specified direction.
+
+![Matched overhead pin projections in the source, local removal control and WEB export](roller-web-405-visibility.png)
+
+Reproduce the [ray counts and camera parameters](roller-web-405-visibility.json)
+with `python -m scripts.measure_roller_visibility artifacts/beta/roller-pin-isolation-001 --figure visibility.png`.
+The images show triangle occupancy and first-hit attribution. They use
+opaque geometry, orthographic projection and centre sampling without
+lighting, anti-aliasing, sensor noise or an inspection classifier. The
+archived result supplied all geometry. No additional credits were used.
