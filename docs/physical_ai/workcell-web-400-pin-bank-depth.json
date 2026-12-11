@@ -1,0 +1,1082 @@
+{
+  "job": 400,
+  "hashes": {
+    "source": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+    "export": "89ed5d99dfe970c26dd88b38ea7765fd3dc024348ec39515360fcddfe9d5b7b1"
+  },
+  "view": "orthographic +Y",
+  "resolution_px": [
+    48,
+    32
+  ],
+  "pitch_mm": 0.5,
+  "depth_statistics": [
+    "minimum",
+    "median",
+    "maximum"
+  ],
+  "sites": [
+    {
+      "pin": "pin-00-0",
+      "target_m": [
+        0.0,
+        0.78,
+        0.0025
+      ],
+      "source_pin_rays": 240,
+      "export_finite_hits": 240,
+      "source_removal_background": [
+        "bench"
+      ],
+      "source_minus_export_depth_mm": [
+        41.69757073729918,
+        45.186671897246015,
+        46.00178077233785
+      ],
+      "rays_with_export_depth_within_1mm_of_removed": 240,
+      "rays_with_export_depth_within_1mm_of_source": 0,
+      "section_trace_at_three_stations": false,
+      "majority_within_1mm_of_source": false
+    },
+    {
+      "pin": "pin-00-1",
+      "target_m": [
+        0.0,
+        0.78,
+        -0.4025
+      ],
+      "source_pin_rays": 240,
+      "export_finite_hits": 240,
+      "source_removal_background": [
+        "bench"
+      ],
+      "source_minus_export_depth_mm": [
+        41.69757073729918,
+        45.186671897246015,
+        46.001780772337966
+      ],
+      "rays_with_export_depth_within_1mm_of_removed": 240,
+      "rays_with_export_depth_within_1mm_of_source": 0,
+      "section_trace_at_three_stations": false,
+      "majority_within_1mm_of_source": false
+    },
+    {
+      "pin": "pin-01-0",
+      "target_m": [
+        0.05,
+        0.78,
+        0.0025
+      ],
+      "source_pin_rays": 240,
+      "export_finite_hits": 240,
+      "source_removal_background": [
+        "bench"
+      ],
+      "source_minus_export_depth_mm": [
+        41.69756803921476,
+        45.18667217065142,
+        46.0017808506874
+      ],
+      "rays_with_export_depth_within_1mm_of_removed": 240,
+      "rays_with_export_depth_within_1mm_of_source": 0,
+      "section_trace_at_three_stations": false,
+      "majority_within_1mm_of_source": false
+    },
+    {
+      "pin": "pin-01-1",
+      "target_m": [
+        0.05,
+        0.78,
+        -0.4025
+      ],
+      "source_pin_rays": 240,
+      "export_finite_hits": 240,
+      "source_removal_background": [
+        "bench"
+      ],
+      "source_minus_export_depth_mm": [
+        41.69756803921476,
+        45.18667217065142,
+        46.0017808506874
+      ],
+      "rays_with_export_depth_within_1mm_of_removed": 240,
+      "rays_with_export_depth_within_1mm_of_source": 0,
+      "section_trace_at_three_stations": false,
+      "majority_within_1mm_of_source": false
+    },
+    {
+      "pin": "pin-02-0",
+      "target_m": [
+        0.1,
+        0.78,
+        0.0025
+      ],
+      "source_pin_rays": 240,
+      "export_finite_hits": 240,
+      "source_removal_background": [
+        "bench"
+      ],
+      "source_minus_export_depth_mm": [
+        41.6975633265233,
+        45.1866712693037,
+        46.00178086982088
+      ],
+      "rays_with_export_depth_within_1mm_of_removed": 240,
+      "rays_with_export_depth_within_1mm_of_source": 0,
+      "section_trace_at_three_stations": false,
+      "majority_within_1mm_of_source": false
+    },
+    {
+      "pin": "pin-02-1",
+      "target_m": [
+        0.1,
+        0.78,
+        -0.4025
+      ],
+      "source_pin_rays": 240,
+      "export_finite_hits": 240,
+      "source_removal_background": [
+        "bench"
+      ],
+      "source_minus_export_depth_mm": [
+        41.6975633265233,
+        45.1866712693037,
+        46.00178086982088
+      ],
+      "rays_with_export_depth_within_1mm_of_removed": 240,
+      "rays_with_export_depth_within_1mm_of_source": 0,
+      "section_trace_at_three_stations": false,
+      "majority_within_1mm_of_source": false
+    },
+    {
+      "pin": "pin-03-0",
+      "target_m": [
+        0.15,
+        0.78,
+        0.0025
+      ],
+      "source_pin_rays": 240,
+      "export_finite_hits": 240,
+      "source_removal_background": [
+        "bench"
+      ],
+      "source_minus_export_depth_mm": [
+        41.69757857955925,
+        45.1866712693037,
+        46.001781458351985
+      ],
+      "rays_with_export_depth_within_1mm_of_removed": 240,
+      "rays_with_export_depth_within_1mm_of_source": 0,
+      "section_trace_at_three_stations": false,
+      "majority_within_1mm_of_source": false
+    },
+    {
+      "pin": "pin-03-1",
+      "target_m": [
+        0.15,
+        0.78,
+        -0.4025
+      ],
+      "source_pin_rays": 240,
+      "export_finite_hits": 240,
+      "source_removal_background": [
+        "bench"
+      ],
+      "source_minus_export_depth_mm": [
+        41.69757857955925,
+        45.1866712693037,
+        46.001781458351985
+      ],
+      "rays_with_export_depth_within_1mm_of_removed": 240,
+      "rays_with_export_depth_within_1mm_of_source": 0,
+      "section_trace_at_three_stations": false,
+      "majority_within_1mm_of_source": false
+    },
+    {
+      "pin": "pin-04-0",
+      "target_m": [
+        0.2,
+        0.78,
+        0.0025
+      ],
+      "source_pin_rays": 240,
+      "export_finite_hits": 240,
+      "source_removal_background": [
+        "bench"
+      ],
+      "source_minus_export_depth_mm": [
+        41.69755972905509,
+        45.18667179542268,
+        46.001781065997946
+      ],
+      "rays_with_export_depth_within_1mm_of_removed": 240,
+      "rays_with_export_depth_within_1mm_of_source": 0,
+      "section_trace_at_three_stations": false,
+      "majority_within_1mm_of_source": false
+    },
+    {
+      "pin": "pin-04-1",
+      "target_m": [
+        0.2,
+        0.78,
+        -0.4025
+      ],
+      "source_pin_rays": 240,
+      "export_finite_hits": 240,
+      "source_removal_background": [
+        "bench"
+      ],
+      "source_minus_export_depth_mm": [
+        41.69755972905509,
+        45.18667179542268,
+        46.001781065997946
+      ],
+      "rays_with_export_depth_within_1mm_of_removed": 240,
+      "rays_with_export_depth_within_1mm_of_source": 0,
+      "section_trace_at_three_stations": false,
+      "majority_within_1mm_of_source": false
+    },
+    {
+      "pin": "pin-05-0",
+      "target_m": [
+        0.25,
+        0.78,
+        0.0025
+      ],
+      "source_pin_rays": 240,
+      "export_finite_hits": 240,
+      "source_removal_background": [
+        "bench"
+      ],
+      "source_minus_export_depth_mm": [
+        41.6975669239914,
+        45.186672321541664,
+        46.00178067364391
+      ],
+      "rays_with_export_depth_within_1mm_of_removed": 240,
+      "rays_with_export_depth_within_1mm_of_source": 0,
+      "section_trace_at_three_stations": false,
+      "majority_within_1mm_of_source": false
+    },
+    {
+      "pin": "pin-05-1",
+      "target_m": [
+        0.25,
+        0.78,
+        -0.4025
+      ],
+      "source_pin_rays": 240,
+      "export_finite_hits": 240,
+      "source_removal_background": [
+        "bench"
+      ],
+      "source_minus_export_depth_mm": [
+        41.6975669239914,
+        45.186672321541664,
+        46.00178067364391
+      ],
+      "rays_with_export_depth_within_1mm_of_removed": 240,
+      "rays_with_export_depth_within_1mm_of_source": 0,
+      "section_trace_at_three_stations": false,
+      "majority_within_1mm_of_source": false
+    },
+    {
+      "pin": "pin-06-0",
+      "target_m": [
+        0.3,
+        0.78,
+        0.0025
+      ],
+      "source_pin_rays": 240,
+      "export_finite_hits": 240,
+      "source_removal_background": [
+        "bench"
+      ],
+      "source_minus_export_depth_mm": [
+        41.69756246295919,
+        45.1866759340141,
+        46.00178224306018
+      ],
+      "rays_with_export_depth_within_1mm_of_removed": 240,
+      "rays_with_export_depth_within_1mm_of_source": 0,
+      "section_trace_at_three_stations": false,
+      "majority_within_1mm_of_source": false
+    },
+    {
+      "pin": "pin-06-1",
+      "target_m": [
+        0.3,
+        0.78,
+        -0.4025
+      ],
+      "source_pin_rays": 240,
+      "export_finite_hits": 240,
+      "source_removal_background": [
+        "bench"
+      ],
+      "source_minus_export_depth_mm": [
+        41.69756246295919,
+        45.1866759340141,
+        46.00178224306018
+      ],
+      "rays_with_export_depth_within_1mm_of_removed": 240,
+      "rays_with_export_depth_within_1mm_of_source": 0,
+      "section_trace_at_three_stations": false,
+      "majority_within_1mm_of_source": false
+    },
+    {
+      "pin": "pin-07-0",
+      "target_m": [
+        0.35,
+        0.78,
+        0.0025
+      ],
+      "source_pin_rays": 240,
+      "export_finite_hits": 240,
+      "source_removal_background": [
+        "bench"
+      ],
+      "source_minus_export_depth_mm": [
+        41.69754807272885,
+        45.18666765683127,
+        46.001781458351985
+      ],
+      "rays_with_export_depth_within_1mm_of_removed": 240,
+      "rays_with_export_depth_within_1mm_of_source": 0,
+      "section_trace_at_three_stations": false,
+      "majority_within_1mm_of_source": false
+    },
+    {
+      "pin": "pin-07-1",
+      "target_m": [
+        0.35,
+        0.78,
+        -0.4025
+      ],
+      "source_pin_rays": 240,
+      "export_finite_hits": 240,
+      "source_removal_background": [
+        "bench"
+      ],
+      "source_minus_export_depth_mm": [
+        41.69754807272885,
+        45.18666765683127,
+        46.0017814583521
+      ],
+      "rays_with_export_depth_within_1mm_of_removed": 240,
+      "rays_with_export_depth_within_1mm_of_source": 0,
+      "section_trace_at_three_stations": false,
+      "majority_within_1mm_of_source": false
+    },
+    {
+      "pin": "pin-08-0",
+      "target_m": [
+        0.4,
+        0.78,
+        0.0025
+      ],
+      "source_pin_rays": 240,
+      "export_finite_hits": 240,
+      "source_removal_background": [
+        "bench"
+      ],
+      "source_minus_export_depth_mm": [
+        41.69754807272874,
+        45.18666765683127,
+        46.001781458351985
+      ],
+      "rays_with_export_depth_within_1mm_of_removed": 240,
+      "rays_with_export_depth_within_1mm_of_source": 0,
+      "section_trace_at_three_stations": false,
+      "majority_within_1mm_of_source": false
+    },
+    {
+      "pin": "pin-08-1",
+      "target_m": [
+        0.4,
+        0.78,
+        -0.4025
+      ],
+      "source_pin_rays": 240,
+      "export_finite_hits": 240,
+      "source_removal_background": [
+        "bench"
+      ],
+      "source_minus_export_depth_mm": [
+        41.69754807272874,
+        45.186667656831325,
+        46.001781458351985
+      ],
+      "rays_with_export_depth_within_1mm_of_removed": 240,
+      "rays_with_export_depth_within_1mm_of_source": 0,
+      "section_trace_at_three_stations": false,
+      "majority_within_1mm_of_source": false
+    },
+    {
+      "pin": "pin-09-0",
+      "target_m": [
+        0.45,
+        0.78,
+        0.0025
+      ],
+      "source_pin_rays": 240,
+      "export_finite_hits": 240,
+      "source_removal_background": [
+        "bench"
+      ],
+      "source_minus_export_depth_mm": [
+        41.697562462959304,
+        45.1866759340141,
+        46.00178224306018
+      ],
+      "rays_with_export_depth_within_1mm_of_removed": 240,
+      "rays_with_export_depth_within_1mm_of_source": 0,
+      "section_trace_at_three_stations": false,
+      "majority_within_1mm_of_source": false
+    },
+    {
+      "pin": "pin-09-1",
+      "target_m": [
+        0.45,
+        0.78,
+        -0.4025
+      ],
+      "source_pin_rays": 240,
+      "export_finite_hits": 240,
+      "source_removal_background": [
+        "bench"
+      ],
+      "source_minus_export_depth_mm": [
+        41.697562462959304,
+        45.1866759340141,
+        46.00178224306018
+      ],
+      "rays_with_export_depth_within_1mm_of_removed": 240,
+      "rays_with_export_depth_within_1mm_of_source": 0,
+      "section_trace_at_three_stations": false,
+      "majority_within_1mm_of_source": false
+    },
+    {
+      "pin": "pin-10-0",
+      "target_m": [
+        0.5,
+        0.78,
+        0.0025
+      ],
+      "source_pin_rays": 240,
+      "export_finite_hits": 240,
+      "source_removal_background": [
+        "bench"
+      ],
+      "source_minus_export_depth_mm": [
+        41.69753368249829,
+        45.18667803848997,
+        46.001781305275216
+      ],
+      "rays_with_export_depth_within_1mm_of_removed": 240,
+      "rays_with_export_depth_within_1mm_of_source": 0,
+      "section_trace_at_three_stations": false,
+      "majority_within_1mm_of_source": false
+    },
+    {
+      "pin": "pin-10-1",
+      "target_m": [
+        0.5,
+        0.78,
+        -0.4025
+      ],
+      "source_pin_rays": 240,
+      "export_finite_hits": 240,
+      "source_removal_background": [
+        "bench"
+      ],
+      "source_minus_export_depth_mm": [
+        41.69753368249829,
+        45.186678038489916,
+        46.001781305275216
+      ],
+      "rays_with_export_depth_within_1mm_of_removed": 240,
+      "rays_with_export_depth_within_1mm_of_source": 0,
+      "section_trace_at_three_stations": false,
+      "majority_within_1mm_of_source": false
+    },
+    {
+      "pin": "pin-11-0",
+      "target_m": [
+        0.55,
+        0.78,
+        0.0025
+      ],
+      "source_pin_rays": 240,
+      "export_finite_hits": 240,
+      "source_removal_background": [
+        "bench"
+      ],
+      "source_minus_export_depth_mm": [
+        41.69750490203772,
+        45.186669761307144,
+        46.001781611434645
+      ],
+      "rays_with_export_depth_within_1mm_of_removed": 240,
+      "rays_with_export_depth_within_1mm_of_source": 0,
+      "section_trace_at_three_stations": false,
+      "majority_within_1mm_of_source": false
+    },
+    {
+      "pin": "pin-11-1",
+      "target_m": [
+        0.55,
+        0.78,
+        -0.4025
+      ],
+      "source_pin_rays": 240,
+      "export_finite_hits": 240,
+      "source_removal_background": [
+        "bench"
+      ],
+      "source_minus_export_depth_mm": [
+        41.69750490203772,
+        45.186669761307144,
+        46.001781611434645
+      ],
+      "rays_with_export_depth_within_1mm_of_removed": 240,
+      "rays_with_export_depth_within_1mm_of_source": 0,
+      "section_trace_at_three_stations": false,
+      "majority_within_1mm_of_source": false
+    },
+    {
+      "pin": "pin-12-0",
+      "target_m": [
+        0.6,
+        0.78,
+        0.0025
+      ],
+      "source_pin_rays": 240,
+      "export_finite_hits": 240,
+      "source_removal_background": [
+        "bench"
+      ],
+      "source_minus_export_depth_mm": [
+        41.69759124341987,
+        45.18666765683127,
+        46.001783180881105
+      ],
+      "rays_with_export_depth_within_1mm_of_removed": 240,
+      "rays_with_export_depth_within_1mm_of_source": 0,
+      "section_trace_at_three_stations": false,
+      "majority_within_1mm_of_source": false
+    },
+    {
+      "pin": "pin-12-1",
+      "target_m": [
+        0.6,
+        0.78,
+        -0.4025
+      ],
+      "source_pin_rays": 240,
+      "export_finite_hits": 240,
+      "source_removal_background": [
+        "bench"
+      ],
+      "source_minus_export_depth_mm": [
+        -0.6393441999281713,
+        -0.09642887147909285,
+        2.3571706849075946
+      ],
+      "rays_with_export_depth_within_1mm_of_removed": 0,
+      "rays_with_export_depth_within_1mm_of_source": 238,
+      "section_trace_at_three_stations": true,
+      "majority_within_1mm_of_source": true
+    },
+    {
+      "pin": "pin-13-0",
+      "target_m": [
+        0.65,
+        0.78,
+        0.0025
+      ],
+      "source_pin_rays": 240,
+      "export_finite_hits": 240,
+      "source_removal_background": [
+        "bench"
+      ],
+      "source_minus_export_depth_mm": [
+        41.69759124341987,
+        45.18666765683127,
+        46.001783180881105
+      ],
+      "rays_with_export_depth_within_1mm_of_removed": 240,
+      "rays_with_export_depth_within_1mm_of_source": 0,
+      "section_trace_at_three_stations": false,
+      "majority_within_1mm_of_source": false
+    },
+    {
+      "pin": "pin-13-1",
+      "target_m": [
+        0.65,
+        0.78,
+        -0.4025
+      ],
+      "source_pin_rays": 240,
+      "export_finite_hits": 240,
+      "source_removal_background": [
+        "bench"
+      ],
+      "source_minus_export_depth_mm": [
+        -0.5434282803022938,
+        0.0067099170003026565,
+        2.4183719709987006
+      ],
+      "rays_with_export_depth_within_1mm_of_removed": 0,
+      "rays_with_export_depth_within_1mm_of_source": 233,
+      "section_trace_at_three_stations": true,
+      "majority_within_1mm_of_source": true
+    },
+    {
+      "pin": "pin-14-0",
+      "target_m": [
+        0.7,
+        0.78,
+        0.0025
+      ],
+      "source_pin_rays": 240,
+      "export_finite_hits": 240,
+      "source_removal_background": [
+        "bench"
+      ],
+      "source_minus_export_depth_mm": [
+        41.69750490203772,
+        45.186669761307144,
+        46.001781611434645
+      ],
+      "rays_with_export_depth_within_1mm_of_removed": 240,
+      "rays_with_export_depth_within_1mm_of_source": 0,
+      "section_trace_at_three_stations": false,
+      "majority_within_1mm_of_source": false
+    },
+    {
+      "pin": "pin-14-1",
+      "target_m": [
+        0.7,
+        0.78,
+        -0.4025
+      ],
+      "source_pin_rays": 240,
+      "export_finite_hits": 240,
+      "source_removal_background": [
+        "bench"
+      ],
+      "source_minus_export_depth_mm": [
+        41.69750490203772,
+        45.186669761307144,
+        46.00178161143476
+      ],
+      "rays_with_export_depth_within_1mm_of_removed": 240,
+      "rays_with_export_depth_within_1mm_of_source": 0,
+      "section_trace_at_three_stations": false,
+      "majority_within_1mm_of_source": false
+    },
+    {
+      "pin": "pin-15-0",
+      "target_m": [
+        0.75,
+        0.78,
+        0.0025
+      ],
+      "source_pin_rays": 240,
+      "export_finite_hits": 240,
+      "source_removal_background": [
+        "bench"
+      ],
+      "source_minus_export_depth_mm": [
+        41.69753368249829,
+        45.18668421119687,
+        46.001781305275216
+      ],
+      "rays_with_export_depth_within_1mm_of_removed": 240,
+      "rays_with_export_depth_within_1mm_of_source": 0,
+      "section_trace_at_three_stations": false,
+      "majority_within_1mm_of_source": false
+    },
+    {
+      "pin": "pin-15-1",
+      "target_m": [
+        0.75,
+        0.78,
+        -0.4025
+      ],
+      "source_pin_rays": 240,
+      "export_finite_hits": 240,
+      "source_removal_background": [
+        "bench"
+      ],
+      "source_minus_export_depth_mm": [
+        41.69753368249829,
+        45.18668421119681,
+        46.001781305275216
+      ],
+      "rays_with_export_depth_within_1mm_of_removed": 240,
+      "rays_with_export_depth_within_1mm_of_source": 0,
+      "section_trace_at_three_stations": false,
+      "majority_within_1mm_of_source": false
+    },
+    {
+      "pin": "pin-16-0",
+      "target_m": [
+        0.8,
+        0.78,
+        0.0025
+      ],
+      "source_pin_rays": 240,
+      "export_finite_hits": 240,
+      "source_removal_background": [
+        "bench"
+      ],
+      "source_minus_export_depth_mm": [
+        41.69750490203772,
+        45.186669761307144,
+        46.001781611434645
+      ],
+      "rays_with_export_depth_within_1mm_of_removed": 240,
+      "rays_with_export_depth_within_1mm_of_source": 0,
+      "section_trace_at_three_stations": false,
+      "majority_within_1mm_of_source": false
+    },
+    {
+      "pin": "pin-16-1",
+      "target_m": [
+        0.8,
+        0.78,
+        -0.4025
+      ],
+      "source_pin_rays": 240,
+      "export_finite_hits": 240,
+      "source_removal_background": [
+        "bench"
+      ],
+      "source_minus_export_depth_mm": [
+        41.69750490203772,
+        45.186669761307144,
+        46.001781611434645
+      ],
+      "rays_with_export_depth_within_1mm_of_removed": 240,
+      "rays_with_export_depth_within_1mm_of_source": 0,
+      "section_trace_at_three_stations": false,
+      "majority_within_1mm_of_source": false
+    },
+    {
+      "pin": "pin-17-0",
+      "target_m": [
+        0.85,
+        0.78,
+        0.0025
+      ],
+      "source_pin_rays": 240,
+      "export_finite_hits": 240,
+      "source_removal_background": [
+        "bench"
+      ],
+      "source_minus_export_depth_mm": [
+        41.69759124341987,
+        45.18666765683127,
+        46.001783180881105
+      ],
+      "rays_with_export_depth_within_1mm_of_removed": 240,
+      "rays_with_export_depth_within_1mm_of_source": 0,
+      "section_trace_at_three_stations": false,
+      "majority_within_1mm_of_source": false
+    },
+    {
+      "pin": "pin-17-1",
+      "target_m": [
+        0.85,
+        0.78,
+        -0.4025
+      ],
+      "source_pin_rays": 240,
+      "export_finite_hits": 240,
+      "source_removal_background": [
+        "bench"
+      ],
+      "source_minus_export_depth_mm": [
+        -0.5676440917888881,
+        -0.0047569589254337075,
+        0.3524681347015779
+      ],
+      "rays_with_export_depth_within_1mm_of_removed": 0,
+      "rays_with_export_depth_within_1mm_of_source": 240,
+      "section_trace_at_three_stations": true,
+      "majority_within_1mm_of_source": true
+    },
+    {
+      "pin": "pin-18-0",
+      "target_m": [
+        0.9,
+        0.78,
+        0.0025
+      ],
+      "source_pin_rays": 240,
+      "export_finite_hits": 240,
+      "source_removal_background": [
+        "bench"
+      ],
+      "source_minus_export_depth_mm": [
+        41.69759124341987,
+        45.18666765683127,
+        46.001783180881105
+      ],
+      "rays_with_export_depth_within_1mm_of_removed": 240,
+      "rays_with_export_depth_within_1mm_of_source": 0,
+      "section_trace_at_three_stations": false,
+      "majority_within_1mm_of_source": false
+    },
+    {
+      "pin": "pin-18-1",
+      "target_m": [
+        0.9,
+        0.78,
+        -0.4025
+      ],
+      "source_pin_rays": 240,
+      "export_finite_hits": 240,
+      "source_removal_background": [
+        "bench"
+      ],
+      "source_minus_export_depth_mm": [
+        41.69759124341987,
+        45.18666765683127,
+        46.001783180881105
+      ],
+      "rays_with_export_depth_within_1mm_of_removed": 240,
+      "rays_with_export_depth_within_1mm_of_source": 0,
+      "section_trace_at_three_stations": false,
+      "majority_within_1mm_of_source": false
+    },
+    {
+      "pin": "pin-19-0",
+      "target_m": [
+        0.95,
+        0.78,
+        0.0025
+      ],
+      "source_pin_rays": 240,
+      "export_finite_hits": 240,
+      "source_removal_background": [
+        "bench"
+      ],
+      "source_minus_export_depth_mm": [
+        41.69750490203772,
+        45.186669761307144,
+        46.001781611434645
+      ],
+      "rays_with_export_depth_within_1mm_of_removed": 240,
+      "rays_with_export_depth_within_1mm_of_source": 0,
+      "section_trace_at_three_stations": false,
+      "majority_within_1mm_of_source": false
+    },
+    {
+      "pin": "pin-19-1",
+      "target_m": [
+        0.95,
+        0.78,
+        -0.4025
+      ],
+      "source_pin_rays": 240,
+      "export_finite_hits": 240,
+      "source_removal_background": [
+        "bench"
+      ],
+      "source_minus_export_depth_mm": [
+        41.69750490203772,
+        45.186669761307144,
+        46.00178161143476
+      ],
+      "rays_with_export_depth_within_1mm_of_removed": 240,
+      "rays_with_export_depth_within_1mm_of_source": 0,
+      "section_trace_at_three_stations": false,
+      "majority_within_1mm_of_source": false
+    },
+    {
+      "pin": "pin-20-0",
+      "target_m": [
+        1.0,
+        0.78,
+        0.0025
+      ],
+      "source_pin_rays": 240,
+      "export_finite_hits": 240,
+      "source_removal_background": [
+        "bench"
+      ],
+      "source_minus_export_depth_mm": [
+        41.6975336824984,
+        45.18668421119687,
+        46.001781305275216
+      ],
+      "rays_with_export_depth_within_1mm_of_removed": 240,
+      "rays_with_export_depth_within_1mm_of_source": 0,
+      "section_trace_at_three_stations": false,
+      "majority_within_1mm_of_source": false
+    },
+    {
+      "pin": "pin-20-1",
+      "target_m": [
+        1.0,
+        0.78,
+        -0.4025
+      ],
+      "source_pin_rays": 240,
+      "export_finite_hits": 240,
+      "source_removal_background": [
+        "bench"
+      ],
+      "source_minus_export_depth_mm": [
+        41.6975336824984,
+        45.18668421119681,
+        46.001781305275216
+      ],
+      "rays_with_export_depth_within_1mm_of_removed": 240,
+      "rays_with_export_depth_within_1mm_of_source": 0,
+      "section_trace_at_three_stations": false,
+      "majority_within_1mm_of_source": false
+    },
+    {
+      "pin": "pin-21-0",
+      "target_m": [
+        1.05,
+        0.78,
+        0.0025
+      ],
+      "source_pin_rays": 240,
+      "export_finite_hits": 240,
+      "source_removal_background": [
+        "bench"
+      ],
+      "source_minus_export_depth_mm": [
+        41.69750490203805,
+        45.186651102465724,
+        46.00178505663089
+      ],
+      "rays_with_export_depth_within_1mm_of_removed": 240,
+      "rays_with_export_depth_within_1mm_of_source": 0,
+      "section_trace_at_three_stations": false,
+      "majority_within_1mm_of_source": false
+    },
+    {
+      "pin": "pin-21-1",
+      "target_m": [
+        1.05,
+        0.78,
+        -0.4025
+      ],
+      "source_pin_rays": 240,
+      "export_finite_hits": 240,
+      "source_removal_background": [
+        "bench"
+      ],
+      "source_minus_export_depth_mm": [
+        41.69750490203805,
+        45.186651102465724,
+        46.00178505663099
+      ],
+      "rays_with_export_depth_within_1mm_of_removed": 240,
+      "rays_with_export_depth_within_1mm_of_source": 0,
+      "section_trace_at_three_stations": false,
+      "majority_within_1mm_of_source": false
+    },
+    {
+      "pin": "pin-22-0",
+      "target_m": [
+        1.1,
+        0.78,
+        0.0025
+      ],
+      "source_pin_rays": 240,
+      "export_finite_hits": 240,
+      "source_removal_background": [
+        "bench"
+      ],
+      "source_minus_export_depth_mm": [
+        41.69744734111613,
+        45.1866884201485,
+        46.00178444404746
+      ],
+      "rays_with_export_depth_within_1mm_of_removed": 240,
+      "rays_with_export_depth_within_1mm_of_source": 0,
+      "section_trace_at_three_stations": false,
+      "majority_within_1mm_of_source": false
+    },
+    {
+      "pin": "pin-22-1",
+      "target_m": [
+        1.1,
+        0.78,
+        -0.4025
+      ],
+      "source_pin_rays": 240,
+      "export_finite_hits": 240,
+      "source_removal_background": [
+        "bench"
+      ],
+      "source_minus_export_depth_mm": [
+        41.69744734111613,
+        45.186688420148556,
+        46.00178444404746
+      ],
+      "rays_with_export_depth_within_1mm_of_removed": 240,
+      "rays_with_export_depth_within_1mm_of_source": 0,
+      "section_trace_at_three_stations": false,
+      "majority_within_1mm_of_source": false
+    },
+    {
+      "pin": "pin-23-0",
+      "target_m": [
+        1.15,
+        0.78,
+        0.0025
+      ],
+      "source_pin_rays": 240,
+      "export_finite_hits": 240,
+      "source_removal_background": [
+        "bench"
+      ],
+      "source_minus_export_depth_mm": [
+        41.697447341116245,
+        45.1866884201485,
+        46.00178444404746
+      ],
+      "rays_with_export_depth_within_1mm_of_removed": 240,
+      "rays_with_export_depth_within_1mm_of_source": 0,
+      "section_trace_at_three_stations": false,
+      "majority_within_1mm_of_source": false
+    },
+    {
+      "pin": "pin-23-1",
+      "target_m": [
+        1.15,
+        0.78,
+        -0.4025
+      ],
+      "source_pin_rays": 240,
+      "export_finite_hits": 240,
+      "source_removal_background": [
+        "bench"
+      ],
+      "source_minus_export_depth_mm": [
+        -0.12927661358852482,
+        0.016078683863274268,
+        0.6405082310003696
+      ],
+      "rays_with_export_depth_within_1mm_of_removed": 0,
+      "rays_with_export_depth_within_1mm_of_source": 240,
+      "section_trace_at_three_stations": true,
+      "majority_within_1mm_of_source": true
+    }
+  ],
+  "site_comparison": {
+    "both": 4,
+    "depth_only": 0,
+    "section_only": 0,
+    "neither": 44
+  }
+}

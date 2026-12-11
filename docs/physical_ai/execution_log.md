@@ -5148,3 +5148,26 @@ to 4 / 3 mm. Reducing only the upper wall produces the peak stress
 the peak tool displacement (62.374 µm versus 60 µm). A model outside
 its applicability range has a separate finding from a numerical overload.
 [Command and result interpretation](../../core/assembly/README.md#reading-the-wall-gauge-tradeoff-table).
+
+### Job 400 · depth classification across both axle-pin banks
+
+The full-workcell overhead test now covers all 48 axle-pin sites.
+Each window contains 240 rays whose first surface was the source pin.
+Every one of the 11,520 corresponding export rays returned a finite
+depth. At 44 sites all 240 returned depths were within 1 mm of a
+matched source with just that pin removed. All saw the bench behind it.
+The site medians at these locations were 45.187 mm below the original
+pins (rounded). Valid depth alone would accept every site.
+
+On negative-Z rollers 12, 13, 17 and 23, respectively 238, 233, 240
+and 240 of 240 returned depths were within 1 mm of the intact source.
+Classifying a site by a strict majority in this band agreed at all
+48 sites with the independent test for a trace in three transverse
+mesh sections. The original roller-12 maps were reproduced. The tolerance
+and source-derived ray masks apply to this registered synthetic pair;
+no physical camera or noise model was involved.
+
+Run `python -m scripts.measure_workcell_pin_depth_map artifacts/beta/complex-workcell-001 --all-sites`.
+[Per-site depths and cross-check](workcell-web-400-pin-bank-depth.json).
+Eleven WEB reports remained New with empty replies, and the balance
+remained 55 credits. No service run or new manual report was needed.

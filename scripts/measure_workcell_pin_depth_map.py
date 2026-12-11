@@ -3,6 +3,7 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
+from itertools import product
 
 import numpy as np
 import trimesh
@@ -22,7 +23,9 @@ def local_parts(scene, xz):
     return parts
 
 
-def compare(directory, figure=None):
+def compare(directory, figure=None, all_sites=False):
+    if figure is not None and all_sites:
+        raise ValueError("The three-panel figure covers roller 12 only")
     ref = json.loads((Path(__file__).resolve().parents[1] / "docs/physical_ai/workcell-web-400.json").read_text())
     scenes = {}
     hashes = {}
@@ -33,10 +36,12 @@ def compare(directory, figure=None):
             raise ValueError("Unexpected workcell GLB")
         scenes[key] = trimesh.load_scene(path, process=False)
     rows, panels = [], []
-    for i, z in enumerate((.0025, -.4025)):
-        pin = f"pin-12-{i}"
-        target = [.6, .78, z]
-        xz = np.array([.6, z])
+    rollers = range(24) if all_sites else (12,)
+    for roller, i in product(rollers, range(2)):
+        z = (.0025, -.4025)[i]
+        pin = f"pin-{roller:02}-{i}"
+        target = [round(roller * .05, 6), .78, z]
+        xz = np.array([target[0], z])
         parts = local_parts(scenes["source"], xz)
         full, owners = depth_map(parts, target, 1, 1)
         removed, background = depth_map([(n, m) for n, m in parts if n != pin], target, 1, 1)
@@ -71,13 +76,33 @@ def compare(directory, figure=None):
                 canvas.paste(raster.resize((192,128), Image.Resampling.NEAREST), (52+j*200,y))
         draw.text((12, 320), "Overhead: 0.5 mm/pixel. Surface height: black 735 mm, white 805 mm (clipped).", fill="black")
         canvas.save(figure)
-    return dict(job=400, hashes=hashes, view="orthographic +Y", resolution_px=[48,32],
+    result = dict(job=400, hashes=hashes, view="orthographic +Y", resolution_px=[48,32],
                 pitch_mm=.5, depth_statistics=["minimum","median","maximum"], sites=rows)
+    if all_sites:
+        reference = json.loads((Path(__file__).resolve().parents[1] / "docs/physical_ai"
+                                / "workcell-web-400-pins.json").read_text())
+        if hashes["export"] != reference["export"]["sha256"]:
+            raise ValueError("Section evidence is from a different export")
+        summary = {"both": 0, "depth_only": 0, "section_only": 0, "neither": 0}
+        for row in rows:
+            _, index, side = row["pin"].split("-")
+            bank = [s for s in reference["export"]["sections"] if (s["z_m"] < 0) == bool(int(side))]
+            if len(bank) != 3:
+                raise ValueError("Expected three section stations per bank")
+            section = all(int(index) in s["roller_indices"] for s in bank)
+            depth = 2 * row["rays_with_export_depth_within_1mm_of_source"] > row["source_pin_rays"]
+            outcomes = {(True, True): "both", (True, False): "depth_only",
+                        (False, True): "section_only", (False, False): "neither"}
+            summary[outcomes[depth, section]] += 1
+            row.update(section_trace_at_three_stations=section, majority_within_1mm_of_source=depth)
+        result["site_comparison"] = summary
+    return result
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", type=Path)
     parser.add_argument("--figure", type=Path)
+    parser.add_argument("--all-sites", action="store_true", help="Inspect all 48 workcell pin locations")
     args = parser.parse_args()
-    print(json.dumps(compare(args.directory, args.figure), indent=2, allow_nan=False))
+    print(json.dumps(compare(args.directory, args.figure, args.all_sites), indent=2, allow_nan=False))
