@@ -73,11 +73,12 @@ def analytic_volume(length_m: float, outer_width_m: float, outer_height_m: float
 
 
 def build_solid(length_m: float, outer_width_m: float, outer_height_m: float,
-                wall_thickness_m: float, kernel: Kernel | None = None):
+                wall_thickness_m: float, kernel: Kernel | None = None, *, link_frame: bool = False):
     """Build the hollow prism B-rep. Dimensions in metres, model in mm.
 
     Axes match the analysis: x along the link, y the section height (the load
-    direction), z the section width.
+    direction), z the section width. With link_frame=True the proximal
+    end face is at x=0 for either kernel, matching the kinematic frame.
     """
     kernel = kernel or require_kernel()
     inner_w = outer_width_m - 2.0 * wall_thickness_m
@@ -100,7 +101,8 @@ def build_solid(length_m: float, outer_width_m: float, outer_height_m: float,
         # and trimmed by the subtraction; that avoids a coincident face pair at
         # the ends, which is a classic source of invalid B-rep.
         cavity = b.Box(length * 1.1, cavity_h, cavity_w)
-        return outer - cavity
+        stock = outer - cavity
+        return stock.translate((length/2, 0, 0)) if link_frame else stock
 
     cq = kernel.module
     outer = cq.Workplane("YZ").rect(outer_h, outer_w).extrude(length)
@@ -159,10 +161,7 @@ def export_step(
     path.parent.mkdir(parents=True, exist_ok=True)
 
     solid = build_solid(length_m, outer_width_m, outer_height_m,
-                        wall_thickness_m, kernel)
-    # CadQuery extrudes from the root face. build123d centers its Box on x.
-    if link_frame and kernel.name == "build123d":
-        solid = solid.translate((length_m * METRES_TO_MM / 2, 0, 0))
+                        wall_thickness_m, kernel, link_frame=link_frame)
     volume = solid_volume_m3(solid, kernel)
     expected = analytic_volume(length_m, outer_width_m, outer_height_m,
                                wall_thickness_m)

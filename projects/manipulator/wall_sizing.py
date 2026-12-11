@@ -447,15 +447,20 @@ if __name__ == "__main__":
     parser.add_argument("--waypoints", help="JSON file mapping pose names to six joint angles in radians")
     parser.add_argument("--export-selected", metavar="NEW_DIR",
                         help="Write nominal upper/forearm STEP solids and arm URDF for the qualifying selection")
+    parser.add_argument("--export-pose-rad", metavar="ANGLE", nargs=6, type=float,
+                        help="Also export posed assembly STEP at J1 through J6 angles in radians")
     args = parser.parse_args()
     try:
         if args.waypoints:
             args.waypoints = load_waypoints(args.waypoints)
         export_directory = vars(args).pop("export_selected")
+        pose = vars(args).pop("export_pose_rad")
+        if pose is not None and not export_directory:
+            parser.error("--export-pose-rad requires --export-selected")
         report = select_walls(**vars(args))
         if export_directory:
             from .wall_export import export_selected
-            export_selected(report["selected"], export_directory)
+            export_selected(report["selected"], export_directory, pose_rad=pose)
             report["export_directory"] = export_directory
         print(json.dumps(report, indent=2, allow_nan=False))
     except (OSError, ValueError, OverflowError, ModuleNotFoundError) as exc:

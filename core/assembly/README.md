@@ -1233,3 +1233,20 @@ before the export directory is published. The readback appears under
 
 The measured transverse center coordinates and off-diagonal inertia terms are
 zero to numerical precision. The mass integral assumes uniform material density.
+
+### Exporting the selected arm at a joint pose
+
+Add `--export-pose-rad .3 .4 -.8 .2 .5 -.3` to the wall selection command above,
+using a new export directory. Angles are in radians, in J1 through J6 order.
+The option adds `posed_arm.step`, a six-solid compound of the nominal hollow
+link stock in the base coordinate frame. The chosen pose must satisfy every
+joint travel limit. This is a geometry export. For load qualification at the
+same angles, include that pose in the selection's `--waypoints` file.
+
+For the 4/3 mm example the measured upper-arm center is (84.930, 187.586,
+−26.272) mm and the forearm center is (242.656, 192.956, −75.062) mm. The
+kinematic tool point is (543.286, 144.047, −152.006) mm. The exporter reads the
+assembly STEP back and matches all six solids to their expected world-frame
+mass, center and rotated centroidal inertia. The manifest records the joint
+angles, measured centers and calculated tool point. The compound contains the
+link stock only. Actuators, fitted hardware and payload require their own solids.

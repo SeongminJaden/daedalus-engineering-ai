@@ -8,27 +8,36 @@ import xml.etree.ElementTree as ET
 
 import numpy as np
 
+from core.assembly.kinematics import forward_kinematics
 from core.assembly.urdf import assembly_to_urdf
 from core.materials import get_material
+from geometry.cad_export.assembly import export_assembly_step
 from geometry.cad_export.hollow_rect import export_step, import_step
 from geometry.cad_export.kernel import require_kernel
+from physics.dynamics.inertia import link_inertia
 from .arm import build_arm, starting_sections
 
 
-def _check_mass_properties(step, inertial, density, kernel):
-    """Integrate the re-imported millimetre STEP in its link frame."""
+def _mass_properties(shape, density):
+    """Convert OpenCascade integrals in mm to mass, center and centroidal inertia in SI."""
     from OCP.BRepGProp import BRepGProp
     from OCP.GProp import GProp_GProps
 
-    part = import_step(step, kernel)
-    shape = part.wrapped if kernel.name == "build123d" else part.val().wrapped
     props = GProp_GProps()
     BRepGProp.VolumeProperties_s(shape, props)
     mass = props.Mass() * density * 1e-9
     center = np.asarray(props.CentreOfMass().Coord()) * 1e-3
     tensor = props.MatrixOfInertia()
+    inertia = np.array([[tensor.Value(r+1, c+1) for c in range(3)] for r in range(3)]) * density * 1e-15
+    return mass, center, inertia
+
+
+def _check_mass_properties(step, inertial, density, kernel):
+    part = import_step(step, kernel)
+    shape = part.wrapped if kernel.name == "build123d" else part.val().wrapped
+    mass, center, inertia = _mass_properties(shape, density)
     axes = "xyz"
-    moments = {f"i{axes[r]}{axes[c]}": tensor.Value(r+1, c+1) * density * 1e-15
+    moments = {f"i{axes[r]}{axes[c]}": inertia[r, c]
                for r in range(3) for c in range(r, 3)}
     origin = inertial.find("origin")
     if any(float(v) != 0 for v in origin.get("rpy").split()):
@@ -43,7 +52,36 @@ def _check_mass_properties(step, inertial, density, kernel):
     return dict(mass_kg=mass, center_of_mass_link_m=center.tolist(), centroidal_inertia_kg_m2=moments)
 
 
-def export_selected(selected, directory):
+def _posed_step(bundle, arm, q, density, kernel):
+    path = bundle / "posed_arm.step"
+    export_assembly_step(arm, q, density, path, kernel=kernel)
+    imported = import_step(path, kernel)
+    solids = imported.solids() if kernel.name == "build123d" else imported.solids().vals()
+    if len(solids) != len(arm.links):
+        raise ValueError("Posed STEP solid count differs from the assembly")
+    measured = [_mass_properties(s.wrapped, density) for s in solids]
+    pose = forward_kinematics(arm, q)
+    centers = {}
+    for link in arm.links:
+        transform = pose.link_transforms[link.name]
+        rotation = transform[:3, :3]
+        center = transform[:3, 3] + rotation @ link.com_local()
+        inertia = rotation @ link_inertia(link, density) @ rotation.T
+        # STEP readers may reorder solids. Match by mass, placement and tensor.
+        for i, (mass, observed, tensor) in enumerate(measured):
+            if (math.isclose(mass, link.mass_kg(density), rel_tol=1e-8)
+                    and np.allclose(observed, center, atol=1e-9, rtol=0)
+                    and np.allclose(tensor, inertia, atol=1e-12, rtol=1e-8)):
+                centers[link.name] = observed.tolist()
+                measured.pop(i)
+                break
+        else:
+            raise ValueError(f"Posed STEP placement or inertia differs for {link.name}")
+    return dict(file=path.name, joints_rad=dict(zip((j.name for j in arm.actuated_joints()), q)),
+                center_of_mass_world_m=centers, tool_position_world_m=pose.tool_position().tolist())
+
+
+def export_selected(selected, directory, *, pose_rad=None):
     """Publish a new bundle after both solids and the URDF have been written."""
     if selected is None or not selected["passes"]:
         raise ValueError("No qualifying wall pair to export")
@@ -58,6 +96,10 @@ def export_selected(selected, directory):
     density = get_material(arm.material_id).density_kg_m3
     if not math.isclose(arm.total_mass_kg(density), selected["arm_link_mass_kg"], rel_tol=1e-10):
         raise ValueError("Nominal assembly mass differs from the selected candidate")
+    if pose_rad is not None:
+        pose_rad = np.asarray(pose_rad, dtype=float)
+        if pose_rad.shape != (arm.dof,) or not np.isfinite(pose_rad).all() or not arm.within_limits(pose_rad, tol=0):
+            raise ValueError("Export pose must specify six finite joint angles within the joint limits")
     kernel = require_kernel()
     dest.parent.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(dir=dest.parent) as temporary:
@@ -82,6 +124,8 @@ def export_selected(selected, directory):
                                     mass_kg=solid.mass_kg, volume_m3=solid.volume_m3, step_readback=measured)
         manifest = dict(geometry="nominal tube stock", urdf="arm.urdf", material=arm.material_id,
                         density_kg_m3=density, arm_link_mass_kg=arm.total_mass_kg(density), parts=parts)
+        if pose_rad is not None:
+            manifest["posed_assembly"] = _posed_step(bundle, arm, pose_rad, density, kernel)
         (bundle / "manifest.json").write_text(json.dumps(manifest, indent=2, allow_nan=False) + "\n")
         bundle.rename(dest)
     return manifest

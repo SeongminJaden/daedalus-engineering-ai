@@ -94,7 +94,7 @@ def export_assembly_step(
         section = link.genome.section
         solid = build_solid(link.length_m, section.outer_width_m,
                             section.outer_height_m, section.wall_thickness_m,
-                            kernel)
+                            kernel, link_frame=True)
         expected = analytic_volume(link.length_m, section.outer_width_m,
                                    section.outer_height_m,
                                    section.wall_thickness_m)

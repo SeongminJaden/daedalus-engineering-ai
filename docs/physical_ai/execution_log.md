@@ -5242,3 +5242,21 @@ Run `python -m scripts.measure_pin_inspection_offset artifacts/beta/complex-work
 [Registered depth results](workcell-web-400-pin-registration.json).
 The authenticated report page showed eleven New reports, eleven empty
 reply fields and 55 credits. No new WEB job or manual report was filed.
+
+### Robot design · selected stock at a specified joint pose
+
+The selected-design bundle can include a six-solid assembly STEP posed
+in the robot base frame. Export now explicitly anchors link stock at
+each proximal joint before applying the forward-kinematic transform.
+For the 4 / 3 mm example at (0.3, 0.4, −0.8, 0.2, 0.5, −0.3) rad, STEP
+readback matched all six solids by mass, world centre and rotated
+centroidal inertia. The kinematic tool point is (543.286, 144.047,
+−152.006) mm. Geometry export at this pose does not establish its load
+capacity. [Command and coordinate conventions](../../core/assembly/README.md#exporting-the-selected-arm-at-a-joint-pose).
+
+We also ran the 4 / 3 mm pair at those exact angles as a single waypoint,
+using the documented 3 kg payload, 0.5 kg tool and 0.2 mm wall undersize.
+Across the four wall endpoints the maximum root normal stress was
+1.23045 MPa and the largest tool bending displacement was 47.991 µm.
+All four met the example's static torque ratings, 1.32 MPa stress
+allowance and 60 µm displacement allowance.

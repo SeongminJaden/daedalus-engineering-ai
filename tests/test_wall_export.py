@@ -1,5 +1,6 @@
 """Read back the artifacts supplied to CAD and simulation consumers."""
 import json
+import math
 import subprocess
 import sys
 import xml.etree.ElementTree as ET
@@ -21,7 +22,7 @@ def test_wall_export_cli_matches_nominal_geometry_and_simulation_mass(tmp_path):
         "--forearm-walls-m", ".003", "--wall-undersize-m", ".0002", ".0002",
         "--limits-nm", "10", "32", "21", "5", "8", "5", "--target-kg", "3", "--tool-mass-kg", ".5",
         "--tool-com-m", ".08", ".04", "0", "--stress-limit-pa", "1320000", "--tool-limit-m", ".000060",
-        "--export-selected", str(dest)])
+        "--export-selected", str(dest), "--export-pose-rad", ".3", ".4", "-.8", ".2", ".5", "-.3"])
     chosen = json.loads(result)["selected"]
     doc = json.loads((dest / "manifest.json").read_text())
     urdf = ET.parse(dest / doc["urdf"])
@@ -48,6 +49,12 @@ def test_wall_export_cli_matches_nominal_geometry_and_simulation_mass(tmp_path):
         inertial.find("origin").set("xyz", "0 0 0")
         with pytest.raises(ValueError, match="center of mass"):
             _check_mass_properties(dest / part["file"], inertial, doc["density_kg_m3"], kernel)
+    posed = doc["posed_assembly"]
+    assert (dest / posed["file"]).is_file() and len(posed["center_of_mass_world_m"]) == 6
+    # Shoulder is 150 mm above the base. J1 rotates about y, J2 about local z.
+    half = doc["parts"]["upper_arm"]["length_m"] / 2
+    expected = [half*math.cos(.4)*math.cos(.3), .15+half*math.sin(.4), -half*math.cos(.4)*math.sin(.3)]
+    assert posed["center_of_mass_world_m"]["upper_arm"] == pytest.approx(expected, abs=1e-9)
     moving = [joint.find("child").get("link") for joint in urdf.findall("joint") if joint.get("type") == "revolute"]
     masses = [float(urdf.find(f".//link[@name='{name}']/inertial/mass").get("value")) for name in moving]
     assert len(masses) == 6 and sum(masses) == pytest.approx(chosen["arm_link_mass_kg"])
@@ -64,3 +71,11 @@ def test_no_candidate_and_stale_mass_leave_no_bundle(tmp_path):
     dest.mkdir()
     with pytest.raises(FileExistsError):
         export_selected(stale, dest)
+
+
+@pytest.mark.parametrize("pose", [[0]*5, [0]*5+[float("nan")], [10]*6])
+def test_invalid_assembly_export_pose_leaves_no_output(tmp_path, pose):
+    selected = dict(passes=True, upper_wall_m=.004, forearm_wall_m=.003, arm_link_mass_kg=1.950296981538461)
+    with pytest.raises(ValueError, match="joint angles"):
+        export_selected(selected, tmp_path / "arm", pose_rad=pose)
+    assert not (tmp_path / "arm").exists()
