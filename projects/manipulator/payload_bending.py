@@ -28,6 +28,54 @@ def _cantilever(link, distal_force, distal_moment, own_weight, modulus):
     return root_stress, np.array([0., dy, dz]), np.array([0., ry, rz])
 
 
+def stiffness_scale_interval(bending, compliance, limit_m):
+    """Intersect ||b + j / scale|| <= limit_m for finite positive scales."""
+    if not math.isfinite(limit_m) or limit_m < 0:
+        raise ValueError("Expected a finite nonnegative tool displacement limit in metres")
+    if not bending or bending.keys() != compliance.keys():
+        raise ValueError("Expected matching nonempty pose sets")
+    lower, upper = 0., math.inf  # Reciprocal stiffness scale.
+    limiting_min = limiting_max = None
+
+    def infeasible(reason, pose):
+        return dict(feasible=False, reason=reason, pose=pose, min_scale=None, max_scale=None,
+                    min_scale_pose=limiting_min, max_scale_pose=limiting_max)
+
+    for pose in bending:
+        b = np.asarray(bending[pose]["total_world_m"], dtype=float)
+        j = np.asarray(compliance[pose]["joints_world_m"], dtype=float)
+        if any(v.shape != (3,) or not np.isfinite(v).all() for v in (b, j)):
+            raise ValueError(f"Invalid displacement vector at {pose!r}")
+        size = math.hypot(*j)
+        bend = math.hypot(*b)
+        if size == 0:
+            if bend > limit_m:
+                return infeasible("tube bending exceeds limit with zero joint translation", pose)
+            continue
+        # Intersect the line of possible displacements with the tolerance sphere.
+        direction = j / size
+        centre = -float(b @ direction)
+        perpendicular = math.hypot(*np.cross(b, direction))
+        if perpendicular > limit_m:
+            return infeasible("perpendicular displacement exceeds limit", pose)
+        half = math.sqrt(limit_m - perpendicular) * math.sqrt(limit_m + perpendicular)
+        near, far = centre - half, centre + half
+        # Use the product of the roots when near-equal terms are subtracted.
+        if half and centre > 0:
+            near = (bend - limit_m) * ((bend + limit_m) / far)
+        elif half and centre < 0:
+            far = (bend - limit_m) * ((bend + limit_m) / near)
+        if near / size > lower:
+            lower, limiting_max = near / size, pose
+        if far / size < upper:
+            upper, limiting_min = far / size, pose
+        if upper <= 0 or lower > upper:
+            return infeasible("no common finite positive stiffness scale", pose)
+    return dict(feasible=True, min_scale=1 / upper,
+                max_scale=1 / lower if lower else None,
+                min_scale_pose=limiting_min, max_scale_pose=limiting_max)
+
+
 def beam_response(arm, poses, material, target_kg, tool_mass_kg, tool_com_m,
                   joint_stiffness_nm_rad=None):
     """Sample gravity loads in the six-axis arm using its rigid forward kinematics."""

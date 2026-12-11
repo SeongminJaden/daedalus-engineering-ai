@@ -218,3 +218,70 @@ def test_joint_displacement_matches_forward_pose_difference_and_scaling():
 def test_joint_compliance_requires_six_positive_finite_values(k):
     with pytest.raises(ValueError):
         screen(LIMITS, joint_stiffness_nm_rad=k)
+
+
+def _scales(pairs, radius):
+    from projects.manipulator.payload_bending import stiffness_scale_interval
+    bending = {pose: {"total_world_m": b} for pose, (b, j) in pairs.items()}
+    joints = {pose: {"joints_world_m": j} for pose, (b, j) in pairs.items()}
+    return stiffness_scale_interval(bending, joints, radius)
+
+
+def test_stiffness_sizing_intersects_both_cancelling_and_reinforcing_poses():
+    # A: |2 - 3/s| <= 1 gives 1 <= s <= 3.
+    # B: |1.5/s| <= 1 gives s >= 1.5.
+    pairs = {"a": ([2, 0, 0], [-3, 0, 0]), "b": ([0, 0, 0], [0, 1.5, 0])}
+    r = _scales(pairs, 1.)
+    assert r["feasible"]
+    assert r["min_scale"] == pytest.approx(1.5)
+    assert r["max_scale"] == pytest.approx(3.)
+    assert (r["min_scale_pose"], r["max_scale_pose"]) == ("b", "a")
+    pairs["b"] = ([0, 0, 0], [0, 4, 0])
+    assert not _scales(pairs, 1.)["feasible"]
+
+
+def test_stiffness_sizing_oblique_and_tangent_vectors():
+    # At s=1, the parallel components cancel and the perpendicular distance is 3.
+    pairs = {"a": ([4, 3, 0], [-4, 0, 0])}
+    tangent = _scales(pairs, 3.)
+    assert tangent["min_scale"] == tangent["max_scale"] == 1.
+    import math
+    r = _scales(pairs, math.sqrt(13.))
+    assert r["min_scale"] == pytest.approx(2 / 3)
+    assert r["max_scale"] == pytest.approx(2.)
+    assert not _scales(pairs, 2.9)["feasible"]
+
+
+def test_zero_joint_translation_and_unattainable_rigid_limit():
+    zero = {"a": ([1, 0, 0], [0, 0, 0])}
+    r = _scales(zero, 1.)
+    assert r["feasible"] and r["min_scale"] == 0 and r["max_scale"] is None
+    assert not _scales(zero, .9)["feasible"]
+    assert not _scales({"a": ([1, 0, 0], [1, 0, 0])}, 1.)["feasible"]
+    assert _scales({"a": ([1, 0, 0], [-1, 0, 0])}, 0.)["min_scale"] == 1.
+
+
+def test_real_arm_stiffness_sizing_replays_in_forward_model():
+    k = [20000, 40000, 30000, 15000, 15000, 10000]
+    limit = .0005
+    report = screen(LIMITS, **TOOL, section_overrides={"forearm": THIN},
+                    joint_stiffness_nm_rad=k, tool_displacement_limit_m=limit)
+    for design, factor in (("baseline", 1.42990500635), ("candidate", 1.44903882550)):
+        sizing = report[design]["stiffness_sizing"]
+        assert sizing["min_scale"] == pytest.approx(factor)
+        assert sizing["max_scale"] is None and sizing["min_scale_pose"] == "extended"
+        rates = list(sizing["stiffness_at_min_scale_nm_rad"].values())
+        peak = screen(LIMITS, **TOOL, section_overrides={"forearm": THIN},
+                      joint_stiffness_nm_rad=rates)[design]["tool_with_joint_compliance"]["peak_m"]
+        assert peak == pytest.approx(limit, rel=1e-10)
+
+
+@pytest.mark.parametrize("limit", [-.1, nan, inf])
+def test_stiffness_sizing_rejects_invalid_limit(limit):
+    with pytest.raises(ValueError, match="displacement"):
+        _scales({"a": ([0, 0, 0], [1, 0, 0])}, limit)
+
+
+def test_stiffness_sizing_requires_reference_springs():
+    with pytest.raises(ValueError, match="stiffness"):
+        screen(LIMITS, tool_displacement_limit_m=.0005)

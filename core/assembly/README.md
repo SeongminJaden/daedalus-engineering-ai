@@ -326,3 +326,33 @@ two competing effects at full reach. Removing 191 g from the forearm reduces
 joint-induced sag from 648.585 to 638.742 µm. Tube bending increases from
 46.414 to 59.196 µm. Together these give 697.938 µm of downward displacement
 for the thin forearm, an increase of only 2.939 µm for these spring rates.
+
+### Size joint stiffness for a displacement limit
+
+Add `--tool-displacement-limit-m 0.0005` to the preceding stiffness
+example to impose a 0.500 mm tool-position tolerance across the supplied
+poses. Daedalus varies all six reference spring rates by the same positive
+factor s. The torque check and the displacement check remain independent.
+
+For each pose let **b** be the world displacement from bending and **j**
+the joint contribution at the reference stiffnesses. The admissible
+values satisfy `‖b + j / s‖ ≤ limit`. In the variable `u = 1/s`, this
+intersects a line with the tolerance sphere. The common interval is the
+intersection across all sampled poses. The solution preserves cancellation
+between the two vectors. For example, a 2 mm bending displacement and
+an opposing 3 mm joint displacement admit factors from 1 through 3 for
+a 1 mm tolerance. Increasing stiffness beyond 3 exceeds that tolerance.
+
+| Upper arm / forearm walls (mm) | Minimum common factor | Required shoulder stiffness (N·m/rad) | Limiting pose |
+| --- | ---: | ---: | --- |
+| 4 / 4 | 1.429905 | 57,196.20 | Extended |
+| 4 / 2 | 1.449039 | 57,961.55 | Extended |
+
+Using the unrounded minimum spring rates in the forward calculation
+returned 0.500 mm in each design. Under `stiffness_sizing`, a feasible
+result includes both interval bounds and their limiting poses. A null
+maximum denotes an unbounded upper interval. If all poses allow every
+positive factor, the lower bound is zero and no minimum positive rate
+is attained. An infeasible result indicates that no finite positive
+common scaling meets the supplied tolerance. The spring model and
+first-order displacement assumptions still apply.

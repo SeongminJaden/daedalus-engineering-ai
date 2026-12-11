@@ -8,7 +8,7 @@ from pathlib import Path
 from core.assembly import static_payload_envelope
 from core.materials import get_material
 from .arm import Section, build_arm, starting_sections, stretched_pose
-from .payload_bending import beam_response
+from .payload_bending import beam_response, stiffness_scale_interval
 from .spec import SPEC
 
 
@@ -96,8 +96,11 @@ def _parse_sections(rows):
 
 def screen(limits_nm, target_kg=SPEC.payload_kg, margin=SPEC.torque_margin, *,
            tool_mass_kg=0.0, tool_com_m=(0.0, 0.0, 0.0),
-           waypoints=None, interior_samples=0, section_overrides=None, joint_stiffness_nm_rad=None):
+           waypoints=None, interior_samples=0, section_overrides=None, joint_stiffness_nm_rad=None,
+           tool_displacement_limit_m=None):
     """Screen the reference arm and optionally one combination of link sections."""
+    if tool_displacement_limit_m is not None and joint_stiffness_nm_rad is None:
+        raise ValueError("Provide joint stiffnesses to size against a displacement limit")
     sections = starting_sections()
     arm = build_arm(sections)
     names = [joint.name for joint in arm.actuated_joints()]
@@ -117,6 +120,15 @@ def screen(limits_nm, target_kg=SPEC.payload_kg, margin=SPEC.torque_margin, *,
         if section_overrides is not None or joint_stiffness_nm_rad is not None:
             record.update(beam_response(design, poses, material, target_kg, tool_mass_kg, tool_com_m,
                                         joint_stiffness_nm_rad))
+        if tool_displacement_limit_m is not None:
+            sizing = stiffness_scale_interval(record["tool_bending"]["poses"],
+                                             record["tool_with_joint_compliance"]["poses"],
+                                             tool_displacement_limit_m)
+            factor = sizing["min_scale"]
+            sizing["stiffness_at_min_scale_nm_rad"] = (
+                {name: k * factor for name, k in zip(names, joint_stiffness_nm_rad)}
+                if factor is not None and factor > 0 else None)
+            record["stiffness_sizing"] = sizing
         return record
 
     analysis = "static gravity at two poses" if len(poses) == 2 else "static gravity at sampled poses"
@@ -125,6 +137,8 @@ def screen(limits_nm, target_kg=SPEC.payload_kg, margin=SPEC.torque_margin, *,
                   margin=margin, limits_nm=limits, poses_rad=poses)
     if joint_stiffness_nm_rad is not None:
         report["joint_stiffness_nm_rad"] = dict(zip(names, joint_stiffness_nm_rad, strict=True))
+    if tool_displacement_limit_m is not None:
+        report["tool_displacement_limit_m"] = tool_displacement_limit_m
     if section_overrides is None:
         return {**report, **evaluate(arm)}
 
@@ -160,6 +174,8 @@ if __name__ == "__main__":
                         help="Replace one hollow section in the candidate, repeat for other links")
     parser.add_argument("--joint-stiffness-nm-rad", nargs=6, type=float, metavar="K",
                         help="Positive output torsional stiffness in N m/rad for J1 through J6")
+    parser.add_argument("--tool-displacement-limit-m", type=float,
+                        help="Size a common factor for the six stiffnesses across sampled poses")
     args = parser.parse_args()
     try:
         waypoints = load_waypoints(args.waypoints) if args.waypoints else None
@@ -167,6 +183,7 @@ if __name__ == "__main__":
                         waypoints=waypoints, interior_samples=args.interior_samples,
                         section_overrides=_parse_sections(args.compare_section),
                         joint_stiffness_nm_rad=args.joint_stiffness_nm_rad,
+                        tool_displacement_limit_m=args.tool_displacement_limit_m,
                         tool_mass_kg=args.tool_mass_kg, tool_com_m=args.tool_com_m)
         print(json.dumps(result, indent=2, allow_nan=False))
     except (OSError, ValueError, OverflowError, RecursionError) as exc:
