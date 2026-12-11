@@ -10,9 +10,10 @@ import trimesh
 from scripts.compare_bushing_triangle_counts import preserve_profile
 from scripts.measure_bushing_probe_tilt import bushings
 from scripts.measure_workcell_bores import measure
+from scripts.select_clearance_mesh import minimum_radius
 
 
-def compare(source, mixed, isolated, *, recenter=False):
+def compare(source, mixed, isolated, *, recenter=False, full_depth=False):
     digest = hashlib.sha256(source.read_bytes()).hexdigest()
     if digest != "6545ebe344f24aa4ec8674245e9aa051c92cdf354dd0d0783d65c48933ab528c":
         raise ValueError("Expected the frozen job 415 source")
@@ -52,6 +53,13 @@ def compare(source, mixed, isolated, *, recenter=False):
                     break
             rows[label]["translated_axis"] = dict(pin_outcome=result["outcome"], feasible_radius_mm=lower,
                                                   upper_radius_mm=upper, feasible_offset_xz_mm=offset)
+        if full_depth:
+            projected = mesh.triangles[:, :, [0, 2]] - center
+            radius_mm = 1000*minimum_radius(projected)
+            rows[label]["full_depth_fixed_radial_clearance_um"] = 1000*(radius_mm-pin_radius_mm)
+            if recenter:
+                translated_radius_mm = 1000*minimum_radius(projected-np.asarray(offset)/1000)
+                rows[label]["full_depth_at_section_witness_clearance_um"] = 1000*(translated_radius_mm-pin_radius_mm)
     return dict(sha256={p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in (source, mixed, isolated)},
                 pin_diameter_mm=2*pin_radius_mm, axis_xz_m=center.tolist(), results=rows)
 
@@ -61,5 +69,6 @@ if __name__ == "__main__":
     for field in ("source", "mixed", "isolated"):
         parser.add_argument(field, type=Path)
     parser.add_argument("--recenter", action="store_true", help="Search for one lateral offset across all three sections")
+    parser.add_argument("--full-depth", action="store_true", help="Measure the cylinder against all projected mesh faces")
     args = parser.parse_args()
-    print(json.dumps(compare(args.source, args.mixed, args.isolated, recenter=args.recenter), indent=2))
+    print(json.dumps(compare(args.source, args.mixed, args.isolated, recenter=args.recenter, full_depth=args.full_depth), indent=2))

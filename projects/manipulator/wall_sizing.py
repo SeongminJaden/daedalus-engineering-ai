@@ -355,6 +355,28 @@ def _stock_holding_requirements(stock, target, reserve, ratings, holding_rating_
     return peaks
 
 
+def _screen_holding_catalog(candidates, common, joint_names):
+    ratings = {}
+    for joint, value in candidates:
+        if joint not in joint_names:
+            raise ValueError(f"Unknown output rating catalog joint: {joint}")
+        if isinstance(value, bool):
+            raise ValueError("Catalog output ratings must be positive finite torques")
+        rating = float(value)
+        if not math.isfinite(rating) or rating <= 0:
+            raise ValueError("Catalog output ratings must be positive finite torques")
+        ratings.setdefault(joint, set()).add(rating)
+    result = {}
+    for joint, values in ratings.items():
+        ordered = sorted(values)
+        requirement = common.get(joint)
+        minimum = None if requirement is None else requirement["minimum_rating_for_reserve_nm"]
+        selected = None if minimum is None else next((v for v in ordered if v >= minimum), None)
+        result[joint] = dict(candidate_ratings_nm=ordered, required_rating_nm=minimum, selected_rating_nm=selected,
+                             shortfall_nm=None if minimum is None else max(0., minimum-ordered[-1]))
+    return result
+
+
 def _frontier_holding_torques(frontier, requirements):
     """Compare margin-adjusted peak holding requirements against the lightest frontier stock."""
     reference = None
@@ -466,8 +488,10 @@ def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, 
                  column_compressive_yield_pa=None, plate_buckling_k=None, plate_proportional_limit_pa=None, plate_min_factor=1.,
                  include_joint_requirements=False, report_holding_torques=False, required_reserve_kg=0., link_mass_budget_kg=None,
                  selection_objective="min-mass", min_stress_displacement_headroom=0., compare_frontier_torques=False,
-                 holding_rating_reserve=None):
+                 holding_rating_reserve=None, holding_rating_candidates=None):
     """Compare catalog pairs at fixed outer dimensions, payload, tool and sampled poses."""
+    if holding_rating_candidates and holding_rating_reserve is None:
+        holding_rating_reserve = 0.
     if holding_rating_reserve is not None:
         if (isinstance(holding_rating_reserve, bool) or not math.isfinite(holding_rating_reserve)
                 or not 0 <= holding_rating_reserve < 1):
@@ -967,6 +991,9 @@ def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, 
                     if joint not in joints or entry["required_nm"] > joints[joint]["required_nm"]:
                         joints[joint] = dict(**entry, nominal_upper_wall_m=gauge[0], nominal_forearm_wall_m=gauge[1])
             report["common_holding_ratings_all_eligible"] = dict(stock_count=len(qualified), joints=joints)
+            if holding_rating_candidates:
+                report["holding_rating_catalog"] = _screen_holding_catalog(
+                    holding_rating_candidates, joints, report["torque_limits_nm"])
     report["mass_common_headroom_upgrades"] = _frontier_upgrades(report["mass_common_headroom_frontier"])
     if best is None:
         misses = []
@@ -1115,6 +1142,8 @@ def add_static_arguments(parser):
     parser.add_argument("--capacity-torsional-shear", action="store_true", help="Apply the torsional shear allowable across the full axial displacement payload interval")
     parser.add_argument("--capacity-root-stress", action="store_true", help="Apply root normal stress limits over the entire torque and axial-displacement payload interval")
     parser.add_argument("--beam-axial-capacity", action="store_true", help="Intersect static torque and axial-plus-bending payload intervals over actual wall endpoints")
+    parser.add_argument("--holding-rating-candidate", dest="holding_rating_candidates", action="append",
+                        nargs=2, metavar=("JOINT","OUTPUT_NM"), help="Candidate static joint output rating, repeat per value")
     parser.add_argument("--holding-rating-reserve", type=float,
                         help="Fraction of joint output rating to keep unused after the static torque margin; reports frontier sizing")
     parser.add_argument("--compare-frontier-torques", action="store_true",

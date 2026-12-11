@@ -6755,3 +6755,19 @@ set covering those three at 21 kg and 20% unused static rating needs
 204.74429 N·m at the shoulder and 138.24001 N·m at the elbow. The
 governing 1.0 / 1.2 mm stock does not lie on the structural frontier.
 [Design case](../../core/assembly/README.md#one-set-of-joint-ratings-for-all-eligible-stock).
+
+### WEB jobs 400 and 415 · full-depth nominal pin sweep
+
+Triangle projection over the complete bushing height gave signed radial
+clearances of −245.22 µm for the workcell export and −24.08 µm for the
+isolated export. The source cleared by 16.96 µm. Independent polygon
+distances reproduced the export results. Thirteen reports remained New
+without replies and the balance was 43 credits. [Full-depth method](pai-2-compression.md#full-depth-straight-pin-sweep).
+
+### Robot design · discrete actuator output rating candidates
+
+At 21 kg with a 1.38 kg link budget and 20% unused holding rating, the
+shoulder needs 204.74429 N·m. The 210 N·m candidate is the smallest
+qualifying rating from 200 and 210 N·m. The elbow needs 138.24001 N·m;
+the stronger candidate, 135 N·m, is short by 3.24001 N·m. These are
+illustrative static output ratings supplied by the user in the CLI example.

@@ -1236,3 +1236,27 @@ def test_common_holding_rating_can_be_governed_by_dominated_eligible_stock():
         assert e["minimum_rating_for_reserve_nm"] == pytest.approx(abs(signed[j])*r["torque_margin"]/.8)
     empty = select_walls(**(opts | {"min_stress_displacement_headroom":.1}))
     assert empty["mass_common_headroom_frontier"] and empty["common_holding_ratings_all_eligible"] == dict(stock_count=0,joints={})
+
+
+def test_discrete_holding_catalog_inclusive_minimum_and_missing_capacity():
+    opts = dict(upper_walls_m=[.0012],forearm_walls_m=[.0012],stress_limit_pa=21e6,
+                tool_limit_m=.001,limits_nm=[50,180,121.55,50,60,50],waypoints={"extended":[0]*6},
+                target_kg=21.,holding_rating_reserve=.2)
+    common = select_walls(**opts)["common_holding_ratings_all_eligible"]["joints"]
+    shoulder, elbow = "j2_shoulder","j3_elbow"
+    threshold = common[shoulder]["minimum_rating_for_reserve_nm"]
+    below = math.nextafter(threshold,0.)
+    catalog = [(shoulder,220.),(shoulder,threshold),(shoulder,below),(shoulder,threshold),(elbow,130.),(elbow,135.)]
+    report = select_walls(**opts,holding_rating_candidates=catalog)["holding_rating_catalog"]
+    assert report[shoulder]["candidate_ratings_nm"] == [below,threshold,220.]
+    assert report[shoulder]["selected_rating_nm"] == threshold and report[shoulder]["shortfall_nm"] == 0.
+    assert report[elbow]["selected_rating_nm"] is None
+    assert report[elbow]["shortfall_nm"] == pytest.approx(common[elbow]["minimum_rating_for_reserve_nm"] - 135.)
+    empty = select_walls(**opts,link_mass_budget_kg=0.,holding_rating_candidates=catalog)["holding_rating_catalog"]
+    assert empty[elbow]["required_rating_nm"] is None and empty[elbow]["shortfall_nm"] is None
+
+
+@pytest.mark.parametrize("candidate",[("unknown",5.),("j2_shoulder",-1.),("j2_shoulder",float("nan"))])
+def test_discrete_holding_catalog_requires_known_joint_and_finite_positive_rating(candidate):
+    with pytest.raises(ValueError, match="rating|ratings"):
+        select_walls([.0012],[.0012],1e8,.001,[1000]*6, holding_rating_candidates=[candidate])

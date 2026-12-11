@@ -1120,3 +1120,31 @@ the pin at these sections. Tilted insertion, elastic compliance and
 behavior between sampled heights are outside this test.
 [Bounds, witness centers and hashes](bushing-web-415-recenter.json).
 Reproduce with the preceding command and append `--recenter`.
+
+### Full-depth straight pin sweep
+
+For a pin translated straight along Y, project every bushing triangle
+onto XZ and measure the distance from the fixed pin axis to the nearest
+point on any projected triangle. This covers all mesh heights, including
+the entry chamfer and heights between the three sampled sections.
+Subtract the 9.98 mm pin radius to obtain signed radial clearance.
+
+| Geometry | Three-section minimum | Full-depth minimum at nominal center |
+| --- | ---: | ---: |
+| Source | +16.96 µm | +16.96 µm |
+| Local profile, 814 triangles | −28.17 µm | −28.17 µm |
+| Local profile, 2,638 triangles | +7.93 µm | +7.93 µm |
+| Job 400 workcell | −237.53 µm | −245.22 µm |
+| Job 415 isolated | −22.86 µm | −24.08 µm |
+
+The source and the finer planar control clear this straight geometric
+sweep. In both exports, the three slices underestimated maximum
+interference. At the previously reported section-based witness offsets,
+the full-depth clearances were −233.31 µm (job 400) and −22.19 µm
+(job 415). Those offsets were chosen using sections, so these latter
+values do not claim optimal centering for the full depth. This is a rigid
+mesh calculation without contact forces, tilt or hardware measurements.
+Independent polygon-to-point distances reproduced both export minima.
+
+Append `--recenter --full-depth` to the original fixed-axis command.
+[Projected and section-based distances](bushing-web-415-full-depth.json).

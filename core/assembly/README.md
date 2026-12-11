@@ -3097,3 +3097,32 @@ N·m** shoulder and **138.24001 N·m** elbow rating. The heavier 1.2 / 1.2 mm
 pair appears as an over-budget frontier alternative and is excluded from
 these common ratings. Frontier-only peak comparisons would therefore use
 a different set of geometries.
+
+#### Select discrete joint output ratings
+
+Supply `--holding-rating-candidate JOINT OUTPUT_NM` for each candidate.
+The selector chooses the smallest listed static output rating meeting the
+common requirement for every eligible stock pair. Exact equality passes.
+If all candidates fall short, `shortfall_nm` gives the additional rating
+above the strongest listed option. With no eligible stock the requirement
+and shortfall are both null. Omitting the reserve uses zero additional
+rating reserve. These options compare rating magnitudes only; the stock
+qualification still uses the supplied joint limits.
+
+```sh
+pose_file=$(mktemp)
+printf '%s\n' '{"extended":[0,0,0,0,0,0]}' > "$pose_file"
+python -m projects.manipulator.wall_sizing \
+  --upper-walls-m .001 .0012 --forearm-walls-m .001 .0012 --waypoints "$pose_file" \
+  --target-kg 20 --required-reserve-kg 1 --wall-undersize-m .0001 .0001 \
+  --limits-nm 50 180 121.55 50 60 50 --stress-limit-pa 21000000 --tool-limit-m .001 \
+  --link-mass-budget-kg 1.38 --holding-rating-reserve .20 \
+  --holding-rating-candidate j2_shoulder 200 --holding-rating-candidate j2_shoulder 210 \
+  --holding-rating-candidate j3_elbow 130 --holding-rating-candidate j3_elbow 135 |
+  python -c 'import json,sys; print(json.load(sys.stdin)["holding_rating_catalog"])'
+rm "$pose_file"
+```
+
+The shoulder requires 204.74429 N·m, so the catalog selects **210 N·m**.
+The elbow requires 138.24001 N·m; its strongest option, 135 N·m, falls
+short by **3.24001 N·m**.
