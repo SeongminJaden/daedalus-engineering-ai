@@ -4050,3 +4050,28 @@ UV bounds, so the 10 px result cannot directly predict its behaviour.
 Next compare fixed-size textures at controlled subtexel shifts. No new
 upload was made. All nine reports remained New with no reply and the
 monthly balance was 61 credits.
+
+## Horizontal sampling phase after job 402 — 2026-12-11 KST
+
+The [phase sweep](marker-phase-001.json) kept the marker texture at
+10 × 10 texels. Before BOX downsampling we shifted the 160 px raster
+horizontally by −8 to +8 pixels in increments of two, wrapping the white
+border. Adding the same normalized offset to the U coordinates kept
+the intended marker location fixed. Run
+`python scripts/marker_density_control.py restored.glb controls --phase`
+and use the job 400 overhead camera on each output.
+
+| Shift (texels) | −0.5 | −0.375 | −0.25 | −0.125 | 0 | +0.125 | +0.25 | +0.375 | +0.5 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| ID 17 retained out of four | 0 | 0 | 1 | 4 | 4 | 2 | 0 | 0 | 0 |
+
+We checked decoded geometry and UV offsets for all nine files. Zero
+shift reproduced the earlier 10 px GLB and detection record exactly.
+All eight original density controls reproduced their hashes. These
+54 CPU-rendered views show sensitivity to sampling alignment at one
+texture size. The asymmetry across signs is specific to this marker,
+camera and decoder. It does not identify the WEB sampler.
+
+The next comparison should use the measured UV footprint of job 402
+to separate filtering from atlas allocation. No credits were used.
+All nine WEB reports remained New without replies. The balance was 61.

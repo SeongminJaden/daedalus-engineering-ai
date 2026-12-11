@@ -1,0 +1,162 @@
+{
+  "source_job": 402,
+  "restored_sha256": "7e4f93752f45666cb2e3bab42d2f3ca17756a34662a247908d9a3e7d3ec11ccc",
+  "texture_width_px": 10,
+  "filter": "BOX",
+  "records": [
+    {
+      "horizontal_shift_texels": -0.5,
+      "sha256": "5dfce05dff9145bf4a49a0b344edb05417c5e8b2f48a7fffb49b477406b4ac72",
+      "ids_by_nominal_width_px": {
+        "128": [],
+        "64": [],
+        "48": [],
+        "32": [],
+        "24": [],
+        "16": []
+      },
+      "eligible": 4,
+      "retained": 0
+    },
+    {
+      "horizontal_shift_texels": -0.375,
+      "sha256": "aaa53b8af7059d90eec9a90072d186b1047c03692a7e4ccab8e89dd270560999",
+      "ids_by_nominal_width_px": {
+        "128": [],
+        "64": [],
+        "48": [],
+        "32": [],
+        "24": [],
+        "16": []
+      },
+      "eligible": 4,
+      "retained": 0
+    },
+    {
+      "horizontal_shift_texels": -0.25,
+      "sha256": "14ec99b49fbd30579f88392faadc55ca0bdec949368ac0a89b830e7cf72fbac2",
+      "ids_by_nominal_width_px": {
+        "128": [],
+        "64": [
+          17
+        ],
+        "48": [],
+        "32": [],
+        "24": [],
+        "16": []
+      },
+      "eligible": 4,
+      "retained": 1
+    },
+    {
+      "horizontal_shift_texels": -0.125,
+      "sha256": "b486bdc0b1939afc9d6c5efe7ad89fac0cc5d4bec523ee2883fa0f3ef41e92b1",
+      "ids_by_nominal_width_px": {
+        "128": [
+          17
+        ],
+        "64": [
+          17
+        ],
+        "48": [
+          17
+        ],
+        "32": [
+          17
+        ],
+        "24": [],
+        "16": []
+      },
+      "eligible": 4,
+      "retained": 4
+    },
+    {
+      "horizontal_shift_texels": 0.0,
+      "sha256": "4a3efed5ccdba73c9d6f7c022b3290b0e5ee2f418b50a3ac9af0596502d2dc0b",
+      "ids_by_nominal_width_px": {
+        "128": [
+          17
+        ],
+        "64": [
+          17
+        ],
+        "48": [
+          17
+        ],
+        "32": [
+          17
+        ],
+        "24": [],
+        "16": [
+          17
+        ]
+      },
+      "eligible": 4,
+      "retained": 4
+    },
+    {
+      "horizontal_shift_texels": 0.125,
+      "sha256": "c27880c76107abaa083682f46b197091eb3e01024424cdccf4e3b5f7fb3b92bb",
+      "ids_by_nominal_width_px": {
+        "128": [
+          17
+        ],
+        "64": [
+          17
+        ],
+        "48": [],
+        "32": [],
+        "24": [
+          17
+        ],
+        "16": [
+          17
+        ]
+      },
+      "eligible": 4,
+      "retained": 2
+    },
+    {
+      "horizontal_shift_texels": 0.25,
+      "sha256": "9ab4f14185a4dd4e53ca7731a13208af92aea237efbdaf0eb487515e03c753c0",
+      "ids_by_nominal_width_px": {
+        "128": [],
+        "64": [],
+        "48": [],
+        "32": [],
+        "24": [],
+        "16": []
+      },
+      "eligible": 4,
+      "retained": 0
+    },
+    {
+      "horizontal_shift_texels": 0.375,
+      "sha256": "9736a83817fc475898a8247ebd8cb346c94fae2aab8ba12516b49a40474358fd",
+      "ids_by_nominal_width_px": {
+        "128": [],
+        "64": [],
+        "48": [],
+        "32": [],
+        "24": [],
+        "16": []
+      },
+      "eligible": 4,
+      "retained": 0
+    },
+    {
+      "horizontal_shift_texels": 0.5,
+      "sha256": "b4c0040ed22aaa1bb7fbc4ff3b7f8e2c2aa162fe86f3efd665070bee5f5f4bc6",
+      "ids_by_nominal_width_px": {
+        "128": [],
+        "64": [],
+        "48": [],
+        "32": [],
+        "24": [],
+        "16": []
+      },
+      "eligible": 4,
+      "retained": 0
+    }
+  ]
+}
