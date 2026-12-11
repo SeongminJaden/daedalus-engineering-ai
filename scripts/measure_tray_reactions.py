@@ -27,7 +27,23 @@ def compare(rows):
             proxy = pair[asset][key]
             result.append(dict(node=name, asset=asset, proxy=key, sha256=pair[asset]["sha256"],
                                reactions_per_source_weight=reactions(proxy, source["volume_mm3"], supports)))
-    return dict(job=400, support_z_mm=supports, rows=result)
+    # A translation d of both supports keeps both reactions nonnegative
+    # exactly when low+d <= centroid_z <= high+d.
+    for row in result:
+        proxy = by_node[row["node"]][row["asset"]][row["proxy"]]
+        z = proxy["centroid_mm"][2]
+        row["support_translation_interval_mm"] = [z-supports[1], z-supports[0]]
+    intervals = {}
+    for asset, key in (("source", "whole_convex_proxy"), ("export", "whole_convex_proxy"),
+                       ("export", "largest_convex_proxy")):
+        selected = [r for r in result if r["asset"] == asset and r["proxy"] == key]
+        lower = max(selected, key=lambda r: r["support_translation_interval_mm"][0])
+        upper = min(selected, key=lambda r: r["support_translation_interval_mm"][1])
+        lo = lower["support_translation_interval_mm"][0]
+        hi = upper["support_translation_interval_mm"][1]
+        intervals[f"{asset}_{key}"] = dict(min_mm=lo, max_mm=hi, lower_node=lower["node"],
+                                            upper_node=upper["node"], feasible=lo <= hi)
+    return dict(job=400, support_z_mm=supports, rows=result, common_translation_intervals=intervals)
 
 
 if __name__ == "__main__":

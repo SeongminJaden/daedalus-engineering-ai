@@ -6129,3 +6129,12 @@ illustrative 45 kPa root normal stress ceiling reduced the maximum to
 stress was −8.962 kPa with a slope of −10.945 kPa/kg. This calculation
 holds at the specified pose and stock geometry in static gravity.
 [Full-interval stress calculation and stock selection](../../core/assembly/README.md#extending-payload-tolerance-to-tube-root-normal-stress).
+
+### Job 400 · shared placement interval for parallel tray supports
+
+At +45 mm shift, all four source trays remained statically supported, but
+the returned whole-node convex model for bin-1 exceeded its +43.132 mm
+contact-loss boundary. All twelve per-proxy intervals were checked using
+force balance immediately inside and outside both endpoints. WEB showed
+11 New reports, no replies and 52 credits. No new submission.
+[Support coordinates and boundaries](pai-2-compression.md#support-placement-at-first-loss-of-contact).

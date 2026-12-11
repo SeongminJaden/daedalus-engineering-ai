@@ -491,6 +491,28 @@ hypothetical fixture. The model excludes acceleration, payload and contact
 compliance. Replay with `python -m scripts.measure_tray_reactions`.
 [Per-support reactions and mesh hashes](workcell-web-400-tray-reactions.json).
 
+#### Support placement at first loss of contact
+
+With support spacing fixed at 120 mm, translate both contact lines by
+the same distance along Z. A rigid floor can balance on the lines while
+its centroid lies between them. At either endpoint one reaction is zero.
+Intersecting these intervals across the four trays gives the offsets at
+which the same placement supports any tray in the set.
+
+| Geometry used for the tray | Common support translation along Z |
+| --- | ---: |
+| Source floors | −60.000 to +60.000 mm |
+| Complete exported nodes, convex fill | −55.381 to +43.132 mm |
+| Largest exported patches, convex fill | −60.000 to +60.000 mm (rounded to 0.001 mm) |
+
+For the complete returned nodes, bin-2 sets the negative limit and bin-1
+the positive limit. At +45 mm all four source floors still balance; the
+bin-1 whole-node proxy requires a tensile support reaction and cannot
+remain level on the two unilateral supports. The interval concerns
+incipient contact loss under gravity. It does not predict subsequent motion.
+The calculation uses infinitely long parallel supports, uniform density
+and no payload. [Per-tray boundaries and support coordinates](workcell-web-400-tray-reactions.json).
+
 If the isolated case recovers, the [original workcell](workcell-web-400.json)
 tests whether recovery carries over to a mixed scene. Its marker was also
 readable at 24 px in the source, giving five eligible views. Its axle

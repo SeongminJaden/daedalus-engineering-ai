@@ -13,6 +13,10 @@
       "reactions_per_source_weight": [
         0.5000000397364299,
         0.49999996026357013
+      ],
+      "support_translation_interval_mm": [
+        -60.00000476837158,
+        59.99999523162842
       ]
     },
     {
@@ -23,6 +27,10 @@
       "reactions_per_source_weight": [
         0.571754352883411,
         0.6482390493365777
+      ],
+      "support_translation_interval_mm": [
+        -56.23843720889033,
+        63.76156279110967
       ]
     },
     {
@@ -33,6 +41,10 @@
       "reactions_per_source_weight": [
         0.5036653754184784,
         0.5036570397131584
+      ],
+      "support_translation_interval_mm": [
+        -60.00049650669109,
+        59.99950349330891
       ]
     },
     {
@@ -43,6 +55,10 @@
       "reactions_per_source_weight": [
         0.5000000397364289,
         0.4999999602635711
+      ],
+      "support_translation_interval_mm": [
+        -60.00000476837147,
+        59.99999523162853
       ]
     },
     {
@@ -53,6 +69,10 @@
       "reactions_per_source_weight": [
         0.7814541889925386,
         0.43848579994036524
+      ],
+      "support_translation_interval_mm": [
+        -76.86812755529911,
+        43.13187244470089
       ]
     },
     {
@@ -63,6 +83,10 @@
       "reactions_per_source_weight": [
         0.503665351968915,
         0.5036570162639832
+      ],
+      "support_translation_interval_mm": [
+        -60.00049650669109,
+        59.99950349330891
       ]
     },
     {
@@ -73,6 +97,10 @@
       "reactions_per_source_weight": [
         0.5000000397364279,
         0.499999960263572
+      ],
+      "support_translation_interval_mm": [
+        -60.000004768371355,
+        59.999995231628645
       ]
     },
     {
@@ -83,6 +111,10 @@
       "reactions_per_source_weight": [
         0.5378573562406761,
         0.6275716840949674
+      ],
+      "support_translation_interval_mm": [
+        -55.38122057632336,
+        64.61877942367664
       ]
     },
     {
@@ -93,6 +125,10 @@
       "reactions_per_source_weight": [
         0.5036652894228166,
         0.5036569537189179
+      ],
+      "support_translation_interval_mm": [
+        -60.000496506691206,
+        59.999503493308794
       ]
     },
     {
@@ -103,6 +139,10 @@
       "reactions_per_source_weight": [
         0.5000000397364317,
         0.49999996026356824
+      ],
+      "support_translation_interval_mm": [
+        -60.00000476837181,
+        59.99999523162819
       ]
     },
     {
@@ -113,6 +153,10 @@
       "reactions_per_source_weight": [
         0.7818091462054498,
         0.4939400497012908
+      ],
+      "support_translation_interval_mm": [
+        -73.53882553535402,
+        46.46117446464598
       ]
     },
     {
@@ -123,7 +167,34 @@
       "reactions_per_source_weight": [
         0.5036652268906424,
         0.5036568911877767
+      ],
+      "support_translation_interval_mm": [
+        -60.00049650669132,
+        59.99950349330868
       ]
     }
-  ]
+  ],
+  "common_translation_intervals": {
+    "source_whole_convex_proxy": {
+      "min_mm": -60.000004768371355,
+      "max_mm": 59.99999523162819,
+      "lower_node": "bin-2",
+      "upper_node": "bin-3",
+      "feasible": true
+    },
+    "export_whole_convex_proxy": {
+      "min_mm": -55.38122057632336,
+      "max_mm": 43.13187244470089,
+      "lower_node": "bin-2",
+      "upper_node": "bin-1",
+      "feasible": true
+    },
+    "export_largest_convex_proxy": {
+      "min_mm": -60.00049650669109,
+      "max_mm": 59.99950349330868,
+      "lower_node": "bin-0",
+      "upper_node": "bin-3",
+      "feasible": true
+    }
+  }
 }
