@@ -6545,3 +6545,22 @@ The eleven previous reports had no replies. A manual Optimizer report was
 filed for job 413 with the engine log attached automatically. The account
 listed twelve reports and the new title appeared with status New. Follow
 up on an organizer reply or a relevant export change before any retest.
+
+### WEB jobs 400 and 413 · wrong-part inspection after hinge rotation
+
+At the same synthetic workcell mount, the source hinge aimed all nine
+depth rays at bushing-1-4 and the exported hinge aimed all nine at rail-1.
+Both workcell variants reproduced the switch. Every ray hit solid geometry.
+[Crossed comparison and replay](pai-2-compression.md#offset-hinge-as-a-workcell-inspection-mount).
+The twelve reports were New with empty replies, and the balance remained
+46 credits. This local follow-up reused the existing exports.
+
+### Robot design · effect of wall undersize on governing root normal stress
+
+For the 21 kg extended-arm case, keeping the upper arm at the 1.2 mm
+nominal thickness reduced the largest absolute longitudinal root stress
+from 17.274687 to 15.901205 MPa. Holding only the forearm at nominal
+reduced tool displacement by 22.193 µm with no change to governing stress.
+The upper-arm root governed throughout. The static beam model combines
+axial and biaxial bending loads. The CLI example and independent endpoint
+checks are in the [assembly documentation](../../core/assembly/README.md#which-tube-wall-tolerance-contributes-more-to-tool-deflection).

@@ -2801,7 +2801,7 @@ python -m projects.manipulator.wall_sizing \
   --waypoints "$pose_file" --target-kg 20 --required-reserve-kg 1 --wall-undersize-m .0001 .0001 \
   --limits-nm 1000 1000 1000 1000 1000 1000 --stress-limit-pa 100000000 --tool-limit-m .0008 \
   --plate-buckling-k 4 --plate-proportional-limit-pa 180000000 --plate-min-factor 2 |
-  python -c 'import json,sys; r=json.load(sys.stdin); print(r["selected_tool_displacement_headroom"], r["selected_tool_displacement_with_one_wall_nominal"])'
+  python -c 'import json,sys; r=json.load(sys.stdin); print(r["selected_tool_displacement_headroom"], r["selected_tool_displacement_with_one_wall_nominal"], r["selected_root_normal_stress_headroom"], r["selected_root_normal_stress_with_one_wall_nominal"])'
 rm "$pose_file"
 ```
 
@@ -2816,3 +2816,21 @@ The governing case remains the extended pose with 21 kg in all three runs.
 These differences describe the specified discrete thickness endpoints;
 intermediate gauges and statistical manufacturing variation require additional
 measurements or calculations.
+
+
+The same command reports peak absolute longitudinal normal stress at the
+upper-arm or forearm tube root. The beam model combines axial loading and
+bending about both section axes at the extreme fiber. The reported headroom
+is the specified root normal stress limit minus this peak. Torsional shear,
+local buckling and stress concentrations require separate checks.
+
+| Thickness condition | Peak root normal stress | Headroom to 100 MPa | Governing geometry |
+| --- | ---: | ---: | --- |
+| Both walls may be 0.1 mm undersize | 17.274687 MPa | 82.725313 MPa | Upper wall reduced, forearm nominal |
+| Upper arm held at nominal | 15.901205 MPa | 84.098795 MPa | Both nominal |
+| Forearm held at nominal | 17.274687 MPa | 82.725313 MPa | Upper wall reduced, forearm nominal |
+
+The upper-arm root governs at full extension with the 21 kg reserve load.
+Holding the upper arm at nominal reduces this peak by **1.373482 MPa**.
+Holding the forearm at nominal leaves peak stress unchanged even though it
+reduces the worst tool displacement by 22.193 µm.

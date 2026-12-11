@@ -799,3 +799,31 @@ for side in ("left", "right"):
           "rotated tip error (mm)", np.linalg.norm(tip-returned_tip))
 PYTHON
 ```
+
+### Offset hinge as a workcell inspection mount
+
+An offline crossed comparison uses the source and returned hinge from job
+413 with the source and decoded returned workcell from job 400. The
+hypothetical mount puts the fixture origin at workcell X = 145 mm and
+Z = −620 mm, with local +X and +Y along workcell +X and +Z respectively.
+After the 90° rotation, nine downward orthographic rays probe a 2 × 2 mm
+footprint centered on the cover tip at 1 mm spacing. The mount was chosen
+to aim the authored hinge at the top annulus of the central bushing in
+the second tray. The ray calculation includes all workcell mesh nodes.
+
+| Workcell | Source hinge, first surface | Exported hinge, first surface |
+| --- | --- | --- |
+| Source | 9/9 bushing, 787.000 mm | 9/9 rail, 800.000 mm |
+| Job 400 export | 9/9 bushing, 786.971 to 787.103 mm | 9/9 rail, 799.991 mm |
+
+Heights use the workcell +Y datum. Changing the hinge alone changes the
+inspected part on either workcell. A range-only sensor would still return
+nine valid readings in every case. The fixture placement is synthetic and
+the rays model an ideal depth sensor. Neither job contained the combined
+assembly. [Input hashes and first-hit counts](hinge-web-413-workcell.json).
+
+Run from the repository root with the archived inputs:
+
+```sh
+python -m scripts.measure_hinge_workcell artifacts/beta/hinge-datum-001 artifacts/beta/complex-workcell-001
+```

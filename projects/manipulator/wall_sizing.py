@@ -228,16 +228,29 @@ def _tradeoff(row, report):
                 findings=list(findings.values()))
 
 
-def displacement_point(row, target_kg, reserve_kg, *, endpoints=None):
-    """Measure the worst tool translation across configured point loads and wall endpoints."""
+def _load_endpoints(row, target_kg, reserve_kg, endpoints):
     cases = [("target", target_kg, row)]
     if reserve_kg:
         cases.append(("reserve", target_kg + reserve_kg, row["reserve_case"]))
-    case, mass, endpoint, peak = max(
-        ((case, mass, endpoint, point) for case, mass, result in cases
-         for endpoint, point in result.get("endpoints", {"nominal": result}).items()
-         if endpoints is None or endpoint in endpoints),
-        key=lambda item: item[3]["peak_tool_displacement_m"])
+    for case, mass, result in cases:
+        for endpoint, point in result.get("endpoints", {"nominal": result}).items():
+            if endpoints is None or endpoint in endpoints:
+                yield case, mass, endpoint, point
+
+
+def _root_stress_headroom(row, target_kg, reserve_kg, limit_pa, endpoints=None):
+    case, mass, endpoint, point = max(_load_endpoints(row, target_kg, reserve_kg, endpoints),
+                                      key=lambda item: item[3]["peak_root_stress_pa"])
+    demand = point["peak_root_stress_pa"]
+    return dict(limit_pa=limit_pa, demand_pa=demand, headroom_pa=limit_pa-demand,
+                witness=dict(load_case=case, payload_kg=mass, endpoint=endpoint,
+                             link=point["stress_link"], pose=point["stress_pose"]))
+
+
+def displacement_point(row, target_kg, reserve_kg, *, endpoints=None):
+    """Measure the worst tool translation across configured point loads and wall endpoints."""
+    case, mass, endpoint, peak = max(_load_endpoints(row, target_kg, reserve_kg, endpoints),
+                                     key=lambda item: item[3]["peak_tool_displacement_m"])
     spare = row.get("mass_budget_spare_kg")
     return dict(upper_wall_m=row["upper_wall_m"], forearm_wall_m=row["forearm_wall_m"],
                 arm_link_mass_kg=row["arm_link_mass_kg"], worst_displacement_m=peak["peak_tool_displacement_m"],
@@ -701,14 +714,21 @@ def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, 
     if best is not None:
         baseline = _tool_headroom(best, target_kg, required_reserve_kg, tool_limit_m)
         report["selected_tool_displacement_headroom"] = baseline
+        stress = _root_stress_headroom(best, target_kg, required_reserve_kg, stress_limit_pa)
+        report["selected_root_normal_stress_headroom"] = stress
         if du or df:
             fixed = {}
+            fixed_stress = {}
             for link, undersize, other_endpoint in (("upper_arm", du, "forearm_reduced"),
                                                     ("forearm", df, "upper_reduced")):
                 if undersize:
                     headroom = _tool_headroom(best, target_kg, required_reserve_kg, tool_limit_m,
                                               endpoints={"nominal", other_endpoint})
                     fixed[link] = dict(**headroom, reduction_m=baseline["demand_m"] - headroom["demand_m"])
+                    root = _root_stress_headroom(best, target_kg, required_reserve_kg, stress_limit_pa,
+                                                 {"nominal", other_endpoint})
+                    fixed_stress[link] = dict(**root, reduction_pa=stress["demand_pa"] - root["demand_pa"])
+            report["selected_root_normal_stress_with_one_wall_nominal"] = fixed_stress
             report["selected_tool_displacement_with_one_wall_nominal"] = fixed
     if capacity_plate:
         report["payload_interval_plate_buckling"] = True

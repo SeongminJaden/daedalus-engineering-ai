@@ -964,7 +964,21 @@ def test_one_wall_nominal_matches_independent_replays_at_selected_stock():
         independent = select_walls(**opts, wall_undersize_m=undersizes)
         expected = independent["selected_tool_displacement_headroom"]
         assert fixed[link] == dict(**expected, reduction_m=baseline-expected["demand_m"])
+        root = report["selected_root_normal_stress_with_one_wall_nominal"][link]
+        replay = independent["selected_root_normal_stress_headroom"]
+        full_stress = report["selected_root_normal_stress_headroom"]["demand_pa"]
+        assert root == dict(**replay, reduction_pa=full_stress-replay["demand_pa"])
+        # Cross-check the independent replay directly against its raw endpoint stresses.
+        points = independent["selected"]["reserve_case"]["endpoints"]
+        witness = root["witness"]
+        assert root["demand_pa"] == max(p["peak_root_stress_pa"] for p in points.values())
+        assert root["headroom_pa"] == opts["stress_limit_pa"] - root["demand_pa"]
+        assert witness == dict(load_case="reserve", payload_kg=21., link="upper_arm", pose="extended",
+                               endpoint="nominal" if link == "upper_arm" else "upper_reduced")
         assert expected["witness"] == dict(load_case="reserve", payload_kg=21., endpoint=endpoint, pose="extended")
         assert set(independent["selected_tool_displacement_with_one_wall_nominal"]) == {remaining}
     assert fixed["upper_arm"]["reduction_m"] == pytest.approx(.000040437042)
     assert fixed["forearm"]["reduction_m"] == pytest.approx(.0000221934986)
+    stress = report["selected_root_normal_stress_with_one_wall_nominal"]
+    assert stress["upper_arm"]["reduction_pa"] == pytest.approx(1373482.079)
+    assert stress["forearm"]["reduction_pa"] == 0.
