@@ -880,3 +880,34 @@ geometry and introduce no new optimization job.
 ```sh
 python -m scripts.measure_hinge_registration artifacts/beta/complex-workcell-001
 ```
+
+### Reproducing the named hinge frame defect
+
+Download the exact [offset-hinge input to job 413](offset-hinge-413-source.glb)
+and [origin-hinge control used in job 411](origin-hinge-411-source.glb).
+Each has two box meshes, 24 triangles and no animation clips. In AeroPyle
+WEB select Optimize Asset, Measurement · Digital Twin, Auto and GLB. Keep
+the resulting file paired with its corresponding input. From the repository
+root, run the frame check against that pair:
+
+```sh
+python -m scripts.check_hinge_motion docs/physical_ai/offset-hinge-413-source.glb returned.glb --tolerance-mm 0.01
+```
+
+The check rotates the **same eight reference cover corners** under each
+named hinge frame about its local Z axis. This isolates the effect of the
+frame from mesh simplification. An application must also check the cover
+geometry and its attachment to the moving node before accepting a finished
+asset. The 0.01 mm threshold is an illustrative engineering tolerance.
+The program prints both file digests and exits with status 1 if the frame
+is missing or exceeds the requested tolerance.
+
+| Archived candidate | Maximum error at ±45° | Maximum error at ±90° | At 0.01 mm |
+| --- | ---: | ---: | --- |
+| Job 411 (origin) | 0 mm | 0 mm | Pass |
+| Job 413 (200 mm offset) | 153.073 mm | 282.843 mm | Fail |
+
+The locally restored job 413 frame also passed. As a further control, a
+100 mm translation along the same Z rotation axis retained the motion of
+the reference corners. A raw comparison of frame origins would flag that
+case even though the rotation line and direction agree.

@@ -6597,3 +6597,21 @@ deflection limit, increasing both nominal walls from 1.0 to 1.2 mm adds
 48.384 g and raises the smaller fractional headroom from 0.34% to 17.74%.
 At a 1.38 kg mass ceiling the largest eligible margin is 8.57%, with
 1.2 mm upper and 1.0 mm forearm walls. [Stock selection and CLI example](../../core/assembly/README.md#catalog-stock-with-the-largest-stress-and-deflection-margin).
+
+### WEB jobs 411 and 413 · vendor reproduction inputs and frame acceptance check
+
+Published the two byte-identical synthetic job inputs. A measurement on
+shared reference corners isolates hinge-frame error from closed mesh
+geometry. Job 413 failed the example 0.01 mm criterion at all four poses;
+job 411 and the locally restored frame passed. A translation along the
+rotation axis passed the motion check as expected. No further job was
+submitted. The twelve reports remained New without replies and the
+balance was 46 credits. [Inputs and CLI](pai-2-compression.md#reproducing-the-named-hinge-frame-defect).
+
+### Robot design · lightest catalog stock meeting a required margin
+
+For the 21 kg extended-arm case, requiring at least 8% headroom in both
+root stress and tool deflection selects 1.2 / 1.0 mm stock (1.378313 kg).
+A 10% requirement selects 1.2 / 1.2 mm (1.398741 kg), and 18% excludes
+all four pairs. These are static point-load and discrete thickness checks.
+[CLI replay and operating limits](../../core/assembly/README.md#minimum-mass-with-a-required-common-stress-and-displacement-headroom).

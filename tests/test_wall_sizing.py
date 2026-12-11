@@ -1026,3 +1026,36 @@ def test_stress_displacement_rank_ties_by_mass_then_gauges():
     ranked = _rank_stress_displacement(rows,3.,0.,4.,1.)
     assert [r["upper_wall_m"] for r in ranked] == [3.,1.,2.]
     assert all(r["governing_checks"] == ["root_normal_stress","tool_displacement"] for r in ranked)
+
+
+def test_required_common_headroom_selects_minimum_mass_and_replays_exact_threshold():
+    opts = dict(upper_walls_m=[.001,.0012],forearm_walls_m=[.001,.0012],stress_limit_pa=21e6,
+                tool_limit_m=.001,limits_nm=[1000]*6,waypoints={"extended":[0]*6},target_kg=20.,
+                required_reserve_kg=1.,wall_undersize_m=(.0001,.0001))
+    baseline = select_walls(**opts)
+    assert baseline == select_walls(**opts,min_stress_displacement_headroom=0.)
+    ranking = baseline["qualified_by_stress_displacement_margin"]
+    threshold = ranking[1]["minimum_fractional_headroom"]
+    for margin, gauges in [(threshold,(.0012,.001)), (math.nextafter(threshold,1.),(.0012,.0012))]:
+        r = select_walls(**opts,min_stress_displacement_headroom=margin)
+        assert (r["selected"]["upper_wall_m"], r["selected"]["forearm_wall_m"]) == gauges
+        assert all(p["minimum_fractional_headroom"] >= margin for p in r["qualified_by_stress_displacement_margin"])
+        assert r["selected"]["arm_link_mass_kg"] == min(p["arm_link_mass_kg"] for p in ranking
+                                                         if p["minimum_fractional_headroom"] >= margin)
+    empty = select_walls(**opts,min_stress_displacement_headroom=1.)
+    assert empty["selected"] is None and empty["qualified_by_stress_displacement_margin"] == []
+    assert any(f["check"] == "stress_headroom" and f["load_case"] == "reserve"
+               for f in empty["tradeoffs"][0]["findings"])
+
+
+@pytest.mark.parametrize("margin",[-.1,1.1,float("nan"),float("inf"),True])
+def test_common_headroom_requires_fraction(margin):
+    with pytest.raises(ValueError,match="finite fraction"):
+        select_walls([.001],[.001],1e8,.001,[1000]*6,min_stress_displacement_headroom=margin)
+
+
+def test_full_headroom_excludes_a_small_nonzero_utilization():
+    r = select_walls([.0012],[.0012],1e100,1e100,[1000]*6, waypoints={"extended":[0]*6},
+                     min_stress_displacement_headroom=1.)
+    assert r["selected"] is None
+    assert not r["candidates"][0]["passes"]

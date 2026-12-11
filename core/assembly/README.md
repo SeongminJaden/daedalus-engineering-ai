@@ -2888,3 +2888,31 @@ pair (1.350357 kg). Its smaller headroom is **0.34%**. The 1.2 / 1.2 mm pair
 of its 21 MPa limit and tool displacement uses 79.04% of its 1 mm limit.
 Adding `--link-mass-budget-kg 1.38` removes the heavier pair. The largest
 remaining margin is **8.57%**, for 1.2 / 1.0 mm stock.
+
+#### Minimum mass with a required common stress and displacement headroom
+
+Set `--min-stress-displacement-headroom` to a fraction between 0 and 1.
+At each sampled pose, target or reserve load, and discrete manufacturing
+endpoint, both remaining fractions must meet that value. Equality qualifies.
+The default value is zero. A value of one allows zero demand only. With the
+default minimum-mass objective the lightest qualifying pair is selected.
+This extra requirement applies to the configured point loads; the separately
+reported inverse payload intervals retain their stated physical limits.
+
+```sh
+pose_file=$(mktemp)
+printf '%s\n' '{"extended":[0,0,0,0,0,0]}' > "$pose_file"
+for margin in 0 .08 .10 .18; do
+  python -m projects.manipulator.wall_sizing \
+    --upper-walls-m .001 .0012 --forearm-walls-m .001 .0012 --waypoints "$pose_file" \
+    --target-kg 20 --required-reserve-kg 1 --wall-undersize-m .0001 .0001 \
+    --limits-nm 1000 1000 1000 1000 1000 1000 --stress-limit-pa 21000000 --tool-limit-m .001 \
+    --min-stress-displacement-headroom "$margin" |
+    python -c 'import json,sys; s=json.load(sys.stdin)["selected"]; print((s["upper_wall_m"], s["forearm_wall_m"], s["arm_link_mass_kg"]) if s else None)'
+done
+rm "$pose_file"
+```
+
+For this catalog the 0% request selects 1.0 / 1.0 mm (1.350357 kg), 8%
+selects 1.2 / 1.0 mm (1.378313 kg), and 10% selects 1.2 / 1.2 mm
+(1.398741 kg). No pair can supply 18% common headroom at the operating loads.

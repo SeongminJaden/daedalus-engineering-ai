@@ -194,6 +194,12 @@ def _tradeoff(row, report):
             if not point.get(check + "_passes", True):
                 record(check, point.get(check + "_link", "tool"), point[check + "_pose"],
                        point[field], report[allowable], unit)
+        if "stress_displacement_headroom" in point:
+            gate = point["stress_displacement_headroom"]
+            for check, fraction in gate["fractions"].items():
+                if fraction < gate["required"]:
+                    record(check + "_headroom", point.get(check + "_link", "tool"), point[check + "_pose"],
+                           gate["required"], fraction, "fraction", "insufficient_headroom")
         for joint in point.get("overloaded_joints", []):
             record("torque", joint["joint"], joint["limiting_pose"], joint["required_nm"],
                    report["torque_limits_nm"][joint["joint"]], "N m")
@@ -272,6 +278,11 @@ def _stress_displacement_comparison(stress, tool):
                 witnesses=dict(root_normal_stress=stress["witness"], tool_displacement=tool["witness"]))
 
 
+def _fractional_headroom(utilization):
+    # One is reserved for exactly zero utilization, even below one ulp at unity.
+    return min(1.-utilization, math.nextafter(1., 0.)) if utilization > 0 else 1.
+
+
 def _rank_stress_displacement(rows, target, reserve, stress_limit, tool_limit):
     ranking = []
     for row in rows:
@@ -283,7 +294,7 @@ def _rank_stress_displacement(rows, target, reserve, stress_limit, tool_limit):
         peak = max(comparison["utilization"].values())
         ranking.append(dict(upper_wall_m=row["upper_wall_m"], forearm_wall_m=row["forearm_wall_m"],
                             arm_link_mass_kg=row["arm_link_mass_kg"], peak_utilization=peak,
-                            minimum_fractional_headroom=1.-peak, **comparison))
+                            minimum_fractional_headroom=_fractional_headroom(peak), **comparison))
     return sorted(ranking, key=lambda p: (p["peak_utilization"], p["arm_link_mass_kg"],
                                           p["upper_wall_m"], p["forearm_wall_m"]))
 
@@ -390,8 +401,11 @@ def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, 
                  buckling_k_factors=None, buckling_min_factor=None, buckling_model="euler",
                  column_compressive_yield_pa=None, plate_buckling_k=None, plate_proportional_limit_pa=None, plate_min_factor=1.,
                  include_joint_requirements=False, report_holding_torques=False, required_reserve_kg=0., link_mass_budget_kg=None,
-                 selection_objective="min-mass"):
+                 selection_objective="min-mass", min_stress_displacement_headroom=0.):
     """Compare catalog pairs at fixed outer dimensions, payload, tool and sampled poses."""
+    if (isinstance(min_stress_displacement_headroom, bool) or not math.isfinite(min_stress_displacement_headroom)
+            or not 0 <= min_stress_displacement_headroom <= 1):
+        raise ValueError("Minimum stress/displacement headroom must be a finite fraction from 0 to 1")
     if selection_objective not in ("min-mass", "min-worst-displacement", "max-symmetric-payload"):
         raise ValueError("Unknown wall selection objective")
     if capacity_torsional_shear and torsional_shear_limit_pa is None:
@@ -523,6 +537,11 @@ def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, 
                    displacement_passes=displacement_ok,
                    stress_passes=stress <= stress_limit_pa, bending_passes=bending["peak_m"] <= tool_limit_m,
                    torque_passes=design["target_within_static_limits"], passes=passed)
+        if min_stress_displacement_headroom:
+            fractions = dict(stress=_fractional_headroom(stress/stress_limit_pa),
+                             displacement=_fractional_headroom(response["peak_m"]/tool_limit_m))
+            row["stress_displacement_headroom"] = dict(required=min_stress_displacement_headroom, fractions=fractions)
+            row["passes"] = row["passes"] and min(fractions.values()) >= min_stress_displacement_headroom
         if compute_capacity:
             row["beam_axial_payload_interval"] = design["beam_axial_payload_interval"]
         if beam_axial_limit_m is not None:
@@ -735,6 +754,8 @@ def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, 
                 allowable_tool_displacement_m=tool_limit_m, target_kg=target_kg, tool_mass_kg=tool_mass_kg,
                 tool_com_m=list(tool_com_m), payload_com_m=list(payload_com_m), poses_rad=sample["poses_rad"], torque_margin=sample["margin"],
                 torque_limits_nm=sample["limits_nm"], wall_undersize_m=list(wall_undersize_m))
+    if min_stress_displacement_headroom:
+        report["min_stress_displacement_headroom"] = min_stress_displacement_headroom
     report["qualified_by_stress_displacement_margin"] = _rank_stress_displacement(
         rows, target_kg, required_reserve_kg, stress_limit_pa, tool_limit_m)
     if best is not None:
@@ -984,6 +1005,8 @@ def add_static_arguments(parser):
     parser.add_argument("--beam-axial-capacity", action="store_true", help="Intersect static torque and axial-plus-bending payload intervals over actual wall endpoints")
     parser.add_argument("--limits-nm", type=float, nargs=6, required=True)
     parser.add_argument("--link-mass-budget-kg", type=float, help="Inclusive total nominal mass limit for the six moving links in kg")
+    parser.add_argument("--min-stress-displacement-headroom", type=float, default=0.,
+                        help="Minimum remaining fraction of each stress and displacement limit at configured point loads")
     parser.add_argument("--selection-objective", choices=("min-mass", "min-worst-displacement", "max-symmetric-payload"), default="min-mass",
                         help="Choose among designs meeting all enabled checks and the nominal link mass budget")
     parser.add_argument("--required-reserve-kg", type=float, default=0.,
