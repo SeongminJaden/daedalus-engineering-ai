@@ -4700,3 +4700,23 @@ evidence that either reported optimizer failure has been fixed. Defer
 new WEB submissions during downtime and continue offline design work.
 After closing the notice, My Page showed ten New reports, no replies and
 58 credits. No job was submitted.
+
+### Job 400 · first obstruction during a fixed-axis bushing approach
+
+Starting at Y = 790 mm, an upright flat-ended gauge of diameter 19.6 mm
+descended to Y = 747 mm on each of the 36 original bushing axes. Travel
+includes the air gap above the bushing. The source completed all 43 mm at
+every site. The export contacted the tool at all 36 sites. At 31 sites the
+first contact occurred within 10 mm of travel. The other five cleared 30 mm
+and two cleared 40 mm. The earliest contact was at site 22 (3.6316–3.6324
+mm travel) and the latest at site 4 (41.5453–41.5461 mm, bounds rounded
+outward). The previously reported five full-depth fits used lateral
+realignment, which this test holds fixed.
+
+We bisected the swept axial interval and calculated the minimum distance
+to clipped mesh triangles. Each recorded bracket spans less than 1 µm of
+travel. An analytic inclined-face control verified the contact height at
+a tangent to the gauge footprint. No contact force was modeled.
+Run `python -m scripts.measure_bushing_entry_depth artifacts/beta/complex-workcell-001`.
+[All 36 travel brackets and input digests](workcell-web-400-entry-depth.json).
+No WEB job or credit charge occurred. The previous verified balance was 58.
