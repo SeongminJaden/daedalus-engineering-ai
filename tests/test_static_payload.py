@@ -172,3 +172,53 @@ def test_six_axis_cli_reports_tool_and_unrounded_capacity():
     assert record["limiting_joint"] == "j3_elbow"
     assert record["limiting_pose"] == "extended"
     assert not record["target_within_static_limits"]
+
+
+def test_target_torque_uses_each_joints_own_worst_pose_and_signed_moment():
+    # The first station carries the tool to the left of the elbow.
+    # The second points the forearm up, rotating local +Y toward world -X.
+    poses = {"return": [pi / 2, pi / 2], "lift": [0., pi / 2]}
+    result = static_payload_envelope(
+        build_arm(), poses, LIMITS, DENSITY, margin=1.3, target_kg=3.,
+        tool_mass_kg=.5, tool_com_m=(.08, .04, 0.))
+    shoulder, elbow = result.joint_requirements
+    expected_shoulder = 1.3 * G * (.15 * M1 + .30 * M2 + .26 * .5 + .30 * 3)
+    expected_elbow = 1.3 * G * (.125 * M2 + .33 * .5 + .25 * 3)
+    assert (shoulder.joint, shoulder.limiting_pose) == ("shoulder", "lift")
+    assert (elbow.joint, elbow.limiting_pose) == ("elbow", "return")
+    assert shoulder.required_nm == pytest.approx(expected_shoulder)
+    assert elbow.required_nm == pytest.approx(expected_elbow)
+    assert shoulder.spare_nm == pytest.approx(12. - expected_shoulder)
+    assert elbow.spare_nm == pytest.approx(8. - expected_elbow)
+
+
+def test_zero_target_reports_fixed_load_even_when_no_payload_is_feasible():
+    result = static_payload_envelope(
+        build_arm(), {"park": [pi / 2, 0.]}, {"shoulder": 10., "elbow": .9},
+        DENSITY, target_kg=0., tool_mass_kg=1., tool_com_m=(0., .1, 0.))
+    assert not result.feasible
+    shoulder, elbow = result.joint_requirements
+    assert shoulder.spare_nm == pytest.approx(10. - .1 * G)
+    assert elbow.spare_nm == pytest.approx(.9 - .1 * G)
+
+
+def test_six_axis_upgrades_must_cover_both_shortfalls():
+    from projects.manipulator.payload import screen
+
+    def check(shoulder, elbow):
+        return screen([10, shoulder, elbow, 5, 8, 5], target_kg=3.,
+                      tool_mass_kg=.5, tool_com_m=(.08, .04, 0.))
+
+    base = check(30, 18)
+    deficits = {row["joint"] for row in base["joint_requirements"] if row["spare_nm"] < 0}
+    assert deficits == {"j2_shoulder", "j3_elbow"}
+    assert not check(32, 18)["target_within_static_limits"]
+    assert not check(30, 21)["target_within_static_limits"]
+    assert check(32, 21)["target_within_static_limits"]
+
+
+@pytest.mark.parametrize("target", [-.1, inf, nan])
+def test_reject_invalid_target_torque_mass(target):
+    with pytest.raises(ValueError, match="target"):
+        static_payload_envelope(build_arm(), {"reach": [0., 0.]}, LIMITS, DENSITY,
+                                target_kg=target)

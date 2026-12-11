@@ -14,12 +14,22 @@ from .statics import gravity_vector, joint_torques
 
 
 @dataclass(frozen=True)
+class JointTorqueRequirement:
+    joint: str
+    limiting_pose: str
+    required_nm: float
+    spare_nm: float
+
+
+@dataclass(frozen=True)
 class PayloadEnvelope:
     feasible: bool
     min_payload_kg: float | None
     max_payload_kg: float | None
     limiting_joint: str | None
     limiting_pose: str | None
+    target_kg: float | None = None
+    joint_requirements: tuple[JointTorqueRequirement, ...] = ()
 
     def accepts(self, payload_kg: float) -> bool:
         """Check a nonnegative tip mass against the sampled static constraints."""
@@ -35,6 +45,7 @@ def static_payload_envelope(
     limits_nm: Mapping[str, float],
     density_kg_m3: float,
     *,
+    target_kg: float | None = None,
     margin: float = 1.0,
     tool_mass_kg: float = 0.0,
     tool_com_m: Sequence[float] = (0.0, 0.0, 0.0),
@@ -45,6 +56,8 @@ def static_payload_envelope(
     Angles follow actuated joint order in radians. The multiplier applies to
     total holding torque, including link and tool weight. A feasible result with no
     upper bound means these poses impose no finite static torque ceiling.
+    Supply target_kg to report each joint's peak absolute torque including
+    margin, even when the requested payload violates a limit.
     """
     joints = assembly.actuated_joints()
     if not joints or any(j.type != JointType.REVOLUTE for j in joints):
@@ -58,12 +71,15 @@ def static_payload_envelope(
     if any(not math.isfinite(v) or v <= 0 for v in limits_nm.values()):
         raise ValueError("Expected finite positive joint output limits")
 
+    if target_kg is not None and (not math.isfinite(target_kg) or target_kg < 0):
+        raise ValueError("Expected a finite nonnegative target mass in kg")
     if not math.isfinite(tool_mass_kg) or tool_mass_kg < 0:
         raise ValueError("Expected a finite nonnegative tool mass in kg")
     tool_com = np.asarray(tool_com_m, dtype=float)
     if tool_com.shape != (3,) or not np.isfinite(tool_com).all():
         raise ValueError("Expected three finite tool centre of mass coordinates in metres")
 
+    peaks: dict[str, JointTorqueRequirement] = {}
     gravity = gravity_vector()
     lower, upper = 0.0, math.inf
     limiting_joint = limiting_pose = None
@@ -82,9 +98,20 @@ def static_payload_envelope(
         if not np.isfinite(bias).all() or not np.isfinite(slope).all():
             raise ValueError(f"Nonfinite torque at pose {name!r}")
         for joint, offset, rate in zip(joints, bias, slope):
-            limit = limits_nm[joint.name] / margin
+            rating = limits_nm[joint.name]
+            limit = rating / margin
             # A vertical lever can leave a roundoff-sized gravity moment.
             if abs(rate) < 1e-12:
+                rate = 0.0
+            if target_kg is not None:
+                required = margin * abs(float(offset) + float(rate) * target_kg)
+                if not math.isfinite(required):
+                    raise ValueError(f"Nonfinite target torque at pose {name!r}")
+                previous = peaks.get(joint.name)
+                if previous is None or required > previous.required_nm:
+                    peaks[joint.name] = JointTorqueRequirement(
+                        joint.name, name, required, rating - required)
+            if rate == 0.0:
                 if abs(offset) > limit:
                     lower = math.inf
                 continue
@@ -96,6 +123,6 @@ def static_payload_envelope(
                 limiting_joint, limiting_pose = joint.name, name
 
     if not math.isfinite(lower) or lower > upper:
-        return PayloadEnvelope(False, None, None, None, None)
+        return PayloadEnvelope(False, None, None, None, None, target_kg, tuple(peaks.values()))
     return PayloadEnvelope(True, lower, upper if math.isfinite(upper) else None,
-                           limiting_joint, limiting_pose)
+                           limiting_joint, limiting_pose, target_kg, tuple(peaks.values()))

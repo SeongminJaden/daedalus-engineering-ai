@@ -17,10 +17,11 @@ def screen(limits_nm, target_kg=SPEC.payload_kg, margin=SPEC.torque_margin, *,
     poses = {"extended": stretched_pose().tolist(), "bent": [0, .5, -1, 0, .5, 0]}
     density = get_material(arm.material_id).density_kg_m3
     result = static_payload_envelope(arm, poses, limits, density, margin=margin,
+                                     target_kg=target_kg,
                                      tool_mass_kg=tool_mass_kg, tool_com_m=tool_com_m)
     return dict(model=arm.name, analysis="static gravity at two poses",
                 tool_mass_kg=tool_mass_kg, tool_com_m=list(tool_com_m),
-                target_kg=target_kg, margin=margin, limits_nm=limits, poses_rad=poses,
+                margin=margin, limits_nm=limits, poses_rad=poses,
                 **asdict(result), target_within_static_limits=result.accepts(target_kg))
 
 

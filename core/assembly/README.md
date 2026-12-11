@@ -120,6 +120,35 @@ The extended elbow limits all three cases. Moving the gripper centre
 reduces capacity by another 0.098289 kg. The CLI checks the target before
 rounding, so a 2.5 kg target also exceeds the last bound.
 
+### Joint output requirements at a target payload
+
+Pass `target_kg=3.0` to `static_payload_envelope` to populate
+`joint_requirements` in actuated joint order. For each joint, `required_nm`
+is the largest absolute holding torque across the sampled poses multiplied
+by the margin. The first pose attaining this peak supplies `limiting_pose`.
+The difference `spare_nm = limit − required_nm` is negative for an
+undersized joint. These values remain available even for infeasible designs.
+
+With the offset gripper above, a 3 kg target and a 1.3 multiplier, the
+two-pose screen gives the following joint-side torques.
+
+| Joint | Peak pose | Limit (N·m) | Required (N·m) | Spare (N·m) |
+| --- | --- | ---: | ---: | ---: |
+| J1 base yaw | Extended | 10 | 0.000 | +10.000 |
+| J2 shoulder | Extended | 30 | 31.893 | −1.893 |
+| J3 elbow | Extended | 18 | 20.594 | −2.594 |
+| J4 wrist roll | Extended | 5 | 0.000 | +5.000 |
+| J5 wrist pitch | Bent | 8 | 7.957 | +0.043 |
+| J6 tool roll | Extended | 5 | 0.000 | +5.000 |
+
+Increasing either deficient limit alone leaves the other below its
+requirement. With J2 at 32 N·m and J3 at 21 N·m, the same screen admits
+3.014046 kg at most. The extended shoulder sets that upper bound.
+
+```sh
+python -m projects.manipulator.payload --limits-nm 10 32 21 5 8 5 --target-kg 3 --margin 1.3 --tool-mass-kg 0.5 --tool-com-m 0.08 0.04 0
+```
+
 These illustrative limits are joint-side assumptions. Drive and wiring
 masses require separate modelling. Unchecked poses, acceleration, thermal
 limits, collisions, strength and deflection can reduce usable capacity.
