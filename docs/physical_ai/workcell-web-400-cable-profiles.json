@@ -1,0 +1,187 @@
+{
+  "job": 400,
+  "source_sha256": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+  "export_sha256": "89ed5d99dfe970c26dd88b38ea7765fd3dc024348ec39515360fcddfe9d5b7b1",
+  "rows": [
+    {
+      "x_mm": 575.0,
+      "source": {
+        "intervals_z_mm": {
+          "cable-1": [
+            90.99999815225601,
+            97.00000286102295
+          ],
+          "cable-2": [
+            82.0000022649765,
+            87.99999952316284
+          ]
+        },
+        "gap_mm": 2.99999862909317,
+        "midpoint_spacing_mm": 8.999999612569809,
+        "combined_half_width_mm": 6.000000983476639
+      },
+      "export": {
+        "intervals_z_mm": {
+          "cable-1": [
+            90.9458994055074,
+            96.96214523877599
+          ],
+          "cable-2": [
+            82.05616474151611,
+            87.93783187866211
+          ]
+        },
+        "gap_mm": 3.008067526845295,
+        "midpoint_spacing_mm": 8.957024012052585,
+        "combined_half_width_mm": 5.94895648520729
+      },
+      "midpoint_spacing_change_mm": -0.04297560051722371,
+      "half_width_change_mm": -0.05104449826934854,
+      "gap_change_mm": 0.008068897752124826
+    },
+    {
+      "x_mm": 1140.0,
+      "source": {
+        "intervals_z_mm": {
+          "cable-1": [
+            90.99999815225601,
+            97.00000286102295
+          ],
+          "cable-2": [
+            82.0000022649765,
+            87.99999952316284
+          ]
+        },
+        "gap_mm": 2.99999862909317,
+        "midpoint_spacing_mm": 8.999999612569809,
+        "combined_half_width_mm": 6.000000983476639
+      },
+      "export": {
+        "intervals_z_mm": {
+          "cable-1": [
+            90.9995436668396,
+            96.96179628372192
+          ],
+          "cable-2": [
+            82.00674040692256,
+            87.9337175739087
+          ]
+        },
+        "gap_mm": 3.065826092930905,
+        "midpoint_spacing_mm": 9.010440984865141,
+        "combined_half_width_mm": 5.944614891934229
+      },
+      "midpoint_spacing_change_mm": 0.010441372295332485,
+      "half_width_change_mm": -0.05538609154240959,
+      "gap_change_mm": 0.06582746383773497
+    },
+    {
+      "x_mm": 1145.0,
+      "source": {
+        "intervals_z_mm": {
+          "cable-1": [
+            90.99999815225601,
+            97.00000286102295
+          ],
+          "cable-2": [
+            82.0000022649765,
+            87.99999952316284
+          ]
+        },
+        "gap_mm": 2.99999862909317,
+        "midpoint_spacing_mm": 8.999999612569809,
+        "combined_half_width_mm": 6.000000983476639
+      },
+      "export": {
+        "intervals_z_mm": {
+          "cable-1": [
+            90.9291308344256,
+            96.96179628372192
+          ],
+          "cable-2": [
+            81.99116128294868,
+            88.16505810312964
+          ]
+        },
+        "gap_mm": 2.7640727312959683,
+        "midpoint_spacing_mm": 8.86735386603462,
+        "combined_half_width_mm": 6.103281134738637
+      },
+      "midpoint_spacing_change_mm": -0.13264574653518935,
+      "half_width_change_mm": 0.1032801512619983,
+      "gap_change_mm": -0.23592589779720186
+    },
+    {
+      "x_mm": 1149.0,
+      "source": {
+        "intervals_z_mm": {
+          "cable-1": [
+            90.99999815225601,
+            97.00000286102295
+          ],
+          "cable-2": [
+            82.0000022649765,
+            87.99999952316284
+          ]
+        },
+        "gap_mm": 2.99999862909317,
+        "midpoint_spacing_mm": 8.999999612569809,
+        "combined_half_width_mm": 6.000000983476639
+      },
+      "export": {
+        "intervals_z_mm": {
+          "cable-1": [
+            90.8576890526084,
+            96.96179628372192
+          ],
+          "cable-2": [
+            81.97869798376958,
+            88.36675152217002
+          ]
+        },
+        "gap_mm": 2.490937530438373,
+        "midpoint_spacing_mm": 8.737017915195366,
+        "combined_half_width_mm": 6.246080384756986
+      },
+      "midpoint_spacing_change_mm": -0.26298169737444255,
+      "half_width_change_mm": 0.24607940128034755,
+      "gap_change_mm": -0.5090610986547972
+    },
+    {
+      "x_mm": 1149.5,
+      "source": {
+        "intervals_z_mm": {
+          "cable-1": [
+            90.99999815225601,
+            97.00000286102295
+          ],
+          "cable-2": [
+            82.0000022649765,
+            87.99999952316284
+          ]
+        },
+        "gap_mm": 2.99999862909317,
+        "midpoint_spacing_mm": 8.999999612569809,
+        "combined_half_width_mm": 6.000000983476639
+      },
+      "export": {
+        "intervals_z_mm": {
+          "cable-1": [
+            90.84875882988125,
+            96.96179628372192
+          ],
+          "cable-2": [
+            81.9771400713722,
+            88.39196319955008
+          ]
+        },
+        "gap_mm": 2.4567956303311718,
+        "midpoint_spacing_mm": 8.72072592134046,
+        "combined_half_width_mm": 6.263930291009274
+      },
+      "midpoint_spacing_change_mm": -0.2792736912293492,
+      "half_width_change_mm": 0.263929307532635,
+      "gap_change_mm": -0.5432029987619984
+    }
+  ]
+}

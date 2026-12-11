@@ -4468,3 +4468,22 @@ threshold crossing. Removing 1 mm from each nominal end still failed the
 threshold. Removing 5 mm at both ends passed for the retained surfaces.
 [Interior bounds and witnesses](workcell-web-400-cable-interior.json).
 My Page still showed ten New reports, no replies and 58 credits.
+
+## Projected cable spacing and width near the terminal in WEB 400
+
+We paired the Z extents of the same two jackets at five axial stations in
+the source and WEB meshes. At x = 1149.5 mm their projected gap decreased
+by 0.543203 mm. The interval midpoints came 0.279274 mm closer together,
+and the sum of the two half-widths increased by 0.263929 mm. At x = 575 mm
+the gap instead increased by 0.008069 mm. A single rigid translation of
+the entire bundle cannot account for this pattern. An interval midpoint
+describes projected extents; it does not establish a material centreline
+or the optimizer operation that changed it.
+
+Run `python -m scripts.measure_cable_gap_change SOURCE.glb EXPORT.glb`.
+The [paired station record](workcell-web-400-cable-profiles.json) gives
+both interval endpoints, file hashes and contributions. On rectangular
+controls, translating one jacket inward by 1 mm and widening it by 2 mm
+each reduced the gap by 1 mm, through different terms. The archived WEB
+job supplied both files. Ten reports remained New with no replies and the
+balance was 58 credits.
