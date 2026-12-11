@@ -1,5 +1,6 @@
 """Common catalog choice across independent payload locations."""
 import json
+import math
 import subprocess
 import sys
 
@@ -197,3 +198,42 @@ def test_motor_static_torque_reverses_witnesses_and_applies_margin_once():
 def test_invalid_static_drives(drives):
     with pytest.raises(ValueError,match="drive"):
         compare_scenarios(CASES, **OPTIONS, static_drives=drives)
+
+def test_motor_rating_changes_stock_and_records_failure_witness():
+    opts = OPTIONS | dict(stress_limit_pa=2e6, tool_limit_m=80e-6, required_reserve_kg=.2,
+                          wall_undersize_m=(.0001,.0001), selection_objective="min-worst-displacement",
+                          static_drives=[("j2_shoulder",50,.8), ("j4_wrist_roll",-20,.75)])
+    cases = [("forward",[.04,0,.02]), ("side",[0,0,-.08])]
+    unrestricted = compare_scenarios(cases, **opts)
+    assert unrestricted["common_count"] == 4 and unrestricted["selected"]["forearm_wall_m"] == .004
+    result = compare_scenarios(cases, **opts, motor_standstill_ratings=[("j2_shoulder", .87)])
+    pick = result["selected"]
+    assert result["common_count"] == 2 and (pick["upper_wall_m"],pick["forearm_wall_m"]) == (.004,.003)
+    motors = pick["motor_holding_torque_envelope"]["joints"]
+    assert motors["j2_shoulder"]["passes"] and motors["j2_shoulder"]["spare_nm"] == pytest.approx(.87-.8681238802)
+    assert "passes" not in motors["j4_wrist_roll"]
+    rejected = next(c for c in result["candidates"] if c["upper_wall_m"] == c["forearm_wall_m"] == .004)
+    failure, = rejected["failed_scenarios"]["forward"]
+    assert failure["check"] == "motor_continuous_standstill" and failure["required_nm"] == pytest.approx(.8763556653)
+    w = failure["witness"]
+    assert (w["scenario"], w["load_case"], w["pose"], w["endpoint"]) == ("forward","reserve","extended","nominal")
+
+
+def test_motor_rating_exact_boundary_and_no_export_below(tmp_path):
+    opts = OPTIONS | dict(upper_walls_m=[.004], forearm_walls_m=[.003], static_drives=[("j2_shoulder",-50,.8)])
+    result = compare_scenarios(CASES, **opts)
+    limit = result["selected"]["motor_holding_torque_envelope"]["joints"]["j2_shoulder"]["required_nm"]
+    equal = compare_scenarios(CASES, **opts, motor_standstill_ratings=[("j2_shoulder", limit)])
+    assert equal["selected"]["motor_holding_torque_envelope"]["joints"]["j2_shoulder"]["spare_nm"] == 0
+    below = math.nextafter(limit, 0)
+    result = compare_scenarios(CASES, **opts, motor_standstill_ratings=[("j2_shoulder", below)],
+                               export_directory=tmp_path/"bundle")
+    assert result["selected"] is None and result["common_count"] == 0 and not (tmp_path/"bundle").exists()
+    assert result["candidates"][0]["failed_scenarios"]["forward"][0]["spare_nm"] == below-limit
+
+
+@pytest.mark.parametrize("ratings", [[("x",1)], [("j2_shoulder",0)], [("j2_shoulder",float("nan"))],
+                                    [("j2_shoulder",float("inf"))], [("j2_shoulder",1)]*2])
+def test_invalid_motor_ratings(ratings):
+    with pytest.raises(ValueError, match="rating"):
+        compare_scenarios(CASES, **OPTIONS, static_drives=[("j2_shoulder",-3,.7)], motor_standstill_ratings=ratings)

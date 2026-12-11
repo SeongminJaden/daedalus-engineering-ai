@@ -1711,7 +1711,33 @@ active torque and credits no passive holding by a brake or self-locking drive.
 
 `motor_holding_torque_envelope` records the assumed conversion and governing
 load cases in the report and common-stock manifest. It covers only the drives
-specified and preserves the original joint output selection criteria. The
-motor's continuous standstill torque under its actual cooling and current
-limits is a separate rating. Dynamic torque, electrical losses and brake
+specified. Joint output ratings remain independent design constraints. Dynamic torque, electrical losses and brake
 capacity are outside this calculation.
+
+#### Continuous standstill torque as a stock selection constraint
+
+Supply a continuous zero-speed motor rating in N·m for each drive to be
+screened. Use the available torque under the specified cooling and current
+conditions. The common-stock search accepts equality and compares the rating
+against the largest absolute motor holding demand after applying the joint
+torque margin once. Each rejected scenario records the joint, required torque,
+rating, signed spare torque, and the governing pose, wall condition and payload.
+
+```sh
+python -m projects.manipulator.payload_scenarios --upper-walls-m .003 .004 --forearm-walls-m .003 .004 \
+  --limits-nm 10 40 30 10 15 10 --stress-limit-pa 2000000 --tool-limit-m .000080 \
+  --target-kg 3 --required-reserve-kg .2 --tool-mass-kg .5 --tool-com-m .08 .04 0 \
+  --wall-undersize-m .0001 .0001 --scenario forward .04 0 .02 --scenario side 0 0 -.08 \
+  --selection-objective min-worst-displacement --static-drive j2_shoulder 50 .80 \
+  --motor-standstill-rating-nm j2_shoulder .87
+```
+
+| Shoulder motor rating (N·m) | Feasible pairs | Selected upper / forearm wall (mm) | Required motor torque (N·m) |
+| --- | ---: | --- | ---: |
+| Unspecified | 4 | 4 / 4 | 0.876356 |
+| 0.87 | 2 | 4 / 3 | 0.868124 |
+| 0.80 | 0 | — | — |
+
+At 0.87 N·m, the 4/4 mm design exceeds the rating by 0.006356 N·m at
+nominal wall thickness in the extended pose with the forward 3.2 kg load.
+The selected 4/3 mm design has 0.001876 N·m of modeled headroom.

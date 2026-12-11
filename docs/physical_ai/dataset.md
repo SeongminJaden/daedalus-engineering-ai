@@ -169,6 +169,24 @@ parent scene; other pin radii, curved backgrounds and sensor noise need
 separate evaluation. Replay the preceding command with `--crown`.
 [Per-site results and calibration](roller-web-405-crown.json).
 
+#### Axial registration limit of the crown measurement
+
+We translated the three measurement strips together on the job 400 export
+while keeping calibration fixed. The X axis crosses the pin and Z follows
+its length. All 48 classifications agreed with section labels at **every
+tested X offset from −4 to +4 mm and every Z offset from −2 to +2 mm**
+(153 positions at 0.5 mm pitch). With X fixed at zero, a −2.5 mm shift
+along Z missed three of four retained pins; +2.5 mm preserved all four.
+At ±3 mm all four were missed. Across the full ±4 mm square, 183 of 289
+positions yielded all 48 correct decisions. These are discrete image
+translations and do not establish a continuous alignment tolerance.
+The wider 16 × 32 relief window passed all 289 positions on this workcell,
+while the full-size relief measurement was sensitive to the backing plane
+on the isolated roller. The two tests expose different inspection limits.
+
+Reproduce with `python -m scripts.evaluate_crown_registration` using
+the published rasters. [Error counts by signed X/Z offset](workcell-web-400-crown-registration.json).
+
 ## Initial sampling budget
 
 - Thirteen families × five parameter sets = **65 unique CAD assets**.

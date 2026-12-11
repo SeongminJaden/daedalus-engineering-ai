@@ -5762,3 +5762,24 @@ for a +50:1 reduction and assumed blocked-output factor of 0.80. A reversing
 −20:1 wrist drive at a factor of 0.75 requires 0.21758 N·m. Both figures
 include the same 1.3 design margin as the joint calculation. Neither drive
 has been measured under load. [Model and inputs](../../core/assembly/README.md#motor-shaft-demand-for-an-actively-held-joint).
+
+### Job 400 · axial registration of the crown measurement
+
+All 48 section labels survived every tested combination within ±4 mm across
+the pins and ±2 mm along them. With zero transverse offset, a −2.5 mm
+axial error missed three retained pins and a +2.5 mm error missed none.
+At ±3 mm axial error all four positives were lost. The full ±4 mm square
+passed at 183/289 offsets. This is a sampling limit of a local inspector
+on the archived output. Eleven reports remained New with empty replies;
+the account showed 52 credits. No job or report was submitted.
+[Error maps and benchmark](dataset.md#axial-registration-limit-of-the-crown-measurement).
+
+### Robot design · continuous standstill rating changes the selected gauge
+
+In the minimum-displacement example, 4/4 mm stock required 0.876356 N·m
+at the shoulder motor. With a 0.87 N·m continuous standstill rating, the
+selected pair changed to 4/3 mm and required 0.868124 N·m. A 0.80 N·m
+rating rejected all four catalog pairs. The demand includes the 1.3 design
+margin, +50:1 reduction and assumed 0.80 blocked-output torque factor.
+These are static calculations at the stated load cases.
+[Reproducible comparison](../../core/assembly/README.md#continuous-standstill-torque-as-a-stock-selection-constraint).

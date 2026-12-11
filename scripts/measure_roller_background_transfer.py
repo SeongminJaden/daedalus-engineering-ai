@@ -6,16 +6,18 @@ from pathlib import Path
 import numpy as np
 
 from scripts.evaluate_workcell_pin_relief import evaluate, relief_mm
-from scripts.measure_roller_visibility import depth_map, load_inputs
 
 DATA = Path(__file__).resolve().parents[1] / "docs/physical_ai"
 
 
-def crown_height_mm(patches):
+def crown_height_mm(patches, *, x_px=0, z_px=0):
     """Median central height above a 4 mm half-chord, for aligned 0.5 mm pixels."""
     if patches.shape[-2:] != (32, 48):
         raise ValueError("Expected a 32 by 48 patch")
-    centre, left, right = (patches[..., 14:18, start:start + 2].mean(axis=-1)
+    if not (-15 <= x_px <= 15 and -14 <= z_px <= 14):
+        raise ValueError("Shifted crown samples fall outside the stored patch")
+    # Array rows run opposite to world Z.
+    centre, left, right = (patches[..., 14-z_px:18-z_px, start+x_px:start+x_px+2].mean(axis=-1)
                            for start in (23, 15, 31))
     if not all(np.isfinite(strip).all() for strip in (centre, left, right)):
         raise ValueError("All crown samples must have finite heights")
@@ -23,6 +25,8 @@ def crown_height_mm(patches):
 
 
 def compare(directory, *, crown=False):
+    from scripts.measure_roller_visibility import depth_map, load_inputs
+
     calibration = evaluate(DATA / "workcell-web-400-pin-rasters.npz",
                            DATA / "workcell-web-400-pin-retention.jsonl")
     threshold = calibration["threshold_mm"]

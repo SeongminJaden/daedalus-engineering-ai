@@ -88,7 +88,26 @@ def _static_drives(rows):
     return drives
 
 
-def _motor_envelope(envelope, drives):
+def _rated_drives(rows, drives):
+    ratings = {}
+    for joint, rating in rows or ():
+        rating = float(rating)
+        if joint not in drives or joint in ratings or not math.isfinite(rating) or rating <= 0:
+            raise ValueError("Each motor rating requires a distinct modeled drive and a finite positive torque")
+        ratings[joint] = rating
+    return ratings
+
+
+def _scenario_case(row, center):
+    nominal = {k:v for k,v in row.items() if k not in ("endpoints", "reserve_case", "selection_result")}
+    case = dict(payload_com_m=center, target_endpoints=row.get("endpoints", {"nominal": nominal}))
+    reserve = row.get("reserve_case")
+    if reserve is not None:
+        case["reserve_endpoints"] = reserve.get("endpoints", {"nominal": reserve})
+    return case
+
+
+def _motor_envelope(envelope, drives, ratings):
     motors = {}
     for joint, (ratio, factor) in drives.items():
         output = envelope["joints"][joint]
@@ -103,14 +122,20 @@ def _motor_envelope(envelope, drives):
                 min_nm=lower, max_nm=upper, required_nm=required,
                 min_witness=output[low+"_witness"], max_witness=output[high+"_witness"],
                 governing_witness=output["governing_witness"])
+        if joint in ratings:
+            motors[joint].update(continuous_standstill_rating_nm=ratings[joint],
+                                 spare_nm=ratings[joint]-required, passes=required <= ratings[joint])
     return dict(unit="N m", torque_margin=envelope["torque_margin"], joints=motors)
 
 
-def compare_scenarios(scenarios, *, export_directory=None, static_drives=None, **options):
+def compare_scenarios(scenarios, *, export_directory=None, static_drives=None, motor_standstill_ratings=None, **options):
     """Select one common geometry for a sequence of (name, tool-local XYZ) load cases."""
     if not 1 <= len(scenarios) <= 8:
         raise ValueError("Specify 1 to 8 named payload CoM scenarios")
     drives = _static_drives(static_drives)
+    ratings = _rated_drives(motor_standstill_ratings, drives)
+    if ratings:
+        options["report_holding_torques"] = True
     centers = {}
     for name, xyz in scenarios:
         if not isinstance(name, str) or not name.strip() or name in centers:
@@ -132,6 +157,17 @@ def compare_scenarios(scenarios, *, export_directory=None, static_drives=None, *
                 _update_structural_margins(margins.setdefault(gauges, {}), row, report, name, xyz)
             else:
                 item["failed_scenarios"][name] = summary["findings"]
+            if ratings:
+                case = _scenario_case(row, xyz)
+                envelope = _joint_envelope({name: case}, report)
+                motors = _motor_envelope(envelope, drives, ratings)["joints"]
+                for joint, limit in ratings.items():
+                    motor = motors[joint]
+                    if not motor["passes"]:
+                        item["failed_scenarios"].setdefault(name, []).append(dict(
+                            check="motor_continuous_standstill", kind="over_limit", joint=joint,
+                            required_nm=motor["required_nm"], rating_nm=limit, spare_nm=motor["spare_nm"],
+                            witness=motor["governing_witness"]))
             point = displacement_point(row, report["target_kg"], report.get("required_reserve_kg", 0.))
             if item["worst_displacement_m"] is None or point["worst_displacement_m"] > item["worst_displacement_m"]:
                 item.update(worst_displacement_m=point["worst_displacement_m"],
@@ -151,6 +187,10 @@ def compare_scenarios(scenarios, *, export_directory=None, static_drives=None, *
         "selection_result", "payload_com_m", "link_mass_budget")}
     if options.get("link_mass_budget_kg") is not None:
         scope["link_mass_budget_kg"] = options["link_mass_budget_kg"]
+    if ratings:
+        scope["rated_static_drives"] = {joint:dict(signed_reduction=drives[joint][0],
+                static_torque_factor=drives[joint][1], continuous_standstill_rating_nm=rating)
+                for joint, rating in ratings.items()}
     result = dict(scenarios=centers, scope=scope, selected=selected, common_count=len(common),
                   candidates=list(candidates.values()))
     if selected is not None:
@@ -162,15 +202,10 @@ def compare_scenarios(scenarios, *, export_directory=None, static_drives=None, *
             row = replay["selected"]
             if row is None:
                 raise ValueError(f"Selected stock no longer qualifies in scenario {name!r}")
-            reserve = row.get("reserve_case")
-            nominal = {k:v for k,v in row.items() if k not in ("endpoints", "reserve_case", "selection_result")}
-            target = row.get("endpoints", {"nominal": nominal})
-            cases[name] = dict(payload_com_m=xyz, target_endpoints=target)
-            if reserve is not None:
-                cases[name]["reserve_endpoints"] = reserve.get("endpoints", {"nominal":reserve})
+            cases[name] = _scenario_case(row, xyz)
         selected["holding_torque_envelope"] = _joint_envelope(cases, scope)
         if drives:
-            selected["motor_holding_torque_envelope"] = _motor_envelope(selected["holding_torque_envelope"], drives)
+            selected["motor_holding_torque_envelope"] = _motor_envelope(selected["holding_torque_envelope"], drives, ratings)
     if export_directory is not None and selected is not None:
         from .wall_export import export_selected
         stock = {k:selected[k] for k in ("upper_wall_m", "forearm_wall_m", "arm_link_mass_kg")}
@@ -197,6 +232,8 @@ if __name__ == "__main__":
     parser.add_argument("--static-drive", dest="static_drives", action="append", nargs=3,
                         metavar=("JOINT", "SIGNED_RATIO", "STATIC_FACTOR"),
                         help="Estimate motor shaft torque at standstill for this joint; repeat per modeled drive")
+    parser.add_argument("--motor-standstill-rating-nm", dest="motor_standstill_ratings", action="append", nargs=2,
+                        metavar=("JOINT", "NM"), help="Continuous motor holding torque for a modeled drive; gates selection")
     parser.add_argument("--export-selected", metavar="NEW_DIR",
                         help="Write STEP, URDF and qualification for the stock common to every scenario")
     args = parser.parse_args()

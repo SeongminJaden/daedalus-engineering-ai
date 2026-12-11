@@ -71,3 +71,21 @@ def test_shifted_windows_use_common_grid_and_world_z_direction():
         if group["patch_shape"] == [10, 26]:
             assert positions[-2, 4] == (0, 1)
             assert positions[-2, -4] == (0, 0)
+
+
+def test_crown_registration_replays_error_maps_in_world_axis_order():
+    import numpy as np
+    from scripts.evaluate_crown_registration import evaluate
+    from scripts.measure_roller_background_transfer import crown_height_mm
+
+    result = evaluate()
+    assert result == json.loads((DATA / "workcell-web-400-crown-registration.json").read_text())
+    fp, fn = (np.array(result[k]) for k in ("false_positive", "false_negative"))
+    assert np.count_nonzero(fp + fn == 0) == 183
+    assert np.all((fp + fn)[4:13, :] == 0)
+    assert fn[3, 8] == 3 and fn[13, 8] == 0
+    # Translating the raster in the opposite direction reproduces a shifted sampler.
+    with np.load(DATA / "workcell-web-400-pin-rasters.npz", allow_pickle=False) as data:
+        images = data["export_y_m"]
+        shifted = np.roll(images, shift=(3, -2), axis=(-2, -1))
+        np.testing.assert_array_equal(crown_height_mm(shifted), crown_height_mm(images, x_px=2, z_px=3))
