@@ -108,3 +108,24 @@ def test_rail_datum_intersection_and_registered_pin_decisions():
         assert row["registered_decision"] == ("indeterminate" if ambiguous else "present")
         if ambiguous:
             assert row["gated"] == "absent"
+
+
+def test_paired_rail_datum_detects_reference_surface_shift():
+    import json
+    from pathlib import Path
+    from scripts.check_pin_inspection_fallback import datum_interval
+
+    data = Path(__file__).resolve().parents[1] / "docs/physical_ai"
+    evidence = json.loads((data / "roller-web-405-paired-rail-datum.json").read_text())
+    identity = json.loads((data / "roller-web-405-visibility.json").read_text())["sha256"]
+    for row in evidence["runs"]:
+        assert row["sha256"] == identity
+        heights = [p["observed_y_mm"] for p in row["reference_patches"]]
+        interval = datum_interval(heights, 800., row["height_error_mm"])
+        assert row["estimated_bias_mm"] == interval
+        contains = interval[0] <= evidence["injected_bias_mm"] <= interval[1]
+        assert contains == row["contains_injected_bias"] == (row["asset"] == "source" or row["height_error_mm"] == .1)
+        if row["asset"] == "export":
+            np.testing.assert_allclose(heights, [765.0228405] * 4, rtol=0, atol=1e-7)
+            nominal = [s for s in row["export_sites"] if s["backing_mm"] == 740]
+            assert len(nominal) == 4 and all(s["registered_decision"] == "absent" for s in nominal)

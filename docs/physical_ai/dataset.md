@@ -299,6 +299,27 @@ or physical camera calibration.
 [Reference coordinates and paired decisions](roller-web-405-rail-datum.json).
 Use `--rail-datum` with the isolated-source replay above.
 
+#### Check the reference surfaces on the returned mesh
+
+At the same four rail patches in job 405, the source top measured
+800.000012 mm and the returned top 800.022840 mm. Every patch shifted by
++0.022829 mm relative to the source. The four readings therefore agreed
+with one another even though the reference surface had moved.
+
+| Per-reading error allowance | Source bias interval (mm) | Return bias interval (mm) | Contains injected −35 mm |
+| ---: | ---: | ---: | --- |
+| ±0.10 mm | [−35.09999, −34.89999] | [−35.07716, −34.87716] | Both |
+| ±0.01 mm | [−35.00999, −34.98999] | [−34.98716, −34.96716] | Source only |
+
+At the nominal backing and ±0.10 mm allowance, both missing pins on the
+returned mesh were classified absent at exact and ±4 mm alignment. The
+tighter allowance illustrates a metrology limit: multiple mutually
+consistent patches on the same shifted surface cannot distinguish that
+shift from a sensor offset. These are ideal mesh ray casts. Add
+`--isolated-asset export` to the rail-datum replay and use
+`--height-error-mm .01` for the tighter allowance.
+[Paired patches, asset hashes and pin calls](roller-web-405-paired-rail-datum.json).
+
 ## Initial sampling budget
 
 - Thirteen families × five parameter sets = **65 unique CAD assets**.

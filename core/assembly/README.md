@@ -1869,3 +1869,31 @@ B exceeds its positive rating by 0.06365 N·m. C exceeds its negative rating
 by 0.01591 N·m. Each directional result includes its governing scenario and
 pose. A direction carrying no torque has zero demand and no load witness.
 A symmetric output rating, if supplied as well, remains an independent limit.
+
+#### Gearbox backlash and tool-point error
+
+A gearbox free-play specification can be screened as a geometric positioning
+error at the tool-frame origin. Specify the **full output angular span** in
+radians and the allowable distance from the **center of the play** in metres.
+For full span β, each flank is β/2 from center. For a tool point at perpendicular
+distance r from the joint axis, its maximum displacement from center is the
+exact chord `2 r sin(β/4)`. The largest radius over the supplied poses governs.
+
+```sh
+python -m projects.manipulator.gearbox_catalog --joint j2_shoulder \
+  --gearbox fine 50 .82 --gearbox loose 50 .82 \
+  --gearbox-backlash fine .001 .0005 --gearbox-backlash loose .002 .0005 \
+  --motor-rating-nm .87 --joint-speed-rad-s 2 --motor-limit-rad-s 101 \
+  --upper-walls-m .004 --forearm-walls-m .004 --limits-nm 10 40 30 10 15 10 \
+  --stress-limit-pa 2000000 --tool-limit-m .000080 --target-kg 3 --required-reserve-kg .2 \
+  --tool-mass-kg .5 --tool-com-m .08 .04 0 --scenario forward .04 0 .02 --scenario side 0 0 -.08
+```
+
+At full extension the tool origin is 0.600 m from the shoulder axis. A
+1 mrad span gives 0.300 mm from center and passes the 0.500 mm allowance.
+A 2 mrad span gives 0.600 mm and fails. The tool origin lies on the final tool
+roll axis, so play at that joint changes orientation with zero translation at
+that point. The geometric screen holds other joints fixed, assumes rigid
+links and gives no credit for mechanical stops. A reversal measured from one
+flank to the other has a different reference. Elastic tool deflection remains
+a separate design constraint.

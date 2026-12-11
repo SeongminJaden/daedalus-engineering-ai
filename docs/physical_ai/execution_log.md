@@ -5886,3 +5886,23 @@ side payload governs positive torque, the forward payload negative torque.
 The illustrative 3.3/0.82 N·m gearbox passes both directions, while
 3.2/0.82 and 3.3/0.80 fail the positive and negative checks respectively.
 [Reproducible signed-axis comparison](../../core/assembly/README.md#direction-dependent-gearbox-output-holding-ratings).
+
+### Job 405 · reference geometry on the returned roller assembly
+
+All four rail patches in the returned mesh lie 0.022829 mm above their
+source counterparts. With an injected −35 mm translation both asset
+intervals contained the true bias at ±0.10 mm per reading. Only the source
+interval contained it at ±0.01 mm. At the nominal backing, both missing
+export pins were classified absent even at ±4 mm alignment. These are
+offline measurements on the archived service output. My Page displayed
+eleven New reports without replies and 52 credits. No job or issue submitted.
+[Reproduction and geometry identities](dataset.md#check-the-reference-surfaces-on-the-returned-mesh).
+
+### Robot design · output backlash limits tool positioning
+
+At the 0.600 m shoulder-to-tool radius, total symmetric output play of
+1 mrad permits 0.300 mm of rigid tool-origin movement from centre.
+A 2 mrad option permits 0.600 mm and fails a 0.500 mm positioning limit,
+although both options pass the same motor torque and speed checks.
+Independent forward kinematics checked both play extremes. Elastic link
+deflection remains separate. [Method and example](../../core/assembly/README.md#gearbox-backlash-and-tool-point-error).

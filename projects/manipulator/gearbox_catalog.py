@@ -3,11 +3,32 @@ import argparse
 import json
 import math
 
+from core.assembly.kinematics import position_jacobian
+from .arm import build_arm
 from .payload_scenarios import add_scenario_arguments, compare_scenarios, parse_scenario_arguments, select_common_stock
 
 
+def _backlash_error(joint, poses, full_span, limit):
+    # The translational Jacobian column of a revolute joint has magnitude
+    # equal to the distance between the axis and the tool-frame origin.
+    arm = build_arm()
+    index = [j.name for j in arm.actuated_joints()].index(joint)
+    radii = {}
+    for name, angles in poses.items():
+        # Rigid upstream motion and rotation about this axis preserve radius.
+        # Removing them avoids world-frame cancellation for coaxial points.
+        relative = [0.] * (index+1) + list(angles[index+1:])
+        radii[name] = math.hypot(*position_jacobian(arm, relative)[:,index])
+    pose = max(radii, key=radii.get)
+    error = 2 * radii[pose] * math.sin(full_span/4)
+    return dict(full_span_rad=full_span, max_angle_from_center_rad=full_span/2,
+                radius_m=radii[pose], centered_tool_error_m=error, allowable_m=limit, spare_m=limit-error,
+                passes=error <= limit, governing_pose=pose, joints_rad=poses[pose])
+
+
 def compare_gearboxes(scenarios, *, joint, gearboxes, motor_rating_nm, joint_speed_rad_s,
-                      motor_limit_rad_s, gearbox_output_ratings=None, gearbox_directional_ratings=None, **stock_options):
+                      motor_limit_rad_s, gearbox_output_ratings=None, gearbox_directional_ratings=None,
+                      gearbox_backlash_checks=None, **stock_options):
     """Compare labeled signed reductions and blocked torque factors with the same motor."""
     if not 1 <= len(gearboxes) <= 8:
         raise ValueError("Specify one to eight gearbox options")
@@ -28,6 +49,13 @@ def compare_gearboxes(scenarios, *, joint, gearboxes, motor_rating_nm, joint_spe
         if name not in names or name in directional or any(not math.isfinite(v) or v < 0 for v in limits):
             raise ValueError("Directional ratings require a unique named gearbox and finite nonnegative magnitudes")
         directional[name] = limits
+    backlash = {}
+    for name, full_span, allowed in gearbox_backlash_checks or ():
+        full_span, allowed = float(full_span), float(allowed)
+        if (name not in names or name in backlash or not 0 <= full_span <= math.tau
+                or not math.isfinite(allowed) or allowed < 0):
+            raise ValueError("Backlash requires a unique gearbox, full span in [0, 2π] rad and finite nonnegative tool error")
+        backlash[name] = (full_span, allowed)
     options = []
     for name, ratio, factor in gearboxes:
         result = compare_scenarios(scenarios, report_signed_drive_torques=name in directional, static_drives=[(joint, ratio, factor)],
@@ -37,6 +65,7 @@ def compare_gearboxes(scenarios, *, joint, gearboxes, motor_rating_nm, joint_spe
         drive = result["scope"]["rated_static_drives"][joint]
         gain = abs(drive["signed_reduction"] * drive["static_torque_factor"])
         rating = drive["continuous_standstill_rating_nm"]
+        play = _backlash_error(joint, result["scope"]["poses_rad"], *backlash[name]) if name in backlash else None
         stocks = []
         eligible = []
         limit = output_ratings.get(name)
@@ -65,6 +94,8 @@ def compare_gearboxes(scenarios, *, joint, gearboxes, motor_rating_nm, joint_spe
                             governing_witness=extrema[key+"_witness"] if peak > 0 else None)
                 stock["directional_output_holding"] = checks
                 stock["passes"] = stock["passes"] and all(check["passes"] for check in checks.values())
+            if play is not None:
+                stock["passes"] = stock["passes"] and play["passes"]
             stocks.append(stock)
             if stock["passes"]:
                 eligible.append(row)
@@ -73,6 +104,8 @@ def compare_gearboxes(scenarios, *, joint, gearboxes, motor_rating_nm, joint_spe
                 "upper_wall_m", "forearm_wall_m", "arm_link_mass_kg", "worst_displacement_m")}
         options.append(dict(name=name, **drive, speed=speed, stocks=stocks,
                             common_count=len(eligible), selected_stock=selected_stock))
+        if play is not None:
+            options[-1]["backlash"] = play
     return dict(joint=joint, scenarios=result["scenarios"], selection_objective=result["scope"]["selection_objective"],
                 feasible_options=[opt["name"] for opt in options if opt["common_count"]], options=options)
 
@@ -88,6 +121,9 @@ if __name__ == "__main__":
     parser.add_argument("--gearbox-directional-rating-nm", dest="gearbox_directional_ratings", action="append", nargs=3,
                         metavar=("NAME","POSITIVE_NM","NEGATIVE_NM"),
                         help="Output holding ratings as magnitudes for each sign of the modeled joint axis")
+    parser.add_argument("--gearbox-backlash", dest="gearbox_backlash_checks", action="append", nargs=3,
+                        metavar=("NAME","FULL_SPAN_RAD","MAX_TOOL_ERROR_M"),
+                        help="Symmetric total output free play and allowable tool-origin displacement from center")
     parser.add_argument("--motor-rating-nm", required=True, type=float)
     parser.add_argument("--joint-speed-rad-s", required=True, type=float)
     parser.add_argument("--motor-limit-rad-s", required=True, type=float)

@@ -113,3 +113,47 @@ def test_directional_output_stock_reselection_zero_direction_and_combined_rating
 def test_directional_rating_validation(ratings):
     with pytest.raises(ValueError,match="Directional"):
         compare_gearboxes(CASES, **STOCK, **MOTOR, gearboxes=[("B",50,.82)], gearbox_directional_ratings=ratings)
+
+
+def test_backlash_chord_agrees_with_independent_fk_at_both_extremes():
+    import math
+    import numpy as np
+    from core.assembly.kinematics import forward_kinematics
+    from projects.manipulator.arm import build_arm
+    from projects.manipulator.gearbox_catalog import _backlash_error
+    arm = build_arm()
+    poses = {"folded":[0,.15,2.7,0,0,0], "straight":[0]*6}
+    span = .42
+    response = _backlash_error("j2_shoulder", poses, span, 1.)
+    errors = {}
+    for name, q in poses.items():
+        center = forward_kinematics(arm,q).tool[:3,3]
+        for sign in (-1,1):
+            delta = q.copy()
+            delta[1] += sign*span/2
+            actual = np.linalg.norm(forward_kinematics(arm,delta).tool[:3,3] - center)
+            errors[name,sign] = actual
+    assert response["governing_pose"] == "straight"
+    for sign in (-1,1):
+        assert response["centered_tool_error_m"] == pytest.approx(errors["straight",sign],abs=1e-12)
+        assert errors["folded",sign] < errors["straight",sign]
+    error = response["centered_tool_error_m"]
+    assert _backlash_error("j2_shoulder",poses,span,error)["passes"]
+    assert not _backlash_error("j2_shoulder",poses,span,math.nextafter(error,0))["passes"]
+    assert _backlash_error("j6_tool_roll",{"turned":[.2,.5,1.1,.3,-.2,.6]},span,0.)["passes"]
+
+
+def test_backlash_selects_gear_and_zero_span():
+    result = compare_gearboxes(CASES, **STOCK, **MOTOR, gearboxes=[("fine",50,.82),("loose",50,.82),("zero",50,.82)],
+                              gearbox_backlash_checks=[("fine",.001,.0005),("loose",.002,.0005),("zero",0.,0.)])
+    assert result["feasible_options"] == ["fine","zero"]
+    for opt in result["options"]:
+        assert opt["backlash"]["passes"] == opt["stocks"][0]["passes"]
+        assert opt["stocks"][0]["holding_passes"] and opt["speed"]["passes"]
+
+
+@pytest.mark.parametrize("checks", [[("unknown",0,1)], [("B",.1,1)]*2, [("B",7,1)],
+                                   [("B",-.1,1)], [("B",float("nan"),1)], [("B",0,-1)], [("B",0,float("inf"))]])
+def test_invalid_backlash(checks):
+    with pytest.raises(ValueError,match="Backlash"):
+        compare_gearboxes(CASES, **STOCK, **MOTOR, gearboxes=[("B",50,.82)], gearbox_backlash_checks=checks)
