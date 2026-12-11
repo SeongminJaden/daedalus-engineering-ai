@@ -1,0 +1,124 @@
+{
+  "job": 405,
+  "elapsed_seconds": 44,
+  "credits_before": 61,
+  "credits_after": 58,
+  "source_sha256": "4f8a07c2ae0656a8a4ebd7315a0e7b05f18fa99ae37313571ad0cccb05a3f556",
+  "source_bytes": 7232,
+  "source_triangles": 312,
+  "full_workcell_export": {
+    "sha256": "89ed5d99dfe970c26dd88b38ea7765fd3dc024348ec39515360fcddfe9d5b7b1",
+    "size_bytes": 460556,
+    "triangles": 50656,
+    "sections": [
+      {
+        "z_m": 0.001,
+        "contours": []
+      },
+      {
+        "z_m": 0.0025,
+        "contours": []
+      },
+      {
+        "z_m": 0.004,
+        "contours": []
+      },
+      {
+        "z_m": -0.401,
+        "contours": [
+          {
+            "closed": true,
+            "center_xy_m": [
+              0.6001404083994938,
+              0.7800406634677441
+            ],
+            "size_xy_mm": [
+              11.97317689196331,
+              12.04890036806827
+            ]
+          }
+        ]
+      },
+      {
+        "z_m": -0.4025,
+        "contours": [
+          {
+            "closed": true,
+            "center_xy_m": [
+              0.6000821683306985,
+              0.780087890232708
+            ],
+            "size_xy_mm": [
+              12.044194587068402,
+              12.235677874118167
+            ]
+          }
+        ]
+      },
+      {
+        "z_m": -0.404,
+        "contours": [
+          {
+            "closed": true,
+            "center_xy_m": [
+              0.6000239282619033,
+              0.7801351169976718
+            ],
+            "size_xy_mm": [
+              12.115212282173605,
+              12.422455380167952
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "isolated_export": {
+    "sha256": "fcb4e96fe9828b30c1cf55dfd258e7fdd604b9d21d84a474b40a70612dbd7111",
+    "size_bytes": 6632,
+    "triangles": 108,
+    "sections": [
+      {
+        "z_m": 0.001,
+        "contours": []
+      },
+      {
+        "z_m": 0.0025,
+        "contours": []
+      },
+      {
+        "z_m": 0.004,
+        "contours": []
+      },
+      {
+        "z_m": -0.401,
+        "contours": []
+      },
+      {
+        "z_m": -0.4025,
+        "contours": []
+      },
+      {
+        "z_m": -0.404,
+        "contours": []
+      }
+    ],
+    "bridge_check": {
+      "sha256": "fcb4e96fe9828b30c1cf55dfd258e7fdd604b9d21d84a474b40a70612dbd7111",
+      "raw_meshes": 3,
+      "raw_primitives": 3,
+      "raw_pin_meshes": [],
+      "candidate_triangles_per_site": [
+        0,
+        0
+      ],
+      "empty_sites": 2,
+      "primitive_local_shells_at_7_digits": 3,
+      "shell_candidates_at_7_digits": [],
+      "candidate_names_by_precision": {
+        "6": [],
+        "8": []
+      }
+    }
+  }
+}

@@ -4310,3 +4310,23 @@ include the original job 400 return for comparison. The reduced input tests
 whether the asymmetry recurs with 142 scene nodes removed. It changes the
 optimizer workload and scene bounds together. This entry records local
 preparation only.
+
+## WEB job 405 — single roller with paired axle pins
+
+We ran the verified five-object control once with the job 400 settings
+(Modeled Asset, Real-time Render, GLB). Preflight showed 312 input triangles
+and quoted three credits. The job completed in 44 seconds. The account
+balance changed from 61 to 58. The existing ten manual issues showed New
+with no replies before the run.
+
+The 7,232-byte source had a closed pin contour at all six stations. The
+6,632-byte export had 108 triangles and no pin contour at any station.
+Neither central bridge window contained an overlapping triangle bound.
+In job 400 the same roller retained three negative-Z pin contours and lost
+the positive-Z side. Removing the surrounding 142 source nodes therefore
+preserved the loss on one side and introduced it on the other. This single
+run shows that the missing spans can occur in a small scene. It does not
+identify the optimizer stage responsible. The existing roller-pin issue
+covers this failure. No additional manual report was filed.
+
+[Input and export digests, matched sections and bridge windows](roller-web-405.json)
