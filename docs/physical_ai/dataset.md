@@ -87,6 +87,25 @@ The release test recomputes per-site ray counts, depth percentiles and both
 1 mm agreement counts from the archived pixels.
 
 
+#### Scoring an export patch without a reference mask
+
+For each site, subtract the fifth percentile height from the lower quartile
+of the patch. This measures local relief and cancels a constant height
+offset. Calibrating on full-size source controls gave a minimum of
+45.507 mm with the pin and a maximum of 0 mm after removal. The midpoint
+threshold was 22.753 mm. Inference requires only the export height patch
+centred on the known site. Run `python -m scripts.evaluate_workcell_pin_relief`.
+
+At full size, the score recovered all four section-positive sites and
+rejected all 44 section-negative sites. Keeping the same threshold and
+0.5 mm pitch, we trimmed equal numbers of pixels from all four edges.
+At every trim from 0 through 11 pixels the decisions were unchanged.
+At 12 pixels (8 × 24 remaining), all four positives were missed, and
+the same held through 15 pixels. The statistic depends on the surrounding
+surfaces included in the crop. This exploratory result uses the same scene
+for method development and evaluation, with ideal heights and known site
+coordinates. It provides no estimate of accuracy on a new scene.
+
 ## Initial sampling budget
 
 - Thirteen families × five parameter sets = **65 unique CAD assets**.

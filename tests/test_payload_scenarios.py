@@ -50,3 +50,58 @@ def test_cli_minimax_includes_reserve_and_actual_geometry():
 def test_invalid_scenarios(cases):
     with pytest.raises(ValueError):
         compare_scenarios(cases, **OPTIONS)
+
+
+def test_common_design_export_records_selected_solids_and_every_load_case(tmp_path):
+    import xml.etree.ElementTree as ET
+    from geometry.cad_export.kernel import find_kernel
+    if find_kernel() is None:
+        pytest.skip("optional CAD kernel required")
+    path = tmp_path / "arm"
+    options = OPTIONS | dict(stress_limit_pa=1e8, tool_limit_m=.1, required_reserve_kg=.2,
+                             wall_undersize_m=(.0001,.0001), selection_objective="min-worst-displacement")
+    result = compare_scenarios(CASES, export_directory=path, **options)
+    manifest = json.loads((path / "manifest.json").read_text())
+    selected = result["selected"]
+    assert selected["upper_wall_m"] == selected["forearm_wall_m"] == .004
+    assert manifest["selection_result"]["witness"] == selected["displacement_witness"]
+    assert manifest["selection_objective"] == "min-worst-displacement"
+    urdf = ET.parse(path / "arm.urdf")
+    for link in ("upper_arm","forearm"):
+        part = manifest["parts"][link]
+        assert (path / part["file"]).is_file() and part["wall_m"] == .004
+        mass = float(urdf.find(f"./link[@name='{link}']/inertial/mass").get("value"))
+        assert part["step_readback"]["mass_kg"] == pytest.approx(mass)
+    evidence = manifest["payload_scenario_qualification"]
+    assert evidence["scope"]["reserve_case_payload_kg"] == 3.2
+    assert evidence["cases"].keys() == {"centered","forward"}
+    for name, xyz in CASES:
+        item = evidence["cases"][name]
+        assert item["payload_com_m"] == xyz
+        for group in ("target_endpoints","reserve_endpoints"):
+            assert set(item[group]) == {"nominal","upper_reduced","forearm_reduced","both_reduced"}
+            assert all(row["passes"] for row in item[group].values())
+    with pytest.raises(FileExistsError):
+        compare_scenarios(CASES, export_directory=path, **options)
+
+
+def test_no_common_geometry_preserves_findings_and_withholds_export(tmp_path):
+    path = tmp_path / "arm"
+    cmd = [sys.executable,"-m","projects.manipulator.payload_scenarios","--upper-walls-m",".003",
+           "--forearm-walls-m",".003","--limits-nm",*(["100"]*6),"--stress-limit-pa","1320000",
+           "--tool-limit-m",".000060","--target-kg","3","--tool-mass-kg",".5","--tool-com-m",".08",".04","0",
+           "--scenario","centered","0","0","0","--scenario","forward",".04","0",".02","--export-selected",str(path)]
+    run = subprocess.run(cmd,capture_output=True,text=True)
+    assert run.returncode == 2 and "No common qualifying design" in run.stderr and not path.exists()
+    result = json.loads(run.stdout)
+    assert result["selected"] is None and "forward" in result["candidates"][0]["failed_scenarios"]
+
+
+def test_stale_scenario_stock_is_rejected_before_publishing(tmp_path):
+    from projects.manipulator.wall_export import export_selected
+    chosen = dict(upper_wall_m=.004,forearm_wall_m=.003,arm_link_mass_kg=1.950296981538461,passes=True)
+    mismatched = chosen | {"upper_wall_m":.003}
+    assessment = dict(scope={},cases={"centered":dict(target_endpoints={"nominal":mismatched})})
+    with pytest.raises(ValueError, match="differs from selected stock"):
+        export_selected(chosen | {"scenario_qualification":assessment}, tmp_path / "stale")
+    assert not (tmp_path / "stale").exists()

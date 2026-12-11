@@ -130,6 +130,18 @@ def export_selected(selected, directory, *, pose_rad=None, qualification=None, m
     if selection_result is not None and any(selection_result.get(k) != selected[k] for k in
                                             ("upper_wall_m", "forearm_wall_m", "arm_link_mass_kg")):
         raise ValueError("Displacement selection result must match the nominal design")
+    scenarios = selected.get("scenario_qualification")
+    if scenarios is not None:
+        groups = ["target_endpoints"]
+        if scenarios["scope"].get("required_reserve_kg"):
+            groups.append("reserve_endpoints")
+        for case in scenarios["cases"].values():
+            for label in groups:
+                endpoints = case[label]
+                nominal = endpoints["nominal"]
+                if (any(nominal[k] != selected[k] for k in ("upper_wall_m", "forearm_wall_m", "arm_link_mass_kg"))
+                        or not all(row["passes"] for row in endpoints.values())):
+                    raise ValueError("Scenario qualification differs from selected stock or contains a failed endpoint")
     sections = starting_sections()
     walls = {"upper_arm": selected["upper_wall_m"], "forearm": selected["forearm_wall_m"]}
     for link, wall in walls.items():
@@ -182,6 +194,8 @@ def export_selected(selected, directory, *, pose_rad=None, qualification=None, m
                                     mass_kg=solid.mass_kg, volume_m3=solid.volume_m3, step_readback=measured)
         manifest = dict(selection_objective=selection_objective, geometry="nominal tube stock", urdf="arm.urdf", material=arm.material_id,
                         density_kg_m3=density, arm_link_mass_kg=arm.total_mass_kg(density), parts=parts)
+        if scenarios is not None:
+            manifest["payload_scenario_qualification"] = scenarios
         if selection_result is not None:
             manifest["selection_result"] = selection_result
         if pose_rad is not None:

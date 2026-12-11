@@ -5677,3 +5677,24 @@ had no common choice, with the forward centre responsible for rejection.
 The scenario list represents discrete static loads; the comparison does
 not qualify intermediate positions or create a multi-location CAD bundle.
 [Method, CLI and load cases](../../core/assembly/README.md#comparing-several-possible-payload-centers).
+
+### Job 400 · local height relief depends on inspection crop
+
+An export-only patch statistic used a threshold calibrated from intact and
+pin-removed controls. At 0.5 mm pitch it agreed with all 48 independent
+section labels at full size. Shrinking the central patch from 10 × 26
+pixels to 8 × 24 missed all four retained pins at the same threshold.
+This is a local inspection failure on stored simulated heights. The WEB
+geometry and job were unchanged. The refreshed account showed eleven New
+reports, eleven empty replies and 52 credits. No new upload or report.
+[Method and replay](dataset.md#scoring-an-export-patch-without-a-reference-mask).
+
+### Robot design · export one arm qualified at several payload centres
+
+The multi-centre selector exported the nominal 4/3 mm design as upper-arm
+and forearm STEP files and an arm URDF. A manifest carries the static
+qualification for each specified centre. At 3 kg, peak displacement was
+50.568 µm at the tool origin and 54.228 µm at (+40, 0, +20) mm.
+The 1.950297 kg value is the total for the six moving links. These
+calculations do not include a hardware load test.
+[Export command and manifest](../../core/assembly/README.md#exporting-the-stock-common-to-all-payload-locations).

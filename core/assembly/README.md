@@ -1607,4 +1607,27 @@ forward center, extended pose and 3 kg target. If the catalog is restricted
 to 3/3 mm, no pair qualifies: the forward case exceeds the stress and
 displacement limits. A null `selected` and per-candidate `failed_scenarios`
 record this outcome. The command produces an analysis report covering the listed
-positions. CAD export and its pose qualification remain single-location workflows.
+positions. The common-stock CAD export below uses the same named scenarios.
+
+#### Exporting the stock common to all payload locations
+
+Append `--export-selected output/common-stock` to the preceding
+`payload_scenarios` command. The comparison selects one nominal gauge pair and
+rechecks that exact pair at every named center before publishing its bundle.
+The directory contains `upper_arm.step`, `forearm.step`, `arm.urdf` and
+`manifest.json`. The existing STEP readback checks compare the nominal tube
+masses, centers and inertias with the URDF.
+
+In the centered/forward example, the exported upper-arm wall is 4 mm and
+the forearm wall is 3 mm. The nominal moving links weigh 1.950297 kg.
+The manifest's `payload_scenario_qualification.cases` records the peaks for
+this same geometry: 50.568 µm at the centered payload and 54.228 µm at the
+forward payload. `scope` records the poses, tool, limits and selected load
+model. Each case includes all specified manufacturing endpoints and the reserve
+endpoints when requested. The STEP files and URDF describe nominal stock;
+the payloads are external loads in the qualification record.
+
+If no gauge pair passes every location, the export exits with code 2 and
+prints the comparison findings without publishing a directory. The destination
+must be new. This command exports the stock and kinematic model; a posed STEP
+or swept collision assessment requires the separate posed workflow.

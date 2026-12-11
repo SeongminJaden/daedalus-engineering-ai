@@ -41,3 +41,18 @@ def test_archived_rasters_reproduce_paired_features_without_mesh_dependencies():
             np.testing.assert_allclose(np.percentile(delta, [0, 50, 100]), row["source_minus_export_depth_mm"])
             assert (abs(delta) <= 1).sum() == row["rays_within_1mm_of_source"]
             assert (abs(after[mask] - control[mask]) * 1000 <= 1).sum() == row["rays_within_1mm_of_removal_control"]
+
+
+def test_relief_detector_replays_crop_failure_and_cancels_height_offset():
+    import numpy as np
+    from scripts.evaluate_workcell_pin_relief import evaluate, relief_mm
+
+    result = evaluate(DATA / "workcell-web-400-pin-rasters.npz",
+                      DATA / "workcell-web-400-pin-retention.jsonl")
+    assert result["threshold_mm"] == pytest.approx(22.75338877)
+    for row in result["export_results"]:
+        retained = 4 if row["trim_pixels_each_edge"] <= 11 else 0
+        assert (row["true_positive"], row["false_negative"]) == (retained, 4 - retained)
+        assert (row["true_negative"], row["false_positive"]) == (44, 0)
+    patch = np.arange(48).reshape(1, 6, 8) * 0.001
+    np.testing.assert_allclose(relief_mm(patch), relief_mm(patch + 3.2))

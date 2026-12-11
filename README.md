@@ -505,7 +505,7 @@ Each row compares one synthetic source asset with one downloaded GLB. The jobs u
 
 [Workcell retest protocol for marker identity, axle-pin spans and named tray-floor selection](docs/physical_ai/pai-2-compression.md#retesting-the-three-job-400-reports)
 
-The [workcell pin-retention dataset](docs/physical_ai/dataset.md#pin-retention-in-the-industrial-workcell) provides 48 labelled sites from one paired workcell, with depth features, section-based targets and source/output hashes. The [144 simulated height maps and 48 source masks](docs/physical_ai/workcell-web-400-pin-rasters.npz) support per-pixel replay.
+The [workcell pin-retention dataset](docs/physical_ai/dataset.md#pin-retention-in-the-industrial-workcell) provides 48 labelled sites from one paired workcell, with depth features, section-based targets and source/output hashes. The [144 simulated height maps and 48 source masks](docs/physical_ai/workcell-web-400-pin-rasters.npz) support per-pixel replay. A [crop sensitivity experiment](docs/physical_ai/dataset.md#scoring-an-export-patch-without-a-reference-mask) measures when a local height detector loses all four retained pins.
 
 ### Local CAD controls
 
