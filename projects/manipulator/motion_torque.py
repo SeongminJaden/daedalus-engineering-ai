@@ -10,6 +10,7 @@ from core.materials import get_material
 from physics.dynamics.equations import CHRISTOFFEL_STEP, coriolis_matrix, mass_matrix
 from physics.dynamics.trajectory import JointTrajectory, TorqueProfile
 from .arm import build_arm, starting_sections
+from .payload import _parse_sections, _section_changes
 from .spec import SPEC
 
 
@@ -78,9 +79,35 @@ def _cycle_rms(fractions, outbound, returning, start_hold, end_hold, outbound_s,
 def motion_screen(start_rad, end_rad, duration_s, limits_nm, payload_kg=3.,
                   margin=SPEC.torque_margin, samples=21, *, speed_limits_rad_s=None,
                   continuous_limits_nm=None, endpoint_dwells_s=(0., 0.), return_payload_kg=None,
-                  return_duration_s=None):
+                  return_duration_s=None, section_overrides=None):
+    """Screen the reference arm, optionally comparing a second tube design on the same move."""
+    sections = starting_sections()
+    baseline_arm = build_arm(sections)
+    options = dict(start_rad=start_rad, end_rad=end_rad, duration_s=duration_s, limits_nm=limits_nm,
+                   payload_kg=payload_kg, margin=margin, samples=samples, speed_limits_rad_s=speed_limits_rad_s,
+                   continuous_limits_nm=continuous_limits_nm, endpoint_dwells_s=endpoint_dwells_s,
+                   return_payload_kg=return_payload_kg, return_duration_s=return_duration_s)
+    if section_overrides is None:
+        return _evaluate_motion(baseline_arm, **options)
+    changes = _section_changes(sections, section_overrides)
+    candidate_arm = build_arm(sections | section_overrides)
+    baseline = _evaluate_motion(baseline_arm, **options)
+    candidate = _evaluate_motion(candidate_arm, **options)
+    density = get_material(candidate_arm.material_id).density_kg_m3
+    baseline["link_mass_kg"] = baseline_arm.total_mass_kg(density)
+    candidate["link_mass_kg"] = candidate_arm.total_mass_kg(density)
+    quantities = ("static_required_nm", "moving_required_nm", "moving_rms_nm",
+                  "return_peak_required_nm", "cycle_rms_nm")
+    deltas = {joint: {key: row[key] - baseline["joints"][joint][key] for key in quantities if key in row}
+              for joint, row in candidate["joints"].items()}
+    return dict(sections=changes, baseline=baseline, candidate=candidate, delta_by_joint=deltas,
+                delta_link_mass_kg=candidate["link_mass_kg"] - baseline["link_mass_kg"])
+
+
+def _evaluate_motion(arm, start_rad, end_rad, duration_s, limits_nm, payload_kg, margin, samples,
+                     speed_limits_rad_s, continuous_limits_nm, endpoint_dwells_s, return_payload_kg,
+                     return_duration_s):
     """Sample a quintic time law with zero endpoint velocity and acceleration."""
-    arm = build_arm(starting_sections())
     start, end, limits = [np.asarray(x, dtype=float) for x in (start_rad, end_rad, limits_nm)]
     if any(v.shape != (arm.dof,) or not np.isfinite(v).all() for v in (start, end, limits)):
         raise ValueError("Expected six finite angles per pose and six finite torque limits")
@@ -227,9 +254,14 @@ if __name__ == "__main__":
                         help="Continuous RMS output torque ratings for the loaded round trip")
     parser.add_argument("--endpoint-dwells-s", type=float, nargs=2, metavar=("START", "END"),
                         default=(0., 0.), help="Loaded holding time per endpoint in the repeated cycle")
+    parser.add_argument("--compare-section", nargs=4, action="append",
+                        metavar=("LINK", "HEIGHT_M", "WIDTH_M", "WALL_M"),
+                        help="Compare an alternate link section, repeat for multiple links")
     parser.add_argument("--samples", type=int, default=21)
     args = parser.parse_args()
     try:
-        print(json.dumps(motion_screen(**vars(args)), indent=2, allow_nan=False))
+        options = vars(args)
+        options["section_overrides"] = _parse_sections(options.pop("compare_section"))
+        print(json.dumps(motion_screen(**options), indent=2, allow_nan=False))
     except (ValueError, OverflowError) as exc:
         parser.error(str(exc))

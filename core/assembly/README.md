@@ -650,3 +650,31 @@ joint stiffnesses selects 4 / 3 mm. For the 3 / 3 mm pair the nominal
 arm passes, but at 2.8 / 2.8 mm the extended arm exceeds the tolerance
 by 2.257 µm. `displacement_passes` reports the selected model's verdict;
 `bending_passes` retains the tube-only comparison for diagnosis.
+
+### Checking a shortlisted section in motion
+
+The nominal 4 / 3 mm design selected by the compliant-joint gauge example
+retains the reference 4 mm upper arm. Pass the forearm dimensions to
+the timed motion screen to rebuild its mass, gravity torque and inertia.
+Use one `--compare-section` per changed tube. Both designs follow the
+same joint-space path with identical loads and durations.
+
+```bash
+python -m projects.manipulator.motion_torque \
+  --start-rad 0 -.4 0 0 0 0 --end-rad 0 .4 0 0 0 0 \
+  --duration-s .7 --payload-kg 3 --return-duration-s 1.4 --return-payload-kg 0 \
+  --limits-nm 10 40.5 26.1 5 10 5 --compare-section forearm .07 .05 .003
+```
+
+| Nominal upper / forearm (mm) | Link mass (kg) | Shoulder outbound peak (N·m) | Elbow outbound peak (N·m) | Shoulder cycle RMS (N·m) |
+| --- | ---: | ---: | ---: | ---: |
+| 4 / 4 | 2.04395 | 40.709 | 26.198 | 12.921 |
+| 4 / 3 | 1.95030 | 40.309 | 26.076 | 12.742 |
+
+At the example shoulder and elbow ratings of 40.5 and 26.1 N·m, the
+reference arm exceeds both ratings and the candidate passes the sampled
+round-trip peak check. The peaks include a 1.3 torque margin; cycle RMS
+is unscaled. `delta_by_joint` reports candidate minus reference on each
+axis. For an undersize case, pass the actual reduced dimensions reported
+by the wall selector. Loads here use rigid-body inverse dynamics; the
+wall selector separately evaluates static stress and elastic displacement.

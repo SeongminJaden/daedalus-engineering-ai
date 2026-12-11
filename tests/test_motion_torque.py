@@ -225,3 +225,44 @@ def test_unequal_leg_cycle_matches_separate_reverse_motion_and_integral(return_s
 def test_invalid_return_duration(duration):
     with pytest.raises(ValueError, match="return duration"):
         motion_screen(START, END, 1., RATINGS, return_duration_s=duration)
+
+
+def test_motion_section_change_matches_parallel_axis_yaw_inertia():
+    from projects.manipulator.arm import Section
+    from projects.manipulator.spec import SPEC
+    delta_q = .5
+    result = motion_screen([0.]*6, [delta_q, 0., 0., 0., 0., 0.], 1., RATINGS,
+                           samples=5, margin=1., section_overrides={"forearm": Section(.07, .05, .003)})
+    # Shell removed when the cavity grows from 62x42 to 64x44 mm. The yaw
+    # axis passes through the shoulder, perpendicular to the forearm's length.
+    length = SPEC.forearm_m
+    r = SPEC.upper_arm_m + length / 2
+    def cavity_inertia(height, width):
+        mass = height * width * length * 2670.
+        return mass * (r*r + (length*length + width*width)/12)
+    inertia_delta = cavity_inertia(.062, .042) - cavity_inertia(.064, .044)
+    sampled_peak_acc = delta_q * 60 * .25 * .75 * .5
+    assert result["delta_by_joint"]["j1_base_yaw"]["moving_required_nm"] == pytest.approx(
+        inertia_delta * sampled_peak_acc)
+    assert result["delta_by_joint"]["j1_base_yaw"]["static_required_nm"] == 0.
+
+
+def test_cli_section_comparison_and_default_compatibility():
+    cmd = [sys.executable, "-m", "projects.manipulator.motion_torque",
+           "--start-rad", *map(str, START), "--end-rad", *map(str, END),
+           "--limits-nm", "10", "40.5", "26.1", "5", "10", "5", "--duration-s", ".7",
+           "--return-duration-s", "1.4", "--return-payload-kg", "0"]
+    default = json.loads(subprocess.check_output(cmd))
+    comparison = json.loads(subprocess.check_output(cmd + ["--compare-section", "forearm", ".07", ".05", ".003"]))
+    baseline, candidate = comparison["baseline"], comparison["candidate"]
+    assert all(baseline[key] == value for key, value in default.items())
+    assert not baseline["cycle"]["passes"] and candidate["cycle"]["passes"]
+    assert candidate["joints"]["j2_shoulder"]["moving_required_nm"] == pytest.approx(40.30931)
+    assert comparison["delta_link_mass_kg"] == pytest.approx(-.09365784923)
+    assert comparison["delta_by_joint"]["j2_shoulder"]["cycle_rms_nm"] < 0
+
+
+def test_motion_rejects_unknown_section_override():
+    from projects.manipulator.arm import Section
+    with pytest.raises(ValueError, match="Unknown link"):
+        motion_screen(START, END, 1., RATINGS, section_overrides={"unknown": Section(.07,.05,.003)})
