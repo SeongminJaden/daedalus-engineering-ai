@@ -3400,3 +3400,19 @@ report therefore already identifies the condition needed to suppress the
 percentage. For a fix check, verify both fields on job 388 and confirm that
 the closed control on job 386 retains a numeric result. This observation
 came from the report UI. No organizer reply or additional charge was recorded.
+
+## Jaw-frame orientation control — 2026-12-11 KST
+
+In local control `gripper-jaw-axis-001`, we postmultiplied the right jaw's
+transform relative to the tool by a 180° rotation about its local z axis.
+The finger is a rectangular box centred in its frame. After GLB export
+and reload, its tool-space vertex set matched the source when rounded to
+1e-8 m, and both apertures measured 39.99999962 mm. The right jaw's local
++x axis, expressed in tool coordinates, changed from (1, 0, 0) to (−1, 0, 0).
+A controller that interprets a local +x motion would therefore move in
+the opposite tool-space direction despite agreement on static aperture.
+
+Source SHA-256: `3d19da497a6431362b9705cf33eb73acae4c71826cf68c3c1da950e64c3ea3f3`.
+Control SHA-256: `f31337bb5c635569adf7f915149cfc1732a9cccefcf397c025740687872facca`.
+For a paired APP gripper run, check the jaw frame axes when correspondence
+exists. This synthetic control involved no service run or robot motion.
