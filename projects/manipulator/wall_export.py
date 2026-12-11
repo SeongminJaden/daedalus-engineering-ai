@@ -81,7 +81,7 @@ def _posed_step(bundle, arm, q, density, kernel):
                 center_of_mass_world_m=centers, tool_position_world_m=pose.tool_position().tolist())
 
 
-def export_selected(selected, directory, *, pose_rad=None):
+def export_selected(selected, directory, *, pose_rad=None, qualification=None):
     """Publish a new bundle after both solids and the URDF have been written."""
     if selected is None or not selected["passes"]:
         raise ValueError("No qualifying wall pair to export")
@@ -100,6 +100,16 @@ def export_selected(selected, directory, *, pose_rad=None):
         pose_rad = np.asarray(pose_rad, dtype=float)
         if pose_rad.shape != (arm.dof,) or not np.isfinite(pose_rad).all() or not arm.within_limits(pose_rad, tol=0):
             raise ValueError("Export pose must specify six finite joint angles within the joint limits")
+    if qualification is not None and qualification.get("status") != "geometry_only":
+        endpoints = qualification.get("endpoints", {})
+        nominal = endpoints.get("nominal", {})
+        poses = qualification.get("scope", {}).get("poses_rad", {})
+        if (qualification.get("status") != "qualified_static" or pose_rad is None
+                or poses != {qualification.get("waypoint"): pose_rad.tolist()}
+                or any(nominal.get(field) != selected[field] for field in ("upper_wall_m", "forearm_wall_m"))
+                or set(endpoints) != set(selected.get("endpoints", {"nominal": selected}))
+                or not all(row.get("passes") for row in endpoints.values())):
+            raise ValueError("Pose qualification does not match the selected geometry and export pose")
     kernel = require_kernel()
     dest.parent.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(dir=dest.parent) as temporary:
@@ -126,6 +136,7 @@ def export_selected(selected, directory, *, pose_rad=None):
                         density_kg_m3=density, arm_link_mass_kg=arm.total_mass_kg(density), parts=parts)
         if pose_rad is not None:
             manifest["posed_assembly"] = _posed_step(bundle, arm, pose_rad, density, kernel)
+            manifest["posed_assembly"]["qualification"] = qualification or {"status": "geometry_only"}
         (bundle / "manifest.json").write_text(json.dumps(manifest, indent=2, allow_nan=False) + "\n")
         bundle.rename(dest)
     return manifest

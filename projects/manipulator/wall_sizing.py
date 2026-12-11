@@ -10,7 +10,7 @@ import numpy as np
 from core.materials import get_material
 from physics.buckling import analyze_column
 from .arm import starting_sections
-from .payload import load_waypoints, screen
+from .payload import default_waypoints, load_waypoints, screen
 from .spec import SPEC
 
 
@@ -137,7 +137,8 @@ def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, 
                  standoff_range_m=None, tube_torsion=False, torsional_shear_limit_pa=None, von_mises_limit_pa=None,
                  principal_tension_limit_pa=None, principal_compression_limit_pa=None,
                  buckling_k_factors=None, buckling_min_factor=None, buckling_model="euler",
-                 column_compressive_yield_pa=None, plate_buckling_k=None, plate_proportional_limit_pa=None):
+                 column_compressive_yield_pa=None, plate_buckling_k=None, plate_proportional_limit_pa=None,
+                 include_joint_requirements=False):
     """Compare catalog pairs at fixed outer dimensions, payload, tool and sampled poses."""
     if any(not math.isfinite(x) or x <= 0 for x in (stress_limit_pa, tool_limit_m)):
         raise ValueError("Supply positive finite allowable stress and displacement limits")
@@ -235,6 +236,8 @@ def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, 
                    displacement_passes=displacement_ok,
                    stress_passes=stress <= stress_limit_pa, bending_passes=bending["peak_m"] <= tool_limit_m,
                    torque_passes=design["target_within_static_limits"], passes=passed)
+        if include_joint_requirements:
+            row["joint_requirements"] = design["joint_requirements"]
         if not row["torque_passes"]:
             row["overloaded_joints"] = [joint for joint in design["joint_requirements"] if joint["spare_nm"] < 0]
         if buckling_k_factors is not None:
@@ -404,6 +407,39 @@ def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, 
     return report
 
 
+def select_for_export(options, pose, include_pose):
+    """Evaluate the catalog, then isolate the chosen design's results at the posed geometry."""
+    waypoints = options.get("waypoints")
+    if waypoints is not None and (not isinstance(waypoints, dict) or not waypoints):
+        raise ValueError("Provide at least one named waypoint")
+    waypoints = default_waypoints() if waypoints is None else dict(waypoints)
+    matched = next((name for name, angles in waypoints.items()
+                    if isinstance(angles, (list, tuple)) and list(pose) == list(angles)), None)
+    if include_pose and matched is None:
+        matched = "export_pose"
+        if matched in waypoints:
+            raise ValueError("Waypoint name 'export_pose' already identifies a different pose")
+        waypoints[matched] = list(pose)
+    report = select_walls(**(options | {"waypoints": waypoints}))
+    selected = report["selected"]
+    if matched is None:
+        qualification = dict(status="geometry_only")
+    elif selected is None:
+        qualification = dict(status="no_qualifying_design", waypoint=matched)
+    else:
+        replay = select_walls(**(options | dict(upper_walls_m=[selected["upper_wall_m"]],
+                            forearm_walls_m=[selected["forearm_wall_m"]], waypoints={matched: list(pose)},
+                            include_joint_requirements=True)))
+        row, = replay.pop("candidates")
+        if not row["passes"]:
+            raise ValueError("Pose-specific qualification disagrees with catalog selection")
+        qualification = dict(status="qualified_static", waypoint=matched,
+                             scope={k: v for k, v in replay.items() if k not in ("tradeoffs", "selected")},
+                             endpoints=row.get("endpoints", {"nominal": row}))
+    report["export_pose_qualification"] = qualification
+    return report
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--upper-walls-m", nargs="+", type=float, required=True)
@@ -449,18 +485,27 @@ if __name__ == "__main__":
                         help="Write nominal upper/forearm STEP solids and arm URDF for the qualifying selection")
     parser.add_argument("--export-pose-rad", metavar="ANGLE", nargs=6, type=float,
                         help="Also export posed assembly STEP at J1 through J6 angles in radians")
+    parser.add_argument("--qualify-export-pose", action="store_true",
+                        help="Include the export pose in static catalog selection and save its endpoint checks")
     args = parser.parse_args()
     try:
         if args.waypoints:
             args.waypoints = load_waypoints(args.waypoints)
         export_directory = vars(args).pop("export_selected")
         pose = vars(args).pop("export_pose_rad")
+        qualify = vars(args).pop("qualify_export_pose")
+        if qualify and pose is None:
+            parser.error("--qualify-export-pose requires --export-pose-rad")
         if pose is not None and not export_directory:
             parser.error("--export-pose-rad requires --export-selected")
-        report = select_walls(**vars(args))
+        report = select_walls(**vars(args)) if pose is None else select_for_export(vars(args), pose, qualify)
         if export_directory:
             from .wall_export import export_selected
-            export_selected(report["selected"], export_directory, pose_rad=pose)
+            if report["selected"] is None:
+                print(json.dumps(report, indent=2, allow_nan=False))
+                parser.exit(2, "No qualifying design across the selection poses; no bundle written.\n")
+            export_selected(report["selected"], export_directory, pose_rad=pose,
+                            qualification=report.get("export_pose_qualification"))
             report["export_directory"] = export_directory
         print(json.dumps(report, indent=2, allow_nan=False))
     except (OSError, ValueError, OverflowError, ModuleNotFoundError) as exc:

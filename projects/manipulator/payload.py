@@ -95,6 +95,10 @@ def _parse_sections(rows):
     return overrides
 
 
+def default_waypoints():
+    return {"extended": stretched_pose().tolist(), "bent": [0, .5, -1, 0, .5, 0]}
+
+
 def screen(limits_nm, target_kg=SPEC.payload_kg, margin=SPEC.torque_margin, *,
            tool_mass_kg=0.0, tool_com_m=(0.0, 0.0, 0.0),
            waypoints=None, interior_samples=0, section_overrides=None, joint_stiffness_nm_rad=None,
@@ -111,7 +115,7 @@ def screen(limits_nm, target_kg=SPEC.payload_kg, margin=SPEC.torque_margin, *,
     names = [joint.name for joint in arm.actuated_joints()]
     limits = dict(zip(names, limits_nm, strict=True))
     if waypoints is None:
-        waypoints = {"extended": stretched_pose().tolist(), "bent": [0, .5, -1, 0, .5, 0]}
+        waypoints = default_waypoints()
     poses = _sample_poses(arm, waypoints, interior_samples)
     material = get_material(arm.material_id)
     density = material.density_kg_m3

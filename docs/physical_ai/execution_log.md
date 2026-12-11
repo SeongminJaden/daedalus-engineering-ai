@@ -5286,3 +5286,13 @@ previous unperturbed results and adds minimum margins and witness sites.
 [Margins and assumptions](workcell-web-400-pin-depth-margins.json).
 My Page showed eleven New reports, eleven empty replies and 55 credits.
 The offline analysis used the previous job and incurred no credit cost.
+
+### Robot design · include the exported pose in wall selection
+
+The export command can now add its six angles to the design load cases
+before ranking catalog wall gauges. The manifest records whether the pose
+was exported as geometry only or qualified against the requested static
+checks. The qualified case includes the pose-specific loads and checks
+at each specified manufacturing endpoint. In the 4 / 3 mm example all
+four endpoints passed. Nominal displacement was 45.713 µm and the maximum
+was 47.991 µm with both walls reduced. [CLI and manifest interpretation](../../core/assembly/README.md#qualifying-the-pose-supplied-to-cad).

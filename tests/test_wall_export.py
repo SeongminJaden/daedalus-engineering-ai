@@ -22,7 +22,7 @@ def test_wall_export_cli_matches_nominal_geometry_and_simulation_mass(tmp_path):
         "--forearm-walls-m", ".003", "--wall-undersize-m", ".0002", ".0002",
         "--limits-nm", "10", "32", "21", "5", "8", "5", "--target-kg", "3", "--tool-mass-kg", ".5",
         "--tool-com-m", ".08", ".04", "0", "--stress-limit-pa", "1320000", "--tool-limit-m", ".000060",
-        "--export-selected", str(dest), "--export-pose-rad", ".3", ".4", "-.8", ".2", ".5", "-.3"])
+        "--export-selected", str(dest), "--export-pose-rad", ".3", ".4", "-.8", ".2", ".5", "-.3", "--qualify-export-pose"])
     chosen = json.loads(result)["selected"]
     doc = json.loads((dest / "manifest.json").read_text())
     urdf = ET.parse(dest / doc["urdf"])
@@ -50,6 +50,14 @@ def test_wall_export_cli_matches_nominal_geometry_and_simulation_mass(tmp_path):
         with pytest.raises(ValueError, match="center of mass"):
             _check_mass_properties(dest / part["file"], inertial, doc["density_kg_m3"], kernel)
     posed = doc["posed_assembly"]
+    qualification = posed["qualification"]
+    assert qualification["status"] == "qualified_static"
+    assert set(qualification["endpoints"]) == {"nominal", "upper_reduced", "forearm_reduced", "both_reduced"}
+    assert qualification["scope"]["poses_rad"] == {"export_pose": [.3,.4,-.8,.2,.5,-.3]}
+    assert qualification["scope"]["target_kg"] == 3
+    nominal = qualification["endpoints"]["nominal"]
+    assert nominal["peak_root_stress_pa"] == pytest.approx(1160424.93)
+    assert len(nominal["joint_requirements"]) == 6
     assert (dest / posed["file"]).is_file() and len(posed["center_of_mass_world_m"]) == 6
     # Shoulder is 150 mm above the base. J1 rotates about y, J2 about local z.
     half = doc["parts"]["upper_arm"]["length_m"] / 2
@@ -79,3 +87,20 @@ def test_invalid_assembly_export_pose_leaves_no_output(tmp_path, pose):
     with pytest.raises(ValueError, match="joint angles"):
         export_selected(selected, tmp_path / "arm", pose_rad=pose)
     assert not (tmp_path / "arm").exists()
+
+def test_pose_qualification_changes_selection_and_reuses_matching_waypoint(tmp_path):
+    from projects.manipulator.wall_sizing import select_for_export
+    opts = dict(upper_walls_m=[.003], forearm_walls_m=[.003], stress_limit_pa=1.28e6,
+                tool_limit_m=.01, limits_nm=[100]*6, target_kg=3, tool_mass_kg=.5,
+                tool_com_m=(.08,.04,0), waypoints={"folded": [0,.5,-1,0,.5,0]})
+    geometry = select_for_export(opts, [0]*6, False)
+    assert geometry["selected"] and geometry["export_pose_qualification"] == {"status": "geometry_only"}
+    checked = select_for_export(opts, [0]*6, True)
+    assert checked["selected"] is None and checked["export_pose_qualification"]["status"] == "no_qualifying_design"
+    assert checked["candidates"][0]["stress_pose"] == "export_pose"
+    prior = select_for_export(opts, opts["waypoints"]["folded"], False)
+    assert prior["export_pose_qualification"]["waypoint"] == "folded" and len(prior["poses_rad"]) == 1
+
+    with pytest.raises(ValueError, match="does not match"):
+        export_selected(prior["selected"], tmp_path / "stale", pose_rad=[0]*6,
+                        qualification=prior["export_pose_qualification"])

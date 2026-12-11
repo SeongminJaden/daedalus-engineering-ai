@@ -1240,8 +1240,8 @@ Add `--export-pose-rad .3 .4 -.8 .2 .5 -.3` to the wall selection command above,
 using a new export directory. Angles are in radians, in J1 through J6 order.
 The option adds `posed_arm.step`, a six-solid compound of the nominal hollow
 link stock in the base coordinate frame. The chosen pose must satisfy every
-joint travel limit. This is a geometry export. For load qualification at the
-same angles, include that pose in the selection's `--waypoints` file.
+joint travel limit. Add `--qualify-export-pose` to include these angles in
+the static catalog selection.
 
 For the 4/3 mm example the measured upper-arm center is (84.930, 187.586,
 −26.272) mm and the forearm center is (242.656, 192.956, −75.062) mm. The
@@ -1250,3 +1250,28 @@ assembly STEP back and matches all six solids to their expected world-frame
 mass, center and rotated centroidal inertia. The manifest records the joint
 angles, measured centers and calculated tool point. The compound contains the
 link stock only. Actuators, fitted hardware and payload require their own solids.
+
+#### Qualifying the pose supplied to CAD
+
+Append both flags in the same invocation of the wall selector:
+
+```sh
+--export-pose-rad .3 .4 -.8 .2 .5 -.3 --qualify-export-pose
+```
+
+The selector keeps its default extended and bent poses, or the named poses in
+`--waypoints`, and adds the export pose before ranking candidate gauges. A pose
+already present with identical angles retains its name. When no pair qualifies,
+the CLI returns a nonzero exit code, prints the catalog findings and leaves the
+bundle unpublished.
+
+Read `posed_assembly.qualification` in the manifest. A `geometry_only` pose
+received a joint-travel check and geometric readback. A `qualified_static`
+pose also participated in selection. Its `scope` identifies payload, tool,
+ratings, margin, displacement model and enabled allowables. The endpoint rows
+come from replaying the selected gauges at that single pose, including all six
+joint torque requirements. In the 4/3 mm example the nominal root stress is
+1.160425 MPa, nominal displacement is 45.713 µm and required shoulder torque
+is 29.610 N·m. With both walls reduced, displacement reaches 47.991 µm. These
+values apply to static gravity at the stated pose and the specified discrete
+manufacturing conditions.
