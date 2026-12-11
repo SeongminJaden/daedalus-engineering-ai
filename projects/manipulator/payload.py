@@ -103,7 +103,7 @@ def screen(limits_nm, target_kg=SPEC.payload_kg, margin=SPEC.torque_margin, *,
            tool_mass_kg=0.0, tool_com_m=(0.0, 0.0, 0.0), payload_com_m=(0., 0., 0.),
            waypoints=None, interior_samples=0, section_overrides=None, joint_stiffness_nm_rad=None,
            tool_displacement_limit_m=None, report_tube_torsion=False, candidate_capacity_check=None, candidate_root_stress_limit_pa=None,
-           root_normal_limits=None, report_holding_torques=False, beam_axial_limit_m=None, beam_axial_capacity=False, beam_axial_stress_limit_pa=None, beam_axial_shear_limit_pa=None, beam_axial_von_mises_limit_pa=None):
+           root_normal_limits=None, report_holding_torques=False, beam_axial_limit_m=None, beam_axial_capacity=False, beam_axial_stress_limit_pa=None, beam_axial_shear_limit_pa=None, beam_axial_von_mises_limit_pa=None, report_column_loads=False):
     """Screen the reference arm and optionally one combination of link sections.
 
     report_tube_torsion adds a separate forward response for the wall selector.
@@ -192,6 +192,11 @@ def screen(limits_nm, target_kg=SPEC.payload_kg, margin=SPEC.torque_margin, *,
             if beam_axial_von_mises_limit_pa is not None:
                 capacity = von_mises_payload_interval(capacity,unloaded,unit,beam_axial_von_mises_limit_pa)
                 capacity["von_mises_allowable_pa"] = beam_axial_von_mises_limit_pa
+            if report_column_loads:
+                record["column_compression_affine"] = {
+                    name:{link:(-tube["root_force_n"], -unit[axial_model]["poses"][name]["tubes"][link]["root_force_n"])
+                          for link,tube in point["tubes"].items()}
+                    for name,point in unloaded[axial_model]["poses"].items()}
             capacity["allowable_m"] = beam_axial_limit_m
             capacity["target_within_interval"] = (capacity["feasible"] and target_kg >= capacity["min_payload_kg"]
                     and (capacity["max_payload_kg"] is None or target_kg <= capacity["max_payload_kg"]))

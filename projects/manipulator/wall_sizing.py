@@ -51,6 +51,49 @@ def _column_check(section, material, length, k, compression, required_factor, mo
                 model_capacity_n=capacity, model_load_factor=factor, qualifies=status in ("no_compression", "passes"))
 
 
+def _column_payload_interval(base, columns, forces, factor, target):
+    """Intersect signed axial compression with each tube's admissible column force."""
+    span = dict(base)
+    if not span["feasible"]:
+        return span
+    for pose, members in forces.items():
+        for link,(bias,slope) in members.items():
+            col = columns[link]
+            critical = col["model_capacity_n"]
+            # If Euler is inapplicable, only noncompressive states are qualified.
+            limit = critical/factor if critical is not None else 0.
+            check = "column_buckling" if critical is not None else "column_model_applicability"
+            details = dict(link=link, model_branch=col["model_branch"], k_factor=col["k_factor"],
+                           model_capacity_n=critical, required_factor=factor, allowable_compression_n=limit,
+                           compression_bias_n=bias, compression_slope_n_per_kg=slope)
+            if slope == 0:
+                if bias <= limit:
+                    continue
+                span.update(feasible=False,min_payload_kg=None,max_payload_kg=None,pose=pose,
+                            reason="Constant column compression exceeds the qualified range",
+                            column_witness=dict(**details,compression_n=bias),target_within_interval=False)
+                return span
+            edge = (limit-bias)/slope
+            side = "max" if slope > 0 else "min"
+            key = side+"_payload_kg"
+            previous = span[key]
+            if (side == "max" and (previous is None or edge < previous)) or (side == "min" and edge > previous):
+                for field in ("_corner","_shear","_von_mises","_joint"):
+                    span.pop(side+field,None)
+                span.update({key:edge,side+"_constraint":check,side+"_pose":pose,
+                             side+"_column":dict(**details,compression_n=limit)})
+            low,high = span["min_payload_kg"],span["max_payload_kg"]
+            if high is not None and low > high:
+                span.update(feasible=False,min_payload_kg=None,max_payload_kg=None,pose=pose,
+                            reason="Column and other payload intervals do not overlap",
+                            column_witness=dict(**details,conflicting_min_kg=low,conflicting_max_kg=high),
+                            target_within_interval=False)
+                return span
+    span["target_within_interval"] = target >= span["min_payload_kg"] and (
+            span["max_payload_kg"] is None or target <= span["max_payload_kg"])
+    return span
+
+
 def _plate_checks(section, stresses, material, k, proportional_limit):
     """Screen each ideal flat wall against a uniform envelope of its root stress."""
     t = section.wall_thickness_m
@@ -187,7 +230,7 @@ def _payload_tolerance(interval, target):
     result = dict(target_kg=target, symmetric_tolerance_kg=width, min_operating_kg=target-width,
                 max_operating_kg=target+width, limiting_side="lower" if lower_limits else "upper",
                 witness=interval["lower_witness" if lower_limits else "upper_witness"])
-    for field in ("root_normal_allowables_pa","torsional_shear_allowable_pa","von_mises_allowable_pa"):
+    for field in ("root_normal_allowables_pa","torsional_shear_allowable_pa","von_mises_allowable_pa","column_model"):
         if field in interval:
             result[field] = interval[field]
     return result
@@ -221,7 +264,7 @@ def _wall_axial_interval(endpoints, target_kg, reserve_kg):
         wall = dict(endpoint=name, upper_wall_m=row["upper_wall_m"], forearm_wall_m=row["forearm_wall_m"])
         if not span["feasible"]:
             return dict(feasible=False, min_payload_kg=None, max_payload_kg=None, reason=span["reason"],
-                        infeasible_witness=dict(**wall, pose=span.get("pose"), **span.get("stress_witness",{})),
+                        infeasible_witness=dict(**wall, pose=span.get("pose"), **span.get("stress_witness",{}), **span.get("column_witness",{})),
                         target_within_interval=False, reserve_within_interval=False)
         for side in ("min","max"):
             mass = span[side+"_payload_kg"]
@@ -229,7 +272,7 @@ def _wall_axial_interval(endpoints, target_kg, reserve_kg):
                 continue
             witness = dict(**wall, payload_kg=mass, constraint=span[side+"_constraint"],
                            pose=span[side+"_pose"], joint=span.get(side+"_joint"))
-            for extra in ("_corner","_shear","_von_mises"):
+            for extra in ("_corner","_shear","_von_mises","_column"):
                 if side+extra in span:
                     witness.update(span[side+extra])
             if side == "min" and (lower is None or mass > lower):
@@ -249,7 +292,7 @@ def _wall_axial_interval(endpoints, target_kg, reserve_kg):
 
 def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, limits_nm, *,
                  target_kg=SPEC.payload_kg, tool_mass_kg=0., tool_com_m=(0., 0., 0.), payload_com_m=(0., 0., 0.), waypoints=None,
-                 wall_undersize_m=(0., 0.), joint_stiffness_nm_rad=None, tool_rotation_limit_rad=None, beam_axial_limit_m=None, beam_axial_capacity=False, capacity_root_stress=False, capacity_torsional_shear=False, capacity_von_mises=False,
+                 wall_undersize_m=(0., 0.), joint_stiffness_nm_rad=None, tool_rotation_limit_rad=None, beam_axial_limit_m=None, beam_axial_capacity=False, capacity_root_stress=False, capacity_torsional_shear=False, capacity_von_mises=False, capacity_column=False,
                  pointing_axis=None, pointing_limit_rad=None, standoff_m=None, target_offset_limit_m=None,
                  standoff_range_m=None, tube_torsion=False, torsional_shear_limit_pa=None, von_mises_limit_pa=None,
                  principal_tension_limit_pa=None, principal_compression_limit_pa=None,
@@ -265,7 +308,9 @@ def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, 
         raise ValueError("Full-interval torsional shear requires a torsional shear allowable")
     if capacity_von_mises and von_mises_limit_pa is None:
         raise ValueError("Full-interval von Mises stress requires a von Mises allowable")
-    if selection_objective == "max-symmetric-payload" or capacity_root_stress or capacity_torsional_shear or capacity_von_mises:
+    if capacity_column and buckling_k_factors is None:
+        raise ValueError("Full-interval column screening requires buckling K factors")
+    if selection_objective == "max-symmetric-payload" or capacity_root_stress or capacity_torsional_shear or capacity_von_mises or capacity_column:
         beam_axial_capacity = True
     if link_mass_budget_kg is not None and (not math.isfinite(link_mass_budget_kg) or link_mass_budget_kg < 0):
         raise ValueError("Link mass budget must be finite and nonnegative in kg")
@@ -364,7 +409,8 @@ def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, 
                         beam_axial_capacity=compute_capacity,
                         beam_axial_stress_limit_pa=stress_limit_pa if compute_capacity and capacity_root_stress else None,
                         beam_axial_shear_limit_pa=torsional_shear_limit_pa if compute_capacity and capacity_torsional_shear else None,
-                        beam_axial_von_mises_limit_pa=von_mises_limit_pa if compute_capacity and capacity_von_mises else None)
+                        beam_axial_von_mises_limit_pa=von_mises_limit_pa if compute_capacity and capacity_von_mises else None,
+                        report_column_loads=compute_capacity and capacity_column)
         design = sample["candidate"]
         stresses = design["beam_peaks"]
         governing = max(stresses, key=lambda link: stresses[link]["root_normal_stress_pa"])
@@ -416,6 +462,9 @@ def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, 
                                       buckling_min_factor, buckling_model, column_compressive_yield_pa)
                 check["pose"] = peak["root_axial_compression_n_pose"] if check["compression_n"] else None
                 columns[link] = check
+            if compute_capacity and capacity_column:
+                row["beam_axial_payload_interval"] = _column_payload_interval(row["beam_axial_payload_interval"],
+                        columns, design["column_compression_affine"], buckling_min_factor, payload_kg)
             row["columns"] = columns
             row["buckling_qualifies"] = all(col["qualifies"] for col in columns.values())
             row["passes"] = row["passes"] and row["buckling_qualifies"]
@@ -541,6 +590,9 @@ def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, 
         if compute_capacity:
             row["wall_endpoint_axial_payload_interval"] = _wall_axial_interval(
                 row.get("endpoints", {"nominal":nominal}), target_kg, required_reserve_kg)
+            if capacity_column:
+                row["wall_endpoint_axial_payload_interval"]["column_model"] = dict(model=buckling_model,
+                        k_factors=list(buckling_k_factors), min_factor=buckling_min_factor)
             if capacity_von_mises:
                 row["wall_endpoint_axial_payload_interval"]["von_mises_allowable_pa"] = von_mises_limit_pa
             if capacity_torsional_shear:
@@ -582,6 +634,8 @@ def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, 
                 allowable_tool_displacement_m=tool_limit_m, target_kg=target_kg, tool_mass_kg=tool_mass_kg,
                 tool_com_m=list(tool_com_m), payload_com_m=list(payload_com_m), poses_rad=sample["poses_rad"], torque_margin=sample["margin"],
                 torque_limits_nm=sample["limits_nm"], wall_undersize_m=list(wall_undersize_m))
+    if capacity_column:
+        report["payload_interval_column_buckling"] = True
     if capacity_von_mises:
         report["payload_interval_von_mises"] = True
     if capacity_torsional_shear:
@@ -780,6 +834,7 @@ def add_static_arguments(parser):
     parser.add_argument("--stress-limit-pa", type=float, required=True)
     parser.add_argument("--tool-limit-m", type=float, required=True)
     parser.add_argument("--beam-axial-limit-m", type=float, help="Separate tool displacement limit from axial strain plus bending of both tubes")
+    parser.add_argument("--capacity-column", action="store_true", help="Apply the specified global column model across the axial displacement payload interval")
     parser.add_argument("--capacity-von-mises", action="store_true", help="Apply the same-corner von Mises allowable across the axial displacement payload interval")
     parser.add_argument("--capacity-torsional-shear", action="store_true", help="Apply the torsional shear allowable across the full axial displacement payload interval")
     parser.add_argument("--capacity-root-stress", action="store_true", help="Apply root normal stress limits over the entire torque and axial-displacement payload interval")

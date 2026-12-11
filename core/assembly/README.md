@@ -2315,3 +2315,36 @@ while the equivalent stress exceeds its limit. The interval applies to the
 sampled poses and endpoint geometries under static gravity. It uses axial
 and bending normal stress and single-cell torsional shear. Transverse shear
 and local stress concentrations are outside this model.
+
+#### Global column compression over the static payload interval
+
+Use `--capacity-column` with the existing effective length factors, required
+column load factor and column model. For each sampled pose, link and actual
+wall geometry the solver uses the signed root compression from self-weight
+and the fixed tool, plus the compression per kilogram of added payload.
+Tension consumes no column capacity. Compression must stay below the modeled
+critical force divided by the required load factor. With Euler-only screening,
+a tube outside the elastic-column applicability range can qualify only in
+noncompressive states. The Johnson–Euler option supplies a short-column
+capacity using the specified compressive yield or the material yield proxy.
+
+```sh
+pose_file=$(mktemp)
+printf '%s\n' '{"up":[0,1.5707963267948966,0,0,0,0],"down":[0,-1.5707963267948966,0,0,0,0]}' > "$pose_file"
+python -m projects.manipulator.wall_sizing --upper-walls-m .004 --forearm-walls-m .004 \
+  --limits-nm 100 100 100 100 100 100 --stress-limit-pa 100000000 --tool-limit-m .001 \
+  --waypoints "$pose_file" --target-kg 3 --wall-undersize-m .0004 .0004 --beam-axial-limit-m .01 \
+  --buckling-k-factors 2 2 --buckling-min-factor 3 --buckling-model johnson-euler --capacity-column
+rm "$pose_file"
+```
+
+This axial-load benchmark deliberately uses vertical poses and a loose
+displacement ceiling to isolate column behavior. The 3.6 mm forearm in the
+upright pose governs. Its idealized Johnson capacity is **207.928 kN**,
+giving **69.309 kN** allowable compression. The fixed compression is 7.667 N
+and each added kilogram contributes 9.80665 N. The resulting mathematical
+column boundary is **7066.802 kg**. At the 3 kg design target the same tube
+carries only **37.087 N**. The large separation shows how little the column
+criterion constrains this specific vertical load case. A robot payload rating
+also requires evaluation of its working poses, joints, bearings, local
+buckling, stresses and dynamic loads.

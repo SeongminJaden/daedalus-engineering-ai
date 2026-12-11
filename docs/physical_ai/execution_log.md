@@ -6176,3 +6176,13 @@ All six roller sections matched the recorded contours. The input GLBs are
 evidence index. The issue list showed 11 New reports, no replies and
 52 credits. No job was resubmitted.
 [Paired controls and reproduction commands](pai-2-compression.md#offline-replay-with-the-published-workcell).
+
+### Robot design · column buckling versus a positioning requirement
+
+For two vertical poses and 4 mm stock with 0.4 mm undersize endpoints,
+the 3 kg target produces only 37.087 N forearm compression against the
+idealized 69.309 kN Johnson allowable. Applying a 0.300 µm tool
+displacement ceiling to the same case limits added payload to 4.465013 kg.
+With the much looser 10 mm ceiling, the model reaches the isolated column
+boundary at 7066.802 kg. That extrapolated boundary is not a robot rating.
+[Model, effective lengths and CLI](../../core/assembly/README.md#global-column-compression-over-the-static-payload-interval).

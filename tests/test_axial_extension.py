@@ -369,3 +369,47 @@ def test_von_mises_interior_interval_and_impassable_constant():
     assert span["min_von_mises"]["signed_normal_pa"] == pytest.approx(-1)
     result = von_mises_payload_interval(base,model(7.,0.),model(0.,0.),6.)
     assert not result["feasible"] and result["stress_witness"]["normal_bias_pa"] == 7
+
+
+def test_column_capacity_johnson_limit_against_hand_geometry_and_force_replay():
+    from projects.manipulator.wall_sizing import select_walls
+    opts = dict(upper_walls_m=[.004],forearm_walls_m=[.004],stress_limit_pa=1e8,tool_limit_m=.001,
+                limits_nm=[100]*6,waypoints={"up":[0,math.pi/2,0,0,0,0],"down":[0,-math.pi/2,0,0,0,0]},
+                target_kg=3.,wall_undersize_m=(.0004,.0004),beam_axial_limit_m=.01,capacity_column=True,
+                buckling_k_factors=[2,2],buckling_min_factor=3,buckling_model="johnson-euler")
+    span = select_walls(**opts)["selected"]["wall_endpoint_axial_payload_interval"]
+    w = span["upper_witness"]
+    assert (w["constraint"],w["endpoint"],w["link"],w["pose"],w["model_branch"]) == (
+            "column_buckling","forearm_reduced","forearm","up","johnson")
+    t = w["forearm_wall_m"]
+    arm = build_arm(starting_sections() | {"forearm":Section(.07,.05,t)})
+    mat = get_material(arm.material_id)
+    link = arm.link("forearm")
+    h,b = .07,.05
+    area = b*h-(b-2*t)*(h-2*t)
+    inertia = (h*b**3-(h-2*t)*(b-2*t)**3)/12
+    slender = 2*link.length_m/math.sqrt(inertia/area)
+    sy = mat.yield_strength_pa
+    critical = area*sy*(1-sy*slender**2/(4*math.pi**2*mat.axial_modulus_pa()))
+    fixed = sum(arm.link(n).mass_kg(mat.density_kg_m3) for n in ("forearm","wrist_roll_body","wrist_pitch_body","tool_flange"))
+    assert span["max_payload_kg"] == pytest.approx(critical/(3*9.80665)-fixed,rel=1e-12)
+    for increment,passes in [(-.1,True),(.1,False)]:
+        sample = beam_response(arm,opts["waypoints"],mat,span["max_payload_kg"]+increment,0.,(0,0,0))
+        compression = sample["beam_peaks"]["forearm"]["root_axial_compression_n"]
+        assert bool(3*compression <= critical) == passes
+
+
+def test_column_euler_applicability_requires_noncompression_over_interval():
+    from projects.manipulator.wall_sizing import select_walls
+    opts = dict(upper_walls_m=[.004],forearm_walls_m=[.004],stress_limit_pa=1e8,tool_limit_m=.001,
+                limits_nm=[100]*6,target_kg=3.,beam_axial_limit_m=.01,capacity_column=True,
+                buckling_k_factors=[2,2],buckling_model="euler")
+    up = select_walls(**opts,waypoints={"up":[0,math.pi/2,0,0,0,0]})["candidates"][0]
+    span = up["wall_endpoint_axial_payload_interval"]
+    assert not span["feasible"] and span["infeasible_witness"]["model_branch"] is None
+    assert span["infeasible_witness"]["pose"] == "up"
+    down = select_walls(**opts,waypoints={"down":[0,-math.pi/2,0,0,0,0]})["selected"]
+    assert down["wall_endpoint_axial_payload_interval"]["feasible"]
+    assert down["wall_endpoint_axial_payload_interval"]["upper_witness"]["constraint"] != "column_buckling"
+    with pytest.raises(ValueError,match="buckling K"):
+        select_walls(**(opts|{"buckling_k_factors":None}))
