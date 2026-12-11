@@ -6073,3 +6073,12 @@ upper limit fell to 2.363392 kg. Both upper bounds came from displacement.
 The inverse calculation includes link self-weight, fixed tool load and static
 joint torque limits. A separate counterbalance case exhibited a positive
 lower bound. [CLI example and model scope](../../core/assembly/README.md#payload-interval-with-axial-strain-and-bending-at-the-tool-origin).
+
+### Job 400 · full-node shell check for a future tray retest
+
+The complete bin-3 selection had 927 open edges on export and zero at
+source. A local floor with its bottom faces removed preserved all three
+silhouettes and the passage width while losing solid closure. Record
+shell evidence independently when evaluating a candidate return.
+The authenticated WEB page showed 11 New reports, no replies and 52 credits.
+[Paired CLI and sensitivity control](pai-2-compression.md#replaying-a-complete-named-floor-on-a-candidate-export).

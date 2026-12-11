@@ -10,6 +10,7 @@ from shapely.geometry import Polygon, box
 from shapely.ops import unary_union
 import trimesh
 
+from scripts.audit_mesh_seams import incidence, shell_volumes
 from scripts.prepare_animated_slide import encode, parse
 
 
@@ -53,14 +54,19 @@ def selected_mesh(blob, name):
     return mesh, primitives
 
 
-def selected_footprint(blob, name, plane="xz"):
+def selected_footprint(blob, name, plane="xz", *, shells=False):
     mesh, primitives = selected_mesh(blob, name)
     triangles = mesh.triangles[:, :, PROJECTIONS[plane]] * 1000
     projected = unary_union([p for tri in triangles if (p := Polygon(tri)).area > 0])
     if projected.is_empty and plane == "xz":
         raise ValueError(f"No nonzero projected area for {name!r}")
-    return projected, dict(node=name, primitives=primitives,
-                           triangles=len(triangles), bounds_m=mesh.bounds.tolist())
+    stats = dict(node=name, primitives=primitives, triangles=len(triangles), bounds_m=mesh.bounds.tolist())
+    if shells:
+        vertices, inverse = np.unique(mesh.vertices, axis=0, return_inverse=True)
+        faces = inverse.reshape(-1)[mesh.faces]
+        stats["edge_incidence"] = incidence(faces)
+        stats["shell_volumes"] = shell_volumes(vertices, faces)
+    return projected, stats
 
 
 def square_opening(footprint):
@@ -91,14 +97,14 @@ def square_opening(footprint):
     return dict(side_mm=side, yaw_deg=float(np.rad2deg(theta)), aligned_side_mm=float(max(spans(0))))
 
 
-def compare_control(source, returned, plane="xz", opening=False, name="bin-3"):
+def compare_control(source, returned, plane="xz", opening=False, name="bin-3", *, shells=False):
     if opening and plane != "xz":
         raise ValueError("The vertical passage calculation requires the XZ plane")
     records = []
     projections = []
     for path in (source, returned):
         blob = path.read_bytes()
-        area, stats = selected_footprint(blob, name, plane)
+        area, stats = selected_footprint(blob, name, plane, shells=shells)
         if opening:
             stats["square_opening"] = square_opening(area)
         projections.append(area)
@@ -132,9 +138,12 @@ if __name__ == "__main__":
                         help="Compare a named floor in a paired control or retest")
     parser.add_argument("--projection", choices=PROJECTIONS, help="World plane for --compare-floor (default: xz)")
     parser.add_argument("--square-opening", action="store_true", help="Minimum square aperture for vertical passage, with free yaw and translation")
+    parser.add_argument("--shells", action="store_true", help="Audit all triangles selected by the named node in both GLBs")
     parser.add_argument("--floor-node", choices=[f"bin-{i}" for i in range(4)],
                         help="Floor to compare (default: bin-3)")
     args = parser.parse_args()
+    if args.shells and not args.compare_floor:
+        parser.error("--shells requires --compare-floor SOURCE CANDIDATE")
     if args.floor_node and not args.compare_floor:
         parser.error("--floor-node requires --compare-floor")
     if args.square_opening and (not args.compare_floor or args.projection not in (None, "xz")):
@@ -143,7 +152,7 @@ if __name__ == "__main__":
         parser.error("--projection requires --compare-floor")
     if args.compare_floor and args.directory is None:
         print(json.dumps(compare_control(*args.compare_floor, plane=args.projection or "xz", opening=args.square_opening,
-                                        name=args.floor_node or "bin-3"), indent=2, allow_nan=False))
+                                        name=args.floor_node or "bin-3", shells=args.shells), indent=2, allow_nan=False))
         raise SystemExit(0)
     if args.directory is None or args.compare_floor:
         parser.error("Choose a job directory or --compare-floor SOURCE CANDIDATE")

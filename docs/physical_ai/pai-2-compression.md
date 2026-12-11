@@ -419,6 +419,30 @@ patches satisfies the closed-shell check. This observation concerns use
 as a solid boundary; surface contact and level aperture tests have
 different requirements. [Edge counts and shell volumes](workcell-web-400-tray-components.json).
 
+#### Replaying a complete named floor on a candidate export
+
+Run the following on a future export to evaluate the complete selected
+subtree before any importer-side filtering:
+
+```sh
+python -m scripts.measure_tray_node_selection --compare-floor SOURCE.glb CANDIDATE.glb --floor-node bin-3 --square-opening --shells
+```
+
+The [job 400 baseline](workcell-web-400-whole-floor-shells.json) records
+zero open edges and one 345,599 mm³ shell at source. The complete returned
+selection had 927 open edges, two edges shared by more than two faces and
+no qualifying shell. Both inputs are identified by SHA-256. Compare the
+full-node aperture and the gained and lost area to assess selection
+recovery. Compare boundary counts and shell volumes separately when the
+intended use requires a closed solid.
+
+As a sensitivity control we removed the two bottom triangles from the
+local 12-triangle floor. Its three axis-aligned silhouettes and minimum
+square opening remained identical, while four open edges appeared and the
+closed shell disappeared. Reproduce this control with
+`pytest -q tests/test_tray_node_selection.py -k missing_bottom`.
+It models a potential false pass in a silhouette-only test.
+
 If the isolated case recovers, the [original workcell](workcell-web-400.json)
 tests whether recovery carries over to a mixed scene. Its marker was also
 readable at 24 px in the source, giving five eligible views. Its axle

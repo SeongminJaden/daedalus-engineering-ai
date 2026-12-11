@@ -115,3 +115,26 @@ def test_touching_flap_preserves_box_volume_but_opens_selected_patch():
     volumes = shell_volumes(vertices, faces)
     assert volumes["excluded_components"] == 1
     assert volumes["signed_mm3"] == pytest.approx([1000])
+
+
+def test_missing_bottom_passes_three_silhouettes_but_fails_shell_check(tmp_path):
+    import trimesh
+    from scripts.measure_tray_node_selection import selected_mesh
+
+    source = FIXTURES / "flush.glb"
+    mesh, _ = selected_mesh(source.read_bytes(), "bin-3")
+    mesh.update_faces(mesh.face_normals[:, 1] > -.99)
+    assert len(mesh.faces) == 10
+    scene = trimesh.Scene()
+    scene.add_geometry(mesh, node_name="bin-3")
+    candidate = tmp_path / "open_floor.glb"
+    scene.export(candidate)
+    for plane in ("xz", "xy", "yz"):
+        report = compare_control(source, candidate, plane, opening=plane == "xz", shells=True)
+        assert report["gained_mm2"] == pytest.approx(0, abs=1e-6)
+        assert report["lost_mm2"] == pytest.approx(0, abs=1e-6)
+        assert report["source"]["edge_incidence"]["single"] == 0
+        assert report["candidate"]["edge_incidence"]["single"] == 4
+        assert report["candidate"]["shell_volumes"]["signed_mm3"] == []
+        if plane == "xz":
+            assert report["source"]["square_opening"] == report["candidate"]["square_opening"]
