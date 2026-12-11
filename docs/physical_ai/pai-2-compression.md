@@ -23,6 +23,39 @@ Connect compression ratio, processing cost, geometric error and functional loss 
 - [ ] Separate cold loading, optimization time, decoding, runtime RAM/VRAM, rendering and physics steps. Fewer transfer bytes do not necessarily mean less runtime VRAM.
 - [ ] Include original-to-original null tests, a unit-error positive control and a tessellation-only control. Do not submit filename or material-label duplicates as separate contributions.
 
+## Paired marker evaluation
+
+The standard-library [marker evaluator](../../core/fiducial.py) accepts
+detections from any camera pipeline. Match view names, camera poses,
+resolution and marker corner order across two JSON files. Each file maps
+a view name to an `ids` list and optional `corners_px` in decoded marker
+order. For example, one view with a detection and one with a miss are
+represented as follows.
+
+```json
+{
+  "near": {"ids": [17], "corners_px": [[0, 0], [8, 0], [8, 8], [0, 8]]},
+  "far": {"ids": []}
+}
+```
+
+```sh
+python -m core.fiducial source.json observed.json --expected-id 17
+```
+
+Python callers can use `core.fiducial.evaluate(source, observed, expected_id=17)`.
+The CLI also accepts the output of `scripts/prepare_fiducial_target.py --views`.
+A missing view key stops the comparison. Use an empty ID list for a recorded
+frame with no detection.
+
+The eligible fraction counts source frames containing exactly one detection
+of the expected marker. Retention divides unique correct observations by
+eligible frames and returns `null` when none qualify. The report separates
+misses, wrong IDs, multiple detections and excluded sources. For retained
+pairs with both corner arrays it reports the mean observed-minus-source
+pixel displacement and the RMS Euclidean displacement of corresponding
+corners. A rotation can preserve the centre while moving all four corners.
+
 ## Deliverables
 
 - A manifest for 65 originals and their derivatives, with a local comparison report
