@@ -6374,3 +6374,22 @@ option B the 170 N·m positive output rating reaches 96.37% and sets the
 design limit. The gearbox catalog now identifies the governing rated shaft
 and load witness for the selected tube stock. Results use the supplied
 standstill ratings and a 1.3 static torque margin.
+
+### WEB job 400 · yaw sensitivity after fixture calibration
+
+With the common fixture correction and ±2.5 µm translation error, allowing
+±0.0001° yaw still clears all source and returned bins. At ±0.0002°, all
+source bins remain clear, while every returned bin has a collision witness.
+The default command also reproduced the archived 225 mm control record.
+[Pose bounds and replay](pai-2-compression.md#sensitivity-to-tool-yaw-at-the-calibrated-datum).
+The WEB dashboard showed eleven New issues with no replies and 52 credits.
+No resubmission occurred.
+
+### Robot design · independent speed and standstill limits
+
+The 20 kg shoulder design plus 1 kg reserve illustrates the ratio trade-off.
+At 1 rad/s joint speed with a 90 rad/s motor limit, a 60:1 option uses
+85.33% of the holding rating and 66.67% of the speed limit. An 80:1 option
+uses 64.00% and 88.89% respectively. Both pass the independent checks;
+the governing check changes from holding torque to speed. Torque during
+motion requires a separate motor load curve.

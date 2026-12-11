@@ -671,3 +671,27 @@ establish the precision of a controller or a physical calibration.
 Run `python -m scripts.measure_bin_rim_sweep SOURCE.glb EXPORT.glb --offset-um -5.5 -0.5 --side-mm 227.935`
 and substitute each table row. The clearance column is one half of the
 smallest reported contact side length minus one half of the test side.
+
+#### Sensitivity to tool yaw at the calibrated datum
+
+The shared (−5.5, −0.5) µm correction was derived for zero yaw. We retained
+the 227.930 mm square, ±2.5 µm independent translation errors and the same
+790 mm descent floor, then allowed rotation about the tool centre. For yaw
+magnitude up to 45 degrees, a square of side
+`width × (cos θ + sin θ) + 2 × error` encloses all poses up to the specified
+angle θ. Clearance of this enclosure proves clearance throughout the range.
+If it touches, the individual translated and rotated footprints must be checked.
+
+| Allowed yaw | Enclosing side (mm) | Source bins certified clear | Returned bins certified clear | Returned colliding extreme poses by bin (out of eight each) |
+| --- | ---: | ---: | ---: | --- |
+| ±0.0001° | 227.935398 | 4 | 4 | 0, 0, 0, 0 |
+| ±0.0002° | 227.935796 | 4 | 0 | 6, 4, 4, 4 |
+
+At the larger angle, triangle intersections at specific extreme poses confirm
+that each returned bin can contact the tool. Counts refer only to the tested
+extremes and cannot be interpreted as probabilities. These unusually small
+angles probe the geometric boundary of this synthetic fixture.
+
+Run `python -m scripts.measure_bin_pose_tolerance SOURCE.glb EXPORT.glb --side-mm 227.930 --error-um 2.5 --datum-um -5.5 -0.5 --yaw-deg 0.0001`
+and repeat with `0.0002`. The default invocation preserves the original
+225 mm pose-tolerance protocol.

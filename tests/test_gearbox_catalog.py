@@ -298,3 +298,22 @@ def test_selected_holding_ratings_compare_motor_and_directional_output_utilizati
     for comparison in (a, b):
         w = comparison["checks"][comparison["governing_checks"][0]]["governing_witness"]
         assert (w["load_case"], w["pose"], w["endpoint"]) == ("reserve", "extended", "nominal")
+
+
+def test_ratio_tradeoff_reverses_controlling_independent_speed_and_hold_checks():
+    opts = dict(upper_walls_m=[.0012], forearm_walls_m=[.0012],
+                stress_limit_pa=1e8, tool_limit_m=.0008, limits_nm=[50,180,150,50,52,50],
+                waypoints={"extended": [0]*6}, target_kg=20., required_reserve_kg=1.,
+                wall_undersize_m=(.0001,.0001), joint="j2_shoulder", motor_rating_nm=4.,
+                joint_speed_rad_s=1., motor_limit_rad_s=90., gearboxes=[("A",-60,.8),("B",80,.8)])
+    a, b = compare_gearboxes([("center",[0,0,0])], **opts)["options"]
+    required_nm = 163.8298334275
+    for option, ratio, governing in [(a,60,"standstill_holding"), (b,80,"kinematic_speed")]:
+        check = option["selected_stock"]["independent_rating_checks"]
+        assert check["governing_checks"] == [governing]
+        assert check["utilizations"]["kinematic_speed"] == pytest.approx(ratio / 90)
+        assert check["utilizations"]["standstill_holding"] == pytest.approx(required_nm / (ratio*.8*4))
+        assert check["motor_speed_spare_rad_s"] == 90 - ratio
+    zero = compare_gearboxes([("center",[0,0,0])], **(opts | {"joint_speed_rad_s":0., "gearboxes":[("A",-60,.8)]}))
+    check = zero["options"][0]["selected_stock"]["independent_rating_checks"]
+    assert check["utilizations"]["kinematic_speed"] == 0. and check["motor_speed_spare_rad_s"] == 90.

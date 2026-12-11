@@ -1,4 +1,4 @@
-"""Check a 225 mm square against a bounded planar pose error on the four WEB 400 trays."""
+"""Check a square against a bounded planar pose error on the four WEB 400 trays."""
 import argparse
 import hashlib
 import itertools
@@ -17,14 +17,14 @@ OFFSET_M = .0005
 YAW_DEG = .5
 
 
-def inspect(path):
+def inspect(path, side_m=SIDE_M, offset_m=OFFSET_M, yaw_deg=YAW_DEG, datum_m=(0., 0.)):
     triangles = trimesh.load_scene(path, process=False).to_mesh().triangles
     # Below the sweep floor geometry cannot meet the descending tool.
     triangles = triangles[triangles[:, :, 1].max(axis=1) >= .790]
-    angle = math.radians(YAW_DEG)
-    enclosing_mm = 1000 * (SIDE_M * (math.cos(angle) + math.sin(angle)) + 2 * OFFSET_M)
+    angle = math.radians(yaw_deg)
+    enclosing_mm = 1000 * (side_m * (math.cos(angle) + math.sin(angle)) + 2 * offset_m)
     rows = []
-    for center in np.array(CENTRES_M):
+    for center in np.array(CENTRES_M) + datum_m:
         limit_mm = sweep(triangles, center)["square_contact_side_mm"]
         contacts = []
         for sign in (-1, 1):
@@ -33,12 +33,12 @@ def inspect(path):
                                  [math.sin(theta), math.cos(theta)]])
             local = triangles.copy()
             local[:, :, [0, 2]] = (triangles[:, :, [0, 2]] - center) @ rotation
-            for offset in itertools.product((-OFFSET_M, OFFSET_M), repeat=2):
-                result = sweep(local, np.array(offset) @ rotation, side=SIDE_M)
+            for offset in itertools.product((-offset_m, offset_m), repeat=2):
+                result = sweep(local, np.array(offset) @ rotation, side=side_m)
                 contact = result["first_contact_for_test_side"]
                 if contact is not None:
                     contacts.append(dict(offset_xz_mm=(np.array(offset) * 1000).tolist(),
-                                         yaw_deg=sign * YAW_DEG, first_contact_y_m=contact["xyz_m"][1]))
+                                         yaw_deg=sign * yaw_deg, first_contact_y_m=contact["xyz_m"][1]))
         rows.append(dict(nominal_contact_side_mm=limit_mm,
                          all_poses_clear_by_enclosure=bool(enclosing_mm < limit_mm),
                          colliding_extreme_poses=contacts))
@@ -50,7 +50,19 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("source", type=Path)
     parser.add_argument("export", type=Path)
+    parser.add_argument("--side-mm", type=float, default=SIDE_M * 1000)
+    parser.add_argument("--error-um", type=float, default=OFFSET_M * 1e6)
+    parser.add_argument("--yaw-deg", type=float, default=YAW_DEG)
+    parser.add_argument("--datum-um", type=float, nargs=2, metavar=("X", "Z"), default=(0., 0.))
     args = parser.parse_args()
-    print(json.dumps(dict(job=400, side_mm=1000*SIDE_M, offset_limit_per_axis_mm=1000*OFFSET_M,
-                          yaw_limit_deg=YAW_DEG, lowest_y_m=.790,
-                          source=inspect(args.source), export=inspect(args.export)), indent=2))
+    if (not 0 < args.side_mm < 250 or not 0 <= args.yaw_deg <= 45 or
+            not 0 <= args.error_um < math.inf or not all(map(math.isfinite, args.datum_um))):
+        parser.error("Expected a side in (0, 250) mm, yaw from 0 to 45 degrees and finite offsets with nonnegative error")
+    params = dict(side_m=args.side_mm / 1000, offset_m=args.error_um / 1e6,
+                  yaw_deg=args.yaw_deg, datum_m=np.array(args.datum_um) / 1e6)
+    report = dict(job=400, side_mm=args.side_mm, offset_limit_per_axis_mm=args.error_um / 1000,
+                  yaw_limit_deg=args.yaw_deg, lowest_y_m=.790,
+                  source=inspect(args.source, **params), export=inspect(args.export, **params))
+    if any(args.datum_um):
+        report["datum_xz_um"] = args.datum_um
+    print(json.dumps(report, indent=2))

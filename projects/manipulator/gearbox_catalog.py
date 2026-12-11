@@ -196,7 +196,14 @@ def compare_gearboxes(scenarios, *, joint, gearboxes, motor_rating_nm, joint_spe
         if selected_stock is not None:
             picked = next(stock for stock in stocks if stock["upper_wall_m"] == selected["upper_wall_m"]
                           and stock["forearm_wall_m"] == selected["forearm_wall_m"])
-            selected_stock["holding_rating_comparison"] = _selected_holding_ratings(picked, rating)
+            holding = _selected_holding_ratings(picked, rating)
+            selected_stock["holding_rating_comparison"] = holding
+            speed_use = speed["required_motor_rad_s"] / speed["motor_limit_rad_s"]
+            utilizations = dict(standstill_holding=holding["peak_utilization"], kinematic_speed=speed_use)
+            peak = max(utilizations.values())
+            selected_stock["independent_rating_checks"] = dict(
+                utilizations=utilizations, governing_checks=[k for k, v in utilizations.items() if v == peak],
+                motor_speed_spare_rad_s=speed["motor_limit_rad_s"] - speed["required_motor_rad_s"])
         if selected_stock is not None and "payload_tolerance" in selected:
             selected_stock["payload_tolerance"] = selected["payload_tolerance"]
         options.append(dict(name=name, **drive, speed=speed, stocks=stocks,

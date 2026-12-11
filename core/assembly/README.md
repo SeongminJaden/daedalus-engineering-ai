@@ -2574,3 +2574,31 @@ including the 1.3 static margin. Both options require **3.413 N·m** at the
 motor. Option A's 4 N·m motor governs at **85.33%**. For option B the
 positive gearbox rating of 170 N·m governs at **96.37%**, so increasing
 only the motor rating would leave its governing utilization unchanged.
+
+#### Reduction ratio tradeoff between static holding and speed
+
+For each feasible gearbox, `selected_stock.independent_rating_checks`
+compares peak standstill utilization with the speed utilization implied by
+the required joint speed. Kinematic motor speed equals joint speed times
+the absolute reduction. Equal utilizations retain both governing checks.
+The two ratios correspond to independent operating conditions. Torque
+availability during a loaded move requires a motor torque–speed curve,
+a trajectory and the corresponding dynamic loads.
+
+```sh
+pose_file=$(mktemp)
+printf '%s\n' '{"extended":[0,0,0,0,0,0]}' > "$pose_file"
+python -m projects.manipulator.gearbox_catalog --scenario center 0 0 0 --joint j2_shoulder \
+  --upper-walls-m .0012 --forearm-walls-m .0012 --waypoints "$pose_file" \
+  --target-kg 20 --required-reserve-kg 1 --wall-undersize-m .0001 .0001 \
+  --limits-nm 50 180 150 50 52 50 --stress-limit-pa 100000000 --tool-limit-m .0008 \
+  --gearbox A -60 .8 --gearbox B 80 .8 --motor-rating-nm 4 \
+  --joint-speed-rad-s 1 --motor-limit-rad-s 90 |
+  python -c 'import json,sys; print([(o["name"], o["selected_stock"]["independent_rating_checks"]) for o in json.load(sys.stdin)["options"]])'
+rm "$pose_file"
+```
+
+| Reduction magnitude | Motor holding utilization at 21 kg | Motor speed utilization at 1 rad/s joint speed | Motor speed spare | Governing check |
+| --- | ---: | ---: | ---: | --- |
+| 60 | 85.33% | 66.67% | 30 rad/s | Standstill holding |
+| 80 | 64.00% | 88.89% | 10 rad/s | Kinematic speed |
