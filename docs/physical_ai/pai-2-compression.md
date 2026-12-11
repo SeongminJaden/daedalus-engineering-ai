@@ -23,6 +23,29 @@ Connect compression ratio, processing cost, geometric error and functional loss 
 - [ ] Separate cold loading, optimization time, decoding, runtime RAM/VRAM, rendering and physics steps. Fewer transfer bytes do not necessarily mean less runtime VRAM.
 - [ ] Include original-to-original null tests, a unit-error positive control and a tessellation-only control. Do not submit filename or material-label duplicates as separate contributions.
 
+## Base colour and UV assignments
+
+Run `python -m core.texture_audit FILE.glb` or call
+`core.texture_audit.audit(path.read_bytes())`. The [inspector](../../core/texture_audit.py)
+reads the glTF 2 JSON chunk and uses Pillow to read embedded PNG, JPEG and
+WebP dimensions from binary buffer views or base64 data URIs. External
+references remain unresolved. Geometry decoding is unnecessary for Draco
+primitives because glTF records their attribute declarations in JSON.
+
+The report counts each primitive once per mesh definition. Repeated node
+instances share a definition. A scene can contain both vertex colours
+and base colour textures on different primitives. The separate
+`mixed_primitive_count` counts primitives carrying both. The requested UV
+set includes any override in `KHR_texture_transform`. A declared binding
+alone gives no information about UV coverage or image contrast.
+
+In [job 400](workcell-web-400.json), the source contained 146 primitives
+with `COLOR_0` and a separate marker with a 160 × 160 image. The export
+contained 103 mesh definitions and 114 Draco primitives. Each primitive
+referenced one of three 1 × 1 images. Both marker records declared
+`TEXCOORD_0`. A 1 × 1 image supplies a single texel, which can represent
+a uniform finish but cannot encode the marker pattern.
+
 ## Sectional clearance in world coordinates
 
 The [section evaluator](../../core/section_clearance.py) applies scene
