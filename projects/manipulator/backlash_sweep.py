@@ -4,6 +4,7 @@ import heapq
 from itertools import count, product
 import json
 import math
+import struct
 
 from core.assembly.frames import transform_point
 from core.assembly.kinematics import forward_kinematics
@@ -54,7 +55,47 @@ def _refine(arm, spans, indices, tcp, poses, roots, observed, allowable, budget)
                 cell_center_offsets_rad=dict(zip(spans,center)), cell_full_spans_rad=dict(zip(spans,widths)))
 
 
-def backlash_sweep(joint_spans, allowable_m, *, tcp_m=(0.,0.,0.), waypoints=None, interior_samples=0, max_splits=0):
+def _size_scale(spans, radii, allowable, ceiling):
+    def evaluate(scale):
+        widths = [span*scale for span in spans.values()]
+        if max(widths) > math.tau:
+            return math.inf, None
+        errors = {name:math.fsum(2*(r*math.sin(w/4)) for r,w in zip(row,widths))
+                  for name,row in radii.items()}
+        pose = max(errors,key=errors.get)
+        return errors[pose], pose
+
+    # Nonnegative finite binary64 values have the same ordering as their
+    # unsigned bit patterns. Bisection needs at most 63 bound evaluations.
+    def bits(x):
+        return struct.unpack(">Q",struct.pack(">d",x))[0]
+
+    def number(n):
+        return struct.unpack(">d",struct.pack(">Q",n))[0]
+
+    low, high = 0, bits(ceiling)
+    if allowable == 0 and any(r > 0 and w > 0 for row in radii.values() for r,w in zip(row,spans.values())):
+        high = 0
+    while low < high:
+        mid = (low+high+1)//2
+        if evaluate(number(mid))[0] <= allowable:
+            low = mid
+        else:
+            high = mid-1
+    scale = number(low)
+    error, pose = evaluate(scale)
+    if scale == ceiling:
+        constraint = "requested_scale_ceiling"
+    elif any(span*math.nextafter(scale,math.inf) > math.tau for span in spans.values()):
+        constraint = "one_turn_domain"
+    else:
+        constraint = "tcp_chord_bound"
+    return dict(common_scale=scale, requested_scale_ceiling=ceiling, limiting_constraint=constraint,
+                scaled_full_spans_rad={name:w*scale for name,w in spans.items()},
+                upper_bound_m=error, governing_pose=pose)
+
+
+def backlash_sweep(joint_spans, allowable_m, *, tcp_m=(0.,0.,0.), waypoints=None, interior_samples=0, max_splits=0, size_scale_up_to=None):
     arm = build_arm()
     names = [joint.name for joint in arm.actuated_joints()]
     if not 1 <= len(joint_spans) <= 3:
@@ -71,20 +112,29 @@ def backlash_sweep(joint_spans, allowable_m, *, tcp_m=(0.,0.,0.), waypoints=None
         raise ValueError("Allowable TCP displacement must be finite and nonnegative")
     if type(max_splits) is not int or not 0 <= max_splits <= 1024:
         raise ValueError("Subdivision budget must be an integer from 0 to 1024")
+    if size_scale_up_to is not None and (type(size_scale_up_to) not in (int,float)
+            or not math.isfinite(size_scale_up_to) or size_scale_up_to <= 0):
+        raise ValueError("Sizing requires a finite positive common scale ceiling")
     poses = _sample_poses(arm, default_waypoints() if waypoints is None else waypoints, interior_samples)
     indices = [names.index(joint) for joint in spans]
     largest = bound = None
     individual = {}
     roots = {}
+    sizing_radii = {}
     corners = 0
     for name, q in poses.items():
         nominal = transform_point(forward_kinematics(arm,q).tool, tcp_m)
         per_joint = {}
+        pose_radii = []
         for joint, span in spans.items():
-            d = _backlash_error(joint,{name:q},span,allowable_m,tcp_m)["centered_tool_error_m"]
+            geometry = _backlash_error(joint,{name:q},span,allowable_m,tcp_m)
+            d = geometry["centered_tool_error_m"]
+            pose_radii.append(geometry["radius_m"])
             per_joint[joint] = d
             if joint not in individual or d > individual[joint]["error_m"]:
                 individual[joint] = dict(error_m=d, pose=name, passes=d <= allowable_m)
+        if size_scale_up_to is not None:
+            sizing_radii[name] = pose_radii
         total = math.fsum(per_joint.values())
         if max_splits:
             roots[name] = (nominal,total)
@@ -113,6 +163,8 @@ def backlash_sweep(joint_spans, allowable_m, *, tcp_m=(0.,0.,0.), waypoints=None
                 observed_corner_max=largest, continuous_play_upper_bound=bound, verdict=verdict)
     if refinement is not None:
         result["subdivision"] = refinement
+    if size_scale_up_to is not None:
+        result["common_scale_sizing"] = _size_scale(spans,sizing_radii,allowable_m,size_scale_up_to)
     return result
 
 
@@ -124,10 +176,12 @@ if __name__ == "__main__":
     parser.add_argument("--waypoints", help="JSON object mapping pose names to six joint angles in radians")
     parser.add_argument("--interior-samples", type=int, default=0)
     parser.add_argument("--max-splits", type=int, default=0, help="Global subdivision budget across all poses (0 to 1024)")
+    parser.add_argument("--size-scale-up-to", type=float, help="Find a chord-bound-qualified common play scale up to this ceiling")
     args = parser.parse_args()
     try:
         poses = load_waypoints(args.waypoints) if args.waypoints else None
         print(json.dumps(backlash_sweep(args.joint_backlash,args.allowable_m,tcp_m=args.tcp_m,
-                         waypoints=poses,interior_samples=args.interior_samples,max_splits=args.max_splits),indent=2,allow_nan=False))
+                         waypoints=poses,interior_samples=args.interior_samples,max_splits=args.max_splits,
+                         size_scale_up_to=args.size_scale_up_to),indent=2,allow_nan=False))
     except (ValueError,OSError,OverflowError) as exc:
         parser.error(str(exc))

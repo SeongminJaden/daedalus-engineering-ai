@@ -435,6 +435,23 @@ returned mesh, material settings and physical probe size are held fixed.
 [Window counts, grid origins by pixel index, and run lengths](workcell-web-400-rail-depth-strips.json).
 Add `--error-strips` to the detached-rail replay command.
 
+### Continuous underside area in the seven coarse-grid windows
+
+We clipped the projected underside triangles of rail 1 to each 10 × 20 mm
+window where all 200 coarse rays exceeded the 30 mm depth-error threshold.
+All seven windows retained some underside on export (1.628 to 6.555 mm²,
+or 0.81% to 3.28% of nominal area). Source coverage was at least
+199.9988 mm² in each. At 0.5 mm pitch, 6 to 16 of the 800 rays per
+window returned within threshold. Six windows overlap near X = 865 mm;
+the seventh starts at X = 1175 mm. They are not seven independent defects.
+A coarse all-error window therefore overstates the continuous extent of
+underside loss. The comparison uses a detached component and an ideal
+orthographic view. It provides no measurement of physical sensor noise.
+
+Replay with Shapely and the archived GLBs:
+`python -m scripts.measure_rail_window_coverage artifacts/beta/complex-workcell-001`.
+[Per-window intersections, sample counts and asset hashes](workcell-web-400-rail-window-coverage.json).
+
 ## Initial sampling budget
 
 - Thirteen families × five parameter sets = **65 unique CAD assets**.

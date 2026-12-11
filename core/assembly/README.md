@@ -2046,3 +2046,30 @@ Six splits tighten the bound to 0.622001 mm across both default poses.
 python -m projects.manipulator.backlash_sweep --joint-backlash j2_shoulder .002 \
   --joint-backlash j4_wrist_roll .002 --tcp-m 0 .04 0 --allowable-m .00063 --max-splits 40
 ```
+
+#### Joint backlash allocation at fixed proportions
+
+Supply `--size-scale-up-to S` to find a common multiplier for the specified
+full output spans. The search is bounded by S and by the model limit of one
+turn per joint. At each sampled pose it tests the sum of the individual
+chords with scaled angles. These sums are monotone on the modeled domain, so
+a bounded search yields the largest floating-point multiplier meeting the
+chord bound. This is a sufficient allocation. A larger allocation can still
+meet the physical tolerance because joint displacement vectors can cancel.
+The forward verdict at the input spans and the inverse design result are
+reported separately.
+
+```sh
+python -m projects.manipulator.backlash_sweep --joint-backlash j2_shoulder .002 \
+  --joint-backlash j3_elbow .001 --allowable-m .0007 --size-scale-up-to 2
+
+python -m projects.manipulator.backlash_sweep --joint-backlash j2_shoulder .0017424188474431657 \
+  --joint-backlash j3_elbow .0008712094237215828 --allowable-m .0007
+```
+
+The shoulder and elbow retain their 2:1 play allocation. The limiting sampled
+pose is full extension at scale **0.8712094237215828**. Replaying the scaled
+spans produces a 0.700000 mm upper bound and a 0.699999972 mm observed
+corner displacement. A zero reference span stays zero at every multiplier.
+When every span is zero, the reported scale is the requested search ceiling.
+These bounds cover the continuous play intervals at the sampled poses.

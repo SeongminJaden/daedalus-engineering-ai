@@ -103,3 +103,46 @@ def test_subdivision_budget_and_global_bound_cover_all_original_pose_boxes():
 def test_subdivision_budget_validation(budget):
     with pytest.raises(ValueError,match="Subdivision"):
         backlash_sweep([("j2_shoulder",.001)],.1,max_splits=budget)
+
+
+def test_common_scale_replays_same_forward_bound_and_next_scale_exceeds():
+    inputs = [("j2_shoulder",.002),("j3_elbow",.001)]
+    r = backlash_sweep(inputs,.0007,size_scale_up_to=2.)
+    assert r["verdict"] == "observed_exceedance"
+    s = r["common_scale_sizing"]
+    assert s["common_scale"] == pytest.approx(.8712094237215828)
+    assert s["limiting_constraint"] == "tcp_chord_bound" and s["governing_pose"] == "extended"
+    assert s["scaled_full_spans_rad"]["j2_shoulder"] == 2*s["scaled_full_spans_rad"]["j3_elbow"]
+    replay = backlash_sweep(list(s["scaled_full_spans_rad"].items()),.0007)
+    assert replay["verdict"] == "bounded_within_limit"
+    assert replay["continuous_play_upper_bound"]["error_m"] == s["upper_bound_m"] <= .0007
+    larger = math.nextafter(s["common_scale"],math.inf)
+    assert backlash_sweep([(j,w*larger) for j,w in inputs],.0007)["continuous_play_upper_bound"]["error_m"] > .0007
+
+
+def test_common_scale_degeneracies_requested_cap_and_one_turn_cap():
+    def size(joint, span, cap, allowance):
+        return backlash_sweep([(joint,span)],allowance,size_scale_up_to=cap)["common_scale_sizing"]
+    assert size("j2_shoulder",.01,3.,0.)["common_scale"] == 0
+    zero = size("j2_shoulder",0,8.,0.)
+    assert zero["common_scale"] == 8 and zero["scaled_full_spans_rad"]["j2_shoulder"] == 0
+    assert zero["limiting_constraint"] == "requested_scale_ceiling"
+    axial = size("j6_tool_roll",math.pi,3.,0.)
+    assert axial["common_scale"] == 2. and axial["limiting_constraint"] == "one_turn_domain"
+    assert axial["scaled_full_spans_rad"]["j6_tool_roll"] == math.tau
+    # A larger design factor can pass with nonzero sensitivity.
+    assert size("j2_shoulder",.001,2.,.01)["common_scale"] == 2.
+
+
+def test_common_scale_sizes_pose_sums_not_sum_of_independent_maxima():
+    from projects.manipulator.backlash_sweep import _size_scale
+    spans = {"a":.1,"b":.1}
+    s = _size_scale(spans,{"first":[1.,0.],"second":[0.,2.]},.05,10.)
+    assert s["governing_pose"] == "second"
+    assert s["common_scale"] == pytest.approx(4*math.asin(.05/4)/.1)
+
+
+@pytest.mark.parametrize("cap", [0,-1,True,float("inf"),float("nan")])
+def test_invalid_sizing_ceiling(cap):
+    with pytest.raises(ValueError,match="scale ceiling"):
+        backlash_sweep([("j2_shoulder",.01)],.1,size_scale_up_to=cap)

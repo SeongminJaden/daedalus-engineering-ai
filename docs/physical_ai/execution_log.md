@@ -6001,3 +6001,20 @@ On the shoulder and wrist-roll example with 2 mrad full spans and a TCP
 poses. A deliberately large-span regression independently showed an
 interior failure that the initial corners missed.
 [Commands and bound calculation](../../core/assembly/README.md#refining-inconclusive-simultaneous-play-intervals).
+
+### Job 400 · continuous underside coverage in coarse all-error windows
+
+Clipping the archived triangles to the seven 200 mm² inspection windows
+found 1.628 to 6.555 mm² of surviving underside in each. The coarse grid
+missed all seven remnants. Six placements overlap. The refreshed WEB
+list showed 11 New reports with empty replies and a 52-credit balance.
+No new submission or credit charge.
+[Per-window results and replay](dataset.md#continuous-underside-area-in-the-seven-coarse-grid-windows).
+
+### Robot design · allocate joint play from a TCP tolerance
+
+For the sampled shoulder/elbow case, a 0.700 mm TCP tolerance admitted
+1.742419 and 0.871209 mrad of full play at a fixed 2:1 ratio (rounded
+for display). Forward replay at full precision recovered the 0.700000 mm
+chord bound. The bound concerns rigid kinematics at sampled poses.
+[Inverse sizing and replay commands](../../core/assembly/README.md#joint-backlash-allocation-at-fixed-proportions).
