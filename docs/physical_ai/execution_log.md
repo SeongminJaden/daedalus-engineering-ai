@@ -4658,3 +4658,12 @@ input digests, contact spans and per-roller gaps. Reproduce it with
 `python -m scripts.measure_roller_platen_pitch SOURCE.glb EXPORT.glb`.
 No WEB run or additional report was submitted. My Page showed ten New
 reports with empty replies and a balance of 58 credits.
+
+### Retest criteria for the reported marker and axle-pin failures
+
+The [retest protocol](pai-2-compression.md#retesting-the-two-reported-job-400-failures)
+maps each report to its smallest submitted reproducer and the measurements
+required before returning to the mixed scene. No output was regenerated or
+submitted. The last verified account balance remains 58 credits. This pass
+did not refresh My Page while the shared browser was in use. The next
+service action depends on an organizer reply or relevant optimizer change.

@@ -279,3 +279,29 @@ source placement tolerance for this synthetic tool. It does not estimate
 a collision probability. Run
 `python -m scripts.measure_bin_pose_tolerance SOURCE.glb EXPORT.glb` to
 reproduce the [pose witnesses](workcell-web-400-bin-pose-tolerance.json).
+
+### Retesting the two reported job 400 failures
+
+After a relevant optimizer change, start with the isolated input for the
+affected report. The camera and section tests use different denominators.
+Compare the new export to its own source under the original Modeled Asset /
+Real-time Render preset. Each linked record includes the input digest.
+
+| Report | Smallest submitted reproducer | Original failure | Evidence of recovery on that reproducer |
+| --- | --- | --- | --- |
+| Marker identity | [Marker and support, job 402](marker-web-402.json), 14 source triangles | ID 17 lost in all four source-readable views | Recover ID 17 alone at each of 128, 64, 48 and 32 px with the frozen overhead camera. Record recovered views individually. |
+| Axle-pin spans | [Single roller, job 405](roller-web-405.json), two expected pins | Both central spans absent | Recover a matched pin profile at all three original axial stations on **each** end. Inspect local bridge windows as a cross-check. |
+
+If the isolated case recovers, the [original workcell](workcell-web-400.json)
+tests whether recovery carries over to a mixed scene. Its marker was also
+readable at 24 px in the source, giving five eligible views. Its axle
+check has 48 expected sites across two banks. At baseline the positive-Z
+bank retained zero and the negative-Z bank retained four (indices 12, 13,
+17 and 23). Record the matched index sets at each station. Total face count,
+atlas size and viewer appearance cannot resolve either task on their own.
+[Full-scene axial sections](workcell-web-400-pins.json) ·
+[Independent spatial search](workcell-web-400-pin-search.json).
+
+Record the version or organizer reply that triggered the retest, hashes,
+job ID, quoted charge and actual credit change alongside the results.
+The observations above are historical baselines. Recovery remains untested.
