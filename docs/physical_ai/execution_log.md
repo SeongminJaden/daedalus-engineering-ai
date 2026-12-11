@@ -3556,3 +3556,35 @@ alongside the per-view outcomes.
 ```sh
 uv run --python 3.12 --script scripts/prepare_fiducial_target.py --views returned --reference source
 ```
+
+## WEB job 392 — vertex colours as class labels — 2026-12-11 KST
+
+For `label-strip-001` the [generator](../../scripts/prepare_label_strip.py)
+assigned red, green, blue and yellow to four 20 mm square pads at 30 mm
+pitch. Reversing the order changed all 32 vertex labels while preserving
+positions and triangle indices. Only the original entered the WEB service.
+The interface identified vertex colours and no UV texture. With Measurement
+· Digital Twin, automatic limits and GLB output, the run took 45 seconds.
+The quoted and observed cost was three credits (76 to 73).
+
+The source stored one normalized COLOR_0 attribute. The return encoded
+colour in seven JPEG images. File size rose from 2,084 to 16,760 bytes
+with 48 triangles in both files. We sampled the nearest texel at the mean
+UV of each triangle, grouping by world x. Each pad yielded 12 samples.
+
+| Source RGB | Sampled JPEG RGB |
+| --- | --- |
+| 255, 0, 0 | 255, 1, 3 |
+| 0, 255, 0 | 0, 254, 0 |
+| 0, 0, 255 | 0, 0, 254 |
+| 255, 255, 0 | 255, 255, 1 |
+
+Exact RGB lookup recovered 0 of 48 labels. Nearest-palette lookup by
+Euclidean RGB distance recovered all 48. The test establishes a dependency
+on the label decoder. It leaves boundary pixels and camera rendering
+unmeasured. We retained the result as a control without filing a duplicate
+size report. For a future APP comparison, use `--measure FILE` on both GLBs
+and check whether the output exposes vertex labels or baked colours.
+
+Input SHA-256 `751ae81741918fbb0b6d9f40206c800a8dd2f41f80415bea01cb3f0a48549a54`.
+Output SHA-256 `785256a6f824b5becac3a7528620332de9dc9b34b0e82721f2391e548d069a18`.
