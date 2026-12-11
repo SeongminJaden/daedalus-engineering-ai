@@ -5653,3 +5653,27 @@ reached 1.267149 MPa and 54.228 µm. Fixed tool mass was 0.5 kg throughout.
 An offset is one specified load case; it does not by itself establish
 a bound over unknown centres of mass.
 [Coordinate convention and reproducible command](../../core/assembly/README.md#payload-center-of-mass-relative-to-the-tool-frame).
+
+### Job 400 · pixel data for the 48-site pin evaluation
+
+Released all three overhead height maps and the source pin mask per site.
+The 197,675-byte NumPy archive contains 144 height maps and 48 masks with
+11,520 source-visible pin rays in total. Each 32 × 48 grid has 0.5 mm
+pitch. Reading the archive with pickle disabled reproduced both 1 mm
+agreement counts and all three depth-error percentiles for every JSONL
+row. The images are simulated world-space surface heights from one scene.
+[Archive, coordinates and reader example](dataset.md#per-pixel-heights-and-source-masks).
+My Page showed eleven New reports, eleven empty replies and 52 credits.
+No new service run was needed.
+
+### Robot design · common tube stock across stated payload centres
+
+The scenario command compared a 3 kg load at the tool origin and the same
+load at (+40, 0, +20) mm. Under the example limits of 1.32 MPa and 60 µm,
+both 4/3 and 4/4 mm walls met both cases. The lighter 4/3 mm pair had a
+six-link mass of 1.950297 kg; its largest displacement was 54.228 µm
+at the forward centre in the extended pose. A catalog restricted to 3/3 mm
+had no common choice, with the forward centre responsible for rejection.
+The scenario list represents discrete static loads; the comparison does
+not qualify intermediate positions or create a multi-location CAD bundle.
+[Method, CLI and load cases](../../core/assembly/README.md#comparing-several-possible-payload-centers).

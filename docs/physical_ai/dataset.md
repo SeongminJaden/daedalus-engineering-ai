@@ -56,6 +56,37 @@ evaluation group. Generalization to other workcells is unmeasured.
 Rebuild with `python -m scripts.export_pin_retention_dataset OUTPUT.jsonl`.
 [Section evidence](workcell-web-400-pins.json) · [Depth evidence](workcell-web-400-pin-bank-depth.json).
 
+#### Per-pixel heights and source masks
+
+[Download the NumPy archive](workcell-web-400-pin-rasters.npz) to evaluate
+a different detector without loading a GLB. Each of the 48 sites has a
+32-row × 48-column overhead image for the intact source, a local source
+control with that pin removed, and the WEB export. The three float64 arrays
+`source_y_m`, `removed_y_m` and `export_y_m` store world Y in metres at
+the first intersection from +Y. Column index increases toward +X; row
+index increases toward −Z. The optical centre lies between the four
+central pixels at `target_world_m` in XZ. Pixel pitch is 0.5 mm. A missed
+ray is encoded as NaN; every ray in this release hit geometry. The Boolean
+`source_pin_mask` identifies source-visible pin rays. It is reference
+information and would not be available from an unlabelled sensor view.
+The 144 height maps share the same scene and 48 targets.
+
+```python
+import numpy as np
+
+with np.load("workcell-web-400-pin-rasters.npz", allow_pickle=False) as raster:
+    i = raster["site"].tolist().index("pin-12-1")
+    mask = raster["source_pin_mask"][i]
+    error_mm = 1000 * (raster["source_y_m"][i] - raster["export_y_m"][i])
+    print(np.median(error_mm[mask]))
+```
+
+Join to the JSONL labels by `site`. The archive also carries the two
+asset hashes. Rebuild with `python -m scripts.measure_workcell_pin_depth_map DIRECTORY --all-sites --raster-file OUTPUT.npz`.
+The release test recomputes per-site ray counts, depth percentiles and both
+1 mm agreement counts from the archived pixels.
+
+
 ## Initial sampling budget
 
 - Thirteen families × five parameter sets = **65 unique CAD assets**.

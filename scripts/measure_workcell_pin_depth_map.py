@@ -23,7 +23,9 @@ def local_parts(scene, xz, half_extent=(.012, .008)):
     return parts
 
 
-def compare(directory, figure=None, all_sites=False):
+def compare(directory, figure=None, all_sites=False, raster_file=None):
+    if raster_file is not None and not all_sites:
+        raise ValueError("The raster dataset requires all 48 sites")
     if figure is not None and all_sites:
         raise ValueError("The three-panel figure covers roller 12 only")
     ref = json.loads((Path(__file__).resolve().parents[1] / "docs/physical_ai/workcell-web-400.json").read_text())
@@ -36,6 +38,7 @@ def compare(directory, figure=None, all_sites=False):
             raise ValueError("Unexpected workcell GLB")
         scenes[key] = trimesh.load_scene(path, process=False)
     rows, panels = [], []
+    rasters = dict(source_y_m=[], removed_y_m=[], export_y_m=[], source_pin_mask=[])
     rollers = range(24) if all_sites else (12,)
     for roller, i in product(rollers, range(2)):
         z = (.0025, -.4025)[i]
@@ -51,6 +54,10 @@ def compare(directory, figure=None, all_sites=False):
         mask = owners == pin
         if not mask.any() or not np.isfinite(removed[mask]).all() or not np.isfinite(observed[mask]).all():
             raise ValueError("Expected finite background and exported depths on visible pin rays")
+        if raster_file is not None:
+            for key, array in (("source_y_m", full), ("removed_y_m", removed), ("export_y_m", observed)):
+                rasters[key].append(np.where(np.isfinite(array), array, np.nan))
+            rasters["source_pin_mask"].append(mask)
         residual = (full[mask] - observed[mask]) * 1000
         against_removal = np.abs(observed[mask] - removed[mask]) * 1000
         rows.append(dict(pin=pin, target_m=target, source_pin_rays=int(mask.sum()),
@@ -96,6 +103,11 @@ def compare(directory, figure=None, all_sites=False):
             summary[outcomes[depth, section]] += 1
             row.update(section_trace_at_three_stations=section, majority_within_1mm_of_source=depth)
         result["site_comparison"] = summary
+    if raster_file is not None:
+        with Path(raster_file).open("wb") as stream:
+            np.savez_compressed(stream, **rasters, site=[r["pin"] for r in rows],
+                                target_world_m=[r["target_m"] for r in rows], pitch_m=.0005,
+                                source_sha256=hashes["source"], export_sha256=hashes["export"])
     return result
 
 
@@ -104,5 +116,6 @@ if __name__ == "__main__":
     parser.add_argument("directory", type=Path)
     parser.add_argument("--figure", type=Path)
     parser.add_argument("--all-sites", action="store_true", help="Inspect all 48 workcell pin locations")
+    parser.add_argument("--raster-file", type=Path, help="Save the full per-pixel dataset as NPZ (requires --all-sites)")
     args = parser.parse_args()
-    print(json.dumps(compare(args.directory, args.figure, args.all_sites), indent=2, allow_nan=False))
+    print(json.dumps(compare(args.directory, args.figure, args.all_sites, args.raster_file), indent=2, allow_nan=False))

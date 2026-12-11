@@ -135,24 +135,29 @@ def _tradeoff(row, report):
                 findings=list(findings.values()))
 
 
+def displacement_point(row, target_kg, reserve_kg):
+    """Measure the worst tool translation across configured point loads and wall endpoints."""
+    cases = [("target", target_kg, row)]
+    if reserve_kg:
+        cases.append(("reserve", target_kg + reserve_kg, row["reserve_case"]))
+    case, mass, endpoint, peak = max(
+        ((case, mass, endpoint, point) for case, mass, result in cases
+         for endpoint, point in result.get("endpoints", {"nominal": result}).items()),
+        key=lambda item: item[3]["peak_tool_displacement_m"])
+    spare = row.get("mass_budget_spare_kg")
+    return dict(upper_wall_m=row["upper_wall_m"], forearm_wall_m=row["forearm_wall_m"],
+                arm_link_mass_kg=row["arm_link_mass_kg"], worst_displacement_m=peak["peak_tool_displacement_m"],
+                within_mass_budget=None if spare is None else spare >= 0, mass_budget_spare_kg=spare,
+                witness=dict(load_case=case, payload_kg=mass, endpoint=endpoint, pose=peak["displacement_pose"]))
+
+
 def _mass_displacement_frontier(rows, target_kg, reserve_kg):
     """Return load-qualified designs undominated in nominal mass and worst tool displacement."""
     points = []
     for row in rows:
         if not row.get("load_cases_pass", row["passes"]):
             continue
-        cases = [("target", target_kg, row)]
-        if reserve_kg:
-            cases.append(("reserve", target_kg + reserve_kg, row["reserve_case"]))
-        case, mass, endpoint, peak = max(
-            ((case, mass, endpoint, point) for case, mass, result in cases
-             for endpoint, point in result.get("endpoints", {"nominal": result}).items()),
-            key=lambda item: item[3]["peak_tool_displacement_m"])
-        spare = row.get("mass_budget_spare_kg")
-        points.append(dict(upper_wall_m=row["upper_wall_m"], forearm_wall_m=row["forearm_wall_m"],
-                           arm_link_mass_kg=row["arm_link_mass_kg"], worst_displacement_m=peak["peak_tool_displacement_m"],
-                           within_mass_budget=None if spare is None else spare >= 0, mass_budget_spare_kg=spare,
-                           witness=dict(load_case=case, payload_kg=mass, endpoint=endpoint, pose=peak["displacement_pose"])))
+        points.append(displacement_point(row, target_kg, reserve_kg))
     # Sorting by mass then displacement permits a sweep. Exactly tied objective pairs share a rank.
     points.sort(key=lambda p: (p["arm_link_mass_kg"], p["worst_displacement_m"], p["upper_wall_m"], p["forearm_wall_m"]))
     frontier = []
@@ -650,8 +655,8 @@ def select_for_export(options, pose, include_pose, *, configurations=None):
     return report
 
 
-if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description=__doc__)
+def add_static_arguments(parser):
+    """Share the static load and catalog options between the selector and scenario comparison."""
     parser.add_argument("--upper-walls-m", nargs="+", type=float, required=True)
     parser.add_argument("--forearm-walls-m", nargs="+", type=float, required=True)
     parser.add_argument("--stress-limit-pa", type=float, required=True)
@@ -664,8 +669,6 @@ if __name__ == "__main__":
                         help="Require all configured static checks at both target and target plus this reserve in kg")
     parser.add_argument("--target-kg", type=float, default=SPEC.payload_kg)
     parser.add_argument("--tool-mass-kg", type=float, default=0.)
-    parser.add_argument("--payload-com-m", nargs=3, type=float, default=(0.,0.,0.),
-                        metavar=("X","Y","Z"), help="Payload center in metres relative to the rigid tool frame")
     parser.add_argument("--tool-com-m", nargs=3, type=float, default=(0., 0., 0.))
     parser.add_argument("--wall-undersize-m", nargs=2, type=float, default=(0., 0.),
                         metavar=("UPPER", "FOREARM"), help="Maximum thickness loss at fixed outer dimensions")
@@ -700,6 +703,13 @@ if __name__ == "__main__":
     stand.add_argument("--standoff-m", type=float, help="Nominal distance to plane normal to pointing axis")
     parser.add_argument("--target-offset-limit-m", type=float, help="Allowable lateral error at that plane")
     parser.add_argument("--waypoints", help="JSON file mapping pose names to six joint angles in radians")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    add_static_arguments(parser)
+    parser.add_argument("--payload-com-m", nargs=3, type=float, default=(0.,0.,0.),
+                        metavar=("X","Y","Z"), help="Payload center in metres relative to the rigid tool frame")
     parser.add_argument("--export-selected", metavar="NEW_DIR",
                         help="Write nominal upper/forearm STEP solids and arm URDF for the qualifying selection")
     parser.add_argument("--export-pose-rad", metavar="ANGLE", nargs=6, type=float,

@@ -1583,3 +1583,28 @@ Each run evaluates one explicit payload location. Repeat the calculation for
 other plausible locations when studying uncertainty. This static report does
 not establish a bound over the positions between them or include payload
 rotational inertia during motion.
+
+#### Comparing several possible payload centers
+
+```sh
+python -m projects.manipulator.payload_scenarios --upper-walls-m .003 .004 --forearm-walls-m .003 .004 \
+  --limits-nm 100 100 100 100 100 100 --stress-limit-pa 1320000 --tool-limit-m .000060 \
+  --target-kg 3 --tool-mass-kg .5 --tool-com-m .08 .04 0 \
+  --scenario centered 0 0 0 --scenario forward .04 0 .02
+```
+
+The comparison accepts one to eight uniquely named tool-local payload centers
+in metres. It runs the same static catalog checks at each location. A gauge
+pair qualifies only if it passes every specified location, pose, manufacturing
+endpoint, target and optional reserve mass, and meets the mass budget. The
+minimum-mass objective chooses the lightest common pair. Use
+`--selection-objective min-worst-displacement` to minimize the largest tool
+displacement across all those cases.
+
+In the example, both 4/3 and 4/4 mm pass at both centers. The default selects
+4/3 mm at 1.950297 kg. Its largest displacement is **54.228 µm** at the
+forward center, extended pose and 3 kg target. If the catalog is restricted
+to 3/3 mm, no pair qualifies: the forward case exceeds the stress and
+displacement limits. A null `selected` and per-candidate `failed_scenarios`
+record this outcome. The command produces an analysis report covering the listed
+positions. CAD export and its pose qualification remain single-location workflows.
