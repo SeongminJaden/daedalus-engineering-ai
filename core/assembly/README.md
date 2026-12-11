@@ -2945,3 +2945,32 @@ missing 18% by **0.2604 percentage points**. With a 1.38 kg budget the
 closest pair becomes 1.2 / 1.0 mm, achieving **8.5655%** and missing by
 **9.4345 percentage points**. Replaying each attainable fraction admits
 its corresponding stock while retaining the other constraints.
+
+#### Keep the headroom or keep the mass budget
+
+The mass and headroom diagnostics answer complementary design questions
+when neither constraint can be relaxed implicitly. Use the two fields
+together to quantify the least change to each constraint while preserving
+the other one.
+
+```sh
+pose_file=$(mktemp)
+printf '%s\n' '{"extended":[0,0,0,0,0,0]}' > "$pose_file"
+python -m projects.manipulator.wall_sizing \
+  --upper-walls-m .001 .0012 --forearm-walls-m .001 .0012 --waypoints "$pose_file" \
+  --target-kg 20 --required-reserve-kg 1 --wall-undersize-m .0001 .0001 \
+  --limits-nm 1000 1000 1000 1000 1000 1000 --stress-limit-pa 21000000 --tool-limit-m .001 \
+  --min-stress-displacement-headroom .10 --link-mass-budget-kg 1.38 |
+  python -c 'import json,sys; r=json.load(sys.stdin); b=r["link_mass_budget"]; h=r["closest_common_headroom_only_miss"]; print("Hold headroom:", b["lightest_load_qualified"], "extra kg:", b["minimum_shortfall_kg"]); print("Hold mass:", h["upper_wall_m"], h["forearm_wall_m"], "achievable fraction:", h["minimum_fractional_headroom"])'
+rm "$pose_file"
+```
+
+| Constraint retained | Smallest change to the other constraint | Qualifying upper / forearm gauge |
+| --- | --- | --- |
+| 10% headroom | Raise the mass budget by 18.740606 g to 1.398740606030769 kg | 1.2 / 1.2 mm |
+| 1.38 kg mass budget | Reduce required headroom by 1.434499 percentage points to 8.565501301998912% | 1.2 / 1.0 mm |
+
+For an exact boundary replay, pass the full JSON mass or fractional headroom
+value to the corresponding option. If a catalog contains no pair meeting
+the requested headroom even without a mass cap, `minimum_shortfall_kg` is
+null. Raising the budget alone cannot make that catalog feasible.

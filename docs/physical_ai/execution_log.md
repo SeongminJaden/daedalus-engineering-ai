@@ -6633,3 +6633,20 @@ missed by 0.2604 percentage points. With a 1.38 kg budget the 1.2 /
 1.0 mm pair missed by 9.4345 points. Replaying the attainable headroom
 admitted each reported pair. A candidate violating another design limit
 is excluded from this diagnosis.
+
+### WEB hinge acceptance · stationary base versus moving cover
+
+The named base corners stayed within 0.000002 mm of their fixed reference
+positions in jobs 411 and 413. An intentionally coupled offline base
+passed the moving cover check but failed the stationary base check at
++90° by over 283 mm. No new job or issue was submitted. The twelve
+reports remained New without replies, with 46 credits available.
+[Control and method](pai-2-compression.md#stationary-base-during-a-cover-rotation).
+
+### Robot design · mass allowance needed to retain common headroom
+
+The 21 kg extended-arm catalog cannot meet both a 1.38 kg mass ceiling and
+10% common headroom. Holding the headroom fixed requires another 18.741 g
+and 1.2 / 1.2 mm walls. Holding the mass ceiling fixed admits 1.2 / 1.0 mm
+walls at 8.5655% headroom. Each threshold was independently replayed.
+[CLI and catalog assumptions](../../core/assembly/README.md#keep-the-headroom-or-keep-the-mass-budget).

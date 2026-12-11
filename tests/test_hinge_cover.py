@@ -29,3 +29,23 @@ def test_detached_cover_keeps_rest_pose_but_fails_attachment(tmp_path):
     result = check(REFERENCE, path, .01, check_cover=True)
     assert not result["passes"]
     assert result["reason"] == "Hinge carries no mesh vertices"
+
+
+def test_rotating_base_passes_cover_check_but_fails_fixed_base(tmp_path):
+    scene = trimesh.load_scene(REFERENCE, process=False)
+    coupled = trimesh.Scene()
+    hinge, _ = scene.graph["hinge"]
+    coupled.graph.update(frame_from=coupled.graph.base_frame, frame_to="hinge", matrix=hinge)
+    for node in ("base", "cover"):
+        transform, mesh = scene.graph[node]
+        coupled.add_geometry(scene.geometry[mesh], node_name=node, geom_name=node, parent_node_name="hinge",
+                             transform=np.linalg.solve(hinge, transform))
+    path = tmp_path / "coupled.glb"
+    path.write_bytes(coupled.export(file_type="glb"))
+    assert check(REFERENCE, REFERENCE, .01, check_base=True)["passes"]
+    assert check(REFERENCE, path, .01, check_cover=True)["passes"]
+    combined = check(REFERENCE, path, .01, check_cover=True, check_base=True)
+    assert not combined["passes"]
+    errors = combined["fixed_base_corner_error_mm"]
+    assert errors["0"] < .00001
+    assert 283 < errors["90"] < 284

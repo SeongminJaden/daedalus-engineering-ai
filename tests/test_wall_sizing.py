@@ -1078,3 +1078,24 @@ def test_closest_headroom_miss_replays_reduced_floor_and_excludes_other_rejectio
     for changes in ({"link_mass_budget_kg":1.},{"stress_limit_pa":1e6},{"limits_nm":[1.]*6}):
         r = select_walls(**(opts|changes),min_stress_displacement_headroom=.18)
         assert r["closest_common_headroom_only_miss"] is None
+
+
+def test_keep_mass_or_keep_common_headroom_are_independent_replayable_options():
+    opts = dict(upper_walls_m=[.001,.0012],forearm_walls_m=[.001,.0012],stress_limit_pa=21e6,
+                tool_limit_m=.001,limits_nm=[1000]*6,waypoints={"extended":[0]*6},target_kg=20.,
+                required_reserve_kg=1.,wall_undersize_m=(.0001,.0001))
+    r = select_walls(**opts,link_mass_budget_kg=1.38,min_stress_displacement_headroom=.1)
+    assert r["selected"] is None
+    budget = r["link_mass_budget"]
+    keep_margin = budget["lightest_load_qualified"]
+    keep_budget = r["closest_common_headroom_only_miss"]
+    assert budget["minimum_shortfall_kg"] == pytest.approx(.018740606030769)
+    assert keep_budget["shortfall_fraction"] == pytest.approx(.01434498698)
+    for mass, fraction, expected in [(keep_margin["arm_link_mass_kg"], .1, keep_margin),
+                                     (1.38, keep_budget["minimum_fractional_headroom"], keep_budget)]:
+        design = select_walls(**opts,link_mass_budget_kg=mass,min_stress_displacement_headroom=fraction)["selected"]
+        assert (design["upper_wall_m"],design["forearm_wall_m"]) == (expected["upper_wall_m"],expected["forearm_wall_m"])
+    below = math.nextafter(keep_margin["arm_link_mass_kg"], 0.)
+    assert select_walls(**opts,link_mass_budget_kg=below,min_stress_displacement_headroom=.1)["selected"] is None
+    impossible = select_walls(**opts,link_mass_budget_kg=1.38,min_stress_displacement_headroom=.18)
+    assert impossible["link_mass_budget"]["minimum_shortfall_kg"] is None

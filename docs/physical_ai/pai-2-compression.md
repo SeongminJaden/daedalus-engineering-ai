@@ -938,3 +938,19 @@ of the observed job 413 pivot error.
 python -m scripts.check_hinge_motion docs/physical_ai/offset-hinge-413-source.glb returned.glb --tolerance-mm 0.01 --check-cover
 python -m pytest -q tests/test_hinge_cover.py
 ```
+
+### Stationary base during a cover rotation
+
+Run the previous command with both `--check-cover` and `--check-base`.
+The second option matches the eight reference base corners to vertices of
+the named base mesh at rest. At each hinge angle, each matched point follows
+its actual ancestor chain and is compared with its original fixed position.
+A missing named base mesh fails the base check.
+
+Both archived exports kept base corner errors below 0.000002 mm throughout
+the five poses. Job 413 therefore fails on the moving side of the assembly.
+A local negative control parents both the cover and base to the correct
+hinge while preserving their rest geometry. Its moving cover passes, but
+its base corners depart by more than 283 mm at +90°. The control is a
+synthetic hierarchy edit. No comparable base movement was observed in
+either service export. Reproduce with `python -m pytest -q tests/test_hinge_cover.py`.

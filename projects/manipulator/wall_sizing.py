@@ -850,7 +850,7 @@ def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, 
             summary.update(target_payload_passes=row["target_payload_passes"], reserve_passes=row["reserve_case"]["passes"])
             summary["findings"].extend(dict(f, payload_kg=target_kg+required_reserve_kg, load_case="reserve") for f in extra)
     if link_mass_budget_kg is not None:
-        load_qualified = [r for r in rows if r["load_cases_pass"]]
+        load_qualified = [r for r in rows if r["load_cases_pass"] and r.get("payload_tolerance", True) is not None]
         lightest = min(load_qualified, key=lambda r: r["arm_link_mass_kg"], default=None)
         report["link_mass_budget"] = dict(limit_kg=link_mass_budget_kg, load_qualified_count=len(load_qualified),
                 minimum_shortfall_kg=None if lightest is None else max(0., -lightest["mass_budget_spare_kg"]),
