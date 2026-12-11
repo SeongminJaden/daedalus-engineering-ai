@@ -456,7 +456,7 @@ The table compares each returned proxy with the corresponding source hull.
 | bin-0 | +22.00% | 9.300 mm | +0.732% | 0.014 mm |
 | bin-1 | +21.99% | 17.010 mm | +0.732% | 0.018 mm |
 | bin-2 | +16.54% | 7.653 mm | +0.732% | 0.022 mm |
-| bin-3 | +27.58% | 13.558 mm | +0.732% | 0.027 mm |
+| bin-3 | +27.57% | 13.558 mm | +0.732% | 0.027 mm |
 
 The mass ratio equals the volume ratio because density is held fixed.
 Convex filling bridges empty space between disconnected fragments. This

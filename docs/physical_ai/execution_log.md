@@ -6095,7 +6095,7 @@ each pair retained its own interval but their intersection was empty.
 ### Job 400 · mass and center of mass under convex filling
 
 At fixed density, whole-node convex hulls of the four returned floors
-increased inferred mass by 16.54% to 27.58% relative to source. Using
+increased inferred mass by 16.54% to 27.57% relative to source. Using
 only the largest connected patch limited the change to 0.732% in all four.
 This is an offline importer assumption. The refreshed service list showed
 11 New reports, 11 empty replies and 52 credits. No new service run.
