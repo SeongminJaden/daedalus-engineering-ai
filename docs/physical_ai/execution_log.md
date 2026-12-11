@@ -3770,3 +3770,32 @@ were all 1.000. Lower-band means were 0.000, 0.499, 0.503 and 1.000 in
 The upper row used y = 48. Compare the leftmost bands on an eligible APP
 export to test whether the two regions remain distinct. The camera's
 intermediate values reflect partial coverage. This was a local simulation.
+
+## Metallic and roughness factors — 2026-12-11 KST
+
+All seven WEB reports remained New with empty reply fields. The monthly
+balance was 73 credits. No upload was made during this check.
+
+For `material-spheres-001`, run
+`python scripts/prepare_material_spheres.py --output spheres.glb`.
+Two builds produced identical 86,096-byte files with SHA-256
+`724a98e4333b82548a29bfec5887b58e6f128e8607094d994039b9f0e7786ae4`.
+Each sphere has 1,280 triangles and the same grey base colour. The GLB
+material records and scene readback agreed on all four factor pairs.
+
+We rendered the source on the Ubuntu CPU with Blender Cycles using the
+command in `scripts/render_material_spheres.py`. Each column spans 128
+pixels of the 512 × 128 image. Statistics use the 8-bit red channel
+where alpha equals 255, ordered from left to right.
+
+| Metallic | Roughness | Opaque pixels | Median | 99th percentile | Pixels at 255 |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 0 | 0.15 | 7901 | 105 | 137 | 20 |
+| 0 | 0.80 | 7905 | 110 | 133 | 0 |
+| 1 | 0.15 | 7905 | 1 | 160.96 | 50 |
+| 1 | 0.80 | 7904 | 75 | 114 | 0 |
+
+These simulated highlights depend on lighting, neighbouring reflections
+and surface normals. For the next WEB return, inspect the factor records
+with `--measure` and check for baked texture maps before interpreting
+a change in the paired render. The source alone establishes no WEB defect.
