@@ -2,13 +2,20 @@
 
 blender -b -t 2 --python-exit-code 1 -P scripts/render_fiducial.py -- tag17.glb views
 """
+import argparse
 import math
 from pathlib import Path
 import sys
 
 import bpy
 
-source, directory = map(Path, sys.argv[sys.argv.index("--") + 1:])
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("source", type=Path)
+parser.add_argument("directory", type=Path)
+parser.add_argument("--overhead", type=float, nargs=3, metavar=("X", "Y", "Z"),
+                    help="Aim down glTF -Y at the marker centre in metres, with image up along -Z")
+args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:])
+source, directory = args.source, args.directory
 directory.mkdir(parents=True, exist_ok=True)
 bpy.ops.wm.read_factory_settings(use_empty=True)
 bpy.ops.import_scene.gltf(filepath=str(source.resolve()))
@@ -30,6 +37,12 @@ scene.render.resolution_x = scene.render.resolution_y = 256
 scene.render.resolution_percentage = 100
 scene.render.image_settings.file_format = "PNG"
 for width in (128, 64, 48, 32, 24, 16):
-    camera.location.y = -400 * 0.08 / width
+    distance = 400 * 0.08 / width
+    if args.overhead is None:
+        camera.location.y = -distance
+    else:
+        x, y, z = args.overhead
+        camera.rotation_euler = (0, 0, 0)
+        camera.location = (x, -z, y + distance)
     scene.render.filepath = str(directory.resolve() / f"tag-{width}.png")
     bpy.ops.render.render(write_still=True)

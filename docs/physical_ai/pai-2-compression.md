@@ -79,13 +79,13 @@ This is a local Daedalus/QEM comparison on synthetic rigid geometry. It is not a
 
 ### AeroPyle WEB pilot
 
-Seven synthetic assets have downloaded WEB outputs and paired measurements.
+Eleven synthetic assets have downloaded WEB outputs and paired measurements.
 On the height field, the file decreased from 729,988 to 22,096 bytes. At
 289 common XY locations the RMS vertical displacement was 0.0620 mm and
 the largest sampled displacement was 0.2008 mm. Ubuntu CPU replay reproduced
 both values. On the hollow block, the relative change in net material volume
 was +0.0061%, while the enclosed cavity volume decreased by 0.197%.
-[Height-field record](surface-web-388.json) · [Hollow-block record](hollow-block-web-386.json) · [Seven case summaries](../../README.md#aeropyle-web-measurements)
+[Height-field record](surface-web-388.json) · [Hollow-block record](hollow-block-web-386.json) · [WEB case summaries](../../README.md#aeropyle-web-measurements)
 
 Local QEM controls bracketed the height-field WEB output at two budgets.
 At 2,825 and 2,827 triangles, the QEM meshes both gave 0.178 mm RMS
@@ -96,6 +96,10 @@ compared with 0.062 mm for the 22,096-byte WEB package. QEM retained the
 measures the combined geometry, encoding and texture choices on this asset.
 [Triangle-budget controls](execution_log.md#triangle-budget-qem-comparison-for-web-job-388--2026-12-11-kst) · [Delivered-byte controls](execution_log.md#delivered-byte-comparison-for-web-job-388--2026-12-11-kst)
 
-The remaining comparison requires more source families, multiple presets
-and a paired desktop optimizer run on eligible hardware. The pilot covers
-one surface at both budgets.
+The pilot covers one surface at both budgets. The next WEB comparison
+places the [isolated marker](fiducial-web-398.json) in a workcell with
+rollers, cables and machined parts. Hold camera intrinsics and nominal
+marker widths fixed. Compare each export against its own source to account
+for background changes. Measure roller clearances alongside recognition.
+A scene-level regression warrants a smaller reproduction before attribution
+to an individual mesh or material.

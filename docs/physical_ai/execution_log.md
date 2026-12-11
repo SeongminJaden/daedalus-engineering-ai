@@ -3917,3 +3917,31 @@ displacements were 2.29, 1.50, 1.50 and 1.87 px respectively. At 24 and
 retention denominator. Six simulated views of one plate cannot establish
 a general improvement in detection range. No issue was filed. Use this
 plate as the isolated reference for a cluttered workcell comparison.
+
+## Complex workcell camera baseline — 2026-12-11 KST
+
+The synthetic scene `complex-workcell-001` contains 24 rollers, four bins,
+36 flanged bushings with through bores, eight curved cables and the same
+tag plate as WEB job 398. The 147 nodes contain 167,370 triangles.
+Two builds gave the same 1,220,000 bytes with SHA-256
+`7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b`.
+Minimum projected gaps were 10 mm between rollers, 30 mm between bin
+bases and 3 mm between cable jackets. These are static source dimensions.
+
+```sh
+python -m scripts.prepare_complex_workcell tag17.glb cell
+blender -b -t 2 --python-exit-code 1 -P scripts/render_fiducial.py -- cell/workcell.glb views --overhead 1.10 0.7501 -0.62
+uv run --python 3.12 --script scripts/prepare_fiducial_target.py --views views
+```
+
+The [Ubuntu CPU source detections](workcell-marker-source-001.json)
+retained ID 17 at widths 128, 64, 48, 32 and 24 px. At 16 px the source
+was unreadable. The original front camera reproduced the isolated source
+detection JSON exactly. The workcell therefore has its own five-view
+denominator. Compare against these records with `python -m core.fiducial`.
+
+Chrome control timed out before file selection. No workcell upload or
+charge occurred. The last confirmed balance was 67 credits after job 398.
+Check Jobs before submitting the workcell once. Use the same Real-time
+Render preset and frozen overhead camera. Compare transverse sections
+through the rollers and cable bundle even if output node names change.
