@@ -64,22 +64,19 @@ def _apply_speed_floor(torque, floor_s, joint):
     return {**torque, "min_constraint": "torque" if torque["min_at"] else None}
 
 
-def _cycle_rms(fractions, moving, holding, duration_s, dwell):
-    """Time-weighted round-trip RMS with unchanged load and equal leg times."""
+def _cycle_rms(fractions, outbound, returning, start_hold, end_hold, duration_s, dwell):
+    """Equal leg times, with each endpoint dwell following its payload exchange."""
     period = 2 * duration_s + sum(dwell)
     if not math.isfinite(period):
         raise ValueError("Nonfinite cycle period")
-    travel_weight = 2 * duration_s / period
-    # Returning on the time-reversed path reverses velocity, preserves acceleration
-    # and leaves the quadratic velocity terms unchanged at corresponding poses.
-    mean_square = np.trapezoid(moving**2, fractions, axis=0) * travel_weight
-    mean_square += (dwell[0] / period) * holding[0]**2 + (dwell[1] / period) * holding[-1]**2
+    mean_square = np.trapezoid(outbound**2 + returning**2, fractions, axis=0) * (duration_s / period)
+    mean_square += (dwell[0] / period) * start_hold**2 + (dwell[1] / period) * end_hold**2
     return np.sqrt(mean_square), period
 
 
 def motion_screen(start_rad, end_rad, duration_s, limits_nm, payload_kg=3.,
                   margin=SPEC.torque_margin, samples=21, *, speed_limits_rad_s=None,
-                  continuous_limits_nm=None, endpoint_dwells_s=(0., 0.)):
+                  continuous_limits_nm=None, endpoint_dwells_s=(0., 0.), return_payload_kg=None):
     """Sample a quintic time law with zero endpoint velocity and acceleration."""
     arm = build_arm(starting_sections())
     start, end, limits = [np.asarray(x, dtype=float) for x in (start_rad, end_rad, limits_nm)]
@@ -92,6 +89,8 @@ def motion_screen(start_rad, end_rad, duration_s, limits_nm, payload_kg=3.,
     if (not math.isfinite(payload_kg) or payload_kg < 0 or not math.isfinite(margin)
             or margin < 1 or np.any(limits <= 0)):
         raise ValueError("Expected nonnegative finite mass, margin >= 1 and positive torque ratings")
+    if return_payload_kg is not None and (not math.isfinite(return_payload_kg) or return_payload_kg < 0):
+        raise ValueError("Expected a nonnegative finite return payload in kg")
     if speed_limits_rad_s is not None:
         speeds = np.asarray(speed_limits_rad_s, dtype=float)
         if speeds.shape != (arm.dof,) or not np.isfinite(speeds).all() or np.any(speeds <= 0):
@@ -103,8 +102,8 @@ def motion_screen(start_rad, end_rad, duration_s, limits_nm, payload_kg=3.,
         continuous = np.asarray(continuous_limits_nm, dtype=float)
         if continuous.shape != (arm.dof,) or not np.isfinite(continuous).all() or np.any(continuous <= 0):
             raise ValueError("Expected six positive finite continuous torque ratings in N m")
-    elif np.any(dwell):
-        raise ValueError("Supply continuous torque ratings to screen endpoint dwells")
+    elif np.any(dwell) and return_payload_kg is None:
+        raise ValueError("Supply continuous torque ratings or a return payload to screen endpoint dwells")
     u = np.linspace(0., 1., samples)[:, None]
     delta = end - start
     q = start + (u**3 * (10 - 15*u + 6*u**2)) * delta
@@ -119,17 +118,26 @@ def motion_screen(start_rad, end_rad, duration_s, limits_nm, payload_kg=3.,
         raise ValueError("Duration produces nonfinite trajectory derivatives")
     inertia, holding = np.empty_like(q), np.empty_like(q)
     density = get_material(arm.material_id).density_kg_m3
-    weight = payload_kg * gravity_vector()
+    gravity = gravity_vector()
+    gravity_per_kg, inertia_per_kg = np.empty_like(q), np.empty_like(q)
     for i in range(samples):
         jac = position_jacobian(arm, q[i])
         acc = _point_acceleration(arm, q[i], dq[i], ddq[i], jac)
-        holding[i] = joint_torques(arm, q[i], density, tip_force_n=weight)
+        gravity_per_kg[i] = -jac.T @ gravity
+        inertia_per_kg[i] = jac.T @ acc
+        holding[i] = joint_torques(arm, q[i], density)
         inertia[i] = (mass_matrix(arm, q[i], density) @ ddq[i]
-                      + coriolis_matrix(arm, q[i], dq[i], density) @ dq[i]
-                      + jac.T @ (payload_kg * acc))
+                      + coriolis_matrix(arm, q[i], dq[i], density) @ dq[i])
+    returning_mass = payload_kg if return_payload_kg is None else return_payload_kg
+    return_hold = holding + returning_mass * gravity_per_kg
+    return_inertia = inertia + returning_mass * inertia_per_kg
+    holding += payload_kg * gravity_per_kg
+    inertia += payload_kg * inertia_per_kg
     with np.errstate(over="ignore", invalid="ignore"):
         moving = holding + inertia / duration_s / duration_s
-    if not np.isfinite(moving).all() or not np.isfinite(holding).all():
+        # Time reversal preserves acceleration and quadratic velocity torques at each pose.
+        returning = (return_hold + return_inertia / duration_s / duration_s)[::-1]
+    if not all(np.isfinite(v).all() for v in (moving, returning, holding, return_hold)):
         raise ValueError("Nonfinite torque along the supplied motion")
     profile = TorqueProfile(times, moving, holding, trajectory)
     rms = profile.rms_torque_nm
@@ -161,18 +169,30 @@ def motion_screen(start_rad, end_rad, duration_s, limits_nm, payload_kg=3.,
         report["combined_passes"] = report["moving_passes"] and report["speed_passes"]
         report["combined_duration_interval"] = _apply_speed_floor(
             report["duration_interval"], floor_s, list(rows)[index])
-    if continuous_limits_nm is not None:
-        cycle_rms, period = _cycle_rms(u.ravel(), moving, holding, duration_s, dwell)
-        for name, value, limit in zip(rows, cycle_rms, continuous, strict=True):
-            required = margin * float(value)
-            rows[name].update(cycle_rms_nm=float(value), cycle_required_nm=required,
-                              continuous_limit_nm=float(limit), continuous_spare_nm=float(limit) - required)
-        continuous_passes = all(row["continuous_spare_nm"] >= 0 for row in rows.values())
-        report["cycle"] = dict(period_s=float(period), leg_duration_s=duration_s,
-                               start_dwell_s=float(dwell[0]), end_dwell_s=float(dwell[1]),
-                               continuous_passes=continuous_passes,
-                               passes=continuous_passes and report["moving_passes"]
-                               and report.get("speed_passes", True))
+    if continuous_limits_nm is not None or return_payload_kg is not None:
+        rms_cycle, period = _cycle_rms(u.ravel(), moving, returning, holding[0], return_hold[-1],
+                                       duration_s, dwell)
+        for j, row in enumerate(rows.values()):
+            peak = int(np.argmax(np.abs(returning[:, j])))
+            required = margin * abs(float(returning[peak, j]))
+            row.update(return_peak_required_nm=required, return_peak_time_s=float(times[peak]),
+                       return_peak_spare_nm=float(limits[j]) - required,
+                       start_dwell_holding_nm=float(holding[0, j]),
+                       end_dwell_holding_nm=float(return_hold[-1, j]), cycle_rms_nm=float(rms_cycle[j]))
+        return_passes = all(r["return_peak_spare_nm"] >= 0 for r in rows.values())
+        cycle = dict(period_s=float(period), leg_duration_s=duration_s,
+                     start_dwell_s=float(dwell[0]), end_dwell_s=float(dwell[1]),
+                     outbound_payload_kg=payload_kg, return_payload_kg=returning_mass,
+                     outbound_peak_passes=report["moving_passes"], return_peak_passes=return_passes,
+                     passes=report["moving_passes"] and return_passes and report.get("speed_passes", True))
+        if continuous_limits_nm is not None:
+            for row, limit in zip(rows.values(), continuous, strict=True):
+                required = margin * row["cycle_rms_nm"]
+                row.update(cycle_required_nm=required, continuous_limit_nm=float(limit),
+                           continuous_spare_nm=float(limit) - required)
+            cycle["continuous_passes"] = all(r["continuous_spare_nm"] >= 0 for r in rows.values())
+            cycle["passes"] = cycle["passes"] and cycle["continuous_passes"]
+        report["cycle"] = cycle
     return report
 
 
@@ -183,6 +203,8 @@ if __name__ == "__main__":
     parser.add_argument("--limits-nm", type=float, nargs=6, required=True)
     parser.add_argument("--duration-s", type=float, required=True)
     parser.add_argument("--payload-kg", type=float, default=3.)
+    parser.add_argument("--return-payload-kg", type=float,
+                        help="Return point mass after exchange at the end, defaults to outbound mass")
     parser.add_argument("--margin", type=float, default=SPEC.torque_margin)
     parser.add_argument("--speed-limits-rad-s", type=float, nargs=6,
                         help="Symmetric output speed ratings for J1 through J6 in rad/s")

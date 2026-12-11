@@ -519,3 +519,23 @@ holding torque at that endpoint times its own dwell duration.
 fields continue to describe peak torque and optional speed constraints.
 Winding temperature and gearbox thermal capacity require a loss and
 cooling model.
+
+#### Pick-and-place cycle with different leg payloads
+
+Add `--return-payload-kg 0` to the 4.5 s cycle above to carry 3 kg to
+the end and return empty. Payload exchange occurs immediately upon arrival,
+with zero velocity and acceleration. The end dwell holds the **return**
+payload; the start dwell holds the **outbound** payload. Load-transfer
+impacts are outside this rigid-body calculation. Omitting the return
+mass retains the outbound load throughout the cycle.
+
+| Out / return payload (kg) | Shoulder outbound / return peak incl. margin (N·m) | Shoulder cycle RMS incl. margin (N·m) | Cycle result |
+| --- | ---: | ---: | --- |
+| 3 / 0 | 29.394 / 4.763 | 17.749 | Pass |
+| 0 / 4 | 4.763 / 37.606 | 24.949 | Return peak exceeds 32 N·m |
+
+The signed start and end shoulder holding torques in the 3 / 0 case are
+19.525 and 3.267 N·m before margin. Each leg contributes its own integrated
+squared torque to cycle RMS. `cycle.passes` checks peak torque on both
+legs plus any supplied speed and continuous ratings. The top-level move
+and duration interval fields describe the outbound leg.
