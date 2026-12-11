@@ -222,3 +222,65 @@ def test_reject_invalid_target_torque_mass(target):
     with pytest.raises(ValueError, match="target"):
         static_payload_envelope(build_arm(), {"reach": [0., 0.]}, LIMITS, DENSITY,
                                 target_kg=target)
+
+
+def test_named_waypoint_cli_finds_midpath_overload(tmp_path):
+    import json
+    import subprocess
+    import sys
+
+    path = tmp_path / "path.json"
+    path.write_text('{"pick":[0,-0.8,0,0,0,0],"place":[0,0.8,0,0,0,0]}')
+    command = [sys.executable, "-m", "projects.manipulator.payload",
+               "--limits-nm", "10", "25", "18", "5", "8", "5", "--waypoints", path]
+    ends = json.loads(subprocess.check_output(command, timeout=15))
+    middle = json.loads(subprocess.check_output(command + ["--interior-samples", "1"], timeout=15))
+    assert ends["target_within_static_limits"]
+    assert ends["max_payload_kg"] == pytest.approx(4.08836163)
+    assert not middle["target_within_static_limits"]
+    assert middle["max_payload_kg"] == pytest.approx(2.66558232)
+    assert middle["limiting_joint"] == "j2_shoulder"
+    assert middle["limiting_pose"] == "segment-1@1/2"
+    assert middle["poses_rad"]["segment-1@1/2"] == [0.] * 6
+    assert middle["joint_requirements"][1]["spare_nm"] == pytest.approx(-2.55802335)
+
+
+def test_multiple_segments_keep_file_order_and_shared_endpoint_once():
+    from projects.manipulator.payload import screen
+
+    poses = {"z": [-1.] * 6, "a": [1.] * 6, "b": [2.] * 6}
+    result = screen([30.] * 6, waypoints=poses, interior_samples=1)
+    assert result["sample_count"] == 5
+    assert list(result["poses_rad"]) == ["z", "segment-1@1/2", "a", "segment-2@1/2", "b"]
+    assert result["poses_rad"]["segment-2@1/2"] == [1.5] * 6
+
+
+@pytest.mark.parametrize("content", ['{', 'null', '[]', '{"a":[],"a":[]}', ' ' * 65537])
+def test_invalid_waypoint_file(tmp_path, content):
+    from projects.manipulator.payload import load_waypoints
+
+    path = tmp_path / "path.json"
+    path.write_text(content)
+    with pytest.raises(ValueError):
+        load_waypoints(path)
+
+
+@pytest.mark.parametrize("poses", [
+    {}, {" ": [0.] * 6}, {"a": [0.] * 5}, {"a": [0.] * 7}, {"a": [3.15] * 6},
+    {"a": [nan] * 6}, {"a": [inf] * 6}, {"a": [True] * 6}, {"a": ["0"] * 6},
+    {"a": [0.] * 6, "segment-1@1/2": [1.] * 6},
+])
+def test_invalid_waypoints(poses):
+    from projects.manipulator.payload import screen
+
+    with pytest.raises(ValueError):
+        screen([30.] * 6, waypoints=poses, interior_samples=1)
+
+
+@pytest.mark.parametrize("samples", [-1, 1.5, True, 127, 10**12])
+def test_reject_invalid_or_excessive_sample_count(samples):
+    from projects.manipulator.payload import screen
+
+    poses = {name: [0.] * 6 for name in ("start", "via", "end")}
+    with pytest.raises(ValueError):
+        screen([30.] * 6, waypoints=poses, interior_samples=samples)

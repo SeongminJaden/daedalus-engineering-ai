@@ -153,3 +153,41 @@ These illustrative limits are joint-side assumptions. Drive and wiring
 masses require separate modelling. Unchecked poses, acceleration, thermal
 limits, collisions, strength and deflection can reduce usable capacity.
 The calculation does not establish a rated payload.
+
+### Sampled joint paths
+
+The six-axis screen accepts a UTF-8 JSON object mapping unique waypoint
+names to six angles in radians, ordered from J1 to J6. File order defines
+the path. The default screen checks the extended and bent configurations.
+With a custom path, each segment joins successive waypoints by linear
+interpolation of the supplied joint angles, including their signs and
+turns. Shared waypoints appear once. A sample label such as
+`segment-1@1/2` identifies the midpoint of the first segment.
+
+Save the following path as `path.json` and compare the endpoint screen
+with a second run including one interior sample per segment.
+
+```json
+{
+  "pick": [0, -0.8, 0, 0, 0, 0],
+  "place": [0, 0.8, 0, 0, 0, 0]
+}
+```
+
+```sh
+python -m projects.manipulator.payload --limits-nm 10 25 18 5 8 5 --waypoints path.json
+python -m projects.manipulator.payload --limits-nm 10 25 18 5 8 5 --waypoints path.json --interior-samples 1
+```
+
+| Checked poses | Static upper bound (kg) | Peak shoulder demand (N·m) | Shoulder spare (N·m) |
+| --- | ---: | ---: | ---: |
+| Pick and place | 4.088362 | 19.199860 | +5.800140 |
+| Pick, midpoint and place | 2.665582 | 27.558023 | −2.558023 |
+
+At 3 kg and a torque multiplier of 1.3, both endpoints pass. The arm
+reaches horizontally at the midpoint and exceeds the shoulder limit.
+The report records all sampled coordinates in `poses_rad`. With N waypoints
+and K interior samples per segment, the screen evaluates N + (N − 1)K
+poses. K defaults to zero. The screen allows up to 256 total poses and
+64 KiB of input JSON. These sampled static checks exclude inertial loads
+and cannot certify the continuous path between samples.
