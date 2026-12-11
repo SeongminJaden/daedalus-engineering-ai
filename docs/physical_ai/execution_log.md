@@ -5521,3 +5521,33 @@ Generate the matched fixtures with
 `python -m scripts.prepare_mirrored_jaws --output DIRECTORY`; measure
 the downloaded GLB with `--measure FILE`. [Input and local controls](mirrored-jaws-001.json) ·
 [Service receipt and measurements](mirrored-jaws-web-409.json).
+
+### Job 409 · orientation and area of the two opposed tip pads
+
+A retained gap does not establish that both faces point into the grasp
+region. We intersected the YZ projections of inward-oriented triangles
+at each jaw's innermost X plane (0.1 µm positional tolerance). Both
+the source and WEB return had 120 mm² on each pad, with the full area
+opposed across the 30 mm gap. Reversing all right-jaw face windings in
+a local regression preserved the gap but reduced the opposed area to zero.
+Removing the reflection in a separate control enlarged the right pad to
+480 mm² and the gap to 37 mm; the opposing left pad still limited the
+overlap to 120 mm². These are surface-geometry checks. They do not predict
+friction, clamping force or workpiece retention.
+
+Run the jaw evaluator with `--measure FILE --pads`.
+[Areas, bounds and file hashes](mirrored-jaws-web-409-pads.json).
+My Page showed eleven New reports with empty replies and 52 credits.
+The surface audit used the prior export without a new service job.
+
+### Robot design · select tube stock with an explicit payload reserve
+
+The gauge selector now checks both the target payload and a requested
+additional point load, then ranks the qualifying designs by nominal link
+mass. For the 3 kg target and 0.2 kg reserve, the 3/3 mm pair passed at
+the target but failed at 3.2 kg: root stress reached 1.375891 MPa and tool
+displacement reached 61.762 µm against limits of 1.32 MPa and 60 µm.
+The lightest qualifying pair was 4/3 mm (1.950297 kg nominal link mass);
+4/4 mm also passed at 2.043955 kg. The example uses 100 N·m output ratings
+and a fixed 0.5 kg tool. This option evaluates the specified load cases.
+[Reproduction and interpretation](../../core/assembly/README.md#selecting-stock-for-a-required-payload-reserve).

@@ -1,0 +1,103 @@
+{
+  "job": 409,
+  "source": {
+    "sha256": "6df45411cd9848b758c650ded6eb45c8f77214b33a0d99ae67509a3b070e74ac",
+    "bytes": 1292,
+    "mesh_definitions": 1,
+    "faces": 40,
+    "gap_mm": {
+      "stem": 43.999999947845936,
+      "tip": 30.00000044703484
+    },
+    "contact_pads": {
+      "plane_tolerance_m": 1e-07,
+      "gap_mm": 30.00000044703484,
+      "inward_face_area_mm2": [
+        119.99999836087224,
+        119.99999836087224
+      ],
+      "opposed_area_mm2": 119.99999836087224,
+      "opposed_yz_bounds_mm": [
+        -6.000000052154064,
+        29.999999329447746,
+        6.000000052154064,
+        39.99999910593033
+      ]
+    }
+  },
+  "export": {
+    "sha256": "c18dc7b544ae4338cae1352a40fcdfa459a4c6e1c77c71e7da217334266b73f3",
+    "bytes": 6532,
+    "mesh_definitions": 2,
+    "faces": 40,
+    "gap_mm": {
+      "stem": 43.99999976158142,
+      "tip": 30.000001192092896
+    },
+    "contact_pads": {
+      "plane_tolerance_m": 1e-07,
+      "gap_mm": 30.000001192092896,
+      "inward_face_area_mm2": [
+        119.99999836087224,
+        119.99999836087224
+      ],
+      "opposed_area_mm2": 119.99999836087224,
+      "opposed_yz_bounds_mm": [
+        -6.000000052154064,
+        29.999999329447746,
+        6.000000052154064,
+        39.99999910593033
+      ]
+    }
+  },
+  "baked_control": {
+    "sha256": "4921db8a17194f3dea19ce8251bd3fda5a20e3d5310e72bacbf0596ebce3fdca",
+    "bytes": 2156,
+    "mesh_definitions": 2,
+    "faces": 40,
+    "gap_mm": {
+      "stem": 43.999999947845936,
+      "tip": 30.00000044703484
+    },
+    "contact_pads": {
+      "plane_tolerance_m": 1e-07,
+      "gap_mm": 30.00000044703484,
+      "inward_face_area_mm2": [
+        119.99999836087224,
+        119.99999836087224
+      ],
+      "opposed_area_mm2": 119.99999836087224,
+      "opposed_yz_bounds_mm": [
+        -6.000000052154064,
+        29.999999329447746,
+        6.000000052154064,
+        39.99999910593033
+      ]
+    }
+  },
+  "unmirrored_control": {
+    "sha256": "9e88887ee29b5aff11ba2652847f80883722c9285a1141eea2d84c4b4ab93011",
+    "bytes": 1288,
+    "mesh_definitions": 1,
+    "faces": 40,
+    "gap_mm": {
+      "stem": 43.999999947845936,
+      "tip": 37.000000197440386
+    },
+    "contact_pads": {
+      "plane_tolerance_m": 1e-07,
+      "gap_mm": 37.000000197440386,
+      "inward_face_area_mm2": [
+        119.99999836087224,
+        479.99999344348896
+      ],
+      "opposed_area_mm2": 119.99999836087224,
+      "opposed_yz_bounds_mm": [
+        -6.000000052154064,
+        29.999999329447746,
+        6.000000052154064,
+        39.99999910593033
+      ]
+    }
+  }
+}

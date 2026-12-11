@@ -42,7 +42,35 @@ def build(mode):
     return scene.export(file_type="glb")
 
 
-def measure(blob):
+def contact_pads(mesh, tolerance_m=1e-7):
+    """Measure coincident YZ support for a flat workpiece between the jaws."""
+    from shapely.geometry import Polygon
+    from shapely.ops import unary_union
+
+    tri = mesh.triangles
+    x_coords = tri[:, :, 0]
+    if np.any((x_coords.min(axis=1) <= 0) & (x_coords.max(axis=1) >= 0)):
+        raise ValueError("A triangle intersects the fixture centre plane")
+    patches = []
+    planes = []
+    for left in (True, False):
+        side = x_coords[:, 0] < 0 if left else x_coords[:, 0] > 0
+        if not side.any():
+            raise ValueError("Expected jaw triangles on both sides of the fixture origin")
+        x = tri[side, :, 0]
+        plane = x.max() if left else x.min()
+        on_plane = side & np.all(np.abs(tri[:, :, 0] - plane) <= tolerance_m, axis=1)
+        inward = (1 if left else -1) * mesh.face_normals[:, 0] > 1 - 1e-8
+        polygons = [Polygon(face[:, 1:] * 1000) for face in tri[on_plane & inward]]
+        patches.append(unary_union(polygons))
+        planes.append(float(plane))
+    overlap = patches[0].intersection(patches[1])
+    return dict(plane_tolerance_m=tolerance_m, gap_mm=1000 * (planes[1] - planes[0]),
+                inward_face_area_mm2=[p.area for p in patches], opposed_area_mm2=overlap.area,
+                opposed_yz_bounds_mm=list(overlap.bounds) if not overlap.is_empty else None)
+
+
+def measure(blob, pads=False):
     mesh = trimesh.load_scene(io.BytesIO(blob), file_type="glb", process=False).to_mesh()
     gaps = {}
     for label, z in (("stem", .015), ("tip", .035)):
@@ -54,8 +82,11 @@ def measure(blob):
             raise ValueError(f"Expected two closed {label} sections")
         left, right = sorted(loops, key=lambda p: p[:, 0].min())
         gaps[label] = float(1000 * (right[:, 0].min() - left[:, 0].max()))
-    return dict(sha256=hashlib.sha256(blob).hexdigest(), bytes=len(blob),
+    result = dict(sha256=hashlib.sha256(blob).hexdigest(), bytes=len(blob),
                 mesh_definitions=len(parse(blob)[0]["meshes"]), faces=len(mesh.faces), gap_mm=gaps)
+    if pads:
+        result["contact_pads"] = contact_pads(mesh)
+    return result
 
 
 if __name__ == "__main__":
@@ -63,14 +94,15 @@ if __name__ == "__main__":
     group = parser.add_mutually_exclusive_group(required=True)
     group.add_argument("--output", type=Path)
     group.add_argument("--measure", type=Path)
+    parser.add_argument("--pads", action="store_true", help="Measure overlap of the inward-facing jaw support planes")
     args = parser.parse_args()
     if args.measure:
-        print(json.dumps(measure(args.measure.read_bytes()), indent=2))
+        print(json.dumps(measure(args.measure.read_bytes(), args.pads), indent=2))
     else:
         args.output.mkdir(parents=True, exist_ok=True)
         records = {}
         for mode in ("mirrored", "baked", "unmirrored"):
             blob = build(mode)
-            records[mode] = measure(blob)
+            records[mode] = measure(blob, args.pads)
             (args.output / (mode + ".glb")).write_bytes(blob)
         print(json.dumps(records, indent=2))

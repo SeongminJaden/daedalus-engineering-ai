@@ -1478,3 +1478,26 @@ to **3.053922 kg**. The horizontal forearm corner reaches −1.23 MPa with the
 Separate principal-stress checks include torsional shear and appear as
 `principal_tension` or `principal_compression` in the target-payload results.
 The variable-payload corner assessment covers axial-plus-bending normal stress.
+
+#### Selecting stock for a required payload reserve
+
+```sh
+python -m projects.manipulator.wall_sizing --upper-walls-m .003 .004 --forearm-walls-m .003 .004 \
+  --stress-limit-pa 1320000 --tool-limit-m .000060 --limits-nm 100 100 100 100 100 100 \
+  --target-kg 3 --required-reserve-kg .2 --tool-mass-kg .5 --tool-com-m .08 .04 0
+```
+
+A positive reserve requests a second point-load analysis. For every candidate
+the selector runs all enabled checks, named poses and manufacturing endpoints
+at both 3.0 kg and 3.2 kg, with the same fixed tool. `qualified_by_mass` lists
+the pairs that pass both load cases in ascending nominal link mass. Each
+candidate records its original target measurements and a separate `reserve_case`.
+Tradeoff findings identify which payload produced each rejection. A zero reserve
+uses the original single-load selection.
+
+Here the 3/3 mm pair passes at the target but reaches 1.375891 MPa and 61.762 µm
+at 3.2 kg, beyond the 1.32 MPa and 60 µm limits. The lightest qualifying pair
+is 4/3 mm (1.950297 kg nominal link mass), followed by 4/4 mm (2.043955 kg).
+Checking both masses preserves the target requirement when added weight
+counterbalances a fixed load. This option checks two discrete loads. The
+variable-payload intervals describe only the criteria named in each interval.

@@ -767,3 +767,51 @@ def test_directional_root_allowable_changes_payload_ceiling_and_catalog_findings
 def test_invalid_signed_root_allowables(invalid):
     with pytest.raises(ValueError, match="Root normal"):
         select_walls([.003], [.003], **KW, **invalid)
+
+
+def test_required_reserve_ranks_candidates_that_pass_both_payloads():
+    opts = KW | dict(upper_walls_m=[.004,.003], forearm_walls_m=[.004,.003], limits_nm=[100]*6)
+    baseline = select_walls(**opts)
+    assert baseline == select_walls(**opts, required_reserve_kg=0)
+    assert baseline["selected"]["upper_wall_m"] == baseline["selected"]["forearm_wall_m"] == .003
+    report = select_walls(**opts, required_reserve_kg=.2)
+    assert report["reserve_case_payload_kg"] == 3.2
+    ranked = report["qualified_by_mass"]
+    assert [(r["upper_wall_m"], r["forearm_wall_m"]) for r in ranked] == [(.004,.003),(.004,.004)]
+    assert [r["arm_link_mass_kg"] for r in ranked] == sorted(r["arm_link_mass_kg"] for r in ranked)
+    thin = report["tradeoffs"][0]
+    assert thin["target_payload_passes"] and not thin["reserve_passes"] and not thin["passes"]
+    assert {(f["load_case"],f["payload_kg"],f["check"]) for f in thin["findings"]} == {
+        ("reserve",3.2,"stress"),("reserve",3.2,"displacement")}
+
+
+def test_reserve_replays_all_endpoint_and_optional_principal_stress_checks():
+    opts = KW | dict(upper_walls_m=[.003], forearm_walls_m=[.003], limits_nm=[100]*6,
+                     wall_undersize_m=(.0001,.0001), stress_limit_pa=1e8, tool_limit_m=.1,
+                     principal_tension_limit_pa=1.4e6)
+    report = select_walls(**opts, required_reserve_kg=.5)
+    direct = select_walls(**(opts | dict(target_kg=3.5)))
+    candidate, = report["candidates"]
+    assert candidate["target_payload_passes"] and not candidate["passes"]
+    assert candidate["reserve_case"] == direct["candidates"][0]
+    assert len(candidate["reserve_case"]["endpoints"]) == 4
+    assert report["selected"] is None and report["qualified_by_mass"] == []
+    finding, = report["tradeoffs"][0]["findings"]
+    assert finding["check"] == "principal_tension" and finding["load_case"] == "reserve"
+
+
+@pytest.mark.parametrize("reserve", [-.5, float("nan"), float("inf")])
+def test_invalid_required_reserve(reserve):
+    with pytest.raises(ValueError, match="reserve"):
+        select_walls([.003], [.003], **KW, required_reserve_kg=reserve)
+
+
+def test_counterbalanced_reserve_case_cannot_rescue_a_failing_target():
+    opts = KW | dict(upper_walls_m=[.004], forearm_walls_m=[.003], limits_nm=[100,100,100,100,2,100],
+                     stress_limit_pa=1e8, tool_limit_m=.1, target_kg=1.4, tool_com_m=(-1,0,0),
+                     waypoints={"horizontal":[0]*6}, required_reserve_kg=.6)
+    report = select_walls(**opts)
+    summary, = report["tradeoffs"]
+    assert not summary["target_payload_passes"] and summary["reserve_passes"]
+    assert report["selected"] is None
+    assert {(f["load_case"],f["check"]) for f in summary["findings"]} == {("target","torque")}

@@ -144,8 +144,12 @@ def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, 
                  root_tension_limit_pa=None, root_compression_limit_pa=None,
                  buckling_k_factors=None, buckling_min_factor=None, buckling_model="euler",
                  column_compressive_yield_pa=None, plate_buckling_k=None, plate_proportional_limit_pa=None,
-                 include_joint_requirements=False):
+                 include_joint_requirements=False, required_reserve_kg=0.):
     """Compare catalog pairs at fixed outer dimensions, payload, tool and sampled poses."""
+    if not math.isfinite(required_reserve_kg) or required_reserve_kg < 0:
+        raise ValueError("Required payload reserve must be finite and nonnegative")
+    if required_reserve_kg and not math.isfinite(target_kg + required_reserve_kg):
+        raise ValueError("Target plus required reserve must be finite")
     if any(not math.isfinite(x) or x <= 0 for x in (stress_limit_pa, tool_limit_m)):
         raise ValueError("Supply positive finite allowable stress and displacement limits")
     if torsional_shear_limit_pa is not None and (not math.isfinite(torsional_shear_limit_pa) or torsional_shear_limit_pa < 0):
@@ -225,10 +229,10 @@ def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, 
     displacement_model = ("tool_with_tube_torsion" if tube_torsion else
                           "tool_with_joint_compliance" if joint_stiffness_nm_rad is not None else "tool_bending")
 
-    def evaluate(a, b):
+    def evaluate(a, b, payload_kg):
         overrides = {"upper_arm": replace(sections["upper_arm"], wall_thickness_m=a),
                      "forearm": replace(sections["forearm"], wall_thickness_m=b)}
-        sample = screen(limits_nm, target_kg=target_kg, tool_mass_kg=tool_mass_kg, tool_com_m=tool_com_m,
+        sample = screen(limits_nm, target_kg=payload_kg, tool_mass_kg=tool_mass_kg, tool_com_m=tool_com_m,
                         section_overrides=overrides, waypoints=waypoints, joint_stiffness_nm_rad=joint_stiffness_nm_rad,
                         report_tube_torsion=evaluate_torsion or plate_buckling_k is not None,
                         candidate_capacity_check=(displacement_model, tool_limit_m) if include_joint_requirements else None,
@@ -353,18 +357,17 @@ def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, 
             row["passes"] = row["passes"] and row["target_passes"]
         return row, sample
 
-    rows = []
-    for a, b in product(upper, forearm):
-        nominal, sample = evaluate(a, b)
+    def evaluate_pair(a, b, payload_kg):
+        nominal, sample = evaluate(a, b, payload_kg)
         row = nominal.copy()
         if du or df:
             endpoints = {"nominal": nominal}
             if du:
-                endpoints["upper_reduced"] = evaluate(a - du, b)[0]
+                endpoints["upper_reduced"] = evaluate(a - du, b, payload_kg)[0]
             if df:
-                endpoints["forearm_reduced"] = evaluate(a, b - df)[0]
+                endpoints["forearm_reduced"] = evaluate(a, b - df, payload_kg)[0]
             if du and df:
-                endpoints["both_reduced"] = evaluate(a - du, b - df)[0]
+                endpoints["both_reduced"] = evaluate(a - du, b - df, payload_kg)[0]
             row["endpoints"] = endpoints
             row["failed_endpoints"] = [name for name, point in endpoints.items() if not point["passes"]]
             for flag in ("stress_passes", "bending_passes", "displacement_passes", "torque_passes"):
@@ -396,6 +399,16 @@ def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, 
             if plate_buckling_k is not None:
                 row["plate_qualifies"] = all(point["plate_qualifies"] for point in endpoints.values())
             row["passes"] = not row["failed_endpoints"]
+        return row, sample
+
+    rows = []
+    for a, b in product(upper, forearm):
+        row, sample = evaluate_pair(a, b, target_kg)
+        if required_reserve_kg:
+            reserve, _ = evaluate_pair(a, b, target_kg + required_reserve_kg)
+            row["target_payload_passes"] = row["passes"]
+            row["reserve_case"] = reserve
+            row["passes"] = row["target_payload_passes"] and reserve["passes"]
         rows.append(row)
     best = min((row for row in rows if row["passes"]), key=lambda row: row["arm_link_mass_kg"], default=None)
     report = dict(selected=best, candidates=rows, allowable_root_stress_pa=stress_limit_pa,
@@ -438,6 +451,18 @@ def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, 
         report.pop("allowable_tool_bending_m", None)
         report["displacement_model"] += " and closed-section tube torsion"
     report["tradeoffs"] = [_tradeoff(row, report) for row in rows]
+    if required_reserve_kg:
+        report.update(required_reserve_kg=required_reserve_kg, reserve_case_payload_kg=target_kg + required_reserve_kg)
+        for row, summary in zip(rows, report["tradeoffs"]):
+            for finding in summary["findings"]:
+                finding["payload_kg"] = target_kg
+                finding["load_case"] = "target"
+            extra = _tradeoff(row["reserve_case"], report)["findings"]
+            summary.update(target_payload_passes=row["target_payload_passes"], reserve_passes=row["reserve_case"]["passes"])
+            summary["findings"].extend(dict(f, payload_kg=target_kg+required_reserve_kg, load_case="reserve") for f in extra)
+        report["qualified_by_mass"] = [dict(upper_wall_m=r["upper_wall_m"], forearm_wall_m=r["forearm_wall_m"],
+                                             arm_link_mass_kg=r["arm_link_mass_kg"])
+                                       for r in sorted(rows, key=lambda r: r["arm_link_mass_kg"]) if r["passes"]]
     return report
 
 
@@ -478,9 +503,13 @@ def select_for_export(options, pose, include_pose, *, configurations=None):
             row, = replay.pop("candidates")
             if not row["passes"]:
                 raise ValueError("Pose-specific qualification disagrees with catalog selection")
-            return dict(status="qualified_static", waypoint=name,
-                        scope={k: v for k, v in replay.items() if k not in ("tradeoffs", "selected")},
+            result = dict(status="qualified_static", waypoint=name,
+                        scope={k: v for k, v in replay.items() if k not in ("tradeoffs", "selected", "qualified_by_mass")},
                         endpoints=row.get("endpoints", {"nominal": row}))
+            if "reserve_case" in row:
+                reserve = row["reserve_case"]
+                result["reserve_endpoints"] = reserve.get("endpoints", {"nominal": reserve})
+            return result
 
         qualification = replay_pose(matched)
         if sample_names:
@@ -551,6 +580,8 @@ if __name__ == "__main__":
     parser.add_argument("--stress-limit-pa", type=float, required=True)
     parser.add_argument("--tool-limit-m", type=float, required=True)
     parser.add_argument("--limits-nm", type=float, nargs=6, required=True)
+    parser.add_argument("--required-reserve-kg", type=float, default=0.,
+                        help="Require all configured static checks at both target and target plus this reserve in kg")
     parser.add_argument("--target-kg", type=float, default=SPEC.payload_kg)
     parser.add_argument("--tool-mass-kg", type=float, default=0.)
     parser.add_argument("--tool-com-m", nargs=3, type=float, default=(0., 0., 0.))
