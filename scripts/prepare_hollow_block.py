@@ -48,7 +48,12 @@ def measure(blob, *, shells=False, containment=False):
         result["triangles"] = len(mesh.faces)
         result["shell_volumes_cm3"] = sorted(float(part.volume * 1e6) for part in parts)
         if containment:
-            result["containment_margin_mm"] = containment_margin_mm(parts)
+            margin = containment_margin_mm(parts)
+            result["containment_margin_mm"] = margin
+            if margin > 0:
+                # Uniform density cancels in the ratio about the centre of mass.
+                inertia = mesh.moment_inertia / mesh.mass
+                result["principal_inertia_per_mass_mm2"] = (np.linalg.eigvalsh(inertia) * 1e6).tolist()
     return result
 
 

@@ -3731,3 +3731,20 @@ two signed component volumes stayed constant within export precision.
 Use `python scripts/prepare_hollow_block.py --measure FILE.glb --containment`
 for a paired APP return with a convex exterior. The calculation applies
 to the loaded geometry and does not measure a manufactured wall.
+
+## Principal moments of the hollow block — 2026-12-11 KST
+
+For [job 386](hollow-block-web-386.json), the three principal moments
+about the centre of mass, divided by mass, changed by −0.03937%, +0.01359%
+and +0.02510% in ascending order. We assumed uniform density and integrated
+the oriented mesh. These are geometry-derived inputs to a rigid-body model.
+No physical inertia or dynamic response was measured.
+
+The analytical control subtracts the translated inner cuboid from the outer
+cuboid using the parallel-axis theorem. Its moments per mass were 479.76190,
+714.58503 and 899.10884 mm². All three source estimates agreed within one
+part per million. Rotating and translating the source before a second GLB
+export changed the estimates by at most 0.000039 mm². Moving the cavity
+through the outer wall suppressed the inertia calculation as intended.
+For a paired APP export, use the same `--containment` command and retain
+the three moments alongside the signed wall margin.
