@@ -436,3 +436,46 @@ def test_single_principal_gate_governs_reduced_wall_and_emits_json():
 def test_bad_principal_allowable(kw):
     with pytest.raises(ValueError, match="Principal stress"):
         select_walls([.004], [.004], **KW, **kw)
+
+
+def test_euler_screen_withholds_short_column_factor_and_separates_tension():
+    import math
+    from core.assembly import STANDARD_GRAVITY
+    args = KW | dict(waypoints={"up":[0,.9,0,0,0,0], "down":[0,-.9,0,0,0,0]},
+                     buckling_k_factors=(2.,2.), tool_mass_kg=1., tool_com_m=(0,0,.12))
+    a = select_walls([.003], [.003], **args)["candidates"][0]
+    b = select_walls([.003], [.003], **(args | dict(target_kg=4.)))["candidates"][0]
+    assert a["buckling_qualifies"] is False and not a["passes"]
+    for link, column in a["columns"].items():
+        assert column["status"] == "outside_elastic_range" and column["elastic_load_factor"] is None
+        assert column["pose"] == "up" and column["slenderness"] < column["transition_slenderness"]
+        assert b["columns"][link]["compression_n"] - column["compression_n"] == pytest.approx(
+            STANDARD_GRAVITY * math.sin(.9))
+    down = select_walls([.003], [.003], **(args | dict(waypoints={"down":[0,-.9,0,0,0,0]})))["candidates"][0]
+    assert down["buckling_qualifies"] and all(c["status"] == "no_compression" for c in down["columns"].values())
+
+
+def test_slender_column_weak_axis_formula_and_effective_length_scaling():
+    import math
+    from core.materials import get_material
+    from projects.manipulator.arm import Section
+    from projects.manipulator.spec import SPEC
+    from projects.manipulator.wall_sizing import _column_check
+    section = Section(.08,.06,.003)
+    material = get_material(SPEC.materials["link"])
+    l, force = 3., 1000.
+    i_weak = (.08*.06**3 - .074*.054**3)/12.
+    critical = math.pi**2 * material.axial_modulus_pa() * i_weak/l**2
+    a = _column_check(section, material, l, 1., force, 1.)
+    b = _column_check(section, material, l, 2., force, 2.*critical/force)
+    assert a["status"] == "passes"
+    assert a["elastic_load_factor"] == pytest.approx(critical/force)
+    assert b["status"] == "below_required_factor"
+    assert b["elastic_load_factor"] == pytest.approx(critical/(4*force))
+
+
+@pytest.mark.parametrize("opts", [dict(buckling_k_factors=(0.,1.)), dict(buckling_k_factors=(1.,)),
+                                   dict(buckling_min_factor=2.), dict(buckling_k_factors=(1.,1.),buckling_min_factor=.5)])
+def test_invalid_column_parameters(opts):
+    with pytest.raises(ValueError, match="buckling"):
+        select_walls([.004], [.004], **KW, **opts)

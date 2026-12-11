@@ -1070,3 +1070,34 @@ The lightest passing pair is 4 / 3 mm, with extrema of +0.945994 and
 the signed demand, its location and its margin to the supplied limit.
 These are nominal material-stress checks; a compressive allowable does
 not establish the tube's buckling resistance.
+
+#### Global elastic column buckling
+
+Using the raised/lowered pose file above, add `--buckling-k-factors 2 2
+--buckling-min-factor 2` to enable a weak-axis Euler check. The first
+effective-length factor belongs to the upper arm and the second to the
+forearm. Here K = 2 represents an ideal fixed-free column assumption.
+The actual support restraint must be established for the mechanism.
+The minimum critical-to-applied load ratio defaults to one when omitted.
+
+| 3 mm tube | Peak axial compression (N) | KL/r | Elastic transition KL/r | Result |
+| --- | ---: | ---: | ---: | --- |
+| Upper arm | 39.481 | 15.986 | 72.483 | Outside elastic Euler range |
+| Forearm | 36.298 | 16.508 | 72.483 | Outside elastic Euler range |
+
+The raised pose governs both links. In the lowered pose gravity puts the
+tubes in axial tension. The short reference tubes are outside the elastic
+column regime in compression. Accordingly, the screen gives no Euler
+safety factor for them and excludes those candidates from the qualified
+set. This result calls for a short-column or beam-column assessment; it
+does not predict collapse under the applied load.
+
+For a straight prismatic tube, the ideal critical load is
+`π² E I_min / (K L)²`. The repository buckling model uses
+`KL/r ≥ sqrt(2π²E/S_y)` as its elastic applicability criterion. The
+screen uses the largest axial compressive force at each link root over
+all sampled poses, including link self-weight. It conservatively treats
+this maximum as uniform along the column. Tension-only cases have no
+compressive demand. The model assumes centered compression and does not
+resolve bending–compression interaction, imperfections, joint restraint,
+or local wall buckling. [MIT, Elastic Buckling of Long Slender Columns](https://ocw.mit.edu/courses/2-002-mechanics-and-materials-ii-spring-2004/9aebe9fc6669d928aa716a5033cc9c9f_lab_1_s04.pdf)

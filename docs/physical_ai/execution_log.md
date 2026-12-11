@@ -5018,3 +5018,30 @@ exceeds the 0.99 MPa tensile limit when lowered, but remains within the
 the forearm governs at ±0.945994 MPa. The compressive check assesses
 material stress; instability requires a separate buckling calculation.
 [Signed results, load case and example](../../core/assembly/README.md#separate-tensile-and-compressive-principal-stress-limits).
+
+### Job 400 · manual WEB receipt for tray selection
+
+Before filing, My Page showed ten manual reports. The earlier job 400
+reports covered the missing axle-pin spans and the marker texture; job
+356 concerned a lost tool frame and mesh instancing. We submitted a
+separate SaaS / Optimizer report on geometry selected by a surviving
+tray-floor name. The report identifies bin-3, its source XZ footprint,
+the 8,271.88 mm² selected outside it in the export, and the exact
+reproduction evidence revision (dff1d9f). It asks for a boundary
+preservation option or a warning for movable components.
+
+My Page then showed eleven reports and the new title, “Job 400:
+selecting the named tray floor also selects geometry outside its original
+footprint”, marked New. No asset was uploaded and the balance stayed at
+55 credits. Await an organizer response or a relevant optimizer update
+before retesting. [Per-node evidence](workcell-web-400-tray-nodes.json).
+
+### Robot design · elastic column applicability
+
+The wall selector now checks weak-axis Euler buckling using explicit
+effective-length factors for both tubes. For the raised 3 / 3 mm arm
+with K = 2, the peak root compressive loads are 39.481 N and 36.298 N.
+The respective slenderness ratios, 15.986 and 16.508, fall below the
+model transition of 72.483. The elastic check therefore cannot qualify
+these candidates. The lowered pose has no axial compression demand.
+[Load assumptions, applicability and CLI example](../../core/assembly/README.md#global-elastic-column-buckling).

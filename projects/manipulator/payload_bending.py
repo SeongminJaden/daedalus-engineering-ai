@@ -208,7 +208,8 @@ def beam_response(arm, poses, material, target_kg, tool_mass_kg, tool_com_m,
                 if not math.isfinite(stress) or not math.isfinite(displacement):
                     raise ValueError(f"Nonfinite beam response for {link.name}")
                 peak = peaks.setdefault(link.name, {})
-                for key, value in (("root_normal_stress_pa", stress),
+                compression = max(0., -(mass + masses[link.name]) * local_g[0])
+                for key, value in (("root_axial_compression_n", compression), ("root_normal_stress_pa", stress),
                                    ("tip_transverse_deflection_m", displacement)):
                     if key not in peak or value > peak[key]:
                         peak[key] = float(value)

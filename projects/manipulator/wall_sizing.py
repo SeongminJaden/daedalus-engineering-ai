@@ -7,6 +7,8 @@ import math
 
 import numpy as np
 
+from core.materials import get_material
+from physics.buckling import analyze_column
 from .arm import starting_sections
 from .payload import load_waypoints, screen
 from .spec import SPEC
@@ -21,12 +23,30 @@ def _gauges(values, section):
     return sorted(set(values))
 
 
+def _column_check(section, material, length, k, compression, required_factor):
+    props = section.genome(material.id).section_properties()
+    result = analyze_column(material.axial_modulus_pa(), material.yield_strength_pa, props.area_m2,
+                            min(props.i_x_m4, props.i_y_m4), length, compression, k_factor=k)
+    factor = None
+    if compression == 0:
+        status = "no_compression"
+    elif not result.euler_valid:
+        status = "outside_elastic_range"
+    else:
+        factor = result.safety_factor
+        status = "passes" if factor >= required_factor else "below_required_factor"
+    return dict(status=status, compression_n=compression, k_factor=k, slenderness=result.slenderness,
+                transition_slenderness=result.critical_slenderness, ideal_euler_load_n=result.critical_load_n,
+                elastic_load_factor=factor, qualifies=status in ("no_compression", "passes"))
+
+
 def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, limits_nm, *,
                  target_kg=SPEC.payload_kg, tool_mass_kg=0., tool_com_m=(0., 0., 0.), waypoints=None,
                  wall_undersize_m=(0., 0.), joint_stiffness_nm_rad=None, tool_rotation_limit_rad=None,
                  pointing_axis=None, pointing_limit_rad=None, standoff_m=None, target_offset_limit_m=None,
                  standoff_range_m=None, tube_torsion=False, torsional_shear_limit_pa=None, von_mises_limit_pa=None,
-                 principal_tension_limit_pa=None, principal_compression_limit_pa=None):
+                 principal_tension_limit_pa=None, principal_compression_limit_pa=None,
+                 buckling_k_factors=None, buckling_min_factor=None):
     """Compare catalog pairs at fixed outer dimensions, payload, tool and sampled poses."""
     if any(not math.isfinite(x) or x <= 0 for x in (stress_limit_pa, tool_limit_m)):
         raise ValueError("Supply positive finite allowable stress and displacement limits")
@@ -70,6 +90,16 @@ def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, 
         axis /= math.hypot(*axis)
     if joint_stiffness_nm_rad is not None and len(joint_stiffness_nm_rad) != SPEC.degrees_of_freedom:
         raise ValueError("Expected six joint stiffnesses in N m/rad")
+    if buckling_k_factors is not None:
+        if len(buckling_k_factors) != 2 or any(not math.isfinite(k) or k <= 0 for k in buckling_k_factors):
+            raise ValueError("Supply positive finite buckling K factors for the upper arm and forearm")
+        if buckling_min_factor is None:
+            buckling_min_factor = 1.
+        if not math.isfinite(buckling_min_factor) or buckling_min_factor < 1:
+            raise ValueError("Minimum buckling load factor must be finite and at least one")
+        material = get_material(SPEC.materials["link"])
+    elif buckling_min_factor is not None:
+        raise ValueError("Supply explicit buckling K factors with the requested load factor")
     sections = starting_sections()
     upper = _gauges(upper_walls_m, sections["upper_arm"])
     forearm = _gauges(forearm_walls_m, sections["forearm"])
@@ -103,6 +133,18 @@ def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, 
                    displacement_passes=displacement_ok,
                    stress_passes=stress <= stress_limit_pa, bending_passes=bending["peak_m"] <= tool_limit_m,
                    torque_passes=design["target_within_static_limits"], passes=passed)
+        if buckling_k_factors is not None:
+            columns = {}
+            for link, length, k in zip(("upper_arm", "forearm"), (SPEC.upper_arm_m, SPEC.forearm_m),
+                                       buckling_k_factors, strict=True):
+                peak = stresses[link]
+                check = _column_check(overrides[link], material, length, k, peak["root_axial_compression_n"],
+                                      buckling_min_factor)
+                check["pose"] = peak["root_axial_compression_n_pose"] if check["compression_n"] else None
+                columns[link] = check
+            row["columns"] = columns
+            row["buckling_qualifies"] = all(col["qualifies"] for col in columns.values())
+            row["passes"] = row["passes"] and row["buckling_qualifies"]
         if evaluate_torsion:
             torsion = design["tool_with_tube_torsion"]["poses"]
             row["tube_torsion_by_pose"] = {pose: point["tubes"] for pose, point in torsion.items()}
@@ -197,6 +239,8 @@ def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, 
                 field = f"principal_{key}"
                 corner = max(endpoints, key=lambda name: abs(endpoints[name][field]["signed_pa"]))
                 row[field] = {**endpoints[corner][field], "endpoint": corner}
+            if buckling_k_factors is not None:
+                row["buckling_qualifies"] = all(point["buckling_qualifies"] for point in endpoints.values())
             row["passes"] = not row["failed_endpoints"]
         rows.append(row)
     best = min((row for row in rows if row["passes"]), key=lambda row: row["arm_link_mass_kg"], default=None)
@@ -204,6 +248,8 @@ def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, 
                 allowable_tool_displacement_m=tool_limit_m, target_kg=target_kg, tool_mass_kg=tool_mass_kg,
                 tool_com_m=list(tool_com_m), poses_rad=sample["poses_rad"], torque_margin=sample["margin"],
                 torque_limits_nm=sample["limits_nm"], wall_undersize_m=list(wall_undersize_m))
+    if buckling_k_factors is not None:
+        report.update(buckling_k_factors=list(buckling_k_factors), buckling_min_factor=buckling_min_factor)
     if principal_limits:
         report["principal_allowables_pa"] = principal_limits
     if von_mises_limit_pa is not None:
@@ -248,6 +294,9 @@ if __name__ == "__main__":
                         metavar=("UPPER", "FOREARM"), help="Maximum thickness loss at fixed outer dimensions")
     parser.add_argument("--joint-stiffness-nm-rad", type=float, nargs=6,
                         help="Positive output stiffnesses for J1 through J6 in N m/rad")
+    parser.add_argument("--buckling-k-factors", type=float, nargs=2, metavar=("UPPER", "FOREARM"),
+                        help="Effective-length factors for weak-axis global Euler buckling")
+    parser.add_argument("--buckling-min-factor", type=float, help="Minimum elastic critical-to-applied load ratio")
     parser.add_argument("--principal-tension-limit-pa", type=float, help="Allowable tensile principal stress")
     parser.add_argument("--principal-compression-limit-pa", type=float, help="Allowable compressive principal stress magnitude")
     parser.add_argument("--von-mises-limit-pa", type=float,
