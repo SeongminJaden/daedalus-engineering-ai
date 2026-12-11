@@ -3699,3 +3699,20 @@ created three such conflicts while preserving all six edge pairs.
 This check detects local disagreement. A whole shell can still be
 inverted consistently. Compare signed shell volumes for closed inputs
 before assigning cavity labels.
+
+## Signed volumes by component — 2026-12-11 KST
+
+Running `python scripts/audit_mesh_seams.py --shells FILE.glb` on the
+same nine pairs yielded 25 closed, consistently wound components in the
+sources and 25 in the returns. On each side, the inspection stage included
+six closed parts and one excluded open surface. The height field and mask
+plane contributed one excluded surface each. The only negative volume on
+either side belonged to the hollow block's known inner shell. Its signed
+volume changed from −24,000.000 to −23,952.607 mm³.
+
+A unit cube and its reversed copy gave opposite signs. Removing one face
+excluded the cube. The audit groups identical positions without repair and
+stores signed volumes in the [paired report](web-edge-incidence-001.json).
+Containment still requires a separate check before interpreting negative
+volume as a cavity in an unfamiliar asset. Reuse the component check on
+the first eligible APP return. The WEB reply check timed out this cycle.

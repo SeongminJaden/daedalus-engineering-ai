@@ -37,7 +37,19 @@
         "paired": 2664,
         "over_two": 0,
         "collapsed_faces": 0
+      },
+      "shells": {
+        "signed_mm3": [
+          10819.839352430421
+        ],
+        "excluded_components": 0
       }
+    },
+    "shells": {
+      "signed_mm3": [
+        10796.62442009256
+      ],
+      "excluded_components": 0
     }
   },
   {
@@ -78,7 +90,19 @@
         "paired": 2592,
         "over_two": 0,
         "collapsed_faces": 0
+      },
+      "shells": {
+        "signed_mm3": [
+          27.51821284746195
+        ],
+        "excluded_components": 0
       }
+    },
+    "shells": {
+      "signed_mm3": [
+        26.908992520332937
+      ],
+      "excluded_components": 0
     }
   },
   {
@@ -119,7 +143,29 @@
         "paired": 361,
         "over_two": 0,
         "collapsed_faces": 0
+      },
+      "shells": {
+        "signed_mm3": [
+          2186.503298254794,
+          7680.00133275987,
+          10482.171624856022,
+          15000.002346932866,
+          27380.00009372829,
+          191999.98712539702
+        ],
+        "excluded_components": 1
       }
+    },
+    "shells": {
+      "signed_mm3": [
+        2187.164583915987,
+        7649.2282768159075,
+        10483.406575414465,
+        15016.167690066437,
+        27415.54796659239,
+        192182.6040658011
+      ],
+      "excluded_components": 1
     }
   },
   {
@@ -160,7 +206,33 @@
         "paired": 144,
         "over_two": 0,
         "collapsed_faces": 0
+      },
+      "shells": {
+        "signed_mm3": [
+          40000.00309199101,
+          40000.007748604025,
+          40000.00774860409,
+          40000.08225441201,
+          40000.08225441229,
+          40000.08225441229,
+          40000.08225441229,
+          40000.08225441229
+        ],
+        "excluded_components": 0
       }
+    },
+    "shells": {
+      "signed_mm3": [
+        40000.00309199101,
+        40000.007748604025,
+        40000.00774860409,
+        40000.08225441201,
+        40000.08225441229,
+        40000.08225441229,
+        40000.08225441229,
+        40000.08225441229
+      ],
+      "excluded_components": 0
     }
   },
   {
@@ -201,7 +273,23 @@
         "paired": 54,
         "over_two": 0,
         "collapsed_faces": 0
+      },
+      "shells": {
+        "signed_mm3": [
+          7200.000139325828,
+          7200.000139325864,
+          46079.9991750716
+        ],
+        "excluded_components": 0
       }
+    },
+    "shells": {
+      "signed_mm3": [
+        7199.997396409059,
+        7199.997396409095,
+        46079.89407315569
+      ],
+      "excluded_components": 0
     }
   },
   {
@@ -242,7 +330,21 @@
         "paired": 36,
         "over_two": 0,
         "collapsed_faces": 0
+      },
+      "shells": {
+        "signed_mm3": [
+          -24000.000067055185,
+          191999.98712539702
+        ],
+        "excluded_components": 0
       }
+    },
+    "shells": {
+      "signed_mm3": [
+        -23952.60681450972,
+        191962.8685636048
+      ],
+      "excluded_components": 0
     }
   },
   {
@@ -283,7 +385,15 @@
         "paired": 48896,
         "over_two": 0,
         "collapsed_faces": 0
+      },
+      "shells": {
+        "signed_mm3": [],
+        "excluded_components": 1
       }
+    },
+    "shells": {
+      "signed_mm3": [],
+      "excluded_components": 1
     }
   },
   {
@@ -324,7 +434,15 @@
         "paired": 1,
         "over_two": 0,
         "collapsed_faces": 0
+      },
+      "shells": {
+        "signed_mm3": [],
+        "excluded_components": 1
       }
+    },
+    "shells": {
+      "signed_mm3": [],
+      "excluded_components": 1
     }
   },
   {
@@ -365,7 +483,25 @@
         "paired": 72,
         "over_two": 0,
         "collapsed_faces": 0
+      },
+      "shells": {
+        "signed_mm3": [
+          1600.0000044703456,
+          1600.0000044703456,
+          1600.0000044703459,
+          1600.0003024935777
+        ],
+        "excluded_components": 0
       }
+    },
+    "shells": {
+      "signed_mm3": [
+        1614.7722742672838,
+        1614.772424498796,
+        1614.772424498796,
+        1614.7730254248447
+      ],
+      "excluded_components": 0
     }
   }
 ]
