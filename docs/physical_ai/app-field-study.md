@@ -30,6 +30,15 @@ python scripts/prepare_app_workcell.py workcell.zip
 python scripts/prepare_app_stress_surface.py surface.glb --cells 768 --pixels 4096
 ```
 
+### Fiducial recognition
+
+For an APP-first perception test, use the 100 mm square plate carrying an
+80 mm AprilTag 36h11 marker. The reference decoder reads ID 17 from the
+embedded image at four quarter-turns. On an eligible desktop build, render
+the original and returned plates from the same camera pose and compare the
+detected identity at matched pixel widths. Retain misidentifications and
+missed detections separately. [Source calibration and replay command](execution_log.md#local-apriltag-recognition-control--2026-12-11-kst)
+
 ## Order of experiments
 
 1. **Establish access.** Record APP entitlement, desktop build, host specification, driver health and available workspace. The current laptop falls below the published RAM and VRAM minima. Offline collection proceeds on it. APP optimization requires a qualifying authorized host. [Host record](execution_log.md#desktop-app-eligibility--2026-12-09)

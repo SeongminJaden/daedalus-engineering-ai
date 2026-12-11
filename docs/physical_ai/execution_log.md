@@ -3500,3 +3500,18 @@ The input material calculation above supplies that separate check. These
 are simulated camera observations. The existing issue covers this finding.
 
 ![Source and return camera alpha channels](alpha-390-render.png)
+
+## Local AprilTag recognition control — 2026-12-11 KST
+
+For APP-first case `fiducial-001`, a 100 mm plate carries an 80 mm AprilTag
+36h11 marker (ID 17) with a 10 mm white margin on each side. We reloaded
+the exported GLB, extracted its 160 × 160 base-colour image and decoded it
+with OpenCV 4.11.0. Each of four quarter-turns returned ID 17 exactly once.
+A same-size white image returned no IDs. The measurement uses texture pixels.
+Camera projection, pose accuracy and optimizer performance remain unmeasured.
+
+Reproduce with
+`uv run --python 3.12 --script scripts/prepare_fiducial_target.py tag17.glb`.
+Source SHA-256: `6084c4ea23ca84a1d11ac0215089c8dc3cd2e753d30f61390939a678596ddba9`.
+The next local test is a matched-camera projection of the source at several
+pixel widths to establish which views can be scored before APP optimization.
