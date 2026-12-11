@@ -168,12 +168,17 @@ def compare_gearboxes(scenarios, *, joint, gearboxes, motor_rating_nm, joint_spe
                 stock["passes"] = stock["passes"] and all(check["passes"] for check in checks.values())
             if play is not None:
                 stock["passes"] = stock["passes"] and play["passes"]
+            if "payload_tolerance" in row:
+                stock["payload_tolerance"] = row["payload_tolerance"]
+                stock["passes"] = stock["passes"] and row["payload_tolerance"] is not None
             stocks.append(stock)
             if stock["passes"]:
                 eligible.append(row)
         selected = select_common_stock(eligible, result["scope"]["selection_objective"])
         selected_stock = None if selected is None else {k:selected[k] for k in (
                 "upper_wall_m", "forearm_wall_m", "arm_link_mass_kg", "worst_displacement_m")}
+        if selected_stock is not None and "payload_tolerance" in selected:
+            selected_stock["payload_tolerance"] = selected["payload_tolerance"]
         options.append(dict(name=name, **drive, speed=speed, stocks=stocks,
                             common_count=len(eligible), selected_stock=selected_stock))
         if play is not None:

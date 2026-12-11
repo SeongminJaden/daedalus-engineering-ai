@@ -2195,3 +2195,26 @@ Inspect `wall_endpoint_axial_payload_interval` on each candidate. This
 interval covers static joint torque and two-tube axial and bending
 displacement at the listed endpoint geometries. Other candidate checks still
 qualify the specified target and reserve loads independently.
+
+#### Selecting stock for variation around an operating payload
+
+`--selection-objective max-symmetric-payload` selects the qualified stock
+with the largest symmetric payload tolerance about `--target-kg`. Supply
+`--beam-axial-limit-m`; the objective enables the endpoint interval calculation.
+For a common interval [L, U] containing target T, the score is the smaller of
+T − L and U − T. If U is unbounded the lower side still limits the score.
+Equal scores favor lower nominal link mass, then smaller upper and forearm
+wall gauges, in that order. Sampled stress, torque, reserve, mass budget and
+other configured acceptance checks still gate selection at the specified
+loads. The tolerance itself covers static output torque and axial-plus-bending
+tool displacement at the modeled endpoints.
+
+Repeat the preceding extended-pose example with `--upper-walls-m .003 .004
+--forearm-walls-m .003 .004 --target-kg 1 --required-reserve-kg 0
+--selection-objective max-symmetric-payload`, keeping the same payload center,
+undersize and 1 µm ceiling. Minimum mass favors 3/3 mm with **±0.049615 kg**
+of tolerance. Maximizing tolerance selects 4/4 mm with **±0.122148 kg**,
+or 0.877852 to 1.122148 kg. The 3.6/4 mm manufacturing endpoint sets the
+lower limit. A 1.9 kg nominal link-mass budget restores 3/3 mm as the best
+eligible stock. The named-center comparison uses the smallest score across
+the stated centers.

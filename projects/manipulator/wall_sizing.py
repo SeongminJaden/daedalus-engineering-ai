@@ -177,7 +177,26 @@ def _mass_displacement_frontier(rows, target_kg, reserve_kg):
     return frontier
 
 
+def _payload_tolerance(interval, target):
+    if not interval["feasible"] or not interval["target_within_interval"]:
+        return None
+    low = target-interval["min_payload_kg"]
+    high = None if interval["max_payload_kg"] is None else interval["max_payload_kg"]-target
+    lower_limits = high is None or low <= high
+    width = low if lower_limits else high
+    return dict(target_kg=target, symmetric_tolerance_kg=width, min_operating_kg=target-width,
+                max_operating_kg=target+width, limiting_side="lower" if lower_limits else "upper",
+                witness=interval["lower_witness" if lower_limits else "upper_witness"])
+
+
+def payload_tolerance_rank(row):
+    return (-row["payload_tolerance"]["symmetric_tolerance_kg"], row["arm_link_mass_kg"],
+            row["upper_wall_m"],row["forearm_wall_m"])
+
+
 def _select_candidate(rows, frontier, objective):
+    if objective == "max-symmetric-payload":
+        return min((r for r in rows if r["passes"] and r["payload_tolerance"] is not None), key=payload_tolerance_rank, default=None)
     if objective == "min-mass":
         return min((r for r in rows if r["passes"]),
                    key=lambda r: (r["arm_link_mass_kg"], r["upper_wall_m"], r["forearm_wall_m"]), default=None)
@@ -233,8 +252,10 @@ def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, 
                  include_joint_requirements=False, report_holding_torques=False, required_reserve_kg=0., link_mass_budget_kg=None,
                  selection_objective="min-mass"):
     """Compare catalog pairs at fixed outer dimensions, payload, tool and sampled poses."""
-    if selection_objective not in ("min-mass", "min-worst-displacement"):
+    if selection_objective not in ("min-mass", "min-worst-displacement", "max-symmetric-payload"):
         raise ValueError("Unknown wall selection objective")
+    if selection_objective == "max-symmetric-payload":
+        beam_axial_capacity = True
     if link_mass_budget_kg is not None and (not math.isfinite(link_mass_budget_kg) or link_mass_budget_kg < 0):
         raise ValueError("Link mass budget must be finite and nonnegative in kg")
     if not math.isfinite(required_reserve_kg) or required_reserve_kg < 0:
@@ -532,6 +553,8 @@ def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, 
             row["load_cases_pass"] = row["passes"]
             row["mass_budget_spare_kg"] = link_mass_budget_kg - row["arm_link_mass_kg"]
             row["passes"] = row["load_cases_pass"] and row["mass_budget_spare_kg"] >= 0
+        if selection_objective == "max-symmetric-payload":
+            row["payload_tolerance"] = _payload_tolerance(row["wall_endpoint_axial_payload_interval"],target_kg)
         rows.append(row)
     frontier = _mass_displacement_frontier(rows, target_kg, required_reserve_kg)
     best = _select_candidate(rows, frontier, selection_objective)
@@ -579,6 +602,10 @@ def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, 
     report["tradeoffs"] = [_tradeoff(row, report) for row in rows]
     report["mass_displacement_frontier"] = frontier
     report["selection_objective"] = selection_objective
+    if best is not None and selection_objective == "max-symmetric-payload":
+        stock = {key:best[key] for key in ("upper_wall_m","forearm_wall_m","arm_link_mass_kg")}
+        report["selection_result"] = dict(**stock, objective=selection_objective, **best["payload_tolerance"])
+        best["selection_result"] = report["selection_result"]
     if best is not None and selection_objective == "min-worst-displacement":
         report["selection_result"] = next(p for p in frontier if (p["upper_wall_m"], p["forearm_wall_m"]) ==
                                           (best["upper_wall_m"], best["forearm_wall_m"]))
@@ -730,7 +757,7 @@ def add_static_arguments(parser):
     parser.add_argument("--beam-axial-capacity", action="store_true", help="Intersect static torque and axial-plus-bending payload intervals over actual wall endpoints")
     parser.add_argument("--limits-nm", type=float, nargs=6, required=True)
     parser.add_argument("--link-mass-budget-kg", type=float, help="Inclusive total nominal mass limit for the six moving links in kg")
-    parser.add_argument("--selection-objective", choices=("min-mass", "min-worst-displacement"), default="min-mass",
+    parser.add_argument("--selection-objective", choices=("min-mass", "min-worst-displacement", "max-symmetric-payload"), default="min-mass",
                         help="Choose among designs meeting all enabled checks and the nominal link mass budget")
     parser.add_argument("--required-reserve-kg", type=float, default=0.,
                         help="Require all configured static checks at both target and target plus this reserve in kg")

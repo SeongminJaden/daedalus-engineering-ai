@@ -179,3 +179,71 @@ def test_nominal_endpoint_infeasibility_and_unbounded_intersection():
                     min_payload_kg=0.,max_payload_kg=None,min_constraint="nonnegative_payload",min_pose=None))
     unlimited = _wall_axial_interval({"nominal":endpoint},1.,.5)
     assert unlimited["feasible"] and unlimited["max_payload_kg"] is None and unlimited["upper_witness"] is None
+
+
+def test_max_symmetric_payload_selects_stock_and_preserves_mass_and_reserve_gates():
+    from projects.manipulator.wall_sizing import select_walls
+    opts = dict(upper_walls_m=[.003,.004],forearm_walls_m=[.003,.004],stress_limit_pa=1e8,tool_limit_m=.001,
+                limits_nm=[100]*6,waypoints={"extended":[0]*6},payload_com_m=(-.6,0,0),target_kg=1.,
+                wall_undersize_m=(.0004,.0004),beam_axial_limit_m=1e-6)
+    light = select_walls(**opts)["selected"]
+    assert (light["upper_wall_m"],light["forearm_wall_m"]) == (.003,.003)
+    opts["selection_objective"] = "max-symmetric-payload"
+    r = select_walls(**opts)
+    winner = r["selection_result"]
+    assert (winner["upper_wall_m"],winner["forearm_wall_m"]) == (.004,.004)
+    assert winner["symmetric_tolerance_kg"] == pytest.approx(.12214757434147527)
+    assert winner["witness"]["endpoint"] == "upper_reduced" and winner["limiting_side"] == "lower"
+    capped = select_walls(**opts,link_mass_budget_kg=1.9)["selection_result"]
+    assert (capped["upper_wall_m"],capped["forearm_wall_m"]) == (.003,.003)
+    assert capped["symmetric_tolerance_kg"] == pytest.approx(.04961523812794777)
+    assert select_walls(**opts,link_mass_budget_kg=1.9,required_reserve_kg=.06)["selected"] is None
+
+
+def test_symmetric_score_unbounded_empty_and_deterministic_tie():
+    from projects.manipulator.wall_sizing import _payload_tolerance,_select_candidate
+    span = dict(feasible=True,target_within_interval=True,min_payload_kg=.5,max_payload_kg=None,
+                lower_witness={"pose":"folded"},upper_witness=None)
+    tol = _payload_tolerance(span,1.5)
+    assert tol["symmetric_tolerance_kg"] == 1 and tol["limiting_side"] == "lower"
+    assert _payload_tolerance(span|{"feasible":False},1.5) is None
+    assert _payload_tolerance(span|{"target_within_interval":False},1.5) is None
+    items = [dict(passes=True,payload_tolerance=tol,arm_link_mass_kg=m,upper_wall_m=a,forearm_wall_m=b)
+             for m,a,b in [(3,.002,.003),(2,.004,.003),(2,.003,.004)]]
+    assert _select_candidate(items,[],"max-symmetric-payload") is items[-1]
+    assert _select_candidate(items[::-1],[],"max-symmetric-payload") is items[-1]
+
+
+def test_common_stock_tolerance_uses_worst_payload_center():
+    from projects.manipulator.payload_scenarios import compare_scenarios
+    from projects.manipulator.wall_sizing import select_walls
+    opts = dict(upper_walls_m=[.004],forearm_walls_m=[.004],stress_limit_pa=1e8,tool_limit_m=.001,
+                limits_nm=[100]*6,waypoints={"extended":[0]*6},target_kg=1.,wall_undersize_m=(.0004,.0004),
+                beam_axial_limit_m=1e-6,selection_objective="max-symmetric-payload")
+    centers = [("a",[-.6,0,0]),("b",[-.61,0,0])]
+    result = compare_scenarios(centers,**opts)
+    scores = {n:select_walls(payload_com_m=x,**opts)["selection_result"]["symmetric_tolerance_kg"] for n,x in centers}
+    chosen = result["selected"]["payload_tolerance"]
+    assert chosen["scenario"] == min(scores,key=scores.get)
+    assert chosen["symmetric_tolerance_kg"] == min(scores.values())
+
+
+def test_symmetric_tolerance_survives_gearbox_reselection_and_cad_export(tmp_path):
+    import json
+    from projects.manipulator.gearbox_catalog import compare_gearboxes
+    from projects.manipulator.payload_scenarios import compare_scenarios
+    opts = dict(upper_walls_m=[.003,.004],forearm_walls_m=[.003,.004],stress_limit_pa=1e8,tool_limit_m=.001,
+                limits_nm=[100]*6,waypoints={"extended":[0]*6},target_kg=1.,wall_undersize_m=(.0004,.0004),
+                beam_axial_limit_m=1e-6,selection_objective="max-symmetric-payload")
+    centers = [("counterweight",[-.6,0,0])]
+    r = compare_gearboxes(centers,joint="j2_shoulder",gearboxes=[("A",50,.8)],motor_rating_nm=1.,
+                          joint_speed_rad_s=1.,motor_limit_rad_s=100.,gearbox_output_ratings=[("A",4.4)],**opts)
+    o, = r["options"]
+    assert o["common_count"] == 1 and o["selected_stock"]["forearm_wall_m"] == .003
+    assert o["selected_stock"]["payload_tolerance"]["symmetric_tolerance_kg"] == pytest.approx(.04961523812794777)
+    assert o["selected_stock"]["payload_tolerance"]["witness"]["endpoint"] == "forearm_reduced"
+    result = compare_scenarios(centers,export_directory=tmp_path/"arm",**opts)
+    manifest = json.loads((tmp_path/"arm"/"manifest.json").read_text())
+    assert manifest["selection_objective"] == "max-symmetric-payload"
+    assert manifest["selection_result"]["symmetric_tolerance_kg"] == result["selected"]["payload_tolerance"]["symmetric_tolerance_kg"]
+    assert manifest["selection_result"]["scenario"] == "counterweight"

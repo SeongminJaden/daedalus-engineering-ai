@@ -126,7 +126,7 @@ def export_selected(selected, directory, *, pose_rad=None, qualification=None, m
     if dest.exists():
         raise FileExistsError(f"Export directory already exists: {dest}")
     selection_result = selected.get("selection_result")
-    selection_objective = "min-mass" if selection_result is None else "min-worst-displacement"
+    selection_objective = "min-mass" if selection_result is None else selection_result.get("objective","min-worst-displacement")
     if selection_result is not None and any(selection_result.get(k) != selected[k] for k in
                                             ("upper_wall_m", "forearm_wall_m", "arm_link_mass_kg")):
         raise ValueError("Displacement selection result must match the nominal design")

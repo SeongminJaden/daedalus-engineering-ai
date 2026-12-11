@@ -6100,3 +6100,13 @@ only the largest connected patch limited the change to 0.732% in all four.
 This is an offline importer assumption. The refreshed service list showed
 11 New reports, 11 empty replies and 52 credits. No new service run.
 [Volumes, centroids and replay](pai-2-compression.md#mass-assigned-from-a-convex-collision-proxy).
+
+### Robot design · select stock for symmetric payload variation
+
+At a 1 kg operating load, 1 µm beam displacement allowance and 0.4 mm
+wall undersize, the mass-minimizing 3/3 mm pair admitted ±0.049615 kg.
+Ranking the qualified catalog by symmetric tolerance selected 4/4 mm,
+admitting ±0.122148 kg. A 1.9 kg nominal link-mass budget selected the
+lighter pair again. Only the beam displacement and static output torque
+checks cover the full mass interval.
+[Operating case, selection and bounds](../../core/assembly/README.md#selecting-stock-for-variation-around-an-operating-payload).

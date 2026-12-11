@@ -8,7 +8,7 @@ import sys
 
 from .arm import build_arm
 from .payload import load_waypoints
-from .wall_sizing import POINT_ALLOWABLES, add_static_arguments, displacement_point, select_walls
+from .wall_sizing import POINT_ALLOWABLES, payload_tolerance_rank, add_static_arguments, displacement_point, select_walls
 
 
 def _structural_measurements(point, report):
@@ -171,6 +171,8 @@ def _motor_envelope(envelope, drives, ratings):
 
 
 def select_common_stock(candidates, objective):
+    if objective == "max-symmetric-payload":
+        return min((r for r in candidates if r["payload_tolerance"] is not None), key=payload_tolerance_rank, default=None)
     def rank(row):
         group = (row["arm_link_mass_kg"], row["upper_wall_m"], row["forearm_wall_m"])
         return (row["worst_displacement_m"], *group) if objective == "min-worst-displacement" else group
@@ -205,6 +207,13 @@ def compare_scenarios(scenarios, *, export_directory=None, static_drives=None, m
             gauges = (row["upper_wall_m"], row["forearm_wall_m"])
             item = candidates.setdefault(gauges, dict(upper_wall_m=gauges[0], forearm_wall_m=gauges[1],
                     arm_link_mass_kg=row["arm_link_mass_kg"], failed_scenarios={}, worst_displacement_m=None))
+            if report["selection_objective"] == "max-symmetric-payload":
+                tol = row["payload_tolerance"]
+                if tol is None:
+                    item["payload_tolerance"] = None
+                elif "payload_tolerance" not in item or (item["payload_tolerance"] is not None
+                        and tol["symmetric_tolerance_kg"] < item["payload_tolerance"]["symmetric_tolerance_kg"]):
+                    item["payload_tolerance"] = dict(**tol, scenario=name, payload_com_m=xyz)
             if row["passes"]:
                 _update_structural_margins(margins.setdefault(gauges, {}), row, report, name, xyz)
             else:
@@ -251,7 +260,7 @@ def compare_scenarios(scenarios, *, export_directory=None, static_drives=None, m
                                         feasible=lower is not None and (upper is None or lower <= upper))
             row["reduction_intervals"] = intervals
     common = [row for row in candidates.values() if not row["failed_scenarios"]
-              and not failed_speeds]
+              and not failed_speeds and (objective != "max-symmetric-payload" or row["payload_tolerance"] is not None)]
 
     selected = select_common_stock(common, objective)
     if selected is not None:
@@ -296,6 +305,8 @@ def compare_scenarios(scenarios, *, export_directory=None, static_drives=None, m
             handoff["scenario_qualification"]["minimum_reductions"] = selected["minimum_reductions"]
         if drives:
             handoff["scenario_qualification"]["motor_holding_torque_envelope"] = selected["motor_holding_torque_envelope"]
+        if objective == "max-symmetric-payload":
+            handoff["selection_result"] = dict(**stock, objective=objective, **selected["payload_tolerance"])
         if objective == "min-worst-displacement":
             handoff["selection_result"] = dict(**stock, worst_displacement_m=selected["worst_displacement_m"],
                                                witness=selected["displacement_witness"])
