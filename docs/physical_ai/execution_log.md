@@ -5079,3 +5079,36 @@ the forearm in ideal centered axial compression. The raised pose loads
 are 39.481 N and 36.298 N. These estimates do not establish a robot
 payload rating, beam-column interaction strength or local wall stability.
 [Model, material assumptions and example](../../core/assembly/README.md#optional-johnsoneuler-column-model).
+
+### Job 400 · accepting or rejecting a tray-floor retest
+
+The tray selection replay now compares the source and candidate bin-3
+footprints directly in common world coordinates. It returns added and
+missing XZ area separately. An equal-area translation can therefore
+be detected even when the total selected area is unchanged. A new
+candidate needs one identifiable mesh-only bin-3 root in the active
+scene; ambiguous or changed hierarchy requires correspondence review.
+
+Run `python -m scripts.measure_tray_node_selection --compare-floor SOURCE.glb CANDIDATE.glb`
+with the existing Shapely audit environment. The two published source
+controls agree exactly in XZ despite their 1 mm vertical separation.
+A deliberate 1 mm lateral translation instead added and lost 240 mm²
+each (within 0.001 mm²). Replaying job 400 against its actual source
+floor measured 8,271.874 mm² added and 3.204 mm² missing. The original
+four-node results against the nominal design rectangles were reproduced
+unchanged. This procedure checks lateral selection only; a vertical
+offset still requires inspection of the reported world bounds.
+
+Eleven manual WEB reports remained New with empty replies and 55 credits.
+No new optimizer result or organizer fix was available for this test.
+
+### Robot design · local elastic stability of tube walls
+
+A wall-sizing option screens each of four flat panels at each tube root
+using its own maximum sampled compressive stress, a specified plate
+coefficient and a supplied proportional limit. For the 1 mm example
+the upper-arm side wall reaches 2.971 MPa against an ideal elastic
+critical stress of 42.394 MPa. The 2 mm forearm side wall's ideal value
+is above the hypothetical proportional limit, so this elastic screen
+cannot qualify it. Actual imperfections, edge restraint and material
+data would be needed for hardware qualification.

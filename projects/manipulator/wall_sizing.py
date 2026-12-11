@@ -51,6 +51,29 @@ def _column_check(section, material, length, k, compression, required_factor, mo
                 model_capacity_n=capacity, model_load_factor=factor, qualifies=status in ("no_compression", "passes"))
 
 
+def _plate_checks(section, stresses, material, k, proportional_limit):
+    """Screen each ideal flat wall against a uniform envelope of its root stress."""
+    t = section.wall_thickness_m
+    h, w = section.outer_height_m - t, section.outer_width_m - t
+    sy = stresses["normal_gradient_y_pa_m"] * h/2
+    sz = stresses["normal_gradient_z_pa_m"] * w/2
+    axial = stresses["axial_stress_pa"]
+    checks = {}
+    for face, width, normal in (("+y", w, axial + sy - abs(sz)), ("-y", w, axial - sy - abs(sz)),
+                                ("+z", h, axial + sz - abs(sy)), ("-z", h, axial - sz - abs(sy))):
+        critical = k * math.pi**2 * material.axial_modulus_pa() / (12 * (1 - material.poisson_ratio**2)) * (t/width)**2
+        compression = max(0., -normal)
+        if not compression:
+            status = "no_compression"
+        elif critical > proportional_limit:
+            status = "outside_elastic_range"
+        else:
+            status = "passes" if compression <= critical else "over_critical_stress"
+        checks[face] = dict(width_m=width, compression_pa=compression, ideal_critical_pa=critical,
+                            status=status, qualifies=status in ("passes", "no_compression"))
+    return checks
+
+
 def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, limits_nm, *,
                  target_kg=SPEC.payload_kg, tool_mass_kg=0., tool_com_m=(0., 0., 0.), waypoints=None,
                  wall_undersize_m=(0., 0.), joint_stiffness_nm_rad=None, tool_rotation_limit_rad=None,
@@ -58,7 +81,7 @@ def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, 
                  standoff_range_m=None, tube_torsion=False, torsional_shear_limit_pa=None, von_mises_limit_pa=None,
                  principal_tension_limit_pa=None, principal_compression_limit_pa=None,
                  buckling_k_factors=None, buckling_min_factor=None, buckling_model="euler",
-                 column_compressive_yield_pa=None):
+                 column_compressive_yield_pa=None, plate_buckling_k=None, plate_proportional_limit_pa=None):
     """Compare catalog pairs at fixed outer dimensions, payload, tool and sampled poses."""
     if any(not math.isfinite(x) or x <= 0 for x in (stress_limit_pa, tool_limit_m)):
         raise ValueError("Supply positive finite allowable stress and displacement limits")
@@ -70,6 +93,11 @@ def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, 
                         ("compression", principal_compression_limit_pa)) if limit is not None}
     if any(not math.isfinite(v) or v < 0 for v in principal_limits.values()):
         raise ValueError("Principal stress limits must be finite nonnegative magnitudes in pascals")
+    if (plate_buckling_k is None) != (plate_proportional_limit_pa is None):
+        raise ValueError("Supply both plate buckling coefficient and compressive proportional limit")
+    if plate_buckling_k is not None and any(not math.isfinite(v) or v <= 0 for v in
+                                            (plate_buckling_k, plate_proportional_limit_pa)):
+        raise ValueError("Plate buckling coefficient and proportional limit must be positive and finite")
     evaluate_torsion = tube_torsion or torsional_shear_limit_pa is not None or von_mises_limit_pa is not None or bool(principal_limits)
     if tool_rotation_limit_rad is not None and (not math.isfinite(tool_rotation_limit_rad) or tool_rotation_limit_rad < 0):
         raise ValueError("Supply a finite nonnegative allowable tool rotation in radians")
@@ -116,6 +144,8 @@ def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, 
         material = get_material(SPEC.materials["link"])
     elif buckling_min_factor is not None or buckling_model != "euler" or column_compressive_yield_pa is not None:
         raise ValueError("Supply explicit buckling K factors with the requested load factor")
+    if plate_buckling_k is not None:
+        plate_material = get_material(SPEC.materials["link"])
     sections = starting_sections()
     upper = _gauges(upper_walls_m, sections["upper_arm"])
     forearm = _gauges(forearm_walls_m, sections["forearm"])
@@ -130,7 +160,7 @@ def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, 
                      "forearm": replace(sections["forearm"], wall_thickness_m=b)}
         sample = screen(limits_nm, target_kg=target_kg, tool_mass_kg=tool_mass_kg, tool_com_m=tool_com_m,
                         section_overrides=overrides, waypoints=waypoints, joint_stiffness_nm_rad=joint_stiffness_nm_rad,
-                        report_tube_torsion=evaluate_torsion)
+                        report_tube_torsion=evaluate_torsion or plate_buckling_k is not None)
         design = sample["candidate"]
         stresses = design["beam_peaks"]
         governing = max(stresses, key=lambda link: stresses[link]["root_normal_stress_pa"])
@@ -161,6 +191,19 @@ def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, 
             row["columns"] = columns
             row["buckling_qualifies"] = all(col["qualifies"] for col in columns.values())
             row["passes"] = row["passes"] and row["buckling_qualifies"]
+        if plate_buckling_k is not None:
+            faces = {}
+            for pose, point in design["tool_with_tube_torsion"]["poses"].items():
+                for link, tube in point["tubes"].items():
+                    checks = _plate_checks(overrides[link], tube, plate_material, plate_buckling_k,
+                                           plate_proportional_limit_pa)
+                    for face, check in checks.items():
+                        name = f"{link}:{face}"
+                        if name not in faces or check["compression_pa"] > faces[name]["compression_pa"]:
+                            faces[name] = dict(**check, pose=pose)
+            row["root_plates"] = faces
+            row["plate_qualifies"] = all(check["qualifies"] for check in faces.values())
+            row["passes"] = row["passes"] and row["plate_qualifies"]
         if evaluate_torsion:
             torsion = design["tool_with_tube_torsion"]["poses"]
             row["tube_torsion_by_pose"] = {pose: point["tubes"] for pose, point in torsion.items()}
@@ -257,6 +300,8 @@ def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, 
                 row[field] = {**endpoints[corner][field], "endpoint": corner}
             if buckling_k_factors is not None:
                 row["buckling_qualifies"] = all(point["buckling_qualifies"] for point in endpoints.values())
+            if plate_buckling_k is not None:
+                row["plate_qualifies"] = all(point["plate_qualifies"] for point in endpoints.values())
             row["passes"] = not row["failed_endpoints"]
         rows.append(row)
     best = min((row for row in rows if row["passes"]), key=lambda row: row["arm_link_mass_kg"], default=None)
@@ -268,6 +313,8 @@ def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, 
         report["column_yield_pa"] = material.yield_strength_pa if column_compressive_yield_pa is None else column_compressive_yield_pa
         report["column_yield_source"] = "material yield proxy" if column_compressive_yield_pa is None else "supplied compressive yield"
         report.update(buckling_k_factors=list(buckling_k_factors), buckling_min_factor=buckling_min_factor, buckling_model=buckling_model)
+    if plate_buckling_k is not None:
+        report.update(plate_buckling_k=plate_buckling_k, plate_proportional_limit_pa=plate_proportional_limit_pa)
     if principal_limits:
         report["principal_allowables_pa"] = principal_limits
     if von_mises_limit_pa is not None:
@@ -313,6 +360,8 @@ if __name__ == "__main__":
     parser.add_argument("--joint-stiffness-nm-rad", type=float, nargs=6,
                         help="Positive output stiffnesses for J1 through J6 in N m/rad")
     parser.add_argument("--column-compressive-yield-pa", type=float, help="Optional compressive yield for the column model in Pa")
+    parser.add_argument("--plate-buckling-k", type=float, help="Dimensionless local plate buckling coefficient")
+    parser.add_argument("--plate-proportional-limit-pa", type=float, help="Material compressive proportional limit for plate screening")
     parser.add_argument("--buckling-model", choices=("euler", "johnson-euler"), default="euler",
                         help="Explicitly select Johnson below the Euler transition for an isotropic ductile link")
     parser.add_argument("--buckling-k-factors", type=float, nargs=2, metavar=("UPPER", "FOREARM"),

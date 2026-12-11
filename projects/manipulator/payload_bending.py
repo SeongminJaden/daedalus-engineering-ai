@@ -22,7 +22,9 @@ def _cantilever(link, distal_force, distal_moment, own_weight, modulus, *, root_
     bending = abs(root_mz) / props.s_x_m3 + abs(root_my) / props.s_y_m3
     root_stress = abs(axial) + bending
     if root_components is not None:
-        root_components.update(root_normal_max_pa=axial + bending, root_normal_min_pa=axial - bending)
+        root_components.update(root_normal_max_pa=axial + bending, root_normal_min_pa=axial - bending,
+                               axial_stress_pa=float(axial), normal_gradient_y_pa_m=float(-root_mz / props.i_x_m4),
+                               normal_gradient_z_pa_m=float(root_my / props.i_y_m4))
     dy = ((fy / 3 + wy / 8) * length**3 + mz * length**2 / 2) / (modulus * props.i_x_m4)
     dz = ((fz / 3 + wz / 8) * length**3 - my * length**2 / 2) / (modulus * props.i_y_m4)
     # Small-angle rotation about local Z is dy/dx, about Y it is -dz/dx.

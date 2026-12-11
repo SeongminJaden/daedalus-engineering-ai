@@ -1130,3 +1130,41 @@ compressive value in the relevant build direction and condition. The
 report identifies the selected branch and yield input. Johnson's
 empirical curve does not calibrate local wall crippling, print defects,
 joint restraint or combined axial and bending collapse for this arm.
+
+#### Local elastic buckling of compressed tube walls at the root
+
+A whole-link column check does not resolve buckling of an individual flat
+wall. To screen the walls at both tube roots, supply a plate coefficient
+and a material compressive proportional limit. The following example
+assumes k = 4 for a simply supported long plate in uniform longitudinal
+compression and a **hypothetical** 180 MPa proportional limit.
+
+```bash
+python -m projects.manipulator.wall_sizing \
+  --upper-walls-m .001 .002 .003 --forearm-walls-m .001 .002 .003 \
+  --target-kg 3 --limits-nm 100 100 100 100 100 100 \
+  --stress-limit-pa 100000000 --tool-limit-m .1 \
+  --plate-buckling-k 4 --plate-proportional-limit-pa 180000000
+```
+
+With 1 mm walls, the upper-arm side wall spans 79 mm between wall
+midlines. Its greatest sampled root compression is 2.971 MPa, below the
+42.394 MPa ideal elastic critical stress. The 1 mm forearm side wall
+spans 69 mm and carries 2.660 MPa against 55.572 MPa. The generous
+position and normal-stress limits isolate this example's plate criterion.
+
+For plate span b, thickness t and Poisson ratio ν, the calculation uses
+`σcr = k π² E (t/b)² / [12 (1 − ν²)]`. The solver resolves the signed
+axial-plus-bending normal stress at both midline ends of each face, then
+uses its largest compression as a uniform root-panel envelope. Each face
+reports its own pose, compression and elastic critical stress. A tensile
+face has no compressive demand. A compressed face whose ideal critical
+stress exceeds the supplied proportional limit receives
+`outside_elastic_range` and no elastic qualification. For example, the
+2 mm forearm side wall gives 228.876 MPa; this flags the model's range
+and does not predict failure at its 1.382 MPa applied root compression.
+
+This screening assumes initially flat, isotropic, thin plates and a
+user-justified edge restraint. Wall corners, imperfections, shear–compression
+interaction, growth of buckles beyond onset and other stations along the
+member need separate checks. [SSRC stability guide, plate elements in compression](https://www.ce.jhu.edu/cfs/cfslibrary/SSRC%20Guide%202009%20Ch%204%20plates%20Schafer%20version.pdf)

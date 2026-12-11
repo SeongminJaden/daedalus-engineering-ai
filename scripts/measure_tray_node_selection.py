@@ -13,37 +13,67 @@ import trimesh
 from scripts.prepare_animated_slide import encode, parse
 
 
+def selected_footprint(blob, name):
+    doc, binary = parse(blob)
+    scene = doc["scenes"][doc.get("scene", 0)]
+    matches = [i for i in scene["nodes"] if doc["nodes"][i].get("name") == name]
+    if len(matches) != 1:
+        raise ValueError(f"Expected one active root named {name!r}; found {len(matches)}")
+    node = doc["nodes"][matches[0]]
+    if "mesh" not in node or node.get("children"):
+        raise ValueError(f"Expected a mesh-only root for {name!r}; resolve hierarchy before comparison")
+    scene["nodes"] = matches
+    mesh = trimesh.load_scene(io.BytesIO(encode(doc, binary)), file_type="glb", process=False).to_mesh()
+    xz = mesh.triangles[:, :, [0, 2]] * 1000
+    projected = unary_union([p for tri in xz if (p := Polygon(tri)).area > 0])
+    if projected.is_empty:
+        raise ValueError(f"No nonzero projected area for {name!r}")
+    return projected, dict(node=name, primitives=len(doc["meshes"][node["mesh"]]["primitives"]),
+                           triangles=len(xz), bounds_m=mesh.bounds.tolist())
+
+
+def compare_control(source, returned):
+    records = []
+    projections = []
+    for path in (source, returned):
+        blob = path.read_bytes()
+        area, stats = selected_footprint(blob, "bin-3")
+        projections.append(area)
+        records.append(dict(sha256=hashlib.sha256(blob).hexdigest(), **stats))
+    before, after = projections
+    return dict(source=records[0], candidate=records[1], common_mm2=before.intersection(after).area,
+                gained_mm2=after.difference(before).area, lost_mm2=before.difference(after).area)
+
+
 def inspect(path, expected):
     blob = path.read_bytes()
     digest = hashlib.sha256(blob).hexdigest()
     if digest != expected:
         raise ValueError("Unexpected workcell GLB")
-    doc, binary = parse(blob)
-    scene = doc["scenes"][doc.get("scene", 0)]
-    roots = set(scene["nodes"])
     trays = []
     for index, center in enumerate((60, 330, 600, 870)):
-        name = f"bin-{index}"
-        node, = [i for i in roots if doc["nodes"][i].get("name") == name]
-        scene["nodes"] = [node]
-        mesh = trimesh.load_scene(io.BytesIO(encode(doc, binary)), file_type="glb", process=False).to_mesh()
-        # A vertical translation carries all primitives belonging to the raw root.
-        xz = mesh.triangles[:, :, [0, 2]] * 1000
-        projected = unary_union([p for tri in xz if (p := Polygon(tri)).area > 0])
+        projected, stats = selected_footprint(blob, f"bin-{index}")
         window = box(center - 120, -740, center + 120, -500)
         overlap = projected.intersection(window).area
         outside = projected.difference(window).area
         np.testing.assert_allclose(overlap + outside, projected.area, atol=1e-6, rtol=0)
-        trays.append(dict(node=name, primitives=len(doc["meshes"][doc["nodes"][node]["mesh"]]["primitives"]),
-                          triangles=len(xz), bounds_m=mesh.bounds.tolist(), inside_mm2=overlap,
-                          outside_mm2=outside, nominal_uncovered_mm2=window.area-overlap))
+        trays.append(dict(**stats, inside_mm2=overlap, outside_mm2=outside,
+                          nominal_uncovered_mm2=window.area-overlap))
     return dict(sha256=digest, trays=trays)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("directory", type=Path)
-    directory = parser.parse_args().directory
+    parser.add_argument("directory", type=Path, nargs="?", help="Archived job 400 directory")
+    parser.add_argument("--compare-floor", type=Path, nargs=2, metavar=("SOURCE", "CANDIDATE"),
+                        help="Compare actual bin-3 projected footprints in a paired control or retest")
+    args = parser.parse_args()
+    if args.compare_floor and args.directory is None:
+        print(json.dumps(compare_control(*args.compare_floor), indent=2, allow_nan=False))
+        raise SystemExit(0)
+    if args.directory is None or args.compare_floor:
+        parser.error("Choose a job directory or --compare-floor SOURCE CANDIDATE")
+    directory = args.directory
     ref = json.loads((Path(__file__).resolve().parents[1] / "docs/physical_ai" /
                       "workcell-web-400-tray-seating.json").read_text())
     result = {key: inspect(directory / filename, ref[key]["sha256"]) for key, filename in

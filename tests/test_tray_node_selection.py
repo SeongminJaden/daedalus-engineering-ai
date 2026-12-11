@@ -1,0 +1,32 @@
+"""Paired controls for selecting the bin-3 floor of a workcell GLB."""
+from pathlib import Path
+
+import pytest
+
+pytest.importorskip("shapely", reason="optional planar workcell audit")
+from scripts.measure_tray_node_selection import compare_control, selected_footprint
+from scripts.prepare_animated_slide import encode, parse
+
+FIXTURES = Path(__file__).resolve().parents[1] / "docs/physical_ai/tray-seat-control-001"
+
+
+def test_equal_area_lateral_shift_and_vertical_control(tmp_path):
+    source = FIXTURES / "flush.glb"
+    raised = compare_control(source, FIXTURES / "raised.glb")
+    assert raised["gained_mm2"] == raised["lost_mm2"] == 0
+    doc, data = parse(source.read_bytes())
+    floor, = [n for n in doc["nodes"] if n["name"] == "bin-3"]
+    floor["translation"] = [.001, 0., 0.]
+    shifted = tmp_path / "shift.glb"
+    shifted.write_bytes(encode(doc, data))
+    result = compare_control(source, shifted)
+    for k in ("lost_mm2", "gained_mm2"):
+        assert result[k] == pytest.approx(240., abs=.001)
+
+
+def test_ambiguous_names_do_not_produce_a_geometry_measurement():
+    doc, data = parse((FIXTURES / "flush.glb").read_bytes())
+    for node in doc["nodes"]:
+        node["name"] = "bin-3"
+    with pytest.raises(ValueError, match="found 2"):
+        selected_footprint(encode(doc, data), "bin-3")

@@ -521,3 +521,44 @@ def test_johnson_short_column_with_optional_compressive_yield_and_no_tension_rat
 def test_invalid_column_model_inputs(opts):
     with pytest.raises(ValueError):
         select_walls([.003], [.003], **KW, **opts)
+
+
+def test_plate_buckling_closed_form_for_four_faces_and_signed_gradients():
+    from math import pi
+    from core.materials import get_material
+    from projects.manipulator.wall_sizing import _plate_checks
+    from projects.manipulator.arm import Section
+    m = get_material("alsi10mg_slm")
+    # At y = ±0.04, z = ±0.03 m, normal = -5 + 500*y - 250*z MPa.
+    face = _plate_checks(Section(.081,.061,.001), dict(axial_stress_pa=-5e6,
+                         normal_gradient_y_pa_m=500e6, normal_gradient_z_pa_m=-250e6), m, 4., 180e6)
+    assert face["+y"]["status"] == "no_compression"
+    assert face["-y"]["compression_pa"] == pytest.approx(32.5e6)
+    assert face["+z"]["compression_pa"] == pytest.approx(32.5e6)
+    assert face["-z"]["compression_pa"] == pytest.approx(17.5e6)
+    expected = 4*pi*pi*m.axial_modulus_pa()/(12*(1-m.poisson_ratio**2))*(.001/.08)**2
+    assert face["+z"]["ideal_critical_pa"] == pytest.approx(expected)
+    assert face["+z"]["qualifies"]
+    fail = _plate_checks(Section(.081,.061,.001), dict(axial_stress_pa=-2*expected,
+                         normal_gradient_y_pa_m=0., normal_gradient_z_pa_m=0.), m, 4., 180e6)
+    assert fail["+z"]["status"] == "over_critical_stress" and not fail["+z"]["qualifies"]
+
+
+def test_plate_qualification_tracks_wall_endpoints_and_omits_inelastic_reserve():
+    r = select_walls([.001,.003], [.001], 1e8, .1, [100.]*6, plate_buckling_k=4.,
+                     plate_proportional_limit_pa=180e6, wall_undersize_m=(.0001,.0001))
+    thin, stock = r["candidates"]
+    assert thin["plate_qualifies"] and r["selected"]["upper_wall_m"] == .001
+    assert stock["root_plates"]["upper_arm:-y"]["status"] == "outside_elastic_range"
+    assert not stock["plate_qualifies"]
+    side = thin["root_plates"]["upper_arm:+z"]
+    reduced = thin["endpoints"]["upper_reduced"]["root_plates"]["upper_arm:+z"]
+    assert reduced["ideal_critical_pa"] < side["ideal_critical_pa"]
+    assert reduced["compression_pa"] > side["compression_pa"]
+
+
+@pytest.mark.parametrize("opts", [dict(plate_buckling_k=4.), dict(plate_proportional_limit_pa=180e6),
+                                   dict(plate_buckling_k=-1.,plate_proportional_limit_pa=180e6)])
+def test_invalid_plate_parameters(opts):
+    with pytest.raises(ValueError, match="plate|Plate"):
+        select_walls([.003], [.003], **KW, **opts)
