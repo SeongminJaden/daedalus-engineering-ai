@@ -138,3 +138,44 @@ def test_axial_capacity_can_be_torque_limited_and_requires_allowance():
     span = r["beam_axial_payload_interval"]
     assert span["max_payload_kg"] == r["max_payload_kg"]
     assert (span["max_constraint"],span["max_pose"],span["max_joint"]) == ("torque","extended","j2_shoulder")
+
+
+def test_manufacturing_endpoint_bounds_from_different_thicknesses_and_empty_overlap():
+    from projects.manipulator.wall_sizing import select_walls
+    opts = dict(upper_walls_m=[.004],forearm_walls_m=[.004],stress_limit_pa=1e8,tool_limit_m=.001,
+                limits_nm=[100]*6,waypoints={"extended":[0]*6},payload_com_m=(-.6,0,0),target_kg=1.,
+                required_reserve_kg=.1,wall_undersize_m=(.0004,.0004),beam_axial_capacity=True)
+    for tolerance,feasible in [(1e-6,True),(.05e-6,False)]:
+        row, = select_walls(**opts,beam_axial_limit_m=tolerance)["candidates"]
+        span = row["wall_endpoint_axial_payload_interval"]
+        lower,upper = span["lower_witness"],span["upper_witness"]
+        assert (lower["endpoint"],upper["endpoint"]) == ("upper_reduced","forearm_reduced")
+        assert lower["pose"] == upper["pose"] == "extended"
+        assert span["feasible"] == span["target_within_interval"] == span["reserve_within_interval"] == feasible
+        assert all(p["beam_axial_payload_interval"]["feasible"] for p in row["endpoints"].values())
+        if feasible:
+            assert (span["min_payload_kg"],span["max_payload_kg"]) == pytest.approx((.877852425659,1.181898962))
+            # Independently evaluate the governing physical stocks just outside both limits.
+            for mass,w in [(lower["payload_kg"]-.0001,lower),(upper["payload_kg"]+.0001,upper)]:
+                direct = screen(opts["limits_nm"],mass,waypoints=opts["waypoints"],payload_com_m=opts["payload_com_m"],
+                                beam_axial_limit_m=tolerance,section_overrides={
+                                    "upper_arm":Section(.08,.06,w["upper_wall_m"]),
+                                    "forearm":Section(.07,.05,w["forearm_wall_m"])})
+                assert not direct["candidate"]["tool_with_beam_axial_strain"]["passes"]
+        else:
+            assert span["min_payload_kg"] is None and span["max_payload_kg"] is None
+            assert lower["payload_kg"] > upper["payload_kg"]
+        assert "wall_endpoint_axial_payload_interval" not in row["reserve_case"]
+
+
+def test_nominal_endpoint_infeasibility_and_unbounded_intersection():
+    from projects.manipulator.wall_sizing import select_walls, _wall_axial_interval
+    r = select_walls([.004],[.004],1e8,.001,[100]*6,waypoints={"extended":[0]*6},
+                     beam_axial_capacity=True,beam_axial_limit_m=1e-6)
+    span = r["candidates"][0]["wall_endpoint_axial_payload_interval"]
+    assert not span["feasible"] and span["infeasible_witness"]["endpoint"] == "nominal"
+    assert span["infeasible_witness"]["pose"] == "extended"
+    endpoint = dict(upper_wall_m=.004,forearm_wall_m=.003,beam_axial_payload_interval=dict(feasible=True,
+                    min_payload_kg=0.,max_payload_kg=None,min_constraint="nonnegative_payload",min_pose=None))
+    unlimited = _wall_axial_interval({"nominal":endpoint},1.,.5)
+    assert unlimited["feasible"] and unlimited["max_payload_kg"] is None and unlimited["upper_witness"] is None

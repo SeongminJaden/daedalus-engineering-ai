@@ -2165,3 +2165,33 @@ masses from 0.833899 to 1.259470 kg satisfy it by counteracting self-weight
 bending. These intervals apply to the sampled poses under static gravity with
 rigid joints. Stress, buckling, drive dynamics, joint flexibility and tube
 torsion require their corresponding checks.
+
+#### Payload interval common to the specified manufacturing endpoints
+
+Add `--beam-axial-capacity` to the wall selector to compute one payload
+interval for each stock pair. For each actual wall combination it intersects
+the sampled torque and axial-plus-bending tool displacement limits. The
+largest lower endpoint and smallest upper endpoint determine the common
+interval. Each bound retains its own wall dimensions, pose and governing
+constraint. Target and target-plus-reserve membership use that same interval.
+
+```sh
+pose_file=$(mktemp)
+printf '%s\n' '{"extended":[0,0,0,0,0,0]}' > "$pose_file"
+python -m projects.manipulator.wall_sizing --upper-walls-m .004 --forearm-walls-m .004 \
+  --limits-nm 100 100 100 100 100 100 --stress-limit-pa 100000000 --tool-limit-m .001 \
+  --waypoints "$pose_file" --payload-com-m -.6 0 0 --target-kg 1 --required-reserve-kg .1 \
+  --wall-undersize-m .0004 .0004 --beam-axial-limit-m .000001 --beam-axial-capacity
+rm "$pose_file"
+```
+
+With 4 mm nominal walls and a 1 µm displacement allowance, the four discrete
+stock conditions admit a common payload of **0.877852 to 1.181899 kg**.
+The 3.6/4 mm condition sets the lower limit, and the 4/3.6 mm condition sets
+the upper limit. Repeating with a 0.05 µm allowance leaves every individual
+interval nonempty, yet no single payload satisfies them all: the largest
+minimum is 1.074907 kg and the smallest maximum is 0.992114 kg.
+Inspect `wall_endpoint_axial_payload_interval` on each candidate. This
+interval covers static joint torque and two-tube axial and bending
+displacement at the listed endpoint geometries. Other candidate checks still
+qualify the specified target and reserve loads independently.

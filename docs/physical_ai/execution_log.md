@@ -6082,3 +6082,12 @@ silhouettes and the passage width while losing solid closure. Record
 shell evidence independently when evaluating a candidate return.
 The authenticated WEB page showed 11 New reports, no replies and 52 credits.
 [Paired CLI and sensitivity control](pai-2-compression.md#replaying-a-complete-named-floor-on-a-candidate-export).
+
+### Robot design · common payload across manufacturing endpoints
+
+With a counterbalancing load, nominal 4 mm walls and up to 0.4 mm
+undersize on each tube, the four sampled stock endpoints shared a
+0.877852 to 1.181899 kg interval at a 1 µm displacement allowance.
+Different tube pairs governed the lower and upper bounds. At 0.05 µm
+each pair retained its own interval but their intersection was empty.
+[Endpoint witnesses and reproduction](../../core/assembly/README.md#payload-interval-common-to-the-specified-manufacturing-endpoints).

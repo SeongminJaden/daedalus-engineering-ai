@@ -190,9 +190,40 @@ def _select_candidate(rows, frontier, objective):
                 (point["upper_wall_m"], point["forearm_wall_m"]))
 
 
+def _wall_axial_interval(endpoints, target_kg, reserve_kg):
+    lower = upper = None
+    low_witness = high_witness = None
+    for name, row in endpoints.items():
+        span = row["beam_axial_payload_interval"]
+        wall = dict(endpoint=name, upper_wall_m=row["upper_wall_m"], forearm_wall_m=row["forearm_wall_m"])
+        if not span["feasible"]:
+            return dict(feasible=False, min_payload_kg=None, max_payload_kg=None, reason=span["reason"],
+                        infeasible_witness=dict(**wall, pose=span.get("pose")),
+                        target_within_interval=False, reserve_within_interval=False)
+        for side in ("min","max"):
+            mass = span[side+"_payload_kg"]
+            if mass is None:
+                continue
+            witness = dict(**wall, payload_kg=mass, constraint=span[side+"_constraint"],
+                           pose=span[side+"_pose"], joint=span.get(side+"_joint"))
+            if side == "min" and (lower is None or mass > lower):
+                lower, low_witness = mass, witness
+            if side == "max" and (upper is None or mass < upper):
+                upper, high_witness = mass, witness
+    feasible = upper is None or lower <= upper
+    def accepts(mass):
+        return feasible and mass >= lower and (upper is None or mass <= upper)
+    result = dict(feasible=feasible, min_payload_kg=lower if feasible else None, max_payload_kg=upper if feasible else None,
+                  lower_witness=low_witness, upper_witness=high_witness, target_within_interval=accepts(target_kg),
+                  reserve_within_interval=accepts(target_kg+reserve_kg))
+    if not feasible:
+        result["reason"] = "Wall endpoint payload intervals do not overlap"
+    return result
+
+
 def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, limits_nm, *,
                  target_kg=SPEC.payload_kg, tool_mass_kg=0., tool_com_m=(0., 0., 0.), payload_com_m=(0., 0., 0.), waypoints=None,
-                 wall_undersize_m=(0., 0.), joint_stiffness_nm_rad=None, tool_rotation_limit_rad=None, beam_axial_limit_m=None,
+                 wall_undersize_m=(0., 0.), joint_stiffness_nm_rad=None, tool_rotation_limit_rad=None, beam_axial_limit_m=None, beam_axial_capacity=False,
                  pointing_axis=None, pointing_limit_rad=None, standoff_m=None, target_offset_limit_m=None,
                  standoff_range_m=None, tube_torsion=False, torsional_shear_limit_pa=None, von_mises_limit_pa=None,
                  principal_tension_limit_pa=None, principal_compression_limit_pa=None,
@@ -289,7 +320,7 @@ def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, 
     displacement_model = ("tool_with_tube_torsion" if tube_torsion else
                           "tool_with_joint_compliance" if joint_stiffness_nm_rad is not None else "tool_bending")
 
-    def evaluate(a, b, payload_kg):
+    def evaluate(a, b, payload_kg, compute_capacity):
         overrides = {"upper_arm": replace(sections["upper_arm"], wall_thickness_m=a),
                      "forearm": replace(sections["forearm"], wall_thickness_m=b)}
         sample = screen(limits_nm, target_kg=payload_kg, tool_mass_kg=tool_mass_kg, tool_com_m=tool_com_m,
@@ -297,7 +328,8 @@ def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, 
                         report_tube_torsion=evaluate_torsion or plate_buckling_k is not None,
                         candidate_capacity_check=(displacement_model, tool_limit_m) if include_joint_requirements else None,
                         candidate_root_stress_limit_pa=stress_limit_pa if include_joint_requirements else None,
-                        root_normal_limits=normal_limits, report_holding_torques=report_holding_torques, beam_axial_limit_m=beam_axial_limit_m)
+                        root_normal_limits=normal_limits, report_holding_torques=report_holding_torques, beam_axial_limit_m=beam_axial_limit_m,
+                        beam_axial_capacity=compute_capacity)
         design = sample["candidate"]
         stresses = design["beam_peaks"]
         governing = max(stresses, key=lambda link: stresses[link]["root_normal_stress_pa"])
@@ -314,6 +346,8 @@ def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, 
                    displacement_passes=displacement_ok,
                    stress_passes=stress <= stress_limit_pa, bending_passes=bending["peak_m"] <= tool_limit_m,
                    torque_passes=design["target_within_static_limits"], passes=passed)
+        if compute_capacity:
+            row["beam_axial_payload_interval"] = design["beam_axial_payload_interval"]
         if beam_axial_limit_m is not None:
             strain = design["tool_with_beam_axial_strain"]
             row.update(peak_beam_axial_displacement_m=strain["peak_m"], beam_axial_pose=strain["peak_pose"],
@@ -423,17 +457,17 @@ def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, 
             row["passes"] = row["passes"] and row["target_passes"]
         return row, sample
 
-    def evaluate_pair(a, b, payload_kg):
-        nominal, sample = evaluate(a, b, payload_kg)
+    def evaluate_pair(a, b, payload_kg, compute_capacity=False):
+        nominal, sample = evaluate(a, b, payload_kg, compute_capacity)
         row = nominal.copy()
         if du or df:
             endpoints = {"nominal": nominal}
             if du:
-                endpoints["upper_reduced"] = evaluate(a - du, b, payload_kg)[0]
+                endpoints["upper_reduced"] = evaluate(a - du, b, payload_kg, compute_capacity)[0]
             if df:
-                endpoints["forearm_reduced"] = evaluate(a, b - df, payload_kg)[0]
+                endpoints["forearm_reduced"] = evaluate(a, b - df, payload_kg, compute_capacity)[0]
             if du and df:
-                endpoints["both_reduced"] = evaluate(a - du, b - df, payload_kg)[0]
+                endpoints["both_reduced"] = evaluate(a - du, b - df, payload_kg, compute_capacity)[0]
             row["endpoints"] = endpoints
             row["failed_endpoints"] = [name for name, point in endpoints.items() if not point["passes"]]
             for flag in ("stress_passes", "bending_passes", "displacement_passes", "torque_passes"):
@@ -469,11 +503,14 @@ def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, 
             if plate_buckling_k is not None:
                 row["plate_qualifies"] = all(point["plate_qualifies"] for point in endpoints.values())
             row["passes"] = not row["failed_endpoints"]
+        if compute_capacity:
+            row["wall_endpoint_axial_payload_interval"] = _wall_axial_interval(
+                row.get("endpoints", {"nominal":nominal}), target_kg, required_reserve_kg)
         return row, sample
 
     rows = []
     for a, b in product(upper, forearm):
-        row, sample = evaluate_pair(a, b, target_kg)
+        row, sample = evaluate_pair(a, b, target_kg, beam_axial_capacity)
         if required_reserve_kg:
             reserve, _ = evaluate_pair(a, b, target_kg + required_reserve_kg)
             row["target_payload_passes"] = row["passes"]
@@ -690,6 +727,7 @@ def add_static_arguments(parser):
     parser.add_argument("--stress-limit-pa", type=float, required=True)
     parser.add_argument("--tool-limit-m", type=float, required=True)
     parser.add_argument("--beam-axial-limit-m", type=float, help="Separate tool displacement limit from axial strain plus bending of both tubes")
+    parser.add_argument("--beam-axial-capacity", action="store_true", help="Intersect static torque and axial-plus-bending payload intervals over actual wall endpoints")
     parser.add_argument("--limits-nm", type=float, nargs=6, required=True)
     parser.add_argument("--link-mass-budget-kg", type=float, help="Inclusive total nominal mass limit for the six moving links in kg")
     parser.add_argument("--selection-objective", choices=("min-mass", "min-worst-displacement"), default="min-mass",
