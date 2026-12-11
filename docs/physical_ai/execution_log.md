@@ -6195,3 +6195,12 @@ four readable views. The returned WEB asset yields zero ranges. Local texture
 restoration yields six ranges, with a +133.33 mm error at 2 m. The organizer
 issue list still showed eleven New reports, zero replies and 52 credits.
 No new upload or charge. [Per-distance results and replay](pai-2-compression.md#marker-range-from-the-job-402-corner-record).
+
+### Robot design · local wall buckling over a static payload interval
+
+Added a per-face compression constraint to payload sizing across sampled
+poses and specified stock endpoints. In the extended-arm example, reducing
+the upper tube wall from 1.0 to 0.9 mm gives a governing local plate stress
+of 34.252297 MPa at 35.022279 kg. An independent interpolation of exterior
+corner stresses verifies the crossing. These values describe the idealized
+static load case. [Assumptions and reproducible example](../../core/assembly/README.md#local-tube-wall-buckling-throughout-the-payload-interval).

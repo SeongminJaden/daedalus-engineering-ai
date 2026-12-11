@@ -2348,3 +2348,35 @@ carries only **37.087 N**. The large separation shows how little the column
 criterion constrains this specific vertical load case. A robot payload rating
 also requires evaluation of its working poses, joints, bearings, local
 buckling, stresses and dynamic loads.
+
+#### Local tube wall buckling throughout the payload interval
+
+Add `--capacity-plate` to the wall selector to extend the existing root plate
+screen over the static payload interval. For each pose and actual stock
+geometry, both ends of each face's median line have signed axial-plus-bending
+normal stresses that vary affinely with payload mass. Both must satisfy the
+face compression ceiling. Using both fibers allows the controlling edge to
+switch as the load changes. The plate model uses each face's median flat
+width b, uniform thickness t, the supplied coefficient k and the elastic
+critical stress `k π² E (t/b)² / [12 (1 − ν²)]`. If that stress exceeds the
+specified proportional limit, the elastic model qualifies only noncompressive
+loading on that face.
+
+```sh
+pose_file=$(mktemp)
+printf '%s\n' '{"extended":[0,0,0,0,0,0]}' > "$pose_file"
+python -m projects.manipulator.wall_sizing --upper-walls-m .001 --forearm-walls-m .001 \
+  --limits-nm 1000 1000 1000 1000 1000 1000 --stress-limit-pa 100000000 --tool-limit-m .01 \
+  --waypoints "$pose_file" --target-kg 3 --wall-undersize-m .0001 .0001 --beam-axial-limit-m .1 \
+  --plate-buckling-k 4 --plate-proportional-limit-pa 180000000 --capacity-plate
+rm "$pose_file"
+```
+
+For this idealized straight-arm case the common upper mass is **35.022279 kg**.
+The governing upper-arm wall is 0.9 mm thick. At the compressed edge (−y,+z)
+of its +z face, the 79.1 mm median width gives **34.252297 MPa** critical
+stress. The equal-width opposite face ties under pure vertical bending.
+This conservative root check assumes uniform compression at the worst edge
+and the face restraint implied by k. It omits rounded corners, imperfections,
+plate interaction, inelastic postbuckling and intermediate wall geometries.
+The command reports a static model interval at the sampled poses.

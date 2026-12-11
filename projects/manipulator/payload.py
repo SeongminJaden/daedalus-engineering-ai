@@ -103,7 +103,7 @@ def screen(limits_nm, target_kg=SPEC.payload_kg, margin=SPEC.torque_margin, *,
            tool_mass_kg=0.0, tool_com_m=(0.0, 0.0, 0.0), payload_com_m=(0., 0., 0.),
            waypoints=None, interior_samples=0, section_overrides=None, joint_stiffness_nm_rad=None,
            tool_displacement_limit_m=None, report_tube_torsion=False, candidate_capacity_check=None, candidate_root_stress_limit_pa=None,
-           root_normal_limits=None, report_holding_torques=False, beam_axial_limit_m=None, beam_axial_capacity=False, beam_axial_stress_limit_pa=None, beam_axial_shear_limit_pa=None, beam_axial_von_mises_limit_pa=None, report_column_loads=False):
+           root_normal_limits=None, report_holding_torques=False, beam_axial_limit_m=None, beam_axial_capacity=False, beam_axial_stress_limit_pa=None, beam_axial_shear_limit_pa=None, beam_axial_von_mises_limit_pa=None, report_column_loads=False, report_plate_loads=False):
     """Screen the reference arm and optionally one combination of link sections.
 
     report_tube_torsion adds a separate forward response for the wall selector.
@@ -169,7 +169,7 @@ def screen(limits_nm, target_kg=SPEC.payload_kg, margin=SPEC.torque_margin, *,
         if capacity_check is not None or beam_axial_capacity:
             axial_model = "tool_with_beam_axial_strain"
             model, tolerance = capacity_check or (axial_model, beam_axial_limit_m)
-            torsion = model == "tool_with_tube_torsion" or beam_axial_shear_limit_pa is not None or beam_axial_von_mises_limit_pa is not None
+            torsion = report_plate_loads or model == "tool_with_tube_torsion" or beam_axial_shear_limit_pa is not None or beam_axial_von_mises_limit_pa is not None
             corners = candidate_root_stress_limit_pa is not None or beam_axial_stress_limit_pa is not None or beam_axial_von_mises_limit_pa is not None
             unloaded = record if target_kg == 0 and model in record and not corners and (not torsion or "tool_with_tube_torsion" in record) else beam_response(
                 design, poses, material, 0., tool_mass_kg, tool_com_m, joint_stiffness_nm_rad, tube_torsion=torsion, root_corners=corners, payload_com_m=payload_com_m,
@@ -192,6 +192,8 @@ def screen(limits_nm, target_kg=SPEC.payload_kg, margin=SPEC.torque_margin, *,
             if beam_axial_von_mises_limit_pa is not None:
                 capacity = von_mises_payload_interval(capacity,unloaded,unit,beam_axial_von_mises_limit_pa)
                 capacity["von_mises_allowable_pa"] = beam_axial_von_mises_limit_pa
+            if report_plate_loads:
+                record["plate_stress_cases"] = (unloaded["tool_with_tube_torsion"]["poses"],unit["tool_with_tube_torsion"]["poses"])
             if report_column_loads:
                 record["column_compression_affine"] = {
                     name:{link:(-tube["root_force_n"], -unit[axial_model]["poses"][name]["tubes"][link]["root_force_n"])

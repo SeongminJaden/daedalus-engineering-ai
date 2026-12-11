@@ -413,3 +413,41 @@ def test_column_euler_applicability_requires_noncompression_over_interval():
     assert down["wall_endpoint_axial_payload_interval"]["upper_witness"]["constraint"] != "column_buckling"
     with pytest.raises(ValueError,match="buckling K"):
         select_walls(**(opts|{"buckling_k_factors":None}))
+
+
+def test_plate_interval_critical_root_midline_fiber_and_forward_replay():
+    from projects.manipulator.wall_sizing import select_walls
+    opts = dict(upper_walls_m=[.001],forearm_walls_m=[.001],stress_limit_pa=1e8,tool_limit_m=.01,
+                limits_nm=[1000]*6,waypoints={"extended":[0]*6},target_kg=3.,wall_undersize_m=(.0001,.0001),
+                beam_axial_limit_m=.1,capacity_plate=True,plate_buckling_k=4.,plate_proportional_limit_pa=180e6)
+    row = select_walls(**opts)["selected"]
+    w = row["wall_endpoint_axial_payload_interval"]["upper_witness"]
+    assert (w["constraint"],w["endpoint"],w["pose"],w["link"],w["face"],w["midline_corner"]) == (
+            "local_plate_buckling","upper_reduced","extended","upper_arm","+z","-y,+z")
+    t = .0009
+    arm = build_arm(starting_sections() | {"upper_arm":Section(.08,.06,t),"forearm":Section(.07,.05,.001)})
+    mat = get_material(arm.material_id)
+    critical = 4*math.pi**2*mat.axial_modulus_pa()/(12*(1-mat.poisson_ratio**2))*(t/(.08-t))**2
+    assert w["ideal_critical_pa"] == pytest.approx(critical,rel=1e-12)
+    for shift, passes in [(-.01,True),(0.,None),(.01,False)]:
+        d = beam_response(arm,opts["waypoints"],mat,w["payload_kg"]+shift,0.,(0,0,0),root_corners=True)
+        outer = d["root_corner_stresses_pa"]["extended"]["upper_arm"]
+        # Interpolate outer-corner stresses to the chosen median-line corner.
+        y,z = -(.08-t)/.08,(.06-t)/.06
+        stress = sum(outer[k]*(1+sy*y)*(1+sz*z)/4 for k,sy,sz in [
+            ("-y,-z",-1,-1),("-y,+z",-1,1),("+y,-z",1,-1),("+y,+z",1,1)])
+        if passes is None:
+            assert -stress == pytest.approx(critical,rel=1e-12)
+        else:
+            assert (-stress <= critical) == passes
+
+
+def test_plate_applicability_rejects_compression_and_allows_tension():
+    from projects.manipulator.wall_sizing import select_walls
+    opts = dict(upper_walls_m=[.001],forearm_walls_m=[.001],stress_limit_pa=1e8,tool_limit_m=.01,
+                limits_nm=[1000]*6,target_kg=3.,beam_axial_limit_m=.1,
+                capacity_plate=True,plate_buckling_k=4.,plate_proportional_limit_pa=1e6)
+    up = select_walls(**opts,waypoints={"up":[0,math.pi/2,0,0,0,0]})["candidates"][0]["wall_endpoint_axial_payload_interval"]
+    assert not up["feasible"] and up["infeasible_witness"]["ideal_critical_pa"] > 1e6
+    down = select_walls(**opts,waypoints={"down":[0,-math.pi/2,0,0,0,0]})["selected"]["wall_endpoint_axial_payload_interval"]
+    assert down["feasible"] and down["upper_witness"]["constraint"] != "local_plate_buckling"
