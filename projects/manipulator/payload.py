@@ -8,7 +8,7 @@ from pathlib import Path
 from core.assembly import static_payload_envelope
 from core.materials import get_material
 from .arm import Section, build_arm, starting_sections, stretched_pose
-from .payload_bending import beam_peaks
+from .payload_bending import beam_response
 from .spec import SPEC
 
 
@@ -127,7 +127,7 @@ def screen(limits_nm, target_kg=SPEC.payload_kg, margin=SPEC.torque_margin, *,
     baseline = evaluate(arm)
     candidate = evaluate(candidate_arm)
     for design, record in ((arm, baseline), (candidate_arm, candidate)):
-        record["beam_peaks"] = beam_peaks(design, poses, material, target_kg, tool_mass_kg, tool_com_m)
+        record.update(beam_response(design, poses, material, target_kg, tool_mass_kg, tool_com_m))
     before, after = baseline["max_payload_kg"], candidate["max_payload_kg"]
     required = {row["joint"]: row["required_nm"] for row in baseline["joint_requirements"]}
     return dict(**report, sections=changes, baseline=baseline, candidate=candidate,

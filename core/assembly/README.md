@@ -252,6 +252,40 @@ transverse bending components. Each metric records its own peak pose.
 
 These are service-load estimates. The joint torque multiplier applies
 only to actuator demand. Physical tool positioning also depends on joint
-and mounting compliance and deflection transmitted from upstream links.
-The beam comparison excludes torsional and shear stress, local stress
-concentrations, buckling, dynamic loads and whole-arm tool displacement.
+and mounting compliance. The beam comparison excludes torsional and shear
+stress, local stress concentrations, buckling and dynamic loads.
+
+### Bending displacement at the tool origin
+
+In each sampled pose, the two tubes translate their ends and rotate the
+distal structure. For a tube with local end displacement **u**, small end
+rotation **θ** and link-to-world rotation **R**, its first-order contribution
+in world coordinates is **R u + (R θ) × (p_tool − p_end)**. Both positions
+in the lever arm come from the undeformed pose. We add the world vectors
+for the upper arm and forearm, then take their Euclidean length.
+
+The same section comparison commands print `tool_bending.poses` for each
+design. Fields `direct_world_m`, `from_rotation_world_m` and `total_world_m`
+are XYZ vectors in metres. The table uses downward magnitudes for the
+extended configuration, where both contributions lie along world −Y.
+The bent-pose column gives the magnitude of the combined vector.
+
+| Upper arm / forearm walls (mm) | Extended direct (µm) | Extended from rotation (µm) | Extended total (µm) | Bent total (µm) |
+| --- | ---: | ---: | ---: | ---: |
+| 4 / 4 | 10.542 | 35.872 | 46.414 | 40.234 |
+| 4 / 2 | 14.034 | 45.162 | 59.196 | 51.867 |
+| 2 / 2 | 19.004 | 64.818 | 83.823 | 72.720 |
+
+An independent unit-load calculation for the extended pose integrates
+`M(x) (0.600 − x) / (E I)` over the upper arm and forearm, with x in metres
+from the shoulder. The bending moment includes downstream weights, the
+offset gripper, the payload and distributed tube weight. Three Gauss
+points per span gave 46.414063 µm for the starting tubes and 59.195791 µm
+for the thinner forearm. A separate regression uses identical tube
+sections and checks the incremental point-load compliance against
+`(reach³ − rigid_extension³) / (3 E I)`.
+
+These estimates include both bending axes of the upper arm and forearm.
+Joints, bearings, mounts, wrist members and the tool are rigid in this
+calculation. Axial extension, torsional twist and dynamic deflection
+require additional models. The reported peak applies to the supplied poses.

@@ -82,7 +82,6 @@ def test_cli_combines_overrides_and_rejects_duplicates():
 
 
 def test_beam_response_matches_cantilever_load_and_couple_superposition():
-    import math
     import numpy as np
     from projects.manipulator.arm import build_arm
     from projects.manipulator.payload_bending import _cantilever
@@ -95,7 +94,7 @@ def test_beam_response_matches_cantilever_load_and_couple_superposition():
     iy = (h * b**3 - (h - 2*t) * (b - 2*t)**3) / 12
     # Force (3, -4, 6), end couple (7, -2, 5) and total uniform load
     # (1, -8, 2). Torsion about X does not contribute normal stress.
-    stress, deflection = _cantilever(link, np.array([3., -4., 6.]),
+    stress, displacement, rotation = _cantilever(link, np.array([3., -4., 6.]),
                                      np.array([7., -2., 5.]), np.array([1., -8., 2.]), modulus)
     mz_root = 5 - 4*length - 8*length/2
     my_root = -2 - 6*length - 2*length/2
@@ -103,7 +102,10 @@ def test_beam_response_matches_cantilever_load_and_couple_superposition():
     dy = (-4*length**3/3 + 5*length**2/2 - 8*length**3/8) / (modulus*iz)
     dz = (6*length**3/3 + 2*length**2/2 + 2*length**3/8) / (modulus*iy)
     assert stress == pytest.approx(expected_stress)
-    assert deflection == pytest.approx(math.hypot(dy, dz))
+    assert displacement == pytest.approx([0., dy, dz])
+    rz = (-4*length**2/2 + 5*length - 8*length**2/6) / (modulus*iz)
+    ry = -(6*length**2/2 + 2*length + 2*length**2/6) / (modulus*iy)
+    assert rotation == pytest.approx([0., ry, rz])
 
 
 def test_forearm_horizontal_root_stress_cross_checks_elbow_torque():
@@ -134,3 +136,39 @@ def test_fixed_tool_centroid_shifts_bending_response_at_equal_mass():
     iz = (.05 * .07**3 - .046 * .066**3) / 12
     expected = .5 * STANDARD_GRAVITY * .08 * SPEC.forearm_m**2 / (2 * modulus * iz)
     assert remote["tip_transverse_deflection_m"] - centred["tip_transverse_deflection_m"] == pytest.approx(expected)
+
+
+def test_incremental_tool_displacement_matches_one_uniform_beam_with_rigid_extension():
+    from core.materials import get_material
+
+    # Identical tubes in a straight line can be integrated as a single beam.
+    # A 1 kg incremental payload removes the unchanged gravity bias.
+    length = SPEC.upper_arm_m + SPEC.forearm_m
+    reach = SPEC.reach_check_m()
+    offset = reach - length
+    iz = (.05 * .07**3 - .046 * .066**3) / 12
+    modulus = get_material(SPEC.materials["link"]).axial_modulus_pa()
+    expected = STANDARD_GRAVITY * (reach**3 - offset**3) / (3 * modulus * iz)
+    samples = []
+    for target in (0., 1.):
+        result = screen(LIMITS, target_kg=target, waypoints={"reach": [0.] * 6},
+                        section_overrides={"upper_arm": THIN, "forearm": THIN})
+        samples.append(result["candidate"]["tool_bending"]["poses"]["reach"]["total_world_m"])
+    delta = [a - b for a, b in zip(samples[1], samples[0])]
+    assert delta == pytest.approx([0., -expected, 0.], rel=1e-9, abs=1e-14)
+
+
+def test_bent_tool_displacements_rotate_with_base_yaw():
+    import numpy as np
+
+    poses = {"front": [0., .5, -1., 0., .5, 0.], "side": [pi/2, .5, -1., 0., .5, 0.]}
+    result = screen(LIMITS, **TOOL, waypoints=poses, section_overrides={"forearm": THIN})
+    rows = result["candidate"]["tool_bending"]["poses"]
+    assert abs(rows["front"]["total_world_m"][0]) > 1e-6
+    for key in ("direct_world_m", "from_rotation_world_m", "total_world_m"):
+        x, y, z = rows["front"][key]
+        assert rows["side"][key] == pytest.approx([z, y, -x], abs=1e-13)
+    for row in rows.values():
+        combined = np.array(row["direct_world_m"]) + row["from_rotation_world_m"]
+        assert row["total_world_m"] == pytest.approx(combined)
+        assert row["magnitude_m"] == pytest.approx(np.linalg.norm(combined))
