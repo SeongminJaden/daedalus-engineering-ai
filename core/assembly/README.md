@@ -289,3 +289,40 @@ These estimates include both bending axes of the upper arm and forearm.
 Joints, bearings, mounts, wrist members and the tool are rigid in this
 calculation. Axial extension, torsional twist and dynamic deflection
 require additional models. The reported peak applies to the supplied poses.
+
+### Joint torsion under gravity
+
+Supply six positive output-side torsional stiffnesses in J1–J6 order
+(N·m/rad) to include elastic twist about each revolute axis. Without
+stiffness measurements the existing rigid-joint screen remains available.
+The following example uses hypothetical spring rates for a sensitivity
+study, a 3 kg payload and the offset 0.5 kg gripper.
+
+```sh
+python -m projects.manipulator.payload --limits-nm 10 30 18 5 8 5 --tool-mass-kg 0.5 --tool-com-m 0.08 0.04 0 --joint-stiffness-nm-rad 20000 40000 30000 15000 15000 10000
+```
+
+At each pose, let τ hold the rigid arm against link, gripper and payload
+gravity. With diagonal stiffness K, the passive angle change is
+Δq = −K⁻¹τ. The tool-position Jacobian gives J Δq in world coordinates.
+The service-load calculation adds this vector to the two tube bending
+contributions at the same pose. The actuator torque margin only enters
+the actuator sizing report.
+
+| Pose | Joint contribution (µm, magnitude) | Combined tube and joint displacement (µm, magnitude) |
+| --- | ---: | ---: |
+| Extended | 648.585 | 694.999 |
+| Bent | 558.618 | 598.789 |
+
+The extended shoulder, elbow and wrist pitch angles change by −0.613319,
+−0.528059 and −0.408038 mrad, respectively. Read all six signed values
+and both displacement vectors under `tool_with_joint_compliance.poses`.
+This first-order estimate assumes independent linear joint springs at the
+operating load. Bearing tilt, backlash, control-loop compensation and
+large-angle re-equilibration require separate characterisation.
+
+Adding `--compare-section forearm .07 .05 .002` to the example separates
+two competing effects at full reach. Removing 191 g from the forearm reduces
+joint-induced sag from 648.585 to 638.742 µm. Tube bending increases from
+46.414 to 59.196 µm. Together these give 697.938 µm of downward displacement
+for the thin forearm, an increase of only 2.939 µm for these spring rates.

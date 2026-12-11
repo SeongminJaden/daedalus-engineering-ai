@@ -4,7 +4,8 @@ import math
 
 import numpy as np
 
-from core.assembly import forward_kinematics, gravity_vector, transform_point
+from core.assembly import (forward_kinematics, gravity_vector, joint_torques,
+                           position_jacobian, transform_point)
 
 
 def _cantilever(link, distal_force, distal_moment, own_weight, modulus):
@@ -27,13 +28,20 @@ def _cantilever(link, distal_force, distal_moment, own_weight, modulus):
     return root_stress, np.array([0., dy, dz]), np.array([0., ry, rz])
 
 
-def beam_response(arm, poses, material, target_kg, tool_mass_kg, tool_com_m):
+def beam_response(arm, poses, material, target_kg, tool_mass_kg, tool_com_m,
+                  joint_stiffness_nm_rad=None):
     """Sample gravity loads in the six-axis arm using its rigid forward kinematics."""
     gravity = gravity_vector()
     members = [arm.link(j.child) for j in arm.ordered_joints()]
     masses = {link.name: link.mass_kg(material.density_kg_m3) for link in members}
     peaks = {}
     tool_samples = {}
+    combined = {}
+    if joint_stiffness_nm_rad is not None:
+        stiffness = np.asarray(joint_stiffness_nm_rad, dtype=float)
+        if (stiffness.shape != (arm.dof,) or not np.isfinite(stiffness).all()
+                or np.any(stiffness <= 0)):
+            raise ValueError(f"Expected {arm.dof} positive finite joint stiffnesses in N m/rad")
     for pose_name, q in poses.items():
         pose = forward_kinematics(arm, q)
         direct = np.zeros(3)
@@ -73,9 +81,29 @@ def beam_response(arm, poses, material, target_kg, tool_mass_kg, tool_com_m):
         tool_samples[pose_name] = dict(
             direct_world_m=direct.tolist(), from_rotation_world_m=from_rotation.tolist(),
             total_world_m=total.tolist(), magnitude_m=magnitude)
+        if joint_stiffness_nm_rad is not None:
+            # Holding torque opposes gravity. Passive twist follows the load.
+            holding = joint_torques(arm, q, material.density_kg_m3, tip_force_n=target_kg * gravity)
+            if tool_mass_kg:
+                tool_com = transform_point(pose.tool, tool_com_m)
+                holding -= position_jacobian(arm, q, point_world=tool_com).T @ (tool_mass_kg * gravity)
+            twists = -holding / stiffness
+            joints_world = position_jacobian(arm, q) @ twists
+            full = total + joints_world
+            magnitude = math.hypot(*full)
+            if not np.isfinite(twists).all() or not math.isfinite(magnitude):
+                raise ValueError(f"Nonfinite joint compliance response at {pose_name}")
+            combined[pose_name] = dict(twist_rad=twists.tolist(),
+                                       joints_world_m=joints_world.tolist(),
+                                       total_world_m=full.tolist(), magnitude_m=magnitude)
     peak_pose = max(tool_samples, key=lambda key: tool_samples[key]["magnitude_m"])
-    return dict(beam_peaks=peaks, tool_bending=dict(
+    result = dict(beam_peaks=peaks, tool_bending=dict(
         poses=tool_samples, peak_pose=peak_pose, peak_m=tool_samples[peak_pose]["magnitude_m"]))
+    if combined:
+        peak = max(combined, key=lambda key: combined[key]["magnitude_m"])
+        result["tool_with_joint_compliance"] = dict(
+            poses=combined, peak_pose=peak, peak_m=combined[peak]["magnitude_m"])
+    return result
 
 
 def beam_peaks(arm, poses, material, target_kg, tool_mass_kg, tool_com_m):

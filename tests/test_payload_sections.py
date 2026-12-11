@@ -172,3 +172,49 @@ def test_bent_tool_displacements_rotate_with_base_yaw():
         combined = np.array(row["direct_world_m"]) + row["from_rotation_world_m"]
         assert row["total_world_m"] == pytest.approx(combined)
         assert row["magnitude_m"] == pytest.approx(np.linalg.norm(combined))
+
+
+def test_joint_spring_increment_matches_static_virtual_work():
+    # Incrementing just the tip mass by 1 kg on the extended arm. Only J2,
+    # J3 and J5 pitch about Z with nonzero horizontal tool levers.
+    stiffness = [20000, 40000, 30000, 15000, 15000, 10000]
+    reach = SPEC.reach_check_m()
+    levers = [reach, reach - SPEC.upper_arm_m, reach - SPEC.upper_arm_m
+              - SPEC.forearm_m - SPEC.wrist_spacing_m]
+    expected = STANDARD_GRAVITY * sum(r**2 / k for r, k in zip(levers, stiffness[1:3] + stiffness[4:5]))
+    rows = [screen(LIMITS, target_kg=m, **TOOL, joint_stiffness_nm_rad=stiffness,
+                   waypoints={"reach": [0.] * 6})["tool_with_joint_compliance"]["poses"]["reach"]
+            for m in (0., 1.)]
+    delta = [a - b for a, b in zip(rows[1]["joints_world_m"], rows[0]["joints_world_m"])]
+    assert delta == pytest.approx([0., -expected, 0.], abs=1e-13)
+
+
+def test_joint_displacement_matches_forward_pose_difference_and_scaling():
+    import numpy as np
+    from core.assembly import forward_kinematics
+    from projects.manipulator.arm import build_arm
+
+    arm = build_arm()
+    q = [.4, -.3, .6, .5, -.4, .2]
+    stiffness = [20000, 40000, 30000, 15000, 15000, 10000]
+    def model(scale, margin):
+        return screen(LIMITS, **TOOL, margin=margin, waypoints={"spatial": q},
+                      joint_stiffness_nm_rad=[scale * k for k in stiffness],
+                      section_overrides={"forearm": THIN})["candidate"]
+    soft, stiff = model(1, 1), model(2, 1.8)
+    row = soft["tool_with_joint_compliance"]["poses"]["spatial"]
+    twist = np.array(row["twist_rad"])
+    # Independent position derivative along the solved elastic twist.
+    tool_plus = forward_kinematics(arm, q + twist / 2).tool_position()
+    tool_minus = forward_kinematics(arm, q - twist / 2).tool_position()
+    assert tool_plus - tool_minus == pytest.approx(row["joints_world_m"], abs=2e-10)
+    assert np.array(stiff["tool_with_joint_compliance"]["poses"]["spatial"]["joints_world_m"]) == pytest.approx(
+        np.array(row["joints_world_m"]) / 2)
+    bending = soft["tool_bending"]["poses"]["spatial"]["total_world_m"]
+    assert row["total_world_m"] == pytest.approx(np.array(bending) + row["joints_world_m"])
+
+
+@pytest.mark.parametrize("k", [[1]*5, [1]*7, [0]*6, [-1]*6, [nan]*6, [inf]*6])
+def test_joint_compliance_requires_six_positive_finite_values(k):
+    with pytest.raises(ValueError):
+        screen(LIMITS, joint_stiffness_nm_rad=k)

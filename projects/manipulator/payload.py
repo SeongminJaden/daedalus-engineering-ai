@@ -96,7 +96,7 @@ def _parse_sections(rows):
 
 def screen(limits_nm, target_kg=SPEC.payload_kg, margin=SPEC.torque_margin, *,
            tool_mass_kg=0.0, tool_com_m=(0.0, 0.0, 0.0),
-           waypoints=None, interior_samples=0, section_overrides=None):
+           waypoints=None, interior_samples=0, section_overrides=None, joint_stiffness_nm_rad=None):
     """Screen the reference arm and optionally one combination of link sections."""
     sections = starting_sections()
     arm = build_arm(sections)
@@ -112,13 +112,19 @@ def screen(limits_nm, target_kg=SPEC.payload_kg, margin=SPEC.torque_margin, *,
         envelope = static_payload_envelope(
             design, poses, limits, density, margin=margin, target_kg=target_kg,
             tool_mass_kg=tool_mass_kg, tool_com_m=tool_com_m)
-        return dict(link_mass_kg=design.total_mass_kg(density), **asdict(envelope),
-                    target_within_static_limits=envelope.accepts(target_kg))
+        record = dict(link_mass_kg=design.total_mass_kg(density), **asdict(envelope),
+                      target_within_static_limits=envelope.accepts(target_kg))
+        if section_overrides is not None or joint_stiffness_nm_rad is not None:
+            record.update(beam_response(design, poses, material, target_kg, tool_mass_kg, tool_com_m,
+                                        joint_stiffness_nm_rad))
+        return record
 
     analysis = "static gravity at two poses" if len(poses) == 2 else "static gravity at sampled poses"
     report = dict(model=arm.name, analysis=analysis, interior_samples=interior_samples,
                   sample_count=len(poses), tool_mass_kg=tool_mass_kg, tool_com_m=list(tool_com_m),
                   margin=margin, limits_nm=limits, poses_rad=poses)
+    if joint_stiffness_nm_rad is not None:
+        report["joint_stiffness_nm_rad"] = dict(zip(names, joint_stiffness_nm_rad, strict=True))
     if section_overrides is None:
         return {**report, **evaluate(arm)}
 
@@ -126,8 +132,6 @@ def screen(limits_nm, target_kg=SPEC.payload_kg, margin=SPEC.torque_margin, *,
     candidate_arm = build_arm(sections | section_overrides)
     baseline = evaluate(arm)
     candidate = evaluate(candidate_arm)
-    for design, record in ((arm, baseline), (candidate_arm, candidate)):
-        record.update(beam_response(design, poses, material, target_kg, tool_mass_kg, tool_com_m))
     before, after = baseline["max_payload_kg"], candidate["max_payload_kg"]
     required = {row["joint"]: row["required_nm"] for row in baseline["joint_requirements"]}
     return dict(**report, sections=changes, baseline=baseline, candidate=candidate,
@@ -154,12 +158,15 @@ if __name__ == "__main__":
     parser.add_argument("--compare-section", nargs=4, action="append",
                         metavar=("LINK", "HEIGHT_M", "WIDTH_M", "WALL_M"),
                         help="Replace one hollow section in the candidate, repeat for other links")
+    parser.add_argument("--joint-stiffness-nm-rad", nargs=6, type=float, metavar="K",
+                        help="Positive output torsional stiffness in N m/rad for J1 through J6")
     args = parser.parse_args()
     try:
         waypoints = load_waypoints(args.waypoints) if args.waypoints else None
         result = screen(args.limits_nm, args.target_kg, args.margin,
                         waypoints=waypoints, interior_samples=args.interior_samples,
                         section_overrides=_parse_sections(args.compare_section),
+                        joint_stiffness_nm_rad=args.joint_stiffness_nm_rad,
                         tool_mass_kg=args.tool_mass_kg, tool_com_m=args.tool_com_m)
         print(json.dumps(result, indent=2, allow_nan=False))
     except (OSError, ValueError, OverflowError, RecursionError) as exc:
