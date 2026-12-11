@@ -3748,3 +3748,25 @@ export changed the estimates by at most 0.000039 mm². Moving the cavity
 through the outer wall suppressed the inertia calculation as intended.
 For a paired APP export, use the same `--containment` command and retain
 the three moments alongside the signed wall margin.
+
+## Paired material regions — 2026-12-11 KST
+
+The [Optimizer 2.0.16 release notes](https://greneta.ai/changelog/2-0.16)
+describe region-specific alpha handling. The entry dates to March 23,
+before WEB job 390. The WEB build used for that job remains unidentified.
+All seven reports still showed New and no reply. The balance was 73.
+
+For APP control `alpha-target-002`, run
+`python scripts/prepare_alpha_target.py paired.glb --mode PAIRED`.
+The two halves contain byte-identical embedded PNGs with distinct material
+indices. The lower half uses MASK and the upper half OPAQUE. The original
+single-panel modes reproduced their prior digests. The paired GLB measured
+1,804 bytes with SHA-256
+`edfccd59f50c9882c508643bd53bf82146e070e90ed5504fff86fb88d5376c66`.
+
+With the same Ubuntu Cycles camera as job 390, the four upper-band means
+were all 1.000. Lower-band means were 0.000, 0.499, 0.503 and 1.000 in
+16 × 32 pixel windows centred at x = 32, 64, 96 and 128, y = 112.
+The upper row used y = 48. Compare the leftmost bands on an eligible APP
+export to test whether the two regions remain distinct. The camera's
+intermediate values reflect partial coverage. This was a local simulation.
