@@ -227,3 +227,24 @@ between every adjacent pair whose two points lie in the retained interval.
 Both trimmed source intervals measured 3.000 mm to three decimals. Use
 `--x-span-m 0.005 1.145` to reproduce the 5 mm trim.
 [Paired interior measurements](workcell-web-400-cable-interior.json)
+
+### Approach clearance for individual bushings in job 400
+
+For each of the 36 source bushing axes, we swept a circular outer envelope
+vertically through y = 0.760 to 0.840 m. Its centre stayed fixed in XZ.
+The target bushing was excluded to measure the room available around it.
+We measured the nearest surface of all remaining parts in the slab,
+including other bushings and the tray walls. In an analytic control, moving
+a straight wall outward by 6 mm increased its limiting radius from 40 to
+46 mm. This screen covers surrounding obstacles during approach. Finger
+opening, target contact, loads and the subsequent lift require other checks.
+
+A 43.9 mm outer radius cleared the surrounding geometry at all 36 sites
+in both meshes. The smallest available radius fell from 43.99997 mm
+to 43.96222 mm. A 50 mm radius cleared only the central site in each tray
+in both files. Thus optimization changed the available margin but preserved
+these two envelope classifications. This test uses the complete swept
+slab, independently of the selected tray-rim section planes.
+[Per-site obstacle and closest point](workcell-web-400-pick-clearance.json).
+
+To reproduce, run `python -m scripts.measure_workcell_pick_clearance SOURCE.glb EXPORT.glb`.

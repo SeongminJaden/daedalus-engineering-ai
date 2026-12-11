@@ -4487,3 +4487,41 @@ controls, translating one jacket inward by 1 mm and widening it by 2 mm
 each reduced the gap by 1 mm, through different terms. The archived WEB
 job supplied both files. Ten reports remained New with no replies and the
 balance was 58 credits.
+
+## Centred gripper envelope at the four bin rims in WEB job 400
+
+At Y = 790, 805 and 820 mm we cut the complete workcell above the bushing
+tops (nominally 787 mm) and below the upper rim (826 mm). We fixed the
+vertical gripper axis at each source bin centre and aligned a square
+cross-section with X and Z. Its side at first contact is twice the least
+Chebyshev distance from the centre to any surface segment in that section.
+This includes potential off-axis corner obstructions. All dimensions below
+are in millimetres. Bin indices increase with X.
+
+| Bin | WEB centre-line X width | WEB centre-line Z width | Source square side at contact | WEB square side at contact |
+| --- | ---: | ---: | ---: | ---: |
+| 0 | 227.9357 | 227.9358 | 228.0000 | 227.9244 |
+| 1 | 228.0163 | 227.9358 | 228.0000 | 227.9348 |
+| 2 | 228.0163 | 227.9358 | 228.0000 | 227.9348 |
+| 3 | 228.0163 | 227.9358 | 228.0000 | 227.9348 |
+
+Each row gave the same values to the precision shown at all three heights.
+A hypothetical 227.930 mm square clears the three source sections of every
+bin. In the export it crosses the measured section boundary in bin 0 and
+clears those for bins 1–3. This threshold illustrates the measured changes
+of 0.065–0.076 mm in total side length. These source-centred slices leave
+intermediate heights, entry from above the lip, lateral recentering, yaw,
+manufacturing tolerance and gripper compliance unmeasured.
+
+Run `python -m scripts.measure_bin_rim_access SOURCE.glb EXPORT.glb`.
+The [rim record](workcell-web-400-bin-rims.json) contains both digests and
+contact coordinates for all 24 sections. A shifted rectangular rim kept
+its centre-line widths and reduced the centred square from 200 to 192 mm.
+A diagonal obstruction reduced a 200 mm square to 120 mm without changing
+either centre-line width. Independent segment-wise linear programs reproduced
+all 24 first-contact side lengths within 1e-7 mm. No WEB credits were used.
+
+A full-height obstacle check around individual targets retained all 36
+approach sites at a 43.9 mm gripper radius in both meshes. The tightest
+returned radius was 43.96222 mm. [Sweep and controls](pai-2-compression.md#approach-clearance-for-individual-bushings-in-job-400).
+My Page showed ten New reports, empty replies and 58 credits.
