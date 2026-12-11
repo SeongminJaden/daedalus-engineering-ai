@@ -1,0 +1,104 @@
+{
+  "sha256": {
+    "isolated-bushing-415-source.glb": "6545ebe344f24aa4ec8674245e9aa051c92cdf354dd0d0783d65c48933ab528c",
+    "decoded.glb": "37e6db59740c0376ad0824230ffd6ae00113530ef4f37d8edb8c2a03b02629cb",
+    "bushing-3-0_glb.low.glb": "f414247eaa6b58f8415fde64ed9ca04a45fd71b4906f7d2bf777d34f67de7ebb"
+  },
+  "pin_diameter_mm": 19.96,
+  "axis_xz_m": [
+    0.8,
+    -0.55
+  ],
+  "results": {
+    "source": {
+      "triangles": 3072,
+      "bore_radius_mm_by_y_m": {
+        "0.749": 9.996957879139975,
+        "0.766": 9.996957879139993,
+        "0.784": 9.996957879139982
+      },
+      "minimum_sampled_clearance_um": 16.957879139974708,
+      "translated_axis": {
+        "pin_outcome": "admitted",
+        "feasible_radius_mm": 9.99696721837558,
+        "upper_radius_mm": 9.996967218375634,
+        "feasible_offset_xz_mm": [
+          1.0733832075799103e-05,
+          -1.0733832075799104e-05
+        ]
+      }
+    },
+    "profile_814": {
+      "triangles": 814,
+      "bore_radius_mm_by_y_m": {
+        "0.749": 9.95182521387722,
+        "0.766": 9.95182521387728,
+        "0.784": 9.951825213877237
+      },
+      "minimum_sampled_clearance_um": -28.174786122781015,
+      "translated_axis": {
+        "pin_outcome": "excluded",
+        "feasible_radius_mm": 9.951831761674208,
+        "upper_radius_mm": 9.951831761674264,
+        "feasible_offset_xz_mm": [
+          2.009422838441454e-06,
+          -7.673278086551193e-06
+        ]
+      }
+    },
+    "profile_2638": {
+      "triangles": 2638,
+      "bore_radius_mm_by_y_m": {
+        "0.749": 9.987927729102282,
+        "0.766": 9.98792772910227,
+        "0.784": 9.987927729102331
+      },
+      "minimum_sampled_clearance_um": 7.927729102268799,
+      "translated_axis": {
+        "pin_outcome": "admitted",
+        "feasible_radius_mm": 9.98793828657789,
+        "upper_radius_mm": 9.987938286577966,
+        "feasible_offset_xz_mm": [
+          1.001209258355323e-05,
+          -8.77289592866158e-06
+        ]
+      }
+    },
+    "job_400": {
+      "triangles": 814,
+      "bore_radius_mm_by_y_m": {
+        "0.749": 9.776064251928984,
+        "0.766": 9.81275183647544,
+        "0.784": 9.742474008669754
+      },
+      "minimum_sampled_clearance_um": -237.5259913302461,
+      "translated_axis": {
+        "pin_outcome": "excluded",
+        "feasible_radius_mm": 9.76308892705267,
+        "upper_radius_mm": 9.763088927052705,
+        "feasible_offset_xz_mm": [
+          0.014452119946136658,
+          0.02696211744488604
+        ]
+      }
+    },
+    "job_415": {
+      "triangles": 2638,
+      "bore_radius_mm_by_y_m": {
+        "0.749": 9.963383404909308,
+        "0.766": 9.963383404909308,
+        "0.784": 9.957140991427806
+      },
+      "minimum_sampled_clearance_um": -22.85900857219403,
+      "translated_axis": {
+        "pin_outcome": "excluded",
+        "feasible_radius_mm": 9.96063946690739,
+        "upper_radius_mm": 9.960730404643776,
+        "feasible_offset_xz_mm": [
+          -0.0018078667347495312,
+          -0.0050757352028865475
+        ]
+      }
+    }
+  }
+}

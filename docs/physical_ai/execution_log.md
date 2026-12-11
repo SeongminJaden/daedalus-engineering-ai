@@ -6738,3 +6738,20 @@ With 1.2 mm walls on both links and the 21 kg extended pose, preserving
 20% unused output rating requires 204.78729 N·m at the shoulder and
 138.24001 N·m at the elbow. The static demand already includes the
 1.3 torque factor. [Rating formula and replay](../../core/assembly/README.md#joint-output-rating-needed-for-a-specified-unused-fraction).
+
+### WEB jobs 400 and 415 · lateral registration limit for the pin
+
+Across the three sampled sections the largest vertical pin diameter
+available after lateral adjustment was below 19.526179 mm in job 400
+and 19.921461 mm in job 415. Both exclude the 19.96 mm pin. The source
+admitted 19.993934 mm. Re-slicing at the two reported service witness
+centers reproduced their lower bounds. The dashboard showed thirteen New
+reports, no replies and 43 credits. [Method and bounds](pai-2-compression.md#can-lateral-registration-recover-the-1996-mm-pin).
+
+### Robot design · common holding rating across eligible wall options
+
+With a 1.38 kg link budget, three stock pairs qualified. A common actuator
+set covering those three at 21 kg and 20% unused static rating needs
+204.74429 N·m at the shoulder and 138.24001 N·m at the elbow. The
+governing 1.0 / 1.2 mm stock does not lie on the structural frontier.
+[Design case](../../core/assembly/README.md#one-set-of-joint-ratings-for-all-eligible-stock).

@@ -3078,3 +3078,22 @@ Leaving 20% of the output rating unused requires **204.78729 N·m**,
 or **24.78729 N·m** above the configured 180 N·m. The elbow requires
 **138.24001 N·m**, or **16.69001 N·m** above 121.55 N·m. A modeled
 zero-demand axis needs no additional capacity for this static load case.
+
+#### One set of joint ratings for all eligible stock
+
+`--holding-rating-reserve` also emits `common_holding_ratings_all_eligible`.
+For each joint it gives the largest required rating across every stock pair
+passing the active selection gates, including the mass budget and requested
+structural headroom. Each joint records one governing nominal stock pair
+and its own load, pose and wall-endpoint witness. Exact stock ties use the
+first pair in ascending upper and forearm gauge order. An empty eligible set
+has a stock count of zero and no joint ratings.
+
+Add `--link-mass-budget-kg 1.38` to the preceding 20% joint reserve example.
+Three of the four stock pairs qualify. The 1.0 / 1.2 mm pair, dominated on
+the mass–structural-headroom frontier, governs the common shoulder and elbow
+ratings. At the 21 kg extended pose with nominal walls, it needs **204.74429
+N·m** shoulder and **138.24001 N·m** elbow rating. The heavier 1.2 / 1.2 mm
+pair appears as an over-budget frontier alternative and is excluded from
+these common ratings. Frontier-only peak comparisons would therefore use
+a different set of geometries.

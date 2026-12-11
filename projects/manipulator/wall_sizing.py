@@ -328,38 +328,42 @@ def _mass_frontier(points, cost):
     return frontier
 
 
-def _frontier_holding_torques(frontier, rows, target, reserve, ratings, holding_rating_reserve=None):
+def _stock_holding_requirements(stock, target, reserve, ratings, holding_rating_reserve):
+    peaks = {}
+    for case, mass, endpoint, actual in _load_endpoints(stock, target, reserve, None):
+        for req in actual["joint_requirements"]:
+            joint = req["joint"]
+            if joint not in peaks or req["required_nm"] > peaks[joint]["required_nm"]:
+                peaks[joint] = dict(required_nm=req["required_nm"], spare_nm=req["spare_nm"],
+                                    witness=dict(load_case=case, payload_kg=mass, endpoint=endpoint,
+                                                 pose=req["limiting_pose"]))
+    for joint, entry in peaks.items():
+        entry["rating_nm"] = ratings[joint]
+        entry["utilization"] = entry["required_nm"] / ratings[joint]
+        if holding_rating_reserve is not None:
+            minimum = Fraction(entry["required_nm"]) / (1 - Fraction(holding_rating_reserve))
+            try:
+                rating = float(minimum)
+            except OverflowError as exc:
+                raise ValueError("Required holding rating exceeds the finite numeric range") from exc
+            if rating < minimum:
+                rating = math.nextafter(rating, math.inf)
+            if not math.isfinite(rating):
+                raise ValueError("Required holding rating exceeds the finite numeric range")
+            entry["minimum_rating_for_reserve_nm"] = rating
+            entry["additional_rating_nm"] = max(0., rating-ratings[joint])
+    return peaks
+
+
+def _frontier_holding_torques(frontier, requirements):
     """Compare margin-adjusted peak holding requirements against the lightest frontier stock."""
-    lookup = {(r["upper_wall_m"], r["forearm_wall_m"]):r for r in rows}
     reference = None
     for point in frontier:
-        stock = lookup[point["upper_wall_m"], point["forearm_wall_m"]]
-        peaks = {}
-        for case, mass, endpoint, actual in _load_endpoints(stock, target, reserve, None):
-            for req in actual["joint_requirements"]:
-                joint = req["joint"]
-                if joint not in peaks or req["required_nm"] > peaks[joint]["required_nm"]:
-                    peaks[joint] = dict(required_nm=req["required_nm"], spare_nm=req["spare_nm"],
-                                        witness=dict(load_case=case, payload_kg=mass, endpoint=endpoint,
-                                                     pose=req["limiting_pose"]))
+        peaks = {j: dict(v) for j, v in requirements[point["upper_wall_m"], point["forearm_wall_m"]].items()}
         if reference is None:
             reference = peaks
         for joint, entry in peaks.items():
             entry["delta_vs_lightest_nm"] = entry["required_nm"] - reference[joint]["required_nm"]
-            entry["rating_nm"] = ratings[joint]
-            entry["utilization"] = entry["required_nm"] / ratings[joint]
-            if holding_rating_reserve is not None:
-                minimum = Fraction(entry["required_nm"]) / (1 - Fraction(holding_rating_reserve))
-                try:
-                    rating = float(minimum)
-                except OverflowError as exc:
-                    raise ValueError("Required holding rating exceeds the finite numeric range") from exc
-                if rating < minimum:
-                    rating = math.nextafter(rating, math.inf)
-                if not math.isfinite(rating):
-                    raise ValueError("Required holding rating exceeds the finite numeric range")
-                entry["minimum_rating_for_reserve_nm"] = rating
-                entry["additional_rating_nm"] = max(0., rating-ratings[joint])
         peak = max(entry["utilization"] for entry in peaks.values())
         point["peak_holding_utilization"] = peak
         point["governing_holding_joints"] = [joint for joint, entry in peaks.items() if entry["utilization"] == peak]
@@ -949,10 +953,20 @@ def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, 
                                  meets_required_headroom=point["minimum_fractional_headroom"] >= min_stress_displacement_headroom))
     report["mass_common_headroom_frontier"] = _mass_frontier(alternatives, lambda p: -p["minimum_fractional_headroom"])
     if compare_frontier_torques:
-        _frontier_holding_torques(report["mass_common_headroom_frontier"], rows, target_kg, required_reserve_kg,
-                                 report["torque_limits_nm"], holding_rating_reserve)
+        frontier_gauges = {(p["upper_wall_m"], p["forearm_wall_m"]) for p in report["mass_common_headroom_frontier"]}
+        needed = frontier_gauges | set(qualified) if holding_rating_reserve is not None else frontier_gauges
+        requirements = {(r["upper_wall_m"], r["forearm_wall_m"]): _stock_holding_requirements(
+                r, target_kg, required_reserve_kg, report["torque_limits_nm"], holding_rating_reserve)
+                for r in rows if (r["upper_wall_m"], r["forearm_wall_m"]) in needed}
+        _frontier_holding_torques(report["mass_common_headroom_frontier"], requirements)
         if holding_rating_reserve is not None:
             report["holding_rating_reserve"] = holding_rating_reserve
+            joints = {}
+            for gauge in sorted(qualified):
+                for joint, entry in requirements[gauge].items():
+                    if joint not in joints or entry["required_nm"] > joints[joint]["required_nm"]:
+                        joints[joint] = dict(**entry, nominal_upper_wall_m=gauge[0], nominal_forearm_wall_m=gauge[1])
+            report["common_holding_ratings_all_eligible"] = dict(stock_count=len(qualified), joints=joints)
     report["mass_common_headroom_upgrades"] = _frontier_upgrades(report["mass_common_headroom_frontier"])
     if best is None:
         misses = []

@@ -1215,3 +1215,24 @@ def test_static_rating_reserve_inverts_factored_demand_including_zero_and_replay
 def test_invalid_holding_rating_reserve(reserve):
     with pytest.raises(ValueError,match="Holding rating reserve"):
         select_walls([.001],[.001],1e8,.001,[1000]*6,holding_rating_reserve=reserve)
+
+
+def test_common_holding_rating_can_be_governed_by_dominated_eligible_stock():
+    opts = dict(upper_walls_m=[.001,.0012],forearm_walls_m=[.001,.0012],stress_limit_pa=21e6,
+                tool_limit_m=.001,limits_nm=[50,180,121.55,50,60,50],waypoints={"extended":[0]*6},
+                target_kg=20.,required_reserve_kg=1.,wall_undersize_m=(.0001,.0001),
+                holding_rating_reserve=.2,link_mass_budget_kg=1.38)
+    r = select_walls(**opts)
+    common = r["common_holding_ratings_all_eligible"]
+    assert common["stock_count"] == 3
+    gauges = {(p["upper_wall_m"],p["forearm_wall_m"]) for p in r["mass_common_headroom_frontier"]}
+    assert (.001,.0012) not in gauges and (.0012,.0012) in gauges
+    replay = select_walls(**(opts | dict(upper_walls_m=[.001],forearm_walls_m=[.0012],report_holding_torques=True)))
+    signed = replay["selected"]["reserve_case"]["endpoints"]["nominal"]["holding_torques_nm"]["extended"]
+    for j in ["j2_shoulder","j3_elbow"]:
+        e = common["joints"][j]
+        assert (e["nominal_upper_wall_m"],e["nominal_forearm_wall_m"]) == (.001,.0012)
+        assert e["witness"] == dict(load_case="reserve",payload_kg=21.,endpoint="nominal",pose="extended")
+        assert e["minimum_rating_for_reserve_nm"] == pytest.approx(abs(signed[j])*r["torque_margin"]/.8)
+    empty = select_walls(**(opts | {"min_stress_displacement_headroom":.1}))
+    assert empty["mass_common_headroom_frontier"] and empty["common_holding_ratings_all_eligible"] == dict(stock_count=0,joints={})

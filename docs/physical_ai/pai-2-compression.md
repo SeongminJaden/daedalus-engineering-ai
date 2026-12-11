@@ -1096,3 +1096,27 @@ only those three sections; insertion over the full stroke was not tested.
 python -m scripts.compare_bushing_profile_clearance docs/physical_ai/isolated-bushing-415-source.glb \
   artifacts/beta/complex-workcell-001/decoded.glb artifacts/beta/bushing-control-001/bushing-3-0_glb.low.glb
 ```
+
+### Can lateral registration recover the 19.96 mm pin?
+
+Keep the pin vertical and allow one common XZ offset at the same three
+heights. A convex relaxation bounds the largest possible radius from
+above. We checked candidate centers against the original contour segments
+and refined loose bounds by testing intermediate radii. The witness offset
+for each feasible lower bound can be replayed directly on the sections.
+
+| Geometry | Diameter admitted at a witness center | Upper bound on diameter |
+| --- | ---: | ---: |
+| Source | 19.993934 mm | <19.993935 mm |
+| Local profile, 814 triangles | 19.903663 mm | <19.903664 mm |
+| Local profile, 2,638 triangles | 19.975876 mm | <19.975877 mm |
+| Job 400 workcell | 19.526177 mm | <19.526179 mm |
+| Job 415 isolated | 19.921278 mm | <19.921461 mm |
+
+The job 415 mesh therefore excludes the 19.96 mm pin even with lateral
+registration. The interval for its largest sampled diameter is under
+0.000183 mm wide. The source and the 2,638-triangle profile control admit
+the pin at these sections. Tilted insertion, elastic compliance and
+behavior between sampled heights are outside this test.
+[Bounds, witness centers and hashes](bushing-web-415-recenter.json).
+Reproduce with the preceding command and append `--recenter`.
