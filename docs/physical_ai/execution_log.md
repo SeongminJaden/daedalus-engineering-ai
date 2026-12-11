@@ -3635,3 +3635,12 @@ The README now indexes nine synthetic WEB comparisons. We recomputed
 GLB digests matched the job records. We verified the nine table entries,
 their local links and the generated Pages files against the site template.
 The next service check is the organizer response to the outstanding reports.
+
+## Public evidence availability — 2026-12-11 KST
+
+The deployed [project page](https://seongminjaden.github.io/daedalus-engineering-ai/)
+displayed the nine-case WEB summary. All nine measurement JSON files and
+the job 390 camera figure returned HTTP 200 from GitHub Pages and matched
+the local files byte for byte at revision `f8758fa`. The authenticated
+report view timed out during this check. Recheck replies before scheduling
+any repeat run. No service job was submitted.
