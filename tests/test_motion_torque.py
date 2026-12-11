@@ -132,7 +132,7 @@ def test_round_trip_rms_integrates_squared_torque_and_weights_distinct_dwells():
     # Each 2 s leg has sampled torque 1, 3, 2 N·m. Trapezoidal integral
     # of its square is (1+9)/2 + (9+4)/2 = 11.5 N²·m²·s.
     move = np.array([[1.], [3.], [2.]])
-    result, period = _cycle_rms(np.array([0., .5, 1.]), move, move[::-1], move[0], move[-1], 2., [3., 5.])
+    result, period = _cycle_rms(np.array([0., .5, 1.]), move, move[::-1], move[0], move[-1], 2., 2., [3., 5.])
     assert period == 12.
     assert result[0] == pytest.approx(np.sqrt((2*11.5 + 3*1 + 5*4)/12))
 
@@ -195,3 +195,33 @@ def test_different_return_mass_replays_leg_and_holds_next_departure_load(outboun
 def test_invalid_return_mass(mass):
     with pytest.raises(ValueError, match="return payload"):
         motion_screen(START, END, 1., RATINGS, return_payload_kg=mass)
+
+
+@pytest.mark.parametrize("return_s,ok", [(1., False), (2., True)])
+def test_unequal_leg_cycle_matches_separate_reverse_motion_and_integral(return_s, ok):
+    outbound_s, ds, de = 1.5, .5, 1.
+    speeds = [2, 1, 2, 2, 2, 2]
+    report = motion_screen(START, END, outbound_s, RATINGS, return_duration_s=return_s,
+                           return_payload_kg=0., continuous_limits_nm=RATINGS,
+                           speed_limits_rad_s=speeds, endpoint_dwells_s=(ds, de))
+    reverse = motion_screen(END, START, return_s, RATINGS, payload_kg=0., speed_limits_rad_s=speeds)
+    cycle = report["cycle"]
+    assert cycle["period_s"] == outbound_s + return_s + ds + de
+    assert cycle["outbound_speed_passes"] and cycle["outbound_peak_passes"]
+    assert cycle["return_peak_passes"] and cycle["continuous_passes"]
+    assert cycle["return_speed_passes"] is ok and cycle["passes"] is ok
+    for name, row in report["joints"].items():
+        back = reverse["joints"][name]
+        assert row["return_peak_required_nm"] == pytest.approx(back["moving_required_nm"])
+        assert row["return_peak_speed_rad_s"] == pytest.approx(back["peak_speed_rad_s"])
+        if row["return_peak_required_nm"]:
+            assert row["return_peak_time_s"] == pytest.approx(back["moving_peak_time_s"])
+        energy = (outbound_s * row["moving_rms_nm"]**2 + return_s * back["moving_rms_nm"]**2
+                  + ds * row["start_dwell_holding_nm"]**2 + de * row["end_dwell_holding_nm"]**2)
+        assert row["cycle_rms_nm"] == pytest.approx(np.sqrt(energy / cycle["period_s"]))
+
+
+@pytest.mark.parametrize("duration", [0., -1., float("nan"), float("inf")])
+def test_invalid_return_duration(duration):
+    with pytest.raises(ValueError, match="return duration"):
+        motion_screen(START, END, 1., RATINGS, return_duration_s=duration)

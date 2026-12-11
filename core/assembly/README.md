@@ -539,3 +539,21 @@ The signed start and end shoulder holding torques in the 3 / 0 case are
 squared torque to cycle RMS. `cycle.passes` checks peak torque on both
 legs plus any supplied speed and continuous ratings. The top-level move
 and duration interval fields describe the outbound leg.
+
+#### Different travel times for delivery and return
+
+Keep the 3 kg outbound leg at 1.5 s, both endpoint dwells at 0.5 / 1.0 s,
+and the empty return load. Add `--return-duration-s 1.0` or
+`--return-duration-s 2.0` to change only the return travel time. Without
+this option both legs use `--duration-s`.
+
+| Empty return (s) | Period (s) | Shoulder return peak incl. margin (N·m) | Shoulder return speed (rad/s) | Shoulder cycle RMS incl. margin (N·m) | Result |
+| ---: | ---: | ---: | ---: | ---: | --- |
+| 1.0 | 4.0 | 5.171 | 1.500 | 18.763 | Return exceeds 1 rad/s rating |
+| 2.0 | 5.0 | 4.663 | 0.750 | 16.895 | Pass |
+
+The inertial torque scales with the inverse square of each leg's own
+duration. Peak speed scales with its inverse. Each leg's mean squared
+torque receives its actual travel time as its integration weight, while
+the two dwell times retain their separate endpoint holding loads.
+Return peak timestamps are seconds from the start of the return leg.
