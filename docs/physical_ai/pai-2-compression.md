@@ -23,6 +23,39 @@ Connect compression ratio, processing cost, geometric error and functional loss 
 - [ ] Separate cold loading, optimization time, decoding, runtime RAM/VRAM, rendering and physics steps. Fewer transfer bytes do not necessarily mean less runtime VRAM.
 - [ ] Include original-to-original null tests, a unit-error positive control and a tessellation-only control. Do not submit filename or material-label duplicates as separate contributions.
 
+## Sectional clearance in world coordinates
+
+The [section evaluator](../../core/section_clearance.py) applies scene
+transforms, intersects the mesh with an axis-aligned plane and clips the
+resulting line segments to a rectangular window. It projects the clipped
+segments onto the requested axis and merges intervals separated by at most
+10 nm by default. The first two window values bound the projection axis.
+The last two bound the remaining in-plane axis. All distances are in metres.
+
+For the [synthetic workcell](execution_log.md#complex-workcell-camera-baseline--2026-12-11-kst),
+run the same two commands on each representation.
+
+```sh
+python -m core.section_clearance workcell.glb --plane z --at -0.20 --project x --window -0.03 1.18 0.75 0.81
+python -m core.section_clearance workcell.glb --plane x --at 0.575 --project z --window 0.03 0.11 0.743 0.775
+```
+
+Python callers can pass a loaded trimesh scene to
+`measure(scene, plane="z", at=-0.20, project="x", window=[-0.03, 1.18, 0.75, 0.81])`.
+The commands report the file SHA-256, measurement coordinates, interval
+endpoints, widths and interior gaps. The minimum gap is null for fewer than
+two intervals. A projection can merge overlapping profiles. Compare counts
+and individual gaps as well as the minimum. Keep each profile inside the
+window and place the section away from coplanar faces. These surface
+measurements describe one station along the assembly.
+
+The stored workcell yielded 24 roller intervals with 23 gaps of 10 mm
+and eight cable intervals with seven gaps of 3 mm, within 0.0001 mm.
+In a local control, we removed the fifth roller and displaced cable 3 by
++2 mm along Z, then merged all geometry into one mesh and re-exported it.
+The roller count fell to 23 and the largest opening grew to 60 mm. The
+eight cable profiles remained separate with adjacent gaps of 1 and 5 mm.
+
 ## Paired marker evaluation
 
 The standard-library [marker evaluator](../../core/fiducial.py) accepts
