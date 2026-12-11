@@ -43,11 +43,20 @@ def entry_bracket(triangles, axis, radius_mm=9.8, top=.790, bottom=.747, toleran
     return [1000 * lo, 1000 * hi]
 
 
-def compare(directory):
+def axis_margin(triangles, axis, index):
+    nearest = face_clearance(triangles, axis, .747, .790)
+    radius = nearest["radius_mm"]
+    return dict(index=index, axis_xz_m=axis.tolist(), limiting_point_m=nearest["witness_xyz_m"],
+                nominal_contact_diameter_mm=2 * radius, clearance_at_error_limit_mm=radius - 9.6 - .1)
+
+
+def compare(directory, axis_error=False):
     manifest = json.loads((directory / "manifest.json").read_text())
     axes = np.array(manifest["anchors"]["bushing"]["bounds_centers_m"])[:, [0, 2]]
     result = dict(job=400, gauge_diameter_mm=19.6, start_y_m=.790, stop_y_m=.747,
                   axes_xz_m=axes.tolist())
+    if axis_error:
+        result = dict(job=400, slab_y_m=[.747, .790], gauge_diameter_mm=19.2, axis_error_disk_radius_mm=.1)
     for key, file in (("source", "workcell.glb"), ("export", "workcell_glb.low.glb")):
         path = directory / file
         digest = hashlib.sha256(path.read_bytes()).hexdigest()
@@ -55,12 +64,17 @@ def compare(directory):
             raise ValueError("Source differs from workcell manifest")
         mesh = trimesh.load_scene(path, process=False).to_mesh()
         triangles = mesh.triangles
-        result[key] = dict(sha256=digest, contact_travel_brackets_mm=[
-            entry_bracket(triangles, axis) for axis in axes])
+        if axis_error:
+            result[key] = dict(sha256=digest, sites=[axis_margin(triangles, a, i) for i, a in enumerate(axes)])
+        else:
+            result[key] = dict(sha256=digest, contact_travel_brackets_mm=[
+                entry_bracket(triangles, axis) for axis in axes])
     return result
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", type=Path)
-    print(json.dumps(compare(parser.parse_args().directory), indent=2, allow_nan=False))
+    parser.add_argument("--axis-error", action="store_true", help="Screen a 19.2 mm gauge with 0.1 mm radial axis error")
+    args = parser.parse_args()
+    print(json.dumps(compare(args.directory, args.axis_error), indent=2, allow_nan=False))

@@ -4720,3 +4720,25 @@ a tangent to the gauge footprint. No contact force was modeled.
 Run `python -m scripts.measure_bushing_entry_depth artifacts/beta/complex-workcell-001`.
 [All 36 travel brackets and input digests](workcell-web-400-entry-depth.json).
 No WEB job or credit charge occurred. The previous verified balance was 58.
+
+### Job 400 · placement tolerance for a smaller bushing gauge
+
+For a 19.2 mm diameter upright gauge, we allowed a constant horizontal
+axis error anywhere in a disk of radius 0.1 mm. The union of tool footprints
+is a disk of radius 9.7 mm on the nominal axis. The minimum radial distance
+to a mesh triangle in the approach slab (Y = 747–790 mm) therefore gives
+a direct clearance test throughout the continuous offset range.
+
+All 36 source sites cleared the gauge. On the WEB export, 35 sites cleared
+at the exact nominal centre and 21 cleared throughout the error disk. At
+each of the 72 source/export sites we also shifted the axis by 0.1 mm
+towards the limiting triangle point and independently checked the original
+19.2 mm gauge with the first-contact travel routine. All classifications
+agreed. The smallest nominal contact diameter across sites was 19.99391 mm
+in the source and 19.16348 mm in the export. Tool tilt, deformation and
+location-dependent offsets during the descent were outside this test.
+
+Run `python -m scripts.measure_bushing_entry_depth artifacts/beta/complex-workcell-001 --axis-error`.
+[Per-site clearance margins and limiting points](workcell-web-400-axis-error.json).
+No new service run or credit charge occurred. My Page could not be refreshed
+while Chrome was being used. Last confirmed balance was 58 credits.
