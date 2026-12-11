@@ -138,3 +138,15 @@ def test_missing_bottom_passes_three_silhouettes_but_fails_shell_check(tmp_path)
         assert report["candidate"]["shell_volumes"]["signed_mm3"] == []
         if plane == "xz":
             assert report["source"]["square_opening"] == report["candidate"]["square_opening"]
+
+
+def test_convex_mass_proxy_bridges_the_gap_between_two_boxes():
+    import numpy as np
+    import trimesh
+    from scripts.measure_tray_components import convex_proxy
+
+    cube = trimesh.creation.box(extents=(.01, .01, .01))
+    vertices = np.vstack([cube.vertices, cube.vertices + [.02, 0, 0]])
+    proxy = convex_proxy(vertices)
+    assert proxy["volume_mm3"] == pytest.approx(3000)
+    assert proxy["centroid_mm"] == pytest.approx([10, 0, 0], abs=1e-9)

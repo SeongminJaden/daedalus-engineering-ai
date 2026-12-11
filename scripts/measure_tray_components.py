@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 
 import numpy as np
+import trimesh
 from scipy.sparse import coo_matrix
 from scipy.sparse.csgraph import connected_components
 from shapely.geometry import Polygon, box
@@ -31,6 +32,13 @@ def connected_patches(mesh):
     return vertices, sorted(patches, key=lambda patch: patch[0].area, reverse=True)
 
 
+def convex_proxy(vertices):
+    """Uniform solid hull of the supplied world-space vertices, in GLB metres."""
+    hull = trimesh.convex.convex_hull(vertices)
+    return dict(volume_mm3=float(hull.volume * 1e9),
+                centroid_mm=(hull.center_mass * 1000).tolist())
+
+
 def inspect(directory):
     evidence = Path(__file__).resolve().parents[1] / "docs/physical_ai/workcell-web-400-tray-seating.json"
     reference = json.loads(evidence.read_text())
@@ -49,6 +57,8 @@ def inspect(directory):
             rows.append(dict(asset=asset, sha256=digest, node=f"bin-{i}", components=len(patches),
                              largest_opening_mm=square_opening(largest)["side_mm"],
                              whole_opening_mm=square_opening(unary_union(patches))["side_mm"],
+                             whole_convex_proxy=convex_proxy(np.unique(mesh.triangles.reshape(-1, 3), axis=0)),
+                             largest_convex_proxy=convex_proxy(vertices[np.unique(largest_faces)]),
                              largest_edge_incidence=incidence(largest_faces),
                              largest_shell_volumes=shell_volumes(vertices, largest_faces),
                              largest_inside_mm2=largest.intersection(nominal).area,

@@ -8,6 +8,22 @@
       "components": 1,
       "largest_opening_mm": 240.00000953674316,
       "whole_opening_mm": 240.00000953674316,
+      "whole_convex_proxy": {
+        "volume_mm3": 345599.00586598605,
+        "centroid_mm": [
+          60.00000424683095,
+          743.0000007152553,
+          -620.0000047683716
+        ]
+      },
+      "largest_convex_proxy": {
+        "volume_mm3": 345599.00586598605,
+        "centroid_mm": [
+          60.00000424683095,
+          743.0000007152553,
+          -620.0000047683716
+        ]
+      },
       "largest_edge_incidence": {
         "single": 0,
         "same_direction_pairs": 0,
@@ -32,6 +48,22 @@
       "components": 1,
       "largest_opening_mm": 240.00000953674316,
       "whole_opening_mm": 240.00000953674316,
+      "whole_convex_proxy": {
+        "volume_mm3": 345598.9897727787,
+        "centroid_mm": [
+          329.99999076128,
+          743.0000007152577,
+          -620.0000047683715
+        ]
+      },
+      "largest_convex_proxy": {
+        "volume_mm3": 345598.9897727787,
+        "centroid_mm": [
+          329.99999076128,
+          743.0000007152577,
+          -620.0000047683715
+        ]
+      },
       "largest_edge_incidence": {
         "single": 0,
         "same_direction_pairs": 0,
@@ -56,6 +88,22 @@
       "components": 1,
       "largest_opening_mm": 240.00003933906555,
       "whole_opening_mm": 240.00003933906555,
+      "whole_convex_proxy": {
+        "volume_mm3": 345599.0541456084,
+        "centroid_mm": [
+          600.0000089406965,
+          743.0000007152549,
+          -620.0000047683714
+        ]
+      },
+      "largest_convex_proxy": {
+        "volume_mm3": 345599.0541456084,
+        "centroid_mm": [
+          600.0000089406965,
+          743.0000007152549,
+          -620.0000047683714
+        ]
+      },
       "largest_edge_incidence": {
         "single": 0,
         "same_direction_pairs": 0,
@@ -80,6 +128,22 @@
       "components": 1,
       "largest_opening_mm": 240.00000953674316,
       "whole_opening_mm": 240.00000953674316,
+      "whole_convex_proxy": {
+        "volume_mm3": 345599.0112303884,
+        "centroid_mm": [
+          870.000004768372,
+          743.0000007152504,
+          -620.0000047683718
+        ]
+      },
+      "largest_convex_proxy": {
+        "volume_mm3": 345599.0112303884,
+        "centroid_mm": [
+          870.000004768372,
+          743.0000007152504,
+          -620.0000047683718
+        ]
+      },
       "largest_edge_incidence": {
         "single": 0,
         "same_direction_pairs": 0,
@@ -104,6 +168,22 @@
       "components": 30,
       "largest_opening_mm": 240.02143740653992,
       "whole_opening_mm": 322.02254234740946,
+      "whole_convex_proxy": {
+        "volume_mm3": 421628.5069702902,
+        "centroid_mm": [
+          68.50488513850996,
+          743.0474881837522,
+          -616.2384372088903
+        ]
+      },
+      "largest_convex_proxy": {
+        "volume_mm3": 348129.6252560178,
+        "centroid_mm": [
+          59.99435111880303,
+          742.9867386817963,
+          -620.0004965066911
+        ]
+      },
       "largest_edge_incidence": {
         "single": 8,
         "same_direction_pairs": 0,
@@ -128,6 +208,22 @@
       "components": 13,
       "largest_opening_mm": 240.02143740653992,
       "whole_opening_mm": 325.03123601903417,
+      "whole_convex_proxy": {
+        "volume_mm3": 421610.0277586264,
+        "centroid_mm": [
+          327.8076290729258,
+          743.0967280191301,
+          -636.8681275552991
+        ]
+      },
+      "largest_convex_proxy": {
+        "volume_mm3": 348129.5928368126,
+        "centroid_mm": [
+          329.98821884393703,
+          742.9867386817875,
+          -620.0004965066911
+        ]
+      },
       "largest_edge_incidence": {
         "single": 9,
         "same_direction_pairs": 0,
@@ -152,6 +248,22 @@
       "components": 13,
       "largest_opening_mm": 240.02143740653992,
       "whole_opening_mm": 264.9984359741211,
+      "whole_convex_proxy": {
+        "volume_mm3": 402771.1740138225,
+        "centroid_mm": [
+          606.0999596139072,
+          743.1822688838978,
+          -615.3812205763234
+        ]
+      },
+      "largest_convex_proxy": {
+        "volume_mm3": 348129.614449616,
+        "centroid_mm": [
+          599.982112646103,
+          742.9867386817913,
+          -620.0004965066912
+        ]
+      },
       "largest_edge_incidence": {
         "single": 14,
         "same_direction_pairs": 0,
@@ -176,6 +288,22 @@
       "components": 11,
       "largest_opening_mm": 240.02143740653992,
       "whole_opening_mm": 338.04555034811744,
+      "whole_convex_proxy": {
+        "volume_mm3": 440897.66068333265,
+        "centroid_mm": [
+          869.2819055476995,
+          743.1155477525238,
+          -633.538825535354
+        ]
+      },
+      "largest_convex_proxy": {
+        "volume_mm3": 348129.5279984022,
+        "centroid_mm": [
+          869.9759840965274,
+          742.9867386817905,
+          -620.0004965066913
+        ]
+      },
       "largest_edge_incidence": {
         "single": 18,
         "same_direction_pairs": 0,

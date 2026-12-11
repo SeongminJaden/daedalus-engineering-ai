@@ -443,6 +443,29 @@ closed shell disappeared. Reproduce this control with
 `pytest -q tests/test_tray_node_selection.py -k missing_bottom`.
 It models a potential false pass in a silhouette-only test.
 
+#### Mass assigned from a convex collision proxy
+
+We compared two importer choices under the same uniform-density assumption:
+fill the convex hull of all triangles in the named floor, or fill the hull
+of its largest connected patch by projected area. Each source floor is a
+rectangular solid, so its hull reproduces the closed source volume.
+The table compares each returned proxy with the corresponding source hull.
+
+| Floor | Whole-node mass change | Whole-node centroid shift | Largest-patch mass change | Largest-patch centroid shift |
+| --- | ---: | ---: | ---: | ---: |
+| bin-0 | +22.00% | 9.300 mm | +0.732% | 0.014 mm |
+| bin-1 | +21.99% | 17.010 mm | +0.732% | 0.018 mm |
+| bin-2 | +16.54% | 7.653 mm | +0.732% | 0.022 mm |
+| bin-3 | +27.58% | 13.558 mm | +0.732% | 0.027 mm |
+
+The mass ratio equals the volume ratio because density is held fixed.
+Convex filling bridges empty space between disconnected fragments. This
+can move the center of mass used in a simulated lift even when the intended
+floor remains present. Absolute material mass, real grip forces and the
+optimizer's internal collision representation were not measured.
+Replay with `python -m scripts.measure_tray_components WORKCELL_DIR`.
+[Per-proxy volumes and world-space centroids](workcell-web-400-tray-components.json).
+
 If the isolated case recovers, the [original workcell](workcell-web-400.json)
 tests whether recovery carries over to a mixed scene. Its marker was also
 readable at 24 px in the source, giving five eligible views. Its axle
