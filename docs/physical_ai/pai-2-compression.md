@@ -344,3 +344,19 @@ boundary radius was 5.666 mm and the largest was 6.511 mm. The separately
 decoded WEB geometry gave the same extrema. An optimizer change can thus
 restore the count of visible pins while leaving a dimensional error.
 [Per-pin extrema, asset hashes and bank results](workcell-web-400-pin-radial-band.json).
+
+To distinguish a displaced axis from an out-of-band shape, add
+`--check-translation`. This asks whether one lateral shift of the inspection
+axis can satisfy all three sections of a given pin while keeping the axis
+parallel to Z. It checks boundary distances directly at a candidate centre.
+An impossibility result requires section vertices whose separation exceeds
+the permitted diameter, or an acute triangle whose circumradius exceeds the
+permitted outer radius. A failed search alone is inconclusive.
+
+Pin 23 on the negative-Z bank met the 5.75–6.25 mm band after shifting the
+inspection axis −0.15805 mm in X and −0.06586 mm in Y. Its boundary radii
+then ranged from 5.75443 to 6.24741 mm. Pins 12, 13 and 17 could not meet
+the outer bound at any common lateral shift. Their projected vertices
+required outer radii of at least 6.27191, 6.29763 and 6.37030 mm,
+respectively (rounded down). These tests cover the observed planes only.
+[Witness coordinates and source control](workcell-web-400-pin-axis-translation.json).

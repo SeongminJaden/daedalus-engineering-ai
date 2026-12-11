@@ -489,12 +489,19 @@ if __name__ == "__main__":
                         help="Include the export pose in static catalog selection and save its endpoint checks")
     parser.add_argument("--min-stock-clearance-m", type=float,
                         help="Require each non-adjacent pair to be separated and meet this nominal posed gap")
+    parser.add_argument("--clearance-from-rad", type=float, nargs=6, metavar="ANGLE",
+                        help="Start angles of the linear joint segment ending at the export pose")
+    parser.add_argument("--clearance-samples", type=int, help="2 to 17 clearance samples including both endpoints")
     args = parser.parse_args()
     try:
         if args.waypoints:
             args.waypoints = load_waypoints(args.waypoints)
         export_directory = vars(args).pop("export_selected")
         pose = vars(args).pop("export_pose_rad")
+        start = vars(args).pop("clearance_from_rad")
+        count = vars(args).pop("clearance_samples")
+        if (start is not None or count is not None) and (start is None or pose is None or count is None or not 2 <= count <= 17):
+            parser.error("Sampled clearance requires --clearance-from-rad, --export-pose-rad and 2 to 17 --clearance-samples")
         qualify = vars(args).pop("qualify_export_pose")
         clearance = vars(args).pop("min_stock_clearance_m")
         if clearance is not None and (pose is None or not math.isfinite(clearance) or clearance < 0):
@@ -513,13 +520,14 @@ if __name__ == "__main__":
             try:
                 bundle = export_selected(report["selected"], export_directory, pose_rad=pose,
                                          qualification=report.get("export_pose_qualification"),
-                                         min_stock_clearance_m=clearance)
+                                         min_stock_clearance_m=clearance, clearance_from_rad=start, clearance_samples=count)
             except StockClearanceRejected as exc:
                 report["export_clearance_acceptance"] = exc.assessment
                 print(json.dumps(report, indent=2, allow_nan=False))
                 parser.exit(2, f"{exc}\n")
             if clearance is not None:
-                report["export_clearance_acceptance"] = bundle["posed_assembly"]["stock_clearance"]["acceptance"]
+                key = "stock_clearance" if start is None else "sampled_stock_clearance"
+                report["export_clearance_acceptance"] = bundle["posed_assembly"][key]["acceptance"]
             report["export_directory"] = export_directory
         print(json.dumps(report, indent=2, allow_nan=False))
     except (OSError, ValueError, OverflowError, ModuleNotFoundError) as exc:

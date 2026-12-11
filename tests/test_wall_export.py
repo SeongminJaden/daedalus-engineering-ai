@@ -169,3 +169,36 @@ def test_clearance_gate_rejects_invalid_inputs_before_writing(tmp_path, threshol
     with pytest.raises(ValueError, match="finite nonnegative"):
         export_selected({"passes": True}, tmp_path / "arm", pose_rad=pose, min_stock_clearance_m=threshold)
     assert list(tmp_path.iterdir()) == []
+
+
+def test_sampled_motion_detects_interior_overlap_missed_by_both_endpoints(tmp_path):
+    if find_kernel() is None:
+        pytest.skip("optional CAD kernel required")
+    cmd = [sys.executable, "-m", "projects.manipulator.wall_sizing", "--upper-walls-m", ".004",
+           "--forearm-walls-m", ".003", "--limits-nm", *(["100"]*6), "--stress-limit-pa", "1e8",
+           "--tool-limit-m", ".1", "--export-selected", str(tmp_path / "out"), "--export-pose-rad",
+           "0", "1.4", "-2.2", "0", "0", "0", "--clearance-from-rad", "0", "-2.8", "-2.2", "0", "0", "0",
+           "--min-stock-clearance-m", ".05", "--clearance-samples"]
+    failure = subprocess.run(cmd + ["3"], capture_output=True, text=True)
+    assert failure.returncode == 2 and list(tmp_path.iterdir()) == []
+    assessment = json.loads(failure.stdout)["export_clearance_acceptance"]
+    assert assessment["sample_min_distances_m"] == pytest.approx([.07906253, 0, .07906253])
+    midpoint, = assessment["failed_samples"]
+    assert midpoint["index"] == 1 and midpoint["fraction"] == .5
+    assert midpoint["joints_rad"][1] == pytest.approx(-.7)
+    failed = {tuple(p["links"]): p for p in midpoint["acceptance"]["failed_pairs"]}
+    assert failed["base_column", "forearm"]["status"] == "overlap"
+    assert failed["base_column", "wrist_roll_body"]["distance_m"] == pytest.approx(.007253025647)
+    success = subprocess.run(cmd + ["2"], check=True, capture_output=True, text=True)
+    report = json.loads(success.stdout)["export_clearance_acceptance"]
+    assert report["passes"] and report["sample_count"] == 2
+    handoff = json.loads((tmp_path / "out" / "manifest.json").read_text())
+    assert handoff["posed_assembly"]["sampled_stock_clearance"]["acceptance"] == report
+
+
+@pytest.mark.parametrize("start,count", [([0]*6,1), ([0]*6,18), (None,3), ([0]*6,None), ([9]*6,3)])
+def test_invalid_motion_inputs_leave_no_bundle(tmp_path,start,count):
+    selected = dict(passes=True, upper_wall_m=.004, forearm_wall_m=.003, arm_link_mass_kg=1.950296981538461)
+    with pytest.raises(ValueError, match="clearance|Clearance"):
+        export_selected(selected, tmp_path / "out", pose_rad=[0]*6, clearance_from_rad=start, clearance_samples=count)
+    assert list(tmp_path.iterdir()) == []

@@ -1310,3 +1310,32 @@ the CLI exits with code 2 and prints `export_clearance_acceptance` in its JSON
 report, with failed pairs, witness points and overlap volumes. The bundle stays
 unpublished. On success the same assessment is available in the manifest under
 `posed_assembly.stock_clearance.acceptance`.
+
+#### Sampling clearance along a joint-space segment
+
+```sh
+python -m projects.manipulator.wall_sizing --upper-walls-m .004 --forearm-walls-m .003 \
+  --stress-limit-pa 1e8 --tool-limit-m .1 --limits-nm 100 100 100 100 100 100 \
+  --export-selected output/sampled-arm --clearance-from-rad 0 -2.8 -2.2 0 0 0 \
+  --export-pose-rad 0 1.4 -2.2 0 0 0 --clearance-samples 3 --min-stock-clearance-m .05
+```
+
+The selector evaluates 2 to 17 equally spaced joint configurations, including
+both endpoints. Each intermediate pose is assembled, exported and read back
+before computing non-adjacent solid distances. The reported fractions describe
+linear interpolation of the supplied joint angles in radians. The exported
+assembly represents the final pose.
+
+In this example both endpoints have 79.063 mm of clearance. At the midpoint
+(J2 = −0.7 rad), the base column and forearm intersect with a common volume of
+8098.83 mm³. Three samples reject the requested 50 mm clearance, while two
+samples accept the same segment. A passing sample set applies only to the
+listed configurations. A continuous swept-volume guarantee would require a
+bound on motion between samples or a continuous collision algorithm.
+
+Without a required clearance the manifest retains the observations under
+`posed_assembly.sampled_stock_clearance`. With a required clearance, any
+failing sample prevents publication and the JSON output includes each failed
+sample, joint angles, witness points and the minimum gap at every sample.
+`--qualify-export-pose` applies static loads to the export pose. To check loads
+at other configurations, include those angles in the selection waypoints.

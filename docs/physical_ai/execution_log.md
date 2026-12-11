@@ -5345,3 +5345,24 @@ pairs failed, and the exporter reported the affected pairs and their
 witness points without publishing a bundle. Zero still requires separated
 solids. The condition applies to the rigid stock at the specified pose.
 [Usage and model scope](../../core/assembly/README.md#non-adjacent-stock-clearance-at-the-exported-pose).
+
+### Job 400 · can lateral alignment recover the four out-of-band pins?
+
+Replaying the saved source and export, all 48 source pins met the radial
+band. In the export only negative-Z pin 23 could be recovered by moving
+the inspection axis. Pins 12, 13 and 17 each had projected boundary points
+that no 6.25 mm radius circle could contain, even with free lateral
+alignment. The comparison uses three section planes and a parallel axis.
+[Bounds and positive witness](workcell-web-400-pin-axis-translation.json).
+The eleven WEB reports remained New with empty replies. The balance was
+55 credits and no new job was submitted.
+
+### Robot design · intermediate stock interference along a joint segment
+
+The CAD exporter can now sample linear interpolation in joint angles and
+check all ten non-adjacent rigid-stock pairs at each requested pose. A
+two-endpoint check admitted the example with a 50 mm clearance requirement.
+Adding the midpoint exposed 8098.83 mm³ of overlap between the base column
+and forearm. The exporter rejected the handoff. An unobserved interval
+between samples has no clearance guarantee.
+[Example and command](../../core/assembly/README.md#non-adjacent-stock-clearance-at-the-exported-pose).

@@ -85,7 +85,36 @@ def _posed_step(bundle, arm, q, density, kernel):
                 stock_clearance=stock_clearance(shapes, arm))
 
 
-def export_selected(selected, directory, *, pose_rad=None, qualification=None, min_stock_clearance_m=None):
+def _sample_motion(bundle, arm, start, end, count, density, kernel, end_clearance, required):
+    samples = []
+    with TemporaryDirectory(dir=bundle) as directory:
+        for index, angles in enumerate(np.linspace(start, end, count)):
+            clearance = (end_clearance if index == count-1 else
+                         _posed_step(Path(directory), arm, angles, density, kernel)["stock_clearance"])
+            closest = [p for p in clearance["pairs"] if p["links"] in clearance["closest_pairs"]]
+            sample = dict(index=index, fraction=index/(count-1), joints_rad=angles.tolist(),
+                          min_distance_m=clearance["min_distance_m"], closest=closest)
+            if required is not None:
+                sample["acceptance"] = assess_clearance(clearance, required)
+            samples.append(sample)
+    worst = min(samples, key=lambda s: s["min_distance_m"])
+    report = dict(method="discrete linear joint interpolation", samples=samples,
+                  measured_min_m=worst["min_distance_m"], minimum_sample_index=worst["index"])
+    if required is not None:
+        assessment = dict(worst["acceptance"])
+        assessment["failed_samples"] = [s for s in samples if not s["acceptance"]["passes"]]
+        assessment["passes"] = not assessment["failed_samples"]
+        assessment["sample_count"] = count
+        assessment["sample_min_distances_m"] = [s["min_distance_m"] for s in samples]
+        assessment["minimum_sample_index"] = worst["index"]
+        if not assessment["passes"]:
+            raise StockClearanceRejected(assessment)
+        report["acceptance"] = assessment
+    return report
+
+
+def export_selected(selected, directory, *, pose_rad=None, qualification=None, min_stock_clearance_m=None,
+                    clearance_from_rad=None, clearance_samples=None):
     """Publish a new bundle after both solids and the URDF have been written."""
     if selected is None or not selected["passes"]:
         raise ValueError("No qualifying wall pair to export")
@@ -107,6 +136,14 @@ def export_selected(selected, directory, *, pose_rad=None, qualification=None, m
         pose_rad = np.asarray(pose_rad, dtype=float)
         if pose_rad.shape != (arm.dof,) or not np.isfinite(pose_rad).all() or not arm.within_limits(pose_rad, tol=0):
             raise ValueError("Export pose must specify six finite joint angles within the joint limits")
+    if clearance_from_rad is not None or clearance_samples is not None:
+        if (pose_rad is None or clearance_from_rad is None or type(clearance_samples) is not int
+                or not 2 <= clearance_samples <= 17):
+            raise ValueError("Sampled clearance needs start and export poses and 2 to 17 samples")
+        clearance_from_rad = np.asarray(clearance_from_rad, dtype=float)
+        if (clearance_from_rad.shape != (arm.dof,) or not np.isfinite(clearance_from_rad).all()
+                or not arm.within_limits(clearance_from_rad, tol=0)):
+            raise ValueError("Clearance start pose must specify six finite in-range angles")
     if qualification is not None and qualification.get("status") != "geometry_only":
         endpoints = qualification.get("endpoints", {})
         nominal = endpoints.get("nominal", {})
@@ -143,8 +180,12 @@ def export_selected(selected, directory, *, pose_rad=None, qualification=None, m
                         density_kg_m3=density, arm_link_mass_kg=arm.total_mass_kg(density), parts=parts)
         if pose_rad is not None:
             manifest["posed_assembly"] = _posed_step(bundle, arm, pose_rad, density, kernel)
-            if min_stock_clearance_m is not None:
-                clearance = manifest["posed_assembly"]["stock_clearance"]
+            clearance = manifest["posed_assembly"]["stock_clearance"]
+            if clearance_from_rad is not None:
+                manifest["posed_assembly"]["sampled_stock_clearance"] = _sample_motion(
+                    bundle, arm, clearance_from_rad, pose_rad, clearance_samples, density, kernel,
+                    clearance, min_stock_clearance_m)
+            elif min_stock_clearance_m is not None:
                 assessment = assess_clearance(clearance, min_stock_clearance_m)
                 if not assessment["passes"]:
                     raise StockClearanceRejected(assessment)
