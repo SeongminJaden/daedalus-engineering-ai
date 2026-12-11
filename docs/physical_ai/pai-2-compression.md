@@ -466,6 +466,31 @@ optimizer's internal collision representation were not measured.
 Replay with `python -m scripts.measure_tray_components WORKCELL_DIR`.
 [Per-proxy volumes and world-space centroids](workcell-web-400-tray-components.json).
 
+#### Support loads during a level tray lift
+
+Place two rigid line supports parallel to X at world Z = −680 and −560 mm,
+each 60 mm from the nominal floor centre. For gravity alone, the upper-Z
+line carries the fraction `(z_c − z_low)/(z_high − z_low)` of the modeled
+weight. The other line carries the remainder. We use the closed source
+floor's weight as the common unit and assume uniform, unchanged density.
+Each support carries 0.500 source weights for each source floor.
+
+| Floor | Whole-node proxy, lower Z | Whole-node proxy, upper Z |
+| --- | ---: | ---: |
+| bin-0 | 0.572 | 0.648 |
+| bin-1 | 0.781 | 0.438 |
+| bin-2 | 0.538 | 0.628 |
+| bin-3 | 0.782 | 0.494 |
+
+The largest single-support reaction increases by 56.4% on bin-3. On bin-1
+the upper-Z reaction decreases even though the modeled weight increases:
+the centroid shifts toward the other support. Keeping only the largest
+connected patch gives 0.504 source weights at each support (rounded) for
+all four trays. These are quasi-static force and moment balances on a
+hypothetical fixture. The model excludes acceleration, payload and contact
+compliance. Replay with `python -m scripts.measure_tray_reactions`.
+[Per-support reactions and mesh hashes](workcell-web-400-tray-reactions.json).
+
 If the isolated case recovers, the [original workcell](workcell-web-400.json)
 tests whether recovery carries over to a mixed scene. Its marker was also
 readable at 24 px in the source, giving five eligible views. Its axle

@@ -1,0 +1,129 @@
+{
+  "job": 400,
+  "support_z_mm": [
+    -680.0,
+    -560.0
+  ],
+  "rows": [
+    {
+      "node": "bin-0",
+      "asset": "source",
+      "proxy": "whole_convex_proxy",
+      "sha256": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+      "reactions_per_source_weight": [
+        0.5000000397364299,
+        0.49999996026357013
+      ]
+    },
+    {
+      "node": "bin-0",
+      "asset": "export",
+      "proxy": "whole_convex_proxy",
+      "sha256": "89ed5d99dfe970c26dd88b38ea7765fd3dc024348ec39515360fcddfe9d5b7b1",
+      "reactions_per_source_weight": [
+        0.571754352883411,
+        0.6482390493365777
+      ]
+    },
+    {
+      "node": "bin-0",
+      "asset": "export",
+      "proxy": "largest_convex_proxy",
+      "sha256": "89ed5d99dfe970c26dd88b38ea7765fd3dc024348ec39515360fcddfe9d5b7b1",
+      "reactions_per_source_weight": [
+        0.5036653754184784,
+        0.5036570397131584
+      ]
+    },
+    {
+      "node": "bin-1",
+      "asset": "source",
+      "proxy": "whole_convex_proxy",
+      "sha256": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+      "reactions_per_source_weight": [
+        0.5000000397364289,
+        0.4999999602635711
+      ]
+    },
+    {
+      "node": "bin-1",
+      "asset": "export",
+      "proxy": "whole_convex_proxy",
+      "sha256": "89ed5d99dfe970c26dd88b38ea7765fd3dc024348ec39515360fcddfe9d5b7b1",
+      "reactions_per_source_weight": [
+        0.7814541889925386,
+        0.43848579994036524
+      ]
+    },
+    {
+      "node": "bin-1",
+      "asset": "export",
+      "proxy": "largest_convex_proxy",
+      "sha256": "89ed5d99dfe970c26dd88b38ea7765fd3dc024348ec39515360fcddfe9d5b7b1",
+      "reactions_per_source_weight": [
+        0.503665351968915,
+        0.5036570162639832
+      ]
+    },
+    {
+      "node": "bin-2",
+      "asset": "source",
+      "proxy": "whole_convex_proxy",
+      "sha256": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+      "reactions_per_source_weight": [
+        0.5000000397364279,
+        0.499999960263572
+      ]
+    },
+    {
+      "node": "bin-2",
+      "asset": "export",
+      "proxy": "whole_convex_proxy",
+      "sha256": "89ed5d99dfe970c26dd88b38ea7765fd3dc024348ec39515360fcddfe9d5b7b1",
+      "reactions_per_source_weight": [
+        0.5378573562406761,
+        0.6275716840949674
+      ]
+    },
+    {
+      "node": "bin-2",
+      "asset": "export",
+      "proxy": "largest_convex_proxy",
+      "sha256": "89ed5d99dfe970c26dd88b38ea7765fd3dc024348ec39515360fcddfe9d5b7b1",
+      "reactions_per_source_weight": [
+        0.5036652894228166,
+        0.5036569537189179
+      ]
+    },
+    {
+      "node": "bin-3",
+      "asset": "source",
+      "proxy": "whole_convex_proxy",
+      "sha256": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+      "reactions_per_source_weight": [
+        0.5000000397364317,
+        0.49999996026356824
+      ]
+    },
+    {
+      "node": "bin-3",
+      "asset": "export",
+      "proxy": "whole_convex_proxy",
+      "sha256": "89ed5d99dfe970c26dd88b38ea7765fd3dc024348ec39515360fcddfe9d5b7b1",
+      "reactions_per_source_weight": [
+        0.7818091462054498,
+        0.4939400497012908
+      ]
+    },
+    {
+      "node": "bin-3",
+      "asset": "export",
+      "proxy": "largest_convex_proxy",
+      "sha256": "89ed5d99dfe970c26dd88b38ea7765fd3dc024348ec39515360fcddfe9d5b7b1",
+      "reactions_per_source_weight": [
+        0.5036652268906424,
+        0.5036568911877767
+      ]
+    }
+  ]
+}

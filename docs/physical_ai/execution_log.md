@@ -6110,3 +6110,12 @@ admitting ±0.122148 kg. A 1.9 kg nominal link-mass budget selected the
 lighter pair again. Only the beam displacement and static output torque
 checks cover the full mass interval.
 [Operating case, selection and bounds](../../core/assembly/README.md#selecting-stock-for-variation-around-an-operating-payload).
+
+### Job 400 · two-support tray reactions under gravity
+
+With 120 mm between ideal support lines, the complete returned bin-3
+convex proxy put 0.78181 source weights on one support, compared with
+0.50000 on the source floor. Keeping the largest connected patch gave
+0.50367. The calculation reuses the archived centroids and volumes.
+WEB showed 11 New issues, no replies and 52 credits; no upload.
+[Fixture and force balance](pai-2-compression.md#support-loads-during-a-level-tray-lift).
