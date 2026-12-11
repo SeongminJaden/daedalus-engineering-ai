@@ -6506,3 +6506,21 @@ shoulder gearbox-loss budget. A 4.5 s deadline leaves a 0.156966 s
 shortfall. A 4.7 s deadline leaves 0.043034 s after the required dwell.
 The timing check constrains the existing 0.8 s outbound and 1.6 s
 return legs. Other motion constraints retain their own qualification.
+
+### Robot design · gearbox energy allowance at the cycle deadline
+
+The 3 kg round trip dissipates a modeled 5.5884 J in the shoulder gearbox.
+At 1.2 W and a 4.5 s deadline the allowable energy is 5.4000 J, leaving
+0.1884 J to remove per cycle. At 4.7 s the allowance rises to 5.6400 J.
+Travel and dwell must still fit the deadline. The motion suite passed
+82 tests, including a zero-loss case that fails on travel time alone.
+These values describe the mechanical model; hardware measurements are pending.
+
+### WEB job 411 · fixture cover hinge replay
+
+After reviewing the WEB guide and job list, the left-hinge run completed
+in 63 s. The quote and observed deduction were both 3 credits (52 to 49).
+The eleven existing reports still showed New with no replies. The named
+hinge remained selectable after the optimizer folded its child into it;
+its simulated quarter-turn reproduced the reference tip within 0.000002 mm.
+No new issue was filed. [Input, return and replay](pai-2-compression.md#web-job-411--hinge-replay).

@@ -2769,3 +2769,18 @@ The current 3.4 s cycle meets either deadline but exceeds the 1.2 W loss
 budget. Holding the travel times fixed requires a period of **4.656966 s**.
 A **4.5 s** deadline misses that period by **0.156966 s**. A **4.7 s**
 deadline can accommodate the extra dwell with **0.043034 s** to spare.
+
+With both deadline and mean-loss limits supplied, the same command returns
+`time_budget.transmission_energy_at_deadline` for each rated drive. Its
+allowable energy is the watt budget multiplied by the full deadline.
+The modeled cycle loss stays fixed when only the stationary dwell changes.
+
+| Deadline | Shoulder allowable loss | Modeled loss | Required reduction in loss per cycle |
+| ---: | ---: | ---: | ---: |
+| 4.5 s | 5.4000 J | 5.5884 J | 0.1884 J |
+| 4.7 s | 5.6400 J | 5.5884 J | 0 J |
+
+A positive shortfall quantifies the mechanical loss reduction required to
+keep the stated deadline and watt budget. A zero shortfall says only that
+the energy fits. The fixed travel and existing dwells must also fit the
+deadline, as recorded by `current_meets_deadline`.

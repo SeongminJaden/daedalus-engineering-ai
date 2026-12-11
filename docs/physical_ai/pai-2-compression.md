@@ -751,9 +751,19 @@ that point lies on the axis and stays at (200, 0, 0) mm. This isolates
 kinematic frame placement from loss of an animation channel in job 407.
 The replay imposes the rotation and does not simulate contact or motor loads.
 
-A future WEB experiment can submit the left-hinge asset alone and retain the
-right-hinge asset as a local control. First verify the current guide, job list,
-quote and file digest. Inspect the returned hierarchy before decoding meshes
-in a tool that might flatten transforms. If the authored hinge cannot be
-identified, record that outcome separately from any measured position error.
-Neither input has been submitted to the service.
+## WEB job 411 · hinge replay
+
+Only the left-hinge asset was submitted. Measurement · Digital Twin returned
+24 triangles in 63 s. The GLB grew from 1,360 to 4,804 bytes. The result's
+SHA-256 is `39cc3f6aa755a09022f749eff9394538aba2cdff1feb261612a641ad998c59cb`.
+
+In the source GLB, the named hinge has a separate mesh-bearing child called
+`cover`. The returned GLB attaches those triangles directly to the root node
+`hinge`. The other root is the stationary base. For the replay we transformed
+the eight unique cover corners to world coordinates, averaged the four on
+the +X end, then applied a +90° turn about the named hinge's local Z axis.
+Tip displacement from the source replay was 0.0000015 mm. Software selecting
+the hinge can reproduce this motion; software selecting the child by its
+original name cannot. The tested pivot coincides with the world origin.
+The offset right hinge remains an offline control, so this result establishes
+no bound on rotation errors for offset pivots.

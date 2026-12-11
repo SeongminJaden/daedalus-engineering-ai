@@ -548,6 +548,16 @@ def _evaluate_motion(arm, start_rad, end_rad, duration_s, limits_nm, payload_kg,
                     maximum_extra_dwell_s=max(0., max_cycle_time_s-float(period)),
                     loss_schedule_slack_s=max_cycle_time_s-minimum_period,
                     loss_schedule_feasible=minimum_period <= max_cycle_time_s)
+            if loss_limits:
+                energy = {}
+                for joint, cap in loss_limits.items():
+                    allowed = cap * max_cycle_time_s
+                    if not math.isfinite(allowed):
+                        raise ValueError("Nonfinite transmission loss energy allowance at cycle deadline")
+                    actual = rows[joint]["motor_curve"]["mechanical_work"]["cycle_loss_j"]
+                    energy[joint] = dict(allowable_loss_j=allowed, modeled_loss_j=actual,
+                                         required_reduction_j=max(0., actual-allowed))
+                cycle["time_budget"]["transmission_energy_at_deadline"] = energy
             cycle["passes"] = cycle["passes"] and current_passes
         report["cycle"] = cycle
     return report

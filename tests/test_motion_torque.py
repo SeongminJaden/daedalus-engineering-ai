@@ -635,6 +635,13 @@ def test_cycle_deadline_at_multiple_drive_loss_boundary_and_below():
         assert plan["loss_schedule_feasible"] is feasible
         assert plan["minimum_period_for_loss_limits_s"] == 5.
         assert plan["loss_schedule_slack_s"] == deadline - 5.
+        for joint, cap in caps:
+            entry = plan["transmission_energy_at_deadline"][joint]
+            loss = base["joints"][joint]["motor_curve"]["mechanical_work"]["cycle_loss_j"]
+            assert entry == dict(allowable_loss_j=cap*deadline, modeled_loss_j=loss,
+                                 required_reduction_j=max(0., loss-cap*deadline))
+        assert plan["transmission_energy_at_deadline"]["j2_shoulder"]["required_reduction_j"] == 0.
+        assert (plan["transmission_energy_at_deadline"]["j3_elbow"]["required_reduction_j"] == 0.) == feasible
     failed = motion_screen(**(opts | {"limits_nm":[.01]*6}), max_cycle_time_s=5.)["cycle"]
     assert failed["time_budget"]["loss_schedule_feasible"] and not failed["passes"]
 
@@ -648,3 +655,13 @@ def test_deadline_only_honors_existing_dwell_and_current_cycle():
     assert late["time_budget"]["loss_schedule_slack_s"] == -.5
     with pytest.raises(ValueError,match="Maximum cycle time"):
         motion_screen(**opts,max_cycle_time_s=0.)
+
+
+def test_deadline_energy_fit_does_not_qualify_late_travel():
+    r = motion_screen([0]*6,[0,.5,0,0,0,0],.8,[1000]*6, return_duration_s=1.6, samples=9,
+                      motor_curves=[("j2_shoulder",-50,1.5,80,1.)], max_cycle_time_s=2.,
+                      transmission_loss_limits_w=[("j2_shoulder",1.)])
+    plan = r["cycle"]["time_budget"]
+    entry = plan["transmission_energy_at_deadline"]["j2_shoulder"]
+    assert entry == dict(allowable_loss_j=2., modeled_loss_j=0., required_reduction_j=0.)
+    assert not plan["current_meets_deadline"] and not plan["loss_schedule_feasible"] and not r["cycle"]["passes"]
