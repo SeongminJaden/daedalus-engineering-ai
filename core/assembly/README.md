@@ -1101,3 +1101,32 @@ this maximum as uniform along the column. Tension-only cases have no
 compressive demand. The model assumes centered compression and does not
 resolve bending–compression interaction, imperfections, joint restraint,
 or local wall buckling. [MIT, Elastic Buckling of Long Slender Columns](https://ocw.mit.edu/courses/2-002-mechanics-and-materials-ii-spring-2004/9aebe9fc6669d928aa716a5033cc9c9f_lab_1_s04.pdf)
+
+#### Optional Johnson–Euler column model
+
+Add `--buckling-model johnson-euler` to the preceding column example to
+explicitly select a parabolic inelastic column curve below the transition
+slenderness. Keep `--buckling-k-factors 2 2 --buckling-min-factor 2`.
+The Euler-only option remains the default.
+
+| Tube with 3 mm wall | Peak compression (N) | Johnson axial capacity (kN) | Capacity / axial load |
+| --- | ---: | ---: | ---: |
+| Upper arm | 39.481 | 206.310 | 5225.52 |
+| Forearm | 36.298 | 175.226 | 4827.45 |
+
+The isolated axial load screen passes for these two links. The large
+ratios describe ideal centered compression; they cannot be used as
+allowable payload multipliers. At slenderness λ below
+`Cc = sqrt(2 π² E / Sy)`, the model uses
+`σcr = Sy [1 − Sy λ² / (4 π² E)]`. At Cc it joins Euler at Sy/2 with the
+same slope. Above Cc, the capacity uses Euler. Either branch uses the
+weak-axis section property and the specified effective length. Tension
+does not produce a compression load factor. [Mechanical design handbook, column design curves](https://booksite.elsevier.com/samplechapters/9780750642828/0750642823-S.pdf#page=155)
+
+The example assumes isotropic ductile column behavior and uses the
+material record's 263 MPa as-built AlSi10Mg yield value as a compressive
+yield proxy. Use `--column-compressive-yield-pa` for a measured
+compressive value in the relevant build direction and condition. The
+report identifies the selected branch and yield input. Johnson's
+empirical curve does not calibrate local wall crippling, print defects,
+joint restraint or combined axial and bending collapse for this arm.

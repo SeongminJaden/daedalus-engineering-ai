@@ -23,21 +23,32 @@ def _gauges(values, section):
     return sorted(set(values))
 
 
-def _column_check(section, material, length, k, compression, required_factor):
+def _column_check(section, material, length, k, compression, required_factor, model="euler", compressive_yield_pa=None):
     props = section.genome(material.id).section_properties()
-    result = analyze_column(material.axial_modulus_pa(), material.yield_strength_pa, props.area_m2,
+    sy = material.yield_strength_pa if compressive_yield_pa is None else compressive_yield_pa
+    result = analyze_column(material.axial_modulus_pa(), sy, props.area_m2,
                             min(props.i_x_m4, props.i_y_m4), length, compression, k_factor=k)
+    capacity = None
+    branch = None
+    if result.euler_valid:
+        branch, capacity = "euler", result.critical_load_n
+    elif model == "johnson-euler":
+        # Johnson's parabola meets the Euler curve tangentially at Cc.
+        ratio = result.slenderness / result.critical_slenderness
+        stress = sy * (1 - .5 * ratio**2)
+        branch, capacity = "johnson", props.area_m2 * stress
     factor = None
     if compression == 0:
         status = "no_compression"
-    elif not result.euler_valid:
+    elif capacity is None:
         status = "outside_elastic_range"
     else:
-        factor = result.safety_factor
+        factor = capacity / compression
         status = "passes" if factor >= required_factor else "below_required_factor"
     return dict(status=status, compression_n=compression, k_factor=k, slenderness=result.slenderness,
                 transition_slenderness=result.critical_slenderness, ideal_euler_load_n=result.critical_load_n,
-                elastic_load_factor=factor, qualifies=status in ("no_compression", "passes"))
+                elastic_load_factor=factor if branch == "euler" else None, model_branch=branch,
+                model_capacity_n=capacity, model_load_factor=factor, qualifies=status in ("no_compression", "passes"))
 
 
 def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, limits_nm, *,
@@ -46,7 +57,8 @@ def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, 
                  pointing_axis=None, pointing_limit_rad=None, standoff_m=None, target_offset_limit_m=None,
                  standoff_range_m=None, tube_torsion=False, torsional_shear_limit_pa=None, von_mises_limit_pa=None,
                  principal_tension_limit_pa=None, principal_compression_limit_pa=None,
-                 buckling_k_factors=None, buckling_min_factor=None):
+                 buckling_k_factors=None, buckling_min_factor=None, buckling_model="euler",
+                 column_compressive_yield_pa=None):
     """Compare catalog pairs at fixed outer dimensions, payload, tool and sampled poses."""
     if any(not math.isfinite(x) or x <= 0 for x in (stress_limit_pa, tool_limit_m)):
         raise ValueError("Supply positive finite allowable stress and displacement limits")
@@ -90,6 +102,10 @@ def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, 
         axis /= math.hypot(*axis)
     if joint_stiffness_nm_rad is not None and len(joint_stiffness_nm_rad) != SPEC.degrees_of_freedom:
         raise ValueError("Expected six joint stiffnesses in N m/rad")
+    if buckling_model not in ("euler", "johnson-euler"):
+        raise ValueError("Unknown buckling model")
+    if column_compressive_yield_pa is not None and (not math.isfinite(column_compressive_yield_pa) or column_compressive_yield_pa <= 0):
+        raise ValueError("Column compressive yield must be positive and finite")
     if buckling_k_factors is not None:
         if len(buckling_k_factors) != 2 or any(not math.isfinite(k) or k <= 0 for k in buckling_k_factors):
             raise ValueError("Supply positive finite buckling K factors for the upper arm and forearm")
@@ -98,7 +114,7 @@ def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, 
         if not math.isfinite(buckling_min_factor) or buckling_min_factor < 1:
             raise ValueError("Minimum buckling load factor must be finite and at least one")
         material = get_material(SPEC.materials["link"])
-    elif buckling_min_factor is not None:
+    elif buckling_min_factor is not None or buckling_model != "euler" or column_compressive_yield_pa is not None:
         raise ValueError("Supply explicit buckling K factors with the requested load factor")
     sections = starting_sections()
     upper = _gauges(upper_walls_m, sections["upper_arm"])
@@ -139,7 +155,7 @@ def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, 
                                        buckling_k_factors, strict=True):
                 peak = stresses[link]
                 check = _column_check(overrides[link], material, length, k, peak["root_axial_compression_n"],
-                                      buckling_min_factor)
+                                      buckling_min_factor, buckling_model, column_compressive_yield_pa)
                 check["pose"] = peak["root_axial_compression_n_pose"] if check["compression_n"] else None
                 columns[link] = check
             row["columns"] = columns
@@ -249,7 +265,9 @@ def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, 
                 tool_com_m=list(tool_com_m), poses_rad=sample["poses_rad"], torque_margin=sample["margin"],
                 torque_limits_nm=sample["limits_nm"], wall_undersize_m=list(wall_undersize_m))
     if buckling_k_factors is not None:
-        report.update(buckling_k_factors=list(buckling_k_factors), buckling_min_factor=buckling_min_factor)
+        report["column_yield_pa"] = material.yield_strength_pa if column_compressive_yield_pa is None else column_compressive_yield_pa
+        report["column_yield_source"] = "material yield proxy" if column_compressive_yield_pa is None else "supplied compressive yield"
+        report.update(buckling_k_factors=list(buckling_k_factors), buckling_min_factor=buckling_min_factor, buckling_model=buckling_model)
     if principal_limits:
         report["principal_allowables_pa"] = principal_limits
     if von_mises_limit_pa is not None:
@@ -294,9 +312,12 @@ if __name__ == "__main__":
                         metavar=("UPPER", "FOREARM"), help="Maximum thickness loss at fixed outer dimensions")
     parser.add_argument("--joint-stiffness-nm-rad", type=float, nargs=6,
                         help="Positive output stiffnesses for J1 through J6 in N m/rad")
+    parser.add_argument("--column-compressive-yield-pa", type=float, help="Optional compressive yield for the column model in Pa")
+    parser.add_argument("--buckling-model", choices=("euler", "johnson-euler"), default="euler",
+                        help="Explicitly select Johnson below the Euler transition for an isotropic ductile link")
     parser.add_argument("--buckling-k-factors", type=float, nargs=2, metavar=("UPPER", "FOREARM"),
                         help="Effective-length factors for weak-axis global Euler buckling")
-    parser.add_argument("--buckling-min-factor", type=float, help="Minimum elastic critical-to-applied load ratio")
+    parser.add_argument("--buckling-min-factor", type=float, help="Minimum modeled column capacity to applied load ratio")
     parser.add_argument("--principal-tension-limit-pa", type=float, help="Allowable tensile principal stress")
     parser.add_argument("--principal-compression-limit-pa", type=float, help="Allowable compressive principal stress magnitude")
     parser.add_argument("--von-mises-limit-pa", type=float,

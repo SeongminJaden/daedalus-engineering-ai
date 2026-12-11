@@ -5045,3 +5045,37 @@ The respective slenderness ratios, 15.986 and 16.508, fall below the
 model transition of 72.483. The elastic check therefore cannot qualify
 these candidates. The lowered pose has no axial compression demand.
 [Load assumptions, applicability and CLI example](../../core/assembly/README.md#global-elastic-column-buckling).
+
+### Job 400 · two-object controls for the tray-floor report
+
+The [flush fixture](tray-seat-control-001/flush.glb) retains only the
+bench and fourth tray floor from the original workcell. Both named
+objects have their original world-space vertices and face indices,
+with 24 triangles total. In the [raised fixture](tray-seat-control-001/raised.glb)
+the same floor is translated 1 mm upward. Re-parsing both GLBs confirmed
+identical binary chunks and JSON differing only by the tray translation.
+Their verified vertical gaps are 0 and 1 mm.
+
+These are source controls for an organizer follow-up. They do not yet
+reproduce the optimizer behavior. After a relevant change, start with
+the flush control and inspect the XZ projection of the selected bin-3
+node. If foreign geometry appears, the raised control can test whether
+separating the surfaces changes that outcome. If the flush case stays
+within the original footprint, retain scene complexity as an open
+variable. The two assets have not been sent to the service.
+
+Rebuild with `python -m scripts.prepare_tray_seat_control artifacts/beta/complex-workcell-001/workcell.glb artifacts/beta/tray-seat-control-001`.
+[File digests and measurements](tray-seat-control-001.json).
+The WEB issue list still showed all eleven reports marked New, no
+replies and a balance of 55 credits.
+
+### Robot design · optional inelastic axial-column screen
+
+The wall selector now offers a Johnson–Euler curve with explicit effective
+length factors and an optional measured compressive yield input. Using
+the example's 263 MPa material yield proxy, K = 2 and 3 mm walls, the
+Johnson branch estimates 206.310 kN for the upper tube and 175.226 kN for
+the forearm in ideal centered axial compression. The raised pose loads
+are 39.481 N and 36.298 N. These estimates do not establish a robot
+payload rating, beam-column interaction strength or local wall stability.
+[Model, material assumptions and example](../../core/assembly/README.md#optional-johnsoneuler-column-model).

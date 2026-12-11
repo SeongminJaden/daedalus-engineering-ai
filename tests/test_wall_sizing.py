@@ -479,3 +479,45 @@ def test_slender_column_weak_axis_formula_and_effective_length_scaling():
 def test_invalid_column_parameters(opts):
     with pytest.raises(ValueError, match="buckling"):
         select_walls([.004], [.004], **KW, **opts)
+
+
+def test_johnson_transition_matches_euler_and_material_yield_limit():
+    import math
+    from projects.manipulator.wall_sizing import _column_check
+    from projects.manipulator.arm import Section
+    from core.materials import get_material
+    material = get_material("alsi10mg_slm")
+    section = Section(.08,.06,.003)
+    area = .08*.06 - .074*.054
+    iweak = (.08*.06**3 - .074*.054**3)/12
+    sy, e = 200e6, material.axial_modulus_pa()
+    transition_length = math.sqrt(2 * math.pi**2 * e / sy) * math.sqrt(iweak / area)
+    def check(length):
+        return _column_check(section, material, length, 1., 1000., 1., "johnson-euler", sy)
+    low, high = check(transition_length*.999999), check(transition_length*1.000001)
+    assert low["model_branch"] == "johnson" and high["model_branch"] == "euler"
+    for row in (low, high):
+        assert row["model_capacity_n"] == pytest.approx(area*sy/2, rel=3e-6)
+    stub = check(.001)
+    assert stub["model_capacity_n"] == pytest.approx(area*sy, rel=1e-6)
+
+
+def test_johnson_short_column_with_optional_compressive_yield_and_no_tension_ratio():
+    args = KW | dict(waypoints={"up": [0,.9,0,0,0,0]}, buckling_k_factors=(2.,2.))
+    default = select_walls([.003], [.003], **args)["candidates"][0]
+    assert default["columns"]["upper_arm"]["model_capacity_n"] is None
+    johnson = select_walls([.003], [.003], **args, buckling_model="johnson-euler",
+                           column_compressive_yield_pa=180e6)["candidates"][0]
+    upper = johnson["columns"]["upper_arm"]
+    assert upper["model_branch"] == "johnson" and upper["qualifies"] and upper["elastic_load_factor"] is None
+    assert upper["model_load_factor"] == pytest.approx(upper["model_capacity_n"]/upper["compression_n"])
+    tension = select_walls([.003], [.003], **(args | dict(waypoints={"down":[0,-.9,0,0,0,0]})),
+                           buckling_model="johnson-euler")["candidates"][0]["columns"]["upper_arm"]
+    assert tension["status"] == "no_compression" and tension["model_load_factor"] is None
+
+
+@pytest.mark.parametrize("opts", [dict(buckling_model="johnson-euler"), dict(buckling_model="invalid"),
+                                   dict(buckling_k_factors=(1.,1.), column_compressive_yield_pa=0.)])
+def test_invalid_column_model_inputs(opts):
+    with pytest.raises(ValueError):
+        select_walls([.003], [.003], **KW, **opts)

@@ -1,0 +1,19 @@
+{
+  "source_sha256": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+  "variants": {
+    "flush.glb": {
+      "bytes": 2044,
+      "sha256": "9e6419bfb11fcf1033c441c9450fd758d056facf5ab9972c865037e5b5c3302b",
+      "bin_chunk_sha256": "e965399bf7672bb6705759fcff3c37ce1af07c36b03e7f97d4dde6d6ed025702",
+      "seat_gap_mm": 0.0,
+      "triangles": 24
+    },
+    "raised.glb": {
+      "bytes": 2072,
+      "sha256": "baace56d06ab062a65b28ffac6c2e5d7c4f63cc04c39a4fd96762d2c412eef58",
+      "bin_chunk_sha256": "e965399bf7672bb6705759fcff3c37ce1af07c36b03e7f97d4dde6d6ed025702",
+      "seat_gap_mm": 1.0000000000000009,
+      "triangles": 24
+    }
+  }
+}
