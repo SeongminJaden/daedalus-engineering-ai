@@ -285,3 +285,35 @@ def test_stiffness_sizing_rejects_invalid_limit(limit):
 def test_stiffness_sizing_requires_reference_springs():
     with pytest.raises(ValueError, match="stiffness"):
         screen(LIMITS, tool_displacement_limit_m=.0005)
+
+
+def test_single_joint_stiffness_alternatives_replay_with_others_fixed():
+    k = [20000, 40000, 30000, 15000, 15000, 10000]
+    args = dict(**TOOL, section_overrides={"forearm": THIN})
+    limit = .0005
+    report = screen(LIMITS, **args, joint_stiffness_nm_rad=k, tool_displacement_limit_m=limit)
+    for design in ("baseline", "candidate"):
+        options = report[design]["stiffness_sizing"]["single_joint"]
+        assert {j for j, v in options.items() if v["feasible"]} == {"j2_shoulder", "j3_elbow"}
+        for i, option in enumerate(options.values()):
+            if option["feasible"]:
+                assert option["min_scale_pose"] == "extended" and option["max_scale"] is None
+                for multiplier in (1., .999):
+                    changed = k.copy()
+                    changed[i] = option["min_stiffness_nm_rad"] * multiplier
+                    peak = screen(LIMITS, **args, joint_stiffness_nm_rad=changed)[design][
+                        "tool_with_joint_compliance"]["peak_m"]
+                    if multiplier == 1.:
+                        assert peak == pytest.approx(limit, rel=1e-10)
+                    else:
+                        assert peak > limit
+
+
+def test_single_joint_can_have_finite_upper_bound_from_other_joint_cancellation():
+    from projects.manipulator.payload_bending import single_joint_intervals
+    beam = {"a": {"total_world_m": [0., 0., 0.]}}
+    parts = {"a": {"per_joint_world_m": {"one": [-3., 0., 0.], "two": [2., 0., 0.]}}}
+    result = single_joint_intervals(beam, parts, {"one": 10., "two": 20.}, 1.)
+    assert (result["one"]["min_scale"], result["one"]["max_scale"]) == pytest.approx((1., 3.))
+    assert result["one"]["max_stiffness_nm_rad"] == pytest.approx(30.)
+    assert (result["two"]["min_scale"], result["two"]["max_scale"]) == pytest.approx((.5, 1.))

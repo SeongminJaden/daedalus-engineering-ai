@@ -50,7 +50,7 @@ def stiffness_scale_interval(bending, compliance, limit_m):
         bend = math.hypot(*b)
         if size == 0:
             if bend > limit_m:
-                return infeasible("tube bending exceeds limit with zero joint translation", pose)
+                return infeasible("fixed displacement exceeds limit with zero variable translation", pose)
             continue
         # Intersect the line of possible displacements with the tolerance sphere.
         direction = j / size
@@ -74,6 +74,24 @@ def stiffness_scale_interval(bending, compliance, limit_m):
     return dict(feasible=True, min_scale=1 / upper,
                 max_scale=1 / lower if lower else None,
                 min_scale_pose=limiting_min, max_scale_pose=limiting_max)
+
+
+def single_joint_intervals(bending, compliance, stiffness, limit_m):
+    """Vary one output spring while holding all other spring rates fixed."""
+    result = {}
+    for name, rate in stiffness.items():
+        fixed, variable = {}, {}
+        for pose, beam in bending.items():
+            parts = compliance[pose]["per_joint_world_m"]
+            others = [beam["total_world_m"], *(v for key, v in parts.items() if key != name)]
+            fixed[pose] = {"total_world_m": [math.fsum(axis) for axis in zip(*others)]}
+            variable[pose] = {"joints_world_m": parts[name]}
+        interval = stiffness_scale_interval(fixed, variable, limit_m)
+        for edge in ("min", "max"):
+            factor = interval[f"{edge}_scale"]
+            interval[f"{edge}_stiffness_nm_rad"] = rate * factor if factor is not None else None
+        result[name] = interval
+    return result
 
 
 def beam_response(arm, poses, material, target_kg, tool_mass_kg, tool_com_m,
@@ -136,12 +154,15 @@ def beam_response(arm, poses, material, target_kg, tool_mass_kg, tool_com_m,
                 tool_com = transform_point(pose.tool, tool_com_m)
                 holding -= position_jacobian(arm, q, point_world=tool_com).T @ (tool_mass_kg * gravity)
             twists = -holding / stiffness
-            joints_world = position_jacobian(arm, q) @ twists
+            contributions = (position_jacobian(arm, q) * twists).T
+            joints_world = contributions.sum(axis=0)
             full = total + joints_world
             magnitude = math.hypot(*full)
             if not np.isfinite(twists).all() or not math.isfinite(magnitude):
                 raise ValueError(f"Nonfinite joint compliance response at {pose_name}")
             combined[pose_name] = dict(twist_rad=twists.tolist(),
+                                       per_joint_world_m={j.name: v.tolist() for j, v in
+                                                          zip(arm.actuated_joints(), contributions, strict=True)},
                                        joints_world_m=joints_world.tolist(),
                                        total_world_m=full.tolist(), magnitude_m=magnitude)
     peak_pose = max(tool_samples, key=lambda key: tool_samples[key]["magnitude_m"])

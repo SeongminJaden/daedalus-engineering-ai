@@ -8,7 +8,7 @@ from pathlib import Path
 from core.assembly import static_payload_envelope
 from core.materials import get_material
 from .arm import Section, build_arm, starting_sections, stretched_pose
-from .payload_bending import beam_response, stiffness_scale_interval
+from .payload_bending import beam_response, single_joint_intervals, stiffness_scale_interval
 from .spec import SPEC
 
 
@@ -128,6 +128,9 @@ def screen(limits_nm, target_kg=SPEC.payload_kg, margin=SPEC.torque_margin, *,
             sizing["stiffness_at_min_scale_nm_rad"] = (
                 {name: k * factor for name, k in zip(names, joint_stiffness_nm_rad)}
                 if factor is not None and factor > 0 else None)
+            sizing["single_joint"] = single_joint_intervals(
+                record["tool_bending"]["poses"], record["tool_with_joint_compliance"]["poses"],
+                dict(zip(names, joint_stiffness_nm_rad, strict=True)), tool_displacement_limit_m)
             record["stiffness_sizing"] = sizing
         return record
 
@@ -175,7 +178,7 @@ if __name__ == "__main__":
     parser.add_argument("--joint-stiffness-nm-rad", nargs=6, type=float, metavar="K",
                         help="Positive output torsional stiffness in N m/rad for J1 through J6")
     parser.add_argument("--tool-displacement-limit-m", type=float,
-                        help="Size a common factor for the six stiffnesses across sampled poses")
+                        help="Size the six stiffnesses together and each joint individually across sampled poses")
     args = parser.parse_args()
     try:
         waypoints = load_waypoints(args.waypoints) if args.waypoints else None

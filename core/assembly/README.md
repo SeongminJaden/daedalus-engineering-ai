@@ -356,3 +356,25 @@ positive factor, the lower bound is zero and no minimum positive rate
 is attained. An infeasible result indicates that no finite positive
 common scaling meets the supplied tolerance. The spring model and
 first-order displacement assumptions still apply.
+
+#### Replacing one joint spring
+
+The same displacement-limit command reports a separate interval for each
+joint under `stiffness_sizing.single_joint`. For joint i, Daedalus varies
+only its term **jᵢ** / s. Tube bending and the signed Cartesian
+displacements from the five unchanged joints form the fixed displacement.
+Each interval covers every sampled pose. Its absolute bounds are in
+N·m/rad. A zero lower bound is open because spring stiffness must be positive.
+
+For the 3 kg payload, 0.5 kg tool and 0.500 mm tolerance above, the
+extended pose governs each feasible replacement.
+
+| Upper arm / forearm walls (mm) | Minimum shoulder stiffness if only J2 changes (N·m/rad) | Minimum elbow stiffness if only J3 changes (N·m/rad) |
+| --- | ---: | ---: |
+| 4 / 4 | 85,088.46 | 323,957.41 |
+| 4 / 2 | 88,780.00 | 429,580.82 |
+
+For both designs, changing J1, J4, J5 or J6 alone cannot meet the
+tolerance. The full-precision J2 and J3 thresholds each reproduce
+0.500 mm when applied individually in the forward model. Catalog
+selection also requires a separate check of the actuator's torque rating.
