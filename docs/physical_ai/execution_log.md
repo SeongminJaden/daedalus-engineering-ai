@@ -4206,3 +4206,46 @@ Their bushings may admit a different XZ offset. A subsequent search could
 optimize each fixed vertical axis over the full 39 mm slab. These static
 mesh measurements omit the end chamfers, gauge tilt, loading and contact
 deformation. No WEB credits were used.
+
+## Lateral translation over the full cylindrical bore in job 400 — 2026-12-11 KST
+
+For a 19.6 mm diameter upright gauge across y = 0.747 to 0.786 m,
+all 36 source bushings admitted the gauge at their nominal axes.
+The WEB export admitted five of 36 after allowing an independent lateral
+translation at each location. The other 31 were excluded. The source
+clearance radius at nominal centres ranged from 9.996953 to 9.996966 mm.
+
+Of the 36 returned bushings, earlier section bounds had excluded 26 and
+four had verified witnesses across the entire slab. We searched alternate
+positions for the remaining six. The search started from the overlap of
+the two contour bounding boxes at y = 0.766 m after each was shrunk by the
+gauge radius. Each midpoint produced a nearest point on a triangle inside
+the slab. Its maximum horizontal distance from the four corners bounds
+clearance throughout that rectangle. We excluded boxes below the requested
+radius by more than 1e-9 mm and split the remaining ones along their longer
+axis. Acceptance required a midpoint inside the two reference contours and
+clearance across the entire slab.
+
+| Index | Boxes evaluated | Result | Clearance bound or witness (mm) |
+| ---: | ---: | --- | ---: |
+| 5 | 65 | Excluded | ≤9.799472 |
+| 8 | 53 | Excluded | ≤9.799753 |
+| 9 | 37 | Excluded | ≤9.799580 |
+| 10 | 131 | Admitted | ≥9.800236 |
+| 13 | 35 | Excluded | ≤9.799127 |
+| 19 | 73 | Excluded | ≤9.799928 |
+
+Index 10 admitted the gauge at a (+0.038359, −0.026401) mm XZ offset
+relative to its source centre. The 0.236 µm radial margin refers to the
+decoded numerical mesh. Manufacturing tolerance, gauge tilt and contact
+mechanics were outside this calculation.
+
+Run `python -m scripts.measure_workcell_depth artifacts/beta/complex-workcell-001 --search`.
+The [search record](workcell-web-400-depth-search.json) includes candidate
+rectangles, terminal decisions and triangle witnesses. We independently
+reconstructed each search tree and checked each exclusion against its four
+corners. All 394 witness points satisfied their triangle barycentric and
+slab constraints. A sheared square channel with a known optimum of 9 mm
+admitted an 8.9 mm radius, excluded 9.1 mm and returned unresolved under
+a one-box budget. Together with the earlier checks this closes the upright
+19.6 mm gauge case for the measured 39 mm span. No WEB credits were used.

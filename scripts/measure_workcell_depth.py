@@ -1,5 +1,6 @@
 """Measure continuous radial clearance at saved vertical gauge axes in a Y slab."""
 import argparse
+from collections import deque
 import hashlib
 import json
 from pathlib import Path
@@ -81,7 +82,52 @@ def face_clearance(triangles, axis_xz, y_low, y_high, window=.02):
                 face_index=int(face[j]))
 
 
-def compare(directory):
+def search_depth(triangles, rings, center, gauge_mm, slab, max_boxes=4096):
+    """Bound every possible vertical gauge centre inside a reference bore slice."""
+    from scripts.measure_workcell_bores import radius_mm
+
+    if not np.isfinite(gauge_mm) or gauge_mm <= 0 or max_boxes < 1:
+        raise ValueError("Expected a positive finite radius and search budget")
+    if len(rings) != 2 or radius_mm(rings, center) is None:
+        raise ValueError("Expected a valid local bore and outer profile around the axis")
+    # Every admitted disk at the reference height lies inside both ring bounds.
+    margin = 1e-9  # mm
+    shrink = (gauge_mm - margin) / 1000
+    lo = np.max([r.min(axis=0) for r in rings], axis=0) + shrink
+    hi = np.min([r.max(axis=0) for r in rings], axis=0) - shrink
+    queue = deque([(lo, hi)] if np.all(hi >= lo) else [])
+    trace = []
+    admitted = None
+    while queue and len(trace) < max_boxes:
+        low, high = queue.popleft()
+        mid = (low + high) / 2
+        nearest = face_clearance(triangles, mid, *slab)
+        # Every centre in the rectangle is within this distance of the same
+        # surface point. A strict upper bound below the gauge excludes the box.
+        witness = np.array(nearest["witness_xyz_m"])[[0, 2]]
+        upper = float(np.linalg.norm(np.maximum(abs(low - witness), abs(high - witness))) * 1000)
+        node = dict(offset_xz_mm=((mid - center) * 1000).tolist(),
+                    half_width_xz_mm=((high - low) * 500).tolist(),
+                    upper_mm=upper, **nearest)
+        trace.append(node)
+        if upper < gauge_mm - margin:
+            node["decision"] = "excluded"
+            continue
+        if nearest["radius_mm"] >= gauge_mm + margin and radius_mm(rings, mid) is not None:
+            node["decision"] = "admitted"
+            admitted = node
+            break
+        axis = int(np.argmax(high - low))
+        left, right = high.copy(), low.copy()
+        left[axis] = right[axis] = mid[axis]
+        queue.extend(((low, left), (right, high)))
+        node["decision"] = "split"
+    return dict(outcome="admitted" if admitted else ("unresolved" if queue else "excluded"),
+                initial_bounds_xz_m=[lo.tolist(), hi.tolist()], boxes=len(trace),
+                pending_boxes=len(queue), trace=trace)
+
+
+def compare(directory, search=False):
     from scripts.measure_workcell_bores import measure
 
     manifest = json.loads((directory / "manifest.json").read_text())
@@ -94,6 +140,9 @@ def compare(directory):
     if hashes["source"] != manifest["sha256"]:
         raise ValueError("Source mesh differs from the manifest")
     sampled = measure(meshes["export"], centers, gauge_mm=9.8)
+    if search:
+        plane = meshes["export"].section(plane_origin=[0, .766, 0], plane_normal=[0, 1, 0])
+        rings = [plane.vertices[entity.points][:, [0, 2]] for entity in plane.entities]
     rows = []
     for i, (center, result) in enumerate(zip(centers, sampled)):
         if result["outcome"] != "admitted":
@@ -103,11 +152,27 @@ def compare(directory):
         for key, mesh in meshes.items():
             row[key] = face_clearance(mesh.triangles, axis, .747, .786)
         row["export_between_samples"] = face_clearance(meshes["export"].triangles, axis, .749, .784)
+        if search:
+            if row["export"]["radius_mm"] >= 9.8:
+                continue
+            pair = [r for r in rings if np.max(np.abs(r - center)) <= .032]
+            row["alternate"] = search_depth(meshes["export"].triangles, pair, center, 9.8,
+                                             (.747, .786))
         rows.append(row)
-    return dict(job=400, sha256=hashes, gauge_radius_mm=9.8, slab_y_m=[.747, .786], sampled_span_y_m=[.749, .784], axes=rows)
+    result = dict(job=400, sha256=hashes, gauge_radius_mm=9.8, slab_y_m=[.747, .786],
+                  sampled_span_y_m=[.749, .784], axes=rows)
+    if search:
+        result["source_nominal_axes"] = [face_clearance(meshes["source"].triangles, c, .747, .786)
+                                         for c in centers]
+        result["numerical_margin_mm"] = 1e-9
+        result["reference_slice_m"] = .766
+        result["max_boxes_per_bushing"] = 4096
+    return result
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", type=Path)
-    print(json.dumps(compare(parser.parse_args().directory), indent=2))
+    parser.add_argument("--search", action="store_true", help="Search alternate fixed vertical axes")
+    args = parser.parse_args()
+    print(json.dumps(compare(args.directory, search=args.search), indent=2))
