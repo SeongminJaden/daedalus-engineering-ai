@@ -278,6 +278,27 @@ establish that registration.
 Append `--datum-bias-mm -35 --check-deck --isolated-control DIRECTORY`
 to the fallback replay. [Isolated controls with the injected offset](workcell-web-400-datum-offset.json).
 
+#### Registering the height datum on the rails
+
+The isolated roller has two rail tops at nominal world Y = 800 mm.
+We sampled a 4 × 4 pixel patch at X = 0.3 and 0.9 m on each rail, away
+from the pin and the tested backing. All 64 rays hit their expected rail.
+Each median height gives an interval for the shared vertical offset
+after allowing ±0.10 mm error. We intersected the four intervals and
+propagated both ends through the backing check. Inconsistent references
+disable the relief fallback. The crown score is invariant to a common offset.
+
+With −35 mm injected, the inferred interval was −35.100 to −34.900 mm.
+At 740 mm backing, both intact pins were present even under ±4 mm position
+uncertainty. At 775 mm backing, registration changed both false absence
+calls to indeterminate under that uncertainty; both pins remained present
+at exact alignment. The experiment assumes known reference heights and a
+single shared vertical translation. It does not measure tilt, rail wear
+or physical camera calibration.
+
+[Reference coordinates and paired decisions](roller-web-405-rail-datum.json).
+Use `--rail-datum` with the isolated-source replay above.
+
 ## Initial sampling budget
 
 - Thirteen families × five parameter sets = **65 unique CAD assets**.

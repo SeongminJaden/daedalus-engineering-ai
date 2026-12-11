@@ -5866,3 +5866,23 @@ the 4/4 mm stock satisfied the 0.87 N·m motor rating but demanded
 passed; the displacement objective selected 4/3 mm at 34.72496 N·m,
 leaving 0.07504 N·m of modeled output headroom. These are static estimates.
 [CLI and load case](../../core/assembly/README.md#gearbox-output-shaft-holding-limit).
+
+### Job 405 · register vertical offset using separate rail patches
+
+Four source rail patches at the nominal 800 mm top bounded an injected
+−35 mm offset to approximately [−35.100, −34.900] mm. At the nominal
+740 mm backing both pins remained positive under ±4 mm uncertainty;
+at 775 mm they were withheld, correcting two false absences. The rail
+surface is separate from the measured backing. This is a shared-translation
+simulation on the isolated source geometry. Eleven reports remained New
+without replies and the credit balance was 52. No new job or issue.
+[Reference coordinates and replay](dataset.md#registering-the-height-datum-on-the-rails).
+
+### Robot design · direction-dependent holding capacity of the gearbox output
+
+The example wrist roll needs 3.263653 N·m in its positive direction and
+0.815913 N·m in its negative direction after the 1.3 design factor. The
+side payload governs positive torque, the forward payload negative torque.
+The illustrative 3.3/0.82 N·m gearbox passes both directions, while
+3.2/0.82 and 3.3/0.80 fail the positive and negative checks respectively.
+[Reproducible signed-axis comparison](../../core/assembly/README.md#direction-dependent-gearbox-output-holding-ratings).

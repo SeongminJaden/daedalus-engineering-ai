@@ -79,3 +79,37 @@ def test_output_rating_equality_and_one_float_below():
 def test_output_rating_validation(ratings):
     with pytest.raises(ValueError,match="Output rating"):
         compare_gearboxes(CASES, **STOCK, **MOTOR, gearboxes=[("B",50,.82)], gearbox_output_ratings=ratings)
+
+
+def test_wrist_directional_output_witnesses_and_independent_gates():
+    configs = [("ok",-20,.75), ("pos",-20,.75), ("neg",-20,.75)]
+    r = compare_gearboxes(CASES, **STOCK, **(MOTOR | dict(joint="j4_wrist_roll")),
+                          gearboxes=configs, gearbox_directional_ratings=[("ok",3.3,.82),("pos",3.2,.82),("neg",3.3,.80)])
+    assert r["feasible_options"] == ["ok"]
+    for opt, pos_pass, neg_pass in zip(r["options"],[True,False,True],[True,True,False],strict=True):
+        row, = opt["stocks"]
+        pos, neg = (row["directional_output_holding"][key] for key in ("positive","negative"))
+        assert pos["signed_peak_nm"] == pytest.approx(3.2*9.80665*.08)
+        assert neg["signed_peak_nm"] == pytest.approx(-3.2*9.80665*.02)
+        assert pos["required_nm"] == pytest.approx(pos["signed_peak_nm"]*1.3)
+        assert neg["required_nm"] == pytest.approx(-neg["signed_peak_nm"]*1.3)
+        assert pos["governing_witness"]["scenario"] == "side" and neg["governing_witness"]["scenario"] == "forward"
+        assert pos["passes"] == pos_pass and neg["passes"] == neg_pass
+        assert row["holding_passes"] and row["passes"] == (pos_pass and neg_pass)
+
+
+def test_directional_output_stock_reselection_zero_direction_and_combined_rating():
+    opts = STOCK | dict(upper_walls_m=[.003,.004], forearm_walls_m=[.003,.004], selection_objective="min-worst-displacement")
+    r = compare_gearboxes(CASES, **opts, **MOTOR, gearboxes=[("B",-50,.82),("C",-50,.82)],
+                          gearbox_directional_ratings=[("B",34.8,0.),("C",36,0.)],gearbox_output_ratings=[("C",34.)])
+    b,c = r["options"]
+    assert b["common_count"] == 2 and b["selected_stock"]["forearm_wall_m"] == .003
+    neg = b["stocks"][-1]["directional_output_holding"]["negative"]
+    assert neg["passes"] and neg["required_nm"] == 0 and neg["governing_witness"] is None
+    assert c["common_count"] == 0 and c["stocks"][-1]["directional_output_holding"]["positive"]["passes"]
+
+
+@pytest.mark.parametrize("ratings", [[("bad",1,1)], [("B",1,1)]*2, [("B",0,-1)], [("B",float("nan"),1)]])
+def test_directional_rating_validation(ratings):
+    with pytest.raises(ValueError,match="Directional"):
+        compare_gearboxes(CASES, **STOCK, **MOTOR, gearboxes=[("B",50,.82)], gearbox_directional_ratings=ratings)

@@ -86,3 +86,25 @@ def test_crown_height_cancels_flat_or_tilted_planes_and_measures_known_profile()
     curved[14, 15] = np.nan
     with pytest.raises(ValueError, match="finite"):
         crown_height_mm(curved)
+
+
+def test_rail_datum_intersection_and_registered_pin_decisions():
+    import json
+    from pathlib import Path
+    from scripts.check_pin_inspection_fallback import datum_interval
+
+    assert datum_interval([765., 765.125, 765., 765.125], 800., .125) == [-35., -34.875]
+    assert datum_interval([765., 766., 765., 765.], 800., .125) is None
+    assert datum_interval([765., float("nan"), 765., 765.], 800., .125) is None
+    path = Path(__file__).resolve().parents[1] / "docs/physical_ai/roller-web-405-rail-datum.json"
+    data = json.loads(path.read_text())
+    control = data["isolated_control"]
+    interval = datum_interval([r["observed_y_mm"] for r in control["reference_patches"]],
+                              control["nominal_rail_y_mm"], data["height_error_mm"])
+    assert interval == control["estimated_bias_mm"] and interval[0] <= data["datum_bias_mm"] <= interval[1]
+    for row in control["intact_source_controls"]:
+        assert row["registered_deck_compatible"] == (row["backing_mm"] == 740)
+        ambiguous = row["backing_mm"] == 775 and row["max_abs_xz_px"] == 8
+        assert row["registered_decision"] == ("indeterminate" if ambiguous else "present")
+        if ambiguous:
+            assert row["gated"] == "absent"

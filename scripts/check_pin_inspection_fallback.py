@@ -30,7 +30,17 @@ def deck_mm(patches):
     return 1000 * np.percentile(patches, 5, axis=(-2, -1))
 
 
-def isolated_controls(directory, report):
+def datum_interval(observed_mm, nominal_mm, error_mm):
+    """Intersect reference bounds for a shared vertical translation, or abstain."""
+    values = np.asarray(observed_mm)
+    if values.shape != (4,) or not np.isfinite(values).all():
+        return None
+    low = float(values.max() - nominal_mm - error_mm)
+    high = float(values.min() - nominal_mm + error_mm)
+    return [low, high] if low <= high else None
+
+
+def isolated_controls(directory, report, *, register_rails=False):
     from scripts.measure_roller_background_transfer import crown_height_mm
     from scripts.measure_roller_visibility import depth_map, load_inputs
 
@@ -38,6 +48,19 @@ def isolated_controls(directory, report):
     expected = json.loads((DATA / "roller-web-405-visibility.json").read_text())["sha256"]
     if hashes != expected:
         raise ValueError("Unexpected isolated roller geometry")
+    references = []
+    interval = None
+    if register_rails:
+        if "deck_band_mm" not in report:
+            raise ValueError("Rail registration requires the backing check")
+        for x in (.3, .9):
+            for rail, z in enumerate((.015, -.415)):
+                depth, owners = depth_map(meshes["source"], [x, .8, z], 1, 1, .0005, (4, 4))
+                if not np.all(owners == f"rail-{rail}"):
+                    raise ValueError("Reference rays missed their expected rail surface")
+                observed = float(1000 * np.median(depth) + report.get("datum_bias_mm", 0.))
+                references.append(dict(x_m=x, z_m=z, observed_y_mm=observed))
+        interval = datum_interval([r["observed_y_mm"] for r in references], 800., report["height_error_mm"])
     rows = []
     for side, z in enumerate((.0025, -.4025)):
         raw, _ = depth_map(meshes["source"], [.6, .78, z], 1, 1)
@@ -61,8 +84,16 @@ def isolated_controls(directory, report):
                     decks = [deck_mm(observed[8-dz:24-dz, 8+x:40+x]) for x in offsets for dz in offsets]
                     ok = bool(compatible_backing(min(decks), max(decks), report["height_error_mm"]))
                     row.update(deck_compatible=ok, gated=row["combined"] if ok else crown)
+                    if register_rails:
+                        registered = interval is not None and bool(compatible_backing(
+                            min(decks) - interval[1], max(decks) - interval[0], report["height_error_mm"]))
+                        row.update(registered_deck_compatible=registered,
+                                   registered_decision=row["combined"] if registered else crown)
                 rows.append(row)
-    return dict(job=405, sha256=hashes, intact_source_controls=rows)
+    result = dict(job=405, sha256=hashes, intact_source_controls=rows)
+    if register_rails:
+        result.update(nominal_rail_y_mm=800., reference_patches=references, estimated_bias_mm=interval)
+    return result
 
 
 def compare(height_error_mm, *, check_deck=False, datum_bias_mm=0.):
@@ -113,8 +144,11 @@ if __name__ == "__main__":
     parser.add_argument("--isolated-control", type=Path, help="Directory with the two archived job 405 GLBs")
     parser.add_argument("--check-deck", action="store_true", help="Enable relief only within the nominal deck-height band")
     parser.add_argument("--datum-bias-mm", type=float, default=0., help="Simulated uniform height offset from the CAD datum")
+    parser.add_argument("--rail-datum", action="store_true", help="Use four isolated source rail patches to bound a vertical offset")
     args = parser.parse_args()
+    if args.rail_datum and not (args.isolated_control and args.check_deck):
+        parser.error("--rail-datum requires --isolated-control and --check-deck")
     result = compare(args.height_error_mm, check_deck=args.check_deck, datum_bias_mm=args.datum_bias_mm)
     if args.isolated_control:
-        result["isolated_control"] = isolated_controls(args.isolated_control, result)
+        result["isolated_control"] = isolated_controls(args.isolated_control, result, register_rails=args.rail_datum)
     print(json.dumps(result, allow_nan=False))

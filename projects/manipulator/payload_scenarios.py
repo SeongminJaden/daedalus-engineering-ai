@@ -179,7 +179,7 @@ def select_common_stock(candidates, objective):
 
 
 def compare_scenarios(scenarios, *, export_directory=None, static_drives=None, motor_standstill_ratings=None,
-                      motor_speed_checks=None, **options):
+                      motor_speed_checks=None, report_signed_drive_torques=False, **options):
     """Select one common geometry for a sequence of (name, tool-local XYZ) load cases."""
     if not 1 <= len(scenarios) <= 8:
         raise ValueError("Specify 1 to 8 named payload CoM scenarios")
@@ -215,6 +215,14 @@ def compare_scenarios(scenarios, *, export_directory=None, static_drives=None, m
                 motors = _motor_envelope(envelope, drives, ratings)["joints"]
                 for joint, limit in ratings.items():
                     motor = motors[joint]
+                    if report_signed_drive_torques:
+                        signed = item.setdefault("signed_output_torques_nm", {}).setdefault(joint, {})
+                        point = envelope["joints"][joint]
+                        for key, sign in (("min",-1), ("max",1)):
+                            value = point[key+"_nm"]
+                            if key not in signed or sign * value > sign * signed[key]:
+                                signed[key] = value
+                                signed[key+"_witness"] = point[key+"_witness"]
                     gear = item.setdefault("minimum_reductions", {})
                     required = envelope["joints"][joint]["required_nm"]
                     if joint not in gear or required > gear[joint]["required_joint_nm"]:

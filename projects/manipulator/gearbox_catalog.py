@@ -7,7 +7,7 @@ from .payload_scenarios import add_scenario_arguments, compare_scenarios, parse_
 
 
 def compare_gearboxes(scenarios, *, joint, gearboxes, motor_rating_nm, joint_speed_rad_s,
-                      motor_limit_rad_s, gearbox_output_ratings=None, **stock_options):
+                      motor_limit_rad_s, gearbox_output_ratings=None, gearbox_directional_ratings=None, **stock_options):
     """Compare labeled signed reductions and blocked torque factors with the same motor."""
     if not 1 <= len(gearboxes) <= 8:
         raise ValueError("Specify one to eight gearbox options")
@@ -22,9 +22,15 @@ def compare_gearboxes(scenarios, *, joint, gearboxes, motor_rating_nm, joint_spe
         if name not in names or name in output_ratings or not math.isfinite(limit) or limit <= 0:
             raise ValueError("Output rating requires a unique catalog gearbox and a positive finite torque")
         output_ratings[name] = limit
+    directional = {}
+    for name, positive, negative in gearbox_directional_ratings or ():
+        limits = (float(positive), float(negative))
+        if name not in names or name in directional or any(not math.isfinite(v) or v < 0 for v in limits):
+            raise ValueError("Directional ratings require a unique named gearbox and finite nonnegative magnitudes")
+        directional[name] = limits
     options = []
     for name, ratio, factor in gearboxes:
-        result = compare_scenarios(scenarios, static_drives=[(joint, ratio, factor)],
+        result = compare_scenarios(scenarios, report_signed_drive_torques=name in directional, static_drives=[(joint, ratio, factor)],
                     motor_standstill_ratings=[(joint, motor_rating_nm)],
                     motor_speed_checks=[(joint, joint_speed_rad_s, motor_limit_rad_s)], **stock_options)
         speed = result["scope"]["drive_speed_checks"][joint]
@@ -47,6 +53,18 @@ def compare_gearboxes(scenarios, *, joint, gearboxes, motor_rating_nm, joint_spe
                 stock["gearbox_output_holding"] = dict(required_nm=output, rating_nm=limit,
                         spare_nm=limit-output, passes=output <= limit, governing_witness=reduction["governing_witness"])
                 stock["passes"] = stock["passes"] and output <= limit
+            if name in directional:
+                extrema = row["signed_output_torques_nm"][joint]
+                checks = {}
+                for direction, key, sign, cap in (
+                        ("positive","max",1,directional[name][0]), ("negative","min",-1,directional[name][1])):
+                    peak = sign * extrema[key]
+                    required = max(0., peak) * result["scope"]["torque_margin"]
+                    checks[direction] = dict(signed_peak_nm=extrema[key] if peak > 0 else 0.,
+                            required_nm=required, rating_nm=cap, spare_nm=cap-required, passes=required <= cap,
+                            governing_witness=extrema[key+"_witness"] if peak > 0 else None)
+                stock["directional_output_holding"] = checks
+                stock["passes"] = stock["passes"] and all(check["passes"] for check in checks.values())
             stocks.append(stock)
             if stock["passes"]:
                 eligible.append(row)
@@ -67,6 +85,9 @@ if __name__ == "__main__":
                         metavar=("NAME","SIGNED_RATIO","BLOCKED_FACTOR"))
     parser.add_argument("--gearbox-output-rating-nm", dest="gearbox_output_ratings", action="append", nargs=2,
                         metavar=("NAME","NM"), help="Optional output shaft holding torque rating for a named gearbox")
+    parser.add_argument("--gearbox-directional-rating-nm", dest="gearbox_directional_ratings", action="append", nargs=3,
+                        metavar=("NAME","POSITIVE_NM","NEGATIVE_NM"),
+                        help="Output holding ratings as magnitudes for each sign of the modeled joint axis")
     parser.add_argument("--motor-rating-nm", required=True, type=float)
     parser.add_argument("--joint-speed-rad-s", required=True, type=float)
     parser.add_argument("--motor-limit-rad-s", required=True, type=float)

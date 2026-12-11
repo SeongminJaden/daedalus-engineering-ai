@@ -1843,3 +1843,29 @@ the new ceiling by 0.25423 N·m even though the motor passes at 0.85498 N·m.
 Two stock pairs remain. The selector chooses 4/3 mm at 34.72496 N·m output,
 with 0.07504 N·m spare. The extended pose with the forward 3.2 kg load governs.
 This check assumes the same output torque rating for both holding directions.
+
+#### Direction-dependent gearbox output holding ratings
+
+If the two output directions have different holding capacities, supply both
+as nonnegative magnitudes in N·m. Positive and negative follow the modeled
+joint axis. Confirm that the manufacturer's output direction is mapped to
+that axis in the installed configuration. A reversing gear changes the motor
+shaft sign. The output convention follows the joint axis for either gear direction.
+
+```sh
+python -m projects.manipulator.gearbox_catalog --joint j4_wrist_roll \
+  --gearbox A -20 .75 --gearbox B -20 .75 --gearbox C -20 .75 \
+  --gearbox-directional-rating-nm A 3.3 .82 --gearbox-directional-rating-nm B 3.2 .82 \
+  --gearbox-directional-rating-nm C 3.3 .80 --motor-rating-nm .87 --joint-speed-rad-s 2 --motor-limit-rad-s 101 \
+  --upper-walls-m .004 --forearm-walls-m .004 --limits-nm 10 40 30 10 15 10 \
+  --stress-limit-pa 2000000 --tool-limit-m .000080 --target-kg 3 --required-reserve-kg .2 \
+  --tool-mass-kg .5 --tool-com-m .08 .04 0 --scenario forward .04 0 .02 --scenario side 0 0 -.08
+```
+
+The 3.2 kg side payload produces +2.51050 N·m and the forward payload
+produces −0.62763 N·m on the wrist roll output. The required magnitudes with
+the 1.3 margin are 3.26365 and 0.81591 N·m. A passes both directions.
+B exceeds its positive rating by 0.06365 N·m. C exceeds its negative rating
+by 0.01591 N·m. Each directional result includes its governing scenario and
+pose. A direction carrying no torque has zero demand and no load witness.
+A symmetric output rating, if supplied as well, remains an independent limit.
