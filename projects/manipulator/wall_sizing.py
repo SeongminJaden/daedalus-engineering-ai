@@ -327,6 +327,27 @@ def _mass_frontier(points, cost):
     return frontier
 
 
+def _frontier_holding_torques(frontier, rows, target, reserve):
+    """Compare margin-adjusted peak holding requirements against the lightest frontier stock."""
+    lookup = {(r["upper_wall_m"], r["forearm_wall_m"]):r for r in rows}
+    reference = None
+    for point in frontier:
+        stock = lookup[point["upper_wall_m"], point["forearm_wall_m"]]
+        peaks = {}
+        for case, mass, endpoint, actual in _load_endpoints(stock, target, reserve, None):
+            for req in actual["joint_requirements"]:
+                joint = req["joint"]
+                if joint not in peaks or req["required_nm"] > peaks[joint]["required_nm"]:
+                    peaks[joint] = dict(required_nm=req["required_nm"], spare_nm=req["spare_nm"],
+                                        witness=dict(load_case=case, payload_kg=mass, endpoint=endpoint,
+                                                     pose=req["limiting_pose"]))
+        if reference is None:
+            reference = peaks
+        for joint, entry in peaks.items():
+            entry["delta_vs_lightest_nm"] = entry["required_nm"] - reference[joint]["required_nm"]
+        point["holding_torques_by_joint"] = peaks
+
+
 def _frontier_upgrades(frontier):
     """Compare adjacent distinct mass/headroom levels after dominance filtering."""
     levels = []
@@ -422,7 +443,7 @@ def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, 
                  buckling_k_factors=None, buckling_min_factor=None, buckling_model="euler",
                  column_compressive_yield_pa=None, plate_buckling_k=None, plate_proportional_limit_pa=None, plate_min_factor=1.,
                  include_joint_requirements=False, report_holding_torques=False, required_reserve_kg=0., link_mass_budget_kg=None,
-                 selection_objective="min-mass", min_stress_displacement_headroom=0.):
+                 selection_objective="min-mass", min_stress_displacement_headroom=0., compare_frontier_torques=False):
     """Compare catalog pairs at fixed outer dimensions, payload, tool and sampled poses."""
     if (isinstance(min_stress_displacement_headroom, bool) or not math.isfinite(min_stress_displacement_headroom)
             or not 0 <= min_stress_displacement_headroom <= 1):
@@ -581,8 +602,9 @@ def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, 
             row["passes"] = row["passes"] and demand <= limit
         if report_holding_torques:
             row["holding_torques_nm"] = design["holding_torques_nm"]
-        if include_joint_requirements:
+        if include_joint_requirements or compare_frontier_torques:
             row["joint_requirements"] = design["joint_requirements"]
+        if include_joint_requirements:
             row["combined_payload_bounds"] = design["combined_payload_interval"]
             row["stress_combined_payload_bounds"] = design["root_stress_combined_interval"]
             row["torque_payload_bounds"] = {k: design[k] for k in (
@@ -902,6 +924,8 @@ def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, 
                                  else point["arm_link_mass_kg"] <= link_mass_budget_kg,
                                  meets_required_headroom=point["minimum_fractional_headroom"] >= min_stress_displacement_headroom))
     report["mass_common_headroom_frontier"] = _mass_frontier(alternatives, lambda p: -p["minimum_fractional_headroom"])
+    if compare_frontier_torques:
+        _frontier_holding_torques(report["mass_common_headroom_frontier"], rows, target_kg, required_reserve_kg)
     report["mass_common_headroom_upgrades"] = _frontier_upgrades(report["mass_common_headroom_frontier"])
     if best is None:
         misses = []
@@ -1050,6 +1074,8 @@ def add_static_arguments(parser):
     parser.add_argument("--capacity-torsional-shear", action="store_true", help="Apply the torsional shear allowable across the full axial displacement payload interval")
     parser.add_argument("--capacity-root-stress", action="store_true", help="Apply root normal stress limits over the entire torque and axial-displacement payload interval")
     parser.add_argument("--beam-axial-capacity", action="store_true", help="Intersect static torque and axial-plus-bending payload intervals over actual wall endpoints")
+    parser.add_argument("--compare-frontier-torques", action="store_true",
+                        help="Compare joint peak holding requirements across mass/headroom frontier stock")
     parser.add_argument("--limits-nm", type=float, nargs=6, required=True)
     parser.add_argument("--link-mass-budget-kg", type=float, help="Inclusive total nominal mass limit for the six moving links in kg")
     parser.add_argument("--min-stress-displacement-headroom", type=float, default=0.,

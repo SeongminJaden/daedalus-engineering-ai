@@ -1144,3 +1144,23 @@ def test_frontier_upgrade_cost_in_twenty_kg_catalog():
     assert first["additional_mass_kg"] == pytest.approx(.02795598443)
     assert second["additional_mass_kg"] == pytest.approx(.02042801391)
     assert [p["gain_percentage_points"] for p in (first,second)] == pytest.approx([8.228879888,9.174082998])
+
+
+def test_frontier_torque_increments_match_reserve_pose_replay_and_upstream_mass():
+    opts = dict(upper_walls_m=[.001,.0012],forearm_walls_m=[.001,.0012],stress_limit_pa=21e6,
+                tool_limit_m=.001,limits_nm=[1000]*6,waypoints={"extended":[0]*6,"upright":[0,math.pi/2,0,0,0,0]},
+                target_kg=20.,required_reserve_kg=1.,wall_undersize_m=(.0001,.0001))
+    r = select_walls(**opts, compare_frontier_torques=True)
+    first, middle, last = [p["holding_torques_by_joint"] for p in r["mass_common_headroom_frontier"]]
+    assert first["j2_shoulder"]["delta_vs_lightest_nm"] == 0.
+    assert middle["j3_elbow"]["delta_vs_lightest_nm"] == 0.  # Upper tube is upstream of elbow.
+    assert middle["j2_shoulder"]["delta_vs_lightest_nm"] == pytest.approx(.034399543)
+    for joint, delta in [("j2_shoulder",.106217985),("j3_elbow",.021545533)]:
+        assert last[joint]["delta_vs_lightest_nm"] == pytest.approx(delta)
+        assert last[joint]["witness"] == dict(load_case="reserve",payload_kg=21.,endpoint="nominal",pose="extended")
+    # Replay the governing geometry, pose and mass using the existing signed holding model.
+    replay = select_walls(**(opts | dict(upper_walls_m=[.0012],forearm_walls_m=[.0012],target_kg=21.,
+                            required_reserve_kg=0.,wall_undersize_m=(0.,0.),waypoints={"extended":[0]*6})),
+                          report_holding_torques=True)
+    for joint, signed in replay["selected"]["holding_torques_nm"]["extended"].items():
+        assert last[joint]["required_nm"] == pytest.approx(abs(signed)*replay["torque_margin"])

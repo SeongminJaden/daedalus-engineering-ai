@@ -3013,3 +3013,35 @@ is dominated. A catalog with fewer than two distinct levels has no upgrades.
 These increments are measured from the preceding stock pair. For example,
 the final step adds 20.428 g to the intermediate arm, while the resulting
 arm exceeds the 1.38 kg budget by 18.741 g.
+
+#### Actuator holding demand for the stock alternatives
+
+With `--compare-frontier-torques`, each mass/headroom frontier entry includes
+the six joint output holding requirements and their changes from the first
+(lightest) frontier pair. Each peak includes the configured static torque
+margin (1.3 in this example) and is taken across the same poses, target and
+reserve loads, and discrete wall endpoints. Each joint retains its own
+governing witness. The delta compares peak magnitudes; different stock
+can reach those peaks under different conditions.
+
+```sh
+pose_file=$(mktemp)
+printf '%s\n' '{"extended":[0,0,0,0,0,0],"upright":[0,1.5707963267948966,0,0,0,0]}' > "$pose_file"
+python -m projects.manipulator.wall_sizing \
+  --upper-walls-m .001 .0012 --forearm-walls-m .001 .0012 --waypoints "$pose_file" \
+  --target-kg 20 --required-reserve-kg 1 --wall-undersize-m .0001 .0001 \
+  --limits-nm 1000 1000 1000 1000 1000 1000 --stress-limit-pa 21000000 --tool-limit-m .001 \
+  --compare-frontier-torques |
+  python -c 'import json,sys; print([(p["upper_wall_m"],p["forearm_wall_m"],p["holding_torques_by_joint"]["j2_shoulder"],p["holding_torques_by_joint"]["j3_elbow"]) for p in json.load(sys.stdin)["mass_common_headroom_frontier"]])'
+rm "$pose_file"
+```
+
+| Upper / forearm gauge | Shoulder requirement | Elbow requirement | Change from lightest, shoulder / elbow |
+| --- | ---: | ---: | ---: |
+| 1.0 / 1.0 mm | 163.72362 N·m | 110.57046 N·m | 0 / 0 N·m |
+| 1.2 / 1.0 mm | 163.75801 N·m | 110.57046 N·m | +0.03440 / 0 N·m |
+| 1.2 / 1.2 mm | 163.82983 N·m | 110.59201 N·m | +0.10622 / +0.02155 N·m |
+
+The nominal walls govern these holding loads with 21 kg at full extension.
+Extra upper-arm mass increases shoulder demand and leaves the downstream
+elbow demand unchanged. These figures concern static gravity loading.

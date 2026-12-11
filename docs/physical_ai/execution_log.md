@@ -6684,3 +6684,23 @@ For the 21 kg extended case, switching upper / forearm walls from
 points of common stress/deflection headroom. From there, increasing the
 forearm wall to 1.2 mm adds 20.428 g and gains another 9.174 points.
 [Reproducible design example](../../core/assembly/README.md#incremental-mass-cost-of-the-next-distinct-headroom-improvement).
+
+### Robot design · holding torque across link wall choices
+
+At the 21 kg extended pose, with a 1.3 static torque margin, the lightest
+1.0 / 1.0 mm pair needs 163.72362 N·m at the shoulder and 110.57046 N·m
+at the elbow. Thickening the upper wall alone to 1.2 mm increases shoulder
+demand by 0.03440 N·m with no elbow change. With both walls at 1.2 mm the
+increases are 0.10622 and 0.02155 N·m relative to the lightest stock.
+These are joint output requirements under gravity.
+
+### WEB job 415 · isolated control for the job 400 bushing report
+
+The guide and job list were checked before submitting the single verified
+3,072-triangle input. The quote and observed deduction were 3 credits,
+from 46 to 43. The isolated job completed in 49 s and returned a 41,868-byte
+GLB with 2,638 triangles. At the same sixteen sites, the peak tilt was
+3.215° in isolation versus 29.146° on the corresponding 814-triangle
+part of the full-scene export. This control supports the existing report.
+The thirteen reports showed New without replies at the pre-run check.
+[Input, hashes and comparison](pai-2-compression.md#isolated-bushing-versus-the-full-industrial-workcell).

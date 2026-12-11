@@ -1007,3 +1007,34 @@ for span in 0.5 1 2 4; do
   python -m scripts.measure_bushing_probe_tilt artifacts/beta/complex-workcell-001 --span-mm "$span" > "tilt-${span}mm.json"
 done
 ```
+
+### Isolated bushing versus the full industrial workcell
+
+WEB job 415 used only `bushing-3-0`, the part with the largest measured
+inspection tilt in job 400. Extracting it preserved its source world-space
+vertices, triangle indices and original placement. It was the only mesh
+submitted. Both jobs used Modeled Asset / Real-time Render. The isolated
+job used automatic reduction and GLB output, took 49 s and cost 3 credits.
+
+| Geometry measured at the same 16 sites | Part triangles | Maximum inferred tilt | Sites above 5° |
+| --- | ---: | ---: | ---: |
+| Original bushing | 3,072 | 0° | 0 / 16 |
+| In job 400's full workcell | 814 | 29.146° | 4 / 16 |
+| Alone in job 415 | 2,638 | 3.215° | 0 / 16 |
+
+At the site that reached 29.146° in the full scene, the isolated export
+measured 0.502°. The input geometry and depth estimator were held fixed,
+but the automatic optimizer retained different triangle counts. The pair
+therefore shows a scene-dependent outcome; it cannot distinguish a
+triangle-budget effect from other processing differences. The 5° threshold
+is an illustrative inspection criterion.
+
+[Exact isolated input](isolated-bushing-415-source.glb) ·
+[Per-site angles and hashes](bushing-web-415-context.json).
+In the JSON the workcell byte count and digest identify the whole decoded
+GLB, while its triangle count refers to the selected part only.
+
+```sh
+python -m scripts.compare_bushing_context docs/physical_ai/isolated-bushing-415-source.glb \
+  artifacts/beta/complex-workcell-001/decoded.glb artifacts/beta/bushing-control-001/bushing-3-0_glb.low.glb
+```
