@@ -15,3 +15,32 @@ def test_bore_uses_edges_and_fixed_axis():
     assert radius_mm(profiles[:1], np.zeros(2)) is None
     assert radius_mm([profiles[0][:-1], profiles[1]], np.zeros(2)) is None
     assert radius_mm(profiles, np.array([.011, 0])) is None
+
+
+def test_shifted_square_and_shared_axis_across_heights():
+    pytest.importorskip("scipy")
+    from scripts.measure_workcell_bores import recenter
+
+    square = np.array([[-1., -1.], [1., -1.], [1., 1.], [-1., 1.], [-1., -1.]])
+    outer = .02 * square
+    left = [.01 * square - [.001, 0], outer]
+    right = [.01 * square + [.001, 0], outer]
+    one = recenter([right], np.zeros(2))
+    assert one["fixed_mm"] == pytest.approx(9)
+    assert one["offset_xz_mm"] == pytest.approx([1, 0])
+    assert one["achieved_mm"] == pytest.approx(10)
+    both = recenter([right, left], np.zeros(2))
+    assert both["upper_mm"] == pytest.approx(9)
+    assert both["achieved_mm"] == pytest.approx(9)
+    assert recenter([left, []], np.zeros(2)) is None
+
+
+def test_notch_is_not_filled_by_the_convex_upper_bound():
+    pytest.importorskip("scipy")
+    from scripts.measure_workcell_bores import recenter
+
+    inner = np.array([[-10., -10.], [10., -10.], [10., 10.], [0., 6.],
+                      [-10., 10.], [-10., -10.]]) / 1000
+    result = recenter([[inner, inner * 2]], np.zeros(2))
+    assert result["upper_mm"] == pytest.approx(10)
+    assert result["achieved_mm"] == pytest.approx(6)

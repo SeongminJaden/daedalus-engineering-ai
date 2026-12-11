@@ -30,12 +30,57 @@ def radius_mm(contours, center):
     return min(radii) if len(radii) == 2 else None
 
 
-def measure(mesh, centers):
+def recenter(profiles, center):
+    """Bound one vertical probe across all heights by convex relaxation in mm."""
+    from scipy.optimize import linprog
+    from scipy.spatial import ConvexHull
+
+    constraints = []
+    fixed = []
+    for pair in profiles:
+        radius = radius_mm(pair, center)
+        if radius is None or len(pair) != 2:
+            return None
+        fixed.append(radius)
+        # The disk must fit inside both closed profiles. Taking their convex
+        # hulls can overestimate available space, so recheck actual segments.
+        for points in pair:
+            hull = ConvexHull((points[:-1] - center) * 1000)
+            constraints.extend(hull.equations)
+    if not constraints:
+        return None
+    planes = np.asarray(constraints)
+    result = linprog([0., 0., -1.], A_ub=np.c_[planes[:, :2], np.ones(len(planes))],
+                     b_ub=-planes[:, 2], bounds=[(None, None), (None, None), (0, None)],
+                     method="highs")
+    if not result.success:
+        raise ValueError(result.message)
+    delta = result.x[:2]
+    trial = [radius_mm(pair, center + delta / 1000) for pair in profiles]
+    achieved = min(fixed)
+    if None not in trial and min(trial) > achieved:
+        achieved = min(trial)
+    else:
+        delta = np.zeros(2)
+    if achieved > result.x[2] + 1e-6:
+        raise ValueError("Feasible radius exceeds the convex upper bound")
+    return dict(fixed_mm=min(fixed), offset_xz_mm=delta.tolist(),
+                achieved_mm=achieved, upper_mm=float(result.x[2]))
+
+
+def measure(mesh, centers, *, adjust=False):
     sections = {}
+    profiles = [[] for _ in centers]
     for y in (.749, .766, .784):
         cut = mesh.section(plane_origin=[0, y, 0], plane_normal=[0, 1, 0])
         contours = [] if cut is None else [cut.vertices[e.points][:, [0, 2]] for e in cut.entities]
-        sections[str(y)] = [radius_mm(contours, c) for c in centers]
+        if adjust:
+            for c, slices in zip(centers, profiles):
+                slices.append([p for p in contours if np.max(np.abs(p - c)) <= .032])
+        else:
+            sections[str(y)] = [radius_mm(contours, c) for c in centers]
+    if adjust:
+        return [recenter(slices, c) for slices, c in zip(profiles, centers)]
     return sections
 
 
@@ -43,10 +88,13 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("mesh", type=Path)
     parser.add_argument("source_manifest", type=Path)
+    parser.add_argument("--recenter", action="store_true",
+                        help="Bound a common vertical probe across all sections (requires SciPy)")
     args = parser.parse_args()
     manifest = json.loads(args.source_manifest.read_text())
     centers = np.array(manifest["anchors"]["bushing"]["bounds_centers_m"])[:, [0, 2]]
     scene = trimesh.load_scene(args.mesh, process=False)
-    print(json.dumps(dict(sha256=hashlib.sha256(args.mesh.read_bytes()).hexdigest(),
-                          source_sha256=manifest["sha256"],
-                          radius_mm_by_y_m=measure(scene.to_mesh(), centers)), indent=2))
+    key = "vertical_probes" if args.recenter else "radius_mm_by_y_m"
+    print(json.dumps({"sha256": hashlib.sha256(args.mesh.read_bytes()).hexdigest(),
+                      "source_sha256": manifest["sha256"],
+                      key: measure(scene.to_mesh(), centers, adjust=args.recenter)}, indent=2))

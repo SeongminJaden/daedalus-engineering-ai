@@ -4108,3 +4108,38 @@ against the frozen source camera before reporting improvements.
 Nine reports still showed New without replies. No credits were used.
 The balance was 61. The next workcell check concerns the 36 bushings in
 job 400. Quantify the effect of lateral axis adjustment on bore clearance.
+
+## Lateral alignment of the 36 bushings in job 400 — 2026-12-11 KST
+
+Could the original 19.8 mm diameter straight gauge fit after a horizontal
+translation? We allowed a separate XZ offset for each bushing, held fixed
+across y = 0.749, 0.766 and 0.784 m. The probe axis remained parallel to Y.
+The [per-bushing record](workcell-web-400-probes.json) retains both file
+digests, the original radii, tested offsets and bounds.
+
+For each section we enclosed the two local profiles in their respective
+convex hulls. A linear program maximized the radius of one disk contained
+in all six hulls. This gives an upper bound, since convexification can
+fill an inward notch. We tested the resulting centre against the original
+segments and kept the better of that radius and the fixed-axis result.
+
+| Quantity across 36 locations | Source (mm) | WEB export (mm) |
+| --- | ---: | ---: |
+| Minimum fixed-axis radius | 9.99695 | 9.62152 |
+| Largest verified radius among tested offsets | 9.99697 | 9.83473 |
+| Largest convex upper bound | 9.99697 | 9.87853 |
+
+All 36 source locations admitted the 9.9 mm radius at the sampled heights.
+Even the most permissive returned upper bound fell short by 0.02147 mm.
+Lateral translation alone cannot explain this difference. For a 9.8 mm
+radius the export admitted nine locations, excluded 22 and left five
+unresolved between the bounds. The sampled sections do not establish
+continuous insertion, tilted-axis fit or the behaviour of physical parts.
+
+Run `python scripts/measure_workcell_bores.py FILE.glb cell/manifest.json --recenter`
+with SciPy and the source manifest. Oppositely shifted squares reduced a
+shared radius from 10 to 9 mm. A notch left a 10 mm convex bound but only
+6 mm at the tested centre. The original fixed-axis output reproduced
+byte for byte. No new WEB run was needed. All nine reports remained New
+without replies and the balance stayed at 61 credits. Next evaluate the
+five unresolved locations with a bounded search on the original segments.
