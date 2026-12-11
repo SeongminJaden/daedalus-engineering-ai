@@ -257,6 +257,27 @@ the decision when the crown alone was ambiguous.
 [Paired results and isolated controls](workcell-web-400-deck-gate.json).
 Add `--check-deck` to the fallback replay command to reproduce the comparison.
 
+#### Sensitivity to a vertical datum error
+
+A constant height offset cancels from the two shape scores but shifts the
+absolute backing check. Across all 48 job 400 sites and 289 window offsets,
+the fifth-percentile height was 739.96532 mm. Including ±0.10 mm bounded
+pixel error, the 739–741 mm deck band admits a common vertical offset
+between approximately −0.86532 and +0.93468 mm. At −0.866 mm or +0.935 mm
+all 48 sites lose the relief fallback. Under ±4 mm alignment uncertainty
+this leaves 21 absent calls and 27 indeterminate sites.
+
+The isolated source provides an adverse calibration example. Applying
+a simulated −35 mm offset makes the 775 mm backing appear at 740 mm:
+the two intact pins yield conflicts at exact alignment and false absence
+calls under ±4 mm uncertainty. This is an injected coordinate error, not
+a measured WEB or sensor offset. The height check requires registration
+to an independent fixture datum. Matching the tested deck itself cannot
+establish that registration.
+
+Append `--datum-bias-mm -35 --check-deck --isolated-control DIRECTORY`
+to the fallback replay. [Isolated controls with the injected offset](workcell-web-400-datum-offset.json).
+
 ## Initial sampling budget
 
 - Thirteen families × five parameter sets = **65 unique CAD assets**.

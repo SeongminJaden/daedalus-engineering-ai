@@ -47,8 +47,9 @@ def isolated_controls(directory, report):
             image = np.maximum(raw, height_mm / 1000)
             for radius in (0, 8):
                 offsets = range(-radius, radius + 1)
-                scores = [(crown_height_mm(image, x_px=x, z_px=z_shift),
-                           relief_mm(image[8-z_shift:24-z_shift, 8+x:40+x]))
+                observed = image + report.get("datum_bias_mm", 0.) / 1000
+                scores = [(crown_height_mm(observed, x_px=x, z_px=z_shift),
+                           relief_mm(observed[8-z_shift:24-z_shift, 8+x:40+x]))
                           for x in offsets for z_shift in offsets]
                 scores = np.asarray(scores)
                 limits = np.array([report["crown_threshold_mm"], report["relief_threshold_mm"]])
@@ -57,14 +58,16 @@ def isolated_controls(directory, report):
                 row = dict(site=f"pin-12-{side}", backing_mm=height_mm, max_abs_xz_px=radius,
                                  crown=crown, relief=relief, combined=reconcile(crown, relief))
                 if "deck_band_mm" in report:
-                    decks = [deck_mm(image[8-dz:24-dz, 8+x:40+x]) for x in offsets for dz in offsets]
+                    decks = [deck_mm(observed[8-dz:24-dz, 8+x:40+x]) for x in offsets for dz in offsets]
                     ok = bool(compatible_backing(min(decks), max(decks), report["height_error_mm"]))
                     row.update(deck_compatible=ok, gated=row["combined"] if ok else crown)
                 rows.append(row)
     return dict(job=405, sha256=hashes, intact_source_controls=rows)
 
 
-def compare(height_error_mm, *, check_deck=False):
+def compare(height_error_mm, *, check_deck=False, datum_bias_mm=0.):
+    if not np.isfinite(datum_bias_mm) or (datum_bias_mm and not check_deck):
+        raise ValueError("A simulated datum offset must be finite and requires the deck check")
     primary = evaluate(height_error_mm=height_error_mm)
     uncertainty = primary["uncertainty"]
     with np.load(DATA / "workcell-web-400-pin-rasters.npz", allow_pickle=False) as data:
@@ -77,7 +80,7 @@ def compare(height_error_mm, *, check_deck=False):
         grid = np.array([[relief_mm(export[:, 8-z:24-z, 8+x:40+x]) for x in range(-8, 9)]
                          for z in range(-8, 9)])
         if check_deck:
-            decks = np.array([[deck_mm(export[:, 8-z:24-z, 8+x:40+x]) for x in range(-8, 9)]
+            decks = np.array([[deck_mm(export[:, 8-z:24-z, 8+x:40+x]) + datum_bias_mm for x in range(-8, 9)]
                               for z in range(-8, 9)])
     windows = []
     for window in uncertainty["windows"]:
@@ -99,6 +102,8 @@ def compare(height_error_mm, *, check_deck=False):
                 crown_threshold_mm=primary["threshold_mm"], windows=windows)
     if check_deck:
         result["deck_band_mm"] = list(DECK_BAND_MM)
+    if datum_bias_mm:
+        result["datum_bias_mm"] = datum_bias_mm
     return result
 
 
@@ -107,8 +112,9 @@ if __name__ == "__main__":
     parser.add_argument("--height-error-mm", type=float, default=.1)
     parser.add_argument("--isolated-control", type=Path, help="Directory with the two archived job 405 GLBs")
     parser.add_argument("--check-deck", action="store_true", help="Enable relief only within the nominal deck-height band")
+    parser.add_argument("--datum-bias-mm", type=float, default=0., help="Simulated uniform height offset from the CAD datum")
     args = parser.parse_args()
-    result = compare(args.height_error_mm, check_deck=args.check_deck)
+    result = compare(args.height_error_mm, check_deck=args.check_deck, datum_bias_mm=args.datum_bias_mm)
     if args.isolated_control:
         result["isolated_control"] = isolated_controls(args.isolated_control, result)
     print(json.dumps(result, allow_nan=False))

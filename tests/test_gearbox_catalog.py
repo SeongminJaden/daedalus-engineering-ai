@@ -43,3 +43,39 @@ def test_motor_pass_does_not_override_structural_failure():
     assert row["holding_passes"] and option["speed"]["passes"]
     assert not row["passes"] and result["feasible_options"] == [] and option["selected_stock"] is None
     assert any(f["check"] == "stress" for f in row["failed_scenarios"]["forward"])
+
+
+def test_output_rating_reselects_stock_and_preserves_motor_and_output_failures():
+    opts = STOCK | dict(upper_walls_m=[.003,.004], forearm_walls_m=[.003,.004],
+                        selection_objective="min-worst-displacement")
+    r = compare_gearboxes(CASES, **opts, **MOTOR, gearboxes=[("rated",-50,.82),("unrated",-50,.82),("weak",50,.8)],
+                          gearbox_output_ratings=[("rated",34.8),("weak",34.)])
+    rated, baseline, weak = r["options"]
+    assert (baseline["common_count"], baseline["selected_stock"]["forearm_wall_m"]) == (4,.004)
+    assert (rated["common_count"], rated["selected_stock"]["upper_wall_m"], rated["selected_stock"]["forearm_wall_m"]) == (2,.004,.003)
+    assert weak["common_count"] == 0 and weak["selected_stock"] is None
+    for opt in (rated,weak):
+        row = opt["stocks"][-1]
+        assert row["upper_wall_m"] == row["forearm_wall_m"] == .004
+        output = row["gearbox_output_holding"]
+        assert output["required_nm"] == pytest.approx(35.05422661371512)
+        assert output["spare_nm"] == pytest.approx(output["rating_nm"] - 35.05422661371512)
+        assert not output["passes"] and not row["passes"] and row["holding_passes"] == (opt is rated)
+        assert output["governing_witness"]["load_case"] == "reserve"
+
+
+def test_output_rating_equality_and_one_float_below():
+    import math
+    opts = dict(gearboxes=[("B",-50,.82)], **STOCK, **MOTOR)
+    probe, = compare_gearboxes(CASES, **opts, gearbox_output_ratings=[("B",100)])["options"]
+    rating = probe["stocks"][0]["gearbox_output_holding"]["required_nm"]
+    for limit, passes in [(rating,True),(math.nextafter(rating,0),False)]:
+        opt, = compare_gearboxes(CASES, **opts, gearbox_output_ratings=[("B",limit)])["options"]
+        assert opt["stocks"][0]["gearbox_output_holding"]["passes"] == passes
+        assert bool(opt["selected_stock"]) == passes
+
+
+@pytest.mark.parametrize("ratings", [[("X",1)], [("B",2)]*2, [("B",0)], [("B",float("nan"))], [("B",float("inf"))]])
+def test_output_rating_validation(ratings):
+    with pytest.raises(ValueError,match="Output rating"):
+        compare_gearboxes(CASES, **STOCK, **MOTOR, gearboxes=[("B",50,.82)], gearbox_output_ratings=ratings)

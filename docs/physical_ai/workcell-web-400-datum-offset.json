@@ -1,0 +1,102 @@
+{
+  "job": 400,
+  "sha256": {
+    "source": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+    "export": "89ed5d99dfe970c26dd88b38ea7765fd3dc024348ec39515360fcddfe9d5b7b1"
+  },
+  "datum_bias_mm": -35.0,
+  "height_error_mm": 0.1,
+  "deck_band_mm": [
+    739.0,
+    741.0
+  ],
+  "isolated_control": {
+    "job": 405,
+    "sha256": {
+      "source": "4f8a07c2ae0656a8a4ebd7315a0e7b05f18fa99ae37313571ad0cccb05a3f556",
+      "export": "fcb4e96fe9828b30c1cf55dfd258e7fdd604b9d21d84a474b40a70612dbd7111"
+    },
+    "intact_source_controls": [
+      {
+        "site": "pin-12-0",
+        "backing_mm": 740,
+        "max_abs_xz_px": 0,
+        "crown": "present",
+        "relief": "present",
+        "combined": "present",
+        "deck_compatible": false,
+        "gated": "present"
+      },
+      {
+        "site": "pin-12-0",
+        "backing_mm": 740,
+        "max_abs_xz_px": 8,
+        "crown": "indeterminate",
+        "relief": "present",
+        "combined": "present",
+        "deck_compatible": false,
+        "gated": "indeterminate"
+      },
+      {
+        "site": "pin-12-0",
+        "backing_mm": 775,
+        "max_abs_xz_px": 0,
+        "crown": "present",
+        "relief": "absent",
+        "combined": "conflict",
+        "deck_compatible": true,
+        "gated": "conflict"
+      },
+      {
+        "site": "pin-12-0",
+        "backing_mm": 775,
+        "max_abs_xz_px": 8,
+        "crown": "indeterminate",
+        "relief": "absent",
+        "combined": "absent",
+        "deck_compatible": true,
+        "gated": "absent"
+      },
+      {
+        "site": "pin-12-1",
+        "backing_mm": 740,
+        "max_abs_xz_px": 0,
+        "crown": "present",
+        "relief": "present",
+        "combined": "present",
+        "deck_compatible": false,
+        "gated": "present"
+      },
+      {
+        "site": "pin-12-1",
+        "backing_mm": 740,
+        "max_abs_xz_px": 8,
+        "crown": "indeterminate",
+        "relief": "present",
+        "combined": "present",
+        "deck_compatible": false,
+        "gated": "indeterminate"
+      },
+      {
+        "site": "pin-12-1",
+        "backing_mm": 775,
+        "max_abs_xz_px": 0,
+        "crown": "present",
+        "relief": "absent",
+        "combined": "conflict",
+        "deck_compatible": true,
+        "gated": "conflict"
+      },
+      {
+        "site": "pin-12-1",
+        "backing_mm": 775,
+        "max_abs_xz_px": 8,
+        "crown": "indeterminate",
+        "relief": "absent",
+        "combined": "absent",
+        "deck_compatible": true,
+        "gated": "absent"
+      }
+    ]
+  }
+}

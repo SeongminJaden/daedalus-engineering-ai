@@ -151,3 +151,24 @@ def test_deck_gate_preserves_workcell_calls_and_withholds_high_backing_fallback(
     assert compatible_backing(739.125, 740.875, .125)
     assert not compatible_backing(739.124, 740.875, .125)
     assert not compatible_backing(739.125, 740.876, .125)
+
+
+def test_height_datum_offset_moves_absolute_gate_but_preserves_shape_scores():
+    import numpy as np
+    from scripts.check_pin_inspection_fallback import compare, deck_mm
+    from scripts.measure_roller_background_transfer import crown_height_mm
+    from scripts.evaluate_workcell_pin_relief import relief_mm
+
+    with np.load(DATA / "workcell-web-400-pin-rasters.npz", allow_pickle=False) as data:
+        images = data["export_y_m"]
+        shifted = images - .035
+        np.testing.assert_allclose(deck_mm(shifted), deck_mm(images) - 35)
+        np.testing.assert_allclose(crown_height_mm(shifted), crown_height_mm(images), atol=1e-10)
+        np.testing.assert_allclose(relief_mm(shifted), relief_mm(images), atol=1e-10)
+    for bias, admitted in [(-.866, 0), (-.865, 48), (.934, 48), (.935, 0)]:
+        report = compare(.1, check_deck=True, datum_bias_mm=bias)
+        assert sum(report["windows"][-1]["deck_compatible"]) == admitted
+    evidence = json.loads((DATA / "workcell-web-400-datum-offset.json").read_text())
+    ambiguous = [r for r in evidence["isolated_control"]["intact_source_controls"]
+                 if r["backing_mm"] == 775 and r["max_abs_xz_px"] == 8]
+    assert len(ambiguous) == 2 and all(r["deck_compatible"] and r["gated"] == "absent" for r in ambiguous)

@@ -170,6 +170,14 @@ def _motor_envelope(envelope, drives, ratings):
     return dict(unit="N m", torque_margin=envelope["torque_margin"], joints=motors)
 
 
+def select_common_stock(candidates, objective):
+    def rank(row):
+        group = (row["arm_link_mass_kg"], row["upper_wall_m"], row["forearm_wall_m"])
+        return (row["worst_displacement_m"], *group) if objective == "min-worst-displacement" else group
+
+    return min(candidates, key=rank, default=None)
+
+
 def compare_scenarios(scenarios, *, export_directory=None, static_drives=None, motor_standstill_ratings=None,
                       motor_speed_checks=None, **options):
     """Select one common geometry for a sequence of (name, tool-local XYZ) load cases."""
@@ -237,11 +245,7 @@ def compare_scenarios(scenarios, *, export_directory=None, static_drives=None, m
     common = [row for row in candidates.values() if not row["failed_scenarios"]
               and not failed_speeds]
 
-    def rank(row):
-        group = (row["arm_link_mass_kg"], row["upper_wall_m"], row["forearm_wall_m"])
-        return (row["worst_displacement_m"], *group) if objective == "min-worst-displacement" else group
-
-    selected = min(common, key=rank, default=None)
+    selected = select_common_stock(common, objective)
     if selected is not None:
         selected["structural_margins"] = margins[selected["upper_wall_m"], selected["forearm_wall_m"]]
     scope = {k: v for k, v in report.items() if k not in (

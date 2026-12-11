@@ -5846,3 +5846,23 @@ at blocked factor 0.80 exceeded the torque rating. The −50:1 option at
 exceeded the speed limit at 102 rad/s. The trials assume equal installed
 mass properties and assess holding and speed separately.
 [Gearbox comparison](../../core/assembly/README.md#discrete-gearbox-options-for-one-joint).
+
+### Jobs 400 and 405 · absolute deck checks require a registered datum
+
+Across 48 returned sites the admitted vertical offset spans approximately
+−0.86532 to +0.93468 mm under ±0.10 mm bounded pixel error. Injecting
+−35 mm into the isolated raised-backing control makes the 775 mm backing
+look nominal. Both known intact pins then receive false absence calls at
+±4 mm alignment uncertainty. Relative crown and relief scores cancel a
+uniform shift. This is an offline negative control. My Page showed eleven
+New reports, eleven empty replies and 52 credits. No new job or issue.
+[Data and replay](dataset.md#sensitivity-to-a-vertical-datum-error).
+
+### Robot design · gearbox output holding rating can govern stock selection
+
+For the −50:1 transmission with a 0.82 assumed blocked torque factor,
+the 4/4 mm stock satisfied the 0.87 N·m motor rating but demanded
+35.05423 N·m against a 34.8 N·m gearbox output rating. Two stock pairs
+passed; the displacement objective selected 4/3 mm at 34.72496 N·m,
+leaving 0.07504 N·m of modeled output headroom. These are static estimates.
+[CLI and load case](../../core/assembly/README.md#gearbox-output-shaft-holding-limit).

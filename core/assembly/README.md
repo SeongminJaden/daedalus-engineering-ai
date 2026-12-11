@@ -1816,5 +1816,30 @@ The same 35.05423 N·m joint demand governs all three options in the extended
 pose, forward payload center, at 3.2 kg. The sign on B reverses the motor
 direction. Gearbox factors and ratings in this example are illustrative.
 The comparison assumes identical installed mass properties; a heavier gearbox
-requires an updated arm load model. Output bearing loads, gearbox capacity
-and the motor's operating torque–speed curve require separate checks.
+requires an updated arm load model. Output bearing loads and the motor's operating torque–speed curve require
+separate checks. The next example includes an output shaft holding rating.
+
+#### Gearbox output shaft holding limit
+
+Use a continuous holding torque rating specified at the gearbox output shaft
+for the intended duty. The selector compares that rating directly to the
+joint's largest absolute gravity holding torque after the configured margin.
+Each stock pair records the output shaft demand, spare torque and governing
+load case independently of its motor shaft demand.
+
+```sh
+python -m projects.manipulator.gearbox_catalog --joint j2_shoulder \
+  --gearbox B -50 .82 --gearbox-output-rating-nm B 34.8 \
+  --motor-rating-nm .87 --joint-speed-rad-s 2 --motor-limit-rad-s 101 \
+  --upper-walls-m .003 .004 --forearm-walls-m .003 .004 --limits-nm 10 40 30 10 15 10 \
+  --stress-limit-pa 2000000 --tool-limit-m .000080 --target-kg 3 --required-reserve-kg .2 \
+  --tool-mass-kg .5 --tool-com-m .08 .04 0 --scenario forward .04 0 .02 --scenario side 0 0 -.08 \
+  --selection-objective min-worst-displacement
+```
+
+Without the 34.8 N·m output ceiling, all four stock pairs qualify and the
+displacement objective selects 4/4 mm. Its 35.05423 N·m output demand exceeds
+the new ceiling by 0.25423 N·m even though the motor passes at 0.85498 N·m.
+Two stock pairs remain. The selector chooses 4/3 mm at 34.72496 N·m output,
+with 0.07504 N·m spare. The extended pose with the forward 3.2 kg load governs.
+This check assumes the same output torque rating for both holding directions.
