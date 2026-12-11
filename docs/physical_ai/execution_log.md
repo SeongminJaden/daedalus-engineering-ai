@@ -4634,3 +4634,27 @@ Reproduce with `python -m scripts.measure_roller_platen SOURCE.glb EXPORT.glb`.
 The [measurement file](workcell-web-400-platen.json) records the hashes and
 all individual gaps. My Page showed ten New issues with empty reply fields
 and 58 credits. This offline check incurred no charge.
+
+### Job 400 · can the platen settle onto all three rollers?
+
+We repeated the 22 placements using the same downloaded mesh, allowing
+the rigid 150 × 300 mm face to translate vertically and pitch about its
+centre under a central vertical load. The guide fixed lateral motion and
+roll. We minimized the height of the load point over ±2° of pitch and
+checked that the contact span contained the load line. The face has zero
+thickness and the calculation omits friction, compliance and dynamics.
+
+Each source placement remained level on three rollers. At a 0.0000001 mm
+numerical contact tolerance, 11 export placements contacted three rollers
+and 11 contacted two. Allowing pitch reduced the count of placements with
+a gap above 0.100 mm from seven to four. The maximum gap increased from
+0.141022 to 0.258793 mm. The latter occurred over rollers 6–8 at −0.148293°:
+rollers 7 and 8 supported the face while roller 6 remained clear. The
+0.100 mm threshold is an illustrative comparison scale.
+
+An independent upper convex hull calculation reproduced all 44 equilibrium
+heights. The [pitch record](workcell-web-400-platen-pitch.json) contains the
+input digests, contact spans and per-roller gaps. Reproduce it with
+`python -m scripts.measure_roller_platen_pitch SOURCE.glb EXPORT.glb`.
+No WEB run or additional report was submitted. My Page showed ten New
+reports with empty replies and a balance of 58 credits.

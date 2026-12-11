@@ -1,0 +1,820 @@
+{
+  "job": 400,
+  "pitch_range_deg": [
+    -2.0,
+    2.0
+  ],
+  "assumptions": [
+    "Rigid, zero-thickness rectangular face at fixed XZ centre",
+    "Vertical load at the face centre, with moment-free horizontal guidance",
+    "Translation in Y and rotation about Z only; quasi-static potential minimum",
+    "Unilateral nonpenetration, with no deformation, impact or rolling model"
+  ],
+  "contact_tolerance_mm": 1e-07,
+  "platen_dimensions_mm": [
+    150,
+    300
+  ],
+  "source": {
+    "sha256": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+    "placements_by_first_roller": [
+      {
+        "pitch_deg": 0.0,
+        "center_y_m": 0.800000011920929,
+        "lowering_from_level_mm": -0.0,
+        "gaps_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "support_x_span_m": [
+          -2.449293581093244e-18,
+          0.10000000149011612
+        ],
+        "certified_optimal_pitch_interval_deg": [
+          0.0,
+          -0.0
+        ]
+      },
+      {
+        "pitch_deg": 0.0,
+        "center_y_m": 0.800000011920929,
+        "lowering_from_level_mm": -0.0,
+        "gaps_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "support_x_span_m": [
+          0.05000000074505806,
+          0.15000000596046448
+        ],
+        "certified_optimal_pitch_interval_deg": [
+          0.0,
+          -0.0
+        ]
+      },
+      {
+        "pitch_deg": 0.0,
+        "center_y_m": 0.800000011920929,
+        "lowering_from_level_mm": -0.0,
+        "gaps_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "support_x_span_m": [
+          0.10000000149011612,
+          0.20000000298023224
+        ],
+        "certified_optimal_pitch_interval_deg": [
+          0.0,
+          -0.0
+        ]
+      },
+      {
+        "pitch_deg": 0.0,
+        "center_y_m": 0.800000011920929,
+        "lowering_from_level_mm": -0.0,
+        "gaps_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "support_x_span_m": [
+          0.15000000596046448,
+          0.25
+        ],
+        "certified_optimal_pitch_interval_deg": [
+          0.0,
+          -0.0
+        ]
+      },
+      {
+        "pitch_deg": 0.0,
+        "center_y_m": 0.800000011920929,
+        "lowering_from_level_mm": -0.0,
+        "gaps_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "support_x_span_m": [
+          0.20000000298023224,
+          0.30000001192092896
+        ],
+        "certified_optimal_pitch_interval_deg": [
+          0.0,
+          -0.0
+        ]
+      },
+      {
+        "pitch_deg": 0.0,
+        "center_y_m": 0.800000011920929,
+        "lowering_from_level_mm": -0.0,
+        "gaps_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "support_x_span_m": [
+          0.25,
+          0.3499999940395355
+        ],
+        "certified_optimal_pitch_interval_deg": [
+          0.0,
+          -0.0
+        ]
+      },
+      {
+        "pitch_deg": 0.0,
+        "center_y_m": 0.800000011920929,
+        "lowering_from_level_mm": -0.0,
+        "gaps_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "support_x_span_m": [
+          0.30000001192092896,
+          0.4000000059604645
+        ],
+        "certified_optimal_pitch_interval_deg": [
+          0.0,
+          -0.0
+        ]
+      },
+      {
+        "pitch_deg": 0.0,
+        "center_y_m": 0.800000011920929,
+        "lowering_from_level_mm": -0.0,
+        "gaps_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "support_x_span_m": [
+          0.3499999940395355,
+          0.44999998807907104
+        ],
+        "certified_optimal_pitch_interval_deg": [
+          0.0,
+          -0.0
+        ]
+      },
+      {
+        "pitch_deg": 0.0,
+        "center_y_m": 0.800000011920929,
+        "lowering_from_level_mm": -0.0,
+        "gaps_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "support_x_span_m": [
+          0.4000000059604645,
+          0.5
+        ],
+        "certified_optimal_pitch_interval_deg": [
+          0.0,
+          -0.0
+        ]
+      },
+      {
+        "pitch_deg": 0.0,
+        "center_y_m": 0.800000011920929,
+        "lowering_from_level_mm": -0.0,
+        "gaps_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "support_x_span_m": [
+          0.44999998807907104,
+          0.550000011920929
+        ],
+        "certified_optimal_pitch_interval_deg": [
+          0.0,
+          -0.0
+        ]
+      },
+      {
+        "pitch_deg": 0.0,
+        "center_y_m": 0.800000011920929,
+        "lowering_from_level_mm": -0.0,
+        "gaps_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "support_x_span_m": [
+          0.5,
+          0.6000000238418579
+        ],
+        "certified_optimal_pitch_interval_deg": [
+          0.0,
+          -0.0
+        ]
+      },
+      {
+        "pitch_deg": 0.0,
+        "center_y_m": 0.800000011920929,
+        "lowering_from_level_mm": -0.0,
+        "gaps_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "support_x_span_m": [
+          0.550000011920929,
+          0.6499999761581421
+        ],
+        "certified_optimal_pitch_interval_deg": [
+          0.0,
+          -0.0
+        ]
+      },
+      {
+        "pitch_deg": 0.0,
+        "center_y_m": 0.800000011920929,
+        "lowering_from_level_mm": -0.0,
+        "gaps_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "support_x_span_m": [
+          0.6000000238418579,
+          0.699999988079071
+        ],
+        "certified_optimal_pitch_interval_deg": [
+          0.0,
+          -0.0
+        ]
+      },
+      {
+        "pitch_deg": 0.0,
+        "center_y_m": 0.800000011920929,
+        "lowering_from_level_mm": -0.0,
+        "gaps_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "support_x_span_m": [
+          0.6499999761581421,
+          0.75
+        ],
+        "certified_optimal_pitch_interval_deg": [
+          0.0,
+          -0.0
+        ]
+      },
+      {
+        "pitch_deg": 0.0,
+        "center_y_m": 0.800000011920929,
+        "lowering_from_level_mm": -0.0,
+        "gaps_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "support_x_span_m": [
+          0.699999988079071,
+          0.800000011920929
+        ],
+        "certified_optimal_pitch_interval_deg": [
+          0.0,
+          -0.0
+        ]
+      },
+      {
+        "pitch_deg": 0.0,
+        "center_y_m": 0.800000011920929,
+        "lowering_from_level_mm": -0.0,
+        "gaps_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "support_x_span_m": [
+          0.75,
+          0.8500000238418579
+        ],
+        "certified_optimal_pitch_interval_deg": [
+          0.0,
+          -0.0
+        ]
+      },
+      {
+        "pitch_deg": 0.0,
+        "center_y_m": 0.800000011920929,
+        "lowering_from_level_mm": -0.0,
+        "gaps_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "support_x_span_m": [
+          0.800000011920929,
+          0.8999999761581421
+        ],
+        "certified_optimal_pitch_interval_deg": [
+          0.0,
+          -0.0
+        ]
+      },
+      {
+        "pitch_deg": 0.0,
+        "center_y_m": 0.800000011920929,
+        "lowering_from_level_mm": -0.0,
+        "gaps_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "support_x_span_m": [
+          0.8500000238418579,
+          0.949999988079071
+        ],
+        "certified_optimal_pitch_interval_deg": [
+          0.0,
+          -0.0
+        ]
+      },
+      {
+        "pitch_deg": 0.0,
+        "center_y_m": 0.800000011920929,
+        "lowering_from_level_mm": -0.0,
+        "gaps_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "support_x_span_m": [
+          0.8999999761581421,
+          1.0
+        ],
+        "certified_optimal_pitch_interval_deg": [
+          0.0,
+          -0.0
+        ]
+      },
+      {
+        "pitch_deg": 0.0,
+        "center_y_m": 0.800000011920929,
+        "lowering_from_level_mm": -0.0,
+        "gaps_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "support_x_span_m": [
+          0.949999988079071,
+          1.0499999523162842
+        ],
+        "certified_optimal_pitch_interval_deg": [
+          0.0,
+          -0.0
+        ]
+      },
+      {
+        "pitch_deg": 0.0,
+        "center_y_m": 0.800000011920929,
+        "lowering_from_level_mm": -0.0,
+        "gaps_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "support_x_span_m": [
+          1.0,
+          1.100000023841858
+        ],
+        "certified_optimal_pitch_interval_deg": [
+          0.0,
+          -0.0
+        ]
+      },
+      {
+        "pitch_deg": 0.0,
+        "center_y_m": 0.800000011920929,
+        "lowering_from_level_mm": -0.0,
+        "gaps_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "support_x_span_m": [
+          1.0499999523162842,
+          1.149999976158142
+        ],
+        "certified_optimal_pitch_interval_deg": [
+          0.0,
+          -0.0
+        ]
+      }
+    ]
+  },
+  "export": {
+    "sha256": "89ed5d99dfe970c26dd88b38ea7765fd3dc024348ec39515360fcddfe9d5b7b1",
+    "placements_by_first_roller": [
+      {
+        "pitch_deg": -0.08214583126944867,
+        "center_y_m": 0.8000625156377266,
+        "lowering_from_level_mm": 0.069333635075911,
+        "gaps_mm": [
+          0.0,
+          0.07228429568975335,
+          0.0
+        ],
+        "support_x_span_m": [
+          0.0016406141995741097,
+          0.09999792277812958
+        ],
+        "certified_optimal_pitch_interval_deg": [
+          -0.08214583126944869,
+          -0.08214583126944867
+        ]
+      },
+      {
+        "pitch_deg": 0.0,
+        "center_y_m": 0.7999908328056335,
+        "lowering_from_level_mm": -0.0,
+        "gaps_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "support_x_span_m": [
+          0.04728440723959782,
+          0.15271154212707339
+        ],
+        "certified_optimal_pitch_interval_deg": [
+          0.0,
+          -0.0
+        ]
+      },
+      {
+        "pitch_deg": 0.0,
+        "center_y_m": 0.7999908328056335,
+        "lowering_from_level_mm": -0.0,
+        "gaps_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "support_x_span_m": [
+          0.09999792277812958,
+          0.19998671114444733
+        ],
+        "certified_optimal_pitch_interval_deg": [
+          0.0,
+          -0.0
+        ]
+      },
+      {
+        "pitch_deg": 0.045872353909289204,
+        "center_y_m": 0.8000305313651389,
+        "lowering_from_level_mm": 0.040886920230929165,
+        "gaps_mm": [
+          0.0,
+          0.03968792013160229,
+          0.0
+        ],
+        "support_x_span_m": [
+          0.150415463071507,
+          0.2510688304901123
+        ],
+        "certified_optimal_pitch_interval_deg": [
+          0.045872353909289204,
+          0.04587235390928921
+        ]
+      },
+      {
+        "pitch_deg": 0.09038787168128622,
+        "center_y_m": 0.8000697321333679,
+        "lowering_from_level_mm": 0.001686152002027776,
+        "gaps_mm": [
+          0.0,
+          0.0,
+          0.1583748475066692
+        ],
+        "support_x_span_m": [
+          0.19998671114444733,
+          0.2510688304901123
+        ],
+        "certified_optimal_pitch_interval_deg": [
+          0.09038787168128622,
+          0.09038787168128622
+        ]
+      },
+      {
+        "pitch_deg": 0.035636475180141514,
+        "center_y_m": 0.8001018521959903,
+        "lowering_from_level_mm": 0.030002541475302395,
+        "gaps_mm": [
+          0.0,
+          0.11125482596656278,
+          0.0
+        ],
+        "support_x_span_m": [
+          0.2510688304901123,
+          0.3482376208882362
+        ],
+        "certified_optimal_pitch_interval_deg": [
+          0.035636475180141514,
+          0.03563647518014152
+        ]
+      },
+      {
+        "pitch_deg": -0.1482934544110405,
+        "center_y_m": 0.8001272933217337,
+        "lowering_from_level_mm": 0.004561415731939106,
+        "gaps_mm": [
+          0.2587925022423827,
+          0.0,
+          8.326672684688674e-17
+        ],
+        "support_x_span_m": [
+          0.3482376208882362,
+          0.40272379833117244
+        ],
+        "certified_optimal_pitch_interval_deg": [
+          -0.14829345441104058,
+          -0.1482934544110405
+        ]
+      },
+      {
+        "pitch_deg": -0.0794010767583536,
+        "center_y_m": 0.8000601218576093,
+        "lowering_from_level_mm": 0.07173287985633087,
+        "gaps_mm": [
+          0.0,
+          0.0655143819973608,
+          2.7755575615628914e-17
+        ],
+        "support_x_span_m": [
+          0.3482376208882362,
+          0.4499989151954651
+        ],
+        "certified_optimal_pitch_interval_deg": [
+          -0.07940107675835363,
+          -0.0794010767583536
+        ]
+      },
+      {
+        "pitch_deg": 0.0,
+        "center_y_m": 0.7999908328056335,
+        "lowering_from_level_mm": -0.0,
+        "gaps_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "support_x_span_m": [
+          0.40036728828615253,
+          0.5000336170196533
+        ],
+        "certified_optimal_pitch_interval_deg": [
+          0.0,
+          -0.0
+        ]
+      },
+      {
+        "pitch_deg": 0.0,
+        "center_y_m": 0.7999908328056335,
+        "lowering_from_level_mm": -0.0,
+        "gaps_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "support_x_span_m": [
+          0.4499989151954651,
+          0.5527472140178382
+        ],
+        "certified_optimal_pitch_interval_deg": [
+          0.0,
+          -0.0
+        ]
+      },
+      {
+        "pitch_deg": 0.0,
+        "center_y_m": 0.7999908328056335,
+        "lowering_from_level_mm": -0.0,
+        "gaps_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "support_x_span_m": [
+          0.5000336170196533,
+          0.6000223755836487
+        ],
+        "certified_optimal_pitch_interval_deg": [
+          0.0,
+          -0.0
+        ]
+      },
+      {
+        "pitch_deg": 0.0,
+        "center_y_m": 0.7999908328056335,
+        "lowering_from_level_mm": -0.0,
+        "gaps_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "support_x_span_m": [
+          0.5503907486743361,
+          0.6527360172833514
+        ],
+        "certified_optimal_pitch_interval_deg": [
+          0.0,
+          -0.0
+        ]
+      },
+      {
+        "pitch_deg": 0.0,
+        "center_y_m": 0.7999908328056335,
+        "lowering_from_level_mm": -0.0,
+        "gaps_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "support_x_span_m": [
+          0.6000223755836487,
+          0.7027505253783812
+        ],
+        "certified_optimal_pitch_interval_deg": [
+          0.0,
+          -0.0
+        ]
+      },
+      {
+        "pitch_deg": 0.0,
+        "center_y_m": 0.7999908328056335,
+        "lowering_from_level_mm": -0.0,
+        "gaps_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "support_x_span_m": [
+          0.6503795072383315,
+          0.7495825381840777
+        ],
+        "certified_optimal_pitch_interval_deg": [
+          0.0,
+          -0.0
+        ]
+      },
+      {
+        "pitch_deg": 0.07960300014074598,
+        "center_y_m": 0.800059752098735,
+        "lowering_from_level_mm": 0.07209717406736778,
+        "gaps_mm": [
+          0.0,
+          0.06514927486715114,
+          0.0
+        ],
+        "support_x_span_m": [
+          0.700394054570216,
+          0.8018932844705503
+        ],
+        "certified_optimal_pitch_interval_deg": [
+          0.07960300014074598,
+          0.07960300014074599
+        ]
+      },
+      {
+        "pitch_deg": 0.14796008373214734,
+        "center_y_m": 0.8001269600618713,
+        "lowering_from_level_mm": 0.004889210931061705,
+        "gaps_mm": [
+          0.0,
+          0.0,
+          0.18849618146494002
+        ],
+        "support_x_span_m": [
+          0.7472864591264904,
+          0.8018932844705503
+        ],
+        "certified_optimal_pitch_interval_deg": [
+          0.14796008373214734,
+          0.14796008373214734
+        ]
+      },
+      {
+        "pitch_deg": -0.06832059118616829,
+        "center_y_m": 0.8000744858713327,
+        "lowering_from_level_mm": 0.057363401469804724,
+        "gaps_mm": [
+          0.0,
+          6.938893903907228e-18,
+          0.024045464582515302
+        ],
+        "support_x_span_m": [
+          0.8018932844705503,
+          0.8525725720841548
+        ],
+        "certified_optimal_pitch_interval_deg": [
+          -0.06832059118616837,
+          -0.06832059118616829
+        ]
+      },
+      {
+        "pitch_deg": -0.04608442218352397,
+        "center_y_m": 0.8000332712158814,
+        "lowering_from_level_mm": 0.03814706948849478,
+        "gaps_mm": [
+          0.0,
+          0.04244744242838244,
+          0.0
+        ],
+        "support_x_span_m": [
+          0.8525725720841548,
+          0.9527627592336871
+        ],
+        "certified_optimal_pitch_interval_deg": [
+          -0.046084422183523974,
+          -0.04608442218352397
+        ]
+      },
+      {
+        "pitch_deg": 0.0,
+        "center_y_m": 0.7999908328056335,
+        "lowering_from_level_mm": -0.0,
+        "gaps_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "support_x_span_m": [
+          0.8999887704849243,
+          0.9999774694442749
+        ],
+        "certified_optimal_pitch_interval_deg": [
+          0.0,
+          -0.0
+        ]
+      },
+      {
+        "pitch_deg": 0.0,
+        "center_y_m": 0.7999908328056335,
+        "lowering_from_level_mm": -0.0,
+        "gaps_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "support_x_span_m": [
+          0.9504062884295638,
+          1.050012230873108
+        ],
+        "certified_optimal_pitch_interval_deg": [
+          0.0,
+          -0.0
+        ]
+      },
+      {
+        "pitch_deg": 0.0,
+        "center_y_m": 0.7999908328056335,
+        "lowering_from_level_mm": -0.0,
+        "gaps_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "support_x_span_m": [
+          0.9999774694442749,
+          1.1027258725728106
+        ],
+        "certified_optimal_pitch_interval_deg": [
+          0.0,
+          -0.0
+        ]
+      },
+      {
+        "pitch_deg": 0.045698544796295905,
+        "center_y_m": 0.8000307025623683,
+        "lowering_from_level_mm": 0.0407157230016117,
+        "gaps_mm": [
+          0.0,
+          0.04016432103133599,
+          0.0
+        ],
+        "support_x_span_m": [
+          1.050012230873108,
+          1.1510484218597412
+        ],
+        "certified_optimal_pitch_interval_deg": [
+          0.045698544796295905,
+          0.04569854479629591
+        ]
+      }
+    ]
+  }
+}
