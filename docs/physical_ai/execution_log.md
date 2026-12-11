@@ -5219,3 +5219,26 @@ with the serialized URDF before publishing the bundle. At uniform
 density the corrected upper-arm and forearm centres are respectively
 96.51923 mm and 82.73077 mm along their positive local X axes.
 [Frame convention and independent mass properties](../../core/assembly/README.md#exporting-selected-tube-stock-and-the-simulation-assembly).
+
+### Job 400 · locating the inspection window from the workcell itself
+
+The previous fixed window moved onto neighboring high surfaces at ±3 mm.
+To correct an unknown axial shift, eight reference columns about 8 mm to
+either side of the expected pin axis now locate the exposed bench strip.
+Within a 14 mm search span, the algorithm requires one contiguous low
+band bounded on both sides. Its midpoint places the 4 × 4 inspection
+window. Neither source pixels nor reference labels enter the correction.
+A split, truncated or missing reference band returns an unresolved result.
+
+For all 17 axial offsets from −4 to +4 mm in 0.5 mm steps, all 48
+export locations agreed with their mesh-section labels, including the
+44 absent sites. The intact and pin-removed source controls also gave
+the expected classification in every window. No case was unresolved.
+These are repeated views of the same scene with ideal depth, known
+lateral positions and a known deck height. This experiment measures
+recovery on that scene; independent scenes and sensor noise remain untested.
+
+Run `python -m scripts.measure_pin_inspection_offset artifacts/beta/complex-workcell-001 --register`.
+[Registered depth results](workcell-web-400-pin-registration.json).
+The authenticated report page showed eleven New reports, eleven empty
+reply fields and 55 credits. No new WEB job or manual report was filed.

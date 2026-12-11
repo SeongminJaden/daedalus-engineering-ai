@@ -11,13 +11,13 @@ import trimesh
 from scripts.measure_roller_visibility import depth_map
 
 
-def local_parts(scene, xz):
+def local_parts(scene, xz, half_extent=(.012, .008)):
     # Retain every triangle that can meet the viewport; no clipping in depth.
     parts = []
     for mesh in scene.dump():
         tri = mesh.triangles[:, :, [0, 2]]
-        keep = np.all(tri.min(axis=1) <= xz + [.012, .008], axis=1) & np.all(
-            tri.max(axis=1) >= xz - [.012, .008], axis=1)
+        keep = np.all(tri.min(axis=1) <= xz + half_extent, axis=1) & np.all(
+            tri.max(axis=1) >= xz - half_extent, axis=1)
         if keep.any():
             parts.append((mesh.metadata["name"], mesh.submesh([keep], append=True, repair=False)))
     return parts

@@ -1,0 +1,336 @@
+{
+  "job": 400,
+  "pitch_mm": 0.5,
+  "roi_pixels": [
+    4,
+    4
+  ],
+  "threshold_world_y_mm": 760,
+  "criterion": "strict majority above threshold",
+  "offset_axis": "world Z",
+  "source": {
+    "sha256": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+    "sites": 48,
+    "offsets": [
+      {
+        "offset_mm": -4.0,
+        "false_present": [],
+        "false_absent": [],
+        "unresolved": []
+      },
+      {
+        "offset_mm": -3.5,
+        "false_present": [],
+        "false_absent": [],
+        "unresolved": []
+      },
+      {
+        "offset_mm": -3.0,
+        "false_present": [],
+        "false_absent": [],
+        "unresolved": []
+      },
+      {
+        "offset_mm": -2.5,
+        "false_present": [],
+        "false_absent": [],
+        "unresolved": []
+      },
+      {
+        "offset_mm": -2.0,
+        "false_present": [],
+        "false_absent": [],
+        "unresolved": []
+      },
+      {
+        "offset_mm": -1.5,
+        "false_present": [],
+        "false_absent": [],
+        "unresolved": []
+      },
+      {
+        "offset_mm": -1.0,
+        "false_present": [],
+        "false_absent": [],
+        "unresolved": []
+      },
+      {
+        "offset_mm": -0.5,
+        "false_present": [],
+        "false_absent": [],
+        "unresolved": []
+      },
+      {
+        "offset_mm": 0.0,
+        "false_present": [],
+        "false_absent": [],
+        "unresolved": []
+      },
+      {
+        "offset_mm": 0.5,
+        "false_present": [],
+        "false_absent": [],
+        "unresolved": []
+      },
+      {
+        "offset_mm": 1.0,
+        "false_present": [],
+        "false_absent": [],
+        "unresolved": []
+      },
+      {
+        "offset_mm": 1.5,
+        "false_present": [],
+        "false_absent": [],
+        "unresolved": []
+      },
+      {
+        "offset_mm": 2.0,
+        "false_present": [],
+        "false_absent": [],
+        "unresolved": []
+      },
+      {
+        "offset_mm": 2.5,
+        "false_present": [],
+        "false_absent": [],
+        "unresolved": []
+      },
+      {
+        "offset_mm": 3.0,
+        "false_present": [],
+        "false_absent": [],
+        "unresolved": []
+      },
+      {
+        "offset_mm": 3.5,
+        "false_present": [],
+        "false_absent": [],
+        "unresolved": []
+      },
+      {
+        "offset_mm": 4.0,
+        "false_present": [],
+        "false_absent": [],
+        "unresolved": []
+      }
+    ]
+  },
+  "removed_control": {
+    "sha256": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+    "sites": 48,
+    "offsets": [
+      {
+        "offset_mm": -4.0,
+        "false_present": [],
+        "false_absent": [],
+        "unresolved": []
+      },
+      {
+        "offset_mm": -3.5,
+        "false_present": [],
+        "false_absent": [],
+        "unresolved": []
+      },
+      {
+        "offset_mm": -3.0,
+        "false_present": [],
+        "false_absent": [],
+        "unresolved": []
+      },
+      {
+        "offset_mm": -2.5,
+        "false_present": [],
+        "false_absent": [],
+        "unresolved": []
+      },
+      {
+        "offset_mm": -2.0,
+        "false_present": [],
+        "false_absent": [],
+        "unresolved": []
+      },
+      {
+        "offset_mm": -1.5,
+        "false_present": [],
+        "false_absent": [],
+        "unresolved": []
+      },
+      {
+        "offset_mm": -1.0,
+        "false_present": [],
+        "false_absent": [],
+        "unresolved": []
+      },
+      {
+        "offset_mm": -0.5,
+        "false_present": [],
+        "false_absent": [],
+        "unresolved": []
+      },
+      {
+        "offset_mm": 0.0,
+        "false_present": [],
+        "false_absent": [],
+        "unresolved": []
+      },
+      {
+        "offset_mm": 0.5,
+        "false_present": [],
+        "false_absent": [],
+        "unresolved": []
+      },
+      {
+        "offset_mm": 1.0,
+        "false_present": [],
+        "false_absent": [],
+        "unresolved": []
+      },
+      {
+        "offset_mm": 1.5,
+        "false_present": [],
+        "false_absent": [],
+        "unresolved": []
+      },
+      {
+        "offset_mm": 2.0,
+        "false_present": [],
+        "false_absent": [],
+        "unresolved": []
+      },
+      {
+        "offset_mm": 2.5,
+        "false_present": [],
+        "false_absent": [],
+        "unresolved": []
+      },
+      {
+        "offset_mm": 3.0,
+        "false_present": [],
+        "false_absent": [],
+        "unresolved": []
+      },
+      {
+        "offset_mm": 3.5,
+        "false_present": [],
+        "false_absent": [],
+        "unresolved": []
+      },
+      {
+        "offset_mm": 4.0,
+        "false_present": [],
+        "false_absent": [],
+        "unresolved": []
+      }
+    ]
+  },
+  "export": {
+    "sha256": "89ed5d99dfe970c26dd88b38ea7765fd3dc024348ec39515360fcddfe9d5b7b1",
+    "sites": 48,
+    "offsets": [
+      {
+        "offset_mm": -4.0,
+        "false_present": [],
+        "false_absent": [],
+        "unresolved": []
+      },
+      {
+        "offset_mm": -3.5,
+        "false_present": [],
+        "false_absent": [],
+        "unresolved": []
+      },
+      {
+        "offset_mm": -3.0,
+        "false_present": [],
+        "false_absent": [],
+        "unresolved": []
+      },
+      {
+        "offset_mm": -2.5,
+        "false_present": [],
+        "false_absent": [],
+        "unresolved": []
+      },
+      {
+        "offset_mm": -2.0,
+        "false_present": [],
+        "false_absent": [],
+        "unresolved": []
+      },
+      {
+        "offset_mm": -1.5,
+        "false_present": [],
+        "false_absent": [],
+        "unresolved": []
+      },
+      {
+        "offset_mm": -1.0,
+        "false_present": [],
+        "false_absent": [],
+        "unresolved": []
+      },
+      {
+        "offset_mm": -0.5,
+        "false_present": [],
+        "false_absent": [],
+        "unresolved": []
+      },
+      {
+        "offset_mm": 0.0,
+        "false_present": [],
+        "false_absent": [],
+        "unresolved": []
+      },
+      {
+        "offset_mm": 0.5,
+        "false_present": [],
+        "false_absent": [],
+        "unresolved": []
+      },
+      {
+        "offset_mm": 1.0,
+        "false_present": [],
+        "false_absent": [],
+        "unresolved": []
+      },
+      {
+        "offset_mm": 1.5,
+        "false_present": [],
+        "false_absent": [],
+        "unresolved": []
+      },
+      {
+        "offset_mm": 2.0,
+        "false_present": [],
+        "false_absent": [],
+        "unresolved": []
+      },
+      {
+        "offset_mm": 2.5,
+        "false_present": [],
+        "false_absent": [],
+        "unresolved": []
+      },
+      {
+        "offset_mm": 3.0,
+        "false_present": [],
+        "false_absent": [],
+        "unresolved": []
+      },
+      {
+        "offset_mm": 3.5,
+        "false_present": [],
+        "false_absent": [],
+        "unresolved": []
+      },
+      {
+        "offset_mm": 4.0,
+        "false_present": [],
+        "false_absent": [],
+        "unresolved": []
+      }
+    ]
+  },
+  "registration": "midpoint of one bounded low deck band, eight lateral reference columns"
+}
