@@ -1,0 +1,518 @@
+[
+  {
+    "job": 400,
+    "sha256": {
+      "source": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+      "export": "89ed5d99dfe970c26dd88b38ea7765fd3dc024348ec39515360fcddfe9d5b7b1"
+    },
+    "pitch_mm": 1.0,
+    "shape_rows_cols": [
+      20,
+      1220
+    ],
+    "rows": [
+      {
+        "asset": "source",
+        "rail": "rail-0",
+        "primitive_double_sided": [
+          false
+        ],
+        "pixels": 24400,
+        "front_hits": 24400,
+        "two_sided_hits": 24400,
+        "material_hits": 24400,
+        "beyond_30mm": 0,
+        "far_height_shift_mm": null,
+        "error_strips": [
+          {
+            "width_mm": 1,
+            "probe_length_mm": 10,
+            "longest": {
+              "length_px": 0,
+              "first_col": null,
+              "first_row": null
+            },
+            "entirely_wrong_placements": 0,
+            "total_placements": 24220
+          },
+          {
+            "width_mm": 5,
+            "probe_length_mm": 10,
+            "longest": {
+              "length_px": 0,
+              "first_col": null,
+              "first_row": null
+            },
+            "entirely_wrong_placements": 0,
+            "total_placements": 19376
+          },
+          {
+            "width_mm": 10,
+            "probe_length_mm": 10,
+            "longest": {
+              "length_px": 0,
+              "first_col": null,
+              "first_row": null
+            },
+            "entirely_wrong_placements": 0,
+            "total_placements": 13321
+          },
+          {
+            "width_mm": 20,
+            "probe_length_mm": 10,
+            "longest": {
+              "length_px": 0,
+              "first_col": null,
+              "first_row": null
+            },
+            "entirely_wrong_placements": 0,
+            "total_placements": 1211
+          }
+        ]
+      },
+      {
+        "asset": "source",
+        "rail": "rail-1",
+        "primitive_double_sided": [
+          false
+        ],
+        "pixels": 24400,
+        "front_hits": 24400,
+        "two_sided_hits": 24400,
+        "material_hits": 24400,
+        "beyond_30mm": 0,
+        "far_height_shift_mm": null,
+        "error_strips": [
+          {
+            "width_mm": 1,
+            "probe_length_mm": 10,
+            "longest": {
+              "length_px": 0,
+              "first_col": null,
+              "first_row": null
+            },
+            "entirely_wrong_placements": 0,
+            "total_placements": 24220
+          },
+          {
+            "width_mm": 5,
+            "probe_length_mm": 10,
+            "longest": {
+              "length_px": 0,
+              "first_col": null,
+              "first_row": null
+            },
+            "entirely_wrong_placements": 0,
+            "total_placements": 19376
+          },
+          {
+            "width_mm": 10,
+            "probe_length_mm": 10,
+            "longest": {
+              "length_px": 0,
+              "first_col": null,
+              "first_row": null
+            },
+            "entirely_wrong_placements": 0,
+            "total_placements": 13321
+          },
+          {
+            "width_mm": 20,
+            "probe_length_mm": 10,
+            "longest": {
+              "length_px": 0,
+              "first_col": null,
+              "first_row": null
+            },
+            "entirely_wrong_placements": 0,
+            "total_placements": 1211
+          }
+        ]
+      },
+      {
+        "asset": "export",
+        "rail": "rail-0",
+        "primitive_double_sided": [
+          true
+        ],
+        "pixels": 24400,
+        "front_hits": 13720,
+        "two_sided_hits": 24400,
+        "material_hits": 24400,
+        "beyond_30mm": 10680,
+        "far_height_shift_mm": [
+          59.99082326889038,
+          59.99082326889038
+        ],
+        "error_strips": [
+          {
+            "width_mm": 1,
+            "probe_length_mm": 10,
+            "longest": {
+              "length_px": 610,
+              "first_col": 305,
+              "first_row": 15
+            },
+            "entirely_wrong_placements": 10365,
+            "total_placements": 24220
+          },
+          {
+            "width_mm": 5,
+            "probe_length_mm": 10,
+            "longest": {
+              "length_px": 610,
+              "first_col": 305,
+              "first_row": 15
+            },
+            "entirely_wrong_placements": 6131,
+            "total_placements": 19376
+          },
+          {
+            "width_mm": 10,
+            "probe_length_mm": 10,
+            "longest": {
+              "length_px": 337,
+              "first_col": 578,
+              "first_row": 10
+            },
+            "entirely_wrong_placements": 2284,
+            "total_placements": 13321
+          },
+          {
+            "width_mm": 20,
+            "probe_length_mm": 10,
+            "longest": {
+              "length_px": 30,
+              "first_col": 885,
+              "first_row": 0
+            },
+            "entirely_wrong_placements": 22,
+            "total_placements": 1211
+          }
+        ]
+      },
+      {
+        "asset": "export",
+        "rail": "rail-1",
+        "primitive_double_sided": [
+          true,
+          true,
+          true
+        ],
+        "pixels": 24400,
+        "front_hits": 13711,
+        "two_sided_hits": 24400,
+        "material_hits": 24400,
+        "beyond_30mm": 10689,
+        "far_height_shift_mm": [
+          59.99082326889038,
+          59.99082326889038
+        ],
+        "error_strips": [
+          {
+            "width_mm": 1,
+            "probe_length_mm": 10,
+            "longest": {
+              "length_px": 579,
+              "first_col": 641,
+              "first_row": 0
+            },
+            "entirely_wrong_placements": 10194,
+            "total_placements": 24220
+          },
+          {
+            "width_mm": 5,
+            "probe_length_mm": 10,
+            "longest": {
+              "length_px": 335,
+              "first_col": 885,
+              "first_row": 0
+            },
+            "entirely_wrong_placements": 4253,
+            "total_placements": 19376
+          },
+          {
+            "width_mm": 10,
+            "probe_length_mm": 10,
+            "longest": {
+              "length_px": 213,
+              "first_col": 1007,
+              "first_row": 0
+            },
+            "entirely_wrong_placements": 1550,
+            "total_placements": 13321
+          },
+          {
+            "width_mm": 20,
+            "probe_length_mm": 10,
+            "longest": {
+              "length_px": 15,
+              "first_col": 900,
+              "first_row": 0
+            },
+            "entirely_wrong_placements": 7,
+            "total_placements": 1211
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "job": 400,
+    "sha256": {
+      "source": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+      "export": "89ed5d99dfe970c26dd88b38ea7765fd3dc024348ec39515360fcddfe9d5b7b1"
+    },
+    "pitch_mm": 0.5,
+    "shape_rows_cols": [
+      40,
+      2440
+    ],
+    "rows": [
+      {
+        "asset": "source",
+        "rail": "rail-0",
+        "primitive_double_sided": [
+          false
+        ],
+        "pixels": 97600,
+        "front_hits": 97600,
+        "two_sided_hits": 97600,
+        "material_hits": 97600,
+        "beyond_30mm": 0,
+        "far_height_shift_mm": null,
+        "error_strips": [
+          {
+            "width_mm": 1,
+            "probe_length_mm": 10,
+            "longest": {
+              "length_px": 0,
+              "first_col": null,
+              "first_row": null
+            },
+            "entirely_wrong_placements": 0,
+            "total_placements": 94419
+          },
+          {
+            "width_mm": 5,
+            "probe_length_mm": 10,
+            "longest": {
+              "length_px": 0,
+              "first_col": null,
+              "first_row": null
+            },
+            "entirely_wrong_placements": 0,
+            "total_placements": 75051
+          },
+          {
+            "width_mm": 10,
+            "probe_length_mm": 10,
+            "longest": {
+              "length_px": 0,
+              "first_col": null,
+              "first_row": null
+            },
+            "entirely_wrong_placements": 0,
+            "total_placements": 50841
+          },
+          {
+            "width_mm": 20,
+            "probe_length_mm": 10,
+            "longest": {
+              "length_px": 0,
+              "first_col": null,
+              "first_row": null
+            },
+            "entirely_wrong_placements": 0,
+            "total_placements": 2421
+          }
+        ]
+      },
+      {
+        "asset": "source",
+        "rail": "rail-1",
+        "primitive_double_sided": [
+          false
+        ],
+        "pixels": 97600,
+        "front_hits": 97600,
+        "two_sided_hits": 97600,
+        "material_hits": 97600,
+        "beyond_30mm": 0,
+        "far_height_shift_mm": null,
+        "error_strips": [
+          {
+            "width_mm": 1,
+            "probe_length_mm": 10,
+            "longest": {
+              "length_px": 0,
+              "first_col": null,
+              "first_row": null
+            },
+            "entirely_wrong_placements": 0,
+            "total_placements": 94419
+          },
+          {
+            "width_mm": 5,
+            "probe_length_mm": 10,
+            "longest": {
+              "length_px": 0,
+              "first_col": null,
+              "first_row": null
+            },
+            "entirely_wrong_placements": 0,
+            "total_placements": 75051
+          },
+          {
+            "width_mm": 10,
+            "probe_length_mm": 10,
+            "longest": {
+              "length_px": 0,
+              "first_col": null,
+              "first_row": null
+            },
+            "entirely_wrong_placements": 0,
+            "total_placements": 50841
+          },
+          {
+            "width_mm": 20,
+            "probe_length_mm": 10,
+            "longest": {
+              "length_px": 0,
+              "first_col": null,
+              "first_row": null
+            },
+            "entirely_wrong_placements": 0,
+            "total_placements": 2421
+          }
+        ]
+      },
+      {
+        "asset": "export",
+        "rail": "rail-0",
+        "primitive_double_sided": [
+          true
+        ],
+        "pixels": 97600,
+        "front_hits": 54891,
+        "two_sided_hits": 97600,
+        "material_hits": 97600,
+        "beyond_30mm": 42709,
+        "far_height_shift_mm": [
+          59.99082326889038,
+          59.99082326889038
+        ],
+        "error_strips": [
+          {
+            "width_mm": 1,
+            "probe_length_mm": 10,
+            "longest": {
+              "length_px": 1220,
+              "first_col": 610,
+              "first_row": 30
+            },
+            "entirely_wrong_placements": 39029,
+            "total_placements": 94419
+          },
+          {
+            "width_mm": 5,
+            "probe_length_mm": 10,
+            "longest": {
+              "length_px": 1220,
+              "first_col": 610,
+              "first_row": 30
+            },
+            "entirely_wrong_placements": 22345,
+            "total_placements": 75051
+          },
+          {
+            "width_mm": 10,
+            "probe_length_mm": 10,
+            "longest": {
+              "length_px": 643,
+              "first_col": 1187,
+              "first_row": 20
+            },
+            "entirely_wrong_placements": 7683,
+            "total_placements": 50841
+          },
+          {
+            "width_mm": 20,
+            "probe_length_mm": 10,
+            "longest": {
+              "length_px": 29,
+              "first_col": 1801,
+              "first_row": 0
+            },
+            "entirely_wrong_placements": 10,
+            "total_placements": 2421
+          }
+        ]
+      },
+      {
+        "asset": "export",
+        "rail": "rail-1",
+        "primitive_double_sided": [
+          true,
+          true,
+          true
+        ],
+        "pixels": 97600,
+        "front_hits": 54862,
+        "two_sided_hits": 97600,
+        "material_hits": 97600,
+        "beyond_30mm": 42738,
+        "far_height_shift_mm": [
+          59.99082326889038,
+          59.99082326889038
+        ],
+        "error_strips": [
+          {
+            "width_mm": 1,
+            "probe_length_mm": 10,
+            "longest": {
+              "length_px": 1128,
+              "first_col": 1312,
+              "first_row": 0
+            },
+            "entirely_wrong_placements": 36645,
+            "total_placements": 94419
+          },
+          {
+            "width_mm": 5,
+            "probe_length_mm": 10,
+            "longest": {
+              "length_px": 640,
+              "first_col": 1800,
+              "first_row": 0
+            },
+            "entirely_wrong_placements": 14991,
+            "total_placements": 75051
+          },
+          {
+            "width_mm": 10,
+            "probe_length_mm": 10,
+            "longest": {
+              "length_px": 416,
+              "first_col": 2024,
+              "first_row": 0
+            },
+            "entirely_wrong_placements": 5219,
+            "total_placements": 50841
+          },
+          {
+            "width_mm": 20,
+            "probe_length_mm": 10,
+            "longest": {
+              "length_px": 14,
+              "first_col": 1816,
+              "first_row": 0
+            },
+            "entirely_wrong_placements": 0,
+            "total_placements": 2421
+          }
+        ]
+      }
+    ]
+  }
+]

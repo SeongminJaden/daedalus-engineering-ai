@@ -61,3 +61,45 @@ def test_three_joint_eccentric_tcp_and_certified_sampled_pose_bound():
 def test_invalid_joint_spans(rows):
     with pytest.raises(ValueError):
         backlash_sweep(rows,.1)
+
+
+def test_subdivision_finds_actual_interior_exceedance_about_original_tcp():
+    joints = [("j2_shoulder",math.tau),("j3_elbow",math.tau)]
+    base = backlash_sweep(joints,.7)
+    r = backlash_sweep(joints,.7,max_splits=1)
+    assert base["verdict"] == "inconclusive" and "subdivision" not in base
+    assert r["verdict"] == "observed_exceedance" and r["observed_corner_max"] == base["observed_corner_max"]
+    d = r["subdivision"]
+    assert d["splits"] == 1 and d["evaluated_child_centers"] == 2
+    w = d["observed_max"]
+    assert w["offsets_rad"] == {"j2_shoulder":-math.pi/2,"j3_elbow":0.}
+    assert w["error_m"] == pytest.approx(math.sqrt(2)*.6)
+    assert math.dist(w["tcp_m"],w["nominal_tcp_m"]) == pytest.approx(w["error_m"])
+
+
+def test_subdivision_budget_and_global_bound_cover_all_original_pose_boxes():
+    from itertools import product
+    joints = [("j2_shoulder",math.tau),("j3_elbow",math.tau)]
+    poses = {"straight":[0]*6,"bent":[0,.5,-1,0,.5,0]}
+    limited = backlash_sweep(joints,1.6,waypoints=poses,max_splits=1)
+    result = backlash_sweep(joints,1.6,waypoints=poses,max_splits=40)
+    assert limited["verdict"] == "inconclusive" and limited["subdivision"]["splits"] == 1
+    assert result["verdict"] == "bounded_within_limit"
+    report = result["subdivision"]
+    assert 1 < report["splits"] < 40
+    assert report["continuous_upper_bound_m"] <= 1.6 < result["continuous_play_upper_bound"]["error_m"]
+    arm = build_arm()
+    for q in poses.values():
+        origin = forward_kinematics(arm,q).tool_position()
+        for a,b in product([0,.37,-.61,math.pi,-math.pi],repeat=2):
+            moved = q.copy()
+            moved[1] += a
+            moved[2] += b
+            assert math.dist(origin,forward_kinematics(arm,moved).tool_position()) <= report["continuous_upper_bound_m"]
+    assert backlash_sweep(joints,3.,max_splits=5)["subdivision"]["splits"] == 0
+
+
+@pytest.mark.parametrize("budget", [-1,1025,True,1.5])
+def test_subdivision_budget_validation(budget):
+    with pytest.raises(ValueError,match="Subdivision"):
+        backlash_sweep([("j2_shoulder",.001)],.1,max_splits=budget)

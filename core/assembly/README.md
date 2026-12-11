@@ -2008,3 +2008,41 @@ pose. `observed_exceedance` records an explicit failing corner.
 exceeds it. The calculation assumes rigid links, independent angular intervals
 and no reduction of play by mechanical stops. Distances use floating-point FK. Qualification between commanded poses
 requires separate analysis.
+
+#### Refining inconclusive simultaneous-play intervals
+
+Add `--max-splits N` to allocate up to 1024 binary subdivisions across all
+sampled poses. The default is zero. The program takes the cell with the
+largest remaining upper bound, bisects its widest angular interval and checks
+both child centers by forward kinematics. Every displacement is measured from
+the original commanded TCP. For each child the new upper bound is the smaller
+of the parent bound and the sum of the center displacement and the child’s
+individual joint chords. The maximum bound among **all remaining cells** covers
+the original play intervals at every sampled pose.
+
+The following deliberately large spans expose an interior failure that the
+flank combinations miss. The example uses synthetic joint play and excludes mechanical stops.
+
+```sh
+python -m projects.manipulator.backlash_sweep --joint-backlash j2_shoulder 6.283185307179586 \
+  --joint-backlash j3_elbow 6.283185307179586 --allowable-m .7 --max-splits 1
+```
+
+The largest original corner displacement is 0.386077 m. The first split finds
+**0.848528 m** at the extended pose with shoulder offset −π/2 and elbow offset
+zero. This exceeds the 0.7 m allowance. Under a 1.6 m allowance, one split
+leaves the result inconclusive. Running with `--allowable-m 1.6 --max-splits 40`
+bounds the continuous play at both sampled poses within **1.585968 m** after
+28 splits. `subdivision.observed_max` records the strongest observed witness,
+and `subdivision.continuous_upper_bound_m` reports the refined bound. The
+original corner result remains available.
+
+For a milliradian-scale example, run the command below. Both the shoulder
+and wrist roll have 2 mrad of total play, and the TCP is 40 mm off-axis.
+The original 0.658745 mm upper bound leaves the 0.630 mm limit unresolved.
+Six splits tighten the bound to 0.622001 mm across both default poses.
+
+```sh
+python -m projects.manipulator.backlash_sweep --joint-backlash j2_shoulder .002 \
+  --joint-backlash j4_wrist_roll .002 --tcp-m 0 .04 0 --allowable-m .00063 --max-splits 40
+```

@@ -412,6 +412,29 @@ the bench would occlude the underside in the assembled scene.
 [Asset hashes, material flags and depths](workcell-web-400-detached-rail-depth.json).
 Run `python -m scripts.measure_detached_rail_depth WORKCELL_DIR`.
 
+#### Spatial extent of the underside depth error
+
+A local inspection window can lie entirely on the far surface. On each
+rail we searched every in-image placement of an axis-aligned strip and
+required every sampled pixel to lie more than 30 mm behind the source.
+The detached rail and material settings match the preceding comparison.
+Reported lengths count consecutive pixel cells at the stated pitch.
+
+| Rail | Longest 10 mm wide strip at 1 mm pitch | At 0.5 mm pitch | Entirely affected 10 × 10 mm windows at 0.5 mm pitch |
+| --- | ---: | ---: | ---: |
+| 0 | 337 mm | 321.5 mm | 7,683 / 50,841 |
+| 1 | 213 mm | 208 mm | 5,219 / 50,841 |
+
+At the full 20 mm width of rail 1, seven placements of a 10 mm long
+probe passed the all-error criterion on the coarse grid. None passed on
+the finer grid; the longest such run was 7 mm. These overlapping placements
+describe the sampled image and do not establish continuous coverage or an
+independent failure probability. Pixel size matters even when the CAD,
+returned mesh, material settings and physical probe size are held fixed.
+
+[Window counts, grid origins by pixel index, and run lengths](workcell-web-400-rail-depth-strips.json).
+Add `--error-strips` to the detached-rail replay command.
+
 ## Initial sampling budget
 
 - Thirteen families × five parameter sets = **65 unique CAD assets**.

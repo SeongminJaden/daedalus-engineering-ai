@@ -5982,3 +5982,22 @@ produced a 1.006961375 mm displacement. A separate continuous-play bound
 was 1.006961497 mm at the worst sampled pose. The failing corner is an
 explicit load-free kinematic counterexample.
 [CLI and bounds](../../core/assembly/README.md#simultaneous-backlash-at-up-to-three-joints).
+
+### Job 400 · spatial extent of detached rail depth errors
+
+At 0.5 mm pitch, the longest 10 mm wide all-error strips on rails 0
+and 1 were 321.5 and 208 mm. Within each strip, every ray lay more
+than 30 mm behind the source underside. At full rail width, seven 10 mm
+long placements on rail 1 appeared entirely affected at 1 mm pitch, but
+none at 0.5 mm pitch. These are raster results on archived geometry.
+Eleven reports remained New without replies and 52 credits remained.
+No new job or issue. [Grid comparison and replay](dataset.md#spatial-extent-of-the-underside-depth-error).
+
+### Robot design · refine simultaneous-play bounds inside the interval
+
+On the shoulder and wrist-roll example with 2 mrad full spans and a TCP
+40 mm off-axis, the unrefined 0.658745 mm upper bound could not settle a
+0.630 mm tolerance. Six splits reduced it to 0.622001 mm at the two sampled
+poses. A deliberately large-span regression independently showed an
+interior failure that the initial corners missed.
+[Commands and bound calculation](../../core/assembly/README.md#refining-inconclusive-simultaneous-play-intervals).

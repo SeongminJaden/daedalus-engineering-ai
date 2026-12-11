@@ -185,3 +185,16 @@ def test_detached_double_sided_cover_can_hide_a_depth_step():
     single, double = rail_images([("roof", roof)], 0, 0, (8, 4))
     assert not np.isfinite(single).any() and np.isfinite(double).all()
     np.testing.assert_allclose(double - closed, .060, atol=1e-12)
+
+
+def test_fixed_width_runs_match_exhaustive_overlapping_window_counts():
+    from scripts.measure_detached_rail_depth import error_strips
+
+    mask = np.array([[1,1,1,0,0,1], [1,1,1,1,0,1], [0,1,1,1,0,0]], dtype=bool)
+    for width in range(1, 4):
+        for length in range(1, 7):
+            stats = error_strips(mask, width, length)
+            windows = np.lib.stride_tricks.sliding_window_view(mask, (width, length))
+            assert stats["entirely_wrong_placements"] == windows.all(axis=(-1,-2)).sum()
+            assert stats["total_placements"] == windows.shape[0]*windows.shape[1]
+    assert error_strips(mask, 3, 2)["longest"] == {"length_px":2,"first_col":1,"first_row":0}

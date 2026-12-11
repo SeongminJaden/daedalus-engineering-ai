@@ -1,6 +1,7 @@
 """Simultaneous output backlash at a rigid TCP for one to three revolute joints."""
 import argparse
-from itertools import product
+import heapq
+from itertools import count, product
 import json
 import math
 
@@ -11,7 +12,49 @@ from .gearbox_catalog import _backlash_error
 from .payload import _sample_poses, default_waypoints, load_waypoints
 
 
-def backlash_sweep(joint_spans, allowable_m, *, tcp_m=(0.,0.,0.), waypoints=None, interior_samples=0):
+def _observation(arm, name, q, nominal, tcp, indices, spans, offsets):
+    shifted = q.copy()
+    for index, offset in zip(indices, offsets):
+        shifted[index] += offset
+    point = transform_point(forward_kinematics(arm,shifted).tool,tcp)
+    error = math.dist(point,nominal)
+    if not math.isfinite(error):
+        raise ValueError("Unrepresentable TCP displacement")
+    return dict(error_m=error, pose=name, joints_rad=q, perturbed_joints_rad=shifted,
+                offsets_rad=dict(zip(spans,offsets)), nominal_tcp_m=nominal.tolist(), tcp_m=point.tolist())
+
+
+def _refine(arm, spans, indices, tcp, poses, roots, observed, allowable, budget):
+    # Every heap entry covers one complete cell. Replace the parent with both
+    # children before inspecting a stop condition, preserving global coverage.
+    serial = count()
+    heap = [(-bound,next(serial),name,(0.,)*len(spans),tuple(spans.values()))
+            for name, (_,bound) in roots.items()]
+    heapq.heapify(heap)
+    splits = 0
+    while splits < budget and -heap[0][0] > allowable and observed["error_m"] <= allowable:
+        neg_parent, _, name, center, widths = heapq.heappop(heap)
+        axis = max(range(len(widths)), key=widths.__getitem__)
+        small = list(widths)
+        small[axis] /= 2
+        for sign in (-1,1):
+            child = list(center)
+            child[axis] += sign*small[axis]/2
+            sample = _observation(arm,name,poses[name],roots[name][0],tcp,indices,spans,child)
+            if sample["error_m"] > observed["error_m"]:
+                observed = sample
+            chords = [_backlash_error(joint,{name:sample["perturbed_joints_rad"]},width,allowable,tcp)
+                      ["centered_tool_error_m"] for joint,width in zip(spans,small)]
+            upper = min(-neg_parent, math.fsum([sample["error_m"],*chords]))
+            heapq.heappush(heap,(-upper,next(serial),name,tuple(child),tuple(small)))
+        splits += 1
+    neg_bound, _, name, center, widths = heap[0]
+    return dict(split_budget=budget, splits=splits, evaluated_child_centers=2*splits,
+                observed_max=observed, continuous_upper_bound_m=-neg_bound, governing_pose=name,
+                cell_center_offsets_rad=dict(zip(spans,center)), cell_full_spans_rad=dict(zip(spans,widths)))
+
+
+def backlash_sweep(joint_spans, allowable_m, *, tcp_m=(0.,0.,0.), waypoints=None, interior_samples=0, max_splits=0):
     arm = build_arm()
     names = [joint.name for joint in arm.actuated_joints()]
     if not 1 <= len(joint_spans) <= 3:
@@ -26,10 +69,13 @@ def backlash_sweep(joint_spans, allowable_m, *, tcp_m=(0.,0.,0.), waypoints=None
         raise ValueError("TCP requires three finite tool-local coordinates in metres")
     if not math.isfinite(allowable_m) or allowable_m < 0:
         raise ValueError("Allowable TCP displacement must be finite and nonnegative")
+    if type(max_splits) is not int or not 0 <= max_splits <= 1024:
+        raise ValueError("Subdivision budget must be an integer from 0 to 1024")
     poses = _sample_poses(arm, default_waypoints() if waypoints is None else waypoints, interior_samples)
     indices = [names.index(joint) for joint in spans]
     largest = bound = None
     individual = {}
+    roots = {}
     corners = 0
     for name, q in poses.items():
         nominal = transform_point(forward_kinematics(arm,q).tool, tcp_m)
@@ -40,31 +86,34 @@ def backlash_sweep(joint_spans, allowable_m, *, tcp_m=(0.,0.,0.), waypoints=None
             if joint not in individual or d > individual[joint]["error_m"]:
                 individual[joint] = dict(error_m=d, pose=name, passes=d <= allowable_m)
         total = math.fsum(per_joint.values())
+        if max_splits:
+            roots[name] = (nominal,total)
         if bound is None or total > bound["error_m"]:
             bound = dict(error_m=total, pose=name, joints_rad=q, individual_chords_m=per_joint)
 
         flanks = [(-span/2,span/2) if span else (0.,) for span in spans.values()]
         for offsets in product(*flanks):
-            shifted = q.copy()
-            for index, offset in zip(indices, offsets):
-                shifted[index] += offset
-            point = transform_point(forward_kinematics(arm,shifted).tool, tcp_m)
-            error = math.dist(point,nominal)
-            if not math.isfinite(error):
-                raise ValueError("Unrepresentable TCP corner displacement")
-            if largest is None or error > largest["error_m"]:
-                largest = dict(error_m=error, pose=name, joints_rad=q, perturbed_joints_rad=shifted,
-                               offsets_rad=dict(zip(spans,offsets)), nominal_tcp_m=nominal.tolist(), tcp_m=point.tolist())
+            sample = _observation(arm,name,q,nominal,tcp_m,indices,spans,offsets)
+            if largest is None or sample["error_m"] > largest["error_m"]:
+                largest = sample
             corners += 1
-    if largest["error_m"] > allowable_m:
+    refinement = None
+    observed, upper = largest["error_m"], bound["error_m"]
+    if max_splits:
+        refinement = _refine(arm,spans,indices,tcp_m,poses,roots,largest,allowable_m,max_splits)
+        observed, upper = refinement["observed_max"]["error_m"], refinement["continuous_upper_bound_m"]
+    if observed > allowable_m:
         verdict = "observed_exceedance"
-    elif bound["error_m"] <= allowable_m:
+    elif upper <= allowable_m:
         verdict = "bounded_within_limit"
     else:
         verdict = "inconclusive"
-    return dict(full_spans_rad=spans, tcp_tool_local_m=list(tcp_m), allowable_m=allowable_m,
+    result = dict(full_spans_rad=spans, tcp_tool_local_m=list(tcp_m), allowable_m=allowable_m,
                 pose_count=len(poses), evaluated_corners=corners, individual_joints=individual,
                 observed_corner_max=largest, continuous_play_upper_bound=bound, verdict=verdict)
+    if refinement is not None:
+        result["subdivision"] = refinement
+    return result
 
 
 if __name__ == "__main__":
@@ -74,10 +123,11 @@ if __name__ == "__main__":
     parser.add_argument("--tcp-m", type=float, nargs=3, default=(0.,0.,0.), metavar=("X","Y","Z"))
     parser.add_argument("--waypoints", help="JSON object mapping pose names to six joint angles in radians")
     parser.add_argument("--interior-samples", type=int, default=0)
+    parser.add_argument("--max-splits", type=int, default=0, help="Global subdivision budget across all poses (0 to 1024)")
     args = parser.parse_args()
     try:
         poses = load_waypoints(args.waypoints) if args.waypoints else None
         print(json.dumps(backlash_sweep(args.joint_backlash,args.allowable_m,tcp_m=args.tcp_m,
-                         waypoints=poses,interior_samples=args.interior_samples),indent=2,allow_nan=False))
+                         waypoints=poses,interior_samples=args.interior_samples,max_splits=args.max_splits),indent=2,allow_nan=False))
     except (ValueError,OSError,OverflowError) as exc:
         parser.error(str(exc))
