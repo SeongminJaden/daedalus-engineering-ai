@@ -321,3 +321,28 @@ def test_output_torque_utilization_and_absolute_spare_pick_different_joints():
         w = joint["governing_witness"]
         assert (w["scenario"], w["load_case"], w["payload_kg"], w["endpoint"], w["pose"]) == (
             "center", "reserve", 21., "nominal", "extended")
+
+
+def test_shared_reduction_bounds_replay_with_signed_ratios_and_conflicting_speed():
+    a,b = "j2_shoulder","j3_elbow"
+    opts = dict(upper_walls_m=[.0012],forearm_walls_m=[.0012],stress_limit_pa=21e6, tool_limit_m=.001,
+                limits_nm=[50,180,121.55,50,60,50],target_kg=21.,waypoints={"extended":[0]*6},
+                motor_standstill_ratings=[(a,4.),(b,3.)],shared_reduction_joints=[a,b])
+    def run(ratio, elbow_speed):
+        return compare_scenarios([("center",[0,0,0])],**opts,static_drives=[(a,-ratio,.8),(b,ratio,.8)],
+                                 motor_speed_checks=[(a,1.,70.),(b,2.,elbow_speed)])
+    r = run(52.,110.)
+    x = r["selected"]["shared_reduction_interval"]
+    assert x["feasible"] and x["minimum_abs_ratio"] == pytest.approx(163.8298334275/(4.*.8))
+    assert x["maximum_abs_ratio"] == 55. and x["lower_limiting_joints"] == [a] and x["upper_limiting_joints"] == [b]
+    assert run(x["minimum_abs_ratio"],110.)["selected"] is not None
+    assert run(55.,110.)["selected"] is not None and run(math.nextafter(55.,math.inf),110.)["selected"] is None
+    impossible = run(52.,100.)["candidates"][0]["shared_reduction_interval"]
+    assert impossible["maximum_abs_ratio"] == 50. and not impossible["feasible"]
+
+
+def test_shared_ratio_unbounded_speed_and_tied_lower_limits():
+    from projects.manipulator.payload_scenarios import _shared_reduction
+    row = dict(minimum_abs_ratio=4.,maximum_abs_ratio=None)
+    result = _shared_reduction({"a":row,"b":row},["a","b"])
+    assert result["feasible"] and result["upper_limiting_joints"] == [] and result["lower_limiting_joints"] == ["a","b"]

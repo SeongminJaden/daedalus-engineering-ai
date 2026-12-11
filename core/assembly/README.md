@@ -3150,3 +3150,33 @@ The individually selected ratings are 210 N·m for the shoulder and 140 N·m
 for the elbow. **220 N·m** is the smallest common catalog choice for the
 204.74429 N·m governing requirement. Standardizing on it adds **10 N·m** of
 installed shoulder rating and **80 N·m** of installed elbow rating.
+
+#### One reduction magnitude across multiple axes
+
+`payload_scenarios --shared-reduction-joints` intersects the selected axes'
+per-stock reduction intervals. Each named axis needs a standstill motor
+rating, static torque transfer factor, required joint speed and motor
+speed limit. The largest torque-derived lower bound and smallest speed-derived
+upper bound determine the common interval. The original configured drives
+still determine stock qualification. The interval is a sizing diagnostic
+for each candidate, including a candidate rejected by a configured drive.
+
+```sh
+pose_file=$(mktemp)
+printf '%s\n' '{"extended":[0,0,0,0,0,0]}' > "$pose_file"
+python -m projects.manipulator.payload_scenarios --scenario center 0 0 0 \
+  --upper-walls-m .0012 --forearm-walls-m .0012 --waypoints "$pose_file" \
+  --target-kg 21 --limits-nm 50 180 121.55 50 60 50 --stress-limit-pa 21000000 --tool-limit-m .001 \
+  --static-drive j2_shoulder -52 .8 --motor-standstill-rating-nm j2_shoulder 4 --drive-speed-rad-s j2_shoulder 1 70 \
+  --static-drive j3_elbow 52 .8 --motor-standstill-rating-nm j3_elbow 3 --drive-speed-rad-s j3_elbow 2 110 \
+  --shared-reduction-joints j2_shoulder j3_elbow |
+  python -c 'import json,sys; print(json.load(sys.stdin)["candidates"][0]["shared_reduction_interval"])'
+rm "$pose_file"
+```
+
+The shoulder sets the lower bound at **51.196823** (163.82983 N·m divided by
+4 N·m and 0.8); the elbow sets the upper bound at **55** (110 / 2 rad/s).
+A shared magnitude of **52** satisfies both independent checks.
+Reducing the elbow motor speed ceiling to 100 rad/s lowers the upper bound
+to 50 and empties the intersection. The sign of the installed transmission
+can differ by axis. Loaded torque at speed requires a separate motion screen.

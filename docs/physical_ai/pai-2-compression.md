@@ -1171,3 +1171,32 @@ of the same bushing. These rigid mesh calculations assume perfect axial
 alignment. Contact force, compliance and physical insertion remain unmeasured.
 Append `--entry --full-depth` to the fixed-axis command to reproduce the
 [travel brackets and input hashes](bushing-web-415-entry.json).
+
+### Finite engagement from the source face
+
+Can a short locating pin seat without passing through the entire bushing?
+Keep the 19.96 mm diameter, nominal axis and flat tip. Measure engagement
+from the original upper face (Y = 0.787 m) on all five meshes. The
+clearance calculation clips each triangle to the slab from the approach
+plane to the seated tip and finds the closest projected point to the axis.
+A positive signed radial margin allows seating at that depth.
+
+| Geometry | 0.50 mm engagement | 0.75 mm | 1.00 mm | 2.00 mm |
+| --- | ---: | ---: | ---: | ---: |
+| Source | +516.81 µm | +266.88 µm | +16.96 µm | +16.96 µm |
+| Local 814 triangles | +469.41 µm | +220.62 µm | −28.17 µm | −28.17 µm |
+| Local 2,638 triangles | +507.33 µm | +257.62 µm | +7.93 µm | +7.93 µm |
+| Workcell export, job 400 | +40.10 µm | −145.36 µm | −211.49 µm | −245.22 µm |
+| Isolated export, job 415 | +483.43 µm | +240.53 µm | −23.52 µm | −24.08 µm |
+
+At 0.75 mm engagement the source, both local controls and the isolated
+export admit the locating pin. The workcell export rejects it. At 1 mm
+the isolated export also rejects it. A through-pin check would give both
+exports the same decision and miss this difference in usable engagement.
+These figures describe the rigid digital surfaces at one assembly datum.
+Increasing the engagement to 40 mm reproduced the earlier full-depth
+projection to within 0.000001 µm on all five meshes.
+
+Append `--seat-depth-mm 0.5 0.75 1 2 5 10 40` to the fixed-axis command.
+The [measurement record](bushing-web-415-seating.json) includes a limiting
+surface point and diameter for each depth.

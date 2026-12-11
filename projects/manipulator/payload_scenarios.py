@@ -144,6 +144,17 @@ def _minimum_reduction(required_nm, rating_nm, factor):
     return ratio if math.isfinite(ratio) else None
 
 
+def _shared_reduction(intervals, joints):
+    lower = [intervals[j]["minimum_abs_ratio"] for j in joints]
+    upper = [intervals[j]["maximum_abs_ratio"] for j in joints]
+    lo = None if None in lower else max(lower)
+    hi = min((v for v in upper if v is not None), default=None)
+    return dict(joints=list(joints), minimum_abs_ratio=lo, maximum_abs_ratio=hi,
+                feasible=lo is not None and (hi is None or lo <= hi),
+                lower_limiting_joints=[j for j, value in zip(joints, lower) if value == lo],
+                upper_limiting_joints=[j for j, value in zip(joints, upper) if hi is not None and value == hi])
+
+
 def _scenario_case(row, center):
     nominal = {k:v for k,v in row.items() if k not in ("endpoints", "reserve_case", "selection_result")}
     case = dict(payload_com_m=center, target_endpoints=row.get("endpoints", {"nominal": nominal}))
@@ -185,13 +196,17 @@ def select_common_stock(candidates, objective):
 
 
 def compare_scenarios(scenarios, *, export_directory=None, static_drives=None, motor_standstill_ratings=None,
-                      motor_speed_checks=None, report_signed_drive_torques=False, **options):
+                      motor_speed_checks=None, report_signed_drive_torques=False, shared_reduction_joints=None, **options):
     """Select one common geometry for a sequence of (name, tool-local XYZ) load cases."""
     if not 1 <= len(scenarios) <= 8:
         raise ValueError("Specify 1 to 8 named payload CoM scenarios")
     drives = _static_drives(static_drives)
     ratings = _rated_drives(motor_standstill_ratings, drives)
     speeds = _drive_speed_checks(motor_speed_checks, drives)
+    if shared_reduction_joints is not None and (len(shared_reduction_joints) < 2
+            or len(set(shared_reduction_joints)) != len(shared_reduction_joints)
+            or any(j not in ratings or j not in speeds for j in shared_reduction_joints)):
+        raise ValueError("Shared reduction requires at least two distinct joints with motor holding and speed ratings")
     if ratings:
         options["report_holding_torques"] = True
     centers = {}
@@ -263,6 +278,8 @@ def compare_scenarios(scenarios, *, export_directory=None, static_drives=None, m
                 intervals[joint] = dict(minimum_abs_ratio=lower, maximum_abs_ratio=upper,
                                         feasible=lower is not None and (upper is None or lower <= upper))
             row["reduction_intervals"] = intervals
+            if shared_reduction_joints is not None:
+                row["shared_reduction_interval"] = _shared_reduction(intervals, shared_reduction_joints)
     common = [row for row in candidates.values() if not row["failed_scenarios"]
               and not failed_speeds and (objective != "max-symmetric-payload" or row["payload_tolerance"] is not None)]
 
@@ -334,6 +351,8 @@ def parse_scenario_arguments(args):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     add_scenario_arguments(parser)
+    parser.add_argument("--shared-reduction-joints", nargs="+", metavar="JOINT",
+                        help="Report a common ratio magnitude interval across these rated and speed-checked axes")
     parser.add_argument("--static-drive", dest="static_drives", action="append", nargs=3,
                         metavar=("JOINT", "SIGNED_RATIO", "STATIC_FACTOR"),
                         help="Estimate motor shaft torque at standstill for this joint; repeat per modeled drive")

@@ -6788,3 +6788,22 @@ compared with 210 and 140 N·m for individually sized axes. The interface
 reports the excess rating on each axis and distinguishes disjoint catalogs
 from an undersized common rating.
 [Design case](../../core/assembly/README.md#common-catalog-output-rating-for-several-axes).
+
+### WEB jobs 400 and 415 · shallow locating-pin engagement
+
+At 0.75 mm seating depth from the CAD face, the workcell export interfered
+by 145.36 µm while the isolated export retained 240.53 µm radial clearance.
+The source and both triangle-count controls also cleared. At 1 mm the
+isolated export interfered by 23.52 µm. The 40 mm endpoint reproduced all
+five independent full-depth projections. Dashboard showed 13 New reports,
+no replies, and 43 credits. Existing exports provided all measurements.
+[Finite-engagement evidence](pai-2-compression.md#finite-engagement-from-the-source-face).
+
+### Robot design · common reduction interval across axes
+
+At 21 kg, the shoulder standstill torque requirement set a lower reduction
+magnitude of 51.196823 and elbow speed set the upper bound at 55. A 52:1
+ratio met both checks. Lowering the elbow motor speed ceiling from 110 to
+100 rad/s removed the feasible interval. Loaded motion requires a separate
+torque-speed model.
+[Inputs and CLI reproduction](../../core/assembly/README.md#one-reduction-magnitude-across-multiple-axes).
