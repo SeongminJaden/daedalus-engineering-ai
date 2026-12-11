@@ -798,3 +798,28 @@ Sizing electrical supply or dissipation hardware requires a drive model.
 A separate run with 129 uniform samples plus torque refinement gave
 43.879 W driving and 25.720 W braking on the loaded leg. The 25 W
 braking limit failed on both grids and the 26 W limit passed on both.
+
+#### Joint acceleration limits
+
+Repeat the 0.8 rad shoulder move with a 1 rad/s speed cap and a
+2 rad/s² acceleration cap on J2.
+
+```bash
+python -m projects.manipulator.motion_torque \
+  --start-rad 0 -.4 0 0 0 0 --end-rad 0 .4 0 0 0 0 \
+  --duration-s 1.5 --return-duration-s 1.6 --limits-nm 10 32 21 5 8 5 \
+  --speed-limits-rad-s 2 1 2 2 2 2 --acceleration-limits-rad-s2 10 2 10 10 10 10
+```
+
+The 1.5 s outbound motion meets its torque and speed limits but reaches
+2.052801 rad/s² at the shoulder. The 1.6 s return reaches 1.804220 rad/s².
+The outbound minimum duration rises from 1.500000 to **1.519671 s**.
+At this duration the exact shoulder peak is 2 rad/s².
+
+For a displacement Δq in time T, the quintic reaches peak acceleration
+magnitude `(10/√3) |Δq| / T²` at time fractions `(3 ± √3)/6`. Each joint
+therefore requires at least `sqrt((10/√3) |Δq| / a_limit)` seconds.
+The CLI intersects the largest per-joint bound with the speed and sampled
+torque duration bounds. Peak magnitude and signed spare acceleration are
+reported separately on each timed leg. The limits refer to joint output
+coordinates and are symmetric for acceleration and deceleration.

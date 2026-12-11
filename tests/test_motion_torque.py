@@ -112,13 +112,13 @@ def test_exact_speed_governs_between_even_grid_samples():
 
 
 def test_speed_floor_intersects_finite_torque_ceiling_inclusively():
-    from projects.manipulator.motion_torque import _apply_speed_floor
+    from projects.manipulator.motion_torque import _apply_duration_floor
     torque = dict(feasible=True, min_duration_s=1., max_duration_s=2.,
                   min_at={"joint": "a"}, max_at={"joint": "b"})
-    assert _apply_speed_floor(torque, .5, "c")["min_constraint"] == "torque"
-    point = _apply_speed_floor(torque, 2., "c")
+    assert _apply_duration_floor(torque, .5, "c")["min_constraint"] == "torque"
+    point = _apply_duration_floor(torque, 2., "c")
     assert point["feasible"] and point["min_duration_s"] == point["max_duration_s"] == 2.
-    assert not _apply_speed_floor(torque, 2.1, "c")["feasible"]
+    assert not _apply_duration_floor(torque, 2.1, "c")["feasible"]
 
 
 @pytest.mark.parametrize("speeds", [[1.]*5, [0.]*6, [float("nan")]*6, [float("inf")]*6])
@@ -401,3 +401,40 @@ def test_braking_cap_can_fail_only_on_return_and_zero_cap_allows_no_motion():
 def test_invalid_power_cap(kwargs):
     with pytest.raises(ValueError, match="Power limits"):
         motion_screen(START, END, 1., RATINGS, **kwargs)
+
+
+def test_exact_quintic_acceleration_limits_govern_duration_between_samples():
+    limits = [10, 2, 10, 10, 10, 10]
+    opts = dict(acceleration_limits_rad_s2=limits, speed_limits_rad_s=[2, 1, 2, 2, 2, 2],
+                return_duration_s=1.6, samples=10, driving_power_limit_w=1000.)
+    r = motion_screen(START, END, 1.5, RATINGS, **opts)
+    interval = r["combined_duration_interval"]
+    assert r["moving_passes"] and r["speed_passes"] and not r["combined_passes"]
+    assert interval["min_constraint"] == "acceleration"
+    assert interval["min_at"]["joint"] == "j2_shoulder"
+    u = interval["min_at"]["path_fraction"]
+    exact = abs(60*u*(1-u)*(1-2*u)*.8/1.5**2)
+    row = r["joints"]["j2_shoulder"]
+    assert row["peak_acceleration_rad_s2"] == pytest.approx(exact)
+    assert r["joints"]["j1_base_yaw"]["peak_acceleration_rad_s2"] == 0.
+    assert row["return_peak_acceleration_rad_s2"] == pytest.approx(exact*(1.5/1.6)**2)
+    assert not r["cycle"]["passes"] and r["cycle"]["return_acceleration_passes"]
+    boundary = interval["min_duration_s"]
+    assert boundary == pytest.approx(1.5196713713)
+    assert motion_screen(END, START, boundary, RATINGS, **opts)["cycle"]["passes"]
+
+
+def test_return_leg_acceleration_and_other_duration_constraints():
+    r = motion_screen(START, END, 1.6, RATINGS, return_duration_s=1.5,
+                      acceleration_limits_rad_s2=[10, 2, 10, 10, 10, 10])
+    assert r["combined_passes"] and not r["cycle"]["return_acceleration_passes"]
+    assert not r["cycle"]["passes"]
+    free = motion_screen(START, END, 1.6, RATINGS, speed_limits_rad_s=[2, 1, 2, 2, 2, 2],
+                         acceleration_limits_rad_s2=[100.]*6)
+    assert free["combined_duration_interval"]["min_constraint"] == "speed"
+
+
+@pytest.mark.parametrize("rates", [[2.]*5, [-1.]*6, [float("inf")]*6])
+def test_invalid_acceleration_limits(rates):
+    with pytest.raises(ValueError, match="acceleration limits"):
+        motion_screen(START, END, 1., RATINGS, acceleration_limits_rad_s2=rates)

@@ -51,19 +51,19 @@ def _duration_interval(holding, inertia, allowed, joint_names, fractions=None):
                 max_duration_s=1 / math.sqrt(low) if low else None, max_at=max_at)
 
 
-def _apply_speed_floor(torque, floor_s, joint):
-    """Intersect a torque duration interval with the exact speed lower bound."""
+def _apply_duration_floor(torque, floor_s, joint, constraint="speed", fraction=.5):
+    """Intersect a torque duration interval with an exact kinematic lower bound."""
     if not torque["feasible"]:
         return {**torque, "conflict_constraint": "torque"}
     upper = torque["max_duration_s"]
-    site = dict(joint=joint, path_fraction=.5)
+    site = dict(joint=joint, path_fraction=fraction)
     if upper is not None and floor_s > upper:
         return dict(feasible=False, min_duration_s=None, max_duration_s=None,
-                    conflict_constraint="speed_floor_exceeds_torque_ceiling",
-                    speed_min_duration_s=floor_s, speed_min_at=site,
+                    conflict_constraint=f"{constraint}_floor_exceeds_torque_ceiling",
+                    **{f"{constraint}_min_duration_s": floor_s, f"{constraint}_min_at": site},
                     torque_max_duration_s=upper, torque_max_at=torque["max_at"])
     if floor_s > torque["min_duration_s"]:
-        return {**torque, "min_duration_s": floor_s, "min_at": site, "min_constraint": "speed"}
+        return {**torque, "min_duration_s": floor_s, "min_at": site, "min_constraint": constraint}
     return {**torque, "min_constraint": "torque" if torque["min_at"] else None}
 
 
@@ -155,7 +155,7 @@ def motion_screen(start_rad, end_rad, duration_s, limits_nm, payload_kg=3.,
                   margin=SPEC.torque_margin, samples=21, *, speed_limits_rad_s=None,
                   continuous_limits_nm=None, endpoint_dwells_s=(0., 0.), return_payload_kg=None,
                   return_duration_s=None, section_overrides=None, refine_peaks=False,
-                  driving_power_limit_w=None, braking_power_limit_w=None):
+                  driving_power_limit_w=None, braking_power_limit_w=None, acceleration_limits_rad_s2=None):
     """Screen the reference arm, optionally comparing a second tube design on the same move."""
     sections = starting_sections()
     baseline_arm = build_arm(sections)
@@ -163,7 +163,8 @@ def motion_screen(start_rad, end_rad, duration_s, limits_nm, payload_kg=3.,
                    payload_kg=payload_kg, margin=margin, samples=samples, speed_limits_rad_s=speed_limits_rad_s,
                    continuous_limits_nm=continuous_limits_nm, endpoint_dwells_s=endpoint_dwells_s,
                    return_payload_kg=return_payload_kg, return_duration_s=return_duration_s, refine_peaks=refine_peaks,
-                   driving_power_limit_w=driving_power_limit_w, braking_power_limit_w=braking_power_limit_w)
+                   driving_power_limit_w=driving_power_limit_w, braking_power_limit_w=braking_power_limit_w,
+                   acceleration_limits_rad_s2=acceleration_limits_rad_s2)
     if section_overrides is None:
         return _evaluate_motion(baseline_arm, **options)
     changes = _section_changes(sections, section_overrides)
@@ -183,7 +184,7 @@ def motion_screen(start_rad, end_rad, duration_s, limits_nm, payload_kg=3.,
 
 def _evaluate_motion(arm, start_rad, end_rad, duration_s, limits_nm, payload_kg, margin, samples,
                      speed_limits_rad_s, continuous_limits_nm, endpoint_dwells_s, return_payload_kg,
-                     return_duration_s, refine_peaks, driving_power_limit_w, braking_power_limit_w):
+                     return_duration_s, refine_peaks, driving_power_limit_w, braking_power_limit_w, acceleration_limits_rad_s2):
     """Sample a quintic time law with zero endpoint velocity and acceleration."""
     start, end, limits = [np.asarray(x, dtype=float) for x in (start_rad, end_rad, limits_nm)]
     if any(v.shape != (arm.dof,) or not np.isfinite(v).all() for v in (start, end, limits)):
@@ -204,6 +205,10 @@ def _evaluate_motion(arm, start_rad, end_rad, duration_s, limits_nm, payload_kg,
         speeds = np.asarray(speed_limits_rad_s, dtype=float)
         if speeds.shape != (arm.dof,) or not np.isfinite(speeds).all() or np.any(speeds <= 0):
             raise ValueError("Expected six positive finite output speed ratings in rad/s")
+    if acceleration_limits_rad_s2 is not None:
+        accelerations = np.asarray(acceleration_limits_rad_s2, dtype=float)
+        if accelerations.shape != (arm.dof,) or not np.isfinite(accelerations).all() or np.any(accelerations <= 0):
+            raise ValueError("Expected six positive finite acceleration limits in rad/s²")
     power_caps = driving_power_limit_w is not None or braking_power_limit_w is not None
     if any(cap is not None and (not math.isfinite(cap) or cap < 0)
            for cap in (driving_power_limit_w, braking_power_limit_w)):
@@ -215,7 +220,7 @@ def _evaluate_motion(arm, start_rad, end_rad, duration_s, limits_nm, payload_kg,
         continuous = np.asarray(continuous_limits_nm, dtype=float)
         if continuous.shape != (arm.dof,) or not np.isfinite(continuous).all() or np.any(continuous <= 0):
             raise ValueError("Expected six positive finite continuous torque ratings in N m")
-    elif np.any(dwell) and return_payload_kg is None and return_duration_s is None and not power_caps:
+    elif np.any(dwell) and return_payload_kg is None and return_duration_s is None and not power_caps and acceleration_limits_rad_s2 is None:
         raise ValueError("Supply continuous ratings, power limits or return leg settings to screen endpoint dwells")
     delta = end - start
     density = get_material(arm.material_id).density_kg_m3
@@ -298,6 +303,7 @@ def _evaluate_motion(arm, start_rad, end_rad, duration_s, limits_nm, payload_kg,
         times, out_power, fractions * duration_s, out_peak_power, [r["outbound_shaft"] for r in rows.values()])
     if refine_peaks:
         report["peak_sample_count"] = len(fractions)
+    floor_s = 0.
     if speed_limits_rad_s is not None:
         # max 30*u²*(1-u)² = 15/8, attained at u=1/2 for every moving joint.
         maximum = (15 / 8) * np.abs(delta)
@@ -311,13 +317,28 @@ def _evaluate_motion(arm, start_rad, end_rad, duration_s, limits_nm, payload_kg,
         floor_s = float(floors[index])
         report["speed_passes"] = duration_s >= floor_s
         report["combined_passes"] = report["moving_passes"] and report["speed_passes"]
-        report["combined_duration_interval"] = _apply_speed_floor(
+        report["combined_duration_interval"] = _apply_duration_floor(
             report["duration_interval"], floor_s, list(rows)[index])
+    if acceleration_limits_rad_s2 is not None:
+        # Extrema of the quintic's second derivative occur at (3 ± sqrt(3))/6.
+        maximum_accel = (10 / math.sqrt(3)) * np.abs(delta)
+        accel_floors = np.sqrt(maximum_accel) / np.sqrt(accelerations)
+        i = int(np.argmax(accel_floors))
+        accel_floor = float(accel_floors[i])
+        for row, value, limit in zip(rows.values(), maximum_accel / duration_s / duration_s, accelerations, strict=True):
+            row.update(peak_acceleration_rad_s2=float(value), acceleration_limit_rad_s2=float(limit),
+                       acceleration_spare_rad_s2=float(limit - value))
+        report["acceleration_min_duration_s"] = accel_floor
+        report["acceleration_passes"] = duration_s >= accel_floor
+        report["combined_passes"] = report.get("combined_passes", report["moving_passes"]) and report["acceleration_passes"]
+        if speed_limits_rad_s is None or accel_floor > floor_s:
+            report["combined_duration_interval"] = _apply_duration_floor(
+                report["duration_interval"], accel_floor, list(rows)[i], "acceleration", (3 - math.sqrt(3)) / 6)
     if power_caps:
         outbound_power = _power_screen(report["outbound_arm_shaft"], driving_power_limit_w, braking_power_limit_w)
         report["outbound_power_screen"] = outbound_power
-        report["combined_passes"] = report["moving_passes"] and report.get("speed_passes", True) and outbound_power["passes"]
-    if continuous_limits_nm is not None or return_payload_kg is not None or return_duration_s is not None or power_caps:
+        report["combined_passes"] = report.get("combined_passes", report["moving_passes"]) and outbound_power["passes"]
+    if continuous_limits_nm is not None or return_payload_kg is not None or return_duration_s is not None or power_caps or acceleration_limits_rad_s2 is not None:
         rms_cycle, period = _cycle_rms(u.ravel(), moving, returning, holding[0], return_hold[-1],
                                        duration_s, return_s, dwell)
         return_times = u.ravel() * return_s
@@ -347,6 +368,13 @@ def _evaluate_motion(arm, start_rad, end_rad, duration_s, limits_nm, payload_kg,
             cycle["outbound_speed_passes"] = report["speed_passes"]
             cycle["return_speed_passes"] = return_s >= floor_s
             cycle["passes"] = cycle["passes"] and cycle["return_speed_passes"]
+        if acceleration_limits_rad_s2 is not None:
+            for row, value, limit in zip(rows.values(), maximum_accel / return_s / return_s, accelerations, strict=True):
+                row.update(return_peak_acceleration_rad_s2=float(value),
+                           return_acceleration_spare_rad_s2=float(limit - value))
+            cycle["outbound_acceleration_passes"] = report["acceleration_passes"]
+            cycle["return_acceleration_passes"] = return_s >= accel_floor
+            cycle["passes"] = cycle["passes"] and cycle["outbound_acceleration_passes"] and cycle["return_acceleration_passes"]
         if continuous_limits_nm is not None:
             for row, limit in zip(rows.values(), continuous, strict=True):
                 required = margin * row["cycle_rms_nm"]
@@ -384,6 +412,8 @@ if __name__ == "__main__":
                         help="Maximum sum of simultaneous positive output shaft powers in watts")
     parser.add_argument("--braking-power-limit-w", type=float,
                         help="Maximum magnitude of simultaneous negative output shaft powers in watts")
+    parser.add_argument("--acceleration-limits-rad-s2", type=float, nargs=6,
+                        help="Symmetric output acceleration limits for J1 through J6 in rad/s²")
     parser.add_argument("--speed-limits-rad-s", type=float, nargs=6,
                         help="Symmetric output speed ratings for J1 through J6 in rad/s")
     parser.add_argument("--continuous-limits-nm", type=float, nargs=6,
