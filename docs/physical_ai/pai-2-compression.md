@@ -198,3 +198,21 @@ Reproduce each station with `python -m core.section_clearance FILE.glb --plane z
 The [station record](workcell-web-400-pins.json) includes all intervals and
 three file digests. This analysis used the archived WEB job. My Page confirmed receipt of the
 separate roller pin report on December 11. Its status was New with no reply.
+
+### Three-dimensional cable spacing, including the terminal ends
+
+The eight named cable meshes in job 400 remain ordered along Z. For each
+adjacent pair, the gap between their Z-coordinate ranges gives a lower
+bound on Euclidean surface distance. The closest pair of mesh vertices
+gives a constructive upper bound. The full source bundle had a minimum
+adjacent spacing of 3.000 mm to three decimals. In the export the minimum
+lay between 2.33656 and 2.41844 mm (bounds rounded outward). Both bounding
+values came from cables 1 and 2. The two witness vertices lay at x =
+1.15008 m, near the terminal end, beyond the last 5 mm interior station.
+A designer allowing a minimum jacket spacing of 2.5 mm would obtain
+different decisions on the two meshes, even without resolving the exact
+closest edge or face. Terminal solids, jacket deformation and electrical
+performance are outside this two-surface measurement.
+
+Run `python -m scripts.bound_workcell_cable_distance SOURCE.glb EXPORT.glb`
+to reproduce the [pair bounds and witness coordinates](workcell-web-400-cable-distance.json).

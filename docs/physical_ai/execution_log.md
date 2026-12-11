@@ -4398,3 +4398,38 @@ coarse rays at each offset. The original 0.5 mm/pixel record reproduced
 unchanged. This analysis used no WEB credits.
 
 My Page showed ten manual reports, all New with empty replies. The account balance was 58 credits.
+
+## Cable gaps along the routed harness in WEB job 400 — 2026-12-11 KST
+
+The original three sections put the smallest returned gap at 2.95205 mm.
+We resliced both archived GLBs on 229 planes normal to X at 5 mm spacing,
+from x = 5 to 1,145 mm. The smallest observed gap was near the end of
+the run. An additional 38 sections at 0.5 mm spacing within the two
+terminal regions resolved the variation closer to the ends. Every plane
+had eight distinct projected intervals in each asset, yielding seven
+adjacent gaps per plane. Gap rank increases with glTF Z.
+
+| Sampling | Source minimum (mm) | Export minimum (mm) | Export maximum (mm) |
+| --- | ---: | ---: | ---: |
+| Original three planes | 3.00000 | 2.95205 | 3.29234 |
+| 5 mm spacing | 3.00000 | 2.76407 | 3.43741 |
+| Near-end refinement | 3.00000 | 2.45680 | 3.37379 |
+
+The refined minimum lay at x = 1,149.5 mm, 0.5 mm inside the nominal end.
+Separately slicing the returned primitives placed the upper Z edge of
+cable-2 at 88.39196 mm and the lower Z edge of cable-1 at 90.84876 mm.
+The terminal block contributed no interval at this plane. The largest
+gap on the 5 mm grid was the third at x = 825 mm. Intermediate stations
+and terminal faces remain outside these sampled conclusions. This is a
+one-axis projection of a transverse section. Cable displacement under
+load and three-dimensional minimum clearance require separate measurements.
+
+Run `python -m scripts.measure_workcell_cable_route artifacts/beta/complex-workcell-001`.
+The [station and gap record](workcell-web-400-cables.json) includes original
+file digests and the fixed YZ window. The three common planes reproduced
+their archived measurements. In a stepped-strip control, shifting one
+strand by 1 mm over a short section reduced the local gap from 3 to 2 mm
+while all three original sample stations retained 3 mm. This CPU replay
+created no optimizer job or credit charge.
+
+A separate [full-mesh spacing bound](workcell-web-400-cable-distance.json) places the global minimum adjacent jacket distance between 2.33656 and 2.41844 mm, including the terminal ends. My Page showed ten New reports, no replies and 58 credits.
