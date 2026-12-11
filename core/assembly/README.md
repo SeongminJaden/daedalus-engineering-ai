@@ -491,3 +491,31 @@ minimum with the sampled torque interval, including any finite torque
 ceiling. Per-joint records report peak speed, rating and signed spare
 speed. The six speed ratings represent constant symmetric output shaft
 limits; motor torque–speed curves require additional drivetrain data.
+
+#### Continuous output torque over a repeated cycle
+
+Run the 3 kg move with `--duration-s 1.5 --speed-limits-rad-s 2 1 2 2 2 2
+--continuous-limits-nm 8 26 18 4 7 4 --endpoint-dwells-s 0.5 1.0`.
+One cycle travels to the end in 1.5 s, holds there for 1.0 s, retraces
+the path in 1.5 s with the same payload, and holds at the start for 0.5 s.
+The total period is 4.5 s.
+
+| Joint | Cycle RMS (N·m) | Required with 1.3 margin (N·m) | Continuous rating (N·m) |
+| --- | ---: | ---: | ---: |
+| Shoulder | 20.069 | 26.089 | 26 |
+| Elbow | 12.740 | 16.561 | 18 |
+| Wrist pitch | 4.677 | 6.080 | 7 |
+
+The cycle passes the peak torque and speed criteria. The shoulder falls
+0.089 N·m short of its continuous requirement. A 27 N·m continuous
+shoulder rating passes all three criteria for this period.
+
+Cycle RMS is the square root of integrated squared output torque divided
+by the period. Moving torque squared is integrated by trapezoids. In this
+frictionless model the exact time-reversed return traverses the same
+torques in reverse order. Each dwell contributes the squared gravity
+holding torque at that endpoint times its own dwell duration.
+`cycle.passes` evaluates the specified repetition period. Duration interval
+fields continue to describe peak torque and optional speed constraints.
+Winding temperature and gearbox thermal capacity require a loss and
+cooling model.

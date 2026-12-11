@@ -125,3 +125,46 @@ def test_speed_floor_intersects_finite_torque_ceiling_inclusively():
 def test_invalid_output_speed_ratings(speeds):
     with pytest.raises(ValueError, match="speed"):
         motion_screen(START, END, 1., RATINGS, speed_limits_rad_s=speeds)
+
+
+def test_round_trip_rms_integrates_squared_torque_and_weights_distinct_dwells():
+    from projects.manipulator.motion_torque import _cycle_rms
+    # Each 2 s leg has sampled torque 1, 3, 2 N·m. Trapezoidal integral
+    # of its square is (1+9)/2 + (9+4)/2 = 11.5 N²·m²·s.
+    move = np.array([[1.], [3.], [2.]])
+    result, period = _cycle_rms(np.array([0., .5, 1.]), move, move, 2., [3., 5.])
+    assert period == 12.
+    assert result[0] == pytest.approx(np.sqrt((2*11.5 + 3*1 + 5*4)/12))
+
+
+def test_loaded_cycle_limits_include_peak_speed_and_continuous_requirements():
+    args = dict(speed_limits_rad_s=[2, 1, 2, 2, 2, 2], endpoint_dwells_s=(.5, 1.))
+    for t, rating, ok_rms, ok_cycle in ((1.5, 26., False, False), (1.5, 27., True, True),
+                                         (1.4, 27., True, False)):
+        r = motion_screen(START, END, t, RATINGS,
+                          continuous_limits_nm=[8, rating, 18, 4, 7, 4], **args)
+        assert r["cycle"]["continuous_passes"] is ok_rms
+        assert r["cycle"]["passes"] is ok_cycle
+        assert r["cycle"]["period_s"] == 2*t + 1.5
+        if t == 1.5:
+            shoulder = r["joints"]["j2_shoulder"]
+            assert shoulder["cycle_rms_nm"] == pytest.approx(20.068615)
+            assert shoulder["cycle_required_nm"] == pytest.approx(26.089199)
+
+
+def test_time_reversed_round_trip_rms_matches_explicit_return():
+    reverse = motion_screen(END, START, 1.5, RATINGS)
+    forward = motion_screen(START, END, 1.5, RATINGS, continuous_limits_nm=RATINGS)
+    for name, row in forward["joints"].items():
+        two_leg_rms = np.hypot(row["moving_rms_nm"], reverse["joints"][name]["moving_rms_nm"])/np.sqrt(2.)
+        assert row["cycle_rms_nm"] == pytest.approx(two_leg_rms)
+
+
+@pytest.mark.parametrize("args", [dict(continuous_limits_nm=[0.]*6),
+                                  dict(continuous_limits_nm=[1.]*5),
+                                  dict(endpoint_dwells_s=(0., 1.)),
+                                  dict(endpoint_dwells_s=(-1., 0.)),
+                                  dict(endpoint_dwells_s=(0., float("inf")))])
+def test_invalid_continuous_ratings_and_dwells(args):
+    with pytest.raises(ValueError):
+        motion_screen(START, END, 1., RATINGS, **args)

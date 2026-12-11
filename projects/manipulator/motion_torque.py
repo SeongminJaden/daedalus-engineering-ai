@@ -64,8 +64,22 @@ def _apply_speed_floor(torque, floor_s, joint):
     return {**torque, "min_constraint": "torque" if torque["min_at"] else None}
 
 
+def _cycle_rms(fractions, moving, holding, duration_s, dwell):
+    """Time-weighted round-trip RMS with unchanged load and equal leg times."""
+    period = 2 * duration_s + sum(dwell)
+    if not math.isfinite(period):
+        raise ValueError("Nonfinite cycle period")
+    travel_weight = 2 * duration_s / period
+    # Returning on the time-reversed path reverses velocity, preserves acceleration
+    # and leaves the quadratic velocity terms unchanged at corresponding poses.
+    mean_square = np.trapezoid(moving**2, fractions, axis=0) * travel_weight
+    mean_square += (dwell[0] / period) * holding[0]**2 + (dwell[1] / period) * holding[-1]**2
+    return np.sqrt(mean_square), period
+
+
 def motion_screen(start_rad, end_rad, duration_s, limits_nm, payload_kg=3.,
-                  margin=SPEC.torque_margin, samples=21, *, speed_limits_rad_s=None):
+                  margin=SPEC.torque_margin, samples=21, *, speed_limits_rad_s=None,
+                  continuous_limits_nm=None, endpoint_dwells_s=(0., 0.)):
     """Sample a quintic time law with zero endpoint velocity and acceleration."""
     arm = build_arm(starting_sections())
     start, end, limits = [np.asarray(x, dtype=float) for x in (start_rad, end_rad, limits_nm)]
@@ -82,6 +96,15 @@ def motion_screen(start_rad, end_rad, duration_s, limits_nm, payload_kg=3.,
         speeds = np.asarray(speed_limits_rad_s, dtype=float)
         if speeds.shape != (arm.dof,) or not np.isfinite(speeds).all() or np.any(speeds <= 0):
             raise ValueError("Expected six positive finite output speed ratings in rad/s")
+    dwell = np.asarray(endpoint_dwells_s, dtype=float)
+    if dwell.shape != (2,) or not np.isfinite(dwell).all() or np.any(dwell < 0):
+        raise ValueError("Expected two finite nonnegative endpoint dwells in seconds")
+    if continuous_limits_nm is not None:
+        continuous = np.asarray(continuous_limits_nm, dtype=float)
+        if continuous.shape != (arm.dof,) or not np.isfinite(continuous).all() or np.any(continuous <= 0):
+            raise ValueError("Expected six positive finite continuous torque ratings in N m")
+    elif np.any(dwell):
+        raise ValueError("Supply continuous torque ratings to screen endpoint dwells")
     u = np.linspace(0., 1., samples)[:, None]
     delta = end - start
     q = start + (u**3 * (10 - 15*u + 6*u**2)) * delta
@@ -138,6 +161,18 @@ def motion_screen(start_rad, end_rad, duration_s, limits_nm, payload_kg=3.,
         report["combined_passes"] = report["moving_passes"] and report["speed_passes"]
         report["combined_duration_interval"] = _apply_speed_floor(
             report["duration_interval"], floor_s, list(rows)[index])
+    if continuous_limits_nm is not None:
+        cycle_rms, period = _cycle_rms(u.ravel(), moving, holding, duration_s, dwell)
+        for name, value, limit in zip(rows, cycle_rms, continuous, strict=True):
+            required = margin * float(value)
+            rows[name].update(cycle_rms_nm=float(value), cycle_required_nm=required,
+                              continuous_limit_nm=float(limit), continuous_spare_nm=float(limit) - required)
+        continuous_passes = all(row["continuous_spare_nm"] >= 0 for row in rows.values())
+        report["cycle"] = dict(period_s=float(period), leg_duration_s=duration_s,
+                               start_dwell_s=float(dwell[0]), end_dwell_s=float(dwell[1]),
+                               continuous_passes=continuous_passes,
+                               passes=continuous_passes and report["moving_passes"]
+                               and report.get("speed_passes", True))
     return report
 
 
@@ -151,6 +186,10 @@ if __name__ == "__main__":
     parser.add_argument("--margin", type=float, default=SPEC.torque_margin)
     parser.add_argument("--speed-limits-rad-s", type=float, nargs=6,
                         help="Symmetric output speed ratings for J1 through J6 in rad/s")
+    parser.add_argument("--continuous-limits-nm", type=float, nargs=6,
+                        help="Continuous RMS output torque ratings for the loaded round trip")
+    parser.add_argument("--endpoint-dwells-s", type=float, nargs=2, metavar=("START", "END"),
+                        default=(0., 0.), help="Loaded holding time per endpoint in the repeated cycle")
     parser.add_argument("--samples", type=int, default=21)
     args = parser.parse_args()
     try:
