@@ -4286,3 +4286,27 @@ and extents, and the raw mesh names. The My Page issue list confirmed the
 receipt “Job 400: 44 of 48 roller axle pins lose their central span after
 optimization”. Ten reports were listed. The new entry showed New with no
 reply. The monthly balance was 61. This follow-up used the existing job.
+
+## Single-roller isolation control for job 400 — 2026-12-11 KST
+
+Roller 12 provides a paired comparison within one assembly. In job 400 the
+negative-Z pin retained a closed section at all three stations and the
+positive-Z pin had none. The reduced source contains that roller, its two
+axle pins and both full-length support rails. We verified the positions,
+faces, vertex colours and node transforms of all five meshes against the
+original. Two builds produced the same 7,232-byte GLB with 312 triangles.
+
+At z = 1, 2.5 and 4 mm on the positive end and −401, −402.5 and −404 mm
+on the negative end, the original and isolated inputs each produced one
+closed 12.00002 × 12.00002 mm XY profile. Removing one pin in a local control
+suppressed its three sections. Translating a pin by 12 mm along X shifted
+its measured centres by the same distance while preserving the diameters.
+
+Run `python -m scripts.isolate_workcell_roller extract cell/workcell.glb output`
+to reproduce `output/roller-12.glb` and its manifest. For a future
+returned GLB use `python -m scripts.isolate_workcell_roller measure FILE.glb`.
+The [input hashes, assembly bounds and section records](roller-pin-isolation-001.json)
+include the original job 400 return for comparison. The reduced input tests
+whether the asymmetry recurs with 142 scene nodes removed. It changes the
+optimizer workload and scene bounds together. This entry records local
+preparation only.
