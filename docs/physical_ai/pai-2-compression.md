@@ -304,8 +304,8 @@ Real-time Render preset. Each linked record includes the input digest.
 
 | Report | Isolated input and submission status | Original failure | Evidence of recovery on that reproducer |
 | --- | --- | --- | --- |
-| Marker identity | [Marker and support, job 402](marker-web-402.json), 14 source triangles | ID 17 lost in all four source-readable views | Recover ID 17 alone at each of 128, 64, 48 and 32 px with the frozen overhead camera. Record recovered views individually. |
-| Axle-pin spans | [Single roller, job 405](roller-web-405.json), two expected pins | Both central spans absent | Recover a matched pin profile at all three original axial stations on **each** end. Inspect local bridge windows as a cross-check. |
+| Marker identity | [Marker and support GLB](workcell-marker-402-source.glb), 14 triangles. [Job 402 record](marker-web-402.json) | ID 17 lost in all four source-readable views | Recover ID 17 alone at each of 128, 64, 48 and 32 px with the frozen overhead camera. Record recovered views individually. |
+| Axle-pin spans | [Single roller GLB](workcell-roller-405-source.glb), two expected pins. [Job 405 record](roller-web-405.json) | Both central spans absent | Recover a matched pin profile at all three original axial stations on **each** end. Inspect local bridge windows as a cross-check. |
 | Named tray floor | [Flush floor and bench](tray-seat-control-001/flush.glb), 24 source triangles, local control awaiting its first service run | In the archived full scene, selecting `bin-3` gained 8,271.87 mm² and lost 3.20 mm² relative to its source projection | Compare the same named selection's gained and lost XZ area to its source. A missing or ambiguous name leaves the selection unresolved. |
 
 For the tray report, run `python -m scripts.measure_tray_node_selection --compare-floor SOURCE.glb CANDIDATE.glb`.
@@ -442,6 +442,24 @@ opening and 927 open edges. Use a new candidate in that position to assess
 a future fix. Run `python -m scripts.prepare_tray_seat_control "$source_glb" OUTPUT_DIR`
 to extract the two [matched floor controls](tray-seat-control-001.json).
 Both control GLBs reproduced byte for byte from the published input.
+
+Two additional extracts reproduce the exact inputs used for jobs 402 and 405.
+The marker GLB retains the plate's vertex colours and the tag's UV coordinates
+and embedded image. The roller GLB retains both pins and the two rails in
+their original world positions. The matched section contours at six axial
+stations were identical before and after isolation.
+
+```sh
+replay_dir=$(mktemp -d)
+python -m scripts.isolate_workcell_marker "$source_glb" "$replay_dir/marker.glb"
+python -m scripts.isolate_workcell_roller extract "$source_glb" "$replay_dir/roller"
+cmp "$replay_dir/marker.glb" docs/physical_ai/workcell-marker-402-source.glb
+cmp "$replay_dir/roller/roller-12.glb" docs/physical_ai/workcell-roller-405-source.glb
+```
+
+The corresponding source digests are recorded in the two job records above.
+Use the smaller inputs to distinguish a single-feature regression from a
+failure that appears only when other assets share the scene.
 
 #### Replaying a complete named floor on a candidate export
 

@@ -6166,3 +6166,13 @@ wall endpoints a 0.8 MPa von Mises limit reduced capacity to 1.846853 kg.
 The limiting corner was on the 3.6 mm forearm. At 2 kg the separate
 stress checks passed while the combined criterion failed.
 [Load cases, limits and CLI example](../../core/assembly/README.md#combined-normal-stress-and-torsional-shear-over-a-payload-interval).
+
+### Jobs 402 and 405 · byte-identical camera and geometry controls
+
+Re-extracted the two-object textured marker and five-object roller from the
+published job 400 input. The source hashes match both original receipts.
+All six roller sections matched the recorded contours. The input GLBs are
+2,900 and 7,232 bytes respectively. Both are now downloadable from the WEB
+evidence index. The issue list showed 11 New reports, no replies and
+52 credits. No job was resubmitted.
+[Paired controls and reproduction commands](pai-2-compression.md#offline-replay-with-the-published-workcell).
