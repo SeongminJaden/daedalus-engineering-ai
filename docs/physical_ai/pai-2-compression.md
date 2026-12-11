@@ -159,3 +159,21 @@ marker widths fixed. Compare each export against its own source to account
 for background changes. Measure roller clearances alongside recognition.
 A scene-level regression warrants a smaller reproduction before attribution
 to an individual mesh or material.
+
+### Conveyor support height in WEB job 400
+
+A part crossing a roller gap also encounters a change in support height.
+We intersected the whole scene with three planes at z = −0.05, −0.20 and
+−0.35 m and sampled the highest surface at each of the 24 source roller
+centre lines. At these fixed XZ positions, source heights were 800.000 mm
+to three decimals. All 72 exported heights were lower, by 0.009 to
+0.270 mm. The greatest height difference between adjacent rollers at one
+station was 0.231 mm. These measurements describe the triangulated support
+surface. Contact loads, part motion and acceptable conveyor tolerances
+require a separate model or experiment.
+
+In a control, translating only the third source roller down by 5 mm
+lowered its three samples by 5.000 mm and left all other samples unchanged.
+To reproduce, run `python scripts/measure_workcell_roller_support.py MANIFEST SOURCE.glb DECODED.glb`.
+The [paired measurements](workcell-400-roller-support.json) retain the
+source X coordinates, station heights and both input hashes.
