@@ -451,14 +451,28 @@ def select_for_export(options, pose, include_pose, *, configurations=None):
         qualification = replay_pose(matched)
         if sample_names:
             samples = []
+            governing_torques = {}
             for i, name in enumerate(sample_names):
                 replay = qualification if name == matched else replay_pose(name)
                 endpoints = {key: dict(peak_root_stress_pa=row["peak_root_stress_pa"],
                                        stress_link=row["stress_link"], peak_tool_displacement_m=row["peak_tool_displacement_m"],
                                        passes=row["passes"]) for key, row in replay["endpoints"].items()}
+                for endpoint, row in replay["endpoints"].items():
+                    for load in row["joint_requirements"]:
+                        joint = load["joint"]
+                        prior = governing_torques.get(joint)
+                        if prior is None or load["required_nm"] > prior["required_nm"]:
+                            governing_torques[joint] = dict(
+                                    gravity_magnitude_nm=load["required_nm"]/report["torque_margin"],
+                                    required_nm=load["required_nm"],
+                                    rating_nm=report["torque_limits_nm"][joint], spare_nm=load["spare_nm"],
+                                    sample_index=i, waypoint=name, joints_rad=waypoints[name], endpoint=endpoint,
+                                    upper_wall_m=row["upper_wall_m"], forearm_wall_m=row["forearm_wall_m"])
                 samples.append(dict(index=i, fraction=i/(len(sample_names)-1), waypoint=name,
                                     joints_rad=waypoints[name], endpoints=endpoints))
-            qualification["sampled_segment"] = dict(status="qualified_static", samples=samples)
+            qualification["sampled_segment"] = dict(status="qualified_static", samples=samples,
+                                                     torque_unit="N m", torque_margin=report["torque_margin"],
+                                                     governing_joint_torques=governing_torques)
     if sample_names:
         report["static_segment_waypoints"] = sample_names
     report["export_pose_qualification"] = qualification

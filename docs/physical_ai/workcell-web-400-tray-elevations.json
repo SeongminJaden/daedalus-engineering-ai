@@ -1,0 +1,44 @@
+{
+  "job_400": {
+    "source_sha256": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+    "candidate_sha256": "89ed5d99dfe970c26dd88b38ea7765fd3dc024348ec39515360fcddfe9d5b7b1",
+    "world_projections": {
+      "xz": {
+        "common_mm2": 57596.80023180635,
+        "gained_mm2": 8271.874481438008,
+        "lost_mm2": 3.2043458304577412
+      },
+      "xy": {
+        "common_mm2": 1439.915714499307,
+        "gained_mm2": 80.06933249456819,
+        "lost_mm2": 0.08010840701899724
+      },
+      "yz": {
+        "common_mm2": 1439.9958229063259,
+        "gained_mm2": 83.29749136659439,
+        "lost_mm2": 0.0
+      }
+    }
+  },
+  "local_1mm_lift": {
+    "source_sha256": "9e6419bfb11fcf1033c441c9450fd758d056facf5ab9972c865037e5b5c3302b",
+    "candidate_sha256": "baace56d06ab062a65b28ffac6c2e5d7c4f63cc04c39a4fd96762d2c412eef58",
+    "world_projections": {
+      "xz": {
+        "common_mm2": 57600.004577636806,
+        "gained_mm2": 0.0,
+        "lost_mm2": 0.0
+      },
+      "xy": {
+        "common_mm2": 1199.9958133695827,
+        "gained_mm2": 240.00000953674316,
+        "lost_mm2": 240.00000953674316
+      },
+      "yz": {
+        "common_mm2": 1199.9958133695827,
+        "gained_mm2": 240.00000953674316,
+        "lost_mm2": 240.00000953674316
+      }
+    }
+  }
+}

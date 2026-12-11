@@ -605,3 +605,46 @@ def test_static_segment_keeps_manufacturing_endpoints_and_named_waypoints():
     samples = report["export_pose_qualification"]["sampled_segment"]["samples"]
     assert all(set(s["endpoints"]) == {"nominal","upper_reduced","forearm_reduced","both_reduced"} for s in samples)
     assert samples[1]["endpoints"]["both_reduced"]["peak_tool_displacement_m"] > samples[1]["endpoints"]["nominal"]["peak_tool_displacement_m"]
+
+
+def test_folded_segment_shoulder_torque_governs_at_reduced_stock():
+    from dataclasses import replace
+
+    from core.assembly.kinematics import forward_kinematics
+    from core.materials import get_material
+    from projects.manipulator.arm import build_arm, joint_segment_samples, starting_sections
+    from projects.manipulator.wall_sizing import select_for_export
+
+    start, end = [0,0,2.7,0,0,0], [0,.15,2.7,0,0,0]
+    opts = KW | dict(upper_walls_m=[.004], forearm_walls_m=[.003], waypoints={"a": start},
+                     wall_undersize_m=(.0002,.0002), stress_limit_pa=1e8, tool_limit_m=.1, limits_nm=[100]*6)
+    report = select_for_export(opts, end, True, configurations=joint_segment_samples(start, end, 3))
+    segment = report["export_pose_qualification"]["sampled_segment"]
+    torques = segment["governing_joint_torques"]
+    shoulder = torques["j2_shoulder"]
+    assert len(torques) == 6 and shoulder["endpoint"] == "both_reduced"
+    assert shoulder["sample_index"] == 2 and shoulder["joints_rad"] == end
+    assert torques["j3_elbow"]["endpoint"] == "nominal"
+    assert torques["j1_base_yaw"]["required_nm"] == 0 and torques["j1_base_yaw"]["sample_index"] == 0
+
+    # At zero yaw the shoulder axis is z. A vertical load has moment -weight times x offset.
+    sections = starting_sections()
+    for name, wall in (("upper_arm", .0038), ("forearm", .0028)):
+        sections[name] = replace(sections[name], wall_thickness_m=wall)
+    arm = build_arm(sections)
+    density = get_material(arm.material_id).density_kg_m3
+    fk = forward_kinematics(arm, end)
+    shoulder_x = fk.joint_origins["j2_shoulder"][0]
+    mass_moment = 0.
+    for link in arm.links[1:]:
+        xf = fk.link_transforms[link.name]
+        center_x = xf[0,3] + xf[0,:3] @ link.com_local()
+        mass_moment += link.mass_kg(density) * (center_x - shoulder_x)
+    tip_x = fk.tool[0,3]
+    tool_x = tip_x + fk.tool[0,:3] @ opts["tool_com_m"]
+    mass_moment += opts["target_kg"]*(tip_x-shoulder_x) + opts["tool_mass_kg"]*(tool_x-shoulder_x)
+    expected = abs(mass_moment) * 9.80665 * segment["torque_margin"]
+    assert segment["torque_unit"] == "N m"
+    assert shoulder["gravity_magnitude_nm"] == pytest.approx(abs(mass_moment)*9.80665)
+    assert shoulder["required_nm"] == pytest.approx(expected)
+    assert shoulder["rating_nm"] == 100 and shoulder["spare_nm"] == pytest.approx(100 - expected)

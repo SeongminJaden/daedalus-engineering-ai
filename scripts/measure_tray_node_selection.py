@@ -13,7 +13,10 @@ import trimesh
 from scripts.prepare_animated_slide import encode, parse
 
 
-def selected_footprint(blob, name):
+PROJECTIONS = {"xz": (0, 2), "xy": (0, 1), "yz": (1, 2)}
+
+
+def selected_footprint(blob, name, plane="xz"):
     doc, binary = parse(blob)
     scene = doc["scenes"][doc.get("scene", 0)]
     nodes = doc["nodes"]
@@ -47,24 +50,24 @@ def selected_footprint(blob, name):
         child = parent
     scene["nodes"] = [child]
     mesh = trimesh.load_scene(io.BytesIO(encode(doc, binary)), file_type="glb", process=False).to_mesh()
-    xz = mesh.triangles[:, :, [0, 2]] * 1000
-    projected = unary_union([p for tri in xz if (p := Polygon(tri)).area > 0])
-    if projected.is_empty:
+    triangles = mesh.triangles[:, :, PROJECTIONS[plane]] * 1000
+    projected = unary_union([p for tri in triangles if (p := Polygon(tri)).area > 0])
+    if projected.is_empty and plane == "xz":
         raise ValueError(f"No nonzero projected area for {name!r}")
     return projected, dict(node=name, primitives=primitives,
-                           triangles=len(xz), bounds_m=mesh.bounds.tolist())
+                           triangles=len(triangles), bounds_m=mesh.bounds.tolist())
 
 
-def compare_control(source, returned):
+def compare_control(source, returned, plane="xz"):
     records = []
     projections = []
     for path in (source, returned):
         blob = path.read_bytes()
-        area, stats = selected_footprint(blob, "bin-3")
+        area, stats = selected_footprint(blob, "bin-3", plane)
         projections.append(area)
         records.append(dict(sha256=hashlib.sha256(blob).hexdigest(), **stats))
     before, after = projections
-    return dict(source=records[0], candidate=records[1], common_mm2=before.intersection(after).area,
+    return dict(projection=plane, source=records[0], candidate=records[1], common_mm2=before.intersection(after).area,
                 gained_mm2=after.difference(before).area, lost_mm2=before.difference(after).area)
 
 
@@ -90,9 +93,12 @@ if __name__ == "__main__":
     parser.add_argument("directory", type=Path, nargs="?", help="Archived job 400 directory")
     parser.add_argument("--compare-floor", type=Path, nargs=2, metavar=("SOURCE", "CANDIDATE"),
                         help="Compare actual bin-3 projected footprints in a paired control or retest")
+    parser.add_argument("--projection", choices=PROJECTIONS, help="World plane for --compare-floor (default: xz)")
     args = parser.parse_args()
+    if args.projection and not args.compare_floor:
+        parser.error("--projection requires --compare-floor")
     if args.compare_floor and args.directory is None:
-        print(json.dumps(compare_control(*args.compare_floor), indent=2, allow_nan=False))
+        print(json.dumps(compare_control(*args.compare_floor, plane=args.projection or "xz"), indent=2, allow_nan=False))
         raise SystemExit(0)
     if args.directory is None or args.compare_floor:
         parser.error("Choose a job directory or --compare-floor SOURCE CANDIDATE")

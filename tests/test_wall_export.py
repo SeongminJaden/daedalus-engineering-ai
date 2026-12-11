@@ -221,12 +221,16 @@ def test_static_clearance_samples_change_wall_selection_and_match_cad_samples(tm
         summary = json.loads(run.stdout)
         assert summary["selected"]["upper_wall_m"] == upper
         posed = json.loads((dest / "manifest.json").read_text())["posed_assembly"]
-        static = posed["qualification"]["sampled_segment"]["samples"]
+        segment = posed["qualification"]["sampled_segment"]
+        static = segment["samples"]
+        assert len(segment["governing_joint_torques"]) == 6
         cad = posed["sampled_stock_clearance"]["samples"]
         assert [s["joints_rad"] for s in static] == [c["joints_rad"] for c in cad]
         assert [s["fraction"] for s in static] == [c["fraction"] for c in cad]
         assert static[0]["waypoint"] == "start" and all(s["endpoints"]["nominal"]["passes"] for s in static)
         if count == 3:
+            shoulder = segment["governing_joint_torques"]["j2_shoulder"]
+            assert shoulder["sample_index"] == 1 and shoulder["required_nm"] == pytest.approx(31.56329125)
             rejected, _ = summary["candidates"]
             assert not rejected["displacement_passes"] and not rejected["stress_passes"]
             center = static[1]["endpoints"]["nominal"]

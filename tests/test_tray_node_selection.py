@@ -14,6 +14,11 @@ def test_equal_area_lateral_shift_and_vertical_control(tmp_path):
     source = FIXTURES / "flush.glb"
     raised = compare_control(source, FIXTURES / "raised.glb")
     assert raised["gained_mm2"] == raised["lost_mm2"] == 0
+    for plane in ("xy", "yz"):
+        side = compare_control(source, FIXTURES / "raised.glb", plane)
+        assert side["projection"] == plane
+        assert side["gained_mm2"] == pytest.approx(240., abs=.001)
+        assert side["lost_mm2"] == pytest.approx(240., abs=.001)
     doc, data = parse(source.read_bytes())
     floor, = [n for n in doc["nodes"] if n["name"] == "bin-3"]
     floor["translation"] = [.001, 0., 0.]

@@ -1365,3 +1365,30 @@ With two samples the endpoints select 3/3 mm. With three samples the horizontal
 midpoint puts the same tubes at 1.311977 MPa root stress and 58.813 µm tool
 displacement against limits of 1.28 MPa and 55 µm. The selector then chooses
 4/3 mm, bringing the midpoint to 1.179135 MPa and 50.568 µm.
+
+#### Governing actuator torques on the sampled segment
+
+For each actuated joint, `sampled_segment.governing_joint_torques` records the
+largest gravity torque magnitude, the required output torque after applying
+the configured margin, the supplied rating and the difference (rating minus required), all in
+N·m. Each row identifies the sample index, waypoint, joint angles, manufacturing
+endpoint and actual tube walls. Equal maxima retain the first sample and first
+endpoint in evaluation order. The summary covers the specified segment samples.
+Separate selection waypoints outside the segment still participate in catalog
+selection.
+
+To reproduce the table, use the three-sample example above with
+`--limits-nm 10 32 21 5 8 5 --wall-undersize-m .0001 .0001` and a new export
+directory. The 4/3 mm design qualifies with the 1.3 torque margin. The
+horizontal midpoint and nominal stock govern all three loaded joints.
+
+| Joint | Required (N·m) | Rating (N·m) | Spare (N·m) |
+| --- | ---: | ---: | ---: |
+| Shoulder | 31.56329 | 32 | 0.43671 |
+| Elbow | 20.49551 | 21 | 0.50449 |
+| Wrist pitch | 7.95674 | 8 | 0.04326 |
+
+The remaining three joints have zero modeled gravity torque on this segment.
+In folded configurations, opposing gravity moments can make a reduced-wall
+endpoint govern. These values describe joint output under static loads;
+motor heating, gearbox efficiency and dynamic torque require separate inputs.

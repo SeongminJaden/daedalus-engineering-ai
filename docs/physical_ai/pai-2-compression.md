@@ -318,6 +318,17 @@ that the selection grew. If the flush control acquires foreign geometry, the
 1 mm while preserving their local geometry. If the flush control passes,
 the mixed-scene report still needs its own retest.
 
+Use `--projection xy` and `--projection yz` with the same file pair to
+inspect the two side views. In the 1 mm lift control the top view is
+unchanged. Each side view gains and loses 240.00 mm², as expected for a
+240 mm wide floor translated vertically by 1 mm. In the archived WEB
+return the XY view gains 80.07 mm² and loses 0.08 mm². The YZ view
+gains 83.30 mm² and loses no area. A translation of the source floor
+preserves its projected area in each view, so a translation alone cannot
+produce the returned silhouettes. The projections cannot identify internal
+surfaces hidden in every view.
+[Three-plane replay and control hashes](workcell-web-400-tray-elevations.json).
+
 If the isolated case recovers, the [original workcell](workcell-web-400.json)
 tests whether recovery carries over to a mixed scene. Its marker was also
 readable at 24 px in the source, giving five eligible views. Its axle

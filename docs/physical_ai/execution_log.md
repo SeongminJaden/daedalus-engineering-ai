@@ -5392,3 +5392,26 @@ to 1.179 MPa and displacement to 50.568 µm. The CAD and static checks
 share the sampled angles; acceleration and intersample extrema remain
 outside this gravity calculation.
 [Command and load assumptions](../../core/assembly/README.md#selecting-wall-stock-for-the-sampled-segment-under-gravity).
+
+### Job 400 · separate a vertical tray offset from a change in shape
+
+The paired floor audit now compares XY and YZ silhouettes as well as the
+XZ footprint. Lifting the 240 mm wide control floor by 1 mm gained and
+lost 240.00 mm² in each side view. The WEB return instead increased net
+projected area by 79.99 mm² in XY and 83.30 mm² in YZ. A rigid translation
+preserves projected area, which rules it out as the sole explanation.
+These are measurements on the named subtree of the archived GLB.
+[Projection records](workcell-web-400-tray-elevations.json).
+My Page showed eleven New reports, no replies and 55 credits. No new
+service job or manual report was submitted.
+
+### Robot design · joint output torque margins over the sampled segment
+
+The selected 4/3 mm design was evaluated at three joint configurations and
+all four 0.1 mm wall-undersize combinations. With a 1.3 torque factor, the
+smallest rating reserve was at wrist pitch: 7.95674 N·m required against
+8 N·m specified, leaving 0.04326 N·m. Shoulder and elbow reserves were
+0.43671 and 0.50449 N·m. Each maximum now carries the sample, angles and
+manufacturing endpoint in the design manifest. These reserves apply to
+the stated static joint-output model and the supplied ratings.
+[Reproduction and load table](../../core/assembly/README.md#governing-actuator-torques-on-the-sampled-segment).
