@@ -557,3 +557,37 @@ duration. Peak speed scales with its inverse. Each leg's mean squared
 torque receives its actual travel time as its integration weight, while
 the two dwell times retain their separate endpoint holding loads.
 Return peak timestamps are seconds from the start of the return leg.
+
+### Choosing tube wall gauges at fixed outer dimensions
+
+For a 3 kg payload and a 0.5 kg tool, compare 2, 3 and 4 mm wall gauges
+for **both** hollow tubes. The following example imposes a 1.32 MPa
+allowable root normal stress, a 60 µm tool bending allowance and six
+output torque ratings. These are example design requirements.
+
+```bash
+python -m projects.manipulator.wall_sizing \
+  --upper-walls-m .002 .003 .004 --forearm-walls-m .002 .003 .004 \
+  --stress-limit-pa 1320000 --tool-limit-m .000060 \
+  --limits-nm 10 32 21 5 8 5 --target-kg 3 \
+  --tool-mass-kg .5 --tool-com-m .08 .04 0
+```
+
+| Upper / forearm (mm) | Modeled arm link mass (kg) | Peak tube stress (MPa) | Peak tool bending (µm) | Result |
+| --- | ---: | ---: | ---: | --- |
+| 2 / 2 | 1.5892 | 1.859 | 83.823 | Stress and displacement exceed allowance |
+| 4 / 2 | 1.8531 | 1.678 | 59.196 | Forearm exceeds stress allowance |
+| 3 / 3 | 1.8204 | 1.312 | 58.813 | Lightest passing pair |
+| 4 / 4 | 2.0440 | 1.041 | 46.414 | Pass |
+
+The solver evaluates all nine combinations at the extended and bent poses,
+including each candidate's self-weight. It selects the lowest total link
+mass among the passing pairs. Each row records the governing tube and
+pose for stress, the pose of peak tool displacement, and the torque verdict.
+A null selection means every tested pair failed at least one requirement.
+Custom named poses use the same `--waypoints` JSON format as the payload
+screen. Up to eight gauges per tube are supported.
+
+The bending model uses rectangular tube section properties, linear elastic
+beam response and rigid joints. Plate buckling, local joint stresses,
+fatigue and manufacturing minimum wall thickness require separate checks.
