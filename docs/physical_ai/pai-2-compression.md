@@ -954,3 +954,29 @@ hinge while preserving their rest geometry. Its moving cover passes, but
 its base corners depart by more than 283 mm at +90°. The control is a
 synthetic hierarchy edit. No comparable base movement was observed in
 either service export. Reproduce with `python -m pytest -q tests/test_hinge_cover.py`.
+
+### Depth-derived approach tilt on the bushing inspection faces
+
+The 36 turned bushings each have a horizontal top annulus. On every named
+part, sample 16 equally spaced angles (offset by half a sample) at a 15 mm
+radius from its source bounding-box center. At each site, cast four −Y rays
+at ±0.5 mm along X and Z. Divide each opposing height difference by the
+1 mm span to obtain two slopes. The arctangent of their Euclidean norm is
+the apparent tilt that a local depth-based orientation estimator would use.
+
+| Named mesh | Sites above an illustrative 5° limit | Parts with at least one such site | Maximum |
+| --- | ---: | ---: | ---: |
+| Source | 0 / 576 | 0 / 36 | 0° |
+| Job 400, decoded GLB | 201 / 576 | 32 / 36 | 29.146° |
+
+For `bushing-3-0` at X = 0.8124720561 m and Z = −0.5416664584 m, the
+four returned heights (+X, −X, +Z, −Z) were 787.257648, 786.858255,
+786.803876 and 787.193055 mm. All four source heights were 787.000000 mm.
+A tilted-plane control reproduced the analytic slope. Each ray intersects
+only the selected part: these values describe surface geometry, independent
+of shading, other workcell occluders, camera noise or hardware compliance.
+[Part-level counts, peak angles and hashes](workcell-web-400-probe-tilt.json).
+
+```sh
+python -m scripts.measure_bushing_probe_tilt artifacts/beta/complex-workcell-001
+```

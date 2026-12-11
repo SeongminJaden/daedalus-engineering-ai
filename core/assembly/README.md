@@ -2974,3 +2974,25 @@ For an exact boundary replay, pass the full JSON mass or fractional headroom
 value to the corresponding option. If a catalog contains no pair meeting
 the requested headroom even without a mass cap, `minimum_shortfall_kg` is
 null. Raising the budget alone cannot make that catalog feasible.
+
+#### Intermediate stock options on the mass–headroom frontier
+
+`mass_common_headroom_frontier` lists stock in ascending nominal mass.
+A heavier pair appears only if it improves the smaller of the stress and
+tool-displacement headrooms. Distinct gauges with identical mass and
+headroom are retained. The mass budget and requested common headroom
+classify each entry, so alternatives remain visible when no pair meets both.
+All other checks, including the physical stress and displacement ceilings,
+must pass.
+
+Run the preceding 1.38 kg / 10% example and print
+`r["mass_common_headroom_frontier"]`. The 21 kg case yields three alternatives.
+
+| Upper / forearm wall | Nominal link mass | Common headroom | Meets mass budget | Meets headroom request |
+| --- | ---: | ---: | --- | --- |
+| 1.0 / 1.0 mm | 1.350357 kg | 0.34% | Yes | No |
+| 1.2 / 1.0 mm | 1.378313 kg | 8.57% | Yes | No |
+| 1.2 / 1.2 mm | 1.398741 kg | 17.74% | No | Yes |
+
+The 1.0 / 1.2 mm pair weighs 1.370785 kg and achieves 0.29% common headroom.
+The lighter 1.0 / 1.0 mm pair has more headroom, so the former is dominated.

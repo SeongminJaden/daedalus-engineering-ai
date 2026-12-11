@@ -1099,3 +1099,24 @@ def test_keep_mass_or_keep_common_headroom_are_independent_replayable_options():
     assert select_walls(**opts,link_mass_budget_kg=below,min_stress_displacement_headroom=.1)["selected"] is None
     impossible = select_walls(**opts,link_mass_budget_kg=1.38,min_stress_displacement_headroom=.18)
     assert impossible["link_mass_budget"]["minimum_shortfall_kg"] is None
+
+
+def test_mass_headroom_frontier_reveals_midpoint_while_enforcing_other_limits():
+    opts = dict(upper_walls_m=[.001,.0012],forearm_walls_m=[.001,.0012],stress_limit_pa=21e6,
+                tool_limit_m=.001,limits_nm=[1000]*6,waypoints={"extended":[0]*6},target_kg=20.,
+                required_reserve_kg=1.,wall_undersize_m=(.0001,.0001))
+    r = select_walls(**opts,link_mass_budget_kg=1.38,min_stress_displacement_headroom=.1)
+    front = r["mass_common_headroom_frontier"]
+    assert r["selected"] is None
+    assert [(p["upper_wall_m"], p["forearm_wall_m"]) for p in front] == [(.001,.001),(.0012,.001),(.0012,.0012)]
+    assert [(p["within_mass_budget"],p["meets_required_headroom"]) for p in front] == [(True,False),(True,False),(False,True)]
+    assert [p["minimum_fractional_headroom"] for p in front] == pytest.approx([.003366214,.085655013,.177395843])
+    assert select_walls(**(opts|{"limits_nm":[1.]*6}))["mass_common_headroom_frontier"] == []
+
+
+def test_mass_frontier_retains_equal_metrics_and_excludes_equal_cost_at_higher_mass():
+    from projects.manipulator.wall_sizing import _mass_frontier
+    points = [dict(arm_link_mass_kg=mass, upper_wall_m=i, forearm_wall_m=1, margin=margin)
+              for i,(mass,margin) in enumerate([(1.,.2),(1.,.1),(2.,.2),(2.,.3),(1.,.2)])]
+    got = _mass_frontier(points, lambda p: -p["margin"])
+    assert [p["upper_wall_m"] for p in got] == [0,4,3]

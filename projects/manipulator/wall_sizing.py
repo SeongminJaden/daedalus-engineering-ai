@@ -310,17 +310,19 @@ def _mass_displacement_frontier(rows, target_kg, reserve_kg):
         if not row.get("load_cases_pass", row["passes"]):
             continue
         points.append(displacement_point(row, target_kg, reserve_kg))
-    # Sorting by mass then displacement permits a sweep. Exactly tied objective pairs share a rank.
-    points.sort(key=lambda p: (p["arm_link_mass_kg"], p["worst_displacement_m"], p["upper_wall_m"], p["forearm_wall_m"]))
+    return _mass_frontier(points, lambda p: p["worst_displacement_m"])
+
+
+def _mass_frontier(points, cost):
+    """Minimize nominal mass and the supplied cost, retaining exact objective ties."""
+    ordered = sorted(points, key=lambda p: (p["arm_link_mass_kg"], cost(p), p["upper_wall_m"], p["forearm_wall_m"]))
     frontier = []
-    for point in points:
+    for point in ordered:
         if not frontier:
             frontier.append(point)
             continue
         prior = frontier[-1]
-        if (point["worst_displacement_m"] < prior["worst_displacement_m"]
-                or (point["worst_displacement_m"] == prior["worst_displacement_m"]
-                    and point["arm_link_mass_kg"] == prior["arm_link_mass_kg"])):
+        if cost(point) < cost(prior) or (cost(point) == cost(prior) and point["arm_link_mass_kg"] == prior["arm_link_mass_kg"]):
             frontier.append(point)
     return frontier
 
@@ -870,6 +872,21 @@ def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, 
         report["qualified_by_mass"] = [dict(upper_wall_m=r["upper_wall_m"], forearm_wall_m=r["forearm_wall_m"],
                                              arm_link_mass_kg=r["arm_link_mass_kg"])
                                        for r in sorted(rows, key=lambda r: r["arm_link_mass_kg"]) if r["passes"]]
+    # These two negotiable requirements classify options on the frontier; all other gates remain active.
+    qualified = {(p["upper_wall_m"], p["forearm_wall_m"]): p for p in report["qualified_by_stress_displacement_margin"]}
+    alternatives = []
+    for row, summary in zip(rows, report["tradeoffs"]):
+        failed = {finding["check"] for finding in summary["findings"]}
+        if failed - {"link_mass_budget", "stress_headroom", "displacement_headroom"} or row.get("payload_tolerance", True) is None:
+            continue
+        key = (row["upper_wall_m"], row["forearm_wall_m"])
+        point = qualified.get(key)
+        if point is None:
+            point = _margin_stock(row, target_kg, required_reserve_kg, stress_limit_pa, tool_limit_m)
+        alternatives.append(dict(**point, within_mass_budget=None if link_mass_budget_kg is None
+                                 else point["arm_link_mass_kg"] <= link_mass_budget_kg,
+                                 meets_required_headroom=point["minimum_fractional_headroom"] >= min_stress_displacement_headroom))
+    report["mass_common_headroom_frontier"] = _mass_frontier(alternatives, lambda p: -p["minimum_fractional_headroom"])
     if best is None:
         misses = []
         margin_misses = []

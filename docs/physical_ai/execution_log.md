@@ -6650,3 +6650,21 @@ The 21 kg extended-arm catalog cannot meet both a 1.38 kg mass ceiling and
 and 1.2 / 1.2 mm walls. Holding the mass ceiling fixed admits 1.2 / 1.0 mm
 walls at 8.5655% headroom. Each threshold was independently replayed.
 [CLI and catalog assumptions](../../core/assembly/README.md#keep-the-headroom-or-keep-the-mass-budget).
+
+### WEB job 400 · depth-derived bushing inspection tilt
+
+Across 576 source annulus sites, all four-ray tilt estimates were zero.
+The decoded return exceeded the example 5° limit at 201 sites on 32
+bushings. The peak was 29.146°. The local replay used the archived meshes;
+no job was resubmitted. A separate manual Optimizer report with the
+job log was filed for this surface defect. The dashboard listed thirteen
+reports and the new title showed New. The balance remained 46 credits.
+[Coordinates, heights and method](pai-2-compression.md#depth-derived-approach-tilt-on-the-bushing-inspection-faces).
+
+### Robot design · intermediate mass and common-headroom choices
+
+For the 21 kg extended-arm example, three nondominated stock pairs remain.
+The intermediate 1.2 / 1.0 mm pair weighs 1.378313 kg and achieves 8.57%
+common headroom. The 1.0 / 1.2 mm pair weighs more and achieves less
+headroom than 1.0 / 1.0 mm, so it is omitted. The frontier flags which of
+the requested 1.38 kg and 10% bounds each alternative meets. [Stock table](../../core/assembly/README.md#intermediate-stock-options-on-the-massheadroom-frontier).

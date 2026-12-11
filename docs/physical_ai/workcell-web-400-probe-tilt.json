@@ -1,0 +1,443 @@
+{
+  "sha256": {
+    "workcell.glb": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+    "decoded.glb": "37e6db59740c0376ad0824230ffd6ae00113530ef4f37d8edb8c2a03b02629cb"
+  },
+  "samples_per_part": 16,
+  "ring_radius_mm": 15,
+  "stencil_span_mm": 1,
+  "per_part": [
+    {
+      "name": "bushing-0-0",
+      "variant": "source",
+      "max_deg": 0.0,
+      "samples_above_5_deg": 0
+    },
+    {
+      "name": "bushing-0-0",
+      "variant": "export",
+      "max_deg": 0.7426747427396014,
+      "samples_above_5_deg": 0
+    },
+    {
+      "name": "bushing-0-1",
+      "variant": "source",
+      "max_deg": 0.0,
+      "samples_above_5_deg": 0
+    },
+    {
+      "name": "bushing-0-1",
+      "variant": "export",
+      "max_deg": 3.404228556481549,
+      "samples_above_5_deg": 0
+    },
+    {
+      "name": "bushing-0-2",
+      "variant": "source",
+      "max_deg": 0.0,
+      "samples_above_5_deg": 0
+    },
+    {
+      "name": "bushing-0-2",
+      "variant": "export",
+      "max_deg": 24.09185674761021,
+      "samples_above_5_deg": 3
+    },
+    {
+      "name": "bushing-0-3",
+      "variant": "source",
+      "max_deg": 0.0,
+      "samples_above_5_deg": 0
+    },
+    {
+      "name": "bushing-0-3",
+      "variant": "export",
+      "max_deg": 7.555449072945914,
+      "samples_above_5_deg": 1
+    },
+    {
+      "name": "bushing-0-4",
+      "variant": "source",
+      "max_deg": 0.0,
+      "samples_above_5_deg": 0
+    },
+    {
+      "name": "bushing-0-4",
+      "variant": "export",
+      "max_deg": 1.2163378205175386,
+      "samples_above_5_deg": 0
+    },
+    {
+      "name": "bushing-0-5",
+      "variant": "source",
+      "max_deg": 0.0,
+      "samples_above_5_deg": 0
+    },
+    {
+      "name": "bushing-0-5",
+      "variant": "export",
+      "max_deg": 8.46996697642749,
+      "samples_above_5_deg": 2
+    },
+    {
+      "name": "bushing-0-6",
+      "variant": "source",
+      "max_deg": 0.0,
+      "samples_above_5_deg": 0
+    },
+    {
+      "name": "bushing-0-6",
+      "variant": "export",
+      "max_deg": 1.1636121519107643,
+      "samples_above_5_deg": 0
+    },
+    {
+      "name": "bushing-0-7",
+      "variant": "source",
+      "max_deg": 0.0,
+      "samples_above_5_deg": 0
+    },
+    {
+      "name": "bushing-0-7",
+      "variant": "export",
+      "max_deg": 15.174557846627298,
+      "samples_above_5_deg": 1
+    },
+    {
+      "name": "bushing-0-8",
+      "variant": "source",
+      "max_deg": 0.0,
+      "samples_above_5_deg": 0
+    },
+    {
+      "name": "bushing-0-8",
+      "variant": "export",
+      "max_deg": 17.280995672872375,
+      "samples_above_5_deg": 5
+    },
+    {
+      "name": "bushing-1-0",
+      "variant": "source",
+      "max_deg": 0.0,
+      "samples_above_5_deg": 0
+    },
+    {
+      "name": "bushing-1-0",
+      "variant": "export",
+      "max_deg": 10.505128522962574,
+      "samples_above_5_deg": 6
+    },
+    {
+      "name": "bushing-1-1",
+      "variant": "source",
+      "max_deg": 0.0,
+      "samples_above_5_deg": 0
+    },
+    {
+      "name": "bushing-1-1",
+      "variant": "export",
+      "max_deg": 15.810171355175786,
+      "samples_above_5_deg": 5
+    },
+    {
+      "name": "bushing-1-2",
+      "variant": "source",
+      "max_deg": 0.0,
+      "samples_above_5_deg": 0
+    },
+    {
+      "name": "bushing-1-2",
+      "variant": "export",
+      "max_deg": 15.075365075323884,
+      "samples_above_5_deg": 7
+    },
+    {
+      "name": "bushing-1-3",
+      "variant": "source",
+      "max_deg": 0.0,
+      "samples_above_5_deg": 0
+    },
+    {
+      "name": "bushing-1-3",
+      "variant": "export",
+      "max_deg": 12.107408381614704,
+      "samples_above_5_deg": 5
+    },
+    {
+      "name": "bushing-1-4",
+      "variant": "source",
+      "max_deg": 0.0,
+      "samples_above_5_deg": 0
+    },
+    {
+      "name": "bushing-1-4",
+      "variant": "export",
+      "max_deg": 18.258186598448635,
+      "samples_above_5_deg": 5
+    },
+    {
+      "name": "bushing-1-5",
+      "variant": "source",
+      "max_deg": 0.0,
+      "samples_above_5_deg": 0
+    },
+    {
+      "name": "bushing-1-5",
+      "variant": "export",
+      "max_deg": 13.820088164209091,
+      "samples_above_5_deg": 5
+    },
+    {
+      "name": "bushing-1-6",
+      "variant": "source",
+      "max_deg": 0.0,
+      "samples_above_5_deg": 0
+    },
+    {
+      "name": "bushing-1-6",
+      "variant": "export",
+      "max_deg": 13.36068451468739,
+      "samples_above_5_deg": 5
+    },
+    {
+      "name": "bushing-1-7",
+      "variant": "source",
+      "max_deg": 0.0,
+      "samples_above_5_deg": 0
+    },
+    {
+      "name": "bushing-1-7",
+      "variant": "export",
+      "max_deg": 12.824376477454422,
+      "samples_above_5_deg": 6
+    },
+    {
+      "name": "bushing-1-8",
+      "variant": "source",
+      "max_deg": 0.0,
+      "samples_above_5_deg": 0
+    },
+    {
+      "name": "bushing-1-8",
+      "variant": "export",
+      "max_deg": 16.00717670784267,
+      "samples_above_5_deg": 12
+    },
+    {
+      "name": "bushing-2-0",
+      "variant": "source",
+      "max_deg": 0.0,
+      "samples_above_5_deg": 0
+    },
+    {
+      "name": "bushing-2-0",
+      "variant": "export",
+      "max_deg": 15.965794462887851,
+      "samples_above_5_deg": 6
+    },
+    {
+      "name": "bushing-2-1",
+      "variant": "source",
+      "max_deg": 0.0,
+      "samples_above_5_deg": 0
+    },
+    {
+      "name": "bushing-2-1",
+      "variant": "export",
+      "max_deg": 14.353549167302852,
+      "samples_above_5_deg": 5
+    },
+    {
+      "name": "bushing-2-2",
+      "variant": "source",
+      "max_deg": 0.0,
+      "samples_above_5_deg": 0
+    },
+    {
+      "name": "bushing-2-2",
+      "variant": "export",
+      "max_deg": 11.775772937051853,
+      "samples_above_5_deg": 7
+    },
+    {
+      "name": "bushing-2-3",
+      "variant": "source",
+      "max_deg": 0.0,
+      "samples_above_5_deg": 0
+    },
+    {
+      "name": "bushing-2-3",
+      "variant": "export",
+      "max_deg": 13.27695030608738,
+      "samples_above_5_deg": 6
+    },
+    {
+      "name": "bushing-2-4",
+      "variant": "source",
+      "max_deg": 0.0,
+      "samples_above_5_deg": 0
+    },
+    {
+      "name": "bushing-2-4",
+      "variant": "export",
+      "max_deg": 14.86690369835129,
+      "samples_above_5_deg": 5
+    },
+    {
+      "name": "bushing-2-5",
+      "variant": "source",
+      "max_deg": 0.0,
+      "samples_above_5_deg": 0
+    },
+    {
+      "name": "bushing-2-5",
+      "variant": "export",
+      "max_deg": 11.43026027857105,
+      "samples_above_5_deg": 10
+    },
+    {
+      "name": "bushing-2-6",
+      "variant": "source",
+      "max_deg": 0.0,
+      "samples_above_5_deg": 0
+    },
+    {
+      "name": "bushing-2-6",
+      "variant": "export",
+      "max_deg": 15.731861863494142,
+      "samples_above_5_deg": 7
+    },
+    {
+      "name": "bushing-2-7",
+      "variant": "source",
+      "max_deg": 0.0,
+      "samples_above_5_deg": 0
+    },
+    {
+      "name": "bushing-2-7",
+      "variant": "export",
+      "max_deg": 16.87233672684419,
+      "samples_above_5_deg": 8
+    },
+    {
+      "name": "bushing-2-8",
+      "variant": "source",
+      "max_deg": 0.0,
+      "samples_above_5_deg": 0
+    },
+    {
+      "name": "bushing-2-8",
+      "variant": "export",
+      "max_deg": 20.468905813248142,
+      "samples_above_5_deg": 12
+    },
+    {
+      "name": "bushing-3-0",
+      "variant": "source",
+      "max_deg": 0.0,
+      "samples_above_5_deg": 0
+    },
+    {
+      "name": "bushing-3-0",
+      "variant": "export",
+      "max_deg": 29.1462693038863,
+      "samples_above_5_deg": 4
+    },
+    {
+      "name": "bushing-3-1",
+      "variant": "source",
+      "max_deg": 0.0,
+      "samples_above_5_deg": 0
+    },
+    {
+      "name": "bushing-3-1",
+      "variant": "export",
+      "max_deg": 13.688829656304437,
+      "samples_above_5_deg": 9
+    },
+    {
+      "name": "bushing-3-2",
+      "variant": "source",
+      "max_deg": 0.0,
+      "samples_above_5_deg": 0
+    },
+    {
+      "name": "bushing-3-2",
+      "variant": "export",
+      "max_deg": 17.581461352133314,
+      "samples_above_5_deg": 7
+    },
+    {
+      "name": "bushing-3-3",
+      "variant": "source",
+      "max_deg": 0.0,
+      "samples_above_5_deg": 0
+    },
+    {
+      "name": "bushing-3-3",
+      "variant": "export",
+      "max_deg": 17.801281121853737,
+      "samples_above_5_deg": 6
+    },
+    {
+      "name": "bushing-3-4",
+      "variant": "source",
+      "max_deg": 0.0,
+      "samples_above_5_deg": 0
+    },
+    {
+      "name": "bushing-3-4",
+      "variant": "export",
+      "max_deg": 12.520581457000674,
+      "samples_above_5_deg": 10
+    },
+    {
+      "name": "bushing-3-5",
+      "variant": "source",
+      "max_deg": 0.0,
+      "samples_above_5_deg": 0
+    },
+    {
+      "name": "bushing-3-5",
+      "variant": "export",
+      "max_deg": 16.947963534929094,
+      "samples_above_5_deg": 9
+    },
+    {
+      "name": "bushing-3-6",
+      "variant": "source",
+      "max_deg": 0.0,
+      "samples_above_5_deg": 0
+    },
+    {
+      "name": "bushing-3-6",
+      "variant": "export",
+      "max_deg": 6.888495765821341,
+      "samples_above_5_deg": 6
+    },
+    {
+      "name": "bushing-3-7",
+      "variant": "source",
+      "max_deg": 0.0,
+      "samples_above_5_deg": 0
+    },
+    {
+      "name": "bushing-3-7",
+      "variant": "export",
+      "max_deg": 17.214663715871957,
+      "samples_above_5_deg": 9
+    },
+    {
+      "name": "bushing-3-8",
+      "variant": "source",
+      "max_deg": 0.0,
+      "samples_above_5_deg": 0
+    },
+    {
+      "name": "bushing-3-8",
+      "variant": "export",
+      "max_deg": 18.024522499604675,
+      "samples_above_5_deg": 7
+    }
+  ]
+}
