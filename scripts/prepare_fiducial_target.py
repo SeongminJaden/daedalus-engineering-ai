@@ -20,23 +20,47 @@ def detected_ids(image, dictionary):
     return [] if ids is None else ids.flatten().tolist()
 
 
+def score_views(directory, dictionary):
+    results = {}
+    for width in (128, 64, 48, 32, 24, 16):
+        with Image.open(directory / f"tag-{width}.png") as frame:
+            if frame.size != (256, 256):
+                raise ValueError(f"Unexpected camera resolution for tag-{width}.png")
+            pixels = np.asarray(frame.convert("L"))
+        results[width] = dict(ids=detected_ids(pixels, dictionary),
+                              mirrored_ids=detected_ids(np.fliplr(pixels), dictionary))
+    return results
+
+
+def compare_ids(source, observed):
+    if source != [17]:
+        return "excluded_source"
+    if not observed:
+        return "missed"
+    if len(observed) > 1:
+        return "multiple"
+    return "retained" if observed == source else "wrong_id"
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("output", type=Path, nargs="?")
     mode.add_argument("--views", type=Path, help="Score a render_fiducial.py directory")
+    parser.add_argument("--reference", type=Path, help="Source views for paired scoring")
     args = parser.parse_args()
+    if args.reference and not args.views:
+        parser.error("--reference requires --views")
 
     dictionary = cv2.aruco.getPredefinedDictionary(cv2.aruco.DICT_APRILTAG_36h11)
     if args.views:
-        results = {}
-        for width in (128, 64, 48, 32, 24, 16):
-            with Image.open(args.views / f"tag-{width}.png") as frame:
-                if frame.size != (256, 256):
-                    parser.error(f"Unexpected camera resolution for tag-{width}.png")
-                pixels = np.asarray(frame.convert("L"))
-            results[width] = dict(ids=detected_ids(pixels, dictionary),
-                                  mirrored_ids=detected_ids(np.fliplr(pixels), dictionary))
+        results = score_views(args.views, dictionary)
+        if args.reference:
+            reference = score_views(args.reference, dictionary)
+            for width, result in results.items():
+                source_ids = reference[width]["ids"]
+                result["source_ids"] = source_ids
+                result["outcome"] = compare_ids(source_ids, result["ids"])
         print(json.dumps(results, indent=2))
         return 0
 

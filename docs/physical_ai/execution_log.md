@@ -3538,3 +3538,21 @@ On an eligible APP host, compare only the four source-positive views
 for recognition loss. Record a wrong ID separately from a missed detection.
 These six simulations establish a baseline for this camera and sampling
 pattern. No APP or physical camera measurements were collected.
+
+## Paired recognition controls — 2026-12-11 KST
+
+For `fiducial-002` we scored each simulated source frame against itself.
+Four retained ID 17. The 24 and 16 pixel views were excluded because
+the reference decoder could not identify the source. We then substituted
+three synthetic images in a local copy of the sequence. A single marker
+with ID 18 produced `wrong_id`, a white frame produced `missed`, and two
+markers with IDs 17 and 18 produced `multiple`. The untouched 32 pixel
+view retained ID 17. These substitutions test the scoring procedure.
+
+For the first eligible APP export, render both files with the same camera
+script and use the two directories below. Store the returned ID lists
+alongside the per-view outcomes.
+
+```sh
+uv run --python 3.12 --script scripts/prepare_fiducial_target.py --views returned --reference source
+```
