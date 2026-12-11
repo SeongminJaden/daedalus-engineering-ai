@@ -6414,3 +6414,22 @@ return reaches the same pose at +29.297 rad/s with 0.9873 N·m available
 and passes the sampled curve check. Speeds outside the input curve's
 domain are rejected without extrapolation. The supplied curve is an
 illustrative design input and results are sampled inverse dynamics.
+
+### WEB job 400 · independent contact-height verification
+
+A barycentric linear program reproduced the clipped-triangle witness for the
+calibrated bin-0 entry. The source had no feasible contact and the returned
+mesh gave Y = 826.015294 mm. Both file hashes matched the archived job.
+[Independent replay](pai-2-compression.md#sensitivity-to-tool-yaw-at-the-calibrated-datum).
+The eleven existing WEB reports remained New with empty replies and the
+balance remained 52 credits. No service job was submitted.
+
+### Robot design · braking torque under the return load
+
+The optional braking curve applies when motor shaft torque and speed have
+opposite signs. At zero speed the primary holding curve applies. In the
+3 kg shoulder example the primary symmetric curve passes both legs. With
+the specified braking curve the return at 1.0 s needs 0.56765 N·m including
+margin, against 0.43907 N·m available. The forward leg retains 0.54541 N·m
+of headroom. These are sampled mechanical ratings; recovered electrical
+energy is outside the calculation.

@@ -500,3 +500,36 @@ def test_motor_curve_flags_only_faster_leg_at_same_pose():
     assert not r["outbound_motor_curve_passes"] and r["cycle"]["return_motor_curve_passes"]
     with pytest.raises(ValueError, match="Motor curve"):
         motion_screen(**opts, motor_curves=[("j2_shoulder",0.,1.5,80,.1)])
+
+
+@pytest.mark.parametrize("ratio", [-2., 2.])
+def test_braking_curve_uses_power_sign_and_retains_primary_curve_at_standstill(ratio):
+    from projects.manipulator.motion_torque import _motor_curve_leg
+
+    def sample(torque, velocity, braking):
+        return _motor_curve_leg(np.array([torque]), np.array([velocity]), np.array([0.]),
+                                ratio, 5., 4., 3., 1., braking)
+
+    for tau, vel in [(4., -1.), (-4., 1.)]:
+        hit = sample(tau, vel, (1., 0.))
+        assert not hit["passes"] and hit["operating_mode"] == "braking" and hit["available_nm"] == .5
+        assert sample(tau, vel, None)["passes"]
+    for tau, vel in [(4., 1.), (-4., -1.)]:
+        hit = sample(tau, vel, (0., 0.))
+        assert hit["operating_mode"] == "driving" and hit["available_nm"] == 4.
+    hold = sample(4., 0., (0., 0.))
+    assert hold["passes"] and hold["operating_mode"] == "holding" and hold["available_nm"] == 5.
+
+
+def test_motion_cycle_can_fail_only_the_braking_envelope():
+    opts = dict(start_rad=[0]*6, end_rad=[0,.5,0,0,0,0], duration_s=.8,
+                return_duration_s=1.6, limits_nm=[1000]*6, payload_kg=3., samples=9,
+                motor_curves=[("j2_shoulder",-50,1.5,80,1.)])
+    assert motion_screen(**opts)["cycle"]["passes"]
+    report = motion_screen(**opts, braking_curves=[("j2_shoulder",.6,.1)])
+    hit = report["joints"]["j2_shoulder"]["motor_curve"]["returning"]
+    assert report["combined_passes"] and not report["cycle"]["passes"]
+    assert hit["time_s"] == 1. and hit["operating_mode"] == "braking"
+    assert hit["spare_nm"] == pytest.approx(-.128577773)
+    with pytest.raises(ValueError, match="Braking curve"):
+        motion_screen(**opts, braking_curves=[("j3_elbow",1.,.5)])

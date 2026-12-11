@@ -2634,3 +2634,28 @@ capacity in motoring and braking. The curve is illustrative. Drive current,
 voltage, thermal transients, losses, rotor inertia and continuous-time maxima
 require separate evaluation. The analytical duration interval covers the
 joint torque limits and excludes the sampled motor curve.
+
+#### Separate motor torque rating while braking
+
+`--motor-braking-curve JOINT ZERO_SPEED_INTERCEPT_NM AT_MAX_NM` supplies a
+second torque envelope for samples with negative motor shaft power. It shares
+the primary curve's speed range and signed ideal reduction. At zero speed the
+primary standstill rating applies, including endpoint holds. With the braking
+option omitted, the primary curve applies in both power directions.
+
+```sh
+python -m projects.manipulator.motion_torque \
+  --start-rad 0 0 0 0 0 0 --end-rad 0 .5 0 0 0 0 \
+  --limits-nm 1000 1000 1000 1000 1000 1000 \
+  --duration-s .8 --return-duration-s 1.6 --payload-kg 3 --samples 9 \
+  --motor-curve j2_shoulder -50 1.5 80 1 --motor-braking-curve j2_shoulder .6 .1 |
+  python -c 'import json,sys; r=json.load(sys.stdin); print(r["joints"]["j2_shoulder"]["motor_curve"], r["cycle"]["passes"])'
+```
+
+The symmetric primary rating passes both legs. With the separate braking
+rating, the outbound move retains **0.5454 N·m** of headroom. At **1.0 s**
+into the return, shaft speed is **+25.749 rad/s** and physical torque is
+**−0.43665 N·m**. Including the 1.3 margin requires **0.56765 N·m**;
+the braking curve permits **0.43907 N·m**. The deficit is **0.12858 N·m**.
+The sign of shaft power identifies mechanical energy absorption. Electrical
+recovery depends on the drive, bus and energy storage architecture.

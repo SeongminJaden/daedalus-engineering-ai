@@ -702,3 +702,12 @@ height for each intersecting pose. For example, bin 0 contacts the returned
 mesh at Y = 826.015 mm with yaw −0.0002° and errors (−2.5, −2.5) µm from
 the calibrated datum. When either error bound is zero the command evaluates
 each distinct extreme pose once.
+
+A second calculation checks the first bin-0 witness without polygon clipping.
+For each candidate triangle it maximizes Y over nonnegative barycentric weights
+that sum to one, subject to the four footprint boundaries and the sweep floor.
+The source had no feasible contact; the returned mesh met the footprint at
+826.015294 mm. Run `python -m scripts.verify_bin_yaw_contact SOURCE.glb EXPORT.glb`.
+The command verifies both input hashes and compares the result to the archived
+height within 0.00001 mm. Agreement checks the geometric computation on these
+two meshes; it does not establish physical accuracy at that scale.
