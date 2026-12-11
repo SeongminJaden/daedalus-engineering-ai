@@ -1,0 +1,43 @@
+"""Measure fixed-axis pin clearance on the bushing tilt-control meshes."""
+import argparse
+import hashlib
+import json
+from pathlib import Path
+
+import numpy as np
+import trimesh
+
+from scripts.compare_bushing_triangle_counts import preserve_profile
+from scripts.measure_bushing_probe_tilt import bushings
+from scripts.measure_workcell_bores import measure
+
+
+def compare(source, mixed, isolated):
+    digest = hashlib.sha256(source.read_bytes()).hexdigest()
+    if digest != "6545ebe344f24aa4ec8674245e9aa051c92cdf354dd0d0783d65c48933ab528c":
+        raise ValueError("Expected the frozen job 415 source")
+    original = trimesh.load_scene(source, process=False).to_mesh()
+    center = np.array([.8, -.55])  # Nominal bushing-3-0 center in workcell XZ.
+    pin_radius_mm = 9.98
+    meshes = {"source": original, "profile_814": preserve_profile(original, 814),
+              "profile_2638": preserve_profile(original, 2638),
+              "job_400": bushings(mixed)["bushing-3-0"],
+              "job_415": trimesh.load_scene(isolated, process=False).to_mesh()}
+    rows = {}
+    for label, mesh in meshes.items():
+        sections = measure(mesh, [center])
+        radii = {y: values[0] for y, values in sections.items()}
+        if any(value is None for value in radii.values()):
+            raise ValueError(f"Could not resolve two closed contours for {label}")
+        rows[label] = dict(triangles=len(mesh.faces), bore_radius_mm_by_y_m=radii,
+                           minimum_sampled_clearance_um=(min(radii.values())-pin_radius_mm)*1000)
+    return dict(sha256={p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in (source, mixed, isolated)},
+                pin_diameter_mm=2*pin_radius_mm, axis_xz_m=center.tolist(), results=rows)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    for field in ("source", "mixed", "isolated"):
+        parser.add_argument(field, type=Path)
+    args = parser.parse_args()
+    print(json.dumps(compare(args.source, args.mixed, args.isolated), indent=2))

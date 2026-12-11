@@ -3061,3 +3061,20 @@ N·m), just above the shoulder's **90.9576%**. Thickening only the upper
 arm makes the shoulder govern at **90.9767%**. With both walls at 1.2 mm,
 the shoulder reaches **91.0166%**. The three maxima occur at the extended
 nominal geometry with the 21 kg reserve load.
+
+#### Joint output rating needed for a specified unused fraction
+
+Add `--holding-rating-reserve .20` to the preceding shoulder/elbow example
+to size each joint output rating for 20% unused capacity at peak static load.
+This option enables the frontier torque comparison. For factored peak demand
+D and requested fraction r, the minimum rating is D/(1−r). The report gives
+this value and the additional capacity above the configured joint rating.
+The existing 1.3 static margin has already been applied to D. This sizing
+diagnostic applies to the stock on the reported frontier and leaves the
+configured ratings in force for stock qualification.
+
+At 21 kg with 1.2 / 1.2 mm stock the shoulder requires 163.82983 N·m.
+Leaving 20% of the output rating unused requires **204.78729 N·m**,
+or **24.78729 N·m** above the configured 180 N·m. The elbow requires
+**138.24001 N·m**, or **16.69001 N·m** above 121.55 N·m. A modeled
+zero-demand axis needs no additional capacity for this static load case.

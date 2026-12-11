@@ -1,6 +1,7 @@
 """Select upper-arm and forearm tube gauges from a finite candidate set."""
 import argparse
 from dataclasses import replace
+from fractions import Fraction
 from itertools import groupby, pairwise, product
 import json
 import math
@@ -327,7 +328,7 @@ def _mass_frontier(points, cost):
     return frontier
 
 
-def _frontier_holding_torques(frontier, rows, target, reserve, ratings):
+def _frontier_holding_torques(frontier, rows, target, reserve, ratings, holding_rating_reserve=None):
     """Compare margin-adjusted peak holding requirements against the lightest frontier stock."""
     lookup = {(r["upper_wall_m"], r["forearm_wall_m"]):r for r in rows}
     reference = None
@@ -347,6 +348,18 @@ def _frontier_holding_torques(frontier, rows, target, reserve, ratings):
             entry["delta_vs_lightest_nm"] = entry["required_nm"] - reference[joint]["required_nm"]
             entry["rating_nm"] = ratings[joint]
             entry["utilization"] = entry["required_nm"] / ratings[joint]
+            if holding_rating_reserve is not None:
+                minimum = Fraction(entry["required_nm"]) / (1 - Fraction(holding_rating_reserve))
+                try:
+                    rating = float(minimum)
+                except OverflowError as exc:
+                    raise ValueError("Required holding rating exceeds the finite numeric range") from exc
+                if rating < minimum:
+                    rating = math.nextafter(rating, math.inf)
+                if not math.isfinite(rating):
+                    raise ValueError("Required holding rating exceeds the finite numeric range")
+                entry["minimum_rating_for_reserve_nm"] = rating
+                entry["additional_rating_nm"] = max(0., rating-ratings[joint])
         peak = max(entry["utilization"] for entry in peaks.values())
         point["peak_holding_utilization"] = peak
         point["governing_holding_joints"] = [joint for joint, entry in peaks.items() if entry["utilization"] == peak]
@@ -448,8 +461,14 @@ def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, 
                  buckling_k_factors=None, buckling_min_factor=None, buckling_model="euler",
                  column_compressive_yield_pa=None, plate_buckling_k=None, plate_proportional_limit_pa=None, plate_min_factor=1.,
                  include_joint_requirements=False, report_holding_torques=False, required_reserve_kg=0., link_mass_budget_kg=None,
-                 selection_objective="min-mass", min_stress_displacement_headroom=0., compare_frontier_torques=False):
+                 selection_objective="min-mass", min_stress_displacement_headroom=0., compare_frontier_torques=False,
+                 holding_rating_reserve=None):
     """Compare catalog pairs at fixed outer dimensions, payload, tool and sampled poses."""
+    if holding_rating_reserve is not None:
+        if (isinstance(holding_rating_reserve, bool) or not math.isfinite(holding_rating_reserve)
+                or not 0 <= holding_rating_reserve < 1):
+            raise ValueError("Holding rating reserve must be a finite fraction from 0 up to, but excluding, 1")
+        compare_frontier_torques = True
     if (isinstance(min_stress_displacement_headroom, bool) or not math.isfinite(min_stress_displacement_headroom)
             or not 0 <= min_stress_displacement_headroom <= 1):
         raise ValueError("Minimum stress/displacement headroom must be a finite fraction from 0 to 1")
@@ -931,7 +950,9 @@ def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, 
     report["mass_common_headroom_frontier"] = _mass_frontier(alternatives, lambda p: -p["minimum_fractional_headroom"])
     if compare_frontier_torques:
         _frontier_holding_torques(report["mass_common_headroom_frontier"], rows, target_kg, required_reserve_kg,
-                                 report["torque_limits_nm"])
+                                 report["torque_limits_nm"], holding_rating_reserve)
+        if holding_rating_reserve is not None:
+            report["holding_rating_reserve"] = holding_rating_reserve
     report["mass_common_headroom_upgrades"] = _frontier_upgrades(report["mass_common_headroom_frontier"])
     if best is None:
         misses = []
@@ -1080,6 +1101,8 @@ def add_static_arguments(parser):
     parser.add_argument("--capacity-torsional-shear", action="store_true", help="Apply the torsional shear allowable across the full axial displacement payload interval")
     parser.add_argument("--capacity-root-stress", action="store_true", help="Apply root normal stress limits over the entire torque and axial-displacement payload interval")
     parser.add_argument("--beam-axial-capacity", action="store_true", help="Intersect static torque and axial-plus-bending payload intervals over actual wall endpoints")
+    parser.add_argument("--holding-rating-reserve", type=float,
+                        help="Fraction of joint output rating to keep unused after the static torque margin; reports frontier sizing")
     parser.add_argument("--compare-frontier-torques", action="store_true",
                         help="Compare joint peak holding requirements across mass/headroom frontier stock")
     parser.add_argument("--limits-nm", type=float, nargs=6, required=True)

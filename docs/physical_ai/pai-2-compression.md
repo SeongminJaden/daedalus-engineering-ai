@@ -1066,3 +1066,33 @@ With the optional research dependency `fast-simplification==0.1.12`
 installed in an analysis environment, replay with
 `python -m scripts.compare_bushing_triangle_counts docs/physical_ai/isolated-bushing-415-source.glb`.
 [Counts, measurements and source digest](bushing-web-415-count-controls.json).
+
+### Pin clearance on the planar-face controls
+
+A pin can interfere even when the inspection annulus remains flat. We
+sectioned the same bushing at Y = 749, 766 and 784 mm and measured the
+shortest distance from its nominal axis to each bore contour. Subtracting
+the 9.98 mm radius of an illustrative 19.96 mm pin gives the signed
+radial clearance. The pin stays concentric with the source design axis.
+
+| Bushing | Minimum radial clearance across three sections |
+| --- | ---: |
+| Original source | +16.96 µm |
+| Local profile control, 814 triangles | −28.17 µm |
+| Local profile control, 2,638 triangles | +7.93 µm |
+| Full workcell export, job 400 | −237.53 µm |
+| Isolated export, job 415 | −22.86 µm |
+
+The 814-triangle local control preserved the flat inspection face but cut
+the inner cylinder into wider chords. For an angular gap of θ, the chord
+lies at radius 10 cos(θ/2) mm. For the source and both local controls, this
+analytic check reproduced the measured minimum bore radius within 0.05 µm.
+Job 415 stayed below the 5° tilt criterion at every inspection site yet
+still intersected the pin at the sampled sections. Positive values cover
+only those three sections; insertion over the full stroke was not tested.
+[Input digests and section radii](bushing-web-415-profile-clearance.json).
+
+```sh
+python -m scripts.compare_bushing_profile_clearance docs/physical_ai/isolated-bushing-415-source.glb \
+  artifacts/beta/complex-workcell-001/decoded.glb artifacts/beta/bushing-control-001/bushing-3-0_glb.low.glb
+```

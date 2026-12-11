@@ -1190,3 +1190,28 @@ def test_frontier_joint_utilization_changes_governing_joint_and_retains_exact_ti
     ties = select_walls(**solo,limits_nm=ratings)["mass_common_headroom_frontier"][0]
     assert ties["peak_holding_utilization"] == .5
     assert ties["governing_holding_joints"] == ["j2_shoulder","j3_elbow"]
+
+
+def test_static_rating_reserve_inverts_factored_demand_including_zero_and_replay():
+    from fractions import Fraction
+    opts = dict(upper_walls_m=[.0012],forearm_walls_m=[.0012],stress_limit_pa=21e6,tool_limit_m=.001,
+                waypoints={"extended":[0]*6},target_kg=20.,required_reserve_kg=1.,wall_undersize_m=(.0001,.0001))
+    limits = [50,180,121.55,50,60,50]
+    for reserve in [0., .2]:
+        r = select_walls(**opts, limits_nm=limits, holding_rating_reserve=reserve)
+        peaks = r["mass_common_headroom_frontier"][0]["holding_torques_by_joint"]
+        for entry in peaks.values():
+            exact = Fraction(entry["required_nm"]) / (1-Fraction(reserve))
+            minimum = entry["minimum_rating_for_reserve_nm"]
+            assert minimum >= exact and math.nextafter(minimum,-math.inf) < exact
+            assert entry["additional_rating_nm"] == max(0., minimum-entry["rating_nm"])
+        assert peaks["j1_base_yaw"]["minimum_rating_for_reserve_nm"] == 0.
+    upgraded = [max(lim,p["minimum_rating_for_reserve_nm"]) for lim,p in zip(limits,peaks.values(),strict=True)]
+    replay = select_walls(**opts, limits_nm=upgraded,holding_rating_reserve=.2)
+    assert all(j["additional_rating_nm"] == 0 for j in replay["mass_common_headroom_frontier"][0]["holding_torques_by_joint"].values())
+
+
+@pytest.mark.parametrize("reserve",[-.1,1.,float("nan"),float("inf"),True])
+def test_invalid_holding_rating_reserve(reserve):
+    with pytest.raises(ValueError,match="Holding rating reserve"):
+        select_walls([.001],[.001],1e8,.001,[1000]*6,holding_rating_reserve=reserve)

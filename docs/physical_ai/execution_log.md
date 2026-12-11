@@ -6722,3 +6722,19 @@ stock at 90.9671% of its 121.55 N·m rating. With the upper wall at
 Both walls at 1.2 mm raise the shoulder to 91.0166%. All maxima
 occur at full extension and nominal walls under static gravity load.
 [Joint ratings and calculation](../../core/assembly/README.md#which-joint-uses-the-greatest-share-of-its-holding-rating).
+
+### WEB jobs 400 and 415 · pin fit on the flat-face controls
+
+The 19.96 mm test pin had +16.96 µm minimum radial clearance on the three
+source sections. The flat 814-triangle profile control showed −28.17 µm;
+the 2,638-triangle profile control showed +7.93 µm. Job 415 showed
+−22.86 µm and job 400 showed −237.53 µm. No additional job was run and
+the thirteen reports remained New without replies, with 43 credits.
+[Sections and independent chord check](pai-2-compression.md#pin-clearance-on-the-planar-face-controls).
+
+### Robot design · joint rating required to retain reserve at peak holding load
+
+With 1.2 mm walls on both links and the 21 kg extended pose, preserving
+20% unused output rating requires 204.78729 N·m at the shoulder and
+138.24001 N·m at the elbow. The static demand already includes the
+1.3 torque factor. [Rating formula and replay](../../core/assembly/README.md#joint-output-rating-needed-for-a-specified-unused-fraction).
