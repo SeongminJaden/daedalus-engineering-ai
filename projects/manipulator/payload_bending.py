@@ -171,7 +171,8 @@ def single_joint_intervals(bending, compliance, stiffness, limit_m):
 
 
 def beam_response(arm, poses, material, target_kg, tool_mass_kg, tool_com_m,
-                  joint_stiffness_nm_rad=None, *, include_link_weight=True, tube_torsion=False, root_corners=False):
+                  joint_stiffness_nm_rad=None, *, include_link_weight=True, tube_torsion=False, root_corners=False,
+                  payload_com_m=(0., 0., 0.)):
     """Sample gravity loads in the six-axis arm using its rigid forward kinematics."""
     gravity = gravity_vector()
     members = [arm.link(j.child) for j in arm.ordered_joints()]
@@ -199,7 +200,8 @@ def beam_response(arm, poses, material, target_kg, tool_mass_kg, tool_com_m,
         # All forces are parallel to gravity. Accumulate distal mass and its
         # first moment in world coordinates, starting with payload and gripper.
         mass = target_kg + tool_mass_kg
-        first_moment = (target_kg * pose.tool_position()
+        payload_center = transform_point(pose.tool, payload_com_m)
+        first_moment = (target_kg * payload_center
                         + tool_mass_kg * transform_point(pose.tool, tool_com_m))
         for link in reversed(members):
             frame = pose.link_transforms[link.name]
@@ -276,8 +278,9 @@ def beam_response(arm, poses, material, target_kg, tool_mass_kg, tool_com_m,
             rotation_tool_rad=(pose.tool[:3, :3].T @ tool_rotation).tolist())
         if joint_stiffness_nm_rad is not None:
             # Holding torque opposes gravity. Passive twist follows the load.
-            holding = joint_torques(arm, q, density, tip_force_n=target_kg * gravity,
-                                    include_gravity=include_link_weight)
+            holding = joint_torques(arm, q, density, include_gravity=include_link_weight)
+            if target_kg:
+                holding -= position_jacobian(arm, q, point_world=payload_center).T @ (target_kg * gravity)
             if tool_mass_kg:
                 tool_com = transform_point(pose.tool, tool_com_m)
                 holding -= position_jacobian(arm, q, point_world=tool_com).T @ (tool_mass_kg * gravity)

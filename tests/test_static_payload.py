@@ -285,3 +285,14 @@ def test_reject_invalid_or_excessive_sample_count(samples):
     poses = {name: [0.] * 6 for name in ("start", "via", "end")}
     with pytest.raises(ValueError):
         screen([30.] * 6, waypoints=poses, interior_samples=samples)
+
+
+def test_offset_payload_lever_rotates_independently_of_fixed_tool():
+    # Vertical forearm: tool-local +y projects left, +x points upward.
+    result = static_payload_envelope(build_arm(), {"folded":[0.,pi/2]}, LIMITS, DENSITY,
+                tool_mass_kg=.5, tool_com_m=(.08,.04,0.), payload_com_m=(.09,-.06,0.))
+    bias = G*(.15*M1+.30*M2+.5*(.30-.04))
+    assert result.max_payload_kg == pytest.approx((12.-bias)/(G*(.30+.06)))
+    for bad in ((0.,0.),(0.,float("nan"),0.)):
+        with pytest.raises(ValueError, match="payload centre"):
+            static_payload_envelope(build_arm(), {"q":[0.,0.]}, LIMITS,DENSITY,payload_com_m=bad)

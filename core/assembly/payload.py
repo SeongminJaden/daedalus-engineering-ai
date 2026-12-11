@@ -51,8 +51,9 @@ def static_payload_envelope(
     margin: float = 1.0,
     tool_mass_kg: float = 0.0,
     tool_com_m: Sequence[float] = (0.0, 0.0, 0.0),
+    payload_com_m: Sequence[float] = (0.0, 0.0, 0.0),
 ) -> PayloadEnvelope:
-    """Bound additional payload at the tool origin under symmetric torque limits.
+    """Bound additional payload at a specified tool-local center under symmetric torque limits.
 
     The fixed tool centre of mass is an XYZ offset in the local tool frame.
     Angles follow actuated joint order in radians. The multiplier applies to
@@ -81,6 +82,9 @@ def static_payload_envelope(
     if tool_com.shape != (3,) or not np.isfinite(tool_com).all():
         raise ValueError("Expected three finite tool centre of mass coordinates in metres")
 
+    payload_com = np.asarray(payload_com_m, dtype=float)
+    if payload_com.shape != (3,) or not np.isfinite(payload_com).all():
+        raise ValueError("Expected three finite payload centre of mass coordinates in metres")
     peaks: dict[str, JointTorqueRequirement] = {}
     gravity = gravity_vector()
     lower, upper = 0.0, math.inf
@@ -92,12 +96,13 @@ def static_payload_envelope(
                 or not assembly.within_limits(angles)):
             raise ValueError(f"Invalid joint configuration for pose {name!r}")
         bias = joint_torques(assembly, angles, density_kg_m3)
+        tool = forward_kinematics(assembly, angles).tool
         if tool_mass_kg:
-            tool = forward_kinematics(assembly, angles).tool
             centre = transform_point(tool, tool_com)
             jacobian = position_jacobian(assembly, angles, point_world=centre)
             bias -= jacobian.T @ (tool_mass_kg * gravity)
-        slope = -position_jacobian(assembly, angles).T @ gravity
+        payload_center = transform_point(tool, payload_com)
+        slope = -position_jacobian(assembly, angles, point_world=payload_center).T @ gravity
         if not np.isfinite(bias).all() or not np.isfinite(slope).all():
             raise ValueError(f"Nonfinite torque at pose {name!r}")
         for joint, offset, rate in zip(joints, bias, slope):

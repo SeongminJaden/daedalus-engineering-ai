@@ -182,7 +182,7 @@ def _select_candidate(rows, frontier, objective):
 
 
 def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, limits_nm, *,
-                 target_kg=SPEC.payload_kg, tool_mass_kg=0., tool_com_m=(0., 0., 0.), waypoints=None,
+                 target_kg=SPEC.payload_kg, tool_mass_kg=0., tool_com_m=(0., 0., 0.), payload_com_m=(0., 0., 0.), waypoints=None,
                  wall_undersize_m=(0., 0.), joint_stiffness_nm_rad=None, tool_rotation_limit_rad=None,
                  pointing_axis=None, pointing_limit_rad=None, standoff_m=None, target_offset_limit_m=None,
                  standoff_range_m=None, tube_torsion=False, torsional_shear_limit_pa=None, von_mises_limit_pa=None,
@@ -284,7 +284,7 @@ def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, 
         overrides = {"upper_arm": replace(sections["upper_arm"], wall_thickness_m=a),
                      "forearm": replace(sections["forearm"], wall_thickness_m=b)}
         sample = screen(limits_nm, target_kg=payload_kg, tool_mass_kg=tool_mass_kg, tool_com_m=tool_com_m,
-                        section_overrides=overrides, waypoints=waypoints, joint_stiffness_nm_rad=joint_stiffness_nm_rad,
+                        payload_com_m=payload_com_m, section_overrides=overrides, waypoints=waypoints, joint_stiffness_nm_rad=joint_stiffness_nm_rad,
                         report_tube_torsion=evaluate_torsion or plate_buckling_k is not None,
                         candidate_capacity_check=(displacement_model, tool_limit_m) if include_joint_requirements else None,
                         candidate_root_stress_limit_pa=stress_limit_pa if include_joint_requirements else None,
@@ -469,7 +469,7 @@ def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, 
     best = _select_candidate(rows, frontier, selection_objective)
     report = dict(selected=best, candidates=rows, allowable_root_stress_pa=stress_limit_pa,
                 allowable_tool_displacement_m=tool_limit_m, target_kg=target_kg, tool_mass_kg=tool_mass_kg,
-                tool_com_m=list(tool_com_m), poses_rad=sample["poses_rad"], torque_margin=sample["margin"],
+                tool_com_m=list(tool_com_m), payload_com_m=list(payload_com_m), poses_rad=sample["poses_rad"], torque_margin=sample["margin"],
                 torque_limits_nm=sample["limits_nm"], wall_undersize_m=list(wall_undersize_m))
     if buckling_k_factors is not None:
         report["column_yield_pa"] = material.yield_strength_pa if column_compressive_yield_pa is None else column_compressive_yield_pa
@@ -664,6 +664,8 @@ if __name__ == "__main__":
                         help="Require all configured static checks at both target and target plus this reserve in kg")
     parser.add_argument("--target-kg", type=float, default=SPEC.payload_kg)
     parser.add_argument("--tool-mass-kg", type=float, default=0.)
+    parser.add_argument("--payload-com-m", nargs=3, type=float, default=(0.,0.,0.),
+                        metavar=("X","Y","Z"), help="Payload center in metres relative to the rigid tool frame")
     parser.add_argument("--tool-com-m", nargs=3, type=float, default=(0., 0., 0.))
     parser.add_argument("--wall-undersize-m", nargs=2, type=float, default=(0., 0.),
                         metavar=("UPPER", "FOREARM"), help="Maximum thickness loss at fixed outer dimensions")

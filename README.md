@@ -505,6 +505,8 @@ Each row compares one synthetic source asset with one downloaded GLB. The jobs u
 
 [Workcell retest protocol for marker identity, axle-pin spans and named tray-floor selection](docs/physical_ai/pai-2-compression.md#retesting-the-three-job-400-reports)
 
+The [workcell pin-retention dataset](docs/physical_ai/dataset.md#pin-retention-in-the-industrial-workcell) provides 48 labelled sites from one paired workcell, with depth features, section-based targets and source/output hashes.
+
 ### Local CAD controls
 
 **Does a mesh conversion change whether a pin fits?** A fixed CPU evaluator

@@ -891,3 +891,39 @@ def test_select_minimum_displacement_respects_budget_and_deterministic_ties():
     assert _select_candidate([], [], "min-worst-displacement") is None
     with pytest.raises(ValueError, match="objective"):
         select_walls([.003], [.003], **KW, selection_objective="unknown")
+
+
+def test_offset_payload_load_equivalence_and_capacity_replay():
+    from projects.manipulator.arm import joint_segment_samples
+    from projects.manipulator.wall_sizing import select_for_export
+    p, q = [.2,.3,-.4,.2,.5,-.3], [.4,.8,-1.2,.3,.5,.2]
+    poses = joint_segment_samples(p,q,3)
+    payload_com, tool_com = (.04,.01,.02), (.08,.04,.06)
+    opts = KW | dict(upper_walls_m=[.004],forearm_walls_m=[.003], stress_limit_pa=1e9,tool_limit_m=.0004,
+                     limits_nm=[100]*6, tool_com_m=tool_com, payload_com_m=payload_com,
+                     waypoints={str(i):v for i,v in enumerate(poses)}, joint_stiffness_nm_rad=[1e5]*6, tube_torsion=True)
+    r = select_for_export(opts, q, True, configurations=poses)
+    record = r["selected"]
+    # Equal first moments give equal joint, torsional and bending responses at fixed payload.
+    center = [(3*a+.5*b)/3.5 for a,b in zip(payload_com,tool_com)]
+    equivalent = select_walls(**(opts | dict(target_kg=0., tool_mass_kg=3.5, tool_com_m=center)))["selected"]
+    assert record["peak_root_stress_pa"] == pytest.approx(equivalent["peak_root_stress_pa"])
+    assert record["peak_tool_displacement_m"] == pytest.approx(equivalent["peak_tool_displacement_m"])
+    assert record["tube_torsion_by_pose"]["1"]["upper_arm"]["axial_torque_nm"] == pytest.approx(
+        equivalent["tube_torsion_by_pose"]["1"]["upper_arm"]["axial_torque_nm"])
+    qualification = r["export_pose_qualification"]
+    assert qualification["scope"]["payload_com_m"] == list(payload_com)
+    cap = qualification["sampled_segment"]["torque_displacement_and_root_stress_payload_interval"]
+    hi = cap["max_payload_kg"]
+    for delta, allowed in ((-.0001,True),(.0001,False)):
+        row, = select_walls(**(opts | dict(target_kg=hi+delta)))["candidates"]
+        assert row["passes"] == allowed
+
+
+def test_offset_payload_moves_selection_to_a_thicker_upper_arm():
+    opts = KW | dict(upper_walls_m=[.003,.004],forearm_walls_m=[.003,.004], limits_nm=[100]*6)
+    reference = select_walls(**opts)
+    assert reference == select_walls(**opts,payload_com_m=(0,0,0))
+    moved = select_walls(**opts,payload_com_m=(.04,0,.02))
+    assert reference["selected"]["upper_wall_m"] == .003 and moved["selected"]["upper_wall_m"] == .004
+    assert moved["candidates"][0]["peak_tool_displacement_m"] == pytest.approx(62.95883594e-6)

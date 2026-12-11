@@ -100,7 +100,7 @@ def default_waypoints():
 
 
 def screen(limits_nm, target_kg=SPEC.payload_kg, margin=SPEC.torque_margin, *,
-           tool_mass_kg=0.0, tool_com_m=(0.0, 0.0, 0.0),
+           tool_mass_kg=0.0, tool_com_m=(0.0, 0.0, 0.0), payload_com_m=(0., 0., 0.),
            waypoints=None, interior_samples=0, section_overrides=None, joint_stiffness_nm_rad=None,
            tool_displacement_limit_m=None, report_tube_torsion=False, candidate_capacity_check=None, candidate_root_stress_limit_pa=None,
            root_normal_limits=None):
@@ -126,12 +126,13 @@ def screen(limits_nm, target_kg=SPEC.payload_kg, margin=SPEC.torque_margin, *,
     def evaluate(design, capacity_check=None):
         envelope = static_payload_envelope(
             design, poses, limits, density, margin=margin, target_kg=target_kg,
-            tool_mass_kg=tool_mass_kg, tool_com_m=tool_com_m)
+            tool_mass_kg=tool_mass_kg, tool_com_m=tool_com_m, payload_com_m=payload_com_m)
         record = dict(link_mass_kg=design.total_mass_kg(density), **asdict(envelope),
                       target_within_static_limits=envelope.accepts(target_kg))
         if section_overrides is not None or joint_stiffness_nm_rad is not None or report_tube_torsion or root_normal_limits:
             record.update(beam_response(design, poses, material, target_kg, tool_mass_kg, tool_com_m,
-                                        joint_stiffness_nm_rad, tube_torsion=report_tube_torsion, root_corners=bool(root_normal_limits)))
+                                        joint_stiffness_nm_rad, tube_torsion=report_tube_torsion, root_corners=bool(root_normal_limits),
+                                        payload_com_m=payload_com_m))
         if tool_displacement_limit_m is not None:
             sizing = stiffness_scale_interval(record["tool_bending"]["poses"],
                                              record["tool_with_joint_compliance"]["poses"],
@@ -165,9 +166,9 @@ def screen(limits_nm, target_kg=SPEC.payload_kg, margin=SPEC.torque_margin, *,
             torsion = model == "tool_with_tube_torsion"
             corners = candidate_root_stress_limit_pa is not None
             unloaded = record if target_kg == 0 and model in record and not corners else beam_response(
-                design, poses, material, 0., tool_mass_kg, tool_com_m, joint_stiffness_nm_rad, tube_torsion=torsion, root_corners=corners)
+                design, poses, material, 0., tool_mass_kg, tool_com_m, joint_stiffness_nm_rad, tube_torsion=torsion, root_corners=corners, payload_com_m=payload_com_m)
             unit = beam_response(design, poses, material, 1., 0., (0., 0., 0.), joint_stiffness_nm_rad,
-                                 include_link_weight=False, tube_torsion=torsion, root_corners=corners)
+                                 include_link_weight=False, tube_torsion=torsion, root_corners=corners, payload_com_m=payload_com_m)
             record["combined_payload_interval"] = combined_payload_interval(
                 envelope, unloaded[model]["poses"], unit[model]["poses"], tolerance)
             if corners:
@@ -178,7 +179,7 @@ def screen(limits_nm, target_kg=SPEC.payload_kg, margin=SPEC.torque_margin, *,
 
     analysis = "static gravity at two poses" if len(poses) == 2 else "static gravity at sampled poses"
     report = dict(model=arm.name, analysis=analysis, interior_samples=interior_samples,
-                  sample_count=len(poses), tool_mass_kg=tool_mass_kg, tool_com_m=list(tool_com_m),
+                  sample_count=len(poses), tool_mass_kg=tool_mass_kg, tool_com_m=list(tool_com_m), payload_com_m=list(payload_com_m),
                   margin=margin, limits_nm=limits, poses_rad=poses)
     if joint_stiffness_nm_rad is not None:
         report["joint_stiffness_nm_rad"] = dict(zip(names, joint_stiffness_nm_rad, strict=True))
@@ -205,9 +206,11 @@ if __name__ == "__main__":
     parser.add_argument("--limits-nm", type=float, nargs=6, required=True,
                         help="Joint output limits in order from J1 to J6")
     parser.add_argument("--target-kg", type=float, default=SPEC.payload_kg,
-                        help="Additional payload at the tool origin in kg")
+                        help="Additional payload mass in kg")
     parser.add_argument("--tool-mass-kg", type=float, default=0.0,
                         help="Fixed tool mass in kg")
+    parser.add_argument("--payload-com-m", nargs=3, type=float, default=(0.,0.,0.),
+                        metavar=("X","Y","Z"), help="Payload center in metres relative to the rigid tool frame")
     parser.add_argument("--tool-com-m", nargs=3, type=float, default=(0., 0., 0.),
                         metavar=("X", "Y", "Z"), help="Tool-local centre of mass in metres")
     parser.add_argument("--margin", type=float, default=SPEC.torque_margin)
@@ -229,7 +232,7 @@ if __name__ == "__main__":
                         section_overrides=_parse_sections(args.compare_section),
                         joint_stiffness_nm_rad=args.joint_stiffness_nm_rad,
                         tool_displacement_limit_m=args.tool_displacement_limit_m,
-                        tool_mass_kg=args.tool_mass_kg, tool_com_m=args.tool_com_m)
+                        tool_mass_kg=args.tool_mass_kg, tool_com_m=args.tool_com_m, payload_com_m=args.payload_com_m)
         print(json.dumps(result, indent=2, allow_nan=False))
     except (OSError, ValueError, OverflowError, RecursionError) as exc:
         parser.error(str(exc))

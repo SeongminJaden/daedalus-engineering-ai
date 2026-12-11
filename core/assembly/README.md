@@ -244,7 +244,7 @@ occur in the extended pose.
 Each tube is a uniform Euler–Bernoulli cantilever clamped at its own root.
 Local X follows the span, Y the outer height and Z the outer width.
 The load includes uniform tube self-weight, gravity on distal members,
-payload at the tool origin and fixed tool weight at its transformed
+payload at its specified tool-local center (the origin by default) and fixed tool weight at its transformed
 centre of mass. Distal forces and couples act at the tube end. The
 reported root normal stress is the maximum absolute corner stress from
 axial load and biaxial bending. Local end displacement combines both
@@ -413,7 +413,7 @@ With the shoulder stiffness reduced to 40,000 N·m/rad, the range is 0 to
 
 At each pose the calculation solves `‖d₀ + m d₁‖ ≤ tolerance` for mass
 m in kg. The unloaded vector d₀ includes the arm and fixed tool. The
-unit-load response d₁ includes only the effect of 1 kg at the tool origin.
+unit-load response d₁ includes only the effect of 1 kg at the specified payload center.
 The solver intersects these intervals with the static torque envelope and
 m ≥ 0. Opposing vectors can produce a positive minimum payload. For
 example, a signed response of 2 − m mm along one axis meets a 1 mm
@@ -1396,7 +1396,7 @@ motor heating, gearbox efficiency and dynamic torque require separate inputs.
 #### Payload range imposed by the joint torque ratings
 
 `sampled_segment.torque_only_payload_interval` gives the range of point masses
-at the tool origin that meet all joint output ratings over the sampled poses and
+at the specified payload center that meet all joint output ratings over the sampled poses and
 manufacturing endpoints. The tool mass and its local center of mass stay fixed.
 For each joint, pose and actual geometry the solver intersects
 
@@ -1425,7 +1425,7 @@ The `torque_and_displacement_payload_interval` beside the torque-only result
 also enforces the selected tool translation tolerance. At each sampled pose
 and manufacturing endpoint the solver evaluates two signed world-frame vectors:
 the deformation under link and fixed tool weight, and the response to a 1 kg
-point load at the tool origin with self-weight suppressed. Linear superposition
+point load at the specified payload center with self-weight suppressed. Linear superposition
 gives `d(m) = d_fixed + m × d_unit`. The Euclidean norm must remain within
 the displacement tolerance. The solver intersects that interval with the joint
 torque bounds and with the intervals from all other sampled cases. The
@@ -1557,3 +1557,29 @@ both objectives select 4/3 mm. When `--export-selected` is supplied, the CAD
 solids, URDF and pose qualification use the chosen pair. The manifest records
 the objective and, for a displacement selection, the load case and geometry
 responsible for its score.
+
+#### Payload center of mass relative to the tool frame
+
+Use `--payload-com-m X Y Z` on the static payload or wall selector CLI to apply
+gravity at a specified payload center of mass. Coordinates are in metres in the
+rigid tool frame and rotate with the wrist. `--tool-com-m` independently sets
+the center of the fixed tool mass. The default payload center is (0, 0, 0).
+The same payload offset applies to target and reserve masses, all static poses
+and geometry endpoints, and the unit payload in the variable-mass intervals.
+Tool displacement and pointing remain measured at their original reference
+locations. Pose qualification records both offsets. The exported STEP and URDF
+represent the moving stock; the two point masses are external gravity loads.
+
+```sh
+python -m projects.manipulator.wall_sizing --upper-walls-m .003 .004 --forearm-walls-m .003 .004 \
+  --limits-nm 100 100 100 100 100 100 --stress-limit-pa 1320000 --tool-limit-m .000060 \
+  --target-kg 3 --payload-com-m .04 0 .02 --tool-mass-kg .5 --tool-com-m .08 .04 0
+```
+
+At the tool origin the selector chooses 3/3 mm. With the 3 kg center displaced
+40 mm along tool x and 20 mm along z, the same pair reaches 1.375891 MPa and
+62.959 µm. The selected 4/3 mm pair reaches 1.267149 MPa and 54.228 µm.
+Each run evaluates one explicit payload location. Repeat the calculation for
+other plausible locations when studying uncertainty. This static report does
+not establish a bound over the positions between them or include payload
+rotational inertia during motion.

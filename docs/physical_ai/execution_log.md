@@ -5630,3 +5630,26 @@ meeting the load and mass limits. For the same four gauge pairs at a
 for displacement instead chose 4/4 mm, with 49.721 µm worst displacement
 versus 54.383 µm. The heavier option remained within the budget by 6.045 g.
 Both comparisons use the 3.0 and 3.2 kg load cases and 0.1 mm undersize.
+
+### Job 400 · machine-readable pin-retention evaluation set
+
+Exported one JSONL record per expected pin site, with paired depth features
+and a target rebuilt from the three axial section stations for that bank.
+The section and depth inputs must carry matching source and export hashes.
+All 48 records belong to one scene. A constant absent prediction gets
+91.7% overall accuracy and misses every retained pin. The strict source-depth
+majority recovers 4/4 positives and rejects 44/44 negatives on this scene.
+[Dataset, field definitions and grouping limits](dataset.md#pin-retention-in-the-industrial-workcell).
+My Page showed eleven New reports without replies and 52 credits. No new
+job or report was submitted for packaging existing measurements.
+
+### Robot design · payload centre offset independent of the tool
+
+In the 3 kg static design example, shifting only the payload centre by
+(+40, 0, +20) mm in tool coordinates changed the selected gauge pair from
+3/3 to 4/3 mm. At the offset the original pair reached 1.375891 MPa and
+62.959 µm against limits of 1.32 MPa and 60 µm. The selected 4/3 mm pair
+reached 1.267149 MPa and 54.228 µm. Fixed tool mass was 0.5 kg throughout.
+An offset is one specified load case; it does not by itself establish
+a bound over unknown centres of mass.
+[Coordinate convention and reproducible command](../../core/assembly/README.md#payload-center-of-mass-relative-to-the-tool-frame).

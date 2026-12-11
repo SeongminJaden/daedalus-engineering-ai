@@ -18,7 +18,7 @@ The thirteen families are box, hollow_rect, l_bracket, plate_with_holes, stepped
 
 ## Measured WEB pilot
 
-As of 11 December 2026, seven individually identified WEB jobs have paired source and output measurements. Each record describes one optimizer run on one synthetic asset. Representations, spatial probes and repeated local evaluations share that asset's lineage. Keep them together when constructing a train/test split. The pilot supports evaluation of mesh conversion. Robot demonstrations and physical measurements require separate collection. [Seven cases and their source records](../../README.md#aeropyle-web-measurements)
+As of 11 December 2026, sixteen individually identified WEB jobs have paired source and output measurements. Each record describes one optimizer run on one synthetic asset. Representations, spatial probes and repeated local evaluations share that asset's lineage. Keep them together when constructing a train/test split. The pilot supports evaluation of mesh conversion. Robot demonstrations and physical measurements require separate collection. [WEB cases and their source records](../../README.md#aeropyle-web-measurements)
 
 | Example | Recorded labels | Unit of observation |
 | --- | --- | --- |
@@ -26,6 +26,35 @@ As of 11 December 2026, seven individually identified WEB jobs have paired sourc
 | [Height field, job 388](surface-web-388.json) | Coverage, RMS and maximum vertical displacement relative to the source | One source/output pair with 289 matched XY positions |
 
 For volume labels, retain the closure check. The open height field has 512 boundary edges in each representation, so material volume is undefined. Store an unavailable value for this target. The closed block provides a positive control. [Open-surface check](execution_log.md#open-surface-volume-report-job-388--2026-12-11-kst)
+
+### Pin retention in the industrial workcell
+
+[Download the 48 labelled pin sites (JSONL)](workcell-web-400-pin-retention.jsonl).
+The unit is one expected axle-pin site in the paired source and returned
+workcell, with 24 rollers and two banks. Each source site intersected all
+three section planes in its bank. The Boolean target records whether the
+returned mesh also intersected the site window at all three planes.
+Four sites retained the trace and 44 did not. This label tests the
+section criterion; it does not establish strength or dimensional compliance.
+
+Inputs include the world coordinate in metres, the count of rays hitting
+the source pin, the number with finite export depth, and the number whose
+export height is within 1 mm of either the source or the pin-removed
+control. The three height differences in millimetres are the minimum,
+median and maximum over source-visible pin rays. These are paired
+simulation features using reference geometry, not raw camera frames.
+The inventory and hashes identify one source scene and one optimizer run.
+
+On these 48 sites, an always-absent prediction scores 44/48 (91.7%) but
+recovers zero retained pins. A strict majority of source-visible rays
+within 1 mm of source height recovers 4/4 retained sites and rejects
+44/44 absent sites. The section label is independently derived from
+the archived planes; both measurements describe the same geometry.
+Keep this entire scene, including isolated roller derivatives, in one
+evaluation group. Generalization to other workcells is unmeasured.
+
+Rebuild with `python -m scripts.export_pin_retention_dataset OUTPUT.jsonl`.
+[Section evidence](workcell-web-400-pins.json) · [Depth evidence](workcell-web-400-pin-bank-depth.json).
 
 ## Initial sampling budget
 
