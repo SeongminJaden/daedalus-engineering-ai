@@ -3945,3 +3945,42 @@ charge occurred. The last confirmed balance was 67 credits after job 398.
 Check Jobs before submitting the workcell once. Use the same Real-time
 Render preset and frozen overhead camera. Compare transverse sections
 through the rollers and cable bundle even if output node names change.
+
+## WEB job 400 — industrial workcell — 2026-12-11 KST
+
+We submitted the verified workcell once with the job 398 settings.
+Jobs reported 81 seconds. The quote and actual charge both matched
+67 − 3 = 64 credits. The downloaded GLB measured 460,556 bytes with
+50,656 triangles and 114 geometry nodes, down from 1,220,000 bytes,
+167,370 triangles and 147 geometry nodes. Node counts alone cannot
+identify a missing part. [Digests, sections and detections](workcell-web-400.json)
+
+The tag retained two faces. All 114 output meshes referenced 1 × 1 base
+colour images, including the tag that originally carried 160 × 160 pixels.
+Using the frozen overhead camera after Draco decoding, ID 17 disappeared
+in all five readable source views. We excluded the 16 px reference.
+The isolated job 398 retained four of four readable views. Scene composition
+and context differ between the runs. The cause of the allocation remains open.
+
+![Source at 128 px](workcell-400-cell.png)
+![Export at 128 px](workcell-400-returned.png)
+
+Using the [section evaluator](../../core/section_clearance.py), we observed
+24 roller intervals at z = −0.05, −0.20 and −0.35 m and eight cable intervals
+at x = 0.15, 0.575 and 1.00 m in both files. Minimum projected gaps fell
+from 10.000 to 9.830 mm and 3.000 to 2.952 mm respectively.
+
+Run `python scripts/measure_workcell_bores.py FILE.glb cell/manifest.json`
+with the original manifest for both files. At y = 0.749, 0.766 and 0.784 m
+we measured the nearest profile segment to each of 36 fixed source axes.
+A 9.9 mm radius probe cleared every sampled source section. Every returned
+bushing had at least one section below 9.9 mm. The smallest radius fell
+from 9.997 to 9.622 mm. A local 0.1 mm offset gave 9.897 mm and removal
+gave no measurement. These three slices cannot establish full insertion
+or physical fit. Check lateral recentering before attributing the full
+change to bore shrinkage.
+
+My Page confirmed the job 400 mixed-scene report. The form listed
+engine-job-400.log automatically. All nine manual reports showed New with
+empty replies. Twelve WEB jobs have completed. Next isolate the material
+mix with a smaller scene before increasing load. Do not resubmit job 400.
