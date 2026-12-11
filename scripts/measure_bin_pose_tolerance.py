@@ -23,27 +23,29 @@ def inspect(path, side_m=SIDE_M, offset_m=OFFSET_M, yaw_deg=YAW_DEG, datum_m=(0.
     triangles = triangles[triangles[:, :, 1].max(axis=1) >= .790]
     angle = math.radians(yaw_deg)
     enclosing_mm = 1000 * (side_m * (math.cos(angle) + math.sin(angle)) + 2 * offset_m)
+    yaws = sorted({-yaw_deg, yaw_deg})
+    offsets = list(itertools.product(sorted({-offset_m, offset_m}), repeat=2))
     rows = []
     for center in np.array(CENTRES_M) + datum_m:
         limit_mm = sweep(triangles, center)["square_contact_side_mm"]
         contacts = []
-        for sign in (-1, 1):
-            theta = sign * angle
+        for yaw in yaws:
+            theta = math.radians(yaw)
             rotation = np.array([[math.cos(theta), -math.sin(theta)],
                                  [math.sin(theta), math.cos(theta)]])
             local = triangles.copy()
             local[:, :, [0, 2]] = (triangles[:, :, [0, 2]] - center) @ rotation
-            for offset in itertools.product((-offset_m, offset_m), repeat=2):
+            for offset in offsets:
                 result = sweep(local, np.array(offset) @ rotation, side=side_m)
                 contact = result["first_contact_for_test_side"]
                 if contact is not None:
                     contacts.append(dict(offset_xz_mm=(np.array(offset) * 1000).tolist(),
-                                         yaw_deg=sign * yaw_deg, first_contact_y_m=contact["xyz_m"][1]))
+                                         yaw_deg=yaw, first_contact_y_m=contact["xyz_m"][1]))
         rows.append(dict(nominal_contact_side_mm=limit_mm,
                          all_poses_clear_by_enclosure=bool(enclosing_mm < limit_mm),
                          colliding_extreme_poses=contacts))
     return dict(sha256=hashlib.sha256(path.read_bytes()).hexdigest(), enclosing_side_mm=enclosing_mm,
-                tested_extreme_poses_per_tray=8, trays=rows)
+                tested_extreme_poses_per_tray=len(yaws) * len(offsets), trays=rows)
 
 
 if __name__ == "__main__":

@@ -2602,3 +2602,35 @@ rm "$pose_file"
 | --- | ---: | ---: | ---: | --- |
 | 60 | 85.33% | 66.67% | 30 rad/s | Standstill holding |
 | 80 | 64.00% | 88.89% | 10 rad/s | Kinematic speed |
+
+#### Motor torque and speed at the same motion sample
+
+`motion_torque --motor-curve JOINT SIGNED_IDEAL_RATIO ZERO_SPEED_NM MAX_RAD_S AT_MAX_NM`
+checks a user-supplied straight-line motor torque rating from standstill to
+maximum speed. Repeat the flag for each modeled drive. At each sampled instant,
+motor speed equals the signed reduction times joint velocity and motor torque
+equals inverse-dynamics joint torque divided by that reduction. The torque
+margin applies to the absolute motor demand. The report retains the smallest
+torque headroom on each leg, or the highest out-of-range speed when the curve
+does not cover the move. Witness times are measured from the start of each leg.
+
+```sh
+python -m projects.manipulator.motion_torque \
+  --start-rad 0 0 0 0 0 0 --end-rad 0 .5 0 0 0 0 \
+  --limits-nm 1000 1000 1000 1000 1000 1000 \
+  --duration-s .8 --return-duration-s 1.6 --payload-kg 3 --samples 9 \
+  --motor-curve j2_shoulder -50 1.5 80 .1 |
+  python -c 'import json,sys; r=json.load(sys.stdin); print(r["joints"]["j2_shoulder"]["motor_curve"], r["cycle"]["passes"])'
+```
+
+With 3 kg at the tip, the outbound shoulder needs **0.5340 N·m** at
+**−58.594 rad/s** at 0.4 s. The curve provides **0.4746 N·m**, a deficit of
+**0.0594 N·m**. At the corresponding return pose, 0.8 s into the slower leg,
+the motor turns at **+29.297 rad/s**. Demand is **0.5340 N·m** and available
+torque is **0.9873 N·m**. The return passes and the cycle fails.
+
+This sampled model assumes an ideal rigid transmission and symmetric motor
+capacity in motoring and braking. The curve is illustrative. Drive current,
+voltage, thermal transients, losses, rotor inertia and continuous-time maxima
+require separate evaluation. The analytical duration interval covers the
+joint torque limits and excludes the sampled motor curve.

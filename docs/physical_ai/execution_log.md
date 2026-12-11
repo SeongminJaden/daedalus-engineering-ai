@@ -6393,3 +6393,24 @@ At 1 rad/s joint speed with a 90 rad/s motor limit, a 60:1 option uses
 uses 64.00% and 88.89% respectively. Both pass the independent checks;
 the governing check changes from holding torque to speed. Torque during
 motion requires a separate motor load curve.
+
+### WEB job 400 · individual contact poses for calibrated entry
+
+Published the two signed-yaw replays, including input hashes and individual
+collision witnesses. Replay controls returned one distinct extreme with
+zero translation and rotation error, four with translation alone, and two
+with rotation alone. The previous nonzero-error control reproduced the
+archived record. The issue dashboard showed eleven New reports, no replies,
+and 52 credits. No new service run was submitted.
+[Replay records](workcell-web-400-calibrated-yaw.json).
+
+### Robot design · same-sample motor torque and speed on a return cycle
+
+A two-point motor curve now evaluates the signed shaft speed and torque at
+each trajectory sample through an ideal gearbox. In the 3 kg shoulder
+example the 0.8 s outbound move requires 0.5340 N·m at −58.594 rad/s at
+midstroke, exceeding the interpolated allowance by 0.0594 N·m. The 1.6 s
+return reaches the same pose at +29.297 rad/s with 0.9873 N·m available
+and passes the sampled curve check. Speeds outside the input curve's
+domain are rejected without extrapolation. The supplied curve is an
+illustrative design input and results are sampled inverse dynamics.

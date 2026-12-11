@@ -695,3 +695,10 @@ angles probe the geometric boundary of this synthetic fixture.
 Run `python -m scripts.measure_bin_pose_tolerance SOURCE.glb EXPORT.glb --side-mm 227.930 --error-um 2.5 --datum-um -5.5 -0.5 --yaw-deg 0.0001`
 and repeat with `0.0002`. The default invocation preserves the original
 225 mm pose-tolerance protocol.
+
+The [paired replay records](workcell-web-400-calibrated-yaw.json) identify
+both input hashes and give the signed X/Z error, signed yaw and first-contact
+height for each intersecting pose. For example, bin 0 contacts the returned
+mesh at Y = 826.015 mm with yaw −0.0002° and errors (−2.5, −2.5) µm from
+the calibrated datum. When either error bound is zero the command evaluates
+each distinct extreme pose once.

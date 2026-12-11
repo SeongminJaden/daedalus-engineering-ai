@@ -470,3 +470,33 @@ def test_reverse_only_jerk_failure_and_weaker_jerk_constraint():
 def test_invalid_jerk_limits(limits):
     with pytest.raises(ValueError, match="jerk limits"):
         motion_screen(START, END, 1., RATINGS, jerk_limits_rad_s3=limits)
+
+
+def test_motor_curve_uses_same_sample_and_rejects_out_of_range_speed():
+    from projects.manipulator.motion_torque import _motor_curve_leg
+    tau = np.array([8., 1.])
+    speed = np.array([0., 1.])
+    times = np.array([0., 2.])
+    # At motor speeds 0 and 2 rad/s, capacities are 5 and .5 N m.
+    # Combining peak torque with peak speed would reject this passing pair.
+    r = _motor_curve_leg(tau, speed, times, -2., 5., 2., .5, 1.)
+    assert r["passes"] and r["time_s"] == 2. and r["spare_nm"] == 0.
+    assert r["motor_speed_rad_s"] == -2. and r["motor_torque_nm"] == -.5
+    bad = _motor_curve_leg(tau, speed, times, -2., 5., 1.9, .5, 1.)
+    assert bad["status"] == "outside_speed_range" and bad["available_nm"] is None and not bad["passes"]
+
+
+def test_motor_curve_flags_only_faster_leg_at_same_pose():
+    opts = dict(start_rad=[0]*6, end_rad=[0,.5,0,0,0,0], duration_s=.8,
+                return_duration_s=1.6, limits_nm=[1000]*6, payload_kg=3., samples=9)
+    r = motion_screen(**opts, motor_curves=[("j2_shoulder",-50,1.5,80,.1)])
+    curve = r["joints"]["j2_shoulder"]["motor_curve"]
+    for leg, speed, t in [("outbound",-58.59375,.4), ("returning",29.296875,.8)]:
+        hit = curve[leg]
+        assert hit["motor_speed_rad_s"] == pytest.approx(speed) and hit["time_s"] == pytest.approx(t)
+        assert hit["available_nm"] == pytest.approx(1.5+(0.1-1.5)*abs(speed)/80)
+        assert hit["required_nm"] == pytest.approx(1.3*abs(hit["motor_torque_nm"]))
+    assert r["moving_passes"] and not r["combined_passes"] and not r["cycle"]["passes"]
+    assert not r["outbound_motor_curve_passes"] and r["cycle"]["return_motor_curve_passes"]
+    with pytest.raises(ValueError, match="Motor curve"):
+        motion_screen(**opts, motor_curves=[("j2_shoulder",0.,1.5,80,.1)])

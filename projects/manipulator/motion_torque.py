@@ -151,12 +151,34 @@ def _peak_probes(torques):
     return sites
 
 
+def _motor_curve_leg(torque, velocity, times, ratio, zero_nm, max_speed, end_nm, margin):
+    """Evaluate a two-point symmetric motor rating through an ideal gearbox."""
+    speed = ratio * velocity
+    demand = margin * np.abs(torque / ratio)
+    if not np.isfinite(speed).all() or not np.isfinite(demand).all():
+        raise ValueError("Nonfinite motor speed or torque")
+    magnitude = np.abs(speed)
+    if np.max(magnitude) > max_speed:
+        i = int(np.argmax(magnitude))
+        available = spare = None
+        reason = "outside_speed_range"
+    else:
+        ratings = np.interp(magnitude, [0., max_speed], [zero_nm, end_nm])
+        slack = ratings - demand
+        i = int(np.argmin(slack))
+        available, spare = float(ratings[i]), float(slack[i])
+        reason = "within_curve" if spare >= 0 else "torque_exceeds_curve"
+    return dict(passes=reason == "within_curve", status=reason, time_s=float(times[i]),
+                motor_speed_rad_s=float(speed[i]), motor_torque_nm=float(torque[i]/ratio),
+                required_nm=float(demand[i]), available_nm=available, spare_nm=spare)
+
+
 def motion_screen(start_rad, end_rad, duration_s, limits_nm, payload_kg=3.,
                   margin=SPEC.torque_margin, samples=21, *, speed_limits_rad_s=None,
                   continuous_limits_nm=None, endpoint_dwells_s=(0., 0.), return_payload_kg=None,
                   return_duration_s=None, section_overrides=None, refine_peaks=False,
                   driving_power_limit_w=None, braking_power_limit_w=None, acceleration_limits_rad_s2=None,
-                  jerk_limits_rad_s3=None):
+                  jerk_limits_rad_s3=None, motor_curves=None):
     """Screen the reference arm, optionally comparing a second tube design on the same move."""
     sections = starting_sections()
     baseline_arm = build_arm(sections)
@@ -165,7 +187,7 @@ def motion_screen(start_rad, end_rad, duration_s, limits_nm, payload_kg=3.,
                    continuous_limits_nm=continuous_limits_nm, endpoint_dwells_s=endpoint_dwells_s,
                    return_payload_kg=return_payload_kg, return_duration_s=return_duration_s, refine_peaks=refine_peaks,
                    driving_power_limit_w=driving_power_limit_w, braking_power_limit_w=braking_power_limit_w,
-                   acceleration_limits_rad_s2=acceleration_limits_rad_s2, jerk_limits_rad_s3=jerk_limits_rad_s3)
+                   acceleration_limits_rad_s2=acceleration_limits_rad_s2, jerk_limits_rad_s3=jerk_limits_rad_s3, motor_curves=motor_curves)
     if section_overrides is None:
         return _evaluate_motion(baseline_arm, **options)
     changes = _section_changes(sections, section_overrides)
@@ -186,7 +208,7 @@ def motion_screen(start_rad, end_rad, duration_s, limits_nm, payload_kg=3.,
 def _evaluate_motion(arm, start_rad, end_rad, duration_s, limits_nm, payload_kg, margin, samples,
                      speed_limits_rad_s, continuous_limits_nm, endpoint_dwells_s, return_payload_kg,
                      return_duration_s, refine_peaks, driving_power_limit_w, braking_power_limit_w,
-                     acceleration_limits_rad_s2, jerk_limits_rad_s3):
+                     acceleration_limits_rad_s2, jerk_limits_rad_s3, motor_curves):
     """Sample a quintic time law with zero endpoint velocity and acceleration."""
     start, end, limits = [np.asarray(x, dtype=float) for x in (start_rad, end_rad, limits_nm)]
     if any(v.shape != (arm.dof,) or not np.isfinite(v).all() for v in (start, end, limits)):
@@ -234,8 +256,16 @@ def _evaluate_motion(arm, start_rad, end_rad, duration_s, limits_nm, payload_kg,
         continuous = np.asarray(continuous_limits_nm, dtype=float)
         if continuous.shape != (arm.dof,) or not np.isfinite(continuous).all() or np.any(continuous <= 0):
             raise ValueError("Expected six positive finite continuous torque ratings in N m")
-    elif np.any(dwell) and return_payload_kg is None and return_duration_s is None and not power_caps and not derivatives:
+    elif np.any(dwell) and return_payload_kg is None and return_duration_s is None and not power_caps and not derivatives and not motor_curves:
         raise ValueError("Supply continuous ratings, power limits or return leg settings to screen endpoint dwells")
+    curves = {}
+    names = [j.name for j in arm.actuated_joints()]
+    for joint, ratio, zero_nm, max_speed, end_nm in motor_curves or ():
+        ratio, zero_nm, max_speed, end_nm = map(float, (ratio, zero_nm, max_speed, end_nm))
+        if (joint not in names or joint in curves or not all(map(math.isfinite, (ratio, zero_nm, max_speed, end_nm)))
+                or ratio == 0 or zero_nm <= 0 or max_speed <= 0 or not 0 <= end_nm <= zero_nm):
+            raise ValueError("Motor curve requires a unique known joint, nonzero ratio, positive max speed, and 0 <= end torque <= positive standstill torque")
+        curves[joint] = (ratio, zero_nm, max_speed, end_nm)
     delta = end - start
     density = get_material(arm.material_id).density_kg_m3
     gravity = gravity_vector()
@@ -353,7 +383,17 @@ def _evaluate_motion(arm, start_rad, end_rad, duration_s, limits_nm, payload_kg,
         outbound_power = _power_screen(report["outbound_arm_shaft"], driving_power_limit_w, braking_power_limit_w)
         report["outbound_power_screen"] = outbound_power
         report["combined_passes"] = report.get("combined_passes", report["moving_passes"]) and outbound_power["passes"]
-    if continuous_limits_nm is not None or return_payload_kg is not None or return_duration_s is not None or power_caps or derivatives:
+    if curves:
+        for joint, curve in curves.items():
+            j = names.index(joint)
+            out = _motor_curve_leg(peak_moving[:, j], dq_peak[:, j]/duration_s, fractions*duration_s, *curve, margin)
+            back = _motor_curve_leg(peak_return[::-1, j], -dq_peak[::-1, j]/return_s,
+                                    (1.-fractions[::-1])*return_s, *curve, margin)
+            rows[joint]["motor_curve"] = dict(signed_ideal_ratio=curve[0], standstill_nm=curve[1],
+                    max_speed_rad_s=curve[2], at_max_speed_nm=curve[3], outbound=out, returning=back)
+        report["outbound_motor_curve_passes"] = all(rows[j]["motor_curve"]["outbound"]["passes"] for j in curves)
+        report["combined_passes"] = report.get("combined_passes", report["moving_passes"]) and report["outbound_motor_curve_passes"]
+    if continuous_limits_nm is not None or return_payload_kg is not None or return_duration_s is not None or power_caps or derivatives or curves:
         rms_cycle, period = _cycle_rms(u.ravel(), moving, returning, holding[0], return_hold[-1],
                                        duration_s, return_s, dwell)
         return_times = u.ravel() * return_s
@@ -374,6 +414,9 @@ def _evaluate_motion(arm, start_rad, end_rad, duration_s, limits_nm, payload_kg,
                      outbound_payload_kg=payload_kg, return_payload_kg=returning_mass,
                      outbound_peak_passes=report["moving_passes"], return_peak_passes=return_passes,
                      passes=report["moving_passes"] and return_passes and report.get("speed_passes", True))
+        if curves:
+            cycle["return_motor_curve_passes"] = all(rows[j]["motor_curve"]["returning"]["passes"] for j in curves)
+            cycle["passes"] = cycle["passes"] and report["outbound_motor_curve_passes"] and cycle["return_motor_curve_passes"]
         if return_s == duration_s:
             cycle["leg_duration_s"] = duration_s
         if speed_limits_rad_s is not None:
@@ -445,6 +488,9 @@ if __name__ == "__main__":
                         help="Compare an alternate link section, repeat for multiple links")
     parser.add_argument("--refine-peaks", action="store_true",
                         help="Evaluate inverse dynamics at estimated outbound and return torque peaks")
+    parser.add_argument("--motor-curve", dest="motor_curves", nargs=5, action="append",
+                        metavar=("JOINT","SIGNED_IDEAL_RATIO","ZERO_SPEED_NM","MAX_RAD_S","AT_MAX_NM"),
+                        help="Two-point linear symmetric motor rating, ideal transmission, repeat per joint")
     parser.add_argument("--samples", type=int, default=21)
     args = parser.parse_args()
     try:
