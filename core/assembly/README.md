@@ -2218,3 +2218,35 @@ or 0.877852 to 1.122148 kg. The 3.6/4 mm manufacturing endpoint sets the
 lower limit. A 1.9 kg nominal link-mass budget restores 3/3 mm as the best
 eligible stock. The named-center comparison uses the smallest score across
 the stated centers.
+
+#### Extending payload tolerance to tube root normal stress
+
+Add `--capacity-root-stress` to wall selection to apply the existing
+`--stress-limit-pa` over the entire payload interval. Optional
+`--root-tension-limit-pa` and `--root-compression-limit-pa` tighten their
+respective sides. At each pose and actual wall geometry the solver intersects
+the torque and axial-plus-bending displacement interval with the signed
+axial-plus-bending stress bounds at each physical corner of both tube roots.
+The standalone payload command accepts `--beam-axial-stress-limit-pa PA` for a
+symmetric allowable. Both commands require a beam axial displacement tolerance.
+
+```sh
+pose_file=$(mktemp)
+printf '%s\n' '{"extended":[0,0,0,0,0,0]}' > "$pose_file"
+python -m projects.manipulator.wall_sizing --upper-walls-m .002 .004 --forearm-walls-m .002 .004 \
+  --limits-nm 100 100 100 100 100 100 --stress-limit-pa 1000000 --root-compression-limit-pa 800000 \
+  --tool-limit-m .001 --beam-axial-limit-m .001 --waypoints "$pose_file" --target-kg 1 \
+  --wall-undersize-m .0001 .0001 --selection-objective max-symmetric-payload --capacity-root-stress
+rm "$pose_file"
+```
+
+All four stock pairs pass the 1 kg target. With root stress checked only at
+that load, minimum mass breaks the tolerance tie in favor of 2/2 mm. With
+full-interval stress enabled, the 2/2 mm pair reaches its compressive limit
+at **1.187870 kg**: the upper arm is 1.9 mm thick, its forearm is 2 mm, and
+the extended upper-arm root corner (−y, −z) reaches **−0.800 MPa**. The
+4/4 mm stock admits **0 to 2.535979 kg**, giving the full symmetric
+**±1 kg** around the target. The selected tolerance now covers joint torque,
+tube axial and bending displacement, and tube root normal stress. Other
+configured gates, including buckling and torsional shear, apply to the
+specified target and reserve cases.

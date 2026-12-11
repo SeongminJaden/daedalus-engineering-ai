@@ -100,7 +100,10 @@ def root_stress_payload_interval(base_interval, unloaded, unit_load, limit_pa, *
                 if slope == 0:
                     if not -compression <= bias <= tension:
                         return dict(feasible=False, min_payload_kg=None, max_payload_kg=None,
-                                    reason="Payload-independent root normal stress exceeds its limit")
+                                    reason="Payload-independent root normal stress exceeds its limit", pose=pose,
+                                    stress_witness=dict(link=link, corner=corner, signed_stress_pa=bias,
+                                        stress_side="compression" if bias < 0 else "tension",
+                                        allowable_pa=compression if bias < 0 else tension))
                     continue
                 roots = sorted((((-compression-bias)/slope, "compression", compression),
                                 ((tension-bias)/slope, "tension", tension)))
@@ -115,7 +118,9 @@ def root_stress_payload_interval(base_interval, unloaded, unit_load, limit_pa, *
                                                              stress_side=mode, allowable_pa=allowable)})
                 if result["max_payload_kg"] is not None and result["min_payload_kg"] > result["max_payload_kg"]:
                     return dict(feasible=False, min_payload_kg=None, max_payload_kg=None,
-                                reason="Root normal stress and other payload intervals do not overlap")
+                                reason="Root normal stress and other payload intervals do not overlap", pose=pose,
+                                stress_witness=dict(link=link,corner=corner,bias_pa=bias,slope_pa_per_kg=slope,
+                                    conflicting_min_kg=result["min_payload_kg"],conflicting_max_kg=result["max_payload_kg"]))
     return result
 
 

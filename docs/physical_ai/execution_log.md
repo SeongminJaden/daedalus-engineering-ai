@@ -6119,3 +6119,13 @@ convex proxy put 0.78181 source weights on one support, compared with
 0.50367. The calculation reuses the archived centroids and volumes.
 WEB showed 11 New issues, no replies and 52 credits; no upload.
 [Fixture and force balance](pai-2-compression.md#support-loads-during-a-level-tray-lift).
+
+### Robot design · stress bound over a payload interval
+
+For the upright baseline at 0.300 µm allowable tool displacement, the
+torque and displacement checks admitted up to 4.972704 kg. Adding an
+illustrative 45 kPa root normal stress ceiling reduced the maximum to
+3.292667 kg, governed by forearm root compression. The unloaded corner
+stress was −8.962 kPa with a slope of −10.945 kPa/kg. This calculation
+holds at the specified pose and stock geometry in static gravity.
+[Full-interval stress calculation and stock selection](../../core/assembly/README.md#extending-payload-tolerance-to-tube-root-normal-stress).

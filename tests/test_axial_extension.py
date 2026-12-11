@@ -4,7 +4,7 @@ import math
 import pytest
 
 from core.materials import get_material
-from projects.manipulator.arm import Section, build_arm
+from projects.manipulator.arm import Section, build_arm, starting_sections
 from projects.manipulator.payload import screen
 from projects.manipulator.payload_bending import beam_response
 
@@ -247,3 +247,43 @@ def test_symmetric_tolerance_survives_gearbox_reselection_and_cad_export(tmp_pat
     assert manifest["selection_objective"] == "max-symmetric-payload"
     assert manifest["selection_result"]["symmetric_tolerance_kg"] == result["selected"]["payload_tolerance"]["symmetric_tolerance_kg"]
     assert manifest["selection_result"]["scenario"] == "counterweight"
+
+
+def test_full_interval_root_stress_changes_stock_and_replays_signed_corner():
+    from projects.manipulator.wall_sizing import select_walls
+    opts = dict(upper_walls_m=[.002,.004],forearm_walls_m=[.002,.004],stress_limit_pa=1e6,tool_limit_m=.001,
+                limits_nm=[100]*6,waypoints={"extended":[0]*6},target_kg=1.,wall_undersize_m=(.0001,.0001),
+                root_compression_limit_pa=8e5,beam_axial_limit_m=.001,selection_objective="max-symmetric-payload")
+    prior = select_walls(**opts)
+    assert (prior["selected"]["upper_wall_m"],prior["selected"]["forearm_wall_m"]) == (.002,.002)
+    r = select_walls(**opts,capacity_root_stress=True)
+    assert (r["selected"]["upper_wall_m"],r["selected"]["forearm_wall_m"]) == (.004,.004)
+    thin = r["candidates"][0]
+    assert thin["passes"]
+    span = thin["wall_endpoint_axial_payload_interval"]
+    w = span["upper_witness"]
+    assert w["constraint"] == "root_normal_stress" and w["endpoint"] == "upper_reduced"
+    assert w["link"] == "upper_arm" and w["pose"] == "extended" and w["stress_side"] == "compression"
+    assert span["max_payload_kg"] == pytest.approx(1.187869957251924)
+    assert span["root_normal_allowables_pa"] == {"tension":1e6,"compression":8e5}
+    arm = build_arm(starting_sections() | {"upper_arm":Section(.08,.06,w["upper_wall_m"]),
+                                            "forearm":Section(.07,.05,w["forearm_wall_m"])})
+    mat = get_material(arm.material_id)
+    for inc in (0.,.001):
+        forward = beam_response(arm,opts["waypoints"],mat,span["max_payload_kg"]+inc,0.,(0,0,0),root_corners=True)
+        stress = forward["root_corner_stresses_pa"][w["pose"]][w["link"]][w["corner"]]
+        if inc:
+            assert stress < -8e5
+        else:
+            assert stress == pytest.approx(-8e5,rel=1e-12)
+
+
+def test_stress_capacity_empty_constant_corner_has_evidence():
+    from projects.manipulator.payload_bending import root_stress_payload_interval
+    base = dict(feasible=True,min_payload_kg=0.,max_payload_kg=None)
+    corner = {"pose":{"upper_arm":{"+y,+z":-7.}}}
+    zero = {"pose":{"upper_arm":{"+y,+z":0.}}}
+    result = root_stress_payload_interval(base,corner,zero,10.,compression=6.)
+    assert not result["feasible"] and result["pose"] == "pose"
+    assert result["stress_witness"] == dict(link="upper_arm",corner="+y,+z",signed_stress_pa=-7.,
+                                             stress_side="compression",allowable_pa=6.)

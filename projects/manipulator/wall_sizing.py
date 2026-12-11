@@ -184,9 +184,12 @@ def _payload_tolerance(interval, target):
     high = None if interval["max_payload_kg"] is None else interval["max_payload_kg"]-target
     lower_limits = high is None or low <= high
     width = low if lower_limits else high
-    return dict(target_kg=target, symmetric_tolerance_kg=width, min_operating_kg=target-width,
+    result = dict(target_kg=target, symmetric_tolerance_kg=width, min_operating_kg=target-width,
                 max_operating_kg=target+width, limiting_side="lower" if lower_limits else "upper",
                 witness=interval["lower_witness" if lower_limits else "upper_witness"])
+    if "root_normal_allowables_pa" in interval:
+        result["root_normal_allowables_pa"] = interval["root_normal_allowables_pa"]
+    return result
 
 
 def payload_tolerance_rank(row):
@@ -217,7 +220,7 @@ def _wall_axial_interval(endpoints, target_kg, reserve_kg):
         wall = dict(endpoint=name, upper_wall_m=row["upper_wall_m"], forearm_wall_m=row["forearm_wall_m"])
         if not span["feasible"]:
             return dict(feasible=False, min_payload_kg=None, max_payload_kg=None, reason=span["reason"],
-                        infeasible_witness=dict(**wall, pose=span.get("pose")),
+                        infeasible_witness=dict(**wall, pose=span.get("pose"), **span.get("stress_witness",{})),
                         target_within_interval=False, reserve_within_interval=False)
         for side in ("min","max"):
             mass = span[side+"_payload_kg"]
@@ -225,6 +228,8 @@ def _wall_axial_interval(endpoints, target_kg, reserve_kg):
                 continue
             witness = dict(**wall, payload_kg=mass, constraint=span[side+"_constraint"],
                            pose=span[side+"_pose"], joint=span.get(side+"_joint"))
+            if side+"_corner" in span:
+                witness.update(span[side+"_corner"])
             if side == "min" and (lower is None or mass > lower):
                 lower, low_witness = mass, witness
             if side == "max" and (upper is None or mass < upper):
@@ -242,7 +247,7 @@ def _wall_axial_interval(endpoints, target_kg, reserve_kg):
 
 def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, limits_nm, *,
                  target_kg=SPEC.payload_kg, tool_mass_kg=0., tool_com_m=(0., 0., 0.), payload_com_m=(0., 0., 0.), waypoints=None,
-                 wall_undersize_m=(0., 0.), joint_stiffness_nm_rad=None, tool_rotation_limit_rad=None, beam_axial_limit_m=None, beam_axial_capacity=False,
+                 wall_undersize_m=(0., 0.), joint_stiffness_nm_rad=None, tool_rotation_limit_rad=None, beam_axial_limit_m=None, beam_axial_capacity=False, capacity_root_stress=False,
                  pointing_axis=None, pointing_limit_rad=None, standoff_m=None, target_offset_limit_m=None,
                  standoff_range_m=None, tube_torsion=False, torsional_shear_limit_pa=None, von_mises_limit_pa=None,
                  principal_tension_limit_pa=None, principal_compression_limit_pa=None,
@@ -254,7 +259,7 @@ def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, 
     """Compare catalog pairs at fixed outer dimensions, payload, tool and sampled poses."""
     if selection_objective not in ("min-mass", "min-worst-displacement", "max-symmetric-payload"):
         raise ValueError("Unknown wall selection objective")
-    if selection_objective == "max-symmetric-payload":
+    if selection_objective == "max-symmetric-payload" or capacity_root_stress:
         beam_axial_capacity = True
     if link_mass_budget_kg is not None and (not math.isfinite(link_mass_budget_kg) or link_mass_budget_kg < 0):
         raise ValueError("Link mass budget must be finite and nonnegative in kg")
@@ -350,7 +355,8 @@ def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, 
                         candidate_capacity_check=(displacement_model, tool_limit_m) if include_joint_requirements else None,
                         candidate_root_stress_limit_pa=stress_limit_pa if include_joint_requirements else None,
                         root_normal_limits=normal_limits, report_holding_torques=report_holding_torques, beam_axial_limit_m=beam_axial_limit_m,
-                        beam_axial_capacity=compute_capacity)
+                        beam_axial_capacity=compute_capacity,
+                        beam_axial_stress_limit_pa=stress_limit_pa if compute_capacity and capacity_root_stress else None)
         design = sample["candidate"]
         stresses = design["beam_peaks"]
         governing = max(stresses, key=lambda link: stresses[link]["root_normal_stress_pa"])
@@ -527,6 +533,8 @@ def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, 
         if compute_capacity:
             row["wall_endpoint_axial_payload_interval"] = _wall_axial_interval(
                 row.get("endpoints", {"nominal":nominal}), target_kg, required_reserve_kg)
+            if capacity_root_stress:
+                row["wall_endpoint_axial_payload_interval"]["root_normal_allowables_pa"] = nominal["beam_axial_payload_interval"]["root_normal_allowables_pa"]
         return row, sample
 
     rows = []
@@ -562,6 +570,8 @@ def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, 
                 allowable_tool_displacement_m=tool_limit_m, target_kg=target_kg, tool_mass_kg=tool_mass_kg,
                 tool_com_m=list(tool_com_m), payload_com_m=list(payload_com_m), poses_rad=sample["poses_rad"], torque_margin=sample["margin"],
                 torque_limits_nm=sample["limits_nm"], wall_undersize_m=list(wall_undersize_m))
+    if capacity_root_stress:
+        report["payload_interval_root_stress"] = True
     if beam_axial_limit_m is not None:
         report["allowable_beam_axial_displacement_m"] = beam_axial_limit_m
     if buckling_k_factors is not None:
@@ -754,6 +764,7 @@ def add_static_arguments(parser):
     parser.add_argument("--stress-limit-pa", type=float, required=True)
     parser.add_argument("--tool-limit-m", type=float, required=True)
     parser.add_argument("--beam-axial-limit-m", type=float, help="Separate tool displacement limit from axial strain plus bending of both tubes")
+    parser.add_argument("--capacity-root-stress", action="store_true", help="Apply root normal stress limits over the entire torque and axial-displacement payload interval")
     parser.add_argument("--beam-axial-capacity", action="store_true", help="Intersect static torque and axial-plus-bending payload intervals over actual wall endpoints")
     parser.add_argument("--limits-nm", type=float, nargs=6, required=True)
     parser.add_argument("--link-mass-budget-kg", type=float, help="Inclusive total nominal mass limit for the six moving links in kg")
