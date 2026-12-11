@@ -287,3 +287,40 @@ def test_stress_capacity_empty_constant_corner_has_evidence():
     assert not result["feasible"] and result["pose"] == "pose"
     assert result["stress_witness"] == dict(link="upper_arm",corner="+y,+z",signed_stress_pa=-7.,
                                              stress_side="compression",allowable_pa=6.)
+
+
+def test_torsional_shear_capacity_bounds_and_cancellation_across_wall_endpoints():
+    from projects.manipulator.wall_sizing import select_walls
+    tool, payload = (0,0,.1),(0,0,-.1)
+    opts = dict(upper_walls_m=[.004],forearm_walls_m=[.004],stress_limit_pa=1e8,tool_limit_m=.01,
+                limits_nm=[100]*6,waypoints={"extended":[0]*6},target_kg=1.,wall_undersize_m=(.0004,.0004),
+                tool_mass_kg=1.,tool_com_m=tool,payload_com_m=payload,beam_axial_limit_m=.01,
+                torsional_shear_limit_pa=5000.,capacity_torsional_shear=True,capacity_root_stress=True,
+                selection_objective="max-symmetric-payload")
+    row = select_walls(**opts)["selected"]
+    span = row["wall_endpoint_axial_payload_interval"]
+    w = span["lower_witness"]
+    assert w["link"] == "forearm" and w["endpoint"] == "forearm_reduced"
+    assert w["constraint"] == "tube_torsional_shear" and w["stress_side"] == "positive"
+    assert span["upper_witness"]["stress_side"] == "negative" and "corner" not in w
+    assert span["root_normal_allowables_pa"]["tension"] == 1e8 and span["torsional_shear_allowable_pa"] == 5000.
+    t = .0036
+    median_area = (.07-t)*(.05-t)
+    half_width = 5000*2*median_area*t/(9.80665*.1)
+    assert (span["min_payload_kg"],span["max_payload_kg"]) == pytest.approx((1-half_width,1+half_width))
+    arm = build_arm(starting_sections() | {"forearm":Section(.07,.05,t)})
+    mat = get_material(arm.material_id)
+    for mass,expected in [(1-half_width,5000.),(1.,0.),(1+half_width,-5000.)]:
+        case = beam_response(arm,opts["waypoints"],mat,mass,1.,tool,payload_com_m=payload,tube_torsion=True)
+        stress = case["tool_with_tube_torsion"]["poses"]["extended"]["tubes"]["forearm"]["shear_stress_pa"]
+        assert stress == pytest.approx(expected,abs=1e-8)
+    assert row["payload_tolerance"]["symmetric_tolerance_kg"] == pytest.approx(half_width)
+
+
+def test_payload_independent_tube_shear_failure_with_zero_target():
+    r = screen([100]*6,0.,waypoints={"extended":[0]*6},tool_mass_kg=1.,tool_com_m=(0,0,.1),
+               beam_axial_limit_m=.01,beam_axial_shear_limit_pa=1000.)
+    span = r["beam_axial_payload_interval"]
+    assert not span["feasible"] and span["pose"] == "extended"
+    w = span["stress_witness"]
+    assert w["signed_stress_pa"] > w["allowable_pa"] == 1000. and w["stress_side"] == "positive"

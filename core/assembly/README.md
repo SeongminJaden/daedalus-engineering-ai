@@ -2250,3 +2250,35 @@ the extended upper-arm root corner (−y, −z) reaches **−0.800 MPa**. The
 tube axial and bending displacement, and tube root normal stress. Other
 configured gates, including buckling and torsional shear, apply to the
 specified target and reserve cases.
+
+#### Signed torsional wall shear over a payload interval
+
+Use `--capacity-torsional-shear` with `--torsional-shear-limit-pa` to apply
+the closed-tube shear limit throughout the torque and axial-plus-bending
+displacement payload interval. Each pose and actual tube section supplies a
+signed shear from link and fixed tool weights, plus a signed increment per
+kilogram at the stated payload center. The resulting affine stress must
+lie between the negative and positive allowable. This retains cancellation
+when two gravity loads twist the tube in opposite directions. The standalone
+payload command accepts `--beam-axial-shear-limit-pa` for the same check.
+
+```sh
+pose_file=$(mktemp)
+printf '%s\n' '{"extended":[0,0,0,0,0,0]}' > "$pose_file"
+python -m projects.manipulator.wall_sizing --upper-walls-m .004 --forearm-walls-m .004 \
+  --limits-nm 100 100 100 100 100 100 --stress-limit-pa 100000000 --tool-limit-m .01 \
+  --beam-axial-limit-m .01 --waypoints "$pose_file" --target-kg 1 --tool-mass-kg 1 \
+  --tool-com-m 0 0 .1 --payload-com-m 0 0 -.1 --wall-undersize-m .0004 .0004 \
+  --torsional-shear-limit-pa 5000 --capacity-torsional-shear
+rm "$pose_file"
+```
+
+The 1 kg tool and 1 kg payload at opposing 100 mm offsets cancel their roll
+moments. A deliberately tight 5 kPa shear budget admits **0.886899 to
+1.113101 kg**. The 3.6 mm forearm governs: at the lower mass its wall
+shear is +5 kPa, and at the upper mass it is −5 kPa. The report retains the
+signed stress, its mass slope, the tube and the governing wall condition.
+The calculation assumes uniform thin walls in a closed, single-cell section.
+The shear check can be combined with full-interval root normal stress.
+Von Mises stress, local buckling and the other point-load checks remain
+evaluated at the specified target and reserve unless explicitly qualified.

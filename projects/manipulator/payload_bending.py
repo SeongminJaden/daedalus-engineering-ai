@@ -84,43 +84,64 @@ def combined_payload_interval(envelope, unloaded, unit_load, limit_m):
                 min_pose=low_pose, max_pose=high_pose)
 
 
+def _clip_signed_stress(result, bias, slope, negative, positive, pose, location, constraint, modes):
+    """Intersect a mass interval with one signed affine stress observation."""
+    if slope == 0:
+        if -negative <= bias <= positive:
+            return
+        result.update(feasible=False, min_payload_kg=None, max_payload_kg=None,
+                      reason=f"Payload-independent {constraint.replace('_',' ')} exceeds its limit", pose=pose,
+                      stress_witness=dict(**location, signed_stress_pa=bias, stress_side=modes[1] if bias >= 0 else modes[0],
+                                          allowable_pa=negative if bias < 0 else positive))
+        return
+    roots = sorted((((-negative-bias)/slope,modes[0],negative),((positive-bias)/slope,modes[1],positive)))
+    for side,(mass,mode,allowable) in zip(("min","max"),roots):
+        key = side+"_payload_kg"
+        prior = result[key]
+        if (side == "min" and mass > prior) or (side == "max" and (prior is None or mass < prior)):
+            result.update({key:mass, side+"_constraint":constraint, side+"_pose":pose})
+            # Replace any earlier stress witness for the same bound.
+            result.pop(side+"_corner",None)
+            result.pop(side+"_shear",None)
+            field = "_corner" if constraint == "root_normal_stress" else "_shear"
+            result[side+field] = dict(**location,bias_pa=bias,slope_pa_per_kg=slope,
+                    signed_stress_pa=bias+mass*slope,stress_side=mode,allowable_pa=allowable)
+    low,high = result["min_payload_kg"],result["max_payload_kg"]
+    if high is not None and low > high:
+        result.update(feasible=False, min_payload_kg=None,max_payload_kg=None,pose=pose,
+                      reason=f"{constraint.replace('_',' ').capitalize()} and other payload intervals do not overlap",
+                      stress_witness=dict(**location,bias_pa=bias,slope_pa_per_kg=slope,
+                                          conflicting_min_kg=low,conflicting_max_kg=high))
+
+
 def root_stress_payload_interval(base_interval, unloaded, unit_load, limit_pa, *, tension=None, compression=None):
     """Bound signed axial-plus-bending stresses at matching physical root corners."""
     if any(not math.isfinite(v) or v < 0 for v in (limit_pa, tension, compression) if v is not None):
         raise ValueError("Root normal stress limits must be finite nonnegative magnitudes")
-    tension = limit_pa if tension is None else min(limit_pa, tension)
-    compression = limit_pa if compression is None else min(limit_pa, compression)
+    tension = limit_pa if tension is None else min(limit_pa,tension)
+    compression = limit_pa if compression is None else min(limit_pa,compression)
     result = dict(base_interval)
-    if not result["feasible"]:
-        return result
     for pose, links in unloaded.items():
         for link, corners in links.items():
             for corner, bias in corners.items():
-                slope = unit_load[pose][link][corner]
-                if slope == 0:
-                    if not -compression <= bias <= tension:
-                        return dict(feasible=False, min_payload_kg=None, max_payload_kg=None,
-                                    reason="Payload-independent root normal stress exceeds its limit", pose=pose,
-                                    stress_witness=dict(link=link, corner=corner, signed_stress_pa=bias,
-                                        stress_side="compression" if bias < 0 else "tension",
-                                        allowable_pa=compression if bias < 0 else tension))
-                    continue
-                roots = sorted((((-compression-bias)/slope, "compression", compression),
-                                ((tension-bias)/slope, "tension", tension)))
-                for field, (mass, mode, allowable) in zip(("min", "max"), roots):
-                    key = field + "_payload_kg"
-                    previous = result[key]
-                    tighter = mass > previous if field == "min" else previous is None or mass < previous
-                    if tighter:
-                        result.update({key: mass, field+"_constraint": "root_normal_stress", field+"_pose": pose,
-                                       field+"_corner": dict(link=link, corner=corner, bias_pa=bias,
-                                                             slope_pa_per_kg=slope, signed_stress_pa=bias+mass*slope,
-                                                             stress_side=mode, allowable_pa=allowable)})
-                if result["max_payload_kg"] is not None and result["min_payload_kg"] > result["max_payload_kg"]:
-                    return dict(feasible=False, min_payload_kg=None, max_payload_kg=None,
-                                reason="Root normal stress and other payload intervals do not overlap", pose=pose,
-                                stress_witness=dict(link=link,corner=corner,bias_pa=bias,slope_pa_per_kg=slope,
-                                    conflicting_min_kg=result["min_payload_kg"],conflicting_max_kg=result["max_payload_kg"]))
+                if not result["feasible"]:
+                    return result
+                _clip_signed_stress(result,bias,unit_load[pose][link][corner],compression,tension,pose,
+                                    dict(link=link,corner=corner),"root_normal_stress",("compression","tension"))
+    return result
+
+
+def torsional_shear_payload_interval(base_interval, unloaded, unit_load, limit_pa):
+    """Intersect both signed wall shear limits for each closed tube and sampled pose."""
+    if not math.isfinite(limit_pa) or limit_pa < 0:
+        raise ValueError("Torsional shear limit must be finite and nonnegative")
+    result = dict(base_interval)
+    for pose, case in unloaded.items():
+        for link, tube in case["tubes"].items():
+            if not result["feasible"]:
+                return result
+            _clip_signed_stress(result,tube["shear_stress_pa"],unit_load[pose]["tubes"][link]["shear_stress_pa"],
+                                limit_pa,limit_pa,pose,dict(link=link),"tube_torsional_shear",("negative","positive"))
     return result
 
 

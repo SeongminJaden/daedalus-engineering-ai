@@ -6138,3 +6138,13 @@ contact-loss boundary. All twelve per-proxy intervals were checked using
 force balance immediately inside and outside both endpoints. WEB showed
 11 New reports, no replies and 52 credits. No new submission.
 [Support coordinates and boundaries](pai-2-compression.md#support-placement-at-first-loss-of-contact).
+
+### Robot design · signed wall shear under opposing eccentric loads
+
+On the nominal horizontal arm, a 1 kg tool offset +100 mm in tool-local Z
+and an added payload offset −100 mm produce opposing torques. Under an
+illustrative ±1 kPa wall shear limit, the allowable payload is 0.975233
+to 1.024767 kg. At the forearm both bounds are active with opposite shear
+signs. This example uses a 10 mm axial-plus-bending displacement limit and
+100 N·m joint ratings. It illustrates cancellation under static gravity.
+[Wall tolerance example and calculation](../../core/assembly/README.md#signed-torsional-wall-shear-over-a-payload-interval).
