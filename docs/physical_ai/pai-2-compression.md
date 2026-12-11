@@ -177,3 +177,24 @@ lowered its three samples by 5.000 mm and left all other samples unchanged.
 To reproduce, run `python scripts/measure_workcell_roller_support.py MANIFEST SOURCE.glb DECODED.glb`.
 The [paired measurements](workcell-400-roller-support.json) retain the
 source X coordinates, station heights and both input hashes.
+
+### Roller axle sections in WEB job 400
+
+The conveyor source has 24 rollers and 48 cylindrical pins joining their
+ends to the rails. Each pin spans 5 mm along Z and is 12 mm in diameter.
+All roller bodies remained visible at the conveyor midspan. To check the
+links to the rails separately, we took three sections through each bank of
+pins, at 1.0, 2.5 and 4.0 mm from the roller ends. At every station the
+source contained 24 projected intervals per bank. The returned GLB contained
+zero on the positive-Z side and four on the negative-Z side, at roller
+indices 12, 13, 17 and 23 (zero-based). The separately decoded export gave
+the same index sets. Deleting only pin 7 from the source positive-Z bank
+removed exactly that interval in the central section.
+
+These observations locate missing surface traces at 44 of 48 expected
+support positions. They do not measure load transfer or determine whether
+the exporter merged, removed or relocated specific source nodes.
+Reproduce each station with `python -m core.section_clearance FILE.glb --plane z --at STATION --project x --window -.025 1.175 .765 .795`.
+The [station record](workcell-web-400-pins.json) includes all intervals and
+three file digests. This analysis used the archived WEB job. Manual issue
+submission and organizer response remain unconfirmed.
