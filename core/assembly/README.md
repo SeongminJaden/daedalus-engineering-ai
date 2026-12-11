@@ -420,3 +420,34 @@ example, a signed response of 2 − m mm along one axis meets a 1 mm
 tolerance from 1 through 3 kg. A null maximum denotes an unbounded
 interval when feasible. The calculation uses the supplied spring rates
 and sampled poses throughout.
+
+### Output torque during a timed move
+
+Move a 3 kg point mass at the tool origin by rotating the shoulder
+from −0.4 to +0.4 rad. The other five joints hold their commanded angles.
+A quintic time law gives zero velocity and acceleration at both ends.
+
+```bash
+python -m projects.manipulator.motion_torque \
+  --start-rad 0 -.4 0 0 0 0 --end-rad 0 .4 0 0 0 0 \
+  --duration-s .7 --payload-kg 3 --samples 21 --margin 1.3 \
+  --limits-nm 10 32 21 5 8 5
+```
+
+| Joint | Output rating (N·m) | Holding peak (N·m) | Moving peak, 0.7 s (N·m) | Moving peak, 1.4 s (N·m) |
+| --- | ---: | ---: | ---: | ---: |
+| Shoulder | 32 | 27.56 | 40.71 | 29.81 |
+| Elbow | 21 | 17.49 | 26.20 | 19.01 |
+| Wrist pitch | 8 | 6.42 | 9.70 | 7.00 |
+
+All peaks include the 1.3 margin. The 0.7 s motion overloads three joints
+at the sampled peaks, while the 1.4 s motion passes all six ratings.
+The tool acceleration includes both tangential and centripetal terms,
+and the payload reaction enters the arm's inverse dynamics as
+`m(g − a)`. Holding torques use the same poses and payload under gravity.
+Moving RMS torque is unscaled and covers just the specified move.
+
+These are sampled rigid-body estimates. At 81 samples the 0.7 s
+shoulder peak rises from 40.71 to 40.85 N·m. The model omits gearbox
+losses, reflected rotor inertia, friction, payload rotational inertia
+and compliance. Motor thermal duty and joint speed require separate checks.
