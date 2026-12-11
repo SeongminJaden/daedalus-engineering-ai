@@ -4143,3 +4143,35 @@ shared radius from 10 to 9 mm. A notch left a 10 mm convex bound but only
 byte for byte. No new WEB run was needed. All nine reports remained New
 without replies and the balance stayed at 61 credits. Next evaluate the
 five unresolved locations with a bounded search on the original segments.
+
+## Straight gauge at 19.6 mm diameter in job 400 — 2026-12-11 KST
+
+At the three sampled heights, all 36 source bushings admitted a 9.8 mm
+radius gauge. Of the 36 exported bushings, 10 admitted it and 26 excluded
+it under lateral translation. The five previously unresolved locations
+required 61 box evaluations in total. [Per-location outcomes and search
+witnesses](workcell-web-400-gauge.json) use zero-based source manifest order.
+
+For each remaining location, the search intersected the profile bounding
+boxes after shrinking them inward by the gauge radius. It bisected each
+candidate box along its longer axis. Boundary distance at the midpoint
+plus the half-diagonal bounds attainable clearance throughout the box,
+since distance to a fixed set of segments is 1-Lipschitz. An admitted
+position also had to pass the interior and segment checks on all six rings.
+We allowed 4,096 boxes per location and a numerical margin of 1e-9 mm.
+
+| Bushing index | Boxes visited | Result |
+| ---: | ---: | --- |
+| 8 | 39 | Admitted at XZ offset (+0.038705, +0.023145) mm with 9.809142 mm clearance radius |
+| 26 | 3 | Excluded |
+| 32 | 7 | Excluded |
+| 33 | 5 | Excluded |
+| 35 | 7 | Excluded |
+
+Run `python scripts/measure_workcell_bores.py FILE.glb cell/manifest.json --gauge-mm 9.8`.
+An independent notched polygon admitted a 7.5 mm radius, excluded 9 mm and
+returned unresolved when the 7.5 mm search was limited to one box.
+These results apply to parallel axes and sampled heights. To test the
+admitted positions through the full bore, check the saved witness axes
+against faces between the three section planes. The archived WEB result
+supplied all inputs. This calculation used no additional credits.

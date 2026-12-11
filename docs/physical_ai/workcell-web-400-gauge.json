@@ -1,0 +1,159 @@
+{
+  "job": 400,
+  "heights_m": [
+    0.749,
+    0.766,
+    0.784
+  ],
+  "gauge_radius_mm": 9.8,
+  "max_boxes_per_bushing": 4096,
+  "decision_margin_mm": 1e-09,
+  "index_basis": "Zero-based rows in source manifest anchors.bushing.bounds_centers_m",
+  "source": {
+    "sha256": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+    "counts": {
+      "admitted": 36
+    },
+    "outcomes": [
+      "admitted",
+      "admitted",
+      "admitted",
+      "admitted",
+      "admitted",
+      "admitted",
+      "admitted",
+      "admitted",
+      "admitted",
+      "admitted",
+      "admitted",
+      "admitted",
+      "admitted",
+      "admitted",
+      "admitted",
+      "admitted",
+      "admitted",
+      "admitted",
+      "admitted",
+      "admitted",
+      "admitted",
+      "admitted",
+      "admitted",
+      "admitted",
+      "admitted",
+      "admitted",
+      "admitted",
+      "admitted",
+      "admitted",
+      "admitted",
+      "admitted",
+      "admitted",
+      "admitted",
+      "admitted",
+      "admitted",
+      "admitted"
+    ],
+    "searched": []
+  },
+  "export": {
+    "sha256": "89ed5d99dfe970c26dd88b38ea7765fd3dc024348ec39515360fcddfe9d5b7b1",
+    "counts": {
+      "admitted": 10,
+      "excluded": 26
+    },
+    "outcomes": [
+      "admitted",
+      "excluded",
+      "excluded",
+      "excluded",
+      "admitted",
+      "admitted",
+      "admitted",
+      "excluded",
+      "admitted",
+      "admitted",
+      "admitted",
+      "excluded",
+      "excluded",
+      "admitted",
+      "excluded",
+      "excluded",
+      "excluded",
+      "admitted",
+      "excluded",
+      "admitted",
+      "excluded",
+      "excluded",
+      "excluded",
+      "excluded",
+      "excluded",
+      "excluded",
+      "excluded",
+      "excluded",
+      "excluded",
+      "excluded",
+      "excluded",
+      "excluded",
+      "excluded",
+      "excluded",
+      "excluded",
+      "excluded"
+    ],
+    "searched": [
+      {
+        "index": 8,
+        "outcome": "admitted",
+        "boxes": 39,
+        "witness_offset_xz_mm": [
+          0.03870486771194959,
+          0.02314479114894569
+        ],
+        "achieved_mm": 9.809141971965007,
+        "upper_mm": 9.810836134562177
+      },
+      {
+        "index": 26,
+        "outcome": "excluded",
+        "boxes": 3,
+        "witness_offset_xz_mm": [
+          0.0032911822131193257,
+          0.0029194323012739563
+        ],
+        "achieved_mm": 9.705927357346534,
+        "upper_mm": 9.87483788712672
+      },
+      {
+        "index": 32,
+        "outcome": "excluded",
+        "boxes": 7,
+        "witness_offset_xz_mm": [
+          0.07702368944217942,
+          -0.08115928090596204
+        ],
+        "achieved_mm": 9.692055693287884,
+        "upper_mm": 9.878531249246102
+      },
+      {
+        "index": 33,
+        "outcome": "excluded",
+        "boxes": 5,
+        "witness_offset_xz_mm": [
+          0.0,
+          0.0
+        ],
+        "achieved_mm": 9.677344517822004,
+        "upper_mm": 9.833301972396317
+      },
+      {
+        "index": 35,
+        "outcome": "excluded",
+        "boxes": 7,
+        "witness_offset_xz_mm": [
+          0.0,
+          0.0
+        ],
+        "achieved_mm": 9.704253166010538,
+        "upper_mm": 9.842837278317681
+      }
+    ]
+  }
+}
