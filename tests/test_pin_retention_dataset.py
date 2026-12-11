@@ -114,3 +114,23 @@ def test_position_and_height_bounds_withhold_ambiguous_sites():
     image[14:18, 31:33] -= .0001
     assert crown_height_mm(image) == pytest.approx(.2)
     assert classify_interval(1., 1., 1., 0.) == "absent"
+
+
+def test_relief_fallback_agrees_on_workcell_but_fails_high_backing_control():
+    from scripts.check_pin_inspection_fallback import compare, reconcile
+
+    archived = json.loads((DATA / "workcell-web-400-pin-fallback.json").read_text())
+    control = archived.pop("isolated_control")
+    assert compare(.1) == archived
+    expected = ["present" if json.loads(line)["retained_at_three_sections"] else "absent"
+                for line in (DATA / "workcell-web-400-pin-retention.jsonl").read_text().splitlines()]
+    assert [w["resolved"] for w in archived["windows"]] == [0, 0, 4, 27, 27]
+    assert all(w["combined"] == expected for w in archived["windows"])
+    for row in control["intact_source_controls"]:
+        decision = reconcile(row["crown"], row["relief"])
+        assert decision == row["combined"]
+        if row["backing_mm"] == 740:
+            assert decision == "present"
+        else:
+            assert decision == ("conflict" if row["max_abs_xz_px"] == 0 else "absent")
+    assert reconcile("indeterminate", "indeterminate") == "indeterminate"

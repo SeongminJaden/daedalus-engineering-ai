@@ -212,6 +212,30 @@ camera specification. Subpixel shifts and missing depth fall outside it.
 Run `python -m scripts.evaluate_crown_registration --height-error-mm .1`
 for the ordered site IDs, score extrema and per-site decisions.
 
+#### A second measurement can resolve a pin call incorrectly
+
+On job 400, we compared the crown decision with the 16 × 32 relief
+window at the same site. Both scores used their own source-calibrated
+thresholds and the same bounded position and pixel errors. The relief
+score is a difference of two percentiles, so ±0.10 mm pixel error widens
+its score bounds by ±0.20 mm. We retained a definite crown decision when
+the second test agreed or abstained, used relief for an indeterminate
+crown, and flagged opposite definite calls as conflicts.
+
+With ±4 mm transverse and ±3 mm axial uncertainty on the 0.5 mm lattice,
+relief resolved all 27 crown abstentions. All 48 combined decisions agreed
+with the workcell section labels. On **two intact job 405 source pins**,
+the same rule exposed a failure. At 740 mm backing height it correctly
+reported both pins even at ±4 mm uncertainty on both axes. At 775 mm it
+flagged both nominal sites as conflicts; allowing ±4 mm changed both calls
+to *absent*. The crown became indeterminate while the background-sensitive
+relief score stayed below threshold. Agreement on job 400 alone gives no
+basis for using this fallback on a fixture with unknown backing height.
+
+[Archived decisions, source hashes and controls](workcell-web-400-pin-fallback.json).
+Run `python -m scripts.check_pin_inspection_fallback` for job 400. Add
+`--isolated-control DIRECTORY` for the two job 405 source-site controls.
+
 ## Initial sampling budget
 
 - Thirteen families × five parameter sets = **65 unique CAD assets**.

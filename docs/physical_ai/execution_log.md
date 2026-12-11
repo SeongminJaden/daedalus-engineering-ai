@@ -5804,3 +5804,24 @@ With 0.87 N·m available at the motor, an assumed blocked torque factor of
 N·m required at the motor. At the same joint speed this ratio requires 2%
 more motor speed than the 50:1 case. The search models static demand only.
 [Example and governing load](../../core/assembly/README.md#reduction-ratio-required-by-each-stock-pair).
+
+### Jobs 400 and 405 · adverse control for a second inspection measurement
+
+At ±4 mm transverse and ±3 mm axial uncertainty with ±0.10 mm height
+error, the 16 × 32 relief statistic resolved 27 crown abstentions and all
+48 outputs agreed with the workcell labels. On two known intact isolated
+pins above a 775 mm backing, the combined rule flagged a conflict at exact
+alignment but called both absent under ±4 mm uncertainty. The 740 mm
+backing gave two correct positive calls in both conditions. This failure
+belongs to the inspection rule. No service retest or new issue submission.
+My Page displayed eleven New reports, eleven empty replies and 52 credits.
+[Reproduction and negative transfer result](dataset.md#a-second-measurement-can-resolve-a-pin-call-incorrectly).
+
+### Robot design · speed ceiling bounds the allowable shoulder reduction
+
+A 2 rad/s joint requirement and 101 rad/s motor ceiling cap the shoulder
+reduction at 50.5:1. For 4/4 mm stock, the holding torque requirement sets
+a minimum magnitude of 50.36526812315391:1. At 50.5:1, all four candidates
+pass and the minimum-displacement objective selects 4/4 mm. At 51:1, the
+required 102 rad/s exceeds the speed limit for every candidate. This screens
+standstill torque and kinematic speed separately. [CLI and comparison](../../core/assembly/README.md#kinematic-speed-limit-on-reduction-ratio).

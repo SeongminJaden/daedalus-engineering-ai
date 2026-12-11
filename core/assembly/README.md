@@ -1761,3 +1761,29 @@ pairs now qualify, and the displacement objective selects 4/4 mm. Its required
 motor torque falls to 0.859172 N·m. At equal output speed the motor must turn
 2% faster at 51:1 than at 50:1. The example holds the blocked torque factor
 fixed; a different gearhead requires its own factor and speed rating.
+
+#### Kinematic speed limit on reduction ratio
+
+Add `--drive-speed-rad-s j2_shoulder 2 101` to the 0.87 N·m example to
+require 2 rad/s joint output with a 101 rad/s motor speed ceiling. Shaft
+speed scales with the absolute reduction. The resulting upper bound is
+101 / 2 = 50.5. A gear transmission factor applies only to the torque check.
+The 4/4 mm candidate's viable ratio interval runs from 50.36526812315391
+through 50.5, inclusive. Run the command with each shoulder ratio below.
+
+| Ratio | Required motor speed (rad/s) | 4/4 mm outcome | Common-stock result |
+| ---: | ---: | --- | --- |
+| 50 | 100 | Exceeds standstill torque | 4/3 mm selected |
+| 50.5 | 101 | Passes both checks | 4/4 mm selected |
+| 51 | 102 | Exceeds motor speed | No stock qualifies |
+
+A 100 rad/s speed ceiling reduces the upper bound to 50 and closes the
+interval for 4/4 mm stock. The candidate report records the interval and
+lists speed failures for the configured ratio. Its torque witnesses remain
+associated with the individual load scenarios. A zero required output speed
+leaves the upper bound open. Speed screening also works without a supplied
+motor torque rating, in which case the lower bound is the modeled 1:1 floor.
+
+These calculations test holding torque at rest and kinematic speed as separate
+requirements. Evaluating torque available at operating speed requires the
+motor torque–speed curve and the moving load.

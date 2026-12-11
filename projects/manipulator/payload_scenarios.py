@@ -4,6 +4,7 @@ from fractions import Fraction
 import argparse
 import json
 import math
+import sys
 
 from .arm import build_arm
 from .payload import load_waypoints
@@ -100,6 +101,28 @@ def _rated_drives(rows, drives):
     return ratings
 
 
+def _drive_speed_checks(rows, drives):
+    checks = {}
+    for joint, joint_speed, motor_limit in rows or ():
+        joint_speed, motor_limit = float(joint_speed), float(motor_limit)
+        if (joint not in drives or joint in checks or not math.isfinite(joint_speed) or joint_speed < 0
+                or not math.isfinite(motor_limit) or motor_limit <= 0):
+            raise ValueError("Each speed check needs a distinct modeled drive, finite nonnegative joint speed and positive finite motor limit")
+        ratio = abs(drives[joint][0])
+        upper = None
+        if joint_speed:
+            bound = Fraction(motor_limit) / Fraction(joint_speed)
+            upper = float(min(bound, sys.float_info.max))
+            if upper > bound:
+                upper = math.nextafter(upper, 0)
+        demand = joint_speed * ratio
+        checks[joint] = dict(required_joint_rad_s=joint_speed, motor_limit_rad_s=motor_limit,
+                             required_motor_rad_s=demand if math.isfinite(demand) else None,
+                             configured_abs_ratio=ratio, maximum_abs_ratio=upper,
+                             passes=upper is None or ratio <= upper)
+    return checks
+
+
 def _minimum_reduction(required_nm, rating_nm, factor):
     # Evaluate products exactly, including subnormals. Round upward so the
     # reported ratio can be reused directly with the forward floating-point model.
@@ -147,12 +170,14 @@ def _motor_envelope(envelope, drives, ratings):
     return dict(unit="N m", torque_margin=envelope["torque_margin"], joints=motors)
 
 
-def compare_scenarios(scenarios, *, export_directory=None, static_drives=None, motor_standstill_ratings=None, **options):
+def compare_scenarios(scenarios, *, export_directory=None, static_drives=None, motor_standstill_ratings=None,
+                      motor_speed_checks=None, **options):
     """Select one common geometry for a sequence of (name, tool-local XYZ) load cases."""
     if not 1 <= len(scenarios) <= 8:
         raise ValueError("Specify 1 to 8 named payload CoM scenarios")
     drives = _static_drives(static_drives)
     ratings = _rated_drives(motor_standstill_ratings, drives)
+    speeds = _drive_speed_checks(motor_speed_checks, drives)
     if ratings:
         options["report_holding_torques"] = True
     centers = {}
@@ -198,7 +223,19 @@ def compare_scenarios(scenarios, *, export_directory=None, static_drives=None, m
                 item.update(worst_displacement_m=point["worst_displacement_m"],
                             displacement_witness=dict(scenario=name, payload_com_m=xyz, **point["witness"]))
     objective = report["selection_objective"]
-    common = [row for row in candidates.values() if not row["failed_scenarios"]]
+    failed_speeds = [joint for joint, check in speeds.items() if not check["passes"]]
+    if speeds:
+        for row in candidates.values():
+            row["failed_drive_speeds"] = failed_speeds
+            intervals = {}
+            for joint, speed in speeds.items():
+                lower = row.get("minimum_reductions", {}).get(joint, {}).get("minimum_abs_ratio", 1.)
+                upper = speed["maximum_abs_ratio"]
+                intervals[joint] = dict(minimum_abs_ratio=lower, maximum_abs_ratio=upper,
+                                        feasible=lower is not None and (upper is None or lower <= upper))
+            row["reduction_intervals"] = intervals
+    common = [row for row in candidates.values() if not row["failed_scenarios"]
+              and not failed_speeds]
 
     def rank(row):
         group = (row["arm_link_mass_kg"], row["upper_wall_m"], row["forearm_wall_m"])
@@ -216,6 +253,8 @@ def compare_scenarios(scenarios, *, export_directory=None, static_drives=None, m
         scope["rated_static_drives"] = {joint:dict(signed_reduction=drives[joint][0],
                 static_torque_factor=drives[joint][1], continuous_standstill_rating_nm=rating)
                 for joint, rating in ratings.items()}
+    if speeds:
+        scope["drive_speed_checks"] = speeds
     result = dict(scenarios=centers, scope=scope, selected=selected, common_count=len(common),
                   candidates=list(candidates.values()))
     if selected is not None:
@@ -239,6 +278,8 @@ def compare_scenarios(scenarios, *, export_directory=None, static_drives=None, m
                        holding_torque_envelope=selected["holding_torque_envelope"],
                        worst_displacement_m=selected["worst_displacement_m"],
                        displacement_witness=selected["displacement_witness"]))
+        if speeds:
+            handoff["scenario_qualification"]["reduction_intervals"] = selected["reduction_intervals"]
         if ratings:
             handoff["scenario_qualification"]["minimum_reductions"] = selected["minimum_reductions"]
         if drives:
@@ -261,6 +302,9 @@ if __name__ == "__main__":
                         help="Estimate motor shaft torque at standstill for this joint; repeat per modeled drive")
     parser.add_argument("--motor-standstill-rating-nm", dest="motor_standstill_ratings", action="append", nargs=2,
                         metavar=("JOINT", "NM"), help="Continuous motor holding torque for a modeled drive; gates selection")
+    parser.add_argument("--drive-speed-rad-s", dest="motor_speed_checks", action="append", nargs=3,
+                        metavar=("JOINT", "REQUIRED_JOINT_SPEED", "MOTOR_LIMIT"),
+                        help="Screen the modeled ratio against the required joint speed and motor speed limit (rad/s)")
     parser.add_argument("--export-selected", metavar="NEW_DIR",
                         help="Write STEP, URDF and qualification for the stock common to every scenario")
     args = parser.parse_args()

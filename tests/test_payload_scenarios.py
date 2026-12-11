@@ -267,3 +267,38 @@ def test_ratio_float_rounding_and_unrepresentable_bound():
         bound = max(1, Fraction(torque)/(Fraction(rating)*Fraction(factor)))
         assert Fraction(ratio) >= bound and torque/(ratio*factor) <= rating
     assert _minimum_reduction(1.,5e-324,5e-324) is None
+
+
+def test_gear_speed_ceiling_and_combined_static_interval():
+    joint = "j2_shoulder"
+    opts = OPTIONS | dict(upper_walls_m=[.004], forearm_walls_m=[.004], stress_limit_pa=2e6,
+                          tool_limit_m=80e-6, required_reserve_kg=.2, motor_standstill_ratings=[(joint,.87)],
+                          motor_speed_checks=[(joint,2.,101.)])
+    cases = [("forward",[.04,0,.02])]
+    for ratio, torque_ok, speed_ok in [(-50,False,True), (-50.5,True,True), (-51,True,False)]:
+        r = compare_scenarios(cases, **opts, static_drives=[(joint,ratio,.8)])
+        c = r["candidates"][0]
+        interval = c["reduction_intervals"][joint]
+        assert interval["minimum_abs_ratio"] == pytest.approx(50.36526812315391)
+        assert interval["maximum_abs_ratio"] == 50.5 and interval["feasible"]
+        check = r["scope"]["drive_speed_checks"][joint]
+        assert check["passes"] == speed_ok and check["required_motor_rad_s"] == abs(ratio)*2.
+        assert c["failed_drive_speeds"] == ([] if speed_ok else [joint])
+        assert (not c["failed_scenarios"]) == torque_ok
+        assert bool(r["selected"]) == (torque_ok and speed_ok)
+    r = compare_scenarios(cases, **(opts | dict(motor_speed_checks=[(joint,2.,100.)])), static_drives=[(joint,50,.8)])
+    assert not r["candidates"][0]["reduction_intervals"][joint]["feasible"]
+
+
+def test_speed_only_bounds_zero_speed_and_validation():
+    from projects.manipulator.payload_scenarios import _drive_speed_checks
+    joint = "j2_shoulder"
+    drives = {joint:(-50.,.8)}
+    assert _drive_speed_checks([(joint,0,1)],drives)[joint]["maximum_abs_ratio"] is None
+    check = _drive_speed_checks([(joint,2.,math.nextafter(100.,0))],drives)[joint]
+    assert not check["passes"] and check["maximum_abs_ratio"] < 50
+    for rows in [[(joint,-1,1)], [(joint,1,0)], [(joint,1,float("inf"))], [("bad",1,2)], [(joint,1,1)]*2]:
+        with pytest.raises(ValueError,match="speed"):
+            _drive_speed_checks(rows,drives)
+    result = compare_scenarios(CASES, **OPTIONS, static_drives=[(joint,50,.8)], motor_speed_checks=[(joint,2.,101.)])
+    assert result["selected"]["reduction_intervals"][joint] == dict(minimum_abs_ratio=1., maximum_abs_ratio=50.5, feasible=True)
