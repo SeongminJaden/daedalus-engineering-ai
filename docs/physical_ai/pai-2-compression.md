@@ -711,3 +711,10 @@ The source had no feasible contact; the returned mesh met the footprint at
 The command verifies both input hashes and compares the result to the archived
 height within 0.00001 mm. Agreement checks the geometric computation on these
 two meshes; it does not establish physical accuracy at that scale.
+
+Add `--all-poses` to check all four bins for both archived yaw limits and all
+eight signed error combinations. The independent solver agreed on all 128
+source/export comparisons: 110 clear approaches and 18 contacts. Each of the
+18 first-contact heights agreed within 0.00001 mm. All 18 were in the
+returned mesh at the larger yaw limit. These are deterministic fixture poses,
+so their frequency does not estimate the probability of a robot collision.

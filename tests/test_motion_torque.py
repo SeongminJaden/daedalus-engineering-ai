@@ -533,3 +533,33 @@ def test_motion_cycle_can_fail_only_the_braking_envelope():
     assert hit["spare_nm"] == pytest.approx(-.128577773)
     with pytest.raises(ValueError, match="Braking curve"):
         motion_screen(**opts, braking_curves=[("j3_elbow",1.,.5)])
+
+
+@pytest.mark.parametrize("ratio", [-5., 5.])
+def test_directional_efficiency_respects_shaft_power_balance_and_ideal_hold(ratio):
+    from projects.manipulator.motion_torque import _motor_curve_leg
+    for tau, vel, mode, expected_input_w in [(10., 2., "driving", 25.), (-10., 2., "braking", -14.),
+                                             (10., -2., "braking", -14.), (-10., -2., "driving", 25.),
+                                             (-10., 0., "holding", 0.)]:
+        args = (np.array([tau]), np.array([vel]), np.array([0.]), ratio, 100., 100., 50., 1.)
+        hit = _motor_curve_leg(*args, efficiencies=(.8,.7))
+        assert hit["operating_mode"] == mode
+        motor_w = hit["motor_torque_nm"] * hit["motor_speed_rad_s"]
+        assert motor_w == pytest.approx(expected_input_w)
+        assert motor_w - tau*vel >= 0
+        if not vel:
+            assert hit["motor_torque_nm"] == tau/ratio
+        assert _motor_curve_leg(*args) == _motor_curve_leg(*args, efficiencies=(1.,1.))
+
+
+def test_transmission_efficiency_modifies_motor_curve_and_cycle_verdict():
+    opts = dict(start_rad=[0]*6, end_rad=[0,.5,0,0,0,0], duration_s=.8,
+                return_duration_s=1.6, limits_nm=[1000]*6, payload_kg=3., samples=9,
+                motor_curves=[("j2_shoulder",-50,1.5,80,1.)], braking_curves=[("j2_shoulder",.6,.1)])
+    assert not motion_screen(**opts)["cycle"]["passes"]
+    r = motion_screen(**opts, transmission_efficiencies=[("j2_shoulder",.8,.7)])
+    curve = r["joints"]["j2_shoulder"]["motor_curve"]
+    assert r["cycle"]["passes"] and curve["returning"]["spare_nm"] == pytest.approx(.04171579662)
+    assert curve["outbound"]["required_nm"] == pytest.approx(.7909112595)
+    with pytest.raises(ValueError, match="Transmission efficiency"):
+        motion_screen(**opts, transmission_efficiencies=[("j2_shoulder",1.01,1.)])

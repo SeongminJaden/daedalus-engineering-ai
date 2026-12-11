@@ -2659,3 +2659,34 @@ into the return, shaft speed is **+25.749 rad/s** and physical torque is
 the braking curve permits **0.43907 N·m**. The deficit is **0.12858 N·m**.
 The sign of shaft power identifies mechanical energy absorption. Electrical
 recovery depends on the drive, bus and energy storage architecture.
+
+#### Mechanical transmission losses in the motor curve screen
+
+`--transmission-efficiency JOINT MOTOR_TO_OUTPUT OUTPUT_TO_MOTOR` assigns
+separate moving efficiencies in (0, 1] to a joint with a motor curve.
+For signed reduction r, motor speed is r times joint speed. Under positive
+joint shaft power, motor torque equals joint torque divided by r and by the
+motor-to-output efficiency. Under negative power it equals joint torque
+times the output-to-motor efficiency divided by r. Consequently the input
+shaft supplies more power than the output delivers in either direction.
+The two efficiencies default to one. At zero speed this model explicitly
+assumes ideal holding torque transfer; a moving efficiency gives no
+standstill loss measurement.
+
+```sh
+python -m projects.manipulator.motion_torque \
+  --start-rad 0 0 0 0 0 0 --end-rad 0 .5 0 0 0 0 \
+  --limits-nm 1000 1000 1000 1000 1000 1000 \
+  --duration-s .8 --return-duration-s 1.6 --payload-kg 3 --samples 9 \
+  --motor-curve j2_shoulder -50 1.5 80 1 --motor-braking-curve j2_shoulder .6 .1 \
+  --transmission-efficiency j2_shoulder .8 .7 |
+  python -c 'import json,sys; r=json.load(sys.stdin); print(r["joints"]["j2_shoulder"]["motor_curve"], r["cycle"]["passes"])'
+```
+
+At the outbound governing sample, a driving efficiency of 0.8 raises
+the required motor torque from 0.63273 to **0.79091 N·m**. On return,
+a backdriving efficiency of 0.7 reduces required motor braking torque from
+0.56765 to **0.39735 N·m**, leaving **0.04172 N·m** of headroom. Both sampled
+legs now pass the supplied curves. The reduction in absorbed motor power
+represents mechanical transmission loss. Gearbox thermal capacity and
+electrical recovery would require additional models.

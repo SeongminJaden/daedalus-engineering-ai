@@ -6433,3 +6433,22 @@ the specified braking curve the return at 1.0 s needs 0.56765 N·m including
 margin, against 0.43907 N·m available. The forward leg retains 0.54541 N·m
 of headroom. These are sampled mechanical ratings; recovered electrical
 energy is outside the calculation.
+
+### WEB job 400 · contact-height verification across all archived poses
+
+Extended the independent barycentric replay from one contact to all 128
+signed pose/geometry comparisons. The two methods agreed on 110 clear
+approaches and 18 collisions and matched every contact height within
+0.00001 mm. The dashboard showed eleven New reports, no replies and 52
+credits. No new service run was submitted.
+[Verification command](pai-2-compression.md#sensitivity-to-tool-yaw-at-the-calibrated-datum).
+
+### Robot design · directional gearbox efficiency under a return load
+
+At the governing outbound sample the 3 kg shoulder needs 0.79091 N·m
+including margin at 80% forward efficiency, up from 0.63273 N·m in the
+ideal model. With 70% backdriving efficiency the return requires 0.39735
+N·m at the motor, leaving 0.04172 N·m of braking headroom. Power lost in
+the transmission reduces the torque reaching the motor during backdrive.
+The model uses ideal holding transfer at zero speed and does not qualify
+the gearbox thermally.

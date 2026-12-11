@@ -151,11 +151,14 @@ def _peak_probes(torques):
     return sites
 
 
-def _motor_curve_leg(torque, velocity, times, ratio, zero_nm, max_speed, end_nm, margin, braking=None):
-    """Evaluate motor ratings at synchronous speed and torque through an ideal gearbox."""
+def _motor_curve_leg(torque, velocity, times, ratio, zero_nm, max_speed, end_nm, margin, braking=None, efficiencies=(1., 1.)):
+    """Map synchronized output loads to shaft demand with directional moving efficiency."""
     speed = ratio * velocity
     motor_torque = torque / ratio
     absorbing = ((speed < 0) & (motor_torque > 0)) | ((speed > 0) & (motor_torque < 0))
+    driving_eta, backdriving_eta = efficiencies
+    motor_torque[absorbing] *= backdriving_eta
+    motor_torque[(speed != 0) & ~absorbing] /= driving_eta
     demand = margin * np.abs(motor_torque)
     if not np.isfinite(speed).all() or not np.isfinite(demand).all():
         raise ValueError("Nonfinite motor speed or torque")
@@ -174,7 +177,7 @@ def _motor_curve_leg(torque, velocity, times, ratio, zero_nm, max_speed, end_nm,
         reason = "within_curve" if spare >= 0 else "torque_exceeds_curve"
     mode = "holding" if speed[i] == 0 else "braking" if absorbing[i] else "unloaded" if motor_torque[i] == 0 else "driving"
     return dict(passes=reason == "within_curve", status=reason, operating_mode=mode, time_s=float(times[i]),
-                motor_speed_rad_s=float(speed[i]), motor_torque_nm=float(torque[i]/ratio),
+                motor_speed_rad_s=float(speed[i]), motor_torque_nm=float(motor_torque[i]),
                 required_nm=float(demand[i]), available_nm=available, spare_nm=spare)
 
 
@@ -183,7 +186,7 @@ def motion_screen(start_rad, end_rad, duration_s, limits_nm, payload_kg=3.,
                   continuous_limits_nm=None, endpoint_dwells_s=(0., 0.), return_payload_kg=None,
                   return_duration_s=None, section_overrides=None, refine_peaks=False,
                   driving_power_limit_w=None, braking_power_limit_w=None, acceleration_limits_rad_s2=None,
-                  jerk_limits_rad_s3=None, motor_curves=None, braking_curves=None):
+                  jerk_limits_rad_s3=None, motor_curves=None, braking_curves=None, transmission_efficiencies=None):
     """Screen the reference arm, optionally comparing a second tube design on the same move."""
     sections = starting_sections()
     baseline_arm = build_arm(sections)
@@ -193,7 +196,7 @@ def motion_screen(start_rad, end_rad, duration_s, limits_nm, payload_kg=3.,
                    return_payload_kg=return_payload_kg, return_duration_s=return_duration_s, refine_peaks=refine_peaks,
                    driving_power_limit_w=driving_power_limit_w, braking_power_limit_w=braking_power_limit_w,
                    acceleration_limits_rad_s2=acceleration_limits_rad_s2, jerk_limits_rad_s3=jerk_limits_rad_s3,
-                   motor_curves=motor_curves, braking_curves=braking_curves)
+                   motor_curves=motor_curves, braking_curves=braking_curves, transmission_efficiencies=transmission_efficiencies)
     if section_overrides is None:
         return _evaluate_motion(baseline_arm, **options)
     changes = _section_changes(sections, section_overrides)
@@ -214,7 +217,7 @@ def motion_screen(start_rad, end_rad, duration_s, limits_nm, payload_kg=3.,
 def _evaluate_motion(arm, start_rad, end_rad, duration_s, limits_nm, payload_kg, margin, samples,
                      speed_limits_rad_s, continuous_limits_nm, endpoint_dwells_s, return_payload_kg,
                      return_duration_s, refine_peaks, driving_power_limit_w, braking_power_limit_w,
-                     acceleration_limits_rad_s2, jerk_limits_rad_s3, motor_curves, braking_curves):
+                     acceleration_limits_rad_s2, jerk_limits_rad_s3, motor_curves, braking_curves, transmission_efficiencies):
     """Sample a quintic time law with zero endpoint velocity and acceleration."""
     start, end, limits = [np.asarray(x, dtype=float) for x in (start_rad, end_rad, limits_nm)]
     if any(v.shape != (arm.dof,) or not np.isfinite(v).all() for v in (start, end, limits)):
@@ -279,6 +282,12 @@ def _evaluate_motion(arm, start_rad, end_rad, duration_s, limits_nm, payload_kg,
                 or not 0 <= end_nm <= zero_nm):
             raise ValueError("Braking curve requires a distinct modeled joint and finite 0 <= end torque <= zero-speed intercept")
         brakes[joint] = (zero_nm, end_nm)
+    efficiencies = {}
+    for joint, driving, backdriving in transmission_efficiencies or ():
+        driving, backdriving = float(driving), float(backdriving)
+        if joint not in curves or joint in efficiencies or not (0 < driving <= 1 and 0 < backdriving <= 1):
+            raise ValueError("Transmission efficiency requires a distinct modeled joint and two efficiencies in (0, 1]")
+        efficiencies[joint] = (driving, backdriving)
     delta = end - start
     density = get_material(arm.material_id).density_kg_m3
     gravity = gravity_vector()
@@ -399,11 +408,15 @@ def _evaluate_motion(arm, start_rad, end_rad, duration_s, limits_nm, payload_kg,
     if curves:
         for joint, curve in curves.items():
             j = names.index(joint)
-            out = _motor_curve_leg(peak_moving[:, j], dq_peak[:, j]/duration_s, fractions*duration_s, *curve, margin, brakes.get(joint))
+            eta = efficiencies.get(joint, (1., 1.))
+            out = _motor_curve_leg(peak_moving[:, j], dq_peak[:, j]/duration_s, fractions*duration_s, *curve, margin, brakes.get(joint), eta)
             back = _motor_curve_leg(peak_return[::-1, j], -dq_peak[::-1, j]/return_s,
-                                    (1.-fractions[::-1])*return_s, *curve, margin, brakes.get(joint))
+                                    (1.-fractions[::-1])*return_s, *curve, margin, brakes.get(joint), eta)
             rows[joint]["motor_curve"] = dict(signed_ideal_ratio=curve[0], standstill_nm=curve[1],
                     max_speed_rad_s=curve[2], at_max_speed_nm=curve[3], outbound=out, returning=back)
+            if joint in efficiencies:
+                rows[joint]["motor_curve"]["transmission"] = dict(driving_efficiency=eta[0], backdriving_efficiency=eta[1],
+                        holding_model="ideal torque ratio at zero speed")
             if joint in brakes:
                 rows[joint]["motor_curve"]["braking"] = dict(zero_speed_intercept_nm=brakes[joint][0], at_max_speed_nm=brakes[joint][1])
         report["outbound_motor_curve_passes"] = all(rows[j]["motor_curve"]["outbound"]["passes"] for j in curves)
@@ -509,6 +522,9 @@ if __name__ == "__main__":
     parser.add_argument("--motor-braking-curve", dest="braking_curves", nargs=3, action="append",
                         metavar=("JOINT","ZERO_SPEED_INTERCEPT_NM","AT_MAX_NM"),
                         help="Negative mechanical power torque rating, sharing the motor curve speed range")
+    parser.add_argument("--transmission-efficiency", dest="transmission_efficiencies", nargs=3, action="append",
+                        metavar=("JOINT","MOTOR_TO_OUTPUT","OUTPUT_TO_MOTOR"),
+                        help="Moving mechanical efficiencies in (0, 1], ideal zero-speed torque transfer")
     parser.add_argument("--samples", type=int, default=21)
     args = parser.parse_args()
     try:
