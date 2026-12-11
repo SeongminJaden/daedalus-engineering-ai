@@ -3455,3 +3455,24 @@ The opaque control was `cb1ebf275ea28f294b106c47bbe534ed4968426ee5b9931a1104519e
 For the first service test, submit only the masked input. Compare visibility
 at corresponding world positions using the returned UVs, material factor,
 texture alpha and mode. The opaque variant remains a local control.
+
+## WEB job 390 — masked visibility after export — 2026-12-11 KST
+
+We supplied the masked input from `alpha-target-001` once. Preflight listed
+two triangles and GLB output. We used Measurement · Digital Twin with
+automatic quality limits. The job completed in 48 seconds. The quoted and
+observed charge was three monthly credits, reducing the balance from 79 to 76.
+
+The returned 2,008-byte GLB retained two triangles covering all four band
+centres. Its sole material omitted alphaMode, which defaults to OPAQUE,
+and its base-colour texture used image/jpeg. Under glTF material rules all
+four bands therefore survive the alpha test. In the 1,300-byte source,
+the first two bands were discarded. This comparison measures material
+semantics at the band centres. Camera images and physical visibility
+remain unmeasured. Output SHA-256:
+`586bf3927dfd5ddc303f14db3831f7f7bfb4501c7185818f5939b3e2e25b60d4`.
+
+We submitted “Job 390: GLB export turns alpha-masked regions opaque” through
+the job's issue form with the automatic engine log. The account listed seven
+reports, all New with empty reply fields. On a corrected build, replay the
+same input and check the four visibility decisions before comparing renders.
