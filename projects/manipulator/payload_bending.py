@@ -28,6 +28,57 @@ def _cantilever(link, distal_force, distal_moment, own_weight, modulus):
     return root_stress, np.array([0., dy, dz]), np.array([0., ry, rz])
 
 
+def _line_sphere_interval(b, j, radius):
+    """Return real t satisfying ||b + t*j|| <= radius, or None for an empty set."""
+    size = math.hypot(*j)
+    bend = math.hypot(*b)
+    if size == 0:
+        return (-math.inf, math.inf) if bend <= radius else None
+    direction = j / size
+    centre = -float(b @ direction)
+    perpendicular = math.hypot(*np.cross(b, direction))
+    if perpendicular > radius:
+        return None
+    half = math.sqrt(radius - perpendicular) * math.sqrt(radius + perpendicular)
+    near, far = centre - half, centre + half
+    # Use the product of the roots when near-equal terms are subtracted.
+    if half and centre > 0:
+        near = (bend - radius) * ((bend + radius) / far)
+    elif half and centre < 0:
+        far = (bend - radius) * ((bend + radius) / near)
+    return near / size, far / size
+
+
+def combined_payload_interval(envelope, unloaded, unit_load, limit_m):
+    """Intersect the torque envelope with signed displacement bounds on payload mass."""
+    if not math.isfinite(limit_m) or limit_m < 0:
+        raise ValueError("Expected a finite nonnegative tool displacement limit in metres")
+    if not unloaded or unloaded.keys() != unit_load.keys():
+        raise ValueError("Expected matching nonempty pose sets")
+    lower, upper = envelope.min_payload_kg, envelope.max_payload_kg
+    low_constraint = "torque" if lower else "nonnegative_payload"
+    high_constraint = "torque" if upper is not None else None
+    low_pose, high_pose = None, envelope.limiting_pose
+    empty = dict(feasible=False, min_payload_kg=None, max_payload_kg=None)
+    if not envelope.feasible:
+        return dict(**empty, reason="empty torque interval")
+    for pose, row in unloaded.items():
+        interval = _line_sphere_interval(np.asarray(row["total_world_m"]),
+                                         np.asarray(unit_load[pose]["total_world_m"]), limit_m)
+        if interval is None:
+            return dict(**empty, reason="displacement line misses tolerance sphere", pose=pose)
+        near, far = interval
+        if near > lower:
+            lower, low_constraint, low_pose = near, "displacement", pose
+        if math.isfinite(far) and (upper is None or far < upper):
+            upper, high_constraint, high_pose = far, "displacement", pose
+        if upper is not None and upper < lower:
+            return dict(**empty, reason="payload intervals do not overlap", pose=pose)
+    return dict(feasible=True, min_payload_kg=lower, max_payload_kg=upper,
+                min_constraint=low_constraint, max_constraint=high_constraint,
+                min_pose=low_pose, max_pose=high_pose)
+
+
 def stiffness_scale_interval(bending, compliance, limit_m):
     """Intersect ||b + j / scale|| <= limit_m for finite positive scales."""
     if not math.isfinite(limit_m) or limit_m < 0:
@@ -46,29 +97,14 @@ def stiffness_scale_interval(bending, compliance, limit_m):
         j = np.asarray(compliance[pose]["joints_world_m"], dtype=float)
         if any(v.shape != (3,) or not np.isfinite(v).all() for v in (b, j)):
             raise ValueError(f"Invalid displacement vector at {pose!r}")
-        size = math.hypot(*j)
-        bend = math.hypot(*b)
-        if size == 0:
-            if bend > limit_m:
-                return infeasible("fixed displacement exceeds limit with zero variable translation", pose)
-            continue
-        # Intersect the line of possible displacements with the tolerance sphere.
-        direction = j / size
-        centre = -float(b @ direction)
-        perpendicular = math.hypot(*np.cross(b, direction))
-        if perpendicular > limit_m:
-            return infeasible("perpendicular displacement exceeds limit", pose)
-        half = math.sqrt(limit_m - perpendicular) * math.sqrt(limit_m + perpendicular)
-        near, far = centre - half, centre + half
-        # Use the product of the roots when near-equal terms are subtracted.
-        if half and centre > 0:
-            near = (bend - limit_m) * ((bend + limit_m) / far)
-        elif half and centre < 0:
-            far = (bend - limit_m) * ((bend + limit_m) / near)
-        if near / size > lower:
-            lower, limiting_max = near / size, pose
-        if far / size < upper:
-            upper, limiting_min = far / size, pose
+        interval = _line_sphere_interval(b, j, limit_m)
+        if interval is None:
+            return infeasible("displacement line misses tolerance sphere", pose)
+        near, far = interval
+        if near > lower:
+            lower, limiting_max = near, pose
+        if far < upper:
+            upper, limiting_min = far, pose
         if upper <= 0 or lower > upper:
             return infeasible("no common finite positive stiffness scale", pose)
     return dict(feasible=True, min_scale=1 / upper,
@@ -95,11 +131,12 @@ def single_joint_intervals(bending, compliance, stiffness, limit_m):
 
 
 def beam_response(arm, poses, material, target_kg, tool_mass_kg, tool_com_m,
-                  joint_stiffness_nm_rad=None):
+                  joint_stiffness_nm_rad=None, *, include_link_weight=True):
     """Sample gravity loads in the six-axis arm using its rigid forward kinematics."""
     gravity = gravity_vector()
     members = [arm.link(j.child) for j in arm.ordered_joints()]
-    masses = {link.name: link.mass_kg(material.density_kg_m3) for link in members}
+    density = material.density_kg_m3
+    masses = {link.name: link.mass_kg(density) if include_link_weight else 0. for link in members}
     peaks = {}
     tool_samples = {}
     combined = {}
@@ -149,7 +186,8 @@ def beam_response(arm, poses, material, target_kg, tool_mass_kg, tool_com_m,
             total_world_m=total.tolist(), magnitude_m=magnitude)
         if joint_stiffness_nm_rad is not None:
             # Holding torque opposes gravity. Passive twist follows the load.
-            holding = joint_torques(arm, q, material.density_kg_m3, tip_force_n=target_kg * gravity)
+            holding = joint_torques(arm, q, density, tip_force_n=target_kg * gravity,
+                                    include_gravity=include_link_weight)
             if tool_mass_kg:
                 tool_com = transform_point(pose.tool, tool_com_m)
                 holding -= position_jacobian(arm, q, point_world=tool_com).T @ (tool_mass_kg * gravity)

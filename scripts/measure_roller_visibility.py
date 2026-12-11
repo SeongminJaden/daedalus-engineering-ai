@@ -36,13 +36,18 @@ def depth_map(parts, target, along, toward, pitch=.0005, resolution=(48, 32)):
     return depth, owners
 
 
-def compare(directory, figure=None):
+def load_inputs(directory):
     meshes, hashes = {}, {}
     for key, filename in (("source", "roller-12.glb"), ("export", "roller-12_glb.low.glb")):
         path = directory / filename
         hashes[key] = hashlib.sha256(path.read_bytes()).hexdigest()
         meshes[key] = [(mesh.metadata["name"], mesh) for mesh in
                        trimesh.load_scene(path, process=False).dump()]
+    return meshes, hashes
+
+
+def compare(directory, figure=None):
+    meshes, hashes = load_inputs(directory)
     rows, panels = [], []
     for i, z in enumerate((.0025, -.4025)):
         target = [.6, .78, z]
@@ -97,9 +102,67 @@ def compare(directory, figure=None):
                 resolution_px=[48, 32], view_model="orthographic opaque first surface", views=rows)
 
 
+def phase_counts(mask, phases):
+    """Count hits and count phases containing four adjacent pixels in a square."""
+    counts = []
+    squares = 0
+    for row in range(phases):
+        for col in range(phases):
+            view = mask[row::phases, col::phases]
+            counts.append(int(view.sum()))
+            squares += int((view[1:, 1:] & view[1:, :-1] &
+                            view[:-1, 1:] & view[:-1, :-1]).any())
+    return dict(min_hits=min(counts), max_hits=max(counts), phases_any=sum(n > 0 for n in counts),
+                phases_2x2=squares)
+
+
+def resolution_sweep(directory):
+    meshes, hashes = load_inputs(directory)
+    phases = 8
+    rows = []
+    for index, z in enumerate((.0025, -.4025)):
+        name = f"pin-12-{index}"
+        without = [(n, m) for n, m in meshes["source"] if n != name]
+        if len(without) + 1 != len(meshes["source"]):
+            raise ValueError(f"Expected a unique source mesh named {name}")
+        for mm in (1., 2., 2.4, 2.5, 2.6, 3., 4., 5., 5.5, 6., 8.):
+            # Each residue class of the fine lattice samples the same world
+            # grid at one offset within a coarse pixel. Keep the pin inside it.
+            cells = np.ceil(np.array([24., 16.]) / mm).astype(int)
+            args = ([.6, .78, z], 1, 1, mm / (1000 * phases), cells * phases)
+            _, owner = depth_map(meshes["source"], *args)
+            removed, _ = depth_map(without, *args)
+            observed, _ = depth_map(meshes["export"], *args)
+            control = (owner == name) & ~np.isfinite(removed)
+            lost = control & ~np.isfinite(observed)
+            # Deliberately centre one row on the pin, then place the pin
+            # halfway between rows. A finite phase lattice can miss either.
+            special = []
+            for fraction in (0., .5):
+                shift = (fraction - (.5 if cells[1] % 2 == 0 else 0.)) * mm / 1000
+                coarse = ([.6, .78, z + shift], 1, 1, mm / 1000, cells)
+                _, ids = depth_map(meshes["source"], *coarse)
+                blank, _ = depth_map(without, *coarse)
+                actual, _ = depth_map(meshes["export"], *coarse)
+                deleted = (ids == name) & ~np.isfinite(blank)
+                special.append(dict(row_offset_in_pitches=fraction,
+                                    removal=phase_counts(deleted, 1),
+                                    export=phase_counts(deleted & ~np.isfinite(actual), 1)))
+            rows.append(dict(pin=name, pitch_mm=mm, resolution_px=cells.tolist(),
+                             centered_and_half_pitch_controls=special,
+                             removal=phase_counts(control, phases), export=phase_counts(lost, phases),
+                             source_pin_rays_hitting_removed=int(((owner == name) & np.isfinite(removed)).sum()),
+                             observed_hit_on_removal_miss=int((control & ~lost).sum())))
+    return dict(job=405, sha256=hashes, view="overhead +Y", phases_per_axis=phases,
+                phase_offsets_from_pixel_edge=[(i + .5) / phases for i in range(phases)], rows=rows)
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", type=Path)
-    parser.add_argument("--figure", type=Path)
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--figure", type=Path)
+    mode.add_argument("--resolution-sweep", action="store_true")
     args = parser.parse_args()
-    print(json.dumps(compare(args.directory, args.figure), indent=2, allow_nan=False))
+    result = resolution_sweep(args.directory) if args.resolution_sweep else compare(args.directory, args.figure)
+    print(json.dumps(result, indent=2, allow_nan=False))

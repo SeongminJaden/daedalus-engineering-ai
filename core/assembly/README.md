@@ -403,3 +403,20 @@ Each `joint_requirements` row gives the requirement, rating, signed spare
 torque and governing pose. `design_screen.passes` requires every rating
 and the maximum sampled tool displacement to pass at the supplied spring
 rates. `stiffness_sizing` evaluates potential changes to those rates.
+
+The same command returns `combined_payload_interval`, the closed range
+of additional tip masses that meets both criteria at every sampled pose.
+With 32/21 N·m shoulder/elbow ratings and 90,000 N·m/rad shoulder
+stiffness, the range is 0 to 3.014046 kg, limited by torque in extension.
+With the shoulder stiffness reduced to 40,000 N·m/rad, the range is 0 to
+1.858930 kg, limited by tool displacement in extension.
+
+At each pose the calculation solves `‖d₀ + m d₁‖ ≤ tolerance` for mass
+m in kg. The unloaded vector d₀ includes the arm and fixed tool. The
+unit-load response d₁ includes only the effect of 1 kg at the tool origin.
+The solver intersects these intervals with the static torque envelope and
+m ≥ 0. Opposing vectors can produce a positive minimum payload. For
+example, a signed response of 2 − m mm along one axis meets a 1 mm
+tolerance from 1 through 3 kg. A null maximum denotes an unbounded
+interval when feasible. The calculation uses the supplied spring rates
+and sampled poses throughout.

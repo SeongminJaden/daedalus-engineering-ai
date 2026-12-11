@@ -4360,3 +4360,41 @@ The images show triangle occupancy and first-hit attribution. They use
 opaque geometry, orthographic projection and centre sampling without
 lighting, anti-aliasing, sensor noise or an inspection classifier. The
 archived result supplied all geometry. No additional credits were used.
+
+## Overhead sampling pitch for WEB job 405 — 2026-12-11 KST
+
+For a geometry-based inspection rule, require a contiguous 2 × 2 pixel
+patch where the source ray first hits the pin and both the removal control
+and WEB export have empty space. We measured 11 projected pitches from
+1 to 8 mm/pixel. At each end we sampled 64 grid alignments (8 offsets in
+X crossed with 8 in Z). Two additional alignments put the pin centre on a
+row or midway between rows to check the limits of the finite phase grid.
+
+| Pitch (mm/pixel) | Regular phases with a 2 × 2 patch per pin | Targeted alignments with a 2 × 2 patch (positive end, negative end) |
+| ---: | ---: | --- |
+| 2.0 | 64/64 | 2/2, 2/2 |
+| 2.4 | 64/64 | 2/2, 2/2 |
+| 2.5 | 64/64 | 1/2, 2/2 |
+| 2.6 | 64/64 | 1/2, 1/2 |
+| 3.0 | 48/64 | 1/2, 1/2 |
+| 4.0 | 16/64 | 1/2, 1/2 |
+| 5.5 | 0/64 | 0/2, 0/2 |
+
+Use 2.4 mm/pixel or finer as a working pitch for this overhead, axis-aligned
+inspection. It was the coarsest tested spacing that passed every alignment
+at both ends. At 2.5 mm/pixel two rows may lie on the boundaries of the
+5 mm axial span, where even the side of the pin influences attribution.
+At 5.5 mm/pixel both pins disappeared entirely when positioned midway
+between rows. Across all cases, each pixel counting towards a patch agreed
+with selective pin removal. This measures ideal point sampling. Real camera
+optics, contrast, illumination and detection reliability require separate
+calibration.
+
+Run `python -m scripts.measure_roller_visibility artifacts/beta/roller-pin-isolation-001 --resolution-sweep`.
+The [resolution and phase record](roller-web-405-resolution.json) includes
+both input hashes, projection-grid sizes and outcomes per pin. A synthetic
+test checked that subsampling the fine grid reproduced independently cast
+coarse rays at each offset. The original 0.5 mm/pixel record reproduced
+unchanged. This analysis used no WEB credits.
+
+My Page showed ten manual reports, all New with empty replies. The account balance was 58 credits.

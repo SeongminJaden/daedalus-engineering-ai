@@ -8,7 +8,8 @@ from pathlib import Path
 from core.assembly import static_payload_envelope
 from core.materials import get_material
 from .arm import Section, build_arm, starting_sections, stretched_pose
-from .payload_bending import beam_response, single_joint_intervals, stiffness_scale_interval
+from .payload_bending import (beam_response, combined_payload_interval, single_joint_intervals,
+                              stiffness_scale_interval)
 from .spec import SPEC
 
 
@@ -135,6 +136,13 @@ def screen(limits_nm, target_kg=SPEC.payload_kg, margin=SPEC.torque_margin, *,
 
             # Evaluate the rates actually supplied, even if an upgrade is feasible.
             response = record["tool_with_joint_compliance"]
+            unloaded = (record if target_kg == 0 else beam_response(
+                design, poses, material, 0., tool_mass_kg, tool_com_m, joint_stiffness_nm_rad))
+            unit = beam_response(design, poses, material, 1., 0., (0., 0., 0.),
+                                 joint_stiffness_nm_rad, include_link_weight=False)
+            record["combined_payload_interval"] = combined_payload_interval(
+                envelope, unloaded["tool_with_joint_compliance"]["poses"],
+                unit["tool_with_joint_compliance"]["poses"], tool_displacement_limit_m)
             displacement_spare = tool_displacement_limit_m - response["peak_m"]
             overloaded = []
             for row in record["joint_requirements"]:

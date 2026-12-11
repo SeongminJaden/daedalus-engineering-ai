@@ -344,3 +344,36 @@ def test_combined_screen_on_supplied_ratings_and_rates(
         assert row["limit_nm"] == limit
         assert row["spare_nm"] == pytest.approx(limit - row["required_nm"])
     assert result["stiffness_sizing"]["feasible"]
+
+
+def test_signed_payload_displacement_allows_positive_lower_bound_and_zero_only():
+    from core.assembly.payload import PayloadEnvelope
+    from projects.manipulator.payload_bending import combined_payload_interval
+    envelope = PayloadEnvelope(True, 0., None, None, None)
+    bias = {"folded": {"total_world_m": [2., 0., 0.]}, "extended": {"total_world_m": [0., 0., 0.]}}
+    slope = {"folded": {"total_world_m": [-1., 0., 0.]}, "extended": {"total_world_m": [0., .5, 0.]}}
+    result = combined_payload_interval(envelope, bias, slope, 1.)
+    assert (result["min_payload_kg"], result["max_payload_kg"]) == (1., 2.)
+    assert (result["min_pose"], result["max_pose"]) == ("folded", "extended")
+    assert not combined_payload_interval(envelope, bias, slope, .1)["feasible"]
+    at_zero = {"a": {"total_world_m": [0., 0., 0.]}}
+    isolated = combined_payload_interval(envelope, at_zero, {"a": slope["folded"]}, 0.)
+    assert isolated["min_payload_kg"] == isolated["max_payload_kg"] == 0.
+    assert combined_payload_interval(envelope, at_zero, at_zero, 0.)["max_payload_kg"] is None
+
+
+@pytest.mark.parametrize("shoulder_k,constraint,expected_max", [
+    (90000, "torque", 3.01404559024), (40000, "displacement", 1.85892965997),
+])
+def test_combined_payload_capacity_replays_on_both_sides(shoulder_k, constraint, expected_max):
+    args = dict(**TOOL, joint_stiffness_nm_rad=[20000, shoulder_k, 30000, 15000, 15000, 10000],
+                tool_displacement_limit_m=.0005)
+    ratings = [10, 32, 21, 5, 8, 5]
+    result = screen(ratings, target_kg=0., **args)["combined_payload_interval"]
+    assert result["feasible"] and result["min_payload_kg"] == 0.
+    assert result["max_constraint"] == constraint and result["max_pose"] == "extended"
+    assert result["max_payload_kg"] == pytest.approx(expected_max)
+    for delta in (-.0001, .0001):
+        repeat = screen(ratings, target_kg=result["max_payload_kg"] + delta, **args)
+        assert repeat["combined_payload_interval"] == result
+        assert repeat["design_screen"]["passes"] == (delta < 0)

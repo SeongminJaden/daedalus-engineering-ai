@@ -1,0 +1,1209 @@
+{
+  "job": 405,
+  "sha256": {
+    "source": "4f8a07c2ae0656a8a4ebd7315a0e7b05f18fa99ae37313571ad0cccb05a3f556",
+    "export": "fcb4e96fe9828b30c1cf55dfd258e7fdd604b9d21d84a474b40a70612dbd7111"
+  },
+  "view": "overhead +Y",
+  "phases_per_axis": 8,
+  "phase_offsets_from_pixel_edge": [
+    0.0625,
+    0.1875,
+    0.3125,
+    0.4375,
+    0.5625,
+    0.6875,
+    0.8125,
+    0.9375
+  ],
+  "rows": [
+    {
+      "pin": "pin-12-0",
+      "pitch_mm": 1.0,
+      "resolution_px": [
+        24,
+        16
+      ],
+      "centered_and_half_pitch_controls": [
+        {
+          "row_offset_in_pitches": 0.0,
+          "removal": {
+            "min_hits": 60,
+            "max_hits": 60,
+            "phases_any": 1,
+            "phases_2x2": 1
+          },
+          "export": {
+            "min_hits": 60,
+            "max_hits": 60,
+            "phases_any": 1,
+            "phases_2x2": 1
+          }
+        },
+        {
+          "row_offset_in_pitches": 0.5,
+          "removal": {
+            "min_hits": 48,
+            "max_hits": 48,
+            "phases_any": 1,
+            "phases_2x2": 1
+          },
+          "export": {
+            "min_hits": 48,
+            "max_hits": 48,
+            "phases_any": 1,
+            "phases_2x2": 1
+          }
+        }
+      ],
+      "removal": {
+        "min_hits": 60,
+        "max_hits": 60,
+        "phases_any": 64,
+        "phases_2x2": 64
+      },
+      "export": {
+        "min_hits": 60,
+        "max_hits": 60,
+        "phases_any": 64,
+        "phases_2x2": 64
+      },
+      "source_pin_rays_hitting_removed": 0,
+      "observed_hit_on_removal_miss": 0
+    },
+    {
+      "pin": "pin-12-0",
+      "pitch_mm": 2.0,
+      "resolution_px": [
+        12,
+        8
+      ],
+      "centered_and_half_pitch_controls": [
+        {
+          "row_offset_in_pitches": 0.0,
+          "removal": {
+            "min_hits": 18,
+            "max_hits": 18,
+            "phases_any": 1,
+            "phases_2x2": 1
+          },
+          "export": {
+            "min_hits": 18,
+            "max_hits": 18,
+            "phases_any": 1,
+            "phases_2x2": 1
+          }
+        },
+        {
+          "row_offset_in_pitches": 0.5,
+          "removal": {
+            "min_hits": 12,
+            "max_hits": 12,
+            "phases_any": 1,
+            "phases_2x2": 1
+          },
+          "export": {
+            "min_hits": 12,
+            "max_hits": 12,
+            "phases_any": 1,
+            "phases_2x2": 1
+          }
+        }
+      ],
+      "removal": {
+        "min_hits": 12,
+        "max_hits": 18,
+        "phases_any": 64,
+        "phases_2x2": 64
+      },
+      "export": {
+        "min_hits": 12,
+        "max_hits": 18,
+        "phases_any": 64,
+        "phases_2x2": 64
+      },
+      "source_pin_rays_hitting_removed": 0,
+      "observed_hit_on_removal_miss": 0
+    },
+    {
+      "pin": "pin-12-0",
+      "pitch_mm": 2.4,
+      "resolution_px": [
+        10,
+        7
+      ],
+      "centered_and_half_pitch_controls": [
+        {
+          "row_offset_in_pitches": 0.0,
+          "removal": {
+            "min_hits": 18,
+            "max_hits": 18,
+            "phases_any": 1,
+            "phases_2x2": 1
+          },
+          "export": {
+            "min_hits": 18,
+            "max_hits": 18,
+            "phases_any": 1,
+            "phases_2x2": 1
+          }
+        },
+        {
+          "row_offset_in_pitches": 0.5,
+          "removal": {
+            "min_hits": 12,
+            "max_hits": 12,
+            "phases_any": 1,
+            "phases_2x2": 1
+          },
+          "export": {
+            "min_hits": 12,
+            "max_hits": 12,
+            "phases_any": 1,
+            "phases_2x2": 1
+          }
+        }
+      ],
+      "removal": {
+        "min_hits": 10,
+        "max_hits": 10,
+        "phases_any": 64,
+        "phases_2x2": 64
+      },
+      "export": {
+        "min_hits": 10,
+        "max_hits": 10,
+        "phases_any": 64,
+        "phases_2x2": 64
+      },
+      "source_pin_rays_hitting_removed": 0,
+      "observed_hit_on_removal_miss": 0
+    },
+    {
+      "pin": "pin-12-0",
+      "pitch_mm": 2.5,
+      "resolution_px": [
+        10,
+        7
+      ],
+      "centered_and_half_pitch_controls": [
+        {
+          "row_offset_in_pitches": 0.0,
+          "removal": {
+            "min_hits": 4,
+            "max_hits": 4,
+            "phases_any": 1,
+            "phases_2x2": 0
+          },
+          "export": {
+            "min_hits": 4,
+            "max_hits": 4,
+            "phases_any": 1,
+            "phases_2x2": 0
+          }
+        },
+        {
+          "row_offset_in_pitches": 0.5,
+          "removal": {
+            "min_hits": 8,
+            "max_hits": 8,
+            "phases_any": 1,
+            "phases_2x2": 1
+          },
+          "export": {
+            "min_hits": 8,
+            "max_hits": 8,
+            "phases_any": 1,
+            "phases_2x2": 1
+          }
+        }
+      ],
+      "removal": {
+        "min_hits": 8,
+        "max_hits": 10,
+        "phases_any": 64,
+        "phases_2x2": 64
+      },
+      "export": {
+        "min_hits": 8,
+        "max_hits": 10,
+        "phases_any": 64,
+        "phases_2x2": 64
+      },
+      "source_pin_rays_hitting_removed": 0,
+      "observed_hit_on_removal_miss": 0
+    },
+    {
+      "pin": "pin-12-0",
+      "pitch_mm": 2.6,
+      "resolution_px": [
+        10,
+        7
+      ],
+      "centered_and_half_pitch_controls": [
+        {
+          "row_offset_in_pitches": 0.0,
+          "removal": {
+            "min_hits": 4,
+            "max_hits": 4,
+            "phases_any": 1,
+            "phases_2x2": 0
+          },
+          "export": {
+            "min_hits": 4,
+            "max_hits": 4,
+            "phases_any": 1,
+            "phases_2x2": 0
+          }
+        },
+        {
+          "row_offset_in_pitches": 0.5,
+          "removal": {
+            "min_hits": 8,
+            "max_hits": 8,
+            "phases_any": 1,
+            "phases_2x2": 1
+          },
+          "export": {
+            "min_hits": 8,
+            "max_hits": 8,
+            "phases_any": 1,
+            "phases_2x2": 1
+          }
+        }
+      ],
+      "removal": {
+        "min_hits": 8,
+        "max_hits": 10,
+        "phases_any": 64,
+        "phases_2x2": 64
+      },
+      "export": {
+        "min_hits": 8,
+        "max_hits": 10,
+        "phases_any": 64,
+        "phases_2x2": 64
+      },
+      "source_pin_rays_hitting_removed": 0,
+      "observed_hit_on_removal_miss": 0
+    },
+    {
+      "pin": "pin-12-0",
+      "pitch_mm": 3.0,
+      "resolution_px": [
+        8,
+        6
+      ],
+      "centered_and_half_pitch_controls": [
+        {
+          "row_offset_in_pitches": 0.0,
+          "removal": {
+            "min_hits": 4,
+            "max_hits": 4,
+            "phases_any": 1,
+            "phases_2x2": 0
+          },
+          "export": {
+            "min_hits": 4,
+            "max_hits": 4,
+            "phases_any": 1,
+            "phases_2x2": 0
+          }
+        },
+        {
+          "row_offset_in_pitches": 0.5,
+          "removal": {
+            "min_hits": 8,
+            "max_hits": 8,
+            "phases_any": 1,
+            "phases_2x2": 1
+          },
+          "export": {
+            "min_hits": 8,
+            "max_hits": 8,
+            "phases_any": 1,
+            "phases_2x2": 1
+          }
+        }
+      ],
+      "removal": {
+        "min_hits": 4,
+        "max_hits": 8,
+        "phases_any": 64,
+        "phases_2x2": 48
+      },
+      "export": {
+        "min_hits": 4,
+        "max_hits": 8,
+        "phases_any": 64,
+        "phases_2x2": 48
+      },
+      "source_pin_rays_hitting_removed": 0,
+      "observed_hit_on_removal_miss": 0
+    },
+    {
+      "pin": "pin-12-0",
+      "pitch_mm": 4.0,
+      "resolution_px": [
+        6,
+        4
+      ],
+      "centered_and_half_pitch_controls": [
+        {
+          "row_offset_in_pitches": 0.0,
+          "removal": {
+            "min_hits": 4,
+            "max_hits": 4,
+            "phases_any": 1,
+            "phases_2x2": 0
+          },
+          "export": {
+            "min_hits": 4,
+            "max_hits": 4,
+            "phases_any": 1,
+            "phases_2x2": 0
+          }
+        },
+        {
+          "row_offset_in_pitches": 0.5,
+          "removal": {
+            "min_hits": 8,
+            "max_hits": 8,
+            "phases_any": 1,
+            "phases_2x2": 1
+          },
+          "export": {
+            "min_hits": 8,
+            "max_hits": 8,
+            "phases_any": 1,
+            "phases_2x2": 1
+          }
+        }
+      ],
+      "removal": {
+        "min_hits": 3,
+        "max_hits": 6,
+        "phases_any": 64,
+        "phases_2x2": 16
+      },
+      "export": {
+        "min_hits": 3,
+        "max_hits": 6,
+        "phases_any": 64,
+        "phases_2x2": 16
+      },
+      "source_pin_rays_hitting_removed": 0,
+      "observed_hit_on_removal_miss": 0
+    },
+    {
+      "pin": "pin-12-0",
+      "pitch_mm": 5.0,
+      "resolution_px": [
+        5,
+        4
+      ],
+      "centered_and_half_pitch_controls": [
+        {
+          "row_offset_in_pitches": 0.0,
+          "removal": {
+            "min_hits": 3,
+            "max_hits": 3,
+            "phases_any": 1,
+            "phases_2x2": 0
+          },
+          "export": {
+            "min_hits": 3,
+            "max_hits": 3,
+            "phases_any": 1,
+            "phases_2x2": 0
+          }
+        },
+        {
+          "row_offset_in_pitches": 0.5,
+          "removal": {
+            "min_hits": 0,
+            "max_hits": 0,
+            "phases_any": 0,
+            "phases_2x2": 0
+          },
+          "export": {
+            "min_hits": 0,
+            "max_hits": 0,
+            "phases_any": 0,
+            "phases_2x2": 0
+          }
+        }
+      ],
+      "removal": {
+        "min_hits": 2,
+        "max_hits": 3,
+        "phases_any": 64,
+        "phases_2x2": 0
+      },
+      "export": {
+        "min_hits": 2,
+        "max_hits": 3,
+        "phases_any": 64,
+        "phases_2x2": 0
+      },
+      "source_pin_rays_hitting_removed": 0,
+      "observed_hit_on_removal_miss": 0
+    },
+    {
+      "pin": "pin-12-0",
+      "pitch_mm": 5.5,
+      "resolution_px": [
+        5,
+        3
+      ],
+      "centered_and_half_pitch_controls": [
+        {
+          "row_offset_in_pitches": 0.0,
+          "removal": {
+            "min_hits": 3,
+            "max_hits": 3,
+            "phases_any": 1,
+            "phases_2x2": 0
+          },
+          "export": {
+            "min_hits": 3,
+            "max_hits": 3,
+            "phases_any": 1,
+            "phases_2x2": 0
+          }
+        },
+        {
+          "row_offset_in_pitches": 0.5,
+          "removal": {
+            "min_hits": 0,
+            "max_hits": 0,
+            "phases_any": 0,
+            "phases_2x2": 0
+          },
+          "export": {
+            "min_hits": 0,
+            "max_hits": 0,
+            "phases_any": 0,
+            "phases_2x2": 0
+          }
+        }
+      ],
+      "removal": {
+        "min_hits": 2,
+        "max_hits": 3,
+        "phases_any": 64,
+        "phases_2x2": 0
+      },
+      "export": {
+        "min_hits": 2,
+        "max_hits": 3,
+        "phases_any": 64,
+        "phases_2x2": 0
+      },
+      "source_pin_rays_hitting_removed": 0,
+      "observed_hit_on_removal_miss": 0
+    },
+    {
+      "pin": "pin-12-0",
+      "pitch_mm": 6.0,
+      "resolution_px": [
+        4,
+        3
+      ],
+      "centered_and_half_pitch_controls": [
+        {
+          "row_offset_in_pitches": 0.0,
+          "removal": {
+            "min_hits": 2,
+            "max_hits": 2,
+            "phases_any": 1,
+            "phases_2x2": 0
+          },
+          "export": {
+            "min_hits": 2,
+            "max_hits": 2,
+            "phases_any": 1,
+            "phases_2x2": 0
+          }
+        },
+        {
+          "row_offset_in_pitches": 0.5,
+          "removal": {
+            "min_hits": 0,
+            "max_hits": 0,
+            "phases_any": 0,
+            "phases_2x2": 0
+          },
+          "export": {
+            "min_hits": 0,
+            "max_hits": 0,
+            "phases_any": 0,
+            "phases_2x2": 0
+          }
+        }
+      ],
+      "removal": {
+        "min_hits": 0,
+        "max_hits": 2,
+        "phases_any": 48,
+        "phases_2x2": 0
+      },
+      "export": {
+        "min_hits": 0,
+        "max_hits": 2,
+        "phases_any": 48,
+        "phases_2x2": 0
+      },
+      "source_pin_rays_hitting_removed": 0,
+      "observed_hit_on_removal_miss": 0
+    },
+    {
+      "pin": "pin-12-0",
+      "pitch_mm": 8.0,
+      "resolution_px": [
+        3,
+        2
+      ],
+      "centered_and_half_pitch_controls": [
+        {
+          "row_offset_in_pitches": 0.0,
+          "removal": {
+            "min_hits": 1,
+            "max_hits": 1,
+            "phases_any": 1,
+            "phases_2x2": 0
+          },
+          "export": {
+            "min_hits": 1,
+            "max_hits": 1,
+            "phases_any": 1,
+            "phases_2x2": 0
+          }
+        },
+        {
+          "row_offset_in_pitches": 0.5,
+          "removal": {
+            "min_hits": 0,
+            "max_hits": 0,
+            "phases_any": 0,
+            "phases_2x2": 0
+          },
+          "export": {
+            "min_hits": 0,
+            "max_hits": 0,
+            "phases_any": 0,
+            "phases_2x2": 0
+          }
+        }
+      ],
+      "removal": {
+        "min_hits": 0,
+        "max_hits": 2,
+        "phases_any": 32,
+        "phases_2x2": 0
+      },
+      "export": {
+        "min_hits": 0,
+        "max_hits": 2,
+        "phases_any": 32,
+        "phases_2x2": 0
+      },
+      "source_pin_rays_hitting_removed": 0,
+      "observed_hit_on_removal_miss": 0
+    },
+    {
+      "pin": "pin-12-1",
+      "pitch_mm": 1.0,
+      "resolution_px": [
+        24,
+        16
+      ],
+      "centered_and_half_pitch_controls": [
+        {
+          "row_offset_in_pitches": 0.0,
+          "removal": {
+            "min_hits": 60,
+            "max_hits": 60,
+            "phases_any": 1,
+            "phases_2x2": 1
+          },
+          "export": {
+            "min_hits": 60,
+            "max_hits": 60,
+            "phases_any": 1,
+            "phases_2x2": 1
+          }
+        },
+        {
+          "row_offset_in_pitches": 0.5,
+          "removal": {
+            "min_hits": 60,
+            "max_hits": 60,
+            "phases_any": 1,
+            "phases_2x2": 1
+          },
+          "export": {
+            "min_hits": 60,
+            "max_hits": 60,
+            "phases_any": 1,
+            "phases_2x2": 1
+          }
+        }
+      ],
+      "removal": {
+        "min_hits": 60,
+        "max_hits": 60,
+        "phases_any": 64,
+        "phases_2x2": 64
+      },
+      "export": {
+        "min_hits": 60,
+        "max_hits": 60,
+        "phases_any": 64,
+        "phases_2x2": 64
+      },
+      "source_pin_rays_hitting_removed": 0,
+      "observed_hit_on_removal_miss": 0
+    },
+    {
+      "pin": "pin-12-1",
+      "pitch_mm": 2.0,
+      "resolution_px": [
+        12,
+        8
+      ],
+      "centered_and_half_pitch_controls": [
+        {
+          "row_offset_in_pitches": 0.0,
+          "removal": {
+            "min_hits": 18,
+            "max_hits": 18,
+            "phases_any": 1,
+            "phases_2x2": 1
+          },
+          "export": {
+            "min_hits": 18,
+            "max_hits": 18,
+            "phases_any": 1,
+            "phases_2x2": 1
+          }
+        },
+        {
+          "row_offset_in_pitches": 0.5,
+          "removal": {
+            "min_hits": 12,
+            "max_hits": 12,
+            "phases_any": 1,
+            "phases_2x2": 1
+          },
+          "export": {
+            "min_hits": 12,
+            "max_hits": 12,
+            "phases_any": 1,
+            "phases_2x2": 1
+          }
+        }
+      ],
+      "removal": {
+        "min_hits": 12,
+        "max_hits": 18,
+        "phases_any": 64,
+        "phases_2x2": 64
+      },
+      "export": {
+        "min_hits": 12,
+        "max_hits": 18,
+        "phases_any": 64,
+        "phases_2x2": 64
+      },
+      "source_pin_rays_hitting_removed": 0,
+      "observed_hit_on_removal_miss": 0
+    },
+    {
+      "pin": "pin-12-1",
+      "pitch_mm": 2.4,
+      "resolution_px": [
+        10,
+        7
+      ],
+      "centered_and_half_pitch_controls": [
+        {
+          "row_offset_in_pitches": 0.0,
+          "removal": {
+            "min_hits": 18,
+            "max_hits": 18,
+            "phases_any": 1,
+            "phases_2x2": 1
+          },
+          "export": {
+            "min_hits": 18,
+            "max_hits": 18,
+            "phases_any": 1,
+            "phases_2x2": 1
+          }
+        },
+        {
+          "row_offset_in_pitches": 0.5,
+          "removal": {
+            "min_hits": 12,
+            "max_hits": 12,
+            "phases_any": 1,
+            "phases_2x2": 1
+          },
+          "export": {
+            "min_hits": 12,
+            "max_hits": 12,
+            "phases_any": 1,
+            "phases_2x2": 1
+          }
+        }
+      ],
+      "removal": {
+        "min_hits": 10,
+        "max_hits": 10,
+        "phases_any": 64,
+        "phases_2x2": 64
+      },
+      "export": {
+        "min_hits": 10,
+        "max_hits": 10,
+        "phases_any": 64,
+        "phases_2x2": 64
+      },
+      "source_pin_rays_hitting_removed": 0,
+      "observed_hit_on_removal_miss": 0
+    },
+    {
+      "pin": "pin-12-1",
+      "pitch_mm": 2.5,
+      "resolution_px": [
+        10,
+        7
+      ],
+      "centered_and_half_pitch_controls": [
+        {
+          "row_offset_in_pitches": 0.0,
+          "removal": {
+            "min_hits": 8,
+            "max_hits": 8,
+            "phases_any": 1,
+            "phases_2x2": 1
+          },
+          "export": {
+            "min_hits": 8,
+            "max_hits": 8,
+            "phases_any": 1,
+            "phases_2x2": 1
+          }
+        },
+        {
+          "row_offset_in_pitches": 0.5,
+          "removal": {
+            "min_hits": 8,
+            "max_hits": 8,
+            "phases_any": 1,
+            "phases_2x2": 1
+          },
+          "export": {
+            "min_hits": 8,
+            "max_hits": 8,
+            "phases_any": 1,
+            "phases_2x2": 1
+          }
+        }
+      ],
+      "removal": {
+        "min_hits": 8,
+        "max_hits": 10,
+        "phases_any": 64,
+        "phases_2x2": 64
+      },
+      "export": {
+        "min_hits": 8,
+        "max_hits": 10,
+        "phases_any": 64,
+        "phases_2x2": 64
+      },
+      "source_pin_rays_hitting_removed": 0,
+      "observed_hit_on_removal_miss": 0
+    },
+    {
+      "pin": "pin-12-1",
+      "pitch_mm": 2.6,
+      "resolution_px": [
+        10,
+        7
+      ],
+      "centered_and_half_pitch_controls": [
+        {
+          "row_offset_in_pitches": 0.0,
+          "removal": {
+            "min_hits": 4,
+            "max_hits": 4,
+            "phases_any": 1,
+            "phases_2x2": 0
+          },
+          "export": {
+            "min_hits": 4,
+            "max_hits": 4,
+            "phases_any": 1,
+            "phases_2x2": 0
+          }
+        },
+        {
+          "row_offset_in_pitches": 0.5,
+          "removal": {
+            "min_hits": 8,
+            "max_hits": 8,
+            "phases_any": 1,
+            "phases_2x2": 1
+          },
+          "export": {
+            "min_hits": 8,
+            "max_hits": 8,
+            "phases_any": 1,
+            "phases_2x2": 1
+          }
+        }
+      ],
+      "removal": {
+        "min_hits": 8,
+        "max_hits": 10,
+        "phases_any": 64,
+        "phases_2x2": 64
+      },
+      "export": {
+        "min_hits": 8,
+        "max_hits": 10,
+        "phases_any": 64,
+        "phases_2x2": 64
+      },
+      "source_pin_rays_hitting_removed": 0,
+      "observed_hit_on_removal_miss": 0
+    },
+    {
+      "pin": "pin-12-1",
+      "pitch_mm": 3.0,
+      "resolution_px": [
+        8,
+        6
+      ],
+      "centered_and_half_pitch_controls": [
+        {
+          "row_offset_in_pitches": 0.0,
+          "removal": {
+            "min_hits": 4,
+            "max_hits": 4,
+            "phases_any": 1,
+            "phases_2x2": 0
+          },
+          "export": {
+            "min_hits": 4,
+            "max_hits": 4,
+            "phases_any": 1,
+            "phases_2x2": 0
+          }
+        },
+        {
+          "row_offset_in_pitches": 0.5,
+          "removal": {
+            "min_hits": 8,
+            "max_hits": 8,
+            "phases_any": 1,
+            "phases_2x2": 1
+          },
+          "export": {
+            "min_hits": 8,
+            "max_hits": 8,
+            "phases_any": 1,
+            "phases_2x2": 1
+          }
+        }
+      ],
+      "removal": {
+        "min_hits": 4,
+        "max_hits": 8,
+        "phases_any": 64,
+        "phases_2x2": 48
+      },
+      "export": {
+        "min_hits": 4,
+        "max_hits": 8,
+        "phases_any": 64,
+        "phases_2x2": 48
+      },
+      "source_pin_rays_hitting_removed": 0,
+      "observed_hit_on_removal_miss": 0
+    },
+    {
+      "pin": "pin-12-1",
+      "pitch_mm": 4.0,
+      "resolution_px": [
+        6,
+        4
+      ],
+      "centered_and_half_pitch_controls": [
+        {
+          "row_offset_in_pitches": 0.0,
+          "removal": {
+            "min_hits": 4,
+            "max_hits": 4,
+            "phases_any": 1,
+            "phases_2x2": 0
+          },
+          "export": {
+            "min_hits": 4,
+            "max_hits": 4,
+            "phases_any": 1,
+            "phases_2x2": 0
+          }
+        },
+        {
+          "row_offset_in_pitches": 0.5,
+          "removal": {
+            "min_hits": 8,
+            "max_hits": 8,
+            "phases_any": 1,
+            "phases_2x2": 1
+          },
+          "export": {
+            "min_hits": 8,
+            "max_hits": 8,
+            "phases_any": 1,
+            "phases_2x2": 1
+          }
+        }
+      ],
+      "removal": {
+        "min_hits": 3,
+        "max_hits": 6,
+        "phases_any": 64,
+        "phases_2x2": 16
+      },
+      "export": {
+        "min_hits": 3,
+        "max_hits": 6,
+        "phases_any": 64,
+        "phases_2x2": 16
+      },
+      "source_pin_rays_hitting_removed": 0,
+      "observed_hit_on_removal_miss": 0
+    },
+    {
+      "pin": "pin-12-1",
+      "pitch_mm": 5.0,
+      "resolution_px": [
+        5,
+        4
+      ],
+      "centered_and_half_pitch_controls": [
+        {
+          "row_offset_in_pitches": 0.0,
+          "removal": {
+            "min_hits": 3,
+            "max_hits": 3,
+            "phases_any": 1,
+            "phases_2x2": 0
+          },
+          "export": {
+            "min_hits": 3,
+            "max_hits": 3,
+            "phases_any": 1,
+            "phases_2x2": 0
+          }
+        },
+        {
+          "row_offset_in_pitches": 0.5,
+          "removal": {
+            "min_hits": 3,
+            "max_hits": 3,
+            "phases_any": 1,
+            "phases_2x2": 0
+          },
+          "export": {
+            "min_hits": 3,
+            "max_hits": 3,
+            "phases_any": 1,
+            "phases_2x2": 0
+          }
+        }
+      ],
+      "removal": {
+        "min_hits": 2,
+        "max_hits": 3,
+        "phases_any": 64,
+        "phases_2x2": 0
+      },
+      "export": {
+        "min_hits": 2,
+        "max_hits": 3,
+        "phases_any": 64,
+        "phases_2x2": 0
+      },
+      "source_pin_rays_hitting_removed": 0,
+      "observed_hit_on_removal_miss": 0
+    },
+    {
+      "pin": "pin-12-1",
+      "pitch_mm": 5.5,
+      "resolution_px": [
+        5,
+        3
+      ],
+      "centered_and_half_pitch_controls": [
+        {
+          "row_offset_in_pitches": 0.0,
+          "removal": {
+            "min_hits": 3,
+            "max_hits": 3,
+            "phases_any": 1,
+            "phases_2x2": 0
+          },
+          "export": {
+            "min_hits": 3,
+            "max_hits": 3,
+            "phases_any": 1,
+            "phases_2x2": 0
+          }
+        },
+        {
+          "row_offset_in_pitches": 0.5,
+          "removal": {
+            "min_hits": 0,
+            "max_hits": 0,
+            "phases_any": 0,
+            "phases_2x2": 0
+          },
+          "export": {
+            "min_hits": 0,
+            "max_hits": 0,
+            "phases_any": 0,
+            "phases_2x2": 0
+          }
+        }
+      ],
+      "removal": {
+        "min_hits": 2,
+        "max_hits": 3,
+        "phases_any": 64,
+        "phases_2x2": 0
+      },
+      "export": {
+        "min_hits": 2,
+        "max_hits": 3,
+        "phases_any": 64,
+        "phases_2x2": 0
+      },
+      "source_pin_rays_hitting_removed": 0,
+      "observed_hit_on_removal_miss": 0
+    },
+    {
+      "pin": "pin-12-1",
+      "pitch_mm": 6.0,
+      "resolution_px": [
+        4,
+        3
+      ],
+      "centered_and_half_pitch_controls": [
+        {
+          "row_offset_in_pitches": 0.0,
+          "removal": {
+            "min_hits": 2,
+            "max_hits": 2,
+            "phases_any": 1,
+            "phases_2x2": 0
+          },
+          "export": {
+            "min_hits": 2,
+            "max_hits": 2,
+            "phases_any": 1,
+            "phases_2x2": 0
+          }
+        },
+        {
+          "row_offset_in_pitches": 0.5,
+          "removal": {
+            "min_hits": 0,
+            "max_hits": 0,
+            "phases_any": 0,
+            "phases_2x2": 0
+          },
+          "export": {
+            "min_hits": 0,
+            "max_hits": 0,
+            "phases_any": 0,
+            "phases_2x2": 0
+          }
+        }
+      ],
+      "removal": {
+        "min_hits": 0,
+        "max_hits": 2,
+        "phases_any": 48,
+        "phases_2x2": 0
+      },
+      "export": {
+        "min_hits": 0,
+        "max_hits": 2,
+        "phases_any": 48,
+        "phases_2x2": 0
+      },
+      "source_pin_rays_hitting_removed": 0,
+      "observed_hit_on_removal_miss": 0
+    },
+    {
+      "pin": "pin-12-1",
+      "pitch_mm": 8.0,
+      "resolution_px": [
+        3,
+        2
+      ],
+      "centered_and_half_pitch_controls": [
+        {
+          "row_offset_in_pitches": 0.0,
+          "removal": {
+            "min_hits": 1,
+            "max_hits": 1,
+            "phases_any": 1,
+            "phases_2x2": 0
+          },
+          "export": {
+            "min_hits": 1,
+            "max_hits": 1,
+            "phases_any": 1,
+            "phases_2x2": 0
+          }
+        },
+        {
+          "row_offset_in_pitches": 0.5,
+          "removal": {
+            "min_hits": 0,
+            "max_hits": 0,
+            "phases_any": 0,
+            "phases_2x2": 0
+          },
+          "export": {
+            "min_hits": 0,
+            "max_hits": 0,
+            "phases_any": 0,
+            "phases_2x2": 0
+          }
+        }
+      ],
+      "removal": {
+        "min_hits": 0,
+        "max_hits": 2,
+        "phases_any": 40,
+        "phases_2x2": 0
+      },
+      "export": {
+        "min_hits": 0,
+        "max_hits": 2,
+        "phases_any": 40,
+        "phases_2x2": 0
+      },
+      "source_pin_rays_hitting_removed": 0,
+      "observed_hit_on_removal_miss": 0
+    }
+  ]
+}
