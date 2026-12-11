@@ -419,6 +419,30 @@ patches satisfies the closed-shell check. This observation concerns use
 as a solid boundary; surface contact and level aperture tests have
 different requirements. [Edge counts and shell volumes](workcell-web-400-tray-components.json).
 
+#### Offline replay with the published workcell
+
+The [complete synthetic workcell](complex-workcell-001.glb) is the exact
+1,220,000-byte GLB submitted for job 400. Its SHA-256 is
+`7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b`.
+The scene contains 147 mesh-bearing nodes, 167,370 triangles and one
+embedded marker image. All lengths in the GLB are in metres.
+
+From the repository root, use Python with NumPy, SciPy, Shapely and
+Trimesh. A source-to-source run provides a quick check of the evaluator:
+
+```sh
+source_glb=docs/physical_ai/complex-workcell-001.glb
+python -m scripts.measure_tray_node_selection --compare-floor "$source_glb" "$source_glb" --square-opening --shells
+```
+
+Expect zero gained or lost projected area, a 240.00001 mm minimum square
+opening and one closed shell for `bin-3`. Replace the second path with
+the downloaded job 400 GLB to reproduce the archived 338.04555 mm
+opening and 927 open edges. Use a new candidate in that position to assess
+a future fix. Run `python -m scripts.prepare_tray_seat_control "$source_glb" OUTPUT_DIR`
+to extract the two [matched floor controls](tray-seat-control-001.json).
+Both control GLBs reproduced byte for byte from the published input.
+
 #### Replaying a complete named floor on a candidate export
 
 Run the following on a future export to evaluate the complete selected

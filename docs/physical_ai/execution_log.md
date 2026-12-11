@@ -6148,3 +6148,12 @@ to 1.024767 kg. At the forearm both bounds are active with opposite shear
 signs. This example uses a 10 mm axial-plus-bending displacement limit and
 100 N·m joint ratings. It illustrates cancellation under static gravity.
 [Wall tolerance example and calculation](../../core/assembly/README.md#signed-torsional-wall-shear-over-a-payload-interval).
+
+### Job 400 · publish the exact synthetic input for offline replay
+
+The public workcell matches the original job 400 input digest, geometry
+counts and byte length. Regenerating the flush and raised controls reproduced
+both archived GLBs byte for byte. The paired whole-floor replay with the
+archived service return also reproduced the recorded JSON byte for byte.
+The issue list showed 11 New reports, no replies and 52 credits. No upload.
+[Source asset and reproduction instructions](pai-2-compression.md#offline-replay-with-the-published-workcell).
