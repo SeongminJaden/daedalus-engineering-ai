@@ -1,4 +1,6 @@
 """Find common stock gauges for named, discrete payload center-of-mass scenarios."""
+from fractions import Fraction
+
 import argparse
 import json
 import math
@@ -98,6 +100,23 @@ def _rated_drives(rows, drives):
     return ratings
 
 
+def _minimum_reduction(required_nm, rating_nm, factor):
+    # Evaluate products exactly, including subnormals. Round upward so the
+    # reported ratio can be reused directly with the forward floating-point model.
+    def round_up(value):
+        number = float(value)
+        return math.nextafter(number, math.inf) if number < value else number
+
+    gain = Fraction(required_nm) / Fraction(rating_nm)
+    try:
+        ratio = round_up(max(1, gain / Fraction(factor)))
+        if required_nm / (ratio * factor) > rating_nm:
+            ratio = round_up(Fraction(round_up(gain)) / Fraction(factor))
+    except (OverflowError, ValueError):
+        return None
+    return ratio if math.isfinite(ratio) else None
+
+
 def _scenario_case(row, center):
     nominal = {k:v for k,v in row.items() if k not in ("endpoints", "reserve_case", "selection_result")}
     case = dict(payload_com_m=center, target_endpoints=row.get("endpoints", {"nominal": nominal}))
@@ -163,6 +182,12 @@ def compare_scenarios(scenarios, *, export_directory=None, static_drives=None, m
                 motors = _motor_envelope(envelope, drives, ratings)["joints"]
                 for joint, limit in ratings.items():
                     motor = motors[joint]
+                    gear = item.setdefault("minimum_reductions", {})
+                    required = envelope["joints"][joint]["required_nm"]
+                    if joint not in gear or required > gear[joint]["required_joint_nm"]:
+                        gear[joint] = dict(required_joint_nm=required,
+                                minimum_abs_ratio=_minimum_reduction(required, limit, drives[joint][1]),
+                                governing_witness=motor["governing_witness"])
                     if not motor["passes"]:
                         item["failed_scenarios"].setdefault(name, []).append(dict(
                             check="motor_continuous_standstill", kind="over_limit", joint=joint,
@@ -214,6 +239,8 @@ def compare_scenarios(scenarios, *, export_directory=None, static_drives=None, m
                        holding_torque_envelope=selected["holding_torque_envelope"],
                        worst_displacement_m=selected["worst_displacement_m"],
                        displacement_witness=selected["displacement_witness"]))
+        if ratings:
+            handoff["scenario_qualification"]["minimum_reductions"] = selected["minimum_reductions"]
         if drives:
             handoff["scenario_qualification"]["motor_holding_torque_envelope"] = selected["motor_holding_torque_envelope"]
         if objective == "min-worst-displacement":

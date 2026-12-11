@@ -187,6 +187,31 @@ on the isolated roller. The two tests expose different inspection limits.
 Reproduce with `python -m scripts.evaluate_crown_registration` using
 the published rasters. [Error counts by signed X/Z offset](workcell-web-400-crown-registration.json).
 
+#### Which sites remain decidable with uncertain alignment and depth?
+
+For each site, take the smallest and largest crown scores over the allowed
+image shifts. If each sampled height can err by at most ε, the centre-strip
+mean and the mean of the two flanks can each move by ε. Their difference
+can move by 2ε, and the median preserves that bound. Expand the score
+interval by 2ε at each end before comparing it with the frozen threshold.
+Return *indeterminate* when the interval spans both classifications.
+
+The following job 400 replay assumes ±0.10 mm per pixel and allows the
+full ±4 mm transverse range throughout. Axial shifts are sampled at 0.5 mm.
+
+| Axial uncertainty | Present | Absent | Indeterminate |
+| --- | ---: | ---: | ---: |
+| ±2.0 mm | 4 | 44 | 0 |
+| ±2.5 mm | 0 | 44 | 4 |
+| ±3.0 mm | 0 | 21 | 27 |
+
+Every definite result agreed with the corresponding archived section label.
+The bounds characterize this detector on these images under the stated
+perturbations. The 0.10 mm value is an assumed error budget, not a measured
+camera specification. Subpixel shifts and missing depth fall outside it.
+Run `python -m scripts.evaluate_crown_registration --height-error-mm .1`
+for the ordered site IDs, score extrema and per-site decisions.
+
 ## Initial sampling budget
 
 - Thirteen families × five parameter sets = **65 unique CAD assets**.

@@ -5783,3 +5783,24 @@ rating rejected all four catalog pairs. The demand includes the 1.3 design
 margin, +50:1 reduction and assumed 0.80 blocked-output torque factor.
 These are static calculations at the stated load cases.
 [Reproducible comparison](../../core/assembly/README.md#continuous-standstill-torque-as-a-stock-selection-constraint).
+
+### Job 400 · per-site decisions with position and depth uncertainty
+
+When the station knows only its alignment range, the inspector now withholds
+a call if the bounded score crosses the calibrated threshold. With ±4 mm
+transverse error, discrete ±2 mm axial error and ±0.10 mm pixel height
+error, all 48 calls remained determinate. At ±2.5 mm axial error only the
+44 absent sites remained determinate. At ±3 mm, 21 sites were definitely
+absent and 27 required another observation. No new service run. Eleven
+issue reports remained New with empty replies and 52 credits.
+[Method and reproduction](dataset.md#which-sites-remain-decidable-with-uncertain-alignment-and-depth).
+
+### Robot design · reduction needed at the shoulder motor
+
+With 0.87 N·m available at the motor, an assumed blocked torque factor of
+0.80 and 35.054227 N·m required at the joint, 4/4 mm stock needs at least
+50.365269:1 (rounded upward to six decimals). Rerunning the stock search at
+51:1 made all four candidates feasible and selected 4/4 mm with 0.859172
+N·m required at the motor. At the same joint speed this ratio requires 2%
+more motor speed than the 50:1 case. The search models static demand only.
+[Example and governing load](../../core/assembly/README.md#reduction-ratio-required-by-each-stock-pair).

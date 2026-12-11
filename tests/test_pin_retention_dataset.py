@@ -89,3 +89,28 @@ def test_crown_registration_replays_error_maps_in_world_axis_order():
         images = data["export_y_m"]
         shifted = np.roll(images, shift=(3, -2), axis=(-2, -1))
         np.testing.assert_array_equal(crown_height_mm(shifted), crown_height_mm(images, x_px=2, z_px=3))
+
+
+def test_position_and_height_bounds_withhold_ambiguous_sites():
+    import numpy as np
+    from scripts.evaluate_crown_registration import classify_interval, evaluate
+    from scripts.measure_roller_background_transfer import crown_height_mm
+
+    with pytest.raises(ValueError, match="nonnegative"):
+        evaluate(height_error_mm=-1)
+    report = evaluate(height_error_mm=.1)["uncertainty"]
+    rows = [json.loads(line) for line in (DATA / "workcell-web-400-pin-retention.jsonl").read_text().splitlines()]
+    expected = ["present" if r["retained_at_three_sections"] else "absent" for r in rows]
+    assert report["sites"] == [r["site"] for r in rows]
+    for window, count in zip(report["windows"], [48, 48, 44, 21, 21], strict=True):
+        decisions = window["decisions"]
+        assert sum(d != "indeterminate" for d in decisions) == count
+        assert all(d in (t, "indeterminate") for d, t in zip(decisions, expected, strict=True))
+    # A coherent upward error at both centre pixels and downward errors at
+    # both flanks increase the score by twice the per-pixel error bound.
+    image = np.zeros((32, 48))
+    image[14:18, 23:25] += .0001
+    image[14:18, 15:17] -= .0001
+    image[14:18, 31:33] -= .0001
+    assert crown_height_mm(image) == pytest.approx(.2)
+    assert classify_interval(1., 1., 1., 0.) == "absent"

@@ -237,3 +237,33 @@ def test_motor_rating_exact_boundary_and_no_export_below(tmp_path):
 def test_invalid_motor_ratings(ratings):
     with pytest.raises(ValueError, match="rating"):
         compare_scenarios(CASES, **OPTIONS, static_drives=[("j2_shoulder",-3,.7)], motor_standstill_ratings=ratings)
+
+
+def test_rejected_stock_ratio_witness_and_signed_drive_rerun():
+    joint = "j2_shoulder"
+    cases = [("side",[0,0,-.08]), ("forward",[.04,0,.02])]
+    opts = OPTIONS | dict(upper_walls_m=[.004], forearm_walls_m=[.004], stress_limit_pa=2e6,
+                          tool_limit_m=80e-6, required_reserve_kg=.2, wall_undersize_m=(.0001,.0001),
+                          motor_standstill_ratings=[(joint,.87), ("j1_base_yaw",1.)])
+    drives = [("j1_base_yaw",5,.5)]
+    result = compare_scenarios(cases, **opts, static_drives=drives+[(joint,-50,.8)])
+    assert result["selected"] is None
+    gear = result["candidates"][0]["minimum_reductions"]
+    assert gear["j1_base_yaw"]["minimum_abs_ratio"] == 1
+    step = gear[joint]["minimum_abs_ratio"]
+    assert step == pytest.approx(50.36526812315391, abs=1e-12)
+    witness = gear[joint]["governing_witness"]
+    assert (witness["scenario"], witness["load_case"], witness["pose"]) == ("forward","reserve","extended")
+    rerun = compare_scenarios(cases, **opts, static_drives=drives+[(joint,-step,.8)])
+    assert rerun["selected"]["motor_holding_torque_envelope"]["joints"][joint]["required_nm"] <= .87
+    assert rerun["selected"]["minimum_reductions"][joint] == gear[joint]
+
+
+def test_ratio_float_rounding_and_unrepresentable_bound():
+    from fractions import Fraction
+    from projects.manipulator.payload_scenarios import _minimum_reduction
+    for torque, rating, factor in [(0.,1.,.5), (1.,.3,.7), (8e-323,2.,5e-324), (2.,2.,1.)]:
+        ratio = _minimum_reduction(torque, rating, factor)
+        bound = max(1, Fraction(torque)/(Fraction(rating)*Fraction(factor)))
+        assert Fraction(ratio) >= bound and torque/(ratio*factor) <= rating
+    assert _minimum_reduction(1.,5e-324,5e-324) is None

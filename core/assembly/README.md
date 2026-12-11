@@ -1741,3 +1741,23 @@ python -m projects.manipulator.payload_scenarios --upper-walls-m .003 .004 --for
 At 0.87 N·m, the 4/4 mm design exceeds the rating by 0.006356 N·m at
 nominal wall thickness in the extended pose with the forward 3.2 kg load.
 The selected 4/3 mm design has 0.001876 N·m of modeled headroom.
+
+#### Reduction ratio required by each stock pair
+
+Each candidate's `minimum_reductions` gives the required joint torque after
+margin, the load case that governs it and the minimum motor-to-joint reduction
+magnitude for each rated drive. With continuous standstill rating (M), blocked
+torque factor (f), and peak required joint torque (Q), the magnitude is at
+least `max(1, Q / (M × f))`. Ratios round upward for reuse in the drive
+calculation. A null magnitude means the bound exceeds the representable range.
+Either gear direction gives the same magnitude. Keep the physical direction
+when entering a signed ratio.
+
+In the preceding 0.87 N·m shoulder example, the 4/4 mm stock requires
+35.054227 N·m at the joint. Its minimum reduction magnitude is 50.365269
+(rounded upward here to six decimals). Change `--static-drive j2_shoulder 50 .80`
+to `--static-drive j2_shoulder 51 .80` and repeat the command. All four stock
+pairs now qualify, and the displacement objective selects 4/4 mm. Its required
+motor torque falls to 0.859172 N·m. At equal output speed the motor must turn
+2% faster at 51:1 than at 50:1. The example holds the blocked torque factor
+fixed; a different gearhead requires its own factor and speed rating.
