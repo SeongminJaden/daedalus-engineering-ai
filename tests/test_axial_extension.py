@@ -62,3 +62,38 @@ def test_wall_reduction_crosses_axial_displacement_allowance():
 def test_invalid_axial_limit(limit):
     with pytest.raises(ValueError,match="Axial"):
         screen([100]*6,beam_axial_limit_m=limit)
+
+
+def test_wall_selector_requalifies_reserve_and_undersize_and_reports_witness():
+    from projects.manipulator.wall_sizing import select_walls
+    options = dict(upper_walls_m=[.002,.004], forearm_walls_m=[.002,.004], stress_limit_pa=2e6,
+                   tool_limit_m=.0001, limits_nm=[100]*6, target_kg=3., required_reserve_kg=.5,
+                   wall_undersize_m=(.0001,.0001), waypoints={"up":[0,math.pi/2,0,0,0,0]})
+    baseline = select_walls(**options)
+    assert (baseline["selected"]["upper_wall_m"],baseline["selected"]["forearm_wall_m"]) == (.002,.002)
+    assert "governing_beam_axial" not in baseline["selected"]
+    r = select_walls(**options,beam_axial_limit_m=.34e-6)
+    row = r["selected"]
+    assert (row["upper_wall_m"],row["forearm_wall_m"]) == (.004,.002)
+    witness = row["governing_beam_axial"]
+    assert (witness["load_case"],witness["payload_kg"],witness["pose"],witness["endpoint"]) == ("reserve",3.5,"up","both_reduced")
+    assert (witness["upper_wall_m"],witness["forearm_wall_m"]) == pytest.approx((.0039,.0019))
+    direct = screen([100]*6,3.5,waypoints=options["waypoints"],beam_axial_limit_m=.34e-6,
+                    section_overrides={"upper_arm":Section(.08,.06,.0039),"forearm":Section(.07,.05,.0019)})
+    assert witness["demand_m"] == pytest.approx(direct["candidate"]["tool_with_beam_axial_strain"]["peak_m"],rel=1e-12)
+    near = next(c for c in r["candidates"] if (c["upper_wall_m"],c["forearm_wall_m"]) == (.002,.004))
+    assert near["target_payload_passes"] and not near["reserve_case"]["beam_axial_passes"]
+    assert near["reserve_case"]["endpoints"]["nominal"]["passes"] and not near["passes"]
+    findings = next(x for x in r["tradeoffs"] if (x["upper_wall_m"],x["forearm_wall_m"]) == (.002,.004))["findings"]
+    f, = [f for f in findings if f["check"] == "beam_axial"]
+    assert f["load_case"] == "reserve" and f["witness"]["endpoint"] == "both_reduced"
+
+
+def test_wall_selector_axial_allowance_exact_boundary():
+    from projects.manipulator.wall_sizing import select_walls
+    opts = dict(upper_walls_m=[.002],forearm_walls_m=[.004],stress_limit_pa=2e6,tool_limit_m=.0001,
+                limits_nm=[100]*6,waypoints={"up":[0,math.pi/2,0,0,0,0]})
+    r = select_walls(**opts,beam_axial_limit_m=1.)
+    demand = r["selected"]["governing_beam_axial"]["demand_m"]
+    assert select_walls(**opts,beam_axial_limit_m=demand)["selected"] is not None
+    assert select_walls(**opts,beam_axial_limit_m=math.nextafter(demand,0))["selected"] is None

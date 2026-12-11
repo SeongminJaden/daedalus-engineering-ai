@@ -2108,3 +2108,30 @@ self-weight is recomputed after the section change. This linear, rigid-joint
 comparison covers axial strain and bending of the two tubes. Joint compliance,
 tube twist, local buckling and transverse shear deformation have separate
 physical effects.
+
+#### Selecting tube walls with an axial and bending displacement ceiling
+
+The wall catalog accepts the same `--beam-axial-limit-m` argument. It applies
+the beam-only displacement check to every configured pose, target and reserve
+payload, and discrete manufacturing endpoint before ranking the stock. Each
+candidate's `governing_beam_axial` records the greatest demand and its actual
+wall thicknesses. This additional ceiling is independent of the existing
+tool-displacement constraint, which can include configured joint springs.
+
+```sh
+pose_file=$(mktemp)
+printf '%s\n' '{"up":[0,1.5707963267948966,0,0,0,0],"down":[0,-1.5707963267948966,0,0,0,0]}' > "$pose_file"
+python -m projects.manipulator.wall_sizing --upper-walls-m .002 .004 --forearm-walls-m .002 .004 \
+  --limits-nm 100 100 100 100 100 100 --stress-limit-pa 2000000 --tool-limit-m .0001 \
+  --waypoints "$pose_file" --target-kg 3 --required-reserve-kg .5 --wall-undersize-m .0001 .0001 \
+  --beam-axial-limit-m .00000034
+rm "$pose_file"
+```
+
+Without the added ceiling the minimum-mass design has 2/2 mm walls. For the
+0.340 µm ceiling the lightest qualifying pair is **4 mm upper arm / 2 mm
+forearm**. Its largest displacement is **0.326035 µm** at the 3.5 kg reserve
+load and 3.9/1.9 mm actual walls. The upright and downward poses tie in
+magnitude. The first sampled pose, upright, is recorded. The 2/4 mm pair
+passes the target payload and the nominal reserve case but reaches
+**0.341186 µm** with both walls undersize at reserve load.

@@ -77,6 +77,7 @@ def _plate_checks(section, stresses, material, k, proportional_limit):
 POINT_ALLOWABLES = (
     ("stress", "peak_root_stress_pa", "allowable_root_stress_pa", "Pa"),
     ("displacement", "peak_tool_displacement_m", "allowable_tool_displacement_m", "m"),
+    ("beam_axial", "peak_beam_axial_displacement_m", "allowable_beam_axial_displacement_m", "m"),
     ("rotation", "peak_tool_rotation_rad", "allowable_tool_rotation_rad", "rad"),
     ("pointing", "peak_pointing_error_rad", "allowable_pointing_error_rad", "rad"),
     ("target", "peak_target_offset_m", "allowable_target_offset_m", "m"),
@@ -191,7 +192,7 @@ def _select_candidate(rows, frontier, objective):
 
 def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, limits_nm, *,
                  target_kg=SPEC.payload_kg, tool_mass_kg=0., tool_com_m=(0., 0., 0.), payload_com_m=(0., 0., 0.), waypoints=None,
-                 wall_undersize_m=(0., 0.), joint_stiffness_nm_rad=None, tool_rotation_limit_rad=None,
+                 wall_undersize_m=(0., 0.), joint_stiffness_nm_rad=None, tool_rotation_limit_rad=None, beam_axial_limit_m=None,
                  pointing_axis=None, pointing_limit_rad=None, standoff_m=None, target_offset_limit_m=None,
                  standoff_range_m=None, tube_torsion=False, torsional_shear_limit_pa=None, von_mises_limit_pa=None,
                  principal_tension_limit_pa=None, principal_compression_limit_pa=None,
@@ -296,7 +297,7 @@ def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, 
                         report_tube_torsion=evaluate_torsion or plate_buckling_k is not None,
                         candidate_capacity_check=(displacement_model, tool_limit_m) if include_joint_requirements else None,
                         candidate_root_stress_limit_pa=stress_limit_pa if include_joint_requirements else None,
-                        root_normal_limits=normal_limits, report_holding_torques=report_holding_torques)
+                        root_normal_limits=normal_limits, report_holding_torques=report_holding_torques, beam_axial_limit_m=beam_axial_limit_m)
         design = sample["candidate"]
         stresses = design["beam_peaks"]
         governing = max(stresses, key=lambda link: stresses[link]["root_normal_stress_pa"])
@@ -313,6 +314,10 @@ def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, 
                    displacement_passes=displacement_ok,
                    stress_passes=stress <= stress_limit_pa, bending_passes=bending["peak_m"] <= tool_limit_m,
                    torque_passes=design["target_within_static_limits"], passes=passed)
+        if beam_axial_limit_m is not None:
+            strain = design["tool_with_beam_axial_strain"]
+            row.update(peak_beam_axial_displacement_m=strain["peak_m"], beam_axial_pose=strain["peak_pose"],
+                       beam_axial_passes=strain["passes"], passes=row["passes"] and strain["passes"])
         for mode, limit in normal_limits.items():
             sign = 1 if mode == "tension" else -1
             value, name, link, corner = max(
@@ -433,6 +438,10 @@ def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, 
             row["failed_endpoints"] = [name for name, point in endpoints.items() if not point["passes"]]
             for flag in ("stress_passes", "bending_passes", "displacement_passes", "torque_passes"):
                 row[flag] = all(point[flag] for point in endpoints.values())
+            if beam_axial_limit_m is not None:
+                corner = max(endpoints, key=lambda name:endpoints[name]["peak_beam_axial_displacement_m"])
+                for key in ("peak_beam_axial_displacement_m", "beam_axial_pose", "beam_axial_passes"):
+                    row[key] = endpoints[corner][key]
             if tool_rotation_limit_rad is not None:
                 row["rotation_passes"] = all(point["rotation_passes"] for point in endpoints.values())
             if pointing_limit_rad is not None:
@@ -470,6 +479,18 @@ def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, 
             row["target_payload_passes"] = row["passes"]
             row["reserve_case"] = reserve
             row["passes"] = row["target_payload_passes"] and reserve["passes"]
+        if beam_axial_limit_m is not None:
+            loads = [("target", target_kg, row)]
+            if required_reserve_kg:
+                loads.append(("reserve", target_kg + required_reserve_kg, row["reserve_case"]))
+            demand, load, mass, endpoint, point = max(
+                ((point["peak_beam_axial_displacement_m"], load, mass, endpoint, point)
+                 for load, mass, case in loads for endpoint, point in case.get("endpoints", {"nominal":case}).items()),
+                key=lambda entry:entry[0])
+            row["governing_beam_axial"] = dict(demand_m=demand, spare_m=beam_axial_limit_m-demand,
+                    passes=demand <= beam_axial_limit_m, load_case=load, payload_kg=mass, endpoint=endpoint,
+                    upper_wall_m=point["upper_wall_m"], forearm_wall_m=point["forearm_wall_m"],
+                    pose=point["beam_axial_pose"], joints_rad=sample["poses_rad"][point["beam_axial_pose"]])
         if link_mass_budget_kg is not None:
             row["load_cases_pass"] = row["passes"]
             row["mass_budget_spare_kg"] = link_mass_budget_kg - row["arm_link_mass_kg"]
@@ -481,6 +502,8 @@ def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, 
                 allowable_tool_displacement_m=tool_limit_m, target_kg=target_kg, tool_mass_kg=tool_mass_kg,
                 tool_com_m=list(tool_com_m), payload_com_m=list(payload_com_m), poses_rad=sample["poses_rad"], torque_margin=sample["margin"],
                 torque_limits_nm=sample["limits_nm"], wall_undersize_m=list(wall_undersize_m))
+    if beam_axial_limit_m is not None:
+        report["allowable_beam_axial_displacement_m"] = beam_axial_limit_m
     if buckling_k_factors is not None:
         report["column_yield_pa"] = material.yield_strength_pa if column_compressive_yield_pa is None else column_compressive_yield_pa
         report["column_yield_source"] = "material yield proxy" if column_compressive_yield_pa is None else "supplied compressive yield"
@@ -666,6 +689,7 @@ def add_static_arguments(parser):
     parser.add_argument("--forearm-walls-m", nargs="+", type=float, required=True)
     parser.add_argument("--stress-limit-pa", type=float, required=True)
     parser.add_argument("--tool-limit-m", type=float, required=True)
+    parser.add_argument("--beam-axial-limit-m", type=float, help="Separate tool displacement limit from axial strain plus bending of both tubes")
     parser.add_argument("--limits-nm", type=float, nargs=6, required=True)
     parser.add_argument("--link-mass-budget-kg", type=float, help="Inclusive total nominal mass limit for the six moving links in kg")
     parser.add_argument("--selection-objective", choices=("min-mass", "min-worst-displacement"), default="min-mass",

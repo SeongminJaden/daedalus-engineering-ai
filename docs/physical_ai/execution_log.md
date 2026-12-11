@@ -6046,3 +6046,12 @@ still included at least 10.285 mm² beyond the nominal footprint. The WEB
 report page showed 11 New issues, 11 empty replies and 52 credits. This
 local control used the archived pair.
 [Measurements and replay](pai-2-compression.md#selecting-a-connected-tray-patch-for-a-level-lift).
+
+### Robot design · select stock using axial strain and bending
+
+At 3 kg nominal payload, 0.5 kg reserve, 0.1 mm undersize endpoints and a
+0.340 µm displacement ceiling, the lightest qualifying stock was 4 mm for
+the upper arm and 2 mm for the forearm. At reserve load, the 3.9/1.9 mm
+endpoint reached 0.326035 µm. Swapping the nominal gauges to 2/4 mm
+reached 0.341186 µm at its undersize endpoint and failed.
+[Load cases, model boundaries and CLI](../../core/assembly/README.md#selecting-tube-walls-with-an-axial-and-bending-displacement-ceiling).
