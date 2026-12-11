@@ -216,3 +216,14 @@ performance are outside this two-surface measurement.
 
 Run `python -m scripts.bound_workcell_cable_distance SOURCE.glb EXPORT.glb`
 to reproduce the [pair bounds and witness coordinates](workcell-web-400-cable-distance.json).
+
+To localize the clearance change, clip both jackets to the same axial
+interval. Vertices inside the interval and intersections with its two end
+planes contain all vertices of the clipped triangles. This preserves the
+Z-separation lower bound and supplies surface points for the upper bound.
+Trimming 1 mm at both nominal ends still left a pair at most 2.49140 mm
+apart. Trimming 5 mm at both ends gave at least 2.59278 mm clearance
+between every adjacent pair whose two points lie in the retained interval.
+Both trimmed source intervals measured 3.000 mm to three decimals. Use
+`--x-span-m 0.005 1.145` to reproduce the 5 mm trim.
+[Paired interior measurements](workcell-web-400-cable-interior.json)

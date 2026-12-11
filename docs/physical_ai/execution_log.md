@@ -4433,3 +4433,38 @@ while all three original sample stations retained 3 mm. This CPU replay
 created no optimizer job or credit charge.
 
 A separate [full-mesh spacing bound](workcell-web-400-cable-distance.json) places the global minimum adjacent jacket distance between 2.33656 and 2.41844 mm, including the terminal ends. My Page showed ten New reports, no replies and 58 credits.
+
+## Minimum three-dimensional cable spacing in WEB job 400 — 2026-12-11 KST
+
+The closest points on the eight returned cable jackets are **2.418431 mm**
+apart. Both lie on terminal-end vertices at x = 1.150081515 m, offset by
+0.080585 mm in Y and 2.417088 mm in Z. The original global minimum was
+2.999999 mm, giving a 0.581568 mm reduction for this mesh pair. This
+includes each jacket's end cap and excludes the separate terminal blocks.
+
+The [earlier bounds](workcell-web-400-cable-distance.json) identified
+cables 1 and 2 as the only possible closest pair. Every other adjacent
+pair has at least 2.578318 mm separation along Z alone. The corresponding
+lower bound for every nonadjacent pair is at least 11.360526 mm. Among
+4,669,912 triangle pairs for cables 1 and 2, only 66 had bounding boxes
+within the vertex witness distance plus a 1e-10 m guard. For each candidate
+we evaluated both vertex-to-face directions, vertex-to-edge distances and
+interior edge-to-edge distances. Projecting the two triangles onto the
+unit vector between their nearest points supplied an independent lower
+bound for that pair. The smallest lower bound and witness distance agreed
+to the reported precision.
+
+Run `python -m scripts.measure_cable_surface_distance path/to/workcell_glb.low.glb`.
+The [surface-distance record](workcell-web-400-cable-closest.json) gives
+the original export digest, bounds, decoded face indices and coordinates.
+A constrained barycentric minimization on the two winning faces recovered
+the same endpoints and distance. A skew-edge control recovered an interior
+edge-to-edge minimum missed by the nearest vertices. A rotated control
+recovered the known vertex-to-face minimum. This measures the stationary
+triangulated assets. It uses no additional optimizer run or credits.
+
+Clipping the mesh to its interior narrowed the location of the 2.5 mm
+threshold crossing. Removing 1 mm from each nominal end still failed the
+threshold. Removing 5 mm at both ends passed for the retained surfaces.
+[Interior bounds and witnesses](workcell-web-400-cable-interior.json).
+My Page still showed ten New reports, no replies and 58 credits.
