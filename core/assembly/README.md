@@ -1517,3 +1517,26 @@ fails at 3.2 kg. At 2.00 kg, the 4/3 mm pair qualifies with 49.703 g to spare.
 The report's `link_mass_budget` entry identifies the lightest load-qualified
 geometry and its shortfall. A zero shortfall means a pair fits; a null shortfall
 means no candidate passed the load cases at any budget in this catalog.
+
+#### Link mass versus worst tool displacement
+
+`mass_displacement_frontier` lists load-qualified gauge pairs for which no
+other qualifying pair is at least as good in both nominal link mass and worst
+tool displacement and strictly better in one. Equal values in both objectives
+retain both geometries. The worst displacement covers all specified poses,
+manufacturing endpoints, and the target and reserve payloads. Each row records
+the load case, payload, endpoint and pose giving the maximum. The frontier
+includes over-budget designs and marks them explicitly. The selected design
+continues to satisfy the budget.
+
+Use the 3.0/3.2 kg reserve example with `--link-mass-budget-kg 2.0` and
+`--wall-undersize-m .0001 .0001`. Two designs remain on the frontier:
+
+| Upper/forearm walls | Moving link mass | Worst displacement | 2 kg budget |
+| --- | ---: | ---: | --- |
+| 4/3 mm | 1.950297 kg | 54.383 µm | 49.703 g spare |
+| 4/4 mm | 2.043955 kg | 49.721 µm | 43.955 g over |
+
+Both maxima occur at the extended pose, at 3.2 kg, with both walls reduced.
+Increasing the forearm from 3 to 4 mm adds 93.658 g and reduces worst displacement
+by 4.662 µm. Only the 4/3 mm design meets this budget.

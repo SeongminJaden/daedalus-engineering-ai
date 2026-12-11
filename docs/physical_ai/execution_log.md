@@ -5576,3 +5576,35 @@ the budget by 50.297 g. The lighter 3/3 mm pair failed the reserve case.
 This budget covers the six modeled link bodies, excluding drive hardware,
 tool and payload. The report distinguishes exceeding a budget from having
 no load-qualified design in the catalog.
+
+### Job 409 · reproduce the shoulder contact in MuJoCo
+
+The [MJCF collision fixture](mirrored-jaws-web-409.xml) uses two boxes per
+jaw. Their dimensions are read from the archived WEB return by splitting
+each finger at the axial shoulder and checking that each slab fills its
+rectangular section. This model retains the recess that the whole-jaw
+convex hull bridged.
+
+In MuJoCo 3.3.7 forward collision queries, the 32 mm gauge was clear at
+25.72 and 29.99 mm and contacted both shoulder boxes at 30.01 mm. This
+brackets the triangle result of 30.000 mm within 0.01 mm on each side.
+The 29 mm control had no contacts at the seven tested positions. Each pose
+was evaluated independently; these queries do not measure insertion force
+or the outcome of a dynamically driven trajectory.
+
+Use `python -m scripts.export_jaw_collision_control RETURNED.glb MODEL.xml`
+to reconstruct the fixture and `python -m scripts.replay_jaw_collision_control MODEL.xml`
+with MuJoCo installed to obtain the [contact records](mirrored-jaws-web-409-mujoco.json).
+My Page showed eleven New reports without replies and 52 credits. No WEB
+upload was needed for this independent local simulation.
+
+### Robot design · link mass versus peak tool displacement
+
+The wall selector reports load-qualified pairs that are not dominated in
+both link mass and worst tool displacement. In the 3.0/3.2 kg example with
+0.1 mm undersize on each wall, changing the forearm from 3 to 4 mm adds
+93.658 g to the nominal six-link mass and reduces worst displacement from
+54.383 to 49.721 µm. Both maxima occur at the extended pose under reserve
+load with both walls undersized. Only the 4/3 mm pair fits the 2 kg link
+budget; the report keeps the heavier alternative visible with its 43.955 g
+budget overrun. [Reproduction and ranking rule](../../core/assembly/README.md#link-mass-versus-worst-tool-displacement).

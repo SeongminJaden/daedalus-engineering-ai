@@ -135,6 +135,39 @@ def _tradeoff(row, report):
                 findings=list(findings.values()))
 
 
+def _mass_displacement_frontier(rows, target_kg, reserve_kg):
+    """Return load-qualified designs undominated in nominal mass and worst tool displacement."""
+    points = []
+    for row in rows:
+        if not row.get("load_cases_pass", row["passes"]):
+            continue
+        cases = [("target", target_kg, row)]
+        if reserve_kg:
+            cases.append(("reserve", target_kg + reserve_kg, row["reserve_case"]))
+        case, mass, endpoint, peak = max(
+            ((case, mass, endpoint, point) for case, mass, result in cases
+             for endpoint, point in result.get("endpoints", {"nominal": result}).items()),
+            key=lambda item: item[3]["peak_tool_displacement_m"])
+        spare = row.get("mass_budget_spare_kg")
+        points.append(dict(upper_wall_m=row["upper_wall_m"], forearm_wall_m=row["forearm_wall_m"],
+                           arm_link_mass_kg=row["arm_link_mass_kg"], worst_displacement_m=peak["peak_tool_displacement_m"],
+                           within_mass_budget=None if spare is None else spare >= 0, mass_budget_spare_kg=spare,
+                           witness=dict(load_case=case, payload_kg=mass, endpoint=endpoint, pose=peak["displacement_pose"])))
+    # Sorting by mass then displacement permits a sweep. Exactly tied objective pairs share a rank.
+    points.sort(key=lambda p: (p["arm_link_mass_kg"], p["worst_displacement_m"], p["upper_wall_m"], p["forearm_wall_m"]))
+    frontier = []
+    for point in points:
+        if not frontier:
+            frontier.append(point)
+            continue
+        prior = frontier[-1]
+        if (point["worst_displacement_m"] < prior["worst_displacement_m"]
+                or (point["worst_displacement_m"] == prior["worst_displacement_m"]
+                    and point["arm_link_mass_kg"] == prior["arm_link_mass_kg"])):
+            frontier.append(point)
+    return frontier
+
+
 def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, limits_nm, *,
                  target_kg=SPEC.payload_kg, tool_mass_kg=0., tool_com_m=(0., 0., 0.), waypoints=None,
                  wall_undersize_m=(0., 0.), joint_stiffness_nm_rad=None, tool_rotation_limit_rad=None,
@@ -457,6 +490,7 @@ def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, 
         report.pop("allowable_tool_bending_m", None)
         report["displacement_model"] += " and closed-section tube torsion"
     report["tradeoffs"] = [_tradeoff(row, report) for row in rows]
+    report["mass_displacement_frontier"] = _mass_displacement_frontier(rows, target_kg, required_reserve_kg)
     if required_reserve_kg:
         report.update(required_reserve_kg=required_reserve_kg, reserve_case_payload_kg=target_kg + required_reserve_kg)
         for row, summary in zip(rows, report["tradeoffs"]):
@@ -525,7 +559,7 @@ def select_for_export(options, pose, include_pose, *, configurations=None):
             if not row["passes"]:
                 raise ValueError("Pose-specific qualification disagrees with catalog selection")
             result = dict(status="qualified_static", waypoint=name,
-                        scope={k: v for k, v in replay.items() if k not in ("tradeoffs", "selected", "qualified_by_mass")},
+                        scope={k: v for k, v in replay.items() if k not in ("tradeoffs", "selected", "qualified_by_mass", "mass_displacement_frontier")},
                         endpoints=row.get("endpoints", {"nominal": row}))
             if "reserve_case" in row:
                 reserve = row["reserve_case"]

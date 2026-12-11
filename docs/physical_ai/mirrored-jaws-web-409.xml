@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mujoco model="Job 409 stepped jaw insertion">
+  <option gravity="0 0 0" />
+  <worldbody>
+    <geom name="left_0" type="box" size="0.00300000049174 0.00600000005215 0.0149999996647" pos="-0.0250000003725 0 0.0149999996647" />
+    <geom name="left_1" type="box" size="0.00650000013411 0.00600000005215 0.00499999988824" pos="-0.0215000007302 0 0.0349999992177" />
+    <geom name="right_0" type="box" size="0.00300000049174 0.00600000005215 0.0149999996647" pos="0.0250000003725 0 0.0149999996647" />
+    <geom name="right_1" type="box" size="0.00650000013411 0.00600000005215 0.00499999988824" pos="0.0215000007302 0 0.0349999992177" />
+    <body name="gauge">
+      <joint name="insertion" type="slide" axis="0 0 1" />
+      <geom name="gauge_face" type="box" size=".016 .004 .0005" pos="0 0 -.0005" mass=".01" />
+    </body>
+  </worldbody>
+</mujoco>

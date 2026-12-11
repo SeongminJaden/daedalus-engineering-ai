@@ -848,3 +848,31 @@ def test_mass_budget_shortfall_undefined_if_no_structural_candidate_passes():
 def test_invalid_link_mass_budget(value):
     with pytest.raises(ValueError, match="mass budget"):
         select_walls([.003], [.003], **KW, link_mass_budget_kg=value)
+
+
+def test_mass_displacement_frontier_handles_dominance_and_exact_ties():
+    from projects.manipulator.wall_sizing import _mass_displacement_frontier
+    # (mass, displacement). Equal objectives preserve both geometries.
+    pairs = [(3,5), (1,6), (2,6), (1,5), (1,5), (3,4), (4,4), (2,7)]
+    rows = [dict(arm_link_mass_kg=m, upper_wall_m=i, forearm_wall_m=1., passes=True,
+                 peak_tool_displacement_m=d, displacement_pose="p") for i,(m,d) in enumerate(pairs)]
+    frontier = _mass_displacement_frontier(rows, 3., 0.)
+    assert [p["upper_wall_m"] for p in frontier] == [3,4,5]
+    assert all(p["within_mass_budget"] is None for p in frontier)
+    # Cancellation can make the target deflect more than the reserve.
+    sample = rows[0] | dict(reserve_case=rows[5])
+    assert _mass_displacement_frontier([sample], 3.,.2)[0]["witness"]["load_case"] == "target"
+    assert _mass_displacement_frontier([sample | {"passes":False}], 3.,.2) == []
+
+
+def test_load_qualified_frontier_includes_overbudget_improvement_and_measured_witness():
+    opts = KW | dict(upper_walls_m=[.003,.004], forearm_walls_m=[.003,.004], limits_nm=[100]*6,
+                     wall_undersize_m=(.0001,.0001), required_reserve_kg=.2, link_mass_budget_kg=2.)
+    report = select_walls(**opts)
+    frontier = report["mass_displacement_frontier"]
+    assert [(p["upper_wall_m"],p["forearm_wall_m"]) for p in frontier] == [(.004,.003),(.004,.004)]
+    assert [p["within_mass_budget"] for p in frontier] == [True,False]
+    assert [p["worst_displacement_m"] for p in frontier] == pytest.approx([54.383155925e-6,49.721057224e-6])
+    for p in frontier:
+        assert p["witness"] == dict(load_case="reserve", payload_kg=3.2, endpoint="both_reduced", pose="extended")
+    assert [(r["upper_wall_m"],r["forearm_wall_m"]) for r in report["qualified_by_mass"]] == [(.004,.003)]
