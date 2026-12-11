@@ -266,3 +266,38 @@ def test_motion_rejects_unknown_section_override():
     from projects.manipulator.arm import Section
     with pytest.raises(ValueError, match="Unknown link"):
         motion_screen(START, END, 1., RATINGS, section_overrides={"unknown": Section(.07,.05,.003)})
+
+
+def test_refined_peak_catches_between_sample_elbow_overload():
+    from projects.manipulator.arm import Section
+    params = dict(return_duration_s=1.4, return_payload_kg=0.,
+                  section_overrides={"forearm": Section(.07, .05, .003)})
+    limits = [10., 40.5, 26.1, 5., 10., 5.]
+    coarse = motion_screen(START, END, .7, limits, **params)["candidate"]
+    fine = motion_screen(START, END, .7, limits, refine_peaks=True, **params)["candidate"]
+    assert coarse["cycle"]["passes"] and not fine["cycle"]["passes"]
+    assert fine["peak_sample_count"] <= fine["samples"] + 12
+    elbow = fine["joints"]["j3_elbow"]
+    assert elbow["moving_required_nm"] == pytest.approx(26.16557, abs=.0001)
+    # The timestamp comes from an actual new evaluation, between two grid points.
+    assert .14 < elbow["moving_peak_time_s"] < .175
+    assert fine["duration_interval"]["min_duration_s"] > .7
+    assert fine["joints"]["j3_elbow"]["cycle_rms_nm"] == coarse["joints"]["j3_elbow"]["cycle_rms_nm"]
+    slower = motion_screen(START, END, .71, limits, refine_peaks=True, **params)["candidate"]
+    assert slower["cycle"]["passes"]
+
+
+def test_return_peak_refinement_replays_independent_reverse_leg():
+    result = motion_screen(START, END, 1.5, RATINGS, payload_kg=0., return_duration_s=.7,
+                           return_payload_kg=3., refine_peaks=True)
+    reverse = motion_screen(END, START, .7, RATINGS, payload_kg=3., refine_peaks=True)
+    for name, row in result["joints"].items():
+        expected = reverse["joints"][name]
+        assert row["return_peak_required_nm"] == pytest.approx(expected["moving_required_nm"], rel=1e-6)
+        if row["return_peak_required_nm"]:
+            assert row["return_peak_time_s"] == pytest.approx(expected["moving_peak_time_s"], abs=1e-5)
+
+
+def test_flat_torque_traces_add_no_probes():
+    report = motion_screen(START, START, 1., RATINGS, refine_peaks=True, samples=5)
+    assert report["peak_sample_count"] == 5

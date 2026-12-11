@@ -685,3 +685,25 @@ is unscaled. `delta_by_joint` reports candidate minus reference on each
 axis. For an undersize case, pass the actual reduced dimensions reported
 by the wall selector. Loads here use rigid-body inverse dynamics; the
 wall selector separately evaluates static stress and elastic displacement.
+
+#### Refining a sampled torque peak
+
+Add `--refine-peaks` to the shortlisted-section command above. Starting
+from 21 uniform samples, the solver evaluates the rigid-body equations at
+six additional path positions in this example. At 0.70 s, the candidate
+shoulder and elbow reach **40.450 and 26.166 N·m**. The elbow exceeds
+26.1 N·m. At 0.71 s they reach **40.037 and 25.893 N·m**, and both
+legs pass the peak check.
+
+For each joint and leg, a three-point quadratic fit around the largest
+sampled absolute torque proposes a time to check. If the largest sample
+is at an endpoint, the adjacent interval midpoint is checked. Flat
+traces contribute no probes. The reported peaks come from evaluations
+of the dynamics, including all original samples. Each arm design uses
+at most 12 extra evaluations. `peak_sample_count` gives the actual
+number of evaluated positions. Outbound duration bounds also include
+those positions. RMS integration keeps the original uniform grid.
+
+This local search can miss a separate peak between coarse samples.
+Agreement with a finer grid is evidence of convergence for a particular
+motion; the reported peaks remain lower bounds on continuous demand.

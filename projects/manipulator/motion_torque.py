@@ -26,14 +26,16 @@ def _point_acceleration(arm, q, qd, qdd, jac):
     return jac @ qdd + speed * (derivative @ qd)
 
 
-def _duration_interval(holding, inertia, allowed, joint_names):
+def _duration_interval(holding, inertia, allowed, joint_names, fractions=None):
     """Intersect signed torque constraints in x = 1/T² for positive durations."""
+    if fractions is None:
+        fractions = np.linspace(0., 1., len(holding))
     low, high = 0., math.inf
     min_at = max_at = None
     empty = dict(feasible=False, min_duration_s=None, max_duration_s=None)
     for i, j in np.ndindex(holding.shape):
         g, h, limit = float(holding[i, j]), float(inertia[i, j]), float(allowed[j])
-        site = dict(joint=joint_names[j], path_fraction=i / (len(holding) - 1))
+        site = dict(joint=joint_names[j], path_fraction=float(fractions[i]))
         if h == 0:
             if abs(g) > limit:
                 return dict(**empty, conflict_at=site)
@@ -76,17 +78,38 @@ def _cycle_rms(fractions, outbound, returning, start_hold, end_hold, outbound_s,
     return np.sqrt(mean_square), period
 
 
+def _peak_probes(torques):
+    """Estimate the location of each joint's largest observed absolute peak."""
+    sites = set()
+    n = len(torques)
+    for series in np.abs(torques).T:
+        if np.all(series == series[0]):
+            continue
+        i = int(np.argmax(series))
+        if i == 0 or i == n - 1:
+            offset = .5 if i == 0 else -.5
+        else:
+            left, centre, right = series[i-1:i+2]
+            curvature = (centre - left) + (centre - right)
+            if curvature == 0:
+                continue
+            offset = .5 * (right - left) / curvature
+        if offset:
+            sites.add((i + offset) / (n - 1))
+    return sites
+
+
 def motion_screen(start_rad, end_rad, duration_s, limits_nm, payload_kg=3.,
                   margin=SPEC.torque_margin, samples=21, *, speed_limits_rad_s=None,
                   continuous_limits_nm=None, endpoint_dwells_s=(0., 0.), return_payload_kg=None,
-                  return_duration_s=None, section_overrides=None):
+                  return_duration_s=None, section_overrides=None, refine_peaks=False):
     """Screen the reference arm, optionally comparing a second tube design on the same move."""
     sections = starting_sections()
     baseline_arm = build_arm(sections)
     options = dict(start_rad=start_rad, end_rad=end_rad, duration_s=duration_s, limits_nm=limits_nm,
                    payload_kg=payload_kg, margin=margin, samples=samples, speed_limits_rad_s=speed_limits_rad_s,
                    continuous_limits_nm=continuous_limits_nm, endpoint_dwells_s=endpoint_dwells_s,
-                   return_payload_kg=return_payload_kg, return_duration_s=return_duration_s)
+                   return_payload_kg=return_payload_kg, return_duration_s=return_duration_s, refine_peaks=refine_peaks)
     if section_overrides is None:
         return _evaluate_motion(baseline_arm, **options)
     changes = _section_changes(sections, section_overrides)
@@ -106,7 +129,7 @@ def motion_screen(start_rad, end_rad, duration_s, limits_nm, payload_kg=3.,
 
 def _evaluate_motion(arm, start_rad, end_rad, duration_s, limits_nm, payload_kg, margin, samples,
                      speed_limits_rad_s, continuous_limits_nm, endpoint_dwells_s, return_payload_kg,
-                     return_duration_s):
+                     return_duration_s, refine_peaks):
     """Sample a quintic time law with zero endpoint velocity and acceleration."""
     start, end, limits = [np.asarray(x, dtype=float) for x in (start_rad, end_rad, limits_nm)]
     if any(v.shape != (arm.dof,) or not np.isfinite(v).all() for v in (start, end, limits)):
@@ -136,56 +159,79 @@ def _evaluate_motion(arm, start_rad, end_rad, duration_s, limits_nm, payload_kg,
             raise ValueError("Expected six positive finite continuous torque ratings in N m")
     elif np.any(dwell) and return_payload_kg is None and return_duration_s is None:
         raise ValueError("Supply continuous torque ratings or return leg settings to screen endpoint dwells")
-    u = np.linspace(0., 1., samples)[:, None]
     delta = end - start
-    q = start + (u**3 * (10 - 15*u + 6*u**2)) * delta
-    # Derivatives in path fraction equal the rates of a one-second reference move.
-    dq = 30 * u**2 * (1 - u)**2 * delta
-    ddq = 60 * u * (1 - u) * (1 - 2*u) * delta
-    times = u.ravel() * duration_s
-    with np.errstate(over="ignore", invalid="ignore"):
-        trajectory = JointTrajectory(times, q, dq / duration_s, ddq / duration_s / duration_s,
-                                     "quintic")
-    if not np.isfinite(trajectory.qd).all() or not np.isfinite(trajectory.qdd).all():
-        raise ValueError("Duration produces nonfinite trajectory derivatives")
-    inertia, holding = np.empty_like(q), np.empty_like(q)
     density = get_material(arm.material_id).density_kg_m3
     gravity = gravity_vector()
-    gravity_per_kg, inertia_per_kg = np.empty_like(q), np.empty_like(q)
-    for i in range(samples):
-        jac = position_jacobian(arm, q[i])
-        acc = _point_acceleration(arm, q[i], dq[i], ddq[i], jac)
-        gravity_per_kg[i] = -jac.T @ gravity
-        inertia_per_kg[i] = jac.T @ acc
-        holding[i] = joint_torques(arm, q[i], density)
-        inertia[i] = (mass_matrix(arm, q[i], density) @ ddq[i]
-                      + coriolis_matrix(arm, q[i], dq[i], density) @ dq[i])
     returning_mass = payload_kg if return_payload_kg is None else return_payload_kg
-    return_hold = holding + returning_mass * gravity_per_kg
-    return_inertia = inertia + returning_mass * inertia_per_kg
-    holding += payload_kg * gravity_per_kg
-    inertia += payload_kg * inertia_per_kg
-    with np.errstate(over="ignore", invalid="ignore"):
-        moving = holding + inertia / duration_s / duration_s
-        # Reversing the path preserves its normalized acceleration and quadratic velocity terms.
-        returning = (return_hold + return_inertia / return_s / return_s)[::-1]
-    if not all(np.isfinite(v).all() for v in (moving, returning, holding, return_hold)):
-        raise ValueError("Nonfinite torque along the supplied motion")
+
+    def evaluate_at(u):
+        q = start + (u**3 * (10 - 15*u + 6*u**2)) * delta
+        # Derivatives in path fraction equal the rates of a one-second reference move.
+        dq = 30 * u**2 * (1 - u)**2 * delta
+        ddq = 60 * u * (1 - u) * (1 - 2*u) * delta
+        times = u.ravel() * duration_s
+        with np.errstate(over="ignore", invalid="ignore"):
+            trajectory = JointTrajectory(times, q, dq / duration_s, ddq / duration_s / duration_s,
+                                         "quintic")
+        if not np.isfinite(trajectory.qd).all() or not np.isfinite(trajectory.qdd).all():
+            raise ValueError("Duration produces nonfinite trajectory derivatives")
+        inertia, holding = np.empty_like(q), np.empty_like(q)
+        gravity_per_kg, inertia_per_kg = np.empty_like(q), np.empty_like(q)
+        for i in range(len(u)):
+            jac = position_jacobian(arm, q[i])
+            acc = _point_acceleration(arm, q[i], dq[i], ddq[i], jac)
+            gravity_per_kg[i] = -jac.T @ gravity
+            inertia_per_kg[i] = jac.T @ acc
+            holding[i] = joint_torques(arm, q[i], density)
+            inertia[i] = (mass_matrix(arm, q[i], density) @ ddq[i]
+                          + coriolis_matrix(arm, q[i], dq[i], density) @ dq[i])
+        return_hold = holding + returning_mass * gravity_per_kg
+        return_inertia = inertia + returning_mass * inertia_per_kg
+        holding += payload_kg * gravity_per_kg
+        inertia += payload_kg * inertia_per_kg
+        with np.errstate(over="ignore", invalid="ignore"):
+            moving = holding + inertia / duration_s / duration_s
+            # Reversing the path preserves its normalized acceleration and quadratic velocity terms.
+            returning = return_hold + return_inertia / return_s / return_s
+        if not all(np.isfinite(v).all() for v in (moving, returning, holding, return_hold)):
+            raise ValueError("Nonfinite torque along the supplied motion")
+        return trajectory, holding, inertia, moving, return_hold, returning
+
+    u = np.linspace(0., 1., samples)[:, None]
+    trajectory, holding, inertia, moving, return_hold, return_at_pose = evaluate_at(u)
+    times = trajectory.time_s
+    returning = return_at_pose[::-1]
+    fractions = u.ravel()
+    peak_hold, peak_inertia, peak_moving, peak_return = holding, inertia, moving, return_at_pose
+    if refine_peaks:
+        # Both traces are indexed from start to end in physical pose here.
+        sites = sorted((_peak_probes(moving) | _peak_probes(return_at_pose)) - set(fractions))
+        if sites:
+            _, probe_hold, probe_inertia, probe_move, _, probe_return = evaluate_at(np.asarray(sites)[:, None])
+            fractions = np.concatenate((fractions, sites))
+            order = np.argsort(fractions)
+            fractions = fractions[order]
+            peak_hold = np.vstack((holding, probe_hold))[order]
+            peak_inertia = np.vstack((inertia, probe_inertia))[order]
+            peak_moving = np.vstack((moving, probe_move))[order]
+            peak_return = np.vstack((return_at_pose, probe_return))[order]
     profile = TorqueProfile(times, moving, holding, trajectory)
     rms = profile.rms_torque_nm
     rows = {}
     for j, joint in enumerate(arm.actuated_joints()):
-        peak = int(np.argmax(np.abs(moving[:, j])))
-        static_nm = margin * float(np.max(np.abs(holding[:, j])))
-        moving_nm = margin * abs(float(moving[peak, j]))
+        peak = int(np.argmax(np.abs(peak_moving[:, j])))
+        static_nm = margin * float(np.max(np.abs(peak_hold[:, j])))
+        moving_nm = margin * abs(float(peak_moving[peak, j]))
         rows[joint.name] = dict(static_required_nm=static_nm, moving_required_nm=moving_nm,
-                                moving_peak_time_s=float(times[peak]), moving_rms_nm=float(rms[j]),
+                                moving_peak_time_s=float(fractions[peak] * duration_s), moving_rms_nm=float(rms[j]),
                                 limit_nm=float(limits[j]), moving_spare_nm=float(limits[j]) - moving_nm)
     report = dict(payload_kg=payload_kg, start_rad=start.tolist(), end_rad=end.tolist(),
                 duration_s=duration_s, samples=samples, margin=margin, joints=rows,
-                duration_interval=_duration_interval(holding, inertia, limits / margin, list(rows)),
+                duration_interval=_duration_interval(peak_hold, peak_inertia, limits / margin, list(rows), fractions),
                 static_passes=all(r["static_required_nm"] <= r["limit_nm"] for r in rows.values()),
                 moving_passes=all(r["moving_spare_nm"] >= 0 for r in rows.values()))
+    if refine_peaks:
+        report["peak_sample_count"] = len(fractions)
     if speed_limits_rad_s is not None:
         # max 30*u²*(1-u)² = 15/8, attained at u=1/2 for every moving joint.
         maximum = (15 / 8) * np.abs(delta)
@@ -205,9 +251,9 @@ def _evaluate_motion(arm, start_rad, end_rad, duration_s, limits_nm, payload_kg,
         rms_cycle, period = _cycle_rms(u.ravel(), moving, returning, holding[0], return_hold[-1],
                                        duration_s, return_s, dwell)
         for j, row in enumerate(rows.values()):
-            peak = int(np.argmax(np.abs(returning[:, j])))
-            required = margin * abs(float(returning[peak, j]))
-            row.update(return_peak_required_nm=required, return_peak_time_s=float(u[peak, 0] * return_s),
+            peak = len(peak_return) - 1 - int(np.argmax(np.abs(peak_return[::-1, j])))
+            required = margin * abs(float(peak_return[peak, j]))
+            row.update(return_peak_required_nm=required, return_peak_time_s=float((1. - fractions[peak]) * return_s),
                        return_peak_spare_nm=float(limits[j]) - required,
                        start_dwell_holding_nm=float(holding[0, j]),
                        end_dwell_holding_nm=float(return_hold[-1, j]), cycle_rms_nm=float(rms_cycle[j]))
@@ -257,6 +303,8 @@ if __name__ == "__main__":
     parser.add_argument("--compare-section", nargs=4, action="append",
                         metavar=("LINK", "HEIGHT_M", "WIDTH_M", "WALL_M"),
                         help="Compare an alternate link section, repeat for multiple links")
+    parser.add_argument("--refine-peaks", action="store_true",
+                        help="Evaluate inverse dynamics at estimated outbound and return torque peaks")
     parser.add_argument("--samples", type=int, default=21)
     args = parser.parse_args()
     try:
