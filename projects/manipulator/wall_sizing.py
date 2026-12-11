@@ -283,20 +283,24 @@ def _fractional_headroom(utilization):
     return min(1.-utilization, math.nextafter(1., 0.)) if utilization > 0 else 1.
 
 
+def _margin_stock(row, target, reserve, stress_limit, tool_limit):
+    stress = _root_stress_headroom(row, target, reserve, stress_limit)
+    tool = _tool_headroom(row, target, reserve, tool_limit)
+    comparison = _stress_displacement_comparison(stress, tool)
+    peak = max(comparison["utilization"].values())
+    return dict(upper_wall_m=row["upper_wall_m"], forearm_wall_m=row["forearm_wall_m"],
+                arm_link_mass_kg=row["arm_link_mass_kg"], peak_utilization=peak,
+                minimum_fractional_headroom=_fractional_headroom(peak), **comparison)
+
+
+def _margin_rank(stock):
+    return stock["peak_utilization"], stock["arm_link_mass_kg"], stock["upper_wall_m"], stock["forearm_wall_m"]
+
+
 def _rank_stress_displacement(rows, target, reserve, stress_limit, tool_limit):
-    ranking = []
-    for row in rows:
-        if not row["passes"] or ("payload_tolerance" in row and row["payload_tolerance"] is None):
-            continue
-        stress = _root_stress_headroom(row, target, reserve, stress_limit)
-        tool = _tool_headroom(row, target, reserve, tool_limit)
-        comparison = _stress_displacement_comparison(stress, tool)
-        peak = max(comparison["utilization"].values())
-        ranking.append(dict(upper_wall_m=row["upper_wall_m"], forearm_wall_m=row["forearm_wall_m"],
-                            arm_link_mass_kg=row["arm_link_mass_kg"], peak_utilization=peak,
-                            minimum_fractional_headroom=_fractional_headroom(peak), **comparison))
-    return sorted(ranking, key=lambda p: (p["peak_utilization"], p["arm_link_mass_kg"],
-                                          p["upper_wall_m"], p["forearm_wall_m"]))
+    points = (_margin_stock(row, target, reserve, stress_limit, tool_limit) for row in rows
+              if row["passes"] and row.get("payload_tolerance", True) is not None)
+    return sorted(points, key=_margin_rank)
 
 
 def _mass_displacement_frontier(rows, target_kg, reserve_kg):
@@ -868,16 +872,26 @@ def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, 
                                        for r in sorted(rows, key=lambda r: r["arm_link_mass_kg"]) if r["passes"]]
     if best is None:
         misses = []
+        margin_misses = []
         for row, summary in zip(rows, report["tradeoffs"]):
-            if {finding["check"] for finding in summary["findings"]} != {"displacement"}:
-                continue
+            failed_checks = {finding["check"] for finding in summary["findings"]}
             if selection_objective == "max-symmetric-payload" and row["payload_tolerance"] is None:
+                continue
+            if min_stress_displacement_headroom and failed_checks and failed_checks <= {"stress_headroom", "displacement_headroom"}:
+                margin_misses.append(_margin_stock(row, target_kg, required_reserve_kg, stress_limit_pa, tool_limit_m))
+            if failed_checks != {"displacement"}:
                 continue
             point = displacement_point(row, target_kg, required_reserve_kg)
             misses.append(dict(upper_wall_m=row["upper_wall_m"], forearm_wall_m=row["forearm_wall_m"],
                                arm_link_mass_kg=row["arm_link_mass_kg"], limit_m=tool_limit_m,
                                demand_m=point["worst_displacement_m"], witness=point["witness"],
                                required_reduction_m=point["worst_displacement_m"] - tool_limit_m))
+        if min_stress_displacement_headroom:
+            nearest = min(margin_misses, key=_margin_rank, default=None)
+            if nearest is not None:
+                nearest.update(required_fractional_headroom=min_stress_displacement_headroom,
+                               shortfall_fraction=min_stress_displacement_headroom-nearest["minimum_fractional_headroom"])
+            report["closest_common_headroom_only_miss"] = nearest
         report["closest_displacement_only_miss"] = min(misses, default=None, key=lambda m: (
             m["required_reduction_m"], m["arm_link_mass_kg"], m["upper_wall_m"], m["forearm_wall_m"]))
     return report

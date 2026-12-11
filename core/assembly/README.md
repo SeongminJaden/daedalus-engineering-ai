@@ -2916,3 +2916,32 @@ rm "$pose_file"
 For this catalog the 0% request selects 1.0 / 1.0 mm (1.350357 kg), 8%
 selects 1.2 / 1.0 mm (1.378313 kg), and 10% selects 1.2 / 1.2 mm
 (1.398741 kg). No pair can supply 18% common headroom at the operating loads.
+
+#### Shortfall when no stock meets the common headroom
+
+If a positive common headroom request leaves no selected pair,
+`closest_common_headroom_only_miss` reports the otherwise eligible stock
+with the smallest shortfall. The record includes the requested and achievable
+fractions, per-check utilization and governing evidence. A null result means
+all stock failed at least one additional constraint. The diagnostic does
+not qualify a design at the requested headroom.
+
+```sh
+pose_file=$(mktemp)
+printf '%s\n' '{"extended":[0,0,0,0,0,0]}' > "$pose_file"
+for budget in 1.4 1.38; do
+  python -m projects.manipulator.wall_sizing \
+    --upper-walls-m .001 .0012 --forearm-walls-m .001 .0012 --waypoints "$pose_file" \
+    --target-kg 20 --required-reserve-kg 1 --wall-undersize-m .0001 .0001 \
+    --limits-nm 1000 1000 1000 1000 1000 1000 --stress-limit-pa 21000000 --tool-limit-m .001 \
+    --min-stress-displacement-headroom .18 --link-mass-budget-kg "$budget" |
+    python -c 'import json,sys; p=json.load(sys.stdin)["closest_common_headroom_only_miss"]; print(p["upper_wall_m"],p["forearm_wall_m"],p["minimum_fractional_headroom"],p["shortfall_fraction"])'
+done
+rm "$pose_file"
+```
+
+With a 1.40 kg mass budget, 1.2 / 1.2 mm stock achieves **17.7396%**,
+missing 18% by **0.2604 percentage points**. With a 1.38 kg budget the
+closest pair becomes 1.2 / 1.0 mm, achieving **8.5655%** and missing by
+**9.4345 percentage points**. Replaying each attainable fraction admits
+its corresponding stock while retaining the other constraints.

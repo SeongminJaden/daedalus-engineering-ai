@@ -911,3 +911,30 @@ The locally restored job 413 frame also passed. As a further control, a
 100 mm translation along the same Z rotation axis retained the motion of
 the reference corners. A raw comparison of frame origins would flag that
 case even though the rotation line and direction agree.
+
+### Verifying that the cover follows its hinge
+
+Add `--check-cover` to the frame check to test the moving geometry as well.
+For this box fixture, match each of the eight reference corners to the nearest
+vertex carried by the candidate hinge or one of its descendants in the closed
+pose. Keep that correspondence through all four rotated poses. This accepts
+a cover baked into the hinge node and covers nested mesh attachments. It
+tests the eight labeled locations; it does not certify the entire surface
+or the motion of other parts.
+
+| Candidate | Closed corner error | Largest corner error at ±90° | Result at 0.01 mm |
+| --- | ---: | ---: | --- |
+| Job 411 | 0.0000015 mm | 0.0000015 mm | Pass |
+| Job 413 | 0.0000015 mm | 282.843 mm | Fail |
+| Local detached-cover control | Same closed geometry as source | No geometry attached to hinge | Fail |
+
+The local control retains the correct empty hinge and reparents the cover to
+the world while preserving the closed pose. Its frame passes the original
+check. The attachment check rejects it before computing a rotation. This
+control was generated locally to test the measurement, and is independent
+of the observed job 413 pivot error.
+
+```sh
+python -m scripts.check_hinge_motion docs/physical_ai/offset-hinge-413-source.glb returned.glb --tolerance-mm 0.01 --check-cover
+python -m pytest -q tests/test_hinge_cover.py
+```

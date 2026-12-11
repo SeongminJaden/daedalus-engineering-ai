@@ -1059,3 +1059,22 @@ def test_full_headroom_excludes_a_small_nonzero_utilization():
                      min_stress_displacement_headroom=1.)
     assert r["selected"] is None
     assert not r["candidates"][0]["passes"]
+
+
+def test_closest_headroom_miss_replays_reduced_floor_and_excludes_other_rejections():
+    opts = dict(upper_walls_m=[.001,.0012],forearm_walls_m=[.001,.0012],stress_limit_pa=21e6,
+                tool_limit_m=.001,limits_nm=[1000]*6,waypoints={"extended":[0]*6},target_kg=20.,
+                required_reserve_kg=1.,wall_undersize_m=(.0001,.0001))
+    for budget, expected, gap in [(None,(.0012,.0012),.002604157), (1.38,(.0012,.001),.094344987)]:
+        r = select_walls(**opts,link_mass_budget_kg=budget,min_stress_displacement_headroom=.18)
+        point = r["closest_common_headroom_only_miss"]
+        assert r["selected"] is None and (point["upper_wall_m"],point["forearm_wall_m"]) == expected
+        assert point["shortfall_fraction"] == pytest.approx(gap)
+        assert point["required_fractional_headroom"] == .18
+        witness = point["witnesses"][point["governing_checks"][0]]
+        assert witness["load_case"] == "reserve" and witness["payload_kg"] == 21.
+        replay = select_walls(**opts,link_mass_budget_kg=budget,min_stress_displacement_headroom=point["minimum_fractional_headroom"])
+        assert (replay["selected"]["upper_wall_m"],replay["selected"]["forearm_wall_m"]) == expected
+    for changes in ({"link_mass_budget_kg":1.},{"stress_limit_pa":1e6},{"limits_nm":[1.]*6}):
+        r = select_walls(**(opts|changes),min_stress_displacement_headroom=.18)
+        assert r["closest_common_headroom_only_miss"] is None

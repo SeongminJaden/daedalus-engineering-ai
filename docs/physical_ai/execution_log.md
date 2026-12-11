@@ -6615,3 +6615,21 @@ root stress and tool deflection selects 1.2 / 1.0 mm stock (1.378313 kg).
 A 10% requirement selects 1.2 / 1.2 mm (1.398741 kg), and 18% excludes
 all four pairs. These are static point-load and discrete thickness checks.
 [CLI replay and operating limits](../../core/assembly/README.md#minimum-mass-with-a-required-common-stress-and-displacement-headroom).
+
+### WEB hinge acceptance · moving cover corner correspondence
+
+The frame checker can now follow actual hinge-attached vertices. A locally
+detached cover passes the frame-only check with unchanged closed geometry,
+but fails the attachment check. Job 411 retained the eight corners within
+0.000002 mm across all sampled poses. Job 413 matched at rest and missed
+by 282.843 mm at 90°. The twelve reports remained New without replies.
+The balance stayed at 46 credits. [Replay](pai-2-compression.md#verifying-that-the-cover-follows-its-hinge).
+
+### Robot design · closest attainable common headroom
+
+No stock in the four-pair catalog met the 18% requirement at the
+21 kg extended-arm load. With a 1.40 kg budget the 1.2 / 1.2 mm pair
+missed by 0.2604 percentage points. With a 1.38 kg budget the 1.2 /
+1.0 mm pair missed by 9.4345 points. Replaying the attainable headroom
+admitted each reported pair. A candidate violating another design limit
+is excluded from this diagnosis.
