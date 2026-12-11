@@ -672,8 +672,15 @@ python -m projects.manipulator.motion_torque \
 | 4 / 3 | 1.95030 | 40.309 | 26.076 | 12.742 |
 
 At the example shoulder and elbow ratings of 40.5 and 26.1 N·m, the
-reference arm exceeds both ratings and the candidate passes the sampled
-round-trip peak check. The peaks include a 1.3 torque margin; cycle RMS
+21-sample calculation puts the candidate below both ratings. This
+classification changes with finer sampling. With 65 samples, the candidate
+elbow reaches 26.162 N·m. With 129 samples, the shoulder and elbow reach
+40.448 and 26.164 N·m, so the elbow exceeds its rating. The reference arm
+reaches 40.849 and 26.287 N·m on the same grid. Increasing outbound time
+to 0.71 s gives 40.036 and 25.891 N·m for the candidate and passes the
+129-sample round-trip check. Reproduce with `--samples 129` and vary only
+`--duration-s`. These sampled peaks are lower bounds on continuous-time
+peak demand. The peaks include a 1.3 torque margin; cycle RMS
 is unscaled. `delta_by_joint` reports candidate minus reference on each
 axis. For an undersize case, pass the actual reduced dimensions reported
 by the wall selector. Loads here use rigid-body inverse dynamics; the
