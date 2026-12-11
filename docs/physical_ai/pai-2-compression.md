@@ -765,5 +765,37 @@ the +X end, then applied a +90° turn about the named hinge's local Z axis.
 Tip displacement from the source replay was 0.0000015 mm. Software selecting
 the hinge can reproduce this motion; software selecting the child by its
 original name cannot. The tested pivot coincides with the world origin.
-The offset right hinge remains an offline control, so this result establishes
-no bound on rotation errors for offset pivots.
+Job 413 below tests the offset right hinge.
+
+## WEB job 413 · offset hinge
+
+The right-hinge fixture has the same closed shape as job 411. Its hinge is
+translated 200 mm along X, with the cover translated back in its parent frame.
+Both jobs used Measurement · Digital Twin, Auto reduction and GLB output.
+The source was 1,436 bytes (SHA-256
+`2bd2790e7d389ab2ba3d3b3f2e1d3b3cb45288fd0aae8618f97b60cb43b73c05`).
+The 4,808-byte return has SHA-256
+`101ac328ad75eba15d4b693e9f9f200707626f27beb7e577251d07942b081d10`.
+
+The raw GLB places the returned hinge at the root with an identity transform.
+All eight closed cover corners agree within 0.000002 mm. In a local +90°
+rotation about Z, the reference +X end stays on the pivot at (200, 0, 0) mm.
+The exported end goes to (0, 200, 0) mm, a 282.843 mm positional error.
+The origin-pivot control in job 411 has a tip error below 0.000002 mm.
+These are rigid-transform replays. No physical motion was measured.
+
+To repeat with the original and downloaded GLBs in the same directory:
+
+```sh
+python - <<'PYTHON'
+from pathlib import Path
+import numpy as np
+from scripts.prepare_hinge_datum import replay
+d = Path("artifacts/beta/hinge-datum-001")
+for side in ("left", "right"):
+    a, tip = replay(d / f"{side}-hinge.glb")
+    b, returned_tip = replay(d / f"{side}-hinge.low.glb")
+    print(side, "max corner error (mm)", 1000 * np.linalg.norm(a-b, axis=1).max(),
+          "rotated tip error (mm)", np.linalg.norm(tip-returned_tip))
+PYTHON
+```

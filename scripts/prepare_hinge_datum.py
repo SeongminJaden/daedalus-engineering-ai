@@ -23,10 +23,15 @@ def build(pivot_x):
 def replay(path):
     scene = trimesh.load_scene(path, process=False)
     hinge, _ = scene.graph["hinge"]
-    cover, geometry = scene.graph["cover"]
-    if scene.graph.transforms.parents["cover"] != "hinge":
-        raise ValueError("Cover is not directly attached to the reference hinge")
-    vertices = trimesh.transform_points(scene.geometry[geometry].vertices, cover)
+    if "cover" in scene.graph.nodes:
+        if scene.graph.transforms.parents["cover"] != "hinge":
+            raise ValueError("Cover is not directly attached to the reference hinge")
+        cover, geometry = scene.graph["cover"]
+    else:
+        cover, geometry = scene.graph["hinge"]
+        if geometry is None:
+            raise ValueError("Neither the hinge nor its named cover carries geometry")
+    vertices = np.unique(trimesh.transform_points(scene.geometry[geometry].vertices, cover), axis=0)
     # Select the centre of the named cover's +X end in the rest pose.
     tip = vertices[np.isclose(vertices[:, 0], vertices[:, 0].max())].mean(axis=0)
     turn = trimesh.transformations.rotation_matrix(np.pi / 2, (0, 0, 1))

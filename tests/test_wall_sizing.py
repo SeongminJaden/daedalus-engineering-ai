@@ -950,3 +950,21 @@ def test_budget_shortfall_replay_matches_governing_displacement_at_reserve():
     replay = select_walls(**opts, link_mass_budget_kg=threshold)
     assert replay["selected"]["mass_budget_spare_kg"] == 0.
     assert replay["selected_tool_displacement_headroom"] == headroom
+
+
+def test_one_wall_nominal_matches_independent_replays_at_selected_stock():
+    opts = dict(upper_walls_m=[.0012], forearm_walls_m=[.0012], stress_limit_pa=1e8,
+                tool_limit_m=.0008, limits_nm=[1000]*6, target_kg=20., required_reserve_kg=1.,
+                waypoints={"extended": [0]*6, "upright": [0,math.pi/2,0,0,0,0]})
+    report = select_walls(**opts, wall_undersize_m=(.0001,.0001))
+    baseline = report["selected_tool_displacement_headroom"]["demand_m"]
+    fixed = report["selected_tool_displacement_with_one_wall_nominal"]
+    for link, undersizes, remaining, endpoint in [("upper_arm",(0.,.0001),"forearm","forearm_reduced"),
+                                                 ("forearm",(.0001,0.),"upper_arm","upper_reduced")]:
+        independent = select_walls(**opts, wall_undersize_m=undersizes)
+        expected = independent["selected_tool_displacement_headroom"]
+        assert fixed[link] == dict(**expected, reduction_m=baseline-expected["demand_m"])
+        assert expected["witness"] == dict(load_case="reserve", payload_kg=21., endpoint=endpoint, pose="extended")
+        assert set(independent["selected_tool_displacement_with_one_wall_nominal"]) == {remaining}
+    assert fixed["upper_arm"]["reduction_m"] == pytest.approx(.000040437042)
+    assert fixed["forearm"]["reduction_m"] == pytest.approx(.0000221934986)

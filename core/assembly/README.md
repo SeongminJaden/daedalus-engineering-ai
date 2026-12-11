@@ -2784,3 +2784,35 @@ A positive shortfall quantifies the mechanical loss reduction required to
 keep the stated deadline and watt budget. A zero shortfall says only that
 the energy fits. The fixed travel and existing dwells must also fit the
 deadline, as recorded by `current_meets_deadline`.
+
+#### Which tube wall tolerance contributes more to tool deflection?
+
+For the selected stock, `selected_tool_displacement_with_one_wall_nominal`
+reports the change in worst static tool displacement if one link is supplied
+at its nominal wall thickness. The other link retains its specified undersize.
+Each comparison searches the remaining manufacturing endpoints, sampled poses
+and target and reserve loads independently. The nominal stock pair stays fixed.
+
+```sh
+pose_file=$(mktemp)
+printf '%s\n' '{"extended":[0,0,0,0,0,0],"upright":[0,1.5707963267948966,0,0,0,0]}' > "$pose_file"
+python -m projects.manipulator.wall_sizing \
+  --upper-walls-m .001 .0012 --forearm-walls-m .001 .0012 \
+  --waypoints "$pose_file" --target-kg 20 --required-reserve-kg 1 --wall-undersize-m .0001 .0001 \
+  --limits-nm 1000 1000 1000 1000 1000 1000 --stress-limit-pa 100000000 --tool-limit-m .0008 \
+  --plate-buckling-k 4 --plate-proportional-limit-pa 180000000 --plate-min-factor 2 |
+  python -c 'import json,sys; r=json.load(sys.stdin); print(r["selected_tool_displacement_headroom"], r["selected_tool_displacement_with_one_wall_nominal"])'
+rm "$pose_file"
+```
+
+| Thickness condition, nominal stock 1.2 / 1.2 mm | Worst displacement | Reduction from original allowances |
+| --- | ---: | ---: |
+| Both walls may be 0.1 mm undersize | 0.790390 mm | — |
+| Upper arm held at nominal | 0.749953 mm | 40.437 µm |
+| Forearm held at nominal | 0.768197 mm | 22.193 µm |
+
+For this arm the upper tube offers the larger displacement reduction.
+The governing case remains the extended pose with 21 kg in all three runs.
+These differences describe the specified discrete thickness endpoints;
+intermediate gauges and statistical manufacturing variation require additional
+measurements or calculations.

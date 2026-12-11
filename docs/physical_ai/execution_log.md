@@ -6524,3 +6524,24 @@ The eleven existing reports still showed New with no replies. The named
 hinge remained selectable after the optimizer folded its child into it;
 its simulated quarter-turn reproduced the reference tip within 0.000002 mm.
 No new issue was filed. [Input, return and replay](pai-2-compression.md#web-job-411--hinge-replay).
+
+### Robot design · tool displacement sensitivity to undersized tube walls
+
+The selected upper-arm and forearm walls are both 1.2 mm nominal. With
+0.1 mm undersize allowed on both, the worst modeled tool displacement was
+0.790390 mm. Holding only the upper arm at nominal recovered 40.437 µm;
+holding only the forearm at nominal recovered 22.193 µm. All three cases
+were governed by the extended pose at the 21 kg reserve load. The comparison
+uses discrete wall endpoints and static loads. [Model and replay](../../core/assembly/README.md#which-tube-wall-tolerance-contributes-more-to-tool-deflection).
+
+### WEB job 413 · rotated tip error with an offset hinge
+
+One matched offset source was submitted after checking the official guide,
+job list and 3-credit quote. The job completed in 65 s. The balance fell
+from 49 to 46. The returned identity hinge transform moved the simulated
+tip 282.843 mm from its reference after a quarter-turn despite matching
+closed geometry. [Inputs, hashes and replay](pai-2-compression.md#web-job-413--offset-hinge).
+The eleven previous reports had no replies. A manual Optimizer report was
+filed for job 413 with the engine log attached automatically. The account
+listed twelve reports and the new title appeared with status New. Follow
+up on an organizer reply or a relevant export change before any retest.
