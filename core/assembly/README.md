@@ -1974,3 +1974,37 @@ of full backlash. The transverse tool direction and 3 mrad pointing tolerance
 permit **6.000 mrad**. The 10 mrad gearbox exceeds the combined limit by
 4 mrad. Set both full-span arguments to `.006` to reproduce a passing design
 with 0.120 mm centered position error and 3 mrad centered pointing error.
+
+#### Simultaneous backlash at up to three joints
+
+```sh
+python -m projects.manipulator.backlash_sweep --joint-backlash j2_shoulder .002 \
+  --joint-backlash j3_elbow .002 --allowable-m .0007
+```
+
+The shoulder and elbow each have 2 mrad of total output play, centered on the
+commanded angle. At full extension their individual tool-origin displacements
+are 0.600000 and 0.406962 mm, both within the 0.700 mm allowance. With both
+joints displaced by −1 mrad, the observed displacement is **1.00696138 mm**.
+The result records both the commanded and perturbed joint angles and the two
+world TCP positions. Use `--tcp-m X Y Z` for a point fixed in the tool frame.
+The default checks the extended and bent poses. `--waypoints FILE` and
+`--interior-samples N` select alternate sampled configurations.
+
+At each pose the program evaluates all distinct flank combinations (at most
+eight). A corner exceeding the allowance demonstrates failure. An interior
+combination can produce a larger error than every corner. A separate bound
+covers the continuous backlash intervals **at each sampled pose**: conceptually
+apply the joint offsets one at a time in serial-chain order from base to tool.
+Every earlier joint rotates the later joint axis and TCP together, preserving
+their relative radius. Each step is at most that joint's individual maximum
+centered chord. The sum of those chords bounds the net TCP displacement by
+the triangle inequality. The report takes the largest sum over the sampled
+poses, 1.00696150 mm here.
+
+`bounded_within_limit` means the bound meets the allowance at every sampled
+pose. `observed_exceedance` records an explicit failing corner.
+`inconclusive` means the observed corners meet the allowance while the bound
+exceeds it. The calculation assumes rigid links, independent angular intervals
+and no reduction of play by mechanical stops. Distances use floating-point FK. Qualification between commanded poses
+requires separate analysis.

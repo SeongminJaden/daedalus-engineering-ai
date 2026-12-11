@@ -173,3 +173,15 @@ def test_contact_area_union_deduplicates_triangles_and_requires_opposing_normals
     upper = horizontal_union(duplicated, .80, 1)
     assert lower.intersection(upper).area == pytest.approx(800.)
     assert horizontal_union(duplicated, .74, 1).is_empty
+
+
+def test_detached_double_sided_cover_can_hide_a_depth_step():
+    from scripts.measure_detached_rail_depth import rail_images
+
+    rail = trimesh.creation.box([.008, .060, .004])
+    rail.apply_translation([0, .770, 0])
+    closed, _ = rail_images([("rail", rail)], 0, 0, (8, 4))
+    roof = rail.submesh([np.flatnonzero(rail.face_normals[:, 1] > .99)], append=True)
+    single, double = rail_images([("roof", roof)], 0, 0, (8, 4))
+    assert not np.isfinite(single).any() and np.isfinite(double).all()
+    np.testing.assert_allclose(double - closed, .060, atol=1e-12)

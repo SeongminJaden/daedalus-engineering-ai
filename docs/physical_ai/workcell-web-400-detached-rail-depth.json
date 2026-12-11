@@ -1,0 +1,74 @@
+{
+  "job": 400,
+  "sha256": {
+    "source": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+    "export": "89ed5d99dfe970c26dd88b38ea7765fd3dc024348ec39515360fcddfe9d5b7b1"
+  },
+  "pitch_mm": 1.0,
+  "shape_rows_cols": [
+    20,
+    1220
+  ],
+  "rows": [
+    {
+      "asset": "source",
+      "rail": "rail-0",
+      "primitive_double_sided": [
+        false
+      ],
+      "pixels": 24400,
+      "front_hits": 24400,
+      "two_sided_hits": 24400,
+      "material_hits": 24400,
+      "beyond_30mm": 0,
+      "far_height_shift_mm": null
+    },
+    {
+      "asset": "source",
+      "rail": "rail-1",
+      "primitive_double_sided": [
+        false
+      ],
+      "pixels": 24400,
+      "front_hits": 24400,
+      "two_sided_hits": 24400,
+      "material_hits": 24400,
+      "beyond_30mm": 0,
+      "far_height_shift_mm": null
+    },
+    {
+      "asset": "export",
+      "rail": "rail-0",
+      "primitive_double_sided": [
+        true
+      ],
+      "pixels": 24400,
+      "front_hits": 13720,
+      "two_sided_hits": 24400,
+      "material_hits": 24400,
+      "beyond_30mm": 10680,
+      "far_height_shift_mm": [
+        59.99082326889038,
+        59.99082326889038
+      ]
+    },
+    {
+      "asset": "export",
+      "rail": "rail-1",
+      "primitive_double_sided": [
+        true,
+        true,
+        true
+      ],
+      "pixels": 24400,
+      "front_hits": 13711,
+      "two_sided_hits": 24400,
+      "material_hits": 24400,
+      "beyond_30mm": 10689,
+      "far_height_shift_mm": [
+        59.99082326889038,
+        59.99082326889038
+      ]
+    }
+  ]
+}

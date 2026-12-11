@@ -389,6 +389,29 @@ describe mesh coverage and do not estimate contact pressure or bearing capacity.
 Run `python -m scripts.measure_rail_contact_area WORKCELL_DIR` with NumPy,
 trimesh and Shapely 2.1.2.
 
+#### A complete underside silhouette can hide a 60 mm depth error
+
+We isolated each named rail from the source and returned job 400 assemblies
+and cast a 1 mm orthographic pixel grid from below. The source primitives
+use the default single-sided material. All returned rail primitives declare
+`doubleSided: true`. Source and return both hit all 24,400 rays per rail
+when respecting those settings. At the missing lower faces the returned
+mesh instead exposed the back of the upper face.
+
+| Returned rail | Hits with front faces only | Hits with declared material | Pixels 59.991 mm farther from the observer |
+| --- | ---: | ---: | ---: |
+| 0 | 13,720 | 24,400 | 10,680 |
+| 1 | 13,711 | 24,400 | 10,689 |
+
+Thus full silhouette coverage coexisted with a nearly one-rail-thickness
+depth change on 43.79% of sampled pixels across both rails. The earlier
+polygon areas measure continuous projected coverage. These pixel counts
+depend on pitch and alignment. This is an isolated mesh ray-cast result;
+the bench would occlude the underside in the assembled scene.
+
+[Asset hashes, material flags and depths](workcell-web-400-detached-rail-depth.json).
+Run `python -m scripts.measure_detached_rail_depth WORKCELL_DIR`.
+
 ## Initial sampling budget
 
 - Thirteen families × five parameter sets = **65 unique CAD assets**.

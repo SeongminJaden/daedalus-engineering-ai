@@ -5962,3 +5962,23 @@ With a 40 mm eccentric TCP, the 0.150 mm position tolerance permits
 3 mrad permits 6 mrad, making it the governing requirement. Replaying the
 design with 6 mrad gives 0.120 mm centered tool displacement and 3 mrad
 pointing error. [Design calculation and CLI](../../core/assembly/README.md#sizing-the-allowable-output-backlash-from-tool-tolerances).
+
+### Job 400 · detached rail silhouettes and depth
+
+All returned rail primitives use double-sided materials. With those flags
+the isolated undersides covered all 48,800 orthographic rays across the two
+rails, just as in the source. On 21,369 rays, however, the visible surface
+lay 59.991 mm beyond the source bottom. The front-only control lost these
+same hits. This is a perception consequence of the existing contact-face
+observation. Eleven reports remained New with empty replies and 52 credits;
+no duplicate issue or service run. [Material flags and depth results](dataset.md#a-complete-underside-silhouette-can-hide-a-60-mm-depth-error).
+
+### Robot design · simultaneous shoulder and elbow backlash
+
+For the sampled poses, the individual shoulder and elbow spans displace
+the rigid TCP by at most 0.6000 and 0.4070 mm respectively, both within
+the 0.700 mm allowance. Applying the two joint offsets simultaneously
+produced a 1.006961375 mm displacement. A separate continuous-play bound
+was 1.006961497 mm at the worst sampled pose. The failing corner is an
+explicit load-free kinematic counterexample.
+[CLI and bounds](../../core/assembly/README.md#simultaneous-backlash-at-up-to-three-joints).
