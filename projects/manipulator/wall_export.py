@@ -193,10 +193,8 @@ def audit_stock_inertia(directory):
     return report
 
 
-def replay_static_nominal(directory):
+def replay_static_nominal(directory, *, include_endpoints=False):
     """Reanalyse the stored nominal stock and compare the recorded gravity checks."""
-    from .payload import screen
-
     manifest = json.loads((Path(directory)/"manifest.json").read_text())
     if "static_gauge_qualification" not in manifest:
         raise ValueError("Nominal static replay needs a static gauge qualification")
@@ -205,7 +203,43 @@ def replay_static_nominal(directory):
     sections = {name:Section(**dims) for name,dims in manifest["nominal_sections_m"].items()}
     if set(sections) != set(starting_sections()):
         raise ValueError("Incomplete nominal stock for static replay")
+    nominal = _replay_gravity_case(manifest, evidence, gauge, sections)
+    if not include_endpoints:
+        return nominal
+    endpoints = gauge.get("endpoints",{})
+    offsets = gauge.get("signed_deviations_m",[])
+    if not endpoints and not offsets:
+        return dict(nominal, endpoints={})
+    if (set(endpoints) != {"minimum","maximum"} or len(offsets) != 2 or
+            not all(math.isfinite(v) for v in offsets) or offsets[0] > offsets[1]):
+        raise ValueError("Incomplete or inconsistent static wall endpoint specification")
+    nominal["endpoints"] = {}
+    for name,offset in zip(("minimum","maximum"),offsets):
+        saved = endpoints[name]
+        actual = replace(sections["forearm"], wall_thickness_m=sections["forearm"].wall_thickness_m + offset)
+        if (saved["wall_m"] != actual.wall_thickness_m or saved["outer_width_m"] != actual.outer_width_m or
+                saved["outer_height_m"] != actual.outer_height_m or not saved["eligible"]):
+            raise ValueError(f"Static replay {name} endpoint identity differs from the specified wall")
+        if (saved["tcp_bending"]["tcp_local_m"] != gauge["tcp_bending"]["tcp_local_m"] or
+                saved["tcp_bending"]["limit_m"] != gauge["tcp_bending"]["limit_m"] or
+                saved["forearm_root_normal_stress"]["limit_pa"] != gauge["forearm_root_normal_stress"]["limit_pa"]):
+            raise ValueError(f"Static replay {name} endpoint uses a different structural requirement")
+        try:
+            result = _replay_gravity_case(manifest,evidence,saved,sections | {"forearm":actual})
+        except ValueError as exc:
+            raise ValueError(f"{name} endpoint: {exc}") from exc
+        nominal["endpoints"][name] = dict(wall_m=actual.wall_thickness_m, **result)
+    return nominal
+
+
+def _replay_gravity_case(manifest, evidence, gauge, sections):
+    from .payload import screen
     arm = build_arm(sections)
+    section = sections["forearm"]
+    if (gauge["outer_width_m"] != section.outer_width_m or gauge["outer_height_m"] != section.outer_height_m
+            or gauge["wall_m"] != section.wall_thickness_m or not math.isclose(
+                gauge["forearm_mass_kg"], arm.link("forearm").mass_kg(get_material(arm.material_id).density_kg_m3), rel_tol=1e-10)):
+        raise ValueError("Static replay nominal or endpoint stock dimensions or mass differ")
     if arm.material_id != manifest["material"]:
         raise ValueError("Nominal static replay material differs from manifest")
     names = [joint.name for joint in arm.actuated_joints()]
@@ -469,11 +503,13 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Audit selected-stock STEP and URDF inertia against the specified tube walls")
     parser.add_argument("directory", type=Path, help="Existing selected-stock export directory")
     parser.add_argument("--replay-static", action="store_true", help="Also rerun the nominal static load checks from the bundle manifest")
+    parser.add_argument("--replay-static-endpoints", action="store_true",
+                        help="Also replay nominal and all specified static wall endpoints")
     args = parser.parse_args()
     try:
         result = audit_stock_inertia(args.directory)
-        if args.replay_static:
-            result["nominal_static_replay"] = replay_static_nominal(args.directory)
+        if args.replay_static or args.replay_static_endpoints:
+            result["nominal_static_replay"] = replay_static_nominal(args.directory, include_endpoints=args.replay_static_endpoints)
         print(json.dumps(result, indent=2, allow_nan=False))
     except (OSError, ValueError, KeyError, TypeError, ET.ParseError, ModuleNotFoundError) as exc:
         parser.exit(2, f"Stock inertia audit failed: {exc}\n")

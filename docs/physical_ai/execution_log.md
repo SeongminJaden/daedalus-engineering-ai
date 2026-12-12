@@ -8360,3 +8360,16 @@ reanalysis covers nominal stock.
 
 The WEB dashboard listed 13 New reports without replies and 43 credits.
 No additional optimization job was submitted.
+
+### 2026-12-13 · Replay both specified wall endpoints from the static bundle
+
+The 75 × 44 mm forearm at its 3.4 mm endpoint reproduced 360.812 µm
+peak working-point displacement and 6.774974 MPa forearm root stress,
+leaving 9.188 µm and 0.225026 MPa against the specified limits. At
+3.6 mm the shoulder rating margin fell to 0.005125 N·m. The endpoint
+replay checks the recorded dimensions against the signed deviations and
+reruns all six holding demands across nine poses.
+[Endpoint command and results](../../core/assembly/README.md#reanalyse-the-specified-static-wall-endpoints).
+
+The WEB dashboard showed 13 New reports without replies and 43 credits.
+No new service job was submitted.

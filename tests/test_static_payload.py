@@ -641,6 +641,28 @@ def test_static_profile_export_publishes_selected_dimensions_and_static_only(tmp
     original = manifest_file.read_bytes()
     nominal = replay_static_nominal(dest)
     assert nominal["pose_count"] == 1 and len(nominal["holding_requirements"]) == 6
+    replay = replay_static_nominal(dest,include_endpoints=True)
+    assert set(replay["endpoints"]) == {"minimum","maximum"}
+    for corruption in ("swapped","torque","stress","tcp"):
+        changed = json.loads(original)
+        ends = changed["static_gauge_qualification"]["gauge"]["endpoints"]
+        if corruption == "swapped":
+            ends["minimum"],ends["maximum"] = ends["maximum"],ends["minimum"]
+        elif corruption == "torque":
+            ends["maximum"]["holding_requirements"][1]["spare_nm"] += .01
+        elif corruption == "stress":
+            ends["minimum"]["forearm_root_normal_stress"]["pose"] = "missing"
+        else:
+            ends["minimum"]["tcp_bending"]["headroom_m"] += 1e-6
+        manifest_file.write_text(json.dumps(changed))
+        with pytest.raises(ValueError,match="endpoint"):
+            replay_static_nominal(dest,include_endpoints=True)
+    no_endpoints = json.loads(original)
+    case = no_endpoints["static_gauge_qualification"]["gauge"]
+    del case["endpoints"], case["signed_deviations_m"]
+    manifest_file.write_text(json.dumps(no_endpoints))
+    assert replay_static_nominal(dest,include_endpoints=True)["endpoints"] == {}
+    manifest_file.write_bytes(original)
     for metric, field in (("tcp_bending","peak_m"),("forearm_root_normal_stress","peak_pa"),("holding_requirements","signed_holding_nm")):
         corrupted = json.loads(original)
         row = corrupted["static_gauge_qualification"]["gauge"][metric]

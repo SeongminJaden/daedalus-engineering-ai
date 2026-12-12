@@ -5252,3 +5252,27 @@ requiring 153.96733 N·m after the 1.1 multiplier. The software replay
 covers nominal stock. Endpoint and collision checks use their own
 procedures. CAD readback checks the exported geometry. Physical stress,
 deflection and holding measurements require a built arm and instrumentation.
+
+#### Reanalyse the specified static wall endpoints
+
+```sh
+python -m projects.manipulator.wall_export artifacts/design/static-75x44-001 --replay-static-endpoints
+```
+
+The endpoint option runs the nominal check and reconstructs each actual
+wall from the nominal section and its signed offset. It checks the stored
+endpoint label, dimensions, mass, common TCP and stress requirements,
+then repeats the same nine-pose structural and holding analysis.
+
+| Actual wall | Peak TCP displacement | Peak forearm root stress | Shoulder rating headroom |
+| --- | ---: | ---: | ---: |
+| 3.4 mm | 360.812 µm | 6.774974 MPa | 0.060322 N·m |
+| 3.6 mm | 353.975 µm | 6.460423 MPa | 0.005125 N·m |
+
+The thin endpoint governs the TCP and stress margins. The thick endpoint
+governs the shoulder margin. TCP and shoulder are governed
+by full extension and stress by the primary pose. Read the `endpoints`
+entries under `nominal_static_replay` for all six joints and witnesses.
+A static selection with no specified offsets returns an empty endpoint
+mapping. This replay checks recorded engineering calculations at discrete
+walls. It does not rerun CAD clearance or measure manufactured hardware.
