@@ -1,0 +1,48 @@
+{
+  "job": 400,
+  "gate_radius_mm": 20,
+  "inputs": {
+    "workcell-web-400-tray-localization.json": "27c422433c25b64d713ca10ac335e9a6ad7dac0cc813f6695ed6608b6b2b244c",
+    "workcell-web-400-tray-foreground.json": "19f68c3fbc50581583117d875a13f21e66b5ecbdc44b1181ad15ecc960a744bd"
+  },
+  "rows": [
+    {
+      "mesh": "workcell.glb",
+      "false_tray": 2,
+      "strip_rays": 53,
+      "clean_steps_mm": [
+        9.114046305649046,
+        16.86887209700331
+      ],
+      "corrupted_step_mm": 262.8130759663321,
+      "recovery_from_last_accepted_mm": 7.764500079004554,
+      "consistent_alias_steps_mm": [
+        9.114046305649046,
+        16.86887209700331
+      ],
+      "clean_accepted": true,
+      "corrupted_rejected": true,
+      "recovery_accepted": true,
+      "consistent_alias_accepted": true
+    },
+    {
+      "mesh": "decoded.glb",
+      "false_tray": 2,
+      "strip_rays": 53,
+      "clean_steps_mm": [
+        9.195107968324125,
+        16.886549018929376
+      ],
+      "corrupted_step_mm": 262.7142556422856,
+      "recovery_from_last_accepted_mm": 7.699802971373574,
+      "consistent_alias_steps_mm": [
+        9.195107968324125,
+        16.886549018929376
+      ],
+      "clean_accepted": true,
+      "corrupted_rejected": true,
+      "recovery_accepted": true,
+      "consistent_alias_accepted": true
+    }
+  ]
+}

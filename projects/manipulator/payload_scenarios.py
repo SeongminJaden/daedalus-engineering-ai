@@ -412,7 +412,7 @@ def compare_scenarios(scenarios, *, export_directory=None, static_drives=None, m
                       motor_speed_checks=None, report_signed_drive_torques=False, shared_reduction_joints=None,
                       shared_reduction_candidates=None, catalog_holding_headroom=0., catalog_speed_headroom=0.,
                       catalog_backlash=None, catalog_backlash_limit_m=None, catalog_backlash_tcp_m=None,
-                      catalog_backlash_orientation_limit_rad=None, catalog_backlash_pointing=None, service_com_segment=None, service_com_hull=None, service_com_travel=None, compare_com_travel=False, min_com_travel_m=None, stroke_motor_hold=False, stroke_ratio_candidates=None, stroke_gearbox_parts=None, stroke_part_output_ratings=None, stroke_part_play=None, stroke_assembly_parts=None, **options):
+                      catalog_backlash_orientation_limit_rad=None, catalog_backlash_pointing=None, service_com_segment=None, service_com_hull=None, service_com_travel=None, compare_com_travel=False, min_com_travel_m=None, stroke_motor_hold=False, stroke_ratio_candidates=None, stroke_gearbox_parts=None, stroke_part_output_ratings=None, stroke_part_play=None, stroke_assembly_parts=None, require_stroke_assembly=False, **options):
     """Select one common geometry for a sequence of (name, tool-local XYZ) load cases."""
     if not 1 <= len(scenarios) <= 8:
         raise ValueError("Specify 1 to 8 named payload CoM scenarios")
@@ -460,6 +460,8 @@ def compare_scenarios(scenarios, *, export_directory=None, static_drives=None, m
             if joint in assembly or name not in part_play.get(joint,{}):
                 raise ValueError("Stroke assembly needs distinct joints and a named part with explicit play for each")
             assembly[joint] = name
+    if require_stroke_assembly and not assembly:
+        raise ValueError("Required stroke assembly needs an explicit set of nominated parts")
     if shared_reduction_joints is not None and (len(shared_reduction_joints) < 2
             or len(set(shared_reduction_joints)) != len(shared_reduction_joints)
             or any(j not in ratings or j not in speeds for j in shared_reduction_joints)):
@@ -639,6 +641,10 @@ def compare_scenarios(scenarios, *, export_directory=None, static_drives=None, m
                                                             endpoint["center_tool_m"], drives, ratings, speeds, stroke_catalogs, parts, part_ratings, part_play, assembly,
                                                             catalog_holding_headroom, catalog_speed_headroom)
                 gate["passes"] &= gate["motor_holding"]["passes"]
+            if require_stroke_assembly:
+                gate["baseline_stroke_passes"] = gate["passes"]
+                gate["assembly_passes"] = gate["motor_holding"]["gearbox_assembly"]["passes"]
+                gate["passes"] = gate["baseline_stroke_passes"] and gate["assembly_passes"]
         common = [stock for stock in common if stock["required_com_travel"]["passes"]]
 
     selected = select_common_stock(common, objective)
@@ -647,6 +653,8 @@ def compare_scenarios(scenarios, *, export_directory=None, static_drives=None, m
     scope = {k: v for k, v in report.items() if k not in (
         "selected", "candidates", "tradeoffs", "mass_displacement_frontier", "qualified_by_mass",
         "selection_result", "payload_com_m", "link_mass_budget", "service_payload_headroom_frontier")}
+    if require_stroke_assembly:
+        scope["required_stroke_assembly"] = dict(parts=assembly, mode="additional_to_configured_baseline")
     if options.get("link_mass_budget_kg") is not None:
         scope["link_mass_budget_kg"] = options["link_mass_budget_kg"]
     if ratings:
@@ -729,6 +737,8 @@ def parse_scenario_arguments(args):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     add_scenario_arguments(parser)
+    parser.add_argument("--require-stroke-assembly", action="store_true",
+                        help="Require the nominated assembly as well as the configured baseline when selecting stock")
     parser.add_argument("--stroke-assembly-part", dest="stroke_assembly_parts", action="append", nargs=2,
                         metavar=("JOINT","PART"), help="Nominate a named part on each of two or three axes for a simultaneous stroke replay")
     parser.add_argument("--stroke-part-play-rad", dest="stroke_part_play", action="append", nargs=3,

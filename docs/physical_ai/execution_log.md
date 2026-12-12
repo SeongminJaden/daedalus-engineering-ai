@@ -7273,3 +7273,20 @@ Independent 1 mrad substitutions at the shoulder and elbow each covered
 25 kg. Applying both to the same arm reduced its static service limit to
 16.775921 kg for the required 60 mm stroke and 0.8 mm position budget.
 [Assembly replay](../../core/assembly/README.md#replay-one-gearbox-assembly-across-the-mandatory-stroke).
+
+### WEB job 400 · tracking across a corrupted frame
+
+The known false pose produced a 262.714 mm jump on the export. A 20 mm
+displacement gate retained the correct initial pose and reacquired the
+next clean frame 7.700 mm away. A consistently wrong initialization
+passed the same motion check. This closes the three-frame control using
+existing evidence. Thirteen reports remained New without replies and the
+balance was 43 credits.
+[Motion and initialization controls](pai-2-compression.md#tracking-through-a-single-false-tray-assignment).
+
+### Robot design · size link stock for a nominated gearbox assembly
+
+With shoulder/elbow full play of 1.0/0.4 mrad, the 3/3 mm upper and forearm
+walls admitted 23.824914 kg across the required stroke. A 4/3 mm pair
+admitted 27.802831 kg and was selected for the 10–25 kg requirement.
+[Selection and export example](../../core/assembly/README.md#require-the-nominated-assembly-during-stock-selection).

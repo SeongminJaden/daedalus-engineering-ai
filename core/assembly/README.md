@@ -3798,3 +3798,23 @@ includes its own service interval and the selected parts' motor, speed
 and requested gearbox output rating verdicts. It appears under
 `required_com_travel.motor_holding.gearbox_assembly`. The configured
 drives and baseline play still determine stock selection.
+
+#### Require the nominated assembly during stock selection
+
+Add `--require-stroke-assembly` to require every candidate stock to pass
+both its existing configured baseline and the nominated assembly replay.
+Without the flag the replay is diagnostic. The additional gate evaluates
+the nominated parts together across the mandatory stroke and service mass
+range, using their supplied play, motor/speed limits and optional gearbox
+output ratings. The nominal drives are still independently qualified.
+
+In the preceding example reduce E's full output span to **0.4 mrad**,
+retain S at **1 mrad**, offer `--upper-walls-m .003 .004` and keep the
+forearm wall at 3 mm. Both pairs pass the baseline. The assembly permits
+only **23.824914 kg** with 3 / 3 mm stock and **27.802831 kg** with
+4 / 3 mm. Requiring the assembly therefore selects 4 / 3 mm for the
+10–25 kg service window. Offering only 3 / 3 mm leaves no eligible design
+and `--export-selected` writes no bundle. A successful bundle records
+the nominated parts and the separate baseline and assembly stroke verdicts.
+The CAD geometry represents the selected arm stock; the gearbox record
+documents modeled specifications.

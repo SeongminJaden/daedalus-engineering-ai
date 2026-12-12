@@ -1980,3 +1980,30 @@ local bushing observation and camera orientation remain available.
 
 Append `--multiline` to the identity replay for the
 [correct, wrong and abstaining votes](workcell-web-400-tray-votes.json).
+
+### Tracking through a single false tray assignment
+
+We combined the saved three-frame camera trajectory above tray 3 with
+the 53-ray foreground strip that assigned its middle frame to tray 2.
+The strip experiment used the same middle-frame displacement of
+(+7.3, −5.7) mm. Starting from a correctly identified first frame, we
+accepted a candidate only within a 20 mm XZ radius of the last accepted
+position. A rejection leaves that reference in place.
+
+| Observation | Source displacement (mm) | WEB displacement (mm) |
+| --- | ---: | ---: |
+| First clean step | 9.114 | 9.195 |
+| Second clean step | 16.869 | 16.887 |
+| Middle frame assigned to tray 2 | 262.813 | 262.714 |
+| Clean final frame from the retained first position | 7.765 | 7.700 |
+
+The gate rejected the corrupted frame and recovered on the next clean
+frame on both meshes. As a negative control we assigned all three frames
+to tray 2. The resulting displacement sequence was identical to the
+correct one despite a constant 270 mm absolute error. A motion bound can
+maintain an established identity through an isolated jump; absolute
+initialization still requires an independent observation. The 20 mm
+radius is a test parameter for this trajectory.
+
+Run `python -m scripts.replay_workcell_pose_jump docs/physical_ai` for
+the [frame displacements and provenance](workcell-web-400-pose-jump.json).

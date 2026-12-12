@@ -695,7 +695,7 @@ def test_stroke_ratio_catalog_replays_working_ratio_and_speed_boundary():
     assert accepted["required_com_travel"]["motor_holding"]["joints"][joint]["required_nm"] == pytest.approx(214.474012565/44)
 
 
-def test_simultaneous_named_stroke_gearboxes_can_fail_after_both_parts_qualify():
+def test_simultaneous_named_stroke_gearboxes_can_fail_after_both_parts_qualify(tmp_path):
     a,b = "j2_shoulder","j3_elbow"
     opts = dict(upper_walls_m=[.003],forearm_walls_m=[.003],target_kg=20.,limits_nm=[300]*6,
                 stress_limit_pa=30e6,tool_limit_m=.0008,elastic_play_spans=[(a,0.)],
@@ -713,5 +713,21 @@ def test_simultaneous_named_stroke_gearboxes_can_fail_after_both_parts_qualify()
     assert not combo["passes"] and all(combo["drive_checks_pass"].values())
     assert combo["service_interval"]["max_payload_kg"] == pytest.approx(16.77592149)
     assert combo["service_interval"]["upper_witness"]["scenario"] == "stroke_end"
+    blocked = compare_scenarios(cases,**opts,stroke_assembly_parts=pair,require_stroke_assembly=True,
+                                export_directory=tmp_path/"blocked")
+    assert blocked["common_count"] == 0 and blocked["selected"] is None and not (tmp_path/"blocked").exists()
+    gate = blocked["candidates"][0]["required_com_travel"]
+    assert gate["baseline_stroke_passes"] and not gate["assembly_passes"] and not gate["passes"]
+    with pytest.raises(ValueError,match="nominated parts"):
+        compare_scenarios(cases,**opts,require_stroke_assembly=True)
     with pytest.raises(ValueError,match="distinct joints"):
         compare_scenarios(cases,**opts,stroke_assembly_parts=[pair[0],pair[0]])
+    from geometry.cad_export.kernel import find_kernel
+    if find_kernel() is not None:
+        path = tmp_path/"qualified"
+        result = compare_scenarios(cases,**(opts | {"upper_walls_m":[.003,.004],"stroke_part_play":[(a,"S",.001),(b,"E",.0004)]}),
+                                   stroke_assembly_parts=pair,require_stroke_assembly=True,export_directory=path)
+        assert result["selected"]["upper_wall_m"] == .004 and result["common_count"] == 1
+        manifest = json.loads((path/"manifest.json").read_text())["payload_scenario_qualification"]
+        assert manifest["scope"]["required_stroke_assembly"]["parts"] == dict(pair)
+        assert manifest["required_com_travel"]["baseline_stroke_passes"] and manifest["required_com_travel"]["assembly_passes"]
