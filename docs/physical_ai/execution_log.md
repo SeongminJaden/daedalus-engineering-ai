@@ -7506,3 +7506,20 @@ forearm). Both governing corners remained in compression. Two focused
 regressions passed, including constant load and a largest range occurring
 away from the reversing corner.
 [Load endpoints, ranges and means](../../core/assembly/README.md#select-stock-for-a-specified-gearbox-manufacturing-allowance).
+
+### 2026-12-12 · minimum foreground span for each tray hypothesis
+
+At 5° the true and competing poses needed foreground chords of at least
+185 and 455 mm respectively on the 5 mm sampling grid. A known upper
+bound of 206.16 mm on the synthetic obstacle diagonal excludes the
+competing pose. At 2° the wider obstacle still gave an exact alias with
+no foreground required. All prior unbounded results replayed, and an
+exhaustive small-mask oracle verified minimum lengths. The WEB dashboard
+showed 13 New reports, no replies and 43 credits. The archived experiment
+consumed no credits. [Bounded pose fit](pai-2-compression.md#using-an-obstacle-size-bound-to-distinguish-the-remaining-trays).
+
+A designer-specified 5.35 MPa same-corner stress-range limit over
+10–25 kg excluded the 3/3 mm stock by 0.082453 MPa and admitted the
+4/3 mm stock with 0.060608 MPa spare. The standalone CLI uses the
+required 60 mm CoM stroke and needs no motor catalog.
+[Selection example](../../core/assembly/README.md#select-stock-for-a-specified-gearbox-manufacturing-allowance).

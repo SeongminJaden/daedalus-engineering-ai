@@ -450,10 +450,8 @@ def _size_assembly_play(stock, options, start, end, spans, axes, ceiling, actual
                 qualified_interval=lower, excluded_interval=upper)
 
 
-def _stroke_motor_screen(stock, options, start, end, drives, ratings, speeds, catalogs, parts, part_ratings, part_play, assembly, play_allowances, size_play, holding_headroom, speed_headroom):
+def _stroke_load_cases(stock, options, start, end, *, holding, corners):
     low, high = options["service_payload_range_kg"]
-    directional_limits = {mode:options[f"root_{mode}_limit_pa"] for mode in ("tension", "compression")
-                          if options.get(f"root_{mode}_limit_pa") is not None}
     gauges = dict(upper_walls_m=[stock["upper_wall_m"]], forearm_walls_m=[stock["forearm_wall_m"]])
     cases = {}
     for name, center in (("stroke_start", start), ("stroke_end", end)):
@@ -461,13 +459,22 @@ def _stroke_motor_screen(stock, options, start, end, drives, ratings, speeds, ca
         for load, mass in (("target",low), ("reserve",high)):
             # Use both service masses exactly, independently of the design target and reserve.
             report = select_walls(**(options | gauges | dict(target_kg=mass, required_reserve_kg=0.,
-                    report_holding_torques=True, report_root_corners=bool(directional_limits))), payload_com_m=center)
+                    report_holding_torques=holding, report_root_corners=corners)), payload_com_m=center)
             case[load+"_endpoints"] = _scenario_case(report["candidates"][0], center)["target_endpoints"]
         cases[name] = case
+    return cases, report
+
+
+def _stroke_motor_screen(stock, options, start, end, drives, ratings, speeds, catalogs, parts, part_ratings, part_play, assembly, play_allowances, size_play, holding_headroom, speed_headroom, range_limit):
+    low, high = options["service_payload_range_kg"]
+    directional_limits = {mode:options[f"root_{mode}_limit_pa"] for mode in ("tension", "compression")
+                          if options.get(f"root_{mode}_limit_pa") is not None}
+    cases, report = _stroke_load_cases(stock, options, start, end, holding=True,
+                                      corners=bool(directional_limits) or range_limit is not None)
     scope = dict(report, target_kg=low, reserve_case_payload_kg=high)
     outputs = _joint_envelope(cases, scope, load_labels={"target":"service_min","reserve":"service_max"})
     motors = _motor_envelope(outputs, drives, ratings)
-    if directional_limits:
+    if directional_limits or range_limit is not None:
         motors["service_directional_root_stress"] = _service_directional_root(cases, (low, high), directional_limits)
     for joint, catalog in catalogs.items():
         required = outputs["joints"][joint]["required_nm"]
@@ -569,12 +576,15 @@ def compare_scenarios(scenarios, *, export_directory=None, static_drives=None, m
                       motor_speed_checks=None, report_signed_drive_torques=False, shared_reduction_joints=None,
                       shared_reduction_candidates=None, catalog_holding_headroom=0., catalog_speed_headroom=0.,
                       catalog_backlash=None, catalog_backlash_limit_m=None, catalog_backlash_tcp_m=None,
-                      catalog_backlash_orientation_limit_rad=None, catalog_backlash_pointing=None, service_com_segment=None, service_com_hull=None, service_com_travel=None, compare_com_travel=False, min_com_travel_m=None, stroke_motor_hold=False, stroke_ratio_candidates=None, stroke_gearbox_parts=None, stroke_part_output_ratings=None, stroke_part_play=None, stroke_assembly_parts=None, require_stroke_assembly=False, size_stroke_part_play=None, size_common_stroke_play=None, stroke_play_allowances=None, size_common_play_allowance=None, **options):
+                      catalog_backlash_orientation_limit_rad=None, catalog_backlash_pointing=None, service_com_segment=None, service_com_hull=None, service_com_travel=None, compare_com_travel=False, min_com_travel_m=None, stroke_motor_hold=False, stroke_stress_range_limit_pa=None, stroke_ratio_candidates=None, stroke_gearbox_parts=None, stroke_part_output_ratings=None, stroke_part_play=None, stroke_assembly_parts=None, require_stroke_assembly=False, size_stroke_part_play=None, size_common_stroke_play=None, stroke_play_allowances=None, size_common_play_allowance=None, **options):
     """Select one common geometry for a sequence of (name, tool-local XYZ) load cases."""
     if not 1 <= len(scenarios) <= 8:
         raise ValueError("Specify 1 to 8 named payload CoM scenarios")
     drives = _static_drives(static_drives)
     ratings = _rated_drives(motor_standstill_ratings, drives)
+    if stroke_stress_range_limit_pa is not None and (min_com_travel_m is None or
+            not math.isfinite(stroke_stress_range_limit_pa) or stroke_stress_range_limit_pa < 0):
+        raise ValueError("Stroke stress range requires minimum CoM travel and a finite nonnegative range in Pa")
     if stroke_motor_hold and (min_com_travel_m is None or not ratings):
         raise ValueError("Stroke motor holding requires minimum CoM travel and a rated static drive")
     speeds = _drive_speed_checks(motor_speed_checks, drives)
@@ -824,8 +834,20 @@ def compare_scenarios(scenarios, *, export_directory=None, static_drives=None, m
             if stroke_motor_hold:
                 gate["motor_holding"] = _stroke_motor_screen(stock, options, centers[origin_name],
                                                             endpoint["center_tool_m"], drives, ratings, speeds, stroke_catalogs, parts, part_ratings, part_play, assembly, play_allowances, size_stroke_part_play,
-                                                            catalog_holding_headroom, catalog_speed_headroom)
+                                                            catalog_holding_headroom, catalog_speed_headroom, stroke_stress_range_limit_pa)
                 gate["passes"] &= gate["motor_holding"]["passes"]
+            if stroke_stress_range_limit_pa is not None:
+                if stroke_motor_hold:
+                    service = gate["motor_holding"]["service_directional_root_stress"]
+                else:
+                    cases, _ = _stroke_load_cases(stock, options, centers[origin_name], endpoint["center_tool_m"],
+                                                  holding=False, corners=True)
+                    service = _service_directional_root(cases, requested, {})
+                peak = service["maximum_corner_stress_range"]
+                spare = stroke_stress_range_limit_pa - peak["range_pa"]
+                gate["root_stress_range"] = dict(limit_pa=stroke_stress_range_limit_pa, headroom_pa=spare,
+                                                 passes=spare >= 0., witness=peak)
+                gate["passes"] &= spare >= 0.
             if require_stroke_assembly:
                 gate["baseline_stroke_passes"] = gate["passes"]
                 gate["assembly_passes"] = gate["motor_holding"]["gearbox_assembly"]["passes"]
@@ -942,6 +964,8 @@ if __name__ == "__main__":
                         help="Maximum full span in radians followed by two or three named assembly joints to size equally")
     parser.add_argument("--size-stroke-part-play", nargs=2, metavar=("JOINT","MAX_RAD"),
                         help="Bracket one assembly joint's allowable full play with other spans fixed")
+    parser.add_argument("--stroke-stress-range-limit-pa", type=float,
+                        help="Maximum root normal stress range at a single corner across the service masses in Pa")
     parser.add_argument("--require-stroke-assembly", action="store_true",
                         help="Require the nominated assembly as well as the configured baseline when selecting stock")
     parser.add_argument("--stroke-assembly-part", dest="stroke_assembly_parts", action="append", nargs=2,

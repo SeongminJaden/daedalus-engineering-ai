@@ -134,7 +134,7 @@ def screen(limits_nm, target_kg=SPEC.payload_kg, margin=SPEC.torque_margin, *,
            tool_mass_kg=0.0, tool_com_m=(0.0, 0.0, 0.0), payload_com_m=(0., 0., 0.),
            waypoints=None, interior_samples=0, section_overrides=None, joint_stiffness_nm_rad=None,
            tool_displacement_limit_m=None, report_tube_torsion=False, candidate_capacity_check=None, candidate_root_stress_limit_pa=None, candidate_play_capacity=None,
-           root_normal_limits=None, report_holding_torques=False, elastic_play_spans=None, elastic_play_limit_m=None, beam_axial_limit_m=None, beam_axial_capacity=False, beam_axial_stress_limit_pa=None, beam_axial_shear_limit_pa=None, beam_axial_von_mises_limit_pa=None, report_column_loads=False, report_plate_loads=False):
+           root_normal_limits=None, report_root_corners=False, report_holding_torques=False, elastic_play_spans=None, elastic_play_limit_m=None, beam_axial_limit_m=None, beam_axial_capacity=False, beam_axial_stress_limit_pa=None, beam_axial_shear_limit_pa=None, beam_axial_von_mises_limit_pa=None, report_column_loads=False, report_plate_loads=False):
     """Screen the reference arm and optionally one combination of link sections.
 
     report_tube_torsion adds a separate forward response for the wall selector.
@@ -166,9 +166,9 @@ def screen(limits_nm, target_kg=SPEC.payload_kg, margin=SPEC.torque_margin, *,
             tool_mass_kg=tool_mass_kg, tool_com_m=tool_com_m, payload_com_m=payload_com_m)
         record = dict(link_mass_kg=design.total_mass_kg(density), **asdict(envelope),
                       target_within_static_limits=envelope.accepts(target_kg))
-        if section_overrides is not None or joint_stiffness_nm_rad is not None or report_tube_torsion or root_normal_limits or signed_torques or beam_axial_limit_m is not None or play:
+        if section_overrides is not None or joint_stiffness_nm_rad is not None or report_tube_torsion or root_normal_limits or report_root_corners or signed_torques or beam_axial_limit_m is not None or play:
             record.update(beam_response(design, poses, material, target_kg, tool_mass_kg, tool_com_m,
-                                        joint_stiffness_nm_rad, tube_torsion=report_tube_torsion, root_corners=bool(root_normal_limits),
+                                        joint_stiffness_nm_rad, tube_torsion=report_tube_torsion, root_corners=report_root_corners or bool(root_normal_limits),
                                         payload_com_m=payload_com_m, report_holding_torques=signed_torques,
                                         beam_axial_limit_m=beam_axial_limit_m))
         if play:

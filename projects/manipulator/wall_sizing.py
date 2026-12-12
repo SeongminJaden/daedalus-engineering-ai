@@ -659,7 +659,7 @@ def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, 
                         candidate_capacity_check=(displacement_model, tool_limit_m) if include_joint_requirements or elastic_play_capacity else None,
                         candidate_root_stress_limit_pa=stress_limit_pa if include_joint_requirements or elastic_play_capacity else None,
                         candidate_play_capacity=play_capacity,
-                        root_normal_limits=normal_limits, report_holding_torques=report_holding_torques, beam_axial_limit_m=beam_axial_limit_m,
+                        root_normal_limits=normal_limits, report_root_corners=report_root_corners, report_holding_torques=report_holding_torques, beam_axial_limit_m=beam_axial_limit_m,
                         beam_axial_capacity=compute_capacity,
                         beam_axial_stress_limit_pa=stress_limit_pa if compute_capacity and capacity_root_stress else None,
                         beam_axial_shear_limit_pa=torsional_shear_limit_pa if compute_capacity and capacity_torsional_shear else None,
@@ -698,7 +698,7 @@ def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, 
             strain = design["tool_with_beam_axial_strain"]
             row.update(peak_beam_axial_displacement_m=strain["peak_m"], beam_axial_pose=strain["peak_pose"],
                        beam_axial_passes=strain["passes"], passes=row["passes"] and strain["passes"])
-        if report_root_corners and normal_limits:
+        if report_root_corners:
             row["root_corner_stresses_pa"] = design["root_corner_stresses_pa"]
         for mode, limit in normal_limits.items():
             sign = 1 if mode == "tension" else -1

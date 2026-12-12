@@ -960,3 +960,26 @@ def test_maximum_stress_range_pairs_identical_corners_with_and_without_reversal(
     fixed = _service_directional_root({"start":case}, (1.,1.), {"tension":200.})["maximum_corner_stress_range"]
     assert fixed["range_pa"] == fixed["amplitude_pa"] == 0.
     assert fixed["mean_pa"] == fixed["lower_signed_pa"] == fixed["upper_signed_pa"]
+
+
+def test_stroke_stress_range_selects_stock_without_drive_or_directional_allowables():
+    options = dict(upper_walls_m=[.003,.004], forearm_walls_m=[.003], target_kg=20.,
+                   wall_undersize_m=[.0001,.0001], stress_limit_pa=30e6, tool_limit_m=.0008,
+                   limits_nm=[300]*6, elastic_play_spans=[("j2_shoulder",0.)], elastic_play_limit_m=.0008,
+                   waypoints={"extended":[0]*6}, service_com_travel=["center",.08,0,0],
+                   min_com_travel_m=.06, service_payload_range_kg=[10.,25.])
+    def run(**changes):
+        return compare_scenarios([("center",[0,0,0])], **(options | changes))
+
+    assert run()["selected"]["upper_wall_m"] == .003
+    result = run(stroke_stress_range_limit_pa=5.35e6)
+    assert result["selected"]["upper_wall_m"] == .004
+    light, heavy = [row["required_com_travel"]["root_stress_range"] for row in result["candidates"]]
+    assert not light["passes"] and light["headroom_pa"] == pytest.approx(-82453.04249)
+    assert heavy["passes"] and heavy["headroom_pa"] == pytest.approx(60608.10346)
+    boundary = heavy["witness"]["range_pa"]
+    assert run(upper_walls_m=[.004], stroke_stress_range_limit_pa=boundary)["common_count"] == 1
+    assert run(upper_walls_m=[.004], stroke_stress_range_limit_pa=math.nextafter(boundary,0.))["selected"] is None
+    for invalid in (-1., float("nan"), float("inf")):
+        with pytest.raises(ValueError, match="range"):
+            run(stroke_stress_range_limit_pa=invalid)

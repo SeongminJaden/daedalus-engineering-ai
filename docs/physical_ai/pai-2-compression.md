@@ -2306,3 +2306,28 @@ agreed for all six width/angle combinations.
 
 Append `--foreground-model` to the second-view replay command for the
 [per-view candidate sets](workcell-web-400-foreground-fit.json).
+
+### Using an obstacle size bound to distinguish the remaining trays
+
+After the 5° second view, how long a foreground interval would each
+remaining tray require? For each pose and view we located the first and
+last rays that had to change. We verified that filling every sample
+between them reproduced the observation. We then took the larger of the
+two minimum interval lengths, allowing the interval to move between views.
+
+| Candidate after 5° rotation | Required samples | Distance between outermost required ray centers |
+| --- | ---: | ---: |
+| Tray 0 at initial heading 98° | 92 | 455 mm |
+| Tray 1 at initial heading 98° | 38 | 185 mm |
+
+Both obstacle widths and both meshes gave the same bounds. The synthetic
+rectangle was 190 mm long and at most 80 mm wide. Its longest possible
+straight chord is therefore at most 206.16 mm. That independently known
+size excludes tray 0 and retains tray 1. The distinction depends on the
+footprint bound: the two views alone still admit both trays. With the
+80 mm obstacle and only 2° rotation, tray 2 still matches both views
+with no altered rays, so the size bound cannot exclude it.
+
+Append `--measure-span` to the second-view replay command. The
+[minimum spans](workcell-web-400-foreground-span.csv) measure center-to-center
+distances at 5 mm sampling pitch.

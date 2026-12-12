@@ -18,20 +18,24 @@ def covered_rays(offset_deg, radii_mm, width_mm):
     return (along >= 412.5) & (along <= 602.5) & (abs(across) <= width_mm/2)
 
 
-def compatible_poses(templates, observed):
-    """Enumerate poses explaining the observation with at most one filled interval."""
-    poses = []
+def minimum_foreground_samples(templates, observed):
+    """Shortest filled interval, in ray samples, for each compatible pose."""
+    lengths = {}
     for index, template in enumerate(templates):
         if (template & ~observed).any():
             continue
         spoke, radial = np.nonzero(observed & ~template)
         if not spoke.size or (spoke[0] == spoke[-1] and
                               observed[spoke[0], radial[0]:radial[-1]+1].all()):
-            poses.append(index)
-    return poses
+            lengths[index] = int(radial[-1]-radial[0]+1) if spoke.size else 0
+    return lengths
 
 
-def replay(geometry, evidence, *, foreground_model=False):
+def compatible_poses(templates, observed):
+    return list(minimum_foreground_samples(templates, observed))
+
+
+def replay(geometry, evidence, *, foreground_model=False, measure_span=False):
     prior = json.loads((evidence / "workcell-web-400-joint-tray-yaw.json").read_text())
     rows = []
     templates = {}
@@ -65,12 +69,16 @@ def replay(geometry, evidence, *, foreground_model=False):
                                  second_winners=np.flatnonzero(scores == scores.min()).tolist(),
                                  joint_true_errors=int(joint[5]), joint_alias_errors=int(joint[9]),
                                  joint_winners=np.flatnonzero(joint == joint.min()).tolist()))
-                if foreground_model:
-                    poses = compatible_poses(templates[angle], observed)
+                if foreground_model or measure_span:
+                    lengths = minimum_foreground_samples(templates[angle], observed)
+                    poses = list(lengths)
                     if angle == 0:
-                        initial_poses[width] = set(poses)
+                        initial_poses[width] = lengths
                     rows[-1].update(foreground_compatible=poses,
-                                    joint_compatible=sorted(initial_poses[width].intersection(poses)))
+                                    joint_compatible=sorted(initial_poses[width].keys() & lengths.keys()))
+                    if measure_span:
+                        rows[-1]["required_samples_across_views"] = {
+                            i:max(lengths[i], initial_poses[width][i]) for i in rows[-1]["joint_compatible"]}
     return dict(job=400, mesh_sha256=prior["mesh_sha256"], true_tray=1, initial_heading_deg=98,
                 candidate_index="4 * tray + initial heading index in (8,98,188,278)", rows=rows)
 
@@ -81,5 +89,7 @@ if __name__ == "__main__":
         parser.add_argument(name, type=Path)
     parser.add_argument("--foreground-model", action="store_true",
                         help="Allow one unknown contiguous foreground interval per view")
+    parser.add_argument("--measure-span", action="store_true",
+                        help="Find the smallest per-view interval cap admitting each joint candidate")
     args = parser.parse_args()
-    print(json.dumps(replay(args.geometry, args.evidence, foreground_model=args.foreground_model), indent=2))
+    print(json.dumps(replay(args.geometry, args.evidence, foreground_model=args.foreground_model, measure_span=args.measure_span), indent=2))

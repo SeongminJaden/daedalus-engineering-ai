@@ -4052,3 +4052,29 @@ excursion.
 These are quasi-static nominal root stresses for the prescribed load
 excursion. Fatigue life requires additional material, detail, and load
 history data.
+
+#### Choose stock under a root stress range limit
+
+Set an allowable for the full stress range between the two service loads.
+This command uses the mandatory 60 mm center-of-mass stroke and compares
+0.1 mm manufacturing undersize on each wall. It can run without drive
+ratings or separate tensile and compressive allowables.
+
+```sh
+pose_file=$(mktemp)
+printf '%s\n' '{"extended":[0,0,0,0,0,0]}' > "$pose_file"
+python -m projects.manipulator.payload_scenarios \
+  --scenario centered 0 0 0 --service-com-travel centered .08 0 0 --min-com-travel-m .06 \
+  --service-payload-range-kg 10 25 --target-kg 20 --waypoints "$pose_file" \
+  --upper-walls-m .003 .004 --forearm-walls-m .003 --wall-undersize-m .0001 .0001 \
+  --stress-limit-pa 30000000 --tool-limit-m .0008 --limits-nm 300 300 300 300 300 300 \
+  --elastic-play-span j2_shoulder 0 --elastic-play-limit-m .0008 \
+  --stroke-stress-range-limit-pa 5350000
+```
+
+The 3/3 mm pair exceeds the 5.35 MPa limit by **0.082453 MPa**. The
+4/3 mm pair has **0.060608 MPa** of headroom and becomes the selected
+stock. Each candidate records its signed margin and governing physical
+corner in `required_com_travel.root_stress_range`. Equality qualifies.
+The input is a designer-supplied limit on modeled quasi-static normal
+stress range for this load excursion.
