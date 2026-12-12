@@ -291,3 +291,32 @@ def test_loaded_running_point_includes_eccentric_payload_reactions_and_operating
     assert reverse["motor_torque_nm"] == pytest.approx(reverse["joints"]["j3_elbow"]["required_output_nm"]*.75/55)
     with pytest.raises(ValueError, match="Running point"):
         reaction(20, 0., 2.1)
+
+
+def test_running_output_ratings_detect_stationary_shoulder_with_passing_elbow_motor():
+    import math
+
+    limits = [10., 140., 110., 15., 60., 10.]
+    def evaluate(reserve, capacity, available=2.14):
+        result = startup_torque([0.,.5,-1.,.2,.5,.3], "j3_elbow", 4., payload_kg=20.,
+                                payload_com_m=[.08,.04,.02], ratio=55., rating_reserve=reserve,
+                                transmission=(.85,.75,.8), running_point=(2., available), limits_nm=capacity,
+                                section_overrides={"forearm":Section(.07,.05,.003)})
+        return result["candidate"]["running_point"]
+
+    failed = evaluate(.1, limits)
+    assert failed["passes"] and not failed["shaft_and_output_ratings_pass"]
+    assert failed["failed_output_joints"] == ["j2_shoulder"]
+    for row in failed["joints"].values():
+        assert row["gravity_nm"] + row["velocity_load_nm"] == pytest.approx(row["required_output_nm"])
+        assert row["minimum_output_rating_nm"] == pytest.approx(abs(row["required_output_nm"])/.9)
+    shoulder = failed["joints"]["j2_shoulder"]
+    assert shoulder["required_output_nm"] == pytest.approx(129.601848394)
+    assert shoulder["output_rating_headroom_nm"] == pytest.approx(-4.0020537712)
+    assert evaluate(0., limits)["all_output_ratings_pass"]
+    limits[1] = shoulder["minimum_output_rating_nm"]
+    assert evaluate(.1, limits)["shaft_and_output_ratings_pass"]
+    shaft_fail = evaluate(.1, limits, available=2.)
+    assert shaft_fail["all_output_ratings_pass"] and not shaft_fail["shaft_and_output_ratings_pass"]
+    limits[1] = math.nextafter(limits[1], 0.)
+    assert evaluate(.1, limits)["failed_output_joints"] == ["j2_shoulder"]

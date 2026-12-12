@@ -4607,3 +4607,20 @@ and duty from the selected motor/drive data. Reversing the speed can put
 the drive in braking. The single-point verdict covers the chosen shaft only.
 The startup acceleration applies to the separate startup report. Friction,
 motor temperature, and performance elsewhere on a trajectory require separate data.
+
+#### Rate the five stationary joints during elbow motion
+
+In the preceding command use `--running-point 2 2.14` and append
+`--limits-nm 10 140 110 15 60 10`. These are symmetric output torque
+ratings in joint order, independent of the moving elbow motor's shaft
+rating. The 10% reserve applies to both checks. Each running-point joint
+row reports signed gravity, signed velocity-dependent load, their sum,
+and available rating minus the minimum rating needed with reserve.
+
+The motor passes at 110 rad/s. The stationary shoulder carries
++124.89645 N·m of gravity torque and +4.70540 N·m of velocity-dependent
+torque. Its +129.60185 N·m demand requires a rating of 144.002054 N·m
+with reserve. Only the shoulder fails, by 4.002054 N·m. Change the
+second rating to 145 N·m and `shaft_and_output_ratings_pass` becomes
+true. This verdict covers the supplied pose and speed. The separate
+startup report covers the specified acceleration.

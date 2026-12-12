@@ -201,6 +201,18 @@ outside this calculation. Run
 `python -m scripts.measure_roller_turn artifacts/beta/roller-pin-isolation-001`
 on the archived pair. [Input digests and support heights](roller-web-405-turn.json).
 
+Applying the same midsection calculation to all 24 roller locations in
+job 400 gave source excursions of 0.1711–0.1713 mm (outward-rounded
+bounds). In the decoded WEB asset every location had greater excursion,
+from 0.3311 to 0.4459 mm. Roller 22 had the largest value. Roller 12
+gave 0.3847 mm in the workcell export and 0.3231 mm in the isolated export.
+The two jobs provide one comparison of scene context at this location.
+For each nominal axis we selected section segments within a 24 mm radius
+and verified they formed one closed loop. The rotation is an offline
+geometric calculation for each roller independently. Run
+`python -m scripts.measure_workcell_roller_turn artifacts/beta/complex-workcell-001`.
+[Per-roller extrema and input digests](workcell-web-400-roller-turn.json).
+
 ### Roller axle sections in WEB job 400
 
 The conveyor source has 24 rollers and 48 cylindrical pins joining their

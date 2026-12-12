@@ -13,6 +13,11 @@ from scripts.measure_roller_visibility import load_inputs
 def support_range(parts, axis_xy, z):
     sections = [mesh_plane(mesh, [0, 0, 1], [0, 0, z]) for _, mesh in parts]
     points = (np.concatenate(sections).reshape(-1, 3)[:, :2] - axis_xy) * 1000
+    return point_support_range(points)
+
+
+def point_support_range(points):
+    """Continuous extrema of planar support for axis-relative points in mm."""
     hull = ConvexHull(points)
     # For an axis inside the hull, the smallest support is the nearest
     # hull edge and the largest support is the farthest hull vertex.

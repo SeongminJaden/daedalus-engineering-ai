@@ -260,11 +260,24 @@ def startup_torque(pose_rad, joint, acceleration_rad_s2, *, payload_kg=0., paylo
                 raise ValueError("Nonfinite running-point demand")
             required = minimum_holding_rating(abs(shaft), rating_reserve)
             result["running_point"] = dict(joint_speed_rad_s=speed, motor_speed_rad_s=shaft_speed, ratio=ratio,
-                joints={name: dict(velocity_load_nm=float(v), required_output_nm=float(t))
-                        for name, v, t in zip(names, velocity_load, output, strict=True)},
+                joints={name: dict(gravity_nm=float(g), velocity_load_nm=float(v), required_output_nm=float(t))
+                        for name, g, v, t in zip(names, gravity, velocity_load, output, strict=True)},
                 transfer_mode="zero_output" if output[axis] == 0 else ("motoring" if motoring else "backdriving"),
                 motor_torque_nm=float(shaft), minimum_rating_nm=required, reserve_fraction=rating_reserve,
                 available_at_speed_nm=available, headroom_nm=available-required, passes=available >= required)
+            if ratings is not None:
+                running = result["running_point"]
+                failed = []
+                for name, rating in zip(names, ratings, strict=True):
+                    row = running["joints"][name]
+                    minimum = minimum_holding_rating(abs(row["required_output_nm"]), rating_reserve)
+                    passes = bool(rating >= minimum)
+                    row.update(output_limit_nm=float(rating), minimum_output_rating_nm=minimum,
+                               output_rating_headroom_nm=float(rating)-minimum, output_rating_passes=passes)
+                    if not passes:
+                        failed.append(name)
+                running.update(failed_output_joints=failed, all_output_ratings_pass=not failed,
+                               shaft_and_output_ratings_pass=running["passes"] and not failed)
         if ratio is not None:
             result["motor_reflected_load_inertia_kg_m2"] = reflected_inertia_kg_m2(float(column[axis]),ratio)
         return result

@@ -7904,3 +7904,18 @@ on the WEB export. A square-section analytic control and a 4,096-angle
 sweep checked the extrema. Both GLB digests matched the job record.
 The WEB dashboard showed 13 New reports without replies and 43 credits.
 [Rotating roller comparison](pai-2-compression.md#roller-support-over-a-full-revolution).
+
+### 2026-12-12 · joint output ratings during elbow motion and 24 rotating roller profiles
+
+At the eccentric 20 kg operating point, 2.14 N·m available on the elbow
+motor shaft at 110 rad/s passed the motor check. The stationary shoulder
+required 144.002054 N·m of output rating with 10% reserve. Raising its
+example rating from 140 to 145 N·m changed the six-joint verdict to pass.
+Fifteen focused regressions passed. [Six-axis running-point example](../../core/assembly/README.md#rate-the-five-stationary-joints-during-elbow-motion).
+
+At all 24 workcell roller midsections, peak-to-peak support excursion over
+one modeled revolution increased in the job 400 export. The largest was
+0.445810 mm at roller 22. Source values were approximately 0.171 mm. The
+isolated job 405 replay remained identical to the archived report. The WEB
+dashboard showed 13 New reports, no replies and 43 credits.
+[Individual geometric measurements](workcell-web-400-roller-turn.json).
