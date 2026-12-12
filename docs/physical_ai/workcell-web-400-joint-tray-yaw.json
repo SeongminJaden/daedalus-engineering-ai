@@ -1,0 +1,617 @@
+{
+  "job": 400,
+  "mesh_sha256": {
+    "workcell.glb": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+    "decoded.glb": "37e6db59740c0376ad0824230ffd6ae00113530ef4f37d8edb8c2a03b02629cb"
+  },
+  "tray_centers_x_m": [
+    0.06,
+    0.33,
+    0.6,
+    0.87
+  ],
+  "camera_z_m": -0.62,
+  "true_yaw_deg": 98,
+  "candidate_yaws_deg": [
+    8,
+    98,
+    188,
+    278
+  ],
+  "pitch_mm": 5,
+  "height_cutoff_m": 0.72,
+  "rows": [
+    {
+      "mesh": "workcell.glb",
+      "true_tray": 0,
+      "radius_mm": 200,
+      "true_errors": 0,
+      "best_wrong_errors": 12,
+      "winners": [
+        [
+          0,
+          98
+        ]
+      ]
+    },
+    {
+      "mesh": "workcell.glb",
+      "true_tray": 0,
+      "radius_mm": 400,
+      "true_errors": 0,
+      "best_wrong_errors": 46,
+      "winners": [
+        [
+          0,
+          98
+        ]
+      ]
+    },
+    {
+      "mesh": "workcell.glb",
+      "true_tray": 0,
+      "radius_mm": 600,
+      "true_errors": 0,
+      "best_wrong_errors": 46,
+      "winners": [
+        [
+          0,
+          98
+        ]
+      ]
+    },
+    {
+      "mesh": "workcell.glb",
+      "true_tray": 1,
+      "radius_mm": 200,
+      "true_errors": 0,
+      "best_wrong_errors": 0,
+      "winners": [
+        [
+          1,
+          8
+        ],
+        [
+          1,
+          98
+        ],
+        [
+          1,
+          188
+        ],
+        [
+          1,
+          278
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          2,
+          98
+        ],
+        [
+          2,
+          188
+        ],
+        [
+          2,
+          278
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          3,
+          98
+        ],
+        [
+          3,
+          188
+        ],
+        [
+          3,
+          278
+        ]
+      ]
+    },
+    {
+      "mesh": "workcell.glb",
+      "true_tray": 1,
+      "radius_mm": 400,
+      "true_errors": 0,
+      "best_wrong_errors": 0,
+      "winners": [
+        [
+          1,
+          98
+        ],
+        [
+          2,
+          98
+        ]
+      ]
+    },
+    {
+      "mesh": "workcell.glb",
+      "true_tray": 1,
+      "radius_mm": 600,
+      "true_errors": 0,
+      "best_wrong_errors": 38,
+      "winners": [
+        [
+          1,
+          98
+        ]
+      ]
+    },
+    {
+      "mesh": "workcell.glb",
+      "true_tray": 2,
+      "radius_mm": 200,
+      "true_errors": 0,
+      "best_wrong_errors": 0,
+      "winners": [
+        [
+          1,
+          8
+        ],
+        [
+          1,
+          98
+        ],
+        [
+          1,
+          188
+        ],
+        [
+          1,
+          278
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          2,
+          98
+        ],
+        [
+          2,
+          188
+        ],
+        [
+          2,
+          278
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          3,
+          98
+        ],
+        [
+          3,
+          188
+        ],
+        [
+          3,
+          278
+        ]
+      ]
+    },
+    {
+      "mesh": "workcell.glb",
+      "true_tray": 2,
+      "radius_mm": 400,
+      "true_errors": 0,
+      "best_wrong_errors": 0,
+      "winners": [
+        [
+          1,
+          98
+        ],
+        [
+          2,
+          98
+        ]
+      ]
+    },
+    {
+      "mesh": "workcell.glb",
+      "true_tray": 2,
+      "radius_mm": 600,
+      "true_errors": 0,
+      "best_wrong_errors": 38,
+      "winners": [
+        [
+          2,
+          98
+        ]
+      ]
+    },
+    {
+      "mesh": "workcell.glb",
+      "true_tray": 3,
+      "radius_mm": 200,
+      "true_errors": 0,
+      "best_wrong_errors": 0,
+      "winners": [
+        [
+          1,
+          8
+        ],
+        [
+          1,
+          98
+        ],
+        [
+          1,
+          188
+        ],
+        [
+          1,
+          278
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          2,
+          98
+        ],
+        [
+          2,
+          188
+        ],
+        [
+          2,
+          278
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          3,
+          98
+        ],
+        [
+          3,
+          188
+        ],
+        [
+          3,
+          278
+        ]
+      ]
+    },
+    {
+      "mesh": "workcell.glb",
+      "true_tray": 3,
+      "radius_mm": 400,
+      "true_errors": 0,
+      "best_wrong_errors": 6,
+      "winners": [
+        [
+          3,
+          98
+        ]
+      ]
+    },
+    {
+      "mesh": "workcell.glb",
+      "true_tray": 3,
+      "radius_mm": 600,
+      "true_errors": 0,
+      "best_wrong_errors": 46,
+      "winners": [
+        [
+          3,
+          98
+        ]
+      ]
+    },
+    {
+      "mesh": "decoded.glb",
+      "true_tray": 0,
+      "radius_mm": 200,
+      "true_errors": 0,
+      "best_wrong_errors": 12,
+      "winners": [
+        [
+          0,
+          98
+        ]
+      ]
+    },
+    {
+      "mesh": "decoded.glb",
+      "true_tray": 0,
+      "radius_mm": 400,
+      "true_errors": 0,
+      "best_wrong_errors": 46,
+      "winners": [
+        [
+          0,
+          98
+        ]
+      ]
+    },
+    {
+      "mesh": "decoded.glb",
+      "true_tray": 0,
+      "radius_mm": 600,
+      "true_errors": 0,
+      "best_wrong_errors": 46,
+      "winners": [
+        [
+          0,
+          98
+        ]
+      ]
+    },
+    {
+      "mesh": "decoded.glb",
+      "true_tray": 1,
+      "radius_mm": 200,
+      "true_errors": 0,
+      "best_wrong_errors": 0,
+      "winners": [
+        [
+          1,
+          8
+        ],
+        [
+          1,
+          98
+        ],
+        [
+          1,
+          188
+        ],
+        [
+          1,
+          278
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          2,
+          98
+        ],
+        [
+          2,
+          188
+        ],
+        [
+          2,
+          278
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          3,
+          98
+        ],
+        [
+          3,
+          188
+        ],
+        [
+          3,
+          278
+        ]
+      ]
+    },
+    {
+      "mesh": "decoded.glb",
+      "true_tray": 1,
+      "radius_mm": 400,
+      "true_errors": 0,
+      "best_wrong_errors": 0,
+      "winners": [
+        [
+          1,
+          98
+        ],
+        [
+          2,
+          98
+        ]
+      ]
+    },
+    {
+      "mesh": "decoded.glb",
+      "true_tray": 1,
+      "radius_mm": 600,
+      "true_errors": 0,
+      "best_wrong_errors": 38,
+      "winners": [
+        [
+          1,
+          98
+        ]
+      ]
+    },
+    {
+      "mesh": "decoded.glb",
+      "true_tray": 2,
+      "radius_mm": 200,
+      "true_errors": 0,
+      "best_wrong_errors": 0,
+      "winners": [
+        [
+          1,
+          8
+        ],
+        [
+          1,
+          98
+        ],
+        [
+          1,
+          188
+        ],
+        [
+          1,
+          278
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          2,
+          98
+        ],
+        [
+          2,
+          188
+        ],
+        [
+          2,
+          278
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          3,
+          98
+        ],
+        [
+          3,
+          188
+        ],
+        [
+          3,
+          278
+        ]
+      ]
+    },
+    {
+      "mesh": "decoded.glb",
+      "true_tray": 2,
+      "radius_mm": 400,
+      "true_errors": 0,
+      "best_wrong_errors": 0,
+      "winners": [
+        [
+          1,
+          98
+        ],
+        [
+          2,
+          98
+        ]
+      ]
+    },
+    {
+      "mesh": "decoded.glb",
+      "true_tray": 2,
+      "radius_mm": 600,
+      "true_errors": 0,
+      "best_wrong_errors": 38,
+      "winners": [
+        [
+          2,
+          98
+        ]
+      ]
+    },
+    {
+      "mesh": "decoded.glb",
+      "true_tray": 3,
+      "radius_mm": 200,
+      "true_errors": 0,
+      "best_wrong_errors": 0,
+      "winners": [
+        [
+          1,
+          8
+        ],
+        [
+          1,
+          98
+        ],
+        [
+          1,
+          188
+        ],
+        [
+          1,
+          278
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          2,
+          98
+        ],
+        [
+          2,
+          188
+        ],
+        [
+          2,
+          278
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          3,
+          98
+        ],
+        [
+          3,
+          188
+        ],
+        [
+          3,
+          278
+        ]
+      ]
+    },
+    {
+      "mesh": "decoded.glb",
+      "true_tray": 3,
+      "radius_mm": 400,
+      "true_errors": 0,
+      "best_wrong_errors": 6,
+      "winners": [
+        [
+          3,
+          98
+        ]
+      ]
+    },
+    {
+      "mesh": "decoded.glb",
+      "true_tray": 3,
+      "radius_mm": 600,
+      "true_errors": 0,
+      "best_wrong_errors": 46,
+      "winners": [
+        [
+          3,
+          98
+        ]
+      ]
+    }
+  ]
+}

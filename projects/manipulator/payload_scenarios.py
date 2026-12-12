@@ -307,13 +307,32 @@ def _stroke_drive_choice(joint, ratio, factor, required, ratings, speeds, holdin
                 speed_spare_rad_s=None if speed is None else speeds[joint]["motor_limit_rad_s"]-speed)
 
 
-def _stroke_play_interval(stock, options, start, end, replacements):
+def _stroke_play_interval(stock, options, start, end, replacements, *, upper_budget=False):
     spans = dict(options["elastic_play_spans"]) | replacements
     adjusted = options | {"elastic_play_spans":list(spans.items())}
     centers = {"stroke_start":start, "stroke_end":end}
-    intervals = {name:_stock_at_center(stock, adjusted, center)["wall_endpoint_elastic_play_payload_interval"]
-                 for name,center in centers.items()}
-    return _common_service_interval(intervals, centers, options["service_payload_range_kg"])
+    requested = options["service_payload_range_kg"]
+    if upper_budget:
+        # The inverse interval is independent of the forward evaluation mass.
+        adjusted.update(target_kg=requested[1], required_reserve_kg=0.)
+    rows = {name:_stock_at_center(stock, adjusted, center) for name, center in centers.items()}
+    intervals = {name:row["wall_endpoint_elastic_play_payload_interval"] for name, row in rows.items()}
+    result = _common_service_interval(intervals, centers, requested)
+    if upper_budget:
+        name = max(rows, key=lambda n:rows[n]["governing_elastic_backlash"]["bound_m"])
+        row = rows[name]
+        witness = row["governing_elastic_backlash"]
+        endpoint = row.get("endpoints", {"nominal":row})[witness["endpoint"]]
+        budget = endpoint["elastic_backlash_budget"]
+        point = budget["poses"][witness["pose"]]
+        result["requested_upper_displacement"] = dict(
+            payload_kg=requested[1], scenario=name, payload_com_m=centers[name],
+            endpoint=witness["endpoint"], upper_wall_m=endpoint["upper_wall_m"],
+            forearm_wall_m=endpoint["forearm_wall_m"], pose=witness["pose"],
+            elastic_m=point["elastic_m"], backlash_bound_m=point["backlash_bound_m"],
+            combined_bound_m=point["combined_bound_m"], shared_limit_m=budget["allowable_m"],
+            headroom_m=witness["headroom_m"])
+    return result
 
 
 def _size_assembly_play(stock, options, start, end, spans, axes, ceiling, actual, drives_pass, additive=False):
@@ -404,7 +423,7 @@ def _stroke_motor_screen(stock, options, start, end, drives, ratings, speeds, ca
                 required_headroom=dict(holding=holding_headroom, speed=speed_headroom))
     if assembly:
         spans = {joint:part_play[joint][name] for joint,name in assembly.items()}
-        combined = _stroke_play_interval(stock, options, start, end, spans)
+        combined = _stroke_play_interval(stock, options, start, end, spans, upper_budget=True)
         axes = {}
         for joint,name in assembly.items():
             parts_report = motors["joints"][joint]["stroke_gearbox_parts"]
@@ -419,7 +438,7 @@ def _stroke_motor_screen(stock, options, start, end, drives, ratings, speeds, ca
             nominal["nominal_service_interval"] = combined
             nominal["nominal_passes"] = nominal["passes"]
             if actual != spans:
-                combined = _stroke_play_interval(stock, options, start, end, actual)
+                combined = _stroke_play_interval(stock, options, start, end, actual, upper_budget=True)
             nominal.update(one_sided_allowances_rad=play_allowances, worst_full_spans_rad=actual,
                            service_interval=combined, passes=all(axes.values()) and combined["requested_covered"])
             spans = actual

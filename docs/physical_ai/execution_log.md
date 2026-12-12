@@ -7423,3 +7423,22 @@ displacement budget comprised 0.421215 mm of elastic deflection and a
 27.978138 kg, versus 23.975474 kg for 3/3 mm. Three focused tests passed,
 including forward checks at the limiting loads.
 [Structural and play contributions](../../core/assembly/README.md#select-stock-for-a-specified-gearbox-manufacturing-allowance).
+
+### 2026-12-12 · recovering tray and heading together
+
+The two interior trays 270 mm apart remained indistinguishable at the
+correct heading with a 400 mm observation radius. At 600 mm radius
+every tray had a unique correct pose among all 16 candidates on both
+meshes. The nearest wrong pose incurred at least 38 of 480 mismatches.
+The earlier known-tray result replayed byte-for-byte. The WEB guide
+and authenticated dashboard were checked; 13 reports remained New with
+empty reply fields, and the balance remained 43 credits. This offline
+control used the archived workcell without another submission.
+[Joint pose replay](pai-2-compression.md#joint-identification-of-tray-and-camera-yaw).
+
+At the specified 25 kg upper service load the worst modeled displacement
+was 0.817745 mm with 3/3 mm walls and 0.755700 mm with 4/3 mm walls.
+The 0.800 mm allowance therefore had −0.017745 mm and +0.044300 mm
+headroom respectively. The calculation selects the governing sampled pose,
+wall endpoint and stroke center at the requested load.
+[Displacement budget](../../core/assembly/README.md#select-stock-for-a-specified-gearbox-manufacturing-allowance).

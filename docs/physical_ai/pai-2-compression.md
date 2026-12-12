@@ -2176,3 +2176,28 @@ applies to the four discrete headings and this centered, ideal camera.
 
 Run `python -m scripts.replay_workcell_yaw_context artifacts/beta/complex-workcell-001 docs/physical_ai`
 to reproduce the [scores for both meshes](workcell-web-400-yaw-context.json).
+
+### Joint identification of tray and camera yaw
+
+The preceding test supplied the tray identity. Here each observation
+at 98° was compared with 16 source templates: four CAD tray centers
+and four quarter-turn headings. The camera was centered over each tray
+in turn. We scored the same binary height samples on four spokes.
+
+| Observation radius | Tray 0 | Tray 1 | Tray 2 | Tray 3 |
+| --- | ---: | ---: | ---: | ---: |
+| 200 mm | 1 | 12 | 12 | 12 |
+| 400 mm | 1 | 2 | 2 | 1 |
+| 600 mm | 1 | 1 | 1 | 1 |
+
+Entries give the number of equally good pose hypotheses. All correct
+poses scored zero mismatches on both meshes. At 400 mm the two inner trays
+had identical signatures at the correct heading despite a 270 mm separation.
+The fourth tray was unique, but its nearest wrong pose differed in only
+six rays; supplying its identity in advance had excluded that competitor.
+At 600 mm the nearest wrong pose differed in at least 38 of 480 rays at
+every center. This identifies the four tested poses under the fixed height
+threshold, known center candidates and discrete heading assumptions.
+
+Append `--joint` to the preceding replay command for the
+[per-tray scores and tied poses](workcell-web-400-joint-tray-yaw.json).

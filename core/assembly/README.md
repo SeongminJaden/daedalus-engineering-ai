@@ -3971,3 +3971,19 @@ conservative bound on TCP motion relative to the nominal gearbox position.
 The thicker upper link carries 4.002664 kg more before reaching the same
 elastic displacement. These terms are reported when the combined limit
 governs a finite payload boundary.
+
+At the specified **25 kg service load**, read
+`gearbox_assembly.service_interval.requested_upper_displacement`. The
+forward calculation selects the largest combined bound among sampled
+poses, wall thickness endpoints, and the two stroke centers.
+
+| Upper / forearm wall | Elastic deflection | Gear play bound | Combined bound | Headroom to 0.800 mm |
+| --- | ---: | ---: | ---: | ---: |
+| 3 / 3 mm | 0.438960 mm | 0.378785 mm | 0.817745 mm | −0.017745 mm |
+| 4 / 3 mm | 0.376916 mm | 0.378785 mm | 0.755700 mm | +0.044300 mm |
+
+The additional millimetre of upper wall reduces the modeled deflection by
+0.062045 mm at identical load. The rigid-chain play bound stays constant.
+Both maxima occur in the extended pose at the 60 mm stroke endpoint with
+both walls undersize. A negative margin measures how far the conservative
+combined bound exceeds the allowance.

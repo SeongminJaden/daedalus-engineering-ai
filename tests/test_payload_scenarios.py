@@ -855,3 +855,16 @@ def test_required_common_additional_play_selects_lightest_qualified_stock():
                 for term in ("elastic_m", "backlash_bound_m", "combined_bound_m"):
                     assert witness[term] == pytest.approx(point[term], abs=1e-12)
                 assert witness["combined_bound_m"] == pytest.approx(witness["shared_limit_m"])
+                required = interval["requested_upper_displacement"]
+                assert required["payload_kg"] == 25.
+                assert (required["scenario"], required["endpoint"], required["pose"]) == (
+                    "stroke_end", "both_reduced", "extended")
+                direct = select_walls(
+                    [stock["upper_wall_m"]-.0001], [.0029], 30e6, .0008, [300]*6,
+                    target_kg=25., payload_com_m=(.06, 0, 0), waypoints=options["waypoints"],
+                    elastic_play_limit_m=.0008, elastic_play_spans=[(shoulder,.00072), (elbow,.00080)])
+                at_25 = direct["candidates"][0]["elastic_backlash_budget"]["poses"]["extended"]
+                for term in ("elastic_m", "backlash_bound_m", "combined_bound_m"):
+                    assert required[term] == pytest.approx(at_25[term], abs=1e-12)
+                assert required["headroom_m"] == pytest.approx(.0008 - at_25["combined_bound_m"], abs=1e-12)
+                assert (required["headroom_m"] >= 0) == assembly["passes"]
