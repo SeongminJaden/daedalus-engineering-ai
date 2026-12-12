@@ -764,3 +764,26 @@ def test_equal_play_stroke_sizing_and_forward_boundary():
         assert (replay["selected"] is not None) == passes
     with pytest.raises(ValueError,match="distinct"):
         compare_scenarios([("center",[0,0,0])],**opts,**config,size_common_stroke_play=[.001,a,a])
+
+
+def test_manufacturing_play_allowance_qualifies_the_worst_assembly_not_nominal():
+    a,b = "j2_shoulder","j3_elbow"
+    opts = dict(upper_walls_m=[.003],forearm_walls_m=[.003],target_kg=20.,limits_nm=[300]*6,
+                stress_limit_pa=30e6,tool_limit_m=.0008,elastic_play_spans=[(a,0.)],
+                elastic_play_limit_m=.0008,wall_undersize_m=[.0001,.0001],waypoints={"extended":[0]*6},
+                service_com_travel=["center",.08,0,0],service_payload_range_kg=[10.,25.],min_com_travel_m=.06,
+                static_drives=[(a,-55.,.82),(b,55.,.82)],motor_standstill_ratings=[(a,5.),(b,5.)],
+                motor_speed_checks=[(a,2.,110.),(b,2.,110.)],stroke_motor_hold=True,require_stroke_assembly=True,
+                stroke_gearbox_parts=[(a,"S",55,.82),(b,"E",55,.82)],stroke_part_play=[(a,"S",.0007),(b,"E",.0007)],
+                stroke_assembly_parts=[(a,"S"),(b,"E")])
+    def run(rows):
+        return compare_scenarios([("center",[0,0,0])],**opts,stroke_play_allowances=rows)
+    r = run([(a,"S",.00005),(b,"E",.00005)])
+    assembly = r["candidates"][0]["required_com_travel"]["motor_holding"]["gearbox_assembly"]
+    assert assembly["nominal_passes"] and not assembly["passes"] and r["selected"] is None
+    assert assembly["nominal_service_interval"]["max_payload_kg"] == pytest.approx(25.49672683)
+    assert assembly["service_interval"]["max_payload_kg"] == pytest.approx(24.04325926)
+    assert assembly["worst_full_spans_rad"] == {a:.00075,b:.00075}
+    assert run([(a,"S",0.)])["selected"] is not None
+    with pytest.raises(ValueError,match="allowance"):
+        run([(a,"S",-1.)])

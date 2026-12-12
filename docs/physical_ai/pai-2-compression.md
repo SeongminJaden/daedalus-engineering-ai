@@ -1075,6 +1075,16 @@ passing through the entire part.
 Run `python -m pytest -q tests/test_isolated_bushing_retest.py` to reproduce
 the between-section control.
 
+The retest also brackets first contact during a 47 mm straight insertion
+from each end with a flat-ended pin. Starts are at Y = 790 and 743 mm,
+both 3 mm outside the nominal faces. A null bracket means the full travel
+cleared. On job 415 the pin contacted after 3.9773–3.9782 mm from the top
+and 3.9795–3.9803 mm from the bottom. Reversing this part therefore did
+not restore insertion. The source completed both traversals. In the tab
+control, the independently known contact distances were 33.75 mm and
+12.75 mm. Each lay inside its computed bracket of less than 0.001 mm.
+These are rigid geometric distances, not force or damage estimates.
+
 ### Local controls at the service triangle counts
 
 Can an 814-triangle mesh retain the flat inspection annulus? Starting from

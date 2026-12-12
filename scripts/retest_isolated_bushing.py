@@ -7,6 +7,7 @@ from pathlib import Path
 import numpy as np
 import trimesh
 
+from scripts.measure_bushing_entry_depth import entry_bracket
 from scripts.measure_bushing_probe_tilt import tilt
 from scripts.measure_workcell_bores import measure
 from scripts.select_clearance_mesh import minimum_radius
@@ -22,7 +23,12 @@ def assess(path, mesh, tilt_center):
     if len(angles) != 16 or not np.isfinite(angles).all():
         raise ValueError("Expected 16 finite tilt measurements")
     radius = 1000*minimum_radius(mesh.triangles[:, :, [0, 2]] - center)
-    return dict(full_depth_clearance_um=1000*(radius-9.98), sha256=hashlib.sha256(path.read_bytes()).hexdigest(), triangles=len(mesh.faces),
+    # Both approaches start 3 mm outside a nominal face and span the whole part.
+    travel = {}
+    for side, direction, start, stop in (("top", 1, .790, .743), ("bottom", -1, -.743, -.790)):
+        triangles = mesh.triangles * np.array([1, direction, 1])
+        travel[side] = entry_bracket(triangles, center, radius_mm=9.98, top=start, bottom=stop)
+    return dict(first_contact_travel_mm=travel, full_depth_clearance_um=1000*(radius-9.98), sha256=hashlib.sha256(path.read_bytes()).hexdigest(), triangles=len(mesh.faces),
                 max_tilt_deg=float(angles.max()), sites_above_5_deg=int((angles > 5).sum()),
                 minimum_sampled_clearance_um=1000*(min(radii)-9.98))
 

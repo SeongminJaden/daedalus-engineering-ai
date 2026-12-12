@@ -342,7 +342,7 @@ def _size_assembly_play(stock, options, start, end, spans, axes, ceiling, actual
                 qualified_interval=lower, excluded_interval=upper)
 
 
-def _stroke_motor_screen(stock, options, start, end, drives, ratings, speeds, catalogs, parts, part_ratings, part_play, assembly, size_play, holding_headroom, speed_headroom):
+def _stroke_motor_screen(stock, options, start, end, drives, ratings, speeds, catalogs, parts, part_ratings, part_play, assembly, play_allowances, size_play, holding_headroom, speed_headroom):
     low, high = options["service_payload_range_kg"]
     gauges = dict(upper_walls_m=[stock["upper_wall_m"]], forearm_walls_m=[stock["forearm_wall_m"]])
     cases = {}
@@ -406,6 +406,16 @@ def _stroke_motor_screen(stock, options, start, end, drives, ratings, speeds, ca
                                                     or item["output_holding_passes"] is True)
         motors["gearbox_assembly"] = dict(parts=assembly, full_spans_rad=spans, drive_checks_pass=axes,
                 service_interval=combined, passes=all(axes.values()) and combined["requested_covered"])
+        if play_allowances:
+            actual = {j:w + play_allowances.get(j,0.) for j,w in spans.items()}
+            nominal = motors["gearbox_assembly"]
+            nominal["nominal_service_interval"] = combined
+            nominal["nominal_passes"] = nominal["passes"]
+            if actual != spans:
+                combined = _stroke_play_interval(stock, options, start, end, actual)
+            nominal.update(one_sided_allowances_rad=play_allowances, worst_full_spans_rad=actual,
+                           service_interval=combined, passes=all(axes.values()) and combined["requested_covered"])
+            spans = actual
         if size_play is not None:
             sized_axes, ceiling = size_play
             key = "play_sizing" if len(sized_axes) == 1 else "common_play_sizing"
@@ -445,7 +455,7 @@ def compare_scenarios(scenarios, *, export_directory=None, static_drives=None, m
                       motor_speed_checks=None, report_signed_drive_torques=False, shared_reduction_joints=None,
                       shared_reduction_candidates=None, catalog_holding_headroom=0., catalog_speed_headroom=0.,
                       catalog_backlash=None, catalog_backlash_limit_m=None, catalog_backlash_tcp_m=None,
-                      catalog_backlash_orientation_limit_rad=None, catalog_backlash_pointing=None, service_com_segment=None, service_com_hull=None, service_com_travel=None, compare_com_travel=False, min_com_travel_m=None, stroke_motor_hold=False, stroke_ratio_candidates=None, stroke_gearbox_parts=None, stroke_part_output_ratings=None, stroke_part_play=None, stroke_assembly_parts=None, require_stroke_assembly=False, size_stroke_part_play=None, size_common_stroke_play=None, **options):
+                      catalog_backlash_orientation_limit_rad=None, catalog_backlash_pointing=None, service_com_segment=None, service_com_hull=None, service_com_travel=None, compare_com_travel=False, min_com_travel_m=None, stroke_motor_hold=False, stroke_ratio_candidates=None, stroke_gearbox_parts=None, stroke_part_output_ratings=None, stroke_part_play=None, stroke_assembly_parts=None, require_stroke_assembly=False, size_stroke_part_play=None, size_common_stroke_play=None, stroke_play_allowances=None, **options):
     """Select one common geometry for a sequence of (name, tool-local XYZ) load cases."""
     if not 1 <= len(scenarios) <= 8:
         raise ValueError("Specify 1 to 8 named payload CoM scenarios")
@@ -493,6 +503,13 @@ def compare_scenarios(scenarios, *, export_directory=None, static_drives=None, m
             if joint in assembly or name not in part_play.get(joint,{}):
                 raise ValueError("Stroke assembly needs distinct joints and a named part with explicit play for each")
             assembly[joint] = name
+    play_allowances = {}
+    for joint, name, raw in stroke_play_allowances or ():
+        allowance = float(raw)
+        if (assembly.get(joint) != name or joint in play_allowances or not 0 <= allowance <= math.tau
+                or part_play[joint][name] + allowance > math.tau):
+            raise ValueError("Play allowance requires one nominated joint/part, nonnegative allowance and total span <= 2π")
+        play_allowances[joint] = allowance
     if size_stroke_part_play is not None:
         axis, ceiling = size_stroke_part_play
         ceiling = float(ceiling)
@@ -685,7 +702,7 @@ def compare_scenarios(scenarios, *, export_directory=None, static_drives=None, m
             gate["passes"] = gate["origin_covered"] and endpoint["covered"]
             if stroke_motor_hold:
                 gate["motor_holding"] = _stroke_motor_screen(stock, options, centers[origin_name],
-                                                            endpoint["center_tool_m"], drives, ratings, speeds, stroke_catalogs, parts, part_ratings, part_play, assembly, size_stroke_part_play,
+                                                            endpoint["center_tool_m"], drives, ratings, speeds, stroke_catalogs, parts, part_ratings, part_play, assembly, play_allowances, size_stroke_part_play,
                                                             catalog_holding_headroom, catalog_speed_headroom)
                 gate["passes"] &= gate["motor_holding"]["passes"]
             if require_stroke_assembly:
@@ -784,6 +801,8 @@ def parse_scenario_arguments(args):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     add_scenario_arguments(parser)
+    parser.add_argument("--stroke-play-allowance-rad", dest="stroke_play_allowances", nargs=3, action="append",
+                        metavar=("JOINT","PART","PLUS_RAD"), help="One-sided additional full-span manufacturing allowance for a nominated gearbox")
     parser.add_argument("--size-common-stroke-play", nargs="+", metavar="VALUE",
                         help="Maximum full span in radians followed by two or three named assembly joints to size equally")
     parser.add_argument("--size-stroke-part-play", nargs=2, metavar=("JOINT","MAX_RAD"),

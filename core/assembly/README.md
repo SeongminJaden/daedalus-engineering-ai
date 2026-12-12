@@ -3853,3 +3853,29 @@ mrad per joint** the upper payload drops to **24.999581 kg**. A common
 component requirement of **0.7170 mrad full play or less** lies on the
 qualified side in this model. The assembly's `common_play_sizing` record
 contains both simultaneous replay intervals and their governing witnesses.
+
+#### Include one-sided manufacturing allowance in gearbox selection
+
+Use the 3 / 3 mm assembly example with both parts specified at **0.7 mrad**
+nominal full output play. Add the following flags for parts supplied with
+a one-sided **+0.05 mrad** play allowance on each axis.
+
+```sh
+--stroke-play-allowance-rad j2_shoulder S .00005 \
+--stroke-play-allowance-rad j3_elbow E .00005 --require-stroke-assembly
+```
+
+At nominal dimensions the assembly's upper service payload is **25.496727
+kg**. Applying both upper play allowances gives **0.75 mrad per joint** and
+reduces that limit to **24.043259 kg**, excluding the 25 kg requirement.
+Both calculations include the specified tube wall undersizes. In the
+assembly record, `nominal_service_interval` describes nominal gearbox play
+and `service_interval` describes the simultaneous upper play spans. The
+latter controls the required-assembly verdict.
+
+The allowances are increments in full output span, centered on the modeled
+joint position. Omitted increments default to zero. The worst upper
+spans bound all smaller allowed spans in the conservative chord model.
+If inverse sizing is also requested, its output is an allowable **actual**
+span, with the other joints held at their upper spans. Deduct the relevant
+manufacturing allowance before specifying a nominal value.

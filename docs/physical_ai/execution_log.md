@@ -7323,3 +7323,19 @@ each joint supported 25.001356 kg. Increasing both spans to 0.717102 mrad
 reduced capacity to 24.999581 kg. Replaying the rounded 0.7170 mrad
 specification at 25 kg passed the static position and load checks.
 [Common play example](../../core/assembly/README.md#specify-equal-output-play-on-multiple-assembly-joints).
+
+### WEB job 415 · reversing the pin approach
+
+The source cleared 47 mm in both directions. The archived export made
+contact about 3.978 mm from the top start and 3.980 mm from the bottom
+start, each 3 mm outside its nominal face. Known tab geometry verified
+both approach directions. The dashboard showed 13 New reports without
+replies and 43 credits; the archived files supported this offline replay.
+[Approach distances and controls](pai-2-compression.md#comparing-a-revised-isolated-bushing-with-job-415).
+
+### Robot design · assembly play at the upper manufacturing allowance
+
+Shoulder and elbow gearboxes with 0.7 mrad nominal full play each gave
+25.496727 kg maximum modeled payload. With +0.05 mrad on each axis, the
+worst-case upper payload was 24.043259 kg, excluding the 25 kg requirement.
+[Manufacturing allowance and selection](../../core/assembly/README.md#include-one-sided-manufacturing-allowance-in-gearbox-selection).
