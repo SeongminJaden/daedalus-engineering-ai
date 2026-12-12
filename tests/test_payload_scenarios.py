@@ -506,6 +506,11 @@ def test_disjoint_service_intervals_preserve_conflicting_scenario_witnesses():
     assert not result["feasible"] and not result["requested_covered"]
     assert result["min_payload_kg"] is None and result["max_payload_kg"] is None
     assert result["lower_witness"]["scenario"] == "a" and result["upper_witness"]["scenario"] == "b"
+    assert result["upper_payload_headroom_kg"] is None
+    unbounded = _common_service_interval({"a":span(0,None)}, {"a":[0,0,0]}, [3,4])
+    assert unbounded["requested_covered"] and unbounded["upper_payload_headroom_kg"] is None
+    lower_miss = _common_service_interval({"a":span(5,8)}, {"a":[0,0,0]}, [3,4])
+    assert not lower_miss["requested_covered"] and lower_miss["upper_payload_headroom_kg"] == 4
 
 
 def test_continuous_center_segment_qualifies_service_checks_and_midpoint_replay():
@@ -834,3 +839,9 @@ def test_required_common_additional_play_selects_lightest_qualified_stock():
             assert assembly["nominal_passes"]
             assert assembly["passes"] == (stock["upper_wall_m"] == .004)
             assert assembly["passes"] == (assembly["service_interval"]["max_payload_kg"] >= 25.)
+            interval = assembly["service_interval"]
+            expected_headroom = (-1.02452592 if stock["upper_wall_m"] == .003 else 2.97813834)
+            assert interval["upper_payload_headroom_kg"] == pytest.approx(expected_headroom)
+            witness = interval["upper_witness"]
+            assert (witness["scenario"], witness["endpoint"], witness["pose"], witness["constraint"]) == (
+                "stroke_end", "both_reduced", "extended", "elastic_backlash")

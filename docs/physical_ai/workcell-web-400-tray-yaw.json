@@ -1,0 +1,56 @@
+{
+  "job": 400,
+  "mesh_sha256": {
+    "workcell.glb": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+    "decoded.glb": "37e6db59740c0376ad0824230ffd6ae00113530ef4f37d8edb8c2a03b02629cb"
+  },
+  "pitch_mm": 2,
+  "image_width_px": 106,
+  "height_threshold_m": 0.77,
+  "rows": [
+    {
+      "mesh": "workcell.glb",
+      "input_yaw_deg": 8.0,
+      "fitted_yaw_mod_90_deg": 8.000935785499538,
+      "quarter_turn_rms_mm": [
+        0.27168874862487635,
+        0.27168874862487635,
+        0.27168874862487635,
+        0.27168874862487635
+      ]
+    },
+    {
+      "mesh": "workcell.glb",
+      "input_yaw_deg": 98.0,
+      "fitted_yaw_mod_90_deg": 8.000935785499538,
+      "quarter_turn_rms_mm": [
+        0.27168874862487635,
+        0.27168874862487635,
+        0.27168874862487635,
+        0.27168874862487635
+      ]
+    },
+    {
+      "mesh": "decoded.glb",
+      "input_yaw_deg": 8.0,
+      "fitted_yaw_mod_90_deg": 8.032881665822334,
+      "quarter_turn_rms_mm": [
+        0.26765093013697855,
+        0.26765093013697855,
+        0.26765093013697855,
+        0.26765093013697855
+      ]
+    },
+    {
+      "mesh": "decoded.glb",
+      "input_yaw_deg": 98.0,
+      "fitted_yaw_mod_90_deg": 8.032881665822334,
+      "quarter_turn_rms_mm": [
+        0.26765093013698094,
+        0.26765093013698094,
+        0.26765093013698094,
+        0.26765093013698094
+      ]
+    }
+  ]
+}

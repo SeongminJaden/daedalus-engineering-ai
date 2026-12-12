@@ -252,6 +252,7 @@ def _common_service_interval(cases, centers, requested):
     for name, span in cases.items():
         if not span["feasible"]:
             return dict(feasible=False, min_payload_kg=None, max_payload_kg=None, requested_covered=False,
+                        upper_payload_headroom_kg=None,
                         reason=span["reason"], infeasible_scenario=name, payload_com_m=centers[name],
                         scenario_interval=span)
     lower = max(cases, key=lambda name: cases[name]["min_payload_kg"])
@@ -261,6 +262,7 @@ def _common_service_interval(cases, centers, requested):
     high = cases[upper]["max_payload_kg"] if upper is not None else None
     feasible = high is None or low <= high
     return dict(feasible=feasible, min_payload_kg=low if feasible else None, max_payload_kg=high if feasible else None,
+                upper_payload_headroom_kg=high - requested[1] if feasible and high is not None else None,
                 lower_witness=dict(**cases[lower]["lower_witness"], scenario=lower, payload_com_m=centers[lower]),
                 upper_witness=None if upper is None else dict(**cases[upper]["upper_witness"], scenario=upper,
                                                               payload_com_m=centers[upper]),

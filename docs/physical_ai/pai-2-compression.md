@@ -2127,3 +2127,25 @@ python -m scripts.compare_bushing_profile_clearance \
   artifacts/beta/bushing-control-001/bushing-3-0_glb.low.glb \
   --seat-depth-mm 0.75 1.02
 ```
+
+### Camera yaw from the nine bushing centers
+
+An overhead camera above tray 3 viewed the same 3 × 3 grid at 8° and
+98° yaw. We rotated the sampling rays before rendering and measured the
+nine centroids independently in each depth mask. A planar least-squares
+rotation aligned the centered detections to the nominal 70 mm grid.
+The reported angle is the solution near zero.
+
+| Mesh | Fitted angle at 8° | Fitted angle at 98° | RMS centroid residual at either yaw |
+| --- | ---: | ---: | ---: |
+| Source | 8.001° | 8.001° | 0.272 mm |
+| WEB job 400 | 8.033° | 8.033° | 0.268 mm |
+
+Rotating either fitted pattern by another 90°, 180° or 270° gave the same
+nearest-site residual. An estimator using these nine unlabeled centers can
+measure small yaw changes on a known branch. Selecting absolute camera
+orientation requires another cue, even with the correct tray identity.
+The ambiguity was present in the source mesh as well as the WEB export.
+
+Run `python -m scripts.localize_workcell_tray artifacts/beta/complex-workcell-001 docs/physical_ai --yaw`
+to reproduce the [four rendered observations](workcell-web-400-tray-yaw.json).

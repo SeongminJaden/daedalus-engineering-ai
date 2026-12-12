@@ -7389,3 +7389,20 @@ The forward assembly check selected 4/3 mm upper/forearm walls for an extra
 load case. The reproduction uses existing CLI options and a focused
 regression checks the required and diagnostic selection modes.
 [Forward selection example](../../core/assembly/README.md).
+
+### 2026-12-12 · camera yaw ambiguity and upper payload headroom
+
+At simulated camera yaw angles 8° and 98°, the nine-center grid gave
+the same fitted orientation modulo 90° on each mesh (8.001° source,
+8.033° WEB). The original zero-yaw translation replay remained
+byte-identical. The WEB guide and authenticated issue dashboard were
+checked. All 13 reports were New with empty reply fields and 43 credits
+remained. The two meshes share this geometric ambiguity, so the control
+did not warrant a service issue or another upload.
+[Yaw replay](pai-2-compression.md#camera-yaw-from-the-nine-bushing-centers).
+
+For specified gearbox play, the 3/3 mm and 4/3 mm link pairs reported
+−1.024526 and +2.978138 kg of modeled upper payload headroom against
+25 kg. Elastic displacement and gearbox play governed both at full stroke
+with the arm extended and both walls undersize. Two focused regressions
+passed. [Example and output interpretation](../../core/assembly/README.md#select-stock-for-a-specified-gearbox-manufacturing-allowance).

@@ -3952,3 +3952,14 @@ qualifying stock at **1.950297 kg**. Inspect each candidate's
 `required_com_travel.motor_holding.gearbox_assembly.service_interval` for
 the modeled payload bounds. Omitting `--require-stroke-assembly` keeps the
 assembly check diagnostic and selects the 1.820413 kg pair.
+
+For the command above, read `service_interval.upper_payload_headroom_kg`
+beside `upper_witness` for each candidate. The signed difference between
+the modeled upper bound and the requested 25 kg is **−1.024526 kg** for
+3/3 mm and **+2.978138 kg** for 4/3 mm. In each case the combined elastic
+displacement and backlash constraint governs at the 60 mm stroke endpoint
+in the extended pose with both walls undersize. A positive upper margin
+can coexist with an uncovered lower service endpoint or a failed drive
+check. Use the assembly's `passes` field for the complete decision.
+The margin is null for an empty interval or an unbounded upper end;
+`feasible` distinguishes the two cases.
