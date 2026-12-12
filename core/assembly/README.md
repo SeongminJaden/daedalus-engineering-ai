@@ -5117,3 +5117,26 @@ TCP headroom is **0.352 µm**. These illustrative offsets qualify only the
 nominal wall and the two specified thicknesses in the static model.
 They do not establish a continuous thickness bound or validate physical
 manufacturing tolerances.
+
+#### Compare tube profiles at the same wall tolerance
+
+On the loaded static gauge command, use `--forearm-walls-m .0035`,
+`--forearm-wall-deviation-m .0035 -.0001 .0001` and
+`--forearm-profile-m .070 .050 --forearm-profile-m .075 .044 --forearm-profile-m .080 .038`.
+Each pair is outer height then width, in metres, in the existing forearm
+link frame. The 20 kg workpiece, 0.5 kg tool, nine configurations, holding
+ratings, and stress and positioning limits remain the same for each stock.
+
+| Outer height × width | Nominal forearm mass | TCP at 3.4 mm | Root stress at 3.4 mm | Nominal and both endpoints |
+| --- | ---: | ---: | ---: | --- |
+| 70 × 50 mm | 349.450 g | 373.079 µm | 6.785 MPa | Thin wall exceeds TCP limit; thick wall exceeds shoulder rating |
+| 75 × 44 mm | 346.357 g | 360.812 µm | 6.775 MPa | Pass |
+| 80 × 38 mm | 343.265 g | 351.444 µm | 6.847 MPa | Pass, lightest candidate |
+
+The 80 × 38 mm section removes **6.185 g** from the nominal 70 × 50 mm
+reference. Its thinner endpoint leaves 18.556 µm of working-point
+displacement headroom and 0.153 MPa of root stress headroom. At the thicker
+endpoint the corresponding values are 345.036 µm and 6.529 MPa of demand.
+This comparison covers the specified static criteria. The changed outer
+dimensions need a separate fit and clearance check before use, and the
+three wall thicknesses do not bound every intermediate thickness.

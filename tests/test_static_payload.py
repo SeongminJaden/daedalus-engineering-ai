@@ -502,3 +502,26 @@ def test_static_loaded_wall_endpoints_use_actual_geometry_and_all_three_checks()
     stress_fail = select(.00001,6.63e6)["options"][0]
     assert stress_fail["nominal_eligible"] and not stress_fail["eligible"]
     assert not stress_fail["endpoints"]["minimum"]["forearm_root_normal_stress"]["passes"]
+
+
+def test_loaded_catalog_selects_lightest_qualifying_outer_profile():
+    from projects.manipulator.arm import Section
+    from projects.manipulator.payload import screen
+    limits = [10,154,130,15,66,15]
+    kwargs = dict(tool_mass_kg=.5,tool_com_m=[.05,0,0],payload_com_m=[.08,.04,.02],
+                  waypoints={"primary":[0,.5,-1,.2,.5,.3],"extended":[0]*6,"folded":[0,.7,-1.4,0,.7,0]},
+                  interior_samples=3,tcp_bending_limit=[.1,0,0,.00037],forearm_stress_limit_pa=7e6)
+    gauges = dict(forearm_walls_m=[.0035],forearm_wall_deviations_m=[(.0035,-.0001,.0001)])
+    catalog = screen(limits,20.,1.1,**gauges,**kwargs,
+                     forearm_profiles_m=[(.07,.05),(.075,.044),(.08,.038)])["static_forearm_gauge_selection"]
+    assert [row["eligible"] for row in catalog["options"]] == [False,True,True]
+    selected = catalog["selected"]
+    assert (selected["outer_height_m"],selected["outer_width_m"]) == (.08,.038)
+    assert selected["forearm_mass_kg"] == pytest.approx(.34326485308)
+    for row in selected["endpoints"].values():
+        separate = screen(limits,20.,1.1,section_overrides={"forearm":Section(.08,.038,row["wall_m"])},**kwargs)["candidate"]
+        assert row["tcp_bending"] == separate["tcp_bending"]
+        assert row["forearm_root_normal_stress"] == separate["forearm_root_normal_stress"]
+        assert separate["target_within_static_limits"]
+    with pytest.raises(ValueError,match="distinct forearm profiles"):
+        screen(limits,20.,1.1,**gauges,**kwargs,forearm_profiles_m=[(.08,.038),(.08,.038)])

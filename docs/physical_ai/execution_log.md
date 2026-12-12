@@ -8279,3 +8279,16 @@ This check does not estimate manufacturing accuracy or model uncertainty.
 
 The WEB issue dashboard showed 13 New reports without replies and
 43 credits. No new job was submitted.
+
+### 2026-12-13 · Alternate forearm profiles at fixed wall tolerance
+
+The 75 × 44 and 80 × 38 mm stock profiles passed the holding, stress
+and TCP checks for the 20 kg workpiece and 0.5 kg tool at all nine poses
+with 3.4, 3.5 and 3.6 mm walls. The 80 × 38 mm profile was the lightest
+of the three candidates at 343.265 g nominal. Its thin endpoint gave
+351.444 µm TCP displacement and 6.847 MPa root stress. Assembly fit
+and collision clearance for the taller outer profile remain open.
+[Stock comparison and inputs](../../core/assembly/README.md#compare-tube-profiles-at-the-same-wall-tolerance).
+
+The WEB dashboard still listed 13 New reports without replies. The
+balance remained 43 credits and no additional job was submitted.
