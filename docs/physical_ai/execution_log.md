@@ -8095,3 +8095,17 @@ rollers supported the loaded platen at three X placements on each mesh.
 All 18 cell labels were checked against the recorded contact results.
 The WEB guide and refreshed dashboard showed 13 New reports without
 replies and 43 credits.
+
+### 2026-12-12 · qualified nominal gauge to STEP and URDF
+
+The nine-configuration 20 kg selection exported the nominal 70 × 50 × 3.5 mm
+forearm and upper-arm STEP solids, arm URDF and qualification manifest.
+Independent readback integrated the forearm STEP at 0.3494498053845955 kg,
+versus 0.3494498053846156 kg in the URDF. Both links were audited for stock
+dimensions, mass, centroid and inertia. The URDF collision geometries are
+boxes. The export suites and motion tests passed 57 checks, including a
+failed selection producing no bundle and rejection of a mismatched nominal
+gauge record. [Export and audit commands](../../core/assembly/README.md#export-the-qualifying-nominal-arm).
+
+The WEB guide and issue dashboard were checked. All 13 reports remained
+New without replies. No new job was submitted and the balance was 43 credits.

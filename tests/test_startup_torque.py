@@ -629,3 +629,36 @@ def test_gauge_deviations_qualify_actual_geometries_and_preserve_nominal_ranking
         evaluate([.0035],[(.0035,.0001,-.0001)])
     with pytest.raises(ValueError,match="positive"):
         evaluate([.0035],[(.0035,-.004,0.)])
+
+
+def test_selected_gauge_exports_nominal_stock_after_qualification(tmp_path):
+    import json
+    import xml.etree.ElementTree as ET
+    from geometry.cad_export.kernel import find_kernel
+    from projects.manipulator.wall_export import audit_stock_inertia
+    dest = tmp_path/"selection"
+    kwargs = dict(payload_kg=20.,payload_com_m=[.08,.04,.02],additional_poses={"extended":[0]*6,"folded":[0,.7,-1.4,0,.7,0]},
+                  interior_samples=3,acceleration_range_rad_s2=[-4,4],speed_range_rad_s=[-2,1],
+                  limits_nm=[10,182,130,15,66,15],rating_reserve=.1,forearm_stress_limit_pa=7e6,
+                  tool_bending_limit_m=.0003,export_selected_directory=dest)
+    q = [0,.5,-1,.2,.5,.3]
+    with pytest.raises(ValueError,match="No eligible"):
+        startup_torque(q,"j3_elbow",4.,forearm_walls_m=[.003,.004],**kwargs)
+    assert not dest.exists()
+    if find_kernel() is None:
+        pytest.skip("STEP round-trip needs an optional CAD kernel")
+    result = startup_torque(q,"j3_elbow",4.,forearm_walls_m=[.0035,.004],
+                            forearm_wall_deviations_m=[(.0035,-.0002,.0002)],**kwargs)
+    selected = result["forearm_gauge_selection"]["selected"]
+    manifest = json.loads((dest/"manifest.json").read_text())
+    assert manifest["motion_gauge_qualification"]["gauge"] == selected
+    assert manifest["nominal_sections_m"]["forearm"]["wall_thickness_m"] == .0035
+    assert len(manifest["motion_gauge_qualification"]["poses_rad"]) == 9
+    measured = audit_stock_inertia(dest)["parts"]["forearm"]
+    assert measured["mass_kg"] == pytest.approx(selected["forearm_mass_kg"],rel=1e-10)
+    mass = ET.parse(dest/"arm.urdf").find("./link[@name='forearm']/inertial/mass")
+    assert float(mass.get("value")) == pytest.approx(measured["mass_kg"],rel=1e-10)
+    manifest["motion_gauge_qualification"]["gauge"]["wall_m"] = .003
+    (dest/"manifest.json").write_text(json.dumps(manifest))
+    with pytest.raises(ValueError,match="audited stock"):
+        audit_stock_inertia(dest)

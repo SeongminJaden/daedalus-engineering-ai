@@ -4851,3 +4851,24 @@ is exceeded by 0.31532 µm in the extended pose, while stress still passes.
 The result evaluates these discrete thicknesses. It does not establish
 a bound for every intermediate thickness or account for local wall variation
 along a tube.
+
+#### Export the qualifying nominal arm
+
+Append `--export-selected output/qualified-20kg-arm` to the 20 kg gauge
+command, using a new directory. The exporter writes nominal upper-arm
+and forearm STEP solids, the arm URDF, and a manifest containing the
+selected sections, check results, mass, payload center, joint ratings and
+sampled poses. The 3.5 mm nominal section is exported; the optional 3.3
+and 3.7 mm endpoint checks remain in the qualification record. An empty
+eligible set produces no bundle.
+
+```sh
+python -m projects.manipulator.wall_export output/qualified-20kg-arm
+```
+
+The audit independently reopens both STEP solids and checks mass, centroid
+and inertia against the URDF and hollow-stock dimensions. In the
+70 × 50 × 3.5 mm example the selected forearm mass is 0.349449805385 kg;
+STEP integration returns the same mass to twelve decimal places. Use STEP
+for hollow stock geometry. The URDF uses envelope boxes for visualization
+and collision and the hollow-link properties for dynamics.

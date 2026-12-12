@@ -1,6 +1,6 @@
 """Hand off the nominal tube stock and arm inertias from a wall selection."""
 import argparse
-from dataclasses import replace
+from dataclasses import asdict, replace
 import json
 import math
 from pathlib import Path
@@ -100,6 +100,12 @@ def audit_stock_inertia(directory):
         measured = _check_mass_properties(bundle / part["file"], inertials[0], density, kernel)
         _check_tube_dimensions(name, part, density, measured)
         verified[name] = dict(wall_m=part["wall_m"], **measured)
+    if "motion_gauge_qualification" in manifest:
+        selected = manifest["motion_gauge_qualification"]["gauge"]
+        forearm = verified["forearm"]
+        if (not selected["eligible"] or selected["wall_m"] != forearm["wall_m"]
+                or not math.isclose(selected["forearm_mass_kg"], forearm["mass_kg"], rel_tol=1e-8)):
+            raise ValueError("Selected forearm gauge differs from the audited stock")
     return dict(parts=verified, density_kg_m3=density)
 
 
@@ -173,7 +179,7 @@ def _check_paired_stock(paired, selected):
 
 
 def export_selected(selected, directory, *, pose_rad=None, qualification=None, min_stock_clearance_m=None,
-                    clearance_from_rad=None, clearance_samples=None):
+                    clearance_from_rad=None, clearance_samples=None, nominal_sections=None):
     """Publish a new bundle after both solids and the URDF have been written."""
     if selected is None or not selected["passes"]:
         raise ValueError("No qualifying wall pair to export")
@@ -214,6 +220,10 @@ def export_selected(selected, directory, *, pose_rad=None, qualification=None, m
     walls = {"upper_arm": selected["upper_wall_m"], "forearm": selected["forearm_wall_m"]}
     for link, wall in walls.items():
         sections[link] = replace(sections[link], wall_thickness_m=wall)
+    if nominal_sections is not None:
+        if set(nominal_sections) != set(sections) or any(nominal_sections[k].wall_thickness_m != v for k,v in walls.items()):
+            raise ValueError("Full section geometry differs from selected tube gauges")
+        sections = nominal_sections
     arm = build_arm(sections)
     density = get_material(arm.material_id).density_kg_m3
     if not math.isclose(arm.total_mass_kg(density), selected["arm_link_mass_kg"], rel_tol=1e-10):
@@ -263,6 +273,10 @@ def export_selected(selected, directory, *, pose_rad=None, qualification=None, m
             _check_tube_dimensions(link.name, parts[link.name], density, measured)
         manifest = dict(selection_objective=selection_objective, geometry="nominal tube stock", urdf="arm.urdf", material=arm.material_id,
                         density_kg_m3=density, arm_link_mass_kg=arm.total_mass_kg(density), parts=parts)
+        if nominal_sections is not None:
+            manifest["nominal_sections_m"] = {name:asdict(section) for name,section in sections.items()}
+        if "motion_gauge_qualification" in selected:
+            manifest["motion_gauge_qualification"] = selected["motion_gauge_qualification"]
         if paired is not None:
             manifest["paired_structural_qualification"] = paired
         if scenarios is not None:
