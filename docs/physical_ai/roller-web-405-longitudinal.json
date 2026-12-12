@@ -1,0 +1,98 @@
+{
+  "source": {
+    "sha256": "4f8a07c2ae0656a8a4ebd7315a0e7b05f18fa99ae37313571ad0cccb05a3f556",
+    "sections": [
+      {
+        "plane": "y",
+        "at_m": 0.781,
+        "project": "z",
+        "transverse": "x",
+        "window_m": [
+          0.001,
+          0.004,
+          0.593,
+          0.607
+        ],
+        "tolerance_m": 1e-08,
+        "interval_count": 1,
+        "projected_intervals_m": [
+          [
+            0.001,
+            0.004
+          ]
+        ],
+        "widths_m": [
+          0.003
+        ],
+        "gaps_m": [],
+        "minimum_gap_m": null
+      },
+      {
+        "plane": "y",
+        "at_m": 0.781,
+        "project": "z",
+        "transverse": "x",
+        "window_m": [
+          -0.404,
+          -0.401,
+          0.593,
+          0.607
+        ],
+        "tolerance_m": 1e-08,
+        "interval_count": 1,
+        "projected_intervals_m": [
+          [
+            -0.404,
+            -0.401
+          ]
+        ],
+        "widths_m": [
+          0.0030000000000000027
+        ],
+        "gaps_m": [],
+        "minimum_gap_m": null
+      }
+    ]
+  },
+  "returned": {
+    "sha256": "fcb4e96fe9828b30c1cf55dfd258e7fdd604b9d21d84a474b40a70612dbd7111",
+    "sections": [
+      {
+        "plane": "y",
+        "at_m": 0.781,
+        "project": "z",
+        "transverse": "x",
+        "window_m": [
+          0.001,
+          0.004,
+          0.593,
+          0.607
+        ],
+        "tolerance_m": 1e-08,
+        "interval_count": 0,
+        "projected_intervals_m": [],
+        "widths_m": [],
+        "gaps_m": [],
+        "minimum_gap_m": null
+      },
+      {
+        "plane": "y",
+        "at_m": 0.781,
+        "project": "z",
+        "transverse": "x",
+        "window_m": [
+          -0.404,
+          -0.401,
+          0.593,
+          0.607
+        ],
+        "tolerance_m": 1e-08,
+        "interval_count": 0,
+        "projected_intervals_m": [],
+        "widths_m": [],
+        "gaps_m": [],
+        "minimum_gap_m": null
+      }
+    ]
+  }
+}

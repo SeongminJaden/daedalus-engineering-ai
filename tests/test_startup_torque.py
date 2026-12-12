@@ -40,3 +40,35 @@ def test_signed_startup_and_tip_payload_energy():
         assert bare["joints"][name]["acceleration_nm"] == 0.
     with pytest.raises(ValueError, match="acceleration"):
         startup_torque(q, joint, float("nan"))
+
+
+def test_startup_bounds_replay_all_six_joint_outputs():
+    ratings = [30.,141.,95.,20.,50.,20.]
+    options = dict(payload_kg=20., section_overrides={"forearm":Section(.07,.05,.003)})
+    run = startup_torque([0]*6, "j3_elbow", 4., limits_nm=ratings, **options)
+    for design, accepts_four in (("baseline",False), ("candidate",True)):
+        interval = run[design]["acceleration_interval"]
+        assert interval["requested_passes"] == accepts_four
+        assert interval["upper_limiting_joints"] == ["j2_shoulder"]
+        assert interval["lower_limiting_joints"] == ["j3_elbow"]
+        for field, step in (("minimum_rad_s2",-1e-5), ("maximum_rad_s2",1e-5)):
+            bound = interval[field]
+            for alpha, expected in ((bound,True), (bound+step,False)):
+                direct = startup_torque([0]*6,"j3_elbow",alpha,**options)[design]["joints"]
+                assert all(abs(row["required_output_nm"]) <= cap+1e-10
+                           for row,cap in zip(direct.values(),ratings)) == expected
+
+
+def test_static_overload_can_be_cancelled_only_on_acceleration_coupled_axes():
+    from projects.manipulator.startup_torque import _acceleration_interval
+    names = ["driven","stationary"]
+    cancelled = _acceleration_interval(names,[10.,0.],[-2.,0.],[4.,0.])
+    assert cancelled["feasible"] and not cancelled["static_holding_passes"]
+    assert (cancelled["minimum_rad_s2"],cancelled["maximum_rad_s2"]) == (3.,7.)
+    blocked = _acceleration_interval(names,[10.,1.],[-2.,0.],[4.,0.])
+    assert not blocked["feasible"] and blocked["constant_overloads"] == ["stationary"]
+    conflict = _acceleration_interval(names,[10.,0.],[-2.,1.],[4.,2.])
+    assert not conflict["feasible"] and conflict["lower_limiting_joints"] == ["driven"]
+    assert conflict["upper_limiting_joints"] == ["stationary"]
+    with pytest.raises(ValueError,match="six finite"):
+        startup_torque([0]*6,"j3_elbow",4.,limits_nm=[10]*5)

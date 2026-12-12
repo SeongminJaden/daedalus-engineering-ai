@@ -7763,3 +7763,21 @@ still passed. Targeted results matched filtering the full 24-axis replay.
 The guide and issue dashboard were checked. All 13 reports remained New
 without replies and 43 credits remained. No new job was submitted.
 [Reproduction](pai-2-compression.md#job-405-axle-pin-recovery-test).
+
+### 2026-12-12 · acceleration interval and axle gaps between sections
+
+The six-output startup screen intersects signed torque inequalities at
+the requested pose. In the 20 kg extended-arm example, the stationary
+shoulder's 141 N·m output limit capped positive elbow acceleration at
+3.993220 rad/s² for the 4 mm forearm and 4.046337 rad/s² for the 3 mm
+stock. Endpoint and beyond-endpoint replays, zero coupling and disjoint
+intervals were checked in four focused tests.
+[Startup example](../../core/assembly/README.md).
+
+A local 0.4 mm axial gap between positive-Z inspection stations still
+passed all six transverse radial checks on roller 12. A longitudinal
+section detected the gap. The source covered 3 mm per end in this section,
+whereas the archived job 405 return had no coverage. The synthetic control
+regression passed. The guide and issue dashboard were checked. All 13
+reports remained New without replies and 43 credits remained.
+[Gap control and longitudinal measurements](pai-2-compression.md#an-axle-break-between-inspection-stations).

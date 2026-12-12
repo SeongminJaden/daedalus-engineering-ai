@@ -228,6 +228,30 @@ python -m scripts.measure_workcell_pin_profiles revised.glb --roller-index 12 --
 Compare each revised station to the [source and returned radii](roller-web-405-radial-retest.json).
 Record the input and output digests, job ID and preset when a revision is tested.
 
+### An axle break between inspection stations
+
+The three transverse sections per axle end leave the space between them
+unsampled. In a local control we split the positive-Z source pin into
+two capped pieces, leaving a 0.4 mm gap from Z = 1.6 to 2.0 mm. The
+negative-Z pin stayed intact. All six transverse profiles still passed
+the 5.75–6.25 mm radial band.
+
+To expose the break, take a longitudinal section at Y = 0.781 m, 1 mm
+above the nominal axis. Restrict X to 0.593–0.607 m to isolate the pin.
+Between the outer transverse stations, the source covered the entire
+3 mm span on each end. The archived WEB return covered none on either
+end. The local split produced two spans of 0.6 and 2.0 mm separated by
+0.4 mm. The gap is a synthetic negative control. An uninterrupted trace
+in this plane alone cannot establish load-bearing capacity.
+
+```sh
+python -m core.section_clearance FILE.glb --plane y --at .781 --project z --window .001 .004 .593 .607
+python -m core.section_clearance FILE.glb --plane y --at .781 --project z --window -.404 -.401 .593 .607
+python -m pytest -q tests/test_roller_longitudinal_section.py
+```
+
+[Archived intervals and mesh digests](roller-web-405-longitudinal.json).
+
 ### Three-dimensional cable spacing, including the terminal ends
 
 The eight named cable meshes in job 400 remain ordered along Z. For each

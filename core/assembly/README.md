@@ -4406,3 +4406,21 @@ to gravity with the 3 mm forearm. Reversing the acceleration reverses the
 inertial terms. The reflected value divides load inertia by reduction
 squared. This instantaneous model excludes motor rotor and gear inertia,
 transmission loss, friction, compliance and drive safety factors.
+
+Add `--limits-nm 30 141 95 20 50 20` to the elbow startup command to
+compute the signed acceleration interval allowed by all six output ratings.
+For output j the point check is |gⱼ + Mⱼᵢ α| ≤ Tⱼ. The search includes
+reaction torque on joints commanded to stay at zero acceleration.
+
+| Forearm wall | Most negative acceleration | Most positive acceleration | Requested +4 rad/s² |
+| --- | ---: | ---: | --- |
+| 4 mm | −52.603675 rad/s² | +3.993220 rad/s² | Exceeds shoulder limit |
+| 3 mm | −52.595296 rad/s² | +4.046337 rad/s² | Passes |
+
+For both designs the elbow's 95 N·m output rating sets the negative bound.
+The shoulder's 141 N·m rating sets the positive bound. These are
+instantaneous feasible accelerations in the specified pose. An interval
+excluding zero can still satisfy the ratings through signed inertial
+cancellation; `static_holding_passes` reports the independent holding
+condition. A gravity overload on a zero-coupling axis excludes every
+acceleration and appears in `constant_overloads`.
