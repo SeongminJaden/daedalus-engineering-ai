@@ -853,6 +853,30 @@ floor height. These results concern zero-width rays in the locally restored
 marker replay, with no contact or insertion model. Append `--check-floor-rays`
 to the first-surface command for the [individual paths](marker-web-402-floor-paths.csv).
 
+### Can neighboring depth samples reject floor returns outside the bore?
+
+We added four vertical rays 15 mm from each inspection point along the
+workcell X and Z axes. Each ray was compared with the height at the
+corresponding nominal source location using an illustrative 1 mm tolerance.
+The decision uses only heights. The previously calculated flange footprints
+provide independent labels for evaluation.
+
+| Camera range | Rays through intended bore | Center and ≥2 matching neighbors | Center and all four matching neighbors |
+| --- | ---: | ---: | ---: |
+| 250 mm | 36 | 36 | 36 |
+| 500 mm | 18 | 18 | 3 |
+| 667 mm | 36 | 36 | 30 |
+| 1,000 mm | 6 | 3 | 0 |
+
+Both neighbor rules rejected all 15 floor returns outside the intended
+flange at 1 m. With just one matching neighbor required, 13 of those 15
+false accepts would remain. Requiring two retained three valid bore rays
+at that range. These cutoffs describe this frozen local pose replay.
+Performance on a new service export or a physical depth camera is unmeasured.
+
+Append `--check-annulus` to the first-surface command for the [per-target
+errors and neighbor counts](marker-web-402-annulus.csv).
+
 ### Datum resolution for a shared four-bin insertion
 
 Can the same calibration offset be entered at finite resolution? We held

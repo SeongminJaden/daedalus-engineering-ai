@@ -1425,3 +1425,32 @@ def test_paired_service_bounds_find_interior_stress_and_distinguish_uncertain_be
     singleton = _paired_service_bounds({"nominal":(low, low)}, [2.,2.], [1.1,.5])
     assert singleton["status"] == "within_limits"
     assert singleton["bending_upper_bound"]["bound_m"] == 0.
+
+
+def test_refined_bending_bounds_separate_depth_exhaustion_from_actual_interior_overload():
+    from projects.manipulator.wall_sizing import _bending_interval
+    import numpy as np
+
+    base = np.array([[-.5,0,0],[1.5,0,0]])
+    alt = np.array([[0,1.,0],[0,1.,0]])
+    first, coarse, count = _bending_interval(base, alt, [2.,6.], .8, 1)
+    assert first["increase_m"] == .5 and coarse["bound_m"] > .8 and count == 1
+    witness, _, count = _bending_interval(base, alt, [2.,6.], .8, 2)
+    assert witness == {"payload_kg":3., "increase_m":1.} and count == 2
+
+
+def test_refined_bending_qualifies_3mm_bent_forearm_with_off_axis_payload():
+    opts = dict(upper_walls_m=[.004], forearm_walls_m=[.003], target_kg=20., stress_limit_pa=30e6,
+                tool_limit_m=.002, limits_nm=[600]*6, payload_com_m=(.05,.12,0),
+                waypoints={"bent":[0,.5,-1,0,.5,0]}, service_payload_range_kg=[10.,35.],
+                elastic_play_spans=[("j2_shoulder",0.)], elastic_play_limit_m=.002,
+                paired_increase_limits=(5e6,41.93e-6))
+    crude = select_walls(**opts)
+    assert crude["selected"] is None
+    assert crude["candidates"][0]["service_payload_range"]["paired_increase_check"]["status"] == "inconclusive_bending_bound"
+    refined = select_walls(**opts, paired_bending_depth=3)["selected"]["service_payload_range"]["paired_increase_check"]
+    assert refined["bending_midpoint_evaluations"] == 1
+    assert refined["bending_observed"]["increase_m"] <= refined["bending_upper_bound"]["bound_m"] <= 41.93e-6
+    assert refined["bending_upper_bound"]["payload_interval_kg"] == [22.5,35.]
+    with pytest.raises(ValueError, match="depth"):
+        select_walls(**opts, paired_bending_depth=11)

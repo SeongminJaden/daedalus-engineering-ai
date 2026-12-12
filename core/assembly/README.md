@@ -4311,3 +4311,29 @@ maximum of this conservative bound occurs at an endpoint. An observed
 exceedance and an inconclusive bending bound both exclude the stock and
 have distinct status values. The existing absolute-load payload interval
 retains its separate scope.
+
+#### Refine an inconclusive bending bound
+
+An eccentric payload can change the direction of tool deflection as well as
+its magnitude. In this example the initial vector-difference bound is
+**41.968509 µm**, just above a **41.930 µm** change budget. One subdivision
+tightens the bound to **41.882318 µm**, qualifying the 3 mm forearm.
+
+```sh
+pose_file=$(mktemp)
+printf '%s\n' '{"bent":[0,0.5,-1,0,0.5,0]}' > "$pose_file"
+python -m projects.manipulator.wall_sizing --upper-walls-m .004 --forearm-walls-m .003 \
+  --target-kg 20 --limits-nm 600 600 600 600 600 600 --stress-limit-pa 30000000 \
+  --tool-limit-m .002 --payload-com-m .05 .12 0 --waypoints "$pose_file" \
+  --service-payload-range-kg 10 35 --elastic-play-span j2_shoulder 0 --elastic-play-limit-m .002 \
+  --paired-increase-limits 5000000 .00004193 --paired-bending-depth 3
+```
+
+Depth zero retains the original bound. Depths 1–10 bisect unresolved mass
+intervals and evaluate the two affine displacement vectors at each midpoint.
+On each half, projecting the reference vector onto a fixed unit direction
+gives a lower bound on its magnitude. Subtracting that projection from the
+candidate magnitude gives a convex upper envelope whose maximum occurs at
+an endpoint. A computed midpoint exceedance records its payload; an unresolved
+interval at the depth cap keeps the `inconclusive_bending_bound` status.
+The example's largest remaining upper bound covers **22.5–35 kg**.

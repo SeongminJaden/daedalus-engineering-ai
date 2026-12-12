@@ -523,8 +523,53 @@ def _service_range_check(span, low, high):
     return dict(passes=not uncovered, requested_kg=[low,high], uncovered=uncovered)
 
 
-def _paired_service_bounds(samples, masses, limits):
+def _bending_interval(base, alt, masses, limit, depth):
+    lo, hi = masses
+    endpoint_values = [(math.hypot(*c)-math.hypot(*b), m) for b,c,m in zip(base, alt, masses)]
+    observed, at = max(endpoint_values, key=lambda item:item[0])
+    bound, bound_mass = max(((math.hypot(*(c-b)), m) for b,c,m in zip(base, alt, masses)),
+                            key=lambda item:item[0])
+    if lo == hi:
+        return dict(increase_m=observed, payload_kg=at), dict(bound_m=observed, payload_kg=at), 0
+    if not depth or observed > limit or bound <= limit:
+        return dict(increase_m=observed, payload_kg=at), dict(bound_m=bound, payload_kg=bound_mass), 0
+
+    leaves = []
+    count = 0
+    pending = [(lo, hi, *base, *alt, bound, depth)]
+    while pending:
+        left, right, b0, b1, c0, c1, parent, remaining = pending.pop()
+        mid = (left+right)/2
+        bm, cm = (b0+b1)/2, (c0+c1)/2
+        value = math.hypot(*cm)-math.hypot(*bm)
+        count += 1
+        if value > observed:
+            observed, at = value, mid
+        for l,r,b,d,c,e in ((left,mid,b0,bm,c0,cm),(mid,right,bm,b1,cm,c1)):
+            # Every baseline vector lies within half the segment length of its midpoint.
+            lower = max(0., math.hypot(*((b+d)/2))-math.hypot(*((d-b)/2)))
+            upper = min(parent, max(math.hypot(*c), math.hypot(*e))-lower)
+            # A unit-vector projection is an affine lower bound on the baseline norm.
+            # Subtracting it from the candidate norm gives a convex upper envelope.
+            direction = (b+d)/2
+            length = math.hypot(*direction)
+            if length:
+                direction = direction / length
+                upper = min(upper, max(math.hypot(*c)-float(b @ direction),
+                                       math.hypot(*e)-float(d @ direction)))
+            scale = max(math.hypot(*v) for v in (b,d,c,e))
+            upper = min(parent, upper + 16*math.ulp(scale))
+            if upper <= limit or observed > limit or remaining == 1:
+                leaves.append((upper,l,r))
+            else:
+                pending.append((l,r,b,d,c,e,upper,remaining-1))
+    upper,l,r = max(leaves, key=lambda item:item[0])
+    return dict(increase_m=observed, payload_kg=at), dict(bound_m=upper, payload_interval_kg=[l,r]), count
+
+
+def _paired_service_bounds(samples, masses, limits, refinement_depth=0):
     stress = bending = observed = None
+    evaluations = 0
     for endpoint, (low, high) in samples.items():
         for pose, links in low["baseline"]["root_corner_stresses_pa"].items():
             for link, corners in links.items():
@@ -543,15 +588,12 @@ def _paired_service_bounds(samples, masses, limits):
                                           payload_kg=(1-t)*masses[0]+t*masses[1], increase_pa=delta)
             base, alt = ([np.asarray(sample[design]["tool_bending"]["poses"][pose]["total_world_m"])
                           for sample in (low, high)] for design in ("baseline","candidate"))
-            # Reverse triangle inequality bounds the difference of magnitudes.
-            # The vector difference is affine, so its norm peaks at an endpoint.
-            for mass, ref, cand in zip(masses, base, alt):
-                delta = math.hypot(*cand) - math.hypot(*ref)
-                bound = delta if masses[0] == masses[1] else math.hypot(*(cand-ref))
-                if bending is None or bound > bending["bound_m"]:
-                    bending = dict(endpoint=endpoint, pose=pose, payload_kg=mass, bound_m=bound)
-                if observed is None or delta > observed["increase_m"]:
-                    observed = dict(endpoint=endpoint, pose=pose, payload_kg=mass, increase_m=delta)
+            point, bound, count = _bending_interval(base, alt, masses, limits[1], refinement_depth)
+            evaluations += count
+            if bending is None or bound["bound_m"] > bending["bound_m"]:
+                bending = dict(endpoint=endpoint, pose=pose, **bound)
+            if observed is None or point["increase_m"] > observed["increase_m"]:
+                observed = dict(endpoint=endpoint, pose=pose, **point)
     if stress["increase_pa"] > limits[0] or observed["increase_m"] > limits[1]:
         status = "witnessed_exceedance"
     elif bending["bound_m"] > limits[1]:
@@ -559,7 +601,8 @@ def _paired_service_bounds(samples, masses, limits):
     else:
         status = "within_limits"
     return dict(status=status, passes=status == "within_limits", root_stress_maximum=stress,
-                bending_upper_bound=bending, bending_observed=observed)
+                bending_upper_bound=bending, bending_observed=observed, refinement_depth=refinement_depth,
+                bending_midpoint_evaluations=evaluations)
 
 
 def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, limits_nm, *,
@@ -572,10 +615,14 @@ def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, 
                  buckling_k_factors=None, buckling_min_factor=None, buckling_model="euler",
                  column_compressive_yield_pa=None, plate_buckling_k=None, plate_proportional_limit_pa=None, plate_min_factor=1.,
                  include_joint_requirements=False, report_holding_torques=False, report_root_corners=False, required_reserve_kg=0., link_mass_budget_kg=None,
-                 selection_objective="min-mass", paired_increase_limits=None, min_stress_displacement_headroom=0., compare_frontier_torques=False,
+                 selection_objective="min-mass", paired_increase_limits=None, paired_bending_depth=0, min_stress_displacement_headroom=0., compare_frontier_torques=False,
                  holding_rating_reserve=None, holding_rating_candidates=None, shared_rating_joints=None,
                  elastic_play_spans=None, elastic_play_limit_m=None, elastic_play_capacity=False, service_payload_range_kg=None):
     """Compare catalog pairs at fixed outer dimensions, payload, tool and sampled poses."""
+    if type(paired_bending_depth) is not int or not 0 <= paired_bending_depth <= 10:
+        raise ValueError("Paired bending depth must be an integer from 0 through 10")
+    if paired_bending_depth and (paired_increase_limits is None or service_payload_range_kg is None):
+        raise ValueError("Paired bending refinement needs increase limits and a service payload range")
     if paired_increase_limits is not None and (len(paired_increase_limits) != 2 or any(
             type(v) not in (int, float) or not math.isfinite(v) or v < 0 for v in paired_increase_limits)):
         raise ValueError("Paired increase limits require finite nonnegative root stress (Pa) and tool bending (m)")
@@ -982,7 +1029,7 @@ def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, 
                                         payload_com_m=payload_com_m, waypoints=waypoints, section_overrides=overrides,
                                         report_root_corners=True) for mass in dict.fromkeys(service_payload_range_kg)}
                     samples[name] = [ends[mass] for mass in service_payload_range_kg]
-                paired = _paired_service_bounds(samples, service_payload_range_kg, paired_increase_limits)
+                paired = _paired_service_bounds(samples, service_payload_range_kg, paired_increase_limits, paired_bending_depth)
                 gate["paired_increase_check"] = paired
                 if not paired["passes"]:
                     gate["passes"] = False
@@ -1313,6 +1360,8 @@ def add_static_arguments(parser):
     parser.add_argument("--forearm-walls-m", nargs="+", type=float, required=True)
     parser.add_argument("--stress-limit-pa", type=float, required=True)
     parser.add_argument("--tool-limit-m", type=float, required=True)
+    parser.add_argument("--paired-bending-depth", type=int, default=0,
+                        help="Refine inconclusive continuous bending change bounds up to 0–10 bisections per path")
     parser.add_argument("--paired-increase-limits", nargs=2, type=float, metavar=("STRESS_PA","BENDING_M"),
                         help="Cap same-corner root stress magnitude increase and same-pose tool bending increase versus starting stock")
     parser.add_argument("--elastic-play-span", dest="elastic_play_spans", nargs=2, action="append",

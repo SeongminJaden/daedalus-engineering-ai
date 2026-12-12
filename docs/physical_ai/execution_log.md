@@ -7691,3 +7691,20 @@ agreed with every classified floor ray at all four comparable ranges,
 and the original first-surface table replayed byte-for-byte. The WEB
 dashboard showed 13 New reports, no replies and 43 credits. No new upload.
 [Per-ray geometry](pai-2-compression.md#does-a-floor-return-verify-that-the-ray-traversed-its-intended-bore).
+
+### 2026-12-12 · eccentric payload bending and annular depth samples
+
+For the bent-pose 3 mm forearm example with an eccentric load over
+10–35 kg, one subdivision tightened the bending increase upper bound
+from 41.968509 to 41.882318 µm against a 41.930 µm budget. Five focused
+tests passed. An independent dense numerical sweep over 128 seeded affine
+vector pairs checked the calculated bounds against 1,001 masses per pair.
+[Design inputs and replay](../../core/assembly/README.md#refine-an-inconclusive-bending-bound).
+
+At 1 m, requiring the center and two of four surrounding depth samples
+to match the nominal source heights within 1 mm rejected every off-flange
+floor return. It retained three of six true bore rays. Requiring all four
+neighbors retained none. The plain marker reproduced all 144 comparable
+five-ray patterns; job 402 supplied no pose. The guide and WEB dashboard
+were checked. All 13 reports remained New without replies, with 43 credits
+remaining. [Depth comparison](pai-2-compression.md#can-neighboring-depth-samples-reject-floor-returns-outside-the-bore).

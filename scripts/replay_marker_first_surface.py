@@ -36,6 +36,8 @@ if __name__ == "__main__":
     parser.add_argument("workcell", type=Path)
     parser.add_argument("--candidate-views", type=Path)
     mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--check-annulus", action="store_true",
+                      help="Compare five depth samples with the nominal source bushing pattern")
     mode.add_argument("--check-floor-rays", action="store_true",
                       help="Locate floor returns inside or outside each intended source bushing footprint")
     mode.add_argument("--compare-export", type=Path,
@@ -64,6 +66,22 @@ if __name__ == "__main__":
     heights, owners = observe(scene, np.vstack(positions))
     heights, owners = heights.reshape(-1, len(sites)), owners.reshape(-1, len(sites))
     writer = csv.writer(sys.stdout, lineterminator="\n")
+    if args.check_annulus:
+        offsets = np.array([[.015, 0], [-.015, 0], [0, .015], [0, -.015]])
+        samples = np.asarray(positions)[:, :, None, :] + offsets
+        ring_heights, _ = observe(scene, samples.reshape(-1, 2))
+        ring_heights = ring_heights.reshape(samples.shape[:-1])
+        writer.writerow(("registration_width_px", "target", "center_error_mm", "ring_max_error_mm",
+                         "center_pass", "ring_samples_within_1mm", "five_ray_pass"))
+        for i, width in enumerate(["nominal", *widths]):
+            for j, site in enumerate(sites):
+                center_error = abs(heights[i, j] - heights[0, j]) * 1000
+                errors = np.abs(ring_heights[i, j] - ring_heights[0, j]) * 1000
+                ring_error = np.max(errors)
+                writer.writerow((width, site, f"{center_error:.6f}", f"{ring_error:.6f}",
+                                 int(center_error <= 1.), np.count_nonzero(errors <= 1.),
+                                 int(center_error <= 1. and ring_error <= 1.)))
+        sys.exit(0)
     if args.check_floor_rays:
         writer.writerow(("registration_width_px", "target", "first_surface", "axis_offset_mm",
                          "inside_target_outer_footprint", "floor_path"))
