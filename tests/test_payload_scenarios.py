@@ -785,5 +785,18 @@ def test_manufacturing_play_allowance_qualifies_the_worst_assembly_not_nominal()
     assert assembly["service_interval"]["max_payload_kg"] == pytest.approx(24.04325926)
     assert assembly["worst_full_spans_rad"] == {a:.00075,b:.00075}
     assert run([(a,"S",0.)])["selected"] is not None
+    sized_opts = opts | {"stroke_part_play":[(a,"S",.0006),(b,"E",.0007)]}
+    sized = compare_scenarios([("center",[0,0,0])],**sized_opts,stroke_play_allowances=[(a,"S",.00002)],
+                              size_common_play_allowance=[.0002,a,b])
+    budget = sized["selected"]["required_com_travel"]["motor_holding"]["gearbox_assembly"]["common_additional_allowance_sizing"]
+    assert budget["starting_upper_spans_rad"] == pytest.approx({a:.00062,b:.0007})
+    assert budget["qualified_additional_allowance_rad"] == pytest.approx(.00006474609375)
+    from projects.manipulator.wall_sizing import select_walls
+    for key, passes in (("qualified_additional_allowance_rad",True),("excluded_additional_allowance_rad",False)):
+        inc = budget[key]
+        replay = select_walls([.003],[.003],30e6,.0008,[300]*6,target_kg=25.,wall_undersize_m=[.0001,.0001],
+                              waypoints=opts["waypoints"],payload_com_m=(.06,0,0),elastic_play_limit_m=.0008,
+                              elastic_play_spans=[(a,.00062+inc),(b,.0007+inc)])
+        assert (replay["selected"] is not None) == passes
     with pytest.raises(ValueError,match="allowance"):
         run([(a,"S",-1.)])

@@ -7339,3 +7339,19 @@ Shoulder and elbow gearboxes with 0.7 mrad nominal full play each gave
 25.496727 kg maximum modeled payload. With +0.05 mrad on each axis, the
 worst-case upper payload was 24.043259 kg, excluding the 25 kg requirement.
 [Manufacturing allowance and selection](../../core/assembly/README.md#include-one-sided-manufacturing-allowance-in-gearbox-selection).
+
+### WEB job 415 · entry chamfer clearance curves
+
+At 1.02 mm insertion past the face the original retained 16.96 µm radial
+clearance on both approaches. The returned mesh interfered by 24.08 µm
+from above and 16.62 µm from below. Four curves from 61 depths per mesh
+and direction use the saved GLBs. The dashboard showed 13 New reports
+without replies and 43 credits.
+[Entry figure](bushing-web-415-entry-clearance.svg).
+
+### Robot design · equally increasing dissimilar catalog allowances
+
+Starting from upper spans of 0.62 mrad at the shoulder and 0.70 mrad at
+the elbow, a common additional allowance of 0.0647 mrad per joint met
+the 25 kg endpoint; 0.0650 mrad failed a direct forward replay.
+[Inputs and boundary](../../core/assembly/README.md#additional-allowance-for-parts-with-different-nominal-play).

@@ -3879,3 +3879,20 @@ spans bound all smaller allowed spans in the conservative chord model.
 If inverse sizing is also requested, its output is an allowable **actual**
 span, with the other joints held at their upper spans. Deduct the relevant
 manufacturing allowance before specifying a nominal value.
+
+#### Additional allowance for parts with different nominal play
+
+Set shoulder S to **0.6 mrad** nominal and elbow E to **0.7 mrad** nominal.
+Keep an existing **+0.02 mrad** shoulder allowance with
+`--stroke-play-allowance-rad j2_shoulder S .00002`. On the same 3 / 3 mm,
+60 mm stroke example, add
+`--size-common-play-allowance .0002 j2_shoulder j3_elbow`.
+
+The starting upper spans are **0.62 and 0.70 mrad**. Adding **0.064746094
+mrad** to each produces a modeled upper capacity of **25.000282 kg**.
+Adding **0.064758301 mrad** instead gives **24.999927 kg**. A shared
+additional allowance of **0.0647 mrad** lies inside the qualified bracket.
+This is an increment in each named axis's full span. Other axes stay at
+their supplied upper spans, and the sizing result is diagnostic. Read
+`common_additional_allowance_sizing` for the starting upper spans and
+replay evidence at both bracket endpoints.

@@ -314,22 +314,27 @@ def _stroke_play_interval(stock, options, start, end, replacements):
     return _common_service_interval(intervals, centers, options["service_payload_range_kg"])
 
 
-def _size_assembly_play(stock, options, start, end, spans, axes, ceiling, actual, drives_pass):
-    result = dict(joints=list(axes), search_ceiling_rad=ceiling, qualified_full_span_rad=None, excluded_full_span_rad=None)
+def _size_assembly_play(stock, options, start, end, spans, axes, ceiling, actual, drives_pass, additive=False):
+    quantity = "additional_allowance_rad" if additive else "full_span_rad"
+    accepted, rejected = "qualified_"+quantity, "excluded_"+quantity
+    result = dict(joints=list(axes), search_ceiling_rad=ceiling, **{accepted:None, rejected:None})
+    if additive:
+        result["starting_upper_spans_rad"] = dict(spans)
     if len(axes) == 1:
         result["joint"] = axes[0]
     if not drives_pass:
         return dict(result, status="drive_check_failed")
     def evaluate(width):
-        if all(width == spans[axis] for axis in axes):
+        next_spans = spans | {axis:(spans[axis]+width if additive else width) for axis in axes}
+        if next_spans == spans:
             return actual
-        return _stroke_play_interval(stock, options, start, end, spans | dict.fromkeys(axes,width))
+        return _stroke_play_interval(stock, options, start, end, next_spans)
     upper = evaluate(ceiling)
     if upper["requested_covered"]:
-        return dict(result, status="ceiling_qualified", qualified_full_span_rad=ceiling, qualified_interval=upper)
+        return dict(result, status="ceiling_qualified", qualified_interval=upper, **{accepted:ceiling})
     lower = evaluate(0.)
     if not lower["requested_covered"]:
-        return dict(result, status="zero_play_insufficient", excluded_full_span_rad=0., excluded_interval=lower)
+        return dict(result, status="starting_allowances_insufficient" if additive else "zero_play_insufficient", excluded_interval=lower, **{rejected:0.})
     lo, hi = 0., ceiling
     for _ in range(14):
         mid = (lo+hi)/2
@@ -338,7 +343,7 @@ def _size_assembly_play(stock, options, start, end, spans, axes, ceiling, actual
             lo, lower = mid, interval
         else:
             hi, upper = mid, interval
-    return dict(result, status="bracketed", qualified_full_span_rad=lo, excluded_full_span_rad=hi,
+    return dict(result, status="bracketed", **{accepted:lo, rejected:hi},
                 qualified_interval=lower, excluded_interval=upper)
 
 
@@ -417,10 +422,12 @@ def _stroke_motor_screen(stock, options, start, end, drives, ratings, speeds, ca
                            service_interval=combined, passes=all(axes.values()) and combined["requested_covered"])
             spans = actual
         if size_play is not None:
-            sized_axes, ceiling = size_play
+            sized_axes, ceiling, additive = size_play
             key = "play_sizing" if len(sized_axes) == 1 else "common_play_sizing"
+            if additive:
+                key = "common_additional_allowance_sizing"
             motors["gearbox_assembly"][key] = _size_assembly_play(
-                stock, options, start, end, spans, sized_axes, ceiling, combined, all(axes.values()))
+                stock, options, start, end, spans, sized_axes, ceiling, combined, all(axes.values()), additive)
     motors.update(passes=all(m["passes"] for j,m in motors["joints"].items() if j in ratings),
                   service_payload_range_kg=[low,high], center_endpoints_tool_m=[start,end])
     return motors
@@ -455,7 +462,7 @@ def compare_scenarios(scenarios, *, export_directory=None, static_drives=None, m
                       motor_speed_checks=None, report_signed_drive_torques=False, shared_reduction_joints=None,
                       shared_reduction_candidates=None, catalog_holding_headroom=0., catalog_speed_headroom=0.,
                       catalog_backlash=None, catalog_backlash_limit_m=None, catalog_backlash_tcp_m=None,
-                      catalog_backlash_orientation_limit_rad=None, catalog_backlash_pointing=None, service_com_segment=None, service_com_hull=None, service_com_travel=None, compare_com_travel=False, min_com_travel_m=None, stroke_motor_hold=False, stroke_ratio_candidates=None, stroke_gearbox_parts=None, stroke_part_output_ratings=None, stroke_part_play=None, stroke_assembly_parts=None, require_stroke_assembly=False, size_stroke_part_play=None, size_common_stroke_play=None, stroke_play_allowances=None, **options):
+                      catalog_backlash_orientation_limit_rad=None, catalog_backlash_pointing=None, service_com_segment=None, service_com_hull=None, service_com_travel=None, compare_com_travel=False, min_com_travel_m=None, stroke_motor_hold=False, stroke_ratio_candidates=None, stroke_gearbox_parts=None, stroke_part_output_ratings=None, stroke_part_play=None, stroke_assembly_parts=None, require_stroke_assembly=False, size_stroke_part_play=None, size_common_stroke_play=None, stroke_play_allowances=None, size_common_play_allowance=None, **options):
     """Select one common geometry for a sequence of (name, tool-local XYZ) load cases."""
     if not 1 <= len(scenarios) <= 8:
         raise ValueError("Specify 1 to 8 named payload CoM scenarios")
@@ -515,7 +522,12 @@ def compare_scenarios(scenarios, *, export_directory=None, static_drives=None, m
         ceiling = float(ceiling)
         if axis not in assembly or not 0 <= ceiling <= math.tau:
             raise ValueError("Stroke play sizing needs a nominated assembly joint and a full-span ceiling in [0, 2π]")
-        size_stroke_part_play = ([axis],ceiling)
+        size_stroke_part_play = ([axis],ceiling,False)
+    additive = size_common_play_allowance is not None
+    if additive:
+        if size_common_stroke_play is not None:
+            raise ValueError("Choose either absolute play sizing or additional allowance sizing")
+        size_common_stroke_play = size_common_play_allowance
     if size_common_stroke_play is not None:
         if size_stroke_part_play is not None or not 3 <= len(size_common_stroke_play) <= 4:
             raise ValueError("Common stroke play needs one ceiling and two or three nominated joints, without single-axis sizing")
@@ -523,7 +535,9 @@ def compare_scenarios(scenarios, *, export_directory=None, static_drives=None, m
         ceiling = float(ceiling)
         if len(set(axes)) != len(axes) or not all(j in assembly for j in axes) or not 0 <= ceiling <= math.tau:
             raise ValueError("Common stroke play requires distinct nominated axes and a finite ceiling in [0, 2π]")
-        size_stroke_part_play = (axes,ceiling)
+        if additive and any(part_play[j][assembly[j]] + play_allowances.get(j,0.) + ceiling > math.tau for j in axes):
+            raise ValueError("Additional allowance would exceed the one-turn play domain")
+        size_stroke_part_play = (axes,ceiling,additive)
     if require_stroke_assembly and not assembly:
         raise ValueError("Required stroke assembly needs an explicit set of nominated parts")
     if shared_reduction_joints is not None and (len(shared_reduction_joints) < 2
@@ -803,6 +817,8 @@ if __name__ == "__main__":
     add_scenario_arguments(parser)
     parser.add_argument("--stroke-play-allowance-rad", dest="stroke_play_allowances", nargs=3, action="append",
                         metavar=("JOINT","PART","PLUS_RAD"), help="One-sided additional full-span manufacturing allowance for a nominated gearbox")
+    parser.add_argument("--size-common-play-allowance", nargs="+", metavar="VALUE",
+                        help="Search an additional allowance ceiling in radians on top of existing upper spans for two or three named axes")
     parser.add_argument("--size-common-stroke-play", nargs="+", metavar="VALUE",
                         help="Maximum full span in radians followed by two or three named assembly joints to size equally")
     parser.add_argument("--size-stroke-part-play", nargs=2, metavar=("JOINT","MAX_RAD"),

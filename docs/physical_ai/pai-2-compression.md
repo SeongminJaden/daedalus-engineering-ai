@@ -1085,6 +1085,21 @@ control, the independently known contact distances were 33.75 mm and
 12.75 mm. Each lay inside its computed bracket of less than 0.001 mm.
 These are rigid geometric distances, not force or damage estimates.
 
+![Swept pin clearance from both bushing faces](bushing-web-415-entry-clearance.svg)
+
+The figure uses depth past the nominal part face, removing the 3 mm free
+approach from the travel coordinate. At 1.02 mm insertion the source
+retains about 16.96 µm of radial clearance from either side. The WEB
+export interferes by 24.08 µm from the top and 16.62 µm from the bottom.
+Each curve uses 61 swept-volume evaluations at 0.002 mm depth spacing.
+The separate contact brackets above use bisection.
+
+```sh
+python -m scripts.plot_bushing_entry docs/physical_ai/isolated-bushing-415-source.glb \
+  artifacts/beta/bushing-control-001/bushing-3-0_glb.low.glb entry-clearance.svg
+```
+
+
 ### Local controls at the service triangle counts
 
 Can an 814-triangle mesh retain the flat inspection annulus? Starting from
