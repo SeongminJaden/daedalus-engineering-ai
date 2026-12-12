@@ -431,3 +431,32 @@ def test_stock_motion_rectangle_witnesses_replay_and_upgraded_ratings_cover_rang
     assert envelope([10,170,120,15,65,15])["all_output_ratings_pass"]
     with pytest.raises(ValueError, match="rectangle"):
         startup_torque(q,joint,4.,speed_range_rad_s=[2,-2], acceleration_range_rad_s2=[-4,4])
+
+
+def test_rectangle_payload_limit_replays_at_last_passing_mass():
+    import math
+    def check(mass):
+        return startup_torque([0,.5,-1,.2,.5,.3], "j3_elbow", 4., payload_kg=mass,
+                              payload_com_m=[.08,.04,.02], section_overrides={"forearm":Section(.07,.05,.003)},
+                              speed_range_rad_s=[-2.,1.], acceleration_range_rad_s2=[-4.,4.],
+                              limits_nm=[10,145,110,15,65,15], rating_reserve=.1)["candidate"]["output_motion_rectangle"]
+    original = check(20.)
+    result = original["payload_interval"]
+    maximum = result["maximum_kg"]
+    assert not original["all_output_ratings_pass"] and result["minimum_kg"] == 0.
+    assert maximum == pytest.approx(17.0711972713)
+    assert result["upper_witnesses"] == [dict(joint="j2_shoulder",speed_rad_s=[-2.],acceleration_rad_s2=4.)]
+    assert check(maximum)["all_output_ratings_pass"]
+    assert not check(math.nextafter(maximum, math.inf))["all_output_ratings_pass"]
+
+
+def test_rectangle_payload_interval_can_require_counterweight_or_be_empty():
+    from projects.manipulator.startup_torque import _rectangle_payload_interval
+    def interval(base, per_kg):
+        return _rectangle_payload_interval(["joint"], ([base],[0],[0]), ([per_kg],[0],[0]),
+                                           [-2,1], [0,0], [1.], 0.)
+    balanced = interval(5., -1.)
+    assert (balanced["minimum_kg"],balanced["maximum_kg"]) == (4.,6.)
+    assert len(balanced["lower_witnesses"]) == len(balanced["upper_witnesses"]) == 2
+    assert not interval(5., 0.)["feasible"] and interval(5., 0.)["constant_overloads"]
+    assert interval(0., 0.)["maximum_kg"] is None

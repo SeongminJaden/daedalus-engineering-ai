@@ -12,7 +12,7 @@ import trimesh
 from scripts.measure_roller_turn import point_support_range
 
 
-def measure(path, axes, face_width_m=None):
+def roller_profiles(path, axes, face_width_m=None):
     mesh = trimesh.load_scene(path, process=False).to_mesh()
     segments = trimesh.intersections.mesh_plane(mesh, [0, 0, 1], [0, 0, -0.2])
     slab_points = None
@@ -24,7 +24,6 @@ def measure(path, axes, face_width_m=None):
         ends = [trimesh.intersections.mesh_plane(mesh, [0, 0, 1], [0, 0, z])
                 for z in (low, high)]
         slab_points = np.vstack([inside, *(end.reshape(-1, 3) for end in ends)])[:, :2]
-    rows = []
     for axis in axes:
         local = segments[:, :, :2] - axis
         profile = local[np.all(np.linalg.norm(local, axis=2) < 0.024, axis=1)]
@@ -39,7 +38,11 @@ def measure(path, axes, face_width_m=None):
         if slab_points is not None:
             local_vertices = slab_points - axis
             points = local_vertices[np.linalg.norm(local_vertices, axis=1) < 0.024]
-        rows.append(point_support_range(points * 1000))
+        yield points * 1000
+
+
+def measure(path, axes, face_width_m=None):
+    rows = [point_support_range(points) for points in roller_profiles(path, axes, face_width_m)]
     return dict(sha256=hashlib.sha256(path.read_bytes()).hexdigest(), profiles=rows)
 
 

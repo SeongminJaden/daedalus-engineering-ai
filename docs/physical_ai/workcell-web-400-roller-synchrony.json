@@ -1,0 +1,337 @@
+{
+  "job": 400,
+  "follower_width_m": 0.3,
+  "angle_samples": 65536,
+  "source": {
+    "sha256": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+    "pairs": [
+      {
+        "left": 0,
+        "right": 1,
+        "sampled_signed_step_mm": 2.5812896637944505e-06,
+        "support_normal_rad": 0.39269908169872414,
+        "upper_abs_step_mm": 0.0019200583929292407
+      },
+      {
+        "left": 1,
+        "right": 2,
+        "sampled_signed_step_mm": -6.022769866831368e-06,
+        "support_normal_rad": 2.7487976980918263,
+        "upper_abs_step_mm": 0.0019234999244465514
+      },
+      {
+        "left": 2,
+        "right": 3,
+        "sampled_signed_step_mm": 3.725290298461914e-06,
+        "support_normal_rad": 0.0,
+        "upper_abs_step_mm": 0.001921202354900534
+      },
+      {
+        "left": 3,
+        "right": 4,
+        "sampled_signed_step_mm": -7.450580596923828e-06,
+        "support_normal_rad": 0.0,
+        "upper_abs_step_mm": 0.0019249277998527616
+      },
+      {
+        "left": 4,
+        "right": 5,
+        "sampled_signed_step_mm": 7.450580596923828e-06,
+        "support_normal_rad": 0.0,
+        "upper_abs_step_mm": 0.0019249283151282904
+      },
+      {
+        "left": 5,
+        "right": 6,
+        "sampled_signed_step_mm": -2.2160333060128323e-05,
+        "support_normal_rad": 3.0106290438240566,
+        "upper_abs_step_mm": 0.0019396378616237215
+      },
+      {
+        "left": 6,
+        "right": 7,
+        "sampled_signed_step_mm": 2.9547110784733377e-05,
+        "support_normal_rad": 3.0106290438240566,
+        "upper_abs_step_mm": 0.0019470249486559159
+      },
+      {
+        "left": 7,
+        "right": 8,
+        "sampled_signed_step_mm": 2.9547110784733377e-05,
+        "support_normal_rad": 0.13096360976573662,
+        "upper_abs_step_mm": 0.0019470257732388347
+      },
+      {
+        "left": 8,
+        "right": 9,
+        "sampled_signed_step_mm": -2.9547110784733377e-05,
+        "support_normal_rad": 0.13096360976573662,
+        "upper_abs_step_mm": 0.0019470249486559159
+      },
+      {
+        "left": 9,
+        "right": 10,
+        "sampled_signed_step_mm": 2.9547110784733377e-05,
+        "support_normal_rad": 0.13096360976573662,
+        "upper_abs_step_mm": 0.0019470249486559159
+      },
+      {
+        "left": 10,
+        "right": 11,
+        "sampled_signed_step_mm": -3.546478831140121e-05,
+        "support_normal_rad": 0.6545304274309545,
+        "upper_abs_step_mm": 0.001952944069380781
+      },
+      {
+        "left": 11,
+        "right": 12,
+        "sampled_signed_step_mm": 3.6281986240283004e-05,
+        "support_normal_rad": 2.2252308804266083,
+        "upper_abs_step_mm": 0.0019537618859249415
+      },
+      {
+        "left": 12,
+        "right": 13,
+        "sampled_signed_step_mm": -5.9094221455779916e-05,
+        "support_normal_rad": 0.13096360976573662,
+        "upper_abs_step_mm": 0.0019765741211404384
+      },
+      {
+        "left": 13,
+        "right": 14,
+        "sampled_signed_step_mm": -3.6281986240283004e-05,
+        "support_normal_rad": 0.9163617731631849,
+        "upper_abs_step_mm": 0.0019537618859249415
+      },
+      {
+        "left": 14,
+        "right": 15,
+        "sampled_signed_step_mm": -2.9802322387695312e-05,
+        "support_normal_rad": 0.0,
+        "upper_abs_step_mm": 0.0019472809848419298
+      },
+      {
+        "left": 15,
+        "right": 16,
+        "sampled_signed_step_mm": 2.9802322387695312e-05,
+        "support_normal_rad": 0.0,
+        "upper_abs_step_mm": 0.0019472809848419298
+      },
+      {
+        "left": 16,
+        "right": 17,
+        "sampled_signed_step_mm": 3.6281986240283004e-05,
+        "support_normal_rad": 2.2252308804266083,
+        "upper_abs_step_mm": 0.0019537618859249415
+      },
+      {
+        "left": 17,
+        "right": 18,
+        "sampled_signed_step_mm": -5.9094221455779916e-05,
+        "support_normal_rad": 0.13096360976573662,
+        "upper_abs_step_mm": 0.0019765741211404384
+      },
+      {
+        "left": 18,
+        "right": 19,
+        "sampled_signed_step_mm": -3.6281986240283004e-05,
+        "support_normal_rad": 0.9163617731631849,
+        "upper_abs_step_mm": 0.0019537618859249415
+      },
+      {
+        "left": 19,
+        "right": 20,
+        "sampled_signed_step_mm": 3.420664552322705e-05,
+        "support_normal_rad": 1.1781931188954153,
+        "upper_abs_step_mm": 0.0019516853079774616
+      },
+      {
+        "left": 20,
+        "right": 21,
+        "sampled_signed_step_mm": 5.9604644775390625e-05,
+        "support_normal_rad": 0.0,
+        "upper_abs_step_mm": 0.0019770845444605813
+      },
+      {
+        "left": 21,
+        "right": 22,
+        "sampled_signed_step_mm": -5.9604644775390625e-05,
+        "support_normal_rad": 0.0,
+        "upper_abs_step_mm": 0.001977086969435436
+      },
+      {
+        "left": 22,
+        "right": 23,
+        "sampled_signed_step_mm": 0.000118188442797873,
+        "support_normal_rad": 0.13096360976573662,
+        "upper_abs_step_mm": 0.002035670717971393
+      }
+    ]
+  },
+  "decoded": {
+    "sha256": "37e6db59740c0376ad0824230ffd6ae00113530ef4f37d8edb8c2a03b02629cb",
+    "pairs": [
+      {
+        "left": 0,
+        "right": 1,
+        "sampled_signed_step_mm": -0.37079409834802846,
+        "support_normal_rad": 4.321128005674608,
+        "upper_abs_step_mm": 0.3727310995561165
+      },
+      {
+        "left": 1,
+        "right": 2,
+        "sampled_signed_step_mm": -0.34282801280699005,
+        "support_normal_rad": 3.7981364308048478,
+        "upper_abs_step_mm": 0.3447650574073239
+      },
+      {
+        "left": 2,
+        "right": 3,
+        "sampled_signed_step_mm": 0.37151669466277326,
+        "support_normal_rad": 4.836737298002669,
+        "upper_abs_step_mm": 0.3734541201930626
+      },
+      {
+        "left": 3,
+        "right": 4,
+        "sampled_signed_step_mm": -0.3729083614736055,
+        "support_normal_rad": 4.836737298002669,
+        "upper_abs_step_mm": 0.3748450670331255
+      },
+      {
+        "left": 4,
+        "right": 5,
+        "sampled_signed_step_mm": 0.38019008619903616,
+        "support_normal_rad": 3.7972735666116617,
+        "upper_abs_step_mm": 0.3821277841930077
+      },
+      {
+        "left": 5,
+        "right": 6,
+        "sampled_signed_step_mm": -0.37129628911804957,
+        "support_normal_rad": 3.7972735666116617,
+        "upper_abs_step_mm": 0.3732347329799558
+      },
+      {
+        "left": 6,
+        "right": 7,
+        "sampled_signed_step_mm": 0.35981754020804146,
+        "support_normal_rad": 4.585452070187153,
+        "upper_abs_step_mm": 0.36175542693629426
+      },
+      {
+        "left": 7,
+        "right": 8,
+        "sampled_signed_step_mm": 0.3949260626842488,
+        "support_normal_rad": 3.53841430865596,
+        "upper_abs_step_mm": 0.39686537343247513
+      },
+      {
+        "left": 8,
+        "right": 9,
+        "sampled_signed_step_mm": 0.40137391197595207,
+        "support_normal_rad": 0.6746639252719535,
+        "upper_abs_step_mm": 0.403315812330517
+      },
+      {
+        "left": 9,
+        "right": 10,
+        "sampled_signed_step_mm": -0.41014788492088883,
+        "support_normal_rad": 0.6746639252719535,
+        "upper_abs_step_mm": 0.41208760154309365
+      },
+      {
+        "left": 10,
+        "right": 11,
+        "sampled_signed_step_mm": -0.3688068867897982,
+        "support_normal_rad": 0.39126097471008137,
+        "upper_abs_step_mm": 0.37074373478288625
+      },
+      {
+        "left": 11,
+        "right": 12,
+        "sampled_signed_step_mm": 0.3750727585829736,
+        "support_normal_rad": 4.321128005674608,
+        "upper_abs_step_mm": 0.37700948330745954
+      },
+      {
+        "left": 12,
+        "right": 13,
+        "sampled_signed_step_mm": 0.3794479909727215,
+        "support_normal_rad": 3.281280779086629,
+        "upper_abs_step_mm": 0.38138629015395153
+      },
+      {
+        "left": 13,
+        "right": 14,
+        "sampled_signed_step_mm": -0.3818127967310829,
+        "support_normal_rad": 0.6747597990711964,
+        "upper_abs_step_mm": 0.38375372152054743
+      },
+      {
+        "left": 14,
+        "right": 15,
+        "sampled_signed_step_mm": -0.39908630265699685,
+        "support_normal_rad": 1.9656046320769636,
+        "upper_abs_step_mm": 0.4010261543888722
+      },
+      {
+        "left": 15,
+        "right": 16,
+        "sampled_signed_step_mm": -0.38252575897308816,
+        "support_normal_rad": 0.3968216550661668,
+        "upper_abs_step_mm": 0.3844640475778527
+      },
+      {
+        "left": 16,
+        "right": 17,
+        "sampled_signed_step_mm": 0.3741669604053186,
+        "support_normal_rad": 0.12434831761797979,
+        "upper_abs_step_mm": 0.37610630955479674
+      },
+      {
+        "left": 17,
+        "right": 18,
+        "sampled_signed_step_mm": 0.42811195327738005,
+        "support_normal_rad": 3.53640095887186,
+        "upper_abs_step_mm": 0.4300520171484161
+      },
+      {
+        "left": 18,
+        "right": 19,
+        "sampled_signed_step_mm": 0.38808324586921117,
+        "support_normal_rad": 4.059967776537078,
+        "upper_abs_step_mm": 0.39002361955949755
+      },
+      {
+        "left": 19,
+        "right": 20,
+        "sampled_signed_step_mm": 0.4435780370270095,
+        "support_normal_rad": 3.7850975941078198,
+        "upper_abs_step_mm": 0.44551961565965736
+      },
+      {
+        "left": 20,
+        "right": 21,
+        "sampled_signed_step_mm": -0.44454386443158,
+        "support_normal_rad": 3.7857687107025195,
+        "upper_abs_step_mm": 0.4464851583450248
+      },
+      {
+        "left": 21,
+        "right": 22,
+        "sampled_signed_step_mm": -0.39930714577519666,
+        "support_normal_rad": 4.059584281340107,
+        "upper_abs_step_mm": 0.40124843570166824
+      },
+      {
+        "left": 22,
+        "right": 23,
+        "sampled_signed_step_mm": -0.4023137963748695,
+        "support_normal_rad": 3.7962189548199903,
+        "upper_abs_step_mm": 0.4042545869682477
+      }
+    ]
+  }
+}

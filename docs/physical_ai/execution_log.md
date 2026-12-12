@@ -7967,3 +7967,20 @@ source and 0.4711 mm on the WEB mesh, the latter from roller 8 to roller 9.
 Angular samples agreed with the continuous bounds to within 0.0019 mm.
 The WEB guide and refreshed dashboard showed no new response, 13 New
 reports and 43 credits. [Signed height differences](workcell-web-400-neighbor-step.json).
+
+### 2026-12-12 · payload capacity over a motion range and equal roller rotations
+
+With the 145 N·m shoulder, 110 N·m elbow and 10% output torque reserve,
+the 3 mm forearm admitted 0 through 17.07119727131743 kg at the specified
+eccentric payload center over the requested speed and acceleration ranges.
+The upper witness was the shoulder with −2 rad/s elbow speed and +4 rad/s²
+acceleration. Replaying the upper endpoint passed; the next representable
+mass failed. Twenty-three focused tests passed.
+[Payload interval and reproduction](../../core/assembly/README.md#find-payload-capacity-across-the-motion-rectangle).
+
+For equal roller rotation from the archived pose, the largest absolute WEB
+step was between 0.44454 and 0.44649 mm across the 23 adjacent pairs with
+300 mm contact width. A witness occurred at rollers 20 and 21. Both asset
+hashes matched the finite-width study. An independent angular extrema
+calculation checked all 46 pair bounds. The WEB dashboard showed 13 New
+reports, no replies and 43 credits. [Phase constraint](pai-2-compression.md#equal-roller-rotation-from-the-archived-pose).

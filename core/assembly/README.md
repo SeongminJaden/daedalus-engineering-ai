@@ -4685,3 +4685,20 @@ The reported corners witness peak absolute demand. Other points can tie
 when a coefficient vanishes. The result covers the continuous speed and
 acceleration ranges at the specified pose, with only the elbow moving.
 Travel through other poses and motor shaft capability require separate checks.
+
+#### Find payload capacity across the motion rectangle
+
+Run the preceding speed and acceleration rectangle with the original output
+ratings `--limits-nm 10 145 110 15 65 15`. The 3 mm forearm's
+`candidate.output_motion_rectangle.payload_interval` covers **0 through
+17.07119727131743 kg** at the specified tool-local center. The upper
+witness is the shoulder with elbow speed −2 rad/s and elbow acceleration
++4 rad/s². Replacing `--payload-kg 20` with that mass passes all six
+outputs with 10% reserve. The next larger binary64 mass fails.
+
+Each joint's signed output is affine in point mass at each corner of the
+squared-speed and acceleration rectangle. Intersecting the two-sided torque
+limits at those corners covers the continuous rectangle at this pose.
+A balancing payload can produce a positive lower mass bound. An empty
+interval means no nonnegative mass meets the stated ratings. Shaft and
+structural limits are separate.

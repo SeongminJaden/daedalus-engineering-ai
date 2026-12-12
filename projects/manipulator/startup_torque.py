@@ -104,7 +104,7 @@ def _size_output_ratings(names, gravity, column, acceleration_range, reserve, ra
                 current_ratings_pass=None if ratings is None else all(row["passes"] for row in rows.values()))
 
 
-def _output_motion_rectangle(names, gravity, unit_velocity_load, column, speeds, accelerations, ratings, reserve):
+def _motion_corners(speeds, accelerations):
     low, high = speeds
     nearest = 0. if low <= 0 <= high else min(abs(low), abs(high))
     farthest = max(abs(low), abs(high))
@@ -113,6 +113,29 @@ def _output_motion_rectangle(names, gravity, unit_velocity_load, column, speeds,
         witnesses = [0.] if magnitude == 0 else sorted({v for v in (-magnitude, magnitude) if low <= v <= high})
         for alpha in sorted(set(accelerations)):
             corners.append((Fraction(magnitude)**2, Fraction(alpha), witnesses))
+    return corners
+
+
+def _rectangle_payload_interval(names, arm_terms, payload_terms, speeds, accelerations, ratings, reserve):
+    # Each corner supplies an affine signed joint torque in payload mass.
+    witnesses, biases, slopes, caps = [], [], [], []
+    for square, alpha, speeds_at_corner in _motion_corners(speeds, accelerations):
+        for i, name in enumerate(names):
+            witnesses.append(dict(joint=name, speed_rad_s=[float(v) for v in speeds_at_corner],
+                                  acceleration_rad_s2=float(alpha)))
+            for terms, sink in ((arm_terms, biases), (payload_terms, slopes)):
+                g, velocity, inertia = (Fraction(term[i]) for term in terms)
+                sink.append(g + velocity*square + inertia*alpha)
+            caps.append(Fraction(ratings[i])*(1-Fraction(reserve)))
+    result = _rated_interval(range(len(witnesses)), biases, slopes, caps, "kg", nonnegative=True)
+    for source, target in (("lower_limiting_joints", "lower_witnesses"), ("upper_limiting_joints", "upper_witnesses"),
+                           ("constant_overloads", "constant_overloads")):
+        result[target] = [witnesses[i] for i in result.pop(source)]
+    return result
+
+
+def _output_motion_rectangle(names, gravity, unit_velocity_load, column, speeds, accelerations, ratings, reserve):
+    corners = _motion_corners(speeds, accelerations)
     rows = {}
     for i, name in enumerate(names):
         loads = [Fraction(gravity[i]) + Fraction(unit_velocity_load[i])*square + Fraction(column[i])*alpha
@@ -318,22 +341,34 @@ def startup_torque(pose_rad, joint, acceleration_rad_s2, *, payload_kg=0., paylo
             angular_axis = geometric_jacobian(design, q)[3:, axis]
             # With a single rotating joint the point follows a circle about its axis.
             unit_acceleration = np.cross(angular_axis, jac[:, axis])
-            unit_load = (coriolis_matrix(design, q, unit_velocity, density) @ unit_velocity
-                         + payload_kg * jac.T @ unit_acceleration)
+            arm_velocity = coriolis_matrix(design, q, unit_velocity, density) @ unit_velocity
+            payload_velocity = jac.T @ unit_acceleration
             # Centripetal reaction produces no moment about the sole rotating axis.
-            unit_load[axis] = 0.
+            arm_velocity[axis] = payload_velocity[axis] = 0.
+            unit_load = arm_velocity + payload_kg * payload_velocity
+        if speed_range_rad_s is not None or output_speed_rad_s is not None:
+            arm_terms = (arm_gravity, arm_velocity, arm_column)
+            payload_terms = (unit_gravity, payload_velocity, unit_column)
+            # Use the same affine-in-mass components in forward and inverse checks.
+            motion_g, motion_v, motion_c = [
+                [Fraction(b) + Fraction(payload_kg)*Fraction(p) for b,p in zip(base, per_kg, strict=True)]
+                for base, per_kg in zip(arm_terms, payload_terms, strict=True)]
+
         if speed_range_rad_s is not None:
             result["output_motion_rectangle"] = _output_motion_rectangle(
-                names, gravity, unit_load, column, speed_span, span, ratings, rating_reserve)
+                names, motion_g, motion_v, motion_c, speed_span, span, ratings, rating_reserve)
+            if ratings is not None:
+                result["output_motion_rectangle"]["payload_interval"] = _rectangle_payload_interval(
+                    names, arm_terms, payload_terms, speed_span, span, ratings, rating_reserve)
         if output_speed_rad_s is not None:
             # Keep the affine coefficients exact through limit and endpoint comparisons.
             speed_square = Fraction(output_speed_rad_s)**2
-            biases = [Fraction(g) + Fraction(v)*speed_square for g, v in zip(gravity, unit_load, strict=True)]
+            biases = [g + v*speed_square for g, v in zip(motion_g, motion_v, strict=True)]
             rows = {}
             for i, name in enumerate(names):
-                accel_load = Fraction(column[i]) * Fraction(acceleration_rad_s2)
+                accel_load = motion_c[i] * Fraction(acceleration_rad_s2)
                 demand = biases[i] + accel_load
-                row = dict(gravity_nm=float(gravity[i]), velocity_nm=float(Fraction(unit_load[i])*speed_square),
+                row = dict(gravity_nm=float(motion_g[i]), velocity_nm=float(motion_v[i]*speed_square),
                            acceleration_nm=float(accel_load), required_output_nm=float(demand))
                 if ratings is not None:
                     minimum = minimum_holding_rating(abs(demand), rating_reserve)
@@ -344,7 +379,7 @@ def startup_torque(pose_rad, joint, acceleration_rad_s2, *, payload_kg=0., paylo
             if ratings is not None:
                 caps = [Fraction(rating)*(1-Fraction(rating_reserve)) for rating in ratings]
                 motion.update(reserve_fraction=rating_reserve, all_output_ratings_pass=all(r["passes"] for r in rows.values()),
-                              acceleration_interval=_rated_interval(names, biases, column, caps, "rad_s2"))
+                              acceleration_interval=_rated_interval(names, biases, motion_c, caps, "rad_s2"))
             result["output_motion"] = motion
         if running_point is not None:
             speed, available = running_point

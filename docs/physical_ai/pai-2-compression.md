@@ -254,6 +254,28 @@ angles can coincide. No motion of a conveyed part was measured.
 Run `python -m scripts.measure_roller_neighbor_step docs/physical_ai/workcell-web-400-roller-width.json`.
 [Signed steps on all 23 pairs and source report digest](workcell-web-400-neighbor-step.json).
 
+### Equal roller rotation from the archived pose
+
+If each roller turns through the same angle from its archived pose,
+the two supporting surfaces on an adjacent pair cannot independently
+reach their worst orientations. For the same 300 mm follower width, the
+largest sampled absolute WEB step was 0.44454 mm at rollers 20 and 21.
+The right roller stood lower at that orientation. Over continuous
+rotation the maximum across all pairs was at most 0.44649 mm, below the
+0.47111 mm attainable with independent phases. On the source the largest
+sampled absolute step was 0.00012 mm and the continuous bound was 0.00204 mm.
+
+The calculation used 65,536 evenly spaced support normals. If their spacing
+is Δ, the nearest normal differs by a chord of length at most 2 sin(Δ/4).
+Multiplying by the sum of the two hull radii bounds the unsampled difference
+in support height. An independent calculation using edge normals and
+stationary directions of vertex-pair differences checked the bounds for
+all 23 pairs in both assets. These are prescribed rotations of the meshes;
+the workcell record contains no physical roller timing measurement.
+
+Run `python -m scripts.measure_synchronized_rollers artifacts/beta/complex-workcell-001`.
+[Pairwise bounds and witness directions](workcell-web-400-roller-synchrony.json).
+
 ### Roller axle sections in WEB job 400
 
 The conveyor source has 24 rollers and 48 cylindrical pins joining their
