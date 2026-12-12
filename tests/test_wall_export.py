@@ -329,3 +329,37 @@ def test_scenario_export_rejects_missing_or_mismatched_paired_evidence(tmp_path)
         with pytest.raises(ValueError, match="[Pp]aired structural"):
             export_selected(handoff,tmp_path/"blocked")
         assert not (tmp_path/"blocked").exists()
+
+
+def test_archived_inertia_audit_reads_actual_files_and_declared_tube_geometry(tmp_path):
+    from projects.manipulator.wall_export import audit_stock_inertia
+    from projects.manipulator.wall_sizing import select_walls
+
+    if find_kernel() is None:
+        pytest.skip("optional CAD kernel required for STEP round trip")
+    selected = select_walls([.004],[.003],9e6,.00032,[300]*6,target_kg=20.)["selected"]
+    directory = tmp_path/"stock"
+    manifest = export_selected(selected, directory)
+    path = directory/"manifest.json"
+    # An archived readback alone cannot certify the files currently on disk.
+    manifest["parts"]["forearm"]["step_readback"] = {}
+    path.write_text(json.dumps(manifest))
+    verified = audit_stock_inertia(directory)["parts"]["forearm"]
+    assert verified["centroidal_inertia_kg_m2"]["ixx"] == pytest.approx(.000328167, abs=1e-9)
+    stem = manifest["parts"]["forearm"]
+    stem["wall_m"] = .002
+    path.write_text(json.dumps(manifest))
+    with pytest.raises(ValueError, match="specified hollow stock"):
+        audit_stock_inertia(directory)
+    stem["wall_m"] = .003
+    path.write_text(json.dumps(manifest))
+    # Replace axial inertia with a solid envelope at exactly the same mass.
+    urdf_path = directory/"arm.urdf"
+    doc = ET.parse(urdf_path)
+    tensor = doc.find("./link[@name='forearm']/inertial/inertia")
+    envelope_ixx = verified["mass_kg"] * (stem["outer_height_m"]**2 + stem["outer_width_m"]**2)/12
+    assert envelope_ixx < verified["centroidal_inertia_kg_m2"]["ixx"]
+    tensor.set("ixx",str(envelope_ixx))
+    doc.write(urdf_path)
+    with pytest.raises(ValueError, match="centroidal ixx"):
+        audit_stock_inertia(directory)

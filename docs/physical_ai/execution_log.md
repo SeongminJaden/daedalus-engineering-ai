@@ -7726,3 +7726,20 @@ where the center already failed. The preceding source-only stencil and
 matched center-ray CSVs replayed byte-for-byte. The WEB guide and issue
 dashboard were checked. All 13 reports remained New without replies,
 with 43 credits remaining. [Matched decision replay](pai-2-compression.md#does-the-two-neighbor-decision-transfer-to-the-web-workcell-mesh).
+
+### 2026-12-12 · independent hollow-link readback and job 402 recovery protocol
+
+Reopened the saved 4/3 mm STEP/URDF bundle with the new stock inertia CLI.
+The 3 mm forearm measured 0.302179098 kg in the CAD model and had a
+centroidal length-axis inertia of 0.000328166501 kg·m². Both links matched
+their URDF inertias and nominal hollow stock. Two focused tests covered
+a substituted solid-box inertia and stale wall dimensions.
+[Assembly export documentation](../../core/assembly/README.md).
+
+The marker recovery protocol now pairs the input, archived WEB export
+and local restoration images with the exact overhead camera command.
+The pinned detector reproduced IDs, mirrored IDs and corners on all 18
+archived rendered frames. The camera target matched the source GLB tag
+center to within 0.0001 mm. This used existing renders. The authenticated
+dashboard still showed 13 New reports, no replies and 43 credits.
+No service retest was submitted. [Job 402 recovery test](pai-2-compression.md#job-402-marker-recovery-test).

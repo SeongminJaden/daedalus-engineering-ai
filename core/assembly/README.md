@@ -4354,3 +4354,25 @@ is 41.930 µm, and the recorded continuous bound is 41.882318 µm. The CAD
 solids describe the nominal selected stock; undersize cases in the report
 are modeled acceptance conditions. Multi-center exports store this record
 under each named load center in `payload_scenario_qualification.cases`.
+
+#### Audit the hollow-link inertia after handoff
+
+After exporting the bundle above, run the following from the repository root:
+
+```sh
+python -m projects.manipulator.wall_export ./qualified-forearm
+```
+
+This read-only check reloads each tube STEP and its current URDF inertial
+entry. It compares all six centroidal tensor components, center of mass
+and mass, then independently checks the measurements against the nominal
+rectangular tube dimensions and declared material density in the manifest.
+When paired structural evidence is present, its selected walls must also
+match the part records. The same nominal-geometry checks run before a new
+export is published.
+
+For the 3 mm forearm, the measured mass is **0.302179098 kg** and axial
+inertia is **0.000328166501 kg·m²**. A solid outer envelope with that
+same mass would have axial inertia **0.000186344 kg·m²**. The outer-box
+visual and collision representations do not enter this mass-property check.
+The command exits nonzero for a mismatch and leaves the bundle untouched.

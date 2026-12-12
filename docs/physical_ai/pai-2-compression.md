@@ -667,6 +667,37 @@ range or transferring the pose. A genuine quarter turn preserves the
 range and returns a 90° rotation. The controls can be replayed with
 `python -m pytest -q tests/test_marker_range_control.py`.
 
+### Job 402 marker recovery test
+
+**Reported observation.** The 14-triangle [source](workcell-marker-402-source.glb)
+retained ID 17 at four overhead camera distances. The WEB export retained
+it at none. Replacing only the tag texture and UVs locally restored the
+four detections. The two additional source-unreadable distances are
+exploratory. [Job receipt, asset digests and detector output](marker-web-402.json).
+
+| Source | WEB export | Local texture restoration |
+| --- | --- | --- |
+| ![Source marker at 128 px](marker-402-mixed.png) | ![Job 402 marker at 128 px](marker-402-returned.png) | ![Restored marker at 128 px](marker-402-restored.png) |
+
+**Reproduction after an optimizer change.** Render the revised GLB with
+the overhead camera aimed at the original tag center, in glTF metres.
+Use a fresh output directory. The detector command uses the script's
+pinned OpenCV environment. From the repository root:
+
+```sh
+blender -b -t 2 --python-exit-code 1 -P scripts/render_fiducial.py -- revised.glb revised-views --overhead 1.10 0.7501 -0.62
+uv run --script scripts/prepare_fiducial_target.py --views revised-views > revised-views.json
+python scripts/marker_range_control.py --candidate-views revised-views.json --planar-change
+```
+
+Record the new job ID, preset and output digest. The original recognition
+criterion is ID 17 alone at each of 128, 64, 48 and 32 px. Report the actual
+count recovered out of four. For retained views, compare center and heading
+with the source. At 1 m the local restoration recovered the ID but displaced
+the [projected far-tray center](#position-transfer-from-the-marker-to-the-tray-centers)
+by 41.57 mm. [Inspection outcomes](#does-the-two-neighbor-decision-transfer-to-the-web-workcell-mesh)
+quantify that simulated consequence on the two workcell meshes.
+
 ### Marker center and heading after local texture restoration
 
 At the four source-readable distances, restoring the marker texture

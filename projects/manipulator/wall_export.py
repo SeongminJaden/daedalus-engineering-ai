@@ -1,4 +1,5 @@
 """Hand off the nominal tube stock and arm inertias from a wall selection."""
+import argparse
 from dataclasses import replace
 import json
 import math
@@ -14,7 +15,7 @@ from core.materials import get_material
 from geometry.cad_export.assembly import export_assembly_step
 from geometry.cad_export.hollow_rect import export_step, import_step
 from geometry.cad_export.kernel import require_kernel
-from physics.dynamics.inertia import link_inertia
+from physics.dynamics.inertia import hollow_rect_inertia, link_inertia
 from .arm import build_arm, joint_segment_samples, starting_sections
 from .stock_clearance import StockClearanceRejected, assess_clearance, stock_clearance
 
@@ -40,17 +41,66 @@ def _check_mass_properties(step, inertial, density, kernel):
     axes = "xyz"
     moments = {f"i{axes[r]}{axes[c]}": inertia[r, c]
                for r in range(3) for c in range(r, 3)}
+    if inertial is None or any(inertial.find(tag) is None for tag in ("origin","mass","inertia")):
+        raise ValueError(f"{step.name} has an incomplete URDF inertial entry")
     origin = inertial.find("origin")
-    if any(float(v) != 0 for v in origin.get("rpy").split()):
+    if [float(v) for v in origin.get("rpy", "0 0 0").split()] != [0., 0., 0.]:
         raise ValueError("Expected URDF inertia axes aligned with the link frame")
     if not math.isclose(mass, float(inertial.find("mass").get("value")), rel_tol=1e-8):
         raise ValueError(f"{step.name} mass differs from the URDF")
-    if not np.allclose(center, list(map(float, origin.get("xyz").split())), rtol=0, atol=1e-9):
+    urdf_center = list(map(float, origin.get("xyz", "0 0 0").split()))
+    if len(urdf_center) != 3 or not np.allclose(center, urdf_center, rtol=0, atol=1e-9):
         raise ValueError(f"{step.name} center of mass differs from the URDF")
     for label, moment in moments.items():
         if not math.isclose(moment, float(inertial.find("inertia").get(label)), rel_tol=1e-8, abs_tol=1e-12):
             raise ValueError(f"{step.name} centroidal {label} differs from the URDF")
     return dict(mass_kg=mass, center_of_mass_link_m=center.tolist(), centroidal_inertia_kg_m2=moments)
+
+
+def _check_tube_dimensions(name, part, density, measured):
+    length, width, height, wall = (part[key] for key in ("length_m", "outer_width_m", "outer_height_m", "wall_m"))
+    if not all(math.isfinite(v) and v > 0 for v in (length,width,height,wall,density)) or 2*wall >= min(width,height):
+        raise ValueError(f"{name} has invalid hollow stock dimensions or density")
+    expected_mass = density * length * 2*wall*(width+height-2*wall)
+    if not math.isclose(expected_mass, measured["mass_kg"], rel_tol=1e-8):
+        raise ValueError(f"{name} measured mass differs from the specified hollow stock")
+    if not np.allclose(measured["center_of_mass_link_m"], [length/2,0.,0.], rtol=0., atol=1e-9):
+        raise ValueError(f"{name} measured mass center differs from the specified hollow stock")
+    tensor = hollow_rect_inertia(length, width, height, wall, density)
+    for i, j in zip(*np.triu_indices(3)):
+        field = "i" + "xyz"[i] + "xyz"[j]
+        if not math.isclose(measured["centroidal_inertia_kg_m2"][field], tensor[i,j], rel_tol=1e-8, abs_tol=1e-12):
+            raise ValueError(f"{name} measured {field} differs from the specified hollow stock")
+
+
+def audit_stock_inertia(directory):
+    """Re-read both tube STEP files and URDF, checking the declared nominal stock."""
+    bundle = Path(directory)
+    manifest = json.loads((bundle / "manifest.json").read_text())
+    if manifest["urdf"] != "arm.urdf":
+        raise ValueError("Expected arm.urdf in the selected-stock bundle")
+    urdf = ET.parse(bundle / "arm.urdf")
+    density = manifest["density_kg_m3"]
+    kernel = require_kernel()
+    qualifications = [manifest["paired_structural_qualification"]] if "paired_structural_qualification" in manifest else []
+    qualifications.extend(case["paired_structural_qualification"] for case in
+                          manifest.get("payload_scenario_qualification", {}).get("cases", {}).values()
+                          if "paired_structural_qualification" in case)
+    verified = {}
+    for name in ("upper_arm", "forearm"):
+        part = manifest["parts"][name]
+        gauge = "upper_wall_m" if name == "upper_arm" else "forearm_wall_m"
+        if any(q["nominal_stock"][gauge] != part["wall_m"] for q in qualifications):
+            raise ValueError(f"{name} wall differs from its paired structural qualification")
+        if part["file"] != name + ".step":
+            raise ValueError(f"Expected {name}.step in the selected-stock bundle")
+        inertials = urdf.findall(f"./link[@name='{name}']/inertial")
+        if len(inertials) != 1:
+            raise ValueError(f"Expected one URDF inertial entry for {name}")
+        measured = _check_mass_properties(bundle / part["file"], inertials[0], density, kernel)
+        _check_tube_dimensions(name, part, density, measured)
+        verified[name] = dict(wall_m=part["wall_m"], **measured)
+    return dict(parts=verified, density_kg_m3=density)
 
 
 def _posed_step(bundle, arm, q, density, kernel):
@@ -210,6 +260,7 @@ def export_selected(selected, directory, *, pose_rad=None, qualification=None, m
             parts[link.name] = dict(file=filename, length_m=link.length_m, outer_width_m=section.outer_width_m,
                                     outer_height_m=section.outer_height_m, wall_m=section.wall_thickness_m,
                                     mass_kg=solid.mass_kg, volume_m3=solid.volume_m3, step_readback=measured)
+            _check_tube_dimensions(link.name, parts[link.name], density, measured)
         manifest = dict(selection_objective=selection_objective, geometry="nominal tube stock", urdf="arm.urdf", material=arm.material_id,
                         density_kg_m3=density, arm_link_mass_kg=arm.total_mass_kg(density), parts=parts)
         if paired is not None:
@@ -234,3 +285,13 @@ def export_selected(selected, directory, *, pose_rad=None, qualification=None, m
         (bundle / "manifest.json").write_text(json.dumps(manifest, indent=2, allow_nan=False) + "\n")
         bundle.rename(dest)
     return manifest
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description="Audit selected-stock STEP and URDF inertia against the specified tube walls")
+    parser.add_argument("directory", type=Path, help="Existing selected-stock export directory")
+    args = parser.parse_args()
+    try:
+        print(json.dumps(audit_stock_inertia(args.directory), indent=2, allow_nan=False))
+    except (OSError, ValueError, KeyError, TypeError, ET.ParseError, ModuleNotFoundError) as exc:
+        parser.exit(2, f"Stock inertia audit failed: {exc}\n")
