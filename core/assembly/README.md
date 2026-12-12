@@ -4906,3 +4906,22 @@ audit identifies their role and verifies both fields. The 182 N·m
 shoulder output rating and the −2 to +1 rad/s elbow motion range used
 in this example are recorded separately in `motion_gauge_qualification`.
 Use that qualification record when interpreting the 20 kg design check.
+
+#### Check bending displacement at the working point
+
+A 100 mm probe measures position away from the tool origin. Add
+`--tcp-bending-limit .1 0 0 .00037` to the nine-configuration 20 kg
+gauge example. The first three coordinates locate the working point in
+the rigid tool frame. The fourth gives its allowable displacement in
+metres. The payload center stays at the separately specified
+`--payload-com-m .08 .04 .02`. The probe adds no mass in this calculation.
+
+For the 3.5 mm forearm the tool origin bends 291.22 µm at full extension.
+At the working point the displacement reaches **360.94 µm**, leaving
+9.06 µm against a 370 µm allowance. A 350 µm allowance rejects this
+gauge even though it passes the original 300 µm origin requirement.
+The projection adds the beam's three-component origin displacement to
+the cross product of the small tool rotation with the tool-local offset.
+The report retains both signed vectors at the governing pose. These are
+static gravity and beam-bending contributions with rigid joints. Probe
+flexibility, tube torsion and inertial deflection require separate models.

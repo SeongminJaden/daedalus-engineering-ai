@@ -8139,3 +8139,17 @@ velocity placeholders separately from the load-case qualification.
 The WEB guide and dashboard were checked again. All 13 reports were
 marked New with no replies shown. No job was submitted. The balance
 remained 43 credits.
+
+### 2026-12-12 · Forearm selection by loaded working-point displacement
+
+At full extension the 3.5 mm forearm in the nine-pose, 20 kg study
+produced 291.22 µm of static bending displacement at the tool origin.
+A rigid working point 100 mm along the tool X axis moved 360.94 µm.
+It passed a 370 µm allowance and failed a 350 µm allowance. The
+payload mass and center were held fixed. The startup suite passed
+33 tests. [Working-point model and example](../../core/assembly/README.md#check-bending-displacement-at-the-working-point).
+
+The public evidence index now links the contact map for job 400.
+The archived geometry reproduces the support change for a 1 mm shift
+toward roller 19. All 13 WEB reports remained New without replies.
+No new job was submitted and the dashboard balance was 43 credits.

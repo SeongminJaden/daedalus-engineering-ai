@@ -675,3 +675,23 @@ def test_selected_gauge_exports_nominal_stock_after_qualification(tmp_path):
     (dest/"manifest.json").write_text(json.dumps(manifest))
     with pytest.raises(ValueError,match="audited stock"):
         audit_stock_inertia(dest)
+
+
+def test_rigid_tcp_bending_combines_vectors_and_gates_real_wall_stock():
+    import numpy as np
+    from projects.manipulator.startup_torque import _tcp_bending_check
+    # Rotation cancels the origin displacement exactly at x=0.1 m.
+    sample = {"one":dict(displacement_tool_m=[0,-.0001,0],rotation_tool_rad=[0,0,.001],magnitude_m=.0001)}
+    assert _tcp_bending_check(sample,np.array([.1,0,0]),0.)["passes"]
+    assert _tcp_bending_check(sample,np.zeros(3),.0001)["passes"]
+    def design(limit):
+        return startup_torque([0,.5,-1,.2,.5,.3],"j3_elbow",4.,payload_kg=20.,payload_com_m=[.08,.04,.02],
+                              additional_poses={"extended":[0]*6,"folded":[0,.7,-1.4,0,.7,0]},interior_samples=3,
+                              acceleration_range_rad_s2=[-4,4],speed_range_rad_s=[-2,1],limits_nm=[10,182,130,15,66,15],
+                              rating_reserve=.1,forearm_walls_m=[.0035],tcp_bending_limit=[.1,0,0,limit])
+    option = design(.00037)["forearm_gauge_selection"]["selected"]
+    row = option["gravity_checks"]["tcp_bending"]
+    assert row["pose"] == "extended" and row["peak_m"] == pytest.approx(.00036094132728)
+    assert design(.00035)["forearm_gauge_selection"]["selected"] is None
+    with pytest.raises(ValueError,match="TCP bending"):
+        design(-1.)
