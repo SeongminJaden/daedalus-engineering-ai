@@ -7173,3 +7173,18 @@ The 3/3 mm stock passes its 60 mm structural stroke requirement, while
 a 5 N·m shoulder motor falls short at the 25 kg endpoint. With a 1.3
 margin, the required rating is 5.361850 N·m for the specified transmission.
 [Motor screen and CLI](../../core/assembly/README.md#motor-holding-rating-across-the-required-stroke).
+
+### WEB job 400 · distinguishing trays with a second observation
+
+A 1,300 mm workbench silhouette scanline distinguished all four repeated
+trays on source and export. Cropping it to 800 mm identified only the
+outer two; a 210 mm crop identified none. The frozen pair was reused
+offline. The dashboard showed 13 New reports, no replies and 43 credits.
+[Identification controls](pai-2-compression.md#identifying-the-tray-from-the-workbench-silhouette).
+
+### Robot design · gearbox ratio at the mandatory stroke
+
+For a 5 N·m shoulder motor and 0.8 static transfer factor, the 60 mm
+stroke requires a reduction magnitude of at least 53.618503. The specified
+joint and motor speed limits cap it at 55. Catalog ratios 54 and 55 pass
+both screens. [Catalog replay](../../core/assembly/README.md#size-a-gearbox-ratio-for-the-mandatory-stroke).

@@ -1811,3 +1811,33 @@ The test does not estimate rotation, depth scale or real camera noise.
 
 Run `python -m scripts.localize_workcell_tray artifacts/beta/complex-workcell-001 docs/physical_ai`
 for the [six views and alternative camera positions](workcell-web-400-tray-localization.json).
+
+### Identifying the tray from the workbench silhouette
+
+The nine local landmarks yield four plausible camera positions. A second
+observation can test those positions against the ends of the 1.32 m
+bench. We placed the camera 7.3 mm right and 5.7 mm toward negative Z
+from each of the four tray centers and measured the central horizontal
+scanline of a wider overhead depth image. Each ray records whether it
+hits any scene geometry. The calculation uses no node names or texture.
+
+For each candidate camera position, we predicted occupancy from the two
+nominal bench ends. We discarded a candidate on a contradictory ray,
+ignoring rays within 2.5 mm of a predicted edge. Nested crops of the
+same 5 mm-pitch scanline isolate the effect of field width.
+
+| Scanline width | Rays | Unique tray identities on source | Unique tray identities on WEB export |
+| --- | ---: | ---: | ---: |
+| 210 mm | 42 | 0/4 | 0/4 |
+| 800 mm | 160 | 2/4 | 2/4 |
+| 1,300 mm | 260 | 4/4 | 4/4 |
+
+The narrow crop retained all four hypotheses for every tray. The middle
+crop distinguished the two outer trays and left the inner pair ambiguous.
+The widest crop retained only the correct tray in every view. This gives
+a marker-independent identity cue in this synthetic scene with known
+bench dimensions and camera orientation. The calculation assumes that a
+ray missing the bench returns no background surface.
+
+Run `python -m scripts.identify_workcell_tray artifacts/beta/complex-workcell-001 docs/physical_ai`
+for the [ray counts and surviving tray identities](workcell-web-400-tray-identity.json).

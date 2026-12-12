@@ -289,7 +289,7 @@ def _travel_endpoint(stock, options, origin, delta, fraction):
                 covered=candidate["service_payload_range"]["passes"])
 
 
-def _stroke_motor_screen(stock, options, start, end, drives, ratings):
+def _stroke_motor_screen(stock, options, start, end, drives, ratings, speeds, catalogs):
     low, high = options["service_payload_range_kg"]
     gauges = dict(upper_walls_m=[stock["upper_wall_m"]], forearm_walls_m=[stock["forearm_wall_m"]])
     cases = {}
@@ -302,8 +302,16 @@ def _stroke_motor_screen(stock, options, start, end, drives, ratings):
             case[load+"_endpoints"] = _scenario_case(report["candidates"][0], center)["target_endpoints"]
         cases[name] = case
     scope = dict(report, target_kg=low, reserve_case_payload_kg=high)
-    motors = _motor_envelope(_joint_envelope(cases, scope, load_labels={"target":"service_min","reserve":"service_max"}),
-                             drives, ratings)
+    outputs = _joint_envelope(cases, scope, load_labels={"target":"service_min","reserve":"service_max"})
+    motors = _motor_envelope(outputs, drives, ratings)
+    for joint, catalog in catalogs.items():
+        required = outputs["joints"][joint]["required_nm"]
+        lower = _minimum_reduction(required, ratings[joint], drives[joint][1])
+        upper = speeds[joint]["maximum_abs_ratio"]
+        interval = _shared_reduction({joint:dict(minimum_abs_ratio=lower,maximum_abs_ratio=upper)}, [joint], catalog)
+        interval.update(required_output_nm=required, speed_check=speeds[joint],
+                        holding_witness=outputs["joints"][joint]["governing_witness"])
+        motors["joints"][joint]["stroke_ratio_catalog"] = interval
     motors.update(passes=all(m["passes"] for j,m in motors["joints"].items() if j in ratings),
                   service_payload_range_kg=[low,high], center_endpoints_tool_m=[start,end])
     return motors
@@ -338,7 +346,7 @@ def compare_scenarios(scenarios, *, export_directory=None, static_drives=None, m
                       motor_speed_checks=None, report_signed_drive_torques=False, shared_reduction_joints=None,
                       shared_reduction_candidates=None, catalog_holding_headroom=0., catalog_speed_headroom=0.,
                       catalog_backlash=None, catalog_backlash_limit_m=None, catalog_backlash_tcp_m=None,
-                      catalog_backlash_orientation_limit_rad=None, catalog_backlash_pointing=None, service_com_segment=None, service_com_hull=None, service_com_travel=None, compare_com_travel=False, min_com_travel_m=None, stroke_motor_hold=False, **options):
+                      catalog_backlash_orientation_limit_rad=None, catalog_backlash_pointing=None, service_com_segment=None, service_com_hull=None, service_com_travel=None, compare_com_travel=False, min_com_travel_m=None, stroke_motor_hold=False, stroke_ratio_candidates=None, **options):
     """Select one common geometry for a sequence of (name, tool-local XYZ) load cases."""
     if not 1 <= len(scenarios) <= 8:
         raise ValueError("Specify 1 to 8 named payload CoM scenarios")
@@ -347,6 +355,13 @@ def compare_scenarios(scenarios, *, export_directory=None, static_drives=None, m
     if stroke_motor_hold and (min_com_travel_m is None or not ratings):
         raise ValueError("Stroke motor holding requires minimum CoM travel and a rated static drive")
     speeds = _drive_speed_checks(motor_speed_checks, drives)
+    stroke_catalogs = {}
+    for joint, value in stroke_ratio_candidates or ():
+        ratio = float(value)
+        if not stroke_motor_hold or joint not in ratings or joint not in speeds or not math.isfinite(ratio) or ratio < 1:
+            raise ValueError("Stroke ratio candidates need stroke motor holding, a rated speed-checked drive and a finite magnitude >= 1")
+        stroke_catalogs.setdefault(joint, set()).add(ratio)
+    stroke_catalogs = {joint:sorted(values) for joint,values in stroke_catalogs.items()}
     if shared_reduction_joints is not None and (len(shared_reduction_joints) < 2
             or len(set(shared_reduction_joints)) != len(shared_reduction_joints)
             or any(j not in ratings or j not in speeds for j in shared_reduction_joints)):
@@ -512,15 +527,18 @@ def compare_scenarios(scenarios, *, export_directory=None, static_drives=None, m
 
     if min_com_travel_m is not None:
         fraction = min_com_travel_m / math.hypot(*delta)
-        for stock in common:
+        for stock in (candidates.values() if stroke_catalogs else common):
             endpoint = _travel_endpoint(stock, options, centers[origin_name], delta, fraction)
             stock["required_com_travel"] = dict(minimum_m=min_com_travel_m, origin_scenario=origin_name,
                                                 requested_kg=list(requested), endpoint=endpoint)
             gate = stock["required_com_travel"]
-            gate["passes"] = endpoint["covered"]
+            origin_span = stock["service_intervals_by_scenario"][origin_name]
+            gate["origin_covered"] = (origin_span["feasible"] and origin_span["min_payload_kg"] <= requested[0]
+                    and (origin_span["max_payload_kg"] is None or requested[1] <= origin_span["max_payload_kg"]))
+            gate["passes"] = gate["origin_covered"] and endpoint["covered"]
             if stroke_motor_hold:
                 gate["motor_holding"] = _stroke_motor_screen(stock, options, centers[origin_name],
-                                                            endpoint["center_tool_m"], drives, ratings)
+                                                            endpoint["center_tool_m"], drives, ratings, speeds, stroke_catalogs)
                 gate["passes"] &= gate["motor_holding"]["passes"]
         common = [stock for stock in common if stock["required_com_travel"]["passes"]]
 
@@ -612,6 +630,8 @@ def parse_scenario_arguments(args):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     add_scenario_arguments(parser)
+    parser.add_argument("--stroke-ratio-candidate", dest="stroke_ratio_candidates", action="append", nargs=2,
+                        metavar=("JOINT","MAGNITUDE"), help="Compare a gearbox ratio against stroke holding torque and kinematic speed")
     parser.add_argument("--stroke-motor-hold", action="store_true",
                         help="Require rated motor holding torque over the mandatory CoM stroke and service payload range")
     parser.add_argument("--min-com-travel-m", type=float, help="Require this stroke along the service travel vector during stock selection")

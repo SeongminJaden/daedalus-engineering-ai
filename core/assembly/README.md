@@ -3661,3 +3661,29 @@ rating and governing witness for each rated motor and is carried in the CAD
 qualification. Ratio and blocked torque transfer factor are fixed inputs.
 Torque at speed, acceleration, thermal duty cycles and holding brakes need
 separate checks.
+
+#### Size a gearbox ratio for the mandatory stroke
+
+In the 60 mm stroke motor example retain the 5 N·m rating. Add the following
+arguments to compare available shoulder gearbox ratios.
+
+```sh
+--drive-speed-rad-s j2_shoulder 2 110 \
+--stroke-ratio-candidate j2_shoulder 50 --stroke-ratio-candidate j2_shoulder 54 \
+--stroke-ratio-candidate j2_shoulder 55 --stroke-ratio-candidate j2_shoulder 56
+```
+
+The required joint holding torque is **214.474013 N·m** including margin.
+Dividing by the 5 N·m motor rating and the 0.8 blocked torque factor sets
+the minimum reduction magnitude at **53.618503**. Requiring 2 rad/s
+at the joint with a 110 rad/s motor limit sets the upper magnitude at
+**55**. Ratios **54 and 55** qualify. Replacing the configured −50 ratio
+with `--static-drive j2_shoulder -55 .8` requires **4.874409 N·m** at
+standstill and reaches exactly 110 rad/s in the separate speed check.
+
+The candidate list is diagnostic. The configured gearbox still determines
+stock selection. Each rated axis's `stroke_ratio_catalog` provides its own
+viable choices and governing holding-load witness, including when the
+installed ratio fails. The input torque factor and modeled play are held
+fixed across ratio alternatives. Torque available at speed requires a
+separate motor-curve assessment.

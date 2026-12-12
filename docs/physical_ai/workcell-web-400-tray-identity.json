@@ -1,0 +1,282 @@
+{
+  "job": 400,
+  "mesh_sha256": {
+    "workcell.glb": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+    "decoded.glb": "37e6db59740c0376ad0824230ffd6ae00113530ef4f37d8edb8c2a03b02629cb"
+  },
+  "motion_xz_mm": [
+    7.3,
+    -5.7
+  ],
+  "pitch_mm": 5,
+  "rows": [
+    {
+      "mesh": "workcell.glb",
+      "true_tray": 0,
+      "width_mm": 210,
+      "occupied_rays": 42,
+      "rays": 42,
+      "surviving_trays": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "mesh": "workcell.glb",
+      "true_tray": 0,
+      "width_mm": 800,
+      "occupied_rays": 109,
+      "rays": 160,
+      "surviving_trays": [
+        0
+      ]
+    },
+    {
+      "mesh": "workcell.glb",
+      "true_tray": 0,
+      "width_mm": 1300,
+      "occupied_rays": 159,
+      "rays": 260,
+      "surviving_trays": [
+        0
+      ]
+    },
+    {
+      "mesh": "workcell.glb",
+      "true_tray": 1,
+      "width_mm": 210,
+      "occupied_rays": 42,
+      "rays": 42,
+      "surviving_trays": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "mesh": "workcell.glb",
+      "true_tray": 1,
+      "width_mm": 800,
+      "occupied_rays": 160,
+      "rays": 160,
+      "surviving_trays": [
+        1,
+        2
+      ]
+    },
+    {
+      "mesh": "workcell.glb",
+      "true_tray": 1,
+      "width_mm": 1300,
+      "occupied_rays": 213,
+      "rays": 260,
+      "surviving_trays": [
+        1
+      ]
+    },
+    {
+      "mesh": "workcell.glb",
+      "true_tray": 2,
+      "width_mm": 210,
+      "occupied_rays": 42,
+      "rays": 42,
+      "surviving_trays": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "mesh": "workcell.glb",
+      "true_tray": 2,
+      "width_mm": 800,
+      "occupied_rays": 160,
+      "rays": 160,
+      "surviving_trays": [
+        1,
+        2
+      ]
+    },
+    {
+      "mesh": "workcell.glb",
+      "true_tray": 2,
+      "width_mm": 1300,
+      "occupied_rays": 257,
+      "rays": 260,
+      "surviving_trays": [
+        2
+      ]
+    },
+    {
+      "mesh": "workcell.glb",
+      "true_tray": 3,
+      "width_mm": 210,
+      "occupied_rays": 42,
+      "rays": 42,
+      "surviving_trays": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "mesh": "workcell.glb",
+      "true_tray": 3,
+      "width_mm": 800,
+      "occupied_rays": 153,
+      "rays": 160,
+      "surviving_trays": [
+        3
+      ]
+    },
+    {
+      "mesh": "workcell.glb",
+      "true_tray": 3,
+      "width_mm": 1300,
+      "occupied_rays": 203,
+      "rays": 260,
+      "surviving_trays": [
+        3
+      ]
+    },
+    {
+      "mesh": "decoded.glb",
+      "true_tray": 0,
+      "width_mm": 210,
+      "occupied_rays": 42,
+      "rays": 42,
+      "surviving_trays": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "mesh": "decoded.glb",
+      "true_tray": 0,
+      "width_mm": 800,
+      "occupied_rays": 109,
+      "rays": 160,
+      "surviving_trays": [
+        0
+      ]
+    },
+    {
+      "mesh": "decoded.glb",
+      "true_tray": 0,
+      "width_mm": 1300,
+      "occupied_rays": 159,
+      "rays": 260,
+      "surviving_trays": [
+        0
+      ]
+    },
+    {
+      "mesh": "decoded.glb",
+      "true_tray": 1,
+      "width_mm": 210,
+      "occupied_rays": 42,
+      "rays": 42,
+      "surviving_trays": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "mesh": "decoded.glb",
+      "true_tray": 1,
+      "width_mm": 800,
+      "occupied_rays": 160,
+      "rays": 160,
+      "surviving_trays": [
+        1,
+        2
+      ]
+    },
+    {
+      "mesh": "decoded.glb",
+      "true_tray": 1,
+      "width_mm": 1300,
+      "occupied_rays": 213,
+      "rays": 260,
+      "surviving_trays": [
+        1
+      ]
+    },
+    {
+      "mesh": "decoded.glb",
+      "true_tray": 2,
+      "width_mm": 210,
+      "occupied_rays": 42,
+      "rays": 42,
+      "surviving_trays": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "mesh": "decoded.glb",
+      "true_tray": 2,
+      "width_mm": 800,
+      "occupied_rays": 160,
+      "rays": 160,
+      "surviving_trays": [
+        1,
+        2
+      ]
+    },
+    {
+      "mesh": "decoded.glb",
+      "true_tray": 2,
+      "width_mm": 1300,
+      "occupied_rays": 257,
+      "rays": 260,
+      "surviving_trays": [
+        2
+      ]
+    },
+    {
+      "mesh": "decoded.glb",
+      "true_tray": 3,
+      "width_mm": 210,
+      "occupied_rays": 42,
+      "rays": 42,
+      "surviving_trays": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "mesh": "decoded.glb",
+      "true_tray": 3,
+      "width_mm": 800,
+      "occupied_rays": 153,
+      "rays": 160,
+      "surviving_trays": [
+        3
+      ]
+    },
+    {
+      "mesh": "decoded.glb",
+      "true_tray": 3,
+      "width_mm": 1300,
+      "occupied_rays": 203,
+      "rays": 260,
+      "surviving_trays": [
+        3
+      ]
+    }
+  ]
+}

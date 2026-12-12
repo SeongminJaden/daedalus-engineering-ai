@@ -625,3 +625,24 @@ def test_stroke_motor_gate_uses_service_mass_center_corners_and_margin():
            "stroke_end","service_max",25.,"nominal")
     assert motor["required_nm"] == pytest.approx(abs(motor["min_nm"])*1.3)
     assert run(motor["required_nm"])["selected"]["required_com_travel"]["passes"]
+
+
+def test_stroke_ratio_catalog_replays_working_ratio_and_speed_boundary():
+    joint = "j2_shoulder"
+    opts = dict(upper_walls_m=[.003],forearm_walls_m=[.003],target_kg=20.,limits_nm=[300]*6,
+                stress_limit_pa=30e6,tool_limit_m=.0008,elastic_play_spans=[(joint,.001)],
+                elastic_play_limit_m=.0008,wall_undersize_m=[.0001,.0001],service_com_travel=["center",.08,0,0],
+                service_payload_range_kg=[10.,25.],waypoints={"extended":[0]*6},min_com_travel_m=.06,
+                motor_standstill_ratings=[(joint,5.)],stroke_motor_hold=True,motor_speed_checks=[(joint,2.,110.)],
+                stroke_ratio_candidates=[(joint,x) for x in (56,55,54,50,54)])
+    def run(ratio):
+        return compare_scenarios([("center",[0,0,0])],**opts,static_drives=[(joint,-ratio,.8)])
+    for invalid in (50.,56.):
+        r = run(invalid)
+        assert r["selected"] is None
+        span = r["candidates"][0]["required_com_travel"]["motor_holding"]["joints"][joint]["stroke_ratio_catalog"]
+        assert span["minimum_abs_ratio"] == pytest.approx(214.474012565/(5*.8))
+        assert span["maximum_abs_ratio"] == 55 and span["viable_abs_ratios"] == [54,55]
+    accepted = run(55.)["selected"]
+    assert accepted["required_com_travel"]["passes"]
+    assert accepted["required_com_travel"]["motor_holding"]["joints"][joint]["required_nm"] == pytest.approx(214.474012565/44)
