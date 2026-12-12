@@ -7857,3 +7857,19 @@ The WEB guide still specifies one authorized GLB and a credit check before
 running a job. The refreshed issue list showed all 13 reports as New with
 no replies and 43 credits remaining. The flush tray-floor control remains
 ready for a targeted retest after a relevant service update.
+
+### 2026-12-12 · sensitivity of elbow drive selection to transmission losses
+
+With illustrative driving efficiency 0.85, backdriving efficiency 0.75
+and static transfer factor 0.80, the 35:1 reducer in the 20 kg eccentric
+load case required a 5.249806 N·m shaft rating including reserve. The
+4.7 N·m motor therefore failed the startup check. At 55:1 it passed
+startup but exceeded the speed limit. None of the three ratios passed
+both checks. Twelve focused tests passed, including a case governed by
+holding torque within the acceleration interval.
+[Model assumptions and reproduction](../../core/assembly/README.md#check-sensitivity-to-transmission-losses-at-startup).
+
+The WEB dashboard showed 13 New reports, no replies and 43 credits.
+The pilot index now links the completed full-scene and isolated runs
+directly. Both tray-control GLBs matched the recorded SHA-256 digests.
+[Workcell evidence and retest criteria](pai-2-compression.md#retesting-the-three-job-400-reports).

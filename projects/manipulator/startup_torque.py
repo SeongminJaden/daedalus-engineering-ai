@@ -70,26 +70,50 @@ def _size_output_ratings(names, gravity, column, acceleration_range, reserve, ra
                 current_ratings_pass=None if ratings is None else all(row["passes"] for row in rows.values()))
 
 
-def _startup_motor_ratios(gravity, inertia, accelerations, ratios, rotor, reserve, rating=None, speed=None):
+def _startup_motor_ratios(gravity, inertia, accelerations, ratios, rotor, reserve, rating=None, speed=None, transfer=None):
     rows = []
     for ratio in sorted(ratios):
         endpoints = []
-        for alpha in dict.fromkeys(accelerations):
+        sites = list(dict.fromkeys(accelerations))
+        if transfer is not None and accelerations[0] < 0 < accelerations[1]:
+            sites.append(0.)
+        for alpha in sites:
             output = gravity + inertia*alpha
-            demand = DriveDemand(output, 0., alpha, inertia)
-            total = motor_torque_nm(demand, ratio, rotor)
+            factor = 1.
+            transmitted = output
+            if transfer is not None:
+                driving, backdriving, holding = transfer
+                if alpha == 0:
+                    mode, factor = "holding", holding
+                elif output == 0:
+                    mode = "zero_output"
+                elif (output > 0) == (alpha > 0):
+                    mode, factor = "motoring", driving
+                else:
+                    mode, transmitted = "backdriving", output*backdriving
+            demand = DriveDemand(transmitted, 0., alpha, inertia)
+            total = motor_torque_nm(demand, ratio, rotor, efficiency=factor)
             if not math.isfinite(total):
                 raise ValueError("Motor ratio evaluation produced nonfinite torque")
-            endpoints.append(dict(acceleration_rad_s2=float(alpha), output_nm=float(output),
-                                  load_at_motor_nm=float(output/ratio), rotor_nm=float(rotor*ratio*alpha),
-                                  motor_nm=total))
+            reading = dict(acceleration_rad_s2=float(alpha), output_nm=float(output),
+                           load_at_motor_nm=float(transmitted/(ratio*factor)), rotor_nm=float(rotor*ratio*alpha),
+                           motor_nm=total)
+            if transfer is not None:
+                reading["transfer_mode"] = mode
+            endpoints.append(reading)
         peak = max(abs(e["motor_nm"]) for e in endpoints)
-        rows.append(dict(ratio=ratio, endpoints=endpoints, peak_motor_nm=peak,
-                         minimum_motor_rating_nm=minimum_holding_rating(peak,reserve),
-                         governing_accelerations_rad_s2=[e["acceleration_rad_s2"] for e in endpoints if abs(e["motor_nm"]) == peak]))
+        row = dict(ratio=ratio, endpoints=[e for e in endpoints if e["acceleration_rad_s2"] in accelerations],
+                   peak_motor_nm=peak, minimum_motor_rating_nm=minimum_holding_rating(peak,reserve),
+                   governing_accelerations_rad_s2=[e["acceleration_rad_s2"] for e in endpoints if abs(e["motor_nm"]) == peak])
+        if transfer is not None and accelerations[0] < 0 < accelerations[1]:
+            row["holding_at_zero"] = endpoints[-1]
+        rows.append(row)
     best = min(row["peak_motor_nm"] for row in rows)
     result = dict(rotor_inertia_kg_m2=rotor, reserve_fraction=reserve, candidates=rows,
                   lowest_peak_ratios=[row["ratio"] for row in rows if row["peak_motor_nm"] == best])
+    if transfer is not None:
+        result["transmission"] = dict(driving_efficiency=transfer[0], backdriving_efficiency=transfer[1],
+                                      holding_torque_factor=transfer[2])
     if rating is not None or speed is not None:
         for row in rows:
             failures = []
@@ -117,7 +141,7 @@ def _startup_motor_ratios(gravity, inertia, accelerations, ratios, rotor, reserv
 
 def startup_torque(pose_rad, joint, acceleration_rad_s2, *, payload_kg=0., payload_com_m=(0.,0.,0.), ratio=None, section_overrides=None, limits_nm=None,
                    acceleration_range_rad_s2=None, rating_reserve=0., motor_ratios=None, rotor_inertia_kg_m2=None,
-                   motor_rating_nm=None, motor_speed_check_rad_s=None):
+                   motor_rating_nm=None, motor_speed_check_rad_s=None, transmission=None):
     sections = starting_sections()
     arm = build_arm(sections)
     names = [j.name for j in arm.actuated_joints()]
@@ -145,6 +169,9 @@ def startup_torque(pose_rad, joint, acceleration_rad_s2, *, payload_kg=0., paylo
                 or any(not math.isfinite(v) or v < 1 for v in motor_ratios) or len(set(motor_ratios)) != len(motor_ratios)
                 or rotor_inertia_kg_m2 is None or not math.isfinite(rotor_inertia_kg_m2) or rotor_inertia_kg_m2 < 0):
             raise ValueError("Motor ratio screening needs a signed acceleration range, finite nonnegative rotor inertia and one or more distinct ratios >= 1")
+    if transmission is not None and (motor_ratios is None or len(transmission) != 3 or
+                                     any(not math.isfinite(v) or not 0 < v <= 1 for v in transmission)):
+        raise ValueError("Transmission requires motor ratios and driving, backdriving and holding factors in (0,1]")
     if motor_rating_nm is not None and (motor_ratios is None or not math.isfinite(motor_rating_nm) or motor_rating_nm <= 0):
         raise ValueError("Motor rating check needs candidate ratios and a positive finite shaft torque rating")
     if motor_speed_check_rad_s is not None:
@@ -188,7 +215,7 @@ def startup_torque(pose_rad, joint, acceleration_rad_s2, *, payload_kg=0., paylo
         if motor_ratios is not None:
             result["accelerating_motor"] = _startup_motor_ratios(gravity[axis], column[axis], span,
                                                                  motor_ratios, rotor_inertia_kg_m2, rating_reserve,
-                                                                 motor_rating_nm, motor_speed_check_rad_s)
+                                                                 motor_rating_nm, motor_speed_check_rad_s, transmission)
         if ratio is not None:
             result["motor_reflected_load_inertia_kg_m2"] = reflected_inertia_kg_m2(float(column[axis]),ratio)
         return result
@@ -222,6 +249,8 @@ if __name__ == "__main__":
     parser.add_argument("--rating-reserve", type=float, default=0., help="Fraction of rated torque to leave unused")
     parser.add_argument("--motor-ratios", nargs="+", type=float, help="Candidate ideal reduction magnitudes at the accelerating joint")
     parser.add_argument("--rotor-inertia-kg-m2", type=float, help="Motor rotor inertia at its shaft")
+    parser.add_argument("--startup-transmission", type=float, nargs=3, metavar=("DRIVE_EFF","BACKDRIVE_EFF","HOLD_FACTOR"),
+                        help="Incipient moving efficiencies and independently specified blocked torque transfer factor")
     parser.add_argument("--motor-rating-nm", type=float, help="Available shaft torque rating for the startup case")
     parser.add_argument("--motor-speed-check-rad-s", type=float, nargs=2, metavar=("JOINT_REQUIRED","MOTOR_MAX"),
                         help="Independent joint speed requirement and motor speed cap, both magnitudes")
@@ -232,7 +261,7 @@ if __name__ == "__main__":
                          payload_kg=args.payload_kg, payload_com_m=args.payload_com_m, ratio=args.ratio,
                          acceleration_range_rad_s2=args.size_acceleration_range, rating_reserve=args.rating_reserve,
                          motor_ratios=args.motor_ratios, rotor_inertia_kg_m2=args.rotor_inertia_kg_m2,
-                         motor_rating_nm=args.motor_rating_nm, motor_speed_check_rad_s=args.motor_speed_check_rad_s, limits_nm=args.limits_nm, section_overrides=_parse_sections(args.compare_section)),
+                         motor_rating_nm=args.motor_rating_nm, motor_speed_check_rad_s=args.motor_speed_check_rad_s, transmission=args.startup_transmission, limits_nm=args.limits_nm, section_overrides=_parse_sections(args.compare_section)),
                          indent=2, allow_nan=False))
     except (ValueError, OverflowError) as exc:
         parser.error(str(exc))

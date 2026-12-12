@@ -205,3 +205,34 @@ def test_motor_rating_and_independent_speed_requirement_filter_ratio_candidates(
     assert run(motor_speed_check_rad_s=(0.,1.))["feasible_ratios"] == [35.,55.,100.]
     with pytest.raises(ValueError,match="Motor speed check"):
         run(motor_speed_check_rad_s=(-1.,100.))
+
+
+def test_startup_transfer_uses_output_power_direction_and_separate_blocked_factor():
+    from projects.manipulator.startup_torque import _startup_motor_ratios
+
+    row = _startup_motor_ratios(10.,1.,[-1.,1.],[2.],.5,0.,transfer=(.8,.6,.25))["candidates"][0]
+    braking, driving = row["endpoints"]
+    assert braking["transfer_mode"] == "backdriving"
+    assert braking["load_at_motor_nm"] == pytest.approx(.6*9./2)
+    assert braking["motor_nm"] == pytest.approx(1.7)
+    assert driving["transfer_mode"] == "motoring"
+    assert driving["motor_nm"] == pytest.approx(11./(2*.8)+1.)
+    assert row["holding_at_zero"]["motor_nm"] == row["peak_motor_nm"] == 20.
+    assert row["governing_accelerations_rad_s2"] == [0.]
+    reverse = _startup_motor_ratios(-10.,1.,[-1.,1.],[2.],.5,0.,transfer=(.8,.6,.25))["candidates"][0]
+    assert [v["transfer_mode"] for v in reverse["endpoints"]] == ["motoring","backdriving"]
+    assert reverse["peak_motor_nm"] == 20.
+
+
+def test_startup_transmission_changes_motor_shortlist_for_eccentric_arm():
+    opts = dict(payload_kg=20.,payload_com_m=(.08,.04,.02),section_overrides={"forearm":Section(.07,.05,.003)},
+                acceleration_range_rad_s2=(-4.,4.),rating_reserve=.1,motor_ratios=[35.,55.,100.],
+                rotor_inertia_kg_m2=.008,motor_rating_nm=4.7,motor_speed_check_rad_s=(2.,100.))
+    def run(**extra):
+        return startup_torque([0,.5,-1,.2,.5,.3],"j3_elbow",4.,**opts,**extra)["candidate"]["accelerating_motor"]
+    assert run()["feasible_ratios"] == run(transmission=(1.,1.,1.))["feasible_ratios"] == [35.]
+    loss = run(transmission=(.85,.75,.8))
+    assert loss["feasible_ratios"] == []
+    assert loss["candidates"][0]["minimum_motor_rating_nm"] == pytest.approx(5.24980599)
+    with pytest.raises(ValueError,match="Transmission"):
+        run(transmission=(0.,.75,.8))

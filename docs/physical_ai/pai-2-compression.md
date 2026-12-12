@@ -135,7 +135,7 @@ This is a local Daedalus/QEM comparison on synthetic rigid geometry. It is not a
 
 ### AeroPyle WEB pilot
 
-Eleven synthetic assets have downloaded WEB outputs and paired measurements.
+The first eleven synthetic assets, through job 398, have paired source and WEB measurements.
 On the height field, the file decreased from 729,988 to 22,096 bytes. At
 289 common XY locations the RMS vertical displacement was 0.0620 mm and
 the largest sampled displacement was 0.2008 mm. Ubuntu CPU replay reproduced
@@ -152,13 +152,14 @@ compared with 0.062 mm for the 22,096-byte WEB package. QEM retained the
 measures the combined geometry, encoding and texture choices on this asset.
 [Triangle-budget controls](execution_log.md#triangle-budget-qem-comparison-for-web-job-388--2026-12-11-kst) · [Delivered-byte controls](execution_log.md#delivered-byte-comparison-for-web-job-388--2026-12-11-kst)
 
-The pilot covers one surface at both budgets. The next WEB comparison
-places the [isolated marker](fiducial-web-398.json) in a workcell with
-rollers, cables and machined parts. Hold camera intrinsics and nominal
-marker widths fixed. Compare each export against its own source to account
-for background changes. Measure roller clearances alongside recognition.
-A scene-level regression warrants a smaller reproduction before attribution
-to an individual mesh or material.
+The [full workcell in job 400](workcell-web-400.json) brings the marker,
+conveyor rollers, cables and machined parts into one asset with 167,370
+source triangles. The [marker and support in job 402](marker-web-402.json)
+reproduced the loss of marker identity. The [single roller in job
+405](roller-web-405.json) reproduced the missing axle spans. The named tray
+floor has a [two-object control and digest record](tray-seat-control-001.json)
+prepared for its first WEB run. The [retest table](#retesting-the-three-job-400-reports)
+lists the original failure and the measurement to repeat for each case.
 
 ### Conveyor support height in WEB job 400
 

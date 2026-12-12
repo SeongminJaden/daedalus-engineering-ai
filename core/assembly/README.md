@@ -4535,3 +4535,30 @@ Only **35:1** survives. Reducing the rating to 4.3 N·m leaves
 its endpoint readings show the acceleration governing shaft torque.
 Loaded torque available at operating speed requires a motor torque-speed
 curve and a trajectory.
+
+#### Check sensitivity to transmission losses at startup
+
+Append `--startup-transmission .85 .75 .8` to the 4.7 N·m, 2/100 rad/s
+motor screening example. The values are illustrative driving efficiency,
+backdriving efficiency and a separately specified holding torque transfer
+factor. At the instant of rest power is zero. For nonzero acceleration we
+evaluate the limiting moving demand immediately after startup, when joint
+velocity has the sign of the commanded acceleration. Positive output power
+divides referred load torque by driving efficiency; negative output power
+multiplies it by backdriving efficiency. The directly accelerated motor rotor
+retains its signed torque in either direction. At zero commanded acceleration,
+load torque is divided by the holding factor and reduction ratio.
+
+The peak calculation includes the zero-acceleration holding case whenever
+it lies in the requested range. Moving shaft torque increases monotonically
+with acceleration on each moving branch, and the holding demand can set a
+separate maximum. The model describes two specified moving efficiencies
+and a blocked torque factor; breakaway friction, backlash take-up and
+thermal dissipation are outside its scope.
+
+With these factors the 35:1 candidate now needs **5.249806 N·m** including
+10% reserve, exceeding the 4.7 N·m rating. The 55:1 candidate needs
+**4.504422 N·m** but exceeds the speed limit; 100:1 exceeds both limits.
+At 55:1 the shaft torque is **−0.767505 N·m** at −4 rad/s²,
+**+4.053980 N·m** at +4 rad/s² and **+2.045756 N·m** for static holding.
+Removing the option restores the ideal transmission calculation.
