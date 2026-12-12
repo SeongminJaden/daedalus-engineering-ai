@@ -23,6 +23,16 @@ def measure(path, axes, normal):
         dict(x_offset_mm=offset, **equilibrium(lanes, center + offset / 1000))
         for offset in (-1., 1.)
     ]
+    left, right = nominal["placement_offsets"]
+    transition = left["support_x_span_m"][1]
+    shared_vertex = abs(transition - right["support_x_span_m"][0]) < 1e-10
+    if shared_vertex and center - .001 < transition < center + .001:
+        # Adjacent support segments meet at a single load line. Replay
+        # either side and at the vertex to expose non-unique pitch there.
+        nominal["support_transition"] = dict(
+            x_offset_mm=(transition - center) * 1000,
+            replay=[dict(offset_from_transition_um=offset, **equilibrium(lanes, transition + offset * 1e-6))
+                    for offset in (-1., 0., 1.)])
     return nominal
 
 

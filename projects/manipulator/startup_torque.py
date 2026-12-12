@@ -280,7 +280,11 @@ def _startup_motor_ratios(gravity, inertia, accelerations, ratios, rotor, reserv
 
 def startup_torque(pose_rad, joint, acceleration_rad_s2, *, payload_kg=0., payload_com_m=(0.,0.,0.), ratio=None, section_overrides=None, limits_nm=None,
                    acceleration_range_rad_s2=None, rating_reserve=0., motor_ratios=None, rotor_inertia_kg_m2=None,
-                   motor_rating_nm=None, motor_speed_check_rad_s=None, transmission=None, running_point=None, output_speed_rad_s=None, speed_range_rad_s=None, additional_poses=None, interior_samples=0, gravity_structure=False):
+                   motor_rating_nm=None, motor_speed_check_rad_s=None, transmission=None, running_point=None, output_speed_rad_s=None, speed_range_rad_s=None, additional_poses=None, interior_samples=0, gravity_structure=False,
+                   forearm_stress_limit_pa=None, tool_bending_limit_m=None):
+    for label, limit in (("Forearm stress", forearm_stress_limit_pa), ("Tool bending", tool_bending_limit_m)):
+        if limit is not None and (not math.isfinite(limit) or limit < 0):
+            raise ValueError(f"{label} limit must be finite and nonnegative")
     sections = starting_sections()
     arm = build_arm(sections)
     names = [j.name for j in arm.actuated_joints()]
@@ -469,10 +473,26 @@ def startup_torque(pose_rad, joint, acceleration_rad_s2, *, payload_kg=0., paylo
             intervals = {pose:rectangle["payload_interval"] for pose,rectangle in rectangles.items()}
             result["common_pose_payload_interval"] = _common_pose_capacity(intervals, payload_kg)
             result["common_pose_output_rating_sizing"] = _common_output_ratings(rectangles, names, ratings)
-        if gravity_structure:
+        if gravity_structure or forearm_stress_limit_pa is not None or tool_bending_limit_m is not None:
             sampled = poses if poses is not None else {"primary":q.tolist()}
-            result["static_gravity_structure"] = beam_response(
+            structure = beam_response(
                 design, sampled, material, payload_kg, 0., (0.,0.,0.), payload_com_m=local_com)
+            checks = {}
+            if forearm_stress_limit_pa is not None:
+                forearm = structure["beam_peaks"]["forearm"]
+                stress = forearm["root_normal_stress_pa"]
+                checks["forearm_root_normal_stress"] = dict(peak_pa=stress, limit_pa=forearm_stress_limit_pa,
+                    headroom_pa=forearm_stress_limit_pa-stress, pose=forearm["root_normal_stress_pa_pose"],
+                    passes=stress <= forearm_stress_limit_pa)
+            if tool_bending_limit_m is not None:
+                bending = structure["tool_bending"]
+                displacement = bending["peak_m"]
+                checks["tool_origin_bending"] = dict(peak_m=displacement, limit_m=tool_bending_limit_m,
+                    headroom_m=tool_bending_limit_m-displacement, pose=bending["peak_pose"],
+                    passes=displacement <= tool_bending_limit_m)
+            if checks:
+                structure.update(limit_checks=checks, supplied_gravity_limits_pass=all(c["passes"] for c in checks.values()))
+            result["static_gravity_structure"] = structure
         return result
 
     baseline = evaluate_design(arm)
@@ -503,6 +523,8 @@ def startup_torque(pose_rad, joint, acceleration_rad_s2, *, payload_kg=0., paylo
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--pose-rad", type=float, nargs=6, required=True)
+    parser.add_argument("--forearm-stress-limit-pa", type=float, help="Maximum gravity-only forearm root normal stress magnitude, Pa")
+    parser.add_argument("--tool-bending-limit-m", type=float, help="Maximum gravity-only bending displacement of tool origin, m")
     parser.add_argument("--gravity-structure", action="store_true",
                         help="Compute static tube stress and beam displacement at the same sampled configurations")
     parser.add_argument("--additional-poses", help="JSON file of additional named J1–J6 poses for common payload sizing")
@@ -537,6 +559,7 @@ if __name__ == "__main__":
         print(json.dumps(startup_torque(args.pose_rad, args.joint, args.acceleration_rad_s2,
                          payload_kg=args.payload_kg, payload_com_m=args.payload_com_m, ratio=args.ratio,
                          additional_poses=load_waypoints(args.additional_poses) if args.additional_poses else None, interior_samples=args.interior_samples, gravity_structure=args.gravity_structure,
+                         forearm_stress_limit_pa=args.forearm_stress_limit_pa, tool_bending_limit_m=args.tool_bending_limit_m,
                          acceleration_range_rad_s2=args.size_acceleration_range, rating_reserve=args.rating_reserve,
                          motor_ratios=args.motor_ratios, rotor_inertia_kg_m2=args.rotor_inertia_kg_m2,
                          motor_rating_nm=args.motor_rating_nm, motor_speed_check_rad_s=args.motor_speed_check_rad_s, transmission=args.startup_transmission, running_point=args.running_point, output_speed_rad_s=args.output_speed_rad_s, speed_range_rad_s=args.size_speed_range, limits_nm=args.limits_nm, section_overrides=_parse_sections(args.compare_section)),

@@ -128,6 +128,68 @@
           -0.48322675838137913
         ]
       }
-    ]
+    ],
+    "support_transition": {
+      "x_offset_mm": -0.037648430366576946,
+      "replay": [
+        {
+          "offset_from_transition_um": -1.0,
+          "pitch_deg": 0.48347418343066934,
+          "center_y_m": 0.8002600225621486,
+          "lowering_from_level_mm": 8.438416632035493e-06,
+          "gaps_mm": [
+            0.0,
+            0.0,
+            0.8407425730256268
+          ],
+          "support_x_span_m": [
+            0.9475901430266008,
+            0.9999623515696334
+          ],
+          "certified_optimal_pitch_interval_deg": [
+            0.48347418343066934,
+            0.48347418343066934
+          ]
+        },
+        {
+          "offset_from_transition_um": 0.0,
+          "pitch_deg": 0.0,
+          "center_y_m": 0.8002600310005652,
+          "lowering_from_level_mm": -0.0,
+          "gaps_mm": [
+            0.44193851561324937,
+            0.0,
+            0.44459831459786603
+          ],
+          "support_x_span_m": [
+            0.9999623515696334,
+            0.9999623515696334
+          ],
+          "certified_optimal_pitch_interval_deg": [
+            -0.48322675838137963,
+            0.48347418343066934
+          ]
+        },
+        {
+          "offset_from_transition_um": 1.0,
+          "pitch_deg": -0.48322675837825196,
+          "center_y_m": 0.8002600225664672,
+          "lowering_from_level_mm": 8.434097942877639e-06,
+          "gaps_mm": [
+            0.8532927599565543,
+            0.0,
+            2.8779201244333308e-12
+          ],
+          "support_x_span_m": [
+            0.9999623515696334,
+            1.0526767399510517
+          ],
+          "certified_optimal_pitch_interval_deg": [
+            -0.48322675838137974,
+            -0.48322675837825196
+          ]
+        }
+      ]
+    }
   }
 }

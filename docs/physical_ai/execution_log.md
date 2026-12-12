@@ -8049,3 +8049,20 @@ A 1 mm right shift selected 20 and 21 and gave −0.48323°. Both source
 placements retained the outer supports. Independent convex hull calculations
 verified all four offset equilibria. The WEB dashboard showed 13 New
 reports without replies and 43 credits. [Platen measurements](workcell-web-400-rotated-platen.json).
+
+### 2026-12-12 · structural requirements and the platen support transition
+
+At 20 kg over nine configurations, the example 7 MPa forearm stress
+ceiling and 300 µm tool bending ceiling both admitted the 4 mm baseline.
+The 3 mm candidate exceeded the stress criterion by 0.379 MPa at the
+primary pose and the displacement criterion by 7.414 µm at extension.
+It still passed the separate dynamic output checks. A 310 µm displacement
+criterion alone admitted the candidate. Twenty-nine focused regressions
+passed. [Structural requirements](../../core/assembly/README.md#apply-a-stress-and-positioning-requirement-to-the-20-kg-arm).
+
+On the archived WEB mesh the two platen support segments met 37.648 µm
+left of the nominal load line. Independent hull inspection verified the
+vertex and checked 33 pitches within the equilibrium interval. Displacing
+the load line by ±1 µm from the vertex selected opposite pitch signs.
+The WEB dashboard showed 13 New reports, no replies and 43 credits.
+[Transition and replays](workcell-web-400-rotated-platen.json).

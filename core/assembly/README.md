@@ -4783,3 +4783,23 @@ respective design. The 3 mm arm meets the sampled dynamic output ratings,
 while its static bending increases. The beam calculation assumes rigid
 joints and small deflections. Acceleration-induced stresses, allowable
 stress and permissible tool displacement require separate evaluation.
+
+#### Apply a stress and positioning requirement to the 20 kg arm
+
+Append `--forearm-stress-limit-pa 7000000 --tool-bending-limit-m .0003`
+to the nine-configuration 20 kg example. Either option enables the gravity
+calculation and can be used independently. Here 7 MPa and 300 µm are
+illustrative project requirements. The 4 mm baseline has 1.192 MPa of
+stress headroom and 20.833 µm of displacement headroom. The 3 mm option
+exceeds the stress ceiling by 0.379 MPa at the primary pose and the
+displacement ceiling by 7.414 µm at the extended pose. With those
+requirements, only the baseline passes both gravity checks.
+
+For a positioning-only decision, rerun with `--tool-bending-limit-m .00031`
+and omit the stress limit. The 3 mm stock then has 2.586 µm of displacement
+headroom. An omitted requirement receives no verdict. The per-design
+`static_gravity_structure.limit_checks` covers link self-weight and
+the specified payload weight. The joint output screen separately includes
+velocity and acceleration loads. Its torque reserve applies to output
+ratings. Set structural thresholds using the project's material and
+positioning requirements.

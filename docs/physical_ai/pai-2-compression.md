@@ -307,6 +307,16 @@ pitch. On the source both displaced placements retained contacts 19 and
 21 and the same near-level pitch. These three placements use identical
 roller angles and differ only in the X coordinate of the loaded platen.
 
+The adjacent WEB support segments meet 0.037648 mm to the left of the
+nominal load line. A 1 µm displacement to either side of this location
+reproduced the opposite pitch signs. At the transition itself roller 20
+lay under the load line. Every pitch from −0.48323° to +0.48347° minimized
+the center height in the rigid model. A level platen was one such solution,
+with 0.44194 and 0.44460 mm of clearance above the two outer rollers.
+The source's outer contact span contained the entire ±1 mm placement
+interval. Compliance or perturbations would be needed to predict which
+orientation a real platen takes at the transition.
+
 Run `python -m scripts.measure_rotated_platen artifacts/beta/complex-workcell-001 docs/physical_ai/workcell-web-400-roller-synchrony.json`.
 [Per-roller gaps, pitch and supporting contact span](workcell-web-400-rotated-platen.json).
 

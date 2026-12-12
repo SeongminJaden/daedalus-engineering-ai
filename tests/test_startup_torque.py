@@ -559,3 +559,28 @@ def test_static_gravity_structure_replays_same_stock_poses_and_eccentric_payload
     assert candidate["tool_bending"]["peak_m"] == pytest.approx(.000307413657)
     assert result["candidate"]["common_pose_payload_interval"]["requested_mass_passes"]
     assert "static_gravity_structure" not in startup_torque([0]*6,"j3_elbow",0.)["baseline"]
+
+
+def test_gravity_limits_gate_stock_independently_and_accept_equality():
+    import math
+    kwargs = dict(payload_kg=20.,payload_com_m=[.08,.04,.02],section_overrides={"forearm":Section(.07,.05,.003)},
+                  acceleration_range_rad_s2=[-4,4],speed_range_rad_s=[-2,1],limits_nm=[10,182,130,15,66,15],
+                  rating_reserve=.1,additional_poses={"extended":[0]*6,"folded":[0,.7,-1.4,0,.7,0]},interior_samples=3)
+    def evaluate(**limits):
+        return startup_torque([0,.5,-1,.2,.5,.3],"j3_elbow",4.,**kwargs,**limits)
+    result = evaluate(forearm_stress_limit_pa=7e6,tool_bending_limit_m=.0003)
+    assert result["baseline"]["static_gravity_structure"]["supplied_gravity_limits_pass"]
+    candidate = result["candidate"]
+    assert candidate["common_pose_payload_interval"]["requested_mass_passes"]
+    response = candidate["static_gravity_structure"]
+    assert not response["supplied_gravity_limits_pass"]
+    stress, bend = response["limit_checks"].values()
+    assert (stress["pose"],bend["pose"]) == ("primary","extended")
+    assert stress["headroom_pa"] == pytest.approx(-379205.9969)
+    assert bend["headroom_m"] == pytest.approx(-7.413656796e-6)
+    equal = evaluate(forearm_stress_limit_pa=stress["peak_pa"],tool_bending_limit_m=bend["peak_m"])
+    assert equal["candidate"]["static_gravity_structure"]["supplied_gravity_limits_pass"]
+    only = evaluate(tool_bending_limit_m=math.nextafter(bend["peak_m"],0.))["candidate"]["static_gravity_structure"]
+    assert list(only["limit_checks"]) == ["tool_origin_bending"] and not only["supplied_gravity_limits_pass"]
+    with pytest.raises(ValueError, match="finite and nonnegative"):
+        evaluate(forearm_stress_limit_pa=float("nan"))
