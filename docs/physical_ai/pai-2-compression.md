@@ -1039,6 +1039,28 @@ python -m scripts.compare_bushing_context docs/physical_ai/isolated-bushing-415-
   artifacts/beta/complex-workcell-001/decoded.glb artifacts/beta/bushing-control-001/bushing-3-0_glb.low.glb
 ```
 
+### Comparing a revised isolated bushing with job 415
+
+To evaluate an isolated GLB from a revised optimizer, keep the original
+world frame and run the following command from the repository root.
+
+```sh
+python -m scripts.retest_isolated_bushing docs/physical_ai path/to/returned.glb
+```
+
+The report checks the source digest, identifies a byte-for-byte repeat
+of job 415 and measures two outcomes independently. The maximum tilt is
+taken over the original 16 inspection sites. The 19.96 mm pin requires
+positive radial clearance at each of the original three bore sections.
+A positive result here covers only those sections.
+
+Two controls establish the expected interpretation. Using the archived
+job 415 return reproduced both measured deltas as zero: its 3.215°
+tilt passed the 5° example criterion, but its −22.859 µm minimum radial
+clearance failed the pin check. Using the frozen source as the candidate
+passed both checks (0° and +16.958 µm). No revised service output was
+available for this comparison.
+
 ### Local controls at the service triangle counts
 
 Can an 814-triangle mesh retain the flat inspection annulus? Starting from

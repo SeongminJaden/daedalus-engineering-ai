@@ -713,6 +713,17 @@ def test_simultaneous_named_stroke_gearboxes_can_fail_after_both_parts_qualify(t
     assert not combo["passes"] and all(combo["drive_checks_pass"].values())
     assert combo["service_interval"]["max_payload_kg"] == pytest.approx(16.77592149)
     assert combo["service_interval"]["upper_witness"]["scenario"] == "stroke_end"
+    sized = compare_scenarios(cases,**opts,stroke_assembly_parts=pair,size_stroke_part_play=(b,.001))
+    sizing = sized["selected"]["required_com_travel"]["motor_holding"]["gearbox_assembly"]["play_sizing"]
+    assert sizing["status"] == "bracketed" and sizing["qualified_full_span_rad"] == pytest.approx(.000299926758)
+    assert sizing["excluded_full_span_rad"] - sizing["qualified_full_span_rad"] == pytest.approx(.001/2**14)
+    from projects.manipulator.wall_sizing import select_walls
+    for key, expected in (("qualified_full_span_rad",True),("excluded_full_span_rad",False)):
+        replay = select_walls(upper_walls_m=[.003],forearm_walls_m=[.003],target_kg=25.,limits_nm=[300]*6,
+                stress_limit_pa=30e6,tool_limit_m=.0008,elastic_play_spans=[(a,.001),(b,sizing[key])],
+                elastic_play_limit_m=.0008,wall_undersize_m=[.0001,.0001],payload_com_m=(.06,0,0),
+                waypoints={"extended":[0]*6})
+        assert (replay["selected"] is not None) == expected
     blocked = compare_scenarios(cases,**opts,stroke_assembly_parts=pair,require_stroke_assembly=True,
                                 export_directory=tmp_path/"blocked")
     assert blocked["common_count"] == 0 and blocked["selected"] is None and not (tmp_path/"blocked").exists()

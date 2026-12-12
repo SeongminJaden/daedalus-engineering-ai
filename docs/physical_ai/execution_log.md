@@ -7290,3 +7290,19 @@ With shoulder/elbow full play of 1.0/0.4 mrad, the 3/3 mm upper and forearm
 walls admitted 23.824914 kg across the required stroke. A 4/3 mm pair
 admitted 27.802831 kg and was selected for the 10–25 kg requirement.
 [Selection and export example](../../core/assembly/README.md#require-the-nominated-assembly-during-stock-selection).
+
+### WEB job 415 · offline comparison for a revised isolated export
+
+One command now checks a candidate against the archived tilt and bore-fit
+measurements without requiring the full workcell export. The prior return
+reproduced zero deltas for both metrics; the original source passed both
+criteria. Thirteen reports remained New without replies, with 43 credits.
+No revised export has been evaluated.
+[Command and reference outcomes](pai-2-compression.md#comparing-a-revised-isolated-bushing-with-job-415).
+
+### Robot design · specify elbow play from the service requirement
+
+With 3/3 mm walls and shoulder full play fixed at 1 mrad, the elbow
+full-play boundary lies between 0.299926758 and 0.299987793 mrad for a
+25 kg upper service load. Forward wall-sizing replays checked both sides.
+[Inverse play sizing](../../core/assembly/README.md#size-one-assembly-gearboxs-allowable-output-play).

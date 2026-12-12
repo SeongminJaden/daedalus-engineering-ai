@@ -314,7 +314,33 @@ def _stroke_play_interval(stock, options, start, end, replacements):
     return _common_service_interval(intervals, centers, options["service_payload_range_kg"])
 
 
-def _stroke_motor_screen(stock, options, start, end, drives, ratings, speeds, catalogs, parts, part_ratings, part_play, assembly, holding_headroom, speed_headroom):
+def _size_assembly_play(stock, options, start, end, spans, axis, ceiling, actual, drives_pass):
+    result = dict(joint=axis, search_ceiling_rad=ceiling, qualified_full_span_rad=None, excluded_full_span_rad=None)
+    if not drives_pass:
+        return dict(result, status="drive_check_failed")
+    def evaluate(width):
+        if width == spans[axis]:
+            return actual
+        return _stroke_play_interval(stock, options, start, end, spans | {axis:width})
+    upper = evaluate(ceiling)
+    if upper["requested_covered"]:
+        return dict(result, status="ceiling_qualified", qualified_full_span_rad=ceiling, qualified_interval=upper)
+    lower = evaluate(0.)
+    if not lower["requested_covered"]:
+        return dict(result, status="zero_play_insufficient", excluded_full_span_rad=0., excluded_interval=lower)
+    lo, hi = 0., ceiling
+    for _ in range(14):
+        mid = (lo+hi)/2
+        interval = evaluate(mid)
+        if interval["requested_covered"]:
+            lo, lower = mid, interval
+        else:
+            hi, upper = mid, interval
+    return dict(result, status="bracketed", qualified_full_span_rad=lo, excluded_full_span_rad=hi,
+                qualified_interval=lower, excluded_interval=upper)
+
+
+def _stroke_motor_screen(stock, options, start, end, drives, ratings, speeds, catalogs, parts, part_ratings, part_play, assembly, size_play, holding_headroom, speed_headroom):
     low, high = options["service_payload_range_kg"]
     gauges = dict(upper_walls_m=[stock["upper_wall_m"]], forearm_walls_m=[stock["forearm_wall_m"]])
     cases = {}
@@ -378,6 +404,10 @@ def _stroke_motor_screen(stock, options, start, end, drives, ratings, speeds, ca
                                                     or item["output_holding_passes"] is True)
         motors["gearbox_assembly"] = dict(parts=assembly, full_spans_rad=spans, drive_checks_pass=axes,
                 service_interval=combined, passes=all(axes.values()) and combined["requested_covered"])
+        if size_play is not None:
+            axis, ceiling = size_play
+            motors["gearbox_assembly"]["play_sizing"] = _size_assembly_play(
+                stock, options, start, end, spans, axis, ceiling, combined, all(axes.values()))
     motors.update(passes=all(m["passes"] for j,m in motors["joints"].items() if j in ratings),
                   service_payload_range_kg=[low,high], center_endpoints_tool_m=[start,end])
     return motors
@@ -412,7 +442,7 @@ def compare_scenarios(scenarios, *, export_directory=None, static_drives=None, m
                       motor_speed_checks=None, report_signed_drive_torques=False, shared_reduction_joints=None,
                       shared_reduction_candidates=None, catalog_holding_headroom=0., catalog_speed_headroom=0.,
                       catalog_backlash=None, catalog_backlash_limit_m=None, catalog_backlash_tcp_m=None,
-                      catalog_backlash_orientation_limit_rad=None, catalog_backlash_pointing=None, service_com_segment=None, service_com_hull=None, service_com_travel=None, compare_com_travel=False, min_com_travel_m=None, stroke_motor_hold=False, stroke_ratio_candidates=None, stroke_gearbox_parts=None, stroke_part_output_ratings=None, stroke_part_play=None, stroke_assembly_parts=None, require_stroke_assembly=False, **options):
+                      catalog_backlash_orientation_limit_rad=None, catalog_backlash_pointing=None, service_com_segment=None, service_com_hull=None, service_com_travel=None, compare_com_travel=False, min_com_travel_m=None, stroke_motor_hold=False, stroke_ratio_candidates=None, stroke_gearbox_parts=None, stroke_part_output_ratings=None, stroke_part_play=None, stroke_assembly_parts=None, require_stroke_assembly=False, size_stroke_part_play=None, **options):
     """Select one common geometry for a sequence of (name, tool-local XYZ) load cases."""
     if not 1 <= len(scenarios) <= 8:
         raise ValueError("Specify 1 to 8 named payload CoM scenarios")
@@ -460,6 +490,12 @@ def compare_scenarios(scenarios, *, export_directory=None, static_drives=None, m
             if joint in assembly or name not in part_play.get(joint,{}):
                 raise ValueError("Stroke assembly needs distinct joints and a named part with explicit play for each")
             assembly[joint] = name
+    if size_stroke_part_play is not None:
+        axis, ceiling = size_stroke_part_play
+        ceiling = float(ceiling)
+        if axis not in assembly or not 0 <= ceiling <= math.tau:
+            raise ValueError("Stroke play sizing needs a nominated assembly joint and a full-span ceiling in [0, 2π]")
+        size_stroke_part_play = (axis,ceiling)
     if require_stroke_assembly and not assembly:
         raise ValueError("Required stroke assembly needs an explicit set of nominated parts")
     if shared_reduction_joints is not None and (len(shared_reduction_joints) < 2
@@ -638,7 +674,7 @@ def compare_scenarios(scenarios, *, export_directory=None, static_drives=None, m
             gate["passes"] = gate["origin_covered"] and endpoint["covered"]
             if stroke_motor_hold:
                 gate["motor_holding"] = _stroke_motor_screen(stock, options, centers[origin_name],
-                                                            endpoint["center_tool_m"], drives, ratings, speeds, stroke_catalogs, parts, part_ratings, part_play, assembly,
+                                                            endpoint["center_tool_m"], drives, ratings, speeds, stroke_catalogs, parts, part_ratings, part_play, assembly, size_stroke_part_play,
                                                             catalog_holding_headroom, catalog_speed_headroom)
                 gate["passes"] &= gate["motor_holding"]["passes"]
             if require_stroke_assembly:
@@ -737,6 +773,8 @@ def parse_scenario_arguments(args):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     add_scenario_arguments(parser)
+    parser.add_argument("--size-stroke-part-play", nargs=2, metavar=("JOINT","MAX_RAD"),
+                        help="Bracket one assembly joint's allowable full play with other spans fixed")
     parser.add_argument("--require-stroke-assembly", action="store_true",
                         help="Require the nominated assembly as well as the configured baseline when selecting stock")
     parser.add_argument("--stroke-assembly-part", dest="stroke_assembly_parts", action="append", nargs=2,

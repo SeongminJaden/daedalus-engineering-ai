@@ -3818,3 +3818,23 @@ and `--export-selected` writes no bundle. A successful bundle records
 the nominated parts and the separate baseline and assembly stroke verdicts.
 The CAD geometry represents the selected arm stock; the gearbox record
 documents modeled specifications.
+
+#### Size one assembly gearbox's allowable output play
+
+In the 3 / 3 mm stock example with 1 mrad shoulder and elbow parts, add
+`--size-stroke-part-play j3_elbow .001`. This holds the shoulder play
+at 1 mrad and searches elbow full output spans up to 1 mrad for the 60 mm
+stroke and 10–25 kg payload range.
+
+An elbow full span of **0.299927 mrad** qualifies to **25.000607 kg**.
+At **0.299988 mrad** the upper capacity falls to **24.999890 kg**.
+For component specification, use the unrounded qualified value in
+`gearbox_assembly.play_sizing.qualified_full_span_rad` or round downward.
+The candidate gearbox's actual input specification remains unchanged.
+
+The continuous chord bound is monotone as the adjustable full span increases
+over the one-turn sizing domain. Fourteen bisections bracket the threshold
+for the modeled position budget; both bracket intervals retain their stroke
+and manufacturing witnesses. If the supplied ceiling qualifies it is
+returned directly. If zero play cannot qualify, or an assembly drive check
+fails independently of play, no qualifying play value is returned.
