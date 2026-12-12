@@ -235,6 +235,25 @@ Each vertical line joins measurements on the same exported roller. The
 shared source trace uses the same shaft axes. Regenerate the figure with
 `uv run scripts/plot_roller_support.py docs/physical_ai/workcell-web-400-roller-support.svg`.
 
+### Height steps between neighboring rollers at independent phases
+
+The roller with the largest individual excursion was number 22. A different
+pair, rollers 8 and 9, gave the largest difference between neighboring
+support heights. For the 300 mm contact width, the right roller could stand
+**0.4711 mm higher** than the left, or **0.4414 mm lower**. The largest
+absolute step in the source was 0.1712 mm across all 23 adjacent pairs.
+
+For each pair, subtract the left roller's lowest absolute support height
+from the right roller's highest to obtain the maximum step. Reverse the
+extrema for the minimum. Independent phases allow the two extrema to
+coincide. The 4,096-angle samples came within 0.0019 mm of every WEB
+bound. These are possible differences between two horizontal contact
+heights. A coupled shaft or a specified timing relation restricts which
+angles can coincide. No motion of a conveyed part was measured.
+
+Run `python -m scripts.measure_roller_neighbor_step docs/physical_ai/workcell-web-400-roller-width.json`.
+[Signed steps on all 23 pairs and source report digest](workcell-web-400-neighbor-step.json).
+
 ### Roller axle sections in WEB job 400
 
 The conveyor source has 24 rollers and 48 cylindrical pins joining their

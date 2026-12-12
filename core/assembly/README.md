@@ -4666,3 +4666,22 @@ quadratic load term for this single moving joint. These are instantaneous
 rigid-arm output torques, including an eccentric point payload. Motor
 rotor inertia, shaft capability, friction and thermal duty require
 separate drive data.
+
+#### Rate the joints across a full speed and acceleration range
+
+In the preceding 20 kg command, replace `--output-speed-rad-s 2` with
+`--size-speed-range -2 1 --size-acceleration-range -4 4`. At this fixed
+pose each signed joint output has the form `gravity + b × speed² + c × acceleration`.
+Its extreme values occur at corners of the rectangle in squared speed and
+signed acceleration. The squared-speed interval starts at zero whenever
+the requested signed range crosses zero.
+
+In `candidate.output_motion_rectangle`, the shoulder's peak is +152.33767 N·m
+at −2 rad/s and +4 rad/s². The wrist roll's largest absolute load occurs
+at **zero speed** and +4 rad/s², reaching −12.23966 N·m. With 10% reserve,
+shoulder and elbow require ratings of 169.26408 and 119.15951 N·m.
+Rerun with `--limits-nm 10 170 120 15 65 15` to pass all six outputs.
+The reported corners witness peak absolute demand. Other points can tie
+when a coefficient vanishes. The result covers the continuous speed and
+acceleration ranges at the specified pose, with only the elbow moving.
+Travel through other poses and motor shaft capability require separate checks.

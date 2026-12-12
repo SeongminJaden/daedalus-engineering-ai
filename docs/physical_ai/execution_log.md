@@ -7950,3 +7950,20 @@ The [conveyor figure](workcell-web-400-roller-support.svg) pairs the midspan
 and 300 mm follower results at each roller, using matched input digests and
 axes. The generated SVG was rendered and inspected. The WEB dashboard
 showed 13 New reports without replies and 43 credits.
+
+### 2026-12-12 · joint load extrema across a motion range and neighboring roller steps
+
+With the eccentric 20 kg load, elbow speed from −2 to +1 rad/s and
+acceleration from −4 to +4 rad/s², the maximum shoulder load occurred at
+−2 rad/s while the wrist-roll load peaked in magnitude at zero speed.
+Both occurred at +4 rad/s². At the specified pose, the 170 N·m shoulder
+and 120 N·m elbow ratings passed with the other four example ratings and
+10% reserve. Twenty-one focused tests passed.
+[Continuous-range reproduction](../../core/assembly/README.md#rate-the-joints-across-a-full-speed-and-acceleration-range).
+
+For independent roller phases and a 300 mm follower width, the largest
+absolute height step between neighboring rollers was 0.1712 mm in the
+source and 0.4711 mm on the WEB mesh, the latter from roller 8 to roller 9.
+Angular samples agreed with the continuous bounds to within 0.0019 mm.
+The WEB guide and refreshed dashboard showed no new response, 13 New
+reports and 43 credits. [Signed height differences](workcell-web-400-neighbor-step.json).

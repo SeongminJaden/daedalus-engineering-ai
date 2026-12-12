@@ -396,3 +396,38 @@ def test_combined_output_motion_matches_inverse_dynamics_plus_payload_path():
         assert not evaluate(2., math.nextafter(limit, direction))["all_output_ratings_pass"]
     with pytest.raises(ValueError, match="finite signed joint speed"):
         evaluate(math.inf, 4.)
+
+
+def test_motion_rectangle_zero_speed_reversal_witness_and_tied_signed_speeds():
+    from projects.manipulator.startup_torque import _output_motion_rectangle
+    # At both signed endpoints the first joint passes. The interior zero speed fails.
+    result = _output_motion_rectangle(["relieved", "loaded"], [10.,0.], [-2.,1.], [1.,0.],
+                                      [-2.,2.], [-1.,1.], [9.,4.], 0.)
+    relieved, loaded = result["joints"].values()
+    assert not result["all_output_ratings_pass"] and relieved["minimum_output_rating_nm"] == 11.
+    assert relieved["governing_corners"] == [dict(speed_rad_s=0.,acceleration_rad_s2=1.,output_nm=11.)]
+    assert loaded["passes"] and len(loaded["governing_corners"]) == 4
+    assert {r["speed_rad_s"] for r in loaded["governing_corners"]} == {-2., 2.}
+
+
+def test_stock_motion_rectangle_witnesses_replay_and_upgraded_ratings_cover_range():
+    kwargs = dict(payload_kg=20., payload_com_m=[.08,.04,.02], rating_reserve=.1,
+                  section_overrides={"forearm":Section(.07,.05,.003)})
+    q, joint = [0,.5,-1,.2,.5,.3], "j3_elbow"
+    def envelope(limits):
+        return startup_torque(q,joint,4.,speed_range_rad_s=[-2.,1.], acceleration_range_rad_s2=[-4.,4.],
+                              limits_nm=limits, **kwargs)["candidate"]["output_motion_rectangle"]
+    result = envelope([10,145,110,15,65,15])
+    assert not result["all_output_ratings_pass"]
+    rows = result["joints"]
+    assert rows["j4_wrist_roll"]["governing_corners"][0]["speed_rad_s"] == 0.
+    assert rows["j2_shoulder"]["minimum_output_rating_nm"] == pytest.approx(169.264076245)
+    for speed, alpha in {(c["speed_rad_s"],c["acceleration_rad_s2"]) for r in rows.values() for c in r["governing_corners"]}:
+        point = startup_torque(q,joint,alpha,output_speed_rad_s=speed,**kwargs)["candidate"]["output_motion"]["joints"]
+        for name,row in rows.items():
+            for c in row["governing_corners"]:
+                if (c["speed_rad_s"],c["acceleration_rad_s2"]) == (speed,alpha):
+                    assert point[name]["required_output_nm"] == c["output_nm"]
+    assert envelope([10,170,120,15,65,15])["all_output_ratings_pass"]
+    with pytest.raises(ValueError, match="rectangle"):
+        startup_torque(q,joint,4.,speed_range_rad_s=[2,-2], acceleration_range_rad_s2=[-4,4])

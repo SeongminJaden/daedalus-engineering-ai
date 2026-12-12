@@ -104,6 +104,34 @@ def _size_output_ratings(names, gravity, column, acceleration_range, reserve, ra
                 current_ratings_pass=None if ratings is None else all(row["passes"] for row in rows.values()))
 
 
+def _output_motion_rectangle(names, gravity, unit_velocity_load, column, speeds, accelerations, ratings, reserve):
+    low, high = speeds
+    nearest = 0. if low <= 0 <= high else min(abs(low), abs(high))
+    farthest = max(abs(low), abs(high))
+    corners = []
+    for magnitude in sorted({nearest, farthest}):
+        witnesses = [0.] if magnitude == 0 else sorted({v for v in (-magnitude, magnitude) if low <= v <= high})
+        for alpha in sorted(set(accelerations)):
+            corners.append((Fraction(magnitude)**2, Fraction(alpha), witnesses))
+    rows = {}
+    for i, name in enumerate(names):
+        loads = [Fraction(gravity[i]) + Fraction(unit_velocity_load[i])*square + Fraction(column[i])*alpha
+                 for square, alpha, _ in corners]
+        peak = max(abs(load) for load in loads)
+        minimum = minimum_holding_rating(peak, reserve)
+        witnesses = [dict(speed_rad_s=float(speed), acceleration_rad_s2=float(alpha), output_nm=float(load))
+                     for load, (_, alpha, speeds_at_corner) in zip(loads, corners, strict=True) if abs(load) == peak
+                     for speed in speeds_at_corner]
+        row = dict(minimum_output_nm=float(min(loads)), maximum_output_nm=float(max(loads)),
+                   minimum_output_rating_nm=minimum, governing_corners=witnesses)
+        if ratings is not None:
+            row.update(output_rating_headroom_nm=float(ratings[i])-minimum, passes=bool(ratings[i] >= minimum))
+        rows[name] = row
+    return dict(speed_range_rad_s=list(speeds), acceleration_range_rad_s2=list(accelerations),
+                reserve_fraction=reserve, joints=rows,
+                all_output_ratings_pass=None if ratings is None else all(row["passes"] for row in rows.values()))
+
+
 def _single_limit_upgrade(requirements, current):
     """Smallest upward change among ratios already meeting the other constraint."""
     if not requirements:
@@ -198,7 +226,7 @@ def _startup_motor_ratios(gravity, inertia, accelerations, ratios, rotor, reserv
 
 def startup_torque(pose_rad, joint, acceleration_rad_s2, *, payload_kg=0., payload_com_m=(0.,0.,0.), ratio=None, section_overrides=None, limits_nm=None,
                    acceleration_range_rad_s2=None, rating_reserve=0., motor_ratios=None, rotor_inertia_kg_m2=None,
-                   motor_rating_nm=None, motor_speed_check_rad_s=None, transmission=None, running_point=None, output_speed_rad_s=None):
+                   motor_rating_nm=None, motor_speed_check_rad_s=None, transmission=None, running_point=None, output_speed_rad_s=None, speed_range_rad_s=None):
     sections = starting_sections()
     arm = build_arm(sections)
     names = [j.name for j in arm.actuated_joints()]
@@ -219,6 +247,11 @@ def startup_torque(pose_rad, joint, acceleration_rad_s2, *, payload_kg=0., paylo
         span = np.asarray(acceleration_range_rad_s2, dtype=float)
         if span.shape != (2,) or not np.isfinite(span).all() or span[0] > span[1]:
             raise ValueError("Expected two finite acceleration endpoints in ascending order")
+    if speed_range_rad_s is not None:
+        speed_span = np.asarray(speed_range_rad_s, dtype=float)
+        if (acceleration_range_rad_s2 is None or speed_span.shape != (2,) or not np.isfinite(speed_span).all()
+                or speed_span[0] > speed_span[1]):
+            raise ValueError("Motion rectangle needs two ascending finite speeds and an acceleration range")
     if running_point is not None:
         if (ratio is None or len(running_point) != 2 or not all(math.isfinite(v) for v in running_point)
                 or running_point[0] == 0 or running_point[1] < 0):
@@ -279,7 +312,7 @@ def startup_torque(pose_rad, joint, acceleration_rad_s2, *, payload_kg=0., paylo
             result["accelerating_motor"] = _startup_motor_ratios(gravity[axis], column[axis], span,
                                                                  motor_ratios, rotor_inertia_kg_m2, rating_reserve,
                                                                  motor_rating_nm, motor_speed_check_rad_s, transmission)
-        if running_point is not None or output_speed_rad_s is not None:
+        if running_point is not None or output_speed_rad_s is not None or speed_range_rad_s is not None:
             unit_velocity = np.zeros_like(q)
             unit_velocity[axis] = 1.
             angular_axis = geometric_jacobian(design, q)[3:, axis]
@@ -289,6 +322,9 @@ def startup_torque(pose_rad, joint, acceleration_rad_s2, *, payload_kg=0., paylo
                          + payload_kg * jac.T @ unit_acceleration)
             # Centripetal reaction produces no moment about the sole rotating axis.
             unit_load[axis] = 0.
+        if speed_range_rad_s is not None:
+            result["output_motion_rectangle"] = _output_motion_rectangle(
+                names, gravity, unit_load, column, speed_span, span, ratings, rating_reserve)
         if output_speed_rad_s is not None:
             # Keep the affine coefficients exact through limit and endpoint comparisons.
             speed_square = Fraction(output_speed_rad_s)**2
@@ -381,6 +417,8 @@ if __name__ == "__main__":
     parser.add_argument("--motor-rating-nm", type=float, help="Available shaft torque rating for the startup case")
     parser.add_argument("--motor-speed-check-rad-s", type=float, nargs=2, metavar=("JOINT_REQUIRED","MOTOR_MAX"),
                         help="Independent joint speed requirement and motor speed cap, both magnitudes")
+    parser.add_argument("--size-speed-range", type=float, nargs=2, metavar=("MIN","MAX"),
+                        help="Size outputs over signed speeds and the supplied --size-acceleration-range at this pose")
     parser.add_argument("--output-speed-rad-s", type=float,
                         help="Evaluate six joint outputs at this signed speed and the supplied acceleration")
     parser.add_argument("--running-point", type=float, nargs=2, metavar=("SIGNED_JOINT_RAD_S","AVAILABLE_SHAFT_NM"),
@@ -392,7 +430,7 @@ if __name__ == "__main__":
                          payload_kg=args.payload_kg, payload_com_m=args.payload_com_m, ratio=args.ratio,
                          acceleration_range_rad_s2=args.size_acceleration_range, rating_reserve=args.rating_reserve,
                          motor_ratios=args.motor_ratios, rotor_inertia_kg_m2=args.rotor_inertia_kg_m2,
-                         motor_rating_nm=args.motor_rating_nm, motor_speed_check_rad_s=args.motor_speed_check_rad_s, transmission=args.startup_transmission, running_point=args.running_point, output_speed_rad_s=args.output_speed_rad_s, limits_nm=args.limits_nm, section_overrides=_parse_sections(args.compare_section)),
+                         motor_rating_nm=args.motor_rating_nm, motor_speed_check_rad_s=args.motor_speed_check_rad_s, transmission=args.startup_transmission, running_point=args.running_point, output_speed_rad_s=args.output_speed_rad_s, speed_range_rad_s=args.size_speed_range, limits_nm=args.limits_nm, section_overrides=_parse_sections(args.compare_section)),
                          indent=2, allow_nan=False))
     except (ValueError, OverflowError) as exc:
         parser.error(str(exc))
