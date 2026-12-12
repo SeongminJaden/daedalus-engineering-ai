@@ -160,3 +160,26 @@ def test_sized_output_ratings_cover_signed_range_with_reserve_and_reject_undersi
     assert report["joints"]["j1_base_yaw"]["governing_accelerations_rad_s2"] == [-4.,4.]
     with pytest.raises(ValueError, match="ascending"):
         startup_torque(pose,"j3_elbow",4.,acceleration_range_rad_s2=[2.,-2.])
+
+
+def test_motor_ratio_sweep_includes_signed_rotor_and_load_torque_at_same_acceleration():
+    q = [0,.5,-1,.2,.5,.3]
+    joint = "j3_elbow"
+    options = dict(payload_kg=20.,payload_com_m=(.08,.04,.02),section_overrides={"forearm":Section(.07,.05,.003)})
+    def sweep(rotor):
+        return startup_torque(q,joint,4.,**options,acceleration_range_rad_s2=(-4.,4.),rating_reserve=.1,
+                              rotor_inertia_kg_m2=rotor,motor_ratios=[100.,35.,55.])["candidate"]["accelerating_motor"]
+    result = sweep(.008)
+    assert result["lowest_peak_ratios"] == [55.] and sweep(0.)["lowest_peak_ratios"] == [100.]
+    driven = {alpha:startup_torque(q,joint,alpha,**options)["candidate"]["joints"][joint]["required_output_nm"]
+              for alpha in (-4.,4.)}
+    for row in result["candidates"]:
+        ratio = row["ratio"]
+        for endpoint in row["endpoints"]:
+            alpha = endpoint["acceleration_rad_s2"]
+            assert endpoint["motor_nm"] == pytest.approx(driven[alpha]/ratio + .008*ratio*alpha)
+        assert row["minimum_motor_rating_nm"] == pytest.approx(row["peak_motor_nm"]/.9)
+    best = result["candidates"][1]
+    assert best["endpoints"][0]["output_nm"] > 0 and best["endpoints"][0]["motor_nm"] < 0
+    with pytest.raises(ValueError,match="Motor ratio"):
+        startup_torque(q,joint,4.,**options,motor_ratios=[55.],rotor_inertia_kg_m2=-.008)

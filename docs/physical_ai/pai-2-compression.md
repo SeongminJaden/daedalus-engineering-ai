@@ -293,6 +293,14 @@ The calculation uses only the three archived sections and rigid translation.
 Run `python -m scripts.measure_axle_axis_reserve artifacts/beta/complex-workcell-001/workcell_glb.low.glb`
 for the [witness, limits and input digest](workcell-web-400-axle-axis-uncertainty.json).
 
+![Minimum to maximum radius of each surviving axle profile. All four nominal ranges exceed the band. The recentered roller 23 range fits.](workcell-web-400-axle-registration.svg)
+
+The first four rows cover the three inspection stations on the nominal
+axes. The last row covers the central 3 mm continuously at roller 23's
+shifted axis. The narrow clearance visible on this row is quantified below.
+Regenerate the figure from the two archived measurement records with
+`uv run --script scripts/plot_axle_registration.py docs/physical_ai/workcell-web-400-axle-registration.svg`.
+
 ### Radial limits between the three axle stations
 
 At the saved roller-23 axis we clipped each local export triangle to the

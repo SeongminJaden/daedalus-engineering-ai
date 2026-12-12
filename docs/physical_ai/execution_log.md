@@ -7827,3 +7827,18 @@ the archived axis. Both radial extrema occurred at end sections. A separate
 31-section replay reproduced both values within 0.00000001 mm. The guide
 and issue dashboard were checked: 13 New reports, no replies, 43 credits.
 [Continuous-span measurements](pai-2-compression.md#radial-limits-between-the-three-axle-stations).
+
+### 2026-12-12 · motor ratio with rotor inertia and axle inspection figure
+
+At 20 kg with the eccentric 3 mm forearm and a motor-shaft rotor inertia
+of 0.008 kg·m², the 55:1 option required the lowest peak shaft torque
+among 35:1, 55:1 and 100:1. The modeled peak was 3.709883 N·m.
+Nine focused tests passed, including a reversal of the ratio ranking when
+rotor inertia is omitted. [Drive example](../../core/assembly/README.md#compare-elbow-gear-ratios-including-rotor-acceleration).
+
+The [axle inspection figure](workcell-web-400-axle-registration.svg)
+compares the four surviving nominal radial ranges and roller 23's
+recentered continuous-span measurement. Its input reports were matched
+by export digest, and the SVG was rendered for inspection. The WEB guide
+and dashboard were checked. All 13 reports remained New without replies,
+with 43 credits and no duplicate job.

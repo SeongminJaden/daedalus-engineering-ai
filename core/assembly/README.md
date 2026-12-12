@@ -4491,3 +4491,25 @@ qualifies all six axes with 10% unused rated torque throughout −4 to +4 rad/s�
 The `candidate.output_rating_sizing` record includes both signed endpoint
 torques and any tied governing endpoints. This is output-side sizing for a
 single instantaneous pose; continuous duty and motor speed are separate checks.
+
+#### Compare elbow gear ratios including rotor acceleration
+
+Add `--motor-ratios 35 55 100 --rotor-inertia-kg-m2 .008` to the 20 kg
+eccentric, −4 to +4 rad/s² startup rating command. The example rotor
+inertia is specified at the motor shaft. For each positive ratio N, motor
+torque at the accelerating joint is the signed sum
+τ_motor = τ_output / N + J_rotor N α. The other five joints retain their
+rigid-arm output torque reports. This local motor model assumes an ideal
+gear, zero initial speed and a fixed rotor axis relative to its housing.
+Gear inertia, losses and moving rotor-housing coupling are excluded.
+
+| Ratio | Referred load at +4 | Rotor torque at +4 | Peak absolute motor torque | Minimum rating with 10% reserve (rounded up) |
+| --- | ---: | ---: | ---: | ---: |
+| 35:1 | 3.064102 N·m | 1.120000 N·m | 4.184102 N·m | 4.650 N·m |
+| 55:1 | 1.949883 N·m | 1.760000 N·m | 3.709883 N·m | 4.123 N·m |
+| 100:1 | 1.072436 N·m | 3.200000 N·m | 4.272436 N·m | 4.748 N·m |
+
+For the 3 mm forearm, **55:1** has the lowest peak among these three. At
+−4 rad/s² its 1.323327 N·m referred output load combines with −1.760000
+N·m of rotor torque for **−0.436673 N·m** at the shaft. Speed capability,
+continuous duty and torque-speed ratings require a separate motion case.
