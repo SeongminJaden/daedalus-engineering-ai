@@ -346,3 +346,36 @@ def test_shared_ratio_unbounded_speed_and_tied_lower_limits():
     row = dict(minimum_abs_ratio=4.,maximum_abs_ratio=None)
     result = _shared_reduction({"a":row,"b":row},["a","b"])
     assert result["feasible"] and result["upper_limiting_joints"] == [] and result["lower_limiting_joints"] == ["a","b"]
+
+
+def test_discrete_shared_reductions_replay_at_both_bounds_without_picking_one():
+    a,b = "j2_shoulder","j3_elbow"
+    opts = dict(upper_walls_m=[.0012],forearm_walls_m=[.0012],stress_limit_pa=21e6,tool_limit_m=.001,
+                limits_nm=[50,180,121.55,50,60,50],target_kg=21.,waypoints={"extended":[0]*6},
+                static_drives=[(a,-52.,.8),(b,52.,.8)],motor_standstill_ratings=[(a,4.),(b,3.)],
+                motor_speed_checks=[(a,1.,70.),(b,2.,110.)],shared_reduction_joints=[a,b])
+    cases = [("center",[0,0,0])]
+    probe = compare_scenarios(cases,**opts)["selected"]["shared_reduction_interval"]
+    lo,hi = probe["minimum_abs_ratio"],probe["maximum_abs_ratio"]
+    ratios = [hi,52.,lo,hi,math.nextafter(hi,math.inf),math.nextafter(lo,0.)]
+    span = compare_scenarios(cases,**opts,shared_reduction_candidates=ratios)["selected"]["shared_reduction_interval"]
+    assert span["catalog_abs_ratios"] == sorted(set(ratios)) and span["viable_abs_ratios"] == [lo,52.,hi]
+    from fractions import Fraction
+    raw = compare_scenarios(cases,**opts)["selected"]["minimum_reductions"]
+    for ratio in span["catalog_abs_ratios"]:
+        exact_torque_ok = all(Fraction(raw[j]["required_joint_nm"]) <= Fraction(ratio)*Fraction(.8)*rating
+                              for j,rating in ((a,4),(b,3)))
+        assert (ratio in span["viable_abs_ratios"]) == (exact_torque_ok and 2*ratio <= 110.)
+    for ratio in span["viable_abs_ratios"]:
+        replay = compare_scenarios(cases,**(opts | {"static_drives":[(a,-ratio,.8),(b,ratio,.8)]}))
+        assert replay["selected"] is not None
+
+
+@pytest.mark.parametrize("catalog",[[],[-52.],[.99],[math.inf],[math.nan],[True]])
+def test_shared_ratio_catalog_requires_finite_reduction_magnitudes(catalog):
+    with pytest.raises(ValueError,match="catalog"):
+        compare_scenarios(CASES,**OPTIONS,shared_reduction_candidates=catalog,
+                          shared_reduction_joints=["j2_shoulder","j3_elbow"],
+                          static_drives=[("j2_shoulder",52.,.8),("j3_elbow",52.,.8)],
+                          motor_standstill_ratings=[("j2_shoulder",4.),("j3_elbow",3.)],
+                          motor_speed_checks=[("j2_shoulder",1.,70.),("j3_elbow",2.,110.)])

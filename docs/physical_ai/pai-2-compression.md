@@ -1200,3 +1200,33 @@ projection to within 0.000001 µm on all five meshes.
 Append `--seat-depth-mm 0.5 0.75 1 2 5 10 40` to the fixed-axis command.
 The [measurement record](bushing-web-415-seating.json) includes a limiting
 surface point and diameter for each depth.
+
+### Seating depth with lateral registration error
+
+The previous seating test assumed exact alignment. Here the axis may lie
+anywhere in a disk of radius 0.100 mm around the nominal XZ position. The
+pin remains vertical and its axis stays fixed throughout each insertion.
+The union of admissible 19.96 mm pin cross sections is a concentric disk
+of radius 10.08 mm. Sweeping that disk brackets the earliest contact
+over all admissible placements. At each upper bound we shifted the
+original 9.98 mm radius pin toward the limiting surface point and
+recomputed the distance to verify contact at an admissible placement.
+
+| Geometry | Earliest contact below the source face, mm (bounds rounded outward) |
+| --- | ---: |
+| Source | 0.9164 to 0.9171 |
+| Local 814 triangles | 0.8711 to 0.8719 |
+| Local 2,638 triangles | 0.9072 to 0.9079 |
+| Workcell export, job 400 | 0.4636 to 0.4644 |
+| Isolated export, job 415 | 0.8829 to 0.8837 |
+
+At 0.50 mm engagement the centered pin clears every mesh. With the
+specified registration error, four meshes still clear at every placement;
+the workcell export admits a placement that hits the pin before it seats.
+This measures geometric sensitivity to a prescribed registration tolerance.
+No robot positioning instrument or physical bushing was used.
+
+Append `--registration` to the fixed-axis command. Subtract the 3 mm
+approach from the [travel brackets](bushing-web-415-registration-depth.json)
+to obtain engagement below the source face. Each record includes the
+witness axis offset and the replayed radial margin.

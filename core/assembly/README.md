@@ -3180,3 +3180,15 @@ A shared magnitude of **52** satisfies both independent checks.
 Reducing the elbow motor speed ceiling to 100 rad/s lowers the upper bound
 to 50 and empties the intersection. The sign of the installed transmission
 can differ by axis. Loaded torque at speed requires a separate motion screen.
+
+#### Discrete common reduction magnitudes
+
+Add `--shared-reduction-candidates 56 55 52 51 52` to the preceding command
+before the pipe. For each wall pair, `shared_reduction_interval.viable_abs_ratios`
+lists every supplied magnitude that meets the torque and speed bounds on the
+named axes. Both bounds are inclusive; the output is sorted and
+deduplicated. The 21 kg example returns **[52, 55]**. A ratio of 51 falls
+below the shoulder holding requirement, and 56 exceeds the elbow speed limit.
+A viable interval may contain no listed candidate, in which case the list
+is empty. The candidate list is diagnostic and does not replace the configured
+ratios or select a preferred catalog item.

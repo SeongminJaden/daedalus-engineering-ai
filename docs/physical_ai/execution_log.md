@@ -6807,3 +6807,19 @@ ratio met both checks. Lowering the elbow motor speed ceiling from 110 to
 100 rad/s removed the feasible interval. Loaded motion requires a separate
 torque-speed model.
 [Inputs and CLI reproduction](../../core/assembly/README.md#one-reduction-magnitude-across-multiple-axes).
+
+### WEB jobs 400 and 415 · registration tolerance during shallow insertion
+
+For a fixed pin axis anywhere within 0.10 mm of nominal, the first possible
+contact occurred at 0.4636 to 0.4644 mm engagement on the workcell export,
+0.8829 to 0.8837 mm on the isolated export, and 0.9164 to 0.9171 mm on
+the source. An explicit allowed offset reproduced contact on each mesh.
+Thirteen reports remained New without replies, with 43 credits available.
+Existing exports supplied this control. [Method and data](pai-2-compression.md#seating-depth-with-lateral-registration-error).
+
+### Robot design · screen discrete common reductions
+
+The 21 kg example admitted shared magnitudes of 52 and 55. A candidate
+of 51 failed the shoulder holding bound and 56 failed the elbow speed
+bound. The report returns all viable catalog values for each wall pair.
+[Executable example](../../core/assembly/README.md#discrete-common-reduction-magnitudes).

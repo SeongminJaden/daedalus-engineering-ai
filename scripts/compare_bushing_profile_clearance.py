@@ -15,7 +15,26 @@ from scripts.measure_workcell_depth import face_clearance
 from scripts.select_clearance_mesh import minimum_radius
 
 
-def compare(source, mixed, isolated, *, recenter=False, full_depth=False, entry=False, seat_depths_mm=()):
+def registration_entry(triangles, center, radius_mm, error_mm):
+    # The union of all allowed pin cross sections is a disk of radius R + error.
+    top, bottom = .790, .747
+    travel = entry_bracket(triangles, center, radius_mm + error_mm, top, bottom)
+    result = dict(earliest_contact_travel_mm=travel)
+    if travel is None:
+        return result
+    tip_y = top - travel[1] / 1000
+    hit = face_clearance(triangles, center, tip_y, top)
+    toward = np.asarray(hit["witness_xyz_m"])[[0, 2]] - center
+    distance = np.linalg.norm(toward)
+    offset = toward * (min(error_mm / 1000, distance) / distance) if distance else toward
+    replay = face_clearance(triangles, center + offset, tip_y, top)
+    result.update(witness_axis_offset_xz_mm=(1000 * offset).tolist(),
+                  witness_radial_margin_um=1000 * (replay["radius_mm"] - radius_mm))
+    return result
+
+
+def compare(source, mixed, isolated, *, recenter=False, full_depth=False, entry=False,
+            seat_depths_mm=(), registration=False):
     if any(not np.isfinite(d) or not 0 < d <= 40 for d in seat_depths_mm):
         raise ValueError("Seat depth must be positive and at most 40 mm")
     digest = hashlib.sha256(source.read_bytes()).hexdigest()
@@ -36,6 +55,8 @@ def compare(source, mixed, isolated, *, recenter=False, full_depth=False, entry=
             raise ValueError(f"Could not resolve two closed contours for {label}")
         rows[label] = dict(triangles=len(mesh.faces), bore_radius_mm_by_y_m=radii,
                            minimum_sampled_clearance_um=(min(radii.values())-pin_radius_mm)*1000)
+        if registration:
+            rows[label]["registration"] = registration_entry(mesh.triangles, center, pin_radius_mm, .1)
         if seat_depths_mm:
             # Use the source upper face as the common assembly datum on every export.
             rows[label]["seats"] = []
@@ -77,6 +98,8 @@ def compare(source, mixed, isolated, *, recenter=False, full_depth=False, entry=
                 translated_radius_mm = 1000*minimum_radius(projected-np.asarray(offset)/1000)
                 rows[label]["full_depth_at_section_witness_clearance_um"] = 1000*(translated_radius_mm-pin_radius_mm)
     protocol = {"travel_y_m": [.790, .747]} if entry else {}
+    if registration:
+        protocol.update(axis_error_radius_mm=.1, travel_y_m=[.790, .747], seat_datum_y_m=.787)
     if seat_depths_mm:
         protocol.update(seat_datum_y_m=.787, approach_start_y_m=.790)
     return dict(**protocol, sha256={p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in (source, mixed, isolated)},
@@ -91,5 +114,6 @@ if __name__ == "__main__":
     parser.add_argument("--full-depth", action="store_true", help="Measure the cylinder against all projected mesh faces")
     parser.add_argument("--entry", action="store_true", help="Bracket first contact on descent from Y=0.790 m")
     parser.add_argument("--seat-depth-mm", type=float, nargs="+", default=(), help="Insertion depths from the source upper face")
+    parser.add_argument("--registration", action="store_true", help="Bracket earliest contact over a 0.1 mm radial axis error disk")
     args = parser.parse_args()
-    print(json.dumps(compare(args.source, args.mixed, args.isolated, recenter=args.recenter, full_depth=args.full_depth, entry=args.entry, seat_depths_mm=args.seat_depth_mm), indent=2))
+    print(json.dumps(compare(args.source, args.mixed, args.isolated, recenter=args.recenter, full_depth=args.full_depth, entry=args.entry, seat_depths_mm=args.seat_depth_mm, registration=args.registration), indent=2))

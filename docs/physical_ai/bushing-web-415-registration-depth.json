@@ -1,0 +1,120 @@
+{
+  "axis_error_radius_mm": 0.1,
+  "travel_y_m": [
+    0.79,
+    0.747
+  ],
+  "seat_datum_y_m": 0.787,
+  "sha256": {
+    "isolated-bushing-415-source.glb": "6545ebe344f24aa4ec8674245e9aa051c92cdf354dd0d0783d65c48933ab528c",
+    "decoded.glb": "37e6db59740c0376ad0824230ffd6ae00113530ef4f37d8edb8c2a03b02629cb",
+    "bushing-3-0_glb.low.glb": "f414247eaa6b58f8415fde64ed9ca04a45fd71b4906f7d2bf777d34f67de7ebb"
+  },
+  "pin_diameter_mm": 19.96,
+  "axis_xz_m": [
+    0.8,
+    -0.55
+  ],
+  "results": {
+    "source": {
+      "triangles": 3072,
+      "bore_radius_mm_by_y_m": {
+        "0.749": 9.996957879139975,
+        "0.766": 9.996957879139993,
+        "0.784": 9.996957879139982
+      },
+      "minimum_sampled_clearance_um": 16.957879139974708,
+      "registration": {
+        "earliest_contact_travel_mm": [
+          3.9164276123046915,
+          3.917083740234379
+        ],
+        "witness_axis_offset_xz_mm": [
+          0.012240548346081776,
+          0.09924801749247808
+        ],
+        "witness_radial_margin_um": -0.16113640164228116
+      }
+    },
+    "profile_814": {
+      "triangles": 814,
+      "bore_radius_mm_by_y_m": {
+        "0.749": 9.95182521387722,
+        "0.766": 9.95182521387728,
+        "0.784": 9.951825213877237
+      },
+      "minimum_sampled_clearance_um": -28.174786122781015,
+      "registration": {
+        "earliest_contact_travel_mm": [
+          3.8711547851562536,
+          3.871810913085941
+        ],
+        "witness_axis_offset_xz_mm": [
+          0.03368852773515159,
+          0.09415457025040222
+        ],
+        "witness_radial_margin_um": -0.6109985700231135
+      }
+    },
+    "profile_2638": {
+      "triangles": 2638,
+      "bore_radius_mm_by_y_m": {
+        "0.749": 9.987927729102282,
+        "0.766": 9.98792772910227,
+        "0.784": 9.987927729102331
+      },
+      "minimum_sampled_clearance_um": 7.927729102268799,
+      "registration": {
+        "earliest_contact_travel_mm": [
+          3.907241821289065,
+          3.9078979492187527
+        ],
+        "witness_axis_offset_xz_mm": [
+          -0.019507654484233174,
+          0.09807880207528932
+        ],
+        "witness_radial_margin_um": -0.09095560989713647
+      }
+    },
+    "job_400": {
+      "triangles": 814,
+      "bore_radius_mm_by_y_m": {
+        "0.749": 9.776064251928984,
+        "0.766": 9.81275183647544,
+        "0.784": 9.742474008669754
+      },
+      "minimum_sampled_clearance_um": -237.5259913302461,
+      "registration": {
+        "earliest_contact_travel_mm": [
+          3.463699340820316,
+          3.4643554687500036
+        ],
+        "witness_axis_offset_xz_mm": [
+          0.001713155516938004,
+          0.09998532441400981
+        ],
+        "witness_radial_margin_um": -1.0790160405740323
+      }
+    },
+    "job_415": {
+      "triangles": 2638,
+      "bore_radius_mm_by_y_m": {
+        "0.749": 9.963383404909308,
+        "0.766": 9.963383404909308,
+        "0.784": 9.957140991427806
+      },
+      "minimum_sampled_clearance_um": -22.85900857219403,
+      "registration": {
+        "earliest_contact_travel_mm": [
+          3.882965087890628,
+          3.883621215820316
+        ],
+        "witness_axis_offset_xz_mm": [
+          0.0936329177569191,
+          0.03511234415880006
+        ],
+        "witness_radial_margin_um": -0.11500809307563031
+      }
+    }
+  }
+}
