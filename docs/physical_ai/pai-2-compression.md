@@ -829,6 +829,30 @@ to the first-surface replay command for the [matched ray heights](workcell-web-4
 Both mesh hashes are checked. The camera ranges identify simulated ray
 placements from the local restoration. Neither WEB export supplied those poses.
 
+### Does a floor return verify that the ray traversed its intended bore?
+
+For the source mesh, a ray that reaches the bin floor inside the convex
+outer flange of the intended bushing must have passed through its bore.
+A ray reaching the same floor outside that flange bypassed the target.
+We computed the outer footprint from the world-space source vertices and
+classified only rays whose first hit was the expected bin. This geometric
+check assumes the continuous annular walls of this fixture.
+
+| Camera range | Expected floor returns | Through intended bore | Outside intended flange |
+| --- | ---: | ---: | ---: |
+| Nominal centers | 36 | 36 | 0 |
+| 250 mm | 36 | 36 | 0 |
+| 500 mm | 18 | 18 | 0 |
+| 667 mm | 36 | 36 | 0 |
+| 1,000 mm | 21 | 6 | 15 |
+
+At 1 m a depth check accepting the expected floor would accept 21 targets;
+only six of those rays actually traversed the intended bore. The ray for
+`bushing-0-1` missed its center by 41.70 mm and still returned the expected
+floor height. These results concern zero-width rays in the locally restored
+marker replay, with no contact or insertion model. Append `--check-floor-rays`
+to the first-surface command for the [individual paths](marker-web-402-floor-paths.csv).
+
 ### Datum resolution for a shared four-bin insertion
 
 Can the same calibration offset be entered at finite resolution? We held

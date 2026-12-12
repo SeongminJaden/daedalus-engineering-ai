@@ -7674,3 +7674,20 @@ The nominal floor rays changed by +0.008166 mm. The previous source-only
 results reproduced byte-for-byte. The WEB guide and dashboard were checked:
 13 New reports, no replies, 43 credits and no new submission.
 [Matched surfaces](pai-2-compression.md#holding-the-inspection-rays-fixed-across-workcell-exports).
+
+### 2026-12-12 · forearm qualification over payload and floor-return ambiguity
+
+The 3 mm forearm passed the paired change limits at 20 kg. With the
+10–35 kg service interval and the absolute limits specified in the
+[reproduction](../../core/assembly/README.md#apply-the-change-budget-over-the-service-payload-interval),
+its maximum stress increase reached 2.248578 MPa at 35 kg. The 2 MPa
+budget selected the 4 mm stock. Three targeted tests checked the
+paired limits, interior stress maxima and conservative bending bounds.
+
+At 1 m, 15 of the 21 rays that returned the expected source floor passed
+outside their intended bushing flange in the local marker-restoration
+control. Six traversed their intended bore. Independent radial offsets
+agreed with every classified floor ray at all four comparable ranges,
+and the original first-surface table replayed byte-for-byte. The WEB
+dashboard showed 13 New reports, no replies and 43 credits. No new upload.
+[Per-ray geometry](pai-2-compression.md#does-a-floor-return-verify-that-the-ray-traversed-its-intended-bore).

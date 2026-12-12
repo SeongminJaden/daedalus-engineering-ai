@@ -8,6 +8,7 @@ from pathlib import Path
 
 import numpy as np
 import trimesh
+from scipy.spatial import ConvexHull
 
 from scripts.marker_range_control import planar_change, transfer_change
 from scripts.measure_roller_visibility import first_hits
@@ -34,7 +35,10 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("workcell", type=Path)
     parser.add_argument("--candidate-views", type=Path)
-    parser.add_argument("--compare-export", type=Path,
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--check-floor-rays", action="store_true",
+                      help="Locate floor returns inside or outside each intended source bushing footprint")
+    mode.add_argument("--compare-export", type=Path,
                         help="Compare first surfaces at identical rays on the archived job 400 export")
     args = parser.parse_args()
     archive = Path(__file__).resolve().parents[1] / "docs/physical_ai"
@@ -60,6 +64,24 @@ if __name__ == "__main__":
     heights, owners = observe(scene, np.vstack(positions))
     heights, owners = heights.reshape(-1, len(sites)), owners.reshape(-1, len(sites))
     writer = csv.writer(sys.stdout, lineterminator="\n")
+    if args.check_floor_rays:
+        writer.writerow(("registration_width_px", "target", "first_surface", "axis_offset_mm",
+                         "inside_target_outer_footprint", "floor_path"))
+        for j, site in enumerate(sites):
+            transform, geometry = scene.graph[site]
+            mesh = scene.geometry[geometry].copy().apply_transform(transform)
+            # These source bushings have a convex circular outer flange.
+            planes = ConvexHull(mesh.vertices[:, [0, 2]]).equations
+            for i, width in enumerate(["nominal", *widths]):
+                point = positions[i][j]
+                inside = np.max(planes[:, :2] @ point + planes[:, 2]) <= 1e-10
+                surface = owners[i, j] or "miss"
+                path = ""
+                if surface == owners[0, j] and surface.startswith("bin-"):
+                    path = "target_bore" if inside else "outside_target"
+                writer.writerow((width, site, surface, f"{1000*np.linalg.norm(point-nominal[j]):.6f}",
+                                 int(inside), path))
+        sys.exit(0)
     if args.compare_export:
         digest = hashlib.sha256(args.compare_export.read_bytes()).hexdigest()
         if digest != hashes["mesh_sha256"]["decoded.glb"]:

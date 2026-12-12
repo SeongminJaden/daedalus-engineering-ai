@@ -4285,3 +4285,29 @@ extended forearm root's −y/−z corner; the global absolute baseline peak
 can occur on another link. Each point's `paired_increase_checks` records
 its witnesses. If extra payload or manufacturing undersize is specified,
 the same budgets apply separately at each evaluated load and wall endpoint.
+
+#### Apply the change budget over the service payload interval
+
+To qualify the 3 mm forearm over **10–35 kg**, use the previous selector
+command with `--service-payload-range-kg 10 35 --elastic-play-span j2_shoulder 0
+--elastic-play-limit-m .001`. Set the absolute limits to
+`--stress-limit-pa 20000000 --tool-limit-m .001 --limits-nm 500 500 500 500 500 500`
+to isolate the paired change decision. Keep the 20 kg design point and the
+2 MPa / 0.040 mm increase limits.
+
+The 3 mm forearm passes at 20 kg. At 35 kg its forearm stress magnitude
+increases by **2.248578 MPa** and its tool bending increases by
+**0.039799 mm**. The stress criterion excludes it; **4 mm** is the lightest
+eligible candidate in this catalog. Each stock's
+`service_payload_range.paired_increase_check` reports the result at its
+specified load center, sampled poses and discrete wall endpoints.
+
+Root stress comparisons include both service masses and every interior
+zero of the baseline signed corner stress. These sites give the exact
+maximum of the piecewise-linear increase in stress magnitude. For bending,
+the norm of the candidate-minus-reference displacement vector bounds the
+increase in their magnitudes. The vector is affine in payload mass, so the
+maximum of this conservative bound occurs at an endpoint. An observed
+exceedance and an inconclusive bending bound both exclude the stock and
+have distinct status values. The existing absolute-load payload interval
+retains its separate scope.

@@ -1386,3 +1386,42 @@ def test_paired_increase_budget_selects_middle_forearm_gauge():
         assert result["selected"] is None
     with pytest.raises(ValueError, match="Paired increase"):
         select_walls(**options, paired_increase_limits=(2e6, float("nan")))
+
+
+def test_paired_service_window_disqualifies_3mm_only_at_higher_service_load():
+    options = dict(upper_walls_m=[.004], forearm_walls_m=[.003,.004], target_kg=20.,
+                   stress_limit_pa=20e6, tool_limit_m=.001, limits_nm=[500]*6,
+                   paired_increase_limits=(2e6,40e-6), elastic_play_spans=[("j2_shoulder",0.)],
+                   elastic_play_limit_m=.001)
+    assert select_walls(**options)["selected"]["forearm_wall_m"] == .003
+    report = select_walls(**options, service_payload_range_kg=[10.,35.])
+    assert report["selected"]["forearm_wall_m"] == .004
+    thinner = report["candidates"][0]
+    assert all(v["passes"] for v in thinner["paired_increase_checks"].values())
+    window = thinner["service_payload_range"]["paired_increase_check"]
+    assert window["status"] == "witnessed_exceedance"
+    assert window["root_stress_maximum"]["payload_kg"] == 35.
+    assert window["root_stress_maximum"]["increase_pa"] == pytest.approx(2248577.520113)
+    assert window["bending_upper_bound"]["bound_m"] == pytest.approx(39.799252e-6)
+
+
+def test_paired_service_bounds_find_interior_stress_and_distinguish_uncertain_bending():
+    from projects.manipulator.wall_sizing import _paired_service_bounds
+
+    def design(stress, vector):
+        return dict(root_corner_stresses_pa={"pose":{"forearm":{"corner":stress}}},
+                    tool_bending={"poses":{"pose":{"total_world_m":vector}}})
+    low = dict(baseline=design(-2,[1,0,0]), candidate=design(1,[0,1,0]))
+    high = dict(baseline=design(2,[-1,0,0]), candidate=design(1,[0,1,0]))
+    points = {"forearm_reduced":(low,high)}
+    stress = _paired_service_bounds(points,[2.,6.],[.5,3.])
+    assert stress["status"] == "witnessed_exceedance"
+    assert stress["root_stress_maximum"]["payload_kg"] == 4.
+    assert stress["root_stress_maximum"]["increase_pa"] == 1.
+    bending = _paired_service_bounds(points,[2.,6.],[1.1,.5])
+    assert bending["status"] == "inconclusive_bending_bound"
+    assert bending["bending_observed"]["increase_m"] == 0.
+    assert bending["bending_upper_bound"]["bound_m"] == pytest.approx(2**.5)
+    singleton = _paired_service_bounds({"nominal":(low, low)}, [2.,2.], [1.1,.5])
+    assert singleton["status"] == "within_limits"
+    assert singleton["bending_upper_bound"]["bound_m"] == 0.

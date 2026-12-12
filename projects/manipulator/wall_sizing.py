@@ -523,6 +523,45 @@ def _service_range_check(span, low, high):
     return dict(passes=not uncovered, requested_kg=[low,high], uncovered=uncovered)
 
 
+def _paired_service_bounds(samples, masses, limits):
+    stress = bending = observed = None
+    for endpoint, (low, high) in samples.items():
+        for pose, links in low["baseline"]["root_corner_stresses_pa"].items():
+            for link, corners in links.items():
+                for corner, a in corners.items():
+                    b = high["baseline"]["root_corner_stresses_pa"][pose][link][corner]
+                    c = low["candidate"]["root_corner_stresses_pa"][pose][link][corner]
+                    d = high["candidate"]["root_corner_stresses_pa"][pose][link][corner]
+                    # Split at the baseline zero. On either side the difference is convex.
+                    sites = [0., 1.]
+                    if min(a,b) < 0 < max(a,b):
+                        sites.append(a / (a-b))
+                    for t in sites:
+                        delta = abs((1-t)*c+t*d) - abs((1-t)*a+t*b)
+                        if stress is None or delta > stress["increase_pa"]:
+                            stress = dict(endpoint=endpoint, pose=pose, link=link, corner=corner,
+                                          payload_kg=(1-t)*masses[0]+t*masses[1], increase_pa=delta)
+            base, alt = ([np.asarray(sample[design]["tool_bending"]["poses"][pose]["total_world_m"])
+                          for sample in (low, high)] for design in ("baseline","candidate"))
+            # Reverse triangle inequality bounds the difference of magnitudes.
+            # The vector difference is affine, so its norm peaks at an endpoint.
+            for mass, ref, cand in zip(masses, base, alt):
+                delta = math.hypot(*cand) - math.hypot(*ref)
+                bound = delta if masses[0] == masses[1] else math.hypot(*(cand-ref))
+                if bending is None or bound > bending["bound_m"]:
+                    bending = dict(endpoint=endpoint, pose=pose, payload_kg=mass, bound_m=bound)
+                if observed is None or delta > observed["increase_m"]:
+                    observed = dict(endpoint=endpoint, pose=pose, payload_kg=mass, increase_m=delta)
+    if stress["increase_pa"] > limits[0] or observed["increase_m"] > limits[1]:
+        status = "witnessed_exceedance"
+    elif bending["bound_m"] > limits[1]:
+        status = "inconclusive_bending_bound"
+    else:
+        status = "within_limits"
+    return dict(status=status, passes=status == "within_limits", root_stress_maximum=stress,
+                bending_upper_bound=bending, bending_observed=observed)
+
+
 def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, limits_nm, *,
                  target_kg=SPEC.payload_kg, tool_mass_kg=0., tool_com_m=(0., 0., 0.), payload_com_m=(0., 0., 0.), waypoints=None,
                  wall_undersize_m=(0., 0.), joint_stiffness_nm_rad=None, tool_rotation_limit_rad=None, beam_axial_limit_m=None, beam_axial_capacity=False, capacity_root_stress=False, capacity_torsional_shear=False, capacity_von_mises=False, capacity_column=False, capacity_plate=False,
@@ -934,6 +973,20 @@ def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, 
         if service_payload_range_kg is not None:
             span = row["wall_endpoint_elastic_play_payload_interval"]
             gate = _service_range_check(span, *service_payload_range_kg)
+            if paired_increase_limits is not None:
+                samples = {}
+                for name, point in row.get("endpoints", {"nominal":row}).items():
+                    overrides = {link:replace(sections[link], wall_thickness_m=point[key])
+                                 for link,key in (("upper_arm","upper_wall_m"),("forearm","forearm_wall_m"))}
+                    ends = {mass:screen(limits_nm, target_kg=mass, tool_mass_kg=tool_mass_kg, tool_com_m=tool_com_m,
+                                        payload_com_m=payload_com_m, waypoints=waypoints, section_overrides=overrides,
+                                        report_root_corners=True) for mass in dict.fromkeys(service_payload_range_kg)}
+                    samples[name] = [ends[mass] for mass in service_payload_range_kg]
+                paired = _paired_service_bounds(samples, service_payload_range_kg, paired_increase_limits)
+                gate["paired_increase_check"] = paired
+                if not paired["passes"]:
+                    gate["passes"] = False
+                    gate["uncovered"].append(dict(side="paired_increase", reason=paired["status"]))
             row["service_payload_range"] = gate
             row["passes"] = row["passes"] and gate["passes"]
         if link_mass_budget_kg is not None:
