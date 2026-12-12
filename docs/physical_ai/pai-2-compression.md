@@ -320,6 +320,13 @@ orientation a real platen takes at the transition.
 Run `python -m scripts.measure_rotated_platen artifacts/beta/complex-workcell-001 docs/physical_ai/workcell-web-400-roller-synchrony.json`.
 [Per-roller gaps, pitch and supporting contact span](workcell-web-400-rotated-platen.json).
 
+![Clearance at each of three rollers across three loaded platen placements, comparing source and optimized geometry](workcell-web-400-platen-contact.svg)
+
+Each cell reports the minimum vertical gap in millimetres. “Contact”
+denotes a computed gap within 0.0000001 mm of zero. The left panel
+retains the small positive source gap above roller 20. Rebuild with
+`uv run scripts/plot_platen_contact.py docs/physical_ai/workcell-web-400-rotated-platen.json docs/physical_ai/workcell-web-400-platen-contact.svg`.
+
 ### Roller axle sections in WEB job 400
 
 The conveyor source has 24 rollers and 48 cylindrical pins joining their

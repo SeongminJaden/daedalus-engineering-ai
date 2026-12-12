@@ -603,3 +603,29 @@ def test_forearm_gauge_selection_filters_motion_and_gravity_then_minimizes_mass(
     assert select([.003,.004])["selected"] is None
     with pytest.raises(ValueError,match="distinct"):
         select([.003,.003])
+
+
+def test_gauge_deviations_qualify_actual_geometries_and_preserve_nominal_ranking():
+    def evaluate(walls, deviations):
+        return startup_torque([0,.5,-1,.2,.5,.3],"j3_elbow",4.,payload_kg=20.,payload_com_m=[.08,.04,.02],
+                              additional_poses={"extended":[0]*6,"folded":[0,.7,-1.4,0,.7,0]},interior_samples=3,
+                              acceleration_range_rad_s2=[-4,4],speed_range_rad_s=[-2,1],limits_nm=[10,182,130,15,66,15],
+                              rating_reserve=.1,forearm_stress_limit_pa=7e6,tool_bending_limit_m=.0003,
+                              forearm_walls_m=walls,forearm_wall_deviations_m=deviations)["forearm_gauge_selection"]
+    narrow = evaluate([.0035,.004],[(.0035,-.0002,.0002),(.004,-.0002,.0002)])
+    winner = narrow["selected"]
+    assert winner["wall_m"] == .0035 and winner["nominal_eligible"]
+    lo, hi = winner["endpoints"].values()
+    assert lo["forearm_mass_kg"] < winner["forearm_mass_kg"] < hi["forearm_mass_kg"]
+    assert lo["gravity_checks"]["tool_origin_bending"]["peak_m"] == pytest.approx(.00029709547)
+    assert not narrow["options"][1]["endpoints"]["maximum"]["eligible"]
+    wide = evaluate([.0035],[(.0035,-.0003,.0002)])
+    assert wide["selected"] is None and wide["options"][0]["nominal_eligible"]
+    failed = wide["options"][0]["endpoints"]["minimum"]
+    direct = evaluate([failed["wall_m"]],None)["options"][0]
+    assert failed == direct
+    assert not failed["gravity_checks"]["tool_origin_bending"]["passes"]
+    with pytest.raises(ValueError,match="ordered"):
+        evaluate([.0035],[(.0035,.0001,-.0001)])
+    with pytest.raises(ValueError,match="positive"):
+        evaluate([.0035],[(.0035,-.004,0.)])

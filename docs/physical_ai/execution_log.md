@@ -8080,3 +8080,18 @@ regressions passed. [Gauge comparison](../../core/assembly/README.md#select-a-fo
 The project homepage now connects the WEB platen contact result to the
 archived mesh experiment and reproduction instructions. The refreshed
 dashboard showed 13 New reports, no replies and 43 credits.
+
+### 2026-12-12 · specified wall deviations and platen contact map
+
+The nominal 3.5 mm forearm and its two illustrative 3.3 and 3.7 mm
+endpoints passed the nine-pose 20 kg screen. At 3.3 mm the tool-origin
+bending margin was 2.905 µm against the 300 µm ceiling. At 3.2 mm the
+tool exceeded the ceiling by 0.315 µm. These are discrete uniform-wall
+cases. Thirty-one focused regressions passed.
+[Wall deviation example](../../core/assembly/README.md#evaluate-specified-forearm-wall-deviations).
+
+A [contact map](workcell-web-400-platen-contact.svg) now shows which
+rollers supported the loaded platen at three X placements on each mesh.
+All 18 cell labels were checked against the recorded contact results.
+The WEB guide and refreshed dashboard showed 13 New reports without
+replies and 43 credits.

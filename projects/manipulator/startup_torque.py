@@ -281,7 +281,7 @@ def _startup_motor_ratios(gravity, inertia, accelerations, ratios, rotor, reserv
 def startup_torque(pose_rad, joint, acceleration_rad_s2, *, payload_kg=0., payload_com_m=(0.,0.,0.), ratio=None, section_overrides=None, limits_nm=None,
                    acceleration_range_rad_s2=None, rating_reserve=0., motor_ratios=None, rotor_inertia_kg_m2=None,
                    motor_rating_nm=None, motor_speed_check_rad_s=None, transmission=None, running_point=None, output_speed_rad_s=None, speed_range_rad_s=None, additional_poses=None, interior_samples=0, gravity_structure=False,
-                   forearm_stress_limit_pa=None, tool_bending_limit_m=None, forearm_walls_m=None):
+                   forearm_stress_limit_pa=None, tool_bending_limit_m=None, forearm_walls_m=None, forearm_wall_deviations_m=None):
     for label, limit in (("Forearm stress", forearm_stress_limit_pa), ("Tool bending", tool_bending_limit_m)):
         if limit is not None and (not math.isfinite(limit) or limit < 0):
             raise ValueError(f"{label} limit must be finite and nonnegative")
@@ -300,6 +300,17 @@ def startup_torque(pose_rad, joint, acceleration_rad_s2, *, payload_kg=0., paylo
             section = Section(template.outer_height_m, template.outer_width_m, wall)
             _section_changes(sections, {"forearm":section})
             gauge_sections[wall] = section
+    deviations = {}
+    for entry in forearm_wall_deviations_m or ():
+        if len(entry) != 3:
+            raise ValueError("Wall deviation needs nominal gauge and signed minimum and maximum deviations")
+        wall, low, high = entry
+        if wall not in gauge_sections or wall in deviations or not all(math.isfinite(v) for v in entry) or low > high:
+            raise ValueError("Wall deviations need distinct catalog gauges and finite ordered deviations")
+        deviations[wall] = (low, high)
+        for offset in (low, high):
+            actual = Section(template.outer_height_m, template.outer_width_m, wall + offset)
+            _section_changes(sections, {"forearm":actual})
     arm = build_arm(sections)
     names = [j.name for j in arm.actuated_joints()]
     q = np.asarray(pose_rad, dtype=float)
@@ -534,7 +545,11 @@ def startup_torque(pose_rad, joint, acceleration_rad_s2, *, payload_kg=0., paylo
     if gauge_sections:
         stock = sections | (section_overrides or {})
         options = []
-        for wall, section in gauge_sections.items():
+        cache = {}
+        def assess_wall(wall):
+            if wall in cache:
+                return cache[wall]
+            section = Section(template.outer_height_m, template.outer_width_m, wall)
             dimensions = stock | {"forearm":section}
             design = build_arm(dimensions)
             if dimensions == sections:
@@ -549,8 +564,18 @@ def startup_torque(pose_rad, joint, acceleration_rad_s2, *, payload_kg=0., paylo
             output_failures = {j:sizing["joints"][j] for j in sizing["joints_requiring_upgrade"]}
             gravity_checks = evaluation["static_gravity_structure"]["limit_checks"]
             eligible = not output_failures and all(check["passes"] for check in gravity_checks.values())
-            options.append(dict(wall_m=wall, forearm_mass_kg=design.link("forearm").mass_kg(density),
-                                eligible=eligible, output_failures=output_failures, gravity_checks=gravity_checks))
+            cache[wall] = dict(wall_m=wall, forearm_mass_kg=design.link("forearm").mass_kg(density),
+                               eligible=eligible, output_failures=output_failures, gravity_checks=gravity_checks)
+            return cache[wall]
+
+        for wall in gauge_sections:
+            option = dict(assess_wall(wall))
+            if wall in deviations:
+                low, high = deviations[wall]
+                endpoints = {key:assess_wall(wall + offset) for key,offset in (("minimum",low),("maximum",high))}
+                option.update(nominal_eligible=option["eligible"], signed_deviations_m=[low,high],
+                              endpoints=endpoints, eligible=option["eligible"] and all(r["eligible"] for r in endpoints.values()))
+            options.append(option)
         selected = min((row for row in options if row["eligible"]), key=lambda row:row["forearm_mass_kg"], default=None)
         report["forearm_gauge_selection"] = dict(selected=selected, options=options)
     return report
@@ -559,6 +584,9 @@ def startup_torque(pose_rad, joint, acceleration_rad_s2, *, payload_kg=0., paylo
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--pose-rad", type=float, nargs=6, required=True)
+    parser.add_argument("--forearm-wall-deviation-m", type=float, nargs=3, action="append",
+                        metavar=("NOMINAL","MIN_DELTA","MAX_DELTA"),
+                        help="Also evaluate a catalog gauge at two signed offsets from nominal in metres; repeat per gauge")
     parser.add_argument("--forearm-walls-m", nargs="+", type=float,
                         help="Select the lightest eligible forearm from explicit wall thicknesses at fixed outer dimensions")
     parser.add_argument("--forearm-stress-limit-pa", type=float, help="Maximum gravity-only forearm root normal stress magnitude, Pa")
@@ -597,7 +625,7 @@ if __name__ == "__main__":
         print(json.dumps(startup_torque(args.pose_rad, args.joint, args.acceleration_rad_s2,
                          payload_kg=args.payload_kg, payload_com_m=args.payload_com_m, ratio=args.ratio,
                          additional_poses=load_waypoints(args.additional_poses) if args.additional_poses else None, interior_samples=args.interior_samples, gravity_structure=args.gravity_structure,
-                         forearm_stress_limit_pa=args.forearm_stress_limit_pa, tool_bending_limit_m=args.tool_bending_limit_m, forearm_walls_m=args.forearm_walls_m,
+                         forearm_stress_limit_pa=args.forearm_stress_limit_pa, tool_bending_limit_m=args.tool_bending_limit_m, forearm_walls_m=args.forearm_walls_m, forearm_wall_deviations_m=args.forearm_wall_deviation_m,
                          acceleration_range_rad_s2=args.size_acceleration_range, rating_reserve=args.rating_reserve,
                          motor_ratios=args.motor_ratios, rotor_inertia_kg_m2=args.rotor_inertia_kg_m2,
                          motor_rating_nm=args.motor_rating_nm, motor_speed_check_rad_s=args.motor_speed_check_rad_s, transmission=args.startup_transmission, running_point=args.running_point, output_speed_rad_s=args.output_speed_rad_s, speed_range_rad_s=args.size_speed_range, limits_nm=args.limits_nm, section_overrides=_parse_sections(args.compare_section)),

@@ -4828,3 +4828,26 @@ and displacement headroom with their respective pose witnesses. The load
 model and pose sampling assumptions are the same as in the preceding
 checks. Actual stock availability and other structural requirements enter
 through separate checks.
+
+#### Evaluate specified forearm wall deviations
+
+For the preceding gauge comparison, append
+`--forearm-wall-deviation-m .0035 -.0002 .0002 --forearm-wall-deviation-m .004 -.0002 .0002`.
+Each triple gives the nominal gauge and signed minimum and maximum offsets
+in metres. Gauges without offsets retain their nominal-only checks.
+The solver rebuilds each actual section, recomputes its mass and repeats
+the same joint output and static gravity checks at all nine configurations.
+Selection minimizes nominal forearm mass among options whose nominal
+geometry and both specified endpoints pass.
+
+The 3.5 mm gauge passes at the illustrative endpoints **3.3 and 3.7 mm**. At
+3.3 mm the forearm weighs 0.33065 kg, root stress is 6.80617 MPa and
+tool bending is 297.09547 µm, leaving 2.90453 µm of displacement headroom.
+At 3.7 mm it weighs 0.36811 kg and tool bending falls to 285.99624 µm.
+The 4 mm gauge passes at 3.8 mm but exceeds the shoulder output rating
+at 4.2 mm. Widening only the 3.5 mm gauge's minimum offset to −0.0003 m
+eliminates the last eligible option. At 3.2 mm the 300 µm bending limit
+is exceeded by 0.31532 µm in the extended pose, while stress still passes.
+The result evaluates these discrete thicknesses. It does not establish
+a bound for every intermediate thickness or account for local wall variation
+along a tube.
