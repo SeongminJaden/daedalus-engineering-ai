@@ -10,7 +10,7 @@ import xml.etree.ElementTree as ET
 import numpy as np
 
 from core.assembly.kinematics import forward_kinematics
-from core.assembly.urdf import assembly_to_urdf
+from core.assembly.urdf import UNMODELLED_LIMIT, assembly_to_urdf
 from core.materials import get_material
 from geometry.cad_export.assembly import export_assembly_step
 from geometry.cad_export.hollow_rect import export_step, import_step
@@ -86,6 +86,7 @@ def _check_tool_kinematics(urdf, arm, poses):
         return values
 
     chain = []
+    travel = {}
     parent = "base"
     joints = list(arm.ordered_joints())
     for name, child, kind in [(j.name,j.child,"revolute") for j in joints] + [("tool_fixed","tool","fixed")]:
@@ -96,6 +97,21 @@ def _check_tool_kinematics(urdf, arm, poses):
         if (joint.get("type") != kind or joint.find("parent") is None or joint.find("child") is None or
                 joint.find("parent").get("link") != parent or joint.find("child").get("link") != child):
             raise ValueError(f"URDF chain differs at {name}")
+        if kind == "revolute":
+            limits = joint.findall("limit")
+            if len(limits) != 1:
+                raise ValueError(f"Expected one URDF limit element at {name}")
+            design_joint = joints[len(chain)]
+            expected = dict(lower=design_joint.lower_limit, upper=design_joint.upper_limit,
+                            effort=UNMODELLED_LIMIT, velocity=UNMODELLED_LIMIT)
+            for attribute, target in expected.items():
+                try:
+                    value = float(limits[0].get(attribute, ""))
+                except ValueError as exc:
+                    raise ValueError(f"Missing or invalid URDF limit {attribute} at {name}") from exc
+                if value != target:
+                    raise ValueError(f"URDF limit {attribute} differs at {name}: {value} vs {target}")
+            travel[name] = dict(lower_rad=expected["lower"], upper_rad=expected["upper"])
         origin = joint.find("origin")
         rotation = Rotation.from_euler("xyz", vector(origin, "rpy"))
         axis = None if kind == "fixed" else vector(joint.find("axis"), "xyz")
@@ -124,7 +140,9 @@ def _check_tool_kinematics(urdf, arm, poses):
     if peak_m > 1e-9 or peak_rad > 1e-9:
         raise ValueError(f"URDF tool kinematics mismatch: {peak_m:g} m at {pos_pose}, {peak_rad:g} rad at {rot_pose}")
     return dict(pose_count=len(poses), max_position_error_m=peak_m, position_witness=pos_pose,
-                max_orientation_error_rad=peak_rad, orientation_witness=rot_pose)
+                max_orientation_error_rad=peak_rad, orientation_witness=rot_pose, joint_travel_rad=travel,
+                urdf_effort_velocity=dict(role="unmodelled_placeholder", effort_nm=UNMODELLED_LIMIT,
+                                          velocity_rad_s=UNMODELLED_LIMIT))
 
 
 def audit_stock_inertia(directory):

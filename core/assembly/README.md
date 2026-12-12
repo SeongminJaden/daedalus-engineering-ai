@@ -4890,3 +4890,19 @@ The largest orientation difference was 2.65 × 10⁻¹⁶ rad at the folded
 pose. The `tool_kinematics` record includes both maxima and their pose
 names. This comparison concerns the rigid tool frame at the specified
 angles. Physical calibration and elastic deflection are separate measurements.
+
+#### Verify exported travel limits
+
+The same selected-stock audit checks both travel endpoints on each named
+revolute joint against the arm model. In the 3.5 mm example all six have
+a design range of −3.14 to +3.14 rad. Changing only the exported elbow
+lower limit to −3.13 rad causes the audit to fail even if every sampled
+pose remains inside the edited range. `tool_kinematics.joint_travel_rad`
+lists the verified endpoints for each joint. The endpoints describe design travel. Hardware stops require measurement.
+
+URDF requires effort and velocity fields on each revolute joint. This
+export writes 10⁹ in each as an explicit unmodelled placeholder. The
+audit identifies their role and verifies both fields. The 182 N·m
+shoulder output rating and the −2 to +1 rad/s elbow motion range used
+in this example are recorded separately in `motion_gauge_qualification`.
+Use that qualification record when interpreting the 20 kg design check.

@@ -363,3 +363,32 @@ def test_archived_inertia_audit_reads_actual_files_and_declared_tube_geometry(tm
     doc.write(urdf_path)
     with pytest.raises(ValueError, match="centroidal ixx"):
         audit_stock_inertia(directory)
+
+
+def test_revolute_travel_and_placeholder_metadata_are_audited_independently():
+    from core.assembly.urdf import UNMODELLED_LIMIT, assembly_to_urdf
+    from core.materials import get_material
+    from projects.manipulator.arm import build_arm
+    from projects.manipulator.wall_export import _check_tool_kinematics
+
+    arm = build_arm()
+    xml = assembly_to_urdf(arm, get_material(arm.material_id).density_kg_m3,envelopes=True)
+    report = _check_tool_kinematics(ET.fromstring(xml), arm, {"primary":[0]*6})
+    assert report["joint_travel_rad"] == {j.name:dict(lower_rad=j.lower_limit,upper_rad=j.upper_limit)
+                                         for j in arm.actuated_joints()}
+    assert report["urdf_effort_velocity"] == dict(role="unmodelled_placeholder",effort_nm=UNMODELLED_LIMIT,
+                                                 velocity_rad_s=UNMODELLED_LIMIT)
+    for attribute, replacement in (("lower", "-3.13"), ("upper", None), ("effort","182"), ("velocity","2")):
+        root = ET.fromstring(xml)
+        limit = root.find("./joint[@name='j3_elbow']/limit")
+        if replacement is None:
+            del limit.attrib[attribute]
+        else:
+            limit.set(attribute,replacement)
+        with pytest.raises(ValueError,match=f"{attribute}.*j3_elbow"):
+            _check_tool_kinematics(root,arm,{"primary":[0]*6})
+    root = ET.fromstring(xml)
+    joint = root.find("./joint[@name='j2_shoulder']")
+    joint.remove(joint.find("limit"))
+    with pytest.raises(ValueError,match="limit element at j2_shoulder"):
+        _check_tool_kinematics(root,arm,{"primary":[0]*6})

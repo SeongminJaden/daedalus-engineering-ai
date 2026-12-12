@@ -8126,3 +8126,16 @@ gap was 0.000035744 mm, with zero gaps on the two outer rollers. The
 [public source replay](pai-2-compression.md#which-rollers-support-a-platen-at-the-maximum-drop-orientation)
 requires no service submission. The dashboard showed 13 New reports
 without replies and 43 credits.
+
+### 2026-12-12 · Joint travel in the exported 20 kg arm
+
+Reading the saved 3.5 mm forearm bundle reproduced the design travel of
+−3.14 to +3.14 rad on all six revolute joints. An edited elbow lower
+limit of −3.13 rad now fails the audit even when the sampled poses fit
+inside the reduced range. The report identifies the exported effort and
+velocity placeholders separately from the load-case qualification.
+[Travel verification](../../core/assembly/README.md#verify-exported-travel-limits).
+
+The WEB guide and dashboard were checked again. All 13 reports were
+marked New with no replies shown. No job was submitted. The balance
+remained 43 credits.
