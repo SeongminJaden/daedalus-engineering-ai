@@ -7057,3 +7057,20 @@ replies and 43 credits. [Results](pai-2-compression.md#reference-selection-with-
 Above the required 25 kg upper load, the 3/2 mm walls provide 2.923565 kg
 of modeled headroom. Increasing the forearm to 3 mm adds 97.192 g link
 mass and increases headroom by 4.611085 kg.
+
+### WEB job 400 · off-midpoint feasibility at bushing-3-4
+
+The final target cannot meet both face limits and robust insertion
+clearance under any entry translation for the nine measured tray
+directions. Five directions failed the relaxed datum test; the other
+four had negative continuous clearance upper bounds. The closest
+unresolved coarse case was excluded at 1 µm grid spacing. Thirteen
+reports remained New without replies and 43 credits were available.
+[Coverage argument and records](pai-2-compression.md#can-the-final-bore-be-recovered-by-an-off-midpoint-entry).
+
+### Robot design · common service interval across load centers
+
+Moving the payload center 80 mm forward reduced the 3/2 mm pair's upper
+limit from 27.923565 to 23.365203 kg. Only the 3/3 mm stock covered the
+10–25 kg service interval in both specified cases; its common upper
+limit was 27.398479 kg. [Reproduction](../../core/assembly/README.md#one-payload-service-window-across-named-centers-of-mass).

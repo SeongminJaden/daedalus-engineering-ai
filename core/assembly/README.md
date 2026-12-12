@@ -3512,3 +3512,21 @@ extra payload denotes an unbounded upper interval within the modeled
 criteria. The reported headroom uses the same torque, normal stress and
 displacement criteria as the service interval. Other target/reserve checks
 apply at their stated load cases.
+
+#### One payload service window across named centers of mass
+
+Run the preceding 10–25 kg service-range command with
+`python -m projects.manipulator.payload_scenarios` and append
+`--scenario centered 0 0 0 --scenario forward .08 0 0`. Each candidate
+must cover the whole interval at both specified payload centers. The
+candidate report includes each center's interval and their intersection
+in `common_service_interval`, with the governing center, pose, wall
+endpoint and physical constraint at each finite boundary.
+
+For the 3 / 2 mm pair, moving the load 80 mm forward lowers the upper
+limit from **27.923565 kg** to **23.365203 kg**, excluding the required
+25 kg load. The 3 / 3 mm stock qualifies in both cases. Its common interval
+is **0 to 27.398479 kg**; the centered case alone allows 32.534650 kg.
+The common upper witness is the forward load at full extension with
+both walls reduced to 2.9 mm, governed by combined elastic and gearbox
+play displacement. The calculation checks the listed centers discretely.

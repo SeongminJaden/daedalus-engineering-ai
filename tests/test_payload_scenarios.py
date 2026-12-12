@@ -478,3 +478,31 @@ def test_shared_reduction_catalog_joint_play_at_extended_tool_origin():
     assert uncertain["viable_abs_ratios"] == []
     with pytest.raises(ValueError, match="Missing catalog backlash"):
         compare_scenarios([("center",[0,0,0])], **opts, catalog_backlash=spans[:-1], catalog_backlash_limit_m=.0008)
+
+
+def test_service_window_intersection_selects_common_stock_across_payload_centers():
+    opts = dict(upper_walls_m=[.003],forearm_walls_m=[.002,.003],target_kg=20.,limits_nm=[300]*6,
+                stress_limit_pa=30e6,tool_limit_m=.0008,elastic_play_spans=[("j2_shoulder",.001)],
+                elastic_play_limit_m=.0008,wall_undersize_m=[.0001,.0001],
+                service_payload_range_kg=[10.,25.],waypoints={"extended":[0]*6})
+    r = compare_scenarios([("centered",[0,0,0]),("forward",[.08,0,0])],**opts)
+    assert r["common_count"] == 1 and r["selected"]["forearm_wall_m"] == .003
+    thin, thick = r["candidates"]
+    assert thin["service_intervals_by_scenario"]["centered"]["max_payload_kg"] == pytest.approx(27.92356525)
+    assert not thin["common_service_interval"]["requested_covered"] and set(thin["failed_scenarios"]) == {"forward"}
+    span = thick["common_service_interval"]
+    assert span["requested_covered"] and span["max_payload_kg"] == pytest.approx(27.39847873)
+    w = span["upper_witness"]
+    assert (w["scenario"],w["pose"],w["endpoint"],w["constraint"]) == ("forward","extended","both_reduced","elastic_backlash")
+    assert "service_payload_headroom_frontier" not in r["scope"]
+
+
+def test_disjoint_service_intervals_preserve_conflicting_scenario_witnesses():
+    from projects.manipulator.payload_scenarios import _common_service_interval
+    def span(lo,hi):
+        return dict(feasible=True,min_payload_kg=lo,max_payload_kg=hi,
+                    lower_witness={"payload_kg":lo}, upper_witness={"payload_kg":hi} if hi is not None else None)
+    result = _common_service_interval({"a":span(5,None),"b":span(0,4)}, {"a":[0,0,0],"b":[1,0,0]},[3,4])
+    assert not result["feasible"] and not result["requested_covered"]
+    assert result["min_payload_kg"] is None and result["max_payload_kg"] is None
+    assert result["lower_witness"]["scenario"] == "a" and result["upper_witness"]["scenario"] == "b"

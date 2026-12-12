@@ -1,0 +1,93 @@
+{
+  "job": 400,
+  "target": "bushing-3-4",
+  "ring_sha256": "ff1d9daac3ff1800f5530ee8beacb6be42126421373bcbed8457bce5372db720",
+  "depth_mm": 41,
+  "datum_limit_um": 80,
+  "position_error_um": 25,
+  "max_od_mm": 19.21,
+  "grid_extent_um": 55,
+  "trials": [
+    {
+      "reference": "bushing-3-0",
+      "grid_spacing_um": 5,
+      "within_face_bound": 22,
+      "passing": 0,
+      "relaxed_cells": 42,
+      "clearance_upper_um": -23.645106934329434,
+      "best": null
+    },
+    {
+      "reference": "bushing-3-1",
+      "grid_spacing_um": 1,
+      "within_face_bound": 3211,
+      "passing": 0,
+      "relaxed_cells": 3370,
+      "clearance_upper_um": -1.2011089061590128,
+      "best": null
+    },
+    {
+      "reference": "bushing-3-2",
+      "grid_spacing_um": 5,
+      "within_face_bound": 0,
+      "passing": 0,
+      "relaxed_cells": 0,
+      "clearance_upper_um": null,
+      "best": null
+    },
+    {
+      "reference": "bushing-3-3",
+      "grid_spacing_um": 5,
+      "within_face_bound": 0,
+      "passing": 0,
+      "relaxed_cells": 0,
+      "clearance_upper_um": null,
+      "best": null
+    },
+    {
+      "reference": "bushing-3-4",
+      "grid_spacing_um": 5,
+      "within_face_bound": 0,
+      "passing": 0,
+      "relaxed_cells": 0,
+      "clearance_upper_um": null,
+      "best": null
+    },
+    {
+      "reference": "bushing-3-5",
+      "grid_spacing_um": 5,
+      "within_face_bound": 65,
+      "passing": 0,
+      "relaxed_cells": 95,
+      "clearance_upper_um": -2.183024558305562,
+      "best": null
+    },
+    {
+      "reference": "bushing-3-6",
+      "grid_spacing_um": 5,
+      "within_face_bound": 29,
+      "passing": 0,
+      "relaxed_cells": 52,
+      "clearance_upper_um": -18.07496401398491,
+      "best": null
+    },
+    {
+      "reference": "bushing-3-7",
+      "grid_spacing_um": 5,
+      "within_face_bound": 0,
+      "passing": 0,
+      "relaxed_cells": 0,
+      "clearance_upper_um": null,
+      "best": null
+    },
+    {
+      "reference": "bushing-3-8",
+      "grid_spacing_um": 5,
+      "within_face_bound": 0,
+      "passing": 0,
+      "relaxed_cells": 0,
+      "clearance_upper_um": null,
+      "best": null
+    }
+  ]
+}

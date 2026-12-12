@@ -1628,3 +1628,28 @@ at that location. Reference choices were evaluated on this saved export.
 Append `--all-references` to the midpoint command to reproduce the
 [324 reference–target trials](workcell-web-400-midpoint-references.json).
 All 36 trials using the earlier references reproduced the archived record.
+
+### Can the final bore be recovered by an off-midpoint entry?
+
+At bushing-3-4 we allowed the entry center to move continuously in XZ
+and retained the nine measured tray directions, 19.210 mm maximum pin OD,
+25 µm transverse error and 80 µm radial datum at both faces. None of the
+nine directions admits a translation meeting all requirements on both meshes.
+
+To bound the unsampled offsets, enclose the admissible entry disk in a
+±55 µm square. For each grid cell let h be its half diagonal. Discard a
+cell if the greater nominal face error at its center plus 25 µm exceeds
+80 µm + h. No point in that cell can pass, since a translation changes
+each nominal error by at most its length. In the retained cells the smaller
+of the two mesh clearances at the center plus h bounds clearance throughout
+the cell. The swept radius includes both maximum OD and transverse error.
+
+Five directions had no admissible cells even in the relaxed face test.
+For references 0, 5 and 6 the clearance upper bounds were −23.65, −2.18
+and −18.07 µm respectively. Reference 1 was unresolved on a 5 µm grid;
+a 1 µm grid gave an upper bound of −1.20 µm. This excludes translation
+alone across the nine measured directions in the rigid model. Other
+orientations, pin sizes and tolerance specifications remain open.
+
+Run `python -m scripts.check_bushing_two_face_offsets artifacts/beta/complex-workcell-001 docs/physical_ai`
+to reproduce the [per-direction cell counts and bounds](workcell-web-400-two-face-offsets.json).

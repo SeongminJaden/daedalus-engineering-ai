@@ -248,6 +248,25 @@ def _catalog_play(rows, limit_m, ratios, joints, poses, tcp_m, orientation_limit
             for ratio, group in spans.items()}
 
 
+def _common_service_interval(cases, centers, requested):
+    for name, span in cases.items():
+        if not span["feasible"]:
+            return dict(feasible=False, min_payload_kg=None, max_payload_kg=None, requested_covered=False,
+                        reason=span["reason"], infeasible_scenario=name, payload_com_m=centers[name],
+                        scenario_interval=span)
+    lower = max(cases, key=lambda name: cases[name]["min_payload_kg"])
+    upper = min((name for name in cases if cases[name]["max_payload_kg"] is not None),
+                key=lambda name:cases[name]["max_payload_kg"], default=None)
+    low = cases[lower]["min_payload_kg"]
+    high = cases[upper]["max_payload_kg"] if upper is not None else None
+    feasible = high is None or low <= high
+    return dict(feasible=feasible, min_payload_kg=low if feasible else None, max_payload_kg=high if feasible else None,
+                lower_witness=dict(**cases[lower]["lower_witness"], scenario=lower, payload_com_m=centers[lower]),
+                upper_witness=None if upper is None else dict(**cases[upper]["upper_witness"], scenario=upper,
+                                                              payload_com_m=centers[upper]),
+                requested_covered=feasible and requested[0] >= low and (high is None or requested[1] <= high))
+
+
 def compare_scenarios(scenarios, *, export_directory=None, static_drives=None, motor_standstill_ratings=None,
                       motor_speed_checks=None, report_signed_drive_torques=False, shared_reduction_joints=None,
                       shared_reduction_candidates=None, catalog_holding_headroom=0., catalog_speed_headroom=0.,
@@ -293,6 +312,8 @@ def compare_scenarios(scenarios, *, export_directory=None, static_drives=None, m
             gauges = (row["upper_wall_m"], row["forearm_wall_m"])
             item = candidates.setdefault(gauges, dict(upper_wall_m=gauges[0], forearm_wall_m=gauges[1],
                     arm_link_mass_kg=row["arm_link_mass_kg"], failed_scenarios={}, worst_displacement_m=None))
+            if options.get("service_payload_range_kg") is not None:
+                item.setdefault("service_intervals_by_scenario", {})[name] = row["wall_endpoint_elastic_play_payload_interval"]
             if report["selection_objective"] == "max-symmetric-payload":
                 tol = row["payload_tolerance"]
                 if tol is None:
@@ -368,6 +389,10 @@ def compare_scenarios(scenarios, *, export_directory=None, static_drives=None, m
                                     demand["passes"] &= sweep[check]["verdict"] == "bounded_within_limit"
                     if backlash or catalog_holding_headroom or catalog_speed_headroom:
                         span["viable_abs_ratios"] = [c["abs_ratio"] for c in span["candidate_drive_demands"] if c["passes"]]
+    requested = options.get("service_payload_range_kg")
+    if requested is not None:
+        for row in candidates.values():
+            row["common_service_interval"] = _common_service_interval(row["service_intervals_by_scenario"], centers, requested)
     common = [row for row in candidates.values() if not row["failed_scenarios"]
               and not failed_speeds and (objective != "max-symmetric-payload" or row["payload_tolerance"] is not None)]
 
@@ -376,7 +401,7 @@ def compare_scenarios(scenarios, *, export_directory=None, static_drives=None, m
         selected["structural_margins"] = margins[selected["upper_wall_m"], selected["forearm_wall_m"]]
     scope = {k: v for k, v in report.items() if k not in (
         "selected", "candidates", "tradeoffs", "mass_displacement_frontier", "qualified_by_mass",
-        "selection_result", "payload_com_m", "link_mass_budget")}
+        "selection_result", "payload_com_m", "link_mass_budget", "service_payload_headroom_frontier")}
     if options.get("link_mass_budget_kg") is not None:
         scope["link_mass_budget_kg"] = options["link_mass_budget_kg"]
     if ratings:
@@ -408,6 +433,8 @@ def compare_scenarios(scenarios, *, export_directory=None, static_drives=None, m
                        holding_torque_envelope=selected["holding_torque_envelope"],
                        worst_displacement_m=selected["worst_displacement_m"],
                        displacement_witness=selected["displacement_witness"]))
+        if requested is not None:
+            handoff["scenario_qualification"]["common_service_interval"] = selected["common_service_interval"]
         if speeds:
             handoff["scenario_qualification"]["reduction_intervals"] = selected["reduction_intervals"]
         if ratings:
