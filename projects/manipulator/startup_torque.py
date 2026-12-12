@@ -70,6 +70,16 @@ def _size_output_ratings(names, gravity, column, acceleration_range, reserve, ra
                 current_ratings_pass=None if ratings is None else all(row["passes"] for row in rows.values()))
 
 
+def _single_limit_upgrade(requirements, current):
+    """Smallest upward change among ratios already meeting the other constraint."""
+    if not requirements:
+        return dict(status="no_single_limit_solution", new_limit=None, increase=None, feasible_ratios=[])
+    chosen = max(current, min(requirements.values()))
+    return dict(status="current_limit_sufficient" if chosen == current else "upgrade_required",
+                new_limit=chosen, increase=chosen-current,
+                feasible_ratios=[ratio for ratio, needed in requirements.items() if needed <= chosen])
+
+
 def _startup_motor_ratios(gravity, inertia, accelerations, ratios, rotor, reserve, rating=None, speed=None, transfer=None):
     rows = []
     for ratio in sorted(ratios):
@@ -136,6 +146,19 @@ def _startup_motor_ratios(gravity, inertia, accelerations, ratios, rotor, reserv
                     failures.append("speed")
             row.update(passes=not failures, failed_checks=failures)
         result["feasible_ratios"] = [row["ratio"] for row in rows if row["passes"]]
+        if rating is not None and speed is not None:
+            torque_needs = {r["ratio"]:r["minimum_motor_rating_nm"] for r in rows if r["speed_check"]["passes"]}
+            speed_needs = {}
+            for r in rows:
+                if r["startup_torque_check"]["passes"]:
+                    exact = Fraction(speed[0])*Fraction(r["ratio"])
+                    if exact <= np.finfo(float).max:
+                        value = float(exact)
+                        speed_needs[r["ratio"]] = math.nextafter(value, math.inf) if value < exact else value
+            result["single_limit_upgrades"] = dict(
+                motor_rating_nm=_single_limit_upgrade(torque_needs, rating),
+                motor_speed_cap_rad_s=_single_limit_upgrade(speed_needs, speed[1]))
+
     return result
 
 

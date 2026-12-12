@@ -7873,3 +7873,17 @@ The WEB dashboard showed 13 New reports, no replies and 43 credits.
 The pilot index now links the completed full-scene and isolated runs
 directly. Both tray-control GLBs matched the recorded SHA-256 digests.
 [Workcell evidence and retest criteria](pai-2-compression.md#retesting-the-three-job-400-reports).
+
+### 2026-12-12 · minimum change to recover an elbow drive candidate
+
+In the eccentric 20 kg case, keeping the 100 rad/s cap and raising the
+startup rating from 4.7 to 5.249806 N·m admitted the 35:1 reducer. Keeping
+the original rating and raising the cap to 110 rad/s admitted the 55:1
+reducer. Replaying each unrounded threshold passed, while the next smaller
+representable limit failed. These are alternatives within the three tested
+ratios and the assumed loss model. Thirteen startup tests passed.
+[Reproduction and thresholds](../../core/assembly/README.md#restore-a-feasible-ratio-by-changing-one-motor-specification).
+
+The WEB guide and issue list were checked. All 13 reports remained New
+without replies and the balance was 43 credits. The project homepage now
+links directly to the [workcell inputs and recovery criteria](pai-2-compression.md#retesting-the-three-job-400-reports).

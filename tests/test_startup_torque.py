@@ -236,3 +236,25 @@ def test_startup_transmission_changes_motor_shortlist_for_eccentric_arm():
     assert loss["candidates"][0]["minimum_motor_rating_nm"] == pytest.approx(5.24980599)
     with pytest.raises(ValueError,match="Transmission"):
         run(transmission=(0.,.75,.8))
+
+
+def test_one_limit_upgrade_replays_at_threshold_with_other_limit_unchanged():
+    import math
+    opts = dict(payload_kg=20.,payload_com_m=(.08,.04,.02),section_overrides={"forearm":Section(.07,.05,.003)},
+                acceleration_range_rad_s2=(-4.,4.),rating_reserve=.1,motor_ratios=[35.,55.,100.],
+                rotor_inertia_kg_m2=.008,transmission=(.85,.75,.8))
+    def run(rating, cap):
+        return startup_torque([0,.5,-1,.2,.5,.3],"j3_elbow",4.,motor_rating_nm=rating,
+                              motor_speed_check_rad_s=(2.,cap), **opts)["candidate"]["accelerating_motor"]
+    before = run(4.7,100.)
+    assert before["feasible_ratios"] == []
+    paths = before["single_limit_upgrades"]
+    torque, speed = paths["motor_rating_nm"]["new_limit"], paths["motor_speed_cap_rad_s"]["new_limit"]
+    assert run(torque,100.)["feasible_ratios"] == [35.]
+    assert run(4.7,speed)["feasible_ratios"] == [55.]
+    assert run(math.nextafter(torque,0.),100.)["feasible_ratios"] == []
+    assert run(4.7,math.nextafter(speed,0.))["feasible_ratios"] == []
+    impossible = run(1.,1.)["single_limit_upgrades"]
+    assert all(v["status"] == "no_single_limit_solution" for v in impossible.values())
+    sufficient = run(10.,300.)["single_limit_upgrades"]
+    assert all(v["increase"] == 0 and v["feasible_ratios"] == [35.,55.,100.] for v in sufficient.values())

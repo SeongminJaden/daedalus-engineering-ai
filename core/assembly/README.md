@@ -4562,3 +4562,21 @@ With these factors the 35:1 candidate now needs **5.249806 N·m** including
 At 55:1 the shaft torque is **−0.767505 N·m** at −4 rad/s²,
 **+4.053980 N·m** at +4 rad/s² and **+2.045756 N·m** for static holding.
 Removing the option restores the ideal transmission calculation.
+
+#### Restore a feasible ratio by changing one motor specification
+
+With both motor checks supplied, `accelerating_motor.single_limit_upgrades`
+reports the smallest increase in each limit that can recover a catalog
+ratio while keeping the other limit fixed. In the 20 kg loss example, the
+4.7 N·m and 100 rad/s motor admits no ratio. Two independent changes work:
+
+| Specification changed | Minimum new limit | Increase | Qualifying ratio |
+| --- | ---: | ---: | ---: |
+| Motor torque rating, speed cap fixed at 100 rad/s | 5.249805989605319 N·m | 0.549806 N·m | 35:1 |
+| Motor speed cap, torque rating fixed at 4.7 N·m | 110 rad/s | 10 rad/s | 55:1 |
+
+Replay the preceding command with either `--motor-rating-nm 5.249805989605319`
+or `--motor-speed-check-rad-s 2 110`, changing one at a time. The torque
+option retains the 10% reserve. If every ratio already fails the constraint
+being held fixed, that option reports `no_single_limit_solution`. If any
+ratio qualifies with today's limits, the increase is zero.
