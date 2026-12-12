@@ -1052,10 +1052,10 @@ def test_replay_motor_and_nominated_output_ratings_at_modelled_payload_upper():
                    stroke_assembly_parts=parts, stroke_part_output_ratings=[(shoulder,"S",215.)],
                    stroke_part_play=[(shoulder,"S",.0006),(elbow,"E",.0007)],
                    stroke_play_allowances=[(shoulder,"S",.00012),(elbow,"E",.0001)])
-    def evaluate(upper):
-        return compare_scenarios([("center",[0,0,0])], **options, service_payload_range_kg=[10.,upper])
+    def evaluate(upper, **changes):
+        return compare_scenarios([("center",[0,0,0])], **(options | changes), service_payload_range_kg=[10.,upper])
 
-    original = evaluate(25.)
+    original = evaluate(25., size_stroke_drive_payload=True)
     gate = original["selected"]["required_com_travel"]
     span = gate["root_stress_range"]["continuous_service"]["baseline_and_gearbox_assembly"]
     assert span["upper_payload_kg"] > 25.
@@ -1069,3 +1069,26 @@ def test_replay_motor_and_nominated_output_ratings_at_modelled_payload_upper():
         assert part["motor_holding_nm"] == pytest.approx(screen["required_output_nm"] / (55.*.82))
         assert part["holding_passes"] == part["output_holding_passes"] == passes
         assert part["speed_passes"]
+
+    sized = gate["drive_payload_sizing"]
+    assert sized["status"] == "drive_bracketed"
+    low, high = sized["qualified_upper_kg"], sized["excluded_upper_kg"]
+    assert 25. < low < high < span["upper_payload_kg"] and high-low < 2e-5
+    assert [shoulder,"gearbox_output"] in sized["excluded"]["failures"]
+    assert sized["qualified"]["nominated"][shoulder]["required_output_nm"] <= 215.
+    assert evaluate(low)["selected"] is not None
+    assert evaluate(high)["selected"] is None
+    blocked = evaluate(25., size_stroke_drive_payload=True, motor_speed_checks=[(shoulder,2.,109.),(elbow,2.,110.)])
+    blocked_gate = blocked["candidates"][0]["required_com_travel"]["drive_payload_sizing"]
+    assert blocked_gate["status"] == "anchor_fails_drive_checks"
+    assert [shoulder,"nominated_speed"] in blocked_gate["excluded"]["failures"]
+
+
+@pytest.mark.parametrize(("covered","status"), [(True,"finite_ceiling_required"), (False,"lower_outside_interval")])
+def test_stroke_drive_payload_search_needs_a_covered_finite_interval(covered, status):
+    from projects.manipulator.payload_scenarios import _size_drive_payload
+    span = dict(lower_covered=covered, lower_payload_kg=10., upper_payload_kg=None)
+    outcome = _size_drive_payload(stock={}, options={}, centers={}, span=span, drives={}, ratings={},
+                                 speeds={}, parts={}, part_ratings={}, assembly={},
+                                 holding_headroom=0., speed_headroom=0.)
+    assert outcome["status"] == status and outcome["qualified_upper_kg"] is None

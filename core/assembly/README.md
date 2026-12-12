@@ -4152,3 +4152,28 @@ rating by **1.080020 N·m**, and the motor exceeds its standstill rating
 by **0.021131 N·m**. The independent speed requirement still passes.
 This replay checks the proposed service range; finding the largest
 drive-qualified mass would require a further sizing calculation.
+
+#### Size the holding drives for the payload excursion
+
+Add `--size-stroke-drive-payload` to the preceding **10–25 kg** command
+with the 4.77 N·m shoulder motor and 215 N·m gearbox. Read
+`required_com_travel.drive_payload_sizing` on the 4/3 mm candidate.
+The search fixes the lower mass at 10 kg and uses the assembly-inclusive
+25.1718763838472 kg structural upper bound as its ceiling.
+
+| Forward replay | Upper payload | Shoulder gearbox output | Shoulder motor | Stock selection |
+| --- | ---: | ---: | ---: | --- |
+| Qualified | 25.043507159987897 kg | 214.999907 N·m | 4.767182 N·m | Selected |
+| Excluded | 25.043521629016738 kg | 215.000029 N·m | 4.767185 N·m | Rejected |
+
+The approximately **0.0145 g** bracket isolates the shoulder gearbox
+rating. Replacing the upper service mass with either value reproduces the
+corresponding selection. Each probe solves signed static gravity torques
+at the two stroke centers, sampled poses and wall endpoints. At a fixed
+case the torque is affine in mass, so two passing endpoints bound the
+intermediate loads. The check includes configured baseline motor ratings,
+specified speeds, nominated motor ratings and headroom, and supplied
+gearbox output ratings. An unqualified starting mass stops the search;
+a finite structural upper mass is required. Stock selection still uses
+the originally specified service range. Replay other configured point
+checks at the qualified mass when adopting the result.

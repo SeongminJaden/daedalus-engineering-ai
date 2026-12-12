@@ -685,6 +685,36 @@ Run `python scripts/marker_range_control.py --planar-change` for the
 [archived comparisons](marker-web-402-planar-change.csv). Add
 `--candidate-views views.json` to score an organizer-provided revision.
 
+### Position transfer from the marker to the tray centers
+
+On the source workcell, the overhead projections of tray 3 and tray 0
+lie 230 mm and 1,040 mm left of the marker center. We propagated the
+center shift and heading change from the local restoration to those two
+reference-plane offsets. For a source vector **p**, the change is
+**t** + (R − I)**p**, where **t** is the measured center shift and R
+is the relative in-plane rotation. The scale is fixed at the known
+reference depth. This models the effect of using the restored marker
+pose to register a remote target; it is not a measured robot miss.
+
+| Camera range | Change at tray 3, 230 mm offset | Change at tray 0, 1,040 mm offset |
+| ---: | ---: | ---: |
+| 250 mm | 0.48 mm | 2.05 mm |
+| 500 mm | 4.22 mm | 16.87 mm |
+| 667 mm | 0.84 mm | 4.28 mm |
+| 1,000 mm | 9.20 mm | 41.57 mm |
+
+At 1 m the marker center shifted only 0.625 mm. The 2.291° heading
+change accounts for most of the shift at the distant tray. The plain
+support control yielded zero differences. The archived service export
+yielded no pose from which to transfer either point. The isolated
+source and restored images supply the pose observations; the full
+workcell supplies the target offsets.
+
+Use `python scripts/marker_range_control.py --target-offset-mm -230 0`
+for the [near tray](marker-web-402-tray3-transfer.csv) and use
+`--target-offset-mm -1040 0` for the [far tray](marker-web-402-tray0-transfer.csv).
+Both accept the same candidate view JSON as the range replay.
+
 ### Datum resolution for a shared four-bin insertion
 
 Can the same calibration offset be entered at finite resolution? We held

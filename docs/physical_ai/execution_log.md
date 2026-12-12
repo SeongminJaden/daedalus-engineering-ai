@@ -7571,3 +7571,20 @@ ratings, the 4/3 mm design passed at 25 kg. Replaying at its structural
 upper mass of 25.171876 kg required 4.791131 N·m at the motor and
 216.080020 N·m at the gearbox output, exceeding both ratings.
 [Rated drive replay](../../core/assembly/README.md#replay-the-drives-at-the-computed-upper-mass).
+
+### 2026-12-12 · transfer of marker pose to remote tray targets
+
+At 1 m the local texture-restoration pose change produced predicted planar
+shifts of 9.20 and 41.57 mm at the near and far tray centers. World-space
+bounds from the source workcell confirmed the 230 and 1,040 mm offsets.
+The archived service return supplied no pose. Zero-offset, pure translation
+and quarter-turn controls verified the transform, and the earlier planar
+comparison remained byte-identical. The authenticated dashboard showed
+13 New reports, no replies and 43 credits. No new job was submitted.
+[Transfer measurements](pai-2-compression.md#position-transfer-from-the-marker-to-the-tray-centers).
+
+For the 4/3 mm rated example, the shoulder gearbox output rating limited
+the upper mass between 25.043507 and 25.043522 kg. The shoulder motor
+remained below 4.77 N·m on both sides; the 215 N·m gearbox rating was
+crossed. This is a numerical bracket for the specified static cases.
+[Drive sizing and replay](../../core/assembly/README.md#size-the-holding-drives-for-the-payload-excursion).
