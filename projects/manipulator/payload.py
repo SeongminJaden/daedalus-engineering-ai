@@ -99,11 +99,30 @@ def default_waypoints():
     return {"extended": stretched_pose().tolist(), "bent": [0, .5, -1, 0, .5, 0]}
 
 
+def _elastic_play_budget(response, play, limit):
+    rows = {}
+    for name, values in response["poses"].items():
+        elastic = values["magnitude_m"]
+        bound = play[name]["continuous_play_upper_bound"]["error_m"]
+        sample = play[name]["observed_corner_max"]
+        combined = [u + (x-x0) for u,x,x0 in zip(values["total_world_m"], sample["tcp_m"], sample["nominal_tcp_m"])]
+        observed = math.hypot(*combined)
+        rows[name] = dict(elastic_m=elastic, backlash_bound_m=bound, combined_bound_m=math.fsum((elastic,bound)),
+                          sampled_combined_m=observed, sampled_offsets_rad=sample["offsets_rad"])
+    peak = max(rows, key=lambda name: rows[name]["combined_bound_m"])
+    witness = max(rows, key=lambda name: rows[name]["sampled_combined_m"])
+    upper = rows[peak]["combined_bound_m"]
+    verdict = ("bounded_within_limit" if upper <= limit else
+               "observed_exceedance" if rows[witness]["sampled_combined_m"] > limit else "inconclusive")
+    return dict(allowable_m=limit, peak_bound_m=upper, governing_pose=peak, witness_pose=witness,
+                bound_headroom_m=limit-upper, verdict=verdict, poses=rows)
+
+
 def screen(limits_nm, target_kg=SPEC.payload_kg, margin=SPEC.torque_margin, *,
            tool_mass_kg=0.0, tool_com_m=(0.0, 0.0, 0.0), payload_com_m=(0., 0., 0.),
            waypoints=None, interior_samples=0, section_overrides=None, joint_stiffness_nm_rad=None,
            tool_displacement_limit_m=None, report_tube_torsion=False, candidate_capacity_check=None, candidate_root_stress_limit_pa=None,
-           root_normal_limits=None, report_holding_torques=False, beam_axial_limit_m=None, beam_axial_capacity=False, beam_axial_stress_limit_pa=None, beam_axial_shear_limit_pa=None, beam_axial_von_mises_limit_pa=None, report_column_loads=False, report_plate_loads=False):
+           root_normal_limits=None, report_holding_torques=False, elastic_play_spans=None, elastic_play_limit_m=None, beam_axial_limit_m=None, beam_axial_capacity=False, beam_axial_stress_limit_pa=None, beam_axial_shear_limit_pa=None, beam_axial_von_mises_limit_pa=None, report_column_loads=False, report_plate_loads=False):
     """Screen the reference arm and optionally one combination of link sections.
 
     report_tube_torsion adds a separate forward response for the wall selector.
@@ -127,17 +146,31 @@ def screen(limits_nm, target_kg=SPEC.payload_kg, margin=SPEC.torque_margin, *,
     material = get_material(arm.material_id)
     density = material.density_kg_m3
 
+    play = {}
+    if elastic_play_spans is not None or elastic_play_limit_m is not None:
+        if not elastic_play_spans or elastic_play_limit_m is None:
+            raise ValueError("Supply joint backlash spans and a combined elastic-play position allowance")
+        from .backlash_sweep import backlash_sweep
+        # Section substitutions preserve the rigid chain's joint origins and lengths.
+        play = {name: backlash_sweep(elastic_play_spans, elastic_play_limit_m, waypoints={name:q})
+                for name,q in poses.items()}
+
     def evaluate(design, capacity_check=None, signed_torques=False):
         envelope = static_payload_envelope(
             design, poses, limits, density, margin=margin, target_kg=target_kg,
             tool_mass_kg=tool_mass_kg, tool_com_m=tool_com_m, payload_com_m=payload_com_m)
         record = dict(link_mass_kg=design.total_mass_kg(density), **asdict(envelope),
                       target_within_static_limits=envelope.accepts(target_kg))
-        if section_overrides is not None or joint_stiffness_nm_rad is not None or report_tube_torsion or root_normal_limits or signed_torques or beam_axial_limit_m is not None:
+        if section_overrides is not None or joint_stiffness_nm_rad is not None or report_tube_torsion or root_normal_limits or signed_torques or beam_axial_limit_m is not None or play:
             record.update(beam_response(design, poses, material, target_kg, tool_mass_kg, tool_com_m,
                                         joint_stiffness_nm_rad, tube_torsion=report_tube_torsion, root_corners=bool(root_normal_limits),
                                         payload_com_m=payload_com_m, report_holding_torques=signed_torques,
                                         beam_axial_limit_m=beam_axial_limit_m))
+        if play:
+            model = "tool_with_joint_compliance" if joint_stiffness_nm_rad is not None else "tool_bending"
+            record["elastic_backlash_budget"] = dict(elastic_model=model,
+                    full_spans_rad=next(iter(play.values()))["full_spans_rad"],
+                    **_elastic_play_budget(record[model], play, elastic_play_limit_m))
         if tool_displacement_limit_m is not None:
             sizing = stiffness_scale_interval(record["tool_bending"]["poses"],
                                              record["tool_with_joint_compliance"]["poses"],
@@ -264,6 +297,10 @@ if __name__ == "__main__":
                         help="Positive output torsional stiffness in N m/rad for J1 through J6")
     parser.add_argument("--tool-displacement-limit-m", type=float,
                         help="Size the six stiffnesses together and each joint individually across sampled poses")
+    parser.add_argument("--elastic-play-span", nargs=2, action="append", metavar=("JOINT","FULL_SPAN_RAD"),
+                        help="Centered gearbox full output backlash for the elastic tool-origin budget")
+    parser.add_argument("--elastic-play-limit-m", type=float,
+                        help="Common tool-origin position allowance for gravity deflection and joint play")
     parser.add_argument("--beam-axial-limit-m", type=float, help="Check tool origin displacement from tube bending and axial strain")
     parser.add_argument("--beam-axial-capacity", action="store_true", help="Intersect sampled joint torque and axial-plus-bending displacement limits over added payload mass")
     parser.add_argument("--beam-axial-stress-limit-pa", type=float, help="Include the symmetric root normal stress limit in the axial displacement payload interval")
@@ -274,6 +311,7 @@ if __name__ == "__main__":
         waypoints = load_waypoints(args.waypoints) if args.waypoints else None
         result = screen(args.limits_nm, args.target_kg, args.margin,
                         waypoints=waypoints, interior_samples=args.interior_samples,
+                        elastic_play_spans=args.elastic_play_span, elastic_play_limit_m=args.elastic_play_limit_m,
                         section_overrides=_parse_sections(args.compare_section),
                         joint_stiffness_nm_rad=args.joint_stiffness_nm_rad,
                         tool_displacement_limit_m=args.tool_displacement_limit_m, beam_axial_limit_m=args.beam_axial_limit_m,

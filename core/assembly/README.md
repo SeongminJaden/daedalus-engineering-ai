@@ -3373,3 +3373,39 @@ configuration demonstrates an exceedance, the verdict is inconclusive.
 The optional subdivision budget applies to each candidate's position
 check. These forward catalog checks also apply the full-frame orientation
 limit when supplied.
+
+#### A shared position budget for tube bending and gearbox play
+
+At 20 kg, gravity deflection and shoulder play can each satisfy a tool
+position tolerance while the loaded mechanism exceeds it. This example
+compares the 4 mm reference walls with 1.2 mm upper-arm and forearm walls,
+keeping their outer dimensions and the shoulder gear unchanged.
+
+```sh
+pose_file=$(mktemp)
+printf '%s\n' '{"extended":[0,0,0,0,0,0]}' > "$pose_file"
+python -m projects.manipulator.payload --waypoints "$pose_file" --target-kg 20 \
+  --limits-nm 50 180 150 50 60 50 --compare-section upper_arm .08 .06 .0012 \
+  --compare-section forearm .07 .05 .0012 --elastic-play-span j2_shoulder .001 \
+  --elastic-play-limit-m .0008
+rm "$pose_file"
+```
+
+| Wall | Elastic displacement | Rigid backlash bound | Combined upper bound | 0.8 mm allowance |
+| --- | ---: | ---: | ---: | --- |
+| 4.0 mm | 0.235845 mm | 0.300000 mm | 0.535845 mm | Within bound |
+| 1.2 mm | 0.693647 mm | 0.300000 mm | 0.993647 mm | Modeled flank exceeds allowance |
+
+At each nominal pose the screen adds the norm of the gravity-induced
+tool-origin translation to a continuous rigid-play bound for that same
+origin. It also adds the signed elastic vector to the displacement vector
+at one sampled gearbox flank. At the negative shoulder flank, the thin-wall
+example reaches **0.993647 mm**. A bound above tolerance without a modeled
+exceedance yields an inconclusive result. The record is named
+`elastic_backlash_budget` in each design's output.
+
+This superposition holds the elastic response at the nominal pose as the
+gears shift. It includes upper-arm and forearm bending, and adds joint twist
+if stiffnesses are supplied. Axial strain, tube torsion, changes in gravity
+load caused by the shifted geometry, contact and dynamics are excluded.
+The bound applies to this superposed static model at the sampled poses.

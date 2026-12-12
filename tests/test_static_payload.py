@@ -296,3 +296,34 @@ def test_offset_payload_lever_rotates_independently_of_fixed_tool():
     for bad in ((0.,0.),(0.,float("nan"),0.)):
         with pytest.raises(ValueError, match="payload centre"):
             static_payload_envelope(build_arm(), {"q":[0.,0.]}, LIMITS,DENSITY,payload_com_m=bad)
+
+
+def test_combined_elastic_and_gear_play_budget_changes_thin_wall_verdict():
+    from math import cos, hypot, sin
+    from projects.manipulator.arm import Section
+    from projects.manipulator.payload import screen
+    opts = dict(target_kg=20.,waypoints={"extended":[0]*6}, elastic_play_spans=[("j2_shoulder",.001)],
+                elastic_play_limit_m=.0008, section_overrides={"upper_arm":Section(.08,.06,.0012),
+                                                               "forearm":Section(.07,.05,.0012)})
+    r = screen([50,180,150,50,60,50], **opts)
+    base, thin = [r[k]["elastic_backlash_budget"] for k in ("baseline","candidate")]
+    assert base["verdict"] == "bounded_within_limit" and thin["verdict"] == "observed_exceedance"
+    row = thin["poses"]["extended"]
+    assert max(row["elastic_m"], row["backlash_bound_m"]) < .0008
+    assert row["backlash_bound_m"] == pytest.approx(2*.6*sin(.0005/2))
+    expected = hypot(.6*(1-cos(.0005)), .6*sin(.0005)+row["elastic_m"])
+    assert row["sampled_combined_m"] == pytest.approx(expected, abs=1e-14)
+    assert row["sampled_combined_m"] <= thin["peak_bound_m"]
+    with pytest.raises(ValueError, match="combined elastic-play"):
+        screen([50,180,150,50,60,50], elastic_play_limit_m=.0008)
+
+
+def test_elastic_play_budget_pairs_pose_bounds_before_maximizing():
+    from projects.manipulator.payload import _elastic_play_budget
+    def sample(b):
+        return dict(continuous_play_upper_bound={"error_m":b},
+                    observed_corner_max=dict(tcp_m=[0,b,0],nominal_tcp_m=[0,0,0],offsets_rad={}))
+    response = {"poses": {name:dict(magnitude_m=e,total_world_m=[e,0,0]) for name,e in [("p",.4),("q",.1)]}}
+    r = _elastic_play_budget(response, {"p":sample(.1),"q":sample(.5)}, .55)
+    assert r["peak_bound_m"] == pytest.approx(.6) and r["governing_pose"] == "q"
+    assert r["verdict"] == "inconclusive"

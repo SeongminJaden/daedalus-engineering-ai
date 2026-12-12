@@ -6972,3 +6972,21 @@ limit admitted shoulder candidates of 0.5 and 0.8 mrad total play. A
 1.0 mrad shoulder candidate produced a 1.0 mrad pointing excursion. The
 catalog distinguishes a witnessed failure from an inconclusive bound.
 [Catalog example](../../core/assembly/README.md#size-a-replacement-gearbox-with-the-other-joints-fixed).
+
+### WEB job 400 · tolerance-aware insertion center corrections
+
+The nearest passing grid shifts at bushing-2-5 and bushing-3-5 were
++20 µm Z and +30 µm X. With the earlier bushing-3-4 correction the
+plan cleared 36/36 at +10 µm pin OD and 25 µm transverse error. Its
+minimum margin was +2.88 µm. Replaying the maximum-diameter pin at the
+worst transverse offset reproduced the two corrected margins. Thirteen
+reports remained New without replies, with 43 credits.
+[Offsets and trade-off](pai-2-compression.md#recovering-clearance-at-the-two-tolerance-failures).
+
+### Robot design · combined elastic and gearbox position allowance
+
+With a 20 kg payload and 1 mrad shoulder play, the 4 mm wall model stayed
+within the 0.8 mm allowance with a 0.535845 mm bound. Thinning both links
+to 1.2 mm gave 0.693647 mm of elastic translation and a modeled flank
+displacement of 0.993647 mm after adding backlash.
+[Load case and model assumptions](../../core/assembly/README.md#a-shared-position-budget-for-tube-bending-and-gearbox-play).

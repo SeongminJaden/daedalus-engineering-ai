@@ -1485,3 +1485,32 @@ Run `python -m scripts.check_tray_plan_reserve docs/physical_ai --od-plus-um 10 
 The [per-site budget](workcell-web-400-plan-reserve.json) records the hashes
 of all three upstream records. Replaying the maximum-diameter pin at an
 admissible offset toward the closest surface reproduced every worst margin.
+
+### Recovering clearance at the two tolerance failures
+
+We retained the same four measured directions and the existing center
+correction at bushing-3-4. At each remaining failure we moved only the
+commanded insertion center on the original 10 µm XZ grid inside a
+100 µm disk. The measurement ring stayed at its CAD location, including
+at bushing-3-5, which also supplies a reference direction. A passing
+sample must retain positive radial clearance on both meshes after adding
+10 µm to pin diameter and allowing 25 µm transverse positioning error.
+
+| Target | Before correction | Nearest passing sampled shift (X, Z) | After correction | Passing grid sites |
+| --- | ---: | ---: | ---: | ---: |
+| bushing-2-5 | −15.33 µm | 0, +20 µm | +2.88 µm | 128/317 |
+| bushing-3-5 | −24.21 µm | +30, 0 µm | +5.62 µm | 111/317 |
+
+With the two nearest shifts the complete plan clears 36/36 sites at the
+stated tolerances. Its smallest remaining radial margin is +2.88 µm.
+Choosing the margin-maximizing grid point at each site instead requires
+larger shifts (+40, +90 µm and +80, −40 µm respectively) and raises
+the smallest margin across all sites to +9.67 µm at bushing-2-6.
+These offsets change the requested assembly location. The pin fit alone
+cannot establish whether that change is acceptable for a physical part.
+
+Append `--targets bushing-2-5 bushing-3-5 --reserve-um 30` to the
+reference-offset command. The [search results](workcell-web-400-tolerance-offsets.json)
+give nominal radial margins; subtract 30 µm to recover the budgeted
+margins in the table. Directly displacing the maximum-diameter pin toward
+the closest surface reproduced the results for both pairs of offsets.
