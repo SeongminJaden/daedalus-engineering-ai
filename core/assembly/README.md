@@ -4741,3 +4741,25 @@ Replay with `--limits-nm 10 182 130 15 66 15`. The 20 kg request now passes
 at all three poses. The wrist-pitch upgrade comes from the folded pose;
 checking the extended pose alone would miss it. The report retains full
 precision for threshold replays and lists all governing corner witnesses.
+
+#### Check configurations between the named poses
+
+Append `--interior-samples 3` to the three-pose example using rounded
+ratings `--limits-nm 10 182 130 15 66 15`. The command evaluates nine
+configurations in file order, inserting quarter, half and three-quarter
+joint-angle interpolants between each successive pair. The smallest
+interior capacity is **20.06108 kg**, three quarters from primary to
+extended. The extended endpoint still governs at **20.03177 kg**. All
+nine configurations meet the 20 kg target.
+
+For a case that the endpoint-only screen misses, use primary pose
+`0 .6 -1.2 0 .6 0`, a pose file containing
+`{"opposite":[0,-0.6,1.2,0,-0.6,0]}`, and ratings `10 177 130 15 80 15`
+with the same payload center and motion ranges. Endpoints alone admit
+21.58036 kg. With `--interior-samples 1`, the shoulder at
+`segment-1@1/2` limits capacity to **19.46923 kg**. The output records
+the segment endpoints, interpolation fraction and actual joint angles.
+The limit of 256 total poses includes endpoints. Each sampled pose receives
+the full single-joint speed and acceleration screen. This calculation
+neither bounds unsampled configurations nor models multi-axis travel
+between configurations.

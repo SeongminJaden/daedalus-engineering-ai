@@ -515,3 +515,23 @@ def test_common_ratings_replay_for_requested_mass_and_witness_poses():
     below = evaluate(ratings)
     assert not below["common_pose_payload_interval"]["requested_mass_passes"]
     assert below["common_pose_output_rating_sizing"]["joints_requiring_upgrade"] == ["j5_wrist_pitch"]
+
+
+def test_interpolated_motion_capacity_finds_midpoint_overload():
+    q = [0,.6,-1.2,0,.6,0]
+    def evaluate(samples):
+        return startup_torque(q, "j3_elbow",4.,payload_kg=20.,payload_com_m=[.08,.04,.02],
+                              section_overrides={"forearm":Section(.07,.05,.003)},speed_range_rad_s=[-2.,1.],
+                              acceleration_range_rad_s2=[-4.,4.],limits_nm=[10,177,130,15,80,15],rating_reserve=.1,
+                              additional_poses={"opposite":[-v for v in q]},interior_samples=samples)
+    assert evaluate(0)["candidate"]["common_pose_payload_interval"]["requested_mass_passes"]
+    report = evaluate(1)
+    witness = "segment-1@1/2"
+    assert report["interior_sample_locations"][witness] == dict(start_pose="primary",end_pose="opposite",fraction=.5)
+    assert report["sampled_poses_rad"][witness] == [0.]*6
+    result = report["candidate"]["common_pose_payload_interval"]
+    assert not result["requested_mass_passes"] and result["maximum_kg"] == pytest.approx(19.469232234)
+    assert result["upper_witnesses"][0]["pose"] == witness
+    assert report["candidate"]["common_pose_output_rating_sizing"]["joints_requiring_upgrade"] == ["j2_shoulder"]
+    with pytest.raises(ValueError,match="interior samples"):
+        evaluate(255)

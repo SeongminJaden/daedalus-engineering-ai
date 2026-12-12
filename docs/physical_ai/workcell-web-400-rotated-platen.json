@@ -1,0 +1,53 @@
+{
+  "job": 400,
+  "rollers": [
+    19,
+    20,
+    21
+  ],
+  "normal_xy": [
+    -0.799582801896947,
+    -0.6005558616070845
+  ],
+  "contact_width_m": 0.3,
+  "platen_length_m": 0.15,
+  "center_x_m": 1.0,
+  "source": {
+    "sha256": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+    "pitch_deg": 1.3653252852904468e-05,
+    "center_y_m": 0.7998547920442997,
+    "lowering_from_level_mm": 1.2488079928968193e-05,
+    "gaps_mm": [
+      0.0,
+      3.5744126702197645e-05,
+      0.0
+    ],
+    "support_x_span_m": [
+      0.9524061276001381,
+      1.052406139537633
+    ],
+    "certified_optimal_pitch_interval_deg": [
+      1.3653252852904468e-05,
+      1.365325285290447e-05
+    ]
+  },
+  "decoded": {
+    "sha256": "37e6db59740c0376ad0824230ffd6ae00113530ef4f37d8edb8c2a03b02629cb",
+    "pitch_deg": -0.4832267583813445,
+    "center_y_m": 0.8002597134700161,
+    "lowering_from_level_mm": 0.00031753054910022005,
+    "gaps_mm": [
+      0.8532927599591693,
+      0.0,
+      3.241851231905457e-14
+    ],
+    "support_x_span_m": [
+      0.9999623515696334,
+      1.0526767399510517
+    ],
+    "certified_optimal_pitch_interval_deg": [
+      -0.48322675838137974,
+      -0.4832267583813445
+    ]
+  }
+}

@@ -8014,3 +8014,20 @@ pitch and full extension governed the other two upgrades. Replaying
 The WEB guide and dashboard were checked. All 13 reports remained New with
 no replies and 43 credits remaining. The README evidence table now links
 the shared-orientation height-step measurements to the 24-roller figure.
+
+### 2026-12-12 · intermediate load cases and roller-platen equilibrium
+
+With three interior samples in each of two segments, all nine
+configurations of the 3 mm forearm passed the 20 kg output check at the
+182/130/66 N·m upgraded ratings. Full extension still governed at
+20.03177 kg. A separate mirrored-pose control admitted 21.58036 kg at its
+endpoints, but its midpoint admitted only 19.46923 kg. Twenty-seven
+focused tests passed. [Intermediate configuration example](../../core/assembly/README.md#check-configurations-between-the-named-poses).
+
+At the archived maximum-drop orientation, a 150 × 300 mm rigid platen
+under central load rested on rollers 20 and 21 of the WEB mesh, leaving
+0.85329 mm above roller 19. In the source it rested on 19 and 21 with
+less than 0.000036 mm clearance over the middle roller. A separate upper
+hull calculation checked both equilibria. The issue dashboard showed
+13 New reports without replies and 43 credits.
+[Static contact and pitch](workcell-web-400-rotated-platen.json).

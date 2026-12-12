@@ -284,6 +284,24 @@ normals, so an inspection can reproduce the orientation directly.
 Run `python -m scripts.measure_synchronized_rollers artifacts/beta/complex-workcell-001`.
 [Pairwise bounds and witness directions](workcell-web-400-roller-synchrony.json).
 
+### Which rollers support a platen at the maximum-drop orientation?
+
+We placed the existing 150 × 300 mm platen over rollers 19–21, centered
+its vertical load over roller 20 and allowed up to 2° of pitch. With all
+three rollers at the shared orientation above, the source platen remained
+within 0.000014° of level. Its outer rollers supported it, with only
+0.000036 mm of modeled clearance over the center roller.
+
+On the WEB export the platen pitched −0.48323°, contacting rollers 20 and
+21 and leaving **0.85329 mm** above roller 19. An independent upper convex
+hull calculation reproduced the equilibrium pitch and center height on
+both assets. This is rigid, quasi-static contact at a specified angle;
+bearing compliance, load sharing through deformation and conveyed-part
+dynamics were outside the calculation.
+
+Run `python -m scripts.measure_rotated_platen artifacts/beta/complex-workcell-001 docs/physical_ai/workcell-web-400-roller-synchrony.json`.
+[Per-roller gaps, pitch and supporting contact span](workcell-web-400-rotated-platen.json).
+
 ### Roller axle sections in WEB job 400
 
 The conveyor source has 24 rollers and 48 cylindrical pins joining their
