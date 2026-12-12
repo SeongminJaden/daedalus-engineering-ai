@@ -187,7 +187,7 @@ def _catalog_drive_demands(ratio, joints, row, drives, ratings, speeds, holding_
 
 
 def _scenario_case(row, center):
-    nominal = {k:v for k,v in row.items() if k not in ("endpoints", "reserve_case", "selection_result")}
+    nominal = {k:v for k,v in row.items() if k not in ("endpoints", "reserve_case", "selection_result", "paired_structural_qualification")}
     case = dict(payload_com_m=center, target_endpoints=row.get("endpoints", {"nominal": nominal}))
     reserve = row.get("reserve_case")
     if reserve is not None:
@@ -1083,6 +1083,8 @@ def compare_scenarios(scenarios, *, export_directory=None, static_drives=None, m
             if row is None:
                 raise ValueError(f"Selected stock no longer qualifies in scenario {name!r}")
             cases[name] = _scenario_case(row, xyz)
+            if "paired_structural_qualification" in row:
+                cases[name]["paired_structural_qualification"] = row["paired_structural_qualification"]
         if service_com_travel is not None and not compare_com_travel:
             selected["service_com_travel"] = _size_com_travel(selected, options, origin_name, centers[origin_name], delta)
         selected["holding_torque_envelope"] = _joint_envelope(cases, scope)

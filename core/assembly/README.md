@@ -4337,3 +4337,20 @@ candidate magnitude gives a convex upper envelope whose maximum occurs at
 an endpoint. A computed midpoint exceedance records its payload; an unresolved
 interval at the depth cap keeps the `inconclusive_bending_bound` status.
 The example's largest remaining upper bound covers **22.5–35 kg**.
+
+#### Carry the paired acceptance record into CAD and URDF
+
+Append `--export-selected ./qualified-forearm` to the 10–35 kg eccentric
+load command above, using a new destination directory. Open
+`qualified-forearm/manifest.json` beside `forearm.step`, `upper_arm.step`
+and `arm.urdf`. The `paired_structural_qualification` record identifies
+the nominal selected gauges and mass, reference walls, two change limits,
+poses, load centers, wall undersizes, and point-load witnesses. With a
+requested service range it also retains the refinement depth, midpoint
+count, calculated bending change, continuous bound and stress witness.
+
+For the 3 mm forearm, the nominal starting wall is 4 mm, the bend limit
+is 41.930 µm, and the recorded continuous bound is 41.882318 µm. The CAD
+solids describe the nominal selected stock; undersize cases in the report
+are modeled acceptance conditions. Multi-center exports store this record
+under each named load center in `payload_scenario_qualification.cases`.

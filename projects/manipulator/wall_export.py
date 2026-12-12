@@ -114,6 +114,14 @@ def _sample_motion(bundle, arm, configurations, density, kernel, end_clearance, 
     return report
 
 
+def _check_paired_stock(paired, selected):
+    if (any(paired["nominal_stock"].get(k) != selected[k] for k in ("upper_wall_m","forearm_wall_m","arm_link_mass_kg"))
+            or not paired["point_cases"] or not all(point["root_stress"]["passes"] and point["tool_bending"]["passes"]
+                                                    for point in paired["point_cases"])
+            or ("service" in paired and not paired["service"]["passes"])):
+        raise ValueError("Paired structural qualification differs from selected stock or contains a failed check")
+
+
 def export_selected(selected, directory, *, pose_rad=None, qualification=None, min_stock_clearance_m=None,
                     clearance_from_rad=None, clearance_samples=None):
     """Publish a new bundle after both solids and the URDF have been written."""
@@ -130,12 +138,22 @@ def export_selected(selected, directory, *, pose_rad=None, qualification=None, m
     if selection_result is not None and any(selection_result.get(k) != selected[k] for k in
                                             ("upper_wall_m", "forearm_wall_m", "arm_link_mass_kg")):
         raise ValueError("Displacement selection result must match the nominal design")
+    paired = selected.get("paired_structural_qualification")
+    if paired is not None:
+        _check_paired_stock(paired, selected)
     scenarios = selected.get("scenario_qualification")
     if scenarios is not None:
         groups = ["target_endpoints"]
         if scenarios["scope"].get("required_reserve_kg"):
             groups.append("reserve_endpoints")
         for case in scenarios["cases"].values():
+            if "paired_increase_limits" in scenarios["scope"] and "paired_structural_qualification" not in case:
+                raise ValueError("Scenario is missing its paired structural qualification")
+            if "paired_structural_qualification" in case:
+                record = case["paired_structural_qualification"]
+                _check_paired_stock(record, selected)
+                if record["payload_com_m"] != case["payload_com_m"]:
+                    raise ValueError("Paired structural qualification differs from the scenario load center")
             for label in groups:
                 endpoints = case[label]
                 nominal = endpoints["nominal"]
@@ -194,6 +212,8 @@ def export_selected(selected, directory, *, pose_rad=None, qualification=None, m
                                     mass_kg=solid.mass_kg, volume_m3=solid.volume_m3, step_readback=measured)
         manifest = dict(selection_objective=selection_objective, geometry="nominal tube stock", urdf="arm.urdf", material=arm.material_id,
                         density_kg_m3=density, arm_link_mass_kg=arm.total_mass_kg(density), parts=parts)
+        if paired is not None:
+            manifest["paired_structural_qualification"] = paired
         if scenarios is not None:
             manifest["payload_scenario_qualification"] = scenarios
         if selection_result is not None:

@@ -7708,3 +7708,21 @@ neighbors retained none. The plain marker reproduced all 144 comparable
 five-ray patterns; job 402 supplied no pose. The guide and WEB dashboard
 were checked. All 13 reports remained New without replies, with 43 credits
 remaining. [Depth comparison](pai-2-compression.md#can-neighboring-depth-samples-reject-floor-returns-outside-the-bore).
+
+### 2026-12-12 · qualified forearm CAD handoff and depth check on the exported workcell
+
+The stock selector produced two STEP solids, the arm URDF and a manifest
+for the 4 mm upper arm and 3 mm forearm. The manifest records the
+10–35 kg eccentric-load bending bound of 41.882318 µm against the
+41.930 µm change limit. Two focused regressions checked STEP readback
+and rejection of stale stock or load-center evidence. The multi-center
+CLI preserved each center's own record.
+[CAD handoff](../../core/assembly/README.md#carry-the-paired-acceptance-record-into-cad-and-urdf).
+
+The frozen two-neighbor depth check reproduced all 180 source decisions
+on the hash-checked job 400 export under the same ray placements and
+source height references. One peripheral vote changed at bushing-3-3,
+where the center already failed. The preceding source-only stencil and
+matched center-ray CSVs replayed byte-for-byte. The WEB guide and issue
+dashboard were checked. All 13 reports remained New without replies,
+with 43 credits remaining. [Matched decision replay](pai-2-compression.md#does-the-two-neighbor-decision-transfer-to-the-web-workcell-mesh).

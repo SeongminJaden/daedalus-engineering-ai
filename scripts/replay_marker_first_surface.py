@@ -38,6 +38,8 @@ if __name__ == "__main__":
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--check-annulus", action="store_true",
                       help="Compare five depth samples with the nominal source bushing pattern")
+    mode.add_argument("--annulus-export", type=Path,
+                      help="Replay the five depth samples on the archived decoded workcell using source reference heights")
     mode.add_argument("--check-floor-rays", action="store_true",
                       help="Locate floor returns inside or outside each intended source bushing footprint")
     mode.add_argument("--compare-export", type=Path,
@@ -66,17 +68,30 @@ if __name__ == "__main__":
     heights, owners = observe(scene, np.vstack(positions))
     heights, owners = heights.reshape(-1, len(sites)), owners.reshape(-1, len(sites))
     writer = csv.writer(sys.stdout, lineterminator="\n")
-    if args.check_annulus:
+    export_path = args.annulus_export or args.compare_export
+    if export_path:
+        digest = hashlib.sha256(export_path.read_bytes()).hexdigest()
+        if digest != hashes["mesh_sha256"]["decoded.glb"]:
+            parser.error("Expected the archived decoded job 400 workcell")
+        export = trimesh.load_scene(export_path, process=False)
+    if args.check_annulus or args.annulus_export:
         offsets = np.array([[.015, 0], [-.015, 0], [0, .015], [0, -.015]])
         samples = np.asarray(positions)[:, :, None, :] + offsets
         ring_heights, _ = observe(scene, samples.reshape(-1, 2))
         ring_heights = ring_heights.reshape(samples.shape[:-1])
+        center_reference = heights[0]
+        ring_reference = ring_heights[0]
+        if args.annulus_export:
+            export_centers, _ = observe(export, np.vstack(positions))
+            heights = export_centers.reshape(heights.shape)
+            export_rings, _ = observe(export, samples.reshape(-1, 2))
+            ring_heights = export_rings.reshape(samples.shape[:-1])
         writer.writerow(("registration_width_px", "target", "center_error_mm", "ring_max_error_mm",
                          "center_pass", "ring_samples_within_1mm", "five_ray_pass"))
         for i, width in enumerate(["nominal", *widths]):
             for j, site in enumerate(sites):
-                center_error = abs(heights[i, j] - heights[0, j]) * 1000
-                errors = np.abs(ring_heights[i, j] - ring_heights[0, j]) * 1000
+                center_error = abs(heights[i, j] - center_reference[j]) * 1000
+                errors = np.abs(ring_heights[i, j] - ring_reference[j]) * 1000
                 ring_error = np.max(errors)
                 writer.writerow((width, site, f"{center_error:.6f}", f"{ring_error:.6f}",
                                  int(center_error <= 1.), np.count_nonzero(errors <= 1.),
@@ -101,10 +116,6 @@ if __name__ == "__main__":
                                  int(inside), path))
         sys.exit(0)
     if args.compare_export:
-        digest = hashlib.sha256(args.compare_export.read_bytes()).hexdigest()
-        if digest != hashes["mesh_sha256"]["decoded.glb"]:
-            parser.error("Expected the archived decoded job 400 workcell")
-        export = trimesh.load_scene(args.compare_export, process=False)
         export_heights, export_owners = observe(export, np.vstack(positions))
         export_heights = export_heights.reshape(heights.shape)
         export_owners = export_owners.reshape(owners.shape)

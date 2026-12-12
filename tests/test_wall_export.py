@@ -279,3 +279,53 @@ def test_minimum_displacement_choice_reaches_step_urdf_and_manifest(tmp_path):
     assert float(urdf.find("./link[@name='forearm']/inertial/mass").get("value")) == pytest.approx(
         manifest["parts"]["forearm"]["step_readback"]["mass_kg"])
     assert manifest["posed_assembly"]["qualification"]["endpoints"]["nominal"]["forearm_wall_m"] == .004
+
+
+def test_export_keeps_paired_structural_acceptance_and_matches_step_stock(tmp_path):
+    from projects.manipulator.wall_sizing import select_walls
+
+    kernel = find_kernel()
+    if kernel is None:
+        pytest.skip("optional CAD kernel required for STEP round trip")
+    opts = dict(upper_walls_m=[.004], forearm_walls_m=[.003], target_kg=20., required_reserve_kg=1.,
+                stress_limit_pa=30e6, tool_limit_m=.002, limits_nm=[600]*6,
+                payload_com_m=(.05,.12,0), waypoints={"bent":[0,.5,-1,0,.5,0]},
+                service_payload_range_kg=[10.,35.], elastic_play_spans=[("j2_shoulder",0.)],
+                elastic_play_limit_m=.002, paired_increase_limits=(5e6,41.93e-6), paired_bending_depth=3)
+    stock = select_walls(**opts)["selected"]
+    directory = tmp_path / "qualified"
+    export_selected(stock, directory)
+    doc = json.loads((directory / "manifest.json").read_text())
+    evidence = doc["paired_structural_qualification"]
+    assert evidence == stock["paired_structural_qualification"]
+    assert evidence["reference_wall_m"] == {"upper_arm":.004, "forearm":.004}
+    assert {p["payload_kg"] for p in evidence["point_cases"]} == {20.,21.}
+    assert evidence["service"]["status"] == "within_limits"
+    assert evidence["service"]["bending_upper_bound"]["bound_m"] == pytest.approx(41.882318e-6)
+    part = doc["parts"]["forearm"]
+    solid = import_step(directory / part["file"],kernel)
+    t = evidence["nominal_stock"]["forearm_wall_m"]
+    w,h = part["outer_width_m"],part["outer_height_m"]
+    assert solid_volume_m3(solid,kernel) == pytest.approx(part["length_m"]*(w*h-(w-2*t)*(h-2*t)), rel=1e-8)
+    assert ET.parse(directory / doc["urdf"]).find(".//link[@name='forearm']") is not None
+    stale = dict(evidence, nominal_stock=dict(evidence["nominal_stock"], forearm_wall_m=.002))
+    with pytest.raises(ValueError, match="Paired structural"):
+        export_selected(dict(stock, paired_structural_qualification=stale),tmp_path / "blocked")
+    assert not (tmp_path / "blocked").exists()
+
+
+def test_scenario_export_rejects_missing_or_mismatched_paired_evidence(tmp_path):
+    from projects.manipulator.wall_sizing import select_walls
+    stock = select_walls([.004],[.003],9e6,.00032,[300]*6,target_kg=20.,
+                         paired_increase_limits=(2e6,40e-6))["selected"]
+    evidence = stock["paired_structural_qualification"]
+    selected = {field:stock[field] for field in ("upper_wall_m","forearm_wall_m","arm_link_mass_kg","passes")}
+    scope = {"paired_increase_limits":evidence["limits"]}
+    case = dict(payload_com_m=[0.,0.,0.], target_endpoints={"nominal":selected})
+    for record in (None, dict(evidence,payload_com_m=[.1,0,0]),
+                   dict(evidence,nominal_stock=dict(evidence["nominal_stock"],forearm_wall_m=.002))):
+        updated = case if record is None else dict(case,paired_structural_qualification=record)
+        handoff = dict(selected,scenario_qualification=dict(scope=scope,cases={"center":updated}))
+        with pytest.raises(ValueError, match="[Pp]aired structural"):
+            export_selected(handoff,tmp_path/"blocked")
+        assert not (tmp_path/"blocked").exists()

@@ -877,6 +877,26 @@ Performance on a new service export or a physical depth camera is unmeasured.
 Append `--check-annulus` to the first-surface command for the [per-target
 errors and neighbor counts](marker-web-402-annulus.csv).
 
+### Does the two-neighbor decision transfer to the WEB workcell mesh?
+
+We froze the source-derived 15 mm spacing, nominal reference heights,
+1 mm tolerance and two-neighbor rule. We then changed only the mesh used
+to predict the five observed depths, substituting the decoded job 400
+export. The targets, ray positions and reference heights remained common.
+The result was identical for every decision: 36/36 nominal targets passed,
+followed by 36/36, 18/36, 36/36 and 3/36 at the four camera ranges.
+These are 180 paired placements on one workcell, including nominal controls.
+
+One local observation did change. At 1 m, `bushing-3-3` had one matching
+neighbor on the source and none on the export. Its center already missed
+the reference floor height by more than 41 mm on both, so the decision
+remained a rejection. The 15 rays outside the intended flange still
+failed, as did three rays through the intended bore. The marker poses
+come from local restoration; this comparison isolates mesh geometry.
+
+Use `--annulus-export artifacts/beta/complex-workcell-001/decoded.glb`
+in place of `--check-annulus` for the [export observations](workcell-web-400-annulus.csv).
+
 ### Datum resolution for a shared four-bin insertion
 
 Can the same calibration offset be entered at finite resolution? We held

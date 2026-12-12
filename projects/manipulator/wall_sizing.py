@@ -1052,6 +1052,20 @@ def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, 
     if paired_increase_limits is not None:
         report["paired_increase_limits"] = dict(stress_pa=paired_increase_limits[0], bending_m=paired_increase_limits[1],
                                                 reference="nominal starting sections at the same load and pose")
+        if best is not None:
+            evidence = dict(nominal_stock={k:best[k] for k in ("upper_wall_m","forearm_wall_m","arm_link_mass_kg")},
+                            reference_wall_m={name:sections[name].wall_thickness_m for name in ("upper_arm","forearm")},
+                            limits=report["paired_increase_limits"], poses_rad=report["poses_rad"],
+                            payload_com_m=list(payload_com_m), tool_mass_kg=tool_mass_kg, tool_com_m=list(tool_com_m),
+                            wall_undersize_m=list(wall_undersize_m), point_cases=[])
+            for case,mass,endpoint,point in _load_endpoints(best, target_kg, required_reserve_kg, None):
+                evidence["point_cases"].append(dict(load_case=case, payload_kg=mass, endpoint=endpoint,
+                        upper_wall_m=point["upper_wall_m"], forearm_wall_m=point["forearm_wall_m"],
+                        **point["paired_increase_checks"]))
+            if service_payload_range_kg is not None:
+                evidence["service"] = dict(payload_range_kg=list(service_payload_range_kg),
+                                           **best["service_payload_range"]["paired_increase_check"])
+            best["paired_structural_qualification"] = evidence
     if play:
         report["elastic_backlash_check"] = dict(allowable_m=elastic_play_limit_m, elastic_model=displacement_model,
                                                 full_spans_rad=next(iter(play.values()))["full_spans_rad"])
