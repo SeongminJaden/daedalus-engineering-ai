@@ -1,0 +1,146 @@
+{
+  "job": 400,
+  "mesh_sha256": {
+    "workcell.glb": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+    "decoded.glb": "37e6db59740c0376ad0824230ffd6ae00113530ef4f37d8edb8c2a03b02629cb"
+  },
+  "camera_xz_m": [
+    0.87,
+    -0.62
+  ],
+  "true_yaw_deg": 98,
+  "candidate_yaws_deg": [
+    8,
+    98,
+    188,
+    278
+  ],
+  "pitch_mm": 5,
+  "height_cutoff_m": 0.72,
+  "rows": [
+    {
+      "mesh": "workcell.glb",
+      "radius_mm": 100,
+      "rays": 80,
+      "mismatch_counts": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "best_yaws_deg": [
+        8,
+        98,
+        188,
+        278
+      ]
+    },
+    {
+      "mesh": "workcell.glb",
+      "radius_mm": 200,
+      "rays": 160,
+      "mismatch_counts": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "best_yaws_deg": [
+        8,
+        98,
+        188,
+        278
+      ]
+    },
+    {
+      "mesh": "workcell.glb",
+      "radius_mm": 400,
+      "rays": 320,
+      "mismatch_counts": [
+        72,
+        0,
+        72,
+        84
+      ],
+      "best_yaws_deg": [
+        98
+      ]
+    },
+    {
+      "mesh": "workcell.glb",
+      "radius_mm": 600,
+      "rays": 480,
+      "mismatch_counts": [
+        152,
+        0,
+        152,
+        244
+      ],
+      "best_yaws_deg": [
+        98
+      ]
+    },
+    {
+      "mesh": "decoded.glb",
+      "radius_mm": 100,
+      "rays": 80,
+      "mismatch_counts": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "best_yaws_deg": [
+        8,
+        98,
+        188,
+        278
+      ]
+    },
+    {
+      "mesh": "decoded.glb",
+      "radius_mm": 200,
+      "rays": 160,
+      "mismatch_counts": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "best_yaws_deg": [
+        8,
+        98,
+        188,
+        278
+      ]
+    },
+    {
+      "mesh": "decoded.glb",
+      "radius_mm": 400,
+      "rays": 320,
+      "mismatch_counts": [
+        72,
+        0,
+        72,
+        84
+      ],
+      "best_yaws_deg": [
+        98
+      ]
+    },
+    {
+      "mesh": "decoded.glb",
+      "radius_mm": 600,
+      "rays": 480,
+      "mismatch_counts": [
+        152,
+        0,
+        152,
+        244
+      ],
+      "best_yaws_deg": [
+        98
+      ]
+    }
+  ]
+}

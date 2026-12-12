@@ -845,3 +845,13 @@ def test_required_common_additional_play_selects_lightest_qualified_stock():
             witness = interval["upper_witness"]
             assert (witness["scenario"], witness["endpoint"], witness["pose"], witness["constraint"]) == (
                 "stroke_end", "both_reduced", "extended", "elastic_backlash")
+            if enforce:
+                replay = select_walls(
+                    [witness["upper_wall_m"]], [witness["forearm_wall_m"]], 30e6, .0008, [300]*6,
+                    target_kg=witness["payload_kg"], payload_com_m=witness["payload_com_m"],
+                    waypoints=options["waypoints"], elastic_play_limit_m=.0008,
+                    elastic_play_spans=list(assembly["worst_full_spans_rad"].items()))
+                point = replay["candidates"][0]["elastic_backlash_budget"]["poses"]["extended"]
+                for term in ("elastic_m", "backlash_bound_m", "combined_bound_m"):
+                    assert witness[term] == pytest.approx(point[term], abs=1e-12)
+                assert witness["combined_bound_m"] == pytest.approx(witness["shared_limit_m"])

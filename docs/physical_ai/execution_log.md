@@ -7406,3 +7406,20 @@ For specified gearbox play, the 3/3 mm and 4/3 mm link pairs reported
 25 kg. Elastic displacement and gearbox play governed both at full stroke
 with the arm extended and both walls undersize. Two focused regressions
 passed. [Example and output interpretation](../../core/assembly/README.md#select-stock-for-a-specified-gearbox-manufacturing-allowance).
+
+### 2026-12-12 · using surrounding geometry to disambiguate camera yaw
+
+Four depth spokes from the fourth tray center matched all four headings
+at 200 mm radius. At 400 mm radius only 98° matched, with zero of 320
+rays mismatching and at least 72 mismatches for every competing heading.
+The source and the archived WEB export agreed. The authenticated issue
+dashboard showed 13 New reports, no replies and 43 credits. The guide
+was reviewed and the control used no credits.
+[Workcell orientation comparison](pai-2-compression.md#breaking-the-quarter-turn-ambiguity-with-the-surrounding-workcell).
+
+At the limiting payload for each stock pair, the modeled 0.800000 mm TCP
+displacement budget comprised 0.421215 mm of elastic deflection and a
+0.378785 mm gearbox-play bound. The 4/3 mm pair reached that limit at
+27.978138 kg, versus 23.975474 kg for 3/3 mm. Three focused tests passed,
+including forward checks at the limiting loads.
+[Structural and play contributions](../../core/assembly/README.md#select-stock-for-a-specified-gearbox-manufacturing-allowance).

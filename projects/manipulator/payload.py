@@ -263,6 +263,15 @@ def screen(limits_nm, target_kg=SPEC.payload_kg, margin=SPEC.torque_margin, *,
                                         ("max",envelope.limiting_joint,envelope.limiting_pose)):
                     if span.get(side+"_constraint") == "torque":
                         span[side+"_joint"], span[side+"_pose"] = joint, pose
+                    if span["feasible"] and span[side+"_constraint"] == "elastic_backlash":
+                        name = span[side+"_pose"]
+                        mass = span[side+"_payload_kg"]
+                        bias = unloaded[model]["poses"][name]["total_world_m"]
+                        slope = unit[model]["poses"][name]["total_world_m"]
+                        elastic = math.hypot(*(b + mass * j for b, j in zip(bias, slope)))
+                        play_bound = play_bounds[name]
+                        span[side+"_elastic_play"] = dict(elastic_m=elastic, backlash_bound_m=play_bound,
+                                combined_bound_m=elastic + play_bound, shared_limit_m=shared_limit)
                 record["elastic_play_payload_interval"] = span
         return record
 

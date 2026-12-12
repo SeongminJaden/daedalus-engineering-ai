@@ -478,7 +478,7 @@ def _wall_axial_interval(endpoints, target_kg, reserve_kg, field="beam_axial_pay
                 continue
             witness = dict(**wall, payload_kg=mass, constraint=span[side+"_constraint"],
                            pose=span[side+"_pose"], joint=span.get(side+"_joint"))
-            for extra in ("_corner","_shear","_von_mises","_column","_plate"):
+            for extra in ("_corner","_shear","_von_mises","_column","_plate","_elastic_play"):
                 if side+extra in span:
                     witness.update(span[side+extra])
             if side == "min" and (lower is None or mass > lower):

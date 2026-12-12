@@ -2149,3 +2149,30 @@ The ambiguity was present in the source mesh as well as the WEB export.
 
 Run `python -m scripts.localize_workcell_tray artifacts/beta/complex-workcell-001 docs/physical_ai --yaw`
 to reproduce the [four rendered observations](workcell-web-400-tray-yaw.json).
+
+### Breaking the quarter-turn ambiguity with the surrounding workcell
+
+With the fourth tray center known, can the workcell around it resolve
+the four candidate camera headings? We placed four orthogonal rows of
+overhead depth rays around the same center. Each ray recorded whether the
+first surface exceeded world Y = 720 mm. A miss counted as background.
+We rendered the observation at 98° and the source reference at 8°.
+Cyclically reordering the four reference rows gives the predictions for
+8°, 98°, 188° and 278° without changing their radial sampling.
+
+| Maximum ray radius | Rays at 5 mm pitch | Mismatches at 8° / 98° / 188° / 278° |
+| --- | ---: | --- |
+| 100 mm | 80 | 0 / 0 / 0 / 0 |
+| 200 mm | 160 | 0 / 0 / 0 / 0 |
+| 400 mm | 320 | 72 / 0 / 72 / 84 |
+| 600 mm | 480 | 152 / 0 / 152 / 244 |
+
+Both the source and the WEB export gave these counts against the source
+reference. At 400 mm radius, surrounding geometry resolved the heading.
+At that radius even 35 arbitrary binary ray errors would leave the
+correct candidate strictly better than the nearest competitor: each
+error can reduce their 72-vote difference by at most two. This bound
+applies to the four discrete headings and this centered, ideal camera.
+
+Run `python -m scripts.replay_workcell_yaw_context artifacts/beta/complex-workcell-001 docs/physical_ai`
+to reproduce the [scores for both meshes](workcell-web-400-yaw-context.json).

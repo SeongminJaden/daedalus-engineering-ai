@@ -3963,3 +3963,11 @@ can coexist with an uncovered lower service endpoint or a failed drive
 check. Use the assembly's `passes` field for the complete decision.
 The margin is null for an empty interval or an unbounded upper end;
 `feasible` distinguishes the two cases.
+
+At each stock's limiting load in this example, `upper_witness.elastic_m`
+is **0.421215 mm** and `backlash_bound_m` is **0.378785 mm**. Their sum
+uses the full **0.800000 mm** displacement allowance. The play term is a
+conservative bound on TCP motion relative to the nominal gearbox position.
+The thicker upper link carries 4.002664 kg more before reaching the same
+elastic displacement. These terms are reported when the combined limit
+governs a finite payload boundary.
