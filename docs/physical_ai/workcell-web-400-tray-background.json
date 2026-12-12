@@ -1,0 +1,390 @@
+{
+  "job": 400,
+  "mesh_sha256": {
+    "workcell.glb": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+    "decoded.glb": "37e6db59740c0376ad0824230ffd6ae00113530ef4f37d8edb8c2a03b02629cb"
+  },
+  "motion_xz_mm": [
+    7.3,
+    -5.7
+  ],
+  "pitch_mm": 5,
+  "rows": [
+    {
+      "mesh": "workcell.glb",
+      "true_tray": 0,
+      "background_m": 0.0,
+      "cutoff_m": 0.37,
+      "valid_rays": 260,
+      "raw_validity_candidates": [],
+      "height_candidates": [
+        0
+      ],
+      "bias_replay": [],
+      "classification_margin_mm": 370.0
+    },
+    {
+      "mesh": "workcell.glb",
+      "true_tray": 0,
+      "background_m": 0.7,
+      "cutoff_m": 0.72,
+      "valid_rays": 260,
+      "raw_validity_candidates": [],
+      "height_candidates": [
+        0
+      ],
+      "bias_replay": [
+        {
+          "bias_mm": -21,
+          "candidates": []
+        },
+        {
+          "bias_mm": -19,
+          "candidates": [
+            0
+          ]
+        },
+        {
+          "bias_mm": 19,
+          "candidates": [
+            0
+          ]
+        },
+        {
+          "bias_mm": 21,
+          "candidates": []
+        }
+      ],
+      "classification_margin_mm": 20.000000000000018
+    },
+    {
+      "mesh": "workcell.glb",
+      "true_tray": 1,
+      "background_m": 0.0,
+      "cutoff_m": 0.37,
+      "valid_rays": 260,
+      "raw_validity_candidates": [],
+      "height_candidates": [
+        1
+      ],
+      "bias_replay": [],
+      "classification_margin_mm": 370.0
+    },
+    {
+      "mesh": "workcell.glb",
+      "true_tray": 1,
+      "background_m": 0.7,
+      "cutoff_m": 0.72,
+      "valid_rays": 260,
+      "raw_validity_candidates": [],
+      "height_candidates": [
+        1
+      ],
+      "bias_replay": [
+        {
+          "bias_mm": -21,
+          "candidates": []
+        },
+        {
+          "bias_mm": -19,
+          "candidates": [
+            1
+          ]
+        },
+        {
+          "bias_mm": 19,
+          "candidates": [
+            1
+          ]
+        },
+        {
+          "bias_mm": 21,
+          "candidates": []
+        }
+      ],
+      "classification_margin_mm": 20.000000000000018
+    },
+    {
+      "mesh": "workcell.glb",
+      "true_tray": 2,
+      "background_m": 0.0,
+      "cutoff_m": 0.37,
+      "valid_rays": 260,
+      "raw_validity_candidates": [],
+      "height_candidates": [
+        2
+      ],
+      "bias_replay": [],
+      "classification_margin_mm": 370.0
+    },
+    {
+      "mesh": "workcell.glb",
+      "true_tray": 2,
+      "background_m": 0.7,
+      "cutoff_m": 0.72,
+      "valid_rays": 260,
+      "raw_validity_candidates": [],
+      "height_candidates": [
+        2
+      ],
+      "bias_replay": [
+        {
+          "bias_mm": -21,
+          "candidates": []
+        },
+        {
+          "bias_mm": -19,
+          "candidates": [
+            2
+          ]
+        },
+        {
+          "bias_mm": 19,
+          "candidates": [
+            2
+          ]
+        },
+        {
+          "bias_mm": 21,
+          "candidates": []
+        }
+      ],
+      "classification_margin_mm": 20.000000000000018
+    },
+    {
+      "mesh": "workcell.glb",
+      "true_tray": 3,
+      "background_m": 0.0,
+      "cutoff_m": 0.37,
+      "valid_rays": 260,
+      "raw_validity_candidates": [],
+      "height_candidates": [
+        3
+      ],
+      "bias_replay": [],
+      "classification_margin_mm": 370.0
+    },
+    {
+      "mesh": "workcell.glb",
+      "true_tray": 3,
+      "background_m": 0.7,
+      "cutoff_m": 0.72,
+      "valid_rays": 260,
+      "raw_validity_candidates": [],
+      "height_candidates": [
+        3
+      ],
+      "bias_replay": [
+        {
+          "bias_mm": -21,
+          "candidates": []
+        },
+        {
+          "bias_mm": -19,
+          "candidates": [
+            3
+          ]
+        },
+        {
+          "bias_mm": 19,
+          "candidates": [
+            3
+          ]
+        },
+        {
+          "bias_mm": 21,
+          "candidates": []
+        }
+      ],
+      "classification_margin_mm": 20.000000000000018
+    },
+    {
+      "mesh": "decoded.glb",
+      "true_tray": 0,
+      "background_m": 0.0,
+      "cutoff_m": 0.37,
+      "valid_rays": 260,
+      "raw_validity_candidates": [],
+      "height_candidates": [
+        0
+      ],
+      "bias_replay": [],
+      "classification_margin_mm": 369.9653196334839
+    },
+    {
+      "mesh": "decoded.glb",
+      "true_tray": 0,
+      "background_m": 0.7,
+      "cutoff_m": 0.72,
+      "valid_rays": 260,
+      "raw_validity_candidates": [],
+      "height_candidates": [
+        0
+      ],
+      "bias_replay": [
+        {
+          "bias_mm": -21,
+          "candidates": []
+        },
+        {
+          "bias_mm": -19,
+          "candidates": [
+            0
+          ]
+        },
+        {
+          "bias_mm": 19,
+          "candidates": [
+            0
+          ]
+        },
+        {
+          "bias_mm": 21,
+          "candidates": []
+        }
+      ],
+      "classification_margin_mm": 19.965319633483915
+    },
+    {
+      "mesh": "decoded.glb",
+      "true_tray": 1,
+      "background_m": 0.0,
+      "cutoff_m": 0.37,
+      "valid_rays": 260,
+      "raw_validity_candidates": [],
+      "height_candidates": [
+        1
+      ],
+      "bias_replay": [],
+      "classification_margin_mm": 369.9653196334839
+    },
+    {
+      "mesh": "decoded.glb",
+      "true_tray": 1,
+      "background_m": 0.7,
+      "cutoff_m": 0.72,
+      "valid_rays": 260,
+      "raw_validity_candidates": [],
+      "height_candidates": [
+        1
+      ],
+      "bias_replay": [
+        {
+          "bias_mm": -21,
+          "candidates": []
+        },
+        {
+          "bias_mm": -19,
+          "candidates": [
+            1
+          ]
+        },
+        {
+          "bias_mm": 19,
+          "candidates": [
+            1
+          ]
+        },
+        {
+          "bias_mm": 21,
+          "candidates": []
+        }
+      ],
+      "classification_margin_mm": 19.965319633483915
+    },
+    {
+      "mesh": "decoded.glb",
+      "true_tray": 2,
+      "background_m": 0.0,
+      "cutoff_m": 0.37,
+      "valid_rays": 260,
+      "raw_validity_candidates": [],
+      "height_candidates": [
+        2
+      ],
+      "bias_replay": [],
+      "classification_margin_mm": 369.9653196334839
+    },
+    {
+      "mesh": "decoded.glb",
+      "true_tray": 2,
+      "background_m": 0.7,
+      "cutoff_m": 0.72,
+      "valid_rays": 260,
+      "raw_validity_candidates": [],
+      "height_candidates": [
+        2
+      ],
+      "bias_replay": [
+        {
+          "bias_mm": -21,
+          "candidates": []
+        },
+        {
+          "bias_mm": -19,
+          "candidates": [
+            2
+          ]
+        },
+        {
+          "bias_mm": 19,
+          "candidates": [
+            2
+          ]
+        },
+        {
+          "bias_mm": 21,
+          "candidates": []
+        }
+      ],
+      "classification_margin_mm": 19.965319633483915
+    },
+    {
+      "mesh": "decoded.glb",
+      "true_tray": 3,
+      "background_m": 0.0,
+      "cutoff_m": 0.37,
+      "valid_rays": 260,
+      "raw_validity_candidates": [],
+      "height_candidates": [
+        3
+      ],
+      "bias_replay": [],
+      "classification_margin_mm": 369.9653196334839
+    },
+    {
+      "mesh": "decoded.glb",
+      "true_tray": 3,
+      "background_m": 0.7,
+      "cutoff_m": 0.72,
+      "valid_rays": 260,
+      "raw_validity_candidates": [],
+      "height_candidates": [
+        3
+      ],
+      "bias_replay": [
+        {
+          "bias_mm": -21,
+          "candidates": []
+        },
+        {
+          "bias_mm": -19,
+          "candidates": [
+            3
+          ]
+        },
+        {
+          "bias_mm": 19,
+          "candidates": [
+            3
+          ]
+        },
+        {
+          "bias_mm": 21,
+          "candidates": []
+        }
+      ],
+      "classification_margin_mm": 19.965319633483915
+    }
+  ]
+}

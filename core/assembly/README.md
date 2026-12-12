@@ -3687,3 +3687,22 @@ viable choices and governing holding-load witness, including when the
 installed ratio fails. The input torque factor and modeled play are held
 fixed across ratio alternatives. Torque available at speed requires a
 separate motor-curve assessment.
+
+#### Reserve torque and speed in the stroke ratio catalog
+
+In the same 60 mm shoulder example, offer ratios 54, 54.5 and 55 using
+`--stroke-ratio-candidate`. Add `--catalog-holding-headroom .01
+--catalog-speed-headroom .005` to retain at least 1% of the 5 N·m motor
+holding rating and 0.5% of the 110 rad/s speed limit.
+
+| Ratio magnitude | Remaining holding torque | Remaining motor speed | Meets both reserves |
+| ---: | ---: | ---: | --- |
+| 54 | 0.035324 N·m | 2 rad/s | No, holding |
+| **54.5** | **0.080871 N·m** | **1 rad/s** | Yes |
+| 55 | 0.125591 N·m | 0 rad/s | No, speed |
+
+The minimum required reserves are 0.05 N·m and 0.55 rad/s. Each
+`candidate_demands` entry reports the absolute spare capacity, utilization
+and separate pass flags. Margins filter the discrete catalog; the reported
+continuous interval uses the original motor ratings. The same margin flags
+apply to both shared and mandatory-stroke catalogs when both are requested.

@@ -289,7 +289,7 @@ def _travel_endpoint(stock, options, origin, delta, fraction):
                 covered=candidate["service_payload_range"]["passes"])
 
 
-def _stroke_motor_screen(stock, options, start, end, drives, ratings, speeds, catalogs):
+def _stroke_motor_screen(stock, options, start, end, drives, ratings, speeds, catalogs, holding_headroom, speed_headroom):
     low, high = options["service_payload_range_kg"]
     gauges = dict(upper_walls_m=[stock["upper_wall_m"]], forearm_walls_m=[stock["forearm_wall_m"]])
     cases = {}
@@ -311,6 +311,17 @@ def _stroke_motor_screen(stock, options, start, end, drives, ratings, speeds, ca
         interval = _shared_reduction({joint:dict(minimum_abs_ratio=lower,maximum_abs_ratio=upper)}, [joint], catalog)
         interval.update(required_output_nm=required, speed_check=speeds[joint],
                         holding_witness=outputs["joints"][joint]["governing_witness"])
+        row = {"minimum_reductions": {joint:dict(required_joint_nm=required, minimum_abs_ratio=lower)}}
+        choices = []
+        for ratio in catalog:
+            demand = _catalog_drive_demands(ratio, [joint], row, drives, ratings, speeds, holding_headroom, speed_headroom)
+            axis = demand["joints"][joint]
+            torque, speed = axis["motor_holding_nm"], axis["motor_speed_rad_s"]
+            choices.append(dict(abs_ratio=ratio, **axis, passes=demand["passes"],
+                                holding_spare_nm=None if torque is None else ratings[joint]-torque,
+                                speed_spare_rad_s=None if speed is None else speeds[joint]["motor_limit_rad_s"]-speed))
+        interval.update(candidate_demands=choices, viable_abs_ratios=[c["abs_ratio"] for c in choices if c["passes"]],
+                        required_headroom=dict(holding=holding_headroom, speed=speed_headroom))
         motors["joints"][joint]["stroke_ratio_catalog"] = interval
     motors.update(passes=all(m["passes"] for j,m in motors["joints"].items() if j in ratings),
                   service_payload_range_kg=[low,high], center_endpoints_tool_m=[start,end])
@@ -369,8 +380,8 @@ def compare_scenarios(scenarios, *, export_directory=None, static_drives=None, m
     for fraction in (catalog_holding_headroom, catalog_speed_headroom):
         if isinstance(fraction, bool) or not math.isfinite(fraction) or not 0 <= fraction <= 1:
             raise ValueError("Catalog motor headroom must be a finite fraction from 0 to 1")
-    if (catalog_holding_headroom or catalog_speed_headroom) and shared_reduction_candidates is None:
-        raise ValueError("Catalog motor headroom requires discrete shared reduction candidates")
+    if (catalog_holding_headroom or catalog_speed_headroom) and shared_reduction_candidates is None and not stroke_catalogs:
+        raise ValueError("Catalog motor headroom requires discrete shared or stroke reduction candidates")
     if shared_reduction_candidates is not None:
         if (not shared_reduction_joints or not shared_reduction_candidates or any(
                 isinstance(r, bool) or not isinstance(r, (int, float)) or not math.isfinite(r) or r < 1
@@ -538,7 +549,8 @@ def compare_scenarios(scenarios, *, export_directory=None, static_drives=None, m
             gate["passes"] = gate["origin_covered"] and endpoint["covered"]
             if stroke_motor_hold:
                 gate["motor_holding"] = _stroke_motor_screen(stock, options, centers[origin_name],
-                                                            endpoint["center_tool_m"], drives, ratings, speeds, stroke_catalogs)
+                                                            endpoint["center_tool_m"], drives, ratings, speeds, stroke_catalogs,
+                                                            catalog_holding_headroom, catalog_speed_headroom)
                 gate["passes"] &= gate["motor_holding"]["passes"]
         common = [stock for stock in common if stock["required_com_travel"]["passes"]]
 

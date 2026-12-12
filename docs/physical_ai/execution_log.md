@@ -7188,3 +7188,20 @@ For a 5 N·m shoulder motor and 0.8 static transfer factor, the 60 mm
 stroke requires a reduction magnitude of at least 53.618503. The specified
 joint and motor speed limits cap it at 55. Catalog ratios 54 and 55 pass
 both screens. [Catalog replay](../../core/assembly/README.md#size-a-gearbox-ratio-for-the-mandatory-stroke).
+
+### WEB job 400 · tray identification with background returns
+
+Adding a floor made every scanline ray valid. Matching validity alone
+rejected every candidate. A world-height threshold recovered the four
+tray IDs on both saved meshes for two background heights. For a plane
+40 mm below the bench, ±19 mm of scanline height bias retained the IDs;
+±21 mm caused rejection. The original empty-background replay reproduced
+byte-for-byte. The dashboard showed 13 New reports and 43 credits.
+[Background and bias controls](pai-2-compression.md#tray-identity-with-a-visible-background).
+
+### Robot design · explicit torque and speed reserve per ratio
+
+Of shoulder ratios 54, 54.5 and 55, only 54.5 retains the requested 1%
+standstill torque and 0.5% speed reserves for the 60 mm case. The motor
+has 0.080871 N·m and 1 rad/s spare at that ratio.
+[Reserve comparison](../../core/assembly/README.md#reserve-torque-and-speed-in-the-stroke-ratio-catalog).

@@ -643,6 +643,16 @@ def test_stroke_ratio_catalog_replays_working_ratio_and_speed_boundary():
         span = r["candidates"][0]["required_com_travel"]["motor_holding"]["joints"][joint]["stroke_ratio_catalog"]
         assert span["minimum_abs_ratio"] == pytest.approx(214.474012565/(5*.8))
         assert span["maximum_abs_ratio"] == 55 and span["viable_abs_ratios"] == [54,55]
+    filtered = compare_scenarios([("center",[0,0,0])],**(opts | {
+        "stroke_ratio_candidates":[(joint,x) for x in (54,54.5,55)],
+        "catalog_holding_headroom":.01, "catalog_speed_headroom":.005}), static_drives=[(joint,-50,.8)])
+    catalog = filtered["candidates"][0]["required_com_travel"]["motor_holding"]["joints"][joint]["stroke_ratio_catalog"]
+    assert catalog["viable_abs_ratios"] == [54.5]
+    slow, middle, fast = catalog["candidate_demands"]
+    assert not slow["holding_passes"] and slow["speed_passes"]
+    assert fast["holding_passes"] and not fast["speed_passes"]
+    assert middle["holding_spare_nm"] == pytest.approx(5-214.474012565/(54.5*.8))
+    assert middle["speed_spare_rad_s"] == 1. and middle["passes"]
     accepted = run(55.)["selected"]
     assert accepted["required_com_travel"]["passes"]
     assert accepted["required_com_travel"]["motor_holding"]["joints"][joint]["required_nm"] == pytest.approx(214.474012565/44)

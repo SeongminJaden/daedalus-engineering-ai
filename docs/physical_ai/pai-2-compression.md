@@ -1841,3 +1841,25 @@ ray missing the bench returns no background surface.
 
 Run `python -m scripts.identify_workcell_tray artifacts/beta/complex-workcell-001 docs/physical_ai`
 for the [ray counts and surviving tray identities](workcell-web-400-tray-identity.json).
+
+### Tray identity with a visible background
+
+A valid depth return can come from the floor as well as the bench. We
+replayed the 1,300 mm scanline with an infinite horizontal plane at Y = 0
+and then at Y = 700 mm, 40 mm below the nominal bench top. Each ray takes
+the higher of the plane and the first scene surface. All 260 rays now have
+finite range. The previous validity-based matcher rejected every tray
+hypothesis in all 16 cases (four trays, two planes, two meshes).
+
+With a known background height, classify points above the midpoint between
+that plane and the nominal bench top as foreground. Thresholds of 370 and
+720 mm recovered the correct tray in every case. For the raised background
+the closest sampled height to the threshold was 20.000 mm on the source
+and 19.965 mm on the export. Applying a uniform height bias of either sign
+at 19 mm retained every tray ID. At 21 mm either sign left no candidate
+on either mesh. These margins apply to heights on the wide scanline with
+local landmark estimates held fixed. The calculation assumes a level
+background of known height and calibrated camera orientation.
+
+Append `--background` to the identity replay for the
+[per-tray results and bias controls](workcell-web-400-tray-background.json).
