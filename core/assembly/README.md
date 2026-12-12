@@ -3409,3 +3409,35 @@ gears shift. It includes upper-arm and forearm bending, and adds joint twist
 if stiffnesses are supplied. Axial strain, tube torsion, changes in gravity
 load caused by the shifted geometry, contact and dynamics are excluded.
 The bound applies to this superposed static model at the sampled poses.
+
+#### Select tube gauges against the shared position budget
+
+The wall selector applies the shared budget at every sampled pose, specified
+wall undersize endpoint and requested reserve load. The original stress,
+static torque and elastic displacement checks still apply. This example
+offers the same three gauges for each tube at a 20 kg extended-arm load.
+
+```sh
+pose_file=$(mktemp)
+printf '%s\n' '{"extended":[0,0,0,0,0,0]}' > "$pose_file"
+python -m projects.manipulator.wall_sizing --waypoints "$pose_file" --target-kg 20 \
+  --upper-walls-m .0012 .002 .004 --forearm-walls-m .0012 .002 .004 \
+  --stress-limit-pa 30000000 --tool-limit-m .0008 --limits-nm 50 180 150 50 60 50 \
+  --elastic-play-span j2_shoulder .001 --elastic-play-limit-m .0008
+rm "$pose_file"
+```
+
+With the 0.8 mm shared allowance, the lightest qualified pair has **2 mm
+walls on both links**, arm-link mass **1.589214 kg**, peak root normal
+stress **9.421 MPa**, and combined position bound **0.731304 mm**.
+Omitting both gear-play options selects 1.2 mm walls on both links at
+**1.398741 kg**. That pair passes the 30 MPa stress limit, but a modeled
+shoulder flank shifts the loaded tool by **0.993647 mm**.
+
+The `governing_elastic_backlash` record identifies the load, endpoint and
+pose with the largest combined bound. A candidate with an inconclusive
+bound is ineligible and receives a separate tradeoff finding from one with
+a modeled exceedance. The combined check uses the selected displacement
+model, including joint compliance or tube torsion when requested, and the
+nominal-pose superposition assumptions above. It qualifies the specified
+load cases; inverse payload intervals retain their documented criteria.

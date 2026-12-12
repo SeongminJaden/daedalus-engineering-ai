@@ -11,7 +11,7 @@ import numpy as np
 from core.materials import get_material
 from physics.buckling import analyze_column
 from .arm import joint_segment_samples, starting_sections
-from .payload import default_waypoints, load_waypoints, screen
+from .payload import _elastic_play_budget, _pose_play, default_waypoints, load_waypoints, screen
 from .spec import SPEC
 
 
@@ -195,6 +195,12 @@ def _tradeoff(row, report):
             if not point.get(check + "_passes", True):
                 record(check, point.get(check + "_link", "tool"), point[check + "_pose"],
                        point[field], report[allowable], unit)
+        budget = point.get("elastic_backlash_budget")
+        if budget and budget["verdict"] != "bounded_within_limit":
+            observed = budget["verdict"] == "observed_exceedance"
+            pose = budget["witness_pose"] if observed else budget["governing_pose"]
+            demand = budget["poses"][pose]["sampled_combined_m"] if observed else budget["peak_bound_m"]
+            record("elastic_backlash", "tool", pose, demand, budget["allowable_m"], "m", budget["verdict"])
         if "stress_displacement_headroom" in point:
             gate = point["stress_displacement_headroom"]
             for check, fraction in gate["fractions"].items():
@@ -501,7 +507,8 @@ def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, 
                  column_compressive_yield_pa=None, plate_buckling_k=None, plate_proportional_limit_pa=None, plate_min_factor=1.,
                  include_joint_requirements=False, report_holding_torques=False, required_reserve_kg=0., link_mass_budget_kg=None,
                  selection_objective="min-mass", min_stress_displacement_headroom=0., compare_frontier_torques=False,
-                 holding_rating_reserve=None, holding_rating_candidates=None, shared_rating_joints=None):
+                 holding_rating_reserve=None, holding_rating_candidates=None, shared_rating_joints=None,
+                 elastic_play_spans=None, elastic_play_limit_m=None):
     """Compare catalog pairs at fixed outer dimensions, payload, tool and sampled poses."""
     if shared_rating_joints is not None and not holding_rating_candidates:
         raise ValueError("Shared holding rating requires candidate ratings for the requested joints")
@@ -616,6 +623,8 @@ def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, 
     displacement_model = ("tool_with_tube_torsion" if tube_torsion else
                           "tool_with_joint_compliance" if joint_stiffness_nm_rad is not None else "tool_bending")
 
+    play = _pose_play(default_waypoints() if waypoints is None else waypoints, elastic_play_spans, elastic_play_limit_m)
+
     def evaluate(a, b, payload_kg, compute_capacity):
         overrides = {"upper_arm": replace(sections["upper_arm"], wall_thickness_m=a),
                      "forearm": replace(sections["forearm"], wall_thickness_m=b)}
@@ -646,6 +655,10 @@ def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, 
                    displacement_passes=displacement_ok,
                    stress_passes=stress <= stress_limit_pa, bending_passes=bending["peak_m"] <= tool_limit_m,
                    torque_passes=design["target_within_static_limits"], passes=passed)
+        if play:
+            budget = _elastic_play_budget(response, play, elastic_play_limit_m)
+            row["elastic_backlash_budget"] = budget
+            row["passes"] = row["passes"] and budget["verdict"] == "bounded_within_limit"
         if min_stress_displacement_headroom:
             fractions = dict(stress=_fractional_headroom(stress/stress_limit_pa),
                              displacement=_fractional_headroom(response["peak_m"]/tool_limit_m))
@@ -839,6 +852,12 @@ def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, 
             row["target_payload_passes"] = row["passes"]
             row["reserve_case"] = reserve
             row["passes"] = row["target_payload_passes"] and reserve["passes"]
+        if play:
+            case, mass, endpoint, point = max(_load_endpoints(row, target_kg, required_reserve_kg, None),
+                    key=lambda entry:entry[3]["elastic_backlash_budget"]["peak_bound_m"])
+            budget = point["elastic_backlash_budget"]
+            row["governing_elastic_backlash"] = dict(load_case=case, payload_kg=mass, endpoint=endpoint,
+                    pose=budget["governing_pose"], bound_m=budget["peak_bound_m"], headroom_m=budget["bound_headroom_m"])
         if beam_axial_limit_m is not None:
             loads = [("target", target_kg, row)]
             if required_reserve_kg:
@@ -864,6 +883,9 @@ def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, 
                 allowable_tool_displacement_m=tool_limit_m, target_kg=target_kg, tool_mass_kg=tool_mass_kg,
                 tool_com_m=list(tool_com_m), payload_com_m=list(payload_com_m), poses_rad=sample["poses_rad"], torque_margin=sample["margin"],
                 torque_limits_nm=sample["limits_nm"], wall_undersize_m=list(wall_undersize_m))
+    if play:
+        report["elastic_backlash_check"] = dict(allowable_m=elastic_play_limit_m, elastic_model=displacement_model,
+                                                full_spans_rad=next(iter(play.values()))["full_spans_rad"])
     if min_stress_displacement_headroom:
         report["min_stress_displacement_headroom"] = min_stress_displacement_headroom
     report["qualified_by_stress_displacement_margin"] = _rank_stress_displacement(
@@ -1152,6 +1174,9 @@ def add_static_arguments(parser):
     parser.add_argument("--forearm-walls-m", nargs="+", type=float, required=True)
     parser.add_argument("--stress-limit-pa", type=float, required=True)
     parser.add_argument("--tool-limit-m", type=float, required=True)
+    parser.add_argument("--elastic-play-span", dest="elastic_play_spans", nargs=2, action="append",
+                        metavar=("JOINT","FULL_SPAN_RAD"), help="Modeled output backlash for the shared tool-origin budget")
+    parser.add_argument("--elastic-play-limit-m", type=float, help="Combined elastic displacement and backlash allowance")
     parser.add_argument("--beam-axial-limit-m", type=float, help="Separate tool displacement limit from axial strain plus bending of both tubes")
     parser.add_argument("--capacity-plate", action="store_true", help="Apply local wall plate compression and elastic applicability throughout the payload interval")
     parser.add_argument("--capacity-column", action="store_true", help="Apply the specified global column model across the axial displacement payload interval")

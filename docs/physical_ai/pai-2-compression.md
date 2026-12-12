@@ -1514,3 +1514,31 @@ reference-offset command. The [search results](workcell-web-400-tolerance-offset
 give nominal radial margins; subtract 30 µm to recover the budgeted
 margins in the table. Directly displacing the maximum-diameter pin toward
 the closest surface reproduced the results for both pairs of offsets.
+
+### Joint insertion and assembly datum limits
+
+A correction that clears a bore can move the pin outside its allowed
+assembly location. The previous +20, +80 µm correction at bushing-3-4
+moves the commanded pivot 82.46 µm from CAD. For this control we impose
+an illustrative 80 µm limit on the actual 3D pivot displacement, retaining
+the same pin OD and transverse-error assumptions. The sum of commanded
+offset magnitude and 25 µm positioning error must be at most 80 µm.
+This sufficient bound applies at the pivot on the upper face; angular
+alignment and position farther down the shaft are separate requirements.
+
+| Target | Offsets passing both checks out of 317 | Selected X, Z (µm) | Remaining radial clearance (µm) |
+| --- | ---: | ---: | ---: |
+| bushing-2-5 | 31 | +20, +50 | +38.46 |
+| bushing-3-4 | 3 | −20, +50 | +4.83 |
+| bushing-3-5 | 22 | +50, +20 | +27.62 |
+
+At each site we selected the sample with the greatest minimum clearance
+among those satisfying the datum bound. All three pivot displacement
+bounds are 78.86 µm (rounded upward). The other 33 commanded centers
+remain at CAD. Across both meshes all 36 locations then meet both checks,
+with a minimum remaining radial clearance of 4.83 µm. The 80 µm limit
+is a study input, not a measured requirement for a physical assembly.
+
+Append `--targets bushing-2-5 bushing-3-4 bushing-3-5 --reserve-um 30 --position-error-um 25 --datum-limit-um 80`
+to the reference-offset command. The [joint-budget results](workcell-web-400-datum-budget.json)
+contain the two mesh margins before the radial allowance is subtracted.

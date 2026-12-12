@@ -11,9 +11,13 @@ from scripts.compare_bushing_context import guided_margin_um
 from scripts.measure_bushing_probe_tilt import bushings
 
 
-def measure(directory, ring_record, plan_path, *, target=None, reserve_um=0.):
+def measure(directory, ring_record, plan_path, *, target=None, reserve_um=0., datum_limit_um=None, position_error_um=0.):
     if not math.isfinite(reserve_um) or reserve_um < 0:
         raise ValueError("Radial reserve must be nonnegative and finite")
+    if not math.isfinite(position_error_um) or position_error_um < 0 or position_error_um > reserve_um:
+        raise ValueError("Position error must be covered by the radial reserve")
+    if datum_limit_um is not None and (not math.isfinite(datum_limit_um) or datum_limit_um < 0):
+        raise ValueError("Datum limit must be finite and nonnegative")
     ring = json.loads(ring_record.read_text())
     plan = json.loads(plan_path.read_text())
     paths = [directory / n for n in ("workcell.glb", "decoded.glb")]
@@ -21,7 +25,7 @@ def measure(directory, ring_record, plan_path, *, target=None, reserve_um=0.):
     if (ring["sha256"] != hashes or plan["sha256"] != hashes or plan["job"] != 400
             or plan["ring_record_sha256"] != hashlib.sha256(ring_record.read_bytes()).hexdigest()):
         raise ValueError("Expected matching job 400 inputs and reference plan")
-    if target is None:
+    if target is None or target == "bushing-3-4":
         tray, = (r for r in plan["trays"] if r["tray"] == 3)
         target, = tray["unreachable"]
         reference, = tray["plan"]["references"]
@@ -45,8 +49,15 @@ def measure(directory, ring_record, plan_path, *, target=None, reserve_um=0.):
             trials.append(dict(x_um=x, z_um=z, original_um=margins[0], export_um=margins[1],
                                worst_um=min(margins)))
     passing = [t for t in trials if t["worst_um"] > reserve_um]
-    closest = min(passing, key=lambda t: (t["x_um"]**2+t["z_um"]**2, -t["worst_um"]), default=None)
     criteria = {"required_radial_reserve_um": reserve_um} if reserve_um else {}
+    if datum_limit_um is not None:
+        # At the pivot, the correction and implementation error add as vectors.
+        # Their norm is bounded by the sum of their magnitudes for every error direction.
+        admissible = [t for t in passing if math.hypot(t["x_um"], t["z_um"]) + position_error_um <= datum_limit_um]
+        criteria.update(datum_limit_um=datum_limit_um, position_error_um=position_error_um,
+                        both_qualified=len(admissible),
+                        best_within_datum=max(admissible, key=lambda t: t["worst_um"], default=None))
+    closest = min(passing, key=lambda t: (t["x_um"]**2+t["z_um"]**2, -t["worst_um"]), default=None)
     return dict(**criteria, sha256=hashes, plan_sha256=hashlib.sha256(plan_path.read_bytes()).hexdigest(), job=400,
                 reference=reference, target=target, pivot_m=pivot.tolist(), slope_xz=slope,
                 diameter_mm=ring["diameter_mm"], grid_spacing_um=10, disk_radius_um=100,
@@ -61,10 +72,16 @@ if __name__ == "__main__":
         parser.add_argument(name, type=Path)
     parser.add_argument("--targets", nargs="+", help="Assigned targets to screen at their frozen directions")
     parser.add_argument("--reserve-um", type=float, default=0., help="Combined radial allowance")
+    parser.add_argument("--datum-limit-um", type=float, help="3D position allowance at the nominal upper-face pivot")
+    parser.add_argument("--position-error-um", type=float, default=0., help="Bounded translation included in the radial reserve")
     args = parser.parse_args()
+    if args.position_error_um and args.datum_limit_um is None:
+        parser.error("Supply a datum limit for the position-error check")
     if args.targets:
-        result = [measure(args.directory, args.ring_record, args.plan, target=name, reserve_um=args.reserve_um)
+        result = [measure(args.directory, args.ring_record, args.plan, target=name, reserve_um=args.reserve_um,
+                          datum_limit_um=args.datum_limit_um, position_error_um=args.position_error_um)
                   for name in args.targets]
     else:
-        result = measure(args.directory, args.ring_record, args.plan, reserve_um=args.reserve_um)
+        result = measure(args.directory, args.ring_record, args.plan, reserve_um=args.reserve_um,
+                          datum_limit_um=args.datum_limit_um, position_error_um=args.position_error_um)
     print(json.dumps(result, indent=2, allow_nan=False))

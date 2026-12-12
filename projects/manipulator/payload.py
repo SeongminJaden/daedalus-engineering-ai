@@ -99,6 +99,18 @@ def default_waypoints():
     return {"extended": stretched_pose().tolist(), "bent": [0, .5, -1, 0, .5, 0]}
 
 
+def _pose_play(poses, elastic_play_spans, elastic_play_limit_m):
+    play = {}
+    if elastic_play_spans is not None or elastic_play_limit_m is not None:
+        if not elastic_play_spans or elastic_play_limit_m is None:
+            raise ValueError("Supply joint backlash spans and a combined elastic-play position allowance")
+        from .backlash_sweep import backlash_sweep
+        # Section substitutions preserve the rigid chain's joint origins and lengths.
+        play = {name: backlash_sweep(elastic_play_spans, elastic_play_limit_m, waypoints={name:q})
+                for name,q in poses.items()}
+    return play
+
+
 def _elastic_play_budget(response, play, limit):
     rows = {}
     for name, values in response["poses"].items():
@@ -146,14 +158,7 @@ def screen(limits_nm, target_kg=SPEC.payload_kg, margin=SPEC.torque_margin, *,
     material = get_material(arm.material_id)
     density = material.density_kg_m3
 
-    play = {}
-    if elastic_play_spans is not None or elastic_play_limit_m is not None:
-        if not elastic_play_spans or elastic_play_limit_m is None:
-            raise ValueError("Supply joint backlash spans and a combined elastic-play position allowance")
-        from .backlash_sweep import backlash_sweep
-        # Section substitutions preserve the rigid chain's joint origins and lengths.
-        play = {name: backlash_sweep(elastic_play_spans, elastic_play_limit_m, waypoints={name:q})
-                for name,q in poses.items()}
+    play = _pose_play(poses, elastic_play_spans, elastic_play_limit_m)
 
     def evaluate(design, capacity_check=None, signed_torques=False):
         envelope = static_payload_envelope(

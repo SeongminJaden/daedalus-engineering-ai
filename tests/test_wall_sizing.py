@@ -1283,3 +1283,26 @@ def test_shared_rating_intersects_catalogs_and_reports_per_axis_overhead():
         _shared_holding_rating([a,a],catalog)
     no_stock = select_walls(**opts,link_mass_budget_kg=0.,holding_rating_candidates=candidates,shared_rating_joints=[a,b])
     assert no_stock["shared_holding_rating"]["required_rating_nm"] is None
+
+
+def test_elastic_gear_play_budget_selects_thicker_stock_and_records_failure():
+    opts = dict(upper_walls_m=[.0012,.002,.004], forearm_walls_m=[.0012,.002,.004],
+                target_kg=20., waypoints={"extended":[0]*6}, stress_limit_pa=30e6, tool_limit_m=.0008,
+                limits_nm=[50,180,150,50,60,50])
+    previous = select_walls(**opts)["selected"]
+    assert previous["upper_wall_m"] == previous["forearm_wall_m"] == .0012
+    report = select_walls(**opts, elastic_play_spans=[("j2_shoulder",.001)], elastic_play_limit_m=.0008)
+    stock = report["selected"]
+    assert stock["upper_wall_m"] == stock["forearm_wall_m"] == .002
+    budget = stock["governing_elastic_backlash"]
+    assert budget["bound_m"] == pytest.approx(.00073130405) and stock["stress_passes"]
+    findings = report["tradeoffs"][0]["findings"]
+    assert [(f["check"], f["kind"]) for f in findings] == [("elastic_backlash","observed_exceedance")]
+    assert findings[0]["witness"]["demand"] > .0008
+
+    single = dict(opts, upper_walls_m=[.002], forearm_walls_m=[.002])
+    reserve = select_walls(**single, required_reserve_kg=1., wall_undersize_m=[.0001,.0001],
+                           elastic_play_spans=[("j2_shoulder",.001)], elastic_play_limit_m=.001)
+    witness = reserve["selected"]["governing_elastic_backlash"]
+    assert (witness["payload_kg"],witness["endpoint"],witness["pose"]) == (21., "both_reduced","extended")
+    assert reserve["selected"]["reserve_case"]["endpoints"]["both_reduced"]["elastic_backlash_budget"]["peak_bound_m"] == witness["bound_m"]

@@ -6990,3 +6990,22 @@ within the 0.8 mm allowance with a 0.535845 mm bound. Thinning both links
 to 1.2 mm gave 0.693647 mm of elastic translation and a modeled flank
 displacement of 0.993647 mm after adding backlash.
 [Load case and model assumptions](../../core/assembly/README.md#a-shared-position-budget-for-tube-bending-and-gearbox-play).
+
+### WEB job 400 · assembly location constraint on the corrected pin
+
+An illustrative 80 µm actual pivot allowance excludes the prior 82.46 µm
+commanded shift at bushing-3-4. Three of 317 sampled offsets there met
+both insertion and pivot tests. The selected −20, +50 µm shift left
+4.83 µm of radial clearance after the combined 30 µm allowance. All
+36 positions met both requirements in the mesh replay. Dashboard showed
+13 New reports, no replies and 43 credits.
+[Datum rule and selected offsets](pai-2-compression.md#joint-insertion-and-assembly-datum-limits).
+
+### Robot design · select link wall stock with combined position allowance
+
+In the 20 kg static example, 1.2 mm walls qualified under the separate
+stress and elastic criteria. Adding a 1 mrad shoulder backlash span under
+the same 0.8 mm position allowance selected 2.0 mm walls for both links.
+The selected pair weighs 1.589214 kg, has peak root stress of 9.421 MPa,
+and a combined displacement bound of 0.731304 mm.
+[Stock selection and inputs](../../core/assembly/README.md#select-tube-gauges-against-the-shared-position-budget).
