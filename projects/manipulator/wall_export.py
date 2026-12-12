@@ -173,15 +173,23 @@ def audit_stock_inertia(directory):
         _check_tube_dimensions(name, part, density, measured)
         verified[name] = dict(wall_m=part["wall_m"], **measured)
     report = dict(parts=verified, density_kg_m3=density)
-    if "motion_gauge_qualification" in manifest:
-        selected = manifest["motion_gauge_qualification"]["gauge"]
+    for key in ("motion_gauge_qualification","static_gauge_qualification"):
+        if key not in manifest:
+            continue
+        selected = manifest[key]["gauge"]
         forearm = verified["forearm"]
         if (not selected["eligible"] or selected["wall_m"] != forearm["wall_m"]
                 or not math.isclose(selected["forearm_mass_kg"], forearm["mass_kg"], rel_tol=1e-8)):
             raise ValueError("Selected forearm gauge differs from the audited stock")
+        if key == "static_gauge_qualification":
+            part = manifest["parts"]["forearm"]
+            if any(selected[field] != part[field] for field in ("outer_width_m","outer_height_m")):
+                raise ValueError("Selected static profile differs from the audited stock dimensions")
+            if any(not row["eligible"] for row in selected.get("endpoints",{}).values()):
+                raise ValueError("Selected static profile contains a failed wall endpoint")
         sections = {name:Section(**dims) for name,dims in manifest["nominal_sections_m"].items()}
         report["tool_kinematics"] = _check_tool_kinematics(
-            urdf, build_arm(sections), manifest["motion_gauge_qualification"]["poses_rad"])
+            urdf, build_arm(sections), manifest[key]["poses_rad"])
     return report
 
 
@@ -371,9 +379,10 @@ def export_selected(selected, directory, *, pose_rad=None, qualification=None, m
                         density_kg_m3=density, arm_link_mass_kg=arm.total_mass_kg(density), parts=parts)
         if nominal_sections is not None:
             manifest["nominal_sections_m"] = {name:asdict(section) for name,section in sections.items()}
-        if "motion_gauge_qualification" in selected:
-            manifest["motion_gauge_qualification"] = selected["motion_gauge_qualification"]
-            manifest["tool_kinematics"] = _check_tool_kinematics(urdf, arm, selected["motion_gauge_qualification"]["poses_rad"])
+        for key in ("motion_gauge_qualification","static_gauge_qualification"):
+            if key in selected:
+                manifest[key] = selected[key]
+                manifest["tool_kinematics"] = _check_tool_kinematics(urdf, arm, selected[key]["poses_rad"])
         if paired is not None:
             manifest["paired_structural_qualification"] = paired
         if scenarios is not None:

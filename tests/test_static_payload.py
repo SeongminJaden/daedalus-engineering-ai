@@ -608,3 +608,40 @@ def test_pose_gap_overrides_bind_by_margin_and_keep_all_structural_samples(monke
     for invalid in ([("other",0.)],[("first",.01),("first",.02)],[("first",-1.)]):
         with pytest.raises(ValueError,match="distinct sampled pose"):
             study(invalid,.065)
+
+
+def test_static_profile_export_publishes_selected_dimensions_and_static_only(tmp_path):
+    import json
+    from geometry.cad_export.kernel import find_kernel
+    from projects.manipulator.payload import screen
+    from projects.manipulator.wall_export import audit_stock_inertia
+    dest = tmp_path/"selected"
+    def evaluate(tcp_limit):
+        return screen([10,154,130,15,66,15],20.,1.1,tool_mass_kg=.5,tool_com_m=[.05,0,0],payload_com_m=[.08,.04,.02],
+                      waypoints={"extended":[0]*6},tcp_bending_limit=[.1,0,0,tcp_limit],forearm_stress_limit_pa=7e6,
+                      forearm_walls_m=[.0035],forearm_profiles_m=[(.075,.044)],forearm_wall_deviations_m=[(.0035,-.0001,.0001)],
+                      pose_forearm_gaps=[("extended",.079)],export_selected_directory=dest)
+    with pytest.raises(ValueError,match="No eligible static"):
+        evaluate(0.)
+    assert not dest.exists()
+    if find_kernel() is None:
+        pytest.skip("STEP stock handoff requires a CAD kernel")
+    selection = evaluate(.00037)["static_forearm_gauge_selection"]
+    manifest_file = dest/"manifest.json"
+    manifest = json.loads(manifest_file.read_text())
+    assert "motion_gauge_qualification" not in manifest
+    evidence = manifest["static_gauge_qualification"]
+    assert evidence["gauge"] == json.loads(json.dumps(selection["selected"])) and len(evidence["gauge"]["holding_requirements"]) == 6
+    assert evidence["forearm_gap_requirements_m"] == {"extended":.079}
+    assert evidence["gauge"]["endpoints"]["minimum"]["forearm_clearance"]["passes"]
+    assert manifest["parts"]["forearm"]["outer_height_m"] == .075 and manifest["parts"]["forearm"]["outer_width_m"] == .044
+    audited = audit_stock_inertia(dest)
+    assert audited["parts"]["forearm"]["mass_kg"] == pytest.approx(.34635732923)
+    original = manifest_file.read_bytes()
+    with pytest.raises(FileExistsError):
+        evaluate(.00037)
+    assert original == manifest_file.read_bytes()
+    evidence["gauge"]["outer_width_m"] = .05
+    manifest_file.write_text(json.dumps(manifest))
+    with pytest.raises(ValueError,match="audited stock dimensions"):
+        audit_stock_inertia(dest)

@@ -8332,3 +8332,17 @@ extension. The 80 × 38 mm profile failed the extension clearance.
 
 The WEB dashboard showed 13 New reports without replies and 43 credits.
 No new job was submitted.
+
+### 2026-12-13 · Audited STEP and URDF export for the selected static arm
+
+The nine-pose 20 kg workpiece and 0.5 kg tool study exported the selected
+75 × 44 × 3.5 mm forearm, upper arm, arm URDF and static qualification
+manifest. Reopening the forearm STEP returned 0.34635732923074947 kg.
+URDF tool-frame differences across all nine configurations were at most
+1.25 × 10⁻¹⁶ m and 2.65 × 10⁻¹⁶ rad. These compare the two digital
+representations. The manifest retains the static eligibility measurements
+at the nominal wall and the specified 3.4 and 3.6 mm walls.
+[Export and independent readback](../../core/assembly/README.md#publish-the-selected-static-profile).
+
+The WEB dashboard showed 13 New reports without replies and 43 credits.
+No service job was submitted.

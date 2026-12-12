@@ -5209,3 +5209,24 @@ passes clearance but its specified wall endpoints fail structural or holding
 requirements. Each clearance result records the applicable requirement,
 gap and margin per assessed pose. CAD contact or overlap at any assessed
 pose fails independently of the requested distance.
+
+#### Publish the selected static profile
+
+On the nine-pose, 65 mm global and 79 mm extended clearance command above,
+add `--export-selected output/static-75x44`. The destination must be new.
+The resulting nominal forearm STEP is **75 × 44 × 3.5 mm**. The full arm
+URDF uses that same section. Its forearm mass is **0.346357329231 kg**.
+The upper-arm STEP and the nominal sections of all links accompany it.
+
+```sh
+python -m projects.manipulator.wall_export output/static-75x44
+```
+
+The audit reopens STEP and URDF to compare mass, center and inertia and
+checks tool kinematics at the nine recorded configurations. The manifest's
+`static_gauge_qualification` records the separate 20 kg workpiece and
+0.5 kg tool centers, all six holding demands and ratings, structural
+limits and results, and each pose's applicable clearance requirement
+and witness at nominal and specified endpoint walls. The CAD represents
+nominal stock. The two thickness endpoints are evaluated design cases. A failed selection produces no bundle. Publication
+preserves an existing destination and uses the existing atomic exporter.
