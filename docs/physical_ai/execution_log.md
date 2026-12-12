@@ -8066,3 +8066,17 @@ vertex and checked 33 pitches within the equilibrium interval. Displacing
 the load line by ±1 µm from the vertex selected opposite pitch signs.
 The WEB dashboard showed 13 New reports, no replies and 43 credits.
 [Transition and replays](workcell-web-400-rotated-platen.json).
+
+### 2026-12-12 · forearm stock selection across structural and drive requirements
+
+At 20 kg, 3.5 mm was the lightest passing forearm wall among four supplied
+gauges. Its calculated mass was 0.34945 kg, peak gravity stress 6.47952 MPa
+and peak tool bending 291.2203 µm. Both thinner candidates failed the
+example gravity limits. The 4 mm tube required 182.00974 N·m of shoulder
+rating at extension, exceeding the supplied 182 N·m. With only 3 and
+4 mm available, the screen returned no eligible option. Thirty focused
+regressions passed. [Gauge comparison](../../core/assembly/README.md#select-a-forearm-gauge-under-both-sets-of-requirements).
+
+The project homepage now connects the WEB platen contact result to the
+archived mesh experiment and reproduction instructions. The refreshed
+dashboard showed 13 New reports, no replies and 43 credits.

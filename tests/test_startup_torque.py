@@ -584,3 +584,22 @@ def test_gravity_limits_gate_stock_independently_and_accept_equality():
     assert list(only["limit_checks"]) == ["tool_origin_bending"] and not only["supplied_gravity_limits_pass"]
     with pytest.raises(ValueError, match="finite and nonnegative"):
         evaluate(forearm_stress_limit_pa=float("nan"))
+
+
+def test_forearm_gauge_selection_filters_motion_and_gravity_then_minimizes_mass():
+    def select(walls, shoulder=182, stress=7e6):
+        return startup_torque([0,.5,-1,.2,.5,.3],"j3_elbow",4.,payload_kg=20.,payload_com_m=[.08,.04,.02],
+                              additional_poses={"extended":[0]*6,"folded":[0,.7,-1.4,0,.7,0]},interior_samples=3,
+                              acceleration_range_rad_s2=[-4,4],speed_range_rad_s=[-2,1],limits_nm=[10,shoulder,130,15,66,15],
+                              rating_reserve=.1,forearm_stress_limit_pa=stress,tool_bending_limit_m=.0003,
+                              forearm_walls_m=walls)["forearm_gauge_selection"]
+    selection = select([.004,.003,.0035])
+    three, middle, four = selection["options"]
+    assert selection["selected"] == middle and middle["forearm_mass_kg"] == pytest.approx(.3494498054)
+    assert three["output_failures"] == {} and not three["gravity_checks"]["tool_origin_bending"]["passes"]
+    assert list(four["output_failures"]) == ["j2_shoulder"]
+    assert four["output_failures"]["j2_shoulder"]["governing_corners"][0]["pose"] == "extended"
+    assert select([.0035,.004], shoulder=185)["selected"]["wall_m"] == .0035
+    assert select([.003,.004])["selected"] is None
+    with pytest.raises(ValueError,match="distinct"):
+        select([.003,.003])

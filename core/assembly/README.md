@@ -4803,3 +4803,28 @@ the specified payload weight. The joint output screen separately includes
 velocity and acceleration loads. Its torque reserve applies to output
 ratings. Set structural thresholds using the project's material and
 positioning requirements.
+
+#### Select a forearm gauge under both sets of requirements
+
+Add `--forearm-walls-m .002 .003 .0035 .004` to the nine-configuration
+20 kg example with the 7 MPa stress ceiling, 300 µm tool displacement
+ceiling and output ratings `10 182 130 15 66 15`. All alternatives retain
+the same 70 × 50 mm outer dimensions and the same sections on other links.
+
+| Wall | Forearm mass | Peak gravity stress | Peak tool bending | Result |
+| --- | ---: | ---: | ---: | --- |
+| 2 mm | 0.2050 kg | 10.549 MPa | 364.64 µm | Both gravity limits exceeded |
+| 3 mm | 0.3022 kg | 7.379 MPa | 307.41 µm | Both gravity limits exceeded |
+| 3.5 mm | 0.3494 kg | 6.480 MPa | 291.22 µm | Selected |
+| 4 mm | 0.3958 kg | 5.808 MPa | 279.17 µm | Shoulder output rating exceeded at the extended pose |
+
+The selection minimizes forearm mass among the supplied gauges passing
+the full output motion rectangle at every sampled pose and all supplied
+static gravity limits. The thicker tube improves static bending while its
+additional mass raises the required shoulder torque. With only 3 mm and
+4 mm in the catalog, `forearm_gauge_selection.selected` is null. Each
+option retains failed output joints and governing corners, plus stress
+and displacement headroom with their respective pose witnesses. The load
+model and pose sampling assumptions are the same as in the preceding
+checks. Actual stock availability and other structural requirements enter
+through separate checks.
