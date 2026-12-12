@@ -307,6 +307,32 @@ def _stroke_drive_choice(joint, ratio, factor, required, ratings, speeds, holdin
                 speed_spare_rad_s=None if speed is None else speeds[joint]["motor_limit_rad_s"]-speed)
 
 
+def _directional_root_stress(rows, centers, mass, options):
+    modes = {}
+    for mode in ("tension", "compression"):
+        limit = options.get(f"root_{mode}_limit_pa")
+        if limit is None:
+            continue
+        field = "root_normal_" + mode
+        name = max(rows, key=lambda n:rows[n][field]["demand_pa"])
+        row = rows[name]
+        peak = row[field]
+        endpoint = peak.get("endpoint", "nominal")
+        point = row.get("endpoints", {"nominal":row})[endpoint]
+        demand = peak["demand_pa"]
+        utilization = demand / limit if limit else (None if demand else 0.)
+        modes[mode] = dict(limit_pa=limit, demand_pa=demand, utilization=utilization,
+                           headroom_pa=peak["spare_pa"], passes=peak["passes"],
+                           witness=dict(payload_kg=mass, scenario=name, payload_com_m=centers[name],
+                                        endpoint=endpoint, upper_wall_m=point["upper_wall_m"],
+                                        forearm_wall_m=point["forearm_wall_m"], pose=peak["pose"],
+                                        link=peak["link"], corner=peak["corner"], signed_pa=peak["signed_pa"]))
+    if modes:
+        ratios = {mode:(math.inf if row["utilization"] is None else row["utilization"])
+                  for mode, row in modes.items()}
+        return dict(modes=modes, governing_modes=[mode for mode, ratio in ratios.items() if ratio == max(ratios.values())])
+
+
 def _stroke_play_interval(stock, options, start, end, replacements, *, upper_budget=False):
     spans = dict(options["elastic_play_spans"]) | replacements
     adjusted = options | {"elastic_play_spans":list(spans.items())}
@@ -341,6 +367,9 @@ def _stroke_play_interval(stock, options, start, end, replacements, *, upper_bud
         witness.update(scenario=name, payload_com_m=centers[name],
                        upper_wall_m=point["upper_wall_m"], forearm_wall_m=point["forearm_wall_m"])
         result["requested_upper_root_stress"] = stress
+        directional = _directional_root_stress(rows, centers, requested[1], options)
+        if directional:
+            result["requested_upper_directional_root_stress"] = directional
     return result
 
 

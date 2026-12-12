@@ -831,7 +831,8 @@ def test_required_common_additional_play_selects_lightest_qualified_stock():
         stroke_play_allowances=[(shoulder, "S", .00002 + .0001), (elbow, "E", .0001)],
     )
     for enforce, expected_wall in [(False, .003), (True, .004)]:
-        report = compare_scenarios([("center", [0, 0, 0])], **options, require_stroke_assembly=enforce)
+        signed_limits = dict(root_tension_limit_pa=15e6, root_compression_limit_pa=10e6) if enforce else {}
+        report = compare_scenarios([("center", [0, 0, 0])], **options, **signed_limits, require_stroke_assembly=enforce)
         assert report["selected"]["upper_wall_m"] == expected_wall
         for stock in report["candidates"]:
             assembly = stock["required_com_travel"]["motor_holding"]["gearbox_assembly"]
@@ -877,10 +878,36 @@ def test_required_common_additional_play_selects_lightest_qualified_stock():
                 roots = select_walls(
                     [stock["upper_wall_m"]], [.003], 30e6, .0008, [300]*6, target_kg=25.,
                     payload_com_m=(.06, 0, 0), wall_undersize_m=[.0001,.0001],
-                    waypoints=options["waypoints"])["candidates"][0]["endpoints"]
+                    waypoints=options["waypoints"], **signed_limits)["candidates"][0]["endpoints"]
                 governing = roots[sw["endpoint"]]
                 assert (sw["upper_wall_m"], sw["forearm_wall_m"]) == (
                     governing["upper_wall_m"], governing["forearm_wall_m"])
                 peak = max(point["peak_root_stress_pa"] for point in roots.values())
                 assert stress["demand_pa"] == pytest.approx(peak)
                 assert stress["headroom_pa"] == pytest.approx(30e6 - peak)
+                directional = interval["requested_upper_directional_root_stress"]
+                assert directional["governing_modes"] == ["compression"]
+                for mode, limit in (("compression", 10e6), ("tension", 15e6)):
+                    side = directional["modes"][mode]
+                    loc = side["witness"]
+                    corner = roots[loc["endpoint"]]["root_normal_"+mode]
+                    assert (loc["corner"], loc["link"], loc["pose"]) == (
+                        corner["corner"], corner["link"], corner["pose"])
+                    assert loc["signed_pa"] == pytest.approx(corner["signed_pa"])
+                    sign = -1 if mode == "compression" else 1
+                    assert side["utilization"] == pytest.approx(sign*corner["signed_pa"]/limit)
+            else:
+                assert "requested_upper_directional_root_stress" not in interval
+
+
+def test_zero_directional_allowable_reports_unbounded_utilization_and_ties():
+    from projects.manipulator.payload_scenarios import _directional_root_stress
+
+    row = dict(upper_wall_m=.003, forearm_wall_m=.003)
+    for mode, signed in (("compression", -1.), ("tension", 1.)):
+        row["root_normal_"+mode] = dict(demand_pa=1., signed_pa=signed, spare_pa=-1.,
+                                         pose="extended", link="forearm", corner="+y,-z", passes=False)
+    limits = dict(root_tension_limit_pa=0., root_compression_limit_pa=0.)
+    result = _directional_root_stress({"start":row}, {"start":[0,0,0]}, 25., limits)
+    assert set(result["governing_modes"]) == {"tension", "compression"}
+    assert all(side["utilization"] is None and not side["passes"] for side in result["modes"].values())

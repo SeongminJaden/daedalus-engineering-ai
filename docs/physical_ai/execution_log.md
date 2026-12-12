@@ -7458,3 +7458,18 @@ for 3/3 mm walls and 8.923266 MPa on the forearm for 4/3 mm walls.
 The governing wall cases differed from the displacement witness. Two
 focused regressions passed, including a forward stress check over the four
 wall endpoints. [Stock example and margins](../../core/assembly/README.md#select-stock-for-a-specified-gearbox-manufacturing-allowance).
+
+### 2026-12-12 · exact pose alias under foreground occlusion
+
+For tray 1, forcing foreground returns on 38 adjacent samples of spoke 1
+made the 480-ray observation identical to tray 2, 270 mm away. An exact
+match would accept the wrong translation. Source and export shared the
+effect. The authenticated dashboard displayed 13 New reports, no replies
+and 43 credits. The control used archived geometry and incurred no cost.
+[Intervals and direct replay](pai-2-compression.md#a-foreground-return-can-exactly-match-the-wrong-workcell-pose).
+
+At 25 kg, assumed tensile and compressive allowables of 15 and 10 MPa
+made compression govern for both link stocks. Compression utilization
+was 92.308% for the 3/3 mm upper-arm root and 89.233% for the 4/3 mm
+forearm root. The report retains the load, pose, corner and signed stress.
+Two focused regressions passed. [Directional stress example](../../core/assembly/README.md#select-stock-for-a-specified-gearbox-manufacturing-allowance).

@@ -2227,3 +2227,29 @@ surfaces that return foreground depths require a different observation model.
 Append `--missing-spokes` to the workcell yaw replay command. The
 [subset scores](workcell-web-400-missing-spokes.csv) encode each winning
 pose as four times the tray index plus the heading index in (8°, 98°, 188°, 278°).
+
+### A foreground return can exactly match the wrong workcell pose
+
+We retained all 480 rays and inserted a contiguous run of positive height
+classifications on one spoke. A foreground object above the 720 mm cutoff
+has this effect on the covered samples. We tested every possible start
+and end sample on each spoke: 29,040 intervals per true pose and mesh.
+Each corrupted observation was matched against the 16 clean source templates.
+
+| True tray at 98° | Unique correct | Tied | Unique wrong | Of the wrong, exact matches |
+| --- | ---: | ---: | ---: | ---: |
+| 0 | 22,476 | 298 | 6,266 | 58 |
+| 1 | 26,100 | 166 | 2,774 | 83 |
+| 2 | 28,995 | 45 | 0 | 0 |
+| 3 | 24,677 | 233 | 4,130 | 75 |
+
+On tray 1, covering the 38 samples at radii 415–600 mm on spoke 1 made
+all 480 classifications agree with tray 2 at 98°. The true pose then
+had 38 mismatches. A rule requiring zero mismatches would still accept
+a 270 mm position error. Direct replay of the covered samples reproduced
+the scores for every shortest witness. Source and WEB counts agreed.
+These enumerations measure the specified corruption model, not the
+frequency of this failure in a physical cell.
+
+Run `python -m scripts.replay_workcell_foreground_spoke artifacts/beta/complex-workcell-001 docs/physical_ai`
+for the [scores and shortest counterexamples](workcell-web-400-foreground-spoke.json).

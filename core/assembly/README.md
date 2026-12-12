@@ -3998,3 +3998,19 @@ witness has a 4.0 mm upper wall and a 2.9 mm forearm. Both stress witnesses
 occur at the extended pose and 60 mm stroke endpoint. The stress maximum is
 selected separately from the displacement maximum over all sampled poses and
 wall endpoints; the report gives one witness when multiple cases tie.
+
+To compare signed corner stresses at 25 kg, append
+`--root-tension-limit-pa 15000000 --root-compression-limit-pa 10000000`
+to the stock-selection command above. These example allowables give the
+following entries in `service_interval.requested_upper_directional_root_stress`:
+
+| Upper / forearm wall | Tensile utilization | Compressive utilization | Governing corner and signed normal stress |
+| --- | ---: | ---: | --- |
+| 3 / 3 mm | 61.539% | 92.308% | Upper-arm root, −y/−z, −9.230782 MPa |
+| 4 / 3 mm | 59.488% | 89.233% | Forearm root, −y/−z, −8.923266 MPa |
+
+Compression governs both designs. The thicker upper wall leaves **1.076734 MPa**
+of compressive headroom at the forearm. Each signed mode has its own worst
+witness and uses its supplied allowable. The symmetric root stress ceiling
+continues to apply independently. A zero allowable with positive demand
+returns a failed check with null utilization.

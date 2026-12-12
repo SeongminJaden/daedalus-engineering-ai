@@ -1,0 +1,188 @@
+{
+  "job": 400,
+  "mesh_sha256": {
+    "workcell.glb": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+    "decoded.glb": "37e6db59740c0376ad0824230ffd6ae00113530ef4f37d8edb8c2a03b02629cb"
+  },
+  "true_yaw_deg": 98,
+  "pitch_mm": 5,
+  "winner_index": "4 * tray + index in (8, 98, 188, 278) degrees",
+  "rows": [
+    {
+      "mesh": "workcell.glb",
+      "tray": 0,
+      "unique_correct": 22476,
+      "tied": 298,
+      "unique_wrong": 6266,
+      "exact_unique_wrong": 58,
+      "shortest_wrong": {
+        "spoke": 2,
+        "first_radius_mm": 225,
+        "last_radius_mm": 340,
+        "samples": 24,
+        "winner": 14,
+        "winner_errors": 22,
+        "true_errors": 24
+      },
+      "shortest_exact_wrong": {
+        "spoke": 1,
+        "first_radius_mm": 145,
+        "last_radius_mm": 410,
+        "samples": 54,
+        "winner": 5,
+        "winner_errors": 0,
+        "true_errors": 54
+      }
+    },
+    {
+      "mesh": "workcell.glb",
+      "tray": 1,
+      "unique_correct": 26100,
+      "tied": 166,
+      "unique_wrong": 2774,
+      "exact_unique_wrong": 83,
+      "shortest_wrong": {
+        "spoke": 1,
+        "first_radius_mm": 415,
+        "last_radius_mm": 510,
+        "samples": 20,
+        "winner": 9,
+        "winner_errors": 18,
+        "true_errors": 20
+      },
+      "shortest_exact_wrong": {
+        "spoke": 1,
+        "first_radius_mm": 415,
+        "last_radius_mm": 600,
+        "samples": 38,
+        "winner": 9,
+        "winner_errors": 0,
+        "true_errors": 38
+      }
+    },
+    {
+      "mesh": "workcell.glb",
+      "tray": 2,
+      "unique_correct": 28995,
+      "tied": 45,
+      "unique_wrong": 0,
+      "exact_unique_wrong": 0,
+      "shortest_wrong": null,
+      "shortest_exact_wrong": null
+    },
+    {
+      "mesh": "workcell.glb",
+      "tray": 3,
+      "unique_correct": 24677,
+      "tied": 233,
+      "unique_wrong": 4130,
+      "exact_unique_wrong": 75,
+      "shortest_wrong": {
+        "spoke": 3,
+        "first_radius_mm": 375,
+        "last_radius_mm": 490,
+        "samples": 24,
+        "winner": 9,
+        "winner_errors": 22,
+        "true_errors": 24
+      },
+      "shortest_exact_wrong": {
+        "spoke": 3,
+        "first_radius_mm": 375,
+        "last_radius_mm": 600,
+        "samples": 46,
+        "winner": 9,
+        "winner_errors": 0,
+        "true_errors": 46
+      }
+    },
+    {
+      "mesh": "decoded.glb",
+      "tray": 0,
+      "unique_correct": 22476,
+      "tied": 298,
+      "unique_wrong": 6266,
+      "exact_unique_wrong": 58,
+      "shortest_wrong": {
+        "spoke": 2,
+        "first_radius_mm": 225,
+        "last_radius_mm": 340,
+        "samples": 24,
+        "winner": 14,
+        "winner_errors": 22,
+        "true_errors": 24
+      },
+      "shortest_exact_wrong": {
+        "spoke": 1,
+        "first_radius_mm": 145,
+        "last_radius_mm": 410,
+        "samples": 54,
+        "winner": 5,
+        "winner_errors": 0,
+        "true_errors": 54
+      }
+    },
+    {
+      "mesh": "decoded.glb",
+      "tray": 1,
+      "unique_correct": 26100,
+      "tied": 166,
+      "unique_wrong": 2774,
+      "exact_unique_wrong": 83,
+      "shortest_wrong": {
+        "spoke": 1,
+        "first_radius_mm": 415,
+        "last_radius_mm": 510,
+        "samples": 20,
+        "winner": 9,
+        "winner_errors": 18,
+        "true_errors": 20
+      },
+      "shortest_exact_wrong": {
+        "spoke": 1,
+        "first_radius_mm": 415,
+        "last_radius_mm": 600,
+        "samples": 38,
+        "winner": 9,
+        "winner_errors": 0,
+        "true_errors": 38
+      }
+    },
+    {
+      "mesh": "decoded.glb",
+      "tray": 2,
+      "unique_correct": 28995,
+      "tied": 45,
+      "unique_wrong": 0,
+      "exact_unique_wrong": 0,
+      "shortest_wrong": null,
+      "shortest_exact_wrong": null
+    },
+    {
+      "mesh": "decoded.glb",
+      "tray": 3,
+      "unique_correct": 24677,
+      "tied": 233,
+      "unique_wrong": 4130,
+      "exact_unique_wrong": 75,
+      "shortest_wrong": {
+        "spoke": 3,
+        "first_radius_mm": 375,
+        "last_radius_mm": 490,
+        "samples": 24,
+        "winner": 9,
+        "winner_errors": 22,
+        "true_errors": 24
+      },
+      "shortest_exact_wrong": {
+        "spoke": 3,
+        "first_radius_mm": 375,
+        "last_radius_mm": 600,
+        "samples": 46,
+        "winner": 9,
+        "winner_errors": 0,
+        "true_errors": 46
+      }
+    }
+  ]
+}
