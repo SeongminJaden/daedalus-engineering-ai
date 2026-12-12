@@ -214,3 +214,26 @@ def test_single_joint_remaining_budget_keeps_elbow_fixed_and_replays_forward():
     assert pos["maximum_full_span_rad"] == pytest.approx(4*math.asin(.0001/1.2))
     with pytest.raises(ValueError,match="Adjustable joint"):
         backlash_sweep(spans,.001,size_joint="j6_tool_roll")
+
+
+def test_replacement_catalog_orders_unique_spans_and_preserves_boundary():
+    spans = [("j2_shoulder",.002),("j3_elbow",.001)]
+    opts = dict(waypoints={"extended":[0]*6}, pointing=(1.,0.,0.,.0009), size_joint="j2_shoulder")
+    result = backlash_sweep(spans,.001,replacement_spans_rad=[.001,.0008,.0005,.0008],**opts)
+    catalog = result["single_joint_sizing"]["catalog"]
+    assert [row["full_span_rad"] for row in catalog] == [.0005,.0008,.001]
+    assert [row["verdict"] for row in catalog] == ["bounded_within_limit","bounded_within_limit","observed_exceedance"]
+    assert catalog[-1]["checks"]["axis_pointing"]["observed_corner_max"]["pointing_error_rad"] == pytest.approx(.001)
+    with pytest.raises(ValueError,match="Replacement catalog"):
+        backlash_sweep(spans,.001,replacement_spans_rad=[float("nan")],**opts)
+
+
+def test_replacement_catalog_distinguishes_bound_only_from_interior_witness():
+    spans = [("j2_shoulder",math.tau),("j3_elbow",math.tau)]
+    opts = dict(waypoints={"straight":[0]*6},size_joint="j2_shoulder",replacement_spans_rad=[math.tau])
+    def candidate(**extra):
+        return backlash_sweep(spans,.7,**opts,**extra)["single_joint_sizing"]["catalog"][0]
+    assert candidate()["verdict"] == "inconclusive"
+    refined = candidate(max_splits=32)
+    assert refined["verdict"] == "observed_exceedance"
+    assert refined["checks"]["position"]["observed_max"]["error_m"] > .7

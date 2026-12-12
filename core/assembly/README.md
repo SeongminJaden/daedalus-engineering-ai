@@ -3353,3 +3353,23 @@ pose this outcome means the conservative bound cannot qualify a replacement;
 a measured flank excursion is separate evidence. The sizing record gives
 the governing pose and bound for each configured position and pointing
 limit. Full-frame rotation and elastic effects are outside this calculation.
+
+To screen actual gearbox options, append
+`--replacement-spans-rad .001 .0008 .0005 .0008` to the same
+`--size-joint j2_shoulder` command. Each value is one candidate's
+full output backlash in radians; the elbow stays fixed at 1 mrad.
+
+| Shoulder full play | Observed tool X pointing error | Catalog verdict |
+| ---: | ---: | --- |
+| 0.5 mrad | 0.75 mrad | Within bounds |
+| 0.8 mrad | 0.90 mrad | Within bounds |
+| 1.0 mrad | 1.00 mrad | Observed exceedance |
+
+The sorted, deduplicated `single_joint_sizing.catalog` entries include
+a forward check and a witness for each configured criterion. A candidate
+qualifies when all bounds meet their limits. A measured exceedance in any
+criterion rejects it. If a bound exceeds the allowance but no sampled
+configuration demonstrates an exceedance, the verdict is inconclusive.
+The optional subdivision budget applies to each candidate's position
+check. These forward catalog checks also apply the full-frame orientation
+limit when supplied.

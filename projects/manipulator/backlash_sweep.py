@@ -173,7 +173,40 @@ def _single_joint_size(spans, joint, radii, position_limit, sines, pointing):
     return record
 
 
-def backlash_sweep(joint_spans, allowable_m, *, tcp_m=(0.,0.,0.), waypoints=None, interior_samples=0, max_splits=0, size_scale_up_to=None, orientation_limit_rad=None, pointing=None, size_joint=None):
+def backlash_sweep(joint_spans, allowable_m, *, tcp_m=(0.,0.,0.), waypoints=None, interior_samples=0,
+                   max_splits=0, size_scale_up_to=None, orientation_limit_rad=None, pointing=None,
+                   size_joint=None, replacement_spans_rad=None):
+    options = dict(tcp_m=tcp_m, waypoints=waypoints, interior_samples=interior_samples, max_splits=max_splits,
+                   orientation_limit_rad=orientation_limit_rad, pointing=pointing)
+    if replacement_spans_rad is not None:
+        if (size_joint is None or not 1 <= len(replacement_spans_rad) <= 32 or any(
+                type(w) not in (float,int) or not 0 <= w <= math.tau for w in replacement_spans_rad)):
+            raise ValueError("Replacement catalog requires an adjustable joint and 1 to 32 full spans in [0, 2π]")
+    report = _sweep(joint_spans, allowable_m, **options, size_joint=size_joint, size_scale_up_to=size_scale_up_to)
+    if replacement_spans_rad is None:
+        return report
+    candidates = []
+    for width in sorted(set(replacement_spans_rad)):
+        spans = dict(report["full_spans_rad"])
+        spans[size_joint] = width
+        item = _sweep(list(spans.items()), allowable_m, **options)
+        refined = item.get("subdivision")
+        position = dict(verdict=item["verdict"], allowable_m=allowable_m,
+                        observed_max=refined["observed_max"] if refined else item["observed_corner_max"],
+                        upper_bound_m=refined["continuous_upper_bound_m"] if refined else item["continuous_play_upper_bound"]["error_m"])
+        checks = {"position": position}
+        for key in ("frame_orientation","axis_pointing"):
+            if key in item:
+                checks[key] = item[key]
+        verdicts = {check["verdict"] for check in checks.values()}
+        verdict = ("observed_exceedance" if "observed_exceedance" in verdicts else
+                   "inconclusive" if "inconclusive" in verdicts else "bounded_within_limit")
+        candidates.append(dict(full_span_rad=width, verdict=verdict, checks=checks))
+    report["single_joint_sizing"]["catalog"] = candidates
+    return report
+
+
+def _sweep(joint_spans, allowable_m, *, tcp_m=(0.,0.,0.), waypoints=None, interior_samples=0, max_splits=0, size_scale_up_to=None, orientation_limit_rad=None, pointing=None, size_joint=None):
     arm = build_arm()
     names = [joint.name for joint in arm.actuated_joints()]
     if not 1 <= len(joint_spans) <= 3:
@@ -297,6 +330,8 @@ if __name__ == "__main__":
     parser.add_argument("--waypoints", help="JSON object mapping pose names to six joint angles in radians")
     parser.add_argument("--interior-samples", type=int, default=0)
     parser.add_argument("--max-splits", type=int, default=0, help="Global subdivision budget across all poses (0 to 1024)")
+    parser.add_argument("--replacement-spans-rad", type=float, nargs="+",
+                        help="Candidate output full spans for the adjustable joint (up to 32 entries)")
     parser.add_argument("--size-joint", help="Find allowable full play for one joint with every other supplied span fixed")
     parser.add_argument("--size-scale-up-to", type=float, help="Size the TCP position and optional pointing bounds up to this common scale")
     args = parser.parse_args()
@@ -305,6 +340,6 @@ if __name__ == "__main__":
         print(json.dumps(backlash_sweep(args.joint_backlash,args.allowable_m,tcp_m=args.tcp_m,
                          waypoints=poses,interior_samples=args.interior_samples,max_splits=args.max_splits,
                          size_scale_up_to=args.size_scale_up_to,orientation_limit_rad=args.orientation_limit_rad,pointing=args.pointing,
-                         size_joint=args.size_joint),indent=2,allow_nan=False))
+                         size_joint=args.size_joint,replacement_spans_rad=args.replacement_spans_rad),indent=2,allow_nan=False))
     except (ValueError,OSError,OverflowError) as exc:
         parser.error(str(exc))

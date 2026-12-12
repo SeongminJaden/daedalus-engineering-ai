@@ -6956,3 +6956,19 @@ allowable shoulder play under a 0.9 mrad pointing limit. The conservative
 TCP displacement bound is 0.443481 mm. A fixed 2 mrad elbow leaves no
 qualifying shoulder span for that pointing budget.
 [Replacement gearbox example](../../core/assembly/README.md#size-a-replacement-gearbox-with-the-other-joints-fixed).
+
+### WEB job 400 · error budget for the corrected four-reference plan
+
+At +10 µm pin OD and 25 µm transverse positioning error, 34/36 sites
+retained positive clearance on both meshes. The corrected bushing-3-4
+retained +23.79 µm. Bushing-3-5 governed at −24.21 µm. A displaced-axis
+replay verified all 36 results. The dashboard showed 13 New reports,
+no replies and 43 credits. [Per-site budgets](pai-2-compression.md#error-budget-after-the-final-center-correction).
+
+### Robot design · discrete replacement backlash catalog
+
+At the extended pose, a fixed 1 mrad elbow and a 0.9 mrad tool-X pointing
+limit admitted shoulder candidates of 0.5 and 0.8 mrad total play. A
+1.0 mrad shoulder candidate produced a 1.0 mrad pointing excursion. The
+catalog distinguishes a witnessed failure from an inconclusive bound.
+[Catalog example](../../core/assembly/README.md#size-a-replacement-gearbox-with-the-other-joints-fixed).

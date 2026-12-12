@@ -1456,3 +1456,32 @@ Run `python -m scripts.measure_bushing_reference_offset artifacts/beta/complex-w
 The [offset record](workcell-web-400-reference-offset.json) preserves the
 centered control and both witnesses. An independent 3D line-to-triangle
 distance check reproduced all six margins in the table.
+
+### Error budget after the final center correction
+
+Keep all four reference directions, the 35 original target centers, and
+the +20 µm X, +80 µm Z correction at bushing-3-4. Assume an upper pin
+diameter error of 10 µm and allow the pin centerline to translate by up
+to 25 µm perpendicular to its direction. Orientation stays fixed. The
+union over this transverse error disk increases the swept radius by
+25 µm. The upper diameter adds another 5 µm of radius. Subtracting
+30 µm from each site's smaller original/export margin gives the worst
+margin over both meshes.
+
+| Target | Nominal radial margin | Worst radial margin |
+| --- | ---: | ---: |
+| bushing-2-5 | +14.67 µm | −15.33 µm |
+| bushing-3-5 | +5.79 µm | −24.21 µm |
+| bushing-3-4, corrected | +53.79 µm | +23.79 µm |
+
+The nominal plan passes all 36. Under these tolerances, 34 locations
+stay clear for every allowed offset. The corrected location still
+passes. Bushing-3-5 now sets the limiting condition: at maximum pin
+diameter, first contact is possible at about 0.79 µm transverse error.
+These are mesh-based placement limits. Robot repeatability, rotational
+errors and production tolerances have not been measured.
+
+Run `python -m scripts.check_tray_plan_reserve docs/physical_ai --od-plus-um 10 --position-radius-um 25`.
+The [per-site budget](workcell-web-400-plan-reserve.json) records the hashes
+of all three upstream records. Replaying the maximum-diameter pin at an
+admissible offset toward the closest surface reproduced every worst margin.
