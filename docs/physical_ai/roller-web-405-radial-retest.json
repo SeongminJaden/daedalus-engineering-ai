@@ -1,0 +1,166 @@
+{
+  "source": {
+    "sha256": "4f8a07c2ae0656a8a4ebd7315a0e7b05f18fa99ae37313571ad0cccb05a3f556",
+    "stations": [
+      {
+        "z_m": 0.001,
+        "enclosing_profiles": [
+          {
+            "roller": 12,
+            "count": 1,
+            "boundary_radii_mm": [
+              5.9486424345996385
+            ],
+            "radial_extents_mm": [
+              [
+                5.9486424345996385,
+                6.000018300795607
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "z_m": 0.0025,
+        "enclosing_profiles": [
+          {
+            "roller": 12,
+            "count": 1,
+            "boundary_radii_mm": [
+              5.9486424345996
+            ],
+            "radial_extents_mm": [
+              [
+                5.9486424345996,
+                6.000018300795607
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "z_m": 0.004,
+        "enclosing_profiles": [
+          {
+            "roller": 12,
+            "count": 1,
+            "boundary_radii_mm": [
+              5.948642434599561
+            ],
+            "radial_extents_mm": [
+              [
+                5.948642434599561,
+                6.000018300795607
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "z_m": -0.401,
+        "enclosing_profiles": [
+          {
+            "roller": 12,
+            "count": 1,
+            "boundary_radii_mm": [
+              5.948642434599635
+            ],
+            "radial_extents_mm": [
+              [
+                5.948642434599635,
+                6.000018300795607
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "z_m": -0.4025,
+        "enclosing_profiles": [
+          {
+            "roller": 12,
+            "count": 1,
+            "boundary_radii_mm": [
+              5.948642434599588
+            ],
+            "radial_extents_mm": [
+              [
+                5.948642434599588,
+                6.000018300795607
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "z_m": -0.404,
+        "enclosing_profiles": [
+          {
+            "roller": 12,
+            "count": 1,
+            "boundary_radii_mm": [
+              5.948642434599593
+            ],
+            "radial_extents_mm": [
+              [
+                5.948642434599593,
+                6.000018300795607
+              ]
+            ]
+          }
+        ]
+      }
+    ],
+    "roller_index": 12,
+    "radial_band_mm": [
+      5.75,
+      6.25
+    ],
+    "passing_all_stations": {
+      "+Z": [
+        12
+      ],
+      "-Z": [
+        12
+      ]
+    }
+  },
+  "returned": {
+    "sha256": "fcb4e96fe9828b30c1cf55dfd258e7fdd604b9d21d84a474b40a70612dbd7111",
+    "stations": [
+      {
+        "z_m": 0.001,
+        "enclosing_profiles": []
+      },
+      {
+        "z_m": 0.0025,
+        "enclosing_profiles": []
+      },
+      {
+        "z_m": 0.004,
+        "enclosing_profiles": []
+      },
+      {
+        "z_m": -0.401,
+        "enclosing_profiles": []
+      },
+      {
+        "z_m": -0.4025,
+        "enclosing_profiles": []
+      },
+      {
+        "z_m": -0.404,
+        "enclosing_profiles": []
+      }
+    ],
+    "roller_index": 12,
+    "radial_band_mm": [
+      5.75,
+      6.25
+    ],
+    "passing_all_stations": {
+      "+Z": [],
+      "-Z": []
+    }
+  }
+}

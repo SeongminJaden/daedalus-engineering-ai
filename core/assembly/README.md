@@ -4376,3 +4376,33 @@ inertia is **0.000328166501 kg·m²**. A solid outer envelope with that
 same mass would have axial inertia **0.000186344 kg·m²**. The outer-box
 visual and collision representations do not enter this mass-property check.
 The command exits nonzero for a mismatch and leaves the bundle untouched.
+
+#### Compare elbow startup torque for 3 and 4 mm forearms
+
+```sh
+python -m projects.manipulator.startup_torque --pose-rad 0 0 0 0 0 0 \
+  --joint j3_elbow --acceleration-rad-s2 4 --payload-kg 20 --ratio 55 \
+  --compare-section forearm .07 .05 .003
+```
+
+At zero joint speed, command +4 rad/s² at the elbow and hold the other
+five axes at zero acceleration. The 20 kg point payload sits at the tool
+origin. The arm is rigid and uniform-density; the six link inertia tensors
+come from their hollow sections. For joint i the accelerating load inertia
+is the diagonal entry of the link mass matrix plus the point-payload
+contribution. Its entire column times the signed acceleration gives the
+six inertial output torques, including the reactions needed to hold the
+other axes. Add gravity torque at the same pose for the physical output
+demand.
+
+| Forearm wall | Elbow load inertia | Motor-reflected load inertia, 55:1 | Gravity torque | Acceleration torque | Required elbow output |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 4 mm | 3.351474 kg·m² | 0.001107925 kg·m² | 81.299830 N·m | 13.405895 N·m | 94.705725 N·m |
+| 3 mm | 3.350563 kg·m² | 0.001107624 kg·m² | 81.223845 N·m | 13.402251 N·m | 94.626096 N·m |
+
+The thinner tube reduces elbow startup demand by **0.079629 N·m**.
+The shoulder still needs **19.797636 N·m** of inertial reaction in addition
+to gravity with the 3 mm forearm. Reversing the acceleration reverses the
+inertial terms. The reflected value divides load inertia by reduction
+squared. This instantaneous model excludes motor rotor and gear inertia,
+transmission loss, friction, compliance and drive safety factors.

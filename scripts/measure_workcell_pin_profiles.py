@@ -92,7 +92,9 @@ def translated_axis_check(loops, axis, low, high):
                 diameter_witness_xy_m=hull[ends].tolist(), triangle_witness_xy_m=far.tolist())
 
 
-def measure(path, radial_band=None, check_translation=False):
+def measure(path, radial_band=None, check_translation=False, roller_index=None):
+    if roller_index is not None and (type(roller_index) is not int or not 0 <= roller_index < 24):
+        raise ValueError("Expected a roller index from 0 through 23")
     if check_translation and radial_band is None:
         raise ValueError("Translation check requires a radial band")
     if radial_band is not None:
@@ -100,15 +102,16 @@ def measure(path, radial_band=None, check_translation=False):
         if not (np.isfinite(radial_band).all() and 0 < low <= high):
             raise ValueError("Expected positive finite radial limits in ascending order")
     mesh = trimesh.load_scene(path, process=False).to_mesh()
-    axes = [np.array([i * .05, .78]) for i in range(24)]
+    indices = range(24) if roller_index is None else [roller_index]
+    axes = {i: np.array([i * .05, .78]) for i in indices}
     rows = []
-    bank_passes = {"+Z": set(range(24)), "-Z": set(range(24))}
+    bank_passes = {"+Z": set(indices), "-Z": set(indices)}
     site_loops = {}
     for z in STATIONS_Z_M:
         cut = mesh.section(plane_normal=[0, 0, 1], plane_origin=[0, 0, z])
         loops = [cut.vertices[entity.points, :2] for entity in cut.entities] if cut is not None else []
         matches = []
-        for i, axis in enumerate(axes):
+        for i, axis in axes.items():
             contours = [(loop, b) for loop in loops if (b := radial_bounds_mm(loop, axis)) is not None]
             bounds = [b for _, b in contours]
             if check_translation and len(contours) == 1:
@@ -122,6 +125,8 @@ def measure(path, radial_band=None, check_translation=False):
                 bank_passes["+Z" if z > 0 else "-Z"].discard(i)
         rows.append(dict(z_m=z, enclosing_profiles=matches))
     result = dict(sha256=hashlib.sha256(path.read_bytes()).hexdigest(), stations=rows)
+    if roller_index is not None:
+        result["roller_index"] = roller_index
     if radial_band is not None:
         result.update(radial_band_mm=radial_band, passing_all_stations={k: sorted(v) for k, v in bank_passes.items()})
     if check_translation:
@@ -138,5 +143,6 @@ if __name__ == "__main__":
     parser.add_argument("--radial-band-mm", nargs=2, type=float, metavar=("INNER", "OUTER"),
                         help="Require one enclosing profile entirely within this annulus at each station")
     parser.add_argument("--check-translation", action="store_true", help="Test a common translated axis across three observed sections")
+    parser.add_argument("--roller-index", type=int, choices=range(24), help="Inspect only this source roller axis")
     args = parser.parse_args()
-    print(json.dumps(measure(args.mesh, args.radial_band_mm, args.check_translation), indent=2, allow_nan=False))
+    print(json.dumps(measure(args.mesh, args.radial_band_mm, args.check_translation, args.roller_index), indent=2, allow_nan=False))

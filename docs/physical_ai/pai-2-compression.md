@@ -199,6 +199,35 @@ The [station record](workcell-web-400-pins.json) includes all intervals and
 three file digests. This analysis used the archived WEB job. My Page confirmed receipt of the
 separate roller pin report on December 11. Its status was New with no reply.
 
+### Job 405 axle-pin recovery test
+
+The [isolated source](workcell-roller-405-source.glb) contains roller 12,
+both axle pins and two rails. Measure the three fixed sections per end
+against the source axis. Score presence first: exactly one closed contour
+must enclose the axis at each station. For a separate dimensional check,
+require every point on that contour to lie between 5.75 and 6.25 mm from
+the axis. This illustrative band is independent of the presence report.
+
+| Asset | Positive-Z stations with a profile | Negative-Z stations with a profile | Ends within radial band at all three stations |
+| --- | ---: | ---: | ---: |
+| Isolated source | 3/3 | 3/3 | 2/2 |
+| Archived WEB export | 0/3 | 0/3 | 0/2 |
+| Local control, positive-Z pin displaced 0.4 mm along X | 3/3 | 3/3 | 1/2 |
+
+At the first positive-Z station the displaced pin spanned radii of
+5.5521 to 6.4000 mm. Its contour still enclosed the nominal axis.
+This control distinguishes a recovered but misaligned pin from one absent
+in the sampled sections. The six sections do not establish continuous
+contact or mechanical strength between the roller and rails.
+
+```sh
+python -m scripts.measure_workcell_pin_profiles docs/physical_ai/workcell-roller-405-source.glb --roller-index 12 --radial-band-mm 5.75 6.25
+python -m scripts.measure_workcell_pin_profiles revised.glb --roller-index 12 --radial-band-mm 5.75 6.25
+```
+
+Compare each revised station to the [source and returned radii](roller-web-405-radial-retest.json).
+Record the input and output digests, job ID and preset when a revision is tested.
+
 ### Three-dimensional cable spacing, including the terminal ends
 
 The eight named cable meshes in job 400 remain ordered along Z. For each

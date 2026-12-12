@@ -7743,3 +7743,23 @@ archived rendered frames. The camera target matched the source GLB tag
 center to within 0.0001 mm. This used existing renders. The authenticated
 dashboard still showed 13 New reports, no replies and 43 credits.
 No service retest was submitted. [Job 402 recovery test](pai-2-compression.md#job-402-marker-recovery-test).
+
+### 2026-12-12 · single-joint startup and axle-pin recovery
+
+With a 20 kg point payload at the extended tool origin and +4 rad/s² elbow
+acceleration from rest, reducing the forearm wall from 4 to 3 mm lowered
+the computed elbow output from 94.705725 to 94.626096 N·m. The shoulder
+needed 19.797636 N·m of inertial reaction beyond gravity. The new CLI
+reports each axis, direction and optional motor-reflected load inertia.
+The targeted suites passed 48 tests. An additional bent-pose case matched
+all six outputs of the inverse-dynamics solver with the tip reaction applied.
+[Manipulator design documentation](../../core/assembly/README.md).
+
+The job 405 retest now scores only roller 12 at its six axial stations.
+The source had a conforming radial profile at all six; the archived return
+had no enclosing profiles. A synthetic 0.4 mm lateral shift on one pin
+preserved its contours but failed its radial band, while the opposite end
+still passed. Targeted results matched filtering the full 24-axis replay.
+The guide and issue dashboard were checked. All 13 reports remained New
+without replies and 43 credits remained. No new job was submitted.
+[Reproduction](pai-2-compression.md#job-405-axle-pin-recovery-test).
