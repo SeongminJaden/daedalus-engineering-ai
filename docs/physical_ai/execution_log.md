@@ -7657,3 +7657,20 @@ source rays and the original service return provided no pose. A two-box
 control checked nearest-surface and miss behavior. The WEB guide and issue
 dashboard were checked. All 13 reports remained New without replies and
 43 credits remained. [First-surface replay](pai-2-compression.md#which-surface-does-the-registered-depth-ray-see).
+
+### 2026-12-12 · forearm stock selection and fixed-ray mesh comparison
+
+At 20 kg, all three forearm gauges met the illustrative absolute limits
+of 9 MPa and 0.320 mm. Limiting the increase from 4 mm stock to 2 MPa
+at any corresponding root corner and 0.040 mm of tool bending at each
+pose selected the 3 mm wall. The calculated mass saving was 93.658 g.
+A focused regression also exercised the existing headroom gate together
+with both new limits. [Catalog example](../../core/assembly/README.md#select-2-3-or-4-mm-forearm-stock-under-a-structural-change-budget).
+
+Holding ray positions fixed on both workcell meshes preserved the named
+first surface on all 180 rays. The greatest height difference, −0.344847
+mm at bushing-2-8, was independently reproduced from the triangles.
+The nominal floor rays changed by +0.008166 mm. The previous source-only
+results reproduced byte-for-byte. The WEB guide and dashboard were checked:
+13 New reports, no replies, 43 credits and no new submission.
+[Matched surfaces](pai-2-compression.md#holding-the-inspection-rays-fixed-across-workcell-exports).

@@ -4257,3 +4257,31 @@ For the unchanged upper arm in this example, even that case drops by
 compares bending displacement magnitudes at the same pose and includes
 tube-end rotation acting on the rigid tool offset. Joint compliance and
 gear play have separate results.
+
+#### Select 2, 3 or 4 mm forearm stock under a structural change budget
+
+A qualified starting design can also have an allowable change for a
+weight-reduction study. The catalog selector checks the absolute loads
+and then compares each candidate with the nominal starting sections at
+identical poses and payloads. The two additional limits below are 2 MPa
+of root stress magnitude increase and 0.040 mm of tool bending increase.
+
+```sh
+python -m projects.manipulator.wall_sizing --upper-walls-m .004 \
+  --forearm-walls-m .002 .003 .004 --target-kg 20 --limits-nm 300 300 300 300 300 300 \
+  --stress-limit-pa 9000000 --tool-limit-m .00032 --paired-increase-limits 2000000 .00004
+```
+
+| Forearm wall | Arm-link mass | Maximum absolute root stress | Tool bending | Largest same-corner stress increase | Largest same-pose bending increase |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 2 mm | 1.853105 kg | 8.682624 MPa | 0.304763 mm | 3.900431 MPa | 0.068918 mm |
+| 3 mm | 1.950297 kg | 6.074796 MPa | 0.258605 mm | 1.292603 MPa | 0.022760 mm |
+| 4 mm | 2.043955 kg | 5.144381 MPa | 0.235845 mm | 0 | 0 |
+
+All three satisfy the 9 MPa and 0.320 mm absolute limits. The paired
+budgets reject 2 mm and select **3 mm**, saving **93.658 g** relative
+to the starting design. The 2 and 3 mm stress increases occur at the
+extended forearm root's −y/−z corner; the global absolute baseline peak
+can occur on another link. Each point's `paired_increase_checks` records
+its witnesses. If extra payload or manufacturing undersize is specified,
+the same budgets apply separately at each evaluated load and wall endpoint.

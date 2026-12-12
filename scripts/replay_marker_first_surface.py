@@ -1,6 +1,7 @@
 """Intersect marker-registered inspection rays with the frozen source workcell."""
 import argparse
 import csv
+import hashlib
 import json
 import sys
 from pathlib import Path
@@ -33,6 +34,8 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("workcell", type=Path)
     parser.add_argument("--candidate-views", type=Path)
+    parser.add_argument("--compare-export", type=Path,
+                        help="Compare first surfaces at identical rays on the archived job 400 export")
     args = parser.parse_args()
     archive = Path(__file__).resolve().parents[1] / "docs/physical_ai"
     record = json.loads((archive / "marker-web-402.json").read_text())
@@ -57,6 +60,24 @@ if __name__ == "__main__":
     heights, owners = observe(scene, np.vstack(positions))
     heights, owners = heights.reshape(-1, len(sites)), owners.reshape(-1, len(sites))
     writer = csv.writer(sys.stdout, lineterminator="\n")
+    if args.compare_export:
+        digest = hashlib.sha256(args.compare_export.read_bytes()).hexdigest()
+        if digest != hashes["mesh_sha256"]["decoded.glb"]:
+            parser.error("Expected the archived decoded job 400 workcell")
+        export = trimesh.load_scene(args.compare_export, process=False)
+        export_heights, export_owners = observe(export, np.vstack(positions))
+        export_heights = export_heights.reshape(heights.shape)
+        export_owners = export_owners.reshape(owners.shape)
+        writer.writerow(("registration_width_px", "target", "source_surface", "export_surface",
+                         "source_y_mm", "export_y_mm", "export_minus_source_mm"))
+        for i, width in enumerate(["nominal", *widths]):
+            for j, site in enumerate(sites):
+                a, b = heights[i, j], export_heights[i, j]
+                writer.writerow((width, site, owners[i, j] or "miss", export_owners[i, j] or "miss",
+                                 f"{1000*a:.6f}" if np.isfinite(a) else "",
+                                 f"{1000*b:.6f}" if np.isfinite(b) else "",
+                                 f"{1000*(b-a):.6f}" if np.isfinite([a, b]).all() else ""))
+        sys.exit(0)
     writer.writerow(("width_px", "target", "source_first_surface", "candidate_first_surface", "height_change_mm"))
     by_width = {width: i for i, width in enumerate(widths, 1)}
     for width in source_views:

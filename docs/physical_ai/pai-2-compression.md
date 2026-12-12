@@ -802,6 +802,33 @@ Run `python -m scripts.replay_marker_first_surface docs/physical_ai/complex-work
 to reproduce the [per-target first surfaces and height differences](marker-web-402-first-surface.csv).
 A revised six-view detector record can be supplied with `--candidate-views`.
 
+### Holding the inspection rays fixed across workcell exports
+
+We intersected exactly the same rays with the job 400 source and decoded
+WEB workcell. The 36 nominal rays and the 144 rays from the four locally
+restored job 402 marker poses all hit the same named part on both meshes.
+Their first-surface heights differed.
+
+| Ray placement | Lowest export minus source (mm) | Highest (mm) |
+| --- | ---: | ---: |
+| Nominal bore centers | +0.008166 | +0.008166 |
+| 250 mm camera | +0.008166 | +0.008166 |
+| 500 mm camera | −0.208323 | +0.164505 |
+| 667 mm camera | +0.008166 | +0.008166 |
+| 1,000 mm camera | −0.344847 | +0.240823 |
+
+At 1 m the largest height difference was on `bushing-2-8`. Its surface
+fell from 787.000000 to 786.655154 mm at the sampled point. Independently
+solving the triangle-plane intersections at that coordinate reproduced
+the difference. The earlier 80 mm floor-to-rim change came from moving
+the inspection ray. At identical ray positions this mesh pair gave a
+maximum absolute difference of 0.345 mm across the sampled cases.
+
+Append `--compare-export artifacts/beta/complex-workcell-001/decoded.glb`
+to the first-surface replay command for the [matched ray heights](workcell-web-400-registered-depth.csv).
+Both mesh hashes are checked. The camera ranges identify simulated ray
+placements from the local restoration. Neither WEB export supplied those poses.
+
 ### Datum resolution for a shared four-bin insertion
 
 Can the same calibration offset be entered at finite resolution? We held

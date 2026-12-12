@@ -1361,3 +1361,28 @@ def test_service_range_lower_bound_and_unbounded_upper():
     assert _service_range_check(span,2.,1e6)["passes"]
     assert _service_range_check(span,1.,1e6)["uncovered"] == [
         dict(side="lower",requested_kg=1.,certified_boundary_kg=2.,shortfall_kg=1.,witness=span["lower_witness"])]
+
+
+def test_paired_increase_budget_selects_middle_forearm_gauge():
+    options = dict(upper_walls_m=[.004], forearm_walls_m=[.002,.003,.004], stress_limit_pa=9e6,
+                   tool_limit_m=.00032, target_kg=20., limits_nm=[300]*6)
+    assert select_walls(**options)["selected"]["forearm_wall_m"] == .002
+    screened = select_walls(**options, paired_increase_limits=(2e6,40e-6))
+    combined = select_walls(**options, paired_increase_limits=(2e6,40e-6), min_stress_displacement_headroom=.01)
+    assert combined["selected"]["forearm_wall_m"] == .003
+    thin, middle, reference = screened["candidates"]
+    assert not thin["passes"] and middle["passes"] and reference["passes"]
+    assert screened["selected"]["forearm_wall_m"] == .003
+    assert {f["check"] for f in screened["tradeoffs"][0]["findings"]} == {"paired_root_stress","paired_tool_bending"}
+    stress = middle["paired_increase_checks"]["root_stress"]
+    bending = middle["paired_increase_checks"]["tool_bending"]
+    assert (stress["link"], stress["corner"], stress["pose"]) == ("forearm","-y,-z","extended")
+    assert stress["delta_magnitude_pa"] == pytest.approx(1.292603343e6)
+    assert bending["delta_m"] == pytest.approx(22.7597632e-6)
+    # At the nominal boundary, either extra payload or wall undersize can disqualify the pair.
+    for extra in ({"required_reserve_kg":1.}, {"wall_undersize_m":(0.,.0001)}):
+        result = select_walls(**(options | {"forearm_walls_m":[.003]}), **extra,
+                              paired_increase_limits=(stress["delta_magnitude_pa"], bending["delta_m"]))
+        assert result["selected"] is None
+    with pytest.raises(ValueError, match="Paired increase"):
+        select_walls(**options, paired_increase_limits=(2e6, float("nan")))

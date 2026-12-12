@@ -195,6 +195,13 @@ def _tradeoff(row, report):
             if not point.get(check + "_passes", True):
                 record(check, point.get(check + "_link", "tool"), point[check + "_pose"],
                        point[field], report[allowable], unit)
+        if "paired_increase_checks" in point:
+            stress = point["paired_increase_checks"]["root_stress"]
+            bending = point["paired_increase_checks"]["tool_bending"]
+            if not stress["passes"]:
+                record("paired_root_stress", stress["link"], stress["pose"], stress["delta_magnitude_pa"], stress["limit_pa"], "Pa")
+            if not bending["passes"]:
+                record("paired_tool_bending", "tool", bending["pose"], bending["delta_m"], bending["limit_m"], "m")
         budget = point.get("elastic_backlash_budget")
         if budget and budget["verdict"] != "bounded_within_limit":
             observed = budget["verdict"] == "observed_exceedance"
@@ -526,10 +533,13 @@ def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, 
                  buckling_k_factors=None, buckling_min_factor=None, buckling_model="euler",
                  column_compressive_yield_pa=None, plate_buckling_k=None, plate_proportional_limit_pa=None, plate_min_factor=1.,
                  include_joint_requirements=False, report_holding_torques=False, report_root_corners=False, required_reserve_kg=0., link_mass_budget_kg=None,
-                 selection_objective="min-mass", min_stress_displacement_headroom=0., compare_frontier_torques=False,
+                 selection_objective="min-mass", paired_increase_limits=None, min_stress_displacement_headroom=0., compare_frontier_torques=False,
                  holding_rating_reserve=None, holding_rating_candidates=None, shared_rating_joints=None,
                  elastic_play_spans=None, elastic_play_limit_m=None, elastic_play_capacity=False, service_payload_range_kg=None):
     """Compare catalog pairs at fixed outer dimensions, payload, tool and sampled poses."""
+    if paired_increase_limits is not None and (len(paired_increase_limits) != 2 or any(
+            type(v) not in (int, float) or not math.isfinite(v) or v < 0 for v in paired_increase_limits)):
+        raise ValueError("Paired increase limits require finite nonnegative root stress (Pa) and tool bending (m)")
     if service_payload_range_kg is not None:
         if (len(service_payload_range_kg) != 2 or any(type(v) not in (int,float) or not math.isfinite(v)
                 for v in service_payload_range_kg) or not 0 <= service_payload_range_kg[0] <= service_payload_range_kg[1]):
@@ -659,6 +669,7 @@ def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, 
         overrides = {"upper_arm": replace(sections["upper_arm"], wall_thickness_m=a),
                      "forearm": replace(sections["forearm"], wall_thickness_m=b)}
         sample = screen(limits_nm, target_kg=payload_kg, tool_mass_kg=tool_mass_kg, tool_com_m=tool_com_m,
+                        compare_structural_response=paired_increase_limits is not None,
                         payload_com_m=payload_com_m, section_overrides=overrides, waypoints=waypoints, joint_stiffness_nm_rad=joint_stiffness_nm_rad,
                         report_tube_torsion=evaluate_torsion or plate_buckling_k is not None,
                         candidate_capacity_check=(displacement_model, tool_limit_m) if include_joint_requirements or elastic_play_capacity else None,
@@ -686,6 +697,16 @@ def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, 
                    displacement_passes=displacement_ok,
                    stress_passes=stress <= stress_limit_pa, bending_passes=bending["peak_m"] <= tool_limit_m,
                    torque_passes=design["target_within_static_limits"], passes=passed)
+        if paired_increase_limits is not None:
+            pair = sample["paired_structural_response"]
+            link, paired_stress = max(pair["root_stress_by_link"].items(), key=lambda item:item[1]["delta_magnitude_pa"])
+            paired_bending = pair["tool_bending"]
+            row["paired_increase_checks"] = dict(
+                root_stress=dict(**paired_stress, link=link, limit_pa=paired_increase_limits[0],
+                                 passes=paired_stress["delta_magnitude_pa"] <= paired_increase_limits[0]),
+                tool_bending=dict(**paired_bending, limit_m=paired_increase_limits[1],
+                                  passes=paired_bending["delta_m"] <= paired_increase_limits[1]))
+            row["passes"] &= all(point["passes"] for point in row["paired_increase_checks"].values())
         if elastic_play_capacity:
             row["elastic_play_payload_interval"] = design["elastic_play_payload_interval"]
         if play:
@@ -928,6 +949,9 @@ def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, 
                 allowable_tool_displacement_m=tool_limit_m, target_kg=target_kg, tool_mass_kg=tool_mass_kg,
                 tool_com_m=list(tool_com_m), payload_com_m=list(payload_com_m), poses_rad=sample["poses_rad"], torque_margin=sample["margin"],
                 torque_limits_nm=sample["limits_nm"], wall_undersize_m=list(wall_undersize_m))
+    if paired_increase_limits is not None:
+        report["paired_increase_limits"] = dict(stress_pa=paired_increase_limits[0], bending_m=paired_increase_limits[1],
+                                                reference="nominal starting sections at the same load and pose")
     if play:
         report["elastic_backlash_check"] = dict(allowable_m=elastic_play_limit_m, elastic_model=displacement_model,
                                                 full_spans_rad=next(iter(play.values()))["full_spans_rad"])
@@ -1236,6 +1260,8 @@ def add_static_arguments(parser):
     parser.add_argument("--forearm-walls-m", nargs="+", type=float, required=True)
     parser.add_argument("--stress-limit-pa", type=float, required=True)
     parser.add_argument("--tool-limit-m", type=float, required=True)
+    parser.add_argument("--paired-increase-limits", nargs=2, type=float, metavar=("STRESS_PA","BENDING_M"),
+                        help="Cap same-corner root stress magnitude increase and same-pose tool bending increase versus starting stock")
     parser.add_argument("--elastic-play-span", dest="elastic_play_spans", nargs=2, action="append",
                         metavar=("JOINT","FULL_SPAN_RAD"), help="Modeled output backlash for the shared tool-origin budget")
     parser.add_argument("--service-payload-range-kg", type=float, nargs=2, metavar=("MIN","MAX"),
