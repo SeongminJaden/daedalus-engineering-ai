@@ -1373,3 +1373,32 @@ Append `--pin-candidates-mm 18.95 19.00 19.10 19.20 --radial-reserve-um 25 --od-
 to the full-workcell ring alignment command. The [stock comparison](workcell-web-400-pin-stock.json)
 lists every failing location. A direct replay at each upper diameter
 confirmed all 576 site, orientation and candidate decisions.
+
+### One orientation measurement per tray
+
+Can one depth measurement guide insertion at every bore on a tray?
+We measured the 16-point ring on the center bushing of each 3 × 3 tray,
+then used its fitted normal through each of the nine original bore
+centers. This reduces the modeled acquisition from 576 ray heights to 64.
+The pin diameter remains 19.2 mm. Acquisition time was not measured.
+
+| Tray | Export sites passing with center reference | Minimum export radial margin | Sites passing on original bores |
+| --- | ---: | ---: | ---: |
+| 0 | 9/9 | +110.02 µm | 9/9 |
+| 1 | 8/9 | −54.30 µm | 9/9 |
+| 2 | 5/9 | −41.94 µm | 9/9 |
+| 3 | 2/9 | −126.68 µm | 9/9 |
+
+Center referencing passed 24 of 36 export locations, compared with 30
+using a fresh ring fit at every site. All four center directions cleared
+the corresponding original bores. As a sensitivity check, we evaluated
+every possible single bushing reference within each tray. On tray 1 the
+number of passing targets ranged from zero to nine depending on the
+reference. On tray 3 even the best of its nine references passed only
+eight targets. These are fixed orientations with independent pin
+placements at known CAD centers. No rigid nine-pin head was modeled.
+
+Run `python -m scripts.measure_tray_reference artifacts/beta/complex-workcell-001 docs/physical_ai/workcell-web-400-ring-alignment.json`.
+The [reference-by-target record](workcell-web-400-tray-reference.json)
+contains the inputs' hashes and both radial margins for all 324 pairs.
+All 36 self-reference cases reproduced the earlier per-site results.

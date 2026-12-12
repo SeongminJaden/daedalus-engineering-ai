@@ -157,3 +157,17 @@ def test_orthogonal_full_frame_play_witness_and_continuous_bound():
     assert angular["continuous_upper_bound_rad"] == .2 and angular["verdict"] == "inconclusive"
     with pytest.raises(ValueError, match="orientation limit"):
         backlash_sweep([("j2_shoulder",0.)], 1., orientation_limit_rad=math.nan)
+
+
+def test_axis_pointing_excludes_roll_and_preserves_transverse_rotation():
+    play = [("j6_tool_roll", .2), ("j2_shoulder", 0.)]
+    opts = dict(waypoints={"extended":[0]*6}, orientation_limit_rad=.05)
+    roll = backlash_sweep(play, 1., **opts, pointing=(2.,0.,0.,0.))
+    assert roll["frame_orientation"]["observed_corner_max"]["error_rad"] == pytest.approx(.1)
+    axis = roll["axis_pointing"]
+    assert axis["verdict"] == "bounded_within_limit" and axis["continuous_play_upper_bound"]["error_rad"] == 0.
+    transverse = backlash_sweep(play, 1., **opts, pointing=(0.,2.,0.,.05))["axis_pointing"]
+    assert transverse["verdict"] == "observed_exceedance"
+    assert transverse["observed_corner_max"]["pointing_error_rad"] == pytest.approx(.1)
+    with pytest.raises(ValueError, match="nonzero"):
+        backlash_sweep(play, 1., **opts, pointing=(0.,0.,0.,.05))

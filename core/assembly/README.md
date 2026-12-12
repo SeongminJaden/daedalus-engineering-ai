@@ -3285,3 +3285,21 @@ half-spans, capped at π radians. A corner above the limit demonstrates a
 failure. A bound at or below the limit qualifies the candidate. All other
 cases remain inconclusive and drop out of the viable list. A fixed offset
 of the measurement point changes position error only.
+
+For a probe whose reading is insensitive to roll, specify its tool-local
+measurement direction with `--catalog-backlash-pointing X Y Z LIMIT_RAD`.
+In the same extended-arm catalog run, replace the full-frame allowance
+with `--catalog-backlash-pointing 0 0 1 0`. The two joints rotate about
+the tool Z direction in this pose, so the upper bound on Z-axis pointing
+error is zero and ratio 52 passes. With `--catalog-backlash-pointing 1 0 0 .00075`,
+the tool X direction turns by **0.001 rad** at a ratio-52 flank and the
+viable list is empty. Position, full-frame rotation and pointing each
+apply when their respective checks are specified.
+
+The `axis_pointing` record gives the nominal and perturbed world directions
+at the worst observed corner. Its continuous bound sums single-axis angular
+excursions at each sampled pose, capped at π. In a base-to-tip sequence
+of joint perturbations, all downstream angles are still nominal at each
+step, and upstream motion preserves the angle between the joint and tool
+axes. The spherical triangle inequality therefore covers simultaneous
+intermediate offsets as well as the sampled corners.

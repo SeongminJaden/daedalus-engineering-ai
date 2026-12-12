@@ -458,6 +458,12 @@ def test_shared_reduction_catalog_joint_play_at_extended_tool_origin():
     assert sweep["frame_orientation"]["observed_corner_max"]["error_rad"] == pytest.approx(.001)
     assert sweep["frame_orientation"]["verdict"] == "observed_exceedance"
     assert run(.0008, catalog_backlash_orientation_limit_rad=.001)["viable_abs_ratios"] == [52]
+    axial = run(.0008, catalog_backlash_pointing=[0.,0.,1.,0.])
+    assert axial["viable_abs_ratios"] == [52]
+    transverse = run(.0008, catalog_backlash_pointing=[1.,0.,0.,.00075])
+    assert transverse["viable_abs_ratios"] == []
+    direction = transverse["candidate_drive_demands"][0]["tool_origin_backlash"]["axis_pointing"]
+    assert direction["observed_corner_max"]["pointing_error_rad"] == pytest.approx(.001)
     offset = run(.0008, catalog_backlash_tcp_m=[.35,0.,0.])
     assert offset["viable_abs_ratios"] == []
     sweep = offset["candidate_drive_demands"][0]["tcp_backlash"]

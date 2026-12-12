@@ -6907,3 +6907,20 @@ In the 21 kg example, 52:1 met the 0.8 mm tool-origin allowance but
 produced 0.001 rad frame rotation under aligned shoulder and elbow
 flank offsets. A 0.00075 rad angular allowance excluded this candidate.
 [Joint assumptions and CLI](../../core/assembly/README.md#shared-reductions-with-measured-output-backlash).
+
+### WEB job 400 · transfer a single reference orientation across a tray
+
+Using the center bushing for all nine targets per tray passed 24/36
+export locations and 36/36 original bores. The all-pairs check reproduced
+all 36 site-specific baselines on its diagonal. Even the best single
+reference on tray 3 passed at most eight export sites. The dashboard
+showed 13 New reports without replies and 43 credits. No upload was
+needed. [Tray reference comparison](pai-2-compression.md#one-orientation-measurement-per-tray).
+
+### Robot design · constrain a roll-insensitive probe direction
+
+In the extended 21 kg example the shoulder and elbow rotate about tool
+Z. At 52:1 their assumed play produces zero Z-axis pointing error but
+a 0.001 rad X-axis excursion. With the 0.8 mm positional allowance,
+52:1 qualifies for a zero Z-axis pointing allowance and fails the
+0.00075 rad X-axis allowance. [Inputs and angular bound](../../core/assembly/README.md#shared-reductions-with-measured-output-backlash).
