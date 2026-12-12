@@ -1702,3 +1702,29 @@ Run `python -m scripts.check_pin_plan_position_budget docs/physical_ai` for the
 mesh projections reproduced all 72 clearance limits. Direct line-plane
 intersections at 4,096 error directions verified each governing threshold
 at 0.01 µm below and above its bracket.
+
+### Adjusting one entry command to maximize lateral tolerance
+
+Holding ring measurements, pin sizes and the other 35 entries fixed, we
+varied the entry XZ command at bushing-3-4. The objective is the largest
+transverse positioning-error radius satisfying both face datums and both
+mesh clearances. A square subdivision covers the entry datum disk. Each
+cell's center gives a feasible lower bound when its clearance and
+circumscribed-ellipse datum allowance are positive. The smaller of its
+clearance and inscribed-circle datum allowance plus the half diagonal
+bounds the objective from above throughout the cell. Rigid translation
+changes the mesh clearance and each face offset by at most the distance
+translated. We stopped when the global bounds were within 0.05 µm.
+
+| Nominal pin | Prior limit (µm) | Optimized limit across 36 sites (µm) | Entry rounded to 1 µm, XZ | Error radius verified after rounding (µm) |
+| --- | ---: | ---: | ---: | ---: |
+| 19.17 mm | 25.3034 | 27.1151 to 27.1623 | (+31, +43) | 26.99 |
+| 19.19 mm | 25.5295 | 26.2374 to 26.2850 | (−39, +37) | 26.13 |
+
+For this workcell, adjusting a single command reverses the earlier ordering
+of the two plans. Both rounded commands also retain more than 1 µm beyond
+the specified 25 µm error radius. The comparison assumes fixed measured
+directions and rigid geometry. No physical positioning data enter the model.
+
+Run `python -m scripts.optimize_workcell_entry artifacts/beta/complex-workcell-001 docs/physical_ai`
+to reproduce the [bounds and command coordinates](workcell-web-400-entry-optimization.json).

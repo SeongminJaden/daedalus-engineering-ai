@@ -7105,3 +7105,20 @@ The 3/3 mm stock met the four modeled static checks to 27.398479 kg over
 the full triangle of specified tool-local centers. The forward vertex
 governed. An independent interior point admitted 31.078157 kg.
 [Convex-region example](../../core/assembly/README.md#planar-and-volumetric-center-uncertainty).
+
+### Robot design · allowable tool-local center travel
+
+For a 3/2 mm arm with 10–25 kg service loads, the limiting forward movement
+of the center lies between 47.952881 and 47.954102 mm at full extension.
+Combined elastic deflection and shoulder play govern. Both endpoints were
+replayed through the forward wall-sizing calculation.
+[Design example](../../core/assembly/README.md#allowable-travel-of-the-payload-center-on-selected-stock).
+
+### WEB job 400 · correcting the limiting entry command
+
+Repositioning bushing-3-4 alone gave a modelled transverse error budget
+above 26.99 µm on the 19.17 mm plan and 26.13 µm on the 19.19 mm plan,
+even with commands rounded to integer micrometres. The source and returned
+meshes were reused offline. The refreshed WEB dashboard showed 13 New
+reports, no replies and 43 credits.
+[Bounds and reproduction](pai-2-compression.md#adjusting-one-entry-command-to-maximize-lateral-tolerance).

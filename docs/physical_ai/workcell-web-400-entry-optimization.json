@@ -1,0 +1,44 @@
+{
+  "job": 400,
+  "target": "bushing-3-4",
+  "mesh_sha256": {
+    "workcell.glb": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+    "decoded.glb": "37e6db59740c0376ad0824230ffd6ae00113530ef4f37d8edb8c2a03b02629cb"
+  },
+  "results": [
+    {
+      "nominal_mm": 19.17,
+      "reference": "bushing-3-5",
+      "entry_xz_um": [
+        30.859375,
+        42.890625
+      ],
+      "lower_um": 27.115162320312965,
+      "upper_um": 27.16222324600155,
+      "rounded_xz_um": [
+        31,
+        43
+      ],
+      "rounded_lower_um": 26.990517360853634,
+      "plan_lower_um": 27.115162320312965,
+      "plan_upper_um": 27.16222324600155
+    },
+    {
+      "nominal_mm": 19.19,
+      "reference": "bushing-3-1",
+      "entry_xz_um": [
+        -38.7890625,
+        37.1484375
+      ],
+      "lower_um": 26.237409439744397,
+      "upper_um": 26.284979804395388,
+      "rounded_xz_um": [
+        -39,
+        37
+      ],
+      "rounded_lower_um": 26.136833859693454,
+      "plan_lower_um": 26.237409439744397,
+      "plan_upper_um": 26.284979804395388
+    }
+  ]
+}

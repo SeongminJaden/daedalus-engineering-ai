@@ -3572,3 +3572,37 @@ backlash. `service_com_hull` records these four checks, generating
 coordinates, dimension and governing interval witnesses. Points outside
 the convex hull, additional checks, and unsampled robot poses are outside
 this qualification.
+
+#### Allowable travel of the payload center on selected stock
+
+Use `--service-com-travel ORIGIN DX DY DZ` to size the allowable movement
+from an accepted scenario along a tool-local vector in metres. For the
+preceding extended-arm service case, use only `--scenario centered 0 0 0`,
+fix the upper and forearm gauges at 3 and 2 mm, and add
+`--service-com-travel centered .08 0 0`. Retain the 10–25 kg service range,
+0.1 mm wall undersizes, 0.8 mm allowances and 1 mrad shoulder play.
+
+```sh
+pose_file=$(mktemp)
+printf '%s\n' '{"extended":[0,0,0,0,0,0]}' > "$pose_file"
+python -m projects.manipulator.payload_scenarios --waypoints "$pose_file" \
+  --scenario centered 0 0 0 --service-com-travel centered .08 0 0 \
+  --target-kg 20 --service-payload-range-kg 10 25 --upper-walls-m .003 --forearm-walls-m .002 \
+  --stress-limit-pa 30000000 --tool-limit-m .0008 --limits-nm 300 300 300 300 300 300 \
+  --wall-undersize-m .0001 .0001 --elastic-play-span j2_shoulder .001 --elastic-play-limit-m .0008
+rm "$pose_file"
+```
+
+The first **47.952881 mm** of the requested 80 mm forward travel qualify.
+At that endpoint, the worst-case payload capacity is **25.000053 kg**.
+At **47.954102 mm** it falls to **24.999987 kg**. With both walls undersize,
+the shared position budget sets the upper mass. The travel threshold lies
+in a **1.221 µm** bracket. This precision describes the numerical search;
+manufacturing and material uncertainty require their own model inputs.
+
+The calculation freezes the selected stock and checks the four service
+criteria over the entire mass range. Feasible center positions form a convex
+set for those checks. Starting from a qualified origin therefore permits
+bisection along the specified straight line. If the full displacement
+qualifies, the requested endpoint is returned directly. Otherwise 16
+bisections preserve a qualified lower endpoint and an excluded upper sample.

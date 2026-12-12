@@ -279,11 +279,42 @@ def _hull_dimension(points):
     return 1
 
 
+def _size_com_travel(stock, options, origin_name, origin, delta):
+    requested = options["service_payload_range_kg"]
+    base = stock["service_intervals_by_scenario"][origin_name]
+    def evaluate(fraction):
+        center = [x+fraction*d for x,d in zip(origin,delta)]
+        report = select_walls(**(options | {"upper_walls_m":[stock["upper_wall_m"]],
+                              "forearm_walls_m":[stock["forearm_wall_m"]]}), payload_com_m=center)
+        candidate = report["candidates"][0]
+        return dict(fraction=fraction, center_tool_m=center,
+                    interval=candidate["wall_endpoint_elastic_play_payload_interval"],
+                    covered=candidate["service_payload_range"]["passes"])
+
+    upper = evaluate(1.)
+    if upper["covered"]:
+        lower, upper = upper, None
+    else:
+        lower = dict(fraction=0., center_tool_m=origin, interval=base, covered=True)
+        # Convexity at each allowed mass makes feasible travel from an accepted origin a prefix.
+        for _ in range(16):
+            mid = evaluate((lower["fraction"]+upper["fraction"])/2)
+            if mid["covered"]:
+                lower = mid
+            else:
+                upper = mid
+    length = math.hypot(*delta)
+    return dict(origin_scenario=origin_name, requested_service_kg=list(requested), requested_travel_vector_m=delta,
+                qualified_travel_m=lower["fraction"]*length, qualified_endpoint=lower,
+                first_excluded_sample=upper, bracket_width_m=(upper["fraction"]-lower["fraction"])*length if upper else 0.,
+                checks=["joint_holding_torque","root_normal_stress","elastic_displacement","elastic_plus_backlash_displacement"])
+
+
 def compare_scenarios(scenarios, *, export_directory=None, static_drives=None, motor_standstill_ratings=None,
                       motor_speed_checks=None, report_signed_drive_torques=False, shared_reduction_joints=None,
                       shared_reduction_candidates=None, catalog_holding_headroom=0., catalog_speed_headroom=0.,
                       catalog_backlash=None, catalog_backlash_limit_m=None, catalog_backlash_tcp_m=None,
-                      catalog_backlash_orientation_limit_rad=None, catalog_backlash_pointing=None, service_com_segment=None, service_com_hull=None, **options):
+                      catalog_backlash_orientation_limit_rad=None, catalog_backlash_pointing=None, service_com_segment=None, service_com_hull=None, service_com_travel=None, **options):
     """Select one common geometry for a sequence of (name, tool-local XYZ) load cases."""
     if not 1 <= len(scenarios) <= 8:
         raise ValueError("Specify 1 to 8 named payload CoM scenarios")
@@ -321,6 +352,16 @@ def compare_scenarios(scenarios, *, export_directory=None, static_drives=None, m
                 or any(name not in centers for name in service_com_segment)
                 or centers[service_com_segment[0]] == centers[service_com_segment[1]]):
             raise ValueError("Service CoM segment requires a service payload range and two distinct named center locations")
+
+    if service_com_travel is not None:
+        if (options.get("service_payload_range_kg") is None or len(service_com_travel) != 4
+                or service_com_travel[0] not in centers):
+            raise ValueError("Service CoM travel requires a service payload range and a named starting scenario plus XYZ travel")
+        origin_name = service_com_travel[0]
+        delta = [float(v) for v in service_com_travel[1:]]
+        if (not 0 < math.hypot(*delta) < math.inf or
+                not all(math.isfinite(x+d) for x,d in zip(centers[origin_name],delta))):
+            raise ValueError("Service CoM travel requires a nonzero finite displacement vector and finite endpoint")
 
     regions = {}
     if service_com_segment is not None:
@@ -463,6 +504,8 @@ def compare_scenarios(scenarios, *, export_directory=None, static_drives=None, m
             if row is None:
                 raise ValueError(f"Selected stock no longer qualifies in scenario {name!r}")
             cases[name] = _scenario_case(row, xyz)
+        if service_com_travel is not None:
+            selected["service_com_travel"] = _size_com_travel(selected, options, origin_name, centers[origin_name], delta)
         selected["holding_torque_envelope"] = _joint_envelope(cases, scope)
         if drives:
             selected["motor_holding_torque_envelope"] = _motor_envelope(selected["holding_torque_envelope"], drives, ratings)
@@ -476,6 +519,8 @@ def compare_scenarios(scenarios, *, export_directory=None, static_drives=None, m
                        displacement_witness=selected["displacement_witness"]))
         if requested is not None:
             handoff["scenario_qualification"]["common_service_interval"] = selected["common_service_interval"]
+        if service_com_travel is not None:
+            handoff["scenario_qualification"]["service_com_travel"] = selected["service_com_travel"]
         for key in regions:
             handoff["scenario_qualification"][key] = selected[key]
         if speeds:
@@ -509,6 +554,8 @@ def parse_scenario_arguments(args):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     add_scenario_arguments(parser)
+    parser.add_argument("--service-com-travel", nargs=4, metavar=("ORIGIN","DX","DY","DZ"),
+                        help="Bracket allowable movement of payload center on selected stock, in tool-local metres")
     parser.add_argument("--service-com-hull", nargs="+", metavar="CENTER",
                         help="Qualify the four static service checks throughout the named tool-local convex hull")
     parser.add_argument("--service-com-segment", nargs=2, metavar=("START","END"),

@@ -539,3 +539,26 @@ def test_planar_and_volumetric_center_hulls_with_interior_mass_replay():
     assert volume["service_com_hull"]["affine_dimension"] == 3
     with pytest.raises(ValueError,match="noncollinear"):
         compare_scenarios(cases+[("mid",[.04,0,0])],**opts,service_com_hull=["centered","mid","forward"])
+
+
+def test_service_com_travel_brackets_payload_capacity_and_replays_both_sides():
+    from projects.manipulator.wall_sizing import select_walls
+    opts = dict(upper_walls_m=[.003],forearm_walls_m=[.002],target_kg=20.,limits_nm=[300]*6,
+                stress_limit_pa=30e6,tool_limit_m=.0008,elastic_play_spans=[("j2_shoulder",.001)],
+                elastic_play_limit_m=.0008,wall_undersize_m=[.0001,.0001],
+                service_payload_range_kg=[10.,25.],waypoints={"extended":[0]*6})
+    origin = [("center",[0,0,0])]
+    def run(distance):
+        return compare_scenarios(origin,**opts,service_com_travel=("center",distance,0,0))["selected"]["service_com_travel"]
+    sized = run(.08)
+    assert sized["qualified_travel_m"] == pytest.approx(.047952880859375)
+    assert sized["bracket_width_m"] == pytest.approx(.08/2**16)
+    for key,expected in (("qualified_endpoint",True),("first_excluded_sample",False)):
+        endpoint = sized[key]
+        replay = select_walls(**opts,payload_com_m=endpoint["center_tool_m"])["candidates"][0]
+        assert replay["service_payload_range"]["passes"] == expected
+        assert replay["wall_endpoint_elastic_play_payload_interval"]["upper_witness"]["constraint"] == "elastic_backlash"
+    inside = run(.04)
+    assert inside["qualified_travel_m"] == .04 and inside["first_excluded_sample"] is None
+    with pytest.raises(ValueError,match="nonzero finite"):
+        run(0.)
