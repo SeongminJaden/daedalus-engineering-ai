@@ -327,3 +327,30 @@ def test_elastic_play_budget_pairs_pose_bounds_before_maximizing():
     r = _elastic_play_budget(response, {"p":sample(.1),"q":sample(.5)}, .55)
     assert r["peak_bound_m"] == pytest.approx(.6) and r["governing_pose"] == "q"
     assert r["verdict"] == "inconclusive"
+
+
+def test_separate_probe_weight_reproduces_static_wrench_at_eccentric_tcp():
+    import numpy as np
+    import pytest
+    from projects.manipulator.arm import Section
+    from projects.manipulator.payload import screen
+
+    payload = np.array([.08,.04,.02])
+    tool = np.array([.05,0.,0.])
+    kwargs = dict(waypoints={"primary":[0,.5,-1,.2,.5,.3],"extended":[0]*6,"folded":[0,.7,-1.4,0,.7,0]},
+                  interior_samples=3,section_overrides={"forearm":Section(.07,.05,.0034)},
+                  tcp_bending_limit=[.1,0,0,.00037],forearm_stress_limit_pa=7e6)
+    limits = [10,182,130,15,66,15]
+    def evaluate(mass,center,fixed):
+        return screen(limits,mass,1.,tool_mass_kg=fixed,tool_com_m=tool,payload_com_m=center,**kwargs)["candidate"]
+    bare = evaluate(20.,payload,0.)
+    separate = evaluate(20.,payload,.5)
+    equivalent = evaluate(20.5,(20.*payload+.5*tool)/20.5,0.)
+    assert bare["tcp_bending"]["passes"] and not separate["tcp_bending"]["passes"]
+    assert separate["tcp_bending"]["peak_m"] == pytest.approx(.000373079458)
+    assert separate["forearm_root_normal_stress"]["passes"]
+    assert separate["forearm_root_normal_stress"]["peak_pa"] == pytest.approx(6785338.6044)
+    for pose,row in separate["tool_bending"]["poses"].items():
+        assert row["total_world_m"] == pytest.approx(equivalent["tool_bending"]["poses"][pose]["total_world_m"],abs=1e-15)
+    for key,metric in (("tcp_bending","peak_m"),("forearm_root_normal_stress","peak_pa")):
+        assert separate[key][metric] == pytest.approx(equivalent[key][metric],rel=1e-12)

@@ -8,6 +8,32 @@ from core.assembly import (forward_kinematics, geometric_jacobian, gravity_vecto
                            position_jacobian, transform_point)
 
 
+def _tcp_bending_check(bending_rows, tcp_m, limit_m):
+    """First-order displacement of a rigidly attached point, expressed in tool axes."""
+    samples = {}
+    at_origin = not np.any(tcp_m)
+    for pose, row in bending_rows.items():
+        origin = np.asarray(row["displacement_tool_m"])
+        from_rotation = np.cross(row["rotation_tool_rad"], tcp_m)
+        total = origin + from_rotation
+        magnitude = row["magnitude_m"] if at_origin else math.hypot(*total)
+        if not math.isfinite(magnitude):
+            raise ValueError(f"Nonfinite TCP bending at {pose}")
+        samples[pose] = dict(origin_tool_m=origin.tolist(), rotation_contribution_tool_m=from_rotation.tolist(),
+                             total_tool_m=total.tolist(), magnitude_m=magnitude)
+    witness = max(samples, key=lambda pose:samples[pose]["magnitude_m"])
+    peak = samples[witness]["magnitude_m"]
+    return dict(tcp_local_m=tcp_m.tolist(), peak_m=peak, limit_m=limit_m, headroom_m=limit_m-peak,
+                pose=witness, witness=samples[witness], passes=peak <= limit_m)
+
+
+def forearm_stress_check(response, limit_pa):
+    forearm = response["beam_peaks"]["forearm"]
+    stress = forearm["root_normal_stress_pa"]
+    return dict(peak_pa=stress, limit_pa=limit_pa, headroom_pa=limit_pa-stress,
+                pose=forearm["root_normal_stress_pa_pose"], passes=stress <= limit_pa)
+
+
 def _cantilever(link, distal_force, distal_moment, own_weight, modulus, *, root_components=None):
     """Local X along the tube, local Y along section height, local Z along width."""
     length = link.length_m

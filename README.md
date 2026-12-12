@@ -85,8 +85,11 @@ with 10% reserve over the specified elbow speed and acceleration ranges.
 A 100 mm rigid probe on the same loaded arm adds a positioning constraint.
 Across nine sampled poses and forearm wall thicknesses of 3.4, 3.5 and
 3.6 mm, peak calculated probe-tip displacement was 364.66 µm at full
-extension with the thinnest wall. The assumed limit was 370 µm.
-[Probe sizing and model assumptions](core/assembly/README.md#size-the-rigid-probe-length).
+extension with the thinnest wall when the probe was modeled as massless.
+Adding a 0.5 kg tool centered 50 mm along tool +X raised the predicted
+displacement at that pose to 373.08 µm on the 3.4 mm wall, exceeding the
+370 µm limit. At nominal 3.5 mm thickness the prediction was 369.28 µm.
+[Reproduce the loaded probe check](core/assembly/README.md#include-the-probes-own-weight-in-the-static-check).
 
 [Project website](https://SeongminJaden.github.io/daedalus-engineering-ai/) · [한국어 소개](KR.md) · [Physical AI development plan](docs/physical_ai/README.md)
 

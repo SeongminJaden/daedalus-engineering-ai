@@ -3,12 +3,13 @@ import argparse
 from dataclasses import asdict
 import json
 import math
+import numpy as np
 from pathlib import Path
 
 from core.assembly import static_payload_envelope
 from core.materials import get_material
 from .arm import Section, build_arm, starting_sections, stretched_pose
-from .payload_bending import (beam_response, combined_payload_interval, root_stress_payload_interval, single_joint_intervals,
+from .payload_bending import (_tcp_bending_check, forearm_stress_check, beam_response, combined_payload_interval, root_stress_payload_interval, single_joint_intervals,
                               stiffness_scale_interval, torsional_shear_payload_interval, von_mises_payload_interval)
 from .spec import SPEC
 
@@ -152,7 +153,7 @@ def screen(limits_nm, target_kg=SPEC.payload_kg, margin=SPEC.torque_margin, *,
            tool_mass_kg=0.0, tool_com_m=(0.0, 0.0, 0.0), payload_com_m=(0., 0., 0.),
            waypoints=None, interior_samples=0, section_overrides=None, compare_structural_response=False, joint_stiffness_nm_rad=None,
            tool_displacement_limit_m=None, report_tube_torsion=False, candidate_capacity_check=None, candidate_root_stress_limit_pa=None, candidate_play_capacity=None,
-           root_normal_limits=None, report_root_corners=False, report_holding_torques=False, elastic_play_spans=None, elastic_play_limit_m=None, beam_axial_limit_m=None, beam_axial_capacity=False, beam_axial_stress_limit_pa=None, beam_axial_shear_limit_pa=None, beam_axial_von_mises_limit_pa=None, report_column_loads=False, report_plate_loads=False):
+           root_normal_limits=None, report_root_corners=False, report_holding_torques=False, elastic_play_spans=None, elastic_play_limit_m=None, beam_axial_limit_m=None, beam_axial_capacity=False, beam_axial_stress_limit_pa=None, beam_axial_shear_limit_pa=None, beam_axial_von_mises_limit_pa=None, report_column_loads=False, report_plate_loads=False, tcp_bending_limit=None, forearm_stress_limit_pa=None):
     """Screen the reference arm and optionally one combination of link sections.
 
     report_tube_torsion adds a separate forward response for the wall selector.
@@ -160,6 +161,12 @@ def screen(limits_nm, target_kg=SPEC.payload_kg, margin=SPEC.torque_margin, *,
     candidate_capacity_check selects the displacement response key and tolerance
     for a torque-and-displacement payload interval on the candidate geometry.
     """
+    if tcp_bending_limit is not None:
+        tcp = np.asarray(tcp_bending_limit, dtype=float)
+        if tcp.shape != (4,) or not np.isfinite(tcp).all() or tcp[3] < 0:
+            raise ValueError("TCP bending needs three finite local coordinates and a nonnegative finite limit")
+    if forearm_stress_limit_pa is not None and (not math.isfinite(forearm_stress_limit_pa) or forearm_stress_limit_pa < 0):
+        raise ValueError("Forearm stress limit must be finite and nonnegative")
     if any(v is not None for v in (beam_axial_stress_limit_pa,beam_axial_shear_limit_pa,beam_axial_von_mises_limit_pa)):
         beam_axial_capacity = True
     if beam_axial_capacity and beam_axial_limit_m is None:
@@ -184,11 +191,15 @@ def screen(limits_nm, target_kg=SPEC.payload_kg, margin=SPEC.torque_margin, *,
             tool_mass_kg=tool_mass_kg, tool_com_m=tool_com_m, payload_com_m=payload_com_m)
         record = dict(link_mass_kg=design.total_mass_kg(density), **asdict(envelope),
                       target_within_static_limits=envelope.accepts(target_kg))
-        if section_overrides is not None or joint_stiffness_nm_rad is not None or report_tube_torsion or root_normal_limits or report_root_corners or signed_torques or beam_axial_limit_m is not None or play:
+        if section_overrides is not None or joint_stiffness_nm_rad is not None or report_tube_torsion or root_normal_limits or report_root_corners or signed_torques or beam_axial_limit_m is not None or play or tcp_bending_limit is not None or forearm_stress_limit_pa is not None:
             record.update(beam_response(design, poses, material, target_kg, tool_mass_kg, tool_com_m,
                                         joint_stiffness_nm_rad, tube_torsion=report_tube_torsion, root_corners=report_root_corners or compare_structural_response or bool(root_normal_limits),
                                         payload_com_m=payload_com_m, report_holding_torques=signed_torques,
                                         beam_axial_limit_m=beam_axial_limit_m))
+        if tcp_bending_limit is not None:
+            record["tcp_bending"] = _tcp_bending_check(record["tool_bending"]["poses"], tcp[:3], float(tcp[3]))
+        if forearm_stress_limit_pa is not None:
+            record["forearm_root_normal_stress"] = forearm_stress_check(record, forearm_stress_limit_pa)
         if play:
             model = "tool_with_joint_compliance" if joint_stiffness_nm_rad is not None else "tool_bending"
             record["elastic_backlash_budget"] = dict(elastic_model=model,
@@ -362,11 +373,15 @@ if __name__ == "__main__":
     parser.add_argument("--beam-axial-stress-limit-pa", type=float, help="Include the symmetric root normal stress limit in the axial displacement payload interval")
     parser.add_argument("--beam-axial-shear-limit-pa", type=float, help="Include signed closed-tube torsional shear in the axial displacement payload interval")
     parser.add_argument("--beam-axial-von-mises-limit-pa", type=float, help="Include co-located normal stress and torsional shear as a von Mises limit throughout the payload interval")
+    parser.add_argument("--tcp-bending-limit", type=float, nargs=4, metavar=("X_M","Y_M","Z_M","LIMIT_M"),
+                        help="Allowable static bending displacement at a rigid tool-local working point")
+    parser.add_argument("--forearm-stress-limit-pa", type=float, help="Allowable forearm root normal stress under static gravity")
     args = parser.parse_args()
     try:
         waypoints = load_waypoints(args.waypoints) if args.waypoints else None
         result = screen(args.limits_nm, args.target_kg, args.margin,
                         waypoints=waypoints, interior_samples=args.interior_samples,
+                        tcp_bending_limit=args.tcp_bending_limit, forearm_stress_limit_pa=args.forearm_stress_limit_pa,
                         elastic_play_spans=args.elastic_play_span, elastic_play_limit_m=args.elastic_play_limit_m,
                         section_overrides=_parse_sections(args.compare_section), compare_structural_response=args.compare_structural_response,
                         joint_stiffness_nm_rad=args.joint_stiffness_nm_rad,

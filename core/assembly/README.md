@@ -4966,3 +4966,30 @@ the record identifies both bounds and their stock and pose witnesses.
 An individually infeasible endpoint is recorded separately. The calculation
 covers the nominal gauge and the specified wall endpoints at the sampled
 poses. Intermediate wall thicknesses require separate evaluation.
+
+#### Include the probe's own weight in the static check
+
+For a 20 kg workpiece and a separate 0.5 kg rigid tool, use the static
+payload command. Specify the centers of mass and the working point
+independently in tool-local axes. Save this object as `static-poses.json`:
+
+```json
+{"primary":[0,0.5,-1,0.2,0.5,0.3],"extended":[0,0,0,0,0,0],"folded":[0,0.7,-1.4,0,0.7,0]}
+```
+
+```sh
+python -m projects.manipulator.payload --target-kg 20 --payload-com-m .08 .04 .02 \
+  --tool-mass-kg .5 --tool-com-m .05 0 0 --tcp-bending-limit .1 0 0 .00037 \
+  --compare-section forearm .07 .05 .0034 --forearm-stress-limit-pa 7000000 \
+  --waypoints static-poses.json --interior-samples 3 --margin 1 \
+  --limits-nm 10 182 130 15 66 15
+```
+
+With the 3.4 mm wall, changing only `--tool-mass-kg` from zero to 0.5
+raises the maximum displacement at the 100 mm working point from
+364.657 to **373.079 µm**, exceeding the 370 µm allowance by 3.079 µm
+at full extension. Forearm root normal stress at the primary pose rises
+from 6.638 to **6.785 MPa**, within the illustrative 7 MPa limit.
+The gravity solver includes link self-weight and the separate first
+moments of the tool and workpiece. The probe itself is rigid. This
+static calculation supplies no drive acceleration or tool inertia rating.

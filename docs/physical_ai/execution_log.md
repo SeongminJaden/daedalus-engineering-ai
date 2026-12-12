@@ -8179,3 +8179,17 @@ three specified thicknesses. [Probe model and reproducible inputs](../../core/as
 
 The WEB dashboard showed 13 New reports without replies. No retest
 was requested and the balance remained 43 credits.
+
+### 2026-12-12 · Adding tool weight to the eccentric workpiece case
+
+At full extension, adding a separate 0.5 kg tool with its center 50 mm
+along +X raised displacement at the 100 mm working point from 364.657
+to 373.079 µm on the 3.4 mm wall. The 3.5 mm nominal wall gave
+369.278 µm at the same pose. Across the nine sampled poses the thin
+wall exceeded the 370 µm allowance at extension while its peak root
+normal stress was 6.785 MPa at the primary pose, below the specified
+7 MPa limit. These are static predictions with a rigid tool.
+[Model and reproduction command](../../core/assembly/README.md#include-the-probes-own-weight-in-the-static-check).
+
+The WEB issue dashboard showed 13 New reports without replies and
+43 credits. No duplicate workcell job was submitted.

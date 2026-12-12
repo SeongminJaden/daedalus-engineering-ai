@@ -12,7 +12,7 @@ from physics.dynamics.actuator import DriveDemand, motor_speed_rad_s, motor_torq
 from physics.dynamics.equations import coriolis_matrix, mass_matrix
 from .arm import Section, build_arm, starting_sections
 from .payload import _parse_sections, _sample_poses, _section_changes, load_waypoints
-from .payload_bending import _line_sphere_interval, beam_response
+from .payload_bending import _line_sphere_interval, _tcp_bending_check, beam_response, forearm_stress_check
 from .wall_sizing import minimum_holding_rating
 
 
@@ -276,25 +276,6 @@ def _startup_motor_ratios(gravity, inertia, accelerations, ratios, rotor, reserv
                 motor_speed_cap_rad_s=_single_limit_upgrade(speed_needs, speed[1]))
 
     return result
-
-
-def _tcp_bending_check(bending_rows, tcp_m, limit_m):
-    """First-order displacement of a rigidly attached point, expressed in tool axes."""
-    samples = {}
-    at_origin = not np.any(tcp_m)
-    for pose, row in bending_rows.items():
-        origin = np.asarray(row["displacement_tool_m"])
-        from_rotation = np.cross(row["rotation_tool_rad"], tcp_m)
-        total = origin + from_rotation
-        magnitude = row["magnitude_m"] if at_origin else math.hypot(*total)
-        if not math.isfinite(magnitude):
-            raise ValueError(f"Nonfinite TCP bending at {pose}")
-        samples[pose] = dict(origin_tool_m=origin.tolist(), rotation_contribution_tool_m=from_rotation.tolist(),
-                             total_tool_m=total.tolist(), magnitude_m=magnitude)
-    witness = max(samples, key=lambda pose:samples[pose]["magnitude_m"])
-    peak = samples[witness]["magnitude_m"]
-    return dict(tcp_local_m=tcp_m.tolist(), peak_m=peak, limit_m=limit_m, headroom_m=limit_m-peak,
-                pose=witness, witness=samples[witness], passes=peak <= limit_m)
 
 
 def _probe_length_interval(bending_rows, axis, limit):
@@ -573,11 +554,7 @@ def startup_torque(pose_rad, joint, acceleration_rad_s2, *, payload_kg=0., paylo
                 design, sampled, material, payload_kg, 0., (0.,0.,0.), payload_com_m=local_com)
             checks = {}
             if forearm_stress_limit_pa is not None:
-                forearm = structure["beam_peaks"]["forearm"]
-                stress = forearm["root_normal_stress_pa"]
-                checks["forearm_root_normal_stress"] = dict(peak_pa=stress, limit_pa=forearm_stress_limit_pa,
-                    headroom_pa=forearm_stress_limit_pa-stress, pose=forearm["root_normal_stress_pa_pose"],
-                    passes=stress <= forearm_stress_limit_pa)
+                checks["forearm_root_normal_stress"] = forearm_stress_check(structure, forearm_stress_limit_pa)
             if tool_bending_limit_m is not None:
                 bending = structure["tool_bending"]
                 displacement = bending["peak_m"]
