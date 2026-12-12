@@ -663,6 +663,19 @@ def test_stroke_ratio_catalog_replays_working_ratio_and_speed_boundary():
     assert a["motor_holding_nm"] == pytest.approx(214.474012565/(54.5*.78))
     assert b["motor_holding_nm"] == pytest.approx(214.474012565/(54.5*.82))
     assert a["speed_spare_rad_s"] == b["speed_spare_rad_s"] == 1.
+    assert not parts["output_holding_check_requested"] and b["output_holding_passes"] is None
+    demand = parts["required_output_nm"]
+    output_opts = part_opts | {"stroke_gearbox_parts":[(joint,n,54.5,.82) for n in ("A","B","C")],
+                               "stroke_part_output_ratings":[(joint,"A",math.nextafter(demand,0.)),(joint,"B",demand)]}
+    result = compare_scenarios([("center",[0,0,0])],**output_opts)
+    checked = result["candidates"][0]["required_com_travel"]["motor_holding"]["joints"][joint]["stroke_gearbox_parts"]
+    assert checked["output_holding_check_requested"] and checked["viable_parts"] == ["B"]
+    a,b,c = checked["candidates"]
+    assert a["motor_passes"] and a["output_holding_passes"] is False
+    assert b["output_holding_spare_nm"] == 0. and b["output_holding_passes"] is True
+    assert c["motor_passes"] and c["output_holding_passes"] is None and not c["passes"]
+    with pytest.raises(ValueError,match="known joint/part"):
+        compare_scenarios([("center",[0,0,0])],**(output_opts | {"stroke_part_output_ratings":[(joint,"unknown",220.)]}))
     with pytest.raises(ValueError,match="Duplicate"):
         compare_scenarios([("center",[0,0,0])],**(part_opts | {"stroke_gearbox_parts":[(joint,"A",54,.78)]*2}))
     accepted = run(55.)["selected"]

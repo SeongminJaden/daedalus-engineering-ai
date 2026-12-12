@@ -54,7 +54,29 @@ def fit_height_cutoffs(positions, offsets, measured, left, right, pitch):
     return fits
 
 
-def replay(geometry, evidence, *, background=False, infer_cutoff=False):
+def occlusion_bounds(positions, offsets, observed, left, right, pitch, true_tray):
+    """Shortest contiguous missing run admitting each otherwise excluded identity."""
+    alternatives = []
+    for i, pos in enumerate(positions):
+        if i == true_tray:
+            continue
+        x = pos[0] + offsets
+        usable = np.minimum(abs(x-left), abs(x-right)) > pitch/2
+        differences = np.flatnonzero(usable & (((left < x) & (x < right)) != observed))
+        if not len(differences):
+            raise ValueError("Ambiguous unmasked control")
+        start, end = int(differences[0]), int(differences[-1])
+        visible = np.ones(len(offsets), dtype=bool)
+        visible[start:end+1] = False
+        replayed = match(positions, offsets[visible], observed[visible], left, right, pitch)
+        if i not in replayed or true_tray not in replayed:
+            raise ValueError("Missing-strip witness did not reproduce the ambiguity")
+        alternatives.append(dict(alternative=i, contradictions=len(differences), first_ray=start,
+                                 last_ray=end, strip_rays=end-start+1, surviving_trays=replayed))
+    return alternatives
+
+
+def replay(geometry, evidence, *, background=False, infer_cutoff=False, occlusion=False):
     hashes = json.loads((evidence / "workcell-web-400-ring-alignment.json").read_text())["sha256"]
     centers = np.array([[x, -.62] for x in (.06, .33, .60, .87)])
     pitch = .005
@@ -71,6 +93,13 @@ def replay(geometry, evidence, *, background=False, infer_cutoff=False):
             camera = center + np.array([.0073, -.0057])
             local = detect(parts, camera).mean(axis=0)
             positions = centers - local
+            if occlusion:
+                depth = silhouette(parts, camera[0]+offsets, camera[1], heights=True)
+                observed = np.maximum(depth, .700) > .720
+                trials = occlusion_bounds(positions, offsets, observed, left, right, pitch, index)
+                rows.append(dict(mesh=name, true_tray=index, alternatives=trials,
+                                 shortest_ambiguous_strip_rays=min(t["strip_rays"] for t in trials)))
+                continue
             if infer_cutoff:
                 depth = silhouette(parts, camera[0]+offsets, camera[1], heights=True)
                 for plane in (.700, .739, .740):
@@ -117,7 +146,8 @@ if __name__ == "__main__":
     parser.add_argument("geometry", type=Path)
     parser.add_argument("evidence", type=Path)
     modes = parser.add_mutually_exclusive_group()
+    modes.add_argument("--occlusion", action="store_true", help="Bound identity ambiguity from a single missing scanline strip")
     modes.add_argument("--infer-cutoff", action="store_true", help="Fit an unknown separating height for each camera hypothesis")
     modes.add_argument("--background", action="store_true", help="Compare validity and height segmentation against two background planes")
     args = parser.parse_args()
-    print(json.dumps(replay(args.geometry, args.evidence, background=args.background, infer_cutoff=args.infer_cutoff), indent=2, allow_nan=False))
+    print(json.dumps(replay(args.geometry, args.evidence, background=args.background, infer_cutoff=args.infer_cutoff, occlusion=args.occlusion), indent=2, allow_nan=False))

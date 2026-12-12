@@ -3727,3 +3727,25 @@ record preserves both verdicts and the governing load witness. Use a
 measured or specified static transfer factor for each actual gearbox.
 The comparison holds the supplied output backlash fixed across parts.
 The configured drive continues to control stock selection.
+
+#### Check gearbox output holding torque across the stroke
+
+A motor that meets its shaft rating can still overload the gearbox output.
+In the preceding example, compare three illustrative 54.5:1 parts A, B
+and C, each with blocked torque factor 0.82. Add the supplied ratings
+`--stroke-part-output-rating-nm j2_shoulder A 210` and
+`--stroke-part-output-rating-nm j2_shoulder B 220`. The required output
+holding torque is **214.474013 N·m**, already including the design margin.
+
+| Part | Symmetric output holding rating | Spare output torque | Output result |
+| --- | ---: | ---: | --- |
+| A | 210 N·m | −4.474013 N·m | Over rating |
+| B | 220 N·m | 5.525987 N·m | Within rating |
+| C | Unspecified | — | Unknown |
+
+Once an output rating is supplied for any part on an axis, its viable
+list requires both the motor checks and a verified output rating. Equality
+qualifies. The missing rating on C is recorded as null. When no output
+ratings are supplied on an axis, its original motor-only verdicts apply.
+The output comparison uses the factored joint torque directly; no gearbox
+ratio or transfer factor is applied a second time.

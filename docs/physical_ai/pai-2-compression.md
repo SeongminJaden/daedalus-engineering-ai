@@ -1895,3 +1895,33 @@ Local landmark estimates and camera orientation are held fixed.
 
 Run the identity replay with `--infer-cutoff` for the
 [per-hypothesis separation intervals](workcell-web-400-inferred-cutoff.json).
+
+### Missing depth strips and tray identity
+
+With a 700 mm background, a 720 mm height cutoff and the 1,300 mm
+scanline, how much missing data makes a second tray consistent with the
+observation? We masked one contiguous run of rays. The local nine-landmark
+observation remained available, and the matcher ignored missing rays.
+
+For each incorrect tray pose, we listed every ray contradicting its
+predicted footprint. The smallest contiguous mask that admits that pose
+starts at the first contradiction and ends at the last. Replaying all
+24 such masks (three alternatives per tray on each mesh) retained both
+the true pose and the proposed alternative.
+
+| True tray, left to right | First ambiguous with tray | Minimum missing run | Width at 5 mm pitch |
+| --- | --- | ---: | ---: |
+| 0 | 1 | 54 rays | 270 mm |
+| 1 | 0 | 53 rays | 265 mm |
+| 2 | 3 | 54 rays | 270 mm |
+| 3 | 2 | 53 rays | 265 mm |
+
+Source and export gave the same thresholds. On these eight views any
+single missing run of up to 52 rays leaves a unique identity. At 53
+rays, placement matters: a strip covering the distinguishing edge can
+make a neighboring tray equally consistent. Removing observations cannot
+eliminate the true pose under this matcher. An opaque object returning
+an unrecognized foreground measurement would require a different test.
+
+Append `--occlusion` to the identity replay for the
+[mask endpoints and surviving hypotheses](workcell-web-400-tray-occlusion.json).

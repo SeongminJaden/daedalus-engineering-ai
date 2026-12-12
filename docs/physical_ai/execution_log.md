@@ -7222,3 +7222,20 @@ Two illustrative parts with the same 54.5 reduction and different
 blocked torque transfer factors required 5.045260 and 4.799150 N·m.
 Only the latter retained the specified reserves on a 5 N·m motor.
 [Part comparison](../../core/assembly/README.md#compare-named-gearboxes-with-different-blocked-torque-factors).
+
+### WEB job 400 · missing scanline evidence
+
+A contiguous dropout of at most 52 of 260 rays retained unique tray
+identity on all four poses on both meshes. At 53 rays a neighboring
+identity became possible at two of the four poses. Missing rays were
+explicitly marked; local landmark observations were retained. The
+dashboard showed 13 New reports and 43 credits. No upload was needed.
+[Occlusion witnesses](pai-2-compression.md#missing-depth-strips-and-tray-identity).
+
+### Robot design · gearbox output holding rating
+
+The 60 mm stroke requires 214.474013 N·m at the shoulder gearbox output,
+including the configured margin. Three illustrative parts with equal
+reduction and transfer factor respectively failed at 210 N·m, passed at
+220 N·m, or remained unverified without an output rating.
+[Output-rating example](../../core/assembly/README.md#check-gearbox-output-holding-torque-across-the-stroke).
