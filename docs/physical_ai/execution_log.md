@@ -7887,3 +7887,20 @@ ratios and the assumed loss model. Thirteen startup tests passed.
 The WEB guide and issue list were checked. All 13 reports remained New
 without replies and the balance was 43 credits. The project homepage now
 links directly to the [workcell inputs and recovery criteria](pai-2-compression.md#retesting-the-three-job-400-reports).
+
+### 2026-12-12 · loaded operating point and roller support through rotation
+
+For the eccentric 20 kg arm at the specified pose, the 55:1 reducer at
++2 rad/s joint speed required 1.925417 N·m at +110 rad/s shaft speed.
+Keeping 10% of available torque unused required 2.139353 N·m at that
+speed. The illustrative 2.1 N·m motor operating point fell short. The
+stationary shoulder carried 4.7054 N·m of additional velocity-dependent
+torque. Fourteen startup and operating-point tests passed.
+[Running load case](../../core/assembly/README.md#check-loaded-shaft-torque-at-one-running-speed).
+
+An offline rotation of the archived job 405 roller midsection produced
+0.171 mm of peak-to-peak support height change on the source and 0.323 mm
+on the WEB export. A square-section analytic control and a 4,096-angle
+sweep checked the extrema. Both GLB digests matched the job record.
+The WEB dashboard showed 13 New reports without replies and 43 credits.
+[Rotating roller comparison](pai-2-compression.md#roller-support-over-a-full-revolution).

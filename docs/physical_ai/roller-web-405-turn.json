@@ -1,0 +1,29 @@
+{
+  "job": 405,
+  "sha256": {
+    "source": "4f8a07c2ae0656a8a4ebd7315a0e7b05f18fa99ae37313571ad0cccb05a3f556",
+    "export": "fcb4e96fe9828b30c1cf55dfd258e7fdd604b9d21d84a474b40a70612dbd7111"
+  },
+  "axis_xy_m": [
+    0.6,
+    0.78
+  ],
+  "z_m": -0.2,
+  "sampled_angles": 4096,
+  "support": {
+    "source": {
+      "min_mm": 19.828877607708538,
+      "max_mm": 20.00003626918124,
+      "excursion_mm": 0.17115866147270253,
+      "sampled_min_mm": 19.828879286243158,
+      "sampled_max_mm": 20.000033652661855
+    },
+    "export": {
+      "min_mm": 19.77694089460744,
+      "max_mm": 20.100050524442924,
+      "excursion_mm": 0.32310962983548563,
+      "sampled_min_mm": 19.77731144919959,
+      "sampled_max_mm": 20.100049658212605
+    }
+  }
+}

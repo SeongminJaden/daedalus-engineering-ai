@@ -4580,3 +4580,30 @@ or `--motor-speed-check-rad-s 2 110`, changing one at a time. The torque
 option retains the 10% reserve. If every ratio already fails the constraint
 being held fixed, that option reports `no_single_limit_solution`. If any
 ratio qualifies with today's limits, the increase is zero.
+
+#### Check loaded shaft torque at one running speed
+
+At the bent pose below, the elbow turns at +2 rad/s while the other joints
+hold position. The eccentric 20 kg point mass therefore accelerates toward
+the elbow axis even though all joint accelerations are zero. The model
+adds that force and the arm's velocity-dependent rigid-body loads to gravity.
+
+```sh
+python -m projects.manipulator.startup_torque --pose-rad 0 .5 -1 .2 .5 .3 \
+  --joint j3_elbow --acceleration-rad-s2 4 --payload-kg 20 \
+  --payload-com-m .08 .04 .02 --compare-section forearm .07 .05 .003 \
+  --ratio 55 --running-point 2 2.1 --rating-reserve .1 --startup-transmission .85 .75 .8
+```
+
+For the 3 mm forearm, `candidate.running_point` gives 90.0133 N·m at
+the elbow and 129.6018 N·m at the stationary shoulder, including 4.7054 N·m
+of velocity-dependent shoulder load. At +110 rad/s, the motor supplies
+1.92542 N·m using 85% driving efficiency. Leaving 10% of available torque
+unused requires 2.139353 N·m. The illustrative 2.1 N·m operating-point
+rating falls short by 0.03935 N·m. Replacing it with 2.14 N·m passes.
+
+Supply available shaft torque for the resulting signed speed, power direction
+and duty from the selected motor/drive data. Reversing the speed can put
+the drive in braking. The single-point verdict covers the chosen shaft only.
+The startup acceleration applies to the separate startup report. Friction,
+motor temperature, and performance elsewhere on a trajectory require separate data.

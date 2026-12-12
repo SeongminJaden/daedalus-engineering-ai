@@ -258,3 +258,36 @@ def test_one_limit_upgrade_replays_at_threshold_with_other_limit_unchanged():
     assert all(v["status"] == "no_single_limit_solution" for v in impossible.values())
     sufficient = run(10.,300.)["single_limit_upgrades"]
     assert all(v["increase"] == 0 and v["feasible_ratios"] == [35.,55.,100.] for v in sufficient.values())
+
+
+def test_loaded_running_point_includes_eccentric_payload_reactions_and_operating_rating():
+    import numpy as np
+    from core.assembly import forward_kinematics, position_jacobian, transform_point
+
+    q = np.array([0., .5, -1., .2, .5, .3])
+    center = [.08, .04, .02]
+    arm = build_arm()
+    def reaction(mass, speed, rating):
+        return startup_torque(q, "j3_elbow", 4, ratio=55., payload_com_m=center, payload_kg=mass,
+                              running_point=(speed, rating), transmission=(.85,.75,.8),
+                              rating_reserve=.1)["baseline"]["running_point"]
+    full, bare = reaction(20, 2., 2.1), reaction(0, 2., 2.1)
+    dt = .0001
+    step = np.zeros(6)
+    step[2] = 2*dt
+    def point(offset):
+        return np.asarray(transform_point(forward_kinematics(arm, q+offset).tool, center))
+    a = (point(step) - 2*point(0) + point(-step)) / dt**2
+    expected = 20 * position_jacobian(arm, q, point_world=point(0)).T @ a
+    actual = [r["velocity_load_nm"]-bare["joints"][j]["velocity_load_nm"] for j,r in full["joints"].items()]
+    assert actual == pytest.approx(expected, abs=2e-6)
+    assert abs(actual[1]) > 1
+    assert full["motor_speed_rad_s"] == 110
+    assert full["motor_torque_nm"] == pytest.approx(full["joints"]["j3_elbow"]["required_output_nm"]/55/.85)
+    assert not full["passes"] and reaction(20, 2., full["minimum_rating_nm"])["passes"]
+    reverse = reaction(20, -2., 2.1)
+    assert reverse["motor_speed_rad_s"] == -110
+    assert reverse["transfer_mode"] == "backdriving"
+    assert reverse["motor_torque_nm"] == pytest.approx(reverse["joints"]["j3_elbow"]["required_output_nm"]*.75/55)
+    with pytest.raises(ValueError, match="Running point"):
+        reaction(20, 0., 2.1)

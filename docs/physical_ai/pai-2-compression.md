@@ -179,6 +179,28 @@ To reproduce, run `python scripts/measure_workcell_roller_support.py MANIFEST SO
 The [paired measurements](workcell-400-roller-support.json) retain the
 source X coordinates, station heights and both input hashes.
 
+### Roller support over a full revolution
+
+The job 405 source and WEB export were sectioned halfway along the isolated
+roller, at z = −0.20 m. Rotating each section around the source shaft axis,
+we calculated the height at which a horizontal tangent first touches the
+upper surface. The source mesh itself has polygonal facets, so its support
+height varies with angle even before optimization.
+
+| Midsection | Minimum height above axis | Maximum height above axis | Peak-to-peak excursion |
+| --- | ---: | ---: | ---: |
+| Source | 19.829 mm | 20.000 mm | 0.171 mm |
+| WEB export | 19.777 mm | 20.100 mm | 0.323 mm |
+
+The export adds **0.152 mm** to the modeled peak-to-peak motion of a flat
+follower at this one section. The extrema are the shortest perpendicular
+distance from the shaft axis to a convex-hull edge and the greatest distance
+to a vertex. A sweep of 4,096 angles recovered both extrema within 0.0004 mm.
+Bearing play, elastic contact and support from neighboring rollers are
+outside this calculation. Run
+`python -m scripts.measure_roller_turn artifacts/beta/roller-pin-isolation-001`
+on the archived pair. [Input digests and support heights](roller-web-405-turn.json).
+
 ### Roller axle sections in WEB job 400
 
 The conveyor source has 24 rollers and 48 cylindrical pins joining their
