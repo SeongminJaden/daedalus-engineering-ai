@@ -7257,3 +7257,19 @@ Two illustrative 54.5:1 shoulder gearboxes passed the motor checks. With
 stroke was 11.203214 kg. With 1 mrad it was 28.524243 kg. The position
 budget includes link deflection and holds all other joint spans fixed.
 [Loaded stroke example](../../core/assembly/README.md#compare-gearbox-backlash-in-the-loaded-stroke).
+
+### WEB job 400 · spatially separated depth observations
+
+Three scanlines 40 mm apart identified all four trays under any tested
+single-line foreground strip. Covering two adjacent scanlines could
+restore the 270 mm false assignment. Counts were the same on both saved
+meshes. No new WEB job was needed. The dashboard showed 13 New reports
+without replies and 43 credits.
+[Two-of-three replay](pai-2-compression.md#can-a-second-observation-veto-a-false-tray-assignment).
+
+### Robot design · simultaneous gearbox play across two axes
+
+Independent 1 mrad substitutions at the shoulder and elbow each covered
+25 kg. Applying both to the same arm reduced its static service limit to
+16.775921 kg for the required 60 mm stroke and 0.8 mm position budget.
+[Assembly replay](../../core/assembly/README.md#replay-one-gearbox-assembly-across-the-mandatory-stroke).

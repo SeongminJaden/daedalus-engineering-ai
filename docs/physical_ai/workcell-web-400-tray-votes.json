@@ -1,0 +1,446 @@
+{
+  "job": 400,
+  "mesh_sha256": {
+    "workcell.glb": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+    "decoded.glb": "37e6db59740c0376ad0824230ffd6ae00113530ef4f37d8edb8c2a03b02629cb"
+  },
+  "motion_xz_mm": [
+    7.3,
+    -5.7
+  ],
+  "pitch_mm": 5,
+  "rows": [
+    {
+      "mesh": "workcell.glb",
+      "true_tray": 0,
+      "votes": [
+        {
+          "first_line": 0,
+          "last_line": 0,
+          "trials": 33930,
+          "correct": 33930,
+          "wrong": 0,
+          "abstain": 0
+        },
+        {
+          "first_line": 0,
+          "last_line": 1,
+          "trials": 33930,
+          "correct": 12880,
+          "wrong": 320,
+          "abstain": 20730
+        },
+        {
+          "first_line": 0,
+          "last_line": 2,
+          "trials": 33930,
+          "correct": 12880,
+          "wrong": 320,
+          "abstain": 20730
+        },
+        {
+          "first_line": 1,
+          "last_line": 1,
+          "trials": 33930,
+          "correct": 33930,
+          "wrong": 0,
+          "abstain": 0
+        },
+        {
+          "first_line": 1,
+          "last_line": 2,
+          "trials": 33930,
+          "correct": 12880,
+          "wrong": 320,
+          "abstain": 20730
+        },
+        {
+          "first_line": 2,
+          "last_line": 2,
+          "trials": 33930,
+          "correct": 33930,
+          "wrong": 0,
+          "abstain": 0
+        }
+      ]
+    },
+    {
+      "mesh": "workcell.glb",
+      "true_tray": 1,
+      "votes": [
+        {
+          "first_line": 0,
+          "last_line": 0,
+          "trials": 33930,
+          "correct": 33930,
+          "wrong": 0,
+          "abstain": 0
+        },
+        {
+          "first_line": 0,
+          "last_line": 1,
+          "trials": 33930,
+          "correct": 23005,
+          "wrong": 0,
+          "abstain": 10925
+        },
+        {
+          "first_line": 0,
+          "last_line": 2,
+          "trials": 33930,
+          "correct": 23005,
+          "wrong": 0,
+          "abstain": 10925
+        },
+        {
+          "first_line": 1,
+          "last_line": 1,
+          "trials": 33930,
+          "correct": 33930,
+          "wrong": 0,
+          "abstain": 0
+        },
+        {
+          "first_line": 1,
+          "last_line": 2,
+          "trials": 33930,
+          "correct": 23005,
+          "wrong": 0,
+          "abstain": 10925
+        },
+        {
+          "first_line": 2,
+          "last_line": 2,
+          "trials": 33930,
+          "correct": 33930,
+          "wrong": 0,
+          "abstain": 0
+        }
+      ]
+    },
+    {
+      "mesh": "workcell.glb",
+      "true_tray": 2,
+      "votes": [
+        {
+          "first_line": 0,
+          "last_line": 0,
+          "trials": 33930,
+          "correct": 33930,
+          "wrong": 0,
+          "abstain": 0
+        },
+        {
+          "first_line": 0,
+          "last_line": 1,
+          "trials": 33930,
+          "correct": 33153,
+          "wrong": 0,
+          "abstain": 777
+        },
+        {
+          "first_line": 0,
+          "last_line": 2,
+          "trials": 33930,
+          "correct": 33153,
+          "wrong": 0,
+          "abstain": 777
+        },
+        {
+          "first_line": 1,
+          "last_line": 1,
+          "trials": 33930,
+          "correct": 33930,
+          "wrong": 0,
+          "abstain": 0
+        },
+        {
+          "first_line": 1,
+          "last_line": 2,
+          "trials": 33930,
+          "correct": 33153,
+          "wrong": 0,
+          "abstain": 777
+        },
+        {
+          "first_line": 2,
+          "last_line": 2,
+          "trials": 33930,
+          "correct": 33930,
+          "wrong": 0,
+          "abstain": 0
+        }
+      ]
+    },
+    {
+      "mesh": "workcell.glb",
+      "true_tray": 3,
+      "votes": [
+        {
+          "first_line": 0,
+          "last_line": 0,
+          "trials": 33930,
+          "correct": 33930,
+          "wrong": 0,
+          "abstain": 0
+        },
+        {
+          "first_line": 0,
+          "last_line": 1,
+          "trials": 33930,
+          "correct": 20706,
+          "wrong": 408,
+          "abstain": 12816
+        },
+        {
+          "first_line": 0,
+          "last_line": 2,
+          "trials": 33930,
+          "correct": 20706,
+          "wrong": 408,
+          "abstain": 12816
+        },
+        {
+          "first_line": 1,
+          "last_line": 1,
+          "trials": 33930,
+          "correct": 33930,
+          "wrong": 0,
+          "abstain": 0
+        },
+        {
+          "first_line": 1,
+          "last_line": 2,
+          "trials": 33930,
+          "correct": 20706,
+          "wrong": 408,
+          "abstain": 12816
+        },
+        {
+          "first_line": 2,
+          "last_line": 2,
+          "trials": 33930,
+          "correct": 33930,
+          "wrong": 0,
+          "abstain": 0
+        }
+      ]
+    },
+    {
+      "mesh": "decoded.glb",
+      "true_tray": 0,
+      "votes": [
+        {
+          "first_line": 0,
+          "last_line": 0,
+          "trials": 33930,
+          "correct": 33930,
+          "wrong": 0,
+          "abstain": 0
+        },
+        {
+          "first_line": 0,
+          "last_line": 1,
+          "trials": 33930,
+          "correct": 12880,
+          "wrong": 320,
+          "abstain": 20730
+        },
+        {
+          "first_line": 0,
+          "last_line": 2,
+          "trials": 33930,
+          "correct": 12880,
+          "wrong": 320,
+          "abstain": 20730
+        },
+        {
+          "first_line": 1,
+          "last_line": 1,
+          "trials": 33930,
+          "correct": 33930,
+          "wrong": 0,
+          "abstain": 0
+        },
+        {
+          "first_line": 1,
+          "last_line": 2,
+          "trials": 33930,
+          "correct": 12880,
+          "wrong": 320,
+          "abstain": 20730
+        },
+        {
+          "first_line": 2,
+          "last_line": 2,
+          "trials": 33930,
+          "correct": 33930,
+          "wrong": 0,
+          "abstain": 0
+        }
+      ]
+    },
+    {
+      "mesh": "decoded.glb",
+      "true_tray": 1,
+      "votes": [
+        {
+          "first_line": 0,
+          "last_line": 0,
+          "trials": 33930,
+          "correct": 33930,
+          "wrong": 0,
+          "abstain": 0
+        },
+        {
+          "first_line": 0,
+          "last_line": 1,
+          "trials": 33930,
+          "correct": 23005,
+          "wrong": 0,
+          "abstain": 10925
+        },
+        {
+          "first_line": 0,
+          "last_line": 2,
+          "trials": 33930,
+          "correct": 23005,
+          "wrong": 0,
+          "abstain": 10925
+        },
+        {
+          "first_line": 1,
+          "last_line": 1,
+          "trials": 33930,
+          "correct": 33930,
+          "wrong": 0,
+          "abstain": 0
+        },
+        {
+          "first_line": 1,
+          "last_line": 2,
+          "trials": 33930,
+          "correct": 23005,
+          "wrong": 0,
+          "abstain": 10925
+        },
+        {
+          "first_line": 2,
+          "last_line": 2,
+          "trials": 33930,
+          "correct": 33930,
+          "wrong": 0,
+          "abstain": 0
+        }
+      ]
+    },
+    {
+      "mesh": "decoded.glb",
+      "true_tray": 2,
+      "votes": [
+        {
+          "first_line": 0,
+          "last_line": 0,
+          "trials": 33930,
+          "correct": 33930,
+          "wrong": 0,
+          "abstain": 0
+        },
+        {
+          "first_line": 0,
+          "last_line": 1,
+          "trials": 33930,
+          "correct": 33153,
+          "wrong": 0,
+          "abstain": 777
+        },
+        {
+          "first_line": 0,
+          "last_line": 2,
+          "trials": 33930,
+          "correct": 33153,
+          "wrong": 0,
+          "abstain": 777
+        },
+        {
+          "first_line": 1,
+          "last_line": 1,
+          "trials": 33930,
+          "correct": 33930,
+          "wrong": 0,
+          "abstain": 0
+        },
+        {
+          "first_line": 1,
+          "last_line": 2,
+          "trials": 33930,
+          "correct": 33153,
+          "wrong": 0,
+          "abstain": 777
+        },
+        {
+          "first_line": 2,
+          "last_line": 2,
+          "trials": 33930,
+          "correct": 33930,
+          "wrong": 0,
+          "abstain": 0
+        }
+      ]
+    },
+    {
+      "mesh": "decoded.glb",
+      "true_tray": 3,
+      "votes": [
+        {
+          "first_line": 0,
+          "last_line": 0,
+          "trials": 33930,
+          "correct": 33930,
+          "wrong": 0,
+          "abstain": 0
+        },
+        {
+          "first_line": 0,
+          "last_line": 1,
+          "trials": 33930,
+          "correct": 20706,
+          "wrong": 408,
+          "abstain": 12816
+        },
+        {
+          "first_line": 0,
+          "last_line": 2,
+          "trials": 33930,
+          "correct": 20706,
+          "wrong": 408,
+          "abstain": 12816
+        },
+        {
+          "first_line": 1,
+          "last_line": 1,
+          "trials": 33930,
+          "correct": 33930,
+          "wrong": 0,
+          "abstain": 0
+        },
+        {
+          "first_line": 1,
+          "last_line": 2,
+          "trials": 33930,
+          "correct": 20706,
+          "wrong": 408,
+          "abstain": 12816
+        },
+        {
+          "first_line": 2,
+          "last_line": 2,
+          "trials": 33930,
+          "correct": 33930,
+          "wrong": 0,
+          "abstain": 0
+        }
+      ]
+    }
+  ]
+}

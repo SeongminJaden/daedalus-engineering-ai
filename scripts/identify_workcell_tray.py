@@ -76,7 +76,7 @@ def occlusion_bounds(positions, offsets, observed, left, right, pitch, true_tray
     return alternatives
 
 
-def foreground_strips(positions, offsets, observed, left, right, pitch, true_tray):
+def foreground_strips(positions, offsets, observed, left, right, pitch, true_tray, *, return_votes=False):
     """Enumerate every contiguous foreground strip using prefix mismatch counts."""
     starts, ends = np.triu_indices(len(offsets))
     scores = []
@@ -90,6 +90,8 @@ def foreground_strips(positions, offsets, observed, left, right, pitch, true_tra
         scores.append(before.sum() + diff[ends+1] - diff[starts])
     fits = np.array(scores) == 0
     count = fits.sum(axis=0)
+    if return_votes:
+        return np.where(count == 1, fits.argmax(axis=0), -1)
     wrong = (count == 1) & ~fits[true_tray]
     witness = None
     if np.any(wrong):
@@ -107,7 +109,33 @@ def foreground_strips(positions, offsets, observed, left, right, pitch, true_tra
                 rejected=int((count == 0).sum()), shortest_wrong=witness)
 
 
-def replay(geometry, evidence, *, background=False, infer_cutoff=False, occlusion=False, foreground=False):
+def scanline_votes(parts, positions, offsets, camera, left, right, pitch, true_tray):
+    clean, corrupted = [], []
+    for dz in (-.040, 0., .040):
+        height = silhouette(parts, camera[0]+offsets, camera[1]+dz, heights=True)
+        observed = np.maximum(height, .700) > .720
+        ids = match(positions, offsets, observed, left, right, pitch)
+        if ids != [true_tray]:
+            raise ValueError("Clean scanline failed its identity control")
+        clean.append(ids[0])
+        corrupted.append(foreground_strips(positions, offsets, observed, left, right, pitch,
+                                           true_tray, return_votes=True))
+    counts = []
+    # One axis-aligned rectangle presents the same X interval to every
+    # line it covers. Enumerate every possible contiguous set of lines.
+    for first in range(3):
+        for last in range(first, 3):
+            votes = np.stack([v if first <= n <= last else np.full_like(v, clean[n])
+                              for n, v in enumerate(corrupted)])
+            accepted = np.stack([(votes == i).sum(axis=0) >= 2 for i in range(4)])
+            counts.append(dict(first_line=first, last_line=last, trials=votes.shape[1],
+                               correct=int(accepted[true_tray].sum()),
+                               wrong=int(accepted.sum()-accepted[true_tray].sum()),
+                               abstain=int((~accepted.any(axis=0)).sum())))
+    return counts
+
+
+def replay(geometry, evidence, *, background=False, infer_cutoff=False, occlusion=False, foreground=False, multiline=False):
     hashes = json.loads((evidence / "workcell-web-400-ring-alignment.json").read_text())["sha256"]
     centers = np.array([[x, -.62] for x in (.06, .33, .60, .87)])
     pitch = .005
@@ -124,6 +152,10 @@ def replay(geometry, evidence, *, background=False, infer_cutoff=False, occlusio
             camera = center + np.array([.0073, -.0057])
             local = detect(parts, camera).mean(axis=0)
             positions = centers - local
+            if multiline:
+                rows.append(dict(mesh=name, true_tray=index, votes=scanline_votes(
+                    parts, positions, offsets, camera, left, right, pitch, index)))
+                continue
             if foreground:
                 depth = silhouette(parts, camera[0]+offsets, camera[1], heights=True)
                 observed = np.maximum(depth, .700) > .720
@@ -183,9 +215,10 @@ if __name__ == "__main__":
     parser.add_argument("geometry", type=Path)
     parser.add_argument("evidence", type=Path)
     modes = parser.add_mutually_exclusive_group()
+    modes.add_argument("--multiline", action="store_true", help="Replay foreground rectangles with a two-of-three scanline vote")
     modes.add_argument("--foreground", action="store_true", help="Replay every opaque foreground strip on the wide scanline")
     modes.add_argument("--occlusion", action="store_true", help="Bound identity ambiguity from a single missing scanline strip")
     modes.add_argument("--infer-cutoff", action="store_true", help="Fit an unknown separating height for each camera hypothesis")
     modes.add_argument("--background", action="store_true", help="Compare validity and height segmentation against two background planes")
     args = parser.parse_args()
-    print(json.dumps(replay(args.geometry, args.evidence, background=args.background, infer_cutoff=args.infer_cutoff, occlusion=args.occlusion, foreground=args.foreground), indent=2, allow_nan=False))
+    print(json.dumps(replay(args.geometry, args.evidence, background=args.background, infer_cutoff=args.infer_cutoff, occlusion=args.occlusion, foreground=args.foreground, multiline=args.multiline), indent=2, allow_nan=False))

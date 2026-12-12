@@ -693,3 +693,25 @@ def test_stroke_ratio_catalog_replays_working_ratio_and_speed_boundary():
     accepted = run(55.)["selected"]
     assert accepted["required_com_travel"]["passes"]
     assert accepted["required_com_travel"]["motor_holding"]["joints"][joint]["required_nm"] == pytest.approx(214.474012565/44)
+
+
+def test_simultaneous_named_stroke_gearboxes_can_fail_after_both_parts_qualify():
+    a,b = "j2_shoulder","j3_elbow"
+    opts = dict(upper_walls_m=[.003],forearm_walls_m=[.003],target_kg=20.,limits_nm=[300]*6,
+                stress_limit_pa=30e6,tool_limit_m=.0008,elastic_play_spans=[(a,0.)],
+                elastic_play_limit_m=.0008,wall_undersize_m=[.0001,.0001],service_com_travel=["center",.08,0,0],
+                service_payload_range_kg=[10.,25.],waypoints={"extended":[0]*6},min_com_travel_m=.06,
+                static_drives=[(a,-55.,.82),(b,55.,.82)], motor_standstill_ratings=[(a,5.),(b,5.)],
+                motor_speed_checks=[(a,2.,110.),(b,2.,110.)], stroke_motor_hold=True,
+                stroke_gearbox_parts=[(a,"S",55,.82),(b,"E",55,.82)],stroke_part_play=[(a,"S",.001),(b,"E",.001)])
+    cases = [("center",[0,0,0])]
+    pair = [(a,"S"),(b,"E")]
+    result = compare_scenarios(cases,**opts,stroke_assembly_parts=pair)
+    holding = result["selected"]["required_com_travel"]["motor_holding"]
+    assert all(holding["joints"][j]["stroke_gearbox_parts"]["viable_parts"] == [name] for j,name in pair)
+    combo = holding["gearbox_assembly"]
+    assert not combo["passes"] and all(combo["drive_checks_pass"].values())
+    assert combo["service_interval"]["max_payload_kg"] == pytest.approx(16.77592149)
+    assert combo["service_interval"]["upper_witness"]["scenario"] == "stroke_end"
+    with pytest.raises(ValueError,match="distinct joints"):
+        compare_scenarios(cases,**opts,stroke_assembly_parts=[pair[0],pair[0]])

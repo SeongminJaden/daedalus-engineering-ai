@@ -3768,3 +3768,33 @@ wall endpoint. Once this check is requested on an axis, missing part play
 is unknown and cannot qualify. These are independent, one-part-at-a-time
 substitutions. Structural, motor and optional gearbox output rating limits
 keep their previous meanings.
+
+#### Replay one gearbox assembly across the mandatory stroke
+
+Two individually suitable gearboxes can exceed the shared position budget
+when fitted together. In the 3 / 3 mm example, use a 60 mm mandatory stroke
+and 10–25 kg service window. Replace the shoulder play baseline with
+`--elastic-play-span j2_shoulder 0` and use these drive and catalog arguments:
+
+```sh
+--stroke-motor-hold \
+--static-drive j2_shoulder -55 .82 --motor-standstill-rating-nm j2_shoulder 5 --drive-speed-rad-s j2_shoulder 2 110 \
+--static-drive j3_elbow 55 .82 --motor-standstill-rating-nm j3_elbow 5 --drive-speed-rad-s j3_elbow 2 110 \
+--stroke-gearbox-part j2_shoulder S 55 .82 --stroke-part-play-rad j2_shoulder S .001 \
+--stroke-gearbox-part j3_elbow E 55 .82 --stroke-part-play-rad j3_elbow E .001 \
+--stroke-assembly-part j2_shoulder S --stroke-assembly-part j3_elbow E
+```
+
+Shoulder S alone permits **28.524243 kg**; elbow E alone permits **34.096951
+kg**. Both use a 1 mrad full output span. Applied simultaneously, their
+modeled play and the loaded link deflection qualify only **16.775921 kg**.
+The upper bound occurs at the end of the stroke, with both walls reduced.
+Both motor checks pass. The joint position budget excludes the assembly.
+
+The diagnostic accepts one explicitly named combination of two or three
+different axes. Every selected part requires an explicit output play spec;
+any other modeled axis keeps its configured play. The assembly result
+includes its own service interval and the selected parts' motor, speed
+and requested gearbox output rating verdicts. It appears under
+`required_com_travel.motor_holding.gearbox_assembly`. The configured
+drives and baseline play still determine stock selection.

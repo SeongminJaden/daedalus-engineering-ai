@@ -1954,3 +1954,29 @@ visible in the model.
 
 Append `--foreground` to the identity replay for the
 [counts and directly checked witnesses](workcell-web-400-tray-foreground.json).
+
+### Can a second observation veto a false tray assignment?
+
+We acquired three overhead depth scanlines, 40 mm apart along Z, and
+accepted an identity only when at least two lines independently selected
+that tray. Clean views of all four trays passed on all three lines on
+both meshes. A simulated opaque rectangle can cover one line, two
+adjacent lines, or all three. Every covered line sees the same X interval.
+For each of the six contiguous line subsets, we replayed all 33,930
+nonempty X intervals from the single-line experiment.
+
+When only one line saw the rectangle, the other two agreed on the true
+tray in every trial. When two adjacent lines saw it, their shared false
+assignment could outvote the clean line. Per adjacent pair, 320 intervals
+on tray 0 selected tray 1 and 408 on tray 3 selected tray 2. Both shifts
+were 270 mm. Counts on both meshes matched the single-line control when
+all three views were covered. Counts describe enumerated rectangles and
+do not estimate real-world failure probabilities.
+
+Under this ideal parallel-ray model a rectangle narrower than 40 mm in
+projected Z cannot cover two line centers. Line separation thus protects
+against a bounded occluder width. The trial assumes that the separate
+local bushing observation and camera orientation remain available.
+
+Append `--multiline` to the identity replay for the
+[correct, wrong and abstaining votes](workcell-web-400-tray-votes.json).
