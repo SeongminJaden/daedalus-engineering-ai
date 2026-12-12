@@ -658,6 +658,33 @@ IDs or a missed detection yields `NA`. A missing camera position invalidates
 the comparison. The 24 px and 16 px views exceed the source's readable range
 and remain exploratory.
 
+### Marker center and heading after local texture restoration
+
+At the four source-readable distances, restoring the marker texture
+locally recovered ID 17. To test whether its pose also matched the
+source, we compared the four corresponding detector corners in the
+same overhead view. Center differences use the known reference plane
+scale (80 mm divided by nominal marker width in pixels). Heading is
+the least-squares in-plane rotation of the centered corners, positive
+clockwise in image coordinates.
+
+| Reference distance | Center shift right / down (mm) | Heading change |
+| ---: | ---: | ---: |
+| 250 mm | +0.156 / 0.000 | −0.113° |
+| 500 mm | 0.000 / +0.625 | −0.895° |
+| 667 mm | +0.833 / −1.250 | −0.300° |
+| 1,000 mm | −0.625 / 0.000 | +2.291° |
+
+The plain support control reproduced the source pose in all four views.
+The archived WEB export yielded no ID and therefore no pose. At 1 m a
+future candidate could recover the correct ID while retaining a heading
+difference, as the local restoration demonstrates. These are changes
+relative to the source detections, not physical camera accuracy.
+
+Run `python scripts/marker_range_control.py --planar-change` for the
+[archived comparisons](marker-web-402-planar-change.csv). Add
+`--candidate-views views.json` to score an organizer-provided revision.
+
 ### Datum resolution for a shared four-bin insertion
 
 Can the same calibration offset be entered at finite resolution? We held

@@ -4121,3 +4121,34 @@ mass means the modeled interval has no finite upper end. Motor ratings,
 gearbox output ratings, speed checks and other point-load gates retain their
 separate verdicts for the originally requested service masses. Rerun them
 before adopting a revised upper mass.
+
+#### Replay the drives at the computed upper mass
+
+Use the preceding nominated-assembly command with the **4/3 mm** stock.
+Set `--upper-walls-m .004`, replace the shoulder motor rating with
+`--motor-standstill-rating-nm j2_shoulder 4.77`, and add
+`--stroke-part-output-rating-nm j2_shoulder S 215`. Keep
+`--require-stroke-assembly`. These are illustrative shaft and gearbox
+output ratings. Save the 10–25 kg result as `rated.json`, then extract
+the assembly-inclusive upper mass without rounding:
+
+```sh
+upper_kg=$(jq -er '.selected.required_com_travel.root_stress_range.continuous_service.baseline_and_gearbox_assembly.upper_payload_kg' rated.json)
+```
+
+Repeat the identical command with `--service-payload-range-kg 10 "$upper_kg"`.
+The replay evaluates **both** endpoint masses at both stroke centers and
+all configured wall and pose cases. Read the shoulder gear candidate in
+`candidates[0].required_com_travel.motor_holding.joints.j2_shoulder.stroke_gearbox_parts`,
+which remains available when no stock qualifies.
+
+| Upper service mass | Required shoulder output | Required motor holding torque | Result |
+| --- | ---: | ---: | --- |
+| 25 kg | 214.633833 N·m | 4.759065 N·m | Both ratings pass |
+| 25.1718763838472 kg | 216.080020 N·m | 4.791131 N·m | Both ratings exceeded |
+
+At the calculated structural upper mass the gearbox exceeds its output
+rating by **1.080020 N·m**, and the motor exceeds its standstill rating
+by **0.021131 N·m**. The independent speed requirement still passes.
+This replay checks the proposed service range; finding the largest
+drive-qualified mass would require a further sizing calculation.

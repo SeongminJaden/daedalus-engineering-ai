@@ -1036,3 +1036,36 @@ def test_anchored_service_span_requires_lower_endpoint_and_preserves_ties():
     unbounded = _anchored_service_span([5.,100.], dict(slope,upper_payload_kg=None),
                                        {"baseline":dict(baseline,max_payload_kg=None)})
     assert unbounded["requested_covered"] and unbounded["upper_payload_kg"] is None
+
+
+def test_replay_motor_and_nominated_output_ratings_at_modelled_payload_upper():
+    shoulder, elbow = "j2_shoulder", "j3_elbow"
+    parts = [(shoulder,"S"), (elbow,"E")]
+    options = dict(upper_walls_m=[.004], forearm_walls_m=[.003], target_kg=20.,
+                   wall_undersize_m=[.0001,.0001], stress_limit_pa=30e6, tool_limit_m=.0008,
+                   limits_nm=[300]*6, elastic_play_spans=[(shoulder,0.)], elastic_play_limit_m=.0008,
+                   waypoints={"extended":[0]*6}, service_com_travel=["center",.08,0,0], min_com_travel_m=.06,
+                   stroke_stress_range_limit_pa=5.35e6, stroke_motor_hold=True, require_stroke_assembly=True,
+                   static_drives=[(shoulder,-55.,.82),(elbow,55.,.82)], motor_standstill_ratings=[(shoulder,4.77),(elbow,5.)],
+                   motor_speed_checks=[(axis,2.,110.) for axis,_ in parts],
+                   stroke_gearbox_parts=[(axis,name,55.,.82) for axis,name in parts],
+                   stroke_assembly_parts=parts, stroke_part_output_ratings=[(shoulder,"S",215.)],
+                   stroke_part_play=[(shoulder,"S",.0006),(elbow,"E",.0007)],
+                   stroke_play_allowances=[(shoulder,"S",.00012),(elbow,"E",.0001)])
+    def evaluate(upper):
+        return compare_scenarios([("center",[0,0,0])], **options, service_payload_range_kg=[10.,upper])
+
+    original = evaluate(25.)
+    gate = original["selected"]["required_com_travel"]
+    span = gate["root_stress_range"]["continuous_service"]["baseline_and_gearbox_assembly"]
+    assert span["upper_payload_kg"] > 25.
+    revised = evaluate(span["upper_payload_kg"])
+    assert revised["selected"] is None
+    replay = revised["candidates"][0]["required_com_travel"]["motor_holding"]
+    for motor_report, passes in [(gate["motor_holding"], True), (replay, False)]:
+        screen = motor_report["joints"][shoulder]["stroke_gearbox_parts"]
+        part = screen["candidates"][0]
+        assert screen["holding_witness"]["payload_kg"] == motor_report["service_payload_range_kg"][1]
+        assert part["motor_holding_nm"] == pytest.approx(screen["required_output_nm"] / (55.*.82))
+        assert part["holding_passes"] == part["output_holding_passes"] == passes
+        assert part["speed_passes"]

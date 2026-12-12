@@ -7555,3 +7555,19 @@ static and stress-range intervals reduced the 3/3 mm upper mass from
 remained governing at 25.171876 kg. Motor and gearbox point ratings
 remain scoped to their evaluated loads.
 [Combined interval example](../../core/assembly/README.md#intersect-the-stress-range-and-static-payload-limits).
+
+### 2026-12-12 · marker pose after local texture restoration
+
+Job 402 supplied no marker pose. In the local restoration control,
+the correct ID returned at 1 m with a +2.291° heading change and
+−0.625 mm rightward coordinate change relative to the source. The
+plain support control reproduced the source corners. The retest command
+now accepts candidate corners for center and heading comparison.
+The authenticated dashboard had 13 New reports, no replies and 43 credits.
+[Planar pose evidence](pai-2-compression.md#marker-center-and-heading-after-local-texture-restoration).
+
+With illustrative 4.77 N·m shoulder motor and 215 N·m gearbox output
+ratings, the 4/3 mm design passed at 25 kg. Replaying at its structural
+upper mass of 25.171876 kg required 4.791131 N·m at the motor and
+216.080020 N·m at the gearbox output, exceeding both ratings.
+[Rated drive replay](../../core/assembly/README.md#replay-the-drives-at-the-computed-upper-mass).
