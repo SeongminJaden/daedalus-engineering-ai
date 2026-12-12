@@ -271,7 +271,7 @@ def compare_scenarios(scenarios, *, export_directory=None, static_drives=None, m
                       motor_speed_checks=None, report_signed_drive_torques=False, shared_reduction_joints=None,
                       shared_reduction_candidates=None, catalog_holding_headroom=0., catalog_speed_headroom=0.,
                       catalog_backlash=None, catalog_backlash_limit_m=None, catalog_backlash_tcp_m=None,
-                      catalog_backlash_orientation_limit_rad=None, catalog_backlash_pointing=None, **options):
+                      catalog_backlash_orientation_limit_rad=None, catalog_backlash_pointing=None, service_com_segment=None, **options):
     """Select one common geometry for a sequence of (name, tool-local XYZ) load cases."""
     if not 1 <= len(scenarios) <= 8:
         raise ValueError("Specify 1 to 8 named payload CoM scenarios")
@@ -303,6 +303,12 @@ def compare_scenarios(scenarios, *, export_directory=None, static_drives=None, m
                 or any(type(v) not in (int, float) or not math.isfinite(v) for v in xyz)):
             raise ValueError("Each payload CoM needs three finite coordinates in metres")
         centers[name] = list(xyz)
+
+    if service_com_segment is not None:
+        if (options.get("service_payload_range_kg") is None or len(service_com_segment) != 2
+                or any(name not in centers for name in service_com_segment)
+                or centers[service_com_segment[0]] == centers[service_com_segment[1]]):
+            raise ValueError("Service CoM segment requires a service payload range and two distinct named center locations")
 
     candidates = {}
     margins = {}
@@ -393,6 +399,12 @@ def compare_scenarios(scenarios, *, export_directory=None, static_drives=None, m
     if requested is not None:
         for row in candidates.values():
             row["common_service_interval"] = _common_service_interval(row["service_intervals_by_scenario"], centers, requested)
+            if service_com_segment is not None:
+                ends = {name:row["service_intervals_by_scenario"][name] for name in service_com_segment}
+                segment = _common_service_interval(ends, centers, requested)
+                row["service_com_segment"] = dict(endpoints=list(ends), requested_kg=list(requested),
+                        interval=segment, checks=["joint_holding_torque", "root_normal_stress", "elastic_displacement",
+                                                  "elastic_plus_backlash_displacement"])
     common = [row for row in candidates.values() if not row["failed_scenarios"]
               and not failed_speeds and (objective != "max-symmetric-payload" or row["payload_tolerance"] is not None)]
 
@@ -435,6 +447,8 @@ def compare_scenarios(scenarios, *, export_directory=None, static_drives=None, m
                        displacement_witness=selected["displacement_witness"]))
         if requested is not None:
             handoff["scenario_qualification"]["common_service_interval"] = selected["common_service_interval"]
+        if service_com_segment is not None:
+            handoff["scenario_qualification"]["service_com_segment"] = selected["service_com_segment"]
         if speeds:
             handoff["scenario_qualification"]["reduction_intervals"] = selected["reduction_intervals"]
         if ratings:
@@ -466,6 +480,8 @@ def parse_scenario_arguments(args):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     add_scenario_arguments(parser)
+    parser.add_argument("--service-com-segment", nargs=2, metavar=("START","END"),
+                        help="Certify the service interval checks along the straight tool-local segment between two named load centers")
     parser.add_argument("--shared-reduction-joints", nargs="+", metavar="JOINT",
                         help="Report a common ratio magnitude interval across these rated and speed-checked axes")
     parser.add_argument("--catalog-holding-headroom", type=float, default=0.,

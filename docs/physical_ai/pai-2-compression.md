@@ -1653,3 +1653,25 @@ orientations, pin sizes and tolerance specifications remain open.
 
 Run `python -m scripts.check_bushing_two_face_offsets artifacts/beta/complex-workcell-001 docs/physical_ai`
 to reproduce the [per-direction cell counts and bounds](workcell-web-400-two-face-offsets.json).
+
+### Pin diameter at the two-face constraint
+
+For a fixed direction and entry offset, reducing pin diameter by 2 µm
+adds 1 µm of radial clearance. Applying this relation to the feasible
+offset witnesses and the continuous cell bounds brackets the largest
+nominal contact diameter at bushing-3-4. The largest lower bound across
+the nine measured normals is 19.1942286 mm, and the largest upper bound
+is 19.1975978 mm. The bounds describe first contact; positive clearance
+requires choosing a diameter below a witnessed contact value. The +10 µm
+manufacturing allowance, 25 µm transverse error and 80 µm end limits apply.
+
+Two illustrative diameters were replayed directly against both meshes at
+every location. With the existing four tray measurements, a 19.17 mm pin
+cleared all 36 using reference 5 and a (+30, +45) µm entry correction at
+the last bore. A 19.19 mm pin also cleared all 36 when that bore used an
+additional measurement at reference 1 with a (−39, +38) µm correction.
+These are alternatives for this workcell; the calculation does not establish
+a lower diameter limit for locating accuracy.
+
+Append `--size-pin` to the off-midpoint command to reproduce the
+[per-direction bounds and offsets](workcell-web-400-two-face-diameters.json).

@@ -7074,3 +7074,18 @@ Moving the payload center 80 mm forward reduced the 3/2 mm pair's upper
 limit from 27.923565 to 23.365203 kg. Only the 3/3 mm stock covered the
 10–25 kg service interval in both specified cases; its common upper
 limit was 27.398479 kg. [Reproduction](../../core/assembly/README.md#one-payload-service-window-across-named-centers-of-mass).
+
+### WEB job 400 · pin diameter under the two-face constraint
+
+A 19.17 mm nominal pin qualified across 36 locations using four measured
+directions and a final (+30, +45) µm correction. A fifth reference also
+qualified a 19.19 mm pin. Direct maximum-OD sweeps with transverse error
+reproduced both plans. The dashboard showed 13 New reports without replies
+and 43 credits. [Bounds and offsets](pai-2-compression.md#pin-diameter-at-the-two-face-constraint).
+
+### Robot design · continuous center-of-mass segment
+
+The 3/3 mm stock qualified up to 27.398479 kg along the straight
+tool-local segment from X=0 to 80 mm for the four modeled service
+criteria. An independent midpoint replay reached 29.746484 kg.
+[Derivation and inputs](../../core/assembly/README.md#a-continuous-line-of-possible-payload-centers).

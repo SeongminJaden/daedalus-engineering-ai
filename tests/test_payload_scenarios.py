@@ -506,3 +506,18 @@ def test_disjoint_service_intervals_preserve_conflicting_scenario_witnesses():
     assert not result["feasible"] and not result["requested_covered"]
     assert result["min_payload_kg"] is None and result["max_payload_kg"] is None
     assert result["lower_witness"]["scenario"] == "a" and result["upper_witness"]["scenario"] == "b"
+
+
+def test_continuous_center_segment_qualifies_service_checks_and_midpoint_replay():
+    opts = dict(upper_walls_m=[.003],forearm_walls_m=[.003],target_kg=20.,limits_nm=[300]*6,
+                stress_limit_pa=30e6,tool_limit_m=.0008,elastic_play_spans=[("j2_shoulder",.001)],
+                elastic_play_limit_m=.0008,wall_undersize_m=[.0001,.0001],
+                service_payload_range_kg=[10.,25.],waypoints={"extended":[0]*6})
+    cases = [("centered",[0,0,0]),("forward",[.08,0,0]),("midpoint",[.04,0,0])]
+    selected = compare_scenarios(cases,**opts,service_com_segment=["centered","forward"])["selected"]
+    segment = selected["service_com_segment"]
+    assert segment["interval"]["requested_covered"] and segment["interval"]["upper_witness"]["scenario"] == "forward"
+    assert segment["interval"]["max_payload_kg"] == pytest.approx(27.39847873)
+    assert selected["service_intervals_by_scenario"]["midpoint"]["max_payload_kg"] == pytest.approx(29.74648364)
+    with pytest.raises(ValueError,match="two distinct"):
+        compare_scenarios(cases,**opts,service_com_segment=["centered","unknown"])

@@ -3530,3 +3530,23 @@ is **0 to 27.398479 kg**; the centered case alone allows 32.534650 kg.
 The common upper witness is the forward load at full extension with
 both walls reduced to 2.9 mm, governed by combined elastic and gearbox
 play displacement. The calculation checks the listed centers discretely.
+
+#### A continuous line of possible payload centers
+
+Add `--service-com-segment centered forward` to the preceding scenario
+command. With 3 / 3 mm stock the modeled service checks cover **0 to
+27.398479 kg at every center** between tool-local X = 0 and 80 mm.
+The forward endpoint governs. For an independent midpoint replay, append
+`--scenario midpoint .04 0 0`; its upper mass is **29.746484 kg**.
+
+For any fixed mass in the endpoint interval and any one sampled pose,
+moving the center along a straight line changes the gravity moment
+affinely. Signed holding torques, signed root-corner normal stresses and
+the linear elastic tool displacement vector therefore interpolate between
+their endpoint values. Each signed limit defines a convex interval, and
+the norm of an interpolated displacement is bounded by the larger endpoint
+norm. The rigid gearbox displacement bound stays constant as the center
+moves. Consequently every intermediate center satisfies these four checks
+at that mass, including at each specified wall tolerance endpoint. The
+`service_com_segment` result lists the covered checks explicitly. Separate
+buckling, dynamic and collision checks have their own evaluation scopes.

@@ -11,7 +11,7 @@ from scripts.compare_bushing_context import guided_margin_um
 from scripts.measure_bushing_probe_tilt import bushings
 
 
-def check(geometry, evidence):
+def check(geometry, evidence, *, size_pin=False):
     ring_path = evidence / "workcell-web-400-ring-alignment.json"
     record = json.loads(ring_path.read_text())
     target = "bushing-3-4"
@@ -29,6 +29,7 @@ def check(geometry, evidence):
         slope = np.array(sites[reference]["export"]["slope_xz"])
         face_allowance = 25 * math.sqrt(1 + np.dot(slope, slope))
         survivors = []
+        best_margin = None
         screened = 0
         cover = []
         # Reference 1 had an unresolved positive upper bound on the 5 µm grid.
@@ -50,6 +51,8 @@ def check(geometry, evidence):
                 if face_bound > 80:
                     continue
                 screened += 1
+                if size_pin and (best_margin is None or min(margins) > best_margin["margin_um"]):
+                    best_margin = dict(xz_um=[x, z], margin_um=min(margins), face_bound_um=face_bound)
                 if min(margins) > 0:
                     survivors.append(dict(xz_um=[x, z], face_bound_um=face_bound,
                                           original_margin_um=margins[0], export_margin_um=margins[1],
@@ -57,6 +60,11 @@ def check(geometry, evidence):
         trials.append(dict(reference=reference, grid_spacing_um=step, within_face_bound=screened, passing=len(survivors),
                            relaxed_cells=len(cover), clearance_upper_um=max(cover, default=None),
                            best=max(survivors, key=lambda s: s["joint_slack_um"], default=None)))
+        if size_pin:
+            # Diameter changes by twice the radial margin; retain the +10 µm OD tolerance.
+            lower = None if best_margin is None else 19.2 + 2 * best_margin["margin_um"] / 1000
+            upper = None if not cover else 19.2 + 2 * max(cover) / 1000
+            trials[-1]["nominal_contact_diameter_mm"] = dict(witness=best_margin, lower=lower, upper=upper)
     return dict(job=400, target=target, ring_sha256=hashlib.sha256(ring_path.read_bytes()).hexdigest(),
                 depth_mm=41, datum_limit_um=80, position_error_um=25, max_od_mm=19.210,
                 grid_extent_um=55, trials=trials)
@@ -66,5 +74,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("geometry", type=Path)
     parser.add_argument("evidence", type=Path)
+    parser.add_argument("--size-pin", action="store_true", help="Bound the nominal first-contact diameter across entry offsets")
     args = parser.parse_args()
-    print(json.dumps(check(args.geometry, args.evidence), indent=2, allow_nan=False))
+    print(json.dumps(check(args.geometry, args.evidence, size_pin=args.size_pin), indent=2, allow_nan=False))

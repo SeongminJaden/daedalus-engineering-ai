@@ -1,0 +1,166 @@
+{
+  "job": 400,
+  "target": "bushing-3-4",
+  "ring_sha256": "ff1d9daac3ff1800f5530ee8beacb6be42126421373bcbed8457bce5372db720",
+  "depth_mm": 41,
+  "datum_limit_um": 80,
+  "position_error_um": 25,
+  "max_od_mm": 19.21,
+  "grid_extent_um": 55,
+  "trials": [
+    {
+      "reference": "bushing-3-0",
+      "grid_spacing_um": 5,
+      "within_face_bound": 22,
+      "passing": 0,
+      "relaxed_cells": 42,
+      "clearance_upper_um": -23.645106934329434,
+      "best": null,
+      "nominal_contact_diameter_mm": {
+        "witness": {
+          "xz_um": [
+            -10,
+            50
+          ],
+          "margin_um": -33.4143471241255,
+          "face_bound_um": 75.99026199062442
+        },
+        "lower": 19.13317130575175,
+        "upper": 19.15270978613134
+      }
+    },
+    {
+      "reference": "bushing-3-1",
+      "grid_spacing_um": 1,
+      "within_face_bound": 3211,
+      "passing": 0,
+      "relaxed_cells": 3370,
+      "clearance_upper_um": -1.2011089061590128,
+      "best": null,
+      "nominal_contact_diameter_mm": {
+        "witness": {
+          "xz_um": [
+            -39,
+            38
+          ],
+          "margin_um": -2.885690913826622,
+          "face_bound_um": 79.47044397275853
+        },
+        "lower": 19.194228618172346,
+        "upper": 19.19759778218768
+      }
+    },
+    {
+      "reference": "bushing-3-2",
+      "grid_spacing_um": 5,
+      "within_face_bound": 0,
+      "passing": 0,
+      "relaxed_cells": 0,
+      "clearance_upper_um": null,
+      "best": null,
+      "nominal_contact_diameter_mm": {
+        "witness": null,
+        "lower": null,
+        "upper": null
+      }
+    },
+    {
+      "reference": "bushing-3-3",
+      "grid_spacing_um": 5,
+      "within_face_bound": 0,
+      "passing": 0,
+      "relaxed_cells": 0,
+      "clearance_upper_um": null,
+      "best": null,
+      "nominal_contact_diameter_mm": {
+        "witness": null,
+        "lower": null,
+        "upper": null
+      }
+    },
+    {
+      "reference": "bushing-3-4",
+      "grid_spacing_um": 5,
+      "within_face_bound": 0,
+      "passing": 0,
+      "relaxed_cells": 0,
+      "clearance_upper_um": null,
+      "best": null,
+      "nominal_contact_diameter_mm": {
+        "witness": null,
+        "lower": null,
+        "upper": null
+      }
+    },
+    {
+      "reference": "bushing-3-5",
+      "grid_spacing_um": 5,
+      "within_face_bound": 65,
+      "passing": 0,
+      "relaxed_cells": 95,
+      "clearance_upper_um": -2.183024558305562,
+      "best": null,
+      "nominal_contact_diameter_mm": {
+        "witness": {
+          "xz_um": [
+            30,
+            45
+          ],
+          "margin_um": -10.605934595256272,
+          "face_bound_um": 79.69655554169
+        },
+        "lower": 19.178788130809487,
+        "upper": 19.195633950883387
+      }
+    },
+    {
+      "reference": "bushing-3-6",
+      "grid_spacing_um": 5,
+      "within_face_bound": 29,
+      "passing": 0,
+      "relaxed_cells": 52,
+      "clearance_upper_um": -18.07496401398491,
+      "best": null,
+      "nominal_contact_diameter_mm": {
+        "witness": {
+          "xz_um": [
+            -50,
+            5
+          ],
+          "margin_um": -32.44048840505087,
+          "face_bound_um": 77.37761776660602
+        },
+        "lower": 19.135119023189898,
+        "upper": 19.16385007197203
+      }
+    },
+    {
+      "reference": "bushing-3-7",
+      "grid_spacing_um": 5,
+      "within_face_bound": 0,
+      "passing": 0,
+      "relaxed_cells": 0,
+      "clearance_upper_um": null,
+      "best": null,
+      "nominal_contact_diameter_mm": {
+        "witness": null,
+        "lower": null,
+        "upper": null
+      }
+    },
+    {
+      "reference": "bushing-3-8",
+      "grid_spacing_um": 5,
+      "within_face_bound": 0,
+      "passing": 0,
+      "relaxed_cells": 0,
+      "clearance_upper_um": null,
+      "best": null,
+      "nominal_contact_diameter_mm": {
+        "witness": null,
+        "lower": null,
+        "upper": null
+      }
+    }
+  ]
+}
