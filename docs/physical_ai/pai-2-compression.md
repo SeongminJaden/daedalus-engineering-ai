@@ -2279,3 +2279,30 @@ foreground model. These trials use the commanded rotation as known input.
 
 Run `python -m scripts.replay_workcell_second_view artifacts/beta/complex-workcell-001 docs/physical_ai`
 for the [per-view and joint rankings](workcell-web-400-second-view.json).
+
+### Which poses remain possible with an unknown foreground strip?
+
+We allowed each candidate one unknown contiguous foreground interval on
+one spoke per view, including an empty interval. A candidate survives if
+filling that interval reproduces every observed ray. A predicted positive
+ray observed as background excludes the candidate immediately. All added
+positives must lie on one spoke, with no observed background between them.
+The interval is estimated independently in each view, so the test gives
+a conservative set for a stationary obstacle satisfying this model.
+
+| Known rotation from first view | 20 mm obstacle, surviving trays | 80 mm obstacle, surviving trays |
+| --- | --- | --- |
+| 0° | 0, 1, 2, 3 | 0, 1, 2, 3 |
+| 2° | 0, 1 | 0, 1, 2, 3 |
+| 5° | 0, 1 | 0, 1 |
+
+Each entry is the intersection of the feasible poses in the two views.
+All survivors had initial heading 98°. In the 5° pair the observations
+excluded the exact false match on tray 2, but tray 0 still explained
+the observations alongside the true tray 1. Returning both candidates
+avoids a false position fix. The two tray centers are 270 mm apart.
+The calculation used the same archived source and WEB renders, which
+agreed for all six width/angle combinations.
+
+Append `--foreground-model` to the second-view replay command for the
+[per-view candidate sets](workcell-web-400-foreground-fit.json).

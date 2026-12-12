@@ -337,6 +337,7 @@ def _service_directional_root(cases, masses, limits):
     measured = {}
     reversal_count = 0
     largest = None
+    largest_range = None
     for name, case in cases.items():
         for endpoint, low in case["target_endpoints"].items():
             high = case["reserve_endpoints"][endpoint]
@@ -346,6 +347,11 @@ def _service_directional_root(cases, masses, limits):
                 for link, corners in links.items():
                     for corner, a in corners.items():
                         b = high["root_corner_stresses_pa"][pose][link][corner]
+                        width = abs(b-a)
+                        if largest_range is None or width > largest_range["range_pa"]:
+                            largest_range = dict(**location, pose=pose, link=link, corner=corner,
+                                lower_signed_pa=a, upper_signed_pa=b, range_pa=width,
+                                amplitude_pa=width/2, mean_pa=a/2+b/2)
                         if min(a,b) < 0 < max(a,b):
                             reversal_count += 1
                             if largest is None or abs(b-a) > largest["swing_pa"]:
@@ -367,7 +373,8 @@ def _service_directional_root(cases, masses, limits):
         peak.update(limit_pa=limit, utilization=score if math.isfinite(score) else None)
     return dict(payload_range_kg=list(masses), modes=measured,
                 governing_modes=[mode for mode in scores if scores[mode] == max(scores.values())],
-                reversing_corner_cases=reversal_count, largest_reversal=largest)
+                reversing_corner_cases=reversal_count, largest_reversal=largest,
+                maximum_corner_stress_range=largest_range)
 
 
 def _stroke_play_interval(stock, options, start, end, replacements, *, upper_budget=False):

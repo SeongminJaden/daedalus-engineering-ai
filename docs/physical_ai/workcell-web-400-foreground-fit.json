@@ -1,0 +1,336 @@
+{
+  "job": 400,
+  "mesh_sha256": {
+    "workcell.glb": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+    "decoded.glb": "37e6db59740c0376ad0824230ffd6ae00113530ef4f37d8edb8c2a03b02629cb"
+  },
+  "true_tray": 1,
+  "initial_heading_deg": 98,
+  "candidate_index": "4 * tray + initial heading index in (8,98,188,278)",
+  "rows": [
+    {
+      "mesh": "workcell.glb",
+      "rotation_deg": 0,
+      "strip_width_mm": 20,
+      "covered_rays": 38,
+      "changed_rays": 38,
+      "second_true_errors": 38,
+      "second_alias_errors": 0,
+      "second_winners": [
+        9
+      ],
+      "joint_true_errors": 76,
+      "joint_alias_errors": 0,
+      "joint_winners": [
+        9
+      ],
+      "foreground_compatible": [
+        1,
+        5,
+        9,
+        13
+      ],
+      "joint_compatible": [
+        1,
+        5,
+        9,
+        13
+      ]
+    },
+    {
+      "mesh": "workcell.glb",
+      "rotation_deg": 0,
+      "strip_width_mm": 80,
+      "covered_rays": 38,
+      "changed_rays": 38,
+      "second_true_errors": 38,
+      "second_alias_errors": 0,
+      "second_winners": [
+        9
+      ],
+      "joint_true_errors": 76,
+      "joint_alias_errors": 0,
+      "joint_winners": [
+        9
+      ],
+      "foreground_compatible": [
+        1,
+        5,
+        9,
+        13
+      ],
+      "joint_compatible": [
+        1,
+        5,
+        9,
+        13
+      ]
+    },
+    {
+      "mesh": "workcell.glb",
+      "rotation_deg": 2,
+      "strip_width_mm": 20,
+      "covered_rays": 0,
+      "changed_rays": 0,
+      "second_true_errors": 0,
+      "second_alias_errors": 37,
+      "second_winners": [
+        5
+      ],
+      "joint_true_errors": 38,
+      "joint_alias_errors": 37,
+      "joint_winners": [
+        9
+      ],
+      "foreground_compatible": [
+        1,
+        5
+      ],
+      "joint_compatible": [
+        1,
+        5
+      ]
+    },
+    {
+      "mesh": "workcell.glb",
+      "rotation_deg": 2,
+      "strip_width_mm": 80,
+      "covered_rays": 38,
+      "changed_rays": 37,
+      "second_true_errors": 37,
+      "second_alias_errors": 0,
+      "second_winners": [
+        9
+      ],
+      "joint_true_errors": 75,
+      "joint_alias_errors": 0,
+      "joint_winners": [
+        9
+      ],
+      "foreground_compatible": [
+        1,
+        5,
+        9,
+        13
+      ],
+      "joint_compatible": [
+        1,
+        5,
+        9,
+        13
+      ]
+    },
+    {
+      "mesh": "workcell.glb",
+      "rotation_deg": 5,
+      "strip_width_mm": 20,
+      "covered_rays": 0,
+      "changed_rays": 0,
+      "second_true_errors": 0,
+      "second_alias_errors": 36,
+      "second_winners": [
+        5
+      ],
+      "joint_true_errors": 38,
+      "joint_alias_errors": 36,
+      "joint_winners": [
+        9
+      ],
+      "foreground_compatible": [
+        1,
+        5
+      ],
+      "joint_compatible": [
+        1,
+        5
+      ]
+    },
+    {
+      "mesh": "workcell.glb",
+      "rotation_deg": 5,
+      "strip_width_mm": 80,
+      "covered_rays": 9,
+      "changed_rays": 7,
+      "second_true_errors": 7,
+      "second_alias_errors": 29,
+      "second_winners": [
+        5
+      ],
+      "joint_true_errors": 45,
+      "joint_alias_errors": 29,
+      "joint_winners": [
+        9
+      ],
+      "foreground_compatible": [
+        1,
+        5
+      ],
+      "joint_compatible": [
+        1,
+        5
+      ]
+    },
+    {
+      "mesh": "decoded.glb",
+      "rotation_deg": 0,
+      "strip_width_mm": 20,
+      "covered_rays": 38,
+      "changed_rays": 38,
+      "second_true_errors": 38,
+      "second_alias_errors": 0,
+      "second_winners": [
+        9
+      ],
+      "joint_true_errors": 76,
+      "joint_alias_errors": 0,
+      "joint_winners": [
+        9
+      ],
+      "foreground_compatible": [
+        1,
+        5,
+        9,
+        13
+      ],
+      "joint_compatible": [
+        1,
+        5,
+        9,
+        13
+      ]
+    },
+    {
+      "mesh": "decoded.glb",
+      "rotation_deg": 0,
+      "strip_width_mm": 80,
+      "covered_rays": 38,
+      "changed_rays": 38,
+      "second_true_errors": 38,
+      "second_alias_errors": 0,
+      "second_winners": [
+        9
+      ],
+      "joint_true_errors": 76,
+      "joint_alias_errors": 0,
+      "joint_winners": [
+        9
+      ],
+      "foreground_compatible": [
+        1,
+        5,
+        9,
+        13
+      ],
+      "joint_compatible": [
+        1,
+        5,
+        9,
+        13
+      ]
+    },
+    {
+      "mesh": "decoded.glb",
+      "rotation_deg": 2,
+      "strip_width_mm": 20,
+      "covered_rays": 0,
+      "changed_rays": 0,
+      "second_true_errors": 0,
+      "second_alias_errors": 37,
+      "second_winners": [
+        5
+      ],
+      "joint_true_errors": 38,
+      "joint_alias_errors": 37,
+      "joint_winners": [
+        9
+      ],
+      "foreground_compatible": [
+        1,
+        5
+      ],
+      "joint_compatible": [
+        1,
+        5
+      ]
+    },
+    {
+      "mesh": "decoded.glb",
+      "rotation_deg": 2,
+      "strip_width_mm": 80,
+      "covered_rays": 38,
+      "changed_rays": 37,
+      "second_true_errors": 37,
+      "second_alias_errors": 0,
+      "second_winners": [
+        9
+      ],
+      "joint_true_errors": 75,
+      "joint_alias_errors": 0,
+      "joint_winners": [
+        9
+      ],
+      "foreground_compatible": [
+        1,
+        5,
+        9,
+        13
+      ],
+      "joint_compatible": [
+        1,
+        5,
+        9,
+        13
+      ]
+    },
+    {
+      "mesh": "decoded.glb",
+      "rotation_deg": 5,
+      "strip_width_mm": 20,
+      "covered_rays": 0,
+      "changed_rays": 0,
+      "second_true_errors": 0,
+      "second_alias_errors": 36,
+      "second_winners": [
+        5
+      ],
+      "joint_true_errors": 38,
+      "joint_alias_errors": 36,
+      "joint_winners": [
+        9
+      ],
+      "foreground_compatible": [
+        1,
+        5
+      ],
+      "joint_compatible": [
+        1,
+        5
+      ]
+    },
+    {
+      "mesh": "decoded.glb",
+      "rotation_deg": 5,
+      "strip_width_mm": 80,
+      "covered_rays": 9,
+      "changed_rays": 7,
+      "second_true_errors": 7,
+      "second_alias_errors": 29,
+      "second_winners": [
+        5
+      ],
+      "joint_true_errors": 45,
+      "joint_alias_errors": 29,
+      "joint_winners": [
+        9
+      ],
+      "foreground_compatible": [
+        1,
+        5
+      ],
+      "joint_compatible": [
+        1,
+        5
+      ]
+    }
+  ]
+}

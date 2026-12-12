@@ -939,3 +939,24 @@ def test_service_stress_reversal_matches_forward_stress_at_interpolated_zero():
                    reserve_endpoints={"nominal":forward(.1, -.8)})
     low_governs = _service_directional_root({"stroke_start":opposed}, (0.,.1), {"compression":10e6})
     assert low_governs["modes"]["compression"]["payload_kg"] == 0.
+
+
+def test_maximum_stress_range_pairs_identical_corners_with_and_without_reversal():
+    from projects.manipulator.payload_scenarios import _service_directional_root
+
+    def state(a, b, c):
+        return dict(upper_wall_m=.003, forearm_wall_m=.003,
+                    root_corner_stresses_pa={"extended":{"forearm":{"A":a, "B":b, "C":c}}},
+                    root_normal_tension=dict(demand_pa=max(a,b,c), signed_pa=max(a,b,c)))
+
+    lower = state(-12., 100., -3.)
+    upper = state(-20., 101., 2.)
+    case = dict(payload_com_m=[0,0,0], target_endpoints={"nominal":lower}, reserve_endpoints={"nominal":upper})
+    report = _service_directional_root({"start":case}, (1.,3.), {"tension":200.})
+    result = report["maximum_corner_stress_range"]
+    assert report["largest_reversal"]["corner"] == "C"
+    assert (result["corner"], result["range_pa"], result["amplitude_pa"], result["mean_pa"]) == ("A", 8., 4., -16.)
+    case["reserve_endpoints"] = case["target_endpoints"]
+    fixed = _service_directional_root({"start":case}, (1.,1.), {"tension":200.})["maximum_corner_stress_range"]
+    assert fixed["range_pa"] == fixed["amplitude_pa"] == 0.
+    assert fixed["mean_pa"] == fixed["lower_signed_pa"] == fixed["upper_signed_pa"]

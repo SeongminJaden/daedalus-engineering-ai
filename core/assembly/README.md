@@ -4032,3 +4032,23 @@ to **+0.054890 MPa** at 5 kg. The zero crossing is **3.311118 kg**.
 `largest_reversal` gives one maximum-swing witness. The count distinguishes
 wall and stroke endpoints; a corner reaching zero without changing sign
 does not count as a reversal.
+
+For a repeated excursion between the same two payload masses, read
+`service_directional_root_stress.maximum_corner_stress_range`. It pairs
+stresses at the same pose, center of mass, wall geometry, link, and corner.
+The range is the absolute difference of the two signed stresses; amplitude
+is half the range and mean is their signed average.
+
+The 10–25 kg directional-allowable command above yields the following
+maximum-range witnesses, both in the extended pose at the 60 mm stroke
+endpoint. The reported corners remain in compression throughout the load
+excursion.
+
+| Upper / forearm wall | Root and corner | At 10 kg | At 25 kg | Range | Amplitude | Mean |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| 3 / 3 mm | Upper arm, −y/−z | −3.796883 MPa | −9.229336 MPa | 5.432453 MPa | 2.716227 MPa | −6.513109 MPa |
+| 4 / 3 mm | Forearm, −y/−z | −3.633874 MPa | −8.923266 MPa | 5.289392 MPa | 2.644696 MPa | −6.278570 MPa |
+
+These are quasi-static nominal root stresses for the prescribed load
+excursion. Fatigue life requires additional material, detail, and load
+history data.

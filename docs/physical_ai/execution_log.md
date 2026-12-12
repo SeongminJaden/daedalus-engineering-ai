@@ -7488,3 +7488,21 @@ compression and no sampled corner changed sign. With an opposing
 −450 mm load offset over 0–5 kg, the 3/3 mm stock exhibited 16
 corner cases with a sign reversal. The largest swing crossed zero at
 3.311118 kg. [Load case and corner witness](../../core/assembly/README.md#select-stock-for-a-specified-gearbox-manufacturing-allowance).
+
+### 2026-12-12 · identifying feasible poses under foreground uncertainty
+
+The initial exact false match admitted all four trays after allowing one
+unknown foreground interval. Intersecting with the 5° second view retained
+trays 0 and 1 at 98° for both widths on both meshes. The original alias
+was excluded and a unique position remained unjustified. Exhaustive small
+binary masks independently verified the interval feasibility criterion.
+The WEB guide and the authenticated dashboard were checked. All 13 reports
+were New without replies, and 43 credits remained. No credits were used.
+[Feasible pose sets](pai-2-compression.md#which-poses-remain-possible-with-an-unknown-foreground-strip).
+
+Over the prescribed 10–25 kg excursion the largest same-corner stress
+ranges were 5.432453 MPa (3/3 mm, upper arm) and 5.289392 MPa (4/3 mm,
+forearm). Both governing corners remained in compression. Two focused
+regressions passed, including constant load and a largest range occurring
+away from the reversing corner.
+[Load endpoints, ranges and means](../../core/assembly/README.md#select-stock-for-a-specified-gearbox-manufacturing-allowance).
