@@ -8221,3 +8221,17 @@ mass the peak root stress was 6.731455 MPa.
 
 The WEB dashboard still showed 13 New reports without replies and
 43 credits. No duplicate workcell job was submitted.
+
+### 2026-12-12 · Static tool mass under joint holding ratings
+
+The 20 kg example with 3.4 mm stock, a 370 µm working-point tolerance
+and a 7 MPa forearm limit admitted 222.093 g with a 152 N·m shoulder
+rating and 1.1 torque multiplier. Shoulder holding torque at full
+extension reached 138.182 N·m. The structural checks alone admitted
+317.195 g. At that higher mass the independently replayed shoulder
+torque was 138.788 N·m before applying the multiplier. These bounds
+apply to the nine sampled static poses.
+[Command and load assumptions](../../core/assembly/README.md#include-joint-holding-ratings-in-the-tool-mass-budget).
+
+The WEB dashboard listed 13 New reports without replies and 43 credits.
+No new optimization was submitted.

@@ -9,7 +9,7 @@ from pathlib import Path
 from core.assembly import static_payload_envelope
 from core.materials import get_material
 from .arm import Section, build_arm, starting_sections, stretched_pose
-from .payload_bending import (_tcp_bending_check, tcp_and_forearm_tool_mass_interval, tcp_tool_mass_interval, forearm_stress_check, beam_response, combined_payload_interval, root_stress_payload_interval, single_joint_intervals,
+from .payload_bending import (_tcp_bending_check, intersect_tool_holding, tcp_and_forearm_tool_mass_interval, tcp_tool_mass_interval, forearm_stress_check, beam_response, combined_payload_interval, root_stress_payload_interval, single_joint_intervals,
                               stiffness_scale_interval, torsional_shear_payload_interval, von_mises_payload_interval)
 from .spec import SPEC
 
@@ -211,6 +211,18 @@ def screen(limits_nm, target_kg=SPEC.payload_kg, margin=SPEC.torque_margin, *,
             if need_tool_corners:
                 record["tcp_and_forearm_tool_mass_interval"] = tcp_and_forearm_tool_mass_interval(
                     record["tcp_tool_mass_interval"], unloaded, unit_tool, forearm_stress_limit_pa)
+            # The workpiece is the fixed gravity load; tool mass varies at its own center.
+            holding = static_payload_envelope(design, poses, limits, density, margin=margin,
+                    tool_mass_kg=target_kg, tool_com_m=payload_com_m, payload_com_m=tool_com_m)
+            tcp_span = record["tcp_tool_mass_interval"]
+            structure = record.get("tcp_and_forearm_tool_mass_interval")
+            if structure is None:
+                structure = dict(feasible=tcp_span["feasible"], minimum_kg=tcp_span["minimum_kg"], maximum_kg=tcp_span["maximum_kg"],
+                                 empty_poses=tcp_span["empty_poses"], min_constraint="tcp_bending" if tcp_span["lower_poses"] else "nonnegative_mass",
+                                 max_constraint="tcp_bending" if tcp_span["maximum_kg"] is not None else None,
+                                 min_pose=next(iter(tcp_span["lower_poses"]),None),
+                                 max_pose=next(iter(tcp_span["upper_poses"]),None))
+            record["structural_and_holding_tool_mass_interval"] = intersect_tool_holding(structure, holding)
         if forearm_stress_limit_pa is not None:
             record["forearm_root_normal_stress"] = forearm_stress_check(record, forearm_stress_limit_pa)
         if play:

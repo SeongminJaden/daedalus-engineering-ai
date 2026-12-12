@@ -5032,3 +5032,22 @@ tool mass falls to **0.210481 kg** at the primary pose, where the
 its slope is +0.294760 MPa/kg. The TCP-only result is still available
 separately. The combined interval covers these two static criteria.
 Other links, drive ratings and dynamic stress require separate checks.
+
+#### Include joint holding ratings in the tool mass budget
+
+The static tool mass command also returns `structural_and_holding_tool_mass_interval`.
+It retains the 20 kg workpiece as a fixed gravity load and varies the
+tool mass at its own center. At each sampled pose the signed holding
+torque is affine in that mass. The solver intersects the symmetric output
+ratings, using `margin × |holding torque| ≤ rating`, with the TCP interval
+and the forearm root stress interval when a stress limit is supplied.
+
+For the 3.4 mm, 370 µm and 7 MPa example, replace the shoulder rating and
+torque multiplier with `--limits-nm 10 152 130 15 66 15 --margin 1.1`.
+The tool mass ceiling drops from **0.317195 kg** for structural checks
+alone to **0.222093 kg**. Shoulder holding torque at the extended pose
+governs. At the upper bound its physical magnitude is 138.18182 N·m,
+which uses the full 152 N·m rating after the multiplier. Reducing the
+multiplier to 1.0 restores the TCP limit. Tightening the stress
+ceiling to 6.7 MPa with the 1.1 multiplier makes forearm stress govern
+at 0.210481 kg. The torque multiplier applies to the actuator check only.

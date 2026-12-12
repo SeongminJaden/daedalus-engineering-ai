@@ -201,6 +201,29 @@ def tcp_and_forearm_tool_mass_interval(tcp, unloaded, unit_tool, limit_pa):
     return result
 
 
+def intersect_tool_holding(structure, holding):
+    """Combine structural and actuator limits without changing either source record."""
+    if not structure["feasible"]:
+        return dict(structure)
+    if not holding.feasible:
+        return dict(feasible=False, minimum_kg=None, maximum_kg=None, reason="No tool mass satisfies all holding ratings")
+    lower = structure["minimum_kg"]
+    upper = structure["maximum_kg"]
+    result = dict(structure)
+    if holding.min_payload_kg > lower:
+        lower = holding.min_payload_kg
+        result.update(min_constraint="holding_torque", min_joint=holding.min_limiting_joint, min_pose=holding.min_limiting_pose)
+        result.pop("min_corner",None)
+    if holding.max_payload_kg is not None and (upper is None or holding.max_payload_kg < upper):
+        upper = holding.max_payload_kg
+        result.update(max_constraint="holding_torque", max_joint=holding.limiting_joint, max_pose=holding.limiting_pose)
+        result.pop("max_corner",None)
+    if upper is not None and lower > upper:
+        return dict(result, feasible=False, minimum_kg=None, maximum_kg=None, conflicting_min_kg=lower,
+                    conflicting_max_kg=upper, reason="Structural and holding intervals do not overlap")
+    return dict(result, minimum_kg=lower, maximum_kg=upper)
+
+
 def torsional_shear_payload_interval(base_interval, unloaded, unit_load, limit_pa):
     """Intersect both signed wall shear limits for each closed tube and sampled pose."""
     if not math.isfinite(limit_pa) or limit_pa < 0:

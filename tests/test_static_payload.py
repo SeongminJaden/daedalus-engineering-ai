@@ -409,3 +409,27 @@ def test_joint_tcp_and_stress_tool_mass_replays_governing_physical_corner():
     above = evaluate(6.7e6,bound+1e-6)
     assert above["tcp_bending"]["passes"] and not above["forearm_root_normal_stress"]["passes"]
     assert not evaluate(1.,0.)["tcp_and_forearm_tool_mass_interval"]["feasible"]
+
+
+def test_tool_mass_holding_intersection_replays_fixed_workpiece_and_torque_margin():
+    from projects.manipulator.arm import Section
+    from projects.manipulator.payload import screen
+    def evaluate(mass, margin=1.1, stress=7e6, shoulder=152.):
+        return screen([10,shoulder,130,15,66,15],20.,margin,tool_mass_kg=mass,tool_com_m=[.05,0,0],payload_com_m=[.08,.04,.02],
+                      waypoints={"primary":[0,.5,-1,.2,.5,.3],"extended":[0]*6,"folded":[0,.7,-1.4,0,.7,0]},
+                      interior_samples=3,section_overrides={"forearm":Section(.07,.05,.0034)},
+                      tcp_bending_limit=[.1,0,0,.00037],size_tool_mass=True,forearm_stress_limit_pa=stress)["candidate"]
+    result = evaluate(.5)
+    limit = result["structural_and_holding_tool_mass_interval"]
+    bound = limit["maximum_kg"]
+    assert bound == pytest.approx(.22209311535)
+    assert (limit["max_joint"],limit["max_pose"]) == ("j2_shoulder","extended")
+    assert limit["max_constraint"] == "holding_torque"
+    for mass, passes in ((bound-1e-6,True),(bound+1e-6,False)):
+        row = evaluate(mass)
+        assert row["target_within_static_limits"] == passes and row["tcp_bending"]["passes"]
+        assert row["forearm_root_normal_stress"]["passes"]
+    assert evaluate(0.,stress=None)["structural_and_holding_tool_mass_interval"]["max_joint"] == "j2_shoulder"
+    assert evaluate(0.,margin=1.)["structural_and_holding_tool_mass_interval"]["max_constraint"] == "tcp_bending"
+    assert evaluate(0.,stress=6.7e6)["structural_and_holding_tool_mass_interval"]["max_constraint"] == "root_normal_stress"
+    assert not evaluate(0.,shoulder=10.)["structural_and_holding_tool_mass_interval"]["feasible"]
