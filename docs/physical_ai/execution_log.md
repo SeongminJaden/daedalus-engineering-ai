@@ -8166,3 +8166,16 @@ The model holds payload mass and center fixed while varying probe length.
 
 The WEB dashboard showed 13 New reports, no replies and 43 credits.
 There was no organizer request for a workcell retest.
+
+### 2026-12-12 · Probe sizing at specified forearm wall tolerances
+
+The intersection across the 3.4, 3.5 and 3.6 mm wall cases admitted
+0 to 107.569848 mm along tool +X at a displacement limit of 370 µm.
+A numerical root solve on the nine pose responses reproduced the upper
+bound for each of the three thicknesses. At a 100 mm probe length,
+the largest predicted displacement was 364.656648 µm on the 3.4 mm
+wall at full extension. The intersection covers the sampled poses and
+three specified thicknesses. [Probe model and reproducible inputs](../../core/assembly/README.md#size-the-rigid-probe-length).
+
+The WEB dashboard showed 13 New reports without replies. No retest
+was requested and the balance remained 43 credits.

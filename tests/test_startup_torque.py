@@ -724,3 +724,37 @@ def test_nominal_probe_length_boundary_replays_through_fixed_working_point():
     assert bound == pytest.approx(.112992746926)
     assert row["probe_length_interval"]["upper_pose"] == "extended"
     assert case(bound-1e-8)["eligible"] and not case(bound+1e-8)["eligible"]
+
+
+def test_common_probe_interval_preserves_conflicts_empty_and_unbounded():
+    from projects.manipulator.startup_torque import _common_probe_length
+    def stock(wall, lo, hi):
+        return dict(wall_m=wall,probe_length_interval=dict(feasible=True,minimum_m=lo,maximum_m=hi,
+                    lower_pose="A" if lo else None,upper_pose="B" if hi is not None else None))
+    option = stock(.0035,0,None)
+    assert _common_probe_length(option)["maximum_m"] is None and _common_probe_length(option)["feasible"]
+    option["endpoints"] = {"minimum":stock(.0034,0,.1), "maximum":stock(.0036,.15,None)}
+    result = _common_probe_length(option)
+    assert not result["feasible"] and result["maximum_m"] is None
+    assert result["upper_witnesses"][0]["stock"] == "minimum"
+    assert result["lower_witnesses"][0]["bound_m"] == .15
+    option["endpoints"]["minimum"]["probe_length_interval"] = dict(feasible=False,infeasible_pose="sideways")
+    result = _common_probe_length(option)
+    assert result["empty_stock"][0]["interval"]["infeasible_pose"] == "sideways"
+
+
+def test_common_probe_length_for_specified_35mm_stock_endpoints_replays():
+    def evaluate(length):
+        result = startup_torque([0,.5,-1,.2,.5,.3],"j3_elbow",4.,payload_kg=20.,payload_com_m=[.08,.04,.02],
+                                additional_poses={"extended":[0]*6,"folded":[0,.7,-1.4,0,.7,0]},interior_samples=3,
+                                acceleration_range_rad_s2=[-4,4],speed_range_rad_s=[-2,1],limits_nm=[10,182,130,15,66,15],
+                                rating_reserve=.1,forearm_walls_m=[.0035],forearm_wall_deviations_m=[(.0035,-.0001,.0001)],
+                                probe_length_limit=[1,0,0,.00037],tcp_bending_limit=[length,0,0,.00037])
+        return result["forearm_gauge_selection"]["options"][0]
+    short = evaluate(.10756)
+    common = short["common_probe_length_interval"]
+    assert short["eligible"] and common["maximum_m"] == pytest.approx(.107569848069)
+    witness, = common["upper_witnesses"]
+    assert witness["pose"] == "extended" and witness["wall_m"] == pytest.approx(.0034)
+    long = evaluate(.10758)
+    assert long["nominal_eligible"] and not long["endpoints"]["minimum"]["eligible"]

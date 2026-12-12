@@ -4949,3 +4949,20 @@ and each specified wall endpoint has its own inverse result. The model
 holds the payload mass and center fixed as the massless rigid probe length
 changes. It includes static bending of the two tubes under gravity.
 Probe flexibility and added probe weight require further input.
+
+#### Choose one probe length for the specified wall endpoints
+
+In the preceding 20 kg, 370 µm example, add
+`--forearm-wall-deviation-m .0035 -.0001 .0001`. The 3.5 mm nominal
+stock permits 112.993 mm at full extension. The 3.4 and 3.6 mm endpoint
+models admit 107.570 and 118.232 mm, respectively. Their intersection with
+the nominal result gives **0 through 107.569848 mm**. The thin endpoint at
+the extended pose governs. A 107.56 mm working point passes all three.
+At 107.58 mm the thin endpoint fails while the nominal wall passes.
+
+Each gauge reports `common_probe_length_interval`. An unbounded feasible
+interval has a null upper limit. If finite lower and upper limits conflict,
+the record identifies both bounds and their stock and pose witnesses.
+An individually infeasible endpoint is recorded separately. The calculation
+covers the nominal gauge and the specified wall endpoints at the sampled
+poses. Intermediate wall thicknesses require separate evaluation.

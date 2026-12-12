@@ -316,6 +316,25 @@ def _probe_length_interval(bending_rows, axis, limit):
                 lower_pose=lower_pose, upper_pose=upper_pose)
 
 
+def _common_probe_length(option):
+    stock = {"nominal":option, **option.get("endpoints", {})}
+    intervals = {name:row["probe_length_interval"] for name,row in stock.items()}
+    empty = {name:row for name,row in intervals.items() if not row["feasible"]}
+    if empty:
+        return dict(feasible=False, minimum_m=None, maximum_m=None, empty_stock=[
+            dict(stock=name, wall_m=stock[name]["wall_m"], interval=row) for name,row in empty.items()])
+    low = max(row["minimum_m"] for row in intervals.values())
+    high = min((row["maximum_m"] for row in intervals.values() if row["maximum_m"] is not None), default=None)
+    compatible = high is None or low <= high
+    result = dict(feasible=compatible, minimum_m=low if compatible else None,
+                  maximum_m=high if compatible else None)
+    for side, field, bound in (("lower","minimum_m",low), ("upper","maximum_m",high)):
+        result[side+"_witnesses"] = [
+            dict(stock=name, wall_m=stock[name]["wall_m"], pose=row[side+"_pose"], bound_m=bound)
+            for name,row in intervals.items() if bound is not None and row[field] == bound and row[side+"_pose"] is not None]
+    return result
+
+
 def startup_torque(pose_rad, joint, acceleration_rad_s2, *, payload_kg=0., payload_com_m=(0.,0.,0.), ratio=None, section_overrides=None, limits_nm=None,
                    acceleration_range_rad_s2=None, rating_reserve=0., motor_ratios=None, rotor_inertia_kg_m2=None,
                    motor_rating_nm=None, motor_speed_check_rad_s=None, transmission=None, running_point=None, output_speed_rad_s=None, speed_range_rad_s=None, additional_poses=None, interior_samples=0, gravity_structure=False,
@@ -632,6 +651,8 @@ def startup_torque(pose_rad, joint, acceleration_rad_s2, *, payload_kg=0., paylo
                 endpoints = {key:assess_wall(wall + offset) for key,offset in (("minimum",low),("maximum",high))}
                 option.update(nominal_eligible=option["eligible"], signed_deviations_m=[low,high],
                               endpoints=endpoints, eligible=option["eligible"] and all(r["eligible"] for r in endpoints.values()))
+            if probe_length_limit is not None:
+                option["common_probe_length_interval"] = _common_probe_length(option)
             options.append(option)
         selected = min((row for row in options if row["eligible"]), key=lambda row:row["forearm_mass_kg"], default=None)
         report["forearm_gauge_selection"] = dict(selected=selected, options=options)

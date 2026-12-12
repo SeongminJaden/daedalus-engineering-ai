@@ -82,6 +82,12 @@ up to 182, 130 and 66 N·m, respectively, met the three-pose torque criterion
 with 10% reserve over the specified elbow speed and acceleration ranges.
 [Load cases, governing poses and replay command](core/assembly/README.md#size-output-ratings-for-20-kg-at-every-named-pose).
 
+A 100 mm rigid probe on the same loaded arm adds a positioning constraint.
+Across nine sampled poses and forearm wall thicknesses of 3.4, 3.5 and
+3.6 mm, peak calculated probe-tip displacement was 364.66 µm at full
+extension with the thinnest wall. The assumed limit was 370 µm.
+[Probe sizing and model assumptions](core/assembly/README.md#size-the-rigid-probe-length).
+
 [Project website](https://SeongminJaden.github.io/daedalus-engineering-ai/) · [한국어 소개](KR.md) · [Physical AI development plan](docs/physical_ai/README.md)
 
 ---
