@@ -75,7 +75,44 @@ def measure(path):
                 bounding_box_splits=splits)
 
 
+def check_axial_span(path):
+    """Measure all local triangle surfaces between the two outer section planes."""
+    from scripts.measure_bin_rim_sweep import clip
+    from scripts.measure_workcell_depth import face_clearance
+
+    record = Path(__file__).resolve().parents[1] / "docs/physical_ai/workcell-web-400-axle-axis-uncertainty.json"
+    saved = json.loads(record.read_text())
+    if hashlib.sha256(path.read_bytes()).hexdigest() != saved["export_sha256"]:
+        raise ValueError("Expected the archived job 400 WEB export")
+    axis = np.array(saved["nominal_axis_xy_m"]) + np.array(saved["translation_xy_mm"]) / 1000
+    low, high = min(STATIONS_Z_M[3:]), max(STATIONS_Z_M[3:])
+    triangles = trimesh.load_scene(path, process=False).to_mesh().triangles
+    lower, upper = triangles.min(axis=1), triangles.max(axis=1)
+    local = triangles[(upper[:,2] >= low) & (lower[:,2] <= high)
+                      & (upper[:,:2] >= axis-.010).all(axis=1) & (lower[:,:2] <= axis+.010).all(axis=1)]
+    polygons = []
+    for tri in local:
+        polygon = clip(clip(tri, 2, low, 1), 2, high, -1)
+        for dim in (0, 1):
+            polygon = clip(clip(polygon, dim, axis[dim]-.010, 1), dim, axis[dim]+.010, -1)
+        if len(polygon):
+            polygons.append(polygon)
+    points = np.vstack(polygons)
+    radii = np.linalg.norm(points[:, :2]-axis, axis=1) * 1000
+    far = radii.argmax()
+    # The existing slab-distance routine expects the axial coordinate in column 1.
+    near = face_clearance(local[:, :, [0,2,1]], axis, low, high, window=.010)
+    margin = min(near["radius_mm"]-5.75, 6.25-radii[far])
+    return dict(export_sha256=saved["export_sha256"], axis_xy_m=axis.tolist(), axial_range_m=[low,high],
+                inner_mm=near["radius_mm"], outer_mm=float(radii[far]), radial_margin_mm=margin,
+                inner_witness_xyz_m=np.asarray(near["witness_xyz_m"])[[0,2,1]].tolist(),
+                outer_witness_xyz_m=points[far].tolist(), clipped_polygons=len(polygons))
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("export", type=Path)
-    print(json.dumps(measure(parser.parse_args().export), indent=2, allow_nan=False))
+    parser.add_argument("--axial-span", action="store_true", help="Replay the archived witness on the continuous central span")
+    args = parser.parse_args()
+    result = check_axial_span(args.export) if args.axial_span else measure(args.export)
+    print(json.dumps(result, indent=2, allow_nan=False))

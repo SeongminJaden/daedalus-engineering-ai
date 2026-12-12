@@ -12,6 +12,7 @@ from physics.dynamics.actuator import reflected_inertia_kg_m2
 from physics.dynamics.equations import mass_matrix
 from .arm import build_arm, starting_sections
 from .payload import _parse_sections, _section_changes
+from .wall_sizing import minimum_holding_rating
 
 
 def _rated_interval(names, bias, slopes, ratings, unit, *, nonnegative=False):
@@ -51,7 +52,26 @@ def _acceleration_interval(names, gravity, inertia_column, ratings):
     return result
 
 
-def startup_torque(pose_rad, joint, acceleration_rad_s2, *, payload_kg=0., payload_com_m=(0.,0.,0.), ratio=None, section_overrides=None, limits_nm=None):
+def _size_output_ratings(names, gravity, column, acceleration_range, reserve, ratings):
+    rows = {}
+    for i, name in enumerate(names):
+        g, c = Fraction(gravity[i]), Fraction(column[i])
+        torques = {float(a):g+c*Fraction(a) for a in acceleration_range}
+        governing = max(torques, key=lambda a:abs(torques[a]))
+        demand = abs(torques[governing])
+        required = minimum_holding_rating(demand, reserve)
+        rating = None if ratings is None else float(ratings[i])
+        rows[name] = dict(minimum_rating_nm=required, peak_nm=float(demand),
+                          governing_accelerations_rad_s2=[a for a,t in torques.items() if abs(t) == demand],
+                          signed_endpoint_torques_nm=[float(torques[float(a)]) for a in acceleration_range],
+                          current_rating_nm=rating, upgrade_nm=None if rating is None else max(0.,required-rating),
+                          passes=None if rating is None else rating >= required)
+    return dict(acceleration_range_rad_s2=list(acceleration_range), reserve_fraction=reserve, joints=rows,
+                current_ratings_pass=None if ratings is None else all(row["passes"] for row in rows.values()))
+
+
+def startup_torque(pose_rad, joint, acceleration_rad_s2, *, payload_kg=0., payload_com_m=(0.,0.,0.), ratio=None, section_overrides=None, limits_nm=None,
+                   acceleration_range_rad_s2=None, rating_reserve=0.):
     sections = starting_sections()
     arm = build_arm(sections)
     names = [j.name for j in arm.actuated_joints()]
@@ -68,6 +88,12 @@ def startup_torque(pose_rad, joint, acceleration_rad_s2, *, payload_kg=0., paylo
     ratings = None if limits_nm is None else np.asarray(limits_nm, dtype=float)
     if ratings is not None and (ratings.shape != (len(names),) or not np.isfinite(ratings).all() or (ratings < 0).any()):
         raise ValueError("Supply six finite nonnegative joint output limits in N m")
+    if acceleration_range_rad_s2 is not None:
+        span = np.asarray(acceleration_range_rad_s2, dtype=float)
+        if span.shape != (2,) or not np.isfinite(span).all() or span[0] > span[1]:
+            raise ValueError("Expected two finite acceleration endpoints in ascending order")
+    if not math.isfinite(rating_reserve) or not 0 <= rating_reserve < 1 or (rating_reserve and acceleration_range_rad_s2 is None):
+        raise ValueError("Rating reserve must be in [0,1) and needs an acceleration range")
     axis = names.index(joint)
     density = get_material(arm.material_id).density_kg_m3
 
@@ -99,6 +125,8 @@ def startup_torque(pose_rad, joint, acceleration_rad_s2, *, payload_kg=0., paylo
             mass_span["requested_passes"] = bool(mass_span["feasible"] and low_mass <= payload_kg
                                                  and (high_mass is None or payload_kg <= high_mass))
             result["payload_interval"] = mass_span
+        if acceleration_range_rad_s2 is not None:
+            result["output_rating_sizing"] = _size_output_ratings(names, gravity, column, span, rating_reserve, ratings)
         if ratio is not None:
             result["motor_reflected_load_inertia_kg_m2"] = reflected_inertia_kg_m2(float(column[axis]),ratio)
         return result
@@ -127,11 +155,15 @@ if __name__ == "__main__":
                         help="Point payload center relative to the rigid tool frame in metres")
     parser.add_argument("--ratio", type=float, help="Ideal motor-to-joint reduction magnitude on the accelerating axis")
     parser.add_argument("--limits-nm", nargs=6, type=float, help="Symmetric joint output ratings, J1 through J6")
+    parser.add_argument("--size-acceleration-range", type=float, nargs=2, metavar=("MIN","MAX"),
+                        help="Size symmetric joint output ratings over this signed interval in rad/s²")
+    parser.add_argument("--rating-reserve", type=float, default=0., help="Fraction of rated torque to leave unused")
     parser.add_argument("--compare-section", nargs=4, action="append", metavar=("LINK","HEIGHT_M","WIDTH_M","WALL_M"))
     args = parser.parse_args()
     try:
         print(json.dumps(startup_torque(args.pose_rad, args.joint, args.acceleration_rad_s2,
-                         payload_kg=args.payload_kg, payload_com_m=args.payload_com_m, ratio=args.ratio, limits_nm=args.limits_nm, section_overrides=_parse_sections(args.compare_section)),
+                         payload_kg=args.payload_kg, payload_com_m=args.payload_com_m, ratio=args.ratio,
+                         acceleration_range_rad_s2=args.size_acceleration_range, rating_reserve=args.rating_reserve, limits_nm=args.limits_nm, section_overrides=_parse_sections(args.compare_section)),
                          indent=2, allow_nan=False))
     except (ValueError, OverflowError) as exc:
         parser.error(str(exc))

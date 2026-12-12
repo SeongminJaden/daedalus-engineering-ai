@@ -4469,3 +4469,25 @@ torque. For example, use `--pose-rad 0 0 0 0 0 0 --payload-com-m -.8 0 0
 For the reference tubes, the signed shoulder torque passes through its
 +2 and −2 N·m limits at **1.104875 kg** and **3.533682 kg**, respectively.
 A joint with mass-independent excessive torque excludes the full range.
+
+#### Size joint output ratings for an acceleration interval
+
+Append `--size-acceleration-range -4 4 --rating-reserve .10` to the bent,
+20 kg eccentric startup command above. For each axis the largest magnitude
+of its affine output torque occurs at an endpoint. The required symmetric
+rating is that magnitude divided by 0.90, rounded upward. The independently
+reported single-acceleration and payload intervals use the supplied ratings.
+
+| Axis requiring an upgrade, 3 mm forearm | Current rating | Minimum rating (N·m, rounded up) | Increase (N·m, rounded up) |
+| --- | ---: | ---: | ---: |
+| Shoulder | 141 N·m | 164.036 | 23.036 |
+| Elbow | 95 N·m | 119.160 | 24.160 |
+| Wrist pitch | 50 N·m | 61.296 | 11.296 |
+
+All three are governed by +4 rad/s² at this pose. Even though only the elbow
+accelerates, the wrist drive must counter both gravity and the inertial
+reaction. Replaying with `--limits-nm 30 164.036 119.160 20 61.296 20`
+qualifies all six axes with 10% unused rated torque throughout −4 to +4 rad/s².
+The `candidate.output_rating_sizing` record includes both signed endpoint
+torques and any tied governing endpoints. This is output-side sizing for a
+single instantaneous pose; continuous duty and motor speed are separate checks.

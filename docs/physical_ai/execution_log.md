@@ -7812,3 +7812,18 @@ axis. Rectangle subdivision bounded the best possible reserve above by
 all three sections. The guide and dashboard still showed 13 New reports,
 no replies and 43 credits. No new job was submitted.
 [Axis uncertainty bounds](pai-2-compression.md#how-precisely-must-the-recovered-axle-axis-be-placed).
+
+### 2026-12-12 · output ratings for eccentric startup and continuous axle radial bounds
+
+At the bent 20 kg eccentric startup with a 3 mm forearm, retaining 10%
+unused torque throughout −4 to +4 rad/s² required upgrading the shoulder
+to 164.036 N·m, elbow to 119.160 N·m and wrist pitch to 61.296 N·m
+(rounded upward). Six-axis replay with these illustrative ratings passed.
+Eight startup tests passed. [Reproduction](../../core/assembly/README.md#size-joint-output-ratings-for-an-acceleration-interval).
+
+Clipping the actual job 400 triangles throughout the central 3 mm of the
+negative-Z roller-23 pin retained the 3.270 µm positioning allowance at
+the archived axis. Both radial extrema occurred at end sections. A separate
+31-section replay reproduced both values within 0.00000001 mm. The guide
+and issue dashboard were checked: 13 New reports, no replies, 43 credits.
+[Continuous-span measurements](pai-2-compression.md#radial-limits-between-the-three-axle-stations).

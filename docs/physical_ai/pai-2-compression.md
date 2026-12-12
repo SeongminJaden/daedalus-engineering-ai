@@ -293,6 +293,25 @@ The calculation uses only the three archived sections and rigid translation.
 Run `python -m scripts.measure_axle_axis_reserve artifacts/beta/complex-workcell-001/workcell_glb.low.glb`
 for the [witness, limits and input digest](workcell-web-400-axle-axis-uncertainty.json).
 
+### Radial limits between the three axle stations
+
+At the saved roller-23 axis we clipped each local export triangle to the
+central 3 mm of the negative-Z pin and a 20 × 20 mm square centered on
+that axis. Minimum radius is the shortest projected distance to a clipped
+triangle. Maximum radius occurs at a clipped polygon vertex. This checks
+the local surfaces throughout the slab, including material between stations.
+
+The 34 clipped polygons spanned radii of **5.753270 to 6.246730 mm**.
+The inner witness lies at Z = −401 mm and the outer at −404 mm. Thus
+intermediate surfaces preserve the **3.270 µm** placement allowance at
+the saved axis. An independent replay of 31 transverse sections recovered
+both extrema. Because the continuous slab includes the original three
+sections, their 3.353 µm upper bound still applies. These are radial
+surface bounds over the central span; the two end interfaces lie outside it.
+
+Append `--axial-span` to the preceding command for the [continuous radial
+bounds and both world-coordinate witnesses](workcell-web-400-axle-continuous.json).
+
 ### Three-dimensional cable spacing, including the terminal ends
 
 The eight named cable meshes in job 400 remain ordered along Z. For each

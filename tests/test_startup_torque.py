@@ -133,3 +133,30 @@ def test_offset_payload_can_restore_startup_feasibility_above_positive_lower_mas
     assert free["feasible"] and free["minimum_kg"] == 0 and free["maximum_kg"] is None
     negative = _rated_interval(["a"],[3.],[1.],[2.],"kg",nonnegative=True)
     assert not negative["feasible"] and negative["maximum_kg"] is None
+
+
+def test_sized_output_ratings_cover_signed_range_with_reserve_and_reject_undersized_axis():
+    import math
+    from fractions import Fraction
+
+    pose = [0,.5,-1,.2,.5,.3]
+    opts = dict(payload_kg=20., payload_com_m=(.08,.04,.02), section_overrides={"forearm":Section(.07,.05,.003)})
+    ratings = [30.,141.,95.,20.,50.,20.]
+    def sizing(limits):
+        return startup_torque(pose,"j3_elbow",4.,**opts,limits_nm=limits,acceleration_range_rad_s2=(-4.,4.),
+                              rating_reserve=.1)["candidate"]["output_rating_sizing"]
+    report = sizing(ratings)
+    assert {j for j,r in report["joints"].items() if not r["passes"]} == {"j2_shoulder","j3_elbow","j5_wrist_pitch"}
+    rounded = [max(old,r["minimum_rating_nm"]) for old,r in zip(ratings,report["joints"].values())]
+    assert sizing(rounded)["current_ratings_pass"]
+    rounded[2] = math.nextafter(rounded[2],0.)
+    assert not sizing(rounded)["joints"]["j3_elbow"]["passes"]
+    for index, alpha in enumerate((-4.,4.)):
+        direct = startup_torque(pose,"j3_elbow",alpha,**opts)["candidate"]["joints"]
+        for name,r in report["joints"].items():
+            signed = direct[name]["required_output_nm"]
+            assert r["signed_endpoint_torques_nm"][index] == pytest.approx(signed)
+            assert abs(signed) <= float(Fraction(r["minimum_rating_nm"])*(1-Fraction(.1))) + 1e-12
+    assert report["joints"]["j1_base_yaw"]["governing_accelerations_rad_s2"] == [-4.,4.]
+    with pytest.raises(ValueError, match="ascending"):
+        startup_torque(pose,"j3_elbow",4.,acceleration_range_rad_s2=[2.,-2.])
