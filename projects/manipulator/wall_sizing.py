@@ -520,7 +520,7 @@ def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, 
                  root_tension_limit_pa=None, root_compression_limit_pa=None,
                  buckling_k_factors=None, buckling_min_factor=None, buckling_model="euler",
                  column_compressive_yield_pa=None, plate_buckling_k=None, plate_proportional_limit_pa=None, plate_min_factor=1.,
-                 include_joint_requirements=False, report_holding_torques=False, required_reserve_kg=0., link_mass_budget_kg=None,
+                 include_joint_requirements=False, report_holding_torques=False, report_root_corners=False, required_reserve_kg=0., link_mass_budget_kg=None,
                  selection_objective="min-mass", min_stress_displacement_headroom=0., compare_frontier_torques=False,
                  holding_rating_reserve=None, holding_rating_candidates=None, shared_rating_joints=None,
                  elastic_play_spans=None, elastic_play_limit_m=None, elastic_play_capacity=False, service_payload_range_kg=None):
@@ -698,6 +698,8 @@ def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, 
             strain = design["tool_with_beam_axial_strain"]
             row.update(peak_beam_axial_displacement_m=strain["peak_m"], beam_axial_pose=strain["peak_pose"],
                        beam_axial_passes=strain["passes"], passes=row["passes"] and strain["passes"])
+        if report_root_corners and normal_limits:
+            row["root_corner_stresses_pa"] = design["root_corner_stresses_pa"]
         for mode, limit in normal_limits.items():
             sign = 1 if mode == "tension" else -1
             value, name, link, corner = max(

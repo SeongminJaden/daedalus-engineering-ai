@@ -7473,3 +7473,18 @@ made compression govern for both link stocks. Compression utilization
 was 92.308% for the 3/3 mm upper-arm root and 89.233% for the 4/3 mm
 forearm root. The report retains the load, pose, corner and signed stress.
 Two focused regressions passed. [Directional stress example](../../core/assembly/README.md#select-stock-for-a-specified-gearbox-manufacturing-allowance).
+
+### 2026-12-12 · second-view verification of a false tray position
+
+A 5° camera rotation ranked the true tray first on both meshes for
+20 and 80 mm foreground widths. Summing the two view scores still favored
+the wrong tray. At 2° the 80 mm strip preserved the exact false match.
+No new service job or report was needed. The guide and issue dashboard
+were checked; 13 New reports had no replies and 43 credits remained.
+[Camera and obstacle controls](pai-2-compression.md#reobserving-the-exact-alias-at-a-second-camera-yaw).
+
+Across the 10–25 kg service range, the 25 kg endpoint governed
+compression and no sampled corner changed sign. With an opposing
+−450 mm load offset over 0–5 kg, the 3/3 mm stock exhibited 16
+corner cases with a sign reversal. The largest swing crossed zero at
+3.311118 kg. [Load case and corner witness](../../core/assembly/README.md#select-stock-for-a-specified-gearbox-manufacturing-allowance).

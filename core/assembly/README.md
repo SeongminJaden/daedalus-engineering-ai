@@ -4014,3 +4014,21 @@ of compressive headroom at the forearm. Each signed mode has its own worst
 witness and uses its supplied allowable. The symmetric root stress ceiling
 continues to apply independently. A zero allowable with positive demand
 returns a failed check with null utilization.
+
+The stroke motor report also includes `service_directional_root_stress`.
+It compares both service masses at each stroke center, sampled joint pose
+and wall endpoint. At a fixed configuration each root corner's signed
+stress is affine in payload mass, so its tensile and compressive extrema
+occur at the endpoints. The 10–25 kg example above has no reversing
+corner cases; the 25 kg endpoint governs compression for both stock pairs.
+
+For an offset load whose moment opposes the forearm's own weight, change
+`--scenario centered 0 0 0` to `--scenario centered -.45 0 0` and use
+`--service-payload-range-kg 0 5 --target-kg 5` with the same directional
+allowables. For the 3/3 mm pair, 16 sampled corner cases change sign.
+At the start of the stroke, the extended forearm's −y/−z root corner,
+with its 2.9 mm undersize wall, goes from **−0.107613 MPa** at zero payload
+to **+0.054890 MPa** at 5 kg. The zero crossing is **3.311118 kg**.
+`largest_reversal` gives one maximum-swing witness. The count distinguishes
+wall and stroke endpoints; a corner reaching zero without changing sign
+does not count as a reversal.

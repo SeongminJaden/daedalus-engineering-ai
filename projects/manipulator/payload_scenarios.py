@@ -333,6 +333,43 @@ def _directional_root_stress(rows, centers, mass, options):
         return dict(modes=modes, governing_modes=[mode for mode, ratio in ratios.items() if ratio == max(ratios.values())])
 
 
+def _service_directional_root(cases, masses, limits):
+    measured = {}
+    reversal_count = 0
+    largest = None
+    for name, case in cases.items():
+        for endpoint, low in case["target_endpoints"].items():
+            high = case["reserve_endpoints"][endpoint]
+            location = dict(scenario=name, payload_com_m=case["payload_com_m"], endpoint=endpoint,
+                            upper_wall_m=low["upper_wall_m"], forearm_wall_m=low["forearm_wall_m"])
+            for pose, links in low["root_corner_stresses_pa"].items():
+                for link, corners in links.items():
+                    for corner, a in corners.items():
+                        b = high["root_corner_stresses_pa"][pose][link][corner]
+                        if min(a,b) < 0 < max(a,b):
+                            reversal_count += 1
+                            if largest is None or abs(b-a) > largest["swing_pa"]:
+                                fraction = abs(a) / (abs(a) + abs(b))
+                                largest = dict(**location, pose=pose, link=link, corner=corner,
+                                    lower_signed_pa=a, upper_signed_pa=b, swing_pa=abs(b-a),
+                                    zero_payload_kg=masses[0]+fraction*(masses[1]-masses[0]))
+            for mode in limits:
+                field = "root_normal_"+mode
+                for mass, point in zip(masses, (low, high)):
+                    peak = point[field]
+                    if mode not in measured or peak["demand_pa"] > measured[mode]["demand_pa"]:
+                        measured[mode] = dict(**peak, **location, payload_kg=mass)
+    scores = {}
+    for mode, peak in measured.items():
+        demand, limit = peak["demand_pa"], limits[mode]
+        score = demand/limit if limit else (math.inf if demand else 0.)
+        scores[mode] = score
+        peak.update(limit_pa=limit, utilization=score if math.isfinite(score) else None)
+    return dict(payload_range_kg=list(masses), modes=measured,
+                governing_modes=[mode for mode in scores if scores[mode] == max(scores.values())],
+                reversing_corner_cases=reversal_count, largest_reversal=largest)
+
+
 def _stroke_play_interval(stock, options, start, end, replacements, *, upper_budget=False):
     spans = dict(options["elastic_play_spans"]) | replacements
     adjusted = options | {"elastic_play_spans":list(spans.items())}
@@ -408,6 +445,8 @@ def _size_assembly_play(stock, options, start, end, spans, axes, ceiling, actual
 
 def _stroke_motor_screen(stock, options, start, end, drives, ratings, speeds, catalogs, parts, part_ratings, part_play, assembly, play_allowances, size_play, holding_headroom, speed_headroom):
     low, high = options["service_payload_range_kg"]
+    directional_limits = {mode:options[f"root_{mode}_limit_pa"] for mode in ("tension", "compression")
+                          if options.get(f"root_{mode}_limit_pa") is not None}
     gauges = dict(upper_walls_m=[stock["upper_wall_m"]], forearm_walls_m=[stock["forearm_wall_m"]])
     cases = {}
     for name, center in (("stroke_start", start), ("stroke_end", end)):
@@ -415,12 +454,14 @@ def _stroke_motor_screen(stock, options, start, end, drives, ratings, speeds, ca
         for load, mass in (("target",low), ("reserve",high)):
             # Use both service masses exactly, independently of the design target and reserve.
             report = select_walls(**(options | gauges | dict(target_kg=mass, required_reserve_kg=0.,
-                    report_holding_torques=True)), payload_com_m=center)
+                    report_holding_torques=True, report_root_corners=bool(directional_limits))), payload_com_m=center)
             case[load+"_endpoints"] = _scenario_case(report["candidates"][0], center)["target_endpoints"]
         cases[name] = case
     scope = dict(report, target_kg=low, reserve_case_payload_kg=high)
     outputs = _joint_envelope(cases, scope, load_labels={"target":"service_min","reserve":"service_max"})
     motors = _motor_envelope(outputs, drives, ratings)
+    if directional_limits:
+        motors["service_directional_root_stress"] = _service_directional_root(cases, (low, high), directional_limits)
     for joint, catalog in catalogs.items():
         required = outputs["joints"][joint]["required_nm"]
         lower = _minimum_reduction(required, ratings[joint], drives[joint][1])

@@ -2253,3 +2253,29 @@ frequency of this failure in a physical cell.
 
 Run `python -m scripts.replay_workcell_foreground_spoke artifacts/beta/complex-workcell-001 docs/physical_ai`
 for the [scores and shortest counterexamples](workcell-web-400-foreground-spoke.json).
+
+### Reobserving the exact alias at a second camera yaw
+
+We held the camera above tray 1 and rotated its four sampling spokes
+by a known angle. A stationary rectangular foreground strip occupied
+412.5–602.5 mm along the original spoke 1. Both tested widths reproduced
+the original 38 altered samples and the exact tray 2 match at 98°.
+Each subsequent view used fresh rays and source templates at its new yaw.
+
+| Rotation | Strip width | Changed rays | Second-view errors, true / wrong tray | Two-view sum, true / wrong tray |
+| ---: | ---: | ---: | ---: | ---: |
+| 2° | 20 mm | 0 | 0 / 37 | 38 / 37 |
+| 2° | 80 mm | 37 | 37 / 0 | 75 / 0 |
+| 5° | 20 mm | 0 | 0 / 36 | 38 / 36 |
+| 5° | 80 mm | 7 | 7 / 29 | 45 / 29 |
+
+At 5° the new view alone ranked the correct tray first for both widths.
+Summing the two views' mismatch counts still ranked the wrong tray
+first among all 16 poses. With the 80 mm strip at 2°, even an exact-match
+requirement on both views accepted the wrong tray. Disagreement between
+the two winners could veto the original pose in three of the four rotated
+cases. The source and WEB export gave identical scores under this ideal
+foreground model. These trials use the commanded rotation as known input.
+
+Run `python -m scripts.replay_workcell_second_view artifacts/beta/complex-workcell-001 docs/physical_ai`
+for the [per-view and joint rankings](workcell-web-400-second-view.json).

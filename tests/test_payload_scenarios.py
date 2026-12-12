@@ -885,6 +885,10 @@ def test_required_common_additional_play_selects_lightest_qualified_stock():
                 peak = max(point["peak_root_stress_pa"] for point in roots.values())
                 assert stress["demand_pa"] == pytest.approx(peak)
                 assert stress["headroom_pa"] == pytest.approx(30e6 - peak)
+                service = stock["required_com_travel"]["motor_holding"]["service_directional_root_stress"]
+                assert service["governing_modes"] == ["compression"]
+                assert service["modes"]["compression"]["payload_kg"] == 25.
+                assert service["reversing_corner_cases"] == 0 and service["largest_reversal"] is None
                 directional = interval["requested_upper_directional_root_stress"]
                 assert directional["governing_modes"] == ["compression"]
                 for mode, limit in (("compression", 10e6), ("tension", 15e6)):
@@ -911,3 +915,27 @@ def test_zero_directional_allowable_reports_unbounded_utilization_and_ties():
     result = _directional_root_stress({"start":row}, {"start":[0,0,0]}, 25., limits)
     assert set(result["governing_modes"]) == {"tension", "compression"}
     assert all(side["utilization"] is None and not side["passes"] for side in result["modes"].values())
+
+
+def test_service_stress_reversal_matches_forward_stress_at_interpolated_zero():
+    from projects.manipulator.payload_scenarios import _service_directional_root
+
+    def forward(mass, offset=-.45):
+        return select_walls([.003], [.0029], 30e6, .0008, [300]*6, target_kg=mass,
+                waypoints={"extended":[0]*6}, payload_com_m=(offset,0,0),
+                root_tension_limit_pa=15e6, root_compression_limit_pa=10e6,
+                report_root_corners=True)["candidates"][0]
+
+    case = dict(payload_com_m=[-.45,0,0], target_endpoints={"nominal":forward(0.)},
+                reserve_endpoints={"nominal":forward(5.)})
+    result = _service_directional_root({"stroke_start":case}, (0.,5.), {"tension":15e6, "compression":10e6})
+    witness = result["largest_reversal"]
+    assert result["reversing_corner_cases"] == 4
+    assert witness["lower_signed_pa"] < 0 < witness["upper_signed_pa"]
+    assert witness["zero_payload_kg"] == pytest.approx(3.3111183624)
+    replay = forward(witness["zero_payload_kg"])["root_corner_stresses_pa"]
+    assert replay[witness["pose"]][witness["link"]][witness["corner"]] == pytest.approx(0., abs=1e-8)
+    opposed = dict(payload_com_m=[-.8,0,0], target_endpoints={"nominal":forward(0., -.8)},
+                   reserve_endpoints={"nominal":forward(.1, -.8)})
+    low_governs = _service_directional_root({"stroke_start":opposed}, (0.,.1), {"compression":10e6})
+    assert low_governs["modes"]["compression"]["payload_kg"] == 0.
