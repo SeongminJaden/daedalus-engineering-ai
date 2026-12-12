@@ -578,8 +578,33 @@ def test_forearm_contact_fails_even_with_zero_required_gap(monkeypatch):
     from projects.manipulator import payload, wall_export
     contact = dict(links=["forearm","base_column"],distance_m=0.,status="overlap",overlap_volume_m3=1e-8)
     monkeypatch.setattr(wall_export,"sampled_stock_gaps",lambda *args:dict(
-        forearm_minimum=dict(pose="extended",**contact),poses={"extended":{"contact_or_overlap":[contact]}}))
+        forearm_minimum=dict(pose="extended",**contact),poses={"extended":{"forearm_minimum":contact,"contact_or_overlap":[contact]}}))
     catalog = payload.screen([1000]*6,1.,1.,waypoints={"extended":[0]*6},tcp_bending_limit=[0,0,0,1.],
                              forearm_stress_limit_pa=1e10,forearm_walls_m=[.0035],
                              min_forearm_gap_m=0.)["static_forearm_gauge_selection"]
     assert catalog["selected"] is None and catalog["options"][0]["forearm_clearance"]["contacts"][0]["status"] == "overlap"
+
+
+def test_pose_gap_overrides_bind_by_margin_and_keep_all_structural_samples(monkeypatch):
+    from projects.manipulator import payload, wall_export
+    seen = []
+    def gaps(arm,poses,density):
+        seen.append(tuple(poses))
+        return dict(poses={pose:dict(forearm_minimum=dict(links=["forearm","base_column"],distance_m=gap),
+                                    contact_or_overlap=[]) for pose,gap in zip(poses,[.070,.082])})
+    monkeypatch.setattr(wall_export,"sampled_stock_gaps",gaps)
+    def study(entries,global_gap):
+        return payload.screen([1000]*6,1.,1.,waypoints={"first":[0]*6,"second":[0,.1,0,0,0,0]},
+                              tcp_bending_limit=[0,0,0,1.],forearm_stress_limit_pa=1e10,forearm_walls_m=[.0035],
+                              min_forearm_gap_m=global_gap,pose_forearm_gaps=entries)
+    result = study([("second",.081),("first",.010)],.065)
+    check = result["static_forearm_gauge_selection"]["selected"]["forearm_clearance"]
+    assert seen[-1] == ("first","second") and result["sample_count"] == 2
+    assert check["governing"]["pose"] == "second" and check["headroom_m"] == pytest.approx(.001)
+    assert check["poses"]["first"]["required_m"] == .065
+    assert study([("second",.083)],.065)["static_forearm_gauge_selection"]["selected"] is None
+    only = study([("first",.06)],None)
+    assert only["sample_count"] == 2 and list(only["static_forearm_gauge_selection"]["selected"]["forearm_clearance"]["poses"]) == ["first"]
+    for invalid in ([("other",0.)],[("first",.01),("first",.02)],[("first",-1.)]):
+        with pytest.raises(ValueError,match="distinct sampled pose"):
+            study(invalid,.065)

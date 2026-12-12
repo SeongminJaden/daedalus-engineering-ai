@@ -5188,3 +5188,24 @@ The 75 × 44 mm option is the lightest satisfying the gap. Raising the
 requirement to 81 mm leaves no selection. This is a pose-specific fit
 decision. In the original nine-pose study the folded forearm gap is
 66.005 mm for both the original reference and 80 × 38 mm profiles.
+
+#### Reserve extra clearance at a named configuration
+
+Return to the **nine-configuration** loaded profile comparison (three
+interior samples per segment and the 3.5 mm nominal wall with ±0.1 mm
+endpoints). Add `--min-forearm-gap-m .065 --pose-forearm-gap extended .079`.
+All nine poses receive the same structural checks. The clearance requirement
+is 79 mm at full extension and 65 mm at the other eight poses. A pose entry
+cannot relax a larger global requirement. Without a global requirement,
+only the named poses receive clearance acceptance criteria.
+
+The 75 × 44 mm section is the lightest eligible option (346.357 g nominal).
+At extension it has 80.053 mm of clearance, or 1.053 mm of headroom.
+At the folded pose the forearm and wrist pitch body are 66.005 mm apart.
+This gives the smallest margin, **1.005 mm** above the 65 mm requirement. Both specified wall
+endpoints also pass. The 80 × 38 mm option fails at full extension, where
+77.957 mm leaves a 1.043 mm shortfall. The 70 × 50 mm nominal section
+passes clearance but its specified wall endpoints fail structural or holding
+requirements. Each clearance result records the applicable requirement,
+gap and margin per assessed pose. CAD contact or overlap at any assessed
+pose fails independently of the requested distance.

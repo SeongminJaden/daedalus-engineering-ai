@@ -8319,3 +8319,16 @@ separate. [Selection procedure](../../core/assembly/README.md#require-clearance-
 
 The WEB dashboard listed 13 New reports without replies and 43 credits.
 No additional job was submitted.
+
+### 2026-12-13 · Pose-specific forearm clearance requirements
+
+With a 65 mm global clearance and 79 mm at extension, 75 × 44 mm was
+the lightest passing profile among three candidates at 346.357 g nominal.
+It passed across nine static configurations at the nominal 3.5 mm wall
+and both specified ±0.1 mm endpoints. A separate nominal STEP replay
+found 1.005102 mm of headroom at the folded pose and 1.053477 mm at
+extension. The 80 × 38 mm profile failed the extension clearance.
+[Inputs, comparisons and scope](../../core/assembly/README.md#reserve-extra-clearance-at-a-named-configuration).
+
+The WEB dashboard showed 13 New reports without replies and 43 credits.
+No new job was submitted.
