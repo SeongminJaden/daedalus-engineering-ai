@@ -1306,3 +1306,24 @@ def test_elastic_gear_play_budget_selects_thicker_stock_and_records_failure():
     witness = reserve["selected"]["governing_elastic_backlash"]
     assert (witness["payload_kg"],witness["endpoint"],witness["pose"]) == (21., "both_reduced","extended")
     assert reserve["selected"]["reserve_case"]["endpoints"]["both_reduced"]["elastic_backlash_budget"]["peak_bound_m"] == witness["bound_m"]
+
+
+def test_static_payload_capacity_with_play_replays_both_reduced_walls():
+    opts = dict(upper_walls_m=[.002],forearm_walls_m=[.002],waypoints={"extended":[0]*6},
+                stress_limit_pa=30e6,tool_limit_m=.0008,limits_nm=[300]*6,
+                elastic_play_spans=[("j2_shoulder",.001)],elastic_play_limit_m=.0008)
+    row = select_walls(**opts,target_kg=20.,wall_undersize_m=[.0001,.0001],
+                       elastic_play_capacity=True)["candidates"][0]
+    capacity = row["wall_endpoint_elastic_play_payload_interval"]
+    hi = capacity["max_payload_kg"]
+    assert hi == pytest.approx(22.1630986924) and capacity["min_payload_kg"] == 0
+    assert capacity["upper_witness"]["endpoint"] == "both_reduced"
+    assert capacity["upper_witness"]["constraint"] == "elastic_backlash"
+    actual = dict(opts,upper_walls_m=[.0019],forearm_walls_m=[.0019])
+    def displacement(kg):
+        return select_walls(**actual,target_kg=kg)["candidates"][0]["elastic_backlash_budget"]["peak_bound_m"]
+    assert displacement(hi) == pytest.approx(.0008,abs=1e-15)
+    assert displacement(hi-1e-4) < .0008 < displacement(hi+1e-4)
+    blocked = select_walls(**(opts | {"elastic_play_limit_m":.0002}),target_kg=0.,elastic_play_capacity=True)
+    empty = blocked["candidates"][0]["wall_endpoint_elastic_play_payload_interval"]
+    assert not empty["feasible"] and empty["infeasible_witness"]["pose"] == "extended"

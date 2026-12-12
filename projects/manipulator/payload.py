@@ -133,7 +133,7 @@ def _elastic_play_budget(response, play, limit):
 def screen(limits_nm, target_kg=SPEC.payload_kg, margin=SPEC.torque_margin, *,
            tool_mass_kg=0.0, tool_com_m=(0.0, 0.0, 0.0), payload_com_m=(0., 0., 0.),
            waypoints=None, interior_samples=0, section_overrides=None, joint_stiffness_nm_rad=None,
-           tool_displacement_limit_m=None, report_tube_torsion=False, candidate_capacity_check=None, candidate_root_stress_limit_pa=None,
+           tool_displacement_limit_m=None, report_tube_torsion=False, candidate_capacity_check=None, candidate_root_stress_limit_pa=None, candidate_play_capacity=None,
            root_normal_limits=None, report_holding_torques=False, elastic_play_spans=None, elastic_play_limit_m=None, beam_axial_limit_m=None, beam_axial_capacity=False, beam_axial_stress_limit_pa=None, beam_axial_shear_limit_pa=None, beam_axial_von_mises_limit_pa=None, report_column_loads=False, report_plate_loads=False):
     """Screen the reference arm and optionally one combination of link sections.
 
@@ -253,6 +253,17 @@ def screen(limits_nm, target_kg=SPEC.payload_kg, margin=SPEC.torque_margin, *,
                 record["root_stress_combined_interval"] = root_stress_payload_interval(
                     record["combined_payload_interval"], unloaded["root_corner_stresses_pa"],
                     unit["root_corner_stresses_pa"], candidate_root_stress_limit_pa, **(root_normal_limits or {}))
+            if candidate_play_capacity is not None:
+                play_bounds, shared_limit = candidate_play_capacity
+                span = combined_payload_interval(envelope, unloaded[model]["poses"], unit[model]["poses"], tolerance,
+                                                 play_bounds_m=play_bounds, shared_limit_m=shared_limit)
+                span = root_stress_payload_interval(span, unloaded["root_corner_stresses_pa"],
+                        unit["root_corner_stresses_pa"], candidate_root_stress_limit_pa, **(root_normal_limits or {}))
+                for side,joint,pose in (("min",envelope.min_limiting_joint,envelope.min_limiting_pose),
+                                        ("max",envelope.limiting_joint,envelope.limiting_pose)):
+                    if span.get(side+"_constraint") == "torque":
+                        span[side+"_joint"], span[side+"_pose"] = joint, pose
+                record["elastic_play_payload_interval"] = span
         return record
 
     analysis = "static gravity at two poses" if len(poses) == 2 else "static gravity at sampled poses"

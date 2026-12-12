@@ -54,7 +54,7 @@ def _line_sphere_interval(b, j, radius):
     return near / size, far / size
 
 
-def combined_payload_interval(envelope, unloaded, unit_load, limit_m):
+def combined_payload_interval(envelope, unloaded, unit_load, limit_m, *, play_bounds_m=None, shared_limit_m=None):
     """Intersect the torque envelope with signed displacement bounds on payload mass."""
     if not math.isfinite(limit_m) or limit_m < 0:
         raise ValueError("Expected a finite nonnegative tool displacement limit in metres")
@@ -68,15 +68,22 @@ def combined_payload_interval(envelope, unloaded, unit_load, limit_m):
     if not envelope.feasible:
         return dict(**empty, reason="empty torque interval")
     for pose, row in unloaded.items():
+        radius, constraint = limit_m, "displacement"
+        if play_bounds_m is not None:
+            remaining = shared_limit_m - play_bounds_m[pose]
+            if remaining < 0:
+                return dict(**empty, reason="gear play bound alone exceeds shared allowance", pose=pose)
+            if remaining <= radius:
+                radius, constraint = remaining, "elastic_backlash"
         interval = _line_sphere_interval(np.asarray(row["total_world_m"]),
-                                         np.asarray(unit_load[pose]["total_world_m"]), limit_m)
+                                         np.asarray(unit_load[pose]["total_world_m"]), radius)
         if interval is None:
             return dict(**empty, reason="displacement line misses tolerance sphere", pose=pose)
         near, far = interval
         if near > lower:
-            lower, low_constraint, low_pose = near, "displacement", pose
+            lower, low_constraint, low_pose = near, constraint, pose
         if math.isfinite(far) and (upper is None or far < upper):
-            upper, high_constraint, high_pose = far, "displacement", pose
+            upper, high_constraint, high_pose = far, constraint, pose
         if upper is not None and upper < lower:
             return dict(**empty, reason="payload intervals do not overlap", pose=pose)
     return dict(feasible=True, min_payload_kg=lower, max_payload_kg=upper,

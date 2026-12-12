@@ -3441,3 +3441,28 @@ a modeled exceedance. The combined check uses the selected displacement
 model, including joint compliance or tube torsion when requested, and the
 nominal-pose superposition assumptions above. It qualifies the specified
 load cases; inverse payload intervals retain their documented criteria.
+
+#### Payload interval with a shared error allowance
+
+Add `--elastic-play-capacity` to the wall selector to find the intersection
+of the sampled joint torque, root normal stress, elastic displacement and
+shared elastic-plus-backlash bounds over all nonnegative payload masses.
+For example, run the preceding extended-arm command with just the 2 mm
+stock pair and replace the six joint limits with 300 N·m each. Add
+`--wall-undersize-m .0001 .0001 --elastic-play-capacity`. Keep the 1 mrad
+shoulder full span, 30 MPa stress limit and both 0.8 mm position limits.
+
+The resulting `wall_endpoint_elastic_play_payload_interval` is **0 to
+22.163099 kg**. The upper witness is the extended pose with both walls at
+1.9 mm. At that mass the elastic displacement is **0.500000 mm**, and
+the rigid play bound contributes **0.300000 mm**. Replaying the forward
+model 0.1 g below and above this mass brackets the 0.8 mm limit.
+
+For each pose, the play bound is independent of load. Subtract it from the
+shared allowance, then apply the remaining radius to the norm of the signed
+elastic displacement vector from link self-weight, fixed tool and payload.
+Intersecting the resulting mass intervals retains possible load cancellation.
+A play bound above the shared allowance leaves no certified mass at that pose.
+Other configured checks, such as buckling or allowable tool rotation, retain
+their separate target and reserve verdicts. The result covers the sampled
+poses and discrete manufacturing endpoints in the nominal-pose static model.

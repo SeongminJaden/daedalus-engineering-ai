@@ -1542,3 +1542,31 @@ is a study input, not a measured requirement for a physical assembly.
 Append `--targets bushing-2-5 bushing-3-4 bushing-3-5 --reserve-um 30 --position-error-um 25 --datum-limit-um 80`
 to the reference-offset command. The [joint-budget results](workcell-web-400-datum-budget.json)
 contain the two mesh margins before the radial allowance is subtracted.
+
+### Exit-face datum on the corrected workcell plan
+
+A pin can clear the full bore and still arrive off-center at the far
+face. We retained the four tray directions and the three entry corrections
+from the 80 µm pivot test. We applied the same illustrative 80 µm radial
+location limit to the intersection of the pin axis with **both** nominal
+CAD planes, 41 mm apart. The earlier pin-clearance budget still applies.
+
+| Tray | Entry locations within 80 µm | Exit locations within 80 µm | Largest exit error upper bound |
+| --- | ---: | ---: | ---: |
+| 0 | 9/9 | 9/9 | 73.37 µm |
+| 1 | 9/9 | 0/9 | 165.05 µm |
+| 2 | 9/9 | 1/9 | 99.53 µm |
+| 3 | 9/9 | 1/9 | 127.36 µm |
+
+All 36 pass the entry test, but only 11 meet the exit requirement over
+the whole 25 µm transverse positioning-error disk. For fitted slopes
+(sx, sz), the nominal axis drifts 41 mm × (sx, sz) from entry to exit.
+Intersecting the translated axes with a fixed plane maps the uncertainty
+disk to an ellipse. Its minimum and maximum semiaxes bound the worst
+radial error from below and above; all 72 decisions were resolved.
+Independent line-plane intersections at 4,096 uncertainty directions per
+site reproduced every decision. The datum and errors are simulation inputs;
+no exit-location requirement was supplied by a hardware drawing.
+
+Run `python -m scripts.check_workcell_exit_datum docs/physical_ai` to
+reproduce the [per-site positions and bounds](workcell-web-400-exit-datum.json).

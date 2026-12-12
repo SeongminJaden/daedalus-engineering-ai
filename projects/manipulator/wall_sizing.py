@@ -462,11 +462,11 @@ def _select_candidate(rows, frontier, objective):
                 (point["upper_wall_m"], point["forearm_wall_m"]))
 
 
-def _wall_axial_interval(endpoints, target_kg, reserve_kg):
+def _wall_axial_interval(endpoints, target_kg, reserve_kg, field="beam_axial_payload_interval"):
     lower = upper = None
     low_witness = high_witness = None
     for name, row in endpoints.items():
-        span = row["beam_axial_payload_interval"]
+        span = row[field]
         wall = dict(endpoint=name, upper_wall_m=row["upper_wall_m"], forearm_wall_m=row["forearm_wall_m"])
         if not span["feasible"]:
             return dict(feasible=False, min_payload_kg=None, max_payload_kg=None, reason=span["reason"],
@@ -508,7 +508,7 @@ def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, 
                  include_joint_requirements=False, report_holding_torques=False, required_reserve_kg=0., link_mass_budget_kg=None,
                  selection_objective="min-mass", min_stress_displacement_headroom=0., compare_frontier_torques=False,
                  holding_rating_reserve=None, holding_rating_candidates=None, shared_rating_joints=None,
-                 elastic_play_spans=None, elastic_play_limit_m=None):
+                 elastic_play_spans=None, elastic_play_limit_m=None, elastic_play_capacity=False):
     """Compare catalog pairs at fixed outer dimensions, payload, tool and sampled poses."""
     if shared_rating_joints is not None and not holding_rating_candidates:
         raise ValueError("Shared holding rating requires candidate ratings for the requested joints")
@@ -625,14 +625,20 @@ def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, 
 
     play = _pose_play(default_waypoints() if waypoints is None else waypoints, elastic_play_spans, elastic_play_limit_m)
 
+    if elastic_play_capacity and not play:
+        raise ValueError("Elastic-play capacity requires a joint play span and combined allowance")
+    play_capacity = ({name:r["continuous_play_upper_bound"]["error_m"] for name,r in play.items()},
+                     elastic_play_limit_m) if elastic_play_capacity else None
+
     def evaluate(a, b, payload_kg, compute_capacity):
         overrides = {"upper_arm": replace(sections["upper_arm"], wall_thickness_m=a),
                      "forearm": replace(sections["forearm"], wall_thickness_m=b)}
         sample = screen(limits_nm, target_kg=payload_kg, tool_mass_kg=tool_mass_kg, tool_com_m=tool_com_m,
                         payload_com_m=payload_com_m, section_overrides=overrides, waypoints=waypoints, joint_stiffness_nm_rad=joint_stiffness_nm_rad,
                         report_tube_torsion=evaluate_torsion or plate_buckling_k is not None,
-                        candidate_capacity_check=(displacement_model, tool_limit_m) if include_joint_requirements else None,
-                        candidate_root_stress_limit_pa=stress_limit_pa if include_joint_requirements else None,
+                        candidate_capacity_check=(displacement_model, tool_limit_m) if include_joint_requirements or elastic_play_capacity else None,
+                        candidate_root_stress_limit_pa=stress_limit_pa if include_joint_requirements or elastic_play_capacity else None,
+                        candidate_play_capacity=play_capacity,
                         root_normal_limits=normal_limits, report_holding_torques=report_holding_torques, beam_axial_limit_m=beam_axial_limit_m,
                         beam_axial_capacity=compute_capacity,
                         beam_axial_stress_limit_pa=stress_limit_pa if compute_capacity and capacity_root_stress else None,
@@ -655,6 +661,8 @@ def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, 
                    displacement_passes=displacement_ok,
                    stress_passes=stress <= stress_limit_pa, bending_passes=bending["peak_m"] <= tool_limit_m,
                    torque_passes=design["target_within_static_limits"], passes=passed)
+        if elastic_play_capacity:
+            row["elastic_play_payload_interval"] = design["elastic_play_payload_interval"]
         if play:
             budget = _elastic_play_budget(response, play, elastic_play_limit_m)
             row["elastic_backlash_budget"] = budget
@@ -828,6 +836,9 @@ def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, 
             if plate_buckling_k is not None:
                 row["plate_qualifies"] = all(point["plate_qualifies"] for point in endpoints.values())
             row["passes"] = not row["failed_endpoints"]
+        if elastic_play_capacity:
+            row["wall_endpoint_elastic_play_payload_interval"] = _wall_axial_interval(
+                    row.get("endpoints", {"nominal":nominal}), target_kg, required_reserve_kg, "elastic_play_payload_interval")
         if compute_capacity:
             row["wall_endpoint_axial_payload_interval"] = _wall_axial_interval(
                 row.get("endpoints", {"nominal":nominal}), target_kg, required_reserve_kg)
@@ -1176,6 +1187,8 @@ def add_static_arguments(parser):
     parser.add_argument("--tool-limit-m", type=float, required=True)
     parser.add_argument("--elastic-play-span", dest="elastic_play_spans", nargs=2, action="append",
                         metavar=("JOINT","FULL_SPAN_RAD"), help="Modeled output backlash for the shared tool-origin budget")
+    parser.add_argument("--elastic-play-capacity", action="store_true",
+                        help="Intersect torque, root normal stress, elastic displacement and elastic-plus-play bounds over payload mass")
     parser.add_argument("--elastic-play-limit-m", type=float, help="Combined elastic displacement and backlash allowance")
     parser.add_argument("--beam-axial-limit-m", type=float, help="Separate tool displacement limit from axial strain plus bending of both tubes")
     parser.add_argument("--capacity-plate", action="store_true", help="Apply local wall plate compression and elastic applicability throughout the payload interval")

@@ -7009,3 +7009,20 @@ the same 0.8 mm position allowance selected 2.0 mm walls for both links.
 The selected pair weighs 1.589214 kg, has peak root stress of 9.421 MPa,
 and a combined displacement bound of 0.731304 mm.
 [Stock selection and inputs](../../core/assembly/README.md#select-tube-gauges-against-the-shared-position-budget).
+
+### WEB job 400 · exit location at the far face
+
+Applying the 80 µm datum limit at both ends of the 41 mm bushings left
+11/36 qualifying locations on the frozen four-reference plan. All 36 met
+the entry requirement. Tray 1 reached an exit error of about 165.05 µm.
+Direct line-plane intersections verified the 72 decisions. The dashboard
+showed 13 New reports, no replies and 43 credits.
+[Exit-face method and data](pai-2-compression.md#exit-face-datum-on-the-corrected-workcell-plan).
+
+### Robot design · payload interval including elastic deflection and backlash
+
+At nominal 2 mm walls with 0.1 mm undersize allowed on each link, the
+shared 0.8 mm position allowance qualified 0 to 22.163099 kg in the
+extended-arm example with 300 N·m joint limits. Both walls at 1.9 mm
+governed: 0.500000 mm of elastic translation and a 0.300000 mm play bound.
+[Inputs and scope](../../core/assembly/README.md#payload-interval-with-a-shared-error-allowance).
