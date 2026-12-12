@@ -267,11 +267,23 @@ def _common_service_interval(cases, centers, requested):
                 requested_covered=feasible and requested[0] >= low and (high is None or requested[1] <= high))
 
 
+def _hull_dimension(points):
+    # Exact rank of the supplied binary coordinates avoids a scale-dependent tolerance.
+    origin = list(map(Fraction, points[0]))
+    edges = [[Fraction(v)-origin[i] for i,v in enumerate(p)] for p in points[1:]]
+    a = edges[0]
+    for b in edges[1:]:
+        normal = [a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0]]
+        if any(normal):
+            return 3 if any(sum(n*v for n,v in zip(normal,e)) for e in edges) else 2
+    return 1
+
+
 def compare_scenarios(scenarios, *, export_directory=None, static_drives=None, motor_standstill_ratings=None,
                       motor_speed_checks=None, report_signed_drive_torques=False, shared_reduction_joints=None,
                       shared_reduction_candidates=None, catalog_holding_headroom=0., catalog_speed_headroom=0.,
                       catalog_backlash=None, catalog_backlash_limit_m=None, catalog_backlash_tcp_m=None,
-                      catalog_backlash_orientation_limit_rad=None, catalog_backlash_pointing=None, service_com_segment=None, **options):
+                      catalog_backlash_orientation_limit_rad=None, catalog_backlash_pointing=None, service_com_segment=None, service_com_hull=None, **options):
     """Select one common geometry for a sequence of (name, tool-local XYZ) load cases."""
     if not 1 <= len(scenarios) <= 8:
         raise ValueError("Specify 1 to 8 named payload CoM scenarios")
@@ -309,6 +321,19 @@ def compare_scenarios(scenarios, *, export_directory=None, static_drives=None, m
                 or any(name not in centers for name in service_com_segment)
                 or centers[service_com_segment[0]] == centers[service_com_segment[1]]):
             raise ValueError("Service CoM segment requires a service payload range and two distinct named center locations")
+
+    regions = {}
+    if service_com_segment is not None:
+        regions["service_com_segment"] = service_com_segment
+    if service_com_hull is not None:
+        if (options.get("service_payload_range_kg") is None or not 3 <= len(service_com_hull) <= 8
+                or any(name not in centers for name in service_com_hull)
+                or len({tuple(centers[name]) for name in service_com_hull}) != len(service_com_hull)):
+            raise ValueError("Service CoM hull requires a service payload range and 3 to 8 distinct named center locations")
+        dimension = _hull_dimension([centers[name] for name in service_com_hull])
+        if dimension < 2:
+            raise ValueError("Service CoM hull requires at least three noncollinear centers")
+        regions["service_com_hull"] = service_com_hull
 
     candidates = {}
     margins = {}
@@ -399,12 +424,16 @@ def compare_scenarios(scenarios, *, export_directory=None, static_drives=None, m
     if requested is not None:
         for row in candidates.values():
             row["common_service_interval"] = _common_service_interval(row["service_intervals_by_scenario"], centers, requested)
-            if service_com_segment is not None:
-                ends = {name:row["service_intervals_by_scenario"][name] for name in service_com_segment}
-                segment = _common_service_interval(ends, centers, requested)
-                row["service_com_segment"] = dict(endpoints=list(ends), requested_kg=list(requested),
-                        interval=segment, checks=["joint_holding_torque", "root_normal_stress", "elastic_displacement",
-                                                  "elastic_plus_backlash_displacement"])
+            for key, names in regions.items():
+                spans = {name:row["service_intervals_by_scenario"][name] for name in names}
+                region = dict(requested_kg=list(requested), interval=_common_service_interval(spans, centers, requested),
+                              checks=["joint_holding_torque", "root_normal_stress", "elastic_displacement",
+                                      "elastic_plus_backlash_displacement"])
+                if key == "service_com_hull":
+                    region.update(generators_tool_m={n:centers[n] for n in names}, affine_dimension=dimension)
+                else:
+                    region["endpoints"] = list(names)
+                row[key] = region
     common = [row for row in candidates.values() if not row["failed_scenarios"]
               and not failed_speeds and (objective != "max-symmetric-payload" or row["payload_tolerance"] is not None)]
 
@@ -447,8 +476,8 @@ def compare_scenarios(scenarios, *, export_directory=None, static_drives=None, m
                        displacement_witness=selected["displacement_witness"]))
         if requested is not None:
             handoff["scenario_qualification"]["common_service_interval"] = selected["common_service_interval"]
-        if service_com_segment is not None:
-            handoff["scenario_qualification"]["service_com_segment"] = selected["service_com_segment"]
+        for key in regions:
+            handoff["scenario_qualification"][key] = selected[key]
         if speeds:
             handoff["scenario_qualification"]["reduction_intervals"] = selected["reduction_intervals"]
         if ratings:
@@ -480,6 +509,8 @@ def parse_scenario_arguments(args):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     add_scenario_arguments(parser)
+    parser.add_argument("--service-com-hull", nargs="+", metavar="CENTER",
+                        help="Qualify the four static service checks throughout the named tool-local convex hull")
     parser.add_argument("--service-com-segment", nargs=2, metavar=("START","END"),
                         help="Certify the service interval checks along the straight tool-local segment between two named load centers")
     parser.add_argument("--shared-reduction-joints", nargs="+", metavar="JOINT",

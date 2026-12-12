@@ -3550,3 +3550,25 @@ moves. Consequently every intermediate center satisfies these four checks
 at that mass, including at each specified wall tolerance endpoint. The
 `service_com_segment` result lists the covered checks explicitly. Separate
 buckling, dynamic and collision checks have their own evaluation scopes.
+
+#### Planar and volumetric center uncertainty
+
+Use `--service-com-hull` with three to eight distinct named centers to
+qualify all their convex combinations. In the preceding 3 / 3 mm example,
+add `--scenario side 0 0 .06 --service-com-hull centered forward side`.
+The three centers span a triangle in the tool X–Z plane. The full triangle
+meets the four static service criteria up to **27.398479 kg**, governed by
+the forward corner. As a separate check, add `--scenario inside .02 0 .015`:
+this interior location alone admits **31.078157 kg**. To extend the model
+to a tetrahedron, add `--scenario top 0 .04 0` and include `top` in
+the hull list.
+
+At fixed mass and sampled pose, nonnegative barycentric weights sum to
+one, so the gravity wrench and linear elastic response at an interior
+center are the same weighted combination of the generating responses.
+Convex torque, root normal stress and elastic displacement limits are
+preserved, including the position allowance reduced by constant rigid
+backlash. `service_com_hull` records these four checks, generating
+coordinates, dimension and governing interval witnesses. Points outside
+the convex hull, additional checks, and unsampled robot poses are outside
+this qualification.

@@ -7089,3 +7089,19 @@ The 3/3 mm stock qualified up to 27.398479 kg along the straight
 tool-local segment from X=0 to 80 mm for the four modeled service
 criteria. An independent midpoint replay reached 29.746484 kg.
 [Derivation and inputs](../../core/assembly/README.md#a-continuous-line-of-possible-payload-centers).
+
+### WEB job 400 · positioning reserve on the two passing pin plans
+
+Bushing-3-4 governs both plans through the end datum. The 19.17 mm
+four-reference plan loses its guarantee at about 25.303 µm transverse
+error and the 19.19 mm five-reference plan at about 25.530 µm. Mesh
+contact alone would permit larger radii. Thirteen reports remained
+New without replies and 43 credits were available.
+[Per-site budgets and replay](pai-2-compression.md#transverse-positioning-margin-for-the-two-passing-plans).
+
+### Robot design · payload center uncertainty over a convex region
+
+The 3/3 mm stock met the four modeled static checks to 27.398479 kg over
+the full triangle of specified tool-local centers. The forward vertex
+governed. An independent interior point admitted 31.078157 kg.
+[Convex-region example](../../core/assembly/README.md#planar-and-volumetric-center-uncertainty).

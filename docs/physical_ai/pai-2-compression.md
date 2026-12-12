@@ -1675,3 +1675,30 @@ a lower diameter limit for locating accuracy.
 
 Append `--size-pin` to the off-midpoint command to reproduce the
 [per-direction bounds and offsets](workcell-web-400-two-face-diameters.json).
+
+### Transverse positioning margin for the two passing plans
+
+For the frozen 19.17 and 19.19 mm plans, how much larger could the assumed
+25 µm transverse positioning error become? Keep the +10 µm OD allowance,
+80 µm end-face limits, measured slopes and commanded offsets fixed. At
+each site, the maximum-OD pin clearance limits transverse error directly.
+At each face the error disk projects to an ellipse. Its inscribed and
+circumscribed circles bound the error radius at which the datum is lost.
+
+| Nominal pin | Reference rings | First mesh-contact error radius | Whole-plan limiting error radius |
+| --- | ---: | ---: | ---: |
+| 19.17 mm | 4 | 29.3941 µm | 25.30344 to 25.30350 µm |
+| 19.19 mm | 5 | 27.1143 µm | 25.52955 to 25.52959 µm |
+
+Bushing-3-4 governs both plans. Although the smaller pin has more radial
+clearance, its commanded orientation and offset leave only 0.303 µm of
+additional transverse error before an end datum can fail. The larger pin
+uses a different measurement and offset, with about 0.530 µm remaining.
+The difference belongs to the complete plans. These submicrometre margins
+are sensitivities of the synthetic geometry and assumed error model.
+
+Run `python -m scripts.check_pin_plan_position_budget docs/physical_ai` for the
+[site-by-site limits](workcell-web-400-position-budget.json). Maximum-OD
+mesh projections reproduced all 72 clearance limits. Direct line-plane
+intersections at 4,096 error directions verified each governing threshold
+at 0.01 µm below and above its bracket.

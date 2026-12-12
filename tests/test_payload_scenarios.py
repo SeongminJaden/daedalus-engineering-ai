@@ -521,3 +521,21 @@ def test_continuous_center_segment_qualifies_service_checks_and_midpoint_replay(
     assert selected["service_intervals_by_scenario"]["midpoint"]["max_payload_kg"] == pytest.approx(29.74648364)
     with pytest.raises(ValueError,match="two distinct"):
         compare_scenarios(cases,**opts,service_com_segment=["centered","unknown"])
+
+
+def test_planar_and_volumetric_center_hulls_with_interior_mass_replay():
+    opts = dict(upper_walls_m=[.003],forearm_walls_m=[.003],target_kg=20.,limits_nm=[300]*6,
+                stress_limit_pa=30e6,tool_limit_m=.0008,elastic_play_spans=[("j2_shoulder",.001)],
+                elastic_play_limit_m=.0008,wall_undersize_m=[.0001,.0001],
+                service_payload_range_kg=[10.,25.],waypoints={"extended":[0]*6})
+    cases = [("centered",[0,0,0]),("forward",[.08,0,0]),("side",[0,0,.06]),("inside",[.02,0,.015])]
+    tri = ["centered","forward","side"]
+    stock = compare_scenarios(cases,**opts,service_com_hull=tri)["selected"]
+    hull = stock["service_com_hull"]
+    assert hull["affine_dimension"] == 2 and list(hull["generators_tool_m"]) == tri
+    assert hull["interval"]["requested_covered"] and hull["interval"]["max_payload_kg"] == pytest.approx(27.39847873)
+    assert stock["service_intervals_by_scenario"]["inside"]["max_payload_kg"] == pytest.approx(31.07815731)
+    volume = compare_scenarios(cases+[("top",[0,.04,0])],**opts,service_com_hull=tri+["top"])["selected"]
+    assert volume["service_com_hull"]["affine_dimension"] == 3
+    with pytest.raises(ValueError,match="noncollinear"):
+        compare_scenarios(cases+[("mid",[.04,0,0])],**opts,service_com_hull=["centered","mid","forward"])

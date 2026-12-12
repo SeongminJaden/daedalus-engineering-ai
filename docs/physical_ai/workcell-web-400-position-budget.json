@@ -1,0 +1,818 @@
+{
+  "job": 400,
+  "input_sha256": {
+    "workcell-web-400-midpoint-references.json": "2b6d878f1c6816809a3f4761813bff1aa0deda0bb667b4c540f4b2e8591a0ff6",
+    "workcell-web-400-two-face-diameters.json": "4260e995f9d3c4bea56206ac733ca546eec92ded50be0dff2558a6b13143a90e",
+    "workcell-web-400-ring-alignment.json": "ff1d9daac3ff1800f5530ee8beacb6be42126421373bcbed8457bce5372db720"
+  },
+  "od_plus_um": 10,
+  "datum_limit_um": 80.0,
+  "plans": [
+    {
+      "nominal_mm": 19.17,
+      "lower_um": 25.303443901616884,
+      "upper_um": 25.303490322892195,
+      "sites": [
+        {
+          "target": "bushing-0-0",
+          "reference": "bushing-0-0",
+          "entry_xz_um": [
+            -6.691073438459786,
+            -3.7398564603965454
+          ],
+          "clearance_limit_um": 175.06755596650657,
+          "datum_lower_um": 72.33468411441332,
+          "datum_upper_um": 72.33468917112738
+        },
+        {
+          "target": "bushing-0-1",
+          "reference": "bushing-0-0",
+          "entry_xz_um": [
+            -6.691073438459786,
+            -3.7398564603965454
+          ],
+          "clearance_limit_um": 168.78907510315742,
+          "datum_lower_um": 72.33468411441332,
+          "datum_upper_um": 72.33468917112738
+        },
+        {
+          "target": "bushing-0-2",
+          "reference": "bushing-0-0",
+          "entry_xz_um": [
+            -6.691073438459786,
+            -3.7398564603965454
+          ],
+          "clearance_limit_um": 128.43880707474185,
+          "datum_lower_um": 72.33468411441332,
+          "datum_upper_um": 72.33468917112738
+        },
+        {
+          "target": "bushing-0-3",
+          "reference": "bushing-0-0",
+          "entry_xz_um": [
+            -6.691073438459786,
+            -3.7398564603965454
+          ],
+          "clearance_limit_um": 161.24950662624792,
+          "datum_lower_um": 72.33468411441332,
+          "datum_upper_um": 72.33468917112738
+        },
+        {
+          "target": "bushing-0-4",
+          "reference": "bushing-0-0",
+          "entry_xz_um": [
+            -6.691073438459786,
+            -3.7398564603965454
+          ],
+          "clearance_limit_um": 205.9296561374776,
+          "datum_lower_um": 72.33468411441332,
+          "datum_upper_um": 72.33468917112738
+        },
+        {
+          "target": "bushing-0-5",
+          "reference": "bushing-0-0",
+          "entry_xz_um": [
+            -6.691073438459786,
+            -3.7398564603965454
+          ],
+          "clearance_limit_um": 197.87730907099962,
+          "datum_lower_um": 72.33468411441332,
+          "datum_upper_um": 72.33468917112738
+        },
+        {
+          "target": "bushing-0-6",
+          "reference": "bushing-0-0",
+          "entry_xz_um": [
+            -6.691073438459786,
+            -3.7398564603965454
+          ],
+          "clearance_limit_um": 198.8391326552158,
+          "datum_lower_um": 72.33468411441332,
+          "datum_upper_um": 72.33468917112738
+        },
+        {
+          "target": "bushing-0-7",
+          "reference": "bushing-0-0",
+          "entry_xz_um": [
+            -6.691073438459786,
+            -3.7398564603965454
+          ],
+          "clearance_limit_um": 144.21977764306212,
+          "datum_lower_um": 72.33468411441332,
+          "datum_upper_um": 72.33468917112738
+        },
+        {
+          "target": "bushing-0-8",
+          "reference": "bushing-0-0",
+          "entry_xz_um": [
+            -6.691073438459786,
+            -3.7398564603965454
+          ],
+          "clearance_limit_um": 162.46781299681567,
+          "datum_lower_um": 72.33468411441332,
+          "datum_upper_um": 72.33468917112738
+        },
+        {
+          "target": "bushing-1-0",
+          "reference": "bushing-1-3",
+          "entry_xz_um": [
+            -9.828670240635537,
+            7.298924607464683
+          ],
+          "clearance_limit_um": 134.55642352091564,
+          "datum_lower_um": 67.75755927268085,
+          "datum_upper_um": 67.75757135513513
+        },
+        {
+          "target": "bushing-1-1",
+          "reference": "bushing-1-3",
+          "entry_xz_um": [
+            -9.828670240635537,
+            7.298924607464683
+          ],
+          "clearance_limit_um": 205.8709546627938,
+          "datum_lower_um": 67.75755927268085,
+          "datum_upper_um": 67.75757135513513
+        },
+        {
+          "target": "bushing-1-2",
+          "reference": "bushing-1-3",
+          "entry_xz_um": [
+            -9.828670240635537,
+            7.298924607464683
+          ],
+          "clearance_limit_um": 168.29686301167044,
+          "datum_lower_um": 67.75755927268085,
+          "datum_upper_um": 67.75757135513513
+        },
+        {
+          "target": "bushing-1-3",
+          "reference": "bushing-1-3",
+          "entry_xz_um": [
+            -9.828670240635537,
+            7.298924607464683
+          ],
+          "clearance_limit_um": 83.05127559103518,
+          "datum_lower_um": 67.75755927268085,
+          "datum_upper_um": 67.75757135513513
+        },
+        {
+          "target": "bushing-1-4",
+          "reference": "bushing-1-3",
+          "entry_xz_um": [
+            -9.828670240635537,
+            7.298924607464683
+          ],
+          "clearance_limit_um": 99.6004207358677,
+          "datum_lower_um": 67.75755927268085,
+          "datum_upper_um": 67.75757135513513
+        },
+        {
+          "target": "bushing-1-5",
+          "reference": "bushing-1-3",
+          "entry_xz_um": [
+            -9.828670240635537,
+            7.298924607464683
+          ],
+          "clearance_limit_um": 163.46672584499942,
+          "datum_lower_um": 67.75755927268085,
+          "datum_upper_um": 67.75757135513513
+        },
+        {
+          "target": "bushing-1-6",
+          "reference": "bushing-1-3",
+          "entry_xz_um": [
+            -9.828670240635537,
+            7.298924607464683
+          ],
+          "clearance_limit_um": 96.25275291735989,
+          "datum_lower_um": 67.75755927268085,
+          "datum_upper_um": 67.75757135513513
+        },
+        {
+          "target": "bushing-1-7",
+          "reference": "bushing-1-3",
+          "entry_xz_um": [
+            -9.828670240635537,
+            7.298924607464683
+          ],
+          "clearance_limit_um": 191.7100598003213,
+          "datum_lower_um": 67.75755927268085,
+          "datum_upper_um": 67.75757135513513
+        },
+        {
+          "target": "bushing-1-8",
+          "reference": "bushing-1-3",
+          "entry_xz_um": [
+            -9.828670240635537,
+            7.298924607464683
+          ],
+          "clearance_limit_um": 185.80530915268378,
+          "datum_lower_um": 67.75755927268085,
+          "datum_upper_um": 67.75757135513513
+        },
+        {
+          "target": "bushing-2-0",
+          "reference": "bushing-2-3",
+          "entry_xz_um": [
+            4.014167192181148,
+            37.04726118049899
+          ],
+          "clearance_limit_um": 121.40267750096498,
+          "datum_lower_um": 42.735830060368464,
+          "datum_upper_um": 42.73590066534693
+        },
+        {
+          "target": "bushing-2-1",
+          "reference": "bushing-2-3",
+          "entry_xz_um": [
+            4.014167192181148,
+            37.04726118049899
+          ],
+          "clearance_limit_um": 141.92753190080117,
+          "datum_lower_um": 42.735830060368464,
+          "datum_upper_um": 42.73590066534693
+        },
+        {
+          "target": "bushing-2-2",
+          "reference": "bushing-2-3",
+          "entry_xz_um": [
+            4.014167192181148,
+            37.04726118049899
+          ],
+          "clearance_limit_um": 104.27454424324765,
+          "datum_lower_um": 42.735830060368464,
+          "datum_upper_um": 42.73590066534693
+        },
+        {
+          "target": "bushing-2-3",
+          "reference": "bushing-2-3",
+          "entry_xz_um": [
+            4.014167192181148,
+            37.04726118049899
+          ],
+          "clearance_limit_um": 119.5814932114839,
+          "datum_lower_um": 42.735830060368464,
+          "datum_upper_um": 42.73590066534693
+        },
+        {
+          "target": "bushing-2-4",
+          "reference": "bushing-2-3",
+          "entry_xz_um": [
+            4.014167192181148,
+            37.04726118049899
+          ],
+          "clearance_limit_um": 139.08653510353338,
+          "datum_lower_um": 42.735830060368464,
+          "datum_upper_um": 42.73590066534693
+        },
+        {
+          "target": "bushing-2-5",
+          "reference": "bushing-2-3",
+          "entry_xz_um": [
+            4.014167192181148,
+            37.04726118049899
+          ],
+          "clearance_limit_um": 60.05993246288597,
+          "datum_lower_um": 42.735830060368464,
+          "datum_upper_um": 42.73590066534693
+        },
+        {
+          "target": "bushing-2-6",
+          "reference": "bushing-2-3",
+          "entry_xz_um": [
+            4.014167192181148,
+            37.04726118049899
+          ],
+          "clearance_limit_um": 84.31850833623109,
+          "datum_lower_um": 42.735830060368464,
+          "datum_upper_um": 42.73590066534693
+        },
+        {
+          "target": "bushing-2-7",
+          "reference": "bushing-2-3",
+          "entry_xz_um": [
+            4.014167192181148,
+            37.04726118049899
+          ],
+          "clearance_limit_um": 134.66224461307485,
+          "datum_lower_um": 42.735830060368464,
+          "datum_upper_um": 42.73590066534693
+        },
+        {
+          "target": "bushing-2-8",
+          "reference": "bushing-2-3",
+          "entry_xz_um": [
+            4.014167192181148,
+            37.04726118049899
+          ],
+          "clearance_limit_um": 110.79212375407153,
+          "datum_lower_um": 42.735830060368464,
+          "datum_upper_um": 42.73590066534693
+        },
+        {
+          "target": "bushing-3-0",
+          "reference": "bushing-3-5",
+          "entry_xz_um": [
+            38.378625543599306,
+            8.309619088739968
+          ],
+          "clearance_limit_um": 127.12043567885587,
+          "datum_lower_um": 40.73201639107774,
+          "datum_upper_um": 40.7320911173543
+        },
+        {
+          "target": "bushing-3-1",
+          "reference": "bushing-3-5",
+          "entry_xz_um": [
+            38.378625543599306,
+            8.309619088739968
+          ],
+          "clearance_limit_um": 91.62068967569823,
+          "datum_lower_um": 40.73201639107774,
+          "datum_upper_um": 40.7320911173543
+        },
+        {
+          "target": "bushing-3-2",
+          "reference": "bushing-3-5",
+          "entry_xz_um": [
+            38.378625543599306,
+            8.309619088739968
+          ],
+          "clearance_limit_um": 154.81750870740603,
+          "datum_lower_um": 40.73201639107774,
+          "datum_upper_um": 40.7320911173543
+        },
+        {
+          "target": "bushing-3-3",
+          "reference": "bushing-3-5",
+          "entry_xz_um": [
+            38.378625543599306,
+            8.309619088739968
+          ],
+          "clearance_limit_um": 122.60380545971792,
+          "datum_lower_um": 40.73201639107774,
+          "datum_upper_um": 40.7320911173543
+        },
+        {
+          "target": "bushing-3-4",
+          "reference": "bushing-3-5",
+          "entry_xz_um": [
+            30,
+            45
+          ],
+          "clearance_limit_um": 29.39406540474252,
+          "datum_lower_um": 25.303443901616884,
+          "datum_upper_um": 25.303490322892195
+        },
+        {
+          "target": "bushing-3-5",
+          "reference": "bushing-3-5",
+          "entry_xz_um": [
+            38.378625543599306,
+            8.309619088739968
+          ],
+          "clearance_limit_um": 54.82847437114167,
+          "datum_lower_um": 40.73201639107774,
+          "datum_upper_um": 40.7320911173543
+        },
+        {
+          "target": "bushing-3-6",
+          "reference": "bushing-3-5",
+          "entry_xz_um": [
+            38.378625543599306,
+            8.309619088739968
+          ],
+          "clearance_limit_um": 79.41745609505588,
+          "datum_lower_um": 40.73201639107774,
+          "datum_upper_um": 40.7320911173543
+        },
+        {
+          "target": "bushing-3-7",
+          "reference": "bushing-3-5",
+          "entry_xz_um": [
+            38.378625543599306,
+            8.309619088739968
+          ],
+          "clearance_limit_um": 56.672281192610896,
+          "datum_lower_um": 40.73201639107774,
+          "datum_upper_um": 40.7320911173543
+        },
+        {
+          "target": "bushing-3-8",
+          "reference": "bushing-3-5",
+          "entry_xz_um": [
+            38.378625543599306,
+            8.309619088739968
+          ],
+          "clearance_limit_um": 96.2565022751992,
+          "datum_lower_um": 40.73201639107774,
+          "datum_upper_um": 40.7320911173543
+        }
+      ]
+    },
+    {
+      "nominal_mm": 19.19,
+      "lower_um": 25.52955545454693,
+      "upper_um": 25.529583063812034,
+      "sites": [
+        {
+          "target": "bushing-0-0",
+          "reference": "bushing-0-0",
+          "entry_xz_um": [
+            -6.691073438459786,
+            -3.7398564603965454
+          ],
+          "clearance_limit_um": 165.06755596650677,
+          "datum_lower_um": 72.33468411441332,
+          "datum_upper_um": 72.33468917112738
+        },
+        {
+          "target": "bushing-0-1",
+          "reference": "bushing-0-0",
+          "entry_xz_um": [
+            -6.691073438459786,
+            -3.7398564603965454
+          ],
+          "clearance_limit_um": 158.78907510315761,
+          "datum_lower_um": 72.33468411441332,
+          "datum_upper_um": 72.33468917112738
+        },
+        {
+          "target": "bushing-0-2",
+          "reference": "bushing-0-0",
+          "entry_xz_um": [
+            -6.691073438459786,
+            -3.7398564603965454
+          ],
+          "clearance_limit_um": 118.43880707474206,
+          "datum_lower_um": 72.33468411441332,
+          "datum_upper_um": 72.33468917112738
+        },
+        {
+          "target": "bushing-0-3",
+          "reference": "bushing-0-0",
+          "entry_xz_um": [
+            -6.691073438459786,
+            -3.7398564603965454
+          ],
+          "clearance_limit_um": 151.24950662624812,
+          "datum_lower_um": 72.33468411441332,
+          "datum_upper_um": 72.33468917112738
+        },
+        {
+          "target": "bushing-0-4",
+          "reference": "bushing-0-0",
+          "entry_xz_um": [
+            -6.691073438459786,
+            -3.7398564603965454
+          ],
+          "clearance_limit_um": 195.9296561374778,
+          "datum_lower_um": 72.33468411441332,
+          "datum_upper_um": 72.33468917112738
+        },
+        {
+          "target": "bushing-0-5",
+          "reference": "bushing-0-0",
+          "entry_xz_um": [
+            -6.691073438459786,
+            -3.7398564603965454
+          ],
+          "clearance_limit_um": 187.87730907099984,
+          "datum_lower_um": 72.33468411441332,
+          "datum_upper_um": 72.33468917112738
+        },
+        {
+          "target": "bushing-0-6",
+          "reference": "bushing-0-0",
+          "entry_xz_um": [
+            -6.691073438459786,
+            -3.7398564603965454
+          ],
+          "clearance_limit_um": 188.839132655216,
+          "datum_lower_um": 72.33468411441332,
+          "datum_upper_um": 72.33468917112738
+        },
+        {
+          "target": "bushing-0-7",
+          "reference": "bushing-0-0",
+          "entry_xz_um": [
+            -6.691073438459786,
+            -3.7398564603965454
+          ],
+          "clearance_limit_um": 134.21977764306234,
+          "datum_lower_um": 72.33468411441332,
+          "datum_upper_um": 72.33468917112738
+        },
+        {
+          "target": "bushing-0-8",
+          "reference": "bushing-0-0",
+          "entry_xz_um": [
+            -6.691073438459786,
+            -3.7398564603965454
+          ],
+          "clearance_limit_um": 152.46781299681587,
+          "datum_lower_um": 72.33468411441332,
+          "datum_upper_um": 72.33468917112738
+        },
+        {
+          "target": "bushing-1-0",
+          "reference": "bushing-1-3",
+          "entry_xz_um": [
+            -9.828670240635537,
+            7.298924607464683
+          ],
+          "clearance_limit_um": 124.55642352091587,
+          "datum_lower_um": 67.75755927268085,
+          "datum_upper_um": 67.75757135513513
+        },
+        {
+          "target": "bushing-1-1",
+          "reference": "bushing-1-3",
+          "entry_xz_um": [
+            -9.828670240635537,
+            7.298924607464683
+          ],
+          "clearance_limit_um": 195.870954662794,
+          "datum_lower_um": 67.75755927268085,
+          "datum_upper_um": 67.75757135513513
+        },
+        {
+          "target": "bushing-1-2",
+          "reference": "bushing-1-3",
+          "entry_xz_um": [
+            -9.828670240635537,
+            7.298924607464683
+          ],
+          "clearance_limit_um": 158.29686301167064,
+          "datum_lower_um": 67.75755927268085,
+          "datum_upper_um": 67.75757135513513
+        },
+        {
+          "target": "bushing-1-3",
+          "reference": "bushing-1-3",
+          "entry_xz_um": [
+            -9.828670240635537,
+            7.298924607464683
+          ],
+          "clearance_limit_um": 73.05127559103539,
+          "datum_lower_um": 67.75755927268085,
+          "datum_upper_um": 67.75757135513513
+        },
+        {
+          "target": "bushing-1-4",
+          "reference": "bushing-1-3",
+          "entry_xz_um": [
+            -9.828670240635537,
+            7.298924607464683
+          ],
+          "clearance_limit_um": 89.60042073586791,
+          "datum_lower_um": 67.75755927268085,
+          "datum_upper_um": 67.75757135513513
+        },
+        {
+          "target": "bushing-1-5",
+          "reference": "bushing-1-3",
+          "entry_xz_um": [
+            -9.828670240635537,
+            7.298924607464683
+          ],
+          "clearance_limit_um": 153.46672584499962,
+          "datum_lower_um": 67.75755927268085,
+          "datum_upper_um": 67.75757135513513
+        },
+        {
+          "target": "bushing-1-6",
+          "reference": "bushing-1-3",
+          "entry_xz_um": [
+            -9.828670240635537,
+            7.298924607464683
+          ],
+          "clearance_limit_um": 86.2527529173601,
+          "datum_lower_um": 67.75755927268085,
+          "datum_upper_um": 67.75757135513513
+        },
+        {
+          "target": "bushing-1-7",
+          "reference": "bushing-1-3",
+          "entry_xz_um": [
+            -9.828670240635537,
+            7.298924607464683
+          ],
+          "clearance_limit_um": 181.7100598003215,
+          "datum_lower_um": 67.75755927268085,
+          "datum_upper_um": 67.75757135513513
+        },
+        {
+          "target": "bushing-1-8",
+          "reference": "bushing-1-3",
+          "entry_xz_um": [
+            -9.828670240635537,
+            7.298924607464683
+          ],
+          "clearance_limit_um": 175.80530915268398,
+          "datum_lower_um": 67.75755927268085,
+          "datum_upper_um": 67.75757135513513
+        },
+        {
+          "target": "bushing-2-0",
+          "reference": "bushing-2-3",
+          "entry_xz_um": [
+            4.014167192181148,
+            37.04726118049899
+          ],
+          "clearance_limit_um": 111.4026775009652,
+          "datum_lower_um": 42.735830060368464,
+          "datum_upper_um": 42.73590066534693
+        },
+        {
+          "target": "bushing-2-1",
+          "reference": "bushing-2-3",
+          "entry_xz_um": [
+            4.014167192181148,
+            37.04726118049899
+          ],
+          "clearance_limit_um": 131.9275319008014,
+          "datum_lower_um": 42.735830060368464,
+          "datum_upper_um": 42.73590066534693
+        },
+        {
+          "target": "bushing-2-2",
+          "reference": "bushing-2-3",
+          "entry_xz_um": [
+            4.014167192181148,
+            37.04726118049899
+          ],
+          "clearance_limit_um": 94.27454424324786,
+          "datum_lower_um": 42.735830060368464,
+          "datum_upper_um": 42.73590066534693
+        },
+        {
+          "target": "bushing-2-3",
+          "reference": "bushing-2-3",
+          "entry_xz_um": [
+            4.014167192181148,
+            37.04726118049899
+          ],
+          "clearance_limit_um": 109.58149321148412,
+          "datum_lower_um": 42.735830060368464,
+          "datum_upper_um": 42.73590066534693
+        },
+        {
+          "target": "bushing-2-4",
+          "reference": "bushing-2-3",
+          "entry_xz_um": [
+            4.014167192181148,
+            37.04726118049899
+          ],
+          "clearance_limit_um": 129.0865351035336,
+          "datum_lower_um": 42.735830060368464,
+          "datum_upper_um": 42.73590066534693
+        },
+        {
+          "target": "bushing-2-5",
+          "reference": "bushing-2-3",
+          "entry_xz_um": [
+            4.014167192181148,
+            37.04726118049899
+          ],
+          "clearance_limit_um": 50.05993246288618,
+          "datum_lower_um": 42.735830060368464,
+          "datum_upper_um": 42.73590066534693
+        },
+        {
+          "target": "bushing-2-6",
+          "reference": "bushing-2-3",
+          "entry_xz_um": [
+            4.014167192181148,
+            37.04726118049899
+          ],
+          "clearance_limit_um": 74.3185083362313,
+          "datum_lower_um": 42.735830060368464,
+          "datum_upper_um": 42.73590066534693
+        },
+        {
+          "target": "bushing-2-7",
+          "reference": "bushing-2-3",
+          "entry_xz_um": [
+            4.014167192181148,
+            37.04726118049899
+          ],
+          "clearance_limit_um": 124.66224461307505,
+          "datum_lower_um": 42.735830060368464,
+          "datum_upper_um": 42.73590066534693
+        },
+        {
+          "target": "bushing-2-8",
+          "reference": "bushing-2-3",
+          "entry_xz_um": [
+            4.014167192181148,
+            37.04726118049899
+          ],
+          "clearance_limit_um": 100.79212375407174,
+          "datum_lower_um": 42.735830060368464,
+          "datum_upper_um": 42.73590066534693
+        },
+        {
+          "target": "bushing-3-0",
+          "reference": "bushing-3-5",
+          "entry_xz_um": [
+            38.378625543599306,
+            8.309619088739968
+          ],
+          "clearance_limit_um": 117.12043567885608,
+          "datum_lower_um": 40.73201639107774,
+          "datum_upper_um": 40.7320911173543
+        },
+        {
+          "target": "bushing-3-1",
+          "reference": "bushing-3-5",
+          "entry_xz_um": [
+            38.378625543599306,
+            8.309619088739968
+          ],
+          "clearance_limit_um": 81.62068967569844,
+          "datum_lower_um": 40.73201639107774,
+          "datum_upper_um": 40.7320911173543
+        },
+        {
+          "target": "bushing-3-2",
+          "reference": "bushing-3-5",
+          "entry_xz_um": [
+            38.378625543599306,
+            8.309619088739968
+          ],
+          "clearance_limit_um": 144.81750870740626,
+          "datum_lower_um": 40.73201639107774,
+          "datum_upper_um": 40.7320911173543
+        },
+        {
+          "target": "bushing-3-3",
+          "reference": "bushing-3-5",
+          "entry_xz_um": [
+            38.378625543599306,
+            8.309619088739968
+          ],
+          "clearance_limit_um": 112.60380545971813,
+          "datum_lower_um": 40.73201639107774,
+          "datum_upper_um": 40.7320911173543
+        },
+        {
+          "target": "bushing-3-4",
+          "reference": "bushing-3-1",
+          "entry_xz_um": [
+            -39,
+            38
+          ],
+          "clearance_limit_um": 27.114309086172383,
+          "datum_lower_um": 25.52955545454693,
+          "datum_upper_um": 25.529583063812034
+        },
+        {
+          "target": "bushing-3-5",
+          "reference": "bushing-3-5",
+          "entry_xz_um": [
+            38.378625543599306,
+            8.309619088739968
+          ],
+          "clearance_limit_um": 44.82847437114188,
+          "datum_lower_um": 40.73201639107774,
+          "datum_upper_um": 40.7320911173543
+        },
+        {
+          "target": "bushing-3-6",
+          "reference": "bushing-3-5",
+          "entry_xz_um": [
+            38.378625543599306,
+            8.309619088739968
+          ],
+          "clearance_limit_um": 69.4174560950561,
+          "datum_lower_um": 40.73201639107774,
+          "datum_upper_um": 40.7320911173543
+        },
+        {
+          "target": "bushing-3-7",
+          "reference": "bushing-3-5",
+          "entry_xz_um": [
+            38.378625543599306,
+            8.309619088739968
+          ],
+          "clearance_limit_um": 46.67228119261111,
+          "datum_lower_um": 40.73201639107774,
+          "datum_upper_um": 40.7320911173543
+        },
+        {
+          "target": "bushing-3-8",
+          "reference": "bushing-3-5",
+          "entry_xz_um": [
+            38.378625543599306,
+            8.309619088739968
+          ],
+          "clearance_limit_um": 86.25650227519941,
+          "datum_lower_um": 40.73201639107774,
+          "datum_upper_um": 40.7320911173543
+        }
+      ]
+    }
+  ]
+}
