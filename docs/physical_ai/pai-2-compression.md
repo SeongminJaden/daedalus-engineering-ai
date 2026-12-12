@@ -252,6 +252,25 @@ python -m pytest -q tests/test_roller_longitudinal_section.py
 
 [Archived intervals and mesh digests](roller-web-405-longitudinal.json).
 
+### Axial coverage across the assembled conveyor
+
+Using the same longitudinal section and 14 mm wide window around each
+roller axis, we checked the central 3 mm of all 48 pin sites on the
+complete job 400 source and decoded export. All 48 source sites had one
+uninterrupted projected interval. In the export, only the negative-Z
+ends of rollers 12, 13, 17 and 23 retained the full interval. The other
+44 windows contained no trace. None had partial coverage in this plane.
+
+The four surviving traces match the four positions with enclosing
+transverse profiles at all three stations. None met the original
+5.75–6.25 mm radial band at all stations on their nominal axes. Thus
+the full axial span and the radial shape yield different decisions on
+the same four sites. Both are mesh observations at specified sections.
+
+Run `python -m scripts.measure_axle_longitudinal_sections artifacts/beta/complex-workcell-001`
+for the [48 paired axial measurements](workcell-web-400-longitudinal.csv).
+[Radial acceptance at the same sites](workcell-web-400-pin-radial-band.json).
+
 ### Three-dimensional cable spacing, including the terminal ends
 
 The eight named cable meshes in job 400 remain ordered along Z. For each

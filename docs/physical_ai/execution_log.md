@@ -7781,3 +7781,18 @@ whereas the archived job 405 return had no coverage. The synthetic control
 regression passed. The guide and issue dashboard were checked. All 13
 reports remained New without replies and 43 credits remained.
 [Gap control and longitudinal measurements](pai-2-compression.md#an-axle-break-between-inspection-stations).
+
+### 2026-12-12 · eccentric startup load and conveyor axle coverage
+
+At the bent pose and 20 kg payload, moving the load center to tool-local
+(80, 40, 20) mm changed the 3 mm forearm's elbow output from 87.628 to
+107.244 N·m at +4 rad/s². The positive acceleration limit fell from
+6.340 to 1.158 rad/s². Five regressions passed, including finite-difference
+virtual work checks across all axes. [Startup example](../../core/assembly/README.md#include-an-eccentric-point-payload-in-the-startup-case).
+
+Of 48 job 400 source axle locations, all covered the central 3 mm in the
+longitudinal inspection plane. Four negative-Z sites retained the complete
+trace in the archive export; all four failed the independent radial band
+on their nominal axes. The guide and issue dashboard were checked. There
+were 13 New reports, no replies and 43 credits. No new submission.
+[Conveyor measurements](pai-2-compression.md#axial-coverage-across-the-assembled-conveyor).

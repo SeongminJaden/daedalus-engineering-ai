@@ -4424,3 +4424,28 @@ excluding zero can still satisfy the ratings through signed inertial
 cancellation; `static_holding_passes` reports the independent holding
 condition. A gravity overload on a zero-coupling axis excludes every
 acceleration and appears in `constant_overloads`.
+
+#### Include an eccentric point payload in the startup case
+
+```sh
+python -m projects.manipulator.startup_torque --pose-rad 0 .5 -1 .2 .5 .3 \
+  --joint j3_elbow --acceleration-rad-s2 4 --payload-kg 20 --payload-com-m .08 .04 .02 \
+  --compare-section forearm .07 .05 .003 --limits-nm 30 141 95 20 50 20
+```
+
+The three offset components are metres in the final tool frame; omitting
+them places the mass at its origin. At this bent pose the offset payload
+center is (0.621938, 0.149021, 0.058898) m in world coordinates. Its
+point Jacobian determines both the gravitational moment and the payload
+contribution to the joint mass matrix. The payload has no independent
+rotational inertia in this model.
+
+| 3 mm forearm, same 20 kg payload | Elbow gravity torque | Elbow acceleration torque at +4 rad/s² | Elbow output | Highest permitted positive elbow acceleration |
+| --- | ---: | ---: | ---: | ---: |
+| Tool origin | 75.025411 N·m | 12.602761 N·m | 87.628172 N·m | 6.339750 rad/s² |
+| Tool-local (0.08, 0.04, 0.02) m | 90.013266 N·m | 17.230290 N·m | 107.243555 N·m | 1.157667 rad/s² |
+
+Both configurations can hold the static load. At +4 rad/s² the offset
+payload exceeds the 95 N·m elbow and 141 N·m shoulder ratings; the
+centered payload passes all six. The elbow rating sets the positive
+acceleration boundary in both cases.

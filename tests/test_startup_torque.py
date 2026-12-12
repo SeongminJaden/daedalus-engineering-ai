@@ -72,3 +72,33 @@ def test_static_overload_can_be_cancelled_only_on_acceleration_coupled_axes():
     assert conflict["upper_limiting_joints"] == ["stationary"]
     with pytest.raises(ValueError,match="six finite"):
         startup_torque([0]*6,"j3_elbow",4.,limits_nm=[10]*5)
+
+
+def test_eccentric_payload_gravity_and_acceleration_match_finite_difference_virtual_work():
+    import numpy as np
+    from core.assembly import forward_kinematics, gravity_vector
+
+    arm = build_arm()
+    q = np.array([0.,.5,-1.,.2,.5,.3])
+    local = np.array([.08,.04,.02,1.])
+    mass, acceleration = 20., 4.
+    ratings = [30.,141.,95.,20.,50.,20.]
+    opts = dict(section_overrides={"forearm":Section(.07,.05,.003)}, limits_nm=ratings)
+    centered = startup_torque(q,"j3_elbow",acceleration,payload_kg=mass,**opts)
+    assert centered == startup_torque(q,"j3_elbow",acceleration,payload_kg=mass,payload_com_m=[0,0,0],**opts)
+    loaded = startup_torque(q,"j3_elbow",acceleration,payload_kg=mass,payload_com_m=local[:3],**opts)["candidate"]
+    empty = startup_torque(q,"j3_elbow",acceleration,payload_kg=0.,**opts)["candidate"]
+    def world(angles):
+        return (forward_kinematics(arm,angles).tool @ local)[:3]
+    step = 1e-6
+    columns = [(world(q+v)-world(q-v))/(2*step) for v in step*np.eye(6)]
+    assert loaded["payload_com_world_m"] == pytest.approx(world(q))
+    for i, name in enumerate(loaded["joints"]):
+        full, bare = loaded["joints"][name], empty["joints"][name]
+        assert full["gravity_nm"]-bare["gravity_nm"] == pytest.approx(-mass*(columns[i] @ gravity_vector()),abs=4e-8)
+        assert full["acceleration_nm"]-bare["acceleration_nm"] == pytest.approx(
+            mass * acceleration * (columns[i] @ columns[2]),abs=2e-8)
+    assert centered["candidate"]["acceleration_interval"]["requested_passes"]
+    assert not loaded["acceleration_interval"]["requested_passes"]
+    with pytest.raises(ValueError,match="tool-local"):
+        startup_torque(q,"j3_elbow",acceleration,payload_com_m=(0,float("inf"),0))
