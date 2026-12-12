@@ -7205,3 +7205,20 @@ Of shoulder ratios 54, 54.5 and 55, only 54.5 retains the requested 1%
 standstill torque and 0.5% speed reserves for the 60 mm case. The motor
 has 0.080871 N·m and 1 rad/s spare at that ratio.
 [Reserve comparison](../../core/assembly/README.md#reserve-torque-and-speed-in-the-stroke-ratio-catalog).
+
+### WEB job 400 · tray recognition with unknown background height
+
+A height separation fitted from the scanline recovered all four tray
+identities on both meshes with the background 1 mm below the bench and
+a 0.25 mm per-ray error allowance. At 0.49 mm only the source retained
+the specified separation. A common 21 mm height offset preserved the
+result. The dashboard showed 13 New reports and 43 credits; saved meshes
+supplied the measurements.
+[Cutoff inference and controls](pai-2-compression.md#inferring-the-height-cutoff-from-the-scanline).
+
+### Robot design · compare named gearboxes at the same reduction
+
+Two illustrative parts with the same 54.5 reduction and different
+blocked torque transfer factors required 5.045260 and 4.799150 N·m.
+Only the latter retained the specified reserves on a 5 N·m motor.
+[Part comparison](../../core/assembly/README.md#compare-named-gearboxes-with-different-blocked-torque-factors).

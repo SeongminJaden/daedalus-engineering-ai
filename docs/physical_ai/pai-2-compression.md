@@ -1863,3 +1863,35 @@ background of known height and calibrated camera orientation.
 
 Append `--background` to the identity replay for the
 [per-tray results and bias controls](workcell-web-400-tray-background.json).
+
+### Inferring the height cutoff from the scanline
+
+For each of the four poses inferred from local landmarks, use the CAD
+bench ends to partition the wide scanline into predicted bench and
+background. Exclude samples within half a pixel of either edge. The
+largest measured background height and smallest measured bench height
+bound the possible separating thresholds. Their difference is the class
+separation. The matcher receives no background height. Adding 21 mm to
+every observed height preserved all separations.
+
+For independent bounded height errors of magnitude e, the ordering of
+the two classes survives all such errors if the measured separation is
+greater than 2e. We tested three level backgrounds on both meshes.
+The table gives the number of trays for which the correct hypothesis
+alone met the specified separation criterion, out of four per mesh.
+
+| Plane below nominal bench | Error bound | Source | WEB export |
+| --- | ---: | ---: | ---: |
+| 40 mm | 0.49 mm | 4 | 4 |
+| 1 mm | 0.25 mm | 4 | 4 |
+| 1 mm | 0.49 mm | 4 | 0 |
+| Flush | 0.001 mm | 0 | 0 |
+
+With the plane 1 mm below the bench the separation was 1.00001 mm on the
+source and 0.96532 mm on the export. At a 0.49 mm per-ray bound the latter
+falls short of the 0.98 mm requirement. This is loss of a worst-case
+margin on the saved mesh. The experiment did not measure sensor error.
+Local landmark estimates and camera orientation are held fixed.
+
+Run the identity replay with `--infer-cutoff` for the
+[per-hypothesis separation intervals](workcell-web-400-inferred-cutoff.json).

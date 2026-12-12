@@ -1,0 +1,966 @@
+{
+  "job": 400,
+  "mesh_sha256": {
+    "workcell.glb": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+    "decoded.glb": "37e6db59740c0376ad0824230ffd6ae00113530ef4f37d8edb8c2a03b02629cb"
+  },
+  "motion_xz_mm": [
+    7.3,
+    -5.7
+  ],
+  "pitch_mm": 5,
+  "rows": [
+    {
+      "mesh": "workcell.glb",
+      "true_tray": 0,
+      "simulated_plane_m": 0.7,
+      "fits": [
+        {
+          "tray": 0,
+          "max_background_m": 0.7,
+          "min_foreground_m": 0.7400000095367432,
+          "separation_mm": 40.00000953674321
+        },
+        {
+          "tray": 1,
+          "max_background_m": 0.7,
+          "min_foreground_m": 0.7,
+          "separation_mm": 0.0
+        },
+        {
+          "tray": 2,
+          "max_background_m": 0.8259999752044678,
+          "min_foreground_m": 0.7,
+          "separation_mm": -125.99997520446782
+        },
+        {
+          "tray": 3,
+          "max_background_m": 0.8259999752044678,
+          "min_foreground_m": 0.7,
+          "separation_mm": -125.99997520446782
+        }
+      ],
+      "candidates_by_per_ray_error_mm": {
+        "0.001": [
+          0
+        ],
+        "0.25": [
+          0
+        ],
+        "0.49": [
+          0
+        ]
+      }
+    },
+    {
+      "mesh": "workcell.glb",
+      "true_tray": 0,
+      "simulated_plane_m": 0.739,
+      "fits": [
+        {
+          "tray": 0,
+          "max_background_m": 0.739,
+          "min_foreground_m": 0.7400000095367432,
+          "separation_mm": 1.0000095367431738
+        },
+        {
+          "tray": 1,
+          "max_background_m": 0.739,
+          "min_foreground_m": 0.739,
+          "separation_mm": 0.0
+        },
+        {
+          "tray": 2,
+          "max_background_m": 0.8259999752044678,
+          "min_foreground_m": 0.739,
+          "separation_mm": -86.99997520446779
+        },
+        {
+          "tray": 3,
+          "max_background_m": 0.8259999752044678,
+          "min_foreground_m": 0.739,
+          "separation_mm": -86.99997520446779
+        }
+      ],
+      "candidates_by_per_ray_error_mm": {
+        "0.001": [
+          0
+        ],
+        "0.25": [
+          0
+        ],
+        "0.49": [
+          0
+        ]
+      }
+    },
+    {
+      "mesh": "workcell.glb",
+      "true_tray": 0,
+      "simulated_plane_m": 0.74,
+      "fits": [
+        {
+          "tray": 0,
+          "max_background_m": 0.74,
+          "min_foreground_m": 0.7400000095367432,
+          "separation_mm": 9.536743172944284e-06
+        },
+        {
+          "tray": 1,
+          "max_background_m": 0.74,
+          "min_foreground_m": 0.74,
+          "separation_mm": 0.0
+        },
+        {
+          "tray": 2,
+          "max_background_m": 0.8259999752044678,
+          "min_foreground_m": 0.74,
+          "separation_mm": -85.99997520446779
+        },
+        {
+          "tray": 3,
+          "max_background_m": 0.8259999752044678,
+          "min_foreground_m": 0.74,
+          "separation_mm": -85.99997520446779
+        }
+      ],
+      "candidates_by_per_ray_error_mm": {
+        "0.001": [],
+        "0.25": [],
+        "0.49": []
+      }
+    },
+    {
+      "mesh": "workcell.glb",
+      "true_tray": 1,
+      "simulated_plane_m": 0.7,
+      "fits": [
+        {
+          "tray": 0,
+          "max_background_m": 0.8259999752044678,
+          "min_foreground_m": 0.7400000095367432,
+          "separation_mm": -85.99996566772461
+        },
+        {
+          "tray": 1,
+          "max_background_m": 0.7,
+          "min_foreground_m": 0.7400000095367432,
+          "separation_mm": 40.00000953674321
+        },
+        {
+          "tray": 2,
+          "max_background_m": 0.8259999752044678,
+          "min_foreground_m": 0.7,
+          "separation_mm": -125.99997520446782
+        },
+        {
+          "tray": 3,
+          "max_background_m": 0.8259999752044678,
+          "min_foreground_m": 0.7,
+          "separation_mm": -125.99997520446782
+        }
+      ],
+      "candidates_by_per_ray_error_mm": {
+        "0.001": [
+          1
+        ],
+        "0.25": [
+          1
+        ],
+        "0.49": [
+          1
+        ]
+      }
+    },
+    {
+      "mesh": "workcell.glb",
+      "true_tray": 1,
+      "simulated_plane_m": 0.739,
+      "fits": [
+        {
+          "tray": 0,
+          "max_background_m": 0.8259999752044678,
+          "min_foreground_m": 0.7400000095367432,
+          "separation_mm": -85.99996566772461
+        },
+        {
+          "tray": 1,
+          "max_background_m": 0.739,
+          "min_foreground_m": 0.7400000095367432,
+          "separation_mm": 1.0000095367431738
+        },
+        {
+          "tray": 2,
+          "max_background_m": 0.8259999752044678,
+          "min_foreground_m": 0.739,
+          "separation_mm": -86.99997520446779
+        },
+        {
+          "tray": 3,
+          "max_background_m": 0.8259999752044678,
+          "min_foreground_m": 0.739,
+          "separation_mm": -86.99997520446779
+        }
+      ],
+      "candidates_by_per_ray_error_mm": {
+        "0.001": [
+          1
+        ],
+        "0.25": [
+          1
+        ],
+        "0.49": [
+          1
+        ]
+      }
+    },
+    {
+      "mesh": "workcell.glb",
+      "true_tray": 1,
+      "simulated_plane_m": 0.74,
+      "fits": [
+        {
+          "tray": 0,
+          "max_background_m": 0.8259999752044678,
+          "min_foreground_m": 0.7400000095367432,
+          "separation_mm": -85.99996566772461
+        },
+        {
+          "tray": 1,
+          "max_background_m": 0.74,
+          "min_foreground_m": 0.7400000095367432,
+          "separation_mm": 9.536743172944284e-06
+        },
+        {
+          "tray": 2,
+          "max_background_m": 0.8259999752044678,
+          "min_foreground_m": 0.74,
+          "separation_mm": -85.99997520446779
+        },
+        {
+          "tray": 3,
+          "max_background_m": 0.8259999752044678,
+          "min_foreground_m": 0.74,
+          "separation_mm": -85.99997520446779
+        }
+      ],
+      "candidates_by_per_ray_error_mm": {
+        "0.001": [],
+        "0.25": [],
+        "0.49": []
+      }
+    },
+    {
+      "mesh": "workcell.glb",
+      "true_tray": 2,
+      "simulated_plane_m": 0.7,
+      "fits": [
+        {
+          "tray": 0,
+          "max_background_m": 0.8259999752044678,
+          "min_foreground_m": 0.7,
+          "separation_mm": -125.99997520446782
+        },
+        {
+          "tray": 1,
+          "max_background_m": 0.8259999752044678,
+          "min_foreground_m": 0.7,
+          "separation_mm": -125.99997520446782
+        },
+        {
+          "tray": 2,
+          "max_background_m": 0.7,
+          "min_foreground_m": 0.7400000095367432,
+          "separation_mm": 40.00000953674321
+        },
+        {
+          "tray": 3,
+          "max_background_m": 0.8259999752044678,
+          "min_foreground_m": 0.7400000095367432,
+          "separation_mm": -85.99996566772461
+        }
+      ],
+      "candidates_by_per_ray_error_mm": {
+        "0.001": [
+          2
+        ],
+        "0.25": [
+          2
+        ],
+        "0.49": [
+          2
+        ]
+      }
+    },
+    {
+      "mesh": "workcell.glb",
+      "true_tray": 2,
+      "simulated_plane_m": 0.739,
+      "fits": [
+        {
+          "tray": 0,
+          "max_background_m": 0.8259999752044678,
+          "min_foreground_m": 0.739,
+          "separation_mm": -86.99997520446779
+        },
+        {
+          "tray": 1,
+          "max_background_m": 0.8259999752044678,
+          "min_foreground_m": 0.739,
+          "separation_mm": -86.99997520446779
+        },
+        {
+          "tray": 2,
+          "max_background_m": 0.739,
+          "min_foreground_m": 0.7400000095367432,
+          "separation_mm": 1.0000095367431738
+        },
+        {
+          "tray": 3,
+          "max_background_m": 0.8259999752044678,
+          "min_foreground_m": 0.7400000095367432,
+          "separation_mm": -85.99996566772461
+        }
+      ],
+      "candidates_by_per_ray_error_mm": {
+        "0.001": [
+          2
+        ],
+        "0.25": [
+          2
+        ],
+        "0.49": [
+          2
+        ]
+      }
+    },
+    {
+      "mesh": "workcell.glb",
+      "true_tray": 2,
+      "simulated_plane_m": 0.74,
+      "fits": [
+        {
+          "tray": 0,
+          "max_background_m": 0.8259999752044678,
+          "min_foreground_m": 0.74,
+          "separation_mm": -85.99997520446779
+        },
+        {
+          "tray": 1,
+          "max_background_m": 0.8259999752044678,
+          "min_foreground_m": 0.74,
+          "separation_mm": -85.99997520446779
+        },
+        {
+          "tray": 2,
+          "max_background_m": 0.74,
+          "min_foreground_m": 0.7400000095367432,
+          "separation_mm": 9.536743172944284e-06
+        },
+        {
+          "tray": 3,
+          "max_background_m": 0.8259999752044678,
+          "min_foreground_m": 0.7400000095367432,
+          "separation_mm": -85.99996566772461
+        }
+      ],
+      "candidates_by_per_ray_error_mm": {
+        "0.001": [],
+        "0.25": [],
+        "0.49": []
+      }
+    },
+    {
+      "mesh": "workcell.glb",
+      "true_tray": 3,
+      "simulated_plane_m": 0.7,
+      "fits": [
+        {
+          "tray": 0,
+          "max_background_m": 0.8259999752044678,
+          "min_foreground_m": 0.7,
+          "separation_mm": -125.99997520446782
+        },
+        {
+          "tray": 1,
+          "max_background_m": 0.8259999752044678,
+          "min_foreground_m": 0.7,
+          "separation_mm": -125.99997520446782
+        },
+        {
+          "tray": 2,
+          "max_background_m": 0.7,
+          "min_foreground_m": 0.7,
+          "separation_mm": 0.0
+        },
+        {
+          "tray": 3,
+          "max_background_m": 0.7,
+          "min_foreground_m": 0.7400000095367432,
+          "separation_mm": 40.00000953674321
+        }
+      ],
+      "candidates_by_per_ray_error_mm": {
+        "0.001": [
+          3
+        ],
+        "0.25": [
+          3
+        ],
+        "0.49": [
+          3
+        ]
+      }
+    },
+    {
+      "mesh": "workcell.glb",
+      "true_tray": 3,
+      "simulated_plane_m": 0.739,
+      "fits": [
+        {
+          "tray": 0,
+          "max_background_m": 0.8259999752044678,
+          "min_foreground_m": 0.739,
+          "separation_mm": -86.99997520446779
+        },
+        {
+          "tray": 1,
+          "max_background_m": 0.8259999752044678,
+          "min_foreground_m": 0.739,
+          "separation_mm": -86.99997520446779
+        },
+        {
+          "tray": 2,
+          "max_background_m": 0.739,
+          "min_foreground_m": 0.739,
+          "separation_mm": 0.0
+        },
+        {
+          "tray": 3,
+          "max_background_m": 0.739,
+          "min_foreground_m": 0.7400000095367432,
+          "separation_mm": 1.0000095367431738
+        }
+      ],
+      "candidates_by_per_ray_error_mm": {
+        "0.001": [
+          3
+        ],
+        "0.25": [
+          3
+        ],
+        "0.49": [
+          3
+        ]
+      }
+    },
+    {
+      "mesh": "workcell.glb",
+      "true_tray": 3,
+      "simulated_plane_m": 0.74,
+      "fits": [
+        {
+          "tray": 0,
+          "max_background_m": 0.8259999752044678,
+          "min_foreground_m": 0.74,
+          "separation_mm": -85.99997520446779
+        },
+        {
+          "tray": 1,
+          "max_background_m": 0.8259999752044678,
+          "min_foreground_m": 0.74,
+          "separation_mm": -85.99997520446779
+        },
+        {
+          "tray": 2,
+          "max_background_m": 0.74,
+          "min_foreground_m": 0.74,
+          "separation_mm": 0.0
+        },
+        {
+          "tray": 3,
+          "max_background_m": 0.74,
+          "min_foreground_m": 0.7400000095367432,
+          "separation_mm": 9.536743172944284e-06
+        }
+      ],
+      "candidates_by_per_ray_error_mm": {
+        "0.001": [],
+        "0.25": [],
+        "0.49": []
+      }
+    },
+    {
+      "mesh": "decoded.glb",
+      "true_tray": 0,
+      "simulated_plane_m": 0.7,
+      "fits": [
+        {
+          "tray": 0,
+          "max_background_m": 0.7,
+          "min_foreground_m": 0.7399653196334839,
+          "separation_mm": 39.96531963348393
+        },
+        {
+          "tray": 1,
+          "max_background_m": 0.7,
+          "min_foreground_m": 0.7,
+          "separation_mm": 0.0
+        },
+        {
+          "tray": 2,
+          "max_background_m": 0.826015293598175,
+          "min_foreground_m": 0.7,
+          "separation_mm": -126.01529359817509
+        },
+        {
+          "tray": 3,
+          "max_background_m": 0.826015293598175,
+          "min_foreground_m": 0.7,
+          "separation_mm": -126.01529359817509
+        }
+      ],
+      "candidates_by_per_ray_error_mm": {
+        "0.001": [
+          0
+        ],
+        "0.25": [
+          0
+        ],
+        "0.49": [
+          0
+        ]
+      }
+    },
+    {
+      "mesh": "decoded.glb",
+      "true_tray": 0,
+      "simulated_plane_m": 0.739,
+      "fits": [
+        {
+          "tray": 0,
+          "max_background_m": 0.739,
+          "min_foreground_m": 0.7399653196334839,
+          "separation_mm": 0.9653196334838965
+        },
+        {
+          "tray": 1,
+          "max_background_m": 0.739,
+          "min_foreground_m": 0.739,
+          "separation_mm": 0.0
+        },
+        {
+          "tray": 2,
+          "max_background_m": 0.826015293598175,
+          "min_foreground_m": 0.739,
+          "separation_mm": -87.01529359817506
+        },
+        {
+          "tray": 3,
+          "max_background_m": 0.826015293598175,
+          "min_foreground_m": 0.739,
+          "separation_mm": -87.01529359817506
+        }
+      ],
+      "candidates_by_per_ray_error_mm": {
+        "0.001": [
+          0
+        ],
+        "0.25": [
+          0
+        ],
+        "0.49": []
+      }
+    },
+    {
+      "mesh": "decoded.glb",
+      "true_tray": 0,
+      "simulated_plane_m": 0.74,
+      "fits": [
+        {
+          "tray": 0,
+          "max_background_m": 0.74,
+          "min_foreground_m": 0.74,
+          "separation_mm": 0.0
+        },
+        {
+          "tray": 1,
+          "max_background_m": 0.74,
+          "min_foreground_m": 0.74,
+          "separation_mm": 0.0
+        },
+        {
+          "tray": 2,
+          "max_background_m": 0.826015293598175,
+          "min_foreground_m": 0.74,
+          "separation_mm": -86.01529359817506
+        },
+        {
+          "tray": 3,
+          "max_background_m": 0.826015293598175,
+          "min_foreground_m": 0.74,
+          "separation_mm": -86.01529359817506
+        }
+      ],
+      "candidates_by_per_ray_error_mm": {
+        "0.001": [],
+        "0.25": [],
+        "0.49": []
+      }
+    },
+    {
+      "mesh": "decoded.glb",
+      "true_tray": 1,
+      "simulated_plane_m": 0.7,
+      "fits": [
+        {
+          "tray": 0,
+          "max_background_m": 0.826015293598175,
+          "min_foreground_m": 0.7399653196334839,
+          "separation_mm": -86.04997396469116
+        },
+        {
+          "tray": 1,
+          "max_background_m": 0.7,
+          "min_foreground_m": 0.7399653196334839,
+          "separation_mm": 39.96531963348393
+        },
+        {
+          "tray": 2,
+          "max_background_m": 0.826015293598175,
+          "min_foreground_m": 0.7,
+          "separation_mm": -126.01529359817509
+        },
+        {
+          "tray": 3,
+          "max_background_m": 0.826015293598175,
+          "min_foreground_m": 0.7,
+          "separation_mm": -126.01529359817509
+        }
+      ],
+      "candidates_by_per_ray_error_mm": {
+        "0.001": [
+          1
+        ],
+        "0.25": [
+          1
+        ],
+        "0.49": [
+          1
+        ]
+      }
+    },
+    {
+      "mesh": "decoded.glb",
+      "true_tray": 1,
+      "simulated_plane_m": 0.739,
+      "fits": [
+        {
+          "tray": 0,
+          "max_background_m": 0.826015293598175,
+          "min_foreground_m": 0.7399653196334839,
+          "separation_mm": -86.04997396469116
+        },
+        {
+          "tray": 1,
+          "max_background_m": 0.739,
+          "min_foreground_m": 0.7399653196334839,
+          "separation_mm": 0.9653196334838965
+        },
+        {
+          "tray": 2,
+          "max_background_m": 0.826015293598175,
+          "min_foreground_m": 0.739,
+          "separation_mm": -87.01529359817506
+        },
+        {
+          "tray": 3,
+          "max_background_m": 0.826015293598175,
+          "min_foreground_m": 0.739,
+          "separation_mm": -87.01529359817506
+        }
+      ],
+      "candidates_by_per_ray_error_mm": {
+        "0.001": [
+          1
+        ],
+        "0.25": [
+          1
+        ],
+        "0.49": []
+      }
+    },
+    {
+      "mesh": "decoded.glb",
+      "true_tray": 1,
+      "simulated_plane_m": 0.74,
+      "fits": [
+        {
+          "tray": 0,
+          "max_background_m": 0.826015293598175,
+          "min_foreground_m": 0.74,
+          "separation_mm": -86.01529359817506
+        },
+        {
+          "tray": 1,
+          "max_background_m": 0.74,
+          "min_foreground_m": 0.74,
+          "separation_mm": 0.0
+        },
+        {
+          "tray": 2,
+          "max_background_m": 0.826015293598175,
+          "min_foreground_m": 0.74,
+          "separation_mm": -86.01529359817506
+        },
+        {
+          "tray": 3,
+          "max_background_m": 0.826015293598175,
+          "min_foreground_m": 0.74,
+          "separation_mm": -86.01529359817506
+        }
+      ],
+      "candidates_by_per_ray_error_mm": {
+        "0.001": [],
+        "0.25": [],
+        "0.49": []
+      }
+    },
+    {
+      "mesh": "decoded.glb",
+      "true_tray": 2,
+      "simulated_plane_m": 0.7,
+      "fits": [
+        {
+          "tray": 0,
+          "max_background_m": 0.826015293598175,
+          "min_foreground_m": 0.7,
+          "separation_mm": -126.01529359817509
+        },
+        {
+          "tray": 1,
+          "max_background_m": 0.826015293598175,
+          "min_foreground_m": 0.7,
+          "separation_mm": -126.01529359817509
+        },
+        {
+          "tray": 2,
+          "max_background_m": 0.7,
+          "min_foreground_m": 0.7399653196334839,
+          "separation_mm": 39.96531963348393
+        },
+        {
+          "tray": 3,
+          "max_background_m": 0.826015293598175,
+          "min_foreground_m": 0.7399653196334839,
+          "separation_mm": -86.04997396469116
+        }
+      ],
+      "candidates_by_per_ray_error_mm": {
+        "0.001": [
+          2
+        ],
+        "0.25": [
+          2
+        ],
+        "0.49": [
+          2
+        ]
+      }
+    },
+    {
+      "mesh": "decoded.glb",
+      "true_tray": 2,
+      "simulated_plane_m": 0.739,
+      "fits": [
+        {
+          "tray": 0,
+          "max_background_m": 0.826015293598175,
+          "min_foreground_m": 0.739,
+          "separation_mm": -87.01529359817506
+        },
+        {
+          "tray": 1,
+          "max_background_m": 0.826015293598175,
+          "min_foreground_m": 0.739,
+          "separation_mm": -87.01529359817506
+        },
+        {
+          "tray": 2,
+          "max_background_m": 0.739,
+          "min_foreground_m": 0.7399653196334839,
+          "separation_mm": 0.9653196334838965
+        },
+        {
+          "tray": 3,
+          "max_background_m": 0.826015293598175,
+          "min_foreground_m": 0.7399653196334839,
+          "separation_mm": -86.04997396469116
+        }
+      ],
+      "candidates_by_per_ray_error_mm": {
+        "0.001": [
+          2
+        ],
+        "0.25": [
+          2
+        ],
+        "0.49": []
+      }
+    },
+    {
+      "mesh": "decoded.glb",
+      "true_tray": 2,
+      "simulated_plane_m": 0.74,
+      "fits": [
+        {
+          "tray": 0,
+          "max_background_m": 0.826015293598175,
+          "min_foreground_m": 0.74,
+          "separation_mm": -86.01529359817506
+        },
+        {
+          "tray": 1,
+          "max_background_m": 0.826015293598175,
+          "min_foreground_m": 0.74,
+          "separation_mm": -86.01529359817506
+        },
+        {
+          "tray": 2,
+          "max_background_m": 0.74,
+          "min_foreground_m": 0.74,
+          "separation_mm": 0.0
+        },
+        {
+          "tray": 3,
+          "max_background_m": 0.826015293598175,
+          "min_foreground_m": 0.74,
+          "separation_mm": -86.01529359817506
+        }
+      ],
+      "candidates_by_per_ray_error_mm": {
+        "0.001": [],
+        "0.25": [],
+        "0.49": []
+      }
+    },
+    {
+      "mesh": "decoded.glb",
+      "true_tray": 3,
+      "simulated_plane_m": 0.7,
+      "fits": [
+        {
+          "tray": 0,
+          "max_background_m": 0.826015293598175,
+          "min_foreground_m": 0.7,
+          "separation_mm": -126.01529359817509
+        },
+        {
+          "tray": 1,
+          "max_background_m": 0.826015293598175,
+          "min_foreground_m": 0.7,
+          "separation_mm": -126.01529359817509
+        },
+        {
+          "tray": 2,
+          "max_background_m": 0.7,
+          "min_foreground_m": 0.7,
+          "separation_mm": 0.0
+        },
+        {
+          "tray": 3,
+          "max_background_m": 0.7,
+          "min_foreground_m": 0.7399653196334839,
+          "separation_mm": 39.96531963348393
+        }
+      ],
+      "candidates_by_per_ray_error_mm": {
+        "0.001": [
+          3
+        ],
+        "0.25": [
+          3
+        ],
+        "0.49": [
+          3
+        ]
+      }
+    },
+    {
+      "mesh": "decoded.glb",
+      "true_tray": 3,
+      "simulated_plane_m": 0.739,
+      "fits": [
+        {
+          "tray": 0,
+          "max_background_m": 0.826015293598175,
+          "min_foreground_m": 0.739,
+          "separation_mm": -87.01529359817506
+        },
+        {
+          "tray": 1,
+          "max_background_m": 0.826015293598175,
+          "min_foreground_m": 0.739,
+          "separation_mm": -87.01529359817506
+        },
+        {
+          "tray": 2,
+          "max_background_m": 0.739,
+          "min_foreground_m": 0.739,
+          "separation_mm": 0.0
+        },
+        {
+          "tray": 3,
+          "max_background_m": 0.739,
+          "min_foreground_m": 0.7399653196334839,
+          "separation_mm": 0.9653196334838965
+        }
+      ],
+      "candidates_by_per_ray_error_mm": {
+        "0.001": [
+          3
+        ],
+        "0.25": [
+          3
+        ],
+        "0.49": []
+      }
+    },
+    {
+      "mesh": "decoded.glb",
+      "true_tray": 3,
+      "simulated_plane_m": 0.74,
+      "fits": [
+        {
+          "tray": 0,
+          "max_background_m": 0.826015293598175,
+          "min_foreground_m": 0.74,
+          "separation_mm": -86.01529359817506
+        },
+        {
+          "tray": 1,
+          "max_background_m": 0.826015293598175,
+          "min_foreground_m": 0.74,
+          "separation_mm": -86.01529359817506
+        },
+        {
+          "tray": 2,
+          "max_background_m": 0.74,
+          "min_foreground_m": 0.74,
+          "separation_mm": 0.0
+        },
+        {
+          "tray": 3,
+          "max_background_m": 0.74,
+          "min_foreground_m": 0.74,
+          "separation_mm": 0.0
+        }
+      ],
+      "candidates_by_per_ray_error_mm": {
+        "0.001": [],
+        "0.25": [],
+        "0.49": []
+      }
+    }
+  ]
+}

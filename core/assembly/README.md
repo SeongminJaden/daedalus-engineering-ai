@@ -3706,3 +3706,24 @@ The minimum required reserves are 0.05 N·m and 0.55 rad/s. Each
 and separate pass flags. Margins filter the discrete catalog; the reported
 continuous interval uses the original motor ratings. The same margin flags
 apply to both shared and mandatory-stroke catalogs when both are requested.
+
+#### Compare named gearboxes with different blocked torque factors
+
+In the preceding 60 mm stroke command, substitute the following two
+illustrative part specifications for the ratio-only catalog. Keep the
+5 N·m motor, 2 rad/s joint speed, 110 rad/s speed limit and the 1% holding
+and 0.5% speed reserves.
+
+```sh
+--stroke-gearbox-part j2_shoulder A 54.5 .78 \
+--stroke-gearbox-part j2_shoulder B 54.5 .82
+```
+
+Both parts have a 54.5 reduction and require 109 rad/s. With the 0.78
+blocked factor, A requires **5.045260 N·m** of motor holding torque.
+With 0.82, B requires **4.799150 N·m** and leaves **0.200850 N·m**
+unused. Only B satisfies both reserves. The `stroke_gearbox_parts`
+record preserves both verdicts and the governing load witness. Use a
+measured or specified static transfer factor for each actual gearbox.
+The comparison holds the supplied output backlash fixed across parts.
+The configured drive continues to control stock selection.

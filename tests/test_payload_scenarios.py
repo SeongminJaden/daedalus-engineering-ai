@@ -653,6 +653,18 @@ def test_stroke_ratio_catalog_replays_working_ratio_and_speed_boundary():
     assert fast["holding_passes"] and not fast["speed_passes"]
     assert middle["holding_spare_nm"] == pytest.approx(5-214.474012565/(54.5*.8))
     assert middle["speed_spare_rad_s"] == 1. and middle["passes"]
+    part_opts = opts | dict(stroke_ratio_candidates=None, static_drives=[(joint,-50,.8)],
+                            catalog_holding_headroom=.01, catalog_speed_headroom=.005,
+                            stroke_gearbox_parts=[(joint,"B",54.5,.82),(joint,"A",54.5,.78)])
+    original = compare_scenarios([("center",[0,0,0])],**part_opts)
+    parts = original["candidates"][0]["required_com_travel"]["motor_holding"]["joints"][joint]["stroke_gearbox_parts"]
+    assert parts["viable_parts"] == ["B"]
+    a,b = parts["candidates"]
+    assert a["motor_holding_nm"] == pytest.approx(214.474012565/(54.5*.78))
+    assert b["motor_holding_nm"] == pytest.approx(214.474012565/(54.5*.82))
+    assert a["speed_spare_rad_s"] == b["speed_spare_rad_s"] == 1.
+    with pytest.raises(ValueError,match="Duplicate"):
+        compare_scenarios([("center",[0,0,0])],**(part_opts | {"stroke_gearbox_parts":[(joint,"A",54,.78)]*2}))
     accepted = run(55.)["selected"]
     assert accepted["required_com_travel"]["passes"]
     assert accepted["required_com_travel"]["motor_holding"]["joints"][joint]["required_nm"] == pytest.approx(214.474012565/44)

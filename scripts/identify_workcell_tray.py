@@ -39,7 +39,22 @@ def match(positions, offsets, observed, left, right, pitch):
     return candidates
 
 
-def replay(geometry, evidence, *, background=False):
+def fit_height_cutoffs(positions, offsets, measured, left, right, pitch):
+    """Find each candidate's open threshold interval from its two pixel classes."""
+    fits = []
+    for i, pos in enumerate(positions):
+        x = pos[0] + offsets
+        inside = (x > left + pitch/2) & (x < right - pitch/2)
+        outside = (x < left - pitch/2) | (x > right + pitch/2)
+        if not (inside.any() and outside.any()):
+            raise ValueError("Both sides of the predicted edge must be observed")
+        lower, upper = float(measured[outside].max()), float(measured[inside].min())
+        fits.append(dict(tray=i, max_background_m=lower, min_foreground_m=upper,
+                         separation_mm=1000*(upper-lower)))
+    return fits
+
+
+def replay(geometry, evidence, *, background=False, infer_cutoff=False):
     hashes = json.loads((evidence / "workcell-web-400-ring-alignment.json").read_text())["sha256"]
     centers = np.array([[x, -.62] for x in (.06, .33, .60, .87)])
     pitch = .005
@@ -56,6 +71,20 @@ def replay(geometry, evidence, *, background=False):
             camera = center + np.array([.0073, -.0057])
             local = detect(parts, camera).mean(axis=0)
             positions = centers - local
+            if infer_cutoff:
+                depth = silhouette(parts, camera[0]+offsets, camera[1], heights=True)
+                for plane in (.700, .739, .740):
+                    measured = np.maximum(depth, plane)
+                    fits = fit_height_cutoffs(positions, offsets, measured, left, right, pitch)
+                    # Opposite signed errors can shrink a gap by twice the per-ray bound.
+                    robust_ids = {str(error): [f["tray"] for f in fits if f["separation_mm"] > 2*error]
+                                  for error in (.001, .25, .49)}
+                    biased = fit_height_cutoffs(positions, offsets, measured+.021, left, right, pitch)
+                    if any(abs(a["separation_mm"]-b["separation_mm"]) > 1e-9 for a,b in zip(fits,biased)):
+                        raise ValueError("Common height bias changed a separation")
+                    rows.append(dict(mesh=name, true_tray=index, simulated_plane_m=plane,
+                                     fits=fits, candidates_by_per_ray_error_mm=robust_ids))
+                continue
             if background:
                 depth = silhouette(parts, camera[0]+offsets, camera[1], heights=True)
                 for height in (0., .700):
@@ -87,6 +116,8 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("geometry", type=Path)
     parser.add_argument("evidence", type=Path)
-    parser.add_argument("--background", action="store_true", help="Compare validity and height segmentation against two background planes")
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument("--infer-cutoff", action="store_true", help="Fit an unknown separating height for each camera hypothesis")
+    modes.add_argument("--background", action="store_true", help="Compare validity and height segmentation against two background planes")
     args = parser.parse_args()
-    print(json.dumps(replay(args.geometry, args.evidence, background=args.background), indent=2, allow_nan=False))
+    print(json.dumps(replay(args.geometry, args.evidence, background=args.background, infer_cutoff=args.infer_cutoff), indent=2, allow_nan=False))
