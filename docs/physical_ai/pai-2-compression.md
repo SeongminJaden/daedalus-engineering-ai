@@ -2334,6 +2334,8 @@ distances at 5 mm sampling pitch.
 
 ### Does a single stationary obstruction explain both views?
 
+![True and competing tray hypotheses with minimum foreground footprints drawn at the same scale](workcell-web-400-tray-ambiguity.svg)
+
 We fitted one rectangular footprint common to both views, with sides parallel
 to the initial sampling axes. For each pose hypothesis, the smallest bounding
 box containing every required foreground addition is sufficient to test
@@ -2354,3 +2356,17 @@ With the 80 mm strip at 2°, five initial poses survived, including tray 0
 at 8° and tray 2 at 98°. The latter still required no obstacle.
 Both meshes produced identical feasible sets. Append `--stationary` to the
 second-view replay command for the [per-pose rectangle bounds](workcell-web-400-stationary-rectangle.csv).
+
+The figure can be reproduced from the public measurement table using
+only the Python standard library:
+
+```sh
+python -m scripts.plot_workcell_tray_ambiguity \
+  docs/physical_ai/workcell-web-400-stationary-rectangle.csv \
+  docs/physical_ai/workcell-web-400-tray-ambiguity.svg
+```
+
+This experiment explains the limits of using tray geometry after marker
+loss. The source and export share the pose ambiguity. To evaluate a change
+to marker preservation, use the [isolated marker retest](#retesting-the-two-reported-job-400-failures)
+and compare recovered IDs at the frozen image sizes.

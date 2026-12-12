@@ -832,7 +832,8 @@ def test_required_common_additional_play_selects_lightest_qualified_stock():
     )
     for enforce, expected_wall in [(False, .003), (True, .004)]:
         signed_limits = dict(root_tension_limit_pa=15e6, root_compression_limit_pa=10e6) if enforce else {}
-        report = compare_scenarios([("center", [0, 0, 0])], **options, **signed_limits, require_stroke_assembly=enforce)
+        report = compare_scenarios([("center", [0, 0, 0])], **options, **signed_limits, require_stroke_assembly=enforce,
+                                   stroke_stress_range_limit_pa=5.35e6 if enforce else None)
         assert report["selected"]["upper_wall_m"] == expected_wall
         for stock in report["candidates"]:
             assembly = stock["required_com_travel"]["motor_holding"]["gearbox_assembly"]
@@ -856,6 +857,15 @@ def test_required_common_additional_play_selects_lightest_qualified_stock():
                 for term in ("elastic_m", "backlash_bound_m", "combined_bound_m"):
                     assert witness[term] == pytest.approx(point[term], abs=1e-12)
                 assert witness["combined_bound_m"] == pytest.approx(witness["shared_limit_m"])
+                combined = stock["required_com_travel"]["root_stress_range"]["continuous_service"]
+                baseline = combined["baseline"]
+                nominated = combined["baseline_and_gearbox_assembly"]
+                assert baseline["governing_upper"][0]["source"] == "stress_range"
+                expected = 23.97547408 if stock["upper_wall_m"] == .003 else 25.17187638
+                assert nominated["upper_payload_kg"] == pytest.approx(expected)
+                assert nominated["requested_covered"] == (stock["upper_wall_m"] == .004)
+                assert nominated["governing_upper"][0]["source"] == (
+                    "gearbox_assembly" if stock["upper_wall_m"] == .003 else "stress_range")
                 required = interval["requested_upper_displacement"]
                 assert required["payload_kg"] == 25.
                 assert (required["scenario"], required["endpoint"], required["pose"]) == (
@@ -1010,3 +1020,19 @@ def test_zero_stress_sensitivity_leaves_payload_span_unbounded_even_with_zero_ra
     span = _stress_range_payload_span(cases, 0., 10.)
     assert span["maximum_span_kg"] is None and span["upper_payload_kg"] is None
     assert span["maximum_abs_pa_per_kg"] == 0.
+
+
+def test_anchored_service_span_requires_lower_endpoint_and_preserves_ties():
+    from projects.manipulator.payload_scenarios import _anchored_service_span
+
+    baseline = dict(feasible=True, min_payload_kg=3., max_payload_kg=8., upper_witness={"pose":"a"})
+    slope = dict(upper_payload_kg=8., witness={"pose":"b"})
+    tied = _anchored_service_span([5.,8.], slope, {"baseline":baseline})
+    assert tied["requested_covered"] and tied["maximum_span_kg"] == 3.
+    assert {w["source"] for w in tied["governing_upper"]} == {"baseline","stress_range"}
+    blocked = _anchored_service_span([2.,8.], slope, {"baseline":baseline})
+    assert not blocked["lower_covered"] and blocked["upper_payload_kg"] is None
+    assert blocked["blocking_intervals"] == ["baseline"]
+    unbounded = _anchored_service_span([5.,100.], dict(slope,upper_payload_kg=None),
+                                       {"baseline":dict(baseline,max_payload_kg=None)})
+    assert unbounded["requested_covered"] and unbounded["upper_payload_kg"] is None

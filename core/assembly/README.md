@@ -4097,3 +4097,27 @@ The 3/3 mm stock needs a 0.227668 kg reduction in the requested upper
 mass to satisfy this criterion. For a revised service interval, rerun the
 stock selection to evaluate displacement, absolute stress, torque and
 any nominated drives at the new loads.
+
+#### Intersect the stress range and static payload limits
+
+For the nominated-gearbox command above, keep the directional limits
+`--root-tension-limit-pa 15000000 --root-compression-limit-pa 10000000`
+and add `--stroke-stress-range-limit-pa 5350000`. At the fixed 60 mm
+stroke, `required_com_travel.root_stress_range.continuous_service` gives
+two continuous intervals anchored at the requested 10 kg lower mass.
+
+| Upper / forearm wall | Baseline upper mass | Upper mass with nominated assembly | Governing assembly-inclusive constraint |
+| --- | ---: | ---: | --- |
+| 3 / 3 mm | 24.772332 kg | 23.975474 kg | Combined elastic displacement and gearbox play |
+| 4 / 3 mm | 25.171876 kg | 25.171876 kg | Root stress range |
+
+Each result intersects the stress range bound with the baseline static
+holding torque, root normal stress and tool displacement intervals at the
+stroke centers. The assembly-inclusive result also applies the interval for
+the nominated gear play, including its specified allowances. If any interval
+excludes the starting mass, `lower_covered` is false and
+`blocking_intervals` identifies it. With a covered lower mass, a null upper
+mass means the modeled interval has no finite upper end. Motor ratings,
+gearbox output ratings, speed checks and other point-load gates retain their
+separate verdicts for the originally requested service masses. Rerun them
+before adopting a revised upper mass.

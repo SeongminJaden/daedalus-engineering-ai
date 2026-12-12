@@ -7538,3 +7538,20 @@ gave upper masses of 24.772332 kg for 3/3 mm walls and 25.171876 kg
 for 4/3 mm walls. Forward corner calculations reproduced both boundaries;
 three focused tests passed. These are criterion-specific limits.
 [Payload span calculation](../../core/assembly/README.md#select-stock-for-a-specified-gearbox-manufacturing-allowance).
+
+### 2026-12-12 · public reproduction of the tray ambiguity figure
+
+An equal-scale plot now shows the two stationary footprints beside the
+known obstacle dimensions. The standard-library renderer reads the public
+CSV, checks agreement between source and export and requires no service
+account or downloaded workcell. The SVG was rendered and inspected.
+The figure links back to the isolated marker recovery protocol. The WEB
+guide and issue dashboard were checked: 13 New reports, no replies, 43 credits.
+[Figure and reproduction](pai-2-compression.md#does-a-single-stationary-obstruction-explain-both-views).
+
+Anchoring at 10 kg, applying the nominated gearbox play alongside the
+static and stress-range intervals reduced the 3/3 mm upper mass from
+24.772332 kg to 23.975474 kg. For 4/3 mm walls the root stress range
+remained governing at 25.171876 kg. Motor and gearbox point ratings
+remain scoped to their evaluated loads.
+[Combined interval example](../../core/assembly/README.md#intersect-the-stress-range-and-static-payload-limits).

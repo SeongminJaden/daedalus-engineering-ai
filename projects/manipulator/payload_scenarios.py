@@ -390,6 +390,24 @@ def _stress_range_payload_span(cases, limit_pa, lower_kg):
                     upper_wall_m=point["upper_wall_m"], forearm_wall_m=point["forearm_wall_m"]))
 
 
+def _anchored_service_span(requested, range_span, intervals):
+    low, high = requested
+    blocked = [name for name, span in intervals.items() if not span["feasible"] or
+               low < span["min_payload_kg"] or (span["max_payload_kg"] is not None and low > span["max_payload_kg"])]
+    result = dict(lower_payload_kg=low, lower_covered=not blocked, blocking_intervals=blocked,
+                  upper_payload_kg=None, maximum_span_kg=None, governing_upper=[], requested_covered=False)
+    if blocked:
+        return result
+    bounds = {name:(span["max_payload_kg"], span.get("upper_witness")) for name, span in intervals.items()}
+    bounds["stress_range"] = (range_span["upper_payload_kg"], range_span["witness"])
+    upper = min((value for value, _ in bounds.values() if value is not None), default=None)
+    result.update(upper_payload_kg=upper, maximum_span_kg=None if upper is None else upper-low,
+                  requested_covered=upper is None or high <= upper,
+                  governing_upper=[dict(source=name, witness=witness) for name, (value,witness) in bounds.items()
+                                   if upper is not None and value == upper])
+    return result
+
+
 def _stroke_play_interval(stock, options, start, end, replacements, *, upper_budget=False):
     spans = dict(options["elastic_play_spans"]) | replacements
     adjusted = options | {"elastic_play_spans":list(spans.items())}
@@ -865,6 +883,16 @@ def compare_scenarios(scenarios, *, export_directory=None, static_drives=None, m
                 gate["root_stress_range"] = dict(limit_pa=stroke_stress_range_limit_pa, headroom_pa=spare,
                                                  passes=spare >= 0., witness=peak,
                                                  range_limited_payload=service["range_limited_payload"])
+                centers_at_stroke = {"stroke_start":centers[origin_name], "stroke_end":endpoint["center_tool_m"]}
+                baseline = _common_service_interval({"stroke_start":origin_span, "stroke_end":endpoint["interval"]},
+                                                    centers_at_stroke, requested)
+                intervals = {"baseline":baseline}
+                combined = dict(baseline=_anchored_service_span(requested, service["range_limited_payload"], intervals))
+                if assembly:
+                    intervals["gearbox_assembly"] = gate["motor_holding"]["gearbox_assembly"]["service_interval"]
+                    combined["baseline_and_gearbox_assembly"] = _anchored_service_span(
+                        requested, service["range_limited_payload"], intervals)
+                gate["root_stress_range"]["continuous_service"] = combined
                 gate["passes"] &= spare >= 0.
             if require_stroke_assembly:
                 gate["baseline_stroke_passes"] = gate["passes"]
