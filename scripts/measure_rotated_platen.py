@@ -17,7 +17,13 @@ def measure(path, axes, normal):
     for i, profile in enumerate(roller_profiles(path, axes, 0.300)):
         if 19 <= i <= 21:
             lanes.append(axes[i] + profile @ rotation / 1000)
-    return equilibrium(lanes, axes[20][0])
+    center = axes[20][0]
+    nominal = equilibrium(lanes, center)
+    nominal["placement_offsets"] = [
+        dict(x_offset_mm=offset, **equilibrium(lanes, center + offset / 1000))
+        for offset in (-1., 1.)
+    ]
+    return nominal
 
 
 if __name__ == "__main__":

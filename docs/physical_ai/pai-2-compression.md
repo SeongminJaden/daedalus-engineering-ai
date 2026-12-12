@@ -299,6 +299,14 @@ both assets. This is rigid, quasi-static contact at a specified angle;
 bearing compliance, load sharing through deformation and conveyed-part
 dynamics were outside the calculation.
 
+Translating the platen and its central load 1 mm toward roller 19 changed
+which side supported the WEB platen. It contacted rollers 19 and 20,
+pitched +0.48347°, and cleared roller 21 by 0.84074 mm. Moving it 1 mm
+toward roller 21 instead retained contacts 20 and 21 and a −0.48323°
+pitch. On the source both displaced placements retained contacts 19 and
+21 and the same near-level pitch. These three placements use identical
+roller angles and differ only in the X coordinate of the loaded platen.
+
 Run `python -m scripts.measure_rotated_platen artifacts/beta/complex-workcell-001 docs/physical_ai/workcell-web-400-roller-synchrony.json`.
 [Per-roller gaps, pitch and supporting contact span](workcell-web-400-rotated-platen.json).
 

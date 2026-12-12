@@ -4763,3 +4763,23 @@ The limit of 256 total poses includes endpoints. Each sampled pose receives
 the full single-joint speed and acceleration screen. This calculation
 neither bounds unsampled configurations nor models multi-axis travel
 between configurations.
+
+#### Compare gravity stress and bending on the same stock and configurations
+
+Append `--gravity-structure` to the nine-configuration 20 kg run with
+`--interior-samples 3 --limits-nm 10 182 130 15 66 15`. The static
+beam solver receives each design's actual tube dimensions, the eccentric
+point payload and the same interpolated joint angles as the output torque
+calculation. It includes link self-weight.
+
+| Peak static response | Baseline forearm, 4 mm | Candidate forearm, 3 mm | Governing pose |
+| --- | ---: | ---: | --- |
+| Forearm root normal stress magnitude, axial plus bending | 5.80829 MPa | 7.37921 MPa | Primary |
+| Forearm tip transverse deflection | 28.193 µm | 35.831 µm | Extended |
+| Tool-origin displacement from bending of both tubes | 279.167 µm | 307.414 µm | Extended |
+
+Both sets of readings appear under `static_gravity_structure` for their
+respective design. The 3 mm arm meets the sampled dynamic output ratings,
+while its static bending increases. The beam calculation assumes rigid
+joints and small deflections. Acceleration-induced stresses, allowable
+stress and permissible tool displacement require separate evaluation.

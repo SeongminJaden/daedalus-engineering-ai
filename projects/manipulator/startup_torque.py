@@ -12,6 +12,7 @@ from physics.dynamics.actuator import DriveDemand, motor_speed_rad_s, motor_torq
 from physics.dynamics.equations import coriolis_matrix, mass_matrix
 from .arm import build_arm, starting_sections
 from .payload import _parse_sections, _sample_poses, _section_changes, load_waypoints
+from .payload_bending import beam_response
 from .wall_sizing import minimum_holding_rating
 
 
@@ -279,7 +280,7 @@ def _startup_motor_ratios(gravity, inertia, accelerations, ratios, rotor, reserv
 
 def startup_torque(pose_rad, joint, acceleration_rad_s2, *, payload_kg=0., payload_com_m=(0.,0.,0.), ratio=None, section_overrides=None, limits_nm=None,
                    acceleration_range_rad_s2=None, rating_reserve=0., motor_ratios=None, rotor_inertia_kg_m2=None,
-                   motor_rating_nm=None, motor_speed_check_rad_s=None, transmission=None, running_point=None, output_speed_rad_s=None, speed_range_rad_s=None, additional_poses=None, interior_samples=0):
+                   motor_rating_nm=None, motor_speed_check_rad_s=None, transmission=None, running_point=None, output_speed_rad_s=None, speed_range_rad_s=None, additional_poses=None, interior_samples=0, gravity_structure=False):
     sections = starting_sections()
     arm = build_arm(sections)
     names = [j.name for j in arm.actuated_joints()]
@@ -338,7 +339,8 @@ def startup_torque(pose_rad, joint, acceleration_rad_s2, *, payload_kg=0., paylo
             raise ValueError("Motor speed check needs ratios, finite nonnegative joint speed and positive motor speed cap")
         motor_speed_check_rad_s = tuple(speed.tolist())
     axis = names.index(joint)
-    density = get_material(arm.material_id).density_kg_m3
+    material = get_material(arm.material_id)
+    density = material.density_kg_m3
 
     def evaluate(design, q):
         center = transform_point(forward_kinematics(design,q).tool, local_com)
@@ -467,6 +469,10 @@ def startup_torque(pose_rad, joint, acceleration_rad_s2, *, payload_kg=0., paylo
             intervals = {pose:rectangle["payload_interval"] for pose,rectangle in rectangles.items()}
             result["common_pose_payload_interval"] = _common_pose_capacity(intervals, payload_kg)
             result["common_pose_output_rating_sizing"] = _common_output_ratings(rectangles, names, ratings)
+        if gravity_structure:
+            sampled = poses if poses is not None else {"primary":q.tolist()}
+            result["static_gravity_structure"] = beam_response(
+                design, sampled, material, payload_kg, 0., (0.,0.,0.), payload_com_m=local_com)
         return result
 
     baseline = evaluate_design(arm)
@@ -497,6 +503,8 @@ def startup_torque(pose_rad, joint, acceleration_rad_s2, *, payload_kg=0., paylo
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--pose-rad", type=float, nargs=6, required=True)
+    parser.add_argument("--gravity-structure", action="store_true",
+                        help="Compute static tube stress and beam displacement at the same sampled configurations")
     parser.add_argument("--additional-poses", help="JSON file of additional named J1–J6 poses for common payload sizing")
     parser.add_argument("--interior-samples", type=int, default=0,
                         help="Number of equally spaced joint-space samples per segment between ordered named poses")
@@ -528,7 +536,7 @@ if __name__ == "__main__":
     try:
         print(json.dumps(startup_torque(args.pose_rad, args.joint, args.acceleration_rad_s2,
                          payload_kg=args.payload_kg, payload_com_m=args.payload_com_m, ratio=args.ratio,
-                         additional_poses=load_waypoints(args.additional_poses) if args.additional_poses else None, interior_samples=args.interior_samples,
+                         additional_poses=load_waypoints(args.additional_poses) if args.additional_poses else None, interior_samples=args.interior_samples, gravity_structure=args.gravity_structure,
                          acceleration_range_rad_s2=args.size_acceleration_range, rating_reserve=args.rating_reserve,
                          motor_ratios=args.motor_ratios, rotor_inertia_kg_m2=args.rotor_inertia_kg_m2,
                          motor_rating_nm=args.motor_rating_nm, motor_speed_check_rad_s=args.motor_speed_check_rad_s, transmission=args.startup_transmission, running_point=args.running_point, output_speed_rad_s=args.output_speed_rad_s, speed_range_rad_s=args.size_speed_range, limits_nm=args.limits_nm, section_overrides=_parse_sections(args.compare_section)),

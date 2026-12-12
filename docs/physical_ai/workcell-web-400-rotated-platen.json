@@ -29,6 +29,46 @@
     "certified_optimal_pitch_interval_deg": [
       1.3653252852904468e-05,
       1.365325285290447e-05
+    ],
+    "placement_offsets": [
+      {
+        "x_offset_mm": -1.0,
+        "pitch_deg": 1.3653252852904468e-05,
+        "center_y_m": 0.7998547918060054,
+        "lowering_from_level_mm": 1.2726374144858692e-05,
+        "gaps_mm": [
+          0.0,
+          3.5744126702197645e-05,
+          0.0
+        ],
+        "support_x_span_m": [
+          0.9524061276001381,
+          1.052406139537633
+        ],
+        "certified_optimal_pitch_interval_deg": [
+          1.3653252852904468e-05,
+          1.3653252852904468e-05
+        ]
+      },
+      {
+        "x_offset_mm": 1.0,
+        "pitch_deg": 1.3653252852904468e-05,
+        "center_y_m": 0.7998547922825938,
+        "lowering_from_level_mm": 1.2249785713077724e-05,
+        "gaps_mm": [
+          0.0,
+          3.5744126702197645e-05,
+          0.0
+        ],
+        "support_x_span_m": [
+          0.9524061276001381,
+          1.052406139537633
+        ],
+        "certified_optimal_pitch_interval_deg": [
+          1.3653252852904468e-05,
+          1.3653252852904468e-05
+        ]
+      }
     ]
   },
   "decoded": {
@@ -48,6 +88,46 @@
     "certified_optimal_pitch_interval_deg": [
       -0.48322675838137974,
       -0.4832267583813445
+    ],
+    "placement_offsets": [
+      {
+        "x_offset_mm": -1.0,
+        "pitch_deg": 0.48347418343066934,
+        "center_y_m": 0.8002519102770743,
+        "lowering_from_level_mm": 0.008120723490826631,
+        "gaps_mm": [
+          0.0,
+          0.0,
+          0.8407425730256268
+        ],
+        "support_x_span_m": [
+          0.9475901430266008,
+          0.9999623515696334
+        ],
+        "certified_optimal_pitch_interval_deg": [
+          0.48347418343066934,
+          0.48347418343066934
+        ]
+      },
+      {
+        "x_offset_mm": 1.0,
+        "pitch_deg": -0.48322675838137913,
+        "center_y_m": 0.8002512793720734,
+        "lowering_from_level_mm": 0.00875162849178901,
+        "gaps_mm": [
+          0.8532927599591986,
+          0.0,
+          4.440892098500626e-16
+        ],
+        "support_x_span_m": [
+          0.9999623515696334,
+          1.0526767399510517
+        ],
+        "certified_optimal_pitch_interval_deg": [
+          -0.48322675838137963,
+          -0.48322675838137913
+        ]
+      }
     ]
   }
 }

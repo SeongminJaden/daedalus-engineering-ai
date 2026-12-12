@@ -535,3 +535,27 @@ def test_interpolated_motion_capacity_finds_midpoint_overload():
     assert report["candidate"]["common_pose_output_rating_sizing"]["joints_requiring_upgrade"] == ["j2_shoulder"]
     with pytest.raises(ValueError,match="interior samples"):
         evaluate(255)
+
+
+def test_static_gravity_structure_replays_same_stock_poses_and_eccentric_payload():
+    from projects.manipulator.payload import screen
+
+    poses = {"primary":[0,.5,-1,.2,.5,.3],"extended":[0]*6,"folded":[0,.7,-1.4,0,.7,0]}
+    limits = [10,182,130,15,66,15]
+    overrides = {"forearm":Section(.07,.05,.003)}
+    com = [.08,.04,.02]
+    kwargs = dict(payload_kg=20.,payload_com_m=com,section_overrides=overrides,rating_reserve=.1,
+                  additional_poses={k:v for k,v in poses.items() if k != "primary"},interior_samples=3,
+                  acceleration_range_rad_s2=[-4,4],speed_range_rad_s=[-2,1],limits_nm=limits)
+    result = startup_torque(poses["primary"],"j3_elbow",4.,gravity_structure=True,**kwargs)
+    standalone = screen(limits,20.,waypoints=poses,interior_samples=3,section_overrides=overrides,payload_com_m=com)
+    for key in ("baseline","candidate"):
+        structure = result[key]["static_gravity_structure"]
+        assert structure["beam_peaks"] == standalone[key]["beam_peaks"]
+        assert structure["tool_bending"] == standalone[key]["tool_bending"]
+        assert set(structure["tool_bending"]["poses"]) == set(result["sampled_poses_rad"])
+    candidate = result["candidate"]["static_gravity_structure"]
+    assert candidate["beam_peaks"]["forearm"]["root_normal_stress_pa"] == pytest.approx(7.379206e6)
+    assert candidate["tool_bending"]["peak_m"] == pytest.approx(.000307413657)
+    assert result["candidate"]["common_pose_payload_interval"]["requested_mass_passes"]
+    assert "static_gravity_structure" not in startup_torque([0]*6,"j3_elbow",0.)["baseline"]

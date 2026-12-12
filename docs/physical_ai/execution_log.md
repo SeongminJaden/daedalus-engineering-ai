@@ -8031,3 +8031,21 @@ less than 0.000036 mm clearance over the middle roller. A separate upper
 hull calculation checked both equilibria. The issue dashboard showed
 13 New reports without replies and 43 credits.
 [Static contact and pitch](workcell-web-400-rotated-platen.json).
+
+### 2026-12-12 · gravity response of thinner stock and platen placement sensitivity
+
+For the same nine configurations and eccentric 20 kg load, reducing
+forearm wall thickness from 4 to 3 mm raised the largest gravity-induced
+forearm root normal stress from 5.808 to 7.379 MPa at the primary pose.
+Peak forearm tip transverse displacement rose from 28.193 to 35.831 µm at
+full extension. Both-tube bending displaced the tool origin by up to
+307.414 µm on the thinner candidate. The dynamic output ratings passed;
+the static beam calculation supplies no allowable stress or displacement.
+Twenty-eight focused tests passed. [Reproduction](../../core/assembly/README.md#compare-gravity-stress-and-bending-on-the-same-stock-and-configurations).
+
+At the fixed job 400 roller orientation, moving the loaded WEB platen
+1 mm left selected supports 19 and 20 and gave a +0.48347° pitch.
+A 1 mm right shift selected 20 and 21 and gave −0.48323°. Both source
+placements retained the outer supports. Independent convex hull calculations
+verified all four offset equilibria. The WEB dashboard showed 13 New
+reports without replies and 43 credits. [Platen measurements](workcell-web-400-rotated-platen.json).
