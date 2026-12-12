@@ -8153,3 +8153,16 @@ The public evidence index now links the contact map for job 400.
 The archived geometry reproduces the support change for a 1 mm shift
 toward roller 19. All 13 WEB reports remained New without replies.
 No new job was submitted and the dashboard balance was 43 credits.
+
+### 2026-12-12 · Rigid probe length at a specified displacement tolerance
+
+Under the 20 kg eccentric load, the 370 µm positioning allowance admitted
+a +X probe up to 83.847 mm on the 3.0 mm forearm and 112.993 mm on the
+3.5 mm forearm across nine sampled poses. A separate scalar root solve
+on the pose displacement and rotation vectors reproduced the latter upper bound at
+112.992747 mm. Moving 1 µm to either side reversed the pass/fail result.
+The model holds payload mass and center fixed while varying probe length.
+[Probe sizing example](../../core/assembly/README.md#size-the-rigid-probe-length).
+
+The WEB dashboard showed 13 New reports, no replies and 43 credits.
+There was no organizer request for a workcell retest.

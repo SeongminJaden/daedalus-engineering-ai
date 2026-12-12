@@ -695,3 +695,32 @@ def test_rigid_tcp_bending_combines_vectors_and_gates_real_wall_stock():
     assert design(.00035)["forearm_gauge_selection"]["selected"] is None
     with pytest.raises(ValueError,match="TCP bending"):
         design(-1.)
+
+
+def test_probe_length_intersection_handles_cancellation_and_disjoint_pose_intervals():
+    import numpy as np
+    from projects.manipulator.startup_torque import _probe_length_interval
+    axis = np.array([1.,0.,0.])
+    def bend(y, theta):
+        return dict(displacement_tool_m=[0,y,0],rotation_tool_rad=[0,0,theta])
+    poses = {"A":bend(-.003,.01), "B":bend(-.004,.01)}
+    result = _probe_length_interval(poses,axis,.001)
+    assert (result["minimum_m"],result["maximum_m"]) == pytest.approx((.3,.4))
+    assert (result["lower_pose"],result["upper_pose"]) == ("B","A")
+    assert not _probe_length_interval(poses,axis,.0001)["feasible"]
+    assert _probe_length_interval({"A":bend(0,0)},axis,0)["maximum_m"] is None
+    assert _probe_length_interval({"A":bend(1,0)},axis,.5)["infeasible_pose"] == "A"
+
+
+def test_nominal_probe_length_boundary_replays_through_fixed_working_point():
+    def case(length):
+        return startup_torque([0,.5,-1,.2,.5,.3],"j3_elbow",4.,payload_kg=20.,payload_com_m=[.08,.04,.02],
+                              additional_poses={"extended":[0]*6,"folded":[0,.7,-1.4,0,.7,0]},interior_samples=3,
+                              acceleration_range_rad_s2=[-4,4],speed_range_rad_s=[-2,1],limits_nm=[10,182,130,15,66,15],
+                              rating_reserve=.1,forearm_walls_m=[.0035],probe_length_limit=[2,0,0,.00037],
+                              tcp_bending_limit=[length,0,0,.00037])["forearm_gauge_selection"]["options"][0]
+    row = case(.1)
+    bound = row["probe_length_interval"]["maximum_m"]
+    assert bound == pytest.approx(.112992746926)
+    assert row["probe_length_interval"]["upper_pose"] == "extended"
+    assert case(bound-1e-8)["eligible"] and not case(bound+1e-8)["eligible"]

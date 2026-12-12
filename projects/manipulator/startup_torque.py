@@ -12,7 +12,7 @@ from physics.dynamics.actuator import DriveDemand, motor_speed_rad_s, motor_torq
 from physics.dynamics.equations import coriolis_matrix, mass_matrix
 from .arm import Section, build_arm, starting_sections
 from .payload import _parse_sections, _sample_poses, _section_changes, load_waypoints
-from .payload_bending import beam_response
+from .payload_bending import _line_sphere_interval, beam_response
 from .wall_sizing import minimum_holding_rating
 
 
@@ -297,10 +297,29 @@ def _tcp_bending_check(bending_rows, tcp_m, limit_m):
                 pose=witness, witness=samples[witness], passes=peak <= limit_m)
 
 
+def _probe_length_interval(bending_rows, axis, limit):
+    lower, upper = 0., math.inf
+    lower_pose = upper_pose = None
+    for pose,row in bending_rows.items():
+        bias = np.asarray(row["displacement_tool_m"])
+        slope = np.cross(row["rotation_tool_rad"], axis)
+        interval = _line_sphere_interval(bias, slope, limit)
+        if interval is None:
+            return dict(feasible=False, minimum_m=None, maximum_m=None, infeasible_pose=pose)
+        if interval[0] > lower:
+            lower, lower_pose = interval[0], pose
+        if interval[1] < upper:
+            upper, upper_pose = interval[1], pose
+    feasible = lower <= upper
+    return dict(feasible=feasible, minimum_m=lower if feasible else None,
+                maximum_m=upper if feasible and math.isfinite(upper) else None,
+                lower_pose=lower_pose, upper_pose=upper_pose)
+
+
 def startup_torque(pose_rad, joint, acceleration_rad_s2, *, payload_kg=0., payload_com_m=(0.,0.,0.), ratio=None, section_overrides=None, limits_nm=None,
                    acceleration_range_rad_s2=None, rating_reserve=0., motor_ratios=None, rotor_inertia_kg_m2=None,
                    motor_rating_nm=None, motor_speed_check_rad_s=None, transmission=None, running_point=None, output_speed_rad_s=None, speed_range_rad_s=None, additional_poses=None, interior_samples=0, gravity_structure=False,
-                   forearm_stress_limit_pa=None, tool_bending_limit_m=None, forearm_walls_m=None, forearm_wall_deviations_m=None, export_selected_directory=None, tcp_bending_limit=None):
+                   forearm_stress_limit_pa=None, tool_bending_limit_m=None, forearm_walls_m=None, forearm_wall_deviations_m=None, export_selected_directory=None, tcp_bending_limit=None, probe_length_limit=None):
     for label, limit in (("Forearm stress", forearm_stress_limit_pa), ("Tool bending", tool_bending_limit_m)):
         if limit is not None and (not math.isfinite(limit) or limit < 0):
             raise ValueError(f"{label} limit must be finite and nonnegative")
@@ -308,6 +327,12 @@ def startup_torque(pose_rad, joint, acceleration_rad_s2, *, payload_kg=0., paylo
         tcp = np.asarray(tcp_bending_limit, dtype=float)
         if tcp.shape != (4,) or not np.isfinite(tcp).all() or tcp[3] < 0:
             raise ValueError("TCP bending check needs three finite local coordinates and a nonnegative finite limit")
+    if probe_length_limit is not None:
+        probe = np.asarray(probe_length_limit, dtype=float)
+        if probe.shape != (4,) or not np.isfinite(probe).all() or probe[3] < 0 or not np.any(probe[:3]):
+            raise ValueError("Probe length needs a finite nonzero tool-local direction and nonnegative finite tolerance")
+        unit_axis = probe[:3] / max(abs(probe[:3]))
+        unit_axis /= math.hypot(*unit_axis)
     if export_selected_directory is not None and forearm_walls_m is None:
         raise ValueError("Selected-stock export requires a forearm gauge catalog")
     sections = starting_sections()
@@ -523,7 +548,7 @@ def startup_torque(pose_rad, joint, acceleration_rad_s2, *, payload_kg=0., paylo
             intervals = {pose:rectangle["payload_interval"] for pose,rectangle in rectangles.items()}
             result["common_pose_payload_interval"] = _common_pose_capacity(intervals, payload_kg)
             result["common_pose_output_rating_sizing"] = _common_output_ratings(rectangles, names, ratings)
-        if gravity_structure or any(v is not None for v in (forearm_stress_limit_pa, tool_bending_limit_m, tcp_bending_limit)):
+        if gravity_structure or any(v is not None for v in (forearm_stress_limit_pa, tool_bending_limit_m, tcp_bending_limit, probe_length_limit)):
             sampled = poses if poses is not None else {"primary":q.tolist()}
             structure = beam_response(
                 design, sampled, material, payload_kg, 0., (0.,0.,0.), payload_com_m=local_com)
@@ -542,6 +567,9 @@ def startup_torque(pose_rad, joint, acceleration_rad_s2, *, payload_kg=0., paylo
                     passes=displacement <= tool_bending_limit_m)
             if tcp_bending_limit is not None:
                 checks["tcp_bending"] = _tcp_bending_check(structure["tool_bending"]["poses"], tcp[:3], float(tcp[3]))
+            if probe_length_limit is not None:
+                structure["probe_length_interval"] = dict(axis_tool=unit_axis.tolist(), limit_m=float(probe[3]),
+                    **_probe_length_interval(structure["tool_bending"]["poses"], unit_axis, float(probe[3])))
             if checks:
                 structure.update(limit_checks=checks, supplied_gravity_limits_pass=all(c["passes"] for c in checks.values()))
             result["static_gravity_structure"] = structure
@@ -593,6 +621,8 @@ def startup_torque(pose_rad, joint, acceleration_rad_s2, *, payload_kg=0., paylo
             eligible = not output_failures and all(check["passes"] for check in gravity_checks.values())
             cache[wall] = dict(wall_m=wall, forearm_mass_kg=design.link("forearm").mass_kg(density),
                                eligible=eligible, output_failures=output_failures, gravity_checks=gravity_checks)
+            if probe_length_limit is not None:
+                cache[wall]["probe_length_interval"] = evaluation["static_gravity_structure"]["probe_length_interval"]
             return cache[wall]
 
         for wall in gauge_sections:
@@ -636,6 +666,8 @@ if __name__ == "__main__":
                         help="Select the lightest eligible forearm from explicit wall thicknesses at fixed outer dimensions")
     parser.add_argument("--forearm-stress-limit-pa", type=float, help="Maximum gravity-only forearm root normal stress magnitude, Pa")
     parser.add_argument("--tool-bending-limit-m", type=float, help="Maximum gravity-only bending displacement of tool origin, m")
+    parser.add_argument("--probe-length-limit", type=float, nargs=4, metavar=("AX","AY","AZ","LIMIT_M"),
+                        help="Report allowable nonnegative rigid probe lengths along a tool-local direction under gravity bending")
     parser.add_argument("--tcp-bending-limit", type=float, nargs=4, metavar=("X_M","Y_M","Z_M","LIMIT_M"),
                         help="Gravity bending limit at a rigid tool-local point under the independently specified payload")
     parser.add_argument("--gravity-structure", action="store_true",
@@ -672,7 +704,7 @@ if __name__ == "__main__":
         print(json.dumps(startup_torque(args.pose_rad, args.joint, args.acceleration_rad_s2,
                          payload_kg=args.payload_kg, payload_com_m=args.payload_com_m, ratio=args.ratio,
                          additional_poses=load_waypoints(args.additional_poses) if args.additional_poses else None, interior_samples=args.interior_samples, gravity_structure=args.gravity_structure,
-                         forearm_stress_limit_pa=args.forearm_stress_limit_pa, tool_bending_limit_m=args.tool_bending_limit_m, forearm_walls_m=args.forearm_walls_m, forearm_wall_deviations_m=args.forearm_wall_deviation_m, export_selected_directory=args.export_selected, tcp_bending_limit=args.tcp_bending_limit,
+                         forearm_stress_limit_pa=args.forearm_stress_limit_pa, tool_bending_limit_m=args.tool_bending_limit_m, forearm_walls_m=args.forearm_walls_m, forearm_wall_deviations_m=args.forearm_wall_deviation_m, export_selected_directory=args.export_selected, tcp_bending_limit=args.tcp_bending_limit, probe_length_limit=args.probe_length_limit,
                          acceleration_range_rad_s2=args.size_acceleration_range, rating_reserve=args.rating_reserve,
                          motor_ratios=args.motor_ratios, rotor_inertia_kg_m2=args.rotor_inertia_kg_m2,
                          motor_rating_nm=args.motor_rating_nm, motor_speed_check_rad_s=args.motor_speed_check_rad_s, transmission=args.startup_transmission, running_point=args.running_point, output_speed_rad_s=args.output_speed_rad_s, speed_range_rad_s=args.size_speed_range, limits_nm=args.limits_nm, section_overrides=_parse_sections(args.compare_section)),

@@ -4925,3 +4925,27 @@ the cross product of the small tool rotation with the tool-local offset.
 The report retains both signed vectors at the governing pose. These are
 static gravity and beam-bending contributions with rigid joints. Probe
 flexibility, tube torsion and inertial deflection require separate models.
+
+#### Size the rigid probe length
+
+Append `--probe-length-limit 1 0 0 .00037` to the nine-pose 20 kg
+example. The first three numbers specify a direction in tool coordinates.
+The last is the allowable displacement magnitude in metres. For each
+pose the solver intersects the line of predicted probe-tip displacements
+with the tolerance sphere, then intersects the resulting nonnegative
+length intervals over all sampled poses.
+
+With 3.5 mm nominal forearm stock the allowable probe length along +X
+is **0 to 112.993 mm** (rounded). The extended pose sets the upper end.
+The same positioning requirement gives **83.847 mm** with 3 mm stock.
+A 100 mm probe therefore meets this displacement requirement on the
+3.5 mm forearm. Replaying 112.99 and 113.00 mm with
+`--tcp-bending-limit .11299 0 0 .00037` and
+`--tcp-bending-limit .11300 0 0 .00037` gives pass and fail, respectively.
+
+The inverse result is diagnostic. Use the fixed working-point check
+to qualify a chosen length during gauge selection. Each nominal gauge
+and each specified wall endpoint has its own inverse result. The model
+holds the payload mass and center fixed as the massless rigid probe length
+changes. It includes static bending of the two tubes under gravity.
+Probe flexibility and added probe weight require further input.
