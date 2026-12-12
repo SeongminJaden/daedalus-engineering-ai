@@ -23,7 +23,7 @@ def guided_margin_um(mesh, pivot, slope, pin_radius_mm):
     return 1000 * (1000 * radial_m - pin_radius_mm)
 
 
-def ring_alignments(mesh, original, pivot):
+def ring_alignments(mesh, original, pivot, *, occlusion=False):
     # Fixed phase avoids seams and keeps the sites identical for every mesh.
     angles = 2 * np.pi * (np.arange(16) + .5) / 16
     offsets = .015 * np.column_stack([np.cos(angles), np.sin(angles)])
@@ -31,25 +31,30 @@ def ring_alignments(mesh, original, pivot):
                              pivot[2] + offsets[:, 1])
     if not np.isfinite(heights).all():
         raise ValueError("An inspection ray missed the bushing")
-    samples = []
-    for count in (4, 8, 16):
-        step = 16 // count
-        for phase in range(step):
-            sites = np.arange(phase, 16, step)
-            xy = offsets[sites]
-            # Each regular polygon is centered at the axis; include an intercept.
-            design = np.column_stack([xy, np.ones(count)])
-            coeff = np.linalg.lstsq(design, heights[sites] - pivot[1], rcond=None)[0]
-            slope = coeff[:2]
-            samples.append(dict(sites=sites.tolist(), slope_xz=slope.tolist(),
-                                tilt_deg=float(np.rad2deg(np.arctan(np.linalg.norm(slope)))),
-                                margin_on_own_mesh_um=guided_margin_um(mesh, pivot, slope, 9.6),
-                                margin_on_source_um=guided_margin_um(original, pivot, slope, 9.6)))
-    return dict(diameter_mm=19.2, pivot_m=pivot.tolist(), ring_radius_mm=15,
-                heights_y_m=heights.tolist(), fits=samples)
+    def fit(sites):
+        design = np.column_stack([offsets[sites], np.ones(len(sites))])
+        slope = np.linalg.lstsq(design, heights[sites] - pivot[1], rcond=None)[0][:2]
+        return dict(sites=sites.tolist(), slope_xz=slope.tolist(),
+                    tilt_deg=float(np.rad2deg(np.arctan(np.linalg.norm(slope)))),
+                    margin_on_own_mesh_um=guided_margin_um(mesh, pivot, slope, 9.6),
+                    margin_on_source_um=guided_margin_um(original, pivot, slope, 9.6))
+
+    record = dict(diameter_mm=19.2, pivot_m=pivot.tolist(), ring_radius_mm=15,
+                  heights_y_m=heights.tolist())
+    if occlusion:
+        record["arcs"] = []
+        for hidden in (1, 2, 4, 8):
+            # Index is the first hidden site. Remaining rays wrap around the ring.
+            fits = [fit((start + np.arange(hidden, 16)) % 16) for start in range(16)]
+            record["arcs"].append(dict(hidden_count=hidden, trials=[
+                {k: v for k, v in trial.items() if k != "sites"} for trial in fits]))
+    else:
+        record["fits"] = [fit(np.arange(phase, 16, step)) for step in (4, 2, 1)
+                          for phase in range(step)]
+    return record
 
 
-def compare(source, mixed, isolated, *, guided=False, ring_plane=False):
+def compare(source, mixed, isolated, *, guided=False, ring_plane=False, occlusion=False):
     name = "bushing-3-0"
     original = bushings(source)[name]
     center = original.bounds.mean(axis=0)[[0, 2]]
@@ -60,8 +65,10 @@ def compare(source, mixed, isolated, *, guided=False, ring_plane=False):
         result[label] = dict(sha256=hashlib.sha256(path.read_bytes()).hexdigest(), bytes=path.stat().st_size,
                              triangles=len(part.faces), site_tilts_deg=values.tolist(),
                              maximum_deg=float(values.max()), sites_above_5_deg=int(np.sum(values > 5)))
-        if guided or ring_plane:
+        if guided or ring_plane or occlusion:
             pivot = np.array([center[0], .787, center[1]])
+        if occlusion:
+            result[label]["ring_occlusion"] = ring_alignments(part, original, pivot, occlusion=True)
         if ring_plane:
             result[label]["ring_plane"] = ring_alignments(part, original, pivot)
         if guided:
@@ -82,5 +89,6 @@ if __name__ == "__main__":
         parser.add_argument(field, type=Path)
     parser.add_argument("--guided-pin", action="store_true", help="Align a 19.2 mm pin with each measured face normal")
     parser.add_argument("--ring-plane", action="store_true", help="Fit a plane to 4, 8 or 16 annulus height samples")
+    parser.add_argument("--occlusion", action="store_true", help="Remove contiguous arcs from the 16-site inspection ring")
     args = parser.parse_args()
-    print(json.dumps(compare(args.source, args.mixed, args.isolated, guided=args.guided_pin, ring_plane=args.ring_plane), indent=2))
+    print(json.dumps(compare(args.source, args.mixed, args.isolated, guided=args.guided_pin, ring_plane=args.ring_plane, occlusion=args.occlusion), indent=2))

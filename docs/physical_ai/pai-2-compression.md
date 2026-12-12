@@ -1287,3 +1287,33 @@ visible annulus. Camera noise and calibration error are unmeasured.
 Add `--ring-plane` to the context comparison command. The [fit record](bushing-web-415-ring-plane.json)
 includes ray heights and site indices. An independent first-harmonic
 calculation on the evenly spaced rings reproduced both plane slopes.
+
+### Partial visibility of the inspection annulus
+
+The full-ring fit assumes the inspection camera can see all 16 points.
+We masked one contiguous run of 1, 2, 4 or 8 points and rotated each
+mask through all 16 starting indices. Each trial fits the plane using
+only the remaining heights, directs the same 19.2 mm pin through the CAD
+center, and checks its full stroke. The mask represents missing data;
+the experiment adds no physical occluder or sensor noise.
+
+| Adjacent sites hidden | Passing directions on workcell export | Minimum radial margin on export | Passing directions replayed on original bore |
+| ---: | ---: | ---: | ---: |
+| 1 | 16/16 | +44.22 µm | 16/16 |
+| 2 | 15/16 | −48.87 µm | 16/16 |
+| 4 | 7/16 | −244.76 µm | 15/16 |
+| 8 | 3/16 | −994.50 µm | 7/16 |
+
+Losing any one sampled point preserved insertion on the workcell export.
+Losing two neighbors was enough to change the decision at one mask
+position. With half the ring hidden, nine estimated directions interfered
+even on the original bore. All 64 trials using the isolated export
+cleared both bores. Counts are exhaustive for these discrete masks on
+one bushing and do not estimate failure rates for a deployed camera.
+
+Append `--occlusion` to the context comparison. For each mask length,
+element zero of the [trial array](bushing-web-415-ring-occlusion.json)
+starts the missing run at site zero, and subsequent elements advance
+counterclockwise in the XZ coordinate plot. The stored slope components
+were checked by independently centering the retained coordinates and
+solving the two-variable normal equations.

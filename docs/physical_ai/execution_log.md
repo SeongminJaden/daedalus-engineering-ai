@@ -6855,3 +6855,22 @@ In the 21 kg example, a 2% minimum unused fraction for both standstill
 torque and motor speed leaves 53:1 as the sole viable common reduction
 among 52, 53, 54 and 55. Shoulder torque excludes 52; elbow speed excludes
 54 and 55. [Catalog example](../../core/assembly/README.md#independent-motor-headrooms-on-discrete-common-reductions).
+
+### WEB jobs 400 and 415 · occluded inspection ring
+
+All 16 single-ray dropouts cleared on the workcell export. Two adjacent
+missing rays caused one failure across 16 mask positions. With eight
+adjacent rays missing, only 3/16 passed on the workcell export and 7/16
+on the original bore with the same estimated directions. The isolated
+export passed every mask. The WEB dashboard showed 13 New reports, no
+replies and 43 credits; this control reused saved exports.
+[Partial visibility protocol](pai-2-compression.md#partial-visibility-of-the-inspection-annulus).
+
+### Robot design · allowable tool error from catalog backlash
+
+Both 52:1 and 55:1 satisfied the 21 kg example's motor limits. With
+illustrative output play of 0.001 and 0.004 rad respectively on each
+of the two joints, only 52:1 met the 0.8 mm tool-origin allowance.
+Its displacement upper bound was 0.503481 mm. A sampled flank
+configuration at 55:1 produced 2.013922 mm of displacement.
+[Assumptions and CLI](../../core/assembly/README.md#shared-reductions-with-measured-output-backlash).

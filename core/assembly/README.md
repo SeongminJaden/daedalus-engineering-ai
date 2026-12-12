@@ -3230,3 +3230,32 @@ one requires zero demand in the corresponding check. The per-candidate
 pass flags use the exact products of the supplied numeric values. The
 continuous ratio interval describes the original motor limits, and
 `viable_abs_ratios` applies the additional catalog headrooms.
+
+#### Shared reductions with measured output backlash
+
+In the 21 kg extended-arm command above, add the following arguments before
+the pipe. Each span is the total flank-to-flank angular play at the joint
+output, measured in radians. The assumed centered nominal pose leaves half
+the span available in either direction.
+
+```sh
+--shared-reduction-candidates 52 55 \
+--catalog-backlash 52 j2_shoulder .001 --catalog-backlash 52 j3_elbow .001 \
+--catalog-backlash 55 j2_shoulder .004 --catalog-backlash 55 j3_elbow .004 \
+--catalog-backlash-limit-m .0008
+```
+
+Both ratios meet the motor holding and speed limits. For 52, the conservative
+bound on tool-origin displacement is **0.503481 mm** at the extended pose.
+For 55, a simultaneous shoulder and elbow flank configuration displaces
+the tool origin **2.013922 mm**, exceeding the 0.8 mm allowance.
+The catalog therefore returns `viable_abs_ratios = [52]`.
+
+Supply measured or specified play for each candidate and every shared axis
+(up to three). The check uses the existing rigid-arm forward kinematics at
+each sampled pose, independently of the payload and wall gauge. Each
+candidate's `tool_origin_backlash` record identifies the worst observed corner
+and the conservative upper bound over the full play ranges. If these fall
+on opposite sides of the allowance, the result is `inconclusive` and the
+ratio is omitted from the viable list. The allowance covers gearbox play
+alone. Elastic deflection has a separate limit.

@@ -226,9 +226,30 @@ def select_common_stock(candidates, objective):
     return min(candidates, key=rank, default=None)
 
 
+def _catalog_play(rows, limit_m, ratios, joints, poses):
+    if rows is None and limit_m is None:
+        return {}
+    if not rows or limit_m is None or not ratios or not joints or len(joints) > 3:
+        raise ValueError("Catalog backlash requires candidate ratios, up to three shared joints, spans and a TCP limit")
+    spans = {ratio: {} for ratio in ratios}
+    for ratio, joint, span in rows:
+        ratio = float(ratio)
+        if ratio not in spans or joint not in joints or joint in spans[ratio]:
+            raise ValueError("Specify each candidate ratio and shared joint exactly once for catalog backlash")
+        spans[ratio][joint] = float(span)
+    if any(set(group) != set(joints) for group in spans.values()):
+        raise ValueError("Missing catalog backlash span for a shared joint or candidate ratio")
+
+    # The sweep uses the single-gear catalog, which also imports this selector.
+    from .backlash_sweep import backlash_sweep
+    return {ratio: backlash_sweep([(joint, group[joint]) for joint in joints], limit_m, waypoints=poses)
+            for ratio, group in spans.items()}
+
+
 def compare_scenarios(scenarios, *, export_directory=None, static_drives=None, motor_standstill_ratings=None,
                       motor_speed_checks=None, report_signed_drive_torques=False, shared_reduction_joints=None,
-                      shared_reduction_candidates=None, catalog_holding_headroom=0., catalog_speed_headroom=0., **options):
+                      shared_reduction_candidates=None, catalog_holding_headroom=0., catalog_speed_headroom=0.,
+                      catalog_backlash=None, catalog_backlash_limit_m=None, **options):
     """Select one common geometry for a sequence of (name, tool-local XYZ) load cases."""
     if not 1 <= len(scenarios) <= 8:
         raise ValueError("Specify 1 to 8 named payload CoM scenarios")
@@ -310,6 +331,8 @@ def compare_scenarios(scenarios, *, export_directory=None, static_drives=None, m
                 item.update(worst_displacement_m=point["worst_displacement_m"],
                             displacement_witness=dict(scenario=name, payload_com_m=xyz, **point["witness"]))
     objective = report["selection_objective"]
+    backlash = _catalog_play(catalog_backlash, catalog_backlash_limit_m, shared_reduction_candidates,
+                             shared_reduction_joints, report["poses_rad"])
     failed_speeds = [joint for joint, check in speeds.items() if not check["passes"]]
     if speeds:
         for row in candidates.values():
@@ -330,6 +353,12 @@ def compare_scenarios(scenarios, *, export_directory=None, static_drives=None, m
                         catalog_holding_headroom, catalog_speed_headroom) for ratio in shared_reduction_candidates]
                     if catalog_holding_headroom or catalog_speed_headroom:
                         span["catalog_headroom"] = dict(holding=catalog_holding_headroom, speed=catalog_speed_headroom)
+                    if backlash:
+                        for demand in span["candidate_drive_demands"]:
+                            sweep = backlash[demand["abs_ratio"]]
+                            demand["tool_origin_backlash"] = sweep
+                            demand["passes"] = demand["passes"] and sweep["verdict"] == "bounded_within_limit"
+                    if backlash or catalog_holding_headroom or catalog_speed_headroom:
                         span["viable_abs_ratios"] = [c["abs_ratio"] for c in span["candidate_drive_demands"] if c["passes"]]
     common = [row for row in candidates.values() if not row["failed_scenarios"]
               and not failed_speeds and (objective != "max-symmetric-payload" or row["payload_tolerance"] is not None)]
@@ -408,6 +437,10 @@ if __name__ == "__main__":
                         help="Fraction of each motor holding rating kept unused when screening catalog ratios")
     parser.add_argument("--catalog-speed-headroom", type=float, default=0.,
                         help="Fraction of each motor speed rating kept unused when screening catalog ratios")
+    parser.add_argument("--catalog-backlash", action="append", nargs=3, metavar=("RATIO", "JOINT", "SPAN_RAD"),
+                        help="Total output play for each candidate ratio and shared joint")
+    parser.add_argument("--catalog-backlash-limit-m", type=float,
+                        help="Maximum tool-origin displacement from centered joint play at the sampled poses")
     parser.add_argument("--shared-reduction-candidates", nargs="+", type=float, metavar="MAGNITUDE",
                         help="Return every listed ratio magnitude within the common interval")
     parser.add_argument("--static-drive", dest="static_drives", action="append", nargs=3,

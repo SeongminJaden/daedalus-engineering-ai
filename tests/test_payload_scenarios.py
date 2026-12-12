@@ -432,3 +432,27 @@ def test_catalog_reserves_keep_only_middle_ratio_in_twenty_one_kg_example():
     assert filtered["selected"]["shared_reduction_interval"]["viable_abs_ratios"] == [53]
     with pytest.raises(ValueError,match="headroom"):
         compare_scenarios(cases,**opts,catalog_speed_headroom=1.1)
+
+
+def test_shared_reduction_catalog_joint_play_at_extended_tool_origin():
+    a, b = "j2_shoulder", "j3_elbow"
+    opts = dict(upper_walls_m=[.0012], forearm_walls_m=[.0012], stress_limit_pa=21e6,
+                tool_limit_m=.001, limits_nm=[50,180,121.55,50,60,50], target_kg=21.,
+                waypoints={"extended":[0]*6}, static_drives=[(a,-52.,.8),(b,52.,.8)],
+                motor_standstill_ratings=[(a,4.),(b,3.)], motor_speed_checks=[(a,1.,70.),(b,2.,110.)],
+                shared_reduction_joints=[a,b], shared_reduction_candidates=[52,55])
+    spans = [(52,a,.001),(52,b,.001),(55,a,.004),(55,b,.004)]
+    def run(limit):
+        return compare_scenarios([("center",[0,0,0])], **opts, catalog_backlash=spans,
+                                 catalog_backlash_limit_m=limit)["selected"]["shared_reduction_interval"]
+    result = run(.0008)
+    assert result["viable_abs_ratios"] == [52]
+    low, high = [item["tool_origin_backlash"] for item in result["candidate_drive_demands"]]
+    assert low["continuous_play_upper_bound"]["error_m"] < .0008 < high["observed_corner_max"]["error_m"]
+    assert high["observed_corner_max"]["pose"] == "extended"
+    between = (low["observed_corner_max"]["error_m"] + low["continuous_play_upper_bound"]["error_m"])/2
+    uncertain = run(between)
+    assert uncertain["candidate_drive_demands"][0]["tool_origin_backlash"]["verdict"] == "inconclusive"
+    assert uncertain["viable_abs_ratios"] == []
+    with pytest.raises(ValueError, match="Missing catalog backlash"):
+        compare_scenarios([("center",[0,0,0])], **opts, catalog_backlash=spans[:-1], catalog_backlash_limit_m=.0008)

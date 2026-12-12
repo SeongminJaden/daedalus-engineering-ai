@@ -14,3 +14,10 @@ def test_ring_subsets_recover_slopes_on_an_inclined_face():
     assert [len(fit["sites"]) for fit in fits] == [4, 4, 4, 4, 8, 8, 16]
     for fit in fits:
         np.testing.assert_allclose(fit["slope_xz"], slope, atol=1e-12)
+
+    occluded = ring_alignments(mesh, mesh, np.array([0., .787, 0.]), occlusion=True)
+    assert [arc["hidden_count"] for arc in occluded["arcs"]] == [1, 2, 4, 8]
+    for arc in occluded["arcs"]:
+        assert len(arc["trials"]) == 16
+        for fit in arc["trials"]:
+            np.testing.assert_allclose(fit["slope_xz"], slope, atol=1e-12)
