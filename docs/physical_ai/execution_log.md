@@ -6924,3 +6924,19 @@ Z. At 52:1 their assumed play produces zero Z-axis pointing error but
 a 0.001 rad X-axis excursion. With the 0.8 mm positional allowance,
 52:1 qualifies for a zero Z-axis pointing allowance and fails the
 0.00075 rad X-axis allowance. [Inputs and angular bound](../../core/assembly/README.md#shared-reductions-with-measured-output-backlash).
+
+### WEB job 400 · select reference bushings for the four trays
+
+One selected reference per tray covered 35/36 targets on both meshes,
+compared with 24 using the four centers. Bushing-3-4 remained unreachable
+with any measured same-tray direction. The weakest qualifying margin
+was +5.79 µm. Reference selection used the existing export. The dashboard
+showed 13 New reports, no replies and 43 credits.
+[Assignments and limitations](pai-2-compression.md#selecting-a-reference-bushing-for-each-tray).
+
+### Robot design · infer allowable joint play from pointing accuracy
+
+A 0.9 mrad tool-X pointing allowance at the extended pose limits a
+2:1 shoulder/elbow play allocation to 1.2 and 0.6 mrad total spans.
+The corresponding scale is 0.6; the 1 mm position allowance alone
+permits a scale of 1.244585. A forward sweep reproduced the bound.

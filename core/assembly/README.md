@@ -3303,3 +3303,34 @@ of joint perturbations, all downstream angles are still nominal at each
 step, and upstream motion preserves the angle between the joint and tool
 axes. The spherical triangle inequality therefore covers simultaneous
 intermediate offsets as well as the sampled corners.
+
+#### Size joint play for a pointing tolerance
+
+Supply the measured or proposed full spans, a tool-local direction and the
+largest common scale to consider. This example preserves a 2:1 shoulder
+to elbow play ratio and sizes for a 0.9 mrad pointing budget.
+
+```sh
+pose_file=$(mktemp)
+printf '%s\n' '{"extended":[0,0,0,0,0,0]}' > "$pose_file"
+python -m projects.manipulator.backlash_sweep --waypoints "$pose_file" \
+  --joint-backlash j2_shoulder .002 --joint-backlash j3_elbow .001 \
+  --allowable-m .001 --pointing 1 0 0 .0009 --size-scale-up-to 2
+rm "$pose_file"
+```
+
+Both joints rotate perpendicular to the tool X axis in this pose. Their
+combined pointing bound at scale one is 1.5 mrad. The maximum scale meeting
+the conservative angular bound is **0.6**. The resulting shoulder and elbow
+full spans are **1.2 and 0.6 mrad**. A forward replay at those spans bounds
+pointing error by **0.9 mrad**. The 1 mm position tolerance alone allows
+a scale of **1.244585**.
+
+For other geometries the sweep evaluates each joint's angular excursion
+at every sampled pose and searches the monotone bound over the one-turn
+span domain. See `axis_pointing.common_scale_sizing` for the scaled spans,
+limiting condition and pose. `position_and_pointing_scale` takes the smaller
+of the two qualified scales. This guarantees both tolerances in the rigid
+kinematic model over the full specified play at those poses. A conservative
+bound may exclude physically acceptable larger spans. Full-frame orientation
+and elastic deflection require their own checks.

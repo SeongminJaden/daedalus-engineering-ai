@@ -28,6 +28,10 @@ def _allowable_span(sine_bound, tolerance, forward):
     return lo
 
 
+def pointing_excursion(full_span, axis_sine):
+    return 2 * math.asin(math.sin(full_span/4) * axis_sine)
+
+
 def _backlash_error(joint, poses, full_span, limit, tcp_m=(0.,0.,0.), pointing=None):
     arm = build_arm()
     index = [j.name for j in arm.actuated_joints()].index(joint)
@@ -63,13 +67,13 @@ def _backlash_error(joint, poses, full_span, limit, tcp_m=(0.,0.,0.), pointing=N
         pose = max(sines, key=sines.get)
         sensitivity = sines[pose]
         def axis_error(span):
-            return 2 * math.asin(math.sin(span/4) * sensitivity)
+            return pointing_excursion(span, sensitivity)
 
         error = axis_error(full_span)
         cap = pointing[1]
         bound = _allowable_span(math.sin(cap/2)/sensitivity, cap, axis_error) if sensitivity else math.tau
         bounds["pointing"] = dict(max_full_span_rad=bound, governing_pose=pose, joints_rad=poses[pose])
-        result["pointing"] = dict(tool_local_direction=pointing[0], centered_axis_error_rad=error,
+        result["pointing"] = dict(tool_local_direction=pointing[0], axis_sine=sensitivity, centered_axis_error_rad=error,
                                   allowable_rad=cap, spare_rad=cap-error, passes=error <= cap,
                                   governing_pose=pose, joints_rad=poses[pose])
         result["passes"] = result["passes"] and error <= cap

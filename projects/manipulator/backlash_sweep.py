@@ -11,7 +11,7 @@ import numpy as np
 from core.assembly.frames import transform_point
 from core.assembly.kinematics import forward_kinematics
 from .arm import build_arm
-from .gearbox_catalog import _backlash_error
+from .gearbox_catalog import _backlash_error, pointing_excursion
 from .payload import _sample_poses, default_waypoints, load_waypoints
 
 
@@ -90,13 +90,17 @@ def _refine(arm, spans, indices, tcp, poses, roots, observed, allowable, budget)
                 cell_center_offsets_rad=dict(zip(spans,center)), cell_full_spans_rad=dict(zip(spans,widths)))
 
 
-def _size_scale(spans, radii, allowable, ceiling):
+def _size_scale(spans, sensitivities, allowable, ceiling, *, pointing=False):
     def evaluate(scale):
         widths = [span*scale for span in spans.values()]
         if max(widths) > math.tau:
             return math.inf, None
-        errors = {name:math.fsum(2*(r*math.sin(w/4)) for r,w in zip(row,widths))
-                  for name,row in radii.items()}
+        if pointing:
+            errors = {name:min(math.pi, math.fsum(pointing_excursion(w, sine) for sine,w in zip(row,widths)))
+                      for name,row in sensitivities.items()}
+        else:
+            errors = {name:math.fsum(2*(r*math.sin(w/4)) for r,w in zip(row,widths))
+                      for name,row in sensitivities.items()}
         pose = max(errors,key=errors.get)
         return errors[pose], pose
 
@@ -109,7 +113,7 @@ def _size_scale(spans, radii, allowable, ceiling):
         return struct.unpack(">d",struct.pack(">Q",n))[0]
 
     low, high = 0, bits(ceiling)
-    if allowable == 0 and any(r > 0 and w > 0 for row in radii.values() for r,w in zip(row,spans.values())):
+    if allowable == 0 and any(r > 0 and w > 0 for row in sensitivities.values() for r,w in zip(row,spans.values())):
         high = 0
     while low < high:
         mid = (low+high+1)//2
@@ -124,10 +128,11 @@ def _size_scale(spans, radii, allowable, ceiling):
     elif any(span*math.nextafter(scale,math.inf) > math.tau for span in spans.values()):
         constraint = "one_turn_domain"
     else:
-        constraint = "tcp_chord_bound"
-    return dict(common_scale=scale, requested_scale_ceiling=ceiling, limiting_constraint=constraint,
-                scaled_full_spans_rad={name:w*scale for name,w in spans.items()},
-                upper_bound_m=error, governing_pose=pose)
+        constraint = "pointing_angle_bound" if pointing else "tcp_chord_bound"
+    record = dict(common_scale=scale, requested_scale_ceiling=ceiling, limiting_constraint=constraint,
+                  scaled_full_spans_rad={name:w*scale for name,w in spans.items()}, governing_pose=pose)
+    record["upper_bound_rad" if pointing else "upper_bound_m"] = error
+    return record
 
 
 def backlash_sweep(joint_spans, allowable_m, *, tcp_m=(0.,0.,0.), waypoints=None, interior_samples=0, max_splits=0, size_scale_up_to=None, orientation_limit_rad=None, pointing=None):
@@ -161,6 +166,7 @@ def backlash_sweep(joint_spans, allowable_m, *, tcp_m=(0.,0.,0.), waypoints=None
     individual = {}
     roots = {}
     sizing_radii = {}
+    sizing_sines = {}
     corners = 0
     for name, q in poses.items():
         tool = forward_kinematics(arm,q).tool
@@ -174,6 +180,8 @@ def backlash_sweep(joint_spans, allowable_m, *, tcp_m=(0.,0.,0.), waypoints=None
             geometry = _backlash_error(joint,{name:q},span,allowable_m,tcp_m,pointing)
             if pointing is not None:
                 angular_steps.append(geometry["pointing"]["centered_axis_error_rad"])
+                if size_scale_up_to is not None:
+                    sizing_sines.setdefault(name, []).append(geometry["pointing"]["axis_sine"])
             d = geometry["centered_tool_error_m"]
             pose_radii.append(geometry["radius_m"])
             per_joint[joint] = d
@@ -227,7 +235,12 @@ def backlash_sweep(joint_spans, allowable_m, *, tcp_m=(0.,0.,0.), waypoints=None
     if refinement is not None:
         result["subdivision"] = refinement
     if size_scale_up_to is not None:
-        result["common_scale_sizing"] = _size_scale(spans,sizing_radii,allowable_m,size_scale_up_to)
+        position_size = _size_scale(spans,sizing_radii,allowable_m,size_scale_up_to)
+        result["common_scale_sizing"] = position_size
+        if pointing is not None:
+            axis_size = _size_scale(spans,sizing_sines,pointing[1],size_scale_up_to,pointing=True)
+            result["axis_pointing"]["common_scale_sizing"] = axis_size
+            result["position_and_pointing_scale"] = min(position_size["common_scale"], axis_size["common_scale"])
     return result
 
 
@@ -242,7 +255,7 @@ if __name__ == "__main__":
     parser.add_argument("--waypoints", help="JSON object mapping pose names to six joint angles in radians")
     parser.add_argument("--interior-samples", type=int, default=0)
     parser.add_argument("--max-splits", type=int, default=0, help="Global subdivision budget across all poses (0 to 1024)")
-    parser.add_argument("--size-scale-up-to", type=float, help="Find a chord-bound-qualified common play scale up to this ceiling")
+    parser.add_argument("--size-scale-up-to", type=float, help="Size the TCP position and optional pointing bounds up to this common scale")
     args = parser.parse_args()
     try:
         poses = load_waypoints(args.waypoints) if args.waypoints else None

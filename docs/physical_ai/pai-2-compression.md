@@ -1402,3 +1402,31 @@ Run `python -m scripts.measure_tray_reference artifacts/beta/complex-workcell-00
 The [reference-by-target record](workcell-web-400-tray-reference.json)
 contains the inputs' hashes and both radial margins for all 324 pairs.
 All 36 self-reference cases reproduced the earlier per-site results.
+
+### Selecting a reference bushing for each tray
+
+We used the 324 reference–target measurements to find how many distinct
+ring measurements each tray needs for the 19.2 mm pin. A direction must
+give strictly positive clearance at its assigned target on both the
+export and the original bore. For each tray, first cover every reachable
+target using the fewest references, then maximize the smallest clearance
+over those targets and both meshes. Positions and names follow the CAD
+layout; the center location has index 4.
+
+| Tray | Reference bushing index | Targets covered | Minimum clearance across both meshes |
+| --- | ---: | ---: | ---: |
+| 0 | 3 | 9/9 | +125.62 µm |
+| 1 | 1 | 9/9 | +65.18 µm |
+| 2 | 3 | 9/9 | +14.67 µm |
+| 3 | 5 | 8/9 | +5.79 µm |
+
+The four references cover 35 targets with 64 rays. Always choosing the
+center covered 24 targets with the same ray count. These optimized choices
+were selected on the measured workcell. Performance on another export
+requires a new check. None of the nine measured directions cleared
+bushing-3-4 on both meshes. Adding more references from its tray cannot
+recover that location within this discrete set. The positive margins
+above include no manufacturing tolerance or positioning allowance.
+
+Append `--plan` to the tray reference command to reproduce the
+[reference choices and target assignments](workcell-web-400-reference-plan.json).

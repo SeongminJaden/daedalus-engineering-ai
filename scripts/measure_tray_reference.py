@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 import json
+from itertools import combinations
 from pathlib import Path
 
 import numpy as np
@@ -38,9 +39,35 @@ def measure(directory, ring_record):
                 diameter_mm=record["diameter_mm"], trials=trials)
 
 
+def reference_plan(report):
+    """Find a minimum reference set covering every reachable target on both meshes."""
+    plans = []
+    for tray in range(4):
+        prefix = f"bushing-{tray}-"
+        trials = sorted((r for r in report["trials"] if r["reference"].startswith(prefix)),
+                        key=lambda r: r["reference"])
+        margins = {r["reference"]: {x["target"]: min(x["export_um"], x["original_um"])
+                                   for x in r["targets"]} for r in trials}
+        targets = sorted(margins)
+        reachable = [t for t in targets if any(v[t] > 0 for v in margins.values())]
+        best = None
+        for count in range(1, len(targets) + 1):
+            for refs in combinations(targets, count):
+                assignments = {t: max(refs, key=lambda ref: margins[ref][t]) for t in reachable}
+                worst = min((margins[ref][t] for t, ref in assignments.items()), default=0.)
+                if worst > 0 and (best is None or worst > best["minimum_margin_um"]):
+                    best = dict(references=list(refs), assignments=assignments, minimum_margin_um=worst)
+            if best is not None:
+                break
+        plans.append(dict(tray=tray, unreachable=sorted(set(targets)-set(reachable)), plan=best))
+    return {key: report[key] for key in ("job", "sha256", "ring_record_sha256", "diameter_mm")} | dict(trays=plans)
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", type=Path)
     parser.add_argument("ring_record", type=Path)
+    parser.add_argument("--plan", action="store_true", help="Select references for every jointly reachable target")
     args = parser.parse_args()
-    print(json.dumps(measure(args.directory, args.ring_record), indent=2, allow_nan=False))
+    result = measure(args.directory, args.ring_record)
+    print(json.dumps(reference_plan(result) if args.plan else result, indent=2, allow_nan=False))

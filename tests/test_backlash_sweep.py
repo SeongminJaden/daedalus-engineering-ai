@@ -171,3 +171,24 @@ def test_axis_pointing_excludes_roll_and_preserves_transverse_rotation():
     assert transverse["observed_corner_max"]["pointing_error_rad"] == pytest.approx(.1)
     with pytest.raises(ValueError, match="nonzero"):
         backlash_sweep(play, 1., **opts, pointing=(0.,0.,0.,.05))
+
+
+def test_inverse_pointing_play_budget_replays_boundary_and_parallel_axis():
+    spans = [("j2_shoulder",.002),("j3_elbow",.001)]
+    opts = dict(waypoints={"extended":[0]*6}, pointing=(1.,0.,0.,.0009))
+    result = backlash_sweep(spans,.001,size_scale_up_to=2.,**opts)
+    sized = result["axis_pointing"]["common_scale_sizing"]
+    assert sized["common_scale"] == pytest.approx(.0009 / ((.002+.001)/2))
+    assert sized["common_scale"] == result["position_and_pointing_scale"]
+    assert sized["common_scale"] < result["common_scale_sizing"]["common_scale"]
+    assert sized["limiting_constraint"] == "pointing_angle_bound" and sized["governing_pose"] == "extended"
+    replay = backlash_sweep(list(sized["scaled_full_spans_rad"].items()),.001,**opts)
+    assert replay["verdict"] == replay["axis_pointing"]["verdict"] == "bounded_within_limit"
+    above = math.nextafter(sized["common_scale"], math.inf)
+    over = backlash_sweep([(j,w*above) for j,w in spans],.001,**opts)
+    assert over["axis_pointing"]["continuous_play_upper_bound"]["error_rad"] > .0009
+    parallel = backlash_sweep(spans,.001,size_scale_up_to=2.,waypoints=opts["waypoints"],pointing=(0.,0.,1.,0.))
+    assert parallel["axis_pointing"]["common_scale_sizing"]["common_scale"] == 2.
+    assert parallel["position_and_pointing_scale"] == parallel["common_scale_sizing"]["common_scale"]
+    zero = backlash_sweep(spans,.001,size_scale_up_to=2.,waypoints=opts["waypoints"],pointing=(1.,0.,0.,0.))
+    assert zero["axis_pointing"]["common_scale_sizing"]["common_scale"] == 0.
