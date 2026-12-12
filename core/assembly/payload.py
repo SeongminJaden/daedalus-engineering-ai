@@ -19,6 +19,7 @@ class JointTorqueRequirement:
     limiting_pose: str
     required_nm: float
     spare_nm: float
+    signed_holding_nm: float | None = None
 
 
 @dataclass(frozen=True)
@@ -112,13 +113,14 @@ def static_payload_envelope(
             if abs(rate) < 1e-12:
                 rate = 0.0
             if target_kg is not None:
-                required = margin * abs(float(offset) + float(rate) * target_kg)
+                signed_holding = float(offset) + float(rate) * target_kg
+                required = margin * abs(signed_holding)
                 if not math.isfinite(required):
                     raise ValueError(f"Nonfinite target torque at pose {name!r}")
                 previous = peaks.get(joint.name)
                 if previous is None or required > previous.required_nm:
                     peaks[joint.name] = JointTorqueRequirement(
-                        joint.name, name, required, rating - required)
+                        joint.name, name, required, rating - required, signed_holding)
             if rate == 0.0:
                 if abs(offset) > limit:
                     lower = math.inf

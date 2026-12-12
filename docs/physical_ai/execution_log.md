@@ -8235,3 +8235,17 @@ apply to the nine sampled static poses.
 
 The WEB dashboard listed 13 New reports without replies and 43 credits.
 No new optimization was submitted.
+
+### 2026-12-12 · Joint holding ratings for a specified tool
+
+For a 0.5 kg tool and the 20 kg workpiece on the 3.4 mm wall, the
+shoulder required +139.953286 N·m at full extension. Applying the 1.1
+multiplier gave a minimum output rating of 153.948615 N·m, a deficit
+of 1.948615 N·m relative to the specified 152 N·m. An independent
+replay of all nine gravity poses reproduced the six minimum ratings.
+A 154 N·m shoulder passed the holding check while the working-point
+displacement still exceeded its allowance by 3.079 µm.
+[Per-joint ratings and witnesses](../../core/assembly/README.md#size-the-holding-outputs-for-a-chosen-tool).
+
+The WEB dashboard showed 13 New reports without replies and 43 credits.
+No new optimization was submitted.

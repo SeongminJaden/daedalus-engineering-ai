@@ -5051,3 +5051,28 @@ which uses the full 152 N·m rating after the multiplier. Reducing the
 multiplier to 1.0 restores the TCP limit. Tightening the stress
 ceiling to 6.7 MPa with the 1.1 multiplier makes forearm stress govern
 at 0.210481 kg. The torque multiplier applies to the actuator check only.
+
+#### Size the holding outputs for a chosen tool
+
+For the preceding 3.4 mm wall and 152 N·m shoulder case, specify
+`--tool-mass-kg .5` and retain the 20 kg workpiece and 1.1 torque
+multiplier. Each `joint_requirements` row identifies the pose of peak
+absolute demand. `signed_holding_nm` is the physical output torque at
+that pose. `required_nm` is its magnitude times the configured multiplier.
+The row also reports the supplied rating, signed spare and additional
+rating required. The first pose attaining a tied maximum is retained.
+
+| Joint | Governing pose | Signed holding torque (N·m) | Minimum rating (N·m) |
+| --- | --- | ---: | ---: |
+| Base yaw | Primary | 0.000 | 0.000 |
+| Shoulder | Extended | +139.953 | 153.949 |
+| Elbow | Extended | +99.186 | 109.104 |
+| Wrist roll | Primary | −10.241 | 11.265 |
+| Wrist pitch | Three quarters from extended to folded | +48.505 | 53.355 |
+| Tool roll | Primary | −7.077 | 7.785 |
+
+Only the shoulder requires an upgrade, by 1.949 N·m. Rerun with
+`--limits-nm 10 154 130 15 66 15`. All six holding ratings pass for
+the 0.5 kg tool. The static TCP displacement remains 373.079 µm,
+above its 370 µm allowance. Output torque adequacy and beam stiffness
+answer different design questions.

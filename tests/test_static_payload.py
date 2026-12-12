@@ -433,3 +433,25 @@ def test_tool_mass_holding_intersection_replays_fixed_workpiece_and_torque_margi
     assert evaluate(0.,margin=1.)["structural_and_holding_tool_mass_interval"]["max_constraint"] == "tcp_bending"
     assert evaluate(0.,stress=6.7e6)["structural_and_holding_tool_mass_interval"]["max_constraint"] == "root_normal_stress"
     assert not evaluate(0.,shoulder=10.)["structural_and_holding_tool_mass_interval"]["feasible"]
+
+
+def test_joint_rating_rows_retain_governing_signed_torque_and_upgrade_only_holding():
+    from projects.manipulator.arm import Section
+    from projects.manipulator.payload import screen
+    def evaluate(shoulder):
+        return screen([10,shoulder,130,15,66,15],20.,1.1,tool_mass_kg=.5,tool_com_m=[.05,0,0],payload_com_m=[.08,.04,.02],
+                      waypoints={"primary":[0,.5,-1,.2,.5,.3],"extended":[0]*6,"folded":[0,.7,-1.4,0,.7,0]},
+                      interior_samples=3,section_overrides={"forearm":Section(.07,.05,.0034)},
+                      tcp_bending_limit=[.1,0,0,.00037],report_holding_torques=True)["candidate"]
+    result = evaluate(152.)
+    requirements = {r["joint"]:r for r in result["joint_requirements"]}
+    for joint,row in requirements.items():
+        history = {pose:torques[joint] for pose,torques in result["holding_torques_nm"].items()}
+        assert row["signed_holding_nm"] == pytest.approx(history[row["limiting_pose"]])
+        assert row["required_nm"] == pytest.approx(1.1*max(map(abs,history.values())))
+        assert row["required_upgrade_nm"] == pytest.approx(max(0.,row["required_nm"]-row["rating_nm"]))
+    assert requirements["j4_wrist_roll"]["signed_holding_nm"] < 0
+    assert requirements["j2_shoulder"]["required_upgrade_nm"] == pytest.approx(1.9486149185)
+    assert set(j for j,r in requirements.items() if r["required_upgrade_nm"]) == {"j2_shoulder"}
+    raised = evaluate(154.)
+    assert raised["target_within_static_limits"] and not raised["tcp_bending"]["passes"]

@@ -195,6 +195,9 @@ def screen(limits_nm, target_kg=SPEC.payload_kg, margin=SPEC.torque_margin, *,
             tool_mass_kg=tool_mass_kg, tool_com_m=tool_com_m, payload_com_m=payload_com_m)
         record = dict(link_mass_kg=design.total_mass_kg(density), **asdict(envelope),
                       target_within_static_limits=envelope.accepts(target_kg))
+        for row in record["joint_requirements"]:
+            row["rating_nm"] = limits[row["joint"]]
+            row["required_upgrade_nm"] = max(0., -row["spare_nm"])
         if section_overrides is not None or joint_stiffness_nm_rad is not None or report_tube_torsion or root_normal_limits or report_root_corners or signed_torques or beam_axial_limit_m is not None or play or tcp_bending_limit is not None or forearm_stress_limit_pa is not None:
             record.update(beam_response(design, poses, material, target_kg, tool_mass_kg, tool_com_m,
                                         joint_stiffness_nm_rad, tube_torsion=report_tube_torsion, root_corners=report_root_corners or compare_structural_response or bool(root_normal_limits) or need_tool_corners,
