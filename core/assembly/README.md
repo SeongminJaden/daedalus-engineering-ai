@@ -4641,3 +4641,28 @@ feasible interval means the specified output ratings impose no ceiling.
 This interval covers joint output torque at one pose. Check motor shaft
 torque using availability at each actual motor speed. Travel limits,
 acceleration to speed, friction and thermal duty require separate checks.
+
+#### Accelerate an elbow that is already moving
+
+```sh
+python -m projects.manipulator.startup_torque --pose-rad 0 .5 -1 .2 .5 .3 \
+  --joint j3_elbow --output-speed-rad-s 2 --acceleration-rad-s2 4 --payload-kg 20 \
+  --payload-com-m .08 .04 .02 --compare-section forearm .07 .05 .003 \
+  --rating-reserve .1 --limits-nm 10 145 110 15 65 15
+```
+
+At this instant the 3 mm forearm's elbow is moving at +2 rad/s with
++4 rad/s² acceleration. The other joints hold their coordinates.
+In `candidate.output_motion`, the shoulder carries +124.89645 N·m from
+gravity, +4.70540 N·m from velocity and +22.73582 N·m from acceleration.
+Its total of 152.33767 N·m requires 169.26408 N·m rated output with
+10% reserve. The elbow requires 119.15951 N·m rated output. Both exceed
+their respective 145 and 110 N·m ratings.
+
+At this speed and pose the same ratings admit signed elbow acceleration
+from −43.879300 to +0.158015 rad/s² (rounded). The elbow sets the lower
+bound and the shoulder sets the upper. Reversing speed preserves the
+quadratic load term for this single moving joint. These are instantaneous
+rigid-arm output torques, including an eccentric point payload. Motor
+rotor inertia, shaft capability, friction and thermal duty require
+separate drive data.

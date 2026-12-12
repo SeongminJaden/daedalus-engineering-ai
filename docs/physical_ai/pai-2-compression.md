@@ -229,6 +229,12 @@ within 0.00000001 mm. This geometric envelope assumes a rigid level
 follower on one roller. Run the same command with `--wide-follower`.
 [Band widths, axis coordinates and individual extrema](workcell-web-400-roller-width.json).
 
+![Across all 24 rollers the WEB excursion for a 300 mm follower exceeds its midspan excursion. The two source measurements coincide at approximately 0.171 mm.](workcell-web-400-roller-support.svg)
+
+Each vertical line joins measurements on the same exported roller. The
+shared source trace uses the same shaft axes. Regenerate the figure with
+`uv run scripts/plot_roller_support.py docs/physical_ai/workcell-web-400-roller-support.svg`.
+
 ### Roller axle sections in WEB job 400
 
 The conveyor source has 24 rollers and 48 cylindrical pins joining their

@@ -359,3 +359,40 @@ def test_exact_nonrepresentable_squared_speed_preserves_attainable_singleton():
     result = _running_speed_interval(["joint"], [-square], [1.], [0.], 0.)
     assert result["feasible"]
     assert result["minimum_speed_magnitude_rad_s"] == result["maximum_speed_magnitude_rad_s"] == speed
+
+
+def test_combined_output_motion_matches_inverse_dynamics_plus_payload_path():
+    import math
+    import numpy as np
+    from core.assembly import forward_kinematics, gravity_vector, position_jacobian, transform_point
+    from core.materials import get_material
+    from physics.dynamics.equations import inverse_dynamics
+    from projects.manipulator.arm import starting_sections
+
+    overrides = {"forearm":Section(.07,.05,.003)}
+    arm = build_arm(starting_sections() | overrides)
+    q = np.array([0., .5, -1., .2, .5, .3])
+    com = [.08, .04, .02]
+    def evaluate(speed, alpha):
+        return startup_torque(q, "j3_elbow", alpha, payload_kg=20., payload_com_m=com,
+                              section_overrides=overrides, rating_reserve=.1,
+                              limits_nm=[10,145,110,15,65,15], output_speed_rad_s=speed)["candidate"]["output_motion"]
+    dq, ddq = np.zeros(6), np.zeros(6)
+    dq[2], ddq[2] = 2., 4.
+    def center(t):
+        return np.asarray(transform_point(forward_kinematics(arm,q+dq*t+.5*ddq*t*t).tool,com))
+    dt = .0001
+    acc = (center(dt)-2*center(0)+center(-dt))/dt**2
+    jac = position_jacobian(arm,q,point_world=center(0))
+    reference = inverse_dynamics(arm,q,dq,ddq,get_material(arm.material_id).density_kg_m3) + 20*jac.T@(acc-gravity_vector())
+    result = evaluate(2., 4.)
+    assert [r["required_output_nm"] for r in result["joints"].values()] == pytest.approx(reference,abs=2e-6)
+    assert not result["all_output_ratings_pass"]
+    interval = result["acceleration_interval"]
+    assert interval["lower_limiting_joints"] == ["j3_elbow"]
+    assert interval["upper_limiting_joints"] == ["j2_shoulder"]
+    for limit, direction in ((interval["minimum_rad_s2"], -math.inf), (interval["maximum_rad_s2"], math.inf)):
+        assert evaluate(-2., limit)["all_output_ratings_pass"]
+        assert not evaluate(2., math.nextafter(limit, direction))["all_output_ratings_pass"]
+    with pytest.raises(ValueError, match="finite signed joint speed"):
+        evaluate(math.inf, 4.)

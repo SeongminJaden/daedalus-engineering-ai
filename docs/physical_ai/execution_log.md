@@ -7935,3 +7935,18 @@ exceeded their respective midspan values. The source excursions remained
 unchanged. Independent triangle clipping reproduced all 48 source/export
 envelopes. The WEB dashboard showed 13 New reports, no replies and 43
 credits. [Finite-width comparison](workcell-web-400-roller-width.json).
+
+### 2026-12-12 · acceleration of a moving elbow and conveyor evidence figure
+
+At +2 rad/s elbow speed and +4 rad/s² acceleration with the eccentric 20 kg
+payload, the 3 mm forearm candidate required 152.337669 N·m at the shoulder
+and 107.243555 N·m at the elbow. With 10% reserve the respective 145 and
+110 N·m ratings both failed. At that pose and speed the shoulder limited
+positive acceleration to 0.158015 rad/s². Nineteen focused tests passed,
+including replay at both acceleration bounds and an independent inverse
+dynamics comparison. [Reproduce the moving load case](../../core/assembly/README.md#accelerate-an-elbow-that-is-already-moving).
+
+The [conveyor figure](workcell-web-400-roller-support.svg) pairs the midspan
+and 300 mm follower results at each roller, using matched input digests and
+axes. The generated SVG was rendered and inspected. The WEB dashboard
+showed 13 New reports without replies and 43 credits.

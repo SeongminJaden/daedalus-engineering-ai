@@ -198,7 +198,7 @@ def _startup_motor_ratios(gravity, inertia, accelerations, ratios, rotor, reserv
 
 def startup_torque(pose_rad, joint, acceleration_rad_s2, *, payload_kg=0., payload_com_m=(0.,0.,0.), ratio=None, section_overrides=None, limits_nm=None,
                    acceleration_range_rad_s2=None, rating_reserve=0., motor_ratios=None, rotor_inertia_kg_m2=None,
-                   motor_rating_nm=None, motor_speed_check_rad_s=None, transmission=None, running_point=None):
+                   motor_rating_nm=None, motor_speed_check_rad_s=None, transmission=None, running_point=None, output_speed_rad_s=None):
     sections = starting_sections()
     arm = build_arm(sections)
     names = [j.name for j in arm.actuated_joints()]
@@ -223,8 +223,10 @@ def startup_torque(pose_rad, joint, acceleration_rad_s2, *, payload_kg=0., paylo
         if (ratio is None or len(running_point) != 2 or not all(math.isfinite(v) for v in running_point)
                 or running_point[0] == 0 or running_point[1] < 0):
             raise ValueError("Running point needs --ratio, signed nonzero joint speed and nonnegative available shaft torque")
-    if not math.isfinite(rating_reserve) or not 0 <= rating_reserve < 1 or (rating_reserve and acceleration_range_rad_s2 is None and running_point is None):
-        raise ValueError("Rating reserve must be in [0,1) and needs an acceleration range or running point")
+    if output_speed_rad_s is not None and not math.isfinite(output_speed_rad_s):
+        raise ValueError("Output motion needs a finite signed joint speed")
+    if not math.isfinite(rating_reserve) or not 0 <= rating_reserve < 1 or (rating_reserve and acceleration_range_rad_s2 is None and running_point is None and output_speed_rad_s is None):
+        raise ValueError("Rating reserve must be in [0,1) and needs an acceleration range, running point or output motion case")
     if motor_ratios is not None or rotor_inertia_kg_m2 is not None:
         if (motor_ratios is None or len(motor_ratios) == 0 or acceleration_range_rad_s2 is None
                 or any(not math.isfinite(v) or v < 1 for v in motor_ratios) or len(set(motor_ratios)) != len(motor_ratios)
@@ -277,8 +279,7 @@ def startup_torque(pose_rad, joint, acceleration_rad_s2, *, payload_kg=0., paylo
             result["accelerating_motor"] = _startup_motor_ratios(gravity[axis], column[axis], span,
                                                                  motor_ratios, rotor_inertia_kg_m2, rating_reserve,
                                                                  motor_rating_nm, motor_speed_check_rad_s, transmission)
-        if running_point is not None:
-            speed, available = running_point
+        if running_point is not None or output_speed_rad_s is not None:
             unit_velocity = np.zeros_like(q)
             unit_velocity[axis] = 1.
             angular_axis = geometric_jacobian(design, q)[3:, axis]
@@ -288,6 +289,29 @@ def startup_torque(pose_rad, joint, acceleration_rad_s2, *, payload_kg=0., paylo
                          + payload_kg * jac.T @ unit_acceleration)
             # Centripetal reaction produces no moment about the sole rotating axis.
             unit_load[axis] = 0.
+        if output_speed_rad_s is not None:
+            # Keep the affine coefficients exact through limit and endpoint comparisons.
+            speed_square = Fraction(output_speed_rad_s)**2
+            biases = [Fraction(g) + Fraction(v)*speed_square for g, v in zip(gravity, unit_load, strict=True)]
+            rows = {}
+            for i, name in enumerate(names):
+                accel_load = Fraction(column[i]) * Fraction(acceleration_rad_s2)
+                demand = biases[i] + accel_load
+                row = dict(gravity_nm=float(gravity[i]), velocity_nm=float(Fraction(unit_load[i])*speed_square),
+                           acceleration_nm=float(accel_load), required_output_nm=float(demand))
+                if ratings is not None:
+                    minimum = minimum_holding_rating(abs(demand), rating_reserve)
+                    row.update(minimum_output_rating_nm=minimum, output_rating_headroom_nm=float(ratings[i])-minimum,
+                               passes=bool(ratings[i] >= minimum))
+                rows[name] = row
+            motion = dict(speed_rad_s=output_speed_rad_s, acceleration_rad_s2=acceleration_rad_s2, joints=rows)
+            if ratings is not None:
+                caps = [Fraction(rating)*(1-Fraction(rating_reserve)) for rating in ratings]
+                motion.update(reserve_fraction=rating_reserve, all_output_ratings_pass=all(r["passes"] for r in rows.values()),
+                              acceleration_interval=_rated_interval(names, biases, column, caps, "rad_s2"))
+            result["output_motion"] = motion
+        if running_point is not None:
+            speed, available = running_point
             velocity_load = unit_load * speed**2
             output = gravity + velocity_load
             driving, backdriving, _ = transmission or (1., 1., 1.)
@@ -357,6 +381,8 @@ if __name__ == "__main__":
     parser.add_argument("--motor-rating-nm", type=float, help="Available shaft torque rating for the startup case")
     parser.add_argument("--motor-speed-check-rad-s", type=float, nargs=2, metavar=("JOINT_REQUIRED","MOTOR_MAX"),
                         help="Independent joint speed requirement and motor speed cap, both magnitudes")
+    parser.add_argument("--output-speed-rad-s", type=float,
+                        help="Evaluate six joint outputs at this signed speed and the supplied acceleration")
     parser.add_argument("--running-point", type=float, nargs=2, metavar=("SIGNED_JOINT_RAD_S","AVAILABLE_SHAFT_NM"),
                         help="Constant speed at the supplied pose; specify --ratio and available torque magnitude at its signed motor speed and load direction")
     parser.add_argument("--compare-section", nargs=4, action="append", metavar=("LINK","HEIGHT_M","WIDTH_M","WALL_M"))
@@ -366,7 +392,7 @@ if __name__ == "__main__":
                          payload_kg=args.payload_kg, payload_com_m=args.payload_com_m, ratio=args.ratio,
                          acceleration_range_rad_s2=args.size_acceleration_range, rating_reserve=args.rating_reserve,
                          motor_ratios=args.motor_ratios, rotor_inertia_kg_m2=args.rotor_inertia_kg_m2,
-                         motor_rating_nm=args.motor_rating_nm, motor_speed_check_rad_s=args.motor_speed_check_rad_s, transmission=args.startup_transmission, running_point=args.running_point, limits_nm=args.limits_nm, section_overrides=_parse_sections(args.compare_section)),
+                         motor_rating_nm=args.motor_rating_nm, motor_speed_check_rad_s=args.motor_speed_check_rad_s, transmission=args.startup_transmission, running_point=args.running_point, output_speed_rad_s=args.output_speed_rad_s, limits_nm=args.limits_nm, section_overrides=_parse_sections(args.compare_section)),
                          indent=2, allow_nan=False))
     except (ValueError, OverflowError) as exc:
         parser.error(str(exc))
