@@ -5098,3 +5098,22 @@ positioning but consumes the last shoulder torque margin. If only 3.4
 and 3.6 mm are available, `selected` is null. This discrete nominal
 calculation concerns static gravity. Manufacturing deviations, elastic
 model error and moving loads require their own assessments.
+
+#### Check the loaded tool at specified stock endpoints
+
+Retain the actual 20 kg workpiece, 0.5 kg tool, 154 N·m shoulder rating,
+1.1 torque multiplier, 7 MPa stress limit and 370 µm TCP limit above.
+Append `--forearm-wall-deviation-m .0035 -.0001 .0001` to the static
+gauge command. Each endpoint rebuilds the link section and its self-weight.
+The 3.5 mm nominal gauge passes, but its 3.4 mm endpoint exceeds the TCP
+allowance by 3.079 µm and its 3.6 mm endpoint exceeds the shoulder rating
+by 0.00434 N·m. The full catalog has no qualifying option.
+
+Replace the offsets with `--forearm-wall-deviation-m .0035 -.00001 .00001`.
+The 3.49 mm and 3.51 mm endpoints both pass. The thin endpoint gives
+369.648 µm of TCP displacement and 6.639 MPa of forearm root stress.
+The thick endpoint gives 368.910 µm and 6.608 MPa. The smallest checked
+TCP headroom is **0.352 µm**. These illustrative offsets qualify only the
+nominal wall and the two specified thicknesses in the static model.
+They do not establish a continuous thickness bound or validate physical
+manufacturing tolerances.

@@ -85,6 +85,28 @@ def _section_changes(sections, overrides):
             for name, section in overrides.items()}
 
 
+def _wall_deviations(gauges, entries):
+    deviations = {}
+    for entry in entries or ():
+        if len(entry) != 3:
+            raise ValueError("Wall deviation needs nominal gauge and signed minimum and maximum deviations")
+        wall, low, high = entry
+        if wall not in gauges or wall in deviations or not all(math.isfinite(v) for v in entry) or low > high:
+            raise ValueError("Wall deviations need distinct catalog gauges and finite ordered deviations")
+        deviations[wall] = (low, high)
+    return deviations
+
+
+def _assess_wall_endpoints(assess_wall, wall, deviations):
+    option = dict(assess_wall(wall))
+    if wall in deviations:
+        low, high = deviations[wall]
+        endpoints = {name:assess_wall(wall+offset) for name,offset in (("minimum",low),("maximum",high))}
+        option.update(nominal_eligible=option["eligible"], signed_deviations_m=[low,high], endpoints=endpoints,
+                      eligible=option["eligible"] and all(row["eligible"] for row in endpoints.values()))
+    return option
+
+
 def _parse_sections(rows):
     if not rows:
         return None
@@ -153,7 +175,7 @@ def screen(limits_nm, target_kg=SPEC.payload_kg, margin=SPEC.torque_margin, *,
            tool_mass_kg=0.0, tool_com_m=(0.0, 0.0, 0.0), payload_com_m=(0., 0., 0.),
            waypoints=None, interior_samples=0, section_overrides=None, compare_structural_response=False, joint_stiffness_nm_rad=None,
            tool_displacement_limit_m=None, report_tube_torsion=False, candidate_capacity_check=None, candidate_root_stress_limit_pa=None, candidate_play_capacity=None,
-           root_normal_limits=None, report_root_corners=False, report_holding_torques=False, elastic_play_spans=None, elastic_play_limit_m=None, beam_axial_limit_m=None, beam_axial_capacity=False, beam_axial_stress_limit_pa=None, beam_axial_shear_limit_pa=None, beam_axial_von_mises_limit_pa=None, report_column_loads=False, report_plate_loads=False, tcp_bending_limit=None, forearm_stress_limit_pa=None, size_tool_mass=False, forearm_walls_m=None):
+           root_normal_limits=None, report_root_corners=False, report_holding_torques=False, elastic_play_spans=None, elastic_play_limit_m=None, beam_axial_limit_m=None, beam_axial_capacity=False, beam_axial_stress_limit_pa=None, beam_axial_shear_limit_pa=None, beam_axial_von_mises_limit_pa=None, report_column_loads=False, report_plate_loads=False, tcp_bending_limit=None, forearm_stress_limit_pa=None, size_tool_mass=False, forearm_walls_m=None, forearm_wall_deviations_m=None):
     """Screen the reference arm and optionally one combination of link sections.
 
     report_tube_torsion adds a separate forward response for the wall selector.
@@ -349,6 +371,7 @@ def screen(limits_nm, target_kg=SPEC.payload_kg, margin=SPEC.torque_margin, *,
         report["tool_displacement_limit_m"] = tool_displacement_limit_m
     if compare_structural_response and not section_overrides:
         raise ValueError("Paired structural comparison requires a section replacement")
+    deviations = _wall_deviations(forearm_walls_m if forearm_walls_m is not None else (), forearm_wall_deviations_m)
     if forearm_walls_m is not None:
         if tcp_bending_limit is None or forearm_stress_limit_pa is None:
             raise ValueError("Static gauge selection needs both TCP bending and forearm stress limits")
@@ -358,17 +381,22 @@ def screen(limits_nm, target_kg=SPEC.payload_kg, margin=SPEC.torque_margin, *,
             _section_changes(sections, section_overrides)
         stock = sections | (section_overrides or {})
         template = stock["forearm"]
-        options = []
-        for wall in sorted(forearm_walls_m):
+        evaluated = {}
+        def assess_wall(wall):
+            if wall in evaluated:
+                return evaluated[wall]
             section = Section(template.outer_height_m, template.outer_width_m, wall)
             _section_changes(sections, {"forearm":section})
             design = build_arm(stock | {"forearm":section})
             result = evaluate(design)
             holding_failures = [row for row in result["joint_requirements"] if row["spare_nm"] < 0]
             tcp_check, stress_check = result["tcp_bending"], result["forearm_root_normal_stress"]
-            options.append(dict(wall_m=wall, forearm_mass_kg=design.link("forearm").mass_kg(density),
+            evaluated[wall] = dict(wall_m=wall, forearm_mass_kg=design.link("forearm").mass_kg(density),
                                 holding_failures=holding_failures, tcp_bending=tcp_check, forearm_root_normal_stress=stress_check,
-                                eligible=not holding_failures and tcp_check["passes"] and stress_check["passes"]))
+                                eligible=not holding_failures and tcp_check["passes"] and stress_check["passes"])
+            return evaluated[wall]
+
+        options = [_assess_wall_endpoints(assess_wall,wall,deviations) for wall in sorted(forearm_walls_m)]
         lightest = min(row["forearm_mass_kg"] for row in options)
         for row in options:
             row["extra_mass_vs_lightest_catalog_kg"] = row["forearm_mass_kg"] - lightest
@@ -426,6 +454,8 @@ if __name__ == "__main__":
     parser.add_argument("--beam-axial-stress-limit-pa", type=float, help="Include the symmetric root normal stress limit in the axial displacement payload interval")
     parser.add_argument("--beam-axial-shear-limit-pa", type=float, help="Include signed closed-tube torsional shear in the axial displacement payload interval")
     parser.add_argument("--beam-axial-von-mises-limit-pa", type=float, help="Include co-located normal stress and torsional shear as a von Mises limit throughout the payload interval")
+    parser.add_argument("--forearm-wall-deviation-m", nargs=3, type=float, action="append",
+                        metavar=("NOMINAL","MIN_DELTA","MAX_DELTA"), help="Screen the two signed offsets as well as the nominal gauge")
     parser.add_argument("--forearm-walls-m", type=float, nargs="+", help="Select the lightest actual wall meeting holding, TCP bending and forearm stress limits")
     parser.add_argument("--size-tool-mass", action="store_true",
                         help="Find tool masses meeting only the static TCP bending limit at the specified tool CoM")
@@ -437,7 +467,7 @@ if __name__ == "__main__":
         waypoints = load_waypoints(args.waypoints) if args.waypoints else None
         result = screen(args.limits_nm, args.target_kg, args.margin,
                         waypoints=waypoints, interior_samples=args.interior_samples,
-                        tcp_bending_limit=args.tcp_bending_limit, forearm_stress_limit_pa=args.forearm_stress_limit_pa, size_tool_mass=args.size_tool_mass, forearm_walls_m=args.forearm_walls_m,
+                        tcp_bending_limit=args.tcp_bending_limit, forearm_stress_limit_pa=args.forearm_stress_limit_pa, size_tool_mass=args.size_tool_mass, forearm_walls_m=args.forearm_walls_m, forearm_wall_deviations_m=args.forearm_wall_deviation_m,
                         elastic_play_spans=args.elastic_play_span, elastic_play_limit_m=args.elastic_play_limit_m,
                         section_overrides=_parse_sections(args.compare_section), compare_structural_response=args.compare_structural_response,
                         joint_stiffness_nm_rad=args.joint_stiffness_nm_rad,

@@ -11,7 +11,7 @@ from core.materials import get_material
 from physics.dynamics.actuator import DriveDemand, motor_speed_rad_s, motor_torque_nm, reflected_inertia_kg_m2
 from physics.dynamics.equations import coriolis_matrix, mass_matrix
 from .arm import Section, build_arm, starting_sections
-from .payload import _parse_sections, _sample_poses, _section_changes, load_waypoints
+from .payload import _assess_wall_endpoints, _wall_deviations, _parse_sections, _sample_poses, _section_changes, load_waypoints
 from .payload_bending import _line_sphere_interval, _tcp_bending_check, beam_response, forearm_stress_check
 from .wall_sizing import minimum_holding_rating
 
@@ -350,17 +350,7 @@ def startup_torque(pose_rad, joint, acceleration_rad_s2, *, payload_kg=0., paylo
             section = Section(template.outer_height_m, template.outer_width_m, wall)
             _section_changes(sections, {"forearm":section})
             gauge_sections[wall] = section
-    deviations = {}
-    for entry in forearm_wall_deviations_m or ():
-        if len(entry) != 3:
-            raise ValueError("Wall deviation needs nominal gauge and signed minimum and maximum deviations")
-        wall, low, high = entry
-        if wall not in gauge_sections or wall in deviations or not all(math.isfinite(v) for v in entry) or low > high:
-            raise ValueError("Wall deviations need distinct catalog gauges and finite ordered deviations")
-        deviations[wall] = (low, high)
-        for offset in (low, high):
-            actual = Section(template.outer_height_m, template.outer_width_m, wall + offset)
-            _section_changes(sections, {"forearm":actual})
+    deviations = _wall_deviations(gauge_sections, forearm_wall_deviations_m)
     arm = build_arm(sections)
     names = [j.name for j in arm.actuated_joints()]
     q = np.asarray(pose_rad, dtype=float)
@@ -601,6 +591,7 @@ def startup_torque(pose_rad, joint, acceleration_rad_s2, *, payload_kg=0., paylo
             if wall in cache:
                 return cache[wall]
             section = Section(template.outer_height_m, template.outer_width_m, wall)
+            _section_changes(sections, {"forearm":section})
             dimensions = stock | {"forearm":section}
             design = build_arm(dimensions)
             if dimensions == sections:
@@ -622,12 +613,7 @@ def startup_torque(pose_rad, joint, acceleration_rad_s2, *, payload_kg=0., paylo
             return cache[wall]
 
         for wall in gauge_sections:
-            option = dict(assess_wall(wall))
-            if wall in deviations:
-                low, high = deviations[wall]
-                endpoints = {key:assess_wall(wall + offset) for key,offset in (("minimum",low),("maximum",high))}
-                option.update(nominal_eligible=option["eligible"], signed_deviations_m=[low,high],
-                              endpoints=endpoints, eligible=option["eligible"] and all(r["eligible"] for r in endpoints.values()))
+            option = _assess_wall_endpoints(assess_wall, wall, deviations)
             if probe_length_limit is not None:
                 option["common_probe_length_interval"] = _common_probe_length(option)
             options.append(option)

@@ -8264,3 +8264,18 @@ nominal static model.
 
 The WEB dashboard showed 13 New reports without replies and 43 credits.
 No additional service job was submitted.
+
+### 2026-12-13 · Check both wall endpoints for the loaded static arm
+
+In the nine-pose 20 kg workpiece and 0.5 kg tool case, applying ±0.10 mm
+to the nominal 3.50 mm wall disqualified the catalog selection. The thin
+endpoint exceeded the displacement allowance, and the thick endpoint
+exceeded the shoulder rating. With ±0.01 mm, the nominal, low and high
+thicknesses passed all three checks. Independent forward evaluations
+reproduced 369.648321 µm at 3.49 mm and 368.910335 µm at 3.51 mm.
+The minimum displacement margin among those samples was 0.351679 µm.
+This check does not estimate manufacturing accuracy or model uncertainty.
+[Inputs and results](../../core/assembly/README.md#check-the-loaded-tool-at-specified-stock-endpoints).
+
+The WEB issue dashboard showed 13 New reports without replies and
+43 credits. No new job was submitted.

@@ -479,3 +479,26 @@ def test_static_stock_selection_with_separate_tool_and_payload_matches_individua
     assert catalog([.0034,.0036])["selected"] is None
     with pytest.raises(ValueError,match="distinct"):
         catalog([.0035,.0035])
+
+
+def test_static_loaded_wall_endpoints_use_actual_geometry_and_all_three_checks():
+    from projects.manipulator.payload import screen
+
+    def select(delta,stress=7e6):
+        return screen([10,154,130,15,66,15],20.,1.1,tool_mass_kg=.5,tool_com_m=[.05,0,0],payload_com_m=[.08,.04,.02],
+                      waypoints={"primary":[0,.5,-1,.2,.5,.3],"extended":[0]*6,"folded":[0,.7,-1.4,0,.7,0]},
+                      interior_samples=3,forearm_walls_m=[.0035],forearm_wall_deviations_m=[(.0035,-delta,delta)],
+                      tcp_bending_limit=[.1,0,0,.00037],forearm_stress_limit_pa=stress)["static_forearm_gauge_selection"]
+    wide = select(.0001)
+    assert wide["selected"] is None
+    row, = wide["options"]
+    assert row["nominal_eligible"]
+    thin, thick = row["endpoints"].values()
+    assert not thin["tcp_bending"]["passes"] and not thin["holding_failures"]
+    assert thick["tcp_bending"]["passes"] and thick["holding_failures"][0]["joint"] == "j2_shoulder"
+    narrow = select(.00001)["selected"]
+    assert narrow["endpoints"]["minimum"]["tcp_bending"]["peak_m"] == pytest.approx(.00036964832115)
+    assert narrow["endpoints"]["minimum"]["forearm_mass_kg"] < narrow["forearm_mass_kg"] < narrow["endpoints"]["maximum"]["forearm_mass_kg"]
+    stress_fail = select(.00001,6.63e6)["options"][0]
+    assert stress_fail["nominal_eligible"] and not stress_fail["eligible"]
+    assert not stress_fail["endpoints"]["minimum"]["forearm_root_normal_stress"]["passes"]
