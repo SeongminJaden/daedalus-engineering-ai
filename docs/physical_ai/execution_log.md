@@ -8373,3 +8373,17 @@ reruns all six holding demands across nine poses.
 
 The WEB dashboard showed 13 New reports without replies and 43 credits.
 No new service job was submitted.
+
+### 2026-12-13 · Outward tool center displacement under the holding rating
+
+For the 75 × 44 × 3.6 mm forearm, calculations over the nine study
+poses limited the 0.5 kg tool center to +50.950116 mm on its local X
+axis. The extended shoulder governed with the 20 kg workpiece fixed.
+A separate forward gravity calculation at +50.94 and +50.96 mm
+reproduced a positive and negative shoulder rating margin, respectively.
+The result assumes a 154 N·m rating and a 1.1 torque multiplier and
+addresses static holding only.
+[Inputs and boundary replay](../../core/assembly/README.md#place-the-tool-center-of-mass-under-a-holding-torque-ceiling).
+
+The WEB dashboard showed 13 New reports without replies and 43 credits.
+No new service job was submitted.

@@ -5276,3 +5276,23 @@ entries under `nominal_static_replay` for all six joints and witnesses.
 A static selection with no specified offsets returns an empty endpoint
 mapping. This replay checks recorded engineering calculations at discrete
 walls. It does not rerun CAD clearance or measure manufactured hardware.
+
+#### Place the tool center of mass under a holding torque ceiling
+
+Run the preceding static load command with the selected profile's thick
+endpoint `--compare-section forearm .075 .044 .0036` and add
+`--size-tool-com-x`. Use the nine study poses, 154 N·m shoulder,
+1.1 torque multiplier, 20 kg workpiece at (0.08, 0.04, 0.02) m and
+0.5 kg tool with `--tool-com-m .05 0 0`. The solver varies only the
+signed tool-local X coordinate of its center of mass. The workpiece
+and all joint configurations remain fixed.
+
+At the nominal +50 mm coordinate the shoulder has 0.005125 N·m of
+rating headroom. The upper holding-only coordinate is **+50.950116 mm**
+with the arm extended. Moving the tool center outward by
+**0.950116 mm** exhausts the available torque margin. A forward run
+at +50.94 mm passes, and +50.96 mm fails. The mathematical lower
+bound is −22.07884 m, set by wrist pitch; the holding model supplies no
+physical packaging boundary. The interval comes from signed torque
+responses to shifting the gravity line of action. Stress, TCP bending,
+clearance and dynamic inertia need their own checks for an altered tool.

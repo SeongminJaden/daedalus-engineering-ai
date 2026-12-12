@@ -7,6 +7,7 @@ import math
 import numpy as np
 
 from core.assembly import forward_kinematics, geometric_jacobian, gravity_vector, joint_torques, position_jacobian, transform_point
+from core.assembly.payload import _rated_interval
 from core.materials import get_material
 from physics.dynamics.actuator import DriveDemand, motor_speed_rad_s, motor_torque_nm, reflected_inertia_kg_m2
 from physics.dynamics.equations import coriolis_matrix, mass_matrix
@@ -14,41 +15,6 @@ from .arm import Section, build_arm, starting_sections
 from .payload import _assess_wall_endpoints, _wall_deviations, _parse_sections, _sample_poses, _section_changes, load_waypoints
 from .payload_bending import _line_sphere_interval, _tcp_bending_check, beam_response, forearm_stress_check
 from .wall_sizing import minimum_holding_rating
-
-
-def _rated_interval(names, bias, slopes, ratings, unit, *, nonnegative=False, exact=False):
-    """Intersect the affine output torque limits on one scalar parameter."""
-    lower, upper = {}, {}
-    constant_overloads = []
-    for name, base, slope, cap in zip(names, bias, slopes, ratings, strict=True):
-        base, slope, cap = map(Fraction, (base, slope, cap))
-        if slope:
-            lower[name], upper[name] = sorted(((-cap-base)/slope, (cap-base)/slope))
-        elif abs(base) > cap:
-            constant_overloads.append(name)
-    lo, hi = max(lower.values(), default=None), min(upper.values(), default=None)
-    if nonnegative:
-        lo = max(0, lo) if lo is not None else 0
-    feasible = not constant_overloads and (hi is None or lo <= hi)
-    low_key, high_key = "minimum_"+unit, "maximum_"+unit
-    result = dict(feasible=feasible, constant_overloads=constant_overloads,
-                  lower_limiting_joints=[name for name,v in lower.items() if v == lo],
-                  upper_limiting_joints=[name for name,v in upper.items() if v == hi])
-    result[low_key] = result[high_key] = None
-    if exact:
-        if feasible:
-            result[low_key], result[high_key] = lo, hi
-        return result
-    if feasible and lo is not None:
-        a = float(lo)
-        result[low_key] = math.nextafter(a, math.inf) if a < lo else a
-    if feasible and hi is not None:
-        b = float(hi)
-        result[high_key] = math.nextafter(b, -math.inf) if b > hi else b
-        if result[low_key] > result[high_key]:
-            result.update(feasible=False, reason="no representable value inside interval")
-            result[low_key] = result[high_key] = None
-    return result
 
 
 def _acceleration_interval(names, gravity, inertia_column, ratings):

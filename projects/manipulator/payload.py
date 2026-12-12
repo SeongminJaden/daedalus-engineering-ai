@@ -7,7 +7,9 @@ import math
 import numpy as np
 from pathlib import Path
 
-from core.assembly import static_payload_envelope
+from core.assembly import (forward_kinematics, geometric_jacobian, gravity_vector, joint_torques,
+                           position_jacobian, static_payload_envelope, transform_point)
+from core.assembly.payload import _rated_interval
 from core.materials import get_material
 from .arm import Section, build_arm, starting_sections, stretched_pose
 from .payload_bending import (_tcp_bending_check, intersect_tool_holding, tcp_and_forearm_tool_mass_interval, tcp_tool_mass_interval, forearm_stress_check, beam_response, combined_payload_interval, root_stress_payload_interval, single_joint_intervals,
@@ -185,11 +187,39 @@ def _paired_structure(baseline, candidate):
                 delta_m=after[pose]["magnitude_m"] - before[pose]["magnitude_m"]))
 
 
+def _holding_tool_x(design, poses, density, limits, margin, payload_kg, payload_com, tool_kg, tool_com):
+    g = gravity_vector()
+    names = [joint.name for joint in design.actuated_joints()]
+    cases, biases, slopes, caps = [], [], [], []
+    for pose,q in poses.items():
+        frame = forward_kinematics(design,q).tool
+        bias = joint_torques(design,q,density)
+        for mass,point in ((payload_kg,payload_com),(tool_kg,(0.,tool_com[1],tool_com[2]))):
+            jac = position_jacobian(design,q,point_world=transform_point(frame,point))
+            bias -= jac.T @ (mass*g)
+        # Moving the tool mass by dx adds only the moment (R ex dx) × (m g).
+        moment_per_m = np.cross(frame[:3,0],tool_kg*g)
+        rates = -geometric_jacobian(design,q)[3:,:].T @ moment_per_m
+        for joint,offset,rate in zip(names,bias,rates,strict=True):
+            cases.append((pose,joint))
+            biases.append(offset)
+            slopes.append(rate)
+            caps.append(limits[joint]/margin)
+    interval = _rated_interval(cases,biases,slopes,caps,"x_m")
+    for key in ("lower_limiting_joints","upper_limiting_joints","constant_overloads"):
+        interval[key] = [dict(pose=p,joint=j) for p,j in interval[key]]
+    x = tool_com[0]
+    lo, hi = interval["minimum_x_m"], interval["maximum_x_m"]
+    interval.update(nominal_x_m=x, nominal_passes=interval["feasible"] and (lo is None or lo <= x) and (hi is None or x <= hi),
+                    positive_x_headroom_m=None if hi is None else hi-x)
+    return interval
+
+
 def screen(limits_nm, target_kg=SPEC.payload_kg, margin=SPEC.torque_margin, *,
            tool_mass_kg=0.0, tool_com_m=(0.0, 0.0, 0.0), payload_com_m=(0., 0., 0.),
            waypoints=None, interior_samples=0, section_overrides=None, compare_structural_response=False, joint_stiffness_nm_rad=None,
            tool_displacement_limit_m=None, report_tube_torsion=False, candidate_capacity_check=None, candidate_root_stress_limit_pa=None, candidate_play_capacity=None,
-           root_normal_limits=None, report_root_corners=False, report_holding_torques=False, elastic_play_spans=None, elastic_play_limit_m=None, beam_axial_limit_m=None, beam_axial_capacity=False, beam_axial_stress_limit_pa=None, beam_axial_shear_limit_pa=None, beam_axial_von_mises_limit_pa=None, report_column_loads=False, report_plate_loads=False, tcp_bending_limit=None, forearm_stress_limit_pa=None, size_tool_mass=False, forearm_walls_m=None, forearm_wall_deviations_m=None, forearm_profiles_m=None, check_selected_clearance=False, min_forearm_gap_m=None, pose_forearm_gaps=None, export_selected_directory=None):
+           root_normal_limits=None, report_root_corners=False, report_holding_torques=False, elastic_play_spans=None, elastic_play_limit_m=None, beam_axial_limit_m=None, beam_axial_capacity=False, beam_axial_stress_limit_pa=None, beam_axial_shear_limit_pa=None, beam_axial_von_mises_limit_pa=None, report_column_loads=False, report_plate_loads=False, tcp_bending_limit=None, forearm_stress_limit_pa=None, size_tool_mass=False, forearm_walls_m=None, forearm_wall_deviations_m=None, forearm_profiles_m=None, check_selected_clearance=False, min_forearm_gap_m=None, pose_forearm_gaps=None, export_selected_directory=None, size_tool_com_x=False):
     """Screen the reference arm and optionally one combination of link sections.
 
     report_tube_torsion adds a separate forward response for the wall selector.
@@ -231,6 +261,9 @@ def screen(limits_nm, target_kg=SPEC.payload_kg, margin=SPEC.torque_margin, *,
             tool_mass_kg=tool_mass_kg, tool_com_m=tool_com_m, payload_com_m=payload_com_m)
         record = dict(link_mass_kg=design.total_mass_kg(density), **asdict(envelope),
                       target_within_static_limits=envelope.accepts(target_kg))
+        if size_tool_com_x:
+            record["holding_tool_com_x_interval"] = _holding_tool_x(
+                design, poses, density, limits, margin, target_kg, payload_com_m, tool_mass_kg, tool_com_m)
         for row in record["joint_requirements"]:
             row["rating_nm"] = limits[row["joint"]]
             row["required_upgrade_nm"] = max(0., -row["spare_nm"])
@@ -532,6 +565,7 @@ if __name__ == "__main__":
     parser.add_argument("--forearm-profile-m", nargs=2, type=float, action="append", metavar=("HEIGHT_M","WIDTH_M"),
                         help="Candidate outer dimensions for every listed forearm wall, repeat per profile")
     parser.add_argument("--forearm-walls-m", type=float, nargs="+", help="Select the lightest actual wall meeting holding, TCP bending and forearm stress limits")
+    parser.add_argument("--size-tool-com-x", action="store_true", help="Find the holding-only signed tool-local X center interval with Y/Z and both masses fixed")
     parser.add_argument("--size-tool-mass", action="store_true",
                         help="Find tool masses meeting only the static TCP bending limit at the specified tool CoM")
     parser.add_argument("--tcp-bending-limit", type=float, nargs=4, metavar=("X_M","Y_M","Z_M","LIMIT_M"),
@@ -542,7 +576,7 @@ if __name__ == "__main__":
         waypoints = load_waypoints(args.waypoints) if args.waypoints else None
         result = screen(args.limits_nm, args.target_kg, args.margin,
                         waypoints=waypoints, interior_samples=args.interior_samples,
-                        tcp_bending_limit=args.tcp_bending_limit, forearm_stress_limit_pa=args.forearm_stress_limit_pa, size_tool_mass=args.size_tool_mass, forearm_walls_m=args.forearm_walls_m, forearm_profiles_m=args.forearm_profile_m, check_selected_clearance=args.check_selected_clearance, min_forearm_gap_m=args.min_forearm_gap_m, pose_forearm_gaps=args.pose_forearm_gap, export_selected_directory=args.export_selected, forearm_wall_deviations_m=args.forearm_wall_deviation_m,
+                        tcp_bending_limit=args.tcp_bending_limit, forearm_stress_limit_pa=args.forearm_stress_limit_pa, size_tool_mass=args.size_tool_mass, size_tool_com_x=args.size_tool_com_x, forearm_walls_m=args.forearm_walls_m, forearm_profiles_m=args.forearm_profile_m, check_selected_clearance=args.check_selected_clearance, min_forearm_gap_m=args.min_forearm_gap_m, pose_forearm_gaps=args.pose_forearm_gap, export_selected_directory=args.export_selected, forearm_wall_deviations_m=args.forearm_wall_deviation_m,
                         elastic_play_spans=args.elastic_play_span, elastic_play_limit_m=args.elastic_play_limit_m,
                         section_overrides=_parse_sections(args.compare_section), compare_structural_response=args.compare_structural_response,
                         joint_stiffness_nm_rad=args.joint_stiffness_nm_rad,

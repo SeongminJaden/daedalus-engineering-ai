@@ -680,3 +680,25 @@ def test_static_profile_export_publishes_selected_dimensions_and_static_only(tmp
     manifest_file.write_text(json.dumps(manifest))
     with pytest.raises(ValueError,match="audited stock dimensions"):
         audit_stock_inertia(dest)
+
+
+def test_static_holding_com_x_budget_replays_both_signed_ends():
+    from projects.manipulator.arm import Section
+    from projects.manipulator.payload import screen
+    def evaluate(x,tool_mass=.5,shoulder=154.):
+        return screen([10,shoulder,130,15,66,15],20.,1.1,tool_mass_kg=tool_mass,tool_com_m=[x,0,0],
+                      payload_com_m=[.08,.04,.02],waypoints={"primary":[0,.5,-1,.2,.5,.3],"extended":[0]*6,
+                      "folded":[0,.7,-1.4,0,.7,0]},interior_samples=3,section_overrides={"forearm":Section(.075,.044,.0036)},
+                      size_tool_com_x=True)["candidate"]
+    result = evaluate(.05)
+    interval = result["holding_tool_com_x_interval"]
+    assert interval["positive_x_headroom_m"] == pytest.approx(.000950115894)
+    assert interval["upper_limiting_joints"] == [{"pose":"extended","joint":"j2_shoulder"}]
+    assert {r["joint"] for r in interval["lower_limiting_joints"]} == {"j5_wrist_pitch"}
+    for edge,delta in ((interval["minimum_x_m"],1e-6),(interval["maximum_x_m"],-1e-6)):
+        assert evaluate(edge+delta)["target_within_static_limits"]
+        assert not evaluate(edge-delta)["target_within_static_limits"]
+    zero = evaluate(.05,tool_mass=0.)["holding_tool_com_x_interval"]
+    assert zero["feasible"] and zero["minimum_x_m"] is zero["maximum_x_m"] is None
+    bad = evaluate(.05,tool_mass=0.,shoulder=1.)["holding_tool_com_x_interval"]
+    assert not bad["feasible"] and bad["constant_overloads"]
