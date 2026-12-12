@@ -700,6 +700,8 @@ def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, 
                        beam_axial_passes=strain["passes"], passes=row["passes"] and strain["passes"])
         if report_root_corners:
             row["root_corner_stresses_pa"] = design["root_corner_stresses_pa"]
+            if "root_stress_sensitivity" in design:
+                row["root_stress_sensitivity"] = design["root_stress_sensitivity"]
         for mode, limit in normal_limits.items():
             sign = 1 if mode == "tension" else -1
             value, name, link, corner = max(

@@ -977,9 +977,36 @@ def test_stroke_stress_range_selects_stock_without_drive_or_directional_allowabl
     light, heavy = [row["required_com_travel"]["root_stress_range"] for row in result["candidates"]]
     assert not light["passes"] and light["headroom_pa"] == pytest.approx(-82453.04249)
     assert heavy["passes"] and heavy["headroom_pa"] == pytest.approx(60608.10346)
+    for gate, expected in ((light, 14.772332), (heavy, 15.171876)):
+        inverse = gate["range_limited_payload"]
+        assert inverse["maximum_span_kg"] == pytest.approx(expected)
+        witness = inverse["witness"]
+        def forward_corner(mass):
+            row = select_walls([witness["upper_wall_m"]], [witness["forearm_wall_m"]], 30e6, .0008,
+                               [300]*6, target_kg=mass, payload_com_m=witness["payload_com_m"],
+                               waypoints=options["waypoints"], report_root_corners=True)["candidates"][0]
+            return row["root_corner_stresses_pa"][witness["pose"]][witness["link"]][witness["corner"]]
+        start = forward_corner(10.)
+        end = inverse["upper_payload_kg"]
+        assert abs(forward_corner(end)-start) == pytest.approx(5.35e6, abs=1e-7)
+        assert abs(forward_corner(end+1e-5)-start) > 5.35e6
+    fixed = run(upper_walls_m=[.004], service_payload_range_kg=[10.,10.], stroke_stress_range_limit_pa=5.35e6)
+    fixed_gate = fixed["selected"]["required_com_travel"]["root_stress_range"]
+    assert fixed_gate["range_limited_payload"]["maximum_span_kg"] == heavy["range_limited_payload"]["maximum_span_kg"]
     boundary = heavy["witness"]["range_pa"]
     assert run(upper_walls_m=[.004], stroke_stress_range_limit_pa=boundary)["common_count"] == 1
     assert run(upper_walls_m=[.004], stroke_stress_range_limit_pa=math.nextafter(boundary,0.))["selected"] is None
     for invalid in (-1., float("nan"), float("inf")):
         with pytest.raises(ValueError, match="range"):
             run(stroke_stress_range_limit_pa=invalid)
+
+
+def test_zero_stress_sensitivity_leaves_payload_span_unbounded_even_with_zero_range():
+    from projects.manipulator.payload_scenarios import _stress_range_payload_span
+
+    point = dict(upper_wall_m=.003, forearm_wall_m=.004,
+                 root_stress_sensitivity=dict(signed_pa_per_kg=0., link="forearm", pose="p", corner="+y,+z"))
+    cases = {"start":dict(payload_com_m=[0,0,0], target_endpoints={"nominal":point})}
+    span = _stress_range_payload_span(cases, 0., 10.)
+    assert span["maximum_span_kg"] is None and span["upper_payload_kg"] is None
+    assert span["maximum_abs_pa_per_kg"] == 0.

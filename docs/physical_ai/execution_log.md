@@ -7523,3 +7523,18 @@ A designer-specified 5.35 MPa same-corner stress-range limit over
 4/3 mm stock with 0.060608 MPa spare. The standalone CLI uses the
 required 60 mm CoM stroke and needs no motor catalog.
 [Selection example](../../core/assembly/README.md#select-stock-for-a-specified-gearbox-manufacturing-allowance).
+
+### 2026-12-12 · one stationary foreground footprint across views
+
+At 5° the 80 mm strip admitted minimum footprints of 185.00 × 39.66 mm
+for tray 1 and 455.55 × 39.66 mm for tray 0. Stationarity alone left
+both positions feasible. A 4,096-pair brute-force mask control verified
+the rectangle solver. Both archived meshes agreed. The guide and WEB
+dashboard were checked: 13 New reports, no replies, 43 credits.
+[Stationary rectangle test](pai-2-compression.md#does-a-single-stationary-obstruction-explain-both-views).
+
+With a 10 kg lower service mass, the 5.35 MPa stress-range criterion
+gave upper masses of 24.772332 kg for 3/3 mm walls and 25.171876 kg
+for 4/3 mm walls. Forward corner calculations reproduced both boundaries;
+three focused tests passed. These are criterion-specific limits.
+[Payload span calculation](../../core/assembly/README.md#select-stock-for-a-specified-gearbox-manufacturing-allowance).

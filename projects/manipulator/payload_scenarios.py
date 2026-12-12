@@ -377,6 +377,19 @@ def _service_directional_root(cases, masses, limits):
                 maximum_corner_stress_range=largest_range)
 
 
+def _stress_range_payload_span(cases, limit_pa, lower_kg):
+    magnitude, name, endpoint, point = max(
+        ((abs(point["root_stress_sensitivity"]["signed_pa_per_kg"]), name, endpoint, point)
+         for name, case in cases.items() for endpoint, point in case["target_endpoints"].items()),
+        key=lambda entry: entry[0])
+    span = limit_pa / magnitude if magnitude else None
+    return dict(maximum_span_kg=span, lower_payload_kg=lower_kg,
+                upper_payload_kg=None if span is None else lower_kg+span,
+                maximum_abs_pa_per_kg=magnitude, witness=dict(**point["root_stress_sensitivity"],
+                    scenario=name, payload_com_m=cases[name]["payload_com_m"], endpoint=endpoint,
+                    upper_wall_m=point["upper_wall_m"], forearm_wall_m=point["forearm_wall_m"]))
+
+
 def _stroke_play_interval(stock, options, start, end, replacements, *, upper_budget=False):
     spans = dict(options["elastic_play_spans"]) | replacements
     adjusted = options | {"elastic_play_spans":list(spans.items())}
@@ -476,6 +489,9 @@ def _stroke_motor_screen(stock, options, start, end, drives, ratings, speeds, ca
     motors = _motor_envelope(outputs, drives, ratings)
     if directional_limits or range_limit is not None:
         motors["service_directional_root_stress"] = _service_directional_root(cases, (low, high), directional_limits)
+        if range_limit is not None:
+            motors["service_directional_root_stress"]["range_limited_payload"] = _stress_range_payload_span(
+                    cases, range_limit, low)
     for joint, catalog in catalogs.items():
         required = outputs["joints"][joint]["required_nm"]
         lower = _minimum_reduction(required, ratings[joint], drives[joint][1])
@@ -843,10 +859,12 @@ def compare_scenarios(scenarios, *, export_directory=None, static_drives=None, m
                     cases, _ = _stroke_load_cases(stock, options, centers[origin_name], endpoint["center_tool_m"],
                                                   holding=False, corners=True)
                     service = _service_directional_root(cases, requested, {})
+                    service["range_limited_payload"] = _stress_range_payload_span(cases, stroke_stress_range_limit_pa, requested[0])
                 peak = service["maximum_corner_stress_range"]
                 spare = stroke_stress_range_limit_pa - peak["range_pa"]
                 gate["root_stress_range"] = dict(limit_pa=stroke_stress_range_limit_pa, headroom_pa=spare,
-                                                 passes=spare >= 0., witness=peak)
+                                                 passes=spare >= 0., witness=peak,
+                                                 range_limited_payload=service["range_limited_payload"])
                 gate["passes"] &= spare >= 0.
             if require_stroke_assembly:
                 gate["baseline_stroke_passes"] = gate["passes"]

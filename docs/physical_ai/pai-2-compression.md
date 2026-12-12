@@ -2331,3 +2331,26 @@ with no altered rays, so the size bound cannot exclude it.
 Append `--measure-span` to the second-view replay command. The
 [minimum spans](workcell-web-400-foreground-span.csv) measure center-to-center
 distances at 5 mm sampling pitch.
+
+### Does a single stationary obstruction explain both views?
+
+We fitted one rectangular footprint common to both views, with sides parallel
+to the initial sampling axes. For each pose hypothesis, the smallest bounding
+box containing every required foreground addition is sufficient to test
+feasibility: any larger box would also cover every sampled background point
+inside it. A predicted foreground ray observed as background excludes the
+pose. A template matching both observations needs no obstruction. This
+model permits one rectangle to cover several spokes.
+
+At 5° both tested obstacle widths still admitted tray 0 and tray 1 at
+initial heading 98°. With the 80 mm strip, the minimum rectangle for the
+true tray spanned 185.00 × 39.66 mm in the sampling frame. For tray 0 it
+spanned 455.55 × 39.66 mm. Thus enforcing stationarity alone did not
+identify the tray. The known 190 × 80 mm obstacle could cover the former
+sample extent but could not span the latter. These are lower bounds on
+the sampled footprint, rather than estimates of the physical dimensions.
+
+With the 80 mm strip at 2°, five initial poses survived, including tray 0
+at 8° and tray 2 at 98°. The latter still required no obstacle.
+Both meshes produced identical feasible sets. Append `--stationary` to the
+second-view replay command for the [per-pose rectangle bounds](workcell-web-400-stationary-rectangle.csv).

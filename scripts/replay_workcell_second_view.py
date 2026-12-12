@@ -10,11 +10,16 @@ import trimesh
 from scripts.replay_workcell_yaw_context import sample_spokes
 
 
-def covered_rays(offset_deg, radii_mm, width_mm):
+def ray_coordinates(offset_deg, radii_mm):
     # Strip is on original spoke 1; express ray locations in that strip's frame.
     theta = np.deg2rad(offset_deg + 90*(np.arange(4)-1))[:, None]
     along = np.cos(theta)*radii_mm
     across = np.sin(theta)*radii_mm
+    return along, across
+
+
+def covered_rays(offset_deg, radii_mm, width_mm):
+    along, across = ray_coordinates(offset_deg, radii_mm)
     return (along >= 412.5) & (along <= 602.5) & (abs(across) <= width_mm/2)
 
 
@@ -35,7 +40,29 @@ def compatible_poses(templates, observed):
     return list(minimum_foreground_samples(templates, observed))
 
 
-def replay(geometry, evidence, *, foreground_model=False, measure_span=False):
+def stationary_candidates(template_pairs, observations, coordinates):
+    """Test one common axis-aligned foreground rectangle across all views."""
+    foreground = np.concatenate([view.ravel() for view in observations])
+    # A nanometre grid removes sin(pi) noise at coincident ray locations.
+    xy = np.round(np.concatenate([np.stack(pair, axis=-1).reshape(-1, 2)
+                                  for pair in coordinates]), 6)
+    results = {}
+    for index, pair in enumerate(zip(*template_pairs)):
+        base = np.concatenate([view.ravel() for view in pair])
+        if (base & ~foreground).any():
+            continue
+        added = xy[foreground & ~base]
+        if not len(added):
+            results[index] = None
+            continue
+        lo, hi = added.min(axis=0), added.max(axis=0)
+        inside = ((xy >= lo) & (xy <= hi)).all(axis=1)
+        if np.array_equal(base | inside, foreground):
+            results[index] = dict(min_mm=lo.tolist(), max_mm=hi.tolist())
+    return results
+
+
+def replay(geometry, evidence, *, foreground_model=False, measure_span=False, stationary=False):
     prior = json.loads((evidence / "workcell-web-400-joint-tray-yaw.json").read_text())
     rows = []
     templates = {}
@@ -48,6 +75,7 @@ def replay(geometry, evidence, *, foreground_model=False, measure_span=False):
         parts = trimesh.load_scene(path, process=False).dump()
         baseline = {}
         initial_poses = {}
+        first_observed = {}
         for angle in (0, 2, 5):
             if name == "workcell.glb":
                 refs = [sample_spokes(parts, 8+angle, radii/1000, x) for x in centers]
@@ -62,6 +90,7 @@ def replay(geometry, evidence, *, foreground_model=False, measure_span=False):
                         raise ValueError("First view failed to reproduce the archived alias")
                     # Both widths cover the same samples at the original yaw.
                     baseline[width] = scores.copy()
+                    first_observed[width] = observed
                 joint = baseline[width] + scores
                 rows.append(dict(mesh=name, rotation_deg=angle, strip_width_mm=width,
                                  covered_rays=int(covered.sum()), changed_rays=int((covered & ~clean).sum()),
@@ -69,6 +98,10 @@ def replay(geometry, evidence, *, foreground_model=False, measure_span=False):
                                  second_winners=np.flatnonzero(scores == scores.min()).tolist(),
                                  joint_true_errors=int(joint[5]), joint_alias_errors=int(joint[9]),
                                  joint_winners=np.flatnonzero(joint == joint.min()).tolist()))
+                if stationary:
+                    rows[-1]["stationary_rectangles"] = stationary_candidates(
+                        (templates[0], templates[angle]), (first_observed[width], observed),
+                        (ray_coordinates(0, radii), ray_coordinates(angle, radii)))
                 if foreground_model or measure_span:
                     lengths = minimum_foreground_samples(templates[angle], observed)
                     poses = list(lengths)
@@ -91,5 +124,7 @@ if __name__ == "__main__":
                         help="Allow one unknown contiguous foreground interval per view")
     parser.add_argument("--measure-span", action="store_true",
                         help="Find the smallest per-view interval cap admitting each joint candidate")
+    parser.add_argument("--stationary", action="store_true",
+                        help="Fit one foreground rectangle to both views in the initial spoke frame")
     args = parser.parse_args()
-    print(json.dumps(replay(args.geometry, args.evidence, foreground_model=args.foreground_model, measure_span=args.measure_span), indent=2))
+    print(json.dumps(replay(args.geometry, args.evidence, foreground_model=args.foreground_model, measure_span=args.measure_span, stationary=args.stationary), indent=2))

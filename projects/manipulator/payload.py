@@ -208,13 +208,20 @@ def screen(limits_nm, target_kg=SPEC.payload_kg, margin=SPEC.torque_margin, *,
             axial_model = "tool_with_beam_axial_strain"
             model, tolerance = capacity_check or (axial_model, beam_axial_limit_m)
             torsion = report_plate_loads or model == "tool_with_tube_torsion" or beam_axial_shear_limit_pa is not None or beam_axial_von_mises_limit_pa is not None
-            corners = candidate_root_stress_limit_pa is not None or beam_axial_stress_limit_pa is not None or beam_axial_von_mises_limit_pa is not None
+            corners = report_root_corners or candidate_root_stress_limit_pa is not None or beam_axial_stress_limit_pa is not None or beam_axial_von_mises_limit_pa is not None
             unloaded = record if target_kg == 0 and model in record and not corners and (not torsion or "tool_with_tube_torsion" in record) else beam_response(
                 design, poses, material, 0., tool_mass_kg, tool_com_m, joint_stiffness_nm_rad, tube_torsion=torsion, root_corners=corners, payload_com_m=payload_com_m,
                 beam_axial_limit_m=beam_axial_limit_m if beam_axial_capacity else None)
             unit = beam_response(design, poses, material, 1., 0., (0., 0., 0.), joint_stiffness_nm_rad,
                                  include_link_weight=False, tube_torsion=torsion, root_corners=corners, payload_com_m=payload_com_m,
                 beam_axial_limit_m=beam_axial_limit_m if beam_axial_capacity else None)
+            if report_root_corners:
+                slopes = unit["root_corner_stresses_pa"]
+                slope, pose, link, corner = max(
+                    ((value, name, link, corner) for name, links in slopes.items()
+                     for link, values in links.items() for corner, value in values.items()),
+                    key=lambda item: abs(item[0]))
+                record["root_stress_sensitivity"] = dict(signed_pa_per_kg=slope, pose=pose, link=link, corner=corner)
         if beam_axial_capacity:
             capacity = combined_payload_interval(envelope, unloaded[axial_model]["poses"],
                                                  unit[axial_model]["poses"], beam_axial_limit_m)

@@ -4078,3 +4078,22 @@ stock. Each candidate records its signed margin and governing physical
 corner in `required_com_travel.root_stress_range`. Equality qualifies.
 The input is a designer-supplied limit on modeled quasi-static normal
 stress range for this load excursion.
+
+For the same command, `root_stress_range.range_limited_payload` answers
+how far the payload can vary under the **stress range criterion alone**.
+The calculation applies a unit payload without link or tool weight and
+takes the largest absolute signed corner stress change per kilogram over
+the stroke centers, poses and wall endpoints. Dividing the allowable range
+by that sensitivity gives the maximum payload span. A zero sensitivity
+gives an unbounded span (null). The calculation also applies when both
+specified service masses are equal.
+
+| Upper / forearm wall | Maximum sensitivity | Maximum span at 5.35 MPa | Upper mass from a 10 kg lower mass |
+| --- | ---: | ---: | ---: |
+| 3 / 3 mm | 0.362164 MPa/kg | 14.772332 kg | 24.772332 kg |
+| 4 / 3 mm | 0.352626 MPa/kg | 15.171876 kg | 25.171876 kg |
+
+The 3/3 mm stock needs a 0.227668 kg reduction in the requested upper
+mass to satisfy this criterion. For a revised service interval, rerun the
+stock selection to evaluate displacement, absolute stress, torque and
+any nominated drives at the new loads.
