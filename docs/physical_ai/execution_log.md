@@ -6839,3 +6839,19 @@ In the 21 kg example, moving from 52:1 to 55:1 lowered shoulder holding
 utilization from 98.46% to 93.09% and raised elbow speed utilization from
 94.55% to 100%. These are independent standstill torque and kinematic
 speed screens. [Reproducible comparison](../../core/assembly/README.md#motor-demand-at-each-common-catalog-ratio).
+
+### WEB jobs 400 and 415 · distributed depth measurements for pin alignment
+
+A plane fitted to the entire 16-site inspection ring gave +132.4 µm
+of simulated pin clearance on the workcell export. Four-site fits
+failed at all four sampled phases, and one of the two eight-site fits
+failed. All seven fits passed on the isolated export. The dashboard
+showed 13 New reports without replies and 43 credits. Archived exports
+provided all measurements. [Protocol and results](pai-2-compression.md#ring-plane-estimate-for-pin-insertion).
+
+### Robot design · independent motor holding and speed reserves
+
+In the 21 kg example, a 2% minimum unused fraction for both standstill
+torque and motor speed leaves 53:1 as the sole viable common reduction
+among 52, 53, 54 and 55. Shoulder torque excludes 52; elbow speed excludes
+54 and 55. [Catalog example](../../core/assembly/README.md#independent-motor-headrooms-on-discrete-common-reductions).

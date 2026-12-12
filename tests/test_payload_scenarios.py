@@ -405,3 +405,30 @@ def test_shared_ratio_motor_use_matches_signed_drive_replays_and_distinct_rating
             for joint in (a,b):
                 actual = replay["selected"]["motor_holding_torque_envelope"]["joints"][joint]
                 assert item["joints"][joint]["motor_holding_nm"] == pytest.approx(actual["required_nm"])
+
+
+def test_catalog_motor_headroom_exact_boundary_and_separate_caps():
+    from projects.manipulator.payload_scenarios import _catalog_drive_demands
+    row = dict(minimum_reductions={"a":dict(required_joint_nm=12., minimum_abs_ratio=3.)})
+    speeds = {"a":dict(required_joint_rad_s=3., motor_limit_rad_s=16., maximum_abs_ratio=16/3)}
+    args = (4.,["a"],row,{"a":(-4.,.5)},{"a":8.},speeds)
+    assert _catalog_drive_demands(*args,.25,.25)["passes"]
+    for hold, speed in [(math.nextafter(.25,1.),.25),(.25,math.nextafter(.25,1.))]:
+        axis = _catalog_drive_demands(*args,hold,speed)["joints"]["a"]
+        assert axis["holding_passes"] == (hold == .25) and axis["speed_passes"] == (speed == .25)
+
+
+def test_catalog_reserves_keep_only_middle_ratio_in_twenty_one_kg_example():
+    a,b = "j2_shoulder","j3_elbow"
+    opts = dict(upper_walls_m=[.0012],forearm_walls_m=[.0012],stress_limit_pa=21e6,tool_limit_m=.001,
+                limits_nm=[50,180,121.55,50,60,50],target_kg=21.,waypoints={"extended":[0]*6},
+                static_drives=[(a,-52.,.8),(b,52.,.8)],motor_standstill_ratings=[(a,4.),(b,3.)],
+                motor_speed_checks=[(a,1.,70.),(b,2.,110.)],shared_reduction_joints=[a,b],
+                shared_reduction_candidates=[52,53,54,55])
+    cases = [("center",[0,0,0])]
+    span = compare_scenarios(cases,**opts)["selected"]["shared_reduction_interval"]
+    assert span["viable_abs_ratios"] == [52,53,54,55]
+    filtered = compare_scenarios(cases,**opts,catalog_holding_headroom=.02,catalog_speed_headroom=.02)
+    assert filtered["selected"]["shared_reduction_interval"]["viable_abs_ratios"] == [53]
+    with pytest.raises(ValueError,match="headroom"):
+        compare_scenarios(cases,**opts,catalog_speed_headroom=1.1)

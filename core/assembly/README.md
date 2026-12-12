@@ -3215,3 +3215,18 @@ holding torque against higher speed.
 The elbow has zero speed headroom at 55. The catalog compares static
 holding and kinematic speed independently; it does not predict moving
 torque at the stated speed.
+
+#### Independent motor headrooms on discrete common reductions
+
+Add `--catalog-holding-headroom .02 --catalog-speed-headroom .02` and
+`--shared-reduction-candidates 52 53 54 55` to the 21 kg example.
+Each axis must leave at least 2% of its standstill motor rating and 2%
+of its speed ceiling unused. At 52 the shoulder uses 98.46% of its holding
+rating. At 54 and 55 the elbow uses 98.18% and 100% of its speed rating.
+Only **53** satisfies both headrooms on both axes.
+
+These fractions are independent and default to zero. Equality qualifies;
+one requires zero demand in the corresponding check. The per-candidate
+pass flags use the exact products of the supplied numeric values. The
+continuous ratio interval describes the original motor limits, and
+`viable_abs_ratios` applies the additional catalog headrooms.

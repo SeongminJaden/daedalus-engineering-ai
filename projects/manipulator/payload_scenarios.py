@@ -159,7 +159,7 @@ def _shared_reduction(intervals, joints, catalog=None):
     return result
 
 
-def _catalog_drive_demands(ratio, joints, row, drives, ratings, speeds):
+def _catalog_drive_demands(ratio, joints, row, drives, ratings, speeds, holding_headroom=0., speed_headroom=0.):
     demands = {}
     for joint in joints:
         req = row["minimum_reductions"][joint]
@@ -175,6 +175,13 @@ def _catalog_drive_demands(ratio, joints, row, drives, ratings, speeds):
                 holding_utilization=torque_use if math.isfinite(torque_use) else None,
                 speed_utilization=speed_use if math.isfinite(speed_use) else None,
                 holding_passes=lower is not None and ratio >= lower, speed_passes=upper is None or ratio <= upper)
+        if holding_headroom or speed_headroom:
+            cap_nm = Fraction(ratings[joint]) * (1-Fraction(holding_headroom))
+            cap_rad_s = Fraction(speed["motor_limit_rad_s"]) * (1-Fraction(speed_headroom))
+            torque_ok = Fraction(req["required_joint_nm"]) <= cap_nm*Fraction(ratio)*Fraction(drives[joint][1])
+            speed_ok = Fraction(ratio)*Fraction(speed["required_joint_rad_s"]) <= cap_rad_s
+            demands[joint]["holding_passes"] &= torque_ok
+            demands[joint]["speed_passes"] &= speed_ok
     return dict(abs_ratio=ratio, joints=demands,
                 passes=all(d["holding_passes"] and d["speed_passes"] for d in demands.values()))
 
@@ -221,7 +228,7 @@ def select_common_stock(candidates, objective):
 
 def compare_scenarios(scenarios, *, export_directory=None, static_drives=None, motor_standstill_ratings=None,
                       motor_speed_checks=None, report_signed_drive_torques=False, shared_reduction_joints=None,
-                      shared_reduction_candidates=None, **options):
+                      shared_reduction_candidates=None, catalog_holding_headroom=0., catalog_speed_headroom=0., **options):
     """Select one common geometry for a sequence of (name, tool-local XYZ) load cases."""
     if not 1 <= len(scenarios) <= 8:
         raise ValueError("Specify 1 to 8 named payload CoM scenarios")
@@ -232,6 +239,11 @@ def compare_scenarios(scenarios, *, export_directory=None, static_drives=None, m
             or len(set(shared_reduction_joints)) != len(shared_reduction_joints)
             or any(j not in ratings or j not in speeds for j in shared_reduction_joints)):
         raise ValueError("Shared reduction requires at least two distinct joints with motor holding and speed ratings")
+    for fraction in (catalog_holding_headroom, catalog_speed_headroom):
+        if isinstance(fraction, bool) or not math.isfinite(fraction) or not 0 <= fraction <= 1:
+            raise ValueError("Catalog motor headroom must be a finite fraction from 0 to 1")
+    if (catalog_holding_headroom or catalog_speed_headroom) and shared_reduction_candidates is None:
+        raise ValueError("Catalog motor headroom requires discrete shared reduction candidates")
     if shared_reduction_candidates is not None:
         if (not shared_reduction_joints or not shared_reduction_candidates or any(
                 isinstance(r, bool) or not isinstance(r, (int, float)) or not math.isfinite(r) or r < 1
@@ -314,7 +326,11 @@ def compare_scenarios(scenarios, *, export_directory=None, static_drives=None, m
                 row["shared_reduction_interval"] = span
                 if shared_reduction_candidates is not None:
                     span["candidate_drive_demands"] = [_catalog_drive_demands(
-                        ratio, shared_reduction_joints, row, drives, ratings, speeds) for ratio in shared_reduction_candidates]
+                        ratio, shared_reduction_joints, row, drives, ratings, speeds,
+                        catalog_holding_headroom, catalog_speed_headroom) for ratio in shared_reduction_candidates]
+                    if catalog_holding_headroom or catalog_speed_headroom:
+                        span["catalog_headroom"] = dict(holding=catalog_holding_headroom, speed=catalog_speed_headroom)
+                        span["viable_abs_ratios"] = [c["abs_ratio"] for c in span["candidate_drive_demands"] if c["passes"]]
     common = [row for row in candidates.values() if not row["failed_scenarios"]
               and not failed_speeds and (objective != "max-symmetric-payload" or row["payload_tolerance"] is not None)]
 
@@ -388,6 +404,10 @@ if __name__ == "__main__":
     add_scenario_arguments(parser)
     parser.add_argument("--shared-reduction-joints", nargs="+", metavar="JOINT",
                         help="Report a common ratio magnitude interval across these rated and speed-checked axes")
+    parser.add_argument("--catalog-holding-headroom", type=float, default=0.,
+                        help="Fraction of each motor holding rating kept unused when screening catalog ratios")
+    parser.add_argument("--catalog-speed-headroom", type=float, default=0.,
+                        help="Fraction of each motor speed rating kept unused when screening catalog ratios")
     parser.add_argument("--shared-reduction-candidates", nargs="+", type=float, metavar="MAGNITUDE",
                         help="Return every listed ratio magnitude within the common interval")
     parser.add_argument("--static-drive", dest="static_drives", action="append", nargs=3,

@@ -1260,3 +1260,30 @@ Add `--guided-pin` to the isolated-versus-workcell comparison. The
 [per-site measurements](bushing-web-415-guided-pin.json) preserve both
 slope components, the input hashes and signed radial margins. A separate
 3D line-to-triangle calculation reproduced all 96 per-site margins.
+
+### Ring-plane estimate for pin insertion
+
+The previous local-normal experiment produced 16 interfering directions
+on the workcell export. To test whether a wider measurement baseline
+could recover the approach, we fitted a plane to vertical ray heights
+on a 15 mm radius ring. The 19.2 mm pin followed the plane normal through
+the same CAD center. From 16 fixed sites we evaluated all four distinct
+equispaced four-site subsets, both eight-site subsets and the full ring.
+Rotations between those discrete starting positions were not sampled.
+
+| Workcell export | Tilts, maximum | Collision-free fits on export | Worst radial margin on export | Worst margin replayed on source |
+| --- | ---: | ---: | ---: | ---: |
+| 4 sites | 0.7404° | 0 of 4 | −361.1 µm | −120.8 µm |
+| 8 sites | 0.4602° | 1 of 2 | −52.7 µm | +75.4 µm |
+| 16 sites | 0.1325° | 1 of 1 | +132.4 µm | +304.4 µm |
+
+The eight-site result depended on which alternating sites were visible.
+The full-ring estimate admitted the pin on both the workcell export and
+the source. All seven fits also admitted it on the isolated export, with
+at least 318.2 µm of radial clearance. This control tests a change to the
+pose estimator on a single synthetic bushing with known center and fully
+visible annulus. Camera noise and calibration error are unmeasured.
+
+Add `--ring-plane` to the context comparison command. The [fit record](bushing-web-415-ring-plane.json)
+includes ray heights and site indices. An independent first-harmonic
+calculation on the evenly spaced rings reproduced both plane slopes.
