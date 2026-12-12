@@ -7369,3 +7369,23 @@ For the 60 mm link stock example over 10–25 kg, increasing the first wall
 from 3 to 4 mm added 129.884 g and increased the qualified additional
 gearbox allowance from 0.064746 to 0.187976 mrad per axis.
 [Stock selection and assumptions](../../core/assembly/README.md).
+
+### 2026-12-12 · resolving repeated tray IDs at camera initialization
+
+An independent XZ position with at most 130 mm error selected tray 3 on
+all three simulated camera poses in both archived job 400 meshes. The
+closest tie across the six frames was 134.978 mm from ground truth.
+Perturbing the prior by 1 µm across each boundary switched the selected
+tray from 3 to 2. The earlier motion replay remained byte-identical.
+The authenticated WEB dashboard showed 13 New reports with empty reply
+fields and 43 credits. No upload or new issue was needed for this offline
+control. [Camera data and reproduction](pai-2-compression.md#initial-tray-identification-from-an-independent-position-estimate).
+
+### Robot design · selecting link stock for specified gearbox play
+
+The forward assembly check selected 4/3 mm upper/forearm walls for an extra
+0.100 mrad per axis and a 25 kg requirement. The 3/3 mm pair reached
+23.975474 kg, and the 4/3 mm pair reached 27.978138 kg in the modeled
+load case. The reproduction uses existing CLI options and a focused
+regression checks the required and diagnostic selection modes.
+[Forward selection example](../../core/assembly/README.md).

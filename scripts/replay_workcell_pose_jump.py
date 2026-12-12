@@ -6,7 +6,29 @@ import math
 from pathlib import Path
 
 
-def replay(directory):
+def initialization_boundary(frame):
+    # Synthetic camera pose used by localize_workcell_tray, in millimetres.
+    dx, dz = frame["motion_xz_mm"]
+    truth = (870 + dx, -620 + dz)
+    positions = [(1000*x, 1000*z) for x, z in frame["camera_hypotheses_xz_m"]]
+    target = positions[3]
+    boundaries = []
+    for other, rival in enumerate(positions[:3]):
+        gap = math.dist(target, rival)
+        normal = tuple((b-a)/gap for a, b in zip(target, rival))
+        # Signed distance from ground truth to the equidistance line.
+        radius = gap/2 - sum((p-a)*n for p, a, n in zip(truth, target, normal))
+        boundaries.append((radius, other, normal))
+    radius, rival, normal = min(boundaries)
+    def select(offset):
+        prior = tuple(p + offset*n for p, n in zip(truth, normal))
+        return min(range(len(positions)), key=lambda i: math.dist(prior, positions[i]))
+    return dict(motion_xz_mm=frame["motion_xz_mm"], tie_radius_mm=radius,
+                competing_tray=rival, prior_error_direction_xz=normal,
+                winner_1um_inside=select(radius-.001), winner_1um_outside=select(radius+.001))
+
+
+def replay(directory, *, initialization=False):
     paths = [directory / f"workcell-web-400-tray-{key}.json" for key in ("localization", "foreground")]
     local, strips = [json.loads(p.read_text()) for p in paths]
     if local["mesh_sha256"] != strips["mesh_sha256"] or local["job"] != strips["job"]:
@@ -34,6 +56,8 @@ def replay(directory):
                          clean_accepted=all(d <= limit_mm for d in clean),
                          corrupted_rejected=jump > limit_mm, recovery_accepted=recovery <= limit_mm,
                          consistent_alias_accepted=all(d <= limit_mm for d in alias)))
+        if initialization:
+            rows[-1]["absolute_initialization"] = [initialization_boundary(frame) for frame in frames]
     return dict(job=local["job"], gate_radius_mm=limit_mm,
                 inputs={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in paths}, rows=rows)
 
@@ -41,4 +65,6 @@ def replay(directory):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", type=Path)
-    print(json.dumps(replay(parser.parse_args().directory), indent=2, allow_nan=False))
+    parser.add_argument("--initialization", action="store_true", help="Bound independent XZ position error at startup")
+    args = parser.parse_args()
+    print(json.dumps(replay(args.directory, initialization=args.initialization), indent=2, allow_nan=False))

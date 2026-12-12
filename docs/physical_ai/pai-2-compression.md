@@ -2069,6 +2069,34 @@ radius is a test parameter for this trajectory.
 Run `python -m scripts.replay_workcell_pose_jump docs/physical_ai` for
 the [frame displacements and provenance](workcell-web-400-pose-jump.json).
 
+### Initial tray identification from an independent position estimate
+
+The motion check above needs a known starting tray. We tested whether a
+coarse absolute XZ position, such as one supplied by independent robot
+kinematics, could initialize it. For each simulated camera pose above tray
+3 we chose the nearest of the four depth-derived camera positions. The
+table gives the shortest distance from the true camera position to a tie
+with another tray. Any smaller Euclidean error in the independent estimate
+selects tray 3 for that image.
+
+| Camera displacement XZ (mm) | Source tie distance (mm) | WEB tie distance (mm) |
+| --- | ---: | ---: |
+| (0, 0) | 135.000 | 135.091 |
+| (+7.3, −5.7) | 135.055 | 135.047 |
+| (−6.5, +4.1) | 134.978 | 135.021 |
+
+For each candidate pair we computed the perpendicular distance to the
+line equidistant between the two positions. The nearest competing tray
+was tray 2 in every frame. Moving the independent estimate along the
+boundary normal to 1 µm inside selected tray 3 in all six trials. Moving
+it to 1 µm outside selected tray 2. A 130 mm error bound would therefore
+resolve these six frames, even though the depth pattern alone repeats at
+270 mm intervals. This is a simulated initialization tolerance for the
+specified views and orientation. No encoder or camera calibration was measured.
+
+Reproduce with `python -m scripts.replay_workcell_pose_jump docs/physical_ai --initialization`
+using the [saved camera hypotheses](workcell-web-400-tray-localization.json).
+
 ### Seating from both faces in the full workcell
 
 At 0.75 mm engagement, reversing the approach did not restore clearance in

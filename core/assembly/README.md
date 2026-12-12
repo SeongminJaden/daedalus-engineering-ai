@@ -3917,3 +3917,38 @@ occur at the 60 mm stroke end with both walls undersize. Designs with no
 qualified allowance or a failed required gate are excluded. Exact ties
 remain in the frontier. The existing stock selection objective still selects
 the lightest eligible pair by default.
+
+#### Select stock for a specified gearbox manufacturing allowance
+
+Suppose both suppliers require another 0.100 mrad of full output play. The
+shoulder already carries a 0.020 mrad allowance. Enter the **total one-sided
+allowance** for each part as 0.120 and 0.100 mrad, respectively. With nominal
+full spans of 0.600 and 0.700 mrad, the assembly must tolerate 0.720 and
+0.800 mrad concurrently. Run the forward screen at these exact spans:
+
+```sh
+pose_file=$(mktemp)
+printf '%s\n' '{"extended":[0,0,0,0,0,0]}' > "$pose_file"
+python -m projects.manipulator.payload_scenarios \
+  --scenario centered 0 0 0 --service-com-travel centered .08 0 0 --min-com-travel-m .06 \
+  --service-payload-range-kg 10 25 --target-kg 20 --waypoints "$pose_file" \
+  --upper-walls-m .003 .004 --forearm-walls-m .003 --wall-undersize-m .0001 .0001 \
+  --stress-limit-pa 30000000 --tool-limit-m .0008 --limits-nm 300 300 300 300 300 300 \
+  --elastic-play-span j2_shoulder 0 --elastic-play-limit-m .0008 --stroke-motor-hold \
+  --static-drive j2_shoulder -55 .82 --motor-standstill-rating-nm j2_shoulder 5 \
+  --drive-speed-rad-s j2_shoulder 2 110 --static-drive j3_elbow 55 .82 \
+  --motor-standstill-rating-nm j3_elbow 5 --drive-speed-rad-s j3_elbow 2 110 \
+  --stroke-gearbox-part j2_shoulder S 55 .82 --stroke-gearbox-part j3_elbow E 55 .82 \
+  --stroke-part-play-rad j2_shoulder S .0006 --stroke-part-play-rad j3_elbow E .0007 \
+  --stroke-assembly-part j2_shoulder S --stroke-assembly-part j3_elbow E \
+  --stroke-play-allowance-rad j2_shoulder S .00012 --stroke-play-allowance-rad j3_elbow E .00010 \
+  --require-stroke-assembly
+```
+
+Both wall pairs qualify at nominal gearbox play. At the specified upper play
+spans, the 3/3 mm pair reaches **23.975474 kg**, below the 25 kg service
+endpoint. The 4/3 mm pair reaches **27.978138 kg** and becomes the lightest
+qualifying stock at **1.950297 kg**. Inspect each candidate's
+`required_com_travel.motor_holding.gearbox_assembly.service_interval` for
+the modeled payload bounds. Omitting `--require-stroke-assembly` keeps the
+assembly check diagnostic and selects the 1.820413 kg pair.

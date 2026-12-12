@@ -806,3 +806,31 @@ def test_manufacturing_play_allowance_qualifies_the_worst_assembly_not_nominal()
         assert (replay["selected"] is not None) == passes
     with pytest.raises(ValueError,match="allowance"):
         run([(a,"S",-1.)])
+
+
+def test_required_common_additional_play_selects_lightest_qualified_stock():
+    shoulder, elbow = "j2_shoulder", "j3_elbow"
+    drives = [(shoulder, "S"), (elbow, "E")]
+    options = dict(
+        upper_walls_m=[.003, .004], forearm_walls_m=[.003], target_kg=20.,
+        limits_nm=[300]*6, stress_limit_pa=30e6, tool_limit_m=.0008,
+        elastic_play_spans=[(shoulder, 0.)], elastic_play_limit_m=.0008,
+        wall_undersize_m=[.0001, .0001], waypoints={"extended": [0]*6},
+        service_com_travel=["center", .08, 0, 0], service_payload_range_kg=[10., 25.],
+        min_com_travel_m=.06, static_drives=[(shoulder, -55., .82), (elbow, 55., .82)],
+        motor_standstill_ratings=[(axis, 5.) for axis, _ in drives],
+        motor_speed_checks=[(axis, 2., 110.) for axis, _ in drives], stroke_motor_hold=True,
+        stroke_gearbox_parts=[(axis, part, 55., .82) for axis, part in drives],
+        stroke_part_play=[(shoulder, "S", .0006), (elbow, "E", .0007)],
+        stroke_assembly_parts=drives,
+        stroke_play_allowances=[(shoulder, "S", .00002 + .0001), (elbow, "E", .0001)],
+    )
+    for enforce, expected_wall in [(False, .003), (True, .004)]:
+        report = compare_scenarios([("center", [0, 0, 0])], **options, require_stroke_assembly=enforce)
+        assert report["selected"]["upper_wall_m"] == expected_wall
+        for stock in report["candidates"]:
+            assembly = stock["required_com_travel"]["motor_holding"]["gearbox_assembly"]
+            assert assembly["worst_full_spans_rad"] == pytest.approx({shoulder: .00072, elbow: .00080})
+            assert assembly["nominal_passes"]
+            assert assembly["passes"] == (stock["upper_wall_m"] == .004)
+            assert assembly["passes"] == (assembly["service_interval"]["max_payload_kg"] >= 25.)
