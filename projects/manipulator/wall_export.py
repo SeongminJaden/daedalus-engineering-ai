@@ -193,6 +193,64 @@ def audit_stock_inertia(directory):
     return report
 
 
+def replay_static_nominal(directory):
+    """Reanalyse the stored nominal stock and compare the recorded gravity checks."""
+    from .payload import screen
+
+    manifest = json.loads((Path(directory)/"manifest.json").read_text())
+    if "static_gauge_qualification" not in manifest:
+        raise ValueError("Nominal static replay needs a static gauge qualification")
+    evidence = manifest["static_gauge_qualification"]
+    gauge = evidence["gauge"]
+    sections = {name:Section(**dims) for name,dims in manifest["nominal_sections_m"].items()}
+    if set(sections) != set(starting_sections()):
+        raise ValueError("Incomplete nominal stock for static replay")
+    arm = build_arm(sections)
+    if arm.material_id != manifest["material"]:
+        raise ValueError("Nominal static replay material differs from manifest")
+    names = [joint.name for joint in arm.actuated_joints()]
+    ratings = evidence["output_limits_nm"]
+    if set(ratings) != set(names):
+        raise ValueError("Static replay needs six named output ratings")
+    tcp = gauge["tcp_bending"]
+    stress = gauge["forearm_root_normal_stress"]
+    computed = screen([ratings[name] for name in names], evidence["payload_kg"], evidence["holding_margin"],
+                      tool_mass_kg=evidence["tool_mass_kg"], tool_com_m=evidence["tool_com_m"],
+                      payload_com_m=evidence["payload_com_m"], waypoints=evidence["poses_rad"],
+                      section_overrides=sections, tcp_bending_limit=[*tcp["tcp_local_m"],tcp["limit_m"]],
+                      forearm_stress_limit_pa=stress["limit_pa"])["candidate"]
+
+    def compare(label, actual, stored, fields, absolute_tolerance):
+        for field in fields:
+            value = stored[field]
+            if type(value) not in (int,float) or not math.isclose(actual[field],value,rel_tol=1e-10,abs_tol=absolute_tolerance):
+                raise ValueError(f"Static replay differs at {label}.{field}")
+
+    for key, saved, fields, tol in (
+            ("tcp_bending",tcp,("peak_m","headroom_m"),1e-12),
+            ("forearm_root_normal_stress",stress,("peak_pa","headroom_pa"),1e-5)):
+        check = computed[key]
+        compare(key,check,saved,fields,tol)
+        if saved["pose"] != check["pose"] or saved["passes"] is not check["passes"] or not check["passes"]:
+            raise ValueError(f"Static replay pose or qualification differs at {key}")
+    for field in ("origin_tool_m","rotation_contribution_tool_m","total_tool_m"):
+        saved_vector = np.asarray(tcp["witness"][field], dtype=float)
+        if saved_vector.shape != (3,) or not np.allclose(computed["tcp_bending"]["witness"][field], saved_vector,
+                                                         rtol=1e-10, atol=1e-12):
+            raise ValueError(f"Static replay differs at tcp_bending.witness.{field}")
+    rows = {row["joint"]:row for row in gauge["holding_requirements"]}
+    if len(gauge["holding_requirements"]) != len(names) or set(rows) != set(names):
+        raise ValueError("Static replay found missing or duplicate holding joints")
+    for actual in computed["joint_requirements"]:
+        name = actual["joint"]
+        stored = rows[name]
+        compare(name,actual,stored,("required_nm","signed_holding_nm","spare_nm","rating_nm","required_upgrade_nm"),1e-9)
+        if actual["limiting_pose"] != stored["limiting_pose"] or actual["spare_nm"] < 0:
+            raise ValueError(f"Static replay holding pose or qualification differs at {name}")
+    return dict(pose_count=len(evidence["poses_rad"]), tcp_bending=computed["tcp_bending"],
+                forearm_root_normal_stress=computed["forearm_root_normal_stress"], holding_requirements=computed["joint_requirements"])
+
+
 def _posed_step(bundle, arm, q, density, kernel):
     path = bundle / "posed_arm.step"
     export_assembly_step(arm, q, density, path, kernel=kernel)
@@ -410,8 +468,12 @@ def export_selected(selected, directory, *, pose_rad=None, qualification=None, m
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Audit selected-stock STEP and URDF inertia against the specified tube walls")
     parser.add_argument("directory", type=Path, help="Existing selected-stock export directory")
+    parser.add_argument("--replay-static", action="store_true", help="Also rerun the nominal static load checks from the bundle manifest")
     args = parser.parse_args()
     try:
-        print(json.dumps(audit_stock_inertia(args.directory), indent=2, allow_nan=False))
+        result = audit_stock_inertia(args.directory)
+        if args.replay_static:
+            result["nominal_static_replay"] = replay_static_nominal(args.directory)
+        print(json.dumps(result, indent=2, allow_nan=False))
     except (OSError, ValueError, KeyError, TypeError, ET.ParseError, ModuleNotFoundError) as exc:
         parser.exit(2, f"Stock inertia audit failed: {exc}\n")

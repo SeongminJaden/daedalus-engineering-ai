@@ -637,7 +637,20 @@ def test_static_profile_export_publishes_selected_dimensions_and_static_only(tmp
     assert manifest["parts"]["forearm"]["outer_height_m"] == .075 and manifest["parts"]["forearm"]["outer_width_m"] == .044
     audited = audit_stock_inertia(dest)
     assert audited["parts"]["forearm"]["mass_kg"] == pytest.approx(.34635732923)
+    from projects.manipulator.wall_export import replay_static_nominal
     original = manifest_file.read_bytes()
+    nominal = replay_static_nominal(dest)
+    assert nominal["pose_count"] == 1 and len(nominal["holding_requirements"]) == 6
+    for metric, field in (("tcp_bending","peak_m"),("forearm_root_normal_stress","peak_pa"),("holding_requirements","signed_holding_nm")):
+        corrupted = json.loads(original)
+        row = corrupted["static_gauge_qualification"]["gauge"][metric]
+        if metric == "holding_requirements":
+            row = row[1]
+        row[field] *= -1
+        manifest_file.write_text(json.dumps(corrupted))
+        with pytest.raises(ValueError,match="Static replay differs"):
+            replay_static_nominal(dest)
+    manifest_file.write_bytes(original)
     with pytest.raises(FileExistsError):
         evaluate(.00037)
     assert original == manifest_file.read_bytes()

@@ -5230,3 +5230,25 @@ limits and results, and each pose's applicable clearance requirement
 and witness at nominal and specified endpoint walls. The CAD represents
 nominal stock. The two thickness endpoints are evaluated design cases. A failed selection produces no bundle. Publication
 preserves an existing destination and uses the existing atomic exporter.
+
+#### Reanalyse a saved static qualification
+
+```sh
+python -m projects.manipulator.wall_export artifacts/design/static-75x44-001 --replay-static
+```
+
+The default audit reopens the STEP and URDF files. With `--replay-static`,
+the command also rebuilds the nominal arm from the manifest's section
+dimensions and reruns the static payload solver at the stored joint angles
+with the recorded workpiece, tool, TCP, ratings and torque multiplier.
+It compares peak bending displacement, signed displacement components,
+forearm root stress and six signed holding demands with their recorded
+poses, rating requirements and headroom. A discrepancy fails the command.
+
+For the 75 × 44 × 3.5 mm bundle, the nine-pose replay gives **357.293 µm**
+at the TCP in the extended pose and **6.613122 MPa** at the forearm root
+in the primary pose. The extended shoulder demand is +139.97030 N·m,
+requiring 153.96733 N·m after the 1.1 multiplier. The software replay
+covers nominal stock. Endpoint and collision checks use their own
+procedures. CAD readback checks the exported geometry. Physical stress,
+deflection and holding measurements require a built arm and instrumentation.

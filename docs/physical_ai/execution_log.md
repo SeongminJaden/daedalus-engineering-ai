@@ -8346,3 +8346,17 @@ at the nominal wall and the specified 3.4 and 3.6 mm walls.
 
 The WEB dashboard showed 13 New reports without replies and 43 credits.
 No service job was submitted.
+
+### 2026-12-13 · Replay the saved nominal static qualification
+
+The saved 75 × 44 × 3.5 mm arm bundle reproduced a maximum TCP
+displacement of 357.293 µm at extension and a maximum forearm root
+normal stress of 6.613122 MPa at the primary pose. The required
+shoulder rating was 153.96733 N·m against 154 N·m supplied.
+The replay checks all six holding results and the structural witnesses
+using the original nine poses. Changes to the recorded displacement,
+stress or signed torque caused the replay to fail. This software
+reanalysis covers nominal stock.
+
+The WEB dashboard listed 13 New reports without replies and 43 credits.
+No additional optimization job was submitted.
