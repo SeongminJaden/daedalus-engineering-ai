@@ -146,3 +146,14 @@ def test_common_scale_sizes_pose_sums_not_sum_of_independent_maxima():
 def test_invalid_sizing_ceiling(cap):
     with pytest.raises(ValueError,match="scale ceiling"):
         backlash_sweep([("j2_shoulder",.01)],.1,size_scale_up_to=cap)
+
+
+def test_orthogonal_full_frame_play_witness_and_continuous_bound():
+    # Composition of orthogonal 0.1-rad turns has quaternion scalar cos(.05)^2.
+    r = backlash_sweep([("j2_shoulder",.2),("j4_wrist_roll",.2)], 1.,
+                       waypoints={"extended":[0]*6}, orientation_limit_rad=.15)
+    angular = r["frame_orientation"]
+    assert angular["observed_corner_max"]["error_rad"] == pytest.approx(2*math.acos(math.cos(.05)**2))
+    assert angular["continuous_upper_bound_rad"] == .2 and angular["verdict"] == "inconclusive"
+    with pytest.raises(ValueError, match="orientation limit"):
+        backlash_sweep([("j2_shoulder",0.)], 1., orientation_limit_rad=math.nan)

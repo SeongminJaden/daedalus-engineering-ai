@@ -3269,3 +3269,19 @@ uses the `tcp_backlash` output field, including the nominal and displaced
 world coordinates at the witness. Omission or an explicit zero offset
 preserves the `tool_origin_backlash` record. The TCP specifies the
 measurement location; payload mass and center of mass remain separate inputs.
+
+A camera or gripper can also have a tolerance on the orientation of its
+full tool frame. Add `--catalog-backlash-orientation-limit-rad .00075`
+to the 21 kg tool-origin example. At ratio 52 the TCP position remains
+within 0.8 mm, but aligned shoulder and elbow flank offsets of 0.0005 rad
+each produce **0.001 rad** of rotation. Neither catalog candidate meets
+both limits. Increasing the angular limit to **0.001 rad** admits 52.
+
+The optional `frame_orientation` record reports the principal rotation
+angle between nominal and perturbed tool frames, including roll. Its corner
+witness comes from forward kinematics. The rotation-distance triangle
+inequality bounds every intermediate combination by the sum of the joint
+half-spans, capped at π radians. A corner above the limit demonstrates a
+failure. A bound at or below the limit qualifies the candidate. All other
+cases remain inconclusive and drop out of the viable list. A fixed offset
+of the measurement point changes position error only.

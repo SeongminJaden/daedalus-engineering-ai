@@ -6891,3 +6891,19 @@ gave 0.853481 mm displacement at 52:1 and 3.413921 mm at 55:1.
 Both exceed the example's 0.8 mm limit, although 52:1 qualifies at the
 tool origin. These results use the assumed joint play from the preceding
 catalog example. [Probe configuration](../../core/assembly/README.md#shared-reductions-with-measured-output-backlash).
+
+### WEB job 400 · common pin stock with OD tolerance
+
+With +10 µm on pin OD and 25 µm required radial reserve, the largest of
+four listed nominal pins accepted across all 36 export locations was
+19.10 mm vertically and 18.95 mm under ring guidance. On the original
+bores the export-estimated directions accepted 19.10 mm. Replaying all
+576 decisions at upper OD verified the stock list. The dashboard showed
+13 New reports, no replies and 43 credits. [Design inputs and thresholds](pai-2-compression.md#one-nominal-pin-size-for-all-36-locations).
+
+### Robot design · constrain angular backlash at the tool frame
+
+In the 21 kg example, 52:1 met the 0.8 mm tool-origin allowance but
+produced 0.001 rad frame rotation under aligned shoulder and elbow
+flank offsets. A 0.00075 rad angular allowance excluded this candidate.
+[Joint assumptions and CLI](../../core/assembly/README.md#shared-reductions-with-measured-output-backlash).

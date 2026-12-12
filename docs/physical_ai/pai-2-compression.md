@@ -1344,3 +1344,32 @@ synthetic workcell, with ideal ray heights and known bore centers.
 Run `python -m scripts.measure_workcell_ring_alignment artifacts/beta/complex-workcell-001`.
 The [per-bushing results](workcell-web-400-ring-alignment.json) preserve
 the source and export hashes, directions and margins.
+
+### One nominal pin size for all 36 locations
+
+Consider four illustrative stock diameters: 18.95, 19.00, 19.10 and
+19.20 mm. Allow the manufactured diameter to exceed nominal by 10 µm
+and require at least 25 µm radial clearance at the closest surface.
+For every site and orientation, subtract the diametral tolerance and
+twice the radial reserve from its limiting diameter. The smallest of the
+36 results sets the common nominal limit.
+
+| Bore and guidance | Common nominal limit (mm, approximate) | Governing bushing | Largest passing candidate |
+| --- | ---: | --- | ---: |
+| Original, vertical | 19.93391 | bushing-2-2 | 19.20 mm |
+| Export, vertical | 19.10348 | bushing-3-4 | 19.10 mm |
+| Export, 16-site direction | 18.95719 | bushing-2-6 | 18.95 mm |
+| Original, direction estimated on export | 19.19955 | bushing-1-7 | 19.10 mm |
+
+Under export-derived guidance, the 19.00 mm candidate misses the
+clearance requirement at two export locations. On the original bores
+the 19.20 mm candidate clears all 36 with the exact nominal diameter,
+but misses the specified reserve at one site when checked at maximum OD.
+These examples screen geometric passage only. The stock diameters and
+allowances are study inputs, and retention or locating accuracy would
+require separate criteria.
+
+Append `--pin-candidates-mm 18.95 19.00 19.10 19.20 --radial-reserve-um 25 --od-plus-um 10`
+to the full-workcell ring alignment command. The [stock comparison](workcell-web-400-pin-stock.json)
+lists every failing location. A direct replay at each upper diameter
+confirmed all 576 site, orientation and candidate decisions.

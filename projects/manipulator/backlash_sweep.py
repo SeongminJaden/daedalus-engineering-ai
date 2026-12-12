@@ -13,16 +13,31 @@ from .gearbox_catalog import _backlash_error
 from .payload import _sample_poses, default_waypoints, load_waypoints
 
 
-def _observation(arm, name, q, nominal, tcp, indices, spans, offsets):
+def _observation(arm, name, q, nominal, tcp, indices, spans, offsets, nominal_rotation=None):
     shifted = q.copy()
     for index, offset in zip(indices, offsets):
         shifted[index] += offset
-    point = transform_point(forward_kinematics(arm,shifted).tool,tcp)
+    tool = forward_kinematics(arm,shifted).tool
+    point = transform_point(tool,tcp)
     error = math.dist(point,nominal)
     if not math.isfinite(error):
         raise ValueError("Unrepresentable TCP displacement")
-    return dict(error_m=error, pose=name, joints_rad=q, perturbed_joints_rad=shifted,
+    result = dict(error_m=error, pose=name, joints_rad=q, perturbed_joints_rad=shifted,
                 offsets_rad=dict(zip(spans,offsets)), nominal_tcp_m=nominal.tolist(), tcp_m=point.tolist())
+    if nominal_rotation is not None:
+        relative = nominal_rotation.T @ tool[:3,:3]
+        sine = math.hypot(relative[2,1]-relative[1,2], relative[0,2]-relative[2,0], relative[1,0]-relative[0,1])
+        angle = math.atan2(sine, relative.trace()-1.)
+        result["error_rad"] = min(angle, math.fsum(abs(v) for v in offsets))
+    return result
+
+
+def _verdict(observed, upper, allowable):
+    if observed > allowable:
+        return "observed_exceedance"
+    if upper <= allowable:
+        return "bounded_within_limit"
+    return "inconclusive"
 
 
 def _refine(arm, spans, indices, tcp, poses, roots, observed, allowable, budget):
@@ -95,7 +110,7 @@ def _size_scale(spans, radii, allowable, ceiling):
                 upper_bound_m=error, governing_pose=pose)
 
 
-def backlash_sweep(joint_spans, allowable_m, *, tcp_m=(0.,0.,0.), waypoints=None, interior_samples=0, max_splits=0, size_scale_up_to=None):
+def backlash_sweep(joint_spans, allowable_m, *, tcp_m=(0.,0.,0.), waypoints=None, interior_samples=0, max_splits=0, size_scale_up_to=None, orientation_limit_rad=None):
     arm = build_arm()
     names = [joint.name for joint in arm.actuated_joints()]
     if not 1 <= len(joint_spans) <= 3:
@@ -108,6 +123,9 @@ def backlash_sweep(joint_spans, allowable_m, *, tcp_m=(0.,0.,0.), waypoints=None
         spans[joint] = span
     if len(tcp_m) != 3 or any(type(v) not in (float,int) or not math.isfinite(v) for v in tcp_m):
         raise ValueError("TCP requires three finite tool-local coordinates in metres")
+    if orientation_limit_rad is not None and (type(orientation_limit_rad) not in (int,float)
+            or not 0 <= orientation_limit_rad <= math.pi):
+        raise ValueError("Frame orientation limit must be finite and in [0, π] radians")
     if not math.isfinite(allowable_m) or allowable_m < 0:
         raise ValueError("Allowable TCP displacement must be finite and nonnegative")
     if type(max_splits) is not int or not 0 <= max_splits <= 1024:
@@ -117,13 +135,15 @@ def backlash_sweep(joint_spans, allowable_m, *, tcp_m=(0.,0.,0.), waypoints=None
         raise ValueError("Sizing requires a finite positive common scale ceiling")
     poses = _sample_poses(arm, default_waypoints() if waypoints is None else waypoints, interior_samples)
     indices = [names.index(joint) for joint in spans]
-    largest = bound = None
+    largest = bound = angular_witness = None
     individual = {}
     roots = {}
     sizing_radii = {}
     corners = 0
     for name, q in poses.items():
-        nominal = transform_point(forward_kinematics(arm,q).tool, tcp_m)
+        tool = forward_kinematics(arm,q).tool
+        nominal = transform_point(tool, tcp_m)
+        rotation = tool[:3,:3] if orientation_limit_rad is not None else None
         per_joint = {}
         pose_radii = []
         for joint, span in spans.items():
@@ -143,7 +163,9 @@ def backlash_sweep(joint_spans, allowable_m, *, tcp_m=(0.,0.,0.), waypoints=None
 
         flanks = [(-span/2,span/2) if span else (0.,) for span in spans.values()]
         for offsets in product(*flanks):
-            sample = _observation(arm,name,q,nominal,tcp_m,indices,spans,offsets)
+            sample = _observation(arm,name,q,nominal,tcp_m,indices,spans,offsets,rotation)
+            if rotation is not None and (angular_witness is None or sample["error_rad"] > angular_witness["error_rad"]):
+                angular_witness = sample
             if largest is None or sample["error_m"] > largest["error_m"]:
                 largest = sample
             corners += 1
@@ -152,15 +174,15 @@ def backlash_sweep(joint_spans, allowable_m, *, tcp_m=(0.,0.,0.), waypoints=None
     if max_splits:
         refinement = _refine(arm,spans,indices,tcp_m,poses,roots,largest,allowable_m,max_splits)
         observed, upper = refinement["observed_max"]["error_m"], refinement["continuous_upper_bound_m"]
-    if observed > allowable_m:
-        verdict = "observed_exceedance"
-    elif upper <= allowable_m:
-        verdict = "bounded_within_limit"
-    else:
-        verdict = "inconclusive"
+    verdict = _verdict(observed, upper, allowable_m)
     result = dict(full_spans_rad=spans, tcp_tool_local_m=list(tcp_m), allowable_m=allowable_m,
                 pose_count=len(poses), evaluated_corners=corners, individual_joints=individual,
                 observed_corner_max=largest, continuous_play_upper_bound=bound, verdict=verdict)
+    if angular_witness is not None:
+        upper_rad = min(math.pi, math.fsum(width/2 for width in spans.values()))
+        result["frame_orientation"] = dict(allowable_rad=orientation_limit_rad, observed_corner_max=angular_witness,
+                continuous_upper_bound_rad=upper_rad,
+                verdict=_verdict(angular_witness["error_rad"], upper_rad, orientation_limit_rad))
     if refinement is not None:
         result["subdivision"] = refinement
     if size_scale_up_to is not None:
@@ -171,6 +193,7 @@ def backlash_sweep(joint_spans, allowable_m, *, tcp_m=(0.,0.,0.), waypoints=None
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--joint-backlash", required=True, action="append", nargs=2, metavar=("JOINT","FULL_SPAN_RAD"))
+    parser.add_argument("--orientation-limit-rad", type=float, help="Optional full-frame angular error allowance in radians")
     parser.add_argument("--allowable-m", required=True, type=float)
     parser.add_argument("--tcp-m", type=float, nargs=3, default=(0.,0.,0.), metavar=("X","Y","Z"))
     parser.add_argument("--waypoints", help="JSON object mapping pose names to six joint angles in radians")
@@ -182,6 +205,6 @@ if __name__ == "__main__":
         poses = load_waypoints(args.waypoints) if args.waypoints else None
         print(json.dumps(backlash_sweep(args.joint_backlash,args.allowable_m,tcp_m=args.tcp_m,
                          waypoints=poses,interior_samples=args.interior_samples,max_splits=args.max_splits,
-                         size_scale_up_to=args.size_scale_up_to),indent=2,allow_nan=False))
+                         size_scale_up_to=args.size_scale_up_to,orientation_limit_rad=args.orientation_limit_rad),indent=2,allow_nan=False))
     except (ValueError,OSError,OverflowError) as exc:
         parser.error(str(exc))

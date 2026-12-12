@@ -1,0 +1,124 @@
+{
+  "sha256": {
+    "workcell.glb": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+    "decoded.glb": "37e6db59740c0376ad0824230ffd6ae00113530ef4f37d8edb8c2a03b02629cb"
+  },
+  "job": 400,
+  "sites": 36,
+  "radial_reserve_um": 25.0,
+  "od_plus_um": 10.0,
+  "scenarios": {
+    "source_vertical": {
+      "max_nominal_diameter_mm": 19.933905707979502,
+      "limiting_site": "bushing-2-2",
+      "candidates": [
+        {
+          "nominal_mm": 18.95,
+          "failing_sites": []
+        },
+        {
+          "nominal_mm": 19.0,
+          "failing_sites": []
+        },
+        {
+          "nominal_mm": 19.1,
+          "failing_sites": []
+        },
+        {
+          "nominal_mm": 19.2,
+          "failing_sites": []
+        }
+      ]
+    },
+    "export_vertical": {
+      "max_nominal_diameter_mm": 19.103480551470053,
+      "limiting_site": "bushing-3-4",
+      "candidates": [
+        {
+          "nominal_mm": 18.95,
+          "failing_sites": []
+        },
+        {
+          "nominal_mm": 19.0,
+          "failing_sites": []
+        },
+        {
+          "nominal_mm": 19.1,
+          "failing_sites": []
+        },
+        {
+          "nominal_mm": 19.2,
+          "failing_sites": [
+            "bushing-3-4",
+            "bushing-3-5",
+            "bushing-3-7"
+          ]
+        }
+      ]
+    },
+    "export_guided": {
+      "max_nominal_diameter_mm": 18.9571895821807,
+      "limiting_site": "bushing-2-6",
+      "candidates": [
+        {
+          "nominal_mm": 18.95,
+          "failing_sites": []
+        },
+        {
+          "nominal_mm": 19.0,
+          "failing_sites": [
+            "bushing-1-7",
+            "bushing-2-6"
+          ]
+        },
+        {
+          "nominal_mm": 19.1,
+          "failing_sites": [
+            "bushing-1-4",
+            "bushing-1-7",
+            "bushing-2-6",
+            "bushing-3-4"
+          ]
+        },
+        {
+          "nominal_mm": 19.2,
+          "failing_sites": [
+            "bushing-1-4",
+            "bushing-1-7",
+            "bushing-2-0",
+            "bushing-2-1",
+            "bushing-2-4",
+            "bushing-2-6",
+            "bushing-3-4",
+            "bushing-3-5",
+            "bushing-3-8"
+          ]
+        }
+      ]
+    },
+    "source_export_guided": {
+      "max_nominal_diameter_mm": 19.199546417392334,
+      "limiting_site": "bushing-1-7",
+      "candidates": [
+        {
+          "nominal_mm": 18.95,
+          "failing_sites": []
+        },
+        {
+          "nominal_mm": 19.0,
+          "failing_sites": []
+        },
+        {
+          "nominal_mm": 19.1,
+          "failing_sites": []
+        },
+        {
+          "nominal_mm": 19.2,
+          "failing_sites": [
+            "bushing-1-7"
+          ]
+        }
+      ]
+    }
+  }
+}
