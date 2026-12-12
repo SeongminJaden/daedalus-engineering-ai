@@ -4233,3 +4233,27 @@ A negative fraction quantifies overload. An omitted gearbox output
 rating leaves the assembly-wide fraction unknown and the report lists
 the unrated joints. Speed, displacement, and other stock checks retain
 their independent verdicts.
+
+#### Compare each root corner before and after thinning
+
+```sh
+python -m projects.manipulator.payload --target-kg 20 \
+  --limits-nm 300 300 300 300 300 300 \
+  --compare-section forearm .07 .05 .002 --compare-structural-response
+```
+
+Reducing only the forearm wall from 4 to 2 mm removes **190.850 g**.
+At the same 20 kg load, the extended forearm's −y/−z corner changes
+from −4.782193 to −8.682624 MPa. Its compressive stress magnitude rises
+**3.900431 MPa**. Bending displacement at the tool origin in the extended
+pose rises from **0.235845 to 0.304763 mm**, an increase of **0.068918 mm**.
+
+`paired_structural_response` compares corresponding section corners at
+the same sampled pose and returns the greatest candidate-minus-baseline
+change in absolute root normal stress for each link. If every sampled
+corner improves, the reported delta is the smallest reduction in magnitude.
+For the unchanged upper arm in this example, even that case drops by
+**0.018372 MPa** as the lighter forearm reduces its load. The tool result
+compares bending displacement magnitudes at the same pose and includes
+tube-end rotation acting on the rigid tool offset. Joint compliance and
+gear play have separate results.

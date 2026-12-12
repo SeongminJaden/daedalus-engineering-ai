@@ -776,6 +776,32 @@ fixed registration from the locally restored marker. The original WEB
 export still supplies no detectable marker. Append `--layout` to the
 preceding assignment replay for the [full and partial patterns](marker-web-402-bushing-layout.csv).
 
+### Which surface does the registered depth ray see?
+
+We cast one vertical ray through each of the 36 intended bore centers in
+the complete source workcell. At the nominal centers, all rays saw the
+bin floor through the bores. We then displaced each ray using the pose
+change from the locally restored marker and repeated the triangle
+intersections on the same mesh.
+
+| Camera range | Bin floor | Bushing surface | Tray rim |
+| ---: | ---: | ---: | ---: |
+| 250 mm | 36 | 0 | 0 |
+| 500 mm | 18 | 18 | 0 |
+| 667 mm | 36 | 0 | 0 |
+| 1,000 mm | 21 | 14 | 1 |
+
+At 1 m the ray intended for `bushing-0-6` struck the tray rim
+80.00 mm above the nominal floor return. Two other rays struck neighboring
+bushings. A floor hit by itself cannot establish centering since the floor
+is also visible outside the bushing. This measures a simulated depth
+inspection with zero-width rays and the unchanged source triangles.
+The archived job 402 export provides no pose for this calculation.
+
+Run `python -m scripts.replay_marker_first_surface docs/physical_ai/complex-workcell-001.glb`
+to reproduce the [per-target first surfaces and height differences](marker-web-402-first-surface.csv).
+A revised six-view detector record can be supplied with `--candidate-views`.
+
 ### Datum resolution for a shared four-bin insertion
 
 Can the same calibration offset be entered at finite resolution? We held

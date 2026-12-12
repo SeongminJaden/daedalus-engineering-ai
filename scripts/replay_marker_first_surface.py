@@ -1,0 +1,70 @@
+"""Intersect marker-registered inspection rays with the frozen source workcell."""
+import argparse
+import csv
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+import trimesh
+
+from scripts.marker_range_control import planar_change, transfer_change
+from scripts.measure_roller_visibility import first_hits
+from scripts.replay_marker_bushing_assignment import site_offsets
+
+
+def observe(scene, positions):
+    x, z = positions.T
+    depth = np.full(len(x), -np.inf)
+    owners = np.full(len(x), "", dtype=object)
+    for mesh in scene.dump():
+        low, high = mesh.bounds[:, [0, 2]]
+        mask = (x >= low[0]) & (x <= high[0]) & (z >= low[1]) & (z <= high[1])
+        if not mask.any():
+            continue
+        heights, names = first_hits([(mesh.metadata["name"], mesh)], 1, 1, x[mask], z[mask])
+        closer = heights > depth[mask]
+        indices = np.flatnonzero(mask)[closer]
+        depth[indices], owners[indices] = heights[closer], names[closer]
+    return depth, owners
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("workcell", type=Path)
+    parser.add_argument("--candidate-views", type=Path)
+    args = parser.parse_args()
+    archive = Path(__file__).resolve().parents[1] / "docs/physical_ai"
+    record = json.loads((archive / "marker-web-402.json").read_text())
+    hashes = json.loads((archive / "workcell-web-400-tray-localization.json").read_text())
+    sites = site_offsets(args.workcell, hashes["mesh_sha256"]["workcell.glb"])
+    scene = trimesh.load_scene(args.workcell, process=False)
+    transform, geometry = scene.graph["tag17"]
+    tag = scene.geometry[geometry].copy().apply_transform(transform)
+    nominal = tag.bounds.mean(axis=0)[[0, 2]] + np.asarray(list(sites.values())) / 1000
+    source_views = record["mixed"]["views"]
+    candidate = json.loads(args.candidate_views.read_text()) if args.candidate_views else record["restored"]["views"]
+    if source_views.keys() != candidate.keys():
+        parser.error("Expected the six archived camera widths")
+    positions = [nominal]
+    widths = []
+    for width, reference in source_views.items():
+        change = planar_change(reference, candidate[width], int(width))
+        if change is not None:
+            displacement = [transfer_change(change, *offset)[:2] for offset in sites.values()]
+            positions.append(nominal + np.asarray(displacement) / 1000)
+            widths.append(width)
+    heights, owners = observe(scene, np.vstack(positions))
+    heights, owners = heights.reshape(-1, len(sites)), owners.reshape(-1, len(sites))
+    writer = csv.writer(sys.stdout, lineterminator="\n")
+    writer.writerow(("width_px", "target", "source_first_surface", "candidate_first_surface", "height_change_mm"))
+    by_width = {width: i for i, width in enumerate(widths, 1)}
+    for width in source_views:
+        for j, site in enumerate(sites):
+            surface, delta = "unavailable", ""
+            if width in by_width:
+                i = by_width[width]
+                surface = owners[i, j] or "miss"
+                if np.isfinite(heights[[0, i], j]).all():
+                    delta = f"{1000 * (heights[i,j] - heights[0,j]):.6f}"
+            writer.writerow((width, site, owners[0,j] or "miss", surface, delta))

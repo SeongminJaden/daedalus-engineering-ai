@@ -130,9 +130,27 @@ def _elastic_play_budget(response, play, limit):
                 bound_headroom_m=limit-upper, verdict=verdict, poses=rows)
 
 
+def _paired_structure(baseline, candidate):
+    stresses = {}
+    for pose, links in baseline["root_corner_stresses_pa"].items():
+        for link, corners in links.items():
+            for corner, before in corners.items():
+                after = candidate["root_corner_stresses_pa"][pose][link][corner]
+                delta = abs(after) - abs(before)
+                if link not in stresses or delta > stresses[link]["delta_magnitude_pa"]:
+                    stresses[link] = dict(pose=pose, corner=corner, baseline_signed_pa=before,
+                                          candidate_signed_pa=after, delta_magnitude_pa=delta)
+    before = baseline["tool_bending"]["poses"]
+    after = candidate["tool_bending"]["poses"]
+    pose = max(before, key=lambda name:after[name]["magnitude_m"] - before[name]["magnitude_m"])
+    return dict(root_stress_by_link=stresses, tool_bending=dict(pose=pose,
+                baseline_m=before[pose]["magnitude_m"], candidate_m=after[pose]["magnitude_m"],
+                delta_m=after[pose]["magnitude_m"] - before[pose]["magnitude_m"]))
+
+
 def screen(limits_nm, target_kg=SPEC.payload_kg, margin=SPEC.torque_margin, *,
            tool_mass_kg=0.0, tool_com_m=(0.0, 0.0, 0.0), payload_com_m=(0., 0., 0.),
-           waypoints=None, interior_samples=0, section_overrides=None, joint_stiffness_nm_rad=None,
+           waypoints=None, interior_samples=0, section_overrides=None, compare_structural_response=False, joint_stiffness_nm_rad=None,
            tool_displacement_limit_m=None, report_tube_torsion=False, candidate_capacity_check=None, candidate_root_stress_limit_pa=None, candidate_play_capacity=None,
            root_normal_limits=None, report_root_corners=False, report_holding_torques=False, elastic_play_spans=None, elastic_play_limit_m=None, beam_axial_limit_m=None, beam_axial_capacity=False, beam_axial_stress_limit_pa=None, beam_axial_shear_limit_pa=None, beam_axial_von_mises_limit_pa=None, report_column_loads=False, report_plate_loads=False):
     """Screen the reference arm and optionally one combination of link sections.
@@ -168,7 +186,7 @@ def screen(limits_nm, target_kg=SPEC.payload_kg, margin=SPEC.torque_margin, *,
                       target_within_static_limits=envelope.accepts(target_kg))
         if section_overrides is not None or joint_stiffness_nm_rad is not None or report_tube_torsion or root_normal_limits or report_root_corners or signed_torques or beam_axial_limit_m is not None or play:
             record.update(beam_response(design, poses, material, target_kg, tool_mass_kg, tool_com_m,
-                                        joint_stiffness_nm_rad, tube_torsion=report_tube_torsion, root_corners=report_root_corners or bool(root_normal_limits),
+                                        joint_stiffness_nm_rad, tube_torsion=report_tube_torsion, root_corners=report_root_corners or compare_structural_response or bool(root_normal_limits),
                                         payload_com_m=payload_com_m, report_holding_torques=signed_torques,
                                         beam_axial_limit_m=beam_axial_limit_m))
         if play:
@@ -290,6 +308,8 @@ def screen(limits_nm, target_kg=SPEC.payload_kg, margin=SPEC.torque_margin, *,
         report["joint_stiffness_nm_rad"] = dict(zip(names, joint_stiffness_nm_rad, strict=True))
     if tool_displacement_limit_m is not None:
         report["tool_displacement_limit_m"] = tool_displacement_limit_m
+    if compare_structural_response and not section_overrides:
+        raise ValueError("Paired structural comparison requires a section replacement")
     if section_overrides is None:
         return {**report, **evaluate(arm, candidate_capacity_check, report_holding_torques)}
 
@@ -299,6 +319,8 @@ def screen(limits_nm, target_kg=SPEC.payload_kg, margin=SPEC.torque_margin, *,
     candidate = evaluate(candidate_arm, candidate_capacity_check, report_holding_torques)
     before, after = baseline["max_payload_kg"], candidate["max_payload_kg"]
     required = {row["joint"]: row["required_nm"] for row in baseline["joint_requirements"]}
+    if compare_structural_response:
+        report["paired_structural_response"] = dict(payload_kg=target_kg, **_paired_structure(baseline, candidate))
     return dict(**report, sections=changes, baseline=baseline, candidate=candidate,
                 delta_link_mass_kg=candidate["link_mass_kg"] - baseline["link_mass_kg"],
                 delta_max_payload_kg=None if before is None or after is None else after - before,
@@ -322,6 +344,8 @@ if __name__ == "__main__":
     parser.add_argument("--waypoints", type=Path, help="JSON object of named J1–J6 angles in radians")
     parser.add_argument("--interior-samples", type=int, default=0,
                         help="Equally spaced interior poses per joint-space segment")
+    parser.add_argument("--compare-structural-response", action="store_true",
+                        help="Compare root stress at matching corners and tool bending at matching poses")
     parser.add_argument("--compare-section", nargs=4, action="append",
                         metavar=("LINK", "HEIGHT_M", "WIDTH_M", "WALL_M"),
                         help="Replace one hollow section in the candidate, repeat for other links")
@@ -344,7 +368,7 @@ if __name__ == "__main__":
         result = screen(args.limits_nm, args.target_kg, args.margin,
                         waypoints=waypoints, interior_samples=args.interior_samples,
                         elastic_play_spans=args.elastic_play_span, elastic_play_limit_m=args.elastic_play_limit_m,
-                        section_overrides=_parse_sections(args.compare_section),
+                        section_overrides=_parse_sections(args.compare_section), compare_structural_response=args.compare_structural_response,
                         joint_stiffness_nm_rad=args.joint_stiffness_nm_rad,
                         tool_displacement_limit_m=args.tool_displacement_limit_m, beam_axial_limit_m=args.beam_axial_limit_m,
                         beam_axial_capacity=args.beam_axial_capacity, beam_axial_stress_limit_pa=args.beam_axial_stress_limit_pa,

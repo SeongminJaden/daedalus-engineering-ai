@@ -7641,3 +7641,19 @@ malformed corner order before replaying range and registration. The archived
 planar comparison and all bushing-layout rows reproduced byte-for-byte.
 No new service job or issue was submitted.
 [Retest procedure](pai-2-compression.md#marker-center-and-heading-after-local-texture-restoration).
+
+### 2026-12-12 · paired link thinning and depth inspection
+
+Under the same static 20 kg load, reducing the forearm wall from 4 to
+2 mm saved 190.850 g. At the extended pose its compressive root corner
+changed from −4.782193 to −8.682624 MPa. Tool bending displacement
+increased from 0.235845 to 0.304763 mm. All 46 payload-section tests
+passed. [Design comparison](../../core/assembly/README.md#compare-each-root-corner-before-and-after-thinning).
+
+With local marker restoration at 1 m, 15 of 36 overhead depth rays changed
+first surface on the unchanged workcell. One struck the rim 80 mm above
+the expected bin floor. The plain support reproduced all 144 comparable
+source rays and the original service return provided no pose. A two-box
+control checked nearest-surface and miss behavior. The WEB guide and issue
+dashboard were checked. All 13 reports remained New without replies and
+43 credits remained. [First-surface replay](pai-2-compression.md#which-surface-does-the-registered-depth-ray-see).

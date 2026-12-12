@@ -408,3 +408,25 @@ def test_asymmetric_root_band_tracks_compression_and_tension_for_negative_slope(
     assert (bounds["max_corner"]["stress_side"], bounds["max_corner"]["signed_stress_pa"]) == ("compression",-1.)
     slopes["p"]["upper_arm"]["-y,+z"] = 0.
     assert not root_stress_payload_interval(base, bias, slopes, 5., tension=3.)["feasible"]
+
+
+def test_paired_thin_forearm_stress_and_bending_replay_at_matching_poses():
+    result = screen([300]*6, target_kg=20., section_overrides={"forearm":THIN},
+                    compare_structural_response=True)
+    paired = result["paired_structural_response"]
+    assert result["delta_link_mass_kg"] == pytest.approx(-.190849956923)
+    stress = paired["root_stress_by_link"]["forearm"]
+    assert (stress["pose"],stress["corner"]) == ("extended","-y,-z")
+    assert stress["delta_magnitude_pa"] == pytest.approx(3900430.979584)
+    assert paired["root_stress_by_link"]["upper_arm"]["delta_magnitude_pa"] < 0.
+    bending = paired["tool_bending"]
+    assert bending["delta_m"] == pytest.approx(68.91783730961e-6)
+    for link, witness in paired["root_stress_by_link"].items():
+        pose, corner = witness["pose"], witness["corner"]
+        isolated = screen([300]*6, target_kg=20., waypoints={pose:result["poses_rad"][pose]},
+                          section_overrides={"forearm":THIN}, report_root_corners=True)
+        for design in ("baseline", "candidate"):
+            value = isolated[design]["root_corner_stresses_pa"][pose][link][corner]
+            assert witness[design+"_signed_pa"] == pytest.approx(value)
+    with pytest.raises(ValueError,match="section replacement"):
+        screen([300]*6, compare_structural_response=True)
