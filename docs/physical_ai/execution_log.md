@@ -8206,3 +8206,18 @@ displacement verdict. Full extension governed both cases.
 
 The WEB dashboard still listed 13 New reports with no replies.
 The balance was 43 credits and no additional job was submitted.
+
+### 2026-12-12 · Sizing tool mass under two static requirements
+
+For a 20 kg eccentric workpiece on the 3.4 mm forearm, the 370 µm
+working-point displacement limit admitted 317.195 g with a 7 MPa root
+stress limit. Tightening the illustrative stress limit to 6.7 MPa
+reduced admissible tool mass to 210.481 g. The limiting location moved
+from the extended working point to the tensile +Y,+Z root corner in the
+primary pose. A separate root search on the nine-pose forward stress
+calculation reproduced the latter bound. At the displacement-limited
+mass the peak root stress was 6.731455 MPa.
+[Reproduction and assumptions](../../core/assembly/README.md#size-tool-mass-against-both-tcp-bending-and-forearm-stress).
+
+The WEB dashboard still showed 13 New reports without replies and
+43 credits. No duplicate workcell job was submitted.

@@ -185,6 +185,22 @@ def root_stress_payload_interval(base_interval, unloaded, unit_load, limit_pa, *
     return result
 
 
+def tcp_and_forearm_tool_mass_interval(tcp, unloaded, unit_tool, limit_pa):
+    """Clip TCP tool mass capacity using the same forearm corner at both loads."""
+    if not tcp["feasible"]:
+        return dict(tcp, reason="No tool mass meets all TCP bending limits")
+    base = dict(feasible=True, min_payload_kg=tcp["minimum_kg"], max_payload_kg=tcp["maximum_kg"],
+                min_constraint="tcp_bending" if tcp["lower_poses"] else "nonnegative_mass",
+                max_constraint="tcp_bending" if tcp["maximum_kg"] is not None else None,
+                min_pose=next(iter(tcp["lower_poses"]),None), max_pose=next(iter(tcp["upper_poses"]),None))
+    def forearm_corners(response):
+        return {pose:{"forearm":links["forearm"]} for pose,links in response["root_corner_stresses_pa"].items()}
+    result = root_stress_payload_interval(base, forearm_corners(unloaded), forearm_corners(unit_tool), limit_pa)
+    result["minimum_kg"] = result.pop("min_payload_kg")
+    result["maximum_kg"] = result.pop("max_payload_kg")
+    return result
+
+
 def torsional_shear_payload_interval(base_interval, unloaded, unit_load, limit_pa):
     """Intersect both signed wall shear limits for each closed tube and sampled pose."""
     if not math.isfinite(limit_pa) or limit_pa < 0:

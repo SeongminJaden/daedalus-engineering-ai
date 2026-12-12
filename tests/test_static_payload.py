@@ -387,3 +387,25 @@ def test_tcp_tool_mass_handles_offset_rotations_cancellation_and_no_response():
     assert not tcp_tool_mass_interval(b,slopes,tcp,.0001)["feasible"]
     assert tcp_tool_mass_interval({"a":zero},{"a":zero},tcp,0.)["maximum_kg"] is None
     assert tcp_tool_mass_interval({"a":b["a"]},{"a":zero},tcp,.001)["empty_poses"] == ["a"]
+
+
+def test_joint_tcp_and_stress_tool_mass_replays_governing_physical_corner():
+    from projects.manipulator.arm import Section
+    from projects.manipulator.payload import screen
+    def evaluate(limit,mass):
+        return screen([10,182,130,15,66,15],20.,1.,tool_mass_kg=mass,tool_com_m=[.05,0,0],payload_com_m=[.08,.04,.02],
+                      waypoints={"primary":[0,.5,-1,.2,.5,.3],"extended":[0]*6,"folded":[0,.7,-1.4,0,.7,0]},
+                      interior_samples=3,section_overrides={"forearm":Section(.07,.05,.0034)},
+                      tcp_bending_limit=[.1,0,0,.00037],size_tool_mass=True,forearm_stress_limit_pa=limit)["candidate"]
+    loose = evaluate(7e6,0.)
+    tight = evaluate(6.7e6,.5)
+    assert loose["tcp_tool_mass_interval"] == tight["tcp_tool_mass_interval"]
+    assert loose["tcp_and_forearm_tool_mass_interval"]["max_constraint"] == "tcp_bending"
+    combined = tight["tcp_and_forearm_tool_mass_interval"]
+    assert (combined["max_pose"],combined["max_corner"]["corner"],combined["max_corner"]["stress_side"]) == ("primary","+y,+z","tension")
+    bound = combined["maximum_kg"]
+    assert bound == pytest.approx(.210481236679)
+    assert evaluate(6.7e6,bound-1e-6)["forearm_root_normal_stress"]["passes"]
+    above = evaluate(6.7e6,bound+1e-6)
+    assert above["tcp_bending"]["passes"] and not above["forearm_root_normal_stress"]["passes"]
+    assert not evaluate(1.,0.)["tcp_and_forearm_tool_mass_interval"]["feasible"]

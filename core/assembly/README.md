@@ -5015,3 +5015,20 @@ zero. A 0.5 kg tool passes the 3.5 mm TCP criterion and exceeds the
 3.4 mm limit. The result `tcp_tool_mass_interval` applies only to
 static gravity bending at the specified working point. Torque ratings,
 stress allowables, probe compliance and moving loads are separate.
+
+#### Size tool mass against both TCP bending and forearm stress
+
+With `--size-tool-mass` and `--forearm-stress-limit-pa`, the static
+command also returns `tcp_and_forearm_tool_mass_interval`. It intersects
+the TCP interval with the signed gravity stress constraints at all four
+forearm root corners at every sampled pose. Each corner retains its own
+zero-tool stress and signed change per kilogram at the fixed tool center.
+
+For the 3.4 mm forearm, 20 kg workpiece and 100 mm working point above,
+a 7 MPa limit leaves TCP displacement governing at **0.317195 kg** in
+the extended pose. Change only the stress limit to `6700000`. The allowable
+tool mass falls to **0.210481 kg** at the primary pose, where the
+`+y,+z` corner is in tension. Its initial stress is 6.637959 MPa and
+its slope is +0.294760 MPa/kg. The TCP-only result is still available
+separately. The combined interval covers these two static criteria.
+Other links, drive ratings and dynamic stress require separate checks.

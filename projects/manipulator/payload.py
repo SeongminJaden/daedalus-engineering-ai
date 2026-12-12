@@ -9,7 +9,7 @@ from pathlib import Path
 from core.assembly import static_payload_envelope
 from core.materials import get_material
 from .arm import Section, build_arm, starting_sections, stretched_pose
-from .payload_bending import (_tcp_bending_check, tcp_tool_mass_interval, forearm_stress_check, beam_response, combined_payload_interval, root_stress_payload_interval, single_joint_intervals,
+from .payload_bending import (_tcp_bending_check, tcp_and_forearm_tool_mass_interval, tcp_tool_mass_interval, forearm_stress_check, beam_response, combined_payload_interval, root_stress_payload_interval, single_joint_intervals,
                               stiffness_scale_interval, torsional_shear_payload_interval, von_mises_payload_interval)
 from .spec import SPEC
 
@@ -187,6 +187,8 @@ def screen(limits_nm, target_kg=SPEC.payload_kg, margin=SPEC.torque_margin, *,
 
     play = _pose_play(poses, elastic_play_spans, elastic_play_limit_m)
 
+    need_tool_corners = size_tool_mass and forearm_stress_limit_pa is not None
+
     def evaluate(design, capacity_check=None, signed_torques=False):
         envelope = static_payload_envelope(
             design, poses, limits, density, margin=margin, target_kg=target_kg,
@@ -195,17 +197,20 @@ def screen(limits_nm, target_kg=SPEC.payload_kg, margin=SPEC.torque_margin, *,
                       target_within_static_limits=envelope.accepts(target_kg))
         if section_overrides is not None or joint_stiffness_nm_rad is not None or report_tube_torsion or root_normal_limits or report_root_corners or signed_torques or beam_axial_limit_m is not None or play or tcp_bending_limit is not None or forearm_stress_limit_pa is not None:
             record.update(beam_response(design, poses, material, target_kg, tool_mass_kg, tool_com_m,
-                                        joint_stiffness_nm_rad, tube_torsion=report_tube_torsion, root_corners=report_root_corners or compare_structural_response or bool(root_normal_limits),
+                                        joint_stiffness_nm_rad, tube_torsion=report_tube_torsion, root_corners=report_root_corners or compare_structural_response or bool(root_normal_limits) or need_tool_corners,
                                         payload_com_m=payload_com_m, report_holding_torques=signed_torques,
                                         beam_axial_limit_m=beam_axial_limit_m))
         if tcp_bending_limit is not None:
             record["tcp_bending"] = _tcp_bending_check(record["tool_bending"]["poses"], tcp[:3], float(tcp[3]))
         if size_tool_mass:
             unloaded = record if tool_mass_kg == 0 else beam_response(
-                design, poses, material, target_kg, 0., tool_com_m, payload_com_m=payload_com_m)
-            unit_tool = beam_response(design, poses, material, 0., 1., tool_com_m, include_link_weight=False)
+                design, poses, material, target_kg, 0., tool_com_m, payload_com_m=payload_com_m, root_corners=need_tool_corners)
+            unit_tool = beam_response(design, poses, material, 0., 1., tool_com_m, include_link_weight=False, root_corners=need_tool_corners)
             record["tcp_tool_mass_interval"] = tcp_tool_mass_interval(
                 unloaded["tool_bending"]["poses"], unit_tool["tool_bending"]["poses"], tcp[:3], float(tcp[3]))
+            if need_tool_corners:
+                record["tcp_and_forearm_tool_mass_interval"] = tcp_and_forearm_tool_mass_interval(
+                    record["tcp_tool_mass_interval"], unloaded, unit_tool, forearm_stress_limit_pa)
         if forearm_stress_limit_pa is not None:
             record["forearm_root_normal_stress"] = forearm_stress_check(record, forearm_stress_limit_pa)
         if play:
