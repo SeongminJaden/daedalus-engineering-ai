@@ -1,0 +1,113 @@
+{
+  "job": 400,
+  "mesh_sha256": {
+    "workcell.glb": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+    "decoded.glb": "37e6db59740c0376ad0824230ffd6ae00113530ef4f37d8edb8c2a03b02629cb"
+  },
+  "grid_frame": "world XZ",
+  "results": [
+    {
+      "pitch_um": 5,
+      "sampled_phases": 25,
+      "common_passing_phases": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          1
+        ]
+      ],
+      "passing_by_nominal_mm": {
+        "19.17": 19,
+        "19.19": 9
+      },
+      "best_common_witness": [
+        {
+          "nominal_mm": 19.17,
+          "pitch_um": 5,
+          "phase_um": [
+            1,
+            2
+          ],
+          "passed": 36,
+          "lower_um": 26.25625686824229,
+          "upper_um": 26.25625686824229
+        },
+        {
+          "nominal_mm": 19.19,
+          "pitch_um": 5,
+          "phase_um": [
+            1,
+            2
+          ],
+          "passed": 36,
+          "lower_um": 26.142501190506096,
+          "upper_um": 26.142501190506096
+        }
+      ]
+    },
+    {
+      "pitch_um": 10,
+      "sampled_phases": 100,
+      "common_passing_phases": [],
+      "passing_by_nominal_mm": {
+        "19.17": 25,
+        "19.19": 10
+      },
+      "best_common_witness": [
+        {
+          "nominal_mm": 19.17,
+          "pitch_um": 10,
+          "phase_um": [
+            0,
+            6
+          ],
+          "passed": 35,
+          "lower_um": 24.771376366993234,
+          "upper_um": 24.771421812146336
+        },
+        {
+          "nominal_mm": 19.19,
+          "pitch_um": 10,
+          "phase_um": [
+            0,
+            6
+          ],
+          "passed": 36,
+          "lower_um": 25.376076151705007,
+          "upper_um": 25.376076151705007
+        }
+      ]
+    }
+  ]
+}

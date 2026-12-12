@@ -3625,3 +3625,19 @@ for the lighter design's 1.221 µm bracket. For a requested stroke of only
 40 mm, both qualify throughout and the lighter design dominates. The
 comparison uses conservative qualified travel distances and leaves the
 existing stock-selection objective in force.
+
+#### Select and export stock for a minimum center stroke
+
+Add `--min-com-travel-m .06` to the 80 mm forward-travel example to
+require at least 60 mm while carrying every payload from 10 to 25 kg.
+The selector evaluates the 60 mm endpoint directly. At every intervening
+center the four static checks follow from convexity and the qualified
+origin. The inverse travel bracket remains a separate diagnostic.
+
+With a 3 mm upper-arm wall, the 2 mm forearm admits only **24.359334 kg**
+at 60 mm. The **3 mm forearm** admits **28.524243 kg** and is selected.
+Offering only the 2 mm forearm yields no qualifying stock. The candidate's
+`required_com_travel` entry retains its endpoint capacity and governing
+witness even when rejected. A successful `--export-selected` includes
+the same required-stroke evidence in the qualification manifest. Other
+scenario and stock constraints continue to apply in their documented scope.

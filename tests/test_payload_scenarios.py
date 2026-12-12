@@ -580,3 +580,28 @@ def test_mass_travel_frontier_shows_cost_of_full_com_motion_and_dominance():
     short = run(.04)
     assert len(short["mass_travel_frontier"]) == 1 and short["mass_travel_frontier"][0]["forearm_wall_m"] == .002
     assert len(short["candidates"]) == 2
+
+
+def test_minimum_com_travel_gates_selection_and_export(tmp_path):
+    opts = dict(upper_walls_m=[.003],forearm_walls_m=[.002,.003],target_kg=20.,limits_nm=[300]*6,
+                stress_limit_pa=30e6,tool_limit_m=.0008,elastic_play_spans=[("j2_shoulder",.001)],
+                elastic_play_limit_m=.0008,wall_undersize_m=[.0001,.0001], service_com_travel=["center",.08,0,0],
+                service_payload_range_kg=[10.,25.],waypoints={"extended":[0]*6})
+    cases = [("center",[0,0,0])]
+    blocked = compare_scenarios(cases,**(opts | {"forearm_walls_m":[.002]}),min_com_travel_m=.06,
+                                export_directory=tmp_path/"excluded")
+    assert blocked["selected"] is None and blocked["common_count"] == 0 and not (tmp_path/"excluded").exists()
+    failed = blocked["candidates"][0]["required_com_travel"]["endpoint"]
+    assert not failed["covered"] and failed["interval"]["max_payload_kg"] == pytest.approx(24.35933384)
+    with pytest.raises(ValueError, match="within"):
+        compare_scenarios(cases,**opts,min_com_travel_m=.081)
+    from geometry.cad_export.kernel import find_kernel
+    if find_kernel() is None:
+        pytest.skip("optional CAD kernel required")
+    path = tmp_path/"stroke"
+    r = compare_scenarios(cases,**opts,min_com_travel_m=.06,export_directory=path)
+    assert r["common_count"] == 1 and r["selected"]["forearm_wall_m"] == .003
+    gate = r["selected"]["required_com_travel"]
+    assert gate["endpoint"]["center_tool_m"] == [.06,0,0]
+    assert gate["endpoint"]["interval"]["max_payload_kg"] == pytest.approx(28.5242431)
+    assert json.loads((path/"manifest.json").read_text())["payload_scenario_qualification"]["required_com_travel"] == gate

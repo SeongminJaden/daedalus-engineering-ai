@@ -1757,3 +1757,27 @@ would need separate characterization.
 
 Run `python -m scripts.replay_workcell_command_grid artifacts/beta/complex-workcell-001 docs/physical_ai`
 for the [limiting commands and lattice-search results](workcell-web-400-command-grid.json).
+
+### One grid origin for both pin sizes
+
+Would shifting a single controller grid allow both pin plans to use the
+same 5 µm resolution? We rounded each absolute world XZ command to its
+nearest grid point and replayed both meshes at the resulting entry. All
+36 bushings share one grid origin. For a pitch of 5 or 10 µm, each axis
+origin ranged over one period in 1 µm steps. The positioning-error
+requirement remained 25 µm after rounding.
+
+| Pitch | Origins tested | All sites pass, 19.17 mm | All sites pass, 19.19 mm | Both plans pass |
+| --- | ---: | ---: | ---: | ---: |
+| 5 µm | 25 | 19 | 9 | 9 |
+| 10 µm | 100 | 25 | 10 | 0 |
+
+At 5 µm pitch the (+1, +2) µm world-grid origin gave the largest shared
+allowance among tested origins. The two plans admitted error radii of
+26.25 and 26.14 µm respectively. At 10 µm each pin had working
+origins, but their sets did not intersect. These counts describe
+nearest-command rounding on integer-micrometre phases. Fractional phases
+and alternative commands on each lattice were outside this comparison.
+
+Append `--global-phase` to the command-grid replay for the
+[passing origins and limiting error bounds](workcell-web-400-global-grid.json).

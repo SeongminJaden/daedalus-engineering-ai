@@ -279,17 +279,21 @@ def _hull_dimension(points):
     return 1
 
 
+def _travel_endpoint(stock, options, origin, delta, fraction):
+    center = [x+fraction*d for x,d in zip(origin,delta)]
+    report = select_walls(**(options | {"upper_walls_m":[stock["upper_wall_m"]],
+                          "forearm_walls_m":[stock["forearm_wall_m"]]}), payload_com_m=center)
+    candidate = report["candidates"][0]
+    return dict(fraction=fraction, center_tool_m=center,
+                interval=candidate["wall_endpoint_elastic_play_payload_interval"],
+                covered=candidate["service_payload_range"]["passes"])
+
+
 def _size_com_travel(stock, options, origin_name, origin, delta):
     requested = options["service_payload_range_kg"]
     base = stock["service_intervals_by_scenario"][origin_name]
     def evaluate(fraction):
-        center = [x+fraction*d for x,d in zip(origin,delta)]
-        report = select_walls(**(options | {"upper_walls_m":[stock["upper_wall_m"]],
-                              "forearm_walls_m":[stock["forearm_wall_m"]]}), payload_com_m=center)
-        candidate = report["candidates"][0]
-        return dict(fraction=fraction, center_tool_m=center,
-                    interval=candidate["wall_endpoint_elastic_play_payload_interval"],
-                    covered=candidate["service_payload_range"]["passes"])
+        return _travel_endpoint(stock, options, origin, delta, fraction)
 
     upper = evaluate(1.)
     if upper["covered"]:
@@ -314,7 +318,7 @@ def compare_scenarios(scenarios, *, export_directory=None, static_drives=None, m
                       motor_speed_checks=None, report_signed_drive_torques=False, shared_reduction_joints=None,
                       shared_reduction_candidates=None, catalog_holding_headroom=0., catalog_speed_headroom=0.,
                       catalog_backlash=None, catalog_backlash_limit_m=None, catalog_backlash_tcp_m=None,
-                      catalog_backlash_orientation_limit_rad=None, catalog_backlash_pointing=None, service_com_segment=None, service_com_hull=None, service_com_travel=None, compare_com_travel=False, **options):
+                      catalog_backlash_orientation_limit_rad=None, catalog_backlash_pointing=None, service_com_segment=None, service_com_hull=None, service_com_travel=None, compare_com_travel=False, min_com_travel_m=None, **options):
     """Select one common geometry for a sequence of (name, tool-local XYZ) load cases."""
     if not 1 <= len(scenarios) <= 8:
         raise ValueError("Specify 1 to 8 named payload CoM scenarios")
@@ -353,7 +357,7 @@ def compare_scenarios(scenarios, *, export_directory=None, static_drives=None, m
                 or centers[service_com_segment[0]] == centers[service_com_segment[1]]):
             raise ValueError("Service CoM segment requires a service payload range and two distinct named center locations")
 
-    if compare_com_travel and service_com_travel is None:
+    if (compare_com_travel or min_com_travel_m is not None) and service_com_travel is None:
         raise ValueError("Stock travel comparison requires a service CoM travel vector")
     if service_com_travel is not None:
         if (options.get("service_payload_range_kg") is None or len(service_com_travel) != 4
@@ -364,6 +368,10 @@ def compare_scenarios(scenarios, *, export_directory=None, static_drives=None, m
         if (not 0 < math.hypot(*delta) < math.inf or
                 not all(math.isfinite(x+d) for x,d in zip(centers[origin_name],delta))):
             raise ValueError("Service CoM travel requires a nonzero finite displacement vector and finite endpoint")
+
+    if min_com_travel_m is not None and (type(min_com_travel_m) not in (int,float)
+            or not 0 <= min_com_travel_m <= math.hypot(*delta)):
+        raise ValueError("Minimum CoM travel must be finite and within the requested travel vector length")
 
     regions = {}
     if service_com_segment is not None:
@@ -480,6 +488,14 @@ def compare_scenarios(scenarios, *, export_directory=None, static_drives=None, m
     common = [row for row in candidates.values() if not row["failed_scenarios"]
               and not failed_speeds and (objective != "max-symmetric-payload" or row["payload_tolerance"] is not None)]
 
+    if min_com_travel_m is not None:
+        fraction = min_com_travel_m / math.hypot(*delta)
+        for stock in common:
+            endpoint = _travel_endpoint(stock, options, centers[origin_name], delta, fraction)
+            stock["required_com_travel"] = dict(minimum_m=min_com_travel_m, origin_scenario=origin_name,
+                                                requested_kg=list(requested), endpoint=endpoint)
+        common = [stock for stock in common if stock["required_com_travel"]["endpoint"]["covered"]]
+
     selected = select_common_stock(common, objective)
     if selected is not None:
         selected["structural_margins"] = margins[selected["upper_wall_m"], selected["forearm_wall_m"]]
@@ -533,6 +549,8 @@ def compare_scenarios(scenarios, *, export_directory=None, static_drives=None, m
             handoff["scenario_qualification"]["common_service_interval"] = selected["common_service_interval"]
         if service_com_travel is not None:
             handoff["scenario_qualification"]["service_com_travel"] = selected["service_com_travel"]
+        if min_com_travel_m is not None:
+            handoff["scenario_qualification"]["required_com_travel"] = selected["required_com_travel"]
         for key in regions:
             handoff["scenario_qualification"][key] = selected[key]
         if speeds:
@@ -566,6 +584,7 @@ def parse_scenario_arguments(args):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     add_scenario_arguments(parser)
+    parser.add_argument("--min-com-travel-m", type=float, help="Require this stroke along the service travel vector during stock selection")
     parser.add_argument("--compare-com-travel", action="store_true",
                         help="Compare certified travel against nominal mass for all qualifying stock pairs")
     parser.add_argument("--service-com-travel", nargs=4, metavar=("ORIGIN","DX","DY","DZ"),

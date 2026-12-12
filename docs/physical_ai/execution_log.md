@@ -7138,3 +7138,22 @@ At full extension with a 10–25 kg service load, increasing the forearm
 wall from 2 to 3 mm adds 97.192 g and allows the full 80 mm forward
 translation. For a 40 mm requirement, the lighter stock already covers
 the stroke. [CLI comparison](../../core/assembly/README.md#mass-cost-of-a-longer-center-of-mass-stroke).
+
+### WEB job 400 · shared world-grid origin
+
+At 5 µm command pitch, nine of 25 tested origins retained the 25 µm error
+allowance for both pin plans across all 36 sites. At 10 µm, each pin had
+viable origins but none worked for both. The original local-grid control
+reproduced byte-for-byte. The WEB dashboard showed 13 New reports without
+replies and 43 credits.
+[World-grid replay](pai-2-compression.md#one-grid-origin-for-both-pin-sizes).
+Further grid sweeps are deferred pending organizer feedback. The next
+independent WEB question is whether a moving camera can localize a fixture
+from surviving geometric landmarks when its visual marker is lost.
+
+### Robot design · minimum stroke as a stock-selection constraint
+
+Requiring 60 mm of forward payload-center travel at 10–25 kg selected
+the 3 mm forearm and rejected the 2 mm option for the 3 mm upper arm.
+At the stroke endpoint, capacities were 28.524 and 24.359 kg respectively.
+[Selection and export example](../../core/assembly/README.md#select-and-export-stock-for-a-minimum-center-stroke).
