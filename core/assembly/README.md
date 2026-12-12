@@ -3641,3 +3641,23 @@ Offering only the 2 mm forearm yields no qualifying stock. The candidate's
 witness even when rejected. A successful `--export-selected` includes
 the same required-stroke evidence in the qualification manifest. Other
 scenario and stock constraints continue to apply in their documented scope.
+
+#### Motor holding rating across the required stroke
+
+For the preceding 3 / 3 mm stock and 60 mm minimum stroke, add
+`--stroke-motor-hold --static-drive j2_shoulder -50 .8 --motor-standstill-rating-nm j2_shoulder 5`.
+The 60 mm position requirement passes, but the shoulder motor requires
+**5.361850 N·m** at the 25 kg service maximum, at full extension with both
+walls nominal. The signed motor holding torque there is **−4.124500 N·m**
+before the 1.3 torque margin. The 5 N·m motor falls short by **0.361850 N·m**.
+Change the motor rating to 5.4 N·m to qualify the 3 / 3 mm stock.
+
+The extra gate evaluates the two exact service masses at both ends of the
+mandatory center stroke for every sampled pose and specified manufacturing
+endpoint. Static holding torque is affine in mass for a fixed center and
+affine in center for a fixed mass. Therefore its signed extremes on this
+rectangle occur at a corner. The record includes signed demands, margin,
+rating and governing witness for each rated motor and is carried in the CAD
+qualification. Ratio and blocked torque transfer factor are fixed inputs.
+Torque at speed, acceleration, thermal duty cycles and holding brakes need
+separate checks.

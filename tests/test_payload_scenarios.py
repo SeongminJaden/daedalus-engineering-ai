@@ -605,3 +605,23 @@ def test_minimum_com_travel_gates_selection_and_export(tmp_path):
     assert gate["endpoint"]["center_tool_m"] == [.06,0,0]
     assert gate["endpoint"]["interval"]["max_payload_kg"] == pytest.approx(28.5242431)
     assert json.loads((path/"manifest.json").read_text())["payload_scenario_qualification"]["required_com_travel"] == gate
+
+
+def test_stroke_motor_gate_uses_service_mass_center_corners_and_margin():
+    opts = dict(upper_walls_m=[.003],forearm_walls_m=[.003],target_kg=20.,limits_nm=[300]*6,
+                stress_limit_pa=30e6,tool_limit_m=.0008,elastic_play_spans=[("j2_shoulder",.001)],
+                elastic_play_limit_m=.0008,wall_undersize_m=[.0001,.0001],service_com_travel=["center",.08,0,0],
+                service_payload_range_kg=[10.,25.],waypoints={"extended":[0]*6},min_com_travel_m=.06,
+                static_drives=[("j2_shoulder",-50,.8)],stroke_motor_hold=True)
+    def run(rating):
+        return compare_scenarios([("center",[0,0,0])],**opts,motor_standstill_ratings=[("j2_shoulder",rating)])
+    r = run(5.)
+    gate = r["candidates"][0]["required_com_travel"]
+    assert gate["endpoint"]["covered"] and not gate["passes"] and r["selected"] is None
+    motor = gate["motor_holding"]["joints"]["j2_shoulder"]
+    assert motor["required_nm"] == pytest.approx(5.361850314) and motor["spare_nm"] < 0
+    witness = motor["governing_witness"]
+    assert (witness["scenario"],witness["load_case"],witness["payload_kg"],witness["endpoint"]) == (
+           "stroke_end","service_max",25.,"nominal")
+    assert motor["required_nm"] == pytest.approx(abs(motor["min_nm"])*1.3)
+    assert run(motor["required_nm"])["selected"]["required_com_travel"]["passes"]

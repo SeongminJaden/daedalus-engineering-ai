@@ -1781,3 +1781,33 @@ and alternative commands on each lattice were outside this comparison.
 
 Append `--global-phase` to the command-grid replay for the
 [passing origins and limiting error bounds](workcell-web-400-global-grid.json).
+
+### Tray localization after marker loss
+
+Can the repeated bushing pattern recover camera motion when the exported
+workcell no longer yields its marker ID? We placed an ideal overhead
+orthographic depth camera over the fourth tray, translated it to three XZ
+positions, and thresholded the first visible surface at world Y = 770 mm.
+The images span 212 mm at 2 mm per pixel. The detector uses four-connected
+foreground regions containing 100–260 pixels and discards regions touching
+the image edge. Mesh names, marker pixels and part labels are unused.
+The nine centroids matched nine distinct positions on the 70 mm CAD grid.
+
+| Camera displacement XZ (mm) | Source translation error (mm) | WEB translation error (mm) |
+| --- | ---: | ---: |
+| (0, 0) | 0.000 | 0.091 |
+| (+7.3, −5.7) | 0.179 | 0.180 |
+| (−6.5, +4.1) | 0.182 | 0.144 |
+
+Given the tray identity, the nine-centroid mean recovers camera XZ
+translation with less than 0.19 mm error in all six images. Across the
+two successive movements, exported displacement errors were 0.173 and
+0.040 mm. Without that identity the same detections yield four camera
+positions separated by 270 mm along X. Each fits the same local CAD
+pattern and explains the same inter-frame movement. These observations
+support local translation tracking under the specified view and known
+orientation. Absolute tray identification needs another observation.
+The test does not estimate rotation, depth scale or real camera noise.
+
+Run `python -m scripts.localize_workcell_tray artifacts/beta/complex-workcell-001 docs/physical_ai`
+for the [six views and alternative camera positions](workcell-web-400-tray-localization.json).

@@ -51,14 +51,14 @@ def _update_structural_margins(margins, row, report, scenario, center):
                                          forearm_wall_m=actual["forearm_wall_m"], **details))
 
 
-def _joint_envelope(cases, scope):
+def _joint_envelope(cases, scope, *, load_labels=None):
     """Reduce signed actuator holding torques across the selected stock's load cases."""
     joints = {}
     for name, case in cases.items():
         for load, mass in (("target", scope["target_kg"]), ("reserve", scope.get("reserve_case_payload_kg"))):
             for endpoint, row in case.get(load+"_endpoints", {}).items():
                 for pose, torques in row["holding_torques_nm"].items():
-                    witness = dict(scenario=name, payload_com_m=case["payload_com_m"], load_case=load, payload_kg=mass,
+                    witness = dict(scenario=name, payload_com_m=case["payload_com_m"], load_case=load_labels[load] if load_labels else load, payload_kg=mass,
                                    endpoint=endpoint, upper_wall_m=row["upper_wall_m"], forearm_wall_m=row["forearm_wall_m"],
                                    pose=pose, joints_rad=scope["poses_rad"][pose])
                     for joint, value in torques.items():
@@ -289,6 +289,26 @@ def _travel_endpoint(stock, options, origin, delta, fraction):
                 covered=candidate["service_payload_range"]["passes"])
 
 
+def _stroke_motor_screen(stock, options, start, end, drives, ratings):
+    low, high = options["service_payload_range_kg"]
+    gauges = dict(upper_walls_m=[stock["upper_wall_m"]], forearm_walls_m=[stock["forearm_wall_m"]])
+    cases = {}
+    for name, center in (("stroke_start", start), ("stroke_end", end)):
+        case = dict(payload_com_m=center)
+        for load, mass in (("target",low), ("reserve",high)):
+            # Use both service masses exactly, independently of the design target and reserve.
+            report = select_walls(**(options | gauges | dict(target_kg=mass, required_reserve_kg=0.,
+                    report_holding_torques=True)), payload_com_m=center)
+            case[load+"_endpoints"] = _scenario_case(report["candidates"][0], center)["target_endpoints"]
+        cases[name] = case
+    scope = dict(report, target_kg=low, reserve_case_payload_kg=high)
+    motors = _motor_envelope(_joint_envelope(cases, scope, load_labels={"target":"service_min","reserve":"service_max"}),
+                             drives, ratings)
+    motors.update(passes=all(m["passes"] for j,m in motors["joints"].items() if j in ratings),
+                  service_payload_range_kg=[low,high], center_endpoints_tool_m=[start,end])
+    return motors
+
+
 def _size_com_travel(stock, options, origin_name, origin, delta):
     requested = options["service_payload_range_kg"]
     base = stock["service_intervals_by_scenario"][origin_name]
@@ -318,12 +338,14 @@ def compare_scenarios(scenarios, *, export_directory=None, static_drives=None, m
                       motor_speed_checks=None, report_signed_drive_torques=False, shared_reduction_joints=None,
                       shared_reduction_candidates=None, catalog_holding_headroom=0., catalog_speed_headroom=0.,
                       catalog_backlash=None, catalog_backlash_limit_m=None, catalog_backlash_tcp_m=None,
-                      catalog_backlash_orientation_limit_rad=None, catalog_backlash_pointing=None, service_com_segment=None, service_com_hull=None, service_com_travel=None, compare_com_travel=False, min_com_travel_m=None, **options):
+                      catalog_backlash_orientation_limit_rad=None, catalog_backlash_pointing=None, service_com_segment=None, service_com_hull=None, service_com_travel=None, compare_com_travel=False, min_com_travel_m=None, stroke_motor_hold=False, **options):
     """Select one common geometry for a sequence of (name, tool-local XYZ) load cases."""
     if not 1 <= len(scenarios) <= 8:
         raise ValueError("Specify 1 to 8 named payload CoM scenarios")
     drives = _static_drives(static_drives)
     ratings = _rated_drives(motor_standstill_ratings, drives)
+    if stroke_motor_hold and (min_com_travel_m is None or not ratings):
+        raise ValueError("Stroke motor holding requires minimum CoM travel and a rated static drive")
     speeds = _drive_speed_checks(motor_speed_checks, drives)
     if shared_reduction_joints is not None and (len(shared_reduction_joints) < 2
             or len(set(shared_reduction_joints)) != len(shared_reduction_joints)
@@ -494,7 +516,13 @@ def compare_scenarios(scenarios, *, export_directory=None, static_drives=None, m
             endpoint = _travel_endpoint(stock, options, centers[origin_name], delta, fraction)
             stock["required_com_travel"] = dict(minimum_m=min_com_travel_m, origin_scenario=origin_name,
                                                 requested_kg=list(requested), endpoint=endpoint)
-        common = [stock for stock in common if stock["required_com_travel"]["endpoint"]["covered"]]
+            gate = stock["required_com_travel"]
+            gate["passes"] = endpoint["covered"]
+            if stroke_motor_hold:
+                gate["motor_holding"] = _stroke_motor_screen(stock, options, centers[origin_name],
+                                                            endpoint["center_tool_m"], drives, ratings)
+                gate["passes"] &= gate["motor_holding"]["passes"]
+        common = [stock for stock in common if stock["required_com_travel"]["passes"]]
 
     selected = select_common_stock(common, objective)
     if selected is not None:
@@ -584,6 +612,8 @@ def parse_scenario_arguments(args):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     add_scenario_arguments(parser)
+    parser.add_argument("--stroke-motor-hold", action="store_true",
+                        help="Require rated motor holding torque over the mandatory CoM stroke and service payload range")
     parser.add_argument("--min-com-travel-m", type=float, help="Require this stroke along the service travel vector during stock selection")
     parser.add_argument("--compare-com-travel", action="store_true",
                         help="Compare certified travel against nominal mass for all qualifying stock pairs")

@@ -7157,3 +7157,19 @@ Requiring 60 mm of forward payload-center travel at 10–25 kg selected
 the 3 mm forearm and rejected the 2 mm option for the 3 mm upper arm.
 At the stroke endpoint, capacities were 28.524 and 24.359 kg respectively.
 [Selection and export example](../../core/assembly/README.md#select-and-export-stock-for-a-minimum-center-stroke).
+
+### WEB job 400 · tray-local motion after marker loss
+
+All nine depth landmarks survived in three overhead views of the fourth
+tray. Local XZ translation error stayed below 0.19 mm on both meshes.
+Without a tray ID the measurements admit four CAD placements 270 mm
+apart. This offline test used the existing meshes. The WEB dashboard
+showed 13 New reports without replies and 43 credits.
+[Detection and ambiguity control](pai-2-compression.md#tray-localization-after-marker-loss).
+
+### Robot design · motor holding capacity over the load stroke
+
+The 3/3 mm stock passes its 60 mm structural stroke requirement, while
+a 5 N·m shoulder motor falls short at the 25 kg endpoint. With a 1.3
+margin, the required rating is 5.361850 N·m for the specified transmission.
+[Motor screen and CLI](../../core/assembly/README.md#motor-holding-rating-across-the-required-stroke).
