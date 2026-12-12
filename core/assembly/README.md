@@ -4513,3 +4513,25 @@ For the 3 mm forearm, **55:1** has the lowest peak among these three. At
 −4 rad/s² its 1.323327 N·m referred output load combines with −1.760000
 N·m of rotor torque for **−0.436673 N·m** at the shaft. Speed capability,
 continuous duty and torque-speed ratings require a separate motion case.
+
+#### Screen those ratios against a specified motor
+
+Append `--motor-rating-nm 4.7 --motor-speed-check-rad-s 2 100` to the
+eccentric 20 kg ratio comparison above. The first check compares startup
+shaft demand with the specified torque rating, retaining the 10% unused
+rating fraction. The second checks whether a joint speed of 2 rad/s can
+be reached within the 100 rad/s motor speed cap, using motor speed = ratio
+× joint speed. It is an independent kinematic requirement; the startup
+torque is evaluated at zero speed.
+
+| Ratio | Minimum startup rating with reserve | Required motor speed | Verdict |
+| --- | ---: | ---: | --- |
+| 35:1 | 4.649002 N·m | 70 rad/s | Pass |
+| 55:1 | 4.122092 N·m | 110 rad/s | Speed exceeded |
+| 100:1 | 4.747151 N·m | 200 rad/s | Torque and speed exceeded |
+
+Only **35:1** survives. Reducing the rating to 4.3 N·m leaves
+`feasible_ratios` empty. Each failed row identifies the violated checks;
+its endpoint readings show the acceleration governing shaft torque.
+Loaded torque available at operating speed requires a motor torque-speed
+curve and a trajectory.

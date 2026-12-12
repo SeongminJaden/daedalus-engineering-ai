@@ -7842,3 +7842,18 @@ recentered continuous-span measurement. Its input reports were matched
 by export digest, and the SVG was rendered for inspection. The WEB guide
 and dashboard were checked. All 13 reports remained New without replies,
 with 43 credits and no duplicate job.
+
+### 2026-12-12 · elbow drive selection under torque and speed limits
+
+In the eccentric 20 kg example with a 3 mm forearm wall, the 55:1 drive
+minimized peak startup torque but required 110 rad/s at the requested
+2 rad/s joint speed. With a 100 rad/s shaft limit, a 4.7 N·m motor and
+10% startup torque reserve, only 35:1 passed both checks. A 4.3 N·m
+rating left no feasible candidate. These are independent startup and
+kinematic calculations. Loaded torque at operating speed remains unverified.
+Ten startup regressions passed. [Reproduce the drive selection](../../core/assembly/README.md#screen-those-ratios-against-a-specified-motor).
+
+The WEB guide still specifies one authorized GLB and a credit check before
+running a job. The refreshed issue list showed all 13 reports as New with
+no replies and 43 credits remaining. The flush tray-floor control remains
+ready for a targeted retest after a relevant service update.

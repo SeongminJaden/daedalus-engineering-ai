@@ -8,7 +8,7 @@ import numpy as np
 
 from core.assembly import forward_kinematics, gravity_vector, joint_torques, position_jacobian, transform_point
 from core.materials import get_material
-from physics.dynamics.actuator import DriveDemand, motor_torque_nm, reflected_inertia_kg_m2
+from physics.dynamics.actuator import DriveDemand, motor_speed_rad_s, motor_torque_nm, reflected_inertia_kg_m2
 from physics.dynamics.equations import mass_matrix
 from .arm import build_arm, starting_sections
 from .payload import _parse_sections, _section_changes
@@ -70,7 +70,7 @@ def _size_output_ratings(names, gravity, column, acceleration_range, reserve, ra
                 current_ratings_pass=None if ratings is None else all(row["passes"] for row in rows.values()))
 
 
-def _startup_motor_ratios(gravity, inertia, accelerations, ratios, rotor, reserve):
+def _startup_motor_ratios(gravity, inertia, accelerations, ratios, rotor, reserve, rating=None, speed=None):
     rows = []
     for ratio in sorted(ratios):
         endpoints = []
@@ -88,12 +88,36 @@ def _startup_motor_ratios(gravity, inertia, accelerations, ratios, rotor, reserv
                          minimum_motor_rating_nm=minimum_holding_rating(peak,reserve),
                          governing_accelerations_rad_s2=[e["acceleration_rad_s2"] for e in endpoints if abs(e["motor_nm"]) == peak]))
     best = min(row["peak_motor_nm"] for row in rows)
-    return dict(rotor_inertia_kg_m2=rotor, reserve_fraction=reserve, candidates=rows,
-                lowest_peak_ratios=[row["ratio"] for row in rows if row["peak_motor_nm"] == best])
+    result = dict(rotor_inertia_kg_m2=rotor, reserve_fraction=reserve, candidates=rows,
+                  lowest_peak_ratios=[row["ratio"] for row in rows if row["peak_motor_nm"] == best])
+    if rating is not None or speed is not None:
+        for row in rows:
+            failures = []
+            if rating is not None:
+                needed = row["minimum_motor_rating_nm"]
+                row["startup_torque_check"] = dict(rating_nm=rating, rating_headroom_nm=rating-needed,
+                                                   passes=rating >= needed)
+                if rating < needed:
+                    failures.append("startup_torque")
+            if speed is not None:
+                required_joint, cap = speed
+                ratio = row["ratio"]
+                demand = DriveDemand(0., required_joint, 0., inertia)
+                shaft_speed = motor_speed_rad_s(demand, ratio)
+                passes = Fraction(required_joint)*Fraction(ratio) <= Fraction(cap)
+                row["speed_check"] = dict(required_joint_rad_s=required_joint, limit_rad_s=cap,
+                                          required_motor_rad_s=shaft_speed if math.isfinite(shaft_speed) else None,
+                                          passes=passes)
+                if not passes:
+                    failures.append("speed")
+            row.update(passes=not failures, failed_checks=failures)
+        result["feasible_ratios"] = [row["ratio"] for row in rows if row["passes"]]
+    return result
 
 
 def startup_torque(pose_rad, joint, acceleration_rad_s2, *, payload_kg=0., payload_com_m=(0.,0.,0.), ratio=None, section_overrides=None, limits_nm=None,
-                   acceleration_range_rad_s2=None, rating_reserve=0., motor_ratios=None, rotor_inertia_kg_m2=None):
+                   acceleration_range_rad_s2=None, rating_reserve=0., motor_ratios=None, rotor_inertia_kg_m2=None,
+                   motor_rating_nm=None, motor_speed_check_rad_s=None):
     sections = starting_sections()
     arm = build_arm(sections)
     names = [j.name for j in arm.actuated_joints()]
@@ -121,6 +145,13 @@ def startup_torque(pose_rad, joint, acceleration_rad_s2, *, payload_kg=0., paylo
                 or any(not math.isfinite(v) or v < 1 for v in motor_ratios) or len(set(motor_ratios)) != len(motor_ratios)
                 or rotor_inertia_kg_m2 is None or not math.isfinite(rotor_inertia_kg_m2) or rotor_inertia_kg_m2 < 0):
             raise ValueError("Motor ratio screening needs a signed acceleration range, finite nonnegative rotor inertia and one or more distinct ratios >= 1")
+    if motor_rating_nm is not None and (motor_ratios is None or not math.isfinite(motor_rating_nm) or motor_rating_nm <= 0):
+        raise ValueError("Motor rating check needs candidate ratios and a positive finite shaft torque rating")
+    if motor_speed_check_rad_s is not None:
+        speed = np.asarray(motor_speed_check_rad_s, dtype=float)
+        if motor_ratios is None or speed.shape != (2,) or not np.isfinite(speed).all() or speed[0] < 0 or speed[1] <= 0:
+            raise ValueError("Motor speed check needs ratios, finite nonnegative joint speed and positive motor speed cap")
+        motor_speed_check_rad_s = tuple(speed.tolist())
     axis = names.index(joint)
     density = get_material(arm.material_id).density_kg_m3
 
@@ -156,7 +187,8 @@ def startup_torque(pose_rad, joint, acceleration_rad_s2, *, payload_kg=0., paylo
             result["output_rating_sizing"] = _size_output_ratings(names, gravity, column, span, rating_reserve, ratings)
         if motor_ratios is not None:
             result["accelerating_motor"] = _startup_motor_ratios(gravity[axis], column[axis], span,
-                                                                 motor_ratios, rotor_inertia_kg_m2, rating_reserve)
+                                                                 motor_ratios, rotor_inertia_kg_m2, rating_reserve,
+                                                                 motor_rating_nm, motor_speed_check_rad_s)
         if ratio is not None:
             result["motor_reflected_load_inertia_kg_m2"] = reflected_inertia_kg_m2(float(column[axis]),ratio)
         return result
@@ -190,13 +222,17 @@ if __name__ == "__main__":
     parser.add_argument("--rating-reserve", type=float, default=0., help="Fraction of rated torque to leave unused")
     parser.add_argument("--motor-ratios", nargs="+", type=float, help="Candidate ideal reduction magnitudes at the accelerating joint")
     parser.add_argument("--rotor-inertia-kg-m2", type=float, help="Motor rotor inertia at its shaft")
+    parser.add_argument("--motor-rating-nm", type=float, help="Available shaft torque rating for the startup case")
+    parser.add_argument("--motor-speed-check-rad-s", type=float, nargs=2, metavar=("JOINT_REQUIRED","MOTOR_MAX"),
+                        help="Independent joint speed requirement and motor speed cap, both magnitudes")
     parser.add_argument("--compare-section", nargs=4, action="append", metavar=("LINK","HEIGHT_M","WIDTH_M","WALL_M"))
     args = parser.parse_args()
     try:
         print(json.dumps(startup_torque(args.pose_rad, args.joint, args.acceleration_rad_s2,
                          payload_kg=args.payload_kg, payload_com_m=args.payload_com_m, ratio=args.ratio,
                          acceleration_range_rad_s2=args.size_acceleration_range, rating_reserve=args.rating_reserve,
-                         motor_ratios=args.motor_ratios, rotor_inertia_kg_m2=args.rotor_inertia_kg_m2, limits_nm=args.limits_nm, section_overrides=_parse_sections(args.compare_section)),
+                         motor_ratios=args.motor_ratios, rotor_inertia_kg_m2=args.rotor_inertia_kg_m2,
+                         motor_rating_nm=args.motor_rating_nm, motor_speed_check_rad_s=args.motor_speed_check_rad_s, limits_nm=args.limits_nm, section_overrides=_parse_sections(args.compare_section)),
                          indent=2, allow_nan=False))
     except (ValueError, OverflowError) as exc:
         parser.error(str(exc))

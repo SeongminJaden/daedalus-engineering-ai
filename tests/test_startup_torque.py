@@ -183,3 +183,25 @@ def test_motor_ratio_sweep_includes_signed_rotor_and_load_torque_at_same_acceler
     assert best["endpoints"][0]["output_nm"] > 0 and best["endpoints"][0]["motor_nm"] < 0
     with pytest.raises(ValueError,match="Motor ratio"):
         startup_torque(q,joint,4.,**options,motor_ratios=[55.],rotor_inertia_kg_m2=-.008)
+
+
+def test_motor_rating_and_independent_speed_requirement_filter_ratio_candidates():
+    import math
+    q = [0,.5,-1,.2,.5,.3]
+    opts = dict(payload_kg=20., payload_com_m=(.08,.04,.02), section_overrides={"forearm":Section(.07,.05,.003)},
+                acceleration_range_rad_s2=(-4.,4.),rating_reserve=.1,rotor_inertia_kg_m2=.008,motor_ratios=[35.,55.,100.])
+    def run(**changes):
+        return startup_torque(q,"j3_elbow",4.,**(opts|changes))["candidate"]["accelerating_motor"]
+    default = run()
+    assert "feasible_ratios" not in default
+    result = run(motor_rating_nm=4.7,motor_speed_check_rad_s=(2.,100.))
+    assert result["feasible_ratios"] == [35.]
+    assert [r["failed_checks"] for r in result["candidates"]] == [[],["speed"],["startup_torque","speed"]]
+    assert run(motor_rating_nm=4.3,motor_speed_check_rad_s=(2.,100.))["feasible_ratios"] == []
+    needed = default["candidates"][1]["minimum_motor_rating_nm"]
+    assert run(motor_rating_nm=needed,motor_speed_check_rad_s=(2.,110.))["feasible_ratios"] == [55.]
+    assert run(motor_rating_nm=math.nextafter(needed,0.),motor_speed_check_rad_s=(2.,110.))["feasible_ratios"] == []
+    assert 55. not in run(motor_speed_check_rad_s=(2.,math.nextafter(110.,0.)))["feasible_ratios"]
+    assert run(motor_speed_check_rad_s=(0.,1.))["feasible_ratios"] == [35.,55.,100.]
+    with pytest.raises(ValueError,match="Motor speed check"):
+        run(motor_speed_check_rad_s=(-1.,100.))
