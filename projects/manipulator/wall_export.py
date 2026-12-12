@@ -217,6 +217,26 @@ def _posed_step(bundle, arm, q, density, kernel):
                 stock_clearance=stock_clearance(shapes, arm))
 
 
+def sampled_stock_gaps(arm, poses, density):
+    """Read posed STEP stock and retain whole-arm and forearm clearance witnesses."""
+    kernel = require_kernel()
+    samples = {}
+    with TemporaryDirectory() as directory:
+        for name, angles in poses.items():
+            reading = _posed_step(Path(directory), arm, angles, density, kernel)["stock_clearance"]
+            pairs = reading["pairs"]
+            forearm = [row for row in pairs if "forearm" in row["links"]]
+            samples[name] = dict(minimum=min(pairs,key=lambda row:row["distance_m"]),
+                                 forearm_minimum=min(forearm,key=lambda row:row["distance_m"]),
+                                 contact_or_overlap=[row for row in pairs if row["status"] != "separated"])
+    def governing(key):
+        pose = min(samples,key=lambda name:samples[name][key]["distance_m"])
+        return dict(pose=pose, **samples[pose][key])
+    return dict(pair_count_per_pose=len(pairs), checked_pairs=[row["links"] for row in pairs],
+                adjacent_pairs_excluded=[[j.parent,j.child] for j in arm.joints if j.parent is not None],
+                minimum=governing("minimum"), forearm_minimum=governing("forearm_minimum"), poses=samples)
+
+
 def _sample_motion(bundle, arm, configurations, density, kernel, end_clearance, required):
     count = len(configurations)
     samples = []

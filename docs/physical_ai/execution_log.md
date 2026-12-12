@@ -8292,3 +8292,17 @@ and collision clearance for the taller outer profile remain open.
 
 The WEB dashboard still listed 13 New reports without replies. The
 balance remained 43 credits and no additional job was submitted.
+
+### 2026-12-13 · Sampled STEP clearance for the taller forearm
+
+The 80 × 38 and 70 × 50 mm nominal profiles showed no contact among ten
+nonadjacent link pairs at nine sampled poses. Both had a minimum stock
+gap of 64.394558 mm at the folded pose between wrist roll and tool flange.
+At extension the nearest neighbor of the taller forearm was the base column
+at 77.957098 mm. The reference forearm was closest to wrist pitch at
+80.500 mm. These comparisons use reimported rigid STEP solids and omit
+joint interfaces, fixtures, tool and workpiece geometry.
+[Reproduction and checked pairs](../../core/assembly/README.md#compare-sampled-stock-clearance-for-the-selected-outer-profile).
+
+The WEB dashboard showed 13 New reports without replies and 43 credits.
+No new optimization was submitted.

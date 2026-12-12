@@ -5140,3 +5140,28 @@ endpoint the corresponding values are 345.036 µm and 6.529 MPa of demand.
 This comparison covers the specified static criteria. The changed outer
 dimensions need a separate fit and clearance check before use, and the
 three wall thicknesses do not bound every intermediate thickness.
+
+#### Compare sampled stock clearance for the selected outer profile
+
+Append `--check-selected-clearance` to the preceding profile catalog
+command. With the optional CAD kernel installed, it places each link's
+hollow solid at the nine analysis configurations and measures distances
+on the reimported STEP solids. It compares the selected 80 × 38 mm stock
+with the reference 70 × 50 mm outer profile at the same 3.5 mm nominal
+wall. The clearance report is independent of the static eligibility tests.
+
+Six link solids give 15 possible pairs. Five parent–child pairs are
+excluded as intentional mating regions. Across the ten remaining
+pairs at nine poses, neither profile showed contact or overlap. At the
+folded pose the closest gap for both arms was **64.395 mm**, between the
+wrist roll body and tool flange. The closest forearm gap, also folded,
+was **66.005 mm** to the wrist pitch body for both profiles. Full extension
+changed the nearest neighbor. The reference forearm lay **80.500 mm**
+from the wrist pitch body. The selected forearm lay **77.957 mm** from
+the base column. World-space witness points identify the measured surfaces.
+
+This covers rigid nominal stock at the sampled poses. Joint internals,
+fasteners, cables, the probe, workpiece geometry and surrounding fixtures
+are absent. The workpiece and tool masses in the load model do not create
+collision solids. Adjacent mating clearances, elastic displacements and
+paths between samples require separate checks.

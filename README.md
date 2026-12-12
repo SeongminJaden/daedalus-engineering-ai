@@ -97,8 +97,9 @@ was the only one of the three wall thicknesses to satisfy the displacement,
 
 At the same 3.5 mm nominal wall, changing the outer profile from 70 × 50
 to 80 × 38 mm reduced nominal forearm mass by 6.185 g. The taller section
-passed all three static checks at 3.4, 3.5 and 3.6 mm. Assembly clearance
-for its changed dimensions is still open.
+passed all three static checks at 3.4, 3.5 and 3.6 mm. Across the nine poses the nominal 80 × 38 mm forearm had at least 66.005 mm
+of clearance to nonadjacent link stock. Fixtures and joint hardware were
+outside the STEP model. [Sampled clearance comparison](core/assembly/README.md#compare-sampled-stock-clearance-for-the-selected-outer-profile).
 [Compare the three stock profiles](core/assembly/README.md#compare-tube-profiles-at-the-same-wall-tolerance).
 
 [Project website](https://SeongminJaden.github.io/daedalus-engineering-ai/) · [한국어 소개](KR.md) · [Physical AI development plan](docs/physical_ai/README.md)

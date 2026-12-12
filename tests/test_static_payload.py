@@ -525,3 +525,30 @@ def test_loaded_catalog_selects_lightest_qualifying_outer_profile():
         assert separate["target_within_static_limits"]
     with pytest.raises(ValueError,match="distinct forearm profiles"):
         screen(limits,20.,1.1,**gauges,**kwargs,forearm_profiles_m=[(.08,.038),(.08,.038)])
+
+
+def test_selected_profile_cad_clearance_shares_geometry_and_pose_samples():
+    import math
+    from geometry.cad_export.kernel import find_kernel
+    from projects.manipulator.payload import screen
+    if find_kernel() is None:
+        pytest.skip("STEP stock clearance needs an optional CAD kernel")
+    report = screen([10,154,130,15,66,15],20.,1.1,tool_mass_kg=.5,tool_com_m=[.05,0,0],payload_com_m=[.08,.04,.02],
+                    waypoints={"primary":[0,.5,-1,.2,.5,.3],"extended":[0]*6,"folded":[0,.7,-1.4,0,.7,0]},
+                    interior_samples=3,tcp_bending_limit=[.1,0,0,.00037],forearm_stress_limit_pa=7e6,
+                    forearm_walls_m=[.0035],forearm_profiles_m=[(.07,.05),(.08,.038)],
+                    forearm_wall_deviations_m=[(.0035,-.0001,.0001)],check_selected_clearance=True)
+    geometry = report["static_forearm_gauge_selection"]["stock_clearance"]
+    for key in ("reference","selected"):
+        result = geometry[key]
+        assert set(result["poses"]) == set(report["poses_rad"])
+        assert result["pair_count_per_pose"] == 10 and len(result["adjacent_pairs_excluded"]) == 5
+        assert result["forearm_minimum"]["pose"] == "folded"
+        assert result["forearm_minimum"]["distance_m"] == pytest.approx(.066005102,abs=1e-8)
+        for local in result["poses"].values():
+            assert not local["contact_or_overlap"]
+            witness = local["forearm_minimum"]
+            assert math.dist(*witness["witness_world_m"]) == pytest.approx(witness["distance_m"],abs=1e-8)
+    extended = geometry["selected"]["poses"]["extended"]["forearm_minimum"]
+    assert extended["links"] == ["base_column","forearm"] and extended["distance_m"] == pytest.approx(.0779570983)
+    assert geometry["reference"]["poses"]["extended"]["forearm_minimum"]["distance_m"] == pytest.approx(.0805)
