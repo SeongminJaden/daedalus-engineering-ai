@@ -8306,3 +8306,16 @@ joint interfaces, fixtures, tool and workpiece geometry.
 
 The WEB dashboard showed 13 New reports without replies and 43 credits.
 No new optimization was submitted.
+
+### 2026-12-13 · Select forearm stock with a clearance requirement
+
+In a single fully extended pose, the lightest nominal 3.5 mm profile
+meeting a 79 mm forearm clearance and the loaded static requirements was
+75 × 44 mm. Independent STEP readbacks gave 80.053477 mm to the base
+column for this profile and 77.957098 mm for the lighter 80 × 38 mm
+profile. No candidate met 81 mm. This example uses one pose and an
+illustrative clearance requirement. The earlier nine-pose results remain
+separate. [Selection procedure](../../core/assembly/README.md#require-clearance-during-profile-selection).
+
+The WEB dashboard listed 13 New reports without replies and 43 credits.
+No additional job was submitted.

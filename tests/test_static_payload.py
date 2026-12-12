@@ -552,3 +552,34 @@ def test_selected_profile_cad_clearance_shares_geometry_and_pose_samples():
     extended = geometry["selected"]["poses"]["extended"]["forearm_minimum"]
     assert extended["links"] == ["base_column","forearm"] and extended["distance_m"] == pytest.approx(.0779570983)
     assert geometry["reference"]["poses"]["extended"]["forearm_minimum"]["distance_m"] == pytest.approx(.0805)
+
+
+def test_forearm_gap_reselects_stock_and_can_reject_all():
+    from geometry.cad_export.kernel import find_kernel
+    from projects.manipulator.payload import screen
+    if find_kernel() is None:
+        pytest.skip("STEP stock clearance needs an optional CAD kernel")
+    def select(gap):
+        return screen([10,154,130,15,66,15],20.,1.1,tool_mass_kg=.5,tool_com_m=[.05,0,0],payload_com_m=[.08,.04,.02],
+                      waypoints={"extended":[0]*6},tcp_bending_limit=[.1,0,0,.00037],forearm_stress_limit_pa=7e6,
+                      forearm_walls_m=[.0035],forearm_profiles_m=[(.07,.05),(.075,.044),(.08,.038)],
+                      min_forearm_gap_m=gap)["static_forearm_gauge_selection"]
+    assert select(None)["selected"]["outer_height_m"] == .08
+    result = select(.079)
+    assert result["selected"]["outer_height_m"] == .075
+    lightest = result["options"][-1]
+    assert lightest["static_checks_pass"] and not lightest["eligible"]
+    assert lightest["forearm_clearance"]["governing"]["links"] == ["base_column","forearm"]
+    assert lightest["forearm_clearance"]["headroom_m"] == pytest.approx(-.001042901724)
+    assert select(.081)["selected"] is None
+
+
+def test_forearm_contact_fails_even_with_zero_required_gap(monkeypatch):
+    from projects.manipulator import payload, wall_export
+    contact = dict(links=["forearm","base_column"],distance_m=0.,status="overlap",overlap_volume_m3=1e-8)
+    monkeypatch.setattr(wall_export,"sampled_stock_gaps",lambda *args:dict(
+        forearm_minimum=dict(pose="extended",**contact),poses={"extended":{"contact_or_overlap":[contact]}}))
+    catalog = payload.screen([1000]*6,1.,1.,waypoints={"extended":[0]*6},tcp_bending_limit=[0,0,0,1.],
+                             forearm_stress_limit_pa=1e10,forearm_walls_m=[.0035],
+                             min_forearm_gap_m=0.)["static_forearm_gauge_selection"]
+    assert catalog["selected"] is None and catalog["options"][0]["forearm_clearance"]["contacts"][0]["status"] == "overlap"

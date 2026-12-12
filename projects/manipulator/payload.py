@@ -176,7 +176,7 @@ def screen(limits_nm, target_kg=SPEC.payload_kg, margin=SPEC.torque_margin, *,
            tool_mass_kg=0.0, tool_com_m=(0.0, 0.0, 0.0), payload_com_m=(0., 0., 0.),
            waypoints=None, interior_samples=0, section_overrides=None, compare_structural_response=False, joint_stiffness_nm_rad=None,
            tool_displacement_limit_m=None, report_tube_torsion=False, candidate_capacity_check=None, candidate_root_stress_limit_pa=None, candidate_play_capacity=None,
-           root_normal_limits=None, report_root_corners=False, report_holding_torques=False, elastic_play_spans=None, elastic_play_limit_m=None, beam_axial_limit_m=None, beam_axial_capacity=False, beam_axial_stress_limit_pa=None, beam_axial_shear_limit_pa=None, beam_axial_von_mises_limit_pa=None, report_column_loads=False, report_plate_loads=False, tcp_bending_limit=None, forearm_stress_limit_pa=None, size_tool_mass=False, forearm_walls_m=None, forearm_wall_deviations_m=None, forearm_profiles_m=None, check_selected_clearance=False):
+           root_normal_limits=None, report_root_corners=False, report_holding_torques=False, elastic_play_spans=None, elastic_play_limit_m=None, beam_axial_limit_m=None, beam_axial_capacity=False, beam_axial_stress_limit_pa=None, beam_axial_shear_limit_pa=None, beam_axial_von_mises_limit_pa=None, report_column_loads=False, report_plate_loads=False, tcp_bending_limit=None, forearm_stress_limit_pa=None, size_tool_mass=False, forearm_walls_m=None, forearm_wall_deviations_m=None, forearm_profiles_m=None, check_selected_clearance=False, min_forearm_gap_m=None):
     """Screen the reference arm and optionally one combination of link sections.
 
     report_tube_torsion adds a separate forward response for the wall selector.
@@ -373,7 +373,9 @@ def screen(limits_nm, target_kg=SPEC.payload_kg, margin=SPEC.torque_margin, *,
     if compare_structural_response and not section_overrides:
         raise ValueError("Paired structural comparison requires a section replacement")
     deviations = _wall_deviations(forearm_walls_m if forearm_walls_m is not None else (), forearm_wall_deviations_m)
-    if check_selected_clearance and forearm_walls_m is None:
+    if min_forearm_gap_m is not None and (not math.isfinite(min_forearm_gap_m) or min_forearm_gap_m < 0):
+        raise ValueError("Forearm gap must be finite and nonnegative")
+    if (check_selected_clearance or min_forearm_gap_m is not None) and forearm_walls_m is None:
         raise ValueError("Selected clearance comparison needs a forearm wall catalog")
     if forearm_profiles_m is not None and forearm_walls_m is None:
         raise ValueError("Profile selection requires a forearm wall catalog")
@@ -391,6 +393,12 @@ def screen(limits_nm, target_kg=SPEC.payload_kg, margin=SPEC.torque_margin, *,
             raise ValueError("Expected distinct forearm profiles as outer height and width pairs")
 
         @lru_cache(maxsize=None)
+        def stock_gaps(height, width, wall):
+            from .wall_export import sampled_stock_gaps
+            section = Section(height,width,wall)
+            return sampled_stock_gaps(build_arm(stock | {"forearm":section}), poses, density)
+
+        @lru_cache(maxsize=None)
         def assess_wall(height, width, wall):
             section = Section(height, width, wall)
             _section_changes(sections, {"forearm":section})
@@ -398,9 +406,21 @@ def screen(limits_nm, target_kg=SPEC.payload_kg, margin=SPEC.torque_margin, *,
             result = evaluate(design)
             holding_failures = [row for row in result["joint_requirements"] if row["spare_nm"] < 0]
             tcp_check, stress_check = result["tcp_bending"], result["forearm_root_normal_stress"]
-            return dict(outer_height_m=height, outer_width_m=width, wall_m=wall, forearm_mass_kg=design.link("forearm").mass_kg(density),
+            row = dict(outer_height_m=height, outer_width_m=width, wall_m=wall, forearm_mass_kg=design.link("forearm").mass_kg(density),
                                 holding_failures=holding_failures, tcp_bending=tcp_check, forearm_root_normal_stress=stress_check,
                                 eligible=not holding_failures and tcp_check["passes"] and stress_check["passes"])
+
+            if min_forearm_gap_m is not None:
+                row["static_checks_pass"] = row["eligible"]
+                if row["eligible"]:
+                    gaps = stock_gaps(height,width,wall)
+                    governing = gaps["forearm_minimum"]
+                    contacts = [dict(pose=pose, **pair) for pose,sample in gaps["poses"].items()
+                                for pair in sample["contact_or_overlap"] if "forearm" in pair["links"]]
+                    row["eligible"] = not contacts and governing["distance_m"] >= min_forearm_gap_m
+                    row["forearm_clearance"] = dict(required_m=min_forearm_gap_m, passes=row["eligible"],
+                        headroom_m=governing["distance_m"]-min_forearm_gap_m, governing=governing, contacts=contacts)
+            return row
 
         options = [_assess_wall_endpoints(partial(assess_wall,height,width),wall,deviations)
                    for height,width in profiles for wall in sorted(forearm_walls_m)]
@@ -414,13 +434,10 @@ def screen(limits_nm, target_kg=SPEC.payload_kg, margin=SPEC.torque_margin, *,
             if chosen is None:
                 selection["stock_clearance"] = dict(status="no_eligible_profile")
             else:
-                from .wall_export import sampled_stock_gaps
                 clearance = dict(status="evaluated", nominal_wall_m=chosen["wall_m"])
                 for label,h,w in (("selected",chosen["outer_height_m"],chosen["outer_width_m"]),
                                   ("reference",template.outer_height_m,template.outer_width_m)):
-                    section = Section(h,w,chosen["wall_m"])
-                    clearance[label] = dict(outer_height_m=h, outer_width_m=w,
-                        **sampled_stock_gaps(build_arm(stock | {"forearm":section}), poses, density))
+                    clearance[label] = dict(outer_height_m=h, outer_width_m=w, **stock_gaps(h,w,chosen["wall_m"]))
                 selection["stock_clearance"] = clearance
     if section_overrides is None:
         return {**report, **evaluate(arm, candidate_capacity_check, report_holding_torques)}
@@ -476,6 +493,8 @@ if __name__ == "__main__":
     parser.add_argument("--beam-axial-von-mises-limit-pa", type=float, help="Include co-located normal stress and torsional shear as a von Mises limit throughout the payload interval")
     parser.add_argument("--forearm-wall-deviation-m", nargs=3, type=float, action="append",
                         metavar=("NOMINAL","MIN_DELTA","MAX_DELTA"), help="Screen the two signed offsets as well as the nominal gauge")
+    parser.add_argument("--min-forearm-gap-m", type=float,
+                        help="Require sampled nonadjacent forearm stock separation and at least this gap for selection")
     parser.add_argument("--check-selected-clearance", action="store_true",
                         help="Compare selected and reference nonadjacent stock gaps at sampled poses and selected nominal wall")
     parser.add_argument("--forearm-profile-m", nargs=2, type=float, action="append", metavar=("HEIGHT_M","WIDTH_M"),
@@ -491,7 +510,7 @@ if __name__ == "__main__":
         waypoints = load_waypoints(args.waypoints) if args.waypoints else None
         result = screen(args.limits_nm, args.target_kg, args.margin,
                         waypoints=waypoints, interior_samples=args.interior_samples,
-                        tcp_bending_limit=args.tcp_bending_limit, forearm_stress_limit_pa=args.forearm_stress_limit_pa, size_tool_mass=args.size_tool_mass, forearm_walls_m=args.forearm_walls_m, forearm_profiles_m=args.forearm_profile_m, check_selected_clearance=args.check_selected_clearance, forearm_wall_deviations_m=args.forearm_wall_deviation_m,
+                        tcp_bending_limit=args.tcp_bending_limit, forearm_stress_limit_pa=args.forearm_stress_limit_pa, size_tool_mass=args.size_tool_mass, forearm_walls_m=args.forearm_walls_m, forearm_profiles_m=args.forearm_profile_m, check_selected_clearance=args.check_selected_clearance, min_forearm_gap_m=args.min_forearm_gap_m, forearm_wall_deviations_m=args.forearm_wall_deviation_m,
                         elastic_play_spans=args.elastic_play_span, elastic_play_limit_m=args.elastic_play_limit_m,
                         section_overrides=_parse_sections(args.compare_section), compare_structural_response=args.compare_structural_response,
                         joint_stiffness_nm_rad=args.joint_stiffness_nm_rad,

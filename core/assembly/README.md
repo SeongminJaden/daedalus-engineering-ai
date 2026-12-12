@@ -5165,3 +5165,26 @@ fasteners, cables, the probe, workpiece geometry and surrounding fixtures
 are absent. The workpiece and tool masses in the load model do not create
 collision solids. Adjacent mating clearances, elastic displacements and
 paths between samples require separate checks.
+
+#### Require clearance during profile selection
+
+Use `--min-forearm-gap-m` to require physical separation and a minimum
+distance between the forearm stock and every nonadjacent stock solid.
+All sampled poses and all specified stock thicknesses must pass along
+with the gravity checks. Contact within the CAD contact tolerance
+or a measured overlap rejects a case even at a zero gap requirement.
+The report identifies the closest pair, pose, measured gap and headroom.
+It omits CAD evaluation for thicknesses already failing the static checks.
+
+For a **single extended configuration**, save
+`{"extended":[0,0,0,0,0,0]}` in a waypoint file. Use the preceding
+three-profile catalog with nominal `--forearm-walls-m .0035`, omit wall
+deviations, choose that waypoint file and set `--interior-samples 0`.
+Retain the same loads, ratings, structural tolerances and margin. At a
+79 mm forearm clearance requirement (`--min-forearm-gap-m .079`), the
+80 × 38, 75 × 44 and 70 × 50 profiles measure 77.957, 80.053 and
+80.500 mm respectively. All three pass the static checks at this pose.
+The 75 × 44 mm option is the lightest satisfying the gap. Raising the
+requirement to 81 mm leaves no selection. This is a pose-specific fit
+decision. In the original nine-pose study the folded forearm gap is
+66.005 mm for both the original reference and 80 × 38 mm profiles.
