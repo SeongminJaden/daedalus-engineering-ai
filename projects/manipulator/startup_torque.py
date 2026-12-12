@@ -11,7 +11,7 @@ from core.materials import get_material
 from physics.dynamics.actuator import DriveDemand, motor_speed_rad_s, motor_torque_nm, reflected_inertia_kg_m2
 from physics.dynamics.equations import coriolis_matrix, mass_matrix
 from .arm import build_arm, starting_sections
-from .payload import _parse_sections, _section_changes
+from .payload import _parse_sections, _sample_poses, _section_changes, load_waypoints
 from .wall_sizing import minimum_holding_rating
 
 
@@ -155,6 +155,24 @@ def _output_motion_rectangle(names, gravity, unit_velocity_load, column, speeds,
                 all_output_ratings_pass=None if ratings is None else all(row["passes"] for row in rows.values()))
 
 
+def _common_pose_capacity(intervals, requested):
+    failed = [pose for pose, row in intervals.items() if not row["feasible"]]
+    valid = {pose:row for pose,row in intervals.items() if row["feasible"]}
+    low = max((row["minimum_kg"] for row in valid.values()), default=0.)
+    high = min((row["maximum_kg"] for row in valid.values() if row["maximum_kg"] is not None), default=None)
+    feasible = not failed and (high is None or low <= high)
+    common = dict(feasible=feasible, individually_infeasible_poses=failed,
+                  minimum_kg=low if feasible else None, maximum_kg=high if feasible else None,
+                  requested_mass_passes=feasible and low <= requested and (high is None or requested <= high),
+                  pose_intervals=intervals)
+    for side, bound in (("lower",low),("upper",high)):
+        key = "minimum_kg" if side == "lower" else "maximum_kg"
+        common[side+"_witnesses"] = [dict(pose=pose, **witness)
+            for pose,row in valid.items() if not failed and bound is not None and row[key] == bound
+            for witness in row[side+"_witnesses"]]
+    return common
+
+
 def _single_limit_upgrade(requirements, current):
     """Smallest upward change among ratios already meeting the other constraint."""
     if not requirements:
@@ -249,7 +267,7 @@ def _startup_motor_ratios(gravity, inertia, accelerations, ratios, rotor, reserv
 
 def startup_torque(pose_rad, joint, acceleration_rad_s2, *, payload_kg=0., payload_com_m=(0.,0.,0.), ratio=None, section_overrides=None, limits_nm=None,
                    acceleration_range_rad_s2=None, rating_reserve=0., motor_ratios=None, rotor_inertia_kg_m2=None,
-                   motor_rating_nm=None, motor_speed_check_rad_s=None, transmission=None, running_point=None, output_speed_rad_s=None, speed_range_rad_s=None):
+                   motor_rating_nm=None, motor_speed_check_rad_s=None, transmission=None, running_point=None, output_speed_rad_s=None, speed_range_rad_s=None, additional_poses=None):
     sections = starting_sections()
     arm = build_arm(sections)
     names = [j.name for j in arm.actuated_joints()]
@@ -275,6 +293,12 @@ def startup_torque(pose_rad, joint, acceleration_rad_s2, *, payload_kg=0., paylo
         if (acceleration_range_rad_s2 is None or speed_span.shape != (2,) or not np.isfinite(speed_span).all()
                 or speed_span[0] > speed_span[1]):
             raise ValueError("Motion rectangle needs two ascending finite speeds and an acceleration range")
+    poses = None
+    if additional_poses is not None:
+        if (not isinstance(additional_poses, dict) or not additional_poses or "primary" in additional_poses
+                or speed_range_rad_s is None or ratings is None):
+            raise ValueError("Additional named poses need motion ranges and output limits; 'primary' is reserved")
+        poses = _sample_poses(arm, {"primary": q.tolist(), **additional_poses}, 0)
     if running_point is not None:
         if (ratio is None or len(running_point) != 2 or not all(math.isfinite(v) for v in running_point)
                 or running_point[0] == 0 or running_point[1] < 0):
@@ -301,7 +325,7 @@ def startup_torque(pose_rad, joint, acceleration_rad_s2, *, payload_kg=0., paylo
     axis = names.index(joint)
     density = get_material(arm.material_id).density_kg_m3
 
-    def evaluate(design):
+    def evaluate(design, q):
         center = transform_point(forward_kinematics(design,q).tool, local_com)
         jac = position_jacobian(design, q, point_world=center)
         arm_column = mass_matrix(design, q, density)[:, axis]
@@ -418,14 +442,26 @@ def startup_torque(pose_rad, joint, acceleration_rad_s2, *, payload_kg=0., paylo
             result["motor_reflected_load_inertia_kg_m2"] = reflected_inertia_kg_m2(float(column[axis]),ratio)
         return result
 
-    baseline = evaluate(arm)
+    def evaluate_design(design):
+        result = evaluate(design, q)
+        if poses is not None:
+            intervals = {"primary":result["output_motion_rectangle"]["payload_interval"]}
+            for name, angles in poses.items():
+                if name != "primary":
+                    intervals[name] = evaluate(design, np.asarray(angles))["output_motion_rectangle"]["payload_interval"]
+            result["common_pose_payload_interval"] = _common_pose_capacity(intervals, payload_kg)
+        return result
+
+    baseline = evaluate_design(arm)
     report = dict(pose_rad=q.tolist(), accelerating_joint=joint, acceleration_rad_s2=acceleration_rad_s2,
                   payload_kg=payload_kg, payload_com_m=local_com.tolist(), reduction_magnitude=ratio, baseline=baseline)
+    if poses is not None:
+        report["sampled_poses_rad"] = poses
     if ratings is not None:
         report["output_limits_nm"] = dict(zip(names, ratings.tolist()))
     if section_overrides is not None:
         report["sections"] = _section_changes(sections, section_overrides)
-        candidate = evaluate(build_arm(sections | section_overrides))
+        candidate = evaluate_design(build_arm(sections | section_overrides))
         report["candidate"] = candidate
         report["delta_required_output_nm"] = {name:candidate["joints"][name]["required_output_nm"]
                                              - baseline["joints"][name]["required_output_nm"] for name in names}
@@ -435,6 +471,7 @@ def startup_torque(pose_rad, joint, acceleration_rad_s2, *, payload_kg=0., paylo
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--pose-rad", type=float, nargs=6, required=True)
+    parser.add_argument("--additional-poses", help="JSON file of additional named J1–J6 poses for common payload sizing")
     parser.add_argument("--joint", required=True)
     parser.add_argument("--acceleration-rad-s2", required=True, type=float)
     parser.add_argument("--payload-kg", type=float, default=0.)
@@ -463,9 +500,10 @@ if __name__ == "__main__":
     try:
         print(json.dumps(startup_torque(args.pose_rad, args.joint, args.acceleration_rad_s2,
                          payload_kg=args.payload_kg, payload_com_m=args.payload_com_m, ratio=args.ratio,
+                         additional_poses=load_waypoints(args.additional_poses) if args.additional_poses else None,
                          acceleration_range_rad_s2=args.size_acceleration_range, rating_reserve=args.rating_reserve,
                          motor_ratios=args.motor_ratios, rotor_inertia_kg_m2=args.rotor_inertia_kg_m2,
                          motor_rating_nm=args.motor_rating_nm, motor_speed_check_rad_s=args.motor_speed_check_rad_s, transmission=args.startup_transmission, running_point=args.running_point, output_speed_rad_s=args.output_speed_rad_s, speed_range_rad_s=args.size_speed_range, limits_nm=args.limits_nm, section_overrides=_parse_sections(args.compare_section)),
                          indent=2, allow_nan=False))
-    except (ValueError, OverflowError) as exc:
+    except (OSError, ValueError, OverflowError) as exc:
         parser.error(str(exc))

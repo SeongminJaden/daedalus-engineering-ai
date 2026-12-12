@@ -460,3 +460,34 @@ def test_rectangle_payload_interval_can_require_counterweight_or_be_empty():
     assert len(balanced["lower_witnesses"]) == len(balanced["upper_witnesses"]) == 2
     assert not interval(5., 0.)["feasible"] and interval(5., 0.)["constant_overloads"]
     assert interval(0., 0.)["maximum_kg"] is None
+
+
+def test_discrete_pose_capacity_matches_separate_rectangle_replays():
+    import math
+    poses = {"primary":[0,.5,-1,.2,.5,.3],"extended":[0]*6,"folded":[0,.7,-1.4,0,.7,0]}
+    def evaluate(q, mass, additional=None):
+        return startup_torque(q, "j3_elbow", 4., payload_kg=mass, payload_com_m=[.08,.04,.02],
+                              section_overrides={"forearm":Section(.07,.05,.003)}, speed_range_rad_s=[-2.,1.],
+                              acceleration_range_rad_s2=[-4.,4.], limits_nm=[10,145,110,15,65,15],
+                              rating_reserve=.1, additional_poses=additional)["candidate"]
+    result = evaluate(poses["primary"], 20., {k:v for k,v in poses.items() if k != "primary"})
+    common = result["common_pose_payload_interval"]
+    assert not common["requested_mass_passes"]
+    limit = common["maximum_kg"]
+    assert limit == pytest.approx(15.8689880401)
+    assert common["upper_witnesses"] == [dict(pose="extended",joint="j2_shoulder",speed_rad_s=[0.],acceleration_rad_s2=4.)]
+    assert all(evaluate(q, limit)["output_motion_rectangle"]["all_output_ratings_pass"] for q in poses.values())
+    assert not evaluate(poses["extended"],math.nextafter(limit, math.inf))["output_motion_rectangle"]["all_output_ratings_pass"]
+    with pytest.raises(ValueError, match="reserved"):
+        evaluate(poses["primary"],20.,{"primary":poses["extended"]})
+
+
+def test_disjoint_pose_payload_intervals_expose_both_conflicting_witnesses():
+    from projects.manipulator.startup_torque import _common_pose_capacity
+    def interval(low, high):
+        return dict(feasible=True,minimum_kg=low, maximum_kg=high,
+                    lower_witnesses=[dict(joint="a")],upper_witnesses=[dict(joint="b")])
+    result = _common_pose_capacity({"A":interval(2,4),"B":interval(5,None)},3)
+    assert not result["feasible"] and result["minimum_kg"] is result["maximum_kg"] is None
+    assert result["lower_witnesses"] == [dict(pose="B",joint="a")]
+    assert result["upper_witnesses"] == [dict(pose="A",joint="b")]

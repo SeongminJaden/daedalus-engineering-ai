@@ -273,6 +273,14 @@ stationary directions of vertex-pair differences checked the bounds for
 all 23 pairs in both assets. These are prescribed rotations of the meshes;
 the workcell record contains no physical roller timing measurement.
 
+The signed extrema locate a high spot spanning two neighboring pairs. At
+the normal that maximizes the drop from roller 20 to 21, the WEB support
+rose **0.44194 mm** from 19 to 20 and fell **0.44460 mm** from 20 to 21.
+At the same normal both source steps were below 0.00005 mm in magnitude.
+This places the elevated contact on roller 20 at one shared orientation.
+Each pair's record includes its signed minimum, maximum and support
+normals, so an inspection can reproduce the orientation directly.
+
 Run `python -m scripts.measure_synchronized_rollers artifacts/beta/complex-workcell-001`.
 [Pairwise bounds and witness directions](workcell-web-400-roller-synchrony.json).
 

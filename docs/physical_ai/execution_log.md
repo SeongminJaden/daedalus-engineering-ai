@@ -7984,3 +7984,19 @@ step was between 0.44454 and 0.44649 mm across the 23 adjacent pairs with
 hashes matched the finite-width study. An independent angular extrema
 calculation checked all 46 pair bounds. The WEB dashboard showed 13 New
 reports, no replies and 43 credits. [Phase constraint](pai-2-compression.md#equal-roller-rotation-from-the-archived-pose).
+
+### 2026-12-12 · common payload across named poses and signed roller height extrema
+
+With the original 145 N·m shoulder and 3 mm forearm, the three sampled
+poses admitted a common payload from zero through 15.86898804008356 kg.
+Full extension governed at zero elbow speed and +4 rad/s². All three
+poses passed when replayed at the limiting mass. Twenty-five focused
+tests passed. [Named-pose load case](../../core/assembly/README.md#use-the-same-payload-at-several-named-poses).
+
+At the shared orientation producing the largest WEB drop, roller 20
+stood 0.44194 mm above roller 19 and 0.44460 mm above roller 21. At that
+orientation both source differences were below 0.00005 mm in magnitude.
+The continuous signed extrema and normals are now reproducible from the
+archived meshes. A translated square with known extrema verified the
+calculation. The dashboard showed 13 New reports, no replies and 43 credits.
+[Roller height calculations](pai-2-compression.md#equal-roller-rotation-from-the-archived-pose).

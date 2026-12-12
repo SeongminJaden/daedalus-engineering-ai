@@ -4702,3 +4702,23 @@ limits at those corners covers the continuous rectangle at this pose.
 A balancing payload can produce a positive lower mass bound. An empty
 interval means no nonnegative mass meets the stated ratings. Shaft and
 structural limits are separate.
+
+#### Use the same payload at several named poses
+
+Save the following as `poses.json` and append `--additional-poses poses.json`
+to the preceding rectangle command with the original 145 N·m shoulder rating.
+The command's `--pose-rad` supplies the pose named `primary`.
+
+```json
+{"extended":[0,0,0,0,0,0],"folded":[0,0.7,-1.4,0,0.7,0]}
+```
+
+With 3 mm forearm stock the individual maximum masses are 17.07120 kg
+at the primary pose, 15.86899 kg extended and 18.42973 kg folded.
+The common interval is **0 through 15.86898804008356 kg**.
+At the extended pose the limiting shoulder reaction occurs at zero elbow
+speed and +4 rad/s². The 20 kg request fails. The section-specific
+`common_pose_payload_interval` retains individual intervals and governing
+pose, joint, speed and acceleration. Each named pose covers its continuous
+speed and acceleration rectangle. Configurations between poses have not
+been evaluated.
