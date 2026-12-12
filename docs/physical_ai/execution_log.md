@@ -6940,3 +6940,19 @@ A 0.9 mrad tool-X pointing allowance at the extended pose limits a
 2:1 shoulder/elbow play allocation to 1.2 and 0.6 mrad total spans.
 The corresponding scale is 0.6; the 1 mm position allowance alone
 permits a scale of 1.244585. A forward sweep reproduced the bound.
+
+### WEB job 400 · lateral correction at bushing-3-4
+
+Retaining the tray's chosen direction, a +20 µm Z shift cleared the last
+uncovered export bore by 1.29 µm. The best of 317 sampled shifts gave
+53.79 µm on the export and 312.86 µm on the source. This is a fitted
+nominal mesh correction. The WEB dashboard showed 13 New reports without
+replies and 43 credits. [Offsets and controls](pai-2-compression.md#lateral-correction-at-the-uncovered-bushing).
+
+### Robot design · size shoulder play with the elbow fixed
+
+At the extended pose, 1 mrad total elbow play leaves 0.8 mrad total
+allowable shoulder play under a 0.9 mrad pointing limit. The conservative
+TCP displacement bound is 0.443481 mm. A fixed 2 mrad elbow leaves no
+qualifying shoulder span for that pointing budget.
+[Replacement gearbox example](../../core/assembly/README.md#size-a-replacement-gearbox-with-the-other-joints-fixed).

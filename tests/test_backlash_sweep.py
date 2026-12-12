@@ -192,3 +192,25 @@ def test_inverse_pointing_play_budget_replays_boundary_and_parallel_axis():
     assert parallel["position_and_pointing_scale"] == parallel["common_scale_sizing"]["common_scale"]
     zero = backlash_sweep(spans,.001,size_scale_up_to=2.,waypoints=opts["waypoints"],pointing=(1.,0.,0.,0.))
     assert zero["axis_pointing"]["common_scale_sizing"]["common_scale"] == 0.
+
+
+def test_single_joint_remaining_budget_keeps_elbow_fixed_and_replays_forward():
+    a,b = "j2_shoulder","j3_elbow"
+    spans = [(a,.002),(b,.001)]
+    opts = dict(waypoints={"extended":[0]*6}, pointing=(1.,0.,0.,.0009))
+    report = backlash_sweep(spans,.001,size_joint=a,**opts)["single_joint_sizing"]
+    width = report["maximum_full_span_rad"]
+    assert report["fixed_full_spans_rad"] == {b:.001}
+    assert width == pytest.approx(2*.0009 - .001) and report["status"] == "bounded_within_limit"
+    replay = backlash_sweep([(a,width),(b,.001)],.001,**opts)
+    assert replay["continuous_play_upper_bound"]["error_m"] == report["sized_bounds"]["position_m"]["bound"]
+    assert replay["axis_pointing"]["verdict"] == "bounded_within_limit"
+    larger = backlash_sweep([(a,math.nextafter(width,math.inf)),(b,.001)],.001,**opts)
+    assert larger["axis_pointing"]["continuous_play_upper_bound"]["error_rad"] > .0009
+    failed = backlash_sweep([(a,0.),(b,.002)],.001,size_joint=a,**opts)["single_joint_sizing"]
+    assert failed["maximum_full_span_rad"] is None and failed["status"] == "fixed_play_bound_exceeds_limit"
+    assert failed["fixed_play_bounds"]["pointing_rad"]["bound"] == pytest.approx(.001)
+    pos = backlash_sweep([(a,0.)],.0001,size_joint=a,waypoints=opts["waypoints"])["single_joint_sizing"]
+    assert pos["maximum_full_span_rad"] == pytest.approx(4*math.asin(.0001/1.2))
+    with pytest.raises(ValueError,match="Adjustable joint"):
+        backlash_sweep(spans,.001,size_joint="j6_tool_roll")

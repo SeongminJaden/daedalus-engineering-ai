@@ -1,0 +1,45 @@
+{
+  "sha256": {
+    "workcell.glb": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+    "decoded.glb": "37e6db59740c0376ad0824230ffd6ae00113530ef4f37d8edb8c2a03b02629cb"
+  },
+  "plan_sha256": "63605f7b1cca1dfc7c56dc9d297e2ae46c6cc1f353bdb6bca38a5723cda13aa7",
+  "job": 400,
+  "reference": "bushing-3-5",
+  "target": "bushing-3-4",
+  "pivot_m": [
+    0.8700000047683716,
+    0.787,
+    -0.6200000047683716
+  ],
+  "slope_xz": [
+    -0.0018721280752975271,
+    -0.0004053472726214619
+  ],
+  "diameter_mm": 19.2,
+  "grid_spacing_um": 10,
+  "disk_radius_um": 100,
+  "sampled": 317,
+  "passing": 116,
+  "nearest_passing": {
+    "x_um": 0,
+    "z_um": 20,
+    "original_um": 322.00050434568794,
+    "export_um": 1.2886904122133558,
+    "worst_um": 1.2886904122133558
+  },
+  "centered": {
+    "x_um": 0,
+    "z_um": 0,
+    "original_um": 320.36029055081985,
+    "export_um": -18.26081411175018,
+    "worst_um": -18.26081411175018
+  },
+  "best_sample": {
+    "x_um": 20,
+    "z_um": 80,
+    "original_um": 312.8551860100135,
+    "export_um": 53.79226260112091,
+    "worst_um": 53.79226260112091
+  }
+}

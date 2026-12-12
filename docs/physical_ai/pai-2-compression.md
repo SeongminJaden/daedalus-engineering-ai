@@ -1430,3 +1430,29 @@ above include no manufacturing tolerance or positioning allowance.
 
 Append `--plan` to the tray reference command to reproduce the
 [reference choices and target assignments](workcell-web-400-reference-plan.json).
+
+### Lateral correction at the uncovered bushing
+
+The tray-reference comparison fixed every pin center at its original CAD
+datum. At the sole uncovered location, bushing-3-4, we retained the
+selected bushing-3-5 orientation and translated only the pin center in
+XZ. We tested 317 positions on a 10 µm square grid inside a disk of
+radius 100 µm. The other 35 assignments were held fixed.
+
+| Shift in X, Z | Original bore radial margin | Export bore radial margin |
+| --- | ---: | ---: |
+| 0, 0 µm | +320.36 µm | −18.26 µm |
+| 0, +20 µm | +322.00 µm | +1.29 µm |
+| +20, +80 µm | +312.86 µm | +53.79 µm |
+
+Of the sampled offsets, 116 admitted the 19.2 mm pin on both meshes.
+The nearest passing sample was 20 µm from nominal. The last row had
+the largest minimum margin on this grid. Its use at this one target
+extends the four-reference plan to 36/36 nominal rigid mesh insertions.
+The correction was selected using the saved meshes. Real positioning
+repeatability and the effect on assembly location remain unmeasured.
+
+Run `python -m scripts.measure_bushing_reference_offset artifacts/beta/complex-workcell-001 docs/physical_ai/workcell-web-400-ring-alignment.json docs/physical_ai/workcell-web-400-reference-plan.json`.
+The [offset record](workcell-web-400-reference-offset.json) preserves the
+centered control and both witnesses. An independent 3D line-to-triangle
+distance check reproduced all six margins in the table.

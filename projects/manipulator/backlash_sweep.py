@@ -90,20 +90,7 @@ def _refine(arm, spans, indices, tcp, poses, roots, observed, allowable, budget)
                 cell_center_offsets_rad=dict(zip(spans,center)), cell_full_spans_rad=dict(zip(spans,widths)))
 
 
-def _size_scale(spans, sensitivities, allowable, ceiling, *, pointing=False):
-    def evaluate(scale):
-        widths = [span*scale for span in spans.values()]
-        if max(widths) > math.tau:
-            return math.inf, None
-        if pointing:
-            errors = {name:min(math.pi, math.fsum(pointing_excursion(w, sine) for sine,w in zip(row,widths)))
-                      for name,row in sensitivities.items()}
-        else:
-            errors = {name:math.fsum(2*(r*math.sin(w/4)) for r,w in zip(row,widths))
-                      for name,row in sensitivities.items()}
-        pose = max(errors,key=errors.get)
-        return errors[pose], pose
-
+def _greatest_accepted(ceiling, accepts):
     # Nonnegative finite binary64 values have the same ordering as their
     # unsigned bit patterns. Bisection needs at most 63 bound evaluations.
     def bits(x):
@@ -113,15 +100,37 @@ def _size_scale(spans, sensitivities, allowable, ceiling, *, pointing=False):
         return struct.unpack(">d",struct.pack(">Q",n))[0]
 
     low, high = 0, bits(ceiling)
-    if allowable == 0 and any(r > 0 and w > 0 for row in sensitivities.values() for r,w in zip(row,spans.values())):
-        high = 0
     while low < high:
         mid = (low+high+1)//2
-        if evaluate(number(mid))[0] <= allowable:
+        if accepts(number(mid)):
             low = mid
         else:
             high = mid-1
-    scale = number(low)
+    return number(low)
+
+
+def _worst_bound(widths, sensitivities, pointing):
+    if pointing:
+        errors = {name:min(math.pi, math.fsum(pointing_excursion(w, sine) for sine,w in zip(row,widths)))
+                  for name,row in sensitivities.items()}
+    else:
+        errors = {name:math.fsum(2*(r*math.sin(w/4)) for r,w in zip(row,widths))
+                  for name,row in sensitivities.items()}
+    pose = max(errors,key=errors.get)
+    return errors[pose], pose
+
+
+def _size_scale(spans, sensitivities, allowable, ceiling, *, pointing=False):
+    def evaluate(scale):
+        widths = [span*scale for span in spans.values()]
+        if max(widths) > math.tau:
+            return math.inf, None
+        return _worst_bound(widths, sensitivities, pointing)
+
+    if allowable == 0 and any(r > 0 and w > 0 for row in sensitivities.values() for r,w in zip(row,spans.values())):
+        scale = 0.
+    else:
+        scale = _greatest_accepted(ceiling, lambda value: evaluate(value)[0] <= allowable)
     error, pose = evaluate(scale)
     if scale == ceiling:
         constraint = "requested_scale_ceiling"
@@ -135,7 +144,36 @@ def _size_scale(spans, sensitivities, allowable, ceiling, *, pointing=False):
     return record
 
 
-def backlash_sweep(joint_spans, allowable_m, *, tcp_m=(0.,0.,0.), waypoints=None, interior_samples=0, max_splits=0, size_scale_up_to=None, orientation_limit_rad=None, pointing=None):
+def _single_joint_size(spans, joint, radii, position_limit, sines, pointing):
+    names = list(spans)
+    index = names.index(joint)
+    limits = {"position_m": position_limit}
+    if pointing is not None:
+        limits["pointing_rad"] = pointing[1]
+
+    def bounds(width):
+        widths = list(spans.values())
+        widths[index] = width
+        values = {"position_m": _worst_bound(widths, radii, False)}
+        if pointing is not None:
+            values["pointing_rad"] = _worst_bound(widths, sines, True)
+        return {key: dict(bound=value, limit=limits[key], pose=pose) for key,(value,pose) in values.items()}
+
+    fixed = bounds(0.)
+    record = dict(adjustable_joint=joint, fixed_full_spans_rad={j:w for j,w in spans.items() if j != joint},
+                  fixed_play_bounds=fixed, maximum_full_span_rad=None)
+    if any(row["bound"] > row["limit"] for row in fixed.values()):
+        return dict(record, status="fixed_play_bound_exceeds_limit")
+    zero_sensitive = (position_limit == 0 and any(row[index] > 0 for row in radii.values())
+                      or pointing is not None and pointing[1] == 0 and any(row[index] > 0 for row in sines.values()))
+    def accepts(width):
+        return all(row["bound"] <= row["limit"] for row in bounds(width).values())
+    width = 0. if zero_sensitive else _greatest_accepted(math.tau, accepts)
+    record.update(status="bounded_within_limit", maximum_full_span_rad=width, sized_bounds=bounds(width))
+    return record
+
+
+def backlash_sweep(joint_spans, allowable_m, *, tcp_m=(0.,0.,0.), waypoints=None, interior_samples=0, max_splits=0, size_scale_up_to=None, orientation_limit_rad=None, pointing=None, size_joint=None):
     arm = build_arm()
     names = [joint.name for joint in arm.actuated_joints()]
     if not 1 <= len(joint_spans) <= 3:
@@ -158,6 +196,8 @@ def backlash_sweep(joint_spans, allowable_m, *, tcp_m=(0.,0.,0.), waypoints=None
     if size_scale_up_to is not None and (type(size_scale_up_to) not in (int,float)
             or not math.isfinite(size_scale_up_to) or size_scale_up_to <= 0):
         raise ValueError("Sizing requires a finite positive common scale ceiling")
+    if size_joint is not None and size_joint not in spans:
+        raise ValueError("Adjustable joint requires an explicit joint backlash entry")
     poses = _sample_poses(arm, default_waypoints() if waypoints is None else waypoints, interior_samples)
     indices = [names.index(joint) for joint in spans]
     pointing = _pointing_spec(pointing) if pointing is not None else None
@@ -180,14 +220,14 @@ def backlash_sweep(joint_spans, allowable_m, *, tcp_m=(0.,0.,0.), waypoints=None
             geometry = _backlash_error(joint,{name:q},span,allowable_m,tcp_m,pointing)
             if pointing is not None:
                 angular_steps.append(geometry["pointing"]["centered_axis_error_rad"])
-                if size_scale_up_to is not None:
+                if size_scale_up_to is not None or size_joint is not None:
                     sizing_sines.setdefault(name, []).append(geometry["pointing"]["axis_sine"])
             d = geometry["centered_tool_error_m"]
             pose_radii.append(geometry["radius_m"])
             per_joint[joint] = d
             if joint not in individual or d > individual[joint]["error_m"]:
                 individual[joint] = dict(error_m=d, pose=name, passes=d <= allowable_m)
-        if size_scale_up_to is not None:
+        if size_scale_up_to is not None or size_joint is not None:
             sizing_radii[name] = pose_radii
         total = math.fsum(per_joint.values())
         if max_splits:
@@ -234,6 +274,8 @@ def backlash_sweep(joint_spans, allowable_m, *, tcp_m=(0.,0.,0.), waypoints=None
                 verdict=_verdict(point_witness["pointing_error_rad"], point_bound["error_rad"], pointing[1]))
     if refinement is not None:
         result["subdivision"] = refinement
+    if size_joint is not None:
+        result["single_joint_sizing"] = _single_joint_size(spans, size_joint, sizing_radii, allowable_m, sizing_sines, pointing)
     if size_scale_up_to is not None:
         position_size = _size_scale(spans,sizing_radii,allowable_m,size_scale_up_to)
         result["common_scale_sizing"] = position_size
@@ -255,12 +297,14 @@ if __name__ == "__main__":
     parser.add_argument("--waypoints", help="JSON object mapping pose names to six joint angles in radians")
     parser.add_argument("--interior-samples", type=int, default=0)
     parser.add_argument("--max-splits", type=int, default=0, help="Global subdivision budget across all poses (0 to 1024)")
+    parser.add_argument("--size-joint", help="Find allowable full play for one joint with every other supplied span fixed")
     parser.add_argument("--size-scale-up-to", type=float, help="Size the TCP position and optional pointing bounds up to this common scale")
     args = parser.parse_args()
     try:
         poses = load_waypoints(args.waypoints) if args.waypoints else None
         print(json.dumps(backlash_sweep(args.joint_backlash,args.allowable_m,tcp_m=args.tcp_m,
                          waypoints=poses,interior_samples=args.interior_samples,max_splits=args.max_splits,
-                         size_scale_up_to=args.size_scale_up_to,orientation_limit_rad=args.orientation_limit_rad,pointing=args.pointing),indent=2,allow_nan=False))
+                         size_scale_up_to=args.size_scale_up_to,orientation_limit_rad=args.orientation_limit_rad,pointing=args.pointing,
+                         size_joint=args.size_joint),indent=2,allow_nan=False))
     except (ValueError,OSError,OverflowError) as exc:
         parser.error(str(exc))

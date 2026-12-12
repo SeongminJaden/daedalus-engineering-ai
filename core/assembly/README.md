@@ -3334,3 +3334,22 @@ of the two qualified scales. This guarantees both tolerances in the rigid
 kinematic model over the full specified play at those poses. A conservative
 bound may exclude physically acceptable larger spans. Full-frame orientation
 and elastic deflection require their own checks.
+
+#### Size a replacement gearbox with the other joints fixed
+
+In the preceding extended-arm command, replace `--size-scale-up-to 2` with
+`--size-joint j2_shoulder`. The elbow retains 1 mrad full play, consuming
+0.5 mrad of the 0.9 mrad pointing allowance. The shoulder can therefore
+have at most **0.8 mrad full play** under the sizing bound. With these two
+spans, a forward replay yields a pointing bound of **0.9 mrad** and a TCP
+position bound of **0.443481 mm**. The supplied shoulder span still drives
+the original forward report; sizing considers its replacement over 0 to
+2π radians.
+
+Increasing the fixed elbow span to 2 mrad consumes 1 mrad of pointing
+budget even with a perfect shoulder. The `single_joint_sizing` record then
+reports `fixed_play_bound_exceeds_limit` and a null maximum. For a general
+pose this outcome means the conservative bound cannot qualify a replacement;
+a measured flank excursion is separate evidence. The sizing record gives
+the governing pose and bound for each configured position and pointing
+limit. Full-frame rotation and elastic effects are outside this calculation.
