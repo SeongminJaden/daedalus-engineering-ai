@@ -744,6 +744,29 @@ Run `python -m scripts.replay_marker_bushing_assignment artifacts/beta/complex-w
 for the [per-site assignments and residuals](marker-web-402-bushing-assignment.csv).
 Add `--candidate-views views.json` to replay a revised marker export.
 
+### One-to-one assignment with an incomplete bushing pattern
+
+We compared independent nearest-center lookup with a single assignment
+that minimizes the sum of squared planar distances. Each target can be
+assigned to at most one of the 36 named CAD sites. The target names are
+used only to evaluate the chosen assignments. When a target is missing,
+the solver still considers all 36 CAD sites.
+
+At 1 m the complete restored-marker pattern recovered all 36 identities,
+compared with 30 for independent lookup. The RMS distance to the assigned
+centers remained **28.29 mm**: assigning the intended name does not
+correct the underlying registration. We then removed each projected
+target in turn. Six of the 36 missing-target cases changed the identity
+of at least one surviving target; all six omissions were on the far tray.
+Removing site 0-6, for example, shifted 0-0 to 0-3 and 0-3 to 0-6.
+The other three source-readable camera ranges had no wrong identities
+in the complete or single-omission trials.
+
+This control assumes exact knowledge of the 36-site CAD pattern and a
+fixed registration from the locally restored marker. The original WEB
+export still supplies no detectable marker. Append `--layout` to the
+preceding assignment replay for the [full and partial patterns](marker-web-402-bushing-layout.csv).
+
 ### Datum resolution for a shared four-bin insertion
 
 Can the same calibration offset be entered at finite resolution? We held

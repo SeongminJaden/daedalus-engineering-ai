@@ -7606,3 +7606,24 @@ with 10% unused capacity required a shoulder motor of at least
 with the new illustrative ratings. The specified endpoint avoids the
 floating-point sign ambiguity of the stress margin exactly at its
 analytical structural boundary.
+
+### 2026-12-12 · pose transfer with one missing bushing observation
+
+At 1 m the complete one-to-one assignment recovered 36/36 intended sites
+with 28.29 mm RMS displacement. Six of 36 single-omission trials yielded
+one or two wrong IDs. A four-site exhaustive permutation control verified
+the assignment objective and the previous independent lookup replayed
+byte-for-byte. The WEB guide and authenticated dashboard were checked:
+13 New reports, no replies, 43 credits. The locally restored marker
+supplied the test pose; no new service run was needed.
+[Assignment protocol](pai-2-compression.md#one-to-one-assignment-with-an-incomplete-bushing-pattern).
+
+### 2026-12-12 · reserve-qualified manipulator assembly
+
+The stock selector and optional payload search now accept an explicit
+holding-rating reserve requirement. In the static 25.17 kg example, the
+nominal shoulder motor and gearbox fell below the 10% reserve and the elbow
+gearbox lacked an output rating. With a 5.324 N·m shoulder motor, a
+240.09 N·m shoulder gearbox and a 169 N·m elbow gearbox, the 4/3 mm
+design qualified. The focused integration regression passed.
+[Assembly example](../../core/assembly/README.md).

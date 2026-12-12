@@ -4201,3 +4201,19 @@ and both axes meet the requested reserve. The reserve calculation is
 diagnostic; inspect `gearbox_assembly.holding_rating_sizing.joints` for
 the two reserve verdicts per axis. An omitted gearbox rating leaves its
 verdict null and still reports the required rating.
+
+To use the reserve in stock selection, add `--require-stroke-rating-reserve`
+alongside `--size-stroke-holding-ratings .10`. This also requires the
+nominated assembly to pass its configured checks. Each nominated joint must
+have both a qualifying motor rating and a supplied qualifying gearbox output
+rating. The required values themselves qualify at equality.
+
+At 25.17 kg, use a 5 N·m shoulder motor, a 230 N·m shoulder gearbox and
+omit the elbow gearbox output rating. The nominal assembly passes. The
+reserve gate rejects this stock and reports `motor_reserve` and
+`gearbox_output_reserve` for the shoulder, plus `gearbox_output_missing`
+for the elbow. Restore the 5.324 N·m shoulder motor, 240.09 N·m shoulder
+gearbox and 169 N·m elbow gearbox to qualify the 4/3 mm stock. Inspect
+`required_com_travel.holding_rating_reserve` for the verdict and failed
+axes. When drive-payload sizing is also requested, its upper-load search
+applies the same reserve requirements.

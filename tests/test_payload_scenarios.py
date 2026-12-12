@@ -1105,3 +1105,36 @@ def test_stroke_drive_payload_search_needs_a_covered_finite_interval(covered, st
                                  speeds={}, parts={}, part_ratings={}, assembly={},
                                  holding_headroom=0., speed_headroom=0.)
     assert outcome["status"] == status and outcome["qualified_upper_kg"] is None
+
+
+def test_required_rating_reserve_gates_stock_on_complete_nominated_ratings():
+    shoulder, elbow = "j2_shoulder", "j3_elbow"
+    parts = [(shoulder,"S"), (elbow,"E")]
+    options = dict(upper_walls_m=[.004], forearm_walls_m=[.003], target_kg=20.,
+                   wall_undersize_m=[.0001,.0001], stress_limit_pa=30e6, tool_limit_m=.0008,
+                   limits_nm=[300]*6, elastic_play_spans=[(shoulder,0.)], elastic_play_limit_m=.0008,
+                   waypoints={"extended":[0]*6}, service_com_travel=["center",.08,0,0], min_com_travel_m=.06,
+                   service_payload_range_kg=[10.,25.17], stroke_motor_hold=True, size_stroke_holding_ratings=.1,
+                   static_drives=[(shoulder,-55.,.82),(elbow,55.,.82)],
+                   motor_standstill_ratings=[(shoulder,5.),(elbow,5.)],
+                   motor_speed_checks=[(axis,2.,110.) for axis,_ in parts],
+                   stroke_gearbox_parts=[(axis,name,55.,.82) for axis,name in parts],
+                   stroke_assembly_parts=parts, stroke_part_output_ratings=[(shoulder,"S",230.)],
+                   stroke_part_play=[(shoulder,"S",.0006),(elbow,"E",.0007)])
+    def run(**changes):
+        return compare_scenarios([("center",[0,0,0])], **(options | changes))
+
+    nominal = run()
+    sized = nominal["selected"]["required_com_travel"]["motor_holding"]["gearbox_assembly"]["holding_rating_sizing"]["joints"]
+    enforced = run(require_stroke_rating_reserve=True)
+    assert enforced["selected"] is None
+    gate = enforced["candidates"][0]["required_com_travel"]
+    assert gate["assembly_passes"] and not gate["holding_rating_reserve"]["passes"]
+    assert set(map(tuple, gate["holding_rating_reserve"]["failures"])) == {
+        (shoulder,"motor_reserve"), (shoulder,"gearbox_output_reserve"), (elbow,"gearbox_output_missing")}
+    qualified = run(require_stroke_rating_reserve=True,
+                    motor_standstill_ratings=[(j,sized[j]["minimum_motor_rating_nm"]) for j,_ in parts],
+                    stroke_part_output_ratings=[(j,p,sized[j]["minimum_gearbox_output_rating_nm"]) for j,p in parts])
+    assert qualified["selected"]["required_com_travel"]["holding_rating_reserve"]["passes"]
+    with pytest.raises(ValueError, match="size-stroke-holding-ratings"):
+        run(require_stroke_rating_reserve=True, size_stroke_holding_ratings=None)

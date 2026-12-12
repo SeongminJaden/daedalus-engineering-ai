@@ -7,7 +7,10 @@ import sys
 from math import dist
 from pathlib import Path
 
+import numpy as np
 import trimesh
+from scipy.optimize import linear_sum_assignment
+from scipy.spatial.distance import cdist
 
 from scripts.marker_range_control import planar_change, transfer_change
 
@@ -38,10 +41,27 @@ def assignments(sites, change):
         yield name, winner, error, residual
 
 
+def layout_assignments(sites, change):
+    """Compare a complete pattern with every single missing observation."""
+    names = list(sites)
+    centers = np.asarray(list(sites.values()))
+    projected = [center + transfer_change(change, *center)[:2] for center in centers]
+    costs = cdist(projected, centers, metric="sqeuclidean")
+    for missing in [None, *range(len(names))]:
+        available = [i for i in range(len(names)) if i != missing]
+        rows, cols = linear_sum_assignment(costs[available])
+        source = np.asarray(available)[rows]
+        incorrect = [names[i]+"->"+names[j] for i, j in zip(source, cols) if i != j]
+        yield ("none" if missing is None else names[missing], len(source), len(incorrect),
+               float(np.sqrt(costs[source, cols].mean())), " ".join(incorrect))
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("workcell", type=Path)
     parser.add_argument("--candidate-views", type=Path)
+    parser.add_argument("--layout", action="store_true",
+                        help="Minimize total squared error with unique target IDs and one missing-site controls")
     args = parser.parse_args()
     directory = Path(__file__).resolve().parents[1] / "docs/physical_ai"
     record = json.loads((directory/"marker-web-402.json").read_text())
@@ -51,6 +71,16 @@ if __name__ == "__main__":
     if candidate.keys() != record["mixed"]["views"].keys():
         parser.error("Use all six camera widths from the archived source")
     out = csv.writer(sys.stdout, lineterminator="\n")
+    if args.layout:
+        out.writerow(("width_px","missing_observation","observations","incorrect","rms_distance_mm","incorrect_pairs"))
+        for width, source in record["mixed"]["views"].items():
+            change = planar_change(source, candidate[width], int(width))
+            if change is None:
+                out.writerow((width,"unavailable",0,"","",""))
+                continue
+            for missing, count, wrong, rms, pairs in layout_assignments(sites, change):
+                out.writerow((width, missing, count, wrong, f"{rms:.6f}", pairs))
+        sys.exit(0)
     out.writerow(("width_px","intended_site","nearest_site","shift_mm","nearest_distance_mm"))
     for width, source in record["mixed"]["views"].items():
         change = planar_change(source, candidate[width], int(width))
