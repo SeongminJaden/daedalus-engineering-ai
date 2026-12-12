@@ -3838,3 +3838,18 @@ for the modeled position budget; both bracket intervals retain their stroke
 and manufacturing witnesses. If the supplied ceiling qualifies it is
 returned directly. If zero play cannot qualify, or an assembly drive check
 fails independently of play, no qualifying play value is returned.
+
+#### Specify equal output play on multiple assembly joints
+
+In the same 3 / 3 mm stroke example replace the single-axis sizing flag
+with `--size-common-stroke-play .001 j2_shoulder j3_elbow`. The first
+argument is the maximum **full** output span in radians; the remaining
+arguments identify two or three nominated axes that must share one value.
+Any unlisted joint keeps its supplied play.
+
+With the 60 mm stroke and 10–25 kg service range, applying **0.717041016
+mrad per joint** gives an upper payload of **25.001356 kg**. At **0.717102051
+mrad per joint** the upper payload drops to **24.999581 kg**. A common
+component requirement of **0.7170 mrad full play or less** lies on the
+qualified side in this model. The assembly's `common_play_sizing` record
+contains both simultaneous replay intervals and their governing witnesses.

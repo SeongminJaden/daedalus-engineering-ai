@@ -1049,7 +1049,7 @@ python -m scripts.retest_isolated_bushing docs/physical_ai path/to/returned.glb
 ```
 
 The report checks the source digest, identifies a byte-for-byte repeat
-of job 415 and measures two outcomes independently. The maximum tilt is
+of job 415 and measures tilt, sampled clearance and full-depth clearance independently. The maximum tilt is
 taken over the original 16 inspection sites. The 19.96 mm pin requires
 positive radial clearance at each of the original three bore sections.
 A positive result here covers only those sections.
@@ -1060,6 +1060,20 @@ tilt passed the 5° example criterion, but its −22.859 µm minimum radial
 clearance failed the pin check. Using the frozen source as the candidate
 passed both checks (0° and +16.958 µm). No revised service output was
 available for this comparison.
+
+For the full-depth check, project every triangle onto the plane normal to
+the fixed pin axis and measure the closest point on the projected surface.
+The archived source had +16.958 µm radial clearance and the job 415
+return had −24.078 µm. To test a failure that three slices could miss,
+we added a 2 × 0.5 × 1 mm rectangular tab at world XYZ
+(810.95, 756, −550) mm on a local copy of the source. All three sections
+still reported +16.958 µm and the tilt check passed, but the continuous
+pin envelope intersected the tab by 30.006 µm. This synthetic obstruction
+was never sent to the service. The check assumes a rigid concentric pin
+passing through the entire part.
+
+Run `python -m pytest -q tests/test_isolated_bushing_retest.py` to reproduce
+the between-section control.
 
 ### Local controls at the service triangle counts
 

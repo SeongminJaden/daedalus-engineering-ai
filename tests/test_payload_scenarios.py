@@ -742,3 +742,25 @@ def test_simultaneous_named_stroke_gearboxes_can_fail_after_both_parts_qualify(t
         manifest = json.loads((path/"manifest.json").read_text())["payload_scenario_qualification"]
         assert manifest["scope"]["required_stroke_assembly"]["parts"] == dict(pair)
         assert manifest["required_com_travel"]["baseline_stroke_passes"] and manifest["required_com_travel"]["assembly_passes"]
+
+
+def test_equal_play_stroke_sizing_and_forward_boundary():
+    from projects.manipulator.wall_sizing import select_walls
+    a,b = "j2_shoulder","j3_elbow"
+    opts = dict(upper_walls_m=[.003],forearm_walls_m=[.003],target_kg=20.,limits_nm=[300]*6,
+                stress_limit_pa=30e6,tool_limit_m=.0008,elastic_play_spans=[(a,0.)],
+                elastic_play_limit_m=.0008,wall_undersize_m=[.0001,.0001],waypoints={"extended":[0]*6})
+    config = dict(service_com_travel=["center",.08,0,0],service_payload_range_kg=[10.,25.],min_com_travel_m=.06,
+                  static_drives=[(a,-55.,.82),(b,55.,.82)],motor_standstill_ratings=[(a,5.),(b,5.)],
+                  motor_speed_checks=[(a,2.,110.),(b,2.,110.)],stroke_motor_hold=True,
+                  stroke_gearbox_parts=[(a,"S",55,.82),(b,"E",55,.82)],stroke_part_play=[(a,"S",.001),(b,"E",.001)],
+                  stroke_assembly_parts=[(a,"S"),(b,"E")])
+    r = compare_scenarios([("center",[0,0,0])],**opts,**config,size_common_stroke_play=[.001,a,b])
+    sized = r["selected"]["required_com_travel"]["motor_holding"]["gearbox_assembly"]["common_play_sizing"]
+    assert sized["joints"] == [a,b] and sized["qualified_full_span_rad"] == pytest.approx(.000717041016)
+    for key, passes in (("qualified_full_span_rad", True), ("excluded_full_span_rad", False)):
+        width = sized[key]
+        replay = select_walls(**(opts | dict(target_kg=25.,payload_com_m=(.06,0.,0.),elastic_play_spans=[(a,width),(b,width)])))
+        assert (replay["selected"] is not None) == passes
+    with pytest.raises(ValueError,match="distinct"):
+        compare_scenarios([("center",[0,0,0])],**opts,**config,size_common_stroke_play=[.001,a,a])

@@ -9,6 +9,7 @@ import trimesh
 
 from scripts.measure_bushing_probe_tilt import tilt
 from scripts.measure_workcell_bores import measure
+from scripts.select_clearance_mesh import minimum_radius
 
 
 def assess(path, mesh, tilt_center):
@@ -20,7 +21,8 @@ def assess(path, mesh, tilt_center):
     angles = tilt(mesh, tilt_center)
     if len(angles) != 16 or not np.isfinite(angles).all():
         raise ValueError("Expected 16 finite tilt measurements")
-    return dict(sha256=hashlib.sha256(path.read_bytes()).hexdigest(), triangles=len(mesh.faces),
+    radius = 1000*minimum_radius(mesh.triangles[:, :, [0, 2]] - center)
+    return dict(full_depth_clearance_um=1000*(radius-9.98), sha256=hashlib.sha256(path.read_bytes()).hexdigest(), triangles=len(mesh.faces),
                 max_tilt_deg=float(angles.max()), sites_above_5_deg=int((angles > 5).sum()),
                 minimum_sampled_clearance_um=1000*(min(radii)-9.98))
 
@@ -28,6 +30,7 @@ def assess(path, mesh, tilt_center):
 def compare(directory, candidate):
     context = json.loads((directory/"bushing-web-415-context.json").read_text())
     archived = json.loads((directory/"bushing-web-415-profile-clearance.json").read_text())
+    full_depth = json.loads((directory/"bushing-web-415-full-depth.json").read_text())
     source_path = directory/"isolated-bushing-415-source.glb"
     source_mesh = trimesh.load_scene(source_path, process=False).to_mesh()
     tilt_center = source_mesh.bounds.mean(axis=0)[[0, 2]]
@@ -35,15 +38,18 @@ def compare(directory, candidate):
     if source["sha256"] != context["source"]["sha256"]:
         raise ValueError("Source geometry differs from the archived input")
     baseline = context["isolated"]
-    if baseline["sha256"] != archived["sha256"]["bushing-3-0_glb.low.glb"]:
+    if not all(baseline["sha256"] == r["sha256"]["bushing-3-0_glb.low.glb"] for r in (archived, full_depth)):
         raise ValueError("Archived tilt and clearance measurements refer to different exports")
     result = assess(candidate, trimesh.load_scene(candidate, process=False).to_mesh(), tilt_center)
     original_clearance = archived["results"]["job_415"]["minimum_sampled_clearance_um"]
+    original_full = full_depth["results"]["job_415"]["full_depth_fixed_radial_clearance_um"]
     return dict(reference_job=415, source=source, baseline_sha256=baseline["sha256"],
                 candidate=result, same_bytes_as_job_415=result["sha256"] == baseline["sha256"],
                 change_vs_415=dict(max_tilt_deg=result["max_tilt_deg"]-baseline["maximum_deg"],
+                                   full_depth_clearance_um=result["full_depth_clearance_um"]-original_full,
                                    minimum_sampled_clearance_um=result["minimum_sampled_clearance_um"]-original_clearance),
                 passes=dict(tilt=result["sites_above_5_deg"] == 0,
+                            full_depth_pin_clearance=result["full_depth_clearance_um"] > 0,
                             sampled_pin_clearance=result["minimum_sampled_clearance_um"] > 0))
 
 

@@ -7306,3 +7306,20 @@ With 3/3 mm walls and shoulder full play fixed at 1 mrad, the elbow
 full-play boundary lies between 0.299926758 and 0.299987793 mrad for a
 25 kg upper service load. Forward wall-sizing replays checked both sides.
 [Inverse play sizing](../../core/assembly/README.md#size-one-assembly-gearboxs-allowable-output-play).
+
+### WEB job 415 · inter-section obstruction control
+
+The retest now measures full-depth concentric pin clearance. A synthetic
+tab passed all three section checks at +16.958 µm yet intersected the pin
+by 30.006 µm between sections. The archived export reproduced −24.078 µm
+full-depth clearance. No upload or revised export was involved. The WEB
+dashboard showed 13 New reports without replies and 43 credits.
+[Control and reproduction](pai-2-compression.md#comparing-a-revised-isolated-bushing-with-job-415).
+
+### Robot design · equal play specification for shoulder and elbow
+
+With 3/3 mm walls and the 60 mm stroke, 0.717041 mrad full play on
+each joint supported 25.001356 kg. Increasing both spans to 0.717102 mrad
+reduced capacity to 24.999581 kg. Replaying the rounded 0.7170 mrad
+specification at 25 kg passed the static position and load checks.
+[Common play example](../../core/assembly/README.md#specify-equal-output-play-on-multiple-assembly-joints).
