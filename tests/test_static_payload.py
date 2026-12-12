@@ -455,3 +455,27 @@ def test_joint_rating_rows_retain_governing_signed_torque_and_upgrade_only_holdi
     assert set(j for j,r in requirements.items() if r["required_upgrade_nm"]) == {"j2_shoulder"}
     raised = evaluate(154.)
     assert raised["target_within_static_limits"] and not raised["tcp_bending"]["passes"]
+
+
+def test_static_stock_selection_with_separate_tool_and_payload_matches_individual_replays():
+    from projects.manipulator.arm import Section
+    from projects.manipulator.payload import screen
+    kwargs = dict(tool_mass_kg=.5,tool_com_m=[.05,0,0],payload_com_m=[.08,.04,.02],
+                  waypoints={"primary":[0,.5,-1,.2,.5,.3],"extended":[0]*6,"folded":[0,.7,-1.4,0,.7,0]},
+                  interior_samples=3,tcp_bending_limit=[.1,0,0,.00037],forearm_stress_limit_pa=7e6)
+    limits = [10,154,130,15,66,15]
+    def catalog(walls):
+        return screen(limits,20.,1.1,forearm_walls_m=walls,**kwargs)["static_forearm_gauge_selection"]
+    result = catalog([.0036,.0034,.0035])
+    chosen = result["selected"]
+    assert chosen["wall_m"] == .0035 and chosen["extra_mass_vs_lightest_catalog_kg"] == pytest.approx(.0093834562)
+    for row in result["options"]:
+        separate = screen(limits,20.,1.1,section_overrides={"forearm":Section(.07,.05,row["wall_m"])},**kwargs)["candidate"]
+        assert row["forearm_root_normal_stress"] == separate["forearm_root_normal_stress"]
+        assert row["tcp_bending"] == separate["tcp_bending"]
+        assert bool(row["holding_failures"]) != separate["target_within_static_limits"]
+    assert not result["options"][0]["tcp_bending"]["passes"]
+    assert result["options"][2]["holding_failures"][0]["joint"] == "j2_shoulder"
+    assert catalog([.0034,.0036])["selected"] is None
+    with pytest.raises(ValueError,match="distinct"):
+        catalog([.0035,.0035])

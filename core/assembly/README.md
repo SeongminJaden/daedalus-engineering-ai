@@ -5076,3 +5076,25 @@ Only the shoulder requires an upgrade, by 1.949 N·m. Rerun with
 the 0.5 kg tool. The static TCP displacement remains 373.079 µm,
 above its 370 µm allowance. Output torque adequacy and beam stiffness
 answer different design questions.
+
+#### Resolve the 20 kg tool-point displacement miss by choosing a wall
+
+On the preceding 0.5 kg tool run, retain the 154 N·m shoulder, 1.1 torque
+multiplier, 7 MPa root normal stress limit and 370 µm TCP allowance.
+Supply `--forearm-walls-m .0034 .0035 .0036` to the static payload
+command. It evaluates actual candidate thicknesses with the same outer
+dimensions, two distinct centers of mass, and nine poses.
+
+| Forearm wall | Forearm mass | Peak TCP bending | Peak root stress | Governing decision |
+| --- | ---: | ---: | ---: | --- |
+| 3.4 mm | 340.066 g | 373.079 µm | 6.785 MPa | Exceeds TCP allowance |
+| 3.5 mm | 349.450 g | 369.278 µm | 6.623 MPa | Passes all three checks |
+| 3.6 mm | 358.798 g | 365.693 µm | 6.471 MPa | Shoulder requires 154.00434 N·m |
+
+`static_forearm_gauge_selection.selected` is the lightest passing entry:
+3.5 mm adds **9.383 g** relative to the 3.4 mm catalog entry and leaves
+**0.722 µm** of predicted TCP headroom. The 3.6 mm option improves
+positioning but consumes the last shoulder torque margin. If only 3.4
+and 3.6 mm are available, `selected` is null. This discrete nominal
+calculation concerns static gravity. Manufacturing deviations, elastic
+model error and moving loads require their own assessments.

@@ -88,8 +88,12 @@ Across nine sampled poses and forearm wall thicknesses of 3.4, 3.5 and
 extension with the thinnest wall when the probe was modeled as massless.
 Adding a 0.5 kg tool centered 50 mm along tool +X raised the predicted
 displacement at that pose to 373.08 µm on the 3.4 mm wall, exceeding the
-370 µm limit. At nominal 3.5 mm thickness the prediction was 369.28 µm.
-[Reproduce the loaded probe check](core/assembly/README.md#include-the-probes-own-weight-in-the-static-check).
+370 µm limit. The 3.5 mm wall added 9.38 g and reduced displacement
+to 369.28 µm. With a 154 N·m shoulder and a 1.1 torque multiplier, this
+was the only one of the three wall thicknesses to satisfy the displacement,
+7 MPa root stress and holding torque limits. The 3.6 mm wall required
+154.0043 N·m of shoulder output rating.
+[Reproduce the three-thickness comparison](core/assembly/README.md#resolve-the-20-kg-tool-point-displacement-miss-by-choosing-a-wall).
 
 [Project website](https://SeongminJaden.github.io/daedalus-engineering-ai/) · [한국어 소개](KR.md) · [Physical AI development plan](docs/physical_ai/README.md)
 

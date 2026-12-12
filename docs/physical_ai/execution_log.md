@@ -8249,3 +8249,18 @@ displacement still exceeded its allowance by 3.079 µm.
 
 The WEB dashboard showed 13 New reports without replies and 43 credits.
 No new optimization was submitted.
+
+### 2026-12-12 · Select actual forearm stock for the loaded probe
+
+Only the 3.5 mm wall satisfied the 370 µm TCP bending allowance, 7 MPa
+root normal stress limit and six supplied joint holding ratings across
+nine poses. Its mass increment over 3.4 mm was 9.383 g. The 3.4 mm wall
+exceeded the bending allowance by 3.079 µm. The 3.6 mm wall required
+154.00434 N·m of shoulder rating against 154 N·m supplied. An independent
+forward replay reproduced mass, peak displacement, peak stress and shoulder
+demand for all three walls. These closely spaced limits describe the
+nominal static model.
+[Selection example](../../core/assembly/README.md#resolve-the-20-kg-tool-point-displacement-miss-by-choosing-a-wall).
+
+The WEB dashboard showed 13 New reports without replies and 43 credits.
+No additional service job was submitted.
