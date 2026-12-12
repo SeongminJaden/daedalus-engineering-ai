@@ -3749,3 +3749,22 @@ qualifies. The missing rating on C is recorded as null. When no output
 ratings are supplied on an axis, its original motor-only verdicts apply.
 The output comparison uses the factored joint torque directly; no gearbox
 ratio or transfer factor is applied a second time.
+
+#### Compare gearbox backlash in the loaded stroke
+
+For the 60 mm shoulder stroke, compare two 54.5:1 parts, both with blocked
+factor 0.82. Add `--stroke-part-play-rad j2_shoulder A .002` and
+`--stroke-part-play-rad j2_shoulder B .001`. These values specify the
+**full output flank-to-flank span in radians**. Each replay replaces only
+the candidate joint's play; every other modeled joint retains its supplied
+span. The replay uses the original link geometry, gravity deflection,
+0.8 mm shared position limit, poses and wall tolerance endpoints.
+
+Part A (2 mrad) covers payloads up to **11.203214 kg** throughout the
+stroke. Part B (1 mrad) covers up to **28.524243 kg**. Both satisfy the
+motor checks, but only B covers the required 10–25 kg range. The
+`service_with_part_play` entry identifies the limiting center, pose and
+wall endpoint. Once this check is requested on an axis, missing part play
+is unknown and cannot qualify. These are independent, one-part-at-a-time
+substitutions. Structural, motor and optional gearbox output rating limits
+keep their previous meanings.

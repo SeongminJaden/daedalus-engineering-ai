@@ -279,11 +279,15 @@ def _hull_dimension(points):
     return 1
 
 
-def _travel_endpoint(stock, options, origin, delta, fraction):
-    center = [x+fraction*d for x,d in zip(origin,delta)]
+def _stock_at_center(stock, options, center):
     report = select_walls(**(options | {"upper_walls_m":[stock["upper_wall_m"]],
                           "forearm_walls_m":[stock["forearm_wall_m"]]}), payload_com_m=center)
-    candidate = report["candidates"][0]
+    return report["candidates"][0]
+
+
+def _travel_endpoint(stock, options, origin, delta, fraction):
+    center = [x+fraction*d for x,d in zip(origin,delta)]
+    candidate = _stock_at_center(stock, options, center)
     return dict(fraction=fraction, center_tool_m=center,
                 interval=candidate["wall_endpoint_elastic_play_payload_interval"],
                 covered=candidate["service_payload_range"]["passes"])
@@ -301,7 +305,7 @@ def _stroke_drive_choice(joint, ratio, factor, required, ratings, speeds, holdin
                 speed_spare_rad_s=None if speed is None else speeds[joint]["motor_limit_rad_s"]-speed)
 
 
-def _stroke_motor_screen(stock, options, start, end, drives, ratings, speeds, catalogs, parts, part_ratings, holding_headroom, speed_headroom):
+def _stroke_motor_screen(stock, options, start, end, drives, ratings, speeds, catalogs, parts, part_ratings, part_play, holding_headroom, speed_headroom):
     low, high = options["service_payload_range_kg"]
     gauges = dict(upper_walls_m=[stock["upper_wall_m"]], forearm_walls_m=[stock["forearm_wall_m"]])
     cases = {}
@@ -342,7 +346,21 @@ def _stroke_motor_screen(stock, options, start, end, drives, ratings, speeds, ca
             choice["output_holding_passes"] = None if rating is None else required <= rating
             if check_output:
                 choice["passes"] = choice["motor_passes"] and choice["output_holding_passes"] is True
+            if joint in part_play:
+                width = part_play[joint].get(choice["part"])
+                choice["output_full_play_rad"] = width
+                choice["service_with_part_play"] = None
+                if width is not None:
+                    spans = dict(options["elastic_play_spans"])
+                    spans[joint] = width
+                    adjusted = options | {"elastic_play_spans":list(spans.items())}
+                    centers = {"stroke_start":start, "stroke_end":end}
+                    intervals = {name:_stock_at_center(stock, adjusted, center)["wall_endpoint_elastic_play_payload_interval"]
+                                 for name,center in centers.items()}
+                    choice["service_with_part_play"] = _common_service_interval(intervals, centers, [low,high])
+                choice["passes"] &= width is not None and choice["service_with_part_play"]["requested_covered"]
         motors["joints"][joint]["stroke_gearbox_parts"] = dict(candidates=choices, output_holding_check_requested=check_output,
+                output_play_check_requested=joint in part_play,
                 viable_parts=[c["part"] for c in choices if c["passes"]], required_output_nm=output["required_nm"],
                 holding_witness=output["governing_witness"],
                 required_headroom=dict(holding=holding_headroom, speed=speed_headroom))
@@ -380,7 +398,7 @@ def compare_scenarios(scenarios, *, export_directory=None, static_drives=None, m
                       motor_speed_checks=None, report_signed_drive_torques=False, shared_reduction_joints=None,
                       shared_reduction_candidates=None, catalog_holding_headroom=0., catalog_speed_headroom=0.,
                       catalog_backlash=None, catalog_backlash_limit_m=None, catalog_backlash_tcp_m=None,
-                      catalog_backlash_orientation_limit_rad=None, catalog_backlash_pointing=None, service_com_segment=None, service_com_hull=None, service_com_travel=None, compare_com_travel=False, min_com_travel_m=None, stroke_motor_hold=False, stroke_ratio_candidates=None, stroke_gearbox_parts=None, stroke_part_output_ratings=None, **options):
+                      catalog_backlash_orientation_limit_rad=None, catalog_backlash_pointing=None, service_com_segment=None, service_com_hull=None, service_com_travel=None, compare_com_travel=False, min_com_travel_m=None, stroke_motor_hold=False, stroke_ratio_candidates=None, stroke_gearbox_parts=None, stroke_part_output_ratings=None, stroke_part_play=None, **options):
     """Select one common geometry for a sequence of (name, tool-local XYZ) load cases."""
     if not 1 <= len(scenarios) <= 8:
         raise ValueError("Specify 1 to 8 named payload CoM scenarios")
@@ -413,6 +431,13 @@ def compare_scenarios(scenarios, *, export_directory=None, static_drives=None, m
                 or not math.isfinite(rating) or rating <= 0):
             raise ValueError("Stroke output rating requires a known joint/part, one finite positive rating in N m")
         part_ratings.setdefault(joint,{})[name] = rating
+    part_play = {}
+    for joint, name, value in stroke_part_play or ():
+        width = float(value)
+        if (name not in parts.get(joint,{}) or name in part_play.get(joint,{})
+                or not 0 <= width <= math.tau):
+            raise ValueError("Stroke part play requires a known joint/part and one full span in [0, 2π] radians")
+        part_play.setdefault(joint,{})[name] = width
     if shared_reduction_joints is not None and (len(shared_reduction_joints) < 2
             or len(set(shared_reduction_joints)) != len(shared_reduction_joints)
             or any(j not in ratings or j not in speeds for j in shared_reduction_joints)):
@@ -589,7 +614,7 @@ def compare_scenarios(scenarios, *, export_directory=None, static_drives=None, m
             gate["passes"] = gate["origin_covered"] and endpoint["covered"]
             if stroke_motor_hold:
                 gate["motor_holding"] = _stroke_motor_screen(stock, options, centers[origin_name],
-                                                            endpoint["center_tool_m"], drives, ratings, speeds, stroke_catalogs, parts, part_ratings,
+                                                            endpoint["center_tool_m"], drives, ratings, speeds, stroke_catalogs, parts, part_ratings, part_play,
                                                             catalog_holding_headroom, catalog_speed_headroom)
                 gate["passes"] &= gate["motor_holding"]["passes"]
         common = [stock for stock in common if stock["required_com_travel"]["passes"]]
@@ -682,6 +707,8 @@ def parse_scenario_arguments(args):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     add_scenario_arguments(parser)
+    parser.add_argument("--stroke-part-play-rad", dest="stroke_part_play", action="append", nargs=3,
+                        metavar=("JOINT","PART","FULL_SPAN_RAD"), help="Replay the mandatory service stroke with this part's centered full output play")
     parser.add_argument("--stroke-part-output-rating-nm", dest="stroke_part_output_ratings", action="append", nargs=3,
                         metavar=("JOINT","PART","NM"), help="Available symmetric static gearbox output torque for a named part")
     parser.add_argument("--stroke-gearbox-part", dest="stroke_gearbox_parts", action="append", nargs=4,

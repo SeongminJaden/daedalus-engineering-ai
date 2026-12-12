@@ -1925,3 +1925,32 @@ an unrecognized foreground measurement would require a different test.
 
 Append `--occlusion` to the identity replay for the
 [mask endpoints and surviving hypotheses](workcell-web-400-tray-occlusion.json).
+
+### A valid foreground return can select the wrong tray
+
+The missing-strip control treated a covered region as unknown. Here a
+single opaque strip returns valid depth above the 720 mm cutoff across
+its projected width, so the matcher interprets those pixels as bench.
+The 700 mm floor, local bushing estimates, 5 mm pitch and 260-ray
+scanline are unchanged. We enumerated all 33,930 nonempty contiguous
+strips at each tray position. Strips wholly over an already occupied
+region are included. Each mesh produced the following counts.
+
+| Actual tray | Unique correct | Unique wrong | No match | Shortest wrong assignment |
+| --- | ---: | ---: | ---: | --- |
+| 0 | 12,880 | 320 | 20,730 | 54 rays (270 mm), assigned tray 1 |
+| 1 | 23,005 | 0 | 10,925 | None |
+| 2 | 33,153 | 0 | 777 | None |
+| 3 | 20,706 | 408 | 12,816 | 53 rays (265 mm), assigned tray 2 |
+
+On tray 3, making rays 203 through 255 (zero-based, inclusive) return
+foreground extended the apparent bench edge. Tray 2 became the sole
+match, displacing the inferred camera position by 270 mm. Both shortest
+wrong assignments were replayed directly. The counts describe the
+enumerated strips, not a probability distribution over factory occluders.
+The original geometry and the export showed the same failure. It belongs
+to the single-scanline estimator in this scene. Local landmarks remain
+visible in the model.
+
+Append `--foreground` to the identity replay for the
+[counts and directly checked witnesses](workcell-web-400-tray-foreground.json).

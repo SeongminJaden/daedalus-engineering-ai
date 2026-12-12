@@ -7239,3 +7239,21 @@ including the configured margin. Three illustrative parts with equal
 reduction and transfer factor respectively failed at 210 N·m, passed at
 220 N·m, or remained unverified without an output rating.
 [Output-rating example](../../core/assembly/README.md#check-gearbox-output-holding-torque-across-the-stroke).
+
+### WEB job 400 · an occluder producing valid depth
+
+An unrecognized foreground strip could uniquely select an incorrect
+neighbor on either outer tray. The shortest example covered 53 rays and
+shifted the inferred pose by 270 mm. Source and export agreed across all
+33,930 strips per view. This estimator control did not establish a new
+compression defect. The WEB dashboard showed 13 New reports without
+replies and 43 credits.
+[False assignments and negative controls](pai-2-compression.md#a-valid-foreground-return-can-select-the-wrong-tray).
+
+### Robot design · part-specific output backlash and link deflection
+
+Two illustrative 54.5:1 shoulder gearboxes passed the motor checks. With
+2 mrad full output play the static service payload limit over a 60 mm
+stroke was 11.203214 kg. With 1 mrad it was 28.524243 kg. The position
+budget includes link deflection and holds all other joint spans fixed.
+[Loaded stroke example](../../core/assembly/README.md#compare-gearbox-backlash-in-the-loaded-stroke).

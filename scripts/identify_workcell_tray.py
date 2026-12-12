@@ -76,7 +76,38 @@ def occlusion_bounds(positions, offsets, observed, left, right, pitch, true_tray
     return alternatives
 
 
-def replay(geometry, evidence, *, background=False, infer_cutoff=False, occlusion=False):
+def foreground_strips(positions, offsets, observed, left, right, pitch, true_tray):
+    """Enumerate every contiguous foreground strip using prefix mismatch counts."""
+    starts, ends = np.triu_indices(len(offsets))
+    scores = []
+    for pos in positions:
+        x = pos[0] + offsets
+        inside = (left < x) & (x < right)
+        valid = np.minimum(abs(x-left), abs(right-x)) > pitch/2
+        before = valid & (observed != inside)
+        after = valid & ~inside
+        diff = np.r_[0, np.cumsum(after.astype(int)-before.astype(int))]
+        scores.append(before.sum() + diff[ends+1] - diff[starts])
+    fits = np.array(scores) == 0
+    count = fits.sum(axis=0)
+    wrong = (count == 1) & ~fits[true_tray]
+    witness = None
+    if np.any(wrong):
+        candidates = np.flatnonzero(wrong)
+        k = candidates[np.argmin((ends-starts)[candidates])]
+        a, b = int(starts[k]), int(ends[k])
+        modified = observed.copy()
+        modified[a:b+1] = True
+        ids = match(positions, offsets, modified, left, right, pitch)
+        if len(ids) != 1 or ids[0] == true_tray:
+            raise ValueError("False identity witness failed direct replay")
+        witness = dict(first_ray=a, last_ray=b, rays=b-a+1, assigned=ids[0])
+    return dict(strips=len(starts), unique_correct=int(((count == 1) & fits[true_tray]).sum()),
+                unique_wrong=int(wrong.sum()), ambiguous=int((count > 1).sum()),
+                rejected=int((count == 0).sum()), shortest_wrong=witness)
+
+
+def replay(geometry, evidence, *, background=False, infer_cutoff=False, occlusion=False, foreground=False):
     hashes = json.loads((evidence / "workcell-web-400-ring-alignment.json").read_text())["sha256"]
     centers = np.array([[x, -.62] for x in (.06, .33, .60, .87)])
     pitch = .005
@@ -93,6 +124,12 @@ def replay(geometry, evidence, *, background=False, infer_cutoff=False, occlusio
             camera = center + np.array([.0073, -.0057])
             local = detect(parts, camera).mean(axis=0)
             positions = centers - local
+            if foreground:
+                depth = silhouette(parts, camera[0]+offsets, camera[1], heights=True)
+                observed = np.maximum(depth, .700) > .720
+                rows.append(dict(mesh=name, true_tray=index, **foreground_strips(
+                    positions, offsets, observed, left, right, pitch, index)))
+                continue
             if occlusion:
                 depth = silhouette(parts, camera[0]+offsets, camera[1], heights=True)
                 observed = np.maximum(depth, .700) > .720
@@ -146,8 +183,9 @@ if __name__ == "__main__":
     parser.add_argument("geometry", type=Path)
     parser.add_argument("evidence", type=Path)
     modes = parser.add_mutually_exclusive_group()
+    modes.add_argument("--foreground", action="store_true", help="Replay every opaque foreground strip on the wide scanline")
     modes.add_argument("--occlusion", action="store_true", help="Bound identity ambiguity from a single missing scanline strip")
     modes.add_argument("--infer-cutoff", action="store_true", help="Fit an unknown separating height for each camera hypothesis")
     modes.add_argument("--background", action="store_true", help="Compare validity and height segmentation against two background planes")
     args = parser.parse_args()
-    print(json.dumps(replay(args.geometry, args.evidence, background=args.background, infer_cutoff=args.infer_cutoff, occlusion=args.occlusion), indent=2, allow_nan=False))
+    print(json.dumps(replay(args.geometry, args.evidence, background=args.background, infer_cutoff=args.infer_cutoff, occlusion=args.occlusion, foreground=args.foreground), indent=2, allow_nan=False))

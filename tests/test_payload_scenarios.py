@@ -676,6 +676,18 @@ def test_stroke_ratio_catalog_replays_working_ratio_and_speed_boundary():
     assert c["motor_passes"] and c["output_holding_passes"] is None and not c["passes"]
     with pytest.raises(ValueError,match="known joint/part"):
         compare_scenarios([("center",[0,0,0])],**(output_opts | {"stroke_part_output_ratings":[(joint,"unknown",220.)]}))
+    play_opts = part_opts | {"stroke_gearbox_parts":[(joint,n,54.5,.82) for n in ("A","B","C")],
+                             "stroke_part_play":[(joint,"A",.002),(joint,"B",.001)]}
+    result = compare_scenarios([("center",[0,0,0])],**play_opts)
+    part_check = result["candidates"][0]["required_com_travel"]["motor_holding"]["joints"][joint]["stroke_gearbox_parts"]
+    assert part_check["viable_parts"] == ["B"] and part_check["output_play_check_requested"]
+    a,b,c = part_check["candidates"]
+    assert a["motor_passes"] and a["service_with_part_play"]["max_payload_kg"] == pytest.approx(11.20321431)
+    assert b["service_with_part_play"]["max_payload_kg"] == pytest.approx(28.52424310)
+    assert b["service_with_part_play"]["upper_witness"]["scenario"] == "stroke_end"
+    assert c["motor_passes"] and c["service_with_part_play"] is None and not c["passes"]
+    with pytest.raises(ValueError,match="full span"):
+        compare_scenarios([("center",[0,0,0])],**(play_opts | {"stroke_part_play":[(joint,"A",-0.1)]}))
     with pytest.raises(ValueError,match="Duplicate"):
         compare_scenarios([("center",[0,0,0])],**(part_opts | {"stroke_gearbox_parts":[(joint,"A",54,.78)]*2}))
     accepted = run(55.)["selected"]
