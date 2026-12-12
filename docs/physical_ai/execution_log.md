@@ -8000,3 +8000,17 @@ The continuous signed extrema and normals are now reproducible from the
 archived meshes. A translated square with known extrema verified the
 calculation. The dashboard showed 13 New reports, no replies and 43 credits.
 [Roller height calculations](pai-2-compression.md#equal-roller-rotation-from-the-archived-pose).
+
+### 2026-12-12 · three-pose output ratings for the 20 kg target
+
+With 10% reserve, reaching 20 kg with the 3 mm forearm required minimum
+shoulder, elbow and wrist-pitch output ratings of 181.717616, 129.073160
+and 65.621391 N·m respectively (rounded). The folded pose governed wrist
+pitch and full extension governed the other two upgrades. Replaying
+182, 130 and 66 N·m with the other three original ratings admitted
+20.031770 kg across these poses. Twenty-six focused tests passed.
+[Three-pose design comparison](../../core/assembly/README.md#size-output-ratings-for-20-kg-at-every-named-pose).
+
+The WEB guide and dashboard were checked. All 13 reports remained New with
+no replies and 43 credits remaining. The README evidence table now links
+the shared-orientation height-step measurements to the 24-roller figure.

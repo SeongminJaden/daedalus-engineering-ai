@@ -491,3 +491,27 @@ def test_disjoint_pose_payload_intervals_expose_both_conflicting_witnesses():
     assert not result["feasible"] and result["minimum_kg"] is result["maximum_kg"] is None
     assert result["lower_witnesses"] == [dict(pose="B",joint="a")]
     assert result["upper_witnesses"] == [dict(pose="A",joint="b")]
+
+
+def test_common_ratings_replay_for_requested_mass_and_witness_poses():
+    import math
+    joint = "j3_elbow"
+    def evaluate(limits):
+        return startup_torque([0,.5,-1,.2,.5,.3], joint, 4., payload_kg=20.,payload_com_m=[.08,.04,.02],
+                              section_overrides={"forearm":Section(.07,.05,.003)}, speed_range_rad_s=[-2.,1.],
+                              acceleration_range_rad_s2=[-4.,4.], limits_nm=limits,rating_reserve=.1,
+                              additional_poses={"extended":[0]*6,"folded":[0,.7,-1.4,0,.7,0]})["candidate"]
+    original = evaluate([10,145,110,15,65,15])
+    sizing = original["common_pose_output_rating_sizing"]
+    assert sizing["joints_requiring_upgrade"] == ["j2_shoulder","j3_elbow","j5_wrist_pitch"]
+    rows = sizing["joints"]
+    assert {corner["pose"] for corner in rows["j5_wrist_pitch"]["governing_corners"]} == {"folded"}
+    assert rows["j2_shoulder"]["minimum_output_rating_nm"] == pytest.approx(181.717615699)
+    ratings = [row["minimum_output_rating_nm"] for row in rows.values()]
+    rerun = evaluate(ratings)
+    assert rerun["common_pose_payload_interval"]["requested_mass_passes"]
+    assert not rerun["common_pose_output_rating_sizing"]["joints_requiring_upgrade"]
+    ratings[4] = math.nextafter(ratings[4],0.)
+    below = evaluate(ratings)
+    assert not below["common_pose_payload_interval"]["requested_mass_passes"]
+    assert below["common_pose_output_rating_sizing"]["joints_requiring_upgrade"] == ["j5_wrist_pitch"]

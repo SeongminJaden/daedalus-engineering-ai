@@ -173,6 +173,18 @@ def _common_pose_capacity(intervals, requested):
     return common
 
 
+def _common_output_ratings(rectangles, names, current_ratings):
+    rows = {}
+    for joint, current in zip(names, current_ratings, strict=True):
+        cases = {pose:rectangle["joints"][joint] for pose,rectangle in rectangles.items()}
+        required = max(case["minimum_output_rating_nm"] for case in cases.values())
+        rows[joint] = dict(minimum_output_rating_nm=required, current_output_rating_nm=float(current),
+                           required_upgrade_nm=max(0., required-float(current)),
+                           governing_corners=[dict(pose=pose, **witness) for pose,case in cases.items()
+                               if case["minimum_output_rating_nm"] == required for witness in case["governing_corners"]])
+    return dict(joints=rows, joints_requiring_upgrade=[joint for joint,row in rows.items() if row["required_upgrade_nm"] > 0])
+
+
 def _single_limit_upgrade(requirements, current):
     """Smallest upward change among ratios already meeting the other constraint."""
     if not requirements:
@@ -445,11 +457,13 @@ def startup_torque(pose_rad, joint, acceleration_rad_s2, *, payload_kg=0., paylo
     def evaluate_design(design):
         result = evaluate(design, q)
         if poses is not None:
-            intervals = {"primary":result["output_motion_rectangle"]["payload_interval"]}
+            rectangles = {"primary":result["output_motion_rectangle"]}
             for name, angles in poses.items():
                 if name != "primary":
-                    intervals[name] = evaluate(design, np.asarray(angles))["output_motion_rectangle"]["payload_interval"]
+                    rectangles[name] = evaluate(design, np.asarray(angles))["output_motion_rectangle"]
+            intervals = {pose:rectangle["payload_interval"] for pose,rectangle in rectangles.items()}
             result["common_pose_payload_interval"] = _common_pose_capacity(intervals, payload_kg)
+            result["common_pose_output_rating_sizing"] = _common_output_ratings(rectangles, names, ratings)
         return result
 
     baseline = evaluate_design(arm)

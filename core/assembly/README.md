@@ -4722,3 +4722,22 @@ speed and +4 rad/s². The 20 kg request fails. The section-specific
 pose, joint, speed and acceleration. Each named pose covers its continuous
 speed and acceleration rectangle. Configurations between poses have not
 been evaluated.
+
+#### Size output ratings for 20 kg at every named pose
+
+The preceding command also returns `candidate.common_pose_output_rating_sizing`.
+For the 3 mm forearm, each joint rating must accommodate the largest absolute
+demand over the three specified configurations and the full speed and
+acceleration rectangle at each. The 10% reserve is included.
+
+| Output | Existing N·m | Minimum N·m (rounded) | Governing pose |
+| --- | ---: | ---: | --- |
+| Shoulder | 145 | 181.717616 | Extended, elbow at 0 rad/s and +4 rad/s² |
+| Elbow | 110 | 129.073160 | Extended, +4 rad/s² across the speed range |
+| Wrist pitch | 65 | 65.621391 | Folded, elbow at −2 rad/s and +4 rad/s² |
+
+The base yaw, wrist roll and tool roll already meet their output requirements.
+Replay with `--limits-nm 10 182 130 15 66 15`. The 20 kg request now passes
+at all three poses. The wrist-pitch upgrade comes from the folded pose;
+checking the extended pose alone would miss it. The report retains full
+precision for threshold replays and lists all governing corner witnesses.
