@@ -327,6 +327,25 @@ denotes a computed gap within 0.0000001 mm of zero. The left panel
 retains the small positive source gap above roller 20. Rebuild with
 `uv run scripts/plot_platen_contact.py docs/physical_ai/workcell-web-400-rotated-platen.json docs/physical_ai/workcell-web-400-platen-contact.svg`.
 
+The source panel can be reproduced from a clean checkout without the
+service export. From the repository root run:
+
+```python
+import json
+from pathlib import Path
+from scripts.measure_rotated_platen import measure
+
+data = Path("docs/physical_ai")
+axes = json.loads((data / "workcell-web-400-roller-width.json").read_text())["axes_xy_m"]
+record = json.loads((data / "workcell-web-400-rotated-platen.json").read_text())
+source = measure(data / "complex-workcell-001.glb", axes, record["normal_xy"])
+print(source["gaps_mm"])
+```
+
+This gives zero clearance at rollers 19 and 21, and 0.000035744 mm at
+roller 20. The paired WEB calculation uses the archived decoded GLB whose
+digest is stored in the same contact record.
+
 ### Roller axle sections in WEB job 400
 
 The conveyor source has 24 rollers and 48 cylindrical pins joining their

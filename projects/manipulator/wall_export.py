@@ -16,7 +16,7 @@ from geometry.cad_export.assembly import export_assembly_step
 from geometry.cad_export.hollow_rect import export_step, import_step
 from geometry.cad_export.kernel import require_kernel
 from physics.dynamics.inertia import hollow_rect_inertia, link_inertia
-from .arm import build_arm, joint_segment_samples, starting_sections
+from .arm import Section, build_arm, joint_segment_samples, starting_sections
 from .stock_clearance import StockClearanceRejected, assess_clearance, stock_clearance
 
 
@@ -73,6 +73,60 @@ def _check_tube_dimensions(name, part, density, measured):
             raise ValueError(f"{name} measured {field} differs from the specified hollow stock")
 
 
+def _check_tool_kinematics(urdf, arm, poses):
+    """Compare the exported serial chain against the design's tool frame."""
+    from scipy.spatial.transform import Rotation
+
+    def vector(node, attribute):
+        if node is None or attribute not in node.attrib:
+            raise ValueError(f"Missing URDF {attribute} vector")
+        values = np.asarray([float(v) for v in node.get(attribute).split()])
+        if values.shape != (3,) or not np.isfinite(values).all():
+            raise ValueError(f"Invalid URDF {attribute} vector")
+        return values
+
+    chain = []
+    parent = "base"
+    joints = list(arm.ordered_joints())
+    for name, child, kind in [(j.name,j.child,"revolute") for j in joints] + [("tool_fixed","tool","fixed")]:
+        entries = urdf.findall(f"./joint[@name='{name}']")
+        if len(entries) != 1:
+            raise ValueError(f"Expected one URDF joint {name}")
+        joint = entries[0]
+        if (joint.get("type") != kind or joint.find("parent") is None or joint.find("child") is None or
+                joint.find("parent").get("link") != parent or joint.find("child").get("link") != child):
+            raise ValueError(f"URDF chain differs at {name}")
+        origin = joint.find("origin")
+        rotation = Rotation.from_euler("xyz", vector(origin, "rpy"))
+        axis = None if kind == "fixed" else vector(joint.find("axis"), "xyz")
+        if axis is not None and not math.isclose(float(np.linalg.norm(axis)), 1., abs_tol=1e-12):
+            raise ValueError(f"Invalid URDF rotation axis at {name}")
+        chain.append((vector(origin, "xyz"), rotation, axis))
+        parent = child
+    if not poses:
+        raise ValueError("Expected qualification poses for URDF tool audit")
+    errors = {}
+    for name, q in poses.items():
+        if len(q) != arm.dof or not np.isfinite(q).all() or not arm.within_limits(q, tol=0):
+            raise ValueError(f"Invalid qualification angles at {name}")
+        position, orientation = np.zeros(3), Rotation.identity()
+        for i,(offset, rotation, axis) in enumerate(chain):
+            position += orientation.apply(offset)
+            orientation = orientation * rotation
+            if axis is not None:
+                orientation = orientation * Rotation.from_rotvec(axis*q[i])
+        reference = forward_kinematics(arm, q).tool
+        errors[name] = (float(np.linalg.norm(position-reference[:3,3])),
+                        float((orientation.inv()*Rotation.from_matrix(reference[:3,:3])).magnitude()))
+    pos_pose = max(errors, key=lambda name:errors[name][0])
+    rot_pose = max(errors, key=lambda name:errors[name][1])
+    peak_m, peak_rad = errors[pos_pose][0], errors[rot_pose][1]
+    if peak_m > 1e-9 or peak_rad > 1e-9:
+        raise ValueError(f"URDF tool kinematics mismatch: {peak_m:g} m at {pos_pose}, {peak_rad:g} rad at {rot_pose}")
+    return dict(pose_count=len(poses), max_position_error_m=peak_m, position_witness=pos_pose,
+                max_orientation_error_rad=peak_rad, orientation_witness=rot_pose)
+
+
 def audit_stock_inertia(directory):
     """Re-read both tube STEP files and URDF, checking the declared nominal stock."""
     bundle = Path(directory)
@@ -100,13 +154,17 @@ def audit_stock_inertia(directory):
         measured = _check_mass_properties(bundle / part["file"], inertials[0], density, kernel)
         _check_tube_dimensions(name, part, density, measured)
         verified[name] = dict(wall_m=part["wall_m"], **measured)
+    report = dict(parts=verified, density_kg_m3=density)
     if "motion_gauge_qualification" in manifest:
         selected = manifest["motion_gauge_qualification"]["gauge"]
         forearm = verified["forearm"]
         if (not selected["eligible"] or selected["wall_m"] != forearm["wall_m"]
                 or not math.isclose(selected["forearm_mass_kg"], forearm["mass_kg"], rel_tol=1e-8)):
             raise ValueError("Selected forearm gauge differs from the audited stock")
-    return dict(parts=verified, density_kg_m3=density)
+        sections = {name:Section(**dims) for name,dims in manifest["nominal_sections_m"].items()}
+        report["tool_kinematics"] = _check_tool_kinematics(
+            urdf, build_arm(sections), manifest["motion_gauge_qualification"]["poses_rad"])
+    return report
 
 
 def _posed_step(bundle, arm, q, density, kernel):
@@ -277,6 +335,7 @@ def export_selected(selected, directory, *, pose_rad=None, qualification=None, m
             manifest["nominal_sections_m"] = {name:asdict(section) for name,section in sections.items()}
         if "motion_gauge_qualification" in selected:
             manifest["motion_gauge_qualification"] = selected["motion_gauge_qualification"]
+            manifest["tool_kinematics"] = _check_tool_kinematics(urdf, arm, selected["motion_gauge_qualification"]["poses_rad"])
         if paired is not None:
             manifest["paired_structural_qualification"] = paired
         if scenarios is not None:

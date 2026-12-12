@@ -4872,3 +4872,21 @@ and inertia against the URDF and hollow-stock dimensions. In the
 STEP integration returns the same mass to twelve decimal places. Use STEP
 for hollow stock geometry. The URDF uses envelope boxes for visualization
 and collision and the hollow-link properties for dynamics.
+
+#### Verify the exported URDF tool frame
+
+The selected-gauge export checks its URDF at every pose used for torque
+and structural qualification before publishing. Running the preceding
+`wall_export` audit repeats the check from the files on disk. It reads
+the parent and child links, origin XYZ and roll/pitch/yaw, revolute axis
+and fixed tool transform from the URDF. It calculates tool position and
+orientation and compares them with the nominal design's forward kinematics.
+A position error above 1 nm or an orientation error above 10⁻⁹ rad rejects
+the bundle. These numerical tolerances govern file consistency.
+
+In the nine-pose 3.5 mm example, the largest position difference was
+1.24 × 10⁻¹⁶ m at the first quarter of the primary-to-extended segment.
+The largest orientation difference was 2.65 × 10⁻¹⁶ rad at the folded
+pose. The `tool_kinematics` record includes both maxima and their pose
+names. This comparison concerns the rigid tool frame at the specified
+angles. Physical calibration and elastic deflection are separate measurements.

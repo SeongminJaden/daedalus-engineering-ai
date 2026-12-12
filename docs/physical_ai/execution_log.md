@@ -8109,3 +8109,20 @@ gauge record. [Export and audit commands](../../core/assembly/README.md#export-t
 
 The WEB guide and issue dashboard were checked. All 13 reports remained
 New without replies. No new job was submitted and the balance was 43 credits.
+
+### 2026-12-12 · exported tool frame at the nine qualification poses
+
+A readback of the saved 3.5 mm design bundle reproduced tool position to
+1.25 × 10⁻¹⁶ m and orientation to 2.65 × 10⁻¹⁶ rad across all nine poses.
+Independent URDF-chain composition identified the quarter-segment and
+folded poses as the respective witnesses. The export and startup suites
+passed 57 tests, including rejection of altered elbow and tool origins.
+These errors measure numerical agreement between file and design.
+[Export procedure and kinematic audit](../../core/assembly/README.md#export-the-qualifying-nominal-arm).
+
+The source panel of the WEB platen map was reproduced directly from the
+published synthetic GLB, axis list and support normal. The center roller
+gap was 0.000035744 mm, with zero gaps on the two outer rollers. The
+[public source replay](pai-2-compression.md#which-rollers-support-a-platen-at-the-maximum-drop-orientation)
+requires no service submission. The dashboard showed 13 New reports
+without replies and 43 credits.

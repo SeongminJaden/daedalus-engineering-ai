@@ -658,6 +658,19 @@ def test_selected_gauge_exports_nominal_stock_after_qualification(tmp_path):
     assert measured["mass_kg"] == pytest.approx(selected["forearm_mass_kg"],rel=1e-10)
     mass = ET.parse(dest/"arm.urdf").find("./link[@name='forearm']/inertial/mass")
     assert float(mass.get("value")) == pytest.approx(measured["mass_kg"],rel=1e-10)
+    kinematics = audit_stock_inertia(dest)["tool_kinematics"]
+    assert kinematics == manifest["tool_kinematics"]
+    assert kinematics["pose_count"] == 9 and kinematics["max_position_error_m"] < 1e-12
+    assert kinematics["max_orientation_error_rad"] < 1e-12
+    urdf_path = dest/"arm.urdf"
+    original = urdf_path.read_bytes()
+    for joint, field, vector in (("j3_elbow","xyz","0.1 0 0"), ("tool_fixed","rpy","0 0 .001")):
+        altered = ET.fromstring(original)
+        altered.find(f"./joint[@name='{joint}']/origin").set(field,vector)
+        ET.ElementTree(altered).write(urdf_path)
+        with pytest.raises(ValueError, match="URDF tool kinematics mismatch"):
+            audit_stock_inertia(dest)
+    urdf_path.write_bytes(original)
     manifest["motion_gauge_qualification"]["gauge"]["wall_m"] = .003
     (dest/"manifest.json").write_text(json.dumps(manifest))
     with pytest.raises(ValueError,match="audited stock"):
