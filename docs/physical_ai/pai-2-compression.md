@@ -1601,3 +1601,30 @@ Run `python -m scripts.check_workcell_midpoint artifacts/beta/complex-workcell-0
 The [36-site record](workcell-web-400-midpoint.json) includes the command
 shifts and both mesh margins. Explicit 3D line-plane intersections at
 the extreme transverse offsets reproduced the worst-face errors.
+
+### Reference selection with both end faces constrained
+
+The previous midpoint experiment kept each tray's original reference
+direction. Here each of its nine measured ring normals is a candidate.
+For each reference–target pair, the commanded centerline crosses the CAD
+axis at mid-depth. We retain the 80 µm end-face allowance, 25 µm transverse
+error and +10 µm pin OD. First maximize the number of passing targets,
+then maximize the smallest signed slack across both meshes and the face
+limit over all nine targets.
+
+| Tray | Selected reference index | Passing targets | Previous reference result |
+| --- | ---: | ---: | ---: |
+| 0 | 0 | 9/9 | 9/9 |
+| 1 | 3 | 9/9 | 0/9 |
+| 2 | 3 | 9/9 | 9/9 |
+| 3 | 5 | 8/9 | 8/9 |
+
+Changing the reference on tray 1 recovers all nine positions at the same
+modeled acquisition cost. Across the workcell, 35/36 meet all three checks.
+No measured reference on tray 3 passes at bushing-3-4 under midpoint
+centering. The search does not exclude other translations or directions
+at that location. Reference choices were evaluated on this saved export.
+
+Append `--all-references` to the midpoint command to reproduce the
+[324 reference–target trials](workcell-web-400-midpoint-references.json).
+All 36 trials using the earlier references reproduced the archived record.

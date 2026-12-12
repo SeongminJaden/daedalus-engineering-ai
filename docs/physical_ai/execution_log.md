@@ -7042,3 +7042,18 @@ For the extended-arm case, a 10 to 25 kg service range selected 3 mm
 upper and 2 mm forearm stock, totaling 1.723221 kg. The 2/3 mm pair
 qualified only up to 24.978902 kg. The selected pair qualified to
 27.923565 kg under the shared elastic/play, torque and stress criteria.
+
+### WEB job 400 · reference selection under two-face alignment
+
+Exhaustive replay of 324 reference–target pairs yielded 35/36 passing
+locations with one direction per tray and midpoint centering. Changing
+tray 1 to reference 3 recovered all nine targets. No sampled tray 3
+direction passed bushing-3-4 at the midpoint placement. All prior
+reference results reproduced. The dashboard showed 13 New reports, no
+replies and 43 credits. [Results](pai-2-compression.md#reference-selection-with-both-end-faces-constrained).
+
+### Robot design · service payload headroom against link mass
+
+Above the required 25 kg upper load, the 3/2 mm walls provide 2.923565 kg
+of modeled headroom. Increasing the forearm to 3 mm adds 97.192 g link
+mass and increases headroom by 4.611085 kg.

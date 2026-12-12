@@ -1336,6 +1336,12 @@ def test_service_range_selects_lightest_covering_wall_pair_and_traces_near_miss(
                 wall_undersize_m=[.0001,.0001])
     r = select_walls(**opts,service_payload_range_kg=[10.,25.])
     assert (r["selected"]["upper_wall_m"],r["selected"]["forearm_wall_m"]) == (.003,.002)
+    frontier = r["service_payload_headroom_frontier"]
+    assert [(p["upper_wall_m"],p["forearm_wall_m"]) for p in frontier] == [(.003,.002),(.003,.003)]
+    assert [p["extra_payload_kg"] for p in frontier] == pytest.approx([2.92356525,7.53465004])
+    assert all(p["upper_witness"]["endpoint"] == "both_reduced" for p in frontier)
+    budgeted = select_walls(**opts,service_payload_range_kg=[10.,25.],link_mass_budget_kg=1.8)
+    assert budgeted["service_payload_headroom_frontier"] == frontier[:1]
     prior = select_walls(**opts)["selected"]
     assert prior["upper_wall_m"] == prior["forearm_wall_m"] == .002
     failure = r["tradeoffs"][1]["findings"][0]["uncovered"][0]

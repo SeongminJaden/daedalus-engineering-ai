@@ -1015,11 +1015,21 @@ def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, 
             summary["findings"].extend(dict(f, payload_kg=target_kg+required_reserve_kg, load_case="reserve") for f in extra)
     if service_payload_range_kg is not None:
         report["service_payload_range_kg"] = list(service_payload_range_kg)
+        tradeoffs = []
         for row, summary in zip(rows, report["tradeoffs"]):
             gate = row["service_payload_range"]
             if not gate["passes"]:
                 summary["findings"].append(dict(check="service_payload_range", kind="interval_not_covered",
                                                 uncovered=gate["uncovered"]))
+            elif row["passes"] and row.get("payload_tolerance", True) is not None:
+                span = row["wall_endpoint_elastic_play_payload_interval"]
+                high = span["max_payload_kg"]
+                stock = {k:row[k] for k in ("upper_wall_m","forearm_wall_m","arm_link_mass_kg")}
+                tradeoffs.append(dict(**stock, max_payload_kg=high,
+                        extra_payload_kg=None if high is None else high-service_payload_range_kg[1],
+                        upper_witness=span["upper_witness"]))
+        report["service_payload_headroom_frontier"] = _mass_frontier(tradeoffs, lambda p:
+                -math.inf if p["extra_payload_kg"] is None else -p["extra_payload_kg"])
     if link_mass_budget_kg is not None:
         load_qualified = [r for r in rows if r["load_cases_pass"] and r.get("payload_tolerance", True) is not None]
         lightest = min(load_qualified, key=lambda r: r["arm_link_mass_kg"], default=None)

@@ -3494,3 +3494,21 @@ The 2 / 3 mm pair misses the requested upper mass by **21.098 g**. Its
 both walls reduced, where the shared elastic/play bound governs. Intervals
 with a positive minimum also require the requested lower mass to lie inside
 the certified range.
+
+#### Additional payload capacity per stock choice
+
+The same `--service-payload-range-kg 10 25` command returns
+`service_payload_headroom_frontier`. It lists qualifying designs in order
+of increasing nominal arm-link mass. A heavier option appears only if it
+adds payload capacity above the requested upper mass. Equal mass and
+capacity ties are retained. A specified mass budget also applies.
+
+With 3 / 2 mm walls, the arm has **2.923565 kg** of modeled capacity above
+25 kg. Changing the forearm to 3 mm adds **97.192 g** of arm-link mass and
+raises that headroom to **7.534650 kg**, a **4.611085 kg** increase. Both
+upper boundaries occur at the extended pose with both walls undersize.
+Add `--link-mass-budget-kg 1.8` to retain only the first option. A null
+extra payload denotes an unbounded upper interval within the modeled
+criteria. The reported headroom uses the same torque, normal stress and
+displacement criteria as the service interval. Other target/reserve checks
+apply at their stated load cases.
