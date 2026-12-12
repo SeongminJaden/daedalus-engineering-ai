@@ -1230,3 +1230,33 @@ Append `--registration` to the fixed-axis command. Subtract the 3 mm
 approach from the [travel brackets](bushing-web-415-registration-depth.json)
 to obtain engagement below the source face. Each record includes the
 witness axis offset and the replayed radial margin.
+
+### Pin alignment from an inspection face normal
+
+A robot may use a local depth measurement to estimate orientation while
+taking its insertion center from CAD. Could a pin that passes on the
+vertical axis fail when aligned with that estimate? The simulated 19.2 mm
+pin pivots about the nominal bore center at Y = 0.787 m. At each of the
+16 sites on the inspection annulus, four vertical depth rays at 1 mm
+spacing estimate the two surface slopes. The pin axis follows the
+resulting local normal through the CAD center. For a straight through
+stroke, we measure the minimum distance from this line to all bushing
+triangles and subtract the 9.6 mm radius.
+
+| Orientation taken from | Vertical radial clearance on that mesh | Interfering sites on that mesh | Interfering sites replayed on original CAD-derived mesh |
+| --- | ---: | ---: | ---: |
+| Source | +397 µm | 0/16 | 0/16 |
+| Workcell export, job 400 | +135 µm | 16/16 | 15/16 |
+| Isolated export, job 415 | +356 µm | 6/16 | 6/16 |
+
+All three meshes admit the vertically aligned pin. Replaying each predicted
+orientation on the same original geometry isolates the effect of the pose
+estimate from changes in the bore. Fifteen orientations inferred from the
+workcell export produce interference even with the original bore. Counts
+describe these sixteen fixed sites on one bushing. The experiment models a
+single local normal per approach, ideal depth rays, and rigid motion.
+
+Add `--guided-pin` to the isolated-versus-workcell comparison. The
+[per-site measurements](bushing-web-415-guided-pin.json) preserve both
+slope components, the input hashes and signed radial margins. A separate
+3D line-to-triangle calculation reproduced all 96 per-site margins.

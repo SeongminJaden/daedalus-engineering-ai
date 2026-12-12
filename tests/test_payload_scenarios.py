@@ -379,3 +379,29 @@ def test_shared_ratio_catalog_requires_finite_reduction_magnitudes(catalog):
                           static_drives=[("j2_shoulder",52.,.8),("j3_elbow",52.,.8)],
                           motor_standstill_ratings=[("j2_shoulder",4.),("j3_elbow",3.)],
                           motor_speed_checks=[("j2_shoulder",1.,70.),("j3_elbow",2.,110.)])
+
+
+def test_shared_ratio_motor_use_matches_signed_drive_replays_and_distinct_ratings():
+    a,b = "j2_shoulder","j3_elbow"
+    opts = dict(upper_walls_m=[.0012],forearm_walls_m=[.0012],stress_limit_pa=21e6,tool_limit_m=.001,
+                limits_nm=[50,180,121.55,50,60,50],target_kg=21.,waypoints={"extended":[0]*6},
+                static_drives=[(a,-52.,.8),(b,52.,.75)],motor_standstill_ratings=[(a,4.),(b,3.)],
+                motor_speed_checks=[(a,1.,70.),(b,2.,110.)],shared_reduction_joints=[a,b])
+    cases = [("center",[0,0,0])]
+    r = compare_scenarios(cases,**opts,shared_reduction_candidates=[51.,52.,55.,56.])
+    span = r["selected"]["shared_reduction_interval"]
+    rows = span["candidate_drive_demands"]
+    assert [v["abs_ratio"] for v in rows if v["passes"]] == span["viable_abs_ratios"] == [52.,55.]
+    for item in rows:
+        ratio = item["abs_ratio"]
+        for joint, speed, cap, rating, factor in [(a,1.,70.,4.,.8),(b,2.,110.,3.,.75)]:
+            hit = item["joints"][joint]
+            output = r["selected"]["holding_torque_envelope"]["joints"][joint]["required_nm"]
+            assert hit["motor_holding_nm"] == pytest.approx(output / (factor * ratio))
+            assert hit["holding_utilization"] == pytest.approx(output / (factor * ratio * rating))
+            assert hit["motor_speed_rad_s"] == speed * ratio and hit["speed_utilization"] == speed * ratio / cap
+        if item["passes"]:
+            replay = compare_scenarios(cases,**(opts | {"static_drives":[(a,-ratio,.8),(b,ratio,.75)]}))
+            for joint in (a,b):
+                actual = replay["selected"]["motor_holding_torque_envelope"]["joints"][joint]
+                assert item["joints"][joint]["motor_holding_nm"] == pytest.approx(actual["required_nm"])

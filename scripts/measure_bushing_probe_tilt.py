@@ -15,7 +15,7 @@ def bushings(path):
             if mesh.metadata["name"].startswith("bushing-")}
 
 
-def tilt(mesh, center, span_mm=1):
+def face_slopes(mesh, center, span_mm=1):
     if not np.isfinite(span_mm) or span_mm <= 0:
         raise ValueError("Stencil span must be positive and finite")
     span_m = span_mm / 1000
@@ -30,7 +30,12 @@ def tilt(mesh, center, span_mm=1):
         raise ValueError("Inspection stencil missed the bushing")
     slope_x = (depths[:, 0]-depths[:, 1])/span_m
     slope_z = (depths[:, 2]-depths[:, 3])/span_m
-    return np.rad2deg(np.arctan(np.hypot(slope_x, slope_z)))
+    return np.column_stack([slope_x, slope_z])
+
+
+def tilt(mesh, center, span_mm=1):
+    slopes = face_slopes(mesh, center, span_mm)
+    return np.rad2deg(np.arctan(np.hypot(slopes[:, 0], slopes[:, 1])))
 
 
 def measure(directory, span_mm=1):

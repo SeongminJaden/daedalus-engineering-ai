@@ -159,6 +159,26 @@ def _shared_reduction(intervals, joints, catalog=None):
     return result
 
 
+def _catalog_drive_demands(ratio, joints, row, drives, ratings, speeds):
+    demands = {}
+    for joint in joints:
+        req = row["minimum_reductions"][joint]
+        speed = speeds[joint]
+        torque_nm = req["required_joint_nm"] / (ratio * drives[joint][1])
+        omega = ratio * speed["required_joint_rad_s"]
+        torque_use = torque_nm / ratings[joint]
+        speed_use = omega / speed["motor_limit_rad_s"]
+        upper = speed["maximum_abs_ratio"]
+        lower = req["minimum_abs_ratio"]
+        demands[joint] = dict(motor_holding_nm=torque_nm if math.isfinite(torque_nm) else None,
+                motor_speed_rad_s=omega if math.isfinite(omega) else None,
+                holding_utilization=torque_use if math.isfinite(torque_use) else None,
+                speed_utilization=speed_use if math.isfinite(speed_use) else None,
+                holding_passes=lower is not None and ratio >= lower, speed_passes=upper is None or ratio <= upper)
+    return dict(abs_ratio=ratio, joints=demands,
+                passes=all(d["holding_passes"] and d["speed_passes"] for d in demands.values()))
+
+
 def _scenario_case(row, center):
     nominal = {k:v for k,v in row.items() if k not in ("endpoints", "reserve_case", "selection_result")}
     case = dict(payload_com_m=center, target_endpoints=row.get("endpoints", {"nominal": nominal}))
@@ -290,7 +310,11 @@ def compare_scenarios(scenarios, *, export_directory=None, static_drives=None, m
                                         feasible=lower is not None and (upper is None or lower <= upper))
             row["reduction_intervals"] = intervals
             if shared_reduction_joints is not None:
-                row["shared_reduction_interval"] = _shared_reduction(intervals, shared_reduction_joints, shared_reduction_candidates)
+                span = _shared_reduction(intervals, shared_reduction_joints, shared_reduction_candidates)
+                row["shared_reduction_interval"] = span
+                if shared_reduction_candidates is not None:
+                    span["candidate_drive_demands"] = [_catalog_drive_demands(
+                        ratio, shared_reduction_joints, row, drives, ratings, speeds) for ratio in shared_reduction_candidates]
     common = [row for row in candidates.values() if not row["failed_scenarios"]
               and not failed_speeds and (objective != "max-symmetric-payload" or row["payload_tolerance"] is not None)]
 

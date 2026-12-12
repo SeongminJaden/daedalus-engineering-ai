@@ -3192,3 +3192,26 @@ below the shoulder holding requirement, and 56 exceeds the elbow speed limit.
 A viable interval may contain no listed candidate, in which case the list
 is empty. The candidate list is diagnostic and does not replace the configured
 ratios or select a preferred catalog item.
+
+#### Motor demand at each common catalog ratio
+
+The same catalog run also returns `shared_reduction_interval.candidate_drive_demands`
+for every offered ratio and named axis, including failed options. Motor holding
+demand uses factored peak joint torque divided by the candidate reduction
+magnitude and that drive's blocked torque transfer factor. Motor speed uses
+the candidate magnitude times the requested joint speed. Both are divided
+by their corresponding motor ratings to obtain separate utilizations.
+Pass flags use the conservative ratio bounds. A value outside finite
+floating-point range is reported as null.
+
+For the preceding 21 kg example the two viable ratios trade lower motor
+holding torque against higher speed.
+
+| Ratio | Shoulder holding demand / rating | Shoulder speed / limit | Elbow holding demand / rating | Elbow speed / limit |
+| ---: | --- | --- | --- | --- |
+| 52 | 3.9382 / 4 N·m (98.46%) | 52 / 70 rad/s (74.29%) | 2.6585 / 3 N·m (88.62%) | 104 / 110 rad/s (94.55%) |
+| 55 | 3.7234 / 4 N·m (93.09%) | 55 / 70 rad/s (78.57%) | 2.5135 / 3 N·m (83.78%) | 110 / 110 rad/s (100%) |
+
+The elbow has zero speed headroom at 55. The catalog compares static
+holding and kinematic speed independently; it does not predict moving
+torque at the stated speed.

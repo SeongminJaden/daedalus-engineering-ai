@@ -7,10 +7,22 @@ from pathlib import Path
 import numpy as np
 import trimesh
 
-from scripts.measure_bushing_probe_tilt import bushings, tilt
+from scripts.measure_bushing_probe_tilt import bushings, face_slopes, tilt
+from scripts.select_clearance_mesh import minimum_radius
 
 
-def compare(source, mixed, isolated):
+def guided_margin_um(mesh, pivot, slope, pin_radius_mm):
+    # Project into an orthonormal frame perpendicular to the inferred normal.
+    axis = np.array([-slope[0], 1., -slope[1]])
+    axis /= np.linalg.norm(axis)
+    across = np.array([1., slope[0], 0.])
+    across /= np.linalg.norm(across)
+    basis = np.column_stack([across, np.cross(across, axis)])
+    radial_m = minimum_radius((mesh.triangles - pivot) @ basis)
+    return 1000 * (1000 * radial_m - pin_radius_mm)
+
+
+def compare(source, mixed, isolated, *, guided=False):
     name = "bushing-3-0"
     original = bushings(source)[name]
     center = original.bounds.mean(axis=0)[[0, 2]]
@@ -21,6 +33,16 @@ def compare(source, mixed, isolated):
         result[label] = dict(sha256=hashlib.sha256(path.read_bytes()).hexdigest(), bytes=path.stat().st_size,
                              triangles=len(part.faces), site_tilts_deg=values.tolist(),
                              maximum_deg=float(values.max()), sites_above_5_deg=int(np.sum(values > 5)))
+        if guided:
+            pivot = np.array([center[0], .787, center[1]])
+            slopes = face_slopes(part, center)
+            result[label]["guided_pin"] = dict(
+                diameter_mm=19.2, pivot_m=pivot.tolist(), span_mm=1,
+                vertical_margin_um=guided_margin_um(part, pivot, [0., 0.], 9.6),
+                per_site=[dict(slope_xz=slope.tolist(),
+                               margin_on_own_mesh_um=guided_margin_um(part, pivot, slope, 9.6),
+                               margin_on_source_um=guided_margin_um(original, pivot, slope, 9.6))
+                          for slope in slopes])
     return result
 
 
@@ -28,5 +50,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for field in ("source", "mixed", "isolated"):
         parser.add_argument(field, type=Path)
+    parser.add_argument("--guided-pin", action="store_true", help="Align a 19.2 mm pin with each measured face normal")
     args = parser.parse_args()
-    print(json.dumps(compare(args.source, args.mixed, args.isolated), indent=2))
+    print(json.dumps(compare(args.source, args.mixed, args.isolated, guided=args.guided_pin), indent=2))

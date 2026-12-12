@@ -6823,3 +6823,19 @@ The 21 kg example admitted shared magnitudes of 52 and 55. A candidate
 of 51 failed the shoulder holding bound and 56 failed the elbow speed
 bound. The report returns all viable catalog values for each wall pair.
 [Executable example](../../core/assembly/README.md#discrete-common-reduction-magnitudes).
+
+### WEB jobs 400 and 415 · face-normal-guided pin alignment
+
+The vertical 19.2 mm pin cleared the source and both saved exports. On
+the same original bore, 15/16 local orientation estimates from job 400
+and 6/16 from job 415 predicted interference. All source estimates passed.
+An independent line-to-triangle calculation reproduced the signed margins.
+The WEB dashboard showed 13 New reports, no replies and 43 credits.
+[Method and negative control](pai-2-compression.md#pin-alignment-from-an-inspection-face-normal).
+
+### Robot design · per-axis motor demand at a shared reduction
+
+In the 21 kg example, moving from 52:1 to 55:1 lowered shoulder holding
+utilization from 98.46% to 93.09% and raised elbow speed utilization from
+94.55% to 100%. These are independent standstill torque and kinematic
+speed screens. [Reproducible comparison](../../core/assembly/README.md#motor-demand-at-each-common-catalog-ratio).
