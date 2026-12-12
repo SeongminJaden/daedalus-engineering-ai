@@ -320,3 +320,42 @@ def test_running_output_ratings_detect_stationary_shoulder_with_passing_elbow_mo
     assert shaft_fail["all_output_ratings_pass"] and not shaft_fail["shaft_and_output_ratings_pass"]
     limits[1] = math.nextafter(limits[1], 0.)
     assert evaluate(.1, limits)["failed_output_joints"] == ["j2_shoulder"]
+
+
+def test_running_speed_interval_allows_counterbalance_and_constant_overload():
+    from projects.manipulator.startup_torque import _running_speed_interval
+
+    interval = _running_speed_interval(["relieved", "loaded"], [5., 0.], [-1., 1.], [1., 9.], 0.)
+    assert interval["minimum_speed_magnitude_rad_s"] == 2
+    assert interval["maximum_speed_magnitude_rad_s"] == pytest.approx(6**.5)
+    assert interval["lower_limiting_joints"] == interval["upper_limiting_joints"] == ["relieved"]
+    constant = _running_speed_interval(["steady"], [-5.], [0.], [4.], 0.)
+    assert not constant["feasible"] and constant["constant_overloads"] == ["steady"]
+    assert _running_speed_interval(["steady"], [0.], [0.], [0.], 0.)["maximum_speed_magnitude_rad_s"] is None
+
+
+def test_running_speed_interval_boundary_replays_in_either_direction():
+    def evaluate(speed):
+        return startup_torque([0,.5,-1,.2,.5,.3], "j3_elbow", 4., payload_kg=20.,
+                              payload_com_m=[.08,.04,.02], ratio=55, running_point=(speed,2.14),
+                              limits_nm=[10,140,110,15,60,10], rating_reserve=.1,
+                              section_overrides={"forearm":Section(.07,.05,.003)})["candidate"]["running_point"]
+    interval = evaluate(2.)["output_speed_interval"]
+    bound = interval["maximum_speed_magnitude_rad_s"]
+    assert bound == pytest.approx(.96856218144)
+    assert interval["upper_limiting_joints"] == ["j2_shoulder"]
+    assert evaluate(bound)["all_output_ratings_pass"] and evaluate(-bound)["all_output_ratings_pass"]
+    assert not evaluate(bound + 1e-7)["all_output_ratings_pass"]
+
+
+def test_exact_nonrepresentable_squared_speed_preserves_attainable_singleton():
+    from fractions import Fraction
+    from projects.manipulator.startup_torque import _running_speed_interval
+
+    speed = 1.1
+    square = Fraction(speed)**2
+    assert Fraction(float(square)) != square
+    # Zero allowance forces v² to this exact rational value.
+    result = _running_speed_interval(["joint"], [-square], [1.], [0.], 0.)
+    assert result["feasible"]
+    assert result["minimum_speed_magnitude_rad_s"] == result["maximum_speed_magnitude_rad_s"] == speed

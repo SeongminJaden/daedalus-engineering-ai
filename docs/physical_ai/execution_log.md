@@ -7919,3 +7919,19 @@ one modeled revolution increased in the job 400 export. The largest was
 isolated job 405 replay remained identical to the archived report. The WEB
 dashboard showed 13 New reports, no replies and 43 credits.
 [Individual geometric measurements](workcell-web-400-roller-turn.json).
+
+### 2026-12-12 · output-limited elbow speed and finite-width roller contact
+
+For the eccentric 20 kg arm with a 140 N·m shoulder rating and 10%
+reserve, the shoulder limited the elbow speed magnitude at the specified
+pose to 0.9685621814389611 rad/s. Both signs passed at the endpoint.
+At 0.97 rad/s the shoulder exceeded its 126 N·m working limit.
+Eighteen tests passed, including an attainable speed whose square cannot
+be represented exactly as a binary64 number. [Running-speed interval](../../core/assembly/README.md#find-the-admissible-constant-speed-at-that-pose).
+
+Across the central 300 mm of each job 400 roller, a level flat follower
+had peak-to-peak excursions of 0.378–0.472 mm on the WEB mesh. All 24
+exceeded their respective midspan values. The source excursions remained
+unchanged. Independent triangle clipping reproduced all 48 source/export
+envelopes. The WEB dashboard showed 13 New reports, no replies and 43
+credits. [Finite-width comparison](workcell-web-400-roller-width.json).

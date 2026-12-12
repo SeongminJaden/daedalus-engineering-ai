@@ -15,7 +15,7 @@ from .payload import _parse_sections, _section_changes
 from .wall_sizing import minimum_holding_rating
 
 
-def _rated_interval(names, bias, slopes, ratings, unit, *, nonnegative=False):
+def _rated_interval(names, bias, slopes, ratings, unit, *, nonnegative=False, exact=False):
     """Intersect the affine output torque limits on one scalar parameter."""
     lower, upper = {}, {}
     constant_overloads = []
@@ -34,6 +34,10 @@ def _rated_interval(names, bias, slopes, ratings, unit, *, nonnegative=False):
                   lower_limiting_joints=[name for name,v in lower.items() if v == lo],
                   upper_limiting_joints=[name for name,v in upper.items() if v == hi])
     result[low_key] = result[high_key] = None
+    if exact:
+        if feasible:
+            result[low_key], result[high_key] = lo, hi
+        return result
     if feasible and lo is not None:
         a = float(lo)
         result[low_key] = math.nextafter(a, math.inf) if a < lo else a
@@ -50,6 +54,36 @@ def _acceleration_interval(names, gravity, inertia_column, ratings):
     result = _rated_interval(names, gravity, inertia_column, ratings, "rad_s2")
     result["static_holding_passes"] = all(abs(g) <= cap for g,cap in zip(gravity,ratings))
     return result
+
+
+def _speed_bound(square, *, lower):
+    """Round an exact squared bound inward on the binary64 speed grid."""
+    if square is None or square == 0:
+        return None if square is None else 0.
+    square = Fraction(square)
+    exponent = square.numerator.bit_length() - square.denominator.bit_length()
+    if square < Fraction(2)**exponent:
+        exponent -= 1
+    # A normal speed has 53 significant bits. Subnormals share one spacing.
+    spacing = Fraction(2)**max(-1074, exponent//2 - 52)
+    scaled = square / spacing**2
+    steps = math.isqrt(scaled.numerator // scaled.denominator)
+    if lower and steps**2 < scaled:
+        steps += 1
+    return float(steps * spacing)
+
+
+def _running_speed_interval(names, gravity, unit_velocity_load, ratings, reserve):
+    caps = [Fraction(rating) * (1 - Fraction(reserve)) for rating in ratings]
+    interval = _rated_interval(names, gravity, unit_velocity_load, caps, "speed_squared", nonnegative=True, exact=True)
+    for edge in ("minimum", "maximum"):
+        square = interval.pop(edge + "_speed_squared")
+        interval[edge + "_speed_magnitude_rad_s"] = _speed_bound(square, lower=edge == "minimum")
+    low, high = interval["minimum_speed_magnitude_rad_s"], interval["maximum_speed_magnitude_rad_s"]
+    if low is not None and high is not None and low > high:
+        interval.update(feasible=False, reason="no representable speed inside interval",
+                        minimum_speed_magnitude_rad_s=None, maximum_speed_magnitude_rad_s=None)
+    return interval
 
 
 def _size_output_ratings(names, gravity, column, acceleration_range, reserve, ratings):
@@ -245,12 +279,16 @@ def startup_torque(pose_rad, joint, acceleration_rad_s2, *, payload_kg=0., paylo
                                                                  motor_rating_nm, motor_speed_check_rad_s, transmission)
         if running_point is not None:
             speed, available = running_point
-            dq = np.zeros_like(q)
-            dq[axis] = speed
+            unit_velocity = np.zeros_like(q)
+            unit_velocity[axis] = 1.
             angular_axis = geometric_jacobian(design, q)[3:, axis]
             # With a single rotating joint the point follows a circle about its axis.
-            acceleration = np.cross(angular_axis, jac[:, axis]) * speed**2
-            velocity_load = coriolis_matrix(design, q, dq, density) @ dq + payload_kg * jac.T @ acceleration
+            unit_acceleration = np.cross(angular_axis, jac[:, axis])
+            unit_load = (coriolis_matrix(design, q, unit_velocity, density) @ unit_velocity
+                         + payload_kg * jac.T @ unit_acceleration)
+            # Centripetal reaction produces no moment about the sole rotating axis.
+            unit_load[axis] = 0.
+            velocity_load = unit_load * speed**2
             output = gravity + velocity_load
             driving, backdriving, _ = transmission or (1., 1., 1.)
             motoring = output[axis] * speed >= 0
@@ -267,10 +305,13 @@ def startup_torque(pose_rad, joint, acceleration_rad_s2, *, payload_kg=0., paylo
                 available_at_speed_nm=available, headroom_nm=available-required, passes=available >= required)
             if ratings is not None:
                 running = result["running_point"]
+                running["output_speed_interval"] = _running_speed_interval(
+                    names, gravity, unit_load, ratings, rating_reserve)
                 failed = []
-                for name, rating in zip(names, ratings, strict=True):
+                for name, rating, bias, slope in zip(names, ratings, gravity, unit_load, strict=True):
                     row = running["joints"][name]
-                    minimum = minimum_holding_rating(abs(row["required_output_nm"]), rating_reserve)
+                    signed_load = Fraction(bias) + Fraction(slope) * Fraction(speed)**2
+                    minimum = minimum_holding_rating(abs(signed_load), rating_reserve)
                     passes = bool(rating >= minimum)
                     row.update(output_limit_nm=float(rating), minimum_output_rating_nm=minimum,
                                output_rating_headroom_nm=float(rating)-minimum, output_rating_passes=passes)

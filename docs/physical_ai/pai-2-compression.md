@@ -213,6 +213,22 @@ geometric calculation for each roller independently. Run
 `python -m scripts.measure_workcell_roller_turn artifacts/beta/complex-workcell-001`.
 [Per-roller extrema and input digests](workcell-web-400-roller-turn.json).
 
+A flat follower that spans the central 300 mm of a roller can touch its
+highest point anywhere along that width. For each angle we therefore took
+the support of the whole axial band before calculating peak-to-peak
+excursion. We used the original vertices inside the band and triangle
+intersections with both ends at z = −0.35 and −0.05 m.
+
+Across the 24 source rollers the results matched the midsection to the
+reported precision. Across the 24 WEB rollers the excursions were
+0.378–0.472 mm. Widening the follower increased the excursion at every WEB roller,
+by 0.010–0.071 mm. Roller 22 again had the greatest excursion, rising from
+0.446 mm at midspan to 0.472 mm across the band. A separate two-plane
+triangle clipping calculation reproduced every minimum and maximum to
+within 0.00000001 mm. This geometric envelope assumes a rigid level
+follower on one roller. Run the same command with `--wide-follower`.
+[Band widths, axis coordinates and individual extrema](workcell-web-400-roller-width.json).
+
 ### Roller axle sections in WEB job 400
 
 The conveyor source has 24 rollers and 48 cylindrical pins joining their

@@ -4624,3 +4624,20 @@ with reserve. Only the shoulder fails, by 4.002054 N·m. Change the
 second rating to 145 N·m and `shaft_and_output_ratings_pass` becomes
 true. This verdict covers the supplied pose and speed. The separate
 startup report covers the specified acceleration.
+
+#### Find the admissible constant speed at that pose
+
+The same command with the 140 N·m shoulder also reports
+`candidate.running_point.output_speed_interval`. For one moving joint,
+every output torque is affine in squared speed. Intersecting all six
+reserved output limits gives an elbow speed magnitude from zero through
+**0.9685621814389611 rad/s**, with the stationary shoulder setting the
+upper bound. Replaying either sign of that speed passes the output checks.
+At 0.97 rad/s the shoulder reaches 126.00328 N·m, above its 126 N·m
+working limit. In other poses a velocity-dependent reaction can relieve
+gravity load, giving a positive lower speed bound. A null upper bound on a
+feasible interval means the specified output ratings impose no ceiling.
+
+This interval covers joint output torque at one pose. Check motor shaft
+torque using availability at each actual motor speed. Travel limits,
+acceleration to speed, friction and thermal duty require separate checks.
