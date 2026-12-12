@@ -715,6 +715,35 @@ for the [near tray](marker-web-402-tray3-transfer.csv) and use
 `--target-offset-mm -1040 0` for the [far tray](marker-web-402-tray0-transfer.csv).
 Both accept the same candidate view JSON as the range replay.
 
+### Does marker registration select the intended bushing?
+
+We transformed the 36 source bushing centers using the relative pose
+measured on the locally restored marker. The simulated lookup selected
+the nearest original center in the overhead plane. All target offsets
+were taken from named nodes in the hash-checked job 400 workcell.
+The optional 10 mm distance cutoff below is a lookup policy, not a
+mechanical insertion tolerance.
+
+| Reference range | Correct without cutoff | Wrong without cutoff | Correct within 10 mm | Wrong within 10 mm |
+| ---: | ---: | ---: | ---: | ---: |
+| 250 mm | 36 | 0 | 36 | 0 |
+| 500 mm | 36 | 0 | 18 | 0 |
+| 667 mm | 36 | 0 | 36 | 0 |
+| 1,000 mm | 30 | 6 | 6 | 0 |
+
+At 1 m the six wrong assignments all moved one 70 mm row on the far
+tray. For example, the transformed target for `bushing-0-0` was
+44.49 mm from its intended center and 25.70 mm from `bushing-0-3`.
+The cutoff rejected all six errors but also rejected 24 correct nearest
+matches. The plain support control retained all 36 sites at every
+source-readable range. The archived WEB export supplied no pose. These
+are simulated registrations from an isolated marker image; no physical
+motion or insertion was performed.
+
+Run `python -m scripts.replay_marker_bushing_assignment artifacts/beta/complex-workcell-001/workcell.glb`
+for the [per-site assignments and residuals](marker-web-402-bushing-assignment.csv).
+Add `--candidate-views views.json` to replay a revised marker export.
+
 ### Datum resolution for a shared four-bin insertion
 
 Can the same calibration offset be entered at finite resolution? We held

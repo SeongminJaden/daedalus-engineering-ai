@@ -8,7 +8,7 @@ import sys
 
 from .arm import build_arm
 from .payload import load_waypoints
-from .wall_sizing import POINT_ALLOWABLES, _mass_frontier, _root_stress_headroom, payload_tolerance_rank, add_static_arguments, displacement_point, select_walls
+from .wall_sizing import POINT_ALLOWABLES, _mass_frontier, _root_stress_headroom, payload_tolerance_rank, add_static_arguments, displacement_point, minimum_holding_rating, select_walls
 
 
 def _structural_measurements(point, report):
@@ -558,7 +558,7 @@ def _size_drive_payload(stock, options, centers, span, drives, ratings, speeds, 
                 qualified=accepted, excluded=excluded)
 
 
-def _stroke_motor_screen(stock, options, start, end, drives, ratings, speeds, catalogs, parts, part_ratings, part_play, assembly, play_allowances, size_play, holding_headroom, speed_headroom, range_limit):
+def _stroke_motor_screen(stock, options, start, end, drives, ratings, speeds, catalogs, parts, part_ratings, part_play, assembly, play_allowances, size_play, holding_headroom, speed_headroom, range_limit, rating_reserve):
     low, high = options["service_payload_range_kg"]
     directional_limits = {mode:options[f"root_{mode}_limit_pa"] for mode in ("tension", "compression")
                           if options.get(f"root_{mode}_limit_pa") is not None}
@@ -621,6 +621,23 @@ def _stroke_motor_screen(stock, options, start, end, drives, ratings, speeds, ca
                                                     or item["output_holding_passes"] is True)
         motors["gearbox_assembly"] = dict(parts=assembly, full_spans_rad=spans, drive_checks_pass=axes,
                 service_interval=combined, passes=all(axes.values()) and combined["requested_covered"])
+        if rating_reserve is not None:
+            sized = {}
+            for joint, name in assembly.items():
+                required = outputs["joints"][joint]["required_nm"]
+                ratio, factor = parts[joint][name]
+                motor_demand = Fraction(required) / (Fraction(ratio)*Fraction(factor))
+                motor_min = minimum_holding_rating(motor_demand, max(holding_headroom, rating_reserve))
+                output_min = minimum_holding_rating(required, rating_reserve)
+                supplied = part_ratings.get(joint, {}).get(name)
+                sized[joint] = dict(part=name, motor_reserve=max(holding_headroom, rating_reserve),
+                    minimum_motor_rating_nm=motor_min, motor_upgrade_nm=max(0., motor_min-ratings[joint]),
+                    minimum_gearbox_output_rating_nm=output_min,
+                    gearbox_output_upgrade_nm=None if supplied is None else max(0., output_min-supplied),
+                    meets_motor_rating=ratings[joint] >= motor_min,
+                    meets_gearbox_output_rating=None if supplied is None else supplied >= output_min,
+                    witness=outputs["joints"][joint]["governing_witness"])
+            motors["gearbox_assembly"]["holding_rating_sizing"] = dict(reserve=rating_reserve, joints=sized)
         if play_allowances:
             actual = {j:w + play_allowances.get(j,0.) for j,w in spans.items()}
             nominal = motors["gearbox_assembly"]
@@ -672,7 +689,7 @@ def compare_scenarios(scenarios, *, export_directory=None, static_drives=None, m
                       motor_speed_checks=None, report_signed_drive_torques=False, shared_reduction_joints=None,
                       shared_reduction_candidates=None, catalog_holding_headroom=0., catalog_speed_headroom=0.,
                       catalog_backlash=None, catalog_backlash_limit_m=None, catalog_backlash_tcp_m=None,
-                      catalog_backlash_orientation_limit_rad=None, catalog_backlash_pointing=None, service_com_segment=None, service_com_hull=None, service_com_travel=None, compare_com_travel=False, min_com_travel_m=None, stroke_motor_hold=False, size_stroke_drive_payload=False, stroke_stress_range_limit_pa=None, stroke_ratio_candidates=None, stroke_gearbox_parts=None, stroke_part_output_ratings=None, stroke_part_play=None, stroke_assembly_parts=None, require_stroke_assembly=False, size_stroke_part_play=None, size_common_stroke_play=None, stroke_play_allowances=None, size_common_play_allowance=None, **options):
+                      catalog_backlash_orientation_limit_rad=None, catalog_backlash_pointing=None, service_com_segment=None, service_com_hull=None, service_com_travel=None, compare_com_travel=False, min_com_travel_m=None, stroke_motor_hold=False, size_stroke_holding_ratings=None, size_stroke_drive_payload=False, stroke_stress_range_limit_pa=None, stroke_ratio_candidates=None, stroke_gearbox_parts=None, stroke_part_output_ratings=None, stroke_part_play=None, stroke_assembly_parts=None, require_stroke_assembly=False, size_stroke_part_play=None, size_common_stroke_play=None, stroke_play_allowances=None, size_common_play_allowance=None, **options):
     """Select one common geometry for a sequence of (name, tool-local XYZ) load cases."""
     if not 1 <= len(scenarios) <= 8:
         raise ValueError("Specify 1 to 8 named payload CoM scenarios")
@@ -723,6 +740,9 @@ def compare_scenarios(scenarios, *, export_directory=None, static_drives=None, m
             if joint in assembly or name not in part_play.get(joint,{}):
                 raise ValueError("Stroke assembly needs distinct joints and a named part with explicit play for each")
             assembly[joint] = name
+    if size_stroke_holding_ratings is not None and (not assembly or isinstance(size_stroke_holding_ratings, bool)
+            or not math.isfinite(size_stroke_holding_ratings) or not 0 <= size_stroke_holding_ratings < 1):
+        raise ValueError("Sizing holding ratings needs a nominated stroke assembly and a reserve fraction in [0,1)")
     if size_stroke_drive_payload and (not assembly or stroke_stress_range_limit_pa is None):
         raise ValueError("Drive payload sizing requires a nominated stroke assembly and a stress range limit")
     play_allowances = {}
@@ -932,7 +952,7 @@ def compare_scenarios(scenarios, *, export_directory=None, static_drives=None, m
             if stroke_motor_hold:
                 gate["motor_holding"] = _stroke_motor_screen(stock, options, centers[origin_name],
                                                             endpoint["center_tool_m"], drives, ratings, speeds, stroke_catalogs, parts, part_ratings, part_play, assembly, play_allowances, size_stroke_part_play,
-                                                            catalog_holding_headroom, catalog_speed_headroom, stroke_stress_range_limit_pa)
+                                                            catalog_holding_headroom, catalog_speed_headroom, stroke_stress_range_limit_pa, size_stroke_holding_ratings)
                 gate["passes"] &= gate["motor_holding"]["passes"]
             if stroke_stress_range_limit_pa is not None:
                 if stroke_motor_hold:
@@ -1078,6 +1098,8 @@ if __name__ == "__main__":
                         help="Maximum full span in radians followed by two or three named assembly joints to size equally")
     parser.add_argument("--size-stroke-part-play", nargs=2, metavar=("JOINT","MAX_RAD"),
                         help="Bracket one assembly joint's allowable full play with other spans fixed")
+    parser.add_argument("--size-stroke-holding-ratings", type=float, metavar="RESERVE",
+                        help="Size nominated motor and gearbox output holding ratings for fractional unused capacity")
     parser.add_argument("--size-stroke-drive-payload", action="store_true",
                         help="Bracket the holding-drive-qualified upper mass under the finite assembly-inclusive stroke ceiling")
     parser.add_argument("--stroke-stress-range-limit-pa", type=float,

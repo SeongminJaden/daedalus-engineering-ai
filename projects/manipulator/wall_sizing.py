@@ -334,6 +334,19 @@ def _mass_frontier(points, cost):
     return frontier
 
 
+def minimum_holding_rating(demand, reserve):
+    minimum = Fraction(demand) / (1 - Fraction(reserve))
+    try:
+        rating = float(minimum)
+    except OverflowError as exc:
+        raise ValueError("Required holding rating exceeds the finite numeric range") from exc
+    if rating < minimum:
+        rating = math.nextafter(rating, math.inf)
+    if not math.isfinite(rating):
+        raise ValueError("Required holding rating exceeds the finite numeric range")
+    return rating
+
+
 def _stock_holding_requirements(stock, target, reserve, ratings, holding_rating_reserve):
     peaks = {}
     for case, mass, endpoint, actual in _load_endpoints(stock, target, reserve, None):
@@ -347,15 +360,7 @@ def _stock_holding_requirements(stock, target, reserve, ratings, holding_rating_
         entry["rating_nm"] = ratings[joint]
         entry["utilization"] = entry["required_nm"] / ratings[joint]
         if holding_rating_reserve is not None:
-            minimum = Fraction(entry["required_nm"]) / (1 - Fraction(holding_rating_reserve))
-            try:
-                rating = float(minimum)
-            except OverflowError as exc:
-                raise ValueError("Required holding rating exceeds the finite numeric range") from exc
-            if rating < minimum:
-                rating = math.nextafter(rating, math.inf)
-            if not math.isfinite(rating):
-                raise ValueError("Required holding rating exceeds the finite numeric range")
+            rating = minimum_holding_rating(entry["required_nm"], holding_rating_reserve)
             entry["minimum_rating_for_reserve_nm"] = rating
             entry["additional_rating_nm"] = max(0., rating-ratings[joint])
     return peaks

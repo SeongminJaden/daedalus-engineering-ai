@@ -1059,9 +1059,22 @@ def test_replay_motor_and_nominated_output_ratings_at_modelled_payload_upper():
     gate = original["selected"]["required_com_travel"]
     span = gate["root_stress_range"]["continuous_service"]["baseline_and_gearbox_assembly"]
     assert span["upper_payload_kg"] > 25.
-    revised = evaluate(span["upper_payload_kg"])
+    revised = evaluate(span["upper_payload_kg"], size_stroke_holding_ratings=.1)
     assert revised["selected"] is None
     replay = revised["candidates"][0]["required_com_travel"]["motor_holding"]
+    sized_ratings = replay["gearbox_assembly"]["holding_rating_sizing"]["joints"]
+    shoulder_size = sized_ratings[shoulder]
+    assert shoulder_size["minimum_motor_rating_nm"] == pytest.approx(5.32347917)
+    assert shoulder_size["minimum_gearbox_output_rating_nm"] == pytest.approx(240.08891057)
+    assert not shoulder_size["meets_motor_rating"] and not shoulder_size["meets_gearbox_output_rating"]
+    assert sized_ratings[elbow]["meets_gearbox_output_rating"] is None
+    better = evaluate(25.17, size_stroke_holding_ratings=.1,
+                      motor_standstill_ratings=[(shoulder,5.324),(elbow,5.)],
+                      stroke_part_output_ratings=[(shoulder,"S",240.09),(elbow,"E",169.)])
+    upgraded = better["selected"]["required_com_travel"]["motor_holding"]["gearbox_assembly"]
+    assert upgraded["passes"]
+    assert all(r["meets_motor_rating"] and r["meets_gearbox_output_rating"]
+               for r in upgraded["holding_rating_sizing"]["joints"].values())
     for motor_report, passes in [(gate["motor_holding"], True), (replay, False)]:
         screen = motor_report["joints"][shoulder]["stroke_gearbox_parts"]
         part = screen["candidates"][0]

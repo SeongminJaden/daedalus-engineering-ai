@@ -4177,3 +4177,27 @@ gearbox output ratings. An unqualified starting mass stops the search;
 a finite structural upper mass is required. Stock selection still uses
 the originally specified service range. Replay other configured point
 checks at the qualified mass when adopting the result.
+
+#### Size holding ratings for a payload with capacity in reserve
+
+In the 4/3 mm nominated-assembly command, use
+`--service-payload-range-kg 10 25.17 --size-stroke-holding-ratings .10`.
+This operating point is inside the independently calculated structural
+interval. The inverse screen reports the minimum rated torque such that
+the factored holding demand uses at most 90% of the rating. It considers
+both service masses, stroke centers, joint poses and wall endpoints. The
+specified ratio and static torque transfer factor map output demand to
+motor shaft demand. If a larger catalog motor holding reserve is already
+configured, that reserve applies to the motor.
+
+The 4.77 N·m shoulder motor needs **5.323090205 N·m** and the 215 N·m
+shoulder gearbox needs **240.071368243 N·m** for the stated reserve.
+The extended 25.17 kg case at the 60 mm stroke endpoint governs both.
+For a forward replay, retain the sizing option, replace the shoulder motor
+rating with `--motor-standstill-rating-nm j2_shoulder 5.324`, set
+`--stroke-part-output-rating-nm j2_shoulder S 240.09`, and supply
+`--stroke-part-output-rating-nm j3_elbow E 169`. The stock now qualifies
+and both axes meet the requested reserve. The reserve calculation is
+diagnostic; inspect `gearbox_assembly.holding_rating_sizing.joints` for
+the two reserve verdicts per axis. An omitted gearbox rating leaves its
+verdict null and still reports the required rating.

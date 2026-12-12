@@ -7588,3 +7588,21 @@ the upper mass between 25.043507 and 25.043522 kg. The shoulder motor
 remained below 4.77 N·m on both sides; the 215 N·m gearbox rating was
 crossed. This is a numerical bracket for the specified static cases.
 [Drive sizing and replay](../../core/assembly/README.md#size-the-holding-drives-for-the-payload-excursion).
+
+### 2026-12-12 · assigning marker-registered targets to named bushings
+
+On the local restoration at 1 m, six of 36 projected targets matched
+the next 70 mm row. A 10 mm lookup cutoff removed every wrong match
+but retained only six intended sites. The plain support control gave
+144 correct assignments over four source-readable ranges. Ties were
+tested separately. Job 402 still supplied no pose. The authenticated
+dashboard showed 13 New reports, no replies and 43 credits.
+[Assignment evidence and replay](pai-2-compression.md#does-marker-registration-select-the-intended-bushing).
+
+At a 25.17 kg operating endpoint the inverse holding-rating calculation
+with 10% unused capacity required a shoulder motor of at least
+5.323090205 N·m and a gearbox output of at least 240.071368243 N·m
+(values rounded for display). Full CLI replay selected the 4/3 mm stock
+with the new illustrative ratings. The specified endpoint avoids the
+floating-point sign ambiguity of the stress margin exactly at its
+analytical structural boundary.
