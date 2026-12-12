@@ -4993,3 +4993,25 @@ from 6.638 to **6.785 MPa**, within the illustrative 7 MPa limit.
 The gravity solver includes link self-weight and the separate first
 moments of the tool and workpiece. The probe itself is rigid. This
 static calculation supplies no drive acceleration or tool inertia rating.
+
+#### Size a tool mass budget for the working point
+
+Append `--size-tool-mass` to the static command above. Keep the workpiece
+at 20 kg, the tool center at +50 mm, the working point at +100 mm and the
+allowable bending displacement at 370 µm. The tool mass is the only
+variable. The solver retains link self-weight and workpiece load and adds
+the signed displacement response to one kilogram at the tool center.
+Intersecting the resulting displacement lines with the tolerance sphere
+gives the tool mass interval over the nine poses.
+
+| Forearm stock | Maximum tool mass | Governing pose |
+| --- | ---: | --- |
+| 70 × 50 × 3.4 mm | 0.317195 kg | Extended |
+| 70 × 50 × 3.5 mm | 0.543287 kg | Extended |
+
+For the second row change `--compare-section forearm .07 .05 .0034` to
+`--compare-section forearm .07 .05 .0035`. Both intervals begin at
+zero. A 0.5 kg tool passes the 3.5 mm TCP criterion and exceeds the
+3.4 mm limit. The result `tcp_tool_mass_interval` applies only to
+static gravity bending at the specified working point. Torque ratings,
+stress allowables, probe compliance and moving loads are separate.

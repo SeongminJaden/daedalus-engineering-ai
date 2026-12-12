@@ -8193,3 +8193,16 @@ normal stress was 6.785 MPa at the primary pose, below the specified
 
 The WEB issue dashboard showed 13 New reports without replies and
 43 credits. No duplicate workcell job was submitted.
+
+### 2026-12-12 · Tool mass budget at the probe working point
+
+For the fixed 20 kg workpiece and 370 µm TCP bending limit, a tool
+centered 50 mm along +X admitted 0 to 0.317195 kg with 3.4 mm stock
+and 0 to 0.543287 kg with 3.5 mm stock. A separate root search over
+the nine-pose forward response reproduced both upper bounds. Increasing
+or decreasing tool mass by 1 g around either bound reversed the
+displacement verdict. Full extension governed both cases.
+[Reproduction and scope](../../core/assembly/README.md#size-a-tool-mass-budget-for-the-working-point).
+
+The WEB dashboard still listed 13 New reports with no replies.
+The balance was 43 credits and no additional job was submitted.

@@ -354,3 +354,36 @@ def test_separate_probe_weight_reproduces_static_wrench_at_eccentric_tcp():
         assert row["total_world_m"] == pytest.approx(equivalent["tool_bending"]["poses"][pose]["total_world_m"],abs=1e-15)
     for key,metric in (("tcp_bending","peak_m"),("forearm_root_normal_stress","peak_pa")):
         assert separate[key][metric] == pytest.approx(equivalent[key][metric],rel=1e-12)
+
+
+def test_tcp_tool_mass_limits_on_actual_sections_replay_in_static_solver():
+    from projects.manipulator.arm import Section
+    from projects.manipulator.payload import screen
+    def case(wall,mass):
+        return screen([10,182,130,15,66,15],20.,1.,tool_mass_kg=mass,tool_com_m=[.05,0,0],payload_com_m=[.08,.04,.02],
+                      waypoints={"primary":[0,.5,-1,.2,.5,.3],"extended":[0]*6,"folded":[0,.7,-1.4,0,.7,0]},
+                      interior_samples=3,section_overrides={"forearm":Section(.07,.05,wall)},
+                      tcp_bending_limit=[.1,0,0,.00037],size_tool_mass=True)["candidate"]
+    for wall,expected in ((.0034,.317195332107),(.0035,.543286573527)):
+        interval = case(wall,.5)["tcp_tool_mass_interval"]
+        assert interval["minimum_kg"] == 0. and interval["maximum_kg"] == pytest.approx(expected)
+        assert interval["upper_poses"] == ["extended"]
+        assert case(wall,expected-1e-6)["tcp_bending"]["passes"]
+        assert not case(wall,expected+1e-6)["tcp_bending"]["passes"]
+
+
+def test_tcp_tool_mass_handles_offset_rotations_cancellation_and_no_response():
+    import numpy as np
+    from projects.manipulator.payload_bending import tcp_tool_mass_interval
+    def sample(y,angle):
+        return dict(displacement_tool_m=[0,y,0],rotation_tool_rad=[0,0,angle])
+    zero = sample(0,0)
+    tcp = np.array([.1,0,0])
+    b = {"a":sample(-.003,0),"b":sample(-.004,0)}
+    slopes = {name:sample(0,.01) for name in b}
+    result = tcp_tool_mass_interval(b,slopes,tcp,.001)
+    assert (result["minimum_kg"],result["maximum_kg"]) == pytest.approx((3.,4.))
+    assert result["lower_poses"] == ["b"] and result["upper_poses"] == ["a"]
+    assert not tcp_tool_mass_interval(b,slopes,tcp,.0001)["feasible"]
+    assert tcp_tool_mass_interval({"a":zero},{"a":zero},tcp,0.)["maximum_kg"] is None
+    assert tcp_tool_mass_interval({"a":b["a"]},{"a":zero},tcp,.001)["empty_poses"] == ["a"]

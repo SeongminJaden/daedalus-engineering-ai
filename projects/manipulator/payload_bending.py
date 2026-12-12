@@ -27,6 +27,27 @@ def _tcp_bending_check(bending_rows, tcp_m, limit_m):
                 pose=witness, witness=samples[witness], passes=peak <= limit_m)
 
 
+def tcp_tool_mass_interval(unloaded, unit_tool, tcp_m, limit_m):
+    """Intersect gravity-bending TCP limits on nonnegative tool mass at fixed CoM."""
+    def displacement(sample):
+        translation = np.asarray(sample["displacement_tool_m"])
+        return translation + np.cross(sample["rotation_tool_rad"], tcp_m)
+
+    intervals = {
+        pose: _line_sphere_interval(displacement(row), displacement(unit_tool[pose]), limit_m)
+        for pose, row in unloaded.items()
+    }
+    empty = [pose for pose,bounds in intervals.items() if bounds is None or bounds[1] < 0]
+    valid = {pose:bounds for pose,bounds in intervals.items() if bounds is not None and bounds[1] >= 0}
+    low = max(0., max((bounds[0] for bounds in valid.values()), default=0.))
+    high = min((bounds[1] for bounds in valid.values()), default=math.inf)
+    feasible = not empty and low <= high
+    return dict(feasible=feasible, minimum_kg=low if feasible else None,
+                maximum_kg=high if feasible and math.isfinite(high) else None, empty_poses=empty,
+                lower_poses=[pose for pose,bounds in valid.items() if not empty and bounds[0] == low],
+                upper_poses=[pose for pose,bounds in valid.items() if not empty and math.isfinite(high) and bounds[1] == high])
+
+
 def forearm_stress_check(response, limit_pa):
     forearm = response["beam_peaks"]["forearm"]
     stress = forearm["root_normal_stress_pa"]
