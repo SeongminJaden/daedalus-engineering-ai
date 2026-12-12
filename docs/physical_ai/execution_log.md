@@ -7026,3 +7026,19 @@ shared 0.8 mm position allowance qualified 0 to 22.163099 kg in the
 extended-arm example with 300 N·m joint limits. Both walls at 1.9 mm
 governed: 0.500000 mm of elastic translation and a 0.300000 mm play bound.
 [Inputs and scope](../../core/assembly/README.md#payload-interval-with-a-shared-error-allowance).
+
+### WEB job 400 · best two-face datum bound with fixed reference tilt
+
+Centering at mid-depth yielded 26/36 robust passages under the existing
+diameter, positioning and two-face limits. The tray 1 direction imposes
+a minimum worst-face error of 95.02 µm against the 80 µm allowance,
+independent of translation. Direct geometric witnesses reproduced all
+36 bounds. Thirteen WEB reports remained New, with no replies and 43
+credits. [Translation control](pai-2-compression.md#can-translation-recover-both-end-positions).
+
+### Robot design · select stock for a continuous operating load range
+
+For the extended-arm case, a 10 to 25 kg service range selected 3 mm
+upper and 2 mm forearm stock, totaling 1.723221 kg. The 2/3 mm pair
+qualified only up to 24.978902 kg. The selected pair qualified to
+27.923565 kg under the shared elastic/play, torque and stress criteria.

@@ -1327,3 +1327,31 @@ def test_static_payload_capacity_with_play_replays_both_reduced_walls():
     blocked = select_walls(**(opts | {"elastic_play_limit_m":.0002}),target_kg=0.,elastic_play_capacity=True)
     empty = blocked["candidates"][0]["wall_endpoint_elastic_play_payload_interval"]
     assert not empty["feasible"] and empty["infeasible_witness"]["pose"] == "extended"
+
+
+def test_service_range_selects_lightest_covering_wall_pair_and_traces_near_miss():
+    opts = dict(upper_walls_m=[.002,.003],forearm_walls_m=[.002,.003],waypoints={"extended":[0]*6},
+                target_kg=20.,stress_limit_pa=30e6,tool_limit_m=.0008,limits_nm=[300]*6,
+                elastic_play_spans=[("j2_shoulder",.001)],elastic_play_limit_m=.0008,
+                wall_undersize_m=[.0001,.0001])
+    r = select_walls(**opts,service_payload_range_kg=[10.,25.])
+    assert (r["selected"]["upper_wall_m"],r["selected"]["forearm_wall_m"]) == (.003,.002)
+    prior = select_walls(**opts)["selected"]
+    assert prior["upper_wall_m"] == prior["forearm_wall_m"] == .002
+    failure = r["tradeoffs"][1]["findings"][0]["uncovered"][0]
+    assert failure["shortfall_kg"] == pytest.approx(25.-24.978902004573026)
+    assert failure["witness"]["endpoint"] == "both_reduced" and failure["witness"]["constraint"] == "elastic_backlash"
+    single = dict(opts,upper_walls_m=[.002],forearm_walls_m=[.003])
+    hi = failure["certified_boundary_kg"]
+    assert select_walls(**single,service_payload_range_kg=[hi,hi])["selected"] is not None
+    assert select_walls(**single,service_payload_range_kg=[0.,math.nextafter(hi,math.inf)])["selected"] is None
+    with pytest.raises(ValueError,match="Service payload range"):
+        select_walls(**opts,service_payload_range_kg=[10.,1.])
+
+
+def test_service_range_lower_bound_and_unbounded_upper():
+    from projects.manipulator.wall_sizing import _service_range_check
+    span = dict(feasible=True,min_payload_kg=2.,max_payload_kg=None,lower_witness={"pose":"counterbalanced"})
+    assert _service_range_check(span,2.,1e6)["passes"]
+    assert _service_range_check(span,1.,1e6)["uncovered"] == [
+        dict(side="lower",requested_kg=1.,certified_boundary_kg=2.,shortfall_kg=1.,witness=span["lower_witness"])]

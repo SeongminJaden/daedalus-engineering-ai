@@ -3466,3 +3466,31 @@ A play bound above the shared allowance leaves no certified mass at that pose.
 Other configured checks, such as buckling or allowable tool rotation, retain
 their separate target and reserve verdicts. The result covers the sampled
 poses and discrete manufacturing endpoints in the nominal-pose static model.
+
+#### Select stock for a continuous payload service range
+
+The wall selector accepts `--service-payload-range-kg MIN MAX`, an inclusive
+interval of additional payload mass. The option calculates the shared
+elastic/play payload interval for each candidate and requires coverage of
+both boundaries. Since the intersection of the modeled static constraints
+is an interval, every intermediate mass qualifies as well. The target and
+optional reserve load continue to undergo any other configured checks.
+By default the selector chooses the lightest eligible stock.
+
+For the preceding 20 kg target, offer `--upper-walls-m .002 .003` and
+`--forearm-walls-m .002 .003`, and request `--service-payload-range-kg 10 25`.
+Retain the 0.1 mm undersizes, 300 N·m joint limits, 30 MPa stress limit,
+0.8 mm position limits and 1 mrad shoulder play.
+
+| Nominal upper / forearm wall | Arm-link mass | Certified upper payload | Covers 10 to 25 kg |
+| --- | ---: | ---: | --- |
+| 2 / 2 mm | 1.589214 kg | 22.163099 kg | No |
+| 2 / 3 mm | 1.686406 kg | 24.978902 kg | No |
+| **3 / 2 mm** | **1.723221 kg** | **27.923565 kg** | **Yes, selected** |
+| 3 / 3 mm | 1.820413 kg | 32.534650 kg | Yes |
+
+The 2 / 3 mm pair misses the requested upper mass by **21.098 g**. Its
+`service_payload_range.uncovered` entry identifies the extended pose with
+both walls reduced, where the shared elastic/play bound governs. Intervals
+with a positive minimum also require the requested lower mass to lie inside
+the certified range.

@@ -496,6 +496,21 @@ def _wall_axial_interval(endpoints, target_kg, reserve_kg, field="beam_axial_pay
     return result
 
 
+def _service_range_check(span, low, high):
+    uncovered = []
+    if not span["feasible"]:
+        uncovered.append(dict(side="empty_interval", reason=span["reason"],
+                              witness=span.get("infeasible_witness"),
+                              lower_witness=span.get("lower_witness"), upper_witness=span.get("upper_witness")))
+    else:
+        for side, mass in (("lower",low), ("upper",high)):
+            bound = span["min_payload_kg" if side == "lower" else "max_payload_kg"]
+            if bound is not None and (mass < bound if side == "lower" else mass > bound):
+                uncovered.append(dict(side=side, requested_kg=mass, certified_boundary_kg=bound,
+                                      shortfall_kg=abs(mass-bound), witness=span[side+"_witness"]))
+    return dict(passes=not uncovered, requested_kg=[low,high], uncovered=uncovered)
+
+
 def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, limits_nm, *,
                  target_kg=SPEC.payload_kg, tool_mass_kg=0., tool_com_m=(0., 0., 0.), payload_com_m=(0., 0., 0.), waypoints=None,
                  wall_undersize_m=(0., 0.), joint_stiffness_nm_rad=None, tool_rotation_limit_rad=None, beam_axial_limit_m=None, beam_axial_capacity=False, capacity_root_stress=False, capacity_torsional_shear=False, capacity_von_mises=False, capacity_column=False, capacity_plate=False,
@@ -508,8 +523,13 @@ def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, 
                  include_joint_requirements=False, report_holding_torques=False, required_reserve_kg=0., link_mass_budget_kg=None,
                  selection_objective="min-mass", min_stress_displacement_headroom=0., compare_frontier_torques=False,
                  holding_rating_reserve=None, holding_rating_candidates=None, shared_rating_joints=None,
-                 elastic_play_spans=None, elastic_play_limit_m=None, elastic_play_capacity=False):
+                 elastic_play_spans=None, elastic_play_limit_m=None, elastic_play_capacity=False, service_payload_range_kg=None):
     """Compare catalog pairs at fixed outer dimensions, payload, tool and sampled poses."""
+    if service_payload_range_kg is not None:
+        if (len(service_payload_range_kg) != 2 or any(type(v) not in (int,float) or not math.isfinite(v)
+                for v in service_payload_range_kg) or not 0 <= service_payload_range_kg[0] <= service_payload_range_kg[1]):
+            raise ValueError("Service payload range requires finite nonnegative MIN and MAX in ascending order")
+        elastic_play_capacity = True
     if shared_rating_joints is not None and not holding_rating_candidates:
         raise ValueError("Shared holding rating requires candidate ratings for the requested joints")
     if holding_rating_candidates and holding_rating_reserve is None:
@@ -881,6 +901,11 @@ def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, 
                     passes=demand <= beam_axial_limit_m, load_case=load, payload_kg=mass, endpoint=endpoint,
                     upper_wall_m=point["upper_wall_m"], forearm_wall_m=point["forearm_wall_m"],
                     pose=point["beam_axial_pose"], joints_rad=sample["poses_rad"][point["beam_axial_pose"]])
+        if service_payload_range_kg is not None:
+            span = row["wall_endpoint_elastic_play_payload_interval"]
+            gate = _service_range_check(span, *service_payload_range_kg)
+            row["service_payload_range"] = gate
+            row["passes"] = row["passes"] and gate["passes"]
         if link_mass_budget_kg is not None:
             row["load_cases_pass"] = row["passes"]
             row["mass_budget_spare_kg"] = link_mass_budget_kg - row["arm_link_mass_kg"]
@@ -988,6 +1013,13 @@ def select_walls(upper_walls_m, forearm_walls_m, stress_limit_pa, tool_limit_m, 
             extra = _tradeoff(row["reserve_case"], report)["findings"]
             summary.update(target_payload_passes=row["target_payload_passes"], reserve_passes=row["reserve_case"]["passes"])
             summary["findings"].extend(dict(f, payload_kg=target_kg+required_reserve_kg, load_case="reserve") for f in extra)
+    if service_payload_range_kg is not None:
+        report["service_payload_range_kg"] = list(service_payload_range_kg)
+        for row, summary in zip(rows, report["tradeoffs"]):
+            gate = row["service_payload_range"]
+            if not gate["passes"]:
+                summary["findings"].append(dict(check="service_payload_range", kind="interval_not_covered",
+                                                uncovered=gate["uncovered"]))
     if link_mass_budget_kg is not None:
         load_qualified = [r for r in rows if r["load_cases_pass"] and r.get("payload_tolerance", True) is not None]
         lightest = min(load_qualified, key=lambda r: r["arm_link_mass_kg"], default=None)
@@ -1187,6 +1219,8 @@ def add_static_arguments(parser):
     parser.add_argument("--tool-limit-m", type=float, required=True)
     parser.add_argument("--elastic-play-span", dest="elastic_play_spans", nargs=2, action="append",
                         metavar=("JOINT","FULL_SPAN_RAD"), help="Modeled output backlash for the shared tool-origin budget")
+    parser.add_argument("--service-payload-range-kg", type=float, nargs=2, metavar=("MIN","MAX"),
+                        help="Require the complete closed payload range to satisfy the shared elastic/play capacity checks")
     parser.add_argument("--elastic-play-capacity", action="store_true",
                         help="Intersect torque, root normal stress, elastic displacement and elastic-plus-play bounds over payload mass")
     parser.add_argument("--elastic-play-limit-m", type=float, help="Combined elastic displacement and backlash allowance")

@@ -1,0 +1,441 @@
+{
+  "job": 400,
+  "baseline_sha256": "e1f061cc7b2abc976af24d4ed1fdb47d52a448fc839b397a6b573031f8601439",
+  "datum_limit_um": 80.0,
+  "transverse_error_um": 25.0,
+  "od_plus_um": 10,
+  "sites": [
+    {
+      "target": "bushing-0-0",
+      "reference": "bushing-0-3",
+      "shift_xz_um": [
+        -2.6273453750188045,
+        -24.0409002861285
+      ],
+      "minimum_attainable_worst_face_error_um": 49.184058214430266,
+      "original_margin_um": 343.9621873596117,
+      "export_margin_um": 146.76908879099136,
+      "passes": true
+    },
+    {
+      "target": "bushing-0-1",
+      "reference": "bushing-0-3",
+      "shift_xz_um": [
+        -2.6273453750188045,
+        -24.0409002861285
+      ],
+      "minimum_attainable_worst_face_error_um": 49.184058214430266,
+      "original_margin_um": 343.9619112754482,
+      "export_margin_um": 123.71369677369692,
+      "passes": true
+    },
+    {
+      "target": "bushing-0-2",
+      "reference": "bushing-0-3",
+      "shift_xz_um": [
+        -2.6273453750188045,
+        -24.0409002861285
+      ],
+      "minimum_attainable_worst_face_error_um": 49.184058214430266,
+      "original_margin_um": 343.9619034474717,
+      "export_margin_um": 73.3041223132016,
+      "passes": true
+    },
+    {
+      "target": "bushing-0-3",
+      "reference": "bushing-0-3",
+      "shift_xz_um": [
+        -2.6273453750188045,
+        -24.0409002861285
+      ],
+      "minimum_attainable_worst_face_error_um": 49.184058214430266,
+      "original_margin_um": 343.9621873596117,
+      "export_margin_um": 124.31192570218208,
+      "passes": true
+    },
+    {
+      "target": "bushing-0-4",
+      "reference": "bushing-0-3",
+      "shift_xz_um": [
+        -2.6273453750188045,
+        -24.0409002861285
+      ],
+      "minimum_attainable_worst_face_error_um": 49.184058214430266,
+      "original_margin_um": 343.9619112754482,
+      "export_margin_um": 173.70582581590986,
+      "passes": true
+    },
+    {
+      "target": "bushing-0-5",
+      "reference": "bushing-0-3",
+      "shift_xz_um": [
+        -2.6273453750188045,
+        -24.0409002861285
+      ],
+      "minimum_attainable_worst_face_error_um": 49.184058214430266,
+      "original_margin_um": 343.9619034474717,
+      "export_margin_um": 153.7970801524402,
+      "passes": true
+    },
+    {
+      "target": "bushing-0-6",
+      "reference": "bushing-0-3",
+      "shift_xz_um": [
+        -2.6273453750188045,
+        -24.0409002861285
+      ],
+      "minimum_attainable_worst_face_error_um": 49.184058214430266,
+      "original_margin_um": 343.9621873596117,
+      "export_margin_um": 144.764468921748,
+      "passes": true
+    },
+    {
+      "target": "bushing-0-7",
+      "reference": "bushing-0-3",
+      "shift_xz_um": [
+        -2.6273453750188045,
+        -24.0409002861285
+      ],
+      "minimum_attainable_worst_face_error_um": 49.184058214430266,
+      "original_margin_um": 343.9619112754482,
+      "export_margin_um": 97.02694772919962,
+      "passes": true
+    },
+    {
+      "target": "bushing-0-8",
+      "reference": "bushing-0-3",
+      "shift_xz_um": [
+        -2.6273453750188045,
+        -24.0409002861285
+      ],
+      "minimum_attainable_worst_face_error_um": 49.184058214430266,
+      "original_margin_um": 343.9619034474717,
+      "export_margin_um": 129.68167262933505,
+      "passes": true
+    },
+    {
+      "target": "bushing-1-0",
+      "reference": "bushing-1-1",
+      "shift_xz_um": [
+        -7.5682651376459695,
+        -69.61364599058835
+      ],
+      "minimum_attainable_worst_face_error_um": 95.02398710895628,
+      "original_margin_um": 300.3118772515467,
+      "export_margin_um": 119.40828990311125,
+      "passes": false
+    },
+    {
+      "target": "bushing-1-1",
+      "reference": "bushing-1-1",
+      "shift_xz_um": [
+        -7.5682651376459695,
+        -69.61364599058835
+      ],
+      "minimum_attainable_worst_face_error_um": 95.02398710895628,
+      "original_margin_um": 300.31279655529454,
+      "export_margin_um": 114.40019663428913,
+      "passes": false
+    },
+    {
+      "target": "bushing-1-2",
+      "reference": "bushing-1-1",
+      "shift_xz_um": [
+        -7.5682651376459695,
+        -69.61364599058835
+      ],
+      "minimum_attainable_worst_face_error_um": 95.02398710895628,
+      "original_margin_um": 300.31099132259874,
+      "export_margin_um": 68.08454548077236,
+      "passes": false
+    },
+    {
+      "target": "bushing-1-3",
+      "reference": "bushing-1-1",
+      "shift_xz_um": [
+        -7.5682651376459695,
+        -69.61364599058835
+      ],
+      "minimum_attainable_worst_face_error_um": 95.02398710895628,
+      "original_margin_um": 300.3118772515467,
+      "export_margin_um": -23.696614999918708,
+      "passes": false
+    },
+    {
+      "target": "bushing-1-4",
+      "reference": "bushing-1-1",
+      "shift_xz_um": [
+        -7.5682651376459695,
+        -69.61364599058835
+      ],
+      "minimum_attainable_worst_face_error_um": 95.02398710895628,
+      "original_margin_um": 300.31279655529454,
+      "export_margin_um": 99.45577305295572,
+      "passes": false
+    },
+    {
+      "target": "bushing-1-5",
+      "reference": "bushing-1-1",
+      "shift_xz_um": [
+        -7.5682651376459695,
+        -69.61364599058835
+      ],
+      "minimum_attainable_worst_face_error_um": 95.02398710895628,
+      "original_margin_um": 300.31099132259874,
+      "export_margin_um": 62.89493796814405,
+      "passes": false
+    },
+    {
+      "target": "bushing-1-6",
+      "reference": "bushing-1-1",
+      "shift_xz_um": [
+        -7.5682651376459695,
+        -69.61364599058835
+      ],
+      "minimum_attainable_worst_face_error_um": 95.02398710895628,
+      "original_margin_um": 300.3118772515467,
+      "export_margin_um": 20.61411466949714,
+      "passes": false
+    },
+    {
+      "target": "bushing-1-7",
+      "reference": "bushing-1-1",
+      "shift_xz_um": [
+        -7.5682651376459695,
+        -69.61364599058835
+      ],
+      "minimum_attainable_worst_face_error_um": 95.02398710895628,
+      "original_margin_um": 300.31279655529454,
+      "export_margin_um": 126.83834485151202,
+      "passes": false
+    },
+    {
+      "target": "bushing-1-8",
+      "reference": "bushing-1-1",
+      "shift_xz_um": [
+        -7.5682651376459695,
+        -69.61364599058835
+      ],
+      "minimum_attainable_worst_face_error_um": 95.02398710895628,
+      "original_margin_um": 300.31099132259874,
+      "export_margin_um": 102.75863345308878,
+      "passes": false
+    },
+    {
+      "target": "bushing-2-0",
+      "reference": "bushing-2-3",
+      "shift_xz_um": [
+        4.014167192181148,
+        37.04726118049899
+      ],
+      "minimum_attainable_worst_face_error_um": 62.264140637804516,
+      "original_margin_um": 331.5129410177704,
+      "export_margin_um": 81.40267750096619,
+      "passes": true
+    },
+    {
+      "target": "bushing-2-1",
+      "reference": "bushing-2-3",
+      "shift_xz_um": [
+        4.014167192181148,
+        37.04726118049899
+      ],
+      "minimum_attainable_worst_face_error_um": 62.264140637804516,
+      "original_margin_um": 331.5129410177704,
+      "export_margin_um": 101.92753190080239,
+      "passes": true
+    },
+    {
+      "target": "bushing-2-2",
+      "reference": "bushing-2-3",
+      "shift_xz_um": [
+        4.014167192181148,
+        37.04726118049899
+      ],
+      "minimum_attainable_worst_face_error_um": 62.264140637804516,
+      "original_margin_um": 331.5093069230297,
+      "export_margin_um": 64.27454424324885,
+      "passes": true
+    },
+    {
+      "target": "bushing-2-3",
+      "reference": "bushing-2-3",
+      "shift_xz_um": [
+        4.014167192181148,
+        37.04726118049899
+      ],
+      "minimum_attainable_worst_face_error_um": 62.264140637804516,
+      "original_margin_um": 331.5129410177704,
+      "export_margin_um": 79.58149321148511,
+      "passes": true
+    },
+    {
+      "target": "bushing-2-4",
+      "reference": "bushing-2-3",
+      "shift_xz_um": [
+        4.014167192181148,
+        37.04726118049899
+      ],
+      "minimum_attainable_worst_face_error_um": 62.264140637804516,
+      "original_margin_um": 331.5129410177704,
+      "export_margin_um": 99.0865351035346,
+      "passes": true
+    },
+    {
+      "target": "bushing-2-5",
+      "reference": "bushing-2-3",
+      "shift_xz_um": [
+        4.014167192181148,
+        37.04726118049899
+      ],
+      "minimum_attainable_worst_face_error_um": 62.264140637804516,
+      "original_margin_um": 331.5093069230297,
+      "export_margin_um": 20.059932462887176,
+      "passes": true
+    },
+    {
+      "target": "bushing-2-6",
+      "reference": "bushing-2-3",
+      "shift_xz_um": [
+        4.014167192181148,
+        37.04726118049899
+      ],
+      "minimum_attainable_worst_face_error_um": 62.264140637804516,
+      "original_margin_um": 331.5129410177704,
+      "export_margin_um": 44.3185083362323,
+      "passes": true
+    },
+    {
+      "target": "bushing-2-7",
+      "reference": "bushing-2-3",
+      "shift_xz_um": [
+        4.014167192181148,
+        37.04726118049899
+      ],
+      "minimum_attainable_worst_face_error_um": 62.264140637804516,
+      "original_margin_um": 331.5129410177704,
+      "export_margin_um": 94.66224461307604,
+      "passes": true
+    },
+    {
+      "target": "bushing-2-8",
+      "reference": "bushing-2-3",
+      "shift_xz_um": [
+        4.014167192181148,
+        37.04726118049899
+      ],
+      "minimum_attainable_worst_face_error_um": 62.264140637804516,
+      "original_margin_um": 331.5093069230297,
+      "export_margin_um": 70.79212375407273,
+      "passes": true
+    },
+    {
+      "target": "bushing-3-0",
+      "reference": "bushing-3-5",
+      "shift_xz_um": [
+        38.378625543599306,
+        8.309619088739968
+      ],
+      "minimum_attainable_worst_face_error_um": 64.26795474722789,
+      "original_margin_um": 329.6044143365293,
+      "export_margin_um": 87.12043567885708,
+      "passes": true
+    },
+    {
+      "target": "bushing-3-1",
+      "reference": "bushing-3-5",
+      "shift_xz_um": [
+        38.378625543599306,
+        8.309619088739968
+      ],
+      "minimum_attainable_worst_face_error_um": 64.26795474722789,
+      "original_margin_um": 329.6044143365293,
+      "export_margin_um": 51.62068967569944,
+      "passes": true
+    },
+    {
+      "target": "bushing-3-2",
+      "reference": "bushing-3-5",
+      "shift_xz_um": [
+        38.378625543599306,
+        8.309619088739968
+      ],
+      "minimum_attainable_worst_face_error_um": 64.26795474722789,
+      "original_margin_um": 329.5978853412702,
+      "export_margin_um": 114.81750870740726,
+      "passes": true
+    },
+    {
+      "target": "bushing-3-3",
+      "reference": "bushing-3-5",
+      "shift_xz_um": [
+        38.378625543599306,
+        8.309619088739968
+      ],
+      "minimum_attainable_worst_face_error_um": 64.26795474722789,
+      "original_margin_um": 329.59789995505594,
+      "export_margin_um": 82.60380545971913,
+      "passes": true
+    },
+    {
+      "target": "bushing-3-4",
+      "reference": "bushing-3-5",
+      "shift_xz_um": [
+        38.378625543599306,
+        8.309619088739968
+      ],
+      "minimum_attainable_worst_face_error_um": 64.26795474722789,
+      "original_margin_um": 329.59789995505594,
+      "export_margin_um": -48.238183478149566,
+      "passes": false
+    },
+    {
+      "target": "bushing-3-5",
+      "reference": "bushing-3-5",
+      "shift_xz_um": [
+        38.378625543599306,
+        8.309619088739968
+      ],
+      "minimum_attainable_worst_face_error_um": 64.26795474722789,
+      "original_margin_um": 329.5978853412702,
+      "export_margin_um": 14.828474371142875,
+      "passes": true
+    },
+    {
+      "target": "bushing-3-6",
+      "reference": "bushing-3-5",
+      "shift_xz_um": [
+        38.378625543599306,
+        8.309619088739968
+      ],
+      "minimum_attainable_worst_face_error_um": 64.26795474722789,
+      "original_margin_um": 329.59789995505594,
+      "export_margin_um": 39.41745609505709,
+      "passes": true
+    },
+    {
+      "target": "bushing-3-7",
+      "reference": "bushing-3-5",
+      "shift_xz_um": [
+        38.378625543599306,
+        8.309619088739968
+      ],
+      "minimum_attainable_worst_face_error_um": 64.26795474722789,
+      "original_margin_um": 329.59789995505594,
+      "export_margin_um": 16.672281192612104,
+      "passes": true
+    },
+    {
+      "target": "bushing-3-8",
+      "reference": "bushing-3-5",
+      "shift_xz_um": [
+        38.378625543599306,
+        8.309619088739968
+      ],
+      "minimum_attainable_worst_face_error_um": 64.26795474722789,
+      "original_margin_um": 329.5978853412702,
+      "export_margin_um": 56.256502275200404,
+      "passes": true
+    }
+  ]
+}

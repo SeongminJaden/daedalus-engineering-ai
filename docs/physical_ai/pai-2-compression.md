@@ -1570,3 +1570,34 @@ no exit-location requirement was supplied by a hardware drawing.
 
 Run `python -m scripts.check_workcell_exit_datum docs/physical_ai` to
 reproduce the [per-site positions and bounds](workcell-web-400-exit-datum.json).
+
+### Can translation recover both end positions?
+
+Keep the four reference directions fixed and let the pin axis cross the
+CAD center at mid-depth. This splits the end-to-end lateral drift equally
+between the two faces. At each face the longest semiaxis of the
+position-error ellipse lies along the drift. Half the drift magnitude
+plus that semiaxis is the smallest possible worst-face radial error
+under any translation: along the drift direction, the two outermost
+possible endpoints are separated by twice this distance. The midpoint
+translation attains the bound. It optimizes face location only, so we
+also swept the maximum-diameter pin against the original and export meshes
+with the full transverse error allowance.
+
+| Tray | Lowest attainable worst-face error | Passing all checks after midpoint translation |
+| --- | ---: | ---: |
+| 0 | 49.18 µm | 9/9 |
+| 1 | 95.02 µm | 0/9 |
+| 2 | 62.26 µm | 9/9 |
+| 3 | 64.27 µm | 8/9 |
+
+Coverage rose from 11 to 26 locations under the 80 µm two-face limit.
+Tray 1 requires a different direction or a revised requirement: its
+95.02 µm minimum exceeds the limit even before testing contact. Tray 3
+has one remaining clearance failure at the midpoint translation. Other
+translations there might meet both location and clearance requirements.
+
+Run `python -m scripts.check_workcell_midpoint artifacts/beta/complex-workcell-001 docs/physical_ai`.
+The [36-site record](workcell-web-400-midpoint.json) includes the command
+shifts and both mesh margins. Explicit 3D line-plane intersections at
+the extreme transverse offsets reproduced the worst-face errors.
