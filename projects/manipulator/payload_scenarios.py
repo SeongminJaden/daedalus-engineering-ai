@@ -8,7 +8,7 @@ import sys
 
 from .arm import build_arm
 from .payload import load_waypoints
-from .wall_sizing import POINT_ALLOWABLES, payload_tolerance_rank, add_static_arguments, displacement_point, select_walls
+from .wall_sizing import POINT_ALLOWABLES, _mass_frontier, payload_tolerance_rank, add_static_arguments, displacement_point, select_walls
 
 
 def _structural_measurements(point, report):
@@ -314,7 +314,7 @@ def compare_scenarios(scenarios, *, export_directory=None, static_drives=None, m
                       motor_speed_checks=None, report_signed_drive_torques=False, shared_reduction_joints=None,
                       shared_reduction_candidates=None, catalog_holding_headroom=0., catalog_speed_headroom=0.,
                       catalog_backlash=None, catalog_backlash_limit_m=None, catalog_backlash_tcp_m=None,
-                      catalog_backlash_orientation_limit_rad=None, catalog_backlash_pointing=None, service_com_segment=None, service_com_hull=None, service_com_travel=None, **options):
+                      catalog_backlash_orientation_limit_rad=None, catalog_backlash_pointing=None, service_com_segment=None, service_com_hull=None, service_com_travel=None, compare_com_travel=False, **options):
     """Select one common geometry for a sequence of (name, tool-local XYZ) load cases."""
     if not 1 <= len(scenarios) <= 8:
         raise ValueError("Specify 1 to 8 named payload CoM scenarios")
@@ -353,6 +353,8 @@ def compare_scenarios(scenarios, *, export_directory=None, static_drives=None, m
                 or centers[service_com_segment[0]] == centers[service_com_segment[1]]):
             raise ValueError("Service CoM segment requires a service payload range and two distinct named center locations")
 
+    if compare_com_travel and service_com_travel is None:
+        raise ValueError("Stock travel comparison requires a service CoM travel vector")
     if service_com_travel is not None:
         if (options.get("service_payload_range_kg") is None or len(service_com_travel) != 4
                 or service_com_travel[0] not in centers):
@@ -494,6 +496,16 @@ def compare_scenarios(scenarios, *, export_directory=None, static_drives=None, m
         scope["drive_speed_checks"] = speeds
     result = dict(scenarios=centers, scope=scope, selected=selected, common_count=len(common),
                   candidates=list(candidates.values()))
+    if compare_com_travel:
+        points = []
+        for stock in common:
+            travel = _size_com_travel(stock, options, origin_name, centers[origin_name], delta)
+            stock["service_com_travel"] = travel
+            point = {key:stock[key] for key in ("upper_wall_m","forearm_wall_m","arm_link_mass_kg")}
+            points.append(dict(**point, qualified_travel_m=travel["qualified_travel_m"],
+                               bracket_width_m=travel["bracket_width_m"],
+                               full_travel_covered=travel["first_excluded_sample"] is None))
+        result["mass_travel_frontier"] = _mass_frontier(points, lambda p:-p["qualified_travel_m"])
     if selected is not None:
         # Replay only the chosen gauges; each case must describe the same stock.
         gauges = dict(upper_walls_m=[selected["upper_wall_m"]], forearm_walls_m=[selected["forearm_wall_m"]])
@@ -504,7 +516,7 @@ def compare_scenarios(scenarios, *, export_directory=None, static_drives=None, m
             if row is None:
                 raise ValueError(f"Selected stock no longer qualifies in scenario {name!r}")
             cases[name] = _scenario_case(row, xyz)
-        if service_com_travel is not None:
+        if service_com_travel is not None and not compare_com_travel:
             selected["service_com_travel"] = _size_com_travel(selected, options, origin_name, centers[origin_name], delta)
         selected["holding_torque_envelope"] = _joint_envelope(cases, scope)
         if drives:
@@ -554,6 +566,8 @@ def parse_scenario_arguments(args):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     add_scenario_arguments(parser)
+    parser.add_argument("--compare-com-travel", action="store_true",
+                        help="Compare certified travel against nominal mass for all qualifying stock pairs")
     parser.add_argument("--service-com-travel", nargs=4, metavar=("ORIGIN","DX","DY","DZ"),
                         help="Bracket allowable movement of payload center on selected stock, in tool-local metres")
     parser.add_argument("--service-com-hull", nargs="+", metavar="CENTER",

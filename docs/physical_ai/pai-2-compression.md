@@ -1728,3 +1728,32 @@ directions and rigid geometry. No physical positioning data enter the model.
 
 Run `python -m scripts.optimize_workcell_entry artifacts/beta/complex-workcell-001 docs/physical_ai`
 to reproduce the [bounds and command coordinates](workcell-web-400-entry-optimization.json).
+
+### Command resolution across all 36 bushing entries
+
+We rounded each local XZ entry offset to the nearest multiple of the
+command pitch, with zero at each nominal CAD center. Both pin plans use
+their corrected final entry. The 25 µm positioning-error radius is applied
+after command rounding. The zero-pitch replay reproduced the two stored
+continuous-command witnesses.
+
+| Command pitch | Sites passing with 19.17 mm pin | Sites passing with 19.19 mm pin |
+| --- | ---: | ---: |
+| Continuous | 36/36 | 36/36 |
+| 1 µm | 36/36 | 36/36 |
+| 5 µm | 36/36 | 35/36 |
+| 10 µm | 35/36 | 35/36 |
+| 20 µm | 35/36 | 35/36 |
+
+All failures occur at bushing-3-4. To distinguish rounding from an
+unattainable command, we enumerated every lattice point in the ±55 µm
+entry square for each failed combination. Any point outside that square
+violates the 80 µm entry datum under a 25 µm error disk. On the 5 µm
+grid the larger pin achieved at most 24.393 µm across 529 commands. On
+the 10 µm grid the smaller pin reached at most 24.507 µm across 121.
+The limits apply to the specified grid origin, measured directions and
+saved meshes. A physical controller's command frame and repeatability
+would need separate characterization.
+
+Run `python -m scripts.replay_workcell_command_grid artifacts/beta/complex-workcell-001 docs/physical_ai`
+for the [limiting commands and lattice-search results](workcell-web-400-command-grid.json).

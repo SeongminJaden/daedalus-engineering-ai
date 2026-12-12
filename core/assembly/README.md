@@ -3606,3 +3606,22 @@ set for those checks. Starting from a qualified origin therefore permits
 bisection along the specified straight line. If the full displacement
 qualifies, the requested endpoint is returned directly. Otherwise 16
 bisections preserve a qualified lower endpoint and an excluded upper sample.
+
+#### Mass cost of a longer center-of-mass stroke
+
+In the preceding 80 mm forward-travel command, offer `--forearm-walls-m .002 .003`
+and add `--compare-com-travel`. Each stock pair that qualifies at every
+named scenario is evaluated over the requested travel with the four static
+service checks. The `mass_travel_frontier` lists nominal arm-link mass and
+qualified stroke in order of increasing mass. A design dominated on these
+two measures is omitted from the frontier; individual candidate records
+retain their travel brackets.
+
+With 3 mm upper-arm walls and a 10–25 kg service range, 2 mm forearm walls
+give **47.952881 mm** qualified travel at **1.723221 kg**. A 3 mm forearm
+gives the full **80 mm** at **1.820413 kg**. The additional **97.192 g** of
+arm-link mass buys at least **32.045 mm** more usable stroke, accounting
+for the lighter design's 1.221 µm bracket. For a requested stroke of only
+40 mm, both qualify throughout and the lighter design dominates. The
+comparison uses conservative qualified travel distances and leaves the
+existing stock-selection objective in force.

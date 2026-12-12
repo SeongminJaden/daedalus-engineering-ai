@@ -1,0 +1,249 @@
+{
+  "job": 400,
+  "mesh_sha256": {
+    "workcell.glb": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+    "decoded.glb": "37e6db59740c0376ad0824230ffd6ae00113530ef4f37d8edb8c2a03b02629cb"
+  },
+  "results": [
+    {
+      "nominal_mm": 19.17,
+      "pitch_um": 0,
+      "verified_at_25_um": 36,
+      "excluded_at_25_um": [],
+      "limiting": {
+        "site": "bushing-3-4",
+        "command_um": [
+          30.859375,
+          42.890625
+        ],
+        "gap_um": 27.150832343515674,
+        "lower_um": 27.115162320312965,
+        "upper_um": 27.115212065336607
+      }
+    },
+    {
+      "nominal_mm": 19.17,
+      "pitch_um": 1,
+      "verified_at_25_um": 36,
+      "excluded_at_25_um": [],
+      "limiting": {
+        "site": "bushing-3-4",
+        "command_um": [
+          31,
+          43
+        ],
+        "gap_um": 27.228064763647808,
+        "lower_um": 26.990517360853634,
+        "upper_um": 26.990566877205715
+      }
+    },
+    {
+      "nominal_mm": 19.17,
+      "pitch_um": 5,
+      "verified_at_25_um": 36,
+      "excluded_at_25_um": [],
+      "limiting": {
+        "site": "bushing-3-4",
+        "command_um": [
+          30,
+          45
+        ],
+        "gap_um": 29.394065404742875,
+        "lower_um": 25.303443901616884,
+        "upper_um": 25.303490322892195
+      }
+    },
+    {
+      "nominal_mm": 19.17,
+      "pitch_um": 10,
+      "verified_at_25_um": 35,
+      "excluded_at_25_um": [
+        "bushing-3-4"
+      ],
+      "limiting": {
+        "site": "bushing-3-4",
+        "command_um": [
+          30,
+          40
+        ],
+        "gap_um": 24.50668927383326,
+        "lower_um": 24.50668927383326,
+        "upper_um": 24.50668927383326,
+        "grid_search": {
+          "count": 121,
+          "best": {
+            "site": "bushing-3-4",
+            "command_um": [
+              30,
+              40
+            ],
+            "gap_um": 24.50668927383326,
+            "lower_um": 24.50668927383326,
+            "upper_um": 24.50668927383326
+          },
+          "largest_upper_um": 24.50668927383326
+        }
+      }
+    },
+    {
+      "nominal_mm": 19.17,
+      "pitch_um": 20,
+      "verified_at_25_um": 35,
+      "excluded_at_25_um": [
+        "bushing-3-4"
+      ],
+      "limiting": {
+        "site": "bushing-3-4",
+        "command_um": [
+          40,
+          40
+        ],
+        "gap_um": 22.396187386368283,
+        "lower_um": 22.396187386368283,
+        "upper_um": 22.396187386368283,
+        "grid_search": {
+          "count": 25,
+          "best": {
+            "site": "bushing-3-4",
+            "command_um": [
+              40,
+              40
+            ],
+            "gap_um": 22.396187386368283,
+            "lower_um": 22.396187386368283,
+            "upper_um": 22.396187386368283
+          },
+          "largest_upper_um": 22.396187386368283
+        }
+      }
+    },
+    {
+      "nominal_mm": 19.19,
+      "pitch_um": 0,
+      "verified_at_25_um": 36,
+      "excluded_at_25_um": [],
+      "limiting": {
+        "site": "bushing-3-4",
+        "command_um": [
+          -38.7890625,
+          37.1484375
+        ],
+        "gap_um": 26.237409439744397,
+        "lower_um": 26.237409439744397,
+        "upper_um": 26.237409439744397
+      }
+    },
+    {
+      "nominal_mm": 19.19,
+      "pitch_um": 1,
+      "verified_at_25_um": 36,
+      "excluded_at_25_um": [],
+      "limiting": {
+        "site": "bushing-3-4",
+        "command_um": [
+          -39,
+          37
+        ],
+        "gap_um": 26.136833859693454,
+        "lower_um": 26.136833859693454,
+        "upper_um": 26.136833859693454
+      }
+    },
+    {
+      "nominal_mm": 19.19,
+      "pitch_um": 5,
+      "verified_at_25_um": 35,
+      "excluded_at_25_um": [
+        "bushing-3-4"
+      ],
+      "limiting": {
+        "site": "bushing-3-4",
+        "command_um": [
+          -40,
+          35
+        ],
+        "gap_um": 24.392933594411303,
+        "lower_um": 24.392933594411303,
+        "upper_um": 24.392933594411303,
+        "grid_search": {
+          "count": 529,
+          "best": {
+            "site": "bushing-3-4",
+            "command_um": [
+              -40,
+              35
+            ],
+            "gap_um": 24.392933594411303,
+            "lower_um": 24.392933594411303,
+            "upper_um": 24.392933594411303
+          },
+          "largest_upper_um": 24.392933594411303
+        }
+      }
+    },
+    {
+      "nominal_mm": 19.19,
+      "pitch_um": 10,
+      "verified_at_25_um": 35,
+      "excluded_at_25_um": [
+        "bushing-3-4"
+      ],
+      "limiting": {
+        "site": "bushing-3-4",
+        "command_um": [
+          -40,
+          40
+        ],
+        "gap_um": 29.2803097267047,
+        "lower_um": 23.43143216485343,
+        "upper_um": 23.431457505076196,
+        "grid_search": {
+          "count": 121,
+          "best": {
+            "site": "bushing-3-4",
+            "command_um": [
+              -40,
+              40
+            ],
+            "gap_um": 29.2803097267047,
+            "lower_um": 23.43143216485343,
+            "upper_um": 23.431457505076196
+          },
+          "largest_upper_um": 23.431457505076196
+        }
+      }
+    },
+    {
+      "nominal_mm": 19.19,
+      "pitch_um": 20,
+      "verified_at_25_um": 35,
+      "excluded_at_25_um": [
+        "bushing-3-4"
+      ],
+      "limiting": {
+        "site": "bushing-3-4",
+        "command_um": [
+          -40,
+          40
+        ],
+        "gap_um": 29.2803097267047,
+        "lower_um": 23.43143216485343,
+        "upper_um": 23.431457505076196,
+        "grid_search": {
+          "count": 25,
+          "best": {
+            "site": "bushing-3-4",
+            "command_um": [
+              -40,
+              40
+            ],
+            "gap_um": 29.2803097267047,
+            "lower_um": 23.43143216485343,
+            "upper_um": 23.431457505076196
+          },
+          "largest_upper_um": 23.431457505076196
+        }
+      }
+    }
+  ]
+}

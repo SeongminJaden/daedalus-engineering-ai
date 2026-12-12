@@ -7122,3 +7122,19 @@ even with commands rounded to integer micrometres. The source and returned
 meshes were reused offline. The refreshed WEB dashboard showed 13 New
 reports, no replies and 43 credits.
 [Bounds and reproduction](pai-2-compression.md#adjusting-one-entry-command-to-maximize-lateral-tolerance).
+
+### WEB job 400 · finite command resolution
+
+The 5 µm entry grid retained all 36 positions for the 19.17 mm plan and
+35 for the 19.19 mm plan. The latter failed at bushing-3-4 across every
+eligible grid command. Both plans passed on the 1 µm grid. The dashboard
+showed 13 New reports without replies and 43 credits. This offline replay
+used the saved source and export.
+[Grid origin, conditions and counts](pai-2-compression.md#command-resolution-across-all-36-bushing-entries).
+
+### Robot design · link mass and required payload-center translation
+
+At full extension with a 10–25 kg service load, increasing the forearm
+wall from 2 to 3 mm adds 97.192 g and allows the full 80 mm forward
+translation. For a 40 mm requirement, the lighter stock already covers
+the stroke. [CLI comparison](../../core/assembly/README.md#mass-cost-of-a-longer-center-of-mass-stroke).

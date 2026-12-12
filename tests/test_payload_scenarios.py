@@ -562,3 +562,21 @@ def test_service_com_travel_brackets_payload_capacity_and_replays_both_sides():
     assert inside["qualified_travel_m"] == .04 and inside["first_excluded_sample"] is None
     with pytest.raises(ValueError,match="nonzero finite"):
         run(0.)
+
+
+def test_mass_travel_frontier_shows_cost_of_full_com_motion_and_dominance():
+    opts = dict(upper_walls_m=[.003],forearm_walls_m=[.002,.003],target_kg=20.,limits_nm=[300]*6,
+                stress_limit_pa=30e6,tool_limit_m=.0008,elastic_play_spans=[("j2_shoulder",.001)],
+                elastic_play_limit_m=.0008,wall_undersize_m=[.0001,.0001],
+                service_payload_range_kg=[10.,25.],waypoints={"extended":[0]*6},compare_com_travel=True)
+    def run(dx):
+        return compare_scenarios([("origin",[0,0,0])], **opts,service_com_travel=["origin",dx,0,0])
+    r = run(.08)
+    light, heavy = r["mass_travel_frontier"]
+    assert light["qualified_travel_m"] == pytest.approx(.047952881) and not light["full_travel_covered"]
+    assert heavy["qualified_travel_m"] == .08 and heavy["full_travel_covered"]
+    assert heavy["arm_link_mass_kg"]-light["arm_link_mass_kg"] == pytest.approx(.097192108)
+    assert r["selected"]["forearm_wall_m"] == .002
+    short = run(.04)
+    assert len(short["mass_travel_frontier"]) == 1 and short["mass_travel_frontier"][0]["forearm_wall_m"] == .002
+    assert len(short["candidates"]) == 2
