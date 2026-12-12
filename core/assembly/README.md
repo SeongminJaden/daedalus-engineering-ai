@@ -3259,3 +3259,13 @@ and the conservative upper bound over the full play ranges. If these fall
 on opposite sides of the allowance, the result is `inconclusive` and the
 ratio is omitted from the viable list. The allowance covers gearbox play
 alone. Elastic deflection has a separate limit.
+
+To measure the play at a probe tip, add `--catalog-backlash-tcp-m .35 0 0`
+to the same command. This places the measurement point 350 mm along the
+local tool X axis. At the extended pose the observed tip excursions are
+**0.853481 mm** for ratio 52 and **3.413921 mm** for ratio 55. Both exceed
+the 0.8 mm allowance, so the viable list is empty. The nonzero offset
+uses the `tcp_backlash` output field, including the nominal and displaced
+world coordinates at the witness. Omission or an explicit zero offset
+preserves the `tool_origin_backlash` record. The TCP specifies the
+measurement location; payload mass and center of mass remain separate inputs.

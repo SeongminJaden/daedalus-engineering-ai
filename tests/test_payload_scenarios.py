@@ -442,14 +442,23 @@ def test_shared_reduction_catalog_joint_play_at_extended_tool_origin():
                 motor_standstill_ratings=[(a,4.),(b,3.)], motor_speed_checks=[(a,1.,70.),(b,2.,110.)],
                 shared_reduction_joints=[a,b], shared_reduction_candidates=[52,55])
     spans = [(52,a,.001),(52,b,.001),(55,a,.004),(55,b,.004)]
-    def run(limit):
+    def run(limit, **kw):
         return compare_scenarios([("center",[0,0,0])], **opts, catalog_backlash=spans,
-                                 catalog_backlash_limit_m=limit)["selected"]["shared_reduction_interval"]
+                                 catalog_backlash_limit_m=limit, **kw)["selected"]["shared_reduction_interval"]
     result = run(.0008)
     assert result["viable_abs_ratios"] == [52]
     low, high = [item["tool_origin_backlash"] for item in result["candidate_drive_demands"]]
     assert low["continuous_play_upper_bound"]["error_m"] < .0008 < high["observed_corner_max"]["error_m"]
     assert high["observed_corner_max"]["pose"] == "extended"
+    assert run(.0008, catalog_backlash_tcp_m=[0.,0.,0.]) == result
+    offset = run(.0008, catalog_backlash_tcp_m=[.35,0.,0.])
+    assert offset["viable_abs_ratios"] == []
+    sweep = offset["candidate_drive_demands"][0]["tcp_backlash"]
+    assert sweep["tcp_tool_local_m"] == [.35,0.,0.]
+    assert sweep["observed_corner_max"]["error_m"] == pytest.approx(.000853480734)
+    assert sweep["verdict"] == "observed_exceedance"
+    with pytest.raises(ValueError, match="TCP requires"):
+        run(.0008, catalog_backlash_tcp_m=[float("nan"),0.,0.])
     between = (low["observed_corner_max"]["error_m"] + low["continuous_play_upper_bound"]["error_m"])/2
     uncertain = run(between)
     assert uncertain["candidate_drive_demands"][0]["tool_origin_backlash"]["verdict"] == "inconclusive"

@@ -6874,3 +6874,20 @@ of the two joints, only 52:1 met the 0.8 mm tool-origin allowance.
 Its displacement upper bound was 0.503481 mm. A sampled flank
 configuration at 55:1 produced 2.013922 mm of displacement.
 [Assumptions and CLI](../../core/assembly/README.md#shared-reductions-with-measured-output-backlash).
+
+### WEB job 400 · full-ring guidance at every workcell bushing
+
+Five export locations cleared the vertical pin but interfered under
+full-ring guidance. One interfered in both orientations. All 36 estimated
+directions passed on the original bores. The prior reference location
+reproduced its archived margins and all 36 export slopes matched a
+separate first-harmonic calculation. The dashboard showed 13 New
+reports without replies and 43 credits. [Results by location](pai-2-compression.md#full-ring-insertion-across-the-workcell).
+
+### Robot design · backlash at an offset probe tip
+
+For a probe tip 350 mm along local tool X, simulated flank configurations
+gave 0.853481 mm displacement at 52:1 and 3.413921 mm at 55:1.
+Both exceed the example's 0.8 mm limit, although 52:1 qualifies at the
+tool origin. These results use the assumed joint play from the preceding
+catalog example. [Probe configuration](../../core/assembly/README.md#shared-reductions-with-measured-output-backlash).

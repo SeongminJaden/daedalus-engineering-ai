@@ -1317,3 +1317,30 @@ starts the missing run at site zero, and subsequent elements advance
 counterclockwise in the XZ coordinate plot. The stored slope components
 were checked by independently centering the retained coordinates and
 solving the two-variable normal equations.
+
+### Full-ring insertion across the workcell
+
+We extended the 16-point plane estimate from bushing-3-0 to every named
+bushing in job 400. Each of the 36 locations used the original bore
+center, the same upper-face datum and the same 19.2 mm pin. The control
+retains the export-derived direction and replaces only the bushing surface
+with its original CAD-derived mesh.
+
+| Bore mesh | Direction | Locations with positive radial clearance | Smallest radial margin |
+| --- | --- | ---: | ---: |
+| Original | Original 16-site fit | 36/36 | +396.95 µm |
+| Export | Vertical | 35/36 | −18.26 µm |
+| Export | Export 16-site fit | 30/36 | −91.41 µm |
+| Original | Export 16-site fit | 36/36 | +29.77 µm |
+
+Five exported bushings that clear a vertical pin develop interference
+when the pin follows the fitted normal. A sixth, bushing-3-4, interferes
+in both orientations. All 36 export directions clear their corresponding
+original bores, so direction error alone does not reproduce any of the
+six failures on the original geometry. The largest guided interference
+occurs at bushing-2-6. These are exhaustive mesh checks within one
+synthetic workcell, with ideal ray heights and known bore centers.
+
+Run `python -m scripts.measure_workcell_ring_alignment artifacts/beta/complex-workcell-001`.
+The [per-bushing results](workcell-web-400-ring-alignment.json) preserve
+the source and export hashes, directions and margins.
