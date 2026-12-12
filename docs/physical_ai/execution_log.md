@@ -7627,3 +7627,17 @@ gearbox lacked an output rating. With a 5.324 N·m shoulder motor, a
 240.09 N·m shoulder gearbox and a 169 N·m elbow gearbox, the 4/3 mm
 design qualified. The focused integration regression passed.
 [Assembly example](../../core/assembly/README.md).
+
+### 2026-12-12 · limiting holding component and marker retest controls
+
+At 25.17 kg the 240.09 N·m shoulder gearbox limits common holding reserve
+to 10.00698429%. The strict selection replay accepted the computed fraction
+and rejected the next larger representable fraction. Missing output ratings
+leave the common reserve unknown. See the [static design example](../../core/assembly/README.md).
+
+The WEB report dashboard still showed 13 New reports, no replies and 43
+credits. Five local controls now distinguish valid marker rotation from
+malformed corner order before replaying range and registration. The archived
+planar comparison and all bushing-layout rows reproduced byte-for-byte.
+No new service job or issue was submitted.
+[Retest procedure](pai-2-compression.md#marker-center-and-heading-after-local-texture-restoration).

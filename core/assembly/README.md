@@ -4217,3 +4217,19 @@ gearbox and 169 N·m elbow gearbox to qualify the 4/3 mm stock. Inspect
 `required_com_travel.holding_rating_reserve` for the verdict and failed
 axes. When drive-payload sizing is also requested, its upper-load search
 applies the same reserve requirements.
+
+The same 25.17 kg calculation reports the maximum common unused fraction
+of the nominated motor and gearbox holding ratings in
+`holding_rating_sizing.achievable_common_reserve`. With the upgraded
+ratings above, the 240.09 N·m shoulder gearbox limits the assembly to
+**10.00698429%** common reserve. Its 5.324 N·m motor has more headroom.
+The calculation takes the minimum of `1 − demand/rating` over every
+nominated motor and gearbox output. Read `limiting` for all exact ties
+and the corresponding joint entry for the governing pose.
+
+A fraction in [0, 1) is rounded downward for direct reuse with the reserve
+gate. A value of 1 means every modeled holding demand is zero.
+A negative fraction quantifies overload. An omitted gearbox output
+rating leaves the assembly-wide fraction unknown and the report lists
+the unrated joints. Speed, displacement, and other stock checks retain
+their independent verdicts.

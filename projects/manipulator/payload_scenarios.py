@@ -564,6 +564,19 @@ def _size_drive_payload(stock, options, centers, span, drives, ratings, speeds, 
                 qualified=accepted, excluded=excluded)
 
 
+def _common_holding_reserve(fractions, missing):
+    if missing:
+        return dict(status="missing_output_rating", fraction=None, missing_output_joints=missing, limiting=[])
+    minimum = min(fractions.values())
+    # Round toward a smaller reserve so the reported value replays at equality.
+    value = float(minimum)
+    if value > minimum:
+        value = math.nextafter(value, -math.inf)
+    return dict(status="overloaded" if minimum < 0 else "rated", fraction=value,
+                missing_output_joints=[], limiting=[dict(joint=joint, component=component)
+                    for (joint, component), reserve in fractions.items() if reserve == minimum])
+
+
 def _stroke_motor_screen(stock, options, start, end, drives, ratings, speeds, catalogs, parts, part_ratings, part_play, assembly, play_allowances, size_play, holding_headroom, speed_headroom, range_limit, rating_reserve):
     low, high = options["service_payload_range_kg"]
     directional_limits = {mode:options[f"root_{mode}_limit_pa"] for mode in ("tension", "compression")
@@ -629,6 +642,8 @@ def _stroke_motor_screen(stock, options, start, end, drives, ratings, speeds, ca
                 service_interval=combined, passes=all(axes.values()) and combined["requested_covered"])
         if rating_reserve is not None:
             sized = {}
+            fractions = {}
+            missing = []
             for joint, name in assembly.items():
                 required = outputs["joints"][joint]["required_nm"]
                 ratio, factor = parts[joint][name]
@@ -636,6 +651,11 @@ def _stroke_motor_screen(stock, options, start, end, drives, ratings, speeds, ca
                 motor_min = minimum_holding_rating(motor_demand, max(holding_headroom, rating_reserve))
                 output_min = minimum_holding_rating(required, rating_reserve)
                 supplied = part_ratings.get(joint, {}).get(name)
+                fractions[joint, "motor"] = 1 - motor_demand / Fraction(ratings[joint])
+                if supplied is None:
+                    missing.append(joint)
+                else:
+                    fractions[joint, "gearbox_output"] = 1 - Fraction(required) / Fraction(supplied)
                 sized[joint] = dict(part=name, motor_reserve=max(holding_headroom, rating_reserve),
                     minimum_motor_rating_nm=motor_min, motor_upgrade_nm=max(0., motor_min-ratings[joint]),
                     minimum_gearbox_output_rating_nm=output_min,
@@ -643,7 +663,8 @@ def _stroke_motor_screen(stock, options, start, end, drives, ratings, speeds, ca
                     meets_motor_rating=ratings[joint] >= motor_min,
                     meets_gearbox_output_rating=None if supplied is None else supplied >= output_min,
                     witness=outputs["joints"][joint]["governing_witness"])
-            motors["gearbox_assembly"]["holding_rating_sizing"] = dict(reserve=rating_reserve, joints=sized)
+            motors["gearbox_assembly"]["holding_rating_sizing"] = dict(
+                    reserve=rating_reserve, joints=sized, achievable_common_reserve=_common_holding_reserve(fractions, missing))
         if play_allowances:
             actual = {j:w + play_allowances.get(j,0.) for j,w in spans.items()}
             nominal = motors["gearbox_assembly"]

@@ -1125,7 +1125,10 @@ def test_required_rating_reserve_gates_stock_on_complete_nominated_ratings():
         return compare_scenarios([("center",[0,0,0])], **(options | changes))
 
     nominal = run()
-    sized = nominal["selected"]["required_com_travel"]["motor_holding"]["gearbox_assembly"]["holding_rating_sizing"]["joints"]
+    report = nominal["selected"]["required_com_travel"]["motor_holding"]["gearbox_assembly"]["holding_rating_sizing"]
+    sized = report["joints"]
+    assert report["achievable_common_reserve"]["fraction"] is None
+    assert report["achievable_common_reserve"]["missing_output_joints"] == [elbow]
     enforced = run(require_stroke_rating_reserve=True)
     assert enforced["selected"] is None
     gate = enforced["candidates"][0]["required_com_travel"]
@@ -1136,5 +1139,22 @@ def test_required_rating_reserve_gates_stock_on_complete_nominated_ratings():
                     motor_standstill_ratings=[(j,sized[j]["minimum_motor_rating_nm"]) for j,_ in parts],
                     stroke_part_output_ratings=[(j,p,sized[j]["minimum_gearbox_output_rating_nm"]) for j,p in parts])
     assert qualified["selected"]["required_com_travel"]["holding_rating_reserve"]["passes"]
+    achieved = qualified["selected"]["required_com_travel"]["motor_holding"]["gearbox_assembly"]["holding_rating_sizing"]["achievable_common_reserve"]
+    assert achieved["fraction"] == pytest.approx(.1)
+    assert achieved["limiting"]
     with pytest.raises(ValueError, match="size-stroke-holding-ratings"):
         run(require_stroke_rating_reserve=True, size_stroke_holding_ratings=None)
+
+
+def test_common_holding_reserve_retains_exact_ties_and_reports_signed_overload():
+    from fractions import Fraction
+    from projects.manipulator.payload_scenarios import _common_holding_reserve
+
+    fractions = {("a","motor"):Fraction(1,10), ("a","gearbox_output"):Fraction(1,10),
+                 ("b","motor"):Fraction(1,10)+Fraction(1,10**20)}
+    reserve = _common_holding_reserve(fractions, [])
+    assert set((r["joint"],r["component"]) for r in reserve["limiting"]) == {("a","motor"),("a","gearbox_output")}
+    assert Fraction(reserve["fraction"]) <= Fraction(1,10) < Fraction(math.nextafter(reserve["fraction"],1.))
+    fractions["b","motor"] = Fraction(-1,8)
+    overloaded = _common_holding_reserve(fractions, [])
+    assert overloaded["status"] == "overloaded" and overloaded["fraction"] == -.125

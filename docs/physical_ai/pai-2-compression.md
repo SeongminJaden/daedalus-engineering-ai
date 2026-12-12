@@ -658,6 +658,15 @@ IDs or a missed detection yields `NA`. A missing camera position invalidates
 the comparison. The 24 px and 16 px views exceed the source's readable range
 and remain exploratory.
 
+Candidate corners must form a strictly convex quadrilateral in the
+clockwise detector order in image coordinates. For example, reversing
+the winding of a 32 px square preserves its apparent 1,000 mm range
+despite invalidating the corner correspondence. The replay rejects
+reversed, crossed, concave and collapsed corner sets before estimating
+range or transferring the pose. A genuine quarter turn preserves the
+range and returns a 90° rotation. The controls can be replayed with
+`python -m pytest -q tests/test_marker_range_control.py`.
+
 ### Marker center and heading after local texture restoration
 
 At the four source-readable distances, restoring the marker texture

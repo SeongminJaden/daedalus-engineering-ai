@@ -14,6 +14,12 @@ def estimate_mm(view):
         raise ValueError("Expected four ordered marker corners")
     if len(set(map(tuple, corners))) != 4:
         raise ValueError("Expected four distinct marker corners")
+    # In the renderer's image coordinates (+Y down), detector corners run clockwise.
+    for i, (ax, ay) in enumerate(corners):
+        bx, by = corners[(i + 1) % 4]
+        cx, cy = corners[(i + 2) % 4]
+        if (bx - ax) * (cy - by) <= (by - ay) * (cx - bx):
+            raise ValueError("Expected a strictly convex clockwise marker in image coordinates")
     mean_side_px = sum(dist(a, b) for a, b in zip(corners, corners[1:] + corners[:1])) / 4
     return 400 * 80 / mean_side_px  # focal length (px) times black border width (mm)
 
