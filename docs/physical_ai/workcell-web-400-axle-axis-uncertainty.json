@@ -1,0 +1,22 @@
+{
+  "job": 400,
+  "site": "pin-23-1",
+  "export_sha256": "89ed5d99dfe970c26dd88b38ea7765fd3dc024348ec39515360fcddfe9d5b7b1",
+  "radial_band_mm": [
+    5.75,
+    6.25
+  ],
+  "nominal_axis_xy_m": [
+    1.1500000000000001,
+    0.78
+  ],
+  "translation_xy_mm": [
+    -0.15810105940473282,
+    -0.06737233633664474
+  ],
+  "measured_inner_mm": 5.753270027724649,
+  "measured_outer_mm": 6.246729972306318,
+  "guaranteed_error_radius_mm": 0.0032700276936816763,
+  "error_radius_upper_bound_mm": 0.0033522442071031327,
+  "bounding_box_splits": 70
+}

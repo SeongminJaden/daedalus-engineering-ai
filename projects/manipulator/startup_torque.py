@@ -14,29 +14,40 @@ from .arm import build_arm, starting_sections
 from .payload import _parse_sections, _section_changes
 
 
-def _acceleration_interval(names, gravity, inertia_column, ratings):
-    """Intersect |gravity + inertia_column * alpha| <= rating across joint outputs."""
+def _rated_interval(names, bias, slopes, ratings, unit, *, nonnegative=False):
+    """Intersect the affine output torque limits on one scalar parameter."""
     lower, upper = {}, {}
     constant_overloads = []
-    for name, g, coupling, cap in zip(names, gravity, inertia_column, ratings, strict=True):
-        g, coupling, cap = map(Fraction, (g, coupling, cap))
-        if coupling:
-            lower[name], upper[name] = sorted(((-cap-g)/coupling, (cap-g)/coupling))
-        elif abs(g) > cap:
+    for name, base, slope, cap in zip(names, bias, slopes, ratings, strict=True):
+        base, slope, cap = map(Fraction, (base, slope, cap))
+        if slope:
+            lower[name], upper[name] = sorted(((-cap-base)/slope, (cap-base)/slope))
+        elif abs(base) > cap:
             constant_overloads.append(name)
     lo, hi = max(lower.values(), default=None), min(upper.values(), default=None)
-    feasible = not constant_overloads and (lo is None or lo <= hi)
-    result = dict(feasible=feasible, static_holding_passes=all(abs(g) <= cap for g,cap in zip(gravity,ratings)),
-                  minimum_rad_s2=None, maximum_rad_s2=None, constant_overloads=constant_overloads,
+    if nonnegative:
+        lo = max(0, lo) if lo is not None else 0
+    feasible = not constant_overloads and (hi is None or lo <= hi)
+    low_key, high_key = "minimum_"+unit, "maximum_"+unit
+    result = dict(feasible=feasible, constant_overloads=constant_overloads,
                   lower_limiting_joints=[name for name,v in lower.items() if v == lo],
                   upper_limiting_joints=[name for name,v in upper.items() if v == hi])
+    result[low_key] = result[high_key] = None
     if feasible and lo is not None:
-        a, b = float(lo), float(hi)
-        result["minimum_rad_s2"] = math.nextafter(a, math.inf) if a < lo else a
-        result["maximum_rad_s2"] = math.nextafter(b, -math.inf) if b > hi else b
-        if result["minimum_rad_s2"] > result["maximum_rad_s2"]:
-            result.update(feasible=False, minimum_rad_s2=None, maximum_rad_s2=None,
-                          reason="no representable acceleration inside interval")
+        a = float(lo)
+        result[low_key] = math.nextafter(a, math.inf) if a < lo else a
+    if feasible and hi is not None:
+        b = float(hi)
+        result[high_key] = math.nextafter(b, -math.inf) if b > hi else b
+        if result[low_key] > result[high_key]:
+            result.update(feasible=False, reason="no representable value inside interval")
+            result[low_key] = result[high_key] = None
+    return result
+
+
+def _acceleration_interval(names, gravity, inertia_column, ratings):
+    result = _rated_interval(names, gravity, inertia_column, ratings, "rad_s2")
+    result["static_holding_passes"] = all(abs(g) <= cap for g,cap in zip(gravity,ratings))
     return result
 
 
@@ -63,8 +74,12 @@ def startup_torque(pose_rad, joint, acceleration_rad_s2, *, payload_kg=0., paylo
     def evaluate(design):
         center = transform_point(forward_kinematics(design,q).tool, local_com)
         jac = position_jacobian(design, q, point_world=center)
-        column = mass_matrix(design, q, density)[:, axis] + payload_kg * (jac.T @ jac[:, axis])
-        gravity = joint_torques(design, q, density) - jac.T @ (payload_kg * gravity_vector())
+        arm_column = mass_matrix(design, q, density)[:, axis]
+        unit_column = jac.T @ jac[:, axis]
+        arm_gravity = joint_torques(design, q, density)
+        unit_gravity = -jac.T @ gravity_vector()
+        column = arm_column + payload_kg * unit_column
+        gravity = arm_gravity + payload_kg * unit_gravity
         dynamic = column * acceleration_rad_s2
         total = gravity + dynamic
         if not all(np.isfinite(v).all() for v in (column,gravity,dynamic,total)):
@@ -78,6 +93,12 @@ def startup_torque(pose_rad, joint, acceleration_rad_s2, *, payload_kg=0., paylo
             interval["requested_passes"] = bool(interval["feasible"] and (lo is None or lo <= acceleration_rad_s2)
                                                 and (hi is None or acceleration_rad_s2 <= hi))
             result["acceleration_interval"] = interval
+            mass_span = _rated_interval(names, arm_gravity + acceleration_rad_s2*arm_column,
+                                        unit_gravity + acceleration_rad_s2*unit_column, ratings, "kg", nonnegative=True)
+            low_mass, high_mass = mass_span["minimum_kg"], mass_span["maximum_kg"]
+            mass_span["requested_passes"] = bool(mass_span["feasible"] and low_mass <= payload_kg
+                                                 and (high_mass is None or payload_kg <= high_mass))
+            result["payload_interval"] = mass_span
         if ratio is not None:
             result["motor_reflected_load_inertia_kg_m2"] = reflected_inertia_kg_m2(float(column[axis]),ratio)
         return result

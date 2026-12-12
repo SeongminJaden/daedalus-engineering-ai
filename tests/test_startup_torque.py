@@ -102,3 +102,34 @@ def test_eccentric_payload_gravity_and_acceleration_match_finite_difference_virt
     assert not loaded["acceleration_interval"]["requested_passes"]
     with pytest.raises(ValueError,match="tool-local"):
         startup_torque(q,"j3_elbow",acceleration,payload_com_m=(0,float("inf"),0))
+
+
+def test_inverse_payload_boundary_matches_all_six_direct_outputs():
+    q = [0,.5,-1,.2,.5,.3]
+    ratings = [30.,141.,95.,20.,50.,20.]
+    options = dict(payload_com_m=(.08,.04,.02),section_overrides={"forearm":Section(.07,.05,.003)})
+    report = startup_torque(q,"j3_elbow",4.,limits_nm=ratings,payload_kg=20.,**options)
+    for design, expected in (("baseline",17.67308514),("candidate",17.68637462)):
+        span = report[design]["payload_interval"]
+        assert span["minimum_kg"] == 0 and span["maximum_kg"] == pytest.approx(expected)
+        assert not span["requested_passes"] and span["upper_limiting_joints"] == ["j3_elbow"]
+        for extra, passes in ((0.,True),(1e-6,False)):
+            torques = startup_torque(q,"j3_elbow",4.,payload_kg=span["maximum_kg"]+extra,**options)[design]["joints"]
+            assert all(abs(row["required_output_nm"]) <= cap+1e-10 for row, cap in zip(torques.values(),ratings)) == passes
+
+
+def test_offset_payload_can_restore_startup_feasibility_above_positive_lower_mass():
+    options = dict(payload_com_m=(-.8,0,0), limits_nm=[300,2,300,300,300,300])
+    span = startup_torque([0]*6,"j3_elbow",4.,**options)["baseline"]["payload_interval"]
+    assert (span["minimum_kg"],span["maximum_kg"]) == pytest.approx((1.104875379,3.533682149))
+    assert span["lower_limiting_joints"] == span["upper_limiting_joints"] == ["j2_shoulder"]
+    for mass in (span["minimum_kg"],span["maximum_kg"]):
+        direct = startup_torque([0]*6,"j3_elbow",4.,payload_kg=mass,**options)["baseline"]["joints"]
+        assert abs(direct["j2_shoulder"]["required_output_nm"]) == pytest.approx(2.)
+    from projects.manipulator.startup_torque import _rated_interval
+    blocked = _rated_interval(["a"],[3.],[0.],[2.],"kg",nonnegative=True)
+    assert not blocked["feasible"] and blocked["constant_overloads"] == ["a"]
+    free = _rated_interval(["a"],[1.],[0.],[2.],"kg",nonnegative=True)
+    assert free["feasible"] and free["minimum_kg"] == 0 and free["maximum_kg"] is None
+    negative = _rated_interval(["a"],[3.],[1.],[2.],"kg",nonnegative=True)
+    assert not negative["feasible"] and negative["maximum_kg"] is None

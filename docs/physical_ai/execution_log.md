@@ -7796,3 +7796,19 @@ trace in the archive export; all four failed the independent radial band
 on their nominal axes. The guide and issue dashboard were checked. There
 were 13 New reports, no replies and 43 credits. No new submission.
 [Conveyor measurements](pai-2-compression.md#axial-coverage-across-the-assembled-conveyor).
+
+### 2026-12-12 · startup payload interval and axle placement tolerance
+
+At the fixed +4 rad/s² eccentric elbow startup, the 95 N·m elbow rating
+limited payload to 17.673085 kg for the 4 mm wall and 17.686375 kg for the
+3 mm wall. Both missed the 20 kg target. Seven targeted tests passed,
+including counterbalancing loads with a positive lower mass bound.
+[Design example](../../core/assembly/README.md).
+
+On archived job 400 pin 23 at the negative-Z end, the radial tolerance
+survived 3.270 µm of arbitrary lateral positioning error at one translated
+axis. Rectangle subdivision bounded the best possible reserve above by
+3.353 µm. Separate distance calculations checked 64 error directions at
+all three sections. The guide and dashboard still showed 13 New reports,
+no replies and 43 credits. No new job was submitted.
+[Axis uncertainty bounds](pai-2-compression.md#how-precisely-must-the-recovered-axle-axis-be-placed).

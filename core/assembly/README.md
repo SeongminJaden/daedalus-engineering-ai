@@ -4449,3 +4449,23 @@ Both configurations can hold the static load. At +4 rad/s² the offset
 payload exceeds the 95 N·m elbow and 141 N·m shoulder ratings; the
 centered payload passes all six. The elbow rating sets the positive
 acceleration boundary in both cases.
+
+With six output ratings, the same startup command returns
+`payload_interval` for each design. This inverse calculation fixes the
+specified signed acceleration, pose and tool-local payload center. Each
+joint's holding-plus-acceleration torque is affine in payload mass. The
+intersection of the six rated torque intervals with nonnegative mass
+gives the allowable payload range.
+
+In the eccentric +4 rad/s² example, the 4 mm forearm carries **0 to
+17.673085 kg** and the 3 mm forearm carries **0 to 17.686375 kg** at
+startup. The elbow reaches its 95 N·m output rating at both upper
+boundaries. The 20 kg target exceeds both ranges. The limits apply to
+this instantaneous operating point and the six supplied torque ratings.
+
+A positive minimum can occur when the payload opposes the bare-arm
+torque. For example, use `--pose-rad 0 0 0 0 0 0 --payload-com-m -.8 0 0
+--limits-nm 300 2 300 300 300 300` with the same joint and acceleration.
+For the reference tubes, the signed shoulder torque passes through its
++2 and −2 N·m limits at **1.104875 kg** and **3.533682 kg**, respectively.
+A joint with mass-independent excessive torque excludes the full range.

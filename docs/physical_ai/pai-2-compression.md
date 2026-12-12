@@ -271,6 +271,28 @@ Run `python -m scripts.measure_axle_longitudinal_sections artifacts/beta/complex
 for the [48 paired axial measurements](workcell-web-400-longitudinal.csv).
 [Radial acceptance at the same sites](workcell-web-400-pin-radial-band.json).
 
+### How precisely must the recovered axle axis be placed?
+
+Only the negative-Z pin on roller 23 could meet the illustrative
+5.75–6.25 mm radial band after a common translation at the three tested
+stations. We allowed an adversarial lateral placement error in any
+direction. At a trial axis, the smaller of the inner and outer radial
+margins gives the admissible error radius. Distance to a contour edge
+and the maximum distance to its vertices each change by at most the
+translation distance.
+
+The axis offset (−0.158101, −0.067372) mm admits **3.270 µm** of radial
+positioning error. To bound other axis choices, we intersected coordinate
+bounds from all vertices with the outer radius and subdivided the resulting
+rectangle. Each cell's upper bound is its center margin plus its
+half-diagonal. After 70 splits the largest upper bound was **3.353 µm**
+(rounded outward). A 3 µm error budget therefore fits this pin, while a
+4 µm budget exceeds what any common lateral offset can accommodate.
+The calculation uses only the three archived sections and rigid translation.
+
+Run `python -m scripts.measure_axle_axis_reserve artifacts/beta/complex-workcell-001/workcell_glb.low.glb`
+for the [witness, limits and input digest](workcell-web-400-axle-axis-uncertainty.json).
+
 ### Three-dimensional cable spacing, including the terminal ends
 
 The eight named cable meshes in job 400 remain ordered along Z. For each
