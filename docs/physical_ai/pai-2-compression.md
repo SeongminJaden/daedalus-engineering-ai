@@ -2201,3 +2201,29 @@ threshold, known center candidates and discrete heading assumptions.
 
 Append `--joint` to the preceding replay command for the
 [per-tray scores and tied poses](workcell-web-400-joint-tray-yaw.json).
+
+### Loss of a depth spoke during pose identification
+
+A missing camera sector can remove all 120 samples along a spoke. We
+excluded the missing rays and scored every nonempty subset of the four
+600 mm spokes against the same 16 pose templates. For each subset the
+camera retained the direction labels of the available spokes. Spokes
+0, 1, 2 and 3 correspond to 0°, 90°, 180° and 270° in the camera frame.
+
+| Missing spoke | Trays uniquely identified at 98° (indices 0–3) | Smallest score difference from a wrong pose |
+| --- | --- | ---: |
+| 0 | All four | 38 rays |
+| 1 | 3 | 0 rays |
+| 2 | All four | 16 rays |
+| 3 | 0 and 1 | 0 rays |
+
+The source and export produced identical results across all 15 subsets.
+No two-spoke subset identified every tray. Losing spoke 0 preserved the
+full four-spoke minimum score difference, while losing spoke 1 left three
+trays tied with at least one wrong pose. The result concerns complete,
+known missing sectors under this camera placement and heading. Obstructing
+surfaces that return foreground depths require a different observation model.
+
+Append `--missing-spokes` to the workcell yaw replay command. The
+[subset scores](workcell-web-400-missing-spokes.csv) encode each winning
+pose as four times the tray index plus the heading index in (8°, 98°, 188°, 278°).

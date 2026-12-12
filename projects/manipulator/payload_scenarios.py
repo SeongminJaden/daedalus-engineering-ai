@@ -8,7 +8,7 @@ import sys
 
 from .arm import build_arm
 from .payload import load_waypoints
-from .wall_sizing import POINT_ALLOWABLES, _mass_frontier, payload_tolerance_rank, add_static_arguments, displacement_point, select_walls
+from .wall_sizing import POINT_ALLOWABLES, _mass_frontier, _root_stress_headroom, payload_tolerance_rank, add_static_arguments, displacement_point, select_walls
 
 
 def _structural_measurements(point, report):
@@ -332,6 +332,15 @@ def _stroke_play_interval(stock, options, start, end, replacements, *, upper_bud
             elastic_m=point["elastic_m"], backlash_bound_m=point["backlash_bound_m"],
             combined_bound_m=point["combined_bound_m"], shared_limit_m=budget["allowable_m"],
             headroom_m=witness["headroom_m"])
+        stresses = {name:_root_stress_headroom(row, requested[1], 0., options["stress_limit_pa"])
+                    for name, row in rows.items()}
+        name = max(stresses, key=lambda n:stresses[n]["demand_pa"])
+        stress = stresses[name]
+        witness = stress["witness"]
+        point = rows[name].get("endpoints", {"nominal":rows[name]})[witness["endpoint"]]
+        witness.update(scenario=name, payload_com_m=centers[name],
+                       upper_wall_m=point["upper_wall_m"], forearm_wall_m=point["forearm_wall_m"])
+        result["requested_upper_root_stress"] = stress
     return result
 
 

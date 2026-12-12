@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 import json
+from itertools import combinations
 from pathlib import Path
 
 import numpy as np
@@ -24,9 +25,24 @@ def sample_spokes(parts, yaw_deg, radii, center_x=.87):
     return height > .720
 
 
-def replay(geometry, evidence, *, joint=False):
+def partial_views(templates, observed, true_index):
+    """Score every nonempty subset, keeping missing rays out of both scores."""
+    errors = (observed != templates).sum(axis=2)
+    rows = []
+    for count in range(1, 5):
+        for subset in combinations(range(4), count):
+            score = errors[:, subset].sum(axis=1)
+            winners = np.flatnonzero(score == score.min()).tolist()
+            rows.append(dict(spokes=list(subset), true_errors=int(score[true_index]),
+                             best_wrong_errors=int(np.delete(score, true_index).min()),
+                             winners=winners))
+    return rows
+
+
+def replay(geometry, evidence, *, joint=False, missing=False):
     hashes = json.loads((evidence / "workcell-web-400-tray-yaw.json").read_text())["mesh_sha256"]
     radii = np.arange(5, 601, 5)
+    joint = joint or missing
     centers = (.06, .33, .60, .87) if joint else (.87,)
     rows = []
     for name in ("workcell.glb", "decoded.glb"):
@@ -40,6 +56,10 @@ def replay(geometry, evidence, *, joint=False):
             templates = np.array([np.roll(ref, -k, axis=0) for ref in references for k in range(4)])
             for tray, center_x in enumerate(centers):
                 observed = sample_spokes(parts, 98., radii/1000, center_x)
+                if missing:
+                    rows.append(dict(mesh=name, true_tray=tray,
+                                     subsets=partial_views(templates, observed, 4*tray+1)))
+                    continue
                 for radius in (200, 400, 600):
                     differences = (observed != templates)[:, :, radii <= radius].sum(axis=(1, 2))
                     minimum = differences.min()
@@ -58,6 +78,11 @@ def replay(geometry, evidence, *, joint=False):
             rows.append(dict(mesh=name, radius_mm=radius, rays=4*int(keep.sum()),
                              mismatch_counts=errors, best_yaws_deg=[8+90*k for k in range(4)
                                                                   if errors[k] == min(errors)]))
+    if missing:
+        return dict(job=400, mesh_sha256=hashes, radius_mm=600, pitch_mm=5, height_cutoff_m=.720,
+                    true_yaw_deg=98, tray_centers_x_m=centers, camera_z_m=-.62,
+                    spoke_offsets_deg=[0, 90, 180, 270], candidate_yaws_deg=[8, 98, 188, 278],
+                    winner_index="4 * tray index + heading index", rows=rows)
     if joint:
         return dict(job=400, mesh_sha256=hashes, tray_centers_x_m=centers, camera_z_m=-.62,
                     true_yaw_deg=98, candidate_yaws_deg=[8, 98, 188, 278],
@@ -71,5 +96,6 @@ if __name__ == "__main__":
     parser.add_argument("geometry", type=Path)
     parser.add_argument("evidence", type=Path)
     parser.add_argument("--joint", action="store_true", help="Search all four tray centers and headings jointly")
+    parser.add_argument("--missing-spokes", action="store_true", help="Score all 15 available-spoke subsets at 600 mm")
     args = parser.parse_args()
-    print(json.dumps(replay(args.geometry, args.evidence, joint=args.joint), indent=2))
+    print(json.dumps(replay(args.geometry, args.evidence, joint=args.joint, missing=args.missing_spokes), indent=2))

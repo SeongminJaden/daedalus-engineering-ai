@@ -7442,3 +7442,19 @@ The 0.800 mm allowance therefore had −0.017745 mm and +0.044300 mm
 headroom respectively. The calculation selects the governing sampled pose,
 wall endpoint and stroke center at the requested load.
 [Displacement budget](../../core/assembly/README.md#select-stock-for-a-specified-gearbox-manufacturing-allowance).
+
+### 2026-12-12 · missing depth sectors in the full workcell
+
+At 600 mm radius, two of the four three-spoke configurations identified
+every tray and heading tested. No two-spoke configuration did. Removing
+spoke 0 retained the full 38-ray minimum score difference. Removing
+spoke 1 left only tray 3 uniquely identified. All 15 subsets agreed
+between source and export. The live WEB dashboard showed 13 New reports,
+no replies and 43 credits. This archived control required no upload.
+[Per-subset scores and protocol](pai-2-compression.md#loss-of-a-depth-spoke-during-pose-identification).
+
+At 25 kg the peak root normal stress was 9.230782 MPa on the upper arm
+for 3/3 mm walls and 8.923266 MPa on the forearm for 4/3 mm walls.
+The governing wall cases differed from the displacement witness. Two
+focused regressions passed, including a forward stress check over the four
+wall endpoints. [Stock example and margins](../../core/assembly/README.md#select-stock-for-a-specified-gearbox-manufacturing-allowance).

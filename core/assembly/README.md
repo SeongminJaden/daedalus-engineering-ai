@@ -3987,3 +3987,14 @@ The additional millimetre of upper wall reduces the modeled deflection by
 Both maxima occur in the extended pose at the 60 mm stroke endpoint with
 both walls undersize. A negative margin measures how far the conservative
 combined bound exceeds the allowance.
+
+The same 25 kg evaluation reports `service_interval.requested_upper_root_stress`
+for the peak absolute axial-plus-bending root normal stress. With a **30 MPa**
+allowable, the 3/3 mm stock reaches **9.230782 MPa** at the upper-arm root,
+leaving **20.769218 MPa**. Its governing wall case has a 2.9 mm upper wall
+and a nominal 3.0 mm forearm. For the 4/3 mm stock the governing link shifts
+to the forearm at **8.923266 MPa**, leaving **21.076734 MPa**. The reported
+witness has a 4.0 mm upper wall and a 2.9 mm forearm. Both stress witnesses
+occur at the extended pose and 60 mm stroke endpoint. The stress maximum is
+selected separately from the displacement maximum over all sampled poses and
+wall endpoints; the report gives one witness when multiple cases tie.

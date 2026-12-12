@@ -868,3 +868,19 @@ def test_required_common_additional_play_selects_lightest_qualified_stock():
                     assert required[term] == pytest.approx(at_25[term], abs=1e-12)
                 assert required["headroom_m"] == pytest.approx(.0008 - at_25["combined_bound_m"], abs=1e-12)
                 assert (required["headroom_m"] >= 0) == assembly["passes"]
+                stress = interval["requested_upper_root_stress"]
+                sw = stress["witness"]
+                expected_case = (("upper_reduced", "upper_arm") if stock["upper_wall_m"] == .003
+                                 else ("forearm_reduced", "forearm"))
+                assert (sw["endpoint"], sw["link"]) == expected_case
+                assert (sw["payload_kg"], sw["scenario"], sw["pose"]) == (25., "stroke_end", "extended")
+                roots = select_walls(
+                    [stock["upper_wall_m"]], [.003], 30e6, .0008, [300]*6, target_kg=25.,
+                    payload_com_m=(.06, 0, 0), wall_undersize_m=[.0001,.0001],
+                    waypoints=options["waypoints"])["candidates"][0]["endpoints"]
+                governing = roots[sw["endpoint"]]
+                assert (sw["upper_wall_m"], sw["forearm_wall_m"]) == (
+                    governing["upper_wall_m"], governing["forearm_wall_m"])
+                peak = max(point["peak_root_stress_pa"] for point in roots.values())
+                assert stress["demand_pa"] == pytest.approx(peak)
+                assert stress["headroom_pa"] == pytest.approx(30e6 - peak)

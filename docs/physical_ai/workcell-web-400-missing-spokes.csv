@@ -1,0 +1,121 @@
+mesh,true_tray,visible_spokes,true_errors,best_wrong_errors,winning_pose_indices
+workcell.glb,0,0,0,0,0 1 4 5 8 9 10 13 14
+workcell.glb,0,1,0,16,1
+workcell.glb,0,2,0,0,1 5 9 13
+workcell.glb,0,3,0,0,1 2 5 6 9 10 11 14 15
+workcell.glb,0,0 1,0,16,1
+workcell.glb,0,0 2,0,0,1 5 9 13
+workcell.glb,0,0 3,0,0,1 5 9 10 14
+workcell.glb,0,1 2,0,46,1
+workcell.glb,0,1 3,0,16,1
+workcell.glb,0,2 3,0,0,1 5 9
+workcell.glb,0,0 1 2,0,46,1
+workcell.glb,0,0 1 3,0,16,1
+workcell.glb,0,0 2 3,0,0,1 5 9
+workcell.glb,0,1 2 3,0,46,1
+workcell.glb,0,0 1 2 3,0,46,1
+workcell.glb,1,0,0,0,0 1 4 5 8 9 10 13 14
+workcell.glb,1,1,0,8,5
+workcell.glb,1,2,0,0,1 5 9 13
+workcell.glb,1,3,0,0,1 2 5 6 9 10 11 14 15
+workcell.glb,1,0 1,0,38,5
+workcell.glb,1,0 2,0,0,1 5 9 13
+workcell.glb,1,0 3,0,0,1 5 9 10 14
+workcell.glb,1,1 2,0,38,5
+workcell.glb,1,1 3,0,8,5
+workcell.glb,1,2 3,0,0,1 5 9
+workcell.glb,1,0 1 2,0,38,5
+workcell.glb,1,0 1 3,0,38,5
+workcell.glb,1,0 2 3,0,0,1 5 9
+workcell.glb,1,1 2 3,0,38,5
+workcell.glb,1,0 1 2 3,0,38,5
+workcell.glb,2,0,0,0,0 1 4 5 8 9 10 13 14
+workcell.glb,2,1,0,0,0 3 4 7 8 9 11 12 13
+workcell.glb,2,2,0,0,1 5 9 13
+workcell.glb,2,3,0,0,1 2 5 6 9 10 11 14 15
+workcell.glb,2,0 1,0,0,0 4 8 9 13
+workcell.glb,2,0 2,0,0,1 5 9 13
+workcell.glb,2,0 3,0,0,1 5 9 10 14
+workcell.glb,2,1 2,0,0,9 13
+workcell.glb,2,1 3,0,0,9 11
+workcell.glb,2,2 3,0,0,1 5 9
+workcell.glb,2,0 1 2,0,0,9 13
+workcell.glb,2,0 1 3,0,38,9
+workcell.glb,2,0 2 3,0,0,1 5 9
+workcell.glb,2,1 2 3,0,38,9
+workcell.glb,2,0 1 2 3,0,38,9
+workcell.glb,3,0,0,0,0 1 4 5 8 9 10 13 14
+workcell.glb,3,1,0,0,0 3 4 7 8 9 11 12 13
+workcell.glb,3,2,0,0,1 5 9 13
+workcell.glb,3,3,0,8,13
+workcell.glb,3,0 1,0,0,0 4 8 9 13
+workcell.glb,3,0 2,0,0,1 5 9 13
+workcell.glb,3,0 3,0,30,13
+workcell.glb,3,1 2,0,0,9 13
+workcell.glb,3,1 3,0,8,13
+workcell.glb,3,2 3,0,46,13
+workcell.glb,3,0 1 2,0,0,9 13
+workcell.glb,3,0 1 3,0,30,13
+workcell.glb,3,0 2 3,0,46,13
+workcell.glb,3,1 2 3,0,46,13
+workcell.glb,3,0 1 2 3,0,46,13
+decoded.glb,0,0,0,0,0 1 4 5 8 9 10 13 14
+decoded.glb,0,1,0,16,1
+decoded.glb,0,2,0,0,1 5 9 13
+decoded.glb,0,3,0,0,1 2 5 6 9 10 11 14 15
+decoded.glb,0,0 1,0,16,1
+decoded.glb,0,0 2,0,0,1 5 9 13
+decoded.glb,0,0 3,0,0,1 5 9 10 14
+decoded.glb,0,1 2,0,46,1
+decoded.glb,0,1 3,0,16,1
+decoded.glb,0,2 3,0,0,1 5 9
+decoded.glb,0,0 1 2,0,46,1
+decoded.glb,0,0 1 3,0,16,1
+decoded.glb,0,0 2 3,0,0,1 5 9
+decoded.glb,0,1 2 3,0,46,1
+decoded.glb,0,0 1 2 3,0,46,1
+decoded.glb,1,0,0,0,0 1 4 5 8 9 10 13 14
+decoded.glb,1,1,0,8,5
+decoded.glb,1,2,0,0,1 5 9 13
+decoded.glb,1,3,0,0,1 2 5 6 9 10 11 14 15
+decoded.glb,1,0 1,0,38,5
+decoded.glb,1,0 2,0,0,1 5 9 13
+decoded.glb,1,0 3,0,0,1 5 9 10 14
+decoded.glb,1,1 2,0,38,5
+decoded.glb,1,1 3,0,8,5
+decoded.glb,1,2 3,0,0,1 5 9
+decoded.glb,1,0 1 2,0,38,5
+decoded.glb,1,0 1 3,0,38,5
+decoded.glb,1,0 2 3,0,0,1 5 9
+decoded.glb,1,1 2 3,0,38,5
+decoded.glb,1,0 1 2 3,0,38,5
+decoded.glb,2,0,0,0,0 1 4 5 8 9 10 13 14
+decoded.glb,2,1,0,0,0 3 4 7 8 9 11 12 13
+decoded.glb,2,2,0,0,1 5 9 13
+decoded.glb,2,3,0,0,1 2 5 6 9 10 11 14 15
+decoded.glb,2,0 1,0,0,0 4 8 9 13
+decoded.glb,2,0 2,0,0,1 5 9 13
+decoded.glb,2,0 3,0,0,1 5 9 10 14
+decoded.glb,2,1 2,0,0,9 13
+decoded.glb,2,1 3,0,0,9 11
+decoded.glb,2,2 3,0,0,1 5 9
+decoded.glb,2,0 1 2,0,0,9 13
+decoded.glb,2,0 1 3,0,38,9
+decoded.glb,2,0 2 3,0,0,1 5 9
+decoded.glb,2,1 2 3,0,38,9
+decoded.glb,2,0 1 2 3,0,38,9
+decoded.glb,3,0,0,0,0 1 4 5 8 9 10 13 14
+decoded.glb,3,1,0,0,0 3 4 7 8 9 11 12 13
+decoded.glb,3,2,0,0,1 5 9 13
+decoded.glb,3,3,0,8,13
+decoded.glb,3,0 1,0,0,0 4 8 9 13
+decoded.glb,3,0 2,0,0,1 5 9 13
+decoded.glb,3,0 3,0,30,13
+decoded.glb,3,1 2,0,0,9 13
+decoded.glb,3,1 3,0,8,13
+decoded.glb,3,2 3,0,46,13
+decoded.glb,3,0 1 2,0,0,9 13
+decoded.glb,3,0 1 3,0,30,13
+decoded.glb,3,0 2 3,0,46,13
+decoded.glb,3,1 2 3,0,46,13
+decoded.glb,3,0 1 2 3,0,46,13
