@@ -7355,3 +7355,17 @@ Starting from upper spans of 0.62 mrad at the shoulder and 0.70 mrad at
 the elbow, a common additional allowance of 0.0647 mrad per joint met
 the 25 kg endpoint; 0.0650 mrad failed a direct forward replay.
 [Inputs and boundary](../../core/assembly/README.md#additional-allowance-for-parts-with-different-nominal-play).
+
+### 2026-12-12 · workcell insertion from both faces and gearbox stock selection
+
+At 0.75 mm engagement, job 400 interfered by 145.36 µm from above and
+120.07 µm from below. Job 415 retained 240.53 and 238.26 µm of radial
+clearance at the same depths. Both exports rejected the pin at 1.02 mm.
+The authenticated WEB dashboard showed 13 New reports, no organizer replies
+and 43 credits. The comparison used archived exports and consumed no credits.
+[Two-sided comparison](pai-2-compression.md#seating-from-both-faces-in-the-full-workcell).
+
+For the 60 mm link stock example over 10–25 kg, increasing the first wall
+from 3 to 4 mm added 129.884 g and increased the qualified additional
+gearbox allowance from 0.064746 to 0.187976 mrad per axis.
+[Stock selection and assumptions](../../core/assembly/README.md).

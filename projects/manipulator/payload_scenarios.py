@@ -743,6 +743,18 @@ def compare_scenarios(scenarios, *, export_directory=None, static_drives=None, m
         scope["drive_speed_checks"] = speeds
     result = dict(scenarios=centers, scope=scope, selected=selected, common_count=len(common),
                   candidates=list(candidates.values()))
+    if additive:
+        points = []
+        for stock in common:
+            assembly_record = stock["required_com_travel"]["motor_holding"]["gearbox_assembly"]
+            sizing = assembly_record["common_additional_allowance_sizing"]
+            allowance = sizing["qualified_additional_allowance_rad"]
+            if allowance is not None:
+                point = {k:stock[k] for k in ("upper_wall_m","forearm_wall_m","arm_link_mass_kg")}
+                points.append(dict(**point, qualified_additional_allowance_rad=allowance,
+                        excluded_additional_allowance_rad=sizing["excluded_additional_allowance_rad"],
+                        status=sizing["status"], upper_payload_witness=sizing["qualified_interval"]["upper_witness"]))
+        result["mass_allowance_frontier"] = _mass_frontier(points, lambda p:-p["qualified_additional_allowance_rad"])
     if compare_com_travel:
         points = []
         for stock in common:

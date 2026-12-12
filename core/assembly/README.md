@@ -3896,3 +3896,24 @@ This is an increment in each named axis's full span. Other axes stay at
 their supplied upper spans, and the sizing result is diagnostic. Read
 `common_additional_allowance_sizing` for the starting upper spans and
 replay evidence at both bracket endpoints.
+
+#### Compare arm mass with manufacturing allowance
+
+In the preceding additional-allowance command, offer
+`--upper-walls-m .003 .004` with `--forearm-walls-m .003`. The output
+`mass_allowance_frontier` compares the qualified common increment per
+axis among otherwise eligible designs. It reuses each stock pair's
+computed bracket and limits the comparison to the requested search ceiling.
+
+| Upper / forearm wall | Nominal arm-link mass | Qualified extra full play per axis |
+| --- | ---: | ---: |
+| 3 / 3 mm | 1.820413 kg | 0.064746 mrad |
+| 4 / 3 mm | 1.950297 kg | 0.187976 mrad |
+
+The additional **129.884 g** buys at least **0.123217 mrad** more allowance
+on each nominated gearbox, comparing the heavier design's qualified value
+with the lighter design's excluded bracket endpoint. Both capacity witnesses
+occur at the 60 mm stroke end with both walls undersize. Designs with no
+qualified allowance or a failed required gate are excluded. Exact ties
+remain in the frontier. The existing stock selection objective still selects
+the lightest eligible pair by default.

@@ -34,7 +34,7 @@ def registration_entry(triangles, center, radius_mm, error_mm):
 
 
 def compare(source, mixed, isolated, *, recenter=False, full_depth=False, entry=False,
-            seat_depths_mm=(), registration=False):
+            seat_depths_mm=(), registration=False, bottom_entry=False):
     if any(not np.isfinite(d) or not 0 < d <= 40 for d in seat_depths_mm):
         raise ValueError("Seat depth must be positive and at most 40 mm")
     digest = hashlib.sha256(source.read_bytes()).hexdigest()
@@ -47,6 +47,8 @@ def compare(source, mixed, isolated, *, recenter=False, full_depth=False, entry=
               "profile_2638": preserve_profile(original, 2638),
               "job_400": bushings(mixed)["bushing-3-0"],
               "job_415": trimesh.load_scene(isolated, process=False).to_mesh()}
+    direction, datum = (-1, .746) if bottom_entry else (1, .787)
+    face = direction * datum
     rows = {}
     for label, mesh in meshes.items():
         sections = measure(mesh, [center])
@@ -58,14 +60,15 @@ def compare(source, mixed, isolated, *, recenter=False, full_depth=False, entry=
         if registration:
             rows[label]["registration"] = registration_entry(mesh.triangles, center, pin_radius_mm, .1)
         if seat_depths_mm:
-            # Use the source upper face as the common assembly datum on every export.
+            triangles = mesh.triangles * [1, direction, 1]
             rows[label]["seats"] = []
             for depth in seat_depths_mm:
-                clearance = face_clearance(mesh.triangles, center, .787 - depth / 1000, .790)
+                clearance = face_clearance(triangles, center, face - depth / 1000, face + .003)
+                witness = np.asarray(clearance["witness_xyz_m"]) * [1, direction, 1]
                 radius = clearance["radius_mm"]
                 rows[label]["seats"].append(dict(depth_mm=depth, limiting_diameter_mm=2 * radius,
                                                   radial_margin_um=1000 * (radius - pin_radius_mm),
-                                                  witness_xyz_m=clearance["witness_xyz_m"]))
+                                                  witness_xyz_m=witness.tolist()))
         if entry:
             rows[label]["contact_travel_bracket_mm"] = entry_bracket(
                 mesh.triangles, center, radius_mm=pin_radius_mm, top=.790, bottom=.747)
@@ -101,7 +104,7 @@ def compare(source, mixed, isolated, *, recenter=False, full_depth=False, entry=
     if registration:
         protocol.update(axis_error_radius_mm=.1, travel_y_m=[.790, .747], seat_datum_y_m=.787)
     if seat_depths_mm:
-        protocol.update(seat_datum_y_m=.787, approach_start_y_m=.790)
+        protocol.update(seat_datum_y_m=datum, approach_start_y_m=datum + direction * .003)
     return dict(**protocol, sha256={p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in (source, mixed, isolated)},
                 pin_diameter_mm=2*pin_radius_mm, axis_xz_m=center.tolist(), results=rows)
 
@@ -113,7 +116,8 @@ if __name__ == "__main__":
     parser.add_argument("--recenter", action="store_true", help="Search for one lateral offset across all three sections")
     parser.add_argument("--full-depth", action="store_true", help="Measure the cylinder against all projected mesh faces")
     parser.add_argument("--entry", action="store_true", help="Bracket first contact on descent from Y=0.790 m")
-    parser.add_argument("--seat-depth-mm", type=float, nargs="+", default=(), help="Insertion depths from the source upper face")
+    parser.add_argument("--seat-depth-mm", type=float, nargs="+", default=(), help="Insertion depths from the selected source face")
+    parser.add_argument("--bottom-entry", action="store_true", help="Measure seat depths from the lower face")
     parser.add_argument("--registration", action="store_true", help="Bracket earliest contact over a 0.1 mm radial axis error disk")
     args = parser.parse_args()
-    print(json.dumps(compare(args.source, args.mixed, args.isolated, recenter=args.recenter, full_depth=args.full_depth, entry=args.entry, seat_depths_mm=args.seat_depth_mm, registration=args.registration), indent=2))
+    print(json.dumps(compare(args.source, args.mixed, args.isolated, recenter=args.recenter, full_depth=args.full_depth, entry=args.entry, seat_depths_mm=args.seat_depth_mm, registration=args.registration, bottom_entry=args.bottom_entry), indent=2))

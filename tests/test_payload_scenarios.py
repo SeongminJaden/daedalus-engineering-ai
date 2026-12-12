@@ -785,9 +785,15 @@ def test_manufacturing_play_allowance_qualifies_the_worst_assembly_not_nominal()
     assert assembly["service_interval"]["max_payload_kg"] == pytest.approx(24.04325926)
     assert assembly["worst_full_spans_rad"] == {a:.00075,b:.00075}
     assert run([(a,"S",0.)])["selected"] is not None
-    sized_opts = opts | {"stroke_part_play":[(a,"S",.0006),(b,"E",.0007)]}
+    sized_opts = opts | {"stroke_part_play":[(a,"S",.0006),(b,"E",.0007)],"upper_walls_m":[.003,.004]}
     sized = compare_scenarios([("center",[0,0,0])],**sized_opts,stroke_play_allowances=[(a,"S",.00002)],
                               size_common_play_allowance=[.0002,a,b])
+    light, heavy = sized["mass_allowance_frontier"]
+    assert (light["upper_wall_m"],heavy["upper_wall_m"]) == (.003,.004)
+    assert heavy["arm_link_mass_kg"]-light["arm_link_mass_kg"] == pytest.approx(.1298839985)
+    assert heavy["qualified_additional_allowance_rad"] == pytest.approx(.000187976074)
+    assert light["excluded_additional_allowance_rad"] < heavy["qualified_additional_allowance_rad"]
+    assert heavy["upper_payload_witness"]["endpoint"] == "both_reduced"
     budget = sized["selected"]["required_com_travel"]["motor_holding"]["gearbox_assembly"]["common_additional_allowance_sizing"]
     assert budget["starting_upper_spans_rad"] == pytest.approx({a:.00062,b:.0007})
     assert budget["qualified_additional_allowance_rad"] == pytest.approx(.00006474609375)

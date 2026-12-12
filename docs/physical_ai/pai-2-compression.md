@@ -2068,3 +2068,34 @@ radius is a test parameter for this trajectory.
 
 Run `python -m scripts.replay_workcell_pose_jump docs/physical_ai` for
 the [frame displacements and provenance](workcell-web-400-pose-jump.json).
+
+### Seating from both faces in the full workcell
+
+At 0.75 mm engagement, reversing the approach did not restore clearance in
+the full-workcell export. The isolated export still admitted the rigid pin
+from either end at that depth. At 1.02 mm both exports interfered.
+
+| Geometry | Upper, 0.75 mm | Lower, 0.75 mm | Upper, 1.02 mm | Lower, 1.02 mm |
+| --- | ---: | ---: | ---: | ---: |
+| Source | +266.88 | +266.87 | +16.96 | +16.96 |
+| Full workcell, job 400 | −145.36 | −120.07 | −235.13 | −210.65 |
+| Isolated bushing, job 415 | +240.53 | +238.26 | −24.08 | −16.62 |
+
+Entries are minimum swept radial margins in µm for the same 19.96 mm
+concentric pin. Positive values indicate clearance. Each sweep starts
+3 mm outside the source face and uses its original world-coordinate datum
+(upper Y = 0.787 m, lower Y = 0.746 m). The calculations use the archived
+GLBs identified in the [geometry manifest](bushing-web-415-context.json).
+These geometry measurements do not establish insertion forces or the
+reason the two exports differ.
+
+Run the command once for upper entry and again with `--bottom-entry` for
+lower entry. The reported witness coordinates use the workcell frame.
+
+```sh
+python -m scripts.compare_bushing_profile_clearance \
+  docs/physical_ai/isolated-bushing-415-source.glb \
+  artifacts/beta/complex-workcell-001/decoded.glb \
+  artifacts/beta/bushing-control-001/bushing-3-0_glb.low.glb \
+  --seat-depth-mm 0.75 1.02
+```
