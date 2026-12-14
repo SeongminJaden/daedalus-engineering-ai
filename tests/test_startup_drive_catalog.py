@@ -275,3 +275,50 @@ def test_deadline_rating_upgrade_replays_at_the_exact_period_and_excludes_fixed_
     assert not screen_catalog(sizing,catalog)["all_axes_have_passing_drive"]
     catalog["cycle_timing"]["maximum_period_s"]=2.9
     assert study()["status"]=="fixed_cycle_exceeds_deadline" and not study()["axes"]
+
+
+def test_cost_selection_deadline_installed_ratings_availability_and_cross_axis_ties():
+    axes,sizing,catalog=inputs()
+    catalog["cycle_timing"]={"maximum_period_s":4,"cost_selection":{"currency":"USD"}}
+    for axis,v in catalog["axes"].items():
+        v["duty_cycle"]={"hold":{"duration_s":1,"output_torque_nm":2.}}
+        p=v["drives"][0]
+        p.update(motor_continuous_torque_nm=1.,unit_cost=.1)
+        if axis in axes[:2]:
+            v["drives"] += [dict(p,name="tied"),dict(p,name="upgrade",motor_continuous_torque_nm=.9,unit_cost=0.),
+                            dict(p,name="unavailable",available=False,unit_cost=0.)]
+    def selection():
+        return screen_catalog(sizing,catalog)["cycle_timing"]["cost_selection"]
+    result=selection()
+    assert result["status"]=="minimum_cost" and result["total_cost"]==.6 and result["combination_count"]==4
+    first=result["axes"][axes[0]]
+    assert first["minimum_cost_drives"]==["unit","tied"]
+    assert first["excluded_drives"]=={"upgrade":"upgrade_required","unavailable":"unavailable"}
+    parts=catalog["axes"][axes[0]]["drives"]
+    parts[1]["unit_cost"]=None
+    assert selection()["status"]=="priced_assessed_only"
+    assert selection()["axes"][axes[0]]["feasible_drives_missing_cost"]==["tied"]
+    del parts[0]["unit_cost"]
+    result=selection()
+    assert result["status"]=="no_priced_feasible_drive" and result["total_cost"] is None
+    catalog["cycle_timing"]["maximum_period_s"]=.5
+    assert selection()["status"]=="fixed_cycle_exceeds_deadline"
+
+
+def test_cost_selection_missing_torque_and_invalid_procurement_inputs():
+    axes,sizing,catalog=inputs()
+    catalog["cycle_timing"]={"maximum_period_s":2,"cost_selection":{"currency":"USD"}}
+    for v in catalog["axes"].values():
+        v["duty_cycle"]={"unloaded_dwell_s":1.}
+        v["drives"][0].update(unit_cost=0.,motor_continuous_torque_nm=0.)
+    part=catalog["axes"][axes[0]]["drives"][0]
+    del part["motor_continuous_torque_nm"]
+    result=screen_catalog(sizing,catalog)["cycle_timing"]["cost_selection"]
+    assert result["status"]=="unassessed" and result["axes"][axes[0]]["unassessed_drives"]==["unit"]
+    part["available"]=False
+    assert screen_catalog(sizing,catalog)["cycle_timing"]["cost_selection"]["status"]=="no_feasible_drive"
+    for k,v in (("available",1),("unit_cost",-1.)):
+        part["available"]=True
+        part[k]=v
+        with pytest.raises(ValueError):
+            screen_catalog(sizing,catalog)

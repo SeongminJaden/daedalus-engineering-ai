@@ -10850,3 +10850,41 @@ at ±0.025° independent error. Next examine how measured angle feedback
 could distinguish an angular miss from a change in geometry. The guide
 and report list were checked. All 13 issues remained New with no
 replies. No new jobs or reports were submitted and 43 credits remained.
+
+### Drive cost and cycle time
+
+The [illustrative catalog](offset-grip-cost.json) adds unit prices in USD
+and candidate availability to the 12 s duty study. These are synthetic
+inputs. Each combination uses one listed drive per axis. Only unloaded
+dwell can increase. Reproduce the 12.4 s case with the following command.
+
+```sh
+python -m projects.manipulator.startup_drive_catalog \
+  docs/physical_ai/offset-grip-axis.csv docs/physical_ai/offset-grip-cost.json \
+  --layout offset_grip --length-change-m .004 --profile-m .0815 .0425 .006
+```
+
+Vary `cycle_timing.maximum_period_s` for the [six deadline results](offset-grip-cost-study.json).
+The other four axes cost 590 USD in total and keep the same drives.
+
+| Deadline (s) | Eligible sets | Minimum cost (USD) | Shoulder | Elbow |
+| ---: | ---: | ---: | --- | --- |
+| 12.0 | 1 | 1,590 | Cycle 50 | Elbow Fast 50 |
+| 12.1 | 1 | 1,590 | Cycle 50 | Elbow Fast 50 |
+| 12.2 | 2 | 1,530 | Cycle 50 | Elbow Flex 50 |
+| 12.3 | 6 | 1,440 | Sustained 50 | Elbow Flex 50 or Elbow Plus 50 |
+| 12.4 | 6 | 1,440 | Sustained 50 | Elbow Flex 50 or Elbow Plus 50 |
+| 12.5 | 8 | 1,410 | Sustained 50 | Elbow 50 |
+
+At 12.4 s, Backorder 50 is cheaper than either tied elbow but unavailable.
+The lower-priced Revised 50 shoulder fails the carry curve. Replaying all
+15 combinations at each deadline with explicit dwell reproduced every
+minimum and tie. The sensitivity study assumes unchanged arm dynamics
+and independent component prices. It excludes installation and operating
+costs, shared inventory and measured thermal behavior.
+
+WEB job 400 [synthetic encoder study](pai-2-compression.md#can-angle-readback-explain-a-missed-threshold)
+identified decisions that remain ambiguous under angle uncertainty.
+Next include load measurement uncertainty in the paired comparison.
+The guide and WEB reports were checked. All 13 reports remained New
+without replies. No upload or issue was submitted and 43 credits remained.

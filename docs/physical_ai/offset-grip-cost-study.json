@@ -1,0 +1,473 @@
+[
+  {
+    "deadline_s": 12.0,
+    "feasible_combinations": 1,
+    "selection": {
+      "currency": "USD",
+      "status": "minimum_cost",
+      "total_cost": 1590.0,
+      "combination_count": 1,
+      "axes": {
+        "j1_base_yaw": {
+          "status": "minimum_cost",
+          "minimum_unit_cost": 120.0,
+          "minimum_cost_drives": [
+            "Base 20"
+          ],
+          "feasible_drives_missing_cost": [],
+          "unassessed_drives": [],
+          "excluded_drives": {}
+        },
+        "j2_shoulder": {
+          "status": "minimum_cost",
+          "minimum_unit_cost": 590.0,
+          "minimum_cost_drives": [
+            "Cycle 50"
+          ],
+          "feasible_drives_missing_cost": [],
+          "unassessed_drives": [],
+          "excluded_drives": {
+            "Revised 50": "blocked",
+            "Sustained 50": "upgrade_required"
+          }
+        },
+        "j3_elbow": {
+          "status": "minimum_cost",
+          "minimum_unit_cost": 410.0,
+          "minimum_cost_drives": [
+            "Elbow Fast 50"
+          ],
+          "feasible_drives_missing_cost": [],
+          "unassessed_drives": [],
+          "excluded_drives": {
+            "Elbow 50": "upgrade_required",
+            "Backorder 50": "unavailable",
+            "Elbow Plus 50": "upgrade_required",
+            "Elbow Flex 50": "upgrade_required"
+          }
+        },
+        "j4_wrist_roll": {
+          "status": "minimum_cost",
+          "minimum_unit_cost": 140.0,
+          "minimum_cost_drives": [
+            "Roll 20"
+          ],
+          "feasible_drives_missing_cost": [],
+          "unassessed_drives": [],
+          "excluded_drives": {}
+        },
+        "j5_wrist_pitch": {
+          "status": "minimum_cost",
+          "minimum_unit_cost": 220.0,
+          "minimum_cost_drives": [
+            "Pitch 40"
+          ],
+          "feasible_drives_missing_cost": [],
+          "unassessed_drives": [],
+          "excluded_drives": {}
+        },
+        "j6_tool_roll": {
+          "status": "minimum_cost",
+          "minimum_unit_cost": 110.0,
+          "minimum_cost_drives": [
+            "Tool 15"
+          ],
+          "feasible_drives_missing_cost": [],
+          "unassessed_drives": [],
+          "excluded_drives": {}
+        }
+      }
+    }
+  },
+  {
+    "deadline_s": 12.1,
+    "feasible_combinations": 1,
+    "selection": {
+      "currency": "USD",
+      "status": "minimum_cost",
+      "total_cost": 1590.0,
+      "combination_count": 1,
+      "axes": {
+        "j1_base_yaw": {
+          "status": "minimum_cost",
+          "minimum_unit_cost": 120.0,
+          "minimum_cost_drives": [
+            "Base 20"
+          ],
+          "feasible_drives_missing_cost": [],
+          "unassessed_drives": [],
+          "excluded_drives": {}
+        },
+        "j2_shoulder": {
+          "status": "minimum_cost",
+          "minimum_unit_cost": 590.0,
+          "minimum_cost_drives": [
+            "Cycle 50"
+          ],
+          "feasible_drives_missing_cost": [],
+          "unassessed_drives": [],
+          "excluded_drives": {
+            "Revised 50": "blocked",
+            "Sustained 50": "upgrade_required"
+          }
+        },
+        "j3_elbow": {
+          "status": "minimum_cost",
+          "minimum_unit_cost": 410.0,
+          "minimum_cost_drives": [
+            "Elbow Fast 50"
+          ],
+          "feasible_drives_missing_cost": [],
+          "unassessed_drives": [],
+          "excluded_drives": {
+            "Elbow 50": "upgrade_required",
+            "Backorder 50": "unavailable",
+            "Elbow Plus 50": "upgrade_required",
+            "Elbow Flex 50": "upgrade_required"
+          }
+        },
+        "j4_wrist_roll": {
+          "status": "minimum_cost",
+          "minimum_unit_cost": 140.0,
+          "minimum_cost_drives": [
+            "Roll 20"
+          ],
+          "feasible_drives_missing_cost": [],
+          "unassessed_drives": [],
+          "excluded_drives": {}
+        },
+        "j5_wrist_pitch": {
+          "status": "minimum_cost",
+          "minimum_unit_cost": 220.0,
+          "minimum_cost_drives": [
+            "Pitch 40"
+          ],
+          "feasible_drives_missing_cost": [],
+          "unassessed_drives": [],
+          "excluded_drives": {}
+        },
+        "j6_tool_roll": {
+          "status": "minimum_cost",
+          "minimum_unit_cost": 110.0,
+          "minimum_cost_drives": [
+            "Tool 15"
+          ],
+          "feasible_drives_missing_cost": [],
+          "unassessed_drives": [],
+          "excluded_drives": {}
+        }
+      }
+    }
+  },
+  {
+    "deadline_s": 12.2,
+    "feasible_combinations": 2,
+    "selection": {
+      "currency": "USD",
+      "status": "minimum_cost",
+      "total_cost": 1530.0,
+      "combination_count": 1,
+      "axes": {
+        "j1_base_yaw": {
+          "status": "minimum_cost",
+          "minimum_unit_cost": 120.0,
+          "minimum_cost_drives": [
+            "Base 20"
+          ],
+          "feasible_drives_missing_cost": [],
+          "unassessed_drives": [],
+          "excluded_drives": {}
+        },
+        "j2_shoulder": {
+          "status": "minimum_cost",
+          "minimum_unit_cost": 590.0,
+          "minimum_cost_drives": [
+            "Cycle 50"
+          ],
+          "feasible_drives_missing_cost": [],
+          "unassessed_drives": [],
+          "excluded_drives": {
+            "Revised 50": "blocked",
+            "Sustained 50": "upgrade_required"
+          }
+        },
+        "j3_elbow": {
+          "status": "minimum_cost",
+          "minimum_unit_cost": 350.0,
+          "minimum_cost_drives": [
+            "Elbow Flex 50"
+          ],
+          "feasible_drives_missing_cost": [],
+          "unassessed_drives": [],
+          "excluded_drives": {
+            "Elbow 50": "upgrade_required",
+            "Backorder 50": "unavailable",
+            "Elbow Plus 50": "upgrade_required"
+          }
+        },
+        "j4_wrist_roll": {
+          "status": "minimum_cost",
+          "minimum_unit_cost": 140.0,
+          "minimum_cost_drives": [
+            "Roll 20"
+          ],
+          "feasible_drives_missing_cost": [],
+          "unassessed_drives": [],
+          "excluded_drives": {}
+        },
+        "j5_wrist_pitch": {
+          "status": "minimum_cost",
+          "minimum_unit_cost": 220.0,
+          "minimum_cost_drives": [
+            "Pitch 40"
+          ],
+          "feasible_drives_missing_cost": [],
+          "unassessed_drives": [],
+          "excluded_drives": {}
+        },
+        "j6_tool_roll": {
+          "status": "minimum_cost",
+          "minimum_unit_cost": 110.0,
+          "minimum_cost_drives": [
+            "Tool 15"
+          ],
+          "feasible_drives_missing_cost": [],
+          "unassessed_drives": [],
+          "excluded_drives": {}
+        }
+      }
+    }
+  },
+  {
+    "deadline_s": 12.3,
+    "feasible_combinations": 6,
+    "selection": {
+      "currency": "USD",
+      "status": "minimum_cost",
+      "total_cost": 1440.0,
+      "combination_count": 2,
+      "axes": {
+        "j1_base_yaw": {
+          "status": "minimum_cost",
+          "minimum_unit_cost": 120.0,
+          "minimum_cost_drives": [
+            "Base 20"
+          ],
+          "feasible_drives_missing_cost": [],
+          "unassessed_drives": [],
+          "excluded_drives": {}
+        },
+        "j2_shoulder": {
+          "status": "minimum_cost",
+          "minimum_unit_cost": 500.0,
+          "minimum_cost_drives": [
+            "Sustained 50"
+          ],
+          "feasible_drives_missing_cost": [],
+          "unassessed_drives": [],
+          "excluded_drives": {
+            "Revised 50": "blocked"
+          }
+        },
+        "j3_elbow": {
+          "status": "minimum_cost",
+          "minimum_unit_cost": 350.0,
+          "minimum_cost_drives": [
+            "Elbow Plus 50",
+            "Elbow Flex 50"
+          ],
+          "feasible_drives_missing_cost": [],
+          "unassessed_drives": [],
+          "excluded_drives": {
+            "Elbow 50": "upgrade_required",
+            "Backorder 50": "unavailable"
+          }
+        },
+        "j4_wrist_roll": {
+          "status": "minimum_cost",
+          "minimum_unit_cost": 140.0,
+          "minimum_cost_drives": [
+            "Roll 20"
+          ],
+          "feasible_drives_missing_cost": [],
+          "unassessed_drives": [],
+          "excluded_drives": {}
+        },
+        "j5_wrist_pitch": {
+          "status": "minimum_cost",
+          "minimum_unit_cost": 220.0,
+          "minimum_cost_drives": [
+            "Pitch 40"
+          ],
+          "feasible_drives_missing_cost": [],
+          "unassessed_drives": [],
+          "excluded_drives": {}
+        },
+        "j6_tool_roll": {
+          "status": "minimum_cost",
+          "minimum_unit_cost": 110.0,
+          "minimum_cost_drives": [
+            "Tool 15"
+          ],
+          "feasible_drives_missing_cost": [],
+          "unassessed_drives": [],
+          "excluded_drives": {}
+        }
+      }
+    }
+  },
+  {
+    "deadline_s": 12.4,
+    "feasible_combinations": 6,
+    "selection": {
+      "currency": "USD",
+      "status": "minimum_cost",
+      "total_cost": 1440.0,
+      "combination_count": 2,
+      "axes": {
+        "j1_base_yaw": {
+          "status": "minimum_cost",
+          "minimum_unit_cost": 120.0,
+          "minimum_cost_drives": [
+            "Base 20"
+          ],
+          "feasible_drives_missing_cost": [],
+          "unassessed_drives": [],
+          "excluded_drives": {}
+        },
+        "j2_shoulder": {
+          "status": "minimum_cost",
+          "minimum_unit_cost": 500.0,
+          "minimum_cost_drives": [
+            "Sustained 50"
+          ],
+          "feasible_drives_missing_cost": [],
+          "unassessed_drives": [],
+          "excluded_drives": {
+            "Revised 50": "blocked"
+          }
+        },
+        "j3_elbow": {
+          "status": "minimum_cost",
+          "minimum_unit_cost": 350.0,
+          "minimum_cost_drives": [
+            "Elbow Plus 50",
+            "Elbow Flex 50"
+          ],
+          "feasible_drives_missing_cost": [],
+          "unassessed_drives": [],
+          "excluded_drives": {
+            "Elbow 50": "upgrade_required",
+            "Backorder 50": "unavailable"
+          }
+        },
+        "j4_wrist_roll": {
+          "status": "minimum_cost",
+          "minimum_unit_cost": 140.0,
+          "minimum_cost_drives": [
+            "Roll 20"
+          ],
+          "feasible_drives_missing_cost": [],
+          "unassessed_drives": [],
+          "excluded_drives": {}
+        },
+        "j5_wrist_pitch": {
+          "status": "minimum_cost",
+          "minimum_unit_cost": 220.0,
+          "minimum_cost_drives": [
+            "Pitch 40"
+          ],
+          "feasible_drives_missing_cost": [],
+          "unassessed_drives": [],
+          "excluded_drives": {}
+        },
+        "j6_tool_roll": {
+          "status": "minimum_cost",
+          "minimum_unit_cost": 110.0,
+          "minimum_cost_drives": [
+            "Tool 15"
+          ],
+          "feasible_drives_missing_cost": [],
+          "unassessed_drives": [],
+          "excluded_drives": {}
+        }
+      }
+    }
+  },
+  {
+    "deadline_s": 12.5,
+    "feasible_combinations": 8,
+    "selection": {
+      "currency": "USD",
+      "status": "minimum_cost",
+      "total_cost": 1410.0,
+      "combination_count": 1,
+      "axes": {
+        "j1_base_yaw": {
+          "status": "minimum_cost",
+          "minimum_unit_cost": 120.0,
+          "minimum_cost_drives": [
+            "Base 20"
+          ],
+          "feasible_drives_missing_cost": [],
+          "unassessed_drives": [],
+          "excluded_drives": {}
+        },
+        "j2_shoulder": {
+          "status": "minimum_cost",
+          "minimum_unit_cost": 500.0,
+          "minimum_cost_drives": [
+            "Sustained 50"
+          ],
+          "feasible_drives_missing_cost": [],
+          "unassessed_drives": [],
+          "excluded_drives": {
+            "Revised 50": "blocked"
+          }
+        },
+        "j3_elbow": {
+          "status": "minimum_cost",
+          "minimum_unit_cost": 320.0,
+          "minimum_cost_drives": [
+            "Elbow 50"
+          ],
+          "feasible_drives_missing_cost": [],
+          "unassessed_drives": [],
+          "excluded_drives": {
+            "Backorder 50": "unavailable"
+          }
+        },
+        "j4_wrist_roll": {
+          "status": "minimum_cost",
+          "minimum_unit_cost": 140.0,
+          "minimum_cost_drives": [
+            "Roll 20"
+          ],
+          "feasible_drives_missing_cost": [],
+          "unassessed_drives": [],
+          "excluded_drives": {}
+        },
+        "j5_wrist_pitch": {
+          "status": "minimum_cost",
+          "minimum_unit_cost": 220.0,
+          "minimum_cost_drives": [
+            "Pitch 40"
+          ],
+          "feasible_drives_missing_cost": [],
+          "unassessed_drives": [],
+          "excluded_drives": {}
+        },
+        "j6_tool_roll": {
+          "status": "minimum_cost",
+          "minimum_unit_cost": 110.0,
+          "minimum_cost_drives": [
+            "Tool 15"
+          ],
+          "feasible_drives_missing_cost": [],
+          "unassessed_drives": [],
+          "excluded_drives": {}
+        }
+      }
+    }
+  }
+]

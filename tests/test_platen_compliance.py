@@ -1143,3 +1143,21 @@ def test_independent_command_errors_can_lose_common_bias_coverage():
     assert summarize(np.array([[.6, .6, .6], [.5, .5, .5]]))["guaranteed_steps"] == 1
     with pytest.raises(ValueError, match="finite"):
         summarize(np.array([[.5, np.nan, .6]]))
+
+
+def test_angle_readback_rejects_a_code_straddling_the_half_load_boundary():
+    from scripts.check_angle_readback import classify
+
+    ticks = np.arange(5)
+    src = np.full(5, .3)
+    web = np.array([.5, .51, .52, .49, .48])
+    exact = classify(ticks, src, web, 1, 0)
+    assert exact["resolved"] == 5 and exact["resolved_misses"] == 3
+    # Odd ticks round up, grouping ticks 1 and 2, then 3 and 4.
+    assert classify(ticks, src, web, 2, 0)["resolved"] == 5
+    shifted = classify(ticks-1, src, web, 2, 0)
+    assert shifted["resolved"] == 1 and shifted["ambiguous_reads"] == 2
+    noisy = classify(ticks, src, web, 1, 1)
+    assert noisy["resolved"] == 0 and noisy["min_gap"] == pytest.approx(.18)
+    with pytest.raises(ValueError, match="paired"):
+        classify(ticks, src, web[:-1], 1, 0)

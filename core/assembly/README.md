@@ -7795,3 +7795,34 @@ the least increase. A higher continuous rating cannot repair a failed
 peak torque, speed or compatibility check. An unreported installed
 rating prevents an upgrade comparison. If the fixed duty already exceeds
 the deadline, the report gives the timing shortfall.
+
+#### Price six available drives at the specified cycle deadline
+
+```sh
+python -m projects.manipulator.startup_drive_catalog \
+  docs/physical_ai/offset-grip-axis.csv docs/physical_ai/offset-grip-cost.json \
+  --layout offset_grip --length-change-m .004 --profile-m .0815 .0425 .006
+```
+
+At 12.4 s, the lowest-priced qualifying set costs **USD 1,440**. The
+base, shoulder and three wrist drives cost USD 120, 500, 140, 220 and
+110 respectively. Either `Elbow Plus 50` or `Elbow Flex 50` supplies
+the elbow for USD 350, giving two equally priced sets. The cheaper
+`Elbow 50` would require a higher continuous rating and `Backorder 50`
+is marked unavailable. Neither enters the price comparison.
+
+Set `cycle_timing.cost_selection.currency` and `maximum_period_s`.
+Each catalog drive may supply a nonnegative `unit_cost` in that single
+currency. An available drive needs its installed ratings to cover the
+fixed startup, running, hold and RMS requirements at the deadline.
+Set `available: false` for an unavailable part. Omission assumes the
+listed part can be purchased. The calculation sums one independent
+unit per axis. Inventory quantities shared between axes, freight,
+volume discounts and integration costs are outside this estimate.
+
+Read `cycle_timing.cost_selection.axes` for all lowest-price ties on
+each axis and `combination_count` for the number of priced sets at that
+total. Missing or null prices on otherwise feasible drives and missing
+engineering data are reported separately. `priced_assessed_only` means
+the total is the lowest among the assessed, priced entries. If an axis
+has no priced feasible option, the six-axis total is left empty.

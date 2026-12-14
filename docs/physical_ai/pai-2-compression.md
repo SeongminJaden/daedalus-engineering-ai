@@ -2284,6 +2284,43 @@ command must remain positive over its entire error set to guarantee
 a local hit. Additional probes alone cannot supply that guarantee
 when every command has a possible miss.
 
+#### Can angle readback explain a missed threshold?
+
+For centers 12 and 13 we modeled an encoder with uniform angular bins.
+Each of the three commands per center has 51 possible actual angles
+within ±0.025° at 0.001° spacing. We assumed the command is known and
+that all three rollers share its error, with their relative phase fixed.
+We rounded the actual angle plus a bounded sensor error to the nearest
+code, breaking ties toward increasing angle. These are synthetic readings.
+
+A code is ambiguous if it could arise from both a WEB majority and a
+WEB non-majority. We count an actual angle as resolved only when every
+allowed sensor error produces an unambiguous code. The table covers
+306 individual command and angle pairs, including 146 non-majorities.
+The last column shifts the common encoder origin by every whole
+millidegree within one bin.
+
+| Bin width | Resolved, zero origin and no sensor error | Resolved, zero origin and ±0.002° error | Range over origins with ±0.002° error |
+| ---: | ---: | ---: | ---: |
+| 0.001° | 306 | 242 | 242 |
+| 0.005° | 266 | 204 | 204–215 |
+| 0.010° | 226 | 160 | 160–180 |
+| 0.020° | 146 | 98 | 70–140 |
+| 0.050° | 84 | 74 | 14–80 |
+
+At 0.005° resolution and zero origin, the noisy readback resolved
+98 of 146 non-majorities. For such readings the WEB model already
+predicts a miss at every compatible angle. A contradictory load reading
+would warrant checking the assumed phase, support rates and geometry.
+Angle alone cannot identify a mesh change. Across the zero-origin
+screens the smallest separation between the two predicted share ranges
+was 15.66 percentage points. That comparison excludes force sensor error.
+
+Run `python -m scripts.check_angle_readback` for the
+[per-command results and origin sweeps](workcell-web-400-readback.json).
+An independent rotation-matrix replay and inversion of the encoder bins
+reproduced all 306 threshold decisions and 60 zero-origin screen counts.
+
 #### Which roller profiles reproduce the high central load?
 
 We evaluated all eight combinations of source and WEB roller profiles

@@ -218,7 +218,11 @@ def _screen_duty(part,duty,points,ratio,blocked_factor,gearbox_rating,motor_peak
 
 def _screen_part(part, target, speed, allowed, acceleration, points, duty, timing):
     required = ("name","ratio","output_torque_rating_nm","motor_torque_rating_nm","motor_max_speed_rad_s","blocked_output_transfer_factor")
-    _fields(part,required,("input_inertia_kg_m2","output_speed_rating_rad_s","running_transfer_efficiency","motor_running_curve","motor_continuous_torque_nm"))
+    _fields(part,required,("input_inertia_kg_m2","output_speed_rating_rad_s","running_transfer_efficiency","motor_running_curve","motor_continuous_torque_nm","unit_cost","available"))
+    if "available" in part and type(part["available"]) is not bool:
+        raise ValueError("Drive availability must be true or false")
+    if part.get("unit_cost") is not None:
+        _number(part["unit_cost"],"unit_cost")
     name = part["name"]
     if not isinstance(name,str) or not name.strip():
         raise ValueError("Each drive needs a nonempty name")
@@ -345,6 +349,48 @@ def _deadline_ratings(periods,candidates,cap):
     return result
 
 
+def _least_cost_set(catalog,sizing,currency):
+    result = dict(currency=currency,status=sizing["status"],total_cost=None,combination_count=0,axes={})
+    if not sizing["axes"]:
+        return dict(result,reason=sizing.get("reason",sizing["status"]))
+    total = Fraction(0)
+    count = 1
+    for axis,assessment in sizing["axes"].items():
+        prices = {}
+        missing_prices,unassessed,excluded = [],[],{}
+        for part in catalog["axes"][axis]["drives"]:
+            name = part["name"]
+            record = assessment["drives"][name]
+            if not part.get("available",True):
+                excluded[name] = "unavailable"
+            elif record["status"]=="unassessed":
+                unassessed.append(name)
+            elif record["status"]!="meets_deadline":
+                excluded[name] = record["status"]
+            elif part.get("unit_cost") is None:
+                missing_prices.append(name)
+            else:
+                prices[name] = Fraction(str(part["unit_cost"]))
+        least = min(prices.values(),default=None)
+        ties = [name for name,price in prices.items() if price==least]
+        if least is not None:
+            total += least
+        count *= len(ties)
+        if ties:
+            status = "priced_assessed_only" if missing_prices or unassessed else "minimum_cost"
+        elif missing_prices:
+            status = "no_priced_feasible_drive"
+        else:
+            status = "unassessed" if unassessed else "no_feasible_drive"
+        result["axes"][axis] = dict(status=status,minimum_unit_cost=float(least) if least is not None else None,
+                                    minimum_cost_drives=ties,feasible_drives_missing_cost=missing_prices,
+                                    unassessed_drives=unassessed,excluded_drives=excluded)
+    statuses = {axis["status"] for axis in result["axes"].values()}
+    status = next(s for s in ("no_feasible_drive","unassessed","no_priced_feasible_drive","priced_assessed_only","minimum_cost") if s in statuses)
+    result.update(status=status,total_cost=float(total) if count else None,combination_count=count)
+    return result
+
+
 def screen_catalog(sizing, catalog):
     """Return every candidate's separate torque, speed and ratio verdicts, without ranking tied parts."""
     names = [joint.name for joint in ManipulatorSpec().joints()]
@@ -352,11 +398,17 @@ def screen_catalog(sizing, catalog):
         raise ValueError("A complete, assessed six-axis startup rating record is required")
     _fields(catalog,("axes",),("cycle_timing",))
     timed = "cycle_timing" in catalog
-    cap = None
+    cap = currency = None
     periods, timing = {},{}
     if timed:
         config = catalog["cycle_timing"]
-        _fields(config,(),("maximum_period_s",))
+        _fields(config,(),("maximum_period_s","cost_selection"))
+        if "cost_selection" in config:
+            selection = config["cost_selection"]
+            _fields(selection,("currency",))
+            currency = selection["currency"]
+            if not isinstance(currency,str) or not currency.strip() or "maximum_period_s" not in config:
+                raise ValueError("Cost selection requires a currency and maximum_period_s")
         if "maximum_period_s" in config:
             cap = _duration(config["maximum_period_s"],"maximum_period_s",positive=True)
     if not isinstance(catalog["axes"],dict) or set(catalog["axes"]) != set(names):
@@ -401,7 +453,10 @@ def screen_catalog(sizing, catalog):
     if timed:
         result["cycle_timing"] = _synchronized_timing(periods,timing,cap)
         if cap is not None:
-            result["cycle_timing"]["deadline_rating_sizing"] = _deadline_ratings(periods,timing,cap)
+            sizing_at_cap = _deadline_ratings(periods,timing,cap)
+            result["cycle_timing"]["deadline_rating_sizing"] = sizing_at_cap
+            if currency is not None:
+                result["cycle_timing"]["cost_selection"] = _least_cost_set(catalog,sizing_at_cap,currency)
     return result
 
 
