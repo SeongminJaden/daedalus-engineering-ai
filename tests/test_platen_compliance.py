@@ -1251,3 +1251,17 @@ def test_mixed_neighbor_phase_grid_has_complete_nested_prefixes():
     assert len(shifts) == len(set(shifts)) == 25
     assert set(shifts[:9]) == {(x,y) for x in (-2,0,2) for y in (-2,0,2)}
     assert (2., -5.) in shifts[9:]
+
+
+def test_three_force_readings_can_reject_a_middle_share_match():
+    from scripts.check_force_channels import minimum_error
+
+    a = np.array([[.3, .4, .3], [.2, .5, .3]])
+    b = np.array([[.5, .4, .1], [.21, .5, .29]])
+    r = minimum_error(a, b)
+    assert (r["source"], r["web"]) == (1, 1)
+    assert r["error"] == pytest.approx(.005)
+    assert r["shared"] == pytest.approx([.205, .5, .295])
+    assert minimum_error(a, a)["error"] == 0.
+    with pytest.raises(ValueError, match="finite"):
+        minimum_error(a, np.array([[.2, .8, np.nan]]))

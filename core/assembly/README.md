@@ -7993,3 +7993,30 @@ Confirm the motor's actual standstill continuous rating and thermal
 conditions before using the continuous proxy for a prolonged hold.
 The link mass calculation covers the modeled tube stock. Supply only
 additional drive hardware absent from that stock.
+
+#### Find the static workpiece mass range at a fixed grip
+
+Append `--size-static-payload` to the preceding command with the same
+BOM, housing masses, four poses and static load file. At each joint
+and pose the holding torque is affine in workpiece mass. Its fixed
+term contains link, housing and tool gravity. Its signed slope is the
+holding moment from 1 kg at the specified workpiece center. Intersecting
+both signed rating inequalities over all poses and axes gives the
+nonnegative payload range.
+
+For both Flex and Plus the peak range is **0 to 21.23641189867248 kg**.
+Using the motor continuous ratings as standstill proxies yields
+**0 to 12.096450827344462 kg**. The tilted tool-roll axis governs
+both upper limits on the negative-torque side. Its fixed moment is
+−0.0399525 N·m and its slope is −0.4431091 N·m/kg. The corresponding
+output caps are 9.45 and 5.4 N·m. Changing the upstream elbow housing
+does not change that wrist moment.
+
+Read `static_holding.payload_capacity` for both intersections, the
+individual joint ranges, lower and upper witnesses, and constant
+overloads. Opposing fixed and workpiece moments can impose a positive
+minimum mass. A feasible range with a null maximum is unbounded in
+this model. Missing continuous ratings leave the full continuous
+range unassessed. These bounds cover gravity holding at the specified
+poses and grip. Link strength, TCP deflection and dynamic loads need
+separate checks.

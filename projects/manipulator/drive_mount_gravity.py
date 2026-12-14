@@ -10,6 +10,7 @@ import numpy as np
 
 from core.assembly import forward_kinematics, gravity_vector, joint_torques, position_jacobian, transform_point
 from core.materials import get_material
+from core.assembly.payload import _rated_interval
 from .arm import Section, build_arm, starting_sections
 from .payload import _sample_poses, _section_changes, _unique_names, load_waypoints
 from .startup_torque import _changed_forearm_length
@@ -68,7 +69,28 @@ def _drive_identity(name):
     return name
 
 
-def _holding_assessment(arm,rows,cases,load):
+def _payload_range(constraints):
+    known = [(key,row) for key,row in constraints.items() if row[2] is not None]
+    missing = [dict(joint=joint,pose=pose) for (joint,pose),row in constraints.items() if row[2] is None]
+    names = [key for key,_ in known]
+    result = _rated_interval(names,[r[0] for _,r in known],[r[1] for _,r in known],
+                             [r[2] for _,r in known],"payload_kg",nonnegative=True)
+    def witness(key,edge):
+        bias,slope,cap,criteria = constraints[key]
+        sign = (1 if bias>0 else -1) if not slope else (1 if (slope>0)==(edge=="upper") else -1)
+        return dict(joint=key[0],pose=key[1],rating_side="positive" if sign>0 else "negative",
+                    fixed_torque_nm=float(bias),workpiece_torque_nm_per_kg=float(slope),output_cap_nm=float(cap),
+                    limiting_criteria=criteria)
+    return dict(status="unassessed" if missing else ("feasible" if result["feasible"] else "infeasible"),
+                minimum_payload_kg=None if missing else result["minimum_payload_kg"],
+                maximum_payload_kg=None if missing else result["maximum_payload_kg"],
+                lower_witnesses=[witness(k,"lower") for k in result["lower_limiting_joints"]],
+                upper_witnesses=[witness(k,"upper") for k in result["upper_limiting_joints"]],
+                constant_overloads=[witness(k,None) for k in result["constant_overloads"]],
+                missing_ratings=missing)
+
+
+def _holding_assessment(arm,rows,cases,load,size_payload):
     density = get_material(arm.material_id).density_kg_m3
     g = gravity_vector()
     names = [j.name for j in arm.actuated_joints()]
@@ -95,6 +117,7 @@ def _holding_assessment(arm,rows,cases,load):
         continuous = rating("motor_continuous_torque_nm")*scale if row.get("motor_continuous_torque_nm") not in (None,"") else None
         caps[axis] = (rating("output_torque_rating_nm"),rating("motor_torque_rating_nm")*scale,continuous,scale)
     poses,all_rows = {},[]
+    capacity_rows = {"peak":{},"continuous_proxy":{}}
     for label,increment in cases.items():
         q = increment["joint_angles_rad"]
         tool = forward_kinematics(arm,q).tool
@@ -102,17 +125,26 @@ def _holding_assessment(arm,rows,cases,load):
                           drive_housing_nm=[increment["holding_increment_nm"][j] for j in names])
         for key,mass,center in (("tool_nm","tool_mass_kg","tool_com_m"),("workpiece_nm","payload_kg","payload_com_m")):
             point = transform_point(tool,load[center])
-            components[key] = -position_jacobian(arm,q,point_world=point).T@(load[mass]*g)
+            unit_torque = -position_jacobian(arm,q,point_world=point).T@g
+            components[key] = unit_torque*load[mass]
+            if key=="workpiece_nm":
+                payload_slope = unit_torque
         joints = {}
         for i,axis in enumerate(names):
             contributions = {key:float(vector[i]) for key,vector in components.items()}
-            signed = math.fsum(contributions.values())
-            required = abs(Fraction(signed))
+            bias = sum(Fraction(v) for k,v in contributions.items() if k!="workpiece_nm")
+            slope = Fraction(float(payload_slope[i]))
+            exact = bias+slope*Fraction(load["payload_kg"])
+            signed,required = float(exact),abs(exact)
             gearbox,motor,continuous,scale = caps[axis]
             limit = min(gearbox,motor)
             criteria = [name for name,cap in (("gearbox_output",gearbox),("blocked_motor_peak",motor)) if cap==limit]
             continuous_criteria = ([k for k,v in (("gearbox_output",gearbox),("blocked_motor_continuous_proxy",continuous))
                                     if v==min(gearbox,continuous)] if continuous is not None else [])
+            if size_payload:
+                capacity_rows["peak"][axis,label] = (bias,slope,limit,criteria)
+                capacity_rows["continuous_proxy"][axis,label] = (bias,slope,
+                        min(gearbox,continuous) if continuous is not None else None,continuous_criteria)
             row = dict(joint=axis,pose=label,components_nm=contributions,signed_holding_nm=signed,
                        signed_motor_holding_nm=float(Fraction(signed)/scale),gearbox_output_rating_nm=float(gearbox),
                        blocked_motor_peak_output_nm=float(motor),gearbox_headroom_nm=float(gearbox-required),
@@ -128,13 +160,23 @@ def _holding_assessment(arm,rows,cases,load):
     least = min(all_rows,key=lambda r:r["output_headroom_nm"])
     known = [r for r in all_rows if r["continuous_proxy_passes"] is not None]
     proxy = False if any(not r["continuous_proxy_passes"] for r in known) else (True if len(known)==len(all_rows) else None)
-    return dict(load=load,arm_material=arm.material_id,density_kg_m3=density,poses=poses,
+    result = dict(load=load,arm_material=arm.material_id,density_kg_m3=density,poses=poses,
                 all_peak_checks_pass=all(r["passes"] for r in all_rows),highest_peak_utilization=worst,
                 least_peak_output_headroom=least,all_continuous_proxy_checks_pass=proxy,
                 least_continuous_proxy_headroom=min(known,key=lambda r:r["continuous_output_headroom_nm"],default=None))
+    if size_payload:
+        result["payload_capacity"] = {}
+        for mode,constraints in capacity_rows.items():
+            intersection = _payload_range(constraints)
+            intersection["per_joint"] = {axis:_payload_range({k:v for k,v in constraints.items() if k[0]==axis}) for axis in names}
+            result["payload_capacity"][mode] = intersection
+    return result
 
 
-def drive_mount_gravity(bom_rows,masses,poses,*,static_loads=None):
+
+def drive_mount_gravity(bom_rows,masses,poses,*,static_loads=None,size_static_payload=False):
+    if size_static_payload and static_loads is None:
+        raise ValueError("Static payload sizing requires explicit static loads")
     if static_loads is not None and not isinstance(static_loads,dict):
         raise ValueError("Static loads must be an object")
     arm,parts,geometry = _arm_and_parts(bom_rows,(static_loads or {}).get("section_overrides_m"))
@@ -188,7 +230,7 @@ def drive_mount_gravity(bom_rows,masses,poses,*,static_loads=None):
                 moving_drive_mass_kg=sum(m["mass_kg"] for m in mounts.values() if m["parent_link"] is not None),
                 poses=cases,peak_by_joint=peaks)
     if static_loads is not None:
-        result["static_holding"] = _holding_assessment(arm,bom_rows,cases,static_loads)
+        result["static_holding"] = _holding_assessment(arm,bom_rows,cases,static_loads,size_static_payload)
     return result
 
 
@@ -198,11 +240,12 @@ def main(argv=None):
     parser.add_argument("masses",type=Path)
     parser.add_argument("poses",type=Path)
     parser.add_argument("--static-loads",type=Path,help="Matched-pose arm, housing, tool and workpiece gravity assessment")
+    parser.add_argument("--size-static-payload",action="store_true",help="Solve the sampled holding payload range at the same workpiece center")
     args = parser.parse_args(argv)
     try:
         masses = json.loads(args.masses.read_text(encoding="utf-8"),object_pairs_hook=_unique_names)
         load = json.loads(args.static_loads.read_text(encoding="utf-8"),object_pairs_hook=_unique_names) if args.static_loads else None
-        result = drive_mount_gravity(read_bom(args.bom),masses,load_waypoints(args.poses),static_loads=load)
+        result = drive_mount_gravity(read_bom(args.bom),masses,load_waypoints(args.poses),static_loads=load,size_static_payload=args.size_static_payload)
         print(json.dumps(result,indent=2,allow_nan=False))
     except (OSError,KeyError,TypeError,ValueError,OverflowError) as exc:
         parser.error(str(exc))

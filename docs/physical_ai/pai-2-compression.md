@@ -2501,6 +2501,39 @@ all 99 command, code and grid settings and tested each finite bound at
 equality and 0.001° below. The sampled limits do not certify intermediate
 shifts or physical sensor performance.
 
+#### Retaining all three roller force channels
+
+Does the ambiguity persist when the three sensor readings are kept
+separate? At center 12 we held the applied total load fixed and known,
+and expressed each channel as a fraction of that load. For every
+compatible source and WEB pair we found the largest absolute difference
+among the three channels. Half that difference is the smallest symmetric
+error bound permitting a common reading on all channels. At equality,
+the midpoint of the two force vectors is one such reading.
+
+| Largest phase shift | Phase pairs | Ambiguous codes using middle share | Ambiguous codes using all three forces | First overlap as % of total load per channel |
+| ---: | ---: | ---: | ---: | ---: |
+| 7.5° | 81 | 0 of 33 | 0 of 33 | 0.74325% |
+| 10° | 121 | 33 of 33 | 0 of 33 | 0.12453% |
+| 15° | 169 | 33 of 33 | 0 of 33 | 0.05849% |
+
+Both comparisons assume ±0.05% of applied load per channel. At the
+largest phase step only 0.00849 percentage points separate that
+assumption from the first three-channel overlap. The closest pair occurs
+at the 22.670° command and 22.675° encoder code. The source predicts
+32.0865%, 34.1623% and 33.7511% from left to right. The WEB values are
+32.2035%, 34.1609% and 33.6356%. The middle shares nearly coincide while
+the outer loads shift in opposite directions.
+
+Run `python -m scripts.check_force_channels` for the
+[force triples and common readings](workcell-web-400-force-channels.json).
+Phase indices use the [mixed grid](workcell-web-400-phase-mixed.json).
+The calculation searches the discrete force vectors using the maximum
+absolute coordinate difference. An all-pairs matrix-rotation replay
+verified all 99 minimum errors within 10⁻¹⁰. The result depends on the assumed
+total load, phase grid and calibration. It does not establish measured
+performance of a physical conveyor.
+
 #### Which roller profiles reproduce the high central load?
 
 We evaluated all eight combinations of source and WEB roller profiles

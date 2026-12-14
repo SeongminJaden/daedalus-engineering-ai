@@ -102,3 +102,45 @@ def test_static_gearbox_and_motor_caps_and_section_validation():
     load["section_overrides_m"]={"forearm":[.03,.03,.002]}
     with pytest.raises(ValueError,match="non-forearm"):
         drive_mount_gravity(rows,masses,{"home":[0.]*6},static_loads=load)
+
+
+def test_payload_intersection_opposing_moments_constant_rows_ties_and_missing_caps():
+    from fractions import Fraction
+    from projects.manipulator.drive_mount_gravity import _payload_range
+    def terms(bias,slope,cap):
+        return Fraction(bias),Fraction(slope),Fraction(cap) if cap is not None else None,["gearbox_output"]
+    cases={("shoulder","a"):terms(-5,2,3),("elbow","b"):terms(0,-1,4),("roll","a"):terms(1,0,1)}
+    result=_payload_range(cases)
+    assert (result["minimum_payload_kg"],result["maximum_payload_kg"])==(1.,4.)
+    assert result["lower_witnesses"][0]["rating_side"]=="negative"
+    assert {(w["joint"],w["rating_side"]) for w in result["upper_witnesses"]}=={("shoulder","positive"),("elbow","negative")}
+    assert _payload_range({("fixed","a"):terms(0,0,0)})["maximum_payload_kg"] is None
+    cases["roll","a"]=terms(-2,0,1)
+    assert _payload_range(cases)["constant_overloads"][0]["rating_side"]=="negative"
+    assert _payload_range(cases)["status"]=="infeasible"
+    cases["roll","a"]=terms(0,1,None)
+    assert _payload_range(cases)["status"]=="unassessed"
+    cases["roll","a"]=terms(0,1,.5)
+    assert _payload_range(cases)["status"]=="infeasible" and not _payload_range(cases)["constant_overloads"]
+
+
+def test_static_payload_boundary_replays_forward_at_same_center_for_both_ratings():
+    rows,masses,names=study_inputs()
+    for row in rows:
+        row.update(ratio=4.,blocked_output_transfer_factor=.5,motor_torque_rating_nm=50.,
+                   output_torque_rating_nm=80.,motor_continuous_torque_nm=15.)
+    load=dict(tool_mass_kg=.5,tool_com_m=[.05,0.,0.],payload_kg=0.,payload_com_m=[.07,.05,0.])
+    poses={"extended":[0.]*6,"bent":[0.,.5,-.9,.2,.3,0.]}
+    def run(mass,size=False):
+        return drive_mount_gravity(rows,masses,poses,static_loads=dict(load,payload_kg=mass),size_static_payload=size)["static_holding"]
+    sizes=run(0,True)["payload_capacity"]
+    for mode,check in (("peak","all_peak_checks_pass"),("continuous_proxy","all_continuous_proxy_checks_pass")):
+        cap=sizes[mode]
+        assert cap["status"]=="feasible" and len(cap["per_joint"])==6
+        endpoint=cap["maximum_payload_kg"]
+        assert endpoint>0 and run(endpoint)[check]
+        assert not run(math.nextafter(endpoint,math.inf))[check]
+    del rows[0]["motor_continuous_torque_nm"]
+    missing=run(0,True)["payload_capacity"]
+    assert missing["peak"]["status"]=="feasible" and missing["continuous_proxy"]["status"]=="unassessed"
+    assert missing["continuous_proxy"]["per_joint"][names[1]]["status"]=="feasible"

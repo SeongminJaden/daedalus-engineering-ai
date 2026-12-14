@@ -11047,3 +11047,39 @@ Next check whether retaining the individual force channels resolves
 ambiguity lost in the middle share. The WEB guide and reports were
 checked. All 13 remained New with no replies. No new jobs or issues
 were submitted and 43 credits remained.
+
+### Static payload versus workpiece center
+
+Add `--size-static-payload` to the preceding matched-pose holding
+command. Vary the tool-frame Y coordinate of `payload_com_m` in the
+[static load file](offset-grip-static-loads.json), keeping X at 10 mm
+and Z at zero. The [ten mass and center cases](offset-grip-payload-ranges.json)
+intersect the torque constraints at all four poses. The lower endpoint
+is zero throughout. Upper bounds below are rounded for display.
+
+| Y (mm) | Flex peak (kg) | Plus peak (kg) | Flex continuous proxy (kg) | Plus continuous proxy (kg) |
+| ---: | ---: | ---: | ---: | ---: |
+| 61 | 21.236 | 21.236 | 12.096 | 12.096 |
+| 55 | 23.553 | 23.553 | 13.416 | 13.416 |
+| 50 | 25.908 | 25.908 | 14.758 | 14.758 |
+| 45 | 28.787 | 28.787 | 15.432 | 15.377 |
+| 40 | 30.751 | 30.806 | 15.432 | 15.377 |
+
+At 61 mm the tilted tool roll sets both upper bounds. At 45 mm the
+extended elbow limits the continuous estimate. Further reducing Y to
+40 mm increases the peak limit until the shoulder governs but does
+nothing for the elbow limit. None of these cases sustains 20.61 kg
+under the continuous proxy. The center changes are hypothetical mass
+redistributions. They do not establish a viable grip or fixture.
+
+An independent linear program using the previously recorded torque
+components reproduced both 61 mm bounds for both bills. Across all
+ten cases each of the 20 upper endpoints passed the corresponding
+forward test and the next larger floating-point mass failed. No link
+strength, motion, temperature or hardware rating is inferred.
+
+WEB job 400 [three-force comparison](pai-2-compression.md#retaining-all-three-roller-force-channels)
+separated the sampled cases using known total force. Next test whether
+the three-channel result survives unknown applied load. The guide and
+WEB queue were checked. All 13 reports remained New without replies.
+No jobs or issues were submitted and 43 credits remained.
