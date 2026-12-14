@@ -9726,3 +9726,34 @@ tested four frozen plans at 36 new angles. Retaining roller 9 or 3 in
 the corresponding plan removed the observed exceedances. No new job
 or issue was submitted. All 13 reports remained New without replies
 and 43 credits remained.
+
+### Grasp pose uncertainty
+
+On 2026-12-14 we tested the workpiece-to-flange gap across 36 moves
+of the 86 × 48 × 4.5 mm design at 200 intervals. We retained the
+tracking allowances and applied a 0.5 mm center translation bound.
+Use `--layout-attachment-interference-pair workpiece tool_flange`,
+`--minimum-layout-separation-m .004` and
+`--layout-grasp-uncertainty workpiece .0005 .007` for the 7 mrad row.
+
+| Rotation limit about cube center | Lower gap (mm) | Moves meeting 4 mm |
+| ---: | ---: | ---: |
+| 5 mrad | 4.154 | 36/36 |
+| 7 mrad | 4.015 | 36/36 |
+| 7.5 mrad | 3.980 | 0/36 |
+| 15 mrad | 3.461 | 0/36 |
+
+The last two rows are inconclusive under the displacement bound.
+We checked one specific perturbation separately. Translate the cube
+by −0.5 mm along tool Y and rotate it about its center by +0.015 rad
+around tool Z. The midpoint of its local (−40, −40, z) mm edge moves
+to tool coordinates (−29.395523, 19.904522, 0) mm. The point directly
+below it lies on the flange face at Y = 16 mm. A bounded least-squares
+solve over both boxes confirmed a distance of 3.904522 mm. This
+configuration violates the required gap by 0.095478 mm without contact.
+The example assumes rigid geometry and does not measure physical slip.
+
+WEB job 400 [support-rate checks](pai-2-compression.md#sensitivity-of-the-revised-profiles-to-support-rates)
+found 17 and 81 exceedances out of 243 cases at the two selected
+positions at W/k = 1.1 mm. The dashboard showed 13 New reports without
+replies and 43 credits. No service job or report was submitted.

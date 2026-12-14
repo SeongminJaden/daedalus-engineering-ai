@@ -258,6 +258,12 @@ workpiece has at least 156.40 mm of modeled separation from the
 forearm. Its nominal distance to the tool flange is only 5 mm.
 [Attachment checks across 36 moves](docs/physical_ai/execution_log.md#attachment-clearance).
 
+**Grasp pose uncertainty.** A 0.5 mm shift of the workpiece center
+and a rotation of up to 7 mrad leave a modeled flange gap of at least
+4.015 mm. At 15 mrad an explicit rotation and shift reduce the gap to
+3.905 mm, below the example 4 mm requirement.
+[Grasp error study](docs/physical_ai/execution_log.md#grasp-pose-uncertainty).
+
 [Project website](https://SeongminJaden.github.io/daedalus-engineering-ai/) · [한국어 소개](KR.md) · [Physical AI development plan](docs/physical_ai/README.md)
 
 ---

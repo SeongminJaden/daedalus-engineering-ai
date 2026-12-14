@@ -6813,3 +6813,43 @@ The pair may also be used with sampled-only screening or nominal
 continuous screening. The collision model uses the declared outer boxes.
 Gripper compliance, object slip and uncertainty in the grasp pose
 require additional data.
+
+#### Include uncertainty in the grasp pose
+
+In the offset-grip example, check the workpiece against the tool flange
+on the extended-to-folded move and set a 4 mm required distance.
+
+```sh
+--layout-attachment-interference-pair workpiece tool_flange \
+--minimum-layout-separation-m .004 \
+--layout-grasp-uncertainty workpiece .00025 .005
+```
+
+The 80 mm cube's inner face is at tool-local Y = 21 mm and the 32 mm
+flange's outer face is at Y = 16 mm. Their nominal gap is 5 mm.
+The flange and workpiece share every joint, so joint tracking errors
+do not reduce their relative separation. Grasp uncertainty acts on
+the workpiece alone.
+
+| Assumed center translation norm | Assumed angle about box center | Clearance lower bound | 4 mm requirement |
+| ---: | ---: | ---: | --- |
+| 0 mm | 0 rad | 5.000000 mm | Pass |
+| 0.25 mm | 0.005 rad | 4.403590 mm | Pass |
+| 0.50 mm | 0.010 rad | 3.807183 mm | Inconclusive |
+
+An attachment corner can move by at most the translation norm plus
+`2 R sin(min(angle, π)/2)`, where R is the box half-diagonal, measured
+from its declared center. Here R = 69.282032 mm. This calculation
+covers translations in any direction and rotations about any axis
+through the center. It subtracts the allowance from the nominal
+continuous distance, or from the tracking-aware distance when its
+gate is enabled. The wider uncertainty in the table withholds the
+stock because the calculation cannot establish the required clearance.
+
+Repeat `--layout-grasp-uncertainty` for another checked attachment.
+Read `grasp_separation` alongside the earlier results for the
+per-pair displacement allowance and governing segment. These are
+assumed bounds on grasp pose. They apply to the explicitly named
+attachment-to-link separation checks. The mass centers, structural
+loads, IK targets and floor-envelope calculations retain their own
+input geometry.

@@ -1130,6 +1130,35 @@ An independent numerical solution of vertical force and pitch moment
 balance reproduced the source and hybrid fractions at all four peak
 cases within 1e-8. These are static calculations on archived profiles.
 
+#### Sensitivity of the revised profiles to support rates
+
+We froze the two additional-profile controls and revisited each
+control's largest error from the preceding holdout. The 25-point
+plan uses center 22 at 232.8125°. The 21-point plan uses center 6
+at 7.1875°. At each reference travel W/k we tested 27 local phase
+triplets and nine spring combinations, including equal nominal rates
+and the eight combinations of 0.9k and 1.1k. The source and hybrid
+received identical angles and spring rates.
+
+| W/k (mm) | Center 22 above 25 points | Peak (points) | Center 6 above 21 points | Peak (points) |
+| ---: | ---: | ---: | ---: | ---: |
+| 0.8 | 242/243 | 36.591 | 243/243 | 32.722 |
+| 1.1 | 17/243 | 26.619 | 81/243 | 23.806 |
+| 1.4 | 0/243 | 20.921 | 0/243 | 18.711 |
+
+At 1.1 mm the original (1.1, 0.9, 1.1) ratios reproduced the archived
+peak shares and had zero exceedances at both positions. All six new
+maxima occurred at (1.1, 1.1, 1.1). Replacing those three rates with
+nominal springs and dividing reference travel by 1.1 reproduced the
+source and hybrid fractions within 1e-10. The spring model depends on
+the load-to-stiffness ratio, so it cannot identify either quantity
+separately from these observations.
+
+Run `python -m scripts.validate_restoration_rates` to reproduce the
+[per-rate counts and peak cases](workcell-web-400-restoration-rates.json).
+The counts apply to two deliberately selected placements and angles.
+They do not estimate the frequency of load errors on a conveyor.
+
 #### Which roller profiles reproduce the high central load?
 
 We evaluated all eight combinations of source and WEB roller profiles

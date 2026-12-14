@@ -1947,6 +1947,16 @@ def test_startup_outer_profile_comparison_reruns_actual_forearm_floor_geometry()
     attachment=attached["comparisons"][0]["candidates"][0]
     assert not attachment["passes"]
     assert attachment["geometry"]["sampled_self_interference"]["requested_pairs"]==[["attachment:point","forearm"]]
+    grasp_options=dict(layout_attachment_interference_pairs=[("point","forearm")],minimum_layout_separation_m=.001)
+    slipped=compare_startup_profiles([0.]*6,"j3_elbow",1.,layout_profiles_m=options[:1],
+        layout_grasp_uncertainties=[("point",1.,0.)],**grasp_options,**compare)
+    slipped=slipped["comparisons"][0]["candidates"][0]
+    assert slipped["geometry"]["sampled_self_interference"]["continuous_separation"]["status"]=="bounded_clear"
+    assert slipped["rejection_reasons"]==[dict(check="grasp_self_interference",status="inconclusive")]
+    for bad in ([("point",-.1,0.)],[("point",0.,float("nan"))],[("unknown",0.,0.)],[("point",0.,0.)]*2):
+        with pytest.raises(ValueError,match="Grasp uncertainty"):
+            compare_startup_profiles([0.]*6,"j3_elbow",1.,layout_profiles_m=options[:1],
+                layout_grasp_uncertainties=bad,**grasp_options,**compare)
     with pytest.raises(ValueError,match="Unknown attachment"):
         compare_startup_profiles([0.]*6,"j3_elbow",1.,layout_profiles_m=options[:1],
             layout_attachment_interference_pairs=[("unknown","forearm")],**compare)
@@ -2218,3 +2228,31 @@ def test_attachment_stock_distance_and_chords_use_offset_and_shared_tip_motion()
     ref=points(q)
     for signs in product((-1,1),repeat=6):
         assert np.max(np.linalg.norm(points(q+errors*signs)-ref,axis=1))<=bound["tracking_displacement_bound_m"]
+
+def test_grasp_uncertainty_uses_centered_box_radius_and_combines_after_joint_tracking():
+    import math
+    import numpy as np
+    from scipy.spatial.transform import Rotation
+    from projects.manipulator.stock_interference import sampled_self_interference
+    arm=build_arm()
+    q=np.array([0.,.2,-.3,0.,.4,.1])
+    layout=dict(accepted_poses=["a","b"],endpoint_ik=dict(poses={p:dict(solution_angles_rad=q) for p in ("a","b")}))
+    center=np.array([.12,-.14,.08]);half=np.array([.04,.02,.01])
+    boxes={"piece":dict(center_tool_m=center,size_tool_m=2*half)}
+    def screen(translation,angle):
+        return sampled_self_interference(arm,layout,[("a","b",8)],[("attachment:piece","forearm")],
+            tracking_errors=[.001]*6,attachment_boxes=boxes,grasp_uncertainties={"piece":(translation,angle)})
+    zero=screen(0.,0.)
+    nominal=zero["tracking_separation"]["governing"]
+    assert zero["grasp_separation"]["governing"]["signed_separation_bound_m"]==nominal["signed_separation_bound_m"]
+    robust=screen(.0003,.05)["grasp_separation"]["governing"]
+    loss=robust["grasp_displacement_bound_m"]
+    assert loss==pytest.approx(.0003+2*np.linalg.norm(half)*math.sin(.025))
+    assert robust["signed_separation_bound_m"]==pytest.approx(nominal["signed_separation_bound_m"]-loss)
+    # Rotate about the box center on an axis perpendicular to its farthest corner.
+    axis=np.cross(half,[0,0,1]);axis/=np.linalg.norm(axis)
+    rotated=center+Rotation.from_rotvec(axis*.05).apply(half)
+    diff=rotated-(center+half)
+    perturbed=rotated+.0003*diff/np.linalg.norm(diff)
+    assert np.linalg.norm(perturbed-(center+half))==pytest.approx(loss)
+    assert screen(0.,4.)["grasp_separation"]["governing"]["grasp_displacement_bound_m"]==pytest.approx(2*np.linalg.norm(half))

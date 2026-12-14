@@ -551,3 +551,16 @@ def test_phase_holdout_brackets_every_peak_without_reusing_the_selection_grid():
     for row in archive["cases"]:
         assert row["exceeded"] == len(row["failures"])
         assert row["aligned_exceeded"] == sum(not any(r["offsets_deg"]) for r in row["failures"])
+
+
+def test_restoration_rate_comparison_requires_paired_controls_and_strict_exceedance():
+    from scripts.validate_restoration_rates import compare
+
+    def row(share, offsets=(0., 0., 0.), rates=(1., 1., 1.)):
+        return dict(share=share, offsets_deg=offsets, stiffness_ratios=rates)
+    ref = [row(.25), row(.625)]
+    result = compare(ref, [row(.5), row(.25)], .25)
+    assert result["exceeded"] == 1 and result["worst"]["difference"] == .375
+    for mismatch in (row(.25, offsets=(0., .5, 0.)), row(.25, rates=(.9, 1., .9))):
+        with pytest.raises(ValueError, match="Mismatched"):
+            compare(ref, [ref[0], mismatch], .25)

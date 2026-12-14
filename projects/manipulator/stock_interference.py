@@ -85,8 +85,8 @@ def _relative_radii(arm,bodies,pairs):
     return result
 
 
-def sampled_self_interference(arm,layout,segments,pairs,*,continuous=False,tracking_errors=None,minimum_distance_m=None,attachment_boxes=None):
-    continuous = continuous or tracking_errors is not None
+def sampled_self_interference(arm,layout,segments,pairs,*,continuous=False,tracking_errors=None,minimum_distance_m=None,attachment_boxes=None,grasp_uncertainties=None):
+    continuous = continuous or tracking_errors is not None or grasp_uncertainties is not None
     pairs = [tuple(pair) for pair in pairs]
     bodies = {}
     for name in {n for pair in pairs for n in pair}:
@@ -167,13 +167,36 @@ def sampled_self_interference(arm,layout,segments,pairs,*,continuous=False,track
                     tracking_bounds.append(dict(pair=list(pair),start=start,end=end,intervals=intervals,
                         limiting_sample=witness,nominal_signed_bound_m=margin,**allowance,
                         signed_separation_bound_m=robust,lower_distance_m=max(0.,robust)))
+    grasp_bounds = []
+    if grasp_uncertainties is not None:
+        # Use the nominal-box tracking bound at the actual arm pose first.
+        # The additional grasp perturbation is measured in the rigid tool frame.
+        for record in (tracking_bounds if tracking_errors is not None else bounds):
+            entry = dict(record)
+            loss = 0.
+            for body in record["pair"]:
+                if not body.startswith("attachment:"):
+                    continue
+                name = body.removeprefix("attachment:")
+                if name in grasp_uncertainties:
+                    translation,angle = grasp_uncertainties[name]
+                    radius = math.hypot(*bodies[body][2])
+                    rotation_loss = _tracking_chord(radius,angle,1.)
+                    loss = math.fsum((translation,rotation_loss))
+                    entry["grasp"] = dict(attachment=name,max_translation_m=translation,max_rotation_rad=angle,
+                        center_tool_m=bodies[body][1].tolist(),corner_radius_m=radius,rotation_chord_m=rotation_loss)
+            robust = _tracking_lower(record["signed_separation_bound_m"],loss)
+            entry.update(pre_grasp_signed_bound_m=record["signed_separation_bound_m"],
+                         grasp_displacement_bound_m=loss,signed_separation_bound_m=robust,lower_distance_m=max(0.,robust))
+            grasp_bounds.append(entry)
     status = ("envelope_overlap" if "envelope_overlap" in failures else
               "contact_or_unresolved" if failures else "unassessed" if missing else "sampled_clear")
     report = dict(status=status,requested_pairs=[list(pair) for pair in pairs],minimum_by_pair=list(minima.values()),
                 governing=min(minima.values(),key=lambda r:r["projection_margin_m"],default=None),
                 failure_witnesses=failures,unassessed_segments=missing)
     for enabled,key,records in ((continuous,"continuous_separation",bounds),
-                                (tracking_errors is not None,"tracking_separation",tracking_bounds)):
+                                (tracking_errors is not None,"tracking_separation",tracking_bounds),
+                                (grasp_uncertainties is not None,"grasp_separation",grasp_bounds)):
         if enabled:
             limiting = min(records,key=lambda r:r["signed_separation_bound_m"],default=None)
             verdict = status if status!="sampled_clear" else (
