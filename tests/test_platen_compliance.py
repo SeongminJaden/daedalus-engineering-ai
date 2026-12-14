@@ -669,3 +669,15 @@ def test_half_turn_fit_recovers_asymmetric_profile_with_known_positive_rotation(
     assert [r["rotation_deg"] for r in fit["grid"]] == [37.]*3
     assert variants["fitted"] == pytest.approx(decoded)
     assert variants["residual"] == pytest.approx(source)
+
+
+def test_full_turn_runs_join_across_seam_and_exclude_equality():
+    from scripts.sweep_half_turn import summarize
+
+    source = np.zeros(8)
+    result = summarize(source, np.array([.4, .21, .3, 0., 0., 0., .5, .4]), 100., .21)
+    assert result["exceeded"] == 4
+    assert result["runs"] == [dict(first_deg=190., samples=1), dict(first_deg=10., samples=3)]
+    assert result["peak"]["degrees"] == 10.
+    assert summarize(source, source, 100., .21)["runs"] == []
+    assert summarize(source, source+1, 100., .21)["runs"] == [dict(first_deg=100., samples=8)]

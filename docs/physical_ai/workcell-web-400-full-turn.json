@@ -1,0 +1,641 @@
+{
+  "job": 400,
+  "limit": 0.21,
+  "start_deg": 7.1875,
+  "results": [
+    {
+      "center": 7,
+      "rotation_deg": 60.0,
+      "anchor_deg": 247.1875,
+      "witness": {
+        "offsets_deg": [
+          0.5,
+          0.5,
+          -0.5
+        ],
+        "stiffness_ratios": [
+          1.1,
+          1.1,
+          1.1
+        ],
+        "source": 0.32022714109353023,
+        "hybrid": 0.6053234054708176,
+        "difference": 0.2850962643772874,
+        "travel_mm": 0.8
+      },
+      "reports": {
+        "web": [
+          {
+            "samples": 360,
+            "exceeded": 28,
+            "runs": [
+              {
+                "first_deg": 19.1875,
+                "samples": 5
+              },
+              {
+                "first_deg": 49.1875,
+                "samples": 5
+              },
+              {
+                "first_deg": 185.1875,
+                "samples": 6
+              },
+              {
+                "first_deg": 229.1875,
+                "samples": 5
+              },
+              {
+                "first_deg": 350.1875,
+                "samples": 7
+              }
+            ],
+            "peak": {
+              "degrees": 352.1875,
+              "source": 0.3202234737713572,
+              "trial": 0.6485959095861955,
+              "difference": 0.3283724358148383
+            }
+          },
+          {
+            "samples": 720,
+            "exceeded": 57,
+            "runs": [
+              {
+                "first_deg": 19.1875,
+                "samples": 10
+              },
+              {
+                "first_deg": 48.6875,
+                "samples": 11
+              },
+              {
+                "first_deg": 185.1875,
+                "samples": 11
+              },
+              {
+                "first_deg": 228.6875,
+                "samples": 11
+              },
+              {
+                "first_deg": 349.6875,
+                "samples": 14
+              }
+            ],
+            "peak": {
+              "degrees": 352.1875,
+              "source": 0.3202234737713572,
+              "trial": 0.6485959095861955,
+              "difference": 0.3283724358148383
+            }
+          },
+          {
+            "samples": 1440,
+            "exceeded": 112,
+            "runs": [
+              {
+                "first_deg": 18.9375,
+                "samples": 20
+              },
+              {
+                "first_deg": 48.6875,
+                "samples": 21
+              },
+              {
+                "first_deg": 184.9375,
+                "samples": 22
+              },
+              {
+                "first_deg": 228.6875,
+                "samples": 21
+              },
+              {
+                "first_deg": 349.4375,
+                "samples": 28
+              }
+            ],
+            "peak": {
+              "degrees": 351.9375,
+              "source": 0.31401915266006375,
+              "trial": 0.6450057389757041,
+              "difference": 0.3309865863156404
+            }
+          }
+        ],
+        "center_scale": [
+          {
+            "samples": 360,
+            "exceeded": 16,
+            "runs": [
+              {
+                "first_deg": 21.1875,
+                "samples": 2
+              },
+              {
+                "first_deg": 51.1875,
+                "samples": 2
+              },
+              {
+                "first_deg": 186.1875,
+                "samples": 4
+              },
+              {
+                "first_deg": 230.1875,
+                "samples": 4
+              },
+              {
+                "first_deg": 351.1875,
+                "samples": 4
+              }
+            ],
+            "peak": {
+              "degrees": 187.1875,
+              "source": 0.32018727525531077,
+              "trial": 0.6053224455796355,
+              "difference": 0.2851351703243248
+            }
+          },
+          {
+            "samples": 720,
+            "exceeded": 35,
+            "runs": [
+              {
+                "first_deg": 20.6875,
+                "samples": 5
+              },
+              {
+                "first_deg": 50.6875,
+                "samples": 5
+              },
+              {
+                "first_deg": 185.6875,
+                "samples": 9
+              },
+              {
+                "first_deg": 229.6875,
+                "samples": 8
+              },
+              {
+                "first_deg": 350.6875,
+                "samples": 8
+              }
+            ],
+            "peak": {
+              "degrees": 187.1875,
+              "source": 0.32018727525531077,
+              "trial": 0.6053224455796355,
+              "difference": 0.2851351703243248
+            }
+          },
+          {
+            "samples": 1440,
+            "exceeded": 69,
+            "runs": [
+              {
+                "first_deg": 20.6875,
+                "samples": 9
+              },
+              {
+                "first_deg": 50.6875,
+                "samples": 9
+              },
+              {
+                "first_deg": 185.4375,
+                "samples": 18
+              },
+              {
+                "first_deg": 229.4375,
+                "samples": 17
+              },
+              {
+                "first_deg": 350.4375,
+                "samples": 16
+              }
+            ],
+            "peak": {
+              "degrees": 231.9375,
+              "source": 0.31401926289404886,
+              "trial": 0.601401562940612,
+              "difference": 0.2873823000465631
+            }
+          }
+        ],
+        "registered": [
+          {
+            "samples": 360,
+            "exceeded": 16,
+            "runs": [
+              {
+                "first_deg": 51.1875,
+                "samples": 4
+              },
+              {
+                "first_deg": 81.1875,
+                "samples": 2
+              },
+              {
+                "first_deg": 111.1875,
+                "samples": 2
+              },
+              {
+                "first_deg": 246.1875,
+                "samples": 4
+              },
+              {
+                "first_deg": 290.1875,
+                "samples": 4
+              }
+            ],
+            "peak": {
+              "degrees": 247.1875,
+              "source": 0.32022714109353023,
+              "trial": 0.6053234054708225,
+              "difference": 0.2850962643772923
+            }
+          },
+          {
+            "samples": 720,
+            "exceeded": 35,
+            "runs": [
+              {
+                "first_deg": 50.6875,
+                "samples": 8
+              },
+              {
+                "first_deg": 80.6875,
+                "samples": 5
+              },
+              {
+                "first_deg": 110.6875,
+                "samples": 5
+              },
+              {
+                "first_deg": 245.6875,
+                "samples": 9
+              },
+              {
+                "first_deg": 289.6875,
+                "samples": 8
+              }
+            ],
+            "peak": {
+              "degrees": 247.1875,
+              "source": 0.32022714109353023,
+              "trial": 0.6053234054708225,
+              "difference": 0.2850962643772923
+            }
+          },
+          {
+            "samples": 1440,
+            "exceeded": 69,
+            "runs": [
+              {
+                "first_deg": 50.4375,
+                "samples": 16
+              },
+              {
+                "first_deg": 80.6875,
+                "samples": 9
+              },
+              {
+                "first_deg": 110.6875,
+                "samples": 9
+              },
+              {
+                "first_deg": 245.4375,
+                "samples": 18
+              },
+              {
+                "first_deg": 289.4375,
+                "samples": 17
+              }
+            ],
+            "peak": {
+              "degrees": 291.9375,
+              "source": 0.31404456417684745,
+              "trial": 0.6014046623635085,
+              "difference": 0.2873600981866611
+            }
+          }
+        ]
+      }
+    },
+    {
+      "center": 10,
+      "rotation_deg": 60.0,
+      "anchor_deg": 247.1875,
+      "witness": {
+        "offsets_deg": [
+          0.5,
+          0.5,
+          -0.5
+        ],
+        "stiffness_ratios": [
+          1.1,
+          1.1,
+          1.1
+        ],
+        "source": 0.3202084857911789,
+        "hybrid": 0.609683058386461,
+        "difference": 0.2894745725952821,
+        "travel_mm": 0.8
+      },
+      "reports": {
+        "web": [
+          {
+            "samples": 360,
+            "exceeded": 27,
+            "runs": [
+              {
+                "first_deg": 19.1875,
+                "samples": 5
+              },
+              {
+                "first_deg": 65.1875,
+                "samples": 6
+              },
+              {
+                "first_deg": 183.1875,
+                "samples": 7
+              },
+              {
+                "first_deg": 230.1875,
+                "samples": 5
+              },
+              {
+                "first_deg": 335.1875,
+                "samples": 4
+              }
+            ],
+            "peak": {
+              "degrees": 187.1875,
+              "source": 0.32018811237470995,
+              "trial": 0.6449673238415019,
+              "difference": 0.32477921146679195
+            }
+          },
+          {
+            "samples": 720,
+            "exceeded": 56,
+            "runs": [
+              {
+                "first_deg": 18.6875,
+                "samples": 11
+              },
+              {
+                "first_deg": 64.6875,
+                "samples": 13
+              },
+              {
+                "first_deg": 183.1875,
+                "samples": 14
+              },
+              {
+                "first_deg": 230.1875,
+                "samples": 10
+              },
+              {
+                "first_deg": 334.6875,
+                "samples": 8
+              }
+            ],
+            "peak": {
+              "degrees": 187.1875,
+              "source": 0.32018811237470995,
+              "trial": 0.6449673238415019,
+              "difference": 0.32477921146679195
+            }
+          },
+          {
+            "samples": 1440,
+            "exceeded": 110,
+            "runs": [
+              {
+                "first_deg": 18.6875,
+                "samples": 22
+              },
+              {
+                "first_deg": 64.6875,
+                "samples": 25
+              },
+              {
+                "first_deg": 183.1875,
+                "samples": 27
+              },
+              {
+                "first_deg": 229.9375,
+                "samples": 20
+              },
+              {
+                "first_deg": 334.6875,
+                "samples": 16
+              }
+            ],
+            "peak": {
+              "degrees": 186.9375,
+              "source": 0.3140180385082894,
+              "trial": 0.6427984905866846,
+              "difference": 0.3287804520783952
+            }
+          }
+        ],
+        "center_scale": [
+          {
+            "samples": 360,
+            "exceeded": 17,
+            "runs": [
+              {
+                "first_deg": 20.1875,
+                "samples": 4
+              },
+              {
+                "first_deg": 66.1875,
+                "samples": 4
+              },
+              {
+                "first_deg": 185.1875,
+                "samples": 4
+              },
+              {
+                "first_deg": 231.1875,
+                "samples": 3
+              },
+              {
+                "first_deg": 336.1875,
+                "samples": 2
+              }
+            ],
+            "peak": {
+              "degrees": 187.1875,
+              "source": 0.32018811237470995,
+              "trial": 0.6096936228381438,
+              "difference": 0.2895055104634338
+            }
+          },
+          {
+            "samples": 720,
+            "exceeded": 36,
+            "runs": [
+              {
+                "first_deg": 20.1875,
+                "samples": 7
+              },
+              {
+                "first_deg": 65.6875,
+                "samples": 8
+              },
+              {
+                "first_deg": 184.6875,
+                "samples": 9
+              },
+              {
+                "first_deg": 230.6875,
+                "samples": 7
+              },
+              {
+                "first_deg": 335.6875,
+                "samples": 5
+              }
+            ],
+            "peak": {
+              "degrees": 187.1875,
+              "source": 0.32018811237470995,
+              "trial": 0.6096936228381438,
+              "difference": 0.2895055104634338
+            }
+          },
+          {
+            "samples": 1440,
+            "exceeded": 71,
+            "runs": [
+              {
+                "first_deg": 19.9375,
+                "samples": 14
+              },
+              {
+                "first_deg": 65.6875,
+                "samples": 16
+              },
+              {
+                "first_deg": 184.4375,
+                "samples": 19
+              },
+              {
+                "first_deg": 230.6875,
+                "samples": 13
+              },
+              {
+                "first_deg": 335.6875,
+                "samples": 9
+              }
+            ],
+            "peak": {
+              "degrees": 186.9375,
+              "source": 0.3140180385082894,
+              "trial": 0.6075239418522629,
+              "difference": 0.2935059033439735
+            }
+          }
+        ],
+        "registered": [
+          {
+            "samples": 360,
+            "exceeded": 17,
+            "runs": [
+              {
+                "first_deg": 36.1875,
+                "samples": 2
+              },
+              {
+                "first_deg": 80.1875,
+                "samples": 4
+              },
+              {
+                "first_deg": 126.1875,
+                "samples": 4
+              },
+              {
+                "first_deg": 245.1875,
+                "samples": 4
+              },
+              {
+                "first_deg": 291.1875,
+                "samples": 3
+              }
+            ],
+            "peak": {
+              "degrees": 247.1875,
+              "source": 0.3202084857911789,
+              "trial": 0.609683058386461,
+              "difference": 0.2894745725952821
+            }
+          },
+          {
+            "samples": 720,
+            "exceeded": 36,
+            "runs": [
+              {
+                "first_deg": 35.6875,
+                "samples": 5
+              },
+              {
+                "first_deg": 80.1875,
+                "samples": 7
+              },
+              {
+                "first_deg": 125.6875,
+                "samples": 8
+              },
+              {
+                "first_deg": 244.6875,
+                "samples": 9
+              },
+              {
+                "first_deg": 290.6875,
+                "samples": 7
+              }
+            ],
+            "peak": {
+              "degrees": 247.1875,
+              "source": 0.3202084857911789,
+              "trial": 0.609683058386461,
+              "difference": 0.2894745725952821
+            }
+          },
+          {
+            "samples": 1440,
+            "exceeded": 71,
+            "runs": [
+              {
+                "first_deg": 35.6875,
+                "samples": 9
+              },
+              {
+                "first_deg": 79.9375,
+                "samples": 14
+              },
+              {
+                "first_deg": 125.6875,
+                "samples": 16
+              },
+              {
+                "first_deg": 244.4375,
+                "samples": 19
+              },
+              {
+                "first_deg": 290.6875,
+                "samples": 13
+              }
+            ],
+            "peak": {
+              "degrees": 246.9375,
+              "source": 0.31402523810197813,
+              "trial": 0.6075293433781823,
+              "difference": 0.2935041052762042
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

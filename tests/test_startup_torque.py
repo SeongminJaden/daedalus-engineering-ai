@@ -1962,6 +1962,10 @@ def test_startup_outer_profile_comparison_reruns_actual_forearm_floor_geometry()
             compare_startup_profiles([0.]*6,"j3_elbow",1.,layout_profiles_m=options[:1],layout_grasp_pivots_m=pivots,
                 layout_grasp_uncertainties=[("point",0.,0.)],**grasp_options,**compare)
 
+    for axes in [[("unknown",1,0,0)],[("point",0,0,0)],[("point",0,float("nan"),0)],[("point",0,1,0)]*2]:
+        with pytest.raises(ValueError,match="[Gg]rasp axis"):
+            compare_startup_profiles([0.]*6,"j3_elbow",1.,layout_profiles_m=options[:1],layout_grasp_axes=axes,
+                layout_grasp_uncertainties=[("point",0.,0.)],**grasp_options,**compare)
     with pytest.raises(ValueError,match="Unknown attachment"):
         compare_startup_profiles([0.]*6,"j3_elbow",1.,layout_profiles_m=options[:1],
             layout_attachment_interference_pairs=[("unknown","forearm")],**compare)
@@ -2273,10 +2277,11 @@ def test_constructed_grasp_shortfall_replays_feasible_points_and_admitted_errors
     q=np.array([.21,.2,-.8,.31,.4,.11])
     layout=dict(accepted_poses=["a","b"],endpoint_ik=dict(poses={p:dict(solution_angles_rad=q) for p in ("a","b")}))
     boxes={"piece":dict(center_tool_m=[.01,.061,0.],size_tool_m=[.08]*3)}
-    def screen(angle,shift=.0005,pivot=None):
+    def screen(angle,shift=.0005,pivot=None,axis=None):
         return sampled_self_interference(arm,layout,[("a","b",1)],[("attachment:piece","tool_flange")],
             attachment_boxes=boxes,tracking_errors=[.001]*6,grasp_uncertainties={"piece":(shift,angle)},minimum_distance_m=.004,
             grasp_pivots_m={"piece":pivot} if pivot is not None else None,
+            grasp_axes={"piece":axis} if axis is not None else None,
             size_grasp_rotation=True,size_grasp_translation=True,size_grasp_scale=True)
     unresolved=screen(.0075)["grasp_separation"]
     assert unresolved["status"]=="inconclusive" and unresolved["grasp_shortfall_witness"] is None
@@ -2344,6 +2349,25 @@ def test_constructed_grasp_shortfall_replays_feasible_points_and_admitted_errors
     assert a==pytest.approx(rotated["attachment_point_tool_m"])
     assert math.dist(p.tool[:3,3]+p.tool[:3,:3]@a,b)==pytest.approx(rotated["point_distance_m"],abs=1e-12)
     assert screen(scale_info["supported_rotation_rad"],scale_info["supported_translation_m"],pivot)["grasp_separation"]["status"]=="bounded_clear"
+
+    about_y=screen(.015,pivot=pivot,axis=[0.,-3.,0.])
+    assert about_y["grasp_separation"]["status"]=="inconclusive"
+    # A rotation around tool Y cannot change a point's tool Y clearance.
+    assert about_y["grasp_separation"]["grasp_shortfall_witness"] is None
+    about_z=screen(.015,pivot=pivot,axis=[0.,0.,-4.])
+    witness=about_z["grasp_separation"]["grasp_shortfall_witness"]
+    assert witness["rotation_axis_tool"]==[0.,0.,-1.] and witness["signed_rotation_rad"]<0.
+    a=pivot+Rotation.from_rotvec(np.array(witness["rotation_axis_tool"])*witness["signed_rotation_rad"]).apply(
+        center+np.array(witness["attachment_point_from_box_center_m"])-pivot)+witness["translation_tool_m"]
+    assert a==pytest.approx(witness["attachment_point_tool_m"]) and witness["upper_distance_m"]<.004
+    direction=np.array([3.,4.,0.])
+    unit=direction/5.
+    slanted=screen(.015,pivot=pivot,axis=direction)["grasp_scale_sizing"]["piece"]
+    assert slanted["rotation_axis_tool"]==pytest.approx(unit)
+    expected=max(np.linalg.norm((c-pivot)-unit*np.dot(c-pivot,unit)) for c in corners)
+    assert slanted["corner_radius_m"]==pytest.approx(expected)
+    assert slanted["maximum_scale"]>scale_info["maximum_scale"]
+    assert screen(slanted["supported_rotation_rad"],slanted["supported_translation_m"],pivot,direction)["grasp_separation"]["status"]=="bounded_clear"
 
 
 def test_inverse_grasp_rotation_uses_all_and_only_attachment_cases():

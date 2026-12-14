@@ -6988,3 +6988,34 @@ nominal tool-frame point from the box center and local point, subtract the
 pivot, apply the reported rotation, then add the pivot and translation.
 The pivot changes grasp error kinematics only. Mass, center of mass and
 nominal recovered poses keep their input values.
+
+#### Rotation constrained to a fixture pin
+
+For a part whose rotation error is constrained by a pin, specify the pin
+direction in tool coordinates as well as a point on its centerline.
+For the offset fixture above, append
+`--layout-grasp-axis workpiece 1 0 0 --layout-grasp-pivot-m workpiece .12 .061 0`
+to the proportional sizing command (specify the pivot once). The axis is
+dimensionless and its sign is arbitrary. The input angle is the maximum
+absolute deviation in either direction. Translation remains bounded in
+all directions.
+
+For each box corner the solver computes its perpendicular distance from
+the pin centerline. The largest such distance sets the rotation chord
+bound used in the forward clearance check and all three inverse tolerance
+calculations. Shortfall witnesses use signed rotations about the specified
+axis. An unresolved result means that the clearance bound missed the
+requirement and the tested admissible poses produced no violating point
+pair. The axis model assumes the fixture constrains rotation to this
+line throughout the segment.
+
+| Pin axis through (0.12, 0.061, 0) m | Perpendicular radius (mm) | Supported scale | Full 0.5 mm and 15 mrad request |
+| --- | ---: | ---: | --- |
+| Tool X | 56.569 | 0.741552 | Inconclusive |
+| Tool Y | 155.242 | 0.353529 | Inconclusive |
+| Tool Z | 155.242 | 0.353529 | Witnessed gap at most 2.254585 mm |
+
+Y and Z give the same radius for this cube but produce different point
+trajectories relative to the flange. The X-axis result permits
+0.370775817 mm translation together with 11.123274510 mrad rotation
+(rounded). Replay the full-precision tolerances from the JSON report.

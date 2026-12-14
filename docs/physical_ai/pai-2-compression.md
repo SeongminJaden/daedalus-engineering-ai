@@ -1332,6 +1332,41 @@ To pair the two controls, use the residual profiles from `controls`
 and `phase_controls` at the respective commands and compare each
 with its own three-source reference in the same sample order.
 
+#### Full-turn load error at a fixed operating point
+
+We held the two 247.1875° peak cases at their common settings:
+W/k = 0.8 mm, all rate ratios 1.1 and local phase offsets
+(+0.5°, +0.5°, −0.5°). We advanced the three rollers together from
+7.1875° in 0.25° steps for one turn. Only the middle profile changed
+between variants. The 1° and 0.5° grids use every fourth and second
+sample of that same turn. Each comparison uses its own source
+reference at the same commanded angle.
+
+![Samples above the load-share error limit on two roller triplets](workcell-web-400-full-turn.svg)
+
+| Center | Middle profile | Samples above 21 points at 1° / 0.5° / 0.25° | Finest peak (points) | Command at peak |
+| ---: | --- | ---: | ---: | ---: |
+| 7 | WEB | 28 / 57 / 112 | 33.099 | 351.9375° |
+| 7 | Center and scale corrected | 16 / 35 / 69 | 28.738 | 231.9375° |
+| 7 | Also angle corrected | 16 / 35 / 69 | 28.736 | 291.9375° |
+| 10 | WEB | 27 / 56 / 110 | 32.878 | 186.9375° |
+| 10 | Center and scale corrected | 17 / 36 / 71 | 29.351 | 186.9375° |
+| 10 | Also angle corrected | 17 / 36 / 71 | 29.350 | 246.9375° |
+
+Each finest-grid series had five distinct runs above the limit.
+Advancing the center-and-scale runs by 60° modulo 360° matched
+every angle-corrected exceedance on all three grids. At unchanged
+commands the two corrections shared only nine failing samples at
+center 7 and none at center 10 on the finest grid. The fitted angle
+moved the affected sectors without reducing their sampled extent.
+
+Run `python -m scripts.sweep_half_turn` for the
+[run starts, counts and peak values](workcell-web-400-full-turn.json).
+The script checks the earlier peak cases with complex rotations.
+Each run starts at its first failing sample. The grid does not
+resolve exact threshold crossings or continuous maxima. The model
+holds phase offsets fixed and omits speed-dependent contact dynamics.
+
 #### Which roller profiles reproduce the high central load?
 
 We evaluated all eight combinations of source and WEB roller profiles

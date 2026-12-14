@@ -65,6 +65,14 @@ def _support_gap_witness(box_a,box_b,points,sat):
                 axis_world=axis.tolist(),roundoff_guard_m=2*guard,**points)
 
 
+def unit_grasp_axis(direction):
+    axis = np.asarray(direction,dtype=float)
+    if axis.shape!=(3,) or not np.isfinite(axis).all() or not np.any(axis):
+        raise ValueError("Grasp axis requires a finite nonzero tool direction")
+    axis = axis/np.max(np.abs(axis))
+    return axis/math.hypot(*axis)
+
+
 def _grasp_loss(radius,translation,angle):
     rotation_loss = _tracking_chord(radius,angle,1.)
     return rotation_loss, math.fsum((translation,rotation_loss))
@@ -105,6 +113,8 @@ def _size_grasp_tolerance(uncertainties,records,required,missing,blocked,*,dimen
 
         if "rotation_pivot_tool_m" in limiting["grasp"]:
             output["rotation_pivot_tool_m"] = limiting["grasp"]["rotation_pivot_tool_m"]
+        if "rotation_axis_tool" in limiting["grasp"]:
+            output["rotation_axis_tool"] = limiting["grasp"]["rotation_axis_tool"]
 
         def replay(value):
             if dimension=="scale":
@@ -152,9 +162,10 @@ def _grasp_shortfall(arm,record,bodies,required):
     link_center = r.T@(frame[:3,3]-pose.tool[:3,3])+link_axes@offset
     target = (link_center,link_axes,link_half)
     max_angle = math.nextafter(min(math.pi,grasp["max_rotation_rad"]),0.)
-    trials = [(np.array([1.,0.,0.]),0.)]
+    axes = [np.asarray(grasp["rotation_axis_tool"])] if "rotation_axis_tool" in grasp else np.eye(3)
+    trials = [(axes[0],0.)]
     if max_angle:
-        trials.extend((axis,sign*max_angle) for axis in np.eye(3) for sign in (1.,-1.))
+        trials.extend((axis,sign*max_angle) for axis in axes for sign in (1.,-1.))
     best = None
     for axis,angle in trials:
         rot = rotation_about_axis(axis,angle)[:3,:3]
@@ -213,7 +224,7 @@ def _relative_radii(arm,bodies,pairs):
     return result
 
 
-def sampled_self_interference(arm,layout,segments,pairs,*,continuous=False,tracking_errors=None,minimum_distance_m=None,attachment_boxes=None,grasp_uncertainties=None,grasp_pivots_m=None,size_grasp_rotation=False,size_grasp_translation=False,size_grasp_scale=False):
+def sampled_self_interference(arm,layout,segments,pairs,*,continuous=False,tracking_errors=None,minimum_distance_m=None,attachment_boxes=None,grasp_uncertainties=None,grasp_pivots_m=None,grasp_axes=None,size_grasp_rotation=False,size_grasp_translation=False,size_grasp_scale=False):
     continuous = continuous or tracking_errors is not None or grasp_uncertainties is not None
     pairs = [tuple(pair) for pair in pairs]
     bodies = {}
@@ -226,6 +237,7 @@ def sampled_self_interference(arm,layout,segments,pairs,*,continuous=False,track
             section = link.genome.section
             half = np.array((link.length_m,section.outer_height_m,section.outer_width_m))/2
             bodies[name] = (name,np.array((half[0],0.,0.)),half)
+    axes = {name:unit_grasp_axis(direction) for name,direction in (grasp_axes or {}).items()}
     relative = _relative_radii(arm,bodies,pairs) if continuous else {}
     bounds,tracking_bounds = [],[]
     allowances = {}
@@ -314,11 +326,18 @@ def sampled_self_interference(arm,layout,segments,pairs,*,continuous=False,track
                     _,center,half = bodies[body]
                     pivot = np.asarray((grasp_pivots_m or {}).get(name,center))
                     radius = math.hypot(*(np.abs(center-pivot)+half))
+                    if name in axes:
+                        corners = (center-pivot)+np.array(list(product((-1.,1.),repeat=3)))*half
+                        perpendicular = max(math.hypot(*v) for v in np.cross(corners,axes[name]))
+                        # Bound rounding of the normalized-axis cross products, including near-parallel corners.
+                        radius = min(radius,math.nextafter(perpendicular+32*math.ulp(1.)*radius,math.inf))
                     if not math.isfinite(2*radius):
                         raise ValueError("Grasp corner displacement exceeds the finite coordinate range")
                     rotation_loss,loss = _grasp_loss(radius,translation,angle)
                     entry["grasp"] = dict(attachment=name,max_translation_m=translation,max_rotation_rad=angle,
                         center_tool_m=center.tolist(),rotation_pivot_tool_m=pivot.tolist(),corner_radius_m=radius,rotation_chord_m=rotation_loss)
+                    if name in axes:
+                        entry["grasp"]["rotation_axis_tool"] = axes[name].tolist()
             robust = _tracking_lower(record["signed_separation_bound_m"],loss)
             entry.update(pre_grasp_signed_bound_m=record["signed_separation_bound_m"],
                          grasp_displacement_bound_m=loss,signed_separation_bound_m=robust,lower_distance_m=max(0.,robust))

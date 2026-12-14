@@ -9921,3 +9921,33 @@ the previous 480 residual failures at the compensated command.
 A wider sweep can test whether the peak over a full turn is stable.
 The guide and issue dashboard were checked. All 13 reports were New
 without replies and 43 credits remained. No upload or report was sent.
+
+### Grasp rotation about a pin
+
+Keep the positive X face pivot from the preceding example with
+`--layout-grasp-pivot-m workpiece .05 .061 0`. Add
+`--layout-grasp-axis workpiece X Y Z` with a nonzero tool-frame
+direction. We kept the 4 mm gap, 0.5 mm shift and 15 mrad sizing cap.
+A separate projection of each corner onto the plane normal to the
+pin gave the same limiting radii and angular allowances as the
+solver on the extended-to-folded move.
+
+| Axis input | Radius (mm) | Supported rotation (mrad, rounded down) | All 36 moves at 7 mrad |
+| --- | ---: | ---: | --- |
+| (2, 0, 0) | 56.569 | 8.8388 | Bounded clear |
+| (0, 1, 0) | 89.443 | 5.5901 | Inconclusive |
+| (0, 0, −2) | 89.443 | 5.5901 | Witnessed shortfall |
+| (1, 2, 3) | 97.395 | 5.1337 | Inconclusive |
+
+The Z-axis point pair replayed at 3.9410 mm on all moves.
+Rotation about Y preserves the Y coordinates, but the direction-free
+chord deduction still consumes the gap budget. A directional bound
+could recover that margin. These results assume an ideal pin with
+no off-axis angular play.
+
+WEB job 400 [full-turn map](pai-2-compression.md#full-turn-load-error-at-a-fixed-operating-point)
+showed a 60° displacement of all five affected sectors per roller.
+The two corrected profiles retained 69 and 71 exceedances in 1,440
+samples each. A follow-up can refine the threshold crossings.
+The guide and dashboard were checked. All 13 reports remained New
+without replies. No submission was made and 43 credits remained.

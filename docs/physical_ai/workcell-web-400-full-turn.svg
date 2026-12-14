@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 430" width="1040" height="430" font-family="Arial, sans-serif" fill="#163245">
+<title>Roller commands exceeding 21 percentage points of middle load error</title>
+<rect width="1040" height="430" fill="#f8fafb"/>
+<text x="32" y="38" font-size="23" font-weight="bold">Where the middle roller’s load share changes by more than 21 points</text>
+<text x="32" y="65" font-size="16">Each strip covers one turn at 0.25° spacing. Colored marks show samples above the limit.</text>
+<text x="975" y="103" font-size="14" text-anchor="middle">of 1,440</text>
+<path d="M208 114V368" stroke="#c5d3dc"/><text x="208" y="103" text-anchor="middle" font-size="14">0°</text>
+<path d="M298 114V368" stroke="#c5d3dc"/><text x="298" y="103" text-anchor="middle" font-size="14">45°</text>
+<path d="M388 114V368" stroke="#c5d3dc"/><text x="388" y="103" text-anchor="middle" font-size="14">90°</text>
+<path d="M478 114V368" stroke="#c5d3dc"/><text x="478" y="103" text-anchor="middle" font-size="14">135°</text>
+<path d="M568 114V368" stroke="#c5d3dc"/><text x="568" y="103" text-anchor="middle" font-size="14">180°</text>
+<path d="M658 114V368" stroke="#c5d3dc"/><text x="658" y="103" text-anchor="middle" font-size="14">225°</text>
+<path d="M748 114V368" stroke="#c5d3dc"/><text x="748" y="103" text-anchor="middle" font-size="14">270°</text>
+<path d="M838 114V368" stroke="#c5d3dc"/><text x="838" y="103" text-anchor="middle" font-size="14">315°</text>
+<path d="M928 114V368" stroke="#c5d3dc"/><text x="928" y="103" text-anchor="middle" font-size="14">360°</text>
+<text x="32" y="130" font-size="16" font-weight="bold">ROLLER 7</text>
+<text x="32" y="161" font-size="15">WEB</text><rect x="208" y="148" width="720" height="16" fill="#e4ebef"/><text x="975" y="161" text-anchor="middle" font-size="16">112</text>
+<rect x="245.625" y="148" width="10.0" height="16" fill="#aa4525"/>
+<rect x="305.125" y="148" width="10.5" height="16" fill="#aa4525"/>
+<rect x="577.625" y="148" width="11.0" height="16" fill="#aa4525"/>
+<rect x="665.125" y="148" width="10.5" height="16" fill="#aa4525"/>
+<rect x="906.625" y="148" width="14.0" height="16" fill="#aa4525"/>
+<text x="32" y="191" font-size="15">Center + scale</text><rect x="208" y="178" width="720" height="16" fill="#e4ebef"/><text x="975" y="191" text-anchor="middle" font-size="16">69</text>
+<rect x="249.125" y="178" width="4.5" height="16" fill="#16628c"/>
+<rect x="309.125" y="178" width="4.5" height="16" fill="#16628c"/>
+<rect x="578.625" y="178" width="9.0" height="16" fill="#16628c"/>
+<rect x="666.625" y="178" width="8.5" height="16" fill="#16628c"/>
+<rect x="908.625" y="178" width="8.0" height="16" fill="#16628c"/>
+<text x="32" y="221" font-size="15">With rotation</text><rect x="208" y="208" width="720" height="16" fill="#e4ebef"/><text x="975" y="221" text-anchor="middle" font-size="16">69</text>
+<rect x="308.625" y="208" width="8.0" height="16" fill="#087c6b"/>
+<rect x="369.125" y="208" width="4.5" height="16" fill="#087c6b"/>
+<rect x="429.125" y="208" width="4.5" height="16" fill="#087c6b"/>
+<rect x="698.625" y="208" width="9.0" height="16" fill="#087c6b"/>
+<rect x="786.625" y="208" width="8.5" height="16" fill="#087c6b"/>
+<text x="32" y="268" font-size="16" font-weight="bold">ROLLER 10</text>
+<text x="32" y="299" font-size="15">WEB</text><rect x="208" y="286" width="720" height="16" fill="#e4ebef"/><text x="975" y="299" text-anchor="middle" font-size="16">110</text>
+<rect x="245.125" y="286" width="11.0" height="16" fill="#aa4525"/>
+<rect x="337.125" y="286" width="12.5" height="16" fill="#aa4525"/>
+<rect x="574.125" y="286" width="13.5" height="16" fill="#aa4525"/>
+<rect x="667.625" y="286" width="10.0" height="16" fill="#aa4525"/>
+<rect x="877.125" y="286" width="8.0" height="16" fill="#aa4525"/>
+<text x="32" y="329" font-size="15">Center + scale</text><rect x="208" y="316" width="720" height="16" fill="#e4ebef"/><text x="975" y="329" text-anchor="middle" font-size="16">71</text>
+<rect x="247.625" y="316" width="7.0" height="16" fill="#16628c"/>
+<rect x="339.125" y="316" width="8.0" height="16" fill="#16628c"/>
+<rect x="576.625" y="316" width="9.5" height="16" fill="#16628c"/>
+<rect x="669.125" y="316" width="6.5" height="16" fill="#16628c"/>
+<rect x="879.125" y="316" width="4.5" height="16" fill="#16628c"/>
+<text x="32" y="359" font-size="15">With rotation</text><rect x="208" y="346" width="720" height="16" fill="#e4ebef"/><text x="975" y="359" text-anchor="middle" font-size="16">71</text>
+<rect x="279.125" y="346" width="4.5" height="16" fill="#087c6b"/>
+<rect x="367.625" y="346" width="7.0" height="16" fill="#087c6b"/>
+<rect x="459.125" y="346" width="8.0" height="16" fill="#087c6b"/>
+<rect x="696.625" y="346" width="9.5" height="16" fill="#087c6b"/>
+<rect x="789.125" y="346" width="6.5" height="16" fill="#087c6b"/>
+<text x="32" y="407" font-size="15">Job 400   /   Static model   /   Source outer rollers   /   W/k = 0.8 mm   /   Fixed phase offsets and stiffness ratios</text></svg>
