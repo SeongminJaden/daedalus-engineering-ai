@@ -1,0 +1,487 @@
+{
+  "job": 400,
+  "center": 16,
+  "degrees": 157.5,
+  "offsets_deg": [
+    0.0,
+    -0.5,
+    0.5
+  ],
+  "rates": [
+    [
+      1.0,
+      1.0,
+      1.0
+    ],
+    [
+      0.9,
+      0.9,
+      0.9
+    ],
+    [
+      0.9,
+      0.9,
+      1.1
+    ],
+    [
+      0.9,
+      1.1,
+      0.9
+    ],
+    [
+      0.9,
+      1.1,
+      1.1
+    ],
+    [
+      1.1,
+      0.9,
+      0.9
+    ],
+    [
+      1.1,
+      0.9,
+      1.1
+    ],
+    [
+      1.1,
+      1.1,
+      0.9
+    ],
+    [
+      1.1,
+      1.1,
+      1.1
+    ]
+  ],
+  "source": {
+    "sha256": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+    "trials": [
+      {
+        "travel_mm": 0.4,
+        "cases": 243,
+        "majority": 0,
+        "misses_by_rate": [
+          27,
+          27,
+          27,
+          27,
+          27,
+          27,
+          27,
+          27,
+          27
+        ],
+        "minimum": {
+          "share": 0.25516121992561747,
+          "offsets_deg": [
+            0.5,
+            0.0,
+            -0.5
+          ],
+          "stiffness_ratios": [
+            1.1,
+            0.9,
+            1.1
+          ]
+        },
+        "maximum": {
+          "share": 0.4169164569710651,
+          "offsets_deg": [
+            0.0,
+            -0.5,
+            0.0
+          ],
+          "stiffness_ratios": [
+            0.9,
+            1.1,
+            0.9
+          ]
+        }
+      },
+      {
+        "travel_mm": 0.6,
+        "cases": 243,
+        "majority": 0,
+        "misses_by_rate": [
+          27,
+          27,
+          27,
+          27,
+          27,
+          27,
+          27,
+          27,
+          27
+        ],
+        "minimum": {
+          "share": 0.26688167349879605,
+          "offsets_deg": [
+            0.5,
+            0.0,
+            -0.5
+          ],
+          "stiffness_ratios": [
+            1.1,
+            0.9,
+            1.1
+          ]
+        },
+        "maximum": {
+          "share": 0.4043810862565749,
+          "offsets_deg": [
+            0.0,
+            -0.5,
+            0.0
+          ],
+          "stiffness_ratios": [
+            0.9,
+            1.1,
+            0.9
+          ]
+        }
+      },
+      {
+        "travel_mm": 0.8,
+        "cases": 243,
+        "majority": 0,
+        "misses_by_rate": [
+          27,
+          27,
+          27,
+          27,
+          27,
+          27,
+          27,
+          27,
+          27
+        ],
+        "minimum": {
+          "share": 0.27274190028538925,
+          "offsets_deg": [
+            0.5,
+            0.0,
+            -0.5
+          ],
+          "stiffness_ratios": [
+            1.1,
+            0.9,
+            1.1
+          ]
+        },
+        "maximum": {
+          "share": 0.3981134008993248,
+          "offsets_deg": [
+            0.0,
+            -0.5,
+            0.0
+          ],
+          "stiffness_ratios": [
+            0.9,
+            1.1,
+            0.9
+          ]
+        }
+      },
+      {
+        "travel_mm": 1.0,
+        "cases": 243,
+        "majority": 0,
+        "misses_by_rate": [
+          27,
+          27,
+          27,
+          27,
+          27,
+          27,
+          27,
+          27,
+          27
+        ],
+        "minimum": {
+          "share": 0.27625803635734203,
+          "offsets_deg": [
+            0.5,
+            0.0,
+            -0.5
+          ],
+          "stiffness_ratios": [
+            1.1,
+            0.9,
+            1.1
+          ]
+        },
+        "maximum": {
+          "share": 0.3943527896849787,
+          "offsets_deg": [
+            0.0,
+            -0.5,
+            0.0
+          ],
+          "stiffness_ratios": [
+            0.9,
+            1.1,
+            0.9
+          ]
+        }
+      },
+      {
+        "travel_mm": 1.1,
+        "cases": 243,
+        "majority": 0,
+        "misses_by_rate": [
+          27,
+          27,
+          27,
+          27,
+          27,
+          27,
+          27,
+          27,
+          27
+        ],
+        "minimum": {
+          "share": 0.2775366312926004,
+          "offsets_deg": [
+            0.5,
+            0.0,
+            -0.5
+          ],
+          "stiffness_ratios": [
+            1.1,
+            0.9,
+            1.1
+          ]
+        },
+        "maximum": {
+          "share": 0.39298529469794374,
+          "offsets_deg": [
+            0.0,
+            -0.5,
+            0.0
+          ],
+          "stiffness_ratios": [
+            0.9,
+            1.1,
+            0.9
+          ]
+        }
+      }
+    ]
+  },
+  "decoded": {
+    "sha256": "37e6db59740c0376ad0824230ffd6ae00113530ef4f37d8edb8c2a03b02629cb",
+    "trials": [
+      {
+        "travel_mm": 0.4,
+        "cases": 243,
+        "majority": 243,
+        "misses_by_rate": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "minimum": {
+          "share": 0.8333166149231648,
+          "offsets_deg": [
+            0.5,
+            0.5,
+            -0.5
+          ],
+          "stiffness_ratios": [
+            1.1,
+            0.9,
+            1.1
+          ]
+        },
+        "maximum": {
+          "share": 0.9986508236009275,
+          "offsets_deg": [
+            0.0,
+            -0.5,
+            0.0
+          ],
+          "stiffness_ratios": [
+            1.1,
+            1.1,
+            0.9
+          ]
+        }
+      },
+      {
+        "travel_mm": 0.6,
+        "cases": 243,
+        "majority": 243,
+        "misses_by_rate": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "minimum": {
+          "share": 0.6523174648075329,
+          "offsets_deg": [
+            0.5,
+            0.5,
+            -0.5
+          ],
+          "stiffness_ratios": [
+            1.1,
+            0.9,
+            1.1
+          ]
+        },
+        "maximum": {
+          "share": 0.7932913894967016,
+          "offsets_deg": [
+            0.0,
+            -0.5,
+            0.0
+          ],
+          "stiffness_ratios": [
+            0.9,
+            1.1,
+            0.9
+          ]
+        }
+      },
+      {
+        "travel_mm": 0.8,
+        "cases": 243,
+        "majority": 243,
+        "misses_by_rate": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "minimum": {
+          "share": 0.561817889749769,
+          "offsets_deg": [
+            0.5,
+            0.5,
+            -0.5
+          ],
+          "stiffness_ratios": [
+            1.1,
+            0.9,
+            1.1
+          ]
+        },
+        "maximum": {
+          "share": 0.6899170931541909,
+          "offsets_deg": [
+            0.0,
+            -0.5,
+            0.0
+          ],
+          "stiffness_ratios": [
+            0.9,
+            1.1,
+            0.9
+          ]
+        }
+      },
+      {
+        "travel_mm": 1.0,
+        "cases": 243,
+        "majority": 243,
+        "misses_by_rate": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "minimum": {
+          "share": 0.5075181447151138,
+          "offsets_deg": [
+            0.5,
+            0.5,
+            -0.5
+          ],
+          "stiffness_ratios": [
+            1.1,
+            0.9,
+            1.1
+          ]
+        },
+        "maximum": {
+          "share": 0.6278925153486846,
+          "offsets_deg": [
+            0.0,
+            -0.5,
+            0.0
+          ],
+          "stiffness_ratios": [
+            0.9,
+            1.1,
+            0.9
+          ]
+        }
+      },
+      {
+        "travel_mm": 1.1,
+        "cases": 243,
+        "majority": 219,
+        "misses_by_rate": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          24,
+          0,
+          0
+        ],
+        "minimum": {
+          "share": 0.48777278288429377,
+          "offsets_deg": [
+            0.5,
+            0.5,
+            -0.5
+          ],
+          "stiffness_ratios": [
+            1.1,
+            0.9,
+            1.1
+          ]
+        },
+        "maximum": {
+          "share": 0.605308393250688,
+          "offsets_deg": [
+            0.0,
+            -0.5,
+            0.0
+          ],
+          "stiffness_ratios": [
+            0.9,
+            1.1,
+            0.9
+          ]
+        }
+      }
+    ]
+  }
+}

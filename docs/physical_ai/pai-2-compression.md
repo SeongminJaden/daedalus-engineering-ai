@@ -700,6 +700,32 @@ placements and physical conveyor behavior remain untested at this angle.
 Run `python -m scripts.check_roller_fallback` to reproduce the
 [angle search and fixed-angle results](workcell-web-400-fallback.json).
 
+#### Unequal support stiffness at center 16
+
+We held the angle at 157.5° and used the unrounded profiles. At each
+reference travel W/k, the 27 phase combinations were paired with equal
+rates (k, k, k) and the eight combinations of 0.9k and 1.1k. Each
+spring carries its own stiffness times positive compression. Platen
+height and pitch satisfy vertical force and moment balance.
+
+| W/k (mm) | Highest source share | Lowest WEB share | WEB center majority |
+| ---: | ---: | ---: | ---: |
+| 0.4 | 41.69% | 83.33% | 243/243 |
+| 0.6 | 40.44% | 65.23% | 243/243 |
+| 0.8 | 39.81% | 56.18% | 243/243 |
+| 1.0 | 39.44% | 50.75% | 243/243 |
+| 1.1 | 39.30% | 48.78% | 219/243 |
+
+All 24 misses at 1.1 mm occurred with (1.1k, 0.9k, 1.1k), where the
+center support is softer than both neighbors. The source never crossed
+50%. Report the load fraction as well as the threshold decision when
+comparing exports. These are discrete sensitivity cases with assumed
+spring rates. No contact forces were measured on hardware.
+
+Run `python -m scripts.check_roller_stiffness` for the
+[extrema and counts by rate](workcell-web-400-stiffness.json).
+The order of `misses_by_rate` follows `rates`.
+
 #### Which roller profiles reproduce the high central load?
 
 We evaluated all eight combinations of source and WEB roller profiles

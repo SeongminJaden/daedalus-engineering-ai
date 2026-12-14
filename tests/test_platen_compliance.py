@@ -320,3 +320,18 @@ def test_fallback_uses_local_phase_and_rejects_uncovered_grid():
     assert best["peak"] == pytest.approx(13/15)
     with pytest.raises(ValueError, match="No majority"):
         choose(profiles, axes, (0., 0., 0.), .5, 2)
+
+
+def test_unequal_roller_stiffness_balances_force_and_releases_low_contacts():
+    lanes = [np.array([[x, 0.]]) for x in (-50., 0., 50.)]
+    # A level platen compresses these three springs equally.
+    result = reactions(lanes, .6, stiffness_ratios=[1., 2., 1.])
+    assert result["shares"] == pytest.approx([.25, .5, .25])
+    assert result["pitch_deg"] == pytest.approx(0.)
+    lanes[1][0, 1] = .5
+    assert reactions(lanes, .6, stiffness_ratios=[1., 2., 1.])["shares"] == pytest.approx([0., 1., 0.])
+    assert reactions(lanes, .6, stiffness_ratios=[.5]*3)["shares"] == pytest.approx(
+        reactions(lanes, 1.2)["shares"])
+    for ratios in ([1., 1.], [1., 0., 1.], [1., np.nan, 1.]):
+        with pytest.raises(ValueError, match="stiffness"):
+            reactions(lanes, .6, stiffness_ratios=ratios)

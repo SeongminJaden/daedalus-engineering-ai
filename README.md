@@ -178,6 +178,12 @@ of the two arm tubes moves a point 100 mm beyond the tool origin by
 3.3 mm sample reaches 448 µm.
 [Displacement and limiting acceleration](docs/physical_ai/execution_log.md#working-point-displacement-at-startup).
 
+**Stock selection.** With a 195.5 N·m shoulder, only the 7.2 mm
+nominal wall passes among five nearby candidates. The 7.1 mm tube
+exceeds the displacement limit and the 7.5 mm tube exceeds the torque
+budget. The modeled displacement margin is just 0.82 µm.
+[Mass and tolerance study](docs/physical_ai/execution_log.md#forearm-stock-selection).
+
 [Project website](https://SeongminJaden.github.io/daedalus-engineering-ai/) · [한국어 소개](KR.md) · [Physical AI development plan](docs/physical_ai/README.md)
 
 ---

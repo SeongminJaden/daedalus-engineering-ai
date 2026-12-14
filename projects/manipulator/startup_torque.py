@@ -744,6 +744,77 @@ def _layout_startup(arm,ik,holding,density,ratings,reserve,axis,accelerations,ad
     return result
 
 
+def _startup_stock_selection(study, startup_stress_limit, startup_tcp):
+    """Rank nominal mass only after every required wall and pose check passes."""
+    missing = [name for name,supplied in (
+        ("static_forearm_stress",study["stress_limit_supplied"]),
+        ("static_bending",study["bending_limit_supplied"]),
+        ("startup_forearm_stress",startup_stress_limit is not None),
+        ("startup_tcp_bending",startup_tcp is not None)) if not supplied]
+    candidates = []
+    for option in study["options"]:
+        walls = {"nominal":option,**option["endpoints"]}
+        failures = []
+        if study["geometry_status"]!="feasible":
+            failures.append(dict(check="endpoint_geometry",status=study["geometry_status"]))
+        skipped = sorted({pose for case in walls.values() for pose in case["skipped_poses"]})
+        if skipped:
+            failures.append(dict(check="unassessed_poses",poses=skipped))
+        # Keep the worst margin per failed static criterion across the three walls.
+        static = {}
+        for label,case in walls.items():
+            for name,metric in case["structural_peaks"].items():
+                if "passes" in metric and not metric["passes"]:
+                    field = "headroom_pa" if "headroom_pa" in metric else "headroom_m"
+                    if name not in static or metric[field]<static[name][field]:
+                        static[name] = dict(check="static_"+name,stock=label,wall_m=case["wall_m"],
+                                            pose=metric["pose"],**{field:metric[field]})
+            for joint,metric in case["holding_by_joint"].items():
+                if not metric["passes"] and (joint not in static or metric["headroom_nm"]<static[joint]["headroom_nm"]):
+                    static[joint] = dict(check="static_joint_holding",joint=joint,stock=label,wall_m=case["wall_m"],
+                                         pose=metric["pose"],headroom_nm=metric["headroom_nm"])
+        failures.extend(static.values())
+        torque = []
+        for joint,metric in option["startup_governing_by_joint_across_walls"].items():
+            required,rating = metric["minimum_rating_nm"],metric["current_rating_nm"]
+            record = dict(check="startup_joint_output",joint=joint,required_rating_nm=required,rating_nm=rating,
+                          headroom_nm=rating-required,stock=metric["stock"],wall_m=metric["wall_m"],pose=metric["pose"])
+            if "governing_combinations" in metric:
+                record["governing_combinations"] = metric["governing_combinations"]
+            else:
+                record["governing_accelerations_rad_s2"] = metric["governing_accelerations_rad_s2"]
+            torque.append(record)
+        failures.extend(entry for entry in torque if entry["headroom_nm"]<0)
+        def utilization(entry):
+            rating,required = entry["rating_nm"],entry["required_rating_nm"]
+            return (rating==0 and required>0,Fraction(required)/Fraction(rating) if rating else 0)
+        governing = max(torque,key=utilization,default=None)
+        candidate = dict(nominal_wall_m=option["wall_m"],nominal_forearm_mass_kg=option["forearm_mass_kg"],
+                         governing_startup_joint=governing,rejection_reasons=failures)
+        for name,unit in (("forearm_root_stress","pa"),("tcp_bending","m")):
+            metric = option.get("startup_"+name+"_across_walls")
+            if metric is None or metric["worst"] is None:
+                continue
+            witness = metric["worst"]
+            entry = dict(check="startup_"+name,stock=witness["stock"],wall_m=witness["wall_m"],pose=witness["pose"],
+                         accelerations_rad_s2=witness["accelerations_rad_s2"])
+            for field in ("peak_","limit_","headroom_"):
+                key = field+unit
+                entry[key] = witness[key] if field=="peak_" else metric[key]
+            candidate["governing_startup_"+name] = entry
+            if metric["headroom_"+unit]<0:
+                failures.append(entry)
+        candidate["passes"] = None if missing else (
+            option["wall_m"] in study["static_and_startup_verified_nominal_walls_m"])
+        candidates.append(candidate)
+    candidates.sort(key=lambda row:(row["nominal_forearm_mass_kg"],row["nominal_wall_m"]))
+    selected = next((row for row in candidates if row["passes"]),None)
+    return dict(status="incomplete_requirements" if missing else ("selected" if selected else "no_match"),
+                missing_requirements=missing,candidates=candidates,
+                selected_nominal_wall_m=selected["nominal_wall_m"] if selected else None,
+                selected_nominal_forearm_mass_kg=selected["nominal_forearm_mass_kg"] if selected else None)
+
+
 def _layout_wall_study(arm,ik,load,material,ratings,reserve,stress_limit,bending_limit,tcp,deviations,geometry_status,startup=None):
     stock = arm.link("forearm").genome.section
     original = Section(stock.outer_height_m,stock.outer_width_m,stock.wall_thickness_m)
@@ -808,6 +879,7 @@ def _layout_wall_study(arm,ik,load,material,ratings,reserve,stress_limit,bending
             if r["geometry_holding_stress_and_bending_verified"] and r["startup_all_walls_verified"]
             and (startup[-2] is None or r["startup_forearm_root_stress_across_walls"]["all_starts_verified"])
             and (startup[-1] is None or r["startup_tcp_bending_across_walls"]["all_starts_verified"])]
+        result["startup_stock_selection"] = _startup_stock_selection(result,startup[-2],startup[-1])
     return result
 
 

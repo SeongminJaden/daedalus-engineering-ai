@@ -6369,3 +6369,48 @@ inertial loads at the recovered poses. Transient response depends on
 the acceleration history, modal frequencies and damping. The model
 also omits shear deformation, axial elongation, torsion and joint
 compliance. The three specified walls are evaluated separately.
+
+#### Select the lightest stock meeting the coupled startup requirements
+
+Use the offset-grip study above with a 210 N·m shoulder, a 145 N·m elbow,
+a 7 MPa forearm startup stress limit and a 370 µm startup working-point
+allowance. Replace the ratings and wall-case arguments with the following
+and retain the static, geometry, pose, load, and coupled acceleration inputs.
+
+```sh
+--limits-nm 10 210 145 15 69 15 \
+--layout-startup-forearm-stress-limit-pa 7000000 \
+--layout-startup-tcp-bending-limit .1 0 0 .00037 \
+--layout-forearm-wall-case-m .0031 -.0002 .0002 \
+--layout-forearm-wall-case-m .0045 -.0002 .0002 \
+--layout-forearm-wall-case-m .0050 -.0002 .0002 \
+--layout-forearm-wall-case-m .0060 -.0002 .0002 \
+--layout-forearm-wall-case-m .0070 -.0002 .0002 \
+--layout-forearm-wall-case-m .0072 -.0002 .0002
+```
+
+| Nominal wall (mm) | Nominal forearm mass (kg) | Required shoulder rating (N·m) | Peak startup root stress (MPa) | Peak startup TCP displacement (µm) |
+| ---: | ---: | ---: | ---: | ---: |
+| 3.1 | 0.3164 | 194.23 | 9.253 | 468.67 |
+| 4.5 | 0.4479 | 194.66 | 6.666 | 412.44 |
+| 5.0 | 0.4932 | 194.81 | 6.114 | 400.51 |
+| 6.0 | 0.5810 | 195.10 | 5.305 | 383.11 |
+| 7.0 | 0.6651 | 195.37 | 4.744 | 371.13 |
+| **7.2** | **0.6815** | **195.43** | **4.653** | **369.18** |
+
+The 3.1 mm option exceeds both startup structural limits. The next
+four fail working-point displacement alone. Increasing the nominal
+wall from 7.0 to 7.2 mm adds 16.40 g and gives 0.82 µm of modeled
+displacement margin. The shoulder has the highest required-to-rated
+torque ratio across the six joints. Its highest demand occurs at the
+thicker wall endpoint. Peak stress and displacement occur at the thinner
+endpoint. All three measurements govern at the extended pose.
+
+Read `static_wall_study.startup_stock_selection` for each candidate's
+governing measurements, signed margins and rejection reasons. Selection
+minimizes nominal forearm mass among the supplied candidates that pass
+geometry, static holding and bending/stress checks, startup joint
+ratings, startup forearm root stress and startup working-point bending.
+Absent structural limits produce `incomplete_requirements`; an empty
+qualified set produces `no_match`. Qualification covers the recovered
+poses and three discrete thicknesses per stock option.

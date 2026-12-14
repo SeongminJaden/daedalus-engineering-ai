@@ -1637,11 +1637,14 @@ def test_layout_startup_torque_recovered_wall_variants_against_point_velocity_di
                 endpoint_orientation_tolerance_rad=math.radians(10),layout_startup_torque=True,
                 attachment_layouts=json.loads((root/"offset_grip.json").read_text()),attachment_layout_loads=loads,
                 layout_forearm_wall_cases_m=[(.0031,-.0002,.0002)],forearm_stress_limit_pa=7e6,tcp_bending_limit=[.1,0,0,.00037])
-    def check(shoulder,additional=None,size_joint=None):
-        result=startup_torque([0,.5,-1,.2,.5,.3],"j3_elbow",4.,limits_nm=[10,shoulder,135,15,69,15],layout_joint_accelerations=additional,size_layout_acceleration=size_joint,size_layout_acceleration_scale=size_joint is not None,layout_startup_forearm_stress_limit_pa=7e6 if size_joint else None,layout_startup_tcp_bending_limit=[.1,0,0,.00037] if size_joint else None,**kwargs)
+    def check(shoulder,additional=None,size_joint=None,elbow=135,**overrides):
+        result=startup_torque([0,.5,-1,.2,.5,.3],"j3_elbow",4.,limits_nm=[10,shoulder,elbow,15,69,15],layout_joint_accelerations=additional,size_layout_acceleration=size_joint,size_layout_acceleration_scale=size_joint is not None,layout_startup_forearm_stress_limit_pa=7e6 if size_joint else None,layout_startup_tcp_bending_limit=[.1,0,0,.00037] if size_joint else None,**(kwargs|overrides))
         return result["mount_lift_forearm_length_study"]["candidates"][0]["endpoint_reach"]["attachment_layout_study"]["offset_grip"]
     row=check(190)
     study=row["static_wall_study"]
+    incomplete=study["startup_stock_selection"]
+    assert incomplete["status"]=="incomplete_requirements" and incomplete["selected_nominal_wall_m"] is None
+    assert set(incomplete["missing_requirements"])=={"startup_forearm_stress","startup_tcp_bending"}
     assert study["static_and_startup_verified_nominal_walls_m"]==[.0031]
     thick=study["options"][0]["endpoints"]["maximum"]
     joint=thick["startup_torque"]["governing_by_joint"]["j2_shoulder"]
@@ -1684,6 +1687,18 @@ def test_layout_startup_torque_recovered_wall_variants_against_point_velocity_di
                         if abs(torque)>Fraction(r["current_rating_nm"])*(1-Fraction(1/11)):
                             return False
         return True
+    no_match=coupled["startup_stock_selection"]
+    assert no_match["status"]=="no_match"
+    assert {x["check"] for x in no_match["candidates"][0]["rejection_reasons"]}=={
+        "startup_joint_output","startup_forearm_root_stress","startup_tcp_bending"}
+    catalog=check(210,[("j2_shoulder",-3.,3.)],"j2_shoulder",elbow=145,
+                  layout_forearm_wall_cases_m=[(.0074,-.0002,.0002),(.007,-.0002,.0002),(.0072,-.0002,.0002)])
+    selection=catalog["static_wall_study"]["startup_stock_selection"]
+    assert selection["status"]=="selected" and selection["selected_nominal_wall_m"]==.0072
+    assert [r["passes"] for r in selection["candidates"]]==[False,True,True]
+    reason,=selection["candidates"][0]["rejection_reasons"]
+    assert (reason["check"],reason["stock"],reason["pose"])==("startup_tcp_bending","minimum","extended")
+    assert reason["headroom_m"]==pytest.approx(-1.1282970351358e-6)
     bending=option["startup_tcp_bending_across_walls"]
     assert bending["worst"]["stock"]=="minimum" and not bending["all_starts_verified"]
     stress=option["startup_forearm_root_stress_across_walls"]

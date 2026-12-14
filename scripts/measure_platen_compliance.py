@@ -17,10 +17,15 @@ def crown_points(lane):
     return np.unique(lane[keep], axis=0)
 
 
-def reactions(lanes, travel_mm):
+def reactions(lanes, travel_mm, *, stiffness_ratios=None):
     """Input XY in mm relative to the load line. Travel is full load / stiffness."""
     if not np.isfinite(travel_mm) or travel_mm <= 0:
         raise ValueError("Expected positive finite spring travel")
+    # travel_mm = W/k_ref. Each roller carries k_i times its compression.
+    if stiffness_ratios is not None:
+        ratios = np.asarray(stiffness_ratios, dtype=float)
+        if ratios.shape != (len(lanes),) or not np.isfinite(ratios).all() or (ratios <= 0).any():
+            raise ValueError("Expected a positive stiffness ratio per roller")
     limit = np.tan(np.radians(MAX_PITCH_DEG))
     low, high = -limit, limit
     for _ in range(70):
@@ -28,9 +33,15 @@ def reactions(lanes, travel_mm):
         # Each roller translates as a unit. Only its highest projected point matters.
         projected = [y - slope*x for x, y in (lane.T for lane in lanes)]
         tops = np.array([p.max() for p in projected])
-        ordered = np.sort(tops)[::-1]
-        height = ((ordered.cumsum() - travel_mm) / np.arange(1, len(tops)+1)).max()
-        shares = np.maximum(tops - height, 0.) / travel_mm
+        if stiffness_ratios is None:
+            ordered = np.sort(tops)[::-1]
+            height = ((ordered.cumsum() - travel_mm) / np.arange(1, len(tops)+1)).max()
+            shares = np.maximum(tops - height, 0.) / travel_mm
+        else:
+            order = np.argsort(tops)[::-1]
+            weights = ratios[order]
+            height = (((tops[order]*weights).cumsum() - travel_mm) / weights.cumsum()).max()
+            shares = ratios*np.maximum(tops - height, 0.) / travel_mm
         contacts = [lane[p >= top - 1e-10, 0] for lane, p, top in zip(lanes, projected, tops)]
         # At a tied facet the resultant can act anywhere along its span.
         lower = shares @ [x.min() for x in contacts]

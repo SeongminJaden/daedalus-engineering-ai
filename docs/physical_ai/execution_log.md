@@ -9279,3 +9279,32 @@ WEB job 400 gained a [fixed-angle control at center 16](pai-2-compression.md#a-s
 At 157.5° the highest source share was 35.78% and the lowest decoded
 share was 70.95% over 108 paired local simulations. No job or issue was
 submitted. All 13 reports remained New without replies, with 43 credits.
+
+### Forearm stock selection
+
+On 2026-12-14 we refined the [stock comparison](../../core/assembly/README.md#select-the-lightest-stock-meeting-the-coupled-startup-requirements)
+with a 195.5 N·m shoulder and 145 N·m elbow. Use the same coupled start,
+reserve, 7 MPa and 370 µm limits. Replace the nominal wall list with
+the five entries below, retaining ±0.2 mm deviations. Each row covers
+nine poses at each of three thicknesses.
+
+| Nominal wall (mm) | Mass (kg) | Shoulder required (N·m) | Root stress (MPa) | Working point (µm) | Governing rejection |
+| ---: | ---: | ---: | ---: | ---: | --- |
+| 7.0 | 0.6651 | 195.372 | 4.744 | 371.128 | Displacement |
+| 7.1 | 0.6733 | 195.399 | 4.698 | 370.139 | Displacement |
+| 7.2 | 0.6815 | 195.426 | 4.653 | 369.180 | Pass |
+| 7.5 | 0.7058 | 195.505 | 4.526 | 366.480 | Shoulder |
+| 8.0 | 0.7457 | 195.636 | 4.337 | 362.497 | Shoulder |
+
+The selector returned the 7.2 mm wall with the inputs in descending
+order. Subtracting the rectangular bore volume from the outer volume
+at 2670 kg/m³ reproduced all five masses within 1e-12 kg. The 0.82 µm
+displacement and 0.074 N·m shoulder margins leave little room for model
+error. This is a discrete design example. Next, compare changes in outer
+section dimensions while retaining the endpoint clearance check.
+
+WEB job 400 [unequal spring replay](pai-2-compression.md#unequal-support-stiffness-at-center-16)
+identified 24 misses at 1.1 mm reference travel. A separate numerical
+root solve for height and pitch reproduced the limiting center shares
+at 1.0 and 1.1 mm (50.75% and 48.78%). The issue dashboard still showed
+13 New reports without replies and 43 credits. No job or report was added.
