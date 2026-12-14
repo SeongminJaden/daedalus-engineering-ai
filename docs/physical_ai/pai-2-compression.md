@@ -2802,6 +2802,33 @@ An independent rotation using complex coordinates reproduced all 169
 full-triplet classifications. This analysis concerns one sampled
 angle and an offline spring model of archived job 400 geometry.
 
+#### Persistence across a command window
+
+At the 22.670° command, we matched source and WEB angles at every
+0.001° tick from 22.645° through 22.695°. Each of 169 neighbor phase
+pairs was held fixed across the sweep. Both models carried the same
+nominal load. We allowed ±0.05% of total force per channel.
+
+Six phase pairs (124, 125, 129, 130, 131 and 132) admitted a common
+outer difference at every tick. The other 163 pairs never did. Thus
+all 306 ambiguous observations among 8,619 paired evaluations came
+from the same six alignments. These are grid counts, not independent
+observations or estimates of field probability.
+
+The largest hidden redistribution occurred at 22.645° with neighbor
+shifts of −15° and +10°. The middle share rose from 30.2111% to
+37.5260% while the outer shares both fell. Using all three pairwise
+differences gave zero matches and a minimum overlap threshold of
+0.93986% of the total force per channel. Repeating the outer-only
+measurement within this window cannot distinguish those six cases
+if the individual errors may vary independently with angle.
+
+Run `python -m scripts.check_roller_persistence` for the
+[matched intervals and largest changes](workcell-web-400-roller-persistence.json).
+The 22.686° classifications reproduce the profile-substitution study.
+A separate matrix rotation replays both worst-case force vectors.
+The calculation does not bound behavior between samples.
+
 #### Which roller profiles reproduce the high central load?
 
 We evaluated all eight combinations of source and WEB roller profiles

@@ -214,30 +214,42 @@ def _fixture_block(spec):
     return dict(dimensions_m=list(lengths),center_m=list(center),density_kg_m3=density,volume_m3=volume_m3,mass_kg=mass_kg,**metadata)
 
 
-def _flange_hole_margins(center, radius, outer, inner, tolerance):
-    # The rectangular error box reaches its least outer margin at its farthest
-    # coordinate and its least void margin at its coordinatewise nearest point.
+def _offset_profile_distance(point, half_sizes, corner, offset):
+    """Signed distance to the rounded profile minus a signed offset."""
+    delta = [abs(c)-h+corner for c,h in zip(point,half_sizes)]
+    threshold = corner+offset
+    if max(delta)<=0:
+        value = max(delta)-threshold
+        return float(value),(value>0)-(value<0)
+    squared = sum(max(0,d)**2 for d in delta)
+    scale = max(abs(threshold),*delta)
+    norm = math.hypot(*(float(max(0,d)/scale) for d in delta))
+    if threshold<0:
+        return float(scale*Fraction.from_float(norm)-threshold),1
+    # Compare squared decimal inputs before rounding the reported distance.
+    difference = squared-threshold**2
+    denominator = scale*Fraction.from_float(norm+float(threshold/scale))
+    return float(difference/denominator),(difference>0)-(difference<0)
+
+
+def _flange_hole_margins(center, radius, outer, inner, tolerance, outer_radius, inner_radius):
     far = [c + (t if c >= 0 else -t) for c,t in zip(center,tolerance)]
     near = [max(0,c-t) if c>=0 else min(0,c+t) for c,t in zip(center,tolerance)]
-    outer_gap = min(h-abs(c) for h,c in zip(outer,far))-radius
-    delta = [abs(c)-h for c,h in zip(near,inner)]
-    if max(delta)<=0:
-        void_gap = float(max(delta)-radius)
-        void_clear = max(delta)>=radius
+    if outer_radius:
+        outside,sign = _offset_profile_distance(far,outer,outer_radius,-radius)
+        outer_gap,outer_clear = -outside,sign<=0
     else:
-        squared = sum(max(0,d)**2 for d in delta)
-        scale = max(radius,*delta)
-        scaled_distance = math.hypot(*(float(max(0,d)/scale) for d in delta))
-        # Rationalize the difference to retain the sign at corner tangency.
-        denominator = scale*Fraction.from_float(scaled_distance+float(radius/scale))
-        void_gap = float((squared-radius**2)/denominator)
-        void_clear = squared>=radius**2
+        # Retain the four signed face margins of the square-corner profile.
+        outer_gap = min(h-abs(c) for h,c in zip(outer,far))-radius
+        outer_clear = outer_gap>=0
+    void_gap,sign = _offset_profile_distance(near,inner,inner_radius,radius)
+    void_clear = sign>=0
     return dict(outer_margin_m=float(outer_gap),inner_void_margin_m=void_gap,
                 outer_witness_center_yz_m=list(map(float,far)),void_witness_center_yz_m=list(map(float,near)),
-                passes=outer_gap>=0 and void_clear)
+                passes=outer_clear and void_clear)
 
 
-def _flange_projection(section, holes, tolerance, oversize):
+def _flange_projection(section, holes, tolerance, oversize,outer_radius=None,inner_radius=None):
     if not holes:
         raise ValueError("Flange projection requires fixture_block with at least one through_holes_x bore")
     if tolerance is None:
@@ -252,6 +264,18 @@ def _flange_projection(section, holes, tolerance, oversize):
     inner = [v-wall for v in outer]
     if min(inner)<=0:
         raise ValueError("Flange projection requires a rectangular hollow section")
+    radii = [0 if v is None else v for v in (outer_radius,inner_radius)]
+    if any(type(v) not in (int,float) or not math.isfinite(v) or v<0 for v in radii):
+        raise ValueError("Flange corner radii must be finite nonnegative lengths")
+    ro,ri = (Fraction(str(v)) for v in radii)
+    if ro>min(outer) or ri>min(inner):
+        raise ValueError("Flange corner radius exceeds its profile half size")
+    # A rounded rectangle is its inset core plus a disk. Its support in a
+    # unit direction n is core_y*|ny| + core_z*|nz| + radius. The minimum
+    # outer-minus-inner support occurs on an axis or the 45-degree diagonal.
+    difference = ro-ri
+    if difference>wall and 2*(difference-wall)**2>=difference**2:
+        raise ValueError("Inner opening touches or crosses the rounded outer profile")
     errors = [Fraction(str(v)) for v in tolerance]
     enlargement = Fraction(str(oversize))/2
     records = []
@@ -259,13 +283,14 @@ def _flange_projection(section, holes, tolerance, oversize):
         center = [Fraction(str(v)) for v in hole["center_yz_m"]]
         radius = Fraction(str(hole["diameter_m"]))/2
         records.append(dict(hole_index=index,**hole,
-                            nominal=_flange_hole_margins(center,radius,outer,inner,[0,0]),
-                            worst_case=_flange_hole_margins(center,radius+enlargement,outer,inner,errors)))
+                            nominal=_flange_hole_margins(center,radius,outer,inner,[0,0],ro,ri),
+                            worst_case=_flange_hole_margins(center,radius+enlargement,outer,inner,errors,ro,ri)))
     governing = {}
     for field in ("outer_margin_m","inner_void_margin_m"):
         minimum = min(row["worst_case"][field] for row in records)
         governing[field] = dict(minimum_m=minimum,hole_indices=[row["hole_index"] for row in records if row["worst_case"][field]==minimum])
     return dict(outer_dimensions_yz_m=[section.outer_height_m,section.outer_width_m],wall_thickness_m=section.wall_thickness_m,
+                outer_corner_radius_m=float(ro),inner_corner_radius_m=float(ri),
                 hole_position_tolerance_yz_m=list(tolerance),hole_diameter_oversize_m=oversize,holes=records,
                 nominal_passes=all(row["nominal"]["passes"] for row in records),
                 passes=all(row["worst_case"]["passes"] for row in records),governing=governing)
@@ -404,11 +429,11 @@ def _holding_assessment(arm,rows,cases,load,size_payload,com_axis,direction,box,
 
 
 
-def drive_mount_gravity(bom_rows,masses,poses,*,static_loads=None,size_static_payload=False,size_payload_com_axis=None,size_payload_com_direction=None,payload_com_box_m=None,payload_com_tolerance_m=None,check_fixture_flange=False,hole_position_tolerance_yz_m=None,hole_diameter_oversize_m=None):
+def drive_mount_gravity(bom_rows,masses,poses,*,static_loads=None,size_static_payload=False,size_payload_com_axis=None,size_payload_com_direction=None,payload_com_box_m=None,payload_com_tolerance_m=None,check_fixture_flange=False,hole_position_tolerance_yz_m=None,hole_diameter_oversize_m=None,flange_outer_radius_m=None,flange_inner_radius_m=None):
     if check_fixture_flange and static_loads is None:
         raise ValueError("Flange projection requires static loads")
-    if not check_fixture_flange and (hole_position_tolerance_yz_m is not None or hole_diameter_oversize_m is not None):
-        raise ValueError("Hole tolerances require flange projection")
+    if not check_fixture_flange and any(v is not None for v in (hole_position_tolerance_yz_m,hole_diameter_oversize_m,flange_outer_radius_m,flange_inner_radius_m)):
+        raise ValueError("Hole tolerances and flange radii require flange projection")
     if payload_com_tolerance_m is not None:
         t = payload_com_tolerance_m
         if ((size_payload_com_direction is None and not size_static_payload) or not isinstance(t,(list,tuple)) or len(t)!=3 or
@@ -492,7 +517,7 @@ def drive_mount_gravity(bom_rows,masses,poses,*,static_loads=None,size_static_pa
         if check_fixture_flange:
             holding = result["static_holding"]
             holes = holding.get("fixture_block",{}).get("through_holes_x")
-            holding["fixture_flange_projection"] = _flange_projection(arm.link("tool_flange").genome.section,holes,hole_position_tolerance_yz_m,hole_diameter_oversize_m)
+            holding["fixture_flange_projection"] = _flange_projection(arm.link("tool_flange").genome.section,holes,hole_position_tolerance_yz_m,hole_diameter_oversize_m,flange_outer_radius_m,flange_inner_radius_m)
     return result
 
 
@@ -511,13 +536,16 @@ def main(argv=None):
     parser.add_argument("--check-fixture-flange",action="store_true",help="Project fixture bores onto the hollow flange end section")
     parser.add_argument("--hole-position-tolerance-yz-m",nargs=2,type=float,metavar=("TY","TZ"),help="Independent bore center half widths in tool coordinates (m)")
     parser.add_argument("--hole-diameter-oversize-m",type=float,help="Maximum increase in bore diameter (m)")
+    parser.add_argument("--flange-outer-radius-m",type=float,help="Outside flange corner radius (m)")
+    parser.add_argument("--flange-inner-radius-m",type=float,help="Inside flange corner radius (m)")
     args = parser.parse_args(argv)
     try:
         masses = json.loads(args.masses.read_text(encoding="utf-8"),object_pairs_hook=_unique_names)
         load = json.loads(args.static_loads.read_text(encoding="utf-8"),object_pairs_hook=_unique_names) if args.static_loads else None
         result = drive_mount_gravity(read_bom(args.bom),masses,load_waypoints(args.poses),static_loads=load,size_static_payload=args.size_static_payload,size_payload_com_axis=args.size_payload_com_axis,
                                    size_payload_com_direction=args.size_payload_com_direction,payload_com_box_m=args.payload_com_box_m,payload_com_tolerance_m=args.payload_com_tolerance_m,
-                                   check_fixture_flange=args.check_fixture_flange,hole_position_tolerance_yz_m=args.hole_position_tolerance_yz_m,hole_diameter_oversize_m=args.hole_diameter_oversize_m)
+                                   check_fixture_flange=args.check_fixture_flange,hole_position_tolerance_yz_m=args.hole_position_tolerance_yz_m,hole_diameter_oversize_m=args.hole_diameter_oversize_m,
+                                   flange_outer_radius_m=args.flange_outer_radius_m,flange_inner_radius_m=args.flange_inner_radius_m)
         print(json.dumps(result,indent=2,allow_nan=False))
     except (OSError,KeyError,TypeError,ValueError,OverflowError) as exc:
         parser.error(str(exc))

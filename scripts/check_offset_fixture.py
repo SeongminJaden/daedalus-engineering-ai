@@ -12,19 +12,19 @@ from projects.manipulator.drive_mount_gravity import _arm_and_parts, drive_mount
 from projects.manipulator.stock_clearance import _measure
 
 
-def block_study(kernel,load,bills,read,poses,posed,flange,drilled=False,step=None,corner=False):
+def block_study(kernel,load,bills,read,poses,posed,flange,pattern=None,step=None):
     results = []
     cases = ((0.,10.),(-11.,10.),(-32.,10.),(-35.,10.),(-32.,9.9),(-32.,10.1))
-    if drilled:
+    if pattern:
         cases = [(-32.,t) for t in (9.9,10.,10.1,10.2,10.3)]
     for y,thickness in cases:
         dimensions = [thickness,100.,36.]
         block = dict(dimensions_m=[d/1000 for d in dimensions],
                      center_m=[thickness/2000,y/1000,0.],density_kg_m3=2700.)
         solid = kernel.module.Box(*dimensions)
-        if drilled:
+        if pattern:
             holes = []
-            dy,dz = (13.74,13.74) if corner else (14.,10.)
+            dy,dz = pattern
             for u in (-dy,dy):
                 for v in (-dz,dz):
                     cutter = kernel.module.Cylinder(1.5,thickness+2,rotation=(0,90,0))
@@ -65,7 +65,7 @@ def block_study(kernel,load,bills,read,poses,posed,flange,drilled=False,step=Non
                 holding = r["static_holding"]
                 mass = holding["fixture_block"]["mass_kg"]
                 np.testing.assert_allclose(mass,solid.volume*1e-9*block["density_kg_m3"],rtol=1e-10)
-                if drilled:
+                if pattern:
                     centroid = holding["fixture_block"]["com_m"]
                     measured = np.array(tuple(solid.center(kernel.module.CenterOf.MASS)))/1000 + block["center_m"]
                     np.testing.assert_allclose(centroid,measured,atol=1e-10,rtol=0)
@@ -75,15 +75,15 @@ def block_study(kernel,load,bills,read,poses,posed,flange,drilled=False,step=Non
                                  joint=q["upper_witnesses"][0]["joint"]))
         results.append(dict(block=block,mass_kg=mass,edge_margins_yz_mm=margins,
                             nonflange_clearance=gap,loads=rows))
-        if drilled:
+        if pattern:
             results[-1]["com_m"] = centroid
     return results
 
 
-def study(data,*,block=False,drilled=False,step=None,corner=False):
-    drilled = drilled or corner
-    if step is not None and not drilled:
-        raise ValueError("STEP export requires --drilled or --corner")
+def study(data,*,block=False,drilled=False,step=None,corner=False,flat_side=False):
+    pattern = (14.,7.) if flat_side else (13.74,13.74) if corner else (14.,10.) if drilled else None
+    if step is not None and not pattern:
+        raise ValueError("STEP export requires --drilled, --corner or --flat-side")
     def read(key):
         return json.loads((data / f"offset-grip-{key}.json").read_text())
 
@@ -111,7 +111,7 @@ def study(data,*,block=False,drilled=False,step=None,corner=False):
         widths[label] = float(wrist[1,3]+abs(wrist[1,1:3]) @
                               [pitch.outer_width_m/2,pitch.outer_height_m/2])
         solids = {k:_place(v,frames[k],kernel).wrapped for k,v in stock.items()}
-        if block or drilled:
+        if block or pattern:
             posed[label] = solids
             continue
         for y in (.023,.0354):
@@ -123,8 +123,8 @@ def study(data,*,block=False,drilled=False,step=None,corner=False):
             closest = min(pairs,key=lambda p:p["distance_m"])
             closest["witness_tool_m"] = closest.pop("witness_world_m")
             checks.append(dict(pose=label,center_m=center,closest=closest))
-    if block or drilled:
-        return block_study(kernel,load,bills,read,poses,posed,arm.link("tool_flange").genome.section,drilled,step,corner)
+    if block or pattern:
+        return block_study(kernel,load,bills,read,poses,posed,arm.link("tool_flange").genome.section,pattern,step)
     results = []
     for name,bom in bills.items():
         for direction in ([-3,-1,0],[-285,-64,0]):
@@ -142,6 +142,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--step",type=Path,help="Export and recheck the 10.2 mm drilled plate in tool coordinates")
     group = parser.add_mutually_exclusive_group()
+    group.add_argument("--flat-side",action="store_true",help="Use the 28 by 14 mm pattern on the flat sides")
     group.add_argument("--corner",action="store_true",help="Use the 27.48 mm square flange pattern")
     group.add_argument("--drilled",action="store_true",help="Compare four through holes with the solid stock")
     group.add_argument("--block",action="store_true",help="Check a flush counterweight against nominal stock")

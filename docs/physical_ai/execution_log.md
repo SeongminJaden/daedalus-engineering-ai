@@ -11421,3 +11421,45 @@ identified six hidden redistributions with all three WEB profiles.
 Next test persistence over nearby angles. All 13 reports remained
 New without replies after the guide and queue check. No new upload
 or manual report was made. Balance remained 43 credits.
+
+### Rounded flange sensitivity
+
+The previous corner pattern assumed a sharp tube. To test that
+assumption, we used three illustrative outer and inner radius pairs
+with a 4 mm difference. The [rounded profile check](../../core/assembly/README.md#measure-corner-clearance-on-a-rounded-flange)
+uses the same 32 mm square section and 3 mm nominal bores.
+
+Minimum projected margins in mm for ±0.30 mm center errors on each
+axis and a 0.10 mm diameter increase follow. Coordinates in the table
+denote absolute y and z distances from the flange center in mm.
+
+| Outside / inside radius (mm) | (13.74, 13.74) | (14, 10) | (14, 7) |
+| --- | ---: | ---: | ---: |
+| 4 / 0 | −0.435 | 0.150 | 0.150 |
+| 6 / 2 | −1.263 | 0.140 | 0.150 |
+| 8 / 4 | −2.092 | −0.257 | 0.150 |
+
+At 6 mm outside radius the corner pattern already crosses the outer
+profile by 0.789 mm with zero errors. Moving the holes onto the flat
+sides gives a 28 × 14 mm pattern with positive margins in the table.
+At ±0.50 mm the new pattern also crosses a boundary by 0.050 mm.
+
+Run `python -m scripts.check_flange_pattern --rounded` for
+[27 cases](offset-grip-flange-rounded.json). Planar CAD intersections
+at the extreme offsets agreed with every pass or fail decision.
+Run `python -m scripts.check_offset_fixture --flat-side --step plate.step`
+for the [revised plate](offset-grip-flat-side.json). The reimported
+10.2 mm STEP retained one solid, volume and centroid. All five nominal
+plate masses and static limits matched the original symmetric pattern.
+
+The radii are assumptions. They affect the projection only. The stock
+mass model still uses sharp corners. The 0.150 mm margin establishes
+no joint strength. Next examine plate and flange hole misalignment
+as a separate fastener fit constraint.
+
+WEB job 400 [angular persistence](pai-2-compression.md#persistence-across-a-command-window)
+shows the same six ambiguous phase pairs across the command window.
+Next check whether a single persistent sensor offset can explain the
+entire sequence. The guide and report queue were checked. All 13
+reports remained New with no replies. No job or issue was submitted.
+The balance remained 43 credits.

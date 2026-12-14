@@ -8266,3 +8266,21 @@ separate witness centers for the outside and opening. This planar check
 assumes sharp rectangular corners and coaxial projection along tool X. The
 gravity calculation retains the specified nominal bore geometry. Strength,
 thread engagement, axial contact, and fastener fit require separate evidence.
+
+#### Measure corner clearance on a rounded flange
+
+Add `--flange-outer-radius-m .008 --flange-inner-radius-m .004` to the
+preceding command to model 8 mm outside and 4 mm inside corner fillets on the
+32 × 32 × 4 mm tube. The nominal bores clear both boundaries. With the same
+±0.2 mm center tolerances and 0.4 mm diameter increase, the worst bore disk
+extends **0.278754 mm past the outside** and retains **0.372891 mm of clearance
+to the opening**. All four bores have the same margins by symmetry. The outside
+fillet changes the design decision despite the positive straight-face margins.
+
+Each radius describes a circular corner tangent to its two neighboring faces.
+Omitted radii default to zero. The opening must lie strictly inside the outer
+profile, including along the section diagonal. Clearances use distance to the
+rounded profile at the adverse hole center. Zero outside radius retains the
+four-face margin convention of the square-corner check. Radii apply only to
+the projected end section. The arm mass and holding calculation use the
+original section properties.

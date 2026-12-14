@@ -35,7 +35,9 @@ def force_grid(data, scales=(1.,), window=None, *, evaluate=None):
     if window is not None:
         command, code = window
         row = ticks[commands.index(next(c for c in commands if c["command_deg"] == command))]
-        ticks = row[abs(row-round(code*1000)) <= 4][None,:]
+        if code is not None:
+            row = row[abs(row-round(code*1000)) <= 4]
+        ticks = row[None,:]
     unique, ids = np.unique(ticks.ravel(), return_inverse=True)
     loads = {}
     for key in ("source", "decoded"):

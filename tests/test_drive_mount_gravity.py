@@ -523,3 +523,37 @@ def test_flange_projection_inside_void_validation_and_opt_in():
         drive_mount_gravity([],{}, {},hole_diameter_oversize_m=0)
     with pytest.raises(ValueError,match="requires static loads"):
         drive_mount_gravity([],{}, {},check_fixture_flange=True)
+
+
+def test_rounded_flange_projection_independent_corners_and_tolerance_extrema():
+    from types import SimpleNamespace
+    from projects.manipulator.drive_mount_gravity import _flange_projection
+    section=SimpleNamespace(outer_height_m=.032,outer_width_m=.032,wall_thickness_m=.004)
+    holes=[dict(center_yz_m=[-.014,.010],diameter_m=.003)]
+    def project(ro,ri):
+        return _flange_projection(section,holes,[.0002,.0002],.0004,ro,ri)
+    sharp=project(None,None)
+    assert sharp==project(0,0)
+    rounded=project(.008,.004)
+    row=rounded["holes"][0]["worst_case"]
+    assert rounded["nominal_passes"] and not rounded["passes"]
+    assert row["outer_margin_m"]==pytest.approx(.008-math.hypot(.0062,.0022)-.0017)
+    assert row["inner_void_margin_m"]==pytest.approx(math.hypot(.0058,.0018)-.004-.0017)
+    assert project(0,.004)["governing"]["outer_margin_m"]==sharp["governing"]["outer_margin_m"]
+    assert project(.008,0)["governing"]["inner_void_margin_m"]==sharp["governing"]["inner_void_margin_m"]
+
+
+def test_rounded_flange_exact_tangency_circle_and_containment():
+    from types import SimpleNamespace
+    from projects.manipulator.drive_mount_gravity import _flange_projection
+    section=SimpleNamespace(outer_height_m=.032,outer_width_m=.032,wall_thickness_m=.004)
+    # Circular annulus. 9/12/15 mm triangle and a 1 mm bore radius.
+    holes=[dict(center_yz_m=[.009,.012],diameter_m=.002)]
+    tangent=_flange_projection(section,holes,None,None,.016,.012)
+    assert tangent["passes"]
+    assert tangent["governing"]["outer_margin_m"]["minimum_m"]==0
+    assert tangent["governing"]["inner_void_margin_m"]["minimum_m"]==pytest.approx(.002)
+    assert not _flange_projection(section,holes,None,.000001,.016,.012)["passes"]
+    for ro,ri in ((.016,0),(.017,.012),(0,.013),(-1,0),(0,float("nan"))):
+        with pytest.raises(ValueError):
+            _flange_projection(section,holes,None,None,ro,ri)

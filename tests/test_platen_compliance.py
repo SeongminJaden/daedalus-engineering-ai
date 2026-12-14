@@ -1398,3 +1398,37 @@ def test_profile_substitution_replays_the_matched_outer_ambiguity():
         assert abs(delta[0]-delta[2]) <= 4*result["channel_error"]
         assert abs(delta[1]) == pytest.approx(record["max_hidden_middle_change"],abs=1e-9)
     assert result["rows"][-1]["max_hidden_middle_change"] > .07
+
+
+def test_persistence_runs_and_independent_worst_angle_replay():
+    import json
+    from pathlib import Path
+    from scripts.check_roller_persistence import runs
+
+    assert runs(np.arange(6),[True,True,False,True,False,True]) == [[0,1],[3,3],[5,5]]
+    assert runs(np.arange(2),[False,False]) == []
+    def read(key):
+        return json.loads((Path(__file__).resolve().parents[1]/"docs/physical_ai"/
+                           f"workcell-web-400-{key}.json").read_text())
+    result = read("roller-persistence")
+    assert sum(row["matches"] for row in result["rows"]) == result["outer_matches"] == 306
+    assert result["full_matches"] == 0
+    row = max(result["rows"],key=lambda r:abs(r["middle_change"]))
+    assert row["runs_deg"] == [[22.645,22.695]]
+    plan,hulls = read("phase-readback"), read("roller-hulls")
+    axes = np.array(read("roller-width")["axes_xy_m"])
+    center = result["center"]
+    base = next(r["base_offsets_deg"] for r in plan["results"] if r["center"]==center)
+    left,right = read("phase-mixed")["neighbor_shifts_deg"][row["phase"]]
+    for key,side in (("source","source"),("decoded","web")):
+        lanes = []
+        for index,shift in enumerate([left,0,right]):
+            j = center+index-1
+            theta = np.radians(row["worst_angle_deg"]+base[index]+shift)
+            c,s = np.cos(theta),np.sin(theta)
+            lanes.append(np.array(hulls[key]["xy_mm"][j]) @ [[c,s],[-s,c]]+1000*(axes[j]-axes[center]))
+        replay = reactions(lanes,plan["settings"]["travel_mm"],stiffness_ratios=plan["settings"]["stiffness_ratios"])
+        assert replay["shares"] == pytest.approx(row[side],abs=1e-9)
+    delta = np.subtract(row["web"],row["source"])
+    assert abs(delta[0]-delta[2])/4 <= result["channel_error"] < np.ptp(delta)/4
+    assert delta[1] == pytest.approx(row["middle_change"]) and delta[1] > .073
