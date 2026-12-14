@@ -130,3 +130,51 @@ def test_running_curve_validation_and_independent_output_checks():
     point["output_speed_rad_s"]=0.
     with pytest.raises(ValueError,match="positive"):
         screen_catalog(sizing,catalog)
+
+
+def test_duty_rms_uses_squared_torque_time_weighting_and_keeps_independent_checks():
+    import math
+    axes,sizing,catalog=inputs()
+    axis=catalog["axes"][axes[0]]
+    axis["running_points"]=[dict(name="move",output_speed_rad_s=2.,output_torque_nm=8.)]
+    # 2 N·m for 3 seconds at the motor in hold, 4 N·m for 2 seconds in
+    # motion, then 6 seconds unloaded. The mean square is exactly 4.
+    axis["duty_cycle"]=dict(running_s={"move":2},hold=dict(duration_s=3,output_torque_nm=2),unloaded_dwell_s=6)
+    part=axis["drives"][0]
+    part.update(running_transfer_efficiency=1.,motor_running_curve=[[0,5],[6,5]],motor_continuous_torque_nm=2.)
+    def screened():
+        return screen_catalog(sizing,catalog)["axes"][axes[0]]["drives"][0]
+    actual=screened()
+    assert actual["passes"] and actual["duty_cycle"]["duration_s"]==11
+    assert actual["duty_cycle"]["rms_motor_torque_nm"]==2.
+    part["motor_continuous_torque_nm"]=math.nextafter(2.,0.)
+    assert screened()["duty_cycle"]["failures"]==["continuous_motor_torque"]
+    part["motor_continuous_torque_nm"]=2.
+    part["motor_running_curve"]=[[0,3],[6,3]]
+    capped=screened()
+    assert capped["duty_cycle"]["passes"] and not capped["passes"]
+    del part["running_transfer_efficiency"]
+    missing=screened()["duty_cycle"]
+    assert missing["rms_motor_torque_nm"] is None and "missing_running_torque" in missing["failures"]
+    del part["motor_continuous_torque_nm"]
+    assert "missing_continuous_torque_rating" in screened()["duty_cycle"]["failures"]
+
+
+def test_hold_and_unloaded_cycle_peak_limits_and_invalid_durations():
+    axes,sizing,catalog=inputs()
+    axis=catalog["axes"][axes[0]]
+    part=axis["drives"][0]
+    part["motor_continuous_torque_nm"]=2.
+    axis["duty_cycle"]=dict(hold=dict(duration_s=1,output_torque_nm=11.),unloaded_dwell_s=99.)
+    def screened():
+        return screen_catalog(sizing,catalog)["axes"][axes[0]]["drives"][0]["duty_cycle"]
+    assessment=screened()
+    assert assessment["rms_passes"] and assessment["rms_motor_torque_nm"]==pytest.approx(1.1)
+    assert assessment["failures"]==["hold_gearbox_output_torque","hold_motor_torque"]
+    axis["duty_cycle"]={"unloaded_dwell_s":2}
+    part["motor_continuous_torque_nm"]=0.
+    assert screened()["passes"] and screened()["rms_motor_torque_nm"]==0.
+    for invalid in ({"running_s":{"missing":2}},{"unloaded_dwell_s":-1},{"unloaded_dwell_s":0}):
+        axis["duty_cycle"]=invalid
+        with pytest.raises(ValueError):
+            screened()

@@ -129,9 +129,73 @@ def _screen_running(part,points,ratio,gearbox_rating,motor_speed):
     return results
 
 
-def _screen_part(part, target, speed, allowed, acceleration, points):
+def _read_duty(settings,points):
+    if "duty_cycle" not in settings:
+        return None
+    cycle = settings["duty_cycle"]
+    _fields(cycle,(),("running_s","hold","unloaded_dwell_s"))
+    running = cycle.get("running_s",{})
+    if not isinstance(running,dict) or not set(running)<=points.keys():
+        raise ValueError("duty_cycle.running_s must reference named running_points on the same axis")
+    durations = {name:_number(duration,"running duration") for name,duration in running.items()}
+    hold_s = hold_nm = Fraction(0)
+    if "hold" in cycle:
+        hold = cycle["hold"]
+        _fields(hold,("duration_s","output_torque_nm"))
+        hold_s = _number(hold["duration_s"],"hold duration")
+        hold_nm = _number(hold["output_torque_nm"],"hold output torque")
+    dwell = _number(cycle.get("unloaded_dwell_s",0),"unloaded dwell")
+    total = sum(durations.values())+hold_s+dwell
+    if not total:
+        raise ValueError("The duty cycle must have a positive duration")
+    return durations,hold_s,hold_nm,dwell,total
+
+
+def _screen_duty(part,duty,points,ratio,blocked_factor,gearbox_rating,motor_peak):
+    # This helper rounds an exact squared bound up to a binary64 square root.
+    from .startup_torque import _speed_bound
+    durations,hold_s,hold_nm,dwell,total = duty
+    hold_motor = hold_nm/(ratio*blocked_factor)
+    integral = hold_s*hold_motor**2
+    segments = {}
+    complete = True
+    for name,duration in durations.items():
+        efficiency = part.get("running_transfer_efficiency")
+        torque = points[name][0]/(ratio*Fraction(efficiency)) if efficiency is not None else None
+        segments[name] = dict(duration_s=float(duration),motor_torque_nm=minimum_holding_rating(torque,0.) if torque is not None else None)
+        if duration and torque is None:
+            complete = False
+        elif torque is not None:
+            integral += duration*torque**2
+    rating = part.get("motor_continuous_torque_nm")
+    if rating is not None:
+        rating = _number(rating,"motor_continuous_torque_nm")
+    mean_square = integral/total if complete else None
+    rms = _speed_bound(mean_square,lower=True) if complete else None
+    if rms is not None and not math.isfinite(rms):
+        raise ValueError("RMS torque exceeds the finite numeric range")
+    thermal_pass = mean_square<=rating**2 if rating is not None and complete else None
+    failures = []
+    if rating is None:
+        failures.append("missing_continuous_torque_rating")
+    if not complete:
+        failures.append("missing_running_torque")
+    if thermal_pass is False:
+        failures.append("continuous_motor_torque")
+    if hold_s and hold_nm>gearbox_rating:
+        failures.append("hold_gearbox_output_torque")
+    if hold_s and hold_motor>motor_peak:
+        failures.append("hold_motor_torque")
+    return dict(passes=not failures,failures=failures,duration_s=float(total),running=segments,
+                hold_duration_s=float(hold_s),hold_output_torque_nm=float(hold_nm),
+                hold_motor_torque_nm=minimum_holding_rating(hold_motor,0.),unloaded_dwell_s=float(dwell),
+                rms_motor_torque_nm=rms,motor_continuous_torque_nm=float(rating) if rating is not None else None,
+                rms_passes=thermal_pass,rms_headroom_nm=float(rating)-rms if rating is not None and complete else None)
+
+
+def _screen_part(part, target, speed, allowed, acceleration, points, duty):
     required = ("name","ratio","output_torque_rating_nm","motor_torque_rating_nm","motor_max_speed_rad_s","blocked_output_transfer_factor")
-    _fields(part,required,("input_inertia_kg_m2","output_speed_rating_rad_s","running_transfer_efficiency","motor_running_curve"))
+    _fields(part,required,("input_inertia_kg_m2","output_speed_rating_rad_s","running_transfer_efficiency","motor_running_curve","motor_continuous_torque_nm"))
     name = part["name"]
     if not isinstance(name,str) or not name.strip():
         raise ValueError("Each drive needs a nonempty name")
@@ -155,12 +219,20 @@ def _screen_part(part, target, speed, allowed, acceleration, points):
     running = _screen_running(part,points,ratio,gearbox_rating,motor_speed)
     if running:
         checks["running_points"] = all(v["passes"] for v in running.values())
+    duty_result = None
+    if duty is not None:
+        duty_result = _screen_duty(part,duty,points,ratio,transfer,gearbox_rating,motor_rating)
+        checks["duty_cycle"] = duty_result["passes"]
+    elif "motor_continuous_torque_nm" in part:
+        _number(part["motor_continuous_torque_nm"],"motor_continuous_torque_nm")
     result = dict(name=name,ratio=float(ratio),passes=all(checks.values()),checks=checks,
                 required_motor_torque_nm=minimum_holding_rating(shaft_torque,0.),
                 motor_torque_headroom_nm=float(motor_rating-shaft_torque),
                 required_motor_speed_rad_s=minimum_holding_rating(shaft_speed,0.),
                 motor_speed_headroom_rad_s=float(motor_speed-shaft_speed),gearbox_output_headroom_nm=float(gearbox_rating-target),
                 input_inertial_torque_bound_nm=float(rotor) if acceleration is not None else None)
+    if duty_result is not None:
+        result["duty_cycle"] = duty_result
     if running:
         result["running_points"] = running
     return result
@@ -177,7 +249,7 @@ def screen_catalog(sizing, catalog):
     results = {}
     for axis in names:
         settings = catalog["axes"][axis]
-        _fields(settings,("required_output_speed_rad_s","drives"),("allowed_ratios","maximum_abs_startup_acceleration_rad_s2","running_points"))
+        _fields(settings,("required_output_speed_rad_s","drives"),("allowed_ratios","maximum_abs_startup_acceleration_rad_s2","running_points","duty_cycle"))
         speed = _number(settings["required_output_speed_rad_s"],"required_output_speed_rad_s")
         acceleration = None
         if "maximum_abs_startup_acceleration_rad_s2" in settings:
@@ -200,7 +272,8 @@ def screen_catalog(sizing, catalog):
             if any(_number(v,"witness acceleration")>acceleration for v in known):
                 raise ValueError(f"Acceleration bound on {axis} is below a recorded startup witness")
         points = _running_points(settings)
-        parts = [_screen_part(p,target,speed,allowed,acceleration,points) for p in settings["drives"]]
+        duty = _read_duty(settings,points)
+        parts = [_screen_part(p,target,speed,allowed,acceleration,points,duty) for p in settings["drives"]]
         if len({p["name"] for p in parts}) != len(parts):
             raise ValueError(f"Repeated drive name on {axis}")
         viable = [p["name"] for p in parts if p["passes"]]

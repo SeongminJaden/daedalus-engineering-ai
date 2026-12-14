@@ -2188,6 +2188,42 @@ Run `python -m scripts.rescan_command_phases` for the
 A rotation-matrix check with unit spring rates reproduced all 478
 reported peak shares at their recorded angles within 10⁻¹⁰.
 
+#### Extending the 38 commands for recovered peaks
+
+We retained the 38 commands used for independent phases. For each of the
+41 recovered cases, the eligible commands are the 0.05° samples in its
+expanded window where the WEB middle share exceeds half. We used the
+individual samples because the eligible region can split. One case
+admits 156.85°, 156.90°, 156.95° and 157.90° but no intervening samples
+between the last two angles.
+
+Five cases already had a witness on the retained schedule within the
+expanded window. We minimized the number of additional commands covering
+the other 36 cases, then maximized the smallest witnessed share at that
+count. One minimum extension has these **20 additional angles** in degrees.
+
+```text
+ 22.15   22.65   23.15   82.55  112.20
+142.30  142.75  157.90  216.75  217.10
+217.40  217.60  231.85  232.45  232.85
+263.50  337.00  337.40  337.85  337.90
+```
+
+An independent lower bound follows from 20 pairwise disjoint eligible
+sets, each requiring a different command. Their zero-based result indices
+are 10, 25, 28, 31, 35, 38, 7, 11, 18, 19, 17, 14, 20, 37, 4, 9, 21,
+23, 30 and 40. The bound assumes the original 38 commands remain fixed.
+The weakest witness carries 50.0061% at center 12 and 22.65°, the only
+eligible sample in its window at offsets (−0.5°, +0.5°, 0°).
+
+Run `python -m scripts.extend_phase_schedule` to reproduce the
+[eligible sets and chosen witnesses](workcell-web-400-phase-extension.json).
+A rotation-matrix replay reproduced all 41 WEB shares and no source
+majorities at those witnesses. The resulting 58 commands preserve the
+2,788 earlier detections and recover 41 more. The 99 unresolved cases
+remain outside this coverage claim. Small margins and isolated hits
+make angular positioning precision important for any physical replay.
+
 #### Which roller profiles reproduce the high central load?
 
 We evaluated all eight combinations of source and WEB roller profiles

@@ -1,0 +1,907 @@
+{
+  "job": 400,
+  "settings": {
+    "travel_mm": 1.4,
+    "stiffness_ratios": [
+      1.1,
+      1.1,
+      1.1
+    ],
+    "offsets_deg": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "fixed_deg": [
+    7.0,
+    7.5,
+    22.0,
+    22.5,
+    38.5,
+    53.5,
+    67.0,
+    68.5,
+    82.0,
+    82.5,
+    83.0,
+    112.5,
+    113.5,
+    127.0,
+    127.5,
+    142.5,
+    157.0,
+    157.5,
+    173.0,
+    186.5,
+    187.0,
+    187.5,
+    202.5,
+    203.0,
+    217.0,
+    217.5,
+    218.0,
+    232.0,
+    232.5,
+    248.0,
+    262.5,
+    263.0,
+    278.0,
+    293.0,
+    322.5,
+    337.5,
+    352.5,
+    353.0
+  ],
+  "extra_deg": [
+    22.15,
+    22.65,
+    23.15,
+    82.55,
+    112.2,
+    142.3,
+    142.75,
+    157.9,
+    216.75,
+    217.1,
+    217.4,
+    217.6,
+    231.85,
+    232.45,
+    232.85,
+    263.5,
+    337.0,
+    337.4,
+    337.85,
+    337.9
+  ],
+  "results": [
+    {
+      "episode": 6,
+      "center": 4,
+      "offsets_deg": [
+        -0.1,
+        0.1,
+        -0.1
+      ],
+      "eligible_deg": [
+        217.05,
+        217.1,
+        217.15,
+        217.2,
+        217.25,
+        217.3,
+        217.35,
+        217.4
+      ],
+      "existing": false,
+      "witness_deg": 217.1,
+      "middle": 0.5013484713011616
+    },
+    {
+      "episode": 11,
+      "center": 7,
+      "offsets_deg": [
+        -0.1,
+        0.0,
+        -0.1
+      ],
+      "eligible_deg": [
+        22.55,
+        22.6,
+        22.65,
+        22.7,
+        22.75,
+        22.8,
+        22.85
+      ],
+      "existing": false,
+      "witness_deg": 22.65,
+      "middle": 0.5022436606331676
+    },
+    {
+      "episode": 11,
+      "center": 7,
+      "offsets_deg": [
+        -0.1,
+        0.1,
+        -0.1
+      ],
+      "eligible_deg": [
+        22.6,
+        22.65,
+        22.7,
+        22.75,
+        22.8
+      ],
+      "existing": false,
+      "witness_deg": 22.65,
+      "middle": 0.5014666808058335
+    },
+    {
+      "episode": 11,
+      "center": 7,
+      "offsets_deg": [
+        0.0,
+        0.1,
+        -0.1
+      ],
+      "eligible_deg": [
+        22.55,
+        22.6,
+        22.65,
+        22.7,
+        22.75,
+        22.8
+      ],
+      "existing": false,
+      "witness_deg": 22.65,
+      "middle": 0.5025889960282737
+    },
+    {
+      "episode": 23,
+      "center": 11,
+      "offsets_deg": [
+        -0.1,
+        0.1,
+        -0.1
+      ],
+      "eligible_deg": [
+        142.55,
+        142.6,
+        142.65,
+        142.7,
+        142.75
+      ],
+      "existing": false,
+      "witness_deg": 142.75,
+      "middle": 0.5013829333666382
+    },
+    {
+      "episode": 1,
+      "center": 2,
+      "offsets_deg": [
+        0.5,
+        0.0,
+        0.5
+      ],
+      "eligible_deg": [
+        217.0,
+        217.05,
+        217.1,
+        217.15,
+        217.2
+      ],
+      "existing": true,
+      "witness_deg": 217.1,
+      "middle": 0.5012571205255347
+    },
+    {
+      "episode": 4,
+      "center": 4,
+      "offsets_deg": [
+        -0.5,
+        0.0,
+        -0.5
+      ],
+      "eligible_deg": [
+        22.6,
+        22.65,
+        22.7,
+        22.75,
+        22.8,
+        22.85,
+        22.9,
+        22.95,
+        23.0,
+        23.05
+      ],
+      "existing": false,
+      "witness_deg": 22.65,
+      "middle": 0.5012851983991026
+    },
+    {
+      "episode": 6,
+      "center": 4,
+      "offsets_deg": [
+        -0.5,
+        0.0,
+        -0.5
+      ],
+      "eligible_deg": [
+        217.6,
+        217.65
+      ],
+      "existing": false,
+      "witness_deg": 217.6,
+      "middle": 0.5003042484678841
+    },
+    {
+      "episode": 6,
+      "center": 4,
+      "offsets_deg": [
+        0.0,
+        0.0,
+        -0.5
+      ],
+      "eligible_deg": [
+        217.2,
+        217.25,
+        217.3,
+        217.35,
+        217.4,
+        217.45,
+        217.5,
+        217.55,
+        217.6,
+        217.65
+      ],
+      "existing": true,
+      "witness_deg": 217.4,
+      "middle": 0.5024852551786054
+    },
+    {
+      "episode": 6,
+      "center": 4,
+      "offsets_deg": [
+        0.0,
+        0.0,
+        0.5
+      ],
+      "eligible_deg": [
+        216.5,
+        216.55,
+        216.6,
+        216.65,
+        216.7,
+        216.75
+      ],
+      "existing": false,
+      "witness_deg": 216.75,
+      "middle": 0.5002800128372009
+    },
+    {
+      "episode": 6,
+      "center": 4,
+      "offsets_deg": [
+        0.0,
+        0.5,
+        -0.5
+      ],
+      "eligible_deg": [
+        217.4
+      ],
+      "existing": false,
+      "witness_deg": 217.4,
+      "middle": 0.5002026762466405
+    },
+    {
+      "episode": 6,
+      "center": 4,
+      "offsets_deg": [
+        0.0,
+        0.5,
+        0.0
+      ],
+      "eligible_deg": [
+        217.1,
+        217.15
+      ],
+      "existing": false,
+      "witness_deg": 217.1,
+      "middle": 0.5003042484678841
+    },
+    {
+      "episode": 11,
+      "center": 7,
+      "offsets_deg": [
+        -0.5,
+        -0.5,
+        0.0
+      ],
+      "eligible_deg": [
+        22.55,
+        22.6,
+        22.65,
+        22.7
+      ],
+      "existing": false,
+      "witness_deg": 22.65,
+      "middle": 0.5003521113208431
+    },
+    {
+      "episode": 11,
+      "center": 7,
+      "offsets_deg": [
+        0.0,
+        -0.5,
+        -0.5
+      ],
+      "eligible_deg": [
+        22.6,
+        22.65,
+        22.7,
+        22.75,
+        22.8,
+        22.85,
+        22.9,
+        22.95
+      ],
+      "existing": false,
+      "witness_deg": 22.65,
+      "middle": 0.5015105891579349
+    },
+    {
+      "episode": 11,
+      "center": 7,
+      "offsets_deg": [
+        0.0,
+        0.0,
+        0.5
+      ],
+      "eligible_deg": [
+        22.05,
+        22.1,
+        22.15,
+        22.2
+      ],
+      "existing": false,
+      "witness_deg": 22.15,
+      "middle": 0.5003521113208431
+    },
+    {
+      "episode": 11,
+      "center": 7,
+      "offsets_deg": [
+        0.5,
+        0.0,
+        0.0
+      ],
+      "eligible_deg": [
+        22.1,
+        22.15,
+        22.2,
+        22.25,
+        22.3,
+        22.35,
+        22.4,
+        22.45
+      ],
+      "existing": false,
+      "witness_deg": 22.15,
+      "middle": 0.5015105891579349
+    },
+    {
+      "episode": 11,
+      "center": 7,
+      "offsets_deg": [
+        0.5,
+        0.0,
+        0.5
+      ],
+      "eligible_deg": [
+        21.8,
+        21.85,
+        21.9,
+        21.95,
+        22.0,
+        22.05,
+        22.1,
+        22.15,
+        22.2,
+        22.25,
+        22.3,
+        22.35,
+        22.4
+      ],
+      "existing": true,
+      "witness_deg": 22.15,
+      "middle": 0.5068968815940741
+    },
+    {
+      "episode": 12,
+      "center": 7,
+      "offsets_deg": [
+        -0.5,
+        0.0,
+        0.5
+      ],
+      "eligible_deg": [
+        231.75,
+        231.8,
+        231.85
+      ],
+      "existing": false,
+      "witness_deg": 231.85,
+      "middle": 0.5003260076685425
+    },
+    {
+      "episode": 12,
+      "center": 7,
+      "offsets_deg": [
+        -0.5,
+        0.5,
+        -0.5
+      ],
+      "eligible_deg": [
+        232.8,
+        232.85
+      ],
+      "existing": false,
+      "witness_deg": 232.85,
+      "middle": 0.5002089301192093
+    },
+    {
+      "episode": 12,
+      "center": 7,
+      "offsets_deg": [
+        0.0,
+        0.5,
+        -0.5
+      ],
+      "eligible_deg": [
+        232.4,
+        232.45
+      ],
+      "existing": false,
+      "witness_deg": 232.45,
+      "middle": 0.5001025179617734
+    },
+    {
+      "episode": 17,
+      "center": 8,
+      "offsets_deg": [
+        -0.5,
+        0.5,
+        0.5
+      ],
+      "eligible_deg": [
+        156.85,
+        156.9,
+        156.95,
+        157.9
+      ],
+      "existing": false,
+      "witness_deg": 157.9,
+      "middle": 0.5002386182432261
+    },
+    {
+      "episode": 23,
+      "center": 11,
+      "offsets_deg": [
+        0.5,
+        0.0,
+        0.0
+      ],
+      "eligible_deg": [
+        142.0,
+        142.05,
+        142.1,
+        142.15,
+        142.2,
+        142.25,
+        142.3
+      ],
+      "existing": false,
+      "witness_deg": 142.3,
+      "middle": 0.5001169442939021
+    },
+    {
+      "episode": 23,
+      "center": 11,
+      "offsets_deg": [
+        0.5,
+        0.0,
+        0.5
+      ],
+      "eligible_deg": [
+        141.7,
+        141.75,
+        141.8,
+        141.85,
+        141.9,
+        141.95,
+        142.0,
+        142.05,
+        142.1,
+        142.15,
+        142.2,
+        142.25,
+        142.3,
+        142.35
+      ],
+      "existing": false,
+      "witness_deg": 142.3,
+      "middle": 0.5024617929113822
+    },
+    {
+      "episode": 24,
+      "center": 12,
+      "offsets_deg": [
+        -0.5,
+        0.0,
+        -0.5
+      ],
+      "eligible_deg": [
+        22.8,
+        22.85,
+        22.9,
+        22.95,
+        23.0,
+        23.05,
+        23.1,
+        23.15
+      ],
+      "existing": false,
+      "witness_deg": 23.15,
+      "middle": 0.500587438161148
+    },
+    {
+      "episode": 24,
+      "center": 12,
+      "offsets_deg": [
+        -0.5,
+        0.0,
+        0.5
+      ],
+      "eligible_deg": [
+        22.1,
+        22.15,
+        22.2,
+        22.25,
+        22.3,
+        22.35,
+        22.4
+      ],
+      "existing": false,
+      "witness_deg": 22.15,
+      "middle": 0.5013898430124073
+    },
+    {
+      "episode": 24,
+      "center": 12,
+      "offsets_deg": [
+        -0.5,
+        0.5,
+        0.0
+      ],
+      "eligible_deg": [
+        22.65
+      ],
+      "existing": false,
+      "witness_deg": 22.65,
+      "middle": 0.5000607727770252
+    },
+    {
+      "episode": 24,
+      "center": 12,
+      "offsets_deg": [
+        0.5,
+        0.0,
+        0.0
+      ],
+      "eligible_deg": [
+        21.8,
+        21.85,
+        21.9,
+        21.95,
+        22.0,
+        22.05,
+        22.1,
+        22.15,
+        22.2,
+        22.25,
+        22.3,
+        22.35,
+        22.4,
+        22.45
+      ],
+      "existing": true,
+      "witness_deg": 22.0,
+      "middle": 0.502494617794606
+    },
+    {
+      "episode": 24,
+      "center": 12,
+      "offsets_deg": [
+        0.5,
+        0.0,
+        0.5
+      ],
+      "eligible_deg": [
+        21.5,
+        21.55,
+        21.6,
+        21.65,
+        21.7,
+        21.75,
+        21.8,
+        21.85,
+        21.9,
+        21.95,
+        22.0,
+        22.05,
+        22.1,
+        22.15,
+        22.2,
+        22.25,
+        22.3,
+        22.35,
+        22.4,
+        22.45
+      ],
+      "existing": true,
+      "witness_deg": 22.0,
+      "middle": 0.5087558372850538
+    },
+    {
+      "episode": 26,
+      "center": 13,
+      "offsets_deg": [
+        -0.5,
+        0.5,
+        0.0
+      ],
+      "eligible_deg": [
+        82.55
+      ],
+      "existing": false,
+      "witness_deg": 82.55,
+      "middle": 0.5000935415741542
+    },
+    {
+      "episode": 37,
+      "center": 17,
+      "offsets_deg": [
+        0.5,
+        -0.5,
+        0.0
+      ],
+      "eligible_deg": [
+        111.8,
+        111.85,
+        111.9,
+        111.95,
+        112.0,
+        112.05,
+        112.1,
+        112.15,
+        112.2
+      ],
+      "existing": false,
+      "witness_deg": 112.2,
+      "middle": 0.5002453056009661
+    },
+    {
+      "episode": 37,
+      "center": 17,
+      "offsets_deg": [
+        0.5,
+        -0.5,
+        0.5
+      ],
+      "eligible_deg": [
+        111.85,
+        111.9,
+        111.95,
+        112.0,
+        112.05,
+        112.1,
+        112.15,
+        112.2
+      ],
+      "existing": false,
+      "witness_deg": 112.2,
+      "middle": 0.5002639046854795
+    },
+    {
+      "episode": 39,
+      "center": 17,
+      "offsets_deg": [
+        -0.5,
+        -0.5,
+        0.0
+      ],
+      "eligible_deg": [
+        337.9
+      ],
+      "existing": false,
+      "witness_deg": 337.9,
+      "middle": 0.5002816186271875
+    },
+    {
+      "episode": 39,
+      "center": 17,
+      "offsets_deg": [
+        -0.5,
+        0.0,
+        -0.5
+      ],
+      "eligible_deg": [
+        337.55,
+        337.6,
+        337.65,
+        337.7,
+        337.75,
+        337.8,
+        337.85,
+        337.9,
+        337.95,
+        338.0,
+        338.05,
+        338.1,
+        338.15,
+        338.2,
+        338.25,
+        338.3,
+        338.35
+      ],
+      "existing": false,
+      "witness_deg": 337.9,
+      "middle": 0.5093737731573639
+    },
+    {
+      "episode": 39,
+      "center": 17,
+      "offsets_deg": [
+        -0.5,
+        0.5,
+        0.5
+      ],
+      "eligible_deg": [
+        337.85,
+        337.9
+      ],
+      "existing": false,
+      "witness_deg": 337.9,
+      "middle": 0.5002878973099035
+    },
+    {
+      "episode": 39,
+      "center": 17,
+      "offsets_deg": [
+        0.0,
+        -0.5,
+        -0.5
+      ],
+      "eligible_deg": [
+        337.85,
+        337.9
+      ],
+      "existing": false,
+      "witness_deg": 337.9,
+      "middle": 0.5001677384574462
+    },
+    {
+      "episode": 39,
+      "center": 17,
+      "offsets_deg": [
+        0.0,
+        0.0,
+        0.5
+      ],
+      "eligible_deg": [
+        337.4
+      ],
+      "existing": false,
+      "witness_deg": 337.4,
+      "middle": 0.5002816186271875
+    },
+    {
+      "episode": 39,
+      "center": 17,
+      "offsets_deg": [
+        0.5,
+        0.0,
+        0.0
+      ],
+      "eligible_deg": [
+        337.35,
+        337.4
+      ],
+      "existing": false,
+      "witness_deg": 337.4,
+      "middle": 0.5001677384574462
+    },
+    {
+      "episode": 39,
+      "center": 17,
+      "offsets_deg": [
+        0.5,
+        0.0,
+        0.5
+      ],
+      "eligible_deg": [
+        336.85,
+        336.9,
+        336.95,
+        337.0
+      ],
+      "existing": false,
+      "witness_deg": 337.0,
+      "middle": 0.5007731382237851
+    },
+    {
+      "episode": 39,
+      "center": 17,
+      "offsets_deg": [
+        0.5,
+        0.5,
+        -0.5
+      ],
+      "eligible_deg": [
+        337.85
+      ],
+      "existing": false,
+      "witness_deg": 337.85,
+      "middle": 0.500233084927659
+    },
+    {
+      "episode": 50,
+      "center": 20,
+      "offsets_deg": [
+        0.0,
+        -0.5,
+        -0.5
+      ],
+      "eligible_deg": [
+        263.1,
+        263.15,
+        263.2,
+        263.25,
+        263.3,
+        263.35,
+        263.4,
+        263.45,
+        263.5,
+        263.55
+      ],
+      "existing": false,
+      "witness_deg": 263.5,
+      "middle": 0.5010069236111803
+    },
+    {
+      "episode": 50,
+      "center": 20,
+      "offsets_deg": [
+        0.5,
+        0.0,
+        -0.5
+      ],
+      "eligible_deg": [
+        263.1,
+        263.15,
+        263.2,
+        263.25,
+        263.3,
+        263.35,
+        263.4,
+        263.45,
+        263.5
+      ],
+      "existing": false,
+      "witness_deg": 263.5,
+      "middle": 0.5001713466039426
+    }
+  ]
+}

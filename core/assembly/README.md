@@ -7708,3 +7708,37 @@ inertial acceleration term vanishes. Select curves and transfer factors
 appropriate to the duty and cooling conditions. Braking, transient
 acceleration, cycle heating and operation between requested points
 require separate evidence.
+
+#### Screen a repeated lifting cycle by motor RMS torque
+
+```sh
+python -m projects.manipulator.startup_drive_catalog \
+  docs/physical_ai/offset-grip-axis.csv docs/physical_ai/offset-grip-duty.json \
+  --layout offset_grip --length-change-m .004 --profile-m .0815 .0425 .006
+```
+
+The 12 s shoulder cycle spends 2 s lifting at 4 N·m motor torque, 5 s
+carrying at 3.777778 N·m, 3 s holding at 2.222222 N·m and 2 s unloaded.
+The RMS motor torque is 3.138110 N·m. `Sustained 50` passed both
+running points but exceeds its illustrative 3.1 N·m continuous rating
+by 0.038110 N·m. `Cycle 50` passes the startup, running and duty
+checks with 0.161890 N·m remaining against its 3.3 N·m rating.
+
+An axis's `duty_cycle.running_s` maps running point names to seconds
+per cycle. An optional `hold` supplies `duration_s` and the output
+torque required at standstill. `unloaded_dwell_s` supplies time at
+zero motor torque. Each assessed drive needs `motor_continuous_torque_nm`.
+The solver divides each running load by ratio and running efficiency,
+and the holding load by ratio and blocked torque transfer factor. It
+sums motor torque squared times duration, divides by total cycle time
+and takes the square root. It checks hold demand against the gearbox
+output and peak motor torque ratings as well. Time averaging leaves
+each startup, speed and running-curve requirement in force.
+
+This RMS result is a thermal screening proxy for a motor whose torque
+is proportional to winding current under the specified conditions.
+It does not predict winding temperature. Represent every loaded
+interval, including powered holds. Unloaded dwell assumes an external
+support or another condition giving zero motor torque. Acceleration
+phases, speed-dependent losses, cooling, and temperature-dependent
+ratings require their own model or measurements.

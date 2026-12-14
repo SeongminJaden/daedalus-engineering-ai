@@ -1103,3 +1103,15 @@ def test_phase_rescan_separates_interior_and_adjacent_hits_across_zero():
         trial(0.)
     with pytest.raises(ValueError, match="consecutive"):
         rescan([1, 3], lambda x: x)
+
+
+def test_phase_extension_credits_fixed_samples_and_handles_split_intervals():
+    from scripts.extend_phase_schedule import augment, strongest_cover
+
+    assert augment([{0, 2}, {1, 2}, {4, 7}], {4}) == [2]
+    assert augment([{1}, {1, 3}], {1}) == []
+    with pytest.raises(ValueError, match="Empty"):
+        augment([set()], set())
+    options = [{0: .51, 1: .55, 2: .53}, {1: .52, 2: .54}]
+    assert strongest_cover(options, {0}) == [2]
+    assert strongest_cover(options, {0, 1}) == []

@@ -333,6 +333,8 @@ and repeat the selection with a revised shoulder rating.
 for torque, speed and allowed ratios at the selected section.
 [Check torque at the requested running speeds](docs/physical_ai/execution_log.md#checking-the-shoulder-at-lift-and-carry-speeds)
 to see why the startup candidate falls short during transport.
+[Evaluate a 12-second duty cycle](docs/physical_ai/execution_log.md#motor-torque-over-a-repeated-cycle)
+including loaded motion, a powered hold and unloaded dwell.
 [Translation and rotation trade-off](docs/physical_ai/execution_log.md#sizing-grasp-rotation).
 
 [Project website](https://SeongminJaden.github.io/daedalus-engineering-ai/) · [한국어 소개](KR.md) · [Physical AI development plan](docs/physical_ai/README.md)
@@ -769,6 +771,7 @@ Each row describes a task check on a synthetic source asset and its downloaded G
 | [23-command regression · 400](docs/physical_ai/pai-2-compression.md#a-short-regression-schedule-for-22-roller-triplets) | Selected angles detected all 61 sampled load intervals at five common biases. A uniform 15° schedule starting at zero missed all 61. |
 | [Independent roller phases · 400](docs/physical_ai/pai-2-compression.md#short-schedules-with-independent-roller-phases) | Replanning with 38 commands recovered all 2,788 interval and phase combinations that retained a positive sample within their original bounds. |
 | [Resampling apparent losses · 400](docs/physical_ai/pai-2-compression.md#resampling-apparent-losses-under-independent-phases) | A wider, finer angular scan recovered 41 of 140 previously missed cases. No paired source window crossed half load. |
+| [58-command extension · 400](docs/physical_ai/pai-2-compression.md#extending-the-38-commands-for-recovered-peaks) | Retaining the original 38 commands required 20 additional angles to cover 41 recovered cases. The weakest witness reached 50.0061% of the load. |
 | [Transfer to WEB geometry · 400](docs/physical_ai/pai-2-compression.md#do-the-ranking-changes-transfer-to-the-web-profile) | The WEB profile gave the higher peak and wider interval in the same window at all five tested biases. The different rankings at 3% appeared after offline center and scale correction. |
 | [Peak versus interval width · 400](docs/physical_ai/pai-2-compression.md#peak-share-and-interval-width-switch-at-different-biases) | For the registered profile at 3% outer support bias, the 247.5° window had the higher peak share while the 292.5° window covered more angles above half load. |
 | [Unequal outer supports · 400](docs/physical_ai/pai-2-compression.md#exchanging-stiffness-between-the-outer-supports) | Exchanging the stiffer outer support at 5% bias reversed which of two angular windows had the wider majority-load interval on the registered middle profile. |

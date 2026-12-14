@@ -10760,3 +10760,30 @@ these cases without sacrificing coverage of the original intervals.
 The guide and WEB reports were reviewed. All 13 issues remained New
 without replies. No jobs or reports were submitted. Balance remained
 43 credits.
+
+### Motor torque over a repeated cycle
+
+Repeat the preceding drive screen with the [duty catalog](offset-grip-duty.json).
+The illustrative shoulder cycle consists of a 2 s lift at 180 N·m, 5 s
+carry at 170 N·m, 3 s powered hold at 100 N·m and 2 s at zero motor torque.
+These are output loads. With a 50:1 reduction and transfer factors of 0.9,
+the motor demands are 4.000, 3.778, 2.222 and 0 N·m respectively.
+
+The [cycle report](offset-grip-duty-screen.json) gives a motor RMS torque
+of 3.13811 N·m. Sustained 50 passes the individual running points but
+exceeds its 3.1 N·m continuous rating. Cycle 50 has a 3.3 N·m rating and
+0.16189 N·m remaining. This is the only shoulder option that passes all
+checks at the prescribed timings.
+
+Holding the loaded intervals fixed, the squared torque integral is
+118.17284 (N·m)²·s. For Sustained 50, dividing this integral by 3.1²
+gives a minimum total period of 12.29686 s under the RMS model. A replay
+with 2.296 s unloaded dwell failed and one with 2.297 s passed. This
+requires an actual zero-torque dwell. A powered hold changes the integral.
+Cooling, transients and winding temperatures remain unverified.
+
+WEB job 400 [schedule extension](pai-2-compression.md#extending-the-38-commands-for-recovered-peaks)
+added 20 angles for 41 cases. Next check the sensitivity of the six
+single-sample cases to small command errors. The WEB guide and dashboard
+were reviewed. All 13 issues remained New with no replies. No job or
+issue was submitted and 43 credits remained.
