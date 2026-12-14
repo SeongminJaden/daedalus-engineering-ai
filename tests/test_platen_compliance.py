@@ -480,3 +480,15 @@ def test_restoration_planner_matches_exhaustive_overlapping_triplets():
         assert replay(costs, chosen)["peak"] == peak
     with pytest.raises(ValueError, match="eight"):
         optimize([[0.]*7])
+
+
+def test_profile_limit_counts_ties_and_required_originals():
+    from scripts.roller_error_limits import feasible
+
+    # Either of the first two rollers must be original, and the third must be original.
+    costs = [[1., 1., 1., .2, 1., .2, 1., .2], [.2]*8]
+    assert feasible(costs, .2) == dict(minimum=2, choices=2, required_at_minimum=[2])
+    assert feasible(costs, .19) is None
+    assert feasible(costs, 1.) == dict(minimum=0, choices=1, required_at_minimum=[])
+    with pytest.raises(ValueError, match="finite"):
+        feasible(costs, float("nan"))

@@ -9598,3 +9598,33 @@ required 22 of 24 source profiles to halve the sampled maximum load
 share error. Both grid optima were independently checked at each
 profile count. The dashboard showed 13 New reports without replies
 and 43 credits. No job or issue was submitted.
+
+### Link separation under tracking error
+
+On 2026-12-14 we applied `--require-tracking-layout-separation` with
+`--layout-tracking-error-rad .001 .00075 .001 .001 .001 .001` to
+the 86 × 48 × 4.5 mm profile. The same ten nonadjacent pairs and 36
+moves were evaluated as in the nominal study. The base column and
+forearm govern on the extended-to-folded segment.
+
+| Intervals | Moves with positive bounds on all ten pairs | Lowest signed margin (mm) |
+| ---: | ---: | ---: |
+| 4 | 33/36 | −24.500 |
+| 8 | 36/36 | 8.093 |
+| 16 | 36/36 | 24.408 |
+| 200 | 36/36 | 39.423 |
+
+The four-interval result is inconclusive on three moves. At 200
+intervals the limiting pair loses 0.452 mm of its nominal bound.
+An independent check transformed all eight corners of each distal
+box into the proximal link frame at 21 positions on the governing
+move. All 64 signed error combinations at each position stayed
+within their pair's calculated tracking displacement allowance.
+The check assumes rigid boxes and illustrative joint error limits.
+Deflection, fittings and dimensional tolerances remain open.
+
+WEB job 400 [inverse restoration study](pai-2-compression.md#minimum-source-profile-count-for-a-specified-load-error)
+tested nine maximum load-share error limits. Seven selected assignments
+met their respective limits at the new angles. The 25- and 21-point
+cases exceeded their limits. All 13 reports remained New without replies
+and 43 credits remained. No job or report was submitted.

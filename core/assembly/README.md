@@ -6705,3 +6705,36 @@ overlap has a separate witness. Missing endpoint solutions prevent
 qualification. This bound covers the named outer envelopes at nominal
 joint angles. The separately configured tracking allowances for floor
 and travel checks do not enter the link-separation calculation.
+
+#### Include joint tracking error in link separation
+
+For the extended-to-folded move on the 86 × 48 × 4.5 mm stock, specify
+200 intervals and replace the link pairs with the following arguments.
+
+```sh
+--layout-interference-pair base_column forearm \
+--layout-tracking-error-rad .001 .00075 .001 .001 .001 .001 \
+--require-tracking-layout-separation
+```
+
+The smallest sampled projection gap is 41.180363 mm at the extended
+endpoint. Including motion between samples gives a nominal lower distance
+of 39.874657 mm. Shoulder tracking error of ±0.75 mrad contributes a
+0.277133 mm displacement allowance. Elbow error of ±1 mrad adds
+0.174832 mm. The resulting continuous lower distance between the two
+stock envelopes is **39.422693 mm**.
+
+In the base-column frame, base yaw cancels and the three wrist axes
+cannot move the forearm. For each remaining joint, the radius bound
+from the nominal separation calculation also bounds the displacement
+from its tracking error. The sum of the error chords applies at every
+progress value. Subtracting it from the nominal bound covers simultaneous
+errors of either sign anywhere in the move.
+
+Read `tracking_separation` next to `continuous_separation` under
+`geometry.sampled_self_interference`. The tracking gate requires a
+strictly positive robust separation bound for every requested pair and
+segment. A nonpositive bound without a sampled overlap is inconclusive.
+The gate uses the full six supplied error limits. Elastic deformation,
+stock outer-dimension tolerances, attachments and unlisted pairs are
+outside this link-envelope calculation.

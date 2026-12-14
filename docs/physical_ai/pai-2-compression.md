@@ -1005,6 +1005,43 @@ The profile count is a geometric intervention budget. It does not
 measure file size, compression cost or physical load capacity. A
 revised export needs a fresh comparison on the same angle grids.
 
+#### Minimum source profile count for a specified load error
+
+We pooled the original grid and its midpoints to size the restoration
+against nine illustrative limits. Each limit applies to the largest
+absolute difference in center-load fraction across all 22 placements.
+The selected profile sets were then frozen and replayed at 144 new
+angles, starting at 0.625° and advancing by 2.5°. Errors and limits
+below are in percentage points.
+
+| Limit | Minimum original profiles | Selection peak | New-angle peak | Result on new angles |
+| ---: | ---: | ---: | ---: | --- |
+| 25 | 0 | 24.426 | 25.734 | Exceeds |
+| 24 | 1 | 23.390 | 22.707 | Within |
+| 23 | 3 | 22.481 | 21.771 | Within |
+| 22 | 8 | 21.941 | 21.326 | Within |
+| 21 | 14 | 20.988 | 21.326 | Exceeds |
+| 20 | 20 | 19.760 | 19.214 | Within |
+| 15 | 22 | 10.911 | 10.676 | Within |
+| 11 | 22 | 10.911 | 10.676 | Within |
+| 10 | 24 | 0 | 0 | Within |
+
+The 25-point case failed at center 20 and 233.125°. The 21-point case
+failed at center 3 and 173.125°. Retain both angles for future export
+checks. The 11-point plan restored rollers 1 through 22 and kept both
+end rollers decoded. At 10 points every profile had to come from the
+source on the selection grids. The limits illustrate sensitivity to
+the tolerance chosen for the model. They are not hardware specifications.
+
+The solver discards triplet assignments above the limit and counts
+the remaining paths by the number of source profiles and last two
+choices. Each tested limit had a unique minimum-count solution.
+Independent enumeration of all 2²⁴ assignments confirmed each count.
+Run `python -m scripts.roller_error_limits` to reproduce the
+[profile lists and new-angle results](workcell-web-400-error-limits.json).
+These minima apply only to the pooled selection grids. The extra
+angles test transfer without establishing continuous-angle bounds.
+
 #### Which roller profiles reproduce the high central load?
 
 We evaluated all eight combinations of source and WEB roller profiles

@@ -239,6 +239,12 @@ boxes is 39.87 mm across the 36 nominal moves. The check uses relative
 joint motion so shared rotations do not consume separation margin.
 [Resolution study](docs/physical_ai/execution_log.md#continuous-link-separation).
 
+**Separation under tracking error.** Allowing ±0.75 mrad at the
+shoulder and ±1 mrad elsewhere reduces the minimum separation bound
+to 39.42 mm. The base column and forearm govern on the move from
+extension to the folded pose.
+[Tracking allowances across ten pairs](docs/physical_ai/execution_log.md#link-separation-under-tracking-error).
+
 [Project website](https://SeongminJaden.github.io/daedalus-engineering-ai/) · [한국어 소개](KR.md) · [Physical AI development plan](docs/physical_ai/README.md)
 
 ---

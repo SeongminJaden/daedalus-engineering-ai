@@ -1926,6 +1926,13 @@ def test_startup_outer_profile_comparison_reruns_actual_forearm_floor_geometry()
     candidate=coarse["comparisons"][0]["candidates"][0]
     assert candidate["geometry"]["sampled_self_interference"]["status"]=="sampled_clear"
     assert candidate["rejection_reasons"]==[dict(check="continuous_self_interference",status="inconclusive")]
+    robust=compare_startup_profiles([0.]*6,"j3_elbow",1.,layout_profiles_m=options[:1],
+        layout_interference_pairs=[("upper_arm","wrist_roll_body")],require_tracking_layout_separation=True,
+        layout_tracking_error_rad=[0.,0.,.4,0.,0.,0.],**(compare|{"layout_clearance_segments":[("primary","folded",64)]}))
+    row=robust["comparisons"][0]["candidates"][0]
+    assert row["rejection_reasons"]==[dict(check="tracking_self_interference",status="inconclusive")]
+    assert row["geometry"]["sampled_self_interference"]["continuous_separation"]["status"]=="bounded_clear"
+    assert "continuous_status" not in row["geometry"]["inter_pose_floor"]
     with pytest.raises(ValueError,match="nonadjacent"):
         compare_startup_profiles([0.]*6,"j3_elbow",1.,layout_profiles_m=options[:1],
                                  layout_interference_pairs=[("upper_arm","forearm")],**base)
@@ -2084,3 +2091,30 @@ def test_relative_box_motion_bound_replays_corners_in_proximal_frame():
     collision=b.copy()
     collision[2]=3.
     assert check(collision,1)["continuous_separation"]["status"]=="envelope_overlap"
+
+def test_relative_tracking_chords_cancel_shared_motion_and_cover_relative_corners():
+    import numpy as np
+    from itertools import product
+    from core.assembly import forward_kinematics
+    from projects.manipulator.startup_torque import _link_corners
+    from projects.manipulator.stock_interference import sampled_self_interference
+    arm=build_arm()
+    q=np.array([-.3,.4,-1.,.2,.5,.3])
+    layout=dict(accepted_poses=["a","b"],endpoint_ik=dict(poses={
+        name:dict(solution_angles_rad=q) for name in ("a","b")}))
+    def check(errors):
+        r=sampled_self_interference(arm,layout,[("a","b",1)],[("base_column","forearm")],tracking_errors=errors)
+        return r["tracking_separation"]["governing"]
+    common=check([2.,0.,0.,2.,2.,2.])
+    assert common["tracking_displacement_bound_m"]==0. and common["signed_separation_bound_m"]==common["nominal_signed_bound_m"]
+    errors=np.array([.2,.03,.04,.2,.2,.2])
+    bound=check(errors)
+    assert set(bound["relative_joint_errors"])=={"j2_shoulder","j3_elbow"}
+    corners=np.array(_link_corners(arm,["forearm"])["forearm"])
+    def points(angles):
+        frames=forward_kinematics(arm,angles).link_transforms
+        transform=np.linalg.inv(frames["base_column"])@frames["forearm"]
+        return corners@transform[:3,:3].T+transform[:3,3]
+    ref=points(q)
+    for signs in product((-1,1),repeat=6):
+        assert np.max(np.linalg.norm(points(q+errors*signs)-ref,axis=1))<=bound["tracking_displacement_bound_m"]

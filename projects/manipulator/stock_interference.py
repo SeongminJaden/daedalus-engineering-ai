@@ -5,7 +5,7 @@ import math
 import numpy as np
 
 from core.assembly import forward_kinematics
-from .endpoint_floor_ik import joint_corner_radii, joint_segment_samples, _tracking_chord
+from .endpoint_floor_ik import joint_corner_radii, joint_segment_samples, _tracking_chord, _tracking_lower
 
 
 def box_projection_margin(center_a,axes_a,half_a,center_b,axes_b,half_b):
@@ -47,7 +47,8 @@ def _relative_radii(arm,halves,pairs):
     return result
 
 
-def sampled_self_interference(arm,layout,segments,pairs,*,continuous=False):
+def sampled_self_interference(arm,layout,segments,pairs,*,continuous=False,tracking_errors=None):
+    continuous = continuous or tracking_errors is not None
     pairs = [tuple(pair) for pair in pairs]
     halves = {}
     for name in {n for pair in pairs for n in pair}:
@@ -55,7 +56,15 @@ def sampled_self_interference(arm,layout,segments,pairs,*,continuous=False):
         section = link.genome.section
         halves[name] = np.array((link.length_m,section.outer_height_m,section.outer_width_m))/2
     relative = _relative_radii(arm,halves,pairs) if continuous else {}
-    bounds = []
+    bounds,tracking_bounds = [],[]
+    allowances = {}
+    if tracking_errors is not None:
+        for pair,joints in relative.items():
+            errors = {name:dict(max_abs_error_rad=tracking_errors[i],radius_bound_m=radius,
+                                chord_bound_m=_tracking_chord(radius,tracking_errors[i],1.))
+                      for i,name,radius in joints}
+            allowances[pair] = dict(relative_joint_errors=errors,
+                tracking_displacement_bound_m=math.fsum(row["chord_bound_m"] for row in errors.values()))
     accepted = set(layout["accepted_poses"])
     poses = layout["endpoint_ik"]["poses"]
     minima,failures,missing = {},{},[]
@@ -101,14 +110,22 @@ def sampled_self_interference(arm,layout,segments,pairs,*,continuous=False):
                     limiting_sample=witness,relative_joint_motion=contributing,
                     max_relative_displacement_m=loss,signed_separation_bound_m=margin,
                     lower_distance_m=max(0.,margin)))
+                if tracking_errors is not None:
+                    allowance = allowances[pair]
+                    robust = _tracking_lower(margin,allowance["tracking_displacement_bound_m"])
+                    tracking_bounds.append(dict(pair=list(pair),start=start,end=end,intervals=intervals,
+                        limiting_sample=witness,nominal_signed_bound_m=margin,**allowance,
+                        signed_separation_bound_m=robust,lower_distance_m=max(0.,robust)))
     status = ("envelope_overlap" if "envelope_overlap" in failures else
               "contact_or_unresolved" if failures else "unassessed" if missing else "sampled_clear")
     report = dict(status=status,requested_pairs=[list(pair) for pair in pairs],minimum_by_pair=list(minima.values()),
                 governing=min(minima.values(),key=lambda r:r["projection_margin_m"],default=None),
                 failure_witnesses=failures,unassessed_segments=missing)
-    if continuous:
-        limiting = min(bounds,key=lambda r:r["signed_separation_bound_m"],default=None)
-        report["continuous_separation"] = dict(
-            status=status if status!="sampled_clear" else "bounded_clear" if limiting["signed_separation_bound_m"]>0 else "inconclusive",
-            governing=limiting,segment_pair_bounds=bounds)
+    for enabled,key,records in ((continuous,"continuous_separation",bounds),
+                                (tracking_errors is not None,"tracking_separation",tracking_bounds)):
+        if enabled:
+            limiting = min(records,key=lambda r:r["signed_separation_bound_m"],default=None)
+            verdict = status if status!="sampled_clear" else (
+                "bounded_clear" if limiting["signed_separation_bound_m"]>0 else "inconclusive")
+            report[key] = dict(status=verdict,governing=limiting,segment_pair_bounds=records)
     return report
