@@ -895,3 +895,39 @@ def test_washer_support_zero_slack_single_bore_and_validation():
         _fastener_fit(holes,spec,fixture_block=dict(block,washers_x=dict(outer_diameter_m=.006,inner_diameter_m=.002)))
     with pytest.raises(ValueError,match="requires fixture_block.washers_x"):
         _fastener_fit(holes,spec,fixture_block={})
+
+
+def test_located_washer_seating_uses_actual_bore_and_preserves_free_result():
+    from projects.manipulator.drive_mount_gravity import _fastener_fit
+    holes=[dict(center_yz_m=[.014,-.01],diameter_m=.003),dict(center_yz_m=[.014,.01],diameter_m=.003)]
+    block=dict(dimensions_m=[.01,.1,.036],center_m=[.005,-.032,0],washers_x=dict(outer_diameter_m=.006,inner_diameter_m=.0036))
+    limits=dict(plate_max_diameter_m=.0032,min_shank_diameter_m=.0027)
+    spec=dict(shank_diameter_m=.0028,plate_min_diameter_m=.003,flange_min_diameter_m=.003,
+              plate_position_tolerance_yz_m=[.00005]*2,flange_position_tolerance_yz_m=[.00005]*2,
+              flange_centers_yz_m=[h["center_yz_m"] for h in holes])
+    def run(extrema,**patch):
+        return _fastener_fit(holes,dict(spec,washer_seating_envelope=extrema,**patch),fixture_block=block)["washer_seating_envelope"]
+    free=run(limits)
+    out=run(dict(limits,max_washer_offset_from_bore_m=.0001))
+    for key in free.keys()-{"inputs"}:
+        assert out[key]==free[key]
+    located=out["located_washer"]
+    assert not free["passes"] and located["passes"]
+    assert located["minimum_edge_margin_m"]==pytest.approx(.00085)
+    assert located["minimum_pair_margin_m"]==pytest.approx(.0137)
+    assert located["minimum_inner_support_margin_m"]==pytest.approx(.0001)
+    assert located["preserves_plate_flange_passage"] and located["contains_largest_plate_bore"]
+    more_error=run(dict(limits,max_washer_offset_from_bore_m=.0001),plate_position_tolerance_yz_m=[.0002]*2)["located_washer"]
+    assert more_error["minimum_inner_support_margin_m"]==located["minimum_inner_support_margin_m"]
+    assert more_error["minimum_edge_margin_m"]<located["minimum_edge_margin_m"]
+    tangent=run(dict(limits,max_washer_offset_from_bore_m=.0002))["located_washer"]
+    assert tangent["full_inner_support_passes"] and tangent["minimum_inner_support_margin_m"]==0
+    partial=run(dict(limits,max_washer_offset_from_bore_m=.00025))["located_washer"]
+    assert partial["preserves_plate_flange_passage"] and not partial["full_inner_support_passes"]
+    loose=run(dict(limits,max_washer_offset_from_bore_m=.001))["located_washer"]
+    assert loose["effective_washer_offset_m"]==free["total_washer_float_m"]
+    assert loose["minimum_inner_support_margin_m"]==free["minimum_inner_support_margin_m"]
+    assert not loose["preserves_plate_flange_passage"] and loose["minimum_plate_bore_containment_margin_m"]==pytest.approx(-.0007)
+    for invalid in (-1,None,True,float("inf")):
+        with pytest.raises(ValueError,match="radial offset"):
+            run(dict(limits,max_washer_offset_from_bore_m=invalid))

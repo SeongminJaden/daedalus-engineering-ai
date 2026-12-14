@@ -389,6 +389,8 @@ and export the corrected 101 mm candidate.
 and verify the five-solid STEP assembly and nominal seating area.
 [Check washer movement](docs/physical_ai/execution_log.md#washer-float-and-supported-area)
 and distinguish edge overhang from loss of support at a bore.
+[Locate washers in shallow recesses](docs/physical_ai/execution_log.md#washer-location-by-a-shallow-recess)
+and inspect the sensitivity of bore coverage to recess diameter.
 [Translation and rotation trade-off](docs/physical_ai/execution_log.md#sizing-grasp-rotation).
 
 [Project website](https://SeongminJaden.github.io/daedalus-engineering-ai/) · [한국어 소개](KR.md) · [Physical AI development plan](docs/physical_ai/README.md)
@@ -853,6 +855,7 @@ Each row describes a task check on a synthetic source asset and its downloaded G
 | [Middle sensor · 400](docs/physical_ai/pai-2-compression.md#retaining-the-middle-sensor-at-each-endpoint) | A difference using the middle sensor and either neighbor separated every sampled pair near both reversal endpoints at matched phases and nominal load. |
 | [Phase uncertainty · 400](docs/physical_ai/pai-2-compression.md#phase-uncertainty-with-a-middle-sensor) | A middle and right sensor pair first admitted ambiguity at ±2.5° neighbor phase uncertainty. All three sensors retained separation on the tested grid. |
 | [Unequal phase errors · 400](docs/physical_ai/pai-2-compression.md#different-phase-error-limits-on-each-side) | At 1° and 3° phase error limits, swapping the more precise side changed whether the middle and right force readings could distinguish the profiles. |
+| [Phase and load uncertainty · 400](docs/physical_ai/pai-2-compression.md#independent-loads-and-unequal-phase-errors) | Left and middle force readings separated the sampled cases at both phase allocations across nine load pairs. Middle and right did so only with tighter left phase bounds. |
 | [Transfer to WEB geometry · 400](docs/physical_ai/pai-2-compression.md#do-the-ranking-changes-transfer-to-the-web-profile) | The WEB profile gave the higher peak and wider interval in the same window at all five tested biases. The different rankings at 3% appeared after offline center and scale correction. |
 | [Peak versus interval width · 400](docs/physical_ai/pai-2-compression.md#peak-share-and-interval-width-switch-at-different-biases) | For the registered profile at 3% outer support bias, the 247.5° window had the higher peak share while the 292.5° window covered more angles above half load. |
 | [Unequal outer supports · 400](docs/physical_ai/pai-2-compression.md#exchanging-stiffness-between-the-outer-supports) | Exchanging the stiffer outer support at 5% bias reversed which of two angular windows had the wider majority-load interval on the registered middle profile. |

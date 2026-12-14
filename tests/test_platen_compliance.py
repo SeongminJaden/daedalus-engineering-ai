@@ -1674,3 +1674,39 @@ def test_asymmetric_phase_frontier_matches_exhaustive_pairs_and_symmetric_bounds
                 radii = abs(np.subtract(p["source_phase_deg"],p["web_phase_deg"]))/2
                 assert radii.tolist()==[p["left_deg"],p["right_deg"]]
                 assert errors(np.subtract(p["source"],p["web"]))[mode]<=.0005
+
+
+def test_phase_load_readout_extrema_replay_at_independent_loads():
+    import json
+    from pathlib import Path
+    from scripts.check_middle_readout import errors
+
+    def read(key):
+        return json.loads((Path(__file__).resolve().parents[1]/"docs/physical_ai"/
+                           f"workcell-web-400-{key}.json").read_text())
+
+    record = read("phase-load")
+    plan,hulls = read("phase-readback"),read("roller-hulls")
+    center = record["center"]
+    base = next(r["base_offsets_deg"] for r in plan["results"] if r["center"]==center)
+    axes = np.array(read("roller-width")["axes_xy_m"])
+    for row in record["rows"]:
+        bounds = np.array(row["bounds_deg"])
+        for mode,w in row["results"].items():
+            assert np.all(abs(np.subtract(w["source"]["phase_deg"],w["web"]["phase_deg"]))<=2*bounds)
+            for tag,shape in (("source","source"),("web","decoded")):
+                v = w[tag]
+                assert v["load_ratio"] in row["scales"]
+                left,right = v["phase_deg"]
+                lanes = []
+                for i,shift in enumerate([left,0,right]):
+                    j = center+i-1
+                    t = np.radians(v["angle_deg"]+base[i]+shift)
+                    c,s = np.cos(t),np.sin(t)
+                    lanes.append(np.array(hulls[shape]["xy_mm"][j]) @ [[c,s],[-s,c]]+1000*(axes[j]-axes[center]))
+                load = v["load_ratio"]
+                eq = reactions(lanes,load*plan["settings"]["travel_mm"],stiffness_ratios=plan["settings"]["stiffness_ratios"])
+                assert np.array(eq["shares"])*load == pytest.approx(v["forces"],abs=1e-9)
+            assert errors(np.subtract(w["web"]["forces"],w["source"]["forces"]))[mode] == pytest.approx(w["error"],abs=1e-12)
+        assert row["results"]["left_middle"]["error"] > record["channel_error"]
+        assert (row["results"]["middle_right"]["error"] > record["channel_error"]) == (bounds[0]==1)

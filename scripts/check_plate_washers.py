@@ -8,7 +8,7 @@ from projects.manipulator.drive_mount_gravity import drive_mount_gravity,read_bo
 from scripts.check_plate_heads import plate_solid
 
 
-def export_stack(block,expected,path):
+def export_stack(block,expected,path,*,pocket_mm=None):
     import build123d as cad
 
     if path.exists():
@@ -19,7 +19,14 @@ def export_stack(block,expected,path):
     ring = cad.Cylinder(spec["outer_diameter_m"]*500,height,rotation=(0,90,0))
     ring -= cad.Cylinder(spec["inner_diameter_m"]*500,height+2,rotation=(0,90,0))
     for hole in spec["holes"]:
-        parts.append(cad.Pos(*(np.array(hole["center_m"])*1000))*ring)
+        position = np.array(hole["center_m"])*1000
+        if pocket_mm:
+            diameter,depth = pocket_mm
+            face = position[0]-height/2
+            cutter = cad.Cylinder(diameter/2,depth+1,rotation=(0,90,0))
+            parts[0] -= cad.Pos(face+(1-depth)/2,*position[1:])*cutter
+            position[0] -= depth
+        parts.append(cad.Pos(*position)*ring)
     cad.export_step(cad.Compound(children=parts),str(path))
     solids = sorted(cad.import_step(str(path)).solids(),key=lambda s:s.volume,reverse=True)
     if len(solids)!=len(parts):

@@ -3103,6 +3103,35 @@ The symmetric limits above were recovered by minimizing the larger
 coordinate. This comparison retains nominal load and ±0.05% channel
 error. It supplies no continuous sensor specification.
 
+#### Independent loads and unequal phase errors
+
+Does the two-sensor preference persist if the total applied force is
+uncertain? Each profile could independently use 99.8%, 100% or 100.2%
+of the reference load. We solved equilibrium at each load and measured
+forces in the same reference units. The table gives the first
+per-channel error admitting a common reading as a percentage of W₀.
+Each row covers the 265 phase pairs, all nine load combinations
+and independent angular choices within one nine-tick endpoint window.
+
+| Window | Left / right phase bounds | Left minus middle | Middle minus right | All differences |
+| --- | --- | ---: | ---: | ---: |
+| Low | ±1° / ±3° | 0.35221% | 0.11388% | 0.48971% |
+| High | ±1° / ±3° | 0.38781% | 0.12305% | 0.41301% |
+| Low | ±3° / ±1° | 0.51414% | 0.03430% | 0.87272% |
+| High | ±3° / ±1° | 0.55880% | 0.0000054% | 0.83883% |
+
+At ±0.05% channel error, left minus middle separated both profiles
+in all four cases. Middle minus right did so only with tighter left
+phase bounds. The decisions were unchanged from nominal load.
+The high-window middle-minus-right threshold with tighter right
+phase bounds fell from 0.000961% to 0.0000054%, so its predictions
+can nearly coincide under different loads.
+
+Run `python -m scripts.check_phase_load` for the [limiting pairs](workcell-web-400-phase-load.json).
+Direct matrix rotations replayed all 64 force vectors from the
+nominal and variable-load comparisons. We sampled three load levels.
+The reported minima do not bound intermediate loads or other geometries.
+
 #### Which roller profiles reproduce the high central load?
 
 We evaluated all eight combinations of source and WEB roller profiles

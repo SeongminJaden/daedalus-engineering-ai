@@ -11750,3 +11750,40 @@ changed the result for one two-sensor choice. Next check whether
 the same preference holds with independent applied loads. The WEB
 guide and all 13 New reports were checked. No replies or new
 submissions. The balance remained 43 credits.
+
+### Washer location by a shallow recess
+
+The previous free 8 mm washer could shift 0.75 mm relative to the
+plate bore. We examined a 0.30 mm deep, 8.06 mm diameter recess
+on the positive X face of the 101 mm plate. For an exact 8 mm washer,
+radial clearance is 0.03 mm. An assumed 0.015 mm radial registration
+error between the recess and the actual bore brings the [location bound](../../core/assembly/README.md#positively-locate-the-washer-against-the-actual-bore)
+to 0.045 mm. This assumes the washer stays flat inside the recess.
+
+| Recess diameter (mm) | Maximum center offset (mm) | Inner margin at 3.10 mm bore (mm) |
+| ---: | ---: | ---: |
+| 8.06 | 0.045 | +0.005 |
+| 8.07 | 0.050 | 0 |
+| 8.08 | 0.055 | −0.005 |
+| 8.09 | 0.060 | −0.010 |
+
+The 3.20 mm washer opening leaves only 5 µm of reserve in the first
+case. At that offset the edge and neighbor margins are 0.605 and
+5.710 mm. A 0.020 mm increase in recess diameter alone loses complete
+support. Actual diameter distributions and clamp pressure are unknown.
+
+Run `python -m scripts.check_washer_location --step located.step`
+with build123d and a new file path. The [study](offset-grip-located.json)
+subtracts the four pocket annuli and moves the washers into them.
+Reimporting the five-solid STEP at nominal dimensions verified mass
+and centroid after applying both densities. The pockets remove 0.1424 g
+and the assembly weighs 100.2750 g. The symmetric cuts preserve the
+limiting roll moment, leaving 101.97 g of Flex static workpiece reserve.
+Bolt mass, pocket floor stress and washer retention remain unverified.
+Next include washer and recess size limits in the location calculation.
+
+WEB job 400 [independent loads](pai-2-compression.md#independent-loads-and-unequal-phase-errors)
+retained the nominal decisions at three sampled levels. The guide and
+all 13 New reports were checked. No replies or new submissions.
+Balance remained 43 credits. Next test transfer of the sensor choice
+to a different roller group before generalizing.

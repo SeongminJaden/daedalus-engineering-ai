@@ -20,7 +20,7 @@ def minimum_error(source, web):
                 shared=((source[i]+web[j])/2).tolist())
 
 
-def force_grid(data, scales=(1.,), window=None, *, evaluate=None, phase_ids=None, phase_pairs=None):
+def force_grid(data, scales=(1.,), window=None, *, evaluate=None, phase_ids=None, phase_pairs=None, tick_indices=None):
     def read(name):
         return json.loads((data / f"workcell-web-400-{name}.json").read_text())
 
@@ -42,6 +42,8 @@ def force_grid(data, scales=(1.,), window=None, *, evaluate=None, phase_ids=None
         if code is not None:
             row = row[abs(row-round(code*1000)) <= 4]
         ticks = row[None,:]
+    if tick_indices is not None:
+        ticks = ticks[:,tick_indices]
     unique, ids = np.unique(ticks.ravel(), return_inverse=True)
     loads = {}
     for key in ("source", "decoded"):

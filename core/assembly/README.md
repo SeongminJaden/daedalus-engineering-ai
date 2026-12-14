@@ -8509,3 +8509,40 @@ freedom to shift by the same radial amount gained at the inner edge. A centered
 or positively located washer needs a different position model. The gravity
 calculation continues to use nominal washer centers. The inner-edge result
 does not measure supported area or predict clamped capacity.
+
+#### Positively locate the washer against the actual bore
+
+A locator that limits washer center displacement relative to the **actual
+plate bore center** can restore full annular support. Specify its verified
+radial bound in `washer_seating_envelope.max_washer_offset_from_bore_m`.
+For the preceding example, use a 3.6 mm washer ID, retain the 6 mm OD and
+3.2 mm maximum plate bore, and add a 0.100 mm locator bound.
+
+```sh
+jq '.fixture_block.washers_x.inner_diameter_m=.0036' /tmp/daedalus-washer-loads.json \
+  > /tmp/daedalus-located-washer-loads.json
+jq '.washer_seating_envelope={plate_max_diameter_m:.0032,min_shank_diameter_m:.0027,
+    max_washer_offset_from_bore_m:.0001}' /tmp/daedalus-paired-bores.json \
+  > /tmp/daedalus-located-washers.json
+d=docs/physical_ai
+.venv/bin/python -m projects.manipulator.drive_mount_gravity \
+  "$d/offset-grip-flex-bom.csv" "$d/offset-grip-flex-masses.json" \
+  "$d/offset-grip-mount-poses.json" --static-loads /tmp/daedalus-located-washer-loads.json \
+  --fastener-fit /tmp/daedalus-located-washers.json \
+  | jq '.static_holding.fastener_fit.washer_seating_envelope'
+```
+
+The free washer still gives **−0.500 mm** of inner support margin. The
+`located_washer` result gives **+0.100 mm** at the opening, **+0.850 mm** at
+the nearest plate edge and **+13.700 mm** between neighbors. Seating uses the
+smaller of the locator bound and the free assembled float. The locator
+moves with the actual bore, so bore position error is counted once at edges
+and neighbors and cancels in the inner support calculation.
+
+For insertion, the washer must already be in position before the shank enters.
+The independent locator bound leaves **+0.200 mm** around the minimum 3.0 mm
+plate bore and **+0.100 mm** around the maximum 3.2 mm bore. Containing the
+minimum plate bore preserves every shank path admitted by the paired-bore
+calculation. A negative containment margin leaves passage through all three
+openings unresolved. The model takes the locator bound as supplied and does
+not size the locator, credit its strength or include its mass.

@@ -1,0 +1,46 @@
+{
+  "pocket_diameter_m": 0.00806,
+  "depth_m": 0.0003,
+  "removed_g": 0.14241001604903455,
+  "assembly_g": 100.27499672107008,
+  "com_m": [
+    0.005147972160732901,
+    -0.031705812255907614,
+    0.00014979123900428796
+  ],
+  "reserve_g": 101.96689277456272,
+  "rows": [
+    {
+      "offset_mm": 0.025,
+      "edge_mm": 0.625,
+      "inner_mm": 0.025,
+      "neighbor_mm": 5.75,
+      "seated": true,
+      "preserves_passage": true
+    },
+    {
+      "offset_mm": 0.045,
+      "edge_mm": 0.605,
+      "inner_mm": 0.005000000000000004,
+      "neighbor_mm": 5.71,
+      "seated": true,
+      "preserves_passage": true
+    },
+    {
+      "offset_mm": 0.05,
+      "edge_mm": 0.6,
+      "inner_mm": 0.0,
+      "neighbor_mm": 5.7,
+      "seated": true,
+      "preserves_passage": true
+    },
+    {
+      "offset_mm": 0.06,
+      "edge_mm": 0.5900000000000001,
+      "inner_mm": -0.009999999999999995,
+      "neighbor_mm": 5.68,
+      "seated": false,
+      "preserves_passage": true
+    }
+  ]
+}

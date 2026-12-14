@@ -536,7 +536,8 @@ def _head_envelope(block,holes,spec,errors,shank,plate):
 
 def _washer_seating_envelope(block,holes,spec,errors,shank,plate,head_spec):
     fields = {"plate_max_diameter_m","min_shank_diameter_m"}
-    if not block or "washers_x" not in block or not isinstance(spec,dict) or set(spec)!=fields:
+    locator_key = "max_washer_offset_from_bore_m"
+    if not block or "washers_x" not in block or not isinstance(spec,dict) or not fields<=spec.keys() or spec.keys()-fields-{locator_key}:
         raise ValueError("Washer seating envelope requires fixture_block.washers_x and bore/shank diameter extrema")
     maximum,minimum = _hardware_diameter_extrema(holes,spec,shank,plate)
     if head_spec is not None and any(head_spec[k]!=spec[k] for k in fields):
@@ -548,16 +549,37 @@ def _washer_seating_envelope(block,holes,spec,errors,shank,plate,head_spec):
     shank_float = (maximum-minimum)/2
     washer_float = (inner-minimum)/2
     total_float = shank_float+washer_float
-    faces = _circular_face_envelope(block,holes,outer,total_float,errors,"washer")
-    # Bore displacement is shared by the washer and the opening. Only their
-    # relative float consumes the radial reserve between the two inner edges.
-    support = (inner-maximum)/2-total_float
     shank_margin = (inner-shank)/2
-    faces["passes"] = faces["passes"] and support>=0 and shank_margin>=0
-    return dict(inputs=spec,radial_shank_float_m=float(shank_float),washer_to_shank_float_m=float(washer_float),
-                total_washer_float_m=float(total_float),minimum_inner_support_margin_m=float(support),
-                full_inner_support_passes=support>=0,maximum_shank_radial_margin_m=float(shank_margin),
-                maximum_shank_fits=shank_margin>=0,**faces)
+
+    def seat(offset):
+        faces = _circular_face_envelope(block,holes,outer,offset,errors,"washer")
+        # The actual opening and its center displacement share the bore error.
+        support = (inner-maximum)/2-offset
+        faces.update(edge_clearance_passes=all(row["passes"] for row in faces["edges"]),
+                     neighbor_clearance_passes=all(row["passes"] for row in faces["pairs"]),
+                     minimum_inner_support_margin_m=float(support),full_inner_support_passes=support>=0,
+                     maximum_shank_radial_margin_m=float(shank_margin),maximum_shank_fits=shank_margin>=0,
+                     passes=faces["passes"] and support>=0 and shank_margin>=0)
+        return faces
+
+    result = dict(inputs=spec,radial_shank_float_m=float(shank_float),washer_to_shank_float_m=float(washer_float),
+                  total_washer_float_m=float(total_float),**seat(total_float))
+    if locator_key in spec:
+        value = spec[locator_key]
+        if type(value) not in (int,float) or not math.isfinite(value) or value<0:
+            raise ValueError("Washer location requires a finite nonnegative radial offset from the actual bore")
+        locator = Fraction(str(value))
+        effective = min(locator,total_float)
+        # Passage is a pre-installation question. Use the independent locator
+        # allowance, never the float derived from an already inserted shank.
+        full_clearance = (inner-maximum)/2-locator
+        passage_clearance = (inner-plate)/2-locator
+        result["located_washer"] = dict(max_washer_offset_from_bore_m=value,effective_washer_offset_m=float(effective),
+                    **seat(effective),full_plate_bore_containment_margin_m=float(full_clearance),
+                    contains_largest_plate_bore=full_clearance>=0,
+                    minimum_plate_bore_containment_margin_m=float(passage_clearance),
+                    preserves_plate_flange_passage=passage_clearance>=0 and shank<=plate)
+    return result
 
 
 def _fastener_fit(plate_holes, spec, *, fixture_block=None):
