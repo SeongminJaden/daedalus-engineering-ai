@@ -695,3 +695,40 @@ def test_refine_sector_crossing_zero_with_equality_and_invalid_baseline():
     assert result["total_deg"] == pytest.approx(3., abs=1/16384)
     with pytest.raises(ValueError, match="bracket"):
         refine(report, lambda d: 2., 1.)
+
+
+def test_support_sweep_separates_shared_and_displaced_failures():
+    from scripts.sweep_roller_rates import compare_curves
+
+    result = compare_curves(np.zeros(4), np.array([.21, .5, 0., .25]),
+                            np.array([.25, .3, 0., .21]), 7., .21)
+    assert result["web"]["exceeded"] == result["registered"]["exceeded"] == 2
+    assert result["both"] == result["web_only"] == result["registered_only"] == 1
+
+
+def test_equal_support_rate_change_matches_reciprocal_travel():
+    from scripts.sweep_half_turn import curve
+
+    axes = np.array([[-.05, 0.], [0., 0.], [.05, 0.]])
+    profiles = [np.array([[0., h]]) for h in (0., .15, 0.)]
+    angles = [0., 20., 160., 180.]
+    def sweep(rate, travel):
+        return curve(profiles, axes, angles, dict(travel_mm=travel, offsets_deg=[0.]*3,
+                                                 stiffness_ratios=[rate]*3))
+    assert sweep(.9, .8) == pytest.approx(sweep(1., .8/.9))
+    assert sweep(.9, .8)[0] < sweep(1.1, .8)[0]
+
+
+def test_local_support_peak_can_exceed_a_passing_full_turn_grid(monkeypatch):
+    from scripts import sweep_roller_rates as rates
+
+    def curve(profiles, axes, angles, settings):
+        return np.zeros_like(angles) if profiles[1] == "source" else .22-2*(angles-.1)**2
+
+    monkeypatch.setattr(rates, "curve", curve)
+    peak = dict(degrees=0., difference=.2)
+    local = rates.check_peak([None, "source", None], "trial", None, {}, peak, .21)
+    assert local["peak"]["degrees"] == pytest.approx(.1)
+    assert local["peak"]["difference"] > .21 and local["first_deg"] > 0.
+    with pytest.raises(ValueError, match="replay"):
+        rates.check_peak([None, "source", None], "trial", None, {}, dict(peak, difference=.1), .21)

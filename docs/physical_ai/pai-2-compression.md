@@ -1396,6 +1396,39 @@ same equilibrium solver. The bracket widths describe numerical
 resolution. Additional crossings between samples, uncertainty in
 the profile geometry and dynamic loads remain outside this estimate.
 
+#### Support compliance and a missed load peak
+
+We varied the three spring rates and the full-load reference travel
+W/k while retaining the preceding offsets and fitted profiles.
+At fixed load a larger W/k represents a softer reference support.
+Each count below covers 1,440 commands spaced 0.25° apart. The
+threshold is an absolute change of more than 21 percentage points
+in middle load share relative to the matched source triplet.
+
+| W/k (mm) | Rate ratios, left / middle / right | WEB 7 | Registered 7 | WEB 10 | Registered 10 |
+| ---: | --- | ---: | ---: | ---: | ---: |
+| 0.8 | 1.1 / 1.1 / 1.1 (prior control) | 112 | 69 | 110 | 71 |
+| 0.8 | 0.9 / 0.9 / 0.9 | 60 | 19 | 60 | 21 |
+| 0.8 | 1.1 / 0.9 / 1.1 | 78 | 31 | 76 | 37 |
+| 0.8 | 0.9 / 1.1 / 0.9 | 95 | 50 | 93 | 54 |
+| 1.1 | 1.1 / 1.1 / 1.1 | 23 | 0 | 27 | 2 |
+| 1.4 | 1.1 / 1.1 / 1.1 | 0 | 0 | 0 | 0 |
+
+At W/k = 1.1 mm the registered center-7 peak was 20.912 points
+on this grid. We sampled ±0.25° around each registered maximum
+at 0.0025° intervals. At center 7 the peak reached **21.055 points
+at 292.0200°**. The 26 failing samples ran from 291.9800° through
+292.0425°. At center 10, 150 samples exceeded the threshold and
+the peak reached 21.572 points at 247.0225°. An independent matrix
+rotation replay used the same equilibrium solver with unit rates
+and equivalent travel of 1 mm. It reproduced both counts and peaks.
+
+Run `python -m scripts.sweep_roller_rates` for the
+[paired counts and local peak checks](workcell-web-400-full-turn-rates.json).
+The 1.4 mm result covers the original grid only. The local windows
+do not establish a continuous maximum. All comparisons are static
+and use the archived job 400 geometry.
+
 #### Which roller profiles reproduce the high central load?
 
 We evaluated all eight combinations of source and WEB roller profiles

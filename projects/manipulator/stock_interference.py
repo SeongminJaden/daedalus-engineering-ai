@@ -87,6 +87,43 @@ def _grasp_lower(row,translation,angle):
     return chord
 
 
+def _size_pin_cone(name,translation,records,missing,required):
+    from .backlash_sweep import _greatest_accepted
+
+    result = dict(scope="terminal_link_axial_projection",maximum_half_angle_rad=None,
+                  fixed_translation_m=translation,attachment=name)
+    rows = [row for row in records if row.get("grasp",{}).get("attachment")==name
+            and "pin_projection_gap_m" in row]
+    if missing or not rows:
+        return dict(result,status="unassessed",unassessed_segments=missing)
+    # Every eligible row is the same rigid tool/terminal-link geometry.
+    limiting = min(rows,key=lambda row:row["pin_projection_gap_m"])
+    gap = limiting["pin_projection_gap_m"]
+    corners = limiting["pin_cone_difference_corners_m"]
+    guard = limiting["pin_cone_roundoff_guard_m"]
+    result.update(rotation_axis_tool=limiting["grasp"]["rotation_axis_tool"],required_distance_m=required,
+                  pair=limiting["pair"],start=limiting["start"],end=limiting["end"],
+                  pin_projection_gap_m=gap,checked_segments=len(rows))
+
+    def projected(corner,tilt):
+        return corner["axial_m"]*math.cos(tilt)-corner["transverse_m"]*math.sin(tilt)
+
+    def replay(tilt):
+        if tilt==0.:
+            return _tracking_lower(gap,translation)
+        signed = min(projected(corner,tilt) for corner in corners)
+        return _tracking_lower(min(gap,math.nextafter(signed-guard,-math.inf)),translation)
+
+    result["aligned_lower_distance_m"] = replay(0.)
+    if result["aligned_lower_distance_m"]<required:
+        return dict(result,status="aligned_projection_insufficient")
+    upper = math.pi/2
+    angle = _greatest_accepted(upper,lambda tilt:replay(tilt)>=required)
+    return dict(result,status="all_axis_lines" if angle==upper else "limited",
+                maximum_half_angle_rad=angle,replay_lower_distance_m=replay(angle),
+                limiting_difference_corner=min(corners,key=lambda corner:projected(corner,angle)))
+
+
 def _size_grasp_tolerance(uncertainties,records,required,missing,blocked,*,dimension="rotation"):
     from .backlash_sweep import _greatest_accepted
 
@@ -232,7 +269,7 @@ def _relative_radii(arm,bodies,pairs):
     return result
 
 
-def sampled_self_interference(arm,layout,segments,pairs,*,continuous=False,tracking_errors=None,minimum_distance_m=None,attachment_boxes=None,grasp_uncertainties=None,grasp_pivots_m=None,grasp_axes=None,size_grasp_rotation=False,size_grasp_translation=False,size_grasp_scale=False):
+def sampled_self_interference(arm,layout,segments,pairs,*,continuous=False,tracking_errors=None,minimum_distance_m=None,attachment_boxes=None,grasp_uncertainties=None,grasp_pivots_m=None,grasp_axes=None,size_grasp_rotation=False,size_grasp_translation=False,size_grasp_scale=False,size_grasp_axis_cone=False):
     continuous = continuous or tracking_errors is not None or grasp_uncertainties is not None
     pairs = [tuple(pair) for pair in pairs]
     bodies = {}
@@ -355,6 +392,15 @@ def sampled_self_interference(arm,layout,segments,pairs,*,continuous=False,track
                             axis = axes[name]
                             gap = abs(axis@delta)-abs(axis)@(half+tip_half)
                             guard = 128*math.ulp(1.)*(1+abs(tool_x)+math.hypot(*center)+math.hypot(*tip_center)+sum(half+tip_half))
+                            if size_grasp_axis_cone:
+                                # Both boxes share tool axes. Their differences fill a
+                                # box with the summed half sizes, oriented toward the pin.
+                                sign = 1. if axis@delta>=0. else -1.
+                                corners = sign*(delta+np.array(list(product((-1.,1.),repeat=3)))*(half+tip_half))
+                                entry["pin_cone_difference_corners_m"] = [
+                                    dict(oriented_tool_m=v.tolist(),axial_m=float(axis@v),
+                                         transverse_m=math.hypot(*np.cross(axis,v))) for v in corners]
+                                entry["pin_cone_roundoff_guard_m"] = guard
                             entry["pin_projection_gap_m"] = math.nextafter(gap-guard,-math.inf)
                             entry["pin_projection_after_translation_m"] = _tracking_lower(entry["pin_projection_gap_m"],translation)
             entry["pre_grasp_signed_bound_m"] = record["signed_separation_bound_m"]
@@ -403,4 +449,7 @@ def sampled_self_interference(arm,layout,segments,pairs,*,continuous=False,track
         if enabled:
             report[f"grasp_{dimension}_sizing"] = _size_grasp_tolerance(grasp_uncertainties,grasp_bounds,
                 minimum_distance_m,missing,blocked_pairs,dimension=dimension)
+    if size_grasp_axis_cone:
+        report["grasp_axis_cone_sizing"] = {name:_size_pin_cone(name,grasp_uncertainties[name][0],grasp_bounds,missing,minimum_distance_m)
+                                            for name in axes}
     return report

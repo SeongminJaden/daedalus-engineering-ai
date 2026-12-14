@@ -2282,7 +2282,7 @@ def test_constructed_grasp_shortfall_replays_feasible_points_and_admitted_errors
             attachment_boxes=boxes,tracking_errors=[.001]*6,grasp_uncertainties={"piece":(shift,angle)},minimum_distance_m=.004,
             grasp_pivots_m={"piece":pivot} if pivot is not None else None,
             grasp_axes={"piece":axis} if axis is not None else None,
-            size_grasp_rotation=True,size_grasp_translation=True,size_grasp_scale=True)
+            size_grasp_rotation=True,size_grasp_translation=True,size_grasp_scale=True,size_grasp_axis_cone=axis is not None)
     unresolved=screen(.0075)["grasp_separation"]
     assert unresolved["status"]=="inconclusive" and unresolved["grasp_shortfall_witness"] is None
     result=screen(.015)
@@ -2358,11 +2358,28 @@ def test_constructed_grasp_shortfall_replays_feasible_points_and_admitted_errors
     assert at_pi["grasp_rotation_sizing"]["piece"]["maximum_rotation_rad"]==math.pi
     assert at_pi["grasp_separation"]["status"]=="bounded_clear"
     overshift=screen(.015,.0011,pivot,[0.,1.,0.])
+    assert overshift["grasp_axis_cone_sizing"]["piece"]["status"]=="aligned_projection_insufficient"
     assert overshift["grasp_separation"]["status"]=="witnessed_grasp_shortfall"
     assert overshift["grasp_translation_sizing"]["piece"]["maximum_translation_m"]==pytest.approx(.001,abs=1e-12)
     movable=sampled_self_interference(arm,layout,[("a","b",1)],[("attachment:piece","forearm")],
-        attachment_boxes=boxes,grasp_uncertainties={"piece":(.0005,.015)},grasp_axes={"piece":[0,1,0]},minimum_distance_m=.004)
+        attachment_boxes=boxes,grasp_uncertainties={"piece":(.0005,.015)},grasp_axes={"piece":[0,1,0]},minimum_distance_m=.004,size_grasp_axis_cone=True)
+    assert movable["grasp_axis_cone_sizing"]["piece"]["status"]=="unassessed"
     assert "pin_projection_gap_m" not in movable["grasp_separation"]["governing"]
+    cone=about_y["grasp_axis_cone_sizing"]["piece"]
+    angle=cone["maximum_half_angle_rad"]
+    assert 0<angle<.01 and cone["status"]=="limited" and cone["replay_lower_distance_m"]>=.004
+    # Independent 64 vertex pairs in tool coordinates. Extreme projection
+    # onto a tilted axis uses a transverse direction opposite the difference.
+    signs=np.array(list(product([-1.,1.],repeat=3)))
+    part=center+.04*signs
+    flange_corners=np.column_stack(((signs[:,0]-1)*flange.length_m/2,.016*signs[:,1],.016*signs[:,2]))
+    differences=(part[:,None,:]-flange_corners[None,:,:]).reshape(-1,3)
+    def exact_gap(beta):
+        return min(v[1]*math.cos(beta)-math.hypot(v[0],v[2])*math.sin(beta) for v in differences)-.0005
+    assert exact_gap(angle)==pytest.approx(.004,abs=1e-12)
+    assert exact_gap(angle+1e-8)<.004
+    other=screen(math.pi,pivot=[0.,0.,0.],axis=[0.,1.,0.])["grasp_axis_cone_sizing"]["piece"]
+    assert other["maximum_half_angle_rad"]==angle
     # A rotation around tool Y cannot change a point's tool Y clearance.
     assert about_y["grasp_separation"]["grasp_shortfall_witness"] is None
     about_z=screen(.015,pivot=pivot,axis=[0.,0.,-4.])

@@ -7041,3 +7041,28 @@ For another link the changing relative pose requires the existing joint
 motion and rotation chord bounds. Each sizing trial evaluates the
 stronger bound available for each pair and segment before identifying
 the governing case.
+
+#### Pin installation angle for arbitrary workpiece rotation
+
+Add `--size-layout-grasp-axis-cone` to the Y-pin clearance example
+above. This diagnostic sizes an installation tolerance on the direction
+of the pin. The workpiece may spin through any angle about the actual
+pin while the independent translation remains bounded by 0.5 mm.
+
+For the 4 mm requirement, the 86 × 48 mm forearm study supports a cone
+half-angle of **0.003520719380128426 rad** (about 0.202°) around tool Y.
+At zero inclination, the two intervals along the pin have a nominal
+gap of 5 mm. The governing difference of box vertices has axial
+component 5 mm and transverse component 142.007922 mm. For cone
+half-angle β, this corner gives a gap of
+`5 cos(β) − 142.007922 sin(β) − 0.5` mm. The guarded result at the
+reported boundary is 4.000000 mm.
+
+The solver checks the eight corners of the box containing all
+workpiece-minus-flange point differences. For each admissible pin
+direction, spin about that line preserves projection onto the line,
+independently of the pivot location. Read the limiting corner and
+replayed gap in `grasp_axis_cone_sizing.workpiece`. The result applies
+to separation from the rigid terminal link. Other links retain their
+existing checks at the specified nominal axis. An installation error
+larger than this cone needs another clearance analysis.

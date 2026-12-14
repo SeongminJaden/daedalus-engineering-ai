@@ -9987,3 +9987,36 @@ is sensitivity to a change in the assumed support compliance.
 The WEB guide and dashboard were checked. No new replies or fixes
 were visible on the 13 New reports. No submission was made and the
 balance remained 43 credits.
+
+### Pin installation tolerance
+
+For the preceding tool Y pin, use
+[`--size-layout-grasp-axis-cone`](../../core/assembly/README.md#pin-installation-angle-for-arbitrary-workpiece-rotation).
+The pin can tilt in any azimuth within the reported cone. Rotation
+about the installed axis preserves the axial gap. The cone applies
+only to the 80 mm workpiece and terminal flange at a required 4 mm
+separation. It leaves the nominal-axis stock selection unchanged.
+
+| Rigid translation allowance (mm) | Supported half-angle (mrad, rounded down) |
+| ---: | ---: |
+| 0 | 7.0410 |
+| 0.25 | 5.2809 |
+| 0.50 | 3.5207 |
+| 0.75 | 1.7604 |
+| 1.00 | No guarded margin |
+
+For an independent check we formed all 64 oriented corner differences
+v. For each we subtracted the angle between v and the nominal axis
+from `acos((required + translation) / norm(v))` and took the minimum.
+The finite results agreed within 1e-10 rad, including the reversed
+axis and two tilted directions. Direct box projections at 99.9% and
+100.1% of each limit straddled the requirement along the governing
+azimuth. Crossing this bound loses the projection guarantee alone.
+Pin play and elastic deformation are outside the model.
+
+WEB job 400 [spring-rate sensitivity](pai-2-compression.md#support-compliance-and-a-missed-load-peak)
+found 26 missed center-7 exceedances near 292° at W/k = 1.1 mm.
+The next control should check whether finer sampling changes the
+zero counts at 1.4 mm. The guide and dashboard were checked.
+All 13 reports remained New without replies. No submission was
+made and 43 credits remained.
