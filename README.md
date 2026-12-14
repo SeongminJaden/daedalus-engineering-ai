@@ -202,6 +202,12 @@ For the extension-to-folded example the estimated lower bound is
 9.547 mm with 200 intervals. A coarse grid can leave a move inconclusive.
 [Clearance convergence over 36 moves](docs/physical_ai/execution_log.md#continuous-floor-clearance).
 
+**Joint tracking error.** With a ±0.5 mrad allowance on each axis,
+all 36 modeled moves retain at least 5.77 mm of floor clearance.
+At ±2 mrad a feasible combination of joint offsets places the flange
+4.78 mm above the floor, below the 5 mm requirement.
+[Error budgets and a violating configuration](docs/physical_ai/execution_log.md#joint-tracking-error-and-floor-clearance).
+
 [Project website](https://SeongminJaden.github.io/daedalus-engineering-ai/) · [한국어 소개](KR.md) · [Physical AI development plan](docs/physical_ai/README.md)
 
 ---

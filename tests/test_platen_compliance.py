@@ -393,3 +393,20 @@ def test_varying_command_error_preserves_within_command_correlation():
     assert distribution(hits)["guaranteed_triplets"] == 2
     with pytest.raises(ValueError, match="nonempty"):
         distribution(hits[:0])
+
+
+def test_share_gap_preserves_phase_and_allows_error_to_change_at_each_command():
+    from itertools import product
+    from scripts.check_roller_share_gap import separation
+
+    source = np.array([[[.2, .3], [.1, .2]], [[.3, .4], [.2, .2]]])
+    decoded = np.array([[[.4, .1], [.6, .2]], [[.5, .7], [.2, .5]]])
+    result = separation(source, decoded)
+    peaks = [max(decoded[0, i, k], decoded[1, j, k]) for i, j, k in product(range(2), repeat=3)]
+    assert result["worst_peak_gap"] == pytest.approx(min(peaks)-source.max())
+    assert result["decoded_minimum"] == pytest.approx([.1, .2])
+    with pytest.raises(ValueError, match="matching"):
+        separation(source, decoded[:1])
+    decoded[0, 0, 0] = np.nan
+    with pytest.raises(ValueError, match="Nonfinite"):
+        separation(source, decoded)

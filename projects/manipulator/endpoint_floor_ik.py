@@ -60,13 +60,45 @@ def _revolute_floor_radius(arm,groups):
     return translations+radius
 
 
-def sampled_segment_floor(arm,layout,segments,link_corners,attachment_corners,lift_m,threshold,*,continuous=False):
+def _tracking_height_loss(arm,groups,errors):
+    """Sum one-joint chord bounds while holding all other perturbed coordinates fixed."""
+    joints = arm.ordered_joints()
+    translations = [math.hypot(*j.origin_transform()[:3,3]) for j in joints]
+    tool_offset = np.array((arm.tip_link().length_m+arm.tool_offset_m,0.,0.))
+    child_index = {j.child:i for i,j in enumerate(joints)}
+    radii = [0.]*len(joints)
+    for _,_,link,points in groups:
+        last = child_index[link] if link else len(joints)-1
+        local = points if link else points+tool_offset
+        axis = np.asarray(joints[last].axis,dtype=float)
+        axis /= np.linalg.norm(axis)
+        # Points on this joint's own child rotate around its known local axis.
+        radial = max(math.hypot(*p) for p in np.cross(local,axis))
+        radii[last] = max(radii[last],radial)
+        reach = max(math.hypot(*p) for p in local)
+        for i in reversed(range(last)):
+            reach += translations[i+1]
+            radii[i] = max(radii[i],reach)
+    base_axis = joints[0].origin_transform()[:3,:3] @ np.asarray(joints[0].axis)
+    base_axis /= np.linalg.norm(base_axis)
+    base_projection = math.hypot(*np.cross(-gravity_vector(1.),base_axis))
+    rows = {}
+    for i,(joint,error,radius) in enumerate(zip(joints,errors,radii,strict=True)):
+        projection = base_projection if i==0 else 1.
+        loss = 2*radius*math.sin(min(error,math.pi)/2)*projection
+        rows[joint.name] = dict(max_abs_error_rad=error,radius_bound_m=radius,
+                                vertical_projection_bound=projection,height_loss_bound_m=loss)
+    return dict(by_joint=rows,total_height_loss_bound_m=math.fsum(r["height_loss_bound_m"] for r in rows.values()))
+
+
+def sampled_segment_floor(arm,layout,segments,link_corners,attachment_corners,lift_m,threshold,*,continuous=False,tracking_errors=None):
     """Evaluate a finite joint-linear grid between the accepted endpoint IK solutions."""
     groups = _floor_groups(link_corners,attachment_corners)
     up = -gravity_vector(1.)
     poses = layout["endpoint_ik"]["poses"]
     accepted = set(layout["accepted_poses"])
     radius = _revolute_floor_radius(arm,groups) if continuous else None
+    tracking = _tracking_height_loss(arm,groups,tracking_errors) if tracking_errors is not None else None
     results = []
     for start,end,intervals in segments:
         entry = dict(start=start,end=end,intervals=intervals)
@@ -74,6 +106,8 @@ def sampled_segment_floor(arm,layout,segments,link_corners,attachment_corners,li
         if unavailable:
             if continuous:
                 entry["continuous_bound"] = dict(status="unassessed")
+            if tracking is not None:
+                entry["tracking_bound"] = dict(status="unassessed")
             results.append(dict(entry,status="unassessed",unavailable_poses=unavailable))
             continue
         a,b = (np.asarray(poses[name]["solution_angles_rad"]) for name in (start,end))
@@ -101,15 +135,24 @@ def sampled_segment_floor(arm,layout,segments,link_corners,attachment_corners,li
                 "bounded_clear" if lower>=threshold else "inconclusive",radius_bound_m=radius,
                 summed_joint_change_rad=angular_sum,interpolation_error_m=error,roundoff_guard_m=guard,
                 lower_height_m=lower,lower_headroom_m=lower-threshold)
+            if tracking is not None:
+                loss = tracking["total_height_loss_bound_m"]
+                robust = math.nextafter(lower-loss-64*math.ulp(1.)*loss,-math.inf) if loss else lower
+                entry["tracking_bound"] = dict(status="sampled_violation" if minimum["headroom_m"]<0 else
+                    "bounded_clear" if robust>=threshold else "inconclusive",
+                    lower_height_m=robust,lower_headroom_m=robust-threshold)
         results.append(dict(entry,status="sampled_clear" if minimum["headroom_m"]>=0 else "sampled_violation",
                             samples=intervals+1,minimum=minimum))
     statuses = {row["status"] for row in results}
     status = "sampled_violation" if "sampled_violation" in statuses else "unassessed" if "unassessed" in statuses else "sampled_clear"
     report = dict(status=status,required_height_m=threshold,segments=results)
-    if continuous:
-        statuses = {row["continuous_bound"]["status"] for row in results}
-        report["continuous_status"] = next(key for key in ("sampled_violation","unassessed","inconclusive","bounded_clear")
-                                           if key in statuses)
+    for enabled,field in ((continuous,"continuous"),(tracking is not None,"tracking")):
+        if enabled:
+            statuses = {row[field+"_bound"]["status"] for row in results}
+            report[field+"_status"] = next(key for key in ("sampled_violation","unassessed","inconclusive","bounded_clear")
+                                          if key in statuses)
+    if tracking is not None:
+        report["tracking_allowance"] = tracking
     return report
 
 

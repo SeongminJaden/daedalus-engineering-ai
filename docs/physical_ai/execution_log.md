@@ -9406,3 +9406,38 @@ found 576 zero-detection sequences among 390,625 possible error vectors.
 All five fixed biases still detected eight WEB triplets. No new issue
 or job was submitted. The dashboard showed 13 New reports without
 replies and 43 credits.
+
+### Joint tracking error and floor clearance
+
+On 2026-12-14 we evaluated the 86 × 48 × 4.5 mm candidate across the
+same 36 joint-linear moves, each with 200 intervals. We bounded
+instantaneous tracking error separately on each axis. The allowances
+are illustrative. They have not been measured on a drive.
+
+| Per-axis allowance | Height loss bound (mm) | Lowest height bound (mm) | Moves clearing 5 mm |
+| ---: | ---: | ---: | ---: |
+| ±0.5 mrad | 0.942 | 5.773 | 36/36 |
+| ±1 mrad | 1.883 | 4.832 | 28/36 |
+| ±2 mrad | 3.767 | 2.948 | 28/36 |
+
+For example, use `--layout-clearance-segment primary extended 200`
+and `--require-continuous-layout-clearance` with
+`--layout-tracking-error-rad .001 .001 .001 .001 .001 .001`.
+This segment gives the lowest bound in each row. At ±1 mrad the
+eight inconclusive bounds do not establish a clearance violation.
+
+We independently projected the link and attachment boxes at all 64
+signed error corners at 21 progress values for primary to extended
+and extended to folded. At ±2 mrad the recovered primary pose plus
+(−2, −2, −2, +2, −2, +2) mrad remains within the joint limits.
+The tool flange corner (80.5, −16, 16) mm in its local frame reaches
+4.780617 mm above the floor, missing the clearance requirement by
+0.219383 mm. This is a rigid kinematic counterexample to the 5 mm
+requirement. No physical floor contact was observed or modeled here.
+Elastic deformation and manufacturing variation remain outside the bound.
+
+WEB job 400 [center-share comparison](pai-2-compression.md#separating-mesh-responses-below-half-load)
+separated the source and WEB profiles by 18.27 percentage points at
+157.5° on four held-out angular errors. The calculation uses archived
+geometry. All 13 issue reports remained New without replies, with 43
+credits. No new issue or job was submitted.

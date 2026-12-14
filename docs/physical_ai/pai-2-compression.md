@@ -801,6 +801,35 @@ of `counts` gives the number of sequences with k detected triplets.
 The calculation combines identical sets of observed triplets after each
 command. Direct enumeration reproduced every bin for both meshes.
 
+#### Separating mesh responses below half load
+
+At center 16 with W/k = 1.1 mm and stiffness ratios (1.1, 0.9, 1.1),
+we compared the actual center load fractions in the spring model. For
+each of the eight commands we subtracted the largest source fraction
+from the smallest WEB fraction across 27 phase triplets and five angle
+errors. Source and WEB extrema may come from different cases.
+
+**157.5°** gave the largest gap. We retained this command and evaluated
+four additional errors (±0.05°, ±0.15°) without changing the selection.
+
+| Error grid | Highest source | Lowest WEB | Gap (percentage points) |
+| --- | ---: | ---: | ---: |
+| Five selection errors | 30.31% | 48.46% | 18.15 |
+| Four held-out errors | 30.31% | 48.58% | 18.27 |
+
+The single reading separated the archived meshes across the tested
+cases. A share below 50% still fails the original majority criterion.
+For a future export, report both the fraction and the majority flag.
+The angle was chosen on one triplet of rollers in one workcell.
+Its performance on a revised export is unknown.
+
+Run `python -m scripts.check_roller_share_gap` for
+[per-command extrema](workcell-web-400-share-gap.json). The additional
+`worst_peak_gap` compares eight-command peaks. At fixed phase, minimize
+the WEB response over errors separately at each command, then take the
+largest of the eight minima. Subtract the global source maximum from
+the smallest such peak across phases.
+
 #### Which roller profiles reproduce the high central load?
 
 We evaluated all eight combinations of source and WEB roller profiles

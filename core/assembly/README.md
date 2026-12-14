@@ -6523,3 +6523,40 @@ rounding of the final height. It is an engineering bound for the rigid
 six-revolute-joint model. Formal interval arithmetic, manufacturing
 variation in the outer envelope, elastic deflection, tracking error and
 hardware beyond the declared boxes are outside its scope.
+
+#### Include bounded joint tracking error in floor clearance
+
+To the 200-interval extended-to-folded check above, append
+`--layout-tracking-error-rad .001 .001 .001 .001 .001 .001`.
+Each entry bounds the absolute difference between actual and commanded
+joint angle throughout the move, in J1 through J6 order. The figures
+below are illustrative tracking specifications for the 86 × 48 × 4.5 mm
+forearm. Real tracking envelopes require measurements or drive specifications.
+
+| Assumed error at each axis | Height-loss allowance | Lower height including tracking | Outcome at the 5 mm requirement |
+| ---: | ---: | ---: | --- |
+| 0 mrad | 0 mm | 9.5471 mm | Bounded clear |
+| 1 mrad | 1.8833 mm | 7.6638 mm | Bounded clear |
+| 3 mrad | 5.6499 mm | 3.8972 mm | Inconclusive |
+
+The 3 mrad case leaves the nominal move bounded clear. The tracking
+bound falls below the requirement, so the selector withholds the stock.
+No floor penetration was observed. At 1 mrad, the shoulder accounts for
+0.6933 mm of the allowance. The base yaw axis is parallel to world
+vertical and contributes zero vertical movement.
+
+For each joint the calculation bounds the largest corner displacement
+by the chord `2 R sin(min(e, π)/2)`, using the absolute error bound e
+and a configuration-independent downstream radius R. Descendant radii
+use the lengths of the intervening translations and the terminal corner
+offset. For a corner fixed to the joint's own child, the calculation
+uses its perpendicular distance from the joint axis. Summing individual
+chord bounds covers simultaneous errors of either sign, including
+time-varying errors within those bounds. The allowance applies to
+positions only. It does not qualify joint travel, drive loads or tracking
+performance.
+
+Read `tracking_allowance.by_joint` for the individual radii and allowances,
+`continuous_bound` for the nominal segment, and `tracking_bound` for
+the adjusted lower height. The startup profile selector uses the tracking
+verdict when the six error bounds are supplied.

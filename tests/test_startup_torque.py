@@ -1855,9 +1855,9 @@ def test_startup_outer_profile_comparison_reruns_actual_forearm_floor_geometry()
     # plane between them. A two-interval grid adds the offending midpoint.
     qa=[0.,-2.,0.,0.,0.,0.]
     qb=[0.,-1.,0.,0.,0.,0.]
-    def between(end,count,continuous=False,floor=-.425):
+    def between(end,count,continuous=False,floor=-.425,errors=None):
         result=compare_startup_profiles(qa,"j3_elbow",1.,layout_profiles_m=options[:1],
-            layout_clearance_segments=[("primary",end,count)],require_continuous_layout_clearance=continuous,
+            layout_clearance_segments=[("primary",end,count)],require_continuous_layout_clearance=continuous,layout_tracking_error_rad=errors,
             **(kwargs|{"additional_poses":{"home":qb},"tip_floor_height_m":floor}))
         return result["comparisons"][0]
     endpoints=between("home",1)
@@ -1875,6 +1875,16 @@ def test_startup_outer_profile_comparison_reruns_actual_forearm_floor_geometry()
     assessment=safe["candidates"][0]["geometry"]["inter_pose_floor"]["segments"][0]["continuous_bound"]
     assert assessment["status"]=="bounded_clear" and -.46<=assessment["lower_height_m"]<=-.45
     assert assessment["interpolation_error_m"]==pytest.approx(assessment["radius_bound_m"]/512)
+    yaw_only=between("home",8,True,-.46,[4.,0.,0.,0.,0.,0.])
+    screen=yaw_only["candidates"][0]["geometry"]["inter_pose_floor"]
+    assert screen["tracking_status"]=="bounded_clear" and screen["tracking_allowance"]["total_height_loss_bound_m"]==0.
+    assert screen["segments"][0]["tracking_bound"]["lower_height_m"]==assessment["lower_height_m"]
+    uncertain=between("home",8,True,-.46,[0.,.05,0.,0.,0.,0.])["candidates"][0]
+    assert not uncertain["passes"] and uncertain["rejection_reasons"]==[dict(check="tracking_inter_pose_floor",status="inconclusive")]
+    assert uncertain["geometry"]["inter_pose_floor"]["continuous_status"]=="bounded_clear"
+    for bad_errors in ([0.]*5,[0.]*5+[-1.],[float("nan")]*6):
+        with pytest.raises(ValueError,match="six finite"):
+            between("home",8,True,-.46,bad_errors)
     midpoint=between("home",2)
     assert midpoint["status"]=="no_match"
     candidate=midpoint["candidates"][0]
@@ -1888,3 +1898,26 @@ def test_startup_outer_profile_comparison_reruns_actual_forearm_floor_geometry()
         between("home",0)
     with pytest.raises(ValueError,match="distinct nominal"):
         compare_startup_profiles([0.]*6,"j3_elbow",1.,layout_profiles_m=options+options,**kwargs)
+
+def test_joint_tracking_chords_bound_real_corner_drops_and_saturate_at_pi():
+    from itertools import product
+    import numpy as np
+    from core.assembly import forward_kinematics,gravity_vector
+    from projects.manipulator.endpoint_floor_ik import _floor_groups,_tracking_height_loss
+    from projects.manipulator.startup_torque import _link_corners
+    arm=build_arm()
+    groups=_floor_groups(_link_corners(arm,["forearm","tool_flange"]),{"fixture":[(.12,-.07,.08)]})
+    errors=np.array([.01,.02,.03,.04,.05,4.])
+    bounds=_tracking_height_loss(arm,groups,errors)
+    distal=bounds["by_joint"]["j6_tool_roll"]
+    assert distal["radius_bound_m"]==pytest.approx(np.hypot(.07,.08))
+    assert distal["height_loss_bound_m"]==pytest.approx(2*np.hypot(.07,.08))
+    def heights(q):
+        pose=forward_kinematics(arm,q)
+        frames=[pose.link_transforms[link] if link else pose.tool for _,_,link,_ in groups]
+        return np.concatenate([(pts@frame[:3,:3].T+frame[:3,3])@-gravity_vector(1.)
+                               for frame,(_,_,_,pts) in zip(frames,groups)])
+    q=np.array([0,.4,-1.2,.2,.5,.3])
+    ref=heights(q)
+    for signs in product((-1,1),repeat=6):
+        assert np.max(ref-heights(q+errors*signs))<=bounds["total_height_loss_bound_m"]
