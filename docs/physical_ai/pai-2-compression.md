@@ -1544,6 +1544,38 @@ Omitting the flag reproduces the preceding quarter-degree start.
 These static grids measure sensitivity to the sampling origin.
 They cannot bound unsampled peaks or predict operating frequencies.
 
+#### Width of the registered majority intervals
+
+For each of the 13 integer-grid hits we held the three offsets fixed
+and stepped outward by 0.005° until the middle share dropped to 50%
+or less in each direction. Fourteen bisections narrowed each
+transition bracket to less than 0.00000031°. The estimates below
+use bracket midpoints. They describe the local intervals found by
+this search. Smaller unsampled transitions could still exist.
+
+| Center | Anchor command | Offset triples above half load | Estimated width range (degrees) |
+| ---: | ---: | ---: | ---: |
+| 7 | 248° | 2 | 0.22327 to 0.41674 |
+| 7 | 292° | 2 | 0.21670 to 0.42123 |
+| 10 | 128° | 1 | 0.10590 |
+| 10 | 247° | 5 | 0.05119 to 0.54096 |
+| 10 | 248° | 3 | 0.05978 to 0.27406 |
+
+At center 10 the narrowest observed interval extended from about
+246.98505° to 247.03624° with offsets (+0.5°, −0.5°, 0°).
+All 13 settings fell below or at half load after adding 0.25°.
+The 13 settings represent 12 distinct roller poses. At center 10,
+247° with three +0.5° offsets and 248° with three −0.5° offsets
+both put every roller at 247.5°. Counting them separately measures
+command and offset combinations.
+
+Run `python -m scripts.locate_roller_majorities` for the
+[transition brackets, source shares and offsets](workcell-web-400-majority-edges.json).
+We replayed the 52 bracket endpoints with rotation matrices and
+equivalent unit-rate travel of 1.4/1.1 mm. All classifications agreed
+using the same static equilibrium solver. Angular resolution here
+describes numerical refinement only.
+
 #### Which roller profiles reproduce the high central load?
 
 We evaluated all eight combinations of source and WEB roller profiles

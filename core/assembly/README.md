@@ -7173,3 +7173,26 @@ selection of the 86 × 48 × 4.5 mm forearm for the +4 mm length design.
 The candidate records the basis, angular demand and allowable angle
 under `geometry.pin_station_qualification.attachments.workpiece`.
 Omitting the requirement flag keeps the station results diagnostic.
+
+#### Clearance at the installed station angle
+
+The same pin-station CLI reports the projected gap at the worst tilt
+admitted by the two radial tolerance zones. The shortest manufactured
+span has its own evaluation. For the preceding 4 mm gap requirement,
+0.15 and 0.21 mm radial tolerances and ±0.010 mm spacing tolerance,
+the table gives the guarded results.
+
+| Nominal span (mm) | Nominal gap (mm) | Short-end gap (mm) | Short-end headroom (nm) | Selection |
+| ---: | ---: | ---: | ---: | --- |
+| 102.252 | 4.000002897 | 3.999953991 | −46.009 | No match |
+| 102.262 | 4.000051793 | 4.000002897 | +2.897 | Selected |
+
+Read `signed_projected_gap_lower_m`, `clearance_lower_m` and
+`clearance_headroom_m` in `pin_stations` and its `manufacturing_span`
+record. The projected gap includes the independent translation allowance
+and permits arbitrary spin about the installed axis. Overlapping
+projections give a zero physical distance lower bound. A negative
+headroom is the resulting shortfall against the specified distance.
+Missing geometry or a nonpositive manufactured spacing leaves the
+corresponding clearance fields empty. The nanometre differences above
+are margins of the rigid geometry calculation.

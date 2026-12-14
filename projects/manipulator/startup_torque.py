@@ -1688,6 +1688,7 @@ def _pin_station_qualification(stations,span_tolerances,interference):
         checks[attachment] = dict(basis="manufacturing_span" if manufactured else "fixed_span",
                                   status=evidence.get("status","unassessed"),passes=evidence.get("passes"),
                                   angle_upper_rad=evidence.get("worst_case_half_angle_upper_rad"),
+                                  clearance_headroom_m=evidence.get("clearance_headroom_m"),
                                   allowable_half_angle_rad=cone.get("maximum_half_angle_rad"))
     return dict(passes=all(check["passes"] is True for check in checks.values()),attachments=checks)
 

@@ -10142,3 +10142,34 @@ The next control can bracket the registered transitions at fixed
 phase triples. The guide and dashboard were checked. All 13 reports
 remained New without replies. No submission was made and 43 credits
 remained.
+
+### Clearance headroom at the shortest span
+
+The [station report](../../core/assembly/README.md#clearance-at-the-installed-station-angle)
+separates the axial spacing margin from the remaining workpiece
+clearance. For the same Y pin, 0.15 and 0.21 mm radial tolerances,
+0.5 mm translation allowance and 4 mm requirement, we compared
+three larger candidate spacings with the earlier boundary cases.
+Positive values are projected clearance above 4 mm.
+
+| Nominal span (mm) | Tolerance (±mm) | Nominal headroom (µm) | Short-end headroom (µm) |
+| ---: | ---: | ---: | ---: |
+| 102.252 | 0.010 | 0.0029 | −0.0460 |
+| 102.262 | 0.010 | 0.0518 | 0.0029 |
+| 105 | 0.100 | 13.0892 | 12.6250 |
+| 110 | 0.100 | 35.2225 | 34.7996 |
+| 125 | 0.100 | 90.9981 | 90.6707 |
+
+For nine nominal and short-end pairs we constructed the extreme
+station line and projected all 64 corner differences. The guarded
+lower bounds agreed within 1e-12 m. A negative margin means the
+projection cannot guarantee the gap. The nanometer-scale margin
+in the second row does not establish manufacturing capability.
+Packaging and compliance for the larger spans have not been assessed.
+
+WEB job 400 [transition study](pai-2-compression.md#width-of-the-registered-majority-intervals)
+identified 12 distinct poses among the 13 integer-grid hits. All
+52 bracket endpoints agreed on replay. The next comparison should
+separate shared command shifts from relative roller phase changes.
+The guide and dashboard were checked. All 13 reports remained New
+without replies. No submission was made and 43 credits remained.

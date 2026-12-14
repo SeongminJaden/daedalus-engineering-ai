@@ -2298,11 +2298,13 @@ def test_constructed_grasp_shortfall_replays_feasible_points_and_admitted_errors
     q=np.array([.21,.2,-.8,.31,.4,.11])
     layout=dict(accepted_poses=["a","b"],endpoint_ik=dict(poses={p:dict(solution_angles_rad=q) for p in ("a","b")}))
     boxes={"piece":dict(center_tool_m=[.01,.061,0.],size_tool_m=[.08]*3)}
-    def screen(angle,shift=.0005,pivot=None,axis=None):
+    def screen(angle,shift=.0005,pivot=None,axis=None,station=None,tolerance=None):
         return sampled_self_interference(arm,layout,[("a","b",1)],[("attachment:piece","tool_flange")],
             attachment_boxes=boxes,tracking_errors=[.001]*6,grasp_uncertainties={"piece":(shift,angle)},minimum_distance_m=.004,
             grasp_pivots_m={"piece":pivot} if pivot is not None else None,
             grasp_axes={"piece":axis} if axis is not None else None,
+            grasp_pin_stations_m={"piece":station} if station is not None else None,
+            grasp_pin_span_tolerances_m={"piece":tolerance} if tolerance is not None else None,
             size_grasp_rotation=True,size_grasp_translation=True,size_grasp_scale=True,size_grasp_axis_cone=axis is not None)
     unresolved=screen(.0075)["grasp_separation"]
     assert unresolved["status"]=="inconclusive" and unresolved["grasp_shortfall_witness"] is None
@@ -2399,6 +2401,20 @@ def test_constructed_grasp_shortfall_replays_feasible_points_and_admitted_errors
         return min(v[1]*math.cos(beta)-math.hypot(v[0],v[2])*math.sin(beta) for v in differences)-.0005
     assert exact_gap(angle)==pytest.approx(.004,abs=1e-12)
     assert exact_gap(angle+1e-8)<.004
+    def stations(span,a,b,tol,pin=(0.,1.,0.)):
+        report=screen(.015,pivot=pivot,axis=pin,station=(span,a,b),tolerance=tol)
+        return report["grasp_axis_cone_sizing"]["piece"]["pin_stations"]
+    pair=stations(.102252,.00015,.00021,.00001)
+    for view in (pair,pair["manufacturing_span"]):
+        independent=exact_gap(view["worst_case_half_angle_upper_rad"])
+        assert independent-1e-12<view["signed_projected_gap_lower_m"]<=independent
+        assert view["clearance_headroom_m"]==view["clearance_lower_m"]-.004
+    assert pair["clearance_headroom_m"]>0>pair["manufacturing_span"]["clearance_headroom_m"]
+    assert stations(.1,0.,0.,0.)["signed_projected_gap_lower_m"]==pytest.approx(.0045,abs=1e-12)
+    assert stations(.1,.001,.001,.1)["manufacturing_span"]["clearance_lower_m"] is None
+    overlap=stations(.00001,.1,.1,0.,pin=(1.,0.,0.))
+    assert overlap["signed_projected_gap_lower_m"]<0 and overlap["clearance_headroom_m"]==-.004
+
     other=screen(math.pi,pivot=[0.,0.,0.],axis=[0.,1.,0.])["grasp_axis_cone_sizing"]["piece"]
     assert other["maximum_half_angle_rad"]==angle
     # A rotation around tool Y cannot change a point's tool Y clearance.

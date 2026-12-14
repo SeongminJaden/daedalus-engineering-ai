@@ -95,7 +95,7 @@ def _size_pin_cone(name,translation,records,missing,required):
     rows = [row for row in records if row.get("grasp",{}).get("attachment")==name
             and "pin_projection_gap_m" in row]
     if missing or not rows:
-        return dict(result,status="unassessed",unassessed_segments=missing)
+        return dict(result,status="unassessed",unassessed_segments=missing),None
     # Every eligible row is the same rigid tool/terminal-link geometry.
     limiting = min(rows,key=lambda row:row["pin_projection_gap_m"])
     gap = limiting["pin_projection_gap_m"]
@@ -106,7 +106,12 @@ def _size_pin_cone(name,translation,records,missing,required):
                   pin_projection_gap_m=gap,checked_segments=len(rows))
 
     def projected(corner,tilt):
-        return corner["axial_m"]*math.cos(tilt)-corner["transverse_m"]*math.sin(tilt)
+        p,q = corner["axial_m"],corner["transverse_m"]
+        # A negative aligned projection can reach its minimum inside the
+        # tilt cone. This matters for reporting an already-overlapping projection.
+        if p<0 and tilt>=math.atan2(q,-p):
+            return -math.hypot(p,q)
+        return p*math.cos(tilt)-q*math.sin(tilt)
 
     def replay(tilt):
         if tilt==0.:
@@ -116,12 +121,12 @@ def _size_pin_cone(name,translation,records,missing,required):
 
     result["aligned_lower_distance_m"] = replay(0.)
     if result["aligned_lower_distance_m"]<required:
-        return dict(result,status="aligned_projection_insufficient")
+        return dict(result,status="aligned_projection_insufficient"),replay
     upper = math.pi/2
     angle = _greatest_accepted(upper,lambda tilt:replay(tilt)>=required)
     return dict(result,status="all_axis_lines" if angle==upper else "limited",
                 maximum_half_angle_rad=angle,replay_lower_distance_m=replay(angle),
-                limiting_difference_corner=min(corners,key=lambda corner:projected(corner,angle)))
+                limiting_difference_corner=min(corners,key=lambda corner:projected(corner,angle))),replay
 
 
 def _pin_station_tolerances(cone,span,radius_a,radius_b):
@@ -537,12 +542,24 @@ def sampled_self_interference(arm,layout,segments,pairs,*,continuous=False,track
             report[f"grasp_{dimension}_sizing"] = _size_grasp_tolerance(grasp_uncertainties,grasp_bounds,
                 minimum_distance_m,missing,blocked_pairs,dimension=dimension)
     if size_grasp_axis_cone:
-        report["grasp_axis_cone_sizing"] = {name:_size_pin_cone(name,grasp_uncertainties[name][0],grasp_bounds,missing,minimum_distance_m)
-                                            for name in axes}
-        for name,station in (grasp_pin_stations_m or {}).items():
-            cone = report["grasp_axis_cone_sizing"][name]
+        cones = {}
+        for name in axes:
+            cone,replay_gap = _size_pin_cone(name,grasp_uncertainties[name][0],grasp_bounds,missing,minimum_distance_m)
+            cones[name] = cone
+            if name not in (grasp_pin_stations_m or {}):
+                continue
+            station = grasp_pin_stations_m[name]
             check = _pin_station_tolerances(cone,*station)
+            views = [check]
             if name in (grasp_pin_span_tolerances_m or {}):
                 check["manufacturing_span"] = _manufacturing_span(cone,*station,grasp_pin_span_tolerances_m[name],check)
+                views.append(check["manufacturing_span"])
+            for view in views:
+                angle = view["worst_case_half_angle_upper_rad"]
+                gap = replay_gap(angle) if replay_gap is not None and angle is not None else None
+                clearance = max(0.,gap) if gap is not None else None
+                view.update(signed_projected_gap_lower_m=gap,clearance_lower_m=clearance,
+                            clearance_headroom_m=clearance-minimum_distance_m if clearance is not None else None)
             cone["pin_stations"] = check
+        report["grasp_axis_cone_sizing"] = cones
     return report

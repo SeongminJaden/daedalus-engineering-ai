@@ -797,3 +797,20 @@ def test_uniform_commands_cover_one_turn_without_duplicate_endpoint():
     for invalid in (-.25, 1., float("nan")):
         with pytest.raises(ValueError, match="origin"):
             commands(invalid)
+
+
+def test_registered_majority_edges_and_equivalent_roller_poses():
+    from scripts.locate_roller_majorities import boundaries, distinct_poses
+
+    # A majority straddling 0 degrees uses unwrapped endpoints.
+    result = boundaries(lambda d: .5 + .02 - abs(d), 0.)
+    assert result["entry"]["lo_deg"] <= -.02 <= result["entry"]["hi_deg"]
+    assert result["exit"]["lo_deg"] <= .02 <= result["exit"]["hi_deg"]
+    assert result["width_deg"] == pytest.approx(.04, abs=4e-7)
+    with pytest.raises(ValueError, match="anchor"):
+        boundaries(lambda d: .5, 0.)
+    with pytest.raises(ValueError, match="within"):
+        boundaries(lambda d: .6, 0.)
+    def case(center, command, offset):
+        return dict(center=center, command_deg=command, offsets_deg=[offset]*3)
+    assert distinct_poses([case(7, 247, .5), case(10, 247, .5), case(10, 248, -.5)]) == 2
