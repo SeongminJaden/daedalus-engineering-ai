@@ -8585,3 +8585,25 @@ moves and fixed joint output ratings.
 
 The refreshed WEB dashboard showed 13 New reports with no replies.
 The balance remained 43 credits and no new job was submitted.
+
+### 2026-12-14 · Elbow shaft demand with three reductions
+
+With a 20.6 kg workpiece and a 0.5 kg tool, the 76 × 43 × 3.6 mm
+forearm required 122.314609 N·m of elbow torque when starting at
++4 rad/s² from full extension. For the 50:1 example, driving efficiency
+0.9 gives 2.718102 N·m at the shaft. A 0.0005 kg·m² rotor contributes
+0.100000 N·m. Applying the 1.1 multiplier yields 3.099913 N·m.
+The highest shaft speed occurs separately at −2 rad/s elbow speed.
+
+| Reduction | Minimum shaft rating (N·m) | Peak speed magnitude (rpm) |
+| --- | ---: | ---: |
+| 40:1 | 3.825391 | 764 |
+| 50:1 | 3.099913 | 955 |
+| 60:1 | 2.623594 | 1146 |
+
+The nine-pose comparison assumes 0.8 backdriving efficiency and a 0.85
+holding factor. The shaft requirements use illustrative inputs. Motor
+torque curves and thermal duty require separate checks.
+
+The refreshed WEB dashboard showed 13 New reports without replies and
+43 credits. No additional job was submitted.

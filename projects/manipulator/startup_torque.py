@@ -211,6 +211,60 @@ def _single_limit_upgrade(requirements, current):
                 feasible_ratios=[ratio for ratio, needed in requirements.items() if needed <= chosen])
 
 
+def _motor_point(output, alpha, speed, ratio, rotor, inertia, transfer):
+    driving, backdriving, holding = transfer or (1.,1.,1.)
+    direction = speed if speed else alpha
+    factor = 1.
+    transmitted = output
+    if direction == 0:
+        mode, factor = "holding", holding
+    elif output == 0:
+        mode = "zero_output"
+    elif (output > 0) == (direction > 0):
+        mode, factor = "motoring", driving
+    else:
+        mode, transmitted = "backdriving", output*backdriving
+    total = motor_torque_nm(DriveDemand(transmitted, speed, alpha, inertia), ratio, rotor, efficiency=factor)
+    if not math.isfinite(total):
+        raise ValueError("Motor ratio evaluation produced nonfinite torque")
+    reading = dict(acceleration_rad_s2=float(alpha), output_nm=float(output),
+                   load_at_motor_nm=float(transmitted/(ratio*factor)), rotor_nm=float(rotor*ratio*alpha),
+                   motor_nm=total)
+    if transfer is not None:
+        reading["transfer_mode"] = mode
+    return reading
+
+
+def _common_motor_peaks(rows, joint, speeds, accelerations, ratios, rotor, reserve, transfer):
+    # The driven axis has zero centripetal torque about its own rotation axis.
+    # At nonzero speed only its sign changes the transfer mode.
+    speed_sites = sorted(set(speeds) | ({0.} if speeds[0] <= 0 <= speeds[1] else set()))
+    alpha_sites = sorted(set(accelerations) | ({0.} if accelerations[0] <= 0 <= accelerations[1] else set()))
+    candidates = []
+    for ratio in sorted(ratios):
+        peak = -1.
+        witness = None
+        for pose, name, gravity, velocity, inertia, _ in rows:
+            if name != joint:
+                continue
+            for speed in speed_sites:
+                for alpha in alpha_sites:
+                    output = float(gravity + velocity*Fraction(speed)**2 + inertia*Fraction(alpha))
+                    point = _motor_point(output, alpha, speed, ratio, rotor, float(inertia), transfer)
+                    if abs(point["motor_nm"]) > peak:
+                        peak = abs(point["motor_nm"])
+                        witness = dict(pose=pose, joint_speed_rad_s=float(speed),
+                                       shaft_speed_rad_s=float(ratio*speed), **point)
+        top_speed = max(abs(v) for v in speed_sites)
+        candidates.append(dict(ratio=ratio, peak_motor_nm=peak, minimum_motor_rating_nm=minimum_holding_rating(peak,reserve),
+                               torque_witness=witness, peak_speed_magnitude_rad_s=float(ratio*top_speed),
+                               peak_speed_joint_speeds_rad_s=[float(v) for v in speed_sites if abs(v)==top_speed]))
+    return dict(joint=joint, rotor_inertia_kg_m2=rotor, reserve_fraction=reserve,
+                speed_range_rad_s=list(speeds),acceleration_range_rad_s2=list(accelerations),
+                transmission=dict(zip(("driving_efficiency","backdriving_efficiency","holding_torque_factor"),
+                                      transfer or (1.,1.,1.),strict=True)),candidates=candidates)
+
+
 def _startup_motor_ratios(gravity, inertia, accelerations, ratios, rotor, reserve, rating=None, speed=None, transfer=None):
     rows = []
     for ratio in sorted(ratios):
@@ -220,27 +274,7 @@ def _startup_motor_ratios(gravity, inertia, accelerations, ratios, rotor, reserv
             sites.append(0.)
         for alpha in sites:
             output = gravity + inertia*alpha
-            factor = 1.
-            transmitted = output
-            if transfer is not None:
-                driving, backdriving, holding = transfer
-                if alpha == 0:
-                    mode, factor = "holding", holding
-                elif output == 0:
-                    mode = "zero_output"
-                elif (output > 0) == (alpha > 0):
-                    mode, factor = "motoring", driving
-                else:
-                    mode, transmitted = "backdriving", output*backdriving
-            demand = DriveDemand(transmitted, 0., alpha, inertia)
-            total = motor_torque_nm(demand, ratio, rotor, efficiency=factor)
-            if not math.isfinite(total):
-                raise ValueError("Motor ratio evaluation produced nonfinite torque")
-            reading = dict(acceleration_rad_s2=float(alpha), output_nm=float(output),
-                           load_at_motor_nm=float(transmitted/(ratio*factor)), rotor_nm=float(rotor*ratio*alpha),
-                           motor_nm=total)
-            if transfer is not None:
-                reading["transfer_mode"] = mode
+            reading = _motor_point(output, alpha, 0., ratio, rotor, inertia, transfer)
             endpoints.append(reading)
         peak = max(abs(e["motor_nm"]) for e in endpoints)
         row = dict(ratio=ratio, endpoints=[e for e in endpoints if e["acceleration_rad_s2"] in accelerations],
@@ -571,6 +605,9 @@ def startup_torque(pose_rad, joint, acceleration_rad_s2, *, payload_kg=0., paylo
             moving = _common_acceleration(acceleration_rows, speed_span, span, rating_reserve, include_speed=True)
             result["common_motion_acceleration_interval"] = dict(moving, speed_range_rad_s=speed_span.tolist())
             result["common_motion_speed_interval"] = _common_speed(acceleration_rows, span, speed_span, rating_reserve)
+            if motor_ratios is not None:
+                result["common_motion_motor_sizing"] = _common_motor_peaks(
+                    acceleration_rows,joint,speed_span,span,motor_ratios,rotor_inertia_kg_m2,rating_reserve,transmission)
             intervals = {pose:rectangle["payload_interval"] for pose,rectangle in rectangles.items()}
             result["common_pose_payload_interval"] = _common_pose_capacity(intervals, payload_kg)
             result["common_pose_output_rating_sizing"] = _common_output_ratings(rectangles, names, ratings)

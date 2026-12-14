@@ -872,3 +872,36 @@ def test_nine_pose_workpiece_speed_capacity(wrist,ceiling,pose,passes):
     for v,ok in ((speed,True),(math.nextafter(speed,math.inf),False)):
         result = startup_torque(run["sampled_poses_rad"][pose],"j3_elbow",4,output_speed_rad_s=-v,**kwargs)
         assert result["candidate"]["output_motion"]["all_output_ratings_pass"] is ok
+
+
+def test_motor_rectangle_distinguishes_signed_speed_holding_and_rotor():
+    from fractions import Fraction as F
+    from projects.manipulator.startup_torque import _common_motor_peaks
+    rows = [("a","elbow",F(10),F(0),F(2),F(100))]
+    def case(speeds,alphas,holding=.85):
+        return _common_motor_peaks(rows,"elbow",speeds,alphas,[2.],.1,0.,(.8,.5,holding))["candidates"][0]
+    driving = case((1.,2.),(1.,1.))
+    braking = case((-2.,-1.),(1.,1.))
+    assert driving["peak_motor_nm"] == pytest.approx(12/(2*.8)+.2)
+    assert braking["peak_motor_nm"] == pytest.approx(12*.5/2+.2)
+    assert braking["torque_witness"]["transfer_mode"] == "backdriving"
+    blocked = case((-2.,1.),(-1.,1.),holding=.2)
+    assert blocked["peak_motor_nm"] == 25.
+    assert blocked["torque_witness"]["transfer_mode"] == "holding"
+    assert blocked["torque_witness"]["joint_speed_rad_s"] == blocked["torque_witness"]["acceleration_rad_s2"] == 0.
+
+
+def test_nine_pose_elbow_ratio_tradeoff_with_separate_point_loads():
+    run = startup_torque([0,.5,-1,.2,.5,.3],"j3_elbow",4.,payload_kg=20.6,payload_com_m=(.08,.04,.02),
+                         tool_mass_kg=.5,tool_com_m=(.051,0,0),section_overrides={"forearm":Section(.076,.043,.0036)},
+                         acceleration_range_rad_s2=(-4,4),speed_range_rad_s=(-2,1),rating_reserve=1/11,
+                         limits_nm=[10,190,135,15,69,15],additional_poses={"extended":[0]*6,"folded":[0,.7,-1.4,0,.7,0]},
+                         interior_samples=3,motor_ratios=[40.,60.],rotor_inertia_kg_m2=.0005,transmission=(.9,.8,.85))
+    for row in run["candidate"]["common_motion_motor_sizing"]["candidates"]:
+        ratio = row["ratio"]
+        actual = 122.31460937667758/(ratio*.9)+.0005*ratio*4
+        assert row["peak_motor_nm"] == pytest.approx(actual)
+        assert row["minimum_motor_rating_nm"] == pytest.approx(actual*1.1)
+        assert row["peak_speed_magnitude_rad_s"] == 2*ratio
+        assert row["peak_speed_joint_speeds_rad_s"] == [-2.]
+        assert row["torque_witness"]["pose"] == "extended"

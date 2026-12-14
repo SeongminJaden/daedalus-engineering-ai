@@ -5582,3 +5582,38 @@ For the second row change only the ratings to
 pitch. The torque model includes the two separate point loads and a
 1/11 rating reserve. The reported speeds are joint-output torque limits
 for the sampled configurations. Motor speed ratings require separate data.
+
+#### Compare elbow motor torque and shaft speed
+
+Add the following options to the nine-pose 69 N·m wrist run (elbow
+speeds −2 to +1 rad/s and accelerations ±4 rad/s²):
+
+```sh
+--motor-ratios 40 60 --rotor-inertia-kg-m2 .0005 --startup-transmission .9 .8 .85
+```
+
+The illustrative efficiencies are 0.90 driving and 0.80 backdriving,
+with a separately specified blocked torque factor of 0.85. Read
+`candidate.common_motion_motor_sizing.candidates`:
+
+| Reduction | Peak shaft torque | Rotor contribution at peak | Required shaft rating at 1/11 reserve | Peak shaft speed magnitude |
+| ---: | ---: | ---: | ---: | ---: |
+| 40:1 | 3.477628 N·m | +0.080 N·m | 3.825391 N·m | 80 rad/s |
+| 60:1 | 2.385085 N·m | +0.120 N·m | 2.623594 N·m | 120 rad/s |
+
+At full extension and +4 rad/s², the elbow requires +122.314609 N·m.
+Driving transfer at 60:1 requires 122.314609/(60 × 0.9) N·m at the
+shaft, plus rotor inertia times shaft acceleration. This peak occurs
+both at incipient positive motion and at positive speed. Maximum shaft
+speed occurs at −2 rad/s elbow speed. The two peaks can occur separately.
+
+For this single moving axis the centripetal force produces zero moment
+around its own axis. At each sampled pose its output torque is affine
+in acceleration. Within each nonzero speed direction the transmission
+torque increases monotonically with signed output torque, including
+when power reverses. The calculation checks both acceleration ends,
+both speed directions present, and standstill when included. At zero
+speed it uses incipient motion in the acceleration direction or the
+blocked factor when acceleration is also zero. These figures size shaft
+demand. Checking a candidate motor requires its torque–speed curve and
+applicable duty rating.
