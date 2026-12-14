@@ -6780,3 +6780,36 @@ for the signed lower-bound margin and `sampled_shortfall_witness` for
 an observed pair and its guarded upper distance. Positive required
 distances accept equality to the guarded lower bound. A zero-distance
 requirement retains the strict non-contact gate.
+
+#### Check a gripped workpiece against forearm stock
+
+In the preceding profile study, replace the base-column pair with
+`--layout-attachment-interference-pair workpiece forearm`. Use
+`--minimum-layout-separation-m .156`, the same tracking bounds and 200
+intervals on extended-to-folded. The offset-grip layout represents the
+workpiece by an 80 mm cube centered at (10, 61, 0) mm in the tool frame.
+
+| Workpiece to forearm, 86 × 48 × 4.5 mm stock | Distance (mm) |
+| --- | ---: |
+| Minimum sampled projection gap, at the folded endpoint | 157.574414 |
+| Continuous lower distance at nominal joint angles | 157.097842 |
+| Continuous lower distance under tracking errors | 156.408115 |
+
+The 156 mm target has 0.408115 mm modeled headroom. A 157 mm target
+leaves the tracking-aware result inconclusive. A 165 mm target fails
+at a nominal sample where two feasible points are 157.574414 mm apart.
+The three wrist
+joints contribute 0.689728 mm of tracking allowance. Earlier joints
+move the workpiece and forearm together. The calculation places the
+workpiece using its declared box center and side lengths. Every corner
+is transformed through the actual tool frame when bounding its relative
+radius. The workpiece load center remains a separate dynamics input.
+
+Attachment names refer to the boxes declared in each evaluated layout.
+Results label the attachment as `attachment:workpiece` to distinguish it
+from an arm link. The flange and a rigid attachment
+share all six joints, so their relative geometry is constant.
+The pair may also be used with sampled-only screening or nominal
+continuous screening. The collision model uses the declared outer boxes.
+Gripper compliance, object slip and uncertainty in the grasp pose
+require additional data.

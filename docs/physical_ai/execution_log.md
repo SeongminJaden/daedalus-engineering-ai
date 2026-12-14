@@ -9694,3 +9694,35 @@ plans. Adding the source profiles at centers 9 and 3 respectively
 eliminated the observed failures on this six-angle set. The dashboard
 still showed 13 New reports without replies and 43 credits. No new
 job or issue was submitted.
+
+### Attachment clearance
+
+On 2026-12-14 we applied the [attachment check](../../core/assembly/README.md#check-a-gripped-workpiece-against-forearm-stock)
+to the offset-grip tool and workpiece on the 86 × 48 × 4.5 mm forearm.
+We checked 11 pairs separately from the intentional tool-to-flange
+mounting interface. Each of the 36 moves used 200 intervals, ±0.75 mrad
+shoulder tracking and ±1 mrad elsewhere. All pairs cleared a 4 mm
+requirement under this rigid model.
+
+| Body pair | Continuous tracking-aware lower distance (mm) |
+| --- | ---: |
+| Tool / forearm | 198.015 |
+| Workpiece / forearm | 156.408 |
+| Workpiece / wrist pitch body | 50.303 |
+| Workpiece / tool flange | 5.000 (rounded) |
+
+The flange and workpiece move together. Their nominal gap is the
+workpiece center height minus its half-height and the flange half-height
+in the tool frame (61 − 40 − 16 = 5 mm). With a 5 mm requirement the
+floating-point guard leaves the check inconclusive. A 6 mm requirement
+produces a witnessed shortfall. A separate bounded least-squares solve
+over all sampled poses gave minimum distances of 198.950 mm for tool
+to forearm and 157.574 mm for workpiece to forearm. The lower bounds
+also allow for motion between samples and joint error. They exclude
+workpiece slip, gripper flexure and mounting uncertainty.
+
+WEB job 400 [phase holdout](pai-2-compression.md#phase-controls-at-previously-unused-angles)
+tested four frozen plans at 36 new angles. Retaining roller 9 or 3 in
+the corresponding plan removed the observed exceedances. No new job
+or issue was submitted. All 13 reports remained New without replies
+and 43 credits remained.

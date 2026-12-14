@@ -252,6 +252,12 @@ across 36 moves. A 45 mm requirement fails at extension, where two
 points on the boxes lie 44.628 mm apart.
 [Clearance thresholds](docs/physical_ai/execution_log.md#refined-link-clearance).
 
+**Grasped-object clearance.** The profile selector also checks
+tool-frame boxes against arm links. With the offset grip, the 80 mm
+workpiece has at least 156.40 mm of modeled separation from the
+forearm. Its nominal distance to the tool flange is only 5 mm.
+[Attachment checks across 36 moves](docs/physical_ai/execution_log.md#attachment-clearance).
+
 [Project website](https://SeongminJaden.github.io/daedalus-engineering-ai/) · [한국어 소개](KR.md) · [Physical AI development plan](docs/physical_ai/README.md)
 
 ---

@@ -529,3 +529,25 @@ def test_restoration_phase_includes_all_distinct_angles_and_matching_controls():
             assert aligned[0]["difference"] == pytest.approx(original["attempts"][0]["peak"])
         else:
             assert not aligned
+
+
+def test_phase_holdout_brackets_every_peak_without_reusing_the_selection_grid():
+    import json
+    from pathlib import Path
+    from scripts.check_restoration_phase import holdout_angles
+
+    data = Path(__file__).resolve().parents[1] / "docs/physical_ai"
+    prior = json.loads((data / "workcell-web-400-restoration-phase.json").read_text())
+    angles = holdout_angles(prior["angles_deg"])
+    assert len(angles) == len(set(angles)) == 36
+    assert all(0 <= a < 360 and a % .625 == .3125 for a in angles)
+    for peak in prior["angles_deg"]:
+        assert peak-.3125 in angles and peak+.3125 in angles
+    archive = json.loads((data / "workcell-web-400-phase-holdout.json").read_text())
+    assert archive["angles_deg"] == angles
+    assert archive["comparisons_per_case"] == 22*36*27
+    expected = {(r["limit"], r["variant"]): r["selected"] for r in prior["cases"] if r["variant"] != "prior"}
+    assert {(r["limit"], r["variant"]): r["selected"] for r in archive["cases"]} == expected
+    for row in archive["cases"]:
+        assert row["exceeded"] == len(row["failures"])
+        assert row["aligned_exceeded"] == sum(not any(r["offsets_deg"]) for r in row["failures"])

@@ -1101,6 +1101,35 @@ Run `python -m scripts.check_restoration_phase` for the
 [triplets and angle witnesses](workcell-web-400-restoration-phase.json).
 The spring model and profiles are unchanged from the full-conveyor study.
 
+#### Phase controls at previously unused angles
+
+We froze the four profile sets before evaluating new angles. The first
+24 angles start at 0.3125° and advance by 15°. Another 12 bracket the
+six earlier extrema at ±0.3125°. All 36 lie between points of the
+previous 0.625° grid. Each row covers 22 placements and 27 local phase
+triplets at each angle, or 21,384 paired calculations.
+
+| Limit (points) | Original profiles retained | Exceedances | Peak error (points) |
+| --- | --- | ---: | ---: |
+| 25 | Roller 20 | 4 | 25.530 |
+| 25 | Rollers 9 and 20 | 0 | 23.182 |
+| 21 | Revised 15-profile plan | 10 | 21.406 |
+| 21 | Revised plan plus roller 3 | 0 | 20.731 |
+
+All 14 exceedances occurred at the added bracketing angles. Center 9
+exceeded 25 points at 51.5625° and 52.1875°. Center 3 exceeded 21
+points at 172.8125° and 173.4375°. No aligned-phase case exceeded
+either limit. This comparison supports retaining both local brackets
+in a future export test. The two added-profile controls passed the
+sampled grid. The 21-point control has only 0.269 points of margin
+and the grid cannot establish the peak over a continuous turn.
+
+Run `python -m scripts.check_restoration_phase --holdout` for the
+[angles, profile lists and individual exceedances](workcell-web-400-phase-holdout.json).
+An independent numerical solution of vertical force and pitch moment
+balance reproduced the source and hybrid fractions at all four peak
+cases within 1e-8. These are static calculations on archived profiles.
+
 #### Which roller profiles reproduce the high central load?
 
 We evaluated all eight combinations of source and WEB roller profiles

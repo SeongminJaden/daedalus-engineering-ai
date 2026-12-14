@@ -1941,6 +1941,15 @@ def test_startup_outer_profile_comparison_reruns_actual_forearm_floor_geometry()
     with pytest.raises(ValueError,match="finite nonnegative distance"):
         compare_startup_profiles([0.]*6,"j3_elbow",1.,layout_profiles_m=options[:1],
             layout_interference_pairs=[("upper_arm","tool_flange")],minimum_layout_separation_m=-.01,**compare)
+    attached=compare_startup_profiles([0.]*6,"j3_elbow",1.,layout_profiles_m=options[:1],
+        layout_attachment_interference_pairs=[("point","forearm")],require_continuous_layout_separation=True,
+        minimum_layout_separation_m=1.,**compare)
+    attachment=attached["comparisons"][0]["candidates"][0]
+    assert not attachment["passes"]
+    assert attachment["geometry"]["sampled_self_interference"]["requested_pairs"]==[["attachment:point","forearm"]]
+    with pytest.raises(ValueError,match="Unknown attachment"):
+        compare_startup_profiles([0.]*6,"j3_elbow",1.,layout_profiles_m=options[:1],
+            layout_attachment_interference_pairs=[("unknown","forearm")],**compare)
     with pytest.raises(ValueError,match="nonadjacent"):
         compare_startup_profiles([0.]*6,"j3_elbow",1.,layout_profiles_m=options[:1],
                                  layout_interference_pairs=[("upper_arm","forearm")],**base)
@@ -2175,3 +2184,37 @@ def test_point_direction_projects_whole_boxes_and_never_uses_pair_distance_as_lo
     witness=_point_pair_witness(a,touching)
     assert witness["point_distance_m"]==0.
     assert _support_gap_witness(a,touching,witness,box_projection_margin(*a,*touching))["projection_source"]=="sat"
+
+def test_attachment_stock_distance_and_chords_use_offset_and_shared_tip_motion():
+    import numpy as np
+    from itertools import product
+    from core.assembly import forward_kinematics
+    from projects.manipulator.stock_interference import sampled_self_interference
+    arm=build_arm()
+    q=np.array([.4,.1,-.8,.6,.5,.3])
+    layout=dict(accepted_poses=["a","b"],endpoint_ik=dict(poses={p:dict(solution_angles_rad=q) for p in ("a","b")}))
+    size=np.array([.08,.08,.08])
+    def screen(center,link,errors):
+        boxes={"piece":dict(center_tool_m=center,size_tool_m=size)}
+        r=sampled_self_interference(arm,layout,[("a","b",1)],[("attachment:piece",link)],
+                                    attachment_boxes=boxes,tracking_errors=errors,minimum_distance_m=.001)
+        return r["tracking_separation"]
+    tip=arm.tip_link()
+    width=tip.genome.section.outer_width_m
+    fixed=screen([-(tip.length_m/2+arm.tool_offset_m),0.,.2],tip.name,[1.]*6)
+    bound=fixed["governing"]
+    assert fixed["status"]=="bounded_clear"
+    assert bound["tracking_displacement_bound_m"]==0. and bound["relative_joint_errors"]=={}
+    assert bound["lower_distance_m"]==pytest.approx(.2-.04-width/2,abs=1e-12)
+    center=np.array([.01,.061,0.])
+    errors=np.array([.01,.02,.03,.04,.05,.06])
+    bound=screen(center,"forearm",errors)["governing"]
+    assert set(bound["relative_joint_errors"])=={"j4_wrist_roll","j5_wrist_pitch","j6_tool_roll"}
+    corners=center+size/2*np.array(list(product((-1.,1.),repeat=3)))
+    def points(q):
+        p=forward_kinematics(arm,q)
+        f=np.linalg.inv(p.link_transforms["forearm"])@p.tool
+        return corners@f[:3,:3].T+f[:3,3]
+    ref=points(q)
+    for signs in product((-1,1),repeat=6):
+        assert np.max(np.linalg.norm(points(q+errors*signs)-ref,axis=1))<=bound["tracking_displacement_bound_m"]

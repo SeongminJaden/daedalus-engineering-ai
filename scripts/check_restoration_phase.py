@@ -1,4 +1,5 @@
 """Test frozen restoration plans at archived peak angles with independent local phases."""
+import argparse
 import json
 from pathlib import Path
 
@@ -13,12 +14,21 @@ def witnesses(plans):
                    for row in [*plan["attempts"], plan["prior_validation"], plan["validation"]]})
 
 
-def measure(data):
+def holdout_angles(peaks):
+    """Sample one new position per 15° sector and bracket each known peak."""
+    uniform = {15*i+.3125 for i in range(24)}
+    neighbors = {(p+d) % 360 for p in peaks for d in (-.3125, .3125)}
+    return sorted(uniform | neighbors)
+
+
+def measure(data, *, holdout=False):
     def read(name):
         return json.loads((data / f"workcell-web-400-{name}.json").read_text())
 
     plans = read("refined-limits")["plans"]
     angles = witnesses(plans)
+    if holdout:
+        angles = holdout_angles(angles)
     hulls, record = read("roller-hulls"), read("restoration-costs")
     axes = np.asarray(read("roller-width")["axes_xy_m"])
     offsets = read("stiffness")["offsets_deg"]
@@ -34,6 +44,8 @@ def measure(data):
         extra = {.25: 9, .21: 3}[p["limit"]]
         cases.append(dict(limit=p["limit"], variant="center_control", selected=sorted([*p["selected"], extra]),
                           exceeded=0, aligned_exceeded=0, failures=[]))
+    if holdout:
+        cases = [case for case in cases if case["variant"] != "prior"]
     for i in range(1, len(axes)-1):
         group = slice(i-1, i+2)
         ids = (i-1, i, i+1)
@@ -63,4 +75,7 @@ def measure(data):
 
 
 if __name__ == "__main__":
-    print(json.dumps(measure(Path("docs/physical_ai")), indent=2, allow_nan=False))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--holdout", action="store_true", help="Replay revised and center-control plans at new angles")
+    report = measure(Path("docs/physical_ai"), holdout=parser.parse_args().holdout)
+    print(json.dumps(report, indent=2, allow_nan=False))

@@ -64,7 +64,7 @@ def _support_gap_witness(box_a,box_b,points,sat):
                 axis_world=axis.tolist(),roundoff_guard_m=2*guard,**points)
 
 
-def _relative_radii(arm,halves,pairs):
+def _relative_radii(arm,bodies,pairs):
     joints = arm.ordered_joints()
     if len(joints)!=6 or any(j.type.value!="revolute" for j in joints) or any(
             b.parent!=a.child for a,b in zip(joints,joints[1:])):
@@ -72,25 +72,33 @@ def _relative_radii(arm,halves,pairs):
     indices = {joint.child:i for i,joint in enumerate(joints)}
     result = {}
     for pair in pairs:
-        proximal,distal = sorted(pair,key=indices.get)
-        x,y,z = halves[distal]
-        corners = np.array(list(product((0.,2*x),(-y,y),(-z,z))))
-        radii = joint_corner_radii(arm,[("link",distal,distal,corners)])
-        # Every joint up to and including the proximal link applies the same
-        # rigid motion to both boxes. Working in that link frame cancels it.
-        result[pair] = [(i,joints[i].name,radii[i]) for i in range(indices[proximal]+1,indices[distal]+1)]
+        def last_joint(body):
+            frame = bodies[body][0]
+            return indices[frame] if frame is not None else len(joints)-1
+        proximal,distal = sorted(pair,key=last_joint)
+        frame,center,half = bodies[distal]
+        corners = center+np.array(list(product((-1.,1.),repeat=3)))*half
+        radii = joint_corner_radii(arm,[("body",distal,frame,corners)])
+        # Motion through the proximal frame cancels. A tool attachment and
+        # the tip link share even the last joint, giving zero relative motion.
+        result[pair] = [(i,joints[i].name,radii[i]) for i in range(last_joint(proximal)+1,last_joint(distal)+1)]
     return result
 
 
-def sampled_self_interference(arm,layout,segments,pairs,*,continuous=False,tracking_errors=None,minimum_distance_m=None):
+def sampled_self_interference(arm,layout,segments,pairs,*,continuous=False,tracking_errors=None,minimum_distance_m=None,attachment_boxes=None):
     continuous = continuous or tracking_errors is not None
     pairs = [tuple(pair) for pair in pairs]
-    halves = {}
+    bodies = {}
     for name in {n for pair in pairs for n in pair}:
-        link = arm.link(name)
-        section = link.genome.section
-        halves[name] = np.array((link.length_m,section.outer_height_m,section.outer_width_m))/2
-    relative = _relative_radii(arm,halves,pairs) if continuous else {}
+        if name.startswith("attachment:"):
+            geometry = (attachment_boxes or {})[name.removeprefix("attachment:")]
+            bodies[name] = (None,np.asarray(geometry["center_tool_m"]),np.asarray(geometry["size_tool_m"])/2)
+        else:
+            link = arm.link(name)
+            section = link.genome.section
+            half = np.array((link.length_m,section.outer_height_m,section.outer_width_m))/2
+            bodies[name] = (name,np.array((half[0],0.,0.)),half)
+    relative = _relative_radii(arm,bodies,pairs) if continuous else {}
     bounds,tracking_bounds = [],[]
     allowances = {}
     if tracking_errors is not None:
@@ -114,10 +122,9 @@ def sampled_self_interference(arm,layout,segments,pairs,*,continuous=False,track
         for index,fraction,q in joint_segment_samples(a,b,intervals):
             pose = forward_kinematics(arm,q)
             boxes = {}
-            for name,half in halves.items():
-                frame = pose.link_transforms[name]
-                center = frame[:3,3]+frame[:3,0]*half[0]
-                boxes[name] = (center,frame[:3,:3],half)
+            for name,(frame_name,offset,half) in bodies.items():
+                frame = pose.tool if frame_name is None else pose.link_transforms[frame_name]
+                boxes[name] = (frame[:3,3]+frame[:3,:3]@offset,frame[:3,:3],half)
             for left,right in pairs:
                 r = box_projection_margin(*boxes[left],*boxes[right])
                 pair = (left,right)

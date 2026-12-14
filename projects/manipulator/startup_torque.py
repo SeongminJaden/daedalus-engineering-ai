@@ -1679,7 +1679,7 @@ def startup_torque(pose_rad, joint, acceleration_rad_s2, *, payload_kg=0., paylo
 
 
 def compare_startup_profiles(pose_rad,joint,acceleration_rad_s2,*,layout_profiles_m,layout_clearance_segments=None,
-                             require_continuous_layout_clearance=False,layout_tracking_error_rad=None,size_layout_tracking_error_scale=False,scale_layout_tracking_joints=None,check_layout_tracking_travel=False,layout_interference_pairs=None,require_continuous_layout_separation=False,require_tracking_layout_separation=False,minimum_layout_separation_m=None,**kwargs):
+                             require_continuous_layout_clearance=False,layout_tracking_error_rad=None,size_layout_tracking_error_scale=False,scale_layout_tracking_joints=None,check_layout_tracking_travel=False,layout_interference_pairs=None,require_continuous_layout_separation=False,require_tracking_layout_separation=False,minimum_layout_separation_m=None,layout_attachment_interference_pairs=None,**kwargs):
     """Compare outside profiles at independently recovered endpoints for each layout and length."""
     if (not layout_profiles_m or not kwargs.get("layout_startup_torque") or not kwargs.get("attachment_layout_loads")
             or not kwargs.get("floor_aware_endpoint_ik") or kwargs.get("mount_lift_reach_m") is None):
@@ -1699,8 +1699,8 @@ def compare_startup_profiles(pose_rad,joint,acceleration_rad_s2,*,layout_profile
         raise ValueError("Minimum separation needs a finite nonnegative distance and a continuous nominal or tracking separation check")
     if require_tracking_layout_separation and layout_tracking_error_rad is None:
         raise ValueError("Tracking-aware link separation requires six joint error bounds")
-    if (require_continuous_layout_separation or require_tracking_layout_separation) and not layout_interference_pairs:
-        raise ValueError("Continuous link separation requires named nonadjacent link pairs")
+    if (require_continuous_layout_separation or require_tracking_layout_separation) and not (layout_interference_pairs or layout_attachment_interference_pairs):
+        raise ValueError("Continuous separation requires named link or attachment-to-link pairs")
     if layout_interference_pairs is not None:
         if not segments or not layout_interference_pairs:
             raise ValueError("Link interference checks require named segments and nonadjacent link pairs")
@@ -1714,6 +1714,21 @@ def compare_startup_profiles(pose_rad,joint,acceleration_rad_s2,*,layout_profile
                 raise ValueError("Select distinct, known nonadjacent link pairs without repetitions")
             seen.add(key)
             pairs.append((left,right))
+    if layout_attachment_interference_pairs is not None:
+        if not segments or not layout_attachment_interference_pairs:
+            raise ValueError("Attachment separation requires named segments and attachment-to-link pairs")
+        names = {link.name for link in build_arm().links}
+        layouts = kwargs.get("attachment_layouts") or {}
+        for attachment,link in layout_attachment_interference_pairs:
+            if not isinstance(attachment,str) or not attachment or link not in names:
+                raise ValueError("Supply an attachment name and a known link for each attachment-to-link pair")
+            pair = ("attachment:"+attachment,link)
+            if pair in pairs:
+                raise ValueError("Duplicate attachment-to-link pair")
+            for layout in kwargs["attachment_layout_loads"]:
+                if layout not in layouts or attachment not in _attachment_geometry(layouts[layout])[0]:
+                    raise ValueError(f"Unknown attachment {attachment!r} in layout {layout!r}")
+            pairs.append(pair)
     if scale_layout_tracking_joints is not None:
         names = [joint.name for joint in build_arm().actuated_joints()]
         if (not isinstance(scale_layout_tracking_joints,(tuple,list)) or not scale_layout_tracking_joints or
@@ -1801,7 +1816,7 @@ def compare_startup_profiles(pose_rad,joint,acceleration_rad_s2,*,layout_profile
                         from .stock_interference import sampled_self_interference
                         interference = sampled_self_interference(design,layout,segments,pairs,continuous=require_continuous_layout_separation,
                             tracking_errors=layout_tracking_error_rad if require_tracking_layout_separation else None,
-                            minimum_distance_m=minimum_layout_separation_m)
+                            minimum_distance_m=minimum_layout_separation_m,attachment_boxes=layout["boxes"])
                         geometry["sampled_self_interference"] = interference
                         if require_tracking_layout_separation:
                             status = interference["tracking_separation"]["status"]
@@ -1843,6 +1858,8 @@ if __name__ == "__main__":
     parser.add_argument("--minimum-layout-separation-m",type=float,help="Required minimum distance between each continuously checked link-box pair in metres")
     parser.add_argument("--require-tracking-layout-separation",action="store_true",help="Require continuous separation of the named link pairs under the full tracking error bounds")
     parser.add_argument("--require-continuous-layout-separation",action="store_true",help="Bound relative motion of the requested link boxes between segment samples")
+    parser.add_argument("--layout-attachment-interference-pair",nargs=2,action="append",metavar=("ATTACHMENT","LINK"),
+                        help="Check the named tool-frame attachment envelope against a link envelope")
     parser.add_argument("--layout-interference-pair",nargs=2,action="append",metavar=("LINK_A","LINK_B"),
                         help="Require sampled separation between these nonadjacent link outer boxes")
     parser.add_argument("--check-layout-tracking-travel",action="store_true",help="Check the full requested tracking error against each joint travel limit throughout the named segments")
@@ -1927,14 +1944,14 @@ if __name__ == "__main__":
         layouts = _load_json_mapping(args.attachment_layouts)
         layout_loads = _load_json_mapping(args.attachment_layout_loads)
         from functools import partial
-        if (args.layout_clearance_segment or args.require_continuous_layout_clearance or args.layout_tracking_error_rad or args.size_layout_tracking_error_scale or args.scale_layout_tracking_joints or args.check_layout_tracking_travel or args.layout_interference_pair or args.require_continuous_layout_separation or args.require_tracking_layout_separation or args.minimum_layout_separation_m is not None) and not args.layout_profile_m:
+        if (args.layout_clearance_segment or args.require_continuous_layout_clearance or args.layout_tracking_error_rad or args.size_layout_tracking_error_scale or args.scale_layout_tracking_joints or args.check_layout_tracking_travel or args.layout_interference_pair or args.require_continuous_layout_separation or args.require_tracking_layout_separation or args.minimum_layout_separation_m is not None or args.layout_attachment_interference_pair) and not args.layout_profile_m:
             raise ValueError("Inter-pose clearance segments require a layout profile comparison")
         evaluate = partial(compare_startup_profiles,layout_profiles_m=args.layout_profile_m,
                            layout_clearance_segments=args.layout_clearance_segment,require_continuous_layout_clearance=args.require_continuous_layout_clearance,
                            layout_tracking_error_rad=args.layout_tracking_error_rad,size_layout_tracking_error_scale=args.size_layout_tracking_error_scale,
                            scale_layout_tracking_joints=args.scale_layout_tracking_joints,check_layout_tracking_travel=args.check_layout_tracking_travel,layout_interference_pairs=args.layout_interference_pair,require_continuous_layout_separation=args.require_continuous_layout_separation,
                            require_tracking_layout_separation=args.require_tracking_layout_separation,
-                           minimum_layout_separation_m=args.minimum_layout_separation_m) if args.layout_profile_m else startup_torque
+                           minimum_layout_separation_m=args.minimum_layout_separation_m,layout_attachment_interference_pairs=args.layout_attachment_interference_pair) if args.layout_profile_m else startup_torque
         print(json.dumps(evaluate(args.pose_rad, args.joint, args.acceleration_rad_s2,
                          payload_kg=args.payload_kg, payload_com_m=args.payload_com_m, tool_mass_kg=args.tool_mass_kg, tool_com_m=args.tool_com_m, ratio=args.ratio,
                          additional_poses=load_waypoints(args.additional_poses) if args.additional_poses else None, interior_samples=args.interior_samples, gravity_structure=args.gravity_structure,
