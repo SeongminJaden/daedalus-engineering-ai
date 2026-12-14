@@ -7324,3 +7324,30 @@ alone exhausts the cone, `fixed_only_replay` shows the result with a
 zero adjustable radius. A positive radius that would round to zero has
 status `rounded_to_zero` and is marked unusable. Stock selection uses
 the supplied radii until the drawing is explicitly revised.
+
+#### Qualify stock against an explicitly revised drawing
+
+Add `--apply-layout-grasp-pin-drawing workpiece a-only` to the preceding
+1 µm increment example to select stock with the rounded A radius and
+the original B radius. Use `b-only` to revise B alone or `both` to
+apply the two radii from the proportional drawing. Each attachment
+requires its own explicit strategy and drawing increment. Supplying
+a strategy enables pin-station qualification. Other declared station
+pairs continue to use their original drawing inputs.
+
+The 102.262 ± 0.010 mm study below uses the workpiece's 1 µm clearance
+reserve and the shortest manufactured span. The original 0.150 and
+0.210 mm radii fail the 4.001 mm requirement. Each explicit alternative
+qualifies the 86 × 48 × 4.5 mm profile.
+
+| Strategy | Applied A radius (mm) | Applied B radius (mm) | Headroom above 4.001 mm (µm) |
+| --- | ---: | ---: | ---: |
+| a-only | 0.149 | 0.210 | +0.391846 |
+| b-only | 0.150 | 0.209 | +0.391846 |
+| both | 0.149 | 0.209 | +1.780795 |
+
+Read `selected.applied_pin_drawings` for the dimensions associated
+with the chosen stock, and `geometry.pin_station_qualification` for
+the original verdict and the replay used in selection. A missing or
+unusable drawing leaves the candidate ineligible. Without the apply
+option, rounded radii remain recommendations.

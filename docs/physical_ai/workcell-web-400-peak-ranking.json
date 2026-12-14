@@ -1,0 +1,939 @@
+{
+  "job": 400,
+  "center": 7,
+  "baseline": {
+    "travel_mm": 1.4,
+    "stiffness_ratios": [
+      1.1,
+      1.1110000000000002,
+      1.1
+    ],
+    "offsets_deg": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "results": [
+    {
+      "bias": 0.01,
+      "windows": [
+        {
+          "anchor_deg": 247.5,
+          "coarse_peak_share": 0.5023741196212541,
+          "peak_deg": 247.4832,
+          "peak_share": 0.5023778015570346,
+          "width_deg": 0.243564453124975
+        },
+        {
+          "anchor_deg": 292.5,
+          "coarse_peak_share": 0.5022208617938455,
+          "peak_deg": 292.47168000000005,
+          "peak_share": 0.5022223347679394,
+          "width_deg": 0.23525390624999432
+        }
+      ],
+      "coarse_difference": -0.00015325782740860383,
+      "peak_difference": -0.0001554667890951711,
+      "width_difference_deg": -0.008310546874980673
+    },
+    {
+      "bias": 0.011,
+      "windows": [
+        {
+          "anchor_deg": 247.5,
+          "coarse_peak_share": 0.5023865615252668,
+          "peak_deg": 247.48284,
+          "peak_share": 0.5023873715246341,
+          "width_deg": 0.2434277343750324
+        },
+        {
+          "anchor_deg": 292.5,
+          "coarse_peak_share": 0.5022337289668013,
+          "peak_deg": 292.47132000000005,
+          "peak_share": 0.5022371719381891,
+          "width_deg": 0.23604675292969546
+        }
+      ],
+      "coarse_difference": -0.00015283255846554322,
+      "peak_difference": -0.00015019958644502118,
+      "width_difference_deg": -0.007380981445336943
+    },
+    {
+      "bias": 0.012,
+      "windows": [
+        {
+          "anchor_deg": 247.5,
+          "coarse_peak_share": 0.5023944009813924,
+          "peak_deg": 247.48248,
+          "peak_share": 0.5023972728047871,
+          "width_deg": 0.24332061767582047
+        },
+        {
+          "anchor_deg": 292.5,
+          "coarse_peak_share": 0.5022521194908601,
+          "peak_deg": 292.47096,
+          "peak_share": 0.5022523404172142,
+          "width_deg": 0.2368695068360296
+        }
+      ],
+      "coarse_difference": -0.00014228149053230332,
+      "peak_difference": -0.0001449323875728492,
+      "width_difference_deg": -0.006451110839790886
+    },
+    {
+      "bias": 0.013,
+      "windows": [
+        {
+          "anchor_deg": 247.5,
+          "coarse_peak_share": 0.5024039997150231,
+          "peak_deg": 247.48212000000004,
+          "peak_share": 0.5024075054156079,
+          "width_deg": 0.2432440185546767
+        },
+        {
+          "anchor_deg": 292.5,
+          "coarse_peak_share": 0.5022654468112517,
+          "peak_deg": 292.4706,
+          "peak_share": 0.5022678402163403,
+          "width_deg": 0.23772277832031818
+        }
+      ],
+      "coarse_difference": -0.00013855290377140506,
+      "peak_difference": -0.00013966519926755794,
+      "width_difference_deg": -0.005521240234358515
+    },
+    {
+      "bias": 0.014,
+      "windows": [
+        {
+          "anchor_deg": 247.5,
+          "coarse_peak_share": 0.5024165229821232,
+          "peak_deg": 247.48176000000004,
+          "peak_share": 0.5024180693027509,
+          "width_deg": 0.24319732666018012
+        },
+        {
+          "anchor_deg": 292.5,
+          "coarse_peak_share": 0.5022797950123439,
+          "peak_deg": 292.47024000000005,
+          "peak_share": 0.502283671335305,
+          "width_deg": 0.23860656738284547
+        }
+      ],
+      "coarse_difference": -0.00013672796977937107,
+      "peak_difference": -0.00013439796744585397,
+      "width_difference_deg": -0.004590759277334655
+    },
+    {
+      "bias": 0.015,
+      "windows": [
+        {
+          "anchor_deg": 247.5,
+          "coarse_peak_share": 0.5024248225856817,
+          "peak_deg": 247.48140000000004,
+          "peak_share": 0.502428964547957,
+          "width_deg": 0.24318145751955456
+        },
+        {
+          "anchor_deg": 292.5,
+          "coarse_peak_share": 0.5022990052958493,
+          "peak_deg": 292.46988000000005,
+          "peak_share": 0.5022998337633471,
+          "width_deg": 0.2395202636719489
+        }
+      ],
+      "coarse_difference": -0.00012581728983240836,
+      "peak_difference": -0.0001291307846099654,
+      "width_difference_deg": -0.0036611938476056594
+    },
+    {
+      "bias": 0.016,
+      "windows": [
+        {
+          "anchor_deg": 247.5,
+          "coarse_peak_share": 0.5024393054540985,
+          "peak_deg": 247.48104000000004,
+          "peak_share": 0.5024401910509063,
+          "width_deg": 0.24319519042968807
+        },
+        {
+          "anchor_deg": 292.5,
+          "coarse_peak_share": 0.5023127927636682,
+          "peak_deg": 292.46952000000005,
+          "peak_share": 0.5023163275040442,
+          "width_deg": 0.24046447753917732
+        }
+      ],
+      "coarse_difference": -0.00012651269043029156,
+      "peak_difference": -0.00012386354686211298,
+      "width_difference_deg": -0.0027307128905107447
+    },
+    {
+      "bias": 0.017,
+      "windows": [
+        {
+          "anchor_deg": 247.5,
+          "coarse_peak_share": 0.5024492453745283,
+          "peak_deg": 247.48068,
+          "peak_share": 0.502451748930777,
+          "width_deg": 0.2432397460936926
+        },
+        {
+          "anchor_deg": 292.5,
+          "coarse_peak_share": 0.5023307372897295,
+          "peak_deg": 292.46916000000004,
+          "peak_share": 0.5023331525573991,
+          "width_deg": 0.2414392089843318
+        }
+      ],
+      "coarse_difference": -0.00011850808479874075,
+      "peak_difference": -0.00011859637337796602,
+      "width_difference_deg": -0.0018005371093607891
+    },
+    {
+      "bias": 0.018,
+      "windows": [
+        {
+          "anchor_deg": 247.5,
+          "coarse_peak_share": 0.5024580051255113,
+          "peak_deg": 247.48032,
+          "peak_share": 0.5024636380911174,
+          "width_deg": 0.24331420898437273
+        },
+        {
+          "anchor_deg": 292.5,
+          "coarse_peak_share": 0.5023486520358289,
+          "peak_deg": 292.46880000000004,
+          "peak_share": 0.5023503089234147,
+          "width_deg": 0.24244415283200738
+        }
+      ],
+      "coarse_difference": -0.00010935308968240687,
+      "peak_difference": -0.00011332916770268042,
+      "width_difference_deg": -0.0008700561523653505
+    },
+    {
+      "bias": 0.019,
+      "windows": [
+        {
+          "anchor_deg": 247.5,
+          "coarse_peak_share": 0.5024755088040774,
+          "peak_deg": 247.47995999999998,
+          "peak_share": 0.5024758585640676,
+          "width_deg": 0.2434188842773466
+        },
+        {
+          "anchor_deg": 292.5,
+          "coarse_peak_share": 0.5023628996510667,
+          "peak_deg": 292.46842000000004,
+          "peak_share": 0.5023678243065535,
+          "width_deg": 0.24347930908203352
+        }
+      ],
+      "coarse_difference": -0.00011260915301070096,
+      "peak_difference": -0.00010803425751415574,
+      "width_difference_deg": 6.0424804686931566e-05
+    },
+    {
+      "bias": 0.02,
+      "windows": [
+        {
+          "anchor_deg": 247.5,
+          "coarse_peak_share": 0.5024847287024877,
+          "peak_deg": 247.47959999999998,
+          "peak_share": 0.5024884103496532,
+          "width_deg": 0.24355407714845967
+        },
+        {
+          "anchor_deg": 292.5,
+          "coarse_peak_share": 0.5023846859070821,
+          "peak_deg": 292.46806000000004,
+          "peak_share": 0.5023856936504113,
+          "width_deg": 0.2445452880858454
+        }
+      ],
+      "coarse_difference": -0.00010004279540565264,
+      "peak_difference": -0.00010271669924188931,
+      "width_difference_deg": 0.0009912109373857447
+    },
+    {
+      "bias": 0.021,
+      "windows": [
+        {
+          "anchor_deg": 247.5,
+          "coarse_peak_share": 0.5024943977601647,
+          "peak_deg": 247.47923999999998,
+          "peak_share": 0.5025012934478543,
+          "width_deg": 0.24371917724610626
+        },
+        {
+          "anchor_deg": 292.5,
+          "coarse_peak_share": 0.502401059710785,
+          "peak_deg": 292.46770000000004,
+          "peak_share": 0.5024038972547218,
+          "width_deg": 0.24564147949214998
+        }
+      ],
+      "coarse_difference": -9.33380493797209e-05,
+      "peak_difference": -9.739619313253733e-05,
+      "width_difference_deg": 0.0019223022460437278
+    },
+    {
+      "bias": 0.022,
+      "windows": [
+        {
+          "anchor_deg": 247.5,
+          "coarse_peak_share": 0.5025132928892697,
+          "peak_deg": 247.47886,
+          "peak_share": 0.5025145410261647,
+          "width_deg": 0.24391479492186363
+        },
+        {
+          "anchor_deg": 292.5,
+          "coarse_peak_share": 0.5024167235279882,
+          "peak_deg": 292.46734000000004,
+          "peak_share": 0.5024224352305612,
+          "width_deg": 0.24676757812497385
+        }
+      ],
+      "coarse_difference": -9.656936128155102e-05,
+      "peak_difference": -9.210579560348098e-05,
+      "width_difference_deg": 0.0028527832031102207
+    },
+    {
+      "bias": 0.023,
+      "windows": [
+        {
+          "anchor_deg": 247.5,
+          "coarse_peak_share": 0.5025229729342474,
+          "peak_deg": 247.4785,
+          "peak_share": 0.5025281436507242,
+          "width_deg": 0.24414093017571759
+        },
+        {
+          "anchor_deg": 292.5,
+          "coarse_peak_share": 0.5024410604106194,
+          "peak_deg": 292.46698000000004,
+          "peak_share": 0.5024412721115721,
+          "width_deg": 0.24792449951186768
+        }
+      ],
+      "coarse_difference": -8.191252362799162e-05,
+      "peak_difference": -8.687153915210022e-05,
+      "width_difference_deg": 0.0037835693361500944
+    },
+    {
+      "bias": 0.024,
+      "windows": [
+        {
+          "anchor_deg": 247.5,
+          "coarse_peak_share": 0.50253770532481,
+          "peak_deg": 247.47813999999997,
+          "peak_share": 0.5025420801234851,
+          "width_deg": 0.24439697265626137
+        },
+        {
+          "anchor_deg": 292.5,
+          "coarse_peak_share": 0.5024562283207176,
+          "peak_deg": 292.46662,
+          "peak_share": 0.5024604255572415,
+          "width_deg": 0.24911163330077102
+        }
+      ],
+      "coarse_difference": -8.147700409244507e-05,
+      "peak_difference": -8.165456624364964e-05,
+      "width_difference_deg": 0.0047146606445096495
+    },
+    {
+      "bias": 0.025,
+      "windows": [
+        {
+          "anchor_deg": 247.5,
+          "coarse_peak_share": 0.5025538379458528,
+          "peak_deg": 247.47777999999997,
+          "peak_share": 0.5025563505524451,
+          "width_deg": 0.24468383789064774
+        },
+        {
+          "anchor_deg": 292.5,
+          "coarse_peak_share": 0.5024756874637946,
+          "peak_deg": 292.46626,
+          "peak_share": 0.5024799103160368,
+          "width_deg": 0.2503292846680836
+        }
+      ],
+      "coarse_difference": -7.815048205828123e-05,
+      "peak_difference": -7.644023640829278e-05,
+      "width_difference_deg": 0.005645446777435836
+    },
+    {
+      "bias": 0.026,
+      "windows": [
+        {
+          "anchor_deg": 247.5,
+          "coarse_peak_share": 0.5025639781382607,
+          "peak_deg": 247.47741999999997,
+          "peak_share": 0.5025709179222804,
+          "width_deg": 0.2450006103515534
+        },
+        {
+          "anchor_deg": 292.5,
+          "coarse_peak_share": 0.5024985298080841,
+          "peak_deg": 292.4659,
+          "peak_share": 0.5024997263875095,
+          "width_deg": 0.2515771484374625
+        }
+      ],
+      "coarse_difference": -6.544833017663176e-05,
+      "peak_difference": -7.11915347708647e-05,
+      "width_difference_deg": 0.006576538085909078
+    },
+    {
+      "bias": 0.027,
+      "windows": [
+        {
+          "anchor_deg": 247.5,
+          "coarse_peak_share": 0.50258401873832,
+          "peak_deg": 247.47706,
+          "peak_share": 0.5025857980947165,
+          "width_deg": 0.24534790039055565
+        },
+        {
+          "anchor_deg": 292.5,
+          "coarse_peak_share": 0.5025141578656095,
+          "peak_deg": 292.46554,
+          "peak_share": 0.502519873771643,
+          "width_deg": 0.2528552246093909
+        }
+      ],
+      "coarse_difference": -6.986087271054764e-05,
+      "peak_difference": -6.592432307350737e-05,
+      "width_difference_deg": 0.007507324218835265
+    },
+    {
+      "bias": 0.028,
+      "windows": [
+        {
+          "anchor_deg": 247.5,
+          "coarse_peak_share": 0.5025971439373785,
+          "peak_deg": 247.4767,
+          "peak_share": 0.5026010095796892,
+          "width_deg": 0.24572570800773974
+        },
+        {
+          "anchor_deg": 292.5,
+          "coarse_peak_share": 0.5025376658301713,
+          "peak_deg": 292.46515999999997,
+          "peak_share": 0.5025403552795227,
+          "width_deg": 0.2541641235351051
+        }
+      ],
+      "coarse_difference": -5.947810720718927e-05,
+      "peak_difference": -6.06543001665516e-05,
+      "width_difference_deg": 0.00843841552736535
+    },
+    {
+      "bias": 0.029,
+      "windows": [
+        {
+          "anchor_deg": 247.5,
+          "coarse_peak_share": 0.5026077442772137,
+          "peak_deg": 247.47634,
+          "peak_share": 0.5026165523771986,
+          "width_deg": 0.2461337280273881
+        },
+        {
+          "anchor_deg": 292.5,
+          "coarse_peak_share": 0.5025587601450107,
+          "peak_deg": 292.46479999999997,
+          "peak_share": 0.5025612371667153,
+          "width_deg": 0.2555035400390864
+        }
+      ],
+      "coarse_difference": -4.898413220300046e-05,
+      "peak_difference": -5.531521048329768e-05,
+      "width_difference_deg": 0.009369812011698286
+    },
+    {
+      "bias": 0.03,
+      "windows": [
+        {
+          "anchor_deg": 247.5,
+          "coarse_peak_share": 0.5026321503765646,
+          "peak_deg": 247.47598,
+          "peak_share": 0.5026324264872447,
+          "width_deg": 0.24657226562504775
+        },
+        {
+          "anchor_deg": 292.5,
+          "coarse_peak_share": 0.5025750570079489,
+          "peak_deg": 292.46444,
+          "peak_share": 0.5025824544136042,
+          "width_deg": 0.2568728637696438
+        }
+      ],
+      "coarse_difference": -5.709336861570158e-05,
+      "peak_difference": -4.997207364054734e-05,
+      "width_difference_deg": 0.010300598144596051
+    },
+    {
+      "bias": 0.031,
+      "windows": [
+        {
+          "anchor_deg": 247.5,
+          "coarse_peak_share": 0.502643210863827,
+          "peak_deg": 247.47562,
+          "peak_share": 0.5026486319098245,
+          "width_deg": 0.24704101562501535
+        },
+        {
+          "anchor_deg": 292.5,
+          "coarse_peak_share": 0.5026026620458406,
+          "peak_deg": 292.46408,
+          "peak_share": 0.5026040071559964,
+          "width_deg": 0.25827270507809885
+        }
+      ],
+      "coarse_difference": -4.054881798642995e-05,
+      "peak_difference": -4.462475382804865e-05,
+      "width_difference_deg": 0.011231689453083504
+    },
+    {
+      "bias": 0.032,
+      "windows": [
+        {
+          "anchor_deg": 247.5,
+          "coarse_peak_share": 0.5026574786369452,
+          "peak_deg": 247.47526,
+          "peak_share": 0.5026651686449382,
+          "width_deg": 0.24753997802736194
+        },
+        {
+          "anchor_deg": 292.5,
+          "coarse_peak_share": 0.5026217514078637,
+          "peak_deg": 292.46372,
+          "peak_share": 0.5026258748889522,
+          "width_deg": 0.25970336914062386
+        }
+      ],
+      "coarse_difference": -3.572722908151693e-05,
+      "peak_difference": -3.929375598599183e-05,
+      "width_difference_deg": 0.012163391113261923
+    },
+    {
+      "bias": 0.033,
+      "windows": [
+        {
+          "anchor_deg": 247.5,
+          "coarse_peak_share": 0.5026805180904917,
+          "peak_deg": 247.4749,
+          "peak_share": 0.5026820367333587,
+          "width_deg": 0.2480700683594108
+        },
+        {
+          "anchor_deg": 292.5,
+          "coarse_peak_share": 0.5026420655454804,
+          "peak_deg": 292.46335999999997,
+          "peak_share": 0.5026480193433821,
+          "width_deg": 0.2611639404295545
+        }
+      ],
+      "coarse_difference": -3.845254501133599e-05,
+      "peak_difference": -3.401738997654835e-05,
+      "width_difference_deg": 0.013093872070143675
+    },
+    {
+      "bias": 0.034,
+      "windows": [
+        {
+          "anchor_deg": 247.5,
+          "coarse_peak_share": 0.5026920387251815,
+          "peak_deg": 247.47454,
+          "peak_share": 0.5026992360527639,
+          "width_deg": 0.24863006591789372
+        },
+        {
+          "anchor_deg": 292.5,
+          "coarse_peak_share": 0.502670495128477,
+          "peak_deg": 292.46299999999997,
+          "peak_share": 0.502670495128477,
+          "width_deg": 0.2626553344726119
+        }
+      ],
+      "coarse_difference": -2.1543596704587387e-05,
+      "peak_difference": -2.8740924286951852e-05,
+      "width_difference_deg": 0.014025268554718195
+    },
+    {
+      "bias": 0.035,
+      "windows": [
+        {
+          "anchor_deg": 247.5,
+          "coarse_peak_share": 0.5027118227916108,
+          "peak_deg": 247.47415999999998,
+          "peak_share": 0.5027168231091177,
+          "width_deg": 0.24922058105468636
+        },
+        {
+          "anchor_deg": 292.5,
+          "coarse_peak_share": 0.5026875036291442,
+          "peak_deg": 292.46263999999996,
+          "peak_share": 0.5026933022181297,
+          "width_deg": 0.2641769409178494
+        }
+      ],
+      "coarse_difference": -2.4319162466590605e-05,
+      "peak_difference": -2.3520890988004695e-05,
+      "width_difference_deg": 0.014956359863163016
+    },
+    {
+      "bias": 0.036,
+      "windows": [
+        {
+          "anchor_deg": 247.5,
+          "coarse_peak_share": 0.5027316467393023,
+          "peak_deg": 247.47379999999998,
+          "peak_share": 0.5027347749608384,
+          "width_deg": 0.24984161376951874
+        },
+        {
+          "anchor_deg": 292.5,
+          "coarse_peak_share": 0.502712098143572,
+          "peak_deg": 292.46226,
+          "peak_share": 0.502716471783651,
+          "width_deg": 0.2657290649414392
+        }
+      ],
+      "coarse_difference": -1.9548595730278784e-05,
+      "peak_difference": -1.8303177187428687e-05,
+      "width_difference_deg": 0.015887451171920475
+    },
+    {
+      "bias": 0.037,
+      "windows": [
+        {
+          "anchor_deg": 247.5,
+          "coarse_peak_share": 0.5027436275214194,
+          "peak_deg": 247.47343999999998,
+          "peak_share": 0.5027530622747747,
+          "width_deg": 0.2504934692383074
+        },
+        {
+          "anchor_deg": 292.5,
+          "coarse_peak_share": 0.502738548127109,
+          "peak_deg": 292.4619,
+          "peak_share": 0.5027400404591966,
+          "width_deg": 0.2673117065429267
+        }
+      ],
+      "coarse_difference": -5.079394310381069e-06,
+      "peak_difference": -1.3021815578051488e-05,
+      "width_difference_deg": 0.016818237304619288
+    },
+    {
+      "bias": 0.038,
+      "windows": [
+        {
+          "anchor_deg": 247.5,
+          "coarse_peak_share": 0.5027691849967254,
+          "peak_deg": 247.47307999999998,
+          "peak_share": 0.502771685196018,
+          "width_deg": 0.2511755371093898
+        },
+        {
+          "anchor_deg": 292.5,
+          "coarse_peak_share": 0.5027560167752037,
+          "peak_deg": 292.46154,
+          "peak_share": 0.5027639456538915,
+          "width_deg": 0.26892486572253915
+        }
+      ],
+      "coarse_difference": -1.3168221521753232e-05,
+      "peak_difference": -7.739542126516952e-06,
+      "width_difference_deg": 0.017749328613149373
+    },
+    {
+      "bias": 0.039,
+      "windows": [
+        {
+          "anchor_deg": 247.5,
+          "coarse_peak_share": 0.5027855363229763,
+          "peak_deg": 247.47271999999998,
+          "peak_share": 0.5027905615667563,
+          "width_deg": 0.2518881225586256
+        },
+        {
+          "anchor_deg": 292.5,
+          "coarse_peak_share": 0.5027851588000337,
+          "peak_deg": 292.46117999999996,
+          "peak_share": 0.5027881875238931,
+          "width_deg": 0.27056854248033346
+        }
+      ],
+      "coarse_difference": -3.7752294257398233e-07,
+      "peak_difference": -2.3740428631846555e-06,
+      "width_difference_deg": 0.01868041992170788
+    },
+    {
+      "bias": 0.04,
+      "windows": [
+        {
+          "anchor_deg": 247.5,
+          "coarse_peak_share": 0.50279868746457,
+          "peak_deg": 247.47236,
+          "peak_share": 0.5028097580122356,
+          "width_deg": 0.2526315307617324
+        },
+        {
+          "anchor_deg": 292.5,
+          "coarse_peak_share": 0.5028093620617635,
+          "peak_deg": 292.46081999999996,
+          "peak_share": 0.5028126754971857,
+          "width_deg": 0.2722427368163096
+        }
+      ],
+      "coarse_difference": 1.0674597193505164e-05,
+      "peak_difference": 2.9174849500712696e-06,
+      "width_difference_deg": 0.019611206054577224
+    },
+    {
+      "bias": 0.041,
+      "windows": [
+        {
+          "anchor_deg": 247.5,
+          "coarse_peak_share": 0.5028292857645339,
+          "peak_deg": 247.472,
+          "peak_share": 0.5028292857645339,
+          "width_deg": 0.2534048461913727
+        },
+        {
+          "anchor_deg": 292.5,
+          "coarse_peak_share": 0.5028299404865992,
+          "peak_deg": 292.46045999999996,
+          "peak_share": 0.50283747965601,
+          "width_deg": 0.2739471435546079
+        }
+      ],
+      "coarse_difference": 6.547220653407848e-07,
+      "peak_difference": 8.193891476104831e-06,
+      "width_difference_deg": 0.020542297363235207
+    },
+    {
+      "bias": 0.042,
+      "windows": [
+        {
+          "anchor_deg": 247.5,
+          "coarse_peak_share": 0.5028421868415085,
+          "peak_deg": 247.47164,
+          "peak_share": 0.5028491448290503,
+          "width_deg": 0.25420928955074373
+        },
+        {
+          "anchor_deg": 292.5,
+          "coarse_peak_share": 0.5028612517310244,
+          "peak_deg": 292.46009999999995,
+          "peak_share": 0.5028626151467933,
+          "width_deg": 0.2756823730467488
+        }
+      ],
+      "coarse_difference": 1.9064889515862937e-05,
+      "peak_difference": 1.3470317743013993e-05,
+      "width_difference_deg": 0.021473083496005074
+    },
+    {
+      "bias": 0.043,
+      "windows": [
+        {
+          "anchor_deg": 247.5,
+          "coarse_peak_share": 0.5028610882797543,
+          "peak_deg": 247.47128,
+          "peak_share": 0.5028693352060976,
+          "width_deg": 0.25504425048825397
+        },
+        {
+          "anchor_deg": 292.5,
+          "coarse_peak_share": 0.5028829369324601,
+          "peak_deg": 292.45972,
+          "peak_share": 0.5028881883554721,
+          "width_deg": 0.2774481201169863
+        }
+      ],
+      "coarse_difference": 2.184865270582481e-05,
+      "peak_difference": 1.8853149374553624e-05,
+      "width_difference_deg": 0.02240386962873231
+    },
+    {
+      "bias": 0.044,
+      "windows": [
+        {
+          "anchor_deg": 247.5,
+          "coarse_peak_share": 0.5028882370704572,
+          "peak_deg": 247.47092,
+          "peak_share": 0.5028898568956561,
+          "width_deg": 0.2559100341796352
+        },
+        {
+          "anchor_deg": 292.5,
+          "coarse_peak_share": 0.5029080559201083,
+          "peak_deg": 292.45936,
+          "peak_share": 0.5029141160255945,
+          "width_deg": 0.27924438476551927
+        }
+      ],
+      "coarse_difference": 1.981884965118752e-05,
+      "peak_difference": 2.4259129938419832e-05,
+      "width_difference_deg": 0.023334350585884067
+    },
+    {
+      "bias": 0.045,
+      "windows": [
+        {
+          "anchor_deg": 247.5,
+          "coarse_peak_share": 0.5029015982948563,
+          "peak_deg": 247.47054,
+          "peak_share": 0.5029108301444604,
+          "width_deg": 0.2568060302734523
+        },
+        {
+          "anchor_deg": 292.5,
+          "coarse_peak_share": 0.5029403813703412,
+          "peak_deg": 292.459,
+          "peak_share": 0.5029403813703412,
+          "width_deg": 0.281070861816346
+        }
+      ],
+      "coarse_difference": 3.878307548499382e-05,
+      "peak_difference": 2.95512258808861e-05,
+      "width_difference_deg": 0.024264831542893717
+    },
+    {
+      "bias": 0.046,
+      "windows": [
+        {
+          "anchor_deg": 247.5,
+          "coarse_peak_share": 0.5029265178621591,
+          "peak_deg": 247.47018,
+          "peak_share": 0.5029321433863808,
+          "width_deg": 0.2577325439452949
+        },
+        {
+          "anchor_deg": 292.5,
+          "coarse_peak_share": 0.5029592727392129,
+          "peak_deg": 292.45864,
+          "peak_share": 0.502966893584671,
+          "width_deg": 0.28292846679678973
+        }
+      ],
+      "coarse_difference": 3.275487705378666e-05,
+      "peak_difference": 3.475019829013437e-05,
+      "width_difference_deg": 0.025195922851494856
+    },
+    {
+      "bias": 0.047,
+      "windows": [
+        {
+          "anchor_deg": 247.5,
+          "coarse_peak_share": 0.5029499493111934,
+          "peak_deg": 247.46982,
+          "peak_share": 0.5029537936417979,
+          "width_deg": 0.25869018554681134
+        },
+        {
+          "anchor_deg": 292.5,
+          "coarse_peak_share": 0.5029892111750754,
+          "peak_deg": 292.45827999999995,
+          "peak_share": 0.5029936948228078,
+          "width_deg": 0.2848162841798114
+        }
+      ],
+      "coarse_difference": 3.926186388203412e-05,
+      "peak_difference": 3.990118100982709e-05,
+      "width_difference_deg": 0.026126098633000083
+    },
+    {
+      "bias": 0.048,
+      "windows": [
+        {
+          "anchor_deg": 247.5,
+          "coarse_peak_share": 0.5029637706830198,
+          "peak_deg": 247.46946,
+          "peak_share": 0.5029756986151643,
+          "width_deg": 0.25967834472655227
+        },
+        {
+          "anchor_deg": 292.5,
+          "coarse_peak_share": 0.5030190602435725,
+          "peak_deg": 292.4579,
+          "peak_share": 0.5030208684424181,
+          "width_deg": 0.2867349243164483
+        }
+      ],
+      "coarse_difference": 5.5289560552673755e-05,
+      "peak_difference": 4.516982725377705e-05,
+      "width_difference_deg": 0.027056579589896046
+    },
+    {
+      "bias": 0.049,
+      "windows": [
+        {
+          "anchor_deg": 247.5,
+          "coarse_peak_share": 0.502994980606571,
+          "peak_deg": 247.4691,
+          "peak_share": 0.50299788607846,
+          "width_deg": 0.2606973266601358
+        },
+        {
+          "anchor_deg": 292.5,
+          "coarse_peak_share": 0.5030393922498508,
+          "peak_deg": 292.45754,
+          "peak_share": 0.5030484862453574,
+          "width_deg": 0.28868408203115337
+        }
+      ],
+      "coarse_difference": 4.441164327984026e-05,
+      "peak_difference": 5.060016689739655e-05,
+      "width_difference_deg": 0.02798675537101758
+    },
+    {
+      "bias": 0.05,
+      "windows": [
+        {
+          "anchor_deg": 247.5,
+          "coarse_peak_share": 0.5030144224867171,
+          "peak_deg": 247.46874,
+          "peak_share": 0.5030204048543879,
+          "width_deg": 0.26174713134764716
+        },
+        {
+          "anchor_deg": 292.5,
+          "coarse_peak_share": 0.5030734110515545,
+          "peak_deg": 292.45718,
+          "peak_share": 0.5030764426317214,
+          "width_deg": 0.2906637573242108
+        }
+      ],
+      "coarse_difference": 5.898856483732562e-05,
+      "peak_difference": 5.603777733342863e-05,
+      "width_difference_deg": 0.028916625976563637
+    }
+  ],
+  "peak_switches": [
+    [
+      0.039,
+      0.04
+    ]
+  ],
+  "coarse_switches": [
+    [
+      0.039,
+      0.04
+    ]
+  ],
+  "width_switches": [
+    [
+      0.018,
+      0.019
+    ]
+  ]
+}

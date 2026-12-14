@@ -892,3 +892,23 @@ def test_exchanging_outer_stiffness_preserves_sum_and_detects_multiple_windows()
     assert window(lambda x: .5, 0.)["above_half"] == 0
     with pytest.raises(ValueError, match="boundary"):
         window(lambda x: .6, 0.)
+
+
+def test_peak_and_width_rankings_can_change_at_different_biases():
+    from scripts.compare_roller_rankings import crossings
+
+    rows = [dict(bias=b, peak=p, width=w)
+            for b, p, w in [(.01, -1., -2.), (.02, -1., 1.), (.03, 2., 1.), (.04, -1., 1.)]]
+    assert crossings(rows, "width") == [[.01, .02]]
+    assert crossings(rows, "peak") == [[.02, .03], [.03, .04]]
+    assert crossings(rows[:2], "peak") == []
+
+
+def test_ranking_refinement_rejects_unresolved_maximum():
+    from scripts.compare_roller_rankings import refine_peak
+
+    report = refine_peak(lambda d: .51 - abs(d-247.5004), {"degrees": 247.5})
+    assert report["peak_deg"] == pytest.approx(247.5004, abs=1e-10)
+    assert report["peak_share"] == pytest.approx(.51)
+    with pytest.raises(ValueError, match="Unresolved"):
+        refine_peak(lambda d: d, {"degrees": 1.})

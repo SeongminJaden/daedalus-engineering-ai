@@ -2664,3 +2664,29 @@ def test_station_proportional_radius_scale_preserves_asymmetry_and_replays():
     assert study(0.,0.,0.)["proportional_radius_sizing"]["maximum_scale"]==1.
     assert study(.0001,.0002,0.)["proportional_radius_sizing"]["maximum_scale"]==0.
     assert study(.0001,.0002,None)["proportional_radius_sizing"]["maximum_scale"] is None
+
+def test_station_drawing_strategy_selects_explicit_short_end_reserved_evidence():
+    from projects.manipulator.startup_torque import _pin_station_qualification
+    a,b=.00015,.00021
+    def drawing(ra,rb):
+        return dict(status="supported",usable=True,clearance_passes=True,radius_a_m=ra,radius_b_m=rb,
+                    worst_case_half_angle_upper_rad=.002,clearance_headroom_m=.000001)
+    both=drawing(.000149,.000209)
+    both["one_sided"]={"a":drawing(.000149,b),"b":drawing(a,.000209)}
+    raw=dict(passes=False,status="exceeds_supported_cone")
+    reserved=dict(raw,manufacturing_span=dict(raw,drawing_radii=both))
+    station=dict(raw,clearance_reserve=reserved)
+    records=dict(grasp_axis_cone_sizing={"p":{"pin_stations":station},"q":{"pin_stations":{"passes":True,"status":"supported"}}})
+    def check(mode):
+        return _pin_station_qualification({"p":(.1,a,b),"q":(.12,a,b)},{"p":.00001},records,{"p":.000001},{"p":mode})
+    for mode,pair in [("a-only",[.000149,b]),("b-only",[a,.000209]),("both",[.000149,.000209])]:
+        result=check(mode)
+        assert result["passes"] and result["attachments"]["p"]["applied_radii_m"]==pair
+        assert result["attachments"]["p"]["input_station_passes"] is False
+        assert "strategy" not in result["attachments"]["q"]
+    both["one_sided"]["a"].update(status="rounded_to_zero",usable=False)
+    assert not check("a-only")["passes"] and check("a-only")["attachments"]["p"]["applied_radii_m"] is None
+    del both["one_sided"]["b"]
+    assert not check("b-only")["passes"]
+    del both["radius_b_m"]
+    assert not check("both")["passes"]

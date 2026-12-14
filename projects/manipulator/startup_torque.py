@@ -1678,7 +1678,7 @@ def startup_torque(pose_rad, joint, acceleration_rad_s2, *, payload_kg=0., paylo
     return report
 
 
-def _pin_station_qualification(stations,span_tolerances,interference,reserves=None):
+def _pin_station_qualification(stations,span_tolerances,interference,reserves=None,strategies=None):
     checks = {}
     for attachment in stations:
         cone = interference.get("grasp_axis_cone_sizing",{}).get(attachment,{})
@@ -1693,13 +1693,24 @@ def _pin_station_qualification(stations,span_tolerances,interference,reserves=No
                                   angle_upper_rad=evidence.get("worst_case_half_angle_upper_rad"),
                                   clearance_headroom_m=evidence.get("clearance_headroom_m"),
                                   allowable_half_angle_rad=station.get("allowable_half_angle_rad") if with_reserve else cone.get("maximum_half_angle_rad"))
+        strategy = (strategies or {}).get(attachment)
+        if strategy:
+            options = evidence.get("drawing_radii",{})
+            drawing = options if strategy=="both" else options.get("one_sided",{}).get(strategy[0],{})
+            pair = (drawing.get("radius_a_m"),drawing.get("radius_b_m"))
+            usable = (drawing.get("usable") is True and drawing.get("clearance_passes") is True and
+                      all(isinstance(r,(float,int)) and math.isfinite(r) and r>=0 for r in pair))
+            checks[attachment].update(strategy=strategy,input_station_passes=evidence.get("passes"),
+                input_radii_m=list(stations[attachment][1:]),applied_radii_m=list(pair) if usable else None,
+                passes=usable,status=drawing.get("status","unassessed") if usable or drawing.get("usable") is False else "unassessed",
+                angle_upper_rad=drawing.get("worst_case_half_angle_upper_rad"),clearance_headroom_m=drawing.get("clearance_headroom_m"))
         if with_reserve:
             checks[attachment]["required_clearance_reserve_m"] = reserves[attachment]
     return dict(passes=all(check["passes"] is True for check in checks.values()),attachments=checks)
 
 
 def compare_startup_profiles(pose_rad,joint,acceleration_rad_s2,*,layout_profiles_m,layout_clearance_segments=None,
-                             require_continuous_layout_clearance=False,layout_tracking_error_rad=None,size_layout_tracking_error_scale=False,scale_layout_tracking_joints=None,check_layout_tracking_travel=False,layout_interference_pairs=None,require_continuous_layout_separation=False,require_tracking_layout_separation=False,minimum_layout_separation_m=None,layout_attachment_interference_pairs=None,layout_grasp_uncertainties=None,layout_grasp_pivots_m=None,layout_grasp_axes=None,size_layout_grasp_rotation=False,size_layout_grasp_translation=False,size_layout_grasp_scale=False,size_layout_grasp_axis_cone=False,layout_grasp_pin_stations_m=None,layout_grasp_pin_span_tolerances_m=None,require_layout_grasp_pin_stations=False,layout_grasp_pin_clearance_reserves_m=None,layout_grasp_pin_radius_increments_m=None,**kwargs):
+                             require_continuous_layout_clearance=False,layout_tracking_error_rad=None,size_layout_tracking_error_scale=False,scale_layout_tracking_joints=None,check_layout_tracking_travel=False,layout_interference_pairs=None,require_continuous_layout_separation=False,require_tracking_layout_separation=False,minimum_layout_separation_m=None,layout_attachment_interference_pairs=None,layout_grasp_uncertainties=None,layout_grasp_pivots_m=None,layout_grasp_axes=None,size_layout_grasp_rotation=False,size_layout_grasp_translation=False,size_layout_grasp_scale=False,size_layout_grasp_axis_cone=False,layout_grasp_pin_stations_m=None,layout_grasp_pin_span_tolerances_m=None,require_layout_grasp_pin_stations=False,layout_grasp_pin_clearance_reserves_m=None,layout_grasp_pin_radius_increments_m=None,apply_layout_grasp_pin_drawings=None,**kwargs):
     """Compare outside profiles at independently recovered endpoints for each layout and length."""
     if (not layout_profiles_m or not kwargs.get("layout_startup_torque") or not kwargs.get("attachment_layout_loads")
             or not kwargs.get("floor_aware_endpoint_ik") or kwargs.get("mount_lift_reach_m") is None):
@@ -1802,6 +1813,11 @@ def compare_startup_profiles(pose_rad,joint,acceleration_rad_s2,*,layout_profile
         if attachment not in stations or attachment in increments or not math.isfinite(increment) or increment<=0.:
             raise ValueError("Pin radius increment requires a distinct declared station pair and a finite positive length")
         increments[attachment] = increment
+    strategies = {}
+    for attachment,strategy in apply_layout_grasp_pin_drawings or ():
+        if attachment not in increments or attachment in strategies or strategy not in ("a-only","b-only","both"):
+            raise ValueError("Applying a pin drawing requires a distinct attachment with a drawing increment and an a-only, b-only or both strategy")
+        strategies[attachment] = strategy
     if size_layout_grasp_axis_cone and not axes:
         raise ValueError("Grasp axis cone sizing requires an explicit attachment rotation axis")
     if scale_layout_tracking_joints is not None:
@@ -1910,8 +1926,8 @@ def compare_startup_profiles(pose_rad,joint,acceleration_rad_s2,*,layout_profile
                                 gate_failures.append(dict(check="continuous_self_interference",status=status))
                         elif interference["status"]!="sampled_clear":
                             gate_failures.append(dict(check="sampled_self_interference",status=interference["status"]))
-                if require_layout_grasp_pin_stations:
-                    qualification = _pin_station_qualification(stations,span_tolerances,geometry.get("sampled_self_interference",{}),reserves)
+                if require_layout_grasp_pin_stations or strategies:
+                    qualification = _pin_station_qualification(stations,span_tolerances,geometry.get("sampled_self_interference",{}),reserves,strategies)
                     geometry["pin_station_qualification"] = qualification
                     for attachment,station in qualification["attachments"].items():
                         if station["passes"] is not True:
@@ -1933,6 +1949,10 @@ def compare_startup_profiles(pose_rad,joint,acceleration_rad_s2,*,layout_profile
         selected = next((row for row in ordered if row["passes"]),None)
         group["selected"] = ({key:selected[key] for key in ("outer_height_m","outer_width_m","nominal_wall_m",
                               "nominal_forearm_mass_kg")} if selected else None)
+        if selected and strategies:
+            decisions = selected["geometry"]["pin_station_qualification"]["attachments"]
+            group["selected"]["applied_pin_drawings"] = {name:dict(strategy=strategy,radii_m=decisions[name]["applied_radii_m"])
+                                                        for name,strategy in strategies.items()}
         group["status"] = "incomplete_requirements" if group["missing_requirements"] else ("selected" if selected else "no_match")
     return dict(stroke_envelope_links=links,comparisons=list(groups.values()))
 
@@ -1949,6 +1969,8 @@ if __name__ == "__main__":
     parser.add_argument("--require-continuous-layout-separation",action="store_true",help="Bound relative motion of the requested link boxes between segment samples")
     parser.add_argument("--require-layout-grasp-pin-stations",action="store_true",
                         help="Select stock only when every supplied pin station pair meets the clearance cone at its shortest specified spacing")
+    parser.add_argument("--apply-layout-grasp-pin-drawing",nargs=2,action="append",metavar=("ATTACHMENT","STRATEGY"),
+                        help="Select stock using the specified rounded station drawing: a-only, b-only or both")
     parser.add_argument("--layout-grasp-pin-radius-increment-m",nargs=2,action="append",metavar=("ATTACHMENT","STEP_M"),
                         help="Round both recommended station radii inward to the specified drawing increment and replay clearance")
     parser.add_argument("--layout-grasp-pin-clearance-reserve-m",nargs=2,action="append",metavar=("ATTACHMENT","RESERVE_M"),
@@ -2053,7 +2075,7 @@ if __name__ == "__main__":
         layouts = _load_json_mapping(args.attachment_layouts)
         layout_loads = _load_json_mapping(args.attachment_layout_loads)
         from functools import partial
-        if (args.layout_clearance_segment or args.require_continuous_layout_clearance or args.layout_tracking_error_rad or args.size_layout_tracking_error_scale or args.scale_layout_tracking_joints or args.check_layout_tracking_travel or args.layout_interference_pair or args.require_continuous_layout_separation or args.require_tracking_layout_separation or args.minimum_layout_separation_m is not None or args.layout_attachment_interference_pair or args.layout_grasp_uncertainty or args.layout_grasp_pivot_m or args.layout_grasp_axis or args.size_layout_grasp_rotation or args.size_layout_grasp_translation or args.size_layout_grasp_scale or args.size_layout_grasp_axis_cone or args.layout_grasp_pin_stations_m or args.layout_grasp_pin_span_tolerance_m or args.layout_grasp_pin_clearance_reserve_m or args.layout_grasp_pin_radius_increment_m or args.require_layout_grasp_pin_stations) and not args.layout_profile_m:
+        if (args.layout_clearance_segment or args.require_continuous_layout_clearance or args.layout_tracking_error_rad or args.size_layout_tracking_error_scale or args.scale_layout_tracking_joints or args.check_layout_tracking_travel or args.layout_interference_pair or args.require_continuous_layout_separation or args.require_tracking_layout_separation or args.minimum_layout_separation_m is not None or args.layout_attachment_interference_pair or args.layout_grasp_uncertainty or args.layout_grasp_pivot_m or args.layout_grasp_axis or args.size_layout_grasp_rotation or args.size_layout_grasp_translation or args.size_layout_grasp_scale or args.size_layout_grasp_axis_cone or args.layout_grasp_pin_stations_m or args.layout_grasp_pin_span_tolerance_m or args.layout_grasp_pin_clearance_reserve_m or args.layout_grasp_pin_radius_increment_m or args.apply_layout_grasp_pin_drawing or args.require_layout_grasp_pin_stations) and not args.layout_profile_m:
             raise ValueError("Inter-pose clearance segments require a layout profile comparison")
         evaluate = partial(compare_startup_profiles,layout_profiles_m=args.layout_profile_m,
                            layout_clearance_segments=args.layout_clearance_segment,require_continuous_layout_clearance=args.require_continuous_layout_clearance,
@@ -2067,7 +2089,8 @@ if __name__ == "__main__":
                            layout_grasp_pin_span_tolerances_m=args.layout_grasp_pin_span_tolerance_m,
                            require_layout_grasp_pin_stations=args.require_layout_grasp_pin_stations,
                            layout_grasp_pin_clearance_reserves_m=args.layout_grasp_pin_clearance_reserve_m,
-                           layout_grasp_pin_radius_increments_m=args.layout_grasp_pin_radius_increment_m) if args.layout_profile_m else startup_torque
+                           layout_grasp_pin_radius_increments_m=args.layout_grasp_pin_radius_increment_m,
+                           apply_layout_grasp_pin_drawings=args.apply_layout_grasp_pin_drawing) if args.layout_profile_m else startup_torque
         print(json.dumps(evaluate(args.pose_rad, args.joint, args.acceleration_rad_s2,
                          payload_kg=args.payload_kg, payload_com_m=args.payload_com_m, tool_mass_kg=args.tool_mass_kg, tool_com_m=args.tool_com_m, ratio=args.ratio,
                          additional_poses=load_waypoints(args.additional_poses) if args.additional_poses else None, interior_samples=args.interior_samples, gravity_structure=args.gravity_structure,

@@ -1744,6 +1744,40 @@ within 0.00001°. Matrix rotations and equivalent normalized rates
 reproduced 42 sampled peaks and all 56 endpoint classifications
 using the same static solver.
 
+#### Peak share and interval width switch at different biases
+
+At center 7 we increased the left outer rate by 1% to 5% of
+its baseline in steps of 0.1 percentage points. We reduced the
+right rate by the same amount. The registered profile, middle
+rate, travel and two angular windows were unchanged. For each
+window we refined its sampled maximum at 0.001° spacing and then
+at 0.00002° spacing. The interval widths use the same 50% crossing
+procedure as the outer-support study.
+
+The wider interval moved from the 247.5° window to the 292.5°
+window between 1.8% and 1.9% bias. The higher peak changed windows
+between 3.9% and 4.0% on both refinement grids. The table subtracts
+the first window's measurement from the second.
+
+| Bias | Difference in peak share (percentage points) | Difference in width (degrees) |
+| ---: | ---: | ---: |
+| 1.8% | −0.01133 | −0.00087 |
+| 1.9% | −0.01080 | +0.00006 |
+| 3.0% | −0.00500 | +0.01030 |
+| 3.9% | −0.00024 | +0.01868 |
+| 4.0% | +0.00029 | +0.01961 |
+
+At 3% bias the first window had the higher peak, but the second
+had the larger angular range above half load. Selecting one window
+by peak share alone would miss the wider interval. Differences
+near the switches are small and depend on the static spring model.
+The bias intervals bracket observed changes in ranking on the grid.
+
+Run `python -m scripts.compare_roller_rankings` for the
+[41 paired window comparisons](workcell-web-400-peak-ranking.json).
+Rotation matrices with normalized stiffness ratios reproduced all 82
+refined peak shares within 1e-9 using the same equilibrium solver.
+
 #### Which roller profiles reproduce the high central load?
 
 We evaluated all eight combinations of source and WEB roller profiles

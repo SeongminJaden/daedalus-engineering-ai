@@ -10342,3 +10342,30 @@ the two windows when the outer rates were exchanged at 5% bias.
 A follow-up can locate where the peak and width rankings switch.
 The WEB guide and dashboard were checked. All 13 reports remained
 New without replies. No submission was made and 43 credits remained.
+
+### Selecting stock with a revised pin drawing
+
+We retained the [one-sided study](#revising-one-station-on-an-existing-drawing)
+inputs of 153 and 211 µm, 110 ± 0.100 mm spacing, 5 µm increments
+and a 50 µm reserve. The new [drawing selection argument](../../core/assembly/README.md#qualify-stock-against-an-explicitly-revised-drawing)
+applies one named strategy during stock qualification. For example,
+`--apply-layout-grasp-pin-drawing workpiece a-only` keeps B fixed.
+The original pair fails by 20.370 µm at the shortest span.
+
+| Strategy | A radius (µm) | B radius (µm) | Headroom beyond reserve (µm) |
+| --- | ---: | ---: | ---: |
+| a-only | 135 | 211 | 2.892 |
+| b-only | 153 | 195 | 0.307 |
+| both | 145 | 200 | 4.184 |
+
+Each run selected the 86 × 48 × 4.5 mm forearm, mass 0.509020 kg.
+The selected radii matched the qualification record, and the two
+single-station results matched the earlier manual substitutions.
+The largest projected headroom required revising both stations.
+The choice of strategy remains an input. These results do not
+include tooling costs or measured assembly variation.
+
+WEB job 400 [window rankings](pai-2-compression.md#peak-share-and-interval-width-switch-at-different-biases)
+changed at different biases for peak share and width. The guide
+and dashboard were checked. All 13 reports remained New without
+replies. No submission was made and 43 credits remained.
