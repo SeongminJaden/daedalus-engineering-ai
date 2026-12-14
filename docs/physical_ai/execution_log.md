@@ -9441,3 +9441,34 @@ separated the source and WEB profiles by 18.27 percentage points at
 157.5° on four held-out angular errors. The calculation uses archived
 geometry. All 13 issue reports remained New without replies, with 43
 credits. No new issue or job was submitted.
+
+### Sizing joint tracking limits
+
+On 2026-12-14 we requested ±1 mrad on each axis of the 86 × 48 × 4.5 mm
+design and [sized the common scale](../../core/assembly/README.md#size-tracking-specifications-for-all-requested-floor-clearance-moves)
+for each of the 36 moves at 200 intervals. The primary-to-extended
+segment limits the common magnitude to 0.910584 mrad (rounded).
+This is the boundary of the conservative model with zero margin.
+
+For equal error magnitudes the height loss is twice the sum of the
+projected joint radii times the sine of half the error. Inverting
+that expression and clipping to the requested range reproduced the
+solver scale within 1e-12 across all 36 moves. On the limiting move,
+0.910 mrad gave a lower height of 5.001099 mm and 0.911 mrad gave
+4.999216 mm. The latter result is inconclusive.
+
+A separate forward comparison retained ±1 mrad on four axes and
+tightened the two largest contributors to the loss allowance. Replace
+the original tracking arguments with
+`--layout-tracking-error-rad .001 .0008 .0008 .001 .001 .001`.
+All 36 moves cleared 5 mm with a minimum lower height of 5.070315 mm,
+up from 28 moves and 4.831604 mm. The common-scale solver preserves
+the input ratios. This selective allocation was tested separately.
+Drive tracking, compliance and geometric tolerances still require
+independent validation.
+
+WEB job 400 [placement transfer](pai-2-compression.md#transfer-to-other-conveyor-positions)
+kept the center-16 diagnostic fixed. Three of 21 other placements
+retained the same threshold separation and seven showed disjoint
+ranges in the opposite direction. The dashboard showed 13 New reports
+without replies and 43 credits. No new job or report was submitted.

@@ -1,0 +1,472 @@
+{
+  "job": 400,
+  "selection_center": 16,
+  "degrees": 157.5,
+  "threshold": 0.3938487065516516,
+  "errors_deg": [
+    -0.2,
+    -0.15,
+    -0.1,
+    -0.05,
+    0.0,
+    0.05,
+    0.1,
+    0.15,
+    0.2
+  ],
+  "offsets_deg": [
+    0.0,
+    -0.5,
+    0.5
+  ],
+  "travel_mm": 1.1,
+  "stiffness_ratios": [
+    1.1,
+    0.9,
+    1.1
+  ],
+  "source_sha256": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+  "decoded_sha256": "37e6db59740c0376ad0824230ffd6ae00113530ef4f37d8edb8c2a03b02629cb",
+  "other_centers": {
+    "threshold_separates": [
+      8,
+      13,
+      18
+    ],
+    "increasing": [
+      8,
+      12,
+      13,
+      18
+    ],
+    "decreasing": [
+      7,
+      9,
+      11,
+      14,
+      15,
+      17,
+      19
+    ]
+  },
+  "placements": [
+    {
+      "center": 1,
+      "pairs": 243,
+      "source_range": [
+        0.2775329978679237,
+        0.3031112843381617
+      ],
+      "decoded_range": [
+        0.2883824941815208,
+        0.32025472390155907
+      ],
+      "paired_delta_range": [
+        0.007483848675543692,
+        0.01948085760526652
+      ],
+      "increasing": false,
+      "decreasing": false,
+      "threshold_separates": false
+    },
+    {
+      "center": 2,
+      "pairs": 243,
+      "source_range": [
+        0.27753331919347896,
+        0.3031117191899904
+      ],
+      "decoded_range": [
+        0.2685998830799434,
+        0.2996290093667291
+      ],
+      "paired_delta_range": [
+        -0.012694200771994235,
+        1.2520078257027834e-05
+      ],
+      "increasing": false,
+      "decreasing": false,
+      "threshold_separates": false
+    },
+    {
+      "center": 3,
+      "pairs": 243,
+      "source_range": [
+        0.2775338125764512,
+        0.3031121364586711
+      ],
+      "decoded_range": [
+        0.27920263181601385,
+        0.3136979775707396
+      ],
+      "paired_delta_range": [
+        -0.002026798811523345,
+        0.014661858689555107
+      ],
+      "increasing": false,
+      "decreasing": false,
+      "threshold_separates": false
+    },
+    {
+      "center": 4,
+      "pairs": 243,
+      "source_range": [
+        0.2775317693190305,
+        0.3031100599478387
+      ],
+      "decoded_range": [
+        0.2610544004303851,
+        0.30291532698931817
+      ],
+      "paired_delta_range": [
+        -0.022348879179025782,
+        0.003325855271767042
+      ],
+      "increasing": false,
+      "decreasing": false,
+      "threshold_separates": false
+    },
+    {
+      "center": 5,
+      "pairs": 243,
+      "source_range": [
+        0.27753173441805823,
+        0.3031117225699311
+      ],
+      "decoded_range": [
+        0.27556527263406333,
+        0.32006899112957493
+      ],
+      "paired_delta_range": [
+        -0.009185525552973528,
+        0.020106043028130405
+      ],
+      "increasing": false,
+      "decreasing": false,
+      "threshold_separates": false
+    },
+    {
+      "center": 6,
+      "pairs": 243,
+      "source_range": [
+        0.2775325796695954,
+        0.3031110672193878
+      ],
+      "decoded_range": [
+        0.26549228197293634,
+        0.30365979500085544
+      ],
+      "paired_delta_range": [
+        -0.01560310433478529,
+        0.008181731665992287
+      ],
+      "increasing": false,
+      "decreasing": false,
+      "threshold_separates": false
+    },
+    {
+      "center": 7,
+      "pairs": 243,
+      "source_range": [
+        0.27753338997899746,
+        0.30311189498350255
+      ],
+      "decoded_range": [
+        0.18779200476375604,
+        0.2127881133151842
+      ],
+      "paired_delta_range": [
+        -0.09908879790548433,
+        -0.08335491187015495
+      ],
+      "increasing": false,
+      "decreasing": true,
+      "threshold_separates": false
+    },
+    {
+      "center": 8,
+      "pairs": 243,
+      "source_range": [
+        0.27753338996786747,
+        0.30311189497237545
+      ],
+      "decoded_range": [
+        0.46633762662913075,
+        0.4873402837766446
+      ],
+      "paired_delta_range": [
+        0.17446788227007137,
+        0.2001225098469558
+      ],
+      "increasing": true,
+      "decreasing": false,
+      "threshold_separates": true
+    },
+    {
+      "center": 9,
+      "pairs": 243,
+      "source_range": [
+        0.27753338997899746,
+        0.30311189498350255
+      ],
+      "decoded_range": [
+        0.17539324102440934,
+        0.21266337453073347
+      ],
+      "paired_delta_range": [
+        -0.11448507500227156,
+        -0.08274438113344801
+      ],
+      "increasing": false,
+      "decreasing": true,
+      "threshold_separates": false
+    },
+    {
+      "center": 10,
+      "pairs": 243,
+      "source_range": [
+        0.2775316996142504,
+        0.3031102394342543
+      ],
+      "decoded_range": [
+        0.28336424457586934,
+        0.31957651161821005
+      ],
+      "paired_delta_range": [
+        0.0023562976479018505,
+        0.020345119374280407
+      ],
+      "increasing": false,
+      "decreasing": false,
+      "threshold_separates": false
+    },
+    {
+      "center": 11,
+      "pairs": 243,
+      "source_range": [
+        0.27753501069605335,
+        0.3031136201470549
+      ],
+      "decoded_range": [
+        0.17632372689998246,
+        0.20235019049074152
+      ],
+      "paired_delta_range": [
+        -0.1117612876371035,
+        -0.09339238272954928
+      ],
+      "increasing": false,
+      "decreasing": true,
+      "threshold_separates": false
+    },
+    {
+      "center": 12,
+      "pairs": 243,
+      "source_range": [
+        0.2775333900995091,
+        0.30311196460893663
+      ],
+      "decoded_range": [
+        0.36833676595913184,
+        0.37914075032709277
+      ],
+      "paired_delta_range": [
+        0.07092983059322772,
+        0.097111177195703
+      ],
+      "increasing": true,
+      "decreasing": false,
+      "threshold_separates": false
+    },
+    {
+      "center": 13,
+      "pairs": 243,
+      "source_range": [
+        0.27753987249681894,
+        0.30311858677253956
+      ],
+      "decoded_range": [
+        0.3985567544762935,
+        0.4095912764888506
+      ],
+      "paired_delta_range": [
+        0.1003285915297919,
+        0.12741347791734403
+      ],
+      "increasing": true,
+      "decreasing": false,
+      "threshold_separates": true
+    },
+    {
+      "center": 14,
+      "pairs": 243,
+      "source_range": [
+        0.2775233869765159,
+        0.30310192406544184
+      ],
+      "decoded_range": [
+        0.16798433770744803,
+        0.19444418663281127
+      ],
+      "paired_delta_range": [
+        -0.12187910953302764,
+        -0.09660689957494548
+      ],
+      "increasing": false,
+      "decreasing": true,
+      "threshold_separates": false
+    },
+    {
+      "center": 15,
+      "pairs": 243,
+      "source_range": [
+        0.2775332503332131,
+        0.30311182534694125
+      ],
+      "decoded_range": [
+        0.18301960830611172,
+        0.21007998294414645
+      ],
+      "paired_delta_range": [
+        -0.10439704461021487,
+        -0.08454099035139154
+      ],
+      "increasing": false,
+      "decreasing": true,
+      "threshold_separates": false
+    },
+    {
+      "center": 16,
+      "pairs": 243,
+      "source_range": [
+        0.2775366312926004,
+        0.30311527568517604
+      ],
+      "decoded_range": [
+        0.4845821374181272,
+        0.5017401098151608
+      ],
+      "paired_delta_range": [
+        0.19188953536940745,
+        0.2160237934622195
+      ],
+      "increasing": true,
+      "decreasing": false,
+      "threshold_separates": true
+    },
+    {
+      "center": 17,
+      "pairs": 243,
+      "source_range": [
+        0.2775333900995091,
+        0.30311196460893663
+      ],
+      "decoded_range": [
+        0.07590929002080443,
+        0.09401888283193184
+      ],
+      "paired_delta_range": [
+        -0.21767288145651612,
+        -0.19585793678084717
+      ],
+      "increasing": false,
+      "decreasing": true,
+      "threshold_separates": false
+    },
+    {
+      "center": 18,
+      "pairs": 243,
+      "source_range": [
+        0.27753987249681894,
+        0.30311858677253956
+      ],
+      "decoded_range": [
+        0.4850969960825189,
+        0.5039881878609422
+      ],
+      "paired_delta_range": [
+        0.19211552589140074,
+        0.220976531508203
+      ],
+      "increasing": true,
+      "decreasing": false,
+      "threshold_separates": true
+    },
+    {
+      "center": 19,
+      "pairs": 243,
+      "source_range": [
+        0.277516904579206,
+        0.30309513069756927
+      ],
+      "decoded_range": [
+        0.16917578368453462,
+        0.2119670675093071
+      ],
+      "paired_delta_range": [
+        -0.12743706678368064,
+        -0.07478250860740263
+      ],
+      "increasing": false,
+      "decreasing": true,
+      "threshold_separates": false
+    },
+    {
+      "center": 20,
+      "pairs": 243,
+      "source_range": [
+        0.2775433928616477,
+        0.3031218106395922
+      ],
+      "decoded_range": [
+        0.26160766627002924,
+        0.31616541992681296
+      ],
+      "paired_delta_range": [
+        -0.025419473366877554,
+        0.016636839581901153
+      ],
+      "increasing": false,
+      "decreasing": false,
+      "threshold_separates": false
+    },
+    {
+      "center": 21,
+      "pairs": 243,
+      "source_range": [
+        0.2775202851475084,
+        0.30309891232236874
+      ],
+      "decoded_range": [
+        0.2654721856833439,
+        0.3099398263486864
+      ],
+      "paired_delta_range": [
+        -0.01786825388274238,
+        0.012818797187768016
+      ],
+      "increasing": false,
+      "decreasing": false,
+      "threshold_separates": false
+    },
+    {
+      "center": 22,
+      "pairs": 243,
+      "source_range": [
+        0.2775267678323032,
+        0.303118008280667
+      ],
+      "decoded_range": [
+        0.2792530237511738,
+        0.31672921960283484
+      ],
+      "paired_delta_range": [
+        -0.002056087589436928,
+        0.019315291246426947
+      ],
+      "increasing": false,
+      "decreasing": false,
+      "threshold_separates": false
+    }
+  ]
+}

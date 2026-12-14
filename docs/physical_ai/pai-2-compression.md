@@ -830,6 +830,35 @@ the WEB response over errors separately at each command, then take the
 largest of the eight minima. Subtract the global source maximum from
 the smallest such peak across phases.
 
+#### Transfer to other conveyor positions
+
+We fixed the command at 157.5° and set a diagnostic threshold halfway
+between the center-16 selection extrema (39.3849% of the load). Each
+of the other 21 positions used the same 27 phase triplets, nine
+angular errors, 1.1 mm travel and (1.1, 0.9, 1.1) stiffness ratios.
+The comparison covers 5,103 paired evaluations outside center 16.
+Neighboring triplets share rollers, so these are dependent controls.
+
+| Range comparison across 243 pairs per position | Center indices |
+| --- | --- |
+| WEB range entirely above source, separated by the fixed threshold | 8, 13, 18 |
+| WEB range entirely above source, both below the threshold | 12 |
+| WEB range entirely below source | 7, 9, 11, 14, 15, 17, 19 |
+| Ranges overlap | 1, 2, 3, 4, 5, 6, 10, 20, 21, 22 |
+
+The response reverses across three adjacent placements. At centers
+16, 17 and 18 the paired changes are respectively +19.19 to +21.60,
+−21.77 to −19.59 and +19.21 to +22.10 percentage points. Each
+placement uses a separate platen calculation. A future export should
+be checked at all three positions with matched phase and angle errors.
+The midpoint is a local diagnostic. It has no mechanical significance
+as a load limit.
+
+Run `python -m scripts.check_roller_transfer` to reproduce the
+[placement ranges and signed paired changes](workcell-web-400-transfer.json).
+Overlapping ranges can coexist with consistent paired changes, as
+at center 1 where the WEB share rises by 0.75 to 1.95 points.
+
 #### Which roller profiles reproduce the high central load?
 
 We evaluated all eight combinations of source and WEB roller profiles

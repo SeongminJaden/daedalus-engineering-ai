@@ -6560,3 +6560,29 @@ Read `tracking_allowance.by_joint` for the individual radii and allowances,
 `continuous_bound` for the nominal segment, and `tracking_bound` for
 the adjusted lower height. The startup profile selector uses the tracking
 verdict when the six error bounds are supplied.
+
+#### Size tracking specifications for all requested floor-clearance moves
+
+For the 86 × 48 × 4.5 mm stock, use the 4 mm forearm extension and
+replace the preceding move with `--layout-clearance-segment primary extended 200`.
+Keep `--require-continuous-layout-clearance` and the six 0.001 rad error
+limits. Add `--size-layout-tracking-error-scale`.
+
+The full ±1 mrad request remains inconclusive on this move. The largest
+common scale supported by the clearance calculation is
+**0.9105837520582709**. The six forward-replay specifications are each
+0.000910583752058271 rad. Their combined height-loss allowance is
+1.714888335 mm, giving a lower height of **5.000000 mm**. This boundary
+has zero modeled headroom. Replacing all six original error limits with
+these replay values passes the 5 mm screen.
+
+Read `geometry.inter_pose_floor.tracking_scale_sizing` for the factor,
+the six error limits and the segment or tied segments with the lowest
+nominal bound. Sizing intersects all requested moves for the same
+layout, profile and length. It searches binary64 scale factors from 0
+through 1, rounds the six scaled error limits outward, and replays the
+same chord and height calculations used in the forward check. A full
+pass returns 1, including when all specified errors are zero. An
+unassessed move, nominal sampled violation, or insufficient nominal
+continuous bound supplies no supported scale. Stock qualification
+continues to use the originally requested errors.

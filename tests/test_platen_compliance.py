@@ -410,3 +410,17 @@ def test_share_gap_preserves_phase_and_allows_error_to_change_at_each_command():
     decoded[0, 0, 0] = np.nan
     with pytest.raises(ValueError, match="Nonfinite"):
         separation(source, decoded)
+
+
+def test_transfer_distinguishes_paired_growth_from_disjoint_ranges():
+    from scripts.check_roller_transfer import transfer
+
+    source = np.array([.2, .3])
+    paired = transfer(source, source+.05, .32)
+    assert paired["paired_delta_range"] == pytest.approx([.05, .05])
+    assert not paired["increasing"] and not paired["threshold_separates"]
+    assert transfer(source, source+.2, .35)["threshold_separates"]
+    assert not transfer(source, source+.2, .3)["threshold_separates"]
+    assert transfer(source, source-.15, .1)["decreasing"]
+    with pytest.raises(ValueError, match="finite paired"):
+        transfer(source, source[:1], .32)

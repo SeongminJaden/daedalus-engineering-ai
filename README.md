@@ -208,6 +208,13 @@ At ±2 mrad a feasible combination of joint offsets places the flange
 4.78 mm above the floor, below the 5 mm requirement.
 [Error budgets and a violating configuration](docs/physical_ai/execution_log.md#joint-tracking-error-and-floor-clearance).
 
+**Tracking specifications.** The profile comparison can now size
+joint error limits against the required floor clearance. In a second
+study, tightening only shoulder and elbow tracking to ±0.8 mrad
+while keeping the other four axes at ±1 mrad gives a minimum modeled
+height of 5.070 mm across 36 moves.
+[Uniform and per-axis tracking limits](docs/physical_ai/execution_log.md#sizing-joint-tracking-limits).
+
 [Project website](https://SeongminJaden.github.io/daedalus-engineering-ai/) · [한국어 소개](KR.md) · [Physical AI development plan](docs/physical_ai/README.md)
 
 ---

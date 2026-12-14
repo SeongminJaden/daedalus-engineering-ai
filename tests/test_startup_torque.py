@@ -1857,7 +1857,7 @@ def test_startup_outer_profile_comparison_reruns_actual_forearm_floor_geometry()
     qb=[0.,-1.,0.,0.,0.,0.]
     def between(end,count,continuous=False,floor=-.425,errors=None):
         result=compare_startup_profiles(qa,"j3_elbow",1.,layout_profiles_m=options[:1],
-            layout_clearance_segments=[("primary",end,count)],require_continuous_layout_clearance=continuous,layout_tracking_error_rad=errors,
+            layout_clearance_segments=[("primary",end,count)],require_continuous_layout_clearance=continuous,layout_tracking_error_rad=errors,size_layout_tracking_error_scale=errors is not None,
             **(kwargs|{"additional_poses":{"home":qb},"tip_floor_height_m":floor}))
         return result["comparisons"][0]
     endpoints=between("home",1)
@@ -1882,6 +1882,15 @@ def test_startup_outer_profile_comparison_reruns_actual_forearm_floor_geometry()
     uncertain=between("home",8,True,-.46,[0.,.05,0.,0.,0.,0.])["candidates"][0]
     assert not uncertain["passes"] and uncertain["rejection_reasons"]==[dict(check="tracking_inter_pose_floor",status="inconclusive")]
     assert uncertain["geometry"]["inter_pose_floor"]["continuous_status"]=="bounded_clear"
+    sizing=uncertain["geometry"]["inter_pose_floor"]["tracking_scale_sizing"]
+    assert sizing["status"]=="limited" and 0<sizing["maximum_scale"]<1
+    replay=between("home",8,True,-.46,list(sizing["scaled_max_abs_errors_rad"].values()))
+    assert replay["status"]=="selected"
+    assert replay["candidates"][0]["geometry"]["inter_pose_floor"]["segments"][0]["tracking_bound"]["lower_height_m"]==sizing["replay_lower_height_m"]
+    assert screen["tracking_scale_sizing"]["maximum_scale"]==1.
+    unresolved=between("unknown",2,True,-.46,[0.]*6)["candidates"][0]["geometry"]["inter_pose_floor"]
+    assert unresolved["tracking_scale_sizing"]["status"]=="unassessed"
+    assert unresolved["tracking_scale_sizing"]["maximum_scale"] is None
     for bad_errors in ([0.]*5,[0.]*5+[-1.],[float("nan")]*6):
         with pytest.raises(ValueError,match="six finite"):
             between("home",8,True,-.46,bad_errors)
@@ -1921,3 +1930,32 @@ def test_joint_tracking_chords_bound_real_corner_drops_and_saturate_at_pi():
     ref=heights(q)
     for signs in product((-1,1),repeat=6):
         assert np.max(ref-heights(q+errors*signs))<=bounds["total_height_loss_bound_m"]
+
+def test_tracking_scale_limiting_segment_and_next_larger_factor():
+    from fractions import Fraction
+    import math
+    from projects.manipulator.endpoint_floor_ik import _tracking_scale_sizing
+    rows={"shoulder":dict(max_abs_error_rad=.015,radius_bound_m=.7,vertical_projection_bound=1.)}
+    def segment(end,lower):
+        return dict(start="home",end=end,intervals=20,continuous_bound=dict(status="bounded_clear",lower_height_m=lower))
+    report=dict(segments=[segment("far",.011),segment("near",.006)],required_height_m=.005,
+                continuous_status="bounded_clear",tracking_status="inconclusive",tracking_allowance=dict(by_joint=rows))
+    result=_tracking_scale_sizing(report)
+    assert result["minimum_nominal_segments"]==[dict(start="home",end="near",intervals=20)]
+    def replay(scale):
+        exact=Fraction(.015)*Fraction(scale)
+        error=float(exact)
+        if error<exact:
+            error=math.nextafter(error,math.inf)
+        loss=1.4*math.sin(error/2)
+        return math.nextafter(.006-loss-64*math.ulp(1.)*loss,-math.inf)
+    assert replay(result["maximum_scale"])>=.005
+    assert replay(math.nextafter(result["maximum_scale"],1.))<.005
+    report["continuous_status"]="sampled_violation"
+    report["segments"][0]["continuous_bound"]["status"]="sampled_violation"
+    assert _tracking_scale_sizing(report)["maximum_scale"] is None
+    report["continuous_status"]="bounded_clear"
+    report["segments"][0]["continuous_bound"]["status"]="bounded_clear"
+    rows["shoulder"]["max_abs_error_rad"]=0.
+    report["tracking_status"]="bounded_clear"
+    assert _tracking_scale_sizing(report)["maximum_scale"]==1.
