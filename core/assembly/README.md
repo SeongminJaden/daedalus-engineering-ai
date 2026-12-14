@@ -5942,3 +5942,27 @@ solve has a 2.999945 mm verified residual after 200 iterations. Inspect
 joint angles and residuals. An unresolved target inside the sphere requires further analysis. The result covers tool-origin position only.
 Tool orientation, the path to each recovered pose, and floor clearance
 of the changed configurations require independent checks.
+
+#### Compare forearm lengths for the raised-mount endpoints
+
+On the preceding 36 mm lift case append
+`--forearm-length-changes-m .003 .005 .010`. The baseline forearm is
+165.461538 mm long. Each candidate adds the specified change to the
+forearm stock length and to the wrist roll joint's forearm-local X
+origin. The original nine world targets remain fixed across candidates.
+
+| Added forearm length | Shoulder reach bound | Endpoints within 1 µm | Largest position residual |
+| ---: | ---: | ---: | ---: |
+| 0 mm | 600 mm | 8/9 | 2.999945 mm |
+| 3 mm | 603 mm | 9/9 | 0.611148 µm |
+| 5 mm | 605 mm | 9/9 | 0.024702 µm |
+| 10 mm | 610 mm | 9/9 | 0.291197 µm |
+
+The smallest tested extension that recovers every endpoint is 3 mm.
+Under `mount_lift_forearm_length_study.candidates`, each row records
+the actual length, downstream origin, recovered configurations, joint
+limit checks and per-target residuals. Solver residuals within tolerance
+are numerical termination values. These comparisons check position
+kinematics only. The original arm remains the subject of the motion and
+load reports. The longer stocks need new structural, actuator, swept
+clearance and path checks before selection.

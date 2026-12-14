@@ -131,3 +131,17 @@ def test_shift_and_scale_fit_separates_uniform_growth_from_shape_change():
     assert stretched["rms_after_mm"] > .01
     with pytest.raises(ValueError, match="identifiable"):
         fit_support_shift(np.zeros((1, 2)), rectangle, fit_scale=True)
+
+
+def test_phase_fit_recovers_rotated_asymmetric_profile_and_scale():
+    from scripts.measure_platen_phase import fit_support_phase
+
+    profile = np.array([[-2., -1.], [1., -1.], [2., .5], [-.6, 1.5]])
+    angle = np.radians(37.5)
+    c, s = np.cos(angle), np.sin(angle)
+    rotated = profile @ np.array([[c, s], [-s, c]])
+    fit = fit_support_phase(profile, 1.03*rotated + [.07, -.03])
+    assert fit["rotation_deg"] == 37.5
+    assert fit["shift_xy_mm"] == pytest.approx([.07, -.03])
+    assert fit["scale"] == pytest.approx(1.03)
+    assert fit["rms_after_mm"] < 1e-12

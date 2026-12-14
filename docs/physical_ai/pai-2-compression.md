@@ -531,6 +531,23 @@ still take a majority load. These controls leave angular misalignment
 and nonuniform shape changes unresolved. See
 [`roller_20_translation_and_scale`](workcell-web-400-platen-phase.json).
 
+#### Does a phase shift explain the remaining support difference?
+
+For each of 720 half-degree rotations of the roller 20 source profile,
+we refitted a translation and a positive uniform scale. The lowest RMS
+support difference on this grid was **110.63 µm** at 345.5° with scale
+1.003979. The fixed-orientation fit gave 110.75 µm. The small improvement
+and near-symmetry of the roller limit interpretation of the fitted angle.
+The experiment did not measure a physical shaft angle.
+
+With the two outer source rollers unchanged, the transformed source
+center carried a majority load at 22 of 720 orientations and peaked at
+51.03%. Applying the inverse transformation to the WEB center left 129
+majority-load orientations and a 76.37% peak. The grid search therefore
+did little to reduce the residual error. The preceding command records
+the [fit and both controls](workcell-web-400-platen-phase.json) under
+`roller_20_similarity`.
+
 #### Placement sensitivity with compliant supports
 
 At W/k = 0.5 mm we translated the platen and its centered vertical load

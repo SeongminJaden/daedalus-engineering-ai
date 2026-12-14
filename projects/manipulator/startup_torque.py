@@ -509,7 +509,7 @@ def _floor_limited_prefix(arm, axis, poses, travel, links, attachments, floor, c
                 first_rejected_prefix_rad=signed(hi),minimum_witness=best,limiting_witness=failure)
 
 
-def _mount_lift_reach(arm, axis, poses, travel_check, lift):
+def _mount_lift_reach(arm, axis, poses, travel_check, lift, original_targets=None):
     displacement = -gravity_vector(1.)*lift
     tolerance = 1e-6
     rows, unresolved, outside, skipped = {}, [], [], []
@@ -534,7 +534,8 @@ def _mount_lift_reach(arm, axis, poses, travel_check, lift):
             continue
         seed = list(q)
         seed[axis] = stroke["end_rad"]
-        target = forward_kinematics(arm,seed).tool_position()
+        target = (forward_kinematics(arm,seed).tool_position() if original_targets is None
+                  else np.asarray(original_targets[name],dtype=float))
         # Express the unchanged world target in the translated base frame.
         ik = inverse_kinematics(arm,target-displacement,q0=seed,tolerance_m=tolerance,max_iterations=200)
         achieved = forward_kinematics(arm,ik.q).tool_position()+displacement
@@ -563,6 +564,25 @@ def _mount_lift_reach(arm, axis, poses, travel_check, lift):
                 reach_bound_center_world_m=center.tolist(),reach_bound_radius_m=radius,
                 all_endpoints_recovered=not skipped and not unresolved and not outside,
                 largest_residual_pose=worst,largest_residual_m=evaluated[worst]["residual_m"] if worst is not None else None)
+
+
+def _forearm_length_candidates(arm,axis,poses,travel_check,lift,baseline,deltas):
+    targets = {name:row["target_world_m"] for name,row in baseline["poses"].items() if "target_world_m" in row}
+    initial_length = arm.link("forearm").length_m
+    options = []
+    for delta in sorted(deltas):
+        candidate = arm.model_copy(deep=True)
+        length = initial_length+delta
+        candidate.link("forearm").length_m = length
+        wrist = candidate.joint("j4_wrist_roll")
+        origin = wrist.origin_transform().copy()
+        origin[0,3] += delta
+        wrist.origin = origin.tolist()
+        reach = _mount_lift_reach(candidate,axis,poses,travel_check,lift,original_targets=targets)
+        options.append(dict(length_change_m=delta,forearm_length_m=length,wrist_origin_forearm_m=origin[:3,3].tolist(),
+                            endpoint_reach=reach))
+    return dict(original_forearm_length_m=initial_length,candidates=options,
+                length_changes_recovering_all_m=[row["length_change_m"] for row in options if row["endpoint_reach"]["all_endpoints_recovered"]])
 
 
 def _rest_to_rest(travel, speeds, accelerations):
@@ -802,7 +822,7 @@ def _common_probe_length(option):
 
 
 def startup_torque(pose_rad, joint, acceleration_rad_s2, *, payload_kg=0., payload_com_m=(0.,0.,0.), tool_mass_kg=0., tool_com_m=(0.,0.,0.), ratio=None, section_overrides=None, limits_nm=None,
-                   acceleration_range_rad_s2=None, rating_reserve=0., motor_ratios=None, rotor_inertia_kg_m2=None, shaft_curve=None, shaft_braking_curve=None, braking_power_limit_w=None, travel_rad=None, tip_floor_height_m=None, stroke_envelope_links=None, attachment_boxes=None, size_floor_travel=False, floor_clearance_m=0., mount_lift_reach_m=None,
+                   acceleration_range_rad_s2=None, rating_reserve=0., motor_ratios=None, rotor_inertia_kg_m2=None, shaft_curve=None, shaft_braking_curve=None, braking_power_limit_w=None, travel_rad=None, tip_floor_height_m=None, stroke_envelope_links=None, attachment_boxes=None, size_floor_travel=False, floor_clearance_m=0., mount_lift_reach_m=None, forearm_length_changes_m=None,
                    motor_rating_nm=None, motor_speed_check_rad_s=None, transmission=None, running_point=None, output_speed_rad_s=None, speed_range_rad_s=None, additional_poses=None, interior_samples=0, gravity_structure=False,
                    forearm_stress_limit_pa=None, tool_bending_limit_m=None, forearm_walls_m=None, forearm_wall_deviations_m=None, export_selected_directory=None, tcp_bending_limit=None, probe_length_limit=None):
     for label, limit in (("Forearm stress", forearm_stress_limit_pa), ("Tool bending", tool_bending_limit_m)):
@@ -885,6 +905,12 @@ def startup_torque(pose_rad, joint, acceleration_rad_s2, *, payload_kg=0., paylo
                 or any(not math.isfinite(v) or v < 1 for v in motor_ratios) or len(set(motor_ratios)) != len(motor_ratios)
                 or rotor_inertia_kg_m2 is None or not math.isfinite(rotor_inertia_kg_m2) or rotor_inertia_kg_m2 < 0):
             raise ValueError("Motor ratio screening needs a signed acceleration range, finite nonnegative rotor inertia and one or more distinct ratios >= 1")
+    if forearm_length_changes_m is not None:
+        length = arm.link("forearm").length_m
+        if (mount_lift_reach_m is None or not len(forearm_length_changes_m) or
+                len(set(forearm_length_changes_m)) != len(forearm_length_changes_m) or
+                any(not math.isfinite(length+d) or length+d <= 0 for d in forearm_length_changes_m)):
+            raise ValueError("Forearm length study needs a mount lift and distinct finite changes yielding positive lengths")
     if mount_lift_reach_m is not None and (travel_rad is None or not math.isfinite(mount_lift_reach_m) or mount_lift_reach_m < 0):
         raise ValueError("Mount reach check needs signed travel and a finite nonnegative lift in metres")
     if not math.isfinite(floor_clearance_m) or floor_clearance_m < 0 or (floor_clearance_m and not size_floor_travel):
@@ -1129,6 +1155,9 @@ def startup_torque(pose_rad, joint, acceleration_rad_s2, *, payload_kg=0., paylo
         report["tool_tip_height_check"] = _stroke_tip_height(arm,axis,poses,report["joint_travel_check"],tip_floor_height_m)
     if mount_lift_reach_m is not None:
         report["mount_lift_endpoint_reach"] = _mount_lift_reach(arm,axis,poses,travel_check,mount_lift_reach_m)
+    if forearm_length_changes_m is not None:
+        report["mount_lift_forearm_length_study"] = _forearm_length_candidates(
+            arm,axis,poses,travel_check,mount_lift_reach_m,report["mount_lift_endpoint_reach"],forearm_length_changes_m)
     if attachment_boxes is not None:
         heights = _sweep_boxes(arm,axis,poses,travel_check,attachment_corners,set(attachment_corners),
                                tip_floor_height_m,attached=True)
@@ -1245,6 +1274,7 @@ if __name__ == "__main__":
                         help="Repeat in increasing speed order for a symmetric nonincreasing shaft torque curve")
     parser.add_argument("--shaft-braking-curve-point", type=float, nargs=2, action="append", metavar=("ABS_RAD_S","AVAILABLE_NM"),
                         help="Optional curve for negative motor shaft power; standstill uses the primary curve")
+    parser.add_argument("--forearm-length-changes-m",type=float,nargs="+",help="Compare explicit forearm length changes in metres for raised-mount position recovery")
     parser.add_argument("--mount-lift-reach-m",type=float,help="Recover original world endpoints with position-only IK after a vertical mount lift in metres")
     parser.add_argument("--size-floor-travel",action="store_true",help="Find the largest requested signed stroke prefix clearing the floor at all starts")
     parser.add_argument("--floor-clearance-m",type=float,default=0.,help="Extra clearance above the floor for stroke prefix sizing")
@@ -1274,7 +1304,7 @@ if __name__ == "__main__":
                          additional_poses=load_waypoints(args.additional_poses) if args.additional_poses else None, interior_samples=args.interior_samples, gravity_structure=args.gravity_structure,
                          forearm_stress_limit_pa=args.forearm_stress_limit_pa, tool_bending_limit_m=args.tool_bending_limit_m, forearm_walls_m=args.forearm_walls_m, forearm_wall_deviations_m=args.forearm_wall_deviation_m, export_selected_directory=args.export_selected, tcp_bending_limit=args.tcp_bending_limit, probe_length_limit=args.probe_length_limit,
                          acceleration_range_rad_s2=args.size_acceleration_range, rating_reserve=args.rating_reserve,
-                         motor_ratios=args.motor_ratios, rotor_inertia_kg_m2=args.rotor_inertia_kg_m2, shaft_curve=args.shaft_curve_point, shaft_braking_curve=args.shaft_braking_curve_point, braking_power_limit_w=args.shaft_braking_power_limit_w, travel_rad=args.travel_rad, tip_floor_height_m=args.tip_floor_height_m, stroke_envelope_links=args.stroke_envelope_link, attachment_boxes=args.attachment_box, size_floor_travel=args.size_floor_travel, floor_clearance_m=args.floor_clearance_m, mount_lift_reach_m=args.mount_lift_reach_m,
+                         motor_ratios=args.motor_ratios, rotor_inertia_kg_m2=args.rotor_inertia_kg_m2, shaft_curve=args.shaft_curve_point, shaft_braking_curve=args.shaft_braking_curve_point, braking_power_limit_w=args.shaft_braking_power_limit_w, travel_rad=args.travel_rad, tip_floor_height_m=args.tip_floor_height_m, stroke_envelope_links=args.stroke_envelope_link, attachment_boxes=args.attachment_box, size_floor_travel=args.size_floor_travel, floor_clearance_m=args.floor_clearance_m, mount_lift_reach_m=args.mount_lift_reach_m, forearm_length_changes_m=args.forearm_length_changes_m,
                          motor_rating_nm=args.motor_rating_nm, motor_speed_check_rad_s=args.motor_speed_check_rad_s, transmission=args.startup_transmission, running_point=args.running_point, output_speed_rad_s=args.output_speed_rad_s, speed_range_rad_s=args.size_speed_range, limits_nm=args.limits_nm, section_overrides=_parse_sections(args.compare_section)),
                          indent=2, allow_nan=False))
     except (OSError, ValueError, OverflowError) as exc:

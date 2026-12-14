@@ -1365,3 +1365,33 @@ def test_mount_reach_inside_sphere_with_inconclusive_ik_is_unresolved(monkeypatc
     result=solver._mount_lift_reach(arm,2,poses,travel,.036)
     assert result["unresolved_poses"]==["bent"] and not result["outside_reach_bound_poses"]
     assert result["poses"]["bent"]["target_distance_from_bound_center_m"]<result["reach_bound_radius_m"]
+
+
+def test_forearm_length_study_retains_targets_and_replays_extended_geometry():
+    import numpy as np
+    from core.assembly import forward_kinematics
+    from projects.manipulator.startup_torque import _mount_lift_reach,_joint_travel_check,_forearm_length_candidates
+    arm=build_arm()
+    length=arm.link("forearm").length_m
+    poses={"extended":[0]*6,"bent":[0,.5,-1,.2,.5,.3]}
+    travel=_joint_travel_check(arm.actuated_joints()[2],2,poses,-.27)
+    baseline=_mount_lift_reach(arm,2,poses,travel,.036)
+    study=_forearm_length_candidates(arm,2,poses,travel,.036,baseline,[.01,-.001,.003,.005])
+    assert study["length_changes_recovering_all_m"]==[.003,.005,.01]
+    assert arm.link("forearm").length_m == length and arm.joint("j4_wrist_roll").origin[0][3]==length
+    for row in study["candidates"]:
+        delta=row["length_change_m"]
+        reach=row["endpoint_reach"]
+        assert row["forearm_length_m"]==pytest.approx(length+delta)
+        assert reach["reach_bound_radius_m"]==pytest.approx(.6+delta)
+        for name,e in reach["poses"].items():
+            assert e["target_world_m"]==baseline["poses"][name]["target_world_m"]
+            q=e["solution_angles_rad"]
+            # Adding delta in forearm-local X translates all downstream frames by
+            # delta times the original world forearm axis at this configuration.
+            original=forward_kinematics(arm,q)
+            actual=original.tool_position()+delta*original.link_transforms["forearm"][:3,0]+np.array([0,.036,0])
+            assert actual==pytest.approx(e["achieved_world_m"],abs=1e-13)
+            assert arm.within_limits(q,tol=0.)
+    with pytest.raises(ValueError,match="length study"):
+        startup_torque([0]*6,"j3_elbow",1.,forearm_length_changes_m=[.003])

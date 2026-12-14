@@ -204,5 +204,38 @@
         0.11688659553203706
       ]
     }
+  },
+  "roller_20_similarity": {
+    "rotation_deg": 345.5,
+    "shift_xy_mm": [
+      -0.012365691054284525,
+      -0.029218210021370435
+    ],
+    "scale": 1.0039786863021372,
+    "rms_after_mm": 0.11063345396932427,
+    "fit_only": {
+      "samples": 720,
+      "all_above_two_percent": 720,
+      "middle_above_half": 22,
+      "middle_median": 0.43891849925706694,
+      "middle_peak_deg": 202.5,
+      "shares_at_middle_peak": [
+        0.24537686051646546,
+        0.5102714578386909,
+        0.24435168164485077
+      ]
+    },
+    "fit_removed": {
+      "samples": 720,
+      "all_above_two_percent": 720,
+      "middle_above_half": 129,
+      "middle_median": 0.2772346249918911,
+      "middle_peak_deg": 52.5,
+      "shares_at_middle_peak": [
+        0.11830168176959432,
+        0.7637076944329735,
+        0.11799062379743219
+      ]
+    }
   }
 }

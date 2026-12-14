@@ -55,6 +55,27 @@ def fit_support_shift(source, decoded, samples=720, *, fit_scale=False):
                 rms_after_mm=float(np.sqrt(np.mean(residual**2))))
 
 
+def fit_support_phase(source, decoded, samples=720):
+    """Search cyclic shifts of the sampled support function, refitting scale and XY."""
+    theta = np.arange(samples) * (2*np.pi/samples)
+    directions = np.column_stack((np.sin(theta), np.cos(theta)))
+    reference = np.array([(source @ u).max() for u in directions])
+    target = np.array([(decoded @ u).max() for u in directions])
+    best = None
+    for step in range(samples):
+        design = np.column_stack((directions, np.roll(reference, -step)))
+        coefficients, _, rank, _ = np.linalg.lstsq(design, target, rcond=None)
+        if rank != 3 or coefficients[2] <= 0:
+            continue
+        rms = float(np.sqrt(np.mean((target - design @ coefficients)**2)))
+        if best is None or rms < best["rms_after_mm"]:
+            best = dict(rotation_deg=step*360/samples, shift_xy_mm=coefficients[:2].tolist(),
+                        scale=float(coefficients[2]), rms_after_mm=rms)
+    if best is None:
+        raise ValueError("No identifiable positive-scale profile fit")
+    return best
+
+
 def measure(directory, data):
     prior = json.loads((data / "workcell-web-400-platen-compliance.json").read_text())
     axes = np.array(json.loads((data / "workcell-web-400-roller-width.json").read_text())["axes_xy_m"])
@@ -97,6 +118,16 @@ def measure(directory, data):
         shares = sweep([source[0], center, source[2]], centers, result["full_load_travel_mm"], 720)
         scaled[label] = summarize(shares)
     result["roller_20_translation_and_scale"] = scaled
+    phase = fit_support_phase(source[1], decoded[1])
+    angle = np.radians(phase["rotation_deg"])
+    c, s = np.cos(angle), np.sin(angle)
+    rotation = np.array([[c, s], [-s, c]])
+    fitted = (source[1] @ rotation)*phase["scale"] + phase["shift_xy_mm"]
+    corrected = ((decoded[1] - phase["shift_xy_mm"]) @ rotation.T)/phase["scale"]
+    for label, center in (("fit_only", fitted), ("fit_removed", corrected)):
+        shares = sweep([source[0], center, source[2]], centers, result["full_load_travel_mm"], 720)
+        phase[label] = summarize(shares)
+    result["roller_20_similarity"] = phase
     return result
 
 

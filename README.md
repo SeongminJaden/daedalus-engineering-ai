@@ -132,6 +132,9 @@ Adding an illustrative tool and workpiece brings a workpiece corner
 A 36 mm base lift clears the floor for unchanged commands, but puts one
 original endpoint 2.84 mm beyond the arm's maximum reach.
 [Mount height and task reach](docs/physical_ai/execution_log.md#mount-height-and-task-reach).
+Extending the forearm by 3 mm recovered all nine tool positions, but
+the computed poses still placed the attachments below the floor.
+[Length comparison](docs/physical_ai/execution_log.md#forearm-length-and-endpoint-clearance).
 
 [Project website](https://SeongminJaden.github.io/daedalus-engineering-ai/) · [한국어 소개](KR.md) · [Physical AI development plan](docs/physical_ai/README.md)
 

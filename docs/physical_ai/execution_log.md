@@ -8918,3 +8918,28 @@ The [roller 20 size control](pai-2-compression.md#does-uniform-scaling-account-f
 left 128 of 720 orientations above half load after fitting and removing
 translation and uniform scale. The WEB dashboard showed all 13 reports
 as New without replies and 43 credits. No new upload was made.
+
+### Forearm length and endpoint clearance
+
+On 2026-12-14 we ran the [36 mm mount study](../../core/assembly/README.md#compare-forearm-lengths-for-the-raised-mount-endpoints)
+with `--forearm-length-changes-m .002 .003 .005 .010`. Each trial kept
+the original nine tool targets and the −0.27 rad reference stroke.
+
+| Extension | Targets recovered within 1 µm | Range of lowest attachment heights at recovered endpoints |
+| ---: | ---: | ---: |
+| 2 mm | 8/9 | −37.304 to −14.329 mm |
+| 3 mm | 9/9 | −37.322 to −1.661 mm |
+| 5 mm | 9/9 | −37.347 to −6.199 mm |
+| 10 mm | 9/9 | −37.346 to −12.904 mm |
+
+For an independent check we moved the root transform and wrist origin,
+replayed each returned joint vector and projected the tool and workpiece
+boxes onto world Y as in the preceding study. Every recovered solution
+intersected the floor. The position solver imposes no orientation or
+obstacle constraints. Other solutions may exist. The next comparison
+should constrain clearance during the solve before ranking lengths.
+
+The [roller phase control](pai-2-compression.md#does-a-phase-shift-explain-the-remaining-support-difference)
+lowered the RMS support residual from 110.75 to 110.63 µm. It used
+the archived job 400 profiles. The WEB dashboard showed 13 New reports
+without replies and 43 credits. No new optimization was submitted.
