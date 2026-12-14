@@ -44,9 +44,10 @@ def closest(a,b):
     return lp.x
 
 
-def measure(data):
+def measure(data, window=None):
     ref = json.loads((data / "workcell-web-400-force-scale.json").read_text())
-    window = ref["command_deg"], ref["code_deg"]
+    if window is None:
+        window = ref["command_deg"], ref["code_deg"]
     limits = (.998,1.002)
     prior, ticks, grids = force_grid(data, limits, window, evaluate=segment)
     source, web = [grids[key].reshape(-1,2,3) for key in ("source","decoded")]
@@ -72,4 +73,11 @@ def measure(data):
 
 
 if __name__ == "__main__":
-    print(json.dumps(measure(Path("docs/physical_ai")), indent=2, allow_nan=False))
+    import argparse
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--adjacent",action="store_true",help="Compare neighboring codes and the clipped command window")
+    data = Path("docs/physical_ai")
+    windows = [(22.670,22.670),(22.670,22.680),(22.650,22.675)]
+    result = [measure(data,w) for w in windows] if parser.parse_args().adjacent else measure(data)
+    print(json.dumps(result, indent=2, allow_nan=False))

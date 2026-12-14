@@ -1289,3 +1289,43 @@ def test_continuous_force_match_inside_segment_and_contact_guard():
         segment(lanes, settings, (.2, 1.3))
     ends = segment(lanes, settings, (.7, 1.3))
     assert np.mean(ends, axis=0) == pytest.approx([.2, .6, .2])
+
+
+def test_adjacent_code_witnesses_replay_under_actual_load():
+    import json
+    from pathlib import Path
+
+    def read(key):
+        return json.loads((Path(__file__).resolve().parents[1] / "docs/physical_ai" /
+                           f"workcell-web-400-{key}.json").read_text())
+
+    hulls = read("roller-hulls")
+    axes = np.asarray(read("roller-width")["axes_xy_m"])
+    phases = read("phase-mixed")["neighbor_shifts_deg"]
+    plan = read("phase-readback")
+    settings = plan["settings"]
+    rows = read("force-adjacent")
+    assert len(rows) == 3
+    assert min(rows, key=lambda r:r["error"])["error"] < read("force-segments")["error"]
+    for row in rows:
+        center = row["center"]
+        base = next(r["base_offsets_deg"] for r in plan["results"] if r["center"] == center)
+        forces = []
+        for side,profile in (("source","source"),("web","decoded")):
+            w = row[side]
+            assert abs(w["angle_deg"]-row["command_deg"]) <= .025000001
+            assert abs(w["angle_deg"]-row["code_deg"]) <= .004000001
+            left,right = phases[w["phase"]]
+            lanes = []
+            for i,offset in enumerate(np.asarray(base)+[left,0,right],center-1):
+                a = np.radians(w["angle_deg"]+offset)
+                c,s = np.cos(a),np.sin(a)
+                lanes.append(np.asarray(hulls[profile]["xy_mm"][i]) @ [[c,s],[-s,c]]
+                             + 1000*(axes[i]-axes[center]))
+            scale = w["load_ratio"]
+            assert row["load_limits"][0] <= scale <= row["load_limits"][1]
+            r = reactions(lanes, settings["travel_mm"]*scale,
+                          stiffness_ratios=settings["stiffness_ratios"])
+            forces.append(scale*np.array(r["shares"]))
+            assert forces[-1] == pytest.approx(w["forces"],abs=1e-9)
+        assert max(abs(forces[0]-forces[1]))/2 == pytest.approx(row["error"],abs=1e-9)

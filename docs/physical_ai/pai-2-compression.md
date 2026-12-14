@@ -2589,6 +2589,31 @@ stops if the active contacts differ at either end. This result
 covers continuous load at one code with discrete angular samples.
 It is an offline model of the archived geometry.
 
+#### Adjacent encoder codes under continuous load
+
+Does the closest code at nominal load remain the closest with load
+uncertainty? We retained the 169 phase pairs, independent load ratios
+from 0.998 to 1.002, and the 0.001° angular grid. The last row tests
+the same code with a command that clips its compatible angle range.
+
+| Command | Code | Angles per phase | First shared reading, error per channel (% W₀) |
+| ---: | ---: | ---: | ---: |
+| 22.670° | 22.670° | 9 | 0.058155 |
+| 22.670° | 22.675° | 9 | 0.057708 |
+| 22.670° | 22.680° | 9 | 0.057277 |
+| 22.650° | 22.675° | 5 | 0.058416 |
+
+At nominal load, 22.680° required 0.06050% versus 0.05849% for
+22.675°. The ordering reversed. At 22.680° the source can use
+99.8198% load at 22.676° while the WEB model uses 99.8% at 22.684°.
+All four thresholds still exceed the assumed ±0.05% sensor error.
+This local comparison cannot establish the minimum across all codes.
+
+Run `python -m scripts.check_force_segments --adjacent` for the
+[three additional cases](workcell-web-400-force-adjacent.json).
+The regression test rotates the hulls by matrix multiplication and
+solves all six endpoint or interior witness loads directly.
+
 #### Which roller profiles reproduce the high central load?
 
 We evaluated all eight combinations of source and WEB roller profiles

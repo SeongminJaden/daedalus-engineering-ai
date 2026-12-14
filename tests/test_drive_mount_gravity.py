@@ -220,3 +220,41 @@ def test_signed_travel_couples_tool_coordinates_and_reverses_with_direction():
             screen(invalid)
     with pytest.raises(ValueError,match="single CoM sizing mode"):
         drive_mount_gravity(rows,masses,q,static_loads=load,size_payload_com_direction=[1,0,0],size_payload_com_axis="x")
+
+
+def test_fixture_box_intersects_torque_before_rounding_and_keeps_tied_faces():
+    from fractions import Fraction
+    from projects.manipulator.drive_mount_gravity import _fixture_box_study
+    row={("roll","home"):(Fraction(0),Fraction(2),Fraction(1),["gearbox_output"])}
+    study=_fixture_box_study([-.25,-.5,0,.25,.5,0],[0,0,0],[.5,1.,0.],{"peak":row})
+    r=study["peak"]
+    assert (r["minimum_distance_m"],r["maximum_distance_m"])==(-.5,.5)
+    assert {w.get("axis",w.get("joint")) for w in r["upper_witnesses"]}=={"x","y","roll"}
+    assert {(w["axis"],w["face"]) for w in study["coincident_faces"]}=={("z","minimum"),("z","maximum")}
+    outside=_fixture_box_study([0,1,0,1,2,1],[0,0,0],[1,0,0],{"peak":row})
+    assert outside["geometry"]["status"]=="infeasible"
+    assert outside["peak"]["constant_overloads"]==[dict(criterion="fixture_box",axis="y",face="minimum",coordinate_m=1)]
+    point=_fixture_box_study([1,0,0,1,0,0],[0,0,0],[1,0,0],{"peak":row})
+    assert point["geometry"]["minimum_distance_m"]==point["geometry"]["maximum_distance_m"]==1.
+    assert point["peak"]["status"]=="infeasible"
+
+
+def test_fixture_option_validates_inputs_and_retains_entire_torque_only_range():
+    rows,masses,names=study_inputs()
+    for row in rows:
+        row.update(ratio=10.,blocked_output_transfer_factor=.5,motor_torque_rating_nm=1000.,
+                   output_torque_rating_nm=1000.,motor_continuous_torque_nm=1000.)
+    load=dict(tool_mass_kg=0.,tool_com_m=[0.]*3,payload_kg=0.,payload_com_m=[.1,0,0])
+    def solve(box,direction=(1,0,0)):
+        return drive_mount_gravity(rows,masses,{"home":[0.]*6},static_loads=load,
+                                   size_payload_com_direction=direction,payload_com_box_m=box)
+    s=solve([.2,0,0,.4,0,0])["static_holding"]["payload_com_direction_capacity"]
+    assert s["peak"]["minimum_distance_m"] is None and s["peak"]["maximum_distance_m"] is None
+    for k in ("peak","continuous_proxy","geometry"):
+        r=s["fixture_box"][k]
+        assert r["minimum_distance_m"]==pytest.approx(.1) and r["maximum_distance_m"]==pytest.approx(.3)
+    for box in ([0]*5,[1,0,0,0,1,1],[0,0,0,1,1,math.nan]):
+        with pytest.raises(ValueError,match="fixture box"):
+            solve(box)
+    with pytest.raises(ValueError,match="fixture box"):
+        solve([0]*6,None)

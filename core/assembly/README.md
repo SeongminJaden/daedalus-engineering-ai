@@ -8063,3 +8063,31 @@ continuous-rating proxy. Query
 the normalized direction and the limiting joint, pose and torque side.
 The computed bounds include the change in all three moment arms along
 one path. They apply only to the specified mass, line and poses.
+
+#### Restrict the center-travel line to a fixture envelope
+
+Add the two options below to the previous Flex holding command. They
+specify a tool-frame line and a closed box in metres, with the three
+minimum coordinates followed by the three maxima.
+
+```sh
+--size-payload-com-direction 0 1 -1 --payload-com-box-m 0 .04 -.03 .02 .09 .03
+```
+
+At 20.61 kg the line alone admits peak holding distances from
+−61.350 to +26.502 mm. The fixture allows −29.698 to +41.012 mm.
+Their intersection is **−29.698 to +26.502 mm**. The negative
+endpoint reaches the fixture's y minimum of 40 mm. The positive
+endpoint reaches the tilted tool-roll torque limit before the
+opposite fixture face. The combined continuous-rating proxy remains
+infeasible.
+
+Read `payload_com_direction_capacity.fixture_box` for the geometric
+interval and both combined holding intervals. The torque-only ranges
+remain available alongside the fixture result. All faces and joints
+tying an endpoint are reported. A line parallel to and outside any
+face misses the box. A line lying on a face records that coincidence
+without imposing an additional travel limit. An input center outside
+the box can still enter it at nonzero travel. The box restricts
+admissible center positions only. It supplies no evidence about
+gripper contact, friction or collision clearance.

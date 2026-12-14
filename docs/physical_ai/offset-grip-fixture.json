@@ -1,0 +1,969 @@
+{
+  "wrist_y_max_m": {
+    "extended": 0.0225,
+    "folded": 0.0225,
+    "primary": 0.02814427565520629,
+    "tilted": 0.026521557944316758
+  },
+  "probe_side_m": 0.01,
+  "checks": [
+    {
+      "pose": "extended",
+      "center_m": [
+        -0.104,
+        0.023,
+        0.0
+      ],
+      "closest": {
+        "link": "wrist_pitch_body",
+        "distance_m": 0.0,
+        "overlap_volume_m3": 3.9999999999999993e-07,
+        "status": "overlap",
+        "witness_tool_m": [
+          [
+            -0.109,
+            0.0225,
+            0.005
+          ],
+          [
+            -0.109,
+            0.0225,
+            0.005
+          ]
+        ]
+      }
+    },
+    {
+      "pose": "extended",
+      "center_m": [
+        -0.104,
+        0.0354,
+        0.0
+      ],
+      "closest": {
+        "link": "wrist_pitch_body",
+        "distance_m": 0.007899999999999999,
+        "overlap_volume_m3": 0.0,
+        "status": "separated",
+        "witness_tool_m": [
+          [
+            -0.109,
+            0.0304,
+            0.005
+          ],
+          [
+            -0.109,
+            0.0225,
+            0.005
+          ]
+        ]
+      }
+    },
+    {
+      "pose": "folded",
+      "center_m": [
+        -0.104,
+        0.023,
+        0.0
+      ],
+      "closest": {
+        "link": "wrist_pitch_body",
+        "distance_m": 0.0,
+        "overlap_volume_m3": 3.9999999999999993e-07,
+        "status": "overlap",
+        "witness_tool_m": [
+          [
+            -0.109,
+            0.0225,
+            0.005
+          ],
+          [
+            -0.109,
+            0.0225,
+            0.005
+          ]
+        ]
+      }
+    },
+    {
+      "pose": "folded",
+      "center_m": [
+        -0.104,
+        0.0354,
+        0.0
+      ],
+      "closest": {
+        "link": "wrist_pitch_body",
+        "distance_m": 0.007899999999999999,
+        "overlap_volume_m3": 0.0,
+        "status": "separated",
+        "witness_tool_m": [
+          [
+            -0.109,
+            0.0304,
+            0.005
+          ],
+          [
+            -0.109,
+            0.0225,
+            0.005
+          ]
+        ]
+      }
+    },
+    {
+      "pose": "primary",
+      "center_m": [
+        -0.104,
+        0.023,
+        0.0
+      ],
+      "closest": {
+        "link": "wrist_pitch_body",
+        "distance_m": 0.0,
+        "overlap_volume_m3": 4.1816654964670825e-07,
+        "status": "overlap",
+        "witness_tool_m": [
+          [
+            -0.099,
+            0.018000000000000002,
+            -0.004412365605961421
+          ],
+          [
+            -0.099,
+            0.018000000000000002,
+            -0.004412365605961421
+          ]
+        ]
+      }
+    },
+    {
+      "pose": "primary",
+      "center_m": [
+        -0.104,
+        0.0354,
+        0.0
+      ],
+      "closest": {
+        "link": "wrist_pitch_body",
+        "distance_m": 0.00506462823611171,
+        "overlap_volume_m3": 0.0,
+        "status": "separated",
+        "witness_tool_m": [
+          [
+            -0.109,
+            0.0304,
+            0.005
+          ],
+          [
+            -0.109,
+            0.02556157584218663,
+            0.006496699982998588
+          ]
+        ]
+      }
+    },
+    {
+      "pose": "tilted",
+      "center_m": [
+        -0.104,
+        0.023,
+        0.0
+      ],
+      "closest": {
+        "link": "wrist_pitch_body",
+        "distance_m": 0.0,
+        "overlap_volume_m3": 4.076706812943463e-07,
+        "status": "overlap",
+        "witness_tool_m": [
+          [
+            -0.099,
+            0.023971174188720128,
+            0.005
+          ],
+          [
+            -0.099,
+            0.023971174188720128,
+            0.005
+          ]
+        ]
+      }
+    },
+    {
+      "pose": "tilted",
+      "center_m": [
+        -0.104,
+        0.0354,
+        0.0
+      ],
+      "closest": {
+        "link": "wrist_pitch_body",
+        "distance_m": 0.0063006773123985066,
+        "overlap_volume_m3": 0.0,
+        "status": "separated",
+        "witness_tool_m": [
+          [
+            -0.109,
+            0.0304,
+            0.005
+          ],
+          [
+            -0.109,
+            0.024224916748355644,
+            0.006251751345209836
+          ]
+        ]
+      }
+    }
+  ],
+  "studies": [
+    {
+      "bom": "flex",
+      "direction": [
+        -3,
+        -1,
+        0
+      ],
+      "side_m": 0.01,
+      "fixture": {
+        "minimum_tool_m": [
+          -0.11,
+          0.03514427565520629,
+          -0.001
+        ],
+        "maximum_tool_m": [
+          -0.098,
+          0.05,
+          0.001
+        ],
+        "coincident_faces": [],
+        "geometry": {
+          "status": "infeasible",
+          "minimum_distance_m": null,
+          "maximum_distance_m": null,
+          "lower_witnesses": [
+            {
+              "criterion": "fixture_box",
+              "axis": "x",
+              "face": "maximum",
+              "coordinate_m": -0.098
+            }
+          ],
+          "upper_witnesses": [
+            {
+              "criterion": "fixture_box",
+              "axis": "y",
+              "face": "minimum",
+              "coordinate_m": 0.03514427565520629
+            }
+          ],
+          "constant_overloads": [],
+          "missing_ratings": []
+        },
+        "peak": {
+          "status": "infeasible",
+          "minimum_distance_m": null,
+          "maximum_distance_m": null,
+          "lower_witnesses": [
+            {
+              "criterion": "fixture_box",
+              "axis": "x",
+              "face": "maximum",
+              "coordinate_m": -0.098
+            }
+          ],
+          "upper_witnesses": [
+            {
+              "criterion": "fixture_box",
+              "axis": "y",
+              "face": "minimum",
+              "coordinate_m": 0.03514427565520629
+            }
+          ],
+          "constant_overloads": [],
+          "missing_ratings": []
+        },
+        "continuous_proxy": {
+          "status": "infeasible",
+          "minimum_distance_m": null,
+          "maximum_distance_m": null,
+          "lower_witnesses": [
+            {
+              "criterion": "fixture_box",
+              "axis": "x",
+              "face": "maximum",
+              "coordinate_m": -0.098
+            }
+          ],
+          "upper_witnesses": [
+            {
+              "criterion": "fixture_box",
+              "axis": "y",
+              "face": "minimum",
+              "coordinate_m": 0.03514427565520629
+            }
+          ],
+          "constant_overloads": [],
+          "missing_ratings": []
+        }
+      }
+    },
+    {
+      "bom": "flex",
+      "direction": [
+        -3,
+        -1,
+        0
+      ],
+      "side_m": 0.02,
+      "fixture": {
+        "minimum_tool_m": [
+          -0.11,
+          0.04014427565520629,
+          -0.001
+        ],
+        "maximum_tool_m": [
+          -0.098,
+          0.05,
+          0.001
+        ],
+        "coincident_faces": [],
+        "geometry": {
+          "status": "infeasible",
+          "minimum_distance_m": null,
+          "maximum_distance_m": null,
+          "lower_witnesses": [
+            {
+              "criterion": "fixture_box",
+              "axis": "x",
+              "face": "maximum",
+              "coordinate_m": -0.098
+            }
+          ],
+          "upper_witnesses": [
+            {
+              "criterion": "fixture_box",
+              "axis": "y",
+              "face": "minimum",
+              "coordinate_m": 0.04014427565520629
+            }
+          ],
+          "constant_overloads": [],
+          "missing_ratings": []
+        },
+        "peak": {
+          "status": "infeasible",
+          "minimum_distance_m": null,
+          "maximum_distance_m": null,
+          "lower_witnesses": [
+            {
+              "criterion": "fixture_box",
+              "axis": "x",
+              "face": "maximum",
+              "coordinate_m": -0.098
+            }
+          ],
+          "upper_witnesses": [
+            {
+              "criterion": "fixture_box",
+              "axis": "y",
+              "face": "minimum",
+              "coordinate_m": 0.04014427565520629
+            }
+          ],
+          "constant_overloads": [],
+          "missing_ratings": []
+        },
+        "continuous_proxy": {
+          "status": "infeasible",
+          "minimum_distance_m": null,
+          "maximum_distance_m": null,
+          "lower_witnesses": [
+            {
+              "criterion": "fixture_box",
+              "axis": "x",
+              "face": "maximum",
+              "coordinate_m": -0.098
+            }
+          ],
+          "upper_witnesses": [
+            {
+              "criterion": "fixture_box",
+              "axis": "y",
+              "face": "minimum",
+              "coordinate_m": 0.04014427565520629
+            }
+          ],
+          "constant_overloads": [],
+          "missing_ratings": []
+        }
+      }
+    },
+    {
+      "bom": "flex",
+      "direction": [
+        -285,
+        -64,
+        0
+      ],
+      "side_m": 0.01,
+      "fixture": {
+        "minimum_tool_m": [
+          -0.11,
+          0.03514427565520629,
+          -0.001
+        ],
+        "maximum_tool_m": [
+          -0.098,
+          0.05,
+          0.001
+        ],
+        "coincident_faces": [],
+        "geometry": {
+          "status": "feasible",
+          "minimum_distance_m": 0.11068961170093677,
+          "maximum_distance_m": 0.11800616682174868,
+          "lower_witnesses": [
+            {
+              "criterion": "fixture_box",
+              "axis": "x",
+              "face": "maximum",
+              "coordinate_m": -0.098
+            }
+          ],
+          "upper_witnesses": [
+            {
+              "criterion": "fixture_box",
+              "axis": "y",
+              "face": "minimum",
+              "coordinate_m": 0.03514427565520629
+            }
+          ],
+          "constant_overloads": [],
+          "missing_ratings": []
+        },
+        "peak": {
+          "status": "feasible",
+          "minimum_distance_m": 0.11068961170093677,
+          "maximum_distance_m": 0.11800616682174868,
+          "lower_witnesses": [
+            {
+              "criterion": "fixture_box",
+              "axis": "x",
+              "face": "maximum",
+              "coordinate_m": -0.098
+            }
+          ],
+          "upper_witnesses": [
+            {
+              "criterion": "fixture_box",
+              "axis": "y",
+              "face": "minimum",
+              "coordinate_m": 0.03514427565520629
+            }
+          ],
+          "constant_overloads": [],
+          "missing_ratings": []
+        },
+        "continuous_proxy": {
+          "status": "feasible",
+          "minimum_distance_m": 0.11500334871118878,
+          "maximum_distance_m": 0.11800616682174868,
+          "lower_witnesses": [
+            {
+              "joint": "j6_tool_roll",
+              "pose": "tilted",
+              "rating_side": "negative",
+              "fixed_torque_nm": -9.172431182165314,
+              "workpiece_torque_nm_per_m": 32.80279421809819,
+              "output_cap_nm": 5.4,
+              "limiting_criteria": [
+                "blocked_motor_continuous_proxy"
+              ]
+            }
+          ],
+          "upper_witnesses": [
+            {
+              "criterion": "fixture_box",
+              "axis": "y",
+              "face": "minimum",
+              "coordinate_m": 0.03514427565520629
+            }
+          ],
+          "constant_overloads": [],
+          "missing_ratings": []
+        }
+      }
+    },
+    {
+      "bom": "flex",
+      "direction": [
+        -285,
+        -64,
+        0
+      ],
+      "side_m": 0.02,
+      "fixture": {
+        "minimum_tool_m": [
+          -0.11,
+          0.04014427565520629,
+          -0.001
+        ],
+        "maximum_tool_m": [
+          -0.098,
+          0.05,
+          0.001
+        ],
+        "coincident_faces": [],
+        "geometry": {
+          "status": "infeasible",
+          "minimum_distance_m": null,
+          "maximum_distance_m": null,
+          "lower_witnesses": [
+            {
+              "criterion": "fixture_box",
+              "axis": "x",
+              "face": "maximum",
+              "coordinate_m": -0.098
+            }
+          ],
+          "upper_witnesses": [
+            {
+              "criterion": "fixture_box",
+              "axis": "y",
+              "face": "minimum",
+              "coordinate_m": 0.04014427565520629
+            }
+          ],
+          "constant_overloads": [],
+          "missing_ratings": []
+        },
+        "peak": {
+          "status": "infeasible",
+          "minimum_distance_m": null,
+          "maximum_distance_m": null,
+          "lower_witnesses": [
+            {
+              "criterion": "fixture_box",
+              "axis": "x",
+              "face": "maximum",
+              "coordinate_m": -0.098
+            }
+          ],
+          "upper_witnesses": [
+            {
+              "criterion": "fixture_box",
+              "axis": "y",
+              "face": "minimum",
+              "coordinate_m": 0.04014427565520629
+            }
+          ],
+          "constant_overloads": [],
+          "missing_ratings": []
+        },
+        "continuous_proxy": {
+          "status": "infeasible",
+          "minimum_distance_m": null,
+          "maximum_distance_m": null,
+          "lower_witnesses": [
+            {
+              "joint": "j6_tool_roll",
+              "pose": "tilted",
+              "rating_side": "negative",
+              "fixed_torque_nm": -9.172431182165314,
+              "workpiece_torque_nm_per_m": 32.80279421809819,
+              "output_cap_nm": 5.4,
+              "limiting_criteria": [
+                "blocked_motor_continuous_proxy"
+              ]
+            }
+          ],
+          "upper_witnesses": [
+            {
+              "criterion": "fixture_box",
+              "axis": "y",
+              "face": "minimum",
+              "coordinate_m": 0.04014427565520629
+            }
+          ],
+          "constant_overloads": [],
+          "missing_ratings": []
+        }
+      }
+    },
+    {
+      "bom": "plus",
+      "direction": [
+        -3,
+        -1,
+        0
+      ],
+      "side_m": 0.01,
+      "fixture": {
+        "minimum_tool_m": [
+          -0.11,
+          0.03514427565520629,
+          -0.001
+        ],
+        "maximum_tool_m": [
+          -0.098,
+          0.05,
+          0.001
+        ],
+        "coincident_faces": [],
+        "geometry": {
+          "status": "infeasible",
+          "minimum_distance_m": null,
+          "maximum_distance_m": null,
+          "lower_witnesses": [
+            {
+              "criterion": "fixture_box",
+              "axis": "x",
+              "face": "maximum",
+              "coordinate_m": -0.098
+            }
+          ],
+          "upper_witnesses": [
+            {
+              "criterion": "fixture_box",
+              "axis": "y",
+              "face": "minimum",
+              "coordinate_m": 0.03514427565520629
+            }
+          ],
+          "constant_overloads": [],
+          "missing_ratings": []
+        },
+        "peak": {
+          "status": "infeasible",
+          "minimum_distance_m": null,
+          "maximum_distance_m": null,
+          "lower_witnesses": [
+            {
+              "criterion": "fixture_box",
+              "axis": "x",
+              "face": "maximum",
+              "coordinate_m": -0.098
+            }
+          ],
+          "upper_witnesses": [
+            {
+              "criterion": "fixture_box",
+              "axis": "y",
+              "face": "minimum",
+              "coordinate_m": 0.03514427565520629
+            }
+          ],
+          "constant_overloads": [],
+          "missing_ratings": []
+        },
+        "continuous_proxy": {
+          "status": "infeasible",
+          "minimum_distance_m": null,
+          "maximum_distance_m": null,
+          "lower_witnesses": [
+            {
+              "criterion": "fixture_box",
+              "axis": "x",
+              "face": "maximum",
+              "coordinate_m": -0.098
+            }
+          ],
+          "upper_witnesses": [
+            {
+              "criterion": "fixture_box",
+              "axis": "y",
+              "face": "minimum",
+              "coordinate_m": 0.03514427565520629
+            }
+          ],
+          "constant_overloads": [],
+          "missing_ratings": []
+        }
+      }
+    },
+    {
+      "bom": "plus",
+      "direction": [
+        -3,
+        -1,
+        0
+      ],
+      "side_m": 0.02,
+      "fixture": {
+        "minimum_tool_m": [
+          -0.11,
+          0.04014427565520629,
+          -0.001
+        ],
+        "maximum_tool_m": [
+          -0.098,
+          0.05,
+          0.001
+        ],
+        "coincident_faces": [],
+        "geometry": {
+          "status": "infeasible",
+          "minimum_distance_m": null,
+          "maximum_distance_m": null,
+          "lower_witnesses": [
+            {
+              "criterion": "fixture_box",
+              "axis": "x",
+              "face": "maximum",
+              "coordinate_m": -0.098
+            }
+          ],
+          "upper_witnesses": [
+            {
+              "criterion": "fixture_box",
+              "axis": "y",
+              "face": "minimum",
+              "coordinate_m": 0.04014427565520629
+            }
+          ],
+          "constant_overloads": [],
+          "missing_ratings": []
+        },
+        "peak": {
+          "status": "infeasible",
+          "minimum_distance_m": null,
+          "maximum_distance_m": null,
+          "lower_witnesses": [
+            {
+              "criterion": "fixture_box",
+              "axis": "x",
+              "face": "maximum",
+              "coordinate_m": -0.098
+            }
+          ],
+          "upper_witnesses": [
+            {
+              "criterion": "fixture_box",
+              "axis": "y",
+              "face": "minimum",
+              "coordinate_m": 0.04014427565520629
+            }
+          ],
+          "constant_overloads": [],
+          "missing_ratings": []
+        },
+        "continuous_proxy": {
+          "status": "infeasible",
+          "minimum_distance_m": null,
+          "maximum_distance_m": null,
+          "lower_witnesses": [
+            {
+              "criterion": "fixture_box",
+              "axis": "x",
+              "face": "maximum",
+              "coordinate_m": -0.098
+            }
+          ],
+          "upper_witnesses": [
+            {
+              "criterion": "fixture_box",
+              "axis": "y",
+              "face": "minimum",
+              "coordinate_m": 0.04014427565520629
+            }
+          ],
+          "constant_overloads": [],
+          "missing_ratings": []
+        }
+      }
+    },
+    {
+      "bom": "plus",
+      "direction": [
+        -285,
+        -64,
+        0
+      ],
+      "side_m": 0.01,
+      "fixture": {
+        "minimum_tool_m": [
+          -0.11,
+          0.03514427565520629,
+          -0.001
+        ],
+        "maximum_tool_m": [
+          -0.098,
+          0.05,
+          0.001
+        ],
+        "coincident_faces": [],
+        "geometry": {
+          "status": "feasible",
+          "minimum_distance_m": 0.11068961170093677,
+          "maximum_distance_m": 0.11800616682174868,
+          "lower_witnesses": [
+            {
+              "criterion": "fixture_box",
+              "axis": "x",
+              "face": "maximum",
+              "coordinate_m": -0.098
+            }
+          ],
+          "upper_witnesses": [
+            {
+              "criterion": "fixture_box",
+              "axis": "y",
+              "face": "minimum",
+              "coordinate_m": 0.03514427565520629
+            }
+          ],
+          "constant_overloads": [],
+          "missing_ratings": []
+        },
+        "peak": {
+          "status": "feasible",
+          "minimum_distance_m": 0.11068961170093677,
+          "maximum_distance_m": 0.11800616682174868,
+          "lower_witnesses": [
+            {
+              "criterion": "fixture_box",
+              "axis": "x",
+              "face": "maximum",
+              "coordinate_m": -0.098
+            }
+          ],
+          "upper_witnesses": [
+            {
+              "criterion": "fixture_box",
+              "axis": "y",
+              "face": "minimum",
+              "coordinate_m": 0.03514427565520629
+            }
+          ],
+          "constant_overloads": [],
+          "missing_ratings": []
+        },
+        "continuous_proxy": {
+          "status": "feasible",
+          "minimum_distance_m": 0.11500334871118878,
+          "maximum_distance_m": 0.11800616682174868,
+          "lower_witnesses": [
+            {
+              "joint": "j6_tool_roll",
+              "pose": "tilted",
+              "rating_side": "negative",
+              "fixed_torque_nm": -9.172431182165314,
+              "workpiece_torque_nm_per_m": 32.80279421809819,
+              "output_cap_nm": 5.4,
+              "limiting_criteria": [
+                "blocked_motor_continuous_proxy"
+              ]
+            }
+          ],
+          "upper_witnesses": [
+            {
+              "criterion": "fixture_box",
+              "axis": "y",
+              "face": "minimum",
+              "coordinate_m": 0.03514427565520629
+            }
+          ],
+          "constant_overloads": [],
+          "missing_ratings": []
+        }
+      }
+    },
+    {
+      "bom": "plus",
+      "direction": [
+        -285,
+        -64,
+        0
+      ],
+      "side_m": 0.02,
+      "fixture": {
+        "minimum_tool_m": [
+          -0.11,
+          0.04014427565520629,
+          -0.001
+        ],
+        "maximum_tool_m": [
+          -0.098,
+          0.05,
+          0.001
+        ],
+        "coincident_faces": [],
+        "geometry": {
+          "status": "infeasible",
+          "minimum_distance_m": null,
+          "maximum_distance_m": null,
+          "lower_witnesses": [
+            {
+              "criterion": "fixture_box",
+              "axis": "x",
+              "face": "maximum",
+              "coordinate_m": -0.098
+            }
+          ],
+          "upper_witnesses": [
+            {
+              "criterion": "fixture_box",
+              "axis": "y",
+              "face": "minimum",
+              "coordinate_m": 0.04014427565520629
+            }
+          ],
+          "constant_overloads": [],
+          "missing_ratings": []
+        },
+        "peak": {
+          "status": "infeasible",
+          "minimum_distance_m": null,
+          "maximum_distance_m": null,
+          "lower_witnesses": [
+            {
+              "criterion": "fixture_box",
+              "axis": "x",
+              "face": "maximum",
+              "coordinate_m": -0.098
+            }
+          ],
+          "upper_witnesses": [
+            {
+              "criterion": "fixture_box",
+              "axis": "y",
+              "face": "minimum",
+              "coordinate_m": 0.04014427565520629
+            }
+          ],
+          "constant_overloads": [],
+          "missing_ratings": []
+        },
+        "continuous_proxy": {
+          "status": "infeasible",
+          "minimum_distance_m": null,
+          "maximum_distance_m": null,
+          "lower_witnesses": [
+            {
+              "joint": "j6_tool_roll",
+              "pose": "tilted",
+              "rating_side": "negative",
+              "fixed_torque_nm": -9.172431182165314,
+              "workpiece_torque_nm_per_m": 32.80279421809819,
+              "output_cap_nm": 5.4,
+              "limiting_criteria": [
+                "blocked_motor_continuous_proxy"
+              ]
+            }
+          ],
+          "upper_witnesses": [
+            {
+              "criterion": "fixture_box",
+              "axis": "y",
+              "face": "minimum",
+              "coordinate_m": 0.04014427565520629
+            }
+          ],
+          "constant_overloads": [],
+          "missing_ratings": []
+        }
+      }
+    }
+  ]
+}

@@ -11151,3 +11151,42 @@ and report queue were checked. All 13 reports remained New without
 replies and 43 credits remained. No new upload or report was made.
 Next check the fixture envelope and determine whether another encoder
 code changes the force threshold.
+
+### Fixture clearance at the wrist
+
+The previous torque candidate places the center just 23 mm from the
+wrist axis. We placed a hypothetical solid 10 mm cube there to test
+whether a local fixture feature could occupy that space. The cube
+represents only local geometry and contributes no extra mass.
+Using build123d, run `python -m scripts.check_offset_fixture` for
+the [nominal stock measurements](offset-grip-fixture.json).
+
+| Pose | Overlap at y = 23 mm (mm³) | Gap at y = 35.4 mm (mm) |
+| --- | ---: | ---: |
+| Extended | 400.00 | 7.900 |
+| Folded | 400.00 | 7.900 |
+| Primary | 418.17 | 5.065 |
+| Tilted | 407.67 | 6.301 |
+
+Both centers use x = −104 mm and z = 0. The pitch housing was closest
+among all six links. Its square section reaches 28.1443 mm along tool y
+in the primary pose. We imposed a conservative 2 mm gap beyond this
+projection, plus half the cube width. The illustrative center box also
+restricts x to [−110, −98] mm, y to at most 50 mm and |z| to 1 mm.
+
+Use the [fixture option](../../core/assembly/README.md#restrict-the-center-travel-line-to-a-fixture-envelope)
+with direction (−285, −64, 0) from the original (10, 61, 0) mm.
+Both bills admit distances of 115.003 to 118.006 mm under the
+continuous proxy with the 10 mm cube. At y = 35.4 mm the minimum
+continuous torque margin falls to 0.0602 N·m. Neither bill admits
+the 20 mm cube on this line or either cube on the old (−3, −1, 0)
+line under the box constraint. A failed conservative projection alone
+does not prove interference. The four CAD samples exclude the rest of
+the gripper, workpiece, actuators and motion between poses.
+Next quantify placement tolerance before accepting the narrow margin.
+
+WEB job 400 [adjacent readings](pai-2-compression.md#adjacent-encoder-codes-under-continuous-load)
+changed the ordering under uncertain load. Extend the comparison
+toward higher readings. The WEB guide and issue list were checked.
+All 13 reports remained New without replies. Balance was 43 credits.
+No service job or manual report was submitted.
