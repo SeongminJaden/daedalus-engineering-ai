@@ -2351,7 +2351,18 @@ def test_constructed_grasp_shortfall_replays_feasible_points_and_admitted_errors
     assert screen(scale_info["supported_rotation_rad"],scale_info["supported_translation_m"],pivot)["grasp_separation"]["status"]=="bounded_clear"
 
     about_y=screen(.015,pivot=pivot,axis=[0.,-3.,0.])
-    assert about_y["grasp_separation"]["status"]=="inconclusive"
+    assert about_y["grasp_separation"]["status"]=="bounded_clear"
+    assert about_y["grasp_scale_sizing"]["piece"]["maximum_scale"]==1.
+    assert about_y["grasp_separation"]["governing"]["lower_distance_m"]==pytest.approx(.0045,abs=1e-12)
+    at_pi=screen(math.pi,pivot=pivot,axis=[0.,1.,0.])
+    assert at_pi["grasp_rotation_sizing"]["piece"]["maximum_rotation_rad"]==math.pi
+    assert at_pi["grasp_separation"]["status"]=="bounded_clear"
+    overshift=screen(.015,.0011,pivot,[0.,1.,0.])
+    assert overshift["grasp_separation"]["status"]=="witnessed_grasp_shortfall"
+    assert overshift["grasp_translation_sizing"]["piece"]["maximum_translation_m"]==pytest.approx(.001,abs=1e-12)
+    movable=sampled_self_interference(arm,layout,[("a","b",1)],[("attachment:piece","forearm")],
+        attachment_boxes=boxes,grasp_uncertainties={"piece":(.0005,.015)},grasp_axes={"piece":[0,1,0]},minimum_distance_m=.004)
+    assert "pin_projection_gap_m" not in movable["grasp_separation"]["governing"]
     # A rotation around tool Y cannot change a point's tool Y clearance.
     assert about_y["grasp_separation"]["grasp_shortfall_witness"] is None
     about_z=screen(.015,pivot=pivot,axis=[0.,0.,-4.])
@@ -2392,3 +2403,15 @@ def test_inverse_grasp_rotation_uses_all_and_only_attachment_cases():
     scaled=_size_grasp_tolerance(limits,rows,.004,[],{},dimension="scale")
     assert scaled["piece"]["maximum_scale"] is None and scaled["probe"]["maximum_scale"]>0
     assert _size_grasp_tolerance(limits,[],.004,missing,{},dimension="scale")["probe"]["status"]=="unassessed"
+
+def test_grasp_sizing_rechecks_each_constraint_as_directional_bounds_switch():
+    from projects.manipulator.stock_interference import _size_grasp_tolerance
+    import math
+    base=dict(grasp=dict(attachment="part",corner_radius_m=.1),start="a",end="b",
+              intervals=10,limiting_sample=dict(sample=3))
+    fixed=dict(base,pair=["attachment:part","tip"],pre_grasp_signed_bound_m=.005,pin_projection_gap_m=.005)
+    moving=dict(base,pair=["attachment:part","forearm"],pre_grasp_signed_bound_m=.006)
+    report=_size_grasp_tolerance({"part":(0.,.03)},[fixed,moving],.004,[],{})["part"]
+    assert report["limiting_pair"]==moving["pair"]
+    assert report["maximum_rotation_rad"]==pytest.approx(2*math.asin(.002/.2))
+    assert report["replay_lower_distance_m"]>=.004

@@ -681,3 +681,17 @@ def test_full_turn_runs_join_across_seam_and_exclude_equality():
     assert result["peak"]["degrees"] == 10.
     assert summarize(source, source, 100., .21)["runs"] == []
     assert summarize(source, source+1, 100., .21)["runs"] == [dict(first_deg=100., samples=8)]
+
+
+def test_refine_sector_crossing_zero_with_equality_and_invalid_baseline():
+    from scripts.refine_roller_sectors import refine
+
+    report = dict(samples=360, runs=[dict(first_deg=359., samples=3)])
+    # The three failing samples are 359, 0 and 1 degrees.
+    result = refine(report, lambda d: 2.5-abs(d-360), 1.)
+    sector, = result["sectors"]
+    assert sector["entry"]["lo_deg"] == 358.5
+    assert sector["exit"]["hi_deg"] == 361.5
+    assert result["total_deg"] == pytest.approx(3., abs=1/16384)
+    with pytest.raises(ValueError, match="bracket"):
+        refine(report, lambda d: 2., 1.)

@@ -1367,6 +1367,35 @@ Each run starts at its first failing sample. The grid does not
 resolve exact threshold crossings or continuous maxima. The model
 holds phase offsets fixed and omits speed-dependent contact dynamics.
 
+#### Refining the angular boundaries
+
+For each of the 30 runs in the preceding map we used its adjacent
+passing and failing samples to bracket entry and exit. Fourteen
+bisections reduced each 0.25° interval to 0.00001526° or less.
+At each step the test was whether absolute middle load-share error
+exceeded 21 percentage points. The following estimates sum the
+differences between exit and entry bracket midpoints.
+
+| Center | WEB extent | After center and scale fit | After angular fit | Largest edge mismatch after a 60° shift |
+| ---: | ---: | ---: | ---: | ---: |
+| 7 | 28.1137° | 16.7453° | 16.7417° | 0.00128° |
+| 10 | 27.8851° | 17.5483° | 17.5453° | 0.00113° |
+
+We added 60° to the center-and-scale edge estimates, wrapped at
+360° and sorted by angle before comparing corresponding edges.
+The exact sample agreement in the coarser map hides small differences
+between the two fits. For example, at center 7 the entry near
+185.27886° moved to 245.27903° and the exit near 189.69204° moved
+to 249.69076°. The interval shortened by about 0.00145°.
+
+Run `python -m scripts.refine_roller_sectors` for the
+[60 transition brackets and endpoint errors](workcell-web-400-sectors.json).
+A replay with explicit rotation matrices in place of complex
+multiplication reproduced all 120 endpoint classifications with the
+same equilibrium solver. The bracket widths describe numerical
+resolution. Additional crossings between samples, uncertainty in
+the profile geometry and dynamic loads remain outside this estimate.
+
 #### Which roller profiles reproduce the high central load?
 
 We evaluated all eight combinations of source and WEB roller profiles

@@ -9951,3 +9951,39 @@ The two corrected profiles retained 69 and 71 exceedances in 1,440
 samples each. A follow-up can refine the threshold crossings.
 The guide and dashboard were checked. All 13 reports remained New
 without replies. No submission was made and 43 credits remained.
+
+### Pin direction and flange clearance
+
+The [axial interval check](../../core/assembly/README.md#clearance-along-a-fixture-pin)
+resolves the preceding Y-axis case. The 5 mm nominal gap along Y
+retains 4.5 mm after allowing a 0.5 mm translation. The full 15 mrad
+rotation allowance passes on all 36 moves, including the earlier
+7 mrad range. The Z-axis control still gives a shortfall on all moves.
+
+We kept the positive X face pivot and varied the fixed direction
+with `--layout-grasp-axis workpiece X 1 0`. X is a direction
+component before normalization. Each row is a separate fixture.
+The projections were cross-checked by enumerating the corners of
+both boxes. Values are rounded for display.
+
+| X | Nominal axial gap (mm) | After translation (mm) | All 36 moves at 15 mrad |
+| ---: | ---: | ---: | --- |
+| −0.005 | 4.3474 | 3.8474 | Inconclusive |
+| −0.003 | 4.6085 | 4.1085 | Bounded clear |
+| 0 | 5.0000 | 4.5000 | Bounded clear |
+| 0.005 | 4.8499 | 4.3499 | Bounded clear |
+| 0.010 | 4.6998 | 4.1998 | Bounded clear |
+| 0.017 | 4.4894 | 3.9894 | Inconclusive |
+
+The asymmetric result follows from the flange extending along
+negative tool X. The interval check is sufficient for this pair
+only. A low projected distance alone does not establish a violation.
+The calculation assumes the pin direction is fixed throughout motion.
+
+WEB job 400 [boundary refinement](pai-2-compression.md#refining-the-angular-boundaries)
+confirmed all 120 endpoint decisions. The fitted 60° displacement
+left a maximum edge mismatch of about 0.00128°. A useful next check
+is sensitivity to a change in the assumed support compliance.
+The WEB guide and dashboard were checked. No new replies or fixes
+were visible on the 13 New reports. No submission was made and the
+balance remained 43 credits.

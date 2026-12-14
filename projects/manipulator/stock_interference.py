@@ -78,6 +78,15 @@ def _grasp_loss(radius,translation,angle):
     return rotation_loss, math.fsum((translation,rotation_loss))
 
 
+def _grasp_lower(row,translation,angle):
+    _,loss = _grasp_loss(row["grasp"]["corner_radius_m"],translation,angle)
+    chord = _tracking_lower(row["pre_grasp_signed_bound_m"],loss)
+    if "pin_projection_gap_m" in row:
+        projected = _tracking_lower(row["pin_projection_gap_m"],translation)
+        return max(chord,projected)
+    return chord
+
+
 def _size_grasp_tolerance(uncertainties,records,required,missing,blocked,*,dimension="rotation"):
     from .backlash_sweep import _greatest_accepted
 
@@ -104,43 +113,42 @@ def _size_grasp_tolerance(uncertainties,records,required,missing,blocked,*,dimen
             output.update(status="unassessed",unassessed_segments=missing)
             continue
         failed = [w for pair,w in blocked.items() if "attachment:"+name in pair]
-        limiting = min(rows,key=lambda r:r["pre_grasp_signed_bound_m"])
-        base = limiting["pre_grasp_signed_bound_m"]
-        radius = limiting["grasp"]["corner_radius_m"]
-        output.update(corner_radius_m=radius,pre_grasp_signed_bound_m=base,
-                      limiting_pair=limiting["pair"],start=limiting["start"],end=limiting["end"],
-                      intervals=limiting["intervals"],sample=limiting["limiting_sample"]["sample"])
-
-        if "rotation_pivot_tool_m" in limiting["grasp"]:
-            output["rotation_pivot_tool_m"] = limiting["grasp"]["rotation_pivot_tool_m"]
-        if "rotation_axis_tool" in limiting["grasp"]:
-            output["rotation_axis_tool"] = limiting["grasp"]["rotation_axis_tool"]
+        def governing(shift,angle):
+            return min(((_grasp_lower(row,shift,angle),row) for row in rows),
+                       key=lambda item:item[0])
 
         def replay(value):
             if dimension=="scale":
-                shift,angle = value*translation,value*rotation
-            elif dimension=="translation":
-                shift,angle = value,rotation
-            else:
-                shift,angle = translation,value
-            _,loss = _grasp_loss(radius,shift,angle)
-            return _tracking_lower(base,loss)
+                return governing(value*translation,value*rotation)
+            if dimension=="translation":
+                return governing(value,rotation)
+            return governing(translation,value)
 
-        fixed = replay(0.)
+        nominal,nominal_row = governing(0.,0.)
+        fixed,limiting = replay(0.)
         output.update(fixed_only_lower_distance_m=max(0.,fixed),fixed_only_headroom_m=fixed-required)
-        if failed or base<required:
+        if failed or nominal<required:
+            limiting = nominal_row
             output.update(status="pre_grasp_clearance_not_supported",sample_failures=failed)
         elif fixed<required:
             output["status"] = "fixed_rotation_exceeds_budget" if dimension=="translation" else "fixed_translation_exceeds_budget"
         else:
-            maximum = (requested if replay(requested)>=required else
-                       _greatest_accepted(requested,lambda a:replay(a)>=required))
-            lower = replay(maximum)
+            maximum = (requested if replay(requested)[0]>=required else
+                       _greatest_accepted(requested,lambda a:replay(a)[0]>=required))
+            lower,limiting = replay(maximum)
             output.update(status="full_request" if maximum==requested else "limited",
                           replay_lower_distance_m=lower,replay_headroom_m=lower-required)
             output[maximum_key] = maximum
             if dimension=="scale":
                 output.update(supported_translation_m=maximum*translation,supported_rotation_rad=maximum*rotation)
+        output.update(corner_radius_m=limiting["grasp"]["corner_radius_m"],pre_grasp_signed_bound_m=limiting["pre_grasp_signed_bound_m"],
+                      limiting_pair=limiting["pair"],start=limiting["start"],end=limiting["end"],
+                      intervals=limiting["intervals"],sample=limiting["limiting_sample"]["sample"])
+        for key in ("rotation_pivot_tool_m","rotation_axis_tool"):
+            if key in limiting["grasp"]:
+                output[key] = limiting["grasp"][key]
+        if "pin_projection_gap_m" in limiting:
+            output["pin_projection_gap_m"] = limiting["pin_projection_gap_m"]
     return results
 
 
@@ -338,9 +346,22 @@ def sampled_self_interference(arm,layout,segments,pairs,*,continuous=False,track
                         center_tool_m=center.tolist(),rotation_pivot_tool_m=pivot.tolist(),corner_radius_m=radius,rotation_chord_m=rotation_loss)
                     if name in axes:
                         entry["grasp"]["rotation_axis_tool"] = axes[name].tolist()
-            robust = _tracking_lower(record["signed_separation_bound_m"],loss)
-            entry.update(pre_grasp_signed_bound_m=record["signed_separation_bound_m"],
-                         grasp_displacement_bound_m=loss,signed_separation_bound_m=robust,lower_distance_m=max(0.,robust))
+                        tip = arm.tip_link()
+                        if tip.name in record["pair"] and not relative[tuple(record["pair"])]:
+                            # FK's tool frame is a pure X translation from the tip link.
+                            _,tip_center,tip_half = bodies[tip.name]
+                            tool_x = tip.length_m+arm.tool_offset_m
+                            delta = center-tip_center+np.array([tool_x,0.,0.])
+                            axis = axes[name]
+                            gap = abs(axis@delta)-abs(axis)@(half+tip_half)
+                            guard = 128*math.ulp(1.)*(1+abs(tool_x)+math.hypot(*center)+math.hypot(*tip_center)+sum(half+tip_half))
+                            entry["pin_projection_gap_m"] = math.nextafter(gap-guard,-math.inf)
+                            entry["pin_projection_after_translation_m"] = _tracking_lower(entry["pin_projection_gap_m"],translation)
+            entry["pre_grasp_signed_bound_m"] = record["signed_separation_bound_m"]
+            robust = entry["pre_grasp_signed_bound_m"]
+            if "grasp" in entry:
+                robust = _grasp_lower(entry,translation,angle)
+            entry.update(grasp_displacement_bound_m=loss,signed_separation_bound_m=robust,lower_distance_m=max(0.,robust))
             grasp_bounds.append(entry)
     status = ("envelope_overlap" if "envelope_overlap" in failures else
               "contact_or_unresolved" if failures else "unassessed" if missing else "sampled_clear")

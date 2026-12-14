@@ -7012,10 +7012,32 @@ line throughout the segment.
 | Pin axis through (0.12, 0.061, 0) m | Perpendicular radius (mm) | Supported scale | Full 0.5 mm and 15 mrad request |
 | --- | ---: | ---: | --- |
 | Tool X | 56.569 | 0.741552 | Inconclusive |
-| Tool Y | 155.242 | 0.353529 | Inconclusive |
+| Tool Y | 155.242 | 1.000000 | Bounded clearance of 4.500000 mm |
 | Tool Z | 155.242 | 0.353529 | Witnessed gap at most 2.254585 mm |
 
 Y and Z give the same radius for this cube but produce different point
 trajectories relative to the flange. The X-axis result permits
 0.370775817 mm translation together with 11.123274510 mrad rotation
 (rounded). Replay the full-precision tolerances from the JSON report.
+
+#### Clearance along a fixture pin
+
+Run the preceding offset-pivot study with
+`--layout-grasp-axis workpiece 0 1 0 --size-layout-grasp-scale`
+and `--layout-grasp-uncertainty workpiece .0005 .015`.
+The pin projection gives an independent lower bound when the two boxes
+share a rigid frame. Rotation about the pin preserves the axial coordinate
+of every point. In tool Y the nominal workpiece starts at 21 mm and the
+flange ends at 16 mm. Their 5 mm interval gap leaves 4.5 mm after a
+0.5 mm translation in any direction, including translation toward the
+flange. This exceeds the required 4 mm throughout the extended-to-folded
+segment. The original tolerances pass together at scale 1.0.
+
+The result records the guarded nominal projection in
+`pin_projection_gap_m` and the translated signed bound in
+`pin_projection_after_translation_m`. The calculation applies only
+to an attachment paired with the terminal link and no intervening joints.
+For another link the changing relative pose requires the existing joint
+motion and rotation chord bounds. Each sizing trial evaluates the
+stronger bound available for each pair and segment before identifying
+the governing case.
