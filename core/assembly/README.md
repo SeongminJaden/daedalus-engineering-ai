@@ -8209,3 +8209,25 @@ and derived mass under `static_holding.fixture_block`. A fixture with
 holes, fasteners or nonuniform stock needs a measured or independently
 computed mass and center. Collision clearance and mounting strength
 require geometry checks beyond this gravity calculation.
+
+#### Drill circular through holes along tool x
+
+Add `"through_holes_x": [{"center_yz_m": [0.027, 0.028], "diameter_m": 0.010}]`
+inside the preceding `fixture_block` object and rerun the same command.
+The bore center coordinates are absolute positions in the tool frame.
+Each bore runs the full x dimension, with a constant circular section.
+
+For the 100 × 50 × 20 mm block, this eccentric 10 mm bore removes
+7.853982 cm³. At 2,700 kg/m³ the remaining fixture weighs 0.248794 kg.
+Its center of mass moves from (40, 15, 25) to (40, 13.977191, 24.744298)
+mm. The extended shoulder fixture torque falls from 1.705180 to
+1.571256 N·m. With the same placement errors the peak workpiece
+capacity is 19.578902 kg.
+
+The gravity model subtracts each cylindrical volume and its first
+moment. In the report, `center_m` identifies the stock center and
+`com_m` identifies the remaining material's center of mass for bored
+stock. All bores must fit in the stock's yz rectangle and have disjoint
+interiors. Exact tangency is allowed and gives zero ligament at the
+contact. Strength, fastener engagement and machining clearances
+require a separate assessment.

@@ -157,8 +157,31 @@ def _robust_placement(reference,direction,modes,gradients,tolerance,box,*,unit,g
     return result
 
 
+def _through_holes_x(holes,lengths,center):
+    if not isinstance(holes,list):
+        raise ValueError("through_holes_x must be a list of circular bores")
+    bores = []
+    for hole in holes:
+        if not isinstance(hole,dict) or set(hole)!={"center_yz_m","diameter_m"}:
+            raise ValueError("Each x bore requires center_yz_m and diameter_m")
+        location,diameter = hole["center_yz_m"],hole["diameter_m"]
+        if (not isinstance(location,(list,tuple)) or len(location)!=2 or
+                any(type(v) not in (int,float) or not math.isfinite(v) for v in location) or
+                type(diameter) not in (int,float) or not math.isfinite(diameter) or diameter<=0):
+            raise ValueError("Each x bore needs two finite tool-frame coordinates and a positive finite diameter")
+        y,z = (Fraction(str(v)) for v in location)
+        radius = Fraction(str(diameter))/2
+        if abs(y-center[1])+radius>lengths[1]/2 or abs(z-center[2])+radius>lengths[2]/2:
+            raise ValueError("An x bore extends beyond its fixture block")
+        if any((y-cy)**2+(z-cz)**2<(radius+r)**2 for cy,cz,r in bores):
+            raise ValueError("Fixture x bores overlap")
+        bores.append((y,z,radius))
+    return bores
+
+
 def _fixture_block(spec):
-    if not isinstance(spec,dict) or set(spec)!={"dimensions_m","center_m","density_kg_m3"}:
+    required = {"dimensions_m","center_m","density_kg_m3"}
+    if not isinstance(spec,dict) or not required<=spec.keys() or spec.keys()-required-{"through_holes_x"}:
         raise ValueError("fixture_block requires dimensions_m, center_m and density_kg_m3")
     lengths,center,density = spec["dimensions_m"],spec["center_m"],spec["density_kg_m3"]
     for key,vector in (("dimensions_m",lengths),("center_m",center)):
@@ -166,14 +189,29 @@ def _fixture_block(spec):
             raise ValueError(f"fixture_block.{key} requires three finite numbers")
     if any(v<=0 for v in lengths) or type(density) not in (float,int) or not math.isfinite(density) or density<=0:
         raise ValueError("Fixture block dimensions and density must be positive and finite")
-    volume = math.prod(Fraction(str(v)) for v in lengths)
+    dims = [Fraction(str(v)) for v in lengths]
+    origin = [Fraction(str(v)) for v in center]
+    gross = volume = math.prod(dims)
+    metadata = {}
+    if "through_holes_x" in spec:
+        bores = _through_holes_x(spec["through_holes_x"],dims,origin)
+        removed = [Fraction(math.pi)*r**2*dims[0] for _,_,r in bores]
+        volume -= sum(removed)
+        if volume<=0:
+            raise ValueError("No fixture material remains after subtracting bores")
+        # First moments about the stock center reduce cancellation for offset frames.
+        cy = origin[1]-sum(v*(b[0]-origin[1]) for v,b in zip(removed,bores))/volume
+        cz = origin[2]-sum(v*(b[1]-origin[2]) for v,b in zip(removed,bores))/volume
     try:
+        if "through_holes_x" in spec:
+            metadata = dict(through_holes_x=spec["through_holes_x"],gross_volume_m3=float(gross),
+                            removed_volume_m3=float(sum(removed)),com_m=[center[0],float(cy),float(cz)])
         volume_m3,mass_kg = float(volume),float(volume*Fraction(str(density)))
     except OverflowError as error:
         raise ValueError("Fixture block volume or mass exceeds the numeric range") from error
     if not volume_m3 or not mass_kg:
         raise ValueError("Fixture block volume or mass falls below the numeric range")
-    return dict(dimensions_m=list(lengths),center_m=list(center),density_kg_m3=density,volume_m3=volume_m3,mass_kg=mass_kg)
+    return dict(dimensions_m=list(lengths),center_m=list(center),density_kg_m3=density,volume_m3=volume_m3,mass_kg=mass_kg,**metadata)
 
 
 def _holding_assessment(arm,rows,cases,load,size_payload,com_axis,direction,box,tolerance):
@@ -189,7 +227,7 @@ def _holding_assessment(arm,rows,cases,load,size_payload,com_axis,direction,box,
             raise ValueError("Choose either fixture_block or measured fixture mass and center")
         block = _fixture_block(load["fixture_block"])
         load = {k:v for k,v in load.items() if k!="fixture_block"}
-        load.update(fixture_mass_kg=block["mass_kg"],fixture_com_m=block["center_m"])
+        load.update(fixture_mass_kg=block["mass_kg"],fixture_com_m=block.get("com_m",block["center_m"]))
     if load.keys()&fixture_fields and not fixture_fields<=load.keys():
         raise ValueError("Supply fixture_mass_kg and fixture_com_m together")
     if not fields<=load.keys() or load.keys()-fields-fixture_fields-{"section_overrides_m"}:

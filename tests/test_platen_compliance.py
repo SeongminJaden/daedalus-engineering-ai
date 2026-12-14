@@ -1291,7 +1291,7 @@ def test_continuous_force_match_inside_segment_and_contact_guard():
     assert np.mean(ends, axis=0) == pytest.approx([.2, .6, .2])
 
 
-@pytest.mark.parametrize("archive", ["force-adjacent","force-upper","force-precision","force-offsets","force-differential"])
+@pytest.mark.parametrize("archive", ["force-adjacent","force-upper","force-precision","force-offsets","force-differential","force-matched"])
 def test_adjacent_code_witnesses_replay_under_actual_load(archive):
     import json
     from pathlib import Path
@@ -1306,7 +1306,19 @@ def test_adjacent_code_witnesses_replay_under_actual_load(archive):
     plan = read("phase-readback")
     settings = plan["settings"]
     rows = read(archive)
-    if archive == "force-differential":
+    if archive == "force-matched":
+        assert [r["matched"] for r in rows] == ["phase"]*2+["phase_and_angle"]*2+["nominal"]*2
+        assert [r["contrast"] for r in rows] == ["outer","all"]*3
+        for row in rows:
+            a,b = row["source"],row["web"]
+            assert a["phase"] == b["phase"]
+            if row["matched"] != "phase":
+                assert a["angle_deg"] == b["angle_deg"]
+            if row["matched"] == "nominal":
+                assert a["load_ratio"] == b["load_ratio"] == 1.
+        for group in (rows[::2],rows[1::2]):
+            assert all(a["error"] <= b["error"]+1e-10 for a,b in zip(group,group[1:]))
+    elif archive == "force-differential":
         assert [r["contrast"] for r in rows] == ["outer","all"]
         assert rows[0]["error"] == 0 < rows[1]["channel_error"] < rows[1]["error"]
     elif archive == "force-offsets":

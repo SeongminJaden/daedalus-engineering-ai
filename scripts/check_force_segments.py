@@ -83,12 +83,21 @@ def offsets(data):
             for f in (0.,.01,.05,.10,.25,.50,.75)]
 
 
-def differential(data):
+def differential(data,*,matched=False):
     ref = json.loads((data / "workcell-web-400-force-upper.json").read_text())
     best = min(ref,key=lambda row:row["error"])
     window = best["command_deg"],best["code_deg"]
     limits = best["load_limits"]
     prior,ticks,grids = force_grid(data,limits,window,evaluate=segment)
+    if matched:
+        nominal = {k:np.repeat(v.mean(axis=-2,keepdims=True),2,axis=-2) for k,v in grids.items()}
+        rows = [dict(contrast=mode,matched=rule,
+                     **compare(prior,ticks,grids,window,limits,contrast=mode,matched=rule))
+                for rule in ("phase","phase_and_angle") for mode in ("outer","all")]
+        rows.extend(dict(contrast=mode,matched="nominal",
+                         **compare(prior,ticks,nominal,window,(1.,1.),contrast=mode,matched="phase_and_angle"))
+                    for mode in ("outer","all"))
+        return rows
     return [dict(contrast=mode,**compare(prior,ticks,grids,window,limits,contrast=mode))
             for mode in ("outer","all")]
 
@@ -102,17 +111,23 @@ def contrasts(forces,mode):
     raise ValueError("Unknown contrast")
 
 
-def compare(prior,ticks,grids,window,limits,common=0.,*,contrast=None):
+def compare(prior,ticks,grids,window,limits,common=0.,*,contrast=None,matched=None):
     source, web = [grids[key].reshape(-1,2,3) for key in ("source","decoded")]
     raw_source,raw_web = source,web
     if contrast is not None:
         source,web = contrasts(source,contrast),contrasts(web,contrast)
-    upper = minimum_error(source[:,0],web[:,0])["error"]/(1-common)
+    if matched:
+        upper = np.max(abs(source[:,0]-web[:,0]),axis=1).min()/(2*(1-common))
+    else:
+        upper = minimum_error(source[:,0],web[:,0])["error"]/(1-common)
     lo, hi = web.min(axis=1), web.max(axis=1)
     best, count = np.inf, 0
+    width = {None:len(web),"phase":ticks.size,"phase_and_angle":1}[matched]
     for i,a in enumerate(source):
-        gap = np.maximum(lo-a.max(axis=0), a.min(axis=0)-hi)
-        for j in np.flatnonzero(gap.max(axis=1) <= 2*upper+1e-10):
+        start = i//width*width
+        group = slice(start,start+width)
+        gap = np.maximum(lo[group]-a.max(axis=0), a.min(axis=0)-hi[group])
+        for j in start + np.flatnonzero(gap.max(axis=1) <= 2*upper+1e-10):
             count += 1
             u,v,error = closest(a,web[j],common)
             if error < best:
@@ -133,6 +148,7 @@ if __name__ == "__main__":
 
     parser = argparse.ArgumentParser(description=__doc__)
     group = parser.add_mutually_exclusive_group()
+    group.add_argument("--matched",action="store_true",help="Match neighboring phases in the differential study")
     group.add_argument("--differential",action="store_true",help="Discard arbitrary common force zero offsets")
     group.add_argument("--offsets",action="store_true",help="Split force uncertainty into shared and independent components")
     group.add_argument("--precision",action="store_true",help="Narrow the angle interval compatible with a single reading")
@@ -143,7 +159,9 @@ if __name__ == "__main__":
     args = parser.parse_args()
     if args.upper:
         windows = [(22.670,code) for code in (22.685,22.690,22.695)]
-    if args.differential:
+    if args.matched:
+        result = differential(data,matched=True)
+    elif args.differential:
         result = differential(data)
     elif args.offsets:
         result = offsets(data)

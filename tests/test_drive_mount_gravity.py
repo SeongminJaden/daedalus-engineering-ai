@@ -429,3 +429,52 @@ def test_solid_fixture_block_matches_direct_mass_and_retains_original_recipe():
     for extra in ({"fixture_mass_kg":1},{"fixture_com_m":[0,0,0]}):
         with pytest.raises(ValueError,match="either fixture_block"):
             run(fixture_block=block,**extra)
+
+
+def test_fixture_through_bores_subtract_weight_and_first_moments_from_joint_torque():
+    rows,masses,names=study_inputs()
+    for row in rows:
+        row.update(ratio=10.,blocked_output_transfer_factor=.5,motor_torque_rating_nm=40.,
+                   output_torque_rating_nm=150.,motor_continuous_torque_nm=20.)
+    load=dict(tool_mass_kg=0.,tool_com_m=[0.]*3,payload_kg=2.,payload_com_m=[.04,.04,.1])
+    stock=dict(dimensions_m=[.1,.05,.02],center_m=[.04,.015,.025],density_kg_m3=2700)
+    holes=[dict(center_yz_m=[.027,.028],diameter_m=.01),dict(center_yz_m=[.008,.025],diameter_m=.006)]
+    def run(**extra):
+        return drive_mount_gravity(rows,masses,{"home":[0.]*6,"tilted":[.2,.4,-.5,.6,.3,.2]},
+                                   static_loads=dict(load,**extra),size_static_payload=True)["static_holding"]
+    perforated=run(fixture_block=dict(stock,through_holes_x=holes))
+    design=perforated["fixture_block"]
+    removed=[2700*.1*math.pi*(h["diameter_m"]/2)**2 for h in holes]
+    remaining=.27-sum(removed)
+    com=[.04]+[(.27*stock["center_m"][i+1]-sum(m*h["center_yz_m"][i] for m,h in zip(removed,holes)))/remaining for i in range(2)]
+    assert design["mass_kg"]==pytest.approx(remaining)
+    assert design["com_m"]==pytest.approx(com)
+    assert perforated["load"]["fixture_block"]["through_holes_x"]==holes
+    equivalent=run(fixture_mass_kg=remaining,fixture_com_m=com)
+    for pose in ("home","tilted"):
+        for axis in names:
+            assert perforated["poses"][pose]["joints"][axis]["components_nm"]["fixture_nm"]==pytest.approx(
+                equivalent["poses"][pose]["joints"][axis]["components_nm"]["fixture_nm"],abs=1e-13)
+    for mode in ("peak","continuous_proxy"):
+        assert perforated["payload_capacity"][mode]["maximum_payload_kg"]==pytest.approx(
+            equivalent["payload_capacity"][mode]["maximum_payload_kg"])
+
+
+def test_bores_allow_exact_tangency_and_reject_crossing_or_overlap():
+    from projects.manipulator.drive_mount_gravity import _fixture_block
+    block=dict(dimensions_m=[1,2,2],center_m=[.5,5.,7.],density_kg_m3=1.)
+    def result(holes):
+        return _fixture_block(dict(block,through_holes_x=holes))
+    def bore(y,z,d):
+        return dict(center_yz_m=[y,z],diameter_m=d)
+    tangent=[bore(4.5,7,1),bore(5.5,7,1)]
+    assert result(tangent)["com_m"]==[.5,5.,7.]
+    assert result([])["mass_kg"]==4.
+    for invalid in ([bore(4.49999,7,1)], [tangent[0],bore(5.4999,7,1)], [tangent[0]]*2,
+                    [bore(5,7,0)],[bore(5,math.inf,1)],[bore(5,7,True)],
+                    [dict(center_yz_m=[5],diameter_m=.1)],{"holes":[]}):
+        with pytest.raises(ValueError):
+            result(invalid)
+
+    with pytest.raises(ValueError,match="numeric range"):
+        _fixture_block(dict(block,dimensions_m=[1e200]*3,through_holes_x=[]))

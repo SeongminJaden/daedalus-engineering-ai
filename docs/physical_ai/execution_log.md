@@ -11346,3 +11346,41 @@ showed an exact outer-channel ambiguity. Next isolate the effect of
 matching the neighboring phases. The guide and WEB reports were
 checked. All 13 remained New without replies. No new job or report
 was submitted and 43 credits remained.
+
+### Drilled counterweight plate
+
+The 100 × 36 mm plate at tool y = −32 mm was drilled along x at
+(y, z) = (±14, ±10) mm in the tool frame. Each of the four
+[through holes](../../core/assembly/README.md#drill-circular-through-holes-along-tool-x)
+has a diameter of 3 mm. At 10 mm thickness the mass falls from
+97.200 to 96.437 g and the centroid moves to y = −32.2533 mm.
+The removed material has zero first moment about the roll axis.
+Consequently the tilted roll limit is unchanged at this thickness.
+
+| Thickness (mm) | Net mass (g) | Reserve at ±0.40 mm placement (g) |
+| ---: | ---: | ---: |
+| 9.9 | 95.472 | 99.55 |
+| 10.0 | 96.437 | 100.42 |
+| 10.1 | 97.401 | 101.29 |
+| 10.2 | 98.365 | 102.16 |
+| 10.3 | 99.330 | 103.03 |
+
+Both bills pass the illustrative 100 g reserve at the three samples
+around 10.2 ± 0.1 mm. The smallest excess is only 1.29 g. The hole
+projections leave just 0.5 mm on either side across the 4 mm flange
+wall. No mating holes, fastener loads or thread strength were modeled.
+This plate is a CAD study. Connection design remains open.
+
+Run `python -m scripts.check_offset_fixture --drilled --step plate.step`
+with build123d and a new output path. The [five cases](offset-grip-drilled.json)
+compare net properties against CAD solids and check nominal stock at
+four poses. Reimporting the 10.2 mm STEP confirmed a single solid,
+volume and center of mass. Next examine hole placement relative to
+the flange wall under manufacturing errors.
+
+WEB job 400 [matched inputs](pai-2-compression.md#matched-phases-angle-and-load)
+retained an ambiguous outer difference under identical simulated
+conditions. Next isolate the roller responsible for the redistribution.
+The guide and issue list were checked. All 13 reports remained New
+without replies. No new job or issue was submitted. Balance remained
+43 credits.

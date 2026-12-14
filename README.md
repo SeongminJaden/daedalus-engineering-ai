@@ -367,6 +367,8 @@ to compare a tighter placement tolerance with moving the fixture.
 and locate the roll-axis offset that exhausts the payload reserve.
 [Check a flush counterweight](docs/physical_ai/execution_log.md#counterweight-plate-at-the-flange)
 against the flange footprint and the workpiece mass allowance.
+[Export a drilled counterweight](docs/physical_ai/execution_log.md#drilled-counterweight-plate)
+and check the remaining mass, centroid and thickness sensitivity.
 [Translation and rotation trade-off](docs/physical_ai/execution_log.md#sizing-grasp-rotation).
 
 [Project website](https://SeongminJaden.github.io/daedalus-engineering-ai/) · [한국어 소개](KR.md) · [Physical AI development plan](docs/physical_ai/README.md)
@@ -820,6 +822,7 @@ Each row describes a task check on a synthetic source asset and its downloaded G
 | [Angle uncertainty · 400](docs/physical_ai/pai-2-compression.md#angle-uncertainty-at-a-single-code) | At a hypothetical 0.057% force error, narrowing the compatible angle radius from 0.002° to 0.001° separated the predictions at 22.690°. |
 | [Common sensor offset · 400](docs/physical_ai/pai-2-compression.md#shared-zero-offset-across-force-channels) | Assigning 5% of the error budget to a common zero offset removed a simulated ambiguity at 22.690° and ±0.057% total channel error. |
 | [Differential sensing · 400](docs/physical_ai/pai-2-compression.md#differential-force-readings) | An outer-only force difference could match exactly while the middle load differed by 5.04% of reference force. Retaining all pairwise differences resolved this case. |
+| [Matched roller poses · 400](docs/physical_ai/pai-2-compression.md#matched-phases-angle-and-load) | With identical phases, angle and load, the outer difference remained ambiguous while the middle reaction differed by 6.03% of applied load. |
 | [Transfer to WEB geometry · 400](docs/physical_ai/pai-2-compression.md#do-the-ranking-changes-transfer-to-the-web-profile) | The WEB profile gave the higher peak and wider interval in the same window at all five tested biases. The different rankings at 3% appeared after offline center and scale correction. |
 | [Peak versus interval width · 400](docs/physical_ai/pai-2-compression.md#peak-share-and-interval-width-switch-at-different-biases) | For the registered profile at 3% outer support bias, the 247.5° window had the higher peak share while the 292.5° window covered more angles above half load. |
 | [Unequal outer supports · 400](docs/physical_ai/pai-2-compression.md#exchanging-stiffness-between-the-outer-supports) | Exchanging the stiffer outer support at 5% bias reversed which of two angular windows had the wider majority-load interval on the registered middle profile. |

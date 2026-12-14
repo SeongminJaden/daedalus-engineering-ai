@@ -12,16 +12,38 @@ from projects.manipulator.drive_mount_gravity import _arm_and_parts, drive_mount
 from projects.manipulator.stock_clearance import _measure
 
 
-def block_study(kernel,load,bills,read,poses,posed,flange):
+def block_study(kernel,load,bills,read,poses,posed,flange,drilled=False,step=None):
     results = []
-    for y,thickness in ((0.,10.),(-11.,10.),(-32.,10.),(-35.,10.),(-32.,9.9),(-32.,10.1)):
+    cases = ((0.,10.),(-11.,10.),(-32.,10.),(-35.,10.),(-32.,9.9),(-32.,10.1))
+    if drilled:
+        cases = [(-32.,t) for t in (9.9,10.,10.1,10.2,10.3)]
+    for y,thickness in cases:
         dimensions = [thickness,100.,36.]
         block = dict(dimensions_m=[d/1000 for d in dimensions],
                      center_m=[thickness/2000,y/1000,0.],density_kg_m3=2700.)
         solid = kernel.module.Box(*dimensions)
+        if drilled:
+            holes = []
+            for u in (-14.,14.):
+                for v in (-10.,10.):
+                    cutter = kernel.module.Cylinder(1.5,thickness+2,rotation=(0,90,0))
+                    solid = solid - kernel.module.Pos(0,u-y,v)*cutter
+                    holes.append(dict(center_yz_m=[u/1000,v/1000],diameter_m=.003))
+            block["through_holes_x"] = holes
         transform = np.eye(4)
         transform[:3,3] = block["center_m"]
-        plate = _place(solid,transform,kernel).wrapped
+        placed = _place(solid,transform,kernel)
+        if step is not None and thickness == 10.2:
+            if step.exists():
+                raise FileExistsError(step)
+            kernel.module.export_step(placed,str(step))
+            replay = kernel.module.import_step(str(step))
+            if len(replay.solids()) != 1:
+                raise ValueError("Expected one plate solid")
+            np.testing.assert_allclose(replay.volume,solid.volume,rtol=1e-9)
+            np.testing.assert_allclose(tuple(replay.center(kernel.module.CenterOf.MASS)),
+                                       tuple(placed.center(kernel.module.CenterOf.MASS)),atol=1e-8,rtol=0)
+        plate = placed.wrapped
         gap = {}
         for label,solids in posed.items():
             contact = _measure(plate,solids["tool_flange"])
@@ -42,16 +64,24 @@ def block_study(kernel,load,bills,read,poses,posed,flange):
                 holding = r["static_holding"]
                 mass = holding["fixture_block"]["mass_kg"]
                 np.testing.assert_allclose(mass,solid.volume*1e-9*block["density_kg_m3"],rtol=1e-10)
+                if drilled:
+                    centroid = holding["fixture_block"]["com_m"]
+                    measured = np.array(tuple(solid.center(kernel.module.CenterOf.MASS)))/1000 + block["center_m"]
+                    np.testing.assert_allclose(centroid,measured,atol=1e-10,rtol=0)
                 q = holding["payload_capacity"]["placement_tolerance"]["continuous_proxy"]
                 rows.append(dict(bom=variant,radius_m=radius,maximum_kg=q["maximum_payload_kg"],
                                  reserve_g=1000*(q["maximum_payload_kg"]-load["payload_kg"]),
                                  joint=q["upper_witnesses"][0]["joint"]))
         results.append(dict(block=block,mass_kg=mass,edge_margins_yz_mm=margins,
                             nonflange_clearance=gap,loads=rows))
+        if drilled:
+            results[-1]["com_m"] = centroid
     return results
 
 
-def study(data,*,block=False):
+def study(data,*,block=False,drilled=False,step=None):
+    if step is not None and not drilled:
+        raise ValueError("STEP export requires --drilled")
     def read(key):
         return json.loads((data / f"offset-grip-{key}.json").read_text())
 
@@ -79,7 +109,7 @@ def study(data,*,block=False):
         widths[label] = float(wrist[1,3]+abs(wrist[1,1:3]) @
                               [pitch.outer_width_m/2,pitch.outer_height_m/2])
         solids = {k:_place(v,frames[k],kernel).wrapped for k,v in stock.items()}
-        if block:
+        if block or drilled:
             posed[label] = solids
             continue
         for y in (.023,.0354):
@@ -91,8 +121,8 @@ def study(data,*,block=False):
             closest = min(pairs,key=lambda p:p["distance_m"])
             closest["witness_tool_m"] = closest.pop("witness_world_m")
             checks.append(dict(pose=label,center_m=center,closest=closest))
-    if block:
-        return block_study(kernel,load,bills,read,poses,posed,arm.link("tool_flange").genome.section)
+    if block or drilled:
+        return block_study(kernel,load,bills,read,poses,posed,arm.link("tool_flange").genome.section,drilled,step)
     results = []
     for name,bom in bills.items():
         for direction in ([-3,-1,0],[-285,-64,0]):
@@ -108,5 +138,8 @@ def study(data,*,block=False):
 if __name__ == "__main__":
     import argparse
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--block",action="store_true",help="Check a flush counterweight against nominal stock")
-    print(json.dumps(study(Path("docs/physical_ai"),block=parser.parse_args().block),indent=2,allow_nan=False))
+    parser.add_argument("--step",type=Path,help="Export and recheck the 10.2 mm drilled plate in tool coordinates")
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument("--drilled",action="store_true",help="Compare four through holes with the solid stock")
+    group.add_argument("--block",action="store_true",help="Check a flush counterweight against nominal stock")
+    print(json.dumps(study(Path("docs/physical_ai"),**vars(parser.parse_args())),indent=2,allow_nan=False))

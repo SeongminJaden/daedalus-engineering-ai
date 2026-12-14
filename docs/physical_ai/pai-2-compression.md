@@ -2735,6 +2735,35 @@ Run `python -m scripts.check_force_segments --differential` for the
 regression recomputes all four equilibria and checks the outer
 difference and the full span independently.
 
+#### Matched phases, angle and load
+
+We restricted the source and WEB states at the 22.690° reading to
+isolate the effect of uncertain alignment. Each entry gives the
+smallest symmetric channel error admitting a common reading in
+percent of W₀. The first row repeats the preceding baseline.
+
+| Quantities held equal | Outer difference | All differences |
+| --- | ---: | ---: |
+| None beyond the code and command | 0 | 0.054602 |
+| Both neighbor phases | 0.000619 | 0.945398 |
+| Both phases and central angle | 0.001393 | 0.945398 |
+| Both phases, central angle and nominal load | 0.002190 | 0.945715 |
+
+At phase pair 124 and 22.686°, the predicted middle force rose from
+30.3629% to 36.3950% of nominal load at identical input settings.
+The two outer reactions both fell by about three percentage points.
+Their difference barely changed. At ±0.05% channel error, the outer
+reading alone cannot distinguish these states. Retaining the middle
+sensor separates every matched pair on this grid, even with an
+unknown additive offset shared across channels.
+
+Run `python -m scripts.check_force_segments --matched` for the
+[six constrained comparisons](workcell-web-400-force-matched.json).
+Only equal phase indices were paired, with equal ticks where specified.
+Nominal forces use the midpoint of the validated linear load segments.
+The regression solves the twelve witness equilibria directly.
+This is a static model of job 400 geometry at a single code.
+
 #### Which roller profiles reproduce the high central load?
 
 We evaluated all eight combinations of source and WEB roller profiles

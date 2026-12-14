@@ -1,0 +1,218 @@
+[
+  {
+    "contrast": "outer",
+    "matched": "phase",
+    "job": 400,
+    "center": 12,
+    "command_deg": 22.67,
+    "code_deg": 22.69,
+    "load_limits": [
+      0.998,
+      1.002
+    ],
+    "segments_per_profile": 1521,
+    "candidate_pairs": 60,
+    "error": 6.185057014315709e-06,
+    "channel_error": 0.0005,
+    "source": {
+      "phase": 124,
+      "angle_deg": 22.694,
+      "load_ratio": 1.002,
+      "forces": [
+        0.34398615238830627,
+        0.3045913444575278,
+        0.3534225031541672
+      ]
+    },
+    "web": {
+      "phase": 124,
+      "angle_deg": 22.686,
+      "load_ratio": 0.998,
+      "forces": [
+        0.31262761878909906,
+        0.3632836714278755,
+        0.32208870978301724
+      ]
+    }
+  },
+  {
+    "contrast": "all",
+    "matched": "phase",
+    "job": 400,
+    "center": 12,
+    "command_deg": 22.67,
+    "code_deg": 22.69,
+    "load_limits": [
+      0.998,
+      1.002
+    ],
+    "segments_per_profile": 1521,
+    "candidate_pairs": 1,
+    "error": 0.009453983644540753,
+    "channel_error": 0.0005,
+    "source": {
+      "phase": 122,
+      "angle_deg": 22.694,
+      "load_ratio": 0.998,
+      "forces": [
+        0.3492224640873377,
+        0.30195809846530736,
+        0.34681943744734944
+      ]
+    },
+    "web": {
+      "phase": 122,
+      "angle_deg": 22.694,
+      "load_ratio": 0.998,
+      "forces": [
+        0.33312782222264536,
+        0.32367939117877803,
+        0.34119278659857677
+      ]
+    }
+  },
+  {
+    "contrast": "outer",
+    "matched": "phase_and_angle",
+    "job": 400,
+    "center": 12,
+    "command_deg": 22.67,
+    "code_deg": 22.69,
+    "load_limits": [
+      0.998,
+      1.002
+    ],
+    "segments_per_profile": 1521,
+    "candidate_pairs": 9,
+    "error": 1.3933917982558719e-05,
+    "channel_error": 0.0005,
+    "source": {
+      "phase": 124,
+      "angle_deg": 22.686,
+      "load_ratio": 1.002,
+      "forces": [
+        0.3441494152651806,
+        0.30429581414765755,
+        0.35355477058716855
+      ]
+    },
+    "web": {
+      "phase": 124,
+      "angle_deg": 22.686,
+      "load_ratio": 0.998,
+      "forces": [
+        0.31262761878909906,
+        0.3632836714278755,
+        0.32208870978301724
+      ]
+    }
+  },
+  {
+    "contrast": "all",
+    "matched": "phase_and_angle",
+    "job": 400,
+    "center": 12,
+    "command_deg": 22.67,
+    "code_deg": 22.69,
+    "load_limits": [
+      0.998,
+      1.002
+    ],
+    "segments_per_profile": 1521,
+    "candidate_pairs": 1,
+    "error": 0.009453983644540753,
+    "channel_error": 0.0005,
+    "source": {
+      "phase": 122,
+      "angle_deg": 22.694,
+      "load_ratio": 0.998,
+      "forces": [
+        0.3492224640873377,
+        0.30195809846530736,
+        0.34681943744734944
+      ]
+    },
+    "web": {
+      "phase": 122,
+      "angle_deg": 22.694,
+      "load_ratio": 0.998,
+      "forces": [
+        0.33312782222264536,
+        0.32367939117877803,
+        0.34119278659857677
+      ]
+    }
+  },
+  {
+    "contrast": "outer",
+    "matched": "nominal",
+    "job": 400,
+    "center": 12,
+    "command_deg": 22.67,
+    "code_deg": 22.69,
+    "load_limits": [
+      1.0,
+      1.0
+    ],
+    "segments_per_profile": 1521,
+    "candidate_pairs": 1,
+    "error": 2.1898429567956956e-05,
+    "channel_error": 0.0005,
+    "source": {
+      "phase": 124,
+      "angle_deg": 22.686,
+      "load_ratio": 1.0,
+      "forces": [
+        0.3434899186006869,
+        0.3036287723452119,
+        0.35288130905410464
+      ]
+    },
+    "web": {
+      "phase": 124,
+      "angle_deg": 22.686,
+      "load_ratio": 1.0,
+      "forces": [
+        0.31328539063625216,
+        0.3639502345558012,
+        0.32276437480794173
+      ]
+    }
+  },
+  {
+    "contrast": "all",
+    "matched": "nominal",
+    "job": 400,
+    "center": 12,
+    "command_deg": 22.67,
+    "code_deg": 22.69,
+    "load_limits": [
+      1.0,
+      1.0
+    ],
+    "segments_per_profile": 1521,
+    "candidate_pairs": 1,
+    "error": 0.009457154631810197,
+    "channel_error": 0.0005,
+    "source": {
+      "phase": 122,
+      "angle_deg": 22.694,
+      "load_ratio": 1.0,
+      "forces": [
+        0.3498935409500876,
+        0.30262458557865723,
+        0.3474818734712516
+      ]
+    },
+    "web": {
+      "phase": 122,
+      "angle_deg": 22.694,
+      "load_ratio": 1.0,
+      "forces": [
+        0.3337862931966286,
+        0.324345956352439,
+        0.341867750450933
+      ]
+    }
+  }
+]
