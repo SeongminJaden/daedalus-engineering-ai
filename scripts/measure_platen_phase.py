@@ -34,6 +34,17 @@ def mixed_profiles(ids, source, decoded, ids_from_web):
             for roller, original, web in zip(ids, source, decoded, strict=True)]
 
 
+def fit_support_shift(source, decoded, samples=720):
+    """Least-squares translation of a profile from directional support differences."""
+    theta = np.arange(samples) * (2*np.pi/samples)
+    directions = np.column_stack((np.sin(theta), np.cos(theta)))
+    delta = np.array([(decoded @ u).max() - (source @ u).max() for u in directions])
+    shift = np.linalg.lstsq(directions, delta, rcond=None)[0]
+    residual = delta - directions @ shift
+    return dict(shift_xy_mm=shift.tolist(), rms_before_mm=float(np.sqrt(np.mean(delta**2))),
+                rms_after_mm=float(np.sqrt(np.mean(residual**2))))
+
+
 def measure(directory, data):
     prior = json.loads((data / "workcell-web-400-platen-compliance.json").read_text())
     axes = np.array(json.loads((data / "workcell-web-400-roller-width.json").read_text())["axes_xy_m"])
@@ -61,6 +72,14 @@ def measure(directory, data):
         label = "web_" + "_".join(map(str, ids_from_web))
         overlap = np.count_nonzero(web_majority & (shares[:, 1] > .5))
         result["profile_controls"][label] = dict(**summarize(shares), shared_majority_angles=int(overlap))
+    # Isolate a translation of the central profile without changing the two outer profiles.
+    fit = fit_support_shift(source[1], decoded[1])
+    controls = {}
+    for label, center in (("shift_only", source[1] + fit["shift_xy_mm"]),
+                          ("shift_removed", decoded[1] - fit["shift_xy_mm"])):
+        shares = sweep([source[0], center, source[2]], centers, result["full_load_travel_mm"], 720)
+        controls[label] = summarize(shares)
+    result["roller_20_translation"] = dict(**fit, **controls)
     return result
 
 

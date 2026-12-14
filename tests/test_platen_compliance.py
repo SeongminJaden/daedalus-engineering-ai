@@ -103,3 +103,16 @@ def test_profile_control_uses_roller_ids_and_preserves_the_other_two():
     assert mixed_profiles(ids, source, web, (19, 21)) == ["A", "b", "C"]
     with pytest.raises(ValueError):
         mixed_profiles(ids, source, web[:2], (19,))
+
+
+def test_support_shift_recovers_translation_but_leaves_radial_change():
+    from scripts.measure_platen_phase import fit_support_shift
+
+    square = np.array([[-1., -1.], [-1., 1.], [1., 1.], [1., -1.]])
+    translation = [.023, -.074]
+    shifted = fit_support_shift(square, square + translation)
+    assert shifted["shift_xy_mm"] == pytest.approx(translation)
+    assert shifted["rms_after_mm"] < 1e-12
+    larger = fit_support_shift(square, square * 1.2 + translation)
+    assert larger["shift_xy_mm"] == pytest.approx(translation)
+    assert larger["rms_after_mm"] >= .2

@@ -486,6 +486,30 @@ After a relevant service update, compare the center profile first and
 replay the complete triplet before judging recovery. The preceding
 command writes these results under `profile_controls`.
 
+#### Can a center offset alone explain roller 20?
+
+At each of the 720 angles we projected both center profiles onto the
+vertical support direction in the rotating frame. We fitted one XY
+translation to the WEB minus source support heights by least squares.
+The fit was (−12.37, −29.22) µm in the stored profile frame. Removing
+it reduced the RMS support difference from 138.07 to 136.24 µm.
+
+Both outer rollers used their source profiles throughout this control.
+The 0.5 mm spring travel and nominal platen position stayed fixed.
+
+| Center profile | Angles above half load | Peak share |
+| --- | ---: | ---: |
+| Source | 0/720 | 33.34% |
+| Source plus fitted shift | 0/720 | 37.56% |
+| WEB | 208/720 | 90.72% |
+| WEB minus fitted shift | 201/720 | 87.04% |
+
+A rigid shift alone did not reproduce the majority-load cases. Most
+persisted in aggregate after removing the fitted shift. The residual
+includes size and shape differences. The fit estimates no physical
+bearing displacement. The preceding replay stores both controls under
+[`roller_20_translation`](workcell-web-400-platen-phase.json).
+
 #### Placement sensitivity with compliant supports
 
 At W/k = 0.5 mm we translated the platen and its centered vertical load

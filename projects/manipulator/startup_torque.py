@@ -455,7 +455,10 @@ def _stroke_tip_height(arm, axis, poses, travel_check, floor_m):
 
 
 def _floor_limited_prefix(arm, axis, poses, travel, links, attachments, floor, clearance):
-    threshold = floor+clearance
+    exact_threshold = Fraction(floor)+Fraction(clearance)
+    threshold = float(exact_threshold)
+    if threshold < exact_threshold:
+        threshold = math.nextafter(threshold,math.inf)
     joint = arm.actuated_joints()[axis]
     def sweep(delta):
         angular = _joint_travel_check(joint,axis,poses,delta)
@@ -474,11 +477,20 @@ def _floor_limited_prefix(arm, axis, poses, travel, links, attachments, floor, c
         return witness["passes"],witness
     record = dict(requested_travel_rad=travel,floor_height_m=floor,clearance_m=clearance,
                   required_height_m=threshold,links=list(links or ()),attachments=list(attachments or ()))
+    full_pass, end = sweep(travel)
+    if end["criterion"] == "joint_travel":
+        lift = dict(feasible=False, status="joint_travel_exceeded",minimum_lift_m=None,witness=end)
+    else:
+        required = max(Fraction(0),exact_threshold-Fraction(end["minimum_height_m"]))
+        value = float(required)
+        if value < required:
+            value = math.nextafter(value,math.inf)
+        lift = dict(feasible=True, status="lift_required" if required else "clearance_met",minimum_lift_m=value,witness=end)
+    record["full_stroke_vertical_mount_lift"] = lift
     ok, start = sweep(0.)
     if not ok:
         return dict(record,status="invalid_start",feasible=False,maximum_signed_prefix_rad=None,limiting_witness=start)
-    ok, end = sweep(travel)
-    if ok:
+    if full_pass:
         return dict(record,status="full_request",feasible=True,maximum_signed_prefix_rad=travel,minimum_witness=end)
     # Positive finite binary64 bit patterns are ordered by magnitude. Split their
     # indices so failed and passing bounds become adjacent in at most 63 sweeps.

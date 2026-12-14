@@ -8877,3 +8877,19 @@ isolated the center profile as necessary for a majority load in this
 sampled model. Substituting only roller 20 reproduced 157 of 160 WEB
 angles and added 51 crossings. The dashboard still showed 13 New
 reports without replies and 43 credits. No new service job was run.
+
+### 2026-12-14 · Vertical mount displacement and profile translation
+
+For the −0.27 rad request with 5 mm clearance, the [rigid mount calculation](../../core/assembly/README.md#retain-the-full-stroke-by-raising-the-rigid-mount)
+requires 35.5958833 mm of upward displacement to the precision shown.
+Moving the reference plane down by 35 and 36 mm independently reproduced
+minimum clearances of 4.404117 and 5.404117 mm. These results assume
+fixed joint commands. The translation also shifts the tool path relative
+to the workcell. Task reach and mounting structure need separate checks.
+
+The [roller 20 translation control](pai-2-compression.md#can-a-center-offset-alone-explain-roller-20)
+held both neighboring source profiles fixed. Removing the fitted XY
+shift left 201 of 720 angles above half load on the center roller.
+Adding the shift alone to the source produced none. This offline
+comparison used the archived job 400 meshes. The WEB dashboard showed
+13 New reports without replies and 43 credits. No upload was made.

@@ -5903,3 +5903,22 @@ An initially invalid configuration has no admissible prefix, including
 zero. A full passing request is returned unchanged. Angular resolution
 here is numerical. Clearance uncertainty, unmodeled geometry and
 compliance must be accounted for separately.
+
+#### Retain the full stroke by raising the rigid mount
+
+The same `--size-floor-travel --floor-clearance-m .005` run reports
+`full_stroke_vertical_mount_lift` under each design's
+`floor_limited_travel`. To retain −0.27 rad from all nine starts, the
+minimum upward translation is **35.5958833 mm**. The primary workpiece
+corner otherwise reaches −30.5958833 mm. Raising the entire assembly
+36 mm gives a minimum world height of +5.4041167 mm, or 0.4041167 mm
+above the specified 5 mm clearance.
+
+This translation raises every modeled point equally throughout the
+stroke. The reported lift rounds upward and is zero when the original
+mount already meets the clearance. If any requested stroke exceeds an
+angular limit, the report identifies that starting pose and returns no
+finite lift. The result sizes the vertical displacement of the complete
+rigid mount. Lengthening a link changes the kinematics and loads.
+Bracket strength, stiffness and mounting stability require a separate
+design assessment.

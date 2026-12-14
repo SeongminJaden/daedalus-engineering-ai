@@ -1294,6 +1294,34 @@ def test_floor_prefix_combines_all_named_geometry_and_clearance():
     ok,fail=prefix["maximum_signed_prefix_rad"],prefix["first_rejected_prefix_rad"]
     assert ok==pytest.approx(-.18975257420326) and math.nextafter(ok,-math.inf)==fail
     assert prefix["minimum_witness"]["attachment"]=="workpiece"
+    lift=prefix["full_stroke_vertical_mount_lift"]
+    assert lift["minimum_lift_m"] == pytest.approx(.03559588331164855)
+    assert (lift["witness"]["attachment"],lift["witness"]["pose"]) == ("workpiece","primary")
     for delta,passes in ((ok,True),(fail,False)):
         replay=startup_torque([0,.5,-1,.2,.5,.3],"j3_elbow",4.,**(kwargs|{"tip_floor_height_m":.005,"travel_rad":delta}))
         assert replay["attachment_height_check"]["all_strokes_pass"] is passes
+
+
+def test_full_stroke_lift_replays_rigid_translation_and_cannot_fix_angular_limits():
+    from fractions import Fraction
+    import math
+    from projects.manipulator.startup_torque import _floor_limited_prefix
+    arm=build_arm()
+    args=(2,{"folded":[0,.7,-1.4,0,.7,0]},-1.5,["forearm"],{},.2,.005)
+    result=_floor_limited_prefix(arm,*args)
+    assert result["status"]=="invalid_start"
+    lift=result["full_stroke_vertical_mount_lift"]
+    minimum=lift["minimum_lift_m"]
+    exact=Fraction(.2)+Fraction(.005)-Fraction(lift["witness"]["minimum_height_m"])
+    assert Fraction(minimum)>=exact>Fraction(math.nextafter(minimum,0.))
+    # Translate the world-base transform, then recompute the entire stroke.
+    raised=arm.model_copy(deep=True)
+    root=next(j for j in raised.joints if j.parent is None)
+    root.origin[1][3]+=minimum+1e-6
+    check=_floor_limited_prefix(raised,*args)
+    assert check["status"]=="full_request"
+    assert check["full_stroke_vertical_mount_lift"]["minimum_lift_m"]==0.
+    assert check["minimum_witness"]["minimum_height_m"] == pytest.approx(.205001)
+    blocked=_floor_limited_prefix(arm,2,args[1],-2.,[],{},-10.,0.)["full_stroke_vertical_mount_lift"]
+    assert not blocked["feasible"] and blocked["minimum_lift_m"] is None
+    assert blocked["witness"]["criterion"]=="joint_travel"
