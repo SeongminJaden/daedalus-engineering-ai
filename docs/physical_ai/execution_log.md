@@ -9171,3 +9171,25 @@ The [public hull replay](pai-2-compression.md#public-replay-of-independent-rolle
 reproduced every placement count and weakest peak share in the archived
 offset study. All 13 WEB reports remained New without replies. The
 balance was 43 credits and no new service job was submitted.
+
+### Coupled acceleration intervals
+
+On 2026-12-14 we retained the 190 N·m shoulder and 135 N·m elbow
+ratings. Adding `--size-layout-acceleration j2_shoulder` to the coupled
+study gave a shoulder range of −3 to +2.530109 rad/s² with the elbow
+free to take any value in ±4 rad/s². Selecting `j3_elbow` instead gave
+−4 to +3.313849 rad/s² with shoulder acceleration in ±3 rad/s².
+
+The extended endpoint with a 3.3 mm wall and positive acceleration of
+the other joint limited both results through the shoulder rating.
+Independent linear programs minimized and maximized each selected
+acceleration under 648 signed torque inequalities and its requested
+range. Both intervals matched to six decimal places. Their negative
+bounds come from the requests. These are instantaneous model limits
+for the three sampled walls. They leave no extra allowance at the
+active upper bound beyond the specified rating reserve.
+
+The [public WEB replay](pai-2-compression.md#angle-by-angle-verification-of-the-public-replay)
+matched all 7,128 binary angle decisions across the source and export.
+The dashboard still showed 13 New reports without replies and 43
+credits. No job was submitted.

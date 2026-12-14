@@ -623,6 +623,27 @@ To regenerate from the archived meshes, append
 `--extract artifacts/beta/complex-workcell-001`. Extraction verifies the
 two mesh digests and replays the test before writing the hull file.
 
+#### Angle-by-angle verification of the public replay
+
+The 594 cases above each contain six rotation angles. For both assets
+the public hulls matched every binary center-majority decision from the
+full profiles. The WEB export had **878 of 3,564** individual evaluations
+above half load. The source had zero. Every WEB case had at least one
+such angle, which explains the difference between the two counts.
+
+| Common angle | 5° | 47.5° | 65° | 187.5° | 202.5° | 230° |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| WEB cases above half load | 157 | 56 | 135 | 215 | 180 | 135 |
+
+The [record](workcell-web-400-short-replay.json) stores one
+`majority_bits_hex` field per placement and asset. Each bit indicates
+whether the center share exceeded 0.5, ordered by the Cartesian product
+of the listed offsets (right roller varies fastest), then by the six
+angles in plan order. The first decision occupies the high bit of
+the first byte. Ignore the six trailing padding bits. The public
+replay rejects a changed angle even if the case count and weakest
+peak are unchanged.
+
 #### Which roller profiles reproduce the high central load?
 
 We evaluated all eight combinations of source and WEB roller profiles

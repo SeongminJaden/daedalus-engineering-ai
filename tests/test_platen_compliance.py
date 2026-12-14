@@ -262,3 +262,19 @@ def test_support_hull_preserves_directional_maxima_and_rejects_swapped_asset():
     record = {"offset_plan": {"plan": []}, "source": {"sha256": "a", "independent_phase_check": {}}}
     with pytest.raises(ValueError, match="Wrong profile set"):
         verify({"source": {"sha256": "b", "xy_mm": [hull]}}, np.zeros((1, 2)), record)
+
+
+def test_phase_mask_detects_a_swapped_hit_with_identical_summary():
+    from scripts.replay_platen_phases import independent_offsets
+    from scripts.replay_roller_hulls import check_placement
+
+    axes = np.array([[-.05, 0.], [0., 0.], [.05, 0.]])
+    profiles = [np.array([[r, 0.]]) for r in (0., .6, 0.)]
+    def replay(angles):
+        return independent_offsets(profiles, axes, angles, .5, (0.,))["placements"][0]
+    first, second = replay([90., 270.]), replay([270., 90.])
+    assert first["majority_bits_hex"] == "80" and second["majority_bits_hex"] == "40"
+    assert first["majority_cases"] == second["majority_cases"] == 1
+    assert first["weakest_peak_share"] == second["weakest_peak_share"]
+    with pytest.raises(ValueError, match="Replay mismatch"):
+        check_placement(first, second, "control")

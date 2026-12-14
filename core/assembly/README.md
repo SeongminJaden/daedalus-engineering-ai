@@ -6256,3 +6256,27 @@ nominal option's `startup_governing_by_joint_across_walls` identifies a
 governing wall and pose per joint. The corner check is exact for the
 affine zero-speed rigid-body model with independent acceleration ranges.
 It adds no nonzero-speed, structural dynamics or trajectory qualification.
+
+#### Keep the shoulder rating and reduce its startup acceleration
+
+Append `--size-layout-acceleration j2_shoulder` to the coupled 190 N·m
+shoulder example above. With the elbow free to start anywhere from −4
+to +4 rad/s², the shoulder can start anywhere from −3 to
++2.530109418912165 rad/s² at all nine recovered poses and all three
+specified walls. At the upper limit the extended pose, 3.3 mm wall
+and +4 rad/s² elbow acceleration exhaust the shoulder's usable rating.
+The lower boundary comes from the requested −3 rad/s².
+
+Read `common_startup_joint_interval` on the nominal wall option or
+`startup_torque.requested_joint_interval` for one wall. Sizing intersects
+all six output ratings with the requested acceleration bounds, keeping
+the specified reserve and every other joint's full signed acceleration
+range. The calculation rounds the final bounds inward. A missing
+recovered pose gives `unassessed_poses`. The original ±3 rad/s² request
+retains its failed startup verdict. These limits apply at zero speed
+and the evaluated poses and wall thicknesses.
+
+For a forward replay, replace the shoulder input with
+`--layout-joint-acceleration j2_shoulder -3 2.530109418912165`.
+The resulting shoulder rating requirement is 190.0 N·m. The 3.1 mm
+nominal stock then appears in `static_and_startup_verified_nominal_walls_m`.

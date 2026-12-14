@@ -642,7 +642,47 @@ def _coupled_output_ratings(names,gravity,columns,ranges,reserve,ratings):
     return dict(joints=rows,current_ratings_pass=all(row["passes"] for row in rows.values()))
 
 
-def _layout_startup(arm,ik,holding,density,ratings,reserve,axis,accelerations,additional=None):
+def _size_layout_interval(cases, selected):
+    """Intersect affine output limits at every corner of the other input ranges."""
+    requested = cases[0][1]["joint_acceleration_ranges_rad_s2"][selected]
+    report = dict(joint=selected, requested_rad_s2=requested, minimum_rad_s2=None, maximum_rad_s2=None)
+    skipped = sorted({p for _, case in cases for p in case["skipped_poses"]})
+    if skipped or any(not case["poses"] for _, case in cases):
+        return dict(report, status="unassessed_poses", feasible=None, skipped_poses=skipped)
+    low, high = map(Fraction, requested)
+    ids, biases, slopes, caps = [0], [-(low+high)/2], [1], [(high-low)/2]
+    witnesses = [dict(constraint="requested_range")]
+    for stock, case in cases:
+        ranges = case["joint_acceleration_ranges_rad_s2"]
+        others = [joint for joint in ranges if joint != selected]
+        for pose, sample in case["poses"].items():
+            for output, row in sample["joints"].items():
+                coeff = row.get("inertia_coefficients_kg_m2")
+                if coeff is None:
+                    coeff = {selected: row["inertia_column_kg_m2"]}
+                for corner in product(*(sorted(set(ranges[j])) for j in others)):
+                    bias = Fraction(row["gravity_nm"]) + sum(Fraction(coeff[j])*Fraction(a)
+                                                            for j,a in zip(others,corner))
+                    ids.append(len(witnesses))
+                    biases.append(bias)
+                    slopes.append(coeff[selected])
+                    caps.append(Fraction(row["current_rating_nm"])*(1-Fraction(case["reserve_fraction"])))
+                    witnesses.append(dict(stock, constraint="output_rating", pose=pose, output_joint=output,
+                                          other_accelerations_rad_s2=dict(zip(others,corner))))
+    result = _rated_interval(ids,biases,slopes,caps,"rad_s2")
+    report.update(feasible=result["feasible"], minimum_rad_s2=result["minimum_rad_s2"],
+                  maximum_rad_s2=result["maximum_rad_s2"])
+    for key, src in (("lower_witness","lower_limiting_joints"),("upper_witness","upper_limiting_joints"),
+                     ("constant_overload","constant_overloads")):
+        if result[src]:
+            report[key] = witnesses[result[src][0]]
+    report["status"] = ("infeasible" if not result["feasible"] else
+                        "full_request" if [report["minimum_rad_s2"],report["maximum_rad_s2"]] == list(requested)
+                        else "limited")
+    return report
+
+
+def _layout_startup(arm,ik,holding,density,ratings,reserve,axis,accelerations,additional=None,size_joint=None):
     names = [j.name for j in arm.actuated_joints()]
     ranges = {names[axis]:list(accelerations),**(additional or {})}
     axes = [names.index(joint) for joint in ranges]
@@ -667,9 +707,12 @@ def _layout_startup(arm,ik,holding,density,ratings,reserve,axis,accelerations,ad
             if joint not in governing or row["minimum_rating_nm"]>governing[joint]["minimum_rating_nm"]:
                 governing[joint] = dict(pose=name,**row)
         poses[name] = case
-    return dict(moving_joint=names[axis],speed_rad_s=0.,acceleration_range_rad_s2=list(accelerations),joint_acceleration_ranges_rad_s2=ranges,
+    result = dict(moving_joint=names[axis],speed_rad_s=0.,acceleration_range_rad_s2=list(accelerations),joint_acceleration_ranges_rad_s2=ranges,
                 reserve_fraction=reserve,poses=poses,governing_by_joint=governing,skipped_poses=holding["skipped_poses"],
                 all_starts_startup_verified=not holding["skipped_poses"] and all(r["current_ratings_pass"] for r in poses.values()))
+    if size_joint is not None:
+        result["requested_joint_interval"] = _size_layout_interval([({},result)],size_joint)
+    return result
 
 
 def _layout_wall_study(arm,ik,load,material,ratings,reserve,stress_limit,bending_limit,tcp,deviations,geometry_status,startup=None):
@@ -704,6 +747,10 @@ def _layout_wall_study(arm,ik,load,material,ratings,reserve,stress_limit,bending
                 for joint,required in case["startup_torque"]["governing_by_joint"].items():
                     if joint not in worst or required["minimum_rating_nm"]>worst[joint]["minimum_rating_nm"]:
                         worst[joint] = dict(stock=label,wall_m=case["wall_m"],**required)
+            if startup[-1] is not None:
+                cases = [(dict(stock=label,wall_m=case["wall_m"]),case["startup_torque"])
+                         for label,case in {"nominal":row,**row["endpoints"]}.items()]
+                row["common_startup_joint_interval"] = _size_layout_interval(cases,startup[-1])
             row["startup_governing_by_joint_across_walls"] = worst
             row["startup_all_walls_verified"] = all(r["startup_torque"]["all_starts_startup_verified"]
                                                      for r in (row,*row["endpoints"].values()))
@@ -990,7 +1037,7 @@ def _common_probe_length(option):
 
 
 def startup_torque(pose_rad, joint, acceleration_rad_s2, *, payload_kg=0., payload_com_m=(0.,0.,0.), tool_mass_kg=0., tool_com_m=(0.,0.,0.), ratio=None, section_overrides=None, limits_nm=None,
-                   acceleration_range_rad_s2=None, rating_reserve=0., motor_ratios=None, rotor_inertia_kg_m2=None, shaft_curve=None, shaft_braking_curve=None, braking_power_limit_w=None, travel_rad=None, tip_floor_height_m=None, stroke_envelope_links=None, attachment_boxes=None, size_floor_travel=False, floor_clearance_m=0., mount_lift_reach_m=None, forearm_length_changes_m=None, floor_aware_endpoint_ik=False, endpoint_orientation_tolerance_rad=None, attachment_layouts=None, attachment_layout_loads=None, layout_forearm_wall_cases_m=None, layout_startup_torque=False, layout_joint_accelerations=None,
+                   acceleration_range_rad_s2=None, rating_reserve=0., motor_ratios=None, rotor_inertia_kg_m2=None, shaft_curve=None, shaft_braking_curve=None, braking_power_limit_w=None, travel_rad=None, tip_floor_height_m=None, stroke_envelope_links=None, attachment_boxes=None, size_floor_travel=False, floor_clearance_m=0., mount_lift_reach_m=None, forearm_length_changes_m=None, floor_aware_endpoint_ik=False, endpoint_orientation_tolerance_rad=None, attachment_layouts=None, attachment_layout_loads=None, layout_forearm_wall_cases_m=None, layout_startup_torque=False, layout_joint_accelerations=None, size_layout_acceleration=None,
                    motor_rating_nm=None, motor_speed_check_rad_s=None, transmission=None, running_point=None, output_speed_rad_s=None, speed_range_rad_s=None, additional_poses=None, interior_samples=0, gravity_structure=False,
                    forearm_stress_limit_pa=None, tool_bending_limit_m=None, forearm_walls_m=None, forearm_wall_deviations_m=None, export_selected_directory=None, tcp_bending_limit=None, probe_length_limit=None):
     for label, limit in (("Forearm stress", forearm_stress_limit_pa), ("Tool bending", tool_bending_limit_m)):
@@ -1112,6 +1159,9 @@ def startup_torque(pose_rad, joint, acceleration_rad_s2, *, payload_kg=0., paylo
             if name==joint or name not in names or name in additional_accelerations or not math.isfinite(low) or not math.isfinite(high) or low>high:
                 raise ValueError("Additional accelerations need distinct other joints and ordered finite bounds")
             additional_accelerations[name] = [low,high]
+    if size_layout_acceleration is not None and (not layout_startup_torque or
+            size_layout_acceleration not in (joint,*additional_accelerations)):
+        raise ValueError("Sized acceleration requires a joint with a requested layout startup range")
     wall_cases = {}
     if layout_forearm_wall_cases_m is not None:
         if (not attachment_layout_loads or not layout_forearm_wall_cases_m or
@@ -1393,7 +1443,7 @@ def startup_torque(pose_rad, joint, acceleration_rad_s2, *, payload_kg=0., paylo
                         study[name]["static_holding"] = holding
                         study[name]["geometry_and_holding_verified"] = status=="feasible" and holding["all_starts_holding_verified"]
                         if layout_startup_torque:
-                            study[name]["startup_torque"] = _layout_startup(design,ik,holding,density,ratings,rating_reserve,axis,span,additional_accelerations)
+                            study[name]["startup_torque"] = _layout_startup(design,ik,holding,density,ratings,rating_reserve,axis,span,additional_accelerations,size_layout_acceleration)
                         if gravity_structure or any(v is not None for v in (forearm_stress_limit_pa,tool_bending_limit_m,tcp_bending_limit)):
                             structure = _layout_structure(design,ik,attachment_layout_loads[name],material,forearm_stress_limit_pa,
                                                           tool_bending_limit_m,tcp if tcp_bending_limit is not None else None)
@@ -1405,7 +1455,7 @@ def startup_torque(pose_rad, joint, acceleration_rad_s2, *, payload_kg=0., paylo
                             study[name]["static_wall_study"] = _layout_wall_study(
                                 design,ik,attachment_layout_loads[name],material,ratings,rating_reserve,forearm_stress_limit_pa,
                                 tool_bending_limit_m,tcp if tcp_bending_limit is not None else None,wall_cases,status,
-                                (axis,span,additional_accelerations) if layout_startup_torque else None)
+                                (axis,span,additional_accelerations,size_layout_acceleration) if layout_startup_torque else None)
                 results["attachment_layout_study"] = study
             return results
         reach = report["mount_lift_endpoint_reach"]
@@ -1536,6 +1586,7 @@ if __name__ == "__main__":
     parser.add_argument("--mount-lift-reach-m",type=float,help="Recover original world endpoints with position-only IK after a vertical mount lift in metres")
     parser.add_argument("--size-floor-travel",action="store_true",help="Find the largest requested signed stroke prefix clearing the floor at all starts")
     parser.add_argument("--floor-clearance-m",type=float,default=0.,help="Extra clearance above the floor for stroke prefix sizing")
+    parser.add_argument("--size-layout-acceleration",metavar="JOINT",help="Size one signed startup acceleration range with all other requested ranges fixed")
     parser.add_argument("--layout-joint-acceleration",nargs=3,action="append",metavar=("JOINT","MIN","MAX"),
                         help="Additional simultaneously accelerating joint for layout startup output checks, rad/s²")
     parser.add_argument("--layout-startup-torque",action="store_true",help="Check signed single-axis startup output torques at recovered layout endpoints")
@@ -1571,7 +1622,7 @@ if __name__ == "__main__":
                          additional_poses=load_waypoints(args.additional_poses) if args.additional_poses else None, interior_samples=args.interior_samples, gravity_structure=args.gravity_structure,
                          forearm_stress_limit_pa=args.forearm_stress_limit_pa, tool_bending_limit_m=args.tool_bending_limit_m, forearm_walls_m=args.forearm_walls_m, forearm_wall_deviations_m=args.forearm_wall_deviation_m, export_selected_directory=args.export_selected, tcp_bending_limit=args.tcp_bending_limit, probe_length_limit=args.probe_length_limit,
                          acceleration_range_rad_s2=args.size_acceleration_range, rating_reserve=args.rating_reserve,
-                         motor_ratios=args.motor_ratios, rotor_inertia_kg_m2=args.rotor_inertia_kg_m2, shaft_curve=args.shaft_curve_point, shaft_braking_curve=args.shaft_braking_curve_point, braking_power_limit_w=args.shaft_braking_power_limit_w, travel_rad=args.travel_rad, tip_floor_height_m=args.tip_floor_height_m, stroke_envelope_links=args.stroke_envelope_link, attachment_boxes=args.attachment_box, size_floor_travel=args.size_floor_travel, floor_clearance_m=args.floor_clearance_m, mount_lift_reach_m=args.mount_lift_reach_m, forearm_length_changes_m=args.forearm_length_changes_m, floor_aware_endpoint_ik=args.floor_aware_endpoint_ik, endpoint_orientation_tolerance_rad=args.endpoint_orientation_tolerance_rad, attachment_layouts=layouts, attachment_layout_loads=layout_loads, layout_forearm_wall_cases_m=args.layout_forearm_wall_case_m, layout_startup_torque=args.layout_startup_torque, layout_joint_accelerations=args.layout_joint_acceleration,
+                         motor_ratios=args.motor_ratios, rotor_inertia_kg_m2=args.rotor_inertia_kg_m2, shaft_curve=args.shaft_curve_point, shaft_braking_curve=args.shaft_braking_curve_point, braking_power_limit_w=args.shaft_braking_power_limit_w, travel_rad=args.travel_rad, tip_floor_height_m=args.tip_floor_height_m, stroke_envelope_links=args.stroke_envelope_link, attachment_boxes=args.attachment_box, size_floor_travel=args.size_floor_travel, floor_clearance_m=args.floor_clearance_m, mount_lift_reach_m=args.mount_lift_reach_m, forearm_length_changes_m=args.forearm_length_changes_m, floor_aware_endpoint_ik=args.floor_aware_endpoint_ik, endpoint_orientation_tolerance_rad=args.endpoint_orientation_tolerance_rad, attachment_layouts=layouts, attachment_layout_loads=layout_loads, layout_forearm_wall_cases_m=args.layout_forearm_wall_case_m, layout_startup_torque=args.layout_startup_torque, layout_joint_accelerations=args.layout_joint_acceleration, size_layout_acceleration=args.size_layout_acceleration,
                          motor_rating_nm=args.motor_rating_nm, motor_speed_check_rad_s=args.motor_speed_check_rad_s, transmission=args.startup_transmission, running_point=args.running_point, output_speed_rad_s=args.output_speed_rad_s, speed_range_rad_s=args.size_speed_range, limits_nm=args.limits_nm, section_overrides=_parse_sections(args.compare_section)),
                          indent=2, allow_nan=False))
     except (OSError, ValueError, OverflowError) as exc:

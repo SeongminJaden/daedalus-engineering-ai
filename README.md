@@ -159,6 +159,9 @@ the load but fail the startup check. [Inertial load verification](docs/physical_
 Starting the shoulder at +3 rad/s² while the elbow starts at +4 rad/s²
 raises the required shoulder rating to 194.23 N·m, exceeding the example
 190 N·m rating. [Simultaneous starts](docs/physical_ai/execution_log.md#simultaneous-shoulder-and-elbow-starts).
+With the 190 N·m rating, retaining the full elbow range limits positive
+shoulder acceleration to approximately 2.53 rad/s².
+[Signed acceleration intervals](docs/physical_ai/execution_log.md#coupled-acceleration-intervals).
 
 [Project website](https://SeongminJaden.github.io/daedalus-engineering-ai/) · [한국어 소개](KR.md) · [Physical AI development plan](docs/physical_ai/README.md)
 

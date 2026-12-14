@@ -62,13 +62,15 @@ def independent_offsets(profiles, axes, angles, travel_mm, offsets):
     rows = []
     for i in range(1, len(axes)-1):
         centers = (axes[i-1:i+2]-axes[i])*1000
-        peaks = []
+        peaks, events = [], []
         for errors in product(offsets, repeat=3):
             lanes = [rotated[error][j] for j, error in enumerate(errors, i-1)]
             shares = at_angles(lanes, centers, travel_mm, angles)[:, 1]
+            events.extend(shares > .5)
             peaks.append((float(max(shares)), errors))
         weakest, witness = min(peaks)
-        rows.append(dict(center=i, majority_cases=sum(v > .5 for v, _ in peaks),
+        rows.append(dict(center=i, majority_bits_hex=np.packbits(events, bitorder="big").tobytes().hex(),
+                         majority_cases=sum(v > .5 for v, _ in peaks),
                          weakest_peak_share=weakest, offsets_at_weakest_deg=witness))
     return dict(full_load_travel_mm=travel_mm, offsets_deg=offsets, cases_per_center=len(offsets)**3,
                 placements=rows)

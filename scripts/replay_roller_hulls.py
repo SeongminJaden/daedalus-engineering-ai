@@ -27,6 +27,13 @@ def extract(directory, axes, record):
     return hulls
 
 
+def check_placement(actual, prior, key):
+    if (actual["center"] != prior["center"] or actual["majority_cases"] != prior["majority_cases"]
+            or actual["majority_bits_hex"] != prior["majority_bits_hex"]
+            or abs(actual["weakest_peak_share"] - prior["weakest_peak_share"]) > 1e-9):
+        raise ValueError(f"Replay mismatch for {key} at {prior['center']}")
+
+
 def verify(hulls, axes, record):
     angles = [entry["degrees"] for entry in record["offset_plan"]["plan"]]
     for key in ("source", "decoded"):
@@ -40,9 +47,7 @@ def verify(hulls, axes, record):
                                      expected["offsets_deg"])
         count = 0
         for actual, prior in zip(replay["placements"], expected["placements"], strict=True):
-            if (actual["center"] != prior["center"] or actual["majority_cases"] != prior["majority_cases"]
-                    or abs(actual["weakest_peak_share"] - prior["weakest_peak_share"]) > 1e-9):
-                raise ValueError(f"Replay mismatch for {key} at {prior['center']}")
+            check_placement(actual, prior, key)
             count += actual["majority_cases"]
         print(key, count, "of", len(replay["placements"])*replay["cases_per_center"])
 

@@ -1637,8 +1637,8 @@ def test_layout_startup_torque_recovered_wall_variants_against_point_velocity_di
                 endpoint_orientation_tolerance_rad=math.radians(10),layout_startup_torque=True,
                 attachment_layouts=json.loads((root/"offset_grip.json").read_text()),attachment_layout_loads=loads,
                 layout_forearm_wall_cases_m=[(.0031,-.0002,.0002)],forearm_stress_limit_pa=7e6,tcp_bending_limit=[.1,0,0,.00037])
-    def check(shoulder,additional=None):
-        result=startup_torque([0,.5,-1,.2,.5,.3],"j3_elbow",4.,limits_nm=[10,shoulder,135,15,69,15],layout_joint_accelerations=additional,**kwargs)
+    def check(shoulder,additional=None,size_joint=None):
+        result=startup_torque([0,.5,-1,.2,.5,.3],"j3_elbow",4.,limits_nm=[10,shoulder,135,15,69,15],layout_joint_accelerations=additional,size_layout_acceleration=size_joint,**kwargs)
         return result["mount_lift_forearm_length_study"]["candidates"][0]["endpoint_reach"]["attachment_layout_study"]["offset_grip"]
     row=check(190)
     study=row["static_wall_study"]
@@ -1667,7 +1667,25 @@ def test_layout_startup_torque_recovered_wall_variants_against_point_velocity_di
     assert weak["fully_verified_nominal_walls_m"]==[.0031]
     assert weak["static_and_startup_verified_nominal_walls_m"]==[]
 
-    coupled=check(190,[("j2_shoulder",-3.,3.)])["static_wall_study"]
+    coupled=check(190,[("j2_shoulder",-3.,3.)],"j2_shoulder")["static_wall_study"]
+    option=coupled["options"][0]
+    bound=option["common_startup_joint_interval"]
+    assert bound["minimum_rad_s2"]==-3. and bound["maximum_rad_s2"]==pytest.approx(2.530109418912165)
+    assert bound["upper_witness"]==dict(stock="maximum",wall_m=.0033,constraint="output_rating",
+        pose="extended",output_joint="j2_shoulder",other_accelerations_rad_s2={"j3_elbow":4.})
+    from fractions import Fraction
+    def within_ratings(accel):
+        for wall in (option,*option["endpoints"].values()):
+            for sample in wall["startup_torque"]["poses"].values():
+                for r in sample["joints"].values():
+                    coeff=r["inertia_coefficients_kg_m2"]
+                    for elbow in [-4,4]:
+                        torque=Fraction(r["gravity_nm"])+Fraction(coeff["j2_shoulder"])*Fraction(accel)+Fraction(coeff["j3_elbow"])*elbow
+                        if abs(torque)>Fraction(r["current_rating_nm"])*(1-Fraction(1/11)):
+                            return False
+        return True
+    assert within_ratings(-3.) and within_ratings(bound["maximum_rad_s2"])
+    assert not within_ratings(math.nextafter(bound["maximum_rad_s2"],math.inf))
     assert coupled["fully_verified_nominal_walls_m"]==[.0031] and coupled["static_and_startup_verified_nominal_walls_m"]==[]
     witness=coupled["options"][0]["startup_governing_by_joint_across_walls"]["j2_shoulder"]
     assert (witness["stock"],witness["pose"])==("maximum","extended")
@@ -1687,3 +1705,16 @@ def test_coupled_output_corners_report_mixed_signs_and_ties():
     assert a["minimum_output_nm"]==-10 and a["maximum_output_nm"]==10 and a["passes"]
     assert b["minimum_rating_nm"]==6 and not b["passes"]
     assert len(b["governing_combinations"])==2
+
+def test_layout_acceleration_sizing_constant_overloads_and_skipped_poses():
+    from projects.manipulator.startup_torque import _size_layout_interval
+    row=dict(gravity_nm=-3.,inertia_coefficients_kg_m2={"a":1.,"b":1.},current_rating_nm=1.)
+    case=dict(joint_acceleration_ranges_rad_s2={"a":[-4.,4.],"b":[0.,1.]},reserve_fraction=0.,
+              poses={"test":{"joints":{"out":row}}},skipped_poses=[])
+    def size():
+        return _size_layout_interval([({},case)],"a")
+    assert (size()["minimum_rad_s2"],size()["maximum_rad_s2"])==(2.,3.)
+    row["inertia_coefficients_kg_m2"]["a"]=0.
+    assert size()["status"]=="infeasible" and size()["constant_overload"]["output_joint"]=="out"
+    case["skipped_poses"]=["unresolved"]
+    assert size()["status"]=="unassessed_poses" and size()["feasible"] is None
