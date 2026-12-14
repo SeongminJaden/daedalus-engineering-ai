@@ -7118,3 +7118,32 @@ Any positive axial span suffices when both radii are zero. In that
 case the mathematical infimum is zero and the report leaves the
 minimum empty. With a zero allowable tilt and a positive radius,
 no finite span meets the tilt requirement.
+
+#### Manufacturing tolerance on station spacing
+
+For stations specified at 102.252 mm nominal with a ±0.010 mm axial
+spacing tolerance, use the two arguments below in the preceding Y-pin
+clearance example.
+
+```sh
+--layout-grasp-pin-stations-m workpiece .102252 .00015 .00021 \
+--layout-grasp-pin-span-tolerance-m workpiece .000010
+```
+
+The 0.15 mm and 0.21 mm radial tolerances require at least
+102.251408 mm of actual spacing. The nominal passes, but its shortest
+permitted spacing is 102.242 mm, about 9.408 µm below the requirement.
+The minimum nominal spacing with this manufacturing tolerance is
+102.261408 mm (rounded). Replaying 102.262 mm nominal gives 102.252 mm
+at the short endpoint and approximately 0.592 µm of spacing margin.
+
+The tilt decreases as the axial spacing increases, so checking the
+shortest spacing covers the whole specified interval. The
+`manufacturing_span` record contains that endpoint, its angular verdict,
+the supported minimum nominal and the signed nominal spacing margin.
+The calculation rounds the shortest manufactured span down and the
+required nominal span up whenever the exact addition or subtraction
+falls between representable values. A tolerance that permits zero
+spacing fails the two-station model. The input describes tolerance on
+the distance between stations, with the two independent radial
+tolerances specified separately.

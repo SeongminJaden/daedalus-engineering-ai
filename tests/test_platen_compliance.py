@@ -771,3 +771,19 @@ def test_phase_majority_and_absolute_error_are_independent():
     trial[0]["command_deg"] = 3.
     with pytest.raises(ValueError, match="commands"):
         summarize(ref, trial, .21)
+
+
+def test_interleaved_grids_preserve_phase_pairs_and_separate_overlapping_majorities():
+    from scripts.check_uniform_roller_phase import interleaved
+
+    def series(hits):
+        return [dict(command_deg=j+.25, share=.51 if (j, offset) in hits else .35,
+                     offsets_deg=(0., offset, 0.), stiffness_ratios=(1.,)*3)
+                for j in range(8) for offset in (0., .5)]
+
+    groups = interleaved(series(set()), series({(1, 0.), (5, .5)}),
+                         series({(1, .5), (5, .5)}), .21)
+    assert [g["start_deg"] for g in groups] == [.25, 1.25, 2.25, 3.25]
+    assert [g["web"]["pairs"] for g in groups] == [4]*4
+    assert [g["web"]["majority_gained"] for g in groups] == [0, 2, 0, 0]
+    assert [g["both_majority"] for g in groups] == [0, 1, 0, 0]

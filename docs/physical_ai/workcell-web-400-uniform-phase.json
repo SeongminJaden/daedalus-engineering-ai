@@ -1,0 +1,737 @@
+{
+  "job": 400,
+  "limit": 0.21,
+  "offsets_deg": [
+    -0.5,
+    0.0,
+    0.5
+  ],
+  "grid_step_deg": 4,
+  "results": [
+    {
+      "center": 7,
+      "travel_mm": 1.4,
+      "stiffness_ratios": [
+        1.1,
+        1.1,
+        1.1
+      ],
+      "groups": [
+        {
+          "start_deg": 0.25,
+          "web": {
+            "pairs": 2430,
+            "exceeded": 0,
+            "worst": {
+              "offsets_deg": [
+                0.5,
+                0.5,
+                -0.5
+              ],
+              "stiffness_ratios": [
+                1.1,
+                1.1,
+                1.1
+              ],
+              "source": 0.3271709125367024,
+              "hybrid": 0.5135169326686319,
+              "difference": 0.18634602013192947,
+              "command_deg": 352.25
+            },
+            "majority_gained": 59,
+            "majority_lost": 0,
+            "majority_commands_deg": [
+              52.25,
+              188.25,
+              232.25,
+              352.25
+            ],
+            "peak_load": {
+              "share": 0.5195089332621098,
+              "offsets_deg": [
+                0.0,
+                0.5,
+                0.0
+              ],
+              "stiffness_ratios": [
+                1.1,
+                1.1,
+                1.1
+              ],
+              "command_deg": 352.25,
+              "source": 0.3339173629339492
+            },
+            "max_middle_share": 0.5195089332621098,
+            "max_source_share": 0.3549494228212496
+          },
+          "registered": {
+            "pairs": 2430,
+            "exceeded": 0,
+            "worst": {
+              "offsets_deg": [
+                -0.5,
+                -0.5,
+                0.5
+              ],
+              "stiffness_ratios": [
+                1.1,
+                1.1,
+                1.1
+              ],
+              "source": 0.322509098806183,
+              "hybrid": 0.4847395848432339,
+              "difference": 0.16223048603705087,
+              "command_deg": 248.25
+            },
+            "majority_gained": 0,
+            "majority_lost": 0,
+            "majority_commands_deg": [],
+            "peak_load": {
+              "share": 0.4998365389058786,
+              "offsets_deg": [
+                -0.5,
+                0.5,
+                -0.5
+              ],
+              "stiffness_ratios": [
+                1.1,
+                1.1,
+                1.1
+              ],
+              "command_deg": 248.25,
+              "source": 0.3549494228212496
+            },
+            "max_middle_share": 0.4998365389058786,
+            "max_source_share": 0.3549494228212496
+          },
+          "both_majority": 0
+        },
+        {
+          "start_deg": 1.25,
+          "web": {
+            "pairs": 2430,
+            "exceeded": 0,
+            "worst": {
+              "offsets_deg": [
+                -0.5,
+                -0.5,
+                0.5
+              ],
+              "stiffness_ratios": [
+                1.1,
+                1.1,
+                1.1
+              ],
+              "source": 0.32249648985659873,
+              "hybrid": 0.5091806080289863,
+              "difference": 0.18668411817238761,
+              "command_deg": 353.25
+            },
+            "majority_gained": 27,
+            "majority_lost": 0,
+            "majority_commands_deg": [
+              233.25,
+              353.25
+            ],
+            "peak_load": {
+              "share": 0.5243738756769762,
+              "offsets_deg": [
+                -0.5,
+                0.5,
+                -0.5
+              ],
+              "stiffness_ratios": [
+                1.1,
+                1.1,
+                1.1
+              ],
+              "command_deg": 353.25,
+              "source": 0.35493689034613707
+            },
+            "max_middle_share": 0.5243738756769762,
+            "max_source_share": 0.354949531021157
+          },
+          "registered": {
+            "pairs": 2430,
+            "exceeded": 0,
+            "worst": {
+              "offsets_deg": [
+                -0.5,
+                -0.5,
+                0.5
+              ],
+              "stiffness_ratios": [
+                1.1,
+                1.1,
+                1.1
+              ],
+              "source": 0.32250887753505636,
+              "hybrid": 0.4812823525611901,
+              "difference": 0.15877347502613376,
+              "command_deg": 293.25
+            },
+            "majority_gained": 0,
+            "majority_lost": 0,
+            "majority_commands_deg": [],
+            "peak_load": {
+              "share": 0.4940569147840665,
+              "offsets_deg": [
+                -0.5,
+                0.5,
+                -0.5
+              ],
+              "stiffness_ratios": [
+                1.1,
+                1.1,
+                1.1
+              ],
+              "command_deg": 53.25,
+              "source": 0.3549286674494187
+            },
+            "max_middle_share": 0.4940569147840665,
+            "max_source_share": 0.354949531021157
+          },
+          "both_majority": 0
+        },
+        {
+          "start_deg": 2.25,
+          "web": {
+            "pairs": 2430,
+            "exceeded": 0,
+            "worst": {
+              "offsets_deg": [
+                -0.5,
+                0.0,
+                0.0
+              ],
+              "stiffness_ratios": [
+                1.1,
+                1.1,
+                1.1
+              ],
+              "source": 0.3277243656085613,
+              "hybrid": 0.4983440237132016,
+              "difference": 0.1706196581046403,
+              "command_deg": 22.25
+            },
+            "majority_gained": 19,
+            "majority_lost": 0,
+            "majority_commands_deg": [
+              22.25,
+              354.25
+            ],
+            "peak_load": {
+              "share": 0.5064939989945098,
+              "offsets_deg": [
+                0.0,
+                -0.5,
+                0.0
+              ],
+              "stiffness_ratios": [
+                1.1,
+                1.1,
+                1.1
+              ],
+              "command_deg": 22.25,
+              "source": 0.3445317214234959
+            },
+            "max_middle_share": 0.5064939989945098,
+            "max_source_share": 0.3549506079461344
+          },
+          "registered": {
+            "pairs": 2430,
+            "exceeded": 0,
+            "worst": {
+              "offsets_deg": [
+                -0.5,
+                0.5,
+                0.5
+              ],
+              "stiffness_ratios": [
+                1.1,
+                1.1,
+                1.1
+              ],
+              "source": 0.3233082068202197,
+              "hybrid": 0.46890065794935004,
+              "difference": 0.14559245112913033,
+              "command_deg": 246.25
+            },
+            "majority_gained": 0,
+            "majority_lost": 0,
+            "majority_commands_deg": [],
+            "peak_load": {
+              "share": 0.478385743484531,
+              "offsets_deg": [
+                0.5,
+                0.5,
+                0.5
+              ],
+              "stiffness_ratios": [
+                1.1,
+                1.1,
+                1.1
+              ],
+              "command_deg": 246.25,
+              "source": 0.33334768470223436
+            },
+            "max_middle_share": 0.478385743484531,
+            "max_source_share": 0.3549506079461344
+          },
+          "both_majority": 0
+        },
+        {
+          "start_deg": 3.25,
+          "web": {
+            "pairs": 2430,
+            "exceeded": 0,
+            "worst": {
+              "offsets_deg": [
+                -0.5,
+                0.5,
+                0.5
+              ],
+              "stiffness_ratios": [
+                1.1,
+                1.1,
+                1.1
+              ],
+              "source": 0.32329394580828874,
+              "hybrid": 0.4959340889402141,
+              "difference": 0.17264014313192538,
+              "command_deg": 351.25
+            },
+            "majority_gained": 15,
+            "majority_lost": 0,
+            "majority_commands_deg": [
+              23.25,
+              187.25,
+              231.25,
+              351.25
+            ],
+            "peak_load": {
+              "share": 0.505432317481487,
+              "offsets_deg": [
+                0.5,
+                0.5,
+                0.5
+              ],
+              "stiffness_ratios": [
+                1.1,
+                1.1,
+                1.1
+              ],
+              "command_deg": 187.25,
+              "source": 0.33333332831865276
+            },
+            "max_middle_share": 0.505432317481487,
+            "max_source_share": 0.3549353016613982
+          },
+          "registered": {
+            "pairs": 2430,
+            "exceeded": 0,
+            "worst": {
+              "offsets_deg": [
+                0.5,
+                0.5,
+                -0.5
+              ],
+              "stiffness_ratios": [
+                1.1,
+                1.1,
+                1.1
+              ],
+              "source": 0.3271730286963717,
+              "hybrid": 0.4891051222192959,
+              "difference": 0.1619320935229242,
+              "command_deg": 247.25
+            },
+            "majority_gained": 0,
+            "majority_lost": 0,
+            "majority_commands_deg": [],
+            "peak_load": {
+              "share": 0.4951783745873806,
+              "offsets_deg": [
+                0.0,
+                0.5,
+                0.0
+              ],
+              "stiffness_ratios": [
+                1.1,
+                1.1,
+                1.1
+              ],
+              "command_deg": 247.25,
+              "source": 0.33391025871390617
+            },
+            "max_middle_share": 0.4951783745873806,
+            "max_source_share": 0.3549353016613982
+          },
+          "both_majority": 0
+        }
+      ]
+    },
+    {
+      "center": 10,
+      "travel_mm": 1.4,
+      "stiffness_ratios": [
+        1.1,
+        1.1,
+        1.1
+      ],
+      "groups": [
+        {
+          "start_deg": 0.25,
+          "web": {
+            "pairs": 2430,
+            "exceeded": 0,
+            "worst": {
+              "offsets_deg": [
+                -0.5,
+                -0.5,
+                0.5
+              ],
+              "stiffness_ratios": [
+                1.1,
+                1.1,
+                1.1
+              ],
+              "source": 0.32249635127140414,
+              "hybrid": 0.5069539758042558,
+              "difference": 0.1844576245328517,
+              "command_deg": 188.25
+            },
+            "majority_gained": 54,
+            "majority_lost": 0,
+            "majority_commands_deg": [
+              68.25,
+              188.25,
+              232.25
+            ],
+            "peak_load": {
+              "share": 0.5201674063188593,
+              "offsets_deg": [
+                -0.5,
+                0.5,
+                -0.5
+              ],
+              "stiffness_ratios": [
+                1.1,
+                1.1,
+                1.1
+              ],
+              "command_deg": 68.25,
+              "source": 0.3549386726202733
+            },
+            "max_middle_share": 0.5201674063188593,
+            "max_source_share": 0.3549501884145381
+          },
+          "registered": {
+            "pairs": 2430,
+            "exceeded": 0,
+            "worst": {
+              "offsets_deg": [
+                -0.5,
+                -0.5,
+                0.5
+              ],
+              "stiffness_ratios": [
+                1.1,
+                1.1,
+                1.1
+              ],
+              "source": 0.3224983168739704,
+              "hybrid": 0.4868028420977352,
+              "difference": 0.16430452522376482,
+              "command_deg": 248.25
+            },
+            "majority_gained": 0,
+            "majority_lost": 0,
+            "majority_commands_deg": [],
+            "peak_load": {
+              "share": 0.49704463935448534,
+              "offsets_deg": [
+                -0.5,
+                -0.5,
+                -0.5
+              ],
+              "stiffness_ratios": [
+                1.1,
+                1.1,
+                1.1
+              ],
+              "command_deg": 248.25,
+              "source": 0.33333694698404903
+            },
+            "max_middle_share": 0.49704463935448534,
+            "max_source_share": 0.3549501884145381
+          },
+          "both_majority": 0
+        },
+        {
+          "start_deg": 1.25,
+          "web": {
+            "pairs": 2430,
+            "exceeded": 0,
+            "worst": {
+              "offsets_deg": [
+                -0.5,
+                -0.5,
+                0.5
+              ],
+              "stiffness_ratios": [
+                1.1,
+                1.1,
+                1.1
+              ],
+              "source": 0.32249784567372586,
+              "hybrid": 0.4947636085971364,
+              "difference": 0.17226576292341056,
+              "command_deg": 233.25
+            },
+            "majority_gained": 6,
+            "majority_lost": 0,
+            "majority_commands_deg": [
+              21.25,
+              69.25,
+              233.25
+            ],
+            "peak_load": {
+              "share": 0.5050501856716466,
+              "offsets_deg": [
+                -0.5,
+                -0.5,
+                -0.5
+              ],
+              "stiffness_ratios": [
+                1.1,
+                1.1,
+                1.1
+              ],
+              "command_deg": 233.25,
+              "source": 0.3333364408679428
+            },
+            "max_middle_share": 0.5050501856716466,
+            "max_source_share": 0.35493882181533193
+          },
+          "registered": {
+            "pairs": 2430,
+            "exceeded": 0,
+            "worst": {
+              "offsets_deg": [
+                -0.5,
+                -0.5,
+                0.5
+              ],
+              "stiffness_ratios": [
+                1.1,
+                1.1,
+                1.1
+              ],
+              "source": 0.3224980728865195,
+              "hybrid": 0.47658894152182824,
+              "difference": 0.15409086863530874,
+              "command_deg": 293.25
+            },
+            "majority_gained": 0,
+            "majority_lost": 0,
+            "majority_commands_deg": [],
+            "peak_load": {
+              "share": 0.4868783904634928,
+              "offsets_deg": [
+                -0.5,
+                -0.5,
+                -0.5
+              ],
+              "stiffness_ratios": [
+                1.1,
+                1.1,
+                1.1
+              ],
+              "command_deg": 293.25,
+              "source": 0.3333369358695665
+            },
+            "max_middle_share": 0.4868783904634928,
+            "max_source_share": 0.35493882181533193
+          },
+          "both_majority": 0
+        },
+        {
+          "start_deg": 2.25,
+          "web": {
+            "pairs": 2430,
+            "exceeded": 0,
+            "worst": {
+              "offsets_deg": [
+                -0.5,
+                0.5,
+                0.5
+              ],
+              "stiffness_ratios": [
+                1.1,
+                1.1,
+                1.1
+              ],
+              "source": 0.32329354477616973,
+              "hybrid": 0.4987547050217667,
+              "difference": 0.175461160245597,
+              "command_deg": 186.25
+            },
+            "majority_gained": 33,
+            "majority_lost": 0,
+            "majority_commands_deg": [
+              22.25,
+              186.25
+            ],
+            "peak_load": {
+              "share": 0.5113639632520056,
+              "offsets_deg": [
+                0.5,
+                -0.5,
+                0.5
+              ],
+              "stiffness_ratios": [
+                1.1,
+                1.1,
+                1.1
+              ],
+              "command_deg": 186.25,
+              "source": 0.3533415151963256
+            },
+            "max_middle_share": 0.5113639632520056,
+            "max_source_share": 0.35494726926318776
+          },
+          "registered": {
+            "pairs": 2430,
+            "exceeded": 0,
+            "worst": {
+              "offsets_deg": [
+                -0.5,
+                0.5,
+                0.5
+              ],
+              "stiffness_ratios": [
+                1.1,
+                1.1,
+                1.1
+              ],
+              "source": 0.3232974217329652,
+              "hybrid": 0.4785563944731281,
+              "difference": 0.15525897274016287,
+              "command_deg": 246.25
+            },
+            "majority_gained": 0,
+            "majority_lost": 0,
+            "majority_commands_deg": [],
+            "peak_load": {
+              "share": 0.49111002601042625,
+              "offsets_deg": [
+                0.5,
+                -0.5,
+                0.5
+              ],
+              "stiffness_ratios": [
+                1.1,
+                1.1,
+                1.1
+              ],
+              "command_deg": 246.25,
+              "source": 0.3533456360191733
+            },
+            "max_middle_share": 0.49111002601042625,
+            "max_source_share": 0.35494726926318776
+          },
+          "both_majority": 0
+        },
+        {
+          "start_deg": 3.25,
+          "web": {
+            "pairs": 2430,
+            "exceeded": 0,
+            "worst": {
+              "offsets_deg": [
+                -0.5,
+                0.0,
+                0.0
+              ],
+              "stiffness_ratios": [
+                1.1,
+                1.1,
+                1.1
+              ],
+              "source": 0.3277238677224455,
+              "hybrid": 0.5123644137669588,
+              "difference": 0.18464054604451335,
+              "command_deg": 187.25
+            },
+            "majority_gained": 55,
+            "majority_lost": 0,
+            "majority_commands_deg": [
+              23.25,
+              67.25,
+              187.25
+            ],
+            "peak_load": {
+              "share": 0.5196152443786983,
+              "offsets_deg": [
+                0.5,
+                -0.5,
+                0.5
+              ],
+              "stiffness_ratios": [
+                1.1,
+                1.1,
+                1.1
+              ],
+              "command_deg": 187.25,
+              "source": 0.34504136461134016
+            },
+            "max_middle_share": 0.5196152443786983,
+            "max_source_share": 0.3549336785587811
+          },
+          "registered": {
+            "pairs": 2430,
+            "exceeded": 0,
+            "worst": {
+              "offsets_deg": [
+                -0.5,
+                0.0,
+                0.0
+              ],
+              "stiffness_ratios": [
+                1.1,
+                1.1,
+                1.1
+              ],
+              "source": 0.32772787819216403,
+              "hybrid": 0.4922037824713378,
+              "difference": 0.16447590427917375,
+              "command_deg": 247.25
+            },
+            "majority_gained": 0,
+            "majority_lost": 0,
+            "majority_commands_deg": [],
+            "peak_load": {
+              "share": 0.49941447377229825,
+              "offsets_deg": [
+                0.5,
+                -0.5,
+                0.5
+              ],
+              "stiffness_ratios": [
+                1.1,
+                1.1,
+                1.1
+              ],
+              "command_deg": 247.25,
+              "source": 0.3450273511838896
+            },
+            "max_middle_share": 0.49941447377229825,
+            "max_source_share": 0.3549336785587811
+          },
+          "both_majority": 0
+        }
+      ]
+    }
+  ]
+}

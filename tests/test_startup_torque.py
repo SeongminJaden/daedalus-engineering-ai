@@ -1971,6 +1971,11 @@ def test_startup_outer_profile_comparison_reruns_actual_forearm_floor_geometry()
         with pytest.raises(ValueError,match="Pin stations"):
             compare_startup_profiles([0.]*6,"j3_elbow",1.,layout_profiles_m=options[:1],layout_grasp_pin_stations_m=entries,
                 layout_grasp_axes=[("point",0,1,0)],layout_grasp_uncertainties=[("point",0.,0.)],**grasp_options,**compare)
+    for entries in [[("bad",.01)],[("point",float("nan"))],[("point",-.01)],[("point",.01)]*2]:
+        with pytest.raises(ValueError,match="Pin span tolerance"):
+            compare_startup_profiles([0.]*6,"j3_elbow",1.,layout_profiles_m=options[:1],layout_grasp_pin_span_tolerances_m=entries,
+                layout_grasp_pin_stations_m=[("point",.1,.001,.001)],layout_grasp_axes=[("point",0,1,0)],
+                layout_grasp_uncertainties=[("point",0.,0.)],**grasp_options,**compare)
     with pytest.raises(ValueError,match="Unknown attachment"):
         compare_startup_profiles([0.]*6,"j3_elbow",1.,layout_profiles_m=options[:1],
             layout_attachment_interference_pairs=[("unknown","forearm")],**compare)
@@ -2477,3 +2482,27 @@ def test_pin_station_minimum_span_replays_adjacent_floating_bounds():
     assert study(angle=0.)["span_sizing_status"]=="no_finite_span"
     assert study(a=sys.float_info.max,b=sys.float_info.max)["span_sizing_status"]=="no_representable_span"
     assert study(angle=None)["span_sizing_status"]=="unassessed"
+
+def test_manufactured_station_spacing_rounds_bounds_and_replays_minimum_nominal():
+    import math
+    from fractions import Fraction
+    from projects.manipulator.stock_interference import _manufacturing_span, _pin_station_tolerances
+    cone=dict(maximum_half_angle_rad=.003520719380128426,status="limited")
+    def study(nominal,tolerance,r1=.00015,r2=.00021,c=cone):
+        check=_pin_station_tolerances(c,nominal,r1,r2)
+        return check,_manufacturing_span(c,nominal,r1,r2,tolerance,check)
+    nominal,t=.102252,.00001
+    check,result=study(nominal,t)
+    assert check["passes"] and not result["passes"]
+    assert Fraction(result["minimum_manufactured_span_m"])<=Fraction(nominal)-Fraction(t)
+    minimum=result["minimum_nominal_span_m"]
+    assert Fraction(minimum)>=Fraction(check["minimum_axial_span_m"])+Fraction(t)
+    assert study(minimum,t)[1]["passes"]
+    assert not study(math.nextafter(minimum,0.),t)[1]["passes"]
+    assert result["nominal_span_margin_m"]==nominal-minimum
+    assert study(nominal,0.)[1]["minimum_nominal_span_m"]==check["minimum_axial_span_m"]
+    assert study(.01,.01)[1]["status"]=="nonpositive_minimum_spacing"
+    free=study(.01,.001,0.,0.)[1]
+    assert free["passes"] and free["minimum_nominal_span_m"] is None and free["nominal_span_infimum_m"]==.001
+    unknown=study(.01,.001,c=dict(maximum_half_angle_rad=None,status="unassessed"))[1]
+    assert unknown["passes"] is None and unknown["nominal_sizing_status"]=="unassessed"

@@ -1484,6 +1484,40 @@ Run `python -m scripts.check_soft_roller_phase` for the
 The named variant defines the window center. The alternate profile
 uses the same commands and offsets.
 
+#### Uniform sampling of majority-load changes
+
+To check selection bias in the four peak windows, we sampled
+0.25° through 359.25° at 1° spacing with the same 27 independent
+offset triples, W/k of 1.4 mm and rate ratios of 1.1. Each center
+has 9,720 matched commands and offset triples. Splitting the turn
+into four interleaved grids gives 90 commands per grid and 2,430
+settings per center per grid.
+
+| Start of 4° grid | WEB majority at center 7 | WEB majority at center 10 |
+| ---: | ---: | ---: |
+| 0.25° | 59 | 54 |
+| 1.25° | 27 | 6 |
+| 2.25° | 19 | 33 |
+| 3.25° | 15 | 55 |
+| Combined | 120 | 148 |
+
+Across both centers the WEB middle roller took more than half
+the load in 268 of 19,440 settings (1.38%). The four selected
+peak windows gave 2,009 of 5,508 (36.47%). Neither fraction estimates
+the frequency of an event on operating equipment. The difference
+shows the effect of the test design.
+
+Neither source nor registered profiles produced a majority on the
+uniform grid. The registered peaks reached 49.984% and 49.941%.
+The earlier 74 registered majorities at finer spacing establish that
+this zero count cannot certify the entire turn. No absolute share
+error exceeded 21 points. The maximum WEB error was 18.668 points.
+
+Run `python -m scripts.check_uniform_roller_phase` for the
+[grid counts and matched peak inputs](workcell-web-400-uniform-phase.json).
+Replaying each grid's maximum middle share with complex rotations
+reproduced the 16 source and trial pairs within 1e-10 in load share.
+
 #### Which roller profiles reproduce the high central load?
 
 We evaluated all eight combinations of source and WEB roller profiles

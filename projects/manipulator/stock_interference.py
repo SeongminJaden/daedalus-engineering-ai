@@ -174,6 +174,42 @@ def _pin_station_tolerances(cone,span,radius_a,radius_b):
     return output
 
 
+def _manufacturing_span(cone,nominal,radius_a,radius_b,tolerance,nominal_check):
+    from fractions import Fraction
+    from sys import float_info
+
+    def directed_sum(a,b,up):
+        exact = Fraction(a)+Fraction(b)
+        if exact>float_info.max:
+            return None
+        value = float(exact)
+        if up and value<exact:
+            value = math.nextafter(value,math.inf)
+        elif not up and value>exact:
+            value = math.nextafter(value,-math.inf)
+        return value
+
+    shortest = directed_sum(nominal,-tolerance,False)
+    result = dict(plus_minus_tolerance_m=tolerance,minimum_manufactured_span_m=shortest,
+                  minimum_nominal_span_m=None,nominal_span_margin_m=None,passes=None,
+                  worst_case_half_angle_upper_rad=None)
+    status = nominal_check["span_sizing_status"]
+    if status=="finite_minimum":
+        minimum = directed_sum(nominal_check["minimum_axial_span_m"],tolerance,True)
+        if minimum is None:
+            status = "no_representable_nominal_span"
+        else:
+            result.update(minimum_nominal_span_m=minimum,nominal_span_margin_m=nominal-minimum)
+    elif status=="any_positive_span":
+        result.update(nominal_span_infimum_m=tolerance,nominal_span_margin_m=shortest)
+    result["nominal_sizing_status"] = status
+    if shortest<=0.:
+        return dict(result,status="nonpositive_minimum_spacing",passes=False)
+    endpoint = _pin_station_tolerances(cone,shortest,radius_a,radius_b)
+    return dict(result,status=endpoint["status"],passes=endpoint["passes"],
+                worst_case_half_angle_upper_rad=endpoint["worst_case_half_angle_upper_rad"])
+
+
 def _size_grasp_tolerance(uncertainties,records,required,missing,blocked,*,dimension="rotation"):
     from .backlash_sweep import _greatest_accepted
 
@@ -319,7 +355,7 @@ def _relative_radii(arm,bodies,pairs):
     return result
 
 
-def sampled_self_interference(arm,layout,segments,pairs,*,continuous=False,tracking_errors=None,minimum_distance_m=None,attachment_boxes=None,grasp_uncertainties=None,grasp_pivots_m=None,grasp_axes=None,size_grasp_rotation=False,size_grasp_translation=False,size_grasp_scale=False,size_grasp_axis_cone=False,grasp_pin_stations_m=None):
+def sampled_self_interference(arm,layout,segments,pairs,*,continuous=False,tracking_errors=None,minimum_distance_m=None,attachment_boxes=None,grasp_uncertainties=None,grasp_pivots_m=None,grasp_axes=None,size_grasp_rotation=False,size_grasp_translation=False,size_grasp_scale=False,size_grasp_axis_cone=False,grasp_pin_stations_m=None,grasp_pin_span_tolerances_m=None):
     size_grasp_axis_cone = size_grasp_axis_cone or bool(grasp_pin_stations_m)
     continuous = continuous or tracking_errors is not None or grasp_uncertainties is not None
     pairs = [tuple(pair) for pair in pairs]
@@ -505,5 +541,8 @@ def sampled_self_interference(arm,layout,segments,pairs,*,continuous=False,track
                                             for name in axes}
         for name,station in (grasp_pin_stations_m or {}).items():
             cone = report["grasp_axis_cone_sizing"][name]
-            cone["pin_stations"] = _pin_station_tolerances(cone,*station)
+            check = _pin_station_tolerances(cone,*station)
+            if name in (grasp_pin_span_tolerances_m or {}):
+                check["manufacturing_span"] = _manufacturing_span(cone,*station,grasp_pin_span_tolerances_m[name],check)
+            cone["pin_stations"] = check
     return report

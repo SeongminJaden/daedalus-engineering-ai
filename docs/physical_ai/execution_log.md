@@ -10081,3 +10081,36 @@ angle control would separate window selection from the observed
 difference in counts. The guide and dashboard were checked. All
 13 reports remained New without replies. No submission was made
 and 43 credits remained.
+
+### Manufactured pin spacing
+
+With the Y-pin station radii fixed at 0.15 and 0.21 mm, we varied
+the nominal spacing and its symmetric manufacturing tolerance.
+The [manufacturing check](../../core/assembly/README.md#manufacturing-tolerance-on-station-spacing)
+uses the shortest permitted span. The margin below is axial spacing
+above the required 102.251408 mm, expressed in micrometers.
+
+| Nominal (mm) | Tolerance (±mm) | Shortest (mm) | Spacing margin (µm) | Projection check |
+| ---: | ---: | ---: | ---: | --- |
+| 102.252 | 0 | 102.252 | +0.592 | Pass |
+| 102.252 | 0.010 | 102.242 | −9.408 | Insufficient |
+| 102.262 | 0.010 | 102.252 | +0.592 | Pass |
+| 102.300 | 0.050 | 102.250 | −1.408 | Insufficient |
+| 102.400 | 0.100 | 102.300 | +48.592 | Pass |
+| 103.000 | 0.500 | 102.500 | +248.592 | Pass |
+
+All six nominal dimensions passed in isolation. We constructed the
+extreme station line at each shortest span and projected the two
+boxes independently. All six endpoint decisions agreed. At
+102.262 ± 0.010 mm the 0.592 µm axial spacing margin corresponds
+to only about 0.003 µm of projected clearance above 4 mm. This
+illustrates a numerical boundary. A production drawing would need
+separate allowances for compliance, wear and measurement uncertainty.
+
+WEB job 400 [uniform sampling control](pai-2-compression.md#uniform-sampling-of-majority-load-changes)
+gave 268 WEB majority changes in 19,440 matched settings. The
+registered geometry peaked just below half load despite the earlier
+74 local majority observations. A shifted uniform grid can test the
+dependence on grid origin. The guide and dashboard were checked.
+All 13 issues remained New without replies. No job or report was
+submitted and the balance remained 43 credits.
