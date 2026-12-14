@@ -7629,3 +7629,47 @@ nominal outside dimensions, a 4.7 mm wall and the extended pose.
 Replace the earlier ratings with
 `--limits-nm 10 196.271137 145 15 69 15`. With this single change,
 the +4 mm extension qualifies at both workpiece masses.
+
+#### Compare named motor and gearbox combinations
+
+The startup drive catalog reads one assessed six-axis rating record from
+a profile comparison JSON or candidate CSV. Identify the stock by layout,
+forearm length change, nominal outside height, width and wall. The
+following example uses the published 81.5 × 42.5 × 6 mm offset-grip
+stock. The catalog values are illustrative design inputs.
+
+```sh
+python -m projects.manipulator.startup_drive_catalog \
+  docs/physical_ai/offset-grip-axis.csv docs/physical_ai/offset-grip-drives.json \
+  --layout offset_grip --length-change-m .004 --profile-m .0815 .0425 .006
+```
+
+The shoulder requires 195.578891 N·m at the output and a separate
+1.1 rad/s output speed. Only `Revised 50` passes. Its input inertia
+of 0.0005 kg·m² adds 0.075 N·m at a 3 rad/s² joint acceleration.
+The resulting motor torque bound is 4.421198 N·m against a 4.5 N·m
+rating. The motor must also reach 55 rad/s against a 60 rad/s cap.
+The five other shoulder combinations fail independently on gearbox
+torque, motor torque, motor speed, ratio compatibility and gearbox
+output speed. Each other axis has one qualifying combination.
+
+Each named combination specifies its own positive ratio magnitude,
+gearbox output torque rating, motor startup torque rating, maximum
+motor speed and blocked output torque transfer factor. This last input
+is the fraction of ideal output torque available at startup. Use a
+justified value for the applicable torque directions. Optional
+`allowed_ratios` limits compatibility on a given axis, and
+`output_speed_rating_rad_s` limits an individual gearbox's output speed.
+
+If rotor or input-side gear inertia is significant, supply
+`maximum_abs_startup_acceleration_rad_s2` on the axis and
+`input_inertia_kg_m2` on each of its combinations. The motor torque
+bound adds input inertia × ratio × absolute joint acceleration to the
+required output rating divided by ratio and blocked transfer factor.
+Opposing torques may cancel in a signed transient calculation. The
+provided acceleration bound must cover every assessed startup. The
+reader rejects a bound smaller than a named acceleration in a saved
+coupled witness. Without inertia inputs the report leaves the inertia
+contribution unassessed. The speed test is kinematic. Torque available
+at running speed, thermal duty, electrical power, backlash, installation
+fit and any mass change from the selected drives require separate checks.

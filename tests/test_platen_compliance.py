@@ -1077,3 +1077,13 @@ def test_triplet_command_cover_matches_brute_force_for_circular_arcs():
         assert all(set(chosen).intersection(arc) for arc in family)
         assert not any(all(set(trial).intersection(arc) for arc in family)
                        for trial in combinations(range(5), len(chosen)-1))
+
+
+def test_phase_schedule_separates_disappearing_intervals_from_sampling_misses():
+    from scripts.check_command_phases import classify
+
+    assert classify([719, 0, 1], {0}, [.51, .5, .52]) == ("missed", [719, 1])
+    assert classify([719, 0, 1], {0}, [.5, .51, .5]) == ("detected", [])
+    assert classify([719, 0, 1], {0}, [.49, .5, .4]) == ("absent", [])
+    with pytest.raises(ValueError, match="finite"):
+        classify([0], {0}, [np.nan])

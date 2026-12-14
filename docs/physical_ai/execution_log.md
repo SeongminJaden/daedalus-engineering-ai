@@ -10691,3 +10691,44 @@ five common angle offsets. Next check independent phase errors before
 relying on the shorter schedule for unsynchronized rollers. The WEB
 guide and report list were checked. All 13 reports remained New without
 replies. No jobs or issues were submitted. The balance held at 43 credits.
+
+### Screening six-axis drive combinations
+
+Use the [original two-load rating record](offset-grip-axis.csv) for
+the +4 mm extension. The [illustrative catalog](offset-grip-drives.json)
+specifies output speed, permitted reductions, motor and gearbox limits,
+input inertia and a blocked-output transfer factor. All catalog values
+and speed targets are assumptions for this exercise.
+
+```sh
+python -m projects.manipulator.startup_drive_catalog \
+  docs/physical_ai/offset-grip-axis.csv docs/physical_ai/offset-grip-drives.json \
+  --layout offset_grip --length-change-m .004 --profile-m .0815 .0425 .006
+```
+
+The [screening report](offset-grip-drive-screen.json) contains one passing
+combination per axis among 11 combinations. The six shoulder examples
+isolate the checks at a target output rating of 195.578891 N·m.
+
+| Shoulder candidate | Governing result |
+| --- | --- |
+| Existing 50 | Gearbox limited to 195.5 N·m |
+| Light 50 | Motor limited to 4.35 N·m at startup |
+| Slow 60 | Required motor speed 66 rad/s exceeds 60 rad/s |
+| Off-list 48 | Reduction outside the specified 50 and 60 options |
+| Output-limited 50 | Gearbox speed limit 1.0 rad/s below 1.1 rad/s target |
+| Revised 50 | Passes each specified check |
+
+At 50:1 the shaft requires 4.3462 N·m before input inertia. The assumed
+0.0005 kg·m² input inertia adds 0.075 N·m at 3 rad/s² joint acceleration,
+raising demand to 4.4212 N·m. The 4.5 N·m motor clears that value.
+The separate speed check requires 55 rad/s. Startup torque and speed
+are independent limits. Before substituting hardware, check the torque
+curve at operating speeds and rerun the arm with actual drive masses.
+
+WEB job 400 [independent phases](pai-2-compression.md#short-schedules-with-independent-roller-phases)
+required 38 replanned angles for the recoverable samples. Next expand
+the search around the 140 interval and phase pairs without a hit to
+distinguish shifted peaks from suppressed peaks. The WEB guide and
+dashboard were checked. All 13 issues remained New without replies.
+No upload or report was submitted. Balance remained 43 credits.

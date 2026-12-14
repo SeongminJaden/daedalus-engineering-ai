@@ -2119,6 +2119,42 @@ Run `python -m scripts.sample_triplet_commands` for the
 Indices count half-degree steps from zero. The biased schedule is
 stored as `stable_cover_deg`.
 
+#### Short schedules with independent roller phases
+
+The preceding schedule assumed the same angular error on all rollers.
+Here each roller receives −δ, zero or +δ independently. Excluding the
+three common rotations gives 24 phase assignments per step. Each of the
+61 original intervals defines a separate set of candidate commands.
+We counted a miss only if another half-degree command in that interval
+still produced a middle share above half.
+
+| δ | Detected with the original 23 commands | Missed but recoverable | No hit in original interval |
+| --- | ---: | ---: | ---: |
+| 0.1° | 1,455 | 4 | 5 |
+| 0.5° | 1,249 | 80 | 135 |
+
+At 0.1°, replacing 127.5° and 187.5° with 127° and 187° recovered
+all four misses. When both steps matter, keeping the original list
+requires **19 additions**. Replanning from scratch needs **38 commands**
+in total. We required at least one hit in every recoverable interval
+for each phase assignment and retained the earlier common-bias
+constraints. The eligible commands were contiguous within each
+constraint. A binary integer program confirmed the minimum counts
+from the circular interval algorithm.
+
+An independent rotation-matrix replay with unit spring rates recovered
+1,459 and 1,329 positive interval/phase pairs on the 38-command plan,
+respectively. The paired source controls gave none. These are repeated
+tests of the same geometry. An interval without a hit may have shifted
+outside the original bounds. The plan cannot detect every new interval
+or certify the continuous angle range.
+
+Run `python -m scripts.check_command_phases` after generating the
+original schedule. The [phase results](workcell-web-400-command-phases.json)
+store the two cumulative plans in `cumulative_replanned_deg`. Each
+`absent` pair indexes the original episode and the local phase list
+from zero. The shortlisted angles apply to this archived export.
+
 #### Which roller profiles reproduce the high central load?
 
 We evaluated all eight combinations of source and WEB roller profiles

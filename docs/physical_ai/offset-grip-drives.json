@@ -1,0 +1,169 @@
+{
+  "axes": {
+    "j1_base_yaw": {
+      "required_output_speed_rad_s": 2,
+      "maximum_abs_startup_acceleration_rad_s2": 0,
+      "allowed_ratios": [
+        20
+      ],
+      "drives": [
+        {
+          "name": "Base 20",
+          "ratio": 20,
+          "output_torque_rating_nm": 2,
+          "motor_torque_rating_nm": 0.1,
+          "motor_max_speed_rad_s": 60,
+          "blocked_output_transfer_factor": 0.9,
+          "input_inertia_kg_m2": 5e-05,
+          "output_speed_rating_rad_s": 2.5
+        }
+      ]
+    },
+    "j2_shoulder": {
+      "required_output_speed_rad_s": 1.1,
+      "maximum_abs_startup_acceleration_rad_s2": 3,
+      "allowed_ratios": [
+        50,
+        60
+      ],
+      "drives": [
+        {
+          "name": "Existing 50",
+          "ratio": 50,
+          "output_torque_rating_nm": 195.5,
+          "motor_torque_rating_nm": 4.5,
+          "motor_max_speed_rad_s": 60,
+          "blocked_output_transfer_factor": 0.9,
+          "input_inertia_kg_m2": 0.0005,
+          "output_speed_rating_rad_s": 1.6
+        },
+        {
+          "name": "Light 50",
+          "ratio": 50,
+          "output_torque_rating_nm": 200,
+          "motor_torque_rating_nm": 4.35,
+          "motor_max_speed_rad_s": 60,
+          "blocked_output_transfer_factor": 0.9,
+          "input_inertia_kg_m2": 0.0005,
+          "output_speed_rating_rad_s": 1.6
+        },
+        {
+          "name": "Slow 60",
+          "ratio": 60,
+          "output_torque_rating_nm": 200,
+          "motor_torque_rating_nm": 4.5,
+          "motor_max_speed_rad_s": 60,
+          "blocked_output_transfer_factor": 0.9,
+          "input_inertia_kg_m2": 0.0005,
+          "output_speed_rating_rad_s": 1.6
+        },
+        {
+          "name": "Off-list 48",
+          "ratio": 48,
+          "output_torque_rating_nm": 200,
+          "motor_torque_rating_nm": 5,
+          "motor_max_speed_rad_s": 60,
+          "blocked_output_transfer_factor": 0.9,
+          "input_inertia_kg_m2": 0.0005,
+          "output_speed_rating_rad_s": 1.6
+        },
+        {
+          "name": "Output-limited 50",
+          "ratio": 50,
+          "output_torque_rating_nm": 200,
+          "motor_torque_rating_nm": 4.5,
+          "motor_max_speed_rad_s": 60,
+          "blocked_output_transfer_factor": 0.9,
+          "input_inertia_kg_m2": 0.0005,
+          "output_speed_rating_rad_s": 1.0
+        },
+        {
+          "name": "Revised 50",
+          "ratio": 50,
+          "output_torque_rating_nm": 200,
+          "motor_torque_rating_nm": 4.5,
+          "motor_max_speed_rad_s": 60,
+          "blocked_output_transfer_factor": 0.9,
+          "input_inertia_kg_m2": 0.0005,
+          "output_speed_rating_rad_s": 1.6
+        }
+      ]
+    },
+    "j3_elbow": {
+      "required_output_speed_rad_s": 2,
+      "maximum_abs_startup_acceleration_rad_s2": 4,
+      "allowed_ratios": [
+        50
+      ],
+      "drives": [
+        {
+          "name": "Elbow 50",
+          "ratio": 50,
+          "output_torque_rating_nm": 145,
+          "motor_torque_rating_nm": 3.2,
+          "motor_max_speed_rad_s": 110,
+          "blocked_output_transfer_factor": 0.9,
+          "input_inertia_kg_m2": 0.0005,
+          "output_speed_rating_rad_s": 2.5
+        }
+      ]
+    },
+    "j4_wrist_roll": {
+      "required_output_speed_rad_s": 3,
+      "maximum_abs_startup_acceleration_rad_s2": 0,
+      "allowed_ratios": [
+        20
+      ],
+      "drives": [
+        {
+          "name": "Roll 20",
+          "ratio": 20,
+          "output_torque_rating_nm": 15,
+          "motor_torque_rating_nm": 0.65,
+          "motor_max_speed_rad_s": 80,
+          "blocked_output_transfer_factor": 0.9,
+          "input_inertia_kg_m2": 5e-05,
+          "output_speed_rating_rad_s": 3.5
+        }
+      ]
+    },
+    "j5_wrist_pitch": {
+      "required_output_speed_rad_s": 2,
+      "maximum_abs_startup_acceleration_rad_s2": 0,
+      "allowed_ratios": [
+        40
+      ],
+      "drives": [
+        {
+          "name": "Pitch 40",
+          "ratio": 40,
+          "output_torque_rating_nm": 69,
+          "motor_torque_rating_nm": 1.7,
+          "motor_max_speed_rad_s": 90,
+          "blocked_output_transfer_factor": 0.9,
+          "input_inertia_kg_m2": 0.0001,
+          "output_speed_rating_rad_s": 2.5
+        }
+      ]
+    },
+    "j6_tool_roll": {
+      "required_output_speed_rad_s": 4,
+      "maximum_abs_startup_acceleration_rad_s2": 0,
+      "allowed_ratios": [
+        15
+      ],
+      "drives": [
+        {
+          "name": "Tool 15",
+          "ratio": 15,
+          "output_torque_rating_nm": 15,
+          "motor_torque_rating_nm": 0.7,
+          "motor_max_speed_rad_s": 80,
+          "blocked_output_transfer_factor": 0.9,
+          "input_inertia_kg_m2": 5e-05,
+          "output_speed_rating_rad_s": 4.5
+        }
+      ]
+    }
+  }
+}

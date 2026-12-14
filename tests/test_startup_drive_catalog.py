@@ -1,0 +1,89 @@
+import csv
+import json
+
+import pytest
+
+from projects.manipulator.spec import ManipulatorSpec
+from projects.manipulator.startup_drive_catalog import main, read_candidate, screen_catalog
+
+
+def inputs():
+    axes = [j.name for j in ManipulatorSpec().joints()]
+    sizing = dict(status="assessed",joints={j:dict(required_installed_rating_nm=10.,witness={"pose":"extended"}) for j in axes})
+    part = dict(name="unit",ratio=2.,motor_torque_rating_nm=10.,motor_max_speed_rad_s=6.,
+                output_torque_rating_nm=10.,blocked_output_transfer_factor=.5)
+    catalog = dict(axes={j:dict(required_output_speed_rad_s=3.,drives=[part.copy()]) for j in axes})
+    return axes,sizing,catalog
+
+
+def test_independent_drive_ratings_and_ratio_compatibility_at_equality():
+    axes,sizing,catalog=inputs()
+    target=catalog["axes"][axes[0]]
+    original=target["drives"][0]
+    target["allowed_ratios"]=[2.,3.]
+    target["drives"] += [dict(original,name="torque",motor_torque_rating_nm=9.),
+                         dict(original,name="speed",motor_max_speed_rad_s=5.),
+                         dict(original,name="gearbox",output_torque_rating_nm=9.),
+                         dict(original,name="output_speed",output_speed_rating_rad_s=2.),
+                         dict(original,name="ratio",ratio=1.,motor_torque_rating_nm=30.)]
+    result=screen_catalog(sizing,catalog)
+    assert result["all_axes_have_passing_drive"]
+    row=result["axes"][axes[0]]
+    assert row["passing_drives"]==["unit"]
+    assert [next(k for k,v in r["checks"].items() if not v) for r in row["drives"][1:]]==[
+        "motor_startup_torque","motor_speed","gearbox_output_torque","gearbox_output_speed","compatible_ratio"]
+    assert row["drives"][0]["input_inertial_torque_bound_nm"] is None
+    target["drives"]=[]
+    assert not screen_catalog(sizing,catalog)["all_axes_have_passing_drive"]
+
+
+def test_input_inertia_is_bounded_and_requires_acceleration():
+    axes,sizing,catalog=inputs()
+    axis=catalog["axes"][axes[0]]
+    axis["drives"][0]["input_inertia_kg_m2"]=.25
+    with pytest.raises(ValueError,match="supplied together"):
+        screen_catalog(sizing,catalog)
+    axis["maximum_abs_startup_acceleration_rad_s2"]=4.
+    result=screen_catalog(sizing,catalog)["axes"][axes[0]]["drives"][0]
+    assert result["required_motor_torque_nm"]==12.
+    assert result["input_inertial_torque_bound_nm"]==2.
+    assert result["checks"]["motor_speed"] and not result["checks"]["motor_startup_torque"]
+    axis["drives"][0]["motor_torque_rating_nm"]=12.
+    assert screen_catalog(sizing,catalog)["all_axes_have_passing_drive"]
+    sizing["joints"][axes[1]]["witness"]["governing_combinations"]=[{"accelerations_rad_s2":{axes[0]:-4.5}}]
+    with pytest.raises(ValueError,match="below a recorded startup witness"):
+        screen_catalog(sizing,catalog)
+    axis["maximum_abs_startup_acceleration_rad_s2"]=4.5
+    axis["drives"][0]["ratio"]=float("nan")
+    with pytest.raises(ValueError,match="ratio"):
+        screen_catalog(sizing,catalog)
+
+
+def test_report_identity_repeated_attachment_rows_and_cli(tmp_path,capsys):
+    _,sizing,catalog=inputs()
+    dims=dict(outer_height_m=.086,outer_width_m=.048,nominal_wall_m=.0045)
+    candidate=dict(dims,required_startup_ratings_by_joint=sizing)
+    report=tmp_path/"source.json"
+    report.write_text(json.dumps(dict(comparisons=[dict(layout="grip",length_change_m=.004,candidates=[candidate])])))
+    path=tmp_path/"source.csv"
+    row=dict(dims,layout="grip",length_change_m=.004,startup_rating_sizing_json=json.dumps(sizing))
+    with path.open("w",newline="") as stream:
+        writer=csv.DictWriter(stream,fieldnames=row)
+        writer.writeheader()
+        writer.writerows([row,row])
+    design=tmp_path/"drives.json"
+    design.write_text(json.dumps(catalog))
+    for source in (report,path):
+        main([str(source),str(design),"--layout","grip","--length-change-m",".004","--profile-m",".086",".048",".0045"])
+        assert json.loads(capsys.readouterr().out)["all_axes_have_passing_drive"]
+    with path.open("a",newline="") as stream:
+        csv.DictWriter(stream,fieldnames=row).writerow(dict(row,startup_rating_sizing_json='{"status":"unassessed"}'))
+    with pytest.raises(ValueError,match="disagree"):
+        read_candidate(path,"grip",.004,tuple(dims.values()))
+    with pytest.raises(ValueError,match="No candidate"):
+        read_candidate(report,"other",.004,tuple(dims.values()))
+    with pytest.raises(ValueError,match="assessed"):
+        screen_catalog({"status":"unassessed"},catalog)
+    catalog["axes"].pop("j2_shoulder")
+    with pytest.raises(ValueError,match="six axes"):
+        screen_catalog(sizing,catalog)
