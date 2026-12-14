@@ -20,7 +20,7 @@ def minimum_error(source, web):
                 shared=((source[i]+web[j])/2).tolist())
 
 
-def force_grid(data, scales=(1.,), window=None, *, evaluate=None, phase_ids=None):
+def force_grid(data, scales=(1.,), window=None, *, evaluate=None, phase_ids=None, phase_pairs=None):
     def read(name):
         return json.loads((data / f"workcell-web-400-{name}.json").read_text())
 
@@ -28,8 +28,10 @@ def force_grid(data, scales=(1.,), window=None, *, evaluate=None, phase_ids=None
     axes = np.asarray(read("roller-width")["axes_xy_m"])
     center = prior["center"]
     group = slice(center-1, center+2)
-    phases = prior["neighbor_shifts_deg"]
+    phases = prior["neighbor_shifts_deg"] if phase_pairs is None else phase_pairs
     if phase_ids is not None:
+        if phase_pairs is not None:
+            raise ValueError("Choose archived phases or explicit pairs")
         phases = [phases[i] for i in phase_ids]
     base = next(row["base_offsets_deg"] for row in plan["results"] if row["center"] == center)
     commands = prior["results"][-1]["commands"]

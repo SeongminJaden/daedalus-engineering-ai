@@ -421,7 +421,7 @@ def _fastener_fit(plate_holes, spec):
     """Common perpendicular shank axis in two fixed parallel circular bores."""
     keys = {"shank_diameter_m","plate_min_diameter_m","flange_min_diameter_m",
             "plate_position_tolerance_yz_m","flange_position_tolerance_yz_m","flange_centers_yz_m"}
-    if not isinstance(spec,dict) or not keys<=spec.keys() or spec.keys()-keys-{"flange_rotation_range_rad","plate_translation_bounds_yz_m"}:
+    if not isinstance(spec,dict) or not keys<=spec.keys() or spec.keys()-keys-{"flange_rotation_range_rad","plate_translation_bounds_yz_m","fixed_plate_shift_yz_m"}:
         raise ValueError("Fastener fit requires shank and minimum bore diameters, both position tolerances and ordered flange centers")
     def numeric(v):
         return type(v) in (int,float) and math.isfinite(v)
@@ -437,6 +437,12 @@ def _fastener_fit(plate_holes, spec):
             raise ValueError("Plate translation bounds require ordered finite YZ minima and maxima")
         if any(angles):
             raise ValueError("Common plate translation requires zero flange rotation")
+    correction = spec.get("fixed_plate_shift_yz_m")
+    if "fixed_plate_shift_yz_m" in spec:
+        if not pair(correction):
+            raise ValueError("Fixed plate shift requires two finite tool-frame coordinates")
+        if bounds is not None and any(x<a or x>b for x,a,b in zip(correction,*bounds)):
+            raise ValueError("Fixed plate shift exceeds the supplied translation bounds")
     ds = [spec[key] for key in ("shank_diameter_m","plate_min_diameter_m","flange_min_diameter_m")]
     if any(not numeric(v) or v<=0 for v in ds):
         raise ValueError("Shank and minimum bore diameters must be positive and finite")
@@ -480,28 +486,34 @@ def _fastener_fit(plate_holes, spec):
                     separation_m=separation,offset_margin_m=offset_margin,
                     radial_headroom_m=min(float(rp),float(rf),offset_margin/2),
                     passes=passes,common_shank_center_yz_m=center)
-    records = []
-    for index,(hole,location) in enumerate(zip(plate_holes,positions)):
-        p = [Fraction(str(v)) for v in hole["center_yz_m"]]
-        f = [Fraction(str(v)) for v in location]
-        sign = [1 if a>=b else -1 for a,b in zip(p,f)]
-        worst = evaluate([a+s*t for a,s,t in zip(p,sign,pe)],[a-s*t for a,s,t in zip(f,sign,fe)])
-        if "flange_rotation_range_rad" in spec:
-            if angles[0]==angles[1]==0:
-                worst["flange_rotation_rad"] = 0.
-            else:
-                witnesses = []
-                for angle,plate_center,flange_center,norms in _rotation_fit_witnesses(p,f,pe,fe,angles):
-                    witness = evaluate(plate_center,flange_center,norms)
-                    witnesses.append(dict(witness,flange_rotation_rad=angle))
-                worst = min(witnesses,key=lambda row:(row["passes"],row["offset_margin_m"]))
-        records.append(dict(hole_index=index,nominal_centers=evaluate(p,f),worst_case=worst))
-    minimum = min(row["worst_case"]["radial_headroom_m"] for row in records)
+    def evaluate_pattern(shift):
+        records = []
+        for index,(hole,location) in enumerate(zip(plate_holes,positions)):
+            p = [Fraction(str(v))+t for v,t in zip(hole["center_yz_m"],shift)]
+            f = [Fraction(str(v)) for v in location]
+            sign = [1 if a>=b else -1 for a,b in zip(p,f)]
+            worst = evaluate([a+s*t for a,s,t in zip(p,sign,pe)],[a-s*t for a,s,t in zip(f,sign,fe)])
+            if "flange_rotation_range_rad" in spec:
+                if angles[0]==angles[1]==0:
+                    worst["flange_rotation_rad"] = 0.
+                else:
+                    witnesses = []
+                    for angle,plate_center,flange_center,norms in _rotation_fit_witnesses(p,f,pe,fe,angles):
+                        witness = evaluate(plate_center,flange_center,norms)
+                        witnesses.append(dict(witness,flange_rotation_rad=angle))
+                    worst = min(witnesses,key=lambda row:(row["passes"],row["offset_margin_m"]))
+            records.append(dict(hole_index=index,nominal_centers=evaluate(p,f),worst_case=worst))
+        minimum = min(row["worst_case"]["radial_headroom_m"] for row in records)
+        return dict(holes=records,nominal_centers_pass=all(row["nominal_centers"]["passes"] for row in records),
+                    passes=all(row["worst_case"]["passes"] for row in records),minimum_radial_headroom_m=minimum,
+                    governing_hole_indices=[row["hole_index"] for row in records if row["worst_case"]["radial_headroom_m"]==minimum])
+
     result = dict(inputs=spec,plate_shank_radial_allowance_m=float(rp),flange_shank_radial_allowance_m=float(rf),
-                maximum_center_separation_m=float(allowance) if min(rp,rf)>=0 else None,
-                holes=records,nominal_centers_pass=all(row["nominal_centers"]["passes"] for row in records),
-                passes=all(row["worst_case"]["passes"] for row in records),minimum_radial_headroom_m=minimum,
-                governing_hole_indices=[row["hole_index"] for row in records if row["worst_case"]["radial_headroom_m"]==minimum])
+                  maximum_center_separation_m=float(allowance) if min(rp,rf)>=0 else None,
+                  **evaluate_pattern((0,0)))
+    if correction is not None:
+        shifted = evaluate_pattern([Fraction(str(v)) for v in correction])
+        result["fixed_plate_correction"] = dict(plate_shift_yz_m=list(correction),**shifted)
     if bounds is not None:
         result["common_plate_translation"] = _common_plate_translation(plate_holes,positions,pe,fe,bounds,rp,rf)
     return result

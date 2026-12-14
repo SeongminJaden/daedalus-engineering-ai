@@ -8378,3 +8378,29 @@ even when the available travel cannot recover the pattern. Every shank must
 also fit its two minimum bore diameters. This calculation requires zero
 relative rotation. It assumes the mounting hardware allows the specified
 shift and does not check the shifted plate wall, contact or interference.
+
+#### Verify a prescribed adjustment over flange rotation
+
+The previous +0.250 mm Y adjustment can be checked at every allowed flange
+angle. Replace the search box with a single `fixed_plate_shift_yz_m` in the
+tool frame. The fixture plate translates once. The flange still rotates about
+the original tool X axis and both center tolerances remain in fixed tool YZ.
+
+```sh
+jq 'del(.plate_translation_bounds_yz_m)
+    | .fixed_plate_shift_yz_m = [.00025,0]
+    | .flange_rotation_range_rad = [-.0008726646259971648,.0008726646259971648]' \
+    /tmp/daedalus-adjustable-bores.json > /tmp/daedalus-prescribed-bores.json
+d=docs/physical_ai
+.venv/bin/python -m projects.manipulator.drive_mount_gravity \
+  "$d/offset-grip-flex-bom.csv" "$d/offset-grip-flex-masses.json" \
+  "$d/offset-grip-mount-poses.json" --static-loads /tmp/daedalus-flange-projection.json \
+  --fastener-fit /tmp/daedalus-prescribed-bores.json \
+  | jq '.static_holding.fastener_fit | {passes,fixed_plate_correction}'
+```
+
+The unadjusted pattern fails. With the specified correction, all four pairs
+pass at ±0.05° with **0.005463 mm** of offset margin at the worst bore.
+Widening the flange range to ±0.1° gives a **0.008930 mm deficit** with
+the same correction. The corrected result records the witness angle and bore
+centers for each pair. A failed correction leaves other adjustments untested.

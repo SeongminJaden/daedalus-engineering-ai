@@ -688,3 +688,39 @@ def test_common_plate_translation_noncollinear_boundary_and_singleton_box():
     assert run()["plate_shift_yz_m"]==[0,0]
     assert not run(flange_min_diameter_m=.009999999999)["passes"]
     assert not run(plate_translation_bounds_yz_m=[[.00001,0],[.00001,0]])["passes"]
+
+
+def test_fixed_plate_correction_replays_entire_angle_range_with_unchanged_baseline():
+    from projects.manipulator.drive_mount_gravity import _fastener_fit
+    holes=[dict(center_yz_m=[-.014,-.010],diameter_m=.003),dict(center_yz_m=[.014,.010],diameter_m=.003)]
+    base=dict(shank_diameter_m=.0028,plate_min_diameter_m=.003,flange_min_diameter_m=.003,
+              plate_position_tolerance_yz_m=[.00005]*2,flange_position_tolerance_yz_m=[.00005]*2,
+              flange_centers_yz_m=[[-.0137,-.010],[.0143,.010]])
+    for degrees,expected in ((.05,True),(.10,False)):
+        spec=dict(base,flange_rotation_range_rad=[-math.radians(degrees),math.radians(degrees)])
+        result=_fastener_fit(holes,dict(spec,fixed_plate_shift_yz_m=[.00025,0]))
+        corrected=result["fixed_plate_correction"]
+        assert not result["passes"] and result["holes"]==_fastener_fit(holes,spec)["holes"]
+        assert corrected["passes"] is expected
+        replay_holes=[dict(holes[0],center_yz_m=[-.01375,-.01]),dict(holes[1],center_yz_m=[.01425,.01])]
+        assert corrected["holes"]==_fastener_fit(replay_holes,spec)["holes"]
+        assert corrected["plate_shift_yz_m"]==[.00025,0]
+
+
+def test_fixed_plate_correction_zero_parity_interior_extremum_and_validation():
+    from projects.manipulator.drive_mount_gravity import _fastener_fit
+    holes=[dict(center_yz_m=[0,0],diameter_m=.003)]
+    spec=dict(shank_diameter_m=.001,plate_min_diameter_m=.0029,flange_min_diameter_m=.0029,
+              plate_position_tolerance_yz_m=[0,0],flange_position_tolerance_yz_m=[0,0],
+              flange_centers_yz_m=[[.001,0]],flange_rotation_range_rad=[2.,4.])
+    result=_fastener_fit(holes,dict(spec,fixed_plate_shift_yz_m=[.001,0]))
+    assert result["passes"] and not result["fixed_plate_correction"]["passes"]
+    assert result["fixed_plate_correction"]["holes"][0]["worst_case"]["flange_rotation_rad"]==pytest.approx(math.pi)
+    zero=_fastener_fit(holes,dict(spec,fixed_plate_shift_yz_m=[0,0]))
+    assert zero["holes"]==zero["fixed_plate_correction"]["holes"]
+    for shift in (None,[1],[0,float("inf")]):
+        with pytest.raises(ValueError,match="two finite"):
+            _fastener_fit(holes,dict(spec,fixed_plate_shift_yz_m=shift))
+    with pytest.raises(ValueError,match="exceeds"):
+        _fastener_fit(holes,dict(spec,flange_rotation_range_rad=[0,0],plate_translation_bounds_yz_m=[[0,0],[0,0]],
+                                 fixed_plate_shift_yz_m=[.001,0]))

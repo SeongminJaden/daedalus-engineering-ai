@@ -2942,6 +2942,40 @@ The calculation assumes repeatable static reactions with no backlash
 or direction-dependent sensor response. The sample count does not
 predict the elapsed time of a physical test.
 
+#### Testing the reversal on new phase pairs
+
+We froze the 10 ppm protocol at 22.659°, 22.695°, 22.659° with the
+previous ±30 ppm linear trend and 500 ppm total budget. Around each
+of the six original phase pairs we tested the eight neighbors formed
+by perturbing either or both phases by ±0.25°. These 48 combinations
+were absent from the original 169. Some shifts extend to −15.25°.
+We kept the geometry, common nominal load and exact angle settings.
+
+The short sweep separated 39 pairs and the 101-reading sweep separated
+41. The missed pairs were (−14.75°, +5.25°) and (−15°, +7.25°).
+Their residual bounds rose from 7.32 to 10.17 ppm and from 9.89 to
+13.74 ppm respectively when using the full record. In 23 other cases
+one or more short readings already exceeded the total error budget.
+
+We then tried both ends of the full window, 22.645°, 22.695°,
+22.645°. This post hoc choice agreed on all 48 cases. Before further
+changes we tested a disjoint grid with ±0.125° perturbations.
+
+| Phase perturbation | Full separations | Original reversal agreement | Wider reversal agreement |
+| ---: | ---: | ---: | ---: |
+| 0.25° | 41 | 46/48 | 48/48 |
+| 0.125° | 32 | 47/48 | 48/48 |
+
+On the second grid the original reversal missed (−15.125°, +7.375°).
+The wider protocol uses the same number of readings but needs more
+travel and leaves no angle-setting margin at the endpoints. These
+local synthetic checks share one archived geometry and do not estimate
+field accuracy. Run `python -m scripts.check_reversal_holdout` for the
+[first grid](workcell-web-400-reversal-holdout.json) and add
+`--confirm` for the [second grid](workcell-web-400-reversal-confirm.json).
+Each stored trace is one quarter of the difference between the two
+outer-force differences in ppm, in increasing angle order.
+
 #### Which roller profiles reproduce the high central load?
 
 We evaluated all eight combinations of source and WEB roller profiles

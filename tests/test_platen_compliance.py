@@ -1515,3 +1515,36 @@ def test_three_reading_reversal_minimum_travel_and_setting_error():
             turn = y[b-r:b+r+1]
             residual = abs((first[:,None,None]+first[None,None,:])/2-turn[None,:,None])/2
             assert residual.min() > 10
+
+
+@pytest.mark.parametrize("sample,step", [("holdout",.25),("confirm",.125)])
+def test_reversal_holdout_disjoint_pairs_and_symmetric_trace_bounds(sample,step):
+    import json
+    from pathlib import Path
+    from scripts.check_reversal_holdout import holdout
+
+    def read(key):
+        return json.loads((Path(__file__).resolve().parents[1]/"docs/physical_ai"/
+                           f"workcell-web-400-{key}.json").read_text())
+
+    ref = read("reversal-"+sample)
+    plan = next(p for p in read("roller-reversal")["cases"] if p["threshold_ppm"]==10.)
+    pairs = holdout(read("phase-mixed")["neighbor_shifts_deg"],[r["phase"] for r in plan["rows"]],step)
+    assert len(ref["rows"]) == len(pairs) == 48
+    assert ref["angles_deg"] == plan["angles_deg"]
+    misses = []
+    for row,pair in zip(ref["rows"],pairs):
+        assert row["phase_deg"] == list(pair)
+        y = np.array(row["outer_ppm"])
+        for key,series in (("full",y),("short",y[plan["indices"]]),("wide",y[[0,-1]])):
+            # At symmetric times, averaging the two visits cancels linear drift.
+            exceeds = max(abs(series))>500 or np.ptp(series)/2>10
+            assert row[key]["separated"] == exceeds
+        if not row["agreement"]:
+            assert row["full"]["separated"] and not row["short"]["separated"]
+            misses.append(pair)
+        assert row["wide"]["separated"] == row["full"]["separated"]
+    if sample=="holdout":
+        assert misses == [(-14.75,5.25),(-15.,7.25)]
+    else:
+        assert len(misses)==1

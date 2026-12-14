@@ -11573,3 +11573,36 @@ preserved the simulated classifications on the six development
 traces. Test it at independent phase settings before generalizing.
 The guide and all 13 New reports were checked. No replies or new
 submissions. Balance remained 43 credits.
+
+### Rotation after a fixed plate correction
+
+Both corrections from the preceding common-bias example worked at
+zero rotation. We held each correction fixed while rotating the
+flange pattern about tool X. The 2.50 mm shanks, 2.95 mm minimum
+diameters and ±0.10 mm independent tool-frame coordinate errors
+are unchanged. The table gives shared radial headroom in mm.
+
+| Y, Z correction (mm) | 0° | ±0.25° | ±0.40° | ±0.60° | Zero-clearance half angle |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| +0.15, +0.15 | 0.04472 | 0.01436 | −0.00440 | −0.02985 | 0.36506° |
+| +0.25, +0.15 | 0.08358 | 0.05083 | 0.03093 | 0.00422 | 0.63145° |
+
+The larger correction removes the systematic bias. At ±0.40° it
+retains passage where the smaller shift fails. This checks one
+prescribed adjustment for all angles. It does not optimize the shift
+jointly with rotation or establish thread engagement or strength.
+
+Run `python -m scripts.check_corrected_rotation` for the
+[rotation sweep](offset-grip-corrected-rotation.json). We replayed the
+[prescribed adjustment](../../core/assembly/README.md#verify-a-prescribed-adjustment-over-flange-rotation)
+by translating the nominal plate bores explicitly. Both limits were
+bracketed to ±0.000001° and checked at 4,001 angles by complex
+rotation. Next check plate travel against flange coverage and nearby
+stock with the same correction.
+
+WEB job 400 [reversal holdout](pai-2-compression.md#testing-the-reversal-on-new-phase-pairs)
+found misses in the original three-reading test. A wider reversal
+agreed on the second grid. Next quantify its sensitivity to endpoint
+setting errors. The guide and report list were checked. All 13
+reports remained New without replies. No job or report was submitted
+and 43 credits remained.
