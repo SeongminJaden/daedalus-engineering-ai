@@ -56,6 +56,11 @@ def _candidate_rows(group):
         unmet = {r["check"] for r in reasons} | set(group["missing_requirements"])
         row = dict(base,candidate_status=status,unmet_checks=", ".join(sorted(unmet)),
                    rejection_details=json.dumps(reasons,ensure_ascii=False,separators=(",",":"),allow_nan=False))
+        if "pareto_comparison" in group:
+            result = candidate["pareto"]
+            row.update(pareto_status=result["status"],pareto_unassessed_metrics=", ".join(result.get("invalid_or_missing",[])))
+            for key,value in result.get("dominated_by",{}).items():
+                row["dominated_by_"+key] = value
         drawings = group["selected"].get("applied_pin_drawings",{}) if candidate is selected else {}
         yield from _stock_rows(row,candidate,drawings)
 
@@ -108,7 +113,10 @@ def write_layout_selection_csv(report,path):
 
 def write_layout_candidates_csv(report,path):
     """Write the governing checks for every catalog candidate and station."""
-    _write_csv(report,path,_CANDIDATE_COLUMNS,_candidate_rows)
+    columns = _CANDIDATE_COLUMNS
+    if any("pareto_comparison" in group for group in report["comparisons"]):
+        columns += ("pareto_status","pareto_unassessed_metrics",*("dominated_by_"+key for key in _DIMENSIONS))
+    _write_csv(report,path,columns,_candidate_rows)
 
 
 def _write_csv(report,path,columns,rows):

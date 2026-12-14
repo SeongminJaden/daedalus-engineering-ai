@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 530" width="1080" height="530" font-family="Arial, sans-serif" fill="#193344">
-<title>Middle roller carries over half the load at 275 settings, including 71 seen only with the full WEB triplet</title>
+<title>Middle roller carries over half the load at 275 settings, including 71 missed by the middle-only control</title>
 <rect width="1080" height="530" fill="#f8fafb"/>
 <text x="36" y="43" font-size="26" font-weight="bold">When does the middle roller carry more than half the load?</text>
 <text x="36" y="76" font-size="17">Each placement covers 720 synchronized commands. Numbers above the bars count complete WEB cases.</text>
 <rect x="80" y="103" width="19" height="16" fill="#156683"/><text x="109" y="117" font-size="16">Also seen with WEB middle alone (204)</text>
-<rect x="465" y="103" width="19" height="16" fill="#bf4b23"/><text x="495" y="117" font-size="16">Only with the complete WEB triplet (71)</text>
+<rect x="465" y="103" width="19" height="16" fill="#bf4b23"/><text x="495" y="117" font-size="16">Missed by middle-only test (71)</text>
 <path d="M64 428H1035" stroke="#cdd6df"/><text x="50" y="433" text-anchor="end" font-size="15">0</text>
 <path d="M64 383H1035" stroke="#cdd6df"/><text x="50" y="388" text-anchor="end" font-size="15">5</text>
 <path d="M64 338H1035" stroke="#cdd6df"/><text x="50" y="343" text-anchor="end" font-size="15">10</text>

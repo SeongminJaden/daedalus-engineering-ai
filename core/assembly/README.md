@@ -7409,3 +7409,27 @@ the 82 × 43 × 5 mm section at +4 mm length has 1.555 MPa of stress
 margin but misses the bending target by 7.130 µm. The two passing
 alternatives are visible beside it. The existing selection-only CSV
 retains its original columns.
+
+#### Compare passing stock on mass, stress and bending
+
+Add `--layout-stock-pareto` to the preceding candidate comparison.
+The three quantities minimized within each layout and length group are
+nominal forearm mass, peak forearm root normal stress under startup
+loads, and peak working-point bending displacement. Only passing
+stock with all three finite, nonnegative measures participates.
+
+A stock is dominated when another passing candidate is equal or
+better on every measure and strictly better on at least one. Equal
+objective triples remain tied. The JSON records a nondominated witness
+stock for every dominated row. The existing mass-based selection rule
+continues to choose the stock. Add
+`--export-layout-candidates-csv pareto-stock.csv` to include
+`pareto_status`, unassessed metric names, and the witness section
+dimensions in the catalog CSV.
+
+In the three-section +4 mm study, the selected 86 × 48 × 4.5 mm section
+has mass 0.509020 kg, stress 5.143280 MPa and TCP bending 0.366018 mm.
+The 76 × 43 × 7.2 mm alternative weighs 0.681517 kg and bends
+0.369180 mm, but reaches a lower stress of 4.652849 MPa. Both are
+nondominated. The 82 × 43 × 5 mm option exceeds the bending limit
+and is excluded before comparison.

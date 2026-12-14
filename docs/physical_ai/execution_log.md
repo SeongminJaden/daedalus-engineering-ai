@@ -10432,3 +10432,32 @@ identified 71 combined-only decisions. Center 22 at 233.5° offers
 a compact control for testing the two neighbors separately.
 The WEB guide and dashboard were checked. All 13 reports remained
 New without replies. No submission was made and 43 credits remained.
+
+### Pareto comparison across six forearm sections
+
+Extend the [three-section comparison](../../core/assembly/README.md#compare-passing-stock-on-mass-stress-and-bending)
+with these additional profiles and output options, replacing the previous CSV option.
+
+```sh
+--layout-profile-m .086 .048 .0052 -.0002 .0002 \
+--layout-profile-m .086 .048 .0056 -.0002 .0002 \
+--layout-profile-m .082 .043 .0056 -.0002 .0002 \
+--layout-stock-pareto --export-layout-candidates-csv offset-grip-pareto.csv
+```
+
+The [12 candidate rows](offset-grip-pareto.csv) show no passing design
+at the original length. At +4 mm, five passed and four were nondominated.
+The 86 × 48 × 5.2 mm section improved on the 76 × 43 × 7.2 mm section
+by 99.90 g, 0.098 MPa of peak root stress and 14.27 µm of TCP bending.
+It needs 10 mm more height and 5 mm more width. Check the available
+envelope before substitution. The lightest passing design remained
+86 × 48 × 4.5 mm. Pairwise checks reproduced the ranking and the
+selection CSV was byte-identical. These are startup load estimates.
+
+WEB job 400 [individual neighbor controls](pai-2-compression.md#individual-neighbor-controls)
+narrowed the preceding 71 cases to 22 requiring all three exported
+profiles in the static model. Test sensitivity to independent roller
+phase at center 3 before generalizing from synchronized rotation.
+The WEB guide and dashboard were checked. All 13 reports remained
+New without replies. No new jobs or reports were submitted. Balance
+remained 43 credits.

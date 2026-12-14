@@ -1837,7 +1837,7 @@ disappeared with WEB neighbors. The largest complete WEB share
 was 56.374% at center 20 and 233°. The most frequent placement
 was center 21 with 28 of 720 commands.
 
-Center 22 had ten combined-only cases. At 233.5° the four shares
+Center 22 had ten cases missed by the middle-only control. At 233.5° the four shares
 in table order were 33.332%, 49.959%, 35.065% and **51.704%**.
 An isolated middle-profile test would miss this example even
 though it produces more positive cases across the grid.
@@ -1846,9 +1846,36 @@ Run `python -m scripts.check_triplet_transfer` for the
 [placement counts and matched peak shares](workcell-web-400-triplet-transfer.json).
 A matrix rotation replay with unit-rate travel of 1.4/1.1 mm
 confirmed every placement's four shares at its WEB peak and all
-ten combined-only cases at center 22. The overlapping triplets
+ten cases missed by the middle-only control at center 22. The overlapping triplets
 and discrete angles do not represent independent operating trials.
 These are static predictions from the archived sections.
+
+#### Individual neighbor controls
+
+The four-way comparison changed the outer rollers together. To separate
+their effects, we held the middle profile at WEB geometry and replaced
+one neighbor at a time at each of the 356 settings where the full WEB
+and middle-only decisions differed. Left denotes the lower roller index.
+
+| Middle share after replacing both neighbors | Left alone suffices | Right alone suffices | Either alone suffices | Both needed |
+| --- | ---: | ---: | ---: | ---: |
+| Crossed above 50% | 16 | 11 | 22 | 22 |
+| Fell to 50% or below | 74 | 89 | 114 | 8 |
+
+The columns are mutually exclusive. At center 22 and 233.5°, the
+middle-only share of 49.959% rose to 51.003% with the left replacement
+and 50.659% with the right. Either change reproduced the decision.
+
+For the 22 gains requiring both neighbors we replayed all eight
+assignments of source and WEB geometry. Only the full WEB assignment
+exceeded 50% in each case. For example, at center 3 and 174.5° the
+highest partial share was 49.872% against 51.063% for the full export.
+This dependence holds at the sampled angles and assumed stiffness.
+It does not establish a measured overload or a service defect.
+
+Run `python -m scripts.isolate_triplet_sides` from the repository root.
+The [matched shares](workcell-web-400-triplet-sides.json) encode the
+eight assignments from left to right, with 1 for WEB and 0 for source.
 
 #### Which roller profiles reproduce the high central load?
 

@@ -1,0 +1,3664 @@
+{
+  "job": 400,
+  "settings": {
+    "travel_mm": 1.4,
+    "stiffness_ratios": [
+      1.1,
+      1.1,
+      1.1
+    ],
+    "offsets_deg": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "results": [
+    {
+      "center": 1,
+      "cases": [
+        {
+          "degrees": 22.5,
+          "change": "lost",
+          "sufficient": "either",
+          "middle": 0.5020296980405017,
+          "left": 0.4991703703142387,
+          "right": 0.4120371564661856,
+          "full": 0.4097248573406477
+        },
+        {
+          "degrees": 187.5,
+          "change": "lost",
+          "sufficient": "right",
+          "middle": 0.5069464516630268,
+          "left": 0.5065779919005378,
+          "right": 0.4088630550799982,
+          "full": 0.41284156138157235
+        },
+        {
+          "degrees": 232.5,
+          "change": "lost",
+          "sufficient": "left",
+          "middle": 0.5061390488528921,
+          "left": 0.4954259068981799,
+          "right": 0.50816991807497,
+          "full": 0.49745683990592643
+        }
+      ]
+    },
+    {
+      "center": 2,
+      "cases": [
+        {
+          "degrees": 22.5,
+          "change": "lost",
+          "sufficient": "left",
+          "middle": 0.5089821909501366,
+          "left": 0.422746842799256,
+          "right": 0.5038391768975583,
+          "full": 0.41772788632677915
+        },
+        {
+          "degrees": 187.0,
+          "change": "lost",
+          "sufficient": "left",
+          "middle": 0.508533790410978,
+          "left": 0.43139831949704377,
+          "right": 0.5167991281940824,
+          "full": 0.43579542154069023
+        },
+        {
+          "degrees": 187.5,
+          "change": "lost",
+          "sufficient": "left",
+          "middle": 0.5238568324945471,
+          "left": 0.4359946148276361,
+          "right": 0.5203230840337689,
+          "full": 0.43261492653380407
+        },
+        {
+          "degrees": 188.0,
+          "change": "lost",
+          "sufficient": "left",
+          "middle": 0.5167510133972383,
+          "left": 0.43286582721398614,
+          "right": 0.5134019557143846,
+          "full": 0.4294271588970662
+        },
+        {
+          "degrees": 188.5,
+          "change": "lost",
+          "sufficient": "left",
+          "middle": 0.5092435791517366,
+          "left": 0.42972974385160134,
+          "right": 0.5058359069569707,
+          "full": 0.42623235179175095
+        },
+        {
+          "degrees": 189.0,
+          "change": "lost",
+          "sufficient": "either",
+          "middle": 0.5017226124597776,
+          "left": 0.4265865943045118,
+          "right": 0.4982565854837787,
+          "full": 0.4230307388359539
+        },
+        {
+          "degrees": 337.5,
+          "change": "lost",
+          "sufficient": "either",
+          "middle": 0.5042152308975983,
+          "left": 0.49854918527991576,
+          "right": 0.41859810490165733,
+          "full": 0.4130980884868098
+        }
+      ]
+    },
+    {
+      "center": 3,
+      "cases": [
+        {
+          "degrees": 174.0,
+          "change": "gained",
+          "sufficient": "either",
+          "middle": 0.49485533641147594,
+          "left": 0.5056550638897404,
+          "right": 0.5053162118817105,
+          "full": 0.516139760278459
+        },
+        {
+          "degrees": 174.5,
+          "change": "gained",
+          "sufficient": "both_required",
+          "middle": 0.4863837716075708,
+          "left": 0.4987216899836667,
+          "right": 0.49826538137659765,
+          "full": 0.5106282806802073
+        },
+        {
+          "degrees": 175.0,
+          "change": "gained",
+          "sufficient": "both_required",
+          "middle": 0.4779004401430756,
+          "left": 0.49177573568624317,
+          "right": 0.4912017356745786,
+          "full": 0.5051031703537582
+        },
+        {
+          "degrees": 337.5,
+          "change": "lost",
+          "sufficient": "either",
+          "middle": 0.5028573515974444,
+          "left": 0.4158111289350311,
+          "right": 0.49680462719879265,
+          "full": 0.409853611878231
+        }
+      ]
+    },
+    {
+      "center": 4,
+      "cases": [
+        {
+          "degrees": 52.0,
+          "change": "lost",
+          "sufficient": "right",
+          "middle": 0.504373141630195,
+          "left": 0.5035968454181183,
+          "right": 0.42194906950384137,
+          "full": 0.42339302562833303
+        },
+        {
+          "degrees": 52.5,
+          "change": "lost",
+          "sufficient": "right",
+          "middle": 0.5167188212459162,
+          "left": 0.5094737264909811,
+          "right": 0.4280198038008718,
+          "full": 0.4236572144310524
+        },
+        {
+          "degrees": 53.0,
+          "change": "lost",
+          "sufficient": "right",
+          "middle": 0.5085590982210022,
+          "left": 0.5009956623988441,
+          "right": 0.42783859640150224,
+          "full": 0.4204240650506063
+        },
+        {
+          "degrees": 142.5,
+          "change": "lost",
+          "sufficient": "right",
+          "middle": 0.5112649350669853,
+          "left": 0.506752448676565,
+          "right": 0.4273865581522839,
+          "full": 0.42302186867995195
+        },
+        {
+          "degrees": 143.0,
+          "change": "lost",
+          "sufficient": "right",
+          "middle": 0.503203825601362,
+          "left": 0.5008597447165913,
+          "right": 0.42978293181993216,
+          "full": 0.4274833767677815
+        },
+        {
+          "degrees": 186.5,
+          "change": "gained",
+          "sufficient": "both_required",
+          "middle": 0.48256974827947935,
+          "left": 0.49264884824100325,
+          "right": 0.4907933216841829,
+          "full": 0.5008910723089233
+        },
+        {
+          "degrees": 187.0,
+          "change": "gained",
+          "sufficient": "either",
+          "middle": 0.4951307531612268,
+          "left": 0.503307150918891,
+          "right": 0.5029892265199394,
+          "full": 0.5111666203140457
+        },
+        {
+          "degrees": 188.0,
+          "change": "lost",
+          "sufficient": "either",
+          "middle": 0.501440415639054,
+          "left": 0.4978493768700772,
+          "right": 0.4977147082326088,
+          "full": 0.49412357053345407
+        },
+        {
+          "degrees": 217.5,
+          "change": "lost",
+          "sufficient": "both_required",
+          "middle": 0.5082613879547708,
+          "left": 0.5011716490450911,
+          "right": 0.5050524298332517,
+          "full": 0.4982159324048214
+        },
+        {
+          "degrees": 277.0,
+          "change": "lost",
+          "sufficient": "either",
+          "middle": 0.5065456978574576,
+          "left": 0.4989963341324251,
+          "right": 0.42679102376516814,
+          "full": 0.4190162844286226
+        },
+        {
+          "degrees": 277.5,
+          "change": "lost",
+          "sufficient": "right",
+          "middle": 0.5208505021345426,
+          "left": 0.5129272586917497,
+          "right": 0.43337257138726065,
+          "full": 0.4256355971173674
+        },
+        {
+          "degrees": 278.0,
+          "change": "lost",
+          "sufficient": "right",
+          "middle": 0.5127749826581637,
+          "left": 0.5162477646905724,
+          "right": 0.43352760263992585,
+          "full": 0.4331097149101115
+        },
+        {
+          "degrees": 278.5,
+          "change": "lost",
+          "sufficient": "right",
+          "middle": 0.5042786319630878,
+          "left": 0.5084739660163475,
+          "right": 0.4291885427040447,
+          "full": 0.4333056718014294
+        },
+        {
+          "degrees": 321.5,
+          "change": "gained",
+          "sufficient": "left",
+          "middle": 0.4955835914714975,
+          "left": 0.5011074717069428,
+          "right": 0.4997703893673268,
+          "full": 0.5052930858738028
+        }
+      ]
+    },
+    {
+      "center": 5,
+      "cases": [
+        {
+          "degrees": 52.5,
+          "change": "lost",
+          "sufficient": "either",
+          "middle": 0.5060141520055984,
+          "left": 0.41277138281187203,
+          "right": 0.40455679753405943,
+          "full": 0.31630849536970806
+        },
+        {
+          "degrees": 230.5,
+          "change": "gained",
+          "sufficient": "left",
+          "middle": 0.4972593811705537,
+          "left": 0.5037811184427138,
+          "right": 0.49592808932411975,
+          "full": 0.502454230176107
+        },
+        {
+          "degrees": 233.5,
+          "change": "lost",
+          "sufficient": "either",
+          "middle": 0.5004182002892471,
+          "left": 0.49998244617526194,
+          "right": 0.49783722553763665,
+          "full": 0.4974021265074636
+        },
+        {
+          "degrees": 277.5,
+          "change": "lost",
+          "sufficient": "either",
+          "middle": 0.5028505256754118,
+          "left": 0.40755669674641665,
+          "right": 0.4962988086700607,
+          "full": 0.40337771315597953
+        }
+      ]
+    },
+    {
+      "center": 6,
+      "cases": [
+        {
+          "degrees": 7.0,
+          "change": "lost",
+          "sufficient": "left",
+          "middle": 0.5035414184926666,
+          "left": 0.42849295682512545,
+          "right": 0.509058446797381,
+          "full": 0.4341495930862818
+        },
+        {
+          "degrees": 7.5,
+          "change": "lost",
+          "sufficient": "left",
+          "middle": 0.5177998772410797,
+          "left": 0.43402836805619677,
+          "right": 0.5176188789151306,
+          "full": 0.4337055023341201
+        },
+        {
+          "degrees": 8.0,
+          "change": "lost",
+          "sufficient": "left",
+          "middle": 0.50967288595483,
+          "left": 0.43184250976849,
+          "right": 0.5090172419002245,
+          "full": 0.4309579980821002
+        },
+        {
+          "degrees": 8.5,
+          "change": "lost",
+          "sufficient": "either",
+          "middle": 0.5011177810753256,
+          "left": 0.429649529760155,
+          "right": 0.4999021493871171,
+          "full": 0.4282034850229926
+        },
+        {
+          "degrees": 51.0,
+          "change": "lost",
+          "sufficient": "either",
+          "middle": 0.5039635991060328,
+          "left": 0.43670101072380396,
+          "right": 0.42857503804623603,
+          "full": 0.36228737411045314
+        },
+        {
+          "degrees": 51.5,
+          "change": "lost",
+          "sufficient": "either",
+          "middle": 0.5125019524432001,
+          "left": 0.4391341121716744,
+          "right": 0.43332817494391107,
+          "full": 0.3609287923922379
+        },
+        {
+          "degrees": 52.0,
+          "change": "lost",
+          "sufficient": "either",
+          "middle": 0.5210265292002222,
+          "left": 0.4415585607783707,
+          "right": 0.4380739797789946,
+          "full": 0.35956804080826593
+        },
+        {
+          "degrees": 52.5,
+          "change": "lost",
+          "sufficient": "either",
+          "middle": 0.5291269487416067,
+          "left": 0.43885672577002593,
+          "right": 0.4428121027647446,
+          "full": 0.35777627118244437
+        },
+        {
+          "degrees": 53.0,
+          "change": "lost",
+          "sufficient": "either",
+          "middle": 0.5154458124342132,
+          "left": 0.43030249684693245,
+          "right": 0.438961872221924,
+          "full": 0.3547843013441339
+        },
+        {
+          "degrees": 53.5,
+          "change": "lost",
+          "sufficient": "either",
+          "middle": 0.5028644707056514,
+          "left": 0.42219033383288085,
+          "right": 0.43297958119779045,
+          "full": 0.353287167972966
+        },
+        {
+          "degrees": 172.0,
+          "change": "lost",
+          "sufficient": "either",
+          "middle": 0.5013340623220777,
+          "left": 0.4989814410327706,
+          "right": 0.499124909397944,
+          "full": 0.49677198733068784
+        },
+        {
+          "degrees": 173.5,
+          "change": "gained",
+          "sufficient": "either",
+          "middle": 0.49634218534654123,
+          "left": 0.5030906386235323,
+          "right": 0.5047263938521561,
+          "full": 0.5114364475829504
+        },
+        {
+          "degrees": 174.0,
+          "change": "gained",
+          "sufficient": "both_required",
+          "middle": 0.48841904175671613,
+          "left": 0.49522548031425045,
+          "right": 0.4982810223755244,
+          "full": 0.5050491049834528
+        },
+        {
+          "degrees": 203.0,
+          "change": "gained",
+          "sufficient": "both_required",
+          "middle": 0.4936738212402678,
+          "left": 0.49870468321404193,
+          "right": 0.49710311745210267,
+          "full": 0.5021343419782498
+        }
+      ]
+    },
+    {
+      "center": 7,
+      "cases": [
+        {
+          "degrees": 52.5,
+          "change": "lost",
+          "sufficient": "either",
+          "middle": 0.5032575555800667,
+          "left": 0.4030283726974809,
+          "right": 0.4942233268274144,
+          "full": 0.3964687027697292
+        },
+        {
+          "degrees": 187.5,
+          "change": "lost",
+          "sufficient": "right",
+          "middle": 0.5092463311499718,
+          "left": 0.5132823342868056,
+          "right": 0.3964759766073521,
+          "full": 0.40588209371719464
+        },
+        {
+          "degrees": 188.0,
+          "change": "lost",
+          "sufficient": "right",
+          "middle": 0.5011981658633381,
+          "left": 0.5049016629548347,
+          "right": 0.3992123643455499,
+          "full": 0.4031016934564834
+        },
+        {
+          "degrees": 352.0,
+          "change": "lost",
+          "sufficient": "both_required",
+          "middle": 0.5119221235745434,
+          "left": 0.504974941917806,
+          "right": 0.5037053177937686,
+          "full": 0.4967590416198351
+        },
+        {
+          "degrees": 354.0,
+          "change": "gained",
+          "sufficient": "either",
+          "middle": 0.49879600121671436,
+          "left": 0.5039077655824614,
+          "right": 0.5033301970733212,
+          "full": 0.5084576892175859
+        },
+        {
+          "degrees": 354.5,
+          "change": "gained",
+          "sufficient": "both_required",
+          "middle": 0.4908038533676769,
+          "left": 0.49750828236216227,
+          "right": 0.4968677781775608,
+          "full": 0.5035891287106916
+        }
+      ]
+    },
+    {
+      "center": 8,
+      "cases": [
+        {
+          "degrees": 8.5,
+          "change": "lost",
+          "sufficient": "either",
+          "middle": 0.5002526271783083,
+          "left": 0.49893658302562555,
+          "right": 0.49793177207004524,
+          "full": 0.4966245325294906
+        },
+        {
+          "degrees": 36.0,
+          "change": "gained",
+          "sufficient": "both_required",
+          "middle": 0.49410390596513115,
+          "left": 0.49800620102148135,
+          "right": 0.49765258076281765,
+          "full": 0.50150606816512
+        },
+        {
+          "degrees": 38.5,
+          "change": "gained",
+          "sufficient": "either",
+          "middle": 0.4998646382764236,
+          "left": 0.5074153680676926,
+          "right": 0.5069848962335352,
+          "full": 0.5146757962084586
+        },
+        {
+          "degrees": 39.0,
+          "change": "gained",
+          "sufficient": "both_required",
+          "middle": 0.48678632241402664,
+          "left": 0.4946863096538318,
+          "right": 0.4930349306527156,
+          "full": 0.500906911563898
+        },
+        {
+          "degrees": 66.5,
+          "change": "gained",
+          "sufficient": "right",
+          "middle": 0.4942521357547256,
+          "left": 0.49612568296989434,
+          "right": 0.5008781795518177,
+          "full": 0.5027012481312323
+        },
+        {
+          "degrees": 68.0,
+          "change": "lost",
+          "sufficient": "both_required",
+          "middle": 0.5080572439300373,
+          "left": 0.5018480192111706,
+          "right": 0.505013502151781,
+          "full": 0.4988041122213643
+        },
+        {
+          "degrees": 157.0,
+          "change": "gained",
+          "sufficient": "right",
+          "middle": 0.4978357890040093,
+          "left": 0.49930588027940387,
+          "right": 0.5006823386796907,
+          "full": 0.5021526314950383
+        },
+        {
+          "degrees": 185.5,
+          "change": "lost",
+          "sufficient": "either",
+          "middle": 0.500481485415771,
+          "left": 0.440200313697208,
+          "right": 0.43699251346731094,
+          "full": 0.37683410504397413
+        },
+        {
+          "degrees": 186.0,
+          "change": "lost",
+          "sufficient": "either",
+          "middle": 0.5131298235862153,
+          "left": 0.4467475024266111,
+          "right": 0.4432140640894826,
+          "full": 0.37693525503561004
+        },
+        {
+          "degrees": 186.5,
+          "change": "lost",
+          "sufficient": "either",
+          "middle": 0.5257643804237904,
+          "left": 0.45328533191202686,
+          "right": 0.44942775617869085,
+          "full": 0.37703304999743514
+        },
+        {
+          "degrees": 187.0,
+          "change": "lost",
+          "sufficient": "either",
+          "middle": 0.5383841847937434,
+          "left": 0.45960433118148464,
+          "right": 0.45563314745982103,
+          "full": 0.37687720782094286
+        },
+        {
+          "degrees": 187.5,
+          "change": "lost",
+          "sufficient": "either",
+          "middle": 0.5505967485376742,
+          "left": 0.46015406530278147,
+          "right": 0.46051607475944684,
+          "full": 0.37435331262168664
+        },
+        {
+          "degrees": 188.0,
+          "change": "lost",
+          "sufficient": "either",
+          "middle": 0.5396405729316469,
+          "left": 0.45313097735264796,
+          "right": 0.4579756315300549,
+          "full": 0.37141089040820396
+        },
+        {
+          "degrees": 188.5,
+          "change": "lost",
+          "sufficient": "either",
+          "middle": 0.5282477730335089,
+          "left": 0.4464229084074066,
+          "right": 0.45065956244618205,
+          "full": 0.36846553735188015
+        },
+        {
+          "degrees": 189.0,
+          "change": "lost",
+          "sufficient": "either",
+          "middle": 0.5192195335135685,
+          "left": 0.44241408916035374,
+          "right": 0.44465720161272343,
+          "full": 0.3678779861384921
+        },
+        {
+          "degrees": 189.5,
+          "change": "lost",
+          "sufficient": "either",
+          "middle": 0.5108811058517541,
+          "left": 0.4383972796285897,
+          "right": 0.44046802368341137,
+          "full": 0.3680161081221528
+        },
+        {
+          "degrees": 190.0,
+          "change": "lost",
+          "sufficient": "either",
+          "middle": 0.5025290308655262,
+          "left": 0.4343727739052904,
+          "right": 0.4362701908567023,
+          "full": 0.3681515623505104
+        },
+        {
+          "degrees": 245.0,
+          "change": "gained",
+          "sufficient": "left",
+          "middle": 0.4905512278604066,
+          "left": 0.5035106198389565,
+          "right": 0.49183164111467104,
+          "full": 0.5047862084062598
+        },
+        {
+          "degrees": 245.5,
+          "change": "gained",
+          "sufficient": "left",
+          "middle": 0.4987305739962922,
+          "left": 0.5102128644466538,
+          "right": 0.49996782805334056,
+          "full": 0.5114452584653707
+        },
+        {
+          "degrees": 323.5,
+          "change": "gained",
+          "sufficient": "right",
+          "middle": 0.49890585073230403,
+          "left": 0.49952215051174303,
+          "right": 0.500823096650033,
+          "full": 0.50143479773196
+        }
+      ]
+    },
+    {
+      "center": 9,
+      "cases": [
+        {
+          "degrees": 22.5,
+          "change": "lost",
+          "sufficient": "right",
+          "middle": 0.5091846158638241,
+          "left": 0.5067221280500896,
+          "right": 0.4167670402928717,
+          "full": 0.4142008416085462
+        },
+        {
+          "degrees": 49.5,
+          "change": "gained",
+          "sufficient": "left",
+          "middle": 0.4915786448453531,
+          "left": 0.5009228878412166,
+          "right": 0.4992540527474497,
+          "full": 0.50862584387298
+        },
+        {
+          "degrees": 55.5,
+          "change": "gained",
+          "sufficient": "left",
+          "middle": 0.4957642594970098,
+          "left": 0.5082569414923279,
+          "right": 0.4971712368416304,
+          "full": 0.5096156738796824
+        },
+        {
+          "degrees": 56.0,
+          "change": "gained",
+          "sufficient": "left",
+          "middle": 0.4861867285946534,
+          "left": 0.5002645445231813,
+          "right": 0.4890084449209731,
+          "full": 0.5030393966974568
+        },
+        {
+          "degrees": 187.5,
+          "change": "lost",
+          "sufficient": "either",
+          "middle": 0.5100145481478938,
+          "left": 0.4002134677586464,
+          "right": 0.41134331927362777,
+          "full": 0.3067337000939265
+        },
+        {
+          "degrees": 188.0,
+          "change": "lost",
+          "sufficient": "either",
+          "middle": 0.5020159868399945,
+          "left": 0.39755269540782584,
+          "right": 0.4139492440643787,
+          "full": 0.3102745727224097
+        },
+        {
+          "degrees": 337.5,
+          "change": "lost",
+          "sufficient": "either",
+          "middle": 0.5057268236338976,
+          "left": 0.49741389991603296,
+          "right": 0.4201028649706051,
+          "full": 0.41578121079435865
+        }
+      ]
+    },
+    {
+      "center": 10,
+      "cases": [
+        {
+          "degrees": 22.0,
+          "change": "lost",
+          "sufficient": "left",
+          "middle": 0.5041192326605719,
+          "left": 0.42296425830906775,
+          "right": 0.5047510188988747,
+          "full": 0.4238063087903701
+        },
+        {
+          "degrees": 22.5,
+          "change": "lost",
+          "sufficient": "left",
+          "middle": 0.5122434890188885,
+          "left": 0.4208039655375244,
+          "right": 0.5116105831580411,
+          "full": 0.4202148421519184
+        },
+        {
+          "degrees": 186.5,
+          "change": "lost",
+          "sufficient": "either",
+          "middle": 0.5041604131077996,
+          "left": 0.4305458949740024,
+          "right": 0.42875233222072423,
+          "full": 0.35535580538457273
+        },
+        {
+          "degrees": 187.0,
+          "change": "lost",
+          "sufficient": "either",
+          "middle": 0.5126716819925283,
+          "left": 0.43236810723032937,
+          "right": 0.43092583192314676,
+          "full": 0.35108724548628023
+        },
+        {
+          "degrees": 187.5,
+          "change": "lost",
+          "sufficient": "either",
+          "middle": 0.5230003155810442,
+          "left": 0.4317444149939211,
+          "right": 0.43364192056169926,
+          "full": 0.34667680031112025
+        },
+        {
+          "degrees": 188.0,
+          "change": "lost",
+          "sufficient": "either",
+          "middle": 0.510939567338347,
+          "left": 0.42359043794387224,
+          "right": 0.42999415601058066,
+          "full": 0.34260114045818013
+        },
+        {
+          "degrees": 232.5,
+          "change": "lost",
+          "sufficient": "right",
+          "middle": 0.5103708984950067,
+          "left": 0.5126026398393826,
+          "right": 0.41415660875980953,
+          "full": 0.4178964244291329
+        }
+      ]
+    },
+    {
+      "center": 11,
+      "cases": [
+        {
+          "degrees": 8.5,
+          "change": "lost",
+          "sufficient": "left",
+          "middle": 0.5020636376914223,
+          "left": 0.49980731330026634,
+          "right": 0.5003955595825069,
+          "full": 0.49814143051908194
+        },
+        {
+          "degrees": 82.5,
+          "change": "lost",
+          "sufficient": "right",
+          "middle": 0.5075591946728588,
+          "left": 0.503281215326238,
+          "right": 0.4984037038076281,
+          "full": 0.49420709827282855
+        },
+        {
+          "degrees": 142.0,
+          "change": "lost",
+          "sufficient": "either",
+          "middle": 0.5019928087512774,
+          "left": 0.4975159112220992,
+          "right": 0.49904881897474657,
+          "full": 0.4945709557052583
+        },
+        {
+          "degrees": 187.5,
+          "change": "lost",
+          "sufficient": "left",
+          "middle": 0.5094032616793974,
+          "left": 0.4137518005392299,
+          "right": 0.5073766363929455,
+          "full": 0.41234225931081864
+        },
+        {
+          "degrees": 188.0,
+          "change": "lost",
+          "sufficient": "left",
+          "middle": 0.5013655792507664,
+          "left": 0.41160641425904854,
+          "right": 0.5007830192711615,
+          "full": 0.4116078330703879
+        },
+        {
+          "degrees": 232.0,
+          "change": "lost",
+          "sufficient": "either",
+          "middle": 0.5089903478573229,
+          "left": 0.4287014450434931,
+          "right": 0.41660990380705953,
+          "full": 0.33680855755930955
+        },
+        {
+          "degrees": 232.5,
+          "change": "lost",
+          "sufficient": "either",
+          "middle": 0.5214847422697105,
+          "left": 0.43205065617380667,
+          "right": 0.42346200385053634,
+          "full": 0.337904338266279
+        },
+        {
+          "degrees": 233.0,
+          "change": "lost",
+          "sufficient": "either",
+          "middle": 0.5134611967342526,
+          "left": 0.4294512154194687,
+          "right": 0.4254390535340748,
+          "full": 0.34173845642052497
+        },
+        {
+          "degrees": 233.5,
+          "change": "lost",
+          "sufficient": "either",
+          "middle": 0.505019043306685,
+          "left": 0.4268448093696016,
+          "right": 0.42342991466384816,
+          "full": 0.3455719319655373
+        },
+        {
+          "degrees": 337.0,
+          "change": "lost",
+          "sufficient": "either",
+          "middle": 0.500947532760084,
+          "left": 0.42555322991815414,
+          "right": 0.4150076899500639,
+          "full": 0.33866525384656554
+        },
+        {
+          "degrees": 337.5,
+          "change": "lost",
+          "sufficient": "either",
+          "middle": 0.5118515244671472,
+          "left": 0.42836018590663605,
+          "right": 0.4185705774524976,
+          "full": 0.3380911817407278
+        }
+      ]
+    },
+    {
+      "center": 12,
+      "cases": [
+        {
+          "degrees": 22.0,
+          "change": "lost",
+          "sufficient": "right",
+          "middle": 0.5019221617289279,
+          "left": 0.5025044850595464,
+          "right": 0.4975274079503769,
+          "full": 0.49809892823268354
+        },
+        {
+          "degrees": 52.0,
+          "change": "lost",
+          "sufficient": "right",
+          "middle": 0.5008893581519908,
+          "left": 0.5008120396491345,
+          "right": 0.40549606478693034,
+          "full": 0.40545777959257434
+        },
+        {
+          "degrees": 52.5,
+          "change": "lost",
+          "sufficient": "right",
+          "middle": 0.5083415243751873,
+          "left": 0.508176539253116,
+          "right": 0.40861931160518855,
+          "full": 0.4084874760774829
+        },
+        {
+          "degrees": 157.5,
+          "change": "lost",
+          "sufficient": "right",
+          "middle": 0.5052719756201249,
+          "left": 0.5062105825035335,
+          "right": 0.40684557053744475,
+          "full": 0.4128316351626454
+        },
+        {
+          "degrees": 231.5,
+          "change": "lost",
+          "sufficient": "either",
+          "middle": 0.5015753648928248,
+          "left": 0.42164821411787456,
+          "right": 0.4159931409995842,
+          "full": 0.3361712462928662
+        },
+        {
+          "degrees": 232.0,
+          "change": "lost",
+          "sufficient": "either",
+          "middle": 0.5126120120339076,
+          "left": 0.42655195295167103,
+          "right": 0.420538655878719,
+          "full": 0.33465465386939897
+        },
+        {
+          "degrees": 232.5,
+          "change": "lost",
+          "sufficient": "either",
+          "middle": 0.5231876380196142,
+          "left": 0.42580589343150854,
+          "right": 0.425163269291557,
+          "full": 0.33280812760210443
+        },
+        {
+          "degrees": 233.0,
+          "change": "lost",
+          "sufficient": "either",
+          "middle": 0.5106570334446986,
+          "left": 0.4172123169283856,
+          "right": 0.4218325884531387,
+          "full": 0.3282561071359953
+        },
+        {
+          "degrees": 337.0,
+          "change": "lost",
+          "sufficient": "either",
+          "middle": 0.5022377126232551,
+          "left": 0.4219913339037118,
+          "right": 0.49772488204530607,
+          "full": 0.4175820440422604
+        },
+        {
+          "degrees": 337.5,
+          "change": "lost",
+          "sufficient": "left",
+          "middle": 0.5171798057023735,
+          "left": 0.42710329304949934,
+          "right": 0.5099635972112223,
+          "full": 0.4200827341025477
+        },
+        {
+          "degrees": 338.0,
+          "change": "lost",
+          "sufficient": "left",
+          "middle": 0.508950852440924,
+          "left": 0.4248396747009201,
+          "right": 0.502121496546338,
+          "full": 0.4178036655805335
+        },
+        {
+          "degrees": 338.5,
+          "change": "lost",
+          "sufficient": "either",
+          "middle": 0.500297067082689,
+          "left": 0.42256945208136376,
+          "right": 0.49345281287588033,
+          "full": 0.41551850091583353
+        }
+      ]
+    },
+    {
+      "center": 13,
+      "cases": [
+        {
+          "degrees": 7.0,
+          "change": "lost",
+          "sufficient": "right",
+          "middle": 0.5036053767393139,
+          "left": 0.5051824590550801,
+          "right": 0.4156525655801224,
+          "full": 0.41729827304705713
+        },
+        {
+          "degrees": 7.5,
+          "change": "lost",
+          "sufficient": "right",
+          "middle": 0.5178707268858243,
+          "left": 0.5172723192311921,
+          "right": 0.422139465389902,
+          "full": 0.4237247837736695
+        },
+        {
+          "degrees": 8.0,
+          "change": "lost",
+          "sufficient": "right",
+          "middle": 0.5097490098731524,
+          "left": 0.5085790747900414,
+          "right": 0.4226641405149509,
+          "full": 0.4217474872156925
+        },
+        {
+          "degrees": 8.5,
+          "change": "lost",
+          "sufficient": "either",
+          "middle": 0.5011986539128769,
+          "left": 0.4993930116887029,
+          "right": 0.4182753899514749,
+          "full": 0.41672164829196723
+        },
+        {
+          "degrees": 51.0,
+          "change": "lost",
+          "sufficient": "left",
+          "middle": 0.5043775951388662,
+          "left": 0.4296522985307362,
+          "right": 0.5174217385109577,
+          "full": 0.4420144137249655
+        },
+        {
+          "degrees": 51.5,
+          "change": "lost",
+          "sufficient": "left",
+          "middle": 0.5129188706494927,
+          "left": 0.4345427631288389,
+          "right": 0.5225959889534092,
+          "full": 0.4420972786197776
+        },
+        {
+          "degrees": 52.0,
+          "change": "lost",
+          "sufficient": "left",
+          "middle": 0.5214463375935047,
+          "left": 0.43942504670077687,
+          "right": 0.5251205317435556,
+          "full": 0.4409704104402196
+        },
+        {
+          "degrees": 52.5,
+          "change": "lost",
+          "sufficient": "left",
+          "middle": 0.5295433858241169,
+          "left": 0.4388913106223745,
+          "right": 0.5269646819417083,
+          "full": 0.43686809303556
+        },
+        {
+          "degrees": 53.0,
+          "change": "lost",
+          "sufficient": "left",
+          "middle": 0.5158702671179904,
+          "left": 0.432807268590997,
+          "right": 0.5147321342716579,
+          "full": 0.4321909706330392
+        },
+        {
+          "degrees": 53.5,
+          "change": "lost",
+          "sufficient": "left",
+          "middle": 0.5032917070490861,
+          "left": 0.4271509492070161,
+          "right": 0.5035762386009723,
+          "full": 0.42796367152953557
+        },
+        {
+          "degrees": 81.5,
+          "change": "lost",
+          "sufficient": "left",
+          "middle": 0.5023325255550126,
+          "left": 0.4962922638453115,
+          "right": 0.5005374096807593,
+          "full": 0.4945190922052844
+        },
+        {
+          "degrees": 111.5,
+          "change": "gained",
+          "sufficient": "left",
+          "middle": 0.4963979376401144,
+          "left": 0.508153257753462,
+          "right": 0.4917022901614516,
+          "full": 0.5034519771063591
+        },
+        {
+          "degrees": 156.5,
+          "change": "lost",
+          "sufficient": "left",
+          "middle": 0.5027188108653726,
+          "left": 0.43024643620045394,
+          "right": 0.5042071776923208,
+          "full": 0.4317191966108296
+        },
+        {
+          "degrees": 157.0,
+          "change": "lost",
+          "sufficient": "left",
+          "middle": 0.5138832926607733,
+          "left": 0.4357430824651559,
+          "right": 0.5154008830845066,
+          "full": 0.4372267925942293
+        },
+        {
+          "degrees": 157.5,
+          "change": "lost",
+          "sufficient": "left",
+          "middle": 0.5250261841343551,
+          "left": 0.4367606514467969,
+          "right": 0.526410681435022,
+          "full": 0.43859016950264346
+        },
+        {
+          "degrees": 158.0,
+          "change": "lost",
+          "sufficient": "left",
+          "middle": 0.5130512474366027,
+          "left": 0.43026389204158966,
+          "right": 0.5156839024881176,
+          "full": 0.4335102045818634
+        },
+        {
+          "degrees": 158.5,
+          "change": "lost",
+          "sufficient": "left",
+          "middle": 0.5006329230453299,
+          "left": 0.42240398234153664,
+          "right": 0.5046763897531222,
+          "full": 0.42702727510793215
+        },
+        {
+          "degrees": 186.5,
+          "change": "gained",
+          "sufficient": "both_required",
+          "middle": 0.483172927376655,
+          "left": 0.4905651057682759,
+          "right": 0.49317388560264047,
+          "full": 0.5005463990983432
+        },
+        {
+          "degrees": 187.0,
+          "change": "gained",
+          "sufficient": "either",
+          "middle": 0.4957802934316764,
+          "left": 0.5032138889572234,
+          "right": 0.506387217427231,
+          "full": 0.5138011277319628
+        },
+        {
+          "degrees": 231.5,
+          "change": "lost",
+          "sufficient": "either",
+          "middle": 0.5010609613568354,
+          "left": 0.41951674844582887,
+          "right": 0.400849935386258,
+          "full": 0.32020891894826375
+        },
+        {
+          "degrees": 232.0,
+          "change": "lost",
+          "sufficient": "either",
+          "middle": 0.5136262845126263,
+          "left": 0.4267418879617277,
+          "right": 0.40956808149965707,
+          "full": 0.32357434880209907
+        },
+        {
+          "degrees": 232.5,
+          "change": "lost",
+          "sufficient": "either",
+          "middle": 0.5261550410786042,
+          "left": 0.4305100124115943,
+          "right": 0.4182808346621595,
+          "full": 0.32723776783818215
+        },
+        {
+          "degrees": 233.0,
+          "change": "lost",
+          "sufficient": "either",
+          "middle": 0.5181624539848071,
+          "left": 0.42864365004721916,
+          "right": 0.4223318268939906,
+          "full": 0.3336633952985506
+        },
+        {
+          "degrees": 233.5,
+          "change": "lost",
+          "sufficient": "either",
+          "middle": 0.5097511694049657,
+          "left": 0.42677040928668836,
+          "right": 0.4222148808146506,
+          "full": 0.34008900778353157
+        },
+        {
+          "degrees": 234.0,
+          "change": "lost",
+          "sufficient": "either",
+          "middle": 0.5013263185434385,
+          "left": 0.4248904236067036,
+          "right": 0.42209058012317335,
+          "full": 0.3459999794550183
+        },
+        {
+          "degrees": 260.5,
+          "change": "lost",
+          "sufficient": "right",
+          "middle": 0.5048391349385642,
+          "left": 0.5069986886371145,
+          "right": 0.43368735608736286,
+          "full": 0.43593024035750466
+        },
+        {
+          "degrees": 261.0,
+          "change": "lost",
+          "sufficient": "right",
+          "middle": 0.512721733125745,
+          "left": 0.5148192840349622,
+          "right": 0.4353114015300224,
+          "full": 0.43749214174689705
+        },
+        {
+          "degrees": 261.5,
+          "change": "lost",
+          "sufficient": "right",
+          "middle": 0.5205905367124501,
+          "left": 0.5226259215591366,
+          "right": 0.43692805398578427,
+          "full": 0.43904648659627055
+        },
+        {
+          "degrees": 262.0,
+          "change": "lost",
+          "sufficient": "right",
+          "middle": 0.5284449387337563,
+          "left": 0.5300257414859229,
+          "right": 0.4385371977393396,
+          "full": 0.44059316350417893
+        },
+        {
+          "degrees": 262.5,
+          "change": "lost",
+          "sufficient": "right",
+          "middle": 0.5358873937178076,
+          "left": 0.5255257852885054,
+          "right": 0.4401387175551209,
+          "full": 0.4347854448809563
+        },
+        {
+          "degrees": 263.0,
+          "change": "lost",
+          "sufficient": "right",
+          "middle": 0.5201021623957874,
+          "left": 0.5093576710927004,
+          "right": 0.4346308166129064,
+          "full": 0.424131008338271
+        },
+        {
+          "degrees": 263.5,
+          "change": "lost",
+          "sufficient": "either",
+          "middle": 0.5065541601485498,
+          "left": 0.49590404492834556,
+          "right": 0.424838360933486,
+          "full": 0.4143740022772846
+        }
+      ]
+    },
+    {
+      "center": 14,
+      "cases": [
+        {
+          "degrees": 7.0,
+          "change": "lost",
+          "sufficient": "left",
+          "middle": 0.5045300571711971,
+          "left": 0.42180993569243624,
+          "right": 0.5066879037847215,
+          "full": 0.42129091901732507
+        },
+        {
+          "degrees": 7.5,
+          "change": "lost",
+          "sufficient": "left",
+          "middle": 0.5188592605040807,
+          "left": 0.4250908721019431,
+          "right": 0.5106037059896652,
+          "full": 0.4171189526400962
+        },
+        {
+          "degrees": 8.0,
+          "change": "lost",
+          "sufficient": "left",
+          "middle": 0.5108021256493342,
+          "left": 0.4209612084583253,
+          "right": 0.5029586242501346,
+          "full": 0.4129408855261023
+        },
+        {
+          "degrees": 8.5,
+          "change": "lost",
+          "sufficient": "either",
+          "middle": 0.5023174608101172,
+          "left": 0.416825162838724,
+          "right": 0.4944262561314168,
+          "full": 0.4087570231473156
+        },
+        {
+          "degrees": 37.0,
+          "change": "lost",
+          "sufficient": "right",
+          "middle": 0.504456631260348,
+          "left": 0.5070808359610023,
+          "right": 0.42425104022568155,
+          "full": 0.4269259021432421
+        },
+        {
+          "degrees": 37.5,
+          "change": "lost",
+          "sufficient": "right",
+          "middle": 0.5148138396265324,
+          "left": 0.5176417255463261,
+          "right": 0.4286965298291443,
+          "full": 0.4314438700509868
+        },
+        {
+          "degrees": 38.0,
+          "change": "lost",
+          "sufficient": "right",
+          "middle": 0.5020754807983662,
+          "left": 0.5120203241386275,
+          "right": 0.42489985227966015,
+          "full": 0.4349309377952044
+        },
+        {
+          "degrees": 67.5,
+          "change": "lost",
+          "sufficient": "right",
+          "middle": 0.5082973078471453,
+          "left": 0.5110930048505857,
+          "right": 0.4035843070094661,
+          "full": 0.4092221221661736
+        },
+        {
+          "degrees": 68.0,
+          "change": "lost",
+          "sufficient": "right",
+          "middle": 0.5002797141968554,
+          "left": 0.5041666008317869,
+          "right": 0.4064317124112709,
+          "full": 0.4098549265511201
+        },
+        {
+          "degrees": 172.0,
+          "change": "lost",
+          "sufficient": "right",
+          "middle": 0.5024646699054973,
+          "left": 0.5019297014517149,
+          "right": 0.49888720818191656,
+          "full": 0.4983714688348167
+        },
+        {
+          "degrees": 173.5,
+          "change": "gained",
+          "sufficient": "either",
+          "middle": 0.49726373373592087,
+          "left": 0.5071631709348927,
+          "right": 0.5063574288630214,
+          "full": 0.5162732318430677
+        },
+        {
+          "degrees": 174.0,
+          "change": "gained",
+          "sufficient": "left",
+          "middle": 0.4892697519627706,
+          "left": 0.5006553506678931,
+          "right": 0.4997855764173234,
+          "full": 0.5111885907320255
+        },
+        {
+          "degrees": 174.5,
+          "change": "gained",
+          "sufficient": "both_required",
+          "middle": 0.48126377633988837,
+          "left": 0.4941347970505399,
+          "right": 0.493200780636205,
+          "full": 0.5060902655731117
+        },
+        {
+          "degrees": 175.0,
+          "change": "gained",
+          "sufficient": "both_required",
+          "middle": 0.47324642434833414,
+          "left": 0.4876020038527661,
+          "right": 0.48660355968406527,
+          "full": 0.5009786502479824
+        },
+        {
+          "degrees": 230.0,
+          "change": "lost",
+          "sufficient": "either",
+          "middle": 0.5040448969381889,
+          "left": 0.43930171685116326,
+          "right": 0.4302225863950992,
+          "full": 0.3664196404402256
+        },
+        {
+          "degrees": 230.5,
+          "change": "lost",
+          "sufficient": "either",
+          "middle": 0.511517487655626,
+          "left": 0.4405009381527876,
+          "right": 0.43339171543026755,
+          "full": 0.3633107295178565
+        },
+        {
+          "degrees": 231.0,
+          "change": "lost",
+          "sufficient": "either",
+          "middle": 0.5189763765414811,
+          "left": 0.44169141922876326,
+          "right": 0.43655350371365725,
+          "full": 0.3601994642764428
+        },
+        {
+          "degrees": 231.5,
+          "change": "lost",
+          "sufficient": "either",
+          "middle": 0.5264209881039947,
+          "left": 0.44287306098673623,
+          "right": 0.4397077195453319,
+          "full": 0.3570860916809546
+        },
+        {
+          "degrees": 232.0,
+          "change": "lost",
+          "sufficient": "either",
+          "middle": 0.533850747962822,
+          "left": 0.4440457651591078,
+          "right": 0.44285413171996074,
+          "full": 0.3539708588717855
+        },
+        {
+          "degrees": 232.5,
+          "change": "lost",
+          "sufficient": "either",
+          "middle": 0.5408781357569441,
+          "left": 0.4395445468998489,
+          "right": 0.44599250954085135,
+          "full": 0.3504309520107673
+        },
+        {
+          "degrees": 233.0,
+          "change": "lost",
+          "sufficient": "either",
+          "middle": 0.5246351149365429,
+          "left": 0.42739146001001066,
+          "right": 0.4407338726750597,
+          "full": 0.3442499194981237
+        },
+        {
+          "degrees": 233.5,
+          "change": "lost",
+          "sufficient": "either",
+          "middle": 0.5080639777188324,
+          "left": 0.415231788979617,
+          "right": 0.4301176570938125,
+          "full": 0.33806804644939886
+        },
+        {
+          "degrees": 262.0,
+          "change": "lost",
+          "sufficient": "left",
+          "middle": 0.5116813109085839,
+          "left": 0.41779312958534,
+          "right": 0.5089398023169541,
+          "full": 0.41255736937795084
+        },
+        {
+          "degrees": 262.5,
+          "change": "lost",
+          "sufficient": "left",
+          "middle": 0.5236460578559159,
+          "left": 0.42092348488706577,
+          "right": 0.5151259010777985,
+          "full": 0.4149621133429243
+        },
+        {
+          "degrees": 263.0,
+          "change": "lost",
+          "sufficient": "left",
+          "middle": 0.5124953736230229,
+          "left": 0.41786178566192667,
+          "right": 0.508971534282707,
+          "full": 0.4148146148870163
+        },
+        {
+          "degrees": 263.5,
+          "change": "lost",
+          "sufficient": "left",
+          "middle": 0.5034029971169595,
+          "left": 0.4159266104084032,
+          "right": 0.5012485889066678,
+          "full": 0.41430278291632233
+        },
+        {
+          "degrees": 340.0,
+          "change": "lost",
+          "sufficient": "left",
+          "middle": 0.505967781074926,
+          "left": 0.49857315085548654,
+          "right": 0.5016189408486146,
+          "full": 0.49420651228090795
+        }
+      ]
+    },
+    {
+      "center": 15,
+      "cases": [
+        {
+          "degrees": 37.5,
+          "change": "lost",
+          "sufficient": "left",
+          "middle": 0.5025124486918527,
+          "left": 0.410687016300335,
+          "right": 0.5015951533624097,
+          "full": 0.41466424443216565
+        },
+        {
+          "degrees": 66.0,
+          "change": "lost",
+          "sufficient": "left",
+          "middle": 0.5003970164759352,
+          "left": 0.4357666250562275,
+          "right": 0.5065790789004067,
+          "full": 0.4413968747333137
+        },
+        {
+          "degrees": 66.5,
+          "change": "lost",
+          "sufficient": "left",
+          "middle": 0.5119721979775528,
+          "left": 0.4409073062680612,
+          "right": 0.5165953435975642,
+          "full": 0.4449613429997737
+        },
+        {
+          "degrees": 67.0,
+          "change": "lost",
+          "sufficient": "left",
+          "middle": 0.5235336698054376,
+          "left": 0.44481922533066465,
+          "right": 0.5265977038323763,
+          "full": 0.44730778974156016
+        },
+        {
+          "degrees": 67.5,
+          "change": "lost",
+          "sufficient": "left",
+          "middle": 0.5346579676928959,
+          "left": 0.4443042988629923,
+          "right": 0.5312626087285708,
+          "full": 0.44101216210953764
+        },
+        {
+          "degrees": 68.0,
+          "change": "lost",
+          "sufficient": "left",
+          "middle": 0.5226460634127158,
+          "left": 0.4362246901067153,
+          "right": 0.5193986003018466,
+          "full": 0.43289609454445005
+        },
+        {
+          "degrees": 68.5,
+          "change": "lost",
+          "sufficient": "left",
+          "middle": 0.5120117520094118,
+          "left": 0.430940200637789,
+          "right": 0.5086815925042827,
+          "full": 0.4275298340134692
+        },
+        {
+          "degrees": 69.0,
+          "change": "lost",
+          "sufficient": "either",
+          "middle": 0.5025343967017087,
+          "left": 0.42578003757317034,
+          "right": 0.4991678537569983,
+          "full": 0.42233319283301957
+        },
+        {
+          "degrees": 97.0,
+          "change": "lost",
+          "sufficient": "right",
+          "middle": 0.5024210409029334,
+          "left": 0.5045156350276385,
+          "right": 0.4185059675499802,
+          "full": 0.42065372910590715
+        },
+        {
+          "degrees": 97.5,
+          "change": "lost",
+          "sufficient": "right",
+          "middle": 0.5099828872114077,
+          "left": 0.5031913824168354,
+          "right": 0.4195674366899926,
+          "full": 0.41747714292108823
+        },
+        {
+          "degrees": 128.5,
+          "change": "lost",
+          "sufficient": "right",
+          "middle": 0.5088932264441234,
+          "left": 0.5105497173983222,
+          "right": 0.496736276138845,
+          "full": 0.49839840233180566
+        },
+        {
+          "degrees": 129.0,
+          "change": "lost",
+          "sufficient": "right",
+          "middle": 0.5003900599349485,
+          "left": 0.5019462490812459,
+          "right": 0.48823649369483263,
+          "full": 0.489798318612341
+        },
+        {
+          "degrees": 187.5,
+          "change": "lost",
+          "sufficient": "right",
+          "middle": 0.5068064584750802,
+          "left": 0.512051293349054,
+          "right": 0.4157252588360987,
+          "full": 0.4257431447989195
+        },
+        {
+          "degrees": 231.5,
+          "change": "lost",
+          "sufficient": "either",
+          "middle": 0.504337700621973,
+          "left": 0.40978730544986497,
+          "right": 0.42109757313010987,
+          "full": 0.32523075368018595
+        },
+        {
+          "degrees": 232.0,
+          "change": "lost",
+          "sufficient": "either",
+          "middle": 0.5127954981727256,
+          "left": 0.41460798600690174,
+          "right": 0.4229924116719628,
+          "full": 0.32348215621469334
+        },
+        {
+          "degrees": 232.5,
+          "change": "lost",
+          "sufficient": "either",
+          "middle": 0.5212325969957522,
+          "left": 0.41567087492908916,
+          "right": 0.4248807848240155,
+          "full": 0.32202171498658905
+        },
+        {
+          "degrees": 233.0,
+          "change": "lost",
+          "sufficient": "either",
+          "middle": 0.5091586780681508,
+          "left": 0.4115930799096428,
+          "right": 0.4209652458894589,
+          "full": 0.32177681035198197
+        },
+        {
+          "degrees": 276.0,
+          "change": "gained",
+          "sufficient": "either",
+          "middle": 0.4926204730268076,
+          "left": 0.5014705574985107,
+          "right": 0.5007704717070061,
+          "full": 0.509699877510891
+        },
+        {
+          "degrees": 321.5,
+          "change": "gained",
+          "sufficient": "right",
+          "middle": 0.4965632749492818,
+          "left": 0.4987487909379574,
+          "right": 0.5083777365073369,
+          "full": 0.5106277882069188
+        },
+        {
+          "degrees": 352.0,
+          "change": "lost",
+          "sufficient": "both_required",
+          "middle": 0.5081137265957175,
+          "left": 0.5038909954017377,
+          "right": 0.5013879186292519,
+          "full": 0.4971511714753717
+        },
+        {
+          "degrees": 353.5,
+          "change": "gained",
+          "sufficient": "both_required",
+          "middle": 0.4897997802460128,
+          "left": 0.4979130774194145,
+          "right": 0.4944658862739672,
+          "full": 0.5026371121935407
+        }
+      ]
+    },
+    {
+      "center": 16,
+      "cases": [
+        {
+          "degrees": 6.0,
+          "change": "lost",
+          "sufficient": "right",
+          "middle": 0.5059611466495622,
+          "left": 0.5118191602634142,
+          "right": 0.41566136202765475,
+          "full": 0.4222777813857177
+        },
+        {
+          "degrees": 6.5,
+          "change": "lost",
+          "sufficient": "right",
+          "middle": 0.5145375860590362,
+          "left": 0.5189821120550974,
+          "right": 0.41831982534941836,
+          "full": 0.42351959983878507
+        },
+        {
+          "degrees": 7.0,
+          "change": "lost",
+          "sufficient": "right",
+          "middle": 0.5231000929452521,
+          "left": 0.5251792937302231,
+          "right": 0.42097215470177196,
+          "full": 0.42475477964132585
+        },
+        {
+          "degrees": 7.5,
+          "change": "lost",
+          "sufficient": "right",
+          "middle": 0.5334831567954119,
+          "left": 0.5253803092465639,
+          "right": 0.4245426664973857,
+          "full": 0.4218276036004392
+        },
+        {
+          "degrees": 8.0,
+          "change": "lost",
+          "sufficient": "right",
+          "middle": 0.5214621300835512,
+          "left": 0.512876433029793,
+          "right": 0.4236571569276289,
+          "full": 0.41529956736343315
+        },
+        {
+          "degrees": 8.5,
+          "change": "lost",
+          "sufficient": "right",
+          "middle": 0.5089959394623152,
+          "left": 0.5003570993158809,
+          "right": 0.41717565476482915,
+          "full": 0.4087646681232748
+        },
+        {
+          "degrees": 52.0,
+          "change": "lost",
+          "sufficient": "right",
+          "middle": 0.5017982589853935,
+          "left": 0.5089452943779077,
+          "right": 0.404847055789956,
+          "full": 0.4126136032269184
+        },
+        {
+          "degrees": 52.5,
+          "change": "lost",
+          "sufficient": "right",
+          "middle": 0.5126525120021672,
+          "left": 0.5192885378423374,
+          "right": 0.4095400690268582,
+          "full": 0.4164221418648846
+        },
+        {
+          "degrees": 53.0,
+          "change": "lost",
+          "sufficient": "right",
+          "middle": 0.5004235427806455,
+          "left": 0.5112065097411705,
+          "right": 0.40660749694369974,
+          "full": 0.41629750200747473
+        },
+        {
+          "degrees": 97.5,
+          "change": "lost",
+          "sufficient": "left",
+          "middle": 0.5140365784159845,
+          "left": 0.42554287782846045,
+          "right": 0.5054077081031979,
+          "full": 0.4192638003854898
+        },
+        {
+          "degrees": 98.0,
+          "change": "lost",
+          "sufficient": "left",
+          "middle": 0.5059752226423403,
+          "left": 0.42509896328376867,
+          "right": 0.5033546302327736,
+          "full": 0.4248068600727374
+        },
+        {
+          "degrees": 187.5,
+          "change": "lost",
+          "sufficient": "left",
+          "middle": 0.5099408865749753,
+          "left": 0.4218359064993254,
+          "right": 0.513346607362325,
+          "full": 0.42496267895538614
+        },
+        {
+          "degrees": 188.0,
+          "change": "lost",
+          "sufficient": "left",
+          "middle": 0.5019390267768261,
+          "left": 0.41780301873347525,
+          "right": 0.5046135693163659,
+          "full": 0.42028448268180524
+        },
+        {
+          "degrees": 232.0,
+          "change": "lost",
+          "sufficient": "either",
+          "middle": 0.5112038825065026,
+          "left": 0.42496820654212064,
+          "right": 0.42643693770406377,
+          "full": 0.33925500890619864
+        },
+        {
+          "degrees": 232.5,
+          "change": "lost",
+          "sufficient": "either",
+          "middle": 0.5241913313197454,
+          "left": 0.42962068967557604,
+          "right": 0.4330466160121027,
+          "full": 0.3419975416019496
+        },
+        {
+          "degrees": 233.0,
+          "change": "lost",
+          "sufficient": "either",
+          "middle": 0.516638453569407,
+          "left": 0.42797329103215154,
+          "right": 0.43458452134016573,
+          "full": 0.34607031670894
+        },
+        {
+          "degrees": 233.5,
+          "change": "lost",
+          "sufficient": "either",
+          "middle": 0.5086802334018578,
+          "left": 0.42631904243120466,
+          "right": 0.43234674441424104,
+          "full": 0.3501421106188779
+        },
+        {
+          "degrees": 234.0,
+          "change": "lost",
+          "sufficient": "either",
+          "middle": 0.5007085264681235,
+          "left": 0.4246580621598391,
+          "right": 0.43010089489185993,
+          "full": 0.3536853488919165
+        },
+        {
+          "degrees": 262.0,
+          "change": "lost",
+          "sufficient": "right",
+          "middle": 0.5060154093759401,
+          "left": 0.5033642502570581,
+          "right": 0.42043789136072923,
+          "full": 0.42013137103403847
+        },
+        {
+          "degrees": 262.5,
+          "change": "lost",
+          "sufficient": "right",
+          "middle": 0.5140610391509527,
+          "left": 0.5054005721148179,
+          "right": 0.42339161868465935,
+          "full": 0.4170965878786505
+        }
+      ]
+    },
+    {
+      "center": 17,
+      "cases": [
+        {
+          "degrees": 6.0,
+          "change": "lost",
+          "sufficient": "left",
+          "middle": 0.5116553466111445,
+          "left": 0.42816007117810184,
+          "right": 0.5144898933245492,
+          "full": 0.430956115015229
+        },
+        {
+          "degrees": 6.5,
+          "change": "lost",
+          "sufficient": "left",
+          "middle": 0.523358422220373,
+          "left": 0.43571952895033383,
+          "right": 0.5262172181286361,
+          "full": 0.438539888047016
+        },
+        {
+          "degrees": 7.0,
+          "change": "lost",
+          "sufficient": "left",
+          "middle": 0.5350469178912092,
+          "left": 0.4429552911355295,
+          "right": 0.5379297306911967,
+          "full": 0.44365961636543466
+        },
+        {
+          "degrees": 7.5,
+          "change": "lost",
+          "sufficient": "left",
+          "middle": 0.5463136438216573,
+          "left": 0.4437754881722026,
+          "right": 0.5401709617499268,
+          "full": 0.4378143360565198
+        },
+        {
+          "degrees": 8.0,
+          "change": "lost",
+          "sufficient": "left",
+          "middle": 0.5344251087649419,
+          "left": 0.43784710674266825,
+          "right": 0.5286796395857839,
+          "full": 0.43196161599677274
+        },
+        {
+          "degrees": 8.5,
+          "change": "lost",
+          "sufficient": "left",
+          "middle": 0.5221017397906814,
+          "left": 0.43191129352832175,
+          "right": 0.5164320205551833,
+          "full": 0.4261018735571682
+        },
+        {
+          "degrees": 9.0,
+          "change": "lost",
+          "sufficient": "left",
+          "middle": 0.5105023908725387,
+          "left": 0.42772460707667226,
+          "right": 0.5048294207611472,
+          "full": 0.42191620337132446
+        },
+        {
+          "degrees": 9.5,
+          "change": "lost",
+          "sufficient": "either",
+          "middle": 0.501142141866912,
+          "left": 0.4246919800330328,
+          "right": 0.49554686881572135,
+          "full": 0.4189615008313538
+        },
+        {
+          "degrees": 51.5,
+          "change": "lost",
+          "sufficient": "left",
+          "middle": 0.5101029508472135,
+          "left": 0.4340384049564621,
+          "right": 0.513002658807232,
+          "full": 0.4365338296103505
+        },
+        {
+          "degrees": 52.0,
+          "change": "lost",
+          "sufficient": "left",
+          "middle": 0.52309507087139,
+          "left": 0.44155901821625226,
+          "right": 0.5249208223753147,
+          "full": 0.44297609840723856
+        },
+        {
+          "degrees": 52.5,
+          "change": "lost",
+          "sufficient": "left",
+          "middle": 0.5360528908481156,
+          "left": 0.4458290850019799,
+          "right": 0.5368374244187163,
+          "full": 0.4490207860500978
+        },
+        {
+          "degrees": 53.0,
+          "change": "lost",
+          "sufficient": "left",
+          "middle": 0.5284729241102867,
+          "left": 0.4442356253726028,
+          "right": 0.5327416027466281,
+          "full": 0.4494337013914574
+        },
+        {
+          "degrees": 53.5,
+          "change": "lost",
+          "sufficient": "left",
+          "middle": 0.5204869175615202,
+          "left": 0.4426341331982872,
+          "right": 0.5267576756182344,
+          "full": 0.4498380007396847
+        },
+        {
+          "degrees": 54.0,
+          "change": "lost",
+          "sufficient": "left",
+          "middle": 0.5124865181915772,
+          "left": 0.4410247229480492,
+          "right": 0.520758614311267,
+          "full": 0.4502336552415987
+        },
+        {
+          "degrees": 54.5,
+          "change": "lost",
+          "sufficient": "left",
+          "middle": 0.5044723430709143,
+          "left": 0.4394075095965256,
+          "right": 0.5147448946347383,
+          "full": 0.4506206366537755
+        },
+        {
+          "degrees": 84.0,
+          "change": "gained",
+          "sufficient": "either",
+          "middle": 0.4925679741971992,
+          "left": 0.5007351108652298,
+          "right": 0.501443178956511,
+          "full": 0.5096898768896707
+        },
+        {
+          "degrees": 113.5,
+          "change": "gained",
+          "sufficient": "right",
+          "middle": 0.4977295057673909,
+          "left": 0.49917105911838466,
+          "right": 0.5016467676746215,
+          "full": 0.503088921929374
+        },
+        {
+          "degrees": 173.5,
+          "change": "gained",
+          "sufficient": "either",
+          "middle": 0.49865634780758966,
+          "left": 0.5078409008072172,
+          "right": 0.5058876138874066,
+          "full": 0.5151240480544472
+        },
+        {
+          "degrees": 174.0,
+          "change": "gained",
+          "sufficient": "left",
+          "middle": 0.4905553134838124,
+          "left": 0.5012812520284254,
+          "right": 0.4977681715435448,
+          "full": 0.508545972327692
+        },
+        {
+          "degrees": 174.5,
+          "change": "gained",
+          "sufficient": "both_required",
+          "middle": 0.48244218723727184,
+          "left": 0.4947088300012845,
+          "right": 0.4896361062651063,
+          "full": 0.5019545911998549
+        },
+        {
+          "degrees": 202.5,
+          "change": "lost",
+          "sufficient": "right",
+          "middle": 0.5099802535842168,
+          "left": 0.5125566886542826,
+          "right": 0.42314606858910897,
+          "full": 0.42726511297693476
+        },
+        {
+          "degrees": 232.5,
+          "change": "lost",
+          "sufficient": "left",
+          "middle": 0.5099400547275645,
+          "left": 0.4116446032436166,
+          "right": 0.5102715036069647,
+          "full": 0.41247562801176185
+        },
+        {
+          "degrees": 262.0,
+          "change": "lost",
+          "sufficient": "either",
+          "middle": 0.5021228587177289,
+          "left": 0.41829821545048984,
+          "right": 0.49688310214944925,
+          "full": 0.4133286746617233
+        },
+        {
+          "degrees": 262.5,
+          "change": "lost",
+          "sufficient": "left",
+          "middle": 0.5125605977123001,
+          "left": 0.4202356900255823,
+          "right": 0.5080157880464435,
+          "full": 0.4206238654317825
+        },
+        {
+          "degrees": 307.5,
+          "change": "lost",
+          "sufficient": "right",
+          "middle": 0.5093668932392071,
+          "left": 0.5088952722153406,
+          "right": 0.4163048870148448,
+          "full": 0.41583351561204657
+        },
+        {
+          "degrees": 338.0,
+          "change": "lost",
+          "sufficient": "both_required",
+          "middle": 0.5065418483014463,
+          "left": 0.5015644223570707,
+          "right": 0.5008665596521279,
+          "full": 0.4958901276717229
+        }
+      ]
+    },
+    {
+      "center": 18,
+      "cases": [
+        {
+          "degrees": 37.0,
+          "change": "lost",
+          "sufficient": "either",
+          "middle": 0.5023570507501451,
+          "left": 0.49632673576623515,
+          "right": 0.49743309420973997,
+          "full": 0.4914030283530153
+        },
+        {
+          "degrees": 39.0,
+          "change": "gained",
+          "sufficient": "either",
+          "middle": 0.4937782100284386,
+          "left": 0.5062698879845651,
+          "right": 0.5068492637526842,
+          "full": 0.5194583649760872
+        },
+        {
+          "degrees": 39.5,
+          "change": "gained",
+          "sufficient": "left",
+          "middle": 0.486486590455854,
+          "left": 0.5004984604604318,
+          "right": 0.4989432428653476,
+          "full": 0.5130720428768646
+        },
+        {
+          "degrees": 40.0,
+          "change": "gained",
+          "sufficient": "both_required",
+          "middle": 0.4791831900750811,
+          "left": 0.4947143126314244,
+          "right": 0.4910245902924646,
+          "full": 0.506672147887855
+        },
+        {
+          "degrees": 67.0,
+          "change": "lost",
+          "sufficient": "both_required",
+          "middle": 0.5046657407916445,
+          "left": 0.5024537102062133,
+          "right": 0.501772749155407,
+          "full": 0.4995323928444875
+        },
+        {
+          "degrees": 69.0,
+          "change": "gained",
+          "sufficient": "left",
+          "middle": 0.4966801287394251,
+          "left": 0.5097737211779247,
+          "right": 0.4925055563859814,
+          "full": 0.5056139858789935
+        },
+        {
+          "degrees": 96.5,
+          "change": "lost",
+          "sufficient": "right",
+          "middle": 0.5033571519962652,
+          "left": 0.5012322723222318,
+          "right": 0.42358259777190943,
+          "full": 0.4219349520863798
+        },
+        {
+          "degrees": 97.0,
+          "change": "lost",
+          "sufficient": "right",
+          "middle": 0.5124494941790123,
+          "left": 0.5089551317863699,
+          "right": 0.4277672720955374,
+          "full": 0.4246972243655107
+        },
+        {
+          "degrees": 97.5,
+          "change": "lost",
+          "sufficient": "right",
+          "middle": 0.5235997569921856,
+          "left": 0.5151267780456797,
+          "right": 0.43446166407028747,
+          "full": 0.42814211550209164
+        },
+        {
+          "degrees": 98.0,
+          "change": "lost",
+          "sufficient": "right",
+          "middle": 0.5116502977084627,
+          "left": 0.508941145686867,
+          "right": 0.4340271366968676,
+          "full": 0.42953548985355444
+        },
+        {
+          "degrees": 202.5,
+          "change": "lost",
+          "sufficient": "left",
+          "middle": 0.5030325353061277,
+          "left": 0.4124605105167559,
+          "right": 0.5018283211896667,
+          "full": 0.41517807369465975
+        },
+        {
+          "degrees": 247.0,
+          "change": "lost",
+          "sufficient": "right",
+          "middle": 0.5161263495777751,
+          "left": 0.5291571340699747,
+          "right": 0.425771339511004,
+          "full": 0.4390241077593178
+        },
+        {
+          "degrees": 247.5,
+          "change": "lost",
+          "sufficient": "right",
+          "middle": 0.5325234274305585,
+          "left": 0.5437407530583718,
+          "right": 0.4353813439022147,
+          "full": 0.4491992415683071
+        },
+        {
+          "degrees": 248.0,
+          "change": "lost",
+          "sufficient": "right",
+          "middle": 0.5256468144260275,
+          "left": 0.5369555220551083,
+          "right": 0.4380434269803753,
+          "full": 0.4493470448962671
+        },
+        {
+          "degrees": 248.5,
+          "change": "lost",
+          "sufficient": "right",
+          "middle": 0.5183822189972616,
+          "left": 0.529037809233,
+          "right": 0.43561613574463975,
+          "full": 0.446341396219147
+        },
+        {
+          "degrees": 249.0,
+          "change": "lost",
+          "sufficient": "right",
+          "middle": 0.5111033881709615,
+          "left": 0.5211049339801683,
+          "right": 0.4319484428988247,
+          "full": 0.44201862398901
+        },
+        {
+          "degrees": 249.5,
+          "change": "lost",
+          "sufficient": "right",
+          "middle": 0.5038108835738272,
+          "left": 0.5131575130789701,
+          "right": 0.42827281190898936,
+          "full": 0.43768703318014224
+        },
+        {
+          "degrees": 277.0,
+          "change": "lost",
+          "sufficient": "right",
+          "middle": 0.505489244820442,
+          "left": 0.5036372188116913,
+          "right": 0.42628218272385565,
+          "full": 0.4249094976324443
+        },
+        {
+          "degrees": 277.5,
+          "change": "lost",
+          "sufficient": "right",
+          "middle": 0.5197891803511526,
+          "left": 0.5164383832102647,
+          "right": 0.43286356632110795,
+          "full": 0.4300834143520019
+        },
+        {
+          "degrees": 278.0,
+          "change": "lost",
+          "sufficient": "right",
+          "middle": 0.5117246697537019,
+          "left": 0.5164361791371471,
+          "right": 0.43299971460996856,
+          "full": 0.4361480147844288
+        },
+        {
+          "degrees": 278.5,
+          "change": "lost",
+          "sufficient": "right",
+          "middle": 0.5032296538600778,
+          "left": 0.507961098364604,
+          "right": 0.4286613072452997,
+          "full": 0.433305636627892
+        },
+        {
+          "degrees": 307.0,
+          "change": "lost",
+          "sufficient": "either",
+          "middle": 0.5046724298364199,
+          "left": 0.42388339843319484,
+          "right": 0.4986952114307122,
+          "full": 0.41593596725423315
+        },
+        {
+          "degrees": 307.5,
+          "change": "lost",
+          "sufficient": "left",
+          "middle": 0.5150261156408074,
+          "left": 0.4245358321405173,
+          "right": 0.5033828527242479,
+          "full": 0.41516849966701314
+        },
+        {
+          "degrees": 308.0,
+          "change": "lost",
+          "sufficient": "either",
+          "middle": 0.5022879384859836,
+          "left": 0.41775064688522945,
+          "right": 0.49661314153002056,
+          "full": 0.4142034314635382
+        }
+      ]
+    },
+    {
+      "center": 19,
+      "cases": [
+        {
+          "degrees": 8.5,
+          "change": "lost",
+          "sufficient": "either",
+          "middle": 0.5032613505581722,
+          "left": 0.49705049856383693,
+          "right": 0.49948152874873447,
+          "full": 0.49330607012338445
+        },
+        {
+          "degrees": 53.5,
+          "change": "gained",
+          "sufficient": "either",
+          "middle": 0.497622996855796,
+          "left": 0.5043490171471033,
+          "right": 0.5022120830907431,
+          "full": 0.5089927932025731
+        },
+        {
+          "degrees": 97.5,
+          "change": "lost",
+          "sufficient": "either",
+          "middle": 0.5066156827051375,
+          "left": 0.40785981454053255,
+          "right": 0.4218113010872448,
+          "full": 0.32669631472840066
+        },
+        {
+          "degrees": 142.0,
+          "change": "lost",
+          "sufficient": "either",
+          "middle": 0.5079683977233065,
+          "left": 0.49828020368677384,
+          "right": 0.42349626443796523,
+          "full": 0.41350119100399807
+        },
+        {
+          "degrees": 142.5,
+          "change": "lost",
+          "sufficient": "right",
+          "middle": 0.522950140914349,
+          "left": 0.5126801535186915,
+          "right": 0.4323809357551227,
+          "full": 0.42239297374750895
+        },
+        {
+          "degrees": 143.0,
+          "change": "lost",
+          "sufficient": "right",
+          "middle": 0.5147584365037077,
+          "left": 0.5159016333304512,
+          "right": 0.43285316177555555,
+          "full": 0.429995486944509
+        },
+        {
+          "degrees": 143.5,
+          "change": "lost",
+          "sufficient": "right",
+          "middle": 0.5061376457014489,
+          "left": 0.5148149934909089,
+          "right": 0.4283766575551957,
+          "full": 0.4366169977109166
+        },
+        {
+          "degrees": 185.5,
+          "change": "gained",
+          "sufficient": "both_required",
+          "middle": 0.4876110871355784,
+          "left": 0.49424682206499565,
+          "right": 0.49931163617536184,
+          "full": 0.5059951624739223
+        },
+        {
+          "degrees": 186.0,
+          "change": "gained",
+          "sufficient": "either",
+          "middle": 0.4961945352342559,
+          "left": 0.5027999175811434,
+          "right": 0.5062991389203407,
+          "full": 0.5129522871741294
+        },
+        {
+          "degrees": 188.5,
+          "change": "gained",
+          "sufficient": "either",
+          "middle": 0.49921421477027655,
+          "left": 0.5028590481786802,
+          "right": 0.500591740785615,
+          "full": 0.504206422020231
+        },
+        {
+          "degrees": 216.0,
+          "change": "gained",
+          "sufficient": "left",
+          "middle": 0.4952109909818746,
+          "left": 0.5006823217009361,
+          "right": 0.49910388290129587,
+          "full": 0.5045317551578645
+        },
+        {
+          "degrees": 247.0,
+          "change": "lost",
+          "sufficient": "left",
+          "middle": 0.5066549954055518,
+          "left": 0.4172491224982475,
+          "right": 0.5055546351735501,
+          "full": 0.41582705148971477
+        },
+        {
+          "degrees": 247.5,
+          "change": "lost",
+          "sufficient": "left",
+          "middle": 0.5199156709337729,
+          "left": 0.4177078929935421,
+          "right": 0.5157681376542922,
+          "full": 0.4144476773796
+        },
+        {
+          "degrees": 248.0,
+          "change": "lost",
+          "sufficient": "left",
+          "middle": 0.5100514817233761,
+          "left": 0.4111342610378507,
+          "right": 0.5079262238924076,
+          "full": 0.40981878416523193
+        },
+        {
+          "degrees": 248.5,
+          "change": "lost",
+          "sufficient": "left",
+          "middle": 0.5014963004236178,
+          "left": 0.4074765321033639,
+          "right": 0.5013103283986571,
+          "full": 0.4081217469759545
+        },
+        {
+          "degrees": 277.5,
+          "change": "lost",
+          "sufficient": "either",
+          "middle": 0.5017891981746201,
+          "left": 0.4070326044210899,
+          "right": 0.49130511377531594,
+          "full": 0.39693122807220277
+        },
+        {
+          "degrees": 337.5,
+          "change": "lost",
+          "sufficient": "either",
+          "middle": 0.5047081589132875,
+          "left": 0.49884754907707957,
+          "right": 0.4977325381153509,
+          "full": 0.49238616564100657
+        }
+      ]
+    },
+    {
+      "center": 20,
+      "cases": [
+        {
+          "degrees": 22.5,
+          "change": "lost",
+          "sufficient": "right",
+          "middle": 0.5048982986501974,
+          "left": 0.5006872257388078,
+          "right": 0.49894210540099504,
+          "full": 0.4947258482662111
+        },
+        {
+          "degrees": 66.0,
+          "change": "lost",
+          "sufficient": "right",
+          "middle": 0.5043942493619413,
+          "left": 0.504691474222221,
+          "right": 0.4373059431847162,
+          "full": 0.438095545631166
+        },
+        {
+          "degrees": 66.5,
+          "change": "lost",
+          "sufficient": "right",
+          "middle": 0.5128501089325753,
+          "left": 0.511677239360618,
+          "right": 0.439426649595756,
+          "full": 0.4387429073330636
+        },
+        {
+          "degrees": 67.0,
+          "change": "lost",
+          "sufficient": "right",
+          "middle": 0.5212921646276366,
+          "left": 0.5186491024187009,
+          "right": 0.4407155578988229,
+          "full": 0.43856510825390266
+        },
+        {
+          "degrees": 67.5,
+          "change": "lost",
+          "sufficient": "right",
+          "middle": 0.5293049271613363,
+          "left": 0.5229100856719014,
+          "right": 0.44134424766955993,
+          "full": 0.4377202793624185
+        },
+        {
+          "degrees": 68.0,
+          "change": "lost",
+          "sufficient": "right",
+          "middle": 0.5141290330964493,
+          "left": 0.5089002906987777,
+          "right": 0.4346312864577584,
+          "full": 0.42894317986055525
+        },
+        {
+          "degrees": 68.5,
+          "change": "lost",
+          "sufficient": "either",
+          "middle": 0.5004214719571758,
+          "left": 0.4959028969782187,
+          "right": 0.42384271882049296,
+          "full": 0.41941187991140116
+        },
+        {
+          "degrees": 97.5,
+          "change": "lost",
+          "sufficient": "left",
+          "middle": 0.5024100365637663,
+          "left": 0.41552677152823697,
+          "right": 0.5021182033593131,
+          "full": 0.41509635309175164
+        },
+        {
+          "degrees": 142.5,
+          "change": "lost",
+          "sufficient": "either",
+          "middle": 0.5083559917092084,
+          "left": 0.4120168803418774,
+          "right": 0.412744098560954,
+          "full": 0.3205019301936363
+        },
+        {
+          "degrees": 143.0,
+          "change": "lost",
+          "sufficient": "either",
+          "middle": 0.5003320295765346,
+          "left": 0.4079533819117981,
+          "right": 0.41296653809274714,
+          "full": 0.320649049473926
+        },
+        {
+          "degrees": 171.5,
+          "change": "lost",
+          "sufficient": "both_required",
+          "middle": 0.502671572813113,
+          "left": 0.5001837529464147,
+          "right": 0.5004534254102868,
+          "full": 0.49796531809534944
+        },
+        {
+          "degrees": 173.5,
+          "change": "gained",
+          "sufficient": "both_required",
+          "middle": 0.488795331012892,
+          "left": 0.4989911306816552,
+          "right": 0.4969166746146952,
+          "full": 0.5070243098380537
+        },
+        {
+          "degrees": 201.5,
+          "change": "gained",
+          "sufficient": "right",
+          "middle": 0.49786053163019045,
+          "left": 0.4995420303829122,
+          "right": 0.5024925768086552,
+          "full": 0.5041351070962999
+        },
+        {
+          "degrees": 203.5,
+          "change": "gained",
+          "sufficient": "either",
+          "middle": 0.4996921293762392,
+          "left": 0.5100055491387943,
+          "right": 0.5092808194785985,
+          "full": 0.5195965792705112
+        },
+        {
+          "degrees": 204.0,
+          "change": "gained",
+          "sufficient": "either",
+          "middle": 0.49105053352667133,
+          "left": 0.502967649010709,
+          "right": 0.5014768010652204,
+          "full": 0.5135033565706095
+        },
+        {
+          "degrees": 204.5,
+          "change": "gained",
+          "sufficient": "both_required",
+          "middle": 0.48239681082505176,
+          "left": 0.4959168524610957,
+          "right": 0.49200893866890466,
+          "full": 0.5056375922028837
+        },
+        {
+          "degrees": 230.5,
+          "change": "lost",
+          "sufficient": "both_required",
+          "middle": 0.5080165503595034,
+          "left": 0.5028412812551349,
+          "right": 0.5005605616329478,
+          "full": 0.49538809661707295
+        },
+        {
+          "degrees": 236.0,
+          "change": "gained",
+          "sufficient": "left",
+          "middle": 0.49326028256190857,
+          "left": 0.5060794183646552,
+          "right": 0.4978048771510824,
+          "full": 0.5108402750907659
+        },
+        {
+          "degrees": 263.0,
+          "change": "gained",
+          "sufficient": "right",
+          "middle": 0.4980296005192435,
+          "left": 0.49642929790504914,
+          "right": 0.5059781283069692,
+          "full": 0.5044541531194269
+        },
+        {
+          "degrees": 307.5,
+          "change": "lost",
+          "sufficient": "left",
+          "middle": 0.5064396290685513,
+          "left": 0.49456723011797726,
+          "right": 0.5062615509921744,
+          "full": 0.4943819983990236
+        }
+      ]
+    },
+    {
+      "center": 21,
+      "cases": [
+        {
+          "degrees": 36.0,
+          "change": "lost",
+          "sufficient": "right",
+          "middle": 0.5018479613587947,
+          "left": 0.5082815538847509,
+          "right": 0.41351963618085824,
+          "full": 0.4198564846365921
+        },
+        {
+          "degrees": 36.5,
+          "change": "lost",
+          "sufficient": "right",
+          "middle": 0.5103903787371994,
+          "left": 0.5174725640304098,
+          "right": 0.41580432894640684,
+          "full": 0.42282861589073006
+        },
+        {
+          "degrees": 37.0,
+          "change": "lost",
+          "sufficient": "right",
+          "middle": 0.5189191815656216,
+          "left": 0.5266495237281221,
+          "right": 0.4170907574720587,
+          "full": 0.4247650790088203
+        },
+        {
+          "degrees": 37.5,
+          "change": "lost",
+          "sufficient": "right",
+          "middle": 0.5270247746995032,
+          "left": 0.5313685583493993,
+          "right": 0.41837117450783445,
+          "full": 0.426695040175292
+        },
+        {
+          "degrees": 38.0,
+          "change": "lost",
+          "sufficient": "right",
+          "middle": 0.5145964114167603,
+          "left": 0.5190752311932265,
+          "right": 0.41458691373079076,
+          "full": 0.4190169595030568
+        },
+        {
+          "degrees": 38.5,
+          "change": "lost",
+          "sufficient": "right",
+          "middle": 0.5021489125283697,
+          "left": 0.5065486144527401,
+          "right": 0.40677675126454976,
+          "full": 0.41112740722425817
+        },
+        {
+          "degrees": 67.5,
+          "change": "lost",
+          "sufficient": "either",
+          "middle": 0.5088280171948584,
+          "left": 0.410591228801592,
+          "right": 0.3948705265942209,
+          "full": 0.30034504017251484
+        },
+        {
+          "degrees": 68.0,
+          "change": "lost",
+          "sufficient": "either",
+          "middle": 0.5008219456854177,
+          "left": 0.4099642274979359,
+          "right": 0.396627644860566,
+          "full": 0.304129295529535
+        },
+        {
+          "degrees": 111.0,
+          "change": "gained",
+          "sufficient": "both_required",
+          "middle": 0.480479780777935,
+          "left": 0.48690429952865094,
+          "right": 0.4950318637274821,
+          "full": 0.5014696626576636
+        },
+        {
+          "degrees": 111.5,
+          "change": "gained",
+          "sufficient": "right",
+          "middle": 0.4888528113341848,
+          "left": 0.49589520799447623,
+          "right": 0.5027150319095425,
+          "full": 0.5098537146678664
+        },
+        {
+          "degrees": 112.0,
+          "change": "gained",
+          "sufficient": "either",
+          "middle": 0.4972138789650711,
+          "left": 0.5042484429709393,
+          "right": 0.5089562456901059,
+          "full": 0.5160299922849084
+        },
+        {
+          "degrees": 113.0,
+          "change": "gained",
+          "sufficient": "right",
+          "middle": 0.4899026847637736,
+          "left": 0.4970905158278047,
+          "right": 0.5015976163710767,
+          "full": 0.5087632159321476
+        },
+        {
+          "degrees": 142.0,
+          "change": "lost",
+          "sufficient": "left",
+          "middle": 0.5070150692002736,
+          "left": 0.42788718763353506,
+          "right": 0.5055371635187419,
+          "full": 0.42593137989036844
+        },
+        {
+          "degrees": 142.5,
+          "change": "lost",
+          "sufficient": "left",
+          "middle": 0.5193843936553778,
+          "left": 0.4304140003695381,
+          "right": 0.5146993982732453,
+          "full": 0.4259411736778568
+        },
+        {
+          "degrees": 143.0,
+          "change": "lost",
+          "sufficient": "left",
+          "middle": 0.5112319102882605,
+          "left": 0.42614227497838014,
+          "right": 0.5068916172774308,
+          "full": 0.421745243191897
+        },
+        {
+          "degrees": 143.5,
+          "change": "lost",
+          "sufficient": "either",
+          "middle": 0.502652259440835,
+          "left": 0.4218637783660128,
+          "right": 0.4983879206410205,
+          "full": 0.41754285467744373
+        },
+        {
+          "degrees": 187.0,
+          "change": "gained",
+          "sufficient": "either",
+          "middle": 0.4947937832118694,
+          "left": 0.5011719149759144,
+          "right": 0.5045560408584171,
+          "full": 0.5108554089610555
+        },
+        {
+          "degrees": 215.5,
+          "change": "gained",
+          "sufficient": "right",
+          "middle": 0.49368643171079524,
+          "left": 0.49661638331608576,
+          "right": 0.5009793485926336,
+          "full": 0.5039152888556013
+        },
+        {
+          "degrees": 249.0,
+          "change": "gained",
+          "sufficient": "right",
+          "middle": 0.4894010543832628,
+          "left": 0.4913075866877885,
+          "right": 0.5007764011763124,
+          "full": 0.5028041027087293
+        }
+      ]
+    },
+    {
+      "center": 22,
+      "cases": [
+        {
+          "degrees": 7.0,
+          "change": "lost",
+          "sufficient": "right",
+          "middle": 0.5029593752924373,
+          "left": 0.5048420237264536,
+          "right": 0.4209706611312258,
+          "full": 0.42290351764977613
+        },
+        {
+          "degrees": 7.5,
+          "change": "lost",
+          "sufficient": "right",
+          "middle": 0.5171742647796372,
+          "left": 0.51022272603725,
+          "right": 0.42942255173901506,
+          "full": 0.42669529557337815
+        },
+        {
+          "degrees": 8.0,
+          "change": "lost",
+          "sufficient": "right",
+          "middle": 0.5090061235653931,
+          "left": 0.5018235331415588,
+          "right": 0.43129059874708,
+          "full": 0.4242819874953986
+        },
+        {
+          "degrees": 8.5,
+          "change": "lost",
+          "sufficient": "either",
+          "middle": 0.5004094305801514,
+          "left": 0.4932538903999685,
+          "right": 0.42884272541608126,
+          "full": 0.42186123244550705
+        },
+        {
+          "degrees": 36.0,
+          "change": "lost",
+          "sufficient": "either",
+          "middle": 0.507702643788568,
+          "left": 0.42622973274011045,
+          "right": 0.4349665524349703,
+          "full": 0.3523191676959109
+        },
+        {
+          "degrees": 36.5,
+          "change": "lost",
+          "sufficient": "either",
+          "middle": 0.5211159233228448,
+          "left": 0.4365722673338653,
+          "right": 0.4407483913955027,
+          "full": 0.3550695921749372
+        },
+        {
+          "degrees": 37.0,
+          "change": "lost",
+          "sufficient": "either",
+          "middle": 0.5355146331321422,
+          "left": 0.4469062655722753,
+          "right": 0.44839689093648544,
+          "full": 0.3586345321477036
+        },
+        {
+          "degrees": 37.5,
+          "change": "lost",
+          "sufficient": "either",
+          "middle": 0.5495183857846706,
+          "left": 0.451572055386298,
+          "right": 0.45603724979654847,
+          "full": 0.3621975560202748
+        },
+        {
+          "degrees": 38.0,
+          "change": "lost",
+          "sufficient": "either",
+          "middle": 0.5403243336353727,
+          "left": 0.4482798763329864,
+          "right": 0.456509979410151,
+          "full": 0.36442058097940516
+        },
+        {
+          "degrees": 38.5,
+          "change": "lost",
+          "sufficient": "either",
+          "middle": 0.5307130432908399,
+          "left": 0.4449794155796533,
+          "right": 0.4522581361021543,
+          "full": 0.366489430348997
+        },
+        {
+          "degrees": 39.0,
+          "change": "lost",
+          "sufficient": "either",
+          "middle": 0.5210865880084967,
+          "left": 0.441670908783126,
+          "right": 0.4475479642964047,
+          "full": 0.3675092544540377
+        },
+        {
+          "degrees": 39.5,
+          "change": "lost",
+          "sufficient": "either",
+          "middle": 0.5114457095375691,
+          "left": 0.4383545920932881,
+          "right": 0.44179809385025726,
+          "full": 0.36809255064798085
+        },
+        {
+          "degrees": 40.0,
+          "change": "lost",
+          "sufficient": "either",
+          "middle": 0.5017911507372006,
+          "left": 0.43503070214042905,
+          "right": 0.4360394459167448,
+          "full": 0.36867322400571273
+        },
+        {
+          "degrees": 65.5,
+          "change": "lost",
+          "sufficient": "either",
+          "middle": 0.5005991692680906,
+          "left": 0.44196985256783716,
+          "right": 0.4186719188604707,
+          "full": 0.36103306426157444
+        },
+        {
+          "degrees": 66.0,
+          "change": "lost",
+          "sufficient": "either",
+          "middle": 0.5126394271790025,
+          "left": 0.44789228448419677,
+          "right": 0.4258374465419056,
+          "full": 0.3620657510947579
+        },
+        {
+          "degrees": 66.5,
+          "change": "lost",
+          "sufficient": "either",
+          "middle": 0.5246659339299642,
+          "left": 0.4540091303704611,
+          "right": 0.43299634768803363,
+          "full": 0.3630962044287544
+        },
+        {
+          "degrees": 67.0,
+          "change": "lost",
+          "sufficient": "either",
+          "middle": 0.5391993210757456,
+          "left": 0.4615179401210022,
+          "right": 0.44073358206453483,
+          "full": 0.36411863101150344
+        },
+        {
+          "degrees": 67.5,
+          "change": "lost",
+          "sufficient": "either",
+          "middle": 0.5538472228359954,
+          "left": 0.4644789089583826,
+          "right": 0.4493026818188975,
+          "full": 0.36514406029662877
+        },
+        {
+          "degrees": 68.0,
+          "change": "lost",
+          "sufficient": "either",
+          "middle": 0.545269888357501,
+          "left": 0.4598071934866202,
+          "right": 0.4512190860860826,
+          "full": 0.3661670145897895
+        },
+        {
+          "degrees": 68.5,
+          "change": "lost",
+          "sufficient": "either",
+          "middle": 0.5362880483484694,
+          "left": 0.45512622336717184,
+          "right": 0.4479311044287753,
+          "full": 0.36718741314758196
+        },
+        {
+          "degrees": 69.0,
+          "change": "lost",
+          "sufficient": "either",
+          "middle": 0.5272906102972111,
+          "left": 0.4504363414445426,
+          "right": 0.4446337479030689,
+          "full": 0.368205175432754
+        },
+        {
+          "degrees": 69.5,
+          "change": "lost",
+          "sufficient": "either",
+          "middle": 0.5182782677875861,
+          "left": 0.44573789113286827,
+          "right": 0.44132729017055444,
+          "full": 0.3692202211217171
+        },
+        {
+          "degrees": 70.0,
+          "change": "lost",
+          "sufficient": "either",
+          "middle": 0.5092517155548029,
+          "left": 0.4410312163940975,
+          "right": 0.4380120057611519,
+          "full": 0.3702324701109079
+        },
+        {
+          "degrees": 70.5,
+          "change": "lost",
+          "sufficient": "either",
+          "middle": 0.500211649429941,
+          "left": 0.4363166617167799,
+          "right": 0.434688170044691,
+          "full": 0.3712418425242914
+        },
+        {
+          "degrees": 96.5,
+          "change": "lost",
+          "sufficient": "right",
+          "middle": 0.5047926102862197,
+          "left": 0.5066010381054507,
+          "right": 0.41455469296364744,
+          "full": 0.4163921495267614
+        },
+        {
+          "degrees": 97.0,
+          "change": "lost",
+          "sufficient": "right",
+          "middle": 0.5143457210644562,
+          "left": 0.5161728111087862,
+          "right": 0.41975359784342486,
+          "full": 0.4216097586786094
+        },
+        {
+          "degrees": 97.5,
+          "change": "lost",
+          "sufficient": "right",
+          "middle": 0.525676300356771,
+          "left": 0.525457246635966,
+          "right": 0.4247111563149288,
+          "full": 0.42657395420109323
+        },
+        {
+          "degrees": 98.0,
+          "change": "lost",
+          "sufficient": "right",
+          "middle": 0.5146585744856685,
+          "left": 0.5138705202245314,
+          "right": 0.42442464126728935,
+          "full": 0.42386743006186384
+        },
+        {
+          "degrees": 98.5,
+          "change": "lost",
+          "sufficient": "right",
+          "middle": 0.5031836664471747,
+          "left": 0.5018294385604777,
+          "right": 0.4190078948593065,
+          "full": 0.41788221020273353
+        },
+        {
+          "degrees": 127.0,
+          "change": "gained",
+          "sufficient": "either",
+          "middle": 0.4992556411159711,
+          "left": 0.5006722912893105,
+          "right": 0.5004663520863355,
+          "full": 0.5020401583631169
+        },
+        {
+          "degrees": 172.0,
+          "change": "lost",
+          "sufficient": "either",
+          "middle": 0.5006598333574551,
+          "left": 0.49862013727931076,
+          "right": 0.4988022625209671,
+          "full": 0.4967622403874207
+        },
+        {
+          "degrees": 173.5,
+          "change": "gained",
+          "sufficient": "either",
+          "middle": 0.4957959413113561,
+          "left": 0.5045932051258519,
+          "right": 0.5026856732585389,
+          "full": 0.5115324258858197
+        },
+        {
+          "degrees": 174.0,
+          "change": "gained",
+          "sufficient": "both_required",
+          "middle": 0.4879147860969059,
+          "left": 0.49828080620806714,
+          "right": 0.4948128916659423,
+          "full": 0.5052284048224456
+        },
+        {
+          "degrees": 202.0,
+          "change": "gained",
+          "sufficient": "left",
+          "middle": 0.49643730439422873,
+          "left": 0.5005858353577749,
+          "right": 0.49617686946189427,
+          "full": 0.5003248801657109
+        },
+        {
+          "degrees": 203.0,
+          "change": "gained",
+          "sufficient": "either",
+          "middle": 0.49555139826143807,
+          "left": 0.5036273880432502,
+          "right": 0.5014091355589967,
+          "full": 0.5095200295779807
+        },
+        {
+          "degrees": 203.5,
+          "change": "gained",
+          "sufficient": "both_required",
+          "middle": 0.48311471657666477,
+          "left": 0.49341718743032087,
+          "right": 0.49040593890407946,
+          "full": 0.5007459010631155
+        },
+        {
+          "degrees": 233.5,
+          "change": "gained",
+          "sufficient": "either",
+          "middle": 0.49958740364253007,
+          "left": 0.5100340739171744,
+          "right": 0.5065850690793814,
+          "full": 0.5170363712385906
+        },
+        {
+          "degrees": 234.0,
+          "change": "gained",
+          "sufficient": "both_required",
+          "middle": 0.48592938865887175,
+          "left": 0.4957174282555676,
+          "right": 0.4923307876608177,
+          "full": 0.5021238854600106
+        },
+        {
+          "degrees": 263.0,
+          "change": "gained",
+          "sufficient": "left",
+          "middle": 0.4939484545609544,
+          "left": 0.5026194303837156,
+          "right": 0.49928694350416924,
+          "full": 0.5079084434153449
+        },
+        {
+          "degrees": 263.5,
+          "change": "gained",
+          "sufficient": "both_required",
+          "middle": 0.48483781453900454,
+          "left": 0.49338883842922526,
+          "right": 0.49168361547442463,
+          "full": 0.5001839480058901
+        },
+        {
+          "degrees": 307.5,
+          "change": "lost",
+          "sufficient": "right",
+          "middle": 0.5106912654361448,
+          "left": 0.5105223374467989,
+          "right": 0.41932952602040663,
+          "full": 0.4236403534019949
+        }
+      ]
+    }
+  ],
+  "controls": [
+    {
+      "center": 3,
+      "degrees": 174.5,
+      "shares": {
+        "000": 0.33333361577286835,
+        "001": 0.3456783483078362,
+        "010": 0.4863837716075708,
+        "011": 0.49826538137659765,
+        "100": 0.3452403259094127,
+        "101": 0.35760469336402967,
+        "110": 0.4987216899836667,
+        "111": 0.5106282806802073
+      },
+      "all_required": true
+    },
+    {
+      "center": 3,
+      "degrees": 175.0,
+      "shares": {
+        "000": 0.3333335901660671,
+        "001": 0.3471551244255795,
+        "010": 0.4779004401430756,
+        "011": 0.4912017356745786,
+        "100": 0.3467236983028592,
+        "101": 0.36056459865375584,
+        "110": 0.49177573568624317,
+        "111": 0.5051031703537582
+      },
+      "all_required": true
+    },
+    {
+      "center": 4,
+      "degrees": 186.5,
+      "shares": {
+        "000": 0.3333333333333345,
+        "001": 0.3411377164003256,
+        "010": 0.48256974827947935,
+        "011": 0.4907933216841829,
+        "100": 0.3440060451466032,
+        "101": 0.35183139652765866,
+        "110": 0.49264884824100325,
+        "111": 0.5008910723089233
+      },
+      "all_required": true
+    },
+    {
+      "center": 6,
+      "degrees": 174.0,
+      "shares": {
+        "000": 0.3333347714732469,
+        "001": 0.34355527007396225,
+        "010": 0.48841904175671613,
+        "011": 0.4982810223755244,
+        "100": 0.3399166815467275,
+        "101": 0.3500963114381501,
+        "110": 0.49522548031425045,
+        "111": 0.5050491049834528
+      },
+      "all_required": true
+    },
+    {
+      "center": 6,
+      "degrees": 203.0,
+      "shares": {
+        "000": 0.3333325756293019,
+        "001": 0.33696251411772266,
+        "010": 0.4936738212402678,
+        "011": 0.49710311745210267,
+        "100": 0.3381099870408441,
+        "101": 0.3417393318708462,
+        "110": 0.49870468321404193,
+        "111": 0.5021343419782498
+      },
+      "all_required": true
+    },
+    {
+      "center": 7,
+      "degrees": 354.5,
+      "shares": {
+        "000": 0.3333348333299787,
+        "001": 0.339622580224908,
+        "010": 0.4908038533676769,
+        "011": 0.4968677781775608,
+        "100": 0.3398194843645927,
+        "101": 0.34612400168554436,
+        "110": 0.49750828236216227,
+        "111": 0.5035891287106916
+      },
+      "all_required": true
+    },
+    {
+      "center": 8,
+      "degrees": 36.0,
+      "shares": {
+        "000": 0.33333332917980235,
+        "001": 0.33676423119421023,
+        "010": 0.49410390596513115,
+        "011": 0.49765258076281765,
+        "100": 0.3373812859911905,
+        "101": 0.34075956653029116,
+        "110": 0.49800620102148135,
+        "111": 0.50150606816512
+      },
+      "all_required": true
+    },
+    {
+      "center": 8,
+      "degrees": 39.0,
+      "shares": {
+        "000": 0.33333333748696153,
+        "001": 0.33996534348840135,
+        "010": 0.48678632241402664,
+        "011": 0.4930349306527156,
+        "100": 0.34082109149013623,
+        "101": 0.3474375325535724,
+        "110": 0.4946863096538318,
+        "111": 0.500906911563898
+      },
+      "all_required": true
+    },
+    {
+      "center": 13,
+      "degrees": 186.5,
+      "shares": {
+        "000": 0.33333510945696104,
+        "001": 0.34282473357527776,
+        "010": 0.483172927376655,
+        "011": 0.49317388560264047,
+        "100": 0.34116499460920563,
+        "101": 0.3506369452780189,
+        "110": 0.4905651057682759,
+        "111": 0.5005463990983432
+      },
+      "all_required": true
+    },
+    {
+      "center": 14,
+      "degrees": 174.5,
+      "shares": {
+        "000": 0.33333257762166246,
+        "001": 0.3457087035288169,
+        "010": 0.48126377633988837,
+        "011": 0.493200780636205,
+        "100": 0.3457779410934468,
+        "101": 0.3581673776800673,
+        "110": 0.4941347970505399,
+        "111": 0.5060902655731117
+      },
+      "all_required": true
+    },
+    {
+      "center": 14,
+      "degrees": 175.0,
+      "shares": {
+        "000": 0.33333264613670754,
+        "001": 0.3471826938338954,
+        "010": 0.47324642434833414,
+        "011": 0.48660355968406527,
+        "100": 0.3472130652001217,
+        "101": 0.36107616735684855,
+        "110": 0.4876020038527661,
+        "111": 0.5009786502479824
+      },
+      "all_required": true
+    },
+    {
+      "center": 15,
+      "degrees": 353.5,
+      "shares": {
+        "000": 0.3333333333333345,
+        "001": 0.338269622840951,
+        "010": 0.4897997802460128,
+        "011": 0.4944658862739672,
+        "100": 0.3410429141449991,
+        "101": 0.346032699575818,
+        "110": 0.4979130774194145,
+        "111": 0.5026371121935407
+      },
+      "all_required": true
+    },
+    {
+      "center": 17,
+      "degrees": 174.5,
+      "shares": {
+        "000": 0.33333483713761786,
+        "001": 0.34079553557155967,
+        "010": 0.48244218723727184,
+        "011": 0.4896361062651063,
+        "100": 0.3451908663081461,
+        "101": 0.35270058131873866,
+        "110": 0.4947088300012845,
+        "111": 0.5019545911998549
+      },
+      "all_required": true
+    },
+    {
+      "center": 18,
+      "degrees": 40.0,
+      "shares": {
+        "000": 0.3333333333333345,
+        "001": 0.3455680547871033,
+        "010": 0.4791831900750811,
+        "011": 0.4910245902924646,
+        "100": 0.348393580686482,
+        "101": 0.36074108819968115,
+        "110": 0.4947143126314244,
+        "111": 0.506672147887855
+      },
+      "all_required": true
+    },
+    {
+      "center": 19,
+      "degrees": 185.5,
+      "shares": {
+        "000": 0.3333340890449284,
+        "001": 0.3446207552784372,
+        "010": 0.4876110871355784,
+        "011": 0.49931163617536184,
+        "100": 0.3402309460664073,
+        "101": 0.351562541353819,
+        "110": 0.49424682206499565,
+        "111": 0.5059951624739223
+      },
+      "all_required": true
+    },
+    {
+      "center": 20,
+      "degrees": 173.5,
+      "shares": {
+        "000": 0.33333600201797614,
+        "001": 0.3419603942489495,
+        "010": 0.488795331012892,
+        "011": 0.4969166746146952,
+        "100": 0.34299457386619436,
+        "101": 0.3515249014127974,
+        "110": 0.4989911306816552,
+        "111": 0.5070243098380537
+      },
+      "all_required": true
+    },
+    {
+      "center": 20,
+      "degrees": 204.5,
+      "shares": {
+        "000": 0.3333236370399569,
+        "001": 0.34331710553302264,
+        "010": 0.48239681082505176,
+        "011": 0.49200893866890466,
+        "100": 0.34636176524744655,
+        "101": 0.3564602063408553,
+        "110": 0.4959168524610957,
+        "111": 0.5056375922028837
+      },
+      "all_required": true
+    },
+    {
+      "center": 21,
+      "degrees": 111.0,
+      "shares": {
+        "000": 0.3333624751425301,
+        "001": 0.34740854606560395,
+        "010": 0.480479780777935,
+        "011": 0.4950318637274821,
+        "100": 0.34003291165523974,
+        "101": 0.3540972439231831,
+        "110": 0.48690429952865094,
+        "111": 0.5014696626576636
+      },
+      "all_required": true
+    },
+    {
+      "center": 22,
+      "degrees": 174.0,
+      "shares": {
+        "000": 0.33333496505451576,
+        "001": 0.3404812502106794,
+        "010": 0.4879147860969059,
+        "011": 0.4948128916659423,
+        "100": 0.34336399793986017,
+        "101": 0.3505570955066921,
+        "110": 0.49828080620806714,
+        "111": 0.5052284048224456
+      },
+      "all_required": true
+    },
+    {
+      "center": 22,
+      "degrees": 203.5,
+      "shares": {
+        "000": 0.33332710781930486,
+        "001": 0.3410490807023735,
+        "010": 0.48311471657666477,
+        "011": 0.49040593890407946,
+        "100": 0.3431150880672685,
+        "101": 0.35086843976560883,
+        "110": 0.49341718743032087,
+        "111": 0.5007459010631155
+      },
+      "all_required": true
+    },
+    {
+      "center": 22,
+      "degrees": 234.0,
+      "shares": {
+        "000": 0.3333207005579322,
+        "001": 0.3401339357154323,
+        "010": 0.48592938865887175,
+        "011": 0.4923307876608177,
+        "100": 0.34257041580103914,
+        "101": 0.3493938556998927,
+        "110": 0.4957174282555676,
+        "111": 0.5021238854600106
+      },
+      "all_required": true
+    },
+    {
+      "center": 22,
+      "degrees": 263.5,
+      "shares": {
+        "000": 0.33331781497135266,
+        "001": 0.34043444791872784,
+        "010": 0.48483781453900454,
+        "011": 0.49168361547442463,
+        "100": 0.3415653989454758,
+        "101": 0.34862799587418186,
+        "110": 0.49338883842922526,
+        "111": 0.5001839480058901
+      },
+      "all_required": true
+    }
+  ]
+}

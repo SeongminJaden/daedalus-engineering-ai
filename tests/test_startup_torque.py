@@ -2765,3 +2765,32 @@ def test_all_candidate_csv_records_signed_checks_and_candidate_status(tmp_path):
     with pytest.raises(FileExistsError):
         write_layout_candidates_csv(dict(comparisons=[]),path)
     assert original==path.read_bytes()
+
+def test_layout_stock_pareto_strict_dominance_ties_and_csv(tmp_path):
+    import csv
+    from projects.manipulator.selection_csv import write_layout_candidates_csv
+    from projects.manipulator.startup_torque import _compare_pareto_stock
+    def stock(wall,mass,stress,bending,passes=True):
+        return dict(outer_height_m=.086,outer_width_m=.048,nominal_wall_m=wall,nominal_forearm_mass_kg=mass,passes=passes,
+                    governing_startup_forearm_root_stress=dict(peak_pa=stress),governing_startup_tcp_bending=dict(peak_m=bending),
+                    geometry={},rejection_reasons=[])
+    rows=[stock(.001,1,5,3),stock(.002,1,5,3),stock(.003,2,5,3),stock(.004,2,4,4),
+          stock(.005,.1,.1,.1,False),stock(.006,.2,None,.01),stock(.007,.1,-.01,.1),stock(.008,.1,.1,float("nan")),
+          stock(.009,.1,.1,.1,None)]
+    group=dict(candidates=rows,layout="grip",length_change_m=.004,status="selected",missing_requirements=[],
+               selected={k:rows[0][k] for k in ("outer_height_m","outer_width_m","nominal_wall_m","nominal_forearm_mass_kg")})
+    plain=tmp_path/"plain.csv"
+    write_layout_candidates_csv(dict(comparisons=[group]),plain)
+    assert "pareto_status" not in plain.read_text().splitlines()[0]
+    _compare_pareto_stock(group)
+    assert group["pareto_comparison"]["compared"]==4 and group["pareto_comparison"]["nondominated"]==3
+    assert [r["pareto"]["status"] for r in rows]==["nondominated","nondominated","dominated","nondominated",
+                "rejected","unassessed_metrics","unassessed_metrics","unassessed_metrics","unassessed"]
+    assert rows[2]["pareto"]["dominated_by"]["nominal_wall_m"]==.001
+    path=tmp_path/"pareto.csv"
+    write_layout_candidates_csv(dict(comparisons=[group]),path)
+    with path.open(newline="") as source:
+        exported=list(csv.DictReader(source))
+    assert exported[0]["candidate_status"]=="selected" and exported[0]["pareto_status"]=="nondominated"
+    assert exported[2]["dominated_by_nominal_wall_m"]=="0.001"
+    assert exported[5]["pareto_unassessed_metrics"]=="startup_forearm_root_stress_pa"

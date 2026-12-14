@@ -943,3 +943,24 @@ def test_full_triplet_majority_partitions_isolated_and_combined_changes():
     assert report["peak"] == dict(degrees=3., source=.5, middle=.3, neighbors=.3, web=.8)
     with pytest.raises(ValueError, match="paired"):
         compare(angles, src, mid, outer[:-1], web)
+
+
+def test_side_attribution_uses_strict_majority_in_both_directions():
+    from scripts.isolate_triplet_sides import attribution
+
+    assert attribution(.51, .5, True) == "left"
+    assert attribution(.51, .5, False) == "right"
+    assert attribution(.51, .52, True) == "either"
+    assert attribution(.51, .52, False) == "both_required"
+    assert attribution(.5, .5, True) == "both_required"
+    assert attribution(.5, .5, False) == "either"
+
+
+def test_three_profile_requirement_also_checks_each_outer_roller_alone():
+    from scripts.isolate_triplet_sides import all_required
+
+    trace = {f"{v:03b}": .5 for v in range(8)}
+    trace["111"] = .51
+    assert all_required(trace)
+    trace["100"] = .52
+    assert not all_required(trace)
