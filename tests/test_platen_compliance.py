@@ -830,3 +830,20 @@ def test_fixed_middle_phase_controls_require_both_neighbors_and_bracket_onset():
     assert onset(lambda x: .51)["status"] == "already_majority"
     with pytest.raises(ValueError, match="transition"):
         onset(lambda x: .51 if .1 < x < .3 or x > .6 else .49)
+
+
+def test_synchronized_majority_brackets_across_a_full_turn():
+    from scripts.sweep_synchronized_rollers import majority
+
+    def share(deg):
+        return .5 + .1*np.cos(np.deg2rad(deg))
+    report = majority(share(np.arange(0., 360., 45.)), share)
+    assert report["above_half"] == 3
+    assert report["peak_deg"] == 0.
+    assert report["total_deg"] == pytest.approx(180., abs=.003)
+    sector, = report["sectors"]
+    assert sector["entry"]["lo_share"] <= .5 < sector["entry"]["hi_share"]
+    assert sector["exit"]["hi_share"] <= .5 < sector["exit"]["lo_share"]
+    assert majority(np.full(8, .5), share)["sectors"] == []
+    with pytest.raises(ValueError, match="bracketing"):
+        majority(np.full(8, .51), share)

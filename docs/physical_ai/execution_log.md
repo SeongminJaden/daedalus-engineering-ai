@@ -10208,3 +10208,37 @@ majority. A follow-up can isolate that synchronized case with a
 common-angle sweep. The WEB guide and dashboard were checked. All
 13 reports remained New without replies. No submission was made
 and 43 credits remained.
+
+### One adjustable station at fixed spacing
+
+The [individual station limits](../../core/assembly/README.md#change-one-station-tolerance-at-fixed-spacing)
+allow a drawing change at one station when additional axial space
+is unavailable. For the 110 ± 0.100 mm pin span we retained the
+4 mm requirement and 0.5 mm translation allowance. The two columns
+below are alternatives evaluated at the shortest manufactured span.
+Finite upper limits are rounded downward.
+
+| Reserve (µm) | A radius limit with B fixed at 210 µm (µm) | B radius limit with A fixed at 150 µm (µm) |
+| ---: | ---: | ---: |
+| 0 | 176.92 | 236.92 |
+| 25 | 157.58 | 217.58 |
+| 50 | 138.23 | 198.23 |
+| 100 | 99.54 | 159.54 |
+| 250 | Fixed B exceeds budget | 43.46 |
+| 320 | Fixed B exceeds budget | Fixed A exceeds budget |
+
+At 50 µm reserve the 150/210 µm pair missed by 15.2004 µm. We
+replayed the 86 × 48 × 4.5 mm profile with station qualification
+enabled. Both 138/210 and 150/198 µm restored selection with
+0.3070 µm of modeled surplus beyond the reserve. Reducing the sum
+of the two radii by the same amount gives the same worst tilt.
+For finite limits the 64-corner projection at 0.1 µm on either
+side of each boundary confirmed the change in verdict. Neither
+drawing option has been assessed for manufacturing cost or yield.
+
+WEB job 400 [synchronized sweep](pai-2-compression.md#a-full-turn-with-synchronized-rollers)
+found one remaining registered majority interval at center 10 and
+none at center 7. The next control can vary the support rate at
+the synchronized maximum. The WEB guide and dashboard were checked.
+All 13 reports remained New without replies. No submission was
+made and 43 credits remained.

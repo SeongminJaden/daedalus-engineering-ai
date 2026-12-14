@@ -2421,6 +2421,8 @@ def test_constructed_grasp_shortfall_replays_feasible_points_and_admitted_errors
     assert full["grasp_separation"]["status"]=="bounded_clear"
     base=full["grasp_axis_cone_sizing"]["piece"]["pin_stations"]
     target=base["clearance_reserve"]
+    assert (target["manufacturing_span"]["individual_radius_sizing"]["b"]["maximum_radius_m"]<
+            base["manufacturing_span"]["individual_radius_sizing"]["b"]["maximum_radius_m"])
     assert base["manufacturing_span"]["passes"] and not target["manufacturing_span"]["passes"]
     assert target["manufacturing_span"]["clearance_lower_m"]==base["manufacturing_span"]["clearance_lower_m"]
     assert target["manufacturing_span"]["clearance_headroom_m"]==pytest.approx(base["manufacturing_span"]["clearance_headroom_m"]-.000001)
@@ -2570,3 +2572,31 @@ def test_pin_station_qualification_requires_all_declared_checks_at_requested_bas
     assert qualify({"part":0.})["attachments"]["part"]["status"]=="unassessed"
     del records["tool"]
     assert not qualify({})["passes"]
+
+def test_individual_station_radius_limits_replay_with_other_side_fixed():
+    import math
+    from projects.manipulator.stock_interference import _pin_station_tolerances, _manufacturing_span
+    cone={"maximum_half_angle_rad":.003520719380128426,"status":"limited"}
+    def study(a,b,span=.1,c=cone):
+        return _pin_station_tolerances(c,span,a,b)
+    a,b=.00015,.00021
+    actual=study(a,b)
+    for side,fixed in (("a",b),("b",a)):
+        row=actual["individual_radius_sizing"][side]
+        cap=row["maximum_radius_m"]
+        assert row["fixed_opposite_radius_m"]==fixed and row["radius_margin_m"]<0
+        assert cap==pytest.approx(.1*math.tan(cone["maximum_half_angle_rad"])-fixed)
+        def replay(r):
+            return study(r,b) if side=="a" else study(a,r)
+        assert replay(cap)["passes"] and not replay(math.nextafter(cap,math.inf))["passes"]
+        assert replay(cap)["worst_case_half_angle_upper_rad"]==row["replay_upper_rad"]
+    wall=_manufacturing_span(cone,.1,a,b,.00001,actual)
+    short=study(a,b,wall["minimum_manufactured_span_m"])
+    assert wall["individual_radius_sizing"]==short["individual_radius_sizing"]
+    assert short["individual_radius_sizing"]["b"]["maximum_radius_m"]<actual["individual_radius_sizing"]["b"]["maximum_radius_m"]
+    blocked=study(.0004,0.)["individual_radius_sizing"]
+    assert blocked["b"]["status"]=="fixed_radius_exceeds_cone" and blocked["b"]["maximum_radius_m"] is None
+    assert blocked["a"]["maximum_radius_m"]>0.
+    assert study(0.,0.,c=dict(maximum_half_angle_rad=0.,status="limited"))["individual_radius_sizing"]["a"]["maximum_radius_m"]==0.
+    assert study(a,b,c=dict(maximum_half_angle_rad=math.pi/2,status="all_axis_lines"))["individual_radius_sizing"]["b"]["status"]=="unbounded"
+    assert study(a,b,c=dict(maximum_half_angle_rad=None,status="unassessed"))["individual_radius_sizing"]["a"]["status"]=="unassessed"

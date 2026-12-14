@@ -1611,6 +1611,39 @@ reproduced the shares and boundary decisions.
 Run `python -m scripts.isolate_roller_offsets` for the
 [profile comparisons and transition scales](workcell-web-400-relative-phase.json).
 
+#### A full turn with synchronized rollers
+
+We set all relative offsets to zero and rotated the three rollers
+together through 7,200 commands spaced 0.05° apart. The two outer
+rollers retained source geometry. W/k remained 1.4 mm with all
+stiffness ratios at 1.1. Each row reports the middle roller's
+largest sampled share and the number of samples above half load.
+
+| Center | Middle profile | Peak share | Samples above half | Detected intervals | Estimated total width |
+| ---: | --- | ---: | ---: | ---: | ---: |
+| 7 | Source | 33.335% | 0 | 0 | 0° |
+| 7 | WEB | 52.454% | 109 | 5 | 5.350° |
+| 7 | Center and scale corrected | 49.899% | 0 | 0 | 0° |
+| 7 | Also angle corrected | 49.898% | 0 | 0 | 0° |
+| 10 | Source | 33.335% | 0 | 0 | 0° |
+| 10 | WEB | 52.300% | 120 | 4 | 6.028° |
+| 10 | Center and scale corrected | 50.283% | 5 | 1 | 0.27453° |
+| 10 | Also angle corrected | 50.283% | 5 | 1 | 0.27406° |
+
+At center 10 the remaining interval shifted from about 187.35759°
+through 187.63212° to 247.35746° through 247.63152° after angular
+registration. At the synchronized 247.5° command the source carried
+33.334%, WEB carried 32.022% and the registered middle profile
+carried 50.283%. A single command can therefore give a different
+ranking from the full turn.
+
+Run `python -m scripts.sweep_synchronized_rollers` for the
+[peak cases and interval brackets](workcell-web-400-synchronized.json).
+Fourteen bisections refined each sampled transition. A matrix
+rotation replay with equivalent unit-rate travel reproduced all
+eight peaks and the classifications at all 44 bracket endpoints.
+This static sweep can miss intervals entirely between samples.
+
 #### Which roller profiles reproduce the high central load?
 
 We evaluated all eight combinations of source and WEB roller profiles

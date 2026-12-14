@@ -7220,3 +7220,29 @@ short-end gap passes, but reserve-adjusted headroom is −0.997103 µm
 and the gated run returns `no_match`. Change the station span to
 `.1025` m and replay. The 86 × 48 × 4.5 mm profile is selected with
 +0.164036 µm remaining above the reserved gap at the short endpoint.
+
+#### Change one station tolerance at fixed spacing
+
+When the housing fixes the pin spacing, the same station command reports
+how much one radial tolerance can change while retaining the other.
+Read `individual_radius_sizing.a` or `.b` under the fixed-span report,
+its `manufacturing_span`, or the corresponding reserve-adjusted record.
+Each entry gives the opposite radius held fixed, the largest supported
+adjustable radius and its signed margin relative to the drawing.
+
+For 102.262 ± 0.010 mm spacing with station A held at 0.15 mm, the
+maximum B radius changes as follows.
+
+| Required gap | B maximum at nominal span (mm) | B maximum at shortest span (mm) |
+| --- | ---: | ---: |
+| 4.000 mm | 0.210037293 | 0.210002086 |
+| 4.001 mm | 0.209317254 | 0.209282117 |
+
+With the 1 µm reserve active, tighten B from 0.210 mm to 0.209 mm
+and retain the fixed spacing. In the preceding gated command use
+`--layout-grasp-pin-stations-m workpiece .102262 .00015 .000209`.
+To keep B at its original 0.210 mm instead, the short-end limit for
+A is 0.149282117 mm (rounded). Each inverse result assumes the
+opposite station's original input radius. If that fixed radius alone
+exceeds the cone, the adjustable side has no supported radius,
+including zero.
