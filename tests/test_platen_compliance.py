@@ -116,3 +116,18 @@ def test_support_shift_recovers_translation_but_leaves_radial_change():
     larger = fit_support_shift(square, square * 1.2 + translation)
     assert larger["shift_xy_mm"] == pytest.approx(translation)
     assert larger["rms_after_mm"] >= .2
+
+
+def test_shift_and_scale_fit_separates_uniform_growth_from_shape_change():
+    from scripts.measure_platen_phase import fit_support_shift
+
+    rectangle = np.array([[-2., -1.], [-2., 1.], [2., 1.], [2., -1.]])
+    offset = [.03, -.07]
+    fit = fit_support_shift(rectangle, rectangle*1.04 + offset, fit_scale=True)
+    assert fit["scale"] == pytest.approx(1.04)
+    assert fit["shift_xy_mm"] == pytest.approx(offset)
+    assert fit["rms_after_mm"] < 1e-12
+    stretched = fit_support_shift(rectangle, rectangle*[1., 1.1], fit_scale=True)
+    assert stretched["rms_after_mm"] > .01
+    with pytest.raises(ValueError, match="identifiable"):
+        fit_support_shift(np.zeros((1, 2)), rectangle, fit_scale=True)

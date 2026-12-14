@@ -34,11 +34,21 @@ def mixed_profiles(ids, source, decoded, ids_from_web):
             for roller, original, web in zip(ids, source, decoded, strict=True)]
 
 
-def fit_support_shift(source, decoded, samples=720):
-    """Least-squares translation of a profile from directional support differences."""
+def fit_support_shift(source, decoded, samples=720, *, fit_scale=False):
+    """Fit translation and optional uniform scale from directional support differences."""
     theta = np.arange(samples) * (2*np.pi/samples)
     directions = np.column_stack((np.sin(theta), np.cos(theta)))
-    delta = np.array([(decoded @ u).max() - (source @ u).max() for u in directions])
+    reference = np.array([(source @ u).max() for u in directions])
+    delta = np.array([(decoded @ u).max() for u in directions]) - reference
+    if fit_scale:
+        design = np.column_stack((directions, reference))
+        coefficients, _, rank, _ = np.linalg.lstsq(design, delta, rcond=None)
+        scale = float(1 + coefficients[2])
+        if rank != 3 or scale <= 0:
+            raise ValueError("Expected an identifiable positive profile scale")
+        residual = delta - design @ coefficients
+        return dict(shift_xy_mm=coefficients[:2].tolist(), scale=scale,
+                    rms_after_mm=float(np.sqrt(np.mean(residual**2))))
     shift = np.linalg.lstsq(directions, delta, rcond=None)[0]
     residual = delta - directions @ shift
     return dict(shift_xy_mm=shift.tolist(), rms_before_mm=float(np.sqrt(np.mean(delta**2))),
@@ -80,6 +90,13 @@ def measure(directory, data):
         shares = sweep([source[0], center, source[2]], centers, result["full_load_travel_mm"], 720)
         controls[label] = summarize(shares)
     result["roller_20_translation"] = dict(**fit, **controls)
+    scaled = fit_support_shift(source[1], decoded[1], fit_scale=True)
+    scale, shift = scaled["scale"], scaled["shift_xy_mm"]
+    for label, center in (("fit_only", source[1]*scale + shift),
+                          ("fit_removed", (decoded[1]-shift)/scale)):
+        shares = sweep([source[0], center, source[2]], centers, result["full_load_travel_mm"], 720)
+        scaled[label] = summarize(shares)
+    result["roller_20_translation_and_scale"] = scaled
     return result
 
 

@@ -510,6 +510,27 @@ includes size and shape differences. The fit estimates no physical
 bearing displacement. The preceding replay stores both controls under
 [`roller_20_translation`](workcell-web-400-platen-phase.json).
 
+#### Does uniform scaling account for the remaining roller error?
+
+We fitted the WEB support heights to the source heights multiplied by
+one positive scale plus the projection of a translation. The least-squares
+fit over 720 directions gave a scale of 1.003979 and a translation of
+(−12.37, −29.22) µm. The RMS residual fell from 136.24 µm with translation
+alone to 110.75 µm. The model preserves the source profile orientation.
+
+Using source outer rollers, we applied the fitted transformation to
+roller 20 and separately inverted it on the WEB profile.
+
+| Center profile | Angles above half load | Peak central share |
+| --- | ---: | ---: |
+| Transformed source | 0/720 | 48.15% |
+| WEB after inverse transformation | 128/720 | 76.35% |
+
+Even after matching size and center this way, the middle roller can
+still take a majority load. These controls leave angular misalignment
+and nonuniform shape changes unresolved. See
+[`roller_20_translation_and_scale`](workcell-web-400-platen-phase.json).
+
 #### Placement sensitivity with compliant supports
 
 At W/k = 0.5 mm we translated the platen and its centered vertical load

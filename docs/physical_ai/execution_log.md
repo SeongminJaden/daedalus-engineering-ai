@@ -8893,3 +8893,28 @@ shift left 201 of 720 angles above half load on the center roller.
 Adding the shift alone to the source produced none. This offline
 comparison used the archived job 400 meshes. The WEB dashboard showed
 13 New reports without replies and 43 credits. No upload was made.
+
+### Mount height and task reach
+
+On 2026-12-14 we checked whether the 36 mm lift preserved the nine
+original world endpoints for the −0.27 rad stroke. At the extended
+start the endpoint lies 585.256148 mm horizontally from the shoulder
+axis and 108.549436 mm below the original shoulder. The raised
+shoulder is 602.842681 mm from this point. The 600 mm chain cannot
+span the distance. Solving the right triangle for maximum lift gives
+23.644516 mm, below the 35.595883 mm required for clearance with
+unchanged commands. The two calculations impose different constraints.
+
+The position solver recovered the other eight endpoints within 1 µm.
+We independently translated the root transform and replayed forward
+kinematics at each returned solution. For each example attachment we
+projected its center onto world Y and subtracted the sum of its half
+lengths weighted by the absolute Y components of the tool frame axes.
+The lowest attachment height ranged from −37.256 to −12.928 mm among
+the eight recovered poses. These particular solutions fail the floor
+test at their endpoints. Other orientations and paths remain untested.
+
+The [roller 20 size control](pai-2-compression.md#does-uniform-scaling-account-for-the-remaining-roller-error)
+left 128 of 720 orientations above half load after fitting and removing
+translation and uniform scale. The WEB dashboard showed all 13 reports
+as New without replies and 43 credits. No new upload was made.

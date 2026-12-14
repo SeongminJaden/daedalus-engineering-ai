@@ -5922,3 +5922,23 @@ finite lift. The result sizes the vertical displacement of the complete
 rigid mount. Lengthening a link changes the kinematics and loads.
 Bracket strength, stiffness and mounting stability require a separate
 design assessment.
+
+#### Recover the original world endpoints after raising the mount
+
+To investigate the preceding 36 mm lift, add `--mount-lift-reach-m .036`
+to the nine-start `--travel-rad -.27` study. For each joint-range-valid
+stroke the solver retains the original world tool-origin endpoint,
+translates that target into the raised base frame and solves for all six
+joint angles. The original endpoint configuration seeds a damped
+least-squares position solve with joint limits and a 200-iteration cap.
+
+Eight of the nine endpoints recover within 1 µm, each in four iterations.
+The extended target lies **602.842681 mm** from the translated shoulder
+at (0, 186, 0) mm. The remaining joint-origin spans plus the terminal
+tool offset sum to **600 mm**. The triangle inequality therefore puts
+this target at least 2.842681 mm outside the reach sphere. The seeded
+solve has a 2.999945 mm verified residual after 200 iterations. Inspect
+`mount_lift_endpoint_reach.poses` for world targets, reached positions,
+joint angles and residuals. An unresolved target inside the sphere requires further analysis. The result covers tool-origin position only.
+Tool orientation, the path to each recovered pose, and floor clearance
+of the changed configurations require independent checks.

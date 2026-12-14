@@ -129,6 +129,9 @@ clear the plane by at least 1.60 mm across nine starting poses.
 Adding an illustrative tool and workpiece brings a workpiece corner
 30.60 mm below the plane. [Attachment sweep](docs/physical_ai/execution_log.md#attachment-clearance).
 [Geometry and assumptions](docs/physical_ai/execution_log.md#elbow-stroke-link-clearance).
+A 36 mm base lift clears the floor for unchanged commands, but puts one
+original endpoint 2.84 mm beyond the arm's maximum reach.
+[Mount height and task reach](docs/physical_ai/execution_log.md#mount-height-and-task-reach).
 
 [Project website](https://SeongminJaden.github.io/daedalus-engineering-ai/) · [한국어 소개](KR.md) · [Physical AI development plan](docs/physical_ai/README.md)
 

@@ -1325,3 +1325,43 @@ def test_full_stroke_lift_replays_rigid_translation_and_cannot_fix_angular_limit
     blocked=_floor_limited_prefix(arm,2,args[1],-2.,[],{},-10.,0.)["full_stroke_vertical_mount_lift"]
     assert not blocked["feasible"] and blocked["minimum_lift_m"] is None
     assert blocked["witness"]["criterion"]=="joint_travel"
+
+
+def test_mount_endpoint_reach_against_independently_translated_base_and_invalid_stroke():
+    import numpy as np
+    from core.assembly import forward_kinematics
+    from projects.manipulator.startup_torque import _mount_lift_reach,_joint_travel_check
+    arm=build_arm()
+    poses={"primary":[0,.5,-1,.2,.5,.3],"extended":[0]*6,"invalid":[0,0,-3.,0,0,0]}
+    travel=_joint_travel_check(arm.actuated_joints()[2],2,poses,-.27)
+    lifted=arm.model_copy(deep=True)
+    next(j for j in lifted.joints if j.parent is None).origin[1][3]+=.036
+    result=_mount_lift_reach(arm,2,poses,travel,.036)
+    assert result["outside_reach_bound_poses"]==["extended"] and not result["unresolved_poses"]
+    assert result["invalid_stroke_poses"]==["invalid"]
+    assert result["reach_bound_radius_m"]==pytest.approx(.600)
+    assert result["reach_bound_center_world_m"]==pytest.approx([0.,.186,0.])
+    assert result["poses"]["extended"]["reach_bound_excess_m"]==pytest.approx(.002842681,abs=1e-9)
+    assert not result["all_endpoints_recovered"] and result["largest_residual_m"]==pytest.approx(.0029999447)
+    for name in ("primary","extended"):
+        row=result["poses"][name]
+        actual=forward_kinematics(lifted,row["solution_angles_rad"]).tool_position()
+        assert actual==pytest.approx(row["achieved_world_m"])
+        assert np.linalg.norm(actual-row["target_world_m"])==pytest.approx(row["residual_m"])
+        assert row["within_joint_limits"]
+    zero=_mount_lift_reach(arm,2,{"primary":poses["primary"]},travel,0.)
+    assert zero["all_endpoints_recovered"] and zero["largest_residual_m"]==0
+
+
+def test_mount_reach_inside_sphere_with_inconclusive_ik_is_unresolved(monkeypatch):
+    import importlib
+    import numpy as np
+    from core.assembly.kinematics import IKResult
+    solver=importlib.import_module("projects.manipulator.startup_torque")
+    arm=build_arm()
+    poses={"bent":[0,.5,-1,.2,.5,.3]}
+    travel=solver._joint_travel_check(arm.actuated_joints()[2],2,poses,-.27)
+    monkeypatch.setattr(solver,"inverse_kinematics",lambda arm,target,q0,**kwargs: IKResult(np.array(q0),False,1,.036,[]))
+    result=solver._mount_lift_reach(arm,2,poses,travel,.036)
+    assert result["unresolved_poses"]==["bent"] and not result["outside_reach_bound_poses"]
+    assert result["poses"]["bent"]["target_distance_from_bound_center_m"]<result["reach_bound_radius_m"]
