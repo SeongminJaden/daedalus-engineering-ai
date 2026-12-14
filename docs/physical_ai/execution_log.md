@@ -8570,3 +8570,18 @@ checks and the model assumes constant joint output ratings.
 
 The WEB dashboard showed 13 New reports without replies and 43 credits.
 No new optimization job was submitted.
+
+### 2026-12-14 · Speed limits at a specified elbow acceleration range
+
+The 76 × 43 × 3.6 mm case with a 20.6 kg workpiece, 0.5 kg tool and
+190/135 N·m shoulder and elbow ratings required ±4 rad/s² across nine
+poses. The shared speed magnitude ceiling was 0.479443 rad/s for a
+66 N·m wrist pitch rating and 2.156861 rad/s for 69 N·m. The governing
+pose changed from extended to folded. A separate root search over
+the existing output rating calculation confirmed both ceilings. At
+0.0001 rad/s below and above each boundary, wrist pitch moved from
+positive rating margin to overload. The check assumes only the elbow
+moves and fixed joint output ratings.
+
+The refreshed WEB dashboard showed 13 New reports with no replies.
+The balance remained 43 credits and no new job was submitted.

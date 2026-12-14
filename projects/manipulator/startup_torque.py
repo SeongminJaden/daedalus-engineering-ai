@@ -42,7 +42,11 @@ def _speed_bound(square, *, lower):
 
 def _running_speed_interval(names, gravity, unit_velocity_load, ratings, reserve):
     caps = [Fraction(rating) * (1 - Fraction(reserve)) for rating in ratings]
-    interval = _rated_interval(names, gravity, unit_velocity_load, caps, "speed_squared", nonnegative=True, exact=True)
+    return _speed_magnitude_interval(names, gravity, unit_velocity_load, caps)
+
+
+def _speed_magnitude_interval(names, biases, slopes, caps):
+    interval = _rated_interval(names, biases, slopes, caps, "speed_squared", nonnegative=True, exact=True)
     for edge in ("minimum", "maximum"):
         square = interval.pop(edge + "_speed_squared")
         interval[edge + "_speed_magnitude_rad_s"] = _speed_bound(square, lower=edge == "minimum")
@@ -122,6 +126,31 @@ def _output_motion_rectangle(names, gravity, unit_velocity_load, column, speeds,
                 all_output_ratings_pass=None if ratings is None else all(row["passes"] for row in rows.values()))
 
 
+def _attach_witnesses(interval, witnesses):
+    for source, destination in (("lower_limiting_joints","lower_witnesses"),
+                                ("upper_limiting_joints","upper_witnesses"),
+                                ("constant_overloads","constant_overloads")):
+        interval[destination] = [witnesses[i] for i in interval.pop(source)]
+
+
+def _common_speed(rows, accelerations, requested_speeds, reserve):
+    witnesses, biases, slopes, caps = [], [], [], []
+    for alpha in sorted(set(accelerations)):
+        for pose, joint, gravity, velocity, inertia, cap in rows:
+            witnesses.append(dict(pose=pose, joint=joint, acceleration_rad_s2=float(alpha)))
+            biases.append(gravity + inertia*Fraction(alpha))
+            slopes.append(velocity)
+            caps.append(cap)
+    interval = _speed_magnitude_interval(range(len(witnesses)), biases, slopes, caps)
+    _attach_witnesses(interval,witnesses)
+    extrema = _motion_corners(requested_speeds, (0.,))
+    low, high = interval["minimum_speed_magnitude_rad_s"], interval["maximum_speed_magnitude_rad_s"]
+    interval.update(acceleration_range_rad_s2=list(accelerations), reserve_fraction=reserve,
+                    requested_range_passes=bool(interval["feasible"] and extrema[0][0] >= Fraction(low)**2
+                                                and (high is None or extrema[-1][0] <= Fraction(high)**2)))
+    return interval
+
+
 def _common_acceleration(rows, speeds, requested, reserve, *, include_speed):
     witnesses, biases, slopes, caps = [], [], [], []
     for square, _, signed_speeds in _motion_corners(speeds, (0.,)):
@@ -134,10 +163,7 @@ def _common_acceleration(rows, speeds, requested, reserve, *, include_speed):
             slopes.append(inertia)
             caps.append(cap)
     interval = _rated_interval(range(len(witnesses)), biases, slopes, caps, "rad_s2")
-    for source, destination in (("lower_limiting_joints","lower_witnesses"),
-                                ("upper_limiting_joints","upper_witnesses"),
-                                ("constant_overloads","constant_overloads")):
-        interval[destination] = [witnesses[i] for i in interval.pop(source)]
+    _attach_witnesses(interval,witnesses)
     lower, upper = interval["minimum_rad_s2"], interval["maximum_rad_s2"]
     interval.update(reserve_fraction=reserve,
                     requested_range_passes=bool(interval["feasible"] and (lower is None or lower <= requested[0])
@@ -544,6 +570,7 @@ def startup_torque(pose_rad, joint, acceleration_rad_s2, *, payload_kg=0., paylo
             result["common_startup_acceleration_interval"] = dict(startup, speed_rad_s=0.)
             moving = _common_acceleration(acceleration_rows, speed_span, span, rating_reserve, include_speed=True)
             result["common_motion_acceleration_interval"] = dict(moving, speed_range_rad_s=speed_span.tolist())
+            result["common_motion_speed_interval"] = _common_speed(acceleration_rows, span, speed_span, rating_reserve)
             intervals = {pose:rectangle["payload_interval"] for pose,rectangle in rectangles.items()}
             result["common_pose_payload_interval"] = _common_pose_capacity(intervals, payload_kg)
             result["common_pose_output_rating_sizing"] = _common_output_ratings(rectangles, names, ratings)

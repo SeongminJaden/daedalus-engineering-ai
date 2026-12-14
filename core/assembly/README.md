@@ -5563,3 +5563,22 @@ The other five specified ratings cover the requested rectangle.
 
 With `--limits-nm 10 190 135 15 69 15`, the common upper bound becomes
 4.062695 rad/s². The shoulder at full extension and zero speed governs.
+
+#### Set a shared elbow speed limit for a required acceleration range
+
+Read `candidate.common_motion_speed_interval` in the same nine-pose run
+with `--size-acceleration-range -4 4 --size-speed-range -2 1`. The
+reported speed magnitude interval covers every requested acceleration at
+each sampled pose. Since the velocity term depends on speed squared,
+either direction is admissible at a qualifying magnitude.
+
+| Wrist pitch rating | Allowable elbow speed magnitude | Governing pose at +4 rad/s² | Requested speeds −2 to +1 rad/s |
+| --- | ---: | --- | --- |
+| 66 N·m | 0 to 0.479443 rad/s | Extended | Fail |
+| 69 N·m | 0 to 2.156861 rad/s | Folded | Pass |
+
+For the second row change only the ratings to
+`--limits-nm 10 190 135 15 69 15`. Both rows are governed by wrist
+pitch. The torque model includes the two separate point loads and a
+1/11 rating reserve. The reported speeds are joint-output torque limits
+for the sampled configurations. Motor speed ratings require separate data.

@@ -840,3 +840,35 @@ def test_moving_elbow_nine_pose_acceleration_replays_both_bounds():
             direct = startup_torque(run["sampled_poses_rad"][pose],"j3_elbow",bound+delta,
                                     output_speed_rad_s=-2.,**kwargs)["candidate"]["output_motion"]
             assert direct["all_output_ratings_pass"] is passes
+
+
+def test_shared_speed_range_with_positive_floor_and_constant_overload():
+    from fractions import Fraction as F
+    from projects.manipulator.startup_torque import _common_speed
+    rows = [("a","one",F(10),F(-1),F(1),F(5))]
+    # At both acceleration extrema (-1,+1), |10-v²+alpha| <= 5 needs 6 <= v² <= 14.
+    span = _common_speed(rows,(-1.,1.),(-3.,-2.5),0.)
+    assert span["minimum_speed_magnitude_rad_s"] == pytest.approx(6**.5)
+    assert span["maximum_speed_magnitude_rad_s"] == pytest.approx(14**.5)
+    assert span["requested_range_passes"]
+    assert not _common_speed(rows,(-1.,1.),(-3.,3.),0.)["requested_range_passes"]
+    blocked = _common_speed(rows+[("b","two",F(7),F(0),F(0),F(5))],(-1.,1.),(0.,1.),0.)
+    assert not blocked["feasible"] and len(blocked["constant_overloads"]) == 2
+
+
+@pytest.mark.parametrize("wrist,ceiling,pose,passes", [(66.,.47944309833,"extended",False),(69.,2.15686142708,"folded",True)])
+def test_nine_pose_workpiece_speed_capacity(wrist,ceiling,pose,passes):
+    import math
+    kwargs = dict(payload_kg=20.6,payload_com_m=(.08,.04,.02),tool_mass_kg=.5,tool_com_m=(.051,0,0),
+                  section_overrides={"forearm":Section(.076,.043,.0036)},acceleration_range_rad_s2=(-4,4),
+                  rating_reserve=1/11,limits_nm=[10,190,135,15,wrist,15])
+    run = startup_torque([0,.5,-1,.2,.5,.3],"j3_elbow",4,speed_range_rad_s=(-2,1),
+                         additional_poses={"extended":[0]*6,"folded":[0,.7,-1.4,0,.7,0]},interior_samples=3,**kwargs)
+    interval = run["candidate"]["common_motion_speed_interval"]
+    assert interval["requested_range_passes"] is passes
+    speed = interval["maximum_speed_magnitude_rad_s"]
+    assert speed == pytest.approx(ceiling)
+    assert interval["upper_witnesses"] == [dict(pose=pose,joint="j5_wrist_pitch",acceleration_rad_s2=4.)]
+    for v,ok in ((speed,True),(math.nextafter(speed,math.inf),False)):
+        result = startup_torque(run["sampled_poses_rad"][pose],"j3_elbow",4,output_speed_rad_s=-v,**kwargs)
+        assert result["candidate"]["output_motion"]["all_output_ratings_pass"] is ok
