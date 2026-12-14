@@ -215,6 +215,12 @@ while keeping the other four axes at ±1 mrad gives a minimum modeled
 height of 5.070 mm across 36 moves.
 [Uniform and per-axis tracking limits](docs/physical_ai/execution_log.md#sizing-joint-tracking-limits).
 
+**Selective drive sizing.** Keeping five axes at ±1 mrad and limiting
+the shoulder to ±0.750 mrad clears all 36 moves in the rigid model.
+The lowest clearance exceeds the requirement by only 4.93 µm. The
+selector can also identify when tightening one drive cannot close
+the gap. [Single-axis trade-offs](docs/physical_ai/execution_log.md#selective-tracking-limits).
+
 [Project website](https://SeongminJaden.github.io/daedalus-engineering-ai/) · [한국어 소개](KR.md) · [Physical AI development plan](docs/physical_ai/README.md)
 
 ---

@@ -859,6 +859,41 @@ Run `python -m scripts.check_roller_transfer` to reproduce the
 Overlapping ranges can coexist with consistent paired changes, as
 at center 1 where the WEB share rises by 0.75 to 1.95 points.
 
+#### Isolating the reversal across centers 16, 17 and 18
+
+We kept the 157.5° command, nine angular errors, 27 phase triplets
+and unequal stiffnesses from the transfer study. Five rollers span
+the three overlapping placements. Each roller used either its source
+or WEB hull in every placement where it appeared. We evaluated all
+32 assignments. A match requires the same direction of change from
+source as the complete WEB export. An unchanged share counts as a miss.
+
+| Profiles taken from WEB | Matching directions out of 729 | Largest absolute difference from source (percentage points) |
+| --- | ---: | ---: |
+| 17 only | 214 | 0.259 |
+| 16 and 18 | 729 | 21.770 |
+| 15, 17 and 19 | 167 | 0.694 |
+| All five | 729 | 22.098 |
+
+All eight assignments matching every direction included both 16 and
+18. Those two alone reproduced the full response to within 0.669
+percentage points. At center 17 the load share fell even with roller
+17 held at its original profile. Its two neighbors account for the
+large drop in this contact model.
+
+Starting from the WEB export, restoring the two neighboring profiles
+reduced the worst difference from 22.098 to 0.694 percentage points.
+The best single restoration left 21.602 points. For the next export,
+compare the support profiles of rollers 16 and 18 before attributing
+the change to the center roller. These substitutions use archived
+planar hulls. They do not establish which optimizer operation changed
+the geometry.
+
+Run `python -m scripts.isolate_roller_reversal` to reproduce the
+[32 assignments](workcell-web-400-reversal.json). The signed minimum
+is the smallest paired change after orienting each difference along
+the full WEB change. Positive values indicate agreement throughout.
+
 #### Which roller profiles reproduce the high central load?
 
 We evaluated all eight combinations of source and WEB roller profiles

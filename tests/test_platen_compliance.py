@@ -424,3 +424,17 @@ def test_transfer_distinguishes_paired_growth_from_disjoint_ranges():
     assert transfer(source, source-.15, .1)["decreasing"]
     with pytest.raises(ValueError, match="finite paired"):
         transfer(source, source[:1], .32)
+
+
+def test_shared_roller_assignment_tracks_opposite_changes_in_neighboring_windows():
+    from scripts.isolate_roller_reversal import compare, subsets
+
+    local = {window: {chosen: np.array([.4 + sign*.1*(2 in chosen)]) for chosen in subsets(window)}
+             for window, sign in [((1, 2, 3), 1), ((2, 3, 4), -1)]}
+    rows = compare(local, (1, 2, 3, 4))
+    assert len(rows) == 16
+    for row in rows:
+        present = 2 in row["web_ids"]
+        assert row["matching_signs"] == (2 if present else 0)
+        assert row["worst_source_difference"] == pytest.approx(.1 if present else 0.)
+        assert row["worst_share_error"] == pytest.approx(0. if present else .1)

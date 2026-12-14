@@ -9472,3 +9472,37 @@ kept the center-16 diagnostic fixed. Three of 21 other placements
 retained the same threshold separation and seven showed disjoint
 ranges in the opposite direction. The dashboard showed 13 New reports
 without replies and 43 credits. No new job or report was submitted.
+
+### Selective tracking limits
+
+On 2026-12-14 we kept the 86 × 48 × 4.5 mm design, the 5 mm floor
+requirement and 200 intervals per move. Each axis starts with ±1 mrad.
+The [selective solver](../../core/assembly/README.md#tighten-a-selected-drives-tracking-specification)
+scales only the named axes. The table gives the limiting magnitudes
+on the primary-to-extended move. Values are rounded for comparison.
+
+| Adjustable axes | Supported magnitude per adjustable axis (mrad) |
+| --- | ---: |
+| Shoulder | 0.757108 |
+| Elbow | 0.663382 |
+| Wrist roll | 0.490939 |
+| Wrist pitch | 0.327216 |
+| Shoulder and elbow | 0.858912 |
+
+Across all 63 nonempty subsets, 60 admitted a solution. Base yaw,
+tool roll and their combination each left too much fixed height loss.
+After subtracting fixed-joint losses, inversion of the remaining chord
+sum agreed with all 60 computed factors to within 1e-12.
+
+With only the shoulder tightened to ±0.750 mrad, 36 of 36 moves met
+the conservative bound. The lowest height was 5.004928 mm. At ±0.757
+mrad the minimum fell to 5.000075 mm. At ±0.758 mrad one move became
+inconclusive. The margin is small compared with the preceding
+two-axis example (70.32 µm). These are rigid-model limits before
+manufacturing, compliance or measured drive performance.
+
+WEB job 400 [profile substitutions](pai-2-compression.md#isolating-the-reversal-across-centers-16-17-and-18)
+isolated rollers 16 and 18 in the three-placement reversal. Restoring
+their original profiles reduced the maximum share difference from
+22.098 to 0.694 percentage points in the model. The dashboard showed
+13 New reports without replies and 43 credits. No job or report was added.

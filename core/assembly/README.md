@@ -6586,3 +6586,28 @@ pass returns 1, including when all specified errors are zero. An
 unassessed move, nominal sampled violation, or insufficient nominal
 continuous bound supplies no supported scale. Stock qualification
 continues to use the originally requested errors.
+
+#### Tighten a selected drive's tracking specification
+
+For the same primary-to-extended move at 200 intervals, start with
+±1 mrad on each axis and append `--scale-layout-tracking-joints j2_shoulder`.
+The other five specifications remain at ±1 mrad. Their combined
+height-loss allowance is 1.189987 mm, leaving 0.524901 mm for the
+shoulder. The largest modeled shoulder scale is **0.7571083101569178**.
+Replaying the resulting limits with the following argument selects the
+86 × 48 × 4.5 mm stock at a lower height of exactly 5.000000 mm,
+with zero additional headroom.
+
+```sh
+--layout-tracking-error-rad .001 .0007571083101569179 .001 .001 .001 .001
+```
+
+Selecting only `j6_tool_roll` gives `fixed_allowance_exceeds_budget`.
+Even with zero roll error, the other five allowances yield a lower
+height of 4.940236 mm, 0.059764 mm below the requirement. This result
+limits what the conservative calculation supports. To size two drives
+together, use `--scale-layout-tracking-joints j2_shoulder j3_elbow`.
+The solver preserves the ratio of their requested tolerances. The original stock
+verdict continues to use all six full errors. The sizing report records
+the fixed and adjustable joints, the fixed-only lower height, the
+limiting segments and, when feasible, six explicit replay values.

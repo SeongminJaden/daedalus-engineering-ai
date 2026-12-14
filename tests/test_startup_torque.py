@@ -1959,3 +1959,29 @@ def test_tracking_scale_limiting_segment_and_next_larger_factor():
     rows["shoulder"]["max_abs_error_rad"]=0.
     report["tracking_status"]="bounded_clear"
     assert _tracking_scale_sizing(report)["maximum_scale"]==1.
+
+
+def test_selective_tracking_sizing_retains_fixed_errors_and_distinguishes_fixed_loss():
+    from projects.manipulator.endpoint_floor_ik import _tracking_scale_sizing
+    import math
+    rows={name:dict(max_abs_error_rad=error,radius_bound_m=1.,vertical_projection_bound=1.)
+          for name,error in zip(("shoulder","elbow","wrist"),(.012,.024,.002))}
+    segment=dict(start="a",end="b",intervals=20,continuous_bound=dict(status="bounded_clear",lower_height_m=.016))
+    report=dict(segments=[segment],required_height_m=.005,continuous_status="bounded_clear",
+                tracking_status="inconclusive",tracking_allowance=dict(by_joint=rows))
+    r=_tracking_scale_sizing(report,["shoulder","elbow"])
+    assert r["fixed_joints"]==["wrist"] and r["scaled_max_abs_errors_rad"]["wrist"]==.002
+    errors=r["scaled_max_abs_errors_rad"]
+    assert errors["elbow"]==2*errors["shoulder"] and r["status"]=="limited"
+    assert r["fixed_height_loss_bound_m"]==pytest.approx(2*math.sin(.001))
+    assert sum(2*math.sin(e/2) for e in errors.values())<=.011
+    assert r["replay_lower_height_m"]>=.005
+    blocked=_tracking_scale_sizing(report,["shoulder"])
+    assert blocked["status"]=="fixed_allowance_exceeds_budget" and blocked["maximum_scale"] is None
+    assert blocked["fixed_only_headroom_m"]<0
+    report["continuous_status"]=segment["continuous_bound"]["status"]="unassessed"
+    assert _tracking_scale_sizing(report,["elbow"])["maximum_scale"] is None
+    report["continuous_status"]=segment["continuous_bound"]["status"]="bounded_clear"
+    rows["shoulder"]["max_abs_error_rad"]=rows["elbow"]["max_abs_error_rad"]=0.
+    report["tracking_status"]="bounded_clear"
+    assert _tracking_scale_sizing(report,["shoulder"])["maximum_scale"]==1.

@@ -1,0 +1,475 @@
+{
+  "job": 400,
+  "degrees": 157.5,
+  "centers": [
+    16,
+    17,
+    18
+  ],
+  "pairs_per_center": 243,
+  "assignments": [
+    {
+      "web_ids": [],
+      "signed_minimum_by_center": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "matching_signs": 0,
+      "worst_source_difference": 0.0,
+      "worst_share_error": 0.220976531508203
+    },
+    {
+      "web_ids": [
+        15
+      ],
+      "signed_minimum_by_center": [
+        -0.005948341827896497,
+        -0.0,
+        0.0
+      ],
+      "matching_signs": 0,
+      "worst_source_difference": 0.005948341827896497,
+      "worst_share_error": 0.220976531508203
+    },
+    {
+      "web_ids": [
+        16
+      ],
+      "signed_minimum_by_center": [
+        0.19814334364520164,
+        0.09045402158679589,
+        0.0
+      ],
+      "matching_signs": 486,
+      "worst_source_difference": 0.21770401109406023,
+      "worst_share_error": 0.220976531508203
+    },
+    {
+      "web_ids": [
+        17
+      ],
+      "signed_minimum_by_center": [
+        -0.0011803879355205549,
+        -0.0021599229707802148,
+        -0.0011980281905284995
+      ],
+      "matching_signs": 214,
+      "worst_source_difference": 0.002585971599953607,
+      "worst_share_error": 0.2203498294827807
+    },
+    {
+      "web_ids": [
+        18
+      ],
+      "signed_minimum_by_center": [
+        0.0,
+        0.09025959067915712,
+        0.1957186019526948
+      ],
+      "matching_signs": 486,
+      "worst_source_difference": 0.21520414566793994,
+      "worst_share_error": 0.2160237934622195
+    },
+    {
+      "web_ids": [
+        19
+      ],
+      "signed_minimum_by_center": [
+        0.0,
+        -0.0,
+        -0.0032461853920641714
+      ],
+      "matching_signs": 100,
+      "worst_source_difference": 0.005931194688223229,
+      "worst_share_error": 0.21767288145651612
+    },
+    {
+      "web_ids": [
+        15,
+        16
+      ],
+      "signed_minimum_by_center": [
+        0.1927145056785668,
+        0.09045402158679589,
+        0.0
+      ],
+      "matching_signs": 486,
+      "worst_source_difference": 0.2153727904631449,
+      "worst_share_error": 0.220976531508203
+    },
+    {
+      "web_ids": [
+        15,
+        17
+      ],
+      "signed_minimum_by_center": [
+        -0.006943027566286064,
+        -0.0021599229707802148,
+        -0.0011980281905284995
+      ],
+      "matching_signs": 143,
+      "worst_source_difference": 0.006943027566286064,
+      "worst_share_error": 0.2203498294827807
+    },
+    {
+      "web_ids": [
+        15,
+        18
+      ],
+      "signed_minimum_by_center": [
+        -0.005948341827896497,
+        0.09025959067915712,
+        0.1957186019526948
+      ],
+      "matching_signs": 486,
+      "worst_source_difference": 0.21520414566793994,
+      "worst_share_error": 0.21835024107391277
+    },
+    {
+      "web_ids": [
+        15,
+        19
+      ],
+      "signed_minimum_by_center": [
+        -0.005948341827896497,
+        -0.0,
+        -0.0032461853920641714
+      ],
+      "matching_signs": 100,
+      "worst_source_difference": 0.005948341827896497,
+      "worst_share_error": 0.21835024107391277
+    },
+    {
+      "web_ids": [
+        16,
+        17
+      ],
+      "signed_minimum_by_center": [
+        0.1970746175111473,
+        0.09109894921599637,
+        -0.0011980281905284995
+      ],
+      "matching_signs": 557,
+      "worst_source_difference": 0.21833861948654032,
+      "worst_share_error": 0.2203498294827807
+    },
+    {
+      "web_ids": [
+        16,
+        18
+      ],
+      "signed_minimum_by_center": [
+        0.19814334364520164,
+        0.19700210941675905,
+        0.1957186019526948
+      ],
+      "matching_signs": 729,
+      "worst_source_difference": 0.21770401109406023,
+      "worst_share_error": 0.00668706375292083
+    },
+    {
+      "web_ids": [
+        16,
+        19
+      ],
+      "signed_minimum_by_center": [
+        0.19814334364520164,
+        0.09045402158679589,
+        -0.0032461853920641714
+      ],
+      "matching_signs": 586,
+      "worst_source_difference": 0.21770401109406023,
+      "worst_share_error": 0.21581045294638296
+    },
+    {
+      "web_ids": [
+        17,
+        18
+      ],
+      "signed_minimum_by_center": [
+        -0.0011803879355205549,
+        0.0881773022932002,
+        0.19473860504620438
+      ],
+      "matching_signs": 557,
+      "worst_source_difference": 0.21583421105060874,
+      "worst_share_error": 0.2153970914367943
+    },
+    {
+      "web_ids": [
+        17,
+        19
+      ],
+      "signed_minimum_by_center": [
+        -0.0011803879355205549,
+        -0.0021599229707802148,
+        -0.00418790964871979
+      ],
+      "matching_signs": 238,
+      "worst_source_difference": 0.006842024919054002,
+      "worst_share_error": 0.21659853093915804
+    },
+    {
+      "web_ids": [
+        18,
+        19
+      ],
+      "signed_minimum_by_center": [
+        0.0,
+        0.09025959067915712,
+        0.1931516943510368
+      ],
+      "matching_signs": 486,
+      "worst_source_difference": 0.22033839941190403,
+      "worst_share_error": 0.2160237934622195
+    },
+    {
+      "web_ids": [
+        15,
+        16,
+        17
+      ],
+      "signed_minimum_by_center": [
+        0.19188953536940745,
+        0.09109894921599637,
+        -0.0011980281905284995
+      ],
+      "matching_signs": 557,
+      "worst_source_difference": 0.2160237934622195,
+      "worst_share_error": 0.2203498294827807
+    },
+    {
+      "web_ids": [
+        15,
+        16,
+        18
+      ],
+      "signed_minimum_by_center": [
+        0.1927145056785668,
+        0.19700210941675905,
+        0.1957186019526948
+      ],
+      "matching_signs": 729,
+      "worst_source_difference": 0.21659497610504658,
+      "worst_share_error": 0.006551645730996258
+    },
+    {
+      "web_ids": [
+        15,
+        16,
+        19
+      ],
+      "signed_minimum_by_center": [
+        0.1927145056785668,
+        0.09045402158679589,
+        -0.0032461853920641714
+      ],
+      "matching_signs": 586,
+      "worst_source_difference": 0.2153727904631449,
+      "worst_share_error": 0.21581045294638296
+    },
+    {
+      "web_ids": [
+        15,
+        17,
+        18
+      ],
+      "signed_minimum_by_center": [
+        -0.006943027566286064,
+        0.0881773022932002,
+        0.19473860504620438
+      ],
+      "matching_signs": 486,
+      "worst_source_difference": 0.21583421105060874,
+      "worst_share_error": 0.2177110649100933
+    },
+    {
+      "web_ids": [
+        15,
+        17,
+        19
+      ],
+      "signed_minimum_by_center": [
+        -0.006943027566286064,
+        -0.0021599229707802148,
+        -0.00418790964871979
+      ],
+      "matching_signs": 167,
+      "worst_source_difference": 0.006943027566286064,
+      "worst_share_error": 0.2177110649100933
+    },
+    {
+      "web_ids": [
+        15,
+        18,
+        19
+      ],
+      "signed_minimum_by_center": [
+        -0.005948341827896497,
+        0.09025959067915712,
+        0.1931516943510368
+      ],
+      "matching_signs": 486,
+      "worst_source_difference": 0.22033839941190403,
+      "worst_share_error": 0.21835024107391277
+    },
+    {
+      "web_ids": [
+        16,
+        17,
+        18
+      ],
+      "signed_minimum_by_center": [
+        0.1970746175111473,
+        0.19585793678084717,
+        0.19473860504620438
+      ],
+      "matching_signs": 729,
+      "worst_source_difference": 0.21833861948654032,
+      "worst_share_error": 0.0056918053463376195
+    },
+    {
+      "web_ids": [
+        16,
+        17,
+        19
+      ],
+      "signed_minimum_by_center": [
+        0.1970746175111473,
+        0.09109894921599637,
+        -0.00418790964871979
+      ],
+      "matching_signs": 581,
+      "worst_source_difference": 0.21833861948654032,
+      "worst_share_error": 0.21521173225593476
+    },
+    {
+      "web_ids": [
+        16,
+        18,
+        19
+      ],
+      "signed_minimum_by_center": [
+        0.19814334364520164,
+        0.19700210941675905,
+        0.1931516943510368
+      ],
+      "matching_signs": 729,
+      "worst_source_difference": 0.22033839941190403,
+      "worst_share_error": 0.00668706375292083
+    },
+    {
+      "web_ids": [
+        17,
+        18,
+        19
+      ],
+      "signed_minimum_by_center": [
+        -0.0011803879355205549,
+        0.0881773022932002,
+        0.19211552589140074
+      ],
+      "matching_signs": 557,
+      "worst_source_difference": 0.220976531508203,
+      "worst_share_error": 0.2153970914367943
+    },
+    {
+      "web_ids": [
+        15,
+        16,
+        17,
+        18
+      ],
+      "signed_minimum_by_center": [
+        0.19188953536940745,
+        0.19585793678084717,
+        0.19473860504620438
+      ],
+      "matching_signs": 729,
+      "worst_source_difference": 0.21767288145651612,
+      "worst_share_error": 0.005641756215112759
+    },
+    {
+      "web_ids": [
+        15,
+        16,
+        17,
+        19
+      ],
+      "signed_minimum_by_center": [
+        0.19188953536940745,
+        0.09109894921599637,
+        -0.00418790964871979
+      ],
+      "matching_signs": 581,
+      "worst_source_difference": 0.2160237934622195,
+      "worst_share_error": 0.21521173225593476
+    },
+    {
+      "web_ids": [
+        15,
+        16,
+        18,
+        19
+      ],
+      "signed_minimum_by_center": [
+        0.1927145056785668,
+        0.19700210941675905,
+        0.1931516943510368
+      ],
+      "matching_signs": 729,
+      "worst_source_difference": 0.22033839941190403,
+      "worst_share_error": 0.0026205331806055804
+    },
+    {
+      "web_ids": [
+        15,
+        17,
+        18,
+        19
+      ],
+      "signed_minimum_by_center": [
+        -0.006943027566286064,
+        0.0881773022932002,
+        0.19211552589140074
+      ],
+      "matching_signs": 486,
+      "worst_source_difference": 0.220976531508203,
+      "worst_share_error": 0.2177110649100933
+    },
+    {
+      "web_ids": [
+        16,
+        17,
+        18,
+        19
+      ],
+      "signed_minimum_by_center": [
+        0.1970746175111473,
+        0.19585793678084717,
+        0.19211552589140074
+      ],
+      "matching_signs": 729,
+      "worst_source_difference": 0.220976531508203,
+      "worst_share_error": 0.0056918053463376195
+    },
+    {
+      "web_ids": [
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "signed_minimum_by_center": [
+        0.19188953536940745,
+        0.19585793678084717,
+        0.19211552589140074
+      ],
+      "matching_signs": 729,
+      "worst_source_difference": 0.220976531508203,
+      "worst_share_error": 0.0
+    }
+  ]
+}

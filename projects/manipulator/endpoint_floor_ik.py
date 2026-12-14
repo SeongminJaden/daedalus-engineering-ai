@@ -69,7 +69,7 @@ def _tracking_lower(nominal,loss):
     return math.nextafter(nominal-loss-64*math.ulp(1.)*loss,-math.inf) if loss else nominal
 
 
-def _tracking_scale_sizing(report):
+def _tracking_scale_sizing(report,adjustable=None):
     from .backlash_sweep import _greatest_accepted
 
     segments = report["segments"]
@@ -77,11 +77,13 @@ def _tracking_scale_sizing(report):
     def location(row):
         return {key:row[key] for key in ("start","end","intervals")}
 
+    rows = report["tracking_allowance"]["by_joint"]
+    adjustable = list(rows) if adjustable is None else list(adjustable)
+    info = dict(adjustable_joints=adjustable,fixed_joints=[name for name in rows if name not in adjustable])
     if report["continuous_status"]!="bounded_clear":
-        return dict(status=report["continuous_status"],maximum_scale=None,
+        return dict(info,status=report["continuous_status"],maximum_scale=None,
                     blocking_segments=[dict(location(r),status=r["continuous_bound"]["status"])
                         for r in segments if r["continuous_bound"]["status"]!="bounded_clear"])
-    rows = report["tracking_allowance"]["by_joint"]
     nominal = min(r["continuous_bound"]["lower_height_m"] for r in segments)
     witnesses = [location(r) for r in segments if r["continuous_bound"]["lower_height_m"]==nominal]
 
@@ -89,20 +91,27 @@ def _tracking_scale_sizing(report):
         # Round each requested scaled specification outward for a safe forward replay.
         errors,losses = {},[]
         for name,row in rows.items():
-            exact = Fraction(row["max_abs_error_rad"])*Fraction(scale)
-            rounded = float(exact)
-            error = math.nextafter(rounded,math.inf) if rounded<exact else rounded
+            error = row["max_abs_error_rad"]
+            if name in adjustable:
+                exact = Fraction(error)*Fraction(scale)
+                rounded = float(exact)
+                error = math.nextafter(rounded,math.inf) if rounded<exact else rounded
             errors[name] = error
             losses.append(_tracking_chord(row["radius_bound_m"],error,row["vertical_projection_bound"]))
         loss = math.fsum(losses)
         return errors,loss,_tracking_lower(nominal,loss)
 
+    _,fixed_loss,fixed_lower = evaluate(0.)
+    info.update(fixed_height_loss_bound_m=fixed_loss,fixed_only_lower_height_m=fixed_lower,
+                fixed_only_headroom_m=fixed_lower-threshold,minimum_nominal_segments=witnesses)
+    if fixed_lower<threshold:
+        return dict(info,status="fixed_allowance_exceeds_budget",maximum_scale=None)
     scale = (1. if report["tracking_status"]=="bounded_clear" else
              _greatest_accepted(1.,lambda s:evaluate(s)[2]>=threshold))
     errors,loss,lower = evaluate(scale)
-    return dict(status="full_request" if scale==1. else "limited",maximum_scale=scale,
+    return dict(info,status="full_request" if scale==1. else "limited",maximum_scale=scale,
                 scaled_max_abs_errors_rad=errors,total_height_loss_bound_m=loss,
-                replay_lower_height_m=lower,replay_headroom_m=lower-threshold,minimum_nominal_segments=witnesses)
+                replay_lower_height_m=lower,replay_headroom_m=lower-threshold)
 
 
 def _tracking_height_loss(arm,groups,errors):
@@ -136,7 +145,7 @@ def _tracking_height_loss(arm,groups,errors):
     return dict(by_joint=rows,total_height_loss_bound_m=math.fsum(r["height_loss_bound_m"] for r in rows.values()))
 
 
-def sampled_segment_floor(arm,layout,segments,link_corners,attachment_corners,lift_m,threshold,*,continuous=False,tracking_errors=None,size_tracking_scale=False):
+def sampled_segment_floor(arm,layout,segments,link_corners,attachment_corners,lift_m,threshold,*,continuous=False,tracking_errors=None,size_tracking_scale=False,scale_joints=None):
     """Evaluate a finite joint-linear grid between the accepted endpoint IK solutions."""
     groups = _floor_groups(link_corners,attachment_corners)
     up = -gravity_vector(1.)
@@ -198,8 +207,8 @@ def sampled_segment_floor(arm,layout,segments,link_corners,attachment_corners,li
                                           if key in statuses)
     if tracking is not None:
         report["tracking_allowance"] = tracking
-        if size_tracking_scale:
-            report["tracking_scale_sizing"] = _tracking_scale_sizing(report)
+        if size_tracking_scale or scale_joints is not None:
+            report["tracking_scale_sizing"] = _tracking_scale_sizing(report,scale_joints)
     return report
 
 
