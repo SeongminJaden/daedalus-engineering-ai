@@ -598,3 +598,55 @@ def test_fastener_fit_individual_diameter_requirement_exact_fit_and_ordered_patt
             _fastener_fit(holes,dict(spec,**patch))
     with pytest.raises(ValueError,match="requires static loads"):
         drive_mount_gravity([],{}, {},fastener_fit=spec)
+
+
+def test_fastener_rotation_checks_interior_antipodal_extremum_and_full_turns():
+    from projects.manipulator.drive_mount_gravity import _fastener_fit
+    holes=[dict(center_yz_m=[.001,0],diameter_m=.006)]
+    spec=dict(shank_diameter_m=.001,plate_min_diameter_m=.0029,flange_min_diameter_m=.0029,
+              plate_position_tolerance_yz_m=[0,0],flange_position_tolerance_yz_m=[0,0],
+              flange_centers_yz_m=[[.001,0]])
+    lo,hi=2.,4.
+    def fit(interval,**overrides):
+        return _fastener_fit(holes,dict(spec,flange_rotation_range_rad=interval,**overrides))
+    assert all(fit([a,a])["passes"] for a in (lo,hi))
+    for interval in ([lo,hi],[lo,hi+8*math.pi]):
+        fit_result=fit(interval)
+        worst=fit_result["holes"][0]["worst_case"]
+        assert not fit_result["passes"]
+        assert worst["flange_rotation_rad"]==pytest.approx(math.pi)
+        assert worst["separation_m"]==pytest.approx(.002)
+    tangent=fit([lo,hi],plate_min_diameter_m=.003,flange_min_diameter_m=.003)
+    assert tangent["passes"] and tangent["minimum_radial_headroom_m"]==0
+    assert fit([math.pi,math.pi],plate_min_diameter_m=.003,flange_min_diameter_m=.003)["passes"]
+    for interval in ([1,0],[0,float("nan")],[0],None):
+        with pytest.raises(ValueError,match="ordered finite angles"):
+            fit(interval)
+
+
+def test_fastener_rotation_keeps_box_errors_fixed_in_tool_coordinates():
+    from itertools import product
+    from projects.manipulator.drive_mount_gravity import _fastener_fit
+    p=(.003,.002)
+    f=(.011,.004)
+    pe=(.0004,.00005)
+    fe=(.0001,.0007)
+    spec=dict(shank_diameter_m=.001,plate_min_diameter_m=.02,flange_min_diameter_m=.02,
+              plate_position_tolerance_yz_m=pe,flange_position_tolerance_yz_m=fe,
+              flange_centers_yz_m=[f],flange_rotation_range_rad=[1.8,4.3])
+    holes=[dict(center_yz_m=p,diameter_m=.02)]
+    worst=_fastener_fit(holes,spec)["holes"][0]["worst_case"]
+    # Replay the continuous solution against independent sampled corners.
+    samples=[]
+    for i in range(401):
+        angle=1.8+2.5*i/400
+        c,s=math.cos(angle),math.sin(angle)
+        y,z=c*f[0]-s*f[1],s*f[0]+c*f[1]
+        for a,b in product((-1,1),repeat=2):
+            samples.append(math.hypot(p[0]-y+a*(pe[0]+fe[0]),p[1]-z+b*(pe[1]+fe[1])))
+    assert max(samples)<=worst["separation_m"]+1e-16
+    assert worst["separation_m"]-max(samples)<3e-8
+    assert math.dist(worst["flange_center_yz_m"],worst["plate_center_yz_m"])==pytest.approx(worst["separation_m"])
+    fixed=dict(spec,flange_rotation_range_rad=[0,0])
+    original={k:v for k,v in spec.items() if k!="flange_rotation_range_rad"}
+    assert _fastener_fit(holes,fixed)["minimum_radial_headroom_m"]==_fastener_fit(holes,original)["minimum_radial_headroom_m"]

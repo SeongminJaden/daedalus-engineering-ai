@@ -8326,3 +8326,26 @@ can center independently in parallel, circular, through bores. Threading,
 part flotation, coupled installation motion, angular error and joint strength
 are outside this calculation. Flange wall margin is reported by the separate
 `--check-fixture-flange` option.
+
+#### Relative rotation of the flange hole pattern
+
+Add `"flange_rotation_range_rad": [-0.0017453292519943296, 0.0017453292519943296]`
+to the paired-bore JSON above and repeat the command. This allows ±0.1° about
+tool +X through Y = Z = 0. Positive rotation carries +Y toward +Z. The
+plate is fixed. Both sets of YZ placement errors are independent rectangular
+bounds expressed in the fixed tool frame **after** the nominal flange centers
+rotate. A hole-location tolerance defined in a rotating flange frame needs
+conversion to a suitable fixed-frame bound.
+
+With the four 3 mm bores, 2.8 mm shanks and 0.050 mm half widths on both
+parts, the greatest separation rises to 0.171115 mm. The offset margin is
+**+0.028885 mm**. Widen the angular interval to ±0.2°
+(±0.003490658503988659 radians) and separation reaches 0.200915 mm, exceeding
+the allowance by **0.000915 mm**. Each hole reports its governing angle and
+the corresponding centers. Different fasteners can govern at different angles.
+
+For each of the four relative translation corners the angular maximum occurs
+at an interval endpoint or where the rotating center lies opposite the
+translation-adjusted plate center. The calculation checks all three cases
+when applicable. The nominal-center reference remains the unrotated,
+unperturbed pattern, even when zero lies outside the requested interval.

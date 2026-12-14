@@ -296,16 +296,53 @@ def _flange_projection(section, holes, tolerance, oversize,outer_radius=None,inn
                 passes=all(row["worst_case"]["passes"] for row in records),governing=governing)
 
 
+def _rotation_fit_witnesses(p,f,pe,fe,angles):
+    """Extrema of ||u - R(theta)f|| over four relative error corners."""
+    lo,hi = angles
+    for sy in (-1,1):
+        for sz in (-1,1):
+            signs = [sy,sz]
+            plate = [v+s*t for v,s,t in zip(p,signs,pe)]
+            flange_error = [-s*t for s,t in zip(signs,fe)]
+            u = [a-b for a,b in zip(plate,flange_error)]
+            for angle in dict.fromkeys((lo,hi)):
+                # Keep an exact zero-angle evaluation for parity with fixed bores.
+                # Normalize the half-angle pair algebraically. Rounded trig
+                # values must not stretch the bore radius at a tangent angle.
+                hc = Fraction.from_float(math.cos(angle/2))
+                hs = Fraction.from_float(math.sin(angle/2))
+                unit = hc*hc+hs*hs
+                c,sn = (hc*hc-hs*hs)/unit,2*hc*hs/unit
+                y,z = f
+                rotated = [c*y-sn*z,sn*y+c*z]
+                yield angle,plate,[a+b for a,b in zip(rotated,flange_error)],None
+            if not any(u) or not any(f) or lo==hi:
+                continue
+            # The farthest rotating point lies on the ray opposite u. Find the
+            # first occurrence relative to lo without enumerating revolutions.
+            phase = math.atan2(-float(u[1]),-float(u[0]))-math.atan2(float(f[1]),float(f[0]))
+            start_phase = math.atan2(math.sin(lo),math.cos(lo))
+            advance = (phase-start_phase)%math.tau
+            if advance<=hi-lo:
+                u_length = math.hypot(*u)
+                f_length = math.hypot(*f)
+                rotated = [Fraction.from_float(-float(a)/u_length*f_length) for a in u]
+                yield min(hi,lo+advance),plate,[a+b for a,b in zip(rotated,flange_error)],(sum(a*a for a in u),sum(a*a for a in f))
+
+
 def _fastener_fit(plate_holes, spec):
     """Common perpendicular shank axis in two fixed parallel circular bores."""
     keys = {"shank_diameter_m","plate_min_diameter_m","flange_min_diameter_m",
             "plate_position_tolerance_yz_m","flange_position_tolerance_yz_m","flange_centers_yz_m"}
-    if not isinstance(spec,dict) or set(spec)!=keys:
+    if not isinstance(spec,dict) or not keys<=spec.keys() or spec.keys()-keys-{"flange_rotation_range_rad"}:
         raise ValueError("Fastener fit requires shank and minimum bore diameters, both position tolerances and ordered flange centers")
     def numeric(v):
         return type(v) in (int,float) and math.isfinite(v)
     def pair(v):
         return isinstance(v,(list,tuple)) and len(v)==2 and all(numeric(n) for n in v)
+    angles = spec.get("flange_rotation_range_rad",[0,0])
+    if not pair(angles) or angles[0]>angles[1]:
+        raise ValueError("Flange rotation range requires two ordered finite angles in radians")
     ds = [spec[key] for key in ("shank_diameter_m","plate_min_diameter_m","flange_min_diameter_m")]
     if any(not numeric(v) or v<=0 for v in ds):
         raise ValueError("Shank and minimum bore diameters must be positive and finite")
@@ -322,7 +359,7 @@ def _fastener_fit(plate_holes, spec):
     pe,fe = [[Fraction(str(v)) for v in error] for error in errors]
     rp,rf = (plate-shank)/2,(flange-shank)/2
     allowance = rp+rf
-    def evaluate(p,f):
+    def evaluate(p,f,opposed_norms=None):
         squared = sum((a-b)**2 for a,b in zip(p,f))
         separation = math.hypot(*(float(a-b) for a,b in zip(p,f)))
         passes = min(rp,rf)>=0 and squared<=allowance**2
@@ -332,6 +369,16 @@ def _fastener_fit(plate_holes, spec):
             offset_margin = float((allowance**2-squared)/denominator) if denominator else -separation
         else:
             offset_margin = float(allowance)-separation
+        if opposed_norms:
+            # Maximum is sqrt(A)+sqrt(B). Its comparison with the allowance
+            # uses two exact squarings, even when the witness center is rounded.
+            a,b = opposed_norms
+            remainder = allowance**2-a-b
+            exact_difference = remainder**2-4*a*b
+            passes = min(rp,rf)>=0 and remainder>=0 and exact_difference>=0
+            offset_margin = float(allowance)-separation
+            if remainder>=0 and exact_difference==0 and allowance>=0:
+                offset_margin = 0.
         center = None
         if passes:
             center = [float((rf*a+rp*b)/allowance) for a,b in zip(p,f)] if allowance else list(map(float,p))
@@ -345,6 +392,15 @@ def _fastener_fit(plate_holes, spec):
         f = [Fraction(str(v)) for v in location]
         sign = [1 if a>=b else -1 for a,b in zip(p,f)]
         worst = evaluate([a+s*t for a,s,t in zip(p,sign,pe)],[a-s*t for a,s,t in zip(f,sign,fe)])
+        if "flange_rotation_range_rad" in spec:
+            if angles[0]==angles[1]==0:
+                worst["flange_rotation_rad"] = 0.
+            else:
+                witnesses = []
+                for angle,plate_center,flange_center,norms in _rotation_fit_witnesses(p,f,pe,fe,angles):
+                    witness = evaluate(plate_center,flange_center,norms)
+                    witnesses.append(dict(witness,flange_rotation_rad=angle))
+                worst = min(witnesses,key=lambda row:(row["passes"],row["offset_margin_m"]))
         records.append(dict(hole_index=index,nominal_centers=evaluate(p,f),worst_case=worst))
     minimum = min(row["worst_case"]["radial_headroom_m"] for row in records)
     return dict(inputs=spec,plate_shank_radial_allowance_m=float(rp),flange_shank_radial_allowance_m=float(rf),

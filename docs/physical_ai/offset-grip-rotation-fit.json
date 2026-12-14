@@ -1,0 +1,69 @@
+{
+  "shank_mm": 2.5,
+  "rows": [
+    {
+      "layout": "drilled",
+      "minimum_bore_mm": 2.95,
+      "position_mm": 0.1,
+      "rotation_half_width_deg": 0.5611903709393274,
+      "margin_at_zero_mm": 0.08357864376269068,
+      "margin_at_point_one_deg_mm": 0.06874759475047632
+    },
+    {
+      "layout": "drilled",
+      "minimum_bore_mm": 2.95,
+      "position_mm": 0.15,
+      "rotation_half_width_deg": 0.0868100995696405,
+      "margin_at_zero_mm": 0.012867965644035943,
+      "margin_at_point_one_deg_mm": -0.0019570725989427776
+    },
+    {
+      "layout": "drilled",
+      "minimum_bore_mm": 3.0,
+      "position_mm": 0.1,
+      "rotation_half_width_deg": 0.7283685222455802,
+      "margin_at_zero_mm": 0.1085786437626905,
+      "margin_at_point_one_deg_mm": 0.0937475947504761
+    },
+    {
+      "layout": "drilled",
+      "minimum_bore_mm": 3.0,
+      "position_mm": 0.15,
+      "rotation_half_width_deg": 0.2550835906459819,
+      "margin_at_zero_mm": 0.037867965644035745,
+      "margin_at_point_one_deg_mm": 0.023042927401057022
+    },
+    {
+      "layout": "flat-side",
+      "minimum_bore_mm": 2.95,
+      "position_mm": 0.1,
+      "rotation_half_width_deg": 0.6314461456451015,
+      "margin_at_zero_mm": 0.08357864376269068,
+      "margin_at_point_one_deg_mm": 0.07055637322523826
+    },
+    {
+      "layout": "flat-side",
+      "minimum_bore_mm": 2.95,
+      "position_mm": 0.15,
+      "rotation_half_width_deg": 0.0989618554517176,
+      "margin_at_zero_mm": 0.012867965644035943,
+      "margin_at_point_one_deg_mm": -0.0001354297214998588
+    },
+    {
+      "layout": "flat-side",
+      "minimum_bore_mm": 3.0,
+      "position_mm": 0.1,
+      "rotation_half_width_deg": 0.8174688315480628,
+      "margin_at_zero_mm": 0.1085786437626905,
+      "margin_at_point_one_deg_mm": 0.09555637322523808
+    },
+    {
+      "layout": "flat-side",
+      "minimum_bore_mm": 3.0,
+      "position_mm": 0.15,
+      "rotation_half_width_deg": 0.2896041025717818,
+      "margin_at_zero_mm": 0.037867965644035745,
+      "margin_at_point_one_deg_mm": 0.02486457027849994
+    }
+  ]
+}

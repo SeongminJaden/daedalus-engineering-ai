@@ -2866,6 +2866,45 @@ Run `python -m scripts.check_roller_bias` for the
 [paired time series](workcell-web-400-roller-bias.json). An independent
 linear program checks all 51 constraints per phase and the total budget.
 
+#### Linear drift and a return sweep
+
+Can linear drift explain the six persistent outer-channel matches?
+We compared two endpoints, all 51 forward samples and a synthetic
+101-sample round trip. The return path reuses the static predictions
+in reverse order without duplicating the turning point. We assumed
+equal time steps, no hysteresis and one linear trend across each
+record. We made no additional WEB requests.
+
+For each channel the absolute bias, maximum departure of the linear
+trend from its midpoint and bounded residual together may use at
+most 500 ppm of nominal force. We minimized the required residual
+against one quarter of the WEB minus source outer difference. Each
+hypothesis can have its own unknown channel offsets and slopes.
+
+| Phase | Forward, ±10 ppm trend | Forward, ±30 ppm trend | Round trip, either trend |
+| ---: | ---: | ---: | ---: |
+| 124 | 9.815 | <0.001 | 19.815 |
+| 125 | 16.117 | <0.001 | 26.117 |
+| 129 | <0.001 | <0.001 | 3.313 |
+| 130 | <0.001 | <0.001 | 9.189 |
+| 131 | 4.253 | <0.001 | 14.253 |
+| 132 | 9.463 | <0.001 | 19.463 |
+
+All entries are minimum residual allowances in ppm per channel.
+At ±30 ppm the two endpoints alone admit an exact fit in every case.
+Forward residuals below 0.001 ppm are too small to interpret as
+physical differences. On the return sweep each angle occurs at
+opposite normalized times, except for the turning point at time zero.
+Averaging each pair cancels the linear term. The best residual bound
+therefore equals that of the earlier constant-bias fit.
+
+For example, with at most 10 ppm of varying residual and a ±30 ppm
+trend, all six forward records admit a match but only phases 129 and
+130 do on the return path. This is a proposed discrimination test
+under explicit error bounds. Actual sensor stability is unknown.
+Run `python -m scripts.check_roller_drift` to reproduce the
+[linear fits](workcell-web-400-roller-drift.json).
+
 #### Which roller profiles reproduce the high central load?
 
 We evaluated all eight combinations of source and WEB roller profiles

@@ -1463,3 +1463,23 @@ def test_persistent_outer_bias_requires_jitter_and_replays_joint_budget():
         assert lp.success and lp.fun > 0
         assert lp.fun/scale == pytest.approx(row["jitter_per_channel"],abs=1e-11)
         assert max(abs(d/4-row["bias_per_channel"])) <= row["jitter_per_channel"]+1e-15
+
+
+def test_bounded_drift_distinguishes_time_trend_from_return_pass():
+    from pathlib import Path
+    from scripts.check_roller_drift import fit, study
+
+    assert fit([-3,1,5],[-1,0,1],5,4)["jitter_ppm"] == pytest.approx(0.)
+    assert fit([-3,1,5],[-1,0,1],5,2)["jitter_ppm"] == pytest.approx(2.)
+    assert fit([-3,5,-3],[-1,0,1],5,4)["jitter_ppm"] == pytest.approx(4.)
+    with pytest.raises(ValueError):
+        fit([0,1],[-1,2],5,4)
+    data = Path(__file__).resolve().parents[1]/"docs/physical_ai"
+    import json
+    archive = json.loads((data/"workcell-web-400-roller-bias.json").read_text())
+    jitter = {r["phase"]:r["jitter_per_channel"]*1e6 for r in archive["rows"]}
+    for row in study(data)["rows"]:
+        span = jitter[row["phase"]]
+        assert row["round_trip"]["jitter_ppm"] == pytest.approx(span,abs=1e-8)
+        assert row["endpoints"]["jitter_ppm"] == pytest.approx(max(0,span-row["max_half_swing_ppm"]),abs=1e-8)
+        assert row["forward"]["jitter_ppm"]+1e-8 >= row["endpoints"]["jitter_ppm"]

@@ -1,0 +1,235 @@
+{
+  "job": 400,
+  "center": 12,
+  "channel_budget_ppm": 500.0,
+  "rows": [
+    {
+      "phase": 124,
+      "max_half_swing_ppm": 10.0,
+      "endpoints": {
+        "bias_ppm": -9.217091061240744,
+        "half_swing_ppm": -10.0,
+        "jitter_ppm": 9.814652842391201
+      },
+      "forward": {
+        "bias_ppm": -9.217091061240744,
+        "half_swing_ppm": -10.0,
+        "jitter_ppm": 9.814652842391201
+      },
+      "round_trip": {
+        "bias_ppm": -9.217091061240744,
+        "half_swing_ppm": -0.0,
+        "jitter_ppm": 19.8146528423912
+      }
+    },
+    {
+      "phase": 124,
+      "max_half_swing_ppm": 30.0,
+      "endpoints": {
+        "bias_ppm": -9.217091061240744,
+        "half_swing_ppm": -19.8146528423912,
+        "jitter_ppm": 0.0
+      },
+      "forward": {
+        "bias_ppm": -9.217053605415172,
+        "half_swing_ppm": -19.81465318798904,
+        "jitter_ppm": 3.7801423413696966e-05
+      },
+      "round_trip": {
+        "bias_ppm": -9.217091061240744,
+        "half_swing_ppm": -0.0,
+        "jitter_ppm": 19.8146528423912
+      }
+    },
+    {
+      "phase": 125,
+      "max_half_swing_ppm": 10.0,
+      "endpoints": {
+        "bias_ppm": -451.12671421469736,
+        "half_swing_ppm": -10.0,
+        "jitter_ppm": 16.11695836469977
+      },
+      "forward": {
+        "bias_ppm": -451.12671421469736,
+        "half_swing_ppm": -10.0,
+        "jitter_ppm": 16.11695836469977
+      },
+      "round_trip": {
+        "bias_ppm": -451.12671421469736,
+        "half_swing_ppm": 5.684341886080802e-14,
+        "jitter_ppm": 26.11695836469977
+      }
+    },
+    {
+      "phase": 125,
+      "max_half_swing_ppm": 30.0,
+      "endpoints": {
+        "bias_ppm": -451.12671421469736,
+        "half_swing_ppm": -26.11695836469977,
+        "jitter_ppm": 0.0
+      },
+      "forward": {
+        "bias_ppm": -451.1267599591623,
+        "half_swing_ppm": -26.116958364699702,
+        "jitter_ppm": 4.5744464888839895e-05
+      },
+      "round_trip": {
+        "bias_ppm": -451.12671421469736,
+        "half_swing_ppm": 5.684341886080802e-14,
+        "jitter_ppm": 26.11695836469977
+      }
+    },
+    {
+      "phase": 129,
+      "max_half_swing_ppm": 10.0,
+      "endpoints": {
+        "bias_ppm": -456.867546191099,
+        "half_swing_ppm": -3.3133886310002367,
+        "jitter_ppm": 0.0
+      },
+      "forward": {
+        "bias_ppm": -456.8676697826388,
+        "half_swing_ppm": -3.313388631000162,
+        "jitter_ppm": 0.00012359153974389467
+      },
+      "round_trip": {
+        "bias_ppm": -456.867546191099,
+        "half_swing_ppm": -0.0,
+        "jitter_ppm": 3.3133886310002367
+      }
+    },
+    {
+      "phase": 129,
+      "max_half_swing_ppm": 30.0,
+      "endpoints": {
+        "bias_ppm": -456.867546191099,
+        "half_swing_ppm": -3.3133886310002367,
+        "jitter_ppm": 0.0
+      },
+      "forward": {
+        "bias_ppm": -456.8676697826388,
+        "half_swing_ppm": -3.313388631000162,
+        "jitter_ppm": 0.00012359153974389467
+      },
+      "round_trip": {
+        "bias_ppm": -456.867546191099,
+        "half_swing_ppm": -0.0,
+        "jitter_ppm": 3.3133886310002367
+      }
+    },
+    {
+      "phase": 130,
+      "max_half_swing_ppm": 10.0,
+      "endpoints": {
+        "bias_ppm": 113.07662453457351,
+        "half_swing_ppm": -9.18875870629249,
+        "jitter_ppm": 0.0
+      },
+      "forward": {
+        "bias_ppm": 113.07661624944339,
+        "half_swing_ppm": -9.18876168925723,
+        "jitter_ppm": 1.1268094861502432e-05
+      },
+      "round_trip": {
+        "bias_ppm": 113.07662453457351,
+        "half_swing_ppm": -0.0,
+        "jitter_ppm": 9.18875870629249
+      }
+    },
+    {
+      "phase": 130,
+      "max_half_swing_ppm": 30.0,
+      "endpoints": {
+        "bias_ppm": 113.07662453457351,
+        "half_swing_ppm": -9.18875870629249,
+        "jitter_ppm": 0.0
+      },
+      "forward": {
+        "bias_ppm": 113.07661624944339,
+        "half_swing_ppm": -9.18876168925723,
+        "jitter_ppm": 1.1268094861502432e-05
+      },
+      "round_trip": {
+        "bias_ppm": 113.07662453457351,
+        "half_swing_ppm": -0.0,
+        "jitter_ppm": 9.18875870629249
+      }
+    },
+    {
+      "phase": 131,
+      "max_half_swing_ppm": 10.0,
+      "endpoints": {
+        "bias_ppm": 327.91734628841857,
+        "half_swing_ppm": -10.0,
+        "jitter_ppm": 4.25252261227223
+      },
+      "forward": {
+        "bias_ppm": 327.91734628841857,
+        "half_swing_ppm": -10.0,
+        "jitter_ppm": 4.25252261227223
+      },
+      "round_trip": {
+        "bias_ppm": 327.91734628841857,
+        "half_swing_ppm": -0.0,
+        "jitter_ppm": 14.25252261227223
+      }
+    },
+    {
+      "phase": 131,
+      "max_half_swing_ppm": 30.0,
+      "endpoints": {
+        "bias_ppm": 327.91734628841857,
+        "half_swing_ppm": -14.25252261227223,
+        "jitter_ppm": 0.0
+      },
+      "forward": {
+        "bias_ppm": 327.9173860825888,
+        "half_swing_ppm": -14.252523772132859,
+        "jitter_ppm": 4.095403085102589e-05
+      },
+      "round_trip": {
+        "bias_ppm": 327.91734628841857,
+        "half_swing_ppm": -0.0,
+        "jitter_ppm": 14.25252261227223
+      }
+    },
+    {
+      "phase": 132,
+      "max_half_swing_ppm": 10.0,
+      "endpoints": {
+        "bias_ppm": 287.92272129893325,
+        "half_swing_ppm": -10.0,
+        "jitter_ppm": 9.462671871667283
+      },
+      "forward": {
+        "bias_ppm": 287.92272129893325,
+        "half_swing_ppm": -10.0,
+        "jitter_ppm": 9.462671871667283
+      },
+      "round_trip": {
+        "bias_ppm": 287.92272129893325,
+        "half_swing_ppm": -0.0,
+        "jitter_ppm": 19.462671871667283
+      }
+    },
+    {
+      "phase": 132,
+      "max_half_swing_ppm": 30.0,
+      "endpoints": {
+        "bias_ppm": 287.92272129893325,
+        "half_swing_ppm": -19.462671871667283,
+        "jitter_ppm": 0.0
+      },
+      "forward": {
+        "bias_ppm": 287.92275946914725,
+        "half_swing_ppm": -19.462671227234363,
+        "jitter_ppm": 3.881464692767622e-05
+      },
+      "round_trip": {
+        "bias_ppm": 287.92272129893325,
+        "half_swing_ppm": -0.0,
+        "jitter_ppm": 19.462671871667283
+      }
+    }
+  ]
+}

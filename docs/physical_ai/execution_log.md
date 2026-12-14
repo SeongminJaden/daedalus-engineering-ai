@@ -11502,3 +11502,38 @@ endpoint readings with the full sweep under a bounded drift model.
 The WEB guide and issue queue were checked. All 13 reports remained
 New without replies and 43 credits remained. No upload or manual
 report was submitted.
+
+### Relative rotation budget for the plate
+
+We held the plate fixed and allowed a common rotation of all four
+nominal flange centers about tool X. Independent position errors
+on each part act along fixed tool Y and Z after rotation. The table
+gives the zero-clearance angular half width in degrees for a 2.50 mm
+shank and equal minimum bore diameters.
+
+| Minimum bore (mm) | Per-axis position error on each part (mm) | 28 × 20 mm pattern | 28 × 14 mm pattern |
+| ---: | ---: | ---: | ---: |
+| 2.95 | ±0.10 | 0.56119° | 0.63145° |
+| 2.95 | ±0.15 | 0.08681° | 0.09896° |
+| 3.00 | ±0.10 | 0.72837° | 0.81747° |
+| 3.00 | ±0.15 | 0.25508° | 0.28960° |
+
+At ±0.10° rotation and ±0.15 mm placement error, the 28 × 14 mm
+pattern has a calculated radial deficit of 0.000135 mm with 2.95 mm
+bores. With 3.00 mm minimum bores it retains 0.024865 mm. Tightening
+position error to ±0.10 mm with 2.95 mm bores retains 0.070556 mm.
+The small deficit is a model boundary, not a measured assembly failure.
+
+Run `python -m scripts.check_fastener_rotation` for the
+[eight fits](offset-grip-rotation-fit.json). We bracketed each
+[continuous angular limit](../../core/assembly/README.md#relative-rotation-of-the-flange-hole-pattern)
+at ±0.000001° and independently sampled 4,001 angles by complex
+rotation. The fit assumes fixed assembly registration, parallel
+through holes and independently centered shanks. Next evaluate
+whether a common plate translation can recover a failed pattern.
+
+WEB job 400 [return sweep](pai-2-compression.md#linear-drift-and-a-return-sweep)
+isolated the effect of a linear sensor trend. The result depends on
+the assumed residual allowance. Next compare a shorter reversal
+protocol with the full record. The guide and all 13 New reports were
+checked. No replies, uploads or new reports. Balance remained 43 credits.
