@@ -814,3 +814,19 @@ def test_registered_majority_edges_and_equivalent_roller_poses():
     def case(center, command, offset):
         return dict(center=center, command_deg=command, offsets_deg=[offset]*3)
     assert distinct_poses([case(7, 247, .5), case(10, 247, .5), case(10, 248, -.5)]) == 2
+
+
+def test_fixed_middle_phase_controls_require_both_neighbors_and_bracket_onset():
+    from scripts.isolate_roller_offsets import arrangements, contrast, onset
+
+    poses = arrangements((10., 11., 11.5))
+    assert poses == dict(synchronized=(11., 11., 11.), left_only=(10., 11., 11.),
+                         right_only=(11., 11., 11.5), both=(10., 11., 11.5))
+    result = contrast(dict(synchronized=.48, left_only=.49, right_only=.5, both=.52))
+    assert result["needs_both"] and result["interaction"] == pytest.approx(.01)
+    edge = onset(lambda x: .45 + .1*x)
+    assert edge["low_scale"] <= .5 < edge["high_scale"]
+    assert edge["low_share"] <= .5 < edge["high_share"]
+    assert onset(lambda x: .51)["status"] == "already_majority"
+    with pytest.raises(ValueError, match="transition"):
+        onset(lambda x: .51 if .1 < x < .3 or x > .6 else .49)

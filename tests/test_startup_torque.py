@@ -1987,6 +1987,11 @@ def test_startup_outer_profile_comparison_reruns_actual_forearm_floor_geometry()
             compare_startup_profiles([0.]*6,"j3_elbow",1.,layout_profiles_m=options[:1],layout_grasp_pin_span_tolerances_m=entries,
                 layout_grasp_pin_stations_m=[("point",.1,.001,.001)],layout_grasp_axes=[("point",0,1,0)],
                 layout_grasp_uncertainties=[("point",0.,0.)],**grasp_options,**compare)
+    for entries in [[("bad",.01)],[("point",-.01)],[("point",float("nan"))],[("point",.01)]*2]:
+        with pytest.raises(ValueError,match="Pin clearance reserve"):
+            compare_startup_profiles([0.]*6,"j3_elbow",1.,layout_profiles_m=options[:1],layout_grasp_pin_clearance_reserves_m=entries,
+                layout_grasp_pin_stations_m=[("point",.1,0.,0.)],layout_grasp_axes=[("point",0,1,0)],
+                layout_grasp_uncertainties=[("point",0.,0.)],**grasp_options,**compare)
     with pytest.raises(ValueError,match="Unknown attachment"):
         compare_startup_profiles([0.]*6,"j3_elbow",1.,layout_profiles_m=options[:1],
             layout_attachment_interference_pairs=[("unknown","forearm")],**compare)
@@ -2298,13 +2303,14 @@ def test_constructed_grasp_shortfall_replays_feasible_points_and_admitted_errors
     q=np.array([.21,.2,-.8,.31,.4,.11])
     layout=dict(accepted_poses=["a","b"],endpoint_ik=dict(poses={p:dict(solution_angles_rad=q) for p in ("a","b")}))
     boxes={"piece":dict(center_tool_m=[.01,.061,0.],size_tool_m=[.08]*3)}
-    def screen(angle,shift=.0005,pivot=None,axis=None,station=None,tolerance=None):
+    def screen(angle,shift=.0005,pivot=None,axis=None,station=None,tolerance=None,reserve=None):
         return sampled_self_interference(arm,layout,[("a","b",1)],[("attachment:piece","tool_flange")],
             attachment_boxes=boxes,tracking_errors=[.001]*6,grasp_uncertainties={"piece":(shift,angle)},minimum_distance_m=.004,
             grasp_pivots_m={"piece":pivot} if pivot is not None else None,
             grasp_axes={"piece":axis} if axis is not None else None,
             grasp_pin_stations_m={"piece":station} if station is not None else None,
             grasp_pin_span_tolerances_m={"piece":tolerance} if tolerance is not None else None,
+            grasp_pin_clearance_reserves_m={"piece":reserve} if reserve is not None else None,
             size_grasp_rotation=True,size_grasp_translation=True,size_grasp_scale=True,size_grasp_axis_cone=axis is not None)
     unresolved=screen(.0075)["grasp_separation"]
     assert unresolved["status"]=="inconclusive" and unresolved["grasp_shortfall_witness"] is None
@@ -2409,6 +2415,22 @@ def test_constructed_grasp_shortfall_replays_feasible_points_and_admitted_errors
         independent=exact_gap(view["worst_case_half_angle_upper_rad"])
         assert independent-1e-12<view["signed_projected_gap_lower_m"]<=independent
         assert view["clearance_headroom_m"]==view["clearance_lower_m"]-.004
+    def reserved(span,reserve):
+        return screen(.015,pivot=pivot,axis=(0.,1.,0.),station=(span,.00015,.00021),tolerance=.00001,reserve=reserve)
+    full=reserved(.102262,.000001)
+    assert full["grasp_separation"]["status"]=="bounded_clear"
+    base=full["grasp_axis_cone_sizing"]["piece"]["pin_stations"]
+    target=base["clearance_reserve"]
+    assert base["manufacturing_span"]["passes"] and not target["manufacturing_span"]["passes"]
+    assert target["manufacturing_span"]["clearance_lower_m"]==base["manufacturing_span"]["clearance_lower_m"]
+    assert target["manufacturing_span"]["clearance_headroom_m"]==pytest.approx(base["manufacturing_span"]["clearance_headroom_m"]-.000001)
+    required_span=target["manufacturing_span"]["minimum_nominal_span_m"]
+    def replay_span(span):
+        r=reserved(span,.000001)["grasp_axis_cone_sizing"]["piece"]["pin_stations"]["clearance_reserve"]
+        return r["manufacturing_span"]["passes"]
+    assert replay_span(required_span) and not replay_span(math.nextafter(required_span,0.))
+    zero=reserved(.102262,0.)["grasp_axis_cone_sizing"]["piece"]["pin_stations"]
+    assert zero["manufacturing_span"]==zero["clearance_reserve"]["manufacturing_span"]
     assert pair["clearance_headroom_m"]>0>pair["manufacturing_span"]["clearance_headroom_m"]
     assert stations(.1,0.,0.,0.)["signed_projected_gap_lower_m"]==pytest.approx(.0045,abs=1e-12)
     assert stations(.1,.001,.001,.1)["manufacturing_span"]["clearance_lower_m"] is None

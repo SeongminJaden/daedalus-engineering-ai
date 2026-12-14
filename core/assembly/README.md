@@ -7196,3 +7196,27 @@ headroom is the resulting shortfall against the specified distance.
 Missing geometry or a nonpositive manufactured spacing leaves the
 corresponding clearance fields empty. The nanometre differences above
 are margins of the rigid geometry calculation.
+
+#### Require a clearance reserve at the pin stations
+
+In the preceding study, add
+`--layout-grasp-pin-clearance-reserve-m workpiece .000001` to require
+an additional 1 µm above the 4 mm gap for the workpiece. The
+`--require-layout-grasp-pin-stations` flag applies this stricter
+requirement to stock selection. Without that flag the reserve calculation
+is diagnostic. Each attachment can have its own reserve.
+
+The baseline cone and station report still use the original 4 mm gap.
+The nested `pin_stations.clearance_reserve` record sizes the cone,
+station tolerances and minimum nominal span for a 4.001 mm requirement.
+When a spacing tolerance is specified, read its `manufacturing_span`
+record for both the minimum nominal spacing and the clearance headroom
+remaining after reserving the extra gap.
+
+For 0.15 and 0.21 mm radial tolerances and ±0.010 mm spacing tolerance,
+the reserve increases the minimum nominal spacing from 102.261408 mm
+to 102.466310 mm (rounded). At 102.262 mm nominal, the baseline
+short-end gap passes, but reserve-adjusted headroom is −0.997103 µm
+and the gated run returns `no_match`. Change the station span to
+`.1025` m and replay. The 86 × 48 × 4.5 mm profile is selected with
++0.164036 µm remaining above the reserved gap at the short endpoint.

@@ -10173,3 +10173,38 @@ identified 12 distinct poses among the 13 integer-grid hits. All
 separate shared command shifts from relative roller phase changes.
 The guide and dashboard were checked. All 13 reports remained New
 without replies. No submission was made and 43 credits remained.
+
+### Sizing for a clearance reserve
+
+Use the [station reserve option](../../core/assembly/README.md#require-a-clearance-reserve-at-the-pin-stations)
+to specify the extra projected gap above 4 mm for the workpiece.
+This study keeps the Y pin, radial tolerances of 0.15 and 0.21 mm,
+a 0.5 mm translation allowance and a nominal span of 110 ± 0.100 mm.
+For example, add `--layout-grasp-pin-clearance-reserve-m workpiece .000025`
+for 25 µm. The table uses the shortest permitted span for headroom
+and rounds required nominal spans upward to 0.001 mm.
+
+| Requested reserve (µm) | Minimum nominal span (mm) | Remaining headroom at 109.9 mm (µm) |
+| ---: | ---: | ---: |
+| 0 | 102.352 | +34.800 |
+| 10 | 104.439 | +24.800 |
+| 25 | 107.733 | +9.800 |
+| 35 | 110.048 | −0.200 |
+| 50 | 113.713 | −15.200 |
+| 100 | 127.913 | −65.200 |
+
+The original 4 mm requirement passed in all six cases. We calculated
+the limiting angle independently from the 64 corner differences and
+projected both boxes at nominal spans 1 µm below and above each
+unrounded boundary. Each pair straddled its reserve requirement.
+At 500 µm the aligned projection exhausts the available margin and
+no supported finite spacing was returned. These are illustrative
+design targets under the rigid model. The new allowance does not
+predict actual deformation or wear.
+
+WEB job 400 [relative phase controls](pai-2-compression.md#shared-rotation-and-relative-phase)
+found 11 poses requiring both neighbor offsets and one synchronized
+majority. A follow-up can isolate that synchronized case with a
+common-angle sweep. The WEB guide and dashboard were checked. All
+13 reports remained New without replies. No submission was made
+and 43 credits remained.

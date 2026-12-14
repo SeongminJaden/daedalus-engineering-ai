@@ -1,0 +1,673 @@
+{
+  "job": 400,
+  "results": [
+    {
+      "center": 7,
+      "angles_deg": [
+        247.5,
+        248.0,
+        247.5
+      ],
+      "onset": {
+        "status": "bracketed",
+        "low_scale": 0.7867474365234376,
+        "high_scale": 0.7867480468750001,
+        "low_share": 0.49999999415241253,
+        "high_share": 0.500000001365026
+      },
+      "travel_mm": 1.4,
+      "stiffness_ratios": [
+        1.1,
+        1.1,
+        1.1
+      ],
+      "reports": {
+        "source": {
+          "shares": {
+            "synchronized": 0.333347798888946,
+            "left_only": 0.3386041672091092,
+            "right_only": 0.33911640230186796,
+            "both": 0.3448849972352579
+          },
+          "gain": 0.011537198346311894,
+          "interaction": 0.0005122266132267517,
+          "needs_both": false
+        },
+        "web": {
+          "shares": {
+            "synchronized": 0.33170935311735716,
+            "left_only": 0.3369675886058068,
+            "right_only": 0.3374877726291632,
+            "both": 0.3432563675625531
+          },
+          "gain": 0.011547014445195958,
+          "interaction": 0.0005103594449403226,
+          "needs_both": false
+        },
+        "registered": {
+          "shares": {
+            "synchronized": 0.49094806304835975,
+            "left_only": 0.4962436584187373,
+            "right_only": 0.4963395270505995,
+            "both": 0.5021081219839896
+          },
+          "gain": 0.011160058935629824,
+          "interaction": 0.00047299956301249946,
+          "needs_both": true
+        }
+      }
+    },
+    {
+      "center": 7,
+      "angles_deg": [
+        247.5,
+        248.5,
+        247.5
+      ],
+      "onset": {
+        "status": "bracketed",
+        "low_scale": 0.7941180419921875,
+        "high_scale": 0.79411865234375,
+        "low_share": 0.49999999280571256,
+        "high_share": 0.5000000070376784
+      },
+      "travel_mm": 1.4,
+      "stiffness_ratios": [
+        1.1,
+        1.1,
+        1.1
+      ],
+      "reports": {
+        "source": {
+          "shares": {
+            "synchronized": 0.33334785004488615,
+            "left_only": 0.3437741079884721,
+            "right_only": 0.344489119901622,
+            "both": 0.3556303819541955
+          },
+          "gain": 0.022282531909309344,
+          "interaction": 0.0007150041089875603,
+          "needs_both": false
+        },
+        "web": {
+          "shares": {
+            "synchronized": 0.33184751684979047,
+            "left_only": 0.3422720968076733,
+            "right_only": 0.3429979162775318,
+            "both": 0.3541391783301025
+          },
+          "gain": 0.02229166148031203,
+          "interaction": 0.0007166820946878927,
+          "needs_both": false
+        },
+        "registered": {
+          "shares": {
+            "synchronized": 0.48248364411087535,
+            "left_only": 0.49315165895928187,
+            "right_only": 0.4932242570832814,
+            "both": 0.5044276099179458
+          },
+          "gain": 0.02194396580707042,
+          "interaction": 0.0005353379862578778,
+          "needs_both": true
+        }
+      }
+    },
+    {
+      "center": 7,
+      "angles_deg": [
+        292.5,
+        291.5,
+        292.5
+      ],
+      "onset": {
+        "status": "bracketed",
+        "low_scale": 0.7926025390624999,
+        "high_scale": 0.7926031494140624,
+        "low_share": 0.4999999997830876,
+        "high_share": 0.5000000140122203
+      },
+      "travel_mm": 1.4,
+      "stiffness_ratios": [
+        1.1,
+        1.1,
+        1.1
+      ],
+      "reports": {
+        "source": {
+          "shares": {
+            "synchronized": 0.33334785904138875,
+            "left_only": 0.34448911989158687,
+            "right_only": 0.3437741109404412,
+            "both": 0.3556303819441575
+          },
+          "gain": 0.022282522902768775,
+          "interaction": 0.0007150101535182141,
+          "needs_both": false
+        },
+        "web": {
+          "shares": {
+            "synchronized": 0.3353770695150908,
+            "left_only": 0.34652226548393356,
+            "right_only": 0.3458006419026467,
+            "both": 0.357663527536507
+          },
+          "gain": 0.02228645802141621,
+          "interaction": 0.0007176896650175069,
+          "needs_both": false
+        },
+        "registered": {
+          "shares": {
+            "synchronized": 0.48251876201625327,
+            "left_only": 0.49326542432360765,
+            "right_only": 0.4931815189849926,
+            "both": 0.5044645092611064
+          },
+          "gain": 0.021945747244853153,
+          "interaction": 0.0005363279687594646,
+          "needs_both": true
+        }
+      }
+    },
+    {
+      "center": 7,
+      "angles_deg": [
+        292.5,
+        292.0,
+        292.5
+      ],
+      "onset": {
+        "status": "bracketed",
+        "low_scale": 0.7941125488281251,
+        "high_scale": 0.7941131591796876,
+        "low_share": 0.4999999934232551,
+        "high_share": 0.5000000006394947
+      },
+      "travel_mm": 1.4,
+      "stiffness_ratios": [
+        1.1,
+        1.1,
+        1.1
+      ],
+      "reports": {
+        "source": {
+          "shares": {
+            "synchronized": 0.33334780857416674,
+            "left_only": 0.3391164022918272,
+            "right_only": 0.33860416723650977,
+            "both": 0.3448849972252199
+          },
+          "gain": 0.011537188651053187,
+          "interaction": 0.000512236271049682,
+          "needs_both": false
+        },
+        "web": {
+          "shares": {
+            "synchronized": 0.33531722474499104,
+            "left_only": 0.34109006481261955,
+            "right_only": 0.34057230247597664,
+            "both": 0.3468586597460095
+          },
+          "gain": 0.011541435001018452,
+          "interaction": 0.0005135172024043344,
+          "needs_both": false
+        },
+        "registered": {
+          "shares": {
+            "synchronized": 0.49086087899126957,
+            "left_only": 0.496254584753063,
+            "right_only": 0.49615384504930155,
+            "both": 0.5020231796864557
+          },
+          "gain": 0.011162300695186145,
+          "interaction": 0.00047562887536073406,
+          "needs_both": true
+        }
+      }
+    },
+    {
+      "center": 10,
+      "angles_deg": [
+        127.5,
+        128.5,
+        127.5
+      ],
+      "onset": {
+        "status": "bracketed",
+        "low_scale": 0.9480212402343751,
+        "high_scale": 0.9480218505859375,
+        "low_share": 0.4999999864129998,
+        "high_share": 0.5000000009430474
+      },
+      "travel_mm": 1.4,
+      "stiffness_ratios": [
+        1.1,
+        1.1,
+        1.1
+      ],
+      "reports": {
+        "source": {
+          "shares": {
+            "synchronized": 0.33334861394706955,
+            "left_only": 0.3437741567225335,
+            "right_only": 0.34448905404217284,
+            "both": 0.35561872062121636
+          },
+          "gain": 0.022270106674146806,
+          "interaction": 0.0007041238035795927,
+          "needs_both": false
+        },
+        "web": {
+          "shares": {
+            "synchronized": 0.33934510017334985,
+            "left_only": 0.3497636178906465,
+            "right_only": 0.3504942406546898,
+            "both": 0.3616237734467767
+          },
+          "gain": 0.022278673273426863,
+          "interaction": 0.0007110150747902111,
+          "needs_both": false
+        },
+        "registered": {
+          "shares": {
+            "synchronized": 0.47885664352224316,
+            "left_only": 0.4895203380694284,
+            "right_only": 0.48960004744805613,
+            "both": 0.5007867287003535
+          },
+          "gain": 0.021930085178110292,
+          "interaction": 0.0005229867051120829,
+          "needs_both": true
+        }
+      }
+    },
+    {
+      "center": 10,
+      "angles_deg": [
+        247.5,
+        247.5,
+        247.5
+      ],
+      "onset": {
+        "status": "already_majority"
+      },
+      "travel_mm": 1.4,
+      "stiffness_ratios": [
+        1.1,
+        1.1,
+        1.1
+      ],
+      "reports": {
+        "source": {
+          "shares": {
+            "synchronized": 0.3333369389426468,
+            "left_only": 0.3333369389426468,
+            "right_only": 0.3333369389426468,
+            "both": 0.3333369389426468
+          },
+          "gain": 0.0,
+          "interaction": 0.0,
+          "needs_both": false
+        },
+        "web": {
+          "shares": {
+            "synchronized": 0.320220541201518,
+            "left_only": 0.320220541201518,
+            "right_only": 0.320220541201518,
+            "both": 0.320220541201518
+          },
+          "gain": 0.0,
+          "interaction": 0.0,
+          "needs_both": false
+        },
+        "registered": {
+          "shares": {
+            "synchronized": 0.5028283317901768,
+            "left_only": 0.5028283317901768,
+            "right_only": 0.5028283317901768,
+            "both": 0.5028283317901768
+          },
+          "gain": 0.0,
+          "interaction": 0.0,
+          "needs_both": false
+        }
+      }
+    },
+    {
+      "center": 10,
+      "angles_deg": [
+        247.5,
+        248.0,
+        247.5
+      ],
+      "onset": {
+        "status": "bracketed",
+        "low_scale": 0.7991168212890625,
+        "high_scale": 0.7991174316406249,
+        "low_share": 0.4999999953858284,
+        "high_share": 0.5000000026011664
+      },
+      "travel_mm": 1.4,
+      "stiffness_ratios": [
+        1.1,
+        1.1,
+        1.1
+      ],
+      "reports": {
+        "source": {
+          "shares": {
+            "synchronized": 0.33333695335386365,
+            "left_only": 0.3385934970711119,
+            "right_only": 0.33910553387603953,
+            "both": 0.3448741288094323
+          },
+          "gain": 0.011537175455568649,
+          "interaction": 0.0005120512161445046,
+          "needs_both": false
+        },
+        "web": {
+          "shares": {
+            "synchronized": 0.3203103263615126,
+            "left_only": 0.3255774654178378,
+            "right_only": 0.3260858424969658,
+            "both": 0.33185443743035853
+          },
+          "gain": 0.011544111068845953,
+          "interaction": 0.0005014558770675137,
+          "needs_both": false
+        },
+        "registered": {
+          "shares": {
+            "synchronized": 0.49080673871586106,
+            "left_only": 0.4961919241516501,
+            "right_only": 0.4961747707251527,
+            "both": 0.5019433656585482
+          },
+          "gain": 0.011136626942687189,
+          "interaction": 0.00038340949760651277,
+          "needs_both": true
+        }
+      }
+    },
+    {
+      "center": 10,
+      "angles_deg": [
+        247.5,
+        248.5,
+        247.5
+      ],
+      "onset": {
+        "status": "bracketed",
+        "low_scale": 0.9709368896484375,
+        "high_scale": 0.9709375,
+        "low_share": 0.49999999773422316,
+        "high_share": 0.5000000122991773
+      },
+      "travel_mm": 1.4,
+      "stiffness_ratios": [
+        1.1,
+        1.1,
+        1.1
+      ],
+      "reports": {
+        "source": {
+          "shares": {
+            "synchronized": 0.33333696588457207,
+            "left_only": 0.34376339717449717,
+            "right_only": 0.34447820099522025,
+            "both": 0.3556194630477909
+          },
+          "gain": 0.02228249716321884,
+          "interaction": 0.0007148307626455574,
+          "needs_both": false
+        },
+        "web": {
+          "shares": {
+            "synchronized": 0.32040846246087673,
+            "left_only": 0.33084237212430884,
+            "right_only": 0.33155620744910946,
+            "both": 0.34269746950167734
+          },
+          "gain": 0.022289007040800612,
+          "interaction": 0.0007073523891357736,
+          "needs_both": false
+        },
+        "registered": {
+          "shares": {
+            "synchronized": 0.47832199345233184,
+            "left_only": 0.48916302773947234,
+            "right_only": 0.4888631143495516,
+            "both": 0.5002545824389839
+          },
+          "gain": 0.02193258898665207,
+          "interaction": 0.0005504338022918054,
+          "needs_both": true
+        }
+      }
+    },
+    {
+      "center": 10,
+      "angles_deg": [
+        247.0,
+        246.5,
+        247.5
+      ],
+      "onset": {
+        "status": "bracketed",
+        "low_scale": 0.9561053466796875,
+        "high_scale": 0.95610595703125,
+        "low_share": 0.499999992468445,
+        "high_share": 0.5000000033270774
+      },
+      "travel_mm": 1.4,
+      "stiffness_ratios": [
+        1.1,
+        1.1,
+        1.1
+      ],
+      "reports": {
+        "source": {
+          "shares": {
+            "synchronized": 0.3333369109773626,
+            "left_only": 0.3387271383705988,
+            "right_only": 0.3437648701330518,
+            "both": 0.34938505587790464
+          },
+          "gain": 0.016048144900542016,
+          "interaction": 0.0002299583516166548,
+          "needs_both": false
+        },
+        "web": {
+          "shares": {
+            "synchronized": 0.30678122718650214,
+            "left_only": 0.31219905819972205,
+            "right_only": 0.31720801804402377,
+            "both": 0.3228522921549509
+          },
+          "gain": 0.01607106496844879,
+          "interaction": 0.0002264430977072518,
+          "needs_both": false
+        },
+        "registered": {
+          "shares": {
+            "synchronized": 0.4839469077339491,
+            "left_only": 0.48913419481522075,
+            "right_only": 0.494620677337475,
+            "both": 0.5000605255898501
+          },
+          "gain": 0.01611361785590104,
+          "interaction": 0.00025256117110350473,
+          "needs_both": true
+        }
+      }
+    },
+    {
+      "center": 10,
+      "angles_deg": [
+        247.5,
+        246.5,
+        247.0
+      ],
+      "onset": {
+        "status": "bracketed",
+        "low_scale": 0.9831549072265625,
+        "high_scale": 0.983155517578125,
+        "low_share": 0.4999999952015195,
+        "high_share": 0.5000000057293743
+      },
+      "travel_mm": 1.4,
+      "stiffness_ratios": [
+        1.1,
+        1.1,
+        1.1
+      ],
+      "reports": {
+        "source": {
+          "shares": {
+            "synchronized": 0.3333369109773626,
+            "left_only": 0.3444784711945821,
+            "right_only": 0.3387459613727066,
+            "both": 0.34985130015148797
+          },
+          "gain": 0.016514389174125343,
+          "interaction": -3.622143843812209e-05,
+          "needs_both": false
+        },
+        "web": {
+          "shares": {
+            "synchronized": 0.30678122718650214,
+            "left_only": 0.3180057768462432,
+            "right_only": 0.3121602195420447,
+            "both": 0.32337860580315186
+          },
+          "gain": 0.016597378616649727,
+          "interaction": -6.163398633907136e-06,
+          "needs_both": false
+        },
+        "registered": {
+          "shares": {
+            "synchronized": 0.4839469077339491,
+            "left_only": 0.49468369368684767,
+            "right_only": 0.48955522439757493,
+            "both": 0.5001234311140734
+          },
+          "gain": 0.01617652338012432,
+          "interaction": -0.00016857923640006822,
+          "needs_both": true
+        }
+      }
+    },
+    {
+      "center": 10,
+      "angles_deg": [
+        247.5,
+        246.5,
+        247.5
+      ],
+      "onset": {
+        "status": "bracketed",
+        "low_scale": 0.7310949707031249,
+        "high_scale": 0.7310955810546874,
+        "low_share": 0.49999998622098935,
+        "high_share": 0.5000000003308503
+      },
+      "travel_mm": 1.4,
+      "stiffness_ratios": [
+        1.1,
+        1.1,
+        1.1
+      ],
+      "reports": {
+        "source": {
+          "shares": {
+            "synchronized": 0.3333369109773626,
+            "left_only": 0.3444784711945821,
+            "right_only": 0.3437648701330518,
+            "both": 0.35562005667483126
+          },
+          "gain": 0.022283145697468643,
+          "interaction": 0.0007136263245600127,
+          "needs_both": false
+        },
+        "web": {
+          "shares": {
+            "synchronized": 0.30678122718650214,
+            "left_only": 0.3180057768462432,
+            "right_only": 0.31720801804402377,
+            "both": 0.3291473623264896
+          },
+          "gain": 0.022366135139987475,
+          "interaction": 0.0007147946227247792,
+          "needs_both": false
+        },
+        "registered": {
+          "shares": {
+            "synchronized": 0.4839469077339491,
+            "left_only": 0.49468369368684767,
+            "right_only": 0.494620677337475,
+            "both": 0.5058921876374138
+          },
+          "gain": 0.02194527990346473,
+          "interaction": 0.0005347243470402718,
+          "needs_both": true
+        }
+      }
+    },
+    {
+      "center": 10,
+      "angles_deg": [
+        247.5,
+        247.0,
+        247.5
+      ],
+      "onset": {
+        "status": "bracketed",
+        "low_scale": 0.65572021484375,
+        "high_scale": 0.6557208251953125,
+        "low_share": 0.4999999951526976,
+        "high_share": 0.5000000023018538
+      },
+      "travel_mm": 1.4,
+      "stiffness_ratios": [
+        1.1,
+        1.1,
+        1.1
+      ],
+      "reports": {
+        "source": {
+          "shares": {
+            "synchronized": 0.3333369242983103,
+            "left_only": 0.3391056691254144,
+            "right_only": 0.33859488364998247,
+            "both": 0.34487442564875215
+          },
+          "gain": 0.011537501350441848,
+          "interaction": 0.0005107971716655779,
+          "needs_both": false
+        },
+        "web": {
+          "shares": {
+            "synchronized": 0.30835529662429734,
+            "left_only": 0.31400257203282533,
+            "right_only": 0.31361946841894756,
+            "both": 0.31977132855616863
+          },
+          "gain": 0.011416031931871296,
+          "interaction": 0.0005045847286930805,
+          "needs_both": false
+        },
+        "registered": {
+          "shares": {
+            "synchronized": 0.49248967924091436,
+            "left_only": 0.49788169047206415,
+            "right_only": 0.4977892076967794,
+            "both": 0.5036504469954075
+          },
+          "gain": 0.01116076775449315,
+          "interaction": 0.00046922806747828893,
+          "needs_both": true
+        }
+      }
+    }
+  ]
+}

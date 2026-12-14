@@ -215,6 +215,21 @@ def _manufacturing_span(cone,nominal,radius_a,radius_b,tolerance,nominal_check):
                 worst_case_half_angle_upper_rad=endpoint["worst_case_half_angle_upper_rad"])
 
 
+def _station_clearance_report(cone,replay_gap,station,tolerance,required):
+    check = _pin_station_tolerances(cone,*station)
+    views = [check]
+    if tolerance is not None:
+        check["manufacturing_span"] = _manufacturing_span(cone,*station,tolerance,check)
+        views.append(check["manufacturing_span"])
+    for view in views:
+        angle = view["worst_case_half_angle_upper_rad"]
+        gap = replay_gap(angle) if replay_gap is not None and angle is not None else None
+        clearance = max(0.,gap) if gap is not None else None
+        view.update(signed_projected_gap_lower_m=gap,clearance_lower_m=clearance,
+                    clearance_headroom_m=clearance-required if clearance is not None else None)
+    return check
+
+
 def _size_grasp_tolerance(uncertainties,records,required,missing,blocked,*,dimension="rotation"):
     from .backlash_sweep import _greatest_accepted
 
@@ -360,7 +375,7 @@ def _relative_radii(arm,bodies,pairs):
     return result
 
 
-def sampled_self_interference(arm,layout,segments,pairs,*,continuous=False,tracking_errors=None,minimum_distance_m=None,attachment_boxes=None,grasp_uncertainties=None,grasp_pivots_m=None,grasp_axes=None,size_grasp_rotation=False,size_grasp_translation=False,size_grasp_scale=False,size_grasp_axis_cone=False,grasp_pin_stations_m=None,grasp_pin_span_tolerances_m=None):
+def sampled_self_interference(arm,layout,segments,pairs,*,continuous=False,tracking_errors=None,minimum_distance_m=None,attachment_boxes=None,grasp_uncertainties=None,grasp_pivots_m=None,grasp_axes=None,size_grasp_rotation=False,size_grasp_translation=False,size_grasp_scale=False,size_grasp_axis_cone=False,grasp_pin_stations_m=None,grasp_pin_span_tolerances_m=None,grasp_pin_clearance_reserves_m=None):
     size_grasp_axis_cone = size_grasp_axis_cone or bool(grasp_pin_stations_m)
     continuous = continuous or tracking_errors is not None or grasp_uncertainties is not None
     pairs = [tuple(pair) for pair in pairs]
@@ -549,17 +564,22 @@ def sampled_self_interference(arm,layout,segments,pairs,*,continuous=False,track
             if name not in (grasp_pin_stations_m or {}):
                 continue
             station = grasp_pin_stations_m[name]
-            check = _pin_station_tolerances(cone,*station)
-            views = [check]
-            if name in (grasp_pin_span_tolerances_m or {}):
-                check["manufacturing_span"] = _manufacturing_span(cone,*station,grasp_pin_span_tolerances_m[name],check)
-                views.append(check["manufacturing_span"])
-            for view in views:
-                angle = view["worst_case_half_angle_upper_rad"]
-                gap = replay_gap(angle) if replay_gap is not None and angle is not None else None
-                clearance = max(0.,gap) if gap is not None else None
-                view.update(signed_projected_gap_lower_m=gap,clearance_lower_m=clearance,
-                            clearance_headroom_m=clearance-minimum_distance_m if clearance is not None else None)
+            tolerance = (grasp_pin_span_tolerances_m or {}).get(name)
+            check = _station_clearance_report(cone,replay_gap,station,tolerance,minimum_distance_m)
             cone["pin_stations"] = check
+            if name in (grasp_pin_clearance_reserves_m or {}):
+                from fractions import Fraction
+                reserve = grasp_pin_clearance_reserves_m[name]
+                exact = Fraction(minimum_distance_m)+Fraction(reserve)
+                required = minimum_distance_m+reserve
+                if required<exact:
+                    required = math.nextafter(required,math.inf)
+                if not math.isfinite(required):
+                    raise ValueError("Combined station clearance requirement exceeds the finite range")
+                reserved,replay = _size_pin_cone(name,grasp_uncertainties[name][0],grasp_bounds,missing,required)
+                stricter = _station_clearance_report(reserved,replay,station,tolerance,required)
+                stricter.update(requested_reserve_m=reserve,baseline_required_distance_m=minimum_distance_m,
+                                effective_required_distance_m=required)
+                check["clearance_reserve"] = stricter
         report["grasp_axis_cone_sizing"] = cones
     return report

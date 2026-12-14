@@ -1576,6 +1576,41 @@ equivalent unit-rate travel of 1.4/1.1 mm. All classifications agreed
 using the same static equilibrium solver. Angular resolution here
 describes numerical refinement only.
 
+#### Shared rotation and relative phase
+
+We held the middle roller at its actual angle in each of the 12
+distinct registered majority poses. We first synchronized the
+neighbors to that angle, then reinstated their original offsets
+one at a time and together. All tests retained W/k = 1.4 mm and
+three rate ratios of 1.1. The source and WEB middle profiles stayed
+below half load in every control at these angles.
+
+| Registered middle profile | Synchronized | Left offset only | Right offset only | Both offsets |
+| --- | ---: | ---: | ---: | ---: |
+| Center 7, majority count in 4 poses | 0 | 0 | 0 | 4 |
+| Center 10, majority count in 8 poses | 1 | 1 | 1 | 8 |
+
+The center-10 triplet at (247.5°, 247.5°, 247.5°) already carried
+50.283% on its middle roller. Its four controls are identical.
+In the remaining 11 poses, restoring either offset alone left the
+middle share below half. For example, with the middle roller at
+246.5° and its neighbors at 247.5°, the four shares in table order
+were 48.395%, 49.468%, 49.462% and 50.589%. The combined gain was
+only 0.0535 percentage points above the sum of the individual gains.
+Two small changes can cross the decision threshold together.
+
+Scaling both relative offsets from zero to their recorded values
+in 1% steps produced one observed crossing per nonsynchronous pose.
+Fourteen bisections within each crossing interval placed the
+transitions between 65.57% and 98.32% of the respective offset
+vectors. These selected poses cannot establish a universal phase
+tolerance. Replaying the 48 registered controls and 22 bracket
+endpoints with rotation matrices and equivalent unit-rate travel
+reproduced the shares and boundary decisions.
+
+Run `python -m scripts.isolate_roller_offsets` for the
+[profile comparisons and transition scales](workcell-web-400-relative-phase.json).
+
 #### Which roller profiles reproduce the high central load?
 
 We evaluated all eight combinations of source and WEB roller profiles
