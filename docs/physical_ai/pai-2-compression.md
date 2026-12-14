@@ -726,6 +726,27 @@ Run `python -m scripts.check_roller_stiffness` for the
 [extrema and counts by rate](workcell-web-400-stiffness.json).
 The order of `misses_by_rate` follows `rates`.
 
+#### Angular resolution near the majority threshold
+
+At W/k = 1.1 mm and stiffness ratios (1.1, 0.9, 1.1), only three
+of 27 phase triplets gave a center majority at 157.5° on the WEB export.
+None of the remaining 24 crossed 50% on the 144-angle grid at 2.5°
+spacing. Their highest observed share was 49.842%.
+
+We refined the neighborhood of the angle with the highest minimum
+share among the 24 misses. Sampling 155.1° through 159.9° in 0.1°
+steps revealed five crossings, with a maximum share of 50.182%.
+Adding 157° captured three and 158° captured the other two. The three
+angles together yielded eight distinct WEB majorities and zero source
+majorities across the 27 phase triplets. The other 19 stayed below
+threshold on both sampled grids. The narrow crossings make the angular
+step size important when reproducing the result.
+
+Run `python -m scripts.rescan_roller_stiffness` to regenerate the
+[phase triplets and crossing angles](workcell-web-400-stiffness-rescan.json).
+The finer grid covers a local interval. Neither grid bounds continuous
+rotation or establishes a physical load limit.
+
 #### Which roller profiles reproduce the high central load?
 
 We evaluated all eight combinations of source and WEB roller profiles

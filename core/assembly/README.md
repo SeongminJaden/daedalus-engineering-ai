@@ -6414,3 +6414,50 @@ ratings, startup forearm root stress and startup working-point bending.
 Absent structural limits produce `incomplete_requirements`; an empty
 qualified set produces `no_match`. Qualification covers the recovered
 poses and three discrete thicknesses per stock option.
+
+#### Compare outer profiles with independent floor-aware recovery
+
+Repeat the offset-grip startup study with a 195.5 N·m shoulder,
+145 N·m elbow, 7 MPa stress ceiling and 370 µm limit on the 100 mm
+working point. Replace the wall-case arguments with these stock options.
+Each row gives height, width, nominal wall, minimum wall deviation and
+maximum wall deviation, all in metres.
+
+```sh
+--limits-nm 10 195.5 145 15 69 15 \
+--layout-profile-m .076 .043 .0072 -.0002 .0002 \
+--layout-profile-m .082 .043 .0050 -.0002 .0002 \
+--layout-profile-m .086 .048 .0045 -.0002 .0002
+```
+
+The floor-aware solver rebuilds the forearm envelope for each
+height–width pair. It retains the target world positions, selected
+attachment layout, other link sections, joint limits, and supplied
+orientation tolerance. It always includes the forearm among the
+modeled floor-clearance bodies. Within one outer profile, wall
+thickness leaves the outer envelope unchanged, so the reference
+poses can be shared across that profile's wall cases.
+
+For the 4 mm longer forearm on the 36 mm raised mount, all nine
+endpoints recover within the specified geometry limits.
+
+| Forearm nominal H × W × wall (mm) | Forearm mass (kg) | Required shoulder rating (N·m) | Startup root stress (MPa) | Startup TCP bending (µm) | Result |
+| --- | ---: | ---: | ---: | ---: | --- |
+| 76 × 43 × 7.2 | 0.6815 | 195.43 | 4.653 | 369.18 | Pass |
+| 82 × 43 × 5.0 | 0.5203 | 194.90 | 5.445 | 377.13 | TCP limit exceeded |
+| 86 × 48 × 4.5 | 0.5090 | 194.87 | 5.143 | 366.02 | Lightest passing |
+
+The 86 × 48 mm profile saves 172.50 g against the passing 76 × 43 mm
+stock. The tool flange governs floor clearance at the primary pose for
+all three sections, with 1.734 mm remaining above the specified clearance.
+The unchanged-length group has no qualifying option because it cannot
+recover every required endpoint. Endpoint floor checks apply only to
+the selected link boxes, attachments and tool tip. Intermediate motion,
+self-clearance, packaging interfaces and supplier availability are
+outside this comparison.
+
+The command returns a compact `comparisons` list by layout and forearm
+length change. Each candidate includes the actual thicknesses, endpoint
+geometry status, clearance witness and existing mass, torque, stress
+and bending checks. `selected` identifies the lightest passing stock
+within that group. The Python entry point is `compare_startup_profiles`.

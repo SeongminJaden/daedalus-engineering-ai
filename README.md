@@ -184,6 +184,12 @@ exceeds the displacement limit and the 7.5 mm tube exceeds the torque
 budget. The modeled displacement margin is just 0.82 µm.
 [Mass and tolerance study](docs/physical_ai/execution_log.md#forearm-stock-selection).
 
+**Outer section comparison.** Increasing forearm height and width
+from 76 × 43 to 86 × 48 mm allows a 4.5 mm wall in the sampled
+offset-grip study. Nominal forearm mass falls from 682 to 509 g
+and peak startup displacement falls from 369.18 to 366.02 µm.
+[Profile comparison and clearance](docs/physical_ai/execution_log.md#forearm-outer-section-comparison).
+
 [Project website](https://SeongminJaden.github.io/daedalus-engineering-ai/) · [한국어 소개](KR.md) · [Physical AI development plan](docs/physical_ai/README.md)
 
 ---

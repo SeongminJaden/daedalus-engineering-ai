@@ -9308,3 +9308,36 @@ identified 24 misses at 1.1 mm reference travel. A separate numerical
 root solve for height and pitch reproduced the limiting center shares
 at 1.0 and 1.1 mm (50.75% and 48.78%). The issue dashboard still showed
 13 New reports without replies and 43 credits. No job or report was added.
+
+### Forearm outer section comparison
+
+On 2026-12-14 we kept the 195.5 N·m shoulder, 145 N·m elbow, 36 mm
+mount lift, 4 mm extension and offset-grip loads from the preceding
+study. All nominal walls include ±0.2 mm deviations. For each outer
+profile we repeated endpoint recovery with the new forearm envelope
+and compared the lightest passing wall among the listed candidates.
+
+| Height × width (mm) | Nominal walls tested (mm) | Selected (mm) | Mass (kg) | Peak startup stress (MPa) | Peak displacement (µm) |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 76 × 43 | 7.2 | 7.2 | 0.6815 | 4.653 | 369.18 |
+| 82 × 43 | 4.5, 5, 5.5, 6 | 5.5 | 0.5674 | 5.043 | 369.14 |
+| 86 × 48 | 3.5, 4, 4.5, 5, 5.5 | 4.5 | 0.5090 | 5.143 | 366.02 |
+
+The 86 × 48 × 4.5 mm candidate reduces forearm mass by 25.31% relative
+to the 76 × 43 × 7.2 mm reference. The required shoulder rating falls
+to 194.871 N·m and the modeled displacement margin grows to 3.98 µm.
+A 5 mm wall on the same profile weighs 0.5611 kg and gives 12.26 µm
+of margin. All ten masses agreed with direct volume calculations.
+Repeat the profile argument once per nominal wall using SI units,
+for example `--layout-profile-m .086 .048 .0045 -.0002 .0002`.
+
+The tool flange limits minimum floor clearance to 6.734 mm at the
+sampled endpoints. The larger tube still needs a swept clearance
+check between poses and a joint interface fit check. These are
+equivalent-load estimates at zero speed.
+
+WEB job 400 [angle refinement](pai-2-compression.md#angular-resolution-near-the-majority-threshold)
+found five of 24 previously missed center majorities. The three-angle
+control detected eight WEB cases and zero source cases out of 27.
+All 13 reports remained New without replies and 43 credits remained.
+No service job or issue was submitted.

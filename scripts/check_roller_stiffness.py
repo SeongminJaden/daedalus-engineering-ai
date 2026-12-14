@@ -8,7 +8,7 @@ import numpy as np
 from scripts.measure_platen_compliance import reactions
 
 
-def sweep(profiles, axes, degrees, offsets, travel, rates):
+def samples(profiles, axes, degrees, offsets, travel, rates):
     rows = []
     for errors in product(offsets, repeat=3):
         lanes = []
@@ -19,6 +19,11 @@ def sweep(profiles, axes, degrees, offsets, travel, rates):
         for ratios in rates:
             share = reactions(lanes, travel, stiffness_ratios=ratios)["shares"][1]
             rows.append(dict(share=share, offsets_deg=errors, stiffness_ratios=ratios))
+    return rows
+
+
+def sweep(profiles, axes, degrees, offsets, travel, rates):
+    rows = samples(profiles, axes, degrees, offsets, travel, rates)
     return dict(travel_mm=travel, cases=len(rows), majority=sum(r["share"] > .5 for r in rows),
                 misses_by_rate=[sum(r["share"] <= .5 for r in rows[j::len(rates)]) for j in range(len(rates))],
                 minimum=min(rows, key=lambda r: r["share"]), maximum=max(rows, key=lambda r: r["share"]))

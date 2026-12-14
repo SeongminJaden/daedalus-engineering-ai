@@ -1829,3 +1829,27 @@ def test_startup_working_point_bending_gravity_and_eccentric_point_inertia():
     assert g-acceleration==pytest.approx(factor*g)
     expected=factor*(static(q,load)-static(q,unloaded))
     assert displacement(q,4.,load)-displacement(q,4.,unloaded)==pytest.approx(expected,abs=1e-15)
+
+
+def test_startup_outer_profile_comparison_reruns_actual_forearm_floor_geometry():
+    from projects.manipulator.startup_torque import compare_startup_profiles
+    kwargs=dict(attachment_layouts={"probe":[["point",0,0,0,.001,.001,.001]]},
+                attachment_layout_loads={"probe":dict(tool_mass_kg=0.,tool_com_m=[0]*3,payload_kg=1.,payload_com_m=[0]*3)},
+                limits_nm=[1000]*6,acceleration_range_rad_s2=(-1.,1.),speed_range_rad_s=(-1.,1.),
+                additional_poses={"home":[0]*6},motor_ratios=[49],rotor_inertia_kg_m2=.0005,braking_power_limit_w=1000.,
+                travel_rad=0.,mount_lift_reach_m=0.,floor_aware_endpoint_ik=True,tip_floor_height_m=-1.,
+                forearm_stress_limit_pa=1e9,tcp_bending_limit=[.1,0,0,1.],layout_startup_torque=True,
+                layout_startup_forearm_stress_limit_pa=1e9,layout_startup_tcp_bending_limit=[.1,0,0,1.])
+    options=[(.076,.043,.004,-.0002,.0002),(.096,.043,.004,-.0002,.0002)]
+    result=compare_startup_profiles([0.]*6,"j3_elbow",1.,layout_profiles_m=options,**kwargs)
+    assert result["stroke_envelope_links"]==["forearm"]
+    group,=result["comparisons"]
+    light,tall=group["candidates"]
+    assert group["status"]=="selected" and group["selected"]["outer_height_m"]==.076
+    assert light["passes"] and tall["passes"]
+    def height(row):
+        return row["geometry"]["minimum_recovered_clearance"]["height_m"]
+    assert height(light)-height(tall)==pytest.approx(.010)
+    assert light["evaluated_walls_m"]==pytest.approx([.0038,.004,.0042])
+    with pytest.raises(ValueError,match="distinct nominal"):
+        compare_startup_profiles([0.]*6,"j3_elbow",1.,layout_profiles_m=options+options,**kwargs)

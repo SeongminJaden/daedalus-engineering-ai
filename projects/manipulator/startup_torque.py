@@ -1672,6 +1672,64 @@ def startup_torque(pose_rad, joint, acceleration_rad_s2, *, payload_kg=0., paylo
     return report
 
 
+def compare_startup_profiles(pose_rad,joint,acceleration_rad_s2,*,layout_profiles_m,**kwargs):
+    """Compare outside profiles at independently recovered endpoints for each layout and length."""
+    if (not layout_profiles_m or not kwargs.get("layout_startup_torque") or not kwargs.get("attachment_layout_loads")
+            or not kwargs.get("floor_aware_endpoint_ik") or kwargs.get("mount_lift_reach_m") is None):
+        raise ValueError("Profile selection needs stock options, floor-aware endpoint recovery, mount lift, layout startup torque and explicit loads")
+    if kwargs.get("layout_forearm_wall_cases_m") or kwargs.get("forearm_walls_m") or kwargs.get("export_selected_directory"):
+        raise ValueError("Specify each wall case in its profile entry. Profile comparison produces a design report.")
+    profiles = {}
+    for row in layout_profiles_m:
+        if len(row)!=5:
+            raise ValueError("Profile entry requires outer height, width, nominal wall and two signed deviations")
+        h,w,t,lo,hi = row
+        walls = profiles.setdefault((h,w),{})
+        if t in walls or not all(math.isfinite(v) for v in row) or lo>hi:
+            raise ValueError("Supply distinct nominal sections with finite, ordered wall deviations")
+        for actual in (t,t+lo,t+hi):
+            _section_changes(starting_sections(),{"forearm":Section(h,w,actual)})
+        walls[t] = (t,lo,hi)
+
+    groups = {}
+    links = list(dict.fromkeys([*(kwargs.get("stroke_envelope_links") or []),"forearm"]))
+    for (height,width),walls in sorted(profiles.items()):
+        sections = dict(kwargs.get("section_overrides") or {})
+        sections["forearm"] = Section(height,width,min(walls))
+        options = dict(kwargs,section_overrides=sections,stroke_envelope_links=links,
+                       layout_forearm_wall_cases_m=list(walls.values()))
+        report = startup_torque(pose_rad,joint,acceleration_rad_s2,**options)
+        reaches = {0.:report["mount_lift_endpoint_reach"]}
+        for candidate in report.get("mount_lift_forearm_length_study",{}).get("candidates",[]):
+            reaches[candidate["length_change_m"]] = candidate["endpoint_reach"]
+        for delta,reach in reaches.items():
+            for name in kwargs["attachment_layout_loads"]:
+                layout = reach["attachment_layout_study"][name]
+                selection = layout["static_wall_study"]["startup_stock_selection"]
+                group = groups.setdefault((delta,name),dict(length_change_m=delta,layout=name,candidates=[],
+                    missing_requirements=selection["missing_requirements"]))
+                poses = layout["endpoint_ik"]["poses"]
+                minimum = min((dict(pose=pose,height_m=r["minimum_height_m"],headroom_m=r["floor_headroom_m"],
+                                    witness=r["minimum_witness"]) for pose,r in poses.items() if r["status"]=="recovered"),
+                              key=lambda v:v["headroom_m"],default=None)
+                geometry = dict(status=layout["status"],accepted_poses=layout["accepted_poses"],
+                                excluded_poses=layout["excluded_poses"],unknown_poses=layout["unknown_poses"],
+                                minimum_recovered_clearance=minimum)
+                for candidate in selection["candidates"]:
+                    t = candidate["nominal_wall_m"]
+                    group["candidates"].append(dict(candidate,outer_height_m=height,outer_width_m=width,
+                        evaluated_walls_m=sorted(set((t,t+walls[t][1],t+walls[t][2]))),geometry=geometry))
+    for group in groups.values():
+        ordered = sorted(group["candidates"],key=lambda r:(r["nominal_forearm_mass_kg"],r["outer_height_m"],
+                                                            r["outer_width_m"],r["nominal_wall_m"]))
+        group["candidates"] = ordered
+        selected = next((row for row in ordered if row["passes"]),None)
+        group["selected"] = ({key:selected[key] for key in ("outer_height_m","outer_width_m","nominal_wall_m",
+                              "nominal_forearm_mass_kg")} if selected else None)
+        group["status"] = "incomplete_requirements" if group["missing_requirements"] else ("selected" if selected else "no_match")
+    return dict(stroke_envelope_links=links,comparisons=list(groups.values()))
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--pose-rad", type=float, nargs=6, required=True)
@@ -1679,6 +1737,8 @@ if __name__ == "__main__":
     parser.add_argument("--forearm-wall-deviation-m", type=float, nargs=3, action="append",
                         metavar=("NOMINAL","MIN_DELTA","MAX_DELTA"),
                         help="Also evaluate a catalog gauge at two signed offsets from nominal in metres; repeat per gauge")
+    parser.add_argument("--layout-profile-m",nargs=5,type=float,action="append",metavar=("HEIGHT","WIDTH","WALL","MIN_DELTA","MAX_DELTA"),
+                        help="Compare forearm outer profiles with nominal and deviated walls at independently recovered layout endpoints")
     parser.add_argument("--forearm-walls-m", nargs="+", type=float,
                         help="Select the lightest eligible forearm from explicit wall thicknesses at fixed outer dimensions")
     parser.add_argument("--forearm-stress-limit-pa", type=float, help="Maximum gravity-only forearm root normal stress magnitude, Pa")
@@ -1750,7 +1810,9 @@ if __name__ == "__main__":
     try:
         layouts = _load_json_mapping(args.attachment_layouts)
         layout_loads = _load_json_mapping(args.attachment_layout_loads)
-        print(json.dumps(startup_torque(args.pose_rad, args.joint, args.acceleration_rad_s2,
+        from functools import partial
+        evaluate = partial(compare_startup_profiles,layout_profiles_m=args.layout_profile_m) if args.layout_profile_m else startup_torque
+        print(json.dumps(evaluate(args.pose_rad, args.joint, args.acceleration_rad_s2,
                          payload_kg=args.payload_kg, payload_com_m=args.payload_com_m, tool_mass_kg=args.tool_mass_kg, tool_com_m=args.tool_com_m, ratio=args.ratio,
                          additional_poses=load_waypoints(args.additional_poses) if args.additional_poses else None, interior_samples=args.interior_samples, gravity_structure=args.gravity_structure,
                          forearm_stress_limit_pa=args.forearm_stress_limit_pa, tool_bending_limit_m=args.tool_bending_limit_m, forearm_walls_m=args.forearm_walls_m, forearm_wall_deviations_m=args.forearm_wall_deviation_m, export_selected_directory=args.export_selected, tcp_bending_limit=args.tcp_bending_limit, probe_length_limit=args.probe_length_limit,

@@ -335,3 +335,35 @@ def test_unequal_roller_stiffness_balances_force_and_releases_low_contacts():
     for ratios in ([1., 1.], [1., 0., 1.], [1., np.nan, 1.]):
         with pytest.raises(ValueError, match="stiffness"):
             reactions(lanes, .6, stiffness_ratios=ratios)
+
+
+def test_rescan_tracks_missed_cases_separately_from_common_angle_hits():
+    from scripts.rescan_roller_stiffness import coverage
+
+    shares = np.array([[.5, .4, .9], [.51, .43, .2], [.49, .6, .1]])
+    result = coverage(shares, 0)
+    assert result["best_step"] == 2
+    assert result["recovered"] == 1 and result["recovered_anywhere"] == 2
+    assert result["lowest_individual_peak"] == pytest.approx(.51)
+    with pytest.raises(ValueError, match="No missed"):
+        coverage(np.ones((2, 3)), 0)
+
+
+def test_center_16_refined_angles_add_five_distinct_majorities():
+    import json
+    from pathlib import Path
+    from scripts.check_roller_stiffness import samples
+
+    data = Path(__file__).resolve().parents[1] / "docs/physical_ai"
+    def read(name):
+        return json.loads((data / f"workcell-web-400-{name}.json").read_text())
+
+    axes = np.array(read("roller-width")["axes_xy_m"])[15:18]
+    hulls = read("roller-hulls")
+    for key, counts in (("source", [0, 0, 0]), ("decoded", [3, 6, 8])):
+        profiles = list(map(np.asarray, hulls[key]["xy_mm"][15:18]))
+        seen = set()
+        for angle, expected in zip((157.5, 157., 158.), counts, strict=True):
+            rows = samples(profiles, axes, angle, [0., -.5, .5], 1.1, [(1.1, .9, 1.1)])
+            seen.update(r["offsets_deg"] for r in rows if r["share"] > .5)
+            assert len(seen) == expected
