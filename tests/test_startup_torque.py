@@ -1966,6 +1966,11 @@ def test_startup_outer_profile_comparison_reruns_actual_forearm_floor_geometry()
         with pytest.raises(ValueError,match="[Gg]rasp axis"):
             compare_startup_profiles([0.]*6,"j3_elbow",1.,layout_profiles_m=options[:1],layout_grasp_axes=axes,
                 layout_grasp_uncertainties=[("point",0.,0.)],**grasp_options,**compare)
+    for entries in [[("point",0,0,0)],[("point",.1,-.01,0)],[("point",.1,0,float("inf"))],
+                    [("unknown",.1,0,0)],[("point",.1,0,0)]*2]:
+        with pytest.raises(ValueError,match="Pin stations"):
+            compare_startup_profiles([0.]*6,"j3_elbow",1.,layout_profiles_m=options[:1],layout_grasp_pin_stations_m=entries,
+                layout_grasp_axes=[("point",0,1,0)],layout_grasp_uncertainties=[("point",0.,0.)],**grasp_options,**compare)
     with pytest.raises(ValueError,match="Unknown attachment"):
         compare_startup_profiles([0.]*6,"j3_elbow",1.,layout_profiles_m=options[:1],
             layout_attachment_interference_pairs=[("unknown","forearm")],**compare)
@@ -2432,3 +2437,22 @@ def test_grasp_sizing_rechecks_each_constraint_as_directional_bounds_switch():
     assert report["limiting_pair"]==moving["pair"]
     assert report["maximum_rotation_rad"]==pytest.approx(2*math.asin(.002/.2))
     assert report["replay_lower_distance_m"]>=.004
+
+def test_two_pin_stations_angle_and_equal_radius_replay():
+    import math
+    from projects.manipulator.stock_interference import _pin_station_tolerances
+    cone={"maximum_half_angle_rad":.003520719380128426,"status":"limited"}
+    def study(a,b):
+        return _pin_station_tolerances(cone,.1,a,b)
+    design=study(.00015,.00020)
+    # Opposite radial errors in one transverse direction attain the largest tilt.
+    assert design["worst_case_half_angle_upper_rad"]==pytest.approx(math.atan2(.00035,.1))
+    assert design["passes"] and not study(.00015,.00021)["passes"]
+    radius=design["maximum_equal_radius_m"]
+    assert radius==pytest.approx(.05*math.tan(cone["maximum_half_angle_rad"]))
+    assert design["equal_diametric_zone_m"]==2*radius and study(radius,radius)["passes"]
+    over=math.nextafter(radius,math.inf)
+    assert not study(over,over)["passes"]
+    assert study(0.,0.)["worst_case_half_angle_upper_rad"]==0.
+    unknown=_pin_station_tolerances({"status":"unassessed","maximum_half_angle_rad":None},.1,0.,0.)
+    assert unknown["passes"] is None and unknown["status"]=="unassessed"

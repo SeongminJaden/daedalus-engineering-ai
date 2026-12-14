@@ -7066,3 +7066,32 @@ replayed gap in `grasp_axis_cone_sizing.workpiece`. The result applies
 to separation from the rigid terminal link. Other links retain their
 existing checks at the specified nominal axis. An installation error
 larger than this cone needs another clearance analysis.
+
+#### Locating tolerances at two pin stations
+
+A drawing can specify radial position tolerances at two stations along
+the pin. For the Y-pin example, add
+`--layout-grasp-pin-stations-m workpiece .1 .00015 .00020`.
+The first value is the fixed axial spacing in metres. The next two are
+the radii of independent circular tolerance zones in parallel planes
+normal to the nominal pin. Each nominal station center lies on the pin
+axis. The command computes the cone diagnostic automatically.
+
+Opposite transverse errors attain the maximum tilt
+`atan2(radius_A + radius_B, axial_span)`. With a 100 mm span and
+radii of 0.15 and 0.20 mm, that tilt is about 0.200534° and meets the
+0.201722° cone. Increasing the second radius to 0.21 mm gives about
+0.206264°, exceeding the supported cone. For equal radii the limiting
+radius is half the span times the tangent of the allowable angle.
+The guarded equal radius in this case is 0.176036696 mm, corresponding
+to a diametric zone of 0.352073393 mm (rounded).
+Read `grasp_axis_cone_sizing.workpiece.pin_stations` for the guarded
+equal radius, its diametric tolerance zone and the verdict for the
+specified pair. Stock selection continues to use nominal-axis inputs.
+
+Only the direction of the line joining the station centers enters
+this check. Moving the pivot of a rotation preserves projection onto
+the actual pin direction. Any separate shift of the installed workpiece
+relative to the flange must be included in the independent translation
+allowance already supplied. This model assumes fixed axial spacing and
+a straight rigid pin.

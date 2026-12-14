@@ -732,3 +732,25 @@ def test_local_support_peak_can_exceed_a_passing_full_turn_grid(monkeypatch):
     assert local["peak"]["difference"] > .21 and local["first_deg"] > 0.
     with pytest.raises(ValueError, match="replay"):
         rates.check_peak([None, "source", None], "trial", None, {}, dict(peak, difference=.1), .21)
+
+
+def test_soft_support_refinement_replays_coarse_control_and_finds_missed_peak(monkeypatch):
+    from scripts import check_soft_roller_peaks as soft
+    from scripts import sweep_roller_rates as rates
+
+    def curve(profiles, axes, angles, settings):
+        if profiles[1] == "source":
+            return np.zeros_like(angles)
+        return .22*np.exp(-((angles-.125)/.05)**2)
+
+    monkeypatch.setattr(soft, "curve", curve)
+    monkeypatch.setattr(rates, "curve", curve)
+    angles = np.arange(5760)*.0625
+    source = np.zeros_like(angles)
+    baseline = dict(exceeded=0, peak=dict(difference=.22*np.exp(-6.25)))
+    args = (["left", "source", "right"], "web", None, {}, angles, source)
+    result = soft.refine(*args, baseline, .21)
+    assert result["fine"]["exceeded"] == 1
+    assert result["local"]["peak"]["degrees"] == pytest.approx(.125)
+    with pytest.raises(ValueError, match="Coarse grid"):
+        soft.refine(*args, dict(baseline, exceeded=1), .21)

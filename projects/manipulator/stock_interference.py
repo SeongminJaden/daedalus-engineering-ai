@@ -124,6 +124,41 @@ def _size_pin_cone(name,translation,records,missing,required):
                 limiting_difference_corner=min(corners,key=lambda corner:projected(corner,angle)))
 
 
+def _pin_station_tolerances(cone,span,radius_a,radius_b):
+    from sys import float_info
+    from .backlash_sweep import _greatest_accepted
+
+    def tilt(a,b):
+        if not (a or b):
+            return 0.
+        total = a+b
+        if math.isfinite(total):
+            angle = math.atan2(total,span)
+        else:
+            angle = math.atan2(a/2+b/2,span/2)
+        return min(math.pi/2,angle+4*math.ulp(angle))
+
+    actual = tilt(radius_a,radius_b)
+    limit = cone["maximum_half_angle_rad"]
+    output = dict(axial_span_m=span,radius_a_m=radius_a,radius_b_m=radius_b,
+                  worst_case_half_angle_upper_rad=actual,allowable_half_angle_rad=limit,
+                  passes=None,maximum_equal_radius_m=None,equal_diametric_zone_m=None)
+    if limit is None:
+        return dict(output,status=cone["status"])
+    passes = actual<=limit
+    output.update(status="supported" if passes else "exceeds_supported_cone",passes=passes,
+                  angle_headroom_rad=limit-actual)
+    if limit==math.pi/2:
+        return dict(output,equal_radius_unbounded=True)
+    equal = _greatest_accepted(float_info.max,lambda r:tilt(r,r)<=limit)
+    output.update(maximum_equal_radius_m=equal,equal_radius_unbounded=False)
+    if equal<=float_info.max/2:
+        output["equal_diametric_zone_m"] = 2*equal
+    else:
+        output["diameter_exceeds_binary64"] = True
+    return output
+
+
 def _size_grasp_tolerance(uncertainties,records,required,missing,blocked,*,dimension="rotation"):
     from .backlash_sweep import _greatest_accepted
 
@@ -269,7 +304,8 @@ def _relative_radii(arm,bodies,pairs):
     return result
 
 
-def sampled_self_interference(arm,layout,segments,pairs,*,continuous=False,tracking_errors=None,minimum_distance_m=None,attachment_boxes=None,grasp_uncertainties=None,grasp_pivots_m=None,grasp_axes=None,size_grasp_rotation=False,size_grasp_translation=False,size_grasp_scale=False,size_grasp_axis_cone=False):
+def sampled_self_interference(arm,layout,segments,pairs,*,continuous=False,tracking_errors=None,minimum_distance_m=None,attachment_boxes=None,grasp_uncertainties=None,grasp_pivots_m=None,grasp_axes=None,size_grasp_rotation=False,size_grasp_translation=False,size_grasp_scale=False,size_grasp_axis_cone=False,grasp_pin_stations_m=None):
+    size_grasp_axis_cone = size_grasp_axis_cone or bool(grasp_pin_stations_m)
     continuous = continuous or tracking_errors is not None or grasp_uncertainties is not None
     pairs = [tuple(pair) for pair in pairs]
     bodies = {}
@@ -452,4 +488,7 @@ def sampled_self_interference(arm,layout,segments,pairs,*,continuous=False,track
     if size_grasp_axis_cone:
         report["grasp_axis_cone_sizing"] = {name:_size_pin_cone(name,grasp_uncertainties[name][0],grasp_bounds,missing,minimum_distance_m)
                                             for name in axes}
+        for name,station in (grasp_pin_stations_m or {}).items():
+            cone = report["grasp_axis_cone_sizing"][name]
+            cone["pin_stations"] = _pin_station_tolerances(cone,*station)
     return report

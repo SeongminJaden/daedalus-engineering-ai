@@ -1,0 +1,147 @@
+{
+  "job": 400,
+  "limit": 0.21,
+  "start_deg": 7.1875,
+  "results": [
+    {
+      "center": 7,
+      "settings": {
+        "travel_mm": 1.4,
+        "offsets_deg": [
+          0.5,
+          0.5,
+          -0.5
+        ],
+        "stiffness_ratios": [
+          1.1,
+          1.1,
+          1.1
+        ]
+      },
+      "reports": {
+        "web": {
+          "fine": {
+            "samples": 5760,
+            "exceeded": 0,
+            "runs": [],
+            "peak": {
+              "degrees": 352.0,
+              "source": 0.3221925774033992,
+              "trial": 0.5131883982471451,
+              "difference": 0.19099582084374594
+            }
+          },
+          "local": {
+            "samples": 201,
+            "step_deg": 0.0025,
+            "exceeded": 0,
+            "first_deg": null,
+            "last_deg": null,
+            "peak": {
+              "degrees": 352.0375,
+              "difference": 0.19120578976425412,
+              "source": 0.32219453994778574,
+              "trial": 0.5134003297120399
+            }
+          }
+        },
+        "registered": {
+          "fine": {
+            "samples": 5760,
+            "exceeded": 0,
+            "runs": [],
+            "peak": {
+              "degrees": 292.0,
+              "source": 0.32220649372304044,
+              "trial": 0.4876288209546578,
+              "difference": 0.16542232723161737
+            }
+          },
+          "local": {
+            "samples": 201,
+            "step_deg": 0.0025,
+            "exceeded": 0,
+            "first_deg": null,
+            "last_deg": null,
+            "peak": {
+              "degrees": 292.0175,
+              "difference": 0.16543027864415955,
+              "source": 0.32220649081803976,
+              "trial": 0.4876367694621993
+            }
+          }
+        }
+      }
+    },
+    {
+      "center": 10,
+      "settings": {
+        "travel_mm": 1.4,
+        "offsets_deg": [
+          0.5,
+          0.5,
+          -0.5
+        ],
+        "stiffness_ratios": [
+          1.1,
+          1.1,
+          1.1
+        ]
+      },
+      "reports": {
+        "web": {
+          "fine": {
+            "samples": 5760,
+            "exceeded": 0,
+            "runs": [],
+            "peak": {
+              "degrees": 187.0,
+              "source": 0.32219069545054657,
+              "trial": 0.5117170434016753,
+              "difference": 0.18952634795112877
+            }
+          },
+          "local": {
+            "samples": 201,
+            "step_deg": 0.0025,
+            "exceeded": 0,
+            "first_deg": null,
+            "last_deg": null,
+            "peak": {
+              "degrees": 187.0125,
+              "difference": 0.1896674283043051,
+              "source": 0.3221906960789617,
+              "trial": 0.5118581243832668
+            }
+          }
+        },
+        "registered": {
+          "fine": {
+            "samples": 5760,
+            "exceeded": 0,
+            "runs": [],
+            "peak": {
+              "degrees": 247.0,
+              "source": 0.3221953534624004,
+              "trial": 0.49156699300947826,
+              "difference": 0.16937163954707785
+            }
+          },
+          "local": {
+            "samples": 201,
+            "step_deg": 0.0025,
+            "exceeded": 0,
+            "first_deg": null,
+            "last_deg": null,
+            "peak": {
+              "degrees": 247.0225,
+              "difference": 0.16949140587796085,
+              "source": 0.3221953541465797,
+              "trial": 0.49168676002454054
+            }
+          }
+        }
+      }
+    }
+  ]
+}

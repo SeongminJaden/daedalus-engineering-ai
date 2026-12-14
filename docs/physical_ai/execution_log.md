@@ -10020,3 +10020,34 @@ The next control should check whether finer sampling changes the
 zero counts at 1.4 mm. The guide and dashboard were checked.
 All 13 reports remained New without replies. No submission was
 made and 43 credits remained.
+
+### Pin station spacing
+
+The [two-station check](../../core/assembly/README.md#locating-tolerances-at-two-pin-stations)
+uses independent transverse position radii A and B at a fixed axial
+span. The following examples keep the Y pin, 0.5 mm translation
+allowance and 4 mm flange clearance from the cone study. The final
+column gives the limit for an alternative design with equal radii.
+
+| Span (mm) | A (mm) | B (mm) | Worst projected gap (mm) | Equal radius limit (mm, rounded down) |
+| ---: | ---: | ---: | ---: | ---: |
+| 50 | 0.15 | 0.20 | 3.505846 | 0.08801 |
+| 100 | 0.15 | 0.20 | 4.002945 | 0.17603 |
+| 100 | 0.15 | 0.21 | 3.988742 | 0.17603 |
+| 150 | 0.15 | 0.21 | 4.159168 | 0.26405 |
+
+We placed the two station centers at opposite radial extremes along
+the governing transverse direction, formed the line between them
+and projected all 64 corner differences onto its unit direction.
+All four comparisons agreed with the station verdict. At 100 mm
+the passing pair has only 2.945 µm of modeled surplus. The separate
+nominal stock selection does not reject a station pair outside the
+cone. Axial spacing error, elastic motion and fixture repeatability
+are unmeasured.
+
+WEB job 400 [soft support replay](pai-2-compression.md#refinement-at-14-mm-reference-travel)
+found no exceedances at 1.4 mm on the refined grids. The largest
+observed error was 19.121 percentage points. A follow-up can test
+other phase offsets near that peak. The WEB guide and dashboard
+were checked. All 13 reports remained New without replies. No
+submission was made and 43 credits remained.

@@ -1429,6 +1429,31 @@ The 1.4 mm result covers the original grid only. The local windows
 do not establish a continuous maximum. All comparisons are static
 and use the archived job 400 geometry.
 
+#### Refinement at 1.4 mm reference travel
+
+At W/k = 1.4 mm with all three rate ratios at 1.1 we repeated the
+turn at 0.0625° spacing. Every fourth sample reproduced the earlier
+peak error and count on the 0.25° grid. We then checked 201 commands
+spaced 0.0025° apart in a ±0.25° window around each new maximum.
+
+| Center | Middle profile | Full-turn peak (points) | Local peak (points) | Local peak command |
+| ---: | --- | ---: | ---: | ---: |
+| 7 | WEB | 19.100 | 19.121 | 352.0375° |
+| 7 | Registered | 16.542 | 16.543 | 292.0175° |
+| 10 | WEB | 18.953 | 18.967 | 187.0125° |
+| 10 | Registered | 16.937 | 16.949 | 247.0225° |
+
+No error exceeded 21 percentage points on the four 5,760-command
+grids or in the four overlapping local windows. Replaying the windows
+with rotation matrices and equivalent unit-rate travel of 1.4/1.1 mm
+reproduced all four peaks to within 1e-9 in load share. These samples
+leave at least 1.879 points of margin at the specified offsets.
+The contrast with the 1.1 mm case depends on the spring assumptions.
+The calculation does not bound unsampled commands or other offsets.
+
+Run `python -m scripts.check_soft_roller_peaks` for the
+[settings and peak comparisons](workcell-web-400-soft-peaks.json).
+
 #### Which roller profiles reproduce the high central load?
 
 We evaluated all eight combinations of source and WEB roller profiles
