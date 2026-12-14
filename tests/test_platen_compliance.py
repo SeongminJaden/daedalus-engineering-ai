@@ -787,3 +787,13 @@ def test_interleaved_grids_preserve_phase_pairs_and_separate_overlapping_majorit
     assert [g["web"]["pairs"] for g in groups] == [4]*4
     assert [g["web"]["majority_gained"] for g in groups] == [0, 2, 0, 0]
     assert [g["both_majority"] for g in groups] == [0, 1, 0, 0]
+
+
+def test_uniform_commands_cover_one_turn_without_duplicate_endpoint():
+    from scripts.check_uniform_roller_phase import commands
+
+    assert commands(0.) == list(range(360))
+    assert commands(.25) == [j+.25 for j in range(360)]
+    for invalid in (-.25, 1., float("nan")):
+        with pytest.raises(ValueError, match="origin"):
+            commands(invalid)

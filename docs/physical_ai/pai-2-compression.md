@@ -1518,6 +1518,32 @@ Run `python -m scripts.check_uniform_roller_phase` for the
 Replaying each grid's maximum middle share with complex rotations
 reproduced the 16 source and trial pairs within 1e-10 in load share.
 
+#### Sensitivity to the first sampled angle
+
+We changed only the first command from 0.25° to 0°, retaining 360
+commands at 1° spacing and 27 offset triples per center. Each cell
+counts settings where the middle share exceeded half the load out
+of 9,720 per center. The source count was zero on both grids.
+
+| Center | WEB at 0.25° start | WEB at 0° start | Registered at 0.25° start | Registered at 0° start |
+| ---: | ---: | ---: | ---: | ---: |
+| 7 | 120 | 134 | 0 | 4 |
+| 10 | 148 | 157 | 0 | 9 |
+
+All 13 registered majority cases occurred at five center/command
+combinations. For each of these commands we replayed all 27 triples
+at the next quarter degree. None of the shifted cases retained a
+majority. For example, at center 10 and offsets (+0.5°, −0.5°, +0.5°)
+the registered middle share fell from 50.589% at 247° to 49.941% at
+247.25°. The source share at 247° was 35.562%. Both grids stayed
+within the separate 21-point absolute error criterion.
+
+Run `python -m scripts.check_uniform_roller_phase --origin 0`
+for the [integer-angle results](workcell-web-400-integer-phase.json).
+Omitting the flag reproduces the preceding quarter-degree start.
+These static grids measure sensitivity to the sampling origin.
+They cannot bound unsampled peaks or predict operating frequencies.
+
 #### Which roller profiles reproduce the high central load?
 
 We evaluated all eight combinations of source and WEB roller profiles

@@ -7147,3 +7147,29 @@ falls between representable values. A tolerance that permits zero
 spacing fails the two-station model. The input describes tolerance on
 the distance between stations, with the two independent radial
 tolerances specified separately.
+
+#### Require qualified pin stations during stock selection
+
+Append `--require-layout-grasp-pin-stations` to the preceding 86 × 48 mm
+profile comparison to use the station inspection limits as acceptance
+criteria. All declared station pairs must pass for the stock candidate.
+For each pair, the selector uses its shortest manufactured span when a
+spacing tolerance was supplied and its specified fixed span otherwise.
+A missing terminal-link assessment also disqualifies the candidate.
+
+For the Y-pin layout and 4 mm gap, use these arguments with the
+preceding study.
+
+```sh
+--layout-grasp-pin-stations-m workpiece .102252 .00015 .00021 \
+--layout-grasp-pin-span-tolerance-m workpiece .000010 \
+--require-layout-grasp-pin-stations
+```
+
+At 102.252 mm nominal the short endpoint exceeds the supported cone.
+The profile group returns `no_match`, with a `pin_station_clearance`
+rejection for the workpiece. Replacing `.102252` with `.102262` restores
+selection of the 86 × 48 × 4.5 mm forearm for the +4 mm length design.
+The candidate records the basis, angular demand and allowable angle
+under `geometry.pin_station_qualification.attachments.workpiece`.
+Omitting the requirement flag keeps the station results diagnostic.

@@ -20,7 +20,14 @@ def interleaved(reference, web, registered, limit):
     return groups
 
 
-def measure(data):
+def commands(origin):
+    if not 0 <= origin < 1:
+        raise ValueError("Grid origin must be in [0, 1) degrees")
+    return [j + origin for j in range(360)]
+
+
+def measure(data, origin=.25):
+    grid = commands(origin)
     def read(name):
         return json.loads((data / f"workcell-web-400-{name}.json").read_text())
 
@@ -41,8 +48,7 @@ def measure(data):
         series = []
         for middle in (src[1], web, registered):
             rows = []
-            for j in range(360):
-                command = j + .25
+            for command in grid:
                 trials = samples([src[0], middle, src[2]], axes[group], command, offsets,
                                  settings["travel_mm"], [settings["stiffness_ratios"]])
                 rows.extend(dict(t, command_deg=command) for t in trials)
@@ -55,4 +61,7 @@ def measure(data):
 
 
 if __name__ == "__main__":
-    print(json.dumps(measure(Path("docs/physical_ai")), indent=2, allow_nan=False))
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--origin", type=float, default=.25, help="First command in degrees, in [0, 1)")
+    print(json.dumps(measure(Path("docs/physical_ai"), parser.parse_args().origin), indent=2, allow_nan=False))

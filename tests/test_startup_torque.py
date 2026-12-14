@@ -1971,6 +1971,17 @@ def test_startup_outer_profile_comparison_reruns_actual_forearm_floor_geometry()
         with pytest.raises(ValueError,match="Pin stations"):
             compare_startup_profiles([0.]*6,"j3_elbow",1.,layout_profiles_m=options[:1],layout_grasp_pin_stations_m=entries,
                 layout_grasp_axes=[("point",0,1,0)],layout_grasp_uncertainties=[("point",0.,0.)],**grasp_options,**compare)
+    with pytest.raises(ValueError,match="at least one declared station pair"):
+        compare_startup_profiles([0.]*6,"j3_elbow",1.,layout_profiles_m=options[:1],require_layout_grasp_pin_stations=True,**compare)
+    # This requested pair involves the forearm, so no terminal-link cone is available.
+    gated=compare_startup_profiles([0.]*6,"j3_elbow",1.,layout_profiles_m=options[:1],require_layout_grasp_pin_stations=True,
+        layout_grasp_pin_stations_m=[("point",.1,0.,0.)],layout_grasp_axes=[("point",0,1,0)],
+        layout_grasp_uncertainties=[("point",0.,0.)],**grasp_options,**compare)
+    group=gated["comparisons"][0]
+    assert group["selected"] is None
+    rejected=group["candidates"][0]
+    assert not rejected["geometry"]["pin_station_qualification"]["passes"]
+    assert dict(check="pin_station_clearance",attachment="point",basis="fixed_span",status="unassessed") in rejected["rejection_reasons"]
     for entries in [[("bad",.01)],[("point",float("nan"))],[("point",-.01)],[("point",.01)]*2]:
         with pytest.raises(ValueError,match="Pin span tolerance"):
             compare_startup_profiles([0.]*6,"j3_elbow",1.,layout_profiles_m=options[:1],layout_grasp_pin_span_tolerances_m=entries,
@@ -2506,3 +2517,18 @@ def test_manufactured_station_spacing_rounds_bounds_and_replays_minimum_nominal(
     assert free["passes"] and free["minimum_nominal_span_m"] is None and free["nominal_span_infimum_m"]==.001
     unknown=study(.01,.001,c=dict(maximum_half_angle_rad=None,status="unassessed"))[1]
     assert unknown["passes"] is None and unknown["nominal_sizing_status"]=="unassessed"
+
+def test_pin_station_qualification_requires_all_declared_checks_at_requested_basis():
+    from projects.manipulator.startup_torque import _pin_station_qualification
+    records={"tool":{"pin_stations":{"passes":True,"status":"supported"}},
+             "part":{"pin_stations":{"passes":True,"status":"supported","manufacturing_span":{"passes":False,"status":"exceeds_supported_cone"}}}}
+    def qualify(tolerances):
+        return _pin_station_qualification(["tool","part"],tolerances,{"grasp_axis_cone_sizing":records})
+    assert qualify({})["passes"]
+    result=qualify({"part":.001})
+    assert not result["passes"] and result["attachments"]["part"]["basis"]=="manufacturing_span"
+    assert result["attachments"]["tool"]["basis"]=="fixed_span"
+    del records["part"]["pin_stations"]["manufacturing_span"]
+    assert qualify({"part":0.})["attachments"]["part"]["status"]=="unassessed"
+    del records["tool"]
+    assert not qualify({})["passes"]

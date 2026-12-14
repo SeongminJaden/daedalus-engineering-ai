@@ -10114,3 +10114,31 @@ registered geometry peaked just below half load despite the earlier
 dependence on grid origin. The guide and dashboard were checked.
 All 13 issues remained New without replies. No job or report was
 submitted and the balance remained 43 credits.
+
+### Pin station qualification in profile selection
+
+We repeated the three-profile offset-grip study at +4 mm forearm
+length and 36 mm lift with the Y pin, 0.15 and 0.21 mm radial
+tolerances, ±0.010 mm station spacing tolerance and a 4 mm required
+gap. The extended-to-folded check used 200 intervals. The optional
+[station requirement](../../core/assembly/README.md#require-qualified-pin-stations-during-stock-selection)
+adds a rejection reason for every station pair lacking a passing check.
+
+| Nominal span | Station requirement | Eligible sections, H × W × wall in mm | Selection |
+| ---: | --- | --- | --- |
+| 102.252 mm | Off | 76 × 43 × 7.2 and 86 × 48 × 4.5 | 86 × 48 × 4.5 |
+| 102.252 mm | On | None | No match |
+| 102.262 mm | On | 76 × 43 × 7.2 and 86 × 48 × 4.5 | 86 × 48 × 4.5 |
+
+The 82 × 43 × 5 mm option failed the startup working-point bending
+limit in all three runs. Increasing the pin span restored the lighter
+0.509020 kg profile without relaxing the structural checks. The
+preceding manufacturing study quantifies its small clearance margin.
+These calculations assume rigid pin geometry.
+
+WEB job 400 [grid-origin control](pai-2-compression.md#sensitivity-to-the-first-sampled-angle)
+found 291 WEB and 13 registered majority cases on the integer grid.
+The next control can bracket the registered transitions at fixed
+phase triples. The guide and dashboard were checked. All 13 reports
+remained New without replies. No submission was made and 43 credits
+remained.

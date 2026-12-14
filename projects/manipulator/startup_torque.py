@@ -1678,8 +1678,22 @@ def startup_torque(pose_rad, joint, acceleration_rad_s2, *, payload_kg=0., paylo
     return report
 
 
+def _pin_station_qualification(stations,span_tolerances,interference):
+    checks = {}
+    for attachment in stations:
+        cone = interference.get("grasp_axis_cone_sizing",{}).get(attachment,{})
+        station = cone.get("pin_stations",{})
+        manufactured = attachment in span_tolerances
+        evidence = station.get("manufacturing_span",{}) if manufactured else station
+        checks[attachment] = dict(basis="manufacturing_span" if manufactured else "fixed_span",
+                                  status=evidence.get("status","unassessed"),passes=evidence.get("passes"),
+                                  angle_upper_rad=evidence.get("worst_case_half_angle_upper_rad"),
+                                  allowable_half_angle_rad=cone.get("maximum_half_angle_rad"))
+    return dict(passes=all(check["passes"] is True for check in checks.values()),attachments=checks)
+
+
 def compare_startup_profiles(pose_rad,joint,acceleration_rad_s2,*,layout_profiles_m,layout_clearance_segments=None,
-                             require_continuous_layout_clearance=False,layout_tracking_error_rad=None,size_layout_tracking_error_scale=False,scale_layout_tracking_joints=None,check_layout_tracking_travel=False,layout_interference_pairs=None,require_continuous_layout_separation=False,require_tracking_layout_separation=False,minimum_layout_separation_m=None,layout_attachment_interference_pairs=None,layout_grasp_uncertainties=None,layout_grasp_pivots_m=None,layout_grasp_axes=None,size_layout_grasp_rotation=False,size_layout_grasp_translation=False,size_layout_grasp_scale=False,size_layout_grasp_axis_cone=False,layout_grasp_pin_stations_m=None,layout_grasp_pin_span_tolerances_m=None,**kwargs):
+                             require_continuous_layout_clearance=False,layout_tracking_error_rad=None,size_layout_tracking_error_scale=False,scale_layout_tracking_joints=None,check_layout_tracking_travel=False,layout_interference_pairs=None,require_continuous_layout_separation=False,require_tracking_layout_separation=False,minimum_layout_separation_m=None,layout_attachment_interference_pairs=None,layout_grasp_uncertainties=None,layout_grasp_pivots_m=None,layout_grasp_axes=None,size_layout_grasp_rotation=False,size_layout_grasp_translation=False,size_layout_grasp_scale=False,size_layout_grasp_axis_cone=False,layout_grasp_pin_stations_m=None,layout_grasp_pin_span_tolerances_m=None,require_layout_grasp_pin_stations=False,**kwargs):
     """Compare outside profiles at independently recovered endpoints for each layout and length."""
     if (not layout_profiles_m or not kwargs.get("layout_startup_torque") or not kwargs.get("attachment_layout_loads")
             or not kwargs.get("floor_aware_endpoint_ik") or kwargs.get("mount_lift_reach_m") is None):
@@ -1762,6 +1776,8 @@ def compare_startup_profiles(pose_rad,joint,acceleration_rad_s2,*,layout_profile
                 or values[0]<=0 or min(values[1:])<0):
             raise ValueError("Pin stations require a distinct attachment with a declared axis, positive span and two finite nonnegative radii")
         stations[attachment] = values
+    if require_layout_grasp_pin_stations and not stations:
+        raise ValueError("Pin station qualification requires at least one declared station pair")
     span_tolerances = {}
     for attachment,tolerance in layout_grasp_pin_span_tolerances_m or ():
         tolerance = float(tolerance)
@@ -1876,6 +1892,13 @@ def compare_startup_profiles(pose_rad,joint,acceleration_rad_s2,*,layout_profile
                                 gate_failures.append(dict(check="continuous_self_interference",status=status))
                         elif interference["status"]!="sampled_clear":
                             gate_failures.append(dict(check="sampled_self_interference",status=interference["status"]))
+                if require_layout_grasp_pin_stations:
+                    qualification = _pin_station_qualification(stations,span_tolerances,geometry.get("sampled_self_interference",{}))
+                    geometry["pin_station_qualification"] = qualification
+                    for attachment,station in qualification["attachments"].items():
+                        if station["passes"] is not True:
+                            gate_failures.append(dict(check="pin_station_clearance",attachment=attachment,
+                                                      basis=station["basis"],status=station["status"]))
                 for candidate in selection["candidates"]:
                     t = candidate["nominal_wall_m"]
                     row = dict(candidate,outer_height_m=height,outer_width_m=width,
@@ -1906,6 +1929,8 @@ if __name__ == "__main__":
     parser.add_argument("--minimum-layout-separation-m",type=float,help="Required minimum distance between each continuously checked link-box pair in metres")
     parser.add_argument("--require-tracking-layout-separation",action="store_true",help="Require continuous separation of the named link pairs under the full tracking error bounds")
     parser.add_argument("--require-continuous-layout-separation",action="store_true",help="Bound relative motion of the requested link boxes between segment samples")
+    parser.add_argument("--require-layout-grasp-pin-stations",action="store_true",
+                        help="Select stock only when every supplied pin station pair meets the clearance cone at its shortest specified spacing")
     parser.add_argument("--layout-grasp-pin-span-tolerance-m",nargs=2,action="append",metavar=("ATTACHMENT","PLUS_MINUS_TOLERANCE_M"),
                         help="Check the shortest manufactured spacing and size its minimum nominal value")
     parser.add_argument("--layout-grasp-pin-stations-m",nargs=4,action="append",metavar=("ATTACHMENT","AXIAL_SPAN","RADIUS_A","RADIUS_B"),
@@ -2006,7 +2031,7 @@ if __name__ == "__main__":
         layouts = _load_json_mapping(args.attachment_layouts)
         layout_loads = _load_json_mapping(args.attachment_layout_loads)
         from functools import partial
-        if (args.layout_clearance_segment or args.require_continuous_layout_clearance or args.layout_tracking_error_rad or args.size_layout_tracking_error_scale or args.scale_layout_tracking_joints or args.check_layout_tracking_travel or args.layout_interference_pair or args.require_continuous_layout_separation or args.require_tracking_layout_separation or args.minimum_layout_separation_m is not None or args.layout_attachment_interference_pair or args.layout_grasp_uncertainty or args.layout_grasp_pivot_m or args.layout_grasp_axis or args.size_layout_grasp_rotation or args.size_layout_grasp_translation or args.size_layout_grasp_scale or args.size_layout_grasp_axis_cone or args.layout_grasp_pin_stations_m or args.layout_grasp_pin_span_tolerance_m) and not args.layout_profile_m:
+        if (args.layout_clearance_segment or args.require_continuous_layout_clearance or args.layout_tracking_error_rad or args.size_layout_tracking_error_scale or args.scale_layout_tracking_joints or args.check_layout_tracking_travel or args.layout_interference_pair or args.require_continuous_layout_separation or args.require_tracking_layout_separation or args.minimum_layout_separation_m is not None or args.layout_attachment_interference_pair or args.layout_grasp_uncertainty or args.layout_grasp_pivot_m or args.layout_grasp_axis or args.size_layout_grasp_rotation or args.size_layout_grasp_translation or args.size_layout_grasp_scale or args.size_layout_grasp_axis_cone or args.layout_grasp_pin_stations_m or args.layout_grasp_pin_span_tolerance_m or args.require_layout_grasp_pin_stations) and not args.layout_profile_m:
             raise ValueError("Inter-pose clearance segments require a layout profile comparison")
         evaluate = partial(compare_startup_profiles,layout_profiles_m=args.layout_profile_m,
                            layout_clearance_segments=args.layout_clearance_segment,require_continuous_layout_clearance=args.require_continuous_layout_clearance,
@@ -2017,7 +2042,8 @@ if __name__ == "__main__":
                            layout_grasp_uncertainties=args.layout_grasp_uncertainty,layout_grasp_pivots_m=args.layout_grasp_pivot_m,layout_grasp_axes=args.layout_grasp_axis,size_layout_grasp_rotation=args.size_layout_grasp_rotation,
                            size_layout_grasp_translation=args.size_layout_grasp_translation,size_layout_grasp_scale=args.size_layout_grasp_scale,size_layout_grasp_axis_cone=args.size_layout_grasp_axis_cone,
                            layout_grasp_pin_stations_m=args.layout_grasp_pin_stations_m,
-                           layout_grasp_pin_span_tolerances_m=args.layout_grasp_pin_span_tolerance_m) if args.layout_profile_m else startup_torque
+                           layout_grasp_pin_span_tolerances_m=args.layout_grasp_pin_span_tolerance_m,
+                           require_layout_grasp_pin_stations=args.require_layout_grasp_pin_stations) if args.layout_profile_m else startup_torque
         print(json.dumps(evaluate(args.pose_rad, args.joint, args.acceleration_rad_s2,
                          payload_kg=args.payload_kg, payload_com_m=args.payload_com_m, tool_mass_kg=args.tool_mass_kg, tool_com_m=args.tool_com_m, ratio=args.ratio,
                          additional_poses=load_waypoints(args.additional_poses) if args.additional_poses else None, interior_samples=args.interior_samples, gravity_structure=args.gravity_structure,
