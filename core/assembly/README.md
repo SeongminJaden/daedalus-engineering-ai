@@ -7433,3 +7433,27 @@ The 76 × 43 × 7.2 mm alternative weighs 0.681517 kg and bends
 0.369180 mm, but reaches a lower stress of 4.652849 MPa. Both are
 nondominated. The 82 × 43 × 5 mm option exceeds the bending limit
 and is excluded before comparison.
+
+#### Select a forearm for an 82 × 43 mm envelope
+
+Append `--layout-stock-envelope-m .082 .043 --layout-stock-pareto`
+to the three-section startup profile study. Use
+`--export-layout-candidates-csv envelope-stock.csv` to export its
+dimensional margins. The first dimension limits nominal outer height
+and the second limits nominal outer width in the installed section
+orientation. Matching a limit exactly passes. Height and width are
+checked independently, so rotating a section in its mount would require
+a separate design study.
+
+In the +4 mm group, the 86 × 48 × 4.5 mm section exceeds the available
+height by 4 mm and width by 5 mm. The 82 × 43 × 5 mm section fits exactly
+but exceeds its startup bending limit by 7.130 µm. The selected section
+is therefore **76 × 43 × 7.2 mm**, with 6 mm of height headroom and zero
+width headroom. Its nominal forearm mass is 0.681517 kg. It is the
+only passing section admitted to the Pareto comparison in this group.
+
+Read each candidate's `stock_envelope` for both signed margins.
+Oversized candidates retain their structural and station evidence.
+The check uses nominal outside dimensions. Fabrication variation in
+those dimensions, fastener protrusions and motion clearance require
+separate checks.

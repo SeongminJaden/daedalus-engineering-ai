@@ -1709,6 +1709,22 @@ def _pin_station_qualification(stations,span_tolerances,interference,reserves=No
     return dict(passes=all(check["passes"] is True for check in checks.values()),attachments=checks)
 
 
+def _apply_stock_envelope(group,height_limit,width_limit):
+    group["stock_envelope_m"] = dict(max_outer_height_m=height_limit,max_outer_width_m=width_limit)
+    for candidate in group["candidates"]:
+        margins = {}
+        failures = []
+        for axis,limit in (("height",height_limit),("width",width_limit)):
+            actual = candidate[f"outer_{axis}_m"]
+            margins[f"outer_{axis}_headroom_m"] = limit-actual
+            if actual>limit:
+                failures.append(dict(check=f"stock_outer_{axis}",actual_m=actual,limit_m=limit,headroom_m=limit-actual))
+        candidate["stock_envelope"] = dict(passes=not failures,**margins)
+        if failures:
+            candidate["passes"] = False
+            candidate["rejection_reasons"] = [*candidate["rejection_reasons"],*failures]
+
+
 def _compare_pareto_stock(group):
     objectives = ("nominal_forearm_mass_kg","startup_forearm_root_stress_pa","startup_tcp_bending_m")
     valid = []
@@ -1741,7 +1757,7 @@ def _compare_pareto_stock(group):
 
 
 def compare_startup_profiles(pose_rad,joint,acceleration_rad_s2,*,layout_profiles_m,layout_clearance_segments=None,
-                             require_continuous_layout_clearance=False,layout_tracking_error_rad=None,size_layout_tracking_error_scale=False,scale_layout_tracking_joints=None,check_layout_tracking_travel=False,layout_interference_pairs=None,require_continuous_layout_separation=False,require_tracking_layout_separation=False,minimum_layout_separation_m=None,layout_attachment_interference_pairs=None,layout_grasp_uncertainties=None,layout_grasp_pivots_m=None,layout_grasp_axes=None,size_layout_grasp_rotation=False,size_layout_grasp_translation=False,size_layout_grasp_scale=False,size_layout_grasp_axis_cone=False,layout_grasp_pin_stations_m=None,layout_grasp_pin_span_tolerances_m=None,require_layout_grasp_pin_stations=False,layout_grasp_pin_clearance_reserves_m=None,layout_grasp_pin_radius_increments_m=None,apply_layout_grasp_pin_drawings=None,layout_stock_pareto=False,**kwargs):
+                             require_continuous_layout_clearance=False,layout_tracking_error_rad=None,size_layout_tracking_error_scale=False,scale_layout_tracking_joints=None,check_layout_tracking_travel=False,layout_interference_pairs=None,require_continuous_layout_separation=False,require_tracking_layout_separation=False,minimum_layout_separation_m=None,layout_attachment_interference_pairs=None,layout_grasp_uncertainties=None,layout_grasp_pivots_m=None,layout_grasp_axes=None,size_layout_grasp_rotation=False,size_layout_grasp_translation=False,size_layout_grasp_scale=False,size_layout_grasp_axis_cone=False,layout_grasp_pin_stations_m=None,layout_grasp_pin_span_tolerances_m=None,require_layout_grasp_pin_stations=False,layout_grasp_pin_clearance_reserves_m=None,layout_grasp_pin_radius_increments_m=None,apply_layout_grasp_pin_drawings=None,layout_stock_pareto=False,layout_stock_envelope_m=None,**kwargs):
     """Compare outside profiles at independently recovered endpoints for each layout and length."""
     if (not layout_profiles_m or not kwargs.get("layout_startup_torque") or not kwargs.get("attachment_layout_loads")
             or not kwargs.get("floor_aware_endpoint_ik") or kwargs.get("mount_lift_reach_m") is None):
@@ -1873,6 +1889,11 @@ def compare_startup_profiles(pose_rad,joint,acceleration_rad_s2,*,layout_profile
         raise ValueError("Continuous layout clearance requires at least one named segment")
     if sum(n+1 for _,_,n in segments)>MAX_POSES:
         raise ValueError(f"Inter-pose clearance supports at most {MAX_POSES} total samples per layout")
+    if layout_stock_envelope_m is not None:
+        if (not isinstance(layout_stock_envelope_m,(tuple,list)) or len(layout_stock_envelope_m)!=2
+                or any(isinstance(v,bool) or not isinstance(v,(float,int)) or not math.isfinite(v) or v<=0
+                       for v in layout_stock_envelope_m)):
+            raise ValueError("Stock envelope requires two positive finite limits in metres: outer height and width")
     profiles = {}
     for row in layout_profiles_m:
         if len(row)!=5:
@@ -1977,6 +1998,8 @@ def compare_startup_profiles(pose_rad,joint,acceleration_rad_s2,*,layout_profile
         ordered = sorted(group["candidates"],key=lambda r:(r["nominal_forearm_mass_kg"],r["outer_height_m"],
                                                             r["outer_width_m"],r["nominal_wall_m"]))
         group["candidates"] = ordered
+        if layout_stock_envelope_m is not None:
+            _apply_stock_envelope(group,*layout_stock_envelope_m)
         if layout_stock_pareto:
             _compare_pareto_stock(group)
         selected = next((row for row in ordered if row["passes"]),None)
@@ -2034,6 +2057,8 @@ if __name__ == "__main__":
     parser.add_argument("--require-continuous-layout-clearance",action="store_true",help="Require a conservative continuous floor-height bound on each requested joint-linear segment")
     parser.add_argument("--layout-clearance-segment",nargs=3,action="append",metavar=("FROM","TO","INTERVALS"),
                         help="Screen profile candidates at explicit joint-linear samples between accepted endpoint poses")
+    parser.add_argument("--layout-stock-envelope-m",type=float,nargs=2,metavar=("MAX_HEIGHT","MAX_WIDTH"),
+                        help="Limit nominal forearm outside height and width in the specified section orientation")
     parser.add_argument("--layout-stock-pareto",action="store_true",help="Compare passing stocks by nominal forearm mass, peak startup root stress and peak TCP bending within each group")
     parser.add_argument("--export-layout-candidates-csv",metavar="PATH",help="Write every considered stock and its governing constraint margins to a new CSV file")
     parser.add_argument("--export-layout-selection-csv",metavar="PATH",help="Write selected stock, governing checks and station drawings to a new CSV file")
@@ -2111,6 +2136,8 @@ if __name__ == "__main__":
         layouts = _load_json_mapping(args.attachment_layouts)
         layout_loads = _load_json_mapping(args.attachment_layout_loads)
         from functools import partial
+        if args.layout_stock_envelope_m is not None and not args.layout_profile_m:
+            parser.error("--layout-stock-envelope-m requires --layout-profile-m")
         if args.layout_stock_pareto and not args.layout_profile_m:
             parser.error("--layout-stock-pareto requires --layout-profile-m")
         if args.export_layout_candidates_csv and not args.layout_profile_m:
@@ -2137,7 +2164,8 @@ if __name__ == "__main__":
                            require_layout_grasp_pin_stations=args.require_layout_grasp_pin_stations,
                            layout_grasp_pin_clearance_reserves_m=args.layout_grasp_pin_clearance_reserve_m,
                            layout_grasp_pin_radius_increments_m=args.layout_grasp_pin_radius_increment_m,
-                           apply_layout_grasp_pin_drawings=args.apply_layout_grasp_pin_drawing,layout_stock_pareto=args.layout_stock_pareto) if args.layout_profile_m else startup_torque
+                           apply_layout_grasp_pin_drawings=args.apply_layout_grasp_pin_drawing,layout_stock_pareto=args.layout_stock_pareto,
+                           layout_stock_envelope_m=args.layout_stock_envelope_m) if args.layout_profile_m else startup_torque
         report = evaluate(args.pose_rad, args.joint, args.acceleration_rad_s2,
                          payload_kg=args.payload_kg, payload_com_m=args.payload_com_m, tool_mass_kg=args.tool_mass_kg, tool_com_m=args.tool_com_m, ratio=args.ratio,
                          additional_poses=load_waypoints(args.additional_poses) if args.additional_poses else None, interior_samples=args.interior_samples, gravity_structure=args.gravity_structure,

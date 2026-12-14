@@ -964,3 +964,14 @@ def test_three_profile_requirement_also_checks_each_outer_roller_alone():
     assert all_required(trace)
     trace["100"] = .52
     assert not all_required(trace)
+
+
+def test_triplet_phase_separates_majority_loss_from_partial_reproduction():
+    from scripts.check_triplet_phase import summarize
+
+    zero = {f"{n:03b}": .5 for n in range(8)}
+    full = {**zero, "111": .501}
+    partial = {**full, "001": .502}
+    report = summarize({(0, 0, 1): full, (1, 0, 0): partial, (0, -1, 0): zero})
+    assert report == dict(required=1, partial_suffices=1, lost=1,
+                          min_at_deg=(0, -1, 0), min_full=.5, max_full=.501)

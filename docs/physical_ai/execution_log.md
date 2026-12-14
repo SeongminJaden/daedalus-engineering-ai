@@ -10461,3 +10461,33 @@ phase at center 3 before generalizing from synchronized rotation.
 The WEB guide and dashboard were checked. All 13 reports remained
 New without replies. No new jobs or reports were submitted. Balance
 remained 43 credits.
+
+### Packaging the forearm within 82 by 43 mm
+
+Repeat the six-section comparison above with
+`--layout-stock-envelope-m .082 .043` and export to
+[offset-grip-envelope.csv](offset-grip-envelope.csv). The limits apply
+to nominal height and width in the installed orientation. Both are
+inclusive. All six original-length sections still failed. At +4 mm
+the three 86 mm sections exceeded both limits. The 82 × 43 × 5 mm
+section missed the bending limit. Two alternatives remained.
+
+| Section (mm) | Mass (g) | Peak root stress (MPa) | Peak TCP bending (µm) | Height / width remaining (mm) |
+| --- | ---: | ---: | ---: | ---: |
+| 82 × 43 × 5.6 | 576.69 | 4.972 | 367.732 | 0 / 0 |
+| 76 × 43 × 7.2 | 681.52 | 4.653 | 369.180 | 6 / 0 |
+
+The lighter option adds 67.67 g relative to the unconstrained selection.
+Its governing 5.4 mm wall leaves 2.268 µm below the bending limit.
+A separate comparison against the unrestricted CSV verified all 12
+sets of structural results and recomputed each dimensional rejection.
+Both designs leave zero nominal width allowance. Include manufacturing
+and installation allowances before using this static screen for release.
+
+WEB job 400 [phase sensitivity](pai-2-compression.md#phase-sensitivity-of-the-22-triplets)
+left one of 22 synchronized cases above half load throughout the 0.5°
+grid. At center 3 and 175°, only a common +0.5° shift removed the
+majority. Next locate the crossing between 175° and 175.5° and check
+its dependence on individual roller stiffness. The guide and WEB report list
+were checked. All 13 reports remained New with no replies. No job or
+issue was submitted and the balance stayed at 43 credits.

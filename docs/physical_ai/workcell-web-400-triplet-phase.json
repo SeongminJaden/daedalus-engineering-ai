@@ -1,0 +1,744 @@
+{
+  "job": 400,
+  "settings": {
+    "travel_mm": 1.4,
+    "stiffness_ratios": [
+      1.1,
+      1.1,
+      1.1
+    ],
+    "offsets_deg": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "results": [
+    {
+      "center": 3,
+      "degrees": 174.5,
+      "synchronized": 0.5106282806802073,
+      "grids": [
+        {
+          "step_deg": 0.1,
+          "required": 23,
+          "partial_suffices": 3,
+          "lost": 0,
+          "min_full": 0.5093948030452051,
+          "min_at_deg": [
+            0.1,
+            -0.1,
+            0.1
+          ],
+          "max_full": 0.5118611291921782
+        },
+        {
+          "step_deg": 0.5,
+          "required": 13,
+          "partial_suffices": 13,
+          "lost": 0,
+          "min_full": 0.5044547731121071,
+          "min_at_deg": [
+            0.5,
+            -0.5,
+            0.5
+          ],
+          "max_full": 0.5168678516473321
+        }
+      ]
+    },
+    {
+      "center": 3,
+      "degrees": 175.0,
+      "synchronized": 0.5051031703537582,
+      "grids": [
+        {
+          "step_deg": 0.1,
+          "required": 26,
+          "partial_suffices": 0,
+          "lost": 0,
+          "min_full": 0.5039965501201021,
+          "min_at_deg": [
+            0.1,
+            0.1,
+            0.1
+          ],
+          "max_full": 0.5062092624171526
+        },
+        {
+          "step_deg": 0.5,
+          "required": 25,
+          "partial_suffices": 0,
+          "lost": 1,
+          "min_full": 0.49956485586099153,
+          "min_at_deg": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "max_full": 0.5106282806802073
+        }
+      ]
+    },
+    {
+      "center": 4,
+      "degrees": 186.5,
+      "synchronized": 0.5008910723089233,
+      "grids": [
+        {
+          "step_deg": 0.1,
+          "required": 19,
+          "partial_suffices": 0,
+          "lost": 7,
+          "min_full": 0.49824273518185164,
+          "min_at_deg": [
+            -0.1,
+            -0.1,
+            -0.1
+          ],
+          "max_full": 0.5035388988587309
+        },
+        {
+          "step_deg": 0.5,
+          "required": 10,
+          "partial_suffices": 3,
+          "lost": 13,
+          "min_full": 0.48764444233928755,
+          "min_at_deg": [
+            -0.5,
+            -0.5,
+            -0.5
+          ],
+          "max_full": 0.5111666203140457
+        }
+      ]
+    },
+    {
+      "center": 6,
+      "degrees": 174.0,
+      "synchronized": 0.5050491049834528,
+      "grids": [
+        {
+          "step_deg": 0.1,
+          "required": 25,
+          "partial_suffices": 1,
+          "lost": 0,
+          "min_full": 0.5031069071881862,
+          "min_at_deg": [
+            0.1,
+            -0.1,
+            0.1
+          ],
+          "max_full": 0.5069914871127548
+        },
+        {
+          "step_deg": 0.5,
+          "required": 11,
+          "partial_suffices": 10,
+          "lost": 5,
+          "min_full": 0.49534023369273184,
+          "min_at_deg": [
+            0.5,
+            -0.5,
+            0.5
+          ],
+          "max_full": 0.5147625843280579
+        }
+      ]
+    },
+    {
+      "center": 6,
+      "degrees": 203.0,
+      "synchronized": 0.5021343419782498,
+      "grids": [
+        {
+          "step_deg": 0.1,
+          "required": 22,
+          "partial_suffices": 1,
+          "lost": 3,
+          "min_full": 0.4996590889000819,
+          "min_at_deg": [
+            0.1,
+            0.1,
+            0.1
+          ],
+          "max_full": 0.50343404147635
+        },
+        {
+          "step_deg": 0.5,
+          "required": 5,
+          "partial_suffices": 6,
+          "lost": 15,
+          "min_full": 0.4894322918837294,
+          "min_at_deg": [
+            -0.5,
+            0.5,
+            0.5
+          ],
+          "max_full": 0.5080720036001874
+        }
+      ]
+    },
+    {
+      "center": 7,
+      "degrees": 354.5,
+      "synchronized": 0.5035891287106916,
+      "grids": [
+        {
+          "step_deg": 0.1,
+          "required": 26,
+          "partial_suffices": 0,
+          "lost": 0,
+          "min_full": 0.5022914005889125,
+          "min_at_deg": [
+            0.1,
+            -0.1,
+            0.1
+          ],
+          "max_full": 0.5048862908875473
+        },
+        {
+          "step_deg": 0.5,
+          "required": 12,
+          "partial_suffices": 9,
+          "lost": 5,
+          "min_full": 0.49709501007371953,
+          "min_at_deg": [
+            0.5,
+            -0.5,
+            0.5
+          ],
+          "max_full": 0.5100690991302664
+        }
+      ]
+    },
+    {
+      "center": 8,
+      "degrees": 36.0,
+      "synchronized": 0.50150606816512,
+      "grids": [
+        {
+          "step_deg": 0.1,
+          "required": 23,
+          "partial_suffices": 1,
+          "lost": 2,
+          "min_full": 0.49952692321212444,
+          "min_at_deg": [
+            -0.1,
+            0.1,
+            -0.1
+          ],
+          "max_full": 0.503486086930617
+        },
+        {
+          "step_deg": 0.5,
+          "required": 4,
+          "partial_suffices": 12,
+          "lost": 10,
+          "min_full": 0.49362580425494385,
+          "min_at_deg": [
+            -0.5,
+            0.5,
+            -0.5
+          ],
+          "max_full": 0.5114146147086592
+        }
+      ]
+    },
+    {
+      "center": 8,
+      "degrees": 39.0,
+      "synchronized": 0.500906911563898,
+      "grids": [
+        {
+          "step_deg": 0.1,
+          "required": 18,
+          "partial_suffices": 0,
+          "lost": 8,
+          "min_full": 0.4976693824663285,
+          "min_at_deg": [
+            0.1,
+            0.1,
+            0.1
+          ],
+          "max_full": 0.5041439224344318
+        },
+        {
+          "step_deg": 0.5,
+          "required": 8,
+          "partial_suffices": 5,
+          "lost": 13,
+          "min_full": 0.48471428516756615,
+          "min_at_deg": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "max_full": 0.5146757962084586
+        }
+      ]
+    },
+    {
+      "center": 13,
+      "degrees": 186.5,
+      "synchronized": 0.5005463990983432,
+      "grids": [
+        {
+          "step_deg": 0.1,
+          "required": 16,
+          "partial_suffices": 0,
+          "lost": 10,
+          "min_full": 0.4978938741229354,
+          "min_at_deg": [
+            -0.1,
+            -0.1,
+            -0.1
+          ],
+          "max_full": 0.5031984085942689
+        },
+        {
+          "step_deg": 0.5,
+          "required": 8,
+          "partial_suffices": 5,
+          "lost": 13,
+          "min_full": 0.4872787835849373,
+          "min_at_deg": [
+            -0.5,
+            -0.5,
+            -0.5
+          ],
+          "max_full": 0.5138011277319628
+        }
+      ]
+    },
+    {
+      "center": 14,
+      "degrees": 174.5,
+      "synchronized": 0.5060902655731117,
+      "grids": [
+        {
+          "step_deg": 0.1,
+          "required": 26,
+          "partial_suffices": 0,
+          "lost": 0,
+          "min_full": 0.5047520894641759,
+          "min_at_deg": [
+            0.1,
+            -0.1,
+            0.1
+          ],
+          "max_full": 0.5074278578778335
+        },
+        {
+          "step_deg": 0.5,
+          "required": 22,
+          "partial_suffices": 3,
+          "lost": 1,
+          "min_full": 0.4993937337658774,
+          "min_at_deg": [
+            0.5,
+            -0.5,
+            0.5
+          ],
+          "max_full": 0.5127722026861725
+        }
+      ]
+    },
+    {
+      "center": 14,
+      "degrees": 175.0,
+      "synchronized": 0.5009786502479824,
+      "grids": [
+        {
+          "step_deg": 0.1,
+          "required": 23,
+          "partial_suffices": 0,
+          "lost": 3,
+          "min_full": 0.49995476709821957,
+          "min_at_deg": [
+            0.1,
+            0.1,
+            0.1
+          ],
+          "max_full": 0.5020147943182207
+        },
+        {
+          "step_deg": 0.5,
+          "required": 17,
+          "partial_suffices": 0,
+          "lost": 9,
+          "min_full": 0.49585413967773745,
+          "min_at_deg": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "max_full": 0.5064777135610244
+        }
+      ]
+    },
+    {
+      "center": 15,
+      "degrees": 353.5,
+      "synchronized": 0.5026371121935407,
+      "grids": [
+        {
+          "step_deg": 0.1,
+          "required": 26,
+          "partial_suffices": 0,
+          "lost": 0,
+          "min_full": 0.5004714768651569,
+          "min_at_deg": [
+            0.1,
+            0.1,
+            0.1
+          ],
+          "max_full": 0.50480223910428
+        },
+        {
+          "step_deg": 0.5,
+          "required": 8,
+          "partial_suffices": 9,
+          "lost": 9,
+          "min_full": 0.49180398023633065,
+          "min_at_deg": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "max_full": 0.513026359264003
+        }
+      ]
+    },
+    {
+      "center": 17,
+      "degrees": 174.5,
+      "synchronized": 0.5019545911998549,
+      "grids": [
+        {
+          "step_deg": 0.1,
+          "required": 26,
+          "partial_suffices": 0,
+          "lost": 0,
+          "min_full": 0.5003543004259983,
+          "min_at_deg": [
+            0.1,
+            -0.1,
+            0.1
+          ],
+          "max_full": 0.5035534358096618
+        },
+        {
+          "step_deg": 0.5,
+          "required": 13,
+          "partial_suffices": 3,
+          "lost": 10,
+          "min_full": 0.4939388957579299,
+          "min_at_deg": [
+            0.5,
+            -0.5,
+            0.5
+          ],
+          "max_full": 0.5099341338444726
+        }
+      ]
+    },
+    {
+      "center": 18,
+      "degrees": 40.0,
+      "synchronized": 0.506672147887855,
+      "grids": [
+        {
+          "step_deg": 0.1,
+          "required": 26,
+          "partial_suffices": 0,
+          "lost": 0,
+          "min_full": 0.5051073406847972,
+          "min_at_deg": [
+            0.1,
+            -0.1,
+            0.1
+          ],
+          "max_full": 0.5082351632321416
+        },
+        {
+          "step_deg": 0.5,
+          "required": 20,
+          "partial_suffices": 3,
+          "lost": 3,
+          "min_full": 0.49768868043363645,
+          "min_at_deg": [
+            0.5,
+            -0.5,
+            0.5
+          ],
+          "max_full": 0.5144690943750478
+        }
+      ]
+    },
+    {
+      "center": 19,
+      "degrees": 185.5,
+      "synchronized": 0.5059951624739223,
+      "grids": [
+        {
+          "step_deg": 0.1,
+          "required": 20,
+          "partial_suffices": 6,
+          "lost": 0,
+          "min_full": 0.5045102227469045,
+          "min_at_deg": [
+            -0.1,
+            0.1,
+            -0.1
+          ],
+          "max_full": 0.5074786400321313
+        },
+        {
+          "step_deg": 0.5,
+          "required": 11,
+          "partial_suffices": 12,
+          "lost": 3,
+          "min_full": 0.49855604598023495,
+          "min_at_deg": [
+            -0.5,
+            0.5,
+            -0.5
+          ],
+          "max_full": 0.5135798987620344
+        }
+      ]
+    },
+    {
+      "center": 20,
+      "degrees": 173.5,
+      "synchronized": 0.5070243098380537,
+      "grids": [
+        {
+          "step_deg": 0.1,
+          "required": 20,
+          "partial_suffices": 6,
+          "lost": 0,
+          "min_full": 0.5045796846672755,
+          "min_at_deg": [
+            0.1,
+            0.1,
+            0.1
+          ],
+          "max_full": 0.5094683921922603
+        },
+        {
+          "step_deg": 0.5,
+          "required": 11,
+          "partial_suffices": 12,
+          "lost": 3,
+          "min_full": 0.4947959103955682,
+          "min_at_deg": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "max_full": 0.5184828365995892
+        }
+      ]
+    },
+    {
+      "center": 20,
+      "degrees": 204.5,
+      "synchronized": 0.5056375922028837,
+      "grids": [
+        {
+          "step_deg": 0.1,
+          "required": 26,
+          "partial_suffices": 0,
+          "lost": 0,
+          "min_full": 0.5040005256442137,
+          "min_at_deg": [
+            0.1,
+            -0.1,
+            0.1
+          ],
+          "max_full": 0.507272692749961
+        },
+        {
+          "step_deg": 0.5,
+          "required": 18,
+          "partial_suffices": 5,
+          "lost": 3,
+          "min_full": 0.4974328204040504,
+          "min_at_deg": [
+            0.5,
+            -0.5,
+            0.5
+          ],
+          "max_full": 0.5140529202813767
+        }
+      ]
+    },
+    {
+      "center": 21,
+      "degrees": 111.0,
+      "synchronized": 0.5014696626576636,
+      "grids": [
+        {
+          "step_deg": 0.1,
+          "required": 23,
+          "partial_suffices": 0,
+          "lost": 3,
+          "min_full": 0.4989913486244403,
+          "min_at_deg": [
+            -0.1,
+            0.1,
+            -0.1
+          ],
+          "max_full": 0.5039473805985667
+        },
+        {
+          "step_deg": 0.5,
+          "required": 9,
+          "partial_suffices": 5,
+          "lost": 12,
+          "min_full": 0.48907247902668216,
+          "min_at_deg": [
+            -0.5,
+            0.5,
+            -0.5
+          ],
+          "max_full": 0.5123386073191571
+        }
+      ]
+    },
+    {
+      "center": 22,
+      "degrees": 174.0,
+      "synchronized": 0.5052284048224456,
+      "grids": [
+        {
+          "step_deg": 0.1,
+          "required": 25,
+          "partial_suffices": 1,
+          "lost": 0,
+          "min_full": 0.5032758864571182,
+          "min_at_deg": [
+            0.1,
+            -0.1,
+            0.1
+          ],
+          "max_full": 0.5071794488096623
+        },
+        {
+          "step_deg": 0.5,
+          "required": 12,
+          "partial_suffices": 9,
+          "lost": 5,
+          "min_full": 0.4954513378368432,
+          "min_at_deg": [
+            0.5,
+            -0.5,
+            0.5
+          ],
+          "max_full": 0.5149686137157267
+        }
+      ]
+    },
+    {
+      "center": 22,
+      "degrees": 203.5,
+      "synchronized": 0.5007459010631155,
+      "grids": [
+        {
+          "step_deg": 0.1,
+          "required": 21,
+          "partial_suffices": 0,
+          "lost": 5,
+          "min_full": 0.4989895185715943,
+          "min_at_deg": [
+            0.1,
+            0.1,
+            0.1
+          ],
+          "max_full": 0.5025017717844772
+        },
+        {
+          "step_deg": 0.5,
+          "required": 11,
+          "partial_suffices": 3,
+          "lost": 12,
+          "min_full": 0.49078309558390465,
+          "min_at_deg": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "max_full": 0.5095200295779807
+        }
+      ]
+    },
+    {
+      "center": 22,
+      "degrees": 234.0,
+      "synchronized": 0.5021238854600106,
+      "grids": [
+        {
+          "step_deg": 0.1,
+          "required": 24,
+          "partial_suffices": 0,
+          "lost": 2,
+          "min_full": 0.49913980030305294,
+          "min_at_deg": [
+            0.1,
+            0.1,
+            0.1
+          ],
+          "max_full": 0.5051074534809054
+        },
+        {
+          "step_deg": 0.5,
+          "required": 8,
+          "partial_suffices": 8,
+          "lost": 10,
+          "min_full": 0.4871984713359913,
+          "min_at_deg": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "max_full": 0.5170363712385906
+        }
+      ]
+    },
+    {
+      "center": 22,
+      "degrees": 263.5,
+      "synchronized": 0.5001839480058901,
+      "grids": [
+        {
+          "step_deg": 0.1,
+          "required": 14,
+          "partial_suffices": 0,
+          "lost": 12,
+          "min_full": 0.4980182285194978,
+          "min_at_deg": [
+            0.1,
+            -0.1,
+            0.1
+          ],
+          "max_full": 0.5023498599252596
+        },
+        {
+          "step_deg": 0.5,
+          "required": 9,
+          "partial_suffices": 5,
+          "lost": 12,
+          "min_full": 0.48991255986323023,
+          "min_at_deg": [
+            0.5,
+            -0.5,
+            0.5
+          ],
+          "max_full": 0.5110151247024272
+        }
+      ]
+    }
+  ]
+}

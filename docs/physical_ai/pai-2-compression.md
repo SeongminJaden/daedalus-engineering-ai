@@ -1877,6 +1877,36 @@ Run `python -m scripts.isolate_triplet_sides` from the repository root.
 The [matched shares](workcell-web-400-triplet-sides.json) encode the
 eight assignments from left to right, with 1 for WEB and 0 for source.
 
+#### Phase sensitivity of the 22 triplets
+
+How sensitive is the preceding three-profile result to angular alignment?
+At each of the 22 synchronized settings we varied each roller's angle
+independently by −δ, 0 or +δ. Each grid excludes the original zero vector
+and includes two common rotations. For every offset we tested all eight
+assignments of source and WEB profiles using the same offsets across
+assignments. Travel and stiffness stayed fixed.
+
+| δ | Only the complete export exceeds half | Complete and at least one partial assignment exceed half | Complete export at or below half | Settings retaining the full majority at every offset |
+| --- | ---: | ---: | ---: | ---: |
+| 0.1° | 498 | 19 | 55 | 12 of 22 |
+| 0.5° | 265 | 140 | 167 | 1 of 22 |
+
+At center 3 and 174.5°, the complete WEB share ranged from 50.445%
+to 51.687% on the 0.5° grid. In 13 of those 26 configurations a
+partial assignment also crossed half. The full majority persisted
+more consistently than the need for all three WEB profiles. At the
+adjacent 175° command a common +0.5° rotation reduced the complete
+share to 49.956%. This was the sole loss at 175° on that grid.
+All 24 unequal phase combinations preserved the majority there.
+
+Run `python -m scripts.check_triplet_phase` to reproduce the
+[per-setting counts and extremes](workcell-web-400-triplet-phase.json).
+A rotation-matrix replay at center 3 and 174.5° with equivalent
+unit-rate travel of 1.4/1.1 mm matched the classifications and extrema
+on both grids. The 572 comparisons per grid are conditional on the
+synchronized screen. Overlapping angles preclude interpreting the counts
+as independent trials or field failure rates.
+
 #### Which roller profiles reproduce the high central load?
 
 We evaluated all eight combinations of source and WEB roller profiles

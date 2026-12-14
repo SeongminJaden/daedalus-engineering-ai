@@ -1847,6 +1847,17 @@ def test_startup_outer_profile_comparison_reruns_actual_forearm_floor_geometry()
     light,tall=group["candidates"]
     assert group["status"]=="selected" and group["selected"]["outer_height_m"]==.076
     assert light["passes"] and tall["passes"]
+    assert "stock_envelope_m" not in group
+    constrained=compare_startup_profiles([0.]*6,"j3_elbow",1.,layout_profiles_m=options,
+        layout_stock_pareto=True,layout_stock_envelope_m=(.076,.043),**kwargs)["comparisons"][0]
+    fit,oversize=constrained["candidates"]
+    assert fit["stock_envelope"]["outer_height_headroom_m"]==fit["stock_envelope"]["outer_width_headroom_m"]==0.
+    assert fit["pareto"]["status"]=="nondominated" and oversize["pareto"]["status"]=="rejected"
+    assert oversize["rejection_reasons"][-1]["check"]=="stock_outer_height" and not oversize["passes"]
+    assert constrained["selected"]["outer_height_m"]==.076
+    for envelope in ((.076,),(.076,0.),(float("nan"),.043),(.076,float("inf"))):
+        with pytest.raises(ValueError,match="Stock envelope"):
+            compare_startup_profiles([0.]*6,"j3_elbow",1.,layout_profiles_m=options,layout_stock_envelope_m=envelope,**kwargs)
     def height(row):
         return row["geometry"]["minimum_recovered_clearance"]["height_m"]
     assert height(light)-height(tall)==pytest.approx(.010)
@@ -2794,3 +2805,30 @@ def test_layout_stock_pareto_strict_dominance_ties_and_csv(tmp_path):
     assert exported[0]["candidate_status"]=="selected" and exported[0]["pareto_status"]=="nondominated"
     assert exported[2]["dominated_by_nominal_wall_m"]=="0.001"
     assert exported[5]["pareto_unassessed_metrics"]=="startup_forearm_root_stress_pa"
+
+def test_envelope_csv_and_pareto_keep_oversize_rejection_evidence(tmp_path):
+    import csv
+    import math
+    from projects.manipulator.startup_torque import _apply_stock_envelope, _compare_pareto_stock
+    from projects.manipulator.selection_csv import write_layout_candidates_csv
+    def stock(height,width):
+        return dict(outer_height_m=height,outer_width_m=width,nominal_wall_m=.004,nominal_forearm_mass_kg=.5,
+                    governing_startup_forearm_root_stress=dict(peak_pa=1.),governing_startup_tcp_bending=dict(peak_m=.001),
+                    passes=True,rejection_reasons=[],geometry={})
+    exact=stock(.082,.043)
+    width=stock(.043,.082)
+    both=stock(math.nextafter(.082,math.inf),math.nextafter(.043,math.inf))
+    both["rejection_reasons"]=[dict(check="stress")]
+    group=dict(status="selected",layout="grip",length_change_m=.004,missing_requirements=[],
+               candidates=[exact,width,both],selected=exact)
+    _apply_stock_envelope(group,.082,.043)
+    _compare_pareto_stock(group)
+    assert group["pareto_comparison"]["compared"]==1
+    assert [r["check"] for r in both["rejection_reasons"]]==["stress","stock_outer_height","stock_outer_width"]
+    assert [r["check"] for r in width["rejection_reasons"]]==["stock_outer_width"]
+    path=tmp_path/"envelope.csv"
+    write_layout_candidates_csv(dict(comparisons=[group]),path)
+    with path.open(newline="") as source:
+        a,b,c=csv.DictReader(source)
+    assert a["outer_width_headroom_m"]=="0.0" and float(b["outer_width_headroom_m"])<0
+    assert c["pareto_status"]=="rejected" and a["max_outer_height_m"]=="0.082"
