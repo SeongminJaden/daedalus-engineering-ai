@@ -196,6 +196,12 @@ extension to the folded pose, the lowest sampled flange corner occurs
 selector can now reject a candidate on an intermediate floor violation.
 [Motion samples and interpolation error](docs/physical_ai/execution_log.md#floor-clearance-between-recovered-poses).
 
+**Between samples.** The optional continuous clearance check bounds
+the flange and other modeled bodies throughout each joint-linear move.
+For the extension-to-folded example the estimated lower bound is
+9.547 mm with 200 intervals. A coarse grid can leave a move inconclusive.
+[Clearance convergence over 36 moves](docs/physical_ai/execution_log.md#continuous-floor-clearance).
+
 [Project website](https://SeongminJaden.github.io/daedalus-engineering-ai/) · [한국어 소개](KR.md) · [Physical AI development plan](docs/physical_ai/README.md)
 
 ---

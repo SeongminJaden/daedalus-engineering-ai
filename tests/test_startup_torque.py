@@ -1855,13 +1855,26 @@ def test_startup_outer_profile_comparison_reruns_actual_forearm_floor_geometry()
     # plane between them. A two-interval grid adds the offending midpoint.
     qa=[0.,-2.,0.,0.,0.,0.]
     qb=[0.,-1.,0.,0.,0.,0.]
-    def between(end,count):
+    def between(end,count,continuous=False,floor=-.425):
         result=compare_startup_profiles(qa,"j3_elbow",1.,layout_profiles_m=options[:1],
-            layout_clearance_segments=[("primary",end,count)],
-            **(kwargs|{"additional_poses":{"home":qb},"tip_floor_height_m":-.425}))
+            layout_clearance_segments=[("primary",end,count)],require_continuous_layout_clearance=continuous,
+            **(kwargs|{"additional_poses":{"home":qb},"tip_floor_height_m":floor}))
         return result["comparisons"][0]
     endpoints=between("home",1)
     assert endpoints["status"]=="selected"
+    coarse=between("home",1,True)
+    assert coarse["status"]=="no_match"
+    candidate=coarse["candidates"][0]
+    assert candidate["rejection_reasons"]==[dict(check="continuous_inter_pose_floor",status="inconclusive")]
+    screen=candidate["geometry"]["inter_pose_floor"]
+    assert screen["status"]=="sampled_clear" and screen["segments"][0]["continuous_bound"]["lower_height_m"]<=-.45
+    refined=between("home",2,True)["candidates"][0]["geometry"]["inter_pose_floor"]
+    assert refined["continuous_status"]=="sampled_violation"
+    safe=between("home",8,True,-.46)
+    assert safe["status"]=="selected"
+    assessment=safe["candidates"][0]["geometry"]["inter_pose_floor"]["segments"][0]["continuous_bound"]
+    assert assessment["status"]=="bounded_clear" and -.46<=assessment["lower_height_m"]<=-.45
+    assert assessment["interpolation_error_m"]==pytest.approx(assessment["radius_bound_m"]/512)
     midpoint=between("home",2)
     assert midpoint["status"]=="no_match"
     candidate=midpoint["candidates"][0]

@@ -378,3 +378,18 @@ def test_bias_plan_allows_different_commands_to_cover_the_same_case():
     assert plan(hits, range(100, 105), [0]) == [102]
     with pytest.raises(ValueError, match="No observed"):
         plan(~np.ones_like(hits), range(100, 105), [0])
+
+
+def test_varying_command_error_preserves_within_command_correlation():
+    from scripts.check_roller_command_error import distribution
+
+    # Either fixed error covers both triplets. Switching errors can lose both.
+    hits = np.array([[[1, 1], [0, 0]], [[0, 0], [1, 1]]], dtype=bool)
+    assert distribution(hits) == dict(sequences=4, counts=[1, 0, 3],
+                                      guaranteed_triplets=0, fixed_error_counts=[2, 2])
+    # A repeated outcome still represents two distinct sequences of errors.
+    hits[0] = True
+    assert distribution(hits)["counts"] == [0, 0, 4]
+    assert distribution(hits)["guaranteed_triplets"] == 2
+    with pytest.raises(ValueError, match="nonempty"):
+        distribution(hits[:0])

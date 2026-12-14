@@ -48,17 +48,32 @@ def _floor_groups(link_corners,attachment_corners):
     return [(kind,name,link,np.asarray(points)) for kind,name,link,points in groups]
 
 
-def sampled_segment_floor(arm,layout,segments,link_corners,attachment_corners,lift_m,threshold):
+def _revolute_floor_radius(arm,groups):
+    """Bound the sum of lengths of all rotated translation vectors for any corner."""
+    joints = arm.ordered_joints()
+    if (len(joints)!=6 or any(j.type.value!="revolute" for j in joints) or
+            any(b.parent!=a.child for a,b in zip(joints,joints[1:]))):
+        raise ValueError("Continuous clearance requires the serial six-revolute-joint arm")
+    translations = math.fsum(math.hypot(*j.origin_transform()[:3,3]) for j in joints[1:])
+    tool_offset = np.array((arm.tip_link().length_m+arm.tool_offset_m,0.,0.))
+    radius = max(math.hypot(*(p if link else p+tool_offset)) for _,_,link,points in groups for p in points)
+    return translations+radius
+
+
+def sampled_segment_floor(arm,layout,segments,link_corners,attachment_corners,lift_m,threshold,*,continuous=False):
     """Evaluate a finite joint-linear grid between the accepted endpoint IK solutions."""
     groups = _floor_groups(link_corners,attachment_corners)
     up = -gravity_vector(1.)
     poses = layout["endpoint_ik"]["poses"]
     accepted = set(layout["accepted_poses"])
+    radius = _revolute_floor_radius(arm,groups) if continuous else None
     results = []
     for start,end,intervals in segments:
         entry = dict(start=start,end=end,intervals=intervals)
         unavailable = [name for name in (start,end) if name not in accepted]
         if unavailable:
+            if continuous:
+                entry["continuous_bound"] = dict(status="unassessed")
             results.append(dict(entry,status="unassessed",unavailable_poses=unavailable))
             continue
         a,b = (np.asarray(poses[name]["solution_angles_rad"]) for name in (start,end))
@@ -75,11 +90,27 @@ def sampled_segment_floor(arm,layout,segments,link_corners,attachment_corners,li
                 if minimum is None or height<minimum["height_m"]:
                     minimum = dict(height_m=height,headroom_m=height-threshold,sample=index,fraction=fraction,
                                    kind=kind,name=name,local_point_m=points[i].tolist(),angles_rad=q.tolist())
+        if continuous:
+            angular_sum = math.fsum(abs(float(y)-float(x)) for x,y in zip(a,b))
+            error = radius*(angular_sum/intervals)**2/8
+            # Guard the fixed short chain's binary64 FK, projections and subtraction.
+            base = math.hypot(*arm.ordered_joints()[0].origin_transform()[:3,3])
+            guard = 256*math.ulp(1.)*(1+radius+base+abs(lift_m)+abs(threshold)+error)*(1+angular_sum)
+            lower = math.nextafter(minimum["height_m"]-error-guard,-math.inf)
+            entry["continuous_bound"] = dict(status="sampled_violation" if minimum["headroom_m"]<0 else
+                "bounded_clear" if lower>=threshold else "inconclusive",radius_bound_m=radius,
+                summed_joint_change_rad=angular_sum,interpolation_error_m=error,roundoff_guard_m=guard,
+                lower_height_m=lower,lower_headroom_m=lower-threshold)
         results.append(dict(entry,status="sampled_clear" if minimum["headroom_m"]>=0 else "sampled_violation",
                             samples=intervals+1,minimum=minimum))
     statuses = {row["status"] for row in results}
     status = "sampled_violation" if "sampled_violation" in statuses else "unassessed" if "unassessed" in statuses else "sampled_clear"
-    return dict(status=status,required_height_m=threshold,segments=results)
+    report = dict(status=status,required_height_m=threshold,segments=results)
+    if continuous:
+        statuses = {row["continuous_bound"]["status"] for row in results}
+        report["continuous_status"] = next(key for key in ("sampled_violation","unassessed","inconclusive","bounded_clear")
+                                           if key in statuses)
+    return report
 
 
 def floor_aware_endpoints(arm, original, reach, link_corners, attachment_corners, threshold, orientation_tolerance_rad=None):

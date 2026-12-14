@@ -773,6 +773,34 @@ Run `python -m scripts.check_roller_angle_bias` for the
 This tests a fixed angular offset in the static contact model.
 Time-varying errors and continuous rotation remain outside the study.
 
+#### A different angular error at each command
+
+We retained the eight commands and allowed each one to take a separate
+error from {−0.2°, −0.1°, 0°, +0.1°, +0.2°}. At each command the
+same error applies to all three rollers and all 27 phase triplets.
+We counted triplets whose center share exceeded half load at least
+once in a sequence. Each of the five constant-error controls still
+detected the same eight triplets.
+
+| Distinct WEB triplets detected | Error sequences |
+| ---: | ---: |
+| 0 | 576 |
+| 1 to 7 | 250,497 |
+| 8 | 139,552 |
+
+The source had zero detections in all 390,625 sequences. For a WEB
+example with no detections, add (−0.2°, −0.2°, 0°, −0.2°, +0.1°,
+−0.1°, −0.2°, 0°) to the commands in ascending order. A replay that
+logs only the requested angle can therefore conceal the difference
+between fixed and varying error. These counts describe a finite grid.
+They do not estimate a real encoder's error distribution.
+
+Run `python -m scripts.check_roller_command_error` to reproduce the
+[coverage histogram](workcell-web-400-command-error.json). Entry k
+of `counts` gives the number of sequences with k detected triplets.
+The calculation combines identical sets of observed triplets after each
+command. Direct enumeration reproduced every bin for both meshes.
+
 #### Which roller profiles reproduce the high central load?
 
 We evaluated all eight combinations of source and WEB roller profiles

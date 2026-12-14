@@ -9374,3 +9374,35 @@ identified an eight-command plan that retained all eight observed WEB
 triplets across five selection biases and four held-out biases. No
 source triplet crossed 50%. All 13 reports remained New without replies,
 with 43 credits. No new job or report was submitted.
+
+### Continuous floor clearance
+
+On 2026-12-14 we applied `--require-continuous-layout-clearance` to the
+86 × 48 × 4.5 mm profile on the raised mount with 4 mm added length.
+Each pair of the nine offset-grip endpoints was evaluated separately.
+The solver combines the tool offset with each tool-local corner before
+taking its norm, tightening the previous radius estimate to 0.849972 m.
+
+| Intervals per move | Moves meeting the 5 mm bound | Lowest bound (mm) |
+| ---: | ---: | ---: |
+| 14 | 32/36 | 2.8900 |
+| 15 | 35/36 | 3.3854 |
+| 20 | 35/36 | 4.8503 |
+| 21 | 36/36 | 5.0254 |
+| 32 | 36/36 | 5.9980 |
+| 200 | 36/36 | 6.7149 |
+
+The primary-to-extended segment governs every row. Reproduce the change
+from inconclusive to bounded clearance with `--layout-clearance-segment
+primary extended 20` and then 21 intervals. The sampled minimum is
+6.73372 mm in both runs. The interpolation allowance changes the
+decision. No sampled floor contact occurred. Independent box projection
+and curvature calculations agreed with the guarded bounds to within
+1e-11 m for all 216 segment and resolution pairs. These rigid-body
+estimates exclude loaded deflection and tracking error.
+
+WEB job 400 [command error replay](pai-2-compression.md#a-different-angular-error-at-each-command)
+found 576 zero-detection sequences among 390,625 possible error vectors.
+All five fixed biases still detected eight WEB triplets. No new issue
+or job was submitted. The dashboard showed 13 New reports without
+replies and 43 credits.

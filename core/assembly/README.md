@@ -6486,3 +6486,40 @@ or unavailable endpoint prevents selection when this check is requested.
 `sampled_clear` applies to the evaluated grid. Clearance at unsampled
 configurations and behavior under loaded elastic deflection require
 separate analysis.
+
+#### Bound floor clearance over an entire joint-linear move
+
+Append both `--layout-clearance-segment extended folded 200` and
+`--require-continuous-layout-clearance` to the profile comparison. For
+the 86 × 48 × 4.5 mm forearm with 4 mm added length, the 201 samples
+give a minimum flange height of 9.570216 mm. The interpolation error
+allowance is 0.023161 mm. The resulting lower bound on height throughout
+this move is **9.547054 mm**, or **4.547054 mm above** the required
+5 mm. The original-length group's missing extended pose leaves the
+move unassessed.
+
+For normalized motion progress, let S be the sum of absolute joint
+angle changes in radians. Let B be the sum of the fixed interjoint
+translation lengths plus the largest local corner radius. For a
+tool-frame corner the radius includes the tool offset in the same
+rotating frame. Constant base and mount translations drop out of the
+derivatives. A corner position is a sum of rotated offsets. Applying
+the product rule twice bounds each rotation product's second derivative
+by S², so the absolute curvature of a corner's height is at most B S².
+Between adjacent samples the difference from linear height interpolation
+is at most B S²/(8 n²), where n is the number of equal intervals.
+Subtracting that error from the lowest sample covers every corner and
+every progress value. This example gives B = 0.849972 m and S = 2.952939 rad.
+
+The `continuous_bound` entry reports the geometry and angular factors,
+interpolation allowance, floating-point guard and lower height. The
+selector accepts `bounded_clear`, rejects an observed `sampled_violation`,
+and withholds selection on `inconclusive` or `unassessed`. An inconclusive
+bound can tighten when the interval count increases. On this same move,
+14 intervals give a lower height of 4.8652 mm (inconclusive), while 15
+intervals give 5.4723 mm and clear the threshold. The calculation
+uses binary64 FK with a scale-dependent roundoff guard and inward
+rounding of the final height. It is an engineering bound for the rigid
+six-revolute-joint model. Formal interval arithmetic, manufacturing
+variation in the outer envelope, elastic deflection, tracking error and
+hardware beyond the declared boxes are outside its scope.
