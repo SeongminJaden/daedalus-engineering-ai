@@ -782,3 +782,25 @@ def test_separate_point_tool_and_workpiece_startup_witness():
     assert not shoulder["passes"]
     with pytest.raises(ValueError,match="tool mass"):
         evaluate(20.,(0,0,0),-.5)
+
+
+def test_nine_pose_reserved_startup_acceleration_and_rating_replay():
+    kwargs = dict(payload_kg=20.6,payload_com_m=(.08,.04,.02),tool_mass_kg=.5,tool_com_m=(.051,0,0),
+                  section_overrides={"forearm":Section(.076,.043,.0036)},acceleration_range_rad_s2=(-4,4),
+                  speed_range_rad_s=(0,0),rating_reserve=1/11,additional_poses={"extended":[0]*6,"folded":[0,.7,-1.4,0,.7,0]},
+                  interior_samples=3)
+    ratings = [10,160,130,15,66,15]
+    arm = startup_torque([0,.5,-1,.2,.5,.3],"j3_elbow",4,limits_nm=ratings,**kwargs)
+    interval = arm["candidate"]["common_startup_acceleration_interval"]
+    assert len(arm["sampled_poses_rad"]) == 9
+    assert interval["lower_witnesses"] == interval["upper_witnesses"] == [{"pose":"extended","joint":"j2_shoulder"}]
+    assert not interval["requested_range_passes"]
+    for side, expected, outward in (("minimum_rad_s2",-40.9376397408,-1e-6),("maximum_rad_s2",.205523784768,1e-6)):
+        bound = interval[side]
+        assert bound == pytest.approx(expected)
+        for delta,passes in ((-outward,True),(outward,False)):
+            local = {k:v for k,v in kwargs.items() if k not in ("additional_poses","interior_samples","speed_range_rad_s")}
+            case = startup_torque([0]*6,"j3_elbow",bound+delta,output_speed_rad_s=0.,limits_nm=ratings,**local)
+            assert case["candidate"]["output_motion"]["all_output_ratings_pass"] is passes
+    again = startup_torque([0,.5,-1,.2,.5,.3],"j3_elbow",4,limits_nm=[10,190,135,15,66,15],**kwargs)
+    assert again["candidate"]["common_startup_acceleration_interval"]["requested_range_passes"]

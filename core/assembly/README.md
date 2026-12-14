@@ -5513,3 +5513,27 @@ the required shoulder rating down to 127.290614 N·m. These are rigid-body
 joint output demands at one pose. The point loads omit each object's
 rotational inertia about its own center. Motor capability and dynamic
 structural deflection require separate measurements or models.
+
+#### Find one elbow startup limit for nine sampled poses
+
+Use the same 76 × 43 × 3.6 mm section, point loads, output ratings and
+1/11 reserve as above. Create the additional poses file:
+
+```sh
+echo '{"extended":[0,0,0,0,0,0],"folded":[0,0.7,-1.4,0,0.7,0]}' > startup-poses.json
+```
+
+Replace `--pose-rad 0 0 0 0 0 0` in the preceding command with
+`--pose-rad 0 .5 -1 .2 .5 .3 --additional-poses startup-poses.json --interior-samples 3 --size-speed-range 0 0`.
+The three named poses and six interpolated configurations are separate
+starts from rest. At each configuration the six signed output
+requirements are affine functions of elbow acceleration.
+
+`candidate.common_startup_acceleration_interval` gives a shared signed
+range of **−40.937640 through +0.205524 rad/s²** (rounded here). Both
+ends are governed by the shoulder at full extension. For a symmetric
+±4 rad/s² specification, `candidate.common_pose_output_rating_sizing`
+requires 189.512373 N·m at the shoulder and 134.546070 N·m at the elbow.
+Changing these ratings to 190 and 135 N·m passes all nine starts. The
+wrist pitch requires 65.948754 N·m of its 66 N·m rating. Motion between
+samples and loads at nonzero speed are outside this startup interval.

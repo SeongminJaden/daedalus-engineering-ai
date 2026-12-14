@@ -8537,3 +8537,20 @@ elastic vibration and motion elsewhere on the path.
 
 The refreshed WEB dashboard listed 13 New reports without replies and
 43 credits. No new optimization job was submitted.
+
+### 2026-12-14 · Nine-pose elbow startup
+
+The 76 × 43 × 3.6 mm arm retained its +0.205524 rad/s² upper elbow
+acceleration bound when all nine configurations were included. For a
+20.6 kg workpiece and 0.5 kg tool, changing the shoulder and elbow
+ratings from 160 and 130 N·m to 190 and 135 N·m moved the upper limit
+to +4.018587 rad/s². Wrist pitch at extension then governed. Its
+required rating at +4 rad/s² was 65.948754 N·m against 66 N·m supplied.
+A separate central difference of the two mass center positions at
+±0.00001 rad reproduced all six peak rating requirements using the
+arm mass matrix and the stationary gravity loads. These are starts
+from rest at discrete poses. The calculation excludes drive speed,
+thermal limits and the path between configurations.
+
+The WEB dashboard listed 13 New reports without replies and 43 credits.
+No new service job was submitted.
