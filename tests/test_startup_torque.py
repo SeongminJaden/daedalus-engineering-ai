@@ -1106,8 +1106,27 @@ def test_power_limited_travel_estimates_are_diagnostic_per_ratio():
         startup_torque([0,.5,-1,.2,.5,.3],"j3_elbow",4.,**kwargs)
     run=startup_torque([0,.5,-1,.2,.5,.3],"j3_elbow",4.,braking_power_limit_w=205.5,**kwargs)
     motor=run["candidate"]["common_motion_motor_sizing"]
+    travel=run["joint_travel_check"]
+    assert travel["passes"] and len(travel["poses"])==9
+    assert travel["poses"]["segment-1@2/4"]["end_rad"]==-2.
     assert motor["ratios_within_braking_power_and_joint_limits"] == [49.]
     for row,time in zip(motor["candidates"],(1.25,1.250247904,1.250743254),strict=True):
         estimate=row["shaft_braking_power"]["power_only_rest_to_rest"]
         assert estimate["minimum_time_s"] == pytest.approx(time)
         assert estimate["profile"] == "trapezoidal"
+
+
+def test_joint_travel_uses_model_bounds_from_every_start_with_signed_boundary_replay():
+    import math
+    from projects.manipulator.startup_torque import _joint_travel_check
+    joint=build_arm().actuated_joints()[2]
+    poses={"folded":[0,0,-1.4,0,0,0],"extended":[0]*6,"same_elbow":[1,0,0,0,0,0]}
+    case=_joint_travel_check(joint,2,poses,-1.5)
+    assert case["passes"] and case["poses"]["folded"]["end_rad"] == pytest.approx(-2.9)
+    assert case["lower_limiting_poses"]==["folded"] and case["upper_limiting_poses"]==["extended","same_elbow"]
+    for endpoint,sign,expected in (("common_minimum_travel_rad",-math.inf,["folded"]),
+                                   ("common_maximum_travel_rad",math.inf,["extended","same_elbow"])):
+        bound=case[endpoint]
+        assert _joint_travel_check(joint,2,poses,bound)["passes"]
+        outside=_joint_travel_check(joint,2,poses,math.nextafter(bound,sign))
+        assert not outside["passes"] and outside["failed_poses"]==expected

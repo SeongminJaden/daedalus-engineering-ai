@@ -293,6 +293,36 @@ def _power_limited_speeds(speeds, cap, directional_loads):
                 requested_minimum_rad_s=float(speeds[0]), requested_maximum_rad_s=float(speeds[1]), **boundaries)
 
 
+def _joint_travel_check(joint, axis, poses, travel):
+    bounds = [None if v is None else Fraction(v) for v in (joint.lower_limit,joint.upper_limit)]
+    starts = {name:Fraction(q[axis]) for name,q in poses.items()}
+    rows = {}
+    for name,start in starts.items():
+        end = start+Fraction(travel)
+        lo,hi = bounds
+        start_ok = (lo is None or start >= lo) and (hi is None or start <= hi)
+        end_ok = (lo is None or end >= lo) and (hi is None or end <= hi)
+        rows[name] = dict(start_rad=float(start), end_rad=float(end), start_within_limits=start_ok,
+                          end_within_limits=end_ok, passes=start_ok and end_ok,
+                          available_negative_rad=None if lo is None else float(start-lo),
+                          available_positive_rad=None if hi is None else float(hi-start))
+    low = None if bounds[0] is None else bounds[0]-min(starts.values())
+    high = None if bounds[1] is None else bounds[1]-max(starts.values())
+    lo,hi = (None if edge is None else float(edge) for edge in (low,high))
+    if lo is not None and lo < low:
+        lo = math.nextafter(lo,math.inf)
+    if hi is not None and hi > high:
+        hi = math.nextafter(hi,-math.inf)
+    valid_starts = all(row["start_within_limits"] for row in rows.values())
+    failed = [name for name,row in rows.items() if not row["passes"]]
+    return dict(joint=joint.name, requested_travel_rad=travel, lower_joint_limit_rad=joint.lower_limit,
+                upper_joint_limit_rad=joint.upper_limit, passes=not failed, failed_poses=failed, poses=rows,
+                valid_starting_poses=valid_starts, common_minimum_travel_rad=lo if valid_starts else None,
+                common_maximum_travel_rad=hi if valid_starts else None,
+                lower_limiting_poses=[name for name,v in starts.items() if low is not None and bounds[0]-v == low],
+                upper_limiting_poses=[name for name,v in starts.items() if high is not None and bounds[1]-v == high])
+
+
 def _rest_to_rest(travel, speeds, accelerations):
     result = dict(travel_rad=travel, feasible=False, minimum_time_s=None)
     low,high = speeds["minimum_rad_s"],speeds["maximum_rad_s"]
@@ -828,6 +858,8 @@ def startup_torque(pose_rad, joint, acceleration_rad_s2, *, payload_kg=0., paylo
     baseline = evaluate_design(arm)
     report = dict(pose_rad=q.tolist(), accelerating_joint=joint, acceleration_rad_s2=acceleration_rad_s2,
                   payload_kg=payload_kg, payload_com_m=local_com.tolist(), tool_mass_kg=tool_mass_kg, tool_com_m=tool_com.tolist(), reduction_magnitude=ratio, baseline=baseline)
+    if travel_rad is not None:
+        report["joint_travel_check"] = _joint_travel_check(arm.actuated_joints()[axis],axis,poses,travel_rad)
     if poses is not None:
         report["sampled_poses_rad"] = poses
         if interior_samples:

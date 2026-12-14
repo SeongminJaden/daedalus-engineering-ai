@@ -8761,3 +8761,20 @@ The [28-point replay](pai-2-compression.md#replaying-the-load-shares-without-the
 reproduced all eight job 400 spring cases by contact enumeration.
 The dashboard still showed 13 New reports without replies and 43 credits.
 No service jobs were submitted.
+
+### 2026-12-14 · Joint travel across starting poses and platen placement
+
+The model elbow spans −3.14 to +3.14 rad. Applying the same signed
+displacement separately to all nine starts gave a common travel range
+of −1.74 to +3.14 rad to two decimals. The −1.5 rad timing example
+leaves at least 0.24 rad to the lower stop. A −1.75 rad request failed
+only at the folded pose and +3.15 rad failed only at extension. The
+check covers the moving joint's angle during a monotone stroke.
+Self-collision, tool clearance and controller tracking remain open.
+
+At W/k = 0.5 mm, the [job 400 placement scan](pai-2-compression.md#placement-sensitivity-with-compliant-supports)
+found one unloaded outer roller at 199 of 1,001 WEB placements and none
+on the source grid. We checked both ends and four transition-adjacent
+placements against the full profiles. This is an offline calculation.
+The refreshed WEB dashboard showed 13 New reports without replies and
+43 credits. No new service job was submitted.

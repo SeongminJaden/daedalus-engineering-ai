@@ -435,6 +435,40 @@ bisection within 1e-8 in fraction and degrees respectively. Both methods
 use the same vertical spring law. This checks the numerical solution
 under that assumption.
 
+#### Placement sensitivity with compliant supports
+
+At W/k = 0.5 mm we translated the platen and its centered vertical load
+together from −5 to +5 mm in 0.01 mm steps. We counted a roller as
+loaded when it carried more than 1e-8 of the total force. All three
+source rollers carried load at all 1,001 placements. On the WEB mesh
+they did so at **802 placements**, from −4.06 through +3.95 mm.
+
+At −4.07 mm roller 21 unloaded. At +3.96 mm roller 19 unloaded.
+The original full profiles reproduced the compact calculation within
+1e-10 of total load at those two positions, their adjacent three-contact
+positions and both scan endpoints. These are sampled transitions under
+the assumed stiffness. The grid spacing limits the reported resolution.
+
+```python
+import json
+from pathlib import Path
+import numpy as np
+from scripts.measure_platen_compliance import reactions
+
+record = json.loads(Path("docs/physical_ai/workcell-web-400-platen-compliance.json").read_text())
+for key in ("source", "decoded"):
+    lanes = [np.asarray(lane) for lane in record[key]["crown_xy_mm"]]
+    loaded = []
+    for step in range(-500, 501):
+        offset = step / 100
+        shifted = [lane - [offset, 0.] for lane in lanes]
+        shares = reactions(shifted, .5)["shares"]
+        if min(shares) > 1e-8:
+            loaded.append(step)
+    assert loaded == list(range(min(loaded), max(loaded)+1))
+    print(key, len(loaded), min(loaded)/100, max(loaded)/100)
+```
+
 #### When does the third roller carry load?
 
 With the same nominal placement, roller 20 touches the source platen at

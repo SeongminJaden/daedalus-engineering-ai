@@ -5784,3 +5784,22 @@ switches. It assumes those bounds throughout the stroke. It does not
 establish continuous-path clearance, joint travel, actuator torque,
 jerk or controller feasibility. The combined drive verdict for the
 original requested rectangle remains available separately.
+
+#### Verify available joint travel from each starting pose
+
+The same `--travel-rad -1.5` command reports `joint_travel_check` once
+for all ratios. The model elbow limits are −3.14 and +3.14 rad. The
+requested monotone reverse stroke fits all nine starting configurations.
+From the folded start the elbow moves from −1.4 to −2.9 rad, leaving
+0.24 rad before the negative stop. From full extension it moves from
+0 to −1.5 rad. Each pose record includes both angular endpoints and the
+available travel magnitude in each direction.
+
+The common signed stroke range is approximately −1.74 to +3.14 rad.
+The folded start sets the negative boundary and the extended start sets
+the positive boundary. For example, changing only `--travel-rad` to
+`-1.8` would take the folded elbow to −3.2 rad, outside its lower limit.
+The per-ratio timing calculation remains a kinematic estimate. Use
+the separate joint travel verdict to check angular reachability.
+Collision clearance and actuator capability along the actual stroke
+require their own checks.
