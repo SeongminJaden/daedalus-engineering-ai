@@ -233,6 +233,12 @@ offset-grip study, the smallest sampled separation along a tested axis
 was 41.18 mm between the base column and forearm.
 [Ten link pairs across 36 moves](docs/physical_ai/execution_log.md#sampled-link-interference).
 
+**Between-sample link separation.** With 200 intervals per move,
+the conservative lower bound on distance between nonadjacent link
+boxes is 39.87 mm across the 36 nominal moves. The check uses relative
+joint motion so shared rotations do not consume separation margin.
+[Resolution study](docs/physical_ai/execution_log.md#continuous-link-separation).
+
 [Project website](https://SeongminJaden.github.io/daedalus-engineering-ai/) · [한국어 소개](KR.md) · [Physical AI development plan](docs/physical_ai/README.md)
 
 ---

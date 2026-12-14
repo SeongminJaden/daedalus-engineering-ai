@@ -114,8 +114,8 @@ def _tracking_scale_sizing(report,adjustable=None):
                 replay_lower_height_m=lower,replay_headroom_m=lower-threshold)
 
 
-def _tracking_height_loss(arm,groups,errors):
-    """Sum one-joint chord bounds while holding all other perturbed coordinates fixed."""
+def joint_corner_radii(arm,groups):
+    """Configuration-independent distances between each joint axis and downstream corners."""
     joints = arm.ordered_joints()
     translations = [math.hypot(*j.origin_transform()[:3,3]) for j in joints]
     tool_offset = np.array((arm.tip_link().length_m+arm.tool_offset_m,0.,0.))
@@ -133,6 +133,13 @@ def _tracking_height_loss(arm,groups,errors):
         for i in reversed(range(last)):
             reach += translations[i+1]
             radii[i] = max(radii[i],reach)
+    return radii
+
+
+def _tracking_height_loss(arm,groups,errors):
+    """Sum one-joint chord bounds while holding all other perturbed coordinates fixed."""
+    joints = arm.ordered_joints()
+    radii = joint_corner_radii(arm,groups)
     base_axis = joints[0].origin_transform()[:3,:3] @ np.asarray(joints[0].axis)
     base_axis /= np.linalg.norm(base_axis)
     base_projection = math.hypot(*np.cross(-gravity_vector(1.),base_axis))

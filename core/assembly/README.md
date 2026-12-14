@@ -6674,3 +6674,34 @@ nonadjacent pairs and nominal joint samples are covered. Continuous
 self-clearance, tracking-error effects on the two moving bodies and
 the geometry of unmodeled fasteners, cables and attachments require
 separate checks.
+
+#### Bound link separation continuously along a nominal move
+
+Append `--require-continuous-layout-separation` to the preceding
+two-pair, 200-interval extended-to-folded study. The selected
+86 × 48 × 4.5 mm forearm and 4 mm extension give the following lower
+bounds throughout this rigid, joint-linear move.
+
+| Link pair | Minimum sampled projection gap (mm) | Maximum relative movement to nearest sample (mm) | Continuous lower distance (mm) |
+| --- | ---: | ---: | ---: |
+| Upper arm / tool flange | 248.642 | 1.841 | 246.801 |
+| Forearm / wrist pitch body | 64.601 | 0.159 | 64.442 |
+
+Express both boxes in the proximal link frame. All joint motions up to
+and including that link cancel from their relative transform. At any
+progress value the nearest grid point is at most half an interval away.
+For each remaining joint between the boxes, bound the movement of any
+distal-box point by the chord for that angle change and its downstream
+radius. Summing those bounds limits the loss of separation along the
+sample's separating axis. Subtracting the movement allowance and the
+floating-point guards from the sample gaps bounds the Euclidean box
+distance from below. Different samples may use different axes.
+
+Read `geometry.sampled_self_interference.continuous_separation` for the
+governing pair, segment, sample, per-joint chord bounds and signed
+margin. A strictly positive bound qualifies the pair. A coarse grid
+can leave a move inconclusive with all sampled boxes clear. A sampled
+overlap has a separate witness. Missing endpoint solutions prevent
+qualification. This bound covers the named outer envelopes at nominal
+joint angles. The separately configured tracking allowances for floor
+and travel checks do not enter the link-separation calculation.

@@ -1,10 +1,11 @@
 """Sampled separating-axis test for specified rectangular link envelopes."""
+from itertools import product
 import math
 
 import numpy as np
 
 from core.assembly import forward_kinematics
-from .endpoint_floor_ik import joint_segment_samples
+from .endpoint_floor_ik import joint_corner_radii, joint_segment_samples, _tracking_chord
 
 
 def box_projection_margin(center_a,axes_a,half_a,center_b,axes_b,half_b):
@@ -28,12 +29,33 @@ def box_projection_margin(center_a,axes_a,half_a,center_b,axes_b,half_b):
     return dict(status=status,projection_margin_m=gap,axis_world=directions[i].tolist(),roundoff_guard_m=float(guard))
 
 
-def sampled_self_interference(arm,layout,segments,pairs):
+def _relative_radii(arm,halves,pairs):
+    joints = arm.ordered_joints()
+    if len(joints)!=6 or any(j.type.value!="revolute" for j in joints) or any(
+            b.parent!=a.child for a,b in zip(joints,joints[1:])):
+        raise ValueError("Continuous box separation requires a serial six-revolute-joint chain")
+    indices = {joint.child:i for i,joint in enumerate(joints)}
+    result = {}
+    for pair in pairs:
+        proximal,distal = sorted(pair,key=indices.get)
+        x,y,z = halves[distal]
+        corners = np.array(list(product((0.,2*x),(-y,y),(-z,z))))
+        radii = joint_corner_radii(arm,[("link",distal,distal,corners)])
+        # Every joint up to and including the proximal link applies the same
+        # rigid motion to both boxes. Working in that link frame cancels it.
+        result[pair] = [(i,joints[i].name,radii[i]) for i in range(indices[proximal]+1,indices[distal]+1)]
+    return result
+
+
+def sampled_self_interference(arm,layout,segments,pairs,*,continuous=False):
+    pairs = [tuple(pair) for pair in pairs]
     halves = {}
     for name in {n for pair in pairs for n in pair}:
         link = arm.link(name)
         section = link.genome.section
         halves[name] = np.array((link.length_m,section.outer_height_m,section.outer_width_m))/2
+    relative = _relative_radii(arm,halves,pairs) if continuous else {}
+    bounds = []
     accepted = set(layout["accepted_poses"])
     poses = layout["endpoint_ik"]["poses"]
     minima,failures,missing = {},{},[]
@@ -43,6 +65,7 @@ def sampled_self_interference(arm,layout,segments,pairs):
             missing.append(dict(start=start,end=end,unavailable_poses=unavailable))
             continue
         a,b = (np.asarray(poses[p]["solution_angles_rad"]) for p in (start,end))
+        guarded_minima = {}
         for index,fraction,q in joint_segment_samples(a,b,intervals):
             pose = forward_kinematics(arm,q)
             boxes = {}
@@ -57,12 +80,35 @@ def sampled_self_interference(arm,layout,segments,pairs):
                                fraction=fraction,angles_rad=q.tolist())
                 if pair not in minima or r["projection_margin_m"]<minima[pair]["projection_margin_m"]:
                     minima[pair] = witness
+                if continuous:
+                    guarded = r["projection_margin_m"]-r["roundoff_guard_m"]
+                    if pair not in guarded_minima or guarded<guarded_minima[pair][0]:
+                        guarded_minima[pair] = (guarded,witness)
                 if r["status"]!="separated":
                     key = r["status"]
                     if key not in failures or r["projection_margin_m"]<failures[key]["projection_margin_m"]:
                         failures[key] = witness
+        if continuous:
+            for pair,(guarded,witness) in guarded_minima.items():
+                contributing = {}
+                for i,name,radius in relative[pair]:
+                    angle = abs(float(b[i])-float(a[i]))/(2*intervals)
+                    contributing[name] = dict(radius_bound_m=radius,max_to_sample_rad=angle,
+                                               chord_bound_m=_tracking_chord(radius,angle,1.))
+                loss = math.fsum(r["chord_bound_m"] for r in contributing.values())
+                margin = math.nextafter(guarded-loss-128*math.ulp(1.)*loss,-math.inf)
+                bounds.append(dict(pair=list(pair),start=start,end=end,intervals=intervals,
+                    limiting_sample=witness,relative_joint_motion=contributing,
+                    max_relative_displacement_m=loss,signed_separation_bound_m=margin,
+                    lower_distance_m=max(0.,margin)))
     status = ("envelope_overlap" if "envelope_overlap" in failures else
               "contact_or_unresolved" if failures else "unassessed" if missing else "sampled_clear")
-    return dict(status=status,requested_pairs=[list(pair) for pair in pairs],minimum_by_pair=list(minima.values()),
+    report = dict(status=status,requested_pairs=[list(pair) for pair in pairs],minimum_by_pair=list(minima.values()),
                 governing=min(minima.values(),key=lambda r:r["projection_margin_m"],default=None),
                 failure_witnesses=failures,unassessed_segments=missing)
+    if continuous:
+        limiting = min(bounds,key=lambda r:r["signed_separation_bound_m"],default=None)
+        report["continuous_separation"] = dict(
+            status=status if status!="sampled_clear" else "bounded_clear" if limiting["signed_separation_bound_m"]>0 else "inconclusive",
+            governing=limiting,segment_pair_bounds=bounds)
+    return report

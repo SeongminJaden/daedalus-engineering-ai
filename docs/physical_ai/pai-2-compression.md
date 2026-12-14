@@ -961,6 +961,50 @@ Run `python -m scripts.validate_roller_restoration --include-neighbors`
 for the [five-center comparison](workcell-web-400-restoration-neighbors.json).
 These changes are offline profile substitutions in the archived job.
 
+#### Full-conveyor restoration across 22 placements
+
+We evaluated all 22 three-roller placements spanning the 24 archived
+profiles. Each placement uses a separate static equilibrium at each
+angle, with synchronized rollers, W/k = 1.1 mm and local stiffness
+ratios (1.1, 0.9, 1.1). Each profile is either entirely original or
+entirely decoded. The same assignment applies at every position and
+angle. The objective is the largest absolute center-share difference
+from the original conveyor, reported in percentage points.
+
+| Original profiles retained | Grid maximum | Same choice at midpoints |
+| ---: | ---: | ---: |
+| 0 | 24.141 | 24.426 |
+| 2 | 23.020 | 20.980 |
+| 12 | 21.494 | 20.566 |
+| 20 | 19.760 | 18.103 |
+| 21 | 19.760 | 18.103 |
+| 22 | 10.911 | 9.969 |
+| 23 | 10.543 | 9.430 |
+| 24 | 0 | 0 |
+
+Halving the grid maximum required **22 original profiles**. The selected
+assignment keeps rollers 1 through 22 original and leaves the two ends
+decoded. At 21 originals even the best assignment leaves 19.760 points
+of error. The published midpoint results replay each grid selection at
+angles shifted by 1.25°. The first grid uses 144 angles spaced by 2.5°.
+Each grid has 3,168 placement-angle comparisons per assignment.
+
+The calculation first solves eight profile combinations per placement.
+Each [cost table](workcell-web-400-restoration-costs.json) row gives
+the peak errors in binary order 000 through 111, left to right, with
+1 denoting an original profile. The dynamic program keeps the smallest
+peak for each count and final two bits. Adding one profile completes
+one placement. Only those two bits affect later placements. Independent
+enumeration of all 16,777,216 assignments reproduced the optimum for
+each count on both grids. Ties can yield different midpoint errors.
+
+Run `python -m scripts.roller_restoration_costs` to regenerate the
+tables and `python -m scripts.plan_roller_restoration` to reproduce the
+[assignments and limiting centers](workcell-web-400-restoration-plan.json).
+The profile count is a geometric intervention budget. It does not
+measure file size, compression cost or physical load capacity. A
+revised export needs a fresh comparison on the same angle grids.
+
 #### Which roller profiles reproduce the high central load?
 
 We evaluated all eight combinations of source and WEB roller profiles

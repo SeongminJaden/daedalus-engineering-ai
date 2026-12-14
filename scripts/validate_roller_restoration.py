@@ -42,7 +42,7 @@ def center_effect(window, table, restored):
                 improved=int((before-after > 1e-12).sum()), worsened=int((after-before > 1e-12).sum()))
 
 
-def measure(data, *, include_neighbors=False):
+def profile_tables(data, ids):
     def read(name):
         return json.loads((data / f"workcell-web-400-{name}.json").read_text())
 
@@ -53,10 +53,6 @@ def measure(data, *, include_neighbors=False):
         if hulls[key]["sha256"] != study[key+"_sha256"]:
             raise ValueError("Mismatched mesh digests")
         profiles[key] = list(map(np.asarray, hulls[key]["xy_mm"]))
-    if include_neighbors:
-        ids, restored = tuple(range(14, 21)), (16, 17, 18)
-    else:
-        ids, restored = tuple(range(15, 20)), (16, 18)
     angles = np.arange(288)*1.25
     local = {}
     for center in ids[1:-1]:
@@ -67,6 +63,15 @@ def measure(data, *, include_neighbors=False):
             lanes = mixed_profiles(window, profiles["source"][group], profiles["decoded"][group], chosen)
             table[chosen] = np.array([samples(lanes, axes[group], angle, [0.], study["travel_mm"],
                                       [study["stiffness_ratios"]])[0]["share"] for angle in angles])
+    return study, angles, local
+
+
+def measure(data, *, include_neighbors=False):
+    if include_neighbors:
+        ids, restored = tuple(range(14, 21)), (16, 17, 18)
+    else:
+        ids, restored = tuple(range(15, 20)), (16, 18)
+    study, angles, local = profile_tables(data, ids)
     result = dict(job=study["job"], restored=restored, centers=ids[1:-1], travel_mm=study["travel_mm"],
                   stiffness_ratios=study["stiffness_ratios"], step_deg=2.5)
     for name, start in (("grid", 0), ("midpoints", 1)):

@@ -464,3 +464,19 @@ def test_restore_boundary_uses_only_profiles_inside_the_neighbor_window():
     result = center_effect((18, 19, 20), table, (16, 17, 18))
     assert result["center"] == 19 and result["improved"] == result["worsened"] == 1
     assert result["corrected_max"] == pytest.approx(.2)
+
+
+def test_restoration_planner_matches_exhaustive_overlapping_triplets():
+    from itertools import combinations
+    from scripts.plan_roller_restoration import optimize, replay
+
+    costs = np.random.default_rng(17).integers(0, 20, size=(6, 8)).tolist()
+    for count, (peak, chosen) in enumerate(optimize(costs)):
+        def direct(group):
+            return max(row[int("".join(str(int(j in group)) for j in range(i, i+3)), 2)]
+                       for i, row in enumerate(costs))
+        assert len(chosen) == count
+        assert peak == direct(chosen) == min(map(direct, combinations(range(8), count)))
+        assert replay(costs, chosen)["peak"] == peak
+    with pytest.raises(ValueError, match="eight"):
+        optimize([[0.]*7])

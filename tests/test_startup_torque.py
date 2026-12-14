@@ -1920,6 +1920,12 @@ def test_startup_outer_profile_comparison_reruns_actual_forearm_floor_geometry()
     assert not rejected["passes"] and rejected["rejection_reasons"]==[
         dict(check="sampled_self_interference",status="envelope_overlap")]
     assert rejected["geometry"]["sampled_self_interference"]["governing"]["sample"]==8
+    compare=dict(base,additional_poses={"folded":[0.,0.,2.65,0.,0.,0.]},layout_clearance_segments=[("primary","folded",1)])
+    coarse=compare_startup_profiles([0.]*6,"j3_elbow",1.,layout_profiles_m=options[:1],
+        layout_interference_pairs=[("upper_arm","wrist_roll_body")],require_continuous_layout_separation=True,**compare)
+    candidate=coarse["comparisons"][0]["candidates"][0]
+    assert candidate["geometry"]["sampled_self_interference"]["status"]=="sampled_clear"
+    assert candidate["rejection_reasons"]==[dict(check="continuous_self_interference",status="inconclusive")]
     with pytest.raises(ValueError,match="nonadjacent"):
         compare_startup_profiles([0.]*6,"j3_elbow",1.,layout_profiles_m=options[:1],
                                  layout_interference_pairs=[("upper_arm","forearm")],**base)
@@ -2045,3 +2051,36 @@ def test_oriented_box_sat_face_touch_penetration_and_edge_cross_separation():
     directions=np.vstack((axes,rot.T))
     assert max(abs(directions@c)-abs(directions)@half-abs(directions@rot)@half)<-.14
     assert screen(c,rot)["projection_margin_m"]==pytest.approx(.4174663195)
+
+def test_relative_box_motion_bound_replays_corners_in_proximal_frame():
+    import numpy as np
+    from core.assembly import forward_kinematics
+    from projects.manipulator.startup_torque import _link_corners
+    from projects.manipulator.stock_interference import sampled_self_interference
+    arm=build_arm()
+    a=np.array([-.7,-.5,0.,0.,.2,.1])
+    b=np.array([.8,.7,2.5,.3,-.7,.5])
+    pair=("wrist_roll_body","upper_arm")
+    def check(end,n):
+        layout=dict(accepted_poses=["a","b"],endpoint_ik=dict(poses={
+            "a":dict(solution_angles_rad=a),"b":dict(solution_angles_rad=end)}))
+        return sampled_self_interference(arm,layout,[("a","b",n)],[pair],continuous=True)
+    result=check(b,64)["continuous_separation"]
+    assert result["status"]=="bounded_clear"
+    allowance=result["governing"]["max_relative_displacement_m"]
+    assert set(result["governing"]["relative_joint_motion"])=={"j3_elbow","j4_wrist_roll"}
+    corners=np.array(_link_corners(arm,["wrist_roll_body"])["wrist_roll_body"])
+    def points(t):
+        poses=forward_kinematics(arm,(1-t)*a+t*b).link_transforms
+        frame=np.linalg.inv(poses["upper_arm"])@poses["wrist_roll_body"]
+        return corners@frame[:3,:3].T+frame[:3,3]
+    for k in range(64):
+        mid=points((k+.5)/64)
+        for index in (k,k+1):
+            assert np.max(np.linalg.norm(mid-points(index/64),axis=1))<=allowance
+    fixed=a.copy()
+    fixed[:2]=b[:2]
+    assert check(fixed,1)["continuous_separation"]["governing"]["max_relative_displacement_m"]==0.
+    collision=b.copy()
+    collision[2]=3.
+    assert check(collision,1)["continuous_separation"]["status"]=="envelope_overlap"

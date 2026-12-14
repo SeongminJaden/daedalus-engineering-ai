@@ -9569,3 +9569,32 @@ showed that the three-profile restoration improved the three inner
 placements but raised the five-center maximum from 22.805 to 22.921
 percentage points. Center 19 governed both grids. All 13 issue reports
 remained New without replies, with 43 credits. No job or issue was added.
+
+### Continuous link separation
+
+On 2026-12-14 we added `--require-continuous-layout-separation` to the
+ten nonadjacent pairs on the 86 × 48 × 4.5 mm profile. Each of the
+36 recovered joint-linear moves was checked separately. The base
+column and forearm on the extended-to-folded move govern every row.
+
+| Intervals | Moves with positive bounds on all ten pairs | Lowest signed margin (mm) |
+| ---: | ---: | ---: |
+| 4 | 33/36 | −24.048 |
+| 8 | 36/36 | 8.545 |
+| 16 | 36/36 | 24.860 |
+| 200 | 36/36 | 39.875 |
+
+All sampled boxes separated even on the four-interval grid. The three
+inconclusive results reflect the motion allowance between samples.
+For the 200-interval study we independently transformed the eight
+distal corners into each proximal link frame at every interval midpoint.
+Displacements from both bounding samples stayed within the reported
+allowance for all 360 pair-by-move checks. The distance bound covers
+nominal rigid motion. It excludes tracking error, flexure, adjacent
+interfaces, attachments and cables.
+
+WEB job 400 [full-conveyor study](pai-2-compression.md#full-conveyor-restoration-across-22-placements)
+required 22 of 24 source profiles to halve the sampled maximum load
+share error. Both grid optima were independently checked at each
+profile count. The dashboard showed 13 New reports without replies
+and 43 credits. No job or issue was submitted.
