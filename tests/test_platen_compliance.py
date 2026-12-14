@@ -21,3 +21,20 @@ def test_offset_load_and_unreachable_equilibrium():
     assert np.tan(np.radians(result["pitch_deg"])) == pytest.approx(.25/80)
     with pytest.raises(ValueError, match="moment"):
         reactions(lanes[1:], 1.)
+
+
+def test_third_contact_searches_every_vertex_of_free_roller():
+    from scripts.measure_platen_compliance import third_contact
+    lanes = [np.array([[-51., -.8], [-49., -.75]]), np.array([[1., 0.]]), np.array([[51., 0.]])]
+    # The load line must lie between supporting crowns.
+    with pytest.raises(ValueError, match="bracketing"):
+        third_contact(lanes, 0.)
+    lanes[1][0, 0] = -1.
+    lanes[0][0, 1] = -.76
+    transition = third_contact(lanes, 0.)
+    # Leftmost vertex closes first despite starting farther below the plane.
+    assert transition["entering_index"] == 0
+    travel = transition["full_load_travel_mm"]
+    assert travel == pytest.approx(.76 / (51/52 + 50*50/52**2))
+    assert reactions(lanes, travel*.99)["shares"][0] == 0
+    assert reactions(lanes, travel*1.01)["shares"][0] > 0

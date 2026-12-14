@@ -1050,3 +1050,28 @@ def test_absorption_cap_reselects_curve_eligible_ratio():
     selected=next(r for r in motor["candidates"] if r["ratio"]==49)
     assert selected["shaft_braking_power"]["peak_w"] == pytest.approx(205.307375003)
     assert selected["shaft_braking_power"]["witness"]["pose"] == "extended"
+
+
+def test_power_only_speed_window_and_immediate_outward_replay():
+    from fractions import Fraction as F
+    import math
+    from projects.manipulator.startup_torque import _common_motor_peaks
+    rows=[("positive","axis",F(3),F(0),F(1),F(100)),("negative","axis",F(-5),F(0),F(1),F(100))]
+    def report(speeds,cap,load=rows):
+        return _common_motor_peaks(load,"axis",speeds,(-1.,1.),[2.],.25,0.,None,
+                                   braking_power_limit_w=cap)["candidates"][0]["shaft_braking_power"]
+    power=report((-2.,2.),3.)
+    interval=power["power_only_speed_interval"]
+    assert interval["lower_witness"]["pose"]=="positive" and interval["upper_witness"]["pose"]=="negative"
+    assert (interval["minimum_rad_s"],interval["maximum_rad_s"])==pytest.approx((-.6,3/7))
+    for bound,direction in ((interval["minimum_rad_s"],-math.inf),(interval["maximum_rad_s"],math.inf)):
+        assert report((bound,bound),3.)["passes"]
+        outside=math.nextafter(bound,direction)
+        assert not report((outside,outside),3.)["power_only_speed_interval"]["feasible"]
+    empty=report((1.,2.),3.)["power_only_speed_interval"]
+    assert not empty["feasible"] and empty["maximum_rad_s"] is None
+    zero=report((-1.,1.),0.)["power_only_speed_interval"]
+    assert zero["minimum_rad_s"]==zero["maximum_rad_s"]==0.
+    no_brake=report((0.,2.),0.,rows[:1])
+    assert not no_brake["braking_observed"]
+    assert no_brake["power_only_speed_interval"]["maximum_rad_s"]==2.

@@ -417,6 +417,26 @@ repository root with the archived job 400 files under
 `artifacts/beta/complex-workcell-001`. The script checks both input hashes.
 [Per-roller shares and equilibrium pitch](workcell-web-400-platen-compliance.json).
 
+#### When does the third roller carry load?
+
+With the same nominal placement, roller 20 touches the source platen at
+W/k ≈ 0.00007149 mm. On the WEB mesh the third contact is roller 19,
+at W/k ≈ 0.44374 mm. These values refer to full-load spring travel.
+Each support actually moves by its load fraction times W/k.
+
+The two loaded crowns set the slope and height as linear functions
+of W/k while their contact vertices remain fixed. We evaluated the
+closing gap at every vertex of the unloaded roller and took the first
+positive crossing. The calculation checks that no vertex on the two
+loaded profiles overtakes either contact along this branch.
+A separate pitch and force balance at 99% and 101% of each crossing
+gave zero load below and about 0.33% above for the entering roller.
+The source threshold is sensitive to the original mesh coordinates.
+No physical displacement was measured.
+
+[Transition pitches and load shares](workcell-web-400-platen-compliance.json)
+are included in the preceding replay.
+
 ### Roller axle sections in WEB job 400
 
 The conveyor source has 24 rollers and 48 cylindrical pins joining their

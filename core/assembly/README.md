@@ -5736,3 +5736,27 @@ A case with no negative shaft power has a zero peak and no braking
 witness. The calculation uses physical torque before the rating reserve.
 Electrical bus voltage, regeneration efficiency and braking energy over
 a duty cycle require additional drive or trajectory data.
+
+#### Recover allowable signed speed from the mechanical absorption cap
+
+In the same 205.5 W example, inspect each candidate's
+`shaft_braking_power.power_only_speed_interval`. It intersects the
+requested signed elbow speeds with the speeds allowed by this power
+cap over all nine poses and elbow accelerations from −4 to +4 rad/s².
+
+| Reduction | Minimum admissible elbow speed | Maximum within request |
+| ---: | ---: | ---: |
+| 49:1 | −2 rad/s | +1 rad/s |
+| 50:1 | −1.9980226381537836 rad/s | +1 rad/s |
+| 51:1 | −1.9941062273712795 rad/s | +1 rad/s |
+
+For 50:1, full extension at +4 rad/s² governs reverse rotation. Its
++2.057034 N·m shaft torque corresponds to 102.851688 W per rad/s of
+reverse elbow speed. Dividing 205.5 W by that coefficient gives the
+speed magnitude ceiling. For a fixed speed direction in this
+single-moving-axis model, torque is independent of speed magnitude.
+The analysis uses the largest braking coefficient across poses and
+acceleration endpoints for each direction and rounds active speed
+bounds inward. A direction with no braking retains its requested range.
+Rerun the complete curve and joint-output screen with any revised speeds
+before accepting a drive combination.

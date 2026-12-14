@@ -11,6 +11,15 @@
   ],
   "source": {
     "sha256": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+    "third_contact": {
+      "full_load_travel_mm": 7.14882505387491e-05,
+      "pitch_deg": 1.5624344990828495e-05,
+      "entering_roller": 20,
+      "shares_at_99_and_101_percent": [
+        0.0,
+        0.003300330139572325
+      ]
+    },
     "cases": [
       {
         "full_load_travel_mm": 0.001,
@@ -52,6 +61,15 @@
   },
   "decoded": {
     "sha256": "37e6db59740c0376ad0824230ffd6ae00113530ef4f37d8edb8c2a03b02629cb",
+    "third_contact": {
+      "full_load_travel_mm": 0.44373894394349195,
+      "pitch_deg": -0.0016229781495708975,
+      "entering_roller": 19,
+      "shares_at_99_and_101_percent": [
+        0.0,
+        0.0033075214839413335
+      ]
+    },
     "cases": [
       {
         "full_load_travel_mm": 0.001,

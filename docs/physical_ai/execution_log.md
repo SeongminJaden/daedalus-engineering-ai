@@ -8715,3 +8715,26 @@ spring travel the source and decoded center rollers carried 33.33% and
 92.44% respectively. The spring travel values are hypothetical.
 The refreshed WEB dashboard showed 13 New reports without replies and
 43 credits. No further service job was run.
+
+### 2026-12-14 · Reverse elbow speed and third roller contact
+
+We kept the 205.5 W cap, 95% braking curve and +1 rad/s positive
+endpoint. Independent division by the peak braking coefficient
+reproduced the power-only speed bounds for all 21 ratios. Changing
+the lower bound in the nine-pose example and rerunning the complete
+joint, curve and power checks gave the following results.
+
+| Minimum elbow speed (rad/s) | Eligible reductions | Highest minimum shaft margin |
+| ---: | --- | ---: |
+| −2.000 | 49:1 | 0.005929 N·m at 49:1 |
+| −1.998 | 49:1, 50:1 | 0.018783 N·m at 50:1 |
+| −1.994 | 49:1, 50:1, 51:1 | 0.021823 N·m at 50:1 |
+
+The 0.1% change in reverse speed admits 50:1 in this sampled model.
+Motion duration and hardware performance remain unverified.
+
+The [job 400 contact transition](pai-2-compression.md#when-does-the-third-roller-carry-load)
+occurred at 0.00007149 mm of full-load spring travel for the source and
+0.44374 mm for the WEB export. The eight earlier spring cases replayed
+unchanged. The WEB dashboard showed 13 New reports without replies and
+43 credits. No new job was submitted.

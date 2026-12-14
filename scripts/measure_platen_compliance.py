@@ -42,6 +42,42 @@ def reactions(lanes, travel_mm):
     raise ValueError("No moment balance within pitch limits")
 
 
+def third_contact(lanes, initial_pitch_deg):
+    """Continue a two-support solution until the third crown touches."""
+    if len(lanes) != 3:
+        raise ValueError("Expected three roller profiles")
+    slope = np.tan(np.radians(initial_pitch_deg))
+    x, y = np.array([lane[np.argmax(lane[:, 1] - slope*lane[:, 0])] for lane in lanes]).T
+    tops = y - slope*x
+    free = int(np.argmin(tops))
+    active = np.flatnonzero(tops.max() - tops < 1e-7)
+    if len(active) != 2:
+        raise ValueError("Expected two initial supports")
+    i, j = active
+    if x[i] >= 0 or x[j] <= 0:
+        raise ValueError("Expected supports bracketing the load")
+    shares = np.zeros(3)
+    shares[i], shares[j] = x[j]/(x[j]-x[i]), -x[i]/(x[j]-x[i])
+    # The free roller can present a different vertex as the platen pitches.
+    rate = (shares[j] - shares[i]) / (x[j] - x[i])
+    u, v = lanes[free].T
+    closing = shares[i] + rate*(u-x[i])
+    gaps = tops[i] + slope*u - v
+    if not np.any(closing > 0):
+        raise ValueError("No closing contact")
+    travel = np.min(gaps[closing > 0] / closing[closing > 0])
+    end_slope = slope - travel*rate
+    height = y[i] - end_slope*x[i] - travel*shares[i]
+    # Each vertex gap is affine along this branch. Check both endpoints.
+    if travel <= 0 or max(abs(slope), abs(end_slope)) > np.tan(np.radians(MAX_PITCH_DEG)):
+        raise ValueError("No positive transition inside pitch limits")
+    for lane, share in zip(lanes, shares):
+        if (lane[:, 1] - end_slope*lane[:, 0]).max() > height + travel*share + 1e-9:
+            raise ValueError("A different crown vertex intervenes")
+    return dict(entering_index=free, full_load_travel_mm=float(travel),
+                pitch_deg=float(np.degrees(np.arctan(end_slope))))
+
+
 def measure(directory, data):
     record = json.loads((data / "workcell-web-400-rotated-platen.json").read_text())
     axes = json.loads((data / "workcell-web-400-roller-width.json").read_text())["axes_xy_m"]
@@ -56,7 +92,16 @@ def measure(directory, data):
         profiles = roller_profiles(path, axes, record["contact_width_m"])
         lanes = [(np.array(axes[i])-axes[20])*1000 + profile @ rotation
                  for i, profile in enumerate(profiles) if i in record["rollers"]]
-        result[key] = dict(sha256=digest, cases=[reactions(lanes, d) for d in (.001, .1, .5, 1.)])
+        transition = third_contact(lanes, record[key]["pitch_deg"])
+        index = transition.pop("entering_index")
+        transition["entering_roller"] = record["rollers"][index]
+        # Recenter for sub-micrometre spring travel.
+        top = max(lane[:, 1].max() for lane in lanes)
+        shifted = [lane - [0., top] for lane in lanes]
+        transition["shares_at_99_and_101_percent"] = [
+            reactions(shifted, transition["full_load_travel_mm"] * factor)["shares"][index]
+            for factor in (.99, 1.01)]
+        result[key] = dict(sha256=digest, third_contact=transition, cases=[reactions(lanes, d) for d in (.001, .1, .5, 1.)])
     return result
 
 

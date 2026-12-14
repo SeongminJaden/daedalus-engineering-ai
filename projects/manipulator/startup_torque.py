@@ -269,6 +269,30 @@ def _braking_allowance(worst, primary_failure):
     return result
 
 
+def _power_limited_speeds(speeds, cap, directional_loads):
+    lower, upper = map(Fraction,speeds)
+    boundaries = {}
+    for direction, (coefficient,witness) in directional_loads.items():
+        ceiling = Fraction(cap)/coefficient
+        if direction < 0 and -ceiling >= lower:
+            lower = -ceiling
+            boundaries["lower_witness"] = witness
+        if direction > 0 and ceiling <= upper:
+            upper = ceiling
+            boundaries["upper_witness"] = witness
+    feasible = lower <= upper
+    low, high = None, None
+    if feasible:
+        low, high = float(lower), float(upper)
+        if low < lower:
+            low = math.nextafter(low,math.inf)
+        if high > upper:
+            high = math.nextafter(high,-math.inf)
+        feasible = low <= high
+    return dict(feasible=feasible, minimum_rad_s=low if feasible else None, maximum_rad_s=high if feasible else None,
+                requested_minimum_rad_s=float(speeds[0]), requested_maximum_rad_s=float(speeds[1]), **boundaries)
+
+
 def _common_motor_peaks(rows, joint, speeds, accelerations, ratios, rotor, reserve, transfer, curve=None, braking_curve=None, braking_power_limit_w=None):
     # The driven axis has zero centripetal torque about its own rotation axis.
     # At nonzero speed only its sign changes the transfer mode.
@@ -278,7 +302,8 @@ def _common_motor_peaks(rows, joint, speeds, accelerations, ratios, rotor, reser
     for ratio in sorted(ratios):
         peak = -1.
         witness = worst_curve = worst_brake = primary_failure = None
-        absorbed_w, power_witness = 0., None
+        absorbed_w, power_witness = Fraction(0), None
+        directional_loads = {}
         for pose, name, gravity, velocity, inertia, _ in rows:
             if name != joint:
                 continue
@@ -287,13 +312,19 @@ def _common_motor_peaks(rows, joint, speeds, accelerations, ratios, rotor, reser
                     output = float(gravity + velocity*Fraction(speed)**2 + inertia*Fraction(alpha))
                     point = _motor_point(output, alpha, speed, ratio, rotor, float(inertia), transfer)
                     shaft_speed = float(ratio*speed)
-                    shaft_power = shaft_speed*point["motor_nm"]
+                    shaft_power = Fraction(ratio)*Fraction(speed)*Fraction(point["motor_nm"])
                     if not math.isfinite(shaft_power):
                         raise ValueError("Nonfinite shaft mechanical power")
                     if -shaft_power > absorbed_w:
                         absorbed_w = -shaft_power
                         power_witness = dict(pose=pose, joint_speed_rad_s=float(speed), shaft_speed_rad_s=shaft_speed,
-                                             signed_power_w=shaft_power, **point)
+                                             signed_power_w=float(shaft_power), **point)
+                    if braking_power_limit_w is not None and shaft_power < 0:
+                        direction = -1 if speed < 0 else 1
+                        coefficient = abs(Fraction(ratio)*Fraction(point["motor_nm"]))
+                        if direction not in directional_loads or coefficient > directional_loads[direction][0]:
+                            directional_loads[direction] = (coefficient, dict(pose=pose, acceleration_rad_s2=float(alpha),
+                                    motor_nm=point["motor_nm"], watts_per_joint_rad_s=float(coefficient)))
                     if curve is not None:
                         braking = (speed < 0 and point["motor_nm"] > 0) or (speed > 0 and point["motor_nm"] < 0)
                         active = braking_curve if braking and braking_curve is not None else curve
@@ -329,10 +360,11 @@ def _common_motor_peaks(rows, joint, speeds, accelerations, ratios, rotor, reser
         candidates.append(dict(ratio=ratio, peak_motor_nm=peak, minimum_motor_rating_nm=minimum_holding_rating(peak,reserve),
                                torque_witness=witness, peak_speed_magnitude_rad_s=float(ratio*top_speed),
                                peak_speed_joint_speeds_rad_s=[float(v) for v in speed_sites if abs(v)==top_speed]))
-        power = dict(peak_w=absorbed_w, braking_observed=power_witness is not None, witness=power_witness)
+        power = dict(peak_w=float(absorbed_w), braking_observed=power_witness is not None, witness=power_witness)
         if braking_power_limit_w is not None:
-            power.update(limit_w=braking_power_limit_w, spare_w=braking_power_limit_w-absorbed_w,
-                         passes=absorbed_w <= braking_power_limit_w)
+            power.update(limit_w=braking_power_limit_w, spare_w=float(Fraction(braking_power_limit_w)-absorbed_w),
+                         passes=absorbed_w <= braking_power_limit_w,
+                         power_only_speed_interval=_power_limited_speeds(speeds,braking_power_limit_w,directional_loads))
         candidates[-1]["shaft_braking_power"] = power
         if curve is not None:
             candidates[-1]["shaft_curve_check"] = worst_curve[1]
