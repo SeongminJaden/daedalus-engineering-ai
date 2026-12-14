@@ -928,6 +928,39 @@ The midpoint field `grid_choices_replayed` holds the fixed-subset
 evaluation. The separate `minimum_worst_by_budget` field refits the
 subset for each grid.
 
+#### Neighboring placements change the restoration result
+
+Restoring profiles 16, 17 and 18 also changes the outer supports at
+centers 15 and 19. We added these two placements with the same spring
+rates, travel, angle grids and zero phase offsets. The table gives the
+largest absolute difference from the source in percentage points over
+144 angles per placement.
+
+| Center | WEB grid | Restored grid | WEB midpoints | Restored midpoints |
+| ---: | ---: | ---: | ---: | ---: |
+| 15 | 21.163 | 21.602 | 20.185 | 19.359 |
+| 16 | 21.130 | 10.887 | 18.487 | 9.829 |
+| 17 | 21.428 | 0 | 20.182 | 0 |
+| 18 | 21.922 | 10.929 | 20.980 | 10.453 |
+| 19 | 22.805 | 22.921 | 21.033 | 21.136 |
+
+The three restored profiles improved 525 of 720 grid comparisons
+but increased the maximum at center 19. Its largest difference
+occurred at 217.5° on the grid and 218.75° at the midpoints. Restoring
+all three supports at center 17 reproduces that placement exactly by
+construction.
+
+We also compared the 128 assignments of source and WEB profiles for
+rollers 14 through 20. With five restored profiles, the best grid
+choice was 15 through 19. Its peak difference was 12.181 points on
+the grid and 11.241 at the midpoints. This comparison scores only
+centers 15 through 19. Substitutions at 15 and 19 affect two further
+placements, so a conveyor-wide recommendation needs all 22 centers.
+
+Run `python -m scripts.validate_roller_restoration --include-neighbors`
+for the [five-center comparison](workcell-web-400-restoration-neighbors.json).
+These changes are offline profile substitutions in the archived job.
+
 #### Which roller profiles reproduce the high central load?
 
 We evaluated all eight combinations of source and WEB roller profiles

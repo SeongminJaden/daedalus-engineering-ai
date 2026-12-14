@@ -176,6 +176,13 @@ def tracking_joint_travel(arm,layout,segments,errors):
                 counterexample=worst if violated else None)
 
 
+def joint_segment_samples(a,b,intervals):
+    for index in range(intervals+1):
+        fraction = index/intervals
+        q = a if index==0 else b if index==intervals else (1-fraction)*a+fraction*b
+        yield index,fraction,q
+
+
 def sampled_segment_floor(arm,layout,segments,link_corners,attachment_corners,lift_m,threshold,*,continuous=False,tracking_errors=None,size_tracking_scale=False,scale_joints=None):
     """Evaluate a finite joint-linear grid between the accepted endpoint IK solutions."""
     groups = _floor_groups(link_corners,attachment_corners)
@@ -197,9 +204,7 @@ def sampled_segment_floor(arm,layout,segments,link_corners,attachment_corners,li
             continue
         a,b = (np.asarray(poses[name]["solution_angles_rad"]) for name in (start,end))
         minimum = None
-        for index in range(intervals+1):
-            fraction = index/intervals
-            q = a if index==0 else b if index==intervals else (1-fraction)*a+fraction*b
+        for index,fraction,q in joint_segment_samples(a,b,intervals):
             pose = forward_kinematics(arm,q)
             for kind,name,link,points in groups:
                 frame = pose.link_transforms[link] if link else pose.tool

@@ -6640,3 +6640,37 @@ already establishes a violation. The travel gate always uses the six
 original error limits. The optional floor-only inverse sizing report
 covers floor clearance. Replay a proposed error vector to check both
 requirements. Travel can also be requested with sampled floor screening.
+
+#### Sample separation between selected link envelopes
+
+For the 86 × 48 × 4.5 mm profile, append the following options to the
+200-interval extended-to-folded comparison.
+
+```sh
+--layout-interference-pair upper_arm tool_flange \
+--layout-interference-pair forearm wrist_pitch_body
+```
+
+At each of the 201 joint configurations the check places the two stock
+boxes using forward kinematics and tests their separating axes. For each
+pair, the reported margin is the largest signed gap on a tested unit
+axis. A positive gap establishes separation and lower-bounds the
+Euclidean distance between boxes. The smallest such margin over the
+samples was 248.642 mm for upper arm versus tool flange at 172/200 and
+64.601 mm for forearm versus wrist pitch body at the folded endpoint.
+Both pairs pass. The unchanged-length group is unassessed because
+its extended endpoint was unavailable.
+
+Read `geometry.sampled_self_interference.minimum_by_pair` for the
+segment, fraction, signed margin, world axis and joint coordinates.
+The test uses face axes and edge-cross-edge axes. An overlapping pair,
+unresolved contact, or a missing endpoint prevents selection when this
+check is requested. Numerical near-contact and potentially decisive
+near-parallel axes are treated as unresolved if separation cannot be shown.
+
+These are rectangular outer envelopes. Their overlap can overstate
+contact for hollow sections or shaped hardware. Only the named
+nonadjacent pairs and nominal joint samples are covered. Continuous
+self-clearance, tracking-error effects on the two moving bodies and
+the geometry of unmodeled fasteners, cables and attachments require
+separate checks.

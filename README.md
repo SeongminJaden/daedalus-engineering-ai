@@ -227,6 +227,12 @@ comes closest to a stop at the folded endpoint, with 1.522 rad of
 travel remaining in the offset-grip example.
 [Travel and clearance checks](docs/physical_ai/execution_log.md#joint-travel-under-tracking-error).
 
+**Link interference.** The profile selector checks specified
+nonadjacent link envelopes at intermediate joint positions. In the
+offset-grip study, the smallest sampled separation along a tested axis
+was 41.18 mm between the base column and forearm.
+[Ten link pairs across 36 moves](docs/physical_ai/execution_log.md#sampled-link-interference).
+
 [Project website](https://SeongminJaden.github.io/daedalus-engineering-ai/) · [한국어 소개](KR.md) · [Physical AI development plan](docs/physical_ai/README.md)
 
 ---

@@ -1,4 +1,5 @@
 """Test whether the two-profile correction transfers around a full roller turn."""
+import argparse
 import json
 from pathlib import Path
 
@@ -33,7 +34,15 @@ def assess(local, ids, angles, restored, replay=()):
                 minimum_worst_by_budget=by_budget, grid_choices_replayed=transferred)
 
 
-def measure(data):
+def center_effect(window, table, restored):
+    kept = tuple(i for i in window if i not in restored)
+    before = np.abs(table[window]-table[()])
+    after = np.abs(table[kept]-table[()])
+    return dict(center=window[1], baseline_max=float(before.max()), corrected_max=float(after.max()),
+                improved=int((before-after > 1e-12).sum()), worsened=int((after-before > 1e-12).sum()))
+
+
+def measure(data, *, include_neighbors=False):
     def read(name):
         return json.loads((data / f"workcell-web-400-{name}.json").read_text())
 
@@ -44,7 +53,10 @@ def measure(data):
         if hulls[key]["sha256"] != study[key+"_sha256"]:
             raise ValueError("Mismatched mesh digests")
         profiles[key] = list(map(np.asarray, hulls[key]["xy_mm"]))
-    ids, restored = tuple(range(15, 20)), (16, 18)
+    if include_neighbors:
+        ids, restored = tuple(range(14, 21)), (16, 17, 18)
+    else:
+        ids, restored = tuple(range(15, 20)), (16, 18)
     angles = np.arange(288)*1.25
     local = {}
     for center in ids[1:-1]:
@@ -61,8 +73,15 @@ def measure(data):
         subset = {w: {k: v[start::2] for k, v in t.items()} for w, t in local.items()}
         replay = result["grid"]["minimum_worst_by_budget"] if start else ()
         result[name] = assess(subset, ids, angles[start::2], restored, replay)
+        if include_neighbors:
+            result[name]["by_center"] = [center_effect(w, t, restored) for w, t in subset.items()]
     return result
 
 
 if __name__ == "__main__":
-    print(json.dumps(measure(Path("docs/physical_ai")), indent=2, allow_nan=False))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--include-neighbors", action="store_true",
+                        help="Check the selected three profiles at every placement they affect")
+    args = parser.parse_args()
+    report = measure(Path("docs/physical_ai"), include_neighbors=args.include_neighbors)
+    print(json.dumps(report, indent=2, allow_nan=False))

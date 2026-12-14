@@ -454,3 +454,13 @@ def test_restoration_replays_the_selected_pair_even_when_the_best_choice_changes
     assert replay["restored"] == (2, 3)
     assert replay["worst_difference"] == pytest.approx(.3)
     assert mid["corrected"]["difference"] == pytest.approx(.1)
+
+
+def test_restore_boundary_uses_only_profiles_inside_the_neighbor_window():
+    from scripts.validate_roller_restoration import center_effect
+
+    table = {(): np.array([.3, .3]), (18, 19, 20): np.array([.4, .2]),
+             (19, 20): np.array([.32, .1])}
+    result = center_effect((18, 19, 20), table, (16, 17, 18))
+    assert result["center"] == 19 and result["improved"] == result["worsened"] == 1
+    assert result["corrected_max"] == pytest.approx(.2)

@@ -9538,3 +9538,34 @@ found that restoring 16 and 18 increased the largest grid error from
 it to 10.929 points and gave 10.453 points at held-out midpoints.
 The dashboard showed 13 New reports without replies and 43 credits.
 No new job or issue was submitted.
+
+### Sampled link interference
+
+On 2026-12-14 we evaluated all ten nonadjacent pairs of the six
+rectangular link envelopes on the 86 × 48 × 4.5 mm candidate. For
+each of the 36 moves between recovered endpoints we checked 201
+nominal joint configurations, giving 72,360 pair evaluations. All
+pairs separated on at least one tested axis at each sample.
+
+| Pair | Smallest projected separation (mm) | Sample on extended to folded |
+| --- | ---: | ---: |
+| Base column and forearm | 41.180 | 0/200 |
+| Wrist roll body and tool flange | 62.834 | 200/200 |
+| Forearm and wrist pitch body | 64.601 | 200/200 |
+| Upper arm and tool flange | 248.642 | 172/200 |
+
+Append `--layout-interference-pair base_column forearm` to the
+extended-to-folded comparison and repeat the option for other pairs.
+A separate check transformed all eight corners of each box and
+projected the vertices onto face normals and edge cross products.
+The 360 pair-by-move minima agreed with the center and half-extent
+calculation within 1e-12 m. These projection margins are lower bounds
+on separation at the sampled configurations. The check excludes
+adjacent interfaces, attachments, cables, tracking error, deflection
+and motion between samples.
+
+WEB job 400 [neighbor check](pai-2-compression.md#neighboring-placements-change-the-restoration-result)
+showed that the three-profile restoration improved the three inner
+placements but raised the five-center maximum from 22.805 to 22.921
+percentage points. Center 19 governed both grids. All 13 issue reports
+remained New without replies, with 43 credits. No job or issue was added.

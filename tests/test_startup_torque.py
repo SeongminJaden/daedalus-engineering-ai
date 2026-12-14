@@ -1912,6 +1912,17 @@ def test_startup_outer_profile_comparison_reruns_actual_forearm_floor_geometry()
     assert missing["status"]=="unassessed" and missing["segments"][0]["unavailable_poses"]==["unknown"]
     with pytest.raises(ValueError,match="positive integer"):
         between("home",0)
+    folded=[0.,0.,3.,0.,0.,0.]
+    base=dict(kwargs,additional_poses={"folded":folded},layout_clearance_segments=[("primary","folded",8)])
+    hit=compare_startup_profiles([0.]*6,"j3_elbow",1.,layout_profiles_m=options[:1],
+                                 layout_interference_pairs=[("upper_arm","wrist_roll_body")],**base)
+    rejected=hit["comparisons"][0]["candidates"][0]
+    assert not rejected["passes"] and rejected["rejection_reasons"]==[
+        dict(check="sampled_self_interference",status="envelope_overlap")]
+    assert rejected["geometry"]["sampled_self_interference"]["governing"]["sample"]==8
+    with pytest.raises(ValueError,match="nonadjacent"):
+        compare_startup_profiles([0.]*6,"j3_elbow",1.,layout_profiles_m=options[:1],
+                                 layout_interference_pairs=[("upper_arm","forearm")],**base)
     with pytest.raises(ValueError,match="distinct nominal"):
         compare_startup_profiles([0.]*6,"j3_elbow",1.,layout_profiles_m=options+options,**kwargs)
 
@@ -2015,3 +2026,22 @@ def test_tracking_travel_boundary_witness_and_partially_missing_segment():
     assert fail["status"]=="travel_violation" and fail["unassessed_segments"][0]["unavailable_poses"]==["unknown"]
     assert (fail["counterexample"]["signed_error_rad"],fail["counterexample"]["extreme_angle_rad"])==(.375,1.125)
     assert screen(.125,"unknown")["status"]=="unassessed"
+
+def test_oriented_box_sat_face_touch_penetration_and_edge_cross_separation():
+    import numpy as np
+    from scipy.spatial.transform import Rotation
+    from projects.manipulator.stock_interference import box_projection_margin
+    center=np.zeros(3)
+    axes=np.eye(3)
+    half=np.array([1.,.1,.2])
+    def screen(c,R):
+        return box_projection_margin(center,axes,half,np.array(c),R,half)
+    assert screen([2.,0,0],axes)["status"]=="contact_or_unresolved"
+    assert screen([1.99,0,0],axes)["status"]=="envelope_overlap"
+    assert screen([2.01,0,0],axes)["projection_margin_m"]==pytest.approx(.01)
+    # Every face normal overlaps here. Only an edge-cross-edge axis separates the boxes.
+    rot=Rotation.from_rotvec([.751938581,.311484341,-1.908267898]).as_matrix()
+    c=np.array([-.700940797,.464778158,-.731177341])
+    directions=np.vstack((axes,rot.T))
+    assert max(abs(directions@c)-abs(directions)@half-abs(directions@rot)@half)<-.14
+    assert screen(c,rot)["projection_margin_m"]==pytest.approx(.4174663195)
