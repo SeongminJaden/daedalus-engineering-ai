@@ -1644,6 +1644,41 @@ rotation replay with equivalent unit-rate travel reproduced all
 eight peaks and the classifications at all 44 bracket endpoints.
 This static sweep can miss intervals entirely between samples.
 
+#### Support stiffness at the synchronized peak
+
+The registered middle profile peaked at 247.5° at both placements.
+We held that angle and W/k = 1.4 mm fixed. Starting from a stiffness
+ratio of 1.1 on every support, we varied all three together, only
+the middle support, or both outer supports together. The varied
+ratio took 61 values from 0.9 through 1.2 in steps of 0.005.
+
+Neither source nor WEB middle profiles carried a majority at any
+tested ratio at this command. The registered profile crossed half
+load once on each sampled path. Sixteen bisections refined each
+observed crossing. The entries below are ratios relative to the
+reference stiffness, rounded to five decimals.
+
+| Varied supports | Center 7 crossing | Center 10 crossing | Majority side |
+| --- | ---: | ---: | --- |
+| All three | 1.10674 | 1.08164 | Higher stiffness |
+| Middle only | 1.10336 | 1.09075 | Higher stiffness |
+| Outer pair | 1.09334 | 1.11899 | Lower stiffness |
+
+At center 7 a 1% increase in middle stiffness from 1.1 to 1.111
+raised the registered share from 49.898% to 50.230%. At center 10
+a 1% decrease to 1.089 reduced it from 50.283% to 49.946%.
+The two placements give opposite baseline decisions close to the
+same threshold. A conclusion about load concentration at this angle
+therefore depends on the assumed support properties.
+
+Run `python -m scripts.check_synchronized_rates` for the
+[matched profiles and transition brackets](workcell-web-400-synchronized-rates.json).
+We replayed both endpoints of all six brackets with explicit rotation
+matrices. For the common-rate cases we also used equivalent travel
+with unit stiffness ratios. All 12 decisions agreed. This static
+control keeps the angle fixed as stiffness changes. Other angles
+could govern the full-turn maximum.
+
 #### Which roller profiles reproduce the high central load?
 
 We evaluated all eight combinations of source and WEB roller profiles

@@ -1,0 +1,231 @@
+{
+  "job": 400,
+  "settings": {
+    "travel_mm": 1.4,
+    "stiffness_ratios": [
+      1.1,
+      1.1,
+      1.1
+    ],
+    "offsets_deg": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "rate_start": 0.9,
+  "rate_end": 1.2,
+  "samples": 61,
+  "results": [
+    {
+      "center": 7,
+      "degrees": 247.5,
+      "cases": [
+        {
+          "mode": "common",
+          "reports": {
+            "source": {
+              "low_rate_share": 0.3333451335215865,
+              "baseline_share": 0.33334775578564346,
+              "high_rate_share": 0.3333490669176677,
+              "majority_count": 0,
+              "edges": []
+            },
+            "web": {
+              "low_rate_share": 0.3319002802929718,
+              "baseline_share": 0.33158182406178105,
+              "high_rate_share": 0.33142259594618445,
+              "majority_count": 0,
+              "edges": []
+            },
+            "registered": {
+              "low_rate_share": 0.4688663549029865,
+              "baseline_share": 0.49898480414069074,
+              "high_rate_share": 0.5140440287595374,
+              "majority_count": 19,
+              "edges": [
+                {
+                  "low": 1.1067413330078129,
+                  "high": 1.1067414093017582,
+                  "low_share": 0.49999999662064076,
+                  "high_share": 0.5000000081099178
+                }
+              ]
+            }
+          }
+        },
+        {
+          "mode": "middle",
+          "reports": {
+            "source": {
+              "low_rate_share": 0.29033514213588296,
+              "baseline_share": 0.33334775578564346,
+              "high_rate_share": 0.35295644730244546,
+              "majority_count": 0,
+              "edges": []
+            },
+            "web": {
+              "low_rate_share": 0.28879707256993575,
+              "baseline_share": 0.33158182406178105,
+              "high_rate_share": 0.3510866372418846,
+              "majority_count": 0,
+              "edges": []
+            },
+            "registered": {
+              "low_rate_share": 0.43459966812253426,
+              "baseline_share": 0.49898480414069074,
+              "high_rate_share": 0.5283368514430801,
+              "majority_count": 20,
+              "edges": [
+                {
+                  "low": 1.1033603668212892,
+                  "high": 1.1033604431152346,
+                  "low_share": 0.49999999582065446,
+                  "high_share": 0.5000000188461724
+                }
+              ]
+            }
+          }
+        },
+        {
+          "mode": "outer",
+          "reports": {
+            "source": {
+              "low_rate_share": 0.3793237726280101,
+              "baseline_share": 0.33334775578564346,
+              "high_rate_share": 0.31430054880808866,
+              "majority_count": 0,
+              "edges": []
+            },
+            "web": {
+              "low_rate_share": 0.37767962929889753,
+              "baseline_share": 0.33158182406178105,
+              "high_rate_share": 0.3124841618921171,
+              "majority_count": 0,
+              "edges": []
+            },
+            "registered": {
+              "low_rate_share": 0.5335375762689151,
+              "baseline_share": 0.49898480414069074,
+              "high_rate_share": 0.48467008425899505,
+              "majority_count": 39,
+              "edges": [
+                {
+                  "low": 1.0933402252197264,
+                  "high": 1.0933403015136718,
+                  "low_share": 0.5000000072966495,
+                  "high_share": 0.49999999561941705
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "center": 10,
+      "degrees": 247.5,
+      "cases": [
+        {
+          "mode": "common",
+          "reports": {
+            "source": {
+              "low_rate_share": 0.3333362833773188,
+              "baseline_share": 0.3333369389426468,
+              "high_rate_share": 0.33333726672531383,
+              "majority_count": 0,
+              "edges": []
+            },
+            "web": {
+              "low_rate_share": 0.3226046852254816,
+              "baseline_share": 0.320220541201518,
+              "high_rate_share": 0.31902846918953387,
+              "majority_count": 0,
+              "edges": []
+            },
+            "registered": {
+              "low_rate_share": 0.4720110593434797,
+              "baseline_share": 0.5028283317901768,
+              "high_rate_share": 0.5182369680135253,
+              "majority_count": 24,
+              "edges": [
+                {
+                  "low": 1.0816444396972655,
+                  "high": 1.081644515991211,
+                  "low_share": 0.49999999027637054,
+                  "high_share": 0.5000000020322269
+                }
+              ]
+            }
+          }
+        },
+        {
+          "mode": "middle",
+          "reports": {
+            "source": {
+              "low_rate_share": 0.29032572101456217,
+              "baseline_share": 0.3333369389426468,
+              "high_rate_share": 0.35294499417457004,
+              "majority_count": 0,
+              "edges": []
+            },
+            "web": {
+              "low_rate_share": 0.27890176169164405,
+              "baseline_share": 0.320220541201518,
+              "high_rate_share": 0.3390570436251364,
+              "majority_count": 0,
+              "edges": []
+            },
+            "registered": {
+              "low_rate_share": 0.43794725672047646,
+              "baseline_share": 0.5028283317901768,
+              "high_rate_share": 0.5324064689543044,
+              "majority_count": 22,
+              "edges": [
+                {
+                  "low": 1.0907450103759766,
+                  "high": 1.090745086669922,
+                  "low_share": 0.4999999929315255,
+                  "high_share": 0.5000000163126441
+                }
+              ]
+            }
+          }
+        },
+        {
+          "mode": "outer",
+          "reports": {
+            "source": {
+              "low_rate_share": 0.37931370177418533,
+              "baseline_share": 0.3333369389426468,
+              "high_rate_share": 0.3142894229124368,
+              "majority_count": 0,
+              "edges": []
+            },
+            "web": {
+              "low_rate_share": 0.36710188318762027,
+              "baseline_share": 0.320220541201518,
+              "high_rate_share": 0.300798270950131,
+              "majority_count": 0,
+              "edges": []
+            },
+            "registered": {
+              "low_rate_share": 0.537116033046024,
+              "baseline_share": 0.5028283317901768,
+              "high_rate_share": 0.4886234269841821,
+              "majority_count": 44,
+              "edges": [
+                {
+                  "low": 1.1189891815185549,
+                  "high": 1.1189892578125002,
+                  "low_share": 0.500000008168292,
+                  "high_share": 0.49999999693406044
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

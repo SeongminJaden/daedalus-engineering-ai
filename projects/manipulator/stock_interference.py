@@ -167,9 +167,21 @@ def _pin_station_tolerances(cone,span,radius_a,radius_b):
                        maximum_radius_m=maximum,radius_margin_m=maximum-requested,
                        replay_upper_rad=tilt(maximum,fixed))
     output["individual_radius_sizing"] = individual
+    scale_report = dict(status=cone["status"],maximum_scale=None,supported_radius_a_m=None,
+                        supported_radius_b_m=None,replay_upper_rad=None)
+    output["proportional_radius_sizing"] = scale_report
     if limit is None:
         return dict(output,status=cone["status"],span_sizing_status=cone["status"])
     passes = actual<=limit
+    if passes:
+        scale = 1.
+    elif limit==0.:
+        scale = 0.
+    else:
+        scale = _greatest_accepted(1.,lambda s:tilt(s*radius_a,s*radius_b)<=limit)
+    scaled_a,scaled_b = scale*radius_a,scale*radius_b
+    scale_report.update(status="full_request" if passes else "limited",maximum_scale=scale,
+                        supported_radius_a_m=scaled_a,supported_radius_b_m=scaled_b,replay_upper_rad=tilt(scaled_a,scaled_b))
     output.update(status="supported" if passes else "exceeds_supported_cone",passes=passes,
                   angle_headroom_rad=limit-actual)
     if not (radius_a or radius_b) or limit==math.pi/2:
@@ -226,11 +238,11 @@ def _manufacturing_span(cone,nominal,radius_a,radius_b,tolerance,nominal_check):
         result.update(nominal_span_infimum_m=tolerance,nominal_span_margin_m=shortest)
     result["nominal_sizing_status"] = status
     if shortest<=0.:
-        return dict(result,status="nonpositive_minimum_spacing",passes=False,individual_radius_sizing=None)
+        return dict(result,status="nonpositive_minimum_spacing",passes=False,individual_radius_sizing=None,proportional_radius_sizing=None)
     endpoint = _pin_station_tolerances(cone,shortest,radius_a,radius_b)
     return dict(result,status=endpoint["status"],passes=endpoint["passes"],
                 worst_case_half_angle_upper_rad=endpoint["worst_case_half_angle_upper_rad"],
-                individual_radius_sizing=endpoint["individual_radius_sizing"])
+                individual_radius_sizing=endpoint["individual_radius_sizing"],proportional_radius_sizing=endpoint["proportional_radius_sizing"])
 
 
 def _station_clearance_report(cone,replay_gap,station,tolerance,required):

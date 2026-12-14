@@ -2421,6 +2421,12 @@ def test_constructed_grasp_shortfall_replays_feasible_points_and_admitted_errors
     assert full["grasp_separation"]["status"]=="bounded_clear"
     base=full["grasp_axis_cone_sizing"]["piece"]["pin_stations"]
     target=base["clearance_reserve"]
+    assert base["manufacturing_span"]["proportional_radius_sizing"]["maximum_scale"]==1.
+    factor=target["manufacturing_span"]["proportional_radius_sizing"]["maximum_scale"]
+    assert 0<factor<target["proportional_radius_sizing"]["maximum_scale"]<1.
+    scaled=screen(.015,pivot=pivot,axis=(0.,1.,0.),station=(.102262,.00015*factor,.00021*factor),
+                  tolerance=.00001,reserve=.000001)
+    assert scaled["grasp_axis_cone_sizing"]["piece"]["pin_stations"]["clearance_reserve"]["manufacturing_span"]["passes"]
     assert (target["manufacturing_span"]["individual_radius_sizing"]["b"]["maximum_radius_m"]<
             base["manufacturing_span"]["individual_radius_sizing"]["b"]["maximum_radius_m"])
     assert base["manufacturing_span"]["passes"] and not target["manufacturing_span"]["passes"]
@@ -2600,3 +2606,23 @@ def test_individual_station_radius_limits_replay_with_other_side_fixed():
     assert study(0.,0.,c=dict(maximum_half_angle_rad=0.,status="limited"))["individual_radius_sizing"]["a"]["maximum_radius_m"]==0.
     assert study(a,b,c=dict(maximum_half_angle_rad=math.pi/2,status="all_axis_lines"))["individual_radius_sizing"]["b"]["status"]=="unbounded"
     assert study(a,b,c=dict(maximum_half_angle_rad=None,status="unassessed"))["individual_radius_sizing"]["a"]["status"]=="unassessed"
+
+def test_station_proportional_radius_scale_preserves_asymmetry_and_replays():
+    import math
+    from projects.manipulator.stock_interference import _pin_station_tolerances
+    def study(a,b,limit):
+        return _pin_station_tolerances(dict(maximum_half_angle_rad=limit,status="unassessed" if limit is None else "limited"),
+                                       .1,a,b)
+    limit=.003520719380128426
+    for a,b in [(.00015,.00021),(0.,.0004),(.0004,0.)]:
+        sized=study(a,b,limit)["proportional_radius_sizing"]
+        scale=sized["maximum_scale"]
+        assert scale==pytest.approx(.1*math.tan(limit)/(a+b))
+        assert (scale*a,scale*b)==(sized["supported_radius_a_m"],sized["supported_radius_b_m"])
+        replay=study(a*scale,b*scale,limit)
+        assert replay["passes"] and replay["worst_case_half_angle_upper_rad"]==sized["replay_upper_rad"]
+        over=math.nextafter(scale,math.inf)
+        assert not study(a*over,b*over,limit)["passes"]
+    assert study(0.,0.,0.)["proportional_radius_sizing"]["maximum_scale"]==1.
+    assert study(.0001,.0002,0.)["proportional_radius_sizing"]["maximum_scale"]==0.
+    assert study(.0001,.0002,None)["proportional_radius_sizing"]["maximum_scale"] is None

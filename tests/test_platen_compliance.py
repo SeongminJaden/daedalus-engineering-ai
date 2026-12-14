@@ -847,3 +847,20 @@ def test_synchronized_majority_brackets_across_a_full_turn():
     assert majority(np.full(8, .5), share)["sectors"] == []
     with pytest.raises(ValueError, match="bracketing"):
         majority(np.full(8, .51), share)
+
+
+def test_synchronized_rate_controls_find_both_threshold_directions():
+    from scripts.check_synchronized_rates import ratios, transitions
+
+    assert ratios("common", .9, 1.1) == [.9]*3
+    assert ratios("middle", .9, 1.1) == [1.1, .9, 1.1]
+    assert ratios("outer", .9, 1.1) == [.9, 1.1, .9]
+    with pytest.raises(ValueError, match="Unknown"):
+        ratios("other", .9, 1.1)
+    for sign in (1., -1.):
+        result = transitions(lambda k: .5 + sign*(k-1.), 1.075)
+        edge, = result["edges"]
+        assert edge["low"] <= 1. <= edge["high"]
+        assert (edge["high_share"] > .5) == (sign > 0)
+        assert result["baseline_share"] == pytest.approx(.5 + sign*.075)
+    assert transitions(lambda k: .5, 1.1)["majority_count"] == 0

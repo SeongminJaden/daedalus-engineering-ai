@@ -10242,3 +10242,37 @@ none at center 7. The next control can vary the support rate at
 the synchronized maximum. The WEB guide and dashboard were checked.
 All 13 reports remained New without replies. No submission was
 made and 43 credits remained.
+
+### Preserving the station radius ratio
+
+For the [proportional station calculation](../../core/assembly/README.md#tighten-both-pin-station-tolerances-proportionally),
+we kept the preceding 110 ± 0.100 mm spacing and 4 mm base requirement.
+The input radii are 150 and 210 µm. Each multiplier preserves their
+5:7 ratio. The table gives the largest supported fraction at the
+shortest span, rounded down to three decimals, and the radii obtained
+with that rounded fraction.
+
+| Extra clearance (µm) | Fraction | A radius (µm) | B radius (µm) |
+| ---: | ---: | ---: | ---: |
+| 25 | 1.000 | 150.00 | 210.00 |
+| 35 | 0.999 | 149.85 | 209.79 |
+| 50 | 0.967 | 145.05 | 203.07 |
+| 100 | 0.859 | 128.85 | 180.39 |
+| 250 | 0.537 | 80.55 | 112.77 |
+| 320 | 0.386 | 57.90 | 81.06 |
+
+With 50 µm reserve the unrounded multiplier was 0.967326502.
+Using 0.967 selected the 86 × 48 × 4.5 mm profile with 0.152 µm
+remaining. At 0.968 the station check rejected the profile with
+a 0.313 µm shortfall. The 64-corner calculation confirmed both
+sides of every reduced-scale boundary at offsets of 0.00001.
+The 320 µm example requires changing both tolerances because
+either original radius alone exceeds the available budget.
+The calculation does not establish manufacturing capability.
+
+WEB job 400 [stiffness controls](pai-2-compression.md#support-stiffness-at-the-synchronized-peak)
+identified six majority transitions on the registered profiles at
+247.5°. A full-turn check at the perturbed rates could test whether
+the peak angle moves. The WEB guide and dashboard were checked.
+All 13 reports remained New without replies. No submission was
+made and the balance remained 43 credits.

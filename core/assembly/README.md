@@ -7246,3 +7246,25 @@ A is 0.149282117 mm (rounded). Each inverse result assumes the
 opposite station's original input radius. If that fixed radius alone
 exceeds the cone, the adjustable side has no supported radius,
 including zero.
+
+#### Tighten both pin station tolerances proportionally
+
+At the same 102.262 ± 0.010 mm spacing, suppose the fixture drawing
+retains the 5:7 ratio between the A and B radii. The preceding station
+command reports the largest common multiplier between zero and one
+that meets the station angle allowance. Read `proportional_radius_sizing`
+in each station result. The two scaled radii and the replayed upper
+angle accompany the scale. This diagnostic leaves the supplied radii
+in force for stock selection.
+
+| Required gap | Scale at nominal spacing | Scale at shortest spacing |
+| --- | ---: | ---: |
+| 4.000 mm | 1.000000000 | 1.000000000 |
+| 4.001 mm | 0.998103483 | 0.998005881 |
+
+With the 1 µm reserve active, the short endpoint requires a reduction
+of about 0.1994% in both radii. Replay the reported pair in the gated
+command using
+`--layout-grasp-pin-stations-m workpiece .102262 .0001497008820775171 .00020958123490852397`.
+The physical spacing and its manufacturing tolerance stay fixed. For a
+production drawing, round the radii inward if fewer digits are available.
