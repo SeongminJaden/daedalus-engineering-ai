@@ -804,3 +804,39 @@ def test_nine_pose_reserved_startup_acceleration_and_rating_replay():
             assert case["candidate"]["output_motion"]["all_output_ratings_pass"] is passes
     again = startup_torque([0,.5,-1,.2,.5,.3],"j3_elbow",4,limits_nm=[10,190,135,15,66,15],**kwargs)
     assert again["candidate"]["common_startup_acceleration_interval"]["requested_range_passes"]
+
+
+def test_common_motion_acceleration_uses_nearest_signed_speed_and_pose_witnesses():
+    from fractions import Fraction
+    from projects.manipulator.startup_torque import _common_acceleration
+    # For tau = v² + alpha, cap 10 and v in [-3,-2], alpha in [-14,1].
+    rows = [("a","joint",Fraction(0),Fraction(1),Fraction(1),Fraction(10))]
+    span = _common_acceleration(rows,(-3.,-2.),(-14.,1.),0.,include_speed=True)
+    assert (span["minimum_rad_s2"],span["maximum_rad_s2"]) == (-14.,1.)
+    assert span["lower_witnesses"][0]["speeds_rad_s"] == [-2.]
+    assert span["upper_witnesses"][0]["speeds_rad_s"] == [-3.]
+    assert span["requested_range_passes"]
+    symmetric = _common_acceleration(rows,(-3.,3.),(-14.,1.),0.,include_speed=True)
+    assert symmetric["lower_witnesses"][0]["speeds_rad_s"] == [0.]
+    assert symmetric["upper_witnesses"][0]["speeds_rad_s"] == [-3.,3.]
+
+
+def test_moving_elbow_nine_pose_acceleration_replays_both_bounds():
+    ratings = [10,190,135,15,66,15]
+    kwargs = dict(payload_kg=20.6,payload_com_m=(.08,.04,.02),tool_mass_kg=.5,tool_com_m=(.051,0,0),
+                  section_overrides={"forearm":Section(.076,.043,.0036)},acceleration_range_rad_s2=(-4,4),
+                  rating_reserve=1/11,limits_nm=ratings)
+    run = startup_torque([0,.5,-1,.2,.5,.3],"j3_elbow",4,speed_range_rad_s=(-2,1),
+                         additional_poses={"extended":[0]*6,"folded":[0,.7,-1.4,0,.7,0]},interior_samples=3,**kwargs)
+    interval = run["candidate"]["common_motion_acceleration_interval"]
+    assert not interval["requested_range_passes"]
+    assert run["candidate"]["common_startup_acceleration_interval"]["requested_range_passes"]
+    for side,edge,sign,pose,joint in (("lower",-43.4594418243,-1,"primary","j4_wrist_roll"),
+                                      ("upper",2.99095499271,1,"folded","j5_wrist_pitch")):
+        bound = interval["minimum_rad_s2" if side == "lower" else "maximum_rad_s2"]
+        assert bound == pytest.approx(edge)
+        assert interval[side+"_witnesses"] == [dict(pose=pose,joint=joint,speeds_rad_s=[-2.])]
+        for delta,passes in ((-sign*1e-6, True),(sign*1e-6, False)):
+            direct = startup_torque(run["sampled_poses_rad"][pose],"j3_elbow",bound+delta,
+                                    output_speed_rad_s=-2.,**kwargs)["candidate"]["output_motion"]
+            assert direct["all_output_ratings_pass"] is passes

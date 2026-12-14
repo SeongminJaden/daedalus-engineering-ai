@@ -122,6 +122,29 @@ def _output_motion_rectangle(names, gravity, unit_velocity_load, column, speeds,
                 all_output_ratings_pass=None if ratings is None else all(row["passes"] for row in rows.values()))
 
 
+def _common_acceleration(rows, speeds, requested, reserve, *, include_speed):
+    witnesses, biases, slopes, caps = [], [], [], []
+    for square, _, signed_speeds in _motion_corners(speeds, (0.,)):
+        for pose, joint, gravity, velocity, inertia, cap in rows:
+            witness = dict(pose=pose, joint=joint)
+            if include_speed:
+                witness["speeds_rad_s"] = signed_speeds
+            witnesses.append(witness)
+            biases.append(gravity + velocity*square)
+            slopes.append(inertia)
+            caps.append(cap)
+    interval = _rated_interval(range(len(witnesses)), biases, slopes, caps, "rad_s2")
+    for source, destination in (("lower_limiting_joints","lower_witnesses"),
+                                ("upper_limiting_joints","upper_witnesses"),
+                                ("constant_overloads","constant_overloads")):
+        interval[destination] = [witnesses[i] for i in interval.pop(source)]
+    lower, upper = interval["minimum_rad_s2"], interval["maximum_rad_s2"]
+    interval.update(reserve_fraction=reserve,
+                    requested_range_passes=bool(interval["feasible"] and (lower is None or lower <= requested[0])
+                                                and (upper is None or upper >= requested[1])))
+    return interval
+
+
 def _common_pose_capacity(intervals, requested):
     failed = [pose for pose, row in intervals.items() if not row["feasible"]]
     valid = {pose:row for pose,row in intervals.items() if row["feasible"]}
@@ -380,7 +403,7 @@ def startup_torque(pose_rad, joint, acceleration_rad_s2, *, payload_kg=0., paylo
     material = get_material(arm.material_id)
     density = material.density_kg_m3
 
-    def evaluate(design, q, startup_rows=None, pose_name="primary"):
+    def evaluate(design, q, acceleration_rows=None, pose_name="primary"):
         tool_frame = forward_kinematics(design,q).tool
         center = transform_point(tool_frame, local_com)
         jac = position_jacobian(design, q, point_world=center)
@@ -441,9 +464,9 @@ def startup_torque(pose_rad, joint, acceleration_rad_s2, *, payload_kg=0., paylo
                 [Fraction(b) + Fraction(payload_kg)*Fraction(p) for b,p in zip(base, per_kg, strict=True)]
                 for base, per_kg in zip(arm_terms, payload_terms, strict=True)]
 
-        if startup_rows is not None:
-            for name, bias, slope, rating in zip(names, motion_g, motion_c, ratings, strict=True):
-                startup_rows.append(((pose_name,name), bias, slope, Fraction(rating)*(1-Fraction(rating_reserve))))
+        if acceleration_rows is not None:
+            for name, bias, velocity, slope, rating in zip(names, motion_g, motion_v, motion_c, ratings, strict=True):
+                acceleration_rows.append((pose_name, name, bias, velocity, slope, Fraction(rating)*(1-Fraction(rating_reserve))))
 
         if speed_range_rad_s is not None:
             result["output_motion_rectangle"] = _output_motion_rectangle(
@@ -510,24 +533,17 @@ def startup_torque(pose_rad, joint, acceleration_rad_s2, *, payload_kg=0., paylo
         return result
 
     def evaluate_design(design):
-        startup_rows = [] if poses is not None else None
-        result = evaluate(design, q, startup_rows)
+        acceleration_rows = [] if poses is not None else None
+        result = evaluate(design, q, acceleration_rows)
         if poses is not None:
             rectangles = {"primary":result["output_motion_rectangle"]}
             for name, angles in poses.items():
                 if name != "primary":
-                    rectangles[name] = evaluate(design, np.asarray(angles), startup_rows, name)["output_motion_rectangle"]
-            witnesses, biases, slopes, caps = zip(*startup_rows, strict=True)
-            interval = _rated_interval(witnesses, biases, slopes, caps, "rad_s2")
-            for source, destination in (("lower_limiting_joints","lower_witnesses"),
-                                        ("upper_limiting_joints","upper_witnesses"),
-                                        ("constant_overloads","constant_overloads")):
-                interval[destination] = [dict(pose=pose,joint=name) for pose,name in interval.pop(source)]
-            lower, upper = interval["minimum_rad_s2"], interval["maximum_rad_s2"]
-            interval.update(reserve_fraction=rating_reserve, speed_rad_s=0.,
-                            requested_range_passes=bool(interval["feasible"] and (lower is None or lower <= span[0])
-                                                        and (upper is None or upper >= span[1])))
-            result["common_startup_acceleration_interval"] = interval
+                    rectangles[name] = evaluate(design, np.asarray(angles), acceleration_rows, name)["output_motion_rectangle"]
+            startup = _common_acceleration(acceleration_rows, (0.,0.), span, rating_reserve, include_speed=False)
+            result["common_startup_acceleration_interval"] = dict(startup, speed_rad_s=0.)
+            moving = _common_acceleration(acceleration_rows, speed_span, span, rating_reserve, include_speed=True)
+            result["common_motion_acceleration_interval"] = dict(moving, speed_range_rad_s=speed_span.tolist())
             intervals = {pose:rectangle["payload_interval"] for pose,rectangle in rectangles.items()}
             result["common_pose_payload_interval"] = _common_pose_capacity(intervals, payload_kg)
             result["common_pose_output_rating_sizing"] = _common_output_ratings(rectangles, names, ratings)

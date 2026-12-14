@@ -8554,3 +8554,19 @@ thermal limits and the path between configurations.
 
 The WEB dashboard listed 13 New reports without replies and 43 credits.
 No new service job was submitted.
+
+### 2026-12-14 · Elbow acceleration while moving
+
+With ratings of 190, 135 and 66 N·m at the shoulder, elbow and wrist
+pitch, the nine-pose positive acceleration limit dropped from 4.018587
+rad/s² at rest to 2.990955 rad/s² over −2 to +1 rad/s. Separate checks
+at −2, −1, 0 and +1 rad/s reproduced the folded wrist-pitch limit at
+−2 rad/s. At +4 rad/s² it required 68.310192 N·m of rating with the
+1.1 multiplier. Setting wrist pitch to 69 N·m raised the common upper
+bound to 4.062695 rad/s², governed by the extended shoulder at rest.
+This calculation holds the 20.6 kg workpiece, 0.5 kg tool and 3.6 mm
+wall fixed. Only the elbow moves. The nine configurations are discrete
+checks and the model assumes constant joint output ratings.
+
+The WEB dashboard showed 13 New reports without replies and 43 credits.
+No new optimization job was submitted.

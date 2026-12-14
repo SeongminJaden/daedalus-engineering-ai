@@ -5537,3 +5537,29 @@ requires 189.512373 N·m at the shoulder and 134.546070 N·m at the elbow.
 Changing these ratings to 190 and 135 N·m passes all nine starts. The
 wrist pitch requires 65.948754 N·m of its 66 N·m rating. Motion between
 samples and loads at nonzero speed are outside this startup interval.
+
+#### Determine allowable elbow acceleration while moving
+
+In the nine-pose command above, use `--limits-nm 10 190 135 15 66 15`
+and `--size-speed-range -2 1`. Read
+`candidate.common_motion_acceleration_interval`. At these nine
+configurations, every elbow speed from −2 through +1 rad/s permits
+accelerations in the shared range **−43.459442 to +2.990955 rad/s²**
+(rounded). The primary pose's wrist roll sets the lower bound, while
+wrist pitch in the folded pose sets the upper bound. Both occur at
+−2 rad/s. The requested +4 rad/s² therefore exceeds the moving bound
+even though it passes at zero speed with these ratings.
+
+For a single moving joint at fixed configuration, each output torque is
+affine in signed acceleration and speed squared. The intersection uses
+the smallest and largest squared speeds in the supplied range, including
+zero when direction can reverse. Its witnesses retain the signed speeds
+that realize each squared speed. This result covers the speed range at
+each sampled configuration under the specified output ratings and reserve.
+
+For the full ±4 rad/s² range, the same run's output rating sizing gives
+68.310193 N·m for wrist pitch (rounded upward to six decimal places).
+The other five specified ratings cover the requested rectangle.
+
+With `--limits-nm 10 190 135 15 69 15`, the common upper bound becomes
+4.062695 rad/s². The shoulder at full extension and zero speed governs.
