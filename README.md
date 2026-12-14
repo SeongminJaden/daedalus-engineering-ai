@@ -116,6 +116,12 @@ elbow acceleration. With a 1.1 multiplier and 160 N·m shoulder rating,
 the positive acceleration limit at this pose is 0.20552 rad/s².
 [Load case and numerical cross-check](docs/physical_ai/execution_log.md#elbow-startup-with-two-offset-masses).
 
+**Elbow drive selection.** With the illustrative torque–speed curve,
+50:1 was the only tested reduction to meet shaft demand at all nine
+poses. The 40:1 drive exceeded available torque during positive motion.
+At 60:1 the limiting case was backdriving at −120 rad/s on the motor
+shaft. [Speed-dependent margins and assumptions](docs/physical_ai/execution_log.md#2026-12-14--elbow-drive-comparison-against-a-speed-dependent-torque-curve).
+
 [Project website](https://SeongminJaden.github.io/daedalus-engineering-ai/) · [한국어 소개](KR.md) · [Physical AI development plan](docs/physical_ai/README.md)
 
 ---

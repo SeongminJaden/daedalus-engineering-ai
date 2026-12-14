@@ -5617,3 +5617,35 @@ speed it uses incipient motion in the acceleration direction or the
 blocked factor when acceleration is also zero. These figures size shaft
 demand. Checking a candidate motor requires its torque–speed curve and
 applicable duty rating.
+
+#### Select a reduction using paired shaft torque and speed
+
+Repeat the nine-pose motor study with the previous transfer factors
+and rotor inertia. Supply three ratios and an illustrative shaft torque
+curve, with speeds in rad/s and torques in N·m:
+
+```sh
+--motor-ratios 40 50 60 --shaft-curve-point 0 3.5 --shaft-curve-point 50 3.2 \
+  --shaft-curve-point 100 2.4 --shaft-curve-point 120 1.8
+```
+
+| Ratio | Governing shaft speed | Required torque including reserve | Available at that speed | Spare |
+| ---: | ---: | ---: | ---: | ---: |
+| 40:1 | +40 rad/s, motoring | 3.825391 N·m | 3.260000 N·m | −0.565391 N·m |
+| 50:1 | +50 rad/s, motoring | 3.099913 N·m | 3.200000 N·m | +0.100087 N·m |
+| 60:1 | −120 rad/s, backdriving | 1.925948 N·m | 1.800000 N·m | −0.125948 N·m |
+
+Only 50:1 covers the requested rectangle. All three governing cases
+occur at full extension with elbow acceleration +4 rad/s². Each
+`shaft_curve_check` includes signed shaft torque and speed at the same
+operating point. The curve applies symmetrically to shaft torque
+magnitude and interpolates linearly between the supplied knots. Beyond
+the last knot the result is `outside_speed_range`.
+
+The supplied torque envelope must decrease or stay level with speed
+magnitude. For this single moving joint, demand at fixed pose and
+acceleration is constant within each nonzero speed direction. Thus the
+largest magnitude in each direction bounds every interior curve knot.
+Standstill is evaluated with its own transfer convention. This screen
+assumes the specified curve applies to both driving and braking for the
+duration of the modeled duty.

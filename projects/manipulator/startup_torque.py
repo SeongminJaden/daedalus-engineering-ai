@@ -235,7 +235,21 @@ def _motor_point(output, alpha, speed, ratio, rotor, inertia, transfer):
     return reading
 
 
-def _common_motor_peaks(rows, joint, speeds, accelerations, ratios, rotor, reserve, transfer):
+def _shaft_curve_check(curve, ratio, speed, point, reserve):
+    signed_speed = Fraction(ratio)*Fraction(speed)
+    magnitude = abs(signed_speed)
+    required = Fraction(abs(point["motor_nm"]))/(1-Fraction(reserve))
+    if magnitude > curve[-1][0]:
+        return dict(status="outside_speed_range", passes=False, available_nm=None, spare_nm=None, required_nm=float(required))
+    for (lo,a), (hi,b) in zip(curve,curve[1:]):
+        if magnitude <= hi:
+            available = Fraction(a)+(Fraction(b)-Fraction(a))*(magnitude-Fraction(lo))/(Fraction(hi)-Fraction(lo))
+            spare = available-required
+            return dict(status="within_curve" if spare >= 0 else "torque_exceeds_curve",
+                        passes=spare >= 0, available_nm=float(available), spare_nm=float(spare), required_nm=float(required))
+
+
+def _common_motor_peaks(rows, joint, speeds, accelerations, ratios, rotor, reserve, transfer, curve=None):
     # The driven axis has zero centripetal torque about its own rotation axis.
     # At nonzero speed only its sign changes the transfer mode.
     speed_sites = sorted(set(speeds) | ({0.} if speeds[0] <= 0 <= speeds[1] else set()))
@@ -243,7 +257,7 @@ def _common_motor_peaks(rows, joint, speeds, accelerations, ratios, rotor, reser
     candidates = []
     for ratio in sorted(ratios):
         peak = -1.
-        witness = None
+        witness = worst_curve = None
         for pose, name, gravity, velocity, inertia, _ in rows:
             if name != joint:
                 continue
@@ -251,6 +265,13 @@ def _common_motor_peaks(rows, joint, speeds, accelerations, ratios, rotor, reser
                 for alpha in alpha_sites:
                     output = float(gravity + velocity*Fraction(speed)**2 + inertia*Fraction(alpha))
                     point = _motor_point(output, alpha, speed, ratio, rotor, float(inertia), transfer)
+                    if curve is not None:
+                        check = _shaft_curve_check(curve,ratio,speed,point,reserve)
+                        # Missing speed coverage takes precedence over torque slack.
+                        key = (check["spare_nm"] is not None, check["spare_nm"] or 0.)
+                        if worst_curve is None or key < worst_curve[0]:
+                            worst_curve = (key, dict(**check, pose=pose, joint_speed_rad_s=float(speed),
+                                                     shaft_speed_rad_s=float(ratio*speed), **point))
                     if abs(point["motor_nm"]) > peak:
                         peak = abs(point["motor_nm"])
                         witness = dict(pose=pose, joint_speed_rad_s=float(speed),
@@ -259,10 +280,16 @@ def _common_motor_peaks(rows, joint, speeds, accelerations, ratios, rotor, reser
         candidates.append(dict(ratio=ratio, peak_motor_nm=peak, minimum_motor_rating_nm=minimum_holding_rating(peak,reserve),
                                torque_witness=witness, peak_speed_magnitude_rad_s=float(ratio*top_speed),
                                peak_speed_joint_speeds_rad_s=[float(v) for v in speed_sites if abs(v)==top_speed]))
-    return dict(joint=joint, rotor_inertia_kg_m2=rotor, reserve_fraction=reserve,
+        if curve is not None:
+            candidates[-1]["shaft_curve_check"] = worst_curve[1]
+    result = dict(joint=joint, rotor_inertia_kg_m2=rotor, reserve_fraction=reserve,
                 speed_range_rad_s=list(speeds),acceleration_range_rad_s2=list(accelerations),
                 transmission=dict(zip(("driving_efficiency","backdriving_efficiency","holding_torque_factor"),
                                       transfer or (1.,1.,1.),strict=True)),candidates=candidates)
+    if curve is not None:
+        result.update(shaft_curve_speed_rad_s_torque_nm=curve.tolist(),
+                      ratios_within_curve=[r["ratio"] for r in candidates if r["shaft_curve_check"]["passes"]])
+    return result
 
 
 def _startup_motor_ratios(gravity, inertia, accelerations, ratios, rotor, reserve, rating=None, speed=None, transfer=None):
@@ -366,7 +393,7 @@ def _common_probe_length(option):
 
 
 def startup_torque(pose_rad, joint, acceleration_rad_s2, *, payload_kg=0., payload_com_m=(0.,0.,0.), tool_mass_kg=0., tool_com_m=(0.,0.,0.), ratio=None, section_overrides=None, limits_nm=None,
-                   acceleration_range_rad_s2=None, rating_reserve=0., motor_ratios=None, rotor_inertia_kg_m2=None,
+                   acceleration_range_rad_s2=None, rating_reserve=0., motor_ratios=None, rotor_inertia_kg_m2=None, shaft_curve=None,
                    motor_rating_nm=None, motor_speed_check_rad_s=None, transmission=None, running_point=None, output_speed_rad_s=None, speed_range_rad_s=None, additional_poses=None, interior_samples=0, gravity_structure=False,
                    forearm_stress_limit_pa=None, tool_bending_limit_m=None, forearm_walls_m=None, forearm_wall_deviations_m=None, export_selected_directory=None, tcp_bending_limit=None, probe_length_limit=None):
     for label, limit in (("Forearm stress", forearm_stress_limit_pa), ("Tool bending", tool_bending_limit_m)):
@@ -449,6 +476,13 @@ def startup_torque(pose_rad, joint, acceleration_rad_s2, *, payload_kg=0., paylo
                 or any(not math.isfinite(v) or v < 1 for v in motor_ratios) or len(set(motor_ratios)) != len(motor_ratios)
                 or rotor_inertia_kg_m2 is None or not math.isfinite(rotor_inertia_kg_m2) or rotor_inertia_kg_m2 < 0):
             raise ValueError("Motor ratio screening needs a signed acceleration range, finite nonnegative rotor inertia and one or more distinct ratios >= 1")
+    if shaft_curve is not None:
+        shaft_curve = np.asarray(shaft_curve,dtype=float)
+        if (poses is None or motor_ratios is None or shaft_curve.ndim != 2 or shaft_curve.shape[1] != 2
+                or len(shaft_curve) < 2 or not np.isfinite(shaft_curve).all() or shaft_curve[0,0] != 0
+                or np.any(np.diff(shaft_curve[:,0]) <= 0) or np.any(shaft_curve[:,1] < 0)
+                or np.any(np.diff(shaft_curve[:,1]) > 0)):
+            raise ValueError("Shaft curve needs sampled poses, motor ratios and at least two finite speed/torque pairs from zero speed, strictly increasing speeds and nonincreasing nonnegative torque")
     if transmission is not None and ((motor_ratios is None and running_point is None) or len(transmission) != 3 or
                                      any(not math.isfinite(v) or not 0 < v <= 1 for v in transmission)):
         raise ValueError("Transmission requires motor ratios and driving, backdriving and holding factors in (0,1]")
@@ -607,7 +641,7 @@ def startup_torque(pose_rad, joint, acceleration_rad_s2, *, payload_kg=0., paylo
             result["common_motion_speed_interval"] = _common_speed(acceleration_rows, span, speed_span, rating_reserve)
             if motor_ratios is not None:
                 result["common_motion_motor_sizing"] = _common_motor_peaks(
-                    acceleration_rows,joint,speed_span,span,motor_ratios,rotor_inertia_kg_m2,rating_reserve,transmission)
+                    acceleration_rows,joint,speed_span,span,motor_ratios,rotor_inertia_kg_m2,rating_reserve,transmission,shaft_curve)
             intervals = {pose:rectangle["payload_interval"] for pose,rectangle in rectangles.items()}
             result["common_pose_payload_interval"] = _common_pose_capacity(intervals, payload_kg)
             result["common_pose_output_rating_sizing"] = _common_output_ratings(rectangles, names, ratings)
@@ -745,6 +779,8 @@ if __name__ == "__main__":
                         help="Size symmetric joint output ratings over this signed interval in rad/s²")
     parser.add_argument("--rating-reserve", type=float, default=0., help="Fraction of rated torque to leave unused")
     parser.add_argument("--motor-ratios", nargs="+", type=float, help="Candidate ideal reduction magnitudes at the accelerating joint")
+    parser.add_argument("--shaft-curve-point", type=float, nargs=2, action="append", metavar=("ABS_RAD_S","AVAILABLE_NM"),
+                        help="Repeat in increasing speed order for a symmetric nonincreasing shaft torque curve")
     parser.add_argument("--rotor-inertia-kg-m2", type=float, help="Motor rotor inertia at its shaft")
     parser.add_argument("--startup-transmission", type=float, nargs=3, metavar=("DRIVE_EFF","BACKDRIVE_EFF","HOLD_FACTOR"),
                         help="Incipient moving efficiencies and independently specified blocked torque transfer factor")
@@ -765,7 +801,7 @@ if __name__ == "__main__":
                          additional_poses=load_waypoints(args.additional_poses) if args.additional_poses else None, interior_samples=args.interior_samples, gravity_structure=args.gravity_structure,
                          forearm_stress_limit_pa=args.forearm_stress_limit_pa, tool_bending_limit_m=args.tool_bending_limit_m, forearm_walls_m=args.forearm_walls_m, forearm_wall_deviations_m=args.forearm_wall_deviation_m, export_selected_directory=args.export_selected, tcp_bending_limit=args.tcp_bending_limit, probe_length_limit=args.probe_length_limit,
                          acceleration_range_rad_s2=args.size_acceleration_range, rating_reserve=args.rating_reserve,
-                         motor_ratios=args.motor_ratios, rotor_inertia_kg_m2=args.rotor_inertia_kg_m2,
+                         motor_ratios=args.motor_ratios, rotor_inertia_kg_m2=args.rotor_inertia_kg_m2, shaft_curve=args.shaft_curve_point,
                          motor_rating_nm=args.motor_rating_nm, motor_speed_check_rad_s=args.motor_speed_check_rad_s, transmission=args.startup_transmission, running_point=args.running_point, output_speed_rad_s=args.output_speed_rad_s, speed_range_rad_s=args.size_speed_range, limits_nm=args.limits_nm, section_overrides=_parse_sections(args.compare_section)),
                          indent=2, allow_nan=False))
     except (OSError, ValueError, OverflowError) as exc:

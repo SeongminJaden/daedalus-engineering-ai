@@ -8607,3 +8607,26 @@ torque curves and thermal duty require separate checks.
 
 The refreshed WEB dashboard showed 13 New reports without replies and
 43 credits. No additional job was submitted.
+
+### 2026-12-14 · Elbow drive comparison against a speed-dependent torque curve
+
+The illustrative symmetric shaft curve supplied 3.5, 3.2, 2.4 and 1.8 N·m
+at speed magnitudes of 0, 50, 100 and 120 rad/s, with linear interpolation.
+The preceding arm and transmission inputs gave the following minimum
+torque margins after the 1.1 demand multiplier.
+
+| Reduction | Signed shaft speed at minimum margin (rad/s) | Margin (N·m) |
+| --- | ---: | ---: |
+| 40:1 | +40 | −0.565391 |
+| 50:1 | +50 | +0.100087 |
+| 60:1 | −120 | −0.125948 |
+
+A separate numerical sweep used 301 elbow speeds from −2 to +1 rad/s
+and 81 accelerations from −4 to +4 rad/s² at each of nine poses.
+The point masses used central differences of forward kinematics. The
+minimum margin occurred at extension and +4 rad/s² for all three ratios.
+Only 50:1 met this assumed curve. These are simulated operating points
+with a fixed transfer model and no thermal duty calculation.
+
+The WEB dashboard showed 13 New reports without replies and 43 credits.
+No new job was submitted.

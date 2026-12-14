@@ -905,3 +905,25 @@ def test_nine_pose_elbow_ratio_tradeoff_with_separate_point_loads():
         assert row["peak_speed_magnitude_rad_s"] == 2*ratio
         assert row["peak_speed_joint_speeds_rad_s"] == [-2.]
         assert row["torque_witness"]["pose"] == "extended"
+
+
+def test_paired_shaft_curve_ratio_verdicts_and_domain():
+    from fractions import Fraction as F
+    import numpy as np
+    from projects.manipulator.startup_torque import _common_motor_peaks
+    curve = np.array([(0,3.5),(50,3.2),(100,2.4),(120,1.8)])
+    rows = [("extended","elbow",F(102.06865062414249),F(0),F(20.245958752535085)/4,F(130))]
+    result = _common_motor_peaks(rows,"elbow",(-2.,1.),(-4.,4.),[40.,50.,60.,61.],.0005,1/11,(.9,.8,.85),curve)
+    assert result["ratios_within_curve"] == [50.]
+    checks = [r["shaft_curve_check"] for r in result["candidates"]]
+    for row,spare,speed,mode in zip(checks[:3],[-.565390842,.100087326,-.125947604],[40.,50.,-120.],
+                                    ["motoring","motoring","backdriving"],strict=True):
+        assert row["spare_nm"] == pytest.approx(spare)
+        assert row["shaft_speed_rad_s"] == speed and row["transfer_mode"] == mode
+    assert checks[3]["status"] == "outside_speed_range" and checks[3]["available_nm"] is None
+    blocked = _common_motor_peaks(rows,"elbow",(-.1,.1),(-1.,1.),[50.],0.,0.,(.9,.8,.1),curve)
+    assert blocked["candidates"][0]["shaft_curve_check"]["transfer_mode"] == "holding"
+    with pytest.raises(ValueError, match="nonincreasing"):
+        startup_torque([0]*6,"j3_elbow",1.,limits_nm=[100]*6,motor_ratios=[50],rotor_inertia_kg_m2=0.,
+                       additional_poses={"other":[0]*6},speed_range_rad_s=(-1.,1.),acceleration_range_rad_s2=(-1.,1.),
+                       shaft_curve=[(0,1),(50,2)])
