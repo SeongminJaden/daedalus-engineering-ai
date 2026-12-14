@@ -376,3 +376,35 @@ def test_budget_coverage_missing_prices_unknown_ratings_and_zero_budget():
     del v["drives"][0]["motor_continuous_torque_nm"]
     assert study()["status"]=="unassessed"
     assert study()["coverage_gaps"][axes[0]]==dict(feasible_drives_missing_cost=["unknown"],unassessed_drives=["unit"])
+
+
+def test_cost_cycle_frontier_against_exhaustive_sets_and_tied_bottlenecks():
+    import itertools
+    axes,sizing,catalog=inputs()
+    catalog["cycle_timing"]={"maximum_period_s":3.,"cost_selection":{"currency":"USD","budget":7.,"pareto_frontier":True}}
+    for i,v in enumerate(catalog["axes"].values()):
+        v["duty_cycle"]={"hold":{"duration_s":1,"output_torque_nm":2.}}
+        part=v["drives"][0]
+        part.update(unit_cost=3. if i==0 else 1.,motor_continuous_torque_nm=2.)
+        if i<2:
+            v["drives"].append(dict(part,name="slow",unit_cost=1.,motor_continuous_torque_nm=1.))
+    def study():
+        return screen_catalog(sizing,catalog)["cycle_timing"]["cost_cycle_frontier"]
+    combos=[(max(max(1.,4/p["motor_continuous_torque_nm"]**2) for p in c),sum(p["unit_cost"] for p in c))
+            for c in itertools.product(*(v["drives"] for v in catalog["axes"].values()))]
+    front=sorted({(t,c) for t,c in combos if not any(u<=t and d<=c and (u<t or d<c) for u,d in combos)})
+    result=study()
+    points=result["points"]
+    assert [(p["period_s"],p["total_cost"]) for p in points]==front==[(1.,8.),(4.,6.)]
+    assert [p["least_cost_combination_count"] for p in points]==[combos.count(k) for k in front]
+    assert points[0]["deadline_met"] and not points[0]["within_budget"]
+    assert points[1]["within_budget"] and not points[1]["deadline_met"]
+    assert points[1]["limiting_axes"]==axes[:2] and points[1]["always_limiting_axes"]==axes[:1]
+    assert points[1]["least_cost_drives_by_axis"][axes[1]]==["unit","slow"]
+    catalog["cycle_timing"]={"cost_selection":{"currency":"USD","pareto_frontier":True}}
+    assert study()["points"][0]["deadline_met"] is None and study()["points"][0]["within_budget"] is None
+    catalog["axes"][axes[0]]["drives"][0]["unit_cost"]=None
+    assert study()["status"]=="priced_assessed_only"
+    for drive in catalog["axes"][axes[1]]["drives"]:
+        drive["available"]=False
+    assert study()["status"]=="no_feasible_set" and study()["points"]==[]

@@ -1,0 +1,973 @@
+{
+  "job": 400,
+  "settings": {
+    "travel_mm": 1.4,
+    "stiffness_ratios": [
+      1.1,
+      1.1,
+      1.1
+    ],
+    "offsets_deg": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "channel_error": 0.0005,
+  "neighbor_shifts_deg": [
+    [
+      -0.0,
+      -0.0
+    ],
+    [
+      -0.5,
+      -0.5
+    ],
+    [
+      -0.5,
+      0.0
+    ],
+    [
+      -0.5,
+      0.5
+    ],
+    [
+      0.0,
+      -0.5
+    ],
+    [
+      0.0,
+      0.5
+    ],
+    [
+      0.5,
+      -0.5
+    ],
+    [
+      0.5,
+      0.0
+    ],
+    [
+      0.5,
+      0.5
+    ],
+    [
+      -2.0,
+      -2.0
+    ],
+    [
+      -2.0,
+      0.0
+    ],
+    [
+      -2.0,
+      2.0
+    ],
+    [
+      0.0,
+      -2.0
+    ],
+    [
+      0.0,
+      2.0
+    ],
+    [
+      2.0,
+      -2.0
+    ],
+    [
+      2.0,
+      0.0
+    ],
+    [
+      2.0,
+      2.0
+    ],
+    [
+      -5.0,
+      -5.0
+    ],
+    [
+      -5.0,
+      0.0
+    ],
+    [
+      -5.0,
+      5.0
+    ],
+    [
+      0.0,
+      -5.0
+    ],
+    [
+      0.0,
+      5.0
+    ],
+    [
+      5.0,
+      -5.0
+    ],
+    [
+      5.0,
+      0.0
+    ],
+    [
+      5.0,
+      5.0
+    ],
+    [
+      -7.5,
+      -7.5
+    ],
+    [
+      -7.5,
+      0.0
+    ],
+    [
+      -7.5,
+      7.5
+    ],
+    [
+      0.0,
+      -7.5
+    ],
+    [
+      0.0,
+      7.5
+    ],
+    [
+      7.5,
+      -7.5
+    ],
+    [
+      7.5,
+      0.0
+    ],
+    [
+      7.5,
+      7.5
+    ],
+    [
+      -10.0,
+      -10.0
+    ],
+    [
+      -10.0,
+      0.0
+    ],
+    [
+      -10.0,
+      10.0
+    ],
+    [
+      0.0,
+      -10.0
+    ],
+    [
+      0.0,
+      10.0
+    ],
+    [
+      10.0,
+      -10.0
+    ],
+    [
+      10.0,
+      0.0
+    ],
+    [
+      10.0,
+      10.0
+    ],
+    [
+      -15.0,
+      -15.0
+    ],
+    [
+      -15.0,
+      0.0
+    ],
+    [
+      -15.0,
+      15.0
+    ],
+    [
+      0.0,
+      -15.0
+    ],
+    [
+      0.0,
+      15.0
+    ],
+    [
+      15.0,
+      -15.0
+    ],
+    [
+      15.0,
+      0.0
+    ],
+    [
+      15.0,
+      15.0
+    ]
+  ],
+  "results": [
+    {
+      "center": 12,
+      "base_offsets_deg": [
+        -0.5,
+        0.5,
+        0.0
+      ],
+      "step_deg": 0.0,
+      "phase_count": 1,
+      "commands": [
+        {
+          "command_deg": 22.65,
+          "separated": 51,
+          "worst": {
+            "code_deg": 22.675,
+            "gap": 0.1558034569792749,
+            "source_phase": 0,
+            "source_deg": 22.675,
+            "source_upper": 0.3433769585151077,
+            "web_phase": 0,
+            "web_deg": 22.675,
+            "web_lower": 0.4991804154943826
+          }
+        },
+        {
+          "command_deg": 22.63,
+          "separated": 51,
+          "worst": {
+            "code_deg": 22.655,
+            "gap": 0.15634522504782195,
+            "source_phase": 0,
+            "source_deg": 22.655,
+            "source_upper": 0.34296588800752387,
+            "web_phase": 0,
+            "web_deg": 22.655,
+            "web_lower": 0.4993111130553458
+          }
+        },
+        {
+          "command_deg": 22.67,
+          "separated": 51,
+          "worst": {
+            "code_deg": 22.695,
+            "gap": 0.1552419920138246,
+            "source_phase": 0,
+            "source_deg": 22.695,
+            "source_upper": 0.34378802800271746,
+            "web_phase": 0,
+            "web_deg": 22.695,
+            "web_lower": 0.49903002001654206
+          }
+        }
+      ]
+    },
+    {
+      "center": 12,
+      "base_offsets_deg": [
+        -0.5,
+        0.5,
+        0.0
+      ],
+      "step_deg": 0.5,
+      "phase_count": 9,
+      "commands": [
+        {
+          "command_deg": 22.65,
+          "separated": 51,
+          "worst": {
+            "code_deg": 22.625,
+            "gap": 0.14104552575354595,
+            "source_phase": 7,
+            "source_deg": 22.625,
+            "source_upper": 0.34540350929402597,
+            "web_phase": 1,
+            "web_deg": 22.625,
+            "web_lower": 0.4864490350475719
+          }
+        },
+        {
+          "command_deg": 22.63,
+          "separated": 51,
+          "worst": {
+            "code_deg": 22.605,
+            "gap": 0.14070440131159656,
+            "source_phase": 7,
+            "source_deg": 22.605,
+            "source_upper": 0.34543534753573646,
+            "web_phase": 1,
+            "web_deg": 22.605,
+            "web_lower": 0.486139748847333
+          }
+        },
+        {
+          "command_deg": 22.67,
+          "separated": 51,
+          "worst": {
+            "code_deg": 22.645,
+            "gap": 0.14138663260925383,
+            "source_phase": 7,
+            "source_deg": 22.645,
+            "source_upper": 0.3453716696419135,
+            "web_phase": 1,
+            "web_deg": 22.645,
+            "web_lower": 0.48675830225116734
+          }
+        }
+      ]
+    },
+    {
+      "center": 12,
+      "base_offsets_deg": [
+        -0.5,
+        0.5,
+        0.0
+      ],
+      "step_deg": 2.0,
+      "phase_count": 17,
+      "commands": [
+        {
+          "command_deg": 22.65,
+          "separated": 51,
+          "worst": {
+            "code_deg": 22.625,
+            "gap": 0.1078767563719486,
+            "source_phase": 7,
+            "source_deg": 22.625,
+            "source_upper": 0.34540350929402597,
+            "web_phase": 9,
+            "web_deg": 22.625,
+            "web_lower": 0.45328026566597457
+          }
+        },
+        {
+          "command_deg": 22.63,
+          "separated": 51,
+          "worst": {
+            "code_deg": 22.605,
+            "gap": 0.10763134514613848,
+            "source_phase": 7,
+            "source_deg": 22.605,
+            "source_upper": 0.34543534753573646,
+            "web_phase": 9,
+            "web_deg": 22.605,
+            "web_lower": 0.45306669268187494
+          }
+        },
+        {
+          "command_deg": 22.67,
+          "separated": 51,
+          "worst": {
+            "code_deg": 22.645,
+            "gap": 0.10812215410557346,
+            "source_phase": 7,
+            "source_deg": 22.645,
+            "source_upper": 0.3453716696419135,
+            "web_phase": 9,
+            "web_deg": 22.645,
+            "web_lower": 0.453493823747487
+          }
+        }
+      ]
+    },
+    {
+      "center": 12,
+      "base_offsets_deg": [
+        -0.5,
+        0.5,
+        0.0
+      ],
+      "step_deg": 5.0,
+      "phase_count": 25,
+      "commands": [
+        {
+          "command_deg": 22.65,
+          "separated": 51,
+          "worst": {
+            "code_deg": 22.625,
+            "gap": 0.05868393235240199,
+            "source_phase": 7,
+            "source_deg": 22.625,
+            "source_upper": 0.34540350929402597,
+            "web_phase": 17,
+            "web_deg": 22.625,
+            "web_lower": 0.40408744164642796
+          }
+        },
+        {
+          "command_deg": 22.63,
+          "separated": 51,
+          "worst": {
+            "code_deg": 22.605,
+            "gap": 0.05856126507292231,
+            "source_phase": 7,
+            "source_deg": 22.605,
+            "source_upper": 0.34543534753573646,
+            "web_phase": 17,
+            "web_deg": 22.605,
+            "web_lower": 0.40399661260865877
+          }
+        },
+        {
+          "command_deg": 22.67,
+          "separated": 51,
+          "worst": {
+            "code_deg": 22.645,
+            "gap": 0.05880659234958058,
+            "source_phase": 7,
+            "source_deg": 22.645,
+            "source_upper": 0.3453716696419135,
+            "web_phase": 17,
+            "web_deg": 22.645,
+            "web_lower": 0.4041782619914941
+          }
+        }
+      ]
+    },
+    {
+      "center": 12,
+      "base_offsets_deg": [
+        -0.5,
+        0.5,
+        0.0
+      ],
+      "step_deg": 7.5,
+      "phase_count": 33,
+      "commands": [
+        {
+          "command_deg": 22.65,
+          "separated": 51,
+          "worst": {
+            "code_deg": 22.625,
+            "gap": 0.010832346481920996,
+            "source_phase": 7,
+            "source_deg": 22.625,
+            "source_upper": 0.34540350929402597,
+            "web_phase": 25,
+            "web_deg": 22.625,
+            "web_lower": 0.35623585577594696
+          }
+        },
+        {
+          "command_deg": 22.63,
+          "separated": 51,
+          "worst": {
+            "code_deg": 22.605,
+            "gap": 0.010643192838370119,
+            "source_phase": 7,
+            "source_deg": 22.605,
+            "source_upper": 0.34543534753573646,
+            "web_phase": 25,
+            "web_deg": 22.605,
+            "web_lower": 0.3560785403741066
+          }
+        },
+        {
+          "command_deg": 22.67,
+          "separated": 51,
+          "worst": {
+            "code_deg": 22.645,
+            "gap": 0.011021498593664747,
+            "source_phase": 7,
+            "source_deg": 22.645,
+            "source_upper": 0.3453716696419135,
+            "web_phase": 25,
+            "web_deg": 22.645,
+            "web_lower": 0.35639316823557826
+          }
+        }
+      ]
+    },
+    {
+      "center": 12,
+      "base_offsets_deg": [
+        -0.5,
+        0.5,
+        0.0
+      ],
+      "step_deg": 10.0,
+      "phase_count": 41,
+      "commands": [
+        {
+          "command_deg": 22.65,
+          "separated": 0,
+          "worst": {
+            "code_deg": 22.625,
+            "gap": -0.021393634445558918,
+            "source_phase": 7,
+            "source_deg": 22.625,
+            "source_upper": 0.34540350929402597,
+            "web_phase": 33,
+            "web_deg": 22.629,
+            "web_lower": 0.32400987484846705
+          }
+        },
+        {
+          "command_deg": 22.63,
+          "separated": 0,
+          "worst": {
+            "code_deg": 22.605,
+            "gap": -0.02142103684471086,
+            "source_phase": 7,
+            "source_deg": 22.605,
+            "source_upper": 0.34543534753573646,
+            "web_phase": 33,
+            "web_deg": 22.609,
+            "web_lower": 0.3240143106910256
+          }
+        },
+        {
+          "command_deg": 22.67,
+          "separated": 0,
+          "worst": {
+            "code_deg": 22.645,
+            "gap": -0.021366229565793926,
+            "source_phase": 7,
+            "source_deg": 22.645,
+            "source_upper": 0.3453716696419135,
+            "web_phase": 33,
+            "web_deg": 22.649,
+            "web_lower": 0.3240054400761196
+          }
+        }
+      ]
+    },
+    {
+      "center": 12,
+      "base_offsets_deg": [
+        -0.5,
+        0.5,
+        0.0
+      ],
+      "step_deg": 15.0,
+      "phase_count": 49,
+      "commands": [
+        {
+          "command_deg": 22.65,
+          "separated": 0,
+          "worst": {
+            "code_deg": 22.675,
+            "gap": -0.025614027707532294,
+            "source_phase": 7,
+            "source_deg": 22.671,
+            "source_upper": 0.3453302759919866,
+            "web_phase": 41,
+            "web_deg": 22.675,
+            "web_lower": 0.31971624828445433
+          }
+        },
+        {
+          "command_deg": 22.63,
+          "separated": 0,
+          "worst": {
+            "code_deg": 22.655,
+            "gap": -0.025317328034590747,
+            "source_phase": 7,
+            "source_deg": 22.651,
+            "source_upper": 0.34536211747178835,
+            "web_phase": 41,
+            "web_deg": 22.655,
+            "web_lower": 0.3200447894371976
+          }
+        },
+        {
+          "command_deg": 22.67,
+          "separated": 0,
+          "worst": {
+            "code_deg": 22.695,
+            "gap": -0.02591072439480796,
+            "source_phase": 7,
+            "source_deg": 22.691,
+            "source_upper": 0.3452984331107888,
+            "web_phase": 41,
+            "web_deg": 22.695,
+            "web_lower": 0.3193877087159808
+          }
+        }
+      ]
+    },
+    {
+      "center": 13,
+      "base_offsets_deg": [
+        -0.5,
+        0.5,
+        0.0
+      ],
+      "step_deg": 0.0,
+      "phase_count": 1,
+      "commands": [
+        {
+          "command_deg": 82.55,
+          "separated": 51,
+          "worst": {
+            "code_deg": 82.575,
+            "gap": 0.15788147023373839,
+            "source_phase": 0,
+            "source_deg": 82.575,
+            "source_upper": 0.3413134283811596,
+            "web_phase": 0,
+            "web_deg": 82.575,
+            "web_lower": 0.49919489861489796
+          }
+        },
+        {
+          "command_deg": 82.53,
+          "separated": 51,
+          "worst": {
+            "code_deg": 82.555,
+            "gap": 0.15844151042003057,
+            "source_phase": 0,
+            "source_deg": 82.555,
+            "source_upper": 0.3409023505268618,
+            "web_phase": 0,
+            "web_deg": 82.555,
+            "web_lower": 0.49934386094689237
+          }
+        },
+        {
+          "command_deg": 82.57,
+          "separated": 51,
+          "worst": {
+            "code_deg": 82.595,
+            "gap": 0.15730665051797632,
+            "source_phase": 0,
+            "source_deg": 82.595,
+            "source_upper": 0.3417245054327579,
+            "web_phase": 0,
+            "web_deg": 82.595,
+            "web_lower": 0.4990311559507342
+          }
+        }
+      ]
+    },
+    {
+      "center": 13,
+      "base_offsets_deg": [
+        -0.5,
+        0.5,
+        0.0
+      ],
+      "step_deg": 0.5,
+      "phase_count": 9,
+      "commands": [
+        {
+          "command_deg": 82.55,
+          "separated": 51,
+          "worst": {
+            "code_deg": 82.525,
+            "gap": 0.14319595959105952,
+            "source_phase": 7,
+            "source_deg": 82.529,
+            "source_upper": 0.34554306838579857,
+            "web_phase": 1,
+            "web_deg": 82.525,
+            "web_lower": 0.4887390279768581
+          }
+        },
+        {
+          "command_deg": 82.53,
+          "separated": 51,
+          "worst": {
+            "code_deg": 82.505,
+            "gap": 0.14290810616296068,
+            "source_phase": 7,
+            "source_deg": 82.509,
+            "source_upper": 0.3455286091779804,
+            "web_phase": 1,
+            "web_deg": 82.505,
+            "web_lower": 0.4884367153409411
+          }
+        },
+        {
+          "command_deg": 82.57,
+          "separated": 51,
+          "worst": {
+            "code_deg": 82.545,
+            "gap": 0.14351045390904088,
+            "source_phase": 7,
+            "source_deg": 82.545,
+            "source_upper": 0.34553086702441793,
+            "web_phase": 1,
+            "web_deg": 82.545,
+            "web_lower": 0.4890413209334588
+          }
+        }
+      ]
+    },
+    {
+      "center": 13,
+      "base_offsets_deg": [
+        -0.5,
+        0.5,
+        0.0
+      ],
+      "step_deg": 2.0,
+      "phase_count": 17,
+      "commands": [
+        {
+          "command_deg": 82.55,
+          "separated": 51,
+          "worst": {
+            "code_deg": 82.525,
+            "gap": 0.11377947196548743,
+            "source_phase": 7,
+            "source_deg": 82.529,
+            "source_upper": 0.34554306838579857,
+            "web_phase": 9,
+            "web_deg": 82.525,
+            "web_lower": 0.459322540351286
+          }
+        },
+        {
+          "command_deg": 82.53,
+          "separated": 51,
+          "worst": {
+            "code_deg": 82.51,
+            "gap": 0.11352826291574536,
+            "source_phase": 7,
+            "source_deg": 82.514,
+            "source_upper": 0.34554306727885753,
+            "web_phase": 9,
+            "web_deg": 82.506,
+            "web_lower": 0.4590713301946029
+          }
+        },
+        {
+          "command_deg": 82.57,
+          "separated": 51,
+          "worst": {
+            "code_deg": 82.545,
+            "gap": 0.11405608970520659,
+            "source_phase": 7,
+            "source_deg": 82.545,
+            "source_upper": 0.34553086702441793,
+            "web_phase": 9,
+            "web_deg": 82.545,
+            "web_lower": 0.4595869567296245
+          }
+        }
+      ]
+    },
+    {
+      "center": 13,
+      "base_offsets_deg": [
+        -0.5,
+        0.5,
+        0.0
+      ],
+      "step_deg": 5.0,
+      "phase_count": 25,
+      "commands": [
+        {
+          "command_deg": 82.55,
+          "separated": 51,
+          "worst": {
+            "code_deg": 82.525,
+            "gap": 0.0740375352688371,
+            "source_phase": 7,
+            "source_deg": 82.529,
+            "source_upper": 0.34554306838579857,
+            "web_phase": 17,
+            "web_deg": 82.525,
+            "web_lower": 0.4195806036546357
+          }
+        },
+        {
+          "command_deg": 82.53,
+          "separated": 51,
+          "worst": {
+            "code_deg": 82.51,
+            "gap": 0.07396953516867966,
+            "source_phase": 7,
+            "source_deg": 82.514,
+            "source_upper": 0.34554306727885753,
+            "web_phase": 17,
+            "web_deg": 82.506,
+            "web_lower": 0.4195126024475372
+          }
+        },
+        {
+          "command_deg": 82.57,
+          "separated": 51,
+          "worst": {
+            "code_deg": 82.545,
+            "gap": 0.07412130632091668,
+            "source_phase": 7,
+            "source_deg": 82.545,
+            "source_upper": 0.34553086702441793,
+            "web_phase": 17,
+            "web_deg": 82.545,
+            "web_lower": 0.4196521733453346
+          }
+        }
+      ]
+    },
+    {
+      "center": 13,
+      "base_offsets_deg": [
+        -0.5,
+        0.5,
+        0.0
+      ],
+      "step_deg": 7.5,
+      "phase_count": 33,
+      "commands": [
+        {
+          "command_deg": 82.55,
+          "separated": 51,
+          "worst": {
+            "code_deg": 82.525,
+            "gap": 0.04845370879360672,
+            "source_phase": 7,
+            "source_deg": 82.529,
+            "source_upper": 0.34554306838579857,
+            "web_phase": 25,
+            "web_deg": 82.525,
+            "web_lower": 0.3939967771794053
+          }
+        },
+        {
+          "command_deg": 82.53,
+          "separated": 51,
+          "worst": {
+            "code_deg": 82.51,
+            "gap": 0.048396649939554226,
+            "source_phase": 7,
+            "source_deg": 82.514,
+            "source_upper": 0.34554306727885753,
+            "web_phase": 25,
+            "web_deg": 82.506,
+            "web_lower": 0.39393971721841176
+          }
+        },
+        {
+          "command_deg": 82.57,
+          "separated": 51,
+          "worst": {
+            "code_deg": 82.545,
+            "gap": 0.04852596561496669,
+            "source_phase": 7,
+            "source_deg": 82.545,
+            "source_upper": 0.34553086702441793,
+            "web_phase": 25,
+            "web_deg": 82.545,
+            "web_lower": 0.3940568326393846
+          }
+        }
+      ]
+    },
+    {
+      "center": 13,
+      "base_offsets_deg": [
+        -0.5,
+        0.5,
+        0.0
+      ],
+      "step_deg": 10.0,
+      "phase_count": 41,
+      "commands": [
+        {
+          "command_deg": 82.55,
+          "separated": 51,
+          "worst": {
+            "code_deg": 82.525,
+            "gap": 0.03856809534515493,
+            "source_phase": 7,
+            "source_deg": 82.529,
+            "source_upper": 0.34554306838579857,
+            "web_phase": 38,
+            "web_deg": 82.525,
+            "web_lower": 0.3841111637309535
+          }
+        },
+        {
+          "command_deg": 82.53,
+          "separated": 51,
+          "worst": {
+            "code_deg": 82.51,
+            "gap": 0.03851033417585431,
+            "source_phase": 7,
+            "source_deg": 82.514,
+            "source_upper": 0.34554306727885753,
+            "web_phase": 38,
+            "web_deg": 82.506,
+            "web_lower": 0.38405340145471184
+          }
+        },
+        {
+          "command_deg": 82.57,
+          "separated": 51,
+          "worst": {
+            "code_deg": 82.545,
+            "gap": 0.03864109292451251,
+            "source_phase": 7,
+            "source_deg": 82.545,
+            "source_upper": 0.34553086702441793,
+            "web_phase": 38,
+            "web_deg": 82.545,
+            "web_lower": 0.38417195994893044
+          }
+        }
+      ]
+    },
+    {
+      "center": 13,
+      "base_offsets_deg": [
+        -0.5,
+        0.5,
+        0.0
+      ],
+      "step_deg": 15.0,
+      "phase_count": 49,
+      "commands": [
+        {
+          "command_deg": 82.55,
+          "separated": 51,
+          "worst": {
+            "code_deg": 82.525,
+            "gap": 0.03856809534515493,
+            "source_phase": 7,
+            "source_deg": 82.529,
+            "source_upper": 0.34554306838579857,
+            "web_phase": 38,
+            "web_deg": 82.525,
+            "web_lower": 0.3841111637309535
+          }
+        },
+        {
+          "command_deg": 82.53,
+          "separated": 51,
+          "worst": {
+            "code_deg": 82.51,
+            "gap": 0.03851033417585431,
+            "source_phase": 7,
+            "source_deg": 82.514,
+            "source_upper": 0.34554306727885753,
+            "web_phase": 38,
+            "web_deg": 82.506,
+            "web_lower": 0.38405340145471184
+          }
+        },
+        {
+          "command_deg": 82.57,
+          "separated": 51,
+          "worst": {
+            "code_deg": 82.545,
+            "gap": 0.03864109292451251,
+            "source_phase": 7,
+            "source_deg": 82.545,
+            "source_upper": 0.34553086702441793,
+            "web_phase": 38,
+            "web_deg": 82.545,
+            "web_lower": 0.38417195994893044
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -10920,3 +10920,29 @@ half-load test became ambiguous. Next check whether that separation
 survives uncertainty in the relative roller phases. The guide and WEB
 reports were reviewed. All 13 reports remained New without replies.
 No job or report was submitted and the balance remained 43 credits.
+
+### Cost and cycle time frontier
+
+Add `--budget 1440 --cost-cycle-frontier` to the preceding drive
+catalog command. The [four trade-offs](offset-grip-frontier.json)
+retain alternatives outside the budget or deadline so that the
+consequence of relaxing either constraint remains visible.
+
+![Eight illustrative drive sets and four nondominated price and period pairs](offset-grip-frontier.svg)
+
+The 1,440 USD point is the only one meeting both limits. Elbow Plus
+50 and Elbow Flex 50 tie because the shoulder determines the period
+of 12.296862 s. Spending another 90 USD saves about 98 ms. Saving
+30 USD instead adds about 139 ms and misses the 12.4 s deadline.
+We independently enumerated the eight available sets passing the
+fixed checks and verified the periods, totals, tied combinations
+and both constraint flags. Price and duty inputs remain illustrative.
+Actual drive masses, thermal behavior and availability need verification.
+
+WEB job 400 [relative phase uncertainty](pai-2-compression.md#readback-with-unknown-neighboring-roller-phases)
+preserved a positive gap at center 13 for all 49 sampled pairs. Center
+12 lost that guarantee when the 10° offsets were included. Next check
+whether center 12 has overlapping discrete predictions or only overlapping
+outer bounds. The guide and report list were checked. All 13 issues
+remained New without replies. No jobs or issues were submitted and
+43 credits remained.

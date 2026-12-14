@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 530" width="1000" height="530" font-family="Arial,sans-serif" fill="#193344">
+<title>Six-axis cost versus cycle period for eight illustrative drive sets</title>
+<rect width="1000" height="530" fill="#f8fafb"/>
+<text x="42" y="40" font-size="27" font-weight="bold">Drive cost and cycle time</text>
+<text x="42" y="70" font-size="17" >Eight six-axis sets  /  Synthetic prices in USD  /  Lower cost and shorter period preferred</text>
+<rect x="102" y="365.0" width="680" height="60" fill="#cfede4"/>
+<path d="M102 425.0H925" stroke="#ccd7df"/>
+<text x="90" y="430.0" font-size="15" text-anchor="end">1,400</text>
+<path d="M102 365.0H925" stroke="#ccd7df"/>
+<text x="90" y="370.0" font-size="15" text-anchor="end">1,440</text>
+<path d="M102 275.0H925" stroke="#ccd7df"/>
+<text x="90" y="280.0" font-size="15" text-anchor="end">1,500</text>
+<path d="M102 200.0H925" stroke="#ccd7df"/>
+<text x="90" y="205.0" font-size="15" text-anchor="end">1,550</text>
+<path d="M102 125.0H925" stroke="#ccd7df"/>
+<text x="90" y="130.0" font-size="15" text-anchor="end">1,600</text>
+<text x="102.0" y="449" font-size="15" text-anchor="middle">12.0</text>
+<text x="272.0" y="449" font-size="15" text-anchor="middle">12.1</text>
+<text x="442.0" y="449" font-size="15" text-anchor="middle">12.2</text>
+<text x="612.0" y="449" font-size="15" text-anchor="middle">12.3</text>
+<text x="782.0" y="449" font-size="15" text-anchor="middle">12.4</text>
+<path d="M782 109V425M102 365H925" stroke="#00745f" stroke-dasharray="6 4" stroke-width="1.6"/>
+<text x="772" y="104" font-size="15" text-anchor="end">12.4 s limit</text>
+<text x="120" y="401" font-size="16" >Meets both limits</text>
+<circle cx="572.37" cy="230.0" r="6" fill="none" stroke="#8c9da7" stroke-width="2"/>
+<circle cx="606.66" cy="275.0" r="6" fill="none" stroke="#8c9da7" stroke-width="2"/>
+<circle cx="842.53" cy="275.0" r="6" fill="none" stroke="#8c9da7" stroke-width="2"/>
+<circle cx="102" cy="140.0" r="8" fill="#125d86"/>
+<text x="115" y="129.0" font-size="16" font-weight="bold">$1,590</text>
+<circle cx="439.22" cy="230.0" r="8" fill="#125d86"/>
+<text x="452.22" y="219.0" font-size="16" font-weight="bold">$1,530</text>
+<circle cx="606.66" cy="365.0" r="8" fill="#00745f"/>
+<text x="619.66" y="354.0" font-size="16" font-weight="bold">$1,440 × 2</text>
+<circle cx="842.53" cy="410.0" r="8" fill="#125d86"/>
+<text x="855.53" y="399.0" font-size="16" font-weight="bold">$1,410</text>
+<text x="500" y="479" font-size="16" text-anchor="middle">Minimum cycle period (s)</text>
+<text x="42" y="511" font-size="15" >Filled points show nondominated sets. Two sets coincide at USD 1,440. The shaded region satisfies both limits.</text>
+</svg>

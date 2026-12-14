@@ -2364,6 +2364,47 @@ of channel error signs reproduced the 54 screens. The model assumes
 known roller phases, stiffness and load direction. No physical load
 cell readings were collected.
 
+#### Readback with unknown neighboring roller phases
+
+Can a central encoder still distinguish the two load predictions when
+the outer rollers drift relative to the middle one? We retained the
+0.005° encoder bins, ±0.002° read error and a force error of 0.05%
+of true total load on each channel. At each step d we added the eight
+nonzero pairs from {−d, 0, +d} on the two outer rollers. Earlier pairs
+remained in the set. We did not mix different nonzero magnitudes across
+the two sides. Each center has three commands and 51 possible actual
+angles per command.
+
+For each code we minimized the lower WEB share and maximized the upper
+source share independently over all compatible angles and phase pairs.
+Positive gaps certify separation under these sampled uncertainties.
+A negative gap means the bounding ranges overlap. The extremizing
+assignments may differ, so overlap alone cannot establish a match.
+
+| Largest step | Pairs | Center 12 minimum gap (percentage points) | Center 13 minimum gap (percentage points) |
+| ---: | ---: | ---: | ---: |
+| 0° | 1 | 15.52 | 15.73 |
+| 0.5° | 9 | 14.07 | 14.29 |
+| 2° | 17 | 10.76 | 11.35 |
+| 5° | 25 | 5.86 | 7.40 |
+| 7.5° | 33 | 1.06 | 4.84 |
+| 10° | 41 | −2.14 | 3.85 |
+| 15° | 49 | −2.59 | 3.85 |
+
+At center 12 all 153 command and angle pairs retained separation
+through the 7.5° step. None retained it after adding 10°. At center
+13 all 153 retained separation throughout. Center 13 is therefore the
+better candidate for this particular comparison when the outer phases
+are unknown. This test samples discrete shifts and assumes the same
+support rates throughout.
+
+Run `python -m scripts.check_phase_readback` for the
+[phase pairs and extremizing assignments](workcell-web-400-phase-readback.json).
+The phase indices refer to the cumulative shift list from zero.
+An independent complex-rotation replay reproduced the 84 reported
+extreme shares to within 10⁻¹⁰. No encoder or force measurements were
+taken on hardware.
+
 #### Which roller profiles reproduce the high central load?
 
 We evaluated all eight combinations of source and WEB roller profiles

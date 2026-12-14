@@ -7858,3 +7858,35 @@ For alternatives at that same period, choose one part per axis from
 `coverage_gaps` records missing prices or engineering evidence.
 With gaps, the reported period and shortfall describe the assessed,
 priced part of the catalog.
+
+#### Compare the cost and period of all nondominated drive sets
+
+```sh
+python -m projects.manipulator.startup_drive_catalog \
+  docs/physical_ai/offset-grip-axis.csv docs/physical_ai/offset-grip-cost.json \
+  --layout offset_grip --length-change-m .004 --profile-m .0815 .0425 .006 \
+  --budget 1440 --cost-cycle-frontier
+```
+
+| Period (s) | Minimum cost (USD) | Sets at that cost | Axis requiring the extension | Meets 12.4 s | Within USD 1,440 |
+|---:|---:|---:|---|---|---|
+| 12.000000 | 1,590 | 1 | Base cycle | Yes | No |
+| 12.198366 | 1,530 | 1 | Elbow | Yes | No |
+| 12.296862 | 1,440 | 2 | Shoulder | Yes | Yes |
+| 12.435606 | 1,410 | 1 | Elbow | No | Yes |
+
+Request `cycle_timing.cost_selection.pareto_frontier` in the input or use
+the CLI flag above. The calculation sweeps the finite cycle durations
+where an available, priced drive first meets its RMS ceiling and all
+independent constraints. After all six axes have stock, a point enters
+the frontier only when the minimum total cost drops. The optional
+budget and deadline annotate the resulting points without removing
+alternatives.
+
+At each point, take one of the tied `least_cost_drives_by_axis` for
+each axis. `limiting_axes` includes any axis that requires the full
+unloaded extension in at least one such set. `always_limiting_axes`
+includes axes that require it in every tied set. No extra dwell is
+required at the original base period. A frontier with incomplete
+evidence includes `coverage_gaps` and applies only to its priced,
+assessed candidates.

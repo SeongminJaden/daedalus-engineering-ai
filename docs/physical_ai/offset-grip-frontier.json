@@ -1,0 +1,140 @@
+{
+  "currency": "USD",
+  "points": [
+    {
+      "period_s": 12.0,
+      "extra_unloaded_dwell_s": 0.0,
+      "total_cost": 1590.0,
+      "least_cost_drives_by_axis": {
+        "j1_base_yaw": [
+          "Base 20"
+        ],
+        "j2_shoulder": [
+          "Cycle 50"
+        ],
+        "j3_elbow": [
+          "Elbow Fast 50"
+        ],
+        "j4_wrist_roll": [
+          "Roll 20"
+        ],
+        "j5_wrist_pitch": [
+          "Pitch 40"
+        ],
+        "j6_tool_roll": [
+          "Tool 15"
+        ]
+      },
+      "least_cost_combination_count": 1,
+      "limiting_axes": [],
+      "always_limiting_axes": [],
+      "deadline_met": true,
+      "within_budget": false
+    },
+    {
+      "period_s": 12.198366099430043,
+      "extra_unloaded_dwell_s": 0.19836609943004166,
+      "total_cost": 1530.0,
+      "least_cost_drives_by_axis": {
+        "j1_base_yaw": [
+          "Base 20"
+        ],
+        "j2_shoulder": [
+          "Cycle 50"
+        ],
+        "j3_elbow": [
+          "Elbow Flex 50"
+        ],
+        "j4_wrist_roll": [
+          "Roll 20"
+        ],
+        "j5_wrist_pitch": [
+          "Pitch 40"
+        ],
+        "j6_tool_roll": [
+          "Tool 15"
+        ]
+      },
+      "least_cost_combination_count": 1,
+      "limiting_axes": [
+        "j3_elbow"
+      ],
+      "always_limiting_axes": [
+        "j3_elbow"
+      ],
+      "deadline_met": true,
+      "within_budget": false
+    },
+    {
+      "period_s": 12.296861551110597,
+      "extra_unloaded_dwell_s": 0.296861551110596,
+      "total_cost": 1440.0,
+      "least_cost_drives_by_axis": {
+        "j1_base_yaw": [
+          "Base 20"
+        ],
+        "j2_shoulder": [
+          "Sustained 50"
+        ],
+        "j3_elbow": [
+          "Elbow Flex 50",
+          "Elbow Plus 50"
+        ],
+        "j4_wrist_roll": [
+          "Roll 20"
+        ],
+        "j5_wrist_pitch": [
+          "Pitch 40"
+        ],
+        "j6_tool_roll": [
+          "Tool 15"
+        ]
+      },
+      "least_cost_combination_count": 2,
+      "limiting_axes": [
+        "j2_shoulder"
+      ],
+      "always_limiting_axes": [
+        "j2_shoulder"
+      ],
+      "deadline_met": true,
+      "within_budget": true
+    },
+    {
+      "period_s": 12.43560591462083,
+      "extra_unloaded_dwell_s": 0.43560591462082837,
+      "total_cost": 1410.0,
+      "least_cost_drives_by_axis": {
+        "j1_base_yaw": [
+          "Base 20"
+        ],
+        "j2_shoulder": [
+          "Sustained 50"
+        ],
+        "j3_elbow": [
+          "Elbow 50"
+        ],
+        "j4_wrist_roll": [
+          "Roll 20"
+        ],
+        "j5_wrist_pitch": [
+          "Pitch 40"
+        ],
+        "j6_tool_roll": [
+          "Tool 15"
+        ]
+      },
+      "least_cost_combination_count": 1,
+      "limiting_axes": [
+        "j3_elbow"
+      ],
+      "always_limiting_axes": [
+        "j3_elbow"
+      ],
+      "deadline_met": false,
+      "within_budget": true
+    }
+  ],
+  "coverage_gaps": {},
+  "status": "complete"
+}

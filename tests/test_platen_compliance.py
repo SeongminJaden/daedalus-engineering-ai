@@ -1186,3 +1186,18 @@ def test_load_readback_treats_a_tie_as_no_majority_and_overlap_as_unresolved():
     tied = np.array([[.25, .5, .25]])
     r = screen(np.array([0]), tied, tied, 0)
     assert r == dict(resolved=1, separated=0, min_gap=0.)
+
+
+def test_readback_requires_separation_across_unknown_phase_assignments():
+    from scripts.check_phase_readback import separation
+
+    ticks = np.array([0, 1, 20])
+    source = np.array([[.3, .3, .31], [.45, .4, .34]])
+    web = np.array([[.4, .41, .46], [.5, .51, .52]])
+    assert np.all(web > source)
+    report = separation(ticks, source, web)
+    assert report["separated"] == 1
+    assert report["worst"]["source_phase"] == 1 and report["worst"]["web_phase"] == 0
+    assert report["worst"]["gap"] == pytest.approx(-.05)
+    with pytest.raises(ValueError, match="paired"):
+        separation(ticks, source[:, :1], web)
