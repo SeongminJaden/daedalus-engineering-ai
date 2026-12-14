@@ -10276,3 +10276,40 @@ identified six majority transitions on the registered profiles at
 the peak angle moves. The WEB guide and dashboard were checked.
 All 13 reports remained New without replies. No submission was
 made and the balance remained 43 credits.
+
+### Drawing increments for station radii
+
+The [drawing calculation](../../core/assembly/README.md#round-station-radii-to-a-drawing-increment)
+takes the proportional solution as its starting point. We kept
+the 110 ± 0.100 mm spacing, 150 and 210 µm input radii and a 50 µm
+reserve above the 4 mm gap. Use
+`--layout-grasp-pin-radius-increment-m workpiece .000005` for the
+5 µm row. Headroom is evaluated at the 109.9 mm short endpoint.
+
+| Drawing increment (µm) | A radius (µm) | B radius (µm) | Headroom beyond reserve (µm) |
+| ---: | ---: | ---: | ---: |
+| 0.1 | 145 | 203.1 | 0.178 |
+| 1 | 145 | 203 | 0.307 |
+| 5 | 145 | 200 | 4.184 |
+| 10 | 140 | 200 | 10.645 |
+| 25 | 125 | 200 | 30.029 |
+| 50 | 100 | 200 | 62.336 |
+| 150 | 0 | 150 | Unusable |
+
+The original input pair failed station qualification. Entering the
+1, 5 and 10 µm recommendations separately restored selection of
+the 86 × 48 × 4.5 mm profile in all three runs. Projecting all
+64 box corner differences independently reproduced the calculated
+gap lower bounds to within 1e-12 m. The 150 µm increment eliminates
+the A tolerance, so the report marks that proposal unusable.
+Independent rounding can change the radius ratio. A coarser increment
+may require tighter machining, whose cost and feasibility remain
+unmeasured.
+
+WEB job 400 [full-turn rate checks](pai-2-compression.md#full-turns-with-a-one-percent-stiffness-change)
+found two registered majority intervals at center 7 with the middle
+rate increased by 1%. Peak commands changed by at most one local
+grid step. A useful control is to check the secondary peak with
+unequal outer support stiffness. The guide and dashboard were
+checked. All 13 reports remained New without replies. No job or
+issue was submitted and 43 credits remained.

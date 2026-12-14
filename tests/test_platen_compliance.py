@@ -864,3 +864,17 @@ def test_synchronized_rate_controls_find_both_threshold_directions():
         assert (edge["high_share"] > .5) == (sign > 0)
         assert result["baseline_share"] == pytest.approx(.5 + sign*.075)
     assert transitions(lambda k: .5, 1.1)["majority_count"] == 0
+
+
+def test_local_synchronized_peak_wraps_and_flags_unresolved_endpoint():
+    from scripts.check_synchronized_turns import local_peak
+
+    def peak(deg):
+        assert 0. <= deg < 360.
+        return float(.5 - abs((deg+.02+180.) % 360.-180.))
+
+    report = local_peak(peak, 0.)
+    assert report["degrees"] == pytest.approx(359.98)
+    assert report["share"] == pytest.approx(.5)
+    assert not report["at_boundary"]
+    assert local_peak(peak, 1.)["at_boundary"]

@@ -7268,3 +7268,30 @@ command using
 `--layout-grasp-pin-stations-m workpiece .102262 .0001497008820775171 .00020958123490852397`.
 The physical spacing and its manufacturing tolerance stay fixed. For a
 production drawing, round the radii inward if fewer digits are available.
+
+#### Round station radii to a drawing increment
+
+For the same 102.262 ± 0.010 mm fixture, add
+`--layout-grasp-pin-radius-increment-m workpiece .000001` to use a
+1 µm radius increment on the drawing. Each recommended radius rounds
+down independently from the proportional solution to a whole number of
+decimal increments. After rounding, the A:B ratio can change slightly.
+The report evaluates the resulting pair at the applicable installed
+spacing and clearance requirement.
+
+For the 1 µm clearance reserve at the short endpoint, the proportional
+solution gives 0.149700882 mm and 0.209581235 mm. The drawing therefore
+specifies **0.149 mm and 0.209 mm**. Read
+`clearance_reserve.manufacturing_span.drawing_radii` for the tick counts,
+replayed upper angle, physical clearance lower bound and remaining
+headroom. To apply the recommendation, rerun the gated command with
+`--layout-grasp-pin-stations-m workpiece .102262 .000149 .000209`.
+The original drawing proposal remains in force until its station inputs
+are changed. At 102.252 mm actual spacing, the rounded drawing gives
+a guarded tilt of 0.003501140 rad and a 4.002780795 mm lower gap,
+leaving 1.780795 µm above the reserved 4.001 mm requirement.
+
+On a 0.2 mm increment the same A radius rounds to zero. A
+`rounded_to_zero` result identifies the affected station and marks the
+proposal unusable, even if its numerical clearance passes. An input
+radius intentionally specified as zero remains zero.

@@ -1992,6 +1992,11 @@ def test_startup_outer_profile_comparison_reruns_actual_forearm_floor_geometry()
             compare_startup_profiles([0.]*6,"j3_elbow",1.,layout_profiles_m=options[:1],layout_grasp_pin_clearance_reserves_m=entries,
                 layout_grasp_pin_stations_m=[("point",.1,0.,0.)],layout_grasp_axes=[("point",0,1,0)],
                 layout_grasp_uncertainties=[("point",0.,0.)],**grasp_options,**compare)
+    for entries in [[("bad",.01)],[("point",0.)],[("point",float("inf"))],[("point",.01)]*2]:
+        with pytest.raises(ValueError,match="Pin radius increment"):
+            compare_startup_profiles([0.]*6,"j3_elbow",1.,layout_profiles_m=options[:1],layout_grasp_pin_radius_increments_m=entries,
+                layout_grasp_pin_stations_m=[("point",.1,0.,0.)],layout_grasp_axes=[("point",0,1,0)],
+                layout_grasp_uncertainties=[("point",0.,0.)],**grasp_options,**compare)
     with pytest.raises(ValueError,match="Unknown attachment"):
         compare_startup_profiles([0.]*6,"j3_elbow",1.,layout_profiles_m=options[:1],
             layout_attachment_interference_pairs=[("unknown","forearm")],**compare)
@@ -2303,7 +2308,7 @@ def test_constructed_grasp_shortfall_replays_feasible_points_and_admitted_errors
     q=np.array([.21,.2,-.8,.31,.4,.11])
     layout=dict(accepted_poses=["a","b"],endpoint_ik=dict(poses={p:dict(solution_angles_rad=q) for p in ("a","b")}))
     boxes={"piece":dict(center_tool_m=[.01,.061,0.],size_tool_m=[.08]*3)}
-    def screen(angle,shift=.0005,pivot=None,axis=None,station=None,tolerance=None,reserve=None):
+    def screen(angle,shift=.0005,pivot=None,axis=None,station=None,tolerance=None,reserve=None,increment=None):
         return sampled_self_interference(arm,layout,[("a","b",1)],[("attachment:piece","tool_flange")],
             attachment_boxes=boxes,tracking_errors=[.001]*6,grasp_uncertainties={"piece":(shift,angle)},minimum_distance_m=.004,
             grasp_pivots_m={"piece":pivot} if pivot is not None else None,
@@ -2311,6 +2316,7 @@ def test_constructed_grasp_shortfall_replays_feasible_points_and_admitted_errors
             grasp_pin_stations_m={"piece":station} if station is not None else None,
             grasp_pin_span_tolerances_m={"piece":tolerance} if tolerance is not None else None,
             grasp_pin_clearance_reserves_m={"piece":reserve} if reserve is not None else None,
+            grasp_pin_radius_increments_m={"piece":increment} if increment is not None else None,
             size_grasp_rotation=True,size_grasp_translation=True,size_grasp_scale=True,size_grasp_axis_cone=axis is not None)
     unresolved=screen(.0075)["grasp_separation"]
     assert unresolved["status"]=="inconclusive" and unresolved["grasp_shortfall_witness"] is None
@@ -2433,6 +2439,26 @@ def test_constructed_grasp_shortfall_replays_feasible_points_and_admitted_errors
     assert target["manufacturing_span"]["clearance_lower_m"]==base["manufacturing_span"]["clearance_lower_m"]
     assert target["manufacturing_span"]["clearance_headroom_m"]==pytest.approx(base["manufacturing_span"]["clearance_headroom_m"]-.000001)
     required_span=target["manufacturing_span"]["minimum_nominal_span_m"]
+    def draw(step,a=.00015,b=.00021):
+        r=screen(.015,pivot=pivot,axis=(0.,1.,0.),station=(.102262,a,b),tolerance=.00001,reserve=.000001,increment=step)
+        return r["grasp_axis_cone_sizing"]["piece"]["pin_stations"]
+    report=draw(.000001)
+    nominal=report["drawing_radii"]
+    assert (nominal["ticks_a"],nominal["ticks_b"])==(150,210)
+    manufacturing=report["clearance_reserve"]["manufacturing_span"]
+    rounded=manufacturing["drawing_radii"]
+    assert not manufacturing["passes"] and rounded["usable"]
+    assert (rounded["ticks_a"],rounded["ticks_b"])==(149,209)
+    a,b=rounded["radius_a_m"],rounded["radius_b_m"]
+    assert (a,b)==(.000149,.000209)
+    assert rounded["installed_span_m"]==manufacturing["minimum_manufactured_span_m"]
+    replay=draw(.000001,a,b)["clearance_reserve"]["manufacturing_span"]
+    assert replay["passes"] and rounded["clearance_headroom_m"]==replay["clearance_headroom_m"]
+    assert rounded["worst_case_half_angle_upper_rad"]==replay["worst_case_half_angle_upper_rad"]
+    coarse=draw(.0002)["clearance_reserve"]["manufacturing_span"]["drawing_radii"]
+    assert not coarse["usable"] and coarse["status"]=="rounded_to_zero" and coarse["zeroed_stations"]==["a"]
+    assert coarse["clearance_passes"]
+    assert draw(.000001,0.,.00021)["drawing_radii"]["usable"]
     def replay_span(span):
         r=reserved(span,.000001)["grasp_axis_cone_sizing"]["piece"]["pin_stations"]["clearance_reserve"]
         return r["manufacturing_span"]["passes"]

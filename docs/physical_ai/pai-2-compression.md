@@ -1679,6 +1679,38 @@ with unit stiffness ratios. All 12 decisions agreed. This static
 control keeps the angle fixed as stiffness changes. Other angles
 could govern the full-turn maximum.
 
+#### Full turns with a one-percent stiffness change
+
+We varied only the middle spring by ±1% from its reference ratio of
+1.1. The outer ratios remained 1.1, W/k remained 1.4 mm and the
+three rollers turned together. For each profile and placement we
+evaluated 7,200 commands spaced 0.05° apart. We also searched ±0.05°
+around each sampled maximum at 0.001° spacing.
+
+| Center | Middle profile | Peak share at −1% | Peak share at +1% | Majority intervals at −1% / +1% | Combined width at −1% / +1% |
+| ---: | --- | ---: | ---: | ---: | ---: |
+| 7 | Source | 33.112% | 33.556% | 0 / 0 | 0° / 0° |
+| 7 | WEB | 52.103% | 52.802% | 4 / 5 | 3.732° / 6.944° |
+| 7 | Registered | 49.565% | 50.230% | 0 / 2 | 0° / 0.476° |
+| 10 | Source | 33.112% | 33.556% | 0 / 0 | 0° / 0° |
+| 10 | WEB | 51.950% | 52.648% | 4 / 5 | 4.802° / 7.301° |
+| 10 | Registered | 49.946% | 50.617% | 0 / 1 | 0° / 0.550° |
+
+The locally refined peak commands stayed within one 0.001° step
+of the baseline. The number of majority intervals changed. With
+the stiffer middle support, registered center 7 crossed half load
+at approximately 247.413° to 247.660° and 292.350° to 292.579°.
+A test confined to the dominant peak at 247.524° misses the second
+interval. Center 10 had one registered interval around 247.517°.
+
+Run `python -m scripts.check_synchronized_turns` for the
+[full-turn results and local peaks](workcell-web-400-synchronized-turns.json).
+An independent matrix rotation replay normalized the outer spring
+rates to unity and divided reference travel by 1.1. All 12 perturbed
+peak cases and 84 bracket endpoint decisions agreed with the
+original static calculation. Small intervals between sampled
+commands could still escape detection.
+
 #### Which roller profiles reproduce the high central load?
 
 We evaluated all eight combinations of source and WEB roller profiles

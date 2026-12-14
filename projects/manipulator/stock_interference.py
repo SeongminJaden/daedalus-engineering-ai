@@ -129,19 +129,23 @@ def _size_pin_cone(name,translation,records,missing,required):
                 limiting_difference_corner=min(corners,key=lambda corner:projected(corner,angle))),replay
 
 
+def _station_tilt_upper(a,b,spacing):
+    if not (a or b):
+        return 0.
+    total = a+b
+    if math.isfinite(total):
+        angle = math.atan2(total,spacing)
+    else:
+        angle = math.atan2(a/2+b/2,spacing/2)
+    return min(math.pi/2,angle+4*math.ulp(angle))
+
+
 def _pin_station_tolerances(cone,span,radius_a,radius_b):
     from sys import float_info
     from .backlash_sweep import _greatest_accepted
 
     def tilt(a,b,spacing=span):
-        if not (a or b):
-            return 0.
-        total = a+b
-        if math.isfinite(total):
-            angle = math.atan2(total,spacing)
-        else:
-            angle = math.atan2(a/2+b/2,spacing/2)
-        return min(math.pi/2,angle+4*math.ulp(angle))
+        return _station_tilt_upper(a,b,spacing)
 
     actual = tilt(radius_a,radius_b)
     limit = cone["maximum_half_angle_rad"]
@@ -245,7 +249,35 @@ def _manufacturing_span(cone,nominal,radius_a,radius_b,tolerance,nominal_check):
                 individual_radius_sizing=endpoint["individual_radius_sizing"],proportional_radius_sizing=endpoint["proportional_radius_sizing"])
 
 
-def _station_clearance_report(cone,replay_gap,station,tolerance,required):
+def _drawing_radii(increment,view,station,replay_gap,required,limit):
+    from fractions import Fraction
+
+    sized = view.get("proportional_radius_sizing")
+    if not sized or sized["maximum_scale"] is None:
+        return dict(increment_m=increment,status=view["status"],usable=False)
+    step = Fraction(str(increment))
+    counts,radii = [],[]
+    for key in ("supported_radius_a_m","supported_radius_b_m"):
+        # A drawing increment is decimal. Use rational tick counts, then
+        # replay the actual float values obtained when reading that drawing.
+        cap = sized[key]
+        count = Fraction(str(cap))//step
+        counts.append(count)
+        radii.append(float(count*step))
+    span = view.get("minimum_manufactured_span_m",station[0])
+    angle = _station_tilt_upper(*radii,span)
+    gap = replay_gap(angle)
+    clearance = max(0.,gap)
+    collapsed = [label for label,requested,r in zip(("a","b"),station[1:],radii) if requested>0. and r==0.]
+    passes = angle<=limit and clearance>=required
+    status = "rounded_to_zero" if collapsed else ("supported" if passes else "outside_clearance")
+    return dict(increment_m=increment,ticks_a=counts[0],ticks_b=counts[1],radius_a_m=radii[0],radius_b_m=radii[1],
+                installed_span_m=span,worst_case_half_angle_upper_rad=angle,signed_projected_gap_lower_m=gap,
+                clearance_lower_m=clearance,clearance_headroom_m=clearance-required,clearance_passes=passes,
+                zeroed_stations=collapsed,status=status,usable=passes and not collapsed)
+
+
+def _station_clearance_report(cone,replay_gap,station,tolerance,required,increment=None):
     check = _pin_station_tolerances(cone,*station)
     views = [check]
     if tolerance is not None:
@@ -257,6 +289,8 @@ def _station_clearance_report(cone,replay_gap,station,tolerance,required):
         clearance = max(0.,gap) if gap is not None else None
         view.update(signed_projected_gap_lower_m=gap,clearance_lower_m=clearance,
                     clearance_headroom_m=clearance-required if clearance is not None else None)
+        if increment is not None:
+            view["drawing_radii"] = _drawing_radii(increment,view,station,replay_gap,required,cone["maximum_half_angle_rad"])
     return check
 
 
@@ -405,7 +439,7 @@ def _relative_radii(arm,bodies,pairs):
     return result
 
 
-def sampled_self_interference(arm,layout,segments,pairs,*,continuous=False,tracking_errors=None,minimum_distance_m=None,attachment_boxes=None,grasp_uncertainties=None,grasp_pivots_m=None,grasp_axes=None,size_grasp_rotation=False,size_grasp_translation=False,size_grasp_scale=False,size_grasp_axis_cone=False,grasp_pin_stations_m=None,grasp_pin_span_tolerances_m=None,grasp_pin_clearance_reserves_m=None):
+def sampled_self_interference(arm,layout,segments,pairs,*,continuous=False,tracking_errors=None,minimum_distance_m=None,attachment_boxes=None,grasp_uncertainties=None,grasp_pivots_m=None,grasp_axes=None,size_grasp_rotation=False,size_grasp_translation=False,size_grasp_scale=False,size_grasp_axis_cone=False,grasp_pin_stations_m=None,grasp_pin_span_tolerances_m=None,grasp_pin_clearance_reserves_m=None,grasp_pin_radius_increments_m=None):
     size_grasp_axis_cone = size_grasp_axis_cone or bool(grasp_pin_stations_m)
     continuous = continuous or tracking_errors is not None or grasp_uncertainties is not None
     pairs = [tuple(pair) for pair in pairs]
@@ -595,7 +629,8 @@ def sampled_self_interference(arm,layout,segments,pairs,*,continuous=False,track
                 continue
             station = grasp_pin_stations_m[name]
             tolerance = (grasp_pin_span_tolerances_m or {}).get(name)
-            check = _station_clearance_report(cone,replay_gap,station,tolerance,minimum_distance_m)
+            increment = (grasp_pin_radius_increments_m or {}).get(name)
+            check = _station_clearance_report(cone,replay_gap,station,tolerance,minimum_distance_m,increment)
             cone["pin_stations"] = check
             if name in (grasp_pin_clearance_reserves_m or {}):
                 from fractions import Fraction
@@ -607,7 +642,7 @@ def sampled_self_interference(arm,layout,segments,pairs,*,continuous=False,track
                 if not math.isfinite(required):
                     raise ValueError("Combined station clearance requirement exceeds the finite range")
                 reserved,replay = _size_pin_cone(name,grasp_uncertainties[name][0],grasp_bounds,missing,required)
-                stricter = _station_clearance_report(reserved,replay,station,tolerance,required)
+                stricter = _station_clearance_report(reserved,replay,station,tolerance,required,increment)
                 stricter.update(requested_reserve_m=reserve,baseline_required_distance_m=minimum_distance_m,
                                 effective_required_distance_m=required)
                 check["clearance_reserve"] = stricter
