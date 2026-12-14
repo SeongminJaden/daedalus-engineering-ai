@@ -765,3 +765,29 @@ def test_tool_x_tolerance_is_catalog_gate_and_blocks_failed_export(tmp_path):
     assert not (tmp_path/"failed").exists()
     with pytest.raises(ValueError,match="half-width"):
         catalog(.05,-.001)
+
+
+def test_tool_x_tolerance_holding_ratings_span_walls_and_x_and_allow_upgrade():
+    from projects.manipulator.payload import screen
+    from projects.manipulator.arm import Section
+    base = dict(tool_mass_kg=.5,payload_com_m=[.08,.04,.02],
+                waypoints={"primary":[0,.5,-1,.2,.5,.3],"extended":[0]*6,"folded":[0,.7,-1.4,0,.7,0]},interior_samples=3,
+                tcp_bending_limit=[.1,0,0,.00037],forearm_stress_limit_pa=7e6)
+    def catalog(shoulder):
+        return screen([10,shoulder,130,15,66,15],20.,1.1,tool_com_m=[.05,0,0],forearm_walls_m=[.0035],
+                      forearm_profiles_m=[(.075,.044)],forearm_wall_deviations_m=[(.0035,-.0001,.0001)],
+                      tool_com_x_tolerance_m=.001,**base)["static_forearm_gauge_selection"]
+    selection = catalog(154.)
+    assert selection["selected"] is None
+    ratings = selection["options"][0]["tool_com_x_tolerance"]["holding_ratings"]
+    assert [name for name,row in ratings.items() if row["deficit_nm"] > 0] == ["j2_shoulder"]
+    for name,row in ratings.items():
+        independent = screen([10,154,130,15,66,15],20.,1.1,tool_com_m=[row["tool_x_m"],0,0],
+                             section_overrides={"forearm":Section(.075,.044,row["wall_m"])},**base)["candidate"]
+        witness = next(r for r in independent["joint_requirements"] if r["joint"] == name)
+        assert witness["signed_holding_nm"] == row["signed_holding_nm"] and witness["limiting_pose"] == row["pose"]
+        assert row["required_nm"] == pytest.approx(1.1*abs(row["signed_holding_nm"]))
+    joint = ratings["j2_shoulder"]
+    assert joint["stock"] == "maximum" and joint["tool_x_m"] == pytest.approx(.051) and joint["pose"] == "extended"
+    assert joint["required_nm"] == pytest.approx(154.00026905778478)
+    assert catalog(154.001)["selected"] is not None

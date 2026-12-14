@@ -505,6 +505,12 @@ def screen(limits_nm, target_kg=SPEC.payload_kg, margin=SPEC.torque_margin, *,
                     row["eligible"] = row["forearm_clearance"]["passes"]
             return row
 
+        @lru_cache(maxsize=None)
+        def holding_at(height, width, wall, x):
+            design = build_arm(stock | {"forearm":Section(height,width,wall)})
+            return static_payload_envelope(design,poses,limits,density,margin=margin,target_kg=target_kg,
+                tool_mass_kg=tool_mass_kg,tool_com_m=(x,*tool_com_m[1:]),payload_com_m=payload_com_m).joint_requirements
+
         options = [_assess_wall_endpoints(partial(assess_wall,height,width),wall,deviations)
                    for height,width in profiles for wall in sorted(forearm_walls_m)]
         lightest = min(row["forearm_mass_kg"] for row in options)
@@ -525,6 +531,16 @@ def screen(limits_nm, target_kg=SPEC.payload_kg, margin=SPEC.torque_margin, *,
                 row["tool_com_x_tolerance"] = dict(requested_min_m=lo, requested_max_m=hi, passes=passes,
                         lower_shortfall_m=low_deficit, upper_shortfall_m=high_deficit,
                         fixed_x_checks_pass=row["eligible"])
+                joint_ratings = {}
+                for label,case in {"nominal":row, **row.get("endpoints",{})}.items():
+                    for x in sorted({lo,hi}):
+                        requirements = holding_at(row["outer_height_m"],row["outer_width_m"],case["wall_m"],x)
+                        for req in requirements:
+                            if req.joint not in joint_ratings or req.required_nm > joint_ratings[req.joint]["required_nm"]:
+                                joint_ratings[req.joint] = dict(required_nm=req.required_nm, signed_holding_nm=req.signed_holding_nm,
+                                    rating_nm=limits[req.joint], deficit_nm=max(0.,-req.spare_nm), spare_nm=req.spare_nm,
+                                    stock=label, wall_m=case["wall_m"], tool_x_m=x, pose=req.limiting_pose)
+                row["tool_com_x_tolerance"]["holding_ratings"] = joint_ratings
                 row["eligible"] = row["eligible"] and passes
             row["extra_mass_vs_lightest_catalog_kg"] = row["forearm_mass_kg"] - lightest
         chosen = min((row for row in options if row["eligible"]), key=lambda row:row["forearm_mass_kg"], default=None)

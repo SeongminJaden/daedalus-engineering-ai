@@ -8420,3 +8420,15 @@ respectively. The working point and the workpiece stayed fixed.
 
 A refreshed WEB dashboard confirmed 13 New reports with no replies
 and a balance of 43 credits. No new job was submitted.
+
+### 2026-12-14 · Holding ratings across tool and wall tolerances
+
+For the 75 × 44 mm profile, the +50 ±1 mm tool center range required
+154.000269 N·m at the shoulder with the 1.1 multiplier. The 3.6 mm
+wall at +51 mm and full extension governed. A forward gravity replay
+at three wall thicknesses and three center positions across nine poses
+confirmed the maximum. Only the shoulder exceeded its specified rating.
+The 154.001 N·m replay checks a numerical threshold in the static model.
+
+The WEB guide and refreshed issue dashboard were checked. All 13 reports
+were New without replies. The balance was 43 credits.

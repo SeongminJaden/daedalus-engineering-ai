@@ -5355,3 +5355,22 @@ describe tool mass redistribution at fixed workpiece and TCP locations.
 Nominal and the two specified wall thicknesses are checked at the nine
 poses. The tool X requirement covers every coordinate between its endpoints
 under the affine static gravity model.
+
+#### Size a holding output to retain the original center tolerance
+
+With the preceding `--tool-com-x-tolerance-m .001` at a +50 mm tool
+center, inspect `tool_com_x_tolerance.holding_ratings` on each catalog
+option. For each joint the report takes the largest absolute holding
+demand over every pose, the requested X endpoints and the specified
+stock cases, including nominal. At fixed stock and pose the signed
+demand varies linearly with X, so these endpoints cover the full X range.
+The signed witness, required output rating including the multiplier,
+specified rating, spare and deficit accompany the governing stock, X and pose.
+
+For the 75 × 44 mm gauge only the shoulder has a deficit. At the 3.6 mm
+wall, +51 mm tool center and extended pose, the computed holding torque is
++140.000245 N·m. The 1.1 multiplier requires **154.000269 N·m**, against
+154 N·m specified. Replaying the unrounded mass/pose model with
+`--limits-nm 10 154.001 130 15 66 15` admits +50 ±1 mm. This small
+difference is a model threshold. Hardware selection requires margin for
+load, material and assembly uncertainty.
