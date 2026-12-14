@@ -459,6 +459,30 @@ assumed stiffness. They do not estimate operating time or failure rates.
 Run `python -m scripts.measure_platen_phase` with the archived job 400
 assets. [Input hashes, grid counts and peak reactions](workcell-web-400-platen-phase.json).
 
+#### Does the load concentration extend across the conveyor?
+
+We moved the centered platen through all 22 overlapping groups of three
+consecutive rollers. Each group used the same 300 mm contact width and
+W/k = 0.5 mm. At each center we sampled 144 common rotations at 2.5°
+intervals, starting at the archived orientation.
+
+| Observation | Source | WEB export |
+| --- | ---: | ---: |
+| Groups with a center majority at any sampled angle | 0/22 | 22/22 |
+| Center above half load | 0/3,168 | 430/3,168 |
+| All three above 2% | 3,168/3,168 | 3,070/3,168 |
+
+The WEB groups had 7 to 33 majority-load angles each. Roller 17 had
+the most, while roller 20 had the largest sampled peak (88.69%).
+The finer half-degree grid above captured a higher peak for roller 20.
+Taking every other sample gave 208 of 1,584 majority cases on the export
+and zero on the source. The counts describe a grid of static equilibria.
+Adjacent groups share rollers and are statistically dependent.
+
+The [phase record](workcell-web-400-platen-phase.json) lists the two
+grids under `all_triplets` as `full` and `alternate`. Center indices run
+from 1 through 22 in the zero-based conveyor model.
+
 #### Which roller profiles reproduce the high central load?
 
 We evaluated all eight combinations of source and WEB roller profiles

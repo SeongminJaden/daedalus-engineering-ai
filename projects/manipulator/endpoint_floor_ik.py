@@ -1,0 +1,87 @@
+"""Local floor-constrained endpoint IK for a translated manipulator base."""
+import math
+
+import numpy as np
+from scipy.optimize import minimize
+
+from core.assembly import forward_kinematics, gravity_vector
+from core.assembly.kinematics import supporting_joints
+
+
+def floor_aware_endpoints(arm, original, reach, link_corners, attachment_corners, threshold):
+    joints = arm.actuated_joints()
+    bounds = [(joint.lower_limit,joint.upper_limit) for joint in joints]
+    up = -gravity_vector(1.)
+    lift = up*reach["mount_lift_m"]
+    groups = [("tool_tip","tool",None,[(0.,0.,0.)])]
+    groups.extend(("link",name,name,points) for name,points in link_corners.items())
+    groups.extend(("attachment",name,None,points) for name,points in attachment_corners.items())
+    groups = [(kind,name,link,np.asarray(points),
+               [joint.name in supporting_joints(arm,link) if link else True for joint in joints])
+              for kind,name,link,points in groups]
+    labels = [(kind,name,point.tolist()) for kind,name,_,points,_ in groups for point in points]
+    rows = {}
+    for name, source in reach["poses"].items():
+        if source["status"] == "joint_travel_exceeded":
+            rows[name] = dict(status="joint_travel_exceeded")
+            continue
+        target = np.asarray(source["target_world_m"])
+        rotation = forward_kinematics(original,source["seed_angles_rad"]).tool[:3,:3]
+        seed = np.asarray(source["solution_angles_rad"])
+        cached_q, cached = None, None
+
+        def evaluate(q):
+            nonlocal cached_q,cached
+            if cached_q is not None and np.array_equal(cached_q,q):
+                return cached
+            pose = forward_kinematics(arm,q)
+            axes = np.array([pose.joint_axes[j.name] for j in joints])
+            origins = np.array([pose.joint_origins[j.name] for j in joints])
+            tip = pose.tool_position()
+            position_jac = np.cross(axes,tip-origins).T
+            heights, gradients = [], []
+            for _,_,link,points,mask in groups:
+                frame = pose.link_transforms[link] if link else pose.tool
+                world = points@frame[:3,:3].T+frame[:3,3]
+                heights.extend((world+lift)@up)
+                gradients.extend((np.cross(axes,world[:,None,:]-origins)@up)*mask)
+            rot = pose.tool[:3,:3]
+            # Squared Frobenius distance is monotone in frame-angle error on [0,pi].
+            cost = .5*np.sum((rot-rotation)**2)
+            grad = axes@np.sum(np.cross(rot.T,(rot-rotation).T),axis=0)
+            cached = (cost,grad,tip+lift-target,position_jac,np.array(heights),np.array(gradients),rot)
+            cached_q = np.array(q,copy=True)
+            return cached
+
+        def assess(q):
+            cost,_,delta,_,heights,_,rot = evaluate(q)
+            i = int(np.argmin(heights))
+            kind,body,corner = labels[i]
+            error = float(np.linalg.norm(delta))
+            height = float(heights[i])
+            feasible = error <= reach["position_tolerance_m"] and height >= threshold and arm.within_limits(q,tol=0.)
+            # atan2 retains resolution near zero and pi.
+            relative = rotation.T@rot
+            sine = np.linalg.norm([relative[2,1]-relative[1,2],relative[0,2]-relative[2,0],relative[1,0]-relative[0,1]])/2
+            angle = math.atan2(sine,(np.trace(relative)-1)/2)
+            return dict(status="recovered" if feasible else "unresolved",solution_angles_rad=q.tolist(),
+                        position_residual_m=error,orientation_deviation_rad=angle,minimum_height_m=height,
+                        floor_headroom_m=height-threshold,within_joint_limits=arm.within_limits(q,tol=0.),
+                        minimum_witness=dict(kind=kind,name=body,local_point_m=corner),
+                        target_world_m=target.tolist(),achieved_world_m=(target+delta).tolist())
+
+        initial = assess(seed)
+        constraints = [dict(type="eq",fun=lambda q:evaluate(q)[2],jac=lambda q:evaluate(q)[3]),
+                       dict(type="ineq",fun=lambda q:evaluate(q)[4]-threshold-1e-10,jac=lambda q:evaluate(q)[5])]
+        trial = minimize(lambda q:evaluate(q)[:2],seed,jac=True,method="SLSQP",bounds=bounds,constraints=constraints,
+                         options=dict(maxiter=100,ftol=1e-12))
+        final = assess(trial.x)
+        if initial["status"]=="recovered" and (final["status"]!="recovered" or
+                initial["orientation_deviation_rad"] < final["orientation_deviation_rad"]):
+            final = initial
+        final.update(solver_iterations=int(trial.nit),solver_success=bool(trial.success))
+        rows[name] = final
+    return dict(required_height_m=threshold,position_tolerance_m=reach["position_tolerance_m"],max_iterations=100,
+                poses=rows,all_endpoints_recovered=all(r["status"]=="recovered" for r in rows.values()),
+                unresolved_poses=[name for name,r in rows.items() if r["status"]=="unresolved"],
+                invalid_stroke_poses=[name for name,r in rows.items() if r["status"]=="joint_travel_exceeded"])

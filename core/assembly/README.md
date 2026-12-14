@@ -5966,3 +5966,32 @@ are numerical termination values. These comparisons check position
 kinematics only. The original arm remains the subject of the motion and
 load reports. The longer stocks need new structural, actuator, swept
 clearance and path checks before selection.
+
+#### Recover an endpoint with floor constraints and an orientation preference
+
+Repeat the nine-start 36 mm lift and forearm-length study with the four
+distal stock envelopes and the tool and workpiece boxes above. Use
+`--forearm-length-changes-m .003 .004 .005 .010` and add
+`--floor-aware-endpoint-ik --tip-floor-height-m 0 --floor-clearance-m .005`.
+The original world tool-origin positions remain the targets. A local
+constrained solve seeks joint-limited configurations with at least 5 mm
+of height for the tool origin and every selected box corner. Among
+candidate solutions it favors the original tool-frame orientation.
+
+| Forearm extension | Endpoints recovered with clearance | Extended start |
+| ---: | ---: | --- |
+| 0 mm | 8/9 | Original target outside reach bound |
+| 3 mm | 8/9 | Local solve unresolved, 0.482888 mm position residual |
+| 4 mm | 9/9 | Recovered, 6.034623° frame deviation |
+| 5 mm | 9/9 | Recovered, 6.034623° frame deviation |
+| 10 mm | 9/9 | Recovered, 6.034623° frame deviation |
+
+The 5 mm candidate's largest orientation change is 25.856027° at
+the primary endpoint. Its position-only study also remains available.
+Read `endpoint_reach.floor_aware_ik.poses` for each returned
+configuration, positional residual, minimum height, governing point
+and frame-angle deviation. The solver starts at the position-only IK
+result and runs at most 100 constrained iterations. Acceptance rechecks
+joint angles, a 1 µm position tolerance and the specified floor
+clearance. An unresolved local solve can have other solutions. A
+verified endpoint still requires a separately checked approach path.

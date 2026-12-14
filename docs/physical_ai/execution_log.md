@@ -8943,3 +8943,26 @@ The [roller phase control](pai-2-compression.md#does-a-phase-shift-explain-the-r
 lowered the RMS support residual from 110.75 to 110.63 µm. It used
 the archived job 400 profiles. The WEB dashboard showed 13 New reports
 without replies and 43 credits. No new optimization was submitted.
+
+### Floor-constrained endpoint recovery
+
+On 2026-12-14 we repeated the 36 mm mount study with
+`--floor-aware-endpoint-ik --tip-floor-height-m 0 --floor-clearance-m .005`
+and `--forearm-length-changes-m .003 .004 .005 .010`. The check included
+the forearm, both wrist bodies, flange, tool and workpiece boxes. We
+retained the same world tool-origin targets from the −0.27 rad study.
+
+At 3 mm extension the local solver recovered eight endpoints. The
+extended target remained unresolved. At 4, 5 and 10 mm it recovered
+all nine within 1 µm while meeting the 5 mm floor requirement. The
+4 mm case changed tool orientation by 6.03° to 25.86°. We replayed the
+returned configurations with the translated root and modified wrist
+origin, checking position, orientation, joint limits and the projected
+half extents of every box. The 5 mm clearance constraint was active.
+The trial does not establish the smallest possible extension or
+validate grip orientation, connecting paths, elastic deflection or loads.
+
+The [22-group WEB replay](pai-2-compression.md#does-the-load-concentration-extend-across-the-conveyor)
+found central majority loads at 430 of 3,168 sampled configurations on
+the export and none on the source. All 13 reports showed New without
+replies and the balance remained 43 credits. No service job was submitted.

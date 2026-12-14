@@ -1395,3 +1395,46 @@ def test_forearm_length_study_retains_targets_and_replays_extended_geometry():
             assert arm.within_limits(q,tol=0.)
     with pytest.raises(ValueError,match="length study"):
         startup_torque([0]*6,"j3_elbow",1.,forearm_length_changes_m=[.003])
+
+
+def test_floor_aware_length_candidates_verify_world_geometry_and_orientation():
+    import itertools
+    import numpy as np
+    from core.assembly import forward_kinematics
+    kwargs=dict(acceleration_range_rad_s2=(-4,4),speed_range_rad_s=(-2,1),limits_nm=[10,190,135,15,69,15],
+                additional_poses={"extended":[0]*6},motor_ratios=[49],rotor_inertia_kg_m2=.0005,
+                braking_power_limit_w=205.5,travel_rad=-.27,mount_lift_reach_m=.036,
+                forearm_length_changes_m=[.003,.005],floor_aware_endpoint_ik=True,tip_floor_height_m=0.,
+                floor_clearance_m=.005,section_overrides={"forearm":Section(.076,.043,.0036)},
+                stroke_envelope_links=["forearm","wrist_roll_body","wrist_pitch_body","tool_flange"],
+                attachment_boxes=[("tool",.051,0,0,.102,.04,.04),("workpiece",.08,.04,.02,.08,.08,.08)])
+    run=startup_torque([0,.5,-1,.2,.5,.3],"j3_elbow",4.,**kwargs)
+    short,long=run["mount_lift_forearm_length_study"]["candidates"]
+    assert short["endpoint_reach"]["all_endpoints_recovered"]
+    assert short["endpoint_reach"]["floor_aware_ik"]["unresolved_poses"]==["extended"]
+    result=long["endpoint_reach"]["floor_aware_ik"]
+    assert result["all_endpoints_recovered"]
+    arm=build_arm()
+    arm.joint("j4_wrist_roll").origin[0][3]+=.005
+    arm.link("forearm").length_m+=.005
+    arm.joint("j1_base_yaw").origin[1][3]+=.036
+    for name,row in result["poses"].items():
+        q=row["solution_angles_rad"]
+        pose=forward_kinematics(arm,q)
+        assert arm.within_limits(q,tol=0.)
+        assert np.linalg.norm(pose.tool_position()-row["target_world_m"])<=1e-6
+        low=pose.tool_position()[1]
+        for link_name in kwargs["stroke_envelope_links"]:
+            link=arm.link(link_name)
+            section=kwargs["section_overrides"].get(link_name,link.genome.section)
+            for point in itertools.product([0,link.length_m],[-section.outer_height_m/2,section.outer_height_m/2],
+                                           [-section.outer_width_m/2,section.outer_width_m/2]):
+                low=min(low,(pose.link_transforms[link_name]@[*point,1])[1])
+        for _,x,y,z,sx,sy,sz in kwargs["attachment_boxes"]:
+            for signs in itertools.product((-1,1),repeat=3):
+                corner=np.array([x,y,z])+np.array(signs)*[sx/2,sy/2,sz/2]
+                low=min(low,(pose.tool@[*corner,1])[1])
+        assert low>=.005 and low==pytest.approx(row["minimum_height_m"],abs=1e-12)
+    assert result["poses"]["extended"]["orientation_deviation_rad"]==pytest.approx(np.deg2rad(6.034623),rel=1e-5)
+    with pytest.raises(ValueError,match="Floor-aware"):
+        startup_torque([0]*6,"j3_elbow",1.,floor_aware_endpoint_ik=True)

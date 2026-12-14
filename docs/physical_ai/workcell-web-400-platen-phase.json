@@ -7,6 +7,1200 @@
   ],
   "full_load_travel_mm": 0.5,
   "width_m": 0.3,
+  "all_triplets": {
+    "source": [
+      {
+        "center": 1,
+        "full": {
+          "samples": 144,
+          "all_above_two_percent": 144,
+          "middle_above_half": 0,
+          "middle_median": 0.33333448056880854,
+          "middle_peak_deg": 245.0,
+          "shares_at_middle_peak": [
+            0.3158997366689107,
+            0.33333783559534425,
+            0.35076242773574506
+          ]
+        },
+        "alternate": {
+          "samples": 72,
+          "all_above_two_percent": 72,
+          "middle_above_half": 0,
+          "middle_median": 0.33333407607610965,
+          "middle_peak_deg": 245.0,
+          "shares_at_middle_peak": [
+            0.3158997366689107,
+            0.33333783559534425,
+            0.35076242773574506
+          ]
+        }
+      },
+      {
+        "center": 2,
+        "full": {
+          "samples": 144,
+          "all_above_two_percent": 144,
+          "middle_above_half": 0,
+          "middle_median": 0.33333400667607194,
+          "middle_peak_deg": 280.0,
+          "shares_at_middle_peak": [
+            0.35076310444179626,
+            0.33333639099755885,
+            0.315900504560652
+          ]
+        },
+        "alternate": {
+          "samples": 72,
+          "all_above_two_percent": 72,
+          "middle_above_half": 0,
+          "middle_median": 0.33333403807938566,
+          "middle_peak_deg": 280.0,
+          "shares_at_middle_peak": [
+            0.35076310444179626,
+            0.33333639099755885,
+            0.315900504560652
+          ]
+        }
+      },
+      {
+        "center": 3,
+        "full": {
+          "samples": 144,
+          "all_above_two_percent": 144,
+          "middle_above_half": 0,
+          "middle_median": 0.3333342948340885,
+          "middle_peak_deg": 90.0,
+          "shares_at_middle_peak": [
+            0.33332991848330096,
+            0.33334078391384026,
+            0.3333292976028517
+          ]
+        },
+        "alternate": {
+          "samples": 72,
+          "all_above_two_percent": 72,
+          "middle_above_half": 0,
+          "middle_median": 0.3333341832562695,
+          "middle_peak_deg": 90.0,
+          "shares_at_middle_peak": [
+            0.33332991848330096,
+            0.33334078391384026,
+            0.3333292976028517
+          ]
+        }
+      },
+      {
+        "center": 4,
+        "full": {
+          "samples": 144,
+          "all_above_two_percent": 144,
+          "middle_above_half": 0,
+          "middle_median": 0.3333333333333286,
+          "middle_peak_deg": 5.0,
+          "shares_at_middle_peak": [
+            0.3159021744027939,
+            0.3333333333333428,
+            0.3507644922638846
+          ]
+        },
+        "alternate": {
+          "samples": 72,
+          "all_above_two_percent": 72,
+          "middle_above_half": 0,
+          "middle_median": 0.3333333333333286,
+          "middle_peak_deg": 5.0,
+          "shares_at_middle_peak": [
+            0.3159021744027939,
+            0.3333333333333428,
+            0.3507644922638846
+          ]
+        }
+      },
+      {
+        "center": 5,
+        "full": {
+          "samples": 144,
+          "all_above_two_percent": 144,
+          "middle_above_half": 0,
+          "middle_median": 0.33333920762486713,
+          "middle_peak_deg": 260.0,
+          "shares_at_middle_peak": [
+            0.3158922121811756,
+            0.33335290204043133,
+            0.3507548857783789
+          ]
+        },
+        "alternate": {
+          "samples": 72,
+          "all_above_two_percent": 72,
+          "middle_above_half": 0,
+          "middle_median": 0.333339375124865,
+          "middle_peak_deg": 260.0,
+          "shares_at_middle_peak": [
+            0.3158922121811756,
+            0.33335290204043133,
+            0.3507548857783789
+          ]
+        }
+      },
+      {
+        "center": 6,
+        "full": {
+          "samples": 144,
+          "all_above_two_percent": 144,
+          "middle_above_half": 0,
+          "middle_median": 0.33333021909020033,
+          "middle_peak_deg": 130.0,
+          "shares_at_middle_peak": [
+            0.3507587890725432,
+            0.33334475255630736,
+            0.31589645837115654
+          ]
+        },
+        "alternate": {
+          "samples": 72,
+          "all_above_two_percent": 72,
+          "middle_above_half": 0,
+          "middle_median": 0.33333021909020033,
+          "middle_peak_deg": 130.0,
+          "shares_at_middle_peak": [
+            0.3507587890725432,
+            0.33334475255630736,
+            0.31589645837115654
+          ]
+        }
+      },
+      {
+        "center": 7,
+        "full": {
+          "samples": 144,
+          "all_above_two_percent": 144,
+          "middle_above_half": 0,
+          "middle_median": 0.333333333333357,
+          "middle_peak_deg": 277.5,
+          "shares_at_middle_peak": [
+            0.3333054914593916,
+            0.3333727298137177,
+            0.33332177872689783
+          ]
+        },
+        "alternate": {
+          "samples": 72,
+          "all_above_two_percent": 72,
+          "middle_above_half": 0,
+          "middle_median": 0.3333333333333499,
+          "middle_peak_deg": 260.0,
+          "shares_at_middle_peak": [
+            0.31588237430810295,
+            0.3333724707436261,
+            0.35074515494825675
+          ]
+        }
+      },
+      {
+        "center": 8,
+        "full": {
+          "samples": 144,
+          "all_above_two_percent": 144,
+          "middle_above_half": 0,
+          "middle_median": 0.333333333333357,
+          "middle_peak_deg": 82.5,
+          "shares_at_middle_peak": [
+            0.33332177872689783,
+            0.3333727298137177,
+            0.3333054914593916
+          ]
+        },
+        "alternate": {
+          "samples": 72,
+          "all_above_two_percent": 72,
+          "middle_above_half": 0,
+          "middle_median": 0.3333333333333499,
+          "middle_peak_deg": 100.0,
+          "shares_at_middle_peak": [
+            0.35074515494825675,
+            0.3333724707436261,
+            0.31588237430810295
+          ]
+        }
+      },
+      {
+        "center": 9,
+        "full": {
+          "samples": 144,
+          "all_above_two_percent": 144,
+          "middle_above_half": 0,
+          "middle_median": 0.3333333333333144,
+          "middle_peak_deg": 230.0,
+          "shares_at_middle_peak": [
+            0.3158945122349195,
+            0.33334855896583804,
+            0.35075692879923537
+          ]
+        },
+        "alternate": {
+          "samples": 72,
+          "all_above_two_percent": 72,
+          "middle_above_half": 0,
+          "middle_median": 0.3333333333333215,
+          "middle_peak_deg": 230.0,
+          "shares_at_middle_peak": [
+            0.3158945122349195,
+            0.33334855896583804,
+            0.35075692879923537
+          ]
+        }
+      },
+      {
+        "center": 10,
+        "full": {
+          "samples": 144,
+          "all_above_two_percent": 144,
+          "middle_above_half": 0,
+          "middle_median": 0.3333378626021002,
+          "middle_peak_deg": 130.0,
+          "shares_at_middle_peak": [
+            0.35074536518707333,
+            0.33337139046459185,
+            0.3158832443483348
+          ]
+        },
+        "alternate": {
+          "samples": 72,
+          "all_above_two_percent": 72,
+          "middle_above_half": 0,
+          "middle_median": 0.33333635210350465,
+          "middle_peak_deg": 130.0,
+          "shares_at_middle_peak": [
+            0.35074536518707333,
+            0.33337139046459185,
+            0.3158832443483348
+          ]
+        }
+      },
+      {
+        "center": 11,
+        "full": {
+          "samples": 144,
+          "all_above_two_percent": 144,
+          "middle_above_half": 0,
+          "middle_median": 0.3333335499927621,
+          "middle_peak_deg": 90.0,
+          "shares_at_middle_peak": [
+            0.3333287139796042,
+            0.33334326744230935,
+            0.33332801857807937
+          ]
+        },
+        "alternate": {
+          "samples": 72,
+          "all_above_two_percent": 72,
+          "middle_above_half": 0,
+          "middle_median": 0.3333346287706327,
+          "middle_peak_deg": 90.0,
+          "shares_at_middle_peak": [
+            0.3333287139796042,
+            0.33334326744230935,
+            0.33332801857807937
+          ]
+        }
+      },
+      {
+        "center": 12,
+        "full": {
+          "samples": 144,
+          "all_above_two_percent": 144,
+          "middle_above_half": 0,
+          "middle_median": 0.3333333333333357,
+          "middle_peak_deg": 80.0,
+          "shares_at_middle_peak": [
+            0.3158825046258542,
+            0.333372467284363,
+            0.3507450280897899
+          ]
+        },
+        "alternate": {
+          "samples": 72,
+          "all_above_two_percent": 72,
+          "middle_above_half": 0,
+          "middle_median": 0.3333333333333357,
+          "middle_peak_deg": 80.0,
+          "shares_at_middle_peak": [
+            0.3158825046258542,
+            0.333372467284363,
+            0.3507450280897899
+          ]
+        }
+      },
+      {
+        "center": 13,
+        "full": {
+          "samples": 144,
+          "all_above_two_percent": 144,
+          "middle_above_half": 0,
+          "middle_median": 0.3333333333333357,
+          "middle_peak_deg": 280.0,
+          "shares_at_middle_peak": [
+            0.3507450280897828,
+            0.333372467284363,
+            0.3158825046258542
+          ]
+        },
+        "alternate": {
+          "samples": 72,
+          "all_above_two_percent": 72,
+          "middle_above_half": 0,
+          "middle_median": 0.3333333333333357,
+          "middle_peak_deg": 280.0,
+          "shares_at_middle_peak": [
+            0.3507450280897828,
+            0.333372467284363,
+            0.3158825046258542
+          ]
+        }
+      },
+      {
+        "center": 14,
+        "full": {
+          "samples": 144,
+          "all_above_two_percent": 144,
+          "middle_above_half": 0,
+          "middle_median": 0.33332211409890533,
+          "middle_peak_deg": 270.0,
+          "shares_at_middle_peak": [
+            0.3333230018641018,
+            0.3333532015542602,
+            0.333323796581638
+          ]
+        },
+        "alternate": {
+          "samples": 72,
+          "all_above_two_percent": 72,
+          "middle_above_half": 0,
+          "middle_median": 0.3333272957922553,
+          "middle_peak_deg": 270.0,
+          "shares_at_middle_peak": [
+            0.3333230018641018,
+            0.3333532015542602,
+            0.333323796581638
+          ]
+        }
+      },
+      {
+        "center": 15,
+        "full": {
+          "samples": 144,
+          "all_above_two_percent": 144,
+          "middle_above_half": 0,
+          "middle_median": 0.3333333333333357,
+          "middle_peak_deg": 50.0,
+          "shares_at_middle_peak": [
+            0.3158870323041256,
+            0.33336377765687786,
+            0.3507491900390107
+          ]
+        },
+        "alternate": {
+          "samples": 72,
+          "all_above_two_percent": 72,
+          "middle_above_half": 0,
+          "middle_median": 0.3333333333333357,
+          "middle_peak_deg": 50.0,
+          "shares_at_middle_peak": [
+            0.3158870323041256,
+            0.33336377765687786,
+            0.3507491900390107
+          ]
+        }
+      },
+      {
+        "center": 16,
+        "full": {
+          "samples": 144,
+          "all_above_two_percent": 144,
+          "middle_above_half": 0,
+          "middle_median": 0.33332211409890533,
+          "middle_peak_deg": 90.0,
+          "shares_at_middle_peak": [
+            0.333323796581638,
+            0.3333532015542602,
+            0.3333230018641018
+          ]
+        },
+        "alternate": {
+          "samples": 72,
+          "all_above_two_percent": 72,
+          "middle_above_half": 0,
+          "middle_median": 0.33332729579225884,
+          "middle_peak_deg": 90.0,
+          "shares_at_middle_peak": [
+            0.333323796581638,
+            0.3333532015542602,
+            0.3333230018641018
+          ]
+        }
+      },
+      {
+        "center": 17,
+        "full": {
+          "samples": 144,
+          "all_above_two_percent": 144,
+          "middle_above_half": 0,
+          "middle_median": 0.3333333333333357,
+          "middle_peak_deg": 80.0,
+          "shares_at_middle_peak": [
+            0.3158825046258542,
+            0.333372467284363,
+            0.3507450280897899
+          ]
+        },
+        "alternate": {
+          "samples": 72,
+          "all_above_two_percent": 72,
+          "middle_above_half": 0,
+          "middle_median": 0.3333333333333357,
+          "middle_peak_deg": 80.0,
+          "shares_at_middle_peak": [
+            0.3158825046258542,
+            0.333372467284363,
+            0.3507450280897899
+          ]
+        }
+      },
+      {
+        "center": 18,
+        "full": {
+          "samples": 144,
+          "all_above_two_percent": 144,
+          "middle_above_half": 0,
+          "middle_median": 0.3333333333333357,
+          "middle_peak_deg": 280.0,
+          "shares_at_middle_peak": [
+            0.3507450280897828,
+            0.333372467284363,
+            0.3158825046258542
+          ]
+        },
+        "alternate": {
+          "samples": 72,
+          "all_above_two_percent": 72,
+          "middle_above_half": 0,
+          "middle_median": 0.3333333333333357,
+          "middle_peak_deg": 280.0,
+          "shares_at_middle_peak": [
+            0.3507450280897828,
+            0.333372467284363,
+            0.3158825046258542
+          ]
+        }
+      },
+      {
+        "center": 19,
+        "full": {
+          "samples": 144,
+          "all_above_two_percent": 144,
+          "middle_above_half": 0,
+          "middle_median": 0.33333463419363696,
+          "middle_peak_deg": 270.0,
+          "shares_at_middle_peak": [
+            0.3333230018641018,
+            0.3333532015542602,
+            0.333323796581638
+          ]
+        },
+        "alternate": {
+          "samples": 72,
+          "all_above_two_percent": 72,
+          "middle_above_half": 0,
+          "middle_median": 0.33333592420874325,
+          "middle_peak_deg": 270.0,
+          "shares_at_middle_peak": [
+            0.3333230018641018,
+            0.3333532015542602,
+            0.333323796581638
+          ]
+        }
+      },
+      {
+        "center": 20,
+        "full": {
+          "samples": 144,
+          "all_above_two_percent": 144,
+          "middle_above_half": 0,
+          "middle_median": 0.33333030830717547,
+          "middle_peak_deg": 115.0,
+          "shares_at_middle_peak": [
+            0.35073785178492756,
+            0.33338736132920843,
+            0.3158747868858711
+          ]
+        },
+        "alternate": {
+          "samples": 72,
+          "all_above_two_percent": 72,
+          "middle_above_half": 0,
+          "middle_median": 0.3333290371311328,
+          "middle_peak_deg": 115.0,
+          "shares_at_middle_peak": [
+            0.35073785178492756,
+            0.33338736132920843,
+            0.3158747868858711
+          ]
+        }
+      },
+      {
+        "center": 21,
+        "full": {
+          "samples": 144,
+          "all_above_two_percent": 144,
+          "middle_above_half": 0,
+          "middle_median": 0.33333159659119005,
+          "middle_peak_deg": 90.0,
+          "shares_at_middle_peak": [
+            0.3332938949290849,
+            0.3334128061930386,
+            0.3332932988778907
+          ]
+        },
+        "alternate": {
+          "samples": 72,
+          "all_above_two_percent": 72,
+          "middle_above_half": 0,
+          "middle_median": 0.33332641650436656,
+          "middle_peak_deg": 90.0,
+          "shares_at_middle_peak": [
+            0.3332938949290849,
+            0.3334128061930386,
+            0.3332932988778907
+          ]
+        }
+      },
+      {
+        "center": 22,
+        "full": {
+          "samples": 144,
+          "all_above_two_percent": 144,
+          "middle_above_half": 0,
+          "middle_median": 0.3333495039803047,
+          "middle_peak_deg": 277.5,
+          "shares_at_middle_peak": [
+            0.33275926575129944,
+            0.3334515229096766,
+            0.33378921133902395
+          ]
+        },
+        "alternate": {
+          "samples": 72,
+          "all_above_two_percent": 72,
+          "middle_above_half": 0,
+          "middle_median": 0.3333434619328166,
+          "middle_peak_deg": 260.0,
+          "shares_at_middle_peak": [
+            0.31584314093462496,
+            0.3334507421364492,
+            0.35070611692892584
+          ]
+        }
+      }
+    ],
+    "decoded": [
+      {
+        "center": 1,
+        "full": {
+          "samples": 144,
+          "all_above_two_percent": 143,
+          "middle_above_half": 10,
+          "middle_median": 0.3292625420980073,
+          "middle_peak_deg": 352.5,
+          "shares_at_middle_peak": [
+            0.10098389448867806,
+            0.7785003901269079,
+            0.12051571538441408
+          ]
+        },
+        "alternate": {
+          "samples": 72,
+          "all_above_two_percent": 72,
+          "middle_above_half": 4,
+          "middle_median": 0.29589466508169693,
+          "middle_peak_deg": 350.0,
+          "shares_at_middle_peak": [
+            0.14515172127673992,
+            0.7023987743815567,
+            0.15244950434170335
+          ]
+        }
+      },
+      {
+        "center": 2,
+        "full": {
+          "samples": 144,
+          "all_above_two_percent": 144,
+          "middle_above_half": 10,
+          "middle_median": 0.333330536815037,
+          "middle_peak_deg": 217.5,
+          "shares_at_middle_peak": [
+            0.12131726313626245,
+            0.76904199459279,
+            0.10964074227096177
+          ]
+        },
+        "alternate": {
+          "samples": 72,
+          "all_above_two_percent": 72,
+          "middle_above_half": 4,
+          "middle_median": 0.3333349036316129,
+          "middle_peak_deg": 220.0,
+          "shares_at_middle_peak": [
+            0.16396579320154814,
+            0.6831484046972705,
+            0.1528858021011814
+          ]
+        }
+      },
+      {
+        "center": 3,
+        "full": {
+          "samples": 144,
+          "all_above_two_percent": 139,
+          "middle_above_half": 10,
+          "middle_median": 0.30403410245707363,
+          "middle_peak_deg": 172.5,
+          "shares_at_middle_peak": [
+            0.09291346461081673,
+            0.8061988717698725,
+            0.10088766361931079
+          ]
+        },
+        "alternate": {
+          "samples": 72,
+          "all_above_two_percent": 70,
+          "middle_above_half": 5,
+          "middle_median": 0.29588285455985996,
+          "middle_peak_deg": 175.0,
+          "shares_at_middle_peak": [
+            0.11651439812860787,
+            0.7703926090388293,
+            0.1130929928325557
+          ]
+        }
+      },
+      {
+        "center": 4,
+        "full": {
+          "samples": 144,
+          "all_above_two_percent": 142,
+          "middle_above_half": 24,
+          "middle_median": 0.3339290828289805,
+          "middle_peak_deg": 322.5,
+          "shares_at_middle_peak": [
+            0.09862556667214051,
+            0.8108220828893735,
+            0.09055235043849308
+          ]
+        },
+        "alternate": {
+          "samples": 72,
+          "all_above_two_percent": 71,
+          "middle_above_half": 12,
+          "middle_median": 0.3339290828289805,
+          "middle_peak_deg": 320.0,
+          "shares_at_middle_peak": [
+            0.14383916870345104,
+            0.7030544630739328,
+            0.15310636822260904
+          ]
+        }
+      },
+      {
+        "center": 5,
+        "full": {
+          "samples": 144,
+          "all_above_two_percent": 144,
+          "middle_above_half": 7,
+          "middle_median": 0.3333410975856381,
+          "middle_peak_deg": 232.5,
+          "shares_at_middle_peak": [
+            0.08356869871511208,
+            0.8292922124521027,
+            0.0871390888327781
+          ]
+        },
+        "alternate": {
+          "samples": 72,
+          "all_above_two_percent": 72,
+          "middle_above_half": 3,
+          "middle_median": 0.3333327729982436,
+          "middle_peak_deg": 230.0,
+          "shares_at_middle_peak": [
+            0.12470103825030066,
+            0.7450094842409385,
+            0.13028947750876085
+          ]
+        }
+      },
+      {
+        "center": 6,
+        "full": {
+          "samples": 144,
+          "all_above_two_percent": 142,
+          "middle_above_half": 12,
+          "middle_median": 0.3258358623428421,
+          "middle_peak_deg": 172.5,
+          "shares_at_middle_peak": [
+            0.1053738207296604,
+            0.781669390918097,
+            0.11295678835223555
+          ]
+        },
+        "alternate": {
+          "samples": 72,
+          "all_above_two_percent": 71,
+          "middle_above_half": 6,
+          "middle_median": 0.3137284078743363,
+          "middle_peak_deg": 175.0,
+          "shares_at_middle_peak": [
+            0.1350160289548299,
+            0.7375381950283568,
+            0.12744577601680618
+          ]
+        }
+      },
+      {
+        "center": 7,
+        "full": {
+          "samples": 144,
+          "all_above_two_percent": 141,
+          "middle_above_half": 15,
+          "middle_median": 0.2968735888795422,
+          "middle_peak_deg": 352.5,
+          "shares_at_middle_peak": [
+            0.10526996610089157,
+            0.7816371233697765,
+            0.1130929105293319
+          ]
+        },
+        "alternate": {
+          "samples": 72,
+          "all_above_two_percent": 70,
+          "middle_above_half": 8,
+          "middle_median": 0.2991994751768523,
+          "middle_peak_deg": 355.0,
+          "shares_at_middle_peak": [
+            0.12554036840969474,
+            0.7541303870478515,
+            0.12032924454244665
+          ]
+        }
+      },
+      {
+        "center": 8,
+        "full": {
+          "samples": 144,
+          "all_above_two_percent": 140,
+          "middle_above_half": 29,
+          "middle_median": 0.35788037993605926,
+          "middle_peak_deg": 247.5,
+          "shares_at_middle_peak": [
+            0.08024905348163713,
+            0.8342024200547726,
+            0.08554852646357602
+          ]
+        },
+        "alternate": {
+          "samples": 72,
+          "all_above_two_percent": 70,
+          "middle_above_half": 15,
+          "middle_median": 0.3472824654047528,
+          "middle_peak_deg": 245.0,
+          "shares_at_middle_peak": [
+            0.1123097151645851,
+            0.769481474597967,
+            0.1182088102374621
+          ]
+        }
+      },
+      {
+        "center": 9,
+        "full": {
+          "samples": 144,
+          "all_above_two_percent": 141,
+          "middle_above_half": 10,
+          "middle_median": 0.3136849318800472,
+          "middle_peak_deg": 52.5,
+          "shares_at_middle_peak": [
+            0.06526558661688853,
+            0.8702074793297712,
+            0.0645269340533261
+          ]
+        },
+        "alternate": {
+          "samples": 72,
+          "all_above_two_percent": 70,
+          "middle_above_half": 5,
+          "middle_median": 0.31948520419894066,
+          "middle_peak_deg": 50.0,
+          "shares_at_middle_peak": [
+            0.10047648184941949,
+            0.8062653157285951,
+            0.09325820242197125
+          ]
+        }
+      },
+      {
+        "center": 10,
+        "full": {
+          "samples": 144,
+          "all_above_two_percent": 144,
+          "middle_above_half": 8,
+          "middle_median": 0.34248102775917744,
+          "middle_peak_deg": 67.5,
+          "shares_at_middle_peak": [
+            0.10435821731709893,
+            0.804641919468466,
+            0.0909998632144351
+          ]
+        },
+        "alternate": {
+          "samples": 72,
+          "all_above_two_percent": 72,
+          "middle_above_half": 4,
+          "middle_median": 0.34216490961673074,
+          "middle_peak_deg": 70.0,
+          "shares_at_middle_peak": [
+            0.1557980974667359,
+            0.6984566420062066,
+            0.1457452605270646
+          ]
+        }
+      },
+      {
+        "center": 11,
+        "full": {
+          "samples": 144,
+          "all_above_two_percent": 142,
+          "middle_above_half": 14,
+          "middle_median": 0.32670717249114745,
+          "middle_peak_deg": 7.5,
+          "shares_at_middle_peak": [
+            0.1111032634197997,
+            0.8014882204690892,
+            0.08740851611111111
+          ]
+        },
+        "alternate": {
+          "samples": 72,
+          "all_above_two_percent": 71,
+          "middle_above_half": 7,
+          "middle_median": 0.32940584739275636,
+          "middle_peak_deg": 10.0,
+          "shares_at_middle_peak": [
+            0.1668796653536191,
+            0.6776453539201341,
+            0.15547498072625388
+          ]
+        }
+      },
+      {
+        "center": 12,
+        "full": {
+          "samples": 144,
+          "all_above_two_percent": 136,
+          "middle_above_half": 12,
+          "middle_median": 0.32909995012756,
+          "middle_peak_deg": 202.5,
+          "shares_at_middle_peak": [
+            0.09222358487013338,
+            0.8261789157511856,
+            0.0815974993786881
+          ]
+        },
+        "alternate": {
+          "samples": 72,
+          "all_above_two_percent": 67,
+          "middle_above_half": 5,
+          "middle_median": 0.32360609503318827,
+          "middle_peak_deg": 205.0,
+          "shares_at_middle_peak": [
+            0.15301051365172214,
+            0.7025718703852561,
+            0.14441761596302882
+          ]
+        }
+      },
+      {
+        "center": 13,
+        "full": {
+          "samples": 144,
+          "all_above_two_percent": 140,
+          "middle_above_half": 28,
+          "middle_median": 0.3603061207960785,
+          "middle_peak_deg": 112.5,
+          "shares_at_middle_peak": [
+            0.1063403232272222,
+            0.8000186923299424,
+            0.09364098444282831
+          ]
+        },
+        "alternate": {
+          "samples": 72,
+          "all_above_two_percent": 70,
+          "middle_above_half": 14,
+          "middle_median": 0.3603061207960785,
+          "middle_peak_deg": 115.0,
+          "shares_at_middle_peak": [
+            0.1539865917227914,
+            0.7006146980452712,
+            0.1453987102319232
+          ]
+        }
+      },
+      {
+        "center": 14,
+        "full": {
+          "samples": 144,
+          "all_above_two_percent": 141,
+          "middle_above_half": 22,
+          "middle_median": 0.29437191135300367,
+          "middle_peak_deg": 337.5,
+          "shares_at_middle_peak": [
+            0.08963606885517095,
+            0.8456992389605773,
+            0.06466469218425175
+          ]
+        },
+        "alternate": {
+          "samples": 72,
+          "all_above_two_percent": 70,
+          "middle_above_half": 10,
+          "middle_median": 0.29437191135300367,
+          "middle_peak_deg": 175.0,
+          "shares_at_middle_peak": [
+            0.12268811879261676,
+            0.7598972357098219,
+            0.1174146454975542
+          ]
+        }
+      },
+      {
+        "center": 15,
+        "full": {
+          "samples": 144,
+          "all_above_two_percent": 138,
+          "middle_above_half": 29,
+          "middle_median": 0.3379779698363521,
+          "middle_peak_deg": 277.5,
+          "shares_at_middle_peak": [
+            0.0963631817540147,
+            0.8185427970059393,
+            0.08509402124003884
+          ]
+        },
+        "alternate": {
+          "samples": 72,
+          "all_above_two_percent": 68,
+          "middle_above_half": 13,
+          "middle_median": 0.34293708417795443,
+          "middle_peak_deg": 275.0,
+          "shares_at_middle_peak": [
+            0.14123629887269118,
+            0.7233341276073446,
+            0.13542957351997842
+          ]
+        }
+      },
+      {
+        "center": 16,
+        "full": {
+          "samples": 144,
+          "all_above_two_percent": 144,
+          "middle_above_half": 18,
+          "middle_median": 0.28366144283392813,
+          "middle_peak_deg": 157.5,
+          "shares_at_middle_peak": [
+            0.09423533617525948,
+            0.8179831987870756,
+            0.08778146503767204
+          ]
+        },
+        "alternate": {
+          "samples": 72,
+          "all_above_two_percent": 72,
+          "middle_above_half": 8,
+          "middle_median": 0.2799407722100433,
+          "middle_peak_deg": 155.0,
+          "shares_at_middle_peak": [
+            0.1442091744489744,
+            0.7025822494178513,
+            0.1532085761331814
+          ]
+        }
+      },
+      {
+        "center": 17,
+        "full": {
+          "samples": 144,
+          "all_above_two_percent": 138,
+          "middle_above_half": 33,
+          "middle_median": 0.3489073192634642,
+          "middle_peak_deg": 82.5,
+          "shares_at_middle_peak": [
+            0.08205830333818653,
+            0.8244514497651494,
+            0.09349024689664276
+          ]
+        },
+        "alternate": {
+          "samples": 72,
+          "all_above_two_percent": 68,
+          "middle_above_half": 16,
+          "middle_median": 0.3465385890518391,
+          "middle_peak_deg": 175.0,
+          "shares_at_middle_peak": [
+            0.1306610836559443,
+            0.7454639175784621,
+            0.12387499876560071
+          ]
+        }
+      },
+      {
+        "center": 18,
+        "full": {
+          "samples": 144,
+          "all_above_two_percent": 137,
+          "middle_above_half": 26,
+          "middle_median": 0.30841136227161314,
+          "middle_peak_deg": 157.5,
+          "shares_at_middle_peak": [
+            0.09025342864020303,
+            0.8185438986330809,
+            0.09120267272672322
+          ]
+        },
+        "alternate": {
+          "samples": 72,
+          "all_above_two_percent": 68,
+          "middle_above_half": 13,
+          "middle_median": 0.31301969454129264,
+          "middle_peak_deg": 40.0,
+          "shares_at_middle_peak": [
+            0.11752723591106218,
+            0.7742489828482206,
+            0.10822378124072429
+          ]
+        }
+      },
+      {
+        "center": 19,
+        "full": {
+          "samples": 144,
+          "all_above_two_percent": 136,
+          "middle_above_half": 27,
+          "middle_median": 0.3174420655381667,
+          "middle_peak_deg": 217.5,
+          "shares_at_middle_peak": [
+            0.08321616749060468,
+            0.856710541524663,
+            0.06007329098473235
+          ]
+        },
+        "alternate": {
+          "samples": 72,
+          "all_above_two_percent": 67,
+          "middle_above_half": 14,
+          "middle_median": 0.309333314297799,
+          "middle_peak_deg": 220.0,
+          "shares_at_middle_peak": [
+            0.12355403050145242,
+            0.7634532141563,
+            0.11299275534224762
+          ]
+        }
+      },
+      {
+        "center": 20,
+        "full": {
+          "samples": 144,
+          "all_above_two_percent": 136,
+          "middle_above_half": 29,
+          "middle_median": 0.31211341351126265,
+          "middle_peak_deg": 232.5,
+          "shares_at_middle_peak": [
+            0.055156482261693895,
+            0.8869444486672862,
+            0.05789906907101994
+          ]
+        },
+        "alternate": {
+          "samples": 72,
+          "all_above_two_percent": 67,
+          "middle_above_half": 14,
+          "middle_median": 0.30980499657502847,
+          "middle_peak_deg": 235.0,
+          "shares_at_middle_peak": [
+            0.08309030603773238,
+            0.8394687990422156,
+            0.07744089492006623
+          ]
+        }
+      },
+      {
+        "center": 21,
+        "full": {
+          "samples": 144,
+          "all_above_two_percent": 127,
+          "middle_above_half": 28,
+          "middle_median": 0.31285181958093844,
+          "middle_peak_deg": 217.5,
+          "shares_at_middle_peak": [
+            0.06762730841330722,
+            0.8697474291335467,
+            0.06262526245314604
+          ]
+        },
+        "alternate": {
+          "samples": 72,
+          "all_above_two_percent": 61,
+          "middle_above_half": 13,
+          "middle_median": 0.31278824998731025,
+          "middle_peak_deg": 220.0,
+          "shares_at_middle_peak": [
+            0.13147123633159907,
+            0.7475311036512835,
+            0.12099766001713164
+          ]
+        }
+      },
+      {
+        "center": 22,
+        "full": {
+          "samples": 144,
+          "all_above_two_percent": 135,
+          "middle_above_half": 29,
+          "middle_median": 0.35462542730537194,
+          "middle_peak_deg": 232.5,
+          "shares_at_middle_peak": [
+            0.07953022266261911,
+            0.8352775037835585,
+            0.08519227355382242
+          ]
+        },
+        "alternate": {
+          "samples": 72,
+          "all_above_two_percent": 66,
+          "middle_above_half": 15,
+          "middle_median": 0.3547436799623007,
+          "middle_peak_deg": 175.0,
+          "shares_at_middle_peak": [
+            0.1346023606619653,
+            0.7384255165144964,
+            0.1269721228235312
+          ]
+        }
+      }
+    ]
+  },
   "source": {
     "sha256": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
     "half_degree": {

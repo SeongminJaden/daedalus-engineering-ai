@@ -145,3 +145,18 @@ def test_phase_fit_recovers_rotated_asymmetric_profile_and_scale():
     assert fit["shift_xy_mm"] == pytest.approx([.07, -.03])
     assert fit["scale"] == pytest.approx(1.03)
     assert fit["rms_after_mm"] < 1e-12
+
+
+def test_triplet_sweep_rebases_load_line_and_includes_both_edges():
+    from scripts.measure_platen_phase import triplet_sweep
+
+    axes = np.array([[1. + .05*i, .78] for i in range(5)])
+    profiles = [np.array([[0., 0.]]) for _ in axes]
+    profiles[2] = np.array([[.6, 0.]])
+    rows = triplet_sweep(profiles, axes, .5, 4)
+    assert [r["center"] for r in rows] == [1, 2, 3]
+    assert rows[1]["full"]["middle_above_half"] == 1
+    assert rows[1]["alternate"]["middle_above_half"] == 0
+    assert all(r["full"]["samples"] == 4 for r in rows)
+    with pytest.raises(ValueError):
+        triplet_sweep(profiles[:-1], axes, .5, 4)

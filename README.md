@@ -135,6 +135,9 @@ original endpoint 2.84 mm beyond the arm's maximum reach.
 Extending the forearm by 3 mm recovered all nine tool positions, but
 the computed poses still placed the attachments below the floor.
 [Length comparison](docs/physical_ai/execution_log.md#forearm-length-and-endpoint-clearance).
+With a 4 mm extension, solving for position and floor clearance together
+recovered all nine endpoints at 5 mm clearance. Tool orientation changed
+by up to 25.86°. [Endpoint checks](docs/physical_ai/execution_log.md#floor-constrained-endpoint-recovery).
 
 [Project website](https://SeongminJaden.github.io/daedalus-engineering-ai/) · [한국어 소개](KR.md) · [Physical AI development plan](docs/physical_ai/README.md)
 

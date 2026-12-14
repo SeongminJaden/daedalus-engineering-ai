@@ -76,6 +76,18 @@ def fit_support_phase(source, decoded, samples=720):
     return best
 
 
+def triplet_sweep(profiles, axes, travel_mm, samples=144):
+    """Center the same platen on each consecutive three-roller window."""
+    if len(profiles) != len(axes) or len(axes) < 3 or samples < 2 or samples % 2:
+        raise ValueError("Expected matching roller profiles and axes and an even phase count")
+    rows = []
+    for i in range(1, len(axes)-1):
+        centers = (axes[i-1:i+2] - axes[i])*1000
+        shares = sweep(profiles[i-1:i+2], centers, travel_mm, samples)
+        rows.append(dict(center=i, full=summarize(shares), alternate=summarize(shares[::2])))
+    return rows
+
+
 def measure(directory, data):
     prior = json.loads((data / "workcell-web-400-platen-compliance.json").read_text())
     axes = np.array(json.loads((data / "workcell-web-400-roller-width.json").read_text())["axes_xy_m"])
@@ -83,12 +95,15 @@ def measure(directory, data):
     centers = (axes[ids] - axes[20])*1000
     result = dict(job=400, rollers=ids, full_load_travel_mm=.5, width_m=.3)
     profiles_by_asset = {}
+    result["all_triplets"] = {}
     for key, name in (("source", "workcell.glb"), ("decoded", "decoded.glb")):
         path = directory / name
         digest = hashlib.sha256(path.read_bytes()).hexdigest()
         if digest != prior[key]["sha256"]:
             raise ValueError(f"Digest mismatch for {name}")
-        profiles = [lane for i, lane in enumerate(roller_profiles(path, axes, result["width_m"])) if i in ids]
+        all_profiles = list(roller_profiles(path, axes, result["width_m"]))
+        result["all_triplets"][key] = triplet_sweep(all_profiles, axes, result["full_load_travel_mm"])
+        profiles = [all_profiles[i] for i in ids]
         profiles_by_asset[key] = profiles
         shares = sweep(profiles, centers, result["full_load_travel_mm"], 720)
         result[key] = dict(sha256=digest, half_degree=summarize(shares), one_degree=summarize(shares[::2]))
