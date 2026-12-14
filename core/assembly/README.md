@@ -6959,3 +6959,32 @@ Each attachment receives its own scale in `grasp_scale_sizing` across
 all its requested pairs and segments. Stock selection uses the original
 input tolerances. A missing segment leaves the scale unassessed. A
 clearance failure at zero grasp error prevents a supported scale.
+
+#### A grasp pivot away from the workpiece center
+
+The preceding studies assume rotation about the center of the box.
+If the fixture rotates the part about a pin or wrist datum, add
+`--layout-grasp-pivot-m workpiece X Y Z` to the same command. Coordinates
+are metres in the nominal tool frame. Each pivot applies to one named
+attachment with a declared grasp uncertainty. Rotation about this point
+can itself move the box center. The translation allowance bounds the
+additional rigid shift after rotation.
+
+Using the preceding 0.5 mm, 15 mrad workpiece specification and
+`--size-layout-grasp-scale` gives the following results for a 4 mm gap.
+
+| Pivot in tool coordinates (m) | Farthest corner (mm) | Supported scale | Result at full requested tolerances |
+| --- | ---: | ---: | --- |
+| Box center (0.01, 0.061, 0) | 69.282 | 0.649677 | Witnessed gap at most 3.904523 mm |
+| Tool origin (0, 0, 0) | 119.587 | 0.435958 | Inconclusive |
+| Offset pivot (0.12, 0.061, 0) | 160.312 | 0.344272 | Witnessed gap at most 2.254585 mm |
+
+For the offset-pivot row, append `--layout-grasp-pivot-m workpiece .12 .061 0`.
+The reported allowances are 0.172135986 mm translation and 5.164079575 mrad
+rotation (rounded). Replay the full-precision JSON values when testing the
+boundary. The solver bounds angular displacement using the farthest corner
+from the specified pivot. To replay a shortfall witness, reconstruct the
+nominal tool-frame point from the box center and local point, subtract the
+pivot, apply the reported rotation, then add the pivot and translation.
+The pivot changes grasp error kinematics only. Mass, center of mass and
+nominal recovered poses keep their input values.

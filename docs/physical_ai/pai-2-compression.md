@@ -1293,6 +1293,45 @@ Run `python -m scripts.isolate_half_turn` for the
 [paired counts, fits and peak cases](workcell-web-400-half-turn.json).
 The static calculation uses archived job 400 sections throughout.
 
+#### Angular registration and the displaced load peak
+
+We allowed a rotation of the middle source profile and refitted its
+translation and uniform scale at each candidate angle. The minimum
+support-height RMS occurred at 60° on grids of 720, 1,440 and 2,880
+directions for both rollers. On the 720-direction grid, adding rotation
+reduced the RMS by only 0.0063 µm at roller 7 and 0.0060 µm at roller
+10. The fitted angle is a numerical alignment of nearly circular
+profiles. It does not establish a physical 60° assembly error.
+
+We froze the 720-direction fit. Each entry counts middle-share errors
+over 21 percentage points among 729 cases. The two outer rollers
+always used source profiles. The third command advances the original
+half-turn by the fitted angle to compensate for the inverse rotation
+of the middle profile.
+
+| Command | Center | WEB | Fit applied to source | Inverse fit applied to WEB |
+| ---: | ---: | ---: | ---: | ---: |
+| 7.1875° | 7 | 0 | 0 | 0 |
+| 7.1875° | 10 | 0 | 0 | 0 |
+| 187.1875° | 7 | 279 | 0 | 0 |
+| 187.1875° | 10 | 360 | 0 | 0 |
+| 247.1875° | 7 | 0 | 0 | 233 |
+| 247.1875° | 10 | 0 | 0 | 246 |
+
+The apparent correction at 187.1875° did not transfer to 247.1875°.
+Pairing by travel, local phase offsets and stiffness ratios against
+the preceding shift-and-scale control at 187.1875° recovered 233 of
+233 and 246 of 247 previously failing cases. No new case crossed the
+limit. The largest change in absolute error between the paired
+controls was under 0.004 percentage points. A single command can
+therefore mask a load error by changing the contact orientation.
+
+Run `python -m scripts.isolate_half_turn --phase` for the
+[grid fits and static load comparisons](workcell-web-400-half-turn-phase.json).
+To pair the two controls, use the residual profiles from `controls`
+and `phase_controls` at the respective commands and compare each
+with its own three-source reference in the same sample order.
+
 #### Which roller profiles reproduce the high central load?
 
 We evaluated all eight combinations of source and WEB roller profiles

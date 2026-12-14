@@ -656,3 +656,16 @@ def test_half_turn_counts_paired_failures_not_only_totals(monkeypatch):
                          None, 0., study, .21)
     assert result["web"]["exceeded"] == result["residual"]["exceeded"] == 1
     assert result["residual"]["also_failed_web"] == 0
+
+
+def test_half_turn_fit_recovers_asymmetric_profile_with_known_positive_rotation():
+    from scripts.isolate_half_turn import phase_controls
+
+    source = np.array([[-2., -1.], [2., -1.], [0., 3.], [-2., 1.]])
+    theta = np.deg2rad(37.)
+    rotated = (source[:, 0] + 1j*source[:, 1]) * np.exp(1j*theta)
+    decoded = 1.015*np.column_stack((rotated.real, rotated.imag)) + [.1, -.2]
+    fit, variants = phase_controls(source, decoded)
+    assert [r["rotation_deg"] for r in fit["grid"]] == [37.]*3
+    assert variants["fitted"] == pytest.approx(decoded)
+    assert variants["residual"] == pytest.approx(source)

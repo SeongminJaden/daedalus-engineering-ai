@@ -1679,7 +1679,7 @@ def startup_torque(pose_rad, joint, acceleration_rad_s2, *, payload_kg=0., paylo
 
 
 def compare_startup_profiles(pose_rad,joint,acceleration_rad_s2,*,layout_profiles_m,layout_clearance_segments=None,
-                             require_continuous_layout_clearance=False,layout_tracking_error_rad=None,size_layout_tracking_error_scale=False,scale_layout_tracking_joints=None,check_layout_tracking_travel=False,layout_interference_pairs=None,require_continuous_layout_separation=False,require_tracking_layout_separation=False,minimum_layout_separation_m=None,layout_attachment_interference_pairs=None,layout_grasp_uncertainties=None,size_layout_grasp_rotation=False,size_layout_grasp_translation=False,size_layout_grasp_scale=False,**kwargs):
+                             require_continuous_layout_clearance=False,layout_tracking_error_rad=None,size_layout_tracking_error_scale=False,scale_layout_tracking_joints=None,check_layout_tracking_travel=False,layout_interference_pairs=None,require_continuous_layout_separation=False,require_tracking_layout_separation=False,minimum_layout_separation_m=None,layout_attachment_interference_pairs=None,layout_grasp_uncertainties=None,layout_grasp_pivots_m=None,size_layout_grasp_rotation=False,size_layout_grasp_translation=False,size_layout_grasp_scale=False,**kwargs):
     """Compare outside profiles at independently recovered endpoints for each layout and length."""
     if (not layout_profiles_m or not kwargs.get("layout_startup_torque") or not kwargs.get("attachment_layout_loads")
             or not kwargs.get("floor_aware_endpoint_ik") or kwargs.get("mount_lift_reach_m") is None):
@@ -1743,6 +1743,12 @@ def compare_startup_profiles(pose_rad,joint,acceleration_rad_s2,*,layout_profile
                     not math.isfinite(translation) or not math.isfinite(angle) or min(translation,angle)<0):
                 raise ValueError("Grasp uncertainty requires a distinct checked attachment and two finite nonnegative bounds")
             grasp[attachment] = (translation,angle)
+    pivots = {}
+    for attachment,x,y,z in layout_grasp_pivots_m or ():
+        pivot = tuple(map(float,(x,y,z)))
+        if attachment not in grasp or attachment in pivots or not all(map(math.isfinite,pivot)):
+            raise ValueError("Each grasp pivot requires a distinct attachment with grasp uncertainty and three finite tool coordinates")
+        pivots[attachment] = pivot
     if scale_layout_tracking_joints is not None:
         names = [joint.name for joint in build_arm().actuated_joints()]
         if (not isinstance(scale_layout_tracking_joints,(tuple,list)) or not scale_layout_tracking_joints or
@@ -1830,7 +1836,7 @@ def compare_startup_profiles(pose_rad,joint,acceleration_rad_s2,*,layout_profile
                         from .stock_interference import sampled_self_interference
                         interference = sampled_self_interference(design,layout,segments,pairs,continuous=require_continuous_layout_separation,
                             tracking_errors=layout_tracking_error_rad if require_tracking_layout_separation else None,
-                            minimum_distance_m=minimum_layout_separation_m,attachment_boxes=layout["boxes"],grasp_uncertainties=grasp or None,
+                            minimum_distance_m=minimum_layout_separation_m,attachment_boxes=layout["boxes"],grasp_uncertainties=grasp or None,grasp_pivots_m=pivots,
                             size_grasp_rotation=size_layout_grasp_rotation,size_grasp_translation=size_layout_grasp_translation,
                             size_grasp_scale=size_layout_grasp_scale)
                         geometry["sampled_self_interference"] = interference
@@ -1879,10 +1885,12 @@ if __name__ == "__main__":
     parser.add_argument("--require-tracking-layout-separation",action="store_true",help="Require continuous separation of the named link pairs under the full tracking error bounds")
     parser.add_argument("--require-continuous-layout-separation",action="store_true",help="Bound relative motion of the requested link boxes between segment samples")
     parser.add_argument("--size-layout-grasp-scale",action="store_true",help="Size a common multiplier on each grasp’s translation and rotation tolerances")
-    parser.add_argument("--size-layout-grasp-translation",action="store_true",help="Size the supported center translation for each grasp at its fixed rotation allowance")
+    parser.add_argument("--size-layout-grasp-translation",action="store_true",help="Size the supported rigid translation for each grasp at its fixed rotation allowance")
     parser.add_argument("--size-layout-grasp-rotation",action="store_true",help="Size the supported rotation cap for each named grasp at its fixed translation allowance")
+    parser.add_argument("--layout-grasp-pivot-m",nargs=4,action="append",metavar=("ATTACHMENT","X","Y","Z"),
+                        help="Set the attachment rotation pivot in tool coordinates, in metres (default box center)")
     parser.add_argument("--layout-grasp-uncertainty",nargs=3,action="append",metavar=("ATTACHMENT","TRANSLATION_M","ROTATION_RAD"),
-                        help="Bound attachment center translation and rotation about its declared center for continuous pair separation")
+                        help="Bound rigid translation after rotation about the attachment grasp pivot for continuous pair separation")
     parser.add_argument("--layout-attachment-interference-pair",nargs=2,action="append",metavar=("ATTACHMENT","LINK"),
                         help="Check the named tool-frame attachment envelope against a link envelope")
     parser.add_argument("--layout-interference-pair",nargs=2,action="append",metavar=("LINK_A","LINK_B"),
@@ -1969,7 +1977,7 @@ if __name__ == "__main__":
         layouts = _load_json_mapping(args.attachment_layouts)
         layout_loads = _load_json_mapping(args.attachment_layout_loads)
         from functools import partial
-        if (args.layout_clearance_segment or args.require_continuous_layout_clearance or args.layout_tracking_error_rad or args.size_layout_tracking_error_scale or args.scale_layout_tracking_joints or args.check_layout_tracking_travel or args.layout_interference_pair or args.require_continuous_layout_separation or args.require_tracking_layout_separation or args.minimum_layout_separation_m is not None or args.layout_attachment_interference_pair or args.layout_grasp_uncertainty or args.size_layout_grasp_rotation or args.size_layout_grasp_translation or args.size_layout_grasp_scale) and not args.layout_profile_m:
+        if (args.layout_clearance_segment or args.require_continuous_layout_clearance or args.layout_tracking_error_rad or args.size_layout_tracking_error_scale or args.scale_layout_tracking_joints or args.check_layout_tracking_travel or args.layout_interference_pair or args.require_continuous_layout_separation or args.require_tracking_layout_separation or args.minimum_layout_separation_m is not None or args.layout_attachment_interference_pair or args.layout_grasp_uncertainty or args.layout_grasp_pivot_m or args.size_layout_grasp_rotation or args.size_layout_grasp_translation or args.size_layout_grasp_scale) and not args.layout_profile_m:
             raise ValueError("Inter-pose clearance segments require a layout profile comparison")
         evaluate = partial(compare_startup_profiles,layout_profiles_m=args.layout_profile_m,
                            layout_clearance_segments=args.layout_clearance_segment,require_continuous_layout_clearance=args.require_continuous_layout_clearance,
@@ -1977,7 +1985,7 @@ if __name__ == "__main__":
                            scale_layout_tracking_joints=args.scale_layout_tracking_joints,check_layout_tracking_travel=args.check_layout_tracking_travel,layout_interference_pairs=args.layout_interference_pair,require_continuous_layout_separation=args.require_continuous_layout_separation,
                            require_tracking_layout_separation=args.require_tracking_layout_separation,
                            minimum_layout_separation_m=args.minimum_layout_separation_m,layout_attachment_interference_pairs=args.layout_attachment_interference_pair,
-                           layout_grasp_uncertainties=args.layout_grasp_uncertainty,size_layout_grasp_rotation=args.size_layout_grasp_rotation,
+                           layout_grasp_uncertainties=args.layout_grasp_uncertainty,layout_grasp_pivots_m=args.layout_grasp_pivot_m,size_layout_grasp_rotation=args.size_layout_grasp_rotation,
                            size_layout_grasp_translation=args.size_layout_grasp_translation,size_layout_grasp_scale=args.size_layout_grasp_scale) if args.layout_profile_m else startup_torque
         print(json.dumps(evaluate(args.pose_rad, args.joint, args.acceleration_rad_s2,
                          payload_kg=args.payload_kg, payload_com_m=args.payload_com_m, tool_mass_kg=args.tool_mass_kg, tool_com_m=args.tool_com_m, ratio=args.ratio,

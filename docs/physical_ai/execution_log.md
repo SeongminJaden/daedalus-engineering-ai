@@ -9890,3 +9890,34 @@ retained 480 of 639 paired half-turn exceedances after inverse fitting.
 The next question is whether angular registration explains the residual.
 The WEB guide and dashboard were checked. All 13 issues were New
 without replies and the balance was 43 credits. No submission was made.
+
+### Offset grasp pivots
+
+A gripper can rotate a part about a contact away from its center.
+For the same 80 mm cube, use `--layout-grasp-pivot-m workpiece X Y Z`
+in tool coordinates (meters). We kept 0.5 mm of rigid translation,
+a 15 mrad rotation search cap and a 4 mm workpiece–flange requirement.
+For each pivot we enumerated all eight corners and checked the sizing
+result against the chord formula on the extended-to-folded move.
+
+| Pivot in tool coordinates (mm) | Farthest corner (mm) | Supported rotation (mrad, rounded down) |
+| --- | ---: | ---: |
+| (10, 61, 0), box center | 69.282 | 7.2168 |
+| (0, 0, 0), tool origin | 119.587 | 4.1810 |
+| (50, 61, 0), positive X face | 97.980 | 5.1031 |
+| (−30, 61, 0), negative X face | 97.980 | 5.1031 |
+
+At 7 mrad the two face pivots give the same conservative radius
+but different witness results. With the positive X pivot all 36
+moves admitted a point pair 3.9410 mm apart. We reconstructed the
+perturbed point with a separate rotation-vector implementation and
+verified each distance against its upper bound. With the negative X
+pivot all moves were inconclusive. The finite search cannot rule out
+a shortfall there. The 36 moves share the same rigid tool geometry.
+
+WEB job 400 [angular registration](pai-2-compression.md#angular-registration-and-the-displaced-load-peak)
+removed all observed exceedances at 187.1875° but recovered 479 of
+the previous 480 residual failures at the compensated command.
+A wider sweep can test whether the peak over a full turn is stable.
+The guide and issue dashboard were checked. All 13 reports were New
+without replies and 43 credits remained. No upload or report was sent.
