@@ -1027,5 +1027,262 @@
         22
       ]
     }
-  ]
+  ],
+  "offset_plan": {
+    "plan": [
+      {
+        "degrees": 5.0,
+        "centers": [
+          3,
+          8,
+          11,
+          16,
+          19
+        ]
+      },
+      {
+        "degrees": 47.5,
+        "centers": [
+          9
+        ]
+      },
+      {
+        "degrees": 65.0,
+        "centers": [
+          8,
+          10,
+          15,
+          18,
+          20
+        ]
+      },
+      {
+        "degrees": 187.5,
+        "centers": [
+          2,
+          4,
+          13,
+          15,
+          16,
+          19,
+          21
+        ]
+      },
+      {
+        "degrees": 202.5,
+        "centers": [
+          6,
+          12,
+          14,
+          17,
+          20,
+          22
+        ]
+      },
+      {
+        "degrees": 230.0,
+        "centers": [
+          1,
+          5,
+          7,
+          20,
+          22
+        ]
+      }
+    ],
+    "travel_mm": [
+      0.4,
+      0.5,
+      0.6
+    ],
+    "offsets_deg": [
+      0.0,
+      -0.5,
+      0.5
+    ],
+    "source": [
+      {
+        "full_load_travel_mm": 0.4,
+        "offset_deg": 0.0,
+        "covered": 0,
+        "weakest_peak_share": 0.33333333333333215
+      },
+      {
+        "full_load_travel_mm": 0.4,
+        "offset_deg": -0.5,
+        "covered": 0,
+        "weakest_peak_share": 0.33333333333333215
+      },
+      {
+        "full_load_travel_mm": 0.4,
+        "offset_deg": 0.5,
+        "covered": 0,
+        "weakest_peak_share": 0.33333333333334103
+      },
+      {
+        "full_load_travel_mm": 0.4,
+        "offset_deg": -0.25,
+        "covered": 0,
+        "weakest_peak_share": 0.33333333333333215
+      },
+      {
+        "full_load_travel_mm": 0.4,
+        "offset_deg": 0.25,
+        "covered": 0,
+        "weakest_peak_share": 0.33333333333333215
+      },
+      {
+        "full_load_travel_mm": 0.5,
+        "offset_deg": 0.0,
+        "covered": 0,
+        "weakest_peak_share": 0.3333333333333357
+      },
+      {
+        "full_load_travel_mm": 0.5,
+        "offset_deg": -0.5,
+        "covered": 0,
+        "weakest_peak_share": 0.3333333333333357
+      },
+      {
+        "full_load_travel_mm": 0.5,
+        "offset_deg": 0.5,
+        "covered": 0,
+        "weakest_peak_share": 0.3333333333333357
+      },
+      {
+        "full_load_travel_mm": 0.5,
+        "offset_deg": -0.25,
+        "covered": 0,
+        "weakest_peak_share": 0.3333333333333357
+      },
+      {
+        "full_load_travel_mm": 0.5,
+        "offset_deg": 0.25,
+        "covered": 0,
+        "weakest_peak_share": 0.3333333333333286
+      },
+      {
+        "full_load_travel_mm": 0.6,
+        "offset_deg": 0.0,
+        "covered": 0,
+        "weakest_peak_share": 0.3333333333333381
+      },
+      {
+        "full_load_travel_mm": 0.6,
+        "offset_deg": -0.5,
+        "covered": 0,
+        "weakest_peak_share": 0.3333333333333381
+      },
+      {
+        "full_load_travel_mm": 0.6,
+        "offset_deg": 0.5,
+        "covered": 0,
+        "weakest_peak_share": 0.3333333333333381
+      },
+      {
+        "full_load_travel_mm": 0.6,
+        "offset_deg": -0.25,
+        "covered": 0,
+        "weakest_peak_share": 0.3333333333333381
+      },
+      {
+        "full_load_travel_mm": 0.6,
+        "offset_deg": 0.25,
+        "covered": 0,
+        "weakest_peak_share": 0.3333333333333381
+      }
+    ],
+    "decoded": [
+      {
+        "full_load_travel_mm": 0.4,
+        "offset_deg": 0.0,
+        "covered": 22,
+        "weakest_peak_share": 0.6244550941571436
+      },
+      {
+        "full_load_travel_mm": 0.4,
+        "offset_deg": -0.5,
+        "covered": 22,
+        "weakest_peak_share": 0.5953334030505619
+      },
+      {
+        "full_load_travel_mm": 0.4,
+        "offset_deg": 0.5,
+        "covered": 22,
+        "weakest_peak_share": 0.6123484982352334
+      },
+      {
+        "full_load_travel_mm": 0.4,
+        "offset_deg": -0.25,
+        "covered": 22,
+        "weakest_peak_share": 0.6192955969642533
+      },
+      {
+        "full_load_travel_mm": 0.4,
+        "offset_deg": 0.25,
+        "covered": 22,
+        "weakest_peak_share": 0.6170401275326043
+      },
+      {
+        "full_load_travel_mm": 0.5,
+        "offset_deg": 0.0,
+        "covered": 22,
+        "weakest_peak_share": 0.5662698063900535
+      },
+      {
+        "full_load_travel_mm": 0.5,
+        "offset_deg": -0.5,
+        "covered": 22,
+        "weakest_peak_share": 0.5430242169048469
+      },
+      {
+        "full_load_travel_mm": 0.5,
+        "offset_deg": 0.5,
+        "covered": 22,
+        "weakest_peak_share": 0.5565470991123647
+      },
+      {
+        "full_load_travel_mm": 0.5,
+        "offset_deg": -0.25,
+        "covered": 22,
+        "weakest_peak_share": 0.5622016976167856
+      },
+      {
+        "full_load_travel_mm": 0.5,
+        "offset_deg": 0.25,
+        "covered": 22,
+        "weakest_peak_share": 0.5603355366125555
+      },
+      {
+        "full_load_travel_mm": 0.6,
+        "offset_deg": 0.0,
+        "covered": 22,
+        "weakest_peak_share": 0.5274796145451729
+      },
+      {
+        "full_load_travel_mm": 0.6,
+        "offset_deg": -0.5,
+        "covered": 22,
+        "weakest_peak_share": 0.5081514261414929
+      },
+      {
+        "full_load_travel_mm": 0.6,
+        "offset_deg": 0.5,
+        "covered": 22,
+        "weakest_peak_share": 0.5193461663638684
+      },
+      {
+        "full_load_travel_mm": 0.6,
+        "offset_deg": -0.25,
+        "covered": 22,
+        "weakest_peak_share": 0.5241390980518073
+      },
+      {
+        "full_load_travel_mm": 0.6,
+        "offset_deg": 0.25,
+        "covered": 22,
+        "weakest_peak_share": 0.522532475999172
+      }
+    ]
+  }
 }

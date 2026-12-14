@@ -1,4 +1,5 @@
 """Replay the archived three-angle screen at fixed placements and varied W/k."""
+from itertools import product
 import hashlib
 import json
 from pathlib import Path
@@ -22,7 +23,7 @@ def replay(profiles, axes, angles, travel_mm):
                 missed_centers=[i for i, steps in enumerate(hits, 1) if not steps])
 
 
-def common_plan(profiles, axes, travels, nominal_rows):
+def common_plan(profiles, axes, travels, nominal_rows, offsets=(0.,)):
     """Require a single witness angle per center across the specified spring cases."""
     rows = []
     for row in nominal_rows:
@@ -30,10 +31,10 @@ def common_plan(profiles, axes, travels, nominal_rows):
         n = row["full"]["samples"]
         steps = np.asarray(row["majority_steps"], dtype=int)
         centers = (axes[i-1:i+2]-axes[i])*1000
-        for travel in travels:
+        for travel, offset in product(travels, offsets):
             if not len(steps):
                 break
-            shares = at_angles(profiles[i-1:i+2], centers, travel, steps * (360./n))
+            shares = at_angles(profiles[i-1:i+2], centers, travel, steps * (360./n) + offset)
             steps = steps[shares[:, 1] > .5]
         rows.append(dict(row, majority_steps=steps.tolist()))
     return select(rows)
@@ -85,6 +86,18 @@ def measure(directory, data):
         result[key]["common_replay"] = [replay(profiles, axes, common, d) for d in (.4, .5, .6)]
         result[key]["phase_offset_check"] = phase_offset_check(
             profiles, axes, common, (.4, .5, .6), (-.5, .5))
+    travels = (.4, .5, .6)
+    offsets = (0., -.5, .5)
+    selected = common_plan(by_asset["decoded"], axes, travels, record["all_triplets"]["decoded"], offsets)
+    angles = [item["degrees"] for item in selected]
+    check = dict(plan=selected, travel_mm=travels, offsets_deg=offsets)
+    for key, profiles in by_asset.items():
+        # Check two additional phase offsets excluded from angle selection.
+        checks = phase_offset_check(profiles, axes, angles, travels, (*offsets, -.25, .25))
+        check[key] = [dict(full_load_travel_mm=r["full_load_travel_mm"], offset_deg=r["offset_deg"],
+                           covered=len(axes)-2-len(r["missed_centers"]),
+                           weakest_peak_share=r["weakest_peak_share"]) for r in checks]
+    result["offset_plan"] = check
     return result
 
 

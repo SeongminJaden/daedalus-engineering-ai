@@ -6161,3 +6161,38 @@ model includes distributed tube weight, distal loads and rotation of the
 rigidly mounted working point. It evaluates gravity-induced bending at
 the recovered endpoints. Dynamic stress, joint flexibility and elastic
 clearance along the approach require separate analyses.
+
+#### Check nominal stock and two specified wall deviations on recovered endpoints
+
+On the explicit-load, +4 mm forearm study above add
+`--layout-forearm-wall-case-m .003 -.0002 .0002 --layout-forearm-wall-case-m .0032 -.0002 .0002`.
+The forearm outer dimensions, length, attachment geometry and recovered
+joint angles stay fixed. Each actual wall changes the hollow section,
+its stiffness and mass. Gravity moments, holding ratings and transverse
+bending are recalculated for every recovered endpoint.
+
+| Nominal ± deviation | Actual wall | Root stress | 100 mm TCP displacement | Shoulder rating needed |
+| --- | ---: | ---: | ---: | ---: |
+| 3.0 ±0.2 mm | 2.8 mm | 7.003801 MPa | 348.348 µm | 142.466 N·m |
+| Either option | 3.0 mm | 6.598680 MPa | 339.539 µm | 142.523 N·m |
+| Either option | 3.2 mm | 6.244790 MPa | 331.852 µm | 142.580 N·m |
+| 3.2 ±0.2 mm | 3.4 mm | 5.933097 MPa | 325.088 µm | 142.636 N·m |
+
+All tabulated maxima occur at the recovered extended endpoint.
+Nominal 3.0 mm passes, but its 2.8 mm case exceeds the 7 MPa stress
+limit by 3.801 kPa. The 3.2 mm option adds 19.293 g at nominal and
+meets the supplied holding, stress and displacement limits at all
+three evaluated walls. Read `static_wall_study.options` for actual
+section masses, per-wall pass flags, governing joint loads and
+structural witnesses. These are discrete wall cases. The study does
+not establish an extremum over intermediate thicknesses or evaluate
+an unsampled manufacturing distribution.
+
+`passing_nominal_walls_m` covers holding and only the structural limits
+supplied by the caller at the recovered poses. For a decision that also
+requires verified geometry, root stress and bending, use
+`fully_verified_nominal_walls_m`. This list requires all starts to pass
+the layout geometry checks (including orientation when specified), all
+holding ratings, an explicit stress limit and at least one explicit
+bending limit at all three stock cases. The report identifies omitted
+stress or bending limits and preserves the separate geometry status.

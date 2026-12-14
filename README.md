@@ -148,6 +148,9 @@ grip strength and mounting structure remain unverified.
 of six walls to meet the example 7 MPa normal stress and 370 µm bending
 limits under gravity. The 2.8 mm tube reached 7.004 MPa while its working
 point still met the displacement limit. [Six-wall study](docs/physical_ai/execution_log.md#offset-grip-wall-thickness).
+With illustrative wall deviations of ±0.2 mm, the 3.0 mm option failed
+at its lower endpoint. The 3.1 mm and 3.2 mm options passed at nominal
+and both sampled deviations. [Wall tolerances](docs/physical_ai/execution_log.md#offset-grip-wall-tolerance).
 
 [Project website](https://SeongminJaden.github.io/daedalus-engineering-ai/) · [한국어 소개](KR.md) · [Physical AI development plan](docs/physical_ai/README.md)
 

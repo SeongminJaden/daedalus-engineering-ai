@@ -1541,12 +1541,28 @@ def test_explicit_offset_layout_static_ratings_match_independent_weight_moments(
                 tip_floor_height_m=0.,floor_clearance_m=.005,section_overrides=sections,rating_reserve=1/11,
                 stroke_envelope_links=["forearm","wrist_roll_body","wrist_pitch_body","tool_flange"],
                 endpoint_orientation_tolerance_rad=math.radians(10),attachment_layouts=layouts)
-    def solve(shoulder,tcp_limit=.00037):
+    def solve(shoulder,tcp_limit=.00037,wall_cases=None):
         r=startup_torque([0,.5,-1,.2,.5,.3],"j3_elbow",4.,limits_nm=[10,shoulder,135,15,69,15],
                          attachment_layout_loads=loads,forearm_stress_limit_pa=7e6,tool_bending_limit_m=.00037,
-                         tcp_bending_limit=[.1,0.,0.,tcp_limit],**kwargs)
+                         tcp_bending_limit=[.1,0.,0.,tcp_limit],layout_forearm_wall_cases_m=wall_cases,**kwargs)
         return r["mount_lift_forearm_length_study"]["candidates"][0]["endpoint_reach"]["attachment_layout_study"]["offset_grip"]
-    result=solve(190)
+    result=solve(190,wall_cases=[(.003,-.0002,.0002),(.0032,-.0002,.0002)])
+    wall_study=result["static_wall_study"]
+    assert wall_study["passing_nominal_walls_m"]==wall_study["fully_verified_nominal_walls_m"]==[.0032]
+    light,heavy=wall_study["options"]
+    assert light["nominal_eligible"] and not light["eligible"] and heavy["eligible"]
+    thin=light["endpoints"]["minimum"]
+    assert thin["holding_passes"] and not thin["structure_passes"]
+    stress_thin=thin["structural_peaks"]["forearm_root_normal_stress"]
+    assert stress_thin["pose"]=="extended" and stress_thin["headroom_pa"]==pytest.approx(-3801.3629)
+    assert thin["structural_peaks"]["tcp_bending"]["passes"]
+    assert heavy["endpoints"]["minimum"]["structural_peaks"]==light["structural_peaks"]
+    assert heavy["endpoints"]["maximum"]["holding_by_joint"]["j2_shoulder"]["minimum_rating_nm"]==pytest.approx(142.636221324)
+    # Hollow stock mass independently calculated from the actual extended length.
+    for item in (light,thin,heavy,heavy["endpoints"]["maximum"]):
+        w=item["wall_m"]
+        assert item["forearm_mass_kg"]==pytest.approx(2670*(build_arm().link("forearm").length_m+.004)*
+                                                      (.076*.043-(.076-2*w)*(.043-2*w)))
     holding=result["static_holding"]
     assert result["geometry_and_holding_verified"] and len(holding["poses"])==9
     assert holding["governing_by_joint"]["j2_shoulder"]["minimum_rating_nm"]==pytest.approx(142.69196096)
@@ -1587,3 +1603,16 @@ def test_explicit_offset_layout_static_ratings_match_independent_weight_moments(
     with pytest.raises(ValueError,match="layout load requires"):
         startup_torque([0,.5,-1,.2,.5,.3],"j3_elbow",4.,limits_nm=[10]*6,
                        attachment_layout_loads={"offset_grip":{"payload_kg":20.6}},**kwargs)
+
+
+def test_wall_eligibility_reports_omitted_limits_or_unverified_geometry():
+    from core.materials import get_material
+    from projects.manipulator.startup_torque import _layout_wall_study
+    arm=build_arm()
+    ik={"poses":{"extended":{"status":"recovered","solution_angles_rad":[0]*6}}}
+    load=dict(payload_kg=0.,tool_mass_kg=0.,payload_com_m=[0]*3,tool_com_m=[0]*3)
+    for stress,bending,geometry in ((None,.1,"feasible"),(1e9,None,"feasible"),(1e9,.1,"unknown")):
+        study=_layout_wall_study(arm,ik,load,get_material(arm.material_id),[1000]*6,0.,stress,bending,None,
+                                 {.003:(-.0002,.0002)},geometry)
+        assert study["passing_nominal_walls_m"]==[.003]
+        assert study["fully_verified_nominal_walls_m"]==[]

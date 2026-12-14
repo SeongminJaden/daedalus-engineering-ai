@@ -569,6 +569,25 @@ These two perturbations do not bound all possible phase errors.
 The preceding command writes the [offset results](workcell-web-400-short-replay.json)
 under `phase_offset_check`.
 
+#### Selecting angles with phase error included
+
+We required each placement to retain a majority at the same selected
+angle for W/k of 0.4, 0.5 and 0.6 mm under offsets of −0.5°, 0° and
++0.5°. Filtering the 144-angle grid by all nine conditions before
+the cover search selected **5°, 47.5°, 65°, 187.5°, 202.5° and 230°**.
+
+We then held those angles fixed and tested two additional offsets,
+−0.25° and +0.25°. All 22 WEB placements showed a center majority
+at least once under each of the 15 sampled combinations. No source
+placement did. The smallest of the placement maxima was 50.82%,
+at W/k = 0.6 mm and −0.5°. The small margin limits extrapolation
+between these discrete tests.
+
+Run `python -m scripts.replay_platen_phases` and inspect
+[`offset_plan`](workcell-web-400-short-replay.json). Each setting uses
+132 static evaluations per mesh. This plan targets the archived export
+and does not establish coverage for a revised optimizer.
+
 #### Which roller profiles reproduce the high central load?
 
 We evaluated all eight combinations of source and WEB roller profiles

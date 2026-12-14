@@ -9091,3 +9091,28 @@ The [WEB angular offset check](pai-2-compression.md#sensitivity-to-a-shared-angu
 missed one or two placements at 0.6 mm full-load spring travel. The
 dashboard showed 13 New reports without replies and 43 credits.
 No job was submitted.
+
+### Offset grip wall tolerance
+
+On 2026-12-14 we repeated the preceding nine-start static study with
+three nominal walls. Append `--layout-forearm-wall-case-m .003 -.0002 .0002`
+and repeat the flag for nominal values .0031 and .0032 m. The signed
+deviations are illustrative. The actual wall distribution is unknown.
+
+| Nominal wall | Nominal tube mass | Peak stress | Peak 100 mm point displacement | Largest shoulder rating needed | Verdict |
+| ---: | ---: | ---: | ---: | ---: | --- |
+| 3.0 mm | 306.77 g | 7.0038 MPa | 348.35 µm | 142.580 N·m | Stress exceeded |
+| 3.1 mm | 316.43 g | 6.7942 MPa | 343.79 µm | 142.608 N·m | Pass |
+| 3.2 mm | 326.06 g | 6.5987 MPa | 339.54 µm | 142.636 N·m | Pass |
+
+For each option the thinnest sample governed stress and bending and
+the thickest governed shoulder demand. Rebuilding each actual section
+in a separate endpoint solve reproduced all three options' holding and
+structural peaks. The 3.1 mm option adds 9.66 g relative to 3.0 mm.
+These are nominal and endpoint checks under gravity. Intermediate
+thicknesses, motion loads and measured stock remain unverified.
+
+The [six-angle WEB plan](pai-2-compression.md#selecting-angles-with-phase-error-included)
+covered all 22 placements across 15 spring and phase combinations,
+including two offsets withheld from selection. The refreshed dashboard
+showed 13 New reports without replies and 43 credits. No upload was made.

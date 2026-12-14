@@ -225,3 +225,14 @@ def test_half_degree_offset_moves_a_marginal_replay_below_half_load():
     cases = phase_offset_check(profiles, axes, [30.], [.5], [-.5, .5])
     assert cases[0]["missed_centers"] == [1]
     assert cases[1]["missed_centers"] == []
+
+
+def test_shared_phase_error_rejects_a_marginal_grid_hit():
+    from scripts.replay_platen_phases import common_plan
+
+    axes = np.array([[-.05, 0.], [0., 0.], [.05, 0.]])
+    profiles = [np.array([[r, 0.]]) for r in (0., .2501, 0.)]
+    rows = [dict(center=1, full={"samples": 12}, majority_steps=[1, 3])]
+    assert common_plan(profiles, axes, (.5,), rows)[0]["degrees"] == 30.
+    selected = common_plan(profiles, axes, (.5,), rows, (0., -.5, .5))
+    assert selected == [dict(degrees=90., centers=[1])]
