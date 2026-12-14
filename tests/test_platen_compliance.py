@@ -1373,3 +1373,28 @@ def test_common_zero_offset_covers_equal_shifts_but_not_opposing_channels():
     assert closest(a,a+[.02,0,-.02],.75)[2] == pytest.approx(.04)
     with pytest.raises(ValueError,match="common fraction"):
         closest(a,a,1.)
+
+
+def test_profile_substitution_replays_the_matched_outer_ambiguity():
+    import json
+    from pathlib import Path
+    from scripts.check_roller_substitution import study
+
+    data = Path(__file__).resolve().parents[1] / "docs/physical_ai"
+    result = study(data)
+    archive = json.loads((data / "workcell-web-400-roller-substitution.json").read_text())
+    assert len(result["rows"]) == 8
+    for row,record in zip(result["rows"],archive["rows"]):
+        assert row["web_rollers"] == record["web_rollers"]
+        assert row["matching_phases"] == record["matching_phases"]
+        assert row["anchor_middle_change"] == pytest.approx(record["anchor_middle_change"],abs=1e-9)
+        if row["worst_phase"] is None:
+            assert not row["matching_phases"]
+            continue
+        assert row["worst_phase"] in row["matching_phases"]
+        forces = row["worst_forces"]
+        delta = np.subtract(forces["mixed"],forces["source"])
+        assert abs(delta.sum()) < 1e-9
+        assert abs(delta[0]-delta[2]) <= 4*result["channel_error"]
+        assert abs(delta[1]) == pytest.approx(record["max_hidden_middle_change"],abs=1e-9)
+    assert result["rows"][-1]["max_hidden_middle_change"] > .07

@@ -2764,6 +2764,44 @@ Nominal forces use the midpoint of the validated linear load segments.
 The regression solves the twelve witness equilibria directly.
 This is a static model of job 400 geometry at a single code.
 
+#### Which profiles hide the load shift?
+
+We replaced each of the three roller profiles independently at
+22.686°. Each comparison used the same neighbor phases on both sides,
+the same total load and the same axes. A match means the two outer
+force differences can produce a common reading at ±0.05% of applied
+load per channel. The middle column uses phase pair 124 from the
+preceding comparison. The counts cover all 169 phase pairs.
+
+| WEB profiles | Change in middle share (percentage points) | Outer matches |
+| --- | ---: | ---: |
+| None | 0 | 169 |
+| 11 | −8.280 | 100 |
+| 12 | +15.772 | 0 |
+| 13 | −0.994 | 80 |
+| 11 and 12 | +6.920 | 9 |
+| 11 and 13 | −9.226 | 36 |
+| 12 and 13 | +14.835 | 0 |
+| All | +6.032 | 6 |
+
+Replacing roller 12 alone increased the central reaction. Adding
+roller 11 partly canceled that change and brought the outer
+difference within the assumed sensor error at phase 124. Restoring
+the left profile while retaining WEB 12 and 13 eliminated every
+outer match on this grid. The substitutions are separate equilibrium
+solutions, so the changes need not add linearly.
+
+For the complete WEB triplet, the largest hidden change occurred at
+phase 132 (−15°, +10°). The middle share increased from 30.363% to
+37.489%. Left and right both lost load. Subtracting those readings
+masked much of the effect.
+
+Run `python -m scripts.check_roller_substitution` for the
+[profile controls](workcell-web-400-roller-substitution.json).
+An independent rotation using complex coordinates reproduced all 169
+full-triplet classifications. This analysis concerns one sampled
+angle and an offline spring model of archived job 400 geometry.
+
 #### Which roller profiles reproduce the high central load?
 
 We evaluated all eight combinations of source and WEB roller profiles

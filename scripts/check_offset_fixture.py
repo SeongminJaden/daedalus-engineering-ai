@@ -12,7 +12,7 @@ from projects.manipulator.drive_mount_gravity import _arm_and_parts, drive_mount
 from projects.manipulator.stock_clearance import _measure
 
 
-def block_study(kernel,load,bills,read,poses,posed,flange,drilled=False,step=None):
+def block_study(kernel,load,bills,read,poses,posed,flange,drilled=False,step=None,corner=False):
     results = []
     cases = ((0.,10.),(-11.,10.),(-32.,10.),(-35.,10.),(-32.,9.9),(-32.,10.1))
     if drilled:
@@ -24,8 +24,9 @@ def block_study(kernel,load,bills,read,poses,posed,flange,drilled=False,step=Non
         solid = kernel.module.Box(*dimensions)
         if drilled:
             holes = []
-            for u in (-14.,14.):
-                for v in (-10.,10.):
+            dy,dz = (13.74,13.74) if corner else (14.,10.)
+            for u in (-dy,dy):
+                for v in (-dz,dz):
                     cutter = kernel.module.Cylinder(1.5,thickness+2,rotation=(0,90,0))
                     solid = solid - kernel.module.Pos(0,u-y,v)*cutter
                     holes.append(dict(center_yz_m=[u/1000,v/1000],diameter_m=.003))
@@ -79,9 +80,10 @@ def block_study(kernel,load,bills,read,poses,posed,flange,drilled=False,step=Non
     return results
 
 
-def study(data,*,block=False,drilled=False,step=None):
+def study(data,*,block=False,drilled=False,step=None,corner=False):
+    drilled = drilled or corner
     if step is not None and not drilled:
-        raise ValueError("STEP export requires --drilled")
+        raise ValueError("STEP export requires --drilled or --corner")
     def read(key):
         return json.loads((data / f"offset-grip-{key}.json").read_text())
 
@@ -122,7 +124,7 @@ def study(data,*,block=False,drilled=False,step=None):
             closest["witness_tool_m"] = closest.pop("witness_world_m")
             checks.append(dict(pose=label,center_m=center,closest=closest))
     if block or drilled:
-        return block_study(kernel,load,bills,read,poses,posed,arm.link("tool_flange").genome.section,drilled,step)
+        return block_study(kernel,load,bills,read,poses,posed,arm.link("tool_flange").genome.section,drilled,step,corner)
     results = []
     for name,bom in bills.items():
         for direction in ([-3,-1,0],[-285,-64,0]):
@@ -140,6 +142,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--step",type=Path,help="Export and recheck the 10.2 mm drilled plate in tool coordinates")
     group = parser.add_mutually_exclusive_group()
+    group.add_argument("--corner",action="store_true",help="Use the 27.48 mm square flange pattern")
     group.add_argument("--drilled",action="store_true",help="Compare four through holes with the solid stock")
     group.add_argument("--block",action="store_true",help="Check a flush counterweight against nominal stock")
     print(json.dumps(study(Path("docs/physical_ai"),**vars(parser.parse_args())),indent=2,allow_nan=False))

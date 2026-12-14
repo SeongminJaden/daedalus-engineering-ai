@@ -8231,3 +8231,38 @@ stock. All bores must fit in the stock's yz rectangle and have disjoint
 interiors. Exact tangency is allowed and gives zero ligament at the
 contact. Strength, fastener engagement and machining clearances
 require a separate assessment.
+
+### Project fixture bores onto the hollow flange
+
+The offset-grip flange is a 32 × 32 × 4 mm rectangular tube. Four 3 mm bores
+at tool coordinates (Y, Z) = (±14, ±10) mm leave 0.5 mm to both the outside
+and the inner opening in the nominal end section. Reproduce the check from
+the repository root using the first published drilled block.
+
+```sh
+d=docs/physical_ai
+jq --slurpfile study "$d/offset-grip-drilled.json" \
+  '.fixture_block = $study[0][0].block' "$d/offset-grip-static-loads.json" \
+  > /tmp/daedalus-flange-projection.json
+.venv/bin/python -m projects.manipulator.drive_mount_gravity \
+  "$d/offset-grip-flex-bom.csv" "$d/offset-grip-flex-masses.json" \
+  "$d/offset-grip-mount-poses.json" --static-loads /tmp/daedalus-flange-projection.json \
+  --check-fixture-flange --hole-position-tolerance-yz-m .0002 .0002 \
+  --hole-diameter-oversize-m .0004 | jq '.static_holding.fixture_flange_projection'
+```
+
+Each center may shift independently by 0.2 mm along either coordinate.
+The largest diameter is 3.4 mm. The minimum outer margin and minimum
+inner-void margin are both **+0.100 mm**, with all four bores tied.
+At +0.6 mm diameter oversize both margins reach zero, which counts as
+geometric tangency. A positive margin represents remaining projected material.
+A negative margin identifies a disk that crosses a boundary or lies beyond it.
+
+The projection uses the selected flange height along tool Y and width along
+tool Z. The worst center for the inner opening is the point in the tolerance
+box nearest the section center on each axis. Outside an opening corner, the
+clearance follows the Euclidean distance to that corner. Each bore records
+separate witness centers for the outside and opening. This planar check
+assumes sharp rectangular corners and coaxial projection along tool X. The
+gravity calculation retains the specified nominal bore geometry. Strength,
+thread engagement, axial contact, and fastener fit require separate evidence.

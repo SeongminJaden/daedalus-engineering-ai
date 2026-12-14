@@ -11384,3 +11384,40 @@ conditions. Next isolate the roller responsible for the redistribution.
 The guide and issue list were checked. All 13 reports remained New
 without replies. No new job or issue was submitted. Balance remained
 43 credits.
+
+### Flange wall and hole position errors
+
+The [flange projection](../../core/assembly/README.md#project-fixture-bores-onto-the-hollow-flange)
+tests whether the entire bore disk lies on the nominal tube wall.
+We compared the prior centers (±14, ±10) mm with (±13.74, ±13.74) mm.
+Near a corner the distance to the square opening grows along both
+coordinates. This permits a larger projected margin at the same
+plate size. The new position approximately balances the outer and
+inner margins for the illustrative ±0.50 mm case.
+
+| Independent Y and Z errors (mm) | Diameter (mm) | Original minimum (mm) | Corner minimum (mm) |
+| ---: | ---: | ---: | ---: |
+| 0 | 3.0 | 0.500 | 0.760 |
+| ±0.30 | 3.1 | 0.150 | 0.410 |
+| ±0.50 | 3.1 | −0.050 | 0.204 |
+| ±0.70 | 3.1 | −0.250 | −0.079 |
+
+Run `python -m scripts.check_flange_pattern` for the
+[eight projection cases](offset-grip-flange-pattern.json). CAD area
+intersections at the extreme centers confirmed each decision using
+one quadrant by symmetry. At ±0.70 mm the corner pattern still
+clears the outer edge by 0.010 mm but crosses the inner opening.
+
+Run `python -m scripts.check_offset_fixture --corner --step corner.step`
+for the [square pattern](offset-grip-corner.json). The STEP reimport
+confirmed one solid with matching volume and centroid. Symmetric
+relocation preserved nominal mass, centroid and static capacity for
+all five thicknesses. Hole errors were applied to the projection
+only. The model omits corner radii, mating hardware and joint strength.
+Next test the sensitivity of the corner improvement to real section radii.
+
+WEB job 400 [roller substitutions](pai-2-compression.md#which-profiles-hide-the-load-shift)
+identified six hidden redistributions with all three WEB profiles.
+Next test persistence over nearby angles. All 13 reports remained
+New without replies after the guide and queue check. No new upload
+or manual report was made. Balance remained 43 credits.

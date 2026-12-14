@@ -478,3 +478,48 @@ def test_bores_allow_exact_tangency_and_reject_crossing_or_overlap():
 
     with pytest.raises(ValueError,match="numeric range"):
         _fixture_block(dict(block,dimensions_m=[1e200]*3,through_holes_x=[]))
+
+
+def test_flange_projection_uses_actual_y_height_z_width_and_worst_corner_distance():
+    rows,masses,_=study_inputs()
+    for row in rows:
+        row.update(ratio=10.,blocked_output_transfer_factor=.5,motor_torque_rating_nm=40.,
+                   output_torque_rating_nm=150.,motor_continuous_torque_nm=20.)
+    # Inner half dimensions are 12 and 10 mm. At the closest permitted
+    # center the distances to the two inner faces are 1.2 and 1.6 mm.
+    block=dict(dimensions_m=[.01,.05,.05],center_m=[0.,0.,0.],density_kg_m3=2700,
+               through_holes_x=[dict(center_yz_m=[-.0134,.0119],diameter_m=.0036)])
+    load=dict(tool_mass_kg=0.,tool_com_m=[0.]*3,payload_kg=1.,payload_com_m=[0.]*3,
+              fixture_block=block,section_overrides_m={"tool_flange":[.032,.028,.004]})
+    def run(oversize):
+        return drive_mount_gravity(rows,masses,{"home":[0.]*6},static_loads=load,check_fixture_flange=True,
+                                   hole_position_tolerance_yz_m=[.0002,.0003],hole_diameter_oversize_m=oversize)["static_holding"]
+    out=run(.0004)
+    study=out["fixture_flange_projection"]
+    worst=study["holes"][0]["worst_case"]
+    assert study["nominal_passes"] and not study["passes"]
+    assert worst["inner_void_margin_m"]==0
+    assert worst["outer_margin_m"]==pytest.approx(-.0002)
+    assert worst["void_witness_center_yz_m"]==pytest.approx([-.0132,.0116])
+    assert worst["outer_witness_center_yz_m"]==pytest.approx([-.0136,.0122])
+    assert study["governing"]["outer_margin_m"]["hole_indices"]==[0]
+    assert run(0)["fixture_flange_projection"]["passes"]
+    assert run(.000402)["fixture_flange_projection"]["holes"][0]["worst_case"]["inner_void_margin_m"]==pytest.approx(-.000001)
+
+
+def test_flange_projection_inside_void_validation_and_opt_in():
+    from projects.manipulator.drive_mount_gravity import _flange_projection
+    section=build_arm().link("tool_flange").genome.section
+    hole=dict(center_yz_m=[0.,0.],diameter_m=.002)
+    out=_flange_projection(section,[hole,hole],None,None)
+    inner=min(section.outer_height_m,section.outer_width_m)/2-section.wall_thickness_m
+    assert out["governing"]["inner_void_margin_m"]["minimum_m"]==pytest.approx(-inner-.001)
+    assert out["governing"]["inner_void_margin_m"]["hole_indices"]==[0,1]
+    assert not out["nominal_passes"] and not out["passes"]
+    for holes,t,d in [([],None,None),([hole],[0],0),([hole],[-1,0],0),([hole],None,float("nan"))]:
+        with pytest.raises(ValueError):
+            _flange_projection(section,holes,t,d)
+    with pytest.raises(ValueError,match="require flange projection"):
+        drive_mount_gravity([],{}, {},hole_diameter_oversize_m=0)
+    with pytest.raises(ValueError,match="requires static loads"):
+        drive_mount_gravity([],{}, {},check_fixture_flange=True)
