@@ -308,3 +308,15 @@ def test_rounding_witness_keeps_alternate_angle_and_rejects_wrong_mask():
     trial["placements"][0]["majority_bits_hex"] = "00"
     with pytest.raises(ValueError, match="phase mask"):
         witnesses(*args, case_only=True)
+
+
+def test_fallback_uses_local_phase_and_rejects_uncovered_grid():
+    from scripts.check_roller_fallback import choose
+
+    axes = np.array([[.75, .78], [.8, .78], [.85, .78]])
+    profiles = [np.array([[r, 0.]]) for r in (0., .4, 0.)]
+    best = choose(profiles, axes, (0., 90., 0.), .5, 4)
+    assert best["degrees"] == 0. and best["qualifying"] == 1
+    assert best["peak"] == pytest.approx(13/15)
+    with pytest.raises(ValueError, match="No majority"):
+        choose(profiles, axes, (0., 0., 0.), .5, 2)

@@ -172,6 +172,12 @@ alone produces 6.79 MPa. The output torque check therefore leaves a
 structural constraint unresolved.
 [Root loads and acceleration sensitivity](docs/physical_ai/execution_log.md#forearm-stress-at-startup).
 
+**Working-point displacement.** At full startup acceleration, bending
+of the two arm tubes moves a point 100 mm beyond the tool origin by
+469 µm on the 2.9 mm wall. The example tolerance is 370 µm. Even the
+3.3 mm sample reaches 448 µm.
+[Displacement and limiting acceleration](docs/physical_ai/execution_log.md#working-point-displacement-at-startup).
+
 [Project website](https://SeongminJaden.github.io/daedalus-engineering-ai/) · [한국어 소개](KR.md) · [Physical AI development plan](docs/physical_ai/README.md)
 
 ---

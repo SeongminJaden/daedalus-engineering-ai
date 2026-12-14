@@ -676,6 +676,30 @@ to 49.7317%. The JSON records all changed angles at 1 µm and only
 changed six-angle verdicts on coarser grids. Arrays follow
 `angles_deg` and refer to the same mesh before and after rounding.
 
+#### A single follow-up measurement at center 16
+
+For the missed 100 µm case, we scanned 144 angles in 2.5° steps.
+Eleven produced a center majority. The largest share was 73.61% at
+**157.5°**. Keeping this angle fixed, we repeated the center-16
+calculation at W/k = 0.6 mm for all 27 phase combinations per grid.
+
+| Local XY grid | Highest source share | Lowest WEB share |
+| --- | ---: | ---: |
+| Original coordinates | 35.78% | 71.12% |
+| 1 µm | 35.78% | 71.10% |
+| 10 µm | 35.78% | 70.95% |
+| 100 µm | 35.76% | 71.75% |
+
+The extra measurement recovers the missed case. It also separates the
+two profiles at this placement in all 108 paired comparisons, including
+the selection case. For a revised export, retain the same angle and
+record the center share before searching for a new maximum. This
+post hoc check applies to one triplet in the spring model. Other
+placements and physical conveyor behavior remain untested at this angle.
+
+Run `python -m scripts.check_roller_fallback` to reproduce the
+[angle search and fixed-angle results](workcell-web-400-fallback.json).
+
 #### Which roller profiles reproduce the high central load?
 
 We evaluated all eight combinations of source and WEB roller profiles

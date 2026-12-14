@@ -6334,3 +6334,38 @@ supplied. The acceleration-sizing reports continue to use joint
 output ratings alone. The section model covers nominal root normal
 stress at zero speed. Local stress concentrations, torsional shear,
 vibration, dynamic amplification and fatigue require separate analyses.
+
+#### Equivalent startup displacement at the working point
+
+For the 195 N·m shoulder and the same coupled acceleration ranges, add
+`--layout-startup-tcp-bending-limit .1 0 0 .00037`. The point lies
+100 mm along tool-local X and the illustrative tolerance is 370 µm.
+
+| Actual wall | Gravity-only displacement | Equivalent startup displacement |
+| ---: | ---: | ---: |
+| 2.9 mm | 343.79 µm | 468.67 µm |
+| 3.1 mm | 335.57 µm | 457.44 µm |
+| 3.3 mm | 328.36 µm | 447.61 µm |
+
+The extended pose with elbow +4 and shoulder +3 rad/s² governs. On
+the 2.9 mm wall, the displacement exceeds the tolerance by 98.67 µm.
+Read `startup_tcp_bending_across_walls` for the wall, pose, acceleration
+corner and displacement vector in world axes. Each wall also reports
+`startup_torque.tcp_bending`. An input limit participates in combined
+stock qualification. With a 10 MPa startup stress allowance, the six joint
+ratings and root stress pass at all walls. The 370 µm working-point
+limit still rejects this stock.
+
+At each cut the model resolves gravity and rigid-body inertia on the
+remaining tube and all downstream bodies. Three Gauss points per
+uniform upper-arm and forearm tube integrate the bending curvature and
+its lever arm to the working point. At zero speed with prescribed
+accelerations the moment is at most cubic along each span, and the
+lever arm is linear. Displacement is affine in the accelerations, so
+the largest vector norm occurs at an acceleration-box corner.
+
+This is a linear elastic, quasi-static estimate under equivalent
+inertial loads at the recovered poses. Transient response depends on
+the acceleration history, modal frequencies and damping. The model
+also omits shear deformation, axial elongation, torsion and joint
+compliance. The three specified walls are evaluated separately.

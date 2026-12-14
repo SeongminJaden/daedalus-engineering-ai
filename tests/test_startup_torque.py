@@ -1638,7 +1638,7 @@ def test_layout_startup_torque_recovered_wall_variants_against_point_velocity_di
                 attachment_layouts=json.loads((root/"offset_grip.json").read_text()),attachment_layout_loads=loads,
                 layout_forearm_wall_cases_m=[(.0031,-.0002,.0002)],forearm_stress_limit_pa=7e6,tcp_bending_limit=[.1,0,0,.00037])
     def check(shoulder,additional=None,size_joint=None):
-        result=startup_torque([0,.5,-1,.2,.5,.3],"j3_elbow",4.,limits_nm=[10,shoulder,135,15,69,15],layout_joint_accelerations=additional,size_layout_acceleration=size_joint,size_layout_acceleration_scale=size_joint is not None,layout_startup_forearm_stress_limit_pa=7e6 if size_joint else None,**kwargs)
+        result=startup_torque([0,.5,-1,.2,.5,.3],"j3_elbow",4.,limits_nm=[10,shoulder,135,15,69,15],layout_joint_accelerations=additional,size_layout_acceleration=size_joint,size_layout_acceleration_scale=size_joint is not None,layout_startup_forearm_stress_limit_pa=7e6 if size_joint else None,layout_startup_tcp_bending_limit=[.1,0,0,.00037] if size_joint else None,**kwargs)
         return result["mount_lift_forearm_length_study"]["candidates"][0]["endpoint_reach"]["attachment_layout_study"]["offset_grip"]
     row=check(190)
     study=row["static_wall_study"]
@@ -1684,6 +1684,8 @@ def test_layout_startup_torque_recovered_wall_variants_against_point_velocity_di
                         if abs(torque)>Fraction(r["current_rating_nm"])*(1-Fraction(1/11)):
                             return False
         return True
+    bending=option["startup_tcp_bending_across_walls"]
+    assert bending["worst"]["stock"]=="minimum" and not bending["all_starts_verified"]
     stress=option["startup_forearm_root_stress_across_walls"]
     assert stress["worst"]["stock"]=="minimum"
     assert not stress["all_starts_verified"] and stress["headroom_pa"]<0
@@ -1780,3 +1782,35 @@ def test_forearm_startup_stress_gravity_and_coupled_root_moment():
         outputs+=mass*jac.T@(jac@accelerations-gravity_vector())
     moment=pose.link_transforms["forearm"][:3,:3]@result["root_moment_local_nm"]
     assert -(moment@pose.joint_axes["j3_elbow"])==pytest.approx(outputs[2],abs=1e-11)
+
+
+def test_startup_working_point_bending_gravity_and_eccentric_point_inertia():
+    import numpy as np
+    from core.assembly import forward_kinematics,gravity_vector,position_jacobian,transform_point
+    from core.materials import get_material
+    from projects.manipulator.payload_bending import beam_response
+    from projects.manipulator.startup_stress import startup_tcp_bending
+    arm=build_arm()
+    material=get_material(arm.material_id)
+    load=dict(tool_mass_kg=.5,tool_com_m=[.025,.011,0],payload_kg=20.6,payload_com_m=[.08,0,0])
+    tcp=[.10,.01,-.02]
+    def displacement(q,a,data):
+        return np.array(startup_tcp_bending(arm,q,material,data,{"j3_elbow":[a,a]},tcp)["world_vector_m"])
+    def static(q,data):
+        beam=beam_response(arm,{"q":q},material,data["payload_kg"],data["tool_mass_kg"],data["tool_com_m"],
+                           payload_com_m=data["payload_com_m"])
+        row=beam["tool_bending"]["poses"]["q"]
+        return forward_kinematics(arm,q).tool[:3,:3]@(row["displacement_tool_m"]+np.cross(row["rotation_tool_rad"],tcp))
+    bent=[0,.5,-1,.2,.5,.3]
+    assert displacement(bent,0.,load)==pytest.approx(static(bent,load),abs=1e-15)
+    # At extension the point acceleration is vertical. Its beam response equals
+    # that of an independently gravity-loaded point scaled by (g - a)/g.
+    q=[0.]*6
+    unloaded=load|{"payload_kg":0.}
+    point=transform_point(forward_kinematics(arm,q).tool,load["payload_com_m"])
+    acceleration=4.*position_jacobian(arm,q,point)[:,2]
+    g=gravity_vector()
+    factor=1-acceleration@g/(g@g)
+    assert g-acceleration==pytest.approx(factor*g)
+    expected=factor*(static(q,load)-static(q,unloaded))
+    assert displacement(q,4.,load)-displacement(q,4.,unloaded)==pytest.approx(expected,abs=1e-15)

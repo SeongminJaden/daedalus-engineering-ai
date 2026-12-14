@@ -9246,3 +9246,36 @@ WEB job 400 [rounding replay](pai-2-compression.md#sensitivity-to-coordinate-rou
 located both 1 µm flips at center 17 and 5°. The 202.5° measurement
 retained a center majority in both cases. All 13 reports remained New
 with no replies. The balance stayed at 43 credits. No new job or report.
+
+### Working-point displacement at startup
+
+On 2026-12-14 we evaluated the [100 mm working point](../../core/assembly/README.md#equivalent-startup-displacement-at-the-working-point)
+at the nine offset-grip endpoints. Each row uses the same three wall
+samples and coupled acceleration ranges as the preceding stress study.
+The table reports the largest displacement norm over all poses and
+acceleration corners for each wall.
+
+| Wall (mm) | Gravity (µm) | At stress boundary of 2.9 mm sample (µm) | Full request (µm) | Scale reaching 370 µm |
+| ---: | ---: | ---: | ---: | ---: |
+| 2.9 | 343.79 | 354.24 | 468.67 | 0.20989 |
+| 3.1 | 335.57 | 345.77 | 457.44 | 0.28251 |
+| 3.3 | 328.36 | 338.35 | 447.61 | 0.34916 |
+
+For an independent check we represented each hollow link as two signed
+boxes, using three axial and two points per transverse direction per
+box. Superposition of point-force and eccentric-moment cantilever
+solutions matched all 27 full-request peak norms within 1e-12 m.
+Solving ‖u_gravity + s u_inertia‖ = 370 µm for each corner gave the
+first positive crossings above. These scale estimates are an offline
+check. The CLI scale solver still sizes output torque alone.
+
+Across the sampled walls the 7 MPa root limit binds first at s = 0.08371
+(rounded), before the working-point or 190 N·m shoulder constraint.
+The calculations assume equivalent loads at zero speed. Motion history,
+joint flexibility and physical measurements remain open. Next, compare
+section dimensions against all three criteria at the requested startup.
+
+WEB job 400 gained a [fixed-angle control at center 16](pai-2-compression.md#a-single-follow-up-measurement-at-center-16).
+At 157.5° the highest source share was 35.78% and the lowest decoded
+share was 70.95% over 108 paired local simulations. No job or issue was
+submitted. All 13 reports remained New without replies, with 43 credits.
