@@ -1,0 +1,556 @@
+{
+  "job": 400,
+  "limit": 0.21,
+  "results": [
+    {
+      "center": 7,
+      "fit": {
+        "shift_xy_mm": [
+          0.006747798109155747,
+          0.019220560978803695
+        ],
+        "scale": 1.0019619369093555,
+        "rms_after_mm": 0.08857375855234068
+      },
+      "cases": [
+        {
+          "degrees": 7.1875,
+          "reports": {
+            "web": {
+              "pairs": 729,
+              "exceeded": 0,
+              "worst": {
+                "offsets_deg": [
+                  -0.5,
+                  0.0,
+                  0.0
+                ],
+                "stiffness_ratios": [
+                  1.1,
+                  1.1,
+                  1.1
+                ],
+                "source": 0.32362266693598096,
+                "hybrid": 0.3045910659268163,
+                "difference": 0.019031601009164678,
+                "travel_mm": 0.8
+              },
+              "also_failed_web": 0
+            },
+            "shift_only": {
+              "pairs": 729,
+              "exceeded": 0,
+              "worst": {
+                "offsets_deg": [
+                  0.5,
+                  0.5,
+                  0.5
+                ],
+                "stiffness_ratios": [
+                  1.1,
+                  1.1,
+                  1.1
+                ],
+                "source": 0.33333332827565787,
+                "hybrid": 0.3516198587494328,
+                "difference": 0.01828653047377493,
+                "travel_mm": 0.8
+              },
+              "also_failed_web": 0
+            },
+            "scale_only": {
+              "pairs": 729,
+              "exceeded": 0,
+              "worst": {
+                "offsets_deg": [
+                  0.0,
+                  -0.5,
+                  -0.5
+                ],
+                "stiffness_ratios": [
+                  1.1,
+                  1.1,
+                  1.1
+                ],
+                "source": 0.3430030501950032,
+                "hybrid": 0.378726598366264,
+                "difference": 0.03572354817126078,
+                "travel_mm": 0.8
+              },
+              "also_failed_web": 0
+            },
+            "fitted": {
+              "pairs": 729,
+              "exceeded": 0,
+              "worst": {
+                "offsets_deg": [
+                  0.5,
+                  0.5,
+                  0.5
+                ],
+                "stiffness_ratios": [
+                  1.1,
+                  1.1,
+                  1.1
+                ],
+                "source": 0.33333332827565787,
+                "hybrid": 0.3872944127080218,
+                "difference": 0.053961084432363915,
+                "travel_mm": 0.8
+              },
+              "also_failed_web": 0
+            },
+            "recentered": {
+              "pairs": 729,
+              "exceeded": 0,
+              "worst": {
+                "offsets_deg": [
+                  -0.5,
+                  0.0,
+                  0.0
+                ],
+                "stiffness_ratios": [
+                  1.1,
+                  1.1,
+                  1.1
+                ],
+                "source": 0.32362266693598096,
+                "hybrid": 0.2863347093433002,
+                "difference": 0.037287957592680776,
+                "travel_mm": 0.8
+              },
+              "also_failed_web": 0
+            },
+            "residual": {
+              "pairs": 729,
+              "exceeded": 0,
+              "worst": {
+                "offsets_deg": [
+                  -0.5,
+                  0.0,
+                  0.0
+                ],
+                "stiffness_ratios": [
+                  1.1,
+                  1.1,
+                  1.1
+                ],
+                "source": 0.32362266693598096,
+                "hybrid": 0.2507945866702137,
+                "difference": 0.07282808026576726,
+                "travel_mm": 0.8
+              },
+              "also_failed_web": 0
+            }
+          }
+        },
+        {
+          "degrees": 187.1875,
+          "reports": {
+            "web": {
+              "pairs": 729,
+              "exceeded": 279,
+              "worst": {
+                "offsets_deg": [
+                  0.5,
+                  0.5,
+                  -0.5
+                ],
+                "stiffness_ratios": [
+                  1.1,
+                  1.1,
+                  1.1
+                ],
+                "source": 0.32018727525531077,
+                "hybrid": 0.6232688166191114,
+                "difference": 0.3030815413638006,
+                "travel_mm": 0.8
+              },
+              "also_failed_web": 279
+            },
+            "shift_only": {
+              "pairs": 729,
+              "exceeded": 0,
+              "worst": {
+                "offsets_deg": [
+                  0.5,
+                  0.5,
+                  0.5
+                ],
+                "stiffness_ratios": [
+                  1.1,
+                  1.1,
+                  1.1
+                ],
+                "source": 0.33333332827565787,
+                "hybrid": 0.3150467962953596,
+                "difference": 0.018286531980298282,
+                "travel_mm": 0.8
+              },
+              "also_failed_web": 0
+            },
+            "scale_only": {
+              "pairs": 729,
+              "exceeded": 0,
+              "worst": {
+                "offsets_deg": [
+                  0.0,
+                  -0.5,
+                  -0.5
+                ],
+                "stiffness_ratios": [
+                  1.1,
+                  1.1,
+                  1.1
+                ],
+                "source": 0.343009538533694,
+                "hybrid": 0.37873309292561697,
+                "difference": 0.035723554391922985,
+                "travel_mm": 0.8
+              },
+              "also_failed_web": 0
+            },
+            "fitted": {
+              "pairs": 729,
+              "exceeded": 0,
+              "worst": {
+                "offsets_deg": [
+                  0.0,
+                  -0.5,
+                  -0.5
+                ],
+                "stiffness_ratios": [
+                  1.1,
+                  1.1,
+                  1.1
+                ],
+                "source": 0.343009538533694,
+                "hybrid": 0.3605132769707935,
+                "difference": 0.017503738437099514,
+                "travel_mm": 0.8
+              },
+              "also_failed_web": 0
+            },
+            "recentered": {
+              "pairs": 729,
+              "exceeded": 317,
+              "worst": {
+                "offsets_deg": [
+                  0.5,
+                  0.5,
+                  -0.5
+                ],
+                "stiffness_ratios": [
+                  1.1,
+                  1.1,
+                  1.1
+                ],
+                "source": 0.32018727525531077,
+                "hybrid": 0.6415542076912835,
+                "difference": 0.3213669324359727,
+                "travel_mm": 0.8
+              },
+              "also_failed_web": 279
+            },
+            "residual": {
+              "pairs": 729,
+              "exceeded": 233,
+              "worst": {
+                "offsets_deg": [
+                  0.5,
+                  0.5,
+                  -0.5
+                ],
+                "stiffness_ratios": [
+                  1.1,
+                  1.1,
+                  1.1
+                ],
+                "source": 0.32018727525531077,
+                "hybrid": 0.6053224455796355,
+                "difference": 0.2851351703243248,
+                "travel_mm": 0.8
+              },
+              "also_failed_web": 233
+            }
+          }
+        }
+      ]
+    },
+    {
+      "center": 10,
+      "fit": {
+        "shift_xy_mm": [
+          0.005988911432911196,
+          0.0006505703227727942
+        ],
+        "scale": 1.0019812016108818,
+        "rms_after_mm": 0.08981150845839263
+      },
+      "cases": [
+        {
+          "degrees": 7.1875,
+          "reports": {
+            "web": {
+              "pairs": 729,
+              "exceeded": 0,
+              "worst": {
+                "offsets_deg": [
+                  0.5,
+                  -0.5,
+                  -0.5
+                ],
+                "stiffness_ratios": [
+                  1.1,
+                  1.1,
+                  1.1
+                ],
+                "source": 0.3458972543456058,
+                "hybrid": 0.3411320800929962,
+                "difference": 0.004765174252609583,
+                "travel_mm": 0.8
+              },
+              "also_failed_web": 0
+            },
+            "shift_only": {
+              "pairs": 729,
+              "exceeded": 0,
+              "worst": {
+                "offsets_deg": [
+                  -0.5,
+                  0.5,
+                  0.5
+                ],
+                "stiffness_ratios": [
+                  1.1,
+                  1.1,
+                  1.1
+                ],
+                "source": 0.3214344234612114,
+                "hybrid": 0.32275900823644665,
+                "difference": 0.0013245847752352269,
+                "travel_mm": 0.8
+              },
+              "also_failed_web": 0
+            },
+            "scale_only": {
+              "pairs": 729,
+              "exceeded": 0,
+              "worst": {
+                "offsets_deg": [
+                  0.0,
+                  -0.5,
+                  -0.5
+                ],
+                "stiffness_ratios": [
+                  1.1,
+                  1.1,
+                  1.1
+                ],
+                "source": 0.34300714249280784,
+                "hybrid": 0.3790814748214824,
+                "difference": 0.036074332328674574,
+                "travel_mm": 0.8
+              },
+              "also_failed_web": 0
+            },
+            "fitted": {
+              "pairs": 729,
+              "exceeded": 0,
+              "worst": {
+                "offsets_deg": [
+                  0.5,
+                  0.5,
+                  0.5
+                ],
+                "stiffness_ratios": [
+                  1.1,
+                  1.1,
+                  1.1
+                ],
+                "source": 0.3333324247598908,
+                "hybrid": 0.37068065927240035,
+                "difference": 0.03734823451250957,
+                "travel_mm": 0.8
+              },
+              "also_failed_web": 0
+            },
+            "recentered": {
+              "pairs": 729,
+              "exceeded": 0,
+              "worst": {
+                "offsets_deg": [
+                  0.0,
+                  -0.5,
+                  -0.5
+                ],
+                "stiffness_ratios": [
+                  1.1,
+                  1.1,
+                  1.1
+                ],
+                "source": 0.34300714249280784,
+                "hybrid": 0.3370105996565065,
+                "difference": 0.005996542836301355,
+                "travel_mm": 0.8
+              },
+              "also_failed_web": 0
+            },
+            "residual": {
+              "pairs": 729,
+              "exceeded": 0,
+              "worst": {
+                "offsets_deg": [
+                  0.0,
+                  -0.5,
+                  -0.5
+                ],
+                "stiffness_ratios": [
+                  1.1,
+                  1.1,
+                  1.1
+                ],
+                "source": 0.34300714249280784,
+                "hybrid": 0.30101947685384145,
+                "difference": 0.04198766563896639,
+                "travel_mm": 0.8
+              },
+              "also_failed_web": 0
+            }
+          }
+        },
+        {
+          "degrees": 187.1875,
+          "reports": {
+            "web": {
+              "pairs": 729,
+              "exceeded": 360,
+              "worst": {
+                "offsets_deg": [
+                  0.5,
+                  0.5,
+                  -0.5
+                ],
+                "stiffness_ratios": [
+                  1.1,
+                  1.1,
+                  1.1
+                ],
+                "source": 0.32018811237470995,
+                "hybrid": 0.6449673238415019,
+                "difference": 0.32477921146679195,
+                "travel_mm": 0.8
+              },
+              "also_failed_web": 360
+            },
+            "shift_only": {
+              "pairs": 729,
+              "exceeded": 0,
+              "worst": {
+                "offsets_deg": [
+                  -0.5,
+                  0.5,
+                  0.5
+                ],
+                "stiffness_ratios": [
+                  1.1,
+                  1.1,
+                  1.1
+                ],
+                "source": 0.32143673416374074,
+                "hybrid": 0.3201121370103732,
+                "difference": 0.0013245971533675238,
+                "travel_mm": 0.8
+              },
+              "also_failed_web": 0
+            },
+            "scale_only": {
+              "pairs": 729,
+              "exceeded": 0,
+              "worst": {
+                "offsets_deg": [
+                  0.0,
+                  -0.5,
+                  -0.5
+                ],
+                "stiffness_ratios": [
+                  1.1,
+                  1.1,
+                  1.1
+                ],
+                "source": 0.34300544035974045,
+                "hybrid": 0.3790797659222176,
+                "difference": 0.03607432556247714,
+                "travel_mm": 0.8
+              },
+              "also_failed_web": 0
+            },
+            "fitted": {
+              "pairs": 729,
+              "exceeded": 0,
+              "worst": {
+                "offsets_deg": [
+                  0.0,
+                  -0.5,
+                  -0.5
+                ],
+                "stiffness_ratios": [
+                  1.1,
+                  1.1,
+                  1.1
+                ],
+                "source": 0.34300544035974045,
+                "hybrid": 0.37784744907703827,
+                "difference": 0.03484200871729781,
+                "travel_mm": 0.8
+              },
+              "also_failed_web": 0
+            },
+            "recentered": {
+              "pairs": 729,
+              "exceeded": 360,
+              "worst": {
+                "offsets_deg": [
+                  0.5,
+                  0.5,
+                  -0.5
+                ],
+                "stiffness_ratios": [
+                  1.1,
+                  1.1,
+                  1.1
+                ],
+                "source": 0.32018811237470995,
+                "hybrid": 0.6462914013270016,
+                "difference": 0.3261032889522916,
+                "travel_mm": 0.8
+              },
+              "also_failed_web": 360
+            },
+            "residual": {
+              "pairs": 729,
+              "exceeded": 247,
+              "worst": {
+                "offsets_deg": [
+                  0.5,
+                  0.5,
+                  -0.5
+                ],
+                "stiffness_ratios": [
+                  1.1,
+                  1.1,
+                  1.1
+                ],
+                "source": 0.32018811237470995,
+                "hybrid": 0.6096936228381438,
+                "difference": 0.2895055104634338,
+                "travel_mm": 0.8
+              },
+              "also_failed_web": 247
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1257,6 +1257,42 @@ reconstructs the rotations with complex multiplication and uses the
 same equilibrium solver. This is a discrete static sensitivity test.
 The counts do not estimate operating frequencies or measured loads.
 
+#### Center and scale controls for the half-turn
+
+Can a shift of the center or a uniform increase in radius explain
+the 639 exceedances? For each middle profile we fitted a translation
+and positive scale jointly by least squares on support heights in
+720 directions. We held both neighbors at their source geometry.
+
+| Roller | Fitted shift (µm, X and Y) | Scale | Residual RMS (µm) |
+| ---: | ---: | ---: | ---: |
+| 7 | 6.75, 19.22 | 1.001962 | 88.57 |
+| 10 | 5.99, 0.65 | 1.001981 | 89.81 |
+
+Each cell below counts errors above 21 percentage points at 187.1875°
+in 729 matched comparisons per center. At 7.1875° every control
+stayed below the limit.
+
+| Middle profile | Center 7 | Center 10 |
+| --- | ---: | ---: |
+| WEB | 279 | 360 |
+| Source plus fitted translation | 0 | 0 |
+| Source times fitted scale | 0 | 0 |
+| Source with both changes | 0 | 0 |
+| WEB minus fitted translation | 317 | 360 |
+| WEB minus translation, then divided by scale | 233 | 247 |
+
+Removing translation alone introduced 38 additional exceedances at
+center 7. After removing both fitted terms, all 480 remaining failures
+matched original failures at the same phase offsets, travel and spring
+rates. Peak errors remained 28.51 and 28.95 percentage points. These
+fits leave profile orientation and nonuniform form mixed together.
+They do not measure physical eccentricity or bearing motion.
+
+Run `python -m scripts.isolate_half_turn` for the
+[paired counts, fits and peak cases](workcell-web-400-half-turn.json).
+The static calculation uses archived job 400 sections throughout.
+
 #### Which roller profiles reproduce the high central load?
 
 We evaluated all eight combinations of source and WEB roller profiles

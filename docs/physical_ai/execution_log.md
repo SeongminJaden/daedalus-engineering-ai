@@ -9861,3 +9861,32 @@ separate radial bias from angular variation at rollers 7 and 10.
 The WEB guide and dashboard were checked. All 13 reports remained
 New without replies. No upload or issue was submitted. Balance
 remained 43 credits.
+
+### Proportional grasp tolerances
+
+When both fixture tolerances can change, use
+[`--size-layout-grasp-scale`](../../core/assembly/README.md#proportional-translation-and-rotation-tolerances).
+The 80 mm cube and 4 mm gap remain unchanged. The design choice here
+is to preserve the requested ratio of position and angular allowances.
+An independent scalar root solve for the nominal 1 mm surplus agreed
+with the guarded scale to within 1e-9 for all five requests, including
+the cap at unity. Values below are rounded for comparison.
+
+| Requested translation (mm) | Requested rotation (mrad) | Supported fraction |
+| ---: | ---: | ---: |
+| 0.5 | 15 | 0.649677 |
+| 0.5 | 10 | 0.838351 |
+| 0.3 | 10 | 1.000000 |
+| 1.1 | 0 | 0.909091 |
+| 0 | 15 | 0.962259 |
+
+For the first row, 0.649 gives 0.3245 mm and 9.735 mrad. All 36
+moves satisfied the rigid clearance bound at that setting. At 0.650
+all 36 were inconclusive. These are geometric allowances for the
+modeled pair. Gripper compliance and repeatability require measurement.
+
+WEB job 400 [center and scale controls](pai-2-compression.md#center-and-scale-controls-for-the-half-turn)
+retained 480 of 639 paired half-turn exceedances after inverse fitting.
+The next question is whether angular registration explains the residual.
+The WEB guide and dashboard were checked. All 13 issues were New
+without replies and the balance was 43 credits. No submission was made.

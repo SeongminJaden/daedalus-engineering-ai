@@ -6935,3 +6935,27 @@ result is `fixed_rotation_exceeds_budget`. Read
 signed headroom and replay. Both sizing flags can be used together.
 Each calculation holds the other **original** tolerance fixed. To test
 a new pair of tolerances, enter them together in the forward command.
+
+#### Proportional translation and rotation tolerances
+
+When the fixture design permits reducing both tolerances in the same
+proportion, use
+`--layout-grasp-uncertainty workpiece .0005 .015 --size-layout-grasp-scale`
+in the preceding 4 mm clearance study. For scale `s`, center
+translation contributes `s × 0.5 mm` and rotation contributes a
+corner displacement of `2r sin(s × 0.015 / 2)`, where the cube's
+corner radius `r` is 69.282032 mm. The solver evaluates the angular
+chord at each trial scale and replays the resulting pair of tolerances
+through the guarded clearance calculation.
+
+For the 200-interval extended-to-folded segment the largest supported
+scale is **0.649677018223777**. The workpiece-to-flange pair governs.
+Replaying `--layout-grasp-uncertainty workpiece .0003248385091118885 .009745155273356655`
+gives a 4.000000 mm lower bound. Specifying a scale of 0.64 instead
+would allow 0.32 mm center translation and 9.6 mrad rotation, with
+about 15 µm of modeled clearance above the requirement.
+
+Each attachment receives its own scale in `grasp_scale_sizing` across
+all its requested pairs and segments. Stock selection uses the original
+input tolerances. A missing segment leaves the scale unassessed. A
+clearance failure at zero grasp error prevents a supported scale.

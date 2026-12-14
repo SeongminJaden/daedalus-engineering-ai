@@ -2271,7 +2271,7 @@ def test_constructed_grasp_shortfall_replays_feasible_points_and_admitted_errors
     def screen(angle,shift=.0005):
         return sampled_self_interference(arm,layout,[("a","b",1)],[("attachment:piece","tool_flange")],
             attachment_boxes=boxes,tracking_errors=[.001]*6,grasp_uncertainties={"piece":(shift,angle)},minimum_distance_m=.004,
-            size_grasp_rotation=True,size_grasp_translation=True)
+            size_grasp_rotation=True,size_grasp_translation=True,size_grasp_scale=True)
     unresolved=screen(.0075)["grasp_separation"]
     assert unresolved["status"]=="inconclusive" and unresolved["grasp_shortfall_witness"] is None
     result=screen(.015)
@@ -2308,6 +2308,17 @@ def test_constructed_grasp_shortfall_replays_feasible_points_and_admitted_errors
     assert screen(.01,math.nextafter(cap,math.inf))["grasp_separation"]["status"]!="bounded_clear"
     assert screen(0.,0.)["grasp_translation_sizing"]["piece"]["status"]=="full_request"
 
+    joint=result["grasp_scale_sizing"]["piece"]
+    scale=joint["maximum_scale"]
+    assert joint["status"]=="limited" and 0<scale<1
+    assert (joint["supported_translation_m"],joint["supported_rotation_rad"])==(.0005*scale,.015*scale)
+    loss=.0005*scale+2*.04*math.sqrt(3)*math.sin(.015*scale/2)
+    assert .005-loss==pytest.approx(.004,abs=1e-12)
+    assert screen(.015*scale,.0005*scale)["grasp_separation"]["status"]=="bounded_clear"
+    over=math.nextafter(scale,math.inf)
+    assert screen(.015*over,.0005*over)["grasp_separation"]["status"]!="bounded_clear"
+    assert screen(0.,0.)["grasp_scale_sizing"]["piece"]["maximum_scale"]==1.
+
 
 def test_inverse_grasp_rotation_uses_all_and_only_attachment_cases():
     from projects.manipulator.stock_interference import _size_grasp_tolerance
@@ -2327,3 +2338,7 @@ def test_inverse_grasp_rotation_uses_all_and_only_attachment_cases():
     assert _size_grasp_tolerance(limits,[],.004,missing,{})["piece"]["status"]=="unassessed"
     stalled=_size_grasp_tolerance({"piece":(0.,0.)},rows[:1],.002,[],{})["piece"]
     assert stalled["maximum_rotation_rad"]==0. and stalled["status"]=="full_request"
+
+    scaled=_size_grasp_tolerance(limits,rows,.004,[],{},dimension="scale")
+    assert scaled["piece"]["maximum_scale"] is None and scaled["probe"]["maximum_scale"]>0
+    assert _size_grasp_tolerance(limits,[],.004,missing,{},dimension="scale")["probe"]["status"]=="unassessed"

@@ -627,3 +627,32 @@ def test_half_turn_changes_load_when_only_roller_ten_uses_web_geometry():
     assert middle(7.1875, "decoded") == pytest.approx(.324179057)
     assert middle(187.1875, "source") == pytest.approx(.320188112)
     assert middle(187.1875, "decoded") == pytest.approx(.644967324)
+
+
+def test_half_turn_controls_separate_known_shift_and_scale():
+    from scripts.isolate_half_turn import controls
+
+    source = np.array([[-2., -1.], [2., -1.], [0., 3.]])
+    shift = np.array([.1, -.2])
+    fit, variants = controls(source, 1.03*source + shift)
+    assert fit["scale"] == pytest.approx(1.03)
+    assert variants["shift_only"] == pytest.approx(source + shift)
+    assert variants["scale_only"] == pytest.approx(1.03*source)
+    assert variants["fitted"] == pytest.approx(variants["web"])
+    assert variants["recentered"] == pytest.approx(1.03*source)
+    assert variants["residual"] == pytest.approx(source)
+
+
+def test_half_turn_counts_paired_failures_not_only_totals(monkeypatch):
+    from scripts import isolate_half_turn as turn
+
+    def mock_samples(lanes, axes, degrees, offsets, travel, rates):
+        return [dict(share=x, offsets_deg=[i]*3, stiffness_ratios=[1.]*3)
+                for i, x in enumerate(lanes[1])]
+
+    monkeypatch.setattr(turn, "samples", mock_samples)
+    study = dict(trials=[dict(center=6, travel_mm=.8)], offsets_deg=[], rates=[])
+    result = turn.replay([None, [0., 0.], None], dict(web=[.5, 0.], residual=[0., .5]),
+                         None, 0., study, .21)
+    assert result["web"]["exceeded"] == result["residual"]["exceeded"] == 1
+    assert result["residual"]["also_failed_web"] == 0
