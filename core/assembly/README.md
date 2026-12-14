@@ -5882,3 +5882,24 @@ The illustrative boxes overlap near the grasp. They are independent
 outer bounds for a plane test. They do not define mating surfaces or
 establish grasp feasibility. Use measured tool and part dimensions
 for a specific assembly.
+
+#### Shorten a stroke to maintain floor clearance
+
+Repeat the −0.27 rad, nine-start example with the tool and workpiece
+boxes, and include all four distal outer envelopes. Use
+`--tip-floor-height-m 0 --size-floor-travel --floor-clearance-m .005`.
+The target is 5 mm above world Y = 0. Under
+`candidate.floor_limited_travel`, the admissible signed prefix is
+**−0.18975257420326339 rad**. At the primary start the workpiece corner
+(120, 0, 60) mm in the tool frame reaches 5 mm height at elbow angle
+−1.1897525742 rad. The next longer representable prefix fails in the
+model. Rounding inward to −0.1897 rad retains a
+small additional numerical margin.
+
+Every trial prefix checks joint travel and the continuous minimum over
+the tip and all selected corners from every start. A later recovery
+above the floor cannot restore a prefix that already intersects it.
+An initially invalid configuration has no admissible prefix, including
+zero. A full passing request is returned unchanged. Angular resolution
+here is numerical. Clearance uncertainty, unmodeled geometry and
+compliance must be accounted for separately.

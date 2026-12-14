@@ -459,6 +459,33 @@ assumed stiffness. They do not estimate operating time or failure rates.
 Run `python -m scripts.measure_platen_phase` with the archived job 400
 assets. [Input hashes, grid counts and peak reactions](workcell-web-400-platen-phase.json).
 
+#### Which roller profiles reproduce the high central load?
+
+We evaluated all eight combinations of source and WEB roller profiles
+at the same 720 angles. Only the indicated profiles came from the
+decoded mesh. The remaining profiles came from the source. The axes,
+platen placement, spring law and angular grid stayed fixed. These are
+offline substitutions within job 400.
+
+| WEB profiles | Angles with over half the load on roller 20 | Of those, angles shared with the complete WEB case |
+| --- | ---: | ---: |
+| None | 0 | 0 |
+| 19 | 0 | 0 |
+| 20 | 208 | 157 |
+| 21 | 0 | 0 |
+| 19 and 20 | 177 | 157 |
+| 19 and 21 | 0 | 0 |
+| 20 and 21 | 178 | 158 |
+| All three | 160 | 160 |
+
+Every combination that retained the source center profile stayed below
+half load on roller 20 throughout the sampled grid. Replacing only the
+center reproduced 157 of the 160 WEB crossings and introduced 51 others.
+The outer profiles therefore affect which angles cross the threshold.
+After a relevant service update, compare the center profile first and
+replay the complete triplet before judging recovery. The preceding
+command writes these results under `profile_controls`.
+
 #### Placement sensitivity with compliant supports
 
 At W/k = 0.5 mm we translated the platen and its centered vertical load

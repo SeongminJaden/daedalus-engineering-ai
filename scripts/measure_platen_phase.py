@@ -29,20 +29,38 @@ def summarize(shares):
                 middle_peak_deg=peak*360/len(shares), shares_at_middle_peak=shares[peak].tolist())
 
 
+def mixed_profiles(ids, source, decoded, ids_from_web):
+    return [web if roller in ids_from_web else original
+            for roller, original, web in zip(ids, source, decoded, strict=True)]
+
+
 def measure(directory, data):
     prior = json.loads((data / "workcell-web-400-platen-compliance.json").read_text())
     axes = np.array(json.loads((data / "workcell-web-400-roller-width.json").read_text())["axes_xy_m"])
     ids = prior["rollers"]
     centers = (axes[ids] - axes[20])*1000
     result = dict(job=400, rollers=ids, full_load_travel_mm=.5, width_m=.3)
+    profiles_by_asset = {}
     for key, name in (("source", "workcell.glb"), ("decoded", "decoded.glb")):
         path = directory / name
         digest = hashlib.sha256(path.read_bytes()).hexdigest()
         if digest != prior[key]["sha256"]:
             raise ValueError(f"Digest mismatch for {name}")
         profiles = [lane for i, lane in enumerate(roller_profiles(path, axes, result["width_m"])) if i in ids]
+        profiles_by_asset[key] = profiles
         shares = sweep(profiles, centers, result["full_load_travel_mm"], 720)
         result[key] = dict(sha256=digest, half_degree=summarize(shares), one_degree=summarize(shares[::2]))
+        if key == "decoded":
+            web_majority = shares[:, 1] > .5
+    # Complete the three-roller factorial with all six mixed profile sets.
+    result["profile_controls"] = {}
+    source, decoded = profiles_by_asset["source"], profiles_by_asset["decoded"]
+    for ids_from_web in ((19,), (20,), (21,), (19, 20), (19, 21), (20, 21)):
+        mixed = mixed_profiles(ids, source, decoded, ids_from_web)
+        shares = sweep(mixed, centers, result["full_load_travel_mm"], 720)
+        label = "web_" + "_".join(map(str, ids_from_web))
+        overlap = np.count_nonzero(web_majority & (shares[:, 1] > .5))
+        result["profile_controls"][label] = dict(**summarize(shares), shared_majority_angles=int(overlap))
     return result
 
 

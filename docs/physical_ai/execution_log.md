@@ -8854,3 +8854,26 @@ found a median WEB center share of 31.20% and a peak of 91.88%.
 The earlier high-load example describes a specific orientation.
 The refreshed dashboard showed 13 New reports without replies and
 43 credits. No new job was submitted.
+
+### 2026-12-14 · Floor clearance and roller profile substitution
+
+The [floor travel calculation](../../core/assembly/README.md#shorten-a-stroke-to-maintain-floor-clearance)
+shortens a requested −0.27 rad stroke across nine starts, four link
+boxes, the tool origin and two illustrative attachment boxes. The
+primary workpiece corner governs all three cases.
+
+| Required height above Y = 0 | Limiting travel (rad, approximate) |
+| ---: | ---: |
+| 0 mm | −0.200808 |
+| 5 mm | −0.189753 |
+| 10 mm | −0.178761 |
+
+An independent root solve on the projected workpiece half extents
+matched each unrounded result within 1e-12 rad. Rounded table entries
+can exceed the bound. These checks exclude deflection and tracking error.
+
+The [eight roller profile combinations](pai-2-compression.md#which-roller-profiles-reproduce-the-high-central-load)
+isolated the center profile as necessary for a majority load in this
+sampled model. Substituting only roller 20 reproduced 157 of 160 WEB
+angles and added 51 crossings. The dashboard still showed 13 New
+reports without replies and 43 credits. No new service job was run.

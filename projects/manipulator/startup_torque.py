@@ -454,6 +454,49 @@ def _stroke_tip_height(arm, axis, poses, travel_check, floor_m):
     return result
 
 
+def _floor_limited_prefix(arm, axis, poses, travel, links, attachments, floor, clearance):
+    threshold = floor+clearance
+    joint = arm.actuated_joints()[axis]
+    def sweep(delta):
+        angular = _joint_travel_check(joint,axis,poses,delta)
+        if not angular["passes"]:
+            name = angular["failed_poses"][0]
+            return False, dict(criterion="joint_travel",pose=name,**angular["poses"][name])
+        tip = _stroke_tip_height(arm,axis,poses,angular,threshold)
+        minima = [dict(criterion="tool_tip",**tip["lowest_valid_stroke"])]
+        if links:
+            link = _stroke_envelope_height(arm,axis,poses,angular,links,threshold)
+            minima.append(dict(criterion="link_envelope",**link["lowest_valid_stroke"]))
+        if attachments:
+            box = _sweep_boxes(arm,axis,poses,angular,attachments,set(attachments),threshold,attached=True)
+            minima.append(dict(criterion="attachment",**box["lowest_valid_stroke"]))
+        witness = min(minima,key=lambda row:row["minimum_height_m"])
+        return witness["passes"],witness
+    record = dict(requested_travel_rad=travel,floor_height_m=floor,clearance_m=clearance,
+                  required_height_m=threshold,links=list(links or ()),attachments=list(attachments or ()))
+    ok, start = sweep(0.)
+    if not ok:
+        return dict(record,status="invalid_start",feasible=False,maximum_signed_prefix_rad=None,limiting_witness=start)
+    ok, end = sweep(travel)
+    if ok:
+        return dict(record,status="full_request",feasible=True,maximum_signed_prefix_rad=travel,minimum_witness=end)
+    # Positive finite binary64 bit patterns are ordered by magnitude. Split their
+    # indices so failed and passing bounds become adjacent in at most 63 sweeps.
+    lo,hi = 0,int(np.float64(abs(travel)).view(np.uint64))
+    best, failure = start,end
+    def signed(bits):
+        return math.copysign(np.uint64(bits).view(np.float64),travel)
+    while hi-lo > 1:
+        mid = (lo+hi)//2
+        passes, evidence = sweep(signed(mid))
+        if passes:
+            lo,best = mid,evidence
+        else:
+            hi,failure = mid,evidence
+    return dict(record,status="limited",feasible=True,maximum_signed_prefix_rad=signed(lo),
+                first_rejected_prefix_rad=signed(hi),minimum_witness=best,limiting_witness=failure)
+
+
 def _rest_to_rest(travel, speeds, accelerations):
     result = dict(travel_rad=travel, feasible=False, minimum_time_s=None)
     low,high = speeds["minimum_rad_s"],speeds["maximum_rad_s"]
@@ -691,7 +734,7 @@ def _common_probe_length(option):
 
 
 def startup_torque(pose_rad, joint, acceleration_rad_s2, *, payload_kg=0., payload_com_m=(0.,0.,0.), tool_mass_kg=0., tool_com_m=(0.,0.,0.), ratio=None, section_overrides=None, limits_nm=None,
-                   acceleration_range_rad_s2=None, rating_reserve=0., motor_ratios=None, rotor_inertia_kg_m2=None, shaft_curve=None, shaft_braking_curve=None, braking_power_limit_w=None, travel_rad=None, tip_floor_height_m=None, stroke_envelope_links=None, attachment_boxes=None,
+                   acceleration_range_rad_s2=None, rating_reserve=0., motor_ratios=None, rotor_inertia_kg_m2=None, shaft_curve=None, shaft_braking_curve=None, braking_power_limit_w=None, travel_rad=None, tip_floor_height_m=None, stroke_envelope_links=None, attachment_boxes=None, size_floor_travel=False, floor_clearance_m=0.,
                    motor_rating_nm=None, motor_speed_check_rad_s=None, transmission=None, running_point=None, output_speed_rad_s=None, speed_range_rad_s=None, additional_poses=None, interior_samples=0, gravity_structure=False,
                    forearm_stress_limit_pa=None, tool_bending_limit_m=None, forearm_walls_m=None, forearm_wall_deviations_m=None, export_selected_directory=None, tcp_bending_limit=None, probe_length_limit=None):
     for label, limit in (("Forearm stress", forearm_stress_limit_pa), ("Tool bending", tool_bending_limit_m)):
@@ -774,6 +817,10 @@ def startup_torque(pose_rad, joint, acceleration_rad_s2, *, payload_kg=0., paylo
                 or any(not math.isfinite(v) or v < 1 for v in motor_ratios) or len(set(motor_ratios)) != len(motor_ratios)
                 or rotor_inertia_kg_m2 is None or not math.isfinite(rotor_inertia_kg_m2) or rotor_inertia_kg_m2 < 0):
             raise ValueError("Motor ratio screening needs a signed acceleration range, finite nonnegative rotor inertia and one or more distinct ratios >= 1")
+    if not math.isfinite(floor_clearance_m) or floor_clearance_m < 0 or (floor_clearance_m and not size_floor_travel):
+        raise ValueError("Floor travel sizing needs a finite nonnegative clearance")
+    if size_floor_travel and (tip_floor_height_m is None or travel_rad is None or not math.isfinite(tip_floor_height_m+floor_clearance_m)):
+        raise ValueError("Floor travel sizing needs signed travel and a finite floor plus clearance")
     if attachment_boxes is not None:
         if travel_rad is None or not attachment_boxes:
             raise ValueError("Attachment boxes require signed travel and at least one named box")
@@ -951,6 +998,10 @@ def startup_torque(pose_rad, joint, acceleration_rad_s2, *, payload_kg=0., paylo
     def evaluate_design(design):
         acceleration_rows = [] if poses is not None else None
         result = evaluate(design, q, acceleration_rows)
+        if size_floor_travel:
+            result["floor_limited_travel"] = _floor_limited_prefix(
+                design,axis,poses,travel_rad,stroke_envelope_links,attachment_corners if attachment_boxes else {},
+                tip_floor_height_m,floor_clearance_m)
         if stroke_envelope_links is not None:
             result["link_envelope_height_check"] = _stroke_envelope_height(design,axis,poses,travel_check,stroke_envelope_links,tip_floor_height_m)
         if poses is not None:
@@ -1122,6 +1173,8 @@ if __name__ == "__main__":
                         help="Repeat in increasing speed order for a symmetric nonincreasing shaft torque curve")
     parser.add_argument("--shaft-braking-curve-point", type=float, nargs=2, action="append", metavar=("ABS_RAD_S","AVAILABLE_NM"),
                         help="Optional curve for negative motor shaft power; standstill uses the primary curve")
+    parser.add_argument("--size-floor-travel",action="store_true",help="Find the largest requested signed stroke prefix clearing the floor at all starts")
+    parser.add_argument("--floor-clearance-m",type=float,default=0.,help="Extra clearance above the floor for stroke prefix sizing")
     parser.add_argument("--attachment-box",action="append",nargs=7,metavar=("NAME","CX","CY","CZ","SX","SY","SZ"),
                         help="Rigid tool-local box: name, center and full side lengths in metres; repeat per attachment")
     parser.add_argument("--stroke-envelope-link", action="append",help="Also check this link outer box during travel; repeat for additional links")
@@ -1148,7 +1201,7 @@ if __name__ == "__main__":
                          additional_poses=load_waypoints(args.additional_poses) if args.additional_poses else None, interior_samples=args.interior_samples, gravity_structure=args.gravity_structure,
                          forearm_stress_limit_pa=args.forearm_stress_limit_pa, tool_bending_limit_m=args.tool_bending_limit_m, forearm_walls_m=args.forearm_walls_m, forearm_wall_deviations_m=args.forearm_wall_deviation_m, export_selected_directory=args.export_selected, tcp_bending_limit=args.tcp_bending_limit, probe_length_limit=args.probe_length_limit,
                          acceleration_range_rad_s2=args.size_acceleration_range, rating_reserve=args.rating_reserve,
-                         motor_ratios=args.motor_ratios, rotor_inertia_kg_m2=args.rotor_inertia_kg_m2, shaft_curve=args.shaft_curve_point, shaft_braking_curve=args.shaft_braking_curve_point, braking_power_limit_w=args.shaft_braking_power_limit_w, travel_rad=args.travel_rad, tip_floor_height_m=args.tip_floor_height_m, stroke_envelope_links=args.stroke_envelope_link, attachment_boxes=args.attachment_box,
+                         motor_ratios=args.motor_ratios, rotor_inertia_kg_m2=args.rotor_inertia_kg_m2, shaft_curve=args.shaft_curve_point, shaft_braking_curve=args.shaft_braking_curve_point, braking_power_limit_w=args.shaft_braking_power_limit_w, travel_rad=args.travel_rad, tip_floor_height_m=args.tip_floor_height_m, stroke_envelope_links=args.stroke_envelope_link, attachment_boxes=args.attachment_box, size_floor_travel=args.size_floor_travel, floor_clearance_m=args.floor_clearance_m,
                          motor_rating_nm=args.motor_rating_nm, motor_speed_check_rad_s=args.motor_speed_check_rad_s, transmission=args.startup_transmission, running_point=args.running_point, output_speed_rad_s=args.output_speed_rad_s, speed_range_rad_s=args.size_speed_range, limits_nm=args.limits_nm, section_overrides=_parse_sections(args.compare_section)),
                          indent=2, allow_nan=False))
     except (OSError, ValueError, OverflowError) as exc:

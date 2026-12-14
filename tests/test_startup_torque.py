@@ -1260,3 +1260,40 @@ def test_attachment_box_validation_and_invalid_stroke():
     corners,_=_attachment_geometry([box])
     report=_sweep_boxes(arm,2,poses,travel,corners,set(corners),0.,attached=True)
     assert not report["all_strokes_pass"] and report["lowest_valid_stroke"] is None
+
+
+def test_floor_prefix_joint_limit_and_recovered_endpoint():
+    import math
+    from projects.manipulator.startup_torque import _floor_limited_prefix
+    arm=build_arm()
+    q={"folded":[0,.7,-1.4,0,.7,0]}
+    def size(travel,floor):
+        return _floor_limited_prefix(arm,2,q,travel,[],{},floor,0.)
+    # Full-stroke end height is -0.0851 m, but crosses -0.10 m first.
+    floor=size(-1.5,-.1)
+    assert floor["status"]=="limited" and -1.14474 < floor["maximum_signed_prefix_rad"] < 0
+    assert floor["limiting_witness"]["criterion"]=="tool_tip"
+    assert size(-.1,-.1)["status"]=="full_request"
+    invalid=size(-.1,.2)
+    assert invalid["status"]=="invalid_start" and invalid["maximum_signed_prefix_rad"] is None
+    joint=size(-2.,-10.)
+    assert joint["limiting_witness"]["criterion"]=="joint_travel"
+    assert math.nextafter(joint["maximum_signed_prefix_rad"],-math.inf)==joint["first_rejected_prefix_rad"]
+
+
+def test_floor_prefix_combines_all_named_geometry_and_clearance():
+    import math
+    kwargs=dict(payload_kg=20.6,payload_com_m=(.08,.04,.02),tool_mass_kg=.5,tool_com_m=(.051,0,0),
+        section_overrides={"forearm":Section(.076,.043,.0036)},acceleration_range_rad_s2=(-4,4),speed_range_rad_s=(-2,1),
+        rating_reserve=1/11,limits_nm=[10,190,135,15,69,15],additional_poses={"extended":[0]*6,"folded":[0,.7,-1.4,0,.7,0]},
+        interior_samples=3,motor_ratios=[49],rotor_inertia_kg_m2=.0005,braking_power_limit_w=205.5,travel_rad=-.27,
+        tip_floor_height_m=0.,stroke_envelope_links=["forearm","wrist_roll_body","wrist_pitch_body","tool_flange"],
+        attachment_boxes=[("tool",.051,0,0,.102,.04,.04),("workpiece",.08,.04,.02,.08,.08,.08)])
+    r=startup_torque([0,.5,-1,.2,.5,.3],"j3_elbow",4.,size_floor_travel=True,floor_clearance_m=.005,**kwargs)
+    prefix=r["candidate"]["floor_limited_travel"]
+    ok,fail=prefix["maximum_signed_prefix_rad"],prefix["first_rejected_prefix_rad"]
+    assert ok==pytest.approx(-.18975257420326) and math.nextafter(ok,-math.inf)==fail
+    assert prefix["minimum_witness"]["attachment"]=="workpiece"
+    for delta,passes in ((ok,True),(fail,False)):
+        replay=startup_torque([0,.5,-1,.2,.5,.3],"j3_elbow",4.,**(kwargs|{"tip_floor_height_m":.005,"travel_rad":delta}))
+        assert replay["attachment_height_check"]["all_strokes_pass"] is passes

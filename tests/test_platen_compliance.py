@@ -91,3 +91,15 @@ def test_phase_sweep_carries_a_high_point_between_quadrants():
     assert result["middle_peak_deg"] == 90.
     assert result["middle_above_half"] == 1
     assert result["all_above_two_percent"] == 2
+
+
+def test_profile_control_uses_roller_ids_and_preserves_the_other_two():
+    from scripts.measure_platen_phase import mixed_profiles
+
+    ids = [19, 20, 21]
+    source = ["a", "b", "c"]
+    web = ["A", "B", "C"]
+    assert mixed_profiles(ids, source, web, (20,)) == ["a", "B", "c"]
+    assert mixed_profiles(ids, source, web, (19, 21)) == ["A", "b", "C"]
+    with pytest.raises(ValueError):
+        mixed_profiles(ids, source, web[:2], (19,))

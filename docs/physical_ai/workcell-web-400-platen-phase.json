@@ -60,5 +60,85 @@
         0.04287822172253897
       ]
     }
+  },
+  "profile_controls": {
+    "web_19": {
+      "samples": 720,
+      "all_above_two_percent": 720,
+      "middle_above_half": 0,
+      "middle_median": 0.3215513800767269,
+      "middle_peak_deg": 234.5,
+      "shares_at_middle_peak": [
+        0.33448115141005275,
+        0.3722308101377365,
+        0.29328803845222495
+      ],
+      "shared_majority_angles": 0
+    },
+    "web_20": {
+      "samples": 720,
+      "all_above_two_percent": 720,
+      "middle_above_half": 208,
+      "middle_median": 0.37005242328393706,
+      "middle_peak_deg": 232.5,
+      "shares_at_middle_peak": [
+        0.047863355877979075,
+        0.9072233928431856,
+        0.04491325127882817
+      ],
+      "shared_majority_angles": 157
+    },
+    "web_21": {
+      "samples": 720,
+      "all_above_two_percent": 720,
+      "middle_above_half": 0,
+      "middle_median": 0.32431935063805994,
+      "middle_peak_deg": 49.5,
+      "shares_at_middle_peak": [
+        0.2962191754230048,
+        0.3736765809926297,
+        0.3301042435843584
+      ],
+      "shared_majority_angles": 0
+    },
+    "web_19_20": {
+      "samples": 720,
+      "all_above_two_percent": 720,
+      "middle_above_half": 177,
+      "middle_median": 0.3504706173386509,
+      "middle_peak_deg": 232.5,
+      "shares_at_middle_peak": [
+        0.05237909477276048,
+        0.8985669340636591,
+        0.04905397116357335
+      ],
+      "shared_majority_angles": 157
+    },
+    "web_19_21": {
+      "samples": 720,
+      "all_above_two_percent": 668,
+      "middle_above_half": 0,
+      "middle_median": 0.2637865292044701,
+      "middle_peak_deg": 205.0,
+      "shares_at_middle_peak": [
+        0.3193198115206499,
+        0.394026043774403,
+        0.2866541447049329
+      ],
+      "shared_majority_angles": 0
+    },
+    "web_20_21": {
+      "samples": 720,
+      "all_above_two_percent": 720,
+      "middle_above_half": 178,
+      "middle_median": 0.35664579697797905,
+      "middle_peak_deg": 233.0,
+      "shares_at_middle_peak": [
+        0.0499181188970752,
+        0.8993908091552925,
+        0.05069107194763944
+      ],
+      "shared_majority_angles": 158
+    }
   }
 }
