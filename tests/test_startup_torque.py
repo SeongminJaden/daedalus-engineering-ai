@@ -1851,5 +1851,27 @@ def test_startup_outer_profile_comparison_reruns_actual_forearm_floor_geometry()
         return row["geometry"]["minimum_recovered_clearance"]["height_m"]
     assert height(light)-height(tall)==pytest.approx(.010)
     assert light["evaluated_walls_m"]==pytest.approx([.0038,.004,.0042])
+    # The same stock qualifies at both endpoints, yet drops below the
+    # plane between them. A two-interval grid adds the offending midpoint.
+    qa=[0.,-2.,0.,0.,0.,0.]
+    qb=[0.,-1.,0.,0.,0.,0.]
+    def between(end,count):
+        result=compare_startup_profiles(qa,"j3_elbow",1.,layout_profiles_m=options[:1],
+            layout_clearance_segments=[("primary",end,count)],
+            **(kwargs|{"additional_poses":{"home":qb},"tip_floor_height_m":-.425}))
+        return result["comparisons"][0]
+    endpoints=between("home",1)
+    assert endpoints["status"]=="selected"
+    midpoint=between("home",2)
+    assert midpoint["status"]=="no_match"
+    candidate=midpoint["candidates"][0]
+    assert candidate["geometry"]["status"]=="feasible"
+    assert candidate["rejection_reasons"]==[dict(check="sampled_inter_pose_floor",status="sampled_violation")]
+    segment,=candidate["geometry"]["inter_pose_floor"]["segments"]
+    assert segment["minimum"]["fraction"]==.5 and segment["minimum"]["headroom_m"]<0
+    missing=between("unknown",2)["candidates"][0]["geometry"]["inter_pose_floor"]
+    assert missing["status"]=="unassessed" and missing["segments"][0]["unavailable_poses"]==["unknown"]
+    with pytest.raises(ValueError,match="positive integer"):
+        between("home",0)
     with pytest.raises(ValueError,match="distinct nominal"):
         compare_startup_profiles([0.]*6,"j3_elbow",1.,layout_profiles_m=options+options,**kwargs)

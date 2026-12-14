@@ -9341,3 +9341,36 @@ found five of 24 previously missed center majorities. The three-angle
 control detected eight WEB cases and zero source cases out of 27.
 All 13 reports remained New without replies and 43 credits remained.
 No service job or issue was submitted.
+
+### Floor clearance between recovered poses
+
+On 2026-12-14 we ran the [segment check](../../core/assembly/README.md#check-floor-clearance-between-recovered-poses)
+on the extended 86 × 48 × 4.5 mm candidate. The tool flange is 26.030 mm
+above the floor at extension and 13.105 mm at the folded endpoint.
+The minimum on the 200-interval grid is 9.570 mm at fraction 0.69.
+The required height is 5 mm.
+
+An independent check paired all nine recovered poses in 36 joint-linear
+moves with 201 samples each. At each sample, we projected each box
+center onto world Y and subtracted the sum of the projected half-extents.
+We included the forearm, both wrist bodies, flange, tool, workpiece and
+tool tip. The smallest sampled height across all moves was 6.734 mm.
+
+For this rigid revolute chain we also bounded the error between samples
+offline. For a fixed corner, the absolute second derivative of height
+with respect to normalized progress is bounded by B times the square
+of the sum of absolute joint changes in radians. Each translated vector
+is multiplied by a product of rotations. Differentiating twice gives
+the squared sum bound by the triangle inequality. B is the sum of the
+joint translation lengths after the base (0.6735 m) plus an upper bound
+on the local corner radius including tool offset (0.200087 m).
+Subtracting this curvature bound divided by 8 × 200² from each segment's
+sample minimum gives a lower bound above 6.714 mm across the 36 moves.
+The CLI reports samples only. The estimate excludes loaded deflection,
+joint tracking error, self-contact and unmodeled hardware.
+
+WEB job 400 [fixed bias study](pai-2-compression.md#fixed-angular-bias-in-the-three-command-replay)
+identified an eight-command plan that retained all eight observed WEB
+triplets across five selection biases and four held-out biases. No
+source triplet crossed 50%. All 13 reports remained New without replies,
+with 43 credits. No new job or report was submitted.

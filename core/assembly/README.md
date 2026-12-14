@@ -6461,3 +6461,28 @@ length change. Each candidate includes the actual thicknesses, endpoint
 geometry status, clearance witness and existing mass, torque, stress
 and bending checks. `selected` identifies the lightest passing stock
 within that group. The Python entry point is `compare_startup_profiles`.
+
+#### Check floor clearance between recovered poses
+
+Append `--layout-clearance-segment extended folded 200` to the outer
+profile comparison. The solver takes the two accepted endpoint IK
+solutions for each profile, layout and length. It linearly interpolates
+their six signed joint coordinates and evaluates forward kinematics at
+201 points including both endpoints. At each point it checks the tool
+tip, each selected link's outer-box corners, and all attachment corners
+against the same floor height and margin used for endpoint recovery.
+
+For the 86 × 48 × 4.5 mm forearm, 4 mm longer and mounted 36 mm higher,
+the lowest sampled point is a tool flange corner at sample 138/200.
+Its world height is 9.57022 mm, leaving 4.57022 mm above the required
+5 mm. The candidate remains selected. The original-length design has
+no accepted extended endpoint; this segment is unassessed.
+
+Read `geometry.inter_pose_floor.segments` on a candidate for the minimum,
+fraction, joint angles, body and local corner. Repeat the option to
+specify another segment. The existing 256-pose study budget applies to
+the sum of the requested segment sample counts. A sampled violation
+or unavailable endpoint prevents selection when this check is requested.
+`sampled_clear` applies to the evaluated grid. Clearance at unsampled
+configurations and behavior under loaded elastic deflection require
+separate analysis.

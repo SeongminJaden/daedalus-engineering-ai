@@ -14,7 +14,7 @@ from core.materials import get_material
 from physics.dynamics.actuator import DriveDemand, motor_speed_rad_s, motor_torque_nm, reflected_inertia_kg_m2
 from physics.dynamics.equations import coriolis_matrix, mass_matrix
 from .arm import Section, build_arm, starting_sections
-from .payload import _assess_wall_endpoints, _wall_deviations, _parse_sections, _sample_poses, _section_changes, load_waypoints
+from .payload import MAX_POSES, _assess_wall_endpoints, _wall_deviations, _parse_sections, _sample_poses, _section_changes, load_waypoints
 from .payload_bending import _line_sphere_interval, _tcp_bending_check, beam_response, forearm_stress_check
 from .wall_sizing import minimum_holding_rating
 from .startup_stress import forearm_startup_stress, startup_tcp_bending
@@ -898,18 +898,24 @@ def _load_json_mapping(path):
     return data
 
 
+def _changed_forearm_length(arm,delta):
+    candidate = arm.model_copy(deep=True)
+    candidate.link("forearm").length_m += delta
+    wrist = candidate.joint("j4_wrist_roll")
+    origin = wrist.origin_transform().copy()
+    origin[0,3] += delta
+    wrist.origin = origin.tolist()
+    return candidate
+
+
 def _forearm_length_candidates(arm,axis,poses,travel_check,lift,baseline,deltas,floor_ik=None):
     targets = {name:row["target_world_m"] for name,row in baseline["poses"].items() if "target_world_m" in row}
     initial_length = arm.link("forearm").length_m
     options = []
     for delta in sorted(deltas):
-        candidate = arm.model_copy(deep=True)
-        length = initial_length+delta
-        candidate.link("forearm").length_m = length
-        wrist = candidate.joint("j4_wrist_roll")
-        origin = wrist.origin_transform().copy()
-        origin[0,3] += delta
-        wrist.origin = origin.tolist()
+        candidate = _changed_forearm_length(arm,delta)
+        length = candidate.link("forearm").length_m
+        origin = candidate.joint("j4_wrist_roll").origin_transform()
         reach = _mount_lift_reach(candidate,axis,poses,travel_check,lift,original_targets=targets)
         if floor_ik is not None:
             reach.update(floor_ik(candidate,reach))
@@ -1672,13 +1678,22 @@ def startup_torque(pose_rad, joint, acceleration_rad_s2, *, payload_kg=0., paylo
     return report
 
 
-def compare_startup_profiles(pose_rad,joint,acceleration_rad_s2,*,layout_profiles_m,**kwargs):
+def compare_startup_profiles(pose_rad,joint,acceleration_rad_s2,*,layout_profiles_m,layout_clearance_segments=None,**kwargs):
     """Compare outside profiles at independently recovered endpoints for each layout and length."""
     if (not layout_profiles_m or not kwargs.get("layout_startup_torque") or not kwargs.get("attachment_layout_loads")
             or not kwargs.get("floor_aware_endpoint_ik") or kwargs.get("mount_lift_reach_m") is None):
         raise ValueError("Profile selection needs stock options, floor-aware endpoint recovery, mount lift, layout startup torque and explicit loads")
     if kwargs.get("layout_forearm_wall_cases_m") or kwargs.get("forearm_walls_m") or kwargs.get("export_selected_directory"):
         raise ValueError("Specify each wall case in its profile entry. Profile comparison produces a design report.")
+    segments = []
+    for start,end,n in layout_clearance_segments or ():
+        if isinstance(n,str) and n.isdecimal():
+            n = int(n)
+        if type(n) is not int or n<1 or not all(isinstance(p,str) and p.strip() for p in (start,end)) or start==end:
+            raise ValueError("Specify distinct named clearance endpoints and a positive integer interval count")
+        segments.append((start,end,n))
+    if sum(n+1 for _,_,n in segments)>MAX_POSES:
+        raise ValueError(f"Inter-pose clearance supports at most {MAX_POSES} total samples per layout")
     profiles = {}
     for row in layout_profiles_m:
         if len(row)!=5:
@@ -1703,6 +1718,10 @@ def compare_startup_profiles(pose_rad,joint,acceleration_rad_s2,*,layout_profile
         for candidate in report.get("mount_lift_forearm_length_study",{}).get("candidates",[]):
             reaches[candidate["length_change_m"]] = candidate["endpoint_reach"]
         for delta,reach in reaches.items():
+            if segments:
+                from .endpoint_floor_ik import sampled_segment_floor
+                design = _changed_forearm_length(build_arm(starting_sections()|sections),delta)
+                corners = _link_corners(design,links)
             for name in kwargs["attachment_layout_loads"]:
                 layout = reach["attachment_layout_study"][name]
                 selection = layout["static_wall_study"]["startup_stock_selection"]
@@ -1715,10 +1734,20 @@ def compare_startup_profiles(pose_rad,joint,acceleration_rad_s2,*,layout_profile
                 geometry = dict(status=layout["status"],accepted_poses=layout["accepted_poses"],
                                 excluded_poses=layout["excluded_poses"],unknown_poses=layout["unknown_poses"],
                                 minimum_recovered_clearance=minimum)
+                if segments:
+                    attachments,_ = _attachment_geometry(kwargs["attachment_layouts"][name])
+                    geometry["inter_pose_floor"] = sampled_segment_floor(design,layout,segments,corners,attachments,
+                        reach["mount_lift_m"],layout["endpoint_ik"]["required_height_m"])
                 for candidate in selection["candidates"]:
                     t = candidate["nominal_wall_m"]
-                    group["candidates"].append(dict(candidate,outer_height_m=height,outer_width_m=width,
-                        evaluated_walls_m=sorted(set((t,t+walls[t][1],t+walls[t][2]))),geometry=geometry))
+                    row = dict(candidate,outer_height_m=height,outer_width_m=width,
+                               evaluated_walls_m=sorted(set((t,t+walls[t][1],t+walls[t][2]))),geometry=geometry)
+                    if segments and geometry["inter_pose_floor"]["status"]!="sampled_clear":
+                        if row["passes"] is not None:
+                            row["passes"] = False
+                        row["rejection_reasons"] = [*row["rejection_reasons"],
+                            dict(check="sampled_inter_pose_floor",status=geometry["inter_pose_floor"]["status"])]
+                    group["candidates"].append(row)
     for group in groups.values():
         ordered = sorted(group["candidates"],key=lambda r:(r["nominal_forearm_mass_kg"],r["outer_height_m"],
                                                             r["outer_width_m"],r["nominal_wall_m"]))
@@ -1737,6 +1766,8 @@ if __name__ == "__main__":
     parser.add_argument("--forearm-wall-deviation-m", type=float, nargs=3, action="append",
                         metavar=("NOMINAL","MIN_DELTA","MAX_DELTA"),
                         help="Also evaluate a catalog gauge at two signed offsets from nominal in metres; repeat per gauge")
+    parser.add_argument("--layout-clearance-segment",nargs=3,action="append",metavar=("FROM","TO","INTERVALS"),
+                        help="Screen profile candidates at explicit joint-linear samples between accepted endpoint poses")
     parser.add_argument("--layout-profile-m",nargs=5,type=float,action="append",metavar=("HEIGHT","WIDTH","WALL","MIN_DELTA","MAX_DELTA"),
                         help="Compare forearm outer profiles with nominal and deviated walls at independently recovered layout endpoints")
     parser.add_argument("--forearm-walls-m", nargs="+", type=float,
@@ -1811,7 +1842,10 @@ if __name__ == "__main__":
         layouts = _load_json_mapping(args.attachment_layouts)
         layout_loads = _load_json_mapping(args.attachment_layout_loads)
         from functools import partial
-        evaluate = partial(compare_startup_profiles,layout_profiles_m=args.layout_profile_m) if args.layout_profile_m else startup_torque
+        if args.layout_clearance_segment and not args.layout_profile_m:
+            raise ValueError("Inter-pose clearance segments require a layout profile comparison")
+        evaluate = partial(compare_startup_profiles,layout_profiles_m=args.layout_profile_m,
+                           layout_clearance_segments=args.layout_clearance_segment) if args.layout_profile_m else startup_torque
         print(json.dumps(evaluate(args.pose_rad, args.joint, args.acceleration_rad_s2,
                          payload_kg=args.payload_kg, payload_com_m=args.payload_com_m, tool_mass_kg=args.tool_mass_kg, tool_com_m=args.tool_com_m, ratio=args.ratio,
                          additional_poses=load_waypoints(args.additional_poses) if args.additional_poses else None, interior_samples=args.interior_samples, gravity_structure=args.gravity_structure,

@@ -747,6 +747,32 @@ Run `python -m scripts.rescan_roller_stiffness` to regenerate the
 The finer grid covers a local interval. Neither grid bounds continuous
 rotation or establishes a physical load limit.
 
+#### Fixed angular bias in the three-command replay
+
+We added the same angular bias to all commands and rollers in a run.
+The independent phase triplets and the softer center spring remained
+unchanged. At +0.1° the original three commands missed all eight
+triplets that crossed half load on the local grid.
+
+| Common bias | −0.2° | −0.1° | 0° | +0.1° | +0.2° |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| WEB hits among 27 triplets at 157°, 157.5°, 158° | 4 | 8 | 8 | 0 | 0 |
+| WEB hits with eight commands | 8 | 8 | 8 | 8 | 8 |
+| Source hits with either plan | 0 | 0 | 0 | 0 | 0 |
+
+The minimum cover on the 0.1° command grid uses **156.7° through
+158.1° in 0.2° steps**. Each observed triplet must have a hit at every
+listed bias. The witnessing command can change with bias. Candidate
+commands must keep the shifted angle within 155.1° to 159.9°.
+Four additional biases (±0.05° and ±0.15°) excluded from selection
+reproduced the same eight WEB triplets and zero source hits. The other
+19 triplets did not cross half load on the search grid.
+
+Run `python -m scripts.check_roller_angle_bias` for the
+[command list and held-out counts](workcell-web-400-angle-bias.json).
+This tests a fixed angular offset in the static contact model.
+Time-varying errors and continuous rotation remain outside the study.
+
 #### Which roller profiles reproduce the high central load?
 
 We evaluated all eight combinations of source and WEB roller profiles

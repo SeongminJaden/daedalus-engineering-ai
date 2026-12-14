@@ -41,14 +41,53 @@ def _attachment_orientation_bound(target, rotation, corners, threshold, toleranc
     return dict(excludes_orientation_tolerance=excludes,limiting_corner=worst,necessary_angle_witness=angular)
 
 
+def _floor_groups(link_corners,attachment_corners):
+    groups = [("tool_tip","tool",None,[(0.,0.,0.)])]
+    groups.extend(("link",name,name,points) for name,points in link_corners.items())
+    groups.extend(("attachment",name,None,points) for name,points in attachment_corners.items())
+    return [(kind,name,link,np.asarray(points)) for kind,name,link,points in groups]
+
+
+def sampled_segment_floor(arm,layout,segments,link_corners,attachment_corners,lift_m,threshold):
+    """Evaluate a finite joint-linear grid between the accepted endpoint IK solutions."""
+    groups = _floor_groups(link_corners,attachment_corners)
+    up = -gravity_vector(1.)
+    poses = layout["endpoint_ik"]["poses"]
+    accepted = set(layout["accepted_poses"])
+    results = []
+    for start,end,intervals in segments:
+        entry = dict(start=start,end=end,intervals=intervals)
+        unavailable = [name for name in (start,end) if name not in accepted]
+        if unavailable:
+            results.append(dict(entry,status="unassessed",unavailable_poses=unavailable))
+            continue
+        a,b = (np.asarray(poses[name]["solution_angles_rad"]) for name in (start,end))
+        minimum = None
+        for index in range(intervals+1):
+            fraction = index/intervals
+            q = a if index==0 else b if index==intervals else (1-fraction)*a+fraction*b
+            pose = forward_kinematics(arm,q)
+            for kind,name,link,points in groups:
+                frame = pose.link_transforms[link] if link else pose.tool
+                heights = (points@frame[:3,:3].T+frame[:3,3]+lift_m*up)@up
+                i = int(np.argmin(heights))
+                height = float(heights[i])
+                if minimum is None or height<minimum["height_m"]:
+                    minimum = dict(height_m=height,headroom_m=height-threshold,sample=index,fraction=fraction,
+                                   kind=kind,name=name,local_point_m=points[i].tolist(),angles_rad=q.tolist())
+        results.append(dict(entry,status="sampled_clear" if minimum["headroom_m"]>=0 else "sampled_violation",
+                            samples=intervals+1,minimum=minimum))
+    statuses = {row["status"] for row in results}
+    status = "sampled_violation" if "sampled_violation" in statuses else "unassessed" if "unassessed" in statuses else "sampled_clear"
+    return dict(status=status,required_height_m=threshold,segments=results)
+
+
 def floor_aware_endpoints(arm, original, reach, link_corners, attachment_corners, threshold, orientation_tolerance_rad=None):
     joints = arm.actuated_joints()
     bounds = [(joint.lower_limit,joint.upper_limit) for joint in joints]
     up = -gravity_vector(1.)
     lift = up*reach["mount_lift_m"]
-    groups = [("tool_tip","tool",None,[(0.,0.,0.)])]
-    groups.extend(("link",name,name,points) for name,points in link_corners.items())
-    groups.extend(("attachment",name,None,points) for name,points in attachment_corners.items())
+    groups = _floor_groups(link_corners,attachment_corners)
     groups = [(kind,name,link,np.asarray(points),
                [joint.name in supporting_joints(arm,link) if link else True for joint in joints])
               for kind,name,link,points in groups]

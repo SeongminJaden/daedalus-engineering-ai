@@ -367,3 +367,14 @@ def test_center_16_refined_angles_add_five_distinct_majorities():
             rows = samples(profiles, axes, angle, [0., -.5, .5], 1.1, [(1.1, .9, 1.1)])
             seen.update(r["offsets_deg"] for r in rows if r["share"] > .5)
             assert len(seen) == expected
+
+
+def test_bias_plan_allows_different_commands_to_cover_the_same_case():
+    from scripts.check_roller_angle_bias import plan
+
+    # One sharp hit in the middle. Each of three biases needs a different command.
+    hits = np.array([[False], [False], [True], [False], [False]])
+    assert plan(hits, range(100, 105), [-1, 0, 1]) == [101, 102, 103]
+    assert plan(hits, range(100, 105), [0]) == [102]
+    with pytest.raises(ValueError, match="No observed"):
+        plan(~np.ones_like(hits), range(100, 105), [0])

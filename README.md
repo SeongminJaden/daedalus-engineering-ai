@@ -190,6 +190,12 @@ offset-grip study. Nominal forearm mass falls from 682 to 509 g
 and peak startup displacement falls from 369.18 to 366.02 µm.
 [Profile comparison and clearance](docs/physical_ai/execution_log.md#forearm-outer-section-comparison).
 
+**Floor clearance during motion.** Along the joint-linear move from
+extension to the folded pose, the lowest sampled flange corner occurs
+69% through the move. It clears the floor by 9.57 mm. The profile
+selector can now reject a candidate on an intermediate floor violation.
+[Motion samples and interpolation error](docs/physical_ai/execution_log.md#floor-clearance-between-recovered-poses).
+
 [Project website](https://SeongminJaden.github.io/daedalus-engineering-ai/) · [한국어 소개](KR.md) · [Physical AI development plan](docs/physical_ai/README.md)
 
 ---
