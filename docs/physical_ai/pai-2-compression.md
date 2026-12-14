@@ -417,6 +417,24 @@ repository root with the archived job 400 files under
 `artifacts/beta/complex-workcell-001`. The script checks both input hashes.
 [Per-roller shares and equilibrium pitch](workcell-web-400-platen-compliance.json).
 
+#### Replaying the load shares without the decoded GLB
+
+The [contact record](workcell-web-400-platen-compliance.json) includes
+12 source and 16 WEB points in roller order 19, 20, 21. Coordinates in
+`crown_xy_mm` are relative to the nominal roller 20 axis after rotation.
+A vertex can be discarded if its height deficit relative to the top
+vertex exceeds their horizontal separation times tan(2°). Such a
+vertex cannot support the platen anywhere in the allowed pitch range.
+
+Run `python -m pytest -q tests/test_platen_compliance.py -k public_crowns`.
+For each of eight cases the test enumerates contact vertices and unloaded
+rollers. It solves the force and moment equations for height and slope,
+rejects tensile forces and checks every retained point for penetration.
+The resulting load fractions and pitches agree with the full-profile
+bisection within 1e-8 in fraction and degrees respectively. Both methods
+use the same vertical spring law. This checks the numerical solution
+under that assumption.
+
 #### When does the third roller carry load?
 
 With the same nominal placement, roller 20 touches the source platen at

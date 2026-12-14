@@ -8738,3 +8738,26 @@ occurred at 0.00007149 mm of full-load spring travel for the source and
 0.44374 mm for the WEB export. The eight earlier spring cases replayed
 unchanged. The WEB dashboard showed 13 New reports without replies and
 43 credits. No new job was submitted.
+
+### 2026-12-14 · Elbow stroke time and public roller replay
+
+For a −1.5 rad stroke from rest to rest we used the 205.5 W cap and
+±4 rad/s² ramps. We reran all nine sampled poses with each ratio's
+unrounded reverse speed bound and +1 rad/s forward limit. All three
+passed at their respective speeds. Only 49:1 passed the original
+−2 rad/s endpoint.
+
+| Ratio | Ideal time (s) | Minimum shaft torque margin (N·m) |
+| --- | ---: | ---: |
+| 49:1 | 1.250000 | 0.005929 |
+| 50:1 | 1.250248 | 0.018766 |
+| 51:1 | 1.250743 | 0.008840 |
+
+For peak speed magnitude v, 1.5/v + v/4 reproduced each duration.
+These estimates assume instantaneous acceleration changes. The sampled
+checks do not validate a continuous trajectory or predict controller timing.
+
+The [28-point replay](pai-2-compression.md#replaying-the-load-shares-without-the-decoded-glb)
+reproduced all eight job 400 spring cases by contact enumeration.
+The dashboard still showed 13 New reports without replies and 43 credits.
+No service jobs were submitted.

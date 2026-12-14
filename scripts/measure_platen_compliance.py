@@ -9,6 +9,14 @@ from scripts.measure_roller_platen_pitch import HALF_LENGTH, MAX_PITCH_DEG
 from scripts.measure_workcell_roller_turn import roller_profiles
 
 
+def crown_points(lane):
+    """Keep vertices that could outrank the highest vertex at some permitted tilt."""
+    x, y = lane[lane[:, 1].argmax()]
+    slope_limit = np.tan(np.radians(MAX_PITCH_DEG))
+    keep = y - lane[:, 1] <= slope_limit * abs(lane[:, 0] - x) + 1e-10
+    return np.unique(lane[keep], axis=0)
+
+
 def reactions(lanes, travel_mm):
     """Input XY in mm relative to the load line. Travel is full load / stiffness."""
     if not np.isfinite(travel_mm) or travel_mm <= 0:
@@ -101,7 +109,9 @@ def measure(directory, data):
         transition["shares_at_99_and_101_percent"] = [
             reactions(shifted, transition["full_load_travel_mm"] * factor)["shares"][index]
             for factor in (.99, 1.01)]
-        result[key] = dict(sha256=digest, third_contact=transition, cases=[reactions(lanes, d) for d in (.001, .1, .5, 1.)])
+        result[key] = dict(sha256=digest, third_contact=transition,
+                           crown_xy_mm=[crown_points(lane).tolist() for lane in lanes],
+                           cases=[reactions(lanes, d) for d in (.001, .1, .5, 1.)])
     return result
 
 

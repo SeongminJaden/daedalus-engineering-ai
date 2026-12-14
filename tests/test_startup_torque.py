@@ -1075,3 +1075,39 @@ def test_power_only_speed_window_and_immediate_outward_replay():
     no_brake=report((0.,2.),0.,rows[:1])
     assert not no_brake["braking_observed"]
     assert no_brake["power_only_speed_interval"]["maximum_rad_s"]==2.
+
+
+def test_rest_to_rest_signed_asymmetric_ramps_and_transition():
+    from projects.manipulator.startup_torque import _rest_to_rest
+    limits=dict(feasible=True,minimum_rad_s=-2.,maximum_rad_s=2.)
+    for direction in (-1,1):
+        for travel,profile in ((.5,"triangular"),(1.5,"triangular"),(2.,"trapezoidal")):
+            r=_rest_to_rest(direction*travel,limits,(-4.,2.))
+            assert r["feasible"] and r["profile"] == profile
+            speed=r["peak_speed_rad_s"]
+            t1,t2=r["acceleration_time_s"],r["deceleration_time_s"]
+            assert speed == pytest.approx((2. if direction>0 else -4.)*t1)
+            assert speed == pytest.approx((4. if direction>0 else -2.)*t2)
+            assert r["travel_rad"] == pytest.approx(speed*((t1+t2)/2+r["cruise_time_s"]))
+            assert r["minimum_time_s"] == pytest.approx(t1+t2+r["cruise_time_s"])
+    assert _rest_to_rest(0.,limits,(0.,0.))["minimum_time_s"] == 0.
+    assert _rest_to_rest(-1.,limits,(0.,1.))["reason"] == "acceleration_or_deceleration_unavailable"
+    assert _rest_to_rest(-1.,dict(limits,minimum_rad_s=0.),(-1.,1.))["reason"] == "travel_direction_excluded"
+    assert _rest_to_rest(1.,dict(limits,minimum_rad_s=.1),(-1.,1.))["reason"] == "rest_speed_excluded"
+
+
+def test_power_limited_travel_estimates_are_diagnostic_per_ratio():
+    kwargs=dict(payload_kg=20.6,payload_com_m=(.08,.04,.02),tool_mass_kg=.5,tool_com_m=(.051,0,0),
+        section_overrides={"forearm":Section(.076,.043,.0036)},acceleration_range_rad_s2=(-4,4),speed_range_rad_s=(-2,1),
+        rating_reserve=1/11,limits_nm=[10,190,135,15,69,15],
+        additional_poses={"extended":[0]*6,"folded":[0,.7,-1.4,0,.7,0]},interior_samples=3,
+        motor_ratios=[49,50,51],rotor_inertia_kg_m2=.0005,transmission=(.9,.8,.85),travel_rad=-1.5)
+    with pytest.raises(ValueError,match="braking power cap"):
+        startup_torque([0,.5,-1,.2,.5,.3],"j3_elbow",4.,**kwargs)
+    run=startup_torque([0,.5,-1,.2,.5,.3],"j3_elbow",4.,braking_power_limit_w=205.5,**kwargs)
+    motor=run["candidate"]["common_motion_motor_sizing"]
+    assert motor["ratios_within_braking_power_and_joint_limits"] == [49.]
+    for row,time in zip(motor["candidates"],(1.25,1.250247904,1.250743254),strict=True):
+        estimate=row["shaft_braking_power"]["power_only_rest_to_rest"]
+        assert estimate["minimum_time_s"] == pytest.approx(time)
+        assert estimate["profile"] == "trapezoidal"

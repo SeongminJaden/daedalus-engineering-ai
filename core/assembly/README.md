@@ -5760,3 +5760,27 @@ acceleration endpoints for each direction and rounds active speed
 bounds inward. A direction with no braking retains its requested range.
 Rerun the complete curve and joint-output screen with any revised speeds
 before accepting a drive combination.
+
+#### Estimate rest-to-rest time for a reverse elbow stroke
+
+Append `--travel-rad -1.5` to the nine-pose 205.5 W study. Read
+`shaft_braking_power.power_only_rest_to_rest` on each ratio. With
+accelerations from −4 to +4 rad/s², every candidate reaches its reverse
+speed limit before deceleration.
+
+| Reduction | Peak elbow speed | Acceleration | Cruise | Deceleration | Estimated minimum time |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 49:1 | −2.000000 rad/s | 0.500000 s | 0.250000 s | 0.500000 s | 1.250000 s |
+| 50:1 | −1.998023 rad/s | 0.499506 s | 0.251237 s | 0.499506 s | 1.250248 s |
+| 51:1 | −1.994106 rad/s | 0.498527 s | 0.253690 s | 0.498527 s | 1.250743 s |
+
+For shorter moves the speed ramps meet before the speed cap and the
+velocity profile is triangular. A finite nonzero move from rest needs
+zero within the allowed speed range, speed in the requested direction
+and acceleration capability of both signs. Each duration is the
+kinematic minimum under the chosen signed acceleration range and the
+sampled power-only speed window, with instantaneous acceleration
+switches. It assumes those bounds throughout the stroke. It does not
+establish continuous-path clearance, joint travel, actuator torque,
+jerk or controller feasibility. The combined drive verdict for the
+original requested rectangle remains available separately.

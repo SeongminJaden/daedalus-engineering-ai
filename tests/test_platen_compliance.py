@@ -38,3 +38,39 @@ def test_third_contact_searches_every_vertex_of_free_roller():
     assert travel == pytest.approx(.76 / (51/52 + 50*50/52**2))
     assert reactions(lanes, travel*.99)["shares"][0] == 0
     assert reactions(lanes, travel*1.01)["shares"][0] > 0
+
+
+def test_public_crowns_reproduce_archived_loads_by_force_and_moment_balance():
+    import json
+    from itertools import product
+    from pathlib import Path
+
+    data = Path(__file__).resolve().parents[1] / "docs/physical_ai"
+    record = json.loads((data / "workcell-web-400-platen-compliance.json").read_text())
+    for key in ("source", "decoded"):
+        lanes = [np.asarray(points) for points in record[key]["crown_xy_mm"]]
+        for case in record[key]["cases"]:
+            travel = case["full_load_travel_mm"]
+            assert reactions(lanes, travel)["shares"] == pytest.approx(case["shares"], abs=1e-8)
+            # Independently enumerate one contact vertex per loaded roller.
+            # Solve for height and slope using sum(F)=1 and sum(x*F)=0.
+            for choice in product(*[[None, *lane] for lane in lanes]):
+                active = [p for p in choice if p is not None]
+                if len(active) < 2:
+                    continue
+                x, y = np.array(active).T
+                basis = np.column_stack((np.ones(len(x)), x))
+                h, slope = np.linalg.solve(basis.T @ basis, basis.T @ y - [travel, 0.])
+                if abs(slope) > np.tan(np.radians(2.)):
+                    continue
+                shares = np.zeros(3)
+                shares[[p is not None for p in choice]] = (y - h - slope*x)/travel
+                if min(shares) < -1e-9:
+                    continue
+                if all(max(lane[:, 1] - slope*lane[:, 0]) <= h + travel*f + 1e-10
+                       for lane, f in zip(lanes, shares)):
+                    assert shares == pytest.approx(case["shares"], abs=1e-8)
+                    assert np.degrees(np.arctan(slope)) == pytest.approx(case["pitch_deg"], abs=1e-8)
+                    break
+            else:
+                pytest.fail("No equilibrium among archived crown vertices")
