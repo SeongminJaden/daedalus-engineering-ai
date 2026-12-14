@@ -20,7 +20,7 @@ def minimum_error(source, web):
                 shared=((source[i]+web[j])/2).tolist())
 
 
-def force_grid(data, scales=(1.,), window=None):
+def force_grid(data, scales=(1.,), window=None, *, evaluate=None):
     def read(name):
         return json.loads((data / f"workcell-web-400-{name}.json").read_text())
 
@@ -52,7 +52,8 @@ def force_grid(data, scales=(1.,), window=None):
                     z = (pts[:,0]+1j*pts[:,1])*np.exp(1j*np.deg2rad(tick/1000+offset))
                     lanes.append(np.column_stack((z.real,z.imag))+1000*(axis-axes[center]))
                 settings = plan["settings"]
-                values.append([scaled_forces(lanes, settings, scale) for scale in scales])
+                values.append(evaluate(lanes, settings, scales) if evaluate else
+                              [scaled_forces(lanes, settings, scale) for scale in scales])
             trials.append(np.asarray(values)[ids].reshape(*ticks.shape,len(scales),3))
         loads[key] = np.asarray(trials)
     return prior, ticks, loads

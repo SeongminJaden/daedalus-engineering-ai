@@ -2559,6 +2559,36 @@ calculation covers one encoder code and five discrete loads. A code
 that was less sensitive at nominal load could become limiting, and
 intermediate loads remain untested.
 
+#### Continuous load at the critical code
+
+At the same 22.675° code, let each geometry take any applied load
+between 99.8% and 100.2% of W₀. The closest pair now uses 99.8000%
+on source phase 4 at 22.671° and 99.8170% on WEB phase 123 at
+22.679°. A common three-channel reading first becomes possible at
+±0.057708% of W₀ per channel. Thus the five-load grid slightly
+overestimated the margin above the assumed ±0.05% error.
+
+For each sampled angle and phase pair, we solved both endpoint
+equilibria. All three rollers remained loaded and the supporting
+vertices agreed at the endpoints under the solver's 10⁻¹⁰ mm tie
+tolerance. With those contacts fixed, force balance, moment balance
+and the spring law are linear. Interpolating the endpoint states
+preserves all vertex inequalities. At a tied facet the endpoint
+forces can be split between its vertices and interpolated separately.
+
+This gives 1,521 force segments per geometry. Axis-aligned bounds
+discarded segment pairs unable to improve the low-load result.
+For the remaining 324 pairs we minimized the maximum channel
+difference by linear programming with independent load coordinates.
+Half that difference gives the symmetric error threshold.
+Direct equilibrium solves reproduced all 3,042 midpoint vectors
+and the interior WEB witness within 10⁻⁹ W₀ per channel.
+Run `python -m scripts.check_force_segments` for the
+[closest pair](workcell-web-400-force-segments.json). The calculation
+stops if the active contacts differ at either end. This result
+covers continuous load at one code with discrete angular samples.
+It is an offline model of the archived geometry.
+
 #### Which roller profiles reproduce the high central load?
 
 We evaluated all eight combinations of source and WEB roller profiles

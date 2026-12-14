@@ -8044,3 +8044,22 @@ would change several lever arms together and requires a new assessment.
 The range covers gravity holding with the supplied grip geometry,
 housing masses and poses. Moving the center does not move the TCP or
 reevaluate structural deflection, gripper contact or swept clearance.
+
+#### Move the workpiece center along a specified tool-frame line
+
+Replace the coordinate option in the previous command with
+`--size-payload-com-direction 0 1 -1`. The solver normalizes the vector
+and measures signed distance in metres from the input workpiece center.
+For an input center of (10, 61, 0) mm, positive travel increases y
+and decreases z by the same amount. A 10 mm move changes each of those
+coordinates by 7.071 mm in magnitude.
+
+With the 20.61 kg Flex example, the four-pose peak range extends from
+−61.349603 mm to +26.502301 mm along that line. The tool-roll joint
+governs the negative endpoint at the primary pose and the positive
+endpoint at the tilted pose. No distance on this line meets every
+continuous-rating proxy. Query
+`static_holding.payload_com_direction_capacity` for both intersections,
+the normalized direction and the limiting joint, pose and torque side.
+The computed bounds include the change in all three moment arms along
+one path. They apply only to the specified mass, line and poses.

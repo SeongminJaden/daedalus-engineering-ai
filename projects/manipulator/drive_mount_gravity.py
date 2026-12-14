@@ -69,14 +69,13 @@ def _drive_identity(name):
     return name
 
 
-def _payload_range(constraints,*,coordinate=False):
-    unit = "coordinate_m" if coordinate else "payload_kg"
-    slope_key = "workpiece_torque_nm_per_m" if coordinate else "workpiece_torque_nm_per_kg"
+def _payload_range(constraints,*,unit="payload_kg"):
+    slope_key = "workpiece_torque_nm_per_kg" if unit=="payload_kg" else "workpiece_torque_nm_per_m"
     known = [(key,row) for key,row in constraints.items() if row[2] is not None]
     missing = [dict(joint=joint,pose=pose) for (joint,pose),row in constraints.items() if row[2] is None]
     names = [key for key,_ in known]
     result = _rated_interval(names,[r[0] for _,r in known],[r[1] for _,r in known],
-                             [r[2] for _,r in known],unit,nonnegative=not coordinate)
+                             [r[2] for _,r in known],unit,nonnegative=unit=="payload_kg")
     def witness(key,edge):
         bias,slope,cap,criteria = constraints[key]
         sign = (1 if bias>0 else -1) if not slope else (1 if (slope>0)==(edge=="upper") else -1)
@@ -91,7 +90,7 @@ def _payload_range(constraints,*,coordinate=False):
                 missing_ratings=missing)
 
 
-def _holding_assessment(arm,rows,cases,load,size_payload,com_axis):
+def _holding_assessment(arm,rows,cases,load,size_payload,com_axis,direction):
     density = get_material(arm.material_id).density_kg_m3
     g = gravity_vector()
     names = [j.name for j in arm.actuated_joints()]
@@ -151,10 +150,14 @@ def _holding_assessment(arm,rows,cases,load,size_payload,com_axis):
                 capacity_rows["peak"][axis,label] = (bias,slope,limit,criteria)
                 capacity_rows["continuous_proxy"][axis,label] = (bias,slope,
                         min(gearbox,continuous) if continuous is not None else None,continuous_criteria)
-            if com_axis is not None:
-                col = "xyz".index(com_axis)
-                derivative = derivatives[col]*mass
-                origin = exact-com[col]*derivative
+            if com_axis is not None or direction is not None:
+                if direction is None:
+                    col = "xyz".index(com_axis)
+                    derivative = derivatives[col]*mass
+                    origin = exact-com[col]*derivative
+                else:
+                    derivative = mass*sum(value*Fraction(d) for value,d in zip(derivatives,direction))
+                    origin = exact
                 coordinate_rows["peak"][axis,label] = (origin,derivative,limit,criteria)
                 coordinate_rows["continuous_proxy"][axis,label] = (origin,derivative,
                         min(gearbox,continuous) if continuous is not None else None,continuous_criteria)
@@ -179,22 +182,35 @@ def _holding_assessment(arm,rows,cases,load,size_payload,com_axis):
                 least_continuous_proxy_headroom=min(known,key=lambda r:r["continuous_output_headroom_nm"],default=None))
     studies = []
     if size_payload:
-        studies.append(("payload_capacity",capacity_rows,False))
-    if com_axis is not None:
-        studies.append(("payload_com_capacity",coordinate_rows,True))
-    for field,modes,coordinate in studies:
-        study = dict(axis=com_axis,fixed_payload_kg=load["payload_kg"],reference_payload_com_m=load["payload_com_m"]) if coordinate else {}
+        studies.append(("payload_capacity",capacity_rows,"payload_kg",{}))
+    if com_axis is not None or direction is not None:
+        metadata = dict(fixed_payload_kg=load["payload_kg"],reference_payload_com_m=load["payload_com_m"])
+        if direction is None:
+            studies.append(("payload_com_capacity",coordinate_rows,"coordinate_m",dict(metadata,axis=com_axis)))
+        else:
+            studies.append(("payload_com_direction_capacity",coordinate_rows,"distance_m",dict(metadata,unit_direction_tool=direction)))
+    for field,modes,unit,study in studies:
         for mode,constraints in modes.items():
-            intersection = _payload_range(constraints,coordinate=coordinate)
-            intersection["per_joint"] = {axis:_payload_range({k:v for k,v in constraints.items() if k[0]==axis},
-                                                             coordinate=coordinate) for axis in names}
+            intersection = _payload_range(constraints,unit=unit)
+            intersection["per_joint"] = {axis:_payload_range({k:v for k,v in constraints.items() if k[0]==axis},unit=unit) for axis in names}
             study[mode] = intersection
         result[field] = study
     return result
 
 
 
-def drive_mount_gravity(bom_rows,masses,poses,*,static_loads=None,size_static_payload=False,size_payload_com_axis=None):
+def drive_mount_gravity(bom_rows,masses,poses,*,static_loads=None,size_static_payload=False,size_payload_com_axis=None,size_payload_com_direction=None):
+    direction = None
+    if size_payload_com_direction is not None:
+        if static_loads is None or size_payload_com_axis is not None:
+            raise ValueError("Directional sizing requires static loads and a single CoM sizing mode")
+        v = size_payload_com_direction
+        if not isinstance(v,(list,tuple)) or len(v)!=3 or any(type(d) not in (float,int) or not math.isfinite(d) for d in v) or not any(v):
+            raise ValueError("Specify a nonzero tool-frame direction with three finite components")
+        scale = max(map(abs,v))
+        scaled = [d/scale for d in v]
+        norm = math.hypot(*scaled)
+        direction = [d/norm for d in scaled]
     if size_payload_com_axis is not None and (size_payload_com_axis not in ("x","y","z") or static_loads is None):
         raise ValueError("Payload CoM sizing requires static loads and one axis x, y or z")
     if size_static_payload and static_loads is None:
@@ -252,7 +268,7 @@ def drive_mount_gravity(bom_rows,masses,poses,*,static_loads=None,size_static_pa
                 moving_drive_mass_kg=sum(m["mass_kg"] for m in mounts.values() if m["parent_link"] is not None),
                 poses=cases,peak_by_joint=peaks)
     if static_loads is not None:
-        result["static_holding"] = _holding_assessment(arm,bom_rows,cases,static_loads,size_static_payload,size_payload_com_axis)
+        result["static_holding"] = _holding_assessment(arm,bom_rows,cases,static_loads,size_static_payload,size_payload_com_axis,direction)
     return result
 
 
@@ -263,12 +279,15 @@ def main(argv=None):
     parser.add_argument("poses",type=Path)
     parser.add_argument("--static-loads",type=Path,help="Matched-pose arm, housing, tool and workpiece gravity assessment")
     parser.add_argument("--size-static-payload",action="store_true",help="Solve the sampled holding payload range at the same workpiece center")
-    parser.add_argument("--size-payload-com-axis",choices=("x","y","z"),help="Solve the absolute workpiece center coordinate at fixed mass")
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument("--size-payload-com-direction",type=float,nargs=3,metavar=("DX","DY","DZ"),help="Solve signed travel from the reference center along this tool-frame direction")
+    group.add_argument("--size-payload-com-axis",choices=("x","y","z"),help="Solve the absolute workpiece center coordinate at fixed mass")
     args = parser.parse_args(argv)
     try:
         masses = json.loads(args.masses.read_text(encoding="utf-8"),object_pairs_hook=_unique_names)
         load = json.loads(args.static_loads.read_text(encoding="utf-8"),object_pairs_hook=_unique_names) if args.static_loads else None
-        result = drive_mount_gravity(read_bom(args.bom),masses,load_waypoints(args.poses),static_loads=load,size_static_payload=args.size_static_payload,size_payload_com_axis=args.size_payload_com_axis)
+        result = drive_mount_gravity(read_bom(args.bom),masses,load_waypoints(args.poses),static_loads=load,size_static_payload=args.size_static_payload,size_payload_com_axis=args.size_payload_com_axis,
+                                   size_payload_com_direction=args.size_payload_com_direction)
         print(json.dumps(result,indent=2,allow_nan=False))
     except (OSError,KeyError,TypeError,ValueError,OverflowError) as exc:
         parser.error(str(exc))

@@ -187,3 +187,36 @@ def test_zero_slope_cannot_repair_overload_along_tool_roll_axis():
     assert r["peak"]["status"]=="infeasible" and r["peak"]["constant_overloads"][0]["joint"]==names[-1]
     with pytest.raises(ValueError,match="one axis"):
         drive_mount_gravity(rows,masses,poses,static_loads=load,size_payload_com_axis="xyz")
+
+
+def test_signed_travel_couples_tool_coordinates_and_reverses_with_direction():
+    rows,masses,names=study_inputs()
+    for row in rows:
+        row.update(ratio=1.,blocked_output_transfer_factor=1.,motor_torque_rating_nm=1000.,
+                   output_torque_rating_nm=1000.,motor_continuous_torque_nm=1000.)
+    rows[-1]["output_torque_rating_nm"]=9.80665
+    q={"extended":[0.]*6}
+    reference=[.05,-.02,.1]
+    load=dict(tool_mass_kg=0.,tool_com_m=[0.,0.,0.],payload_kg=2.,payload_com_m=reference)
+    def screen(d):
+        return drive_mount_gravity(rows,masses,q,static_loads=load,size_payload_com_direction=d)["static_holding"]["payload_com_direction_capacity"]
+    for scale in (1.,1e-300,1e300):
+        s=screen([0.,3.*scale,4.*scale])
+        unit=s["unit_direction_tool"]
+        assert unit==pytest.approx([0.,.6,.8])
+        r=s["peak"]
+        # At zero angles j6 demand is -2*g*(.1 + .8*d).
+        assert r["minimum_distance_m"]==pytest.approx(-.75)
+        assert r["maximum_distance_m"]==pytest.approx(.5)
+        assert r["lower_witnesses"][0]["joint"]==r["upper_witnesses"][0]["joint"]==names[-1]
+    reversed_line=screen([0.,-3.,-4.])["peak"]
+    assert reversed_line["minimum_distance_m"]==-r["maximum_distance_m"]
+    assert reversed_line["maximum_distance_m"]==-r["minimum_distance_m"]
+    for delta,passes in ((-.750001,False),(-.749999,True),(.499999,True),(.500001,False)):
+        shifted=[v+delta*d for v,d in zip(reference,unit)]
+        assert drive_mount_gravity(rows,masses,q,static_loads=dict(load,payload_com_m=shifted))["static_holding"]["all_peak_checks_pass"]==passes
+    for invalid in ([0,0,0],[1,2],[math.inf,1,0],[True,0,1]):
+        with pytest.raises(ValueError,match="nonzero tool-frame direction"):
+            screen(invalid)
+    with pytest.raises(ValueError,match="single CoM sizing mode"):
+        drive_mount_gravity(rows,masses,q,static_loads=load,size_payload_com_direction=[1,0,0],size_payload_com_axis="x")

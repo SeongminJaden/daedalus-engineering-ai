@@ -1274,3 +1274,18 @@ def test_load_scaling_rebalances_contacts_in_reference_force_units():
     settings = dict(travel_mm=1., stiffness_ratios=[1., 1., 1.])
     assert scaled_forces(lanes, settings, .2) == pytest.approx([0., .2, 0.])
     assert scaled_forces(lanes, settings, 1.3) == pytest.approx([.3, .7, .3])
+
+
+def test_continuous_force_match_inside_segment_and_contact_guard():
+    from scripts.check_force_segments import closest, segment
+
+    a = np.array([[.2, .2, .2], [.4, .4, .4]])
+    b = np.array([[.3, .3, .3], [.35, .4, .35]])
+    u, v, error = closest(a, b)
+    assert (u, v, error) == pytest.approx((.5, 0., 0.))
+    lanes = [np.array([[x, y]]) for x, y in [(-50., 0.), (0., .4), (50., 0.)]]
+    settings = dict(travel_mm=1., stiffness_ratios=[1., 1., 1.])
+    with pytest.raises(ValueError, match="Contact change"):
+        segment(lanes, settings, (.2, 1.3))
+    ends = segment(lanes, settings, (.7, 1.3))
+    assert np.mean(ends, axis=0) == pytest.approx([.2, .6, .2])

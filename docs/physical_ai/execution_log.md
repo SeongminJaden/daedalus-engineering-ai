@@ -11117,3 +11117,37 @@ retained separation at the closest nominal code. Test intermediate
 loads before extending that observation. The WEB guide and reports
 were rechecked. All 13 remained New with no replies. No upload or
 manual report was submitted. Balance remained 43 credits.
+
+### Coupled workpiece center motion
+
+At 20.61 kg, varying any single coordinate left at least one
+continuous motor proxy exceeded. To vary two coordinates together,
+run the [directional sizing example](../../core/assembly/README.md#move-the-workpiece-center-along-a-specified-tool-frame-line)
+with `--size-payload-com-direction -3 -1 0`. Distance is measured from
+(10, 61, 0) mm in the tool frame. The vector is normalized before use.
+
+| Direction | Flex continuous distance (mm) | Plus continuous distance (mm) |
+| --- | ---: | ---: |
+| (−1, −1, 0) | Empty | Empty |
+| (−1, −3, 0) | Empty | Empty |
+| (−3, −1, 0) | 111.492 to 307.803 | 112.666 to 307.803 |
+
+The extended elbow sets the lower bound. The tilted tool roll limits
+further travel when its moment reverses sign and reaches +5.4 N·m.
+Moving the center by (−114, −38, 0) mm gives (−104, 23, 0) mm.
+Forward evaluation at this point passed both bills across four poses
+with at least 1.08 N·m of continuous output margin.
+
+The [twelve design cases](offset-grip-coupled.json) include 15.4 kg as
+a control. For all 40 finite endpoints, forward evaluations 1 µm
+inside and outside the interval passed and failed respectively.
+The candidate assumes a substantial shift behind the tool origin.
+A fixture envelope and clearance check must establish whether that
+mass distribution is possible. No motion or hardware test was run.
+
+WEB job 400 [continuous load](pai-2-compression.md#continuous-load-at-the-critical-code)
+gave a smaller force separation at an intermediate load. The guide
+and report queue were checked. All 13 reports remained New without
+replies and 43 credits remained. No new upload or report was made.
+Next check the fixture envelope and determine whether another encoder
+code changes the force threshold.

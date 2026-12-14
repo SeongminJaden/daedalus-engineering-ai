@@ -1,0 +1,75 @@
+"""Continuous applied load at a fixed job 400 encoder code."""
+import json
+from pathlib import Path
+
+import numpy as np
+from scipy.optimize import linprog
+
+from scripts.check_force_channels import force_grid, minimum_error
+from scripts.measure_platen_compliance import reactions
+
+
+def segment(lanes, settings, scales):
+    """Certify a single three-contact branch between the two load limits."""
+    endpoints = []
+    vertices = []
+    for scale in scales:
+        r = reactions(lanes, scale*settings["travel_mm"],
+                      stiffness_ratios=settings["stiffness_ratios"])
+        slope = np.tan(np.radians(r["pitch_deg"]))
+        ids = []
+        for lane in lanes:
+            projection = lane[:,1] - slope*lane[:,0]
+            # Match the reaction solver's tie tolerance. A common facet
+            # admits interpolation of the endpoint contact force splits.
+            active = np.flatnonzero(projection >= projection.max()-1e-10)
+            ids.append(tuple(active))
+        vertices.append(ids)
+        endpoints.append(scale*np.array(r["shares"]))
+    if vertices[0] != vertices[1] or np.min(endpoints) <= 0:
+        raise ValueError("Contact change inside load range")
+    return endpoints
+
+
+def closest(a,b):
+    """Minimize half the maximum force difference over two line segments."""
+    delta = a[0]-b[0]
+    slopes = np.column_stack((a[1]-a[0], b[0]-b[1]))
+    constraints = np.column_stack((np.vstack((slopes,-slopes)), -2*np.ones(6)))
+    lp = linprog([0,0,1],constraints,np.r_[-delta,delta],
+                 bounds=[(0,1),(0,1),(0,None)],
+                 options={"primal_feasibility_tolerance":1e-10})
+    if not lp.success:
+        raise ValueError(lp.message)
+    return lp.x
+
+
+def measure(data):
+    ref = json.loads((data / "workcell-web-400-force-scale.json").read_text())
+    window = ref["command_deg"], ref["code_deg"]
+    limits = (.998,1.002)
+    prior, ticks, grids = force_grid(data, limits, window, evaluate=segment)
+    source, web = [grids[key].reshape(-1,2,3) for key in ("source","decoded")]
+    upper = minimum_error(source[:,0],web[:,0])["error"]
+    lo, hi = web.min(axis=1), web.max(axis=1)
+    best, count = np.inf, 0
+    for i,a in enumerate(source):
+        gap = np.maximum(lo-a.max(axis=0), a.min(axis=0)-hi)
+        for j in np.flatnonzero(gap.max(axis=1) <= 2*upper+1e-10):
+            count += 1
+            u,v,error = closest(a,web[j])
+            if error < best:
+                best = error
+                def witness(k,t,ends):
+                    phase, pos = divmod(int(k), ticks.size)
+                    return dict(phase=phase, angle_deg=ticks[0,pos]/1000,
+                                load_ratio=limits[0]+t*(limits[1]-limits[0]),
+                                forces=((1-t)*ends[0]+t*ends[1]).tolist())
+                pair = dict(source=witness(i,u,a), web=witness(j,v,web[j]))
+    return dict(job=prior["job"], center=prior["center"], command_deg=window[0],
+                code_deg=window[1], load_limits=limits, segments_per_profile=len(source),
+                candidate_pairs=count, error=best, channel_error=prior["channel_error"], **pair)
+
+
+if __name__ == "__main__":
+    print(json.dumps(measure(Path("docs/physical_ai")), indent=2, allow_nan=False))
