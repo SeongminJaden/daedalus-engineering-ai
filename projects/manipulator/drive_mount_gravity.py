@@ -296,6 +296,64 @@ def _flange_projection(section, holes, tolerance, oversize,outer_radius=None,inn
                 passes=all(row["worst_case"]["passes"] for row in records),governing=governing)
 
 
+def _fastener_fit(plate_holes, spec):
+    """Common perpendicular shank axis in two fixed parallel circular bores."""
+    keys = {"shank_diameter_m","plate_min_diameter_m","flange_min_diameter_m",
+            "plate_position_tolerance_yz_m","flange_position_tolerance_yz_m","flange_centers_yz_m"}
+    if not isinstance(spec,dict) or set(spec)!=keys:
+        raise ValueError("Fastener fit requires shank and minimum bore diameters, both position tolerances and ordered flange centers")
+    def numeric(v):
+        return type(v) in (int,float) and math.isfinite(v)
+    def pair(v):
+        return isinstance(v,(list,tuple)) and len(v)==2 and all(numeric(n) for n in v)
+    ds = [spec[key] for key in ("shank_diameter_m","plate_min_diameter_m","flange_min_diameter_m")]
+    if any(not numeric(v) or v<=0 for v in ds):
+        raise ValueError("Shank and minimum bore diameters must be positive and finite")
+    shank,plate,flange = [Fraction(str(v)) for v in ds]
+    positions = spec["flange_centers_yz_m"]
+    if (not plate_holes or not isinstance(positions,(list,tuple)) or len(positions)!=len(plate_holes)
+            or not all(pair(v) for v in positions)):
+        raise ValueError("Supply one finite YZ flange center per fixture block through bore in matching order")
+    if any(plate>Fraction(str(h["diameter_m"])) for h in plate_holes):
+        raise ValueError("Minimum plate bore diameter exceeds a nominal fixture bore")
+    errors = [spec[key] for key in ("plate_position_tolerance_yz_m","flange_position_tolerance_yz_m")]
+    if any(not pair(v) or min(v)<0 for v in errors):
+        raise ValueError("Each fastener position tolerance requires two nonnegative finite half widths")
+    pe,fe = [[Fraction(str(v)) for v in error] for error in errors]
+    rp,rf = (plate-shank)/2,(flange-shank)/2
+    allowance = rp+rf
+    def evaluate(p,f):
+        squared = sum((a-b)**2 for a,b in zip(p,f))
+        separation = math.hypot(*(float(a-b) for a,b in zip(p,f)))
+        passes = min(rp,rf)>=0 and squared<=allowance**2
+        if allowance>=0 and squared:
+            # Rationalization preserves the sign of very small offset margins.
+            denominator = Fraction.from_float(separation)+allowance
+            offset_margin = float((allowance**2-squared)/denominator) if denominator else -separation
+        else:
+            offset_margin = float(allowance)-separation
+        center = None
+        if passes:
+            center = [float((rf*a+rp*b)/allowance) for a,b in zip(p,f)] if allowance else list(map(float,p))
+        return dict(plate_center_yz_m=list(map(float,p)),flange_center_yz_m=list(map(float,f)),
+                    separation_m=separation,offset_margin_m=offset_margin,
+                    radial_headroom_m=min(float(rp),float(rf),offset_margin/2),
+                    passes=passes,common_shank_center_yz_m=center)
+    records = []
+    for index,(hole,location) in enumerate(zip(plate_holes,positions)):
+        p = [Fraction(str(v)) for v in hole["center_yz_m"]]
+        f = [Fraction(str(v)) for v in location]
+        sign = [1 if a>=b else -1 for a,b in zip(p,f)]
+        worst = evaluate([a+s*t for a,s,t in zip(p,sign,pe)],[a-s*t for a,s,t in zip(f,sign,fe)])
+        records.append(dict(hole_index=index,nominal_centers=evaluate(p,f),worst_case=worst))
+    minimum = min(row["worst_case"]["radial_headroom_m"] for row in records)
+    return dict(inputs=spec,plate_shank_radial_allowance_m=float(rp),flange_shank_radial_allowance_m=float(rf),
+                maximum_center_separation_m=float(allowance) if min(rp,rf)>=0 else None,
+                holes=records,nominal_centers_pass=all(row["nominal_centers"]["passes"] for row in records),
+                passes=all(row["worst_case"]["passes"] for row in records),minimum_radial_headroom_m=minimum,
+                governing_hole_indices=[row["hole_index"] for row in records if row["worst_case"]["radial_headroom_m"]==minimum])
+
+
 def _holding_assessment(arm,rows,cases,load,size_payload,com_axis,direction,box,tolerance):
     density = get_material(arm.material_id).density_kg_m3
     g = gravity_vector()
@@ -429,7 +487,9 @@ def _holding_assessment(arm,rows,cases,load,size_payload,com_axis,direction,box,
 
 
 
-def drive_mount_gravity(bom_rows,masses,poses,*,static_loads=None,size_static_payload=False,size_payload_com_axis=None,size_payload_com_direction=None,payload_com_box_m=None,payload_com_tolerance_m=None,check_fixture_flange=False,hole_position_tolerance_yz_m=None,hole_diameter_oversize_m=None,flange_outer_radius_m=None,flange_inner_radius_m=None):
+def drive_mount_gravity(bom_rows,masses,poses,*,static_loads=None,size_static_payload=False,size_payload_com_axis=None,size_payload_com_direction=None,payload_com_box_m=None,payload_com_tolerance_m=None,check_fixture_flange=False,hole_position_tolerance_yz_m=None,hole_diameter_oversize_m=None,flange_outer_radius_m=None,flange_inner_radius_m=None,fastener_fit=None):
+    if fastener_fit is not None and static_loads is None:
+        raise ValueError("Fastener fit requires static loads with a drilled fixture block")
     if check_fixture_flange and static_loads is None:
         raise ValueError("Flange projection requires static loads")
     if not check_fixture_flange and any(v is not None for v in (hole_position_tolerance_yz_m,hole_diameter_oversize_m,flange_outer_radius_m,flange_inner_radius_m)):
@@ -518,6 +578,9 @@ def drive_mount_gravity(bom_rows,masses,poses,*,static_loads=None,size_static_pa
             holding = result["static_holding"]
             holes = holding.get("fixture_block",{}).get("through_holes_x")
             holding["fixture_flange_projection"] = _flange_projection(arm.link("tool_flange").genome.section,holes,hole_position_tolerance_yz_m,hole_diameter_oversize_m,flange_outer_radius_m,flange_inner_radius_m)
+        if fastener_fit is not None:
+            holding = result["static_holding"]
+            holding["fastener_fit"] = _fastener_fit(holding.get("fixture_block",{}).get("through_holes_x"),fastener_fit)
     return result
 
 
@@ -538,14 +601,18 @@ def main(argv=None):
     parser.add_argument("--hole-diameter-oversize-m",type=float,help="Maximum increase in bore diameter (m)")
     parser.add_argument("--flange-outer-radius-m",type=float,help="Outside flange corner radius (m)")
     parser.add_argument("--flange-inner-radius-m",type=float,help="Inside flange corner radius (m)")
+    parser.add_argument("--fastener-fit",type=Path,help="JSON shank, minimum bores, flange centers and independent plate/flange placement errors")
     args = parser.parse_args(argv)
     try:
         masses = json.loads(args.masses.read_text(encoding="utf-8"),object_pairs_hook=_unique_names)
         load = json.loads(args.static_loads.read_text(encoding="utf-8"),object_pairs_hook=_unique_names) if args.static_loads else None
+        fit = json.loads(args.fastener_fit.read_text(encoding="utf-8"),object_pairs_hook=_unique_names) if args.fastener_fit else None
+        if args.fastener_fit and not isinstance(fit,dict):
+            raise ValueError("Fastener fit file must contain a JSON object")
         result = drive_mount_gravity(read_bom(args.bom),masses,load_waypoints(args.poses),static_loads=load,size_static_payload=args.size_static_payload,size_payload_com_axis=args.size_payload_com_axis,
                                    size_payload_com_direction=args.size_payload_com_direction,payload_com_box_m=args.payload_com_box_m,payload_com_tolerance_m=args.payload_com_tolerance_m,
                                    check_fixture_flange=args.check_fixture_flange,hole_position_tolerance_yz_m=args.hole_position_tolerance_yz_m,hole_diameter_oversize_m=args.hole_diameter_oversize_m,
-                                   flange_outer_radius_m=args.flange_outer_radius_m,flange_inner_radius_m=args.flange_inner_radius_m)
+                                   flange_outer_radius_m=args.flange_outer_radius_m,flange_inner_radius_m=args.flange_inner_radius_m,fastener_fit=fit)
         print(json.dumps(result,indent=2,allow_nan=False))
     except (OSError,KeyError,TypeError,ValueError,OverflowError) as exc:
         parser.error(str(exc))

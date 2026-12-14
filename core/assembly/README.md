@@ -8284,3 +8284,45 @@ rounded profile at the adverse hole center. Zero outside radius retains the
 four-face margin convention of the square-corner check. Radii apply only to
 the projected end section. The arm mass and holding calculation use the
 original section properties.
+
+#### Can a straight shank pass through both bores?
+
+A hole in the flange wall can have enough material around it and still miss
+its mating plate bore. The following study pairs the four plate holes from
+the preceding example with four flange holes in the same tool YZ frame. The
+order of `flange_centers_yz_m` must match the fixture block's bore list.
+
+```sh
+cat > /tmp/daedalus-paired-bores.json <<'JSON'
+{
+  "shank_diameter_m": 0.0028,
+  "plate_min_diameter_m": 0.003,
+  "flange_min_diameter_m": 0.003,
+  "plate_position_tolerance_yz_m": [0.00005, 0.00005],
+  "flange_position_tolerance_yz_m": [0.00005, 0.00005],
+  "flange_centers_yz_m": [[-0.014,-0.010],[-0.014,0.010],[0.014,-0.010],[0.014,0.010]]
+}
+JSON
+d=docs/physical_ai
+.venv/bin/python -m projects.manipulator.drive_mount_gravity \
+  "$d/offset-grip-flex-bom.csv" "$d/offset-grip-flex-masses.json" \
+  "$d/offset-grip-mount-poses.json" --static-loads /tmp/daedalus-flange-projection.json \
+  --fastener-fit /tmp/daedalus-paired-bores.json | jq '.static_holding.fastener_fit'
+```
+
+Use the maximum shank diameter and the minimum finished bore diameters. A
+shank center can move 0.100 mm in either bore. The two disks of possible
+shank centers overlap when the axes are at most 0.200 mm apart. Opposite
+position errors of 0.050 mm on each part give a worst separation of
+0.141421 mm, with **0.058579 mm of offset margin**. The maximum radial
+headroom shared by both bores at that separation is 0.029289 mm. Raising
+all four position half widths to 0.080 mm gives a separation of 0.226274 mm
+and a negative offset margin of −0.026274 mm.
+
+Each passing pair includes a feasible shank center for the reported adverse
+hole locations. Tangency counts as a geometric fit with zero clearance.
+The parts have a fixed relative pose, and each straight cylindrical fastener
+can center independently in parallel, circular, through bores. Threading,
+part flotation, coupled installation motion, angular error and joint strength
+are outside this calculation. Flange wall margin is reported by the separate
+`--check-fixture-flange` option.

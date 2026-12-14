@@ -11463,3 +11463,42 @@ Next check whether a single persistent sensor offset can explain the
 entire sequence. The guide and report queue were checked. All 13
 reports remained New with no replies. No job or issue was submitted.
 The balance remained 43 credits.
+
+### Paired bore fit on the flat-side plate
+
+A flange wall check alone missed a possible assembly failure. For
+the 10.2 mm plate and 28 × 14 mm pattern we modeled a free cylindrical
+shank of maximum diameter 2.50 mm through each pair. The two patterns
+have identical nominal centers, fixed relative pose and independent
+bounded errors along both transverse axes. We used 8 and 4 mm corner
+radii and a maximum flange bore of 3.10 mm for wall containment.
+
+| Position error per axis on each part (mm) | Wall margin (mm) | Radial headroom, 3.00 mm minimum bores (mm) | Radial headroom, 2.95 mm minimum bores (mm) |
+| ---: | ---: | ---: | ---: |
+| ±0.15 | 0.30 | 0.03787 | 0.01287 |
+| ±0.16 | 0.29 | 0.02373 | −0.00127 |
+| ±0.17 | 0.28 | 0.00958 | −0.01542 |
+| ±0.18 | 0.27 | −0.00456 | −0.02956 |
+| ±0.30 | 0.15 | −0.17426 | −0.19926 |
+
+With equal minimum diameters D and equal position half widths t,
+opposite errors separate the centers by 2√2 t. Each shank can use
+the midpoint, giving radial headroom (D − 2.50)/2 − √2 t in mm.
+The zero-clearance boundaries are 0.17678 and 0.15910 mm respectively.
+An asymmetric split of ±0.10 mm on the plate and ±0.20 mm on the
+flange gave the same passage margin as ±0.15 mm on each. The flange
+wall margin changed from 0.30 to 0.25 mm.
+
+Run `python -m scripts.check_offset_fasteners` for the
+[twelve cases](offset-grip-fastener-fit.json). The [fit check](../../core/assembly/README.md#can-a-straight-shank-pass-through-both-bores)
+agreed with all 16 combinations of error corners for each hole pair
+when comparing worst headroom. These illustrative limits neglect
+threads, tilt, angular pattern error and strength. Next assess the
+effect of a shared pattern rotation on the four pairs.
+
+WEB job 400 [constant bias](pai-2-compression.md#constant-bias-across-the-angle-sweep)
+alone could not explain the six outer matches. Next compare two
+endpoint readings with the full sweep under a bounded drift model.
+The WEB guide and issue queue were checked. All 13 reports remained
+New without replies and 43 credits remained. No upload or manual
+report was submitted.

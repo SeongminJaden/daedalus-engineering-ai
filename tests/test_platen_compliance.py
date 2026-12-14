@@ -1432,3 +1432,34 @@ def test_persistence_runs_and_independent_worst_angle_replay():
     delta = np.subtract(row["web"],row["source"])
     assert abs(delta[0]-delta[2])/4 <= result["channel_error"] < np.ptp(delta)/4
     assert delta[1] == pytest.approx(row["middle_change"]) and delta[1] > .073
+
+
+def test_persistent_outer_bias_requires_jitter_and_replays_joint_budget():
+    import json
+    from pathlib import Path
+    from scipy.optimize import linprog
+    from scripts.check_roller_bias import split_error, study
+
+    assert split_error([-.004,.004],.001)["jitter_per_channel"] == .001
+    assert split_error([.004,.004],.001)["jitter_per_channel"] == 0
+    assert split_error([.00401],.001) is None
+    with pytest.raises(ValueError):
+        split_error([],0)
+    data = Path(__file__).resolve().parents[1]/"docs/physical_ai"
+    replay = study(data)
+    archive = json.loads((data/"workcell-web-400-roller-bias.json").read_text())
+    assert len(replay["rows"]) == len(archive["rows"]) == 6
+    for row,reference in zip(replay["rows"],archive["rows"]):
+        assert row["phase"] == reference["phase"]
+        d = np.array(row["web_minus_source_outer_difference"])
+        assert d == pytest.approx(reference["web_minus_source_outer_difference"],abs=1e-9)
+        # Express d/4 as a constant correction plus a bounded residual.
+        # Scale to micro-units to avoid absolute LP tolerances near zero.
+        scale = 1e6
+        budget = replay["channel_error"]*scale
+        constraints = [[1,-1],[-1,-1]]*len(d)+[[1,1],[-1,1]]
+        rhs = [s*x*scale/4 for x in d for s in (1,-1)]+[budget,budget]
+        lp = linprog([0,1],constraints,rhs,bounds=[(None,None),(0,None)])
+        assert lp.success and lp.fun > 0
+        assert lp.fun/scale == pytest.approx(row["jitter_per_channel"],abs=1e-11)
+        assert max(abs(d/4-row["bias_per_channel"])) <= row["jitter_per_channel"]+1e-15

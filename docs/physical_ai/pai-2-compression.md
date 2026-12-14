@@ -2829,6 +2829,43 @@ The 22.686° classifications reproduce the profile-substitution study.
 A separate matrix rotation replays both worst-case force vectors.
 The calculation does not bound behavior between samples.
 
+#### Constant bias across the angle sweep
+
+Could a single fixed offset per outer channel explain a full sweep?
+We revisited only the six matched phase pairs that admitted a shared
+outer reading at all 51 ticks. The remaining 163 had already failed
+at one or more ticks. Each candidate explanation may fit a different
+unknown sensor bias, constant over the sweep. A known offset shared
+between the two explanations would cancel.
+
+Let d be WEB minus source for the left-minus-right reading at each
+tick. Both hypotheses have two outer sensors. Each sensor can absorb
+one quarter of the difference, with opposing signs. The minimum
+time-varying allowance per channel is therefore the span of d divided
+by eight. A signed constant contribution of (max d + min d)/8 per
+channel centers the remaining error. The absolute bias plus the
+varying allowance must fit within 500 parts per million of total
+force. The table gives the fitted components in those units.
+
+| Phase pair | Signed constant | Minimum varying allowance |
+| ---: | ---: | ---: |
+| 124 | −9.22 | 19.81 |
+| 125 | −451.13 | 26.12 |
+| 129 | −456.87 | 3.31 |
+| 130 | 113.08 | 9.19 |
+| 131 | 327.92 | 14.25 |
+| 132 | 287.92 | 19.46 |
+
+The two endpoint angles gave the extrema in every case. Constant
+bias alone cannot fit any of the six sequences exactly. Allowing
+27 parts per million to vary at each tick and reserving the other
+473 for fixed bias admits all six. These bounds describe a synthetic
+measurement model. Sensor drift and repeatability remain unmeasured.
+
+Run `python -m scripts.check_roller_bias` for the
+[paired time series](workcell-web-400-roller-bias.json). An independent
+linear program checks all 51 constraints per phase and the total budget.
+
 #### Which roller profiles reproduce the high central load?
 
 We evaluated all eight combinations of source and WEB roller profiles

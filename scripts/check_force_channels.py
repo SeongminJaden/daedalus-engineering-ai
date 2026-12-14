@@ -20,7 +20,7 @@ def minimum_error(source, web):
                 shared=((source[i]+web[j])/2).tolist())
 
 
-def force_grid(data, scales=(1.,), window=None, *, evaluate=None):
+def force_grid(data, scales=(1.,), window=None, *, evaluate=None, phase_ids=None):
     def read(name):
         return json.loads((data / f"workcell-web-400-{name}.json").read_text())
 
@@ -29,6 +29,8 @@ def force_grid(data, scales=(1.,), window=None, *, evaluate=None):
     center = prior["center"]
     group = slice(center-1, center+2)
     phases = prior["neighbor_shifts_deg"]
+    if phase_ids is not None:
+        phases = [phases[i] for i in phase_ids]
     base = next(row["base_offsets_deg"] for row in plan["results"] if row["center"] == center)
     commands = prior["results"][-1]["commands"]
     ticks = np.array([round(c["command_deg"]*1000) for c in commands])[:,None] + np.arange(-25,26)

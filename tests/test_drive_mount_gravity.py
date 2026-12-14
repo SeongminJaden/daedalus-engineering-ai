@@ -557,3 +557,44 @@ def test_rounded_flange_exact_tangency_circle_and_containment():
     for ro,ri in ((.016,0),(.017,.012),(0,.013),(-1,0),(0,float("nan"))):
         with pytest.raises(ValueError):
             _flange_projection(section,holes,None,None,ro,ri)
+
+
+def test_fastener_fit_shared_center_at_exact_boundary_with_independent_positions():
+    from projects.manipulator.drive_mount_gravity import _fastener_fit
+    holes=[dict(center_yz_m=[0,0],diameter_m=.004)]
+    # At the adverse centers, the 0.3/0.4 mm offsets produce 0.5 mm
+    # separation, split between two different radial allowances of 0.2/0.3 mm.
+    spec=dict(shank_diameter_m=.003,plate_min_diameter_m=.0034,flange_min_diameter_m=.0036,
+              plate_position_tolerance_yz_m=[.0001,.0001],flange_position_tolerance_yz_m=[.0001,.0002],
+              flange_centers_yz_m=[[.0001,-.0001]])
+    fit=_fastener_fit(holes,spec)
+    witness=fit["holes"][0]["worst_case"]
+    assert fit["passes"] and witness["separation_m"]==pytest.approx(.0005)
+    assert witness["offset_margin_m"]==0 and witness["radial_headroom_m"]==0
+    center=witness["common_shank_center_yz_m"]
+    assert math.dist(center,witness["plate_center_yz_m"])==pytest.approx(.0002)
+    assert math.dist(center,witness["flange_center_yz_m"])==pytest.approx(.0003)
+    bad=_fastener_fit(holes,dict(spec,flange_min_diameter_m=.003599))
+    assert bad["nominal_centers_pass"] and not bad["passes"]
+    assert bad["holes"][0]["worst_case"]["common_shank_center_yz_m"] is None
+
+
+def test_fastener_fit_individual_diameter_requirement_exact_fit_and_ordered_pattern():
+    from projects.manipulator.drive_mount_gravity import _fastener_fit
+    holes=[dict(center_yz_m=[0,0],diameter_m=.003),dict(center_yz_m=[.01,.01],diameter_m=.003)]
+    spec=dict(shank_diameter_m=.003,plate_min_diameter_m=.003,flange_min_diameter_m=.003,
+              plate_position_tolerance_yz_m=[0,0],flange_position_tolerance_yz_m=[0,0],
+              flange_centers_yz_m=[[0,0],[.01,.01]])
+    fit=_fastener_fit(holes,spec)
+    assert fit["passes"] and fit["governing_hole_indices"]==[0,1]
+    assert fit["holes"][1]["worst_case"]["common_shank_center_yz_m"]==[.01,.01]
+    insufficient=_fastener_fit(holes,dict(spec,plate_min_diameter_m=.0028,flange_min_diameter_m=.005))
+    assert not insufficient["passes"] and insufficient["maximum_center_separation_m"] is None
+    assert insufficient["minimum_radial_headroom_m"]==pytest.approx(-.0001)
+    assert not _fastener_fit(holes,dict(spec,flange_centers_yz_m=list(reversed(spec["flange_centers_yz_m"]))))["passes"]
+    for patch in [dict(plate_min_diameter_m=.004),dict(shank_diameter_m=0),dict(flange_centers_yz_m=[]),
+                  dict(flange_position_tolerance_yz_m=[0,-.1]),dict(plate_position_tolerance_yz_m=[0,float("inf")])]:
+        with pytest.raises(ValueError):
+            _fastener_fit(holes,dict(spec,**patch))
+    with pytest.raises(ValueError,match="requires static loads"):
+        drive_mount_gravity([],{}, {},fastener_fit=spec)

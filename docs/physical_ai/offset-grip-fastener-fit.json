@@ -1,0 +1,145 @@
+{
+  "block": {
+    "dimensions_m": [
+      0.010199999999999999,
+      0.1,
+      0.036
+    ],
+    "center_m": [
+      0.0050999999999999995,
+      -0.032,
+      0.0
+    ],
+    "density_kg_m3": 2700.0,
+    "through_holes_x": [
+      {
+        "center_yz_m": [
+          -0.014,
+          -0.007
+        ],
+        "diameter_m": 0.003
+      },
+      {
+        "center_yz_m": [
+          -0.014,
+          0.007
+        ],
+        "diameter_m": 0.003
+      },
+      {
+        "center_yz_m": [
+          0.014,
+          -0.007
+        ],
+        "diameter_m": 0.003
+      },
+      {
+        "center_yz_m": [
+          0.014,
+          0.007
+        ],
+        "diameter_m": 0.003
+      }
+    ]
+  },
+  "shank_mm": 2.5,
+  "maximum_flange_bore_mm": 3.1,
+  "rows": [
+    {
+      "minimum_diameter_mm": 3.0,
+      "plate_error_mm": 0.1,
+      "flange_error_mm": 0.2,
+      "wall_margin_mm": 0.25,
+      "radial_headroom_mm": 0.037867965644035745,
+      "passes": true
+    },
+    {
+      "minimum_diameter_mm": 3.0,
+      "plate_error_mm": 0.15,
+      "flange_error_mm": 0.15,
+      "wall_margin_mm": 0.30000000000000004,
+      "radial_headroom_mm": 0.037867965644035745,
+      "passes": true
+    },
+    {
+      "minimum_diameter_mm": 3.0,
+      "plate_error_mm": 0.16,
+      "flange_error_mm": 0.16,
+      "wall_margin_mm": 0.29,
+      "radial_headroom_mm": 0.02372583002030479,
+      "passes": true
+    },
+    {
+      "minimum_diameter_mm": 3.0,
+      "plate_error_mm": 0.17,
+      "flange_error_mm": 0.17,
+      "wall_margin_mm": 0.27999999999999997,
+      "radial_headroom_mm": 0.009583694396573842,
+      "passes": true
+    },
+    {
+      "minimum_diameter_mm": 3.0,
+      "plate_error_mm": 0.18,
+      "flange_error_mm": 0.18,
+      "wall_margin_mm": 0.27,
+      "radial_headroom_mm": -0.00455844122715708,
+      "passes": false
+    },
+    {
+      "minimum_diameter_mm": 3.0,
+      "plate_error_mm": 0.3,
+      "flange_error_mm": 0.3,
+      "wall_margin_mm": 0.15,
+      "radial_headroom_mm": -0.1742640687119285,
+      "passes": false
+    },
+    {
+      "minimum_diameter_mm": 2.95,
+      "plate_error_mm": 0.1,
+      "flange_error_mm": 0.2,
+      "wall_margin_mm": 0.25,
+      "radial_headroom_mm": 0.012867965644035943,
+      "passes": true
+    },
+    {
+      "minimum_diameter_mm": 2.95,
+      "plate_error_mm": 0.15,
+      "flange_error_mm": 0.15,
+      "wall_margin_mm": 0.30000000000000004,
+      "radial_headroom_mm": 0.012867965644035943,
+      "passes": true
+    },
+    {
+      "minimum_diameter_mm": 2.95,
+      "plate_error_mm": 0.16,
+      "flange_error_mm": 0.16,
+      "wall_margin_mm": 0.29,
+      "radial_headroom_mm": -0.0012741699796950078,
+      "passes": false
+    },
+    {
+      "minimum_diameter_mm": 2.95,
+      "plate_error_mm": 0.17,
+      "flange_error_mm": 0.17,
+      "wall_margin_mm": 0.27999999999999997,
+      "radial_headroom_mm": -0.015416305603425957,
+      "passes": false
+    },
+    {
+      "minimum_diameter_mm": 2.95,
+      "plate_error_mm": 0.18,
+      "flange_error_mm": 0.18,
+      "wall_margin_mm": 0.27,
+      "radial_headroom_mm": -0.029558441227156878,
+      "passes": false
+    },
+    {
+      "minimum_diameter_mm": 2.95,
+      "plate_error_mm": 0.3,
+      "flange_error_mm": 0.3,
+      "wall_margin_mm": 0.15,
+      "radial_headroom_mm": -0.1992640687119283,
+      "passes": false
+    }
+  ]
+}
