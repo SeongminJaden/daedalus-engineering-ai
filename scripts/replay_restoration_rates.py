@@ -49,7 +49,20 @@ def summarize(rows, variant):
                 worst=dict(center=peak["center"], **peak[variant]["worst"]))
 
 
-def measure(data, isolate=False):
+def shifted_plan(profiles, axes, study, case):
+    fixed = sorted(set(case["fixed"]) | {6, 11})
+    active = [i for i in range(1, len(axes)-1) if not {i-1, i, i+1}.issubset(fixed)]
+    results = []
+    for change in (-1.25, 1.25, 90., 180.):
+        angle = case["degrees"] + change
+        frozen = dict(case, fixed=fixed, degrees=angle)
+        rows = [placement(i, profiles, axes, study, frozen) for i in active]
+        results.append(dict(degrees=angle, **summarize(rows, "revised"),
+                            exceeded_by_center=[r["revised"]["exceeded"] for r in rows]))
+    return dict(fixed=fixed, active_centers=active, limit=case["limit"], results=results)
+
+
+def measure(data, isolate=False, shifted=False):
     def read(name):
         return json.loads((data / f"workcell-web-400-{name}.json").read_text())
 
@@ -60,6 +73,9 @@ def measure(data, isolate=False):
         if hulls[key]["sha256"] != hashes[key]["sha256"] or len(hulls[key]["xy_mm"]) != len(axes):
             raise ValueError("Mismatched profile set")
         profiles[key] = list(map(np.asarray, hulls[key]["xy_mm"]))
+    if shifted:
+        case, = [c for c in plans["results"] if c["center"] == 6]
+        return dict(job=plans["job"], **shifted_plan(profiles, axes, study, case))
     results = []
     for case in plans["results"]:
         if isolate:
@@ -87,5 +103,8 @@ def measure(data, isolate=False):
 if __name__ == "__main__":
     import argparse
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--isolate", action="store_true", help="Compare rollers 10 and 11 after restoring 6")
-    print(json.dumps(measure(Path("docs/physical_ai"), parser.parse_args().isolate), indent=2, allow_nan=False))
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--shifted", action="store_true", help="Freeze 6 and 11 and change the command")
+    mode.add_argument("--isolate", action="store_true", help="Compare rollers 10 and 11 after restoring 6")
+    args = parser.parse_args()
+    print(json.dumps(measure(Path("docs/physical_ai"), args.isolate, args.shifted), indent=2, allow_nan=False))

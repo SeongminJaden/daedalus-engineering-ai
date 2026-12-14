@@ -9825,3 +9825,39 @@ exceedances, while restoring profile 10 removed only one. The revised
 plan still needs testing at independent angles.
 The WEB dashboard still showed 13 New reports without replies and
 43 credits. No submission or new optimization was needed.
+
+### Sizing grasp translation
+
+For a fixture with known angular repeatability, use
+[`--size-layout-grasp-translation`](../../core/assembly/README.md#translation-tolerance-at-a-fixed-grasp-rotation).
+We retained the preceding 80 mm cube, 4 mm required gap and tracking
+limits, and allowed the solver to search up to 1.1 mm of translation.
+On the extended-to-folded segment we obtained the following guarded
+limits, rounded down to 0.00001 mm.
+
+| Rotation (mrad) | Translation (mm) |
+| ---: | ---: |
+| 0 | 0.99999 |
+| 5 | 0.65359 |
+| 7.2 | 0.50117 |
+| 10 | 0.30718 |
+| 12.5 | 0.13398 |
+| 14 | 0.03005 |
+| 15 | No supported translation |
+
+Each finite result before rounding agreed within 1e-12 m with the
+nominal surplus less the corner chord, `1 - 80 sqrt(3) sin(angle/2)`
+in mm with the angle in radians. The guard accounts for the last
+digit at zero rotation. At 10 mrad, all 36 moves passed at 0.307 mm.
+At 0.308 mm every bound was inconclusive. Each move used 200
+intervals. At 15 mrad even zero shift cannot establish the gap by
+this bound. Actual fixture repeatability remains unmeasured.
+
+WEB job 400 [half-turn control](pai-2-compression.md#half-turn-sensitivity-after-restoring-rollers-6-and-11)
+found 639 exceedances in 7,290 active comparisons at 187.1875° and
+none in the other three grids. A separate rotation implementation
+reproduced the center-10 majority change. The next control should
+separate radial bias from angular variation at rollers 7 and 10.
+The WEB guide and dashboard were checked. All 13 reports remained
+New without replies. No upload or issue was submitted. Balance
+remained 43 credits.

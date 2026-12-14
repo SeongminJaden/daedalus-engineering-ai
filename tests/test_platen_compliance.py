@@ -585,3 +585,45 @@ def test_conveyor_peak_need_not_have_the_most_exceedances():
             for i, n, d in [(1, 7, .3), (2, 0, .1), (3, 1, .4)]]
     assert summarize(rows, "revised") == dict(failing_centers=[1, 3], exceeded=8,
         pairs=30, worst=dict(center=3, difference=.4))
+
+
+def test_shifted_plan_keeps_every_triplet_touching_a_decoded_roller(monkeypatch):
+    from scripts import replay_restoration_rates as replay
+
+    case = dict(center=6, degrees=7.1875, fixed=[1, 2, 3, 4, 5, 7, 8, 9, 10], limit=.21)
+    seen = []
+
+    def trial(i, profiles, axes, study, frozen):
+        assert set(frozen["fixed"]) == set(range(1, 12))
+        seen.append((frozen["degrees"], i))
+        return dict(center=i, revised=dict(exceeded=int(i == 11), pairs=729,
+                                           worst=dict(difference=.25 if i == 11 else .1)))
+
+    monkeypatch.setattr(replay, "placement", trial)
+    result = replay.shifted_plan({}, range(13), {}, case)
+    assert result["active_centers"] == [1, 11]
+    assert seen == [(d, i) for d in (5.9375, 8.4375, 97.1875, 187.1875) for i in (1, 11)]
+    assert all(r["pairs"] == 1458 and r["exceeded_by_center"] == [0, 1] for r in result["results"])
+    assert 6 not in case["fixed"] and 11 not in case["fixed"]
+
+
+def test_half_turn_changes_load_when_only_roller_ten_uses_web_geometry():
+    import json
+    from pathlib import Path
+
+    data = Path(__file__).resolve().parents[1] / "docs/physical_ai"
+    hulls = json.loads((data / "workcell-web-400-roller-hulls.json").read_text())
+    axes = np.array(json.loads((data / "workcell-web-400-roller-width.json").read_text())["axes_xy_m"])
+
+    def middle(degrees, variant):
+        lanes = []
+        for i, offset in zip((9, 10, 11), (.5, .5, -.5)):
+            points = np.array(hulls[variant if i == 10 else "source"]["xy_mm"][i])
+            z = (points[:, 0] + 1j * points[:, 1]) * np.exp(1j * np.deg2rad(degrees + offset))
+            lanes.append(np.column_stack([z.real, z.imag]) + 1000 * (axes[i] - axes[10]))
+        return reactions(lanes, .8, stiffness_ratios=[1.1]*3)["shares"][1]
+
+    assert middle(7.1875, "source") == pytest.approx(.320184776)
+    assert middle(7.1875, "decoded") == pytest.approx(.324179057)
+    assert middle(187.1875, "source") == pytest.approx(.320188112)
+    assert middle(187.1875, "decoded") == pytest.approx(.644967324)

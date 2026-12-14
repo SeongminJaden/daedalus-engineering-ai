@@ -1,0 +1,181 @@
+{
+  "job": 400,
+  "fixed": [
+    3,
+    4,
+    5,
+    6,
+    8,
+    9,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22
+  ],
+  "active_centers": [
+    1,
+    2,
+    3,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    22
+  ],
+  "limit": 0.21,
+  "results": [
+    {
+      "degrees": 5.9375,
+      "failing_centers": [],
+      "exceeded": 0,
+      "pairs": 7290,
+      "worst": {
+        "center": 1,
+        "offsets_deg": [
+          0.5,
+          -0.5,
+          -0.5
+        ],
+        "stiffness_ratios": [
+          1.1,
+          1.1,
+          1.1
+        ],
+        "source": 0.34987172777919545,
+        "hybrid": 0.18245369538895329,
+        "difference": 0.16741803239024217,
+        "travel_mm": 0.8
+      },
+      "exceeded_by_center": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "degrees": 8.4375,
+      "failing_centers": [],
+      "exceeded": 0,
+      "pairs": 7290,
+      "worst": {
+        "center": 1,
+        "offsets_deg": [
+          -0.5,
+          0.5,
+          -0.5
+        ],
+        "stiffness_ratios": [
+          1.1,
+          1.1,
+          1.1
+        ],
+        "source": 0.3700097561266307,
+        "hybrid": 0.22523978413802495,
+        "difference": 0.14476997198860572,
+        "travel_mm": 0.8
+      },
+      "exceeded_by_center": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "degrees": 97.1875,
+      "failing_centers": [],
+      "exceeded": 0,
+      "pairs": 7290,
+      "worst": {
+        "center": 22,
+        "offsets_deg": [
+          -0.5,
+          0.5,
+          0.5
+        ],
+        "stiffness_ratios": [
+          1.1,
+          1.1,
+          1.1
+        ],
+        "source": 0.32135153657001103,
+        "hybrid": 0.14187874412130208,
+        "difference": 0.17947279244870895,
+        "travel_mm": 0.8
+      },
+      "exceeded_by_center": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "degrees": 187.1875,
+      "failing_centers": [
+        7,
+        10
+      ],
+      "exceeded": 639,
+      "pairs": 7290,
+      "worst": {
+        "center": 10,
+        "offsets_deg": [
+          0.5,
+          0.5,
+          -0.5
+        ],
+        "stiffness_ratios": [
+          1.1,
+          1.1,
+          1.1
+        ],
+        "source": 0.32018811237470995,
+        "hybrid": 0.6449673238415019,
+        "difference": 0.32477921146679195,
+        "travel_mm": 0.8
+      },
+      "exceeded_by_center": [
+        0,
+        0,
+        0,
+        0,
+        279,
+        0,
+        0,
+        360,
+        0,
+        0
+      ]
+    }
+  ]
+}

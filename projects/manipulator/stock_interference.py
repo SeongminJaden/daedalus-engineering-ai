@@ -70,14 +70,22 @@ def _grasp_loss(radius,translation,angle):
     return rotation_loss, math.fsum((translation,rotation_loss))
 
 
-def _size_grasp_rotations(uncertainties,records,required,missing,blocked):
+def _size_grasp_tolerance(uncertainties,records,required,missing,blocked,*,size_translation=False):
     from .backlash_sweep import _greatest_accepted
 
     results = {}
-    for name,(translation,requested) in uncertainties.items():
+    for name,(translation,rotation) in uncertainties.items():
         rows = [r for r in records if r.get("grasp",{}).get("attachment")==name]
-        output = dict(fixed_translation_m=translation,requested_rotation_rad=requested,
-                      required_distance_m=required,maximum_rotation_rad=None)
+        if size_translation:
+            requested = translation
+            maximum_key = "maximum_translation_m"
+            output = dict(fixed_rotation_rad=rotation,requested_translation_m=requested)
+        else:
+            requested = rotation
+            maximum_key = "maximum_rotation_rad"
+            output = dict(fixed_translation_m=translation,requested_rotation_rad=requested)
+        output.update(required_distance_m=required)
+        output[maximum_key] = None
         results[name] = output
         if missing:
             output.update(status="unassessed",unassessed_segments=missing)
@@ -90,8 +98,9 @@ def _size_grasp_rotations(uncertainties,records,required,missing,blocked):
                       limiting_pair=limiting["pair"],start=limiting["start"],end=limiting["end"],
                       intervals=limiting["intervals"],sample=limiting["limiting_sample"]["sample"])
 
-        def replay(angle):
-            _,loss = _grasp_loss(radius,translation,angle)
+        def replay(value):
+            shift,angle = (value,rotation) if size_translation else (translation,value)
+            _,loss = _grasp_loss(radius,shift,angle)
             return _tracking_lower(base,loss)
 
         fixed = replay(0.)
@@ -99,13 +108,14 @@ def _size_grasp_rotations(uncertainties,records,required,missing,blocked):
         if failed or base<required:
             output.update(status="pre_grasp_clearance_not_supported",sample_failures=failed)
         elif fixed<required:
-            output["status"] = "fixed_translation_exceeds_budget"
+            output["status"] = "fixed_rotation_exceeds_budget" if size_translation else "fixed_translation_exceeds_budget"
         else:
             maximum = (requested if replay(requested)>=required else
                        _greatest_accepted(requested,lambda a:replay(a)>=required))
             lower = replay(maximum)
             output.update(status="full_request" if maximum==requested else "limited",
-                          maximum_rotation_rad=maximum,replay_lower_distance_m=lower,replay_headroom_m=lower-required)
+                          replay_lower_distance_m=lower,replay_headroom_m=lower-required)
+            output[maximum_key] = maximum
     return results
 
 
@@ -181,7 +191,7 @@ def _relative_radii(arm,bodies,pairs):
     return result
 
 
-def sampled_self_interference(arm,layout,segments,pairs,*,continuous=False,tracking_errors=None,minimum_distance_m=None,attachment_boxes=None,grasp_uncertainties=None,size_grasp_rotation=False):
+def sampled_self_interference(arm,layout,segments,pairs,*,continuous=False,tracking_errors=None,minimum_distance_m=None,attachment_boxes=None,grasp_uncertainties=None,size_grasp_rotation=False,size_grasp_translation=False):
     continuous = continuous or tracking_errors is not None or grasp_uncertainties is not None
     pairs = [tuple(pair) for pair in pairs]
     bodies = {}
@@ -242,7 +252,7 @@ def sampled_self_interference(arm,layout,segments,pairs,*,continuous=False,track
                     if pair not in guarded_minima or guarded<guarded_minima[pair][0]:
                         guarded_minima[pair] = (guarded,distance_witness)
                 if r["status"]!="separated":
-                    if size_grasp_rotation:
+                    if size_grasp_rotation or size_grasp_translation:
                         blocked_pairs.setdefault(pair,witness)
                     key = r["status"]
                     if key not in failures or r["projection_margin_m"]<failures[key]["projection_margin_m"]:
@@ -324,6 +334,9 @@ def sampled_self_interference(arm,layout,segments,pairs,*,continuous=False,track
         if best is not None:
             result["status"] = "witnessed_grasp_shortfall"
     if size_grasp_rotation:
-        report["grasp_rotation_sizing"] = _size_grasp_rotations(grasp_uncertainties,grasp_bounds,
+        report["grasp_rotation_sizing"] = _size_grasp_tolerance(grasp_uncertainties,grasp_bounds,
             minimum_distance_m,missing,blocked_pairs)
+    if size_grasp_translation:
+        report["grasp_translation_sizing"] = _size_grasp_tolerance(grasp_uncertainties,grasp_bounds,
+            minimum_distance_m,missing,blocked_pairs,size_translation=True)
     return report

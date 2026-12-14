@@ -1226,6 +1226,37 @@ Run `python -m scripts.replay_restoration_rates` to reproduce the
 These static calculations reuse job 400 profiles. They do not measure
 physical forces or establish performance at other commands.
 
+#### Half-turn sensitivity after restoring rollers 6 and 11
+
+We froze the 18 source profiles in the corrected 7.1875° plan.
+Only rollers 0, 1, 2, 7, 10 and 23 retained WEB profiles. Ten
+placements touch those rollers. The other twelve compare identical
+triplets and were excluded from the counts. Each command used the
+same 729 phase, stiffness and travel combinations per active placement.
+
+| Command | Cases above 21 percentage points out of 7,290 | Peak absolute error (points) | Peak center |
+| ---: | ---: | ---: | ---: |
+| 5.9375° | 0 | 16.742 | 1 |
+| 8.4375° | 0 | 14.477 | 1 |
+| 97.1875° | 0 | 17.947 | 22 |
+| 187.1875° | 639 | 32.478 | 10 |
+
+The half-turn failures split between centers 7 (279) and 10 (360).
+In each triplet only the middle roller used the WEB geometry. At
+center 10 we held phase offsets at (+0.5°, +0.5°, −0.5°), all rate
+ratios at 1.1 and W/k at 0.8 mm. Turning from 7.1875° to 187.1875°
+changed the source middle share from 32.0185% to 32.0188%. Replacing
+only roller 10 changed the corresponding shares to 32.4179% and
+64.4967%. A check at the original orientation would miss the change
+in which roller carries most of the load.
+
+Run `python -m scripts.replay_restoration_rates --shifted` for the
+[command results and peak inputs](workcell-web-400-rate-shifted.json).
+The [single-roller regression](../../tests/test_platen_compliance.py)
+reconstructs the rotations with complex multiplication and uses the
+same equilibrium solver. This is a discrete static sensitivity test.
+The counts do not estimate operating frequencies or measured loads.
+
 #### Which roller profiles reproduce the high central load?
 
 We evaluated all eight combinations of source and WEB roller profiles

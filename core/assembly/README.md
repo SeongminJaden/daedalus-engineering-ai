@@ -6916,3 +6916,22 @@ for the limiting segment, pair and replayed bound. A fixed translation
 of 1.1 mm leaves a 3.900000 mm lower bound at zero rotation and
 returns `fixed_translation_exceeds_budget`. A missing requested segment leaves the tolerance unassessed.
 The reported angular allowance applies to the rigid enclosure model.
+
+#### Translation tolerance at a fixed grasp rotation
+
+For the same 80 mm cube and 4 mm flange clearance, replace the two
+grasp options in the preceding command with
+`--layout-grasp-uncertainty workpiece .0005 .01 --size-layout-grasp-translation`.
+At a fixed 10 mrad rotation tolerance the guarded distance is
+4.307183 mm before translation. The maximum supported center translation
+is 0.0003071825636532726 m across the extended-to-folded segment.
+Replaying this value in place of `.0005` gives a 4.000000 mm lower bound.
+A fixture specification of 0.30 mm rounds inward and leaves about 7 µm
+of modeled clearance above the requirement.
+
+At 15 mrad the rotation allowance alone consumes the budget and the
+result is `fixed_rotation_exceeds_budget`. Read
+`grasp_translation_sizing.workpiece` for the limiting pair, segment,
+signed headroom and replay. Both sizing flags can be used together.
+Each calculation holds the other **original** tolerance fixed. To test
+a new pair of tolerances, enter them together in the forward command.
