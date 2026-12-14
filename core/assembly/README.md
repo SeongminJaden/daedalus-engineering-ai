@@ -5482,3 +5482,34 @@ The 1.1 torque multiplier yields a 158.401494 N·m required rating and
 1.598506 N·m spare. The existing `tool_com_x_tolerance.holding_ratings`
 gives the nominal 20 kg comparison, 154.000269 N·m required and
 5.999731 N·m spare. These figures describe stationary gravity loading.
+
+#### Check the loaded 76 × 43 mm section during elbow startup
+
+At the specified 3.6 mm wall, place the 20.6 kg workpiece at tool-local
+(80, 40, 20) mm and the 0.5 kg rigidly attached tool at (51, 0, 0) mm.
+Each point contributes gravity and translational inertia at its own
+center. At full extension all axes start at rest, the elbow accelerates,
+and the other axes hold their angles.
+
+```sh
+python -m projects.manipulator.startup_torque --pose-rad 0 0 0 0 0 0 \
+  --joint j3_elbow --acceleration-rad-s2 4 --size-acceleration-range -4 4 \
+  --payload-kg 20.6 --payload-com-m .08 .04 .02 \
+  --tool-mass-kg .5 --tool-com-m .051 0 0 --compare-section forearm .076 .043 .0036 \
+  --limits-nm 10 160 130 15 66 15 --rating-reserve .09090909090909091
+```
+
+Read `candidate.output_rating_sizing.joints`. A reserve of 1/11 of rated
+output corresponds to a 1.1 multiplier on demand.
+
+| Joint | Torque at −4 rad/s² | Torque at +4 rad/s² | Required rating across both | Specified rating |
+| --- | ---: | ---: | ---: | ---: |
+| Shoulder | +115.718740 N·m | +172.283975 N·m | 189.512373 N·m | 160 N·m |
+| Elbow | +81.822692 N·m | +122.314609 N·m | 134.546070 N·m | 130 N·m |
+
+At +4 rad/s² the shoulder carries +144.001358 N·m of gravity torque
+and +28.282618 N·m of acceleration torque. Reversing acceleration brings
+the required shoulder rating down to 127.290614 N·m. These are rigid-body
+joint output demands at one pose. The point loads omit each object's
+rotational inertia about its own center. Motor capability and dynamic
+structural deflection require separate measurements or models.

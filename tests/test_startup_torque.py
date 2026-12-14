@@ -758,3 +758,27 @@ def test_common_probe_length_for_specified_35mm_stock_endpoints_replays():
     assert witness["pose"] == "extended" and witness["wall_m"] == pytest.approx(.0034)
     long = evaluate(.10758)
     assert long["nominal_eligible"] and not long["endpoints"]["minimum"]["eligible"]
+
+
+def test_separate_point_tool_and_workpiece_startup_witness():
+    case = dict(section_overrides={"forearm":Section(.076,.043,.0036)},limits_nm=[10,160,130,15,66,15],
+                acceleration_range_rad_s2=(-4,4),rating_reserve=1/11)
+    def evaluate(payload, center, tool=0., tool_center=(0,0,0)):
+        return startup_torque([0]*6,"j3_elbow",4.,payload_kg=payload,payload_com_m=center,
+                              tool_mass_kg=tool,tool_com_m=tool_center,**case)["candidate"]
+    both = evaluate(20.6,(.08,.04,.02),.5,(.051,0,0))
+    payload = evaluate(20.6,(.08,.04,.02))
+    tool = evaluate(.5,(.051,0,0))
+    bare = evaluate(0.,(0,0,0))
+    for j, row in both["joints"].items():
+        for component in ("gravity_nm","acceleration_nm"):
+            assert row[component] == pytest.approx(payload["joints"][j][component]+tool["joints"][j][component]
+                                                    -bare["joints"][j][component], abs=1e-11)
+    shoulder = both["output_rating_sizing"]["joints"]["j2_shoulder"]
+    assert shoulder["signed_endpoint_torques_nm"] == pytest.approx([115.7187401302,172.2839754658])
+    assert 1.1*shoulder["signed_endpoint_torques_nm"][0] < 160
+    assert shoulder["minimum_rating_nm"] == pytest.approx(189.5123730123)
+    assert shoulder["governing_accelerations_rad_s2"] == [4]
+    assert not shoulder["passes"]
+    with pytest.raises(ValueError,match="tool mass"):
+        evaluate(20.,(0,0,0),-.5)

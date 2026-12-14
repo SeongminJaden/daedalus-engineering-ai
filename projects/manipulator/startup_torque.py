@@ -282,7 +282,7 @@ def _common_probe_length(option):
     return result
 
 
-def startup_torque(pose_rad, joint, acceleration_rad_s2, *, payload_kg=0., payload_com_m=(0.,0.,0.), ratio=None, section_overrides=None, limits_nm=None,
+def startup_torque(pose_rad, joint, acceleration_rad_s2, *, payload_kg=0., payload_com_m=(0.,0.,0.), tool_mass_kg=0., tool_com_m=(0.,0.,0.), ratio=None, section_overrides=None, limits_nm=None,
                    acceleration_range_rad_s2=None, rating_reserve=0., motor_ratios=None, rotor_inertia_kg_m2=None,
                    motor_rating_nm=None, motor_speed_check_rad_s=None, transmission=None, running_point=None, output_speed_rad_s=None, speed_range_rad_s=None, additional_poses=None, interior_samples=0, gravity_structure=False,
                    forearm_stress_limit_pa=None, tool_bending_limit_m=None, forearm_walls_m=None, forearm_wall_deviations_m=None, export_selected_directory=None, tcp_bending_limit=None, probe_length_limit=None):
@@ -329,6 +329,9 @@ def startup_torque(pose_rad, joint, acceleration_rad_s2, *, payload_kg=0., paylo
     local_com = np.asarray(payload_com_m, dtype=float)
     if local_com.shape != (3,) or not np.isfinite(local_com).all():
         raise ValueError("Supply three finite tool-local payload center coordinates in metres")
+    tool_com = np.asarray(tool_com_m, dtype=float)
+    if not math.isfinite(tool_mass_kg) or tool_mass_kg < 0 or tool_com.shape != (3,) or not np.isfinite(tool_com).all():
+        raise ValueError("Supply a finite nonnegative tool mass and three finite tool-local tool center coordinates")
     ratings = None if limits_nm is None else np.asarray(limits_nm, dtype=float)
     if ratings is not None and (ratings.shape != (len(names),) or not np.isfinite(ratings).all() or (ratings < 0).any()):
         raise ValueError("Supply six finite nonnegative joint output limits in N m")
@@ -378,12 +381,18 @@ def startup_torque(pose_rad, joint, acceleration_rad_s2, *, payload_kg=0., paylo
     density = material.density_kg_m3
 
     def evaluate(design, q):
-        center = transform_point(forward_kinematics(design,q).tool, local_com)
+        tool_frame = forward_kinematics(design,q).tool
+        center = transform_point(tool_frame, local_com)
         jac = position_jacobian(design, q, point_world=center)
         arm_column = mass_matrix(design, q, density)[:, axis]
         unit_column = jac.T @ jac[:, axis]
         arm_gravity = joint_torques(design, q, density)
         unit_gravity = -jac.T @ gravity_vector()
+        if tool_mass_kg:
+            tool_center = transform_point(tool_frame, tool_com)
+            tool_jac = position_jacobian(design, q, point_world=tool_center)
+            arm_column = arm_column + tool_mass_kg * (tool_jac.T @ tool_jac[:, axis])
+            arm_gravity = arm_gravity - tool_mass_kg * (tool_jac.T @ gravity_vector())
         column = arm_column + payload_kg * unit_column
         gravity = arm_gravity + payload_kg * unit_gravity
         dynamic = column * acceleration_rad_s2
@@ -418,6 +427,8 @@ def startup_torque(pose_rad, joint, acceleration_rad_s2, *, payload_kg=0., paylo
             # With a single rotating joint the point follows a circle about its axis.
             unit_acceleration = np.cross(angular_axis, jac[:, axis])
             arm_velocity = coriolis_matrix(design, q, unit_velocity, density) @ unit_velocity
+            if tool_mass_kg:
+                arm_velocity += tool_mass_kg * (tool_jac.T @ np.cross(angular_axis, tool_jac[:, axis]))
             payload_velocity = jac.T @ unit_acceleration
             # Centripetal reaction produces no moment about the sole rotating axis.
             arm_velocity[axis] = payload_velocity[axis] = 0.
@@ -507,7 +518,7 @@ def startup_torque(pose_rad, joint, acceleration_rad_s2, *, payload_kg=0., paylo
         if gravity_structure or any(v is not None for v in (forearm_stress_limit_pa, tool_bending_limit_m, tcp_bending_limit, probe_length_limit)):
             sampled = poses if poses is not None else {"primary":q.tolist()}
             structure = beam_response(
-                design, sampled, material, payload_kg, 0., (0.,0.,0.), payload_com_m=local_com)
+                design, sampled, material, payload_kg, tool_mass_kg, tool_com, payload_com_m=local_com)
             checks = {}
             if forearm_stress_limit_pa is not None:
                 checks["forearm_root_normal_stress"] = forearm_stress_check(structure, forearm_stress_limit_pa)
@@ -529,7 +540,7 @@ def startup_torque(pose_rad, joint, acceleration_rad_s2, *, payload_kg=0., paylo
 
     baseline = evaluate_design(arm)
     report = dict(pose_rad=q.tolist(), accelerating_joint=joint, acceleration_rad_s2=acceleration_rad_s2,
-                  payload_kg=payload_kg, payload_com_m=local_com.tolist(), reduction_magnitude=ratio, baseline=baseline)
+                  payload_kg=payload_kg, payload_com_m=local_com.tolist(), tool_mass_kg=tool_mass_kg, tool_com_m=tool_com.tolist(), reduction_magnitude=ratio, baseline=baseline)
     if poses is not None:
         report["sampled_poses_rad"] = poses
         if interior_samples:
@@ -593,7 +604,7 @@ def startup_torque(pose_rad, joint, acceleration_rad_s2, *, payload_kg=0., paylo
             chosen = build_arm(chosen_sections)
             if chosen.link("forearm").mass_kg(density) != selected["forearm_mass_kg"]:
                 raise ValueError("Selected forearm mass differs from export geometry")
-            evidence = dict(gauge=selected, payload_kg=payload_kg, payload_com_m=local_com.tolist(),
+            evidence = dict(gauge=selected, payload_kg=payload_kg, payload_com_m=local_com.tolist(), tool_mass_kg=tool_mass_kg, tool_com_m=tool_com.tolist(),
                             moving_joint=joint, poses_rad=poses or {"primary":q.tolist()},
                             speed_range_rad_s=speed_span.tolist(), acceleration_range_rad_s2=span.tolist(),
                             output_limits_nm=report["output_limits_nm"], rating_reserve=rating_reserve)
@@ -628,6 +639,8 @@ if __name__ == "__main__":
     parser.add_argument("--joint", required=True)
     parser.add_argument("--acceleration-rad-s2", required=True, type=float)
     parser.add_argument("--payload-kg", type=float, default=0.)
+    parser.add_argument("--tool-mass-kg", type=float, default=0., help="Fixed tool point mass in kg")
+    parser.add_argument("--tool-com-m", type=float, nargs=3, default=(0.,0.,0.), help="Fixed tool center in tool-local metres")
     parser.add_argument("--payload-com-m", type=float, nargs=3, default=(0.,0.,0.), metavar=("X","Y","Z"),
                         help="Point payload center relative to the rigid tool frame in metres")
     parser.add_argument("--ratio", type=float, help="Ideal motor-to-joint reduction magnitude on the accelerating axis")
@@ -652,7 +665,7 @@ if __name__ == "__main__":
     args = parser.parse_args()
     try:
         print(json.dumps(startup_torque(args.pose_rad, args.joint, args.acceleration_rad_s2,
-                         payload_kg=args.payload_kg, payload_com_m=args.payload_com_m, ratio=args.ratio,
+                         payload_kg=args.payload_kg, payload_com_m=args.payload_com_m, tool_mass_kg=args.tool_mass_kg, tool_com_m=args.tool_com_m, ratio=args.ratio,
                          additional_poses=load_waypoints(args.additional_poses) if args.additional_poses else None, interior_samples=args.interior_samples, gravity_structure=args.gravity_structure,
                          forearm_stress_limit_pa=args.forearm_stress_limit_pa, tool_bending_limit_m=args.tool_bending_limit_m, forearm_walls_m=args.forearm_walls_m, forearm_wall_deviations_m=args.forearm_wall_deviation_m, export_selected_directory=args.export_selected, tcp_bending_limit=args.tcp_bending_limit, probe_length_limit=args.probe_length_limit,
                          acceleration_range_rad_s2=args.size_acceleration_range, rating_reserve=args.rating_reserve,

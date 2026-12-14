@@ -8511,3 +8511,29 @@ wall endpoints passed the bundle audit.
 
 The refreshed WEB dashboard showed 13 New reports without replies.
 The balance was 43 credits and no job was submitted.
+
+### Elbow startup with two offset masses
+
+On 2026-12-14 the 76 × 43 × 3.6 mm arm at full extension was evaluated
+from rest with a 20.6 kg workpiece at (80, 40, 20) mm and a 0.5 kg
+tool at (51, 0, 0) mm in the tool frame. Only the elbow accelerates.
+Applying the same 1.1 multiplier to each absolute joint output gives
+the following required ratings in N·m.
+
+| Elbow acceleration (rad/s²) | Shoulder | Elbow | Wrist pitch |
+| ---: | ---: | ---: | ---: |
+| −4 | 127.291 | 90.005 | 43.893 |
+| 0 | 158.401 | 112.276 | 54.921 |
+| +4 | 189.512 | 134.546 | 65.949 |
+
+A central difference of each mass center position at ±0.00001 rad
+reproduced the shoulder–elbow mass matrix term of 7.070654 kg·m².
+For the acceleration interval, divide the six ratings (10, 160, 130,
+15, 66, 15) by 1.1. The upper bound was +0.205523785 rad/s².
+Direct checks passed at +0.20552 and failed at +0.20553 rad/s².
+This is an instantaneous rigid-body estimate at one pose with separate
+point masses. The calculation excludes motor rotor inertia, friction,
+elastic vibration and motion elsewhere on the path.
+
+The refreshed WEB dashboard listed 13 New reports without replies and
+43 credits. No new optimization job was submitted.

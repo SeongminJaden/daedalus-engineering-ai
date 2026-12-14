@@ -109,6 +109,13 @@ centered at +51 mm, the 3.4 mm wall gave 371.233 and 368.619 µm of
 peak working-point displacement, respectively. Only the latter met the
 370 µm allowance. [Reproduce the load and clearance checks](docs/physical_ai/execution_log.md#equal-mass-forearm-comparison).
 
+**Elbow startup at full extension.** For the 76 × 43 mm forearm with a
+3.6 mm wall, a 20.6 kg workpiece and a separate 0.5 kg tool, the required
+shoulder rating rises from 158.401 N·m at rest to 189.512 N·m at +4 rad/s²
+elbow acceleration. With a 1.1 multiplier and 160 N·m shoulder rating,
+the positive acceleration limit at this pose is 0.20552 rad/s².
+[Load case and numerical cross-check](docs/physical_ai/execution_log.md#elbow-startup-with-two-offset-masses).
+
 [Project website](https://SeongminJaden.github.io/daedalus-engineering-ai/) · [한국어 소개](KR.md) · [Physical AI development plan](docs/physical_ai/README.md)
 
 ---
