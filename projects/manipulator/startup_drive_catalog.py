@@ -50,9 +50,88 @@ def _fields(record, required, optional=()):
         raise ValueError(f"Expected fields {', '.join(required)}. Optional fields: {', '.join(optional)}")
 
 
-def _screen_part(part, target, speed, allowed, acceleration):
+def _running_points(settings):
+    if "running_points" not in settings:
+        return {}
+    rows = settings["running_points"]
+    if not isinstance(rows,list) or not rows:
+        raise ValueError("running_points requires a nonempty list of named operating points")
+    points = {}
+    for row in rows:
+        _fields(row,("name","output_torque_nm","output_speed_rad_s"))
+        name = row["name"]
+        if not isinstance(name,str) or not name.strip() or name in points:
+            raise ValueError("Supply a distinct name for each running point")
+        points[name] = (_number(row["output_torque_nm"],"output_torque_nm"),
+                        _number(row["output_speed_rad_s"],"output_speed_rad_s",positive=True))
+    return points
+
+
+def _running_curve(part):
+    if "motor_running_curve" not in part:
+        return []
+    rows = part["motor_running_curve"]
+    if not isinstance(rows,list) or len(rows)<2:
+        raise ValueError("motor_running_curve requires at least two speed/torque knots")
+    curve = []
+    for pair in rows:
+        if not isinstance(pair,(list,tuple)) or len(pair)!=2:
+            raise ValueError("Each running curve knot requires speed and torque")
+        speed,torque = (_number(pair[0],"curve speed"),_number(pair[1],"curve torque"))
+        if curve and speed<=curve[-1][0]:
+            raise ValueError("Running curve speeds must strictly increase")
+        curve.append((speed,torque))
+    return curve
+
+
+def _screen_running(part,points,ratio,gearbox_rating,motor_speed):
+    curve = _running_curve(part)
+    efficiency = None
+    if "running_transfer_efficiency" in part:
+        efficiency = _number(part["running_transfer_efficiency"],"running_transfer_efficiency",positive=True)
+        if efficiency>1:
+            raise ValueError("Running transfer efficiency must be at most one")
+    results = {}
+    for name,(output_torque,output_speed) in points.items():
+        speed = output_speed*ratio
+        demand = output_torque/(ratio*efficiency) if efficiency is not None else None
+        available = None
+        for (left,a),(right,b) in zip(curve,curve[1:]):
+            if left<=speed<=right:
+                available = a+(b-a)*(speed-left)/(right-left)
+                break
+        failures = []
+        if not curve:
+            failures.append("missing_curve")
+        elif available is None:
+            failures.append("outside_curve")
+        if demand is None:
+            failures.append("missing_running_efficiency")
+        elif available is not None and demand>available:
+            failures.append("motor_running_torque")
+        if speed>motor_speed:
+            failures.append("motor_speed")
+        if output_torque>gearbox_rating:
+            failures.append("gearbox_output_torque")
+        if "output_speed_rating_rad_s" in part and output_speed>_number(part["output_speed_rating_rad_s"],"output_speed_rating_rad_s"):
+            failures.append("gearbox_output_speed")
+        # Round the displayed available rating toward the conservative side.
+        rating = float(available) if available is not None else None
+        if rating is not None and rating>available:
+            rating = math.nextafter(rating,0.)
+        results[name] = dict(passes=not failures,failures=failures,output_torque_nm=float(output_torque),
+                             output_speed_rad_s=float(output_speed),required_motor_speed_rad_s=minimum_holding_rating(speed,0.),
+                             required_motor_torque_nm=minimum_holding_rating(demand,0.) if demand is not None else None,
+                             available_motor_torque_nm=rating,
+                             torque_headroom_nm=float(available-demand) if available is not None and demand is not None else None,
+                             motor_curve_output_headroom_nm=float(available*ratio*efficiency-output_torque)
+                                 if available is not None and efficiency is not None else None)
+    return results
+
+
+def _screen_part(part, target, speed, allowed, acceleration, points):
     required = ("name","ratio","output_torque_rating_nm","motor_torque_rating_nm","motor_max_speed_rad_s","blocked_output_transfer_factor")
-    _fields(part,required,("input_inertia_kg_m2","output_speed_rating_rad_s"))
+    _fields(part,required,("input_inertia_kg_m2","output_speed_rating_rad_s","running_transfer_efficiency","motor_running_curve"))
     name = part["name"]
     if not isinstance(name,str) or not name.strip():
         raise ValueError("Each drive needs a nonempty name")
@@ -73,12 +152,18 @@ def _screen_part(part, target, speed, allowed, acceleration):
                   motor_startup_torque=motor_rating>=shaft_torque, motor_speed=motor_speed>=shaft_speed)
     if "output_speed_rating_rad_s" in part:
         checks["gearbox_output_speed"] = _number(part["output_speed_rating_rad_s"],"output_speed_rating_rad_s")>=speed
-    return dict(name=name,ratio=float(ratio),passes=all(checks.values()),checks=checks,
+    running = _screen_running(part,points,ratio,gearbox_rating,motor_speed)
+    if running:
+        checks["running_points"] = all(v["passes"] for v in running.values())
+    result = dict(name=name,ratio=float(ratio),passes=all(checks.values()),checks=checks,
                 required_motor_torque_nm=minimum_holding_rating(shaft_torque,0.),
                 motor_torque_headroom_nm=float(motor_rating-shaft_torque),
                 required_motor_speed_rad_s=minimum_holding_rating(shaft_speed,0.),
                 motor_speed_headroom_rad_s=float(motor_speed-shaft_speed),gearbox_output_headroom_nm=float(gearbox_rating-target),
                 input_inertial_torque_bound_nm=float(rotor) if acceleration is not None else None)
+    if running:
+        result["running_points"] = running
+    return result
 
 
 def screen_catalog(sizing, catalog):
@@ -92,7 +177,7 @@ def screen_catalog(sizing, catalog):
     results = {}
     for axis in names:
         settings = catalog["axes"][axis]
-        _fields(settings,("required_output_speed_rad_s","drives"),("allowed_ratios","maximum_abs_startup_acceleration_rad_s2"))
+        _fields(settings,("required_output_speed_rad_s","drives"),("allowed_ratios","maximum_abs_startup_acceleration_rad_s2","running_points"))
         speed = _number(settings["required_output_speed_rad_s"],"required_output_speed_rad_s")
         acceleration = None
         if "maximum_abs_startup_acceleration_rad_s2" in settings:
@@ -114,7 +199,8 @@ def screen_catalog(sizing, catalog):
                      if axis in combo["accelerations_rad_s2"]]
             if any(_number(v,"witness acceleration")>acceleration for v in known):
                 raise ValueError(f"Acceleration bound on {axis} is below a recorded startup witness")
-        parts = [_screen_part(p,target,speed,allowed,acceleration) for p in settings["drives"]]
+        points = _running_points(settings)
+        parts = [_screen_part(p,target,speed,allowed,acceleration,points) for p in settings["drives"]]
         if len({p["name"] for p in parts}) != len(parts):
             raise ValueError(f"Repeated drive name on {axis}")
         viable = [p["name"] for p in parts if p["passes"]]

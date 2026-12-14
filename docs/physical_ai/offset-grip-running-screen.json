@@ -1,0 +1,465 @@
+{
+  "all_axes_have_passing_drive": true,
+  "axes": {
+    "j1_base_yaw": {
+      "required_installed_rating_nm": 1.3661786658697455,
+      "required_output_speed_rad_s": 2.0,
+      "startup_witness": {
+        "check": "startup_joint_output",
+        "joint": "j1_base_yaw",
+        "required_rating_nm": 1.0661786658697454,
+        "rating_nm": 10.0,
+        "headroom_nm": 8.933821334130254,
+        "stock": "nominal",
+        "wall_m": 0.006,
+        "pose": "primary",
+        "governing_combinations": [
+          {
+            "accelerations_rad_s2": {
+              "j3_elbow": -4.0,
+              "j2_shoulder": -3.0
+            },
+            "signed_output_nm": -0.9692533326088593
+          },
+          {
+            "accelerations_rad_s2": {
+              "j3_elbow": 4.0,
+              "j2_shoulder": 3.0
+            },
+            "signed_output_nm": 0.9692533326088593
+          }
+        ],
+        "payload_case": "high",
+        "payload_kg": 20.610000000000003,
+        "dimension_case": "nominal",
+        "outer_height_m": 0.0815,
+        "outer_width_m": 0.0425
+      },
+      "passing_drives": [
+        "Base 20"
+      ],
+      "drives": [
+        {
+          "name": "Base 20",
+          "ratio": 20.0,
+          "passes": true,
+          "checks": {
+            "compatible_ratio": true,
+            "gearbox_output_torque": true,
+            "motor_startup_torque": true,
+            "motor_speed": true,
+            "gearbox_output_speed": true,
+            "running_points": true
+          },
+          "required_motor_torque_nm": 0.07589881477054142,
+          "motor_torque_headroom_nm": 0.02410118522945859,
+          "required_motor_speed_rad_s": 40.0,
+          "motor_speed_headroom_rad_s": 20.0,
+          "gearbox_output_headroom_nm": 0.6338213341302545,
+          "input_inertial_torque_bound_nm": 0.0,
+          "running_points": {
+            "carry": {
+              "passes": true,
+              "failures": [],
+              "output_torque_nm": 1.0,
+              "output_speed_rad_s": 2.0,
+              "required_motor_speed_rad_s": 40.0,
+              "required_motor_torque_nm": 0.05555555555555556,
+              "available_motor_torque_nm": 0.08666666666666667,
+              "torque_headroom_nm": 0.031111111111111117,
+              "motor_curve_output_headroom_nm": 0.56
+            }
+          }
+        }
+      ]
+    },
+    "j2_shoulder": {
+      "required_installed_rating_nm": 195.57889098142044,
+      "required_output_speed_rad_s": 1.1,
+      "startup_witness": {
+        "check": "startup_joint_output",
+        "joint": "j2_shoulder",
+        "required_rating_nm": 195.27889098142043,
+        "rating_nm": 195.5,
+        "headroom_nm": 0.22110901857956833,
+        "stock": "maximum",
+        "wall_m": 0.0062,
+        "pose": "extended",
+        "governing_combinations": [
+          {
+            "accelerations_rad_s2": {
+              "j3_elbow": 4.0,
+              "j2_shoulder": 3.0
+            },
+            "signed_output_nm": 177.526264528564
+          }
+        ],
+        "payload_case": "high",
+        "payload_kg": 20.610000000000003,
+        "dimension_case": "nominal",
+        "outer_height_m": 0.0815,
+        "outer_width_m": 0.0425
+      },
+      "passing_drives": [
+        "Sustained 50"
+      ],
+      "drives": [
+        {
+          "name": "Revised 50",
+          "ratio": 50.0,
+          "passes": false,
+          "checks": {
+            "compatible_ratio": true,
+            "gearbox_output_torque": true,
+            "motor_startup_torque": true,
+            "motor_speed": true,
+            "gearbox_output_speed": true,
+            "running_points": false
+          },
+          "required_motor_torque_nm": 4.421197577364899,
+          "motor_torque_headroom_nm": 0.07880242263510137,
+          "required_motor_speed_rad_s": 55.00000000000001,
+          "motor_speed_headroom_rad_s": 4.999999999999996,
+          "gearbox_output_headroom_nm": 4.421109018579557,
+          "input_inertial_torque_bound_nm": 0.075,
+          "running_points": {
+            "lift": {
+              "passes": true,
+              "failures": [],
+              "output_torque_nm": 180.0,
+              "output_speed_rad_s": 0.6,
+              "required_motor_speed_rad_s": 30.0,
+              "required_motor_torque_nm": 4.0,
+              "available_motor_torque_nm": 4.199999999999999,
+              "torque_headroom_nm": 0.20000000000000012,
+              "motor_curve_output_headroom_nm": 9.000000000000005
+            },
+            "carry": {
+              "passes": false,
+              "failures": [
+                "motor_running_torque"
+              ],
+              "output_torque_nm": 170.0,
+              "output_speed_rad_s": 1.1,
+              "required_motor_speed_rad_s": 55.00000000000001,
+              "required_motor_torque_nm": 3.777777777777778,
+              "available_motor_torque_nm": 3.6999999999999993,
+              "torque_headroom_nm": -0.077777777777778,
+              "motor_curve_output_headroom_nm": -3.5000000000000098
+            }
+          }
+        },
+        {
+          "name": "Sustained 50",
+          "ratio": 50.0,
+          "passes": true,
+          "checks": {
+            "compatible_ratio": true,
+            "gearbox_output_torque": true,
+            "motor_startup_torque": true,
+            "motor_speed": true,
+            "gearbox_output_speed": true,
+            "running_points": true
+          },
+          "required_motor_torque_nm": 4.421197577364899,
+          "motor_torque_headroom_nm": 0.07880242263510137,
+          "required_motor_speed_rad_s": 55.00000000000001,
+          "motor_speed_headroom_rad_s": 4.999999999999996,
+          "gearbox_output_headroom_nm": 4.421109018579557,
+          "input_inertial_torque_bound_nm": 0.075,
+          "running_points": {
+            "lift": {
+              "passes": true,
+              "failures": [],
+              "output_torque_nm": 180.0,
+              "output_speed_rad_s": 0.6,
+              "required_motor_speed_rad_s": 30.0,
+              "required_motor_torque_nm": 4.0,
+              "available_motor_torque_nm": 4.319999999999999,
+              "torque_headroom_nm": 0.32000000000000023,
+              "motor_curve_output_headroom_nm": 14.40000000000001
+            },
+            "carry": {
+              "passes": true,
+              "failures": [],
+              "output_torque_nm": 170.0,
+              "output_speed_rad_s": 1.1,
+              "required_motor_speed_rad_s": 55.00000000000001,
+              "required_motor_torque_nm": 3.777777777777778,
+              "available_motor_torque_nm": 3.8999999999999995,
+              "torque_headroom_nm": 0.12222222222222218,
+              "motor_curve_output_headroom_nm": 5.499999999999998
+            }
+          }
+        }
+      ]
+    },
+    "j3_elbow": {
+      "required_installed_rating_nm": 133.15887395210754,
+      "required_output_speed_rad_s": 2.0,
+      "startup_witness": {
+        "check": "startup_joint_output",
+        "joint": "j3_elbow",
+        "required_rating_nm": 132.85887395210753,
+        "rating_nm": 145.0,
+        "headroom_nm": 12.14112604789247,
+        "stock": "maximum",
+        "wall_m": 0.0062,
+        "pose": "extended",
+        "governing_combinations": [
+          {
+            "accelerations_rad_s2": {
+              "j3_elbow": 4.0,
+              "j2_shoulder": 3.0
+            },
+            "signed_output_nm": 120.78079450191592
+          }
+        ],
+        "payload_case": "high",
+        "payload_kg": 20.610000000000003,
+        "dimension_case": "nominal",
+        "outer_height_m": 0.0815,
+        "outer_width_m": 0.0425
+      },
+      "passing_drives": [
+        "Elbow 50"
+      ],
+      "drives": [
+        {
+          "name": "Elbow 50",
+          "ratio": 50.0,
+          "passes": true,
+          "checks": {
+            "compatible_ratio": true,
+            "gearbox_output_torque": true,
+            "motor_startup_torque": true,
+            "motor_speed": true,
+            "gearbox_output_speed": true,
+            "running_points": true
+          },
+          "required_motor_torque_nm": 3.059086087824612,
+          "motor_torque_headroom_nm": 0.14091391217538823,
+          "required_motor_speed_rad_s": 100.0,
+          "motor_speed_headroom_rad_s": 10.0,
+          "gearbox_output_headroom_nm": 11.841126047892459,
+          "input_inertial_torque_bound_nm": 0.1,
+          "running_points": {
+            "carry": {
+              "passes": true,
+              "failures": [],
+              "output_torque_nm": 110.0,
+              "output_speed_rad_s": 2.0,
+              "required_motor_speed_rad_s": 100.0,
+              "required_motor_torque_nm": 2.4444444444444446,
+              "available_motor_torque_nm": 2.618181818181818,
+              "torque_headroom_nm": 0.17373737373737386,
+              "motor_curve_output_headroom_nm": 7.818181818181824
+            }
+          }
+        }
+      ]
+    },
+    "j4_wrist_roll": {
+      "required_installed_rating_nm": 9.715806241065822,
+      "required_output_speed_rad_s": 3.0,
+      "startup_witness": {
+        "check": "startup_joint_output",
+        "joint": "j4_wrist_roll",
+        "required_rating_nm": 9.415806241065821,
+        "rating_nm": 15.0,
+        "headroom_nm": 5.584193758934179,
+        "stock": "nominal",
+        "wall_m": 0.006,
+        "pose": "primary",
+        "governing_combinations": [
+          {
+            "accelerations_rad_s2": {
+              "j3_elbow": 4.0,
+              "j2_shoulder": 3.0
+            },
+            "signed_output_nm": -8.55982385551438
+          }
+        ],
+        "payload_case": "high",
+        "payload_kg": 20.610000000000003,
+        "dimension_case": "nominal",
+        "outer_height_m": 0.0815,
+        "outer_width_m": 0.0425
+      },
+      "passing_drives": [
+        "Roll 20"
+      ],
+      "drives": [
+        {
+          "name": "Roll 20",
+          "ratio": 20.0,
+          "passes": true,
+          "checks": {
+            "compatible_ratio": true,
+            "gearbox_output_torque": true,
+            "motor_startup_torque": true,
+            "motor_speed": true,
+            "gearbox_output_speed": true,
+            "running_points": true
+          },
+          "required_motor_torque_nm": 0.5397670133925457,
+          "motor_torque_headroom_nm": 0.11023298660745436,
+          "required_motor_speed_rad_s": 60.0,
+          "motor_speed_headroom_rad_s": 20.0,
+          "gearbox_output_headroom_nm": 5.284193758934178,
+          "input_inertial_torque_bound_nm": 0.0,
+          "running_points": {
+            "carry": {
+              "passes": true,
+              "failures": [],
+              "output_torque_nm": 7.0,
+              "output_speed_rad_s": 3.0,
+              "required_motor_speed_rad_s": 60.0,
+              "required_motor_torque_nm": 0.3888888888888889,
+              "available_motor_torque_nm": 0.5525,
+              "torque_headroom_nm": 0.16361111111111115,
+              "motor_curve_output_headroom_nm": 2.9450000000000007
+            }
+          }
+        }
+      ]
+    },
+    "j5_wrist_pitch": {
+      "required_installed_rating_nm": 56.430061763377026,
+      "required_output_speed_rad_s": 2.0,
+      "startup_witness": {
+        "check": "startup_joint_output",
+        "joint": "j5_wrist_pitch",
+        "required_rating_nm": 56.13006176337702,
+        "rating_nm": 69.0,
+        "headroom_nm": 12.869938236622978,
+        "stock": "nominal",
+        "wall_m": 0.006,
+        "pose": "extended",
+        "governing_combinations": [
+          {
+            "accelerations_rad_s2": {
+              "j3_elbow": 4.0,
+              "j2_shoulder": 3.0
+            },
+            "signed_output_nm": 51.02732887579729
+          }
+        ],
+        "payload_case": "high",
+        "payload_kg": 20.610000000000003,
+        "dimension_case": "nominal",
+        "outer_height_m": 0.0815,
+        "outer_width_m": 0.0425
+      },
+      "passing_drives": [
+        "Pitch 40"
+      ],
+      "drives": [
+        {
+          "name": "Pitch 40",
+          "ratio": 40.0,
+          "passes": true,
+          "checks": {
+            "compatible_ratio": true,
+            "gearbox_output_torque": true,
+            "motor_startup_torque": true,
+            "motor_speed": true,
+            "gearbox_output_speed": true,
+            "running_points": true
+          },
+          "required_motor_torque_nm": 1.5675017156493618,
+          "motor_torque_headroom_nm": 0.13249828435063818,
+          "required_motor_speed_rad_s": 80.0,
+          "motor_speed_headroom_rad_s": 10.0,
+          "gearbox_output_headroom_nm": 12.569938236622974,
+          "input_inertial_torque_bound_nm": 0.0,
+          "running_points": {
+            "carry": {
+              "passes": true,
+              "failures": [],
+              "output_torque_nm": 45.0,
+              "output_speed_rad_s": 2.0,
+              "required_motor_speed_rad_s": 80.0,
+              "required_motor_torque_nm": 1.25,
+              "available_motor_torque_nm": 1.3977777777777778,
+              "torque_headroom_nm": 0.1477777777777779,
+              "motor_curve_output_headroom_nm": 5.320000000000004
+            }
+          }
+        }
+      ]
+    },
+    "j6_tool_roll": {
+      "required_installed_rating_nm": 7.989319120651356,
+      "required_output_speed_rad_s": 4.0,
+      "startup_witness": {
+        "check": "startup_joint_output",
+        "joint": "j6_tool_roll",
+        "required_rating_nm": 7.689319120651355,
+        "rating_nm": 15.0,
+        "headroom_nm": 7.310680879348645,
+        "stock": "nominal",
+        "wall_m": 0.006,
+        "pose": "primary",
+        "governing_combinations": [
+          {
+            "accelerations_rad_s2": {
+              "j3_elbow": 4.0,
+              "j2_shoulder": 3.0
+            },
+            "signed_output_nm": -6.99029010968305
+          }
+        ],
+        "payload_case": "high",
+        "payload_kg": 20.610000000000003,
+        "dimension_case": "nominal",
+        "outer_height_m": 0.0815,
+        "outer_width_m": 0.0425
+      },
+      "passing_drives": [
+        "Tool 15"
+      ],
+      "drives": [
+        {
+          "name": "Tool 15",
+          "ratio": 15.0,
+          "passes": true,
+          "checks": {
+            "compatible_ratio": true,
+            "gearbox_output_torque": true,
+            "motor_startup_torque": true,
+            "motor_speed": true,
+            "gearbox_output_speed": true,
+            "running_points": true
+          },
+          "required_motor_torque_nm": 0.5918014163445449,
+          "motor_torque_headroom_nm": 0.10819858365545511,
+          "required_motor_speed_rad_s": 60.0,
+          "motor_speed_headroom_rad_s": 20.0,
+          "gearbox_output_headroom_nm": 7.010680879348644,
+          "input_inertial_torque_bound_nm": 0.0,
+          "running_points": {
+            "carry": {
+              "passes": true,
+              "failures": [],
+              "output_torque_nm": 6.0,
+              "output_speed_rad_s": 4.0,
+              "required_motor_speed_rad_s": 60.0,
+              "required_motor_torque_nm": 0.4444444444444445,
+              "available_motor_torque_nm": 0.595,
+              "torque_headroom_nm": 0.1505555555555556,
+              "motor_curve_output_headroom_nm": 2.0325000000000006
+            }
+          }
+        }
+      ]
+    }
+  },
+  "source_candidate": {
+    "layout": "offset_grip",
+    "length_change_m": 0.004,
+    "outer_height_m": 0.0815,
+    "outer_width_m": 0.0425,
+    "nominal_wall_m": 0.006
+  }
+}

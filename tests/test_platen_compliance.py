@@ -1087,3 +1087,19 @@ def test_phase_schedule_separates_disappearing_intervals_from_sampling_misses():
     assert classify([719, 0, 1], {0}, [.49, .5, .4]) == ("absent", [])
     with pytest.raises(ValueError, match="finite"):
         classify([0], {0}, [np.nan])
+
+
+def test_phase_rescan_separates_interior_and_adjacent_hits_across_zero():
+    from scripts.rescan_command_phases import rescan
+
+    def trial(peak):
+        return rescan([719, 0], lambda angles: np.where(angles == peak, .501, .5))
+
+    assert trial(359.95)["status"] == "interior"
+    assert trial(.5)["status"] == "adjacent_grid"
+    assert trial(.05)["status"] == "adjacent_fine"
+    assert trial(2.)["status"] == "no_hit"
+    with pytest.raises(ValueError, match="Original"):
+        trial(0.)
+    with pytest.raises(ValueError, match="consecutive"):
+        rescan([1, 3], lambda x: x)

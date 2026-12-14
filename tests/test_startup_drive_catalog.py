@@ -87,3 +87,46 @@ def test_report_identity_repeated_attachment_rows_and_cli(tmp_path,capsys):
     catalog["axes"].pop("j2_shoulder")
     with pytest.raises(ValueError,match="six axes"):
         screen_catalog(sizing,catalog)
+
+
+def test_motoring_curve_interpolation_exact_boundary_and_missing_inputs():
+    axes,sizing,catalog=inputs()
+    settings=catalog["axes"][axes[0]]
+    base=settings["drives"][0]
+    settings["running_points"]=[dict(name="mid",output_speed_rad_s=2.,output_torque_nm=3.),
+                                dict(name="last",output_speed_rad_s=3.,output_torque_nm=2.)]
+    curve=dict(base,name="curve",running_transfer_efficiency=.5,motor_running_curve=[[2,4],[6,2]])
+    settings["drives"]=[curve,dict(curve,name="weak",motor_running_curve=[[2,4],[6,1.9]]),
+                        dict(curve,name="uncovered",motor_running_curve=[[2,4],[5,3]]),dict(base,name="missing")]
+    result=screen_catalog(sizing,catalog)["axes"][axes[0]]
+    assert result["passing_drives"]==["curve"]
+    ok,weak,uncovered,missing=[r["running_points"] for r in result["drives"]]
+    assert ok["mid"]["available_motor_torque_nm"]==ok["mid"]["required_motor_torque_nm"]==3.
+    assert ok["last"]["torque_headroom_nm"]==ok["last"]["motor_curve_output_headroom_nm"]==0.
+    assert weak["mid"]["failures"]==["motor_running_torque"]
+    assert uncovered["last"]["failures"]==["outside_curve"]
+    assert missing["mid"]["failures"]==["missing_curve","missing_running_efficiency"]
+    assert uncovered["last"]["available_motor_torque_nm"] is None
+    settings["running_points"][0]["output_speed_rad_s"]=4.
+    assert "motor_speed" in screen_catalog(sizing,catalog)["axes"][axes[0]]["drives"][0]["running_points"]["mid"]["failures"]
+
+
+def test_running_curve_validation_and_independent_output_checks():
+    axes,sizing,catalog=inputs()
+    settings=catalog["axes"][axes[0]]
+    part=settings["drives"][0]
+    point=dict(name="work",output_speed_rad_s=2.,output_torque_nm=11.)
+    settings["running_points"]=[point]
+    part.update(running_transfer_efficiency=1.,motor_running_curve=[[0,10],[6,10]],output_speed_rating_rad_s=1.)
+    row=screen_catalog(sizing,catalog)["axes"][axes[0]]["drives"][0]
+    assert row["running_points"]["work"]["failures"]==["gearbox_output_torque","gearbox_output_speed"]
+    part["running_transfer_efficiency"]=1.01
+    with pytest.raises(ValueError,match="efficiency"):
+        screen_catalog(sizing,catalog)
+    part["running_transfer_efficiency"]=1.
+    part["motor_running_curve"]=[[3,1],[3,2]]
+    with pytest.raises(ValueError,match="strictly increase"):
+        screen_catalog(sizing,catalog)
+    point["output_speed_rad_s"]=0.
+    with pytest.raises(ValueError,match="positive"):
+        screen_catalog(sizing,catalog)

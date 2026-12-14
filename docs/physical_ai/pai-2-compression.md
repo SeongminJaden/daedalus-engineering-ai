@@ -2155,6 +2155,39 @@ store the two cumulative plans in `cumulative_replanned_deg`. Each
 `absent` pair indexes the original episode and the local phase list
 from zero. The shortlisted angles apply to this archived export.
 
+#### Resampling apparent losses under independent phases
+
+The preceding screen found no majority within the original half-degree
+samples for 140 interval and phase pairs. We extended each interval by
+1° at either end and evaluated both meshes every 0.05°. The expanded
+windows contain no original sample belonging to a different interval
+at the same roller placement.
+
+| Independent offset magnitude | Hit between original commands | Hit on a neighboring half-degree command | Hit only on the finer grid outside the interval | No hit |
+| --- | ---: | ---: | ---: | ---: |
+| 0.1° | 0 | 0 | 5 | 0 |
+| 0.5° | 2 | 16 | 18 | 99 |
+
+We count an interior hit first and then check the adjacent coarse
+commands. Of the 41 recovered cases, 39 needed a wider window and
+25 needed finer spacing. At center 7 with offsets (0°, +0.5°, −0.5°)
+the middle share reached 50.0103% at 232.45°. Both 232° and 232.5°
+missed the crossing. At center 17 with (−0.5°, 0°, −0.5°), the share
+rose from 49.864% at 337.5° to 50.937% at 337.9°.
+
+For the remaining 99 cases, a second scan within 0.05° of each WEB
+grid maximum at 0.005° steps found no further hits. The closest was
+49.9981% at center 13 and 82.03°. No source window crossed half.
+A local hit outside the original interval does not prove that the same
+peak moved. The unresolved cases may contain narrower or more distant
+crossings. The previous 38-command schedule covers its original
+intervals only.
+
+Run `python -m scripts.rescan_command_phases` for the
+[paired source and WEB peaks](workcell-web-400-phase-rescan.json).
+A rotation-matrix check with unit spring rates reproduced all 478
+reported peak shares at their recorded angles within 10⁻¹⁰.
+
 #### Which roller profiles reproduce the high central load?
 
 We evaluated all eight combinations of source and WEB roller profiles

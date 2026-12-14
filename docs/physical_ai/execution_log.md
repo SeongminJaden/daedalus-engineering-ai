@@ -10732,3 +10732,31 @@ the search around the 140 interval and phase pairs without a hit to
 distinguish shifted peaks from suppressed peaks. The WEB guide and
 dashboard were checked. All 13 issues remained New without replies.
 No upload or report was submitted. Balance remained 43 credits.
+
+### Checking the shoulder at lift and carry speeds
+
+Use the [running catalog](offset-grip-running.json) with the
+[drive screening command](../../core/assembly/README.md#compare-named-motor-and-gearbox-combinations)
+in place of the earlier catalog. The two 50:1 shoulder combinations
+have the same startup ratings, input inertia and speed limits. Their
+illustrative motor curves differ. Assume 90% motoring efficiency.
+
+| Operating point | Joint speed (rad/s) | Joint demand (N·m) | Revised 50 margin (N·m) | Sustained 50 margin (N·m) |
+| --- | ---: | ---: | ---: | ---: |
+| Lift | 0.6 | 180 | +9.0 | +14.4 |
+| Carry | 1.1 | 170 | −3.5 | +5.5 |
+
+At 55 rad/s the first motor supplies 3.7 N·m on its assumed curve.
+After reduction and losses this gives 166.5 N·m. The second supplies
+3.9 N·m, or 175.5 N·m at the joint. The [point reports](offset-grip-running-screen.json)
+show a passing option on each axis. Independent interpolation reproduced
+all nine output margins. The earlier startup-only catalog produced
+byte-identical output. Running loads are prescribed design cases.
+Actual duty, braking and drive heating still require characterization.
+
+WEB job 400 [expanded angular windows](pai-2-compression.md#resampling-apparent-losses-under-independent-phases)
+recovered 41 of 140 cases. Next test how many extra commands capture
+these cases without sacrificing coverage of the original intervals.
+The guide and WEB reports were reviewed. All 13 issues remained New
+without replies. No jobs or reports were submitted. Balance remained
+43 credits.

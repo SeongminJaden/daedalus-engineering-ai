@@ -1,0 +1,3637 @@
+{
+  "job": 400,
+  "settings": {
+    "travel_mm": 1.4,
+    "stiffness_ratios": [
+      1.1,
+      1.1,
+      1.1
+    ],
+    "offsets_deg": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "padding_deg": 1.0,
+  "step_deg": 0.05,
+  "local_step_deg": 0.005,
+  "results": [
+    {
+      "center": 4,
+      "episode": 6,
+      "offsets_deg": [
+        -0.1,
+        0.1,
+        -0.1
+      ],
+      "source": {
+        "status": "no_hit",
+        "peak": 0.3380433282980879,
+        "degrees": 217.6,
+        "inside_peak": 0.32885434789910994,
+        "at_boundary": false
+      },
+      "web": {
+        "status": "adjacent_fine",
+        "peak": 0.5023918822221289,
+        "degrees": 217.2,
+        "inside_peak": 0.4998514433113228,
+        "at_boundary": false
+      }
+    },
+    {
+      "center": 7,
+      "episode": 11,
+      "offsets_deg": [
+        -0.1,
+        0.0,
+        -0.1
+      ],
+      "source": {
+        "status": "no_hit",
+        "peak": 0.3357041304606531,
+        "degrees": 22.6,
+        "inside_peak": 0.3315564927716867,
+        "at_boundary": false
+      },
+      "web": {
+        "status": "adjacent_fine",
+        "peak": 0.5030009271641747,
+        "degrees": 22.7,
+        "inside_peak": 0.4994115684767284,
+        "at_boundary": false
+      }
+    },
+    {
+      "center": 7,
+      "episode": 11,
+      "offsets_deg": [
+        -0.1,
+        0.1,
+        -0.1
+      ],
+      "source": {
+        "status": "no_hit",
+        "peak": 0.3380432811272066,
+        "degrees": 22.6,
+        "inside_peak": 0.3339228351211407,
+        "at_boundary": false
+      },
+      "web": {
+        "status": "adjacent_fine",
+        "peak": 0.5022057997151567,
+        "degrees": 22.7,
+        "inside_peak": 0.4986830113565841,
+        "at_boundary": false
+      }
+    },
+    {
+      "center": 7,
+      "episode": 11,
+      "offsets_deg": [
+        0.0,
+        0.1,
+        -0.1
+      ],
+      "source": {
+        "status": "no_hit",
+        "peak": 0.3368506034988688,
+        "degrees": 22.65,
+        "inside_peak": 0.3345187542176877,
+        "at_boundary": false
+      },
+      "web": {
+        "status": "adjacent_fine",
+        "peak": 0.5025889960282737,
+        "degrees": 22.65,
+        "inside_peak": 0.4999356058035244,
+        "at_boundary": false
+      }
+    },
+    {
+      "center": 11,
+      "episode": 23,
+      "offsets_deg": [
+        -0.1,
+        0.1,
+        -0.1
+      ],
+      "source": {
+        "status": "no_hit",
+        "peak": 0.3380376323597625,
+        "degrees": 142.65,
+        "inside_peak": 0.33391825070868747,
+        "at_boundary": false
+      },
+      "web": {
+        "status": "adjacent_fine",
+        "peak": 0.5022132874963561,
+        "degrees": 142.7,
+        "inside_peak": 0.49973004557796313,
+        "at_boundary": false
+      }
+    },
+    {
+      "center": 2,
+      "episode": 1,
+      "offsets_deg": [
+        -0.5,
+        -0.5,
+        0.0
+      ],
+      "source": {
+        "status": "no_hit",
+        "peak": 0.3390994126332172,
+        "degrees": 217.45,
+        "inside_peak": 0.33858611201946437,
+        "at_boundary": false,
+        "local_peak": 0.3276453669376964,
+        "local_deg": 218.15
+      },
+      "web": {
+        "status": "no_hit",
+        "peak": 0.4994157933139812,
+        "degrees": 218.1,
+        "inside_peak": 0.49864889873347207,
+        "at_boundary": false,
+        "local_peak": 0.4995270355899024,
+        "local_deg": 218.13
+      }
+    },
+    {
+      "center": 2,
+      "episode": 1,
+      "offsets_deg": [
+        -0.5,
+        -0.5,
+        0.5
+      ],
+      "source": {
+        "status": "no_hit",
+        "peak": 0.34447288522164937,
+        "degrees": 216.95,
+        "inside_peak": 0.333088966278306,
+        "at_boundary": false,
+        "local_peak": 0.32241542194183537,
+        "local_deg": 218.20000000000002
+      },
+      "web": {
+        "status": "no_hit",
+        "peak": 0.4941576363272259,
+        "degrees": 218.15,
+        "inside_peak": 0.49319429526294845,
+        "at_boundary": false,
+        "local_peak": 0.4942523138932538,
+        "local_deg": 218.14000000000001
+      }
+    },
+    {
+      "center": 2,
+      "episode": 1,
+      "offsets_deg": [
+        -0.5,
+        0.0,
+        0.5
+      ],
+      "source": {
+        "status": "no_hit",
+        "peak": 0.3337307838543935,
+        "degrees": 219.0,
+        "inside_peak": 0.3329578912099271,
+        "at_boundary": true,
+        "local_peak": 0.3337301390721331,
+        "local_deg": 218.20000000000002
+      },
+      "web": {
+        "status": "no_hit",
+        "peak": 0.4972295918488426,
+        "degrees": 218.15,
+        "inside_peak": 0.4964983974811222,
+        "at_boundary": false,
+        "local_peak": 0.4973550044830204,
+        "local_deg": 218.14000000000001
+      }
+    },
+    {
+      "center": 2,
+      "episode": 1,
+      "offsets_deg": [
+        -0.5,
+        0.5,
+        0.5
+      ],
+      "source": {
+        "status": "no_hit",
+        "peak": 0.344475720996108,
+        "degrees": 218.05,
+        "inside_peak": 0.343764122146612,
+        "at_boundary": false,
+        "local_peak": 0.3444757219586224,
+        "local_deg": 218.055
+      },
+      "web": {
+        "status": "no_hit",
+        "peak": 0.4995296683922907,
+        "degrees": 218.1,
+        "inside_peak": 0.4989940158998291,
+        "at_boundary": false,
+        "local_peak": 0.49965262193950344,
+        "local_deg": 218.135
+      }
+    },
+    {
+      "center": 2,
+      "episode": 1,
+      "offsets_deg": [
+        0.0,
+        -0.5,
+        0.5
+      ],
+      "source": {
+        "status": "no_hit",
+        "peak": 0.34984081707198916,
+        "degrees": 216.95,
+        "inside_peak": 0.33910464390205475,
+        "at_boundary": false,
+        "local_peak": 0.3379469015655664,
+        "local_deg": 217.54999999999998
+      },
+      "web": {
+        "status": "no_hit",
+        "peak": 0.4954752828846842,
+        "degrees": 217.6,
+        "inside_peak": 0.4954752828846842,
+        "at_boundary": false,
+        "local_peak": 0.4956195222436494,
+        "local_deg": 217.63
+      }
+    },
+    {
+      "center": 2,
+      "episode": 1,
+      "offsets_deg": [
+        0.0,
+        0.0,
+        0.5
+      ],
+      "source": {
+        "status": "no_hit",
+        "peak": 0.3390994126332172,
+        "degrees": 216.95,
+        "inside_peak": 0.32792442511899195,
+        "at_boundary": false,
+        "local_peak": 0.3276453669376964,
+        "local_deg": 217.65
+      },
+      "web": {
+        "status": "no_hit",
+        "peak": 0.4994157933139812,
+        "degrees": 217.6,
+        "inside_peak": 0.4994157933139812,
+        "at_boundary": false,
+        "local_peak": 0.4995270355899024,
+        "local_deg": 217.63
+      }
+    },
+    {
+      "center": 2,
+      "episode": 1,
+      "offsets_deg": [
+        0.5,
+        -0.5,
+        -0.5
+      ],
+      "source": {
+        "status": "no_hit",
+        "peak": 0.34447287144620586,
+        "degrees": 217.0,
+        "inside_peak": 0.3330370151550155,
+        "at_boundary": false,
+        "local_peak": 0.3248019969066406,
+        "local_deg": 217.85
+      },
+      "web": {
+        "status": "no_hit",
+        "peak": 0.4993524323494206,
+        "degrees": 217.9,
+        "inside_peak": 0.4993524323494206,
+        "at_boundary": false,
+        "local_peak": 0.4993819098122418,
+        "local_deg": 217.92000000000002
+      }
+    },
+    {
+      "center": 2,
+      "episode": 1,
+      "offsets_deg": [
+        0.5,
+        -0.5,
+        0.0
+      ],
+      "source": {
+        "status": "no_hit",
+        "peak": 0.34984547979356234,
+        "degrees": 217.0,
+        "inside_peak": 0.33907780450358416,
+        "at_boundary": false,
+        "local_peak": 0.3419151909714763,
+        "local_deg": 217.35
+      },
+      "web": {
+        "status": "no_hit",
+        "peak": 0.49893014537711783,
+        "degrees": 217.4,
+        "inside_peak": 0.49834397738831815,
+        "at_boundary": false,
+        "local_peak": 0.4991007836422479,
+        "local_deg": 217.43
+      }
+    },
+    {
+      "center": 2,
+      "episode": 1,
+      "offsets_deg": [
+        0.5,
+        -0.5,
+        0.5
+      ],
+      "source": {
+        "status": "no_hit",
+        "peak": 0.35561401571914997,
+        "degrees": 217.0,
+        "inside_peak": 0.33385212714659046,
+        "at_boundary": false,
+        "local_peak": 0.353944316986296,
+        "local_deg": 217.04999999999998
+      },
+      "web": {
+        "status": "no_hit",
+        "peak": 0.49652756167442985,
+        "degrees": 217.1,
+        "inside_peak": 0.49270850657744103,
+        "at_boundary": false,
+        "local_peak": 0.49657873828274757,
+        "local_deg": 217.12
+      }
+    },
+    {
+      "center": 2,
+      "episode": 1,
+      "offsets_deg": [
+        0.5,
+        0.0,
+        0.5
+      ],
+      "source": {
+        "status": "no_hit",
+        "peak": 0.34486878538017335,
+        "degrees": 217.0,
+        "inside_peak": 0.32253497662480113,
+        "at_boundary": false
+      },
+      "web": {
+        "status": "adjacent_grid",
+        "peak": 0.5012571205255347,
+        "degrees": 217.1,
+        "inside_peak": 0.4967974485215352,
+        "at_boundary": false
+      }
+    },
+    {
+      "center": 4,
+      "episode": 4,
+      "offsets_deg": [
+        -0.5,
+        0.0,
+        -0.5
+      ],
+      "source": {
+        "status": "no_hit",
+        "peak": 0.34486912815400245,
+        "degrees": 23.0,
+        "inside_peak": 0.3225328569160812,
+        "at_boundary": false
+      },
+      "web": {
+        "status": "adjacent_grid",
+        "peak": 0.5036811292035125,
+        "degrees": 22.85,
+        "inside_peak": 0.499227400070386,
+        "at_boundary": false
+      }
+    },
+    {
+      "center": 4,
+      "episode": 4,
+      "offsets_deg": [
+        -0.5,
+        0.5,
+        -0.5
+      ],
+      "source": {
+        "status": "no_hit",
+        "peak": 0.3556145617459108,
+        "degrees": 23.0,
+        "inside_peak": 0.3338570942158477,
+        "at_boundary": false,
+        "local_peak": 0.35171682113757474,
+        "local_deg": 22.900000000000002
+      },
+      "web": {
+        "status": "no_hit",
+        "peak": 0.4993140481178078,
+        "degrees": 22.85,
+        "inside_peak": 0.49542354598887967,
+        "at_boundary": false,
+        "local_peak": 0.4993735731343015,
+        "local_deg": 22.830000000000002
+      }
+    },
+    {
+      "center": 4,
+      "episode": 4,
+      "offsets_deg": [
+        -0.5,
+        0.5,
+        0.0
+      ],
+      "source": {
+        "status": "no_hit",
+        "peak": 0.34984251767681385,
+        "degrees": 23.05,
+        "inside_peak": 0.3391086786419125,
+        "at_boundary": false,
+        "local_peak": 0.34013585316486206,
+        "local_deg": 22.55
+      },
+      "web": {
+        "status": "no_hit",
+        "peak": 0.49941058903550567,
+        "degrees": 22.5,
+        "inside_peak": 0.49941058903550567,
+        "at_boundary": false,
+        "local_peak": 0.49949399961016394,
+        "local_deg": 22.475
+      }
+    },
+    {
+      "center": 4,
+      "episode": 4,
+      "offsets_deg": [
+        -0.5,
+        0.5,
+        0.5
+      ],
+      "source": {
+        "status": "no_hit",
+        "peak": 0.3444747298975725,
+        "degrees": 23.05,
+        "inside_peak": 0.3330929792340502,
+        "at_boundary": false,
+        "local_peak": 0.3224259662378822,
+        "local_deg": 22.0
+      },
+      "web": {
+        "status": "no_hit",
+        "peak": 0.4971403039269752,
+        "degrees": 21.95,
+        "inside_peak": 0.49713974968598434,
+        "at_boundary": false,
+        "local_peak": 0.49729141354866646,
+        "local_deg": 21.965
+      }
+    },
+    {
+      "center": 4,
+      "episode": 4,
+      "offsets_deg": [
+        0.0,
+        0.5,
+        -0.5
+      ],
+      "source": {
+        "status": "no_hit",
+        "peak": 0.34984724671508166,
+        "degrees": 23.0,
+        "inside_peak": 0.3390827318638165,
+        "at_boundary": false,
+        "local_peak": 0.3345468238117118,
+        "local_deg": 22.400000000000002
+      },
+      "web": {
+        "status": "no_hit",
+        "peak": 0.49955595312863194,
+        "degrees": 22.35,
+        "inside_peak": 0.49955595312863194,
+        "at_boundary": false,
+        "local_peak": 0.49955595481510895,
+        "local_deg": 22.355
+      }
+    },
+    {
+      "center": 4,
+      "episode": 4,
+      "offsets_deg": [
+        0.5,
+        0.5,
+        -0.5
+      ],
+      "source": {
+        "status": "no_hit",
+        "peak": 0.34447456385428593,
+        "degrees": 23.0,
+        "inside_peak": 0.3330396812150404,
+        "at_boundary": false,
+        "local_peak": 0.3224890991668928,
+        "local_deg": 21.8
+      },
+      "web": {
+        "status": "no_hit",
+        "peak": 0.49932994409958054,
+        "degrees": 21.85,
+        "inside_peak": 0.4977376157672336,
+        "at_boundary": false,
+        "local_peak": 0.4993299529267669,
+        "local_deg": 21.865000000000002
+      }
+    },
+    {
+      "center": 4,
+      "episode": 5,
+      "offsets_deg": [
+        0.5,
+        -0.5,
+        -0.5
+      ],
+      "source": {
+        "status": "no_hit",
+        "peak": 0.3444753941585339,
+        "degrees": 187.0,
+        "inside_peak": 0.3444753941585339,
+        "at_boundary": false,
+        "local_peak": 0.3342281442979352,
+        "local_deg": 187.45
+      },
+      "web": {
+        "status": "no_hit",
+        "peak": 0.49916219143561524,
+        "degrees": 187.5,
+        "inside_peak": 0.49916219143561524,
+        "at_boundary": false,
+        "local_peak": 0.49916219622172453,
+        "local_deg": 187.495
+      }
+    },
+    {
+      "center": 4,
+      "episode": 6,
+      "offsets_deg": [
+        -0.5,
+        -0.5,
+        0.5
+      ],
+      "source": {
+        "status": "no_hit",
+        "peak": 0.344474427422994,
+        "degrees": 216.95,
+        "inside_peak": 0.3437577042759449,
+        "at_boundary": false,
+        "local_peak": 0.34392954458426067,
+        "local_deg": 216.60000000000002
+      },
+      "web": {
+        "status": "no_hit",
+        "peak": 0.4989202143448345,
+        "degrees": 216.55,
+        "inside_peak": 0.4957560505975773,
+        "at_boundary": false,
+        "local_peak": 0.49901247455821596,
+        "local_deg": 216.56
+      }
+    },
+    {
+      "center": 4,
+      "episode": 6,
+      "offsets_deg": [
+        -0.5,
+        0.0,
+        -0.5
+      ],
+      "source": {
+        "status": "no_hit",
+        "peak": 0.34487090134528925,
+        "degrees": 218.0,
+        "inside_peak": 0.3225343430514542,
+        "at_boundary": true
+      },
+      "web": {
+        "status": "adjacent_fine",
+        "peak": 0.5003042484678841,
+        "degrees": 217.6,
+        "inside_peak": 0.4919668885342742,
+        "at_boundary": false
+      }
+    },
+    {
+      "center": 4,
+      "episode": 6,
+      "offsets_deg": [
+        -0.5,
+        0.0,
+        0.0
+      ],
+      "source": {
+        "status": "no_hit",
+        "peak": 0.33859327106567355,
+        "degrees": 218.0,
+        "inside_peak": 0.3279237170156248,
+        "at_boundary": true,
+        "local_peak": 0.3278838395731762,
+        "local_deg": 217.04999999999998
+      },
+      "web": {
+        "status": "no_hit",
+        "peak": 0.49837536704557683,
+        "degrees": 217.1,
+        "inside_peak": 0.49760674174952796,
+        "at_boundary": false,
+        "local_peak": 0.4985422095697879,
+        "local_deg": 217.065
+      }
+    },
+    {
+      "center": 4,
+      "episode": 6,
+      "offsets_deg": [
+        -0.5,
+        0.0,
+        0.5
+      ],
+      "source": {
+        "status": "no_hit",
+        "peak": 0.3337299838764249,
+        "degrees": 216.0,
+        "inside_peak": 0.3329516190111193,
+        "at_boundary": true,
+        "local_peak": 0.3337295985843549,
+        "local_deg": 216.5
+      },
+      "web": {
+        "status": "no_hit",
+        "peak": 0.4966210370014177,
+        "degrees": 216.55,
+        "inside_peak": 0.4927632154256916,
+        "at_boundary": false,
+        "local_peak": 0.4966836722670257,
+        "local_deg": 216.555
+      }
+    },
+    {
+      "center": 4,
+      "episode": 6,
+      "offsets_deg": [
+        -0.5,
+        0.5,
+        -0.5
+      ],
+      "source": {
+        "status": "no_hit",
+        "peak": 0.355616613986599,
+        "degrees": 218.0,
+        "inside_peak": 0.31154085547176136,
+        "at_boundary": true,
+        "local_peak": 0.34056296907689576,
+        "local_deg": 217.65
+      },
+      "web": {
+        "status": "no_hit",
+        "peak": 0.49857211199843715,
+        "degrees": 217.6,
+        "inside_peak": 0.488167567042883,
+        "at_boundary": false,
+        "local_peak": 0.4985947923225684,
+        "local_deg": 217.57999999999998
+      }
+    },
+    {
+      "center": 4,
+      "episode": 6,
+      "offsets_deg": [
+        -0.5,
+        0.5,
+        0.0
+      ],
+      "source": {
+        "status": "no_hit",
+        "peak": 0.34938339000085306,
+        "degrees": 218.0,
+        "inside_peak": 0.3174779370122121,
+        "at_boundary": true,
+        "local_peak": 0.3243053203626342,
+        "local_deg": 217.15
+      },
+      "web": {
+        "status": "no_hit",
+        "peak": 0.4948502522775105,
+        "degrees": 217.1,
+        "inside_peak": 0.4937886710652688,
+        "at_boundary": false,
+        "local_peak": 0.49492694839148893,
+        "local_deg": 217.07
+      }
+    },
+    {
+      "center": 4,
+      "episode": 6,
+      "offsets_deg": [
+        -0.5,
+        0.5,
+        0.5
+      ],
+      "source": {
+        "status": "no_hit",
+        "peak": 0.34376321928189013,
+        "degrees": 218.0,
+        "inside_peak": 0.32242916518687087,
+        "at_boundary": true,
+        "local_peak": 0.3228942344724862,
+        "local_deg": 216.5
+      },
+      "web": {
+        "status": "no_hit",
+        "peak": 0.49351283894346926,
+        "degrees": 216.55,
+        "inside_peak": 0.4889625458789396,
+        "at_boundary": false,
+        "local_peak": 0.49355009518110887,
+        "local_deg": 216.555
+      }
+    },
+    {
+      "center": 4,
+      "episode": 6,
+      "offsets_deg": [
+        0.0,
+        0.0,
+        -0.5
+      ],
+      "source": {
+        "status": "no_hit",
+        "peak": 0.3391021308036881,
+        "degrees": 218.0,
+        "inside_peak": 0.32794255906535497,
+        "at_boundary": true
+      },
+      "web": {
+        "status": "adjacent_grid",
+        "peak": 0.5024852551786054,
+        "degrees": 217.4,
+        "inside_peak": 0.4971308215517527,
+        "at_boundary": false
+      }
+    },
+    {
+      "center": 4,
+      "episode": 6,
+      "offsets_deg": [
+        0.0,
+        0.0,
+        0.5
+      ],
+      "source": {
+        "status": "no_hit",
+        "peak": 0.33910099587173226,
+        "degrees": 216.95,
+        "inside_peak": 0.33858783653615254,
+        "at_boundary": false
+      },
+      "web": {
+        "status": "adjacent_grid",
+        "peak": 0.501544493174466,
+        "degrees": 216.6,
+        "inside_peak": 0.49817024335471044,
+        "at_boundary": false
+      }
+    },
+    {
+      "center": 4,
+      "episode": 6,
+      "offsets_deg": [
+        0.0,
+        0.5,
+        -0.5
+      ],
+      "source": {
+        "status": "no_hit",
+        "peak": 0.34984784344500075,
+        "degrees": 218.0,
+        "inside_peak": 0.3164237075330223,
+        "at_boundary": true
+      },
+      "web": {
+        "status": "adjacent_fine",
+        "peak": 0.5002026762466405,
+        "degrees": 217.4,
+        "inside_peak": 0.4933506896894109,
+        "at_boundary": false
+      }
+    },
+    {
+      "center": 4,
+      "episode": 6,
+      "offsets_deg": [
+        0.0,
+        0.5,
+        0.0
+      ],
+      "source": {
+        "status": "no_hit",
+        "peak": 0.34487090134528925,
+        "degrees": 217.5,
+        "inside_peak": 0.32234705432609984,
+        "at_boundary": false
+      },
+      "web": {
+        "status": "adjacent_fine",
+        "peak": 0.5003042484678841,
+        "degrees": 217.1,
+        "inside_peak": 0.498972148154752,
+        "at_boundary": false
+      }
+    },
+    {
+      "center": 4,
+      "episode": 6,
+      "offsets_deg": [
+        0.0,
+        0.5,
+        0.5
+      ],
+      "source": {
+        "status": "no_hit",
+        "peak": 0.3391010707659069,
+        "degrees": 217.55,
+        "inside_peak": 0.3275660594886007,
+        "at_boundary": false,
+        "local_peak": 0.3278838395731762,
+        "local_deg": 216.54999999999998
+      },
+      "web": {
+        "status": "no_hit",
+        "peak": 0.49837536704557683,
+        "degrees": 216.6,
+        "inside_peak": 0.49438702492978065,
+        "at_boundary": false,
+        "local_peak": 0.4985422095697879,
+        "local_deg": 216.565
+      }
+    },
+    {
+      "center": 4,
+      "episode": 6,
+      "offsets_deg": [
+        0.5,
+        0.5,
+        -0.5
+      ],
+      "source": {
+        "status": "no_hit",
+        "peak": 0.344475000497232,
+        "degrees": 218.0,
+        "inside_peak": 0.3221922434586071,
+        "at_boundary": true,
+        "local_peak": 0.3224112939974554,
+        "local_deg": 216.85
+      },
+      "web": {
+        "status": "no_hit",
+        "peak": 0.4972530849612085,
+        "degrees": 216.9,
+        "inside_peak": 0.496231223125856,
+        "at_boundary": false,
+        "local_peak": 0.49725309473323126,
+        "local_deg": 216.88500000000002
+      }
+    },
+    {
+      "center": 6,
+      "episode": 10,
+      "offsets_deg": [
+        -0.5,
+        -0.5,
+        0.0
+      ],
+      "source": {
+        "status": "no_hit",
+        "peak": 0.33910030150578385,
+        "degrees": 202.45,
+        "inside_peak": 0.33858895741730277,
+        "at_boundary": false,
+        "local_peak": 0.33910121389881254,
+        "local_deg": 202.475
+      },
+      "web": {
+        "status": "no_hit",
+        "peak": 0.4974336799712737,
+        "degrees": 202.5,
+        "inside_peak": 0.4974336799712737,
+        "at_boundary": false,
+        "local_peak": 0.49743829992548866,
+        "local_deg": 202.46
+      }
+    },
+    {
+      "center": 6,
+      "episode": 10,
+      "offsets_deg": [
+        -0.5,
+        -0.5,
+        0.5
+      ],
+      "source": {
+        "status": "no_hit",
+        "peak": 0.3444739169988395,
+        "degrees": 201.95,
+        "inside_peak": 0.33309179504402237,
+        "at_boundary": false,
+        "local_peak": 0.3444739173778778,
+        "local_deg": 201.945
+      },
+      "web": {
+        "status": "no_hit",
+        "peak": 0.49315179242840484,
+        "degrees": 201.95,
+        "inside_peak": 0.49198996423616703,
+        "at_boundary": false,
+        "local_peak": 0.49315179242840484,
+        "local_deg": 201.95
+      }
+    },
+    {
+      "center": 6,
+      "episode": 10,
+      "offsets_deg": [
+        -0.5,
+        0.0,
+        0.0
+      ],
+      "source": {
+        "status": "no_hit",
+        "peak": 0.3391003468974349,
+        "degrees": 203.05,
+        "inside_peak": 0.338590728852542,
+        "at_boundary": false,
+        "local_peak": 0.32866621582999356,
+        "local_deg": 202.55
+      },
+      "web": {
+        "status": "no_hit",
+        "peak": 0.4973103717678804,
+        "degrees": 202.5,
+        "inside_peak": 0.4973103717678804,
+        "at_boundary": false,
+        "local_peak": 0.49735195758089223,
+        "local_deg": 202.46
+      }
+    },
+    {
+      "center": 6,
+      "episode": 10,
+      "offsets_deg": [
+        -0.5,
+        0.0,
+        0.5
+      ],
+      "source": {
+        "status": "no_hit",
+        "peak": 0.3337292401357038,
+        "degrees": 204.0,
+        "inside_peak": 0.33295443653329754,
+        "at_boundary": true,
+        "local_peak": 0.3337285753554047,
+        "local_deg": 201.89999999999998
+      },
+      "web": {
+        "status": "no_hit",
+        "peak": 0.4921336562587554,
+        "degrees": 201.95,
+        "inside_peak": 0.4916136476674102,
+        "at_boundary": false,
+        "local_peak": 0.4921336562587554,
+        "local_deg": 201.95
+      }
+    },
+    {
+      "center": 6,
+      "episode": 10,
+      "offsets_deg": [
+        -0.5,
+        0.5,
+        0.0
+      ],
+      "source": {
+        "status": "no_hit",
+        "peak": 0.34984185900093534,
+        "degrees": 203.05,
+        "inside_peak": 0.3493808505885772,
+        "at_boundary": false,
+        "local_peak": 0.3401365581438901,
+        "local_deg": 202.55
+      },
+      "web": {
+        "status": "no_hit",
+        "peak": 0.49637925766658575,
+        "degrees": 202.5,
+        "inside_peak": 0.49637925766658575,
+        "at_boundary": false,
+        "local_peak": 0.4964615136579072,
+        "local_deg": 202.46
+      }
+    },
+    {
+      "center": 6,
+      "episode": 10,
+      "offsets_deg": [
+        -0.5,
+        0.5,
+        0.5
+      ],
+      "source": {
+        "status": "no_hit",
+        "peak": 0.3444741187302754,
+        "degrees": 203.05,
+        "inside_peak": 0.34376069303226336,
+        "at_boundary": false,
+        "local_peak": 0.3224266020460523,
+        "local_deg": 202.0
+      },
+      "web": {
+        "status": "no_hit",
+        "peak": 0.4920473139006625,
+        "degrees": 201.95,
+        "inside_peak": 0.49070171048231115,
+        "at_boundary": false,
+        "local_peak": 0.4920473139006625,
+        "local_deg": 201.95
+      }
+    },
+    {
+      "center": 6,
+      "episode": 10,
+      "offsets_deg": [
+        0.0,
+        -0.5,
+        0.5
+      ],
+      "source": {
+        "status": "no_hit",
+        "peak": 0.3498417115028076,
+        "degrees": 201.95,
+        "inside_peak": 0.33910747662931234,
+        "at_boundary": false,
+        "local_peak": 0.34984658867305596,
+        "local_deg": 201.95499999999998
+      },
+      "web": {
+        "status": "no_hit",
+        "peak": 0.4983437670628407,
+        "degrees": 201.95,
+        "inside_peak": 0.4979978605775695,
+        "at_boundary": false,
+        "local_peak": 0.4984564359237088,
+        "local_deg": 201.95999999999998
+      }
+    },
+    {
+      "center": 6,
+      "episode": 10,
+      "offsets_deg": [
+        0.0,
+        0.0,
+        0.5
+      ],
+      "source": {
+        "status": "no_hit",
+        "peak": 0.33910030150578385,
+        "degrees": 201.95,
+        "inside_peak": 0.3279228951443843,
+        "at_boundary": false,
+        "local_peak": 0.33910121389881254,
+        "local_deg": 201.975
+      },
+      "web": {
+        "status": "no_hit",
+        "peak": 0.4974336799712737,
+        "degrees": 202.0,
+        "inside_peak": 0.4973264717883076,
+        "at_boundary": false,
+        "local_peak": 0.49743829992548866,
+        "local_deg": 201.96
+      }
+    },
+    {
+      "center": 6,
+      "episode": 10,
+      "offsets_deg": [
+        0.0,
+        0.5,
+        0.5
+      ],
+      "source": {
+        "status": "no_hit",
+        "peak": 0.3391003468974349,
+        "degrees": 202.55,
+        "inside_peak": 0.3391003468974349,
+        "at_boundary": false,
+        "local_peak": 0.32866621582999356,
+        "local_deg": 202.05
+      },
+      "web": {
+        "status": "no_hit",
+        "peak": 0.4973103717678804,
+        "degrees": 202.0,
+        "inside_peak": 0.4964336151184682,
+        "at_boundary": false,
+        "local_peak": 0.49735195758089223,
+        "local_deg": 201.96
+      }
+    },
+    {
+      "center": 7,
+      "episode": 11,
+      "offsets_deg": [
+        -0.5,
+        -0.5,
+        0.0
+      ],
+      "source": {
+        "status": "no_hit",
+        "peak": 0.3391010430513088,
+        "degrees": 22.45,
+        "inside_peak": 0.33858972296348055,
+        "at_boundary": false
+      },
+      "web": {
+        "status": "adjacent_fine",
+        "peak": 0.5006570912343102,
+        "degrees": 22.6,
+        "inside_peak": 0.49909395101650245,
+        "at_boundary": false
+      }
+    },
+    {
+      "center": 7,
+      "episode": 11,
+      "offsets_deg": [
+        -0.5,
+        -0.5,
+        0.5
+      ],
+      "source": {
+        "status": "no_hit",
+        "peak": 0.3444746440786675,
+        "degrees": 21.95,
+        "inside_peak": 0.33309255654374964,
+        "at_boundary": false,
+        "local_peak": 0.3426929453354613,
+        "local_deg": 22.05
+      },
+      "web": {
+        "status": "no_hit",
+        "peak": 0.4970865255624162,
+        "degrees": 22.1,
+        "inside_peak": 0.49495054141974126,
+        "at_boundary": false,
+        "local_peak": 0.49715062506413216,
+        "local_deg": 22.07
+      }
+    },
+    {
+      "center": 7,
+      "episode": 11,
+      "offsets_deg": [
+        -0.5,
+        0.0,
+        -0.5
+      ],
+      "source": {
+        "status": "no_hit",
+        "peak": 0.3448707835597365,
+        "degrees": 23.0,
+        "inside_peak": 0.3223431357026888,
+        "at_boundary": false,
+        "local_peak": 0.3448500655975112,
+        "local_deg": 23.05
+      },
+      "web": {
+        "status": "no_hit",
+        "peak": 0.49962745232631517,
+        "degrees": 23.1,
+        "inside_peak": 0.489262065361601,
+        "at_boundary": false,
+        "local_peak": 0.49962746622758464,
+        "local_deg": 23.09
+      }
+    },
+    {
+      "center": 7,
+      "episode": 11,
+      "offsets_deg": [
+        -0.5,
+        0.0,
+        0.0
+      ],
+      "source": {
+        "status": "no_hit",
+        "peak": 0.339101083117035,
+        "degrees": 23.05,
+        "inside_peak": 0.3275647197692651,
+        "at_boundary": false,
+        "local_peak": 0.330872362914641,
+        "local_deg": 22.650000000000002
+      },
+      "web": {
+        "status": "no_hit",
+        "peak": 0.4973148228914776,
+        "degrees": 22.6,
+        "inside_peak": 0.4959134876365903,
+        "at_boundary": false,
+        "local_peak": 0.49732915095634245,
+        "local_deg": 22.580000000000002
+      }
+    },
+    {
+      "center": 7,
+      "episode": 11,
+      "offsets_deg": [
+        -0.5,
+        0.0,
+        0.5
+      ],
+      "source": {
+        "status": "no_hit",
+        "peak": 0.33372963341089956,
+        "degrees": 21.5,
+        "inside_peak": 0.3217959946535546,
+        "at_boundary": true,
+        "local_peak": 0.33181107708083096,
+        "local_deg": 22.05
+      },
+      "web": {
+        "status": "no_hit",
+        "peak": 0.49453218430174534,
+        "degrees": 22.1,
+        "inside_peak": 0.49178277262362136,
+        "at_boundary": false,
+        "local_peak": 0.49462279504435747,
+        "local_deg": 22.07
+      }
+    },
+    {
+      "center": 7,
+      "episode": 11,
+      "offsets_deg": [
+        -0.5,
+        0.5,
+        -0.5
+      ],
+      "source": {
+        "status": "no_hit",
+        "peak": 0.355616378890537,
+        "degrees": 23.0,
+        "inside_peak": 0.33386160216519306,
+        "at_boundary": false,
+        "local_peak": 0.35557199250000443,
+        "local_deg": 23.05
+      },
+      "web": {
+        "status": "no_hit",
+        "peak": 0.49583471088488534,
+        "degrees": 23.1,
+        "inside_peak": 0.485294800665561,
+        "at_boundary": false,
+        "local_peak": 0.49583471707500526,
+        "local_deg": 23.095000000000002
+      }
+    },
+    {
+      "center": 7,
+      "episode": 11,
+      "offsets_deg": [
+        -0.5,
+        0.5,
+        0.0
+      ],
+      "source": {
+        "status": "no_hit",
+        "peak": 0.34984259761585107,
+        "degrees": 23.05,
+        "inside_peak": 0.33911008554819516,
+        "at_boundary": false,
+        "local_peak": 0.3421916016229884,
+        "local_deg": 22.650000000000002
+      },
+      "web": {
+        "status": "no_hit",
+        "peak": 0.493165052923386,
+        "degrees": 22.6,
+        "inside_peak": 0.49192444855428274,
+        "at_boundary": false,
+        "local_peak": 0.49319271287745164,
+        "local_deg": 22.580000000000002
+      }
+    },
+    {
+      "center": 7,
+      "episode": 11,
+      "offsets_deg": [
+        -0.5,
+        0.5,
+        0.5
+      ],
+      "source": {
+        "status": "no_hit",
+        "peak": 0.34447485354700097,
+        "degrees": 23.05,
+        "inside_peak": 0.33309432955270657,
+        "at_boundary": false,
+        "local_peak": 0.3256273577213835,
+        "local_deg": 22.150000000000002
+      },
+      "web": {
+        "status": "no_hit",
+        "peak": 0.49117000372582537,
+        "degrees": 22.1,
+        "inside_peak": 0.4878074181849913,
+        "at_boundary": false,
+        "local_peak": 0.49129054709978737,
+        "local_deg": 22.065
+      }
+    },
+    {
+      "center": 7,
+      "episode": 11,
+      "offsets_deg": [
+        0.0,
+        -0.5,
+        -0.5
+      ],
+      "source": {
+        "status": "no_hit",
+        "peak": 0.33910194688736595,
+        "degrees": 22.5,
+        "inside_peak": 0.33910194688736595,
+        "at_boundary": false
+      },
+      "web": {
+        "status": "adjacent_fine",
+        "peak": 0.5015105891579349,
+        "degrees": 22.65,
+        "inside_peak": 0.498512977319878,
+        "at_boundary": false
+      }
+    },
+    {
+      "center": 7,
+      "episode": 11,
+      "offsets_deg": [
+        0.0,
+        0.0,
+        -0.5
+      ],
+      "source": {
+        "status": "no_hit",
+        "peak": 0.339102058444026,
+        "degrees": 23.0,
+        "inside_peak": 0.3275647197692679,
+        "at_boundary": false,
+        "local_peak": 0.3318001552043187,
+        "local_deg": 22.7
+      },
+      "web": {
+        "status": "no_hit",
+        "peak": 0.49813315041231815,
+        "degrees": 22.65,
+        "inside_peak": 0.4953772610378728,
+        "at_boundary": false,
+        "local_peak": 0.4982015505096231,
+        "local_deg": 22.654999999999998
+      }
+    },
+    {
+      "center": 7,
+      "episode": 11,
+      "offsets_deg": [
+        0.0,
+        0.0,
+        0.5
+      ],
+      "source": {
+        "status": "no_hit",
+        "peak": 0.3391010430513088,
+        "degrees": 21.95,
+        "inside_peak": 0.327564608212605,
+        "at_boundary": false
+      },
+      "web": {
+        "status": "adjacent_fine",
+        "peak": 0.5006570912343102,
+        "degrees": 22.1,
+        "inside_peak": 0.4982140487816569,
+        "at_boundary": false
+      }
+    },
+    {
+      "center": 7,
+      "episode": 11,
+      "offsets_deg": [
+        0.0,
+        0.5,
+        -0.5
+      ],
+      "source": {
+        "status": "no_hit",
+        "peak": 0.34984765377482935,
+        "degrees": 23.0,
+        "inside_peak": 0.3390872494530305,
+        "at_boundary": false,
+        "local_peak": 0.3430577888440712,
+        "local_deg": 22.7
+      },
+      "web": {
+        "status": "no_hit",
+        "peak": 0.49394718050129743,
+        "degrees": 22.65,
+        "inside_peak": 0.4914329968448677,
+        "at_boundary": false,
+        "local_peak": 0.49398643605290166,
+        "local_deg": 22.654999999999998
+      }
+    },
+    {
+      "center": 7,
+      "episode": 11,
+      "offsets_deg": [
+        0.0,
+        0.5,
+        0.0
+      ],
+      "source": {
+        "status": "no_hit",
+        "peak": 0.3448707835597365,
+        "degrees": 22.5,
+        "inside_peak": 0.3448707835597365,
+        "at_boundary": false,
+        "local_peak": 0.3448500655975112,
+        "local_deg": 22.55
+      },
+      "web": {
+        "status": "no_hit",
+        "peak": 0.49962745232631517,
+        "degrees": 22.6,
+        "inside_peak": 0.4980623536816632,
+        "at_boundary": false,
+        "local_peak": 0.49962746622758464,
+        "local_deg": 22.59
+      }
+    },
+    {
+      "center": 7,
+      "episode": 11,
+      "offsets_deg": [
+        0.0,
+        0.5,
+        0.5
+      ],
+      "source": {
+        "status": "no_hit",
+        "peak": 0.339101083117035,
+        "degrees": 22.55,
+        "inside_peak": 0.33859143913710077,
+        "at_boundary": false,
+        "local_peak": 0.330872362914641,
+        "local_deg": 22.150000000000002
+      },
+      "web": {
+        "status": "no_hit",
+        "peak": 0.4973148228914776,
+        "degrees": 22.1,
+        "inside_peak": 0.4942595795546043,
+        "at_boundary": false,
+        "local_peak": 0.49732915095634245,
+        "local_deg": 22.080000000000002
+      }
+    },
+    {
+      "center": 7,
+      "episode": 11,
+      "offsets_deg": [
+        0.5,
+        -0.5,
+        -0.5
+      ],
+      "source": {
+        "status": "no_hit",
+        "peak": 0.3444746330191033,
+        "degrees": 22.0,
+        "inside_peak": 0.333040817730015,
+        "at_boundary": false,
+        "local_peak": 0.34127586727500797,
+        "local_deg": 22.15
+      },
+      "web": {
+        "status": "no_hit",
+        "peak": 0.4980731053250042,
+        "degrees": 22.2,
+        "inside_peak": 0.49676542058143913,
+        "at_boundary": false,
+        "local_peak": 0.49811782427528867,
+        "local_deg": 22.185
+      }
+    },
+    {
+      "center": 7,
+      "episode": 11,
+      "offsets_deg": [
+        0.5,
+        0.0,
+        -0.5
+      ],
+      "source": {
+        "status": "no_hit",
+        "peak": 0.33372966322844866,
+        "degrees": 21.5,
+        "inside_peak": 0.32179599465355735,
+        "at_boundary": true,
+        "local_peak": 0.3302913433356203,
+        "local_deg": 22.15
+      },
+      "web": {
+        "status": "no_hit",
+        "peak": 0.495441062381377,
+        "degrees": 22.2,
+        "inside_peak": 0.49362209132670953,
+        "at_boundary": false,
+        "local_peak": 0.4955112675952867,
+        "local_deg": 22.185
+      }
+    },
+    {
+      "center": 7,
+      "episode": 11,
+      "offsets_deg": [
+        0.5,
+        0.0,
+        0.0
+      ],
+      "source": {
+        "status": "no_hit",
+        "peak": 0.33910194688736595,
+        "degrees": 22.0,
+        "inside_peak": 0.32756460821260786,
+        "at_boundary": false
+      },
+      "web": {
+        "status": "adjacent_fine",
+        "peak": 0.5015105891579349,
+        "degrees": 22.15,
+        "inside_peak": 0.4999083740061288,
+        "at_boundary": false
+      }
+    },
+    {
+      "center": 7,
+      "episode": 11,
+      "offsets_deg": [
+        0.5,
+        0.0,
+        0.5
+      ],
+      "source": {
+        "status": "no_hit",
+        "peak": 0.3448705604464164,
+        "degrees": 22.0,
+        "inside_peak": 0.322339523476259,
+        "at_boundary": false
+      },
+      "web": {
+        "status": "adjacent_grid",
+        "peak": 0.5070961498097748,
+        "degrees": 22.1,
+        "inside_peak": 0.49716559389906867,
+        "at_boundary": false
+      }
+    },
+    {
+      "center": 7,
+      "episode": 11,
+      "offsets_deg": [
+        0.5,
+        0.5,
+        -0.5
+      ],
+      "source": {
+        "status": "no_hit",
+        "peak": 0.3444748561094277,
+        "degrees": 23.0,
+        "inside_peak": 0.33304277171144525,
+        "at_boundary": false,
+        "local_peak": 0.3271605828424791,
+        "local_deg": 22.25
+      },
+      "web": {
+        "status": "no_hit",
+        "peak": 0.4920003242819739,
+        "degrees": 22.2,
+        "inside_peak": 0.48967027873852925,
+        "at_boundary": false,
+        "local_peak": 0.49210030212185635,
+        "local_deg": 22.185
+      }
+    },
+    {
+      "center": 7,
+      "episode": 11,
+      "offsets_deg": [
+        0.5,
+        0.5,
+        0.0
+      ],
+      "source": {
+        "status": "no_hit",
+        "peak": 0.339102058444026,
+        "degrees": 22.5,
+        "inside_peak": 0.339102058444026,
+        "at_boundary": false,
+        "local_peak": 0.3318001552043187,
+        "local_deg": 22.2
+      },
+      "web": {
+        "status": "no_hit",
+        "peak": 0.49813315041231815,
+        "degrees": 22.15,
+        "inside_peak": 0.495932561005851,
+        "at_boundary": false,
+        "local_peak": 0.4982015505096231,
+        "local_deg": 22.154999999999998
+      }
+    },
+    {
+      "center": 7,
+      "episode": 12,
+      "offsets_deg": [
+        -0.5,
+        0.0,
+        0.5
+      ],
+      "source": {
+        "status": "no_hit",
+        "peak": 0.3337421584590708,
+        "degrees": 233.5,
+        "inside_peak": 0.33295261377751656,
+        "at_boundary": true
+      },
+      "web": {
+        "status": "adjacent_fine",
+        "peak": 0.5007026265172239,
+        "degrees": 231.8,
+        "inside_peak": 0.49913409303683826,
+        "at_boundary": false
+      }
+    },
+    {
+      "center": 7,
+      "episode": 12,
+      "offsets_deg": [
+        -0.5,
+        0.5,
+        -0.5
+      ],
+      "source": {
+        "status": "no_hit",
+        "peak": 0.3556287200467635,
+        "degrees": 233.0,
+        "inside_peak": 0.33387571815459316,
+        "at_boundary": false
+      },
+      "web": {
+        "status": "adjacent_fine",
+        "peak": 0.500514170694249,
+        "degrees": 232.8,
+        "inside_peak": 0.4959889169575531,
+        "at_boundary": false
+      }
+    },
+    {
+      "center": 7,
+      "episode": 12,
+      "offsets_deg": [
+        -0.5,
+        0.5,
+        0.0
+      ],
+      "source": {
+        "status": "no_hit",
+        "peak": 0.34985489721124,
+        "degrees": 233.05,
+        "inside_peak": 0.339123271250693,
+        "at_boundary": false,
+        "local_peak": 0.3334188284684599,
+        "local_deg": 232.35000000000002
+      },
+      "web": {
+        "status": "no_hit",
+        "peak": 0.49934770390765093,
+        "degrees": 232.3,
+        "inside_peak": 0.49934770390765093,
+        "at_boundary": false,
+        "local_peak": 0.49934772527422416,
+        "local_deg": 232.29000000000002
+      }
+    },
+    {
+      "center": 7,
+      "episode": 12,
+      "offsets_deg": [
+        -0.5,
+        0.5,
+        0.5
+      ],
+      "source": {
+        "status": "no_hit",
+        "peak": 0.3444872985223925,
+        "degrees": 233.05,
+        "inside_peak": 0.3331075992945247,
+        "at_boundary": false,
+        "local_peak": 0.32249464335266537,
+        "local_deg": 231.75
+      },
+      "web": {
+        "status": "no_hit",
+        "peak": 0.49776791815929916,
+        "degrees": 231.8,
+        "inside_peak": 0.49588488679196663,
+        "at_boundary": false,
+        "local_peak": 0.4977679655233215,
+        "local_deg": 231.78
+      }
+    },
+    {
+      "center": 7,
+      "episode": 12,
+      "offsets_deg": [
+        0.0,
+        0.5,
+        -0.5
+      ],
+      "source": {
+        "status": "no_hit",
+        "peak": 0.34986004661054315,
+        "degrees": 233.0,
+        "inside_peak": 0.3391013625663546,
+        "at_boundary": false
+      },
+      "web": {
+        "status": "interior",
+        "peak": 0.5001025179617734,
+        "degrees": 232.45,
+        "inside_peak": 0.5001025179617734,
+        "at_boundary": false
+      }
+    },
+    {
+      "center": 7,
+      "episode": 12,
+      "offsets_deg": [
+        0.5,
+        0.5,
+        -0.5
+      ],
+      "source": {
+        "status": "no_hit",
+        "peak": 0.3444873010791219,
+        "degrees": 233.0,
+        "inside_peak": 0.333056123566924,
+        "at_boundary": false,
+        "local_peak": 0.32233189597412354,
+        "local_deg": 231.89999999999998
+      },
+      "web": {
+        "status": "no_hit",
+        "peak": 0.4981372256336922,
+        "degrees": 231.95,
+        "inside_peak": 0.49773585642385837,
+        "at_boundary": false,
+        "local_peak": 0.4981647072018988,
+        "local_deg": 231.945
+      }
+    },
+    {
+      "center": 8,
+      "episode": 17,
+      "offsets_deg": [
+        -0.5,
+        -0.5,
+        0.5
+      ],
+      "source": {
+        "status": "no_hit",
+        "peak": 0.34447485354700375,
+        "degrees": 156.95,
+        "inside_peak": 0.3437614016276403,
+        "at_boundary": false,
+        "local_peak": 0.3256273577213835,
+        "local_deg": 157.85
+      },
+      "web": {
+        "status": "no_hit",
+        "peak": 0.49962423919651894,
+        "degrees": 157.9,
+        "inside_peak": 0.4987481341456243,
+        "at_boundary": false,
+        "local_peak": 0.4996296168343389,
+        "local_deg": 157.92000000000002
+      }
+    },
+    {
+      "center": 8,
+      "episode": 17,
+      "offsets_deg": [
+        -0.5,
+        0.0,
+        0.5
+      ],
+      "source": {
+        "status": "no_hit",
+        "peak": 0.3337300042961464,
+        "degrees": 156.0,
+        "inside_peak": 0.33295514298249,
+        "at_boundary": true,
+        "local_peak": 0.3318110770808338,
+        "local_deg": 157.95000000000002
+      },
+      "web": {
+        "status": "no_hit",
+        "peak": 0.49980737222558513,
+        "degrees": 157.9,
+        "inside_peak": 0.49954772309018264,
+        "at_boundary": false,
+        "local_peak": 0.4998081944666243,
+        "local_deg": 157.92000000000002
+      }
+    },
+    {
+      "center": 8,
+      "episode": 17,
+      "offsets_deg": [
+        -0.5,
+        0.5,
+        0.5
+      ],
+      "source": {
+        "status": "no_hit",
+        "peak": 0.3444746440786675,
+        "degrees": 158.05,
+        "inside_peak": 0.33309255654374964,
+        "at_boundary": false
+      },
+      "web": {
+        "status": "adjacent_fine",
+        "peak": 0.5002386182432261,
+        "degrees": 157.9,
+        "inside_peak": 0.49997474493931077,
+        "at_boundary": false
+      }
+    },
+    {
+      "center": 8,
+      "episode": 17,
+      "offsets_deg": [
+        0.5,
+        -0.5,
+        -0.5
+      ],
+      "source": {
+        "status": "no_hit",
+        "peak": 0.3444748561094277,
+        "degrees": 157.0,
+        "inside_peak": 0.3444748561094277,
+        "at_boundary": false,
+        "local_peak": 0.3259841579448651,
+        "local_deg": 157.79999999999998
+      },
+      "web": {
+        "status": "no_hit",
+        "peak": 0.4996704782912264,
+        "degrees": 157.85,
+        "inside_peak": 0.498824621672785,
+        "at_boundary": false,
+        "local_peak": 0.49967716098992815,
+        "local_deg": 157.855
+      }
+    },
+    {
+      "center": 8,
+      "episode": 17,
+      "offsets_deg": [
+        0.5,
+        0.0,
+        -0.5
+      ],
+      "source": {
+        "status": "no_hit",
+        "peak": 0.33373004078621427,
+        "degrees": 156.0,
+        "inside_peak": 0.33372926077862436,
+        "at_boundary": true,
+        "local_peak": 0.3315512315552926,
+        "local_deg": 157.9
+      },
+      "web": {
+        "status": "no_hit",
+        "peak": 0.49985472806052234,
+        "degrees": 157.85,
+        "inside_peak": 0.4996040360152429,
+        "at_boundary": false,
+        "local_peak": 0.499855738595589,
+        "local_deg": 157.855
+      }
+    },
+    {
+      "center": 11,
+      "episode": 23,
+      "offsets_deg": [
+        -0.5,
+        -0.5,
+        0.5
+      ],
+      "source": {
+        "status": "no_hit",
+        "peak": 0.3444673170564526,
+        "degrees": 141.95,
+        "inside_peak": 0.3330842484266007,
+        "at_boundary": false,
+        "local_peak": 0.3426844900473891,
+        "local_deg": 142.04999999999998
+      },
+      "web": {
+        "status": "no_hit",
+        "peak": 0.499004269585312,
+        "degrees": 142.1,
+        "inside_peak": 0.49800657029601025,
+        "at_boundary": false,
+        "local_peak": 0.4990401260801004,
+        "local_deg": 142.07
+      }
+    },
+    {
+      "center": 11,
+      "episode": 23,
+      "offsets_deg": [
+        -0.5,
+        0.0,
+        -0.5
+      ],
+      "source": {
+        "status": "no_hit",
+        "peak": 0.3448635115568763,
+        "degrees": 143.0,
+        "inside_peak": 0.3223384921972336,
+        "at_boundary": false,
+        "local_peak": 0.3448522499547493,
+        "local_deg": 143.04999999999998
+      },
+      "web": {
+        "status": "no_hit",
+        "peak": 0.49960649229604576,
+        "degrees": 143.1,
+        "inside_peak": 0.4913616011910711,
+        "at_boundary": false,
+        "local_peak": 0.49976725792440296,
+        "local_deg": 143.065
+      }
+    },
+    {
+      "center": 11,
+      "episode": 23,
+      "offsets_deg": [
+        -0.5,
+        0.0,
+        0.0
+      ],
+      "source": {
+        "status": "no_hit",
+        "peak": 0.33910336952286413,
+        "degrees": 143.05,
+        "inside_peak": 0.3275582160259637,
+        "at_boundary": false,
+        "local_peak": 0.33086637857617773,
+        "local_deg": 142.65
+      },
+      "web": {
+        "status": "no_hit",
+        "peak": 0.4984713421998384,
+        "degrees": 142.6,
+        "inside_peak": 0.49727945830684267,
+        "at_boundary": false,
+        "local_peak": 0.4984987074176105,
+        "local_deg": 142.57999999999998
+      }
+    },
+    {
+      "center": 11,
+      "episode": 23,
+      "offsets_deg": [
+        -0.5,
+        0.0,
+        0.5
+      ],
+      "source": {
+        "status": "no_hit",
+        "peak": 0.3337319816624707,
+        "degrees": 143.5,
+        "inside_peak": 0.3217888727973083,
+        "at_boundary": true,
+        "local_peak": 0.33180256840697814,
+        "local_deg": 142.04999999999998
+      },
+      "web": {
+        "status": "no_hit",
+        "peak": 0.49640358580588245,
+        "degrees": 142.1,
+        "inside_peak": 0.49478495706817566,
+        "at_boundary": false,
+        "local_peak": 0.49646670035748164,
+        "local_deg": 142.07
+      }
+    },
+    {
+      "center": 11,
+      "episode": 23,
+      "offsets_deg": [
+        -0.5,
+        0.5,
+        -0.5
+      ],
+      "source": {
+        "status": "no_hit",
+        "peak": 0.35560896186507335,
+        "degrees": 143.0,
+        "inside_peak": 0.33385672747286405,
+        "at_boundary": false,
+        "local_peak": 0.35561721030137006,
+        "local_deg": 143.03500000000003
+      },
+      "web": {
+        "status": "no_hit",
+        "peak": 0.49464576168751845,
+        "degrees": 143.05,
+        "inside_peak": 0.48734350625069117,
+        "at_boundary": false,
+        "local_peak": 0.4948193817048557,
+        "local_deg": 143.065
+      }
+    },
+    {
+      "center": 11,
+      "episode": 23,
+      "offsets_deg": [
+        -0.5,
+        0.5,
+        0.0
+      ],
+      "source": {
+        "status": "no_hit",
+        "peak": 0.34984468463208485,
+        "degrees": 143.05,
+        "inside_peak": 0.3391038736466042,
+        "at_boundary": false,
+        "local_peak": 0.3421853894028687,
+        "local_deg": 142.65
+      },
+      "web": {
+        "status": "no_hit",
+        "peak": 0.49427264679250915,
+        "degrees": 142.6,
+        "inside_peak": 0.49324178105691235,
+        "at_boundary": false,
+        "local_peak": 0.49431629971269514,
+        "local_deg": 142.57999999999998
+      }
+    },
+    {
+      "center": 11,
+      "episode": 23,
+      "offsets_deg": [
+        -0.5,
+        0.5,
+        0.5
+      ],
+      "source": {
+        "status": "no_hit",
+        "peak": 0.3444764640612641,
+        "degrees": 143.05,
+        "inside_peak": 0.3330882392133842,
+        "at_boundary": false,
+        "local_peak": 0.3256212681832901,
+        "local_deg": 142.15
+      },
+      "web": {
+        "status": "no_hit",
+        "peak": 0.49299465390357927,
+        "degrees": 142.1,
+        "inside_peak": 0.4907553302655126,
+        "at_boundary": false,
+        "local_peak": 0.4930886547414867,
+        "local_deg": 142.07
+      }
+    },
+    {
+      "center": 11,
+      "episode": 23,
+      "offsets_deg": [
+        0.0,
+        0.0,
+        -0.5
+      ],
+      "source": {
+        "status": "no_hit",
+        "peak": 0.33910433485863634,
+        "degrees": 143.0,
+        "inside_peak": 0.3275576064048888,
+        "at_boundary": false,
+        "local_peak": 0.33058295117588526,
+        "local_deg": 142.65
+      },
+      "web": {
+        "status": "no_hit",
+        "peak": 0.4981223443851363,
+        "degrees": 142.6,
+        "inside_peak": 0.4969072296390961,
+        "at_boundary": false,
+        "local_peak": 0.4981441624271308,
+        "local_deg": 142.57999999999998
+      }
+    },
+    {
+      "center": 11,
+      "episode": 23,
+      "offsets_deg": [
+        0.0,
+        0.5,
+        -0.5
+      ],
+      "source": {
+        "status": "no_hit",
+        "peak": 0.34984978516683624,
+        "degrees": 143.0,
+        "inside_peak": 0.33908247926378626,
+        "at_boundary": false,
+        "local_peak": 0.3419239839604949,
+        "local_deg": 142.65
+      },
+      "web": {
+        "status": "no_hit",
+        "peak": 0.49396120159290396,
+        "degrees": 142.6,
+        "inside_peak": 0.4929097969454937,
+        "at_boundary": false,
+        "local_peak": 0.49400034725929903,
+        "local_deg": 142.57999999999998
+      }
+    },
+    {
+      "center": 11,
+      "episode": 23,
+      "offsets_deg": [
+        0.0,
+        0.5,
+        0.0
+      ],
+      "source": {
+        "status": "no_hit",
+        "peak": 0.3448635115568763,
+        "degrees": 142.5,
+        "inside_peak": 0.3448635115568763,
+        "at_boundary": false,
+        "local_peak": 0.3448522499547493,
+        "local_deg": 142.54999999999998
+      },
+      "web": {
+        "status": "no_hit",
+        "peak": 0.49960649229604576,
+        "degrees": 142.6,
+        "inside_peak": 0.4988080358467226,
+        "at_boundary": false,
+        "local_peak": 0.49976725792440296,
+        "local_deg": 142.565
+      }
+    },
+    {
+      "center": 11,
+      "episode": 23,
+      "offsets_deg": [
+        0.0,
+        0.5,
+        0.5
+      ],
+      "source": {
+        "status": "no_hit",
+        "peak": 0.33910336952286413,
+        "degrees": 142.55,
+        "inside_peak": 0.338585454594208,
+        "at_boundary": false,
+        "local_peak": 0.33086637857617773,
+        "local_deg": 142.15
+      },
+      "web": {
+        "status": "no_hit",
+        "peak": 0.4984713421998384,
+        "degrees": 142.1,
+        "inside_peak": 0.49654118804496156,
+        "at_boundary": false,
+        "local_peak": 0.4984987074176105,
+        "local_deg": 142.07999999999998
+      }
+    },
+    {
+      "center": 11,
+      "episode": 23,
+      "offsets_deg": [
+        0.5,
+        -0.5,
+        -0.5
+      ],
+      "source": {
+        "status": "no_hit",
+        "peak": 0.34446810789946986,
+        "degrees": 142.0,
+        "inside_peak": 0.33304243812089523,
+        "at_boundary": false,
+        "local_peak": 0.343630258768098,
+        "local_deg": 142.04999999999998
+      },
+      "web": {
+        "status": "no_hit",
+        "peak": 0.49864757593646536,
+        "degrees": 142.1,
+        "inside_peak": 0.49635324921109547,
+        "at_boundary": false,
+        "local_peak": 0.4986475818792741,
+        "local_deg": 142.10999999999999
+      }
+    },
+    {
+      "center": 11,
+      "episode": 23,
+      "offsets_deg": [
+        0.5,
+        0.0,
+        -0.5
+      ],
+      "source": {
+        "status": "no_hit",
+        "peak": 0.33373195736029165,
+        "degrees": 143.5,
+        "inside_peak": 0.32179842970664885,
+        "at_boundary": true,
+        "local_peak": 0.33281265959416095,
+        "local_deg": 142.04999999999998
+      },
+      "web": {
+        "status": "no_hit",
+        "peak": 0.49611276739675225,
+        "degrees": 142.1,
+        "inside_peak": 0.49314986577220066,
+        "at_boundary": false,
+        "local_peak": 0.4961127732600865,
+        "local_deg": 142.10999999999999
+      }
+    },
+    {
+      "center": 11,
+      "episode": 23,
+      "offsets_deg": [
+        0.5,
+        0.0,
+        0.0
+      ],
+      "source": {
+        "status": "no_hit",
+        "peak": 0.3390951205865575,
+        "degrees": 142.0,
+        "inside_peak": 0.3275670292155635,
+        "at_boundary": false
+      },
+      "web": {
+        "status": "adjacent_grid",
+        "peak": 0.5014749983833852,
+        "degrees": 142.1,
+        "inside_peak": 0.4987566229471499,
+        "at_boundary": false
+      }
+    },
+    {
+      "center": 11,
+      "episode": 23,
+      "offsets_deg": [
+        0.5,
+        0.0,
+        0.5
+      ],
+      "source": {
+        "status": "no_hit",
+        "peak": 0.34485453207505123,
+        "degrees": 142.0,
+        "inside_peak": 0.32234045308256326,
+        "at_boundary": false
+      },
+      "web": {
+        "status": "adjacent_grid",
+        "peak": 0.5071638676617386,
+        "degrees": 142.1,
+        "inside_peak": 0.4971540644640825,
+        "at_boundary": false
+      }
+    },
+    {
+      "center": 11,
+      "episode": 23,
+      "offsets_deg": [
+        0.5,
+        0.5,
+        -0.5
+      ],
+      "source": {
+        "status": "no_hit",
+        "peak": 0.3444770327242663,
+        "degrees": 143.0,
+        "inside_peak": 0.33304585415513144,
+        "at_boundary": false,
+        "local_peak": 0.3248109123423159,
+        "local_deg": 142.15
+      },
+      "web": {
+        "status": "no_hit",
+        "peak": 0.4927733284448411,
+        "degrees": 142.1,
+        "inside_peak": 0.489137937727328,
+        "at_boundary": false,
+        "local_peak": 0.49277333071158685,
+        "local_deg": 142.105
+      }
+    },
+    {
+      "center": 11,
+      "episode": 23,
+      "offsets_deg": [
+        0.5,
+        0.5,
+        0.0
+      ],
+      "source": {
+        "status": "no_hit",
+        "peak": 0.33910433485863634,
+        "degrees": 142.5,
+        "inside_peak": 0.33910433485863634,
+        "at_boundary": false,
+        "local_peak": 0.33058295117588526,
+        "local_deg": 142.15
+      },
+      "web": {
+        "status": "no_hit",
+        "peak": 0.4981223443851363,
+        "degrees": 142.1,
+        "inside_peak": 0.49472318203866483,
+        "at_boundary": false,
+        "local_peak": 0.4981441624271308,
+        "local_deg": 142.07999999999998
+      }
+    },
+    {
+      "center": 12,
+      "episode": 24,
+      "offsets_deg": [
+        -0.5,
+        0.0,
+        -0.5
+      ],
+      "source": {
+        "status": "no_hit",
+        "peak": 0.3448708463800183,
+        "degrees": 23.0,
+        "inside_peak": 0.32234318056835576,
+        "at_boundary": false
+      },
+      "web": {
+        "status": "adjacent_grid",
+        "peak": 0.5021535687107924,
+        "degrees": 22.9,
+        "inside_peak": 0.49501363011963134,
+        "at_boundary": false
+      }
+    },
+    {
+      "center": 12,
+      "episode": 24,
+      "offsets_deg": [
+        -0.5,
+        0.0,
+        0.5
+      ],
+      "source": {
+        "status": "no_hit",
+        "peak": 0.33372962597861544,
+        "degrees": 23.5,
+        "inside_peak": 0.32179599477230986,
+        "at_boundary": true
+      },
+      "web": {
+        "status": "adjacent_fine",
+        "peak": 0.5013898430124073,
+        "degrees": 22.15,
+        "inside_peak": 0.4995609659394528,
+        "at_boundary": false
+      }
+    },
+    {
+      "center": 12,
+      "episode": 24,
+      "offsets_deg": [
+        -0.5,
+        0.5,
+        -0.5
+      ],
+      "source": {
+        "status": "no_hit",
+        "peak": 0.3556165042938329,
+        "degrees": 23.0,
+        "inside_peak": 0.3338617103367508,
+        "at_boundary": false,
+        "local_peak": 0.35561650462149513,
+        "local_deg": 22.99
+      },
+      "web": {
+        "status": "no_hit",
+        "peak": 0.49766601643749103,
+        "degrees": 22.95,
+        "inside_peak": 0.49111959239437225,
+        "at_boundary": false,
+        "local_peak": 0.49773943870562914,
+        "local_deg": 22.91
+      }
+    },
+    {
+      "center": 12,
+      "episode": 24,
+      "offsets_deg": [
+        -0.5,
+        0.5,
+        0.0
+      ],
+      "source": {
+        "status": "no_hit",
+        "peak": 0.3498426990489987,
+        "degrees": 23.05,
+        "inside_peak": 0.3391101717329043,
+        "at_boundary": false
+      },
+      "web": {
+        "status": "adjacent_fine",
+        "peak": 0.5000607727770252,
+        "degrees": 22.65,
+        "inside_peak": 0.49771497948825155,
+        "at_boundary": false
+      }
+    },
+    {
+      "center": 12,
+      "episode": 24,
+      "offsets_deg": [
+        -0.5,
+        0.5,
+        0.5
+      ],
+      "source": {
+        "status": "no_hit",
+        "peak": 0.34447492306264926,
+        "degrees": 23.05,
+        "inside_peak": 0.3330943841262634,
+        "at_boundary": false,
+        "local_peak": 0.3266941105986816,
+        "local_deg": 22.2
+      },
+      "web": {
+        "status": "no_hit",
+        "peak": 0.498017842277084,
+        "degrees": 22.15,
+        "inside_peak": 0.495650877607608,
+        "at_boundary": false,
+        "local_peak": 0.49804498936023356,
+        "local_deg": 22.13
+      }
+    },
+    {
+      "center": 12,
+      "episode": 24,
+      "offsets_deg": [
+        0.0,
+        0.0,
+        -0.5
+      ],
+      "source": {
+        "status": "no_hit",
+        "peak": 0.3391020898566778,
+        "degrees": 23.0,
+        "inside_peak": 0.3275647512956504,
+        "at_boundary": false,
+        "local_peak": 0.32762474306407724,
+        "local_deg": 22.4
+      },
+      "web": {
+        "status": "no_hit",
+        "peak": 0.4997702551535485,
+        "degrees": 22.45,
+        "inside_peak": 0.4994242290214266,
+        "at_boundary": false,
+        "local_peak": 0.4998101823563177,
+        "local_deg": 22.439999999999998
+      }
+    },
+    {
+      "center": 12,
+      "episode": 24,
+      "offsets_deg": [
+        0.0,
+        0.5,
+        -0.5
+      ],
+      "source": {
+        "status": "no_hit",
+        "peak": 0.349847747770484,
+        "degrees": 23.0,
+        "inside_peak": 0.3390873309676612,
+        "at_boundary": false,
+        "local_peak": 0.3390873309676612,
+        "local_deg": 22.5
+      },
+      "web": {
+        "status": "no_hit",
+        "peak": 0.49597650231762186,
+        "degrees": 22.45,
+        "inside_peak": 0.4955451328602995,
+        "at_boundary": false,
+        "local_peak": 0.49603745548237105,
+        "local_deg": 22.439999999999998
+      }
+    },
+    {
+      "center": 12,
+      "episode": 24,
+      "offsets_deg": [
+        0.5,
+        -0.5,
+        -0.5
+      ],
+      "source": {
+        "status": "no_hit",
+        "peak": 0.3444745698700511,
+        "degrees": 22.0,
+        "inside_peak": 0.3330407585539683,
+        "at_boundary": false,
+        "local_peak": 0.34447457005163284,
+        "local_deg": 21.99
+      },
+      "web": {
+        "status": "no_hit",
+        "peak": 0.49905944365732563,
+        "degrees": 21.95,
+        "inside_peak": 0.496711126959098,
+        "at_boundary": false,
+        "local_peak": 0.4990594584533366,
+        "local_deg": 21.96
+      }
+    },
+    {
+      "center": 12,
+      "episode": 24,
+      "offsets_deg": [
+        0.5,
+        0.0,
+        -0.5
+      ],
+      "source": {
+        "status": "no_hit",
+        "peak": 0.33372966202834553,
+        "degrees": 23.5,
+        "inside_peak": 0.32179599477230986,
+        "at_boundary": true,
+        "local_peak": 0.3337293360187506,
+        "local_deg": 21.9
+      },
+      "web": {
+        "status": "no_hit",
+        "peak": 0.4968958808834007,
+        "degrees": 21.95,
+        "inside_peak": 0.49361966768070265,
+        "at_boundary": false,
+        "local_peak": 0.4968958875635707,
+        "local_deg": 21.955
+      }
+    },
+    {
+      "center": 12,
+      "episode": 24,
+      "offsets_deg": [
+        0.5,
+        0.0,
+        0.0
+      ],
+      "source": {
+        "status": "no_hit",
+        "peak": 0.3391019153710158,
+        "degrees": 22.0,
+        "inside_peak": 0.3275645768099912,
+        "at_boundary": false
+      },
+      "web": {
+        "status": "adjacent_grid",
+        "peak": 0.502755262868151,
+        "degrees": 21.95,
+        "inside_peak": 0.4998802493104144,
+        "at_boundary": false
+      }
+    },
+    {
+      "center": 12,
+      "episode": 24,
+      "offsets_deg": [
+        0.5,
+        0.0,
+        0.5
+      ],
+      "source": {
+        "status": "no_hit",
+        "peak": 0.3448704974086999,
+        "degrees": 22.0,
+        "inside_peak": 0.32233947813402436,
+        "at_boundary": false
+      },
+      "web": {
+        "status": "adjacent_grid",
+        "peak": 0.508974895580013,
+        "degrees": 21.95,
+        "inside_peak": 0.4987343259249695,
+        "at_boundary": false
+      }
+    },
+    {
+      "center": 12,
+      "episode": 24,
+      "offsets_deg": [
+        0.5,
+        0.5,
+        -0.5
+      ],
+      "source": {
+        "status": "no_hit",
+        "peak": 0.3444749188135809,
+        "degrees": 23.0,
+        "inside_peak": 0.3330428312770678,
+        "at_boundary": false,
+        "local_peak": 0.3223319488065837,
+        "local_deg": 21.9
+      },
+      "web": {
+        "status": "no_hit",
+        "peak": 0.4939276229263167,
+        "degrees": 21.95,
+        "inside_peak": 0.4897195328811778,
+        "at_boundary": false,
+        "local_peak": 0.4939276294859198,
+        "local_deg": 21.955
+      }
+    },
+    {
+      "center": 12,
+      "episode": 24,
+      "offsets_deg": [
+        0.5,
+        0.5,
+        0.0
+      ],
+      "source": {
+        "status": "no_hit",
+        "peak": 0.3391020898566778,
+        "degrees": 22.5,
+        "inside_peak": 0.3391020898566778,
+        "at_boundary": false,
+        "local_peak": 0.32762474306407724,
+        "local_deg": 21.9
+      },
+      "web": {
+        "status": "no_hit",
+        "peak": 0.4997702551535485,
+        "degrees": 21.95,
+        "inside_peak": 0.4959562073933822,
+        "at_boundary": false,
+        "local_peak": 0.4998101823563177,
+        "local_deg": 21.939999999999998
+      }
+    },
+    {
+      "center": 13,
+      "episode": 26,
+      "offsets_deg": [
+        -0.5,
+        0.5,
+        0.0
+      ],
+      "source": {
+        "status": "no_hit",
+        "peak": 0.34984271813202744,
+        "degrees": 83.05,
+        "inside_peak": 0.34937354961802625,
+        "at_boundary": false
+      },
+      "web": {
+        "status": "interior",
+        "peak": 0.5000935415741542,
+        "degrees": 82.55,
+        "inside_peak": 0.5000935415741542,
+        "at_boundary": false
+      }
+    },
+    {
+      "center": 13,
+      "episode": 26,
+      "offsets_deg": [
+        -0.5,
+        0.5,
+        0.5
+      ],
+      "source": {
+        "status": "no_hit",
+        "peak": 0.34447437130210395,
+        "degrees": 83.05,
+        "inside_peak": 0.3437533637992344,
+        "at_boundary": false,
+        "local_peak": 0.3245524889997338,
+        "local_deg": 82.1
+      },
+      "web": {
+        "status": "no_hit",
+        "peak": 0.49992258290578545,
+        "degrees": 82.05,
+        "inside_peak": 0.49992258290578545,
+        "at_boundary": false,
+        "local_peak": 0.4999807726105255,
+        "local_deg": 82.03
+      }
+    },
+    {
+      "center": 13,
+      "episode": 26,
+      "offsets_deg": [
+        0.5,
+        0.5,
+        -0.5
+      ],
+      "source": {
+        "status": "no_hit",
+        "peak": 0.3444753941539951,
+        "degrees": 83.0,
+        "inside_peak": 0.3444753941539951,
+        "at_boundary": false,
+        "local_peak": 0.3306971588908446,
+        "local_deg": 82.39999999999999
+      },
+      "web": {
+        "status": "no_hit",
+        "peak": 0.4989850349957459,
+        "degrees": 82.35,
+        "inside_peak": 0.4989850349957459,
+        "at_boundary": false,
+        "local_peak": 0.49904887216349775,
+        "local_deg": 82.36
+      }
+    },
+    {
+      "center": 17,
+      "episode": 37,
+      "offsets_deg": [
+        0.5,
+        -0.5,
+        -0.5
+      ],
+      "source": {
+        "status": "no_hit",
+        "peak": 0.34448919644416526,
+        "degrees": 112.0,
+        "inside_peak": 0.3330545817541028,
+        "at_boundary": false,
+        "local_peak": 0.3444891966259647,
+        "local_deg": 111.99000000000001
+      },
+      "web": {
+        "status": "no_hit",
+        "peak": 0.49948837970078314,
+        "degrees": 111.95,
+        "inside_peak": 0.4989340885788573,
+        "at_boundary": false,
+        "local_peak": 0.4994883864453931,
+        "local_deg": 111.955
+      }
+    },
+    {
+      "center": 17,
+      "episode": 37,
+      "offsets_deg": [
+        0.5,
+        -0.5,
+        0.0
+      ],
+      "source": {
+        "status": "no_hit",
+        "peak": 0.34986185094319777,
+        "degrees": 112.0,
+        "inside_peak": 0.3390966019263053,
+        "at_boundary": false
+      },
+      "web": {
+        "status": "adjacent_grid",
+        "peak": 0.5022690194837793,
+        "degrees": 111.95,
+        "inside_peak": 0.4988016893502745,
+        "at_boundary": false
+      }
+    },
+    {
+      "center": 17,
+      "episode": 37,
+      "offsets_deg": [
+        0.5,
+        -0.5,
+        0.5
+      ],
+      "source": {
+        "status": "no_hit",
+        "peak": 0.3556304329808818,
+        "degrees": 112.0,
+        "inside_peak": 0.33387090102819306,
+        "at_boundary": false
+      },
+      "web": {
+        "status": "adjacent_grid",
+        "peak": 0.5020968420873312,
+        "degrees": 111.95,
+        "inside_peak": 0.49906455617126544,
+        "at_boundary": false
+      }
+    },
+    {
+      "center": 17,
+      "episode": 39,
+      "offsets_deg": [
+        -0.5,
+        -0.5,
+        0.0
+      ],
+      "source": {
+        "status": "no_hit",
+        "peak": 0.3391072106063779,
+        "degrees": 337.45,
+        "inside_peak": 0.33859785243792095,
+        "at_boundary": false
+      },
+      "web": {
+        "status": "adjacent_fine",
+        "peak": 0.5002816186271875,
+        "degrees": 337.9,
+        "inside_peak": 0.4974330348874955,
+        "at_boundary": false
+      }
+    },
+    {
+      "center": 17,
+      "episode": 39,
+      "offsets_deg": [
+        -0.5,
+        -0.5,
+        0.5
+      ],
+      "source": {
+        "status": "no_hit",
+        "peak": 0.3444811478239815,
+        "degrees": 336.95,
+        "inside_peak": 0.3331007651112741,
+        "at_boundary": false,
+        "local_peak": 0.3256337033188611,
+        "local_deg": 337.84999999999997
+      },
+      "web": {
+        "status": "no_hit",
+        "peak": 0.4946822627290944,
+        "degrees": 337.9,
+        "inside_peak": 0.49152503401626374,
+        "at_boundary": false,
+        "local_peak": 0.49477779146038137,
+        "local_deg": 337.92999999999995
+      }
+    },
+    {
+      "center": 17,
+      "episode": 39,
+      "offsets_deg": [
+        -0.5,
+        0.0,
+        -0.5
+      ],
+      "source": {
+        "status": "no_hit",
+        "peak": 0.3448764713711111,
+        "degrees": 338.0,
+        "inside_peak": 0.322344928538512,
+        "at_boundary": false
+      },
+      "web": {
+        "status": "adjacent_grid",
+        "peak": 0.5093737731573639,
+        "degrees": 337.9,
+        "inside_peak": 0.49863874031567346,
+        "at_boundary": false
+      }
+    },
+    {
+      "center": 17,
+      "episode": 39,
+      "offsets_deg": [
+        -0.5,
+        0.0,
+        0.5
+      ],
+      "source": {
+        "status": "no_hit",
+        "peak": 0.3337359615224721,
+        "degrees": 336.5,
+        "inside_peak": 0.321802094365244,
+        "at_boundary": true,
+        "local_peak": 0.33181676912029096,
+        "local_deg": 337.95
+      },
+      "web": {
+        "status": "no_hit",
+        "peak": 0.49788931852564977,
+        "degrees": 337.9,
+        "inside_peak": 0.49534878733789567,
+        "at_boundary": false,
+        "local_peak": 0.49795872960846416,
+        "local_deg": 337.92999999999995
+      }
+    },
+    {
+      "center": 17,
+      "episode": 39,
+      "offsets_deg": [
+        -0.5,
+        0.5,
+        0.5
+      ],
+      "source": {
+        "status": "no_hit",
+        "peak": 0.3444805480828008,
+        "degrees": 338.05,
+        "inside_peak": 0.33309831120549055,
+        "at_boundary": false
+      },
+      "web": {
+        "status": "adjacent_fine",
+        "peak": 0.5002878973099035,
+        "degrees": 337.9,
+        "inside_peak": 0.4983643052069277,
+        "at_boundary": false
+      }
+    },
+    {
+      "center": 17,
+      "episode": 39,
+      "offsets_deg": [
+        0.0,
+        -0.5,
+        -0.5
+      ],
+      "source": {
+        "status": "no_hit",
+        "peak": 0.3391080638190834,
+        "degrees": 337.5,
+        "inside_peak": 0.3391080638190834,
+        "at_boundary": false
+      },
+      "web": {
+        "status": "adjacent_fine",
+        "peak": 0.5001677384574462,
+        "degrees": 337.9,
+        "inside_peak": 0.49730184296695823,
+        "at_boundary": false
+      }
+    },
+    {
+      "center": 17,
+      "episode": 39,
+      "offsets_deg": [
+        0.0,
+        -0.5,
+        0.5
+      ],
+      "source": {
+        "status": "no_hit",
+        "peak": 0.34984876678655935,
+        "degrees": 336.95,
+        "inside_peak": 0.3391164140414048,
+        "at_boundary": false,
+        "local_peak": 0.3421979686101075,
+        "local_deg": 337.34999999999997
+      },
+      "web": {
+        "status": "no_hit",
+        "peak": 0.4962847062209718,
+        "degrees": 337.4,
+        "inside_peak": 0.49512360070372413,
+        "at_boundary": false,
+        "local_peak": 0.49630151794352084,
+        "local_deg": 337.41999999999996
+      }
+    },
+    {
+      "center": 17,
+      "episode": 39,
+      "offsets_deg": [
+        0.0,
+        0.0,
+        0.5
+      ],
+      "source": {
+        "status": "no_hit",
+        "peak": 0.3391072106063779,
+        "degrees": 336.95,
+        "inside_peak": 0.3275707252580588,
+        "at_boundary": false
+      },
+      "web": {
+        "status": "adjacent_fine",
+        "peak": 0.5002816186271875,
+        "degrees": 337.4,
+        "inside_peak": 0.498959278491979,
+        "at_boundary": false
+      }
+    },
+    {
+      "center": 17,
+      "episode": 39,
+      "offsets_deg": [
+        0.5,
+        -0.5,
+        -0.5
+      ],
+      "source": {
+        "status": "no_hit",
+        "peak": 0.3444808927759893,
+        "degrees": 337.0,
+        "inside_peak": 0.3330489764432458,
+        "at_boundary": false,
+        "local_peak": 0.3259902810992002,
+        "local_deg": 337.8
+      },
+      "web": {
+        "status": "no_hit",
+        "peak": 0.49461884758510555,
+        "degrees": 337.85,
+        "inside_peak": 0.4915709100809028,
+        "at_boundary": false,
+        "local_peak": 0.4947300322259627,
+        "local_deg": 337.865
+      }
+    },
+    {
+      "center": 17,
+      "episode": 39,
+      "offsets_deg": [
+        0.5,
+        -0.5,
+        0.0
+      ],
+      "source": {
+        "status": "no_hit",
+        "peak": 0.3498537217328925,
+        "degrees": 337.0,
+        "inside_peak": 0.33909374937299097,
+        "at_boundary": false,
+        "local_peak": 0.34192726678397334,
+        "local_deg": 337.34999999999997
+      },
+      "web": {
+        "status": "no_hit",
+        "peak": 0.4962118559229487,
+        "degrees": 337.4,
+        "inside_peak": 0.49471752818841713,
+        "at_boundary": false,
+        "local_peak": 0.49627767439112636,
+        "local_deg": 337.395
+      }
+    },
+    {
+      "center": 17,
+      "episode": 39,
+      "offsets_deg": [
+        0.5,
+        -0.5,
+        0.5
+      ],
+      "source": {
+        "status": "no_hit",
+        "peak": 0.3556224782562358,
+        "degrees": 337.0,
+        "inside_peak": 0.33386812357742435,
+        "at_boundary": false,
+        "local_peak": 0.3555780590192703,
+        "local_deg": 336.95
+      },
+      "web": {
+        "status": "no_hit",
+        "peak": 0.49856742399438914,
+        "degrees": 336.9,
+        "inside_peak": 0.4890679402708079,
+        "at_boundary": false,
+        "local_peak": 0.4985674296075733,
+        "local_deg": 336.905
+      }
+    },
+    {
+      "center": 17,
+      "episode": 39,
+      "offsets_deg": [
+        0.5,
+        0.0,
+        -0.5
+      ],
+      "source": {
+        "status": "no_hit",
+        "peak": 0.33373575907907954,
+        "degrees": 336.5,
+        "inside_peak": 0.3218018426492474,
+        "at_boundary": true,
+        "local_peak": 0.33155665500295156,
+        "local_deg": 337.90000000000003
+      },
+      "web": {
+        "status": "no_hit",
+        "peak": 0.49783058364501215,
+        "degrees": 337.85,
+        "inside_peak": 0.49537802508100887,
+        "at_boundary": false,
+        "local_peak": 0.49791096928531997,
+        "local_deg": 337.865
+      }
+    },
+    {
+      "center": 17,
+      "episode": 39,
+      "offsets_deg": [
+        0.5,
+        0.0,
+        0.0
+      ],
+      "source": {
+        "status": "no_hit",
+        "peak": 0.3391080638190834,
+        "degrees": 337.0,
+        "inside_peak": 0.32757059917258785,
+        "at_boundary": false
+      },
+      "web": {
+        "status": "adjacent_fine",
+        "peak": 0.5001677384574462,
+        "degrees": 337.4,
+        "inside_peak": 0.49851211300303766,
+        "at_boundary": false
+      }
+    },
+    {
+      "center": 17,
+      "episode": 39,
+      "offsets_deg": [
+        0.5,
+        0.0,
+        0.5
+      ],
+      "source": {
+        "status": "no_hit",
+        "peak": 0.34487682034242395,
+        "degrees": 337.0,
+        "inside_peak": 0.3223496131858855,
+        "at_boundary": false
+      },
+      "web": {
+        "status": "adjacent_grid",
+        "peak": 0.5022071732255242,
+        "degrees": 336.9,
+        "inside_peak": 0.49288357679022443,
+        "at_boundary": false
+      }
+    },
+    {
+      "center": 17,
+      "episode": 39,
+      "offsets_deg": [
+        0.5,
+        0.5,
+        -0.5
+      ],
+      "source": {
+        "status": "no_hit",
+        "peak": 0.34448029121618595,
+        "degrees": 338.0,
+        "inside_peak": 0.3330462982620358,
+        "at_boundary": false
+      },
+      "web": {
+        "status": "adjacent_fine",
+        "peak": 0.500233084927659,
+        "degrees": 337.85,
+        "inside_peak": 0.4983761502743653,
+        "at_boundary": false
+      }
+    },
+    {
+      "center": 20,
+      "episode": 50,
+      "offsets_deg": [
+        0.0,
+        -0.5,
+        -0.5
+      ],
+      "source": {
+        "status": "no_hit",
+        "peak": 0.33909447430212075,
+        "degrees": 262.5,
+        "inside_peak": 0.33909447430212075,
+        "at_boundary": false
+      },
+      "web": {
+        "status": "adjacent_grid",
+        "peak": 0.5026418869050661,
+        "degrees": 263.35,
+        "inside_peak": 0.49953834454177365,
+        "at_boundary": false
+      }
+    },
+    {
+      "center": 20,
+      "episode": 50,
+      "offsets_deg": [
+        0.5,
+        -0.5,
+        -0.5
+      ],
+      "source": {
+        "status": "no_hit",
+        "peak": 0.34446742609996006,
+        "degrees": 262.0,
+        "inside_peak": 0.33303963466156494,
+        "at_boundary": false,
+        "local_peak": 0.3227848040580729,
+        "local_deg": 263.40000000000003
+      },
+      "web": {
+        "status": "no_hit",
+        "peak": 0.49958562263420686,
+        "degrees": 263.35,
+        "inside_peak": 0.49627293629476055,
+        "at_boundary": false,
+        "local_peak": 0.49958562263420686,
+        "local_deg": 263.35
+      }
+    },
+    {
+      "center": 20,
+      "episode": 50,
+      "offsets_deg": [
+        0.5,
+        -0.5,
+        0.0
+      ],
+      "source": {
+        "status": "no_hit",
+        "peak": 0.3498403778978021,
+        "degrees": 262.0,
+        "inside_peak": 0.3390743009250258,
+        "at_boundary": false,
+        "local_peak": 0.32546657353275477,
+        "local_deg": 262.8
+      },
+      "web": {
+        "status": "no_hit",
+        "peak": 0.4993964730400649,
+        "degrees": 262.85,
+        "inside_peak": 0.4993964730400649,
+        "at_boundary": false,
+        "local_peak": 0.4994000552643799,
+        "local_deg": 262.86
+      }
+    },
+    {
+      "center": 20,
+      "episode": 50,
+      "offsets_deg": [
+        0.5,
+        -0.5,
+        0.5
+      ],
+      "source": {
+        "status": "no_hit",
+        "peak": 0.35559378030020744,
+        "degrees": 262.0,
+        "inside_peak": 0.3338486698320738,
+        "at_boundary": false,
+        "local_peak": 0.3427785976732602,
+        "local_deg": 262.3
+      },
+      "web": {
+        "status": "no_hit",
+        "peak": 0.49871868043903117,
+        "degrees": 262.35,
+        "inside_peak": 0.49759985521514705,
+        "at_boundary": false,
+        "local_peak": 0.49880665251832423,
+        "local_deg": 262.37
+      }
+    },
+    {
+      "center": 20,
+      "episode": 50,
+      "offsets_deg": [
+        0.5,
+        0.0,
+        -0.5
+      ],
+      "source": {
+        "status": "no_hit",
+        "peak": 0.3337219314278031,
+        "degrees": 261.5,
+        "inside_peak": 0.3337060282293553,
+        "at_boundary": true
+      },
+      "web": {
+        "status": "adjacent_grid",
+        "peak": 0.5020222598809256,
+        "degrees": 263.35,
+        "inside_peak": 0.49929130361904894,
+        "at_boundary": false
+      }
+    },
+    {
+      "center": 22,
+      "episode": 56,
+      "offsets_deg": [
+        -0.5,
+        -0.5,
+        0.0
+      ],
+      "source": {
+        "status": "no_hit",
+        "peak": 0.3391134870208883,
+        "degrees": 127.45,
+        "inside_peak": 0.3391134870208883,
+        "at_boundary": false,
+        "local_peak": 0.3387548159951519,
+        "local_deg": 127.0
+      },
+      "web": {
+        "status": "no_hit",
+        "peak": 0.49737355442529446,
+        "degrees": 126.95,
+        "inside_peak": 0.4973730193620954,
+        "at_boundary": false,
+        "local_peak": 0.49737355442529446,
+        "local_deg": 126.95
+      }
+    },
+    {
+      "center": 22,
+      "episode": 56,
+      "offsets_deg": [
+        -0.5,
+        -0.5,
+        0.5
+      ],
+      "source": {
+        "status": "no_hit",
+        "peak": 0.34448735997971425,
+        "degrees": 126.95,
+        "inside_peak": 0.3437752984498892,
+        "at_boundary": false,
+        "local_peak": 0.3223472146008152,
+        "local_deg": 128.15
+      },
+      "web": {
+        "status": "no_hit",
+        "peak": 0.49349031354459966,
+        "degrees": 128.1,
+        "inside_peak": 0.49306047163007993,
+        "at_boundary": false,
+        "local_peak": 0.4934943339581165,
+        "local_deg": 128.12
+      }
+    },
+    {
+      "center": 22,
+      "episode": 56,
+      "offsets_deg": [
+        -0.5,
+        0.0,
+        0.0
+      ],
+      "source": {
+        "status": "no_hit",
+        "peak": 0.3391134037512345,
+        "degrees": 128.05,
+        "inside_peak": 0.3279362885408033,
+        "at_boundary": false,
+        "local_peak": 0.3280160723278739,
+        "local_deg": 126.9
+      },
+      "web": {
+        "status": "no_hit",
+        "peak": 0.49816973754635524,
+        "degrees": 126.95,
+        "inside_peak": 0.49811296630727936,
+        "at_boundary": false,
+        "local_peak": 0.49816973754635524,
+        "local_deg": 126.95
+      }
+    },
+    {
+      "center": 22,
+      "episode": 56,
+      "offsets_deg": [
+        -0.5,
+        0.0,
+        0.5
+      ],
+      "source": {
+        "status": "no_hit",
+        "peak": 0.3337427269295851,
+        "degrees": 126.0,
+        "inside_peak": 0.33296920166096283,
+        "at_boundary": true,
+        "local_peak": 0.33374235772124355,
+        "local_deg": 126.4
+      },
+      "web": {
+        "status": "no_hit",
+        "peak": 0.49387653152468464,
+        "degrees": 126.45,
+        "inside_peak": 0.49344551995256286,
+        "at_boundary": false,
+        "local_peak": 0.4938765386603638,
+        "local_deg": 126.44500000000001
+      }
+    },
+    {
+      "center": 22,
+      "episode": 56,
+      "offsets_deg": [
+        -0.5,
+        0.5,
+        0.0
+      ],
+      "source": {
+        "status": "no_hit",
+        "peak": 0.3498548022842957,
+        "degrees": 128.05,
+        "inside_peak": 0.3391192827014264,
+        "at_boundary": false,
+        "local_peak": 0.3174799473899867,
+        "local_deg": 127.0
+      },
+      "web": {
+        "status": "no_hit",
+        "peak": 0.4981614612676917,
+        "degrees": 126.95,
+        "inside_peak": 0.4980446318241445,
+        "at_boundary": false,
+        "local_peak": 0.4981614612676917,
+        "local_deg": 126.95
+      }
+    },
+    {
+      "center": 22,
+      "episode": 56,
+      "offsets_deg": [
+        -0.5,
+        0.5,
+        0.5
+      ],
+      "source": {
+        "status": "no_hit",
+        "peak": 0.34448689626010404,
+        "degrees": 128.05,
+        "inside_peak": 0.3331035934969418,
+        "at_boundary": false,
+        "local_peak": 0.3230668128402284,
+        "local_deg": 126.4
+      },
+      "web": {
+        "status": "no_hit",
+        "peak": 0.49467271464574536,
+        "degrees": 126.45,
+        "inside_peak": 0.4933930932547643,
+        "at_boundary": false,
+        "local_peak": 0.494672721809015,
+        "local_deg": 126.44500000000001
+      }
+    },
+    {
+      "center": 22,
+      "episode": 56,
+      "offsets_deg": [
+        0.0,
+        -0.5,
+        0.5
+      ],
+      "source": {
+        "status": "no_hit",
+        "peak": 0.34985483262394046,
+        "degrees": 126.95,
+        "inside_peak": 0.34939528599729974,
+        "at_boundary": false,
+        "local_peak": 0.3379716335445315,
+        "local_deg": 127.55
+      },
+      "web": {
+        "status": "no_hit",
+        "peak": 0.49749202293895817,
+        "degrees": 127.6,
+        "inside_peak": 0.4973439032781911,
+        "at_boundary": false,
+        "local_peak": 0.49749203862119684,
+        "local_deg": 127.61
+      }
+    },
+    {
+      "center": 22,
+      "episode": 56,
+      "offsets_deg": [
+        0.0,
+        0.0,
+        0.5
+      ],
+      "source": {
+        "status": "no_hit",
+        "peak": 0.3391134870208883,
+        "degrees": 126.95,
+        "inside_peak": 0.33860532357374756,
+        "at_boundary": false,
+        "local_peak": 0.3387548159951519,
+        "local_deg": 126.5
+      },
+      "web": {
+        "status": "no_hit",
+        "peak": 0.49737355442529446,
+        "degrees": 126.45,
+        "inside_peak": 0.49735928892462394,
+        "at_boundary": false,
+        "local_peak": 0.49737355442529446,
+        "local_deg": 126.45
+      }
+    },
+    {
+      "center": 22,
+      "episode": 56,
+      "offsets_deg": [
+        0.0,
+        0.5,
+        0.5
+      ],
+      "source": {
+        "status": "no_hit",
+        "peak": 0.3391134037512345,
+        "degrees": 127.55,
+        "inside_peak": 0.33860060313854595,
+        "at_boundary": false,
+        "local_peak": 0.3280160723278739,
+        "local_deg": 126.4
+      },
+      "web": {
+        "status": "no_hit",
+        "peak": 0.49816973754635524,
+        "degrees": 126.45,
+        "inside_peak": 0.4973201018896503,
+        "at_boundary": false,
+        "local_peak": 0.49816973754635524,
+        "local_deg": 126.45
+      }
+    }
+  ]
+}

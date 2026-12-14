@@ -7670,6 +7670,41 @@ Opposing torques may cancel in a signed transient calculation. The
 provided acceleration bound must cover every assessed startup. The
 reader rejects a bound smaller than a named acceleration in a saved
 coupled witness. Without inertia inputs the report leaves the inertia
-contribution unassessed. The speed test is kinematic. Torque available
-at running speed, thermal duty, electrical power, backlash, installation
-fit and any mass change from the selected drives require separate checks.
+contribution unassessed. The speed test in this example is kinematic. Add steady operating points
+to check running torque. Thermal duty, electrical power, backlash,
+installation fit and changes in installed mass require separate checks.
+
+#### Check steady operating points on a motor torque–speed curve
+
+```sh
+python -m projects.manipulator.startup_drive_catalog \
+  docs/physical_ai/offset-grip-axis.csv docs/physical_ai/offset-grip-running.json \
+  --layout offset_grip --length-change-m .004 --profile-m .0815 .0425 .006
+```
+
+The two shoulder points are a 180 N·m lift at 0.6 rad/s and a 170 N·m
+carry at 1.1 rad/s. At the 50:1 ratio and 0.9 running transfer
+efficiency, the carry requires 3.777778 N·m at 55 rad/s on the motor.
+`Revised 50` provides 3.7 N·m there, leaving a 3.5 N·m deficit at the
+output. `Sustained 50` provides 3.9 N·m, leaving 5.5 N·m of output
+torque headroom from the motor curve. Both meet the lift point. Only
+`Sustained 50` qualifies for the shoulder across both running points
+and the preceding startup checks.
+
+Declare `running_points` on each axis to be assessed, with a unique
+name, output torque magnitude in N·m and positive output speed in
+rad/s. Supply each candidate's `running_transfer_efficiency` and
+`motor_running_curve` as ordered pairs of motor speed (rad/s) and
+available motor torque (N·m). Use a piecewise-linear envelope supported
+by the data over every segment. The solver interpolates only between
+supplied knots, checks with exact arithmetic on the input values and
+rounds the reported available torque downward. Missing data or an
+uncovered speed excludes the candidate from that axis. Each point
+also checks the motor speed cap, the gearbox output torque rating
+and any specified gearbox speed cap.
+
+These are prescribed steady motoring loads. At constant speed the
+inertial acceleration term vanishes. Select curves and transfer factors
+appropriate to the duty and cooling conditions. Braking, transient
+acceleration, cycle heating and operation between requested points
+require separate evidence.
