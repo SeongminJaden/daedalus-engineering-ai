@@ -1605,3 +1605,40 @@ def test_middle_channel_thresholds_and_endpoint_witnesses():
             assert v["shares"] == pytest.approx(row[side],abs=1e-9)
         delta = np.subtract(row["web"],row["source"])
         assert errors(delta)[row["readout"]] == pytest.approx(row["minimum_error"],abs=1e-10)
+
+
+def test_neighbor_phase_overlap_radius_and_archived_force_witnesses():
+    import json
+    from pathlib import Path
+    from scripts.check_readout_phase import compare
+    from scripts.check_middle_readout import errors
+
+    a = np.array([[[.25,.25,.5]],[[.375,.375,.25]]])
+    b = a[::-1]
+    result = compare(a,b,np.array([[-2.,0.],[4.,1.]]),np.array([0.]),0.)
+    assert result["all_pairs"]["radius_deg"] == 3.
+    assert result["left_middle"]["radius_deg"] == 0
+    def read(key):
+        return json.loads((Path(__file__).resolve().parents[1]/"docs/physical_ai"/
+                           f"workcell-web-400-{key}.json").read_text())
+    archive = read("readout-phase")
+    hulls,plan = read("roller-hulls"),read("phase-readback")
+    axes = np.array(read("roller-width")["axes_xy_m"])
+    center = archive["center"]
+    base = next(r["base_offsets_deg"] for r in plan["results"] if r["center"]==center)
+    for row in archive["rows"]:
+        assert row["results"]["all_pairs"] is None
+        for key in ("outer","left_middle","middle_right"):
+            w = row["results"][key]
+            for tag,shape in (("source","source"),("web","decoded")):
+                left,right = w[tag+"_phase_deg"]
+                assert max(abs(np.array([left,right])-w["common_phase_deg"])) == w["radius_deg"]
+                lanes = []
+                for i,shift in enumerate([left,0,right]):
+                    j = center+i-1
+                    t = np.radians(w[tag+"_deg"]+base[i]+shift)
+                    c,s = np.cos(t),np.sin(t)
+                    lanes.append(np.array(hulls[shape]["xy_mm"][j]) @ [[c,s],[-s,c]]+1000*(axes[j]-axes[center]))
+                result = reactions(lanes,plan["settings"]["travel_mm"],stiffness_ratios=plan["settings"]["stiffness_ratios"])
+                assert result["shares"] == pytest.approx(w[tag],abs=1e-9)
+            assert errors(np.subtract(w["web"],w["source"]))[key] <= archive["channel_error"]

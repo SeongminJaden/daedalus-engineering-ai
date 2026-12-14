@@ -3040,6 +3040,37 @@ Each threshold is one quarter of the absolute change in a force
 difference. We replayed the limiting triples by matrix rotation.
 The study does not establish separation at unknown phases or loads.
 
+#### Phase uncertainty with a middle sensor
+
+The previous comparison assumed identical neighbor phases. We now
+allow each geometry to use any sampled pair compatible with the same
+two phase readings. For each candidate source and WEB pair, half the
+larger absolute phase difference gives the smallest symmetric error
+per neighbor that permits a common reading. The midpoint realizes it.
+We retained the independent nine-angle choices near each endpoint,
+nominal total load and ±0.05% channel error.
+
+| Phase pairs per geometry | Window | Outer difference | Left minus middle | Middle minus right | All differences |
+| ---: | --- | ---: | ---: | ---: | --- |
+| 169 | Low | 0° | 3.5° | 2.5° | No match |
+| 169 | High | 0° | 4° | 2.5° | No match |
+| 265 | Low | 0° | 3.5° | 2.5° | No match |
+| 265 | High | 0° | 3.875° | 2.5° | No match |
+
+The expanded grid combines the original 169 phase pairs with the two
+48-pair local grids. At ±3° phase uncertainty the middle and right
+sensors can give a shared difference, while left and middle still
+separate both profiles in this calculation. The high-window threshold
+changed when the grid expanded. These are sampled overlap witnesses,
+not continuous guarantees. With all three sensors we found no match
+even when the phases could vary independently over the entire grid.
+
+Run `python -m scripts.check_readout_phase` for the
+[minimum phase radii and force vectors](workcell-web-400-readout-phase.json).
+A separate rotation-matrix replay verified both force vectors in
+each of the twelve reported matches. This analysis uses archived
+job 400 profiles and does not establish installed sensor performance.
+
 #### Which roller profiles reproduce the high central load?
 
 We evaluated all eight combinations of source and WEB roller profiles

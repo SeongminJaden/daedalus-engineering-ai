@@ -179,9 +179,52 @@ def _through_holes_x(holes,lengths,center):
     return bores
 
 
+def _fixture_washers(spec,bores,dims,origin,stock_mass,stock_com):
+    names = ("outer_diameter_m","inner_diameter_m","thickness_m","density_kg_m3")
+    if (not isinstance(spec,dict) or set(spec)!={*names,"face"} or spec["face"] not in ("+x","-x")
+            or any(type(spec[k]) not in (int,float) or not math.isfinite(spec[k]) or spec[k]<=0 for k in names)):
+        raise ValueError("Specify washer diameters, thickness and density as positive finite numbers and face +x or -x")
+    if not bores:
+        raise ValueError("Fixture washers require at least one through bore")
+    outer,inner,thickness,density = (Fraction(str(spec[k])) for k in names)
+    if inner>=outer:
+        raise ValueError("Washer outer diameter must exceed its inner diameter")
+    unit_volume = Fraction(math.pi)*(outer-inner)*(outer+inner)*thickness/4
+    unit_mass = density*unit_volume
+    washer_mass = len(bores)*unit_mass
+    if not float(unit_mass) or not float(unit_volume):
+        raise ValueError("Washer volume or mass falls below the numeric range")
+    sign = 1 if spec["face"]=="+x" else -1
+    x = origin[0]+sign*(dims[0]+thickness)/2
+    centers = [(x,y,z) for y,z,_ in bores]
+    combined = washer_mass+stock_mass
+    com = [float((stock_mass*stock_com[k]+unit_mass*sum(c[k] for c in centers))/combined) for k in range(3)]
+    holes = []
+    for i,(y,z,bore_radius) in enumerate(bores):
+        edges = {f"{axis}_{label}":h/2+direction*(c-o)-outer/2
+                 for axis,h,c,o in zip(("y","z"),dims[1:],(y,z),origin[1:])
+                 for direction,label in ((1,"min"),(-1,"max"))}
+        aperture = inner/2-bore_radius
+        holes.append(dict(hole_index=i,center_m=list(map(float,centers[i])),edge_margins_m={k:float(v) for k,v in edges.items()},
+                          inner_edge_to_bore_margin_m=float(aperture),passes=min(edges.values())>=0 and aperture>=0))
+    pairs = []
+    for i,(y,z,_) in enumerate(bores):
+        for j,(v,w,_) in enumerate(bores[:i]):
+            squared = (y-v)**2+(z-w)**2
+            distance = math.hypot(float(y-v),float(z-w))
+            margin = (squared-outer**2)/(Fraction.from_float(distance)+outer)
+            pairs.append(dict(hole_indices=[j,i],margin_m=float(margin),passes=margin>=0))
+    data = dict(**spec,count=len(bores),unit_volume_m3=float(unit_volume),unit_mass_kg=float(unit_mass),
+                total_mass_kg=float(washer_mass),holes=holes,pairs=pairs,
+                minimum_edge_margin_m=min(min(h["edge_margins_m"].values()) for h in holes),
+                minimum_neighbor_margin_m=min((r["margin_m"] for r in pairs),default=None),
+                seating_passes=all(r["passes"] for r in holes+pairs))
+    return float(combined),com,data
+
+
 def _fixture_block(spec):
     required = {"dimensions_m","center_m","density_kg_m3"}
-    if not isinstance(spec,dict) or not required<=spec.keys() or spec.keys()-required-{"through_holes_x"}:
+    if not isinstance(spec,dict) or not required<=spec.keys() or spec.keys()-required-{"through_holes_x","washers_x"}:
         raise ValueError("fixture_block requires dimensions_m, center_m and density_kg_m3")
     lengths,center,density = spec["dimensions_m"],spec["center_m"],spec["density_kg_m3"]
     for key,vector in (("dimensions_m",lengths),("center_m",center)):
@@ -193,6 +236,7 @@ def _fixture_block(spec):
     origin = [Fraction(str(v)) for v in center]
     gross = volume = math.prod(dims)
     metadata = {}
+    bores = []
     if "through_holes_x" in spec:
         bores = _through_holes_x(spec["through_holes_x"],dims,origin)
         removed = [Fraction(math.pi)*r**2*dims[0] for _,_,r in bores]
@@ -206,7 +250,13 @@ def _fixture_block(spec):
         if "through_holes_x" in spec:
             metadata = dict(through_holes_x=spec["through_holes_x"],gross_volume_m3=float(gross),
                             removed_volume_m3=float(sum(removed)),com_m=[center[0],float(cy),float(cz)])
-        volume_m3,mass_kg = float(volume),float(volume*Fraction(str(density)))
+        stock_mass = volume*Fraction(str(density))
+        volume_m3,mass_kg = float(volume),float(stock_mass)
+        if "washers_x" in spec:
+            stock_com = (origin[0],cy,cz) if bores else origin
+            metadata.update(stock_mass_kg=mass_kg,stock_com_m=list(map(float,stock_com)))
+            mass_kg,metadata["com_m"],metadata["washers_x"] = _fixture_washers(
+                spec["washers_x"],bores,dims,origin,stock_mass,stock_com)
     except OverflowError as error:
         raise ValueError("Fixture block volume or mass exceeds the numeric range") from error
     if not volume_m3 or not mass_kg:

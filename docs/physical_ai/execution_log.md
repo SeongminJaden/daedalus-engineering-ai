@@ -11680,3 +11680,38 @@ separated every sampled pair under matched phases. Next check the
 two-sensor result with uncertain neighbor phase. The guide and all
 13 New reports were checked. No replies or new submissions. Balance
 remained 43 credits.
+
+### Washer seating and hardware mass
+
+The corrected 101 × 36 × 10.2 mm plate carries four concentric
+[washers on its positive X face](../../core/assembly/README.md#add-a-washer-at-each-fixture-bore).
+All have a 3.2 mm opening and 0.8 mm thickness. We assumed uniform
+density of 7,850 kg/m³ and a 3 mm nominal plate bore. The table gives
+the least area supported by the plate among the four washers.
+
+| Outer diameter (mm) | Added mass (g) | Edge margin (mm) | Neighbor gap (mm) | Supported area (mm²) |
+| ---: | ---: | ---: | ---: | ---: |
+| 6 | 0.508 | 1.75 | 8.0 | 20.232 |
+| 8 | 1.061 | 0.75 | 6.0 | 42.223 |
+| 9.5 | 1.579 | 0 | 4.5 | 62.840 |
+| 10 | 1.771 | −0.25 | 4.0 | 69.974 |
+
+Planar CAD intersection confirmed full support for the first three
+nominal sizes. The 10 mm washer loses 0.523 mm² at the edge. For
+8 mm washers the assembly weighs 100.417 g. Symmetry about the roll
+axis leaves the limiting moment unchanged and the Flex static reserve
+remains 101.97 g at ±0.40 mm workpiece placement error.
+
+Run `python -m scripts.check_plate_washers --step washers.step` with
+a new output path for the [four cases](offset-grip-washers.json).
+The 8 mm example reimports as one plate and four separate washers.
+Reapplying the two material densities to the imported solids reproduced
+the calculated mass and centroid. The nominal face area is geometric.
+The calculation excludes eccentric seating, bolt mass and pressure.
+Next check relative washer movement within the shank clearance.
+
+WEB job 400 [phase uncertainty](pai-2-compression.md#phase-uncertainty-with-a-middle-sensor)
+broke the two-channel separation at sampled error bounds. Next
+check which neighboring phase readout matters most. The guide and
+13 New reports were checked. No replies or additional submissions.
+The balance remained 43 credits.

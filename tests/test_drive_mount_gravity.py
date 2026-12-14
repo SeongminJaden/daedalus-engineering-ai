@@ -805,3 +805,56 @@ def test_single_head_edge_boundary_translation_invariance_and_no_neighbor():
                          fixture_block=block)["head_envelope"]==envelope
     wide=dict(spec,head_envelope=dict(spec["head_envelope"],max_head_diameter_m=.0051))
     assert _fastener_fit(holes,wide,fixture_block=block)["head_envelope"]["minimum_edge_margin_m"]==pytest.approx(-.00005)
+
+
+def test_annular_washers_first_moments_on_each_face_and_holding_replay():
+    rows,masses,names=study_inputs()
+    for row in rows:
+        row.update(ratio=10.,blocked_output_transfer_factor=.5,motor_torque_rating_nm=40.,
+                   output_torque_rating_nm=150.,motor_continuous_torque_nm=20.)
+    stock=dict(dimensions_m=[.01,.04,.05],center_m=[.03,-.01,.012],density_kg_m3=2700,
+               through_holes_x=[dict(center_yz_m=[-.005,.008],diameter_m=.003),
+                                dict(center_yz_m=[-.019,.009],diameter_m=.003)])
+    base=dict(tool_mass_kg=0.,tool_com_m=[0.]*3,payload_kg=1.,payload_com_m=[.01,0,0])
+    def run(**fixture):
+        return drive_mount_gravity(rows,masses,{"home":[0]*6,"bent":[.3,.4,-.6,.5,.1,.1]},
+                                   static_loads=dict(base,**fixture))["static_holding"]
+    plain=run(fixture_block=stock)["fixture_block"]
+    for face,sign in [("+x",1),("-x",-1)]:
+        washer=dict(outer_diameter_m=.007,inner_diameter_m=.0034,thickness_m=.001,density_kg_m3=7850,face=face)
+        result=run(fixture_block=dict(stock,washers_x=washer))
+        design=result["fixture_block"]
+        added=2*math.pi*(.007**2-.0034**2)*.001*7850/4
+        total=plain["mass_kg"]+added
+        hw_center=[.03+sign*.0055,-.012,.0085]
+        com=[(added*c+plain["mass_kg"]*p)/total for c,p in zip(hw_center,plain["com_m"])]
+        assert design["stock_mass_kg"]==plain["mass_kg"] and design["mass_kg"]==pytest.approx(total)
+        assert design["com_m"]==pytest.approx(com)
+        assert design["washers_x"]["total_mass_kg"]==pytest.approx(added)
+        assert design["washers_x"]["seating_passes"] and design["volume_m3"]==plain["volume_m3"]
+        replay=run(fixture_mass_kg=total,fixture_com_m=com)
+        for pose in ("home","bent"):
+            for axis in names:
+                assert result["poses"][pose]["joints"][axis]["components_nm"]["fixture_nm"]==pytest.approx(
+                    replay["poses"][pose]["joints"][axis]["components_nm"]["fixture_nm"],abs=1e-13)
+
+
+def test_washer_seating_edge_pair_aperture_and_invalid_geometry():
+    from projects.manipulator.drive_mount_gravity import _fixture_block
+    stock=dict(dimensions_m=[.01,.02,.02],center_m=[0,0,0],density_kg_m3=2700,
+               through_holes_x=[dict(center_yz_m=[.007,0],diameter_m=.003),dict(center_yz_m=[.001,0],diameter_m=.003)])
+    washer=dict(outer_diameter_m=.006,inner_diameter_m=.003,thickness_m=.001,density_kg_m3=7850,face="-x")
+    def run(**updates):
+        return _fixture_block(dict(stock,washers_x=dict(washer,**updates)))["washers_x"]
+    tangent=run()
+    assert tangent["seating_passes"] and tangent["minimum_edge_margin_m"]==tangent["minimum_neighbor_margin_m"]==0
+    larger=run(outer_diameter_m=.007)
+    assert not larger["seating_passes"] and larger["minimum_edge_margin_m"]==pytest.approx(-.0005)
+    assert larger["minimum_neighbor_margin_m"]==pytest.approx(-.001)
+    overhang=run(inner_diameter_m=.002)
+    assert not overhang["seating_passes"] and overhang["holes"][0]["inner_edge_to_bore_margin_m"]==pytest.approx(-.0005)
+    for bad in (dict(inner_diameter_m=.006),dict(face="x"),dict(thickness_m=-.1),dict(density_kg_m3=float("nan"))):
+        with pytest.raises(ValueError):
+            run(**bad)
+    with pytest.raises(ValueError,match="at least one"):
+        _fixture_block(dict(stock,through_holes_x=[],washers_x=washer))

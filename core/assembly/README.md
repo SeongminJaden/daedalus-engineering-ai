@@ -8452,3 +8452,36 @@ a possible interference in this envelope. Mating flange bores may restrict the
 installed centers. Plate translation carries its edges and hole pattern together.
 Head height, washers, seating, torque-tool access and load capacity require
 separate checks.
+
+#### Add a washer at each fixture bore
+
+One annular washer can be placed concentrically on each nominal through bore
+on either block face. This example places four steel washers on the positive
+X face of the drilled offset-grip fixture.
+
+```sh
+jq '.fixture_block.washers_x = {outer_diameter_m:.006, inner_diameter_m:.0032,
+    thickness_m:.0008, density_kg_m3:7850, face:"+x"}' \
+    /tmp/daedalus-flange-projection.json > /tmp/daedalus-washer-loads.json
+d=docs/physical_ai
+.venv/bin/python -m projects.manipulator.drive_mount_gravity \
+  "$d/offset-grip-flex-bom.csv" "$d/offset-grip-flex-masses.json" \
+  "$d/offset-grip-mount-poses.json" --static-loads /tmp/daedalus-washer-loads.json \
+  | jq '.static_holding.fixture_block'
+```
+
+The four 6 × 3.2 × 0.8 mm washers add **0.508224 g**. The fixture assembly
+weighs **95.980451 g** with its center at **(4.978329, −32.082533, 0) mm**.
+The existing `fixture_nm` torque contribution uses this assembly mass and
+center at every pose. The original drilled stock mass and center are retained
+as `stock_mass_kg` and `stock_com_m`. The block's `volume_m3` remains the
+net stock volume. The washer record gives unit volume, unit mass and total
+hardware mass.
+
+On the nominal plate face, the minimum washer-to-edge margin is **1.000 mm**,
+the minimum washer-to-washer gap is **14.000 mm**, and each inner edge clears
+its plate bore by **0.100 mm** radially. A negative seating margin flags a
+layout for review. The mass calculation still includes every specified washer.
+The model assumes flat faces, concentric nominal bores, uniform washer density
+and zero axial gap. Fastener or washer float, clamp preload, bearing capacity
+and head interference require separate checks.

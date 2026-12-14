@@ -7,17 +7,24 @@ import numpy as np
 from projects.manipulator.drive_mount_gravity import drive_mount_gravity,read_bom
 
 
-def export_plate(block,expected,step):
+def plate_solid(block):
     import build123d as cad
 
-    if step.exists():
-        raise FileExistsError(step)
     center = np.array(block["center_m"])*1000
     dims = np.array(block["dimensions_m"])*1000
     solid = cad.Pos(*center)*cad.Box(*dims)
     for hole in block["through_holes_x"]:
         cutter = cad.Cylinder(hole["diameter_m"]*500,dims[0]+2,rotation=(0,90,0))
         solid -= cad.Pos(center[0],*(np.array(hole["center_yz_m"])*1000))*cutter
+    return solid
+
+
+def export_plate(block,expected,step):
+    import build123d as cad
+
+    if step.exists():
+        raise FileExistsError(step)
+    solid = plate_solid(block)
     cad.export_step(solid,str(step))
     replay = cad.import_step(str(step))
     if len(replay.solids())!=1:
