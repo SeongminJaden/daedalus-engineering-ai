@@ -8444,3 +8444,15 @@ required 155.027 N·m at the governing configuration.
 
 The WEB dashboard showed 13 New reports without replies and 43 credits.
 No new optimization job was submitted.
+
+### 2026-12-14 · Workpiece capacity under simultaneous static limits
+
+The 75 × 44 mm profile reached 20.136289 kg with a 155 N·m shoulder.
+At both 160 and 170 N·m the 370 µm displacement ceiling governed at
+20.528906 kg, with a 3.4 mm wall and +51 mm tool center at extension.
+A separate numerical root search on the forward response gave the same
+mass and 6.948212 MPa peak forearm stress.
+[Static criteria and replay](../../core/assembly/README.md#include-tcp-and-stress-in-workpiece-capacity-across-the-tool-tolerance).
+
+The refreshed WEB dashboard showed 13 New reports without replies.
+No new job was submitted and the balance was 43 credits.

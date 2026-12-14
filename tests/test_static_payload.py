@@ -812,3 +812,29 @@ def test_workpiece_holding_capacity_over_tool_tolerance_and_wall_endpoints():
             point = screen(limits,span["maximum_kg"]+step,1.1,tool_com_m=[w["tool_x_m"],0,0],
                            section_overrides={"forearm":Section(.075,.044,w["wall_m"])},**kwargs)
             assert point["candidate"]["target_within_static_limits"] is passes
+
+
+def test_joint_workpiece_capacity_switches_from_holding_to_bending_or_forearm_stress():
+    from projects.manipulator.arm import Section
+    from projects.manipulator.payload import screen
+    kwargs = dict(tool_mass_kg=.5,payload_com_m=[.08,.04,.02],waypoints={"primary":[0,.5,-1,.2,.5,.3],
+                  "extended":[0]*6,"folded":[0,.7,-1.4,0,.7,0]},interior_samples=3,tcp_bending_limit=[.1,0,0,.00037])
+    for cap,stress,criterion in ((155.,7e6,"holding_torque"),(170.,7e6,"tcp_bending"),(170.,6.8e6,"root_normal_stress")):
+        limits = [10,cap,130,15,66,15]
+        extra = dict(forearm_stress_limit_pa=stress,**kwargs)
+        catalog = screen(limits,20.,1.1,tool_com_m=[.05,0,0],forearm_walls_m=[.0035],forearm_profiles_m=[(.075,.044)],
+                         forearm_wall_deviations_m=[(.0035,-.0001,.0001)],tool_com_x_tolerance_m=.001,**extra)
+        r = catalog["static_forearm_gauge_selection"]["options"][0]["tool_com_x_tolerance"]
+        result = r["workpiece_static_interval"]
+        w = result["upper_witnesses"][0]
+        assert result["target_passes"] and w["criterion"] == criterion
+        assert result["maximum_kg"] <= r["workpiece_holding_interval"]["maximum_kg"]
+        if criterion == "tcp_bending":
+            assert result["maximum_kg"] == pytest.approx(20.5289056667) and w["stock"] == "minimum"
+        if criterion == "root_normal_stress":
+            assert w["corner"]["link"] == "forearm"
+        for delta,passes in ((-1e-5,True),(1e-5,False)):
+            direct = screen(limits,result["maximum_kg"]+delta,1.1,tool_com_m=[w["tool_x_m"],0,0],
+                            section_overrides={"forearm":Section(.075,.044,w["wall_m"])},**extra)["candidate"]
+            assert all((direct["target_within_static_limits"],direct["tcp_bending"]["passes"],
+                        direct["forearm_root_normal_stress"]["passes"])) == passes

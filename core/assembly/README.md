@@ -5399,3 +5399,28 @@ For a forward check at 155 N·m, set `--target-kg 20.1` and then
 ratings are 154.734 and 155.027 N·m respectively. The lighter workpiece
 also meets the specified bending and root stress checks across the three
 wall cases at both tool center endpoints.
+
+#### Include TCP and stress in workpiece capacity across the tool tolerance
+
+Read `workpiece_static_interval` next to the holding-only interval. For
+each specified stock and tool placement endpoint, it combines the
+no-workpiece gravity response (links plus tool) with the signed response
+to a unit workpiece at the specified center. It intersects the working
+point displacement sphere, all four forearm root corner stress limits
+and all six holding ratings. At each fixed workpiece mass the stresses
+and torques are affine in tool X and the displacement norm is convex.
+The two X endpoints therefore cover intermediate tool placements.
+
+With the 75 × 44 mm catalog example, 155 N·m at the shoulder gives the
+same **20.136289 kg** upper bound in both reports. The extended shoulder
+governs at 3.6 mm and +51 mm. At 170 N·m the holding-only bound reaches
+22.181174 kg, but the combined maximum is **20.528906 kg**. The TCP at
+full extension reaches 370 µm on the 3.4 mm wall with tool X at +51 mm.
+Additional shoulder capacity cannot improve this structural limit. This
+interval covers the stated static criteria, discrete wall cases and
+sampled poses. Clearance acceptance is reported separately.
+
+At 160 N·m the combined ceiling is already 20.528906 kg. Forward
+checks at 20.528 and 20.529 kg give 369.984 and 370.002 µm at the
+limiting configuration. The additional 10 N·m of shoulder rating
+therefore yields no further mass capacity in this model.
