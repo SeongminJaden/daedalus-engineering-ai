@@ -8145,3 +8145,36 @@ term scales with the unknown workpiece mass. Read
 intervals and witness offsets. This mass study refers to the fixed
 nominal center. A separately requested directional study varies the
 center at the specified input mass.
+
+#### Include a separate fixture in the gravity model
+
+```sh
+python - <<'PY'
+import json
+from pathlib import Path
+source = Path("docs/physical_ai/offset-grip-static-loads.json")
+load = json.loads(source.read_text())
+load.update(fixture_mass_kg=0.75, fixture_com_m=[0.04, 0.015, 0.025])
+Path("/tmp/offset-grip-with-fixture.json").write_text(json.dumps(load))
+PY
+python -m projects.manipulator.drive_mount_gravity \
+  docs/physical_ai/offset-grip-flex-bom.csv docs/physical_ai/offset-grip-flex-masses.json \
+  docs/physical_ai/offset-grip-mount-poses.json --static-loads /tmp/offset-grip-with-fixture.json \
+  --size-static-payload --payload-com-tolerance-m .001 .002 .003
+```
+
+An illustrative 0.75 kg fixture at tool-local (40, 15, 25) mm adds
++4.736612 N·m to the extended shoulder. Total shoulder gravity demand
+becomes +143.672824 N·m. In the tilted pose the fixture adds
+−0.204448 N·m at tool roll. For ±(1, 2, 3) mm of workpiece center
+uncertainty, peak workpiece capacity falls from 19.716256 to
+19.287891 kg and continuous proxy capacity falls from 11.230557 to
+10.802191 kg.
+
+Supply `fixture_mass_kg` and `fixture_com_m` together for fixture
+hardware excluded from the tool mass. Each joint reports its fixture
+contribution under `components_nm.fixture_nm`. The fixture remains
+fixed in the tool frame when a study varies the workpiece mass,
+coordinate, travel or placement error. The optional fixture box
+continues to describe allowed workpiece center positions independently
+of this mass.

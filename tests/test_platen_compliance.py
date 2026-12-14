@@ -1291,7 +1291,7 @@ def test_continuous_force_match_inside_segment_and_contact_guard():
     assert np.mean(ends, axis=0) == pytest.approx([.2, .6, .2])
 
 
-@pytest.mark.parametrize("archive", ["force-adjacent","force-upper","force-precision"])
+@pytest.mark.parametrize("archive", ["force-adjacent","force-upper","force-precision","force-offsets"])
 def test_adjacent_code_witnesses_replay_under_actual_load(archive):
     import json
     from pathlib import Path
@@ -1306,7 +1306,11 @@ def test_adjacent_code_witnesses_replay_under_actual_load(archive):
     plan = read("phase-readback")
     settings = plan["settings"]
     rows = read(archive)
-    if archive == "force-precision":
+    if archive == "force-offsets":
+        assert [r["common_fraction"] for r in rows] == [0.,.01,.05,.1,.25,.5,.75]
+        assert all(a["error"] <= b["error"] for a,b in zip(rows,rows[1:]))
+        assert rows[0]["error"] == pytest.approx(read("force-precision")[-1]["error"])
+    elif archive == "force-precision":
         assert [r["radius_mdeg"] for r in rows] == list(range(5))
         assert all(a["error"] >= b["error"] for a,b in zip(rows,rows[1:]))
         assert rows[1]["error"] > .00057 >= rows[2]["error"]
@@ -1334,4 +1338,18 @@ def test_adjacent_code_witnesses_replay_under_actual_load(archive):
                           stiffness_ratios=settings["stiffness_ratios"])
             forces.append(scale*np.array(r["shares"]))
             assert forces[-1] == pytest.approx(w["forces"],abs=1e-9)
-        assert max(abs(forces[0]-forces[1]))/2 == pytest.approx(row["error"],abs=1e-9)
+        delta = forces[0]-forces[1]
+        independent = 1-row.get("common_fraction",0)
+        # A shared zero shift cannot reduce the channel-to-channel span.
+        threshold = max(max(abs(delta))/2, np.ptp(delta)/(4*independent))
+        assert threshold == pytest.approx(row["error"],abs=1e-9)
+
+
+def test_common_zero_offset_covers_equal_shifts_but_not_opposing_channels():
+    from scripts.check_force_segments import closest
+
+    a = np.full((2,3),.3)
+    assert closest(a,a+.02,.75)[2] == pytest.approx(.01)
+    assert closest(a,a+[.02,0,-.02],.75)[2] == pytest.approx(.04)
+    with pytest.raises(ValueError,match="common fraction"):
+        closest(a,a,1.)

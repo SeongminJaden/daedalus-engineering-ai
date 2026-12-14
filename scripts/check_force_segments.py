@@ -31,17 +31,23 @@ def segment(lanes, settings, scales):
     return endpoints
 
 
-def closest(a,b):
+def closest(a,b,common=0.):
     """Minimize half the maximum force difference over two line segments."""
     delta = a[0]-b[0]
     slopes = np.column_stack((a[1]-a[0], b[0]-b[1]))
-    constraints = np.column_stack((np.vstack((slopes,-slopes)), -2*np.ones(6)))
-    lp = linprog([0,0,1],constraints,np.r_[-delta,delta],
-                 bounds=[(0,1),(0,1),(0,None)],
+    if not 0 <= common < 1:
+        raise ValueError("Expected a common fraction in [0,1)")
+    # The two hypothetical readings may have different zero offsets.
+    # Their difference is b. Independent channel errors cover the residual.
+    signed = np.column_stack((slopes,np.ones(3)))
+    constraints = np.column_stack((np.vstack((signed,-signed)), -2*(1-common)*np.ones(6)))
+    constraints = np.vstack((constraints,[0,0,1,-2*common],[0,0,-1,-2*common]))
+    lp = linprog([0,0,0,1],constraints,np.r_[-delta,delta,0,0],
+                 bounds=[(0,1),(0,1),(None,None),(0,None)],
                  options={"primal_feasibility_tolerance":1e-10})
     if not lp.success:
         raise ValueError(lp.message)
-    return lp.x
+    return lp.x[[0,1,3]]
 
 
 def measure(data, window=None):
@@ -68,16 +74,25 @@ def precision(data):
     return rows
 
 
-def compare(prior,ticks,grids,window,limits):
+def offsets(data):
+    ref = json.loads((data / "workcell-web-400-force-precision.json").read_text())[-1]
+    window = ref["command_deg"],ref["code_deg"]
+    limits = ref["load_limits"]
+    prior,ticks,grids = force_grid(data,limits,window,evaluate=segment)
+    return [dict(common_fraction=f,**compare(prior,ticks,grids,window,limits,f))
+            for f in (0.,.01,.05,.10,.25,.50,.75)]
+
+
+def compare(prior,ticks,grids,window,limits,common=0.):
     source, web = [grids[key].reshape(-1,2,3) for key in ("source","decoded")]
-    upper = minimum_error(source[:,0],web[:,0])["error"]
+    upper = minimum_error(source[:,0],web[:,0])["error"]/(1-common)
     lo, hi = web.min(axis=1), web.max(axis=1)
     best, count = np.inf, 0
     for i,a in enumerate(source):
         gap = np.maximum(lo-a.max(axis=0), a.min(axis=0)-hi)
         for j in np.flatnonzero(gap.max(axis=1) <= 2*upper+1e-10):
             count += 1
-            u,v,error = closest(a,web[j])
+            u,v,error = closest(a,web[j],common)
             if error < best:
                 best = error
                 def witness(k,t,ends):
@@ -96,6 +111,7 @@ if __name__ == "__main__":
 
     parser = argparse.ArgumentParser(description=__doc__)
     group = parser.add_mutually_exclusive_group()
+    group.add_argument("--offsets",action="store_true",help="Split force uncertainty into shared and independent components")
     group.add_argument("--precision",action="store_true",help="Narrow the angle interval compatible with a single reading")
     group.add_argument("--upper",action="store_true",help="Finish the upper half of the 22.670 degree command window")
     group.add_argument("--adjacent",action="store_true",help="Compare neighboring codes and the clipped command window")
@@ -104,7 +120,9 @@ if __name__ == "__main__":
     args = parser.parse_args()
     if args.upper:
         windows = [(22.670,code) for code in (22.685,22.690,22.695)]
-    if args.precision:
+    if args.offsets:
+        result = offsets(data)
+    elif args.precision:
         result = precision(data)
     else:
         result = [measure(data,w) for w in windows] if args.adjacent or args.upper else measure(data)

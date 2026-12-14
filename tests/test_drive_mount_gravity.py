@@ -360,3 +360,45 @@ def test_fixture_mass_program_uses_worst_offset_on_both_torque_sides():
                                   np.array([1.,6.,1.]),1.)
         assert mass == pytest.approx(2.)
         assert point == pytest.approx([0.,3.,0.])
+
+
+def test_separate_fixture_matches_equivalent_fixed_gravity_wrench_in_all_sizing_modes():
+    rows,masses,names=study_inputs()
+    for row in rows:
+        row.update(ratio=10.,blocked_output_transfer_factor=.5,motor_torque_rating_nm=30.,
+                   output_torque_rating_nm=100.,motor_continuous_torque_nm=12.)
+    rows[-1]["output_torque_rating_nm"]=4.
+    poses={"home":[0.]*6,"tilted":[.3,.5,-.7,.5,.35,-.6]}
+    load=dict(tool_mass_kg=1.,tool_com_m=[.08,.01,0.],fixture_mass_kg=1.,fixture_com_m=[-.04,0.,.05],
+              payload_kg=2.,payload_com_m=[.01,.04,.125])
+    equivalent=dict(tool_mass_kg=2.,tool_com_m=[.02,.005,.025],payload_kg=2.,payload_com_m=load["payload_com_m"])
+    def run(record,**options):
+        return drive_mount_gravity(rows,masses,poses,static_loads=record,size_static_payload=True,
+                **options)["static_holding"]
+    options=dict(size_payload_com_direction=[0,1,-1],payload_com_box_m=[-.2]*3+[.2]*3,payload_com_tolerance_m=[.001,.002,.003])
+    baseline=run(equivalent,**options)
+    separate=run(load,**options)
+    roll=separate["poses"]["home"]["joints"][names[-1]]["components_nm"]
+    assert roll["fixture_nm"]==pytest.approx(-.05*9.80665) and roll["tool_nm"]==0.
+    for pose in poses:
+        for axis in names:
+            assert separate["poses"][pose]["joints"][axis]["signed_holding_nm"]==pytest.approx(
+                baseline["poses"][pose]["joints"][axis]["signed_holding_nm"],abs=1e-13)
+    for path in (("payload_capacity",),("payload_capacity","placement_tolerance"),("payload_com_direction_capacity",),
+                 ("payload_com_direction_capacity","placement_tolerance"),("payload_com_direction_capacity","placement_tolerance","fixture_box")):
+        a,b=separate,baseline
+        for k in path:
+            a,b=a[k],b[k]
+        unit="payload_kg" if path[0]=="payload_capacity" else "distance_m"
+        for mode in ("peak","continuous_proxy"):
+            assert a[mode]["status"]==b[mode]["status"]=="feasible"
+            for side in ("minimum_","maximum_"):
+                assert a[mode][side+unit]==pytest.approx(b[mode][side+unit],abs=1e-12)
+    assert run(load,size_payload_com_axis="z")["payload_com_capacity"]["peak"]["maximum_coordinate_m"]==pytest.approx(
+        run(equivalent,size_payload_com_axis="z")["payload_com_capacity"]["peak"]["maximum_coordinate_m"])
+    zero=run(dict(equivalent,fixture_mass_kg=0.,fixture_com_m=[1.,0.,1.]))
+    assert zero["payload_capacity"]==run(equivalent)["payload_capacity"]
+    for bad in (dict(fixture_mass_kg=1.),dict(fixture_com_m=[0.]*3),dict(fixture_mass_kg=-1.,fixture_com_m=[0.]*3),
+                dict(fixture_mass_kg=1.,fixture_com_m=[0.,math.nan,0.])):
+        with pytest.raises(ValueError):
+            run(dict(equivalent,**bad))

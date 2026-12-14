@@ -2667,6 +2667,42 @@ Run `python -m scripts.check_force_segments --precision` for the
 The widest interval reproduces the upper-window result. The regression
 recomputes all ten witness vectors from the original and decoded hulls.
 
+#### Shared zero offset across force channels
+
+At the 22.690° reading, the outer force differences have opposite
+signs. A single zero adjustment moves them in the same direction.
+How much does that restrict the measurements the two profiles can share?
+
+For each hypothetical measurement let a fraction f of the bounded
+per-channel error e come from one additive offset common to all three
+channels. Each channel also gets an independent allowance (1−f)e.
+The offset can differ between hypotheses. A fixed calibration error
+identical in both runs would cancel. These are deterministic bounds.
+
+| Common fraction | First shared reading (% W₀ per channel) |
+| ---: | ---: |
+| 0% | 0.056445 |
+| 1% | 0.057000 |
+| 5% | 0.059334 |
+| 10% | 0.062534 |
+| 25% | 0.074626 |
+| 50% | 0.110367 |
+| 75% | 0.218406 |
+
+At ±0.057% the independent model admits a shared reading. With a 5%
+common component it no longer does. The 1% case is within 10⁻⁹ W₀
+of the decision boundary. All seven models separate the profiles
+at the original ±0.05%. No calibration data were collected.
+
+Run `python -m scripts.check_force_segments --offsets` for the
+[closest force pairs](workcell-web-400-force-offsets.json). The
+linear program fits both loads and the difference in offsets. For
+each resulting difference vector d, the regression checks the larger
+of max(|d|)/2 and (max(d)−min(d))/(4(1−f)). The first bound limits
+the absolute channel shift and the second limits the span that the
+independent errors must cover. Candidate pruning uses a feasible
+zero-offset comparison with the independent allowance alone.
+
 #### Which roller profiles reproduce the high central load?
 
 We evaluated all eight combinations of source and WEB roller profiles

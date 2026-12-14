@@ -162,9 +162,15 @@ def _holding_assessment(arm,rows,cases,load,size_payload,com_axis,direction,box,
     g = gravity_vector()
     names = [j.name for j in arm.actuated_joints()]
     fields = {"tool_mass_kg","tool_com_m","payload_kg","payload_com_m"}
-    if not fields<=load.keys() or load.keys()-fields-{"section_overrides_m"}:
+    fixture_fields = {"fixture_mass_kg","fixture_com_m"}
+    if load.keys()&fixture_fields and not fixture_fields<=load.keys():
+        raise ValueError("Supply fixture_mass_kg and fixture_com_m together")
+    if not fields<=load.keys() or load.keys()-fields-fixture_fields-{"section_overrides_m"}:
         raise ValueError("Supply both tool and payload masses and local centers")
-    for mass,center in (("tool_mass_kg","tool_com_m"),("payload_kg","payload_com_m")):
+    fixed_bodies = [("tool_nm","tool_mass_kg","tool_com_m")]
+    if fixture_fields<=load.keys():
+        fixed_bodies.append(("fixture_nm","fixture_mass_kg","fixture_com_m"))
+    for _,mass,center in [*fixed_bodies,("workpiece_nm","payload_kg","payload_com_m")]:
         if type(load[mass]) not in (int,float) or not math.isfinite(load[mass]) or load[mass]<0:
             raise ValueError("Static masses must be finite and nonnegative")
         if not isinstance(load[center],(tuple,list)) or len(load[center])!=3 or any(type(v) not in (int,float) or not math.isfinite(v) for v in load[center]):
@@ -193,8 +199,9 @@ def _holding_assessment(arm,rows,cases,load,size_payload,com_axis,direction,box,
         tool = fk.tool
         components = dict(link_self_weight_nm=joint_torques(arm,q,density),
                           drive_housing_nm=[increment["holding_increment_nm"][j] for j in names])
-        tool_point = transform_point(tool,load["tool_com_m"])
-        components["tool_nm"] = (-position_jacobian(arm,q,point_world=tool_point).T@g)*load["tool_mass_kg"]
+        for component,mass_key,center_key in fixed_bodies:
+            point = transform_point(tool,load[center_key])
+            components[component] = (-position_jacobian(arm,q,point_world=point).T@g)*load[mass_key]
         origin_torque = -position_jacobian(arm,q,point_world=tool[:3,3]).T@g
         com = list(map(Fraction,load["payload_com_m"]))
         mass = Fraction(load["payload_kg"])

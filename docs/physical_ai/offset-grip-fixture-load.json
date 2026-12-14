@@ -1,0 +1,429 @@
+{
+  "payload_com_m": [
+    -0.104,
+    0.03555,
+    -0.00059
+  ],
+  "results": [
+    {
+      "bom": "flex",
+      "fixture_kg": 0,
+      "fixture_com_m": [
+        0.025,
+        0,
+        0.0
+      ],
+      "half_width_m": 0.0003,
+      "maximum_payload_kg": 20.73365121899703,
+      "reserve_g": 123.65121899702913,
+      "limiting_joint": "j6_tool_roll",
+      "pose": "tilted",
+      "fixture_torque_nm": -0.0
+    },
+    {
+      "bom": "flex",
+      "fixture_kg": 0,
+      "fixture_com_m": [
+        0.025,
+        0,
+        0.0
+      ],
+      "half_width_m": 0.0004,
+      "maximum_payload_kg": 20.6234852737815,
+      "reserve_g": 13.485273781501661,
+      "limiting_joint": "j6_tool_roll",
+      "pose": "tilted",
+      "fixture_torque_nm": -0.0
+    },
+    {
+      "bom": "flex",
+      "fixture_kg": 0.1,
+      "fixture_com_m": [
+        0.025,
+        0,
+        0.0
+      ],
+      "half_width_m": 0.0003,
+      "maximum_payload_kg": 20.733651218997025,
+      "reserve_g": 123.65121899702558,
+      "limiting_joint": "j6_tool_roll",
+      "pose": "tilted",
+      "fixture_torque_nm": -4.08283823416511e-17
+    },
+    {
+      "bom": "flex",
+      "fixture_kg": 0.1,
+      "fixture_com_m": [
+        0.025,
+        0,
+        0.0
+      ],
+      "half_width_m": 0.0004,
+      "maximum_payload_kg": 20.6234852737815,
+      "reserve_g": 13.485273781501661,
+      "limiting_joint": "j6_tool_roll",
+      "pose": "tilted",
+      "fixture_torque_nm": -4.08283823416511e-17
+    },
+    {
+      "bom": "flex",
+      "fixture_kg": 0.1,
+      "fixture_com_m": [
+        0.025,
+        0.011,
+        0.0
+      ],
+      "half_width_m": 0.0003,
+      "maximum_payload_kg": 20.70274252361838,
+      "reserve_g": 92.74252361838009,
+      "limiting_joint": "j6_tool_roll",
+      "pose": "tilted",
+      "fixture_torque_nm": -0.00799049211646524
+    },
+    {
+      "bom": "flex",
+      "fixture_kg": 0.1,
+      "fixture_com_m": [
+        0.025,
+        0.011,
+        0.0
+      ],
+      "half_width_m": 0.0004,
+      "maximum_payload_kg": 20.592740808311312,
+      "reserve_g": -17.25919168868728,
+      "limiting_joint": "j6_tool_roll",
+      "pose": "tilted",
+      "fixture_torque_nm": -0.00799049211646524
+    },
+    {
+      "bom": "flex",
+      "fixture_kg": 0.1,
+      "fixture_com_m": [
+        0.025,
+        0.03555,
+        0.0
+      ],
+      "half_width_m": 0.0003,
+      "maximum_payload_kg": 20.63375993529603,
+      "reserve_g": 23.759935296030932,
+      "limiting_joint": "j6_tool_roll",
+      "pose": "tilted",
+      "fixture_torque_nm": -0.025823817703667262
+    },
+    {
+      "bom": "flex",
+      "fixture_kg": 0.1,
+      "fixture_com_m": [
+        0.025,
+        0.03555,
+        0.0
+      ],
+      "half_width_m": 0.0004,
+      "maximum_payload_kg": 20.52412475128467,
+      "reserve_g": -85.87524871532892,
+      "limiting_joint": "j6_tool_roll",
+      "pose": "tilted",
+      "fixture_torque_nm": -0.025823817703667262
+    },
+    {
+      "bom": "flex",
+      "fixture_kg": 0.1,
+      "fixture_com_m": [
+        0.025,
+        0.05,
+        0.0
+      ],
+      "half_width_m": 0.0003,
+      "maximum_payload_kg": 20.59315714909408,
+      "reserve_g": -16.842850905920415,
+      "limiting_joint": "j6_tool_roll",
+      "pose": "tilted",
+      "fixture_torque_nm": -0.03632041871120573
+    },
+    {
+      "bom": "flex",
+      "fixture_kg": 0.1,
+      "fixture_com_m": [
+        0.025,
+        0.05,
+        0.0
+      ],
+      "half_width_m": 0.0004,
+      "maximum_payload_kg": 20.483737703462467,
+      "reserve_g": -126.26229653753285,
+      "limiting_joint": "j6_tool_roll",
+      "pose": "tilted",
+      "fixture_torque_nm": -0.03632041871120573
+    },
+    {
+      "bom": "flex",
+      "fixture_kg": 0.1,
+      "fixture_com_m": [
+        0.025,
+        -0.011,
+        0.0
+      ],
+      "half_width_m": 0.0003,
+      "maximum_payload_kg": 20.764559914375674,
+      "reserve_g": 154.55991437567462,
+      "limiting_joint": "j6_tool_roll",
+      "pose": "tilted",
+      "fixture_torque_nm": 0.007990492116465213
+    },
+    {
+      "bom": "flex",
+      "fixture_kg": 0.1,
+      "fixture_com_m": [
+        0.025,
+        -0.011,
+        0.0
+      ],
+      "half_width_m": 0.0004,
+      "maximum_payload_kg": 20.654229739251686,
+      "reserve_g": 44.22973925168705,
+      "limiting_joint": "j6_tool_roll",
+      "pose": "tilted",
+      "fixture_torque_nm": 0.007990492116465213
+    },
+    {
+      "bom": "flex",
+      "fixture_kg": 0.25,
+      "fixture_com_m": [
+        0.025,
+        0.03555,
+        0.0
+      ],
+      "half_width_m": 0.0003,
+      "maximum_payload_kg": 20.483923009744537,
+      "reserve_g": -126.07699025546282,
+      "limiting_joint": "j6_tool_roll",
+      "pose": "tilted",
+      "fixture_torque_nm": -0.06455954425916816
+    },
+    {
+      "bom": "flex",
+      "fixture_kg": 0.25,
+      "fixture_com_m": [
+        0.025,
+        0.03555,
+        0.0
+      ],
+      "half_width_m": 0.0004,
+      "maximum_payload_kg": 20.37508396753942,
+      "reserve_g": -234.91603246057835,
+      "limiting_joint": "j6_tool_roll",
+      "pose": "tilted",
+      "fixture_torque_nm": -0.06455954425916816
+    },
+    {
+      "bom": "plus",
+      "fixture_kg": 0,
+      "fixture_com_m": [
+        0.025,
+        0,
+        0.0
+      ],
+      "half_width_m": 0.0003,
+      "maximum_payload_kg": 20.73365121899703,
+      "reserve_g": 123.65121899702913,
+      "limiting_joint": "j6_tool_roll",
+      "pose": "tilted",
+      "fixture_torque_nm": -0.0
+    },
+    {
+      "bom": "plus",
+      "fixture_kg": 0,
+      "fixture_com_m": [
+        0.025,
+        0,
+        0.0
+      ],
+      "half_width_m": 0.0004,
+      "maximum_payload_kg": 20.6234852737815,
+      "reserve_g": 13.485273781501661,
+      "limiting_joint": "j6_tool_roll",
+      "pose": "tilted",
+      "fixture_torque_nm": -0.0
+    },
+    {
+      "bom": "plus",
+      "fixture_kg": 0.1,
+      "fixture_com_m": [
+        0.025,
+        0,
+        0.0
+      ],
+      "half_width_m": 0.0003,
+      "maximum_payload_kg": 20.733651218997025,
+      "reserve_g": 123.65121899702558,
+      "limiting_joint": "j6_tool_roll",
+      "pose": "tilted",
+      "fixture_torque_nm": -4.08283823416511e-17
+    },
+    {
+      "bom": "plus",
+      "fixture_kg": 0.1,
+      "fixture_com_m": [
+        0.025,
+        0,
+        0.0
+      ],
+      "half_width_m": 0.0004,
+      "maximum_payload_kg": 20.6234852737815,
+      "reserve_g": 13.485273781501661,
+      "limiting_joint": "j6_tool_roll",
+      "pose": "tilted",
+      "fixture_torque_nm": -4.08283823416511e-17
+    },
+    {
+      "bom": "plus",
+      "fixture_kg": 0.1,
+      "fixture_com_m": [
+        0.025,
+        0.011,
+        0.0
+      ],
+      "half_width_m": 0.0003,
+      "maximum_payload_kg": 20.70274252361838,
+      "reserve_g": 92.74252361838009,
+      "limiting_joint": "j6_tool_roll",
+      "pose": "tilted",
+      "fixture_torque_nm": -0.00799049211646524
+    },
+    {
+      "bom": "plus",
+      "fixture_kg": 0.1,
+      "fixture_com_m": [
+        0.025,
+        0.011,
+        0.0
+      ],
+      "half_width_m": 0.0004,
+      "maximum_payload_kg": 20.592740808311312,
+      "reserve_g": -17.25919168868728,
+      "limiting_joint": "j6_tool_roll",
+      "pose": "tilted",
+      "fixture_torque_nm": -0.00799049211646524
+    },
+    {
+      "bom": "plus",
+      "fixture_kg": 0.1,
+      "fixture_com_m": [
+        0.025,
+        0.03555,
+        0.0
+      ],
+      "half_width_m": 0.0003,
+      "maximum_payload_kg": 20.63375993529603,
+      "reserve_g": 23.759935296030932,
+      "limiting_joint": "j6_tool_roll",
+      "pose": "tilted",
+      "fixture_torque_nm": -0.025823817703667262
+    },
+    {
+      "bom": "plus",
+      "fixture_kg": 0.1,
+      "fixture_com_m": [
+        0.025,
+        0.03555,
+        0.0
+      ],
+      "half_width_m": 0.0004,
+      "maximum_payload_kg": 20.52412475128467,
+      "reserve_g": -85.87524871532892,
+      "limiting_joint": "j6_tool_roll",
+      "pose": "tilted",
+      "fixture_torque_nm": -0.025823817703667262
+    },
+    {
+      "bom": "plus",
+      "fixture_kg": 0.1,
+      "fixture_com_m": [
+        0.025,
+        0.05,
+        0.0
+      ],
+      "half_width_m": 0.0003,
+      "maximum_payload_kg": 20.59315714909408,
+      "reserve_g": -16.842850905920415,
+      "limiting_joint": "j6_tool_roll",
+      "pose": "tilted",
+      "fixture_torque_nm": -0.03632041871120573
+    },
+    {
+      "bom": "plus",
+      "fixture_kg": 0.1,
+      "fixture_com_m": [
+        0.025,
+        0.05,
+        0.0
+      ],
+      "half_width_m": 0.0004,
+      "maximum_payload_kg": 20.483737703462467,
+      "reserve_g": -126.26229653753285,
+      "limiting_joint": "j6_tool_roll",
+      "pose": "tilted",
+      "fixture_torque_nm": -0.03632041871120573
+    },
+    {
+      "bom": "plus",
+      "fixture_kg": 0.1,
+      "fixture_com_m": [
+        0.025,
+        -0.011,
+        0.0
+      ],
+      "half_width_m": 0.0003,
+      "maximum_payload_kg": 20.764559914375674,
+      "reserve_g": 154.55991437567462,
+      "limiting_joint": "j6_tool_roll",
+      "pose": "tilted",
+      "fixture_torque_nm": 0.007990492116465213
+    },
+    {
+      "bom": "plus",
+      "fixture_kg": 0.1,
+      "fixture_com_m": [
+        0.025,
+        -0.011,
+        0.0
+      ],
+      "half_width_m": 0.0004,
+      "maximum_payload_kg": 20.654229739251686,
+      "reserve_g": 44.22973925168705,
+      "limiting_joint": "j6_tool_roll",
+      "pose": "tilted",
+      "fixture_torque_nm": 0.007990492116465213
+    },
+    {
+      "bom": "plus",
+      "fixture_kg": 0.25,
+      "fixture_com_m": [
+        0.025,
+        0.03555,
+        0.0
+      ],
+      "half_width_m": 0.0003,
+      "maximum_payload_kg": 20.483923009744537,
+      "reserve_g": -126.07699025546282,
+      "limiting_joint": "j6_tool_roll",
+      "pose": "tilted",
+      "fixture_torque_nm": -0.06455954425916816
+    },
+    {
+      "bom": "plus",
+      "fixture_kg": 0.25,
+      "fixture_com_m": [
+        0.025,
+        0.03555,
+        0.0
+      ],
+      "half_width_m": 0.0004,
+      "maximum_payload_kg": 20.37508396753942,
+      "reserve_g": -234.91603246057835,
+      "limiting_joint": "j6_tool_roll",
+      "pose": "tilted",
+      "fixture_torque_nm": -0.06455954425916816
+    }
+  ]
+}

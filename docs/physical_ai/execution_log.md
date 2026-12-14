@@ -11264,3 +11264,47 @@ changed the separation decision only under the higher hypothetical
 sensor error. The guide and 13 New reports showed no actionable
 update. No upload or issue submission was made. Balance remained
 43 credits. Next distinguish independent and common force offsets.
+
+### Fixture mass and roll moment
+
+The [fixture study](offset-grip-fixture-load.json) holds the workpiece
+at (−104, 35.55, −0.59) mm and varies the fixed hardware separately.
+Run `python -m projects.manipulator.drive_mount_gravity` with each bill,
+matching masses, four poses, `--size-static-payload`,
+`--payload-com-tolerance-m` and a copy of the static load file.
+Set `payload_com_m` to `[-0.104,0.03555,-0.00059]`, set
+`fixture_mass_kg` to 0.1 and use `fixture_com_m` of [0.025, y, 0]
+in metres. Apply the same placement half width to all workpiece axes.
+
+| Fixture y (mm) | Workpiece reserve at ±0.30 mm (g) | At ±0.40 mm (g) |
+| ---: | ---: | ---: |
+| −11 | 154.56 | 44.23 |
+| 0 | 123.65 | 13.49 |
+| 11 | 92.74 | −17.26 |
+| 35.55 | 23.76 | −85.88 |
+| 50 | −16.84 | −126.26 |
+
+Negative reserve means the 20.61 kg workpiece exceeds the continuous
+proxy. Both bills were limited by tilted tool roll. At y = 0 the
+fixture adds no roll moment, although other joints still carry it.
+The opposite sign at −11 mm partially offsets the workpiece moment.
+
+For the 100 g fixture the upper y boundary was 44.006 mm at ±0.30 mm
+and 4.825 mm at ±0.40 mm. Requiring another 100 g of workpiece mass
+reduced those limits to 8.417 and −30.954 mm respectively. Interpolation
+used the common limiting torque slope. Direct evaluations 1 µm either
+side of each unrounded boundary confirmed the transition for both bills.
+
+Across 28 cases, combining tool and fixture at their mass-weighted
+center reproduced every signed torque and workpiece limit within
+10⁻¹⁰ in N·m and kg respectively. This static calculation assumes a
+fixed fixture center. Physical fit, structural deflection and motion
+remain unverified. Next evaluate a buildable fixture location against
+the wrist envelope before relying on counterbalancing.
+
+WEB job 400 [common sensor offsets](pai-2-compression.md#shared-zero-offset-across-force-channels)
+changed the decision at the higher hypothetical error. The guide
+and issue queue were checked. All 13 reports remained New without
+replies and 43 credits remained. No new job or manual report was
+submitted. Next check whether a differential reading can reject a
+shared offset without estimating its magnitude.
