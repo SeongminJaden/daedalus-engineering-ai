@@ -10975,3 +10975,39 @@ Next determine how precisely the outer phases must be known to retain
 separation. The guide and report list were checked. All 13 reports
 remained New without replies. No new job or issue was submitted and
 43 credits remained.
+
+### Gravity loads from parent-mounted drives
+
+Combine the two previous bills with the illustrative [Flex masses](offset-grip-flex-masses.json),
+[Plus masses](offset-grip-plus-masses.json) and [four joint poses](offset-grip-mount-poses.json).
+Each housing is attached to the parent link of its drive. Both
+assemblies include 1.10 kg fixed to the base. The moving housings
+total 5.20 kg for Flex and 5.00 kg for Plus.
+
+| Pose | Flex shoulder increment (N·m) | Plus shoulder increment (N·m) |
+| --- | ---: | ---: |
+| Extended | +7.756381 | +7.426802 |
+| Folded | +5.848328 | +5.615205 |
+| Primary | +6.718728 | +6.443600 |
+| Tilted | +7.262004 | +6.946985 |
+
+The [Flex](offset-grip-flex-gravity.json) and [Plus](offset-grip-plus-gravity.json)
+calculations differ only in the elbow housing. At extension its extra
+0.20 kg acts 0.168038 m from the shoulder, adding 0.329579 N·m.
+The housing is upstream of the elbow axis and contributes no moment
+to it. The wrist assemblies add 3.000609 N·m at the elbow in both cases.
+
+We rebuilt the mounting positions from the joint specification and
+differentiated gravitational potential with central differences at
+10⁻⁵ rad. All 48 torque increments agreed within 10⁻⁸ N·m.
+The greater Flex elbow continuous margin comes with a larger shoulder
+load under these mass assumptions. Do not add the static increment to
+an unrelated dynamic peak. Reassess the combined loads at matching poses
+and account for any housing masses already included in the baseline.
+
+WEB job 400 [neighbor phase readback](pai-2-compression.md#required-precision-of-neighboring-phase-readings)
+identified the first sensor-error bounds permitting common readings.
+Next test whether the thresholds persist when the two neighbors have
+different nonzero shift magnitudes. The guide and report list were
+checked. All 13 reports remained New without replies. No new job or
+issue was submitted and 43 credits remained.

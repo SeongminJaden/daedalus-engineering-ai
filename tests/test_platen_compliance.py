@@ -1226,3 +1226,19 @@ def test_nearest_interval_search_matches_all_pairs():
         grid = np.maximum.outer(a, b)
         grid = (grid-e)/(1+e) - (np.minimum.outer(a, b)+e)/(1-e)
         assert gap == grid.min() == grid[i, j]
+
+
+def test_outer_phase_resolution_uses_both_coordinates_and_closed_intervals():
+    from scripts.check_phase_resolution import threshold
+
+    source = np.array([[.3], [.4]])
+    web = np.array([[.6], [.3]])
+    phases = np.array([[0., 0.], [8., -10.]])
+    case, = threshold(np.array([0]), source, web, 0., phases)["limits"]
+    assert case["pairs"] == 1
+    assert (case["left_deg"], case["right_deg"], case["both_deg"]) == (4., 5., 5.)
+    assert case["shared_readback_deg"] == [4., -5.]
+    clear, = threshold(np.array([0]), source, web + .01, 0., phases)["limits"]
+    assert clear == dict(code_deg=0., pairs=0)
+    with pytest.raises(ValueError, match="paired"):
+        threshold(np.array([0]), source, web, 0., phases[:1])

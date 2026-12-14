@@ -2437,6 +2437,38 @@ A direct all-pairs calculation using matrix rotations reproduced the
 overlap counts and minimum gaps across all 99 command, code and phase-grid
 combinations. These results are conditional on the sampled phases.
 
+#### Required precision of neighboring phase readings
+
+For each center 12 encoder code we retained source and WEB assignments
+whose force intervals intersected. How accurately would an additional
+sensor need to report the neighboring phases to distinguish them?
+For one neighbor with two possible phases a and b, the smallest
+symmetric error that admits a common reading is |a − b|/2. With two
+sensors at equal precision, take the larger of their two bounds for
+each candidate pair, then the smallest over the intersecting pairs.
+Closed intervals count a shared endpoint as ambiguous.
+
+| Largest sampled shift | Ambiguous codes without outer readings | First ambiguity, left only | Right only | Both measured |
+| ---: | ---: | ---: | ---: | ---: |
+| 7.5° | 0 of 33 | None | None | None |
+| 10° | 23 of 33 | 4° | 4° | 5° |
+| 15° | 33 of 33 | 4° | 4° | 5° |
+
+The thresholds are absolute error bounds per sensor. In this discrete
+study one sensor with error strictly below 4° suffices. Two sensors
+each below 5° also suffice. At exactly 5°, 23 of the 33 command and
+code pairs admit a match on the largest grid. For example, the 22.640°
+central code admits relative outer shift readings of −5° and −6° for
+source assignment 12 and WEB assignment 33. The 5° limit depends on
+the sampled phase pairs and cannot serve as a hardware specification.
+
+Run `python -m scripts.check_phase_resolution` for the
+[per-code bounds and midpoint readings](workcell-web-400-phase-resolution.json).
+The phase indices and midpoints refer to deviations from the specified
+base offsets. An independent rotation-matrix calculation checked all
+99 command, code and grid cases by intersecting sensor intervals at
+each finite threshold and 0.001° below it.
+
 #### Which roller profiles reproduce the high central load?
 
 We evaluated all eight combinations of source and WEB roller profiles

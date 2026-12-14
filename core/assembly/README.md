@@ -7916,3 +7916,45 @@ Give a new destination filename for each export. Every axis with tied
 choices needs one explicit selection. A point outside the budget or
 deadline is rejected. If unrelated catalog prices or assessments are
 missing, the coverage column preserves that limitation.
+
+#### Estimate the gravity load of the selected drive housings
+
+```sh
+python -m projects.manipulator.drive_mount_gravity \
+  docs/physical_ai/offset-grip-flex-bom.csv \
+  docs/physical_ai/offset-grip-flex-masses.json \
+  docs/physical_ai/offset-grip-mount-poses.json
+
+python -m projects.manipulator.drive_mount_gravity \
+  docs/physical_ai/offset-grip-plus-bom.csv \
+  docs/physical_ai/offset-grip-plus-masses.json \
+  docs/physical_ai/offset-grip-mount-poses.json
+```
+
+The two USD 1,440 bills use the same +4 mm forearm extension. With
+the illustrative masses supplied here, Flex has 6.30 kg of drives,
+of which 1.10 kg is fixed to the base. Plus has 6.10 kg, including
+the same base drive. At extension the six Flex drives add a signed
++7.756381 N·m of shoulder holding torque. Plus adds +7.426802 N·m.
+The heavier elbow housing therefore adds 0.329579 N·m to the
+shoulder. Both BOMs add +3.000609 N·m at the elbow because the
+changed housing sits on the elbow's parent link.
+
+The mass file identifies one selected drive per axis, with `mass_kg`
+and an optional `offset_parent_m` vector. The offset is measured from
+the joint origin along the parent link axes. For the base-mounted
+drive those axes are the fixed world frame. The pose file maps names
+to six joint angles in radians. The BOM supplies the nominal forearm
+section and length change. At each pose the calculation applies the
+drive weight at its center of mass and sums the balancing moment on
+its supporting axes. The report retains signed per-drive contributions
+and the pose of each largest absolute increment.
+
+The calculation accounts only for the six supplied housing masses.
+The fixed base unit contributes to installed mass and carries no
+actuated holding torque. Arm links, tool and workpiece belong in
+the baseline static model. Combine signed moments only at matching
+poses and only for masses absent from that baseline. Rotor and
+housing acceleration, fastening compliance, thermal duty and any
+moving output-side portion need additional modeling. The four sample
+poses give discrete static results.

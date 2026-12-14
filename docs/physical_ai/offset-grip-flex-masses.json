@@ -1,0 +1,58 @@
+{
+  "axes": {
+    "j1_base_yaw": {
+      "drive": "Base 20",
+      "mass_kg": 1.1,
+      "offset_parent_m": [
+        0,
+        0,
+        0
+      ]
+    },
+    "j2_shoulder": {
+      "drive": "Sustained 50",
+      "mass_kg": 2.5,
+      "offset_parent_m": [
+        0.01,
+        0,
+        0
+      ]
+    },
+    "j3_elbow": {
+      "drive": "Elbow Flex 50",
+      "mass_kg": 1.45,
+      "offset_parent_m": [
+        -0.025,
+        0.015,
+        0
+      ]
+    },
+    "j4_wrist_roll": {
+      "drive": "Roll 20",
+      "mass_kg": 0.32,
+      "offset_parent_m": [
+        -0.012,
+        0,
+        0
+      ]
+    },
+    "j5_wrist_pitch": {
+      "drive": "Pitch 40",
+      "mass_kg": 0.68,
+      "offset_parent_m": [
+        0,
+        0,
+        0.018
+      ]
+    },
+    "j6_tool_roll": {
+      "drive": "Tool 15",
+      "mass_kg": 0.25,
+      "offset_parent_m": [
+        0.012,
+        0,
+        0.005
+      ]
+    }
+  }
+}

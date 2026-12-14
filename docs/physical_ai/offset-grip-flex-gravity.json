@@ -1,0 +1,552 @@
+{
+  "layout": "offset_grip",
+  "length_change_m": 0.004,
+  "outer_height_m": 0.0815,
+  "outer_width_m": 0.0425,
+  "nominal_wall_m": 0.006,
+  "actual_forearm_length_m": 0.16946153846153847,
+  "gravity_world_m_s2": [
+    0.0,
+    -9.80665,
+    0.0
+  ],
+  "mounts": {
+    "j1_base_yaw": {
+      "drive": "Base 20",
+      "parent_link": null,
+      "mass_kg": 1.1,
+      "offset_parent_m": [
+        0,
+        0,
+        0
+      ]
+    },
+    "j2_shoulder": {
+      "drive": "Sustained 50",
+      "parent_link": "base_column",
+      "mass_kg": 2.5,
+      "offset_parent_m": [
+        0.01,
+        0,
+        0
+      ]
+    },
+    "j3_elbow": {
+      "drive": "Elbow Flex 50",
+      "parent_link": "upper_arm",
+      "mass_kg": 1.45,
+      "offset_parent_m": [
+        -0.025,
+        0.015,
+        0
+      ]
+    },
+    "j4_wrist_roll": {
+      "drive": "Roll 20",
+      "parent_link": "forearm",
+      "mass_kg": 0.32,
+      "offset_parent_m": [
+        -0.012,
+        0,
+        0
+      ]
+    },
+    "j5_wrist_pitch": {
+      "drive": "Pitch 40",
+      "parent_link": "wrist_roll_body",
+      "mass_kg": 0.68,
+      "offset_parent_m": [
+        0,
+        0,
+        0.018
+      ]
+    },
+    "j6_tool_roll": {
+      "drive": "Tool 15",
+      "parent_link": "wrist_pitch_body",
+      "mass_kg": 0.25,
+      "offset_parent_m": [
+        0.012,
+        0,
+        0.005
+      ]
+    }
+  },
+  "total_drive_mass_kg": 6.3,
+  "fixed_base_drive_mass_kg": 1.1,
+  "moving_drive_mass_kg": 5.2,
+  "poses": {
+    "extended": {
+      "joint_angles_rad": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "holding_increment_nm": {
+        "j1_base_yaw": 0.0,
+        "j2_shoulder": 7.756381228076922,
+        "j3_elbow": 3.000608592692308,
+        "j4_wrist_roll": -0.1322917085,
+        "j5_wrist_pitch": 0.22677878124999992,
+        "j6_tool_roll": 0.0
+      },
+      "drives": {
+        "j1_base_yaw": {
+          "com_world_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "holding_increment_nm": {
+            "j1_base_yaw": 0.0,
+            "j2_shoulder": 0.0,
+            "j3_elbow": 0.0,
+            "j4_wrist_roll": 0.0,
+            "j5_wrist_pitch": 0.0,
+            "j6_tool_roll": 0.0
+          }
+        },
+        "j2_shoulder": {
+          "com_world_m": [
+            0.01,
+            0.15,
+            0.0
+          ],
+          "holding_increment_nm": {
+            "j1_base_yaw": 0.0,
+            "j2_shoulder": 0.0,
+            "j3_elbow": 0.0,
+            "j4_wrist_roll": 0.0,
+            "j5_wrist_pitch": 0.0,
+            "j6_tool_roll": 0.0
+          }
+        },
+        "j3_elbow": {
+          "com_world_m": [
+            0.16803846153846153,
+            0.16499999999999998,
+            0.0
+          ],
+          "holding_increment_nm": {
+            "j1_base_yaw": 0.0,
+            "j2_shoulder": 2.3894468493269225,
+            "j3_elbow": 0.0,
+            "j4_wrist_roll": 0.0,
+            "j5_wrist_pitch": 0.0,
+            "j6_tool_roll": 0.0
+          }
+        },
+        "j4_wrist_roll": {
+          "com_world_m": [
+            0.3505,
+            0.15,
+            0.0
+          ],
+          "holding_increment_nm": {
+            "j1_base_yaw": 0.0,
+            "j2_shoulder": 1.099913864,
+            "j3_elbow": 0.4941344627692308,
+            "j4_wrist_roll": 0.0,
+            "j5_wrist_pitch": 0.0,
+            "j6_tool_roll": 0.0
+          }
+        },
+        "j5_wrist_pitch": {
+          "com_world_m": [
+            0.443,
+            0.15,
+            0.018
+          ],
+          "holding_increment_nm": {
+            "j1_base_yaw": 0.0,
+            "j2_shoulder": 2.954155246,
+            "j3_elbow": 1.6668740183846156,
+            "j4_wrist_roll": -0.120033396,
+            "j5_wrist_pitch": 0.0,
+            "j6_tool_roll": 0.0
+          }
+        },
+        "j6_tool_roll": {
+          "com_world_m": [
+            0.5355,
+            0.15,
+            0.005
+          ],
+          "holding_increment_nm": {
+            "j1_base_yaw": 0.0,
+            "j2_shoulder": 1.3128652687499998,
+            "j3_elbow": 0.8396001115384616,
+            "j4_wrist_roll": -0.0122583125,
+            "j5_wrist_pitch": 0.22677878124999992,
+            "j6_tool_roll": 0.0
+          }
+        }
+      }
+    },
+    "folded": {
+      "joint_angles_rad": [
+        0,
+        0.7,
+        -1.4,
+        0,
+        0.7,
+        0
+      ],
+      "holding_increment_nm": {
+        "j1_base_yaw": 0.0,
+        "j2_shoulder": 5.848328207993289,
+        "j3_elbow": 2.348320841388455,
+        "j4_wrist_roll": -0.10118227968874194,
+        "j5_wrist_pitch": 0.22677878124999992,
+        "j6_tool_roll": 0.0
+      },
+      "drives": {
+        "j1_base_yaw": {
+          "com_world_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "holding_increment_nm": {
+            "j1_base_yaw": 0.0,
+            "j2_shoulder": 0.0,
+            "j3_elbow": 0.0,
+            "j4_wrist_roll": 0.0,
+            "j5_wrist_pitch": 0.0,
+            "j6_tool_roll": 0.0
+          }
+        },
+        "j2_shoulder": {
+          "com_world_m": [
+            0.01,
+            0.15,
+            0.0
+          ],
+          "holding_increment_nm": {
+            "j1_base_yaw": 0.0,
+            "j2_shoulder": 0.0,
+            "j3_elbow": 0.0,
+            "j4_wrist_roll": 0.0,
+            "j5_wrist_pitch": 0.0,
+            "j6_tool_roll": 0.0
+          }
+        },
+        "j3_elbow": {
+          "com_world_m": [
+            0.11885963916243195,
+            0.2697259818685547,
+            0.0
+          ],
+          "holding_increment_nm": {
+            "j1_base_yaw": 0.0,
+            "j2_shoulder": 1.6901415765687815,
+            "j3_elbow": 0.0,
+            "j4_wrist_roll": 0.0,
+            "j5_wrist_pitch": 0.0,
+            "j6_tool_roll": 0.0
+          }
+        },
+        "j4_wrist_roll": {
+          "com_world_m": [
+            0.26807718664321323,
+            0.17291928310364862,
+            0.0
+          ],
+          "holding_increment_nm": {
+            "j1_base_yaw": 0.0,
+            "j2_shoulder": 0.8412605255662935,
+            "j3_elbow": 0.3779348833170642,
+            "j4_wrist_roll": 0.0,
+            "j5_wrist_pitch": 0.0,
+            "j6_tool_roll": 0.0
+          }
+        },
+        "j5_wrist_pitch": {
+          "com_world_m": [
+            0.3388250889670284,
+            0.11332914703416222,
+            0.018
+          ],
+          "holding_increment_nm": {
+            "j1_base_yaw": 0.0,
+            "j2_shoulder": 2.2594625599285862,
+            "j3_elbow": 1.274895570148974,
+            "j4_wrist_roll": -0.09180660514382516,
+            "j5_wrist_pitch": 0.0,
+            "j6_tool_roll": 0.0
+          }
+        },
+        "j6_tool_roll": {
+          "com_world_m": [
+            0.43132508896702837,
+            0.11332914703416222,
+            0.005
+          ],
+          "holding_increment_nm": {
+            "j1_base_yaw": 0.0,
+            "j2_shoulder": 1.057463545929627,
+            "j3_elbow": 0.6954903879224168,
+            "j4_wrist_roll": -0.009375674544916786,
+            "j5_wrist_pitch": 0.22677878124999992,
+            "j6_tool_roll": 0.0
+          }
+        }
+      }
+    },
+    "primary": {
+      "joint_angles_rad": [
+        0,
+        0.5,
+        -1,
+        0.2,
+        0.5,
+        0.3
+      ],
+      "holding_increment_nm": {
+        "j1_base_yaw": 0.0,
+        "j2_shoulder": 6.718728255293756,
+        "j3_elbow": 2.647404018629622,
+        "j4_wrist_roll": -0.13273850013821537,
+        "j5_wrist_pitch": 0.22329733053546555,
+        "j6_tool_roll": 0.0
+      },
+      "drives": {
+        "j1_base_yaw": {
+          "com_world_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "holding_increment_nm": {
+            "j1_base_yaw": 0.0,
+            "j2_shoulder": 0.0,
+            "j3_elbow": 0.0,
+            "j4_wrist_roll": 0.0,
+            "j5_wrist_pitch": 0.0,
+            "j6_tool_roll": 0.0
+          }
+        },
+        "j2_shoulder": {
+          "com_world_m": [
+            0.01,
+            0.15,
+            0.0
+          ],
+          "holding_increment_nm": {
+            "j1_base_yaw": 0.0,
+            "j2_shoulder": 0.0,
+            "j3_elbow": 0.0,
+            "j4_wrist_roll": 0.0,
+            "j5_wrist_pitch": 0.0,
+            "j6_tool_roll": 0.0
+          }
+        },
+        "j3_elbow": {
+          "com_world_m": [
+            0.14027624049397688,
+            0.24372566835765416,
+            0.0
+          ],
+          "holding_increment_nm": {
+            "j1_base_yaw": 0.0,
+            "j2_shoulder": 1.9946779910683745,
+            "j3_elbow": 0.0,
+            "j4_wrist_roll": 0.0,
+            "j5_wrist_pitch": 0.0,
+            "j6_tool_roll": 0.0
+          }
+        },
+        "j4_wrist_roll": {
+          "com_world_m": [
+            0.30759268794257566,
+            0.16705648550803415,
+            0.0
+          ],
+          "holding_increment_nm": {
+            "j1_base_yaw": 0.0,
+            "j2_shoulder": 0.9652652266278591,
+            "j3_elbow": 0.4336437877553447,
+            "j4_wrist_roll": 0.0,
+            "j5_wrist_pitch": 0.0,
+            "j6_tool_roll": 0.0
+          }
+        },
+        "j5_wrist_pitch": {
+          "com_world_m": [
+            0.3870546262008651,
+            0.1195713458619582,
+            0.01764119840114235
+          ],
+          "holding_increment_nm": {
+            "j1_base_yaw": 0.0,
+            "j2_shoulder": 2.5810822900222457,
+            "j3_elbow": 1.4513867324181524,
+            "j4_wrist_roll": -0.10323944412814437,
+            "j5_wrist_pitch": 0.0,
+            "j6_tool_roll": 0.0
+          }
+        },
+        "j6_tool_roll": {
+          "com_world_m": [
+            0.480369034308465,
+            0.12106210990338283,
+            0.013710694349357896
+          ],
+          "holding_increment_nm": {
+            "j1_base_yaw": 0.0,
+            "j2_shoulder": 1.177702747575277,
+            "j3_elbow": 0.7623734984561251,
+            "j4_wrist_roll": -0.029499056010071006,
+            "j5_wrist_pitch": 0.22329733053546555,
+            "j6_tool_roll": 0.0
+          }
+        }
+      }
+    },
+    "tilted": {
+      "joint_angles_rad": [
+        0.4,
+        -0.4,
+        0.8,
+        0.7,
+        -0.6,
+        0.2
+      ],
+      "holding_increment_nm": {
+        "j1_base_yaw": 0.0,
+        "j2_shoulder": 7.262004256648927,
+        "j3_elbow": 2.7985867416912775,
+        "j4_wrist_roll": -0.017215452383303187,
+        "j5_wrist_pitch": 0.18171857835504457,
+        "j6_tool_roll": 0.0
+      },
+      "drives": {
+        "j1_base_yaw": {
+          "com_world_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "holding_increment_nm": {
+            "j1_base_yaw": 0.0,
+            "j2_shoulder": 0.0,
+            "j3_elbow": 0.0,
+            "j4_wrist_roll": 0.0,
+            "j5_wrist_pitch": 0.0,
+            "j6_tool_roll": 0.0
+          }
+        },
+        "j2_shoulder": {
+          "com_world_m": [
+            0.009210609940028851,
+            0.15,
+            -0.0038941834230865053
+          ],
+          "holding_increment_nm": {
+            "j1_base_yaw": 0.0,
+            "j2_shoulder": 0.0,
+            "j3_elbow": 0.0,
+            "j4_wrist_roll": 0.0,
+            "j5_wrist_pitch": 0.0,
+            "j6_tool_roll": 0.0
+          }
+        },
+        "j3_elbow": {
+          "com_world_m": [
+            0.14793616324208808,
+            0.09837865577363965,
+            -0.06254640662489655
+          ],
+          "holding_increment_nm": {
+            "j1_base_yaw": 0.0,
+            "j2_shoulder": 2.2838871343166924,
+            "j3_elbow": 0.0,
+            "j4_wrist_roll": 0.0,
+            "j5_wrist_pitch": 0.0,
+            "j6_tool_roll": 0.0
+          }
+        },
+        "j4_wrist_roll": {
+          "com_world_m": [
+            0.29734785081309073,
+            0.13614569359094225,
+            -0.12571665493014136
+          ],
+          "holding_increment_nm": {
+            "j1_base_yaw": 0.0,
+            "j2_shoulder": 1.0130877568933943,
+            "j3_elbow": 0.45512797944930933,
+            "j4_wrist_roll": 0.0,
+            "j5_wrist_pitch": 0.0,
+            "j6_tool_roll": 0.0
+          }
+        },
+        "j5_wrist_pitch": {
+          "com_world_m": [
+            0.38534092183724444,
+            0.16148634215398747,
+            -0.14797246275961534
+          ],
+          "holding_increment_nm": {
+            "j1_base_yaw": 0.0,
+            "j2_shoulder": 2.7510699674422594,
+            "j3_elbow": 1.5654054403735789,
+            "j4_wrist_roll": -0.08455948298980197,
+            "j5_wrist_pitch": 0.0,
+            "j6_tool_roll": 0.0
+          }
+        },
+        "j6_tool_roll": {
+          "com_world_m": [
+            0.44445679221138773,
+            0.16213577511010896,
+            -0.22029218418291033
+          ],
+          "holding_increment_nm": {
+            "j1_base_yaw": 0.0,
+            "j2_shoulder": 1.2139593979965804,
+            "j3_elbow": 0.778053321868389,
+            "j4_wrist_roll": 0.06734403060649878,
+            "j5_wrist_pitch": 0.18171857835504457,
+            "j6_tool_roll": 0.0
+          }
+        }
+      }
+    }
+  },
+  "peak_by_joint": {
+    "j1_base_yaw": {
+      "pose": "extended",
+      "signed_holding_increment_nm": 0.0,
+      "absolute_holding_increment_nm": 0.0
+    },
+    "j2_shoulder": {
+      "pose": "extended",
+      "signed_holding_increment_nm": 7.756381228076922,
+      "absolute_holding_increment_nm": 7.756381228076922
+    },
+    "j3_elbow": {
+      "pose": "extended",
+      "signed_holding_increment_nm": 3.000608592692308,
+      "absolute_holding_increment_nm": 3.000608592692308
+    },
+    "j4_wrist_roll": {
+      "pose": "primary",
+      "signed_holding_increment_nm": -0.13273850013821537,
+      "absolute_holding_increment_nm": 0.13273850013821537
+    },
+    "j5_wrist_pitch": {
+      "pose": "extended",
+      "signed_holding_increment_nm": 0.22677878124999992,
+      "absolute_holding_increment_nm": 0.22677878124999992
+    },
+    "j6_tool_roll": {
+      "pose": "extended",
+      "signed_holding_increment_nm": 0.0,
+      "absolute_holding_increment_nm": 0.0
+    }
+  }
+}

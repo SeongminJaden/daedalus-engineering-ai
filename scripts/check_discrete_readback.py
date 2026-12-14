@@ -49,7 +49,7 @@ def evaluate(ticks, source, web, error):
                 matched_phase_overlaps=len(matched), matched_gap=matched_gap, witness=witness)
 
 
-def measure(data):
+def measure(data, evaluator=evaluate):
     def read(name):
         return json.loads((data / f"workcell-web-400-{name}.json").read_text())
 
@@ -77,7 +77,7 @@ def measure(data):
         commands = []
         for k, t in enumerate(ticks):
             src, web = (np.asarray(traces[key])[:,k] for key in ("source","decoded"))
-            summary = evaluate(t, src, web, prior["channel_error"])
+            summary = evaluator(t, src, web, prior["channel_error"])
             commands.append(dict(command_deg=float(t[25]/1000), **summary))
         results.append(dict(step_deg=case["step_deg"], phase_count=case["phase_count"], commands=commands))
     return dict(job=prior["job"], center=center, channel_error=prior["channel_error"], results=results)

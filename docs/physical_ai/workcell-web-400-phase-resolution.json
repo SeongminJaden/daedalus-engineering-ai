@@ -1,0 +1,1280 @@
+{
+  "job": 400,
+  "center": 12,
+  "channel_error": 0.0005,
+  "results": [
+    {
+      "step_deg": 7.5,
+      "phase_count": 33,
+      "commands": [
+        {
+          "command_deg": 22.65,
+          "limits": [
+            {
+              "code_deg": 22.625,
+              "pairs": 0
+            },
+            {
+              "code_deg": 22.63,
+              "pairs": 0
+            },
+            {
+              "code_deg": 22.635,
+              "pairs": 0
+            },
+            {
+              "code_deg": 22.64,
+              "pairs": 0
+            },
+            {
+              "code_deg": 22.645,
+              "pairs": 0
+            },
+            {
+              "code_deg": 22.65,
+              "pairs": 0
+            },
+            {
+              "code_deg": 22.655,
+              "pairs": 0
+            },
+            {
+              "code_deg": 22.66,
+              "pairs": 0
+            },
+            {
+              "code_deg": 22.665,
+              "pairs": 0
+            },
+            {
+              "code_deg": 22.67,
+              "pairs": 0
+            },
+            {
+              "code_deg": 22.675,
+              "pairs": 0
+            }
+          ]
+        },
+        {
+          "command_deg": 22.63,
+          "limits": [
+            {
+              "code_deg": 22.605,
+              "pairs": 0
+            },
+            {
+              "code_deg": 22.61,
+              "pairs": 0
+            },
+            {
+              "code_deg": 22.615,
+              "pairs": 0
+            },
+            {
+              "code_deg": 22.62,
+              "pairs": 0
+            },
+            {
+              "code_deg": 22.625,
+              "pairs": 0
+            },
+            {
+              "code_deg": 22.63,
+              "pairs": 0
+            },
+            {
+              "code_deg": 22.635,
+              "pairs": 0
+            },
+            {
+              "code_deg": 22.64,
+              "pairs": 0
+            },
+            {
+              "code_deg": 22.645,
+              "pairs": 0
+            },
+            {
+              "code_deg": 22.65,
+              "pairs": 0
+            },
+            {
+              "code_deg": 22.655,
+              "pairs": 0
+            }
+          ]
+        },
+        {
+          "command_deg": 22.67,
+          "limits": [
+            {
+              "code_deg": 22.645,
+              "pairs": 0
+            },
+            {
+              "code_deg": 22.65,
+              "pairs": 0
+            },
+            {
+              "code_deg": 22.655,
+              "pairs": 0
+            },
+            {
+              "code_deg": 22.66,
+              "pairs": 0
+            },
+            {
+              "code_deg": 22.665,
+              "pairs": 0
+            },
+            {
+              "code_deg": 22.67,
+              "pairs": 0
+            },
+            {
+              "code_deg": 22.675,
+              "pairs": 0
+            },
+            {
+              "code_deg": 22.68,
+              "pairs": 0
+            },
+            {
+              "code_deg": 22.685,
+              "pairs": 0
+            },
+            {
+              "code_deg": 22.69,
+              "pairs": 0
+            },
+            {
+              "code_deg": 22.695,
+              "pairs": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "step_deg": 10.0,
+      "phase_count": 41,
+      "commands": [
+        {
+          "command_deg": 22.65,
+          "limits": [
+            {
+              "code_deg": 22.625,
+              "pairs": 0
+            },
+            {
+              "code_deg": 22.63,
+              "pairs": 0
+            },
+            {
+              "code_deg": 22.635,
+              "pairs": 0
+            },
+            {
+              "code_deg": 22.64,
+              "pairs": 1,
+              "left_deg": 5.0,
+              "right_deg": 4.0,
+              "both_deg": 5.0,
+              "source_phase": 12,
+              "web_phase": 33,
+              "shared_readback_deg": [
+                -5.0,
+                -6.0
+              ],
+              "source_deg": 22.64,
+              "web_deg": 22.636
+            },
+            {
+              "code_deg": 22.645,
+              "pairs": 1,
+              "left_deg": 5.0,
+              "right_deg": 4.0,
+              "both_deg": 5.0,
+              "source_phase": 12,
+              "web_phase": 33,
+              "shared_readback_deg": [
+                -5.0,
+                -6.0
+              ],
+              "source_deg": 22.641,
+              "web_deg": 22.641
+            },
+            {
+              "code_deg": 22.65,
+              "pairs": 2,
+              "left_deg": 4.0,
+              "right_deg": 4.0,
+              "both_deg": 5.0,
+              "source_phase": 10,
+              "web_phase": 33,
+              "shared_readback_deg": [
+                -6.0,
+                -5.0
+              ],
+              "source_deg": 22.651,
+              "web_deg": 22.646
+            },
+            {
+              "code_deg": 22.655,
+              "pairs": 2,
+              "left_deg": 4.0,
+              "right_deg": 4.0,
+              "both_deg": 5.0,
+              "source_phase": 10,
+              "web_phase": 33,
+              "shared_readback_deg": [
+                -6.0,
+                -5.0
+              ],
+              "source_deg": 22.651,
+              "web_deg": 22.651
+            },
+            {
+              "code_deg": 22.66,
+              "pairs": 2,
+              "left_deg": 4.0,
+              "right_deg": 4.0,
+              "both_deg": 5.0,
+              "source_phase": 10,
+              "web_phase": 33,
+              "shared_readback_deg": [
+                -6.0,
+                -5.0
+              ],
+              "source_deg": 22.656,
+              "web_deg": 22.656
+            },
+            {
+              "code_deg": 22.665,
+              "pairs": 2,
+              "left_deg": 4.0,
+              "right_deg": 4.0,
+              "both_deg": 5.0,
+              "source_phase": 10,
+              "web_phase": 33,
+              "shared_readback_deg": [
+                -6.0,
+                -5.0
+              ],
+              "source_deg": 22.661,
+              "web_deg": 22.661
+            },
+            {
+              "code_deg": 22.67,
+              "pairs": 2,
+              "left_deg": 4.0,
+              "right_deg": 4.0,
+              "both_deg": 5.0,
+              "source_phase": 10,
+              "web_phase": 33,
+              "shared_readback_deg": [
+                -6.0,
+                -5.0
+              ],
+              "source_deg": 22.666,
+              "web_deg": 22.666
+            },
+            {
+              "code_deg": 22.675,
+              "pairs": 2,
+              "left_deg": 4.0,
+              "right_deg": 4.0,
+              "both_deg": 5.0,
+              "source_phase": 10,
+              "web_phase": 33,
+              "shared_readback_deg": [
+                -6.0,
+                -5.0
+              ],
+              "source_deg": 22.671,
+              "web_deg": 22.671
+            }
+          ]
+        },
+        {
+          "command_deg": 22.63,
+          "limits": [
+            {
+              "code_deg": 22.605,
+              "pairs": 0
+            },
+            {
+              "code_deg": 22.61,
+              "pairs": 0
+            },
+            {
+              "code_deg": 22.615,
+              "pairs": 0
+            },
+            {
+              "code_deg": 22.62,
+              "pairs": 0
+            },
+            {
+              "code_deg": 22.625,
+              "pairs": 0
+            },
+            {
+              "code_deg": 22.63,
+              "pairs": 0
+            },
+            {
+              "code_deg": 22.635,
+              "pairs": 0
+            },
+            {
+              "code_deg": 22.64,
+              "pairs": 1,
+              "left_deg": 5.0,
+              "right_deg": 4.0,
+              "both_deg": 5.0,
+              "source_phase": 12,
+              "web_phase": 33,
+              "shared_readback_deg": [
+                -5.0,
+                -6.0
+              ],
+              "source_deg": 22.64,
+              "web_deg": 22.636
+            },
+            {
+              "code_deg": 22.645,
+              "pairs": 1,
+              "left_deg": 5.0,
+              "right_deg": 4.0,
+              "both_deg": 5.0,
+              "source_phase": 12,
+              "web_phase": 33,
+              "shared_readback_deg": [
+                -5.0,
+                -6.0
+              ],
+              "source_deg": 22.641,
+              "web_deg": 22.641
+            },
+            {
+              "code_deg": 22.65,
+              "pairs": 2,
+              "left_deg": 4.0,
+              "right_deg": 4.0,
+              "both_deg": 5.0,
+              "source_phase": 10,
+              "web_phase": 33,
+              "shared_readback_deg": [
+                -6.0,
+                -5.0
+              ],
+              "source_deg": 22.651,
+              "web_deg": 22.646
+            },
+            {
+              "code_deg": 22.655,
+              "pairs": 2,
+              "left_deg": 4.0,
+              "right_deg": 4.0,
+              "both_deg": 5.0,
+              "source_phase": 10,
+              "web_phase": 33,
+              "shared_readback_deg": [
+                -6.0,
+                -5.0
+              ],
+              "source_deg": 22.651,
+              "web_deg": 22.651
+            }
+          ]
+        },
+        {
+          "command_deg": 22.67,
+          "limits": [
+            {
+              "code_deg": 22.645,
+              "pairs": 1,
+              "left_deg": 5.0,
+              "right_deg": 4.0,
+              "both_deg": 5.0,
+              "source_phase": 12,
+              "web_phase": 33,
+              "shared_readback_deg": [
+                -5.0,
+                -6.0
+              ],
+              "source_deg": 22.645,
+              "web_deg": 22.645
+            },
+            {
+              "code_deg": 22.65,
+              "pairs": 2,
+              "left_deg": 4.0,
+              "right_deg": 4.0,
+              "both_deg": 5.0,
+              "source_phase": 10,
+              "web_phase": 33,
+              "shared_readback_deg": [
+                -6.0,
+                -5.0
+              ],
+              "source_deg": 22.651,
+              "web_deg": 22.646
+            },
+            {
+              "code_deg": 22.655,
+              "pairs": 2,
+              "left_deg": 4.0,
+              "right_deg": 4.0,
+              "both_deg": 5.0,
+              "source_phase": 10,
+              "web_phase": 33,
+              "shared_readback_deg": [
+                -6.0,
+                -5.0
+              ],
+              "source_deg": 22.651,
+              "web_deg": 22.651
+            },
+            {
+              "code_deg": 22.66,
+              "pairs": 2,
+              "left_deg": 4.0,
+              "right_deg": 4.0,
+              "both_deg": 5.0,
+              "source_phase": 10,
+              "web_phase": 33,
+              "shared_readback_deg": [
+                -6.0,
+                -5.0
+              ],
+              "source_deg": 22.656,
+              "web_deg": 22.656
+            },
+            {
+              "code_deg": 22.665,
+              "pairs": 2,
+              "left_deg": 4.0,
+              "right_deg": 4.0,
+              "both_deg": 5.0,
+              "source_phase": 10,
+              "web_phase": 33,
+              "shared_readback_deg": [
+                -6.0,
+                -5.0
+              ],
+              "source_deg": 22.661,
+              "web_deg": 22.661
+            },
+            {
+              "code_deg": 22.67,
+              "pairs": 2,
+              "left_deg": 4.0,
+              "right_deg": 4.0,
+              "both_deg": 5.0,
+              "source_phase": 10,
+              "web_phase": 33,
+              "shared_readback_deg": [
+                -6.0,
+                -5.0
+              ],
+              "source_deg": 22.666,
+              "web_deg": 22.666
+            },
+            {
+              "code_deg": 22.675,
+              "pairs": 2,
+              "left_deg": 4.0,
+              "right_deg": 4.0,
+              "both_deg": 5.0,
+              "source_phase": 10,
+              "web_phase": 33,
+              "shared_readback_deg": [
+                -6.0,
+                -5.0
+              ],
+              "source_deg": 22.671,
+              "web_deg": 22.671
+            },
+            {
+              "code_deg": 22.68,
+              "pairs": 2,
+              "left_deg": 4.0,
+              "right_deg": 4.0,
+              "both_deg": 5.0,
+              "source_phase": 10,
+              "web_phase": 33,
+              "shared_readback_deg": [
+                -6.0,
+                -5.0
+              ],
+              "source_deg": 22.676,
+              "web_deg": 22.676
+            },
+            {
+              "code_deg": 22.685,
+              "pairs": 2,
+              "left_deg": 4.0,
+              "right_deg": 4.0,
+              "both_deg": 5.0,
+              "source_phase": 10,
+              "web_phase": 33,
+              "shared_readback_deg": [
+                -6.0,
+                -5.0
+              ],
+              "source_deg": 22.681,
+              "web_deg": 22.681
+            },
+            {
+              "code_deg": 22.69,
+              "pairs": 2,
+              "left_deg": 4.0,
+              "right_deg": 4.0,
+              "both_deg": 5.0,
+              "source_phase": 10,
+              "web_phase": 33,
+              "shared_readback_deg": [
+                -6.0,
+                -5.0
+              ],
+              "source_deg": 22.686,
+              "web_deg": 22.686
+            },
+            {
+              "code_deg": 22.695,
+              "pairs": 2,
+              "left_deg": 4.0,
+              "right_deg": 4.0,
+              "both_deg": 5.0,
+              "source_phase": 10,
+              "web_phase": 33,
+              "shared_readback_deg": [
+                -6.0,
+                -5.0
+              ],
+              "source_deg": 22.691,
+              "web_deg": 22.691
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "step_deg": 15.0,
+      "phase_count": 49,
+      "commands": [
+        {
+          "command_deg": 22.65,
+          "limits": [
+            {
+              "code_deg": 22.625,
+              "pairs": 1,
+              "left_deg": 7.5,
+              "right_deg": 8.5,
+              "both_deg": 8.5,
+              "source_phase": 13,
+              "web_phase": 41,
+              "shared_readback_deg": [
+                -7.5,
+                -6.5
+              ],
+              "source_deg": 22.625,
+              "web_deg": 22.625
+            },
+            {
+              "code_deg": 22.63,
+              "pairs": 1,
+              "left_deg": 7.5,
+              "right_deg": 8.5,
+              "both_deg": 8.5,
+              "source_phase": 13,
+              "web_phase": 41,
+              "shared_readback_deg": [
+                -7.5,
+                -6.5
+              ],
+              "source_deg": 22.626,
+              "web_deg": 22.626
+            },
+            {
+              "code_deg": 22.635,
+              "pairs": 1,
+              "left_deg": 7.5,
+              "right_deg": 8.5,
+              "both_deg": 8.5,
+              "source_phase": 13,
+              "web_phase": 41,
+              "shared_readback_deg": [
+                -7.5,
+                -6.5
+              ],
+              "source_deg": 22.631,
+              "web_deg": 22.631
+            },
+            {
+              "code_deg": 22.64,
+              "pairs": 2,
+              "left_deg": 5.0,
+              "right_deg": 4.0,
+              "both_deg": 5.0,
+              "source_phase": 12,
+              "web_phase": 33,
+              "shared_readback_deg": [
+                -5.0,
+                -6.0
+              ],
+              "source_deg": 22.64,
+              "web_deg": 22.636
+            },
+            {
+              "code_deg": 22.645,
+              "pairs": 2,
+              "left_deg": 5.0,
+              "right_deg": 4.0,
+              "both_deg": 5.0,
+              "source_phase": 12,
+              "web_phase": 33,
+              "shared_readback_deg": [
+                -5.0,
+                -6.0
+              ],
+              "source_deg": 22.641,
+              "web_deg": 22.641
+            },
+            {
+              "code_deg": 22.65,
+              "pairs": 3,
+              "left_deg": 4.0,
+              "right_deg": 4.0,
+              "both_deg": 5.0,
+              "source_phase": 10,
+              "web_phase": 33,
+              "shared_readback_deg": [
+                -6.0,
+                -5.0
+              ],
+              "source_deg": 22.651,
+              "web_deg": 22.646
+            },
+            {
+              "code_deg": 22.655,
+              "pairs": 3,
+              "left_deg": 4.0,
+              "right_deg": 4.0,
+              "both_deg": 5.0,
+              "source_phase": 10,
+              "web_phase": 33,
+              "shared_readback_deg": [
+                -6.0,
+                -5.0
+              ],
+              "source_deg": 22.651,
+              "web_deg": 22.651
+            },
+            {
+              "code_deg": 22.66,
+              "pairs": 3,
+              "left_deg": 4.0,
+              "right_deg": 4.0,
+              "both_deg": 5.0,
+              "source_phase": 10,
+              "web_phase": 33,
+              "shared_readback_deg": [
+                -6.0,
+                -5.0
+              ],
+              "source_deg": 22.656,
+              "web_deg": 22.656
+            },
+            {
+              "code_deg": 22.665,
+              "pairs": 3,
+              "left_deg": 4.0,
+              "right_deg": 4.0,
+              "both_deg": 5.0,
+              "source_phase": 10,
+              "web_phase": 33,
+              "shared_readback_deg": [
+                -6.0,
+                -5.0
+              ],
+              "source_deg": 22.661,
+              "web_deg": 22.661
+            },
+            {
+              "code_deg": 22.67,
+              "pairs": 3,
+              "left_deg": 4.0,
+              "right_deg": 4.0,
+              "both_deg": 5.0,
+              "source_phase": 10,
+              "web_phase": 33,
+              "shared_readback_deg": [
+                -6.0,
+                -5.0
+              ],
+              "source_deg": 22.666,
+              "web_deg": 22.666
+            },
+            {
+              "code_deg": 22.675,
+              "pairs": 3,
+              "left_deg": 4.0,
+              "right_deg": 4.0,
+              "both_deg": 5.0,
+              "source_phase": 10,
+              "web_phase": 33,
+              "shared_readback_deg": [
+                -6.0,
+                -5.0
+              ],
+              "source_deg": 22.671,
+              "web_deg": 22.671
+            }
+          ]
+        },
+        {
+          "command_deg": 22.63,
+          "limits": [
+            {
+              "code_deg": 22.605,
+              "pairs": 2,
+              "left_deg": 6.5,
+              "right_deg": 6.5,
+              "both_deg": 7.5,
+              "source_phase": 10,
+              "web_phase": 41,
+              "shared_readback_deg": [
+                -8.5,
+                -7.5
+              ],
+              "source_deg": 22.605,
+              "web_deg": 22.605
+            },
+            {
+              "code_deg": 22.61,
+              "pairs": 3,
+              "left_deg": 6.5,
+              "right_deg": 6.5,
+              "both_deg": 7.5,
+              "source_phase": 10,
+              "web_phase": 41,
+              "shared_readback_deg": [
+                -8.5,
+                -7.5
+              ],
+              "source_deg": 22.606,
+              "web_deg": 22.606
+            },
+            {
+              "code_deg": 22.615,
+              "pairs": 3,
+              "left_deg": 6.5,
+              "right_deg": 6.5,
+              "both_deg": 7.5,
+              "source_phase": 10,
+              "web_phase": 41,
+              "shared_readback_deg": [
+                -8.5,
+                -7.5
+              ],
+              "source_deg": 22.611,
+              "web_deg": 22.611
+            },
+            {
+              "code_deg": 22.62,
+              "pairs": 2,
+              "left_deg": 7.5,
+              "right_deg": 6.5,
+              "both_deg": 7.5,
+              "source_phase": 12,
+              "web_phase": 41,
+              "shared_readback_deg": [
+                -7.5,
+                -8.5
+              ],
+              "source_deg": 22.616,
+              "web_deg": 22.616
+            },
+            {
+              "code_deg": 22.625,
+              "pairs": 1,
+              "left_deg": 7.5,
+              "right_deg": 8.5,
+              "both_deg": 8.5,
+              "source_phase": 13,
+              "web_phase": 41,
+              "shared_readback_deg": [
+                -7.5,
+                -6.5
+              ],
+              "source_deg": 22.621,
+              "web_deg": 22.621
+            },
+            {
+              "code_deg": 22.63,
+              "pairs": 1,
+              "left_deg": 7.5,
+              "right_deg": 8.5,
+              "both_deg": 8.5,
+              "source_phase": 13,
+              "web_phase": 41,
+              "shared_readback_deg": [
+                -7.5,
+                -6.5
+              ],
+              "source_deg": 22.626,
+              "web_deg": 22.626
+            },
+            {
+              "code_deg": 22.635,
+              "pairs": 1,
+              "left_deg": 7.5,
+              "right_deg": 8.5,
+              "both_deg": 8.5,
+              "source_phase": 13,
+              "web_phase": 41,
+              "shared_readback_deg": [
+                -7.5,
+                -6.5
+              ],
+              "source_deg": 22.631,
+              "web_deg": 22.631
+            },
+            {
+              "code_deg": 22.64,
+              "pairs": 2,
+              "left_deg": 5.0,
+              "right_deg": 4.0,
+              "both_deg": 5.0,
+              "source_phase": 12,
+              "web_phase": 33,
+              "shared_readback_deg": [
+                -5.0,
+                -6.0
+              ],
+              "source_deg": 22.64,
+              "web_deg": 22.636
+            },
+            {
+              "code_deg": 22.645,
+              "pairs": 2,
+              "left_deg": 5.0,
+              "right_deg": 4.0,
+              "both_deg": 5.0,
+              "source_phase": 12,
+              "web_phase": 33,
+              "shared_readback_deg": [
+                -5.0,
+                -6.0
+              ],
+              "source_deg": 22.641,
+              "web_deg": 22.641
+            },
+            {
+              "code_deg": 22.65,
+              "pairs": 3,
+              "left_deg": 4.0,
+              "right_deg": 4.0,
+              "both_deg": 5.0,
+              "source_phase": 10,
+              "web_phase": 33,
+              "shared_readback_deg": [
+                -6.0,
+                -5.0
+              ],
+              "source_deg": 22.651,
+              "web_deg": 22.646
+            },
+            {
+              "code_deg": 22.655,
+              "pairs": 3,
+              "left_deg": 4.0,
+              "right_deg": 4.0,
+              "both_deg": 5.0,
+              "source_phase": 10,
+              "web_phase": 33,
+              "shared_readback_deg": [
+                -6.0,
+                -5.0
+              ],
+              "source_deg": 22.651,
+              "web_deg": 22.651
+            }
+          ]
+        },
+        {
+          "command_deg": 22.67,
+          "limits": [
+            {
+              "code_deg": 22.645,
+              "pairs": 2,
+              "left_deg": 5.0,
+              "right_deg": 4.0,
+              "both_deg": 5.0,
+              "source_phase": 12,
+              "web_phase": 33,
+              "shared_readback_deg": [
+                -5.0,
+                -6.0
+              ],
+              "source_deg": 22.645,
+              "web_deg": 22.645
+            },
+            {
+              "code_deg": 22.65,
+              "pairs": 3,
+              "left_deg": 4.0,
+              "right_deg": 4.0,
+              "both_deg": 5.0,
+              "source_phase": 10,
+              "web_phase": 33,
+              "shared_readback_deg": [
+                -6.0,
+                -5.0
+              ],
+              "source_deg": 22.651,
+              "web_deg": 22.646
+            },
+            {
+              "code_deg": 22.655,
+              "pairs": 3,
+              "left_deg": 4.0,
+              "right_deg": 4.0,
+              "both_deg": 5.0,
+              "source_phase": 10,
+              "web_phase": 33,
+              "shared_readback_deg": [
+                -6.0,
+                -5.0
+              ],
+              "source_deg": 22.651,
+              "web_deg": 22.651
+            },
+            {
+              "code_deg": 22.66,
+              "pairs": 3,
+              "left_deg": 4.0,
+              "right_deg": 4.0,
+              "both_deg": 5.0,
+              "source_phase": 10,
+              "web_phase": 33,
+              "shared_readback_deg": [
+                -6.0,
+                -5.0
+              ],
+              "source_deg": 22.656,
+              "web_deg": 22.656
+            },
+            {
+              "code_deg": 22.665,
+              "pairs": 3,
+              "left_deg": 4.0,
+              "right_deg": 4.0,
+              "both_deg": 5.0,
+              "source_phase": 10,
+              "web_phase": 33,
+              "shared_readback_deg": [
+                -6.0,
+                -5.0
+              ],
+              "source_deg": 22.661,
+              "web_deg": 22.661
+            },
+            {
+              "code_deg": 22.67,
+              "pairs": 3,
+              "left_deg": 4.0,
+              "right_deg": 4.0,
+              "both_deg": 5.0,
+              "source_phase": 10,
+              "web_phase": 33,
+              "shared_readback_deg": [
+                -6.0,
+                -5.0
+              ],
+              "source_deg": 22.666,
+              "web_deg": 22.666
+            },
+            {
+              "code_deg": 22.675,
+              "pairs": 3,
+              "left_deg": 4.0,
+              "right_deg": 4.0,
+              "both_deg": 5.0,
+              "source_phase": 10,
+              "web_phase": 33,
+              "shared_readback_deg": [
+                -6.0,
+                -5.0
+              ],
+              "source_deg": 22.671,
+              "web_deg": 22.671
+            },
+            {
+              "code_deg": 22.68,
+              "pairs": 3,
+              "left_deg": 4.0,
+              "right_deg": 4.0,
+              "both_deg": 5.0,
+              "source_phase": 10,
+              "web_phase": 33,
+              "shared_readback_deg": [
+                -6.0,
+                -5.0
+              ],
+              "source_deg": 22.676,
+              "web_deg": 22.676
+            },
+            {
+              "code_deg": 22.685,
+              "pairs": 2,
+              "left_deg": 4.0,
+              "right_deg": 4.0,
+              "both_deg": 5.0,
+              "source_phase": 10,
+              "web_phase": 33,
+              "shared_readback_deg": [
+                -6.0,
+                -5.0
+              ],
+              "source_deg": 22.681,
+              "web_deg": 22.681
+            },
+            {
+              "code_deg": 22.69,
+              "pairs": 2,
+              "left_deg": 4.0,
+              "right_deg": 4.0,
+              "both_deg": 5.0,
+              "source_phase": 10,
+              "web_phase": 33,
+              "shared_readback_deg": [
+                -6.0,
+                -5.0
+              ],
+              "source_deg": 22.686,
+              "web_deg": 22.686
+            },
+            {
+              "code_deg": 22.695,
+              "pairs": 2,
+              "left_deg": 4.0,
+              "right_deg": 4.0,
+              "both_deg": 5.0,
+              "source_phase": 10,
+              "web_phase": 33,
+              "shared_readback_deg": [
+                -6.0,
+                -5.0
+              ],
+              "source_deg": 22.691,
+              "web_deg": 22.691
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "neighbor_shifts_deg": [
+    [
+      -0.0,
+      -0.0
+    ],
+    [
+      -0.5,
+      -0.5
+    ],
+    [
+      -0.5,
+      0.0
+    ],
+    [
+      -0.5,
+      0.5
+    ],
+    [
+      0.0,
+      -0.5
+    ],
+    [
+      0.0,
+      0.5
+    ],
+    [
+      0.5,
+      -0.5
+    ],
+    [
+      0.5,
+      0.0
+    ],
+    [
+      0.5,
+      0.5
+    ],
+    [
+      -2.0,
+      -2.0
+    ],
+    [
+      -2.0,
+      0.0
+    ],
+    [
+      -2.0,
+      2.0
+    ],
+    [
+      0.0,
+      -2.0
+    ],
+    [
+      0.0,
+      2.0
+    ],
+    [
+      2.0,
+      -2.0
+    ],
+    [
+      2.0,
+      0.0
+    ],
+    [
+      2.0,
+      2.0
+    ],
+    [
+      -5.0,
+      -5.0
+    ],
+    [
+      -5.0,
+      0.0
+    ],
+    [
+      -5.0,
+      5.0
+    ],
+    [
+      0.0,
+      -5.0
+    ],
+    [
+      0.0,
+      5.0
+    ],
+    [
+      5.0,
+      -5.0
+    ],
+    [
+      5.0,
+      0.0
+    ],
+    [
+      5.0,
+      5.0
+    ],
+    [
+      -7.5,
+      -7.5
+    ],
+    [
+      -7.5,
+      0.0
+    ],
+    [
+      -7.5,
+      7.5
+    ],
+    [
+      0.0,
+      -7.5
+    ],
+    [
+      0.0,
+      7.5
+    ],
+    [
+      7.5,
+      -7.5
+    ],
+    [
+      7.5,
+      0.0
+    ],
+    [
+      7.5,
+      7.5
+    ],
+    [
+      -10.0,
+      -10.0
+    ],
+    [
+      -10.0,
+      0.0
+    ],
+    [
+      -10.0,
+      10.0
+    ],
+    [
+      0.0,
+      -10.0
+    ],
+    [
+      0.0,
+      10.0
+    ],
+    [
+      10.0,
+      -10.0
+    ],
+    [
+      10.0,
+      0.0
+    ],
+    [
+      10.0,
+      10.0
+    ],
+    [
+      -15.0,
+      -15.0
+    ],
+    [
+      -15.0,
+      0.0
+    ],
+    [
+      -15.0,
+      15.0
+    ],
+    [
+      0.0,
+      -15.0
+    ],
+    [
+      0.0,
+      15.0
+    ],
+    [
+      15.0,
+      -15.0
+    ],
+    [
+      15.0,
+      0.0
+    ],
+    [
+      15.0,
+      15.0
+    ]
+  ]
+}
