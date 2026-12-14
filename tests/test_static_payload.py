@@ -838,3 +838,26 @@ def test_joint_workpiece_capacity_switches_from_holding_to_bending_or_forearm_st
                             section_overrides={"forearm":Section(.075,.044,w["wall_m"])},**extra)["candidate"]
             assert all((direct["target_within_static_limits"],direct["tcp_bending"]["passes"],
                         direct["forearm_root_normal_stress"]["passes"])) == passes
+
+
+def test_workpiece_mass_tolerance_reselects_and_rejects_failed_export(tmp_path):
+    from projects.manipulator.payload import screen
+    def catalog(tolerance,**kwargs):
+        return screen([10,160,130,15,66,15],20.,1.1,tool_mass_kg=.5,tool_com_m=[.05,0,0],payload_com_m=[.08,.04,.02],
+                      waypoints={"primary":[0,.5,-1,.2,.5,.3],"extended":[0]*6,"folded":[0,.7,-1.4,0,.7,0]},
+                      interior_samples=3,forearm_walls_m=[.0035],forearm_profiles_m=[(.075,.044)],
+                      forearm_wall_deviations_m=[(.0035,-.0001,.0001)],tcp_bending_limit=[.1,0,0,.00037],
+                      forearm_stress_limit_pa=7e6,workpiece_mass_tolerance_kg=tolerance,**kwargs)["static_forearm_gauge_selection"]
+    within = catalog(.5,tool_com_x_tolerance_m=.001)
+    assert within["selected"]["workpiece_mass_tolerance"]["passes"]
+    outside = catalog(.6,tool_com_x_tolerance_m=.001)
+    assert outside["selected"] is None
+    assert outside["options"][0]["workpiece_mass_tolerance"]["upper_shortfall_kg"] == pytest.approx(.07109433329)
+    default = catalog(.5)["selected"]
+    assert default["tool_com_x_tolerance"]["requested_min_m"] == default["tool_com_x_tolerance"]["requested_max_m"] == .05
+    assert default["workpiece_mass_tolerance"] == catalog(.5,tool_com_x_tolerance_m=0.)["selected"]["workpiece_mass_tolerance"]
+    with pytest.raises(ValueError,match="No eligible static"):
+        catalog(.6,tool_com_x_tolerance_m=.001,export_selected_directory=tmp_path/"failed")
+    assert not (tmp_path/"failed").exists()
+    with pytest.raises(ValueError,match="half-width"):
+        catalog(21.)

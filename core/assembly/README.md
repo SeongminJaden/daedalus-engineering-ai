@@ -5424,3 +5424,22 @@ At 160 N·m the combined ceiling is already 20.528906 kg. Forward
 checks at 20.528 and 20.529 kg give 369.984 and 370.002 µm at the
 limiting configuration. The additional 10 N·m of shoulder rating
 therefore yields no further mass capacity in this model.
+
+#### Require the complete workpiece production range
+
+For the 75 × 44 mm option use a 160 N·m shoulder
+(`--limits-nm 10 160 130 15 66 15`), a 20 kg target, a 0.5 kg tool at
++50 ±1 mm, and the previously specified 3.4, 3.5 and 3.6 mm walls.
+Add `--workpiece-mass-tolerance-kg .5` to require all workpiece masses
+from 19.5 through 20.5 kg. The combined ceiling is
+20.5289057 kg, giving 0.0289057 kg of spare capacity at the requested
+upper end. Changing the half-width to 0.6 kg requests 19.4 through
+20.6 kg. That option fails by **0.0710943 kg** and cannot be exported.
+The 3.4 mm wall at a +51 mm tool center governs through the 370 µm
+TCP displacement limit at full extension.
+
+If no tool center tolerance is supplied, the same command evaluates
+the fixed tool center. Mass ranges must remain nonnegative. The
+`workpiece_mass_tolerance` record gives lower and upper shortfalls against
+the combined holding, TCP and stress interval. Other configured selection
+criteria still apply.

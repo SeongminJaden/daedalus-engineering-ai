@@ -8456,3 +8456,15 @@ mass and 6.948212 MPa peak forearm stress.
 
 The refreshed WEB dashboard showed 13 New reports without replies.
 No new job was submitted and the balance was 43 credits.
+
+### 2026-12-14 · Screen the complete specified workpiece mass range
+
+At 160 N·m the 75 × 44 mm forearm admitted 19.5 through 20.5 kg at the
+three specified walls and a +50 ±1 mm tool center. Direct forward checks
+at 20.5 and 20.6 kg returned 369.499 and 371.233 µm of TCP displacement
+at the 3.4 mm wall and +51 mm center. The latter exceeded the 370 µm
+allowance. The wider 20 ±0.6 kg specification blocked export.
+[Inputs and scope](../../core/assembly/README.md#require-the-complete-workpiece-production-range).
+
+The WEB dashboard showed 13 New reports without replies and 43 credits.
+No new job was submitted.
