@@ -1201,3 +1201,28 @@ def test_readback_requires_separation_across_unknown_phase_assignments():
     assert report["worst"]["gap"] == pytest.approx(-.05)
     with pytest.raises(ValueError, match="paired"):
         separation(ticks, source[:, :1], web)
+
+
+def test_discrete_intervals_can_separate_despite_overlapping_outer_bounds():
+    from scripts.check_discrete_readback import evaluate
+
+    ticks = np.array([0])
+    src = np.array([[.3], [.5]])
+    gap = evaluate(ticks, src, np.array([[.4], [.6]]), .001)
+    assert gap["ambiguous_angles"] == 0 and gap["witness"]["gap"] > 0
+    swapped = evaluate(ticks, src, src[::-1], .001)
+    assert swapped["ambiguous_angles"] == 1 and swapped["matched_phase_overlaps"] == 0
+    assert swapped["matched_gap"] > 0
+    assert evaluate(ticks, src, src, 0.)["matched_phase_overlaps"] == 1
+
+
+def test_nearest_interval_search_matches_all_pairs():
+    from scripts.check_discrete_readback import closest
+
+    rng = np.random.default_rng(400)
+    for e in (0., .0005, .01):
+        a, b = rng.uniform(.2, .6, (2, 37))
+        gap, i, j = closest(a, b, e)
+        grid = np.maximum.outer(a, b)
+        grid = (grid-e)/(1+e) - (np.minimum.outer(a, b)+e)/(1-e)
+        assert gap == grid.min() == grid[i, j]

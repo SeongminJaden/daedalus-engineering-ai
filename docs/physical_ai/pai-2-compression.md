@@ -2405,6 +2405,38 @@ An independent complex-rotation replay reproduced the 84 reported
 extreme shares to within 10⁻¹⁰. No encoder or force measurements were
 taken on hardware.
 
+#### Overlap of individual force intervals at center 12
+
+An outer bound can bridge gaps between discrete predictions. We therefore
+retained each force interval separately for every compatible angle and
+phase pair. The three commands at center 12 admit 11 encoder codes each.
+For each command and code, we asked whether at least one source interval
+intersects a WEB interval. We then required the two predictions to use
+the same neighboring roller phases, still allowing different actual
+angles within the encoder bin.
+
+| Largest phase step | Unknown phase, overlapping command and code pairs | Matched phase, overlapping pairs | Minimum matched gap (percentage points) |
+| ---: | ---: | ---: | ---: |
+| 7.5° | 0 of 33 | 0 of 33 | 9.67 |
+| 10° | 23 of 33 | 0 of 33 | 5.36 |
+| 15° | 33 of 33 | 0 of 33 | 1.85 |
+
+At the 10° step the earlier outer bounds lost separation at all 153
+command and actual-angle pairs. Individual interval comparisons reduced
+the ambiguous count to 111. For encoder code 22.670°, one source
+prediction at 22.671° and a WEB prediction at 22.672° both give about
+32.466% middle share using different outer phases. Recording or
+controlling the neighboring phases would distinguish those cases in
+this model. The calculation assumes the same support rates and channel
+error limits as the preceding screen.
+
+Run `python -m scripts.check_discrete_readback` for the
+[closest interval pairs](workcell-web-400-discrete-readback.json).
+Phase indices refer to the [archived shift list](workcell-web-400-phase-readback.json).
+A direct all-pairs calculation using matrix rotations reproduced the
+overlap counts and minimum gaps across all 99 command, code and phase-grid
+combinations. These results are conditional on the sampled phases.
+
 #### Which roller profiles reproduce the high central load?
 
 We evaluated all eight combinations of source and WEB roller profiles

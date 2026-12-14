@@ -7890,3 +7890,29 @@ includes axes that require it in every tied set. No extra dwell is
 required at the original base period. A frontier with incomplete
 evidence includes `coverage_gaps` and applies only to its priced,
 assessed candidates.
+
+#### Export a six-axis drive bill of materials
+
+```sh
+python -m projects.manipulator.startup_drive_catalog \
+  docs/physical_ai/offset-grip-axis.csv docs/physical_ai/offset-grip-cost.json \
+  --layout offset_grip --length-change-m .004 --profile-m .0815 .0425 .006 \
+  --budget 1440 --frontier-point 3 --choose-drive j3_elbow 'Elbow Flex 50' \
+  --export-drive-bom /tmp/offset-grip-flex-bom.csv
+```
+
+Frontier points are numbered from one in increasing cycle time. At the
+third point, select the Flex elbow explicitly to resolve the USD 350
+tie. The six quantity-one rows sum to USD 1,440. At the selected
+12.296862 s period the shoulder requires 3.1 N·m RMS against its
+3.1 N·m continuous rating. The Flex elbow requires 1.558720 N·m RMS
+against 1.565 N·m.
+
+The CSV records each unit's ratio, price, governing startup output
+rating, motor torque and speed requirements, and installed ratings.
+Cycle RMS is recomputed at the chosen period. The stock dimensions,
+input paths, budget, deadline and point number identify the study.
+Give a new destination filename for each export. Every axis with tied
+choices needs one explicit selection. A point outside the budget or
+deadline is rejected. If unrelated catalog prices or assessments are
+missing, the coverage column preserves that limitation.

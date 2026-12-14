@@ -408,3 +408,40 @@ def test_cost_cycle_frontier_against_exhaustive_sets_and_tied_bottlenecks():
     for drive in catalog["axes"][axes[1]]["drives"]:
         drive["available"]=False
     assert study()["status"]=="no_feasible_set" and study()["points"]==[]
+
+
+def test_frontier_bom_export_requires_tie_choices_and_protects_existing_files(tmp_path):
+    from projects.manipulator.startup_drive_catalog import write_drive_bom
+    axes,sizing,catalog=inputs()
+    catalog["cycle_timing"]={"maximum_period_s":2.,"cost_selection":{"currency":"USD","budget":6,"pareto_frontier":True}}
+    for i,v in enumerate(catalog["axes"].values()):
+        v["duty_cycle"]={"hold":{"duration_s":1.,"output_torque_nm":1.}}
+        part=v["drives"][0]
+        part.update(unit_cost=1.,motor_continuous_torque_nm=1.)
+        if i==2:
+            v["drives"].append(dict(part,name="=special"))
+    report=screen_catalog(sizing,catalog)
+    path=tmp_path/"selected.csv"
+    for choices in ({},{axes[2]:"wrong"},{"unknown":"=special"}):
+        with pytest.raises(ValueError):
+            write_drive_bom(path,report,catalog,1,choices)
+        assert not path.exists()
+    chosen={axes[2]:"=special"}
+    write_drive_bom(path,report,catalog,1,chosen)
+    data=path.read_bytes()
+    assert b"\r" not in data
+    with path.open() as stream:
+        rows=list(csv.DictReader(stream))
+    assert len(rows)==6 and sum(float(row["unit_cost"]) for row in rows)==6.
+    assert rows[2]["drive"]=="'=special" and all(row["cycle_rms_motor_torque_nm"]=="1.0" for row in rows)
+    with pytest.raises(FileExistsError):
+        write_drive_bom(path,report,catalog,1,chosen)
+    assert path.read_bytes()==data
+    catalog["axes"][axes[2]]["drives"][1]["available"]=False
+    with pytest.raises(ValueError,match="no longer matches"):
+        write_drive_bom(tmp_path/"stale.csv",report,catalog,1,chosen)
+    catalog["cycle_timing"]["cost_selection"]["budget"]=5.
+    report=screen_catalog(sizing,catalog)
+    with pytest.raises(ValueError,match="deadline or budget"):
+        write_drive_bom(tmp_path/"over.csv",report,catalog,1,{})
+    assert not (tmp_path/"over.csv").exists()

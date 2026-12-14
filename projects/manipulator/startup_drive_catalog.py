@@ -590,11 +590,70 @@ def screen_catalog(sizing, catalog):
     return result
 
 
+def write_drive_bom(path,report,catalog,point_index,choices):
+    """Publish six selected units for one feasible frontier point at a new path."""
+    from .selection_csv import _write_csv
+    from .startup_torque import _speed_bound
+    if type(point_index) is not int or point_index<1:
+        raise ValueError("Specify a one-based frontier point")
+    frontier = report.get("cycle_timing",{}).get("cost_cycle_frontier",{})
+    points = frontier.get("points",[])
+    if point_index>len(points):
+        raise ValueError("Requested frontier point is missing")
+    point = points[point_index-1]
+    if point.get("deadline_met") is False or point.get("within_budget") is False:
+        raise ValueError("The chosen point exceeds the deadline or budget")
+    # Recheck the procurement decision using the given catalog, including
+    # availability, original startup demands and the governing accelerations.
+    sizing = dict(status="assessed",joints={a:dict(required_installed_rating_nm=r["required_installed_rating_nm"],
+                         witness=r["startup_witness"]) for a,r in report["axes"].items()})
+    live = screen_catalog(sizing,catalog)
+    if live["cycle_timing"].get("cost_cycle_frontier")!=frontier or live["axes"]!=report["axes"]:
+        raise ValueError("The catalog no longer matches the reported frontier")
+    if not isinstance(choices,dict) or choices.keys()-point["least_cost_drives_by_axis"].keys():
+        raise ValueError("BOM drive choices must name known axes")
+    identity = report.get("source_candidate",{})
+    currency = catalog["cycle_timing"]["cost_selection"]["currency"]
+    rows = []
+    for axis,tied in point["least_cost_drives_by_axis"].items():
+        name = choices.get(axis,tied[0] if len(tied)==1 else None)
+        if name not in tied:
+            raise ValueError(f"Choose one tied drive on {axis} from {tied}")
+        settings = catalog["axes"][axis]
+        part = next(p for p in settings["drives"] if p["name"]==name)
+        assessed = live["axes"][axis]
+        drive = next(d for d in assessed["drives"] if d["name"]==name)
+        running = _running_points(settings)
+        duty = _read_duty(settings,running)
+        _,_,integral = _screen_duty(part,duty,running,Fraction(part["ratio"]),Fraction(part["blocked_output_transfer_factor"]),
+                                    Fraction(part["output_torque_rating_nm"]),Fraction(part["motor_torque_rating_nm"]))
+        period = duty[-1]+Fraction(str(point["extra_unloaded_dwell_s"]))
+        rms = _speed_bound(integral/period,lower=True)
+        rows.append(dict(axis=axis,drive=name,quantity=1,currency=currency,unit_cost=part["unit_cost"],
+            set_total_cost=point["total_cost"],frontier_point=point_index,period_s=point["period_s"],
+            extra_unloaded_dwell_s=point["extra_unloaded_dwell_s"],catalog_coverage=frontier["status"],
+            budget=catalog["cycle_timing"]["cost_selection"].get("budget"),maximum_period_s=catalog["cycle_timing"].get("maximum_period_s"),
+            layout=identity.get("layout"),length_change_m=identity.get("length_change_m"),
+            **{key:identity.get(key) for key in _DIMENSIONS},ratio=part["ratio"],
+            required_output_torque_nm=assessed["required_installed_rating_nm"],output_torque_rating_nm=part["output_torque_rating_nm"],
+            required_output_speed_rad_s=assessed["required_output_speed_rad_s"],output_speed_rating_rad_s=part.get("output_speed_rating_rad_s"),
+            required_startup_motor_torque_nm=drive["required_motor_torque_nm"],motor_torque_rating_nm=part["motor_torque_rating_nm"],
+            required_motor_speed_rad_s=drive["required_motor_speed_rad_s"],motor_max_speed_rad_s=part["motor_max_speed_rad_s"],
+            cycle_rms_motor_torque_nm=rms,motor_continuous_torque_nm=part["motor_continuous_torque_nm"],
+            blocked_output_transfer_factor=part["blocked_output_transfer_factor"],
+            running_transfer_efficiency=part.get("running_transfer_efficiency"),
+            source_report=report.get("source_report"),source_catalog=report.get("source_catalog")))
+    _write_csv({"comparisons":[rows]},path,tuple(rows[0]),iter)
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("report",type=Path)
     parser.add_argument("catalog",type=Path)
     parser.add_argument("--cost-cycle-frontier",action="store_true",help="Report nondominated six-axis stock cost and cycle periods")
+    parser.add_argument("--export-drive-bom",type=Path,metavar="NEW_CSV",help="Export a feasible selected frontier set to a new CSV")
+    parser.add_argument("--frontier-point",type=int,help="One-based cost-cycle frontier point for the BOM")
+    parser.add_argument("--choose-drive",nargs=2,action="append",metavar=("AXIS","DRIVE"),help="Select a minimum-cost tie on the chosen point")
     parser.add_argument("--budget",type=float,help="Override the budget in the catalog cost-selection currency")
     parser.add_argument("--layout",required=True)
     parser.add_argument("--length-change-m",type=float,required=True)
@@ -603,16 +662,24 @@ def main(argv=None):
     try:
         sizing = read_candidate(args.report,args.layout,args.length_change_m,args.profile_m)
         catalog = json.loads(args.catalog.read_text(encoding="utf-8"))
-        if args.budget is not None or args.cost_cycle_frontier:
+        if (args.export_drive_bom is None)!=(args.frontier_point is None) or (args.choose_drive and args.export_drive_bom is None):
+            raise ValueError("BOM export requires both --export-drive-bom and --frontier-point")
+        if args.budget is not None or args.cost_cycle_frontier or args.export_drive_bom:
             selection = catalog.get("cycle_timing",{}).get("cost_selection")
             if not isinstance(selection,dict):
                 raise ValueError("Budget or frontier requires cycle_timing.cost_selection with a currency")
             if args.budget is not None:
                 selection["budget"] = args.budget
-            if args.cost_cycle_frontier:
+            if args.cost_cycle_frontier or args.export_drive_bom:
                 selection["pareto_frontier"] = True
         result = screen_catalog(sizing,catalog)
         result["source_candidate"] = dict(layout=args.layout,length_change_m=args.length_change_m,**dict(zip(_DIMENSIONS,args.profile_m)))
+        if args.export_drive_bom:
+            choices = dict(args.choose_drive or [])
+            if len(choices)!=len(args.choose_drive or []):
+                raise ValueError("Each axis may have only one BOM choice")
+            result.update(source_report=str(args.report),source_catalog=str(args.catalog))
+            write_drive_bom(args.export_drive_bom,result,catalog,args.frontier_point,choices)
         print(json.dumps(result,indent=2,allow_nan=False))
     except (OSError,KeyError,ValueError,TypeError,OverflowError) as exc:
         parser.error(str(exc))

@@ -10946,3 +10946,32 @@ whether center 12 has overlapping discrete predictions or only overlapping
 outer bounds. The guide and report list were checked. All 13 issues
 remained New without replies. No jobs or issues were submitted and
 43 credits remained.
+
+### Six-axis drive bills of materials
+
+Use the previous catalog and budget with `--frontier-point 3`.
+Specify `--choose-drive j3_elbow 'Elbow Flex 50'` and
+`--export-drive-bom flex.csv` for the [Flex bill](offset-grip-flex-bom.csv).
+Change the choice to `'Elbow Plus 50'` and the destination to
+`plus.csv` for the [Plus bill](offset-grip-plus-bom.csv).
+
+Both six-unit lists cost 1,440 USD and yield the same 12.296862 s
+period. Only the elbow row changes. Independent integration of the
+loaded intervals reproduced the RMS values at the selected period.
+
+| Elbow choice | Continuous rating (N·m) | RMS demand (N·m) | Spare (N·m) |
+| --- | ---: | ---: | ---: |
+| Elbow Flex 50 | 1.565 | 1.558720 | 0.006280 |
+| Elbow Plus 50 | 1.560 | 1.558720 | 0.001280 |
+
+Flex has 0.005 N·m more continuous headroom at equal price. The
+Sustained 50 shoulder reaches its 3.1 N·m limit in both lists.
+The prices and ratings are synthetic. Actual mass, interface fit,
+cooling and installation cost require separate verification.
+
+WEB job 400 [individual force intervals](pai-2-compression.md#overlap-of-individual-force-intervals-at-center-12)
+showed that matched neighboring phases remove the observed overlaps.
+Next determine how precisely the outer phases must be known to retain
+separation. The guide and report list were checked. All 13 reports
+remained New without replies. No new job or issue was submitted and
+43 credits remained.
