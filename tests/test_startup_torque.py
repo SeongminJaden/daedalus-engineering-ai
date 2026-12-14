@@ -1638,7 +1638,7 @@ def test_layout_startup_torque_recovered_wall_variants_against_point_velocity_di
                 attachment_layouts=json.loads((root/"offset_grip.json").read_text()),attachment_layout_loads=loads,
                 layout_forearm_wall_cases_m=[(.0031,-.0002,.0002)],forearm_stress_limit_pa=7e6,tcp_bending_limit=[.1,0,0,.00037])
     def check(shoulder,additional=None,size_joint=None):
-        result=startup_torque([0,.5,-1,.2,.5,.3],"j3_elbow",4.,limits_nm=[10,shoulder,135,15,69,15],layout_joint_accelerations=additional,size_layout_acceleration=size_joint,**kwargs)
+        result=startup_torque([0,.5,-1,.2,.5,.3],"j3_elbow",4.,limits_nm=[10,shoulder,135,15,69,15],layout_joint_accelerations=additional,size_layout_acceleration=size_joint,size_layout_acceleration_scale=size_joint is not None,**kwargs)
         return result["mount_lift_forearm_length_study"]["candidates"][0]["endpoint_reach"]["attachment_layout_study"]["offset_grip"]
     row=check(190)
     study=row["static_wall_study"]
@@ -1684,6 +1684,21 @@ def test_layout_startup_torque_recovered_wall_variants_against_point_velocity_di
                         if abs(torque)>Fraction(r["current_rating_nm"])*(1-Fraction(1/11)):
                             return False
         return True
+    scale=option["common_startup_acceleration_scale_interval"]
+    assert scale["minimum_scale"]==0. and scale["status"]=="limited"
+    assert scale["upper_witness"]==dict(stock="maximum",wall_m=.0033,constraint="output_rating",
+        pose="extended",output_joint="j2_shoulder",unscaled_accelerations_rad_s2={"j3_elbow":4.,"j2_shoulder":3.})
+    def scale_passes(factor):
+        for wall in (option,*option["endpoints"].values()):
+            for sample in wall["startup_torque"]["poses"].values():
+                for r in sample["joints"].values():
+                    coefficients=r["inertia_coefficients_kg_m2"]
+                    excursion=(4*abs(Fraction(coefficients["j3_elbow"]))+3*abs(Fraction(coefficients["j2_shoulder"])))
+                    if abs(Fraction(r["gravity_nm"]))+Fraction(factor)*excursion>Fraction(r["current_rating_nm"])*(1-Fraction(1/11)):
+                        return False
+        return True
+    assert scale_passes(scale["maximum_scale"])
+    assert not scale_passes(math.nextafter(scale["maximum_scale"],math.inf))
     assert within_ratings(-3.) and within_ratings(bound["maximum_rad_s2"])
     assert not within_ratings(math.nextafter(bound["maximum_rad_s2"],math.inf))
     assert coupled["fully_verified_nominal_walls_m"]==[.0031] and coupled["static_and_startup_verified_nominal_walls_m"]==[]
@@ -1718,3 +1733,19 @@ def test_layout_acceleration_sizing_constant_overloads_and_skipped_poses():
     assert size()["status"]=="infeasible" and size()["constant_overload"]["output_joint"]=="out"
     case["skipped_poses"]=["unresolved"]
     assert size()["status"]=="unassessed_poses" and size()["feasible"] is None
+
+def test_uniform_startup_scale_positive_minimum_infeasibility_and_missing_pose():
+    from projects.manipulator.startup_torque import _size_layout_interval
+    row=dict(gravity_nm=3.,inertia_column_kg_m2=-2.,current_rating_nm=2.)
+    case=dict(moving_joint="a",joint_acceleration_ranges_rad_s2={"a":[1.,2.]},reserve_fraction=0.,
+              poses={"p":{"joints":{"out":row}}},skipped_poses=[])
+    def size():
+        return _size_layout_interval([({},case)])
+    assert (size()["minimum_scale"],size()["maximum_scale"])==(.5,1.)
+    assert size()["lower_witness"]["unscaled_accelerations_rad_s2"]=={"a":1.}
+    row["inertia_column_kg_m2"]=0.
+    assert size()["status"]=="infeasible" and size()["constant_overload"]["output_joint"]=="out"
+    row["gravity_nm"]=0.
+    assert size()["status"]=="full_request"
+    case["skipped_poses"]=["missing"]
+    assert size()["status"]=="unassessed_poses" and size()["maximum_scale"] is None

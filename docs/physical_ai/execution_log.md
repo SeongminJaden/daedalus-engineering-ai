@@ -9193,3 +9193,27 @@ The [public WEB replay](pai-2-compression.md#angle-by-angle-verification-of-the-
 matched all 7,128 binary angle decisions across the source and export.
 The dashboard still showed 13 New reports without replies and 43
 credits. No job was submitted.
+
+### Common startup scale
+
+On 2026-12-14 we applied one scale to the shoulder ±3 and elbow ±4
+rad/s² ranges. Gravity stayed fixed. The 190 N·m shoulder at the
+extended endpoint with 3.3 mm wall limited the scale to 0.9181273362.
+An independent linear program with 1,296 signed torque inequalities
+reproduced the upper bound within 1e-14. A full replay at that bound
+required 190.0 N·m with reserve.
+
+| Scale | Shoulder magnitude (rad/s²) | Elbow magnitude (rad/s²) | Largest required shoulder rating (N·m) |
+| ---: | ---: | ---: | ---: |
+| 0.910 | 2.730 | 3.640 | 189.580484 |
+| 0.918 | 2.754 | 3.672 | 189.993427 |
+| 0.919 | 2.757 | 3.676 | 190.045045 |
+
+The 0.918 replay leaves 0.006573 N·m above the reserved requirement.
+This narrow margin is sensitive to mass and inertia errors. No moving
+trajectory or hardware was tested.
+
+The [roller rounding control](pai-2-compression.md#sensitivity-to-coordinate-rounding)
+changed two of 3,564 WEB angle decisions on a 1 µm grid while leaving
+the 594 case verdicts intact. All 13 reports remained New without
+replies and 43 credits remained. No service job was submitted.

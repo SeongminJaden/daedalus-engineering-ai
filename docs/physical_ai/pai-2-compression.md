@@ -644,6 +644,25 @@ the first byte. Ignore the six trailing padding bits. The public
 replay rejects a changed angle even if the case count and weakest
 peak are unchanged.
 
+#### Sensitivity to coordinate rounding
+
+We rounded each local hull vertex to the nearest grid point before
+rotation. The shaft axes, spring travel, angle plan and offset cases
+remained fixed. This is a local numerical control. It makes no assumption
+about the precision used inside the WEB optimizer.
+
+| XY grid | WEB majority angles lost | Gained | Cases changing their six-angle verdict |
+| ---: | ---: | ---: | ---: |
+| 1 µm | 2 | 0 | 0 |
+| 10 µm | 7 | 4 | 0 |
+| 100 µm | 69 | 72 | 1 |
+
+The source had no changes on any grid. At 10 µm the 594 case verdicts
+on the WEB export were unchanged despite 11 different angle decisions.
+Use the full precision public coordinates when comparing individual
+angles. Run `python -m scripts.measure_roller_precision` to reproduce
+the [paired counts](workcell-web-400-precision.json).
+
 #### Which roller profiles reproduce the high central load?
 
 We evaluated all eight combinations of source and WEB roller profiles

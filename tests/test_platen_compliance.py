@@ -278,3 +278,14 @@ def test_phase_mask_detects_a_swapped_hit_with_identical_summary():
     assert first["weakest_peak_share"] == second["weakest_peak_share"]
     with pytest.raises(ValueError, match="Replay mismatch"):
         check_placement(first, second, "control")
+
+
+def test_precision_comparison_distinguishes_angle_changes_from_case_losses():
+    from scripts.measure_roller_precision import compare, decisions
+
+    def record(mask):
+        return dict(cases_per_center=2, placements=[dict(majority_bits_hex=mask)])
+    # First case swaps its hit, second case loses its only hit.
+    assert compare(record("a0"), record("40"), 2) == dict(lost=2, gained=1, changed_cases=1)
+    with pytest.raises(ValueError, match="padding"):
+        decisions(record("a1")["placements"], 2, 2)

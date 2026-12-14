@@ -162,6 +162,9 @@ raises the required shoulder rating to 194.23 N·m, exceeding the example
 With the 190 N·m rating, retaining the full elbow range limits positive
 shoulder acceleration to approximately 2.53 rad/s².
 [Signed acceleration intervals](docs/physical_ai/execution_log.md#coupled-acceleration-intervals).
+Scaling both acceleration ranges together retains 91.8% of the requested
+magnitudes at the three sampled wall thicknesses.
+[Common scale and sensitivity](docs/physical_ai/execution_log.md#common-startup-scale).
 
 [Project website](https://SeongminJaden.github.io/daedalus-engineering-ai/) · [한국어 소개](KR.md) · [Physical AI development plan](docs/physical_ai/README.md)
 

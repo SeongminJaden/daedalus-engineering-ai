@@ -6280,3 +6280,24 @@ For a forward replay, replace the shoulder input with
 `--layout-joint-acceleration j2_shoulder -3 2.530109418912165`.
 The resulting shoulder rating requirement is 190.0 N·m. The 3.1 mm
 nominal stock then appears in `static_and_startup_verified_nominal_walls_m`.
+
+#### Reduce both joint accelerations in the same proportion
+
+Append `--size-layout-acceleration-scale` to the coupled startup example
+with a 190 N·m shoulder, elbow ±4 rad/s² and shoulder ±3 rad/s².
+Across all nine recovered endpoints and the 2.9, 3.1 and 3.3 mm walls,
+the admissible common scale runs from 0 to **0.9181273362319293**.
+The extended pose at 3.3 mm governs the shoulder output when both
+accelerations are positive. To replay that boundary, supply
+`--size-acceleration-range -3.6725093449277173 3.6725093449277173` and
+`--layout-joint-acceleration j2_shoulder -2.7543820086957878 2.7543820086957878`.
+
+The wall option records `common_startup_acceleration_scale_interval`.
+Each actual wall also records `startup_torque.acceleration_scale_interval`.
+At every acceleration corner the calculation multiplies the inertial
+torque by the scale and adds gravity at its original value. It intersects
+all output-rating constraints with [0, 1] and rounds the bounds inward.
+One-sided acceleration requests can counteract gravity and yield a
+positive minimum scale. Missing recovered poses leave the scale
+unassessed. The original startup verdict still refers to the full
+requested accelerations. This is a zero-speed output-torque study.
