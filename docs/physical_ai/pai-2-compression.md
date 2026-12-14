@@ -663,6 +663,19 @@ Use the full precision public coordinates when comparing individual
 angles. Run `python -m scripts.measure_roller_precision` to reproduce
 the [paired counts](workcell-web-400-precision.json).
 
+The two 1 µm changes both occur at center index 17 and 5°. With
+left, center and right phase errors of (−0.5°, 0°, −0.5°), the center
+share falls from 50.0213% to 49.9619%. With (+0.5°, −0.5°, 0°), it
+falls from 50.0074% to 49.9477%. At 202.5° the rounded profiles still
+carry 51.9360% and 52.4963% respectively. Retain that second angle
+when reproducing these cases.
+
+At 100 µm, center 16 with (−0.5°, −0.5°, +0.5°) loses both its 5°
+and 187.5° hits. Its maximum across the six angles drops from 51.0331%
+to 49.7317%. The JSON records all changed angles at 1 µm and only
+changed six-angle verdicts on coarser grids. Arrays follow
+`angles_deg` and refer to the same mesh before and after rounding.
+
 #### Which roller profiles reproduce the high central load?
 
 We evaluated all eight combinations of source and WEB roller profiles

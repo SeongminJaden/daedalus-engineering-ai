@@ -1638,7 +1638,7 @@ def test_layout_startup_torque_recovered_wall_variants_against_point_velocity_di
                 attachment_layouts=json.loads((root/"offset_grip.json").read_text()),attachment_layout_loads=loads,
                 layout_forearm_wall_cases_m=[(.0031,-.0002,.0002)],forearm_stress_limit_pa=7e6,tcp_bending_limit=[.1,0,0,.00037])
     def check(shoulder,additional=None,size_joint=None):
-        result=startup_torque([0,.5,-1,.2,.5,.3],"j3_elbow",4.,limits_nm=[10,shoulder,135,15,69,15],layout_joint_accelerations=additional,size_layout_acceleration=size_joint,size_layout_acceleration_scale=size_joint is not None,**kwargs)
+        result=startup_torque([0,.5,-1,.2,.5,.3],"j3_elbow",4.,limits_nm=[10,shoulder,135,15,69,15],layout_joint_accelerations=additional,size_layout_acceleration=size_joint,size_layout_acceleration_scale=size_joint is not None,layout_startup_forearm_stress_limit_pa=7e6 if size_joint else None,**kwargs)
         return result["mount_lift_forearm_length_study"]["candidates"][0]["endpoint_reach"]["attachment_layout_study"]["offset_grip"]
     row=check(190)
     study=row["static_wall_study"]
@@ -1684,6 +1684,9 @@ def test_layout_startup_torque_recovered_wall_variants_against_point_velocity_di
                         if abs(torque)>Fraction(r["current_rating_nm"])*(1-Fraction(1/11)):
                             return False
         return True
+    stress=option["startup_forearm_root_stress_across_walls"]
+    assert stress["worst"]["stock"]=="minimum"
+    assert not stress["all_starts_verified"] and stress["headroom_pa"]<0
     scale=option["common_startup_acceleration_scale_interval"]
     assert scale["minimum_scale"]==0. and scale["status"]=="limited"
     assert scale["upper_witness"]==dict(stock="maximum",wall_m=.0033,constraint="output_rating",
@@ -1749,3 +1752,31 @@ def test_uniform_startup_scale_positive_minimum_infeasibility_and_missing_pose()
     assert size()["status"]=="full_request"
     case["skipped_poses"]=["missing"]
     assert size()["status"]=="unassessed_poses" and size()["maximum_scale"] is None
+
+def test_forearm_startup_stress_gravity_and_coupled_root_moment():
+    import numpy as np
+    from core.assembly import forward_kinematics,geometric_jacobian,joint_torques,gravity_vector,transform_point
+    from core.materials import get_material
+    from physics.dynamics.equations import mass_matrix
+    from projects.manipulator.payload_bending import beam_response
+    from projects.manipulator.startup_stress import forearm_startup_stress
+
+    arm=build_arm()
+    q=[0,.5,-1.,.2,.5,.3]
+    material=get_material(arm.material_id)
+    density=material.density_kg_m3
+    load=dict(tool_mass_kg=.5,tool_com_m=[.025,.011,0],payload_kg=20.6,payload_com_m=[.01,.061,0])
+    still=forearm_startup_stress(arm,q,density,load,{"j3_elbow":[0.,0.]})
+    beam=beam_response(arm,{"q":q},material,load["payload_kg"],load["tool_mass_kg"],
+                       load["tool_com_m"],payload_com_m=load["payload_com_m"])
+    assert still["peak_pa"]==pytest.approx(beam["beam_peaks"]["forearm"]["root_normal_stress_pa"])
+    result=forearm_startup_stress(arm,q,density,load,{"j2_shoulder":[-3.,3.],"j3_elbow":[-4.,4.]})
+    pose=forward_kinematics(arm,q)
+    accelerations=np.zeros(6)
+    accelerations[1:3]=list(result["accelerations_rad_s2"].values())
+    outputs=joint_torques(arm,q,density)+mass_matrix(arm,q,density)@accelerations
+    for mass,center in ((.5,load["tool_com_m"]),(20.6,load["payload_com_m"])):
+        jac=geometric_jacobian(arm,q,transform_point(pose.tool,center))[:3]
+        outputs+=mass*jac.T@(jac@accelerations-gravity_vector())
+    moment=pose.link_transforms["forearm"][:3,:3]@result["root_moment_local_nm"]
+    assert -(moment@pose.joint_axes["j3_elbow"])==pytest.approx(outputs[2],abs=1e-11)

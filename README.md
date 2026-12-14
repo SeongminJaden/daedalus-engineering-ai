@@ -166,6 +166,12 @@ Scaling both acceleration ranges together retains 91.8% of the requested
 magnitudes at the three sampled wall thicknesses.
 [Common scale and sensitivity](docs/physical_ai/execution_log.md#common-startup-scale).
 
+**Forearm stress at startup.** At that 91.8% setting the 2.9 mm wall
+reaches 9.05 MPa at the elbow, above the example 7 MPa limit. Gravity
+alone produces 6.79 MPa. The output torque check therefore leaves a
+structural constraint unresolved.
+[Root loads and acceleration sensitivity](docs/physical_ai/execution_log.md#forearm-stress-at-startup).
+
 [Project website](https://SeongminJaden.github.io/daedalus-engineering-ai/) · [한국어 소개](KR.md) · [Physical AI development plan](docs/physical_ai/README.md)
 
 ---

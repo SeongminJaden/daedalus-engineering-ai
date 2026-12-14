@@ -6301,3 +6301,36 @@ One-sided acceleration requests can counteract gravity and yield a
 positive minimum scale. Missing recovered poses leave the scale
 unassessed. The original startup verdict still refers to the full
 requested accelerations. This is a zero-speed output-torque study.
+
+#### Forearm root stress when the shoulder and elbow start together
+
+Append `--layout-startup-forearm-stress-limit-pa 7000000` to the 190 N·m
+coupled startup example with elbow ±4 and shoulder ±3 rad/s². The
+76 × 43 mm forearm carries the separate 20.6 kg workpiece and 0.5 kg
+tool at the centers specified in the offset-grip load file.
+
+| Actual wall | Peak gravity stress | Peak gravity plus startup inertia |
+| ---: | ---: | ---: |
+| 2.9 mm | 6.7942 MPa | 9.2530 MPa |
+| 3.1 mm | 6.4160 MPa | 8.7378 MPa |
+| 3.3 mm | 6.0841 MPa | 8.2857 MPa |
+
+All three walls exceed the illustrative 7 MPa startup limit. The
+extended pose governs at shoulder +3 and elbow +4 rad/s². The 2.9 mm
+wall carries 72.94 N axially and −120.42 N·m about local Z. Its
+outer corner at local Y = +38 mm, Z = −21.5 mm reaches +9.2530 MPa
+in tension. Raising the shoulder rating to 195 N·m passes the six
+actuator checks at all three walls. The 7 MPa section limit still
+rejects the stock. The torque rating reserve applies to the actuator check.
+
+Read `startup_forearm_root_stress_across_walls` on the wall option for
+the physical witness and margin. The screen resolves the outboard
+gravity and inertial wrench at the root, including each tube's
+rotational inertia and both point loads. Signed axial and biaxial
+bending stress are affine in acceleration at each physical corner,
+so the acceleration-box corners cover the specified ranges at each
+recovered pose. The combined stock verdict includes this limit when
+supplied. The acceleration-sizing reports continue to use joint
+output ratings alone. The section model covers nominal root normal
+stress at zero speed. Local stress concentrations, torsional shear,
+vibration, dynamic amplification and fatigue require separate analyses.

@@ -9217,3 +9217,32 @@ The [roller rounding control](pai-2-compression.md#sensitivity-to-coordinate-rou
 changed two of 3,564 WEB angle decisions on a 1 µm grid while leaving
 the 594 case verdicts intact. All 13 reports remained New without
 replies and 43 credits remained. No service job was submitted.
+
+### Forearm stress at startup
+
+On 2026-12-14 we applied the [root stress screen](../../core/assembly/README.md#forearm-root-stress-when-the-shoulder-and-elbow-start-together)
+to the offset grip at nine recovered endpoints. Each scale multiplies
+the shoulder ±3 and elbow ±4 rad/s² bounds. Gravity stays fixed.
+
+| Wall (mm) | Gravity (MPa) | 91.8% (MPa) | Full request (MPa) |
+| ---: | ---: | ---: | ---: |
+| 2.9 | 6.7942 | 9.0514 | 9.2530 |
+| 3.1 | 6.4160 | 8.5474 | 8.7378 |
+| 3.3 | 6.0841 | 8.1052 | 8.2857 |
+
+An independent volume integration represented each tube by eight
+Gauss points per solid box and subtracted the inner box. Summing the
+point forces and moments at the elbow reproduced all 27 full-request
+peak stresses within 0.000001 Pa. At the extended pose with both
+accelerations positive, the 2.9 mm wall reaches the illustrative
+7 MPa limit at a scale of (7 − 6.794174345)/(9.253035491 − 6.794174345),
+approximately 8.37%. This is the smallest crossing over the sampled
+sections, poses and acceleration corners. The torque-only scale cannot
+serve as a structural limit. Next, check startup displacement before
+selecting a section. This rigid-body calculation excludes flexible
+transients and hardware measurements.
+
+WEB job 400 [rounding replay](pai-2-compression.md#sensitivity-to-coordinate-rounding)
+located both 1 µm flips at center 17 and 5°. The 202.5° measurement
+retained a center majority in both cases. All 13 reports remained New
+with no replies. The balance stayed at 43 credits. No new job or report.

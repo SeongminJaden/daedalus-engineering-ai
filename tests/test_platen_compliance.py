@@ -289,3 +289,22 @@ def test_precision_comparison_distinguishes_angle_changes_from_case_losses():
     assert compare(record("a0"), record("40"), 2) == dict(lost=2, gained=1, changed_cases=1)
     with pytest.raises(ValueError, match="padding"):
         decisions(record("a1")["placements"], 2, 2)
+
+
+def test_rounding_witness_keeps_alternate_angle_and_rejects_wrong_mask():
+    from scripts.measure_roller_precision import witnesses
+    from scripts.replay_platen_phases import independent_offsets
+
+    axes = np.array([[-.05, 0.], [0., 0.], [.05, 0.]])
+    angles = [90., 45.]
+    original = [np.array([[r, 0.]]) for r in (0., .4, 0.)]
+    rounded = [p * .375 for p in original]
+    ref, trial = [independent_offsets(p, axes, angles, .5, (0.,)) for p in (original, rounded)]
+    args = ref, trial, original, rounded, axes, angles
+    row, = witnesses(*args, case_only=False)
+    assert row["center"] == 1 and row["offsets_deg"] == (0., 0., 0.)
+    assert row["rounded"][0] > .5 > row["rounded"][1]
+    assert witnesses(*args, case_only=True) == []
+    trial["placements"][0]["majority_bits_hex"] = "00"
+    with pytest.raises(ValueError, match="phase mask"):
+        witnesses(*args, case_only=True)
