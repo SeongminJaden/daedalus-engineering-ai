@@ -2534,6 +2534,31 @@ verified all 99 minimum errors within 10⁻¹⁰. The result depends on the assu
 total load, phase grid and calibration. It does not establish measured
 performance of a physical conveyor.
 
+#### Uncertainty in applied load
+
+The closest nominal comparison at center 12 used a 22.670° command
+and a 22.675° reading. To test sensitivity to an unknown applied load,
+we allowed each geometry to explain that reading with a different
+load. The five candidates were 99.8%, 99.9%, 100%, 100.1% and 100.2%
+of the reference force W₀. At each ratio r the spring model used
+1.4r mm of full-load travel. Multiplying the resulting shares by r
+expresses all forces in units of W₀. This preserves changes in contact
+with load and keeps the sensor error fixed at ±0.05% of W₀.
+
+Each load and profile has 1,521 candidate force vectors from nine
+angular positions and 169 phase pairs. The smallest per-channel error
+that permits a common reading was 0.0583004% of W₀. Both profiles
+used 99.8% load, with source phase 126 at 22.674° and WEB phase 123
+at 22.679°. For unequal loads the minimum was 0.0689038%. None of the
+25 load pairs admitted a common reading at the assumed error.
+
+Run `python -m scripts.check_force_scale` to reproduce the
+[load pairs and closest vectors](workcell-web-400-force-scale.json).
+An exhaustive distance matrix reproduced all 25 minima. This offline
+calculation covers one encoder code and five discrete loads. A code
+that was less sensitive at nominal load could become limiting, and
+intermediate loads remain untested.
+
 #### Which roller profiles reproduce the high central load?
 
 We evaluated all eight combinations of source and WEB roller profiles

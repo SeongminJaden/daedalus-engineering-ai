@@ -8004,9 +8004,9 @@ holding moment from 1 kg at the specified workpiece center. Intersecting
 both signed rating inequalities over all poses and axes gives the
 nonnegative payload range.
 
-For both Flex and Plus the peak range is **0 to 21.23641189867248 kg**.
+For both Flex and Plus the peak range is approximately **0 to 21.236412 kg**.
 Using the motor continuous ratings as standstill proxies yields
-**0 to 12.096450827344462 kg**. The tilted tool-roll axis governs
+approximately **0 to 12.096451 kg**. The tilted tool-roll axis governs
 both upper limits on the negative-torque side. Its fixed moment is
 −0.0399525 N·m and its slope is −0.4431091 N·m/kg. The corresponding
 output caps are 9.45 and 5.4 N·m. Changing the upstream elbow housing
@@ -8020,3 +8020,27 @@ this model. Missing continuous ratings leave the full continuous
 range unassessed. These bounds cover gravity holding at the specified
 poses and grip. Link strength, TCP deflection and dynamic loads need
 separate checks.
+
+#### Find permitted payload center coordinates at fixed mass
+
+```sh
+python -m projects.manipulator.drive_mount_gravity \
+  docs/physical_ai/offset-grip-flex-bom.csv docs/physical_ai/offset-grip-flex-masses.json \
+  docs/physical_ai/offset-grip-mount-poses.json --static-loads docs/physical_ai/offset-grip-static-loads.json \
+  --size-payload-com-axis z
+```
+
+For the 20.61 kg workpiece, keep the tool-frame x and y coordinates
+at 10 and 61 mm. The peak output limits admit a z coordinate from
+−46.755547 to +2.057572 mm across the four poses. Tool roll governs
+both ends. No z coordinate satisfies all continuous-rating proxies.
+The report identifies constant overloads and the bounding poses.
+
+Use `x`, `y` or `z` to size one absolute tool-local coordinate with
+the other two held at their input values. For example, varying y
+alone with x = 10 mm and z = 0 gives a peak range of 1.526367 to
+62.854009 mm. Combining independently computed coordinate endpoints
+would change several lever arms together and requires a new assessment.
+The range covers gravity holding with the supplied grip geometry,
+housing masses and poses. Moving the center does not move the TCP or
+reevaluate structural deflection, gripper contact or swept clearance.

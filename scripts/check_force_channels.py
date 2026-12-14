@@ -20,7 +20,7 @@ def minimum_error(source, web):
                 shared=((source[i]+web[j])/2).tolist())
 
 
-def measure(data):
+def force_grid(data, scales=(1.,), window=None):
     def read(name):
         return json.loads((data / f"workcell-web-400-{name}.json").read_text())
 
@@ -32,6 +32,10 @@ def measure(data):
     base = next(row["base_offsets_deg"] for row in plan["results"] if row["center"] == center)
     commands = prior["results"][-1]["commands"]
     ticks = np.array([round(c["command_deg"]*1000) for c in commands])[:,None] + np.arange(-25,26)
+    if window is not None:
+        command, code = window
+        row = ticks[commands.index(next(c for c in commands if c["command_deg"] == command))]
+        ticks = row[abs(row-round(code*1000)) <= 4][None,:]
     unique, ids = np.unique(ticks.ravel(), return_inverse=True)
     loads = {}
     for key in ("source", "decoded"):
@@ -48,11 +52,22 @@ def measure(data):
                     z = (pts[:,0]+1j*pts[:,1])*np.exp(1j*np.deg2rad(tick/1000+offset))
                     lanes.append(np.column_stack((z.real,z.imag))+1000*(axis-axes[center]))
                 settings = plan["settings"]
-                values.append(reactions(lanes, settings["travel_mm"],
-                                        stiffness_ratios=settings["stiffness_ratios"])["shares"])
-            trials.append(np.asarray(values)[ids].reshape(*ticks.shape,3))
+                values.append([scaled_forces(lanes, settings, scale) for scale in scales])
+            trials.append(np.asarray(values)[ids].reshape(*ticks.shape,len(scales),3))
         loads[key] = np.asarray(trials)
+    return prior, ticks, loads
 
+
+def scaled_forces(lanes, settings, scale):
+    """Rebalance at W = scale * W0, returning forces in units of W0."""
+    shares = reactions(lanes, scale*settings["travel_mm"],
+                       stiffness_ratios=settings["stiffness_ratios"])["shares"]
+    return scale*np.asarray(shares)
+
+
+def measure(data):
+    prior, ticks, loads = force_grid(data)
+    center = prior["center"]
     results = []
     for case in prior["results"]:
         count = case["phase_count"]

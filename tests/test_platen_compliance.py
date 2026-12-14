@@ -1265,3 +1265,12 @@ def test_three_force_readings_can_reject_a_middle_share_match():
     assert minimum_error(a, a)["error"] == 0.
     with pytest.raises(ValueError, match="finite"):
         minimum_error(a, np.array([[.2, .8, np.nan]]))
+
+
+def test_load_scaling_rebalances_contacts_in_reference_force_units():
+    from scripts.check_force_channels import scaled_forces
+
+    lanes = [np.array([[x, y]]) for x, y in [(-50., 0.), (0., .4), (50., 0.)]]
+    settings = dict(travel_mm=1., stiffness_ratios=[1., 1., 1.])
+    assert scaled_forces(lanes, settings, .2) == pytest.approx([0., .2, 0.])
+    assert scaled_forces(lanes, settings, 1.3) == pytest.approx([.3, .7, .3])

@@ -11083,3 +11083,37 @@ separated the sampled cases using known total force. Next test whether
 the three-channel result survives unknown applied load. The guide and
 WEB queue were checked. All 13 reports remained New without replies.
 No jobs or issues were submitted and 43 credits remained.
+
+### Workpiece center at fixed mass
+
+The [coordinate study](offset-grip-com-ranges.json) uses the same four
+poses, tool and drive masses as the payload study. Run the
+[coordinate example](../../core/assembly/README.md#find-permitted-payload-center-coordinates-at-fixed-mass)
+with each bill and matching mass file. Set `payload_kg` in a copy of
+the static loads and vary y with x = 10 mm and z = 0. The table gives
+absolute tool-frame y coordinates under the continuous motor proxy.
+
+| Workpiece (kg) | Flex y (mm) | Plus y (mm) |
+| ---: | ---: | ---: |
+| 12 | 10.333 to 61.490 | 10.333 to 61.490 |
+| 15 | 26.750 to 49.192 | 26.750 to 49.192 |
+| 15.4 | 28.456 to 47.915 | Empty |
+| 20.61 | Empty | Empty |
+
+At 15.4 kg a center at 45 mm meets the Flex proxy. The extended
+Plus elbow requires 70.295 N·m against 70.2 N·m at every y.
+At 20.61 kg neither bill has a continuous solution by varying x,
+y or z individually. Each axis still admits a peak interval.
+The results describe static gravity moments. Grip feasibility,
+link deformation and thermal capacity require separate evidence.
+
+A linear program fitted to forward torques at 0 and 100 mm confirmed
+all 24 intersections across both ratings. All 34 finite endpoints
+passed forward replay and moving 1 µm outward failed each check.
+Next examine coupled coordinate changes before proposing a grip.
+
+WEB job 400 [applied load sensitivity](pai-2-compression.md#uncertainty-in-applied-load)
+retained separation at the closest nominal code. Test intermediate
+loads before extending that observation. The WEB guide and reports
+were rechecked. All 13 remained New with no replies. No upload or
+manual report was submitted. Balance remained 43 credits.

@@ -1,0 +1,1086 @@
+[
+  {
+    "bom": "flex",
+    "axis": "y",
+    "fixed_payload_kg": 12,
+    "reference_payload_com_m": [
+      0.01,
+      0.061,
+      0.0
+    ],
+    "peak": {
+      "status": "feasible",
+      "minimum_coordinate_m": -0.0636883359519169,
+      "maximum_coordinate_m": 0.10795176048491849,
+      "lower_witnesses": [
+        {
+          "joint": "j4_wrist_roll",
+          "pose": "tilted",
+          "rating_side": "positive",
+          "fixed_torque_nm": 7.053817842526178,
+          "workpiece_torque_nm_per_m": -72.95185355418255,
+          "output_cap_nm": 11.700000000000001,
+          "limiting_criteria": [
+            "blocked_motor_peak"
+          ]
+        }
+      ],
+      "upper_witnesses": [
+        {
+          "joint": "j6_tool_roll",
+          "pose": "tilted",
+          "rating_side": "negative",
+          "fixed_torque_nm": -0.03995246058232865,
+          "workpiece_torque_nm_per_m": -87.16900490689368,
+          "output_cap_nm": 9.45,
+          "limiting_criteria": [
+            "blocked_motor_peak"
+          ]
+        }
+      ],
+      "constant_overloads": [],
+      "missing_ratings": []
+    },
+    "continuous_proxy": {
+      "status": "feasible",
+      "minimum_coordinate_m": 0.010333086903217683,
+      "maximum_coordinate_m": 0.0614902917056677,
+      "lower_witnesses": [
+        {
+          "joint": "j4_wrist_roll",
+          "pose": "tilted",
+          "rating_side": "positive",
+          "fixed_torque_nm": 7.053817842526178,
+          "workpiece_torque_nm_per_m": -72.95185355418255,
+          "output_cap_nm": 6.3,
+          "limiting_criteria": [
+            "blocked_motor_continuous_proxy"
+          ]
+        }
+      ],
+      "upper_witnesses": [
+        {
+          "joint": "j6_tool_roll",
+          "pose": "tilted",
+          "rating_side": "negative",
+          "fixed_torque_nm": -0.03995246058232865,
+          "workpiece_torque_nm_per_m": -87.16900490689368,
+          "output_cap_nm": 5.4,
+          "limiting_criteria": [
+            "blocked_motor_continuous_proxy"
+          ]
+        }
+      ],
+      "constant_overloads": [],
+      "missing_ratings": []
+    }
+  },
+  {
+    "bom": "flex",
+    "axis": "y",
+    "fixed_payload_kg": 15,
+    "reference_payload_com_m": [
+      0.01,
+      0.061,
+      0.0
+    ],
+    "peak": {
+      "status": "feasible",
+      "minimum_coordinate_m": -0.032467080938427526,
+      "maximum_coordinate_m": 0.08636140838793478,
+      "lower_witnesses": [
+        {
+          "joint": "j4_wrist_roll",
+          "pose": "tilted",
+          "rating_side": "positive",
+          "fixed_torque_nm": 8.739332832560054,
+          "workpiece_torque_nm_per_m": -91.1898169427282,
+          "output_cap_nm": 11.700000000000001,
+          "limiting_criteria": [
+            "blocked_motor_peak"
+          ]
+        }
+      ],
+      "upper_witnesses": [
+        {
+          "joint": "j6_tool_roll",
+          "pose": "tilted",
+          "rating_side": "negative",
+          "fixed_torque_nm": -0.03995246058232927,
+          "workpiece_torque_nm_per_m": -108.9612561336171,
+          "output_cap_nm": 9.45,
+          "limiting_criteria": [
+            "blocked_motor_peak"
+          ]
+        }
+      ],
+      "constant_overloads": [],
+      "missing_ratings": []
+    },
+    "continuous_proxy": {
+      "status": "feasible",
+      "minimum_coordinate_m": 0.026750057345680152,
+      "maximum_coordinate_m": 0.049192233364534155,
+      "lower_witnesses": [
+        {
+          "joint": "j4_wrist_roll",
+          "pose": "tilted",
+          "rating_side": "positive",
+          "fixed_torque_nm": 8.739332832560054,
+          "workpiece_torque_nm_per_m": -91.1898169427282,
+          "output_cap_nm": 6.3,
+          "limiting_criteria": [
+            "blocked_motor_continuous_proxy"
+          ]
+        }
+      ],
+      "upper_witnesses": [
+        {
+          "joint": "j6_tool_roll",
+          "pose": "tilted",
+          "rating_side": "negative",
+          "fixed_torque_nm": -0.03995246058232927,
+          "workpiece_torque_nm_per_m": -108.9612561336171,
+          "output_cap_nm": 5.4,
+          "limiting_criteria": [
+            "blocked_motor_continuous_proxy"
+          ]
+        }
+      ],
+      "constant_overloads": [],
+      "missing_ratings": []
+    }
+  },
+  {
+    "bom": "flex",
+    "axis": "y",
+    "fixed_payload_kg": 15.4,
+    "reference_payload_com_m": [
+      0.01,
+      0.061,
+      0.0
+    ],
+    "peak": {
+      "status": "feasible",
+      "minimum_coordinate_m": -0.029223314183779277,
+      "maximum_coordinate_m": 0.0841182549233131,
+      "lower_witnesses": [
+        {
+          "joint": "j4_wrist_roll",
+          "pose": "tilted",
+          "rating_side": "positive",
+          "fixed_torque_nm": 8.964068164564571,
+          "workpiece_torque_nm_per_m": -93.62154539453428,
+          "output_cap_nm": 11.700000000000001,
+          "limiting_criteria": [
+            "blocked_motor_peak"
+          ]
+        }
+      ],
+      "upper_witnesses": [
+        {
+          "joint": "j6_tool_roll",
+          "pose": "tilted",
+          "rating_side": "negative",
+          "fixed_torque_nm": -0.03995246058232935,
+          "workpiece_torque_nm_per_m": -111.86688963051355,
+          "output_cap_nm": 9.45,
+          "limiting_criteria": [
+            "blocked_motor_peak"
+          ]
+        }
+      ],
+      "constant_overloads": [],
+      "missing_ratings": []
+    },
+    "continuous_proxy": {
+      "status": "feasible",
+      "minimum_coordinate_m": 0.0284557166124295,
+      "maximum_coordinate_m": 0.0479145130174034,
+      "lower_witnesses": [
+        {
+          "joint": "j4_wrist_roll",
+          "pose": "tilted",
+          "rating_side": "positive",
+          "fixed_torque_nm": 8.964068164564571,
+          "workpiece_torque_nm_per_m": -93.62154539453428,
+          "output_cap_nm": 6.3,
+          "limiting_criteria": [
+            "blocked_motor_continuous_proxy"
+          ]
+        }
+      ],
+      "upper_witnesses": [
+        {
+          "joint": "j6_tool_roll",
+          "pose": "tilted",
+          "rating_side": "negative",
+          "fixed_torque_nm": -0.03995246058232935,
+          "workpiece_torque_nm_per_m": -111.86688963051355,
+          "output_cap_nm": 5.4,
+          "limiting_criteria": [
+            "blocked_motor_continuous_proxy"
+          ]
+        }
+      ],
+      "constant_overloads": [],
+      "missing_ratings": []
+    }
+  },
+  {
+    "bom": "flex",
+    "axis": "y",
+    "fixed_payload_kg": 20.61,
+    "reference_payload_com_m": [
+      0.01,
+      0.061,
+      0.0
+    ],
+    "peak": {
+      "status": "feasible",
+      "minimum_coordinate_m": 0.001526367023857855,
+      "maximum_coordinate_m": 0.06285400901596416,
+      "lower_witnesses": [
+        {
+          "joint": "j4_wrist_roll",
+          "pose": "tilted",
+          "rating_side": "positive",
+          "fixed_torque_nm": 11.891245863923404,
+          "workpiece_torque_nm_per_m": -125.29480847930854,
+          "output_cap_nm": 11.700000000000001,
+          "limiting_criteria": [
+            "blocked_motor_peak"
+          ]
+        }
+      ],
+      "upper_witnesses": [
+        {
+          "joint": "j6_tool_roll",
+          "pose": "tilted",
+          "rating_side": "negative",
+          "fixed_torque_nm": -0.039952460582330415,
+          "workpiece_torque_nm_per_m": -149.71276592758988,
+          "output_cap_nm": 9.45,
+          "limiting_criteria": [
+            "blocked_motor_peak"
+          ]
+        }
+      ],
+      "constant_overloads": [],
+      "missing_ratings": []
+    },
+    "continuous_proxy": {
+      "status": "infeasible",
+      "minimum_coordinate_m": null,
+      "maximum_coordinate_m": null,
+      "lower_witnesses": [
+        {
+          "joint": "j3_elbow",
+          "pose": "primary",
+          "rating_side": "positive",
+          "fixed_torque_nm": 84.77685937042453,
+          "workpiece_torque_nm_per_m": -7.3083948524718,
+          "output_cap_nm": 70.425,
+          "limiting_criteria": [
+            "blocked_motor_continuous_proxy"
+          ]
+        }
+      ],
+      "upper_witnesses": [
+        {
+          "joint": "j3_elbow",
+          "pose": "tilted",
+          "rating_side": "positive",
+          "fixed_torque_nm": 84.86824447783324,
+          "workpiece_torque_nm_per_m": 64.39845144357244,
+          "output_cap_nm": 70.425,
+          "limiting_criteria": [
+            "blocked_motor_continuous_proxy"
+          ]
+        }
+      ],
+      "constant_overloads": [
+        {
+          "joint": "j3_elbow",
+          "pose": "extended",
+          "rating_side": "positive",
+          "fixed_torque_nm": 91.8028994284803,
+          "workpiece_torque_nm_per_m": 0.0,
+          "output_cap_nm": 70.425,
+          "limiting_criteria": [
+            "blocked_motor_continuous_proxy"
+          ]
+        },
+        {
+          "joint": "j3_elbow",
+          "pose": "folded",
+          "rating_side": "positive",
+          "fixed_torque_nm": 78.64987621955109,
+          "workpiece_torque_nm_per_m": 0.0,
+          "output_cap_nm": 70.425,
+          "limiting_criteria": [
+            "blocked_motor_continuous_proxy"
+          ]
+        }
+      ],
+      "missing_ratings": []
+    }
+  },
+  {
+    "bom": "flex",
+    "axis": "x",
+    "fixed_payload_kg": 20.61,
+    "reference_payload_com_m": [
+      0.01,
+      0.061,
+      0.0
+    ],
+    "peak": {
+      "status": "feasible",
+      "minimum_coordinate_m": -0.22551584490027263,
+      "maximum_coordinate_m": 0.12004347571749006,
+      "lower_witnesses": [
+        {
+          "joint": "j4_wrist_roll",
+          "pose": "tilted",
+          "rating_side": "negative",
+          "fixed_torque_nm": 3.5710995068298668,
+          "workpiece_torque_nm_per_m": 67.71630398557154,
+          "output_cap_nm": 11.700000000000001,
+          "limiting_criteria": [
+            "blocked_motor_peak"
+          ]
+        }
+      ],
+      "upper_witnesses": [
+        {
+          "joint": "j4_wrist_roll",
+          "pose": "tilted",
+          "rating_side": "positive",
+          "fixed_torque_nm": 3.5710995068298668,
+          "workpiece_torque_nm_per_m": 67.71630398557154,
+          "output_cap_nm": 11.700000000000001,
+          "limiting_criteria": [
+            "blocked_motor_peak"
+          ]
+        }
+      ],
+      "constant_overloads": [],
+      "missing_ratings": []
+    },
+    "continuous_proxy": {
+      "status": "infeasible",
+      "minimum_coordinate_m": null,
+      "maximum_coordinate_m": null,
+      "lower_witnesses": [
+        {
+          "joint": "j4_wrist_roll",
+          "pose": "tilted",
+          "rating_side": "negative",
+          "fixed_torque_nm": 3.5710995068298668,
+          "workpiece_torque_nm_per_m": 67.71630398557154,
+          "output_cap_nm": 6.3,
+          "limiting_criteria": [
+            "blocked_motor_continuous_proxy"
+          ]
+        }
+      ],
+      "upper_witnesses": [
+        {
+          "joint": "j3_elbow",
+          "pose": "extended",
+          "rating_side": "positive",
+          "fixed_torque_nm": 89.7817488634803,
+          "workpiece_torque_nm_per_m": 202.11505649999998,
+          "output_cap_nm": 70.425,
+          "limiting_criteria": [
+            "blocked_motor_continuous_proxy"
+          ]
+        }
+      ],
+      "constant_overloads": [
+        {
+          "joint": "j6_tool_roll",
+          "pose": "primary",
+          "rating_side": "negative",
+          "fixed_torque_nm": -5.665761239774108,
+          "workpiece_torque_nm_per_m": 0.0,
+          "output_cap_nm": 5.4,
+          "limiting_criteria": [
+            "blocked_motor_continuous_proxy"
+          ]
+        },
+        {
+          "joint": "j6_tool_roll",
+          "pose": "tilted",
+          "rating_side": "negative",
+          "fixed_torque_nm": -9.172431182165314,
+          "workpiece_torque_nm_per_m": 0.0,
+          "output_cap_nm": 5.4,
+          "limiting_criteria": [
+            "blocked_motor_continuous_proxy"
+          ]
+        }
+      ],
+      "missing_ratings": []
+    }
+  },
+  {
+    "bom": "flex",
+    "axis": "z",
+    "fixed_payload_kg": 20.61,
+    "reference_payload_com_m": [
+      0.01,
+      0.061,
+      0.0
+    ],
+    "peak": {
+      "status": "feasible",
+      "minimum_coordinate_m": -0.046755546883267454,
+      "maximum_coordinate_m": 0.0020575717353252527,
+      "lower_witnesses": [
+        {
+          "joint": "j6_tool_roll",
+          "pose": "extended",
+          "rating_side": "positive",
+          "fixed_torque_nm": 0.0,
+          "workpiece_torque_nm_per_m": -202.11505649999998,
+          "output_cap_nm": 9.45,
+          "limiting_criteria": [
+            "blocked_motor_peak"
+          ]
+        },
+        {
+          "joint": "j6_tool_roll",
+          "pose": "folded",
+          "rating_side": "positive",
+          "fixed_torque_nm": 0.0,
+          "workpiece_torque_nm_per_m": -202.11505649999998,
+          "output_cap_nm": 9.45,
+          "limiting_criteria": [
+            "blocked_motor_peak"
+          ]
+        }
+      ],
+      "upper_witnesses": [
+        {
+          "joint": "j6_tool_roll",
+          "pose": "tilted",
+          "rating_side": "negative",
+          "fixed_torque_nm": -9.172431182165314,
+          "workpiece_torque_nm_per_m": -134.90116192270162,
+          "output_cap_nm": 9.45,
+          "limiting_criteria": [
+            "blocked_motor_peak"
+          ]
+        }
+      ],
+      "constant_overloads": [],
+      "missing_ratings": []
+    },
+    "continuous_proxy": {
+      "status": "infeasible",
+      "minimum_coordinate_m": null,
+      "maximum_coordinate_m": null,
+      "lower_witnesses": [
+        {
+          "joint": "j3_elbow",
+          "pose": "primary",
+          "rating_side": "positive",
+          "fixed_torque_nm": 84.33104728442376,
+          "workpiece_torque_nm_per_m": -17.890141460262512,
+          "output_cap_nm": 70.425,
+          "limiting_criteria": [
+            "blocked_motor_continuous_proxy"
+          ]
+        }
+      ],
+      "upper_witnesses": [
+        {
+          "joint": "j3_elbow",
+          "pose": "tilted",
+          "rating_side": "positive",
+          "fixed_torque_nm": 88.79655001589116,
+          "workpiece_torque_nm_per_m": 38.68170284306877,
+          "output_cap_nm": 70.425,
+          "limiting_criteria": [
+            "blocked_motor_continuous_proxy"
+          ]
+        }
+      ],
+      "constant_overloads": [
+        {
+          "joint": "j3_elbow",
+          "pose": "extended",
+          "rating_side": "positive",
+          "fixed_torque_nm": 91.8028994284803,
+          "workpiece_torque_nm_per_m": 0.0,
+          "output_cap_nm": 70.425,
+          "limiting_criteria": [
+            "blocked_motor_continuous_proxy"
+          ]
+        },
+        {
+          "joint": "j3_elbow",
+          "pose": "folded",
+          "rating_side": "positive",
+          "fixed_torque_nm": 78.64987621955109,
+          "workpiece_torque_nm_per_m": 0.0,
+          "output_cap_nm": 70.425,
+          "limiting_criteria": [
+            "blocked_motor_continuous_proxy"
+          ]
+        }
+      ],
+      "missing_ratings": []
+    }
+  },
+  {
+    "bom": "plus",
+    "axis": "y",
+    "fixed_payload_kg": 12,
+    "reference_payload_com_m": [
+      0.01,
+      0.061,
+      0.0
+    ],
+    "peak": {
+      "status": "feasible",
+      "minimum_coordinate_m": -0.0636883359519169,
+      "maximum_coordinate_m": 0.10795176048491849,
+      "lower_witnesses": [
+        {
+          "joint": "j4_wrist_roll",
+          "pose": "tilted",
+          "rating_side": "positive",
+          "fixed_torque_nm": 7.053817842526178,
+          "workpiece_torque_nm_per_m": -72.95185355418255,
+          "output_cap_nm": 11.700000000000001,
+          "limiting_criteria": [
+            "blocked_motor_peak"
+          ]
+        }
+      ],
+      "upper_witnesses": [
+        {
+          "joint": "j6_tool_roll",
+          "pose": "tilted",
+          "rating_side": "negative",
+          "fixed_torque_nm": -0.03995246058232865,
+          "workpiece_torque_nm_per_m": -87.16900490689368,
+          "output_cap_nm": 9.45,
+          "limiting_criteria": [
+            "blocked_motor_peak"
+          ]
+        }
+      ],
+      "constant_overloads": [],
+      "missing_ratings": []
+    },
+    "continuous_proxy": {
+      "status": "feasible",
+      "minimum_coordinate_m": 0.010333086903217683,
+      "maximum_coordinate_m": 0.0614902917056677,
+      "lower_witnesses": [
+        {
+          "joint": "j4_wrist_roll",
+          "pose": "tilted",
+          "rating_side": "positive",
+          "fixed_torque_nm": 7.053817842526178,
+          "workpiece_torque_nm_per_m": -72.95185355418255,
+          "output_cap_nm": 6.3,
+          "limiting_criteria": [
+            "blocked_motor_continuous_proxy"
+          ]
+        }
+      ],
+      "upper_witnesses": [
+        {
+          "joint": "j6_tool_roll",
+          "pose": "tilted",
+          "rating_side": "negative",
+          "fixed_torque_nm": -0.03995246058232865,
+          "workpiece_torque_nm_per_m": -87.16900490689368,
+          "output_cap_nm": 5.4,
+          "limiting_criteria": [
+            "blocked_motor_continuous_proxy"
+          ]
+        }
+      ],
+      "constant_overloads": [],
+      "missing_ratings": []
+    }
+  },
+  {
+    "bom": "plus",
+    "axis": "y",
+    "fixed_payload_kg": 15,
+    "reference_payload_com_m": [
+      0.01,
+      0.061,
+      0.0
+    ],
+    "peak": {
+      "status": "feasible",
+      "minimum_coordinate_m": -0.032467080938427526,
+      "maximum_coordinate_m": 0.08636140838793478,
+      "lower_witnesses": [
+        {
+          "joint": "j4_wrist_roll",
+          "pose": "tilted",
+          "rating_side": "positive",
+          "fixed_torque_nm": 8.739332832560054,
+          "workpiece_torque_nm_per_m": -91.1898169427282,
+          "output_cap_nm": 11.700000000000001,
+          "limiting_criteria": [
+            "blocked_motor_peak"
+          ]
+        }
+      ],
+      "upper_witnesses": [
+        {
+          "joint": "j6_tool_roll",
+          "pose": "tilted",
+          "rating_side": "negative",
+          "fixed_torque_nm": -0.03995246058232927,
+          "workpiece_torque_nm_per_m": -108.9612561336171,
+          "output_cap_nm": 9.45,
+          "limiting_criteria": [
+            "blocked_motor_peak"
+          ]
+        }
+      ],
+      "constant_overloads": [],
+      "missing_ratings": []
+    },
+    "continuous_proxy": {
+      "status": "feasible",
+      "minimum_coordinate_m": 0.026750057345680152,
+      "maximum_coordinate_m": 0.049192233364534155,
+      "lower_witnesses": [
+        {
+          "joint": "j4_wrist_roll",
+          "pose": "tilted",
+          "rating_side": "positive",
+          "fixed_torque_nm": 8.739332832560054,
+          "workpiece_torque_nm_per_m": -91.1898169427282,
+          "output_cap_nm": 6.3,
+          "limiting_criteria": [
+            "blocked_motor_continuous_proxy"
+          ]
+        }
+      ],
+      "upper_witnesses": [
+        {
+          "joint": "j6_tool_roll",
+          "pose": "tilted",
+          "rating_side": "negative",
+          "fixed_torque_nm": -0.03995246058232927,
+          "workpiece_torque_nm_per_m": -108.9612561336171,
+          "output_cap_nm": 5.4,
+          "limiting_criteria": [
+            "blocked_motor_continuous_proxy"
+          ]
+        }
+      ],
+      "constant_overloads": [],
+      "missing_ratings": []
+    }
+  },
+  {
+    "bom": "plus",
+    "axis": "y",
+    "fixed_payload_kg": 15.4,
+    "reference_payload_com_m": [
+      0.01,
+      0.061,
+      0.0
+    ],
+    "peak": {
+      "status": "feasible",
+      "minimum_coordinate_m": -0.029223314183779277,
+      "maximum_coordinate_m": 0.0841182549233131,
+      "lower_witnesses": [
+        {
+          "joint": "j4_wrist_roll",
+          "pose": "tilted",
+          "rating_side": "positive",
+          "fixed_torque_nm": 8.964068164564571,
+          "workpiece_torque_nm_per_m": -93.62154539453428,
+          "output_cap_nm": 11.700000000000001,
+          "limiting_criteria": [
+            "blocked_motor_peak"
+          ]
+        }
+      ],
+      "upper_witnesses": [
+        {
+          "joint": "j6_tool_roll",
+          "pose": "tilted",
+          "rating_side": "negative",
+          "fixed_torque_nm": -0.03995246058232935,
+          "workpiece_torque_nm_per_m": -111.86688963051355,
+          "output_cap_nm": 9.45,
+          "limiting_criteria": [
+            "blocked_motor_peak"
+          ]
+        }
+      ],
+      "constant_overloads": [],
+      "missing_ratings": []
+    },
+    "continuous_proxy": {
+      "status": "infeasible",
+      "minimum_coordinate_m": null,
+      "maximum_coordinate_m": null,
+      "lower_witnesses": [
+        {
+          "joint": "j4_wrist_roll",
+          "pose": "tilted",
+          "rating_side": "positive",
+          "fixed_torque_nm": 8.964068164564571,
+          "workpiece_torque_nm_per_m": -93.62154539453428,
+          "output_cap_nm": 6.3,
+          "limiting_criteria": [
+            "blocked_motor_continuous_proxy"
+          ]
+        }
+      ],
+      "upper_witnesses": [
+        {
+          "joint": "j6_tool_roll",
+          "pose": "tilted",
+          "rating_side": "negative",
+          "fixed_torque_nm": -0.03995246058232935,
+          "workpiece_torque_nm_per_m": -111.86688963051355,
+          "output_cap_nm": 5.4,
+          "limiting_criteria": [
+            "blocked_motor_continuous_proxy"
+          ]
+        }
+      ],
+      "constant_overloads": [
+        {
+          "joint": "j3_elbow",
+          "pose": "extended",
+          "rating_side": "positive",
+          "fixed_torque_nm": 70.29486035376877,
+          "workpiece_torque_nm_per_m": 0.0,
+          "output_cap_nm": 70.2,
+          "limiting_criteria": [
+            "blocked_motor_continuous_proxy"
+          ]
+        }
+      ],
+      "missing_ratings": []
+    }
+  },
+  {
+    "bom": "plus",
+    "axis": "y",
+    "fixed_payload_kg": 20.61,
+    "reference_payload_com_m": [
+      0.01,
+      0.061,
+      0.0
+    ],
+    "peak": {
+      "status": "feasible",
+      "minimum_coordinate_m": 0.001526367023857855,
+      "maximum_coordinate_m": 0.06285400901596416,
+      "lower_witnesses": [
+        {
+          "joint": "j4_wrist_roll",
+          "pose": "tilted",
+          "rating_side": "positive",
+          "fixed_torque_nm": 11.891245863923404,
+          "workpiece_torque_nm_per_m": -125.29480847930854,
+          "output_cap_nm": 11.700000000000001,
+          "limiting_criteria": [
+            "blocked_motor_peak"
+          ]
+        }
+      ],
+      "upper_witnesses": [
+        {
+          "joint": "j6_tool_roll",
+          "pose": "tilted",
+          "rating_side": "negative",
+          "fixed_torque_nm": -0.039952460582330415,
+          "workpiece_torque_nm_per_m": -149.71276592758988,
+          "output_cap_nm": 9.45,
+          "limiting_criteria": [
+            "blocked_motor_peak"
+          ]
+        }
+      ],
+      "constant_overloads": [],
+      "missing_ratings": []
+    },
+    "continuous_proxy": {
+      "status": "infeasible",
+      "minimum_coordinate_m": null,
+      "maximum_coordinate_m": null,
+      "lower_witnesses": [
+        {
+          "joint": "j3_elbow",
+          "pose": "primary",
+          "rating_side": "positive",
+          "fixed_torque_nm": 84.77685937042453,
+          "workpiece_torque_nm_per_m": -7.3083948524718,
+          "output_cap_nm": 70.2,
+          "limiting_criteria": [
+            "blocked_motor_continuous_proxy"
+          ]
+        }
+      ],
+      "upper_witnesses": [
+        {
+          "joint": "j3_elbow",
+          "pose": "tilted",
+          "rating_side": "positive",
+          "fixed_torque_nm": 84.86824447783324,
+          "workpiece_torque_nm_per_m": 64.39845144357244,
+          "output_cap_nm": 70.2,
+          "limiting_criteria": [
+            "blocked_motor_continuous_proxy"
+          ]
+        }
+      ],
+      "constant_overloads": [
+        {
+          "joint": "j3_elbow",
+          "pose": "extended",
+          "rating_side": "positive",
+          "fixed_torque_nm": 91.8028994284803,
+          "workpiece_torque_nm_per_m": 0.0,
+          "output_cap_nm": 70.2,
+          "limiting_criteria": [
+            "blocked_motor_continuous_proxy"
+          ]
+        },
+        {
+          "joint": "j3_elbow",
+          "pose": "folded",
+          "rating_side": "positive",
+          "fixed_torque_nm": 78.64987621955109,
+          "workpiece_torque_nm_per_m": 0.0,
+          "output_cap_nm": 70.2,
+          "limiting_criteria": [
+            "blocked_motor_continuous_proxy"
+          ]
+        }
+      ],
+      "missing_ratings": []
+    }
+  },
+  {
+    "bom": "plus",
+    "axis": "x",
+    "fixed_payload_kg": 20.61,
+    "reference_payload_com_m": [
+      0.01,
+      0.061,
+      0.0
+    ],
+    "peak": {
+      "status": "feasible",
+      "minimum_coordinate_m": -0.22551584490027263,
+      "maximum_coordinate_m": 0.12004347571749006,
+      "lower_witnesses": [
+        {
+          "joint": "j4_wrist_roll",
+          "pose": "tilted",
+          "rating_side": "negative",
+          "fixed_torque_nm": 3.5710995068298668,
+          "workpiece_torque_nm_per_m": 67.71630398557154,
+          "output_cap_nm": 11.700000000000001,
+          "limiting_criteria": [
+            "blocked_motor_peak"
+          ]
+        }
+      ],
+      "upper_witnesses": [
+        {
+          "joint": "j4_wrist_roll",
+          "pose": "tilted",
+          "rating_side": "positive",
+          "fixed_torque_nm": 3.5710995068298668,
+          "workpiece_torque_nm_per_m": 67.71630398557154,
+          "output_cap_nm": 11.700000000000001,
+          "limiting_criteria": [
+            "blocked_motor_peak"
+          ]
+        }
+      ],
+      "constant_overloads": [],
+      "missing_ratings": []
+    },
+    "continuous_proxy": {
+      "status": "infeasible",
+      "minimum_coordinate_m": null,
+      "maximum_coordinate_m": null,
+      "lower_witnesses": [
+        {
+          "joint": "j4_wrist_roll",
+          "pose": "tilted",
+          "rating_side": "negative",
+          "fixed_torque_nm": 3.5710995068298668,
+          "workpiece_torque_nm_per_m": 67.71630398557154,
+          "output_cap_nm": 6.3,
+          "limiting_criteria": [
+            "blocked_motor_continuous_proxy"
+          ]
+        }
+      ],
+      "upper_witnesses": [
+        {
+          "joint": "j3_elbow",
+          "pose": "extended",
+          "rating_side": "positive",
+          "fixed_torque_nm": 89.7817488634803,
+          "workpiece_torque_nm_per_m": 202.11505649999998,
+          "output_cap_nm": 70.2,
+          "limiting_criteria": [
+            "blocked_motor_continuous_proxy"
+          ]
+        }
+      ],
+      "constant_overloads": [
+        {
+          "joint": "j6_tool_roll",
+          "pose": "primary",
+          "rating_side": "negative",
+          "fixed_torque_nm": -5.665761239774108,
+          "workpiece_torque_nm_per_m": 0.0,
+          "output_cap_nm": 5.4,
+          "limiting_criteria": [
+            "blocked_motor_continuous_proxy"
+          ]
+        },
+        {
+          "joint": "j6_tool_roll",
+          "pose": "tilted",
+          "rating_side": "negative",
+          "fixed_torque_nm": -9.172431182165314,
+          "workpiece_torque_nm_per_m": 0.0,
+          "output_cap_nm": 5.4,
+          "limiting_criteria": [
+            "blocked_motor_continuous_proxy"
+          ]
+        }
+      ],
+      "missing_ratings": []
+    }
+  },
+  {
+    "bom": "plus",
+    "axis": "z",
+    "fixed_payload_kg": 20.61,
+    "reference_payload_com_m": [
+      0.01,
+      0.061,
+      0.0
+    ],
+    "peak": {
+      "status": "feasible",
+      "minimum_coordinate_m": -0.046755546883267454,
+      "maximum_coordinate_m": 0.0020575717353252527,
+      "lower_witnesses": [
+        {
+          "joint": "j6_tool_roll",
+          "pose": "extended",
+          "rating_side": "positive",
+          "fixed_torque_nm": 0.0,
+          "workpiece_torque_nm_per_m": -202.11505649999998,
+          "output_cap_nm": 9.45,
+          "limiting_criteria": [
+            "blocked_motor_peak"
+          ]
+        },
+        {
+          "joint": "j6_tool_roll",
+          "pose": "folded",
+          "rating_side": "positive",
+          "fixed_torque_nm": 0.0,
+          "workpiece_torque_nm_per_m": -202.11505649999998,
+          "output_cap_nm": 9.45,
+          "limiting_criteria": [
+            "blocked_motor_peak"
+          ]
+        }
+      ],
+      "upper_witnesses": [
+        {
+          "joint": "j6_tool_roll",
+          "pose": "tilted",
+          "rating_side": "negative",
+          "fixed_torque_nm": -9.172431182165314,
+          "workpiece_torque_nm_per_m": -134.90116192270162,
+          "output_cap_nm": 9.45,
+          "limiting_criteria": [
+            "blocked_motor_peak"
+          ]
+        }
+      ],
+      "constant_overloads": [],
+      "missing_ratings": []
+    },
+    "continuous_proxy": {
+      "status": "infeasible",
+      "minimum_coordinate_m": null,
+      "maximum_coordinate_m": null,
+      "lower_witnesses": [
+        {
+          "joint": "j3_elbow",
+          "pose": "primary",
+          "rating_side": "positive",
+          "fixed_torque_nm": 84.33104728442376,
+          "workpiece_torque_nm_per_m": -17.890141460262512,
+          "output_cap_nm": 70.2,
+          "limiting_criteria": [
+            "blocked_motor_continuous_proxy"
+          ]
+        }
+      ],
+      "upper_witnesses": [
+        {
+          "joint": "j3_elbow",
+          "pose": "tilted",
+          "rating_side": "positive",
+          "fixed_torque_nm": 88.79655001589116,
+          "workpiece_torque_nm_per_m": 38.68170284306877,
+          "output_cap_nm": 70.2,
+          "limiting_criteria": [
+            "blocked_motor_continuous_proxy"
+          ]
+        }
+      ],
+      "constant_overloads": [
+        {
+          "joint": "j3_elbow",
+          "pose": "extended",
+          "rating_side": "positive",
+          "fixed_torque_nm": 91.8028994284803,
+          "workpiece_torque_nm_per_m": 0.0,
+          "output_cap_nm": 70.2,
+          "limiting_criteria": [
+            "blocked_motor_continuous_proxy"
+          ]
+        },
+        {
+          "joint": "j3_elbow",
+          "pose": "folded",
+          "rating_side": "positive",
+          "fixed_torque_nm": 78.64987621955109,
+          "workpiece_torque_nm_per_m": 0.0,
+          "output_cap_nm": 70.2,
+          "limiting_criteria": [
+            "blocked_motor_continuous_proxy"
+          ]
+        }
+      ],
+      "missing_ratings": []
+    }
+  }
+]

@@ -144,3 +144,46 @@ def test_static_payload_boundary_replays_forward_at_same_center_for_both_ratings
     missing=run(0,True)["payload_capacity"]
     assert missing["peak"]["status"]=="feasible" and missing["continuous_proxy"]["status"]=="unassessed"
     assert missing["continuous_proxy"]["per_joint"][names[1]]["status"]=="feasible"
+
+
+def test_absolute_payload_coordinate_boundaries_replay_and_zero_mass_is_unbounded():
+    rows,masses,names=study_inputs()
+    for row in rows:
+        row.update(ratio=10.,blocked_output_transfer_factor=.5,motor_torque_rating_nm=1000.,
+                   output_torque_rating_nm=1000.,motor_continuous_torque_nm=200.)
+    # Extended roll axis points along x. A z offset produces -m*g*z,
+    # while the arm and centered loads have no roll moment.
+    j=names[-1]
+    rows[-1].update(output_torque_rating_nm=9.80665,motor_continuous_torque_nm=.980665)
+    poses={"extended":[0.]*6}
+    load=dict(tool_mass_kg=0.,tool_com_m=[0.,0.,0.],payload_kg=2.,payload_com_m=[.05,.01,0.])
+    def compute(c,axis=None,mass=2.):
+        return drive_mount_gravity(rows,masses,poses,static_loads=dict(load,payload_kg=mass,payload_com_m=[.05,.01,c]),
+                                  size_payload_com_axis=axis)["static_holding"]
+    report=compute(0.,"z")["payload_com_capacity"]
+    for mode,maximum,check in (("peak",.5,"all_peak_checks_pass"),("continuous_proxy",.25,"all_continuous_proxy_checks_pass")):
+        r=report[mode]
+        assert r["minimum_coordinate_m"]==pytest.approx(-maximum) and r["maximum_coordinate_m"]==pytest.approx(maximum)
+        assert r["upper_witnesses"][0]["joint"]==j
+        for k,direction in (("minimum_coordinate_m",-math.inf),("maximum_coordinate_m",math.inf)):
+            endpoint=r[k]
+            assert compute(endpoint)[check]
+            assert not compute(math.nextafter(endpoint,direction))[check]
+    zero=compute(0.,"z",0.)["payload_com_capacity"]["peak"]
+    assert zero["status"]=="feasible" and zero["minimum_coordinate_m"] is None and zero["maximum_coordinate_m"] is None
+    rows[-1]["motor_continuous_torque_nm"]=None
+    assert compute(0.,"z")["payload_com_capacity"]["continuous_proxy"]["status"]=="unassessed"
+
+
+def test_zero_slope_cannot_repair_overload_along_tool_roll_axis():
+    rows,masses,names=study_inputs()
+    for row in rows:
+        row.update(ratio=2.,blocked_output_transfer_factor=1.,motor_torque_rating_nm=1000.,
+                   output_torque_rating_nm=1000.,motor_continuous_torque_nm=1000.)
+    rows[-1]["output_torque_rating_nm"]=.1
+    load=dict(tool_mass_kg=0.,tool_com_m=[0,0,0],payload_kg=1.,payload_com_m=[0,0,.1])
+    poses={"extended":[0.]*6}
+    r=drive_mount_gravity(rows,masses,poses,static_loads=load,size_payload_com_axis="x")["static_holding"]["payload_com_capacity"]
+    assert r["peak"]["status"]=="infeasible" and r["peak"]["constant_overloads"][0]["joint"]==names[-1]
+    with pytest.raises(ValueError,match="one axis"):
+        drive_mount_gravity(rows,masses,poses,static_loads=load,size_payload_com_axis="xyz")

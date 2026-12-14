@@ -69,28 +69,29 @@ def _drive_identity(name):
     return name
 
 
-def _payload_range(constraints):
+def _payload_range(constraints,*,coordinate=False):
+    unit = "coordinate_m" if coordinate else "payload_kg"
+    slope_key = "workpiece_torque_nm_per_m" if coordinate else "workpiece_torque_nm_per_kg"
     known = [(key,row) for key,row in constraints.items() if row[2] is not None]
     missing = [dict(joint=joint,pose=pose) for (joint,pose),row in constraints.items() if row[2] is None]
     names = [key for key,_ in known]
     result = _rated_interval(names,[r[0] for _,r in known],[r[1] for _,r in known],
-                             [r[2] for _,r in known],"payload_kg",nonnegative=True)
+                             [r[2] for _,r in known],unit,nonnegative=not coordinate)
     def witness(key,edge):
         bias,slope,cap,criteria = constraints[key]
         sign = (1 if bias>0 else -1) if not slope else (1 if (slope>0)==(edge=="upper") else -1)
         return dict(joint=key[0],pose=key[1],rating_side="positive" if sign>0 else "negative",
-                    fixed_torque_nm=float(bias),workpiece_torque_nm_per_kg=float(slope),output_cap_nm=float(cap),
+                    fixed_torque_nm=float(bias),**{slope_key:float(slope)},output_cap_nm=float(cap),
                     limiting_criteria=criteria)
     return dict(status="unassessed" if missing else ("feasible" if result["feasible"] else "infeasible"),
-                minimum_payload_kg=None if missing else result["minimum_payload_kg"],
-                maximum_payload_kg=None if missing else result["maximum_payload_kg"],
+                **{side+unit:None if missing else result[side+unit] for side in ("minimum_","maximum_")},
                 lower_witnesses=[witness(k,"lower") for k in result["lower_limiting_joints"]],
                 upper_witnesses=[witness(k,"upper") for k in result["upper_limiting_joints"]],
                 constant_overloads=[witness(k,None) for k in result["constant_overloads"]],
                 missing_ratings=missing)
 
 
-def _holding_assessment(arm,rows,cases,load,size_payload):
+def _holding_assessment(arm,rows,cases,load,size_payload,com_axis):
     density = get_material(arm.material_id).density_kg_m3
     g = gravity_vector()
     names = [j.name for j in arm.actuated_joints()]
@@ -118,23 +119,28 @@ def _holding_assessment(arm,rows,cases,load,size_payload):
         caps[axis] = (rating("output_torque_rating_nm"),rating("motor_torque_rating_nm")*scale,continuous,scale)
     poses,all_rows = {},[]
     capacity_rows = {"peak":{},"continuous_proxy":{}}
+    coordinate_rows = {"peak":{},"continuous_proxy":{}}
     for label,increment in cases.items():
         q = increment["joint_angles_rad"]
-        tool = forward_kinematics(arm,q).tool
+        fk = forward_kinematics(arm,q)
+        tool = fk.tool
         components = dict(link_self_weight_nm=joint_torques(arm,q,density),
                           drive_housing_nm=[increment["holding_increment_nm"][j] for j in names])
-        for key,mass,center in (("tool_nm","tool_mass_kg","tool_com_m"),("workpiece_nm","payload_kg","payload_com_m")):
-            point = transform_point(tool,load[center])
-            unit_torque = -position_jacobian(arm,q,point_world=point).T@g
-            components[key] = unit_torque*load[mass]
-            if key=="workpiece_nm":
-                payload_slope = unit_torque
+        tool_point = transform_point(tool,load["tool_com_m"])
+        components["tool_nm"] = (-position_jacobian(arm,q,point_world=tool_point).T@g)*load["tool_mass_kg"]
+        origin_torque = -position_jacobian(arm,q,point_world=tool[:3,3]).T@g
+        com = list(map(Fraction,load["payload_com_m"]))
+        mass = Fraction(load["payload_kg"])
         joints = {}
         for i,axis in enumerate(names):
             contributions = {key:float(vector[i]) for key,vector in components.items()}
-            bias = sum(Fraction(v) for k,v in contributions.items() if k!="workpiece_nm")
-            slope = Fraction(float(payload_slope[i]))
-            exact = bias+slope*Fraction(load["payload_kg"])
+            bias = sum(map(Fraction,contributions.values()))
+            # Translating the point along a tool basis vector changes its
+            # linear Jacobian column by joint_axis_world × tool_direction.
+            derivatives = [Fraction(float(-np.cross(fk.joint_axes[axis],direction)@g)) for direction in tool[:3,:3].T]
+            slope = Fraction(float(origin_torque[i]))+sum(c*d for c,d in zip(com,derivatives))
+            contributions["workpiece_nm"] = float(mass*slope)
+            exact = bias+slope*mass
             signed,required = float(exact),abs(exact)
             gearbox,motor,continuous,scale = caps[axis]
             limit = min(gearbox,motor)
@@ -144,6 +150,13 @@ def _holding_assessment(arm,rows,cases,load,size_payload):
             if size_payload:
                 capacity_rows["peak"][axis,label] = (bias,slope,limit,criteria)
                 capacity_rows["continuous_proxy"][axis,label] = (bias,slope,
+                        min(gearbox,continuous) if continuous is not None else None,continuous_criteria)
+            if com_axis is not None:
+                col = "xyz".index(com_axis)
+                derivative = derivatives[col]*mass
+                origin = exact-com[col]*derivative
+                coordinate_rows["peak"][axis,label] = (origin,derivative,limit,criteria)
+                coordinate_rows["continuous_proxy"][axis,label] = (origin,derivative,
                         min(gearbox,continuous) if continuous is not None else None,continuous_criteria)
             row = dict(joint=axis,pose=label,components_nm=contributions,signed_holding_nm=signed,
                        signed_motor_holding_nm=float(Fraction(signed)/scale),gearbox_output_rating_nm=float(gearbox),
@@ -164,17 +177,26 @@ def _holding_assessment(arm,rows,cases,load,size_payload):
                 all_peak_checks_pass=all(r["passes"] for r in all_rows),highest_peak_utilization=worst,
                 least_peak_output_headroom=least,all_continuous_proxy_checks_pass=proxy,
                 least_continuous_proxy_headroom=min(known,key=lambda r:r["continuous_output_headroom_nm"],default=None))
+    studies = []
     if size_payload:
-        result["payload_capacity"] = {}
-        for mode,constraints in capacity_rows.items():
-            intersection = _payload_range(constraints)
-            intersection["per_joint"] = {axis:_payload_range({k:v for k,v in constraints.items() if k[0]==axis}) for axis in names}
-            result["payload_capacity"][mode] = intersection
+        studies.append(("payload_capacity",capacity_rows,False))
+    if com_axis is not None:
+        studies.append(("payload_com_capacity",coordinate_rows,True))
+    for field,modes,coordinate in studies:
+        study = dict(axis=com_axis,fixed_payload_kg=load["payload_kg"],reference_payload_com_m=load["payload_com_m"]) if coordinate else {}
+        for mode,constraints in modes.items():
+            intersection = _payload_range(constraints,coordinate=coordinate)
+            intersection["per_joint"] = {axis:_payload_range({k:v for k,v in constraints.items() if k[0]==axis},
+                                                             coordinate=coordinate) for axis in names}
+            study[mode] = intersection
+        result[field] = study
     return result
 
 
 
-def drive_mount_gravity(bom_rows,masses,poses,*,static_loads=None,size_static_payload=False):
+def drive_mount_gravity(bom_rows,masses,poses,*,static_loads=None,size_static_payload=False,size_payload_com_axis=None):
+    if size_payload_com_axis is not None and (size_payload_com_axis not in ("x","y","z") or static_loads is None):
+        raise ValueError("Payload CoM sizing requires static loads and one axis x, y or z")
     if size_static_payload and static_loads is None:
         raise ValueError("Static payload sizing requires explicit static loads")
     if static_loads is not None and not isinstance(static_loads,dict):
@@ -230,7 +252,7 @@ def drive_mount_gravity(bom_rows,masses,poses,*,static_loads=None,size_static_pa
                 moving_drive_mass_kg=sum(m["mass_kg"] for m in mounts.values() if m["parent_link"] is not None),
                 poses=cases,peak_by_joint=peaks)
     if static_loads is not None:
-        result["static_holding"] = _holding_assessment(arm,bom_rows,cases,static_loads,size_static_payload)
+        result["static_holding"] = _holding_assessment(arm,bom_rows,cases,static_loads,size_static_payload,size_payload_com_axis)
     return result
 
 
@@ -241,11 +263,12 @@ def main(argv=None):
     parser.add_argument("poses",type=Path)
     parser.add_argument("--static-loads",type=Path,help="Matched-pose arm, housing, tool and workpiece gravity assessment")
     parser.add_argument("--size-static-payload",action="store_true",help="Solve the sampled holding payload range at the same workpiece center")
+    parser.add_argument("--size-payload-com-axis",choices=("x","y","z"),help="Solve the absolute workpiece center coordinate at fixed mass")
     args = parser.parse_args(argv)
     try:
         masses = json.loads(args.masses.read_text(encoding="utf-8"),object_pairs_hook=_unique_names)
         load = json.loads(args.static_loads.read_text(encoding="utf-8"),object_pairs_hook=_unique_names) if args.static_loads else None
-        result = drive_mount_gravity(read_bom(args.bom),masses,load_waypoints(args.poses),static_loads=load,size_static_payload=args.size_static_payload)
+        result = drive_mount_gravity(read_bom(args.bom),masses,load_waypoints(args.poses),static_loads=load,size_static_payload=args.size_static_payload,size_payload_com_axis=args.size_payload_com_axis)
         print(json.dumps(result,indent=2,allow_nan=False))
     except (OSError,KeyError,TypeError,ValueError,OverflowError) as exc:
         parser.error(str(exc))
