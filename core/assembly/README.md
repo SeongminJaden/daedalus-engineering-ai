@@ -5443,3 +5443,23 @@ the fixed tool center. Mass ranges must remain nonnegative. The
 `workpiece_mass_tolerance` record gives lower and upper shortfalls against
 the combined holding, TCP and stress interval. Other configured selection
 criteria still apply.
+
+#### Locate the structural shortfall over the requested mass range
+
+Use `workpiece_mass_tolerance.worst_structure` on the preceding 20 ±0.6 kg
+run. It reports separate governing configurations for the TCP displacement
+magnitude and the maximum absolute signed forearm root corner stress.
+For the 75 × 44 mm section both occur at the 3.4 mm wall, +51 mm tool
+center and 20.6 kg workpiece, but at different poses:
+
+| Metric | Peak | Headroom | Witness |
+| --- | ---: | ---: | --- |
+| Working-point displacement | 371.232759 µm | −1.232759 µm | Extended |
+| Forearm root normal stress | +6.971452 MPa | +0.028548 MPa | Primary, +y,+z corner in tension |
+
+At each pose and stock the static displacement vector and signed corner
+stresses are affine in workpiece mass and tool center X for a fixed tool
+mass. Their magnitudes attain a maximum at a rectangle corner. The report
+uses the existing zero-workpiece and unit-workpiece beam responses and
+checks both mass and X endpoints. A larger output torque rating alone
+cannot remove the 1.233 µm TCP excess.

@@ -12,7 +12,7 @@ from core.assembly import (forward_kinematics, geometric_jacobian, gravity_vecto
 from core.assembly.payload import _rated_interval
 from core.materials import get_material
 from .arm import Section, build_arm, starting_sections, stretched_pose
-from .payload_bending import (_tcp_bending_check, structural_tool_x_interval, intersect_tool_holding, tcp_and_forearm_tool_mass_interval, tcp_tool_mass_interval, forearm_stress_check, beam_response, combined_payload_interval, root_stress_payload_interval, single_joint_intervals,
+from .payload_bending import (workpiece_structural_peaks, _tcp_bending_check, structural_tool_x_interval, intersect_tool_holding, tcp_and_forearm_tool_mass_interval, tcp_tool_mass_interval, forearm_stress_check, beam_response, combined_payload_interval, root_stress_payload_interval, single_joint_intervals,
                               stiffness_scale_interval, torsional_shear_payload_interval, von_mises_payload_interval)
 from .spec import SPEC
 
@@ -558,7 +558,9 @@ def screen(limits_nm, target_kg=SPEC.payload_kg, margin=SPEC.torque_margin, *,
                                  root_corners=True,include_link_weight=False)
             tcp_span = tcp_tool_mass_interval(baseline["tool_bending"]["poses"],unit["tool_bending"]["poses"],tcp[:3],float(tcp[3]))
             structure = tcp_and_forearm_tool_mass_interval(tcp_span,baseline,unit,forearm_stress_limit_pa)
-            return holding, intersect_tool_holding(structure,holding)
+            peaks = (workpiece_structural_peaks(baseline,unit,requested_mass,tcp,forearm_stress_limit_pa)
+                     if workpiece_mass_tolerance_kg is not None else {})
+            return holding, intersect_tool_holding(structure,holding), peaks
 
         options = [_assess_wall_endpoints(partial(assess_wall,height,width),wall,deviations)
                    for height,width in profiles for wall in sorted(forearm_walls_m)]
@@ -581,11 +583,16 @@ def screen(limits_nm, target_kg=SPEC.payload_kg, margin=SPEC.torque_margin, *,
                         lower_shortfall_m=low_deficit, upper_shortfall_m=high_deficit,
                         fixed_x_checks_pass=row["eligible"])
                 joint_ratings = {}
+                worst_structure = {}
                 workpiece_cases, combined_cases = [], []
                 for label,case in {"nominal":row, **row.get("endpoints",{})}.items():
                     for x in sorted({lo,hi}):
-                        envelope, combined = workpiece_at(row["outer_height_m"],row["outer_width_m"],case["wall_m"],x)
+                        envelope, combined, peaks = workpiece_at(row["outer_height_m"],row["outer_width_m"],case["wall_m"],x)
                         location = dict(stock=label,wall_m=case["wall_m"],tool_x_m=x)
+                        for metric, load in peaks.items():
+                            field = "peak_m" if metric == "tcp_bending" else "peak_pa"
+                            if metric not in worst_structure or load[field] > worst_structure[metric][field]:
+                                worst_structure[metric] = dict(**location, **load)
                         workpiece_cases.append((location,envelope))
                         combined_cases.append((location,combined))
                         for req in envelope.joint_requirements:
@@ -607,7 +614,7 @@ def screen(limits_nm, target_kg=SPEC.payload_kg, margin=SPEC.torque_margin, *,
                         high_deficit = 0. if ceiling is None else max(0.,upper-ceiling)
                     covered = low_deficit == 0. and high_deficit == 0.
                     row["workpiece_mass_tolerance"] = dict(minimum_kg=lower, maximum_kg=upper, passes=covered,
-                            lower_shortfall_kg=low_deficit, upper_shortfall_kg=high_deficit)
+                            lower_shortfall_kg=low_deficit, upper_shortfall_kg=high_deficit, worst_structure=worst_structure)
                     row["eligible"] = row["eligible"] and covered
             row["extra_mass_vs_lightest_catalog_kg"] = row["forearm_mass_kg"] - lightest
         chosen = min((row for row in options if row["eligible"]), key=lambda row:row["forearm_mass_kg"], default=None)

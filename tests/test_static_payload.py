@@ -861,3 +861,26 @@ def test_workpiece_mass_tolerance_reselects_and_rejects_failed_export(tmp_path):
     assert not (tmp_path/"failed").exists()
     with pytest.raises(ValueError,match="half-width"):
         catalog(21.)
+
+
+def test_required_mass_rectangle_has_independent_pose_and_corner_witnesses():
+    from projects.manipulator.arm import Section
+    from projects.manipulator.payload import screen
+    limits = [10,160,130,15,66,15]
+    kwargs = dict(tool_mass_kg=.5,payload_com_m=[.08,.04,.02],waypoints={"primary":[0,.5,-1,.2,.5,.3],
+                  "extended":[0]*6,"folded":[0,.7,-1.4,0,.7,0]},interior_samples=3,
+                  tcp_bending_limit=[.1,0,0,.00037],forearm_stress_limit_pa=7e6)
+    option = screen(limits,20.,1.1,tool_com_m=[.05,0,0],forearm_walls_m=[.0035],forearm_profiles_m=[(.075,.044)],
+                    forearm_wall_deviations_m=[(.0035,-.0001,.0001)],tool_com_x_tolerance_m=.001,
+                    workpiece_mass_tolerance_kg=.6,**kwargs)["static_forearm_gauge_selection"]["options"][0]
+    worst = option["workpiece_mass_tolerance"]["worst_structure"]
+    tcp, stress = worst["tcp_bending"],worst["forearm_root_normal_stress"]
+    assert tcp["headroom_m"] == pytest.approx(-1.232759026e-6)
+    assert stress["headroom_pa"] == pytest.approx(28548.20231)
+    assert (tcp["pose"],stress["pose"],stress["corner"]) == ("extended","primary","+y,+z")
+    for metric,row in worst.items():
+        assert (row["stock"],row["workpiece_kg"]) == ("minimum",20.6)
+        direct = screen(limits,row["workpiece_kg"],1.1,tool_com_m=[row["tool_x_m"],0,0],
+                        section_overrides={"forearm":Section(.075,.044,row["wall_m"])},**kwargs)["candidate"]
+        key = "peak_m" if metric == "tcp_bending" else "peak_pa"
+        assert direct[metric][key] == pytest.approx(row[key],rel=1e-12)

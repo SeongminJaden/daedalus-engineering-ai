@@ -48,6 +48,30 @@ def tcp_tool_mass_interval(unloaded, unit_tool, tcp_m, limit_m):
                 upper_poses=[pose for pose,bounds in valid.items() if not empty and math.isfinite(high) and bounds[1] == high])
 
 
+def workpiece_structural_peaks(baseline, unit, masses, tcp, stress_limit):
+    """Evaluate existing unit-load responses at the requested workpiece mass extremes."""
+    tcp_peak = stress_peak = None
+    for pose,row in baseline["tool_bending"]["poses"].items():
+        def point(sample):
+            return np.asarray(sample["displacement_tool_m"]) + np.cross(sample["rotation_tool_rad"],tcp[:3])
+        offset = point(row)
+        slope = point(unit["tool_bending"]["poses"][pose])
+        corners = baseline["root_corner_stresses_pa"][pose]["forearm"]
+        rates = unit["root_corner_stresses_pa"][pose]["forearm"]
+        for mass in sorted(set(masses)):
+            displacement = offset + mass*slope
+            magnitude = math.hypot(*displacement)
+            if tcp_peak is None or magnitude > tcp_peak["peak_m"]:
+                tcp_peak = dict(peak_m=magnitude, vector_tool_m=displacement.tolist(), limit_m=float(tcp[3]),
+                                headroom_m=float(tcp[3])-magnitude, pose=pose, workpiece_kg=mass)
+            for corner,bias in corners.items():
+                value = bias + mass*rates[corner]
+                if stress_peak is None or abs(value) > stress_peak["peak_pa"]:
+                    stress_peak = dict(peak_pa=abs(value),signed_pa=value,limit_pa=stress_limit,
+                                       headroom_pa=stress_limit-abs(value),pose=pose,corner=corner,workpiece_kg=mass)
+    return dict(tcp_bending=tcp_peak, forearm_root_normal_stress=stress_peak)
+
+
 def forearm_stress_check(response, limit_pa):
     forearm = response["beam_peaks"]["forearm"]
     stress = forearm["root_normal_stress_pa"]

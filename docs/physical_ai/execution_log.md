@@ -8468,3 +8468,30 @@ allowance. The wider 20 ±0.6 kg specification blocked export.
 
 The WEB dashboard showed 13 New reports without replies and 43 credits.
 No new job was submitted.
+
+### Equal-mass forearm comparison
+
+On 2026-12-14 the 76 × 43 mm profile admitted 19.4 through 20.6 kg
+without changing the nominal mass of the 75 × 44 mm forearm. The
+combined upper bound increased from 20.528906 to 20.680202 kg.
+At 20.6 kg and +51 mm tool center the thin wall reached 368.619 µm
+and 6.955915 MPa. The thick wall required a 158.401494 N·m shoulder
+rating with the 1.1 multiplier. The minimum nominal clearance margin
+was 0.632337 mm over the applicable pose requirement.
+
+Use the [nine-pose loaded arm](../../core/assembly/README.md#include-the-probes-own-weight-in-the-static-check)
+waypoint file and run the following static comparison with the CAD kernel.
+
+```sh
+python -m projects.manipulator.payload --target-kg 20 --payload-com-m .08 .04 .02 \
+  --workpiece-mass-tolerance-kg .6 --tool-mass-kg .5 --tool-com-m .05 0 0 \
+  --tool-com-x-tolerance-m .001 --tcp-bending-limit .1 0 0 .00037 \
+  --forearm-stress-limit-pa 7000000 --limits-nm 10 160 130 15 66 15 --margin 1.1 \
+  --waypoints static-poses.json --interior-samples 3 --forearm-walls-m .0035 \
+  --forearm-wall-deviation-m .0035 -.0001 .0001 --forearm-profile-m .075 .044 \
+  --forearm-profile-m .076 .043 --min-forearm-gap-m .065 --pose-forearm-gap extended .079
+```
+
+These are static calculations at three wall thicknesses and nine poses.
+Clearance uses rigid nonadjacent forearm stock. The WEB dashboard listed
+13 New reports with no replies and 43 credits. No job was submitted.

@@ -102,6 +102,13 @@ of clearance to nonadjacent link stock. Fixtures and joint hardware were
 outside the STEP model. [Sampled clearance comparison](core/assembly/README.md#compare-sampled-stock-clearance-for-the-selected-outer-profile).
 [Compare the three stock profiles](core/assembly/README.md#compare-tube-profiles-at-the-same-wall-tolerance).
 
+**Equal-mass profile comparison.** At a 160 N·m shoulder rating, moving
+1 mm from width to height (75 × 44 to 76 × 43 mm) kept the nominal
+forearm mass at 346.357 g. Under a 20.6 kg workpiece and a 0.5 kg tool
+centered at +51 mm, the 3.4 mm wall gave 371.233 and 368.619 µm of
+peak working-point displacement, respectively. Only the latter met the
+370 µm allowance. [Reproduce the load and clearance checks](docs/physical_ai/execution_log.md#equal-mass-forearm-comparison).
+
 [Project website](https://SeongminJaden.github.io/daedalus-engineering-ai/) · [한국어 소개](KR.md) · [Physical AI development plan](docs/physical_ai/README.md)
 
 ---
