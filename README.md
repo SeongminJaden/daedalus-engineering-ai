@@ -116,11 +116,11 @@ elbow acceleration. With a 1.1 multiplier and 160 N·m shoulder rating,
 the positive acceleration limit at this pose is 0.20552 rad/s².
 [Load case and numerical cross-check](docs/physical_ai/execution_log.md#elbow-startup-with-two-offset-masses).
 
-**Elbow drive selection.** Of the 21 integer reductions from 40:1 through
-60:1, seven met the illustrative shaft curve and all six output ratings.
-The 51:1 reduction retained the largest minimum shaft torque margin,
-0.1173 N·m. Its limiting case was backdriving at −102 rad/s with the
-arm extended. [Ratio sweep and assumptions](docs/physical_ai/execution_log.md#elbow-reduction-sweep).
+**Elbow drive selection.** Across nine poses and 21 reduction ratios,
+51:1 had the largest minimum torque margin with equal driving and braking
+limits. Reducing available braking torque by 5% shifted the maximum to
+50:1 and narrowed the feasible set from seven ratios to three.
+[Model assumptions and sensitivity](docs/physical_ai/execution_log.md#elbow-braking-sensitivity).
 
 [Project website](https://SeongminJaden.github.io/daedalus-engineering-ai/) · [한국어 소개](KR.md) · [Physical AI development plan](docs/physical_ai/README.md)
 

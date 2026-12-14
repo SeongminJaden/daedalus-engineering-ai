@@ -5668,3 +5668,29 @@ its specified joint output rating. The report identifies the failing
 joint in `joints_requiring_upgrade` and preserves the shaft-only
 `ratios_within_curve` list. These comparisons apply to the supplied
 ratios and the illustrative torque envelope.
+
+#### Apply separate available torque in braking
+
+Keep the preceding 40 through 60 integer ratios and the primary motor
+curve. For an illustrative 5% reduction in braking torque append:
+
+```sh
+--shaft-braking-curve-point 0 3.325 --shaft-braking-curve-point 50 3.04 \
+  --shaft-braking-curve-point 100 2.28 --shaft-braking-curve-point 120 1.71
+```
+
+The eligible ratios and minimum shaft torque headroom become 50:1
+(+0.017263 N·m), 49:1 (+0.005929 N·m) and 51:1 (+0.000273 N·m).
+At 50:1, full extension and +4 rad/s², the shaft turns at −100 rad/s
+and produces +2.057034 N·m. Applying the reserve gives 2.262737 N·m
+required against 2.28 N·m available from the braking curve.
+
+Negative shaft power selects the braking curve using total signed
+motor torque, including rotor acceleration. Transmission transfer mode
+still follows the output load, so the two modes may differ. Standstill
+uses the primary curve's zero-speed rating. Each moving direction uses
+its own sign of power and the active curve's speed domain. Both curves
+are nonincreasing piecewise linear envelopes; the solver checks
+acceleration endpoints on both sides of any net-power reversal since
+shaft torque is monotone in acceleration. Neither curve is extrapolated.
+With no separate braking curve the primary curve supplies both ratings.

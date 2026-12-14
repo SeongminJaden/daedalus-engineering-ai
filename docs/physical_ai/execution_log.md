@@ -8648,3 +8648,29 @@ It makes no assumption about commercial availability or thermal duty.
 
 The refreshed WEB dashboard showed 13 New reports without replies and
 43 credits. No new optimization was submitted.
+
+### Elbow braking sensitivity
+
+On 2026-12-14 we held the nine poses, load, reserve and transmission
+factors fixed and scaled only the available torque at negative motor
+power. The motor torque includes rotor inertia. At standstill the
+model uses the primary curve. The [example](../../core/assembly/README.md#apply-separate-available-torque-in-braking)
+specifies both curves.
+
+| Reduction | Minimum spare at 5% derating (N·m) | At 5.02% (N·m) |
+| --- | ---: | ---: |
+| 49:1 | +0.005929 | +0.005443 |
+| 50:1 | +0.017263 | +0.016783 |
+| 51:1 | +0.000273 | −0.000195 |
+
+For each ratio N, we independently interpolated the primary curve at
+N rad/s and the scaled braking curve at 2N rad/s. Using the extended
+elbow torque T = 122.31460938 N·m, the corresponding demands including
+reserve were 1.1 × (T / (0.9 N) + 0.002 N) and 1.1 × (0.8 T / N + 0.002 N).
+The smaller margin matched the model for all 21 ratios in both runs.
+The change of sign at 51:1 makes its result sensitive to the assumed
+braking limit. Hardware selection requires measured or rated braking
+curves and a duty cycle.
+
+The refreshed WEB dashboard still showed all 13 reports as New with
+no replies and 43 credits. No duplicate runs were submitted.

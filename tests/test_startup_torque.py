@@ -952,3 +952,39 @@ def test_shaft_curve_combination_ranking_separates_output_and_drive_failures():
     no_curve_match = choices(69,[40,60])["combined_selection"]
     assert no_curve_match["all_joint_outputs_pass"] and not no_curve_match["passes"]
     assert no_curve_match["highest_headroom_ratios"] == []
+
+
+def test_motor_braking_curve_uses_net_shaft_power_and_own_domain():
+    import numpy as np
+    from fractions import Fraction as F
+    from projects.manipulator.startup_torque import _common_motor_peaks
+    rows=[("p","elbow",F(1),F(0),F(0),F(10))]
+    primary=np.array([(0.,4.),(4.,3.)])
+    brake=np.array([(0.,.2),(1.,.15)])
+    def check(speed,alpha):
+        result=_common_motor_peaks(rows,"elbow",speed,alpha,[2.],1.,0.,(.8,.5,.8),primary,brake)
+        return result["candidates"][0]["shaft_curve_check"]
+    # Positive load torque drives the transmission. Rotor deceleration reverses net motor torque.
+    rotor_brakes=check((.5,.5),(-1.,1.))
+    assert rotor_brakes["transfer_mode"] == "motoring" and rotor_brakes["rating_curve"] == "braking"
+    assert rotor_brakes["motor_nm"] < 0 and not rotor_brakes["passes"]
+    beyond=check((.5,1.),(-1.,-1.))
+    assert beyond["status"]=="outside_speed_range" and beyond["available_nm"] is None
+    # Braking curve has a smaller speed domain, which does not constrain positive motor power.
+    assert check((1.,1.),(1.,1.))["passes"]
+    stationary=check((0.,0.),(0.,0.))
+    assert stationary["motor_power_mode"]=="stationary" and stationary["rating_curve"]=="primary"
+    assert stationary["passes"]
+
+
+def test_engineering_case_braking_derating_changes_best_ratio():
+    run=startup_torque([0,.5,-1,.2,.5,.3],"j3_elbow",4.,payload_kg=20.6,payload_com_m=(.08,.04,.02),
+        tool_mass_kg=.5,tool_com_m=(.051,0,0),section_overrides={"forearm":Section(.076,.043,.0036)},
+        acceleration_range_rad_s2=(-4,4),speed_range_rad_s=(-2,1),rating_reserve=1/11,
+        limits_nm=[10,190,135,15,69,15],additional_poses={"extended":[0]*6,"folded":[0,.7,-1.4,0,.7,0]},
+        interior_samples=3,motor_ratios=list(range(40,61)),rotor_inertia_kg_m2=.0005,transmission=(.9,.8,.85),
+        shaft_curve=[(0,3.5),(50,3.2),(100,2.4),(120,1.8)],shaft_braking_curve=[(0,3.325),(50,3.04),(100,2.28),(120,1.71)])
+    motor=run["candidate"]["common_motion_motor_sizing"]
+    assert motor["ratios_within_curve"] == [49,50,51]
+    assert motor["combined_selection"]["highest_headroom_ratios"] == [50]
+    assert motor["combined_selection"]["ranked_eligible"][0]["worst_torque_headroom_nm"] == pytest.approx(.017262875)
