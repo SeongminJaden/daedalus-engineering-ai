@@ -417,11 +417,63 @@ def _common_plate_translation(plate_holes,positions,pe,fe,bounds,rp,rf):
                 minimum_offset_margin_m=min(row["offset_margin_m"] for row in rows))
 
 
-def _fastener_fit(plate_holes, spec):
+def _head_envelope(block,holes,spec,errors,shank,plate):
+    fields = {"max_head_diameter_m","plate_max_diameter_m","min_shank_diameter_m"}
+    if (not block or not isinstance(spec,dict) or set(spec)!=fields
+            or any(type(v) not in (int,float) or not math.isfinite(v) or v<=0 for v in spec.values())):
+        raise ValueError("Head envelope requires fixture block and positive head, maximum bore and minimum shank diameters")
+    head,maximum,minimum = [Fraction(str(spec[k])) for k in ("max_head_diameter_m","plate_max_diameter_m","min_shank_diameter_m")]
+    if minimum>shank or maximum<plate or any(maximum<Fraction(str(h["diameter_m"])) for h in holes):
+        raise ValueError("Head envelope diameter extrema conflict with specified shank or plate bores")
+    if minimum>maximum:
+        raise ValueError("Minimum shank exceeds maximum plate bore")
+    radial_float = (maximum-minimum)/2
+    half = [Fraction(str(v))/2 for v in block["dimensions_m"][1:]]
+    origin = [Fraction(str(v)) for v in block["center_m"][1:]]
+    centers = [[Fraction(str(v)) for v in hole["center_yz_m"]] for hole in holes]
+    edges = []
+    for i,center in enumerate(centers):
+        for k,axis in enumerate(("y","z")):
+            for sign,label in ((-1,"min"),(1,"max")):
+                witness = center.copy()
+                witness[k] += sign*(errors[k]+radial_float)
+                margin = half[k]-sign*(witness[k]-origin[k])-head/2
+                edges.append(dict(hole_index=i,edge=f"{axis}_{label}",margin_m=float(margin),passes=margin>=0,
+                                  head_center_yz_m=list(map(float,witness))))
+    pairs = []
+    for i,first in enumerate(centers):
+        for j in range(i+1,len(centers)):
+            # First close the axis-aligned center boxes, then bring the shanks
+            # together along the shortest line between the resulting centers.
+            delta = [y-x for x,y in zip(first,centers[j])]
+            move = [(1 if d>=0 else -1)*min(abs(d)/2,t) for d,t in zip(delta,errors)]
+            a = [x+m for x,m in zip(first,move)]
+            b = [x-m for x,m in zip(centers[j],move)]
+            gap = [y-x for x,y in zip(a,b)]
+            squared = sum(v*v for v in gap)
+            distance = math.hypot(*gap)
+            threshold = 2*radial_float+head
+            passes = squared>=threshold**2
+            if squared<=(2*radial_float)**2:
+                margin = -float(head)
+                ca = cb = [float((x+y)/2) for x,y in zip(a,b)]
+            else:
+                margin = float((squared-threshold**2)/(Fraction.from_float(distance)+threshold))
+                offset = [float(v)/distance*float(radial_float) for v in gap]
+                ca = [float(x)+d for x,d in zip(a,offset)]
+                cb = [float(x)-d for x,d in zip(b,offset)]
+            pairs.append(dict(hole_indices=[i,j],margin_m=margin,passes=passes,head_centers_yz_m=[ca,cb]))
+    return dict(inputs=spec,radial_shank_float_m=float(radial_float),edges=edges,pairs=pairs,
+                minimum_edge_margin_m=min(row["margin_m"] for row in edges),
+                minimum_pair_margin_m=min((row["margin_m"] for row in pairs),default=None),
+                passes=all(row["passes"] for row in edges+pairs))
+
+
+def _fastener_fit(plate_holes, spec, *, fixture_block=None):
     """Common perpendicular shank axis in two fixed parallel circular bores."""
     keys = {"shank_diameter_m","plate_min_diameter_m","flange_min_diameter_m",
             "plate_position_tolerance_yz_m","flange_position_tolerance_yz_m","flange_centers_yz_m"}
-    if not isinstance(spec,dict) or not keys<=spec.keys() or spec.keys()-keys-{"flange_rotation_range_rad","plate_translation_bounds_yz_m","fixed_plate_shift_yz_m"}:
+    if not isinstance(spec,dict) or not keys<=spec.keys() or spec.keys()-keys-{"flange_rotation_range_rad","plate_translation_bounds_yz_m","fixed_plate_shift_yz_m","head_envelope"}:
         raise ValueError("Fastener fit requires shank and minimum bore diameters, both position tolerances and ordered flange centers")
     def numeric(v):
         return type(v) in (int,float) and math.isfinite(v)
@@ -514,6 +566,8 @@ def _fastener_fit(plate_holes, spec):
     if correction is not None:
         shifted = evaluate_pattern([Fraction(str(v)) for v in correction])
         result["fixed_plate_correction"] = dict(plate_shift_yz_m=list(correction),**shifted)
+    if "head_envelope" in spec:
+        result["head_envelope"] = _head_envelope(fixture_block,plate_holes,spec["head_envelope"],pe,shank,plate)
     if bounds is not None:
         result["common_plate_translation"] = _common_plate_translation(plate_holes,positions,pe,fe,bounds,rp,rf)
     return result
@@ -806,7 +860,8 @@ def drive_mount_gravity(bom_rows,masses,poses,*,static_loads=None,size_static_pa
             holding["fixture_flange_projection"] = _flange_projection(arm.link("tool_flange").genome.section,holes,hole_position_tolerance_yz_m,hole_diameter_oversize_m,flange_outer_radius_m,flange_inner_radius_m)
         if fastener_fit is not None:
             holding = result["static_holding"]
-            holding["fastener_fit"] = _fastener_fit(holding.get("fixture_block",{}).get("through_holes_x"),fastener_fit)
+            block = holding.get("fixture_block",{})
+            holding["fastener_fit"] = _fastener_fit(block.get("through_holes_x"),fastener_fit,fixture_block=block)
             if check_plate_footprint:
                 holding["fastener_fit"]["plate_footprint"] = _plate_footprint(
                     arm.link("tool_flange").genome.section,holding["fixture_block"],fastener_fit,flange_outer_radius_m)

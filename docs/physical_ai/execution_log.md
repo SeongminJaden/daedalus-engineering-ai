@@ -11642,3 +11642,41 @@ exposed a missed separation at one tick of error. Before relying on
 the short protocol, compare a readout that retains the middle channel
 on these same phase grids. The guide and all 13 New reports were
 checked. No replies, uploads or new reports. Balance remained 43 credits.
+
+### Fastener head clearance after alignment
+
+The corrected 10.2 × 100 × 36 mm plate passes the shank and footprint
+checks, yet an 8 mm circular head can extend beyond the positive Y
+edge. We used the (+0.25, +0.15) mm correction and ±0.4° rotation.
+For the [head envelope](../../core/assembly/README.md#circular-head-clearance-on-the-plate-face)
+we assumed a 3.10 mm maximum bore and a 2.40 mm minimum shank.
+The 0.35 mm radial float adds to the 0.10 mm position error on each
+axis. Passage still uses the 2.95 mm minimum bore and 2.50 mm maximum
+shank. The independent checks use different adverse size limits.
+
+| Head diameter (mm) | Edge margin at 100 mm length (mm) | At 101 mm (mm) | Neighbor gap (mm) |
+| ---: | ---: | ---: | ---: |
+| 6.0 | 0.80 | 1.30 | 7.10 |
+| 7.5 | 0.05 | 0.55 | 5.60 |
+| 7.6 | 0.00 | 0.50 | 5.50 |
+| 8.0 | −0.20 | 0.30 | 5.10 |
+
+At zero rotation both bores can share the same positive Y error.
+With both diameters at 3.10 mm the head can then reach y = 14.45 mm.
+CAD intersection gave 0.335 mm² of overhang for the 8 mm head on
+the shorter plate. Extending both ends by 0.50 mm removed the overhang.
+Plate mass rose from 98.365 to 99.357 g. Flex static reserve above
+20.61 kg rose from 101.09 to 101.97 g at ±0.40 mm workpiece placement
+error. This excludes fastener mass and assumes the original tool load.
+
+Run `python -m scripts.check_plate_heads --step plate.step` with a
+new path for the [eight cases](offset-grip-heads.json) and corrected
+101 mm plate. Reimport verified one solid, volume and mass center.
+The STEP contains the plate only. Next assess washer coverage,
+bearing area and the effect of hardware mass before design release.
+
+WEB job 400 [middle-channel comparisons](pai-2-compression.md#retaining-the-middle-sensor-at-each-endpoint)
+separated every sampled pair under matched phases. Next check the
+two-sensor result with uncertain neighbor phase. The guide and all
+13 New reports were checked. No replies or new submissions. Balance
+remained 43 credits.

@@ -763,3 +763,45 @@ def test_plate_footprint_through_public_api_stays_independent_of_bore_fit():
     assert study["plate_footprint"]["baseline"]["minimum_margin_m"]==pytest.approx(-.001)
     with pytest.raises(ValueError,match="requires fastener fit"):
         drive_mount_gravity([],{}, {},check_plate_footprint=True)
+
+
+def test_head_envelope_diagonal_neighbor_tangency_and_floating_witnesses():
+    from projects.manipulator.drive_mount_gravity import _fastener_fit
+    positions=[[0.,0.],[.0064,.0082]]
+    holes=[dict(center_yz_m=p,diameter_m=.003) for p in positions]
+    block=dict(dimensions_m=[.01,.05,.05],center_m=[0.,0.,0.])
+    head=dict(max_head_diameter_m=.009,plate_max_diameter_m=.004,min_shank_diameter_m=.003)
+    spec=dict(shank_diameter_m=.003,plate_min_diameter_m=.003,flange_min_diameter_m=.005,
+              plate_position_tolerance_yz_m=[.0002,.0001],flange_position_tolerance_yz_m=[0,0],
+              flange_centers_yz_m=positions,head_envelope=head)
+    def run(**patch):
+        return _fastener_fit(holes,dict(spec,**patch),fixture_block=block)
+    report=run()["head_envelope"]
+    assert report["passes"] and report["minimum_pair_margin_m"]==0
+    assert math.dist(*report["pairs"][0]["head_centers_yz_m"])==pytest.approx(.009)
+    bigger=run(head_envelope=dict(head,max_head_diameter_m=.00901))
+    assert bigger["passes"] and not bigger["head_envelope"]["passes"]
+    assert bigger["head_envelope"]["minimum_pair_margin_m"]==pytest.approx(-.00001)
+    coincidence=run(plate_position_tolerance_yz_m=[.02,.02])["head_envelope"]
+    assert coincidence["pairs"][0]["head_centers_yz_m"][0]==coincidence["pairs"][0]["head_centers_yz_m"][1]
+    assert coincidence["minimum_pair_margin_m"]==pytest.approx(-.009)
+    for bad in (dict(head,min_shank_diameter_m=.00301),dict(head,plate_max_diameter_m=.0029),
+                dict(head,max_head_diameter_m=0)):
+        with pytest.raises(ValueError):
+            run(head_envelope=bad)
+
+
+def test_single_head_edge_boundary_translation_invariance_and_no_neighbor():
+    from projects.manipulator.drive_mount_gravity import _fastener_fit
+    holes=[dict(center_yz_m=[.013,0],diameter_m=.003)]
+    block=dict(dimensions_m=[.01,.032,.032],center_m=[0,0,0])
+    spec=dict(shank_diameter_m=.0028,plate_min_diameter_m=.003,flange_min_diameter_m=.003,
+              flange_centers_yz_m=[[.013,0]],plate_position_tolerance_yz_m=[.00025,0],flange_position_tolerance_yz_m=[0,0],
+              head_envelope=dict(max_head_diameter_m=.005,plate_max_diameter_m=.0032,min_shank_diameter_m=.0027))
+    envelope=_fastener_fit(holes,spec,fixture_block=block)["head_envelope"]
+    assert envelope["passes"] and envelope["minimum_edge_margin_m"]==0
+    assert envelope["minimum_pair_margin_m"] is None
+    assert _fastener_fit(holes,dict(spec,fixed_plate_shift_yz_m=[.01,0],flange_rotation_range_rad=[-.1,.1]),
+                         fixture_block=block)["head_envelope"]==envelope
+    wide=dict(spec,head_envelope=dict(spec["head_envelope"],max_head_diameter_m=.0051))
+    assert _fastener_fit(holes,wide,fixture_block=block)["head_envelope"]["minimum_edge_margin_m"]==pytest.approx(-.00005)

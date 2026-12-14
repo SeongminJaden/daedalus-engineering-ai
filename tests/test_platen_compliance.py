@@ -1571,3 +1571,37 @@ def test_endpoint_setting_witnesses_replay_and_nested_error_windows():
             assert residual <= 10+1e-9 and abs(drift)<=30
             assert abs(bias)+abs(drift)+residual <= 500+1e-9
         assert counts[1] == (40 if group["sample"]=="holdout" else 32)
+
+
+def test_middle_channel_thresholds_and_endpoint_witnesses():
+    import json
+    from pathlib import Path
+    from scripts.check_middle_readout import errors
+
+    def read(key):
+        return json.loads((Path(__file__).resolve().parents[1]/"docs/physical_ai"/
+                           f"workcell-web-400-{key}.json").read_text())
+
+    assert errors(np.array([-.03,.06,-.03]))["outer"] == 0
+    records = read("middle-readout")
+    rows = [r for sample in records for r in sample["rows"] if not r["matched"]]
+    assert sum(r["comparisons"] for r in rows if r["readout"]=="outer") == 42930
+    assert sum(r["ambiguous"] for r in rows if r["readout"]=="outer") == 12688
+    assert not any(r["ambiguous"] for r in rows if r["readout"]!="outer")
+    hulls,plan = read("roller-hulls"),read("phase-readback")
+    axes = np.array(read("roller-width")["axes_xy_m"])
+    center = records[0]["center"]
+    base = next(r["base_offsets_deg"] for r in plan["results"] if r["center"]==center)
+    for row in rows:
+        left,right = row["phase_deg"]
+        for key,side in (("source","source"),("decoded","web")):
+            lanes = []
+            for idx,shift in enumerate([left,0,right]):
+                j = center+idx-1
+                t = np.radians(row[side+"_angle_deg"]+base[idx]+shift)
+                c,s = np.cos(t),np.sin(t)
+                lanes.append(np.array(hulls[key]["xy_mm"][j]) @ [[c,s],[-s,c]]+1000*(axes[j]-axes[center]))
+            v = reactions(lanes,plan["settings"]["travel_mm"],stiffness_ratios=plan["settings"]["stiffness_ratios"])
+            assert v["shares"] == pytest.approx(row[side],abs=1e-9)
+        delta = np.subtract(row["web"],row["source"])
+        assert errors(delta)[row["readout"]] == pytest.approx(row["minimum_error"],abs=1e-10)

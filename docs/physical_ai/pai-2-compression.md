@@ -3009,6 +3009,37 @@ The remaining cases were checked by linear programming. This is a
 discrete sensitivity study. It does not cover outward errors, backlash
 or differences between the actual angles of two physical runs.
 
+#### Retaining the middle sensor at each endpoint
+
+Does changing the two sensors help more than repeating the outer
+difference? At each end of the window we allowed source and WEB to
+take any of nine angular settings independently, from 0 to 0.008°
+inward at 0.001° spacing. Neighbor phases matched within each pair.
+The load was nominal and the per-channel error limit was ±0.05% of
+that load. We tested a single difference at a time. A common
+additive zero offset cancels from each difference.
+
+| Phase grid | Angle pairs across both ends | Ambiguous left minus right | Ambiguous left minus middle | Ambiguous middle minus right |
+| --- | ---: | ---: | ---: | ---: |
+| First 48 | 7,776 | 4,212 | 0 | 0 |
+| Second 48 | 7,776 | 7,504 | 0 | 0 |
+| Original 169 | 27,378 | 972 | 0 | 0 |
+
+The two local grids were chosen near known outer-channel matches.
+Including the original grid reduced this selection bias and exposed
+a smaller margin. The first possible overlap for middle minus right
+fell from 2.10117% on the local grids to 0.11792% on the original
+grid. Left minus middle retained a 0.65120% threshold there. On these
+samples, left and middle therefore gave the larger minimum separation
+among two-sensor alternatives. The counts are correlated model
+comparisons, not error rates in service.
+
+Run `python -m scripts.check_middle_readout` for the
+[paired and independent angle results](workcell-web-400-middle-readout.json).
+Each threshold is one quarter of the absolute change in a force
+difference. We replayed the limiting triples by matrix rotation.
+The study does not establish separation at unknown phases or loads.
+
 #### Which roller profiles reproduce the high central load?
 
 We evaluated all eight combinations of source and WEB roller profiles

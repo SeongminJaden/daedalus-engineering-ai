@@ -8423,3 +8423,32 @@ endpoints and any interior critical angle. A negative edge margin is projected
 flange overhang. The calculation uses the specified plate edges and rigid
 shift. Hole-position tolerances apply to the bores only. Footprint coverage,
 bore fit and available contact or bearing area are separate quantities.
+
+#### Circular head clearance on the plate face
+
+Add the following to the paired-bore specification, then repeat the fastener
+command with the resulting JSON.
+
+```sh
+jq '.head_envelope = {max_head_diameter_m: .006, plate_max_diameter_m: .0032,
+    min_shank_diameter_m: .0027}' /tmp/daedalus-paired-bores.json > /tmp/daedalus-head-fit.json
+```
+
+Use the maximum circular head diameter, maximum finished plate bore and
+minimum shank diameter for lateral clearance. With a 3.2 mm maximum bore
+and 2.7 mm minimum shank the head center can move an additional 0.250 mm
+radially from the actual bore center. The plate bore may also be misplaced
+by ±0.050 mm on both axes. For the four 6 mm heads the smallest outer-edge
+margin is **0.700 mm** at the positive Y edge. The smallest neighbor gap is
+**13.400 mm**. Increasing the head diameter to 8 mm gives 0.300 mm of modeled
+overhang at that edge while the shank passage result is unchanged.
+
+`static_holding.fastener_fit.head_envelope` reports each plate-edge and
+neighbor margin, with adverse head centers in the unshifted tool YZ frame.
+Zero margin represents tangency. The calculation assumes concentric head and
+shank axes, parallel shanks and heads at a common elevation. It allows each
+shank the full plate-bore float independently, so negative clearance identifies
+a possible interference in this envelope. Mating flange bores may restrict the
+installed centers. Plate translation carries its edges and hole pattern together.
+Head height, washers, seating, torque-tool access and load capacity require
+separate checks.
