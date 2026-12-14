@@ -8432,3 +8432,15 @@ The 154.001 N·m replay checks a numerical threshold in the static model.
 
 The WEB guide and refreshed issue dashboard were checked. All 13 reports
 were New without replies. The balance was 43 credits.
+
+### 2026-12-14 · Holding capacity over stock and tool center variation
+
+With the 75 × 44 mm profile, the 155 N·m shoulder limited workpiece
+mass to 20.136289 kg at full extension, 3.6 mm wall and +51 mm tool
+center. Forward checks at 20.10 kg passed the static load criteria at
+both center endpoints for all three walls. At 20.14 kg the shoulder
+required 155.027 N·m at the governing configuration.
+[Static load study](../../core/assembly/README.md#find-the-workpiece-mass-ceiling-across-the-tool-placement-tolerance).
+
+The WEB dashboard showed 13 New reports without replies and 43 credits.
+No new optimization job was submitted.

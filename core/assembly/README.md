@@ -5374,3 +5374,28 @@ wall, +51 mm tool center and extended pose, the computed holding torque is
 `--limits-nm 10 154.001 130 15 66 15` admits +50 ±1 mm. This small
 difference is a model threshold. Hardware selection requires margin for
 load, material and assembly uncertainty.
+
+#### Find the workpiece mass ceiling across the tool placement tolerance
+
+The same catalog report includes `tool_com_x_tolerance.workpiece_holding_interval`.
+It holds the 0.5 kg tool fixed in mass, keeps the workpiece center at
+(0.08, 0.04, 0.02) m and varies workpiece mass. It intersects the static
+holding envelopes for every sampled pose, nominal and specified endpoint
+walls, and both extremes of the +50 ±1 mm tool center. Signed joint torque
+is affine in the center coordinate, so the endpoint checks cover that
+continuous placement range.
+
+For 75 × 44 mm stock and the 1.1 multiplier, a 154 N·m shoulder permits
+**0 to 19.9999633 kg**. At 155 N·m, that interval becomes **0 to
+20.1362890 kg**. Both upper limits come from the extended shoulder at
+the 3.6 mm wall and +51 mm tool center. These values are calculated
+holding limits. The few tens of milligrams separating the first result
+from 20 kg are below any demonstrated physical accuracy. The workpiece
+mass interval is diagnostic. TCP displacement, stress and clearance
+are evaluated separately for the requested workpiece during selection.
+
+For a forward check at 155 N·m, set `--target-kg 20.1` and then
+`--target-kg 20.14`. At +51 mm on the thick wall the required shoulder
+ratings are 154.734 and 155.027 N·m respectively. The lighter workpiece
+also meets the specified bending and root stress checks across the three
+wall cases at both tool center endpoints.

@@ -131,6 +131,21 @@ def _common_tool_x(option):
     return dict(feasible=feasible, **limits)
 
 
+def _common_workpiece_holding(cases, requested):
+    empty = [location for location,env in cases if not env.feasible]
+    if empty:
+        return dict(feasible=False,minimum_kg=None,maximum_kg=None,target_passes=False,empty_cases=empty)
+    low = max(env.min_payload_kg for _,env in cases)
+    high = min((env.max_payload_kg for _,env in cases if env.max_payload_kg is not None),default=None)
+    feasible = high is None or low <= high
+    return dict(feasible=feasible, minimum_kg=low if feasible else None, maximum_kg=high if feasible else None,
+                target_passes=feasible and low <= requested and (high is None or requested <= high),
+                lower_witnesses=[dict(**loc,joint=e.min_limiting_joint,pose=e.min_limiting_pose,bound_kg=low)
+                                 for loc,e in cases if e.min_limiting_joint and e.min_payload_kg == low],
+                upper_witnesses=[dict(**loc,joint=e.limiting_joint,pose=e.limiting_pose,bound_kg=high)
+                                 for loc,e in cases if high is not None and e.max_payload_kg == high])
+
+
 def _forearm_gap_check(samples, required):
     contacts, per_pose = [], {}
     for pose, limit in required.items():
@@ -509,7 +524,7 @@ def screen(limits_nm, target_kg=SPEC.payload_kg, margin=SPEC.torque_margin, *,
         def holding_at(height, width, wall, x):
             design = build_arm(stock | {"forearm":Section(height,width,wall)})
             return static_payload_envelope(design,poses,limits,density,margin=margin,target_kg=target_kg,
-                tool_mass_kg=tool_mass_kg,tool_com_m=(x,*tool_com_m[1:]),payload_com_m=payload_com_m).joint_requirements
+                tool_mass_kg=tool_mass_kg,tool_com_m=(x,*tool_com_m[1:]),payload_com_m=payload_com_m)
 
         options = [_assess_wall_endpoints(partial(assess_wall,height,width),wall,deviations)
                    for height,width in profiles for wall in sorted(forearm_walls_m)]
@@ -532,15 +547,18 @@ def screen(limits_nm, target_kg=SPEC.payload_kg, margin=SPEC.torque_margin, *,
                         lower_shortfall_m=low_deficit, upper_shortfall_m=high_deficit,
                         fixed_x_checks_pass=row["eligible"])
                 joint_ratings = {}
+                workpiece_cases = []
                 for label,case in {"nominal":row, **row.get("endpoints",{})}.items():
                     for x in sorted({lo,hi}):
-                        requirements = holding_at(row["outer_height_m"],row["outer_width_m"],case["wall_m"],x)
-                        for req in requirements:
+                        envelope = holding_at(row["outer_height_m"],row["outer_width_m"],case["wall_m"],x)
+                        workpiece_cases.append((dict(stock=label,wall_m=case["wall_m"],tool_x_m=x),envelope))
+                        for req in envelope.joint_requirements:
                             if req.joint not in joint_ratings or req.required_nm > joint_ratings[req.joint]["required_nm"]:
                                 joint_ratings[req.joint] = dict(required_nm=req.required_nm, signed_holding_nm=req.signed_holding_nm,
                                     rating_nm=limits[req.joint], deficit_nm=max(0.,-req.spare_nm), spare_nm=req.spare_nm,
                                     stock=label, wall_m=case["wall_m"], tool_x_m=x, pose=req.limiting_pose)
                 row["tool_com_x_tolerance"]["holding_ratings"] = joint_ratings
+                row["tool_com_x_tolerance"]["workpiece_holding_interval"] = _common_workpiece_holding(workpiece_cases,target_kg)
                 row["eligible"] = row["eligible"] and passes
             row["extra_mass_vs_lightest_catalog_kg"] = row["forearm_mass_kg"] - lightest
         chosen = min((row for row in options if row["eligible"]), key=lambda row:row["forearm_mass_kg"], default=None)

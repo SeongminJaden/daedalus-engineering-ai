@@ -791,3 +791,24 @@ def test_tool_x_tolerance_holding_ratings_span_walls_and_x_and_allow_upgrade():
     assert joint["stock"] == "maximum" and joint["tool_x_m"] == pytest.approx(.051) and joint["pose"] == "extended"
     assert joint["required_nm"] == pytest.approx(154.00026905778478)
     assert catalog(154.001)["selected"] is not None
+
+
+def test_workpiece_holding_capacity_over_tool_tolerance_and_wall_endpoints():
+    from projects.manipulator.arm import Section
+    from projects.manipulator.payload import screen
+    kwargs = dict(tool_mass_kg=.5,payload_com_m=[.08,.04,.02],
+                  waypoints={"primary":[0,.5,-1,.2,.5,.3],"extended":[0]*6,"folded":[0,.7,-1.4,0,.7,0]},
+                  interior_samples=3,tcp_bending_limit=[.1,0,0,.00037],forearm_stress_limit_pa=7e6)
+    for shoulder, expected in ((154.,19.99996332051),(155.,20.13628901743)):
+        limits = [10,shoulder,130,15,66,15]
+        result = screen(limits,20.,1.1,tool_com_m=[.05,0,0],forearm_walls_m=[.0035],
+                        forearm_profiles_m=[(.075,.044)],forearm_wall_deviations_m=[(.0035,-.0001,.0001)],
+                        tool_com_x_tolerance_m=.001,**kwargs)["static_forearm_gauge_selection"]["options"][0]
+        span = result["tool_com_x_tolerance"]["workpiece_holding_interval"]
+        assert span["target_passes"] == (shoulder == 155.) and span["maximum_kg"] == pytest.approx(expected)
+        w, = span["upper_witnesses"]
+        assert (w["stock"],w["joint"],w["pose"]) == ("maximum","j2_shoulder","extended")
+        for step,passes in ((-.000001,True),(.000001,False)):
+            point = screen(limits,span["maximum_kg"]+step,1.1,tool_com_m=[w["tool_x_m"],0,0],
+                           section_overrides={"forearm":Section(.075,.044,w["wall_m"])},**kwargs)
+            assert point["candidate"]["target_within_static_limits"] is passes
