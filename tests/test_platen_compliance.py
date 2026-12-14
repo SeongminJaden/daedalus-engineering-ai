@@ -505,3 +505,27 @@ def test_failed_roller_window_excludes_the_local_pattern_only():
     assert plan["selected"] == (2,) and plan["minimum"] == 1
     assert plan["selection_peak"] == .1 and plan["attempts"][0]["selected"] == ()
     assert costs == [[0.]*8 for _ in range(3)]
+
+
+def test_restoration_phase_includes_all_distinct_angles_and_matching_controls():
+    import json
+    from pathlib import Path
+    from scripts.check_restoration_phase import witnesses
+
+    data = Path(__file__).resolve().parents[1] / "docs/physical_ai"
+    plans = json.loads((data / "workcell-web-400-refined-limits.json").read_text())["plans"]
+    angles = witnesses(plans)
+    assert angles == [6.875, 51.875, 53.125, 173.125, 186.875, 233.125]
+    archive = json.loads((data / "workcell-web-400-restoration-phase.json").read_text())
+    assert archive["angles_deg"] == angles
+    for case in archive["cases"]:
+        failures = case["failures"]
+        assert len(failures) == case["exceeded"]
+        assert all(r["difference"] > case["limit"] for r in failures)
+        aligned = [r for r in failures if not any(r["offsets_deg"])]
+        assert len(aligned) == case["aligned_exceeded"]
+        if case["variant"] == "prior":
+            original, = [p for p in plans if p["limit"] == case["limit"]]
+            assert aligned[0]["difference"] == pytest.approx(original["attempts"][0]["peak"])
+        else:
+            assert not aligned

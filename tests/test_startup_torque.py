@@ -2137,7 +2137,7 @@ def test_minimum_box_gap_equality_inconclusive_and_feasible_distance_witness():
     def assess(target):
         return sampled_self_interference(arm,layout,[("a","b",1)],[("base_column","forearm")],
                             continuous=True,minimum_distance_m=target)["continuous_separation"]
-    lower=assess(None)["governing"]["lower_distance_m"]
+    lower=assess(.000001)["governing"]["lower_distance_m"]
     assert lower>0 and assess(0.)["status"]=="bounded_clear"
     result=assess(lower)
     assert result["requirement_headroom_m"]==0. and result["status"]=="bounded_clear"
@@ -2151,3 +2151,27 @@ def test_minimum_box_gap_equality_inconclusive_and_feasible_distance_witness():
     eye=np.eye(3); half=np.full(3,.5)
     pts=_point_pair_witness((np.zeros(3),eye,half),(np.array([2.,2.,0.]),eye,half))
     assert pts["point_distance_m"]==pytest.approx(math.sqrt(2.))
+
+
+def test_point_direction_projects_whole_boxes_and_never_uses_pair_distance_as_lower_bound():
+    import numpy as np
+    from projects.manipulator.stock_interference import box_projection_margin,_point_pair_witness,_support_gap_witness
+    axes=np.eye(3)
+    half=np.full(3,.5)
+    a=(np.zeros(3),axes,half)
+    b=(np.array([2.,2.,0.]),axes,half)
+    sat=box_projection_margin(*a,*b)
+    accurate=_point_pair_witness(a,b)
+    improved=_support_gap_witness(a,b,accurate,sat)
+    assert sat["projection_margin_m"]==1. and improved["projection_margin_m"]==pytest.approx(np.sqrt(2.))
+    assert improved["projection_source"]=="point_pair_direction"
+    # These feasible points are far apart in X. Their direction is useful only
+    # insofar as the projections of the entire two boxes are disjoint.
+    suboptimal=dict(point_a_base_m=[-.5,.5,0.],point_b_base_m=[2.5,1.5,0.],point_distance_m=np.sqrt(10.))
+    lower=_support_gap_witness(a,b,suboptimal,sat)
+    assert lower["projection_margin_m"]==pytest.approx(4/np.sqrt(10.))
+    assert lower["projection_margin_m"]<np.sqrt(2.)<suboptimal["point_distance_m"]
+    touching=(np.ones(3),axes,half)
+    witness=_point_pair_witness(a,touching)
+    assert witness["point_distance_m"]==0.
+    assert _support_gap_witness(a,touching,witness,box_projection_margin(*a,*touching))["projection_source"]=="sat"

@@ -47,6 +47,23 @@ def _point_pair_witness(box_a,box_b):
     return best
 
 
+def _support_gap_witness(box_a,box_b,points,sat):
+    """Project both complete boxes on the feasible pair's direction."""
+    guard = sat["roundoff_guard_m"]
+    base = dict(sat,projection_source="sat",sat_projection_margin_m=sat["projection_margin_m"])
+    distance = points["point_distance_m"]
+    if distance<=2*guard:
+        return base
+    axis = (np.asarray(points["point_b_base_m"])-points["point_a_base_m"])/distance
+    ca,ra,ha = box_a
+    cb,rb,hb = box_b
+    gap = float(abs(axis@(cb-ca))-abs(axis@ra)@ha-abs(axis@rb)@hb)
+    if gap-2*guard<=sat["projection_margin_m"]-guard:
+        return base
+    return dict(base,projection_source="point_pair_direction",projection_margin_m=gap,
+                axis_world=axis.tolist(),roundoff_guard_m=2*guard,**points)
+
+
 def _relative_radii(arm,halves,pairs):
     joints = arm.ordered_joints()
     if len(joints)!=6 or any(j.type.value!="revolute" for j in joints) or any(
@@ -109,15 +126,17 @@ def sampled_self_interference(arm,layout,segments,pairs,*,continuous=False,track
                 if pair not in minima or r["projection_margin_m"]<minima[pair]["projection_margin_m"]:
                     minima[pair] = witness
                 if continuous:
-                    guarded = r["projection_margin_m"]-r["roundoff_guard_m"]
-                    if minimum_distance_m is not None and guarded<minimum_distance_m:
+                    distance_witness = witness
+                    if minimum_distance_m is not None and minimum_distance_m>0:
                         points = _point_pair_witness(boxes[left],boxes[right])
+                        distance_witness = _support_gap_witness(boxes[left],boxes[right],points,witness)
                         upper = math.nextafter(points["point_distance_m"]+2*r["roundoff_guard_m"],math.inf)
                         if upper<minimum_distance_m and (shortfall is None or upper<shortfall["upper_distance_m"]):
                             shortfall = dict(witness,**points,upper_distance_m=upper,
                                              confirmed_shortfall_m=minimum_distance_m-upper)
+                    guarded = distance_witness["projection_margin_m"]-distance_witness["roundoff_guard_m"]
                     if pair not in guarded_minima or guarded<guarded_minima[pair][0]:
-                        guarded_minima[pair] = (guarded,witness)
+                        guarded_minima[pair] = (guarded,distance_witness)
                 if r["status"]!="separated":
                     key = r["status"]
                     if key not in failures or r["projection_margin_m"]<failures[key]["projection_margin_m"]:

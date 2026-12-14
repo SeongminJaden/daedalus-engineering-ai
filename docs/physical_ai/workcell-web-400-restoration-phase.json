@@ -1,0 +1,626 @@
+{
+  "job": 400,
+  "angles_deg": [
+    6.875,
+    51.875,
+    53.125,
+    173.125,
+    186.875,
+    233.125
+  ],
+  "offsets_deg": [
+    0.0,
+    -0.5,
+    0.5
+  ],
+  "comparisons_per_case": 3564,
+  "cases": [
+    {
+      "limit": 0.25,
+      "variant": "prior",
+      "selected": [],
+      "exceeded": 16,
+      "aligned_exceeded": 1,
+      "failures": [
+        {
+          "center": 9,
+          "degrees": 51.875,
+          "offsets_deg": [
+            0.0,
+            0.5,
+            -0.5
+          ],
+          "difference": 0.25445296894130115
+        },
+        {
+          "center": 9,
+          "degrees": 51.875,
+          "offsets_deg": [
+            -0.5,
+            0.5,
+            0.0
+          ],
+          "difference": 0.2545425805664963
+        },
+        {
+          "center": 9,
+          "degrees": 51.875,
+          "offsets_deg": [
+            -0.5,
+            0.5,
+            -0.5
+          ],
+          "difference": 0.26111392217120694
+        },
+        {
+          "center": 20,
+          "degrees": 233.125,
+          "offsets_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "difference": 0.257343070891174
+        },
+        {
+          "center": 20,
+          "degrees": 233.125,
+          "offsets_deg": [
+            0.0,
+            0.0,
+            0.5
+          ],
+          "difference": 0.2567004928426228
+        },
+        {
+          "center": 20,
+          "degrees": 233.125,
+          "offsets_deg": [
+            0.0,
+            -0.5,
+            0.0
+          ],
+          "difference": 0.2697660269060083
+        },
+        {
+          "center": 20,
+          "degrees": 233.125,
+          "offsets_deg": [
+            0.0,
+            -0.5,
+            -0.5
+          ],
+          "difference": 0.2568163883370169
+        },
+        {
+          "center": 20,
+          "degrees": 233.125,
+          "offsets_deg": [
+            0.0,
+            -0.5,
+            0.5
+          ],
+          "difference": 0.26912090231257385
+        },
+        {
+          "center": 20,
+          "degrees": 233.125,
+          "offsets_deg": [
+            -0.5,
+            -0.5,
+            0.0
+          ],
+          "difference": 0.2575438830895145
+        },
+        {
+          "center": 20,
+          "degrees": 233.125,
+          "offsets_deg": [
+            -0.5,
+            -0.5,
+            0.5
+          ],
+          "difference": 0.25692071802916644
+        },
+        {
+          "center": 20,
+          "degrees": 233.125,
+          "offsets_deg": [
+            0.5,
+            0.0,
+            0.0
+          ],
+          "difference": 0.2597872091961571
+        },
+        {
+          "center": 20,
+          "degrees": 233.125,
+          "offsets_deg": [
+            0.5,
+            0.0,
+            0.5
+          ],
+          "difference": 0.25937844617155026
+        },
+        {
+          "center": 20,
+          "degrees": 233.125,
+          "offsets_deg": [
+            0.5,
+            -0.5,
+            0.0
+          ],
+          "difference": 0.2722044344652778
+        },
+        {
+          "center": 20,
+          "degrees": 233.125,
+          "offsets_deg": [
+            0.5,
+            -0.5,
+            -0.5
+          ],
+          "difference": 0.2591430023771986
+        },
+        {
+          "center": 20,
+          "degrees": 233.125,
+          "offsets_deg": [
+            0.5,
+            -0.5,
+            0.5
+          ],
+          "difference": 0.271791734388166
+        },
+        {
+          "center": 21,
+          "degrees": 233.125,
+          "offsets_deg": [
+            -0.5,
+            0.0,
+            -0.5
+          ],
+          "difference": 0.25037042922337216
+        }
+      ],
+      "worst": {
+        "center": 20,
+        "degrees": 233.125,
+        "offsets_deg": [
+          0.5,
+          -0.5,
+          0.0
+        ],
+        "source": 0.2718449242049526,
+        "hybrid": 0.5440493586702304,
+        "difference": 0.2722044344652778
+      }
+    },
+    {
+      "limit": 0.25,
+      "variant": "revised",
+      "selected": [
+        20
+      ],
+      "exceeded": 3,
+      "aligned_exceeded": 0,
+      "failures": [
+        {
+          "center": 9,
+          "degrees": 51.875,
+          "offsets_deg": [
+            0.0,
+            0.5,
+            -0.5
+          ],
+          "difference": 0.25445296894130115
+        },
+        {
+          "center": 9,
+          "degrees": 51.875,
+          "offsets_deg": [
+            -0.5,
+            0.5,
+            0.0
+          ],
+          "difference": 0.2545425805664963
+        },
+        {
+          "center": 9,
+          "degrees": 51.875,
+          "offsets_deg": [
+            -0.5,
+            0.5,
+            -0.5
+          ],
+          "difference": 0.26111392217120694
+        }
+      ],
+      "worst": {
+        "center": 9,
+        "degrees": 51.875,
+        "offsets_deg": [
+          -0.5,
+          0.5,
+          -0.5
+        ],
+        "source": 0.26596126320468244,
+        "hybrid": 0.5270751853758894,
+        "difference": 0.26111392217120694
+      }
+    },
+    {
+      "limit": 0.21,
+      "variant": "prior",
+      "selected": [
+        5,
+        8,
+        9,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22
+      ],
+      "exceeded": 18,
+      "aligned_exceeded": 1,
+      "failures": [
+        {
+          "center": 3,
+          "degrees": 173.125,
+          "offsets_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "difference": 0.2132564893832119
+        },
+        {
+          "center": 3,
+          "degrees": 173.125,
+          "offsets_deg": [
+            0.0,
+            0.0,
+            0.5
+          ],
+          "difference": 0.21498947913854682
+        },
+        {
+          "center": 3,
+          "degrees": 173.125,
+          "offsets_deg": [
+            0.0,
+            -0.5,
+            0.0
+          ],
+          "difference": 0.22427409964066863
+        },
+        {
+          "center": 3,
+          "degrees": 173.125,
+          "offsets_deg": [
+            0.0,
+            -0.5,
+            -0.5
+          ],
+          "difference": 0.21669769361247732
+        },
+        {
+          "center": 3,
+          "degrees": 173.125,
+          "offsets_deg": [
+            0.0,
+            -0.5,
+            0.5
+          ],
+          "difference": 0.22606742586151768
+        },
+        {
+          "center": 3,
+          "degrees": 173.125,
+          "offsets_deg": [
+            -0.5,
+            -0.5,
+            0.0
+          ],
+          "difference": 0.21671249293752137
+        },
+        {
+          "center": 3,
+          "degrees": 173.125,
+          "offsets_deg": [
+            -0.5,
+            -0.5,
+            0.5
+          ],
+          "difference": 0.21834689342080826
+        },
+        {
+          "center": 3,
+          "degrees": 173.125,
+          "offsets_deg": [
+            0.5,
+            0.0,
+            0.0
+          ],
+          "difference": 0.21480998388811356
+        },
+        {
+          "center": 3,
+          "degrees": 173.125,
+          "offsets_deg": [
+            0.5,
+            0.0,
+            0.5
+          ],
+          "difference": 0.21654197716251744
+        },
+        {
+          "center": 3,
+          "degrees": 173.125,
+          "offsets_deg": [
+            0.5,
+            -0.5,
+            0.0
+          ],
+          "difference": 0.22576729176222476
+        },
+        {
+          "center": 3,
+          "degrees": 173.125,
+          "offsets_deg": [
+            0.5,
+            -0.5,
+            -0.5
+          ],
+          "difference": 0.2183968474979972
+        },
+        {
+          "center": 3,
+          "degrees": 173.125,
+          "offsets_deg": [
+            0.5,
+            -0.5,
+            0.5
+          ],
+          "difference": 0.2275592717931419
+        },
+        {
+          "center": 3,
+          "degrees": 186.875,
+          "offsets_deg": [
+            0.0,
+            0.0,
+            0.5
+          ],
+          "difference": 0.2155186840330885
+        },
+        {
+          "center": 3,
+          "degrees": 186.875,
+          "offsets_deg": [
+            0.0,
+            -0.5,
+            0.5
+          ],
+          "difference": 0.21410862285412757
+        },
+        {
+          "center": 3,
+          "degrees": 186.875,
+          "offsets_deg": [
+            0.5,
+            0.0,
+            0.0
+          ],
+          "difference": 0.2162600741611736
+        },
+        {
+          "center": 3,
+          "degrees": 186.875,
+          "offsets_deg": [
+            0.5,
+            0.0,
+            0.5
+          ],
+          "difference": 0.2238806106431523
+        },
+        {
+          "center": 3,
+          "degrees": 186.875,
+          "offsets_deg": [
+            0.5,
+            -0.5,
+            0.0
+          ],
+          "difference": 0.2147943109663518
+        },
+        {
+          "center": 3,
+          "degrees": 186.875,
+          "offsets_deg": [
+            0.5,
+            -0.5,
+            0.5
+          ],
+          "difference": 0.22244899157642833
+        }
+      ],
+      "worst": {
+        "center": 3,
+        "degrees": 173.125,
+        "offsets_deg": [
+          0.5,
+          -0.5,
+          0.5
+        ],
+        "source": 0.26596828905444037,
+        "hybrid": 0.49352756084758226,
+        "difference": 0.2275592717931419
+      }
+    },
+    {
+      "limit": 0.21,
+      "variant": "revised",
+      "selected": [
+        4,
+        5,
+        8,
+        9,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22
+      ],
+      "exceeded": 6,
+      "aligned_exceeded": 0,
+      "failures": [
+        {
+          "center": 3,
+          "degrees": 173.125,
+          "offsets_deg": [
+            0.0,
+            -0.5,
+            0.0
+          ],
+          "difference": 0.21548480865032205
+        },
+        {
+          "center": 3,
+          "degrees": 173.125,
+          "offsets_deg": [
+            0.0,
+            -0.5,
+            -0.5
+          ],
+          "difference": 0.21522338975242433
+        },
+        {
+          "center": 3,
+          "degrees": 173.125,
+          "offsets_deg": [
+            0.0,
+            -0.5,
+            0.5
+          ],
+          "difference": 0.21572731884733098
+        },
+        {
+          "center": 3,
+          "degrees": 173.125,
+          "offsets_deg": [
+            0.5,
+            -0.5,
+            0.0
+          ],
+          "difference": 0.21693278840221614
+        },
+        {
+          "center": 3,
+          "degrees": 173.125,
+          "offsets_deg": [
+            0.5,
+            -0.5,
+            -0.5
+          ],
+          "difference": 0.21667580865872116
+        },
+        {
+          "center": 3,
+          "degrees": 173.125,
+          "offsets_deg": [
+            0.5,
+            -0.5,
+            0.5
+          ],
+          "difference": 0.21717087799515034
+        }
+      ],
+      "worst": {
+        "center": 3,
+        "degrees": 173.125,
+        "offsets_deg": [
+          0.5,
+          -0.5,
+          0.5
+        ],
+        "source": 0.26596828905444037,
+        "hybrid": 0.4831391670495907,
+        "difference": 0.21717087799515034
+      }
+    },
+    {
+      "limit": 0.25,
+      "variant": "center_control",
+      "selected": [
+        9,
+        20
+      ],
+      "exceeded": 0,
+      "aligned_exceeded": 0,
+      "failures": [],
+      "worst": {
+        "center": 22,
+        "degrees": 233.125,
+        "offsets_deg": [
+          0.0,
+          -0.5,
+          -0.5
+        ],
+        "source": 0.28400964138616236,
+        "hybrid": 0.515328683614537,
+        "difference": 0.23131904222837463
+      }
+    },
+    {
+      "limit": 0.21,
+      "variant": "center_control",
+      "selected": [
+        3,
+        4,
+        5,
+        8,
+        9,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22
+      ],
+      "exceeded": 0,
+      "aligned_exceeded": 0,
+      "failures": [],
+      "worst": {
+        "center": 6,
+        "degrees": 173.125,
+        "offsets_deg": [
+          -0.5,
+          -0.5,
+          0.5
+        ],
+        "source": 0.27810197466840847,
+        "hybrid": 0.48586110995972637,
+        "difference": 0.2077591352913179
+      }
+    }
+  ]
+}

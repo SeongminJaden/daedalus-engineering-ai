@@ -240,17 +240,17 @@ joint motion so shared rotations do not consume separation margin.
 [Resolution study](docs/physical_ai/execution_log.md#continuous-link-separation).
 
 **Separation under tracking error.** Allowing ±0.75 mrad at the
-shoulder and ±1 mrad elsewhere reduces the minimum separation bound
-to 39.42 mm. The base column and forearm govern on the move from
+shoulder and ±1 mrad elsewhere gives a 39.42 mm lower bound
+using the standard separating axes. The base column and forearm govern on the move from
 extension to the folded pose.
 [Tracking allowances across ten pairs](docs/physical_ai/execution_log.md#link-separation-under-tracking-error).
 
-**Specified link clearance.** The selector distinguishes a verified model
-gap, an inconclusive bound and a measured shortfall in the model.
-For the base column and forearm, 39 mm passes across 36 moves.
-A 45 mm requirement fails at extension, where two points on the
-boxes lie 44.628 mm apart.
-[Clearance thresholds](docs/physical_ai/execution_log.md#minimum-link-clearance).
+**Specified link clearance.** For a positive clearance requirement,
+the selector also projects the boxes along a line joining nearby points.
+This tightens the base-column to forearm distance bound to 42.87 mm
+across 36 moves. A 45 mm requirement fails at extension, where two
+points on the boxes lie 44.628 mm apart.
+[Clearance thresholds](docs/physical_ai/execution_log.md#refined-link-clearance).
 
 [Project website](https://SeongminJaden.github.io/daedalus-engineering-ai/) · [한국어 소개](KR.md) · [Physical AI development plan](docs/physical_ai/README.md)
 

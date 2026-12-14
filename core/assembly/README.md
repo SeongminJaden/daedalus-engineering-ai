@@ -6744,14 +6744,20 @@ outside this link-envelope calculation.
 Add `--minimum-layout-separation-m .039` to the preceding tracking-aware
 base-column / forearm check. With 200 intervals on extended-to-folded,
 the 86 × 48 × 4.5 mm forearm has a continuous lower distance of
-39.422693 mm under the specified errors. The same option applies to
-a nominal continuous check when tracking errors are omitted.
+42.870206 mm under the specified errors. With an explicit positive
+distance requirement the checker also projects both boxes on the
+direction joining a feasible pair of nearby points at each sample.
+At extension, this raises the projection gap from 41.180363 mm to
+44.627876 mm. After accounting for relative motion between samples,
+the nominal lower distance is 43.322170 mm. Joint tracking allowances
+reduce it by a further 0.451964 mm.
 
 | Required distance | Lower-bound headroom | Outcome |
 | ---: | ---: | --- |
-| 39 mm | +0.422693 mm | Selected |
-| 42 mm | −2.577307 mm | Inconclusive, stock withheld |
-| 45 mm | −5.577307 mm | Shortfall witnessed at the extended endpoint |
+| 39 mm | +3.870206 mm | Selected |
+| 42 mm | +0.870206 mm | Selected |
+| 43 mm | −0.129794 mm | Nominal move passes, tracking-aware result inconclusive |
+| 45 mm | −2.129794 mm | Shortfall witnessed at the extended endpoint |
 
 A lower bound below the target does not establish a violation. For
 the 45 mm target the checker found one point in each stock box only
@@ -6763,8 +6769,13 @@ by the tracking specification, so this nominal sample is also a valid
 counterexample to the tracking-aware requirement.
 
 The checker tests box vertices against feasible clamped points in the
-opposite box. This supplies distance upper bounds. It need not find
-the closest points between skew edges. Read `requirement_headroom_m`
+opposite box. Their distance supplies an upper bound. Projecting the
+complete boxes onto the line joining the two points independently
+supplies a lower bound. The direction need not be optimal. The checker
+retains the strongest guarded lower bound from the support direction
+and the separating axes. The limiting sample records the chosen axis
+and its source. Neither operation requires finding the closest points
+between skew edges. Read `requirement_headroom_m`
 for the signed lower-bound margin and `sampled_shortfall_witness` for
 an observed pair and its guarded upper distance. Positive required
 distances accept equality to the guarded lower bound. A zero-distance

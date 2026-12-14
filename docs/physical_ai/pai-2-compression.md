@@ -1071,6 +1071,36 @@ Run `python -m scripts.refine_roller_limits` for the
 Only the sampled load-share model was changed by profile substitution.
 The original and WEB mesh files remain unchanged.
 
+#### Independent phase errors at six limiting angles
+
+The 576-angle replay used synchronized rollers. We froze both revised
+plans and selected the six distinct peak angles recorded during plan
+selection and validation. At each angle and each of 22 placements, every
+roller in the local triplet independently took an offset of −0.5°, 0°
+or +0.5°. The source and substituted profiles used matching offsets.
+Each row covers 3,564 comparisons. The six angles deliberately target
+previous extrema, so the counts do not estimate failure frequencies.
+
+| Limit (points) | Source profiles | Exceedances | Peak error (points) |
+| ---: | --- | ---: | ---: |
+| 25 | Original plan, none | 16 | 27.220 |
+| 25 | Revised, 20 | 3 | 26.111 |
+| 25 | Revised plus 9 | 0 | 23.132 |
+| 21 | Original plan, 14 profiles | 18 | 22.756 |
+| 21 | Revised, 15 profiles | 6 | 21.717 |
+| 21 | Revised plus 3 | 0 | 20.776 |
+
+All three exceedances for the revised 25-point plan occurred at
+center 9 at 51.875°. The six for the revised 21-point plan occurred
+at center 3 at 173.125°. Neither revised plan exceeded its limit at
+zero offset. Restoring the implicated center in each case removed the
+observed exceedances. Those two additional substitutions were chosen
+after inspecting the failures. They still need testing at other angles.
+
+Run `python -m scripts.check_restoration_phase` for the
+[triplets and angle witnesses](workcell-web-400-restoration-phase.json).
+The spring model and profiles are unchanged from the full-conveyor study.
+
 #### Which roller profiles reproduce the high central load?
 
 We evaluated all eight combinations of source and WEB roller profiles

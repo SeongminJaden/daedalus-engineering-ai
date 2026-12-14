@@ -9658,3 +9658,39 @@ needed one more source profile each for the 25- and 21-point limits.
 Both passed the fourth angle grid, as did their previous versions.
 The dashboard showed 13 New reports without replies and 43 credits.
 No issue or service job was submitted.
+
+### Refined link clearance
+
+On 2026-12-14 we repeated the [minimum link clearance](#minimum-link-clearance)
+comparison with an additional projection direction for positive
+requirements. At each sample the line between two feasible nearby points
+provides an axis for projecting both complete link boxes. The gap between
+the projected intervals bounds the distance from below. The point-pair
+distance bounds it from above. The 86 × 48 × 4.5 mm geometry and tracking
+allowances stayed fixed. Each move used 200 intervals.
+
+| Base-column to forearm requirement | Bounded clear | Inconclusive | Sampled shortfall |
+| ---: | ---: | ---: | ---: |
+| 42 mm | 36 | 0 | 0 |
+| 43 mm | 35 | 1 | 0 |
+| 44 mm | 28 | 8 | 0 |
+| 45 mm | 28 | 0 | 8 |
+
+For the extended-to-folded move, the tracking-aware lower bound rose
+from 39.422693 to 42.870206 mm. At a 43 mm requirement, 222 intervals
+left a 0.400 µm deficit in the bound. With 223 intervals the bound
+exceeded the requirement by 4.875 µm. This change reflects numerical
+resolution. It adds no physical margin.
+
+A separate bounded least-squares check used 500 random oriented box
+pairs (NumPy default generator, seed 23). The extra direction tightened
+274 projection bounds by more than 1e-12 m. All independently computed
+distances lay between the projection and point-pair bounds to within
+1e-12 m. The model excludes elastic deformation and build variation.
+
+WEB job 400 [independent phase checks](pai-2-compression.md#independent-phase-errors-at-six-limiting-angles)
+found three and six exceedances for the revised 25- and 21-point
+plans. Adding the source profiles at centers 9 and 3 respectively
+eliminated the observed failures on this six-angle set. The dashboard
+still showed 13 New reports without replies and 43 credits. No new
+job or issue was submitted.
