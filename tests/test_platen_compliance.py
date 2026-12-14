@@ -248,3 +248,17 @@ def test_independent_rotation_errors_change_center_majority():
     assert study["cases_per_center"] == 8
     assert row["majority_cases"] == 4
     assert row["offsets_at_weakest_deg"][1] == -.5
+
+
+def test_support_hull_preserves_directional_maxima_and_rejects_swapped_asset():
+    from scripts.replay_roller_hulls import hull_profiles, verify
+
+    points = np.array([[0., 0.], [1., 0.], [0., 1.], [.2, .2], [1., 0.]])
+    hull = np.array(hull_profiles([points])[0])
+    assert len(hull) == 3
+    theta = np.linspace(0., 2*np.pi, 73)
+    normals = np.array([np.cos(theta), np.sin(theta)])
+    assert (hull @ normals).max(axis=0) == pytest.approx((points @ normals).max(axis=0))
+    record = {"offset_plan": {"plan": []}, "source": {"sha256": "a", "independent_phase_check": {}}}
+    with pytest.raises(ValueError, match="Wrong profile set"):
+        verify({"source": {"sha256": "b", "xy_mm": [hull]}}, np.zeros((1, 2)), record)

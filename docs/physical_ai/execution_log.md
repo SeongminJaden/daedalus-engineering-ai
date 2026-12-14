@@ -9144,3 +9144,30 @@ The [independent roller offset replay](pai-2-compression.md#independent-phase-of
 reproduced a center majority in all 594 WEB cases and no source cases.
 All 13 reports remained New without replies. The dashboard showed
 43 credits and no new optimization was submitted.
+
+### Simultaneous shoulder and elbow starts
+
+On 2026-12-14 we repeated the 3.1 ±0.2 mm offset grip study with
+`--layout-joint-acceleration j2_shoulder -3 3`. The elbow retained
+its ±4 rad/s² range. Each row gives the maximum required shoulder
+rating across nine recovered poses, three wall thicknesses and four
+acceleration combinations, including the 1.1 multiplier.
+
+| Shoulder acceleration range | Required shoulder rating | Margin at 190 N·m |
+| ---: | ---: | ---: |
+| ±2.50 rad/s² | 189.729202 N·m | +0.270798 N·m |
+| ±2.53 rad/s² | 189.999016 N·m | +0.000984 N·m |
+| ±2.54 rad/s² | 190.088954 N·m | −0.088954 N·m |
+| ±3.00 rad/s² | 194.226095 N·m | −4.226095 N·m |
+
+At ±3 rad/s² an independent integration of inertial and gravity moments
+over the hollow prisms and both point loads matched 648 signed outputs
+within 1e-10 N·m. The 3.3 mm wall governed at the extended endpoint.
+The near-zero margin at 2.53 rad/s² is sensitive to model uncertainty.
+These are instantaneous starts from rest. The study excludes moving
+loads, drivetrain losses and transient structural response.
+
+The [public hull replay](pai-2-compression.md#public-replay-of-independent-roller-offsets)
+reproduced every placement count and weakest peak share in the archived
+offset study. All 13 WEB reports remained New without replies. The
+balance was 43 credits and no new service job was submitted.

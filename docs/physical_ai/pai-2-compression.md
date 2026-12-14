@@ -605,6 +605,24 @@ The preceding replay command stores counts and limiting offsets under
 [`independent_phase_check`](workcell-web-400-short-replay.json) for
 each asset. Variable slip and continuous motion remain outside this test.
 
+#### Public replay of independent roller offsets
+
+Run `python -m scripts.replay_roller_hulls` from the repository root.
+The [48 planar hulls](workcell-web-400-roller-hulls.json) contain 576
+source and 1,345 WEB vertices in millimetres about their respective
+nominal axes. This replay needs no service account or decoded GLB.
+
+For any platen slope, the highest projected point maximizes a linear
+function over each profile. Its convex hull preserves that maximum.
+The replay checks the majority count and the lowest peak share in each
+of 22 placements against the full-profile record, with absolute share
+tolerance 1e-9. It reproduced 0 of 594 source and 594 of 594 WEB cases.
+These hulls omit internal geometry, pin connectivity and texture.
+
+To regenerate from the archived meshes, append
+`--extract artifacts/beta/complex-workcell-001`. Extraction verifies the
+two mesh digests and replays the test before writing the hull file.
+
 #### Which roller profiles reproduce the high central load?
 
 We evaluated all eight combinations of source and WEB roller profiles

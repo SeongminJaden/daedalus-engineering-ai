@@ -156,6 +156,9 @@ and both sampled deviations. [Wall tolerances](docs/physical_ai/execution_log.md
 starting the elbow from rest at up to ±4 rad/s² required a shoulder
 rating of 167.25 N·m after rounding up. A 160 N·m shoulder would hold
 the load but fail the startup check. [Inertial load verification](docs/physical_ai/execution_log.md#offset-grip-startup-torque).
+Starting the shoulder at +3 rad/s² while the elbow starts at +4 rad/s²
+raises the required shoulder rating to 194.23 N·m, exceeding the example
+190 N·m rating. [Simultaneous starts](docs/physical_ai/execution_log.md#simultaneous-shoulder-and-elbow-starts).
 
 [Project website](https://SeongminJaden.github.io/daedalus-engineering-ai/) · [한국어 소개](KR.md) · [Physical AI development plan](docs/physical_ai/README.md)
 

@@ -6227,3 +6227,32 @@ three walls. The acceleration interval is covered at each recovered
 pose because torque is affine in signed acceleration. This calculation
 does not determine transient structural stress, vibration, or behavior
 between the recovered poses.
+
+#### Start the shoulder and elbow together
+
+Repeat the 3.1 ±0.2 mm offset-grip startup study and append
+`--layout-joint-acceleration j2_shoulder -3 3`. The primary elbow
+retains its −4 through +4 rad/s² range. All joints start at zero speed.
+Each added joint supplies its own signed acceleration interval. Each
+output sees the sum of the corresponding inertia-matrix columns times
+their accelerations, plus the signed holding torque.
+
+| Actual wall | Minimum shoulder rating | Minimum elbow rating |
+| ---: | ---: | ---: |
+| 2.9 mm | 194.098250 N·m | 132.465110 N·m |
+| 3.1 mm | 194.162413 N·m | 132.484621 N·m |
+| 3.3 mm | 194.226095 N·m | 132.503984 N·m |
+
+The recovered extended pose with shoulder +3 and elbow +4 rad/s²
+governs both outputs. The 190 N·m shoulder fails the coupled start,
+while the 135 N·m elbow passes. Raising the shoulder rating to 195 N·m
+passes all three wall cases with the other ratings unchanged. The
+single-axis startup and static checks retain their separate results
+when run with their respective inputs.
+
+For each actual wall, the report gives the minimum and maximum signed
+torques and all governing acceleration corners for each output. The
+nominal option's `startup_governing_by_joint_across_walls` identifies a
+governing wall and pose per joint. The corner check is exact for the
+affine zero-speed rigid-body model with independent acceleration ranges.
+It adds no nonzero-speed, structural dynamics or trajectory qualification.

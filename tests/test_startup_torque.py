@@ -1637,8 +1637,8 @@ def test_layout_startup_torque_recovered_wall_variants_against_point_velocity_di
                 endpoint_orientation_tolerance_rad=math.radians(10),layout_startup_torque=True,
                 attachment_layouts=json.loads((root/"offset_grip.json").read_text()),attachment_layout_loads=loads,
                 layout_forearm_wall_cases_m=[(.0031,-.0002,.0002)],forearm_stress_limit_pa=7e6,tcp_bending_limit=[.1,0,0,.00037])
-    def check(shoulder):
-        result=startup_torque([0,.5,-1,.2,.5,.3],"j3_elbow",4.,limits_nm=[10,shoulder,135,15,69,15],**kwargs)
+    def check(shoulder,additional=None):
+        result=startup_torque([0,.5,-1,.2,.5,.3],"j3_elbow",4.,limits_nm=[10,shoulder,135,15,69,15],layout_joint_accelerations=additional,**kwargs)
         return result["mount_lift_forearm_length_study"]["candidates"][0]["endpoint_reach"]["attachment_layout_study"]["offset_grip"]
     row=check(190)
     study=row["static_wall_study"]
@@ -1666,3 +1666,24 @@ def test_layout_startup_torque_recovered_wall_variants_against_point_velocity_di
     weak=check(160)["static_wall_study"]
     assert weak["fully_verified_nominal_walls_m"]==[.0031]
     assert weak["static_and_startup_verified_nominal_walls_m"]==[]
+
+    coupled=check(190,[("j2_shoulder",-3.,3.)])["static_wall_study"]
+    assert coupled["fully_verified_nominal_walls_m"]==[.0031] and coupled["static_and_startup_verified_nominal_walls_m"]==[]
+    witness=coupled["options"][0]["startup_governing_by_joint_across_walls"]["j2_shoulder"]
+    assert (witness["stock"],witness["pose"])==("maximum","extended")
+    assert witness["minimum_rating_nm"]==pytest.approx(194.2260952)
+    assert witness["governing_combinations"][0]["accelerations_rad_s2"]=={"j3_elbow":4.,"j2_shoulder":3.}
+    upgraded=check(195,[("j2_shoulder",-3.,3.)])["static_wall_study"]
+    assert upgraded["static_and_startup_verified_nominal_walls_m"]==[.0031]
+
+
+def test_coupled_output_corners_report_mixed_signs_and_ties():
+    from projects.manipulator.startup_torque import _coupled_output_ratings
+    import numpy as np
+    r=_coupled_output_ratings(["a","b"],[0.,2.],np.array([[2.,-1.],[0.,1.]]),
+                              {"a":[-3.,3.],"b":[-4.,4.]},0.,[10.,5.])
+    a,b=r["joints"].values()
+    assert {tuple(c["accelerations_rad_s2"].values()) for c in a["governing_combinations"]}=={(-3.,4.),(3.,-4.)}
+    assert a["minimum_output_nm"]==-10 and a["maximum_output_nm"]==10 and a["passes"]
+    assert b["minimum_rating_nm"]==6 and not b["passes"]
+    assert len(b["governing_combinations"])==2
