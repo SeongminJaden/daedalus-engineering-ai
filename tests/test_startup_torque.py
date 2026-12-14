@@ -1484,3 +1484,40 @@ def test_attachment_spherical_cap_uses_position_tolerance_and_guard():
     assert evaluate((0,0,0),.011,math.pi)["necessary_angle_witness"]["excluded_even_at_pi"]
     assert evaluate((0,1,0),1.011,math.pi)["excludes_orientation_tolerance"]
     assert not evaluate((0,-1,0),1.01,math.pi)["excludes_orientation_tolerance"]
+
+
+def test_named_endpoint_layouts_hold_targets_and_loads_fixed():
+    import json
+    import math
+    from pathlib import Path
+    path=Path(__file__).resolve().parents[1]/"projects/manipulator/endpoint_attachment_layouts.json"
+    layouts=json.loads(path.read_text())
+    kwargs=dict(acceleration_range_rad_s2=(-4,4),speed_range_rad_s=(-2,1),limits_nm=[10,190,135,15,69,15],
+                additional_poses={"extended":[0]*6,"folded":[0,.7,-1.4,0,.7,0]},interior_samples=3,
+                motor_ratios=[49],rotor_inertia_kg_m2=.0005,braking_power_limit_w=205.5,travel_rad=-.27,
+                mount_lift_reach_m=.036,forearm_length_changes_m=[.004],floor_aware_endpoint_ik=True,
+                tip_floor_height_m=0.,floor_clearance_m=.005,section_overrides={"forearm":Section(.076,.043,.0036)},
+                stroke_envelope_links=["forearm","wrist_roll_body","wrist_pitch_body","tool_flange"],
+                endpoint_orientation_tolerance_rad=math.radians(10),payload_kg=20.6,payload_com_m=(.08,.04,.02),
+                tool_mass_kg=.5,tool_com_m=(.051,0,0))
+    result=startup_torque([0,.5,-1,.2,.5,.3],"j3_elbow",4.,attachment_layouts=layouts,**kwargs)
+    original=result["mount_lift_endpoint_reach"]
+    study=result["mount_lift_forearm_length_study"]["candidates"][0]["endpoint_reach"]["attachment_layout_study"]
+    for name,counts in zip(layouts,[(2,7,0),(7,2,0),(8,0,1),(8,0,1)],strict=True):
+        row=study[name]
+        assert tuple(len(row[key]) for key in ("accepted_poses","excluded_poses","unknown_poses"))==counts
+        assert row["status"]==("excluded" if counts[1] else "unknown")
+        for pose,sol in row["endpoint_ik"]["poses"].items():
+            assert sol["target_world_m"]==original["poses"][pose]["target_world_m"]
+    assert result["tool_mass_kg"]==.5 and result["tool_com_m"]==[.051,0.,0.]
+    assert result["payload_kg"]==20.6 and result["payload_com_m"]==[.08,.04,.02]
+    with pytest.raises(ValueError,match="layout"):
+        startup_torque([0,.5,-1,.2,.5,.3],"j3_elbow",4.,attachment_layouts={"missing":[]},**kwargs)
+
+    offset=json.loads(path.with_name("offset_grip.json").read_text())
+    kwargs["section_overrides"]["tool_flange"]=Section(.032,.032,.004)
+    revised=startup_torque([0,.5,-1,.2,.5,.3],"j3_elbow",4.,attachment_layouts=offset,**kwargs)
+    reach=revised["mount_lift_forearm_length_study"]["candidates"][0]["endpoint_reach"]
+    row=reach["attachment_layout_study"]["offset_grip"]
+    assert row["status"]=="feasible" and len(row["accepted_poses"])==9
+    assert min(p["minimum_height_m"] for p in row["endpoint_ik"]["poses"].values()) == pytest.approx(.0067337224)

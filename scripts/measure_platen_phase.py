@@ -11,8 +11,12 @@ from scripts.measure_workcell_roller_turn import roller_profiles
 
 def sweep(profiles, centers, travel_mm, samples):
     """Use row vectors, positive counterclockwise rotation from the stored mesh."""
+    return at_angles(profiles, centers, travel_mm, np.arange(samples) * (360. / samples))
+
+
+def at_angles(profiles, centers, travel_mm, degrees):
     rows = []
-    for degree in np.arange(samples) * (360. / samples):
+    for degree in degrees:
         angle = np.radians(degree)
         c, s = np.cos(angle), np.sin(angle)
         rotation = np.array([[c, s], [-s, c]])

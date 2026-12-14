@@ -518,6 +518,21 @@ After a relevant optimizer update, the three-angle screen costs 66
 static evaluations per mesh. A changed profile can move the peaks.
 Use the complete grid before concluding that an issue has disappeared.
 
+#### Sensitivity of the short replay to spring travel
+
+Keeping the three angles fixed, we varied full-load travel W/k by 20%
+around the 0.5 mm case. The source had no center majority at any of
+the three settings. On the WEB export the screen covered 22 of 22
+placements at 0.4 and 0.5 mm, but only 20 at 0.6 mm.
+
+Rescanning the 144-angle grid at the two missed centers, 1 and 5,
+found nine and four majority angles respectively. Both reproduced at
+230°, 232.5° and 235°. Thus an extra check at 232.5° covers both misses
+for this model. The three-angle result depends on the spring assumption.
+
+Replay with `python -m scripts.replay_platen_phases` on the archived
+assets. [Hashes, peak shares and missed-center rescans](workcell-web-400-short-replay.json).
+
 #### Which roller profiles reproduce the high central load?
 
 We evaluated all eight combinations of source and WEB roller profiles

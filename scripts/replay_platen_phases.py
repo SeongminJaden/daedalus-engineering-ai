@@ -1,0 +1,56 @@
+"""Replay the archived three-angle screen at fixed placements and varied W/k."""
+import hashlib
+import json
+from pathlib import Path
+
+import numpy as np
+
+from scripts.measure_platen_phase import at_angles
+from scripts.measure_workcell_roller_turn import roller_profiles
+from scripts.select_platen_phases import select
+
+
+def replay(profiles, axes, angles, travel_mm):
+    hits, peaks = [], []
+    for i in range(1, len(axes)-1):
+        centers = (axes[i-1:i+2] - axes[i])*1000
+        middle = at_angles(profiles[i-1:i+2], centers, travel_mm, angles)[:, 1]
+        peaks.append(float(max(middle)))
+        hits.append(np.flatnonzero(middle > .5).tolist())
+    return dict(full_load_travel_mm=travel_mm, peak_center_shares=peaks,
+                centers_by_angle=[[i for i, steps in enumerate(hits, 1) if j in steps] for j in range(len(angles))],
+                missed_centers=[i for i, steps in enumerate(hits, 1) if not steps])
+
+
+def measure(directory, data):
+    record = json.loads((data / "workcell-web-400-platen-phase.json").read_text())
+    plan = select(record["all_triplets"]["decoded"])
+    angles = [p["degrees"] for p in plan]
+    axes = np.array(json.loads((data / "workcell-web-400-roller-width.json").read_text())["axes_xy_m"])
+    result = dict(job=record["job"], degrees=angles, width_m=record["width_m"])
+    for key, name in (("source", "workcell.glb"), ("decoded", "decoded.glb")):
+        path = directory / name
+        digest = hashlib.sha256(path.read_bytes()).hexdigest()
+        if digest != record[key]["sha256"]:
+            raise ValueError(f"Digest mismatch for {name}")
+        profiles = list(roller_profiles(path, axes, record["width_m"]))
+        cases = [replay(profiles, axes, angles, d) for d in (.4, .5, .6)]
+        if key == "decoded" and cases[1]["centers_by_angle"] != [p["centers"] for p in plan]:
+            raise ValueError("Nominal replay differs from the archived angle selection")
+        result[key] = dict(sha256=digest, cases=cases)
+        if key == "decoded":
+            # Only rescan placements missed at the larger full-load travel.
+            case = cases[-1]
+            grid = np.arange(144)*2.5
+            hits = {}
+            for i in case["missed_centers"]:
+                centers = (axes[i-1:i+2]-axes[i])*1000
+                shares = at_angles(profiles[i-1:i+2], centers, case["full_load_travel_mm"], grid)
+                hits[str(i)] = grid[shares[:, 1] > .5].tolist()
+            case["rescan_majority_degrees"] = hits
+    return result
+
+
+if __name__ == "__main__":
+    print(json.dumps(measure(Path("artifacts/beta/complex-workcell-001"),
+                             Path("docs/physical_ai")), indent=2, allow_nan=False))

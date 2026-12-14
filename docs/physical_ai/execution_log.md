@@ -9019,3 +9019,19 @@ covers all 22 placements at three angles. A separate integer set-cover
 solve verified minima of three angles for single samples and six for
 samples with qualifying neighbors. All 13 WEB reports remained New
 without replies. The balance was 43 credits and no job was submitted.
+
+### 2026-12-14 · Offset grip and short replay sensitivity
+
+At 10° frame tolerance, the original layout passed two endpoints, a
+shorter tool passed seven and the contacting grip passed eight. With
+the [offset grip and reduced flange](../../core/assembly/README.md#offset-grip-and-reduced-flange),
+all nine tool positions passed at 36 mm lift and 4 mm forearm extension.
+Separate root and wrist translation replay verified joint limits,
+orientation, position and box heights. Minimum clearance was 6.734 mm.
+This moves the part relative to the tool and keeps the prior load inputs.
+It does not qualify the assembly, grasp or original workpiece placement.
+
+The [short WEB replay](pai-2-compression.md#sensitivity-of-the-short-replay-to-spring-travel)
+missed two placements at W/k = 0.6 mm. Both reproduced at 232.5°.
+All 13 reports remained New without replies. The balance was 43 credits
+and no new optimization was submitted.

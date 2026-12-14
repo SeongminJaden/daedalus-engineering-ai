@@ -6039,3 +6039,62 @@ not establish a common feasible orientation or joint configuration.
 Inspect `attachment_orientation_bound` for the governing height and
 angle witnesses, and `geometrically_excluded_by_attachment` for the
 affected starts. Link boxes, joint limits and paths need their own checks.
+
+#### Compare alternative tool and grip geometry at fixed tool targets
+
+Use the 4 mm forearm extension, 36 mm lift, 5 mm floor clearance, 10°
+orientation tolerance and four distal link envelopes from the preceding
+study. From the repository root, add the following option.
+
+```sh
+--attachment-layouts projects/manipulator/endpoint_attachment_layouts.json
+```
+
+The JSON object maps each layout name to its complete list of named
+tool-frame boxes. Python accepts the same mapping as `attachment_layouts`.
+Each candidate has its own geometry and uses the same original world
+tool-origin targets and the same orientation references.
+
+| Layout | Accepted starts | Geometrically excluded | Unresolved |
+| --- | ---: | ---: | ---: |
+| Original tool and grip | 2 | 7 | 0 |
+| Shorter, narrower tool with original grip | 7 | 2 | 0 |
+| Shorter tool with raised grip | 8 | 0 | 1 |
+| Shorter tool with contacting grip | 8 | 0 | 1 |
+
+The original 102 × 40 × 40 mm tool becomes 50 × 24 × 24 mm. The raised
+grip moves the workpiece center to (40,65,0) mm, leaving a 13 mm gap
+between the box faces. It is a clearance sensitivity example. The
+contacting layout sets the center to (40,52,0) mm so both faces meet
+at tool-local Y = 12 mm. Both give a 17.979° primary witness. Neither
+produces a verified 10° primary configuration. Face contact alone does
+not establish a load-bearing grip.
+
+Read `endpoint_reach.attachment_layout_study` for the status, accepted,
+excluded and unresolved starts, and the detailed endpoint witnesses.
+A layout is feasible when every start has an accepted witness. One
+geometric exclusion rules it out for the complete set. Otherwise, a
+missing witness leaves it unknown. This comparison changes the box
+geometry only. Moving a grip changes the world workpiece placement.
+The input masses and centers of mass, and the resulting load estimates,
+are carried through unchanged. Recalculate loads with the proposed
+physical grip before making a structural or actuator decision.
+
+#### Offset grip and reduced flange
+
+Keep the preceding study's forearm override and replace its layout file
+with the following options.
+
+```sh
+--compare-section tool_flange .032 .032 .004 \
+--attachment-layouts projects/manipulator/offset_grip.json
+```
+
+This example uses a 50 × 20 × 20 mm tool centered at (25, 11, 0) mm.
+Its upper face meets the 80 mm cube at local Y = 21 mm. At the same
+tool pose the cube center moves by (−70, +21, −20) mm in tool coordinates
+relative to the original example. All nine endpoints satisfy the 10°
+limit and the 5 mm clearance requirement. The primary flange corner
+has the smallest clearance, 6.734 mm. The result covers endpoint
+geometry only. The new flange section, fastening interface, load path,
+workpiece targets and connecting trajectories require separate checks.

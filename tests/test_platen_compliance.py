@@ -193,3 +193,14 @@ def test_three_angles_cover_the_export_and_no_pair_does():
             j = round(item["degrees"]/2.5)
             for delta in ((-1, 0, 1) if neighbors else (0,)):
                 assert set(item["centers"]) <= sets[(j+delta) % 144]
+
+
+def test_short_replay_checks_nominal_and_shifted_spring_travel():
+    from scripts.replay_platen_phases import replay
+
+    axes = np.array([[-.05, 0.], [0., 0.], [.05, 0.]])
+    profiles = [np.array([[r, 0.]]) for r in (0., .13, 0.)]
+    nominal = replay(profiles, axes, [90., 270.], .5)
+    assert nominal["centers_by_angle"] == [[1], []]
+    assert not nominal["missed_centers"]
+    assert replay(profiles, axes, [90., 270.], .6)["missed_centers"] == [1]
