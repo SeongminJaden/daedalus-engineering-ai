@@ -11227,3 +11227,40 @@ reached its lowest simulated threshold at 22.690° in the upper half.
 Next isolate the role of encoder precision at that code. The WEB
 guide and issue list were checked. All 13 reports remained New with
 no replies and 43 credits remained. No new upload or manual report.
+
+### Mass reserve under placement error
+
+How much heavier can the 20.61 kg workpiece be at the rounded center
+(−104, 35.55, −0.59) mm? The [mass study](offset-grip-mass-tolerance.json)
+uses the same four poses and 10 mm fixture envelope. The table reports
+additional mass allowed by the continuous torque proxy, in grams.
+Both bills gave the same limits. Tilted tool roll governed every case.
+
+| Error on each axis (mm) | Fixed center (g) | Center optimized for this error (g) |
+| ---: | ---: | ---: |
+| ±0.20 | 235.0 | 470.2 |
+| ±0.30 | 123.7 | 243.7 |
+| ±0.35 | 68.4 | 132.2 |
+| ±0.40 | 13.5 | 22.0 |
+
+At ±0.40 mm, moving the nominal center buys just 8.5 g. Tightening
+placement to ±0.30 mm at the existing center buys 110.2 g. For an
+illustrative 100 g mass allowance, the latter passes the static screen.
+The optimized points can lie on fixture limits and need separate
+assembly checks. The model excludes motion, temperature and any
+additional mass at a different center.
+
+Run `python -m scripts.check_offset_mass`. A linear program uses
+mass and three first moments as variables. Each of eight placement
+corners must stay within the fixture and both signed torque limits.
+The [fixed-center solver](../../core/assembly/README.md#size-workpiece-mass-for-uncertain-center-placement)
+reproduced the optimized maxima within 10⁻⁸ kg. In all 16 cases,
+forward holding passed all eight corners 1 g below the limit and
+failed at a limiting corner 1 g above. Next model a separate fixture
+mass with its own moment arm.
+
+WEB job 400 [angle uncertainty](pai-2-compression.md#angle-uncertainty-at-a-single-code)
+changed the separation decision only under the higher hypothetical
+sensor error. The guide and 13 New reports showed no actionable
+update. No upload or issue submission was made. Balance remained
+43 credits. Next distinguish independent and common force offsets.

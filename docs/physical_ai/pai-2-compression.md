@@ -2641,6 +2641,32 @@ regression replays the witness forces from the hulls at the fitted
 loads. This comparison uses archived WEB geometry and synthetic
 sensor assumptions. It does not measure an installed encoder.
 
+#### Angle uncertainty at a single code
+
+At the 22.690° reading, keep the load and phase assumptions from the
+upper window and restrict the true angle around the code. The radius
+includes all angle uncertainty. It is not a hardware resolution rating.
+
+| Radius (°) | Angles per phase | First shared reading (% W₀ per channel) |
+| ---: | ---: | ---: |
+| 0 | 1 | 0.057879 |
+| 0.001 | 3 | 0.057255 |
+| 0.002 | 5 | 0.056985 |
+| 0.003 | 7 | 0.056715 |
+| 0.004 | 9 | 0.056445 |
+
+For the hypothetical ±0.057% channel error, the ±0.002° interval
+admits a shared reading while ±0.001° excludes it. Only 0.000015
+percentage points separate the former threshold from the assumed
+error. At the original ±0.05% all five intervals separate the profiles.
+Even exact angle knowledge leaves uncertainty in the neighboring
+phases and total load. No minimum hardware specification follows.
+
+Run `python -m scripts.check_force_segments --precision` for the
+[five force comparisons](workcell-web-400-force-precision.json).
+The widest interval reproduces the upper-window result. The regression
+recomputes all ten witness vectors from the original and decoded hulls.
+
 #### Which roller profiles reproduce the high central load?
 
 We evaluated all eight combinations of source and WEB roller profiles

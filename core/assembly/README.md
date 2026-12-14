@@ -8118,3 +8118,30 @@ errors apply to the workpiece center only. No probability distribution
 or uncertainty in orientation, payload mass or joint angle is assumed.
 Read `payload_com_direction_capacity.placement_tolerance` for these
 results alongside the nominal intervals.
+
+#### Size workpiece mass for uncertain center placement
+
+```sh
+python -m projects.manipulator.drive_mount_gravity \
+  docs/physical_ai/offset-grip-flex-bom.csv docs/physical_ai/offset-grip-flex-masses.json \
+  docs/physical_ai/offset-grip-mount-poses.json --static-loads docs/physical_ai/offset-grip-static-loads.json \
+  --size-static-payload --payload-com-tolerance-m .001 .002 .003
+```
+
+At the nominal workpiece center (10, 61, 0) mm, the peak holding limit
+is 21.236412 kg. Independent uncertainties of ±1, ±2 and ±3 mm reduce
+the range that passes throughout the placement box to **0–19.716256 kg**.
+The continuous-rating proxy admits **0–11.230557 kg**. Thus the
+20.61 kg workpiece passes the nominal peak screen but exceeds the
+placement-robust upper limit by 0.893744 kg. The tilted tool-roll joint
+sets both bounds. A limiting offset is (−1, +2, +3) mm, where the signed
+workpiece moment is −0.477274 N·m/kg. The Plus BOM gives the same limits.
+
+For each joint and sampled pose the solver uses the smallest and largest
+workpiece torque **per kg** over the uncertainty box, then intersects
+both affine torque inequalities over nonnegative mass. The placement
+term scales with the unknown workpiece mass. Read
+`payload_capacity.placement_tolerance` for the system and per-joint
+intervals and witness offsets. This mass study refers to the fixed
+nominal center. A separately requested directional study varies the
+center at the specified input mass.

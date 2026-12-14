@@ -50,6 +50,25 @@ def measure(data, window=None):
         window = ref["command_deg"], ref["code_deg"]
     limits = (.998,1.002)
     prior, ticks, grids = force_grid(data, limits, window, evaluate=segment)
+    return compare(prior,ticks,grids,window,limits)
+
+
+def precision(data):
+    archive = json.loads((data / "workcell-web-400-force-upper.json").read_text())
+    ref = min(archive,key=lambda r:r["error"])
+    window = ref["command_deg"],ref["code_deg"]
+    limits = ref["load_limits"]
+    prior,ticks,grids = force_grid(data,limits,window,evaluate=segment)
+    rows = []
+    for radius in range(5):
+        mask = abs(ticks[0]-round(1000*window[1])) <= radius
+        subset = {k:v[:,:,mask] for k,v in grids.items()}
+        rows.append(dict(radius_mdeg=radius,**compare(prior,ticks[:,mask],subset,window,limits)))
+    np.testing.assert_allclose(rows[-1]["error"],ref["error"],atol=1e-10,rtol=0)
+    return rows
+
+
+def compare(prior,ticks,grids,window,limits):
     source, web = [grids[key].reshape(-1,2,3) for key in ("source","decoded")]
     upper = minimum_error(source[:,0],web[:,0])["error"]
     lo, hi = web.min(axis=1), web.max(axis=1)
@@ -77,6 +96,7 @@ if __name__ == "__main__":
 
     parser = argparse.ArgumentParser(description=__doc__)
     group = parser.add_mutually_exclusive_group()
+    group.add_argument("--precision",action="store_true",help="Narrow the angle interval compatible with a single reading")
     group.add_argument("--upper",action="store_true",help="Finish the upper half of the 22.670 degree command window")
     group.add_argument("--adjacent",action="store_true",help="Compare neighboring codes and the clipped command window")
     data = Path("docs/physical_ai")
@@ -84,5 +104,8 @@ if __name__ == "__main__":
     args = parser.parse_args()
     if args.upper:
         windows = [(22.670,code) for code in (22.685,22.690,22.695)]
-    result = [measure(data,w) for w in windows] if args.adjacent or args.upper else measure(data)
+    if args.precision:
+        result = precision(data)
+    else:
+        result = [measure(data,w) for w in windows] if args.adjacent or args.upper else measure(data)
     print(json.dumps(result, indent=2, allow_nan=False))

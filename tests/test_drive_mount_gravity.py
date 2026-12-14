@@ -316,3 +316,47 @@ def test_rounded_offset_grip_placement_rejects_overstated_tolerance():
             robust = result["static_holding"]["payload_com_direction_capacity"]["placement_tolerance"]
             q = robust["fixture_box"]["continuous_proxy"]
             assert (q["status"]=="feasible" and q["minimum_distance_m"]<=0<=q["maximum_distance_m"]) == expected
+
+
+def test_placement_robust_mass_interval_matches_independent_corner_intersection_even_at_zero_input_load():
+    from itertools import product
+    rows,masses,names=study_inputs()
+    for row in rows:
+        row.update(ratio=10.,blocked_output_transfer_factor=.5,motor_torque_rating_nm=100.,
+                   output_torque_rating_nm=500.,motor_continuous_torque_nm=80.)
+    rows[-1].update(output_torque_rating_nm=4.,motor_continuous_torque_nm=.5)
+    reference=[.01,.07,.125]
+    widths=[.001,.002,.003]
+    load=dict(tool_mass_kg=.3,tool_com_m=[.02,-.01,.02],payload_kg=0.,payload_com_m=reference)
+    poses={"straight":[0.]*6,"bent":[.3,.5,-.7,.5,.35,-.6]}
+    def evaluate(com,**options):
+        return drive_mount_gravity(rows,masses,poses,static_loads=dict(load,payload_com_m=com),
+                                   size_static_payload=True,**options)["static_holding"]["payload_capacity"]
+    robust=evaluate(reference,payload_com_tolerance_m=widths)["placement_tolerance"]
+    corners=[evaluate([x+s*t for x,s,t in zip(reference,signs,widths)]) for signs in product((-1,1),repeat=3)]
+    for mode in ("peak","continuous_proxy"):
+        r=robust[mode]
+        assert r["status"]=="feasible" and len(r["per_joint"])==6
+        assert r["minimum_payload_kg"]==max(c[mode]["minimum_payload_kg"] for c in corners)
+        assert r["maximum_payload_kg"]==pytest.approx(min(c[mode]["maximum_payload_kg"] for c in corners),abs=1e-13)
+        w=r["upper_witnesses"][0]
+        assert w["placement_torque_support_nm_per_kg"]>0
+        assert [abs(t) for t in w["offset_tool_m"]]==widths
+    zero=evaluate(reference,payload_com_tolerance_m=[0.]*3)
+    assert zero["placement_tolerance"]["peak"]==zero["peak"]
+    both=evaluate(reference,payload_com_tolerance_m=widths,size_payload_com_direction=[1,1,0])
+    assert both["placement_tolerance"]==robust
+
+
+def test_fixture_mass_program_uses_worst_offset_on_both_torque_sides():
+    import numpy as np
+    from scripts.check_offset_mass import best_center
+
+    # The y faces are at 2 and 6 mm. A nominal 3 mm center with ±1 mm
+    # error gives a worst arm of 4 mm for either torque sign.
+    for sign in (-1,1):
+        mass, point = best_center(np.array([sign*2.]), np.array([10.]),np.zeros(1),
+                                  np.array([[0.,sign,0.]]),np.array([-1.,2.,-1.]),
+                                  np.array([1.,6.,1.]),1.)
+        assert mass == pytest.approx(2.)
+        assert point == pytest.approx([0.,3.,0.])

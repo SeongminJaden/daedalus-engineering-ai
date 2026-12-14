@@ -83,7 +83,10 @@ def _payload_range(constraints,*,unit="payload_kg",box=None):
             i = "xyz".index(key[1])
             return dict(criterion="fixture_box",axis=key[1],face="maximum" if sign>0 else "minimum",
                         coordinate_m=float(box[(3 if sign>0 else 0)+i]))
-        placement = dict(offset_tool_m=list(key[2]),placement_torque_support_nm=float(key[3])) if len(key)>2 else {}
+        placement = {}
+        if len(key)>2:
+            support_unit = "placement_torque_support_nm_per_kg" if unit=="payload_kg" else "placement_torque_support_nm"
+            placement = dict(offset_tool_m=list(key[2]),**{support_unit:float(key[3])})
         return dict(**placement,joint=key[0],pose=key[1],rating_side="positive" if sign>0 else "negative",
                     fixed_torque_nm=float(bias),**{slope_key:float(slope)},output_cap_nm=float(cap),
                     limiting_criteria=criteria)
@@ -113,24 +116,32 @@ def _fixture_box_study(box,reference,direction,modes):
     return result
 
 
-def _robust_placement(reference,direction,modes,gradients,tolerance,box):
+def _range_by_joint(rows,unit):
+    result = _payload_range(rows,unit=unit)
+    axes = dict.fromkeys(key[0] for key in rows)
+    result["per_joint"] = {axis:_payload_range({key:value for key,value in rows.items() if key[0]==axis},unit=unit) for axis in axes}
+    return result
+
+
+def _robust_placement(reference,direction,modes,gradients,tolerance,box,*,unit,gradient_scale):
     robust = {}
     for mode,constraints in modes.items():
         rows = {}
         for key,(bias,slope,cap,criteria) in constraints.items():
             gradient = gradients[key]
             corner = tuple(t if g>=0 else -t for g,t in zip(gradient,tolerance))
-            support = sum(g*Fraction(t) for g,t in zip(gradient,corner))
+            support = gradient_scale*sum(g*Fraction(t) for g,t in zip(gradient,corner))
             if not support or cap is None:
                 rows[key] = (bias,slope,cap,criteria)
             else:
                 for side in (-1,1):
                     offset = tuple(side*t for t in corner)
-                    rows[(*key,offset,support)] = (bias+side*support,slope,cap,criteria)
+                    adjusted = (bias,slope+side*support) if unit=="payload_kg" else (bias+side*support,slope)
+                    rows[(*key,offset,support)] = (*adjusted,cap,criteria)
         robust[mode] = rows
     result = dict(half_widths_tool_m=list(tolerance))
     for mode,rows in robust.items():
-        result[mode] = _payload_range(rows,unit="distance_m")
+        result[mode] = _range_by_joint(rows,unit) if unit=="payload_kg" else _payload_range(rows,unit=unit)
     if box is not None:
         minimum = [Fraction(v)+Fraction(t) for v,t in zip(box[:3],tolerance)]
         maximum = [Fraction(v)-Fraction(t) for v,t in zip(box[3:],tolerance)]
@@ -203,6 +214,8 @@ def _holding_assessment(arm,rows,cases,load,size_payload,com_axis,direction,box,
             criteria = [name for name,cap in (("gearbox_output",gearbox),("blocked_motor_peak",motor)) if cap==limit]
             continuous_criteria = ([k for k,v in (("gearbox_output",gearbox),("blocked_motor_continuous_proxy",continuous))
                                     if v==min(gearbox,continuous)] if continuous is not None else [])
+            if tolerance is not None:
+                gradients[axis,label] = derivatives
             if size_payload:
                 capacity_rows["peak"][axis,label] = (bias,slope,limit,criteria)
                 capacity_rows["continuous_proxy"][axis,label] = (bias,slope,
@@ -215,8 +228,6 @@ def _holding_assessment(arm,rows,cases,load,size_payload,com_axis,direction,box,
                 else:
                     derivative = mass*sum(value*Fraction(d) for value,d in zip(derivatives,direction))
                     origin = exact
-                    if tolerance is not None:
-                        gradients[axis,label] = [mass*v for v in derivatives]
                 coordinate_rows["peak"][axis,label] = (origin,derivative,limit,criteria)
                 coordinate_rows["continuous_proxy"][axis,label] = (origin,derivative,
                         min(gearbox,continuous) if continuous is not None else None,continuous_criteria)
@@ -250,13 +261,13 @@ def _holding_assessment(arm,rows,cases,load,size_payload,com_axis,direction,box,
             studies.append(("payload_com_direction_capacity",coordinate_rows,"distance_m",dict(metadata,unit_direction_tool=direction)))
     for field,modes,unit,study in studies:
         for mode,constraints in modes.items():
-            intersection = _payload_range(constraints,unit=unit)
-            intersection["per_joint"] = {axis:_payload_range({k:v for k,v in constraints.items() if k[0]==axis},unit=unit) for axis in names}
-            study[mode] = intersection
+            study[mode] = _range_by_joint(constraints,unit)
         if field=="payload_com_direction_capacity" and box is not None:
             study["fixture_box"] = _fixture_box_study(box,load["payload_com_m"],direction,modes)
-        if field=="payload_com_direction_capacity" and tolerance is not None:
-            study["placement_tolerance"] = _robust_placement(load["payload_com_m"],direction,modes,gradients,tolerance,box)
+        if tolerance is not None and field in ("payload_capacity","payload_com_direction_capacity"):
+            varying_mass = field=="payload_capacity"
+            study["placement_tolerance"] = _robust_placement(load["payload_com_m"],direction,modes,gradients,tolerance,
+                    None if varying_mass else box,unit=unit,gradient_scale=1 if varying_mass else Fraction(load["payload_kg"]))
         result[field] = study
     return result
 
@@ -265,9 +276,9 @@ def _holding_assessment(arm,rows,cases,load,size_payload,com_axis,direction,box,
 def drive_mount_gravity(bom_rows,masses,poses,*,static_loads=None,size_static_payload=False,size_payload_com_axis=None,size_payload_com_direction=None,payload_com_box_m=None,payload_com_tolerance_m=None):
     if payload_com_tolerance_m is not None:
         t = payload_com_tolerance_m
-        if (size_payload_com_direction is None or not isinstance(t,(list,tuple)) or len(t)!=3 or
+        if ((size_payload_com_direction is None and not size_static_payload) or not isinstance(t,(list,tuple)) or len(t)!=3 or
                 any(type(v) not in (int,float) or not math.isfinite(v) or v<0 for v in t)):
-            raise ValueError("Placement tolerance requires a CoM direction and three nonnegative finite half widths")
+            raise ValueError("Placement tolerance requires payload mass or direction sizing and three nonnegative finite half widths")
     if payload_com_box_m is not None:
         box = payload_com_box_m
         if (size_payload_com_direction is None or not isinstance(box,(list,tuple)) or len(box)!=6

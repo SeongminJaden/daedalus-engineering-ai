@@ -1291,7 +1291,7 @@ def test_continuous_force_match_inside_segment_and_contact_guard():
     assert np.mean(ends, axis=0) == pytest.approx([.2, .6, .2])
 
 
-@pytest.mark.parametrize("archive", ["force-adjacent","force-upper"])
+@pytest.mark.parametrize("archive", ["force-adjacent","force-upper","force-precision"])
 def test_adjacent_code_witnesses_replay_under_actual_load(archive):
     import json
     from pathlib import Path
@@ -1306,7 +1306,12 @@ def test_adjacent_code_witnesses_replay_under_actual_load(archive):
     plan = read("phase-readback")
     settings = plan["settings"]
     rows = read(archive)
-    assert len(rows) == 3
+    if archive == "force-precision":
+        assert [r["radius_mdeg"] for r in rows] == list(range(5))
+        assert all(a["error"] >= b["error"] for a,b in zip(rows,rows[1:]))
+        assert rows[1]["error"] > .00057 >= rows[2]["error"]
+    else:
+        assert len(rows) == 3
     assert min(rows, key=lambda r:r["error"])["error"] < read("force-segments")["error"]
     for row in rows:
         center = row["center"]
@@ -1315,7 +1320,7 @@ def test_adjacent_code_witnesses_replay_under_actual_load(archive):
         for side,profile in (("source","source"),("web","decoded")):
             w = row[side]
             assert abs(w["angle_deg"]-row["command_deg"]) <= .025000001
-            assert abs(w["angle_deg"]-row["code_deg"]) <= .004000001
+            assert abs(w["angle_deg"]-row["code_deg"]) <= row.get("radius_mdeg",4)/1000 + 1e-9
             left,right = phases[w["phase"]]
             lanes = []
             for i,offset in enumerate(np.asarray(base)+[left,0,right],center-1):
