@@ -5296,3 +5296,26 @@ bound is −22.07884 m, set by wrist pitch; the holding model supplies no
 physical packaging boundary. The interval comes from signed torque
 responses to shifting the gravity line of action. Stress, TCP bending,
 clearance and dynamic inertia need their own checks for an altered tool.
+
+#### Combine tool balance and structural limits
+
+For the 75 × 44 × 3.6 mm example above, add
+`--tcp-bending-limit .1 0 0 .00037 --forearm-stress-limit-pa 7000000`
+to the `--size-tool-com-x` run. The report field
+`structural_and_holding_tool_com_x_interval` intersects the holding
+interval with the supplied structural limits across the nine poses.
+Only mass distribution changes. The 100 mm working point, tool mass,
+workpiece and external geometry stay fixed.
+
+| TCP allowance | Forearm stress limit | Maximum tool center X | Active limit |
+| ---: | ---: | ---: | --- |
+| 370 µm | 7 MPa | 50.950116 mm | Extended shoulder |
+| 353.98 µm | 7 MPa | 50.317930 mm | Extended TCP displacement |
+| 370 µm | 6.4605 MPa | 50.233530 mm | Primary pose, +Y,+Z root corner |
+
+The last two rows use illustrative thresholds to isolate the limiting
+condition. Under gravity the signed corner stresses and displacement
+vectors vary linearly with the change in X. Each pose constrains the
+displacement magnitude and each forearm corner constrains signed normal
+stress. The resulting interval describes static loads. Packaging,
+tool compliance and acceleration require separate checks.

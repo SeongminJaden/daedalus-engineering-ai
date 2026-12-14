@@ -185,6 +185,51 @@ def root_stress_payload_interval(base_interval, unloaded, unit_load, limit_pa, *
     return result
 
 
+def structural_tool_x_interval(holding, origin, shifted, nominal_x, tcp, stress_limit):
+    """Intersect signed CoM-X holding bounds with affine gravity beam responses."""
+    if not holding["feasible"]:
+        return dict(feasible=False, reason="holding_torque", holding=holding, minimum_x_m=None, maximum_x_m=None)
+    low = holding["minimum_x_m"] if holding["minimum_x_m"] is not None else -math.inf
+    high = holding["maximum_x_m"] if holding["maximum_x_m"] is not None else math.inf
+    lower = dict(criterion="holding_torque", witnesses=holding["lower_limiting_joints"]) if math.isfinite(low) else None
+    upper = dict(criterion="holding_torque", witnesses=holding["upper_limiting_joints"]) if math.isfinite(high) else None
+    def clip(bounds, witness):
+        nonlocal low, high, lower, upper
+        if bounds is None:
+            return False
+        near,far = bounds
+        if near > low:
+            low, lower = near, witness
+        if far < high:
+            high, upper = far, witness
+        return low <= high
+
+    for pose,row in origin["tool_bending"]["poses"].items():
+        if tcp is not None:
+            def point(r):
+                return np.asarray(r["displacement_tool_m"]) + np.cross(r["rotation_tool_rad"],tcp[:3])
+            b = point(row)
+            slope = point(shifted["tool_bending"]["poses"][pose]) - b
+            witness = dict(criterion="tcp_bending",pose=pose)
+            if not clip(_line_sphere_interval(b,slope,tcp[3]), witness):
+                return dict(feasible=False,minimum_x_m=None,maximum_x_m=None,conflict=witness,lower=lower,upper=upper)
+        if stress_limit is not None:
+            for corner,b in origin["root_corner_stresses_pa"][pose]["forearm"].items():
+                slope = shifted["root_corner_stresses_pa"][pose]["forearm"][corner] - b
+                if slope:
+                    bounds = sorted(((-stress_limit-b)/slope, (stress_limit-b)/slope))
+                else:
+                    bounds = (-math.inf,math.inf) if abs(b) <= stress_limit else None
+                witness = dict(criterion="forearm_root_normal_stress", pose=pose, corner=corner,
+                               signed_bias_pa=b, signed_slope_pa_per_m=slope)
+                if not clip(bounds,witness):
+                    return dict(feasible=False,minimum_x_m=None,maximum_x_m=None,conflict=witness,lower=lower,upper=upper)
+    return dict(feasible=True, minimum_x_m=low if math.isfinite(low) else None,
+                maximum_x_m=high if math.isfinite(high) else None, lower=lower, upper=upper,
+                nominal_x_m=nominal_x, nominal_passes=bool(low <= nominal_x <= high),
+                positive_x_headroom_m=high-nominal_x if math.isfinite(high) else None)
+
+
 def tcp_and_forearm_tool_mass_interval(tcp, unloaded, unit_tool, limit_pa):
     """Clip TCP tool mass capacity using the same forearm corner at both loads."""
     if not tcp["feasible"]:

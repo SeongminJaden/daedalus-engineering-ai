@@ -12,7 +12,7 @@ from core.assembly import (forward_kinematics, geometric_jacobian, gravity_vecto
 from core.assembly.payload import _rated_interval
 from core.materials import get_material
 from .arm import Section, build_arm, starting_sections, stretched_pose
-from .payload_bending import (_tcp_bending_check, intersect_tool_holding, tcp_and_forearm_tool_mass_interval, tcp_tool_mass_interval, forearm_stress_check, beam_response, combined_payload_interval, root_stress_payload_interval, single_joint_intervals,
+from .payload_bending import (_tcp_bending_check, structural_tool_x_interval, intersect_tool_holding, tcp_and_forearm_tool_mass_interval, tcp_tool_mass_interval, forearm_stress_check, beam_response, combined_payload_interval, root_stress_payload_interval, single_joint_intervals,
                               stiffness_scale_interval, torsional_shear_payload_interval, von_mises_payload_interval)
 from .spec import SPEC
 
@@ -274,6 +274,13 @@ def screen(limits_nm, target_kg=SPEC.payload_kg, margin=SPEC.torque_margin, *,
                                         beam_axial_limit_m=beam_axial_limit_m))
         if tcp_bending_limit is not None:
             record["tcp_bending"] = _tcp_bending_check(record["tool_bending"]["poses"], tcp[:3], float(tcp[3]))
+        if size_tool_com_x and (tcp_bending_limit is not None or forearm_stress_limit_pa is not None):
+            def response_at(x):
+                return beam_response(design, poses, material, target_kg, tool_mass_kg, (x,*tool_com_m[1:]),
+                                     payload_com_m=payload_com_m, root_corners=forearm_stress_limit_pa is not None)
+            record["structural_and_holding_tool_com_x_interval"] = structural_tool_x_interval(
+                record["holding_tool_com_x_interval"], response_at(0.), response_at(1.), tool_com_m[0],
+                tcp if tcp_bending_limit is not None else None, forearm_stress_limit_pa)
         if size_tool_mass:
             unloaded = record if tool_mass_kg == 0 else beam_response(
                 design, poses, material, target_kg, 0., tool_com_m, payload_com_m=payload_com_m, root_corners=need_tool_corners)

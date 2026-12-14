@@ -8387,3 +8387,13 @@ addresses static holding only.
 
 The WEB dashboard showed 13 New reports without replies and 43 credits.
 No new service job was submitted.
+
+### 2026-12-14 · Tool balance under simultaneous static requirements
+
+The nine-pose 75 × 44 × 3.6 mm example retained its +50.950116 mm
+tool center limit with the 370 µm and 7 MPa checks enabled. At this
+boundary, forward evaluation returned 353.991 µm and 6.460736 MPa.
+The extended shoulder governed. [Alternative limits and governing poses](../../core/assembly/README.md#combine-tool-balance-and-structural-limits).
+
+The WEB dashboard showed 13 New reports without replies and 43 credits.
+No job was submitted.

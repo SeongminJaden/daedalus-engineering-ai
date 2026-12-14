@@ -685,11 +685,11 @@ def test_static_profile_export_publishes_selected_dimensions_and_static_only(tmp
 def test_static_holding_com_x_budget_replays_both_signed_ends():
     from projects.manipulator.arm import Section
     from projects.manipulator.payload import screen
-    def evaluate(x,tool_mass=.5,shoulder=154.):
+    def evaluate(x,tool_mass=.5,shoulder=154., **checks):
         return screen([10,shoulder,130,15,66,15],20.,1.1,tool_mass_kg=tool_mass,tool_com_m=[x,0,0],
                       payload_com_m=[.08,.04,.02],waypoints={"primary":[0,.5,-1,.2,.5,.3],"extended":[0]*6,
                       "folded":[0,.7,-1.4,0,.7,0]},interior_samples=3,section_overrides={"forearm":Section(.075,.044,.0036)},
-                      size_tool_com_x=True)["candidate"]
+                      size_tool_com_x=True, **checks)["candidate"]
     result = evaluate(.05)
     interval = result["holding_tool_com_x_interval"]
     assert interval["positive_x_headroom_m"] == pytest.approx(.000950115894)
@@ -702,3 +702,19 @@ def test_static_holding_com_x_budget_replays_both_signed_ends():
     assert zero["feasible"] and zero["minimum_x_m"] is zero["maximum_x_m"] is None
     bad = evaluate(.05,tool_mass=0.,shoulder=1.)["holding_tool_com_x_interval"]
     assert not bad["feasible"] and bad["constant_overloads"]
+
+
+    for displacement, stress, criterion, expected in (
+        (370e-6, 7e6, "holding_torque", .050950115894),
+        (353.98e-6, 7e6, "tcp_bending", .050317930372),
+        (370e-6, 6460500, "forearm_root_normal_stress", .050233530071),
+    ):
+        checks = dict(tcp_bending_limit=[.1, 0, 0, displacement], forearm_stress_limit_pa=stress)
+        span = evaluate(.05, **checks)["structural_and_holding_tool_com_x_interval"]
+        assert span["upper"]["criterion"] == criterion
+        assert span["maximum_x_m"] == pytest.approx(expected, abs=1e-10)
+        for delta in (-1e-6, 1e-6):
+            replay = evaluate(expected + delta, **checks)
+            passes = (replay["target_within_static_limits"] and replay["tcp_bending"]["passes"]
+                      and replay["forearm_root_normal_stress"]["passes"])
+            assert passes == (delta < 0)
