@@ -11606,3 +11606,39 @@ agreed on the second grid. Next quantify its sensitivity to endpoint
 setting errors. The guide and report list were checked. All 13
 reports remained New without replies. No job or report was submitted
 and 43 credits remained.
+
+### Plate width after correction
+
+We retained the 10.2 mm plate thickness, 100 mm Y dimension and
+28 × 14 mm bore pattern. With the common hole bias from the previous
+study, a (+0.25, +0.15) mm adjustment clears all shanks at ±0.4°
+relative rotation. We then varied the plate width along Z. The
+flange has a 32 mm square outer profile with 8 mm corner radii.
+
+| Width (mm) | Corrected edge margin (mm) | Uncovered area at +0.4° (mm²) | Flex reserve (g) |
+| ---: | ---: | ---: | ---: |
+| 36.0 | 1.79434 | 0 | 101.09 |
+| 32.6 | 0.09434 | 0 | 92.82 |
+| 32.4 | −0.00566 | 0.00358 | 92.33 |
+
+All three plates passed the bore check with this adjustment. Only
+36 mm also met both full coverage and the illustrative 100 g reserve.
+The smaller (+0.15, +0.15) mm correction gave the same limiting Z
+margins but failed the bore check. Reserve uses the translated stock
+and bore centers with ±0.40 mm workpiece placement error at four
+nominal gravity poses. The thinner Z section reduces the counterweight
+moment. Rotation applies to the interface checks only.
+
+Run `python -m scripts.check_plate_coverage` with build123d for the
+[six cases](offset-grip-coverage.json). The [footprint calculation](../../core/assembly/README.md#does-the-plate-cover-the-flange-end-profile)
+agreed with planar CAD intersections at the governing endpoint.
+The uncut plate envelope retained 80.5 mm to the nearest non-flange
+stock at all four poses. No fastener head, tool contact, swept motion
+or joint strength is included. Next check the space for fastener heads
+against the plate edges and neighboring bores.
+
+WEB job 400 [inward endpoint errors](pai-2-compression.md#inward-endpoint-errors)
+exposed a missed separation at one tick of error. Before relying on
+the short protocol, compare a readout that retains the middle channel
+on these same phase grids. The guide and all 13 New reports were
+checked. No replies, uploads or new reports. Balance remained 43 credits.

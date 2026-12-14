@@ -8404,3 +8404,22 @@ pass at ±0.05° with **0.005463 mm** of offset margin at the worst bore.
 Widening the flange range to ±0.1° gives a **0.008930 mm deficit** with
 the same correction. The corrected result records the witness angle and bore
 centers for each pair. A failed correction leaves other adjustments untested.
+
+#### Does the plate cover the flange end profile?
+
+Append `--check-plate-footprint --flange-outer-radius-m .008` to the preceding
+command with the prescribed +0.250 mm Y shift and ±0.05° flange rotation.
+Read `.static_holding.fastener_fit.plate_footprint`. Both before and after the
+shift the minimum edge margin is **1.993022 mm**. After the shift, the positive
+Y edge has 2.243022 mm of margin and the two Z edges govern. These values
+compare the fixture block's **outer footprint** with the flange outer profile
+in the tool YZ plane. Holes are excluded from both outlines for this check.
+
+For a rounded rectangle with outer half sizes H and W and corner radius R,
+the rotated Y half extent is
+`R + (H−R)|cos θ| + (W−R)|sin θ|`. Exchanging H and W gives the Z half
+extent. The check maximizes each over the entire angle interval using its
+endpoints and any interior critical angle. A negative edge margin is projected
+flange overhang. The calculation uses the specified plate edges and rigid
+shift. Hole-position tolerances apply to the bores only. Footprint coverage,
+bore fit and available contact or bearing area are separate quantities.

@@ -1548,3 +1548,26 @@ def test_reversal_holdout_disjoint_pairs_and_symmetric_trace_bounds(sample,step)
         assert misses == [(-14.75,5.25),(-15.,7.25)]
     else:
         assert len(misses)==1
+
+
+def test_endpoint_setting_witnesses_replay_and_nested_error_windows():
+    import json
+    from pathlib import Path
+    from scripts.check_reversal_setting import first_match, study
+
+    data = Path(__file__).resolve().parents[1]/"docs/physical_ai"
+    assert first_match(np.array([0.,21.,0.]),0,500.,30.,10.) is not None
+    assert first_match(np.array([0.,21.]),0,500.,30.,10.) is None
+    for group in study(data):
+        counts = group["guaranteed"]
+        assert counts == sorted(counts,reverse=True)
+        assert counts[0] == group["full_separated"]
+        archive = json.loads((data/f"workcell-web-400-reversal-{group['sample']}.json").read_text())
+        traces = {tuple(row["phase_deg"]):np.array(row["outer_ppm"]) for row in archive["rows"]}
+        for w in group["losses"]:
+            y = traces[tuple(w["phase_deg"])][w["indices"]]
+            bias,drift = w["bias_ppm"],w["half_swing_ppm"]
+            residual = max(abs(y-bias-drift*np.array([-1.,0.,1.])))
+            assert residual <= 10+1e-9 and abs(drift)<=30
+            assert abs(bias)+abs(drift)+residual <= 500+1e-9
+        assert counts[1] == (40 if group["sample"]=="holdout" else 32)

@@ -724,3 +724,42 @@ def test_fixed_plate_correction_zero_parity_interior_extremum_and_validation():
     with pytest.raises(ValueError,match="exceeds"):
         _fastener_fit(holes,dict(spec,flange_rotation_range_rad=[0,0],plate_translation_bounds_yz_m=[[0,0],[0,0]],
                                  fixed_plate_shift_yz_m=[.001,0]))
+
+
+def test_plate_footprint_rounded_rectangular_outer_profile_interior_extremum_and_shift():
+    from types import SimpleNamespace
+    from projects.manipulator.drive_mount_gravity import _plate_footprint
+    section=SimpleNamespace(outer_height_m=.008,outer_width_m=.010)
+    block=dict(dimensions_m=[.001,.012,.016],center_m=[0,0,0])
+    angle=[0.,math.pi/2]
+    study=_plate_footprint(section,block,dict(flange_rotation_range_rad=angle,fixed_plate_shift_yz_m=[.0001,0]),.001)
+    fixed=study["fixed_plate_correction"]
+    assert study["baseline"]["passes"] and study["baseline"]["minimum_margin_m"]==0
+    assert not fixed["passes"] and fixed["governing_edges"]==["y_min"]
+    assert fixed["minimum_margin_m"]==pytest.approx(-.0001)
+    assert fixed["edges"]["y_min"]["flange_rotation_rad"]==pytest.approx(math.atan2(4,3))
+    for endpoint in angle:
+        assert _plate_footprint(section,block,dict(flange_rotation_range_rad=[endpoint,endpoint],
+                                fixed_plate_shift_yz_m=[.0001,0]),.001)["fixed_plate_correction"]["passes"]
+    for bad in (.0041,-1,float("nan")):
+        with pytest.raises(ValueError,match="outer radius"):
+            _plate_footprint(section,block,{},bad)
+
+
+def test_plate_footprint_through_public_api_stays_independent_of_bore_fit():
+    rows,masses,_=study_inputs()
+    for row in rows:
+        row.update(ratio=10.,blocked_output_transfer_factor=.5,motor_torque_rating_nm=40.,
+                   output_torque_rating_nm=150.,motor_continuous_torque_nm=20.)
+    block=dict(dimensions_m=[.01,.03,.04],center_m=[0,0,0],density_kg_m3=2700,
+               through_holes_x=[dict(center_yz_m=[.012,0],diameter_m=.003)])
+    load=dict(tool_mass_kg=0.,tool_com_m=[0.]*3,payload_kg=1.,payload_com_m=[0.]*3,
+              fixture_block=block,section_overrides_m={"tool_flange":[.032,.032,.004]})
+    spec=dict(shank_diameter_m=.002,plate_min_diameter_m=.003,flange_min_diameter_m=.003,
+              plate_position_tolerance_yz_m=[0,0],flange_position_tolerance_yz_m=[0,0],flange_centers_yz_m=[[.012,0]])
+    study=drive_mount_gravity(rows,masses,{"home":[0.]*6},static_loads=load,fastener_fit=spec,check_plate_footprint=True,
+                             flange_outer_radius_m=.016)["static_holding"]["fastener_fit"]
+    assert study["passes"] and not study["plate_footprint"]["baseline"]["passes"]
+    assert study["plate_footprint"]["baseline"]["minimum_margin_m"]==pytest.approx(-.001)
+    with pytest.raises(ValueError,match="requires fastener fit"):
+        drive_mount_gravity([],{}, {},check_plate_footprint=True)

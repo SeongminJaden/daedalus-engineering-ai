@@ -2976,6 +2976,39 @@ field accuracy. Run `python -m scripts.check_reversal_holdout` for the
 Each stored trace is one quarter of the difference between the two
 outer-force differences in ppm, in increasing angle order.
 
+#### Inward endpoint errors
+
+The wider reversal uses both limits of the archived window. We
+therefore tested only inward setting errors. Each of the three visits
+could independently move toward the center by an integer number of
+0.001° ticks. Source and WEB were evaluated at the same actual
+angles. We retained the 500 ppm total error, 30 ppm linear trend and
+10 ppm residual limits. The table counts full-record separations
+that persist for every tested setting triple.
+
+| Maximum inward displacement | First grid (41 separations) | Second grid (32 separations) |
+| ---: | ---: | ---: |
+| 0° | 41 | 32 |
+| 0.001° through 0.006° | 40 | 32 |
+| 0.007° | 39 | 31 |
+| 0.008° | 38 | 25 |
+
+On the first grid, at phases (−14.75°, +5.25°), turning at 22.694°
+instead of 22.695° reduced the required residual from 10.167 to
+9.963 ppm. Both visits to 22.645° stayed exact. The first loss on
+the second grid required a displacement of 0.007°. The two grids
+give different sensitivity estimates even though both reproduced
+the complete classifications with exact endpoints.
+
+Run `python -m scripts.check_reversal_setting` for the
+[first matching triples](workcell-web-400-reversal-setting.json).
+Each trace was searched in order of increasing maximum displacement.
+A triple was excluded if any reading exceeded the total budget or
+its second difference exceeded four times the residual allowance.
+The remaining cases were checked by linear programming. This is a
+discrete sensitivity study. It does not cover outward errors, backlash
+or differences between the actual angles of two physical runs.
+
 #### Which roller profiles reproduce the high central load?
 
 We evaluated all eight combinations of source and WEB roller profiles

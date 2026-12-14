@@ -519,6 +519,63 @@ def _fastener_fit(plate_holes, spec):
     return result
 
 
+def _flange_support_over_rotation(a,b,radius,angles):
+    """Maximum axis support of a rotated core rectangle plus a circular fillet."""
+    lo,hi = angles
+    # In each quadrant a|cos|+b|sin| attains its upper envelope at
+    # ±atan2(b,a) mod pi. At that point support is r+sqrt(a²+b²).
+    start = math.atan2(math.sin(lo),math.cos(lo))
+    peak = math.atan2(float(b),float(a))
+    if hi>lo:
+        for phase in (peak,-peak):
+            advance = (phase-start)%math.pi
+            if advance<=hi-lo:
+                return min(hi,lo+advance),radius,a*a+b*b
+    endpoints = []
+    for angle in (lo,hi):
+        c,s = Fraction.from_float(math.cos(angle/2)),Fraction.from_float(math.sin(angle/2))
+        support = radius+(a*abs(c*c-s*s)+2*b*abs(c*s))/(c*c+s*s)
+        endpoints.append((support,angle))
+    support,angle = max(endpoints)
+    return angle,support,Fraction(0)
+
+
+def _plate_footprint(section,block,spec,outer_radius):
+    half = [Fraction(str(v))/2 for v in (section.outer_height_m,section.outer_width_m)]
+    r = 0 if outer_radius is None else outer_radius
+    if type(r) not in (int,float) or not math.isfinite(r) or r<0 or Fraction(str(r))>min(half):
+        raise ValueError("Flange outer radius must be finite and fit the section half sizes")
+    radius = Fraction(str(r))
+    a,b = (h-radius for h in half)
+    angles = spec.get("flange_rotation_range_rad",[0,0])
+    supports = [_flange_support_over_rotation(u,v,radius,angles) for u,v in ((a,b),(b,a))]
+    def check(shift):
+        edges = {}
+        for k,axis in enumerate(("y","z")):
+            angle,base,squared = supports[k]
+            center = Fraction(str(block["center_m"][k+1]))+Fraction(str(shift[k]))
+            size = Fraction(str(block["dimensions_m"][k+1]))/2
+            for sign,label in ((-1,"min"),(1,"max")):
+                available = size+sign*center
+                free = available-base
+                passes = free>=0 and free**2>=squared
+                if squared:
+                    root = math.hypot(float(a),float(b))
+                    margin = (float((free**2-squared)/(free+Fraction.from_float(root)))
+                              if free>=0 and root else float(free)-root)
+                else:
+                    margin = float(free)
+                edges[f"{axis}_{label}"] = dict(margin_m=margin,passes=passes,
+                                                 flange_rotation_rad=angle,plate_edge_m=float(sign*available))
+        minimum = min(edge["margin_m"] for edge in edges.values())
+        return dict(plate_shift_yz_m=list(shift),passes=all(edge["passes"] for edge in edges.values()),
+                    minimum_margin_m=minimum,governing_edges=[k for k,v in edges.items() if v["margin_m"]==minimum],edges=edges)
+    result = dict(outer_corner_radius_m=float(radius),flange_rotation_range_rad=list(angles),baseline=check([0,0]))
+    if "fixed_plate_shift_yz_m" in spec:
+        result["fixed_plate_correction"] = check(spec["fixed_plate_shift_yz_m"])
+    return result
+
+
 def _holding_assessment(arm,rows,cases,load,size_payload,com_axis,direction,box,tolerance):
     density = get_material(arm.material_id).density_kg_m3
     g = gravity_vector()
@@ -652,12 +709,16 @@ def _holding_assessment(arm,rows,cases,load,size_payload,com_axis,direction,box,
 
 
 
-def drive_mount_gravity(bom_rows,masses,poses,*,static_loads=None,size_static_payload=False,size_payload_com_axis=None,size_payload_com_direction=None,payload_com_box_m=None,payload_com_tolerance_m=None,check_fixture_flange=False,hole_position_tolerance_yz_m=None,hole_diameter_oversize_m=None,flange_outer_radius_m=None,flange_inner_radius_m=None,fastener_fit=None):
+def drive_mount_gravity(bom_rows,masses,poses,*,static_loads=None,size_static_payload=False,size_payload_com_axis=None,size_payload_com_direction=None,payload_com_box_m=None,payload_com_tolerance_m=None,check_fixture_flange=False,hole_position_tolerance_yz_m=None,hole_diameter_oversize_m=None,flange_outer_radius_m=None,flange_inner_radius_m=None,fastener_fit=None,check_plate_footprint=False):
+    if check_plate_footprint and fastener_fit is None:
+        raise ValueError("Plate footprint check requires fastener fit")
     if fastener_fit is not None and static_loads is None:
         raise ValueError("Fastener fit requires static loads with a drilled fixture block")
     if check_fixture_flange and static_loads is None:
         raise ValueError("Flange projection requires static loads")
-    if not check_fixture_flange and any(v is not None for v in (hole_position_tolerance_yz_m,hole_diameter_oversize_m,flange_outer_radius_m,flange_inner_radius_m)):
+    unused_bore_options = not check_fixture_flange and any(v is not None for v in (hole_position_tolerance_yz_m,hole_diameter_oversize_m,flange_inner_radius_m))
+    unused_outer_radius = flange_outer_radius_m is not None and not (check_fixture_flange or check_plate_footprint)
+    if unused_bore_options or unused_outer_radius:
         raise ValueError("Hole tolerances and flange radii require flange projection")
     if payload_com_tolerance_m is not None:
         t = payload_com_tolerance_m
@@ -746,6 +807,9 @@ def drive_mount_gravity(bom_rows,masses,poses,*,static_loads=None,size_static_pa
         if fastener_fit is not None:
             holding = result["static_holding"]
             holding["fastener_fit"] = _fastener_fit(holding.get("fixture_block",{}).get("through_holes_x"),fastener_fit)
+            if check_plate_footprint:
+                holding["fastener_fit"]["plate_footprint"] = _plate_footprint(
+                    arm.link("tool_flange").genome.section,holding["fixture_block"],fastener_fit,flange_outer_radius_m)
     return result
 
 
@@ -766,6 +830,7 @@ def main(argv=None):
     parser.add_argument("--hole-diameter-oversize-m",type=float,help="Maximum increase in bore diameter (m)")
     parser.add_argument("--flange-outer-radius-m",type=float,help="Outside flange corner radius (m)")
     parser.add_argument("--flange-inner-radius-m",type=float,help="Inside flange corner radius (m)")
+    parser.add_argument("--check-plate-footprint",action="store_true",help="Check fixture plate coverage of the rotating flange outer profile")
     parser.add_argument("--fastener-fit",type=Path,help="JSON shank, minimum bores, flange centers and independent plate/flange placement errors")
     args = parser.parse_args(argv)
     try:
@@ -777,7 +842,7 @@ def main(argv=None):
         result = drive_mount_gravity(read_bom(args.bom),masses,load_waypoints(args.poses),static_loads=load,size_static_payload=args.size_static_payload,size_payload_com_axis=args.size_payload_com_axis,
                                    size_payload_com_direction=args.size_payload_com_direction,payload_com_box_m=args.payload_com_box_m,payload_com_tolerance_m=args.payload_com_tolerance_m,
                                    check_fixture_flange=args.check_fixture_flange,hole_position_tolerance_yz_m=args.hole_position_tolerance_yz_m,hole_diameter_oversize_m=args.hole_diameter_oversize_m,
-                                   flange_outer_radius_m=args.flange_outer_radius_m,flange_inner_radius_m=args.flange_inner_radius_m,fastener_fit=fit)
+                                   flange_outer_radius_m=args.flange_outer_radius_m,flange_inner_radius_m=args.flange_inner_radius_m,fastener_fit=fit,check_plate_footprint=args.check_plate_footprint)
         print(json.dumps(result,indent=2,allow_nan=False))
     except (OSError,KeyError,TypeError,ValueError,OverflowError) as exc:
         parser.error(str(exc))

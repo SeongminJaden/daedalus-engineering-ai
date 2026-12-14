@@ -1,0 +1,186 @@
+[
+  {
+    "sample": "holdout",
+    "full_separated": 41,
+    "losses": [
+      {
+        "phase_deg": [
+          -14.75,
+          5.25
+        ],
+        "depth_mdeg": 1,
+        "indices": [
+          0,
+          49,
+          0
+        ],
+        "bias_ppm": 118.62633248821419,
+        "half_swing_ppm": -0.0,
+        "jitter_ppm": 9.963182449987386
+      },
+      {
+        "phase_deg": [
+          -15.0,
+          7.25
+        ],
+        "depth_mdeg": 7,
+        "indices": [
+          7,
+          43,
+          7
+        ],
+        "bias_ppm": 317.61531251253,
+        "half_swing_ppm": -0.0,
+        "jitter_ppm": 9.892409968507991
+      },
+      {
+        "phase_deg": [
+          -14.75,
+          7.25
+        ],
+        "depth_mdeg": 8,
+        "indices": [
+          6,
+          42,
+          8
+        ],
+        "bias_ppm": 284.77021969569927,
+        "half_swing_ppm": -0.5685638464550493,
+        "jitter_ppm": 9.949926087205597
+      }
+    ],
+    "guaranteed": [
+      41,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      39,
+      38
+    ]
+  },
+  {
+    "sample": "confirm",
+    "full_separated": 32,
+    "losses": [
+      {
+        "phase_deg": [
+          -15.125,
+          7.375
+        ],
+        "depth_mdeg": 7,
+        "indices": [
+          7,
+          43,
+          7
+        ],
+        "bias_ppm": 338.37683313739376,
+        "half_swing_ppm": -0.0,
+        "jitter_ppm": 9.90554033244996
+      },
+      {
+        "phase_deg": [
+          -15.125,
+          7.5
+        ],
+        "depth_mdeg": 8,
+        "indices": [
+          5,
+          42,
+          8
+        ],
+        "bias_ppm": 343.8207712287041,
+        "half_swing_ppm": -0.8408649487742537,
+        "jitter_ppm": 9.950314142265938
+      },
+      {
+        "phase_deg": [
+          -15.125,
+          7.625
+        ],
+        "depth_mdeg": 8,
+        "indices": [
+          6,
+          42,
+          8
+        ],
+        "bias_ppm": 348.0722491442899,
+        "half_swing_ppm": -0.5708651150889636,
+        "jitter_ppm": 9.99021144183422
+      },
+      {
+        "phase_deg": [
+          -15.0,
+          7.375
+        ],
+        "depth_mdeg": 8,
+        "indices": [
+          5,
+          42,
+          8
+        ],
+        "bias_ppm": 323.5036725888242,
+        "half_swing_ppm": -0.8397448441957636,
+        "jitter_ppm": 9.937021136361523
+      },
+      {
+        "phase_deg": [
+          -15.0,
+          7.625
+        ],
+        "depth_mdeg": 8,
+        "indices": [
+          8,
+          42,
+          8
+        ],
+        "bias_ppm": 332.1139015250302,
+        "half_swing_ppm": 5.684341886080802e-14,
+        "jitter_ppm": 9.866538123876069
+      },
+      {
+        "phase_deg": [
+          -14.875,
+          7.375
+        ],
+        "depth_mdeg": 8,
+        "indices": [
+          6,
+          42,
+          8
+        ],
+        "bias_ppm": 307.100545652212,
+        "half_swing_ppm": -0.5693294992184974,
+        "jitter_ppm": 9.963338744260057
+      },
+      {
+        "phase_deg": [
+          -14.875,
+          7.5
+        ],
+        "depth_mdeg": 8,
+        "indices": [
+          7,
+          42,
+          8
+        ],
+        "bias_ppm": 311.6052653084102,
+        "half_swing_ppm": -0.2897910381868769,
+        "jitter_ppm": 9.998065581776757
+      }
+    ],
+    "guaranteed": [
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      31,
+      25
+    ]
+  }
+]

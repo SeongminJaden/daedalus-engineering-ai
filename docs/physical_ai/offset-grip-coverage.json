@@ -1,0 +1,110 @@
+[
+  {
+    "reserve_g": 101.36576344398307,
+    "width_mm": 36.0,
+    "shift_mm": [
+      0.15,
+      0.15
+    ],
+    "fastener_pass": false,
+    "baseline_mm": 1.9443448719731493,
+    "corrected_mm": 1.7943448719731494,
+    "uncovered_mm2": 0.0,
+    "nominal_stock_gaps_mm": {
+      "extended": 80.49999999999997,
+      "folded": 80.50000000000003,
+      "primary": 80.49999999999991,
+      "tilted": 80.49999999999991
+    }
+  },
+  {
+    "reserve_g": 101.09083714096911,
+    "width_mm": 36.0,
+    "shift_mm": [
+      0.25,
+      0.15
+    ],
+    "fastener_pass": true,
+    "baseline_mm": 1.9443448719731493,
+    "corrected_mm": 1.7943448719731494,
+    "uncovered_mm2": 0.0,
+    "nominal_stock_gaps_mm": {
+      "extended": 80.49999999999997,
+      "folded": 80.50000000000003,
+      "primary": 80.49999999999991,
+      "tilted": 80.49999999999991
+    }
+  },
+  {
+    "reserve_g": 93.0657338752674,
+    "width_mm": 32.6,
+    "shift_mm": [
+      0.15,
+      0.15
+    ],
+    "fastener_pass": false,
+    "baseline_mm": 0.24434487197315125,
+    "corrected_mm": 0.09434487197315124,
+    "uncovered_mm2": 0.0,
+    "nominal_stock_gaps_mm": {
+      "extended": 80.49999999999997,
+      "folded": 80.50000000000003,
+      "primary": 80.49999999999991,
+      "tilted": 80.49999999999991
+    }
+  },
+  {
+    "reserve_g": 92.81697837924341,
+    "width_mm": 32.6,
+    "shift_mm": [
+      0.25,
+      0.15
+    ],
+    "fastener_pass": true,
+    "baseline_mm": 0.24434487197315125,
+    "corrected_mm": 0.09434487197315124,
+    "uncovered_mm2": 0.0,
+    "nominal_stock_gaps_mm": {
+      "extended": 80.49999999999997,
+      "folded": 80.50000000000003,
+      "primary": 80.49999999999991,
+      "tilted": 80.49999999999991
+    }
+  },
+  {
+    "reserve_g": 92.57749684181249,
+    "width_mm": 32.4,
+    "shift_mm": [
+      0.15,
+      0.15
+    ],
+    "fastener_pass": false,
+    "baseline_mm": 0.14434487197314924,
+    "corrected_mm": -0.005655128026850762,
+    "uncovered_mm2": 0.0035813399358630704,
+    "nominal_stock_gaps_mm": {
+      "extended": 80.49999999999997,
+      "folded": 80.50000000000003,
+      "primary": 80.49999999999991,
+      "tilted": 80.49999999999991
+    }
+  },
+  {
+    "reserve_g": 92.33028080502237,
+    "width_mm": 32.4,
+    "shift_mm": [
+      0.25,
+      0.15
+    ],
+    "fastener_pass": true,
+    "baseline_mm": 0.14434487197314924,
+    "corrected_mm": -0.005655128026850762,
+    "uncovered_mm2": 0.003581339936204131,
+    "nominal_stock_gaps_mm": {
+      "extended": 80.49999999999997,
+      "folded": 80.50000000000003,
+      "primary": 80.49999999999991,
+      "tilted": 80.49999999999991
+    }
+  }
+]
