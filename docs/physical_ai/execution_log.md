@@ -9506,3 +9506,35 @@ isolated rollers 16 and 18 in the three-placement reversal. Restoring
 their original profiles reduced the maximum share difference from
 22.098 to 0.694 percentage points in the model. The dashboard showed
 13 New reports without replies and 43 credits. No job or report was added.
+
+### Joint travel under tracking error
+
+On 2026-12-14 we added the [joint travel check](../../core/assembly/README.md#check-joint-travel-under-the-full-tracking-errors)
+to the 86 × 48 × 4.5 mm profile with ±0.750 mrad at the shoulder
+and ±1 mrad elsewhere. Append `--check-layout-tracking-travel` to
+the continuous clearance study. All 36 joint-linear moves stayed
+within the specified model limits of −3.14 and +3.14 rad.
+
+| Joint | Least remaining travel (rad) | Governing pose |
+| --- | ---: | --- |
+| Base yaw | 3.139000 | segment-1@1/4 |
+| Shoulder | 2.577181 | folded |
+| Elbow | 1.522196 | folded |
+| Wrist roll | 2.961416 | primary |
+| Wrist pitch | 2.354265 | folded |
+| Tool roll | 2.812963 | primary |
+
+An independent replay evaluated 201 positions per move and all 64
+signed error corners per position. The 463,104 evaluations reproduced
+every segment's six analytic travel margins within 1e-14 rad. This
+check assumes joint-linear interpolation. The flange still has only
+4.93 µm of modeled floor headroom on the limiting move. A positive
+joint margin alone cannot qualify floor clearance, cable routing or
+physical stop tolerances.
+
+WEB job 400 [full-turn substitution study](pai-2-compression.md#does-the-two-profile-restoration-hold-over-a-full-revolution)
+found that restoring 16 and 18 increased the largest grid error from
+21.922 to 23.609 percentage points. Restoring 16, 17 and 18 reduced
+it to 10.929 points and gave 10.453 points at held-out midpoints.
+The dashboard showed 13 New reports without replies and 43 credits.
+No new job or issue was submitted.

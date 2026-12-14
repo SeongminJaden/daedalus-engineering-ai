@@ -438,3 +438,19 @@ def test_shared_roller_assignment_tracks_opposite_changes_in_neighboring_windows
         assert row["matching_signs"] == (2 if present else 0)
         assert row["worst_source_difference"] == pytest.approx(.1 if present else 0.)
         assert row["worst_share_error"] == pytest.approx(0. if present else .1)
+
+
+def test_restoration_replays_the_selected_pair_even_when_the_best_choice_changes():
+    from scripts.validate_roller_restoration import assess
+    from scripts.isolate_roller_reversal import subsets
+
+    ids = (1, 2, 3)
+    def table(weights):
+        return {ids: {group: np.array([.2+sum(weights[i-1] for i in group)]) for group in subsets(ids)}}
+    grid = assess(table([.1, .2, .3]), ids, [0.], (1, 2))
+    mid = assess(table([.3, .2, .1]), ids, [1.25], (1, 2), grid["minimum_worst_by_budget"])
+    assert mid["minimum_worst_by_budget"][2]["restored"] == (1, 2)
+    replay = mid["grid_choices_replayed"][2]
+    assert replay["restored"] == (2, 3)
+    assert replay["worst_difference"] == pytest.approx(.3)
+    assert mid["corrected"]["difference"] == pytest.approx(.1)

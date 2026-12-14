@@ -6611,3 +6611,32 @@ The solver preserves the ratio of their requested tolerances. The original stock
 verdict continues to use all six full errors. The sizing report records
 the fixed and adjustable joints, the fixed-only lower height, the
 limiting segments and, when feasible, six explicit replay values.
+
+#### Check joint travel under the full tracking errors
+
+For the 86 × 48 × 4.5 mm extended-to-folded example, add
+`--check-layout-tracking-travel` with the six 0.001 rad error limits.
+The elbow is closest to a stop at the folded endpoint. Its command
+is −1.616804 rad. The worst negative error gives −1.617804 rad
+against a −3.14 rad stop. At least **1.522196 rad** of joint travel
+remains throughout this joint-linear move. Both the travel and the
+tracking-aware floor checks pass.
+
+To isolate the checks, give base yaw a deliberately oversized 3.15 rad
+error while retaining 0.001 rad for the other five axes. The floor bound
+still passes because base yaw leaves height unchanged. At the folded
+endpoint the allowed negative yaw error would demand −3.15 rad,
+exceeding the lower stop by 0.01 rad. The selector rejects this case.
+This is a counterexample inside the assumed error envelope. It does not
+represent a measured tracking excursion.
+
+Read `geometry.tracking_joint_travel.by_joint` for each joint's closest
+limit and `counterexample` for the largest overtravel when present.
+For a joint-linear command, each coordinate reaches its extrema at an
+endpoint. Adding and subtracting its absolute error bound checks the
+whole segment, independent of the floor sample count. Equality passes.
+Missing endpoints leave travel unassessed unless an available endpoint
+already establishes a violation. The travel gate always uses the six
+original error limits. The optional floor-only inverse sizing report
+covers floor clearance. Replay a proposed error vector to check both
+requirements. Travel can also be requested with sampled floor screening.

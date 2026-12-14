@@ -221,6 +221,12 @@ The lowest clearance exceeds the requirement by only 4.93 µm. The
 selector can also identify when tightening one drive cannot close
 the gap. [Single-axis trade-offs](docs/physical_ai/execution_log.md#selective-tracking-limits).
 
+**Joint travel during motion.** The selector can also check the
+tracking envelope against each joint's angular limits. The elbow
+comes closest to a stop at the folded endpoint, with 1.522 rad of
+travel remaining in the offset-grip example.
+[Travel and clearance checks](docs/physical_ai/execution_log.md#joint-travel-under-tracking-error).
+
 [Project website](https://SeongminJaden.github.io/daedalus-engineering-ai/) · [한국어 소개](KR.md) · [Physical AI development plan](docs/physical_ai/README.md)
 
 ---

@@ -1855,9 +1855,9 @@ def test_startup_outer_profile_comparison_reruns_actual_forearm_floor_geometry()
     # plane between them. A two-interval grid adds the offending midpoint.
     qa=[0.,-2.,0.,0.,0.,0.]
     qb=[0.,-1.,0.,0.,0.,0.]
-    def between(end,count,continuous=False,floor=-.425,errors=None):
+    def between(end,count,continuous=False,floor=-.425,errors=None,travel=False):
         result=compare_startup_profiles(qa,"j3_elbow",1.,layout_profiles_m=options[:1],
-            layout_clearance_segments=[("primary",end,count)],require_continuous_layout_clearance=continuous,layout_tracking_error_rad=errors,size_layout_tracking_error_scale=errors is not None,
+            layout_clearance_segments=[("primary",end,count)],require_continuous_layout_clearance=continuous,layout_tracking_error_rad=errors,size_layout_tracking_error_scale=continuous and errors is not None,check_layout_tracking_travel=travel,
             **(kwargs|{"additional_poses":{"home":qb},"tip_floor_height_m":floor}))
         return result["comparisons"][0]
     endpoints=between("home",1)
@@ -1879,6 +1879,13 @@ def test_startup_outer_profile_comparison_reruns_actual_forearm_floor_geometry()
     screen=yaw_only["candidates"][0]["geometry"]["inter_pose_floor"]
     assert screen["tracking_status"]=="bounded_clear" and screen["tracking_allowance"]["total_height_loss_bound_m"]==0.
     assert screen["segments"][0]["tracking_bound"]["lower_height_m"]==assessment["lower_height_m"]
+    overtravel=between("home",8,True,-.46,[4.,0.,0.,0.,0.,0.],True)["candidates"][0]
+    assert not overtravel["passes"] and overtravel["rejection_reasons"]==[dict(check="tracking_joint_travel",status="travel_violation")]
+    assert overtravel["geometry"]["inter_pose_floor"]["tracking_scale_sizing"]["maximum_scale"]==1.
+    assert overtravel["geometry"]["tracking_joint_travel"]["counterexample"]["joint"]=="j1_base_yaw"
+    only_travel=between("home",8,False,-.46,[0.]*6,True)["candidates"][0]
+    assert only_travel["passes"] and only_travel["geometry"]["tracking_joint_travel"]["status"]=="bounded_clear"
+    assert "continuous_status" not in only_travel["geometry"]["inter_pose_floor"]
     uncertain=between("home",8,True,-.46,[0.,.05,0.,0.,0.,0.])["candidates"][0]
     assert not uncertain["passes"] and uncertain["rejection_reasons"]==[dict(check="tracking_inter_pose_floor",status="inconclusive")]
     assert uncertain["geometry"]["inter_pose_floor"]["continuous_status"]=="bounded_clear"
@@ -1985,3 +1992,26 @@ def test_selective_tracking_sizing_retains_fixed_errors_and_distinguishes_fixed_
     rows["shoulder"]["max_abs_error_rad"]=rows["elbow"]["max_abs_error_rad"]=0.
     report["tracking_status"]="bounded_clear"
     assert _tracking_scale_sizing(report,["shoulder"])["maximum_scale"]==1.
+
+def test_tracking_travel_boundary_witness_and_partially_missing_segment():
+    import math
+    from projects.manipulator.endpoint_floor_ik import tracking_joint_travel
+    arm=build_arm()
+    joint=arm.joint("j2_shoulder")
+    joint.lower_limit=-1.
+    joint.upper_limit=1.
+    layout=dict(accepted_poses=["a","b"],endpoint_ik=dict(poses={
+        "a":dict(solution_angles_rad=[0.,-.75,0.,0.,0.,0.]),
+        "b":dict(solution_angles_rad=[0.,.625,0.,0.,0.,0.])}))
+    def screen(error,end="b"):
+        return tracking_joint_travel(arm,layout,[("a",end,1)],[0.,error,0.,0.,0.,0.])
+    exact=screen(.25)
+    assert exact["status"]=="bounded_clear" and exact["governing"]["headroom_rad"]==0.
+    assert (exact["governing"]["endpoint"],exact["governing"]["limit_side"])==("start","lower")
+    assert screen(math.nextafter(.25,1.))["counterexample"]["headroom_rad"]<0
+    # Upper limit controls after interchanging the sign of the most extreme endpoint.
+    layout["endpoint_ik"]["poses"]["a"]["solution_angles_rad"][1]=.75
+    fail=screen(.375,"unknown")
+    assert fail["status"]=="travel_violation" and fail["unassessed_segments"][0]["unavailable_poses"]==["unknown"]
+    assert (fail["counterexample"]["signed_error_rad"],fail["counterexample"]["extreme_angle_rad"])==(.375,1.125)
+    assert screen(.125,"unknown")["status"]=="unassessed"

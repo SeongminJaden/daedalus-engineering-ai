@@ -894,6 +894,40 @@ Run `python -m scripts.isolate_roller_reversal` to reproduce the
 is the smallest paired change after orienting each difference along
 the full WEB change. Positive values indicate agreement throughout.
 
+#### Does the two-profile restoration hold over a full revolution?
+
+We retained the spring ratios, travel and three placements from the
+reversal study. All rollers rotated together with zero phase offsets.
+We sampled one revolution at 2.5° intervals and set aside the midpoints
+of those intervals. Each grid contains 144 angles and 432 comparisons.
+For each number of restored profiles, we selected the subset minimizing
+the largest absolute center-share difference from the source on the
+first grid. The second column of results uses the same subsets at
+the midpoints.
+
+| Restored source profiles | Grid maximum (percentage points) | Midpoint maximum (percentage points) |
+| --- | ---: | ---: |
+| None | 21.922 | 20.980 |
+| 16 and 18 from the 157.5° study | 23.609 | 20.411 |
+| 16 and 17 | 21.229 | 19.665 |
+| 16, 17 and 18 | 10.929 | 10.453 |
+| 16, 17, 18 and 19 | 10.887 | 9.829 |
+
+Restoring 16 and 18 reduced the error in 251 grid comparisons and
+increased it in 181. Its largest remaining difference occurred at
+center 17 and 7.5°. Adding 17 to the restoration cut the peak difference
+by about half on both grids. For a future export, retain the 157.5°
+diagnostic and check the full angular sweep before judging a change
+in the three profiles. This study uses planar profile substitutions
+and static equilibrium at each angle. It does not simulate rolling
+dynamics or modify the service output.
+
+Run `python -m scripts.validate_roller_restoration` for the
+[angle witnesses and subset comparisons](workcell-web-400-restoration.json).
+The midpoint field `grid_choices_replayed` holds the fixed-subset
+evaluation. The separate `minimum_worst_by_budget` field refits the
+subset for each grid.
+
 #### Which roller profiles reproduce the high central load?
 
 We evaluated all eight combinations of source and WEB roller profiles

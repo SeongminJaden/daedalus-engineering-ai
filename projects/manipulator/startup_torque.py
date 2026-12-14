@@ -1679,7 +1679,7 @@ def startup_torque(pose_rad, joint, acceleration_rad_s2, *, payload_kg=0., paylo
 
 
 def compare_startup_profiles(pose_rad,joint,acceleration_rad_s2,*,layout_profiles_m,layout_clearance_segments=None,
-                             require_continuous_layout_clearance=False,layout_tracking_error_rad=None,size_layout_tracking_error_scale=False,scale_layout_tracking_joints=None,**kwargs):
+                             require_continuous_layout_clearance=False,layout_tracking_error_rad=None,size_layout_tracking_error_scale=False,scale_layout_tracking_joints=None,check_layout_tracking_travel=False,**kwargs):
     """Compare outside profiles at independently recovered endpoints for each layout and length."""
     if (not layout_profiles_m or not kwargs.get("layout_startup_torque") or not kwargs.get("attachment_layout_loads")
             or not kwargs.get("floor_aware_endpoint_ik") or kwargs.get("mount_lift_reach_m") is None):
@@ -1699,13 +1699,17 @@ def compare_startup_profiles(pose_rad,joint,acceleration_rad_s2,*,layout_profile
                 any(name not in names for name in scale_layout_tracking_joints) or
                 len(set(scale_layout_tracking_joints))!=len(scale_layout_tracking_joints)):
             raise ValueError("Select one or more distinct actuated joint names for tracking error sizing")
+    if check_layout_tracking_travel and (not segments or layout_tracking_error_rad is None):
+        raise ValueError("Tracking travel requires named segments and six error bounds")
+    if (size_layout_tracking_error_scale or scale_layout_tracking_joints is not None) and not require_continuous_layout_clearance:
+        raise ValueError("Tracking error floor sizing requires continuous layout clearance")
     if (size_layout_tracking_error_scale or scale_layout_tracking_joints is not None) and layout_tracking_error_rad is None:
         raise ValueError("Tracking error scale sizing needs six requested joint error bounds")
     if layout_tracking_error_rad is not None:
         errors = np.asarray(layout_tracking_error_rad,dtype=float)
-        if (not require_continuous_layout_clearance or errors.shape!=(6,) or
+        if (not (require_continuous_layout_clearance or check_layout_tracking_travel) or errors.shape!=(6,) or
                 not np.isfinite(errors).all() or (errors<0).any()):
-            raise ValueError("Tracking clearance requires a continuous segment screen and six finite nonnegative errors")
+            raise ValueError("Tracking checks require continuous floor clearance or joint travel and six finite nonnegative errors")
         layout_tracking_error_rad = errors.tolist()
     if require_continuous_layout_clearance and not segments:
         raise ValueError("Continuous layout clearance requires at least one named segment")
@@ -1736,7 +1740,7 @@ def compare_startup_profiles(pose_rad,joint,acceleration_rad_s2,*,layout_profile
             reaches[candidate["length_change_m"]] = candidate["endpoint_reach"]
         for delta,reach in reaches.items():
             if segments:
-                from .endpoint_floor_ik import sampled_segment_floor
+                from .endpoint_floor_ik import sampled_segment_floor, tracking_joint_travel
                 design = _changed_forearm_length(build_arm(starting_sections()|sections),delta)
                 corners = _link_corners(design,links)
             for name in kwargs["attachment_layout_loads"]:
@@ -1751,24 +1755,35 @@ def compare_startup_profiles(pose_rad,joint,acceleration_rad_s2,*,layout_profile
                 geometry = dict(status=layout["status"],accepted_poses=layout["accepted_poses"],
                                 excluded_poses=layout["excluded_poses"],unknown_poses=layout["unknown_poses"],
                                 minimum_recovered_clearance=minimum)
+                gate_failures = []
                 if segments:
                     attachments,_ = _attachment_geometry(kwargs["attachment_layouts"][name])
                     geometry["inter_pose_floor"] = sampled_segment_floor(design,layout,segments,corners,attachments,
                         reach["mount_lift_m"],layout["endpoint_ik"]["required_height_m"],continuous=require_continuous_layout_clearance,
-                        tracking_errors=layout_tracking_error_rad,size_tracking_scale=size_layout_tracking_error_scale,
+                        tracking_errors=layout_tracking_error_rad if require_continuous_layout_clearance else None,size_tracking_scale=size_layout_tracking_error_scale,
                         scale_joints=scale_layout_tracking_joints)
-                    gate = geometry["inter_pose_floor"]["tracking_status" if layout_tracking_error_rad is not None else
-                        "continuous_status" if require_continuous_layout_clearance else "status"]
+                    floor = geometry["inter_pose_floor"]
+                    if "tracking_status" in floor:
+                        check,gate = "tracking_inter_pose_floor",floor["tracking_status"]
+                    elif "continuous_status" in floor:
+                        check,gate = "continuous_inter_pose_floor",floor["continuous_status"]
+                    else:
+                        check,gate = "sampled_inter_pose_floor",floor["status"]
+                    if gate not in ("sampled_clear","bounded_clear"):
+                        gate_failures.append(dict(check=check,status=gate))
+                    if check_layout_tracking_travel:
+                        travel = tracking_joint_travel(design,layout,segments,layout_tracking_error_rad)
+                        geometry["tracking_joint_travel"] = travel
+                        if travel["status"]!="bounded_clear":
+                            gate_failures.append(dict(check="tracking_joint_travel",status=travel["status"]))
                 for candidate in selection["candidates"]:
                     t = candidate["nominal_wall_m"]
                     row = dict(candidate,outer_height_m=height,outer_width_m=width,
                                evaluated_walls_m=sorted(set((t,t+walls[t][1],t+walls[t][2]))),geometry=geometry)
-                    if segments and gate not in ("sampled_clear","bounded_clear"):
+                    if gate_failures:
                         if row["passes"] is not None:
                             row["passes"] = False
-                        row["rejection_reasons"] = [*row["rejection_reasons"],
-                            dict(check="tracking_inter_pose_floor" if layout_tracking_error_rad is not None else
-                                 "continuous_inter_pose_floor" if require_continuous_layout_clearance else "sampled_inter_pose_floor",status=gate)]
+                        row["rejection_reasons"] = [*row["rejection_reasons"],*gate_failures]
                     group["candidates"].append(row)
     for group in groups.values():
         ordered = sorted(group["candidates"],key=lambda r:(r["nominal_forearm_mass_kg"],r["outer_height_m"],
@@ -1788,6 +1803,7 @@ if __name__ == "__main__":
     parser.add_argument("--forearm-wall-deviation-m", type=float, nargs=3, action="append",
                         metavar=("NOMINAL","MIN_DELTA","MAX_DELTA"),
                         help="Also evaluate a catalog gauge at two signed offsets from nominal in metres; repeat per gauge")
+    parser.add_argument("--check-layout-tracking-travel",action="store_true",help="Check the full requested tracking error against each joint travel limit throughout the named segments")
     parser.add_argument("--scale-layout-tracking-joints",nargs="+",metavar="JOINT",help="Size errors on these joints while retaining the supplied errors on every other joint")
     parser.add_argument("--size-layout-tracking-error-scale",action="store_true",help="Size a common scale on the six tracking error limits over all requested segments")
     parser.add_argument("--layout-tracking-error-rad",type=float,nargs=6,metavar=("E1","E2","E3","E4","E5","E6"),
@@ -1869,12 +1885,12 @@ if __name__ == "__main__":
         layouts = _load_json_mapping(args.attachment_layouts)
         layout_loads = _load_json_mapping(args.attachment_layout_loads)
         from functools import partial
-        if (args.layout_clearance_segment or args.require_continuous_layout_clearance or args.layout_tracking_error_rad or args.size_layout_tracking_error_scale or args.scale_layout_tracking_joints) and not args.layout_profile_m:
+        if (args.layout_clearance_segment or args.require_continuous_layout_clearance or args.layout_tracking_error_rad or args.size_layout_tracking_error_scale or args.scale_layout_tracking_joints or args.check_layout_tracking_travel) and not args.layout_profile_m:
             raise ValueError("Inter-pose clearance segments require a layout profile comparison")
         evaluate = partial(compare_startup_profiles,layout_profiles_m=args.layout_profile_m,
                            layout_clearance_segments=args.layout_clearance_segment,require_continuous_layout_clearance=args.require_continuous_layout_clearance,
                            layout_tracking_error_rad=args.layout_tracking_error_rad,size_layout_tracking_error_scale=args.size_layout_tracking_error_scale,
-                           scale_layout_tracking_joints=args.scale_layout_tracking_joints) if args.layout_profile_m else startup_torque
+                           scale_layout_tracking_joints=args.scale_layout_tracking_joints,check_layout_tracking_travel=args.check_layout_tracking_travel) if args.layout_profile_m else startup_torque
         print(json.dumps(evaluate(args.pose_rad, args.joint, args.acceleration_rad_s2,
                          payload_kg=args.payload_kg, payload_com_m=args.payload_com_m, tool_mass_kg=args.tool_mass_kg, tool_com_m=args.tool_com_m, ratio=args.ratio,
                          additional_poses=load_waypoints(args.additional_poses) if args.additional_poses else None, interior_samples=args.interior_samples, gravity_structure=args.gravity_structure,

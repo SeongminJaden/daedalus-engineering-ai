@@ -145,6 +145,37 @@ def _tracking_height_loss(arm,groups,errors):
     return dict(by_joint=rows,total_height_loss_bound_m=math.fsum(r["height_loss_bound_m"] for r in rows.values()))
 
 
+def tracking_joint_travel(arm,layout,segments,errors):
+    """Extrema of a joint-linear command plus independent signed tracking error."""
+    poses = layout["endpoint_ik"]["poses"]
+    accepted = set(layout["accepted_poses"])
+    missing,by_joint,margins = [],{},{}
+    for start,end,_ in segments:
+        unavailable = [p for p in (start,end) if p not in accepted]
+        if unavailable:
+            missing.append(dict(start=start,end=end,unavailable_poses=unavailable))
+        for endpoint,pose in (("start",start),("end",end)):
+            if pose not in accepted:
+                continue
+            q = poses[pose]["solution_angles_rad"]
+            for joint,angle,error in zip(arm.actuated_joints(),q,errors,strict=True):
+                for side,limit,sign in (("lower",joint.lower_limit,-1),("upper",joint.upper_limit,1)):
+                    if limit is None:
+                        continue
+                    actual = Fraction(angle)+sign*Fraction(error)
+                    margin = sign*(Fraction(limit)-actual)
+                    if joint.name not in margins or margin<margins[joint.name]:
+                        margins[joint.name] = margin
+                        by_joint[joint.name] = dict(joint=joint.name,start=start,end=end,endpoint=endpoint,pose=pose,
+                            nominal_rad=angle,signed_error_rad=sign*error,extreme_angle_rad=float(actual),
+                            limit_side=side,limit_rad=limit,headroom_rad=float(margin))
+    worst = by_joint[min(margins,key=margins.get)] if margins else None
+    violated = any(value<0 for value in margins.values())
+    return dict(status="travel_violation" if violated else "unassessed" if missing else "bounded_clear",
+                governing=worst,by_joint=by_joint,unassessed_segments=missing,
+                counterexample=worst if violated else None)
+
+
 def sampled_segment_floor(arm,layout,segments,link_corners,attachment_corners,lift_m,threshold,*,continuous=False,tracking_errors=None,size_tracking_scale=False,scale_joints=None):
     """Evaluate a finite joint-linear grid between the accepted endpoint IK solutions."""
     groups = _floor_groups(link_corners,attachment_corners)
