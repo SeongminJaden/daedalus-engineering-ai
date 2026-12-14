@@ -5803,3 +5803,25 @@ The per-ratio timing calculation remains a kinematic estimate. Use
 the separate joint travel verdict to check angular reachability.
 Collision clearance and actuator capability along the actual stroke
 require their own checks.
+
+#### Check continuous tool-tip height during the stroke
+
+Append `--tip-floor-height-m 0` to the same `--travel-rad -1.5`
+command. The arm model uses world +Y as up. Its tool tip is the origin
+of the rigid tool frame. Although all nine strokes fit the elbow joint
+limits, the tip reaches **−0.255942 m** from the extended start at elbow
+angle −1.5 rad. A horizontal floor at world Y = 0 therefore fails.
+
+The folded start demonstrates why endpoints alone are insufficient.
+The tip starts at +0.115906 m, ends at −0.085097 m, and reaches
+**−0.109038 m** at elbow angle −2.544736 rad. A floor at −0.10 m clears
+both endpoints and is crossed between them. Inspect
+`tool_tip_height_check.poses.folded` for the angle and world coordinates.
+
+For each valid starting pose, the other joints remain fixed. The tool
+origin then rotates about the moving joint's world axis. Its height is
+a constant plus a cosine and sine of joint travel. The solver evaluates
+forward kinematics at both endpoints and any interior minimum. Strokes
+outside joint travel are marked unevaluated. The threshold applies only
+to this point. Attached tools, workpieces, link solids, deformation and
+obstacle geometry need separate clearance checks.

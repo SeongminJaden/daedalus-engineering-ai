@@ -122,6 +122,11 @@ limits. Reducing available braking torque by 5% shifted the maximum to
 50:1 and narrowed the feasible set from seven ratios to three.
 [Model assumptions and sensitivity](docs/physical_ai/execution_log.md#elbow-braking-sensitivity).
 
+**Elbow stroke clearance.** A −1.5 rad stroke stays within the joint
+limits at all nine starts, yet the tool frame origin drops below a
+plane at world Y = 0 in every case. For −0.35 rad the smallest modeled
+clearance is 1.54 mm. [Continuous height check and scope](docs/physical_ai/execution_log.md#elbow-stroke-height).
+
 [Project website](https://SeongminJaden.github.io/daedalus-engineering-ai/) · [한국어 소개](KR.md) · [Physical AI development plan](docs/physical_ai/README.md)
 
 ---

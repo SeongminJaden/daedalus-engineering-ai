@@ -449,6 +449,18 @@ The original full profiles reproduced the compact calculation within
 positions and both scan endpoints. These are sampled transitions under
 the assumed stiffness. The grid spacing limits the reported resolution.
 
+A contact can carry very little force. We repeated the count with a
+minimum share per roller. These thresholds illustrate sensitivity to
+the definition of support. They represent no measured sensor limit.
+
+| Each share must exceed | Source placements | WEB placements | WEB offsets (mm) |
+| ---: | ---: | ---: | ---: |
+| 1e-8 of the total | 1,001 | 802 | −4.06 to +3.95 |
+| 1% | 1,001 | 596 | −3.05 to +2.90 |
+| 2% | 1,001 | 390 | −2.04 to +1.85 |
+| 3% | 1,001 | 182 | −1.02 to +0.79 |
+| 4% | 1,001 | 0 | None |
+
 ```python
 import json
 from pathlib import Path
@@ -458,15 +470,15 @@ from scripts.measure_platen_compliance import reactions
 record = json.loads(Path("docs/physical_ai/workcell-web-400-platen-compliance.json").read_text())
 for key in ("source", "decoded"):
     lanes = [np.asarray(lane) for lane in record[key]["crown_xy_mm"]]
-    loaded = []
+    minimum_shares = []
     for step in range(-500, 501):
-        offset = step / 100
-        shifted = [lane - [offset, 0.] for lane in lanes]
-        shares = reactions(shifted, .5)["shares"]
-        if min(shares) > 1e-8:
-            loaded.append(step)
-    assert loaded == list(range(min(loaded), max(loaded)+1))
-    print(key, len(loaded), min(loaded)/100, max(loaded)/100)
+        shifted = [lane - [step / 100, 0.] for lane in lanes]
+        minimum_shares.append(min(reactions(shifted, .5)["shares"]))
+    for threshold in (1e-8, .01, .02, .03, .04):
+        steps = np.flatnonzero(np.asarray(minimum_shares) > threshold) - 500
+        assert np.all(np.diff(steps) == 1)
+        span = (steps[0]/100, steps[-1]/100) if len(steps) else None
+        print(key, threshold, len(steps), span)
 ```
 
 #### When does the third roller carry load?

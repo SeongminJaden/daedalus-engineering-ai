@@ -8778,3 +8778,27 @@ on the source grid. We checked both ends and four transition-adjacent
 placements against the full profiles. This is an offline calculation.
 The refreshed WEB dashboard showed 13 New reports without replies and
 43 credits. No new service job was submitted.
+
+### Elbow stroke height
+
+On 2026-12-14 we added `--tip-floor-height-m 0` to the nine-pose
+`--travel-rad -1.5` example. The assumed horizontal plane passes through
+the base origin. Every stroke passed the joint limits and crossed this
+plane. The extended start reached −255.94 mm. From the folded start,
+the tool frame origin dipped to −109.04 mm before ending at −85.10 mm.
+An endpoint check alone would miss interference with a plane at −100 mm
+on that stroke.
+
+Independent bounded minimization of forward-kinematic height, including
+the two endpoints, agreed within 1e-10 m at each start. Solving for the
+first crossing gave −0.354937 rad at the primary start. With travel
+reduced to −0.35 rad, all nine tool origins stayed at least 1.539 mm
+above the plane. This calculation excludes the tool body, link volumes,
+deflection and tracking error. The earlier duration estimates remain
+conditional on a clear path.
+
+For [job 400](pai-2-compression.md#placement-sensitivity-with-compliant-supports),
+requiring each roller to carry more than 2% of the load reduced the
+WEB count from 802 to 390 placements. All 1,001 source placements
+passed. This threshold is illustrative. The WEB dashboard showed
+13 New reports without replies and 43 credits. No new job was submitted.

@@ -323,6 +323,50 @@ def _joint_travel_check(joint, axis, poses, travel):
                 upper_limiting_poses=[name for name,v in starts.items() if high is not None and bounds[1]-v == high])
 
 
+def _stroke_tip_height(arm, axis, poses, travel_check, floor_m):
+    joint, travel = travel_check["joint"],travel_check["requested_travel_rad"]
+    rows, worst = {}, None
+    up = -gravity_vector(1.)
+    for name,q in poses.items():
+        if not travel_check["poses"][name]["passes"]:
+            rows[name] = dict(status="joint_travel_exceeded")
+            continue
+        initial = forward_kinematics(arm,q)
+        pivot, normal = initial.joint_origins[joint],initial.joint_axes[joint]
+        radius = initial.tool_position()-pivot
+        transverse = radius-normal*np.dot(normal,radius)
+        cosine = float(up@transverse)
+        sine = float(up@np.cross(normal,transverse))
+        sites = [0.,travel]
+        if cosine or sine:
+            # Height is constant + cosine*cos(delta) + sine*sin(delta).
+            phase = math.atan2(sine,cosine)+math.pi
+            low,high = sorted(sites)
+            minimum = phase+math.tau*math.ceil((low-phase)/math.tau)
+            if low < minimum < high:
+                sites.append(minimum)
+        values = []
+        for delta in sites:
+            angles = list(q)
+            angles[axis] += delta
+            tip = forward_kinematics(arm,angles).tool_position()
+            values.append((float(up@tip),delta,float(angles[axis]),tip.tolist()))
+        height,delta,angle,tip = min(values,key=lambda x:x[0])
+        row = dict(status="evaluated",minimum_height_m=height,start_height_m=values[0][0],end_height_m=values[1][0],
+                   travel_at_minimum_rad=delta, joint_angle_at_minimum_rad=angle, tip_world_m=tip)
+        if floor_m is not None:
+            row.update(floor_headroom_m=height-floor_m, passes=height >= floor_m)
+        rows[name] = row
+        if worst is None or height < worst["minimum_height_m"]:
+            worst = dict(pose=name, **row)
+    result = dict(world_up=up.tolist(), poses=rows, lowest_valid_stroke=worst,
+                  all_strokes_evaluated=travel_check["passes"])
+    if floor_m is not None:
+        result.update(floor_height_m=floor_m, all_strokes_pass=travel_check["passes"] and
+                      all(row.get("passes",False) for row in rows.values()))
+    return result
+
+
 def _rest_to_rest(travel, speeds, accelerations):
     result = dict(travel_rad=travel, feasible=False, minimum_time_s=None)
     low,high = speeds["minimum_rad_s"],speeds["maximum_rad_s"]
@@ -560,7 +604,7 @@ def _common_probe_length(option):
 
 
 def startup_torque(pose_rad, joint, acceleration_rad_s2, *, payload_kg=0., payload_com_m=(0.,0.,0.), tool_mass_kg=0., tool_com_m=(0.,0.,0.), ratio=None, section_overrides=None, limits_nm=None,
-                   acceleration_range_rad_s2=None, rating_reserve=0., motor_ratios=None, rotor_inertia_kg_m2=None, shaft_curve=None, shaft_braking_curve=None, braking_power_limit_w=None, travel_rad=None,
+                   acceleration_range_rad_s2=None, rating_reserve=0., motor_ratios=None, rotor_inertia_kg_m2=None, shaft_curve=None, shaft_braking_curve=None, braking_power_limit_w=None, travel_rad=None, tip_floor_height_m=None,
                    motor_rating_nm=None, motor_speed_check_rad_s=None, transmission=None, running_point=None, output_speed_rad_s=None, speed_range_rad_s=None, additional_poses=None, interior_samples=0, gravity_structure=False,
                    forearm_stress_limit_pa=None, tool_bending_limit_m=None, forearm_walls_m=None, forearm_wall_deviations_m=None, export_selected_directory=None, tcp_bending_limit=None, probe_length_limit=None):
     for label, limit in (("Forearm stress", forearm_stress_limit_pa), ("Tool bending", tool_bending_limit_m)):
@@ -643,6 +687,8 @@ def startup_torque(pose_rad, joint, acceleration_rad_s2, *, payload_kg=0., paylo
                 or any(not math.isfinite(v) or v < 1 for v in motor_ratios) or len(set(motor_ratios)) != len(motor_ratios)
                 or rotor_inertia_kg_m2 is None or not math.isfinite(rotor_inertia_kg_m2) or rotor_inertia_kg_m2 < 0):
             raise ValueError("Motor ratio screening needs a signed acceleration range, finite nonnegative rotor inertia and one or more distinct ratios >= 1")
+    if tip_floor_height_m is not None and (travel_rad is None or not math.isfinite(tip_floor_height_m)):
+        raise ValueError("Tool-tip floor height needs signed travel and a finite height in metres")
     if travel_rad is not None and (not math.isfinite(travel_rad) or braking_power_limit_w is None):
         raise ValueError("Rest-to-rest travel needs a finite signed angle and a shaft braking power cap")
     if braking_power_limit_w is not None and (poses is None or motor_ratios is None or
@@ -860,6 +906,7 @@ def startup_torque(pose_rad, joint, acceleration_rad_s2, *, payload_kg=0., paylo
                   payload_kg=payload_kg, payload_com_m=local_com.tolist(), tool_mass_kg=tool_mass_kg, tool_com_m=tool_com.tolist(), reduction_magnitude=ratio, baseline=baseline)
     if travel_rad is not None:
         report["joint_travel_check"] = _joint_travel_check(arm.actuated_joints()[axis],axis,poses,travel_rad)
+        report["tool_tip_height_check"] = _stroke_tip_height(arm,axis,poses,report["joint_travel_check"],tip_floor_height_m)
     if poses is not None:
         report["sampled_poses_rad"] = poses
         if interior_samples:
@@ -972,6 +1019,7 @@ if __name__ == "__main__":
                         help="Repeat in increasing speed order for a symmetric nonincreasing shaft torque curve")
     parser.add_argument("--shaft-braking-curve-point", type=float, nargs=2, action="append", metavar=("ABS_RAD_S","AVAILABLE_NM"),
                         help="Optional curve for negative motor shaft power; standstill uses the primary curve")
+    parser.add_argument("--tip-floor-height-m",type=float,help="Minimum world height of the tool frame origin during each valid stroke")
     parser.add_argument("--travel-rad", type=float, help="Estimate power-limited rest-to-rest time for signed single-joint travel in radians")
     parser.add_argument("--shaft-braking-power-limit-w", type=float, help="Maximum instantaneous absorbed shaft mechanical power in watts")
     parser.add_argument("--rotor-inertia-kg-m2", type=float, help="Motor rotor inertia at its shaft")
@@ -994,7 +1042,7 @@ if __name__ == "__main__":
                          additional_poses=load_waypoints(args.additional_poses) if args.additional_poses else None, interior_samples=args.interior_samples, gravity_structure=args.gravity_structure,
                          forearm_stress_limit_pa=args.forearm_stress_limit_pa, tool_bending_limit_m=args.tool_bending_limit_m, forearm_walls_m=args.forearm_walls_m, forearm_wall_deviations_m=args.forearm_wall_deviation_m, export_selected_directory=args.export_selected, tcp_bending_limit=args.tcp_bending_limit, probe_length_limit=args.probe_length_limit,
                          acceleration_range_rad_s2=args.size_acceleration_range, rating_reserve=args.rating_reserve,
-                         motor_ratios=args.motor_ratios, rotor_inertia_kg_m2=args.rotor_inertia_kg_m2, shaft_curve=args.shaft_curve_point, shaft_braking_curve=args.shaft_braking_curve_point, braking_power_limit_w=args.shaft_braking_power_limit_w, travel_rad=args.travel_rad,
+                         motor_ratios=args.motor_ratios, rotor_inertia_kg_m2=args.rotor_inertia_kg_m2, shaft_curve=args.shaft_curve_point, shaft_braking_curve=args.shaft_braking_curve_point, braking_power_limit_w=args.shaft_braking_power_limit_w, travel_rad=args.travel_rad, tip_floor_height_m=args.tip_floor_height_m,
                          motor_rating_nm=args.motor_rating_nm, motor_speed_check_rad_s=args.motor_speed_check_rad_s, transmission=args.startup_transmission, running_point=args.running_point, output_speed_rad_s=args.output_speed_rad_s, speed_range_rad_s=args.size_speed_range, limits_nm=args.limits_nm, section_overrides=_parse_sections(args.compare_section)),
                          indent=2, allow_nan=False))
     except (OSError, ValueError, OverflowError) as exc:

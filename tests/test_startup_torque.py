@@ -1130,3 +1130,48 @@ def test_joint_travel_uses_model_bounds_from_every_start_with_signed_boundary_re
         assert _joint_travel_check(joint,2,poses,bound)["passes"]
         outside=_joint_travel_check(joint,2,poses,math.nextafter(bound,sign))
         assert not outside["passes"] and outside["failed_poses"]==expected
+
+
+def test_tool_height_interior_minimum_and_invalid_strokes():
+    import numpy as np
+    from core.assembly import forward_kinematics
+    from projects.manipulator.startup_torque import _joint_travel_check, _stroke_tip_height
+    arm=build_arm()
+    poses={"folded":[0,.7,-1.4,0,.7,0],"extended":[0]*6,"invalid":[0,0,-3,0,0,0]}
+    travel=_joint_travel_check(arm.actuated_joints()[2],2,poses,-1.5)
+    checks=_stroke_tip_height(arm,2,poses,travel,-.1)
+    assert not checks["all_strokes_evaluated"] and not checks["all_strokes_pass"]
+    assert checks["world_up"] == [0.,1.,0.]
+    assert checks["poses"]["invalid"] == dict(status="joint_travel_exceeded")
+    folded=checks["poses"]["folded"]
+    assert min(folded["start_height_m"],folded["end_height_m"]) > -.1 > folded["minimum_height_m"]
+    assert folded["joint_angle_at_minimum_rad"] == pytest.approx(-2.54473618142)
+    assert folded["minimum_height_m"] == pytest.approx(-.10903824248)
+    for key in ("extended","folded"):
+        q=poses[key].copy()
+        sampled=[]
+        for delta in np.linspace(0,-1.5,401):
+            q[2]=poses[key][2]+delta
+            sampled.append(forward_kinematics(arm,q).tool_position()[1])
+        assert checks["poses"][key]["minimum_height_m"] == pytest.approx(min(sampled),abs=1e-6)
+    assert checks["lowest_valid_stroke"]["pose"] == "extended"
+    none={"invalid":poses["invalid"]}
+    bad=_stroke_tip_height(arm,2,none,_joint_travel_check(arm.actuated_joints()[2],2,none,-1.5),-2.)
+    assert bad["lowest_valid_stroke"] is None and not bad["all_strokes_pass"]
+
+
+def test_tool_height_invariant_under_world_vertical_yaw_and_forward_reverse_replay():
+    from projects.manipulator.startup_torque import _joint_travel_check, _stroke_tip_height
+    arm=build_arm()
+    def stroke(axis,q,delta):
+        poses={"p":q}
+        check=_joint_travel_check(arm.actuated_joints()[axis],axis,poses,delta)
+        return _stroke_tip_height(arm,axis,poses,check,None)["lowest_valid_stroke"]
+    q=[0,.7,-1.4,0,.7,0]
+    yaw=stroke(0,q,2.)
+    assert yaw["minimum_height_m"] == pytest.approx(yaw["start_height_m"],abs=1e-14)
+    rev=stroke(2,q,-1.5)
+    q[2]-=1.5
+    fwd=stroke(2,q,1.5)
+    assert rev["joint_angle_at_minimum_rad"] == pytest.approx(fwd["joint_angle_at_minimum_rad"])
+    assert rev["minimum_height_m"] == pytest.approx(fwd["minimum_height_m"])
