@@ -2270,7 +2270,7 @@ def test_constructed_grasp_shortfall_replays_feasible_points_and_admitted_errors
     boxes={"piece":dict(center_tool_m=[.01,.061,0.],size_tool_m=[.08]*3)}
     def screen(angle):
         return sampled_self_interference(arm,layout,[("a","b",1)],[("attachment:piece","tool_flange")],
-            attachment_boxes=boxes,tracking_errors=[.001]*6,grasp_uncertainties={"piece":(.0005,angle)},minimum_distance_m=.004)
+            attachment_boxes=boxes,tracking_errors=[.001]*6,grasp_uncertainties={"piece":(.0005,angle)},minimum_distance_m=.004,size_grasp_rotation=True)
     unresolved=screen(.0075)["grasp_separation"]
     assert unresolved["status"]=="inconclusive" and unresolved["grasp_shortfall_witness"] is None
     result=screen(.015)
@@ -2292,3 +2292,28 @@ def test_constructed_grasp_shortfall_replays_feasible_points_and_admitted_errors
     distance=math.dist(att_world,link_world)
     assert distance==pytest.approx(.0039045224,abs=1e-9)
     assert distance<=w["upper_distance_m"]<.004 and w["confirmed_shortfall_m"]==pytest.approx(.004-distance,abs=1e-12)
+
+    sizing=result["grasp_rotation_sizing"]["piece"]
+    assert sizing["status"]=="limited" and sizing["maximum_rotation_rad"]==pytest.approx(.0072169,rel=2e-4)
+    assert screen(sizing["maximum_rotation_rad"])["grasp_separation"]["status"]=="bounded_clear"
+    assert screen(math.nextafter(sizing["maximum_rotation_rad"],math.inf))["grasp_separation"]["status"]=="inconclusive"
+
+
+def test_inverse_grasp_rotation_uses_all_and_only_attachment_cases():
+    from projects.manipulator.stock_interference import _size_grasp_rotations
+    limits={"piece":(.0005,.015),"probe":(.003,.1)}
+    def case(name,link,end,bound):
+        return dict(grasp=dict(attachment=name,corner_radius_m=.07),pair=["attachment:"+name,link],start="home",
+                    end=end,intervals=5,limiting_sample=dict(sample=4),pre_grasp_signed_bound_m=bound)
+    rows=[case("piece","wrist","near",.01),case("piece","flange","far",.005),
+          case("probe","forearm","near",.006)]
+    solved=_size_grasp_rotations(limits,rows,.004,[],{})
+    assert solved["piece"]["limiting_pair"]==["attachment:piece","flange"] and solved["piece"]["end"]=="far"
+    assert solved["probe"]["status"]=="fixed_translation_exceeds_budget" and solved["probe"]["maximum_rotation_rad"] is None
+    assert solved["probe"]["fixed_only_headroom_m"]<0
+    rows[0]["pre_grasp_signed_bound_m"]=.003
+    assert _size_grasp_rotations(limits,rows,.004,[],{})["piece"]["status"]=="pre_grasp_clearance_not_supported"
+    missing=[dict(start="home",end="missing",unavailable_poses=["missing"])]
+    assert _size_grasp_rotations(limits,[],.004,missing,{})["piece"]["status"]=="unassessed"
+    stalled=_size_grasp_rotations({"piece":(0.,0.)},rows[:1],.002,[],{})["piece"]
+    assert stalled["maximum_rotation_rad"]==0. and stalled["status"]=="full_request"

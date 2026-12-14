@@ -6887,3 +6887,32 @@ signed rotation, translation vector, attachment point relative to its
 box center and point in the link's original frame. These inputs replay
 a permitted perturbation in the rigid-geometry model. Physical slip
 requires separate measurement.
+
+#### Rotation tolerance at a fixed grasp translation
+
+Add `--size-layout-grasp-rotation` to the extended-to-folded example above
+with `--minimum-layout-separation-m .004` and
+`--layout-grasp-uncertainty workpiece .0005 .015`. For each attachment
+the report gives the largest angle up to the requested angle whose
+guarded clearance lower bound meets the specified gap across every
+checked pair and segment. It keeps the full translation tolerance.
+A box corner at radius `r` from its declared center can move by up
+to `2 r sin(angle/2)` for angles up to π. This bounds rotations about
+any axis through that center.
+
+For the 80 mm cube the corner radius is 69.282032 mm. The limiting
+pair is the workpiece and tool flange on the 200-interval segment.
+Their lower bound before grasp perturbations is 5.000000 mm, leaving
+0.500000 mm for the rotational displacement after allowing 0.5 mm
+of translation and reserving the 4 mm gap. The reported rotation is
+0.0072168940256246575 rad. Replacing `.015` by that value in the
+forward command selects the profile with a 4.000000 mm clearance
+bound. At the original 15 mrad input the observed shortfall still
+rejects it. Keep fewer digits by rounding the angle downward when
+specifying a fixture tolerance.
+
+Read `grasp_rotation_sizing.workpiece` under `sampled_self_interference`
+for the limiting segment, pair and replayed bound. A fixed translation
+of 1.1 mm leaves a 3.900000 mm lower bound at zero rotation and
+returns `fixed_translation_exceeds_budget`. A missing requested segment leaves the tolerance unassessed.
+The reported angular allowance applies to the rigid enclosure model.

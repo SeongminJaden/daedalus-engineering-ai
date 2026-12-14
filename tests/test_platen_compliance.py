@@ -576,3 +576,12 @@ def test_local_rate_substitution_counts_neighbor_failures_separately():
     row = summarize(tables, (6, 7), 6)
     assert row["target_exceeded"] == 0 and row["target_peak"] == 0.
     assert row["total_exceeded"] == 1 and row["worst"]["center"] == 5
+
+
+def test_conveyor_peak_need_not_have_the_most_exceedances():
+    from scripts.replay_restoration_rates import summarize
+
+    rows = [dict(center=i, revised=dict(exceeded=n, pairs=10, worst=dict(difference=d)))
+            for i, n, d in [(1, 7, .3), (2, 0, .1), (3, 1, .4)]]
+    assert summarize(rows, "revised") == dict(failing_centers=[1, 3], exceeded=8,
+        pairs=30, worst=dict(center=3, difference=.4))

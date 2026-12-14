@@ -1192,6 +1192,40 @@ Run `python -m scripts.isolate_restoration_rates` for the
 Each intervention uses archived source hulls in the static model.
 No modified mesh was submitted to the service.
 
+#### Conveyor-wide transfer of local corrections
+
+We held each corrected plan at its original command and moved the
+three-roller platen across all 22 placements. Each plan has 16,038
+paired source and hybrid calculations per revision (27 phase triples,
+nine stiffness triples and three W/k values per placement).
+
+| Command | Added source roller | Limit (percentage points) | Exceedances before → after | Remaining centers | Peak after (points) |
+| ---: | ---: | ---: | ---: | --- | ---: |
+| 232.8125° | 22 | 25 | 962 → 703 | 1, 5, 6, 7 | 34.161 at 5 |
+| 7.1875° | 6 | 21 | 640 → 316 | 11 | 32.110 at 11 |
+
+The reductions equal the local counts exactly. At center 11 the
+middle roller carried 33.07% of the load with source profiles and
+65.18% with the corrected plan at W/k = 0.8 mm and phase offsets
+(0°, +0.5°, +0.5°). Neither correction meets its limit across the
+conveyor. Center 11 provides a single remaining placement for a
+controlled substitution at the second command.
+
+With roller 6 retained, restoring roller 10 reduced the 316
+exceedances to 315. Restoring 11 instead eliminated all 316.
+Each substitution was checked at the three placements containing
+the changed profile (2,187 comparisons). The second substitution
+peaked at 0.477 percentage points in those three placements.
+All other triplets have identical inputs, so the combined plan
+with 6 and 11 meets the 21-point limit on this particular grid.
+Use `python -m scripts.replay_restoration_rates --isolate` for
+the [two single-profile controls](workcell-web-400-rate-isolation.json).
+
+Run `python -m scripts.replay_restoration_rates` to reproduce the
+[per-center counts and peak cases](workcell-web-400-rate-transfer.json).
+These static calculations reuse job 400 profiles. They do not measure
+physical forces or establish performance at other commands.
+
 #### Which roller profiles reproduce the high central load?
 
 We evaluated all eight combinations of source and WEB roller profiles

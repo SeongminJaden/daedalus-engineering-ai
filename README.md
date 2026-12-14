@@ -270,6 +270,12 @@ that violates the requested gap. A reported failure includes the pose,
 translation, rotation and points on the two bodies.
 [Reproduction and limits](docs/physical_ai/execution_log.md#grasp-shortfall-replay).
 
+**Grasp tolerance sizing.** With 0.5 mm of translation error, a
+7.2 mrad rotation allowance preserved the required 4 mm clearance
+in the rigid workpiece–flange model across 36 moves. At 7.3 mrad
+the bound was inconclusive.
+[Translation and rotation trade-off](docs/physical_ai/execution_log.md#sizing-grasp-rotation).
+
 [Project website](https://SeongminJaden.github.io/daedalus-engineering-ai/) · [한국어 소개](KR.md) · [Physical AI development plan](docs/physical_ai/README.md)
 
 ---

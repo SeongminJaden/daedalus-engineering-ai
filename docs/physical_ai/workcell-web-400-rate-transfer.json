@@ -1,0 +1,167 @@
+{
+  "job": 400,
+  "results": [
+    {
+      "limit": 0.25,
+      "degrees": 232.8125,
+      "added": 22,
+      "prior": {
+        "failing_centers": [
+          1,
+          5,
+          6,
+          7,
+          22
+        ],
+        "exceeded": 962,
+        "pairs": 16038,
+        "worst": {
+          "center": 22,
+          "offsets_deg": [
+            0.5,
+            -0.5,
+            -0.5
+          ],
+          "stiffness_ratios": [
+            1.1,
+            1.1,
+            1.1
+          ],
+          "source": 0.32017742889537715,
+          "hybrid": 0.6860897495726381,
+          "difference": 0.365912320677261,
+          "travel_mm": 0.8
+        }
+      },
+      "revised": {
+        "failing_centers": [
+          1,
+          5,
+          6,
+          7
+        ],
+        "exceeded": 703,
+        "pairs": 16038,
+        "worst": {
+          "center": 5,
+          "offsets_deg": [
+            -0.5,
+            -0.5,
+            -0.5
+          ],
+          "stiffness_ratios": [
+            1.1,
+            1.1,
+            1.1
+          ],
+          "source": 0.3333387421377135,
+          "hybrid": 0.6749494530080864,
+          "difference": 0.3416107108703729,
+          "travel_mm": 0.8
+        }
+      },
+      "exceeded_by_center": [
+        147,
+        0,
+        0,
+        0,
+        233,
+        189,
+        134,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "limit": 0.21,
+      "degrees": 7.1875,
+      "added": 6,
+      "prior": {
+        "failing_centers": [
+          6,
+          11
+        ],
+        "exceeded": 640,
+        "pairs": 16038,
+        "worst": {
+          "center": 6,
+          "offsets_deg": [
+            0.5,
+            0.5,
+            0.0
+          ],
+          "stiffness_ratios": [
+            1.1,
+            1.1,
+            1.1
+          ],
+          "source": 0.33033925081552207,
+          "hybrid": 0.6575595560363108,
+          "difference": 0.3272203052207887,
+          "travel_mm": 0.8
+        }
+      },
+      "revised": {
+        "failing_centers": [
+          11
+        ],
+        "exceeded": 316,
+        "pairs": 16038,
+        "worst": {
+          "center": 11,
+          "offsets_deg": [
+            0.0,
+            0.5,
+            0.5
+          ],
+          "stiffness_ratios": [
+            1.1,
+            1.1,
+            1.1
+          ],
+          "source": 0.33065412914509734,
+          "hybrid": 0.6517549447478679,
+          "difference": 0.32110081560277054,
+          "travel_mm": 0.8
+        }
+      },
+      "exceeded_by_center": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        316,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  ]
+}

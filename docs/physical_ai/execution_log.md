@@ -9790,3 +9790,38 @@ the observed local exceedances. The two shifted-angle tests also had
 zero exceedances in 3,402 paired comparisons at W/k = 0.8 mm.
 The dashboard showed 13 New reports without replies and 43 credits.
 No job or issue was submitted.
+
+### Sizing grasp rotation
+
+For the offset grip, we held the required workpiece–flange gap at
+4 mm and capped the search at 15 mrad. The extended-to-folded move
+used 200 intervals and the tracking allowances from the preceding
+study. The [assembly example](../../core/assembly/README.md) uses
+`--size-layout-grasp-rotation` to retain the requested translation
+while solving for rotation about the cube center.
+
+| Translation allowance (mm) | Supported rotation (mrad, rounded down) |
+| ---: | ---: |
+| 0 | 14.4338 |
+| 0.25 | 10.8253 |
+| 0.50 | 7.2168 |
+| 0.75 | 3.6084 |
+| 1.00 | No guarded margin even at zero rotation |
+| 1.10 | Translation exceeds budget |
+
+For the first four rows the result agreed within 1e-10 rad with
+`2 asin((1 - translation_mm) / (80 sqrt(3)))`, using the nominal
+1 mm surplus and the cube diagonal in millimeters. The numerical
+guard matters at 1 mm. Replaying 0.5 mm and 7.2 mrad across all
+36 pose pairs supported the gap in every case. At 7.3 mrad all
+36 results were inconclusive. The bound gives a sufficient fixture
+tolerance under the rigid model. Actual gripping accuracy and
+compliance remain unmeasured.
+
+WEB job 400 [conveyor replay](pai-2-compression.md#conveyor-wide-transfer-of-local-corrections)
+found 703 and 316 remaining exceedances in the respective 16,038-case
+grids. For the second plan, restoring profile 11 removed all 316 remaining
+exceedances, while restoring profile 10 removed only one. The revised
+plan still needs testing at independent angles.
+The WEB dashboard still showed 13 New reports without replies and
+43 credits. No submission or new optimization was needed.
