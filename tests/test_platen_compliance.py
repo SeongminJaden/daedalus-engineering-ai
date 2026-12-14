@@ -926,3 +926,20 @@ def test_matched_sector_refines_majority_but_preserves_empty_controls():
         sector(lambda d: .6, 1.)
     with pytest.raises(ValueError, match="Multiple"):
         sector(lambda d: .6-abs(abs(d)-.5), 0.)
+
+
+def test_full_triplet_majority_partitions_isolated_and_combined_changes():
+    from scripts.check_triplet_transfer import compare
+
+    angles = np.arange(5.)
+    src = np.full(5, .5)
+    mid = np.array([.6, .4, .7, .3, .6])
+    outer = np.array([.4, .6, .7, .3, .4])
+    web = np.array([.6, .6, .7, .8, .5])
+    report = compare(angles, src, mid, outer, web)
+    assert report["counts"] == dict(source=0, middle=3, neighbors=2, web=4)
+    assert all(report[k] == 1 for k in ("middle_only", "neighbors_only", "either", "neither",
+                                         "suppressed_middle"))
+    assert report["peak"] == dict(degrees=3., source=.5, middle=.3, neighbors=.3, web=.8)
+    with pytest.raises(ValueError, match="paired"):
+        compare(angles, src, mid, outer[:-1], web)

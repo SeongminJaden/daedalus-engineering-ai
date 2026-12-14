@@ -1,5 +1,6 @@
 """Export selected startup profiles and their governing engineering checks."""
 import csv
+import json
 import os
 from pathlib import Path
 from tempfile import NamedTemporaryFile
@@ -16,20 +17,51 @@ _COLUMNS = (
 )
 
 
-def _selection_rows(group):
-    row = {key:group[key] for key in ("layout","length_change_m","status")}
+_DIMENSIONS = ("outer_height_m","outer_width_m","nominal_wall_m")
+_CANDIDATE_COLUMNS = (*_COLUMNS,"candidate_status","stress_limit_pa","stress_headroom_pa",
+                      "bending_limit_m","bending_headroom_m","joint_rating_nm","station_status","rejection_details")
+
+
+def _selected_candidate(group):
     selected = group["selected"]
     if selected is None:
+        return None
+    candidate = next((item for item in group["candidates"] if item["passes"] is True and
+                      all(item[k]==selected[k] for k in _DIMENSIONS)),None)
+    if candidate is None:
+        raise ValueError("Selected stock has no matching passing candidate in the comparison")
+    return candidate
+
+
+def _selection_rows(group):
+    row = {key:group[key] for key in ("layout","length_change_m","status")}
+    candidate = _selected_candidate(group)
+    if candidate is None:
         unmet = {reason["check"] for candidate in group["candidates"] for reason in candidate["rejection_reasons"]}
         row["unmet_checks"] = ", ".join(sorted(unmet | set(group["missing_requirements"])))
         yield row
         return
-    dimensions = ("outer_height_m","outer_width_m","nominal_wall_m")
-    candidate = next((item for item in group["candidates"] if item["passes"] is True and
-                      all(item[k]==selected[k] for k in dimensions)),None)
-    if candidate is None:
-        raise ValueError("Selected stock has no matching passing candidate in the comparison")
-    row.update({key:candidate[key] for key in (*dimensions,"nominal_forearm_mass_kg")})
+    yield from _stock_rows(row,candidate,group["selected"].get("applied_pin_drawings",{}))
+
+
+def _candidate_rows(group):
+    selected = _selected_candidate(group)
+    base = {key:group[key] for key in ("layout","length_change_m","status")}
+    if not group["candidates"]:
+        yield dict(base,candidate_status="no_candidates",unmet_checks=", ".join(sorted(group["missing_requirements"])))
+    for candidate in group["candidates"]:
+        status = ("selected" if candidate is selected else "eligible" if candidate["passes"] is True
+                  else "rejected" if candidate["passes"] is False else "unassessed")
+        reasons = candidate["rejection_reasons"]
+        unmet = {r["check"] for r in reasons} | set(group["missing_requirements"])
+        row = dict(base,candidate_status=status,unmet_checks=", ".join(sorted(unmet)),
+                   rejection_details=json.dumps(reasons,ensure_ascii=False,separators=(",",":"),allow_nan=False))
+        drawings = group["selected"].get("applied_pin_drawings",{}) if candidate is selected else {}
+        yield from _stock_rows(row,candidate,drawings)
+
+
+def _stock_rows(row,candidate,drawings):
+    row.update({key:candidate[key] for key in (*_DIMENSIONS,"nominal_forearm_mass_kg")})
     stress = candidate.get("governing_startup_forearm_root_stress") or {}
     bending = candidate.get("governing_startup_tcp_bending") or {}
     torque = candidate.get("governing_startup_joint") or {}
@@ -40,7 +72,11 @@ def _selection_rows(group):
                joint_rating_headroom_nm=torque.get("headroom_nm"))
     geometry = candidate["geometry"]
     checks = dict(geometry.get("pin_station_qualification",{}).get("attachments",{}))
-    if selected.get("applied_pin_drawings",{}).keys()-checks.keys():
+    if "candidate_status" in row:
+        row.update(stress_limit_pa=stress.get("limit_pa"),stress_headroom_pa=stress.get("headroom_pa"),
+                   bending_limit_m=bending.get("limit_m"),bending_headroom_m=bending.get("headroom_m"),
+                   joint_rating_nm=torque.get("rating_nm"))
+    if drawings.keys()-checks.keys():
         raise ValueError("Applied pin drawing has no matching qualification evidence")
     if not checks:
         cones = geometry.get("sampled_self_interference",{}).get("grasp_axis_cone_sizing",{})
@@ -51,11 +87,15 @@ def _selection_rows(group):
                 use_short = "manufacturing_span" in station
                 evidence = station["manufacturing_span"] if use_short else station
                 checks[name] = dict(basis="diagnostic_manufacturing_span" if use_short else "diagnostic_fixed_span",
-                                    clearance_headroom_m=evidence.get("clearance_headroom_m"))
+                                    clearance_headroom_m=evidence.get("clearance_headroom_m"),status=evidence.get("status"))
     if not checks:
         yield row
     for name,decision in sorted(checks.items()):
-        drawing = selected.get("applied_pin_drawings",{}).get(name,{})
+        drawing = drawings.get(name,{})
+        if "candidate_status" in row:
+            row["station_status"] = decision.get("status")
+            if not drawing and decision.get("applied_radii_m") is not None:
+                drawing = dict(strategy=decision.get("strategy"),radii_m=decision["applied_radii_m"])
         a,b = drawing.get("radii_m",(None,None))
         yield dict(row,attachment=name,station_basis=decision.get("basis"),drawing_strategy=drawing.get("strategy"),
                    applied_radius_a_m=a,applied_radius_b_m=b,station_clearance_headroom_m=decision.get("clearance_headroom_m"))
@@ -63,12 +103,21 @@ def _selection_rows(group):
 
 def write_layout_selection_csv(report,path):
     """Publish a complete comparison summary at a new path, without replacing files."""
+    _write_csv(report,path,_COLUMNS,_selection_rows)
+
+
+def write_layout_candidates_csv(report,path):
+    """Write the governing checks for every catalog candidate and station."""
+    _write_csv(report,path,_CANDIDATE_COLUMNS,_candidate_rows)
+
+
+def _write_csv(report,path,columns,rows):
     path = Path(path)
     with NamedTemporaryFile(mode="w",encoding="utf-8",newline="",dir=path.parent) as temporary:
-        writer = csv.DictWriter(temporary,fieldnames=_COLUMNS,lineterminator="\n",quoting=csv.QUOTE_NONNUMERIC)
+        writer = csv.DictWriter(temporary,fieldnames=columns,lineterminator="\n",quoting=csv.QUOTE_NONNUMERIC)
         writer.writeheader()
         for group in report["comparisons"]:
-            for row in _selection_rows(group):
+            for row in rows(group):
                 for key,value in row.items():
                     if isinstance(value,str) and (value.lstrip().startswith(("=","+","-","@","＝","＋","－","＠"))
                                                   or value.startswith(("\t","\r","\n"))):

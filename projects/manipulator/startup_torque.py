@@ -2001,6 +2001,7 @@ if __name__ == "__main__":
     parser.add_argument("--require-continuous-layout-clearance",action="store_true",help="Require a conservative continuous floor-height bound on each requested joint-linear segment")
     parser.add_argument("--layout-clearance-segment",nargs=3,action="append",metavar=("FROM","TO","INTERVALS"),
                         help="Screen profile candidates at explicit joint-linear samples between accepted endpoint poses")
+    parser.add_argument("--export-layout-candidates-csv",metavar="PATH",help="Write every considered stock and its governing constraint margins to a new CSV file")
     parser.add_argument("--export-layout-selection-csv",metavar="PATH",help="Write selected stock, governing checks and station drawings to a new CSV file")
     parser.add_argument("--layout-profile-m",nargs=5,type=float,action="append",metavar=("HEIGHT","WIDTH","WALL","MIN_DELTA","MAX_DELTA"),
                         help="Compare forearm outer profiles with nominal and deviated walls at independently recovered layout endpoints")
@@ -2076,6 +2077,13 @@ if __name__ == "__main__":
         layouts = _load_json_mapping(args.attachment_layouts)
         layout_loads = _load_json_mapping(args.attachment_layout_loads)
         from functools import partial
+        if args.export_layout_candidates_csv and not args.layout_profile_m:
+            parser.error("--export-layout-candidates-csv requires --layout-profile-m")
+        if args.export_layout_selection_csv and args.export_layout_candidates_csv:
+            import os
+            paths = (args.export_layout_selection_csv,args.export_layout_candidates_csv)
+            if os.path.realpath(paths[0])==os.path.realpath(paths[1]) or any(os.path.lexists(p) for p in paths):
+                parser.error("Use two distinct new output paths for the selection and candidate CSV files")
         if args.export_layout_selection_csv and not args.layout_profile_m:
             parser.error("--export-layout-selection-csv requires --layout-profile-m")
         if (args.layout_clearance_segment or args.require_continuous_layout_clearance or args.layout_tracking_error_rad or args.size_layout_tracking_error_scale or args.scale_layout_tracking_joints or args.check_layout_tracking_travel or args.layout_interference_pair or args.require_continuous_layout_separation or args.require_tracking_layout_separation or args.minimum_layout_separation_m is not None or args.layout_attachment_interference_pair or args.layout_grasp_uncertainty or args.layout_grasp_pivot_m or args.layout_grasp_axis or args.size_layout_grasp_rotation or args.size_layout_grasp_translation or args.size_layout_grasp_scale or args.size_layout_grasp_axis_cone or args.layout_grasp_pin_stations_m or args.layout_grasp_pin_span_tolerance_m or args.layout_grasp_pin_clearance_reserve_m or args.layout_grasp_pin_radius_increment_m or args.apply_layout_grasp_pin_drawing or args.require_layout_grasp_pin_stations) and not args.layout_profile_m:
@@ -2104,6 +2112,9 @@ if __name__ == "__main__":
         if args.export_layout_selection_csv:
             from .selection_csv import write_layout_selection_csv
             write_layout_selection_csv(report,args.export_layout_selection_csv)
+        if args.export_layout_candidates_csv:
+            from .selection_csv import write_layout_candidates_csv
+            write_layout_candidates_csv(report,args.export_layout_candidates_csv)
         print(json.dumps(report,indent=2,allow_nan=False))
     except (OSError, ValueError, OverflowError) as exc:
         parser.error(str(exc))

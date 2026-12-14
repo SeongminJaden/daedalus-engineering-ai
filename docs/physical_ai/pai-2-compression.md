@@ -1813,6 +1813,43 @@ Matrix rotations with normalized rates confirmed 30 refined peaks
 and the decision on each side of 60 boundaries. This comparison
 uses archived profiles and a static equilibrium model.
 
+#### Transfer from isolated profiles to complete WEB triplets
+
+The preceding peak studies kept the outer rollers at source geometry.
+To test how that choice affects the decision, we examined all 22
+placements at 720 synchronized commands per placement, starting at
+0° in 0.5° steps. We held W/k at 1.4 mm and every stiffness ratio
+at 1.1. Each of the 15,840 settings had four matched calculations.
+
+| Middle profile | Outer profiles | Middle carries more than half | Placements with at least one such command |
+| --- | --- | ---: | ---: |
+| Source | Source | 0 | 0 |
+| WEB | Source | 489 | 22 |
+| Source | WEB | 0 | 0 |
+| WEB | WEB | 275 | 22 |
+
+![Counts of majority cases by placement and isolated control](workcell-web-400-triplet-transfer.svg)
+
+Of the 275 complete WEB cases, 204 also crossed half load when
+only the middle profile changed. The other 71 needed the combined
+changes in this comparison. Conversely, 285 middle-only majorities
+disappeared with WEB neighbors. The largest complete WEB share
+was 56.374% at center 20 and 233°. The most frequent placement
+was center 21 with 28 of 720 commands.
+
+Center 22 had ten combined-only cases. At 233.5° the four shares
+in table order were 33.332%, 49.959%, 35.065% and **51.704%**.
+An isolated middle-profile test would miss this example even
+though it produces more positive cases across the grid.
+
+Run `python -m scripts.check_triplet_transfer` for the
+[placement counts and matched peak shares](workcell-web-400-triplet-transfer.json).
+A matrix rotation replay with unit-rate travel of 1.4/1.1 mm
+confirmed every placement's four shares at its WEB peak and all
+ten combined-only cases at center 22. The overlapping triplets
+and discrete angles do not represent independent operating trials.
+These are static predictions from the archived sections.
+
 #### Which roller profiles reproduce the high central load?
 
 We evaluated all eight combinations of source and WEB roller profiles

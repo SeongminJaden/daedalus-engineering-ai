@@ -2732,3 +2732,36 @@ def test_export_startup_layout_csv_matches_selection_and_never_overwrites(tmp_pa
     with unsafe.open(newline="") as source:
         escaped=next(csv.DictReader(source))
     assert escaped["layout"]=="' =1+1" and escaped["length_change_m"]=="-0.004"
+
+def test_all_candidate_csv_records_signed_checks_and_candidate_status(tmp_path):
+    import csv
+    import json
+    from projects.manipulator.selection_csv import write_layout_candidates_csv
+    def stock(wall,passes):
+        return dict(outer_height_m=.086,outer_width_m=.048,nominal_wall_m=wall,nominal_forearm_mass_kg=wall*120,
+                    passes=passes,rejection_reasons=[],geometry={})
+    selected=stock(.0045,True)
+    eligible=stock(.005,True)
+    rejected=stock(.003,False)
+    unassessed=stock(.002,None)
+    rejected.update(governing_startup_forearm_root_stress=dict(peak_pa=8e6,limit_pa=7e6,headroom_pa=-1e6),
+                    governing_startup_tcp_bending=dict(peak_m=.00038,limit_m=.00037,headroom_m=-.00001),
+                    governing_startup_joint=dict(joint="shoulder",rating_nm=195.5,required_rating_nm=196,headroom_nm=-.5),
+                    rejection_reasons=[dict(check="startup_tcp_bending",pose="extended")])
+    rejected["geometry"]={"pin_station_qualification":{"attachments":{"workpiece":dict(basis="manufacturing_span",
+                          clearance_headroom_m=-.000001,status="exceeds_supported_cone")}}}
+    group=dict(layout=" =1+1",length_change_m=.004,status="selected",missing_requirements=[],selected=selected,
+               candidates=[rejected,eligible,selected,unassessed])
+    path=tmp_path/"candidates.csv"
+    write_layout_candidates_csv(dict(comparisons=[group]),path)
+    with path.open(newline="") as f:
+        bad,other,winner,unknown=csv.DictReader(f)
+    assert [x["candidate_status"] for x in (bad,other,winner,unknown)]==["rejected","eligible","selected","unassessed"]
+    assert bad["layout"]=="' =1+1" and bad["status"]=="selected" and bad["station_status"]=="exceeds_supported_cone"
+    assert [float(bad[k]) for k in ("stress_headroom_pa","bending_headroom_m","joint_rating_headroom_nm","station_clearance_headroom_m")]==[-1e6,-.00001,-.5,-.000001]
+    assert json.loads(bad["rejection_details"])==rejected["rejection_reasons"] and bad["unmet_checks"]=="startup_tcp_bending"
+    assert unknown["stress_headroom_pa"]=="" and b"\r" not in path.read_bytes()
+    original=path.read_bytes()
+    with pytest.raises(FileExistsError):
+        write_layout_candidates_csv(dict(comparisons=[]),path)
+    assert original==path.read_bytes()

@@ -7380,3 +7380,32 @@ root stress and 0.366018 mm TCP bending. Clearance headroom at the
 short station spacing is 0.391846 µm above the reserved requirement.
 Potential spreadsheet formulas in text labels are escaped with a
 leading apostrophe. The JSON retains the original labels.
+
+#### Compare all candidate sections
+
+For the same profile comparison, request a second file to inspect the
+alternatives behind the choice. Supply two distinct new output paths.
+
+```sh
+--export-layout-selection-csv selected-arm.csv \
+--export-layout-candidates-csv all-candidates.csv
+```
+
+The candidate export also works on its own. The group-level `status`
+describes the layout and length. Read `candidate_status` for each
+individual section. A selected group can include a rejected section
+and an eligible heavier alternative. A section checked against
+multiple attachments has a separate row for each station decision.
+Count distinct sections before comparing masses.
+
+Signed margins are limit minus demand. Negative bending headroom
+means the modeled displacement exceeded its limit. Empty fields
+indicate unavailable evidence. Read `unmet_checks` and the JSON list
+in `rejection_details` alongside the margins, because an invalid
+pose can exclude a candidate even when the assessed loads pass.
+
+In the [six-row example](../../docs/physical_ai/offset-grip-candidates.csv)
+the 82 × 43 × 5 mm section at +4 mm length has 1.555 MPa of stress
+margin but misses the bending target by 7.130 µm. The two passing
+alternatives are visible beside it. The existing selection-only CSV
+retains its original columns.

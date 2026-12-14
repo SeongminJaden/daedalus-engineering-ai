@@ -10403,3 +10403,32 @@ all five tested biases. The 3% divergence appeared on the corrected
 profiles. This limits the earlier conclusion to the offline study.
 The guide and dashboard were checked. All 13 reports remained New
 without replies. No submission was made and 43 credits remained.
+
+### Review every forearm candidate
+
+Add `--export-layout-candidates-csv offset-grip-candidates.csv`
+to the preceding selection command with a new output path. The
+[six-row comparison](offset-grip-candidates.csv) covers three
+sections at two lengths. At the original length all three failed
+geometry checks. Their reported loads cover assessed poses only.
+The station assessment remained unavailable.
+
+| Section at +4 mm (mm) | Mass (g) | Stress (MPa) | TCP bending (µm) | Bending margin (µm) | Shoulder rating margin (N·m) | Status |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
+| 86 × 48 × 4.5 | 509.02 | 5.143 | 366.018 | +3.982 | +0.629 | Selected |
+| 82 × 43 × 5.0 | 520.33 | 5.445 | 377.130 | −7.130 | +0.599 | Rejected |
+| 76 × 43 × 7.2 | 681.52 | 4.653 | 369.180 | +0.820 | +0.074 | Eligible |
+
+The 82 mm section cleared the 7 MPa stress ceiling but missed
+the 370 µm displacement limit. The 76 mm section had the lowest
+stress and weighed 172.50 g more than the selection. For all six
+rows we recomputed signed margins from limits and demands, checked
+the detailed rejection records against the JSON, and reproduced
+the existing selected-only CSV byte for byte. These are modeled
+startup cases without measured link or actuator data.
+
+WEB job 400 [complete triplets](pai-2-compression.md#transfer-from-isolated-profiles-to-complete-web-triplets)
+identified 71 combined-only decisions. Center 22 at 233.5° offers
+a compact control for testing the two neighbors separately.
+The WEB guide and dashboard were checked. All 13 reports remained
+New without replies. No submission was made and 43 credits remained.

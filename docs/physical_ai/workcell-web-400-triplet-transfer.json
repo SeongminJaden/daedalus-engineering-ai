@@ -1,0 +1,481 @@
+{
+  "job": 400,
+  "settings": {
+    "travel_mm": 1.4,
+    "stiffness_ratios": [
+      1.1,
+      1.1,
+      1.1
+    ],
+    "offsets_deg": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "samples": 720,
+  "results": [
+    {
+      "center": 1,
+      "counts": {
+        "source": 0,
+        "middle": 6,
+        "neighbors": 0,
+        "web": 3
+      },
+      "middle_only": 3,
+      "neighbors_only": 0,
+      "either": 0,
+      "neither": 0,
+      "suppressed_middle": 3,
+      "peak": {
+        "degrees": 353.0,
+        "source": 0.3333333927832862,
+        "middle": 0.5023039699114336,
+        "neighbors": 0.3404624830333312,
+        "web": 0.5095610339997417
+      }
+    },
+    {
+      "center": 2,
+      "counts": {
+        "source": 0,
+        "middle": 9,
+        "neighbors": 0,
+        "web": 2
+      },
+      "middle_only": 2,
+      "neighbors_only": 0,
+      "either": 0,
+      "neither": 0,
+      "suppressed_middle": 7,
+      "peak": {
+        "degrees": 217.5,
+        "source": 0.3333340757670774,
+        "middle": 0.5145496233533858,
+        "neighbors": 0.3233703481345783,
+        "web": 0.5044889948340553
+      }
+    },
+    {
+      "center": 3,
+      "counts": {
+        "source": 0,
+        "middle": 8,
+        "neighbors": 0,
+        "web": 10
+      },
+      "middle_only": 7,
+      "neighbors_only": 0,
+      "either": 0,
+      "neither": 3,
+      "suppressed_middle": 1,
+      "peak": {
+        "degrees": 173.0,
+        "source": 0.3333336924543544,
+        "middle": 0.511760554127302,
+        "neighbors": 0.34871475285859616,
+        "web": 0.5271201263918881
+      }
+    },
+    {
+      "center": 4,
+      "counts": {
+        "source": 0,
+        "middle": 18,
+        "neighbors": 0,
+        "web": 10
+      },
+      "middle_only": 7,
+      "neighbors_only": 0,
+      "either": 0,
+      "neither": 3,
+      "suppressed_middle": 11,
+      "peak": {
+        "degrees": 322.5,
+        "source": 0.3333333333333317,
+        "middle": 0.5178058665577018,
+        "neighbors": 0.33697669256505064,
+        "web": 0.5213388890811962
+      }
+    },
+    {
+      "center": 5,
+      "counts": {
+        "source": 0,
+        "middle": 8,
+        "neighbors": 0,
+        "web": 6
+      },
+      "middle_only": 5,
+      "neighbors_only": 0,
+      "either": 0,
+      "neither": 1,
+      "suppressed_middle": 3,
+      "peak": {
+        "degrees": 232.5,
+        "source": 0.3333364295190788,
+        "middle": 0.5309888704236303,
+        "neighbors": 0.3312649158086182,
+        "web": 0.5285876657059531
+      }
+    },
+    {
+      "center": 6,
+      "counts": {
+        "source": 0,
+        "middle": 14,
+        "neighbors": 0,
+        "web": 6
+      },
+      "middle_only": 3,
+      "neighbors_only": 0,
+      "either": 0,
+      "neither": 3,
+      "suppressed_middle": 11,
+      "peak": {
+        "degrees": 173.0,
+        "source": 0.33333501003851096,
+        "middle": 0.5042527889251514,
+        "neighbors": 0.3469180896634122,
+        "web": 0.5178099179179799
+      }
+    },
+    {
+      "center": 7,
+      "counts": {
+        "source": 0,
+        "middle": 10,
+        "neighbors": 0,
+        "web": 8
+      },
+      "middle_only": 6,
+      "neighbors_only": 0,
+      "either": 0,
+      "neither": 2,
+      "suppressed_middle": 4,
+      "peak": {
+        "degrees": 353.0,
+        "source": 0.3333352405744596,
+        "middle": 0.5147415062030081,
+        "neighbors": 0.33674211655069397,
+        "web": 0.5181540093955836
+      }
+    },
+    {
+      "center": 8,
+      "counts": {
+        "source": 0,
+        "middle": 31,
+        "neighbors": 0,
+        "web": 27
+      },
+      "middle_only": 19,
+      "neighbors_only": 0,
+      "either": 0,
+      "neither": 8,
+      "suppressed_middle": 12,
+      "peak": {
+        "degrees": 247.0,
+        "source": 0.3333261417143993,
+        "middle": 0.5231897979644569,
+        "neighbors": 0.3416941352050864,
+        "web": 0.5313372202617661
+      }
+    },
+    {
+      "center": 9,
+      "counts": {
+        "source": 0,
+        "middle": 15,
+        "neighbors": 0,
+        "web": 14
+      },
+      "middle_only": 11,
+      "neighbors_only": 0,
+      "either": 0,
+      "neither": 3,
+      "suppressed_middle": 4,
+      "peak": {
+        "degrees": 51.5,
+        "source": 0.3333272264843329,
+        "middle": 0.5378603971540382,
+        "neighbors": 0.3412104307788437,
+        "web": 0.545748103747389
+      }
+    },
+    {
+      "center": 10,
+      "counts": {
+        "source": 0,
+        "middle": 11,
+        "neighbors": 0,
+        "web": 4
+      },
+      "middle_only": 4,
+      "neighbors_only": 0,
+      "either": 0,
+      "neither": 0,
+      "suppressed_middle": 7,
+      "peak": {
+        "degrees": 67.5,
+        "source": 0.3333369389426468,
+        "middle": 0.5191754377568301,
+        "neighbors": 0.332589049869263,
+        "web": 0.5184716118848883
+      }
+    },
+    {
+      "center": 11,
+      "counts": {
+        "source": 0,
+        "middle": 15,
+        "neighbors": 0,
+        "web": 4
+      },
+      "middle_only": 4,
+      "neighbors_only": 0,
+      "either": 0,
+      "neither": 0,
+      "suppressed_middle": 11,
+      "peak": {
+        "degrees": 7.5,
+        "source": 0.3333338427357128,
+        "middle": 0.518635382189037,
+        "neighbors": 0.332578530612712,
+        "web": 0.5176244355383698
+      }
+    },
+    {
+      "center": 12,
+      "counts": {
+        "source": 0,
+        "middle": 18,
+        "neighbors": 0,
+        "web": 6
+      },
+      "middle_only": 6,
+      "neighbors_only": 0,
+      "either": 0,
+      "neither": 0,
+      "suppressed_middle": 12,
+      "peak": {
+        "degrees": 202.5,
+        "source": 0.33333930729574013,
+        "middle": 0.5252518228527842,
+        "neighbors": 0.33563188634871166,
+        "web": 0.5273149388625479
+      }
+    },
+    {
+      "center": 13,
+      "counts": {
+        "source": 0,
+        "middle": 38,
+        "neighbors": 0,
+        "web": 12
+      },
+      "middle_only": 9,
+      "neighbors_only": 0,
+      "either": 0,
+      "neither": 3,
+      "suppressed_middle": 29,
+      "peak": {
+        "degrees": 112.5,
+        "source": 0.3333189108860445,
+        "middle": 0.5251164421497877,
+        "neighbors": 0.32490649059984916,
+        "web": 0.5166574469757079
+      }
+    },
+    {
+      "center": 14,
+      "counts": {
+        "source": 0,
+        "middle": 32,
+        "neighbors": 0,
+        "web": 13
+      },
+      "middle_only": 9,
+      "neighbors_only": 0,
+      "either": 0,
+      "neither": 4,
+      "suppressed_middle": 23,
+      "peak": {
+        "degrees": 337.5,
+        "source": 0.33333632031955907,
+        "middle": 0.5432516470491691,
+        "neighbors": 0.3249039498488009,
+        "web": 0.5349275771374749
+      }
+    },
+    {
+      "center": 15,
+      "counts": {
+        "source": 0,
+        "middle": 33,
+        "neighbors": 0,
+        "web": 18
+      },
+      "middle_only": 15,
+      "neighbors_only": 0,
+      "either": 0,
+      "neither": 3,
+      "suppressed_middle": 18,
+      "peak": {
+        "degrees": 277.0,
+        "source": 0.33331784013348104,
+        "middle": 0.5176713735041871,
+        "neighbors": 0.3486232950095637,
+        "web": 0.532503519784438
+      }
+    },
+    {
+      "center": 16,
+      "counts": {
+        "source": 0,
+        "middle": 25,
+        "neighbors": 0,
+        "web": 5
+      },
+      "middle_only": 5,
+      "neighbors_only": 0,
+      "either": 0,
+      "neither": 0,
+      "suppressed_middle": 20,
+      "peak": {
+        "degrees": 157.5,
+        "source": 0.33333632030952115,
+        "middle": 0.5297306795240041,
+        "neighbors": 0.32754067119945857,
+        "web": 0.5239517689536196
+      }
+    },
+    {
+      "center": 17,
+      "counts": {
+        "source": 0,
+        "middle": 32,
+        "neighbors": 0,
+        "web": 16
+      },
+      "middle_only": 11,
+      "neighbors_only": 0,
+      "either": 0,
+      "neither": 5,
+      "suppressed_middle": 21,
+      "peak": {
+        "degrees": 83.0,
+        "source": 0.3333333333333373,
+        "middle": 0.517617972246644,
+        "neighbors": 0.3486857646650406,
+        "web": 0.5326468976985634
+      }
+    },
+    {
+      "center": 18,
+      "counts": {
+        "source": 0,
+        "middle": 31,
+        "neighbors": 0,
+        "web": 15
+      },
+      "middle_only": 11,
+      "neighbors_only": 0,
+      "either": 0,
+      "neither": 4,
+      "suppressed_middle": 20,
+      "peak": {
+        "degrees": 38.5,
+        "source": 0.3333333333333345,
+        "middle": 0.501057486188075,
+        "neighbors": 0.3582238103156839,
+        "web": 0.5258306346633412
+      }
+    },
+    {
+      "center": 19,
+      "counts": {
+        "source": 0,
+        "middle": 31,
+        "neighbors": 0,
+        "web": 24
+      },
+      "middle_only": 19,
+      "neighbors_only": 0,
+      "either": 0,
+      "neither": 5,
+      "suppressed_middle": 12,
+      "peak": {
+        "degrees": 217.5,
+        "source": 0.33332858172717605,
+        "middle": 0.5371904738802217,
+        "neighbors": 0.335102530826103,
+        "web": 0.539106952081839
+      }
+    },
+    {
+      "center": 20,
+      "counts": {
+        "source": 0,
+        "middle": 30,
+        "neighbors": 0,
+        "web": 24
+      },
+      "middle_only": 17,
+      "neighbors_only": 0,
+      "either": 0,
+      "neither": 7,
+      "suppressed_middle": 13,
+      "peak": {
+        "degrees": 233.0,
+        "source": 0.3333146459871129,
+        "middle": 0.5479759919116167,
+        "neighbors": 0.34966054277401637,
+        "web": 0.5637408452971121
+      }
+    },
+    {
+      "center": 21,
+      "counts": {
+        "source": 0,
+        "middle": 33,
+        "neighbors": 0,
+        "web": 28
+      },
+      "middle_only": 21,
+      "neighbors_only": 0,
+      "either": 0,
+      "neither": 7,
+      "suppressed_middle": 12,
+      "peak": {
+        "degrees": 217.5,
+        "source": 0.33335233962700606,
+        "middle": 0.5413627988381804,
+        "neighbors": 0.3364262662630921,
+        "web": 0.5442622371391105
+      }
+    },
+    {
+      "center": 22,
+      "counts": {
+        "source": 0,
+        "middle": 41,
+        "neighbors": 0,
+        "web": 20
+      },
+      "middle_only": 10,
+      "neighbors_only": 0,
+      "either": 0,
+      "neither": 10,
+      "suppressed_middle": 31,
+      "peak": {
+        "degrees": 232.5,
+        "source": 0.333320948502486,
+        "middle": 0.5264527825165685,
+        "neighbors": 0.3378693372213892,
+        "web": 0.5305225849062558
+      }
+    }
+  ]
+}
