@@ -178,3 +178,68 @@ def test_hold_and_unloaded_cycle_peak_limits_and_invalid_durations():
         axis["duty_cycle"]=invalid
         with pytest.raises(ValueError):
             screened()
+
+
+def test_synchronized_extra_dwell_chooses_independent_axes_and_replays_boundary():
+    import math
+    axes,sizing,catalog=inputs()
+    for axis,v in catalog["axes"].items():
+        v["duty_cycle"]={"hold":{"duration_s":1,"output_torque_nm":2}}
+        v["drives"][0]["motor_continuous_torque_nm"]=1. if axis in axes[:2] else 2.
+    first=catalog["axes"][axes[0]]["drives"]
+    first.extend([dict(first[0],name="slower",motor_continuous_torque_nm=.5),
+                  dict(first[0],name="peak_fail",output_torque_rating_nm=2.,motor_continuous_torque_nm=3.)])
+    catalog["cycle_timing"]={"maximum_period_s":4.}
+    result=screen_catalog(sizing,catalog)
+    study=result["cycle_timing"]
+    assert not result["all_axes_have_passing_drive"]
+    assert study["status"]=="feasible" and study["minimum_extra_unloaded_dwell_s"]==3.
+    assert study["current_period_s"]==1 and study["proposed_period_s"]==4 and study["deadline_headroom_s"]==0.
+    assert study["bottleneck_axes"]==axes[:2] and study["passing_drives_by_axis"][axes[0]]==["unit"]
+    catalog["cycle_timing"]["maximum_period_s"]=math.nextafter(4.,0.)
+    assert screen_catalog(sizing,catalog)["cycle_timing"]["status"]=="deadline_exceeded"
+    del catalog["cycle_timing"]
+    for v in catalog["axes"].values():
+        v["duty_cycle"]["unloaded_dwell_s"]=3.
+    assert screen_catalog(sizing,catalog)["all_axes_have_passing_drive"]
+    for v in catalog["axes"].values():
+        v["duty_cycle"]["unloaded_dwell_s"]=math.nextafter(3.,0.)
+    assert not screen_catalog(sizing,catalog)["all_axes_have_passing_drive"]
+
+
+def test_timing_zero_load_zero_rating_missing_periods_and_irremediable_checks():
+    axes,sizing,catalog=inputs()
+    catalog["cycle_timing"]={}
+    def study():
+        return screen_catalog(sizing,catalog)["cycle_timing"]
+    assert study()["reason"]=="missing_duty_cycle"
+    for v in catalog["axes"].values():
+        v["duty_cycle"]={"unloaded_dwell_s":1}
+        v["drives"][0]["motor_continuous_torque_nm"]=0.
+    v=catalog["axes"][axes[0]]
+    assert study()["minimum_extra_unloaded_dwell_s"]==0.
+    v["duty_cycle"]["unloaded_dwell_s"]=2
+    assert study()["reason"]=="unequal_current_periods"
+    v["duty_cycle"]={"hold":{"output_torque_nm":1.,"duration_s":1}}
+    assert study()["status"]=="no_eligible_drive" and study()["minimum_extra_unloaded_dwell_s"] is None
+    del v["drives"][0]["motor_continuous_torque_nm"]
+    assert study()["status"]=="unassessed"
+    v["drives"][0]["output_torque_rating_nm"]=0.
+    assert study()["status"]=="no_eligible_drive"
+
+
+def test_cycle_synchronization_uses_decimal_durations_and_deadline():
+    axes,sizing,catalog=inputs()
+    def timing(dwell_a,dwell_b,cap):
+        for i,axis in enumerate(axes):
+            v=catalog["axes"][axis]
+            v["drives"][0]["motor_continuous_torque_nm"]=4.
+            v["duty_cycle"]={"hold":{"output_torque_nm":1.,"duration_s":10. if i==0 else 5.},
+                             "unloaded_dwell_s":dwell_a if i==0 else dwell_b}
+        catalog["cycle_timing"]={"maximum_period_s":cap}
+        return screen_catalog(sizing,catalog)["cycle_timing"]
+    for a,b,cap in ((2.297,7.297,12.297),(2.296,7.296,12.296)):
+        report=timing(a,b,cap)
+        assert report["status"]=="feasible" and report["minimum_extra_unloaded_dwell_s"]==0.
+        assert report["current_period_s"]==cap and report["deadline_headroom_s"]==0.
+    assert timing(2.297,7.297,12.296)["status"]=="deadline_exceeded"

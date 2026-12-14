@@ -2224,6 +2224,36 @@ majorities at those witnesses. The resulting 58 commands preserve the
 remain outside this coverage claim. Small margins and isolated hits
 make angular positioning precision important for any physical replay.
 
+#### Command sensitivity at six isolated samples
+
+Six of the 41 recovered cases had exactly one positive sample on the
+0.05° grid. For each we retained its independent phase offsets and
+sampled a common command perturbation every 0.001° over ±0.050°.
+The table gives the connected run containing the original hit. The
+last column restricts evaluation to 51 common errors over ±0.025°.
+
+| Center | Command | First positive | Last positive | Hits out of 51 |
+| ---: | ---: | ---: | ---: | ---: |
+| 4 | 217.400° | 217.361° | 217.442° | 51 |
+| 12 | 22.650° | 22.634° | 22.665° | 32 |
+| 13 | 82.550° | 82.532° | 82.568° | 37 |
+| 17 | 337.900° | 337.861° | 337.937° | 51 |
+| 17 | 337.400° | 337.361° | 337.437° | 51 |
+| 17 | 337.850° | 337.806° | 337.894° | 51 |
+
+Keeping the earlier 58 angles and adding **22.630°, 22.670°, 82.530°
+and 82.570°** reproduced all six cases at all 51 sampled errors. At
+each error we applied the same offset to the original and additional
+commands. This models a repeatable bias. Independent errors on successive
+commands could defeat this strategy.
+
+Run `python -m scripts.check_singleton_commands` for the
+[run endpoints and weakest detected shares](workcell-web-400-singleton-commands.json).
+A matrix-rotation replay confirmed 273 of 306 detections before the
+additions and 306 afterward. No sampled source share crossed half.
+This sensitivity check covers the six isolated samples only. The other
+cases in the 58-command study have no equivalent bias guarantee.
+
 #### Which roller profiles reproduce the high central load?
 
 We evaluated all eight combinations of source and WEB roller profiles

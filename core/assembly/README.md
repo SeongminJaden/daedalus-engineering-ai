@@ -7742,3 +7742,37 @@ interval, including powered holds. Unloaded dwell assumes an external
 support or another condition giving zero motor torque. Acceleration
 phases, speed-dependent losses, cooling, and temperature-dependent
 ratings require their own model or measurements.
+
+#### Size the common unloaded dwell for a six-axis cycle
+
+```sh
+python -m projects.manipulator.startup_drive_catalog \
+  docs/physical_ai/offset-grip-axis.csv docs/physical_ai/offset-grip-timing.json \
+  --layout offset_grip --length-change-m .004 --profile-m .0815 .0425 .006
+```
+
+Add top-level `"cycle_timing": {"maximum_period_s": 12.4}` to a drive
+catalog with an explicit duty on every axis. All six schedules must
+start with the same total period. Durations and the deadline use the
+decimal values in the input. Use an empty timing object to omit the
+deadline. The unloaded extension is simultaneous on every axis and
+assumes zero shaft torque during that extension.
+
+For each drive, the least acceptable period is its sum of squared
+motor torque times duration divided by its squared continuous rating,
+subject to the original cycle length. The solver excludes independently
+failed peak torque, speed, ratio compatibility and running-point checks.
+It takes the shortest attainable period on each axis, then the longest
+of those six periods. An axis with zero continuous rating can admit a
+finite period only with zero integrated squared torque. Missing evidence
+and incompatible schedules are reported explicitly. Original cycle
+verdicts remain available beside the proposed schedule.
+
+In the offset-grip study, the shoulder requires a 12.296862 s period
+and the elbow requires 12.435606 s. The elbow therefore sets the common
+extension. An additional 0.435606 s meets all six RMS limits using `Sustained 50` at the
+shoulder and `Elbow 50` at the elbow, but exceeds the 12.4 s deadline
+by 0.035606 s. `passing_drives_by_axis` refers to this proposed period.
+Its parts cannot be credited with meeting the shorter deadline. The
+sizing addresses only the supplied constant-load duty segments and
+the stated continuous torque limits.

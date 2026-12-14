@@ -129,6 +129,21 @@ def _screen_running(part,points,ratio,gearbox_rating,motor_speed):
     return results
 
 
+def _duration(value,name,*,positive=False):
+    _number(value,name,positive=positive)
+    return Fraction(str(value))
+
+
+def _report_time(value):
+    """Round up on the decimal grid used when JSON durations are read again."""
+    result = float(value)
+    if Fraction(str(result))<value:
+        result = math.nextafter(result,math.inf)
+    if not math.isfinite(result):
+        raise ValueError("Required cycle duration exceeds the finite numeric range")
+    return result
+
+
 def _read_duty(settings,points):
     if "duty_cycle" not in settings:
         return None
@@ -137,14 +152,14 @@ def _read_duty(settings,points):
     running = cycle.get("running_s",{})
     if not isinstance(running,dict) or not set(running)<=points.keys():
         raise ValueError("duty_cycle.running_s must reference named running_points on the same axis")
-    durations = {name:_number(duration,"running duration") for name,duration in running.items()}
+    durations = {name:_duration(duration,"running duration") for name,duration in running.items()}
     hold_s = hold_nm = Fraction(0)
     if "hold" in cycle:
         hold = cycle["hold"]
         _fields(hold,("duration_s","output_torque_nm"))
-        hold_s = _number(hold["duration_s"],"hold duration")
+        hold_s = _duration(hold["duration_s"],"hold duration")
         hold_nm = _number(hold["output_torque_nm"],"hold output torque")
-    dwell = _number(cycle.get("unloaded_dwell_s",0),"unloaded dwell")
+    dwell = _duration(cycle.get("unloaded_dwell_s",0),"unloaded dwell")
     total = sum(durations.values())+hold_s+dwell
     if not total:
         raise ValueError("The duty cycle must have a positive duration")
@@ -186,14 +201,22 @@ def _screen_duty(part,duty,points,ratio,blocked_factor,gearbox_rating,motor_peak
         failures.append("hold_gearbox_output_torque")
     if hold_s and hold_motor>motor_peak:
         failures.append("hold_motor_torque")
-    return dict(passes=not failures,failures=failures,duration_s=float(total),running=segments,
+    report = dict(passes=not failures,failures=failures,duration_s=float(total),running=segments,
                 hold_duration_s=float(hold_s),hold_output_torque_nm=float(hold_nm),
                 hold_motor_torque_nm=minimum_holding_rating(hold_motor,0.),unloaded_dwell_s=float(dwell),
                 rms_motor_torque_nm=rms,motor_continuous_torque_nm=float(rating) if rating is not None else None,
                 rms_passes=thermal_pass,rms_headroom_nm=float(rating)-rms if rating is not None and complete else None)
+    minimum_period = None
+    if rating is not None and complete:
+        if integral==0:
+            minimum_period = total
+        elif rating:
+            minimum_period = max(total,integral/rating**2)
+    return report,minimum_period
 
 
-def _screen_part(part, target, speed, allowed, acceleration, points, duty):
+
+def _screen_part(part, target, speed, allowed, acceleration, points, duty, timing):
     required = ("name","ratio","output_torque_rating_nm","motor_torque_rating_nm","motor_max_speed_rad_s","blocked_output_transfer_factor")
     _fields(part,required,("input_inertia_kg_m2","output_speed_rating_rad_s","running_transfer_efficiency","motor_running_curve","motor_continuous_torque_nm"))
     name = part["name"]
@@ -219,12 +242,23 @@ def _screen_part(part, target, speed, allowed, acceleration, points, duty):
     running = _screen_running(part,points,ratio,gearbox_rating,motor_speed)
     if running:
         checks["running_points"] = all(v["passes"] for v in running.values())
-    duty_result = None
+    duty_result = minimum_period = None
     if duty is not None:
-        duty_result = _screen_duty(part,duty,points,ratio,transfer,gearbox_rating,motor_rating)
+        duty_result,minimum_period = _screen_duty(part,duty,points,ratio,transfer,gearbox_rating,motor_rating)
         checks["duty_cycle"] = duty_result["passes"]
     elif "motor_continuous_torque_nm" in part:
         _number(part["motor_continuous_torque_nm"],"motor_continuous_torque_nm")
+    if timing is not None:
+        reasons = [key for key,value in checks.items() if not value and key not in ("running_points","duty_cycle")]
+        for point in running.values():
+            reasons.extend(point["failures"])
+        if duty_result is None:
+            reasons.append("missing_duty_cycle")
+        else:
+            reasons.extend(f for f in duty_result["failures"] if f!="continuous_motor_torque")
+            if not reasons and minimum_period is None:
+                reasons.append("positive_load_zero_continuous_rating")
+        timing[name] = (None if reasons else minimum_period,sorted(set(reasons)))
     result = dict(name=name,ratio=float(ratio),passes=all(checks.values()),checks=checks,
                 required_motor_torque_nm=minimum_holding_rating(shaft_torque,0.),
                 motor_torque_headroom_nm=float(motor_rating-shaft_torque),
@@ -238,12 +272,53 @@ def _screen_part(part, target, speed, allowed, acceleration, points, duty):
     return result
 
 
+def _synchronized_timing(periods,candidates,cap):
+    """Intersect the six unions of upward-closed period constraints."""
+    result = dict(scope="assessed catalog combinations",maximum_period_s=float(cap) if cap is not None else None,
+                  current_period_s=None,proposed_period_s=None,minimum_extra_unloaded_dwell_s=None,
+                  bottleneck_axes=[],passing_drives_by_axis={},deadline_headroom_s=None,
+                  excluded_drives_by_axis={axis:{name:reasons for name,(_,reasons) in options.items() if reasons}
+                                           for axis,options in candidates.items()})
+    missing = [axis for axis,period in periods.items() if period is None]
+    if missing or len(set(periods.values()))!=1:
+        return dict(result,status="unassessed",reason="missing_duty_cycle" if missing else "unequal_current_periods",
+                    current_period_by_axis_s={a:float(p) if p is not None else None for a,p in periods.items()})
+    base = next(iter(periods.values()))
+    result["current_period_s"] = _report_time(base)
+    viable = {axis:{name:t for name,(t,_) in options.items() if t is not None} for axis,options in candidates.items()}
+    blocked = [axis for axis,options in viable.items() if not options]
+    if blocked:
+        unknown = {"missing_curve","outside_curve","missing_running_efficiency","missing_running_torque",
+                   "missing_continuous_torque_rating"}
+        all_unresolved = all(any(reasons and set(reasons)<=unknown for _,reasons in candidates[axis].values()) for axis in blocked)
+        return dict(result,status="unassessed" if all_unresolved else "no_eligible_drive",blocked_axes=blocked)
+    per_axis = {axis:min(options.values()) for axis,options in viable.items()}
+    required = max(per_axis.values())
+    extra = _report_time(required-base)
+    proposed = base+Fraction(str(extra))
+    result.update(minimum_extra_unloaded_dwell_s=extra,proposed_period_s=_report_time(proposed),
+                  bottleneck_axes=[axis for axis,period in per_axis.items() if required>base and period==required],
+                  minimum_period_by_axis_s={axis:_report_time(t) for axis,t in per_axis.items()},
+                  passing_drives_by_axis={axis:[name for name,t in options.items() if t<=proposed] for axis,options in viable.items()},
+                  deadline_headroom_s=float(cap-proposed) if cap is not None else None,
+                  status="deadline_exceeded" if cap is not None and proposed>cap else "feasible")
+    return result
+
+
 def screen_catalog(sizing, catalog):
     """Return every candidate's separate torque, speed and ratio verdicts, without ranking tied parts."""
     names = [joint.name for joint in ManipulatorSpec().joints()]
     if not isinstance(sizing,dict) or sizing.get("status") != "assessed" or set(sizing.get("joints",{})) != set(names):
         raise ValueError("A complete, assessed six-axis startup rating record is required")
-    _fields(catalog,("axes",))
+    _fields(catalog,("axes",),("cycle_timing",))
+    timed = "cycle_timing" in catalog
+    cap = None
+    periods, timing = {},{}
+    if timed:
+        config = catalog["cycle_timing"]
+        _fields(config,(),("maximum_period_s",))
+        if "maximum_period_s" in config:
+            cap = _duration(config["maximum_period_s"],"maximum_period_s",positive=True)
     if not isinstance(catalog["axes"],dict) or set(catalog["axes"]) != set(names):
         raise ValueError("Drive catalog must specify all six axes of the sizing record")
     results = {}
@@ -273,13 +348,19 @@ def screen_catalog(sizing, catalog):
                 raise ValueError(f"Acceleration bound on {axis} is below a recorded startup witness")
         points = _running_points(settings)
         duty = _read_duty(settings,points)
-        parts = [_screen_part(p,target,speed,allowed,acceleration,points,duty) for p in settings["drives"]]
+        if timed:
+            periods[axis] = duty[-1] if duty is not None else None
+            timing[axis] = {}
+        parts = [_screen_part(p,target,speed,allowed,acceleration,points,duty,timing.get(axis)) for p in settings["drives"]]
         if len({p["name"] for p in parts}) != len(parts):
             raise ValueError(f"Repeated drive name on {axis}")
         viable = [p["name"] for p in parts if p["passes"]]
         results[axis] = dict(required_installed_rating_nm=float(target),required_output_speed_rad_s=float(speed),
                              startup_witness=record.get("witness"),passing_drives=viable,drives=parts)
-    return dict(all_axes_have_passing_drive=all(r["passing_drives"] for r in results.values()),axes=results)
+    result = dict(all_axes_have_passing_drive=all(r["passing_drives"] for r in results.values()),axes=results)
+    if timed:
+        result["cycle_timing"] = _synchronized_timing(periods,timing,cap)
+    return result
 
 
 def main(argv=None):

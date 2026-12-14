@@ -1,0 +1,283 @@
+[
+  {
+    "elbow_continuous_nm": 1.55,
+    "extra_dwell_s": 0,
+    "all_axes_pass": false,
+    "timing": {
+      "scope": "assessed catalog combinations",
+      "maximum_period_s": 12.4,
+      "current_period_s": 12.0,
+      "proposed_period_s": 12.43560591462083,
+      "minimum_extra_unloaded_dwell_s": 0.43560591462082837,
+      "bottleneck_axes": [
+        "j3_elbow"
+      ],
+      "passing_drives_by_axis": {
+        "j1_base_yaw": [
+          "Base 20"
+        ],
+        "j2_shoulder": [
+          "Sustained 50"
+        ],
+        "j3_elbow": [
+          "Elbow 50"
+        ],
+        "j4_wrist_roll": [
+          "Roll 20"
+        ],
+        "j5_wrist_pitch": [
+          "Pitch 40"
+        ],
+        "j6_tool_roll": [
+          "Tool 15"
+        ]
+      },
+      "deadline_headroom_s": -0.03560591462082837,
+      "excluded_drives_by_axis": {
+        "j1_base_yaw": {},
+        "j2_shoulder": {
+          "Revised 50": [
+            "motor_running_torque"
+          ]
+        },
+        "j3_elbow": {},
+        "j4_wrist_roll": {},
+        "j5_wrist_pitch": {},
+        "j6_tool_roll": {}
+      },
+      "minimum_period_by_axis_s": {
+        "j1_base_yaw": 12.0,
+        "j2_shoulder": 12.296861551110597,
+        "j3_elbow": 12.43560591462083,
+        "j4_wrist_roll": 12.0,
+        "j5_wrist_pitch": 12.0,
+        "j6_tool_roll": 12.0
+      },
+      "status": "deadline_exceeded"
+    }
+  },
+  {
+    "elbow_continuous_nm": 1.56,
+    "extra_dwell_s": 0,
+    "all_axes_pass": false,
+    "timing": {
+      "scope": "assessed catalog combinations",
+      "maximum_period_s": 12.4,
+      "current_period_s": 12.0,
+      "proposed_period_s": 12.296861551110597,
+      "minimum_extra_unloaded_dwell_s": 0.296861551110596,
+      "bottleneck_axes": [
+        "j2_shoulder"
+      ],
+      "passing_drives_by_axis": {
+        "j1_base_yaw": [
+          "Base 20"
+        ],
+        "j2_shoulder": [
+          "Sustained 50"
+        ],
+        "j3_elbow": [
+          "Elbow 50"
+        ],
+        "j4_wrist_roll": [
+          "Roll 20"
+        ],
+        "j5_wrist_pitch": [
+          "Pitch 40"
+        ],
+        "j6_tool_roll": [
+          "Tool 15"
+        ]
+      },
+      "deadline_headroom_s": 0.103138448889404,
+      "excluded_drives_by_axis": {
+        "j1_base_yaw": {},
+        "j2_shoulder": {
+          "Revised 50": [
+            "motor_running_torque"
+          ]
+        },
+        "j3_elbow": {},
+        "j4_wrist_roll": {},
+        "j5_wrist_pitch": {},
+        "j6_tool_roll": {}
+      },
+      "minimum_period_by_axis_s": {
+        "j1_base_yaw": 12.0,
+        "j2_shoulder": 12.296861551110597,
+        "j3_elbow": 12.276686065859854,
+        "j4_wrist_roll": 12.0,
+        "j5_wrist_pitch": 12.0,
+        "j6_tool_roll": 12.0
+      },
+      "status": "feasible"
+    }
+  },
+  {
+    "elbow_continuous_nm": 1.56,
+    "extra_dwell_s": 0.296,
+    "all_axes_pass": false,
+    "timing": {
+      "scope": "assessed catalog combinations",
+      "maximum_period_s": 12.4,
+      "current_period_s": 12.296,
+      "proposed_period_s": 12.296861551110597,
+      "minimum_extra_unloaded_dwell_s": 0.0008615511105959317,
+      "bottleneck_axes": [
+        "j2_shoulder"
+      ],
+      "passing_drives_by_axis": {
+        "j1_base_yaw": [
+          "Base 20"
+        ],
+        "j2_shoulder": [
+          "Sustained 50"
+        ],
+        "j3_elbow": [
+          "Elbow 50"
+        ],
+        "j4_wrist_roll": [
+          "Roll 20"
+        ],
+        "j5_wrist_pitch": [
+          "Pitch 40"
+        ],
+        "j6_tool_roll": [
+          "Tool 15"
+        ]
+      },
+      "deadline_headroom_s": 0.10313844888940407,
+      "excluded_drives_by_axis": {
+        "j1_base_yaw": {},
+        "j2_shoulder": {
+          "Revised 50": [
+            "motor_running_torque"
+          ]
+        },
+        "j3_elbow": {},
+        "j4_wrist_roll": {},
+        "j5_wrist_pitch": {},
+        "j6_tool_roll": {}
+      },
+      "minimum_period_by_axis_s": {
+        "j1_base_yaw": 12.296,
+        "j2_shoulder": 12.296861551110597,
+        "j3_elbow": 12.296,
+        "j4_wrist_roll": 12.296,
+        "j5_wrist_pitch": 12.296,
+        "j6_tool_roll": 12.296
+      },
+      "status": "feasible"
+    }
+  },
+  {
+    "elbow_continuous_nm": 1.56,
+    "extra_dwell_s": 0.297,
+    "all_axes_pass": true,
+    "timing": {
+      "scope": "assessed catalog combinations",
+      "maximum_period_s": 12.4,
+      "current_period_s": 12.297,
+      "proposed_period_s": 12.297,
+      "minimum_extra_unloaded_dwell_s": 0.0,
+      "bottleneck_axes": [],
+      "passing_drives_by_axis": {
+        "j1_base_yaw": [
+          "Base 20"
+        ],
+        "j2_shoulder": [
+          "Sustained 50"
+        ],
+        "j3_elbow": [
+          "Elbow 50"
+        ],
+        "j4_wrist_roll": [
+          "Roll 20"
+        ],
+        "j5_wrist_pitch": [
+          "Pitch 40"
+        ],
+        "j6_tool_roll": [
+          "Tool 15"
+        ]
+      },
+      "deadline_headroom_s": 0.103,
+      "excluded_drives_by_axis": {
+        "j1_base_yaw": {},
+        "j2_shoulder": {
+          "Revised 50": [
+            "motor_running_torque"
+          ]
+        },
+        "j3_elbow": {},
+        "j4_wrist_roll": {},
+        "j5_wrist_pitch": {},
+        "j6_tool_roll": {}
+      },
+      "minimum_period_by_axis_s": {
+        "j1_base_yaw": 12.297,
+        "j2_shoulder": 12.297,
+        "j3_elbow": 12.297,
+        "j4_wrist_roll": 12.297,
+        "j5_wrist_pitch": 12.297,
+        "j6_tool_roll": 12.297
+      },
+      "status": "feasible"
+    }
+  },
+  {
+    "elbow_continuous_nm": 1.56,
+    "extra_dwell_s": 0.3,
+    "all_axes_pass": true,
+    "timing": {
+      "scope": "assessed catalog combinations",
+      "maximum_period_s": 12.4,
+      "current_period_s": 12.3,
+      "proposed_period_s": 12.3,
+      "minimum_extra_unloaded_dwell_s": 0.0,
+      "bottleneck_axes": [],
+      "passing_drives_by_axis": {
+        "j1_base_yaw": [
+          "Base 20"
+        ],
+        "j2_shoulder": [
+          "Sustained 50"
+        ],
+        "j3_elbow": [
+          "Elbow 50"
+        ],
+        "j4_wrist_roll": [
+          "Roll 20"
+        ],
+        "j5_wrist_pitch": [
+          "Pitch 40"
+        ],
+        "j6_tool_roll": [
+          "Tool 15"
+        ]
+      },
+      "deadline_headroom_s": 0.1,
+      "excluded_drives_by_axis": {
+        "j1_base_yaw": {},
+        "j2_shoulder": {
+          "Revised 50": [
+            "motor_running_torque"
+          ]
+        },
+        "j3_elbow": {},
+        "j4_wrist_roll": {},
+        "j5_wrist_pitch": {},
+        "j6_tool_roll": {}
+      },
+      "minimum_period_by_axis_s": {
+        "j1_base_yaw": 12.3,
+        "j2_shoulder": 12.3,
+        "j3_elbow": 12.3,
+        "j4_wrist_roll": 12.3,
+        "j5_wrist_pitch": 12.3,
+        "j6_tool_roll": 12.3
+      },
+      "status": "feasible"
+    }
+  }
+]

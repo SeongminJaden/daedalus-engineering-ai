@@ -10787,3 +10787,36 @@ added 20 angles for 41 cases. Next check the sensitivity of the six
 single-sample cases to small command errors. The WEB guide and dashboard
 were reviewed. All 13 issues remained New with no replies. No job or
 issue was submitted and 43 credits remained.
+
+### Synchronized duty and cycle time
+
+Use the [timing catalog](offset-grip-timing.json) with the preceding
+offset-grip drive screen. This study removes Cycle 50, assumes a
+1.55 N·m elbow continuous rating and sets a 12.4 s maximum period.
+Only the zero-torque dwell may grow. Running loads, powered holds
+and all startup requirements stay fixed.
+
+| Elbow continuous rating | Minimum common period | Limiting joint | Margin to 12.4 s |
+| ---: | ---: | --- | ---: |
+| 1.55 N·m | 12.435606 s | Elbow | −35.606 ms |
+| 1.56 N·m | 12.296862 s | Shoulder | +103.138 ms |
+
+The elbow carries 110 N·m for 5 s at 50:1 with 90% transfer efficiency.
+Its minimum period at 1.55 N·m is 5 × (110 / (45 × 1.55))² seconds.
+Raising only the assumed continuous rating to 1.56 N·m shifts the
+constraint to the shoulder. In the [five timing runs](offset-grip-timing-study.json),
+adding 296 ms of unloaded dwell per axis still failed, while 297 ms
+passed. For the latter case set the shoulder dwell to 2.297 s and all
+other dwells to 7.297 s. The deadline margin at this timing is 103 ms.
+Decimal duration handling preserves the equal 12.297 s totals.
+
+These are prescribed torque histories. A real installation must allow
+the unloaded interval on all axes. The RMS model does not verify drive
+temperature or a complete robot trajectory.
+
+WEB job 400 [command sensitivity](pai-2-compression.md#command-sensitivity-at-six-isolated-samples)
+recovered 33 missed detections with four extra angles under common bias.
+Next check independent command jitter before applying the same test to
+other placements. The guide and WEB reports were checked. All 13 issues
+remained New without replies. No new jobs or reports were submitted
+and 43 credits remained.

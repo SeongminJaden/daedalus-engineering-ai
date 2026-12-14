@@ -1115,3 +1115,19 @@ def test_phase_extension_credits_fixed_samples_and_handles_split_intervals():
     options = [{0: .51, 1: .55, 2: .53}, {1: .52, 2: .54}]
     assert strongest_cover(options, {0}) == [2]
     assert strongest_cover(options, {0, 1}) == []
+
+
+def test_singleton_sensitivity_uses_connected_run_and_strict_threshold():
+    from scripts.check_singleton_commands import local_window, guard_commands
+
+    angles = np.arange(-5, 6)
+    shares = np.where(abs(angles) <= 1, .501, .5)
+    shares[0] = .51
+    report = local_window(angles, shares)
+    assert report["first_deg"] == -1 and report["last_deg"] == 1
+    assert guard_commands(shares, radius=2, spacing=2)["added_steps"] == [-2, 2]
+    assert guard_commands(shares, radius=1, spacing=2)["added_steps"] == []
+    with pytest.raises(ValueError, match="missed"):
+        guard_commands(np.pad(shares, 2), radius=2, spacing=4)
+    with pytest.raises(ValueError, match="central"):
+        local_window(angles, np.full(11, .5))
