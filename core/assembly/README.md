@@ -8091,3 +8091,30 @@ without imposing an additional travel limit. An input center outside
 the box can still enter it at nonzero travel. The box restricts
 admissible center positions only. It supplies no evidence about
 gripper contact, friction or collision clearance.
+
+#### Include independent center-placement errors
+
+For the preceding 20.61 kg Flex line and fixture, add
+`--payload-com-tolerance-m .00025 .0005 .00075`. These three
+nonnegative numbers are independent tool-frame half widths in metres.
+The admissible **commanded** travel contracts to −28.991 through
++9.695 mm under the peak holding limits and the fixture. For every
+command in that interval, the model permits all offsets within
+±0.25 mm in x, ±0.5 mm in y and ±0.75 mm in z.
+
+Using `--payload-com-tolerance-m .001 .002 .003` instead makes the
+combined peak interval empty. Torque alone requires −49.611 through
+−40.728 mm, while the eroded fixture permits −26.870 through +38.184 mm.
+Merely checking that the reference center lies inside the fixture
+would miss this conflict.
+
+For a torque gradient `g` and placement half widths `t`, the greatest
+absolute torque at a commanded distance equals the absolute nominal
+torque plus the sum of `abs(g[i]) * t[i]`. The solver checks the two
+extreme signed moments and records a realizing offset at a limiting
+nonzero-support constraint. It also moves each allowed fixture face
+inward by the corresponding half width. Independent bounded position
+errors apply to the workpiece center only. No probability distribution
+or uncertainty in orientation, payload mass or joint angle is assumed.
+Read `payload_com_direction_capacity.placement_tolerance` for these
+results alongside the nominal intervals.

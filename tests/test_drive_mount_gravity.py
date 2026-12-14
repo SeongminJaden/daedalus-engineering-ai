@@ -258,3 +258,61 @@ def test_fixture_option_validates_inputs_and_retains_entire_torque_only_range():
             solve(box)
     with pytest.raises(ValueError,match="fixture box"):
         solve([0]*6,None)
+
+
+def test_robust_line_matches_intersection_of_all_eight_placement_corners():
+    from itertools import product
+    rows,masses,names=study_inputs()
+    for row in rows:
+        row.update(ratio=10.,blocked_output_transfer_factor=.5,motor_torque_rating_nm=1000.,
+                   output_torque_rating_nm=1000.,motor_continuous_torque_nm=200.)
+    rows[-1].update(output_torque_rating_nm=5.,motor_continuous_torque_nm=.8)
+    poses={"extended":[0.]*6,"tilted":[.3,.4,-.6,.5,.35,.6]}
+    load=dict(tool_mass_kg=.5,tool_com_m=[.03,0,.04],payload_kg=3.,payload_com_m=[.01,.03,.01])
+    widths=[.001,.002,.003]
+    direction=[.3,.4,-.5]
+    def run(center,**kwargs):
+        return drive_mount_gravity(rows,masses,poses,static_loads=dict(load,payload_com_m=center),
+                size_payload_com_direction=direction,**kwargs)["static_holding"]["payload_com_direction_capacity"]
+    center=load["payload_com_m"]
+    robust=run(center,payload_com_tolerance_m=widths)["placement_tolerance"]
+    corners=[run([v+s*t for v,s,t in zip(center,signs,widths)]) for signs in product((-1,1),repeat=3)]
+    for mode in ("peak","continuous_proxy"):
+        r=robust[mode]
+        assert r["status"]=="feasible"
+        assert r["minimum_distance_m"]==pytest.approx(max(c[mode]["minimum_distance_m"] for c in corners),abs=1e-13)
+        assert r["maximum_distance_m"]==pytest.approx(min(c[mode]["maximum_distance_m"] for c in corners),abs=1e-13)
+        assert all(abs(v)==w for v,w in zip(r["upper_witnesses"][0]["offset_tool_m"],widths))
+    s=run(center,payload_com_tolerance_m=[0,0,0])
+    assert s["placement_tolerance"]["peak"]["maximum_distance_m"]==s["peak"]["maximum_distance_m"]
+    box=[-.01,-.01,-.01,.01,.01,.01]
+    too_wide=run(center,payload_com_tolerance_m=[.02,0,0],payload_com_box_m=box)
+    assert too_wide["placement_tolerance"]["fixture_box"]["peak"]["axes"]==["x"]
+    impossible=run(center,payload_com_tolerance_m=[1.,1.,1.])["placement_tolerance"]
+    assert impossible["peak"]["status"]=="infeasible"
+    for invalid in ([1,-1,0],[0,0,float("inf")],[1,2]):
+        with pytest.raises(ValueError,match="half widths"):
+            run(center,payload_com_tolerance_m=invalid)
+
+
+def test_rounded_offset_grip_placement_rejects_overstated_tolerance():
+    import json
+    from pathlib import Path
+    from projects.manipulator.drive_mount_gravity import read_bom
+
+    data = Path(__file__).resolve().parents[1] / "docs/physical_ai"
+    def read(key):
+        return json.loads((data / f"offset-grip-{key}.json").read_text())
+
+    fixture = read("fixture")["studies"][0]["fixture"]
+    box = fixture["minimum_tool_m"] + fixture["maximum_tool_m"]
+    loads = dict(read("static-loads"),payload_com_m=[-.104,.03555,-.00059])
+    for name in ("flex","plus"):
+        for radius,expected in ((.0004,True),(.00041,False)):
+            result = drive_mount_gravity(read_bom(data/f"offset-grip-{name}-bom.csv"),
+                     read(name+"-masses"),read("mount-poses"),static_loads=loads,
+                     size_payload_com_direction=[-285,-64,0],payload_com_box_m=box,
+                     payload_com_tolerance_m=[radius]*3)
+            robust = result["static_holding"]["payload_com_direction_capacity"]["placement_tolerance"]
+            q = robust["fixture_box"]["continuous_proxy"]
+            assert (q["status"]=="feasible" and q["minimum_distance_m"]<=0<=q["maximum_distance_m"]) == expected

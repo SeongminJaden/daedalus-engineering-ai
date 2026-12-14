@@ -76,8 +76,13 @@ if __name__ == "__main__":
     import argparse
 
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--adjacent",action="store_true",help="Compare neighboring codes and the clipped command window")
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument("--upper",action="store_true",help="Finish the upper half of the 22.670 degree command window")
+    group.add_argument("--adjacent",action="store_true",help="Compare neighboring codes and the clipped command window")
     data = Path("docs/physical_ai")
     windows = [(22.670,22.670),(22.670,22.680),(22.650,22.675)]
-    result = [measure(data,w) for w in windows] if parser.parse_args().adjacent else measure(data)
+    args = parser.parse_args()
+    if args.upper:
+        windows = [(22.670,code) for code in (22.685,22.690,22.695)]
+    result = [measure(data,w) for w in windows] if args.adjacent or args.upper else measure(data)
     print(json.dumps(result, indent=2, allow_nan=False))

@@ -1291,7 +1291,8 @@ def test_continuous_force_match_inside_segment_and_contact_guard():
     assert np.mean(ends, axis=0) == pytest.approx([.2, .6, .2])
 
 
-def test_adjacent_code_witnesses_replay_under_actual_load():
+@pytest.mark.parametrize("archive", ["force-adjacent","force-upper"])
+def test_adjacent_code_witnesses_replay_under_actual_load(archive):
     import json
     from pathlib import Path
 
@@ -1304,7 +1305,7 @@ def test_adjacent_code_witnesses_replay_under_actual_load():
     phases = read("phase-mixed")["neighbor_shifts_deg"]
     plan = read("phase-readback")
     settings = plan["settings"]
-    rows = read("force-adjacent")
+    rows = read(archive)
     assert len(rows) == 3
     assert min(rows, key=lambda r:r["error"])["error"] < read("force-segments")["error"]
     for row in rows:

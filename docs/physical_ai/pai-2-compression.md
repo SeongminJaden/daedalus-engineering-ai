@@ -2614,6 +2614,33 @@ Run `python -m scripts.check_force_segments --adjacent` for the
 The regression test rotates the hulls by matrix multiplication and
 solves all six endpoint or interior witness loads directly.
 
+#### Upper end of the encoder window
+
+For the 22.670° command we completed the upper half of the code
+range. The table gives the first symmetric channel error that permits
+a shared reading, expressed as a percentage of reference force W₀.
+
+| Code | Fixed nominal load | Continuous load | Compatible angles per phase |
+| ---: | ---: | ---: | ---: |
+| 22.685° | 0.066056% | 0.056861% | 9 |
+| 22.690° | 0.071610% | 0.056445% | 9 |
+| 22.695° | 0.077444% | 0.059651% | 5 |
+
+Across the six codes from 22.670° through 22.695°, the smallest
+threshold under load uncertainty occurs at 22.690°. Source phase 4
+at 22.686° carries 99.8934% of W₀ and WEB phase 123 at 22.694°
+carries 99.8%. Both fit the same encoder code. A hypothetical channel
+error of ±0.057% would admit that pair even though the nominal-load
+calculation separates it. The original ±0.05% still separates it.
+At 22.695° the command restricts the angle to 22.691° through 22.695°
+and both closest predictions use 22.691°.
+
+Run `python -m scripts.check_force_segments --upper` for the
+[three additional cases](workcell-web-400-force-upper.json). The
+regression replays the witness forces from the hulls at the fitted
+loads. This comparison uses archived WEB geometry and synthetic
+sensor assumptions. It does not measure an installed encoder.
+
 #### Which roller profiles reproduce the high central load?
 
 We evaluated all eight combinations of source and WEB roller profiles

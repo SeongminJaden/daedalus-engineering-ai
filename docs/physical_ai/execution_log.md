@@ -11190,3 +11190,40 @@ changed the ordering under uncertain load. Extend the comparison
 toward higher readings. The WEB guide and issue list were checked.
 All 13 reports remained New without replies. Balance was 43 credits.
 No service job or manual report was submitted.
+
+### Placement tolerance at the wrist
+
+How much error can the 20.61 kg grip absorb on each axis at once?
+The [placement calculation](offset-grip-placement.json) retains the
+10 mm local fixture, conservative wrist projection and four static
+poses. Both bills give the same maximum equal half width on x, y and z.
+
+| Allowed adjustment of nominal center | Half width (mm) |
+| --- | ---: |
+| Fixed at (−104, 35.4, 0) mm | 0.211569 |
+| Along (−285, −64, 0) | 0.226790 |
+| y and z with x fixed | 0.410033 |
+| All three coordinates | 0.410033 |
+
+Run `python -m scripts.check_offset_placement`. The linear program
+uses gradients from forward torque differences and imposes every
+signed torque and box inequality at all eight corners. We compared
+the [directional solver](../../core/assembly/README.md#include-independent-center-placement-errors)
+and forward corner checks 0.000001 mm inside and outside each computed
+half width. The optimum is nonunique in x. Keeping x fixed gives
+(−104, 35.554308, −0.589967) mm to six decimals.
+
+Rounding the center to (−104, 35.55, −0.59) mm admits ±0.400 mm
+but fails at ±0.410 mm. At ±0.400 mm the least continuous torque
+margin is just 0.003505 N·m. For the same rigid local cube, the largest
+translation from the prior CAD sample is about 1.2011 mm, so the 5.0646 mm
+sampled gap retains at least 3.863 mm by the triangle inequality.
+This bound requires unchanged orientations and the same four poses.
+The assumed fixture has no separate mass. Check sensitivity to payload
+mass before using this near-limit solution.
+
+WEB job 400 [upper encoder window](pai-2-compression.md#upper-end-of-the-encoder-window)
+reached its lowest simulated threshold at 22.690° in the upper half.
+Next isolate the role of encoder precision at that code. The WEB
+guide and issue list were checked. All 13 reports remained New with
+no replies and 43 credits remained. No new upload or manual report.
