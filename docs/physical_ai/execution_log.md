@@ -10313,3 +10313,32 @@ grid step. A useful control is to check the secondary peak with
 unequal outer support stiffness. The guide and dashboard were
 checked. All 13 reports remained New without replies. No job or
 issue was submitted and 43 credits remained.
+
+### Revising one station on an existing drawing
+
+We tested the [one-sided drawing options](../../core/assembly/README.md#revise-only-one-station-on-the-drawing)
+with both original radii between 5 µm increments. The input was
+`--layout-grasp-pin-stations-m workpiece .110 .000153 .000211`
+with ±0.100 mm spacing tolerance, a 50 µm reserve above the 4 mm
+gap and the same Y pin. Only the revised station must use the
+new drawing increment. Each row was run through profile selection.
+
+| Change | A radius (µm) | B radius (µm) | Headroom at shortest span (µm) | Selection |
+| --- | ---: | ---: | ---: | --- |
+| Original | 153 | 211 | −20.370 | No match |
+| Adjust A | 135 | 211 | +2.892 | 86 × 48 × 4.5 mm |
+| Adjust B | 153 | 195 | +0.307 | 86 × 48 × 4.5 mm |
+
+Changing B required a smaller reduction in radius. Changing A left
+more clearance. For seven drawing increments we also replayed both
+alternatives against projections of the 64 box corner differences.
+At a 150 µm increment the A-only proposal rounded to zero and was
+flagged unusable. The B-only proposal retained A at 153 µm and
+set B to 150 µm. This rigid model cannot establish machining cost.
+
+WEB job 400 [unequal support study](pai-2-compression.md#exchanging-stiffness-between-the-outer-supports)
+found that the wider registered majority interval shifted between
+the two windows when the outer rates were exchanged at 5% bias.
+A follow-up can locate where the peak and width rankings switch.
+The WEB guide and dashboard were checked. All 13 reports remained
+New without replies. No submission was made and 43 credits remained.

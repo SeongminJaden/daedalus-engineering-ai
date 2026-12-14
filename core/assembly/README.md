@@ -7295,3 +7295,32 @@ On a 0.2 mm increment the same A radius rounds to zero. A
 `rounded_to_zero` result identifies the affected station and marks the
 proposal unusable, even if its numerical clearance passes. An input
 radius intentionally specified as zero remains zero.
+
+#### Revise only one station on the drawing
+
+If one locating bore is already machined, use the same drawing increment
+and inspect `drawing_radii.one_sided.a` or `.b`. The key identifies the
+station the drafter can revise. The calculation holds the opposite input
+radius fixed, even when it lies between drawing increments. It limits
+the adjustable radius to the smaller of its current drawing value and
+its computed allowance before rounding down. A null tick count denotes
+the station that was held fixed.
+
+For the 1 µm drawing increment, 1 µm clearance reserve and
+102.262 ± 0.010 mm spacing, either short-end alternative meets the requirement.
+
+| Adjustable station | Drawing radius A (mm) | Drawing radius B (mm) |
+| --- | ---: | ---: |
+| A | 0.149 | 0.210 |
+| B | 0.150 | 0.209 |
+
+The two pairs have the same sum of radial tolerances. At the shortest
+span, both yield a 4.001391846 mm lower gap and +0.391846 µm of
+clearance above the 4.001 mm requirement.
+
+Read each option's guarded tilt, clearance and signed headroom before
+substituting the pair in the station command. If the fixed station
+alone exhausts the cone, `fixed_only_replay` shows the result with a
+zero adjustable radius. A positive radius that would round to zero has
+status `rounded_to_zero` and is marked unusable. Stock selection uses
+the supplied radii until the drawing is explicitly revised.

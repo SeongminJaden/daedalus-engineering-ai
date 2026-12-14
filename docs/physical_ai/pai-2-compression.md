@@ -1711,6 +1711,39 @@ peak cases and 84 bracket endpoint decisions agreed with the
 original static calculation. Small intervals between sampled
 commands could still escape detection.
 
+#### Exchanging stiffness between the outer supports
+
+At center 7 we held the middle spring at 1.111 times reference
+stiffness and the outer springs at 1.1 × (1 + b) and 1.1 × (1 − b).
+Positive b stiffens the left support. The outer sum stays fixed.
+The three rollers rotate together at W/k = 1.4 mm. For each bias
+we sampled 201 commands in each ±0.5° window at 0.005° spacing.
+The table shows the registered middle profile. Width is the sum
+of detected intervals with middle load share above 50%.
+
+| Bias b | Peak near 247.5° | Peak near 292.5° | Width near 247.5° | Width near 292.5° |
+| ---: | ---: | ---: | ---: | ---: |
+| −10% | 50.506% | 50.434% | 0.4437° | 0.3354° |
+| −5% | 50.324% | 50.278% | 0.3070° | 0.2434° |
+| −1% | 50.242% | 50.216% | 0.2526° | 0.2258° |
+| 0% | 50.230% | 50.209% | 0.2466° | 0.2290° |
+| +1% | 50.237% | 50.221% | 0.2436° | 0.2353° |
+| +5% | 50.299% | 50.304% | 0.2617° | 0.2907° |
+| +10% | 50.457% | 50.485% | 0.3540° | 0.4291° |
+
+At +5% the larger sampled peak and wider majority interval both
+moved to the second window. At −5% both favored the first. The
+difference in peak shares at +5% is only about 0.005 percentage
+points. Neither the source nor the WEB middle profile carried a
+majority in these windows. Other commands remain outside this test.
+
+Run `python -m scripts.check_outer_imbalance` for the
+[matched profiles, rates and transition brackets](workcell-web-400-outer-imbalance.json).
+The equal-rate outer control recovered the previous combined width
+within 0.00001°. Matrix rotations and equivalent normalized rates
+reproduced 42 sampled peaks and all 56 endpoint classifications
+using the same static solver.
+
 #### Which roller profiles reproduce the high central load?
 
 We evaluated all eight combinations of source and WEB roller profiles

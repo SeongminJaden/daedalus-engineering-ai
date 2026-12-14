@@ -2459,6 +2459,18 @@ def test_constructed_grasp_shortfall_replays_feasible_points_and_admitted_errors
     assert not coarse["usable"] and coarse["status"]=="rounded_to_zero" and coarse["zeroed_stations"]==["a"]
     assert coarse["clearance_passes"]
     assert draw(.000001,0.,.00021)["drawing_radii"]["usable"]
+    for label,expected in [("a",(.000149,.00021)),("b",(.00015,.000209))]:
+        alt=rounded["one_sided"][label]
+        assert alt["usable"] and (alt["radius_a_m"],alt["radius_b_m"])==expected
+        assert alt["ticks_b" if label=="a" else "ticks_a"] is None
+        confirmed=draw(.000001,*expected)["clearance_reserve"]["manufacturing_span"]
+        assert confirmed["passes"] and confirmed["clearance_headroom_m"]==alt["clearance_headroom_m"]
+    off_grid=draw(.000001,.0001405,.0001904)["drawing_radii"]["one_sided"]["b"]
+    assert off_grid["radius_a_m"]==.0001405 and off_grid["radius_b_m"]==.000190
+    blocked=draw(.000001,.0004,.0002)["drawing_radii"]["one_sided"]["b"]
+    assert blocked["status"]=="fixed_radius_exceeds_cone" and not blocked["usable"]
+    assert not blocked["fixed_only_replay"]["clearance_passes"] and blocked["fixed_only_replay"]["radius_b_m"]==0.
+    assert not coarse["one_sided"]["a"]["usable"] and coarse["one_sided"]["a"]["zeroed_stations"]==["a"]
     def replay_span(span):
         r=reserved(span,.000001)["grasp_axis_cone_sizing"]["piece"]["pin_stations"]["clearance_reserve"]
         return r["manufacturing_span"]["passes"]

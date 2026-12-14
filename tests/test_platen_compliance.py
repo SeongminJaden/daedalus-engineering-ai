@@ -878,3 +878,17 @@ def test_local_synchronized_peak_wraps_and_flags_unresolved_endpoint():
     assert report["share"] == pytest.approx(.5)
     assert not report["at_boundary"]
     assert local_peak(peak, 1.)["at_boundary"]
+
+
+def test_exchanging_outer_stiffness_preserves_sum_and_detects_multiple_windows():
+    from scripts.check_outer_imbalance import rates, window
+
+    forward = rates(1.1, 1.01, .1)
+    assert forward == pytest.approx(rates(1.1, 1.01, -.1)[::-1])
+    assert sum(forward) == pytest.approx(sum(rates(1.1, 1.01, 0.)))
+    result = window(lambda x: .55-abs(abs(x)-.2), 0.)
+    assert len(result["edges"]) == 4
+    assert result["total_deg"] == pytest.approx(.2, abs=1e-6)
+    assert window(lambda x: .5, 0.)["above_half"] == 0
+    with pytest.raises(ValueError, match="boundary"):
+        window(lambda x: .6, 0.)

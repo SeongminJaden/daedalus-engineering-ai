@@ -1,0 +1,748 @@
+{
+  "job": 400,
+  "center": 7,
+  "results": [
+    {
+      "bias": 0.0,
+      "anchor_deg": 247.5,
+      "settings": {
+        "travel_mm": 1.4,
+        "stiffness_ratios": [
+          1.1,
+          1.1110000000000002,
+          1.1
+        ],
+        "offsets_deg": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "reports": {
+        "source": {
+          "above_half": 0,
+          "max_share": 0.335562734429733,
+          "max_sample_deg": 248.0,
+          "edges": [],
+          "total_deg": 0
+        },
+        "web": {
+          "above_half": 0,
+          "max_share": 0.33391340170766715,
+          "max_sample_deg": 248.0,
+          "edges": [],
+          "total_deg": 0
+        },
+        "registered": {
+          "above_half": 49,
+          "max_share": 0.502300325182755,
+          "max_sample_deg": 247.52,
+          "edges": [
+            {
+              "lo_deg": 247.41315673828126,
+              "hi_deg": 247.41315704345703,
+              "lo_share": 0.49999999176340965,
+              "hi_share": 0.5000000012957603
+            },
+            {
+              "lo_deg": 247.65975250244145,
+              "hi_deg": 247.65975280761722,
+              "lo_share": 0.5000000044960912,
+              "hi_share": 0.49999999930459565
+            }
+          ],
+          "total_deg": 0.24659576416019036
+        }
+      }
+    },
+    {
+      "bias": 0.0,
+      "anchor_deg": 292.5,
+      "settings": {
+        "travel_mm": 1.4,
+        "stiffness_ratios": [
+          1.1,
+          1.1110000000000002,
+          1.1
+        ],
+        "offsets_deg": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "reports": {
+        "source": {
+          "above_half": 0,
+          "max_share": 0.3355627441793132,
+          "max_sample_deg": 292.0,
+          "edges": [],
+          "total_deg": 0
+        },
+        "web": {
+          "above_half": 0,
+          "max_share": 0.3375452461211338,
+          "max_sample_deg": 292.0,
+          "edges": [],
+          "total_deg": 0
+        },
+        "registered": {
+          "above_half": 45,
+          "max_share": 0.5020921792494054,
+          "max_sample_deg": 292.48,
+          "edges": [
+            {
+              "lo_deg": 292.350475769043,
+              "hi_deg": 292.35047607421876,
+              "lo_share": 0.4999999949669997,
+              "hi_share": 0.5000000000831317
+            },
+            {
+              "lo_deg": 292.57947265625,
+              "hi_deg": 292.5794729614258,
+              "lo_share": 0.5000000034559071,
+              "hi_share": 0.49999999384855376
+            }
+          ],
+          "total_deg": 0.22899688720698919
+        }
+      }
+    },
+    {
+      "bias": -0.01,
+      "anchor_deg": 247.5,
+      "settings": {
+        "travel_mm": 1.4,
+        "stiffness_ratios": [
+          1.089,
+          1.1110000000000002,
+          1.1110000000000002
+        ],
+        "offsets_deg": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "reports": {
+        "source": {
+          "above_half": 0,
+          "max_share": 0.33575913810901015,
+          "max_sample_deg": 247.545,
+          "edges": [],
+          "total_deg": 0
+        },
+        "web": {
+          "above_half": 0,
+          "max_share": 0.33409866369393293,
+          "max_sample_deg": 248.0,
+          "edges": [],
+          "total_deg": 0
+        },
+        "registered": {
+          "above_half": 51,
+          "max_share": 0.5024151974954094,
+          "max_sample_deg": 247.525,
+          "edges": [
+            {
+              "lo_deg": 247.4181591796875,
+              "hi_deg": 247.41815948486328,
+              "lo_share": 0.4999999973354586,
+              "hi_share": 0.5000000068643724
+            },
+            {
+              "lo_deg": 247.6708016967773,
+              "hi_deg": 247.6708020019531,
+              "lo_share": 0.5000000009174594,
+              "hi_share": 0.49999999572004616
+            }
+          ],
+          "total_deg": 0.2526425170898108
+        }
+      }
+    },
+    {
+      "bias": -0.01,
+      "anchor_deg": 292.5,
+      "settings": {
+        "travel_mm": 1.4,
+        "stiffness_ratios": [
+          1.089,
+          1.1110000000000002,
+          1.1110000000000002
+        ],
+        "offsets_deg": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "reports": {
+        "source": {
+          "above_half": 0,
+          "max_share": 0.3357591397572847,
+          "max_sample_deg": 292.545,
+          "edges": [],
+          "total_deg": 0
+        },
+        "web": {
+          "above_half": 0,
+          "max_share": 0.3375586275905447,
+          "max_sample_deg": 292.515,
+          "edges": [],
+          "total_deg": 0
+        },
+        "registered": {
+          "above_half": 46,
+          "max_share": 0.5021613616863639,
+          "max_sample_deg": 292.515,
+          "edges": [
+            {
+              "lo_deg": 292.35972473144534,
+              "hi_deg": 292.3597250366211,
+              "lo_share": 0.49999999554314994,
+              "hi_share": 0.5000000006534685
+            },
+            {
+              "lo_deg": 292.5854998779296,
+              "hi_deg": 292.5855001831054,
+              "lo_share": 0.5000000051024731,
+              "hi_share": 0.4999999954922187
+            }
+          ],
+          "total_deg": 0.225775146484267
+        }
+      }
+    },
+    {
+      "bias": 0.01,
+      "anchor_deg": 247.5,
+      "settings": {
+        "travel_mm": 1.4,
+        "stiffness_ratios": [
+          1.1110000000000002,
+          1.1110000000000002,
+          1.089
+        ],
+        "offsets_deg": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "reports": {
+        "source": {
+          "above_half": 0,
+          "max_share": 0.3357591527952013,
+          "max_sample_deg": 247.455,
+          "edges": [],
+          "total_deg": 0
+        },
+        "web": {
+          "above_half": 0,
+          "max_share": 0.3338542191780669,
+          "max_sample_deg": 247.485,
+          "edges": [],
+          "total_deg": 0
+        },
+        "registered": {
+          "above_half": 49,
+          "max_share": 0.5023695172136889,
+          "max_sample_deg": 247.485,
+          "edges": [
+            {
+              "lo_deg": 247.40708770751957,
+              "hi_deg": 247.40708801269534,
+              "lo_share": 0.4999999990168772,
+              "hi_share": 0.5000000085521458
+            },
+            {
+              "lo_deg": 247.65065216064454,
+              "hi_deg": 247.65065246582031,
+              "lo_share": 0.5000000039419853,
+              "hi_share": 0.4999999987562919
+            }
+          ],
+          "total_deg": 0.243564453124975
+        }
+      }
+    },
+    {
+      "bias": 0.01,
+      "anchor_deg": 292.5,
+      "settings": {
+        "travel_mm": 1.4,
+        "stiffness_ratios": [
+          1.1110000000000002,
+          1.1110000000000002,
+          1.089
+        ],
+        "offsets_deg": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "reports": {
+        "source": {
+          "above_half": 0,
+          "max_share": 0.3357591511467378,
+          "max_sample_deg": 292.455,
+          "edges": [],
+          "total_deg": 0
+        },
+        "web": {
+          "above_half": 0,
+          "max_share": 0.33773077487172315,
+          "max_sample_deg": 292.0,
+          "edges": [],
+          "total_deg": 0
+        },
+        "registered": {
+          "above_half": 47,
+          "max_share": 0.5022070529261091,
+          "max_sample_deg": 292.475,
+          "edges": [
+            {
+              "lo_deg": 292.3392501831055,
+              "hi_deg": 292.33925048828127,
+              "lo_share": 0.4999999978755833,
+              "hi_share": 0.5000000029982674
+            },
+            {
+              "lo_deg": 292.5745040893555,
+              "hi_deg": 292.5745043945313,
+              "lo_share": 0.500000003719275,
+              "hi_share": 0.4999999941153443
+            }
+          ],
+          "total_deg": 0.23525390624999432
+        }
+      }
+    },
+    {
+      "bias": -0.05,
+      "anchor_deg": 247.5,
+      "settings": {
+        "travel_mm": 1.4,
+        "stiffness_ratios": [
+          1.045,
+          1.1110000000000002,
+          1.1550000000000002
+        ],
+        "offsets_deg": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "reports": {
+        "source": {
+          "above_half": 0,
+          "max_share": 0.33699083198789376,
+          "max_sample_deg": 247.565,
+          "edges": [],
+          "total_deg": 0
+        },
+        "web": {
+          "above_half": 0,
+          "max_share": 0.3352889475428258,
+          "max_sample_deg": 248.0,
+          "edges": [],
+          "total_deg": 0
+        },
+        "registered": {
+          "above_half": 61,
+          "max_share": 0.5032389868065414,
+          "max_sample_deg": 247.545,
+          "edges": [
+            {
+              "lo_deg": 247.42748443603517,
+              "hi_deg": 247.42748474121095,
+              "lo_share": 0.49999999793500355,
+              "hi_share": 0.5000000074454621
+            },
+            {
+              "lo_deg": 247.73449798583982,
+              "hi_deg": 247.73449829101563,
+              "lo_share": 0.50000000397273,
+              "hi_share": 0.4999999987551839
+            }
+          ],
+          "total_deg": 0.30701354980467954
+        }
+      }
+    },
+    {
+      "bias": -0.05,
+      "anchor_deg": 292.5,
+      "settings": {
+        "travel_mm": 1.4,
+        "stiffness_ratios": [
+          1.045,
+          1.1110000000000002,
+          1.1550000000000002
+        ],
+        "offsets_deg": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "reports": {
+        "source": {
+          "above_half": 0,
+          "max_share": 0.3369908420433292,
+          "max_sample_deg": 292.565,
+          "edges": [],
+          "total_deg": 0
+        },
+        "web": {
+          "above_half": 0,
+          "max_share": 0.33829553898203496,
+          "max_sample_deg": 292.535,
+          "edges": [],
+          "total_deg": 0
+        },
+        "registered": {
+          "above_half": 49,
+          "max_share": 0.5027832537639287,
+          "max_sample_deg": 292.53,
+          "edges": [
+            {
+              "lo_deg": 292.37684753417966,
+              "hi_deg": 292.3768478393555,
+              "lo_share": 0.49999999982787774,
+              "hi_share": 0.5000000049102539
+            },
+            {
+              "lo_deg": 292.62024597167965,
+              "hi_deg": 292.6202462768555,
+              "lo_share": 0.5000000000946289,
+              "hi_share": 0.49999999048113786
+            }
+          ],
+          "total_deg": 0.2433984374999909
+        }
+      }
+    },
+    {
+      "bias": 0.05,
+      "anchor_deg": 247.5,
+      "settings": {
+        "travel_mm": 1.4,
+        "stiffness_ratios": [
+          1.1550000000000002,
+          1.1110000000000002,
+          1.045
+        ],
+        "offsets_deg": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "reports": {
+        "source": {
+          "above_half": 0,
+          "max_share": 0.3369908656947905,
+          "max_sample_deg": 247.435,
+          "edges": [],
+          "total_deg": 0
+        },
+        "web": {
+          "above_half": 0,
+          "max_share": 0.33459113548990344,
+          "max_sample_deg": 247.465,
+          "edges": [],
+          "total_deg": 0
+        },
+        "registered": {
+          "above_half": 52,
+          "max_share": 0.5029914134266755,
+          "max_sample_deg": 247.47,
+          "edges": [
+            {
+              "lo_deg": 247.37209075927734,
+              "hi_deg": 247.37209106445312,
+              "lo_share": 0.4999999906108074,
+              "hi_share": 0.500000000149386
+            },
+            {
+              "lo_deg": 247.633837890625,
+              "hi_deg": 247.63383819580076,
+              "lo_share": 0.500000003291523,
+              "hi_share": 0.49999999813354656
+            }
+          ],
+          "total_deg": 0.26174713134764716
+        }
+      }
+    },
+    {
+      "bias": 0.05,
+      "anchor_deg": 292.5,
+      "settings": {
+        "travel_mm": 1.4,
+        "stiffness_ratios": [
+          1.1550000000000002,
+          1.1110000000000002,
+          1.045
+        ],
+        "offsets_deg": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "reports": {
+        "source": {
+          "above_half": 0,
+          "max_share": 0.336990855639169,
+          "max_sample_deg": 292.435,
+          "edges": [],
+          "total_deg": 0
+        },
+        "web": {
+          "above_half": 0,
+          "max_share": 0.3389196841655984,
+          "max_sample_deg": 292.0,
+          "edges": [],
+          "total_deg": 0
+        },
+        "registered": {
+          "above_half": 59,
+          "max_share": 0.5030397267152296,
+          "max_sample_deg": 292.455,
+          "edges": [
+            {
+              "lo_deg": 292.27456634521485,
+              "hi_deg": 292.2745666503906,
+              "lo_share": 0.4999999953034672,
+              "hi_share": 0.5000000004457175
+            },
+            {
+              "lo_deg": 292.5652301025391,
+              "hi_deg": 292.56523040771486,
+              "lo_share": 0.5000000092459214,
+              "hi_share": 0.49999999966037
+            }
+          ],
+          "total_deg": 0.2906637573242108
+        }
+      }
+    },
+    {
+      "bias": -0.1,
+      "anchor_deg": 247.5,
+      "settings": {
+        "travel_mm": 1.4,
+        "stiffness_ratios": [
+          0.9900000000000001,
+          1.1110000000000002,
+          1.2100000000000002
+        ],
+        "offsets_deg": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "reports": {
+        "source": {
+          "above_half": 0,
+          "max_share": 0.3395496711278619,
+          "max_sample_deg": 247.59,
+          "edges": [],
+          "total_deg": 0
+        },
+        "web": {
+          "above_half": 0,
+          "max_share": 0.33780334291529174,
+          "max_sample_deg": 248.0,
+          "edges": [],
+          "total_deg": 0
+        },
+        "registered": {
+          "above_half": 89,
+          "max_share": 0.505059590470458,
+          "max_sample_deg": 247.56,
+          "edges": [
+            {
+              "lo_deg": 247.4147830200195,
+              "hi_deg": 247.4147833251953,
+              "lo_share": 0.49999999636310477,
+              "hi_share": 0.5000000058360098
+            },
+            {
+              "lo_deg": 247.85852020263673,
+              "hi_deg": 247.8585205078125,
+              "lo_share": 0.5000000031817411,
+              "hi_share": 0.4999999979454577
+            }
+          ],
+          "total_deg": 0.4437371826172125
+        }
+      }
+    },
+    {
+      "bias": -0.1,
+      "anchor_deg": 292.5,
+      "settings": {
+        "travel_mm": 1.4,
+        "stiffness_ratios": [
+          0.9900000000000001,
+          1.1110000000000002,
+          1.2100000000000002
+        ],
+        "offsets_deg": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "reports": {
+        "source": {
+          "above_half": 0,
+          "max_share": 0.3395496918302793,
+          "max_sample_deg": 292.59,
+          "edges": [],
+          "total_deg": 0
+        },
+        "web": {
+          "above_half": 0,
+          "max_share": 0.3402520106602973,
+          "max_sample_deg": 292.56,
+          "edges": [],
+          "total_deg": 0
+        },
+        "registered": {
+          "above_half": 67,
+          "max_share": 0.5043442967751932,
+          "max_sample_deg": 292.55,
+          "edges": [
+            {
+              "lo_deg": 292.35263885498046,
+              "hi_deg": 292.35263916015623,
+              "lo_share": 0.4999999965584168,
+              "hi_share": 0.5000000015988102
+            },
+            {
+              "lo_deg": 292.688059387207,
+              "hi_deg": 292.6880596923828,
+              "lo_share": 0.5000000000020871,
+              "hi_share": 0.499999990398134
+            }
+          ],
+          "total_deg": 0.33542053222655
+        }
+      }
+    },
+    {
+      "bias": 0.1,
+      "anchor_deg": 247.5,
+      "settings": {
+        "travel_mm": 1.4,
+        "stiffness_ratios": [
+          1.2100000000000002,
+          1.1110000000000002,
+          0.9900000000000001
+        ],
+        "offsets_deg": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "reports": {
+        "source": {
+          "above_half": 0,
+          "max_share": 0.3395497288127634,
+          "max_sample_deg": 247.41,
+          "edges": [],
+          "total_deg": 0
+        },
+        "web": {
+          "above_half": 0,
+          "max_share": 0.3365476126837182,
+          "max_sample_deg": 247.44,
+          "edges": [],
+          "total_deg": 0
+        },
+        "registered": {
+          "above_half": 71,
+          "max_share": 0.5045658032284639,
+          "max_sample_deg": 247.45,
+          "edges": [
+            {
+              "lo_deg": 247.30377593994143,
+              "hi_deg": 247.3037762451172,
+              "lo_share": 0.49999999300018294,
+              "hi_share": 0.5000000025293139
+            },
+            {
+              "lo_deg": 247.6577667236328,
+              "hi_deg": 247.65776702880856,
+              "lo_share": 0.5000000023545068,
+              "hi_share": 0.4999999972386483
+            }
+          ],
+          "total_deg": 0.3539907836913585
+        }
+      }
+    },
+    {
+      "bias": 0.1,
+      "anchor_deg": 292.5,
+      "settings": {
+        "travel_mm": 1.4,
+        "stiffness_ratios": [
+          1.2100000000000002,
+          1.1110000000000002,
+          0.9900000000000001
+        ],
+        "offsets_deg": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "reports": {
+        "source": {
+          "above_half": 0,
+          "max_share": 0.33954970810881796,
+          "max_sample_deg": 292.41,
+          "edges": [],
+          "total_deg": 0
+        },
+        "web": {
+          "above_half": 0,
+          "max_share": 0.3414733672800513,
+          "max_sample_deg": 292.41,
+          "edges": [],
+          "total_deg": 0
+        },
+        "registered": {
+          "above_half": 86,
+          "max_share": 0.5048514554064963,
+          "max_sample_deg": 292.44,
+          "edges": [
+            {
+              "lo_deg": 292.1486813354491,
+              "hi_deg": 292.1486816406249,
+              "lo_share": 0.49999999668024864,
+              "hi_share": 0.5000000018413038
+            },
+            {
+              "lo_deg": 292.57780395507814,
+              "hi_deg": 292.5778042602539,
+              "lo_share": 0.5000000090369046,
+              "hi_share": 0.499999999489245
+            }
+          ],
+          "total_deg": 0.42912261962899834
+        }
+      }
+    }
+  ]
+}

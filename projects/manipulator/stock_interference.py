@@ -253,28 +253,49 @@ def _drawing_radii(increment,view,station,replay_gap,required,limit):
     from fractions import Fraction
 
     sized = view.get("proportional_radius_sizing")
+    labels = ("a","b")
     if not sized or sized["maximum_scale"] is None:
-        return dict(increment_m=increment,status=view["status"],usable=False)
+        unavailable = dict(status=view["status"],usable=False)
+        return dict(increment_m=increment,**unavailable,one_sided={label:dict(unavailable) for label in labels})
     step = Fraction(str(increment))
-    counts,radii = [],[]
-    for key in ("supported_radius_a_m","supported_radius_b_m"):
-        # A drawing increment is decimal. Use rational tick counts, then
-        # replay the actual float values obtained when reading that drawing.
-        cap = sized[key]
-        count = Fraction(str(cap))//step
-        counts.append(count)
-        radii.append(float(count*step))
     span = view.get("minimum_manufactured_span_m",station[0])
-    angle = _station_tilt_upper(*radii,span)
-    gap = replay_gap(angle)
-    clearance = max(0.,gap)
-    collapsed = [label for label,requested,r in zip(("a","b"),station[1:],radii) if requested>0. and r==0.]
-    passes = angle<=limit and clearance>=required
-    status = "rounded_to_zero" if collapsed else ("supported" if passes else "outside_clearance")
-    return dict(increment_m=increment,ticks_a=counts[0],ticks_b=counts[1],radius_a_m=radii[0],radius_b_m=radii[1],
-                installed_span_m=span,worst_case_half_angle_upper_rad=angle,signed_projected_gap_lower_m=gap,
-                clearance_lower_m=clearance,clearance_headroom_m=clearance-required,clearance_passes=passes,
-                zeroed_stations=collapsed,status=status,usable=passes and not collapsed)
+
+    def replay(radii):
+        angle = _station_tilt_upper(*radii,span)
+        gap = replay_gap(angle)
+        clearance = max(0.,gap)
+        return dict(radius_a_m=radii[0],radius_b_m=radii[1],installed_span_m=span,
+                    worst_case_half_angle_upper_rad=angle,signed_projected_gap_lower_m=gap,clearance_lower_m=clearance,
+                    clearance_headroom_m=clearance-required,clearance_passes=angle<=limit and clearance>=required)
+
+    def drawing(caps):
+        # A None cap preserves the untouched input, even if it is off-grid.
+        radii = list(station[1:])
+        counts = [None,None]
+        for i,cap in enumerate(caps):
+            if cap is not None:
+                counts[i] = Fraction(str(min(radii[i],cap)))//step
+                radii[i] = float(counts[i]*step)
+        evaluation = replay(radii)
+        collapsed = [label for label,requested,r in zip(labels,station[1:],radii) if requested>0. and r==0.]
+        status = "rounded_to_zero" if collapsed else ("supported" if evaluation["clearance_passes"] else "outside_clearance")
+        return dict(increment_m=increment,ticks_a=counts[0],ticks_b=counts[1],zeroed_stations=collapsed,
+                    status=status,usable=status=="supported",**evaluation)
+
+    combined = drawing([sized["supported_radius_a_m"],sized["supported_radius_b_m"]])
+    alternatives = {}
+    for i,label in enumerate(labels):
+        individual = view["individual_radius_sizing"][label]
+        if individual["status"]=="fixed_radius_exceeds_cone":
+            radii = list(station[1:])
+            radii[i] = 0.
+            alternatives[label] = dict(status=individual["status"],usable=False,fixed_only_replay=replay(radii))
+        else:
+            caps = [None,None]
+            caps[i] = station[i+1] if individual["status"]=="unbounded" else individual["maximum_radius_m"]
+            alternatives[label] = drawing(caps)
+    combined["one_sided"] = alternatives
+    return combined
 
 
 def _station_clearance_report(cone,replay_gap,station,tolerance,required,increment=None):
