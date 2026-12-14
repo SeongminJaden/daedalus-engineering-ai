@@ -6853,3 +6853,37 @@ assumed bounds on grasp pose. They apply to the explicitly named
 attachment-to-link separation checks. The mass centers, structural
 loads, IK targets and floor-envelope calculations retain their own
 input geometry.
+
+#### Replay a grasp perturbation that falls short of the gap requirement
+
+For the same 4 mm workpiece-to-flange requirement, run
+`--layout-grasp-uncertainty workpiece .0005 .015`. A translation of
+0.5 mm along negative tool Y and a +0.015 rad rotation about tool Z
+through the declared cube center put these two points less than 4 mm
+apart at the extended endpoint.
+
+| Point | Tool X (mm) | Tool Y (mm) | Tool Z (mm) |
+| --- | ---: | ---: | ---: |
+| Midpoint of a workpiece edge after the perturbation | −29.395523 | 19.904522 | 0 |
+| Point on the flange face | −29.395523 | 16.000000 | 0 |
+
+Their distance is 3.904522 mm, establishing a shortfall of at least
+0.095477 mm within the assumed grasp envelope. The nominal move and
+joint-tracking checks continue to pass. With the same translation
+limit and a 0.0075 rad rotation limit the result remains inconclusive.
+
+When the positive distance requirement remains unresolved, the screen
+tries zero rotation and both rotation signs about the three tool axes
+at the limiting nominal sample for each affected segment and pair.
+For each trial it projects box vertices, edge midpoints, face centers
+and the box center onto the other box, then translates the attachment
+toward a feasible link point within the center-translation limit. A
+guarded point-distance upper bound below the requirement produces
+`witnessed_grasp_shortfall`. The finite trials do not establish safety
+when they find no violating pair.
+
+Read `grasp_separation.grasp_shortfall_witness` for the joint pose,
+signed rotation, translation vector, attachment point relative to its
+box center and point in the link's original frame. These inputs replay
+a permitted perturbation in the rigid-geometry model. Physical slip
+requires separate measurement.

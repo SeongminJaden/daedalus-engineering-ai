@@ -5,6 +5,7 @@ import math
 import numpy as np
 
 from core.assembly import forward_kinematics
+from core.assembly.frames import rotation_about_axis
 from .endpoint_floor_ik import joint_corner_radii, joint_segment_samples, _tracking_chord, _tracking_lower
 
 
@@ -29,9 +30,9 @@ def box_projection_margin(center_a,axes_a,half_a,center_b,axes_b,half_b):
     return dict(status=status,projection_margin_m=gap,axis_world=directions[i].tolist(),roundoff_guard_m=float(guard))
 
 
-def _point_pair_witness(box_a,box_b):
+def _point_pair_witness(box_a,box_b,*,include_midpoints=False):
     """A feasible point on each box gives an upper bound on box distance."""
-    signs = np.array(list(product((-1.,1.),repeat=3)))
+    signs = np.array(list(product((-1.,0.,1.) if include_midpoints else (-1.,1.),repeat=3)))
     best = None
     for source,target,reverse in ((box_a,box_b,False),(box_b,box_a,True)):
         c,r,h = source
@@ -62,6 +63,57 @@ def _support_gap_witness(box_a,box_b,points,sat):
         return base
     return dict(base,projection_source="point_pair_direction",projection_margin_m=gap,
                 axis_world=axis.tolist(),roundoff_guard_m=2*guard,**points)
+
+
+def _grasp_shortfall(arm,record,bodies,required):
+    """Try finite admitted grasp transforms at the segment's limiting sample."""
+    grasp = record["grasp"]
+    if not grasp["max_translation_m"] and not grasp["max_rotation_rad"]:
+        return None
+    att = "attachment:"+grasp["attachment"]
+    link = next(name for name in record["pair"] if name!=att)
+    _,center,half = bodies[att]
+    _,offset,link_half = bodies[link]
+    sample = record["limiting_sample"]
+    pose = forward_kinematics(arm,sample["angles_rad"])
+    r = pose.tool[:3,:3]
+    frame = pose.link_transforms[link]
+    link_axes = r.T@frame[:3,:3]
+    link_center = r.T@(frame[:3,3]-pose.tool[:3,3])+link_axes@offset
+    target = (link_center,link_axes,link_half)
+    max_angle = math.nextafter(min(math.pi,grasp["max_rotation_rad"]),0.)
+    trials = [(np.array([1.,0.,0.]),0.)]
+    if max_angle:
+        trials.extend((axis,sign*max_angle) for axis in np.eye(3) for sign in (1.,-1.))
+    best = None
+    for axis,angle in trials:
+        rot = rotation_about_axis(axis,angle)[:3,:3]
+        # Do this construction in tool axes so its reported translation norm
+        # can be replayed directly against the stated grasp specification.
+        points = _point_pair_witness((center,rot,half),target,include_midpoints=True)
+        local_a = np.clip(rot.T@(points["point_a_base_m"]-center),-half,half)
+        local_b = np.clip(link_axes.T@(points["point_b_base_m"]-link_center),-link_half,link_half)
+        a = center+rot@local_a
+        b = link_center+link_axes@local_b
+        direction = b-a
+        length = math.hypot(*direction)
+        shift = np.zeros(3)
+        if length:
+            amount = min(grasp["max_translation_m"],length)*(1-8*math.ulp(1.))
+            shift = (direction/length)*amount
+        if math.hypot(*shift)>grasp["max_translation_m"]:
+            continue
+        a += shift
+        distance = math.dist(a,b)
+        upper = math.nextafter(distance+4*sample["roundoff_guard_m"],math.inf)
+        if upper<required and (best is None or upper<best["upper_distance_m"]):
+            best = dict(attachment=grasp["attachment"],link=link,start=record["start"],end=record["end"],
+                sample=sample["sample"],intervals=record["intervals"],angles_rad=sample["angles_rad"],
+                center_tool_m=center.tolist(),rotation_axis_tool=axis.tolist(),signed_rotation_rad=angle,
+                translation_tool_m=shift.tolist(),attachment_point_from_box_center_m=local_a.tolist(),
+                link_point_local_m=(offset+local_b).tolist(),attachment_point_tool_m=a.tolist(),link_point_tool_m=b.tolist(),
+                point_distance_m=distance,upper_distance_m=upper,confirmed_shortfall_m=required-upper)
+    return best
 
 
 def _relative_radii(arm,bodies,pairs):
@@ -212,4 +264,17 @@ def sampled_self_interference(arm,layout,segments,pairs,*,continuous=False,track
             if minimum_distance_m is not None:
                 report[key].update(minimum_required_distance_m=minimum_distance_m,sampled_shortfall_witness=shortfall,
                                    requirement_headroom_m=limiting["requirement_headroom_m"] if limiting else None)
+    if grasp_uncertainties is not None and minimum_distance_m is not None and minimum_distance_m>0:
+        result = report["grasp_separation"]
+        best = None
+        if result["status"] in ("inconclusive","unassessed"):
+            for row in grasp_bounds:
+                if "grasp" not in row or row["lower_distance_m"]>=minimum_distance_m:
+                    continue
+                trial = _grasp_shortfall(arm,row,bodies,minimum_distance_m)
+                if trial is not None and (best is None or trial["upper_distance_m"]<best["upper_distance_m"]):
+                    best = trial
+        result["grasp_shortfall_witness"] = best
+        if best is not None:
+            result["status"] = "witnessed_grasp_shortfall"
     return report

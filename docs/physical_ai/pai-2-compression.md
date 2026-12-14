@@ -1159,6 +1159,39 @@ Run `python -m scripts.validate_restoration_rates` to reproduce the
 The counts apply to two deliberately selected placements and angles.
 They do not estimate the frequency of load errors on a conveyor.
 
+#### Local profile choices under variable spring rates
+
+We kept the earlier source profiles fixed and enumerated additional
+restorations in each failing triplet. For center 22 we could restore
+rollers 21, 22 and 23. For center 6, roller 5 was already original,
+leaving rollers 6 and 7. Each candidate was scored on the same set
+of placements affected by any of the available substitutions.
+
+| Target and command | Scored centers | Prior exceedances | Added source profile | Peak before | Peak after |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 22 at 232.8125° | 20–22 | 259 of 2,187 | 22 | 36.591 | 3.714 |
+| 6 at 7.1875° | 5–8 | 324 of 2,916 | 6 | 32.722 | 1.903 |
+
+Peaks are absolute center-share differences in percentage points.
+Each placement covers 27 phase triplets, nine spring combinations and
+three reference travels. Of eight assignments in the first study,
+only the four retaining source roller 22 met the 25-point limit.
+Of four assignments in the second, only the two retaining source
+roller 6 met the 21-point limit. Each center profile alone sufficed
+as an addition to its existing plan.
+
+We froze those additions and shifted each command by ±2.5° at
+W/k = 0.8 mm, the most demanding travel in the preceding test.
+The first plan peaked at 4.012 points over 1,458 comparisons and
+the second at 1.145 points over 1,944 comparisons. Neither exceeded
+its limit. This test covers two local neighborhoods. Other placements
+and angular sectors may still govern the conveyor-wide result.
+
+Run `python -m scripts.isolate_restoration_rates` for the
+[subset comparisons and shifted-angle witnesses](workcell-web-400-rate-subsets.json).
+Each intervention uses archived source hulls in the static model.
+No modified mesh was submitted to the service.
+
 #### Which roller profiles reproduce the high central load?
 
 We evaluated all eight combinations of source and WEB roller profiles

@@ -9757,3 +9757,36 @@ WEB job 400 [support-rate checks](pai-2-compression.md#sensitivity-of-the-revise
 found 17 and 81 exceedances out of 243 cases at the two selected
 positions at W/k = 1.1 mm. The dashboard showed 13 New reports without
 replies and 43 credits. No service job or report was submitted.
+
+### Grasp shortfall replay
+
+On 2026-12-14 we automated the [perturbation check](../../core/assembly/README.md#replay-a-grasp-perturbation-that-falls-short-of-the-gap-requirement)
+for the 4 mm workpiece-to-flange specification. We kept the 0.5 mm
+translation limit and checked all 36 moves with the same tracking
+errors and 200 intervals per move.
+
+| Rotation limit | Verdict on all 36 moves | Evidence |
+| ---: | --- | --- |
+| 7 mrad | Bounded clear | Lower bound 4.0150 mm |
+| 10 mrad | Inconclusive | No violating trial found |
+| 12.5 mrad | Inconclusive | No violating trial found |
+| 13 mrad | Witnessed shortfall | Point distance 3.9834 mm |
+| 15 mrad | Witnessed shortfall | Point distance 3.9045 mm |
+
+The flange and rigidly held cube share the tool transform. These
+repeated outcomes test frame handling across the arm workspace.
+They do not represent 36 independent grasp experiments. For both
+violating limits we reconstructed each reported point pair with a
+separate rotation-vector implementation, verified box membership
+and checked the rotation and translation against their limits.
+All 72 distances were below the requirement and within the reported
+upper bounds. A clear nominal pair with a feasible perturbed shortfall
+is distinct from a collision. The finite rotation trials do not locate
+the exact angular failure threshold.
+
+WEB job 400 [local substitution study](pai-2-compression.md#local-profile-choices-under-variable-spring-rates)
+found that restoring roller 22 or 6 in the respective plan eliminated
+the observed local exceedances. The two shifted-angle tests also had
+zero exceedances in 3,402 paired comparisons at W/k = 0.8 mm.
+The dashboard showed 13 New reports without replies and 43 credits.
+No job or issue was submitted.

@@ -264,6 +264,12 @@ and a rotation of up to 7 mrad leave a modeled flange gap of at least
 3.905 mm, below the example 4 mm requirement.
 [Grasp error study](docs/physical_ai/execution_log.md#grasp-pose-uncertainty).
 
+**Replaying a clearance failure.** When the grasp bound is
+inconclusive, the selector now searches for a permitted perturbation
+that violates the requested gap. A reported failure includes the pose,
+translation, rotation and points on the two bodies.
+[Reproduction and limits](docs/physical_ai/execution_log.md#grasp-shortfall-replay).
+
 [Project website](https://SeongminJaden.github.io/daedalus-engineering-ai/) · [한국어 소개](KR.md) · [Physical AI development plan](docs/physical_ai/README.md)
 
 ---

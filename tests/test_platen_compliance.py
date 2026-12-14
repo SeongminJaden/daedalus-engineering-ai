@@ -564,3 +564,15 @@ def test_restoration_rate_comparison_requires_paired_controls_and_strict_exceeda
     for mismatch in (row(.25, offsets=(0., .5, 0.)), row(.25, rates=(.9, 1., .9))):
         with pytest.raises(ValueError, match="Mismatched"):
             compare(ref, [ref[0], mismatch], .25)
+
+
+def test_local_rate_substitution_counts_neighbor_failures_separately():
+    from scripts.isolate_restoration_rates import summarize
+
+    def trial(i, failures, peak):
+        return [dict(center=i, exceeded=failures, difference=peak)]
+    tables = {5: {(): trial(5, 3, .4), (6,): trial(5, 1, .3)},
+              6: {(): trial(6, 7, .8), (6, 7): trial(6, 0, 0.)}}
+    row = summarize(tables, (6, 7), 6)
+    assert row["target_exceeded"] == 0 and row["target_peak"] == 0.
+    assert row["total_exceeded"] == 1 and row["worst"]["center"] == 5

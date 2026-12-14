@@ -1952,7 +1952,7 @@ def test_startup_outer_profile_comparison_reruns_actual_forearm_floor_geometry()
         layout_grasp_uncertainties=[("point",1.,0.)],**grasp_options,**compare)
     slipped=slipped["comparisons"][0]["candidates"][0]
     assert slipped["geometry"]["sampled_self_interference"]["continuous_separation"]["status"]=="bounded_clear"
-    assert slipped["rejection_reasons"]==[dict(check="grasp_self_interference",status="inconclusive")]
+    assert slipped["rejection_reasons"]==[dict(check="grasp_self_interference",status="witnessed_grasp_shortfall")]
     for bad in ([("point",-.1,0.)],[("point",0.,float("nan"))],[("unknown",0.,0.)],[("point",0.,0.)]*2):
         with pytest.raises(ValueError,match="Grasp uncertainty"):
             compare_startup_profiles([0.]*6,"j3_elbow",1.,layout_profiles_m=options[:1],
@@ -2256,3 +2256,39 @@ def test_grasp_uncertainty_uses_centered_box_radius_and_combines_after_joint_tra
     perturbed=rotated+.0003*diff/np.linalg.norm(diff)
     assert np.linalg.norm(perturbed-(center+half))==pytest.approx(loss)
     assert screen(0.,4.)["grasp_separation"]["governing"]["grasp_displacement_bound_m"]==pytest.approx(2*np.linalg.norm(half))
+
+def test_constructed_grasp_shortfall_replays_feasible_points_and_admitted_errors():
+    import math
+    import numpy as np
+    from scipy.spatial.transform import Rotation
+    from core.assembly import forward_kinematics
+    from projects.manipulator.stock_interference import sampled_self_interference
+    from projects.manipulator.arm import starting_sections
+    arm=build_arm(starting_sections()|{"tool_flange":Section(.032,.032,.004)})
+    q=np.array([.21,.2,-.8,.31,.4,.11])
+    layout=dict(accepted_poses=["a","b"],endpoint_ik=dict(poses={p:dict(solution_angles_rad=q) for p in ("a","b")}))
+    boxes={"piece":dict(center_tool_m=[.01,.061,0.],size_tool_m=[.08]*3)}
+    def screen(angle):
+        return sampled_self_interference(arm,layout,[("a","b",1)],[("attachment:piece","tool_flange")],
+            attachment_boxes=boxes,tracking_errors=[.001]*6,grasp_uncertainties={"piece":(.0005,angle)},minimum_distance_m=.004)
+    unresolved=screen(.0075)["grasp_separation"]
+    assert unresolved["status"]=="inconclusive" and unresolved["grasp_shortfall_witness"] is None
+    result=screen(.015)
+    assert result["continuous_separation"]["status"]==result["tracking_separation"]["status"]=="bounded_clear"
+    g=result["grasp_separation"]
+    assert g["status"]=="witnessed_grasp_shortfall" and g["sampled_shortfall_witness"] is None
+    w=g["grasp_shortfall_witness"]
+    assert math.hypot(*w["translation_tool_m"])<=.0005 and abs(w["signed_rotation_rad"])<=.015
+    ac=np.array(w["attachment_point_from_box_center_m"])
+    assert (abs(ac)<=.04).all()
+    p=forward_kinematics(arm,q)
+    transformed=Rotation.from_rotvec(np.array(w["rotation_axis_tool"])*w["signed_rotation_rad"]).apply(ac)
+    att_world=p.tool[:3,3]+p.tool[:3,:3]@(np.array([.01,.061,0.])+w["translation_tool_m"]+transformed)
+    flange=arm.link("tool_flange")
+    lc=np.array(w["link_point_local_m"])
+    assert 0<=lc[0]<=flange.length_m and (abs(lc[1:])<=.016).all()
+    frame=p.link_transforms["tool_flange"]
+    link_world=frame[:3,3]+frame[:3,:3]@lc
+    distance=math.dist(att_world,link_world)
+    assert distance==pytest.approx(.0039045224,abs=1e-9)
+    assert distance<=w["upper_distance_m"]<.004 and w["confirmed_shortfall_m"]==pytest.approx(.004-distance,abs=1e-12)
