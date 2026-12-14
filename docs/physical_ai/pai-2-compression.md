@@ -346,6 +346,47 @@ This gives zero clearance at rollers 19 and 21, and 0.000035744 mm at
 roller 20. The paired WEB calculation uses the archived decoded GLB whose
 digest is stored in the same contact record.
 
+#### Vertical reactions at the three platen placements
+
+For a two-point support model, how much of the load reaches roller 20?
+We applied a unit vertical force through the platen center and assigned
+vertical reactions to the two ends of the recorded support span. This
+assumes sufficient friction for vertical resultants. Each row gives
+percentages of the applied force in roller order 19, 20, 21.
+
+| X offset | Source (%) | WEB job 400 (%) |
+| ---: | ---: | ---: |
+| −1 mm | 53.4061 / 0 / 46.5939 | 1.8375 / 98.1625 / 0 |
+| 0 mm | 52.4061 / 0 / 47.5939 | 0 / 99.9286 / 0.0714 |
+| +1 mm | 51.4061 / 0 / 48.5939 | 0 / 98.0316 / 1.9684 |
+
+The WEB mesh concentrates the modeled load at the middle roller even
+when the outer contact switches sides. The source middle gap is only
+0.036 µm. Compliance could close it and invalidate the two-point model.
+These are planar static estimates. No bearing loads were measured.
+
+Replay from the repository root using the archived contact record.
+The checks enforce force and moment balance for all six placements.
+
+```python
+import json
+from pathlib import Path
+record = json.loads(Path("docs/physical_ai/workcell-web-400-rotated-platen.json").read_text())
+for mesh in ("source", "decoded"):
+    nominal = record[mesh]
+    for case in [nominal, *nominal["placement_offsets"]]:
+        x = record["center_x_m"] + case.get("x_offset_mm", 0) / 1000
+        a, b = case["support_x_span_m"]
+        assert a <= x <= b and a < b
+        contacts = [i for i, gap in enumerate(case["gaps_mm"]) if abs(gap) <= 1e-7]
+        left, right = contacts
+        shares = [0., 0., 0.]
+        shares[left], shares[right] = (b-x)/(b-a), (x-a)/(b-a)
+        assert abs(sum(shares)-1) < 1e-12
+        assert abs(a*shares[left] + b*shares[right] - x) < 1e-12
+        print(mesh, case.get("x_offset_mm", 0), [round(100*s, 4) for s in shares])
+```
+
 ### Roller axle sections in WEB job 400
 
 The conveyor source has 24 rollers and 48 cylindrical pins joining their

@@ -8674,3 +8674,27 @@ curves and a duty cycle.
 
 The refreshed WEB dashboard still showed all 13 reports as New with
 no replies and 43 credits. No duplicate runs were submitted.
+
+### 2026-12-14 · Braking limits and workcell support reactions
+
+We calculated the largest uniform reduction of the supplied braking
+curve that preserves the specified reserve. For each candidate we
+repeated the nine-pose calculation with the fractional reduction
+0.000001 below and above its limit. All three passed below and failed
+above. The primary curve and joint ratings stayed fixed.
+
+| Ratio | Additional reduction from the 95% curve | Total reduction from the original curve |
+| --- | ---: | ---: |
+| 49:1 | 0.256642% | 5.243810% |
+| 50:1 | 0.757144% | 5.719286% |
+| 51:1 | 0.012299% | 5.011684% |
+
+The total reduction is 0.05 + 0.95 times the additional fraction.
+The values apply to the illustrative curves and sampled load cases.
+
+The [job 400 reaction replay](pai-2-compression.md#vertical-reactions-at-the-three-platen-placements)
+placed 98.03% to 99.93% of the modeled load on roller 20 in the WEB
+mesh. The rigid source model placed none there. The small source gap
+makes the result sensitive to compliance. This offline analysis extends
+the existing contact record. The WEB dashboard showed 13 New reports
+without replies and 43 credits. No upload or duplicate report was made.

@@ -5694,3 +5694,26 @@ are nonincreasing piecewise linear envelopes; the solver checks
 acceleration endpoints on both sides of any net-power reversal since
 shaft torque is monotone in acceleration. Neither curve is extrapolated.
 With no separate braking curve the primary curve supplies both ratings.
+
+#### Quantify remaining braking derating
+
+In the preceding run, read each candidate's
+`braking_derating.maximum_additional_reduction_fraction`. It is the
+largest additional fractional cut to every ordinate of the supplied
+braking curve that still covers the requested torque reserve. Use the
+fraction against the already derated braking curve.
+
+| Reduction | Further allowable cut | Governing shaft speed |
+| ---: | ---: | ---: |
+| 49:1 | 0.256642% | −98 rad/s |
+| 50:1 | 0.757144% | −100 rad/s |
+| 51:1 | 0.012299% | −102 rad/s |
+
+At 50:1, the value follows from 1 − 2.262737125/2.28 at full extension
+and +4 rad/s². The solver minimizes this fraction over braking points.
+Equal demand and availability gives zero additional allowance. A
+positive braking demand at zero rating is already insufficient.
+Missing braking speed coverage, an insufficient braking envelope and
+absence of braking each have a distinct status and no numeric allowance.
+The separate `primary_curve_passes` and `primary_failure` fields retain
+driving or stationary failures even when the braking allowance is positive.

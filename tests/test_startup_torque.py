@@ -988,3 +988,32 @@ def test_engineering_case_braking_derating_changes_best_ratio():
     assert motor["ratios_within_curve"] == [49,50,51]
     assert motor["combined_selection"]["highest_headroom_ratios"] == [50]
     assert motor["combined_selection"]["ranked_eligible"][0]["worst_torque_headroom_nm"] == pytest.approx(.017262875)
+
+
+def test_fractional_braking_reduction_status_and_independent_primary_failure():
+    from fractions import Fraction as F
+    import numpy as np
+    from projects.manipulator.startup_torque import _common_motor_peaks
+    rows=[("p","elbow",F(4),F(0),F(0),F(100))]
+    def evaluate(speeds, brake, primary_rating=10.):
+        result = _common_motor_peaks(rows,"elbow",speeds,(0.,0.),[1.],0.,0.,None,
+                                     np.array([(0.,primary_rating),(5.,primary_rating)]),
+                                     np.array(brake,dtype=float))
+        return result["candidates"][0]
+    brake = [(0,8),(4,5)]
+    option=evaluate((-4,1),brake,primary_rating=3.)
+    diagnostic=option["braking_derating"]
+    assert diagnostic["status"]=="braking_covered"
+    fraction=diagnostic["maximum_additional_reduction_fraction"]
+    assert fraction == pytest.approx(.2) and F(fraction)<=F(1,5)
+    assert diagnostic["limiting_point"]["shaft_speed_rad_s"] == -4.
+    assert not diagnostic["primary_curve_passes"] and not option["shaft_curve_check"]["passes"]
+    for delta,passes in ((-1e-6,True),(1e-6,False)):
+        replay=evaluate((-4,1),[(v,t*(1-fraction-delta)) for v,t in brake])
+        assert replay["shaft_curve_check"]["passes"] == passes
+    for speeds,points,status in (((1,4),brake,"no_braking"),((-5,-1),brake,"missing_speed_coverage"),
+                                 ((-4,1),[(0,3),(4,0)],"already_insufficient"),
+                                 ((-4,1),[(0,3),(4,2)],"already_insufficient")):
+        record=evaluate(speeds,points)["braking_derating"]
+        assert record["status"]==status and record["maximum_additional_reduction_fraction"] is None
+    assert evaluate((-4,1),[(0,4),(4,4)])["braking_derating"]["maximum_additional_reduction_fraction"]==0.

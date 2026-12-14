@@ -240,13 +240,33 @@ def _shaft_curve_check(curve, ratio, speed, point, reserve):
     magnitude = abs(signed_speed)
     required = Fraction(abs(point["motor_nm"]))/(1-Fraction(reserve))
     if magnitude > curve[-1][0]:
-        return dict(status="outside_speed_range", passes=False, available_nm=None, spare_nm=None, required_nm=float(required))
+        return dict(status="outside_speed_range", passes=False, available_nm=None, spare_nm=None, required_nm=float(required)), None, required
     for (lo,a), (hi,b) in zip(curve,curve[1:]):
         if magnitude <= hi:
             available = Fraction(a)+(Fraction(b)-Fraction(a))*(magnitude-Fraction(lo))/(Fraction(hi)-Fraction(lo))
             spare = available-required
             return dict(status="within_curve" if spare >= 0 else "torque_exceeds_curve",
-                        passes=spare >= 0, available_nm=float(available), spare_nm=float(spare), required_nm=float(required))
+                        passes=spare >= 0, available_nm=float(available), spare_nm=float(spare), required_nm=float(required)), available, required
+
+
+def _braking_allowance(worst, primary_failure):
+    result = dict(status="no_braking", maximum_additional_reduction_fraction=None,
+                  limiting_point=None, primary_curve_passes=primary_failure is None,
+                  primary_failure=primary_failure)
+    if worst is None:
+        return result
+    (_, fraction), witness = worst
+    result["limiting_point"] = witness
+    if witness["available_nm"] is None:
+        result["status"] = "missing_speed_coverage"
+    elif not witness["passes"]:
+        result["status"] = "already_insufficient"
+    else:
+        # Round inward so the reported fractional reduction remains admissible.
+        value = float(fraction)
+        result.update(status="braking_covered", maximum_additional_reduction_fraction=
+                      math.nextafter(value,0.) if value > fraction else value)
+    return result
 
 
 def _common_motor_peaks(rows, joint, speeds, accelerations, ratios, rotor, reserve, transfer, curve=None, braking_curve=None):
@@ -257,7 +277,7 @@ def _common_motor_peaks(rows, joint, speeds, accelerations, ratios, rotor, reser
     candidates = []
     for ratio in sorted(ratios):
         peak = -1.
-        witness = worst_curve = None
+        witness = worst_curve = worst_brake = primary_failure = None
         for pose, name, gravity, velocity, inertia, _ in rows:
             if name != joint:
                 continue
@@ -268,15 +288,30 @@ def _common_motor_peaks(rows, joint, speeds, accelerations, ratios, rotor, reser
                     if curve is not None:
                         braking = (speed < 0 and point["motor_nm"] > 0) or (speed > 0 and point["motor_nm"] < 0)
                         active = braking_curve if braking and braking_curve is not None else curve
-                        check = _shaft_curve_check(active,ratio,speed,point,reserve)
+                        check, available, required = _shaft_curve_check(active,ratio,speed,point,reserve)
                         check["rating_curve"] = "braking" if braking and braking_curve is not None else "primary"
                         check["motor_power_mode"] = ("stationary" if speed == 0 else "braking" if braking
                                                     else "driving" if point["motor_nm"] != 0 else "zero_torque")
                         # Missing speed coverage takes precedence over torque slack.
                         key = (check["spare_nm"] is not None, check["spare_nm"] or 0.)
+                        evidence = dict(**check, pose=pose, joint_speed_rad_s=float(speed),
+                                        shaft_speed_rad_s=float(ratio*speed), **point)
                         if worst_curve is None or key < worst_curve[0]:
-                            worst_curve = (key, dict(**check, pose=pose, joint_speed_rad_s=float(speed),
-                                                     shaft_speed_rad_s=float(ratio*speed), **point))
+                            worst_curve = (key, evidence)
+                        if braking_curve is not None:
+                            if braking:
+                                # A negative-power load always has nonzero demand. A zero
+                                # rating cannot serve it under any nonnegative reduction.
+                                if available is None:
+                                    brake_key = (0, 0)
+                                elif available == 0:
+                                    brake_key = (1, 0)
+                                else:
+                                    brake_key = (2, 1-required/available)
+                                if worst_brake is None or brake_key < worst_brake[0]:
+                                    worst_brake = (brake_key,evidence)
+                            elif not check["passes"] and (primary_failure is None or key < primary_failure[0]):
+                                primary_failure = (key,evidence)
                     if abs(point["motor_nm"]) > peak:
                         peak = abs(point["motor_nm"])
                         witness = dict(pose=pose, joint_speed_rad_s=float(speed),
@@ -287,6 +322,9 @@ def _common_motor_peaks(rows, joint, speeds, accelerations, ratios, rotor, reser
                                peak_speed_joint_speeds_rad_s=[float(v) for v in speed_sites if abs(v)==top_speed]))
         if curve is not None:
             candidates[-1]["shaft_curve_check"] = worst_curve[1]
+        if braking_curve is not None:
+            candidates[-1]["braking_derating"] = _braking_allowance(
+                worst_brake, primary_failure[1] if primary_failure else None)
     result = dict(joint=joint, rotor_inertia_kg_m2=rotor, reserve_fraction=reserve,
                 speed_range_rad_s=list(speeds),acceleration_range_rad_s2=list(accelerations),
                 transmission=dict(zip(("driving_efficiency","backdriving_efficiency","holding_torque_factor"),
