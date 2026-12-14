@@ -6738,3 +6738,34 @@ segment. A nonpositive bound without a sampled overlap is inconclusive.
 The gate uses the full six supplied error limits. Elastic deformation,
 stock outer-dimension tolerances, attachments and unlisted pairs are
 outside this link-envelope calculation.
+
+#### Specify a minimum distance between link envelopes
+
+Add `--minimum-layout-separation-m .039` to the preceding tracking-aware
+base-column / forearm check. With 200 intervals on extended-to-folded,
+the 86 × 48 × 4.5 mm forearm has a continuous lower distance of
+39.422693 mm under the specified errors. The same option applies to
+a nominal continuous check when tracking errors are omitted.
+
+| Required distance | Lower-bound headroom | Outcome |
+| ---: | ---: | --- |
+| 39 mm | +0.422693 mm | Selected |
+| 42 mm | −2.577307 mm | Inconclusive, stock withheld |
+| 45 mm | −5.577307 mm | Shortfall witnessed at the extended endpoint |
+
+A lower bound below the target does not establish a violation. For
+the 45 mm target the checker found one point in each stock box only
+44.627876 mm apart, confirming a shortfall of at least 0.372124 mm.
+The two coordinates in the unlifted arm base frame are (150, 45, −24)
+and (178.364853, 79.454062, −24) mm. The common vertical mount lift
+preserves their distance. An error of zero on every axis is admitted
+by the tracking specification, so this nominal sample is also a valid
+counterexample to the tracking-aware requirement.
+
+The checker tests box vertices against feasible clamped points in the
+opposite box. This supplies distance upper bounds. It need not find
+the closest points between skew edges. Read `requirement_headroom_m`
+for the signed lower-bound margin and `sampled_shortfall_witness` for
+an observed pair and its guarded upper distance. Positive required
+distances accept equality to the guarded lower bound. A zero-distance
+requirement retains the strict non-contact gate.

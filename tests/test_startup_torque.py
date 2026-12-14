@@ -1933,6 +1933,14 @@ def test_startup_outer_profile_comparison_reruns_actual_forearm_floor_geometry()
     assert row["rejection_reasons"]==[dict(check="tracking_self_interference",status="inconclusive")]
     assert row["geometry"]["sampled_self_interference"]["continuous_separation"]["status"]=="bounded_clear"
     assert "continuous_status" not in row["geometry"]["inter_pose_floor"]
+    short=compare_startup_profiles([0.]*6,"j3_elbow",1.,layout_profiles_m=options[:1],
+        layout_interference_pairs=[("upper_arm","tool_flange")],require_continuous_layout_separation=True,
+        minimum_layout_separation_m=1.,**compare)
+    c=short["comparisons"][0]["candidates"][0]
+    assert c["rejection_reasons"]==[dict(check="continuous_self_interference",status="sampled_clearance_violation")]
+    with pytest.raises(ValueError,match="finite nonnegative distance"):
+        compare_startup_profiles([0.]*6,"j3_elbow",1.,layout_profiles_m=options[:1],
+            layout_interference_pairs=[("upper_arm","tool_flange")],minimum_layout_separation_m=-.01,**compare)
     with pytest.raises(ValueError,match="nonadjacent"):
         compare_startup_profiles([0.]*6,"j3_elbow",1.,layout_profiles_m=options[:1],
                                  layout_interference_pairs=[("upper_arm","forearm")],**base)
@@ -2118,3 +2126,28 @@ def test_relative_tracking_chords_cancel_shared_motion_and_cover_relative_corner
     ref=points(q)
     for signs in product((-1,1),repeat=6):
         assert np.max(np.linalg.norm(points(q+errors*signs)-ref,axis=1))<=bound["tracking_displacement_bound_m"]
+
+def test_minimum_box_gap_equality_inconclusive_and_feasible_distance_witness():
+    import math
+    import numpy as np
+    from projects.manipulator.stock_interference import _point_pair_witness,sampled_self_interference
+    arm=build_arm()
+    q=[0.,.2,-.6,0.,0.,0.]
+    layout=dict(accepted_poses=["a","b"],endpoint_ik=dict(poses={p:dict(solution_angles_rad=q) for p in ("a","b")}))
+    def assess(target):
+        return sampled_self_interference(arm,layout,[("a","b",1)],[("base_column","forearm")],
+                            continuous=True,minimum_distance_m=target)["continuous_separation"]
+    lower=assess(None)["governing"]["lower_distance_m"]
+    assert lower>0 and assess(0.)["status"]=="bounded_clear"
+    result=assess(lower)
+    assert result["requirement_headroom_m"]==0. and result["status"]=="bounded_clear"
+    assert assess(math.nextafter(lower,math.inf))["status"]=="inconclusive"
+    failure=assess(1.)
+    witness=failure["sampled_shortfall_witness"]
+    assert failure["status"]=="sampled_clearance_violation" and witness["upper_distance_m"]<1.
+    assert math.dist(witness["point_a_base_m"],witness["point_b_base_m"])==pytest.approx(witness["point_distance_m"])
+    # For two diagonally offset unit boxes the SAT gap is 1, but the actual
+    # vertex-to-face witness distance is sqrt(2). A lower bound alone cannot prove failure.
+    eye=np.eye(3); half=np.full(3,.5)
+    pts=_point_pair_witness((np.zeros(3),eye,half),(np.array([2.,2.,0.]),eye,half))
+    assert pts["point_distance_m"]==pytest.approx(math.sqrt(2.))

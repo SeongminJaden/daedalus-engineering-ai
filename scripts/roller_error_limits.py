@@ -40,8 +40,8 @@ def feasible(costs, limit):
                 required_at_minimum=[i for i in range(size) if mask & (1 << (size-i-1))])
 
 
-def validate(data, record, plans):
-    """Replay selected assignments at quarter-step angles without changing the plans."""
+def validate(data, record, plans, *, offset=.25):
+    """Replay selected assignments at shifted angles without changing the plans."""
     hulls = json.loads((data / "workcell-web-400-roller-hulls.json").read_text())
     axes = np.asarray(json.loads((data / "workcell-web-400-roller-width.json").read_text())["axes_xy_m"])
     profiles = {}
@@ -51,7 +51,7 @@ def validate(data, record, plans):
         profiles[key] = list(map(np.asarray, hulls[key]["xy_mm"]))
     if len(axes) != len(record["grid"])+2:
         raise ValueError("Unexpected number of axes")
-    angles = np.arange(0., 360., record["step_deg"])+record["step_deg"]/4
+    angles = np.arange(0., 360., record["step_deg"])+record["step_deg"]*offset
     for i in range(1, len(axes)-1):
         group = slice(i-1, i+2)
         ids = (i-1, i, i+1)

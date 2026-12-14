@@ -1,0 +1,135 @@
+{
+  "job": 400,
+  "selection_offsets_deg": [
+    0.0,
+    0.625,
+    1.25
+  ],
+  "validation_offset_deg": 1.875,
+  "step_deg": 2.5,
+  "plans": [
+    {
+      "limit": 0.25,
+      "selected": [
+        20
+      ],
+      "minimum": 1,
+      "attempts": [
+        {
+          "selected": [],
+          "lower_peak": 0.2442576972407534,
+          "center": 20,
+          "degrees": 233.125,
+          "peak": 0.257343070891174,
+          "passed": false
+        },
+        {
+          "selected": [
+            20
+          ],
+          "lower_peak": 0.23390159869208166,
+          "center": 9,
+          "degrees": 53.125,
+          "peak": 0.22706959631702683,
+          "passed": true
+        }
+      ],
+      "selection_peak": 0.23390159869208166,
+      "validation": {
+        "center": 9,
+        "degrees": 51.875,
+        "peak": 0.23512304697269854,
+        "passed": true
+      },
+      "prior_validation": {
+        "center": 9,
+        "degrees": 51.875,
+        "peak": 0.23512304697269854,
+        "passed": true
+      }
+    },
+    {
+      "limit": 0.21,
+      "selected": [
+        4,
+        5,
+        8,
+        9,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22
+      ],
+      "minimum": 15,
+      "attempts": [
+        {
+          "selected": [
+            5,
+            8,
+            9,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22
+          ],
+          "lower_peak": 0.2098785755754639,
+          "center": 3,
+          "degrees": 173.125,
+          "peak": 0.2132564893832119,
+          "passed": false
+        },
+        {
+          "selected": [
+            4,
+            5,
+            8,
+            9,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22
+          ],
+          "lower_peak": 0.20869300301054267,
+          "center": 3,
+          "degrees": 173.125,
+          "peak": 0.2043788927720831,
+          "passed": true
+        }
+      ],
+      "selection_peak": 0.20869300301054267,
+      "validation": {
+        "center": 6,
+        "degrees": 6.875,
+        "peak": 0.19109211180048513,
+        "passed": true
+      },
+      "prior_validation": {
+        "center": 3,
+        "degrees": 186.875,
+        "peak": 0.20788808815913157,
+        "passed": true
+      }
+    }
+  ]
+}

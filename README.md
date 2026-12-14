@@ -245,6 +245,13 @@ to 39.42 mm. The base column and forearm govern on the move from
 extension to the folded pose.
 [Tracking allowances across ten pairs](docs/physical_ai/execution_log.md#link-separation-under-tracking-error).
 
+**Specified link clearance.** The selector distinguishes a verified model
+gap, an inconclusive bound and a measured shortfall in the model.
+For the base column and forearm, 39 mm passes across 36 moves.
+A 45 mm requirement fails at extension, where two points on the
+boxes lie 44.628 mm apart.
+[Clearance thresholds](docs/physical_ai/execution_log.md#minimum-link-clearance).
+
 [Project website](https://SeongminJaden.github.io/daedalus-engineering-ai/) · [한국어 소개](KR.md) · [Physical AI development plan](docs/physical_ai/README.md)
 
 ---

@@ -29,6 +29,24 @@ def box_projection_margin(center_a,axes_a,half_a,center_b,axes_b,half_b):
     return dict(status=status,projection_margin_m=gap,axis_world=directions[i].tolist(),roundoff_guard_m=float(guard))
 
 
+def _point_pair_witness(box_a,box_b):
+    """A feasible point on each box gives an upper bound on box distance."""
+    signs = np.array(list(product((-1.,1.),repeat=3)))
+    best = None
+    for source,target,reverse in ((box_a,box_b,False),(box_b,box_a,True)):
+        c,r,h = source
+        corners = (signs*h)@r.T+c
+        c,r,h = target
+        local = np.clip((corners-c)@r,-h,h)
+        points = local@r.T+c
+        distances = np.linalg.norm(corners-points,axis=1)
+        i = int(np.argmin(distances))
+        if best is None or distances[i]<best["point_distance_m"]:
+            a,b = (points[i],corners[i]) if reverse else (corners[i],points[i])
+            best = dict(point_distance_m=float(distances[i]),point_a_base_m=a.tolist(),point_b_base_m=b.tolist())
+    return best
+
+
 def _relative_radii(arm,halves,pairs):
     joints = arm.ordered_joints()
     if len(joints)!=6 or any(j.type.value!="revolute" for j in joints) or any(
@@ -47,7 +65,7 @@ def _relative_radii(arm,halves,pairs):
     return result
 
 
-def sampled_self_interference(arm,layout,segments,pairs,*,continuous=False,tracking_errors=None):
+def sampled_self_interference(arm,layout,segments,pairs,*,continuous=False,tracking_errors=None,minimum_distance_m=None):
     continuous = continuous or tracking_errors is not None
     pairs = [tuple(pair) for pair in pairs]
     halves = {}
@@ -68,6 +86,7 @@ def sampled_self_interference(arm,layout,segments,pairs,*,continuous=False,track
     accepted = set(layout["accepted_poses"])
     poses = layout["endpoint_ik"]["poses"]
     minima,failures,missing = {},{},[]
+    shortfall = None
     for start,end,intervals in segments:
         unavailable = [p for p in (start,end) if p not in accepted]
         if unavailable:
@@ -91,6 +110,12 @@ def sampled_self_interference(arm,layout,segments,pairs,*,continuous=False,track
                     minima[pair] = witness
                 if continuous:
                     guarded = r["projection_margin_m"]-r["roundoff_guard_m"]
+                    if minimum_distance_m is not None and guarded<minimum_distance_m:
+                        points = _point_pair_witness(boxes[left],boxes[right])
+                        upper = math.nextafter(points["point_distance_m"]+2*r["roundoff_guard_m"],math.inf)
+                        if upper<minimum_distance_m and (shortfall is None or upper<shortfall["upper_distance_m"]):
+                            shortfall = dict(witness,**points,upper_distance_m=upper,
+                                             confirmed_shortfall_m=minimum_distance_m-upper)
                     if pair not in guarded_minima or guarded<guarded_minima[pair][0]:
                         guarded_minima[pair] = (guarded,witness)
                 if r["status"]!="separated":
@@ -127,5 +152,15 @@ def sampled_self_interference(arm,layout,segments,pairs,*,continuous=False,track
             limiting = min(records,key=lambda r:r["signed_separation_bound_m"],default=None)
             verdict = status if status!="sampled_clear" else (
                 "bounded_clear" if limiting["signed_separation_bound_m"]>0 else "inconclusive")
+            if minimum_distance_m is not None:
+                for record in records:
+                    record["requirement_headroom_m"] = record["lower_distance_m"]-minimum_distance_m
+                if shortfall is not None and status!="envelope_overlap":
+                    verdict = "sampled_clearance_violation"
+                elif verdict=="bounded_clear" and limiting["lower_distance_m"]<minimum_distance_m:
+                    verdict = "inconclusive"
             report[key] = dict(status=verdict,governing=limiting,segment_pair_bounds=records)
+            if minimum_distance_m is not None:
+                report[key].update(minimum_required_distance_m=minimum_distance_m,sampled_shortfall_witness=shortfall,
+                                   requirement_headroom_m=limiting["requirement_headroom_m"] if limiting else None)
     return report

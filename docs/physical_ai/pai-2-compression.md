@@ -1042,6 +1042,35 @@ Run `python -m scripts.roller_error_limits` to reproduce the
 These minima apply only to the pooled selection grids. The extra
 angles test transfer without establishing continuous-angle bounds.
 
+#### Revising the two plans that missed their limits
+
+We added the 0.625° offset grid to the selection set for the two
+failed cases. At each failure we recorded the three local source or
+WEB choices and their observed error at the limiting center. Any
+assignment retaining those three choices repeats the same local
+calculation there. Updating that entry in the cost table excludes
+all such assignments. The updated table gives a lower bound on the
+number of original profiles needed. A full replay on the additional
+grid confirmed feasibility at that count in both cases.
+
+| Limit (points) | Additional source profile | New minimum count | Peak on three selection grids | Peak on fourth grid |
+| ---: | ---: | ---: | ---: | ---: |
+| 25 | 20 | 1 | 23.390 | 23.512 |
+| 21 | 4 | 15 | 20.869 | 19.109 |
+
+The fourth grid starts at 1.875° and advances by 2.5°. On these
+144 angles the earlier assignments also passed, with peaks of
+23.512 and 20.789 points respectively. The revision for the 25-point
+limit removed a failure at 233.125° without changing the fourth-grid
+peak. The revision for the 21-point limit reduced the fourth-grid
+peak by 1.680 points. Both plans now meet their limits on all 576
+sampled angles per placement. Intervening angles remain unchecked.
+
+Run `python -m scripts.refine_roller_limits` for the
+[previous and revised plans](workcell-web-400-refined-limits.json).
+Only the sampled load-share model was changed by profile substitution.
+The original and WEB mesh files remain unchanged.
+
 #### Which roller profiles reproduce the high central load?
 
 We evaluated all eight combinations of source and WEB roller profiles

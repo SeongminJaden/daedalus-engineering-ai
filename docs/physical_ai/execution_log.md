@@ -9628,3 +9628,33 @@ tested nine maximum load-share error limits. Seven selected assignments
 met their respective limits at the new angles. The 25- and 21-point
 cases exceeded their limits. All 13 reports remained New without replies
 and 43 credits remained. No job or report was submitted.
+
+### Minimum link clearance
+
+On 2026-12-14 we checked the base column and forearm on each of the
+36 moves at 200 intervals. We retained the 86 × 48 × 4.5 mm forearm,
+±0.75 mrad shoulder error and ±1 mrad elsewhere. Add
+`--minimum-layout-separation-m .039` to the tracking-aware separation
+example and change the last argument to reproduce the other rows.
+
+| Required gap (mm) | Bounded clear | Inconclusive | Sampled shortfall |
+| ---: | ---: | ---: | ---: |
+| 39 | 36 | 0 | 0 |
+| 40 | 32 | 4 | 0 |
+| 42 | 28 | 8 | 0 |
+| 45 | 28 | 0 | 8 |
+
+The minimum tracking-aware lower bound is 39.422693 mm. At extension
+two points on the outer boxes are 44.627876 mm apart. A separate
+bounded least-squares solve minimized the distance over the six
+box-local coordinates at each of the 201 extended-to-folded samples.
+It found the same minimum at extension. The 45 mm requirement is
+therefore missed by at least 0.372124 mm there. The boxes remain
+separated. An inconclusive lower bound alone cannot prove a shortfall.
+These values apply to the modeled link envelopes before deflection.
+
+WEB job 400 [revised plans](pai-2-compression.md#revising-the-two-plans-that-missed-their-limits)
+needed one more source profile each for the 25- and 21-point limits.
+Both passed the fourth angle grid, as did their previous versions.
+The dashboard showed 13 New reports without replies and 43 credits.
+No issue or service job was submitted.

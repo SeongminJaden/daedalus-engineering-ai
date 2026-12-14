@@ -492,3 +492,16 @@ def test_profile_limit_counts_ties_and_required_originals():
     assert feasible(costs, 1.) == dict(minimum=0, choices=1, required_at_minimum=[])
     with pytest.raises(ValueError, match="finite"):
         feasible(costs, float("nan"))
+
+
+def test_failed_roller_window_excludes_the_local_pattern_only():
+    from scripts.refine_roller_limits import refine, window_code
+
+    assert window_code(3, (1, 2, 4, 5)) == 5
+    costs = [[0.]*8 for _ in range(3)]
+    def evaluate(chosen):
+        return dict(center=2, peak=.1 if 2 in chosen else .3)
+    plan = refine(costs, .2, evaluate)
+    assert plan["selected"] == (2,) and plan["minimum"] == 1
+    assert plan["selection_peak"] == .1 and plan["attempts"][0]["selected"] == ()
+    assert costs == [[0.]*8 for _ in range(3)]
