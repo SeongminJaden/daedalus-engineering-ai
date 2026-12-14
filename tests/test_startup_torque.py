@@ -2456,3 +2456,24 @@ def test_two_pin_stations_angle_and_equal_radius_replay():
     assert study(0.,0.)["worst_case_half_angle_upper_rad"]==0.
     unknown=_pin_station_tolerances({"status":"unassessed","maximum_half_angle_rad":None},.1,0.,0.)
     assert unknown["passes"] is None and unknown["status"]=="unassessed"
+
+def test_pin_station_minimum_span_replays_adjacent_floating_bounds():
+    import math
+    import sys
+    from projects.manipulator.stock_interference import _pin_station_tolerances
+    def study(span=.1,a=.00015,b=.00021,angle=.003520719380128426):
+        cone={"maximum_half_angle_rad":angle,"status":"unassessed" if angle is None else "limited"}
+        return _pin_station_tolerances(cone,span,a,b)
+    design=study()
+    minimum=design["minimum_axial_span_m"]
+    assert minimum==pytest.approx(.00036/math.tan(design["allowable_half_angle_rad"]),rel=2e-15)
+    assert design["span_margin_m"]==.1-minimum<0 and design["span_sizing_status"]=="finite_minimum"
+    assert study(minimum)["passes"] and not study(math.nextafter(minimum,0.))["passes"]
+    assert study(minimum)["worst_case_half_angle_upper_rad"]==design["minimum_span_replay_upper_rad"]
+    assert study(b=.00020)["span_margin_m"]>0
+    for free in (study(a=0.,b=0.,angle=0.),study(angle=math.pi/2)):
+        assert free["span_sizing_status"]=="any_positive_span" and free["minimum_axial_span_m"] is None
+        assert free["span_infimum_m"]==0. and free["span_margin_m"]==.1
+    assert study(angle=0.)["span_sizing_status"]=="no_finite_span"
+    assert study(a=sys.float_info.max,b=sys.float_info.max)["span_sizing_status"]=="no_representable_span"
+    assert study(angle=None)["span_sizing_status"]=="unassessed"

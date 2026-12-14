@@ -128,26 +128,41 @@ def _pin_station_tolerances(cone,span,radius_a,radius_b):
     from sys import float_info
     from .backlash_sweep import _greatest_accepted
 
-    def tilt(a,b):
+    def tilt(a,b,spacing=span):
         if not (a or b):
             return 0.
         total = a+b
         if math.isfinite(total):
-            angle = math.atan2(total,span)
+            angle = math.atan2(total,spacing)
         else:
-            angle = math.atan2(a/2+b/2,span/2)
+            angle = math.atan2(a/2+b/2,spacing/2)
         return min(math.pi/2,angle+4*math.ulp(angle))
 
     actual = tilt(radius_a,radius_b)
     limit = cone["maximum_half_angle_rad"]
     output = dict(axial_span_m=span,radius_a_m=radius_a,radius_b_m=radius_b,
                   worst_case_half_angle_upper_rad=actual,allowable_half_angle_rad=limit,
-                  passes=None,maximum_equal_radius_m=None,equal_diametric_zone_m=None)
+                  passes=None,maximum_equal_radius_m=None,equal_diametric_zone_m=None,
+                  minimum_axial_span_m=None,span_margin_m=None,minimum_span_replay_upper_rad=None,
+                  span_sizing_status="unassessed")
     if limit is None:
-        return dict(output,status=cone["status"])
+        return dict(output,status=cone["status"],span_sizing_status=cone["status"])
     passes = actual<=limit
     output.update(status="supported" if passes else "exceeds_supported_cone",passes=passes,
                   angle_headroom_rad=limit-actual)
+    if not (radius_a or radius_b) or limit==math.pi/2:
+        output.update(span_sizing_status="any_positive_span",span_infimum_m=0.,span_margin_m=span)
+    elif limit==0.:
+        output["span_sizing_status"] = "no_finite_span"
+    elif tilt(radius_a,radius_b,float_info.max)>limit:
+        output["span_sizing_status"] = "no_representable_span"
+    else:
+        # The guarded angle decreases with increasing span. Step past the last
+        # rejected binary64 span to replay the smallest accepted positive span.
+        rejected = _greatest_accepted(float_info.max,lambda d:tilt(radius_a,radius_b,d)>limit)
+        minimum = math.nextafter(rejected,math.inf)
+        output.update(span_sizing_status="finite_minimum",minimum_axial_span_m=minimum,
+                      minimum_span_replay_upper_rad=tilt(radius_a,radius_b,minimum),span_margin_m=span-minimum)
     if limit==math.pi/2:
         return dict(output,equal_radius_unbounded=True)
     equal = _greatest_accepted(float_info.max,lambda r:tilt(r,r)<=limit)

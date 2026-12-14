@@ -754,3 +754,20 @@ def test_soft_support_refinement_replays_coarse_control_and_finds_missed_peak(mo
     assert result["local"]["peak"]["degrees"] == pytest.approx(.125)
     with pytest.raises(ValueError, match="Coarse grid"):
         soft.refine(*args, dict(baseline, exceeded=1), .21)
+
+
+def test_phase_majority_and_absolute_error_are_independent():
+    from scripts.check_soft_roller_phase import summarize
+
+    def row(command, share):
+        return dict(command_deg=command, share=share, offsets_deg=(0.,)*3,
+                    stiffness_ratios=(1.,)*3)
+    ref = [row(1., .5), row(1., .6), row(2., .1)]
+    trial = [row(1., .51), row(1., .5), row(2., .4)]
+    result = summarize(ref, trial, .21)
+    assert result["majority_gained"] == result["majority_lost"] == 1
+    assert result["majority_commands_deg"] == [1.]
+    assert result["exceeded"] == 1 and result["worst"]["command_deg"] == 2.
+    trial[0]["command_deg"] = 3.
+    with pytest.raises(ValueError, match="commands"):
+        summarize(ref, trial, .21)

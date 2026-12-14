@@ -1454,6 +1454,36 @@ The calculation does not bound unsampled commands or other offsets.
 Run `python -m scripts.check_soft_roller_peaks` for the
 [settings and peak comparisons](workcell-web-400-soft-peaks.json).
 
+#### Majority load under independent roller offsets
+
+The preceding 1.4 mm study used one phase triple. Around each of
+its four local peaks we sampled 51 commands (±1.25° in 0.05° steps)
+with independent offsets of −0.5°, 0° and +0.5° on the three rollers.
+At each command and offset triple we tested the source, WEB and
+registered middle profiles with source neighbors and rate ratios
+of 1.1 throughout. Each row covers 1,377 matched settings.
+
+| Center | Window center | WEB shares above 50% | Registered shares above 50% | Largest WEB share | Largest registered share |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 7 | 352.0375° | 948 | 0 | 52.875% | 33.688% |
+| 7 | 292.0175° | 0 | 19 | 35.766% | 50.441% |
+| 10 | 187.0125° | 1,061 | 0 | 52.612% | 34.208% |
+| 10 | 247.0225° | 0 | 55 | 34.270% | 50.577% |
+
+The source middle share never exceeded 35.563%. No absolute share
+error exceeded 21 percentage points, yet a decision based on whether
+one roller carries more than half the load changed in 2,009 WEB
+and 74 registered cases. At center 10, for example, the 246.9725°
+command with (+0.5°, −0.5°, +0.5°) offsets gave 35.562% on the
+source and 50.577% after registration. The selected windows favor
+large errors. Counts describe these static scenarios only and cannot
+estimate operating frequencies.
+
+Run `python -m scripts.check_soft_roller_phase` for the
+[paired results and peak inputs](workcell-web-400-soft-phase.json).
+The named variant defines the window center. The alternate profile
+uses the same commands and offsets.
+
 #### Which roller profiles reproduce the high central load?
 
 We evaluated all eight combinations of source and WEB roller profiles

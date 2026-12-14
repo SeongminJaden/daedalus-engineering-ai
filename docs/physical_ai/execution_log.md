@@ -10051,3 +10051,33 @@ observed error was 19.121 percentage points. A follow-up can test
 other phase offsets near that peak. The WEB guide and dashboard
 were checked. All 13 reports remained New without replies. No
 submission was made and 43 credits remained.
+
+### Minimum pin station span
+
+For the 4 mm workpiece–flange requirement, the Y-axis cone half-angle
+is 3.52071938 mrad at 0.5 mm translation allowance. The
+[station calculation](../../core/assembly/README.md#minimum-spacing-for-specified-station-radii)
+now gives the minimum axial span when both transverse tolerances
+are known. For an example drawing with whole-millimeter spacing,
+we checked the two integers on either side of that minimum.
+
+| Radii A/B (mm) | Minimum span (mm, rounded up) | Spans checked (mm) | Projected gaps (mm) |
+| --- | ---: | --- | --- |
+| 0.15 / 0.15 | 85.210 | 85 / 86 | 3.998768 / 4.004596 |
+| 0.15 / 0.20 | 99.412 | 99 / 100 | 3.997924 / 4.002945 |
+| 0.15 / 0.21 | 102.252 | 102 / 103 | 3.998768 / 4.003634 |
+| 0.20 / 0.20 | 113.613 | 113 / 114 | 3.997289 / 4.001699 |
+
+Direct projection of both boxes onto the extreme station line
+confirmed the transition in all four cases. A projected gap below
+4 mm loses the guarantee. The rigid model assumes exact axial
+spacing. For a toleranced span, compare the minimum permitted
+manufactured spacing with the required span.
+
+WEB job 400 [independent phase controls](pai-2-compression.md#majority-load-under-independent-roller-offsets)
+found 2,009 WEB and 74 registered majority-load cases in 5,508
+matched settings near four peaks. The source had none. A uniform
+angle control would separate window selection from the observed
+difference in counts. The guide and dashboard were checked. All
+13 reports remained New without replies. No submission was made
+and 43 credits remained.

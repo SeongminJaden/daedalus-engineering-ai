@@ -7095,3 +7095,26 @@ the actual pin direction. Any separate shift of the installed workpiece
 relative to the flange must be included in the independent translation
 allowance already supplied. This model assumes fixed axial spacing and
 a straight rigid pin.
+
+#### Minimum spacing for specified station radii
+
+The same `--layout-grasp-pin-stations-m` command also sizes the axial
+spacing for the two supplied radial tolerances. With nonzero radii and
+a positive allowable tilt, the ideal minimum is the sum of the radii
+divided by the tangent of the allowable tilt. The report gives the
+smallest positive binary64 span that passes the guarded forward check.
+
+| Station radii (mm) | Specified span (mm) | Minimum span (mm) | Specified minus minimum (mm) |
+| --- | ---: | ---: | ---: |
+| 0.15 and 0.20 | 100 | 99.411091 | +0.588909 |
+| 0.15 and 0.21 | 100 | 102.251408 | −2.251408 |
+
+For the second row, change the argument to
+`--layout-grasp-pin-stations-m workpiece .102252 .00015 .00021`
+to replay a passing span rounded upward to 102.252 mm.
+The fields `minimum_axial_span_m`, `span_margin_m` and
+`minimum_span_replay_upper_rad` report the boundary and its replay.
+Any positive axial span suffices when both radii are zero. In that
+case the mathematical infimum is zero and the report leaves the
+minimum empty. With a zero allowable tilt and a positive radius,
+no finite span meets the tilt requirement.
