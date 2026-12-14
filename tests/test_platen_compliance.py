@@ -1483,3 +1483,35 @@ def test_bounded_drift_distinguishes_time_trend_from_return_pass():
         assert row["round_trip"]["jitter_ppm"] == pytest.approx(span,abs=1e-8)
         assert row["endpoints"]["jitter_ppm"] == pytest.approx(max(0,span-row["max_half_swing_ppm"]),abs=1e-8)
         assert row["forward"]["jitter_ppm"]+1e-8 >= row["endpoints"]["jitter_ppm"]
+
+
+def test_three_reading_reversal_minimum_travel_and_setting_error():
+    import json
+    from itertools import combinations
+    from pathlib import Path
+    from scripts.check_roller_reversal import study
+
+    data = Path(__file__).resolve().parents[1]/"docs/physical_ai"
+    baseline = json.loads((data/"workcell-web-400-roller-bias.json").read_text())
+    traces = np.array([row["web_minus_source_outer_difference"] for row in baseline["rows"]])*250000
+    angles = baseline["angles_deg"]
+    report = study(data)
+    for case in report["cases"]:
+        t = case["threshold_ppm"]
+        target = np.ptp(traces,axis=1)/2 > t
+        i,j,k = case["indices"]
+        assert i == k
+        assert j-i == min(b-a for a,b in combinations(range(len(angles)),2)
+                          if np.array_equal(abs(traces[:,a]-traces[:,b])/2>t,target))
+    target = np.ptp(traces,axis=1)/2 > 10
+    for case in report["setting_cases_at_10_ppm"]:
+        r = case["radius_mdeg"]
+        if case["angles_deg"] is None:
+            assert max(0,min(case["best_guaranteed_ppm"][i] for i in np.flatnonzero(target))) <= 10
+            continue
+        a,b,_ = map(angles.index,case["angles_deg"])
+        for y in traces[target]:
+            first = y[a-r:a+r+1]
+            turn = y[b-r:b+r+1]
+            residual = abs((first[:,None,None]+first[None,None,:])/2-turn[None,:,None])/2
+            assert residual.min() > 10

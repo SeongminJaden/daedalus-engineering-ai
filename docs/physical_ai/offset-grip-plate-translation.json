@@ -1,0 +1,106 @@
+[
+  {
+    "bom": "flex",
+    "pattern": "common",
+    "travel_mm": 0.05,
+    "initial_passes": false,
+    "shift_mm": [
+      0.05,
+      0.05
+    ],
+    "margin_mm": -0.05,
+    "shifted_passes": false,
+    "reserve_g": 101.88841663581627
+  },
+  {
+    "bom": "flex",
+    "pattern": "common",
+    "travel_mm": 0.15,
+    "initial_passes": false,
+    "shift_mm": [
+      0.15,
+      0.15
+    ],
+    "margin_mm": 0.08944487245360107,
+    "shifted_passes": true,
+    "reserve_g": 101.36576344398307
+  },
+  {
+    "bom": "flex",
+    "pattern": "common",
+    "travel_mm": 0.3,
+    "initial_passes": false,
+    "shift_mm": [
+      0.25,
+      0.15
+    ],
+    "margin_mm": 0.167157287525381,
+    "shifted_passes": true,
+    "reserve_g": 101.09083714096911
+  },
+  {
+    "bom": "flex",
+    "pattern": "opposed",
+    "travel_mm": 0.3,
+    "initial_passes": false,
+    "shift_mm": [
+      0.0,
+      0.0
+    ],
+    "margin_mm": -0.120087712549569,
+    "shifted_passes": false,
+    "reserve_g": 102.15812569644811
+  },
+  {
+    "bom": "plus",
+    "pattern": "common",
+    "travel_mm": 0.05,
+    "initial_passes": false,
+    "shift_mm": [
+      0.05,
+      0.05
+    ],
+    "margin_mm": -0.05,
+    "shifted_passes": false,
+    "reserve_g": 101.88841663581627
+  },
+  {
+    "bom": "plus",
+    "pattern": "common",
+    "travel_mm": 0.15,
+    "initial_passes": false,
+    "shift_mm": [
+      0.15,
+      0.15
+    ],
+    "margin_mm": 0.08944487245360107,
+    "shifted_passes": true,
+    "reserve_g": 101.36576344398307
+  },
+  {
+    "bom": "plus",
+    "pattern": "common",
+    "travel_mm": 0.3,
+    "initial_passes": false,
+    "shift_mm": [
+      0.25,
+      0.15
+    ],
+    "margin_mm": 0.167157287525381,
+    "shifted_passes": true,
+    "reserve_g": 101.09083714096911
+  },
+  {
+    "bom": "plus",
+    "pattern": "opposed",
+    "travel_mm": 0.3,
+    "initial_passes": false,
+    "shift_mm": [
+      0.0,
+      0.0
+    ],
+    "margin_mm": -0.120087712549569,
+    "shifted_passes": false,
+    "reserve_g": 102.15812569644811
+  }
+]

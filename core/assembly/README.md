@@ -8349,3 +8349,32 @@ at an interval endpoint or where the rotating center lies opposite the
 translation-adjusted plate center. The calculation checks all three cases
 when applicable. The nominal-center reference remains the unrotated,
 unperturbed pattern, even when zero lies outside the requested interval.
+
+#### Recover a pattern with one rigid plate adjustment
+
+Set `plate_translation_bounds_yz_m` in the fastener JSON to a lower and upper
+tool-frame YZ shift. The adjustment moves all plate bores together and is fixed
+before their independent placement errors are realized. Starting with the four
+3 mm bores and 2.8 mm shanks above, move every nominal flange bore +0.300 mm
+along Y and allow at most ±0.250 mm of plate adjustment along either axis.
+
+```sh
+jq '.flange_centers_yz_m = [[-.0137,-.010],[-.0137,.010],[.0143,-.010],[.0143,.010]]
+    | .plate_translation_bounds_yz_m = [[-.00025,-.00025],[.00025,.00025]]' \
+    /tmp/daedalus-paired-bores.json > /tmp/daedalus-adjustable-bores.json
+d=docs/physical_ai
+.venv/bin/python -m projects.manipulator.drive_mount_gravity \
+  "$d/offset-grip-flex-bom.csv" "$d/offset-grip-flex-masses.json" \
+  "$d/offset-grip-mount-poses.json" --static-loads /tmp/daedalus-flange-projection.json \
+  --fastener-fit /tmp/daedalus-adjustable-bores.json \
+  | jq '.static_holding.fastener_fit | {passes,common_plate_translation}'
+```
+
+The original pattern fails. A single adjustment of (+0.250, 0) mm recovers all
+four pairs, retaining **0.019722 mm** of offset margin at the adverse error
+corners. The algorithm minimizes the largest separation across all bore pairs
+and error corners in the allowed shift rectangle. It reports this best shift
+even when the available travel cannot recover the pattern. Every shank must
+also fit its two minimum bore diameters. This calculation requires zero
+relative rotation. It assumes the mounting hardware allows the specified
+shift and does not check the shifted plate wall, contact or interference.

@@ -330,11 +330,98 @@ def _rotation_fit_witnesses(p,f,pe,fe,angles):
                 yield min(hi,lo+advance),plate,[a+b for a,b in zip(rotated,flange_error)],(sum(a*a for a in u),sum(a*a for a in f))
 
 
+def _squared_distance(a,b):
+    return sum((x-y)**2 for x,y in zip(a,b))
+
+
+def _enclosing_center(points):
+    """Incremental minimum enclosing circle with exact rational centers."""
+    center,radius2 = points[0],0
+    for i,a in enumerate(points):
+        if _squared_distance(center,a)<=radius2:
+            continue
+        center,radius2 = a,0
+        for j,b in enumerate(points[:i]):
+            if _squared_distance(center,b)<=radius2:
+                continue
+            center = tuple((x+y)/2 for x,y in zip(a,b))
+            radius2 = _squared_distance(center,a)
+            for c in points[:j]:
+                if _squared_distance(center,c)<=radius2:
+                    continue
+                ux,uy = (b[k]-a[k] for k in (0,1))
+                vx,vy = (c[k]-a[k] for k in (0,1))
+                det = 2*(ux*vy-uy*vx)
+                u2,v2 = ux*ux+uy*uy,vx*vx+vy*vy
+                if det:
+                    center = (a[0]+(u2*vy-v2*uy)/det,a[1]+(ux*v2-vx*u2)/det)
+                else:
+                    _,x,y = max((_squared_distance(x,y),x,y) for x,y in ((a,b),(a,c),(b,c)))
+                    center = tuple((m+n)/2 for m,n in zip(x,y))
+                radius2 = max(_squared_distance(center,x) for x in (a,b,c))
+    return center
+
+
+def _bounded_shift(points,lo,hi):
+    center = _enclosing_center(points)
+    if all(a<=x<=b for a,x,b in zip(lo,center,hi)):
+        return center
+    # A constrained minimizer lies on a box edge. Along that edge the
+    # farthest squared distance is t² plus the upper envelope of lines.
+    # A minimum is an endpoint, a parabola vertex or a pairwise crossing.
+    def edge_candidates(axis,fixed):
+        other = 1-axis
+        values = {lo[other],hi[other]}
+        lines = []
+        for pt in points:
+            h = pt[other]
+            if lo[other]<=h<=hi[other]:
+                values.add(h)
+            lines.append((-2*h,h*h+(fixed-pt[axis])**2))
+        for i,(m,b) in enumerate(lines):
+            for n,c in lines[:i]:
+                if m!=n:
+                    t = (c-b)/(m-n)
+                    if lo[other]<=t<=hi[other]:
+                        values.add(t)
+        for t in values:
+            yield (fixed,t) if axis==0 else (t,fixed)
+    candidates = (point for axis in (0,1) for fixed in {lo[axis],hi[axis]}
+                  for point in edge_candidates(axis,fixed))
+    return min(candidates,key=lambda p:(max(_squared_distance(p,q) for q in points),p))
+
+
+def _common_plate_translation(plate_holes,positions,pe,fe,bounds,rp,rf):
+    errors = [a+b for a,b in zip(pe,fe)]
+    by_hole = []
+    for hole,flange in zip(plate_holes,positions):
+        delta = [Fraction(str(f))-Fraction(str(p)) for f,p in zip(flange,hole["center_yz_m"])]
+        by_hole.append([(delta[0]+sy*errors[0],delta[1]+sz*errors[1]) for sy in (-1,1) for sz in (-1,1)])
+    points = list(dict.fromkeys(p for group in by_hole for p in group))
+    lo,hi = [[Fraction(str(v)) for v in row] for row in bounds]
+    shift = _bounded_shift(points,lo,hi)
+    allowance = rp+rf
+    rows = []
+    for i,group in enumerate(by_hole):
+        worst = max(group,key=lambda p:_squared_distance(p,shift))
+        squared = _squared_distance(worst,shift)
+        separation = math.hypot(*(float(x-y) for x,y in zip(worst,shift)))
+        margin = float(allowance)-separation
+        if allowance>=0 and separation:
+            margin = float((allowance**2-squared)/(allowance+Fraction.from_float(separation)))
+        rows.append(dict(hole_index=i,separation_m=separation,offset_margin_m=margin,
+                         passes=min(rp,rf)>=0 and squared<=allowance**2))
+    passes = all(row["passes"] for row in rows)
+    return dict(status="feasible" if passes else "infeasible",passes=passes,
+                plate_shift_yz_m=list(map(float,shift)),holes=rows,
+                minimum_offset_margin_m=min(row["offset_margin_m"] for row in rows))
+
+
 def _fastener_fit(plate_holes, spec):
     """Common perpendicular shank axis in two fixed parallel circular bores."""
     keys = {"shank_diameter_m","plate_min_diameter_m","flange_min_diameter_m",
             "plate_position_tolerance_yz_m","flange_position_tolerance_yz_m","flange_centers_yz_m"}
-    if not isinstance(spec,dict) or not keys<=spec.keys() or spec.keys()-keys-{"flange_rotation_range_rad"}:
+    if not isinstance(spec,dict) or not keys<=spec.keys() or spec.keys()-keys-{"flange_rotation_range_rad","plate_translation_bounds_yz_m"}:
         raise ValueError("Fastener fit requires shank and minimum bore diameters, both position tolerances and ordered flange centers")
     def numeric(v):
         return type(v) in (int,float) and math.isfinite(v)
@@ -343,6 +430,13 @@ def _fastener_fit(plate_holes, spec):
     angles = spec.get("flange_rotation_range_rad",[0,0])
     if not pair(angles) or angles[0]>angles[1]:
         raise ValueError("Flange rotation range requires two ordered finite angles in radians")
+    bounds = spec.get("plate_translation_bounds_yz_m")
+    if "plate_translation_bounds_yz_m" in spec:
+        if (not isinstance(bounds,(list,tuple)) or len(bounds)!=2 or not all(pair(v) for v in bounds)
+                or any(a>b for a,b in zip(*bounds))):
+            raise ValueError("Plate translation bounds require ordered finite YZ minima and maxima")
+        if any(angles):
+            raise ValueError("Common plate translation requires zero flange rotation")
     ds = [spec[key] for key in ("shank_diameter_m","plate_min_diameter_m","flange_min_diameter_m")]
     if any(not numeric(v) or v<=0 for v in ds):
         raise ValueError("Shank and minimum bore diameters must be positive and finite")
@@ -403,11 +497,14 @@ def _fastener_fit(plate_holes, spec):
                 worst = min(witnesses,key=lambda row:(row["passes"],row["offset_margin_m"]))
         records.append(dict(hole_index=index,nominal_centers=evaluate(p,f),worst_case=worst))
     minimum = min(row["worst_case"]["radial_headroom_m"] for row in records)
-    return dict(inputs=spec,plate_shank_radial_allowance_m=float(rp),flange_shank_radial_allowance_m=float(rf),
+    result = dict(inputs=spec,plate_shank_radial_allowance_m=float(rp),flange_shank_radial_allowance_m=float(rf),
                 maximum_center_separation_m=float(allowance) if min(rp,rf)>=0 else None,
                 holes=records,nominal_centers_pass=all(row["nominal_centers"]["passes"] for row in records),
                 passes=all(row["worst_case"]["passes"] for row in records),minimum_radial_headroom_m=minimum,
                 governing_hole_indices=[row["hole_index"] for row in records if row["worst_case"]["radial_headroom_m"]==minimum])
+    if bounds is not None:
+        result["common_plate_translation"] = _common_plate_translation(plate_holes,positions,pe,fe,bounds,rp,rf)
+    return result
 
 
 def _holding_assessment(arm,rows,cases,load,size_payload,com_axis,direction,box,tolerance):

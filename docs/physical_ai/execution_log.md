@@ -11537,3 +11537,39 @@ isolated the effect of a linear sensor trend. The result depends on
 the assumed residual allowance. Next compare a shorter reversal
 protocol with the full record. The guide and all 13 New reports were
 checked. No replies, uploads or new reports. Balance remained 43 credits.
+
+### Common plate adjustment
+
+We applied a systematic (−0.25, −0.15) mm displacement to the four
+plate holes in the 28 × 14 mm pattern. In the opposing case, two
+holes shift in the reverse direction. The shanks are 2.50 mm and
+both minimum bore diameters are 2.95 mm. Each part also has independent
+±0.10 mm errors on both axes. Relative rotation is fixed at zero.
+
+| Bias | Allowed travel per axis (mm) | Best Y, Z shift (mm) | Offset margin (mm) |
+| --- | ---: | --- | ---: |
+| Common | ±0.05 | +0.05, +0.05 | −0.05000 |
+| Common | ±0.15 | +0.15, +0.15 | +0.08944 |
+| Common | ±0.30 | +0.25, +0.15 | +0.16716 |
+| Opposing | ±0.30 | 0, 0 | −0.12009 |
+
+All fixed patterns failed. Moving the plate recovered the common bias
+with either of the two larger travel limits. Opposing errors cannot
+be removed by a single translation. Offset margin measures remaining
+center separation allowance. With equal bores the shared radial
+headroom is half that value.
+
+Run `python -m scripts.check_plate_translation` to reproduce the
+[eight cases](offset-grip-plate-translation.json). Each [best shift](../../core/assembly/README.md#recover-a-pattern-with-one-rigid-plate-adjustment)
+was applied to the plate stock and its holes, then replayed as a
+fixed layout. Both bills retained 101.37 and 101.09 g of continuous
+proxy reserve in the two recovered cases at ±0.40 mm workpiece
+placement error. The workpiece and tool stayed fixed. Plate travel,
+fastener strength and interference with the tool remain unverified.
+Next examine the effect of relative rotation on a fixed correction.
+
+WEB job 400 [three-reading reversal](pai-2-compression.md#three-reading-reversal)
+preserved the simulated classifications on the six development
+traces. Test it at independent phase settings before generalizing.
+The guide and all 13 New reports were checked. No replies or new
+submissions. Balance remained 43 credits.

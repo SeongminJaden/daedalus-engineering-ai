@@ -2905,6 +2905,43 @@ under explicit error bounds. Actual sensor stability is unknown.
 Run `python -m scripts.check_roller_drift` to reproduce the
 [linear fits](workcell-web-400-roller-drift.json).
 
+#### Three-reading reversal
+
+Can the 101-point return sweep be reduced to three equally timed
+readings? Take readings at A, then B, then A. Averaging the two
+A readings cancels the linear trend relative to the middle reading.
+For the six archived traces the required residual is half the absolute
+difference between the scaled values at A and B. We retained the
+500 ppm total budget and ±30 ppm drift allowance. A linear program
+checked both records separately.
+
+| Residual limit (ppm) | Example A (°) | B (°) | Minimum one-way span (°) | Separated phases out of six |
+| ---: | ---: | ---: | ---: | ---: |
+| 3 | 22.645 | 22.691 | 0.046 | 6 |
+| 5 | 22.649 | 22.677 | 0.028 | 5 |
+| 10 | 22.659 | 22.695 | 0.036 | 4 |
+| 15 | 22.656 | 22.695 | 0.039 | 3 |
+| 20 | 22.645 | 22.684 | 0.039 | 1 |
+
+The minimum span preserves all six full-record decisions for the
+stated limit on this grid. Exhaustive comparison of the 1,275 distinct
+angle pairs verified each minimum. Ties favor greater separation of
+the weakest resolved phase. The protocol was selected and evaluated
+on the same synthetic traces. It has no independent validation yet.
+
+At 10 ppm, allowing each visit to miss its intended angle by up to
+0.003° requires a 0.042° command span, for example 22.650° to 22.692°
+and back. At ±0.004° no pair with all possible angles inside the
+original window guarantees four separations. Phase 131 can fall to
+9.692 ppm. These are setting errors on the shared simulated angle,
+with matched source and WEB geometries evaluated at the same angle.
+
+Run `python -m scripts.check_roller_reversal` for the
+[protocols and fitted residuals](workcell-web-400-roller-reversal.json).
+The calculation assumes repeatable static reactions with no backlash
+or direction-dependent sensor response. The sample count does not
+predict the elapsed time of a physical test.
+
 #### Which roller profiles reproduce the high central load?
 
 We evaluated all eight combinations of source and WEB roller profiles

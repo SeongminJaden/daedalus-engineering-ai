@@ -650,3 +650,41 @@ def test_fastener_rotation_keeps_box_errors_fixed_in_tool_coordinates():
     fixed=dict(spec,flange_rotation_range_rad=[0,0])
     original={k:v for k,v in spec.items() if k!="flange_rotation_range_rad"}
     assert _fastener_fit(holes,fixed)["minimum_radial_headroom_m"]==_fastener_fit(holes,original)["minimum_radial_headroom_m"]
+
+
+def test_common_plate_translation_recovers_fixed_pattern_and_reports_incompatible_pairs():
+    from projects.manipulator.drive_mount_gravity import _fastener_fit
+    holes=[dict(center_yz_m=[y,0],diameter_m=.003) for y in [-.01,.01]]
+    spec=dict(shank_diameter_m=.0028,plate_min_diameter_m=.003,flange_min_diameter_m=.003,
+              plate_position_tolerance_yz_m=[.00005,.00005],flange_position_tolerance_yz_m=[.00005,.00005],
+              flange_centers_yz_m=[[-.0097,0],[.0103,0]],plate_translation_bounds_yz_m=[[-.00025,-.0001],[.00025,.0001]])
+    fixed=_fastener_fit(holes,spec)
+    result=fixed["common_plate_translation"]
+    assert not fixed["passes"] and result["passes"]
+    assert result["plate_shift_yz_m"]==pytest.approx([.00025,0])
+    assert result["minimum_offset_margin_m"]==pytest.approx(.0002-math.hypot(.00015,.0001))
+    # Both bores can be recovered alone, but their required shifts oppose.
+    opposed=dict(spec,flange_centers_yz_m=[[-.0103,0],[.0103,0]])
+    assert all(_fastener_fit([h],dict(spec,flange_centers_yz_m=[f]))["common_plate_translation"]["passes"]
+               for h,f in zip(holes,opposed["flange_centers_yz_m"]))
+    common=_fastener_fit(holes,opposed)["common_plate_translation"]
+    assert not common["passes"] and common["plate_shift_yz_m"]==[0,0]
+    for bad in [dict(plate_translation_bounds_yz_m=[[0,1],[0,0]]),dict(plate_translation_bounds_yz_m=None),
+                dict(flange_rotation_range_rad=[0,.01])]:
+        with pytest.raises(ValueError):
+            _fastener_fit(holes,dict(spec,**bad))
+
+
+def test_common_plate_translation_noncollinear_boundary_and_singleton_box():
+    from projects.manipulator.drive_mount_gravity import _fastener_fit
+    holes=[dict(center_yz_m=[0,0],diameter_m=.012)]*3
+    spec=dict(shank_diameter_m=.005,plate_min_diameter_m=.010,flange_min_diameter_m=.010,
+              plate_position_tolerance_yz_m=[0,0],flange_position_tolerance_yz_m=[0,0],
+              flange_centers_yz_m=[[.005,0],[-.003,.004],[-.003,-.004]],
+              plate_translation_bounds_yz_m=[[-.01,-.01],[.01,.01]])
+    def run(**patch):
+        return _fastener_fit(holes,dict(spec,**patch))["common_plate_translation"]
+    assert run()["passes"] and run()["minimum_offset_margin_m"]==0
+    assert run()["plate_shift_yz_m"]==[0,0]
+    assert not run(flange_min_diameter_m=.009999999999)["passes"]
+    assert not run(plate_translation_bounds_yz_m=[[.00001,0],[.00001,0]])["passes"]
