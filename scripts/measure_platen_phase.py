@@ -84,7 +84,8 @@ def triplet_sweep(profiles, axes, travel_mm, samples=144):
     for i in range(1, len(axes)-1):
         centers = (axes[i-1:i+2] - axes[i])*1000
         shares = sweep(profiles[i-1:i+2], centers, travel_mm, samples)
-        rows.append(dict(center=i, full=summarize(shares), alternate=summarize(shares[::2])))
+        rows.append(dict(center=i, full=summarize(shares), alternate=summarize(shares[::2]),
+                         majority_steps=np.flatnonzero(shares[:, 1] > .5).tolist()))
     return rows
 
 

@@ -1438,3 +1438,25 @@ def test_floor_aware_length_candidates_verify_world_geometry_and_orientation():
     assert result["poses"]["extended"]["orientation_deviation_rad"]==pytest.approx(np.deg2rad(6.034623),rel=1e-5)
     with pytest.raises(ValueError,match="Floor-aware"):
         startup_torque([0]*6,"j3_elbow",1.,floor_aware_endpoint_ik=True)
+
+
+def test_floor_aware_orientation_gate_accepts_equality_and_separates_position_recovery():
+    import math
+    kwargs=dict(acceleration_range_rad_s2=(-4,4),speed_range_rad_s=(-2,1),limits_nm=[10,190,135,15,69,15],
+                additional_poses={"extended":[0]*6},motor_ratios=[49],rotor_inertia_kg_m2=.0005,
+                braking_power_limit_w=205.5,travel_rad=-.27,mount_lift_reach_m=.036,forearm_length_changes_m=[.004],
+                floor_aware_endpoint_ik=True,tip_floor_height_m=0.,floor_clearance_m=.005,
+                section_overrides={"forearm":Section(.076,.043,.0036)},
+                stroke_envelope_links=["forearm","wrist_roll_body","wrist_pitch_body","tool_flange"],
+                attachment_boxes=[("tool",.051,0,0,.102,.04,.04),("workpiece",.08,.04,.02,.08,.08,.08)])
+    def solve(tol):
+        run=startup_torque([0,.5,-1,.2,.5,.3],"j3_elbow",4.,endpoint_orientation_tolerance_rad=tol,**kwargs)
+        return run["mount_lift_forearm_length_study"]["candidates"][0]["endpoint_reach"]["floor_aware_ik"]
+    strict=solve(math.radians(10))
+    assert strict["all_endpoints_recovered"] and strict["orientation_gate"]["accepted_poses"]==["extended"]
+    boundary=strict["poses"]["primary"]["orientation_deviation_rad"]
+    assert solve(boundary)["orientation_gate"]["all_endpoints_accepted"]
+    assert not solve(math.nextafter(boundary,0.))["orientation_gate"]["all_endpoints_accepted"]
+    for bad in (-1e-6,math.inf,math.nan,math.pi+.1):
+        with pytest.raises(ValueError,match="orientation tolerance"):
+            solve(bad)

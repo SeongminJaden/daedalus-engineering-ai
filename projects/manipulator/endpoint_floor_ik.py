@@ -8,7 +8,7 @@ from core.assembly import forward_kinematics, gravity_vector
 from core.assembly.kinematics import supporting_joints
 
 
-def floor_aware_endpoints(arm, original, reach, link_corners, attachment_corners, threshold):
+def floor_aware_endpoints(arm, original, reach, link_corners, attachment_corners, threshold, orientation_tolerance_rad=None):
     joints = arm.actuated_joints()
     bounds = [(joint.lower_limit,joint.upper_limit) for joint in joints]
     up = -gravity_vector(1.)
@@ -81,7 +81,24 @@ def floor_aware_endpoints(arm, original, reach, link_corners, attachment_corners
             final = initial
         final.update(solver_iterations=int(trial.nit),solver_success=bool(trial.success))
         rows[name] = final
-    return dict(required_height_m=threshold,position_tolerance_m=reach["position_tolerance_m"],max_iterations=100,
+    result = dict(required_height_m=threshold,position_tolerance_m=reach["position_tolerance_m"],max_iterations=100,
                 poses=rows,all_endpoints_recovered=all(r["status"]=="recovered" for r in rows.values()),
                 unresolved_poses=[name for name,r in rows.items() if r["status"]=="unresolved"],
                 invalid_stroke_poses=[name for name,r in rows.items() if r["status"]=="joint_travel_exceeded"])
+
+    if orientation_tolerance_rad is not None:
+        accepted, exceeded, unevaluated = [], [], []
+        for name,row in rows.items():
+            if row["status"] != "recovered":
+                unevaluated.append(name)
+                row["orientation_gate"] = dict(status="no_recovered_position",accepted=False)
+                continue
+            spare = orientation_tolerance_rad-row["orientation_deviation_rad"]
+            passes = spare >= 0
+            (accepted if passes else exceeded).append(name)
+            row["orientation_gate"] = dict(status="within_tolerance" if passes else "witness_exceeds_tolerance",
+                                          accepted=passes,headroom_rad=spare)
+        result["orientation_gate"] = dict(tolerance_rad=orientation_tolerance_rad,accepted_poses=accepted,
+                                         witness_exceeds_poses=exceeded,unevaluated_poses=unevaluated,
+                                         all_endpoints_accepted=len(accepted)==len(rows))
+    return result

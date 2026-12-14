@@ -5995,3 +5995,25 @@ result and runs at most 100 constrained iterations. Acceptance rechecks
 joint angles, a 1 µm position tolerance and the specified floor
 clearance. An unresolved local solve can have other solutions. A
 verified endpoint still requires a separately checked approach path.
+
+#### Gate recovered endpoints on permissible tool rotation
+
+Use the same nine starts, stock and attachment boxes, 36 mm lift and
+5 mm floor clearance. Set `--forearm-length-changes-m .004` and add
+`--endpoint-orientation-tolerance-rad .17453292519943295` for a 10°
+maximum change from each original endpoint frame. Repeat with
+`.4537856055185257` for 26°.
+
+| Tool-frame tolerance | Position and floor recovered | Recovered configurations within angle tolerance |
+| ---: | ---: | ---: |
+| 10° | 9/9 | 2/9 |
+| 26° | 9/9 | 9/9 |
+
+At 10°, only the extended start and the first quarter-step toward
+folded pass. The primary endpoint changes orientation by 25.856°.
+The gate accepts equality and reports signed angular headroom on each
+recovered configuration. Read `floor_aware_ik.orientation_gate`
+alongside `all_endpoints_recovered`. An endpoint without a position
+and clearance witness is listed as unevaluated for orientation. An
+over-tolerance configuration records the computed angle. The local
+search does not exclude a different configuration with a smaller angle.

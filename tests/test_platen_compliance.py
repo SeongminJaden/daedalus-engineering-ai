@@ -156,6 +156,7 @@ def test_triplet_sweep_rebases_load_line_and_includes_both_edges():
     rows = triplet_sweep(profiles, axes, .5, 4)
     assert [r["center"] for r in rows] == [1, 2, 3]
     assert rows[1]["full"]["middle_above_half"] == 1
+    assert rows[1]["majority_steps"] == [1]
     assert rows[1]["alternate"]["middle_above_half"] == 0
     assert all(r["full"]["samples"] == 4 for r in rows)
     with pytest.raises(ValueError):

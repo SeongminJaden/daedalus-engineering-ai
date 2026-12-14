@@ -8966,3 +8966,28 @@ The [22-group WEB replay](pai-2-compression.md#does-the-load-concentration-exten
 found central majority loads at 430 of 3,168 sampled configurations on
 the export and none on the source. All 13 reports showed New without
 replies and the balance remained 43 credits. No service job was submitted.
+
+### 2026-12-14 · Tool orientation tolerance and roller phase map
+
+For the 4 mm extension, 36 mm mount lift and 5 mm clearance, we
+recomputed the angle between original and returned tool frames from
+the trace of their relative rotation. We then screened the same nine
+position and clearance solutions at six illustrative tolerances.
+
+| Maximum frame deviation | Accepted endpoints |
+| ---: | ---: |
+| 5° | 0/9 |
+| 10° | 2/9 |
+| 15° | 7/9 |
+| 20° | 8/9 |
+| 25° | 8/9 |
+| 26° | 9/9 |
+
+The 10° check admitted the extended start and the first interpolated
+start toward folded. This screens the returned configurations. Other
+IK solutions may exist and actual grasp tolerances are unspecified.
+
+The [job 400 phase map](workcell-web-400-platen-phase.png) locates all
+430 center-majority cases in the existing grid. The maximum count was
+11 of 22 placements at 7.5°. The refreshed dashboard showed 13 New
+reports without replies and 43 credits. No service job was submitted.

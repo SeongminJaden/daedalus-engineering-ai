@@ -483,6 +483,17 @@ The [phase record](workcell-web-400-platen-phase.json) lists the two
 grids under `all_triplets` as `full` and `alternate`. Center indices run
 from 1 through 22 in the zero-based conveyor model.
 
+![The WEB export has its largest count of center-majority placements at 7.5 degrees, with 11 of 22.](workcell-web-400-platen-phase.png)
+
+At **7.5°**, 11 of 22 placements put more than half the modeled load on
+the center roller. At 19 of the 144 sampled angles no placement did.
+Each row is a separate placement of one platen. The bars count rows
+at a common rotation, so they do not imply multiple simultaneous loads.
+
+The zero-based indices in `majority_steps` correspond to 2.5° increments.
+Rebuild the figure directly from the public JSON with
+`uv run --no-project --with matplotlib==3.10.8 python -m scripts.plot_platen_phase`.
+
 #### Which roller profiles reproduce the high central load?
 
 We evaluated all eight combinations of source and WEB roller profiles
