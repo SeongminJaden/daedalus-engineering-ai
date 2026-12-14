@@ -8,6 +8,39 @@ from core.assembly import forward_kinematics, gravity_vector
 from core.assembly.kinematics import supporting_joints
 
 
+def _attachment_orientation_bound(target, rotation, corners, threshold, tolerance, position_tolerance, up):
+    """Independent best-case height of each corner within a frame rotation cap."""
+    worst = angular = None
+    for name,vertices in corners.items():
+        for vertex in vertices:
+            world = rotation@vertex
+            radius = float(np.linalg.norm(world))
+            vertical = float(world@up)
+            polar = math.atan2(float(np.linalg.norm(np.cross(up,world))),vertical)
+            projection = radius*math.cos(max(0.,polar-tolerance))
+            origin_height = float(up@target)
+            bound = origin_height+position_tolerance+projection
+            guard = 64*np.finfo(float).eps*max(1.,radius,abs(threshold),abs(origin_height),position_tolerance)
+            upper = math.nextafter(bound+guard,math.inf)
+            needed = threshold-origin_height-position_tolerance-guard
+            if radius < needed:
+                angle_lower = None  # Even an unrestricted rotation cannot clear this corner.
+            elif radius and needed > -radius:
+                angle_lower = max(0.,math.nextafter(polar-math.acos(min(1.,needed/radius)),0.)-64*np.finfo(float).eps)
+            else:
+                angle_lower = 0.
+            if angular is None or (angular["minimum_required_angle_rad"] is not None and
+                                   (angle_lower is None or angle_lower > angular["minimum_required_angle_rad"])):
+                angular = dict(attachment=name,corner_tool_m=list(vertex),minimum_required_angle_rad=angle_lower,
+                               excluded_even_at_pi=angle_lower is None)
+            if worst is None or upper < worst["guarded_maximum_height_m"]:
+                worst = dict(attachment=name,corner_tool_m=list(vertex),original_polar_angle_rad=polar,
+                             maximum_height_m=bound,roundoff_guard_m=guard,guarded_maximum_height_m=upper,
+                             minimum_shortfall_m=max(0.,threshold-upper))
+    excludes = worst is not None and worst["guarded_maximum_height_m"] < threshold
+    return dict(excludes_orientation_tolerance=excludes,limiting_corner=worst,necessary_angle_witness=angular)
+
+
 def floor_aware_endpoints(arm, original, reach, link_corners, attachment_corners, threshold, orientation_tolerance_rad=None):
     joints = arm.actuated_joints()
     bounds = [(joint.lower_limit,joint.upper_limit) for joint in joints]
@@ -80,6 +113,9 @@ def floor_aware_endpoints(arm, original, reach, link_corners, attachment_corners
                 initial["orientation_deviation_rad"] < final["orientation_deviation_rad"]):
             final = initial
         final.update(solver_iterations=int(trial.nit),solver_success=bool(trial.success))
+        if orientation_tolerance_rad is not None and attachment_corners:
+            final["attachment_orientation_bound"] = _attachment_orientation_bound(
+                target,rotation,attachment_corners,threshold,orientation_tolerance_rad,reach["position_tolerance_m"],up)
         rows[name] = final
     result = dict(required_height_m=threshold,position_tolerance_m=reach["position_tolerance_m"],max_iterations=100,
                 poses=rows,all_endpoints_recovered=all(r["status"]=="recovered" for r in rows.values()),
@@ -98,7 +134,10 @@ def floor_aware_endpoints(arm, original, reach, link_corners, attachment_corners
             (accepted if passes else exceeded).append(name)
             row["orientation_gate"] = dict(status="within_tolerance" if passes else "witness_exceeds_tolerance",
                                           accepted=passes,headroom_rad=spare)
+        excluded = [name for name,row in rows.items() if row.get("attachment_orientation_bound",{}).get("excludes_orientation_tolerance")]
         result["orientation_gate"] = dict(tolerance_rad=orientation_tolerance_rad,accepted_poses=accepted,
+                                         geometrically_excluded_by_attachment=excluded,
+                                         over_tolerance_without_geometric_exclusion=[name for name in exceeded if name not in excluded],
                                          witness_exceeds_poses=exceeded,unevaluated_poses=unevaluated,
                                          all_endpoints_accepted=len(accepted)==len(rows))
     return result

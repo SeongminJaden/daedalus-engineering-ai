@@ -161,3 +161,35 @@ def test_triplet_sweep_rebases_load_line_and_includes_both_edges():
     assert all(r["full"]["samples"] == 4 for r in rows)
     with pytest.raises(ValueError):
         triplet_sweep(profiles[:-1], axes, .5, 4)
+
+
+def test_phase_selection_wraparound_and_missing_placement():
+    from scripts.select_platen_phases import select
+
+    def row(center, hits):
+        return dict(center=center, full={"samples": 8}, majority_steps=hits)
+    rows = [row(1, [7, 0, 1]), row(2, [7, 0, 1, 5])]
+    assert select(rows, neighbors=True) == [dict(degrees=0., centers=[1, 2])]
+    with pytest.raises(ValueError, match="placement 3"):
+        select(rows + [row(3, [2])], neighbors=True)
+
+
+def test_three_angles_cover_the_export_and_no_pair_does():
+    import json
+    from itertools import combinations
+    from pathlib import Path
+    from scripts.select_platen_phases import select
+
+    data = Path(__file__).resolve().parents[1] / "docs/physical_ai"
+    record = json.loads((data / "workcell-web-400-platen-phase.json").read_text())
+    rows = record["all_triplets"]["decoded"]
+    sets = [{r["center"] for r in rows if j in r["majority_steps"]} for j in range(144)]
+    assert max(len(a | b) for a,b in combinations(sets, 2)) < len(rows)
+    for neighbors, size in ((False, 3), (True, 6)):
+        chosen = select(rows, neighbors=neighbors)
+        assert len(chosen) == size
+        assert set().union(*(set(x["centers"]) for x in chosen)) == set(range(1, 23))
+        for item in chosen:
+            j = round(item["degrees"]/2.5)
+            for delta in ((-1, 0, 1) if neighbors else (0,)):
+                assert set(item["centers"]) <= sets[(j+delta) % 144]

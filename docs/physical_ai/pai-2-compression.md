@@ -494,6 +494,30 @@ The zero-based indices in `majority_steps` correspond to 2.5° increments.
 Rebuild the figure directly from the public JSON with
 `uv run --no-project --with matplotlib==3.10.8 python -m scripts.plot_platen_phase`.
 
+#### Three angles for a short replay
+
+On the archived grid, **7.5°, 22.5° and 37.5°** together reproduce a
+center majority at every one of the 22 WEB placements. No pair covers
+all placements. Each row lists the centers above half load for that angle.
+
+| Common rotation | Center indices |
+| ---: | --- |
+| 7.5° | 3, 5, 6, 8, 11, 13, 14, 16, 17, 19, 22 |
+| 22.5° | 1, 2, 4, 7, 9, 10, 12, 20 |
+| 37.5° | 8, 14, 15, 18, 21 |
+
+Run `python -m scripts.select_platen_phases` on the public phase record.
+The search branches over all angles covering the least frequent remaining
+placement. It caches each remaining set and breaks ties by ascending angle.
+A second search requires the same placement to exceed half load at both
+adjacent grid points as well. Six center angles suffice and are minimal
+under this rule (7.5°, 50°, 67.5°, 187.5°, 202.5° and 232.5°). The
+neighbor check samples ±2.5° and makes no claim between samples.
+
+After a relevant optimizer update, the three-angle screen costs 66
+static evaluations per mesh. A changed profile can move the peaks.
+Use the complete grid before concluding that an issue has disappeared.
+
 #### Which roller profiles reproduce the high central load?
 
 We evaluated all eight combinations of source and WEB roller profiles

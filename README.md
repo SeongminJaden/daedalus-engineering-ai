@@ -137,7 +137,10 @@ the computed poses still placed the attachments below the floor.
 [Length comparison](docs/physical_ai/execution_log.md#forearm-length-and-endpoint-clearance).
 With a 4 mm extension, solving for position and floor clearance together
 recovered all nine endpoints at 5 mm clearance. Tool orientation changed
-by up to 25.86°. Only two returned poses met a 10° tolerance.
+by up to 25.86°. Two returned poses met a 10° tolerance. At the other
+seven targets, even the highest attainable position of a limiting
+attachment corner falls short of the required clearance.
+[Corner bounds](docs/physical_ai/execution_log.md#attachment-orientation-bounds).
 [Endpoint checks](docs/physical_ai/execution_log.md#floor-constrained-endpoint-recovery).
 
 [Project website](https://SeongminJaden.github.io/daedalus-engineering-ai/) · [한국어 소개](KR.md) · [Physical AI development plan](docs/physical_ai/README.md)

@@ -6017,3 +6017,25 @@ alongside `all_endpoints_recovered`. An endpoint without a position
 and clearance witness is listed as unevaluated for orientation. An
 over-tolerance configuration records the computed angle. The local
 search does not exclude a different configuration with a smaller angle.
+
+#### Distinguish a geometrically excluded orientation tolerance
+
+In the 4 mm extension, 36 mm lift example, the 10° limit allows two
+endpoint witnesses. At each of the other seven targets at least one
+attachment corner cannot clear 5 mm even in its most favorable
+orientation. At the primary target, the tool-local corner
+(102, −20, +20) mm reaches at most −9.642187 mm. This includes the
+full 1 µm position tolerance in the upward direction. The shortfall is
+at least 14.642187 mm, and that corner alone requires at least 18.264090°
+of rotation. The recovered configuration uses 25.856°.
+
+For a corner of radius (r) and initial angle (b) to world up, a
+frame rotation capped at (t) gives a maximum vertical projection of
+`r * cos(max(0, b - t))`. Add the target height and allowed positional
+error to bound the corner's attainable height. A scale-dependent
+roundoff guard expands this upper bound before an exclusion is reported.
+Each corner is optimized independently, so passing every bound does
+not establish a common feasible orientation or joint configuration.
+Inspect `attachment_orientation_bound` for the governing height and
+angle witnesses, and `geometrically_excluded_by_attachment` for the
+affected starts. Link boxes, joint limits and paths need their own checks.

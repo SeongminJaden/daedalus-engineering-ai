@@ -1454,9 +1454,33 @@ def test_floor_aware_orientation_gate_accepts_equality_and_separates_position_re
         return run["mount_lift_forearm_length_study"]["candidates"][0]["endpoint_reach"]["floor_aware_ik"]
     strict=solve(math.radians(10))
     assert strict["all_endpoints_recovered"] and strict["orientation_gate"]["accepted_poses"]==["extended"]
+    assert strict["orientation_gate"]["geometrically_excluded_by_attachment"]==["primary"]
+    corner=strict["poses"]["primary"]["attachment_orientation_bound"]["limiting_corner"]
+    assert corner["attachment"]=="tool" and corner["minimum_shortfall_m"]==pytest.approx(.0146421871)
     boundary=strict["poses"]["primary"]["orientation_deviation_rad"]
     assert solve(boundary)["orientation_gate"]["all_endpoints_accepted"]
     assert not solve(math.nextafter(boundary,0.))["orientation_gate"]["all_endpoints_accepted"]
     for bad in (-1e-6,math.inf,math.nan,math.pi+.1):
         with pytest.raises(ValueError,match="orientation tolerance"):
             solve(bad)
+
+
+def test_attachment_spherical_cap_uses_position_tolerance_and_guard():
+    import math
+    import numpy as np
+    from projects.manipulator.endpoint_floor_ik import _attachment_orientation_bound
+    target=np.array([0.,0.,0.])
+    up=np.array([0.,1.,0.])
+    def evaluate(vertex,height,cap):
+        return _attachment_orientation_bound(target,np.eye(3),{"tool":[np.array(vertex)]},height,cap,.01,up)
+    # A horizontal unit lever raised by 30 degrees gains exactly 0.5 m vertically.
+    exact=evaluate((1,0,0),.51,math.pi/6)
+    assert not exact["excludes_orientation_tolerance"]
+    assert exact["limiting_corner"]["maximum_height_m"] == pytest.approx(.51)
+    assert exact["necessary_angle_witness"]["minimum_required_angle_rad"] == pytest.approx(math.pi/6)
+    assert not evaluate((1,0,0),math.nextafter(.51,math.inf),math.pi/6)["excludes_orientation_tolerance"]
+    assert evaluate((1,0,0),.510001,math.pi/6)["excludes_orientation_tolerance"]
+    # Full rotation cannot raise an on-origin corner, and an upward lever saturates at its radius.
+    assert evaluate((0,0,0),.011,math.pi)["necessary_angle_witness"]["excluded_even_at_pi"]
+    assert evaluate((0,1,0),1.011,math.pi)["excludes_orientation_tolerance"]
+    assert not evaluate((0,-1,0),1.01,math.pi)["excludes_orientation_tolerance"]

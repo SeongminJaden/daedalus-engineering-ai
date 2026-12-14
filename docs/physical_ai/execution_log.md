@@ -8991,3 +8991,31 @@ The [job 400 phase map](workcell-web-400-platen-phase.png) locates all
 430 center-majority cases in the existing grid. The maximum count was
 11 of 22 placements at 7.5°. The refreshed dashboard showed 13 New
 reports without replies and 43 credits. No service job was submitted.
+
+### Attachment orientation bounds
+
+On 2026-12-14 we checked the same nine targets against the illustrative
+rigid boxes and 5 mm height requirement. Each corner received the full
+1 µm upward position allowance. We independently rotated every corner
+toward world up using axis-angle rotations and reproduced each limiting
+height within 1e-12 m across all six tolerances.
+
+| Rotation cap | Accepted | Excluded by a corner | Unresolved |
+| ---: | ---: | ---: | ---: |
+| 5° | 0 | 9 | 0 |
+| 10° | 2 | 7 | 0 |
+| 15° | 7 | 2 | 0 |
+| 20° | 8 | 0 | 1 |
+| 25° | 8 | 0 | 1 |
+| 26° | 9 | 0 | 0 |
+
+At 10° the primary target falls short by at least 14.642 mm. Changing
+arm length or solver seed cannot remove this geometric conflict while
+the world target, reference orientation, attachment geometry and floor
+requirements remain fixed. The bound treats corners independently.
+
+The [short job 400 replay](pai-2-compression.md#three-angles-for-a-short-replay)
+covers all 22 placements at three angles. A separate integer set-cover
+solve verified minima of three angles for single samples and six for
+samples with qualifying neighbors. All 13 WEB reports remained New
+without replies. The balance was 43 credits and no job was submitted.
