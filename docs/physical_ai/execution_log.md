@@ -9035,3 +9035,30 @@ The [short WEB replay](pai-2-compression.md#sensitivity-of-the-short-replay-to-s
 missed two placements at W/k = 0.6 mm. Both reproduced at 232.5°.
 All 13 reports remained New without replies. The balance was 43 credits
 and no new optimization was submitted.
+
+### Offset grip holding torque
+
+On 2026-12-14 we evaluated the 36 mm lift, 4 mm forearm extension,
+76 × 43 × 3.6 mm forearm and 32 × 32 × 4 mm flange at the nine
+recovered tool targets. The [explicit load file](../../projects/manipulator/offset_grip_loads.json)
+places the 0.5 kg tool at (25, 11, 0) mm and the 20.6 kg payload at
+(10, 61, 0) mm in the tool frame. These are assumed centers of mass.
+
+| Joint | Peak absolute holding torque (N·m) | Rating required with 1.1 multiplier (N·m) | Specified rating (N·m) |
+| --- | ---: | ---: | ---: |
+| Base yaw | 0 | 0 | 10 |
+| Shoulder | 129.720 | 142.692 | 190 |
+| Elbow | 88.311 | 97.142 | 135 |
+| Wrist roll | 6.029 | 6.632 | 15 |
+| Wrist pitch | 37.637 | 41.401 | 69 |
+| Tool roll | 5.166 | 5.682 | 15 |
+
+Central differences of gravitational potential energy with a 1e-5 rad
+step reproduced all 54 signed torques within 3e-9 N·m. This checks
+static equilibrium at the endpoints. The changed grasp still requires
+dynamic load, deflection and retention checks.
+
+The [four-angle replay](pai-2-compression.md#a-common-four-angle-test-across-three-spring-settings)
+reproduced a center majority in all 22 WEB placements across the three
+spring settings. The refreshed dashboard showed 13 New reports without
+replies and 43 credits. No new job was submitted.

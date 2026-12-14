@@ -1,0 +1,8 @@
+{
+  "offset_grip": {
+    "tool_mass_kg": 0.5,
+    "tool_com_m": [0.025, 0.011, 0],
+    "payload_kg": 20.6,
+    "payload_com_m": [0.01, 0.061, 0]
+  }
+}

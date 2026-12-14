@@ -1521,3 +1521,48 @@ def test_named_endpoint_layouts_hold_targets_and_loads_fixed():
     row=reach["attachment_layout_study"]["offset_grip"]
     assert row["status"]=="feasible" and len(row["accepted_poses"])==9
     assert min(p["minimum_height_m"] for p in row["endpoint_ik"]["poses"].values()) == pytest.approx(.0067337224)
+
+
+def test_explicit_offset_layout_static_ratings_match_independent_weight_moments():
+    import json
+    import math
+    import numpy as np
+    from pathlib import Path
+    from core.assembly import forward_kinematics, gravity_vector, transform_point
+    from projects.manipulator.arm import starting_sections
+    root=Path(__file__).resolve().parents[1]/"projects/manipulator"
+    layouts=json.loads((root/"offset_grip.json").read_text())
+    loads=json.loads((root/"offset_grip_loads.json").read_text())
+    sections={"forearm":Section(.076,.043,.0036),"tool_flange":Section(.032,.032,.004)}
+    kwargs=dict(acceleration_range_rad_s2=(-4,4),speed_range_rad_s=(-2,1),
+                additional_poses={"extended":[0]*6,"folded":[0,.7,-1.4,0,.7,0]},interior_samples=3,
+                motor_ratios=[49],rotor_inertia_kg_m2=.0005,braking_power_limit_w=205.5,travel_rad=-.27,
+                mount_lift_reach_m=.036,forearm_length_changes_m=[.004],floor_aware_endpoint_ik=True,
+                tip_floor_height_m=0.,floor_clearance_m=.005,section_overrides=sections,rating_reserve=1/11,
+                stroke_envelope_links=["forearm","wrist_roll_body","wrist_pitch_body","tool_flange"],
+                endpoint_orientation_tolerance_rad=math.radians(10),attachment_layouts=layouts)
+    def solve(shoulder):
+        r=startup_torque([0,.5,-1,.2,.5,.3],"j3_elbow",4.,limits_nm=[10,shoulder,135,15,69,15],
+                         attachment_layout_loads=loads,**kwargs)
+        return r["mount_lift_forearm_length_study"]["candidates"][0]["endpoint_reach"]["attachment_layout_study"]["offset_grip"]
+    result=solve(190)
+    holding=result["static_holding"]
+    assert result["geometry_and_holding_verified"] and len(holding["poses"])==9
+    assert holding["governing_by_joint"]["j2_shoulder"]["minimum_rating_nm"]==pytest.approx(142.69196096)
+    arm=build_arm(starting_sections()|sections)
+    arm.link("forearm").length_m+=.004
+    arm.joint("j4_wrist_roll").origin[0][3]+=.004
+    pose=forward_kinematics(arm,result["endpoint_ik"]["poses"]["extended"]["solution_angles_rad"])
+    joints=arm.ordered_joints()
+    for i,j in enumerate(joints):
+        points=[(arm.link(k.child).mass_kg(2670.),transform_point(pose.link_transforms[k.child],arm.link(k.child).com_local()))
+                for k in joints[i:]]
+        points.extend([(0.5,transform_point(pose.tool,[.025,.011,0])),(20.6,transform_point(pose.tool,[.01,.061,0]))])
+        moment=sum(np.cross(p-pose.joint_origins[j.name],m*gravity_vector()) for m,p in points)
+        expected=-moment@pose.joint_axes[j.name]
+        assert holding["poses"]["extended"]["joints"][j.name]["signed_holding_nm"]==pytest.approx(expected)
+    failed=solve(140.)
+    assert failed["status"]=="feasible" and not failed["geometry_and_holding_verified"]
+    with pytest.raises(ValueError,match="layout load requires"):
+        startup_torque([0,.5,-1,.2,.5,.3],"j3_elbow",4.,limits_nm=[10]*6,
+                       attachment_layout_loads={"offset_grip":{"payload_kg":20.6}},**kwargs)

@@ -533,6 +533,22 @@ for this model. The three-angle result depends on the spring assumption.
 Replay with `python -m scripts.replay_platen_phases` on the archived
 assets. [Hashes, peak shares and missed-center rescans](workcell-web-400-short-replay.json).
 
+#### A common four-angle test across three spring settings
+
+For each placement we required at least one angle that reproduced the
+WEB center majority at **all three** W/k values (0.4, 0.5 and 0.6 mm).
+Filtering the nominal hits before selecting angles gives 7.5°, 22.5°,
+37.5° and 230°. The best triple covered only 20 placements in an
+exhaustive comparison. Replacing 230° with 232.5° or 235° also covers
+all 22. The source showed no center majority in the selected four-angle
+replay at any setting.
+
+This screen uses 88 static evaluations per mesh per setting. The
+[short replay record](workcell-web-400-short-replay.json) stores the
+shared placement indices under `common_plan` and the per-setting results
+under `common_replay`. Coverage applies to these sampled settings and
+this archived export. Recheck the full grid after a service change.
+
 #### Which roller profiles reproduce the high central load?
 
 We evaluated all eight combinations of source and WEB roller profiles

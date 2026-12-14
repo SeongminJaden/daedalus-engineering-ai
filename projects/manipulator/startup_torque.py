@@ -568,6 +568,47 @@ def _mount_lift_reach(arm, axis, poses, travel_check, lift, original_targets=Non
                 largest_residual_pose=worst,largest_residual_m=evaluated[worst]["residual_m"] if worst is not None else None)
 
 
+def _layout_holding(arm, ik, load, density, ratings, reserve):
+    poses, skipped, governing = {}, [], {}
+    names = [joint.name for joint in arm.actuated_joints()]
+    for name,row in ik["poses"].items():
+        if row["status"] != "recovered":
+            skipped.append(name)
+            continue
+        q = row["solution_angles_rad"]
+        tool = forward_kinematics(arm,q).tool
+        torque = joint_torques(arm,q,density)
+        for mass,com in (("tool_mass_kg","tool_com_m"),("payload_kg","payload_com_m")):
+            point = transform_point(tool,load[com])
+            torque -= position_jacobian(arm,q,point_world=point).T @ (load[mass]*gravity_vector())
+        joints = {}
+        for joint,demand,rating in zip(names,torque,ratings,strict=True):
+            required = minimum_holding_rating(abs(float(demand)),reserve)
+            joints[joint] = dict(signed_holding_nm=float(demand),minimum_rating_nm=required,rating_nm=float(rating),
+                                  headroom_nm=float(rating)-required,passes=bool(rating>=required))
+            if joint not in governing or governing[joint]["minimum_rating_nm"] < required:
+                governing[joint] = dict(pose=name,**joints[joint])
+        poses[name] = dict(joints=joints,passes=all(r["passes"] for r in joints.values()))
+    return dict(load=load,reserve_fraction=reserve,poses=poses,governing_by_joint=governing,skipped_poses=skipped,
+                evaluated_poses_pass=all(p["passes"] for p in poses.values()) if poses else None,
+                all_starts_holding_verified=not skipped and all(p["passes"] for p in poses.values()))
+
+
+def _load_json_mapping(path):
+    if path is None:
+        return None
+    def unique(pairs):
+        data = dict(pairs)
+        if len(data)!=len(pairs):
+            raise ValueError("Duplicate name in layout or load mapping")
+        return data
+    with open(path,encoding="utf-8") as stream:
+        data = json.load(stream,object_pairs_hook=unique)
+    if not isinstance(data,dict):
+        raise ValueError("Expected a named JSON mapping")
+    return data
+
+
 def _forearm_length_candidates(arm,axis,poses,travel_check,lift,baseline,deltas,floor_ik=None):
     targets = {name:row["target_world_m"] for name,row in baseline["poses"].items() if "target_world_m" in row}
     initial_length = arm.link("forearm").length_m
@@ -826,7 +867,7 @@ def _common_probe_length(option):
 
 
 def startup_torque(pose_rad, joint, acceleration_rad_s2, *, payload_kg=0., payload_com_m=(0.,0.,0.), tool_mass_kg=0., tool_com_m=(0.,0.,0.), ratio=None, section_overrides=None, limits_nm=None,
-                   acceleration_range_rad_s2=None, rating_reserve=0., motor_ratios=None, rotor_inertia_kg_m2=None, shaft_curve=None, shaft_braking_curve=None, braking_power_limit_w=None, travel_rad=None, tip_floor_height_m=None, stroke_envelope_links=None, attachment_boxes=None, size_floor_travel=False, floor_clearance_m=0., mount_lift_reach_m=None, forearm_length_changes_m=None, floor_aware_endpoint_ik=False, endpoint_orientation_tolerance_rad=None, attachment_layouts=None,
+                   acceleration_range_rad_s2=None, rating_reserve=0., motor_ratios=None, rotor_inertia_kg_m2=None, shaft_curve=None, shaft_braking_curve=None, braking_power_limit_w=None, travel_rad=None, tip_floor_height_m=None, stroke_envelope_links=None, attachment_boxes=None, size_floor_travel=False, floor_clearance_m=0., mount_lift_reach_m=None, forearm_length_changes_m=None, floor_aware_endpoint_ik=False, endpoint_orientation_tolerance_rad=None, attachment_layouts=None, attachment_layout_loads=None,
                    motor_rating_nm=None, motor_speed_check_rad_s=None, transmission=None, running_point=None, output_speed_rad_s=None, speed_range_rad_s=None, additional_poses=None, interior_samples=0, gravity_structure=False,
                    forearm_stress_limit_pa=None, tool_bending_limit_m=None, forearm_walls_m=None, forearm_wall_deviations_m=None, export_selected_directory=None, tcp_bending_limit=None, probe_length_limit=None):
     for label, limit in (("Forearm stress", forearm_stress_limit_pa), ("Tool bending", tool_bending_limit_m)):
@@ -925,6 +966,18 @@ def startup_torque(pose_rad, joint, acceleration_rad_s2, *, payload_kg=0., paylo
             if not isinstance(name,str) or not name.strip() or not isinstance(boxes,(list,tuple)) or not boxes:
                 raise ValueError("Each attachment layout requires a name and a nonempty box list")
             layout_boxes[name] = _attachment_geometry(boxes)
+    if attachment_layout_loads is not None:
+        if (not isinstance(attachment_layout_loads,dict) or not attachment_layout_loads or
+                not set(attachment_layout_loads)<=set(layout_boxes)):
+            raise ValueError("Provide explicit load records for known attachment layout names")
+        for load in attachment_layout_loads.values():
+            if not isinstance(load,dict) or set(load)!={"tool_mass_kg","tool_com_m","payload_kg","payload_com_m"}:
+                raise ValueError("Each layout load requires tool and payload masses and both local centers")
+            for mass,com in (("tool_mass_kg","tool_com_m"),("payload_kg","payload_com_m")):
+                center=np.asarray(load[com],dtype=float)
+                if (not isinstance(load[mass],(int,float)) or not math.isfinite(load[mass]) or load[mass]<0 or
+                        center.shape!=(3,) or not np.isfinite(center).all()):
+                    raise ValueError("Layout loads require finite nonnegative masses and three finite center coordinates")
     if endpoint_orientation_tolerance_rad is not None and (not floor_aware_endpoint_ik or
             not math.isfinite(endpoint_orientation_tolerance_rad) or not 0 <= endpoint_orientation_tolerance_rad <= math.pi):
         raise ValueError("Endpoint orientation tolerance requires floor-aware IK and a finite angle from zero through pi radians")
@@ -1195,6 +1248,10 @@ def startup_torque(pose_rad, joint, acceleration_rad_s2, *, payload_kg=0., paylo
                     study[name] = dict(boxes=dimensions,status=status,accepted_poses=accepted,
                                        excluded_poses=[k for k in ik["poses"] if k in excluded],
                                        unknown_poses=unknown,endpoint_ik=ik)
+                    if attachment_layout_loads is not None and name in attachment_layout_loads:
+                        holding = _layout_holding(design,ik,attachment_layout_loads[name],density,ratings,rating_reserve)
+                        study[name]["static_holding"] = holding
+                        study[name]["geometry_and_holding_verified"] = status=="feasible" and holding["all_starts_holding_verified"]
                 results["attachment_layout_study"] = study
             return results
         reach = report["mount_lift_endpoint_reach"]
@@ -1325,6 +1382,7 @@ if __name__ == "__main__":
     parser.add_argument("--mount-lift-reach-m",type=float,help="Recover original world endpoints with position-only IK after a vertical mount lift in metres")
     parser.add_argument("--size-floor-travel",action="store_true",help="Find the largest requested signed stroke prefix clearing the floor at all starts")
     parser.add_argument("--floor-clearance-m",type=float,default=0.,help="Extra clearance above the floor for stroke prefix sizing")
+    parser.add_argument("--attachment-layout-loads",help="JSON mapping from geometry layout name to explicit static tool and payload mass/center records")
     parser.add_argument("--attachment-layouts",help="JSON object mapping alternative layout names to complete tool-local box lists")
     parser.add_argument("--attachment-box",action="append",nargs=7,metavar=("NAME","CX","CY","CZ","SX","SY","SZ"),
                         help="Rigid tool-local box: name, center and full side lengths in metres; repeat per attachment")
@@ -1347,23 +1405,14 @@ if __name__ == "__main__":
     parser.add_argument("--compare-section", nargs=4, action="append", metavar=("LINK","HEIGHT_M","WIDTH_M","WALL_M"))
     args = parser.parse_args()
     try:
-        layouts = None
-        if args.attachment_layouts:
-            def unique_layouts(pairs):
-                layouts = dict(pairs)
-                if len(layouts) != len(pairs):
-                    raise ValueError("Duplicate attachment layout name")
-                return layouts
-            with open(args.attachment_layouts,encoding="utf-8") as stream:
-                layouts = json.load(stream,object_pairs_hook=unique_layouts)
-            if not isinstance(layouts,dict):
-                raise ValueError("Expected a JSON object mapping attachment layout names to box lists")
+        layouts = _load_json_mapping(args.attachment_layouts)
+        layout_loads = _load_json_mapping(args.attachment_layout_loads)
         print(json.dumps(startup_torque(args.pose_rad, args.joint, args.acceleration_rad_s2,
                          payload_kg=args.payload_kg, payload_com_m=args.payload_com_m, tool_mass_kg=args.tool_mass_kg, tool_com_m=args.tool_com_m, ratio=args.ratio,
                          additional_poses=load_waypoints(args.additional_poses) if args.additional_poses else None, interior_samples=args.interior_samples, gravity_structure=args.gravity_structure,
                          forearm_stress_limit_pa=args.forearm_stress_limit_pa, tool_bending_limit_m=args.tool_bending_limit_m, forearm_walls_m=args.forearm_walls_m, forearm_wall_deviations_m=args.forearm_wall_deviation_m, export_selected_directory=args.export_selected, tcp_bending_limit=args.tcp_bending_limit, probe_length_limit=args.probe_length_limit,
                          acceleration_range_rad_s2=args.size_acceleration_range, rating_reserve=args.rating_reserve,
-                         motor_ratios=args.motor_ratios, rotor_inertia_kg_m2=args.rotor_inertia_kg_m2, shaft_curve=args.shaft_curve_point, shaft_braking_curve=args.shaft_braking_curve_point, braking_power_limit_w=args.shaft_braking_power_limit_w, travel_rad=args.travel_rad, tip_floor_height_m=args.tip_floor_height_m, stroke_envelope_links=args.stroke_envelope_link, attachment_boxes=args.attachment_box, size_floor_travel=args.size_floor_travel, floor_clearance_m=args.floor_clearance_m, mount_lift_reach_m=args.mount_lift_reach_m, forearm_length_changes_m=args.forearm_length_changes_m, floor_aware_endpoint_ik=args.floor_aware_endpoint_ik, endpoint_orientation_tolerance_rad=args.endpoint_orientation_tolerance_rad, attachment_layouts=layouts,
+                         motor_ratios=args.motor_ratios, rotor_inertia_kg_m2=args.rotor_inertia_kg_m2, shaft_curve=args.shaft_curve_point, shaft_braking_curve=args.shaft_braking_curve_point, braking_power_limit_w=args.shaft_braking_power_limit_w, travel_rad=args.travel_rad, tip_floor_height_m=args.tip_floor_height_m, stroke_envelope_links=args.stroke_envelope_link, attachment_boxes=args.attachment_box, size_floor_travel=args.size_floor_travel, floor_clearance_m=args.floor_clearance_m, mount_lift_reach_m=args.mount_lift_reach_m, forearm_length_changes_m=args.forearm_length_changes_m, floor_aware_endpoint_ik=args.floor_aware_endpoint_ik, endpoint_orientation_tolerance_rad=args.endpoint_orientation_tolerance_rad, attachment_layouts=layouts, attachment_layout_loads=layout_loads,
                          motor_rating_nm=args.motor_rating_nm, motor_speed_check_rad_s=args.motor_speed_check_rad_s, transmission=args.startup_transmission, running_point=args.running_point, output_speed_rad_s=args.output_speed_rad_s, speed_range_rad_s=args.size_speed_range, limits_nm=args.limits_nm, section_overrides=_parse_sections(args.compare_section)),
                          indent=2, allow_nan=False))
     except (OSError, ValueError, OverflowError) as exc:

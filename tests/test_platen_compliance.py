@@ -204,3 +204,14 @@ def test_short_replay_checks_nominal_and_shifted_spring_travel():
     assert nominal["centers_by_angle"] == [[1], []]
     assert not nominal["missed_centers"]
     assert replay(profiles, axes, [90., 270.], .6)["missed_centers"] == [1]
+
+
+def test_common_plan_requires_the_same_angle_across_spring_settings():
+    from scripts.replay_platen_phases import common_plan
+
+    axes = np.array([[-.05, 0.], [0., 0.], [.05, 0.]])
+    profiles = [np.array([[r, 0.]]) for r in (0., .13, 0.)]
+    rows = [dict(center=1, full={"samples": 4}, majority_steps=[1])]
+    assert common_plan(profiles, axes, (.4,), rows) == [dict(degrees=90., centers=[1])]
+    with pytest.raises(ValueError, match="placement 1"):
+        common_plan(profiles, axes, (.4, .6), rows)

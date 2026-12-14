@@ -122,26 +122,27 @@ limits. Reducing available braking torque by 5% shifted the maximum to
 50:1 and narrowed the feasible set from seven ratios to three.
 [Model assumptions and sensitivity](docs/physical_ai/execution_log.md#elbow-braking-sensitivity).
 
-**Elbow stroke clearance.** A −0.35 rad stroke keeps the tool frame
-origin at least 1.54 mm above world Y = 0, yet a flange corner reaches
-23.40 mm below the plane. At −0.27 rad the four selected link boxes
-clear the plane by at least 1.60 mm across nine starting poses.
-Adding an illustrative tool and workpiece brings a workpiece corner
-30.60 mm below the plane. [Attachment sweep](docs/physical_ai/execution_log.md#attachment-clearance).
-[Geometry and assumptions](docs/physical_ai/execution_log.md#elbow-stroke-link-clearance).
-A 36 mm base lift clears the floor for unchanged commands, but puts one
-original endpoint 2.84 mm beyond the arm's maximum reach.
-[Mount height and task reach](docs/physical_ai/execution_log.md#mount-height-and-task-reach).
-Extending the forearm by 3 mm recovered all nine tool positions, but
-the computed poses still placed the attachments below the floor.
-[Length comparison](docs/physical_ai/execution_log.md#forearm-length-and-endpoint-clearance).
-With a 4 mm extension, solving for position and floor clearance together
-recovered all nine endpoints at 5 mm clearance. Tool orientation changed
-by up to 25.86°. Two returned poses met a 10° tolerance. At the other
-seven targets, even the highest attainable position of a limiting
-attachment corner falls short of the required clearance.
-[Corner bounds](docs/physical_ai/execution_log.md#attachment-orientation-bounds).
-[Endpoint checks](docs/physical_ai/execution_log.md#floor-constrained-endpoint-recovery).
+**Elbow stroke and grasp geometry.** In a nine-target study, the tool
+origin cleared a horizontal plane while a flange corner crossed it by
+23.40 mm during a −0.35 rad stroke. For a −0.27 rad stroke with the
+original attachments, a 36 mm base lift put one target 2.84 mm beyond
+reach. [Stroke clearance](docs/physical_ai/execution_log.md#elbow-stroke-link-clearance)
+and [mount height](docs/physical_ai/execution_log.md#mount-height-and-task-reach)
+explain the two constraints.
+
+A 4 mm forearm extension restored reach. With the original grip, only
+two recovered poses met both the 5 mm clearance and 10° orientation
+limits. An offset grip and a 32 mm square flange met both limits at all
+nine tool targets. The revised workpiece location changes the task.
+[Attachment bounds](docs/physical_ai/execution_log.md#attachment-orientation-bounds)
+and [offset grip geometry](core/assembly/README.md#offset-grip-and-reduced-flange)
+give the assumptions.
+
+**Static holding.** With a 20.6 kg payload and a 0.5 kg tool, the offset
+grip passed the specified joint ratings at all nine endpoints. The shoulder
+required a 142.69 N·m rating including reserve. The connecting motions,
+grip strength and mounting structure remain unverified.
+[Load inputs and independent calculation](docs/physical_ai/execution_log.md#offset-grip-holding-torque).
 
 [Project website](https://SeongminJaden.github.io/daedalus-engineering-ai/) · [한국어 소개](KR.md) · [Physical AI development plan](docs/physical_ai/README.md)
 

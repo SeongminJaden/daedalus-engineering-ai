@@ -6098,3 +6098,38 @@ limit and the 5 mm clearance requirement. The primary flange corner
 has the smallest clearance, 6.734 mm. The result covers endpoint
 geometry only. The new flange section, fastening interface, load path,
 workpiece targets and connecting trajectories require separate checks.
+
+#### Calculate holding torque with the proposed grip's mass centers
+
+For the nine-start 36 mm lift, +4 mm forearm, 5 mm clearance and 10°
+endpoint study, specify the offset layout, its separate load record and
+the modified stock using the following options.
+
+```sh
+--attachment-layouts projects/manipulator/offset_grip.json \
+--attachment-layout-loads projects/manipulator/offset_grip_loads.json \
+--compare-section forearm .076 .043 .0036 --compare-section tool_flange .032 .032 .004
+```
+
+The `offset_grip` load record specifies 0.5 kg at tool-local (25,11,0) mm
+and 20.6 kg at (10,61,0) mm. Every recovered endpoint uses its own joint
+angles and the actual selected length, section masses and gravity
+moments. No box dimensions are used to infer mass or center of mass.
+The additional joint holding ratings include the specified 1/11 reserve.
+
+| Joint | Governing start | Signed holding torque | Required output rating | Supplied rating |
+| --- | --- | ---: | ---: | ---: |
+| Base yaw | All | 0 N·m | 0 N·m | 10 N·m |
+| Shoulder | Extended | +129.719965 N·m | 142.691961 N·m | 190 N·m |
+| Elbow | Extended | +88.311163 N·m | 97.142279 N·m | 135 N·m |
+| Wrist roll | Primary | −6.028796 N·m | 6.631675 N·m | 15 N·m |
+| Wrist pitch | Extended | +37.637209 N·m | 41.400930 N·m | 69 N·m |
+| Tool roll | Primary | −5.165642 N·m | 5.682206 N·m | 15 N·m |
+
+All nine endpoints pass geometry and static holding. Read the length
+candidate's `endpoint_reach.attachment_layout_study.offset_grip.static_holding`.
+Lowering only the shoulder rating to 140 N·m retains the geometry
+witnesses and fails holding. A missing recovered pose is marked skipped
+and prevents an all-start holding verdict. Each load record covers the
+named layout only. Acceleration loads, grip contact forces, bending and
+the intervening paths require their own analysis.

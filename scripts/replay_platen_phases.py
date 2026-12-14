@@ -22,18 +22,37 @@ def replay(profiles, axes, angles, travel_mm):
                 missed_centers=[i for i, steps in enumerate(hits, 1) if not steps])
 
 
+def common_plan(profiles, axes, travels, nominal_rows):
+    """Require a single witness angle per center across the specified spring cases."""
+    rows = []
+    for row in nominal_rows:
+        i = row["center"]
+        n = row["full"]["samples"]
+        steps = np.asarray(row["majority_steps"], dtype=int)
+        centers = (axes[i-1:i+2]-axes[i])*1000
+        for travel in travels:
+            if not len(steps):
+                break
+            shares = at_angles(profiles[i-1:i+2], centers, travel, steps * (360./n))
+            steps = steps[shares[:, 1] > .5]
+        rows.append(dict(row, majority_steps=steps.tolist()))
+    return select(rows)
+
+
 def measure(directory, data):
     record = json.loads((data / "workcell-web-400-platen-phase.json").read_text())
     plan = select(record["all_triplets"]["decoded"])
     angles = [p["degrees"] for p in plan]
     axes = np.array(json.loads((data / "workcell-web-400-roller-width.json").read_text())["axes_xy_m"])
     result = dict(job=record["job"], degrees=angles, width_m=record["width_m"])
+    by_asset = {}
     for key, name in (("source", "workcell.glb"), ("decoded", "decoded.glb")):
         path = directory / name
         digest = hashlib.sha256(path.read_bytes()).hexdigest()
         if digest != record[key]["sha256"]:
             raise ValueError(f"Digest mismatch for {name}")
         profiles = list(roller_profiles(path, axes, record["width_m"]))
+        by_asset[key] = profiles
         cases = [replay(profiles, axes, angles, d) for d in (.4, .5, .6)]
         if key == "decoded" and cases[1]["centers_by_angle"] != [p["centers"] for p in plan]:
             raise ValueError("Nominal replay differs from the archived angle selection")
@@ -48,6 +67,10 @@ def measure(directory, data):
                 shares = at_angles(profiles[i-1:i+2], centers, case["full_load_travel_mm"], grid)
                 hits[str(i)] = grid[shares[:, 1] > .5].tolist()
             case["rescan_majority_degrees"] = hits
+            result["common_plan"] = common_plan(profiles, axes, (.4, .6), record["all_triplets"]["decoded"])
+    common = [item["degrees"] for item in result["common_plan"]]
+    for key, profiles in by_asset.items():
+        result[key]["common_replay"] = [replay(profiles, axes, common, d) for d in (.4, .5, .6)]
     return result
 
 
