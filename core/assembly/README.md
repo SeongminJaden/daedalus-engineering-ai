@@ -5825,3 +5825,29 @@ forward kinematics at both endpoints and any interior minimum. Strokes
 outside joint travel are marked unevaluated. The threshold applies only
 to this point. Attached tools, workpieces, link solids, deformation and
 obstacle geometry need separate clearance checks.
+
+#### Sweep the stock envelope against the floor
+
+On the preceding nine-pose run set `--travel-rad -.35 --tip-floor-height-m 0`
+and add `--stroke-envelope-link forearm`. The minimum tool-origin height
+over the nine strokes is +1.539480 mm. The baseline 70 × 50 mm forearm
+reaches +60.385556 mm. The taller 76 × 43 mm forearm reaches +57.567438 mm
+at full extension followed by −0.35 rad of elbow rotation. A governing
+candidate corner in link-local coordinates is (165.461538, −38, −21.5) mm.
+
+Now also append `--stroke-envelope-link wrist_roll_body --stroke-envelope-link wrist_pitch_body --stroke-envelope-link tool_flange`.
+The distal tool flange reaches **−23.402386 mm** from
+the primary start at elbow angle −1.35 rad. Its local corner is
+(80.5, −20, +20) mm. The rigid flange envelope intersects the horizontal
+floor even though the tool origin clears it.
+
+Read `baseline.link_envelope_height_check` and
+`candidate.link_envelope_height_check`. Link-local box dimensions follow
+the exported collision geometry. X spans zero through link length, Y
+spans ±half the section height and Z spans ±half the section width.
+A plane attains its minimum over a box at a vertex. Each moving vertex
+follows a circular arc, so the calculation checks both endpoints and
+the interior height minimum. Upstream links stay fixed. The output
+covers only the named rigid outer envelopes. The stock walls, attached
+workpiece and tool, fasteners, elastic deformation and other obstacles
+do not receive separate contact checks.

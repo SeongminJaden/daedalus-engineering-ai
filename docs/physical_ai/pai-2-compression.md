@@ -461,6 +461,13 @@ the definition of support. They represent no measured sensor limit.
 | 3% | 1,001 | 182 | −1.02 to +0.79 |
 | 4% | 1,001 | 0 | None |
 
+![The weakest roller carries more than 2 percent of the load at all source placements and at 390 of 1,001 WEB placements](workcell-web-400-roller-load.png)
+
+The panels use different vertical scales to show where the WEB curve
+crosses the dashed 2% line. Rebuild from the archived crown points with
+`uv run --no-project --with matplotlib==3.10.8 --with scipy --with trimesh python -m scripts.plot_roller_load_share`.
+
+
 ```python
 import json
 from pathlib import Path

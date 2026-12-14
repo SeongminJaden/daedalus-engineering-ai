@@ -8802,3 +8802,29 @@ requiring each roller to carry more than 2% of the load reduced the
 WEB count from 802 to 390 placements. All 1,001 source placements
 passed. This threshold is illustrative. The WEB dashboard showed
 13 New reports without replies and 43 credits. No new job was submitted.
+
+### Elbow stroke link clearance
+
+On 2026-12-14 we checked the outer rectangular stock of the forearm,
+wrist roll body, wrist pitch body and tool flange against world Y = 0.
+The candidate forearm measures 76 × 43 mm with a 3.6 mm wall. The
+flange corner at local (80.5, −20, +20) mm governs the following cases.
+
+| Elbow travel (rad) | Starts clearing the plane | Minimum clearance (mm) |
+| ---: | ---: | ---: |
+| −0.35 | 0/9 | −23.402 |
+| −0.28 | 8/9 | −1.615 |
+| −0.27 | 9/9 | +1.598 |
+| −0.25 | 9/9 | +8.095 |
+
+The tool origin alone cleared the plane at −0.35 rad. We independently
+projected each box's half extents onto world Y at the reported minimum
+and reproduced all 36 heights within 1e-10 m. Solving the projected
+height equation from the primary start gave contact at −0.274964 rad.
+This rigid stock calculation excludes attachments, manufacturing
+variation, deflection, inter-link contacts and controller error.
+
+The [roller load plot](workcell-web-400-roller-load.png) compares the
+weakest support across 1,001 offsets in the archived job 400 spring
+model. The refreshed WEB dashboard showed 13 New reports without
+replies and 43 credits. No new job was submitted.

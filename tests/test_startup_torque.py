@@ -1175,3 +1175,50 @@ def test_tool_height_invariant_under_world_vertical_yaw_and_forward_reverse_repl
     fwd=stroke(2,q,1.5)
     assert rev["joint_angle_at_minimum_rad"] == pytest.approx(fwd["joint_angle_at_minimum_rad"])
     assert rev["minimum_height_m"] == pytest.approx(fwd["minimum_height_m"])
+
+
+def test_stock_floor_sweeps_exported_box_dimensions_and_stationary_parent():
+    from itertools import product
+    from xml.etree import ElementTree as ET
+    import numpy as np
+    from core.assembly import forward_kinematics, transform_point
+    from core.assembly.urdf import assembly_to_urdf
+    from projects.manipulator.arm import starting_sections
+    from projects.manipulator.startup_torque import _joint_travel_check, _stroke_envelope_height
+    arm=build_arm(starting_sections() | {"forearm":Section(.076,.043,.0036)})
+    poses={"extended":[0]*6}
+    travel=_joint_travel_check(arm.actuated_joints()[2],2,poses,-1.5)
+    check=_stroke_envelope_height(arm,2,poses,travel,["forearm"],0.)
+    w=check["lowest_valid_stroke"]
+    assert w["minimum_height_m"] == pytest.approx(-.0197690216443)
+    assert w["joint_angle_at_minimum_rad"] == pytest.approx(-1.34505028868)
+    box=ET.fromstring(assembly_to_urdf(arm,2670.,envelopes=True)).find("./link[@name='forearm']/collision")
+    size=np.fromstring(box.find("geometry/box").get("size"),sep=" ")
+    center=np.fromstring(box.find("origin").get("xyz"),sep=" ")
+    vertices=[center+np.asarray(signs)*size/2 for signs in product((-1,1),repeat=3)]
+    grid=[]
+    for angle in np.linspace(0,-1.5,301):
+        frame=forward_kinematics(arm,[0,0,angle,0,0,0]).link_transforms["forearm"]
+        grid.append(min(transform_point(frame,v)[1] for v in vertices))
+    assert min(grid) == pytest.approx(w["minimum_height_m"],abs=1e-6)
+    upstream=_stroke_envelope_height(arm,2,poses,travel,["upper_arm"],None)["lowest_valid_stroke"]
+    assert upstream["travel_at_minimum_rad"] == 0.
+
+
+def test_short_stroke_tip_clears_while_distal_flange_fails():
+    kwargs=dict(payload_kg=20.6,payload_com_m=(.08,.04,.02),tool_mass_kg=.5,tool_com_m=(.051,0,0),
+        section_overrides={"forearm":Section(.076,.043,.0036)},acceleration_range_rad_s2=(-4,4),speed_range_rad_s=(-2,1),
+        rating_reserve=1/11,limits_nm=[10,190,135,15,69,15],additional_poses={"extended":[0]*6,"folded":[0,.7,-1.4,0,.7,0]},
+        interior_samples=3,motor_ratios=[49],rotor_inertia_kg_m2=.0005,transmission=(.9,.8,.85),
+        braking_power_limit_w=205.5,travel_rad=-.35,tip_floor_height_m=0.)
+    def study(links):
+        return startup_torque([0,.5,-1,.2,.5,.3],"j3_elbow",4.,stroke_envelope_links=links,**kwargs)
+    forearm=study(["forearm"])
+    for key,height in (("baseline",.06038555629),("candidate",.05756743816)):
+        assert forearm[key]["link_envelope_height_check"]["lowest_valid_stroke"]["minimum_height_m"] == pytest.approx(height)
+    distal=study(["forearm","wrist_roll_body","wrist_pitch_body","tool_flange"])
+    assert distal["tool_tip_height_check"]["all_strokes_pass"]
+    report=distal["candidate"]["link_envelope_height_check"]
+    w=report["lowest_valid_stroke"]
+    assert not report["all_strokes_pass"] and (w["pose"],w["link"]) == ("primary","tool_flange")
+    assert w["minimum_height_m"] == pytest.approx(-.0234023859226)
