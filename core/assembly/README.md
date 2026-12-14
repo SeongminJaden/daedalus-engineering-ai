@@ -7511,3 +7511,35 @@ the reduced section reaches 370.219 µm at the working point and
 exceeds the limit by 0.219 µm. The 86 mm profile remains outside the
 installation envelope, and the 82 mm profile still fails bending.
 This three-profile catalog therefore returns `no_match`.
+
+#### Screen independent outside-dimension losses
+
+In the same offset-grip catalog run, use both options below.
+
+```sh
+--layout-stock-undersize-m .0002 .0002 --layout-stock-undersize-corners
+```
+
+For the 76 × 43 mm profile this checks four outside dimensions, in mm:
+76 × 43, 75.8 × 43, 76 × 42.8 and 75.8 × 42.8. Each geometry uses
+the same wall gauges, loads, endpoint recovery and startup criteria.
+Selection requires every case to pass. The nominal stock identity,
+mass ranking and installation-envelope calculation stay tied to the
+catalog drawing. The calculation samples four corners of the dimension
+tolerance rectangle. It does not establish extrema in the interior.
+
+In the JSON, `undersize_corners` records each reduced section's checks
+and `governing_dimension_cases` identifies the least signed stress and
+bending headroom among all four sections, including the pose and wall
+at that limit. A missing result is listed under `unassessed_cases`.
+The candidate CSV reports the governing outside dimensions, case and
+signed margin for each measure. Inter-pose clearance uses the nominal
+outside dimensions.
+
+With the +4 mm forearm extension and 7.2 mm nominal wall, the peak
+working-point displacements are 369.180 µm at nominal dimensions,
+369.878 µm for height loss alone, 369.518 µm for width loss alone
+and 370.219 µm for both losses. Either single loss passes 370 µm.
+Together the losses exhaust the bending allowance at extension with
+a 7.0 mm wall. The root stress there is 4.688 MPa, leaving 2.312 MPa
+under the 7 MPa ceiling. The catalog returns `no_match`.

@@ -1831,7 +1831,7 @@ def test_startup_working_point_bending_gravity_and_eccentric_point_inertia():
     assert displacement(q,4.,load)-displacement(q,4.,unloaded)==pytest.approx(expected,abs=1e-15)
 
 
-def test_startup_outer_profile_comparison_reruns_actual_forearm_floor_geometry():
+def test_startup_outer_profile_comparison_reruns_actual_forearm_floor_geometry(monkeypatch):
     from projects.manipulator.startup_torque import compare_startup_profiles
     kwargs=dict(attachment_layouts={"probe":[["point",0,0,0,.001,.001,.001]]},
                 attachment_layout_loads={"probe":dict(tool_mass_kg=0.,tool_com_m=[0]*3,payload_kg=1.,payload_com_m=[0]*3)},
@@ -1873,6 +1873,36 @@ def test_startup_outer_profile_comparison_reruns_actual_forearm_floor_geometry()
     for k in ("governing_startup_forearm_root_stress","governing_startup_tcp_bending","governing_startup_joint","nominal_forearm_mass_kg","passes"):
         assert actual[k]==standalone[k]
     assert actual["nominal_forearm_mass_kg"]<light["nominal_forearm_mass_kg"] and reduced_row["stock_envelope"]["outer_height_headroom_m"]==0.
+    assert "undersize_corners" not in reduced_row
+    expanded=compare_startup_profiles([0.]*6,"j3_elbow",1.,layout_profiles_m=options[:1],
+        layout_stock_undersize_m=(.001,.001),layout_stock_undersize_corners=True,**kwargs)["comparisons"][0]
+    r=expanded["candidates"][0]
+    corners=r["undersize_corners"]
+    assert corners["both"]==actual and expanded["selected"] is not None
+    assert [(corners[k]["outer_height_m"],corners[k]["outer_width_m"]) for k in ("height_only","width_only")]==[(.075,.043),(.076,.042)]
+    for metric,field,key in (("bending","governing_startup_tcp_bending","headroom_m"),("stress","governing_startup_forearm_root_stress","headroom_pa")):
+        result=r["governing_dimension_cases"][metric]
+        independently_min=min(x[field][key] for x in [light,*corners.values()])
+        assert result[key]==independently_min and result["unassessed_cases"]==[]
+    from projects.manipulator.selection_csv import _candidate_rows
+    csv_row=next(_candidate_rows(expanded))
+    assert csv_row["dimension_stress_case"]==r["governing_dimension_cases"]["stress"]["case"]
+    with pytest.raises(ValueError,match="require outer dimension losses"):
+        compare_startup_profiles([0.]*6,"j3_elbow",1.,layout_profiles_m=options[:1],layout_stock_undersize_corners=True,**kwargs)
+    import importlib
+    module=importlib.import_module("projects.manipulator.startup_torque")
+    def isolated_failure(pose,joint,acceleration,options,height,width,walls,losses,nominal):
+        label="height_only" if losses[1]==0 else "width_only" if losses[0]==0 else "both"
+        evidence=dict(corners[label])
+        if label=="width_only":
+            evidence.update(passes=False,rejection_reasons=[dict(check="startup_joint_output")])
+        return evidence["outer_height_m"],evidence["outer_width_m"],{(0.,"probe",.004):evidence},{}
+    with monkeypatch.context() as patch:
+        patch.setattr(module,"_undersize_reaches",isolated_failure)
+        rejected=compare_startup_profiles([0.]*6,"j3_elbow",1.,layout_profiles_m=options[:1],
+            layout_stock_undersize_m=(.001,.001),layout_stock_undersize_corners=True,**kwargs)["comparisons"][0]
+    assert rejected["selected"] is None
+    assert rejected["candidates"][0]["rejection_reasons"][-1]["dimension_case"]=="width_only"
     broken=compare_startup_profiles([0.]*6,"j3_elbow",1.,layout_profiles_m=options[:1],
         layout_stock_undersize_m=(.075,.042),**kwargs)["comparisons"][0]
     assert broken["selected"] is None

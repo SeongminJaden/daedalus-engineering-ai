@@ -1975,6 +1975,37 @@ Run `python -m scripts.check_triplet_crowns` for the
 [contact coordinates, pitch, gaps and load shares](workcell-web-400-triplet-crowns.json).
 The two solvers share the same archived hulls and vertical spring model.
 
+#### Separating contact height from lateral position
+
+At each angle, we translated each WEB roller profile independently
+until its active vertex matched the source contact along one axis,
+both axes or neither. The vertical translations change the effective
+support heights. Horizontal translations change the moment arms.
+We recomputed equilibrium on the full profiles after each translation.
+These are local controls computed separately at each angle. A single
+rigid correction for the conveyor would require a different test.
+
+| Contact coordinates retained from WEB | Middle share at 175.46° | Above half on 51 commands | Falling transition |
+| --- | ---: | ---: | ---: |
+| Both | 50.00084% | 47 | 175.46076° |
+| Height only | 49.99600% | 46 | 175.45637° |
+| Lateral position only | 33.34200% | 0 | None |
+| Neither | 33.33336% | 0 | None |
+
+Contact height accounts for most of the increase in the middle share.
+Restoring the source moment arms moved the transition by about 0.0044°,
+enough to reverse one decision at 0.01° spacing. The share at that
+command changed by only 0.00484 percentage points. The threshold is
+a diagnostic choice and the model gives no physical overload rating.
+
+Run `python -m scripts.isolate_triplet_coordinates` for the
+[paired controls and single disagreement](workcell-web-400-triplet-coordinates.json).
+The direct and iterative solutions agreed within 10⁻¹⁰ in load fraction.
+All sampled controls kept the WEB contact indices. Matching both axes
+recovered the source share. A separate calculation using moment balance
+and collinearity of the compressed crowns reproduced the 16 shares at
+the two endpoints and both bounds of the original transition.
+
 #### Which roller profiles reproduce the high central load?
 
 We evaluated all eight combinations of source and WEB roller profiles

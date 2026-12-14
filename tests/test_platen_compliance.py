@@ -1009,3 +1009,20 @@ def test_three_vertex_solution_can_change_the_highest_vertex_under_pitch():
     result = solve(lanes, [1., 1.1, .95], 1.4)
     assert result["indices"] == [1, 1, 1]
     assert result["shares"] == pytest.approx(reactions(lanes, 1.4, stiffness_ratios=[1., 1.1, .95])["shares"])
+
+
+def test_coordinate_control_translates_each_profile_without_reshaping_it():
+    from scripts.isolate_triplet_coordinates import align
+
+    lanes = [np.array([[1., 2.], [4., -1.]]), np.array([[7., 8.], [9., 3.]])]
+    active = [lane[0] for lane in lanes]
+    target = [[5., 10.], [3., 4.]]
+    lateral = align(lanes, active, target, (0, 1))
+    height = align(lanes, active, target, (1, 0))
+    for i, lane in enumerate(lanes):
+        assert np.array_equal(lateral[i][0], [active[i][0], target[i][1]])
+        assert np.array_equal(height[i][0], [target[i][0], active[i][1]])
+        for output in (lateral[i], height[i]):
+            assert np.array_equal(np.diff(output, axis=0), np.diff(lane, axis=0))
+    with pytest.raises(ValueError):
+        align(lanes[:1], active, target, (1, 1))

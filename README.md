@@ -321,6 +321,8 @@ to see why the lightest passing section changes from 509 g to 577 g.
 to compare four wall thicknesses at a reduced width.
 [Check both outer dimensions at their lower limits](docs/physical_ai/execution_log.md#forearm-selection-at-reduced-outside-dimensions)
 to see when the selected wall changes from 5.8 to 6.0 mm.
+[Separate height and width losses](docs/physical_ai/execution_log.md#independent-forearm-dimension-checks)
+to identify the limiting dimension for startup bending.
 [Translation and rotation trade-off](docs/physical_ai/execution_log.md#sizing-grasp-rotation).
 
 [Project website](https://SeongminJaden.github.io/daedalus-engineering-ai/) · [한국어 소개](KR.md) · [Physical AI development plan](docs/physical_ai/README.md)
@@ -751,6 +753,7 @@ Each row describes a task check on a synthetic source asset and its downloaded G
 | [Roller phase sensitivity · 400](docs/physical_ai/pai-2-compression.md#phase-sensitivity-of-the-22-triplets) | At center 3 and 174.5° the complete WEB triplet retained a middle majority across all 26 offsets on the 0.5° grid. Only 1 of 22 settings did so. |
 | [Individual support stiffness · 400](docs/physical_ai/pai-2-compression.md#center-3-load-transition-under-individual-stiffness-changes) | Lowering middle stiffness by 1% moved the WEB half-load crossing from 175.461° to 175.157°. No source command crossed half in the sampled window. |
 | [Contact vertices · 400](docs/physical_ai/pai-2-compression.md#independent-crown-contact-calculation) | The same three WEB vertices carried the load while relative crown height fell by 10.52 µm. A second solver reproduced all six transition brackets. |
+| [Crown height and moment arm · 400](docs/physical_ai/pai-2-compression.md#separating-contact-height-from-lateral-position) | WEB contact heights alone reproduced 46 of 47 majority decisions. Lateral changes alone reproduced none. |
 | [Transfer to WEB geometry · 400](docs/physical_ai/pai-2-compression.md#do-the-ranking-changes-transfer-to-the-web-profile) | The WEB profile gave the higher peak and wider interval in the same window at all five tested biases. The different rankings at 3% appeared after offline center and scale correction. |
 | [Peak versus interval width · 400](docs/physical_ai/pai-2-compression.md#peak-share-and-interval-width-switch-at-different-biases) | For the registered profile at 3% outer support bias, the 247.5° window had the higher peak share while the 292.5° window covered more angles above half load. |
 | [Unequal outer supports · 400](docs/physical_ai/pai-2-compression.md#exchanging-stiffness-between-the-outer-supports) | Exchanging the stiffer outer support at 5% bias reversed which of two angular windows had the wider majority-load interval on the registered middle profile. |

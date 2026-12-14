@@ -10565,3 +10565,33 @@ grid. To test the geometric explanation, isolate vertical height errors
 from lateral contact shifts before extending the angle range. The WEB
 guide and dashboard were checked. All 13 issues remained New without
 replies. No jobs or reports were submitted and 43 credits remained.
+
+### Independent forearm dimension checks
+
+Add `--layout-stock-undersize-corners` to the preceding 0.8 mm reduction
+study. Export [candidate margins](offset-grip-corners.csv) and read
+`undersize_corners` in the JSON for each separate dimension change.
+The table reports remaining startup TCP bending allowance in µm at
++4 mm length. Negative entries exceed the 370 µm limit.
+
+| Wall (mm) | Nominal | Height reduced | Width reduced | Both reduced |
+| ---: | ---: | ---: | ---: | ---: |
+| 5.6 | −0.121 | −2.750 | −1.437 | −4.106 |
+| 5.8 | +2.598 | +0.034 | +1.313 | −1.290 |
+| 6.0 | +5.117 | +2.613 | +3.861 | +1.319 |
+| 6.2 | +7.455 | +5.008 | +6.226 | +3.741 |
+
+For the 5.8 mm wall each individual reduction passes, but the combination
+fails. The selected 6.0 mm wall loses 2.50 µm of margin from height alone
+and 1.26 µm from width alone. Both reductions together governed stress and
+bending in all eight candidate rows. Direct entries of 80.7 × 42.5 and
+81.5 × 41.7 mm reproduced the single-axis results. These checks sample
+four geometries. Intermediate sizes and reduced-section motion paths
+remain unqualified.
+
+WEB job 400 [contact coordinate controls](pai-2-compression.md#separating-contact-height-from-lateral-position)
+isolated one threshold reversal at 175.46°. Before suggesting a correction,
+compare a fixed height adjustment against the angle-specific controls.
+The WEB guide and dashboard were checked. All 13 reports remained New
+without replies. No new uploads or issues were submitted. Balance remained
+43 credits.
