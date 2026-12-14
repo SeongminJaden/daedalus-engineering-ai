@@ -549,6 +549,26 @@ shared placement indices under `common_plan` and the per-setting results
 under `common_replay`. Coverage applies to these sampled settings and
 this archived export. Recheck the full grid after a service change.
 
+#### Sensitivity to a shared angular offset
+
+We replayed the four selected angles with the same −0.5° or +0.5°
+offset applied to all four. A placement counts if any shifted angle
+puts more than half the modeled load on the center roller.
+
+| W/k | WEB at −0.5° | WEB at nominal angles | WEB at +0.5° |
+| ---: | ---: | ---: | ---: |
+| 0.4 mm | 22/22 | 22/22 | 22/22 |
+| 0.5 mm | 22/22 | 22/22 | 22/22 |
+| 0.6 mm | 20/22 | 22/22 | 21/22 |
+
+The source count remained zero throughout. At 0.6 mm the negative
+offset missed centers 9 and 15 and the positive offset missed center
+10. Preserve the original angular reference in a retest and rescan
+the full grid before interpreting a missed placement as recovery.
+These two perturbations do not bound all possible phase errors.
+The preceding command writes the [offset results](workcell-web-400-short-replay.json)
+under `phase_offset_check`.
+
 #### Which roller profiles reproduce the high central load?
 
 We evaluated all eight combinations of source and WEB roller profiles

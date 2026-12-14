@@ -9062,3 +9062,32 @@ The [four-angle replay](pai-2-compression.md#a-common-four-angle-test-across-thr
 reproduced a center majority in all 22 WEB placements across the three
 spring settings. The refreshed dashboard showed 13 New reports without
 replies and 43 credits. No new job was submitted.
+
+### Offset grip wall thickness
+
+On 2026-12-14 we repeated the offset grip holding study with
+`--forearm-stress-limit-pa 7000000 --tool-bending-limit-m .00037 --tcp-bending-limit .1 0 0 .00037`.
+Only the wall in `--compare-section forearm .076 .043 .0036` varied.
+Each row reports the largest magnitude over nine recovered endpoints.
+The last column evaluates a rigid point 100 mm along tool-local X.
+
+| Wall (mm) | Root normal stress (MPa) | Tool origin (µm) | Working point (µm) |
+| ---: | ---: | ---: | ---: |
+| 3.6 | 5.6566 | 258.64 | 319.09 |
+| 3.2 | 6.2448 | 268.44 | 331.85 |
+| 3.0 | 6.5987 | 274.35 | 339.54 |
+| 2.8 | 7.0038 | 281.12 | 348.35 |
+| 2.5 | 7.7344 | 293.34 | 364.25 |
+| 2.0 | 9.4438 | 322.00 | 401.52 |
+
+At 3.6 mm a separate three-point Gauss integration of the upper arm
+and forearm curvatures reproduced both displacements within 1e-12 m
+at all nine poses. The 3.0 mm wall saves 57.44 g of modeled tube mass
+at 169.462 mm length and 2,670 kg/m³ relative to 3.6 mm. The 2.8 mm
+case exceeded the illustrative stress limit by only 3.8 kPa. Actual
+wall variation, joint compliance and dynamic loads remain unverified.
+
+The [WEB angular offset check](pai-2-compression.md#sensitivity-to-a-shared-angular-offset)
+missed one or two placements at 0.6 mm full-load spring travel. The
+dashboard showed 13 New reports without replies and 43 credits.
+No job was submitted.

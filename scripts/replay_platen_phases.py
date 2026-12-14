@@ -39,6 +39,18 @@ def common_plan(profiles, axes, travels, nominal_rows):
     return select(rows)
 
 
+def phase_offset_check(profiles, axes, angles, travels, offsets):
+    """Keep all selected angles fixed and apply one common phase error."""
+    rows = []
+    for travel in travels:
+        for offset in offsets:
+            case = replay(profiles, axes, np.asarray(angles)+offset, travel)
+            rows.append(dict(full_load_travel_mm=travel, offset_deg=offset,
+                             missed_centers=case["missed_centers"],
+                             weakest_peak_share=min(case["peak_center_shares"])))
+    return rows
+
+
 def measure(directory, data):
     record = json.loads((data / "workcell-web-400-platen-phase.json").read_text())
     plan = select(record["all_triplets"]["decoded"])
@@ -71,6 +83,8 @@ def measure(directory, data):
     common = [item["degrees"] for item in result["common_plan"]]
     for key, profiles in by_asset.items():
         result[key]["common_replay"] = [replay(profiles, axes, common, d) for d in (.4, .5, .6)]
+        result[key]["phase_offset_check"] = phase_offset_check(
+            profiles, axes, common, (.4, .5, .6), (-.5, .5))
     return result
 
 

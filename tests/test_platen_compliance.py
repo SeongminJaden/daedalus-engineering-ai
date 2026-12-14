@@ -215,3 +215,13 @@ def test_common_plan_requires_the_same_angle_across_spring_settings():
     assert common_plan(profiles, axes, (.4,), rows) == [dict(degrees=90., centers=[1])]
     with pytest.raises(ValueError, match="placement 1"):
         common_plan(profiles, axes, (.4, .6), rows)
+
+
+def test_half_degree_offset_moves_a_marginal_replay_below_half_load():
+    from scripts.replay_platen_phases import phase_offset_check
+
+    axes = np.array([[-.05, 0.], [0., 0.], [.05, 0.]])
+    profiles = [np.array([[r, 0.]]) for r in (0., .25, 0.)]
+    cases = phase_offset_check(profiles, axes, [30.], [.5], [-.5, .5])
+    assert cases[0]["missed_centers"] == [1]
+    assert cases[1]["missed_centers"] == []

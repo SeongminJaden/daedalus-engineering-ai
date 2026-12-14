@@ -6133,3 +6133,31 @@ witnesses and fails holding. A missing recovered pose is marked skipped
 and prevents an all-start holding verdict. Each load record covers the
 named layout only. Acceleration loads, grip contact forces, bending and
 the intervening paths require their own analysis.
+
+#### Check gravity stress and bending at recovered grip endpoints
+
+On the preceding explicit-load `offset_grip` run append
+`--forearm-stress-limit-pa 7000000 --tool-bending-limit-m .00037 --tcp-bending-limit .1 0 0 .00037`.
+These checks use the actual 76 × 43 × 3.6 mm forearm extended by 4 mm,
+the 32 × 32 × 4 mm flange, each recovered joint configuration and the
+layout's separate 0.5 kg tool and 20.6 kg payload centers. The mounting
+translation does not change the gravity forces at a fixed configuration.
+
+| Model quantity | Maximum | Specified limit | Headroom |
+| --- | ---: | ---: | ---: |
+| Forearm root normal stress | +5.656571 MPa | 7 MPa | 1.343429 MPa |
+| Tool-origin transverse bending displacement | 258.638188 µm | 370 µm | 111.361812 µm |
+| Tool-local (100,0,0) mm point displacement | 319.093098 µm | 370 µm | 50.906902 µm |
+
+The extended endpoint governs all three quantities. Its forearm root
+peak is tensile at the +Y, −Z corner. All nine starts meet the specified
+limits. Tightening just the working-point limit to 300 µm causes a
+structural failure while geometry and holding torque still pass.
+
+Read `static_structure.poses` and `static_structure.worst` on the
+layout candidate. With `--gravity-structure` alone the report gives
+stress and displacement without an allowable-based verdict. The beam
+model includes distributed tube weight, distal loads and rotation of the
+rigidly mounted working point. It evaluates gravity-induced bending at
+the recovered endpoints. Dynamic stress, joint flexibility and elastic
+clearance along the approach require separate analyses.

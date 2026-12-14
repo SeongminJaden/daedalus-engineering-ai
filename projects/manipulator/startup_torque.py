@@ -568,6 +568,36 @@ def _mount_lift_reach(arm, axis, poses, travel_check, lift, original_targets=Non
                 largest_residual_pose=worst,largest_residual_m=evaluated[worst]["residual_m"] if worst is not None else None)
 
 
+def _layout_structure(arm, ik, load, material, stress_limit, bending_limit, tcp):
+    poses, skipped, worst = {}, [], {}
+    has_limits = any(v is not None for v in (stress_limit,bending_limit,tcp))
+    for name,row in ik["poses"].items():
+        if row["status"] != "recovered":
+            skipped.append(name)
+            continue
+        response = beam_response(arm,{name:row["solution_angles_rad"]},material,load["payload_kg"],load["tool_mass_kg"],
+                                 load["tool_com_m"],payload_com_m=load["payload_com_m"],root_corners=True)
+        corners = response["root_corner_stresses_pa"][name]["forearm"]
+        corner = max(corners,key=lambda key:abs(corners[key]))
+        stress = dict(peak_pa=abs(corners[corner]),signed_pa=corners[corner],corner=corner)
+        if stress_limit is not None:
+            stress.update(forearm_stress_check(response,stress_limit))
+        bending = response["tool_bending"]
+        tip = dict(peak_m=bending["peak_m"],displacement_tool_m=bending["poses"][name]["displacement_tool_m"])
+        if bending_limit is not None:
+            tip.update(limit_m=bending_limit,headroom_m=bending_limit-tip["peak_m"],passes=tip["peak_m"]<=bending_limit)
+        measures = dict(forearm_root_normal_stress=stress,tool_origin_bending=tip)
+        if tcp is not None:
+            measures["tcp_bending"] = _tcp_bending_check(bending["poses"],tcp[:3],float(tcp[3]))
+        for key,value in measures.items():
+            units = "peak_pa" if key=="forearm_root_normal_stress" else "peak_m"
+            if key not in worst or value[units] > worst[key][units]:
+                worst[key] = dict(value,pose=name)
+        poses[name] = dict(measures,passes=all(v.get("passes",True) for v in measures.values()) if has_limits else None)
+    return dict(load=load,poses=poses,skipped_poses=skipped,worst=worst,
+                all_starts_structurally_verified=(not skipped and all(p["passes"] for p in poses.values())) if has_limits else None)
+
+
 def _layout_holding(arm, ik, load, density, ratings, reserve):
     poses, skipped, governing = {}, [], {}
     names = [joint.name for joint in arm.actuated_joints()]
@@ -1252,6 +1282,13 @@ def startup_torque(pose_rad, joint, acceleration_rad_s2, *, payload_kg=0., paylo
                         holding = _layout_holding(design,ik,attachment_layout_loads[name],density,ratings,rating_reserve)
                         study[name]["static_holding"] = holding
                         study[name]["geometry_and_holding_verified"] = status=="feasible" and holding["all_starts_holding_verified"]
+                        if gravity_structure or any(v is not None for v in (forearm_stress_limit_pa,tool_bending_limit_m,tcp_bending_limit)):
+                            structure = _layout_structure(design,ik,attachment_layout_loads[name],material,forearm_stress_limit_pa,
+                                                          tool_bending_limit_m,tcp if tcp_bending_limit is not None else None)
+                            study[name]["static_structure"] = structure
+                            if structure["all_starts_structurally_verified"] is not None:
+                                study[name]["geometry_holding_and_structure_verified"] = (
+                                    study[name]["geometry_and_holding_verified"] and structure["all_starts_structurally_verified"])
                 results["attachment_layout_study"] = study
             return results
         reach = report["mount_lift_endpoint_reach"]

@@ -144,6 +144,11 @@ required a 142.69 N·m rating including reserve. The connecting motions,
 grip strength and mounting structure remain unverified.
 [Load inputs and independent calculation](docs/physical_ai/execution_log.md#offset-grip-holding-torque).
 
+**Forearm wall thickness.** With the revised grip, 3.0 mm was the thinnest
+of six walls to meet the example 7 MPa normal stress and 370 µm bending
+limits under gravity. The 2.8 mm tube reached 7.004 MPa while its working
+point still met the displacement limit. [Six-wall study](docs/physical_ai/execution_log.md#offset-grip-wall-thickness).
+
 [Project website](https://SeongminJaden.github.io/daedalus-engineering-ai/) · [한국어 소개](KR.md) · [Physical AI development plan](docs/physical_ai/README.md)
 
 ---

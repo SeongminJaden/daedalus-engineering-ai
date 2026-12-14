@@ -1541,9 +1541,10 @@ def test_explicit_offset_layout_static_ratings_match_independent_weight_moments(
                 tip_floor_height_m=0.,floor_clearance_m=.005,section_overrides=sections,rating_reserve=1/11,
                 stroke_envelope_links=["forearm","wrist_roll_body","wrist_pitch_body","tool_flange"],
                 endpoint_orientation_tolerance_rad=math.radians(10),attachment_layouts=layouts)
-    def solve(shoulder):
+    def solve(shoulder,tcp_limit=.00037):
         r=startup_torque([0,.5,-1,.2,.5,.3],"j3_elbow",4.,limits_nm=[10,shoulder,135,15,69,15],
-                         attachment_layout_loads=loads,**kwargs)
+                         attachment_layout_loads=loads,forearm_stress_limit_pa=7e6,tool_bending_limit_m=.00037,
+                         tcp_bending_limit=[.1,0.,0.,tcp_limit],**kwargs)
         return r["mount_lift_forearm_length_study"]["candidates"][0]["endpoint_reach"]["attachment_layout_study"]["offset_grip"]
     result=solve(190)
     holding=result["static_holding"]
@@ -1561,6 +1562,26 @@ def test_explicit_offset_layout_static_ratings_match_independent_weight_moments(
         moment=sum(np.cross(p-pose.joint_origins[j.name],m*gravity_vector()) for m,p in points)
         expected=-moment@pose.joint_axes[j.name]
         assert holding["poses"]["extended"]["joints"][j.name]["signed_holding_nm"]==pytest.approx(expected)
+    structure=result["static_structure"]
+    assert result["geometry_holding_and_structure_verified"] and len(structure["poses"])==9
+    stress=structure["worst"]["forearm_root_normal_stress"]
+    assert (stress["pose"],stress["corner"])==("extended","+y,-z")
+    assert stress["signed_pa"]==pytest.approx(5656571.31314)
+    # Independent root-section equilibrium using all distal point weights, including forearm self weight.
+    frame=pose.link_transforms["forearm"]
+    weights=[(arm.link(k.child).mass_kg(2670.),transform_point(pose.link_transforms[k.child],arm.link(k.child).com_local()))
+             for k in joints[2:]]
+    weights += [(0.5,transform_point(pose.tool,[.025,.011,0])),(20.6,transform_point(pose.tool,[.01,.061,0]))]
+    moment=frame[:3,:3].T@sum(np.cross(p-frame[:3,3],m*gravity_vector()) for m,p in weights)
+    force=frame[:3,:3].T@(sum(m for m,_ in weights)*gravity_vector())
+    props=arm.link("forearm").genome.section_properties()
+    expected=abs(force[0])/props.area_m2+abs(moment[2])/props.s_x_m3+abs(moment[1])/props.s_y_m3
+    assert stress["peak_pa"]==pytest.approx(expected,rel=1e-10)
+    assert structure["worst"]["tool_origin_bending"]["peak_m"]==pytest.approx(.000258638188)
+    assert structure["worst"]["tcp_bending"]["peak_m"]==pytest.approx(.000319093098)
+    restricted=solve(190,.0003)
+    assert restricted["geometry_and_holding_verified"] and not restricted["geometry_holding_and_structure_verified"]
+    assert not restricted["static_structure"]["poses"]["extended"]["passes"]
     failed=solve(140.)
     assert failed["status"]=="feasible" and not failed["geometry_and_holding_verified"]
     with pytest.raises(ValueError,match="layout load requires"):
