@@ -5319,3 +5319,20 @@ vectors vary linearly with the change in X. Each pose constrains the
 displacement magnitude and each forearm corner constrains signed normal
 stress. The resulting interval describes static loads. Packaging,
 tool compliance and acceleration require separate checks.
+
+#### Apply tool placement limits to the static stock catalog
+
+Add `--size-tool-com-x` to the 75 × 44 mm profile study with the 3.5 mm
+nominal wall, signed ±0.1 mm endpoints, 1.1 holding multiplier and 154 N·m
+shoulder. With the 370 µm TCP and 7 MPa stress limits, the upper tool-local
+X center coordinates are 61.184 mm for the 3.4 mm endpoint, 56.057 mm
+nominally and **50.950 mm** for 3.6 mm. Thus the catalog's common upper
+limit gives 0.950 mm outward allowance from the 50 mm reference. The
+thick endpoint and extended shoulder govern.
+
+Read `common_tool_com_x_interval` on each catalog option. The recorded
+bounds concern static loading at the three specified thicknesses. The
+100 mm working point and external shape stay fixed as mass redistributes
+within the tool. At +52 mm the nominal wall passes, but the thick endpoint
+fails. The selector evaluates the entered center and any required CAD
+clearance independently of the available adjustment range.

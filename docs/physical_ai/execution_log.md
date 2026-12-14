@@ -8397,3 +8397,14 @@ The extended shoulder governed. [Alternative limits and governing poses](../../c
 
 The WEB dashboard showed 13 New reports without replies and 43 credits.
 No job was submitted.
+
+### 2026-12-14 · Common tool balance across forearm stock
+
+For the 75 × 44 mm arm, independent nine-pose calculations at 3.4, 3.5
+and 3.6 mm walls returned upper tool center coordinates of 61.184,
+56.057 and 50.950 mm. The common upper bound comes from the extended
+shoulder at the thick endpoint. A +52 mm center fails the catalog
+selection even though a feasible adjustment exists.
+
+The browser was in active use. The last verified WEB record remains
+13 New reports and 43 credits. A live reply check is pending.

@@ -718,3 +718,28 @@ def test_static_holding_com_x_budget_replays_both_signed_ends():
             passes = (replay["target_within_static_limits"] and replay["tcp_bending"]["passes"]
                       and replay["forearm_root_normal_stress"]["passes"])
             assert passes == (delta < 0)
+
+
+def test_tool_x_redistribution_structural_bounds_and_common_stock_replay():
+    from projects.manipulator.arm import Section
+    from projects.manipulator.payload import screen
+    def analyze(x,tolerance=.00037,stress=7e6,catalog=False):
+        opts = dict(forearm_walls_m=[.0035],forearm_profiles_m=[(.075,.044)],
+                    forearm_wall_deviations_m=[(.0035,-.0001,.0001)]) if catalog else dict(
+                        section_overrides={"forearm":Section(.075,.044,.0036)})
+        return screen([10,154,130,15,66,15],20.,1.1,tool_mass_kg=.5,tool_com_m=[x,0,0],payload_com_m=[.08,.04,.02],
+                      waypoints={"primary":[0,.5,-1,.2,.5,.3],"extended":[0]*6,"folded":[0,.7,-1.4,0,.7,0]},
+                      interior_samples=3,tcp_bending_limit=[.1,0,0,tolerance],forearm_stress_limit_pa=stress,
+                      size_tool_com_x=True,**opts)
+    s = analyze(.05,catalog=True)["static_forearm_gauge_selection"]["selected"]["common_tool_com_x_interval"]
+    assert s["maximum_x_m"] == pytest.approx(.050950115894)
+    assert s["upper_witnesses"][0]["stock"] == "maximum"
+    for tolerance,stress,key,flag in ((.00035398,7e6,"tcp_bending","tcp_bending"),
+                                      (.00037,6460500.,"forearm_root_normal_stress","forearm_root_normal_stress")):
+        row = analyze(.05,tolerance,stress)["candidate"]["structural_and_holding_tool_com_x_interval"]
+        assert row["upper"]["criterion"] == key
+        x = row["maximum_x_m"]
+        assert analyze(x-1e-6,tolerance,stress)["candidate"][flag]["passes"]
+        assert not analyze(x+1e-6,tolerance,stress)["candidate"][flag]["passes"]
+    outside = analyze(.052,catalog=True)["static_forearm_gauge_selection"]
+    assert outside["selected"] is None and outside["options"][0]["common_tool_com_x_interval"]["feasible"]

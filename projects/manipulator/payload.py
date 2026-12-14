@@ -110,6 +110,27 @@ def _assess_wall_endpoints(assess_wall, wall, deviations):
     return option
 
 
+def _common_tool_x(option):
+    stock = {"nominal":option, **option.get("endpoints",{})}
+    key = "structural_and_holding_tool_com_x_interval"
+    failed = [dict(stock=name,wall_m=row["wall_m"],interval=row[key]) for name,row in stock.items()
+              if not row[key]["feasible"]]
+    if failed:
+        return dict(feasible=False,minimum_x_m=None,maximum_x_m=None,empty_stock=failed)
+    limits = {}
+    for side, field, extremum in (("lower","minimum_x_m",max), ("upper","maximum_x_m",min)):
+        values = [row[key][field] for row in stock.values() if row[key][field] is not None]
+        bound = extremum(values) if values else None
+        limits[field] = bound
+        limits[side+"_witnesses"] = [dict(stock=name,wall_m=row["wall_m"],bound_m=bound,**row[key][side])
+            for name,row in stock.items() if bound is not None and row[key][field] == bound]
+    lo,hi = limits["minimum_x_m"],limits["maximum_x_m"]
+    feasible = bool(lo is None or hi is None or lo <= hi)
+    if not feasible:
+        limits.update(minimum_x_m=None, maximum_x_m=None)
+    return dict(feasible=feasible, **limits)
+
+
 def _forearm_gap_check(samples, required):
     contacts, per_pose = [], {}
     for pose, limit in required.items():
@@ -471,6 +492,8 @@ def screen(limits_nm, target_kg=SPEC.payload_kg, margin=SPEC.torque_margin, *,
                                 holding_failures=holding_failures, holding_requirements=result["joint_requirements"], tcp_bending=tcp_check, forearm_root_normal_stress=stress_check,
                                 eligible=not holding_failures and tcp_check["passes"] and stress_check["passes"])
 
+            if size_tool_com_x:
+                row["structural_and_holding_tool_com_x_interval"] = result["structural_and_holding_tool_com_x_interval"]
             if required_gaps:
                 row["static_checks_pass"] = row["eligible"]
                 if row["eligible"]:
@@ -482,6 +505,8 @@ def screen(limits_nm, target_kg=SPEC.payload_kg, margin=SPEC.torque_margin, *,
                    for height,width in profiles for wall in sorted(forearm_walls_m)]
         lightest = min(row["forearm_mass_kg"] for row in options)
         for row in options:
+            if size_tool_com_x:
+                row["common_tool_com_x_interval"] = _common_tool_x(row)
             row["extra_mass_vs_lightest_catalog_kg"] = row["forearm_mass_kg"] - lightest
         chosen = min((row for row in options if row["eligible"]), key=lambda row:row["forearm_mass_kg"], default=None)
         selection = dict(selected=chosen, options=options)
