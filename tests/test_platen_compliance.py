@@ -1131,3 +1131,15 @@ def test_singleton_sensitivity_uses_connected_run_and_strict_threshold():
         guard_commands(np.pad(shares, 2), radius=2, spacing=4)
     with pytest.raises(ValueError, match="central"):
         local_window(angles, np.full(11, .5))
+
+
+def test_independent_command_errors_can_lose_common_bias_coverage():
+    from scripts.check_command_jitter import summarize
+
+    report = summarize(np.array([[.5, .55, .6], [.7, .5, .5]]))
+    assert report["common_missed"] == 0
+    assert report["missed"] == 2 and report["samples"] == 9
+    assert report["guaranteed_steps"] == 0 and report["first_miss_steps"] == [-1, 0]
+    assert summarize(np.array([[.6, .6, .6], [.5, .5, .5]]))["guaranteed_steps"] == 1
+    with pytest.raises(ValueError, match="finite"):
+        summarize(np.array([[.5, np.nan, .6]]))

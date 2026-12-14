@@ -212,7 +212,7 @@ def _screen_duty(part,duty,points,ratio,blocked_factor,gearbox_rating,motor_peak
             minimum_period = total
         elif rating:
             minimum_period = max(total,integral/rating**2)
-    return report,minimum_period
+    return report,minimum_period,integral if complete else None
 
 
 
@@ -242,9 +242,9 @@ def _screen_part(part, target, speed, allowed, acceleration, points, duty, timin
     running = _screen_running(part,points,ratio,gearbox_rating,motor_speed)
     if running:
         checks["running_points"] = all(v["passes"] for v in running.values())
-    duty_result = minimum_period = None
+    duty_result = minimum_period = integral = None
     if duty is not None:
-        duty_result,minimum_period = _screen_duty(part,duty,points,ratio,transfer,gearbox_rating,motor_rating)
+        duty_result,minimum_period,integral = _screen_duty(part,duty,points,ratio,transfer,gearbox_rating,motor_rating)
         checks["duty_cycle"] = duty_result["passes"]
     elif "motor_continuous_torque_nm" in part:
         _number(part["motor_continuous_torque_nm"],"motor_continuous_torque_nm")
@@ -258,7 +258,8 @@ def _screen_part(part, target, speed, allowed, acceleration, points, duty, timin
             reasons.extend(f for f in duty_result["failures"] if f!="continuous_motor_torque")
             if not reasons and minimum_period is None:
                 reasons.append("positive_load_zero_continuous_rating")
-        timing[name] = (None if reasons else minimum_period,sorted(set(reasons)))
+        timing[name] = dict(minimum_period=None if reasons else minimum_period,reasons=sorted(set(reasons)),
+                            integral=integral,rating=part.get("motor_continuous_torque_nm"))
     result = dict(name=name,ratio=float(ratio),passes=all(checks.values()),checks=checks,
                 required_motor_torque_nm=minimum_holding_rating(shaft_torque,0.),
                 motor_torque_headroom_nm=float(motor_rating-shaft_torque),
@@ -277,7 +278,7 @@ def _synchronized_timing(periods,candidates,cap):
     result = dict(scope="assessed catalog combinations",maximum_period_s=float(cap) if cap is not None else None,
                   current_period_s=None,proposed_period_s=None,minimum_extra_unloaded_dwell_s=None,
                   bottleneck_axes=[],passing_drives_by_axis={},deadline_headroom_s=None,
-                  excluded_drives_by_axis={axis:{name:reasons for name,(_,reasons) in options.items() if reasons}
+                  excluded_drives_by_axis={axis:{name:c["reasons"] for name,c in options.items() if c["reasons"]}
                                            for axis,options in candidates.items()})
     missing = [axis for axis,period in periods.items() if period is None]
     if missing or len(set(periods.values()))!=1:
@@ -285,12 +286,12 @@ def _synchronized_timing(periods,candidates,cap):
                     current_period_by_axis_s={a:float(p) if p is not None else None for a,p in periods.items()})
     base = next(iter(periods.values()))
     result["current_period_s"] = _report_time(base)
-    viable = {axis:{name:t for name,(t,_) in options.items() if t is not None} for axis,options in candidates.items()}
+    viable = {axis:{name:c["minimum_period"] for name,c in options.items() if c["minimum_period"] is not None} for axis,options in candidates.items()}
     blocked = [axis for axis,options in viable.items() if not options]
     if blocked:
         unknown = {"missing_curve","outside_curve","missing_running_efficiency","missing_running_torque",
                    "missing_continuous_torque_rating"}
-        all_unresolved = all(any(reasons and set(reasons)<=unknown for _,reasons in candidates[axis].values()) for axis in blocked)
+        all_unresolved = all(any(c["reasons"] and set(c["reasons"])<=unknown for c in candidates[axis].values()) for axis in blocked)
         return dict(result,status="unassessed" if all_unresolved else "no_eligible_drive",blocked_axes=blocked)
     per_axis = {axis:min(options.values()) for axis,options in viable.items()}
     required = max(per_axis.values())
@@ -302,6 +303,45 @@ def _synchronized_timing(periods,candidates,cap):
                   passing_drives_by_axis={axis:[name for name,t in options.items() if t<=proposed] for axis,options in viable.items()},
                   deadline_headroom_s=float(cap-proposed) if cap is not None else None,
                   status="deadline_exceeded" if cap is not None and proposed>cap else "feasible")
+    return result
+
+
+def _deadline_ratings(periods,candidates,cap):
+    from .startup_torque import _speed_bound
+    result = dict(status="unassessed",available_unloaded_extension_s=None,axes={})
+    if None in periods.values() or len(set(periods.values()))!=1:
+        result["reason"] = "missing_or_unequal_duty_periods"
+        return result
+    base = next(iter(periods.values()))
+    if base>cap:
+        return dict(result,status="fixed_cycle_exceeds_deadline",fixed_cycle_shortfall_s=_report_time(base-cap))
+    result["available_unloaded_extension_s"] = float(cap-base)
+    unknown = {"missing_curve","outside_curve","missing_running_efficiency","missing_running_torque",
+               "missing_continuous_torque_rating"}
+    for axis,options in candidates.items():
+        drives,eligible = {},{}
+        for name,case in options.items():
+            rating = case["rating"]
+            integral = case["integral"]
+            required = _speed_bound(integral/cap,lower=True) if integral is not None else None
+            blockers = [r for r in case["reasons"] if r!="positive_load_zero_continuous_rating"]
+            upgrade = None
+            if blockers:
+                status = "unassessed" if set(blockers)<=unknown else "blocked"
+            else:
+                exact = max(Fraction(0),Fraction(required)-Fraction(rating))
+                upgrade = minimum_holding_rating(exact,0.)
+                eligible[name] = exact
+                status = "upgrade_required" if exact else "meets_deadline"
+            drives[name] = dict(status=status,required_motor_continuous_torque_nm=required,
+                                installed_motor_continuous_torque_nm=rating,upgrade_nm=upgrade,blocking_reasons=blockers)
+        minimum = min(eligible.values(),default=None)
+        status = ("upgrade_required" if minimum else "meets_deadline") if minimum is not None else (
+            "unassessed" if any(d["status"]=="unassessed" for d in drives.values()) else "no_eligible_drive")
+        result["axes"][axis] = dict(status=status,minimum_upgrade_nm=minimum_holding_rating(minimum,0.) if minimum is not None else None,
+                                    minimum_upgrade_drives=[n for n,u in eligible.items() if u==minimum],drives=drives)
+    statuses = {a["status"] for a in result["axes"].values()}
+    result["status"] = next(s for s in ("no_eligible_drive","unassessed","upgrade_required","meets_deadline") if s in statuses)
     return result
 
 
@@ -360,6 +400,8 @@ def screen_catalog(sizing, catalog):
     result = dict(all_axes_have_passing_drive=all(r["passing_drives"] for r in results.values()),axes=results)
     if timed:
         result["cycle_timing"] = _synchronized_timing(periods,timing,cap)
+        if cap is not None:
+            result["cycle_timing"]["deadline_rating_sizing"] = _deadline_ratings(periods,timing,cap)
     return result
 
 

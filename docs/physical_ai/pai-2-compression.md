@@ -2254,6 +2254,36 @@ additions and 306 afterward. No sampled source share crossed half.
 This sensitivity check covers the six isolated samples only. The other
 cases in the 58-command study have no equivalent bias guarantee.
 
+#### Independent errors on successive commands
+
+The preceding common bias moved all commands by the same angle. We
+now allow each successive command its own error from −0.025° to
++0.025° in 0.001° steps, holding the three roller phase offsets fixed.
+For centers 12 and 13 the local plan includes the original command,
+then the two probes at −0.020° and +0.020° relative to it. A local
+test misses if all three middle shares are at or below half load.
+
+| Center | Original command | Misses per command in that order | Triples missing all three | Largest symmetric error with no sampled miss |
+| --- | ---: | --- | ---: | ---: |
+| 12 | 22.650° | 19, 29, 30 | 16,530 of 132,651 | ±0.015° |
+| 13 | 82.550° | 14, 27, 27 | 10,206 of 132,651 | ±0.018° |
+
+At center 12, a +0.016° error on the original command with both
+additional commands exact sufficed to miss. At center 13 a −0.019°
+error did the same. The other four cases each used a single command
+and retained a hit at every tested error. No source control crossed
+half. The triples are a discrete Cartesian product. Their frequencies
+do not estimate the distribution of errors on a physical controller.
+
+Run `python -m scripts.check_command_jitter` to reproduce the
+[miss counts and first failing triples](workcell-web-400-command-jitter.json).
+Multiplying the three individual miss counts gives the number of
+failing triples. Explicit enumeration with a rotation-matrix replay
+confirmed both totals. For an independent bounded error, at least one
+command must remain positive over its entire error set to guarantee
+a local hit. Additional probes alone cannot supply that guarantee
+when every command has a possible miss.
+
 #### Which roller profiles reproduce the high central load?
 
 We evaluated all eight combinations of source and WEB roller profiles

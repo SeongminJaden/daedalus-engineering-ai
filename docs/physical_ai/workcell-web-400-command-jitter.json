@@ -1,0 +1,174 @@
+{
+  "job": 400,
+  "settings": {
+    "travel_mm": 1.4,
+    "stiffness_ratios": [
+      1.1,
+      1.1,
+      1.1
+    ],
+    "offsets_deg": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "step_deg": 0.001,
+  "radius_steps": 25,
+  "results": [
+    {
+      "center": 4,
+      "episode": 6,
+      "offsets_deg": [
+        0.0,
+        0.5,
+        -0.5
+      ],
+      "original_deg": 217.4,
+      "shifts_steps": [
+        0
+      ],
+      "source_peak": 0.33568921534550994,
+      "samples": 51,
+      "missed": 0,
+      "common_missed": 0,
+      "misses_by_command": [
+        0
+      ],
+      "guaranteed_steps": 25
+    },
+    {
+      "center": 12,
+      "episode": 24,
+      "offsets_deg": [
+        -0.5,
+        0.5,
+        0.0
+      ],
+      "original_deg": 22.65,
+      "shifts_steps": [
+        0,
+        -20,
+        20
+      ],
+      "source_peak": 0.34311613398871826,
+      "samples": 132651,
+      "missed": 16530,
+      "common_missed": 0,
+      "misses_by_command": [
+        19,
+        29,
+        30
+      ],
+      "guaranteed_steps": 15,
+      "first_miss_steps": [
+        16,
+        0,
+        0
+      ],
+      "first_miss_shares": [
+        0.4999977114974647,
+        0.4999335995650736,
+        0.4999676204935107
+      ]
+    },
+    {
+      "center": 13,
+      "episode": 26,
+      "offsets_deg": [
+        -0.5,
+        0.5,
+        0.0
+      ],
+      "original_deg": 82.55,
+      "shifts_steps": [
+        0,
+        -20,
+        20
+      ],
+      "source_peak": 0.3410536431800436,
+      "samples": 132651,
+      "missed": 10206,
+      "common_missed": 0,
+      "misses_by_command": [
+        14,
+        27,
+        27
+      ],
+      "guaranteed_steps": 18,
+      "first_miss_steps": [
+        -19,
+        0,
+        0
+      ],
+      "first_miss_shares": [
+        0.4999979791615826,
+        0.4999812486850881,
+        0.49998544926898936
+      ]
+    },
+    {
+      "center": 17,
+      "episode": 39,
+      "offsets_deg": [
+        -0.5,
+        -0.5,
+        0.0
+      ],
+      "original_deg": 337.9,
+      "shifts_steps": [
+        0
+      ],
+      "source_peak": 0.33032731755947436,
+      "samples": 51,
+      "missed": 0,
+      "common_missed": 0,
+      "misses_by_command": [
+        0
+      ],
+      "guaranteed_steps": 25
+    },
+    {
+      "center": 17,
+      "episode": 39,
+      "offsets_deg": [
+        0.0,
+        0.0,
+        0.5
+      ],
+      "original_deg": 337.4,
+      "shifts_steps": [
+        0
+      ],
+      "source_peak": 0.33032731755947436,
+      "samples": 51,
+      "missed": 0,
+      "common_missed": 0,
+      "misses_by_command": [
+        0
+      ],
+      "guaranteed_steps": 25
+    },
+    {
+      "center": 17,
+      "episode": 39,
+      "offsets_deg": [
+        0.5,
+        0.5,
+        -0.5
+      ],
+      "original_deg": 337.85,
+      "shifts_steps": [
+        0
+      ],
+      "source_peak": 0.34186946468051493,
+      "samples": 51,
+      "missed": 0,
+      "common_missed": 0,
+      "misses_by_command": [
+        0
+      ],
+      "guaranteed_steps": 25
+    }
+  ]
+}

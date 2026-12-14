@@ -7776,3 +7776,22 @@ by 0.035606 s. `passing_drives_by_axis` refers to this proposed period.
 Its parts cannot be credited with meeting the shorter deadline. The
 sizing addresses only the supplied constant-load duty segments and
 the stated continuous torque limits.
+
+#### Size a continuous motor rating to meet the cycle deadline
+
+The preceding command also emits `cycle_timing.deadline_rating_sizing`.
+It preserves the loaded portions of every cycle and assigns the remaining
+time up to `maximum_period_s` to unloaded dwell. The required continuous
+rating for each drive is the square root of its time-integrated squared
+motor torque divided by that deadline. The reported rating rounds upward.
+Use the absolute `required_motor_continuous_torque_nm` for a catalog
+lookup and `upgrade_nm` for the increase above the installed rating.
+
+At 12.4 s the elbow requires 1.5522237744467728 N·m continuous against
+1.55 N·m installed. The shoulder requires 3.087081 N·m against 3.1 N·m.
+The elbow is the only axis needing a higher continuous rating. At each
+axis, `minimum_upgrade_drives` lists all assessed candidates tied for
+the least increase. A higher continuous rating cannot repair a failed
+peak torque, speed or compatibility check. An unreported installed
+rating prevents an upgrade comparison. If the fixed duty already exceeds
+the deadline, the report gives the timing shortfall.

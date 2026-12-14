@@ -1,0 +1,466 @@
+[
+  {
+    "deadline_s": 12.0,
+    "sizing": {
+      "status": "upgrade_required",
+      "available_unloaded_extension_s": 0.0,
+      "axes": {
+        "j1_base_yaw": {
+          "status": "meets_deadline",
+          "minimum_upgrade_nm": 0.0,
+          "minimum_upgrade_drives": [
+            "Base 20"
+          ],
+          "drives": {
+            "Base 20": {
+              "status": "meets_deadline",
+              "required_motor_continuous_torque_nm": 0.03586095690932794,
+              "installed_motor_continuous_torque_nm": 0.06,
+              "upgrade_nm": 0.0,
+              "blocking_reasons": []
+            }
+          }
+        },
+        "j2_shoulder": {
+          "status": "upgrade_required",
+          "minimum_upgrade_nm": 0.03811035904003912,
+          "minimum_upgrade_drives": [
+            "Sustained 50"
+          ],
+          "drives": {
+            "Revised 50": {
+              "status": "blocked",
+              "required_motor_continuous_torque_nm": 3.138110359040039,
+              "installed_motor_continuous_torque_nm": 3.1,
+              "upgrade_nm": null,
+              "blocking_reasons": [
+                "motor_running_torque"
+              ]
+            },
+            "Sustained 50": {
+              "status": "upgrade_required",
+              "required_motor_continuous_torque_nm": 3.138110359040039,
+              "installed_motor_continuous_torque_nm": 3.1,
+              "upgrade_nm": 0.03811035904003912,
+              "blocking_reasons": []
+            }
+          }
+        },
+        "j3_elbow": {
+          "status": "upgrade_required",
+          "minimum_upgrade_nm": 0.02788210401042912,
+          "minimum_upgrade_drives": [
+            "Elbow 50"
+          ],
+          "drives": {
+            "Elbow 50": {
+              "status": "upgrade_required",
+              "required_motor_continuous_torque_nm": 1.5778821040104292,
+              "installed_motor_continuous_torque_nm": 1.55,
+              "upgrade_nm": 0.02788210401042912,
+              "blocking_reasons": []
+            }
+          }
+        },
+        "j4_wrist_roll": {
+          "status": "meets_deadline",
+          "minimum_upgrade_nm": 0.0,
+          "minimum_upgrade_drives": [
+            "Roll 20"
+          ],
+          "drives": {
+            "Roll 20": {
+              "status": "meets_deadline",
+              "required_motor_continuous_torque_nm": 0.25102669836529556,
+              "installed_motor_continuous_torque_nm": 0.35,
+              "upgrade_nm": 0.0,
+              "blocking_reasons": []
+            }
+          }
+        },
+        "j5_wrist_pitch": {
+          "status": "meets_deadline",
+          "minimum_upgrade_nm": 0.0,
+          "minimum_upgrade_drives": [
+            "Pitch 40"
+          ],
+          "drives": {
+            "Pitch 40": {
+              "status": "meets_deadline",
+              "required_motor_continuous_torque_nm": 0.8068715304598786,
+              "installed_motor_continuous_torque_nm": 1.2,
+              "upgrade_nm": 0.0,
+              "blocking_reasons": []
+            }
+          }
+        },
+        "j6_tool_roll": {
+          "status": "meets_deadline",
+          "minimum_upgrade_nm": 0.0,
+          "minimum_upgrade_drives": [
+            "Tool 15"
+          ],
+          "drives": {
+            "Tool 15": {
+              "status": "meets_deadline",
+              "required_motor_continuous_torque_nm": 0.2868876552746235,
+              "installed_motor_continuous_torque_nm": 0.4,
+              "upgrade_nm": 0.0,
+              "blocking_reasons": []
+            }
+          }
+        }
+      }
+    },
+    "adjusted_replay": true,
+    "elbow_one_float_below_passes": false
+  },
+  {
+    "deadline_s": 12.2,
+    "sizing": {
+      "status": "upgrade_required",
+      "available_unloaded_extension_s": 0.2,
+      "axes": {
+        "j1_base_yaw": {
+          "status": "meets_deadline",
+          "minimum_upgrade_nm": 0.0,
+          "minimum_upgrade_drives": [
+            "Base 20"
+          ],
+          "drives": {
+            "Base 20": {
+              "status": "meets_deadline",
+              "required_motor_continuous_torque_nm": 0.035565799981359995,
+              "installed_motor_continuous_torque_nm": 0.06,
+              "upgrade_nm": 0.0,
+              "blocking_reasons": []
+            }
+          }
+        },
+        "j2_shoulder": {
+          "status": "upgrade_required",
+          "minimum_upgrade_nm": 0.012281851018333345,
+          "minimum_upgrade_drives": [
+            "Sustained 50"
+          ],
+          "drives": {
+            "Revised 50": {
+              "status": "blocked",
+              "required_motor_continuous_torque_nm": 3.1122818510183334,
+              "installed_motor_continuous_torque_nm": 3.1,
+              "upgrade_nm": null,
+              "blocking_reasons": [
+                "motor_running_torque"
+              ]
+            },
+            "Sustained 50": {
+              "status": "upgrade_required",
+              "required_motor_continuous_torque_nm": 3.1122818510183334,
+              "installed_motor_continuous_torque_nm": 3.1,
+              "upgrade_nm": 0.012281851018333345,
+              "blocking_reasons": []
+            }
+          }
+        },
+        "j3_elbow": {
+          "status": "upgrade_required",
+          "minimum_upgrade_nm": 0.014895199179839613,
+          "minimum_upgrade_drives": [
+            "Elbow 50"
+          ],
+          "drives": {
+            "Elbow 50": {
+              "status": "upgrade_required",
+              "required_motor_continuous_torque_nm": 1.5648951991798397,
+              "installed_motor_continuous_torque_nm": 1.55,
+              "upgrade_nm": 0.014895199179839613,
+              "blocking_reasons": []
+            }
+          }
+        },
+        "j4_wrist_roll": {
+          "status": "meets_deadline",
+          "minimum_upgrade_nm": 0.0,
+          "minimum_upgrade_drives": [
+            "Roll 20"
+          ],
+          "drives": {
+            "Roll 20": {
+              "status": "meets_deadline",
+              "required_motor_continuous_torque_nm": 0.24896059986951996,
+              "installed_motor_continuous_torque_nm": 0.35,
+              "upgrade_nm": 0.0,
+              "blocking_reasons": []
+            }
+          }
+        },
+        "j5_wrist_pitch": {
+          "status": "meets_deadline",
+          "minimum_upgrade_nm": 0.0,
+          "minimum_upgrade_drives": [
+            "Pitch 40"
+          ],
+          "drives": {
+            "Pitch 40": {
+              "status": "meets_deadline",
+              "required_motor_continuous_torque_nm": 0.8002304995805999,
+              "installed_motor_continuous_torque_nm": 1.2,
+              "upgrade_nm": 0.0,
+              "blocking_reasons": []
+            }
+          }
+        },
+        "j6_tool_roll": {
+          "status": "meets_deadline",
+          "minimum_upgrade_nm": 0.0,
+          "minimum_upgrade_drives": [
+            "Tool 15"
+          ],
+          "drives": {
+            "Tool 15": {
+              "status": "meets_deadline",
+              "required_motor_continuous_torque_nm": 0.28452639985087996,
+              "installed_motor_continuous_torque_nm": 0.4,
+              "upgrade_nm": 0.0,
+              "blocking_reasons": []
+            }
+          }
+        }
+      }
+    },
+    "adjusted_replay": true,
+    "elbow_one_float_below_passes": false
+  },
+  {
+    "deadline_s": 12.3,
+    "sizing": {
+      "status": "upgrade_required",
+      "available_unloaded_extension_s": 0.3,
+      "axes": {
+        "j1_base_yaw": {
+          "status": "meets_deadline",
+          "minimum_upgrade_nm": 0.0,
+          "minimum_upgrade_drives": [
+            "Base 20"
+          ],
+          "drives": {
+            "Base 20": {
+              "status": "meets_deadline",
+              "required_motor_continuous_torque_nm": 0.03542092850351879,
+              "installed_motor_continuous_torque_nm": 0.06,
+              "upgrade_nm": 0.0,
+              "blocking_reasons": []
+            }
+          }
+        },
+        "j2_shoulder": {
+          "status": "meets_deadline",
+          "minimum_upgrade_nm": 0.0,
+          "minimum_upgrade_drives": [
+            "Sustained 50"
+          ],
+          "drives": {
+            "Revised 50": {
+              "status": "blocked",
+              "required_motor_continuous_torque_nm": 3.099604479176517,
+              "installed_motor_continuous_torque_nm": 3.1,
+              "upgrade_nm": null,
+              "blocking_reasons": [
+                "motor_running_torque"
+              ]
+            },
+            "Sustained 50": {
+              "status": "meets_deadline",
+              "required_motor_continuous_torque_nm": 3.099604479176517,
+              "installed_motor_continuous_torque_nm": 3.1,
+              "upgrade_nm": 0.0,
+              "blocking_reasons": []
+            }
+          }
+        },
+        "j3_elbow": {
+          "status": "upgrade_required",
+          "minimum_upgrade_nm": 0.008520854154826951,
+          "minimum_upgrade_drives": [
+            "Elbow 50"
+          ],
+          "drives": {
+            "Elbow 50": {
+              "status": "upgrade_required",
+              "required_motor_continuous_torque_nm": 1.558520854154827,
+              "installed_motor_continuous_torque_nm": 1.55,
+              "upgrade_nm": 0.008520854154826951,
+              "blocking_reasons": []
+            }
+          }
+        },
+        "j4_wrist_roll": {
+          "status": "meets_deadline",
+          "minimum_upgrade_nm": 0.0,
+          "minimum_upgrade_drives": [
+            "Roll 20"
+          ],
+          "drives": {
+            "Roll 20": {
+              "status": "meets_deadline",
+              "required_motor_continuous_torque_nm": 0.24794649952463158,
+              "installed_motor_continuous_torque_nm": 0.35,
+              "upgrade_nm": 0.0,
+              "blocking_reasons": []
+            }
+          }
+        },
+        "j5_wrist_pitch": {
+          "status": "meets_deadline",
+          "minimum_upgrade_nm": 0.0,
+          "minimum_upgrade_drives": [
+            "Pitch 40"
+          ],
+          "drives": {
+            "Pitch 40": {
+              "status": "meets_deadline",
+              "required_motor_continuous_torque_nm": 0.7969708913291729,
+              "installed_motor_continuous_torque_nm": 1.2,
+              "upgrade_nm": 0.0,
+              "blocking_reasons": []
+            }
+          }
+        },
+        "j6_tool_roll": {
+          "status": "meets_deadline",
+          "minimum_upgrade_nm": 0.0,
+          "minimum_upgrade_drives": [
+            "Tool 15"
+          ],
+          "drives": {
+            "Tool 15": {
+              "status": "meets_deadline",
+              "required_motor_continuous_torque_nm": 0.28336742802815035,
+              "installed_motor_continuous_torque_nm": 0.4,
+              "upgrade_nm": 0.0,
+              "blocking_reasons": []
+            }
+          }
+        }
+      }
+    },
+    "adjusted_replay": true,
+    "elbow_one_float_below_passes": false
+  },
+  {
+    "deadline_s": 12.4,
+    "sizing": {
+      "status": "upgrade_required",
+      "available_unloaded_extension_s": 0.4,
+      "axes": {
+        "j1_base_yaw": {
+          "status": "meets_deadline",
+          "minimum_upgrade_nm": 0.0,
+          "minimum_upgrade_drives": [
+            "Base 20"
+          ],
+          "drives": {
+            "Base 20": {
+              "status": "meets_deadline",
+              "required_motor_continuous_torque_nm": 0.035277813055608474,
+              "installed_motor_continuous_torque_nm": 0.06,
+              "upgrade_nm": 0.0,
+              "blocking_reasons": []
+            }
+          }
+        },
+        "j2_shoulder": {
+          "status": "meets_deadline",
+          "minimum_upgrade_nm": 0.0,
+          "minimum_upgrade_drives": [
+            "Sustained 50"
+          ],
+          "drives": {
+            "Revised 50": {
+              "status": "blocked",
+              "required_motor_continuous_torque_nm": 3.0870807734995718,
+              "installed_motor_continuous_torque_nm": 3.1,
+              "upgrade_nm": null,
+              "blocking_reasons": [
+                "motor_running_torque"
+              ]
+            },
+            "Sustained 50": {
+              "status": "meets_deadline",
+              "required_motor_continuous_torque_nm": 3.0870807734995718,
+              "installed_motor_continuous_torque_nm": 3.1,
+              "upgrade_nm": 0.0,
+              "blocking_reasons": []
+            }
+          }
+        },
+        "j3_elbow": {
+          "status": "upgrade_required",
+          "minimum_upgrade_nm": 0.002223774446772797,
+          "minimum_upgrade_drives": [
+            "Elbow 50"
+          ],
+          "drives": {
+            "Elbow 50": {
+              "status": "upgrade_required",
+              "required_motor_continuous_torque_nm": 1.5522237744467728,
+              "installed_motor_continuous_torque_nm": 1.55,
+              "upgrade_nm": 0.002223774446772797,
+              "blocking_reasons": []
+            }
+          }
+        },
+        "j4_wrist_roll": {
+          "status": "meets_deadline",
+          "minimum_upgrade_nm": 0.0,
+          "minimum_upgrade_drives": [
+            "Roll 20"
+          ],
+          "drives": {
+            "Roll 20": {
+              "status": "meets_deadline",
+              "required_motor_continuous_torque_nm": 0.2469446913892593,
+              "installed_motor_continuous_torque_nm": 0.35,
+              "upgrade_nm": 0.0,
+              "blocking_reasons": []
+            }
+          }
+        },
+        "j5_wrist_pitch": {
+          "status": "meets_deadline",
+          "minimum_upgrade_nm": 0.0,
+          "minimum_upgrade_drives": [
+            "Pitch 40"
+          ],
+          "drives": {
+            "Pitch 40": {
+              "status": "meets_deadline",
+              "required_motor_continuous_torque_nm": 0.7937507937511906,
+              "installed_motor_continuous_torque_nm": 1.2,
+              "upgrade_nm": 0.0,
+              "blocking_reasons": []
+            }
+          }
+        },
+        "j6_tool_roll": {
+          "status": "meets_deadline",
+          "minimum_upgrade_nm": 0.0,
+          "minimum_upgrade_drives": [
+            "Tool 15"
+          ],
+          "drives": {
+            "Tool 15": {
+              "status": "meets_deadline",
+              "required_motor_continuous_torque_nm": 0.2822225044448678,
+              "installed_motor_continuous_torque_nm": 0.4,
+              "upgrade_nm": 0.0,
+              "blocking_reasons": []
+            }
+          }
+        }
+      }
+    },
+    "adjusted_replay": true,
+    "elbow_one_float_below_passes": false
+  }
+]

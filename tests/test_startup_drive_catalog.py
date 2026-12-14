@@ -243,3 +243,35 @@ def test_cycle_synchronization_uses_decimal_durations_and_deadline():
         assert report["status"]=="feasible" and report["minimum_extra_unloaded_dwell_s"]==0.
         assert report["current_period_s"]==cap and report["deadline_headroom_s"]==0.
     assert timing(2.297,7.297,12.296)["status"]=="deadline_exceeded"
+
+
+def test_deadline_rating_upgrade_replays_at_the_exact_period_and_excludes_fixed_failures():
+    import math
+    axes,sizing,catalog=inputs()
+    catalog["cycle_timing"]={"maximum_period_s":3.}
+    for axis,v in catalog["axes"].items():
+        v["duty_cycle"]={"hold":{"output_torque_nm":2.,"duration_s":1.}}
+        v["drives"][0]["motor_continuous_torque_nm"]=0. if axis==axes[0] else 2.
+    drives=catalog["axes"][axes[0]]["drives"]
+    drives.extend([dict(drives[0],name="tie"),dict(drives[0],name="blocked",motor_max_speed_rad_s=1.),
+                   dict(drives[0],name="unrated")])
+    del drives[-1]["motor_continuous_torque_nm"]
+    def study():
+        return screen_catalog(sizing,catalog)["cycle_timing"]["deadline_rating_sizing"]
+    d=study()
+    assert d["status"]=="upgrade_required" and d["available_unloaded_extension_s"]==2.
+    axis=d["axes"][axes[0]]
+    assert axis["minimum_upgrade_drives"]==["unit","tie"]
+    assert axis["drives"]["blocked"]["status"]=="blocked"
+    assert axis["drives"]["unrated"]["status"]=="unassessed"
+    minimum=axis["minimum_upgrade_nm"]
+    assert minimum==pytest.approx(math.sqrt(4/3))
+    drives[0]["motor_continuous_torque_nm"]=minimum
+    assert study()["status"]=="meets_deadline"
+    for v in catalog["axes"].values():
+        v["duty_cycle"]["unloaded_dwell_s"]=2.
+    assert screen_catalog(sizing,catalog)["all_axes_have_passing_drive"]
+    drives[0]["motor_continuous_torque_nm"]=math.nextafter(minimum,0.)
+    assert not screen_catalog(sizing,catalog)["all_axes_have_passing_drive"]
+    catalog["cycle_timing"]["maximum_period_s"]=2.9
+    assert study()["status"]=="fixed_cycle_exceeds_deadline" and not study()["axes"]

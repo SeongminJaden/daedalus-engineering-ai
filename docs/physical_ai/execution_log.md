@@ -10820,3 +10820,33 @@ Next check independent command jitter before applying the same test to
 other placements. The guide and WEB reports were checked. All 13 issues
 remained New without replies. No new jobs or reports were submitted
 and 43 credits remained.
+
+### Continuous ratings at four cycle deadlines
+
+Keep the [timing catalog](offset-grip-timing.json) and vary only
+`cycle_timing.maximum_period_s`. Each axis retains its loaded durations.
+Assign the available extension equally to every axis as zero-torque
+dwell. The [four calculations](offset-grip-deadlines.json) use the
+3.1 N·m Sustained 50 shoulder and 1.55 N·m Elbow 50. Displayed minima
+are rounded upward to six decimal places in N·m.
+
+| Maximum period (s) | Shoulder minimum | Elbow minimum | Axes needing an increase |
+| ---: | ---: | ---: | --- |
+| 12.0 | 3.138111 | 1.577883 | Shoulder and elbow |
+| 12.2 | 3.112282 | 1.564896 | Shoulder and elbow |
+| 12.3 | 3.099605 | 1.558521 | Elbow |
+| 12.4 | 3.087081 | 1.552224 | Elbow |
+
+For each deadline, replacing only insufficient continuous ratings
+with the reported minima and extending dwell to the deadline passed
+the six-axis check. Reducing the elbow rating by one floating-point
+step failed in every replay. Revised 50 remained excluded by its
+carry torque curve. This exercise keeps all other motor characteristics
+fixed and does not predict temperature or actual actuator availability.
+
+WEB job 400 [independent command jitter](pai-2-compression.md#independent-errors-on-successive-commands)
+showed that extra samples cannot guarantee detection for two centers
+at ±0.025° independent error. Next examine how measured angle feedback
+could distinguish an angular miss from a change in geometry. The guide
+and report list were checked. All 13 issues remained New with no
+replies. No new jobs or reports were submitted and 43 credits remained.
