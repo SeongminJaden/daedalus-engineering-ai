@@ -989,3 +989,23 @@ def test_center_crossing_refines_both_directions_and_treats_half_as_a_tie():
     assert screen(lambda x: np.full(len(x), .5))["majorities"] == 0
     with pytest.raises(ValueError, match="finite"):
         screen(lambda x: np.full(len(x), np.nan))
+
+
+def test_three_vertex_solution_checks_contact_and_rejects_lift_off():
+    from scripts.check_triplet_crowns import solve
+
+    lanes = [np.array([[x, y], [x+1, y-.2]]) for x, y in [(-50., 0.), (0., .4), (50., 0.)]]
+    result = solve(lanes, [1., 1., 1.], 1.)
+    assert result["shares"] == pytest.approx([.2, .6, .2])
+    assert result["runner_up_gap_mm"] == pytest.approx([.2]*3)
+    with pytest.raises(ValueError, match="three-vertex"):
+        solve(lanes, [1., 1., 1.], .2)
+
+
+def test_three_vertex_solution_can_change_the_highest_vertex_under_pitch():
+    from scripts.check_triplet_crowns import solve
+
+    lanes = [np.array([[x, y], [x-2, y-.01]]) for x, y in [(-50., -1.), (0., 0.), (50., 1.)]]
+    result = solve(lanes, [1., 1.1, .95], 1.4)
+    assert result["indices"] == [1, 1, 1]
+    assert result["shares"] == pytest.approx(reactions(lanes, 1.4, stiffness_ratios=[1., 1.1, .95])["shares"])

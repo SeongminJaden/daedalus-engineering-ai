@@ -1773,8 +1773,46 @@ def _compare_pareto_stock(group):
     group["pareto_comparison"] = dict(minimized=list(objectives),compared=len(valid),nondominated=len(frontier))
 
 
+def _profile_reaches(pose,joint,acceleration,options):
+    report = startup_torque(pose,joint,acceleration,**options)
+    reaches = {0.:report["mount_lift_endpoint_reach"]}
+    for candidate in report.get("mount_lift_forearm_length_study",{}).get("candidates",[]):
+        reaches[candidate["length_change_m"]] = candidate["endpoint_reach"]
+    return reaches
+
+
+def _undersize_reaches(pose,joint,acceleration,options,height,width,walls,losses,nominal):
+    h,w = (float(Fraction(str(dim))-Fraction(str(loss))) for dim,loss in zip((height,width),losses))
+    valid = {}
+    invalid = {}
+    for t,(_,lo,hi) in walls.items():
+        try:
+            for actual in (t,t+lo,t+hi):
+                _section_changes(starting_sections(),{"forearm":Section(h,w,actual)})
+        except ValueError as exc:
+            invalid[t] = str(exc)
+        else:
+            valid[t] = walls[t]
+    if not any(losses):
+        reaches = nominal
+    elif valid:
+        sections = dict(options["section_overrides"],forearm=Section(h,w,min(valid)))
+        reaches = _profile_reaches(pose,joint,acceleration,dict(options,section_overrides=sections,
+                                   layout_forearm_wall_cases_m=list(valid.values())))
+    else:
+        reaches = {}
+    checked = {}
+    for delta,reach in reaches.items():
+        for name in options["attachment_layout_loads"]:
+            layout = reach["attachment_layout_study"][name]
+            study = layout["static_wall_study"]["startup_stock_selection"]
+            for row in study["candidates"]:
+                checked[delta,name,row["nominal_wall_m"]] = dict(row,missing_requirements=study["missing_requirements"])
+    return h,w,checked,invalid
+
+
 def compare_startup_profiles(pose_rad,joint,acceleration_rad_s2,*,layout_profiles_m,layout_clearance_segments=None,
-                             require_continuous_layout_clearance=False,layout_tracking_error_rad=None,size_layout_tracking_error_scale=False,scale_layout_tracking_joints=None,check_layout_tracking_travel=False,layout_interference_pairs=None,require_continuous_layout_separation=False,require_tracking_layout_separation=False,minimum_layout_separation_m=None,layout_attachment_interference_pairs=None,layout_grasp_uncertainties=None,layout_grasp_pivots_m=None,layout_grasp_axes=None,size_layout_grasp_rotation=False,size_layout_grasp_translation=False,size_layout_grasp_scale=False,size_layout_grasp_axis_cone=False,layout_grasp_pin_stations_m=None,layout_grasp_pin_span_tolerances_m=None,require_layout_grasp_pin_stations=False,layout_grasp_pin_clearance_reserves_m=None,layout_grasp_pin_radius_increments_m=None,apply_layout_grasp_pin_drawings=None,layout_stock_pareto=False,layout_stock_envelope_m=None,layout_stock_oversize_m=None,layout_stock_clearance_reserve_m=None,**kwargs):
+                             require_continuous_layout_clearance=False,layout_tracking_error_rad=None,size_layout_tracking_error_scale=False,scale_layout_tracking_joints=None,check_layout_tracking_travel=False,layout_interference_pairs=None,require_continuous_layout_separation=False,require_tracking_layout_separation=False,minimum_layout_separation_m=None,layout_attachment_interference_pairs=None,layout_grasp_uncertainties=None,layout_grasp_pivots_m=None,layout_grasp_axes=None,size_layout_grasp_rotation=False,size_layout_grasp_translation=False,size_layout_grasp_scale=False,size_layout_grasp_axis_cone=False,layout_grasp_pin_stations_m=None,layout_grasp_pin_span_tolerances_m=None,require_layout_grasp_pin_stations=False,layout_grasp_pin_clearance_reserves_m=None,layout_grasp_pin_radius_increments_m=None,apply_layout_grasp_pin_drawings=None,layout_stock_pareto=False,layout_stock_envelope_m=None,layout_stock_oversize_m=None,layout_stock_clearance_reserve_m=None,layout_stock_undersize_m=None,**kwargs):
     """Compare outside profiles at independently recovered endpoints for each layout and length."""
     if (not layout_profiles_m or not kwargs.get("layout_startup_torque") or not kwargs.get("attachment_layout_loads")
             or not kwargs.get("floor_aware_endpoint_ik") or kwargs.get("mount_lift_reach_m") is None):
@@ -1915,6 +1953,9 @@ def compare_startup_profiles(pose_rad,joint,acceleration_rad_s2,*,layout_profile
         if allowance is not None and (layout_stock_envelope_m is None or not isinstance(allowance,(tuple,list)) or len(allowance)!=2
                 or any(isinstance(v,bool) or not isinstance(v,(float,int)) or not math.isfinite(v) or v<0 for v in allowance)):
             raise ValueError("Stock fit allowances require an envelope and two finite nonnegative lengths in metres")
+    if layout_stock_undersize_m is not None and (not isinstance(layout_stock_undersize_m,(tuple,list)) or len(layout_stock_undersize_m)!=2
+            or any(isinstance(v,bool) or not isinstance(v,(float,int)) or not math.isfinite(v) or v<0 for v in layout_stock_undersize_m)):
+        raise ValueError("Stock undersize requires two finite nonnegative dimension losses in metres")
     profiles = {}
     for row in layout_profiles_m:
         if len(row)!=5:
@@ -1934,10 +1975,10 @@ def compare_startup_profiles(pose_rad,joint,acceleration_rad_s2,*,layout_profile
         sections["forearm"] = Section(height,width,min(walls))
         options = dict(kwargs,section_overrides=sections,stroke_envelope_links=links,
                        layout_forearm_wall_cases_m=list(walls.values()))
-        report = startup_torque(pose_rad,joint,acceleration_rad_s2,**options)
-        reaches = {0.:report["mount_lift_endpoint_reach"]}
-        for candidate in report.get("mount_lift_forearm_length_study",{}).get("candidates",[]):
-            reaches[candidate["length_change_m"]] = candidate["endpoint_reach"]
+        reaches = _profile_reaches(pose_rad,joint,acceleration_rad_s2,options)
+        if layout_stock_undersize_m is not None:
+            reduced_h,reduced_w,reduced,invalid = _undersize_reaches(pose_rad,joint,acceleration_rad_s2,options,
+                                                                     height,width,walls,layout_stock_undersize_m,reaches)
         for delta,reach in reaches.items():
             if segments:
                 from .endpoint_floor_ik import sampled_segment_floor, tracking_joint_travel
@@ -2014,6 +2055,19 @@ def compare_startup_profiles(pose_rad,joint,acceleration_rad_s2,*,layout_profile
                         if row["passes"] is not None:
                             row["passes"] = False
                         row["rejection_reasons"] = [*row["rejection_reasons"],*gate_failures]
+                    if layout_stock_undersize_m is not None:
+                        group["stock_undersize_m"] = list(layout_stock_undersize_m)
+                        if t in invalid:
+                            evidence = dict(passes=False,rejection_reasons=[dict(check="invalid_section",detail=invalid[t])])
+                        else:
+                            evidence = reduced[delta,name,t]
+                        row["undersize_case"] = dict(evidence,outer_height_m=reduced_h,outer_width_m=reduced_w)
+                        if evidence["passes"] is not True:
+                            if row["passes"] is not False:
+                                row["passes"] = evidence["passes"]
+                            row["rejection_reasons"] = [*row["rejection_reasons"],dict(check="stock_undersize",
+                                status="failed" if evidence["passes"] is False else "unassessed",
+                                reasons=evidence["rejection_reasons"])]
                     group["candidates"].append(row)
     for group in groups.values():
         ordered = sorted(group["candidates"],key=lambda r:(r["nominal_forearm_mass_kg"],r["outer_height_m"],
@@ -2078,6 +2132,8 @@ if __name__ == "__main__":
     parser.add_argument("--require-continuous-layout-clearance",action="store_true",help="Require a conservative continuous floor-height bound on each requested joint-linear segment")
     parser.add_argument("--layout-clearance-segment",nargs=3,action="append",metavar=("FROM","TO","INTERVALS"),
                         help="Screen profile candidates at explicit joint-linear samples between accepted endpoint poses")
+    parser.add_argument("--layout-stock-undersize-m",type=float,nargs=2,metavar=("HEIGHT_LOSS","WIDTH_LOSS"),
+                        help="Also qualify the section with both outer dimensions reduced by these amounts")
     parser.add_argument("--layout-stock-oversize-m",type=float,nargs=2,metavar=("HEIGHT","WIDTH"),help="Maximum positive increase in each overall stock dimension")
     parser.add_argument("--layout-stock-clearance-reserve-m",type=float,nargs=2,metavar=("HEIGHT","WIDTH"),help="Total assembly gap required on each installed dimension")
     parser.add_argument("--layout-stock-envelope-m",type=float,nargs=2,metavar=("MAX_HEIGHT","MAX_WIDTH"),
@@ -2161,6 +2217,8 @@ if __name__ == "__main__":
         from functools import partial
         if (args.layout_stock_oversize_m is not None or args.layout_stock_clearance_reserve_m is not None) and not args.layout_stock_envelope_m:
             parser.error("Stock fit allowances require --layout-stock-envelope-m")
+        if args.layout_stock_undersize_m is not None and not args.layout_profile_m:
+            parser.error("--layout-stock-undersize-m requires --layout-profile-m")
         if args.layout_stock_envelope_m is not None and not args.layout_profile_m:
             parser.error("--layout-stock-envelope-m requires --layout-profile-m")
         if args.layout_stock_pareto and not args.layout_profile_m:
@@ -2191,7 +2249,7 @@ if __name__ == "__main__":
                            layout_grasp_pin_radius_increments_m=args.layout_grasp_pin_radius_increment_m,
                            apply_layout_grasp_pin_drawings=args.apply_layout_grasp_pin_drawing,layout_stock_pareto=args.layout_stock_pareto,
                            layout_stock_oversize_m=args.layout_stock_oversize_m,layout_stock_clearance_reserve_m=args.layout_stock_clearance_reserve_m,
-                           layout_stock_envelope_m=args.layout_stock_envelope_m) if args.layout_profile_m else startup_torque
+                           layout_stock_envelope_m=args.layout_stock_envelope_m,layout_stock_undersize_m=args.layout_stock_undersize_m) if args.layout_profile_m else startup_torque
         report = evaluate(args.pose_rad, args.joint, args.acceleration_rad_s2,
                          payload_kg=args.payload_kg, payload_com_m=args.payload_com_m, tool_mass_kg=args.tool_mass_kg, tool_com_m=args.tool_com_m, ratio=args.ratio,
                          additional_poses=load_waypoints(args.additional_poses) if args.additional_poses else None, interior_samples=args.interior_samples, gravity_structure=args.gravity_structure,

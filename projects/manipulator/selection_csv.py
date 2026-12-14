@@ -56,6 +56,12 @@ def _candidate_rows(group):
         unmet = {r["check"] for r in reasons} | set(group["missing_requirements"])
         row = dict(base,candidate_status=status,unmet_checks=", ".join(sorted(unmet)),
                    rejection_details=json.dumps(reasons,ensure_ascii=False,separators=(",",":"),allow_nan=False))
+        if "stock_undersize_m" in group:
+            case = candidate["undersize_case"]
+            row.update(undersize_outer_height_m=case["outer_height_m"],undersize_outer_width_m=case["outer_width_m"],
+                       undersize_passes=case["passes"],undersize_forearm_mass_kg=case.get("nominal_forearm_mass_kg"),
+                       undersize_stress_headroom_pa=(case.get("governing_startup_forearm_root_stress") or {}).get("headroom_pa"),
+                       undersize_bending_headroom_m=(case.get("governing_startup_tcp_bending") or {}).get("headroom_m"))
         if "stock_envelope_m" in group:
             row.update(group["stock_envelope_m"])
             for axis in ("height","width"):
@@ -125,6 +131,9 @@ def write_layout_selection_csv(report,path):
 def write_layout_candidates_csv(report,path):
     """Write the governing checks for every catalog candidate and station."""
     columns = _CANDIDATE_COLUMNS
+    if any("stock_undersize_m" in group for group in report["comparisons"]):
+        columns += ("undersize_outer_height_m","undersize_outer_width_m","undersize_passes","undersize_forearm_mass_kg",
+                    "undersize_stress_headroom_pa","undersize_bending_headroom_m")
     if any("stock_envelope_m" in group for group in report["comparisons"]):
         columns += ("max_outer_height_m","max_outer_width_m","outer_height_headroom_m","outer_width_headroom_m")
     if any("stock_fit_allowances_m" in group for group in report["comparisons"]):

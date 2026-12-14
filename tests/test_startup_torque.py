@@ -1862,6 +1862,21 @@ def test_startup_outer_profile_comparison_reruns_actual_forearm_floor_geometry()
         with pytest.raises(ValueError,match="Stock fit allowances"):
             compare_startup_profiles([0.]*6,"j3_elbow",1.,layout_profiles_m=options,layout_stock_envelope_m=envelope,
                                      layout_stock_oversize_m=allowance,**kwargs)
+    assert "undersize_case" not in light
+    reduced=compare_startup_profiles([0.]*6,"j3_elbow",1.,layout_profiles_m=options[:1],
+        layout_stock_undersize_m=(.001,.001),layout_stock_envelope_m=(.076,.043),
+        **(kwargs|{"attachment_layouts":kwargs["attachment_layouts"]|{"dry_probe":kwargs["attachment_layouts"]["probe"]}}))["comparisons"][0]
+    reduced_row=reduced["candidates"][0]
+    actual=reduced_row["undersize_case"]
+    assert reduced["selected"]["outer_height_m"]==.076 and reduced_row["nominal_forearm_mass_kg"]==light["nominal_forearm_mass_kg"]
+    standalone=compare_startup_profiles([0.]*6,"j3_elbow",1.,layout_profiles_m=[(.075,.042,.004,-.0002,.0002)],**kwargs)["comparisons"][0]["candidates"][0]
+    for k in ("governing_startup_forearm_root_stress","governing_startup_tcp_bending","governing_startup_joint","nominal_forearm_mass_kg","passes"):
+        assert actual[k]==standalone[k]
+    assert actual["nominal_forearm_mass_kg"]<light["nominal_forearm_mass_kg"] and reduced_row["stock_envelope"]["outer_height_headroom_m"]==0.
+    broken=compare_startup_profiles([0.]*6,"j3_elbow",1.,layout_profiles_m=options[:1],
+        layout_stock_undersize_m=(.075,.042),**kwargs)["comparisons"][0]
+    assert broken["selected"] is None
+    assert broken["candidates"][0]["undersize_case"]["rejection_reasons"][0]["check"]=="invalid_section"
     def height(row):
         return row["geometry"]["minimum_recovered_clearance"]["height_m"]
     assert height(light)-height(tall)==pytest.approx(.010)

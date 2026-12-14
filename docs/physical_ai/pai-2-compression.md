@@ -1940,6 +1940,41 @@ Bracket width describes numerical resolution. The grid can miss two
 crossings inside one step. These are static estimates without measured
 stiffness or an observed physical failure.
 
+#### Independent crown contact calculation
+
+Does the middle share fall below half because the contact vertex
+changes? We enumerated the vertices that can support the platen within
+its ±2° pitch limit. For each possible triple, let A have rows (1, xᵢ),
+K contain the diagonal spring ratios and y contain the crown heights.
+The intercept and slope q satisfy
+
+```text
+(Aᵀ K A) q = Aᵀ K y − (W/k, 0)ᵀ
+```
+
+We required positive compression at all three supports, checked the
+contact footprint and tested every other vertex for penetration. This
+calculation assumes three loaded vertex contacts. It cannot generally
+resolve lift-off or a resultant distributed along a flat edge.
+
+| At center 3 | Source | WEB |
+| --- | ---: | ---: |
+| Contact indices in archived hulls, zero based | 7, 9, 7 | 36, 42, 43 |
+| Middle crown height above mean outer height at 175° (µm) | <0.001 | 327.786 |
+| Same at 175.5° (µm) | <0.001 | 317.263 |
+| Smallest gap to another vertex at 175.5°, equal rates (µm) | 271.202 | 0.353 |
+
+The contact indices stayed fixed at all 663 grid settings per geometry.
+The WEB middle crown lost 10.52 µm of relative height across the window
+while the same vertices remained active. The static calculation reproduced
+all six transition brackets. Comparing 1,326 middle shares against the
+iterative solver gave a maximum absolute discrepancy below 3 × 10⁻¹³.
+The small gap at the end of the window limits extrapolation beyond it.
+
+Run `python -m scripts.check_triplet_crowns` for the
+[contact coordinates, pitch, gaps and load shares](workcell-web-400-triplet-crowns.json).
+The two solvers share the same archived hulls and vertical spring model.
+
 #### Which roller profiles reproduce the high central load?
 
 We evaluated all eight combinations of source and WEB roller profiles

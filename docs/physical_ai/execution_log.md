@@ -10535,3 +10535,33 @@ The next useful control is an independent geometry check on the roller
 crowns near the baseline transition. The guide and report list were
 checked. All 13 issues remained New without replies, with 43 credits
 remaining and no new jobs or submissions.
+
+### Forearm selection at reduced outside dimensions
+
+Repeat the preceding clearance study using only the four 81.5 × 42.5 mm
+profiles. Add `--layout-stock-undersize-m .0008 .0008` and export the
+[eight candidate rows](offset-grip-undersize.csv). This sensitivity case
+assumes an 80.7 × 41.7 mm section at the lower limits. The 0.8 mm loss
+is illustrative. The positive stock allowance still applies to mounting
+fit. Nominal wall deviations remain ±0.2 mm.
+
+| Nominal wall (mm) | Nominal profile TCP bending (µm) | Reduced profile TCP bending (µm) | Reduced profile peak stress (MPa) | +4 mm result |
+| ---: | ---: | ---: | ---: | --- |
+| 5.6 | 370.121 | 374.106 | 5.203 | Fails both bending checks |
+| 5.8 | 367.402 | 371.290 | 5.063 | Fails reduced profile |
+| 6.0 | 364.883 | 368.681 | 4.933 | Selected |
+| 6.2 | 362.545 | 366.259 | 4.813 | Eligible |
+
+The 6.0 mm wall adds 18.17 g at nominal dimensions, bringing mass to
+608.11 g. Its reduced profile leaves 1.319 µm of the 370 µm allowance.
+No unchanged-length candidate qualified. Entering the reduced sections
+directly without the undersize option reproduced mass and both signed
+structural margins for every row. The two endpoint checks do not bound
+intermediate dimensions, mixed dimensional deviations or motion clearance.
+
+WEB job 400 [direct crown calculation](pai-2-compression.md#independent-crown-contact-calculation)
+reproduced the six transitions with unchanged contact indices on the
+grid. To test the geometric explanation, isolate vertical height errors
+from lateral contact shifts before extending the angle range. The WEB
+guide and dashboard were checked. All 13 issues remained New without
+replies. No jobs or reports were submitted and 43 credits remained.

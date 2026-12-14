@@ -7480,3 +7480,34 @@ manufactured dimensions and signed remaining fit margins separately.
 The candidate CSV includes these fields when an allowance is supplied.
 The allowances qualify fit within a fixed opening. Startup stresses,
 mass and motion still use the specified section geometry and wall cases.
+
+#### Recheck startup loads at reduced outer dimensions
+
+Add `--layout-stock-undersize-m .0002 .0002` to the 82 × 43.5 mm
+opening study to test an additional manufactured section with both
+overall dimensions 0.2 mm below nominal. For each nominal profile
+the solver rebuilds the arm with that section and recovers the loaded
+layout endpoints. At the reduced dimensions it recomputes mass,
+gravity holding demand, static stress and displacement, and zero-speed
+startup joint demand, root stress and TCP bending for the same specified
+wall cases and loads.
+
+Selection requires both endpoint designs to qualify. The selected
+stock, mass ranking, stock-envelope margins and Pareto objective values
+refer to nominal stock. Read `undersize_case` for the reduced stock's
+separate mass, governing pose, load and rejection reasons. A reduced
+wall case that cannot form a valid section disqualifies that gauge.
+The candidate CSV includes reduced dimensions, mass and signed stress
+and bending margins. This option assesses the nominal and simultaneous
+reduction cases. Intermediate dimensions, independently varied height
+and width, and inter-pose clearance on the smaller arm require their
+own assessment.
+
+In the +4 mm offset-grip group, the 76 × 43 × 7.2 mm stock clears the
+370 µm startup bending limit by 0.820 µm at nominal outside dimensions.
+Reducing the section to 75.8 × 42.8 mm changes its nominal-wall mass from
+0.681517 to 0.678911 kg. With the 7.0 mm wall at the extended pose,
+the reduced section reaches 370.219 µm at the working point and
+exceeds the limit by 0.219 µm. The 86 mm profile remains outside the
+installation envelope, and the 82 mm profile still fails bending.
+This three-profile catalog therefore returns `no_match`.
