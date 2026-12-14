@@ -240,7 +240,7 @@ def screen(limits_nm, target_kg=SPEC.payload_kg, margin=SPEC.torque_margin, *,
            tool_mass_kg=0.0, tool_com_m=(0.0, 0.0, 0.0), payload_com_m=(0., 0., 0.),
            waypoints=None, interior_samples=0, section_overrides=None, compare_structural_response=False, joint_stiffness_nm_rad=None,
            tool_displacement_limit_m=None, report_tube_torsion=False, candidate_capacity_check=None, candidate_root_stress_limit_pa=None, candidate_play_capacity=None,
-           root_normal_limits=None, report_root_corners=False, report_holding_torques=False, elastic_play_spans=None, elastic_play_limit_m=None, beam_axial_limit_m=None, beam_axial_capacity=False, beam_axial_stress_limit_pa=None, beam_axial_shear_limit_pa=None, beam_axial_von_mises_limit_pa=None, report_column_loads=False, report_plate_loads=False, tcp_bending_limit=None, forearm_stress_limit_pa=None, size_tool_mass=False, forearm_walls_m=None, forearm_wall_deviations_m=None, forearm_profiles_m=None, check_selected_clearance=False, min_forearm_gap_m=None, pose_forearm_gaps=None, export_selected_directory=None, size_tool_com_x=False):
+           root_normal_limits=None, report_root_corners=False, report_holding_torques=False, elastic_play_spans=None, elastic_play_limit_m=None, beam_axial_limit_m=None, beam_axial_capacity=False, beam_axial_stress_limit_pa=None, beam_axial_shear_limit_pa=None, beam_axial_von_mises_limit_pa=None, report_column_loads=False, report_plate_loads=False, tcp_bending_limit=None, forearm_stress_limit_pa=None, size_tool_mass=False, forearm_walls_m=None, forearm_wall_deviations_m=None, forearm_profiles_m=None, check_selected_clearance=False, min_forearm_gap_m=None, pose_forearm_gaps=None, export_selected_directory=None, size_tool_com_x=False, tool_com_x_tolerance_m=None):
     """Screen the reference arm and optionally one combination of link sections.
 
     report_tube_torsion adds a separate forward response for the wall selector.
@@ -248,6 +248,10 @@ def screen(limits_nm, target_kg=SPEC.payload_kg, margin=SPEC.torque_margin, *,
     candidate_capacity_check selects the displacement response key and tolerance
     for a torque-and-displacement payload interval on the candidate geometry.
     """
+    if tool_com_x_tolerance_m is not None:
+        if forearm_walls_m is None or not math.isfinite(tool_com_x_tolerance_m) or tool_com_x_tolerance_m < 0:
+            raise ValueError("Tool X tolerance needs a wall catalog and a finite nonnegative half-width")
+        size_tool_com_x = True
     if size_tool_mass and tcp_bending_limit is None:
         raise ValueError("Tool mass sizing requires a TCP bending limit")
     if tcp_bending_limit is not None:
@@ -507,6 +511,21 @@ def screen(limits_nm, target_kg=SPEC.payload_kg, margin=SPEC.torque_margin, *,
         for row in options:
             if size_tool_com_x:
                 row["common_tool_com_x_interval"] = _common_tool_x(row)
+            if tool_com_x_tolerance_m is not None:
+                common = row["common_tool_com_x_interval"]
+                lo,hi = tool_com_m[0]-tool_com_x_tolerance_m, tool_com_m[0]+tool_com_x_tolerance_m
+                if not math.isfinite(lo) or not math.isfinite(hi):
+                    raise ValueError("Nonfinite requested tool X range")
+                low_deficit = high_deficit = None
+                if common["feasible"]:
+                    a,b = common["minimum_x_m"],common["maximum_x_m"]
+                    low_deficit = 0. if a is None else max(0.,a-lo)
+                    high_deficit = 0. if b is None else max(0.,hi-b)
+                passes = low_deficit == 0. and high_deficit == 0.
+                row["tool_com_x_tolerance"] = dict(requested_min_m=lo, requested_max_m=hi, passes=passes,
+                        lower_shortfall_m=low_deficit, upper_shortfall_m=high_deficit,
+                        fixed_x_checks_pass=row["eligible"])
+                row["eligible"] = row["eligible"] and passes
             row["extra_mass_vs_lightest_catalog_kg"] = row["forearm_mass_kg"] - lightest
         chosen = min((row for row in options if row["eligible"]), key=lambda row:row["forearm_mass_kg"], default=None)
         selection = dict(selected=chosen, options=options)
@@ -597,6 +616,7 @@ if __name__ == "__main__":
     parser.add_argument("--forearm-profile-m", nargs=2, type=float, action="append", metavar=("HEIGHT_M","WIDTH_M"),
                         help="Candidate outer dimensions for every listed forearm wall, repeat per profile")
     parser.add_argument("--forearm-walls-m", type=float, nargs="+", help="Select the lightest actual wall meeting holding, TCP bending and forearm stress limits")
+    parser.add_argument("--tool-com-x-tolerance-m", type=float, help="Require the full interval ± this half-width about the specified tool center X for each catalog stock case")
     parser.add_argument("--size-tool-com-x", action="store_true", help="Find the holding-only signed tool-local X center interval with Y/Z and both masses fixed")
     parser.add_argument("--size-tool-mass", action="store_true",
                         help="Find tool masses meeting only the static TCP bending limit at the specified tool CoM")
@@ -608,7 +628,7 @@ if __name__ == "__main__":
         waypoints = load_waypoints(args.waypoints) if args.waypoints else None
         result = screen(args.limits_nm, args.target_kg, args.margin,
                         waypoints=waypoints, interior_samples=args.interior_samples,
-                        tcp_bending_limit=args.tcp_bending_limit, forearm_stress_limit_pa=args.forearm_stress_limit_pa, size_tool_mass=args.size_tool_mass, size_tool_com_x=args.size_tool_com_x, forearm_walls_m=args.forearm_walls_m, forearm_profiles_m=args.forearm_profile_m, check_selected_clearance=args.check_selected_clearance, min_forearm_gap_m=args.min_forearm_gap_m, pose_forearm_gaps=args.pose_forearm_gap, export_selected_directory=args.export_selected, forearm_wall_deviations_m=args.forearm_wall_deviation_m,
+                        tcp_bending_limit=args.tcp_bending_limit, forearm_stress_limit_pa=args.forearm_stress_limit_pa, size_tool_mass=args.size_tool_mass, size_tool_com_x=args.size_tool_com_x, tool_com_x_tolerance_m=args.tool_com_x_tolerance_m, forearm_walls_m=args.forearm_walls_m, forearm_profiles_m=args.forearm_profile_m, check_selected_clearance=args.check_selected_clearance, min_forearm_gap_m=args.min_forearm_gap_m, pose_forearm_gaps=args.pose_forearm_gap, export_selected_directory=args.export_selected, forearm_wall_deviations_m=args.forearm_wall_deviation_m,
                         elastic_play_spans=args.elastic_play_span, elastic_play_limit_m=args.elastic_play_limit_m,
                         section_overrides=_parse_sections(args.compare_section), compare_structural_response=args.compare_structural_response,
                         joint_stiffness_nm_rad=args.joint_stiffness_nm_rad,

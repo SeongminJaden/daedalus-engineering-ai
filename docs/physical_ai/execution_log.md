@@ -8408,3 +8408,15 @@ selection even though a feasible adjustment exists.
 
 The browser was in active use. The last verified WEB record remains
 13 New reports and 43 credits. A live reply check is pending.
+
+### 2026-12-14 · Screen a specified tool balance tolerance
+
+On the 75 × 44 mm profile, +50 ±1 mm failed at the 3.6 mm wall.
+Recentring the mass distribution at +49.9 mm accepted the same half-width
+at all three tested walls. Forward calculations at +50.9 and +51 mm
+gave shoulder rating margins of +0.0002703 and −0.0002691 N·m,
+respectively. The working point and the workpiece stayed fixed.
+[Static limits and reproduction](../../core/assembly/README.md#require-a-tool-center-placement-tolerance).
+
+A refreshed WEB dashboard confirmed 13 New reports with no replies
+and a balance of 43 credits. No new job was submitted.

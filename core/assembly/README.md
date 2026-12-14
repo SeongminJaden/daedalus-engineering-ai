@@ -5336,3 +5336,22 @@ bounds concern static loading at the three specified thicknesses. The
 within the tool. At +52 mm the nominal wall passes, but the thick endpoint
 fails. The selector evaluates the entered center and any required CAD
 clearance independently of the available adjustment range.
+
+#### Require a tool center placement tolerance
+
+For the preceding 75 × 44 mm candidate, add `--tool-com-x-tolerance-m .001`
+to require ±1 mm about the X coordinate given by `--tool-com-m`. This option
+computes the common interval automatically and gates selection before CAD
+export. With a +50 mm center, the requested range is +49 to +51 mm.
+The fixed-center design passes, but the +51 mm end exceeds the common
+upper bound by **0.049884 mm**. The recorded upper witness is the extended
+shoulder on the 3.6 mm wall. Restricting the catalog to this profile
+therefore produces no selection and no exported bundle.
+
+Move the specified center to +49.9 mm (`--tool-com-m .0499 0 0`) and
+retain the same 1 mm half-width. The required +48.9 to +50.9 mm interval
+passes, with 0.050116 mm remaining at its upper end. These coordinates
+describe tool mass redistribution at fixed workpiece and TCP locations.
+Nominal and the two specified wall thicknesses are checked at the nine
+poses. The tool X requirement covers every coordinate between its endpoints
+under the affine static gravity model.

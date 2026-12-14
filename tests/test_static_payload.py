@@ -743,3 +743,25 @@ def test_tool_x_redistribution_structural_bounds_and_common_stock_replay():
         assert not analyze(x+1e-6,tolerance,stress)["candidate"][flag]["passes"]
     outside = analyze(.052,catalog=True)["static_forearm_gauge_selection"]
     assert outside["selected"] is None and outside["options"][0]["common_tool_com_x_interval"]["feasible"]
+
+
+def test_tool_x_tolerance_is_catalog_gate_and_blocks_failed_export(tmp_path):
+    from projects.manipulator.payload import screen
+    def catalog(x,tol,**extra):
+        return screen([10,154,130,15,66,15],20.,1.1,tool_mass_kg=.5,tool_com_m=[x,0,0],payload_com_m=[.08,.04,.02],
+                      waypoints={"primary":[0,.5,-1,.2,.5,.3],"extended":[0]*6,"folded":[0,.7,-1.4,0,.7,0]},interior_samples=3,
+                      forearm_walls_m=[.0035],forearm_profiles_m=[(.075,.044)],forearm_wall_deviations_m=[(.0035,-.0001,.0001)],
+                      tcp_bending_limit=[.1,0,0,.00037],forearm_stress_limit_pa=7e6,tool_com_x_tolerance_m=tol,
+                      **extra)["static_forearm_gauge_selection"]
+    rejected = catalog(.05,.001)
+    assert rejected["selected"] is None
+    check = rejected["options"][0]["tool_com_x_tolerance"]
+    assert check["fixed_x_checks_pass"] and check["lower_shortfall_m"] == 0.
+    assert check["upper_shortfall_m"] == pytest.approx(.0000498841064)
+    assert catalog(.0499,.001)["selected"]["tool_com_x_tolerance"]["passes"]
+    assert catalog(.05,0.)["selected"]["tool_com_x_tolerance"]["passes"]
+    with pytest.raises(ValueError,match="No eligible static"):
+        catalog(.05,.001,export_selected_directory=tmp_path/"failed")
+    assert not (tmp_path/"failed").exists()
+    with pytest.raises(ValueError,match="half-width"):
+        catalog(.05,-.001)
