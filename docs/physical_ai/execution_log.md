@@ -8698,3 +8698,20 @@ mesh. The rigid source model placed none there. The small source gap
 makes the result sensitive to compliance. This offline analysis extends
 the existing contact record. The WEB dashboard showed 13 New reports
 without replies and 43 credits. No upload or duplicate report was made.
+
+### 2026-12-14 · Elbow braking power and compliant roller supports
+
+With the 95% braking curve the 49:1, 50:1 and 51:1 reductions require
+205.307375, 205.703375 and 206.107375 W of peak mechanical absorption.
+An illustrative 205.5 W cap leaves only 49:1 eligible. At full extension,
+−2 rad/s and +4 rad/s², the independent calculation
+2 × (0.8 × 122.3146093767 + 0.002 × ratio²) matched all 21 peak values.
+This calculation uses actual modeled shaft torque including rotor inertia.
+Electrical recovery, thermal duty and hardware ratings remain unverified.
+
+An [offline spring calculation](pai-2-compression.md#does-roller-compliance-redistribute-the-load)
+tested the rigid-contact assumption for job 400. At 0.5 mm of full-load
+spring travel the source and decoded center rollers carried 33.33% and
+92.44% respectively. The spring travel values are hypothetical.
+The refreshed WEB dashboard showed 13 New reports without replies and
+43 credits. No further service job was run.

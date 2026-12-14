@@ -1017,3 +1017,36 @@ def test_fractional_braking_reduction_status_and_independent_primary_failure():
         record=evaluate(speeds,points)["braking_derating"]
         assert record["status"]==status and record["maximum_additional_reduction_fraction"] is None
     assert evaluate((-4,1),[(0,4),(4,4)])["braking_derating"]["maximum_additional_reduction_fraction"]==0.
+
+
+def test_peak_absorbed_shaft_power_has_signed_witness_and_inclusive_limit():
+    from fractions import Fraction as F
+    from projects.manipulator.startup_torque import _common_motor_peaks
+    rows=[("p","axis",F(4),F(0),F(1),F(100))]
+    def case(speeds,limit,reserve):
+        return _common_motor_peaks(rows,"axis",speeds,(1.,1.),[2],.25,reserve,(.8,.5,.75),
+                                   braking_power_limit_w=limit)["candidates"][0]["shaft_braking_power"]
+    # Backdriven load gives 5*.5/2; rotor contributes .25*2. Shaft speed = -6.
+    power=case((-3,1),10.5,.5)
+    assert power["peak_w"] == 10.5 and power["passes"] and power["spare_w"] == 0.
+    assert power["witness"]["signed_power_w"] == -10.5
+    assert power["witness"]["motor_nm"] == 1.75
+    assert not case((-3,1),10.49,0.)["passes"]
+    motoring=case((0,1),0.,0.)
+    assert motoring["passes"] and not motoring["braking_observed"] and motoring["witness"] is None
+
+
+def test_absorption_cap_reselects_curve_eligible_ratio():
+    run=startup_torque([0,.5,-1,.2,.5,.3],"j3_elbow",4.,payload_kg=20.6,payload_com_m=(.08,.04,.02),
+        tool_mass_kg=.5,tool_com_m=(.051,0,0),section_overrides={"forearm":Section(.076,.043,.0036)},
+        acceleration_range_rad_s2=(-4,4),speed_range_rad_s=(-2,1),rating_reserve=1/11,
+        limits_nm=[10,190,135,15,69,15],additional_poses={"extended":[0]*6,"folded":[0,.7,-1.4,0,.7,0]},
+        interior_samples=3,motor_ratios=list(range(40,61)),rotor_inertia_kg_m2=.0005,transmission=(.9,.8,.85),
+        shaft_curve=[(0,3.5),(50,3.2),(100,2.4),(120,1.8)],shaft_braking_curve=[(0,3.325),(50,3.04),(100,2.28),(120,1.71)],
+        braking_power_limit_w=205.5)
+    motor=run["candidate"]["common_motion_motor_sizing"]
+    assert motor["ratios_within_curve"] == [49,50,51]
+    assert [r["ratio"] for r in motor["combined_selection"]["ranked_eligible"]] == [49]
+    selected=next(r for r in motor["candidates"] if r["ratio"]==49)
+    assert selected["shaft_braking_power"]["peak_w"] == pytest.approx(205.307375003)
+    assert selected["shaft_braking_power"]["witness"]["pose"] == "extended"

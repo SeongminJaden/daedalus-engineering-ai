@@ -387,6 +387,36 @@ for mesh in ("source", "decoded"):
         print(mesh, case.get("x_offset_mm", 0), [round(100*s, 4) for s in shares])
 ```
 
+#### Does roller compliance redistribute the load?
+
+At the nominal load line we let each roller translate vertically on
+an identical compression-only linear spring. The parameter W/k is the
+travel of one roller if it carried the entire load W at stiffness k.
+The trial values span the observed gap scale. We have no measured k.
+
+| W/k (mm) | Source roller 20 share | WEB roller 20 share |
+| ---: | ---: | ---: |
+| 0.001 | 30.95% | 99.93% |
+| 0.100 | 33.31% | 99.93% |
+| 0.500 | 33.33% | 92.44% |
+| 1.000 | 33.33% | 62.88% |
+
+Even 0.001 mm of full-load travel changes the rigid source prediction
+substantially. On the export, roller 19 remains unloaded at 0.100 mm
+and carries 3.76% at 0.500 mm. The difference in center load share
+persists across all four scenarios and decreases as compliance increases.
+
+For each trial pitch the highest projected point of each roller sets
+its spring compression, clipped at zero. Vertical force balance sets
+the platen height. Bisection on pitch balances moments about the load
+line within ±2°. This planar model assumes vertical reactions and
+rigid roller profiles. It omits local indentation and transient loads.
+
+Replay with `python -m scripts.measure_platen_compliance` from the
+repository root with the archived job 400 files under
+`artifacts/beta/complex-workcell-001`. The script checks both input hashes.
+[Per-roller shares and equilibrium pitch](workcell-web-400-platen-compliance.json).
+
 ### Roller axle sections in WEB job 400
 
 The conveyor source has 24 rollers and 48 cylindrical pins joining their

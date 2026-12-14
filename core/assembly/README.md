@@ -5717,3 +5717,22 @@ Missing braking speed coverage, an insufficient braking envelope and
 absence of braking each have a distinct status and no numeric allowance.
 The separate `primary_curve_passes` and `primary_failure` fields retain
 driving or stationary failures even when the braking allowance is positive.
+
+#### Apply a mechanical shaft absorption limit
+
+Add `--shaft-braking-power-limit-w 205.5` to the preceding nine-pose
+study with the example 5% braking derating. The torque curves admit
+49:1, 50:1 and 51:1. Their largest absorbed mechanical shaft powers are
+205.307375, 205.703375 and 206.107375 W respectively. **Only 49:1**
+meets the 205.5 W cap together with the shaft curves and all joint
+ratings, leaving 0.192625 W of power headroom.
+
+At 49:1 the governing posture is full extension, with joint speed
+−2 rad/s and acceleration +4 rad/s². Net motor shaft torque
++2.094973 N·m at −98 rad/s gives signed mechanical power
+−205.307375 W. Each candidate's `shaft_braking_power` record gives the
+maximum of zero and minus the signed power, including rotor torque.
+A case with no negative shaft power has a zero peak and no braking
+witness. The calculation uses physical torque before the rating reserve.
+Electrical bus voltage, regeneration efficiency and braking energy over
+a duty cycle require additional drive or trajectory data.
