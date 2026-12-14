@@ -1910,6 +1910,26 @@ def test_startup_outer_profile_comparison_reruns_actual_forearm_floor_geometry(m
     for invalid in (-1.,float("nan"),True):
         with pytest.raises(ValueError,match="headroom must be finite"):
             compare_startup_profiles([0.]*6,"j3_elbow",1.,layout_stock_joint_headroom_nm=invalid,**tight_config)
+    # Replay each load separately. Every corner has a valid radial/axial
+    # stock comparison; a large workpiece overloads an otherwise passing arm.
+    for extra_mass in (0.,500.):
+        request=compare_startup_profiles([0.]*6,"j3_elbow",1.,layout_extra_payload_kg=extra_mass,**tight_config)
+        group=request["comparisons"][0]
+        row=group["candidates"][0]
+        payload=row["payload_cases"]
+        assert payload["nominal"]["passes"] is True
+        load=dict(kwargs["attachment_layout_loads"]["probe"],payload_kg=1.+extra_mass)
+        direct=compare_startup_profiles([0.]*6,"j3_elbow",1.,
+              **(tight_config|{"attachment_layout_loads":{"probe":load}}))["comparisons"][0]["candidates"][0]
+        assert payload["high"]["governing_dimension_cases"]==direct["governing_dimension_cases"]
+        assert payload["high"]["passes"]==direct["passes"]==(extra_mass==0)
+        assert (group["selected"] is not None)==(extra_mass==0)
+        assert payload["high"]["payload_kg"]==1.+extra_mass and payload["high"]["payload_com_m"]==[0.]*3
+        assert next(_candidate_rows(group))["high_payload_joint_headroom_nm"]==direct["governing_dimension_cases"]["joint"]["headroom_nm"]
+    assert kwargs["attachment_layout_loads"]["probe"]["payload_kg"]==1.
+    for invalid in (-1.,True,float("inf")):
+        with pytest.raises(ValueError,match="Extra layout payload"):
+            compare_startup_profiles([0.]*6,"j3_elbow",1.,layout_extra_payload_kg=invalid,**tight_config)
     def isolated_failure(pose,joint,acceleration,options,height,width,walls,losses,nominal):
         label="height_only" if losses[1]==0 else "width_only" if losses[0]==0 else "both"
         evidence=dict(corners[label])

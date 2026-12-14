@@ -7571,3 +7571,29 @@ installed. Its 0.629330 N·m spare falls 0.000670 N·m short of the
 illustrative 0.63 N·m allowance. This is the only failed check for
 that profile. The other two profiles also fail bending, leaving
 `no_match` in this catalog.
+
+#### Compare two workpiece loads at the same grip
+
+Add `--layout-extra-payload-kg 0.1` to the profile comparison to load
+each named layout with its specified workpiece mass and again with an
+additional 100 g at its specified workpiece center. The tool keeps
+its separate mass and center. Each assessment repeats the same wall,
+outer-dimension, pose, geometry, structural and actuator checks.
+Selection requires both workpiece masses to qualify. The calculation
+assesses two load cases at the same grip; a mechanically different
+workpiece needs its own attachment geometry and mass distribution.
+
+Read `payload_cases.nominal` and `payload_cases.high` for the mass,
+center, verdict, rejection reasons and dimension witnesses. The candidate
+CSV reports both load verdicts and both sets of stress, working-point
+bending and startup torque headroom. Ranking uses nominal forearm stock
+mass and the nominal-load Pareto measures among jointly eligible stocks.
+
+Use the 87 × 49 mm opening from the preceding example with
+`--layout-stock-joint-headroom-nm .5 --layout-extra-payload-kg .1`.
+At +4 mm extension the 86 × 48 × 4.5 mm option passes at 20.6 kg with
+0.629330 N·m spare on the shoulder. At 20.7 kg it requires
+195.771137 N·m against a 195.5 N·m rating, before the additional
+0.5 N·m allowance. The peak TCP displacement increases from 366.875
+to 368.583 µm; peak root stress rises from 5.176 to 5.200 MPa. Both
+structural checks pass at high load. The joint rating rejects the stock.

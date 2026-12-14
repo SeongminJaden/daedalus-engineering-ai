@@ -1827,7 +1827,66 @@ def _dimension_margins(cases):
     return result
 
 
-def compare_startup_profiles(pose_rad,joint,acceleration_rad_s2,*,layout_profiles_m,layout_clearance_segments=None,
+def _select_profile_stock(group,pareto,strategies):
+    if pareto:
+        _compare_pareto_stock(group)
+    selected = next((row for row in group["candidates"] if row["passes"]),None)
+    group["selected"] = ({key:selected[key] for key in ("outer_height_m","outer_width_m","nominal_wall_m",
+                          "nominal_forearm_mass_kg")} if selected else None)
+    if selected and strategies:
+        decisions = selected["geometry"]["pin_station_qualification"]["attachments"]
+        group["selected"]["applied_pin_drawings"] = {name:dict(strategy=strategy,radii_m=decisions[name]["applied_radii_m"])
+                                                    for name,strategy in strategies.items()}
+    group["status"] = "incomplete_requirements" if group["missing_requirements"] else ("selected" if selected else "no_match")
+
+
+def _payload_case(row,load):
+    margins = row.get("governing_dimension_cases")
+    if margins is None:
+        cases = {"nominal":row}
+        if "undersize_case" in row:
+            cases["both"] = row["undersize_case"]
+        margins = _dimension_margins(cases)
+    return dict(payload_kg=load["payload_kg"],payload_com_m=list(load["payload_com_m"]),
+                passes=row["passes"],rejection_reasons=list(row["rejection_reasons"]),
+                governing_dimension_cases=margins)
+
+
+def compare_startup_profiles(pose_rad,joint,acceleration_rad_s2,*,layout_profiles_m,layout_extra_payload_kg=None,**options):
+    """Compare explicit forearm stock over the requested layout payload mass cases."""
+    if layout_extra_payload_kg is not None and (isinstance(layout_extra_payload_kg,bool) or
+            not isinstance(layout_extra_payload_kg,(int,float)) or not math.isfinite(layout_extra_payload_kg) or layout_extra_payload_kg<0):
+        raise ValueError("Extra layout payload must be a finite nonnegative mass in kg")
+    args = (pose_rad,joint,acceleration_rad_s2)
+    nominal = _compare_single_payload_profiles(*args,layout_profiles_m=layout_profiles_m,**options)
+    if layout_extra_payload_kg is None:
+        return nominal
+    loads = options["attachment_layout_loads"]
+    high_loads = {name:dict(load,payload_kg=load["payload_kg"]+layout_extra_payload_kg) for name,load in loads.items()}
+    high = (_compare_single_payload_profiles(*args,layout_profiles_m=layout_profiles_m,
+            **(options|{"attachment_layout_loads":high_loads})) if layout_extra_payload_kg else nominal)
+    def stock_key(row):
+        return row["outer_height_m"],row["outer_width_m"],row["nominal_wall_m"]
+    high_groups = {(g["layout"],g["length_change_m"]):g for g in high["comparisons"]}
+    for group in nominal["comparisons"]:
+        name = group["layout"]
+        group["extra_payload_kg"] = layout_extra_payload_kg
+        high_group = high_groups[name,group["length_change_m"]]
+        high_stocks = {stock_key(row):row for row in high_group["candidates"]}
+        for row in group["candidates"]:
+            high_case = _payload_case(high_stocks[stock_key(row)],high_loads[name])
+            row["payload_cases"] = {"nominal":_payload_case(row,loads[name]),"high":high_case}
+            if high_case["passes"] is not True:
+                if row["passes"] is not False:
+                    row["passes"] = high_case["passes"]
+                row["rejection_reasons"] = [*row["rejection_reasons"],dict(check="high_layout_payload",
+                    payload_kg=high_case["payload_kg"],status="failed" if high_case["passes"] is False else "unassessed",
+                    reasons=high_case["rejection_reasons"])]
+        _select_profile_stock(group,options.get("layout_stock_pareto"),dict(options.get("apply_layout_grasp_pin_drawings") or ()))
+    return nominal
+
+
+def _compare_single_payload_profiles(pose_rad,joint,acceleration_rad_s2,*,layout_profiles_m,layout_clearance_segments=None,
                              require_continuous_layout_clearance=False,layout_tracking_error_rad=None,size_layout_tracking_error_scale=False,scale_layout_tracking_joints=None,check_layout_tracking_travel=False,layout_interference_pairs=None,require_continuous_layout_separation=False,require_tracking_layout_separation=False,minimum_layout_separation_m=None,layout_attachment_interference_pairs=None,layout_grasp_uncertainties=None,layout_grasp_pivots_m=None,layout_grasp_axes=None,size_layout_grasp_rotation=False,size_layout_grasp_translation=False,size_layout_grasp_scale=False,size_layout_grasp_axis_cone=False,layout_grasp_pin_stations_m=None,layout_grasp_pin_span_tolerances_m=None,require_layout_grasp_pin_stations=False,layout_grasp_pin_clearance_reserves_m=None,layout_grasp_pin_radius_increments_m=None,apply_layout_grasp_pin_drawings=None,layout_stock_pareto=False,layout_stock_envelope_m=None,layout_stock_oversize_m=None,layout_stock_clearance_reserve_m=None,layout_stock_undersize_m=None,layout_stock_undersize_corners=False,layout_stock_joint_headroom_nm=None,**kwargs):
     """Compare outside profiles at independently recovered endpoints for each layout and length."""
     if (not layout_profiles_m or not kwargs.get("layout_startup_torque") or not kwargs.get("attachment_layout_loads")
@@ -2127,16 +2186,7 @@ def compare_startup_profiles(pose_rad,joint,acceleration_rad_s2,*,layout_profile
         group["candidates"] = ordered
         if layout_stock_envelope_m is not None:
             _apply_stock_envelope(group,*layout_stock_envelope_m,layout_stock_oversize_m,layout_stock_clearance_reserve_m)
-        if layout_stock_pareto:
-            _compare_pareto_stock(group)
-        selected = next((row for row in ordered if row["passes"]),None)
-        group["selected"] = ({key:selected[key] for key in ("outer_height_m","outer_width_m","nominal_wall_m",
-                              "nominal_forearm_mass_kg")} if selected else None)
-        if selected and strategies:
-            decisions = selected["geometry"]["pin_station_qualification"]["attachments"]
-            group["selected"]["applied_pin_drawings"] = {name:dict(strategy=strategy,radii_m=decisions[name]["applied_radii_m"])
-                                                        for name,strategy in strategies.items()}
-        group["status"] = "incomplete_requirements" if group["missing_requirements"] else ("selected" if selected else "no_match")
+        _select_profile_stock(group,layout_stock_pareto,strategies)
     return dict(stroke_envelope_links=links,comparisons=list(groups.values()))
 
 
@@ -2184,6 +2234,7 @@ if __name__ == "__main__":
     parser.add_argument("--require-continuous-layout-clearance",action="store_true",help="Require a conservative continuous floor-height bound on each requested joint-linear segment")
     parser.add_argument("--layout-clearance-segment",nargs=3,action="append",metavar=("FROM","TO","INTERVALS"),
                         help="Screen profile candidates at explicit joint-linear samples between accepted endpoint poses")
+    parser.add_argument("--layout-extra-payload-kg",type=float,help="Also qualify each layout at this additional workpiece mass and its specified workpiece center")
     parser.add_argument("--layout-stock-joint-headroom-nm",type=float,help="Minimum extra output torque rating on every axis across four stock dimension cases")
     parser.add_argument("--layout-stock-undersize-corners",action="store_true",help="Also check separate height-only and width-only losses")
     parser.add_argument("--layout-stock-undersize-m",type=float,nargs=2,metavar=("HEIGHT_LOSS","WIDTH_LOSS"),
@@ -2271,6 +2322,8 @@ if __name__ == "__main__":
         from functools import partial
         if (args.layout_stock_oversize_m is not None or args.layout_stock_clearance_reserve_m is not None) and not args.layout_stock_envelope_m:
             parser.error("Stock fit allowances require --layout-stock-envelope-m")
+        if args.layout_extra_payload_kg is not None and not args.layout_profile_m:
+            parser.error("--layout-extra-payload-kg requires --layout-profile-m")
         if args.layout_stock_joint_headroom_nm is not None and not args.layout_stock_undersize_corners:
             parser.error("--layout-stock-joint-headroom-nm requires --layout-stock-undersize-corners")
         if args.layout_stock_undersize_corners and args.layout_stock_undersize_m is None:
@@ -2307,7 +2360,7 @@ if __name__ == "__main__":
                            layout_grasp_pin_radius_increments_m=args.layout_grasp_pin_radius_increment_m,
                            apply_layout_grasp_pin_drawings=args.apply_layout_grasp_pin_drawing,layout_stock_pareto=args.layout_stock_pareto,
                            layout_stock_oversize_m=args.layout_stock_oversize_m,layout_stock_clearance_reserve_m=args.layout_stock_clearance_reserve_m,
-                           layout_stock_envelope_m=args.layout_stock_envelope_m,layout_stock_undersize_m=args.layout_stock_undersize_m,layout_stock_undersize_corners=args.layout_stock_undersize_corners,layout_stock_joint_headroom_nm=args.layout_stock_joint_headroom_nm) if args.layout_profile_m else startup_torque
+                           layout_stock_envelope_m=args.layout_stock_envelope_m,layout_stock_undersize_m=args.layout_stock_undersize_m,layout_stock_undersize_corners=args.layout_stock_undersize_corners,layout_stock_joint_headroom_nm=args.layout_stock_joint_headroom_nm,layout_extra_payload_kg=args.layout_extra_payload_kg) if args.layout_profile_m else startup_torque
         report = evaluate(args.pose_rad, args.joint, args.acceleration_rad_s2,
                          payload_kg=args.payload_kg, payload_com_m=args.payload_com_m, tool_mass_kg=args.tool_mass_kg, tool_com_m=args.tool_com_m, ratio=args.ratio,
                          additional_poses=load_waypoints(args.additional_poses) if args.additional_poses else None, interior_samples=args.interior_samples, gravity_structure=args.gravity_structure,

@@ -1042,3 +1042,16 @@ def test_fixed_height_shift_counts_unloaded_commands_and_strict_improvements():
     assert report["worst"]["degrees"] == 22.
     with pytest.raises(ValueError, match="paired"):
         summarize(angles, source, raw, fixed[:-1])
+
+
+def test_center_offset_fit_minimizes_absolute_errors_and_favors_small_shifts():
+    from scripts.fit_center_offset import select
+
+    errors = np.array([[.1, -.1], [.03, .03], [.02, -.06]])
+    assert select(errors, [-10, 0, 10]) == 1
+    assert select(np.zeros_like(errors), [-10, 0, 10]) == 1
+    assert select(errors[[2, 0, 1]], [10, -10, 0]) == 2
+    with pytest.raises(ValueError, match="finite"):
+        select(np.array([[np.nan]]), [0])
+    with pytest.raises(ValueError, match="finite"):
+        select(errors, [0])

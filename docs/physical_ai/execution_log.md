@@ -10629,3 +10629,31 @@ with a center-only correction fitted over multiple angles and evaluated
 on held-out angles. The WEB guide and dashboard were checked. All 13
 reports remained New without replies. No job or issue was submitted
 and 43 credits remained.
+
+### Payload sensitivity at the shoulder limit
+
+Retain the preceding joint margin study with only the 81.5 × 42.5 × 6.0 mm
+nominal stock. Add `--layout-extra-payload-kg .01` and export the
+[two length cases](offset-grip-payload.csv). The added 10 g is a sensitivity
+probe at the existing workpiece center of mass. Tool mass and grip geometry
+remain fixed. The following results use the +4 mm extension.
+
+| Workpiece mass | Peak root stress (MPa) | Peak TCP bending (µm) | Shoulder rating required (N·m) | Spare after 0.30 N·m allowance (N·m) |
+| ---: | ---: | ---: | ---: | ---: |
+| 20.60 kg | 4.933 | 368.681 | 195.189 | +0.011 |
+| 20.61 kg | 4.936 | 368.853 | 195.279 | −0.079 |
+
+The 195.5 N·m rating still covers the higher demand. The extra
+0.30 N·m allowance raises the screening requirement to 195.579 N·m.
+That criterion alone rejects the extended design. Neither length
+qualifies under both loads. A separate run with 20.61 kg entered
+directly reproduced the three governing margins. This two-point check
+does not establish a payload rating or hardware capacity.
+
+WEB job 400 [multi-angle fit](pai-2-compression.md#fitting-the-middle-support-on-multiple-angles)
+reduced mean error but added six majority decisions on 696 held-out
+angles. Keep the original WEB geometry. The next experiment should
+test whether a coarser command schedule can capture narrow excursions
+on other roller triplets. The WEB guide and report list were reviewed.
+All 13 issues remained New without replies. No new jobs or reports
+were submitted and 43 credits remained.

@@ -2036,6 +2036,41 @@ full-turn results. This offline adjustment tests a proposed mitigation.
 The archived WEB export was unchanged. The zero-load predictions apply
 to the static spring model and have no hardware confirmation.
 
+#### Fitting the middle support on multiple angles
+
+We held the outer axes fixed and varied the middle axis vertically
+from −100 to +100 µm in 10 µm steps. We minimized mean absolute error
+in the middle load share on 24 angles spaced 15° apart starting at 0°.
+The best sampled shift was **+30 µm**. The remaining 696 half-degree
+commands were excluded from fitting. They share the same three meshes
+and include nearby angles, so this tests transfer across commands only.
+
+| Held-out measure | Unadjusted WEB | Middle axis +30 µm |
+| --- | ---: | ---: |
+| Mean absolute error (percentage points) | 4.059 | 3.907 |
+| Peak absolute error (percentage points) | 19.379 | 20.950 |
+| Middle carries over half the load | 10 | 16 |
+| Middle carries zero load | 0 | 0 |
+
+The shift improved 384 of 696 commands. All ten original majority
+decisions persisted. Six more arose at 6.5°, 8.5°, 9°, 171.5°, 175.5°
+and 176°. The source never crossed half. At 173° the middle share rose
+from 52.712% to 54.283% against 33.333% on the source. The training
+grid missed every original majority. Its lower mean error did not
+predict the behavior near the threshold.
+
+Excluding 175° as well leaves 695 shared evaluation angles. Mean errors
+were 4.040 points without adjustment, 18.216 after the earlier
+single-angle adjustment and 3.886 after the center-only fit. Retain
+the unadjusted geometry for subsequent comparisons because the new fit
+increases peak error and the number of majority decisions.
+
+Run `python -m scripts.fit_center_offset` for the
+[training scores and held-out summaries](workcell-web-400-fit-center.json).
+An independent rotation-matrix replay with unit stiffness reproduced
+all 21 training scores and the six new majority commands. These shifts
+are offline controls on the archived sections.
+
 #### Which roller profiles reproduce the high central load?
 
 We evaluated all eight combinations of source and WEB roller profiles
