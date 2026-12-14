@@ -322,3 +322,57 @@ def test_cost_selection_missing_torque_and_invalid_procurement_inputs():
         part[k]=v
         with pytest.raises(ValueError):
             screen_catalog(sizing,catalog)
+
+
+def test_fastest_cycle_under_budget_matches_explicit_combinations_and_deadline():
+    import itertools
+    axes,sizing,catalog=inputs()
+    catalog["cycle_timing"]={"cost_selection":{"currency":"USD","budget":0},"maximum_period_s":2.}
+    for i,v in enumerate(catalog["axes"].values()):
+        v["duty_cycle"]={"hold":{"duration_s":1.,"output_torque_nm":2.}}
+        part=v["drives"][0]
+        part.update(unit_cost=1.,motor_continuous_torque_nm=1. if i<2 else 2.)
+        if i<2:
+            v["drives"] += [dict(part,name="fast",unit_cost=2.,motor_continuous_torque_nm=2.),
+                            dict(part,name="fast_tie",unit_cost=2.,motor_continuous_torque_nm=2.),
+                            dict(part,name="unavailable",available=False,unit_cost=0.,motor_continuous_torque_nm=2.)]
+    for budget in (5,6,7,8,9):
+        catalog["cycle_timing"]["cost_selection"]["budget"]=budget
+        study=screen_catalog(sizing,catalog)["cycle_timing"]["budget_timing"]
+        sets=[(max(1.,max(4/p["motor_continuous_torque_nm"]**2 for p in combo)),sum(p["unit_cost"] for p in combo))
+              for combo in itertools.product(*(v["drives"] for v in catalog["axes"].values()))
+              if all(p.get("available",True) for p in combo) and sum(p["unit_cost"] for p in combo)<=budget]
+        if not sets:
+            assert study["status"]=="budget_insufficient" and study["minimum_budget_shortfall"]==1.
+        else:
+            period,cost=min(sets)
+            assert study["fastest_period_s"]==period and study["minimum_cost_at_fastest_period"]==cost
+            assert study["least_cost_combination_count"]==sets.count((period,cost))
+            assert study["deadline_met"]==(period<=2.)
+    # At budget 7 both axes can individually substitute a premium-1 part,
+    # but only one such substitution fits the shared budget.
+    catalog["cycle_timing"]["cost_selection"]["budget"]=7
+    result=screen_catalog(sizing,catalog)["cycle_timing"]["budget_timing"]
+    assert result["remaining_budget"]==1
+    assert [result["alternative_premiums_by_axis"][a]["fast"] for a in axes[:2]]==[1.,1.]
+    del catalog["cycle_timing"]["maximum_period_s"]
+    assert screen_catalog(sizing,catalog)["cycle_timing"]["budget_timing"]["deadline_met"] is None
+
+
+def test_budget_coverage_missing_prices_unknown_ratings_and_zero_budget():
+    axes,sizing,catalog=inputs()
+    catalog["cycle_timing"]={"cost_selection":{"budget":0,"currency":"USD"}}
+    for v in catalog["axes"].values():
+        v["duty_cycle"]={"unloaded_dwell_s":1}
+        v["drives"][0].update(unit_cost=0,motor_continuous_torque_nm=0)
+    def study():
+        return screen_catalog(sizing,catalog)["cycle_timing"]["budget_timing"]
+    assert study()["status"]=="fastest" and study()["minimum_catalog_cost"]==0.
+    v=catalog["axes"][axes[0]]
+    v["drives"].append(dict(v["drives"][0],name="unknown",unit_cost=None))
+    assert study()["status"]=="fastest_priced_assessed"
+    v["drives"][0]["unit_cost"]=1.
+    assert study()["status"]=="no_priced_set_within_budget"
+    del v["drives"][0]["motor_continuous_torque_nm"]
+    assert study()["status"]=="unassessed"
+    assert study()["coverage_gaps"][axes[0]]==dict(feasible_drives_missing_cost=["unknown"],unassessed_drives=["unit"])

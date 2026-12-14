@@ -1161,3 +1161,28 @@ def test_angle_readback_rejects_a_code_straddling_the_half_load_boundary():
     assert noisy["resolved"] == 0 and noisy["min_gap"] == pytest.approx(.18)
     with pytest.raises(ValueError, match="paired"):
         classify(ticks, src, web[:-1], 1, 0)
+
+
+def test_load_readback_extremes_match_all_eight_sensor_signs():
+    from itertools import product
+    from scripts.check_load_readback import bounds, screen
+
+    loads = np.array([[.26, .5001, .2399], [.31, .42, .27]])
+    e = .001
+    observed = loads[:, None, :] + np.array(list(product((-e, e), repeat=3)))
+    fractions = observed[:, :, 1] / observed.sum(axis=2)
+    low, high = bounds(loads, e)
+    assert low == pytest.approx(fractions.min(axis=1))
+    assert high == pytest.approx(fractions.max(axis=1))
+    report = screen(np.array([0, 10]), np.full((2, 3), 1/3), loads, e)
+    assert report["resolved"] == 1 and report["separated"] == 2
+    with pytest.raises(ValueError, match="above"):
+        bounds(loads, .24)
+
+
+def test_load_readback_treats_a_tie_as_no_majority_and_overlap_as_unresolved():
+    from scripts.check_load_readback import screen
+
+    tied = np.array([[.25, .5, .25]])
+    r = screen(np.array([0]), tied, tied, 0)
+    assert r == dict(resolved=1, separated=0, min_gap=0.)

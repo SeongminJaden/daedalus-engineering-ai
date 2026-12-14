@@ -1,0 +1,456 @@
+[
+  {
+    "currency": "USD",
+    "budget": 1400.0,
+    "fastest_period_s": null,
+    "extra_unloaded_dwell_s": null,
+    "minimum_cost_at_fastest_period": null,
+    "minimum_catalog_cost": 1410.0,
+    "minimum_budget_shortfall": 10.0,
+    "least_cost_drives_by_axis": {},
+    "least_cost_combination_count": 0,
+    "deadline_met": null,
+    "coverage_gaps": {},
+    "status": "budget_insufficient"
+  },
+  {
+    "currency": "USD",
+    "budget": 1410.0,
+    "fastest_period_s": 12.43560591462083,
+    "extra_unloaded_dwell_s": 0.43560591462082837,
+    "minimum_cost_at_fastest_period": 1410.0,
+    "minimum_catalog_cost": 1410.0,
+    "minimum_budget_shortfall": 0.0,
+    "least_cost_drives_by_axis": {
+      "j1_base_yaw": [
+        "Base 20"
+      ],
+      "j2_shoulder": [
+        "Sustained 50"
+      ],
+      "j3_elbow": [
+        "Elbow 50"
+      ],
+      "j4_wrist_roll": [
+        "Roll 20"
+      ],
+      "j5_wrist_pitch": [
+        "Pitch 40"
+      ],
+      "j6_tool_roll": [
+        "Tool 15"
+      ]
+    },
+    "least_cost_combination_count": 1,
+    "deadline_met": false,
+    "coverage_gaps": {},
+    "status": "fastest",
+    "remaining_budget": 0.0,
+    "alternative_premiums_by_axis": {
+      "j1_base_yaw": {
+        "Base 20": 0.0
+      },
+      "j2_shoulder": {
+        "Sustained 50": 0.0
+      },
+      "j3_elbow": {
+        "Elbow 50": 0.0
+      },
+      "j4_wrist_roll": {
+        "Roll 20": 0.0
+      },
+      "j5_wrist_pitch": {
+        "Pitch 40": 0.0
+      },
+      "j6_tool_roll": {
+        "Tool 15": 0.0
+      }
+    }
+  },
+  {
+    "currency": "USD",
+    "budget": 1439.0,
+    "fastest_period_s": 12.43560591462083,
+    "extra_unloaded_dwell_s": 0.43560591462082837,
+    "minimum_cost_at_fastest_period": 1410.0,
+    "minimum_catalog_cost": 1410.0,
+    "minimum_budget_shortfall": 0.0,
+    "least_cost_drives_by_axis": {
+      "j1_base_yaw": [
+        "Base 20"
+      ],
+      "j2_shoulder": [
+        "Sustained 50"
+      ],
+      "j3_elbow": [
+        "Elbow 50"
+      ],
+      "j4_wrist_roll": [
+        "Roll 20"
+      ],
+      "j5_wrist_pitch": [
+        "Pitch 40"
+      ],
+      "j6_tool_roll": [
+        "Tool 15"
+      ]
+    },
+    "least_cost_combination_count": 1,
+    "deadline_met": false,
+    "coverage_gaps": {},
+    "status": "fastest",
+    "remaining_budget": 29.0,
+    "alternative_premiums_by_axis": {
+      "j1_base_yaw": {
+        "Base 20": 0.0
+      },
+      "j2_shoulder": {
+        "Sustained 50": 0.0
+      },
+      "j3_elbow": {
+        "Elbow 50": 0.0
+      },
+      "j4_wrist_roll": {
+        "Roll 20": 0.0
+      },
+      "j5_wrist_pitch": {
+        "Pitch 40": 0.0
+      },
+      "j6_tool_roll": {
+        "Tool 15": 0.0
+      }
+    }
+  },
+  {
+    "currency": "USD",
+    "budget": 1440.0,
+    "fastest_period_s": 12.296861551110597,
+    "extra_unloaded_dwell_s": 0.296861551110596,
+    "minimum_cost_at_fastest_period": 1440.0,
+    "minimum_catalog_cost": 1410.0,
+    "minimum_budget_shortfall": 0.0,
+    "least_cost_drives_by_axis": {
+      "j1_base_yaw": [
+        "Base 20"
+      ],
+      "j2_shoulder": [
+        "Sustained 50"
+      ],
+      "j3_elbow": [
+        "Elbow Plus 50",
+        "Elbow Flex 50"
+      ],
+      "j4_wrist_roll": [
+        "Roll 20"
+      ],
+      "j5_wrist_pitch": [
+        "Pitch 40"
+      ],
+      "j6_tool_roll": [
+        "Tool 15"
+      ]
+    },
+    "least_cost_combination_count": 2,
+    "deadline_met": true,
+    "coverage_gaps": {},
+    "status": "fastest",
+    "remaining_budget": 0.0,
+    "alternative_premiums_by_axis": {
+      "j1_base_yaw": {
+        "Base 20": 0.0
+      },
+      "j2_shoulder": {
+        "Sustained 50": 0.0
+      },
+      "j3_elbow": {
+        "Elbow Plus 50": 0.0,
+        "Elbow Flex 50": 0.0
+      },
+      "j4_wrist_roll": {
+        "Roll 20": 0.0
+      },
+      "j5_wrist_pitch": {
+        "Pitch 40": 0.0
+      },
+      "j6_tool_roll": {
+        "Tool 15": 0.0
+      }
+    }
+  },
+  {
+    "currency": "USD",
+    "budget": 1500.0,
+    "fastest_period_s": 12.296861551110597,
+    "extra_unloaded_dwell_s": 0.296861551110596,
+    "minimum_cost_at_fastest_period": 1440.0,
+    "minimum_catalog_cost": 1410.0,
+    "minimum_budget_shortfall": 0.0,
+    "least_cost_drives_by_axis": {
+      "j1_base_yaw": [
+        "Base 20"
+      ],
+      "j2_shoulder": [
+        "Sustained 50"
+      ],
+      "j3_elbow": [
+        "Elbow Plus 50",
+        "Elbow Flex 50"
+      ],
+      "j4_wrist_roll": [
+        "Roll 20"
+      ],
+      "j5_wrist_pitch": [
+        "Pitch 40"
+      ],
+      "j6_tool_roll": [
+        "Tool 15"
+      ]
+    },
+    "least_cost_combination_count": 2,
+    "deadline_met": true,
+    "coverage_gaps": {},
+    "status": "fastest",
+    "remaining_budget": 60.0,
+    "alternative_premiums_by_axis": {
+      "j1_base_yaw": {
+        "Base 20": 0.0
+      },
+      "j2_shoulder": {
+        "Sustained 50": 0.0
+      },
+      "j3_elbow": {
+        "Elbow Plus 50": 0.0,
+        "Elbow Flex 50": 0.0,
+        "Elbow Fast 50": 60.0
+      },
+      "j4_wrist_roll": {
+        "Roll 20": 0.0
+      },
+      "j5_wrist_pitch": {
+        "Pitch 40": 0.0
+      },
+      "j6_tool_roll": {
+        "Tool 15": 0.0
+      }
+    }
+  },
+  {
+    "currency": "USD",
+    "budget": 1529.0,
+    "fastest_period_s": 12.296861551110597,
+    "extra_unloaded_dwell_s": 0.296861551110596,
+    "minimum_cost_at_fastest_period": 1440.0,
+    "minimum_catalog_cost": 1410.0,
+    "minimum_budget_shortfall": 0.0,
+    "least_cost_drives_by_axis": {
+      "j1_base_yaw": [
+        "Base 20"
+      ],
+      "j2_shoulder": [
+        "Sustained 50"
+      ],
+      "j3_elbow": [
+        "Elbow Plus 50",
+        "Elbow Flex 50"
+      ],
+      "j4_wrist_roll": [
+        "Roll 20"
+      ],
+      "j5_wrist_pitch": [
+        "Pitch 40"
+      ],
+      "j6_tool_roll": [
+        "Tool 15"
+      ]
+    },
+    "least_cost_combination_count": 2,
+    "deadline_met": true,
+    "coverage_gaps": {},
+    "status": "fastest",
+    "remaining_budget": 89.0,
+    "alternative_premiums_by_axis": {
+      "j1_base_yaw": {
+        "Base 20": 0.0
+      },
+      "j2_shoulder": {
+        "Sustained 50": 0.0
+      },
+      "j3_elbow": {
+        "Elbow Plus 50": 0.0,
+        "Elbow Flex 50": 0.0,
+        "Elbow Fast 50": 60.0
+      },
+      "j4_wrist_roll": {
+        "Roll 20": 0.0
+      },
+      "j5_wrist_pitch": {
+        "Pitch 40": 0.0
+      },
+      "j6_tool_roll": {
+        "Tool 15": 0.0
+      }
+    }
+  },
+  {
+    "currency": "USD",
+    "budget": 1530.0,
+    "fastest_period_s": 12.198366099430043,
+    "extra_unloaded_dwell_s": 0.19836609943004166,
+    "minimum_cost_at_fastest_period": 1530.0,
+    "minimum_catalog_cost": 1410.0,
+    "minimum_budget_shortfall": 0.0,
+    "least_cost_drives_by_axis": {
+      "j1_base_yaw": [
+        "Base 20"
+      ],
+      "j2_shoulder": [
+        "Cycle 50"
+      ],
+      "j3_elbow": [
+        "Elbow Flex 50"
+      ],
+      "j4_wrist_roll": [
+        "Roll 20"
+      ],
+      "j5_wrist_pitch": [
+        "Pitch 40"
+      ],
+      "j6_tool_roll": [
+        "Tool 15"
+      ]
+    },
+    "least_cost_combination_count": 1,
+    "deadline_met": true,
+    "coverage_gaps": {},
+    "status": "fastest",
+    "remaining_budget": 0.0,
+    "alternative_premiums_by_axis": {
+      "j1_base_yaw": {
+        "Base 20": 0.0
+      },
+      "j2_shoulder": {
+        "Cycle 50": 0.0
+      },
+      "j3_elbow": {
+        "Elbow Flex 50": 0.0
+      },
+      "j4_wrist_roll": {
+        "Roll 20": 0.0
+      },
+      "j5_wrist_pitch": {
+        "Pitch 40": 0.0
+      },
+      "j6_tool_roll": {
+        "Tool 15": 0.0
+      }
+    }
+  },
+  {
+    "currency": "USD",
+    "budget": 1589.0,
+    "fastest_period_s": 12.198366099430043,
+    "extra_unloaded_dwell_s": 0.19836609943004166,
+    "minimum_cost_at_fastest_period": 1530.0,
+    "minimum_catalog_cost": 1410.0,
+    "minimum_budget_shortfall": 0.0,
+    "least_cost_drives_by_axis": {
+      "j1_base_yaw": [
+        "Base 20"
+      ],
+      "j2_shoulder": [
+        "Cycle 50"
+      ],
+      "j3_elbow": [
+        "Elbow Flex 50"
+      ],
+      "j4_wrist_roll": [
+        "Roll 20"
+      ],
+      "j5_wrist_pitch": [
+        "Pitch 40"
+      ],
+      "j6_tool_roll": [
+        "Tool 15"
+      ]
+    },
+    "least_cost_combination_count": 1,
+    "deadline_met": true,
+    "coverage_gaps": {},
+    "status": "fastest",
+    "remaining_budget": 59.0,
+    "alternative_premiums_by_axis": {
+      "j1_base_yaw": {
+        "Base 20": 0.0
+      },
+      "j2_shoulder": {
+        "Cycle 50": 0.0
+      },
+      "j3_elbow": {
+        "Elbow Flex 50": 0.0
+      },
+      "j4_wrist_roll": {
+        "Roll 20": 0.0
+      },
+      "j5_wrist_pitch": {
+        "Pitch 40": 0.0
+      },
+      "j6_tool_roll": {
+        "Tool 15": 0.0
+      }
+    }
+  },
+  {
+    "currency": "USD",
+    "budget": 1590.0,
+    "fastest_period_s": 12.0,
+    "extra_unloaded_dwell_s": 0.0,
+    "minimum_cost_at_fastest_period": 1590.0,
+    "minimum_catalog_cost": 1410.0,
+    "minimum_budget_shortfall": 0.0,
+    "least_cost_drives_by_axis": {
+      "j1_base_yaw": [
+        "Base 20"
+      ],
+      "j2_shoulder": [
+        "Cycle 50"
+      ],
+      "j3_elbow": [
+        "Elbow Fast 50"
+      ],
+      "j4_wrist_roll": [
+        "Roll 20"
+      ],
+      "j5_wrist_pitch": [
+        "Pitch 40"
+      ],
+      "j6_tool_roll": [
+        "Tool 15"
+      ]
+    },
+    "least_cost_combination_count": 1,
+    "deadline_met": true,
+    "coverage_gaps": {},
+    "status": "fastest",
+    "remaining_budget": 0.0,
+    "alternative_premiums_by_axis": {
+      "j1_base_yaw": {
+        "Base 20": 0.0
+      },
+      "j2_shoulder": {
+        "Cycle 50": 0.0
+      },
+      "j3_elbow": {
+        "Elbow Fast 50": 0.0
+      },
+      "j4_wrist_roll": {
+        "Roll 20": 0.0
+      },
+      "j5_wrist_pitch": {
+        "Pitch 40": 0.0
+      },
+      "j6_tool_roll": {
+        "Tool 15": 0.0
+      }
+    }
+  }
+]

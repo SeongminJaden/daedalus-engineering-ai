@@ -10888,3 +10888,35 @@ identified decisions that remain ambiguous under angle uncertainty.
 Next include load measurement uncertainty in the paired comparison.
 The guide and WEB reports were checked. All 13 reports remained New
 without replies. No upload or issue was submitted and 43 credits remained.
+
+### Cycle time under a drive budget
+
+Use the [same illustrative catalog](offset-grip-cost.json) and append
+`--budget 1440` to the previous command. The search keeps loaded
+durations fixed and can extend the unloaded dwell. The 12.4 s deadline
+is tested separately so a designer can see the shortfall when a slower
+combination is affordable.
+
+| Budget (USD) | Least cost at fastest period (USD) | Period (s) | Meets 12.4 s |
+| ---: | ---: | ---: | --- |
+| 1,400 | No feasible set | — | — |
+| 1,410 | 1,410 | 12.435606 | No |
+| 1,440 | 1,440 | 12.296862 | Yes |
+| 1,530 | 1,530 | 12.198366 | Yes |
+| 1,590 | 1,590 | 12.000000 | Yes |
+
+At 1,440 USD the two tied sets pair Sustained 50 with Elbow Plus 50
+or Elbow Flex 50. At 1,439 USD the fastest available set misses the
+deadline by 35.606 ms. We checked [nine budgets](offset-grip-budget-study.json)
+by enumerating the eight available combinations that pass the fixed
+checks and recomputing the limiting cycle from the shoulder and elbow
+torque integrals. The other four axes meet the original 12 s period.
+This comparison uses synthetic prices, independent inventory and a
+motor RMS model. It does not establish realized production throughput.
+
+WEB job 400 [three-channel uncertainty](pai-2-compression.md#three-load-channels-with-uncertain-angle-readback)
+preserved separation between source and WEB share ranges after the
+half-load test became ambiguous. Next check whether that separation
+survives uncertainty in the relative roller phases. The guide and WEB
+reports were reviewed. All 13 reports remained New without replies.
+No job or report was submitted and the balance remained 43 credits.

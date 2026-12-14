@@ -391,6 +391,78 @@ def _least_cost_set(catalog,sizing,currency):
     return result
 
 
+def _budget_cycle(catalog,periods,timing,budget,currency,cap):
+    result = dict(currency=currency,budget=float(budget),fastest_period_s=None,extra_unloaded_dwell_s=None,
+                  minimum_cost_at_fastest_period=None,minimum_catalog_cost=None,minimum_budget_shortfall=None,
+                  least_cost_drives_by_axis={},least_cost_combination_count=0,deadline_met=None)
+    if None in periods.values() or len(set(periods.values()))!=1:
+        return dict(result,status="unassessed",reason="missing_or_unequal_duty_periods")
+    base = next(iter(periods.values()))
+    choices,coverage = {},{}
+    unknown = {"missing_curve","outside_curve","missing_running_efficiency","missing_running_torque","missing_continuous_torque_rating"}
+    for axis,options in timing.items():
+        choices[axis] = {}
+        missing_prices,unassessed = [],[]
+        for part in catalog["axes"][axis]["drives"]:
+            name = part["name"]
+            if not part.get("available",True):
+                continue
+            record = options[name]
+            if record["minimum_period"] is None:
+                if record["reasons"] and set(record["reasons"])<=unknown:
+                    unassessed.append(name)
+            elif part.get("unit_cost") is None:
+                missing_prices.append(name)
+            else:
+                choices[axis][name] = (record["minimum_period"],Fraction(str(part["unit_cost"])))
+        if missing_prices or unassessed:
+            coverage[axis] = dict(feasible_drives_missing_cost=missing_prices,unassessed_drives=unassessed)
+    result["coverage_gaps"] = coverage
+    blocked = [axis for axis,parts in choices.items() if not parts]
+    if blocked:
+        return dict(result,status="unassessed" if all(axis in coverage for axis in blocked) else "no_feasible_set",blocked_axes=blocked)
+    def minimum_cost(period):
+        total = Fraction(0)
+        for parts in choices.values():
+            cost = min((price for start,price in parts.values() if start<=period),default=None)
+            if cost is None:
+                return None
+            total += cost
+        return total
+    breaks = sorted({start for parts in choices.values() for start,_ in parts.values()})
+    floor_cost = minimum_cost(breaks[-1])
+    result.update(minimum_catalog_cost=float(floor_cost),minimum_budget_shortfall=float(max(0,floor_cost-budget)))
+    if floor_cost>budget:
+        return dict(result,status="no_priced_set_within_budget" if coverage else "budget_insufficient")
+    # At each breakpoint a part becomes available and the minimum price cannot increase.
+    low,high = 0,len(breaks)-1
+    while low<high:
+        mid = (low+high)//2
+        cost = minimum_cost(breaks[mid])
+        if cost is None or cost>budget:
+            low = mid+1
+        else:
+            high = mid
+    extra = _report_time(breaks[low]-base)
+    proposed = base+Fraction(str(extra))
+    total = minimum_cost(proposed)
+    remaining = budget-total
+    count = 1
+    alternatives = {}
+    for axis,parts in choices.items():
+        ready = {name:price for name,(start,price) in parts.items() if start<=proposed}
+        minimum = min(ready.values())
+        ties = [name for name,price in ready.items() if price==minimum]
+        result["least_cost_drives_by_axis"][axis] = ties
+        count *= len(ties)
+        alternatives[axis] = {name:float(price-minimum) for name,price in ready.items() if price-minimum<=remaining}
+    return dict(result,status="fastest_priced_assessed" if coverage else "fastest",
+                fastest_period_s=_report_time(proposed),extra_unloaded_dwell_s=extra,
+                minimum_cost_at_fastest_period=float(total),least_cost_combination_count=count,
+                remaining_budget=float(remaining),alternative_premiums_by_axis=alternatives,
+                deadline_met=proposed<=cap if cap is not None else None)
+
+
 def screen_catalog(sizing, catalog):
     """Return every candidate's separate torque, speed and ratio verdicts, without ranking tied parts."""
     names = [joint.name for joint in ManipulatorSpec().joints()]
@@ -398,17 +470,20 @@ def screen_catalog(sizing, catalog):
         raise ValueError("A complete, assessed six-axis startup rating record is required")
     _fields(catalog,("axes",),("cycle_timing",))
     timed = "cycle_timing" in catalog
-    cap = currency = None
+    cap = currency = budget = None
     periods, timing = {},{}
     if timed:
         config = catalog["cycle_timing"]
         _fields(config,(),("maximum_period_s","cost_selection"))
         if "cost_selection" in config:
             selection = config["cost_selection"]
-            _fields(selection,("currency",))
+            _fields(selection,("currency",),("budget",))
+            if "budget" in selection:
+                _number(selection["budget"],"budget")
+                budget = Fraction(str(selection["budget"]))
             currency = selection["currency"]
-            if not isinstance(currency,str) or not currency.strip() or "maximum_period_s" not in config:
-                raise ValueError("Cost selection requires a currency and maximum_period_s")
+            if not isinstance(currency,str) or not currency.strip() or ("maximum_period_s" not in config and budget is None):
+                raise ValueError("Cost selection requires a currency and maximum_period_s or a budget")
         if "maximum_period_s" in config:
             cap = _duration(config["maximum_period_s"],"maximum_period_s",positive=True)
     if not isinstance(catalog["axes"],dict) or set(catalog["axes"]) != set(names):
@@ -457,6 +532,8 @@ def screen_catalog(sizing, catalog):
             result["cycle_timing"]["deadline_rating_sizing"] = sizing_at_cap
             if currency is not None:
                 result["cycle_timing"]["cost_selection"] = _least_cost_set(catalog,sizing_at_cap,currency)
+        if budget is not None:
+            result["cycle_timing"]["budget_timing"] = _budget_cycle(catalog,periods,timing,budget,currency,cap)
     return result
 
 
@@ -464,13 +541,20 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("report",type=Path)
     parser.add_argument("catalog",type=Path)
+    parser.add_argument("--budget",type=float,help="Override the budget in the catalog cost-selection currency")
     parser.add_argument("--layout",required=True)
     parser.add_argument("--length-change-m",type=float,required=True)
     parser.add_argument("--profile-m",type=float,nargs=3,required=True,metavar=("HEIGHT","WIDTH","WALL"))
     args = parser.parse_args(argv)
     try:
         sizing = read_candidate(args.report,args.layout,args.length_change_m,args.profile_m)
-        result = screen_catalog(sizing,json.loads(args.catalog.read_text(encoding="utf-8")))
+        catalog = json.loads(args.catalog.read_text(encoding="utf-8"))
+        if args.budget is not None:
+            selection = catalog.get("cycle_timing",{}).get("cost_selection")
+            if not isinstance(selection,dict):
+                raise ValueError("--budget requires cycle_timing.cost_selection with a currency")
+            selection["budget"] = args.budget
+        result = screen_catalog(sizing,catalog)
         result["source_candidate"] = dict(layout=args.layout,length_change_m=args.length_change_m,**dict(zip(_DIMENSIONS,args.profile_m)))
         print(json.dumps(result,indent=2,allow_nan=False))
     except (OSError,KeyError,ValueError,TypeError,OverflowError) as exc:

@@ -341,6 +341,8 @@ and identify which axis sets the minimum dwell.
 to compare shoulder and elbow requirements as dwell decreases.
 [Compare six-axis drive cost at six deadlines](docs/physical_ai/execution_log.md#drive-cost-and-cycle-time)
 with availability, price ties and explicit component limits.
+[Find the fastest cycle within a drive budget](docs/physical_ai/execution_log.md#cycle-time-under-a-drive-budget)
+and check whether it meets the production deadline.
 [Translation and rotation trade-off](docs/physical_ai/execution_log.md#sizing-grasp-rotation).
 
 [Project website](https://SeongminJaden.github.io/daedalus-engineering-ai/) · [한국어 소개](KR.md) · [Physical AI development plan](docs/physical_ai/README.md)
@@ -781,6 +783,7 @@ Each row describes a task check on a synthetic source asset and its downloaded G
 | [Command sensitivity · 400](docs/physical_ai/pai-2-compression.md#command-sensitivity-at-six-isolated-samples) | Four added angles recovered all 33 missed detections across six narrow cases and 51 sampled command biases. |
 | [Independent command jitter · 400](docs/physical_ai/pai-2-compression.md#independent-errors-on-successive-commands) | Two of six local tests can miss when successive commands have different errors. Center 12 lost its guarantee at a sampled error of 0.016°. |
 | [Synthetic angle readback · 400](docs/physical_ai/pai-2-compression.md#can-angle-readback-explain-a-missed-threshold) | With 0.005° bins and ±0.002° sensor error, 204 to 215 of 306 load decisions were unambiguous depending on encoder origin. |
+| [Force and angle uncertainty · 400](docs/physical_ai/pai-2-compression.md#three-load-channels-with-uncertain-angle-readback) | At 0.05% error per force channel all 306 half-load decisions were ambiguous, yet all source and WEB prediction ranges remained separate. |
 | [Transfer to WEB geometry · 400](docs/physical_ai/pai-2-compression.md#do-the-ranking-changes-transfer-to-the-web-profile) | The WEB profile gave the higher peak and wider interval in the same window at all five tested biases. The different rankings at 3% appeared after offline center and scale correction. |
 | [Peak versus interval width · 400](docs/physical_ai/pai-2-compression.md#peak-share-and-interval-width-switch-at-different-biases) | For the registered profile at 3% outer support bias, the 247.5° window had the higher peak share while the 292.5° window covered more angles above half load. |
 | [Unequal outer supports · 400](docs/physical_ai/pai-2-compression.md#exchanging-stiffness-between-the-outer-supports) | Exchanging the stiffer outer support at 5% bias reversed which of two angular windows had the wider majority-load interval on the registered middle profile. |

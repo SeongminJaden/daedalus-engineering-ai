@@ -2321,6 +2321,49 @@ Run `python -m scripts.check_angle_readback` for the
 An independent rotation-matrix replay and inversion of the encoder bins
 reproduced all 306 threshold decisions and 60 zero-origin screen counts.
 
+#### Three load channels with uncertain angle readback
+
+We retained the six commands at centers 12 and 13, 0.005° encoder bins,
+zero bin origin and ±0.002° sensor error. Each roller has a simulated
+force channel with an independent additive error bounded by e times
+the true total force. The measured middle share divides its reading
+by the sum of all three readings. At true middle share p and positive
+channel readings, the extreme measured shares are (p − e)/(1 + e)
+and (p + e)/(1 − e).
+
+For each encoder code we took the union of possible angle samples and
+bounded the resulting share range for each mesh. Two questions matter.
+Does the WEB reading stay on one side of half load? Is its lowest
+possible share strictly above the highest source share? We counted a
+command and actual angle pair only when every compatible code met the
+respective condition.
+
+| Error per channel (% of true total force) | WEB half-load decision resolved out of 306 | Source and WEB ranges separated out of 306 |
+| ---: | ---: | ---: |
+| 0 | 204 | 306 |
+| 0.001 | 184 | 306 |
+| 0.005 | 108 | 306 |
+| 0.010 | 34 | 306 |
+| 0.050 | 0 | 306 |
+| 0.100 | 0 | 306 |
+| 5.000 | 0 | 306 |
+| 5.500 | 0 | 306 |
+| 6.000 | 0 | 0 |
+
+At 0.05% per channel the two predicted ranges were separated by at
+least 15.52 percentage points even though every WEB threshold decision
+was ambiguous. For this narrow angle study, retain the full share
+range when comparing geometry. A binary threshold discards much of
+the signal. The largest error levels probe overlap and do not describe
+a real sensor specification.
+
+Run `python -m scripts.check_load_readback` for the
+[per-command bounds](workcell-web-400-load-readback.json).
+An independent complex-rotation replay with all eight combinations
+of channel error signs reproduced the 54 screens. The model assumes
+known roller phases, stiffness and load direction. No physical load
+cell readings were collected.
+
 #### Which roller profiles reproduce the high central load?
 
 We evaluated all eight combinations of source and WEB roller profiles

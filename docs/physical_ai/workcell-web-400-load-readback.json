@@ -1,0 +1,380 @@
+{
+  "job": 400,
+  "settings": {
+    "travel_mm": 1.4,
+    "stiffness_ratios": [
+      1.1,
+      1.1,
+      1.1
+    ],
+    "offsets_deg": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "encoder_step_deg": 0.005,
+  "sensor_error_deg": 0.002,
+  "results": [
+    {
+      "center": 12,
+      "command_deg": 22.65,
+      "screens": [
+        {
+          "error": 0.0,
+          "resolved": 28,
+          "separated": 51,
+          "min_gap": 0.15722473566627965
+        },
+        {
+          "error": 1e-05,
+          "resolved": 18,
+          "separated": 51,
+          "min_gap": 0.1571963093292419
+        },
+        {
+          "error": 5e-05,
+          "resolved": 1,
+          "separated": 51,
+          "min_gap": 0.15708260429519932
+        },
+        {
+          "error": 0.0001,
+          "resolved": 0,
+          "separated": 51,
+          "min_gap": 0.15694047370811054
+        },
+        {
+          "error": 0.0005,
+          "resolved": 0,
+          "separated": 51,
+          "min_gap": 0.1558034569792749
+        },
+        {
+          "error": 0.001,
+          "resolved": 0,
+          "separated": 51,
+          "min_gap": 0.1543822547727965
+        },
+        {
+          "error": 0.05,
+          "resolved": 0,
+          "separated": 51,
+          "min_gap": 0.015130798876572482
+        },
+        {
+          "error": 0.055,
+          "resolved": 0,
+          "separated": 51,
+          "min_gap": 0.0008824649571865795
+        },
+        {
+          "error": 0.06,
+          "resolved": 0,
+          "separated": 0,
+          "min_gap": -0.013381554474105495
+        }
+      ]
+    },
+    {
+      "center": 12,
+      "command_deg": 22.63,
+      "screens": [
+        {
+          "error": 0.0,
+          "resolved": 37,
+          "separated": 51,
+          "min_gap": 0.15776636354835333
+        },
+        {
+          "error": 1e-05,
+          "resolved": 37,
+          "separated": 51,
+          "min_gap": 0.1577379400123904
+        },
+        {
+          "error": 5e-05,
+          "resolved": 21,
+          "separated": 51,
+          "min_gap": 0.1576242461837301
+        },
+        {
+          "error": 0.0001,
+          "resolved": 16,
+          "separated": 51,
+          "min_gap": 0.15748212960580715
+        },
+        {
+          "error": 0.0005,
+          "resolved": 0,
+          "separated": 51,
+          "min_gap": 0.15634522504782195
+        },
+        {
+          "error": 0.001,
+          "resolved": 0,
+          "separated": 51,
+          "min_gap": 0.15492416329884134
+        },
+        {
+          "error": 0.05,
+          "resolved": 0,
+          "separated": 51,
+          "min_gap": 0.015687824425648644
+        },
+        {
+          "error": 0.055,
+          "resolved": 0,
+          "separated": 51,
+          "min_gap": 0.001441188591697562
+        },
+        {
+          "error": 0.06,
+          "resolved": 0,
+          "separated": 0,
+          "min_gap": -0.012821102842401899
+        }
+      ]
+    },
+    {
+      "center": 12,
+      "command_deg": 22.67,
+      "screens": [
+        {
+          "error": 0.0,
+          "resolved": 42,
+          "separated": 51,
+          "min_gap": 0.15666340103783416
+        },
+        {
+          "error": 1e-05,
+          "resolved": 32,
+          "separated": 51,
+          "min_gap": 0.15663497209680755
+        },
+        {
+          "error": 5e-05,
+          "resolved": 16,
+          "separated": 51,
+          "min_gap": 0.1565212566456865
+        },
+        {
+          "error": 0.0001,
+          "resolved": 6,
+          "separated": 51,
+          "min_gap": 0.1563791130347238
+        },
+        {
+          "error": 0.0005,
+          "resolved": 0,
+          "separated": 51,
+          "min_gap": 0.1552419920138246
+        },
+        {
+          "error": 0.001,
+          "resolved": 0,
+          "separated": 51,
+          "min_gap": 0.15382065918947818
+        },
+        {
+          "error": 0.05,
+          "resolved": 0,
+          "separated": 51,
+          "min_gap": 0.014555005099821106
+        },
+        {
+          "error": 0.055,
+          "resolved": 0,
+          "separated": 51,
+          "min_gap": 0.00030506205471081405
+        },
+        {
+          "error": 0.06,
+          "resolved": 0,
+          "separated": 0,
+          "min_gap": -0.013960597253192486
+        }
+      ]
+    },
+    {
+      "center": 13,
+      "command_deg": 82.55,
+      "screens": [
+        {
+          "error": 0.0,
+          "resolved": 23,
+          "separated": 51,
+          "min_gap": 0.15930172439723633
+        },
+        {
+          "error": 1e-05,
+          "resolved": 23,
+          "separated": 51,
+          "min_gap": 0.15927331854048632
+        },
+        {
+          "error": 5e-05,
+          "resolved": 16,
+          "separated": 51,
+          "min_gap": 0.15915969543174896
+        },
+        {
+          "error": 0.0001,
+          "resolved": 0,
+          "separated": 51,
+          "min_gap": 0.15901766726063993
+        },
+        {
+          "error": 0.0005,
+          "resolved": 0,
+          "separated": 51,
+          "min_gap": 0.15788147023373839
+        },
+        {
+          "error": 0.001,
+          "resolved": 0,
+          "separated": 51,
+          "min_gap": 0.1564612935907988
+        },
+        {
+          "error": 0.05,
+          "resolved": 0,
+          "separated": 51,
+          "min_gap": 0.017315650136018546
+        },
+        {
+          "error": 0.055,
+          "resolved": 0,
+          "separated": 51,
+          "min_gap": 0.003078737854031177
+        },
+        {
+          "error": 0.06,
+          "resolved": 0,
+          "separated": 0,
+          "min_gap": -0.011173737120266036
+        }
+      ]
+    },
+    {
+      "center": 13,
+      "command_deg": 82.53,
+      "screens": [
+        {
+          "error": 0.0,
+          "resolved": 37,
+          "separated": 51,
+          "min_gap": 0.15986163352576738
+        },
+        {
+          "error": 1e-05,
+          "resolved": 37,
+          "separated": 51,
+          "min_gap": 0.15983323028742846
+        },
+        {
+          "error": 5e-05,
+          "resolved": 32,
+          "separated": 51,
+          "min_gap": 0.15971961765345488
+        },
+        {
+          "error": 0.0001,
+          "resolved": 11,
+          "separated": 51,
+          "min_gap": 0.15957760257832054
+        },
+        {
+          "error": 0.0005,
+          "resolved": 0,
+          "separated": 51,
+          "min_gap": 0.15844151042003057
+        },
+        {
+          "error": 0.001,
+          "resolved": 0,
+          "separated": 51,
+          "min_gap": 0.1570214651150036
+        },
+        {
+          "error": 0.05,
+          "resolved": 0,
+          "separated": 51,
+          "min_gap": 0.0178900871321504
+        },
+        {
+          "error": 0.055,
+          "resolved": 0,
+          "separated": 51,
+          "min_gap": 0.0036547904944209675
+        },
+        {
+          "error": 0.06,
+          "resolved": 0,
+          "separated": 0,
+          "min_gap": -0.010596038145292475
+        }
+      ]
+    },
+    {
+      "center": 13,
+      "command_deg": 82.57,
+      "screens": [
+        {
+          "error": 0.0,
+          "resolved": 37,
+          "separated": 51,
+          "min_gap": 0.15872702834866798
+        },
+        {
+          "error": 1e-05,
+          "resolved": 37,
+          "separated": 51,
+          "min_gap": 0.15869862002139073
+        },
+        {
+          "error": 5e-05,
+          "resolved": 22,
+          "separated": 51,
+          "min_gap": 0.15858498702939494
+        },
+        {
+          "error": 0.0001,
+          "resolved": 1,
+          "separated": 51,
+          "min_gap": 0.1584429465016266
+        },
+        {
+          "error": 0.0005,
+          "resolved": 0,
+          "separated": 51,
+          "min_gap": 0.15730665051797632
+        },
+        {
+          "error": 0.001,
+          "resolved": 0,
+          "separated": 51,
+          "min_gap": 0.1558863499203092
+        },
+        {
+          "error": 0.05,
+          "resolved": 0,
+          "separated": 51,
+          "min_gap": 0.01672713043932883
+        },
+        {
+          "error": 0.055,
+          "resolved": 0,
+          "separated": 51,
+          "min_gap": 0.002488669264211041
+        },
+        {
+          "error": 0.06,
+          "resolved": 0,
+          "separated": 0,
+          "min_gap": -0.011765385923180438
+        }
+      ]
+    }
+  ]
+}

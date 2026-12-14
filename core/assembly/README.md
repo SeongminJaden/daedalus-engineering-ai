@@ -7826,3 +7826,35 @@ total. Missing or null prices on otherwise feasible drives and missing
 engineering data are reported separately. `priced_assessed_only` means
 the total is the lowest among the assessed, priced entries. If an axis
 has no priced feasible option, the six-axis total is left empty.
+
+#### Find the fastest cycle within a six-drive budget
+
+```sh
+python -m projects.manipulator.startup_drive_catalog \
+  docs/physical_ai/offset-grip-axis.csv docs/physical_ai/offset-grip-cost.json \
+  --layout offset_grip --length-change-m .004 --profile-m .0815 .0425 .006 \
+  --budget 1440
+```
+
+At USD 1,440 the fastest qualified cycle is 12.296862 s, including
+0.296862 s of simultaneous unloaded extension. The two lowest-cost
+sets at this period use the `Sustained 50` shoulder and either `Elbow
+Plus 50` or `Elbow Flex 50`. Both meet the 12.4 s deadline. At USD
+1,439 the fastest period increases to 12.435606 s and misses the
+deadline. The least expensive installed set at any finite period costs
+USD 1,410. A USD 1,300 budget therefore falls short by USD 110.
+
+Set `cycle_timing.cost_selection.budget` in the catalog, or override
+it with `--budget` in the declared currency. The search considers
+the periods where an available, priced drive first meets its RMS limit
+and all independent checks. It selects the fastest period at which
+one drive per axis fits the total budget. An optional deadline gives
+a separate pass/fail result for that period.
+
+`least_cost_drives_by_axis` lists tied minima at the fastest period.
+For alternatives at that same period, choose one part per axis from
+`alternative_premiums_by_axis`. The sum of the premiums must fit
+`remaining_budget`. Individual substitutions share that one budget.
+`coverage_gaps` records missing prices or engineering evidence.
+With gaps, the reported period and shortfall describe the assessed,
+priced part of the catalog.
