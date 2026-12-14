@@ -8828,3 +8828,29 @@ The [roller load plot](workcell-web-400-roller-load.png) compares the
 weakest support across 1,001 offsets in the archived job 400 spring
 model. The refreshed WEB dashboard showed 13 New reports without
 replies and 43 credits. No new job was submitted.
+
+### Attachment clearance
+
+On 2026-12-14 the [tool-frame box example](../../core/assembly/README.md#sweep-the-attached-tool-and-workpiece-against-the-floor)
+changed the −0.27 rad verdict. The link boxes cleared Y = 0, while
+the added geometry crossed the plane from every start. The tool and
+workpiece envelopes overlap near the grasp and serve as illustrative
+bounds only. Their dimensions do not determine the point masses.
+
+| Travel (rad) | Starts clearing both attachments | Minimum height (mm) |
+| ---: | ---: | ---: |
+| −0.27 | 0/9 | −30.596 |
+| −0.20 | 9/9 | +0.364 |
+| −0.19 | 9/9 | +4.888 |
+| −0.18 | 9/9 | +9.435 |
+
+We independently projected the box centers and half extents onto Y
+and minimized height over each stroke. All 72 box minima agreed within
+1e-9 m. The primary workpiece crossed Y = 0 at −0.200808 rad. No
+manufacturing, tracking or elastic allowance was applied.
+
+The [job 400 orientation sweep](pai-2-compression.md#how-often-does-the-middle-roller-carry-most-of-the-load)
+found a median WEB center share of 31.20% and a peak of 91.88%.
+The earlier high-load example describes a specific orientation.
+The refreshed dashboard showed 13 New reports without replies and
+43 credits. No new job was submitted.

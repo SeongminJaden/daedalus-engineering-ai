@@ -5851,3 +5851,34 @@ the interior height minimum. Upstream links stay fixed. The output
 covers only the named rigid outer envelopes. The stock walls, attached
 workpiece and tool, fasteners, elastic deformation and other obstacles
 do not receive separate contact checks.
+
+#### Sweep the attached tool and workpiece against the floor
+
+In the nine-pose elbow study set `--travel-rad -.27 --tip-floor-height-m 0`
+and append both geometry records as shown below.
+
+```sh
+--attachment-box tool .051 0 0 .102 .04 .04 \
+  --attachment-box workpiece .08 .04 .02 .08 .08 .08
+```
+
+Each named rigid box is axis-aligned in the tool frame. The six values
+are center XYZ followed by full X, Y and Z side lengths, all in metres.
+Geometry centers and dimensions are independent of the separately
+specified point masses and centers of mass. The Python keyword
+`attachment_boxes` accepts a list of seven-item tuples in the same order.
+
+The tool origin stays 27.276727 mm above the floor, but the attached
+tool reaches −26.308435 mm and the workpiece reaches **−30.595883 mm**.
+Both minima occur from the primary start at elbow angle −1.27 rad.
+The governing workpiece corner is at tool-local (120, 0, 60) mm and
+world (602.494848, −30.595883, 79.850637) mm.
+`attachment_height_check` records the governing box and corner for each
+start and for the complete set. Its floor verdict covers the continuous
+single-joint rotation of the specified boxes. A start whose stroke
+exceeds a joint limit is marked unevaluated.
+
+The illustrative boxes overlap near the grasp. They are independent
+outer bounds for a plane test. They do not define mating surfaces or
+establish grasp feasibility. Use measured tool and part dimensions
+for a specific assembly.

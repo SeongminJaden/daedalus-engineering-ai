@@ -435,6 +435,30 @@ bisection within 1e-8 in fraction and degrees respectively. Both methods
 use the same vertical spring law. This checks the numerical solution
 under that assumption.
 
+#### How often does the middle roller carry most of the load?
+
+The maximum-drop orientation was selected for its large height difference.
+To check how representative it was, we fixed the platen at nominal X and
+rotated rollers 19–21 together through 720 half-degree increments starting
+at the stored mesh orientation. Each orientation was solved independently
+with W/k = 0.5 mm. Positive rotation is counterclockwise in XY.
+
+| Metric | Source | WEB export |
+| --- | ---: | ---: |
+| Median load on roller 20 | 33.33% | 31.20% |
+| Largest sampled share on roller 20 | 33.34% | 91.88% |
+| Roller 20 carried over half the load | 0/720 | 160/720 |
+| Every roller carried over 2% | 720/720 | 677/720 |
+
+The WEB median lies below the source median. Large central loads occur
+at specific orientations, with the sampled maximum at 233°. Taking
+every other sample gave 81 of 360 WEB positions above half load.
+These counts describe a uniform angular grid at one placement and
+assumed stiffness. They do not estimate operating time or failure rates.
+
+Run `python -m scripts.measure_platen_phase` with the archived job 400
+assets. [Input hashes, grid counts and peak reactions](workcell-web-400-platen-phase.json).
+
 #### Placement sensitivity with compliant supports
 
 At W/k = 0.5 mm we translated the platen and its centered vertical load

@@ -1222,3 +1222,41 @@ def test_short_stroke_tip_clears_while_distal_flange_fails():
     w=report["lowest_valid_stroke"]
     assert not report["all_strokes_pass"] and (w["pose"],w["link"]) == ("primary","tool_flange")
     assert w["minimum_height_m"] == pytest.approx(-.0234023859226)
+
+
+def test_tool_local_boxes_descend_below_clear_tool_origin_without_affecting_loads():
+    from core.assembly import forward_kinematics, transform_point
+    kwargs=dict(acceleration_range_rad_s2=(-4,4),speed_range_rad_s=(-2,1),limits_nm=[10,190,135,15,69,15],
+                additional_poses={"extended":[0]*6,"folded":[0,.7,-1.4,0,.7,0]},interior_samples=3,
+                motor_ratios=[49],rotor_inertia_kg_m2=.0005,braking_power_limit_w=205.5,travel_rad=-.27,tip_floor_height_m=0.)
+    primary=[0,.5,-1,.2,.5,.3]
+    boxes=[("tool",.051,0,0,.102,.04,.04),("workpiece",.08,.04,.02,.08,.08,.08)]
+    result=startup_torque(primary,"j3_elbow",4.,attachment_boxes=boxes,**kwargs)
+    plain=startup_torque(primary,"j3_elbow",4.,**kwargs)
+    assert result["baseline"]["joints"] == plain["baseline"]["joints"]
+    assert result["tool_tip_height_check"]["all_strokes_pass"]
+    report=result["attachment_height_check"]
+    assert len(report["poses"])==9 and not report["all_strokes_pass"]
+    w=report["lowest_valid_stroke"]
+    assert w["pose"]=="primary" and w["attachment"]=="workpiece"
+    assert w["minimum_height_m"]==pytest.approx(-.03059588331165)
+    assert w["by_attachment"]["tool"]["minimum_height_m"]==pytest.approx(-.02630843485993)
+    primary[2]-=.27
+    direct=transform_point(forward_kinematics(build_arm(),primary).tool,[.12,0,.06])
+    assert w["corner_world_m"]==pytest.approx(direct)
+    assert not w["by_attachment"]["tool"]["passes"]
+
+
+def test_attachment_box_validation_and_invalid_stroke():
+    from projects.manipulator.startup_torque import _attachment_geometry, _sweep_boxes, _joint_travel_check
+    box=("tool",1.,2.,3.,4.,5.,6.)
+    for bad in ([None],[box,box],[(" ",*box[1:])],[("tool",0,0,0,-1,1,1)],
+                [("tool",0,float("inf"),0,1,1,1)],[("tool",1,2,3)]):
+        with pytest.raises(ValueError):
+            _attachment_geometry(bad)
+    arm=build_arm()
+    poses={"end":[0,0,-3.,0,0,0]}
+    travel=_joint_travel_check(arm.actuated_joints()[2],2,poses,-.27)
+    corners,_=_attachment_geometry([box])
+    report=_sweep_boxes(arm,2,poses,travel,corners,set(corners),0.,attached=True)
+    assert not report["all_strokes_pass"] and report["lowest_valid_stroke"] is None

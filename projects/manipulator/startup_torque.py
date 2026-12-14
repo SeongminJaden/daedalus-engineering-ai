@@ -339,8 +339,7 @@ def _arc_height_sites(point, pivot, normal, up, travel):
 
 
 def _stroke_envelope_height(arm, axis, poses, travel_check, links, floor_m):
-    joint,travel = travel_check["joint"],travel_check["requested_travel_rad"]
-    up = -gravity_vector(1.)
+    joint = travel_check["joint"]
     corners = {}
     moving_links = set()
     for name in links:
@@ -350,6 +349,32 @@ def _stroke_envelope_height(arm, axis, poses, travel_check, links, floor_m):
         corners[name] = [(x,y,z) for x in (0.,link.length_m) for y in (-half_y,half_y) for z in (-half_z,half_z)]
         if joint in supporting_joints(arm,name):
             moving_links.add(name)
+    report = _sweep_boxes(arm,axis,poses,travel_check,corners,moving_links,floor_m,attached=False)
+    return dict(links=list(links),**report)
+
+
+def _attachment_geometry(boxes):
+    corners, dimensions = {}, {}
+    for box in boxes:
+        if not isinstance(box,(tuple,list)) or len(box) != 7:
+            raise ValueError("Each attachment needs a name, three center coordinates and three side lengths")
+        name = box[0]
+        if not isinstance(name,str) or not name.strip() or name in corners:
+            raise ValueError("Attachment names must be nonempty and unique")
+        geometry = np.asarray(box[1:],dtype=float)
+        if geometry.shape != (6,) or not np.isfinite(geometry).all() or np.any(geometry[3:] <= 0):
+            raise ValueError("Attachment boxes need finite center coordinates and positive finite side lengths")
+        lo,hi = geometry[:3]-geometry[3:]/2, geometry[:3]+geometry[3:]/2
+        if not np.isfinite(lo).all() or not np.isfinite(hi).all():
+            raise ValueError("Attachment corner coordinates must be finite")
+        corners[name] = [(x,y,z) for x in (lo[0],hi[0]) for y in (lo[1],hi[1]) for z in (lo[2],hi[2])]
+        dimensions[name] = dict(center_tool_m=geometry[:3].tolist(),size_tool_m=geometry[3:].tolist())
+    return corners,dimensions
+
+
+def _sweep_boxes(arm, axis, poses, travel_check, corners, moving_links, floor_m, *, attached):
+    joint,travel = travel_check["joint"],travel_check["requested_travel_rad"]
+    up = -gravity_vector(1.)
     results, worst = {}, None
     for name,q in poses.items():
         if not travel_check["poses"][name]["passes"]:
@@ -359,26 +384,38 @@ def _stroke_envelope_height(arm, axis, poses, travel_check, links, floor_m):
         pivot,normal = initial.joint_origins[joint],initial.joint_axes[joint]
         poses_at = {0.:initial}
         best = None
+        part_minima = {}
         for link,vertices in corners.items():
+            part_best = None
             for vertex in vertices:
-                point = transform_point(initial.link_transforms[link],vertex)
+                point = transform_point(initial.tool if attached else initial.link_transforms[link],vertex)
                 sites = _arc_height_sites(point,pivot,normal,up,travel) if link in moving_links else [0.]
                 for delta in sites:
                     if delta not in poses_at:
                         angles = list(q)
                         angles[axis] += delta
                         poses_at[delta] = forward_kinematics(arm,angles)
-                    world = transform_point(poses_at[delta].link_transforms[link],vertex)
+                    pose_at = poses_at[delta]
+                    world = transform_point(pose_at.tool if attached else pose_at.link_transforms[link],vertex)
                     height = float(up@world)
-                    if best is None or height < best["minimum_height_m"]:
-                        best = dict(status="evaluated",link=link,corner_local_m=list(vertex),corner_world_m=world.tolist(),
+                    if part_best is None or height < part_best["minimum_height_m"]:
+                        part_best = dict(status="evaluated",corner_local_m=list(vertex),corner_world_m=world.tolist(),
                                     minimum_height_m=height,travel_at_minimum_rad=delta,joint_angle_at_minimum_rad=q[axis]+delta)
+            part_best["attachment" if attached else "link"] = link
+            if best is None or part_best["minimum_height_m"] < best["minimum_height_m"]:
+                best = part_best
+            if attached:
+                if floor_m is not None:
+                    part_best.update(floor_headroom_m=part_best["minimum_height_m"]-floor_m,passes=part_best["minimum_height_m"]>=floor_m)
+                part_minima[link] = part_best
+        if attached:
+            best = dict(best, by_attachment=part_minima)
         if floor_m is not None:
             best.update(floor_headroom_m=best["minimum_height_m"]-floor_m,passes=best["minimum_height_m"]>=floor_m)
         results[name] = best
         if worst is None or best["minimum_height_m"] < worst["minimum_height_m"]:
             worst = dict(pose=name,**best)
-    report = dict(links=list(links),poses=results,lowest_valid_stroke=worst,all_strokes_evaluated=travel_check["passes"])
+    report = dict(poses=results,lowest_valid_stroke=worst,all_strokes_evaluated=travel_check["passes"])
     if floor_m is not None:
         report.update(floor_height_m=floor_m,all_strokes_pass=travel_check["passes"] and all(r.get("passes",False) for r in results.values()))
     return report
@@ -654,7 +691,7 @@ def _common_probe_length(option):
 
 
 def startup_torque(pose_rad, joint, acceleration_rad_s2, *, payload_kg=0., payload_com_m=(0.,0.,0.), tool_mass_kg=0., tool_com_m=(0.,0.,0.), ratio=None, section_overrides=None, limits_nm=None,
-                   acceleration_range_rad_s2=None, rating_reserve=0., motor_ratios=None, rotor_inertia_kg_m2=None, shaft_curve=None, shaft_braking_curve=None, braking_power_limit_w=None, travel_rad=None, tip_floor_height_m=None, stroke_envelope_links=None,
+                   acceleration_range_rad_s2=None, rating_reserve=0., motor_ratios=None, rotor_inertia_kg_m2=None, shaft_curve=None, shaft_braking_curve=None, braking_power_limit_w=None, travel_rad=None, tip_floor_height_m=None, stroke_envelope_links=None, attachment_boxes=None,
                    motor_rating_nm=None, motor_speed_check_rad_s=None, transmission=None, running_point=None, output_speed_rad_s=None, speed_range_rad_s=None, additional_poses=None, interior_samples=0, gravity_structure=False,
                    forearm_stress_limit_pa=None, tool_bending_limit_m=None, forearm_walls_m=None, forearm_wall_deviations_m=None, export_selected_directory=None, tcp_bending_limit=None, probe_length_limit=None):
     for label, limit in (("Forearm stress", forearm_stress_limit_pa), ("Tool bending", tool_bending_limit_m)):
@@ -737,6 +774,10 @@ def startup_torque(pose_rad, joint, acceleration_rad_s2, *, payload_kg=0., paylo
                 or any(not math.isfinite(v) or v < 1 for v in motor_ratios) or len(set(motor_ratios)) != len(motor_ratios)
                 or rotor_inertia_kg_m2 is None or not math.isfinite(rotor_inertia_kg_m2) or rotor_inertia_kg_m2 < 0):
             raise ValueError("Motor ratio screening needs a signed acceleration range, finite nonnegative rotor inertia and one or more distinct ratios >= 1")
+    if attachment_boxes is not None:
+        if travel_rad is None or not attachment_boxes:
+            raise ValueError("Attachment boxes require signed travel and at least one named box")
+        attachment_corners, attachment_dimensions = _attachment_geometry(attachment_boxes)
     if stroke_envelope_links is not None and (travel_rad is None or not stroke_envelope_links or
             len(set(stroke_envelope_links)) != len(stroke_envelope_links) or
             not set(stroke_envelope_links) <= {link.name for link in arm.links}):
@@ -965,6 +1006,10 @@ def startup_torque(pose_rad, joint, acceleration_rad_s2, *, payload_kg=0., paylo
     if travel_rad is not None:
         report["joint_travel_check"] = travel_check
         report["tool_tip_height_check"] = _stroke_tip_height(arm,axis,poses,report["joint_travel_check"],tip_floor_height_m)
+    if attachment_boxes is not None:
+        heights = _sweep_boxes(arm,axis,poses,travel_check,attachment_corners,set(attachment_corners),
+                               tip_floor_height_m,attached=True)
+        report["attachment_height_check"] = dict(boxes=attachment_dimensions,**heights)
     if poses is not None:
         report["sampled_poses_rad"] = poses
         if interior_samples:
@@ -1077,6 +1122,8 @@ if __name__ == "__main__":
                         help="Repeat in increasing speed order for a symmetric nonincreasing shaft torque curve")
     parser.add_argument("--shaft-braking-curve-point", type=float, nargs=2, action="append", metavar=("ABS_RAD_S","AVAILABLE_NM"),
                         help="Optional curve for negative motor shaft power; standstill uses the primary curve")
+    parser.add_argument("--attachment-box",action="append",nargs=7,metavar=("NAME","CX","CY","CZ","SX","SY","SZ"),
+                        help="Rigid tool-local box: name, center and full side lengths in metres; repeat per attachment")
     parser.add_argument("--stroke-envelope-link", action="append",help="Also check this link outer box during travel; repeat for additional links")
     parser.add_argument("--tip-floor-height-m",type=float,help="Minimum world height of the tool frame origin during each valid stroke")
     parser.add_argument("--travel-rad", type=float, help="Estimate power-limited rest-to-rest time for signed single-joint travel in radians")
@@ -1101,7 +1148,7 @@ if __name__ == "__main__":
                          additional_poses=load_waypoints(args.additional_poses) if args.additional_poses else None, interior_samples=args.interior_samples, gravity_structure=args.gravity_structure,
                          forearm_stress_limit_pa=args.forearm_stress_limit_pa, tool_bending_limit_m=args.tool_bending_limit_m, forearm_walls_m=args.forearm_walls_m, forearm_wall_deviations_m=args.forearm_wall_deviation_m, export_selected_directory=args.export_selected, tcp_bending_limit=args.tcp_bending_limit, probe_length_limit=args.probe_length_limit,
                          acceleration_range_rad_s2=args.size_acceleration_range, rating_reserve=args.rating_reserve,
-                         motor_ratios=args.motor_ratios, rotor_inertia_kg_m2=args.rotor_inertia_kg_m2, shaft_curve=args.shaft_curve_point, shaft_braking_curve=args.shaft_braking_curve_point, braking_power_limit_w=args.shaft_braking_power_limit_w, travel_rad=args.travel_rad, tip_floor_height_m=args.tip_floor_height_m, stroke_envelope_links=args.stroke_envelope_link,
+                         motor_ratios=args.motor_ratios, rotor_inertia_kg_m2=args.rotor_inertia_kg_m2, shaft_curve=args.shaft_curve_point, shaft_braking_curve=args.shaft_braking_curve_point, braking_power_limit_w=args.shaft_braking_power_limit_w, travel_rad=args.travel_rad, tip_floor_height_m=args.tip_floor_height_m, stroke_envelope_links=args.stroke_envelope_link, attachment_boxes=args.attachment_box,
                          motor_rating_nm=args.motor_rating_nm, motor_speed_check_rad_s=args.motor_speed_check_rad_s, transmission=args.startup_transmission, running_point=args.running_point, output_speed_rad_s=args.output_speed_rad_s, speed_range_rad_s=args.size_speed_range, limits_nm=args.limits_nm, section_overrides=_parse_sections(args.compare_section)),
                          indent=2, allow_nan=False))
     except (OSError, ValueError, OverflowError) as exc:

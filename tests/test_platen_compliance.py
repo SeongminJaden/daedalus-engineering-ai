@@ -74,3 +74,20 @@ def test_public_crowns_reproduce_archived_loads_by_force_and_moment_balance():
                     break
             else:
                 pytest.fail("No equilibrium among archived crown vertices")
+
+
+def test_phase_sweep_carries_a_high_point_between_quadrants():
+    from scripts.measure_platen_phase import sweep, summarize
+
+    # Only the middle point moves. At +90 degrees it rises 0.6 mm
+    # above both neighbors, so it alone carries the 0.5 mm case.
+    profiles = [np.array([[r, 0.]]) for r in (0., .6, 0.)]
+    centers = np.array([[-50., 0.], [0., 0.], [50., 0.]])
+    shares = sweep(profiles, centers, .5, 4)
+    assert shares[1] == pytest.approx([0., 1., 0.])
+    assert shares[3] == pytest.approx([.5, 0., .5])
+    assert np.allclose(shares.sum(axis=1), 1.)
+    result = summarize(shares)
+    assert result["middle_peak_deg"] == 90.
+    assert result["middle_above_half"] == 1
+    assert result["all_above_two_percent"] == 2
