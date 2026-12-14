@@ -927,3 +927,28 @@ def test_paired_shaft_curve_ratio_verdicts_and_domain():
         startup_torque([0]*6,"j3_elbow",1.,limits_nm=[100]*6,motor_ratios=[50],rotor_inertia_kg_m2=0.,
                        additional_poses={"other":[0]*6},speed_range_rad_s=(-1.,1.),acceleration_range_rad_s2=(-1.,1.),
                        shaft_curve=[(0,1),(50,2)])
+
+
+def test_shaft_curve_combination_ranking_separates_output_and_drive_failures():
+    kwargs = dict(payload_kg=20.6,payload_com_m=(.08,.04,.02),tool_mass_kg=.5,tool_com_m=(.051,0,0),
+                  section_overrides={"forearm":Section(.076,.043,.0036)},acceleration_range_rad_s2=(-4,4),
+                  speed_range_rad_s=(-2,1),rating_reserve=1/11,additional_poses={"extended":[0]*6,"folded":[0,.7,-1.4,0,.7,0]},
+                  interior_samples=3,rotor_inertia_kg_m2=.0005,transmission=(.9,.8,.85),
+                  shaft_curve=[(0,3.5),(50,3.2),(100,2.4),(120,1.8)])
+    def choices(cap,ratios):
+        run = startup_torque([0,.5,-1,.2,.5,.3],"j3_elbow",4.,motor_ratios=ratios,
+                             limits_nm=[10,190,135,15,cap,15],**kwargs)
+        return run["candidate"]["common_motion_motor_sizing"]
+    full = choices(69,list(range(40,61)))
+    ranking = full["combined_selection"]
+    assert ranking["passes"] and ranking["highest_headroom_ratios"] == [51.]
+    assert [r["ratio"] for r in ranking["ranked_eligible"]] == [51,50,52,53,54,49,55]
+    assert ranking["ranked_eligible"][0]["worst_torque_headroom_nm"] == pytest.approx(.117273406834)
+    failed = choices(66,[50,51])
+    assert failed["ratios_within_curve"] == [50,51]
+    assert not any(r["combination_passes"] for r in failed["candidates"])
+    assert failed["combined_selection"]["joints_requiring_upgrade"] == ["j5_wrist_pitch"]
+    assert failed["combined_selection"]["ranked_eligible"] == []
+    no_curve_match = choices(69,[40,60])["combined_selection"]
+    assert no_curve_match["all_joint_outputs_pass"] and not no_curve_match["passes"]
+    assert no_curve_match["highest_headroom_ratios"] == []

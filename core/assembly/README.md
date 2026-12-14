@@ -5649,3 +5649,22 @@ largest magnitude in each direction bounds every interior curve knot.
 Standstill is evaluated with its own transfer convention. This screen
 assumes the specified curve applies to both driving and braking for the
 duration of the modeled duty.
+
+#### Rank eligible ratios by their least shaft torque headroom
+
+Use the same curve, loads and nine poses. Replace the ratio list with
+`--motor-ratios 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60`.
+Read `candidate.common_motion_motor_sizing.combined_selection`.
+With the 69 N·m wrist, seven reductions qualify. In descending order of
+their smallest available-minus-required shaft torque, they are
+**51, 50, 52, 53, 54, 49 and 55**. The 51:1 option retains 0.117273 N·m
+at full extension with elbow speed −2 rad/s, acceleration
++4 rad/s², shaft speed −102 rad/s. At that point the specified motor
+provides 2.34 N·m and requires 2.222727 N·m including reserve.
+
+With a 66 N·m wrist rating the same seven ratios still pass the elbow
+shaft curve. The combined ranking is empty because wrist pitch exceeds
+its specified joint output rating. The report identifies the failing
+joint in `joints_requiring_upgrade` and preserves the shaft-only
+`ratios_within_curve` list. These comparisons apply to the supplied
+ratios and the illustrative torque envelope.

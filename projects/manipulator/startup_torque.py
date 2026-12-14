@@ -292,6 +292,21 @@ def _common_motor_peaks(rows, joint, speeds, accelerations, ratios, rotor, reser
     return result
 
 
+def _rank_drive_combinations(motor, output_sizing):
+    failed = output_sizing["joints_requiring_upgrade"]
+    ranked = []
+    for row in motor["candidates"]:
+        check = row["shaft_curve_check"]
+        row["combination_passes"] = check["passes"] and not failed
+        if row["combination_passes"]:
+            ranked.append(dict(ratio=row["ratio"], worst_torque_headroom_nm=check["spare_nm"]))
+    ranked.sort(key=lambda r:(-r["worst_torque_headroom_nm"],r["ratio"]))
+    return dict(all_joint_outputs_pass=not failed, joints_requiring_upgrade=failed,
+                ranked_eligible=ranked, passes=bool(ranked),
+                highest_headroom_ratios=[r["ratio"] for r in ranked
+                                         if r["worst_torque_headroom_nm"] == ranked[0]["worst_torque_headroom_nm"]])
+
+
 def _startup_motor_ratios(gravity, inertia, accelerations, ratios, rotor, reserve, rating=None, speed=None, transfer=None):
     rows = []
     for ratio in sorted(ratios):
@@ -645,6 +660,9 @@ def startup_torque(pose_rad, joint, acceleration_rad_s2, *, payload_kg=0., paylo
             intervals = {pose:rectangle["payload_interval"] for pose,rectangle in rectangles.items()}
             result["common_pose_payload_interval"] = _common_pose_capacity(intervals, payload_kg)
             result["common_pose_output_rating_sizing"] = _common_output_ratings(rectangles, names, ratings)
+            if shaft_curve is not None:
+                motor = result["common_motion_motor_sizing"]
+                motor["combined_selection"] = _rank_drive_combinations(motor,result["common_pose_output_rating_sizing"])
         if gravity_structure or any(v is not None for v in (forearm_stress_limit_pa, tool_bending_limit_m, tcp_bending_limit, probe_length_limit)):
             sampled = poses if poses is not None else {"primary":q.tolist()}
             structure = beam_response(

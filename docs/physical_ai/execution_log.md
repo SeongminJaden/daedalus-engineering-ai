@@ -8630,3 +8630,21 @@ with a fixed transfer model and no thermal duty calculation.
 
 The WEB dashboard showed 13 New reports without replies and 43 credits.
 No new job was submitted.
+
+### Elbow reduction sweep
+
+On 2026-12-14 we evaluated every integer ratio from 40:1 through 60:1
+with the preceding illustrative shaft curve. Ratios 49:1 through 55:1
+met both the curve and the six joint output ratings. The neighboring
+48:1 and 56:1 options missed by 0.008092 and 0.005287 N·m respectively.
+
+At 51:1 the critical case was full extension, −2 rad/s elbow speed
+and +4 rad/s² acceleration. The shaft had 2.34 N·m available at
+−102 rad/s. The required torque including reserve was 2.222727 N·m.
+An independent calculation at the two directional speed extremes
+reproduced the minimum margin for each ratio. This ranks the supplied
+ratios by torque margin under the assumed curve and transfer factors.
+It makes no assumption about commercial availability or thermal duty.
+
+The refreshed WEB dashboard showed 13 New reports without replies and
+43 credits. No new optimization was submitted.
