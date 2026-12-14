@@ -11011,3 +11011,39 @@ Next test whether the thresholds persist when the two neighbors have
 different nonzero shift magnitudes. The guide and report list were
 checked. All 13 reports remained New without replies. No new job or
 issue was submitted and 43 credits remained.
+
+### Combined static holding loads
+
+Append `--static-loads docs/physical_ai/offset-grip-static-loads.json`
+to both housing calculations. The [load case](offset-grip-static-loads.json)
+includes the 20.61 kg workpiece, 0.5 kg tool and 32 × 32 × 4 mm flange.
+Use the bill for the 81.5 × 42.5 × 6 mm forearm at +4 mm length and
+the starting sections elsewhere. The comparison uses nominal sections
+and no extra reserve. Link mass excludes drive hardware.
+
+| At extension, N·m | Flex | Plus |
+| --- | ---: | ---: |
+| Shoulder holding torque | 138.936 | 138.607 |
+| Shoulder continuous output margin | +0.564 | +0.893 |
+| Elbow holding torque | 91.803 | 91.803 |
+| Elbow continuous output margin | −21.378 | −21.603 |
+
+Both [Flex](offset-grip-flex-static.json) and [Plus](offset-grip-plus-static.json)
+pass the instantaneous gearbox and motor peak checks at all four poses.
+The smallest margin is 0.278 N·m on tool roll in the tilted pose.
+The continuous proxy flags the elbow at every pose, wrist roll in
+the primary pose, and tool roll in the primary and tilted poses.
+The prescribed duty cycle previously assumed different hold loads.
+Do not use its cycle time to qualify sustained holding at these poses.
+
+An independent central difference of gravitational potential at
+10⁻⁵ rad reproduced all 48 signed output torques within 10⁻⁸ N·m.
+The calculation uses synthetic masses and transfer factors. Actual
+continuous standstill torque and cooling remain unverified.
+
+WEB job 400 [mixed phase magnitudes](pai-2-compression.md#unequal-outer-phase-magnitudes)
+reduced the first two-sensor ambiguity threshold from 5° to 3.5°.
+Next check whether retaining the individual force channels resolves
+ambiguity lost in the middle share. The WEB guide and reports were
+checked. All 13 remained New with no replies. No new jobs or issues
+were submitted and 43 credits remained.

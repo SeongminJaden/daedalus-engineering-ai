@@ -49,7 +49,7 @@ def evaluate(ticks, source, web, error):
                 matched_phase_overlaps=len(matched), matched_gap=matched_gap, witness=witness)
 
 
-def measure(data, evaluator=evaluate):
+def measure(data, evaluator=evaluate, *, phase_grid=None):
     def read(name):
         return json.loads((data / f"workcell-web-400-{name}.json").read_text())
 
@@ -63,12 +63,14 @@ def measure(data, evaluator=evaluate):
             raise ValueError("Mismatched profile set")
         profiles[key] = list(map(np.asarray, hulls[key]["xy_mm"][group]))
     cases = [r for r in prior["results"] if r["center"] == center and r["step_deg"] >= 7.5]
+    shifts = prior["neighbor_shifts_deg"] if phase_grid is None else phase_grid
     ticks = np.asarray([round(r["command_deg"]*1000) for r in cases[-1]["commands"]])[:,None]+np.arange(-25,26)
     samples, ids = np.unique(ticks.ravel(), return_inverse=True)
     traces = {key: [] for key in profiles}
     results = []
     for case in cases:
-        for left,right in prior["neighbor_shifts_deg"][len(traces["source"]):case["phase_count"]]:
+        count = sum(max(map(abs, pair)) <= case["step_deg"] for pair in shifts)
+        for left,right in shifts[len(traces["source"]):count]:
             offsets = np.array(case["base_offsets_deg"]) + [left,0,right]
             settings = dict(prior["settings"], offsets_deg=offsets)
             for key, lanes in profiles.items():
@@ -79,8 +81,11 @@ def measure(data, evaluator=evaluate):
             src, web = (np.asarray(traces[key])[:,k] for key in ("source","decoded"))
             summary = evaluator(t, src, web, prior["channel_error"])
             commands.append(dict(command_deg=float(t[25]/1000), **summary))
-        results.append(dict(step_deg=case["step_deg"], phase_count=case["phase_count"], commands=commands))
-    return dict(job=prior["job"], center=center, channel_error=prior["channel_error"], results=results)
+        results.append(dict(step_deg=case["step_deg"], phase_count=count, commands=commands))
+    result = dict(job=prior["job"], center=center, channel_error=prior["channel_error"], results=results)
+    if phase_grid is not None:
+        result["neighbor_shifts_deg"] = shifts
+    return result
 
 
 if __name__ == "__main__":

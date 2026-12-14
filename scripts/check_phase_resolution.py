@@ -1,5 +1,6 @@
 """Find outer phase readback errors that permit indistinguishable load readings."""
 import json
+from itertools import product
 from pathlib import Path
 
 import numpy as np
@@ -35,13 +36,24 @@ def threshold(ticks, source, web, error, phases):
     return dict(limits=limits)
 
 
-def measure(data):
+def mixed_grid(shifts):
+    levels = sorted({value for pair in shifts for value in pair})
+    return sorted(product(levels, repeat=2), key=lambda pair: max(map(abs, pair)))
+
+
+def measure(data, *, mixed=False):
     prior = json.loads((data/'workcell-web-400-phase-readback.json').read_text())
-    phases = np.asarray(prior["neighbor_shifts_deg"])
-    report = replay(data, lambda t,s,w,e: threshold(t,s,w,e,phases[:len(s)]))
+    grid = prior["neighbor_shifts_deg"]
+    if mixed:
+        grid = mixed_grid(grid)
+    phases = np.asarray(grid)
+    report = replay(data, lambda t,s,w,e: threshold(t,s,w,e,phases[:len(s)]), phase_grid=grid)
     report["neighbor_shifts_deg"] = phases.tolist()
     return report
 
 
 if __name__ == "__main__":
-    print(json.dumps(measure(Path("docs/physical_ai")), indent=2, allow_nan=False))
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--mixed", action="store_true", help="Cross all left and right shift magnitudes")
+    print(json.dumps(measure(Path("docs/physical_ai"), mixed=parser.parse_args().mixed), indent=2, allow_nan=False))

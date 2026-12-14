@@ -59,3 +59,46 @@ def test_reject_mismatched_mass_catalog_invalid_pose_and_mixed_bom_geometry():
     rows[-1]["length_change_m"]=-.001
     with pytest.raises(ValueError,match="common layout and geometry"):
         drive_mount_gravity(rows,masses,{"home":[0.]*6})
+
+
+def test_static_component_replay_separate_centers_and_opposing_moment():
+    from core.assembly import forward_kinematics
+    from projects.manipulator.startup_torque import _changed_forearm_length
+    rows,masses,names=study_inputs()
+    for row in rows:
+        row.update(ratio=10,blocked_output_transfer_factor=.5,motor_torque_rating_nm=200,output_torque_rating_nm=1000)
+    masses["axes"][names[2]].update(mass_kg=1.)
+    load=dict(tool_mass_kg=2.,tool_com_m=[.03,0,0],payload_kg=1.,payload_com_m=[-1.,0,0])
+    q=[0.]*6
+    out=drive_mount_gravity(rows,masses,{"home":q},static_loads=load)
+    static=out["static_holding"]
+    j=static["poses"]["home"]["joints"][names[1]]
+    fk=forward_kinematics(_changed_forearm_length(build_arm(),.004),q)
+    lever=fk.tool_position()[0]-fk.joint_origins[names[1]][0]
+    c=j["components_nm"]
+    assert c["tool_nm"]==pytest.approx(2*9.80665*(lever+.03))
+    assert c["workpiece_nm"]==pytest.approx(9.80665*(lever-1.)) and c["workpiece_nm"]<0
+    assert c["drive_housing_nm"]==out["poses"]["home"]["holding_increment_nm"][names[1]]
+    assert j["signed_holding_nm"]==pytest.approx(sum(c.values()))
+    assert j["signed_motor_holding_nm"]==pytest.approx(j["signed_holding_nm"]/5)
+    assert static["all_peak_checks_pass"] and static["all_continuous_proxy_checks_pass"] is None
+    zero=drive_mount_gravity(rows,masses,{"home":q},static_loads=dict(load,tool_mass_kg=0.,payload_kg=0.))
+    assert zero["static_holding"]["poses"]["home"]["joints"][names[1]]["signed_holding_nm"]==pytest.approx(c["drive_housing_nm"]+c["link_self_weight_nm"])
+
+
+def test_static_gearbox_and_motor_caps_and_section_validation():
+    rows,masses,names=study_inputs()
+    for row in rows:
+        row.update(ratio=10,blocked_output_transfer_factor=.5,motor_torque_rating_nm=1000,
+                   motor_continuous_torque_nm=0.,output_torque_rating_nm=1000)
+    load=dict(tool_mass_kg=0.,tool_com_m=[0.]*3,payload_kg=1.,payload_com_m=[0.]*3)
+    rows[1]["output_torque_rating_nm"]=.1
+    rows[2]["motor_torque_rating_nm"]=.02
+    assess=drive_mount_gravity(rows,masses,{"home":[0.]*6},static_loads=load)["static_holding"]
+    shoulder,elbow=[assess["poses"]["home"]["joints"][k] for k in names[1:3]]
+    assert shoulder["limiting_criteria"]==["gearbox_output"] and shoulder["gearbox_headroom_nm"]<0
+    assert elbow["limiting_criteria"]==["blocked_motor_peak"] and elbow["motor_peak_output_headroom_nm"]<0
+    assert not assess["all_peak_checks_pass"] and not assess["all_continuous_proxy_checks_pass"]
+    load["section_overrides_m"]={"forearm":[.03,.03,.002]}
+    with pytest.raises(ValueError,match="non-forearm"):
+        drive_mount_gravity(rows,masses,{"home":[0.]*6},static_loads=load)

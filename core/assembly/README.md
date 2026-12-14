@@ -7958,3 +7958,38 @@ poses and only for masses absent from that baseline. Rotor and
 housing acceleration, fastening compliance, thermal duty and any
 moving output-side portion need additional modeling. The four sample
 poses give discrete static results.
+
+#### Combine housing, arm, tool and workpiece gravity at matching poses
+
+```sh
+python -m projects.manipulator.drive_mount_gravity \
+  docs/physical_ai/offset-grip-flex-bom.csv docs/physical_ai/offset-grip-flex-masses.json \
+  docs/physical_ai/offset-grip-mount-poses.json --static-loads docs/physical_ai/offset-grip-static-loads.json
+```
+
+The load file specifies a 0.5 kg tool and 20.61 kg workpiece at
+separate tool-frame centers. It supplies the 32 × 32 × 4 mm flange
+section. The forearm follows the nominal BOM dimensions and length
+change. Other links use the starting sections unless overridden in
+`section_overrides_m`. The material density comes from the arm model.
+
+At extension the Flex shoulder holds +3.996994 N·m from the links,
++7.756381 N·m from the housings, +3.084191 N·m from the tool and
++124.098645 N·m from the workpiece, totaling +138.936212 N·m.
+Across the four poses the tightest peak margin is at the tilted tool
+roll, where −9.172431 N·m leaves 0.277569 N·m against the blocked motor
+peak capability. All sampled joints pass both gearbox and peak motor
+ratings. Under the continuous-rating proxy, the extended Flex elbow
+demands +91.802899 N·m against 70.425 N·m
+of blocked continuous output capability, leaving a 21.377899 N·m
+shortfall.
+
+For each axis, `static_holding` sums signed components at the same
+pose before comparing the magnitude with the gearbox rating and the
+motor rating multiplied by reduction ratio and blocked transfer factor.
+It reports both the least absolute output headroom and the highest
+peak utilization. These are sampled, unreserved gravity checks.
+Confirm the motor's actual standstill continuous rating and thermal
+conditions before using the continuous proxy for a prolonged hold.
+The link mass calculation covers the modeled tube stock. Supply only
+additional drive hardware absent from that stock.

@@ -1,0 +1,1357 @@
+{
+  "layout": "offset_grip",
+  "length_change_m": 0.004,
+  "outer_height_m": 0.0815,
+  "outer_width_m": 0.0425,
+  "nominal_wall_m": 0.006,
+  "actual_forearm_length_m": 0.16946153846153847,
+  "gravity_world_m_s2": [
+    0.0,
+    -9.80665,
+    0.0
+  ],
+  "mounts": {
+    "j1_base_yaw": {
+      "drive": "Base 20",
+      "parent_link": null,
+      "mass_kg": 1.1,
+      "offset_parent_m": [
+        0,
+        0,
+        0
+      ]
+    },
+    "j2_shoulder": {
+      "drive": "Sustained 50",
+      "parent_link": "base_column",
+      "mass_kg": 2.5,
+      "offset_parent_m": [
+        0.01,
+        0,
+        0
+      ]
+    },
+    "j3_elbow": {
+      "drive": "Elbow Flex 50",
+      "parent_link": "upper_arm",
+      "mass_kg": 1.45,
+      "offset_parent_m": [
+        -0.025,
+        0.015,
+        0
+      ]
+    },
+    "j4_wrist_roll": {
+      "drive": "Roll 20",
+      "parent_link": "forearm",
+      "mass_kg": 0.32,
+      "offset_parent_m": [
+        -0.012,
+        0,
+        0
+      ]
+    },
+    "j5_wrist_pitch": {
+      "drive": "Pitch 40",
+      "parent_link": "wrist_roll_body",
+      "mass_kg": 0.68,
+      "offset_parent_m": [
+        0,
+        0,
+        0.018
+      ]
+    },
+    "j6_tool_roll": {
+      "drive": "Tool 15",
+      "parent_link": "wrist_pitch_body",
+      "mass_kg": 0.25,
+      "offset_parent_m": [
+        0.012,
+        0,
+        0.005
+      ]
+    }
+  },
+  "total_drive_mass_kg": 6.3,
+  "fixed_base_drive_mass_kg": 1.1,
+  "moving_drive_mass_kg": 5.2,
+  "poses": {
+    "extended": {
+      "joint_angles_rad": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "holding_increment_nm": {
+        "j1_base_yaw": 0.0,
+        "j2_shoulder": 7.756381228076922,
+        "j3_elbow": 3.000608592692308,
+        "j4_wrist_roll": -0.1322917085,
+        "j5_wrist_pitch": 0.22677878124999992,
+        "j6_tool_roll": 0.0
+      },
+      "drives": {
+        "j1_base_yaw": {
+          "com_world_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "holding_increment_nm": {
+            "j1_base_yaw": 0.0,
+            "j2_shoulder": 0.0,
+            "j3_elbow": 0.0,
+            "j4_wrist_roll": 0.0,
+            "j5_wrist_pitch": 0.0,
+            "j6_tool_roll": 0.0
+          }
+        },
+        "j2_shoulder": {
+          "com_world_m": [
+            0.01,
+            0.15,
+            0.0
+          ],
+          "holding_increment_nm": {
+            "j1_base_yaw": 0.0,
+            "j2_shoulder": 0.0,
+            "j3_elbow": 0.0,
+            "j4_wrist_roll": 0.0,
+            "j5_wrist_pitch": 0.0,
+            "j6_tool_roll": 0.0
+          }
+        },
+        "j3_elbow": {
+          "com_world_m": [
+            0.16803846153846153,
+            0.16499999999999998,
+            0.0
+          ],
+          "holding_increment_nm": {
+            "j1_base_yaw": 0.0,
+            "j2_shoulder": 2.3894468493269225,
+            "j3_elbow": 0.0,
+            "j4_wrist_roll": 0.0,
+            "j5_wrist_pitch": 0.0,
+            "j6_tool_roll": 0.0
+          }
+        },
+        "j4_wrist_roll": {
+          "com_world_m": [
+            0.3505,
+            0.15,
+            0.0
+          ],
+          "holding_increment_nm": {
+            "j1_base_yaw": 0.0,
+            "j2_shoulder": 1.099913864,
+            "j3_elbow": 0.4941344627692308,
+            "j4_wrist_roll": 0.0,
+            "j5_wrist_pitch": 0.0,
+            "j6_tool_roll": 0.0
+          }
+        },
+        "j5_wrist_pitch": {
+          "com_world_m": [
+            0.443,
+            0.15,
+            0.018
+          ],
+          "holding_increment_nm": {
+            "j1_base_yaw": 0.0,
+            "j2_shoulder": 2.954155246,
+            "j3_elbow": 1.6668740183846156,
+            "j4_wrist_roll": -0.120033396,
+            "j5_wrist_pitch": 0.0,
+            "j6_tool_roll": 0.0
+          }
+        },
+        "j6_tool_roll": {
+          "com_world_m": [
+            0.5355,
+            0.15,
+            0.005
+          ],
+          "holding_increment_nm": {
+            "j1_base_yaw": 0.0,
+            "j2_shoulder": 1.3128652687499998,
+            "j3_elbow": 0.8396001115384616,
+            "j4_wrist_roll": -0.0122583125,
+            "j5_wrist_pitch": 0.22677878124999992,
+            "j6_tool_roll": 0.0
+          }
+        }
+      }
+    },
+    "folded": {
+      "joint_angles_rad": [
+        0,
+        0.7,
+        -1.4,
+        0,
+        0.7,
+        0
+      ],
+      "holding_increment_nm": {
+        "j1_base_yaw": 0.0,
+        "j2_shoulder": 5.848328207993289,
+        "j3_elbow": 2.348320841388455,
+        "j4_wrist_roll": -0.10118227968874194,
+        "j5_wrist_pitch": 0.22677878124999992,
+        "j6_tool_roll": 0.0
+      },
+      "drives": {
+        "j1_base_yaw": {
+          "com_world_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "holding_increment_nm": {
+            "j1_base_yaw": 0.0,
+            "j2_shoulder": 0.0,
+            "j3_elbow": 0.0,
+            "j4_wrist_roll": 0.0,
+            "j5_wrist_pitch": 0.0,
+            "j6_tool_roll": 0.0
+          }
+        },
+        "j2_shoulder": {
+          "com_world_m": [
+            0.01,
+            0.15,
+            0.0
+          ],
+          "holding_increment_nm": {
+            "j1_base_yaw": 0.0,
+            "j2_shoulder": 0.0,
+            "j3_elbow": 0.0,
+            "j4_wrist_roll": 0.0,
+            "j5_wrist_pitch": 0.0,
+            "j6_tool_roll": 0.0
+          }
+        },
+        "j3_elbow": {
+          "com_world_m": [
+            0.11885963916243195,
+            0.2697259818685547,
+            0.0
+          ],
+          "holding_increment_nm": {
+            "j1_base_yaw": 0.0,
+            "j2_shoulder": 1.6901415765687815,
+            "j3_elbow": 0.0,
+            "j4_wrist_roll": 0.0,
+            "j5_wrist_pitch": 0.0,
+            "j6_tool_roll": 0.0
+          }
+        },
+        "j4_wrist_roll": {
+          "com_world_m": [
+            0.26807718664321323,
+            0.17291928310364862,
+            0.0
+          ],
+          "holding_increment_nm": {
+            "j1_base_yaw": 0.0,
+            "j2_shoulder": 0.8412605255662935,
+            "j3_elbow": 0.3779348833170642,
+            "j4_wrist_roll": 0.0,
+            "j5_wrist_pitch": 0.0,
+            "j6_tool_roll": 0.0
+          }
+        },
+        "j5_wrist_pitch": {
+          "com_world_m": [
+            0.3388250889670284,
+            0.11332914703416222,
+            0.018
+          ],
+          "holding_increment_nm": {
+            "j1_base_yaw": 0.0,
+            "j2_shoulder": 2.2594625599285862,
+            "j3_elbow": 1.274895570148974,
+            "j4_wrist_roll": -0.09180660514382516,
+            "j5_wrist_pitch": 0.0,
+            "j6_tool_roll": 0.0
+          }
+        },
+        "j6_tool_roll": {
+          "com_world_m": [
+            0.43132508896702837,
+            0.11332914703416222,
+            0.005
+          ],
+          "holding_increment_nm": {
+            "j1_base_yaw": 0.0,
+            "j2_shoulder": 1.057463545929627,
+            "j3_elbow": 0.6954903879224168,
+            "j4_wrist_roll": -0.009375674544916786,
+            "j5_wrist_pitch": 0.22677878124999992,
+            "j6_tool_roll": 0.0
+          }
+        }
+      }
+    },
+    "primary": {
+      "joint_angles_rad": [
+        0,
+        0.5,
+        -1,
+        0.2,
+        0.5,
+        0.3
+      ],
+      "holding_increment_nm": {
+        "j1_base_yaw": 0.0,
+        "j2_shoulder": 6.718728255293756,
+        "j3_elbow": 2.647404018629622,
+        "j4_wrist_roll": -0.13273850013821537,
+        "j5_wrist_pitch": 0.22329733053546555,
+        "j6_tool_roll": 0.0
+      },
+      "drives": {
+        "j1_base_yaw": {
+          "com_world_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "holding_increment_nm": {
+            "j1_base_yaw": 0.0,
+            "j2_shoulder": 0.0,
+            "j3_elbow": 0.0,
+            "j4_wrist_roll": 0.0,
+            "j5_wrist_pitch": 0.0,
+            "j6_tool_roll": 0.0
+          }
+        },
+        "j2_shoulder": {
+          "com_world_m": [
+            0.01,
+            0.15,
+            0.0
+          ],
+          "holding_increment_nm": {
+            "j1_base_yaw": 0.0,
+            "j2_shoulder": 0.0,
+            "j3_elbow": 0.0,
+            "j4_wrist_roll": 0.0,
+            "j5_wrist_pitch": 0.0,
+            "j6_tool_roll": 0.0
+          }
+        },
+        "j3_elbow": {
+          "com_world_m": [
+            0.14027624049397688,
+            0.24372566835765416,
+            0.0
+          ],
+          "holding_increment_nm": {
+            "j1_base_yaw": 0.0,
+            "j2_shoulder": 1.9946779910683745,
+            "j3_elbow": 0.0,
+            "j4_wrist_roll": 0.0,
+            "j5_wrist_pitch": 0.0,
+            "j6_tool_roll": 0.0
+          }
+        },
+        "j4_wrist_roll": {
+          "com_world_m": [
+            0.30759268794257566,
+            0.16705648550803415,
+            0.0
+          ],
+          "holding_increment_nm": {
+            "j1_base_yaw": 0.0,
+            "j2_shoulder": 0.9652652266278591,
+            "j3_elbow": 0.4336437877553447,
+            "j4_wrist_roll": 0.0,
+            "j5_wrist_pitch": 0.0,
+            "j6_tool_roll": 0.0
+          }
+        },
+        "j5_wrist_pitch": {
+          "com_world_m": [
+            0.3870546262008651,
+            0.1195713458619582,
+            0.01764119840114235
+          ],
+          "holding_increment_nm": {
+            "j1_base_yaw": 0.0,
+            "j2_shoulder": 2.5810822900222457,
+            "j3_elbow": 1.4513867324181524,
+            "j4_wrist_roll": -0.10323944412814437,
+            "j5_wrist_pitch": 0.0,
+            "j6_tool_roll": 0.0
+          }
+        },
+        "j6_tool_roll": {
+          "com_world_m": [
+            0.480369034308465,
+            0.12106210990338283,
+            0.013710694349357896
+          ],
+          "holding_increment_nm": {
+            "j1_base_yaw": 0.0,
+            "j2_shoulder": 1.177702747575277,
+            "j3_elbow": 0.7623734984561251,
+            "j4_wrist_roll": -0.029499056010071006,
+            "j5_wrist_pitch": 0.22329733053546555,
+            "j6_tool_roll": 0.0
+          }
+        }
+      }
+    },
+    "tilted": {
+      "joint_angles_rad": [
+        0.4,
+        -0.4,
+        0.8,
+        0.7,
+        -0.6,
+        0.2
+      ],
+      "holding_increment_nm": {
+        "j1_base_yaw": 0.0,
+        "j2_shoulder": 7.262004256648927,
+        "j3_elbow": 2.7985867416912775,
+        "j4_wrist_roll": -0.017215452383303187,
+        "j5_wrist_pitch": 0.18171857835504457,
+        "j6_tool_roll": 0.0
+      },
+      "drives": {
+        "j1_base_yaw": {
+          "com_world_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "holding_increment_nm": {
+            "j1_base_yaw": 0.0,
+            "j2_shoulder": 0.0,
+            "j3_elbow": 0.0,
+            "j4_wrist_roll": 0.0,
+            "j5_wrist_pitch": 0.0,
+            "j6_tool_roll": 0.0
+          }
+        },
+        "j2_shoulder": {
+          "com_world_m": [
+            0.009210609940028851,
+            0.15,
+            -0.0038941834230865053
+          ],
+          "holding_increment_nm": {
+            "j1_base_yaw": 0.0,
+            "j2_shoulder": 0.0,
+            "j3_elbow": 0.0,
+            "j4_wrist_roll": 0.0,
+            "j5_wrist_pitch": 0.0,
+            "j6_tool_roll": 0.0
+          }
+        },
+        "j3_elbow": {
+          "com_world_m": [
+            0.14793616324208808,
+            0.09837865577363965,
+            -0.06254640662489655
+          ],
+          "holding_increment_nm": {
+            "j1_base_yaw": 0.0,
+            "j2_shoulder": 2.2838871343166924,
+            "j3_elbow": 0.0,
+            "j4_wrist_roll": 0.0,
+            "j5_wrist_pitch": 0.0,
+            "j6_tool_roll": 0.0
+          }
+        },
+        "j4_wrist_roll": {
+          "com_world_m": [
+            0.29734785081309073,
+            0.13614569359094225,
+            -0.12571665493014136
+          ],
+          "holding_increment_nm": {
+            "j1_base_yaw": 0.0,
+            "j2_shoulder": 1.0130877568933943,
+            "j3_elbow": 0.45512797944930933,
+            "j4_wrist_roll": 0.0,
+            "j5_wrist_pitch": 0.0,
+            "j6_tool_roll": 0.0
+          }
+        },
+        "j5_wrist_pitch": {
+          "com_world_m": [
+            0.38534092183724444,
+            0.16148634215398747,
+            -0.14797246275961534
+          ],
+          "holding_increment_nm": {
+            "j1_base_yaw": 0.0,
+            "j2_shoulder": 2.7510699674422594,
+            "j3_elbow": 1.5654054403735789,
+            "j4_wrist_roll": -0.08455948298980197,
+            "j5_wrist_pitch": 0.0,
+            "j6_tool_roll": 0.0
+          }
+        },
+        "j6_tool_roll": {
+          "com_world_m": [
+            0.44445679221138773,
+            0.16213577511010896,
+            -0.22029218418291033
+          ],
+          "holding_increment_nm": {
+            "j1_base_yaw": 0.0,
+            "j2_shoulder": 1.2139593979965804,
+            "j3_elbow": 0.778053321868389,
+            "j4_wrist_roll": 0.06734403060649878,
+            "j5_wrist_pitch": 0.18171857835504457,
+            "j6_tool_roll": 0.0
+          }
+        }
+      }
+    }
+  },
+  "peak_by_joint": {
+    "j1_base_yaw": {
+      "pose": "extended",
+      "signed_holding_increment_nm": 0.0,
+      "absolute_holding_increment_nm": 0.0
+    },
+    "j2_shoulder": {
+      "pose": "extended",
+      "signed_holding_increment_nm": 7.756381228076922,
+      "absolute_holding_increment_nm": 7.756381228076922
+    },
+    "j3_elbow": {
+      "pose": "extended",
+      "signed_holding_increment_nm": 3.000608592692308,
+      "absolute_holding_increment_nm": 3.000608592692308
+    },
+    "j4_wrist_roll": {
+      "pose": "primary",
+      "signed_holding_increment_nm": -0.13273850013821537,
+      "absolute_holding_increment_nm": 0.13273850013821537
+    },
+    "j5_wrist_pitch": {
+      "pose": "extended",
+      "signed_holding_increment_nm": 0.22677878124999992,
+      "absolute_holding_increment_nm": 0.22677878124999992
+    },
+    "j6_tool_roll": {
+      "pose": "extended",
+      "signed_holding_increment_nm": 0.0,
+      "absolute_holding_increment_nm": 0.0
+    }
+  },
+  "static_holding": {
+    "load": {
+      "tool_mass_kg": 0.5,
+      "tool_com_m": [
+        0.025,
+        0.011,
+        0.0
+      ],
+      "payload_kg": 20.61,
+      "payload_com_m": [
+        0.01,
+        0.061,
+        0.0
+      ],
+      "section_overrides_m": {
+        "tool_flange": [
+          0.032,
+          0.032,
+          0.004
+        ]
+      }
+    },
+    "arm_material": "alsi10mg_slm",
+    "density_kg_m3": 2670.0,
+    "poses": {
+      "extended": {
+        "joints": {
+          "j1_base_yaw": {
+            "joint": "j1_base_yaw",
+            "pose": "extended",
+            "components_nm": {
+              "link_self_weight_nm": -0.0,
+              "drive_housing_nm": 0.0,
+              "tool_nm": 0.0,
+              "workpiece_nm": 0.0
+            },
+            "signed_holding_nm": 0.0,
+            "signed_motor_holding_nm": 0.0,
+            "gearbox_output_rating_nm": 2.0,
+            "blocked_motor_peak_output_nm": 1.8,
+            "gearbox_headroom_nm": 2.0,
+            "motor_peak_output_headroom_nm": 1.8,
+            "output_headroom_nm": 1.8,
+            "limiting_criteria": [
+              "blocked_motor_peak"
+            ],
+            "passes": true,
+            "utilization": 0.0,
+            "blocked_motor_continuous_output_nm": 1.08,
+            "continuous_output_headroom_nm": 1.08,
+            "continuous_limiting_criteria": [
+              "blocked_motor_continuous_proxy"
+            ],
+            "continuous_proxy_passes": true
+          },
+          "j2_shoulder": {
+            "joint": "j2_shoulder",
+            "pose": "extended",
+            "components_nm": {
+              "link_self_weight_nm": 3.996994368969927,
+              "drive_housing_nm": 7.756381228076922,
+              "tool_nm": 3.0841914249999998,
+              "workpiece_nm": 124.09864469099999
+            },
+            "signed_holding_nm": 138.93621171304684,
+            "signed_motor_holding_nm": 3.087471371401041,
+            "gearbox_output_rating_nm": 200.0,
+            "blocked_motor_peak_output_nm": 202.5,
+            "gearbox_headroom_nm": 61.063788286953155,
+            "motor_peak_output_headroom_nm": 63.56378828695316,
+            "output_headroom_nm": 61.063788286953155,
+            "limiting_criteria": [
+              "gearbox_output"
+            ],
+            "passes": true,
+            "utilization": 0.6946810585652342,
+            "blocked_motor_continuous_output_nm": 139.5,
+            "continuous_output_headroom_nm": 0.5637882869531626,
+            "continuous_limiting_criteria": [
+              "blocked_motor_continuous_proxy"
+            ],
+            "continuous_proxy_passes": true
+          },
+          "j3_elbow": {
+            "joint": "j3_elbow",
+            "pose": "extended",
+            "components_nm": {
+              "link_self_weight_nm": 1.5819645947303058,
+              "drive_housing_nm": 3.000608592692308,
+              "tool_nm": 2.137661110576923,
+              "workpiece_nm": 85.08266513048076
+            },
+            "signed_holding_nm": 91.8028994284803,
+            "signed_motor_holding_nm": 2.040064431744007,
+            "gearbox_output_rating_nm": 145.0,
+            "blocked_motor_peak_output_nm": 144.0,
+            "gearbox_headroom_nm": 53.1971005715197,
+            "motor_peak_output_headroom_nm": 52.19710057151971,
+            "output_headroom_nm": 52.19710057151971,
+            "limiting_criteria": [
+              "blocked_motor_peak"
+            ],
+            "passes": true,
+            "utilization": 0.637520134920002,
+            "blocked_motor_continuous_output_nm": 70.425,
+            "continuous_output_headroom_nm": -21.3778994284803,
+            "continuous_limiting_criteria": [
+              "blocked_motor_continuous_proxy"
+            ],
+            "continuous_proxy_passes": false
+          },
+          "j4_wrist_roll": {
+            "joint": "j4_wrist_roll",
+            "pose": "extended",
+            "components_nm": {
+              "link_self_weight_nm": -0.0,
+              "drive_housing_nm": -0.1322917085,
+              "tool_nm": 0.0,
+              "workpiece_nm": 0.0
+            },
+            "signed_holding_nm": -0.1322917085,
+            "signed_motor_holding_nm": -0.00734953936111111,
+            "gearbox_output_rating_nm": 15.0,
+            "blocked_motor_peak_output_nm": 11.700000000000001,
+            "gearbox_headroom_nm": 14.8677082915,
+            "motor_peak_output_headroom_nm": 11.5677082915,
+            "output_headroom_nm": 11.5677082915,
+            "limiting_criteria": [
+              "blocked_motor_peak"
+            ],
+            "passes": true,
+            "utilization": 0.011306983632478632,
+            "blocked_motor_continuous_output_nm": 6.3,
+            "continuous_output_headroom_nm": 6.167708291499999,
+            "continuous_limiting_criteria": [
+              "blocked_motor_continuous_proxy"
+            ],
+            "continuous_proxy_passes": true
+          },
+          "j5_wrist_pitch": {
+            "joint": "j5_wrist_pitch",
+            "pose": "extended",
+            "components_nm": {
+              "link_self_weight_nm": 0.169677281578875,
+              "drive_housing_nm": 0.22677878124999992,
+              "tool_nm": 0.9120184499999999,
+              "workpiece_nm": 34.56167466149999
+            },
+            "signed_holding_nm": 35.870149174328866,
+            "signed_motor_holding_nm": 0.9963930326202463,
+            "gearbox_output_rating_nm": 69.0,
+            "blocked_motor_peak_output_nm": 61.2,
+            "gearbox_headroom_nm": 33.129850825671134,
+            "motor_peak_output_headroom_nm": 25.329850825671134,
+            "output_headroom_nm": 25.329850825671134,
+            "limiting_criteria": [
+              "blocked_motor_peak"
+            ],
+            "passes": true,
+            "utilization": 0.5861135486001449,
+            "blocked_motor_continuous_output_nm": 43.2,
+            "continuous_output_headroom_nm": 7.329850825671134,
+            "continuous_limiting_criteria": [
+              "blocked_motor_continuous_proxy"
+            ],
+            "continuous_proxy_passes": true
+          },
+          "j6_tool_roll": {
+            "joint": "j6_tool_roll",
+            "pose": "extended",
+            "components_nm": {
+              "link_self_weight_nm": -0.0,
+              "drive_housing_nm": 0.0,
+              "tool_nm": 0.0,
+              "workpiece_nm": 0.0
+            },
+            "signed_holding_nm": 0.0,
+            "signed_motor_holding_nm": 0.0,
+            "gearbox_output_rating_nm": 15.0,
+            "blocked_motor_peak_output_nm": 9.45,
+            "gearbox_headroom_nm": 15.0,
+            "motor_peak_output_headroom_nm": 9.45,
+            "output_headroom_nm": 9.45,
+            "limiting_criteria": [
+              "blocked_motor_peak"
+            ],
+            "passes": true,
+            "utilization": 0.0,
+            "blocked_motor_continuous_output_nm": 5.4,
+            "continuous_output_headroom_nm": 5.4,
+            "continuous_limiting_criteria": [
+              "blocked_motor_continuous_proxy"
+            ],
+            "continuous_proxy_passes": true
+          }
+        },
+        "passes": true
+      },
+      "folded": {
+        "joints": {
+          "j1_base_yaw": {
+            "joint": "j1_base_yaw",
+            "pose": "folded",
+            "components_nm": {
+              "link_self_weight_nm": -0.0,
+              "drive_housing_nm": 0.0,
+              "tool_nm": 0.0,
+              "workpiece_nm": 0.0
+            },
+            "signed_holding_nm": 0.0,
+            "signed_motor_holding_nm": 0.0,
+            "gearbox_output_rating_nm": 2.0,
+            "blocked_motor_peak_output_nm": 1.8,
+            "gearbox_headroom_nm": 2.0,
+            "motor_peak_output_headroom_nm": 1.8,
+            "output_headroom_nm": 1.8,
+            "limiting_criteria": [
+              "blocked_motor_peak"
+            ],
+            "passes": true,
+            "utilization": 0.0,
+            "blocked_motor_continuous_output_nm": 1.08,
+            "continuous_output_headroom_nm": 1.08,
+            "continuous_limiting_criteria": [
+              "blocked_motor_continuous_proxy"
+            ],
+            "continuous_proxy_passes": true
+          },
+          "j2_shoulder": {
+            "joint": "j2_shoulder",
+            "pose": "folded",
+            "components_nm": {
+              "link_self_weight_nm": 3.0969708541303445,
+              "drive_housing_nm": 5.848328207993289,
+              "tool_nm": 2.5733879793592545,
+              "workpiece_nm": 103.04332666168845
+            },
+            "signed_holding_nm": 114.56201370317135,
+            "signed_motor_holding_nm": 2.545822526737141,
+            "gearbox_output_rating_nm": 200.0,
+            "blocked_motor_peak_output_nm": 202.5,
+            "gearbox_headroom_nm": 85.43798629682865,
+            "motor_peak_output_headroom_nm": 87.93798629682865,
+            "output_headroom_nm": 85.43798629682865,
+            "limiting_criteria": [
+              "gearbox_output"
+            ],
+            "passes": true,
+            "utilization": 0.5728100685158567,
+            "blocked_motor_continuous_output_nm": 139.5,
+            "continuous_output_headroom_nm": 24.93798629682866,
+            "continuous_limiting_criteria": [
+              "blocked_motor_continuous_proxy"
+            ],
+            "continuous_proxy_passes": true
+          },
+          "j3_elbow": {
+            "joint": "j3_elbow",
+            "pose": "folded",
+            "components_nm": {
+              "link_self_weight_nm": 1.2498541992437486,
+              "drive_housing_nm": 2.348320841388455,
+              "tool_nm": 1.8494416633448336,
+              "workpiece_nm": 73.20225951557404
+            },
+            "signed_holding_nm": 78.64987621955107,
+            "signed_motor_holding_nm": 1.747775027101135,
+            "gearbox_output_rating_nm": 145.0,
+            "blocked_motor_peak_output_nm": 144.0,
+            "gearbox_headroom_nm": 66.35012378044893,
+            "motor_peak_output_headroom_nm": 65.35012378044894,
+            "output_headroom_nm": 65.35012378044894,
+            "limiting_criteria": [
+              "blocked_motor_peak"
+            ],
+            "passes": true,
+            "utilization": 0.5461796959691047,
+            "blocked_motor_continuous_output_nm": 70.425,
+            "continuous_output_headroom_nm": -8.224876219551076,
+            "continuous_limiting_criteria": [
+              "blocked_motor_continuous_proxy"
+            ],
+            "continuous_proxy_passes": false
+          },
+          "j4_wrist_roll": {
+            "joint": "j4_wrist_roll",
+            "pose": "folded",
+            "components_nm": {
+              "link_self_weight_nm": -0.0,
+              "drive_housing_nm": -0.10118227968874194,
+              "tool_nm": 0.0,
+              "workpiece_nm": 0.0
+            },
+            "signed_holding_nm": -0.10118227968874194,
+            "signed_motor_holding_nm": -0.0056212377604856634,
+            "gearbox_output_rating_nm": 15.0,
+            "blocked_motor_peak_output_nm": 11.700000000000001,
+            "gearbox_headroom_nm": 14.898817720311259,
+            "motor_peak_output_headroom_nm": 11.598817720311258,
+            "output_headroom_nm": 11.598817720311258,
+            "limiting_criteria": [
+              "blocked_motor_peak"
+            ],
+            "passes": true,
+            "utilization": 0.008648058093054866,
+            "blocked_motor_continuous_output_nm": 6.3,
+            "continuous_output_headroom_nm": 6.198817720311258,
+            "continuous_limiting_criteria": [
+              "blocked_motor_continuous_proxy"
+            ],
+            "continuous_proxy_passes": true
+          },
+          "j5_wrist_pitch": {
+            "joint": "j5_wrist_pitch",
+            "pose": "folded",
+            "components_nm": {
+              "link_self_weight_nm": 0.16967728157887504,
+              "drive_housing_nm": 0.22677878124999992,
+              "tool_nm": 0.9120184499999999,
+              "workpiece_nm": 34.56167466149999
+            },
+            "signed_holding_nm": 35.870149174328866,
+            "signed_motor_holding_nm": 0.9963930326202463,
+            "gearbox_output_rating_nm": 69.0,
+            "blocked_motor_peak_output_nm": 61.2,
+            "gearbox_headroom_nm": 33.129850825671134,
+            "motor_peak_output_headroom_nm": 25.329850825671134,
+            "output_headroom_nm": 25.329850825671134,
+            "limiting_criteria": [
+              "blocked_motor_peak"
+            ],
+            "passes": true,
+            "utilization": 0.5861135486001449,
+            "blocked_motor_continuous_output_nm": 43.2,
+            "continuous_output_headroom_nm": 7.329850825671134,
+            "continuous_limiting_criteria": [
+              "blocked_motor_continuous_proxy"
+            ],
+            "continuous_proxy_passes": true
+          },
+          "j6_tool_roll": {
+            "joint": "j6_tool_roll",
+            "pose": "folded",
+            "components_nm": {
+              "link_self_weight_nm": -0.0,
+              "drive_housing_nm": 0.0,
+              "tool_nm": 0.0,
+              "workpiece_nm": 0.0
+            },
+            "signed_holding_nm": 0.0,
+            "signed_motor_holding_nm": 0.0,
+            "gearbox_output_rating_nm": 15.0,
+            "blocked_motor_peak_output_nm": 9.45,
+            "gearbox_headroom_nm": 15.0,
+            "motor_peak_output_headroom_nm": 9.45,
+            "output_headroom_nm": 9.45,
+            "limiting_criteria": [
+              "blocked_motor_peak"
+            ],
+            "passes": true,
+            "utilization": 0.0,
+            "blocked_motor_continuous_output_nm": 5.4,
+            "continuous_output_headroom_nm": 5.4,
+            "continuous_limiting_criteria": [
+              "blocked_motor_continuous_proxy"
+            ],
+            "continuous_proxy_passes": true
+          }
+        },
+        "passes": true
+      },
+      "primary": {
+        "joints": {
+          "j1_base_yaw": {
+            "joint": "j1_base_yaw",
+            "pose": "primary",
+            "components_nm": {
+              "link_self_weight_nm": -0.0,
+              "drive_housing_nm": 0.0,
+              "tool_nm": 0.0,
+              "workpiece_nm": 0.0
+            },
+            "signed_holding_nm": 0.0,
+            "signed_motor_holding_nm": 0.0,
+            "gearbox_output_rating_nm": 2.0,
+            "blocked_motor_peak_output_nm": 1.8,
+            "gearbox_headroom_nm": 2.0,
+            "motor_peak_output_headroom_nm": 1.8,
+            "output_headroom_nm": 1.8,
+            "limiting_criteria": [
+              "blocked_motor_peak"
+            ],
+            "passes": true,
+            "utilization": 0.0,
+            "blocked_motor_continuous_output_nm": 1.08,
+            "continuous_output_headroom_nm": 1.08,
+            "continuous_limiting_criteria": [
+              "blocked_motor_continuous_proxy"
+            ],
+            "continuous_proxy_passes": true
+          },
+          "j2_shoulder": {
+            "joint": "j2_shoulder",
+            "pose": "primary",
+            "components_nm": {
+              "link_self_weight_nm": 3.52768661029173,
+              "drive_housing_nm": 6.718728255293756,
+              "tool_nm": 2.8121506792460513,
+              "workpiece_nm": 112.53359578819628
+            },
+            "signed_holding_nm": 125.59216133302782,
+            "signed_motor_holding_nm": 2.790936918511729,
+            "gearbox_output_rating_nm": 200.0,
+            "blocked_motor_peak_output_nm": 202.5,
+            "gearbox_headroom_nm": 74.40783866697218,
+            "motor_peak_output_headroom_nm": 76.90783866697218,
+            "output_headroom_nm": 74.40783866697218,
+            "limiting_criteria": [
+              "gearbox_output"
+            ],
+            "passes": true,
+            "utilization": 0.6279608066651391,
+            "blocked_motor_continuous_output_nm": 139.5,
+            "continuous_output_headroom_nm": 13.90783866697219,
+            "continuous_limiting_criteria": [
+              "blocked_motor_continuous_proxy"
+            ],
+            "continuous_proxy_passes": true
+          },
+          "j3_elbow": {
+            "joint": "j3_elbow",
+            "pose": "primary",
+            "components_nm": {
+              "link_self_weight_nm": 1.4082985939729953,
+              "drive_housing_nm": 2.647404018629622,
+              "tool_nm": 1.9814921810077475,
+              "workpiece_nm": 78.29385249081339
+            },
+            "signed_holding_nm": 84.33104728442376,
+            "signed_motor_holding_nm": 1.8740232729871946,
+            "gearbox_output_rating_nm": 145.0,
+            "blocked_motor_peak_output_nm": 144.0,
+            "gearbox_headroom_nm": 60.66895271557624,
+            "motor_peak_output_headroom_nm": 59.66895271557625,
+            "output_headroom_nm": 59.66895271557625,
+            "limiting_criteria": [
+              "blocked_motor_peak"
+            ],
+            "passes": true,
+            "utilization": 0.5856322728084983,
+            "blocked_motor_continuous_output_nm": 70.425,
+            "continuous_output_headroom_nm": -13.906047284423762,
+            "continuous_limiting_criteria": [
+              "blocked_motor_continuous_proxy"
+            ],
+            "continuous_proxy_passes": false
+          },
+          "j4_wrist_roll": {
+            "joint": "j4_wrist_roll",
+            "pose": "primary",
+            "components_nm": {
+              "link_self_weight_nm": -0.014182855440290753,
+              "drive_housing_nm": -0.13273850013821537,
+              "tool_nm": -0.09782636543043215,
+              "workpiece_nm": -7.824781193125684
+            },
+            "signed_holding_nm": -8.069528914134622,
+            "signed_motor_holding_nm": -0.4483071618963679,
+            "gearbox_output_rating_nm": 15.0,
+            "blocked_motor_peak_output_nm": 11.700000000000001,
+            "gearbox_headroom_nm": 6.930471085865378,
+            "motor_peak_output_headroom_nm": 3.6304710858653784,
+            "output_headroom_nm": 3.6304710858653784,
+            "limiting_criteria": [
+              "blocked_motor_peak"
+            ],
+            "passes": true,
+            "utilization": 0.6897033259944121,
+            "blocked_motor_continuous_output_nm": 6.3,
+            "continuous_output_headroom_nm": -1.7695289141346224,
+            "continuous_limiting_criteria": [
+              "blocked_motor_continuous_proxy"
+            ],
+            "continuous_proxy_passes": false
+          },
+          "j5_wrist_pitch": {
+            "joint": "j5_wrist_pitch",
+            "pose": "primary",
+            "components_nm": {
+              "link_self_weight_nm": 0.16707243870099642,
+              "drive_housing_nm": 0.22329733053546555,
+              "tool_nm": 0.8984495187784685,
+              "workpiece_nm": 34.1298741001519
+            },
+            "signed_holding_nm": 35.41869338816683,
+            "signed_motor_holding_nm": 0.9838525941157452,
+            "gearbox_output_rating_nm": 69.0,
+            "blocked_motor_peak_output_nm": 61.2,
+            "gearbox_headroom_nm": 33.58130661183317,
+            "motor_peak_output_headroom_nm": 25.78130661183317,
+            "output_headroom_nm": 25.78130661183317,
+            "limiting_criteria": [
+              "blocked_motor_peak"
+            ],
+            "passes": true,
+            "utilization": 0.5787368200680855,
+            "blocked_motor_continuous_output_nm": 43.2,
+            "continuous_output_headroom_nm": 7.78130661183317,
+            "continuous_limiting_criteria": [
+              "blocked_motor_continuous_proxy"
+            ],
+            "continuous_proxy_passes": true
+          },
+          "j6_tool_roll": {
+            "joint": "j6_tool_roll",
+            "pose": "primary",
+            "components_nm": {
+              "link_self_weight_nm": -1.2285627702043887e-18,
+              "drive_housing_nm": 0.0,
+              "tool_nm": -0.02467841928768884,
+              "workpiece_nm": -5.641082820486419
+            },
+            "signed_holding_nm": -5.665761239774108,
+            "signed_motor_holding_nm": -0.419686017761045,
+            "gearbox_output_rating_nm": 15.0,
+            "blocked_motor_peak_output_nm": 9.45,
+            "gearbox_headroom_nm": 9.334238760225892,
+            "motor_peak_output_headroom_nm": 3.784238760225892,
+            "output_headroom_nm": 3.784238760225892,
+            "limiting_criteria": [
+              "blocked_motor_peak"
+            ],
+            "passes": true,
+            "utilization": 0.59955145394435,
+            "blocked_motor_continuous_output_nm": 5.4,
+            "continuous_output_headroom_nm": -0.26576123977410754,
+            "continuous_limiting_criteria": [
+              "blocked_motor_continuous_proxy"
+            ],
+            "continuous_proxy_passes": false
+          }
+        },
+        "passes": true
+      },
+      "tilted": {
+        "joints": {
+          "j1_base_yaw": {
+            "joint": "j1_base_yaw",
+            "pose": "tilted",
+            "components_nm": {
+              "link_self_weight_nm": -0.0,
+              "drive_housing_nm": 0.0,
+              "tool_nm": 0.0,
+              "workpiece_nm": 0.0
+            },
+            "signed_holding_nm": 0.0,
+            "signed_motor_holding_nm": 0.0,
+            "gearbox_output_rating_nm": 2.0,
+            "blocked_motor_peak_output_nm": 1.8,
+            "gearbox_headroom_nm": 2.0,
+            "motor_peak_output_headroom_nm": 1.8,
+            "output_headroom_nm": 1.8,
+            "limiting_criteria": [
+              "blocked_motor_peak"
+            ],
+            "passes": true,
+            "utilization": 0.0,
+            "blocked_motor_continuous_output_nm": 1.08,
+            "continuous_output_headroom_nm": 1.08,
+            "continuous_limiting_criteria": [
+              "blocked_motor_continuous_proxy"
+            ],
+            "continuous_proxy_passes": true
+          },
+          "j2_shoulder": {
+            "joint": "j2_shoulder",
+            "pose": "tilted",
+            "components_nm": {
+              "link_self_weight_nm": 3.6827140100069906,
+              "drive_housing_nm": 7.262004256648927,
+              "tool_nm": 2.8645702796322157,
+              "workpiece_nm": 118.48297777723285
+            },
+            "signed_holding_nm": 132.29226632352098,
+            "signed_motor_holding_nm": 2.9398281405226885,
+            "gearbox_output_rating_nm": 200.0,
+            "blocked_motor_peak_output_nm": 202.5,
+            "gearbox_headroom_nm": 67.70773367647902,
+            "motor_peak_output_headroom_nm": 70.20773367647902,
+            "output_headroom_nm": 67.70773367647902,
+            "limiting_criteria": [
+              "gearbox_output"
+            ],
+            "passes": true,
+            "utilization": 0.6614613316176049,
+            "blocked_motor_continuous_output_nm": 139.5,
+            "continuous_output_headroom_nm": 7.20773367647903,
+            "continuous_limiting_criteria": [
+              "blocked_motor_continuous_proxy"
+            ],
+            "continuous_proxy_passes": true
+          },
+          "j3_elbow": {
+            "joint": "j3_elbow",
+            "pose": "tilted",
+            "components_nm": {
+              "link_self_weight_nm": 1.4583242855992817,
+              "drive_housing_nm": 2.7985867416912775,
+              "tool_nm": 1.9927581273758335,
+              "workpiece_nm": 82.54688086122476
+            },
+            "signed_holding_nm": 88.79655001589116,
+            "signed_motor_holding_nm": 1.9732566670198035,
+            "gearbox_output_rating_nm": 145.0,
+            "blocked_motor_peak_output_nm": 144.0,
+            "gearbox_headroom_nm": 56.20344998410884,
+            "motor_peak_output_headroom_nm": 55.20344998410886,
+            "output_headroom_nm": 55.20344998410886,
+            "limiting_criteria": [
+              "blocked_motor_peak"
+            ],
+            "passes": true,
+            "utilization": 0.6166427084436885,
+            "blocked_motor_continuous_output_nm": 70.425,
+            "continuous_output_headroom_nm": -18.371550015891156,
+            "continuous_limiting_criteria": [
+              "blocked_motor_continuous_proxy"
+            ],
+            "continuous_proxy_passes": false
+          },
+          "j4_wrist_roll": {
+            "joint": "j4_wrist_roll",
+            "pose": "tilted",
+            "components_nm": {
+              "link_self_weight_nm": 0.056848403962623716,
+              "drive_housing_nm": -0.017215452383303187,
+              "tool_nm": 0.27212493081135164,
+              "workpiece_nm": 3.9365046642949095
+            },
+            "signed_holding_nm": 4.248262546685582,
+            "signed_motor_holding_nm": 0.23601458592697674,
+            "gearbox_output_rating_nm": 15.0,
+            "blocked_motor_peak_output_nm": 11.700000000000001,
+            "gearbox_headroom_nm": 10.75173745331442,
+            "motor_peak_output_headroom_nm": 7.451737453314419,
+            "output_headroom_nm": 7.451737453314419,
+            "limiting_criteria": [
+              "blocked_motor_peak"
+            ],
+            "passes": true,
+            "utilization": 0.3630993629645796,
+            "blocked_motor_continuous_output_nm": 6.3,
+            "continuous_output_headroom_nm": 2.051737453314418,
+            "continuous_limiting_criteria": [
+              "blocked_motor_continuous_proxy"
+            ],
+            "continuous_proxy_passes": true
+          },
+          "j5_wrist_pitch": {
+            "joint": "j5_wrist_pitch",
+            "pose": "tilted",
+            "components_nm": {
+              "link_self_weight_nm": 0.13596296010459205,
+              "drive_housing_nm": 0.18171857835504457,
+              "tool_nm": 0.7348404322190601,
+              "workpiece_nm": 28.617190615287374
+            },
+            "signed_holding_nm": 29.66971258596607,
+            "signed_motor_holding_nm": 0.8241586829435019,
+            "gearbox_output_rating_nm": 69.0,
+            "blocked_motor_peak_output_nm": 61.2,
+            "gearbox_headroom_nm": 39.33028741403393,
+            "motor_peak_output_headroom_nm": 31.53028741403393,
+            "output_headroom_nm": 31.53028741403393,
+            "limiting_criteria": [
+              "blocked_motor_peak"
+            ],
+            "passes": true,
+            "utilization": 0.48479922526088354,
+            "blocked_motor_continuous_output_nm": 43.2,
+            "continuous_output_headroom_nm": 13.530287414033928,
+            "continuous_limiting_criteria": [
+              "blocked_motor_continuous_proxy"
+            ],
+            "continuous_proxy_passes": true
+          },
+          "j6_tool_roll": {
+            "joint": "j6_tool_roll",
+            "pose": "tilted",
+            "components_nm": {
+              "link_self_weight_nm": -9.82850216163511e-18,
+              "drive_housing_nm": 0.0,
+              "tool_nm": -0.039952460582326196,
+              "workpiece_nm": -9.13247872158299
+            },
+            "signed_holding_nm": -9.172431182165315,
+            "signed_motor_holding_nm": -0.6794393468270604,
+            "gearbox_output_rating_nm": 15.0,
+            "blocked_motor_peak_output_nm": 9.45,
+            "gearbox_headroom_nm": 5.827568817834685,
+            "motor_peak_output_headroom_nm": 0.27756881783468434,
+            "output_headroom_nm": 0.27756881783468434,
+            "limiting_criteria": [
+              "blocked_motor_peak"
+            ],
+            "passes": true,
+            "utilization": 0.970627638324372,
+            "blocked_motor_continuous_output_nm": 5.4,
+            "continuous_output_headroom_nm": -3.772431182165315,
+            "continuous_limiting_criteria": [
+              "blocked_motor_continuous_proxy"
+            ],
+            "continuous_proxy_passes": false
+          }
+        },
+        "passes": true
+      }
+    },
+    "all_peak_checks_pass": true,
+    "highest_peak_utilization": {
+      "joint": "j6_tool_roll",
+      "pose": "tilted",
+      "components_nm": {
+        "link_self_weight_nm": -9.82850216163511e-18,
+        "drive_housing_nm": 0.0,
+        "tool_nm": -0.039952460582326196,
+        "workpiece_nm": -9.13247872158299
+      },
+      "signed_holding_nm": -9.172431182165315,
+      "signed_motor_holding_nm": -0.6794393468270604,
+      "gearbox_output_rating_nm": 15.0,
+      "blocked_motor_peak_output_nm": 9.45,
+      "gearbox_headroom_nm": 5.827568817834685,
+      "motor_peak_output_headroom_nm": 0.27756881783468434,
+      "output_headroom_nm": 0.27756881783468434,
+      "limiting_criteria": [
+        "blocked_motor_peak"
+      ],
+      "passes": true,
+      "utilization": 0.970627638324372,
+      "blocked_motor_continuous_output_nm": 5.4,
+      "continuous_output_headroom_nm": -3.772431182165315,
+      "continuous_limiting_criteria": [
+        "blocked_motor_continuous_proxy"
+      ],
+      "continuous_proxy_passes": false
+    },
+    "least_peak_output_headroom": {
+      "joint": "j6_tool_roll",
+      "pose": "tilted",
+      "components_nm": {
+        "link_self_weight_nm": -9.82850216163511e-18,
+        "drive_housing_nm": 0.0,
+        "tool_nm": -0.039952460582326196,
+        "workpiece_nm": -9.13247872158299
+      },
+      "signed_holding_nm": -9.172431182165315,
+      "signed_motor_holding_nm": -0.6794393468270604,
+      "gearbox_output_rating_nm": 15.0,
+      "blocked_motor_peak_output_nm": 9.45,
+      "gearbox_headroom_nm": 5.827568817834685,
+      "motor_peak_output_headroom_nm": 0.27756881783468434,
+      "output_headroom_nm": 0.27756881783468434,
+      "limiting_criteria": [
+        "blocked_motor_peak"
+      ],
+      "passes": true,
+      "utilization": 0.970627638324372,
+      "blocked_motor_continuous_output_nm": 5.4,
+      "continuous_output_headroom_nm": -3.772431182165315,
+      "continuous_limiting_criteria": [
+        "blocked_motor_continuous_proxy"
+      ],
+      "continuous_proxy_passes": false
+    },
+    "all_continuous_proxy_checks_pass": false,
+    "least_continuous_proxy_headroom": {
+      "joint": "j3_elbow",
+      "pose": "extended",
+      "components_nm": {
+        "link_self_weight_nm": 1.5819645947303058,
+        "drive_housing_nm": 3.000608592692308,
+        "tool_nm": 2.137661110576923,
+        "workpiece_nm": 85.08266513048076
+      },
+      "signed_holding_nm": 91.8028994284803,
+      "signed_motor_holding_nm": 2.040064431744007,
+      "gearbox_output_rating_nm": 145.0,
+      "blocked_motor_peak_output_nm": 144.0,
+      "gearbox_headroom_nm": 53.1971005715197,
+      "motor_peak_output_headroom_nm": 52.19710057151971,
+      "output_headroom_nm": 52.19710057151971,
+      "limiting_criteria": [
+        "blocked_motor_peak"
+      ],
+      "passes": true,
+      "utilization": 0.637520134920002,
+      "blocked_motor_continuous_output_nm": 70.425,
+      "continuous_output_headroom_nm": -21.3778994284803,
+      "continuous_limiting_criteria": [
+        "blocked_motor_continuous_proxy"
+      ],
+      "continuous_proxy_passes": false
+    }
+  }
+}

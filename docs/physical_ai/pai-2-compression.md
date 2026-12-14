@@ -2469,6 +2469,38 @@ base offsets. An independent rotation-matrix calculation checked all
 99 command, code and grid cases by intersecting sensor intervals at
 each finite threshold and 0.001° below it.
 
+#### Unequal outer phase magnitudes
+
+The preceding phase grid excluded pairs with two different nonzero
+magnitudes. We crossed every signed phase level on the left with every
+level on the right. The levels are zero and both signs of 0.5°, 2°, 5°,
+7.5°, 10° and 15°, truncated at each step. The load and encoder error
+models are unchanged. Each entry below is the smallest absolute error
+bound allowing any shared reading at center 12.
+
+| Largest shift | Phase pairs | Ambiguous codes without outer readings | Left only | Right only | Both sensors |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 7.5° | 81 | 0 of 33 | None | None | None |
+| 10° | 121 | 33 of 33 | 3.75° | 3.5° | 4.75° |
+| 15° | 169 | 33 of 33 | 0° | 0° | 3.5° |
+
+At the largest step even an exact left reading leaves all 33 command
+and code pairs ambiguous. An exact right reading leaves 21 ambiguous.
+A pair of sensors with errors strictly below 3.5° separates the sampled
+assignments. The earlier 5° result was specific to its smaller grid.
+
+At central code 22.625°, the source shifts (−0.5°, −15°) and WEB shifts
+(−7.5°, −15°) give intersecting force intervals at the same central
+angle. Both can yield outer readings (−4°, −15°) at 3.5° error.
+A perfect right sensor alone cannot distinguish that pair.
+
+Run `python -m scripts.check_phase_resolution --mixed` for the
+[full phase grid and witnesses](workcell-web-400-phase-mixed.json).
+A separate replay verified the number of intersecting phase pairs at
+all 99 command, code and grid settings and tested each finite bound at
+equality and 0.001° below. The sampled limits do not certify intermediate
+shifts or physical sensor performance.
+
 #### Which roller profiles reproduce the high central load?
 
 We evaluated all eight combinations of source and WEB roller profiles

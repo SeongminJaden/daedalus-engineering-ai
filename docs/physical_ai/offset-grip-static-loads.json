@@ -1,0 +1,7 @@
+{
+  "tool_mass_kg": 0.5,
+  "tool_com_m": [0.025, 0.011, 0.0],
+  "payload_kg": 20.61,
+  "payload_com_m": [0.01, 0.061, 0.0],
+  "section_overrides_m": {"tool_flange": [0.032, 0.032, 0.004]}
+}

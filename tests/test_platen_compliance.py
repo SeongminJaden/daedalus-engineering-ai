@@ -1242,3 +1242,12 @@ def test_outer_phase_resolution_uses_both_coordinates_and_closed_intervals():
     assert clear == dict(code_deg=0., pairs=0)
     with pytest.raises(ValueError, match="paired"):
         threshold(np.array([0]), source, web, 0., phases[:1])
+
+
+def test_mixed_neighbor_phase_grid_has_complete_nested_prefixes():
+    from scripts.check_phase_resolution import mixed_grid
+
+    shifts = mixed_grid([(0., 0.), (-2., 2.), (5., -5.)])
+    assert len(shifts) == len(set(shifts)) == 25
+    assert set(shifts[:9]) == {(x,y) for x in (-2,0,2) for y in (-2,0,2)}
+    assert (2., -5.) in shifts[9:]
