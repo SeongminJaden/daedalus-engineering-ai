@@ -1922,6 +1922,13 @@ def test_startup_outer_profile_comparison_reruns_actual_forearm_floor_geometry(m
         direct=compare_startup_profiles([0.]*6,"j3_elbow",1.,
               **(tight_config|{"attachment_layout_loads":{"probe":load}}))["comparisons"][0]["candidates"][0]
         assert payload["high"]["governing_dimension_cases"]==direct["governing_dimension_cases"]
+        sizing=row["required_startup_ratings_by_joint"]
+        assert sizing["status"]=="assessed" and len(sizing["joints"])==6
+        for axis,entry in sizing["joints"].items():
+            expected=max(s["startup_rating_witnesses_by_joint"][axis]["required_rating_nm"]
+                         for arm_case in (stock,direct) for s in (arm_case,*arm_case["undersize_corners"].values()))
+            assert entry["required_installed_rating_nm"]==expected
+            assert next(_candidate_rows(group))[axis+"_upgrade_nm"]==entry["upgrade_nm"]
         assert payload["high"]["passes"]==direct["passes"]==(extra_mass==0)
         assert (group["selected"] is not None)==(extra_mass==0)
         assert payload["high"]["payload_kg"]==1.+extra_mass and payload["high"]["payload_com_m"]==[0.]*3
@@ -2947,3 +2954,31 @@ def test_manufactured_envelope_checks_total_gap_at_decimal_drawing_boundary(tmp_
         line=next(csv.DictReader(f))
     assert line["width_oversize_m"]=="0.0002" and line["width_clearance_reserve_m"]=="0.0003"
     assert float(line["worst_width_fit_headroom_m"])<0. and line["candidate_status"]=="rejected"
+
+
+def test_two_load_joint_sizing_keeps_independent_axes_and_rounds_installed_rating_up():
+    from fractions import Fraction
+    import math
+    from projects.manipulator.startup_torque import _combined_startup_ratings
+
+    def stock(demands):
+        records = {j:dict(joint=j,rating_nm=1.,required_rating_nm=d,pose="extended",stock="minimum",wall_m=.003)
+                   for j,d in zip(("a","b"),demands)}
+        return dict(outer_height_m=.08,outer_width_m=.04,startup_rating_witnesses_by_joint=records)
+
+    nominal,high=stock([.1,.125]),stock([.05,.8])
+    nominal["undersize_corners"]={"width_only":stock([.2,.04])}
+    high["undersize_corners"]={"width_only":stock([.15,.1])}
+    load_cases=[("nominal",{"payload_kg":1.},nominal),("high",{"payload_kg":1.1},high)]
+    result=_combined_startup_ratings(load_cases,["a","b"],.2)
+    a,b=result["joints"].values()
+    assert result["status"]=="assessed"
+    assert (a["witness"]["payload_case"],a["witness"]["dimension_case"])==("nominal","width_only")
+    assert (b["witness"]["payload_case"],b["witness"]["dimension_case"])==("high","nominal")
+    exact=Fraction(.8)+Fraction(.2)
+    assert Fraction(math.nextafter(b["required_installed_rating_nm"],0.))<exact<=Fraction(b["required_installed_rating_nm"])
+    assert b["upgrade_nm"]>0 and a["upgrade_nm"]==0
+    high["undersize_corners"]["width_only"]["startup_rating_witnesses_by_joint"]={}
+    missing=_combined_startup_ratings(load_cases,["a","b"],.2)
+    assert missing["status"]=="unassessed" and not missing["joints"]
+    assert missing["unassessed_cases"]==[dict(payload_case="high",dimension_case="width_only")]

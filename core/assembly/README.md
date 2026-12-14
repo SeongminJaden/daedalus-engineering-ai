@@ -7597,3 +7597,35 @@ At +4 mm extension the 86 × 48 × 4.5 mm option passes at 20.6 kg with
 0.5 N·m allowance. The peak TCP displacement increases from 366.875
 to 368.583 µm; peak root stress rises from 5.176 to 5.200 MPa. Both
 structural checks pass at high load. The joint rating rejects the stock.
+
+#### Size the six output drives for both workpiece loads
+
+When `--layout-extra-payload-kg` is present, each stock candidate
+includes `required_startup_ratings_by_joint`. For each axis the solver
+takes its greatest required startup rating across both workpiece masses,
+all requested outside dimensions, wall cases and recovered poses. It adds
+the requested absolute torque allowance after applying the fractional
+reserve to the load and rounds the result upward to a representable
+rating. The maxima for different axes can occur at different poses.
+The report retains each axis's own payload, section, wall, pose and
+governing acceleration.
+
+Compare `required_installed_rating_nm` with the installed value.
+`upgrade_nm` is the additional capacity needed on that axis.
+`signed_spare_nm` is negative for an undersized drive. If a required
+case could not be assessed, the report lists the missing load and
+dimension cases and withholds the six-axis recommendation. The candidate
+CSV includes per-axis ratings and upgrades and a JSON cell containing
+the witnesses. These are output-shaft ratings for the specified
+zero-speed startup loads. The structural and geometry checks retain
+their own verdicts.
+
+For the 86 × 48 × 4.5 mm example with 100 g added and 0.5 N·m of
+extra allowance, the six required ratings in joint order are 1.571,
+196.272, 133.820, 9.957, 56.869 and 8.223 N·m, each rounded up to
+0.001 N·m. Only the shoulder needs an upgrade from the installed set.
+Its unrounded requirement is 196.27113665362336 N·m at 20.7 kg,
+nominal outside dimensions, a 4.7 mm wall and the extended pose.
+Replace the earlier ratings with
+`--limits-nm 10 196.271137 145 15 69 15`. With this single change,
+the +4 mm extension qualifies at both workpiece masses.

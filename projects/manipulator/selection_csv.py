@@ -57,6 +57,12 @@ def _candidate_rows(group):
         row = dict(base,candidate_status=status,unmet_checks=", ".join(sorted(unmet)),
                    rejection_details=json.dumps(reasons,ensure_ascii=False,separators=(",",":"),allow_nan=False))
         if "payload_cases" in candidate:
+            ratings = candidate.get("required_startup_ratings_by_joint",{})
+            row["startup_rating_sizing_status"] = ratings.get("status")
+            row["startup_rating_sizing_json"] = json.dumps(ratings,separators=(",",":"),allow_nan=False)
+            for axis,entry in ratings.get("joints",{}).items():
+                row[axis+"_required_installed_rating_nm"] = entry["required_installed_rating_nm"]
+                row[axis+"_upgrade_nm"] = entry["upgrade_nm"]
             for label,case in candidate["payload_cases"].items():
                 row[f"{label}_payload_kg"] = case["payload_kg"]
                 row[f"{label}_payload_passes"] = case["passes"]
@@ -151,6 +157,11 @@ def write_layout_candidates_csv(report,path):
     """Write the governing checks for every catalog candidate and station."""
     columns = _CANDIDATE_COLUMNS
     if any("extra_payload_kg" in group for group in report["comparisons"]):
+        axes = sorted({axis for group in report["comparisons"] for candidate in group["candidates"]
+                       for sizing in [candidate.get("required_startup_ratings_by_joint",{})]
+                       for axis in sizing.get("axes",sizing.get("joints",{}))})
+        columns += ("startup_rating_sizing_status","startup_rating_sizing_json")
+        columns += tuple(axis+"_"+field for axis in axes for field in ("required_installed_rating_nm","upgrade_nm"))
         for label in ("nominal","high"):
             columns += tuple(f"{label}_payload_{field}" for field in ("kg","passes","stress_headroom_pa","bending_headroom_m","joint_headroom_nm"))
     if any("stock_undersize_m" in group for group in report["comparisons"]):

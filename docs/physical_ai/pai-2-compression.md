@@ -2071,6 +2071,54 @@ An independent rotation-matrix replay with unit stiffness reproduced
 all 21 training scores and the six new majority commands. These shifts
 are offline controls on the archived sections.
 
+#### A short regression schedule for 22 roller triplets
+
+At each placement we grouped consecutive half-degree commands with
+a WEB middle share above 50%, joining runs across the 360° seam.
+The 275 positive settings formed **61 intervals**, five represented by
+only one sample. We replayed uniform schedules at every starting offset
+on the original grid. The number of placements detected can conceal
+missed intervals at a placement.
+
+| Step | Commands per turn | Intervals hit out of 61 | Placements hit out of 22 |
+| ---: | ---: | ---: | ---: |
+| 1° | 360 | 57–60 | 22 |
+| 2° | 180 | 47–54 | 21–22 |
+| 2.5° | 144 | 35–60 | 18–22 |
+| 5° | 72 | 6–60 | 6–22 |
+| 10° | 36 | 2–34 | 2–18 |
+| 15° | 24 | 0–60 | 0–22 |
+
+A 15° schedule starting at zero missed every interval. Starting at 7.5°
+recovered 60. We therefore selected a common set of commands that hits
+each known interval at least once. For each candidate in the shortest
+interval, fix that command, cut the circle there and select the earliest
+remaining interval end until all intervals are covered. Take the smallest
+result across cuts. A binary integer program independently confirmed
+the minimum of **23 commands** on this grid.
+
+The first schedule lost seven intervals at +0.1°. We restricted each
+interval to commands that also exceeded half load at both −0.1° and
++0.1°. Each restricted interval remained connected. The minimum stayed
+at 23 commands. This is the resulting schedule in degrees.
+
+```text
+  7.5   22.5   38.5   53.5   67.5   82.5  113.0  127.5
+142.5  157.5  173.5  187.5  202.5  217.0  217.5  232.5
+248.0  263.0  278.0  293.5  323.0  337.5  353.0
+```
+
+At the selected witnesses we replayed the two meshes at zero bias,
+±0.1° and two additional biases of ±0.05°. All 61 WEB intervals
+retained a hit at each bias. No paired source witness exceeded half.
+Use this list for regression on the archived triplets. It cannot
+establish coverage for other meshes, unsampled angles or new intervals.
+
+Run `python -m scripts.sample_triplet_commands` for the
+[intervals and schedules](workcell-web-400-command-cover.json).
+Indices count half-degree steps from zero. The biased schedule is
+stored as `stable_cover_deg`.
+
 #### Which roller profiles reproduce the high central load?
 
 We evaluated all eight combinations of source and WEB roller profiles

@@ -744,6 +744,10 @@ def _layout_startup(arm,ik,holding,density,ratings,reserve,axis,accelerations,ad
     return result
 
 
+def _joint_spare_nm(record):
+    return Fraction(record["rating_nm"])-Fraction(record["required_rating_nm"])
+
+
 def _startup_stock_selection(study, startup_stress_limit, startup_tcp):
     """Rank nominal mass only after every required wall and pose check passes."""
     missing = [name for name,supplied in (
@@ -791,8 +795,9 @@ def _startup_stock_selection(study, startup_stress_limit, startup_tcp):
         governing = max(torque,key=utilization,default=None)
         candidate = dict(nominal_wall_m=option["wall_m"],nominal_forearm_mass_kg=option["forearm_mass_kg"],
                          governing_startup_joint=governing,rejection_reasons=failures,
-                         least_startup_joint_headroom=min(torque,key=lambda entry:entry["headroom_nm"])
+                         least_startup_joint_headroom=min(torque,key=_joint_spare_nm)
                              if len(torque)==6 and not skipped else None)
+        candidate["startup_rating_witnesses_by_joint"] = {r["joint"]:r for r in torque} if len(torque)==6 and not skipped else {}
         for name,unit in (("forearm_root_stress","pa"),("tcp_bending","m")):
             metric = option.get("startup_"+name+"_across_walls")
             if metric is None or metric["worst"] is None:
@@ -1821,7 +1826,7 @@ def _dimension_margins(cases):
         assessed = [(label,case) for label,case in cases.items() if (case.get(field) or {}).get(unit) is not None]
         item = dict(unassessed_cases=[label for label,case in cases.items() if (case.get(field) or {}).get(unit) is None])
         if assessed:
-            label,case = min(assessed,key=lambda pair:pair[1][field][unit])
+            label,case = min(assessed,key=lambda pair:(_joint_spare_nm(pair[1][field]) if metric=="joint" else pair[1][field][unit]))
             item.update(case=label,outer_height_m=case["outer_height_m"],outer_width_m=case["outer_width_m"],**case[field])
         result[metric] = item
     return result
@@ -1852,6 +1857,35 @@ def _payload_case(row,load):
                 governing_dimension_cases=margins)
 
 
+def _combined_startup_ratings(load_cases,joints,extra_nm):
+    """Size each output independently across assessed stock and payload cases."""
+    unassessed = []
+    witnesses = {}
+    for payload_label,load,stock in load_cases:
+        corners = stock.get("undersize_corners",{})
+        if not corners and "undersize_case" in stock:
+            corners = {"both":stock["undersize_case"]}
+        for dimension,case in {"nominal":stock,**corners}.items():
+            records = case.get("startup_rating_witnesses_by_joint",{})
+            if not all(j in records for j in joints):
+                unassessed.append(dict(payload_case=payload_label,dimension_case=dimension))
+                continue
+            for joint,record in records.items():
+                if joint not in witnesses or record["required_rating_nm"]>witnesses[joint]["required_rating_nm"]:
+                    witnesses[joint] = dict(record,payload_case=payload_label,payload_kg=load["payload_kg"],
+                        dimension_case=dimension,outer_height_m=case["outer_height_m"],outer_width_m=case["outer_width_m"])
+    rows = {}
+    if not unassessed:
+        for joint in joints:
+            witness = witnesses[joint]
+            required = minimum_holding_rating(Fraction(witness["required_rating_nm"])+Fraction(extra_nm),0.)
+            installed = witness["rating_nm"]
+            rows[joint] = dict(required_installed_rating_nm=required,installed_rating_nm=installed,
+                               signed_spare_nm=installed-required,upgrade_nm=max(0.,required-installed),witness=witness)
+    return dict(status="unassessed" if unassessed else "assessed",extra_headroom_nm=extra_nm,
+                unassessed_cases=unassessed,axes=list(joints),joints=rows)
+
+
 def compare_startup_profiles(pose_rad,joint,acceleration_rad_s2,*,layout_profiles_m,layout_extra_payload_kg=None,**options):
     """Compare explicit forearm stock over the requested layout payload mass cases."""
     if layout_extra_payload_kg is not None and (isinstance(layout_extra_payload_kg,bool) or
@@ -1867,6 +1901,7 @@ def compare_startup_profiles(pose_rad,joint,acceleration_rad_s2,*,layout_profile
             **(options|{"attachment_layout_loads":high_loads})) if layout_extra_payload_kg else nominal)
     def stock_key(row):
         return row["outer_height_m"],row["outer_width_m"],row["nominal_wall_m"]
+    joints = [j.name for j in build_arm().actuated_joints()]
     high_groups = {(g["layout"],g["length_change_m"]):g for g in high["comparisons"]}
     for group in nominal["comparisons"]:
         name = group["layout"]
@@ -1874,7 +1909,10 @@ def compare_startup_profiles(pose_rad,joint,acceleration_rad_s2,*,layout_profile
         high_group = high_groups[name,group["length_change_m"]]
         high_stocks = {stock_key(row):row for row in high_group["candidates"]}
         for row in group["candidates"]:
-            high_case = _payload_case(high_stocks[stock_key(row)],high_loads[name])
+            high_row = high_stocks[stock_key(row)]
+            high_case = _payload_case(high_row,high_loads[name])
+            row["required_startup_ratings_by_joint"] = _combined_startup_ratings(
+                [("nominal",loads[name],row),("high",high_loads[name],high_row)],joints,options.get("layout_stock_joint_headroom_nm") or 0.)
             row["payload_cases"] = {"nominal":_payload_case(row,loads[name]),"high":high_case}
             if high_case["passes"] is not True:
                 if row["passes"] is not False:
@@ -2169,10 +2207,11 @@ def _compare_single_payload_profiles(pose_rad,joint,acceleration_rad_s2,*,layout
                                 witness = row["governing_dimension_cases"]["joint"]
                                 margin = witness.get("headroom_nm")
                                 complete = not witness["unassessed_cases"] and margin is not None
-                                passes = complete and margin>=layout_stock_joint_headroom_nm
+                                remaining = _joint_spare_nm(witness)-Fraction(layout_stock_joint_headroom_nm) if complete else None
+                                passes = complete and remaining>=0
                                 row["joint_headroom_requirement"] = dict(required_nm=layout_stock_joint_headroom_nm,
                                     passes=passes if complete else None,
-                                    remaining_nm=margin-layout_stock_joint_headroom_nm if complete else None)
+                                    remaining_nm=float(remaining) if complete else None)
                                 if not passes:
                                     if row["passes"] is not False:
                                         row["passes"] = False if complete else None

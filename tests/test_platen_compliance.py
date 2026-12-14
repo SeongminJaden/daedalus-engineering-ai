@@ -1055,3 +1055,25 @@ def test_center_offset_fit_minimizes_absolute_errors_and_favors_small_shifts():
         select(np.array([[np.nan]]), [0])
     with pytest.raises(ValueError, match="finite"):
         select(errors, [0])
+
+
+def test_triplet_command_cover_preserves_seam_and_disjoint_load_peaks():
+    from scripts.sample_triplet_commands import cover, runs
+
+    assert runs(np.array([True, False, True, True, False, True])) == [[2, 3], [5, 0]]
+    assert runs(np.ones(4, dtype=bool)) == [[0, 1, 2, 3]]
+    assert runs(np.zeros(4, dtype=bool)) == []
+    assert cover([], 6) == []
+    assert cover([[5, 0], [0, 1], [2, 3, 4], [4, 5]], 6) == [0, 4]
+
+
+def test_triplet_command_cover_matches_brute_force_for_circular_arcs():
+    from itertools import combinations
+    from scripts.sample_triplet_commands import cover
+
+    arcs = [[(i+j) % 5 for j in range(length)] for i in range(5) for length in range(1, 6)]
+    for family in combinations(arcs, 3):
+        chosen = cover(family, 5)
+        assert all(set(chosen).intersection(arc) for arc in family)
+        assert not any(all(set(trial).intersection(arc) for arc in family)
+                       for trial in combinations(range(5), len(chosen)-1))

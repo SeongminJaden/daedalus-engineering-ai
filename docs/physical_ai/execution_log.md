@@ -10657,3 +10657,37 @@ test whether a coarser command schedule can capture narrow excursions
 on other roller triplets. The WEB guide and report list were reviewed.
 All 13 issues remained New without replies. No new jobs or reports
 were submitted and 43 credits remained.
+
+### Sizing individual outputs for the two payloads
+
+Repeat the preceding 20.60 and 20.61 kg comparison with the same
+0.30 N·m additional allowance. The [output ratings](offset-grip-axis.csv)
+for the +4 mm candidate include both payloads, all four section
+dimensions and the three wall cases. Values below are rounded upward
+to 0.001 N·m for display.
+
+| Axis | Installed (N·m) | Required (N·m) | Governing pose |
+| --- | ---: | ---: | --- |
+| Base yaw | 10 | 1.367 | Primary |
+| Shoulder | 195.5 | 195.579 | Extended |
+| Elbow | 145 | 133.159 | Extended |
+| Wrist roll | 15 | 9.716 | Primary |
+| Wrist pitch | 69 | 56.431 | Extended |
+| Tool roll | 15 | 7.990 | Primary |
+
+Only the shoulder needs additional rating under the assumed allowance.
+The limiting 20.61 kg case uses nominal outside dimensions and the
+6.2 mm upper wall limit. Change only the rating vector to
+`--limits-nm 10 195.58 145 15 69 15`. The [second calculation](offset-grip-axis-replay.csv)
+selects the 6.0 mm nominal wall with 0.001109 N·m left after the allowance.
+All six required ratings remain unchanged. Incomplete pose coverage
+precludes sizing at the original length. The comparison keeps drive mass
+and inertia fixed. A real drive substitution requires a new load model
+and checks of speed, duty cycle and temperature.
+
+WEB job 400 [short regression schedule](pai-2-compression.md#a-short-regression-schedule-for-22-roller-triplets)
+covered all 61 previously sampled load intervals with 23 commands under
+five common angle offsets. Next check independent phase errors before
+relying on the shorter schedule for unsynchronized rollers. The WEB
+guide and report list were checked. All 13 reports remained New without
+replies. No jobs or issues were submitted. The balance held at 43 credits.
