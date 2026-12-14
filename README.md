@@ -317,6 +317,8 @@ to see rejected profiles, alternative stock and signed margins.
 by [mass, root stress and tip displacement](core/assembly/README.md#compare-passing-stock-on-mass-stress-and-bending).
 [Apply an 82 × 43 mm mounting limit](docs/physical_ai/execution_log.md#packaging-the-forearm-within-82-by-43-mm)
 to see why the lightest passing section changes from 509 g to 577 g.
+[Include stock variation and assembly clearance](docs/physical_ai/execution_log.md#recovering-assembly-clearance-with-a-narrower-section)
+to compare four wall thicknesses at a reduced width.
 [Translation and rotation trade-off](docs/physical_ai/execution_log.md#sizing-grasp-rotation).
 
 [Project website](https://SeongminJaden.github.io/daedalus-engineering-ai/) · [한국어 소개](KR.md) · [Physical AI development plan](docs/physical_ai/README.md)
@@ -745,6 +747,7 @@ Each row describes a task check on a synthetic source asset and its downloaded G
 | [Complete WEB triplets · 400](docs/physical_ai/pai-2-compression.md#transfer-from-isolated-profiles-to-complete-web-triplets) | At 1.4 mm reference travel, the middle-only control missed 71 of 275 WEB majority cases. |
 | [Individual neighbors · 400](docs/physical_ai/pai-2-compression.md#individual-neighbor-controls) | Changing the middle and one neighbor reproduced 49 of those 71 cases. The remaining 22 required all three WEB profiles. |
 | [Roller phase sensitivity · 400](docs/physical_ai/pai-2-compression.md#phase-sensitivity-of-the-22-triplets) | At center 3 and 174.5° the complete WEB triplet retained a middle majority across all 26 offsets on the 0.5° grid. Only 1 of 22 settings did so. |
+| [Individual support stiffness · 400](docs/physical_ai/pai-2-compression.md#center-3-load-transition-under-individual-stiffness-changes) | Lowering middle stiffness by 1% moved the WEB half-load crossing from 175.461° to 175.157°. No source command crossed half in the sampled window. |
 | [Transfer to WEB geometry · 400](docs/physical_ai/pai-2-compression.md#do-the-ranking-changes-transfer-to-the-web-profile) | The WEB profile gave the higher peak and wider interval in the same window at all five tested biases. The different rankings at 3% appeared after offline center and scale correction. |
 | [Peak versus interval width · 400](docs/physical_ai/pai-2-compression.md#peak-share-and-interval-width-switch-at-different-biases) | For the registered profile at 3% outer support bias, the 247.5° window had the higher peak share while the 292.5° window covered more angles above half load. |
 | [Unequal outer supports · 400](docs/physical_ai/pai-2-compression.md#exchanging-stiffness-between-the-outer-supports) | Exchanging the stiffer outer support at 5% bias reversed which of two angular windows had the wider majority-load interval on the registered middle profile. |

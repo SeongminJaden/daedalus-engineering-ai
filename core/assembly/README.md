@@ -7457,3 +7457,26 @@ Oversized candidates retain their structural and station evidence.
 The check uses nominal outside dimensions. Fabrication variation in
 those dimensions, fastener protrusions and motion clearance require
 separate checks.
+
+#### Allow for stock oversize and assembly clearance
+
+For maximum positive deviations of 0.2 mm in each outside dimension
+and a total assembly clearance of 0.3 mm on each axis, append
+`--layout-stock-oversize-m .0002 .0002 --layout-stock-clearance-reserve-m .0003 .0003`
+to the three-profile comparison. Both allowances apply to the overall
+height and width. For a requirement of 0.15 mm on each opposing face,
+enter 0.3 mm total on that axis. Unspecified allowances default to zero.
+
+At an 82 × 43 mm opening, the 76 × 43 × 7.2 mm stock can reach a
+manufactured width of 43.2 mm. Including the 0.3 mm assembly reserve
+puts it 0.5 mm over the available width. None of the three candidates
+passes. Increase the opening to 82 × 43.5 mm with
+`--layout-stock-envelope-m .082 .0435`. The 76 × 43 × 7.2 mm section
+now qualifies with 5.5 mm height headroom and zero width headroom
+after satisfying both allowances.
+
+The candidate report retains nominal margins and records maximum
+manufactured dimensions and signed remaining fit margins separately.
+The candidate CSV includes these fields when an allowance is supplied.
+The allowances qualify fit within a fixed opening. Startup stresses,
+mass and motion still use the specified section geometry and wall cases.

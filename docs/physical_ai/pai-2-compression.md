@@ -1907,6 +1907,39 @@ on both grids. The 572 comparisons per grid are conditional on the
 synchronized screen. Overlapping angles preclude interpreting the counts
 as independent trials or field failure rates.
 
+#### Center 3 load transition under individual stiffness changes
+
+At 175° the preceding phase test lost the majority only when all three
+rollers advanced by 0.5°. We sampled that common rotation every 0.01°
+and bisected each observed change of decision ten times. Each support
+started at 1.1 times the reference stiffness. We changed one at a time
+by a percentage of its starting value, keeping W/k at 1.4 mm.
+
+| Support varied | −3% | −1% | +1% | +3% |
+| --- | ---: | ---: | ---: | ---: |
+| Left | 51 | 51 | 39 | 24 |
+| Middle | 0 | 16 | 51 | 51 |
+| Right | 51 | 51 | 39 | 26 |
+
+Entries count commands above half load on the middle roller of the
+WEB triplet, out of 51 per column and support. The baseline had 47.
+The source had zero across all 663 matched commands including baseline.
+With equal stiffness the WEB share fell through half near **175.461°**.
+A 1% reduction in middle stiffness moved that transition to 175.157°.
+A 1% increase at the left or right support moved it to 175.383° or
+175.389°, respectively. At 175.5° even a 1% reduction at either outer
+support restored the majority. A comparison at this angle therefore
+needs the support rates as well as the three mesh profiles.
+
+Run `python -m scripts.check_triplet_crossing` for the
+[shares and brackets](workcell-web-400-triplet-crossing.json).
+Support indices 0, 1 and 2 run left to right. Matrix rotations and a
+common rescaling of stiffness and travel reproduced all grid counts.
+Brent refinement placed all six transitions inside the stored brackets.
+Bracket width describes numerical resolution. The grid can miss two
+crossings inside one step. These are static estimates without measured
+stiffness or an observed physical failure.
+
 #### Which roller profiles reproduce the high central load?
 
 We evaluated all eight combinations of source and WEB roller profiles

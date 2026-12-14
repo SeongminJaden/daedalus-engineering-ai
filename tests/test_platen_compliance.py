@@ -975,3 +975,17 @@ def test_triplet_phase_separates_majority_loss_from_partial_reproduction():
     report = summarize({(0, 0, 1): full, (1, 0, 0): partial, (0, -1, 0): zero})
     assert report == dict(required=1, partial_suffices=1, lost=1,
                           min_at_deg=(0, -1, 0), min_full=.5, max_full=.501)
+
+
+def test_center_crossing_refines_both_directions_and_treats_half_as_a_tie():
+    from scripts.check_triplet_crossing import screen
+
+    report = screen(lambda x: .5 + (np.asarray(x) - 175.125) * (np.asarray(x) - 175.375))
+    assert report["majorities"] == 26
+    assert [t["from_majority"] for t in report["transitions"]] == [True, False]
+    for transition, root in zip(report["transitions"], (175.125, 175.375)):
+        lo, hi = transition["bounds_deg"]
+        assert lo <= root <= hi and hi - lo < 1e-5
+    assert screen(lambda x: np.full(len(x), .5))["majorities"] == 0
+    with pytest.raises(ValueError, match="finite"):
+        screen(lambda x: np.full(len(x), np.nan))

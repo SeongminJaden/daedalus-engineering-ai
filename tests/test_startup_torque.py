@@ -1858,6 +1858,10 @@ def test_startup_outer_profile_comparison_reruns_actual_forearm_floor_geometry()
     for envelope in ((.076,),(.076,0.),(float("nan"),.043),(.076,float("inf"))):
         with pytest.raises(ValueError,match="Stock envelope"):
             compare_startup_profiles([0.]*6,"j3_elbow",1.,layout_profiles_m=options,layout_stock_envelope_m=envelope,**kwargs)
+    for envelope,allowance in ((None,(0.,0.)),((.082,.043),(-.001,0.)),((.082,.043),(0.,float("inf")))):
+        with pytest.raises(ValueError,match="Stock fit allowances"):
+            compare_startup_profiles([0.]*6,"j3_elbow",1.,layout_profiles_m=options,layout_stock_envelope_m=envelope,
+                                     layout_stock_oversize_m=allowance,**kwargs)
     def height(row):
         return row["geometry"]["minimum_recovered_clearance"]["height_m"]
     assert height(light)-height(tall)==pytest.approx(.010)
@@ -2832,3 +2836,30 @@ def test_envelope_csv_and_pareto_keep_oversize_rejection_evidence(tmp_path):
         a,b,c=csv.DictReader(source)
     assert a["outer_width_headroom_m"]=="0.0" and float(b["outer_width_headroom_m"])<0
     assert c["pareto_status"]=="rejected" and a["max_outer_height_m"]=="0.082"
+
+def test_manufactured_envelope_checks_total_gap_at_decimal_drawing_boundary(tmp_path):
+    import csv
+    import math
+    from projects.manipulator.startup_torque import _apply_stock_envelope
+    from projects.manipulator.selection_csv import write_layout_candidates_csv
+    def apply(width,oversize,reserve):
+        row=dict(outer_height_m=.076,outer_width_m=.043,nominal_wall_m=.0072,nominal_forearm_mass_kg=.68,
+                 passes=True,rejection_reasons=[],geometry={})
+        group=dict(candidates=[row],selected=None,layout="grip",length_change_m=.004,status="no_match",missing_requirements=[])
+        _apply_stock_envelope(group,.082,width,oversize,reserve)
+        return group,row
+    g,r=apply(.0435,(.0002,.0002),(.0003,.0003))
+    fit=r["stock_envelope"]
+    assert r["passes"] and fit["worst_width_fit_headroom_m"]==0. and fit["worst_outer_width_m"]==.0432
+    assert fit["worst_height_fit_headroom_m"]==.0055
+    g,r=apply(math.nextafter(.0435,0.),(.0002,.0002),(.0003,.0003))
+    assert not r["passes"] and r["rejection_reasons"][0]["headroom_m"]<0.
+    assert r["stock_envelope"]["outer_width_headroom_m"]>0.
+    assert apply(.0432,(0.,.0002),None)[1]["passes"]
+    assert apply(.0433,None,(0.,.0003))[1]["passes"]
+    path=tmp_path/"fit.csv"
+    write_layout_candidates_csv(dict(comparisons=[g]),path)
+    with path.open(newline="") as f:
+        line=next(csv.DictReader(f))
+    assert line["width_oversize_m"]=="0.0002" and line["width_clearance_reserve_m"]=="0.0003"
+    assert float(line["worst_width_fit_headroom_m"])<0. and line["candidate_status"]=="rejected"

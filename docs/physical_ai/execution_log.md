@@ -10491,3 +10491,47 @@ majority. Next locate the crossing between 175° and 175.5° and check
 its dependence on individual roller stiffness. The guide and WEB report list
 were checked. All 13 reports remained New with no replies. No job or
 issue was submitted and the balance stayed at 43 credits.
+
+### Recovering assembly clearance with a narrower section
+
+Keep the 82 × 43 mm opening and the preceding offset-grip load cases.
+For this design study assume 0.15 mm positive stock variation and
+0.25 mm total assembly clearance per dimension. Replace the earlier
+profile list and output path with the following options.
+
+```sh
+--layout-stock-oversize-m .00015 .00015 \
+--layout-stock-clearance-reserve-m .00025 .00025 \
+--layout-profile-m .082 .043 .0056 -.0002 .0002 \
+--layout-profile-m .076 .043 .0072 -.0002 .0002 \
+--layout-profile-m .0815 .0425 .0056 -.0002 .0002 \
+--layout-profile-m .0815 .0425 .0058 -.0002 .0002 \
+--layout-profile-m .0815 .0425 .0060 -.0002 .0002 \
+--layout-profile-m .0815 .0425 .0062 -.0002 .0002 \
+--export-layout-candidates-csv offset-grip-allowances.csv
+```
+
+Both previously eligible sections exceeded the width budget by 0.40 mm.
+Reducing the section to 81.5 × 42.5 mm left 0.10 mm per dimension after
+both allowances. No original-length design qualified. At +4 mm, the
+[wall comparison](offset-grip-allowances.csv) produced three choices.
+
+| Nominal wall (mm) | Mass (g) | Peak root stress (MPa) | TCP bending (µm) | Decision |
+| ---: | ---: | ---: | ---: | --- |
+| 5.6 | 571.62 | 5.058 | 370.121 | Over 370 µm |
+| 5.8 | 589.94 | 4.922 | 367.402 | Selected |
+| 6.0 | 608.11 | 4.796 | 364.883 | Eligible |
+| 6.2 | 626.14 | 4.678 | 362.545 | Eligible |
+
+The selected section adds 13.25 g to the previous selection. Its 5.6 mm
+minimum wall governs bending. Decimal recomputation verified all 24
+axis margins. Outside variation enters the fit check only. The small
+bending margin warrants evaluating undersize sections before release.
+Stock availability and structural performance remain unverified on hardware.
+
+WEB job 400 [support stiffness screen](pai-2-compression.md#center-3-load-transition-under-individual-stiffness-changes)
+found six bracketed transitions in the WEB model and none in the source.
+The next useful control is an independent geometry check on the roller
+crowns near the baseline transition. The guide and report list were
+checked. All 13 issues remained New without replies, with 43 credits
+remaining and no new jobs or submissions.

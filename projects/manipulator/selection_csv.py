@@ -61,6 +61,12 @@ def _candidate_rows(group):
             for axis in ("height","width"):
                 key = f"outer_{axis}_headroom_m"
                 row[key] = candidate["stock_envelope"][key]
+                if "stock_fit_allowances_m" in group:
+                    allowances = group["stock_fit_allowances_m"][axis]
+                    row[f"{axis}_oversize_m"] = allowances["oversize_m"]
+                    row[f"{axis}_clearance_reserve_m"] = allowances["clearance_reserve_m"]
+                    for k in (f"worst_outer_{axis}_m",f"worst_{axis}_fit_headroom_m"):
+                        row[k] = candidate["stock_envelope"][k]
         if "pareto_comparison" in group:
             result = candidate["pareto"]
             row.update(pareto_status=result["status"],pareto_unassessed_metrics=", ".join(result.get("invalid_or_missing",[])))
@@ -121,6 +127,9 @@ def write_layout_candidates_csv(report,path):
     columns = _CANDIDATE_COLUMNS
     if any("stock_envelope_m" in group for group in report["comparisons"]):
         columns += ("max_outer_height_m","max_outer_width_m","outer_height_headroom_m","outer_width_headroom_m")
+    if any("stock_fit_allowances_m" in group for group in report["comparisons"]):
+        for axis in ("height","width"):
+            columns += (f"{axis}_oversize_m",f"{axis}_clearance_reserve_m",f"worst_outer_{axis}_m",f"worst_{axis}_fit_headroom_m")
     if any("pareto_comparison" in group for group in report["comparisons"]):
         columns += ("pareto_status","pareto_unassessed_metrics",*("dominated_by_"+key for key in _DIMENSIONS))
     _write_csv(report,path,columns,_candidate_rows)
