@@ -858,3 +858,40 @@ def test_washer_seating_edge_pair_aperture_and_invalid_geometry():
             run(**bad)
     with pytest.raises(ValueError,match="at least one"):
         _fixture_block(dict(stock,through_holes_x=[],washers_x=washer))
+
+
+def test_loose_washer_envelope_two_floats_shared_bore_displacement_and_neighbor_witness():
+    from projects.manipulator.drive_mount_gravity import _fastener_fit
+    holes=[dict(center_yz_m=[.013,0],diameter_m=.003),dict(center_yz_m=[.007,0],diameter_m=.003)]
+    block=dict(dimensions_m=[.01,.032,.032],center_m=[0,0,0],washers_x=dict(outer_diameter_m=.006,inner_diameter_m=.0032))
+    extrema=dict(plate_max_diameter_m=.0032,min_shank_diameter_m=.0027)
+    spec=dict(shank_diameter_m=.0028,plate_min_diameter_m=.003,flange_min_diameter_m=.0032,
+              plate_position_tolerance_yz_m=[.00005,.00005],flange_position_tolerance_yz_m=[0,0],
+              flange_centers_yz_m=[h["center_yz_m"] for h in holes],washer_seating_envelope=extrema)
+    def run(**patch):
+        return _fastener_fit(holes,dict(spec,**patch),fixture_block=block)["washer_seating_envelope"]
+    out=run()
+    assert not out["passes"] and out["maximum_shank_fits"]
+    assert out["total_washer_float_m"]==pytest.approx(.0005)
+    assert out["minimum_edge_margin_m"]==pytest.approx(-.00055)
+    assert out["minimum_pair_margin_m"]==pytest.approx(-.0011)
+    assert math.dist(*out["pairs"][0]["washer_centers_yz_m"])-.006==pytest.approx(-.0011)
+    assert out["minimum_inner_support_margin_m"]==pytest.approx(-.0005)
+    assert run(plate_position_tolerance_yz_m=[0,0])["minimum_inner_support_margin_m"]==out["minimum_inner_support_margin_m"]
+    with pytest.raises(ValueError,match="same bore and shank"):
+        run(head_envelope=dict(extrema,max_head_diameter_m=.006,plate_max_diameter_m=.0033))
+
+
+def test_washer_support_zero_slack_single_bore_and_validation():
+    from projects.manipulator.drive_mount_gravity import _fastener_fit
+    holes=[dict(center_yz_m=[0,0],diameter_m=.003)]
+    block=dict(dimensions_m=[.01,.02,.02],center_m=[0,0,0],washers_x=dict(outer_diameter_m=.006,inner_diameter_m=.004))
+    spec=dict(shank_diameter_m=.003,plate_min_diameter_m=.003,flange_min_diameter_m=.003,
+              plate_position_tolerance_yz_m=[0,0],flange_position_tolerance_yz_m=[0,0],
+              flange_centers_yz_m=[[0,0]],washer_seating_envelope=dict(plate_max_diameter_m=.003,min_shank_diameter_m=.003))
+    fit=_fastener_fit(holes,spec,fixture_block=block)["washer_seating_envelope"]
+    assert fit["passes"] and fit["minimum_inner_support_margin_m"]==0 and fit["minimum_pair_margin_m"] is None
+    with pytest.raises(ValueError,match="smaller than the minimum shank"):
+        _fastener_fit(holes,spec,fixture_block=dict(block,washers_x=dict(outer_diameter_m=.006,inner_diameter_m=.002)))
+    with pytest.raises(ValueError,match="requires fixture_block.washers_x"):
+        _fastener_fit(holes,spec,fixture_block={})

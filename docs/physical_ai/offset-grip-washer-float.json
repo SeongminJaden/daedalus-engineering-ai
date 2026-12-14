@@ -1,0 +1,138 @@
+[
+  {
+    "length_mm": 101.0,
+    "inner_mm": 3.2,
+    "area_mm2": 42.22300526424681,
+    "edge_mm": -0.1,
+    "inner_margin_mm": -0.7,
+    "neighbor_mm": 4.3,
+    "offsets": [
+      {
+        "offset_mm": 0.0,
+        "supported_mm2": 42.22300526424681,
+        "edge_loss_mm2": 0.0,
+        "bore_loss_mm2": 0.0
+      },
+      {
+        "offset_mm": 0.05,
+        "supported_mm2": 42.223005264246815,
+        "edge_loss_mm2": 0.0,
+        "bore_loss_mm2": 0.0
+      },
+      {
+        "offset_mm": 0.06,
+        "supported_mm2": 42.21077898690954,
+        "edge_loss_mm2": 0.0,
+        "bore_loss_mm2": 0.012226277337260089
+      },
+      {
+        "offset_mm": 0.75,
+        "supported_mm2": 40.00621082391482,
+        "edge_loss_mm2": 0.11880874207617609,
+        "bore_loss_mm2": 2.0979856982557488
+      }
+    ]
+  },
+  {
+    "length_mm": 101.0,
+    "inner_mm": 3.6,
+    "area_mm2": 40.08672225980575,
+    "edge_mm": -0.3,
+    "inner_margin_mm": -0.7,
+    "neighbor_mm": 3.9000000000000004,
+    "offsets": [
+      {
+        "offset_mm": 0.0,
+        "supported_mm2": 40.08672225980575,
+        "edge_loss_mm2": 0.0,
+        "bore_loss_mm2": 0.0
+      },
+      {
+        "offset_mm": 0.05,
+        "supported_mm2": 40.08672225980575,
+        "edge_loss_mm2": 0.0,
+        "bore_loss_mm2": 0.0
+      },
+      {
+        "offset_mm": 0.06,
+        "supported_mm2": 40.08672225980575,
+        "edge_loss_mm2": 0.0,
+        "bore_loss_mm2": 0.0
+      },
+      {
+        "offset_mm": 0.95,
+        "supported_mm2": 37.53505874586655,
+        "edge_loss_mm2": 0.6126585879386113,
+        "bore_loss_mm2": 1.939004926000634
+      }
+    ]
+  },
+  {
+    "length_mm": 102.0,
+    "inner_mm": 3.2,
+    "area_mm2": 42.22300526424681,
+    "edge_mm": 0.4,
+    "inner_margin_mm": -0.7,
+    "neighbor_mm": 4.3,
+    "offsets": [
+      {
+        "offset_mm": 0.0,
+        "supported_mm2": 42.22300526424681,
+        "edge_loss_mm2": 0.0,
+        "bore_loss_mm2": 0.0
+      },
+      {
+        "offset_mm": 0.05,
+        "supported_mm2": 42.223005264246815,
+        "edge_loss_mm2": 0.0,
+        "bore_loss_mm2": 0.0
+      },
+      {
+        "offset_mm": 0.06,
+        "supported_mm2": 42.21077898690954,
+        "edge_loss_mm2": 0.0,
+        "bore_loss_mm2": 0.012226277337260089
+      },
+      {
+        "offset_mm": 0.75,
+        "supported_mm2": 40.125019565991,
+        "edge_loss_mm2": 0.0,
+        "bore_loss_mm2": 2.0979856982557488
+      }
+    ]
+  },
+  {
+    "length_mm": 102.0,
+    "inner_mm": 3.6,
+    "area_mm2": 40.08672225980575,
+    "edge_mm": 0.2,
+    "inner_margin_mm": -0.7,
+    "neighbor_mm": 3.9000000000000004,
+    "offsets": [
+      {
+        "offset_mm": 0.0,
+        "supported_mm2": 40.08672225980575,
+        "edge_loss_mm2": 0.0,
+        "bore_loss_mm2": 0.0
+      },
+      {
+        "offset_mm": 0.05,
+        "supported_mm2": 40.08672225980575,
+        "edge_loss_mm2": 0.0,
+        "bore_loss_mm2": 0.0
+      },
+      {
+        "offset_mm": 0.06,
+        "supported_mm2": 40.08672225980575,
+        "edge_loss_mm2": 0.0,
+        "bore_loss_mm2": 0.0
+      },
+      {
+        "offset_mm": 0.95,
+        "supported_mm2": 38.14771733380516,
+        "edge_loss_mm2": 0.0,
+        "bore_loss_mm2": 1.939004926000634
+      }
+    ]
+  }
+]

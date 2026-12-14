@@ -8485,3 +8485,27 @@ layout for review. The mass calculation still includes every specified washer.
 The model assumes flat faces, concentric nominal bores, uniform washer density
 and zero axial gap. Fastener or washer float, clamp preload, bearing capacity
 and head interference require separate checks.
+
+#### Seating with lateral washer float
+
+Add `"washer_seating_envelope":{"plate_max_diameter_m":0.0032,"min_shank_diameter_m":0.0027}`
+to the fastener specification and use `--static-loads /tmp/daedalus-washer-loads.json`.
+When a circular head envelope is also present, both checks use the same plate
+and shank extrema. The washer ID and OD are the specified fixture dimensions.
+
+For the four 6 mm OD washers with 3.2 mm ID, the 2.7 mm shank can move
+0.250 mm radially in the 3.2 mm bore. The washer can move a further 0.250 mm
+relative to the shank. With independent ±0.050 mm bore placement errors, the
+minimum edge margin falls to **0.450 mm** and the nearest washer pair still
+clears by **12.900 mm**. The inner edge can extend **0.500 mm over its own
+bore** when the two offsets align. Full annular support therefore fails in
+this envelope even though passage and outer-edge clearance pass.
+
+Plate bore location error moves the opening and the washer together, so it
+affects edge and neighbor checks but cancels in the own-bore support margin.
+Allowing both full floats gives that margin as minimum shank diameter minus
+maximum plate bore diameter. Enlarging the washer ID alone increases its
+freedom to shift by the same radial amount gained at the inner edge. A centered
+or positively located washer needs a different position model. The gravity
+calculation continues to use nominal washer centers. The inner-edge result
+does not measure supported area or predict clamped capacity.

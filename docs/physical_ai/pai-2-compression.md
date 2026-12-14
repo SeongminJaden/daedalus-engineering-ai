@@ -3071,6 +3071,38 @@ A separate rotation-matrix replay verified both force vectors in
 each of the twelve reported matches. This analysis uses archived
 job 400 profiles and does not establish installed sensor performance.
 
+#### Different phase error limits on each side
+
+Which neighbor needs a more precise phase reading? For each shared
+force prediction we recorded the two phase readout half widths
+separately. Each equals half the absolute phase difference on that
+side. A candidate was discarded if another match needed no more
+uncertainty on either side and less on at least one. The table lists
+the remaining (left, right) thresholds in degrees for 265 phase pairs.
+
+| Force difference | Low angle window | High angle window |
+| --- | --- | --- |
+| Left minus middle | (0, 3.5), (4.75, 2.5) | (0, 3.875), (4.75, 2.5), (6.5, 0) |
+| Middle minus right | (0, 4.125), (0.0625, 4.0625), (0.125, 4), (2.375, 3.875), (2.5, 0) | (0, 3.5), (2.5, 0) |
+
+A match exists on this grid if both allowed errors reach the two
+coordinates of any one listed point. With ±1° on the left and ±3°
+on the right, both force differences separate the profiles at both
+ends of the window. Reversing the two phase error limits leaves the
+left-minus-middle measurement separable but permits a match for
+middle minus right, even with the right phase known exactly.
+The outer difference alone admitted matches at zero phase error.
+Using all force differences still gave no match.
+
+Grid selection matters. With 169 phase pairs the low-window
+middle-minus-right comparison had just one threshold, (2.5, 0).
+The extra local samples exposed four more. Run
+`python -m scripts.check_readout_phase --asymmetric` for the
+[thresholds and witnesses](workcell-web-400-phase-frontier.json).
+The symmetric limits above were recovered by minimizing the larger
+coordinate. This comparison retains nominal load and ±0.05% channel
+error. It supplies no continuous sensor specification.
+
 #### Which roller profiles reproduce the high central load?
 
 We evaluated all eight combinations of source and WEB roller profiles

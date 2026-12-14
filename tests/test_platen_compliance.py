@@ -1642,3 +1642,35 @@ def test_neighbor_phase_overlap_radius_and_archived_force_witnesses():
                 result = reactions(lanes,plan["settings"]["travel_mm"],stiffness_ratios=plan["settings"]["stiffness_ratios"])
                 assert result["shares"] == pytest.approx(w[tag],abs=1e-9)
             assert errors(np.subtract(w["web"],w["source"]))[key] <= archive["channel_error"]
+
+
+def test_asymmetric_phase_frontier_matches_exhaustive_pairs_and_symmetric_bounds():
+    import json
+    from pathlib import Path
+    from scripts.check_readout_phase import frontier
+    from scripts.check_middle_readout import errors
+
+    rng = np.random.default_rng(401)
+    a,b = rng.random((2,7,3,3))
+    phases = rng.integers(-6,7,(7,2))
+    result = frontier(a,b,phases,np.arange(3),.015)
+    for mode,points in result.items():
+        candidates = {tuple(abs(phases[i]-phases[j])/2)
+                      for i in range(7) for j in range(7)
+                      if any(errors(x-y)[mode]<=.015 for x in a[i] for y in b[j])}
+        expected = {p for p in candidates if not any(q!=p and q[0]<=p[0] and q[1]<=p[1] for q in candidates)}
+        assert {(p["left_deg"],p["right_deg"]) for p in points} == expected
+
+    folder = Path(__file__).resolve().parents[1]/"docs/physical_ai"
+    def read(key):
+        return json.loads((folder/f"workcell-web-400-{key}.json").read_text())
+    for row,base in zip(read("phase-frontier")["rows"],read("readout-phase")["rows"]):
+        for mode,points in row["results"].items():
+            if not points:
+                assert base["results"][mode] is None
+                continue
+            assert min(max(p["left_deg"],p["right_deg"]) for p in points)==base["results"][mode]["radius_deg"]
+            for p in points:
+                radii = abs(np.subtract(p["source_phase_deg"],p["web_phase_deg"]))/2
+                assert radii.tolist()==[p["left_deg"],p["right_deg"]]
+                assert errors(np.subtract(p["source"],p["web"]))[mode]<=.0005

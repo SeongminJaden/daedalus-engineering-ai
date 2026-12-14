@@ -11715,3 +11715,38 @@ broke the two-channel separation at sampled error bounds. Next
 check which neighboring phase readout matters most. The guide and
 13 New reports were checked. No replies or additional submissions.
 The balance remained 43 credits.
+
+### Washer float and supported area
+
+At the outermost positive Y bore, let both parts share a +0.10 mm
+center offset and a 3.10 mm bore at zero rotation. A 2.40 mm shank
+can move 0.35 mm radially. An 8 mm washer with a 3.20 mm opening
+can move another 0.40 mm. The [seating check](../../core/assembly/README.md#seating-with-lateral-washer-float)
+allows these movements to align. With the washer displaced toward
+the edge, the 101 mm plate loses 0.119 mm² of support at its outer
+edge and 2.098 mm² at the bore. Its nominal 0.75 mm edge clearance
+becomes a 0.10 mm overhang after including bore placement error.
+
+| Plate length (mm) | Washer opening (mm) | Float relative to bore (mm) | Outer margin (mm) | Supported area (mm²) |
+| ---: | ---: | ---: | ---: | ---: |
+| 101 | 3.2 | 0.75 | −0.10 | 40.006 |
+| 102 | 3.2 | 0.75 | +0.40 | 40.125 |
+| 101 | 3.6 | 0.95 | −0.30 | 37.535 |
+| 102 | 3.6 | 0.95 | +0.20 | 38.148 |
+
+Extending the plate eliminates the outer loss in these cases. Both
+washer openings still admit 0.70 mm radial intrusion over the bore.
+With the 3.20 mm opening the washer center must stay within 0.05 mm
+of the actual bore center for complete inner support. Next compare
+a positively located washer against this free movement assumption.
+
+Run `python -m scripts.check_washer_float` for the [CAD intersections](offset-grip-washer-float.json).
+Independent numerical integration of the circular sections reproduced
+all 16 supported areas within 10⁻⁷ mm². These are planar areas at
+specified offsets. No clamp load or contact pressure was modeled.
+
+WEB job 400 [unequal phase errors](pai-2-compression.md#different-phase-error-limits-on-each-side)
+changed the result for one two-sensor choice. Next check whether
+the same preference holds with independent applied loads. The WEB
+guide and all 13 New reports were checked. No replies or new
+submissions. The balance remained 43 credits.
