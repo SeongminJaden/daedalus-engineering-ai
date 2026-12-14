@@ -83,8 +83,30 @@ def offsets(data):
             for f in (0.,.01,.05,.10,.25,.50,.75)]
 
 
-def compare(prior,ticks,grids,window,limits,common=0.):
+def differential(data):
+    ref = json.loads((data / "workcell-web-400-force-upper.json").read_text())
+    best = min(ref,key=lambda row:row["error"])
+    window = best["command_deg"],best["code_deg"]
+    limits = best["load_limits"]
+    prior,ticks,grids = force_grid(data,limits,window,evaluate=segment)
+    return [dict(contrast=mode,**compare(prior,ticks,grids,window,limits,contrast=mode))
+            for mode in ("outer","all")]
+
+
+def contrasts(forces,mode):
+    # The half-difference has the same worst error bound as one channel.
+    if mode == "outer":
+        return np.repeat((forces[...,0:1]-forces[...,2:3])/2,3,axis=-1)
+    if mode == "all":
+        return (forces-np.roll(forces,-1,axis=-1))/2
+    raise ValueError("Unknown contrast")
+
+
+def compare(prior,ticks,grids,window,limits,common=0.,*,contrast=None):
     source, web = [grids[key].reshape(-1,2,3) for key in ("source","decoded")]
+    raw_source,raw_web = source,web
+    if contrast is not None:
+        source,web = contrasts(source,contrast),contrasts(web,contrast)
     upper = minimum_error(source[:,0],web[:,0])["error"]/(1-common)
     lo, hi = web.min(axis=1), web.max(axis=1)
     best, count = np.inf, 0
@@ -100,7 +122,7 @@ def compare(prior,ticks,grids,window,limits,common=0.):
                     return dict(phase=phase, angle_deg=ticks[0,pos]/1000,
                                 load_ratio=limits[0]+t*(limits[1]-limits[0]),
                                 forces=((1-t)*ends[0]+t*ends[1]).tolist())
-                pair = dict(source=witness(i,u,a), web=witness(j,v,web[j]))
+                pair = dict(source=witness(i,u,raw_source[i]), web=witness(j,v,raw_web[j]))
     return dict(job=prior["job"], center=prior["center"], command_deg=window[0],
                 code_deg=window[1], load_limits=limits, segments_per_profile=len(source),
                 candidate_pairs=count, error=best, channel_error=prior["channel_error"], **pair)
@@ -111,6 +133,7 @@ if __name__ == "__main__":
 
     parser = argparse.ArgumentParser(description=__doc__)
     group = parser.add_mutually_exclusive_group()
+    group.add_argument("--differential",action="store_true",help="Discard arbitrary common force zero offsets")
     group.add_argument("--offsets",action="store_true",help="Split force uncertainty into shared and independent components")
     group.add_argument("--precision",action="store_true",help="Narrow the angle interval compatible with a single reading")
     group.add_argument("--upper",action="store_true",help="Finish the upper half of the 22.670 degree command window")
@@ -120,7 +143,9 @@ if __name__ == "__main__":
     args = parser.parse_args()
     if args.upper:
         windows = [(22.670,code) for code in (22.685,22.690,22.695)]
-    if args.offsets:
+    if args.differential:
+        result = differential(data)
+    elif args.offsets:
         result = offsets(data)
     elif args.precision:
         result = precision(data)

@@ -1,0 +1,72 @@
+[
+  {
+    "contrast": "outer",
+    "job": 400,
+    "center": 12,
+    "command_deg": 22.67,
+    "code_deg": 22.69,
+    "load_limits": [
+      0.998,
+      1.002
+    ],
+    "segments_per_profile": 1521,
+    "candidate_pairs": 1395,
+    "error": 0.0,
+    "channel_error": 0.0005,
+    "source": {
+      "phase": 1,
+      "angle_deg": 22.686,
+      "load_ratio": 0.998,
+      "forces": [
+        0.32275409491459406,
+        0.33647948182331033,
+        0.3387664232620986
+      ]
+    },
+    "web": {
+      "phase": 140,
+      "angle_deg": 22.686,
+      "load_ratio": 1.0006215563375465,
+      "forces": [
+        0.298862197554473,
+        0.3868848328810967,
+        0.3148745259019776
+      ]
+    }
+  },
+  {
+    "contrast": "all",
+    "job": 400,
+    "center": 12,
+    "command_deg": 22.67,
+    "code_deg": 22.69,
+    "load_limits": [
+      0.998,
+      1.002
+    ],
+    "segments_per_profile": 1521,
+    "candidate_pairs": 93,
+    "error": 0.0005460157029059526,
+    "channel_error": 0.0005,
+    "source": {
+      "phase": 4,
+      "angle_deg": 22.686,
+      "load_ratio": 0.998,
+      "forces": [
+        0.3199299395700295,
+        0.3414987741516984,
+        0.33657128627827226
+      ]
+    },
+    "web": {
+      "phase": 123,
+      "angle_deg": 22.694,
+      "load_ratio": 1.002,
+      "forces": [
+        0.3226665920469031,
+        0.3422095320095787,
+        0.33712387594352206
+      ]
+    }
+  }
+]

@@ -1,0 +1,410 @@
+[
+  {
+    "block": {
+      "dimensions_m": [
+        0.01,
+        0.1,
+        0.036
+      ],
+      "center_m": [
+        0.005,
+        0.0,
+        0.0
+      ],
+      "density_kg_m3": 2700.0
+    },
+    "mass_kg": 0.0972,
+    "edge_margins_yz_mm": [
+      34.0,
+      2.0
+    ],
+    "nonflange_clearance": {
+      "extended": {
+        "link": "wrist_pitch_body",
+        "gap_mm": 80.49999999999997
+      },
+      "folded": {
+        "link": "wrist_pitch_body",
+        "gap_mm": 80.50000000000003
+      },
+      "primary": {
+        "link": "wrist_pitch_body",
+        "gap_mm": 80.49999999999991
+      },
+      "tilted": {
+        "link": "wrist_pitch_body",
+        "gap_mm": 80.49999999999991
+      }
+    },
+    "loads": [
+      {
+        "bom": "flex",
+        "radius_m": 0.0003,
+        "maximum_kg": 20.733651218997025,
+        "reserve_g": 123.65121899702558,
+        "joint": "j6_tool_roll"
+      },
+      {
+        "bom": "flex",
+        "radius_m": 0.0004,
+        "maximum_kg": 20.6234852737815,
+        "reserve_g": 13.485273781501661,
+        "joint": "j6_tool_roll"
+      },
+      {
+        "bom": "plus",
+        "radius_m": 0.0003,
+        "maximum_kg": 20.733651218997025,
+        "reserve_g": 123.65121899702558,
+        "joint": "j6_tool_roll"
+      },
+      {
+        "bom": "plus",
+        "radius_m": 0.0004,
+        "maximum_kg": 20.6234852737815,
+        "reserve_g": 13.485273781501661,
+        "joint": "j6_tool_roll"
+      }
+    ]
+  },
+  {
+    "block": {
+      "dimensions_m": [
+        0.01,
+        0.1,
+        0.036
+      ],
+      "center_m": [
+        0.005,
+        -0.011,
+        0.0
+      ],
+      "density_kg_m3": 2700.0
+    },
+    "mass_kg": 0.0972,
+    "edge_margins_yz_mm": [
+      23.0,
+      2.0
+    ],
+    "nonflange_clearance": {
+      "extended": {
+        "link": "wrist_pitch_body",
+        "gap_mm": 80.49999999999997
+      },
+      "folded": {
+        "link": "wrist_pitch_body",
+        "gap_mm": 80.50000000000003
+      },
+      "primary": {
+        "link": "wrist_pitch_body",
+        "gap_mm": 80.49999999999991
+      },
+      "tilted": {
+        "link": "wrist_pitch_body",
+        "gap_mm": 80.49999999999991
+      }
+    },
+    "loads": [
+      {
+        "bom": "flex",
+        "radius_m": 0.0003,
+        "maximum_kg": 20.763694470905072,
+        "reserve_g": 153.69447090507293,
+        "joint": "j6_tool_roll"
+      },
+      {
+        "bom": "flex",
+        "radius_m": 0.0004,
+        "maximum_kg": 20.653368894218524,
+        "reserve_g": 43.36889421852419,
+        "joint": "j6_tool_roll"
+      },
+      {
+        "bom": "plus",
+        "radius_m": 0.0003,
+        "maximum_kg": 20.763694470905072,
+        "reserve_g": 153.69447090507293,
+        "joint": "j6_tool_roll"
+      },
+      {
+        "bom": "plus",
+        "radius_m": 0.0004,
+        "maximum_kg": 20.653368894218524,
+        "reserve_g": 43.36889421852419,
+        "joint": "j6_tool_roll"
+      }
+    ]
+  },
+  {
+    "block": {
+      "dimensions_m": [
+        0.01,
+        0.1,
+        0.036
+      ],
+      "center_m": [
+        0.005,
+        -0.032,
+        0.0
+      ],
+      "density_kg_m3": 2700.0
+    },
+    "mass_kg": 0.0972,
+    "edge_margins_yz_mm": [
+      2.0,
+      2.0
+    ],
+    "nonflange_clearance": {
+      "extended": {
+        "link": "wrist_pitch_body",
+        "gap_mm": 80.49999999999997
+      },
+      "folded": {
+        "link": "wrist_pitch_body",
+        "gap_mm": 80.50000000000003
+      },
+      "primary": {
+        "link": "wrist_pitch_body",
+        "gap_mm": 80.49999999999991
+      },
+      "tilted": {
+        "link": "wrist_pitch_body",
+        "gap_mm": 80.49999999999991
+      }
+    },
+    "loads": [
+      {
+        "bom": "flex",
+        "radius_m": 0.0003,
+        "maximum_kg": 20.821049770002254,
+        "reserve_g": 211.0497700022549,
+        "joint": "j6_tool_roll"
+      },
+      {
+        "bom": "flex",
+        "radius_m": 0.0004,
+        "maximum_kg": 20.710419442325566,
+        "reserve_g": 100.41944232556688,
+        "joint": "j6_tool_roll"
+      },
+      {
+        "bom": "plus",
+        "radius_m": 0.0003,
+        "maximum_kg": 20.821049770002254,
+        "reserve_g": 211.0497700022549,
+        "joint": "j6_tool_roll"
+      },
+      {
+        "bom": "plus",
+        "radius_m": 0.0004,
+        "maximum_kg": 20.710419442325566,
+        "reserve_g": 100.41944232556688,
+        "joint": "j6_tool_roll"
+      }
+    ]
+  },
+  {
+    "block": {
+      "dimensions_m": [
+        0.01,
+        0.1,
+        0.036
+      ],
+      "center_m": [
+        0.005,
+        -0.035,
+        0.0
+      ],
+      "density_kg_m3": 2700.0
+    },
+    "mass_kg": 0.0972,
+    "edge_margins_yz_mm": [
+      -1.0,
+      2.0
+    ],
+    "nonflange_clearance": {
+      "extended": {
+        "link": "wrist_pitch_body",
+        "gap_mm": 80.49999999999997
+      },
+      "folded": {
+        "link": "wrist_pitch_body",
+        "gap_mm": 80.50000000000003
+      },
+      "primary": {
+        "link": "wrist_pitch_body",
+        "gap_mm": 80.49999999999991
+      },
+      "tilted": {
+        "link": "wrist_pitch_body",
+        "gap_mm": 80.49999999999991
+      }
+    },
+    "loads": [
+      {
+        "bom": "flex",
+        "radius_m": 0.0003,
+        "maximum_kg": 20.829243384158993,
+        "reserve_g": 219.24338415899314,
+        "joint": "j6_tool_roll"
+      },
+      {
+        "bom": "flex",
+        "radius_m": 0.0004,
+        "maximum_kg": 20.71856952062657,
+        "reserve_g": 108.56952062657044,
+        "joint": "j6_tool_roll"
+      },
+      {
+        "bom": "plus",
+        "radius_m": 0.0003,
+        "maximum_kg": 20.829243384158993,
+        "reserve_g": 219.24338415899314,
+        "joint": "j6_tool_roll"
+      },
+      {
+        "bom": "plus",
+        "radius_m": 0.0004,
+        "maximum_kg": 20.71856952062657,
+        "reserve_g": 108.56952062657044,
+        "joint": "j6_tool_roll"
+      }
+    ]
+  },
+  {
+    "block": {
+      "dimensions_m": [
+        0.0099,
+        0.1,
+        0.036
+      ],
+      "center_m": [
+        0.00495,
+        -0.032,
+        0.0
+      ],
+      "density_kg_m3": 2700.0
+    },
+    "mass_kg": 0.096228,
+    "edge_margins_yz_mm": [
+      2.0,
+      2.0
+    ],
+    "nonflange_clearance": {
+      "extended": {
+        "link": "wrist_pitch_body",
+        "gap_mm": 80.49999999999997
+      },
+      "folded": {
+        "link": "wrist_pitch_body",
+        "gap_mm": 80.50000000000003
+      },
+      "primary": {
+        "link": "wrist_pitch_body",
+        "gap_mm": 80.49999999999991
+      },
+      "tilted": {
+        "link": "wrist_pitch_body",
+        "gap_mm": 80.49999999999991
+      }
+    },
+    "loads": [
+      {
+        "bom": "flex",
+        "radius_m": 0.0003,
+        "maximum_kg": 20.8201757844922,
+        "reserve_g": 210.17578449220053,
+        "joint": "j6_tool_roll"
+      },
+      {
+        "bom": "flex",
+        "radius_m": 0.0004,
+        "maximum_kg": 20.709550100640126,
+        "reserve_g": 99.55010064012626,
+        "joint": "j6_tool_roll"
+      },
+      {
+        "bom": "plus",
+        "radius_m": 0.0003,
+        "maximum_kg": 20.8201757844922,
+        "reserve_g": 210.17578449220053,
+        "joint": "j6_tool_roll"
+      },
+      {
+        "bom": "plus",
+        "radius_m": 0.0004,
+        "maximum_kg": 20.709550100640126,
+        "reserve_g": 99.55010064012626,
+        "joint": "j6_tool_roll"
+      }
+    ]
+  },
+  {
+    "block": {
+      "dimensions_m": [
+        0.0101,
+        0.1,
+        0.036
+      ],
+      "center_m": [
+        0.00505,
+        -0.032,
+        0.0
+      ],
+      "density_kg_m3": 2700.0
+    },
+    "mass_kg": 0.098172,
+    "edge_margins_yz_mm": [
+      2.0,
+      2.0
+    ],
+    "nonflange_clearance": {
+      "extended": {
+        "link": "wrist_pitch_body",
+        "gap_mm": 80.49999999999997
+      },
+      "folded": {
+        "link": "wrist_pitch_body",
+        "gap_mm": 80.50000000000003
+      },
+      "primary": {
+        "link": "wrist_pitch_body",
+        "gap_mm": 80.49999999999991
+      },
+      "tilted": {
+        "link": "wrist_pitch_body",
+        "gap_mm": 80.49999999999991
+      }
+    },
+    "loads": [
+      {
+        "bom": "flex",
+        "radius_m": 0.0003,
+        "maximum_kg": 20.821923755512305,
+        "reserve_g": 211.9237555123057,
+        "joint": "j6_tool_roll"
+      },
+      {
+        "bom": "flex",
+        "radius_m": 0.0004,
+        "maximum_kg": 20.711288784011007,
+        "reserve_g": 101.2887840110075,
+        "joint": "j6_tool_roll"
+      },
+      {
+        "bom": "plus",
+        "radius_m": 0.0003,
+        "maximum_kg": 20.821923755512305,
+        "reserve_g": 211.9237555123057,
+        "joint": "j6_tool_roll"
+      },
+      {
+        "bom": "plus",
+        "radius_m": 0.0004,
+        "maximum_kg": 20.711288784011007,
+        "reserve_g": 101.2887840110075,
+        "joint": "j6_tool_roll"
+      }
+    ]
+  }
+]

@@ -402,3 +402,30 @@ def test_separate_fixture_matches_equivalent_fixed_gravity_wrench_in_all_sizing_
                 dict(fixture_mass_kg=1.,fixture_com_m=[0.,math.nan,0.])):
         with pytest.raises(ValueError):
             run(dict(equivalent,**bad))
+
+
+def test_solid_fixture_block_matches_direct_mass_and_retains_original_recipe():
+    rows,masses,_=study_inputs()
+    for row in rows:
+        row.update(ratio=10.,blocked_output_transfer_factor=.5,motor_torque_rating_nm=30.,
+                   output_torque_rating_nm=100.,motor_continuous_torque_nm=12.)
+    poses={"extended":[0.]*6,"tilted":[.3,.5,-.7,.5,.35,-.6]}
+    base=dict(tool_mass_kg=.5,tool_com_m=[.01,0.,0.],payload_kg=2.,payload_com_m=[0.,.02,.05])
+    block=dict(dimensions_m=[.1,.05,.02],center_m=[.04,.015,.025],density_kg_m3=2700)
+    def run(**fixture):
+        return drive_mount_gravity(rows,masses,poses,static_loads=dict(base,**fixture),size_static_payload=True,
+               size_payload_com_direction=[0,1,-1],payload_com_tolerance_m=[.001,.002,.003])["static_holding"]
+    derived=run(fixture_block=block)
+    measured=run(fixture_mass_kg=.27,fixture_com_m=block["center_m"])
+    assert derived["fixture_block"]==dict(block,volume_m3=.0001,mass_kg=.27)
+    assert derived["load"]==dict(base,fixture_block=block)
+    for key in ("poses","payload_capacity","payload_com_direction_capacity"):
+        assert derived[key]==measured[key]
+    for bad in (dict(block,dimensions_m=[.1,.05,0]),dict(block,dimensions_m=[.1,.05]),
+                dict(block,density_kg_m3=-1),dict(block,density_kg_m3=True),dict(block,center_m=[0.,math.nan,0.]),
+                dict(block,dimensions_m=[1.e200]*3),dict(block,dimensions_m=[1.e-200]*3),dict(block,extra="units")):
+        with pytest.raises(ValueError):
+            run(fixture_block=bad)
+    for extra in ({"fixture_mass_kg":1},{"fixture_com_m":[0,0,0]}):
+        with pytest.raises(ValueError,match="either fixture_block"):
+            run(fixture_block=block,**extra)

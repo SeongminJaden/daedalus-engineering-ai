@@ -8178,3 +8178,34 @@ fixed in the tool frame when a study varies the workpiece mass,
 coordinate, travel or placement error. The optional fixture box
 continues to describe allowed workpiece center positions independently
 of this mass.
+
+#### Derive fixture mass from a solid rectangular block
+
+```sh
+python - <<'PY'
+import json
+from pathlib import Path
+load = json.loads(Path("docs/physical_ai/offset-grip-static-loads.json").read_text())
+load["fixture_block"] = {"dimensions_m": [0.100, 0.050, 0.020],
+                         "center_m": [0.040, 0.015, 0.025], "density_kg_m3": 2700}
+Path("/tmp/offset-grip-solid-block.json").write_text(json.dumps(load))
+PY
+python -m projects.manipulator.drive_mount_gravity \
+  docs/physical_ai/offset-grip-flex-bom.csv docs/physical_ai/offset-grip-flex-masses.json \
+  docs/physical_ai/offset-grip-mount-poses.json --static-loads /tmp/offset-grip-solid-block.json \
+  --size-static-payload --payload-com-tolerance-m .001 .002 .003
+```
+
+The full dimensions follow tool x, y and z. The block has a volume of
+0.000100 m³ and, at the specified uniform density, a mass of 0.270 kg.
+Its geometric center supplies the fixed center of mass. In the Flex
+example this block adds +1.705180 N·m at the extended shoulder.
+Across the four study poses and ±(1, 2, 3) mm workpiece placement
+errors, the peak workpiece capacity is 19.562045 kg.
+
+Use either the block specification or the separate fixture mass and
+center fields in a load file. The report preserves the design inputs
+and derived mass under `static_holding.fixture_block`. A fixture with
+holes, fasteners or nonuniform stock needs a measured or independently
+computed mass and center. Collision clearance and mounting strength
+require geometry checks beyond this gravity calculation.

@@ -1291,7 +1291,7 @@ def test_continuous_force_match_inside_segment_and_contact_guard():
     assert np.mean(ends, axis=0) == pytest.approx([.2, .6, .2])
 
 
-@pytest.mark.parametrize("archive", ["force-adjacent","force-upper","force-precision","force-offsets"])
+@pytest.mark.parametrize("archive", ["force-adjacent","force-upper","force-precision","force-offsets","force-differential"])
 def test_adjacent_code_witnesses_replay_under_actual_load(archive):
     import json
     from pathlib import Path
@@ -1306,7 +1306,10 @@ def test_adjacent_code_witnesses_replay_under_actual_load(archive):
     plan = read("phase-readback")
     settings = plan["settings"]
     rows = read(archive)
-    if archive == "force-offsets":
+    if archive == "force-differential":
+        assert [r["contrast"] for r in rows] == ["outer","all"]
+        assert rows[0]["error"] == 0 < rows[1]["channel_error"] < rows[1]["error"]
+    elif archive == "force-offsets":
         assert [r["common_fraction"] for r in rows] == [0.,.01,.05,.1,.25,.5,.75]
         assert all(a["error"] <= b["error"] for a,b in zip(rows,rows[1:]))
         assert rows[0]["error"] == pytest.approx(read("force-precision")[-1]["error"])
@@ -1341,7 +1344,12 @@ def test_adjacent_code_witnesses_replay_under_actual_load(archive):
         delta = forces[0]-forces[1]
         independent = 1-row.get("common_fraction",0)
         # A shared zero shift cannot reduce the channel-to-channel span.
-        threshold = max(max(abs(delta))/2, np.ptp(delta)/(4*independent))
+        if row.get("contrast") == "outer":
+            threshold = abs(delta[0]-delta[2])/4
+        elif row.get("contrast") == "all":
+            threshold = np.ptp(delta)/4
+        else:
+            threshold = max(max(abs(delta))/2, np.ptp(delta)/(4*independent))
         assert threshold == pytest.approx(row["error"],abs=1e-9)
 
 

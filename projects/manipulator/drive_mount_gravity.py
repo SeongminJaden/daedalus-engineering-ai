@@ -157,12 +157,39 @@ def _robust_placement(reference,direction,modes,gradients,tolerance,box,*,unit,g
     return result
 
 
+def _fixture_block(spec):
+    if not isinstance(spec,dict) or set(spec)!={"dimensions_m","center_m","density_kg_m3"}:
+        raise ValueError("fixture_block requires dimensions_m, center_m and density_kg_m3")
+    lengths,center,density = spec["dimensions_m"],spec["center_m"],spec["density_kg_m3"]
+    for key,vector in (("dimensions_m",lengths),("center_m",center)):
+        if not isinstance(vector,(list,tuple)) or len(vector)!=3 or any(type(v) not in (float,int) or not math.isfinite(v) for v in vector):
+            raise ValueError(f"fixture_block.{key} requires three finite numbers")
+    if any(v<=0 for v in lengths) or type(density) not in (float,int) or not math.isfinite(density) or density<=0:
+        raise ValueError("Fixture block dimensions and density must be positive and finite")
+    volume = math.prod(Fraction(str(v)) for v in lengths)
+    try:
+        volume_m3,mass_kg = float(volume),float(volume*Fraction(str(density)))
+    except OverflowError as error:
+        raise ValueError("Fixture block volume or mass exceeds the numeric range") from error
+    if not volume_m3 or not mass_kg:
+        raise ValueError("Fixture block volume or mass falls below the numeric range")
+    return dict(dimensions_m=list(lengths),center_m=list(center),density_kg_m3=density,volume_m3=volume_m3,mass_kg=mass_kg)
+
+
 def _holding_assessment(arm,rows,cases,load,size_payload,com_axis,direction,box,tolerance):
     density = get_material(arm.material_id).density_kg_m3
     g = gravity_vector()
     names = [j.name for j in arm.actuated_joints()]
     fields = {"tool_mass_kg","tool_com_m","payload_kg","payload_com_m"}
     fixture_fields = {"fixture_mass_kg","fixture_com_m"}
+    source_load = load
+    block = None
+    if "fixture_block" in load:
+        if fixture_fields&load.keys():
+            raise ValueError("Choose either fixture_block or measured fixture mass and center")
+        block = _fixture_block(load["fixture_block"])
+        load = {k:v for k,v in load.items() if k!="fixture_block"}
+        load.update(fixture_mass_kg=block["mass_kg"],fixture_com_m=block["center_m"])
     if load.keys()&fixture_fields and not fixture_fields<=load.keys():
         raise ValueError("Supply fixture_mass_kg and fixture_com_m together")
     if not fields<=load.keys() or load.keys()-fields-fixture_fields-{"section_overrides_m"}:
@@ -253,10 +280,12 @@ def _holding_assessment(arm,rows,cases,load,size_payload,com_axis,direction,box,
     least = min(all_rows,key=lambda r:r["output_headroom_nm"])
     known = [r for r in all_rows if r["continuous_proxy_passes"] is not None]
     proxy = False if any(not r["continuous_proxy_passes"] for r in known) else (True if len(known)==len(all_rows) else None)
-    result = dict(load=load,arm_material=arm.material_id,density_kg_m3=density,poses=poses,
+    result = dict(load=source_load,arm_material=arm.material_id,density_kg_m3=density,poses=poses,
                 all_peak_checks_pass=all(r["passes"] for r in all_rows),highest_peak_utilization=worst,
                 least_peak_output_headroom=least,all_continuous_proxy_checks_pass=proxy,
                 least_continuous_proxy_headroom=min(known,key=lambda r:r["continuous_output_headroom_nm"],default=None))
+    if block is not None:
+        result["fixture_block"] = block
     studies = []
     if size_payload:
         studies.append(("payload_capacity",capacity_rows,"payload_kg",{}))

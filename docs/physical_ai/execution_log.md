@@ -11308,3 +11308,41 @@ and issue queue were checked. All 13 reports remained New without
 replies and 43 credits remained. No new job or manual report was
 submitted. Next check whether a differential reading can reject a
 shared offset without estimating its magnitude.
+
+### Counterweight plate at the flange
+
+We modeled an unperforated plate 10 × 100 × 36 mm along tool x, y
+and z with a uniform density of 2,700 kg/m³. The mass was 97.2 g.
+The rear face lies at x = 0 against the nominal 32 mm square flange.
+The [block input](../../core/assembly/README.md#derive-fixture-mass-from-a-solid-rectangular-block)
+defines the mass and moment arm used in the static screen.
+Run `python -m scripts.check_offset_fixture --block` with build123d
+for the [six cases](offset-grip-block.json).
+
+| Plate center y (mm) | Minimum y edge margin (mm) | Reserve at ±0.30 mm (g) | Reserve at ±0.40 mm (g) |
+| ---: | ---: | ---: | ---: |
+| 0 | 34 | 123.65 | 13.49 |
+| −11 | 23 | 153.69 | 43.37 |
+| −32 | 2 | 211.05 | 100.42 |
+| −35 | −1 | 219.24 | 108.57 |
+
+Both bills gave the same reserve above 20.61 kg across four poses.
+At −35 mm the plate leaves 1 mm of the flange footprint uncovered.
+At −32 mm it extends 2 mm beyond the flange in both limiting directions.
+The solid checks found flush contact without volumetric overlap and
+80.5 mm to the nearest other stock, the wrist pitch housing.
+
+At −32 mm and ±0.40 mm workpiece placement error the illustrative
+100 g reserve depends on thickness. With the rear face held fixed,
+9.9 mm gave 99.55 g and 10.1 mm gave 101.29 g. The thinner plate
+loses counterbalancing moment. The 10 mm nominal design therefore
+does not meet the target throughout this assumed manufacturing range.
+The model excludes holes, fasteners, tool and workpiece collision
+geometry, connection strength and motion. Next include the material
+removed by a mounting pattern before choosing plate stock.
+
+WEB job 400 [differential readings](pai-2-compression.md#differential-force-readings)
+showed an exact outer-channel ambiguity. Next isolate the effect of
+matching the neighboring phases. The guide and WEB reports were
+checked. All 13 remained New without replies. No new job or report
+was submitted and 43 credits remained.

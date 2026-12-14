@@ -2703,6 +2703,38 @@ the absolute channel shift and the second limits the span that the
 independent errors must cover. Candidate pruning uses a feasible
 zero-offset comparison with the independent allowance alone.
 
+#### Differential force readings
+
+Can a controller discard the absolute force zero? At the 22.690°
+code, subtracting the right reading from the left removes any
+additive offset shared by the three sensors. It also discards the
+middle load. Two admissible states gave the following predictions
+in percent of W₀, both at 22.686°.
+
+| Geometry | Phase index | Applied total | Left | Middle | Right | Left minus right |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Source | 1 | 99.8000 | 32.2754 | 33.6479 | 33.8766 | −1.6012 |
+| WEB | 140 | 100.0622 | 29.8862 | 38.6885 | 31.4875 | −1.6012 |
+
+The outer difference agrees to numerical precision even though the
+middle force differs by 5.0405% of W₀. The comparison allows different
+loads and phases consistent with the same reading. It cannot attribute
+the entire middle-force difference to compression.
+
+Retaining all three pairwise differences (two independent) removes
+the same zero offset. For a source minus WEB vector d, subtracting
+the best constant leaves a maximum residual of half its span. Each
+hypothesis can absorb half that residual as channel error. Minimizing
+the span divided by four over both loads and the discrete angles and
+phases gives a first overlap at ±0.054602% of W₀ per channel. This
+still separates the profiles at ±0.05% with arbitrary common bias.
+The result covers this encoder code and the assumed load interval.
+
+Run `python -m scripts.check_force_segments --differential` for the
+[force witnesses](workcell-web-400-force-differential.json). The
+regression recomputes all four equilibria and checks the outer
+difference and the full span independently.
+
 #### Which roller profiles reproduce the high central load?
 
 We evaluated all eight combinations of source and WEB roller profiles

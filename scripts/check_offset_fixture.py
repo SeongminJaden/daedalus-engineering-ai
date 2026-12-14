@@ -12,7 +12,46 @@ from projects.manipulator.drive_mount_gravity import _arm_and_parts, drive_mount
 from projects.manipulator.stock_clearance import _measure
 
 
-def study(data):
+def block_study(kernel,load,bills,read,poses,posed,flange):
+    results = []
+    for y,thickness in ((0.,10.),(-11.,10.),(-32.,10.),(-35.,10.),(-32.,9.9),(-32.,10.1)):
+        dimensions = [thickness,100.,36.]
+        block = dict(dimensions_m=[d/1000 for d in dimensions],
+                     center_m=[thickness/2000,y/1000,0.],density_kg_m3=2700.)
+        solid = kernel.module.Box(*dimensions)
+        transform = np.eye(4)
+        transform[:3,3] = block["center_m"]
+        plate = _place(solid,transform,kernel).wrapped
+        gap = {}
+        for label,solids in posed.items():
+            contact = _measure(plate,solids["tool_flange"])
+            if contact["status"] != "within_contact_tolerance":
+                raise ValueError("Expected flush flange contact")
+            pairs = [(k,_measure(plate,v)["distance_m"]) for k,v in solids.items() if k!="tool_flange"]
+            k,d = min(pairs,key=lambda pair:pair[1])
+            gap[label] = dict(link=k,gap_mm=d*1000)
+        # The plate is flush and axis-aligned in tool coordinates.
+        margins = [dimensions[1]/2-abs(y)-500*flange.outer_width_m,
+                   dimensions[2]/2-500*flange.outer_height_m]
+        rows = []
+        for variant,bom in bills.items():
+            case = dict(load,fixture_block=block,payload_com_m=[-.104,.03555,-.00059])
+            for radius in (.0003,.0004):
+                r = drive_mount_gravity(bom,read(variant+"-masses"),poses,static_loads=case,
+                                        size_static_payload=True,payload_com_tolerance_m=[radius]*3)
+                holding = r["static_holding"]
+                mass = holding["fixture_block"]["mass_kg"]
+                np.testing.assert_allclose(mass,solid.volume*1e-9*block["density_kg_m3"],rtol=1e-10)
+                q = holding["payload_capacity"]["placement_tolerance"]["continuous_proxy"]
+                rows.append(dict(bom=variant,radius_m=radius,maximum_kg=q["maximum_payload_kg"],
+                                 reserve_g=1000*(q["maximum_payload_kg"]-load["payload_kg"]),
+                                 joint=q["upper_witnesses"][0]["joint"]))
+        results.append(dict(block=block,mass_kg=mass,edge_margins_yz_mm=margins,
+                            nonflange_clearance=gap,loads=rows))
+    return results
+
+
+def study(data,*,block=False):
     def read(key):
         return json.loads((data / f"offset-grip-{key}.json").read_text())
 
@@ -30,7 +69,7 @@ def study(data):
         s = link.genome.section
         stock[link.name] = build_solid(link.length_m,s.outer_width_m,s.outer_height_m,
                                       s.wall_thickness_m,kernel,link_frame=True)
-    widths, checks = {}, []
+    widths, checks, posed = {}, [], {}
     for label, q in poses.items():
         fk = forward_kinematics(arm, np.asarray(q))
         frames = {k: np.linalg.inv(fk.tool) @ v for k,v in fk.link_transforms.items()}
@@ -40,6 +79,9 @@ def study(data):
         widths[label] = float(wrist[1,3]+abs(wrist[1,1:3]) @
                               [pitch.outer_width_m/2,pitch.outer_height_m/2])
         solids = {k:_place(v,frames[k],kernel).wrapped for k,v in stock.items()}
+        if block:
+            posed[label] = solids
+            continue
         for y in (.023,.0354):
             center = [-.104,y,0.]
             transform = np.eye(4)
@@ -49,6 +91,8 @@ def study(data):
             closest = min(pairs,key=lambda p:p["distance_m"])
             closest["witness_tool_m"] = closest.pop("witness_world_m")
             checks.append(dict(pose=label,center_m=center,closest=closest))
+    if block:
+        return block_study(kernel,load,bills,read,poses,posed,arm.link("tool_flange").genome.section)
     results = []
     for name,bom in bills.items():
         for direction in ([-3,-1,0],[-285,-64,0]):
@@ -62,4 +106,7 @@ def study(data):
 
 
 if __name__ == "__main__":
-    print(json.dumps(study(Path("docs/physical_ai")),indent=2,allow_nan=False))
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--block",action="store_true",help="Check a flush counterweight against nominal stock")
+    print(json.dumps(study(Path("docs/physical_ai"),block=parser.parse_args().block),indent=2,allow_nan=False))
