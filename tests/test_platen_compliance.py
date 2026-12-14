@@ -1026,3 +1026,19 @@ def test_coordinate_control_translates_each_profile_without_reshaping_it():
             assert np.array_equal(np.diff(output, axis=0), np.diff(lane, axis=0))
     with pytest.raises(ValueError):
         align(lanes[:1], active, target, (1, 1))
+
+
+def test_fixed_height_shift_counts_unloaded_commands_and_strict_improvements():
+    from scripts.check_fixed_crown_offset import summarize
+
+    angles = np.array([22., 175., 180.])
+    source = np.full(3, 1/3)
+    raw = np.array([.17, .501, .5])
+    fixed = np.array([0., .333, .5])
+    report = summarize(angles, source, raw, fixed)
+    assert report["improved"] == 1
+    assert (report["above_half_before"], report["above_half_after"]) == (1, 0)
+    assert (report["unloaded_before"], report["unloaded_after"]) == (0, 1)
+    assert report["worst"]["degrees"] == 22.
+    with pytest.raises(ValueError, match="paired"):
+        summarize(angles, source, raw, fixed[:-1])

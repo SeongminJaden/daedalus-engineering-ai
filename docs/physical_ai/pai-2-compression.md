@@ -2006,6 +2006,36 @@ recovered the source share. A separate calculation using moment balance
 and collinearity of the compressed crowns reproduced the 16 shares at
 the two endpoints and both bounds of the original transition.
 
+#### A fixed offset across one revolution
+
+Can a single registration at 175° replace the preceding angle-specific
+translations? We moved the three WEB axes vertically by +51.710, −275.587
+and +52.687 µm from left to right. The shifts match the source crown
+heights at 175° and remain fixed in the world frame as the profiles
+rotate. Each command uses the same central load and support rates.
+
+![A single registration improves local agreement but unloads the middle roller at eight other commands](workcell-web-400-fixed-offset.svg)
+
+| Evaluation grid | Commands closer to source | Mean absolute share error before (percentage points) | After |
+| --- | ---: | ---: | ---: |
+| Calibration at 175° | 1 of 1 | 17.177 | 0.011 |
+| 175.01° to 175.50° at 0.01° spacing | 50 of 50 | 16.895 | 0.271 |
+| Full turn at 0.5° spacing, excluding calibration | 40 of 719 | 3.973 | 18.199 |
+
+The grids overlap at 175.5°. The fixed adjustment removed all nine
+remaining majority decisions but introduced eight zero-load commands
+at 22°, 22.5°, 186° through 188° in half-degree steps and 217.5°.
+At 22° the middle share fell from 16.903% to zero against a source
+share of 33.333%. A screen based solely on majority counts would
+therefore favor a correction that increases mean error over the turn.
+
+Run `python -m scripts.check_fixed_crown_offset` for the
+[axis shifts, grid summaries and worst commands](workcell-web-400-fixed-offset.json).
+Matrix rotations with a unit-rate spring calculation reproduced the
+full-turn results. This offline adjustment tests a proposed mitigation.
+The archived WEB export was unchanged. The zero-load predictions apply
+to the static spring model and have no hardware confirmation.
+
 #### Which roller profiles reproduce the high central load?
 
 We evaluated all eight combinations of source and WEB roller profiles

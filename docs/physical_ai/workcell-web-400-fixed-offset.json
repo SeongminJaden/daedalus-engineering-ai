@@ -1,0 +1,76 @@
+{
+  "job": 400,
+  "center": 3,
+  "settings": {
+    "travel_mm": 1.4,
+    "stiffness_ratios": [
+      1.1,
+      1.1,
+      1.1
+    ],
+    "offsets_deg": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "vertical_shift_mm": [
+    0.05170958998456143,
+    -0.275586748639121,
+    0.052687202929071475
+  ],
+  "calibration": {
+    "samples": 1,
+    "improved": 1,
+    "mean_abs_before": 0.17176958018769106,
+    "mean_abs_after": 0.00011196110610706134,
+    "peak_abs_before": 0.17176958018769106,
+    "peak_abs_after": 0.00011196110610706134,
+    "above_half_before": 1,
+    "above_half_after": 0,
+    "unloaded_before": 0,
+    "unloaded_after": 0,
+    "worst": {
+      "degrees": 175.0,
+      "source": 0.3333335901660671,
+      "raw": 0.5051031703537582,
+      "fixed": 0.3334455512721742
+    }
+  },
+  "nearby": {
+    "samples": 50,
+    "improved": 50,
+    "mean_abs_before": 0.16894613497763816,
+    "mean_abs_after": 0.0027114501981665494,
+    "peak_abs_before": 0.17165894238784857,
+    "peak_abs_after": 0.00542615806437774,
+    "above_half_before": 46,
+    "above_half_after": 0,
+    "unloaded_before": 0,
+    "unloaded_after": 0,
+    "worst": {
+      "degrees": 175.5,
+      "source": 0.33333356453941604,
+      "raw": 0.49956485586099153,
+      "fixed": 0.3279074064750383
+    }
+  },
+  "other_half_degree_commands": {
+    "samples": 719,
+    "improved": 40,
+    "mean_abs_before": 0.03973112754071181,
+    "mean_abs_after": 0.18199387818925444,
+    "peak_abs_before": 0.1937864339375337,
+    "peak_abs_after": 0.3333344308904547,
+    "above_half_before": 9,
+    "above_half_after": 0,
+    "unloaded_before": 0,
+    "unloaded_after": 8,
+    "worst": {
+      "degrees": 22.0,
+      "source": 0.3333344308904547,
+      "raw": 0.16903402024881206,
+      "fixed": 0.0
+    }
+  }
+}

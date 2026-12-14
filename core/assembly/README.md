@@ -7543,3 +7543,31 @@ and 370.219 µm for both losses. Either single loss passes 370 µm.
 Together the losses exhaust the bending allowance at extension with
 a 7.0 mm wall. The root stress there is 4.688 MPa, leaving 2.312 MPa
 under the 7 MPa ceiling. The catalog returns `no_match`.
+
+#### Specify spare startup torque at every joint
+
+With `--layout-stock-undersize-corners`, the JSON joint witness under
+`governing_dimension_cases` gives the smallest absolute rating margin
+in N·m across all six axes, recovered poses, specified walls and four
+outer dimensions. The required rating already includes the specified
+torque reserve. The separate `governing_startup_joint` field identifies
+the highest fractional utilization at nominal outside dimensions.
+A lightly rated joint can govern the absolute margin even when a
+different joint uses a larger fraction of its rating.
+
+Add `--layout-stock-joint-headroom-nm 0.63` to require at least another
+0.63 N·m on **every** axis before ranking stock. The candidate CSV gives
+the governing joint, rating, required rating, pose, wall thickness and
+outside dimensions. Its `extra_joint_headroom_remaining_nm` subtracts
+the requested allowance. An unassessed dimension case cannot qualify.
+
+For the same +4 mm extension and three-profile study, set the opening
+to `--layout-stock-envelope-m .087 .049` while retaining the 0.2 mm
+oversize, 0.3 mm installation clearance and four undersize cases.
+The 86 × 48 × 4.5 mm option passes the fit and structural checks.
+At nominal outside dimensions and 4.7 mm actual wall, the extended
+pose requires a shoulder rating of 194.870670 N·m against 195.5 N·m
+installed. Its 0.629330 N·m spare falls 0.000670 N·m short of the
+illustrative 0.63 N·m allowance. This is the only failed check for
+that profile. The other two profiles also fail bending, leaving
+`no_match` in this catalog.

@@ -10595,3 +10595,37 @@ compare a fixed height adjustment against the angle-specific controls.
 The WEB guide and dashboard were checked. All 13 reports remained New
 without replies. No new uploads or issues were submitted. Balance remained
 43 credits.
+
+### Balancing shoulder rating against forearm bending
+
+Repeat the independent dimension checks above with
+`--layout-stock-joint-headroom-nm .30` and export the
+[eight candidate rows](offset-grip-joint.csv). The additional 0.30 N·m
+per joint is an illustrative design requirement applied after the
+existing rating reserve. At +4 mm length the shoulder had the least
+absolute rating margin across the six axes in all four stock options.
+
+| Wall (mm) | Least bending margin (µm) | Required shoulder rating (N·m) | Remaining after extra 0.30 N·m (N·m) | Result |
+| ---: | ---: | ---: | ---: | --- |
+| 5.6 | −4.106 | 195.069 | +0.131 | Bending |
+| 5.8 | −1.290 | 195.129 | +0.071 | Bending |
+| 6.0 | +1.319 | 195.189 | +0.011 | Selected |
+| 6.2 | +3.741 | 195.248 | −0.048 | Shoulder rating |
+
+The limiting cases differ. The 6.0 mm wall bends most at the smaller
+outside dimensions. Torque peaks at nominal outside dimensions and the
+6.2 mm upper wall limit with the arm extended. Shoulder and elbow
+accelerations of +3 and +4 rad/s² give 177.4444 N·m shoulder output.
+Multiplying by 1.1 and adding 0.30 N·m gives 195.4888 N·m against a
+195.5 N·m rating. The unchanged-length cases have incomplete poses
+and no qualified margin. The small remaining allowances warrant a
+load sensitivity study. These are startup calculations without drive
+temperature, service life or hardware evidence.
+
+WEB job 400 [fixed registration](pai-2-compression.md#a-fixed-offset-across-one-revolution)
+improved all 50 nearby commands but introduced eight zero-load cases
+elsewhere. Retain the unadjusted export as the reference. Next compare
+with a center-only correction fitted over multiple angles and evaluated
+on held-out angles. The WEB guide and dashboard were checked. All 13
+reports remained New without replies. No job or issue was submitted
+and 43 credits remained.

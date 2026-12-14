@@ -1891,6 +1891,25 @@ def test_startup_outer_profile_comparison_reruns_actual_forearm_floor_geometry(m
         compare_startup_profiles([0.]*6,"j3_elbow",1.,layout_profiles_m=options[:1],layout_stock_undersize_corners=True,**kwargs)
     import importlib
     module=importlib.import_module("projects.manipulator.startup_torque")
+    import math
+    tight_config=dict(layout_profiles_m=options[:1],layout_stock_undersize_corners=True,
+                      layout_stock_undersize_m=(0.,0.),**(kwargs|{"limits_nm":[.001,1000.,1000.,1000.,1000.,1000.]}))
+    result=compare_startup_profiles([0.]*6,"j3_elbow",1.,**tight_config)["comparisons"][0]
+    stock=result["candidates"][0]
+    witness=stock["governing_dimension_cases"]["joint"]
+    assert witness["joint"].startswith("j1_") and witness["joint"]!=stock["governing_startup_joint"]["joint"]
+    assert witness["headroom_nm"]==witness["rating_nm"]-witness["required_rating_nm"]
+    for threshold,passes in [(witness["headroom_nm"],True),(math.nextafter(witness["headroom_nm"],math.inf),False)]:
+        screened=compare_startup_profiles([0.]*6,"j3_elbow",1.,layout_stock_joint_headroom_nm=threshold,**tight_config)["comparisons"][0]
+        assert (screened["selected"] is not None)==passes
+        assert screened["candidates"][0]["joint_headroom_requirement"]["passes"]==passes
+        if not passes:
+            assert screened["candidates"][0]["rejection_reasons"][-1]["check"]=="stock_joint_headroom"
+        csv_joint=next(_candidate_rows(screened))
+        assert csv_joint["dimension_joint_joint"]==witness["joint"] and csv_joint["dimension_joint_wall_m"]==witness["wall_m"]
+    for invalid in (-1.,float("nan"),True):
+        with pytest.raises(ValueError,match="headroom must be finite"):
+            compare_startup_profiles([0.]*6,"j3_elbow",1.,layout_stock_joint_headroom_nm=invalid,**tight_config)
     def isolated_failure(pose,joint,acceleration,options,height,width,walls,losses,nominal):
         label="height_only" if losses[1]==0 else "width_only" if losses[0]==0 else "both"
         evidence=dict(corners[label])

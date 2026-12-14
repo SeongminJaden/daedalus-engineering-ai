@@ -64,9 +64,16 @@ def _candidate_rows(group):
                        undersize_bending_headroom_m=(case.get("governing_startup_tcp_bending") or {}).get("headroom_m"))
         if "governing_dimension_cases" in candidate:
             for metric,witness in candidate["governing_dimension_cases"].items():
-                unit = "headroom_pa" if metric == "stress" else "headroom_m"
+                unit = {"stress":"headroom_pa","bending":"headroom_m","joint":"headroom_nm"}[metric]
                 for key in ("case",unit,"outer_height_m","outer_width_m"):
                     row[f"dimension_{metric}_{key}"] = witness.get(key)
+            joint = candidate["governing_dimension_cases"].get("joint",{})
+            for key in ("joint","pose","stock","wall_m","rating_nm","required_rating_nm"):
+                row[f"dimension_joint_{key}"] = joint.get(key)
+            row["dimension_joint_unassessed_cases"] = ", ".join(joint.get("unassessed_cases",[]))
+            gate = candidate.get("joint_headroom_requirement",{})
+            row["minimum_joint_headroom_nm"] = gate.get("required_nm")
+            row["extra_joint_headroom_remaining_nm"] = gate.get("remaining_nm")
         if "stock_envelope_m" in group:
             row.update(group["stock_envelope_m"])
             for axis in ("height","width"):
@@ -140,8 +147,10 @@ def write_layout_candidates_csv(report,path):
         columns += ("undersize_outer_height_m","undersize_outer_width_m","undersize_passes","undersize_forearm_mass_kg",
                     "undersize_stress_headroom_pa","undersize_bending_headroom_m")
     if any(group.get("independent_undersize_corners") for group in report["comparisons"]):
-        for metric,unit in (("stress","headroom_pa"),("bending","headroom_m")):
+        for metric,unit in (("stress","headroom_pa"),("bending","headroom_m"),("joint","headroom_nm")):
             columns += tuple(f"dimension_{metric}_{key}" for key in ("case",unit,"outer_height_m","outer_width_m"))
+        columns += tuple(f"dimension_joint_{k}" for k in ("joint","pose","stock","wall_m","rating_nm","required_rating_nm","unassessed_cases"))
+        columns += ("minimum_joint_headroom_nm","extra_joint_headroom_remaining_nm")
     if any("stock_envelope_m" in group for group in report["comparisons"]):
         columns += ("max_outer_height_m","max_outer_width_m","outer_height_headroom_m","outer_width_headroom_m")
     if any("stock_fit_allowances_m" in group for group in report["comparisons"]):
