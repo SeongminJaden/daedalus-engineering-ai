@@ -884,3 +884,35 @@ def test_required_mass_rectangle_has_independent_pose_and_corner_witnesses():
                         section_overrides={"forearm":Section(.075,.044,row["wall_m"])},**kwargs)["candidate"]
         key = "peak_m" if metric == "tcp_bending" else "peak_pa"
         assert direct[metric][key] == pytest.approx(row[key],rel=1e-12)
+
+
+def test_stock_holding_ratings_over_actual_workpiece_range():
+    from projects.manipulator.arm import Section
+    from projects.manipulator.payload import screen
+    limits = [10,160,130,15,66,15]
+    kwargs = dict(tool_mass_kg=.5, payload_com_m=[.08,.04,.02], waypoints={"primary":[0,.5,-1,.2,.5,.3],
+                  "extended":[0]*6,"folded":[0,.7,-1.4,0,.7,0]},interior_samples=3,
+                  tcp_bending_limit=[.1,0,0,.00037],forearm_stress_limit_pa=7e6)
+    catalog = dict(forearm_walls_m=[.0035],forearm_profiles_m=[(.076,.043)],
+                   forearm_wall_deviations_m=[(.0035,-.0001,.0001)],tool_com_x_tolerance_m=.001)
+    def option(tolerance):
+        return screen(limits,20.,1.1,tool_com_m=[.05,0,0],workpiece_mass_tolerance_kg=tolerance,
+                      **catalog,**kwargs)["static_forearm_gauge_selection"]["options"][0]
+    row = option(.6)
+    ratings = row["workpiece_mass_tolerance"]["holding_ratings"]
+    shoulder = ratings["j2_shoulder"]
+    assert (shoulder["stock"],shoulder["pose"],shoulder["workpiece_kg"]) == ("maximum","extended",20.6)
+    assert shoulder["tool_x_m"] == pytest.approx(.051)
+    assert shoulder["required_nm"] == pytest.approx(158.4014935778)
+    assert row["tool_com_x_tolerance"]["holding_ratings"]["j2_shoulder"]["required_nm"] == pytest.approx(154.0002690578)
+    assert len(ratings) == 6
+    for joint, w in ratings.items():
+        replay = screen(limits,w["workpiece_kg"],1.1,tool_com_m=[w["tool_x_m"],0,0],
+                        section_overrides={"forearm":Section(.076,.043,w["wall_m"])},**kwargs)["candidate"]
+        req = next(r for r in replay["joint_requirements"] if r["joint"] == joint)
+        assert req["signed_holding_nm"] == pytest.approx(w["signed_holding_nm"])
+        assert req["required_nm"] == pytest.approx(w["margin"]*abs(w["signed_holding_nm"]))
+        assert w["spare_nm"] == pytest.approx(w["rating_nm"]-req["required_nm"])
+    zero = option(0.)
+    for joint, r in zero["workpiece_mass_tolerance"]["holding_ratings"].items():
+        assert r["required_nm"] == zero["tool_com_x_tolerance"]["holding_ratings"][joint]["required_nm"]

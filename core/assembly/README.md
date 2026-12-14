@@ -5463,3 +5463,22 @@ mass. Their magnitudes attain a maximum at a rectangle corner. The report
 uses the existing zero-workpiece and unit-workpiece beam responses and
 checks both mass and X endpoints. A larger output torque rating alone
 cannot remove the 1.233 µm TCP excess.
+
+#### Size holding actuators over the workpiece range
+
+Repeat the preceding 20 ±0.6 kg study with
+`--forearm-profile-m .076 .043` and a 160 N·m shoulder. Inspect each stock
+option's `workpiece_mass_tolerance.holding_ratings`. For each actuator,
+the report retains the signed gravity torque at the governing pose, the
+margin-adjusted required output rating, and the spare capacity or deficit.
+It checks both mass extremes and both tool X extremes for each specified
+wall and sampled pose. The absolute holding torque for a fixed wall and
+pose reaches its maximum at a corner of this load rectangle.
+
+The 76 × 43 mm profile has the same section area as the 75 × 44 mm
+profile at equal wall thickness. Its extended shoulder requires
++144.001358 N·m at 20.6 kg, +51 mm tool X and the 3.6 mm wall.
+The 1.1 torque multiplier yields a 158.401494 N·m required rating and
+1.598506 N·m spare. The existing `tool_com_x_tolerance.holding_ratings`
+gives the nominal 20 kg comparison, 154.000269 N·m required and
+5.999731 N·m spare. These figures describe stationary gravity loading.

@@ -8495,3 +8495,19 @@ python -m projects.manipulator.payload --target-kg 20 --payload-com-m .08 .04 .0
 These are static calculations at three wall thicknesses and nine poses.
 Clearance uses rigid nonadjacent forearm stock. The WEB dashboard listed
 13 New reports with no replies and 43 credits. No job was submitted.
+
+### 2026-12-14 · Rated holding output at the maximum workpiece load
+
+The 76 × 43 mm profile required a 158.401494 N·m shoulder rating
+at full extension with the 20.6 kg workpiece, 3.6 mm wall and +51 mm
+tool center. This left 1.598506 N·m under the specified 160 N·m rating.
+A separate gravity calculation over 108 pose and load combinations
+reproduced all six joint maxima. Appending
+`--export-selected artifacts/design/static-76x43-001` to the preceding
+comparison wrote the nominal arm and range witnesses. STEP readback gave
+346.357329 g for the forearm. URDF kinematics and the recorded static
+wall endpoints passed the bundle audit.
+[Holding calculations](../../core/assembly/README.md#size-holding-actuators-over-the-workpiece-range).
+
+The refreshed WEB dashboard showed 13 New reports without replies.
+The balance was 43 credits and no job was submitted.

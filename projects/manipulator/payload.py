@@ -547,11 +547,25 @@ def screen(limits_nm, target_kg=SPEC.payload_kg, margin=SPEC.torque_margin, *,
                     row["eligible"] = row["forearm_clearance"]["passes"]
             return row
 
+        def record_holding_peaks(ratings, requirements, location):
+            for req in requirements:
+                if req.joint not in ratings or req.required_nm > ratings[req.joint]["required_nm"]:
+                    ratings[req.joint] = dict(required_nm=req.required_nm, signed_holding_nm=req.signed_holding_nm,
+                            rating_nm=limits[req.joint], deficit_nm=max(0.,-req.spare_nm), spare_nm=req.spare_nm,
+                            **location, pose=req.limiting_pose)
+
         @lru_cache(maxsize=None)
         def workpiece_at(height, width, wall, x):
             design = build_arm(stock | {"forearm":Section(height,width,wall)})
-            holding = static_payload_envelope(design,poses,limits,density,margin=margin,target_kg=target_kg,
-                tool_mass_kg=tool_mass_kg,tool_com_m=(x,*tool_com_m[1:]),payload_com_m=payload_com_m)
+            def holding_at(mass):
+                return static_payload_envelope(design,poses,limits,density,margin=margin,target_kg=mass,
+                    tool_mass_kg=tool_mass_kg,tool_com_m=(x,*tool_com_m[1:]),payload_com_m=payload_com_m)
+
+            holding = holding_at(target_kg)
+            mass_ratings = {}
+            if workpiece_mass_tolerance_kg is not None:
+                for mass in sorted(set(requested_mass)):
+                    mass_ratings[mass] = (holding if mass == target_kg else holding_at(mass)).joint_requirements
 
             baseline = beam_response(design,poses,material,0.,tool_mass_kg,(x,*tool_com_m[1:]),root_corners=True)
             unit = beam_response(design,poses,material,1.,0.,(0.,0.,0.),payload_com_m=payload_com_m,
@@ -560,7 +574,7 @@ def screen(limits_nm, target_kg=SPEC.payload_kg, margin=SPEC.torque_margin, *,
             structure = tcp_and_forearm_tool_mass_interval(tcp_span,baseline,unit,forearm_stress_limit_pa)
             peaks = (workpiece_structural_peaks(baseline,unit,requested_mass,tcp,forearm_stress_limit_pa)
                      if workpiece_mass_tolerance_kg is not None else {})
-            return holding, intersect_tool_holding(structure,holding), peaks
+            return holding, intersect_tool_holding(structure,holding), peaks, mass_ratings
 
         options = [_assess_wall_endpoints(partial(assess_wall,height,width),wall,deviations)
                    for height,width in profiles for wall in sorted(forearm_walls_m)]
@@ -583,11 +597,12 @@ def screen(limits_nm, target_kg=SPEC.payload_kg, margin=SPEC.torque_margin, *,
                         lower_shortfall_m=low_deficit, upper_shortfall_m=high_deficit,
                         fixed_x_checks_pass=row["eligible"])
                 joint_ratings = {}
+                range_ratings = {}
                 worst_structure = {}
                 workpiece_cases, combined_cases = [], []
                 for label,case in {"nominal":row, **row.get("endpoints",{})}.items():
                     for x in sorted({lo,hi}):
-                        envelope, combined, peaks = workpiece_at(row["outer_height_m"],row["outer_width_m"],case["wall_m"],x)
+                        envelope, combined, peaks, mass_ratings = workpiece_at(row["outer_height_m"],row["outer_width_m"],case["wall_m"],x)
                         location = dict(stock=label,wall_m=case["wall_m"],tool_x_m=x)
                         for metric, load in peaks.items():
                             field = "peak_m" if metric == "tcp_bending" else "peak_pa"
@@ -595,11 +610,9 @@ def screen(limits_nm, target_kg=SPEC.payload_kg, margin=SPEC.torque_margin, *,
                                 worst_structure[metric] = dict(**location, **load)
                         workpiece_cases.append((location,envelope))
                         combined_cases.append((location,combined))
-                        for req in envelope.joint_requirements:
-                            if req.joint not in joint_ratings or req.required_nm > joint_ratings[req.joint]["required_nm"]:
-                                joint_ratings[req.joint] = dict(required_nm=req.required_nm, signed_holding_nm=req.signed_holding_nm,
-                                    rating_nm=limits[req.joint], deficit_nm=max(0.,-req.spare_nm), spare_nm=req.spare_nm,
-                                    stock=label, wall_m=case["wall_m"], tool_x_m=x, pose=req.limiting_pose)
+                        record_holding_peaks(joint_ratings,envelope.joint_requirements,location)
+                        for mass, requirements in mass_ratings.items():
+                            record_holding_peaks(range_ratings,requirements,dict(**location,workpiece_kg=mass,margin=margin))
                 row["tool_com_x_tolerance"]["holding_ratings"] = joint_ratings
                 row["tool_com_x_tolerance"]["workpiece_holding_interval"] = _common_workpiece_holding(workpiece_cases,target_kg)
                 row["tool_com_x_tolerance"]["workpiece_static_interval"] = _common_workpiece_structure(combined_cases,target_kg)
@@ -614,7 +627,8 @@ def screen(limits_nm, target_kg=SPEC.payload_kg, margin=SPEC.torque_margin, *,
                         high_deficit = 0. if ceiling is None else max(0.,upper-ceiling)
                     covered = low_deficit == 0. and high_deficit == 0.
                     row["workpiece_mass_tolerance"] = dict(minimum_kg=lower, maximum_kg=upper, passes=covered,
-                            lower_shortfall_kg=low_deficit, upper_shortfall_kg=high_deficit, worst_structure=worst_structure)
+                            lower_shortfall_kg=low_deficit, upper_shortfall_kg=high_deficit, worst_structure=worst_structure,
+                            holding_ratings=range_ratings)
                     row["eligible"] = row["eligible"] and covered
             row["extra_mass_vs_lightest_catalog_kg"] = row["forearm_mass_kg"] - lightest
         chosen = min((row for row in options if row["eligible"]), key=lambda row:row["forearm_mass_kg"], default=None)
