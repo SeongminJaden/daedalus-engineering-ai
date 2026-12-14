@@ -9116,3 +9116,31 @@ The [six-angle WEB plan](pai-2-compression.md#selecting-angles-with-phase-error-
 covered all 22 placements across 15 spring and phase combinations,
 including two offsets withheld from selection. The refreshed dashboard
 showed 13 New reports without replies and 43 credits. No upload was made.
+
+### Offset grip startup torque
+
+On 2026-12-14 we added `--layout-startup-torque` to the 3.1 ±0.2 mm
+offset grip study. Only the elbow accelerated, at zero initial speed.
+The nine recovered starts were checked at −4 and +4 rad/s². Required
+output ratings include the 1.1 multiplier.
+
+| Joint | Largest required rating (N·m) | Specified (N·m) |
+| --- | ---: | ---: |
+| Base yaw | 0.7334 | 10 |
+| Shoulder | 167.2447 | 190 |
+| Elbow | 114.0266 | 135 |
+| Wrist roll | 8.1049 | 15 |
+| Wrist pitch | 48.4354 | 69 |
+| Tool roll | 6.6843 | 15 |
+
+An independent calculation integrated the moments of gravity and
+inertial forces using two Gauss points per axis in each outer prism
+and subtracting the hollow interior. The tool and payload remained
+point masses. All 324 signed torques agreed within 1e-10 N·m.
+The 3.3 mm wall governed shoulder and elbow demand. Dynamic stress,
+joint play and simultaneous joint motion were outside this check.
+
+The [independent roller offset replay](pai-2-compression.md#independent-phase-offsets-within-each-roller-group)
+reproduced a center majority in all 594 WEB cases and no source cases.
+All 13 reports remained New without replies. The dashboard showed
+43 credits and no new optimization was submitted.

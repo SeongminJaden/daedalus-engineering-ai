@@ -52,6 +52,28 @@ def phase_offset_check(profiles, axes, angles, travels, offsets):
     return rows
 
 
+def independent_offsets(profiles, axes, angles, travel_mm, offsets):
+    """Hold each local roller's phase error fixed across all replay angles."""
+    rotated = {}
+    for offset in offsets:
+        a = np.radians(offset)
+        c, s = np.cos(a), np.sin(a)
+        rotated[offset] = [points @ [[c, s], [-s, c]] for points in profiles]
+    rows = []
+    for i in range(1, len(axes)-1):
+        centers = (axes[i-1:i+2]-axes[i])*1000
+        peaks = []
+        for errors in product(offsets, repeat=3):
+            lanes = [rotated[error][j] for j, error in enumerate(errors, i-1)]
+            shares = at_angles(lanes, centers, travel_mm, angles)[:, 1]
+            peaks.append((float(max(shares)), errors))
+        weakest, witness = min(peaks)
+        rows.append(dict(center=i, majority_cases=sum(v > .5 for v, _ in peaks),
+                         weakest_peak_share=weakest, offsets_at_weakest_deg=witness))
+    return dict(full_load_travel_mm=travel_mm, offsets_deg=offsets, cases_per_center=len(offsets)**3,
+                placements=rows)
+
+
 def measure(directory, data):
     record = json.loads((data / "workcell-web-400-platen-phase.json").read_text())
     plan = select(record["all_triplets"]["decoded"])
@@ -97,6 +119,7 @@ def measure(directory, data):
         check[key] = [dict(full_load_travel_mm=r["full_load_travel_mm"], offset_deg=r["offset_deg"],
                            covered=len(axes)-2-len(r["missed_centers"]),
                            weakest_peak_share=r["weakest_peak_share"]) for r in checks]
+        result[key]["independent_phase_check"] = independent_offsets(profiles, axes, angles, .6, offsets)
     result["offset_plan"] = check
     return result
 

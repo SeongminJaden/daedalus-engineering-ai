@@ -236,3 +236,15 @@ def test_shared_phase_error_rejects_a_marginal_grid_hit():
     assert common_plan(profiles, axes, (.5,), rows)[0]["degrees"] == 30.
     selected = common_plan(profiles, axes, (.5,), rows, (0., -.5, .5))
     assert selected == [dict(degrees=90., centers=[1])]
+
+
+def test_independent_rotation_errors_change_center_majority():
+    from scripts.replay_platen_phases import independent_offsets
+
+    axes = np.array([[-.05, 0.], [0., 0.], [.05, 0.]])
+    profiles = [np.array([[r, 0.]]) for r in (0., .25, 0.)]
+    study = independent_offsets(profiles, axes, [30.], .5, (-.5, .5))
+    row = study["placements"][0]
+    assert study["cases_per_center"] == 8
+    assert row["majority_cases"] == 4
+    assert row["offsets_at_weakest_deg"][1] == -.5

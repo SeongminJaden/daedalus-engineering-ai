@@ -1616,3 +1616,53 @@ def test_wall_eligibility_reports_omitted_limits_or_unverified_geometry():
                                  {.003:(-.0002,.0002)},geometry)
         assert study["passing_nominal_walls_m"]==[.003]
         assert study["fully_verified_nominal_walls_m"]==[]
+
+
+def test_layout_startup_torque_recovered_wall_variants_against_point_velocity_differences():
+    import json, math
+    import numpy as np
+    from pathlib import Path
+    from core.assembly import forward_kinematics,transform_point
+    from physics.dynamics.equations import mass_matrix
+    from projects.manipulator.arm import starting_sections
+    root=Path(__file__).resolve().parents[1]/"projects/manipulator"
+    loads=json.loads((root/"offset_grip_loads.json").read_text())
+    sections={"forearm":Section(.076,.043,.0036),"tool_flange":Section(.032,.032,.004)}
+    kwargs=dict(acceleration_range_rad_s2=(-4,4),speed_range_rad_s=(-2,1),rating_reserve=1/11,
+                additional_poses={"extended":[0]*6,"folded":[0,.7,-1.4,0,.7,0]},interior_samples=3,
+                motor_ratios=[49],rotor_inertia_kg_m2=.0005,braking_power_limit_w=205.5,travel_rad=-.27,
+                mount_lift_reach_m=.036,forearm_length_changes_m=[.004],floor_aware_endpoint_ik=True,
+                tip_floor_height_m=0.,floor_clearance_m=.005,section_overrides=sections,
+                stroke_envelope_links=["forearm","wrist_roll_body","wrist_pitch_body","tool_flange"],
+                endpoint_orientation_tolerance_rad=math.radians(10),layout_startup_torque=True,
+                attachment_layouts=json.loads((root/"offset_grip.json").read_text()),attachment_layout_loads=loads,
+                layout_forearm_wall_cases_m=[(.0031,-.0002,.0002)],forearm_stress_limit_pa=7e6,tcp_bending_limit=[.1,0,0,.00037])
+    def check(shoulder):
+        result=startup_torque([0,.5,-1,.2,.5,.3],"j3_elbow",4.,limits_nm=[10,shoulder,135,15,69,15],**kwargs)
+        return result["mount_lift_forearm_length_study"]["candidates"][0]["endpoint_reach"]["attachment_layout_study"]["offset_grip"]
+    row=check(190)
+    study=row["static_wall_study"]
+    assert study["static_and_startup_verified_nominal_walls_m"]==[.0031]
+    thick=study["options"][0]["endpoints"]["maximum"]
+    joint=thick["startup_torque"]["governing_by_joint"]["j2_shoulder"]
+    assert joint["pose"]=="extended" and joint["minimum_rating_nm"]==pytest.approx(167.244737955)
+    arm=build_arm(starting_sections()|sections|{"forearm":Section(.076,.043,thick["wall_m"])})
+    arm.link("forearm").length_m+=.004
+    arm.joint("j4_wrist_roll").origin[0][3]+=.004
+    q=np.array(row["endpoint_ik"]["poses"]["extended"]["solution_angles_rad"])
+    column=mass_matrix(arm,q,2670.)[:,2].copy()
+    h=1e-6
+    for mass,com in ((.5,[.025,.011,0]),(20.6,[.01,.061,0])):
+        directions=[]
+        for dq in np.eye(6)*h:
+            plus=transform_point(forward_kinematics(arm,q+dq).tool,com)
+            minus=transform_point(forward_kinematics(arm,q-dq).tool,com)
+            directions.append((plus-minus)/(2*h))
+        column+=mass*np.asarray(directions)@directions[2]
+    for i,j in enumerate(arm.actuated_joints()):
+        actual=thick["startup_torque"]["poses"]["extended"]["joints"][j.name]
+        assert actual["inertia_column_kg_m2"]==pytest.approx(column[i],abs=2e-9)
+        assert actual["signed_endpoint_torques_nm"]==pytest.approx(actual["gravity_nm"]+column[i]*np.array([-4.,4.]))
+    weak=check(160)["static_wall_study"]
+    assert weak["fully_verified_nominal_walls_m"]==[.0031]
+    assert weak["static_and_startup_verified_nominal_walls_m"]==[]

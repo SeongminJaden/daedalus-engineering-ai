@@ -152,6 +152,11 @@ With illustrative wall deviations of ±0.2 mm, the 3.0 mm option failed
 at its lower endpoint. The 3.1 mm and 3.2 mm options passed at nominal
 and both sampled deviations. [Wall tolerances](docs/physical_ai/execution_log.md#offset-grip-wall-tolerance).
 
+**Startup torque.** For the 3.1 mm option with ±0.2 mm wall deviations,
+starting the elbow from rest at up to ±4 rad/s² required a shoulder
+rating of 167.25 N·m after rounding up. A 160 N·m shoulder would hold
+the load but fail the startup check. [Inertial load verification](docs/physical_ai/execution_log.md#offset-grip-startup-torque).
+
 [Project website](https://SeongminJaden.github.io/daedalus-engineering-ai/) · [한국어 소개](KR.md) · [Physical AI development plan](docs/physical_ai/README.md)
 
 ---

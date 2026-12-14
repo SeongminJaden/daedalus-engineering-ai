@@ -588,6 +588,23 @@ Run `python -m scripts.replay_platen_phases` and inspect
 132 static evaluations per mesh. This plan targets the archived export
 and does not establish coverage for a revised optimizer.
 
+#### Independent phase offsets within each roller group
+
+At W/k = 0.6 mm, we assigned each of the three rollers its own offset
+of −0.5°, 0° or +0.5°. Each offset stayed fixed during the six-angle
+replay. The 27 combinations per placement include three shared-offset
+controls and 24 cases with unequal offsets.
+
+Across the 22 placements, the center roller carried more than half the
+load at least once in **594 of 594** WEB cases and **0 of 594** source
+cases. The smallest WEB peak was 50.815% at center 1 with all offsets
+−0.5°. Each triplet was evaluated separately. These local configurations
+do not specify a simultaneous phase assignment across the conveyor.
+
+The preceding replay command stores counts and limiting offsets under
+[`independent_phase_check`](workcell-web-400-short-replay.json) for
+each asset. Variable slip and continuous motion remain outside this test.
+
 #### Which roller profiles reproduce the high central load?
 
 We evaluated all eight combinations of source and WEB roller profiles

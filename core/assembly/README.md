@@ -6196,3 +6196,34 @@ the layout geometry checks (including orientation when specified), all
 holding ratings, an explicit stress limit and at least one explicit
 bending limit at all three stock cases. The report identifies omitted
 stress or bending limits and preserves the separate geometry status.
+
+#### Check startup output torque on the recovered layout
+
+Keep the offset-grip loads, 4 mm forearm extension, 36 mm mount lift,
+32 × 32 × 4 mm flange and nine recovered endpoints from the static study.
+Use `--joint j3_elbow --size-acceleration-range -4 4 --layout-startup-torque`
+and `--layout-forearm-wall-case-m .0031 -.0002 .0002`. Each case starts
+at zero joint speed, with only the elbow accelerating. The signed
+holding torque comes from the recovered configuration. The acceleration
+term includes the actual arm inertia column and two distinct point
+inertias, one at each specified tool-frame center.
+
+| Actual forearm wall | Required shoulder rating | Required elbow rating |
+| ---: | ---: | ---: |
+| 2.9 mm | 167.127069 N·m | 113.991069 N·m |
+| 3.1 mm | 167.186124 N·m | 114.008889 N·m |
+| 3.3 mm | 167.244738 N·m | 114.026575 N·m |
+
+The recovered extended endpoint at +4 rad/s² governs both axes in these
+three wall cases. For the 3.3 mm wall, shoulder torque is +107.246951
+N·m at −4 rad/s² and +152.040671 N·m at +4 rad/s², before the 1/11
+rating reserve. The 190 N·m shoulder passes. Reducing it to 160 N·m
+retains the static qualification but fails startup.
+
+Read `startup_torque` on the layout or on each actual wall case. The
+separate `static_and_startup_verified_nominal_walls_m` list requires
+all static qualifications and all zero-speed output ratings at all
+three walls. The acceleration interval is covered at each recovered
+pose because torque is affine in signed acceleration. This calculation
+does not determine transient structural stress, vibration, or behavior
+between the recovered poses.
