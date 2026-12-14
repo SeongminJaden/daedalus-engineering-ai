@@ -1778,6 +1778,41 @@ Run `python -m scripts.compare_roller_rankings` for the
 Rotation matrices with normalized stiffness ratios reproduced all 82
 refined peak shares within 1e-9 using the same equilibrium solver.
 
+#### Do the ranking changes transfer to the WEB profile?
+
+We repeated five bias settings at center 7. To follow the same
+middle-profile orientations, we subtracted the 60° fitted rotation
+from the registered window centers. We then evaluated the source,
+WEB and center-and-scale corrected profiles near 187.5° and 232.5°.
+All three rollers stayed synchronized. The two windows extend ±1.5°
+to include the broader WEB intervals. A 0.01° grid located each
+interval before bisection, followed by the preceding two peak
+refinements.
+
+| Left bias | WEB peak near 187.5° | WEB peak near 232.5° | First width | Second width |
+| ---: | ---: | ---: | ---: | ---: |
+| 1.0% | 51.270% | 51.407% | 1.1932° | 1.3123° |
+| 1.9% | 51.280% | 51.421% | 1.1950° | 1.3198° |
+| 3.0% | 51.295% | 51.442% | 1.2009° | 1.3323° |
+| 4.0% | 51.313% | 51.464% | 1.2097° | 1.3469° |
+| 5.0% | 51.333% | 51.490% | 1.2218° | 1.3645° |
+
+The second window had the higher peak and wider majority interval
+for the WEB profile at every tested bias. The source never carried
+a majority in either window. At 3% bias, removing only center and
+scale differences gave peaks of 50.263% and 50.258%, with widths
+of 0.2467° and 0.2567°. This intermediate profile already places
+the higher peak in the narrower interval. The previous ranking
+divergence at 3% therefore depends on the offline correction and
+should not be attributed to the original service output.
+
+Run `python -m scripts.transfer_roller_rankings` for the
+[matched orientations and settings](workcell-web-400-ranking-transfer.json).
+The registered windows reproduced the earlier five comparisons.
+Matrix rotations with normalized rates confirmed 30 refined peaks
+and the decision on each side of 60 boundaries. This comparison
+uses archived profiles and a static equilibrium model.
+
 #### Which roller profiles reproduce the high central load?
 
 We evaluated all eight combinations of source and WEB roller profiles

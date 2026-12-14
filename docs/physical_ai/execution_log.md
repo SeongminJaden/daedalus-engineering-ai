@@ -10369,3 +10369,37 @@ WEB job 400 [window rankings](pai-2-compression.md#peak-share-and-interval-width
 changed at different biases for peak share and width. The guide
 and dashboard were checked. All 13 reports remained New without
 replies. No submission was made and 43 credits remained.
+
+### Review the selected forearm and drawing in CSV
+
+The [selection export](../../core/assembly/README.md#export-a-selected-design-for-review)
+writes a separate review table while retaining the full JSON report.
+The [example CSV](offset-grip-selection.csv) uses the three profiles
+from the station qualification study, the 36 mm lift and the
+extended-to-folded segment with 200 intervals. Use the following
+station options with the 4 mm gap and Y-axis example.
+
+```sh
+--layout-grasp-pin-stations-m workpiece .110 .000153 .000211 \
+--layout-grasp-pin-span-tolerance-m workpiece .0001 \
+--layout-grasp-pin-clearance-reserve-m workpiece .00005 \
+--layout-grasp-pin-radius-increment-m workpiece .000005 \
+--apply-layout-grasp-pin-drawing workpiece both \
+--export-layout-selection-csv offset-grip-selection.csv
+```
+
+No stock passed at the original length. At +4 mm the selected
+86 × 48 × 4.5 mm forearm weighed 0.509020 kg in the model. The
+extended pose at the 4.3 mm wall governed root stress (5.14328 MPa)
+and working-point bending (366.018 µm). The shoulder required
+194.871 N·m, leaving 0.629 N·m of rating margin. The 145/200 µm
+drawing left 4.184 µm of modeled clearance beyond the reserve.
+We checked the CSV against the governing candidate and verified
+that writing to an existing destination did not replace it.
+
+WEB job 400 [matched profile control](pai-2-compression.md#do-the-ranking-changes-transfer-to-the-web-profile)
+kept the higher peak and wider interval together on WEB geometry at
+all five tested biases. The 3% divergence appeared on the corrected
+profiles. This limits the earlier conclusion to the offline study.
+The guide and dashboard were checked. All 13 reports remained New
+without replies. No submission was made and 43 credits remained.

@@ -7351,3 +7351,32 @@ with the chosen stock, and `geometry.pin_station_qualification` for
 the original verdict and the replay used in selection. A missing or
 unusable drawing leaves the candidate ineligible. Without the apply
 option, rounded radii remain recommendations.
+
+#### Export a selected design for review
+
+Append `--export-layout-selection-csv selected-arm.csv` to the preceding
+profile comparison with `--apply-layout-grasp-pin-drawing workpiece a-only`.
+The command writes a UTF-8 CSV at a new path and prints the detailed JSON
+report to standard output. It publishes the CSV only after all rows have
+been written. An existing destination raises an error.
+
+Each layout and forearm length change has one row per selected station
+drawing or qualified station. A design without station checks has one
+stock row. A group with no matching stock or incomplete requirements
+gets a status row with empty selection fields and the names of unmet
+checks. Geometry and mass refer to nominal stock. Peak forearm root
+stress and TCP bending refer to the governing zero-speed startup case,
+with separate pose and wall witnesses for each quantity. Joint rating
+demand is in N·m, root stress in Pa and bending displacement in metres.
+The signed station clearance headroom belongs to that station's
+qualification basis. A diagnostic basis is labelled separately.
+
+For the offset-grip A-only study, the CSV contains a no-match row for
+the unchanged forearm length and a selected row for the 4 mm extension.
+The latter gives 86 × 48 × 4.5 mm stock, a nominal forearm mass of
+0.509020096 kg and applied radial tolerances of 0.149 and 0.210 mm.
+The governing 4.3 mm wall at the extended pose reaches 5.143280 MPa
+root stress and 0.366018 mm TCP bending. Clearance headroom at the
+short station spacing is 0.391846 µm above the reserved requirement.
+Potential spreadsheet formulas in text labels are escaped with a
+leading apostrophe. The JSON retains the original labels.

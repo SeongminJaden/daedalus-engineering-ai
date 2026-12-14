@@ -2001,6 +2001,7 @@ if __name__ == "__main__":
     parser.add_argument("--require-continuous-layout-clearance",action="store_true",help="Require a conservative continuous floor-height bound on each requested joint-linear segment")
     parser.add_argument("--layout-clearance-segment",nargs=3,action="append",metavar=("FROM","TO","INTERVALS"),
                         help="Screen profile candidates at explicit joint-linear samples between accepted endpoint poses")
+    parser.add_argument("--export-layout-selection-csv",metavar="PATH",help="Write selected stock, governing checks and station drawings to a new CSV file")
     parser.add_argument("--layout-profile-m",nargs=5,type=float,action="append",metavar=("HEIGHT","WIDTH","WALL","MIN_DELTA","MAX_DELTA"),
                         help="Compare forearm outer profiles with nominal and deviated walls at independently recovered layout endpoints")
     parser.add_argument("--forearm-walls-m", nargs="+", type=float,
@@ -2075,6 +2076,8 @@ if __name__ == "__main__":
         layouts = _load_json_mapping(args.attachment_layouts)
         layout_loads = _load_json_mapping(args.attachment_layout_loads)
         from functools import partial
+        if args.export_layout_selection_csv and not args.layout_profile_m:
+            parser.error("--export-layout-selection-csv requires --layout-profile-m")
         if (args.layout_clearance_segment or args.require_continuous_layout_clearance or args.layout_tracking_error_rad or args.size_layout_tracking_error_scale or args.scale_layout_tracking_joints or args.check_layout_tracking_travel or args.layout_interference_pair or args.require_continuous_layout_separation or args.require_tracking_layout_separation or args.minimum_layout_separation_m is not None or args.layout_attachment_interference_pair or args.layout_grasp_uncertainty or args.layout_grasp_pivot_m or args.layout_grasp_axis or args.size_layout_grasp_rotation or args.size_layout_grasp_translation or args.size_layout_grasp_scale or args.size_layout_grasp_axis_cone or args.layout_grasp_pin_stations_m or args.layout_grasp_pin_span_tolerance_m or args.layout_grasp_pin_clearance_reserve_m or args.layout_grasp_pin_radius_increment_m or args.apply_layout_grasp_pin_drawing or args.require_layout_grasp_pin_stations) and not args.layout_profile_m:
             raise ValueError("Inter-pose clearance segments require a layout profile comparison")
         evaluate = partial(compare_startup_profiles,layout_profiles_m=args.layout_profile_m,
@@ -2091,13 +2094,16 @@ if __name__ == "__main__":
                            layout_grasp_pin_clearance_reserves_m=args.layout_grasp_pin_clearance_reserve_m,
                            layout_grasp_pin_radius_increments_m=args.layout_grasp_pin_radius_increment_m,
                            apply_layout_grasp_pin_drawings=args.apply_layout_grasp_pin_drawing) if args.layout_profile_m else startup_torque
-        print(json.dumps(evaluate(args.pose_rad, args.joint, args.acceleration_rad_s2,
+        report = evaluate(args.pose_rad, args.joint, args.acceleration_rad_s2,
                          payload_kg=args.payload_kg, payload_com_m=args.payload_com_m, tool_mass_kg=args.tool_mass_kg, tool_com_m=args.tool_com_m, ratio=args.ratio,
                          additional_poses=load_waypoints(args.additional_poses) if args.additional_poses else None, interior_samples=args.interior_samples, gravity_structure=args.gravity_structure,
                          forearm_stress_limit_pa=args.forearm_stress_limit_pa, tool_bending_limit_m=args.tool_bending_limit_m, forearm_walls_m=args.forearm_walls_m, forearm_wall_deviations_m=args.forearm_wall_deviation_m, export_selected_directory=args.export_selected, tcp_bending_limit=args.tcp_bending_limit, probe_length_limit=args.probe_length_limit,
                          acceleration_range_rad_s2=args.size_acceleration_range, rating_reserve=args.rating_reserve,
                          motor_ratios=args.motor_ratios, rotor_inertia_kg_m2=args.rotor_inertia_kg_m2, shaft_curve=args.shaft_curve_point, shaft_braking_curve=args.shaft_braking_curve_point, braking_power_limit_w=args.shaft_braking_power_limit_w, travel_rad=args.travel_rad, tip_floor_height_m=args.tip_floor_height_m, stroke_envelope_links=args.stroke_envelope_link, attachment_boxes=args.attachment_box, size_floor_travel=args.size_floor_travel, floor_clearance_m=args.floor_clearance_m, mount_lift_reach_m=args.mount_lift_reach_m, forearm_length_changes_m=args.forearm_length_changes_m, floor_aware_endpoint_ik=args.floor_aware_endpoint_ik, endpoint_orientation_tolerance_rad=args.endpoint_orientation_tolerance_rad, attachment_layouts=layouts, attachment_layout_loads=layout_loads, layout_forearm_wall_cases_m=args.layout_forearm_wall_case_m, layout_startup_torque=args.layout_startup_torque, layout_joint_accelerations=args.layout_joint_acceleration, size_layout_acceleration=args.size_layout_acceleration, size_layout_acceleration_scale=args.size_layout_acceleration_scale, layout_startup_forearm_stress_limit_pa=args.layout_startup_forearm_stress_limit_pa, layout_startup_tcp_bending_limit=args.layout_startup_tcp_bending_limit,
-                         motor_rating_nm=args.motor_rating_nm, motor_speed_check_rad_s=args.motor_speed_check_rad_s, transmission=args.startup_transmission, running_point=args.running_point, output_speed_rad_s=args.output_speed_rad_s, speed_range_rad_s=args.size_speed_range, limits_nm=args.limits_nm, section_overrides=_parse_sections(args.compare_section)),
-                         indent=2, allow_nan=False))
+                         motor_rating_nm=args.motor_rating_nm, motor_speed_check_rad_s=args.motor_speed_check_rad_s, transmission=args.startup_transmission, running_point=args.running_point, output_speed_rad_s=args.output_speed_rad_s, speed_range_rad_s=args.size_speed_range, limits_nm=args.limits_nm, section_overrides=_parse_sections(args.compare_section))
+        if args.export_layout_selection_csv:
+            from .selection_csv import write_layout_selection_csv
+            write_layout_selection_csv(report,args.export_layout_selection_csv)
+        print(json.dumps(report,indent=2,allow_nan=False))
     except (OSError, ValueError, OverflowError) as exc:
         parser.error(str(exc))

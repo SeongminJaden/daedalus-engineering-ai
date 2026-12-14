@@ -912,3 +912,17 @@ def test_ranking_refinement_rejects_unresolved_maximum():
     assert report["peak_share"] == pytest.approx(.51)
     with pytest.raises(ValueError, match="Unresolved"):
         refine_peak(lambda d: d, {"degrees": 1.})
+
+
+def test_matched_sector_refines_majority_but_preserves_empty_controls():
+    from scripts.transfer_roller_rankings import sector
+
+    hit = sector(lambda d: .55-.2*abs(d-1.1234), 1.)
+    assert hit["peak_deg"] == pytest.approx(1.1234, abs=1e-9)
+    assert hit["width_deg"] == pytest.approx(.5, abs=1e-6)
+    empty = sector(lambda d: .5, 1.)
+    assert empty["width_deg"] == 0. and "peak_share" not in empty
+    with pytest.raises(ValueError, match="Truncated"):
+        sector(lambda d: .6, 1.)
+    with pytest.raises(ValueError, match="Multiple"):
+        sector(lambda d: .6-abs(abs(d)-.5), 0.)

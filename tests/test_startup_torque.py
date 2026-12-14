@@ -2690,3 +2690,45 @@ def test_station_drawing_strategy_selects_explicit_short_end_reserved_evidence()
     assert not check("b-only")["passes"]
     del both["radius_b_m"]
     assert not check("both")["passes"]
+
+def test_export_startup_layout_csv_matches_selection_and_never_overwrites(tmp_path):
+    import csv
+    from projects.manipulator.selection_csv import write_layout_selection_csv
+    stock=dict(outer_height_m=.086,outer_width_m=.048,nominal_wall_m=.0045,nominal_forearm_mass_kg=.509)
+    drawings={"part":dict(strategy="a-only",radii_m=[.000149,.000210]),"probe":dict(strategy="both",radii_m=[.0001,.0002])}
+    geometry={"pin_station_qualification":{"attachments":{name:dict(basis="manufacturing_span",clearance_headroom_m=4e-7)
+                                                         for name in drawings}}}
+    candidate=dict(stock,passes=True,geometry=geometry,rejection_reasons=[],
+                   governing_startup_forearm_root_stress=dict(peak_pa=5e6,pose="reach",wall_m=.0043),
+                   governing_startup_tcp_bending=dict(peak_m=.000365,pose="other",wall_m=.0047))
+    loser=dict(candidate,nominal_wall_m=.003,passes=False,rejection_reasons=[{"check":"stress"}])
+    group=dict(layout="offset,grip",length_change_m=.004,status="selected",missing_requirements=[],
+               selected=dict(stock,applied_pin_drawings=drawings),candidates=[loser,candidate])
+    no_match=dict(group,selected=None,candidates=[loser],status="no_match")
+    incomplete=dict(no_match,status="incomplete_requirements",missing_requirements=["startup_torque"])
+    path=tmp_path/"study.csv"
+    write_layout_selection_csv(dict(comparisons=[no_match,incomplete,group]),path)
+    with path.open(newline="") as source:
+        failed,missing,part,probe=csv.DictReader(source)
+    assert failed["status"]=="no_match" and failed["unmet_checks"]=="stress" and failed["outer_height_m"]==""
+    assert "startup_torque" in missing["unmet_checks"]
+    assert part["layout"]=="offset,grip" and float(part["nominal_wall_m"])==.0045
+    assert float(part["startup_forearm_root_stress_pa"])==5e6 and part["stress_pose"]=="reach"
+    assert float(part["startup_tcp_bending_m"])==.000365 and part["bending_pose"]=="other"
+    assert float(part["applied_radius_a_m"])==.000149 and probe["drawing_strategy"]=="both"
+    assert float(probe["station_clearance_headroom_m"])==4e-7
+    original=path.read_bytes()
+    with pytest.raises(FileExistsError):
+        write_layout_selection_csv(dict(comparisons=[]),path)
+    assert path.read_bytes()==original
+    with pytest.raises(ValueError,match="no matching passing candidate"):
+        write_layout_selection_csv(dict(comparisons=[group,dict(group,candidates=[loser])]),tmp_path/"broken.csv")
+    assert list(tmp_path.iterdir())==[path]
+    plain=tmp_path/"plain.csv"
+    write_layout_selection_csv(dict(comparisons=[dict(group,selected=stock,candidates=[dict(candidate,geometry={})])]),plain)
+    assert len(plain.read_text().splitlines())==2 and b"\r" not in plain.read_bytes()
+    unsafe=tmp_path/"escaped.csv"
+    write_layout_selection_csv(dict(comparisons=[dict(no_match,layout=" =1+1",length_change_m=-.004)]),unsafe)
+    with unsafe.open(newline="") as source:
+        escaped=next(csv.DictReader(source))
+    assert escaped["layout"]=="' =1+1" and escaped["length_change_m"]=="-0.004"
