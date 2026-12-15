@@ -1,0 +1,381 @@
+{
+  "envelope": {
+    "housing_id_um": 19600,
+    "insert_od_um": 13800,
+    "housing_radial_clearance_um": 100,
+    "passage_radial_clearance_um": 100
+  },
+  "center_offsets_um": {
+    "housing": 40,
+    "passage": 20
+  },
+  "transverse_load_n": 105,
+  "concentric_selected_bore_um": 14700,
+  "candidates": [
+    {
+      "bore_um": 11700,
+      "nominal_od_um": 18193,
+      "nominal_mass_kg": 0.23933402177936958,
+      "interfaces": {
+        "housing": {
+          "corner": "outer_maximum__inner_maximum",
+          "actual_od_um": 18213,
+          "actual_bore_um": 11800,
+          "displacement_bound_um": 19.72394802554674,
+          "permitted_center_offset_um": 562.872001015967,
+          "remaining_radial_margin_um": 522.872001015967,
+          "passes": true,
+          "peak_position_from_left_m": 0.11871288208540601,
+          "combined_displacement_um": 30.627998984033,
+          "projected_radius_increment_um": 0.0
+        },
+        "passage": {
+          "corner": "outer_minimum__inner_minimum",
+          "actual_od_um": 18173,
+          "actual_bore_um": 11600,
+          "displacement_bound_um": 19.65521832089955,
+          "permitted_center_offset_um": -1225.202479219374,
+          "remaining_radial_margin_um": -1245.202479219374,
+          "passes": false,
+          "peak_position_from_left_m": 0.1094756546493364,
+          "combined_displacement_um": 25.202469528324063,
+          "projected_radius_increment_um": 9.691050011342567e-06
+        }
+      },
+      "limiting_interfaces": [
+        "passage"
+      ],
+      "fits": false,
+      "separate_extrema_margin_um": -1250.2552280218747
+    },
+    {
+      "bore_um": 12200,
+      "nominal_od_um": 18337,
+      "nominal_mass_kg": 0.23108514383379436,
+      "interfaces": {
+        "housing": {
+          "corner": "outer_maximum__inner_maximum",
+          "actual_od_um": 18357,
+          "actual_bore_um": 12300,
+          "displacement_bound_um": 19.71950101493113,
+          "permitted_center_offset_um": 490.87622896051994,
+          "remaining_radial_margin_um": 450.87622896051994,
+          "passes": true,
+          "peak_position_from_left_m": 0.11871760212142136,
+          "combined_displacement_um": 30.623771039480047,
+          "projected_radius_increment_um": 0.0
+        },
+        "passage": {
+          "corner": "outer_minimum__inner_minimum",
+          "actual_od_um": 18317,
+          "actual_bore_um": 12100,
+          "displacement_bound_um": 19.618913864538374,
+          "permitted_center_offset_um": -975.1666491841032,
+          "remaining_radial_margin_um": -995.1666491841032,
+          "passes": false,
+          "peak_position_from_left_m": 0.1094941645866166,
+          "combined_displacement_um": 25.166639493053204,
+          "projected_radius_increment_um": 9.691050011342567e-06
+        }
+      },
+      "limiting_interfaces": [
+        "passage"
+      ],
+      "fits": false,
+      "separate_extrema_margin_um": -1000.2189235655135
+    },
+    {
+      "bore_um": 12700,
+      "nominal_od_um": 18496,
+      "nominal_mass_kg": 0.2229547976999463,
+      "interfaces": {
+        "housing": {
+          "corner": "outer_maximum__inner_maximum",
+          "actual_od_um": 18516,
+          "actual_bore_um": 12800,
+          "displacement_bound_um": 19.71282844234084,
+          "permitted_center_offset_um": 411.38257263221305,
+          "remaining_radial_margin_um": 371.38257263221305,
+          "passes": true,
+          "peak_position_from_left_m": 0.11872468888002491,
+          "combined_displacement_um": 30.61742736778692,
+          "projected_radius_increment_um": 0.0
+        },
+        "passage": {
+          "corner": "outer_minimum__inner_minimum",
+          "actual_od_um": 18476,
+          "actual_bore_um": 12600,
+          "displacement_bound_um": 19.5780206594444,
+          "permitted_center_offset_um": -725.126292553348,
+          "remaining_radial_margin_um": -745.126292553348,
+          "passes": false,
+          "peak_position_from_left_m": 0.10951510113385915,
+          "combined_displacement_um": 25.126282862297934,
+          "projected_radius_increment_um": 9.691050011342567e-06
+        }
+      },
+      "limiting_interfaces": [
+        "passage"
+      ],
+      "fits": false,
+      "separate_extrema_margin_um": -750.1780303604196
+    },
+    {
+      "bore_um": 13200,
+      "nominal_od_um": 18669,
+      "nominal_mass_kg": 0.21491458689096676,
+      "interfaces": {
+        "housing": {
+          "corner": "outer_maximum__inner_maximum",
+          "actual_od_um": 18689,
+          "actual_bore_um": 13300,
+          "displacement_bound_um": 19.711033080141785,
+          "permitted_center_offset_um": 324.88427945726403,
+          "remaining_radial_margin_um": 284.88427945726403,
+          "passes": true,
+          "peak_position_from_left_m": 0.11872659661277755,
+          "combined_displacement_um": 30.615720542735954,
+          "projected_radius_increment_um": 0.0
+        },
+        "passage": {
+          "corner": "outer_minimum__inner_minimum",
+          "actual_od_um": 18649,
+          "actual_bore_um": 13100,
+          "displacement_bound_um": 19.53943637861704,
+          "permitted_center_offset_um": -475.088216689345,
+          "remaining_radial_margin_um": -495.088216689345,
+          "passes": false,
+          "peak_position_from_left_m": 0.10953494062118481,
+          "combined_displacement_um": 25.08820699829499,
+          "projected_radius_increment_um": 9.691050011342567e-06
+        }
+      },
+      "limiting_interfaces": [
+        "passage"
+      ],
+      "fits": false,
+      "separate_extrema_margin_um": -500.1394460795922
+    },
+    {
+      "bore_um": 13700,
+      "nominal_od_um": 18858,
+      "nominal_mass_kg": 0.20707543884433882,
+      "interfaces": {
+        "housing": {
+          "corner": "outer_maximum__inner_maximum",
+          "actual_od_um": 18878,
+          "actual_bore_um": 13800,
+          "displacement_bound_um": 19.703894152533373,
+          "permitted_center_offset_um": 230.3910661605677,
+          "remaining_radial_margin_um": 190.3910661605677,
+          "passes": true,
+          "peak_position_from_left_m": 0.11873418625461704,
+          "combined_displacement_um": 30.608933839432293,
+          "projected_radius_increment_um": 0.0
+        },
+        "passage": {
+          "corner": "outer_minimum__inner_minimum",
+          "actual_od_um": 18838,
+          "actual_bore_um": 13600,
+          "displacement_bound_um": 19.49310842638351,
+          "permitted_center_offset_um": -225.04250195258817,
+          "remaining_radial_margin_um": -245.04250195258817,
+          "passes": false,
+          "peak_position_from_left_m": 0.10955887166388215,
+          "combined_displacement_um": 25.042492261538154,
+          "projected_radius_increment_um": 9.691050011342567e-06
+        }
+      },
+      "limiting_interfaces": [
+        "passage"
+      ],
+      "fits": false,
+      "separate_extrema_margin_um": -250.09311812735865
+    },
+    {
+      "bore_um": 14200,
+      "nominal_od_um": 19062,
+      "nominal_mass_kg": 0.19941271548615924,
+      "interfaces": {
+        "housing": {
+          "corner": "outer_maximum__inner_maximum",
+          "actual_od_um": 19082,
+          "actual_bore_um": 14300,
+          "displacement_bound_um": 19.69725364678062,
+          "permitted_center_offset_um": 128.39737878556946,
+          "remaining_radial_margin_um": 88.39737878556944,
+          "passes": true,
+          "peak_position_from_left_m": 0.11874125159750774,
+          "combined_displacement_um": 30.602621214430552,
+          "projected_radius_increment_um": 0.0
+        },
+        "passage": {
+          "corner": "outer_minimum__inner_minimum",
+          "actual_od_um": 19042,
+          "actual_bore_um": 14100,
+          "displacement_bound_um": 19.444702199259954,
+          "permitted_center_offset_um": 25.005260307546592,
+          "remaining_radial_margin_um": 5.0052603075465925,
+          "passes": true,
+          "peak_position_from_left_m": 0.10958400526483493,
+          "combined_displacement_um": 24.994730001403397,
+          "projected_radius_increment_um": 9.691050011342567e-06
+        }
+      },
+      "limiting_interfaces": [
+        "passage"
+      ],
+      "fits": true,
+      "separate_extrema_margin_um": -0.044711900235098835
+    },
+    {
+      "bore_um": 14700,
+      "nominal_od_um": 19282,
+      "nominal_mass_kg": 0.1919966071512866,
+      "interfaces": {
+        "housing": {
+          "corner": "outer_maximum__inner_maximum",
+          "actual_od_um": 19302,
+          "actual_bore_um": 14800,
+          "displacement_bound_um": 19.68458318983709,
+          "permitted_center_offset_um": 18.409422963934418,
+          "remaining_radial_margin_um": -21.590577036065582,
+          "passes": false,
+          "peak_position_from_left_m": 0.11875474763997712,
+          "combined_displacement_um": 30.590577036065582,
+          "projected_radius_increment_um": 0.0
+        },
+        "passage": {
+          "corner": "outer_minimum__inner_minimum",
+          "actual_od_um": 19262,
+          "actual_bore_um": 14600,
+          "displacement_bound_um": 19.387867257893234,
+          "permitted_center_offset_um": 275.06133488752505,
+          "remaining_radial_margin_um": 255.06133488752508,
+          "passes": true,
+          "peak_position_from_left_m": 0.10961368491495317,
+          "combined_displacement_um": 24.93865542142492,
+          "projected_radius_increment_um": 9.691050011342567e-06
+        }
+      },
+      "limiting_interfaces": [
+        "housing"
+      ],
+      "fits": false,
+      "separate_extrema_margin_um": -30.684583256503764
+    },
+    {
+      "bore_um": 15200,
+      "nominal_od_um": 19516,
+      "nominal_mass_kg": 0.1847568926779842,
+      "interfaces": {
+        "housing": {
+          "corner": "outer_maximum__inner_maximum",
+          "actual_od_um": 19536,
+          "actual_bore_um": 15300,
+          "displacement_bound_um": 19.677058746588944,
+          "permitted_center_offset_um": -98.5834249257394,
+          "remaining_radial_margin_um": -138.5834249257394,
+          "passes": false,
+          "peak_position_from_left_m": 0.1187627716762632,
+          "combined_displacement_um": 30.583424925739394,
+          "projected_radius_increment_um": 0.0
+        },
+        "passage": {
+          "corner": "outer_minimum__inner_minimum",
+          "actual_od_um": 19496,
+          "actual_bore_um": 15100,
+          "displacement_bound_um": 19.33336062553286,
+          "permitted_center_offset_um": 525.1151079441055,
+          "remaining_radial_margin_um": 505.1151079441055,
+          "passes": true,
+          "peak_position_from_left_m": 0.1096423223679234,
+          "combined_displacement_um": 24.88488236484453,
+          "projected_radius_increment_um": 9.691050011342567e-06
+        }
+      },
+      "limiting_interfaces": [
+        "housing"
+      ],
+      "fits": false,
+      "separate_extrema_margin_um": -147.67705881325563
+    },
+    {
+      "bore_um": 15700,
+      "nominal_od_um": 19765,
+      "nominal_mass_kg": 0.17776655161702457,
+      "interfaces": {
+        "housing": {
+          "corner": "outer_maximum__inner_maximum",
+          "actual_od_um": 19785,
+          "actual_bore_um": 15800,
+          "displacement_bound_um": 19.666834256876953,
+          "permitted_center_offset_um": -223.0737068695156,
+          "remaining_radial_margin_um": -263.0737068695156,
+          "passes": false,
+          "peak_position_from_left_m": 0.1187736861732474,
+          "combined_displacement_um": 30.57370686951561,
+          "projected_radius_increment_um": 0.0
+        },
+        "passage": {
+          "corner": "outer_minimum__inner_minimum",
+          "actual_od_um": 19745,
+          "actual_bore_um": 15600,
+          "displacement_bound_um": 19.273577688607546,
+          "permitted_center_offset_um": 775.1740813362987,
+          "remaining_radial_margin_um": 755.1740813362987,
+          "passes": true,
+          "peak_position_from_left_m": 0.10967392932195831,
+          "combined_displacement_um": 24.825908972651277,
+          "projected_radius_increment_um": 9.691050011342567e-06
+        }
+      },
+      "limiting_interfaces": [
+        "housing"
+      ],
+      "fits": false,
+      "separate_extrema_margin_um": -272.16683432354364
+    }
+  ],
+  "selected": {
+    "bore_um": 14200,
+    "nominal_od_um": 19062,
+    "nominal_mass_kg": 0.19941271548615924,
+    "interfaces": {
+      "housing": {
+        "corner": "outer_maximum__inner_maximum",
+        "actual_od_um": 19082,
+        "actual_bore_um": 14300,
+        "displacement_bound_um": 19.69725364678062,
+        "permitted_center_offset_um": 128.39737878556946,
+        "remaining_radial_margin_um": 88.39737878556944,
+        "passes": true,
+        "peak_position_from_left_m": 0.11874125159750774,
+        "combined_displacement_um": 30.602621214430552,
+        "projected_radius_increment_um": 0.0
+      },
+      "passage": {
+        "corner": "outer_minimum__inner_minimum",
+        "actual_od_um": 19042,
+        "actual_bore_um": 14100,
+        "displacement_bound_um": 19.444702199259954,
+        "permitted_center_offset_um": 25.005260307546592,
+        "remaining_radial_margin_um": 5.0052603075465925,
+        "passes": true,
+        "peak_position_from_left_m": 0.10958400526483493,
+        "combined_displacement_um": 24.994730001403397,
+        "projected_radius_increment_um": 9.691050011342567e-06
+      }
+    },
+    "limiting_interfaces": [
+      "passage"
+    ],
+    "fits": true,
+    "separate_extrema_margin_um": -0.044711900235098835
+  },
+  "angles_mrad": {
+    "housing": 0.1,
+    "passage": 0.053
+  },
+  "datum": "Left support plane of the unloaded shaft"
+}

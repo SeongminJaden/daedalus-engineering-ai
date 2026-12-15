@@ -1255,3 +1255,26 @@ def test_registration_square_and_nominal_oblique_replay():
         square = case["mixed_square"]
         assert fits(*square["center_um"],square["radius_um"])
         assert not any(fits(x,z,square["radius_um"]+5) for x,z in cells)
+
+
+def test_registration_transfer_requires_every_offset_in_the_frozen_square():
+    import hashlib
+    import json
+    from scripts.check_oblique_spots import transfer_summary
+
+    grid = np.array([(x,z) for x in (-5,0,5) for z in (-5,0,5)])
+    masks = {"target":np.arange(9)!=8}
+    row = transfer_summary(masks,{"target"},grid,[0,0],5)
+    assert row["center"]==["target"] and row["entire_window"]==[]
+    assert row["target_cells"]==8 and row["missed_targets"]==["target"]
+    data = REFERENCE.parent
+    raw = (data/"workcell-web-400-oblique-registration.json").read_bytes()
+    report = json.loads((data/"workcell-web-400-oblique-transfer.json").read_text())
+    assert report["calibration_sha256"]==hashlib.sha256(raw).hexdigest()
+    assert report["square"]==json.loads(raw)["results"]["decoded.glb"][0]["mixed_square"]
+    for r in report["results"]["workcell.glb"]:
+        assert not r["center"] and not r["nominal"]
+    for r in report["results"]["decoded.glb"]:
+        assert r["target_cells"]==r["window_cells"]==25
+        assert set(report["targets"])<=set(r["entire_window"])
+        assert set(r["entire_window"])==set(r["nominal"])|{"bushing-1-8"}

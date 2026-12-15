@@ -3093,3 +3093,28 @@ def test_transfer_angle_fit_tilted_insert_bounds_and_zero_angle(monkeypatch):
     assert zero["interfaces"]["housing"]["final_margin_um"] == offsets["selected"]["interfaces"]["housing"]["remaining_radial_margin_um"]
     with pytest.raises(ValueError):
         script.angle_fit_study(data,float("nan"),0)
+
+
+def test_transfer_span_fit_independent_shape_and_recovered_selection():
+    import json
+    import math
+    from pathlib import Path
+    from scripts.check_transfer_holding import study
+
+    data = Path(__file__).resolve().parents[1]/"docs/physical_ai"
+    report = study(data,span_fit=True)
+    assert report == json.loads((data/"offset-grip-transfer-span-fit.json").read_text())
+    pick = report["selected"]
+    assert pick["bore_um"]==14200 and pick["separate_extrema_margin_um"]<0
+    for side,w in pick["interfaces"].items():
+        od,bore = w["actual_od_um"]/1e6,w["actual_bore_um"]/1e6
+        theta = report["angles_mrad"][side]/1000
+        second = math.pi*(od**4-bore**4)/64
+        midpoint = 105*.2**3/(48*200e9*second)
+        def displacement(x):
+            u = min(x,1-x)
+            return 1e6*((1-x)*52.5/1e9+x*52.5/798e6+midpoint*(3*u-4*u**3)+x*.2*math.tan(theta))
+        peak = w["combined_displacement_um"]
+        assert max(displacement(i/2000) for i in range(2001)) <= peak+1e-12
+        assert displacement(w["peak_position_from_left_m"]/.2) == pytest.approx(peak,abs=1e-10)
+    assert pick["interfaces"]["passage"]["remaining_radial_margin_um"] == pytest.approx(5.00526031)

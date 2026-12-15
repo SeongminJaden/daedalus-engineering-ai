@@ -4883,6 +4883,31 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Transferring the registration offset
+
+We froze the [square selected on bushing-1-8](#registration-sensitivity-of-bushing-1-8)
+before replaying the other 35 parts. Its center is (+25, −40) µm
+in head XZ coordinates. Each axis varies by ±10 µm in 5 µm steps.
+A given offset applies to the entire scan. At each stop we take
+the smaller reliable outlier count from level and X −2° readings.
+We retain the single faulty direction and two missing returns.
+
+| Schedule | At zero offset | At the selected center | Confirmed at every point of the square |
+| --- | ---: | ---: | ---: |
+| 16 visits | 14 | 15 | 15 |
+| 17 visits | 16 | 17 | 17 |
+
+Both schedules kept the original 13 targets at all 25 points.
+Bushing-1-8 was the only gain at the selected center. No previously
+confirmed export ID was lost. No source part triggered confirmation.
+The calibration part contributes to the reported totals. The other
+parts share the same scene and do not constitute independent exports.
+
+Run `python -m scripts.check_oblique_spots --transfer` for the
+[paired part lists](workcell-web-400-oblique-transfer.json).
+The 2.5 µm integration replay reproduced all lists from the 5 µm grid.
+The experiment does not bound offsets that change between stops.
+
 ### Registration sensitivity of bushing-1-8
 
 We isolated the [part that lost confirmation under X tilt](#part-confirmation-under-oblique-rays)

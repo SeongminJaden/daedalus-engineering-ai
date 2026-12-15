@@ -13906,3 +13906,22 @@ found a candidate (+25, −40) µm shift. Check transfer to the original
 2026-12-15. Sign-in still prevents verification of the last confirmed
 13 pending reports and 43 credits. No upload or new report.
 Review organizer replies before service retests.
+
+### Clearance at a common axial position
+
+At 0.053 mrad insert tilt the earlier separate-extrema screen rejected
+the 19.062 × 14.200 mm shaft by 0.045 µm. Adding the local drift to
+the deflection curve before maximization gives a 5.005 µm passage
+margin at 109.584 mm from the left support. The housing retains
+88.397 µm at 0.100 mrad. This refines the same static 105 N model.
+The displacement curve and its maximum were checked against an
+independent calculation at 2001 positions and the critical location.
+
+Run `python -m scripts.check_transfer_holding --span-fit` for
+[the combined clearance calculation](offset-grip-transfer-span-fit.json).
+
+WEB job 400 [offset transfer](pai-2-compression.md#transferring-the-registration-offset)
+retained all original targets. Next vary the offset between stops.
+The public guide was checked on 2026-12-15. Sign-in still blocks
+verification of the last confirmed 13 pending reports and 43 credits.
+No upload or new report. Check replies before service retests.

@@ -1,0 +1,208 @@
+{
+  "calibration_sha256": "dbec7e9fa3d19067edd19bfea47b828e7f0116984059a8bfeb81d00dd0bb488f",
+  "step_um": 5,
+  "square": {
+    "center_um": [
+      25,
+      -40
+    ],
+    "radius_um": 10
+  },
+  "targets": [
+    "bushing-0-2",
+    "bushing-1-0",
+    "bushing-1-4",
+    "bushing-1-5",
+    "bushing-1-6",
+    "bushing-2-1",
+    "bushing-2-5",
+    "bushing-2-6",
+    "bushing-3-3",
+    "bushing-3-4",
+    "bushing-3-6",
+    "bushing-3-7",
+    "bushing-3-8"
+  ],
+  "results": {
+    "workcell.glb": [
+      {
+        "visits": 16,
+        "nominal": [],
+        "center": [],
+        "entire_window": [],
+        "lost": [],
+        "gained": [],
+        "target_cells": 0,
+        "window_cells": 25,
+        "missed_targets": [
+          "bushing-0-2",
+          "bushing-1-0",
+          "bushing-1-4",
+          "bushing-1-5",
+          "bushing-1-6",
+          "bushing-2-1",
+          "bushing-2-5",
+          "bushing-2-6",
+          "bushing-3-3",
+          "bushing-3-4",
+          "bushing-3-6",
+          "bushing-3-7",
+          "bushing-3-8"
+        ]
+      },
+      {
+        "visits": 17,
+        "nominal": [],
+        "center": [],
+        "entire_window": [],
+        "lost": [],
+        "gained": [],
+        "target_cells": 0,
+        "window_cells": 25,
+        "missed_targets": [
+          "bushing-0-2",
+          "bushing-1-0",
+          "bushing-1-4",
+          "bushing-1-5",
+          "bushing-1-6",
+          "bushing-2-1",
+          "bushing-2-5",
+          "bushing-2-6",
+          "bushing-3-3",
+          "bushing-3-4",
+          "bushing-3-6",
+          "bushing-3-7",
+          "bushing-3-8"
+        ]
+      }
+    ],
+    "decoded.glb": [
+      {
+        "visits": 16,
+        "nominal": [
+          "bushing-0-2",
+          "bushing-1-0",
+          "bushing-1-4",
+          "bushing-1-5",
+          "bushing-1-6",
+          "bushing-2-1",
+          "bushing-2-5",
+          "bushing-2-6",
+          "bushing-3-1",
+          "bushing-3-3",
+          "bushing-3-4",
+          "bushing-3-6",
+          "bushing-3-7",
+          "bushing-3-8"
+        ],
+        "center": [
+          "bushing-0-2",
+          "bushing-1-0",
+          "bushing-1-4",
+          "bushing-1-5",
+          "bushing-1-6",
+          "bushing-1-8",
+          "bushing-2-1",
+          "bushing-2-5",
+          "bushing-2-6",
+          "bushing-3-1",
+          "bushing-3-3",
+          "bushing-3-4",
+          "bushing-3-6",
+          "bushing-3-7",
+          "bushing-3-8"
+        ],
+        "entire_window": [
+          "bushing-0-2",
+          "bushing-1-0",
+          "bushing-1-4",
+          "bushing-1-5",
+          "bushing-1-6",
+          "bushing-1-8",
+          "bushing-2-1",
+          "bushing-2-5",
+          "bushing-2-6",
+          "bushing-3-1",
+          "bushing-3-3",
+          "bushing-3-4",
+          "bushing-3-6",
+          "bushing-3-7",
+          "bushing-3-8"
+        ],
+        "lost": [],
+        "gained": [
+          "bushing-1-8"
+        ],
+        "target_cells": 25,
+        "window_cells": 25,
+        "missed_targets": []
+      },
+      {
+        "visits": 17,
+        "nominal": [
+          "bushing-0-2",
+          "bushing-1-0",
+          "bushing-1-4",
+          "bushing-1-5",
+          "bushing-1-6",
+          "bushing-2-1",
+          "bushing-2-5",
+          "bushing-2-6",
+          "bushing-3-1",
+          "bushing-3-2",
+          "bushing-3-3",
+          "bushing-3-4",
+          "bushing-3-5",
+          "bushing-3-6",
+          "bushing-3-7",
+          "bushing-3-8"
+        ],
+        "center": [
+          "bushing-0-2",
+          "bushing-1-0",
+          "bushing-1-4",
+          "bushing-1-5",
+          "bushing-1-6",
+          "bushing-1-8",
+          "bushing-2-1",
+          "bushing-2-5",
+          "bushing-2-6",
+          "bushing-3-1",
+          "bushing-3-2",
+          "bushing-3-3",
+          "bushing-3-4",
+          "bushing-3-5",
+          "bushing-3-6",
+          "bushing-3-7",
+          "bushing-3-8"
+        ],
+        "entire_window": [
+          "bushing-0-2",
+          "bushing-1-0",
+          "bushing-1-4",
+          "bushing-1-5",
+          "bushing-1-6",
+          "bushing-1-8",
+          "bushing-2-1",
+          "bushing-2-5",
+          "bushing-2-6",
+          "bushing-3-1",
+          "bushing-3-2",
+          "bushing-3-3",
+          "bushing-3-4",
+          "bushing-3-5",
+          "bushing-3-6",
+          "bushing-3-7",
+          "bushing-3-8"
+        ],
+        "lost": [],
+        "gained": [
+          "bushing-1-8"
+        ],
+        "target_cells": 25,
+        "window_cells": 25,
+        "missed_targets": []
+      }
+    ]
+  }
+}

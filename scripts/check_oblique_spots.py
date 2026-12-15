@@ -69,8 +69,10 @@ def centered_square(mask,grid):
     return dict(center_um=best,radius_um=5*(int(distance.max())-1))
 
 
-def registration_case(mesh,pattern,stops,routes,standoff,step,source):
-    # Bushing 1-8 is the only part whose verdict changed in the nominal study.
+def registration_case(mesh,pattern,stops,routes,standoff,step,source,*,part=None):
+    tray,j = map(int,(part or "bushing-1-8").split("-")[1:])
+    x = (60+270*tray+(j%3-1)*70)*1000
+    z = (-620-(j//3-1)*70)*1000
     poses = [0,-2]
     counts = {}
     minimum = {}
@@ -80,7 +82,7 @@ def registration_case(mesh,pattern,stops,routes,standoff,step,source):
         pivot = np.array(center(angle,offset))*1000
         local = pattern @ np.array([[c,s],[-s,c]])-pivot
         visible = field_widths(local,(angle+45)%90,5,200)<=4500
-        tri = mesh.triangles*1e6-[400000+pivot[0],787000+standoff,-690000+pivot[1]]
+        tri = mesh.triangles*1e6-[x+pivot[0],787000+standoff,z+pivot[1]]
         values = []
         for deg in poses:
             rot = Rotation.from_euler("x",deg,degrees=True).as_matrix()
@@ -105,6 +107,9 @@ def registration_case(mesh,pattern,stops,routes,standoff,step,source):
                 by_angle[a] = by_angle.get(a,0)+stop["exposures"]*hits
             passes.append(np.sort(list(by_angle.values()),axis=0)[:3].sum(axis=0)>2)
         level,tilted,both = passes
+        if part:
+            cases.append(both)
+            continue
         cases.append(dict(visits=route["visits"],level=int(level.sum()),tilted=int(tilted.sum()),
                           lost=int((level&~tilted).sum()),gained=int((~level&tilted).sum()),
                           nominal=[bool(p[220]) for p in passes],mixed=int(both.sum()),
@@ -115,7 +120,21 @@ def registration_case(mesh,pattern,stops,routes,standoff,step,source):
     return cases
 
 
-def study(root,data,step=5,parts=False,registration=False):
+def transfer_summary(masks,targets,grid,center,radius):
+    window = (np.abs(grid-center)<=radius).all(axis=1)
+    nominal = (grid==0).all(axis=1)
+    chosen = (grid==center).all(axis=1)
+    protected = [k for k,v in masks.items() if v[window].all()]
+    baseline = [k for k,v in masks.items() if v[nominal].all()]
+    selected = [k for k,v in masks.items() if v[chosen].all()]
+    joint = np.logical_and.reduce([masks[k] for k in sorted(targets)])
+    return dict(nominal=baseline,center=selected,entire_window=protected,
+                lost=sorted(set(baseline)-set(selected)),gained=sorted(set(selected)-set(baseline)),
+                target_cells=int(joint[window].sum()),window_cells=int(window.sum()),
+                missed_targets=sorted(targets-set(protected)))
+
+
+def study(root,data,step=5,parts=False,registration=False,transfer=False):
     raw = (data/"workcell-web-400-roll-travel.json").read_bytes()
     tilt = json.loads((data/"workcell-web-400-tilt.json").read_bytes())
     control = json.loads((data/"workcell-web-400-diagonal.json").read_bytes())
@@ -128,11 +147,30 @@ def study(root,data,step=5,parts=False,registration=False):
     results = {}
     targets = {row["name"] for row in control["rows"]}
     routes = json.loads(raw)["cases"][0]["routes"]
+    if transfer:
+        calibration = (data/"workcell-web-400-oblique-registration.json").read_bytes()
+        ref = json.loads(calibration)
+        if ref["sha256"]!=tilt["sha256"] or ref["route_sha256"]!=tilt["route_sha256"]:
+            raise ValueError("Changed registration control")
+        square = ref["results"]["decoded.glb"][0]["mixed_square"]
+        grid = np.array([(x,z) for x in range(-50,51,5) for z in range(-50,51,5)])
     for filename,digest in tilt["sha256"].items():
         path = root/filename
         if hashlib.sha256(path.read_bytes()).hexdigest()!=digest:
             raise ValueError("Changed mesh")
         meshes = {m.metadata["name"]:m for m in trimesh.load_scene(path,process=False).dump()}
+        if transfer:
+            masks = [{} for r in routes]
+            for tray in range(4):
+                for j in range(9):
+                    name = f"bushing-{tray}-{j}"
+                    arrays = registration_case(meshes[name],pattern,stops,routes,standoff,step,
+                                               filename=="workcell.glb",part=name)
+                    for group,mask in zip(masks,arrays,strict=True):
+                        group[name] = mask
+            results[filename] = [dict(visits=r["visits"],**transfer_summary(m,targets,grid,square["center_um"],square["radius_um"]))
+                                 for r,m in zip(routes,masks,strict=True)]
+            continue
         if registration:
             results[filename] = registration_case(meshes["bushing-1-8"],pattern,stops,routes,standoff,step,
                                                   filename=="workcell.glb")
@@ -197,6 +235,9 @@ def study(root,data,step=5,parts=False,registration=False):
                 for row in pair:
                     del row["directional_totals"]
         results[filename] = summary
+    if transfer:
+        return dict(calibration_sha256=hashlib.sha256(calibration).hexdigest(),step_um=step,
+                    square=square,targets=sorted(targets),results=results)
     if registration:
         return dict(route_sha256=tilt["route_sha256"],sha256=tilt["sha256"],step_um=step,
                     name="bushing-1-8",standoff_um=standoff,results=results)
@@ -211,6 +252,7 @@ if __name__=="__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--step",type=float,choices=(2.5,5),default=5)
     mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--transfer",action="store_true",help="Replay the frozen registration square across all trays")
     mode.add_argument("--registration",action="store_true",help="Replay bushing 1-8 across a shared registration grid")
     mode.add_argument("--parts",action="store_true",help="Compare part verdicts with one persistent fault and two missing returns")
     print(json.dumps(study(Path("artifacts/beta/complex-workcell-001"),Path("docs/physical_ai"),**vars(parser.parse_args())),indent=2))
