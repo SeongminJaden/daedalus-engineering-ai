@@ -4883,6 +4883,26 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Recentering the mirrored field
+
+Can a change in field placement recover bushing-1-6 without changing
+the schedule or enlarging the field? We shifted only the mirrored
+window in the local probe frame. Spot coordinates and four-site passes
+remained fixed. We tested 121 integer offsets from −5 to +5 µm per
+axis. Each offset had to retain the original 13 IDs for all four
+blockages at both continuous roll intervals and all 1,681 sampled shifts.
+
+Of the 121 offsets, 42 passed. The nearest passing center moved from
+(−1000, 1985) to (−999, 1986) µm. This retains the original 4.516 mm
+side at 43° through 47° and 4.574 mm at 40° through 50°. The unchanged
+center reproduced the previous loss for both intervals with 0° blocked.
+Moving only one axis by +1 µm also failed. This sensitivity warrants
+a calibration check before relying on the smaller field. The search
+does not resolve submicrometer offsets or intermediate translations.
+
+Run `python -m scripts.check_bushing_transfer --recenter` for the
+[passing offsets and unchanged-center control](workcell-web-400-recenter.json).
+
 ### Replaying frozen plans at 1681 registrations
 
 We held the archived mixed inspection plans fixed and halved the spacing

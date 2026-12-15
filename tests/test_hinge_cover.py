@@ -657,3 +657,24 @@ def test_dense_registration_contains_every_original_shift_and_changes_field_limi
             blocked = plan["blocked_deg"]==0
             assert plan["lost"]==(["bushing-1-6"] if blocked else [])
             assert plan["restored_side_um"]==case["side_um"]+(3 if blocked else 0)
+
+
+def test_recenter_keeps_dense_control_and_checks_all_blockages():
+    import json
+    from scripts.check_bushing_transfer import retained_ids
+
+    data = REFERENCE.parent
+    trial = json.loads((data/"workcell-web-400-recenter.json").read_text())
+    control = json.loads((data/"workcell-web-400-dense.json").read_text())
+    assert trial["baseline"]==control["baseline"] and trial["reference_sha256"]==control["reference_sha256"]
+    assert trial["unshifted"]["lost"]==[
+        dict(interval_deg=c["interval_deg"],blocked_deg=p["blocked_deg"],missing=p["lost"])
+        for c in control["cases"] for p in c["plans"] if p["lost"]]
+    passed = trial["passing_offsets_um"]
+    assert len(passed)==42 and min(passed,key=lambda p:p[0]**2+p[1]**2)==[1,1]
+    assert [0,0] not in passed and trial["nearest"]==dict(dx_um=1,dz_um=1,lost=[])
+    plan = dict(schedule=[dict(angle_deg=0,four_site=0,eight_site=3)])
+    rows = [dict(name="part",bad=[np.eye(2,dtype=bool)])]
+    widths = [{47:np.array([[5,0],[0,6]])}]
+    assert not retained_ids(rows,plan,widths,47,5)
+    assert retained_ids(rows,plan,widths,47,6)=={"part"}

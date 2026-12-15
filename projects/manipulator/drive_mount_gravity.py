@@ -1581,6 +1581,27 @@ def _ready_command_selection(grid,drive,approach):
     return worst
 
 
+def _approach_inertia_capacity(requirement,dynamics):
+    result = dict(status=requirement["status"],maximum_equivalent_inertia_kg_m2=None,
+                  headroom_kg_m2=None,specified_inertia_passes=False)
+    if requirement["status"]!="feasible":
+        return result
+    acceleration = requirement["required_acceleration_rad_s2"]
+    if not acceleration:
+        return dict(result,status="unbounded",specified_inertia_passes=True)
+    net = Fraction(dynamics["available_dynamic_torque_nm"])-Fraction(dynamics["drag_torque_nm"])
+    if net<0:
+        return dict(result,status="drag_exceeds_rating")
+    exact = net/Fraction(acceleration)
+    largest_float = float.fromhex("0x1.fffffffffffffp+1023")
+    limit = float(min(exact,Fraction(largest_float)))
+    if Fraction(limit)>exact:
+        limit = math.nextafter(limit,0.)
+    specified = dynamics["equivalent_inertia_kg_m2"]
+    return dict(result,status="feasible",maximum_equivalent_inertia_kg_m2=limit,
+                headroom_kg_m2=limit-specified,specified_inertia_passes=specified<=limit)
+
+
 def _timed_grid_selection(grid,drive,approach,worst_case):
     out = dict(status=grid["status"],approach_budget_passes=approach["passes"],minimum_index=None,
                maximum_index=None,recommended_index=None,recommended_command_n=None,recommended_command_decimal_n=None,
@@ -1633,9 +1654,13 @@ def _timed_grid_selection(grid,drive,approach,worst_case):
             return dict(item,status="feasible",minimum_dynamic_motor_torque_nm=minimum,
                         required_acceleration_rad_s2=acceleration,current_rating_passes=dynamics["available_dynamic_torque_nm"]>=minimum)
         target,weak = grid["recommended_index"],grid["minimum_index"]
-        recommendation = torque_requirement(target)
-        out["minimum_dynamic_motor_torque"] = dict(mechanically_preferred=recommendation,
-                weakest_mechanical=recommendation if weak==target else torque_requirement(weak))
+        requirements = {}
+        for index in dict.fromkeys((target,weak)):
+            row = torque_requirement(index)
+            row["inertia_capacity"] = _approach_inertia_capacity(row,dynamics)
+            requirements[index] = row
+        out["minimum_dynamic_motor_torque"] = dict(mechanically_preferred=requirements[target],
+                                                  weakest_mechanical=requirements[weak])
     if not approach["passes"]:
         out["status"] = "approach_budget_exceeded" if approach["feasible"] else "approach_infeasible"
         return out

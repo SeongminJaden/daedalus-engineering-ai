@@ -2372,3 +2372,30 @@ def test_inverse_approach_torque_recovers_underpowered_motor_and_replays_one_ulp
                 assert (p["passes"] and p["force_buildup"]["worst_case"]["passes"])==expected
     spec["motor_max_speed_rad_s"]=1.
     assert _ready_command_selection(grid,drive,_screw_free_approach(drive,4))["minimum_dynamic_motor_torque"]["weakest_mechanical"]["status"]=="speed_limit"
+
+
+def test_approach_inertia_capacity_rounds_down_and_replays_both_deadlines():
+    from projects.manipulator.drive_mount_gravity import _ready_command_selection,_screw_free_approach,_preload_command_grid,_preload_command_range
+    grid = _preload_command_grid(_preload_command_range(2,6,0,4),2,4)
+    dyn = dict(equivalent_inertia_kg_m2=3.,drag_torque_nm=.2,available_dynamic_torque_nm=.91)
+    spec = dict(gap_reduction_m=1.,time_budget_s=2.,motor_max_speed_rad_s=2.,motor_max_acceleration_rad_s2=10.,
+                motor_dynamics=dyn,force_buildup=dict(mean_preload_ramp_n_s=10.,settling_allowance_s=.1,
+                    controller_delay_s=.05,ramp_rate_shortfall_fraction=.1,ready_deadline_s=2.4))
+    drive = dict(lead_per_jaw_m_per_rev=math.pi,motor_to_screw_ratio=1.,free_approach=spec)
+    def capacity():
+        result = _ready_command_selection(grid,drive,_screw_free_approach(drive,4))
+        return result["minimum_dynamic_motor_torque"]["mechanically_preferred"]["inertia_capacity"]
+    for gap in (1.,3.):
+        spec["gap_reduction_m"]=gap
+        dyn["equivalent_inertia_kg_m2"]=3.
+        row = capacity()
+        limit = row["maximum_equivalent_inertia_kg_m2"]
+        assert not row["specified_inertia_passes"] and row["headroom_kg_m2"]==limit-3.
+        for j,expected in ((limit,True),(math.nextafter(limit,math.inf),False)):
+            dyn["equivalent_inertia_kg_m2"]=j
+            p = _screw_free_approach(drive,4)
+            assert (p["passes"] and p["force_buildup"]["worst_case"]["passes"])==expected
+    dyn["available_dynamic_torque_nm"]=.1
+    assert capacity()["status"]=="drag_exceeds_rating"
+    spec["gap_reduction_m"]=0.
+    assert capacity()["status"]=="unbounded"

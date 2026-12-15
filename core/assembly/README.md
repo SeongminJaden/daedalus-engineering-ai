@@ -9771,3 +9771,14 @@ the ready deadline. At the preferred **266 N** even the requested
 800 rad/s² acceleration limit is insufficient. A torque increase alone
 cannot qualify that command. These are free-motion dynamic ratings. The
 loaded screw closing torque is assessed separately.
+
+Each target command also reports `inertia_capacity` at the installed
+dynamic motor torque. The calculation divides the available torque after
+drag by the acceleration needed to meet both deadlines. The upper bound is
+rounded downward for replay, and headroom is the bound minus the specified
+motor-side equivalent inertia. For the 254 N command, 0.09 N·m available
+with 0.02 N·m drag permits **8.99562 × 10⁻⁵ kg·m²** nominally or
+**8.83582 × 10⁻⁵ kg·m²** under the bounded shortfall and delay (values
+rounded downward). Relative to the specified 10⁻⁴ kg·m², the bounded case
+requires an inertia reduction of approximately **11.64%**. For the 266 N
+command, reducing inertia alone cannot overcome the 800 rad/s² cap.

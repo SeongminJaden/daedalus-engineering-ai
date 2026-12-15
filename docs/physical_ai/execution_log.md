@@ -13264,3 +13264,30 @@ WEB job 400 [denser registration replay](pai-2-compression.md#replaying-frozen-p
 required 3 µm more field width with 0° blocked. The public guide was
 checked. Sign-in remains pending. The last verified 13 pending reports
 and 43 credits could not be refreshed. No upload or new report.
+
+### Motor-side inertia at the pickup deadline
+
+At 285 N the 1.354 s pickup deadline requires 768.82 rad/s² under
+the assumed 2 ms delay and 1% ramp shortfall. We reserved 0.020 N·m
+for drag. The following limits on total motor-side equivalent inertia
+are rounded downward. The comparison uses 0.0001 kg·m².
+
+| Dynamic torque | Inertia limit (kg·m²) | Result |
+| ---: | ---: | --- |
+| 0.085 N·m | 0.000084545 | Fail |
+| 0.090 N·m | 0.000091048 | Fail |
+| 0.096 N·m | 0.000098852 | Fail |
+| 0.097 N·m | 0.000100153 | Pass |
+| 0.101 N·m | 0.000105356 | Pass |
+
+At 0.096 N·m reducing equivalent inertia by 1.15% would meet the
+modeled timing requirement. The 300 N option still exceeds the
+acceleration cap. Confirm actual rotor inertia, reflected inertia
+and drag before choosing hardware. Run
+`python -m scripts.check_transfer_holding --dynamics` for the
+[capacity and signed margins](offset-grip-transfer-dynamics.json).
+
+WEB job 400 [field recentering](pai-2-compression.md#recentering-the-mirrored-field)
+recovered the missing guarantee on the dense grid. The public guide
+was checked. Sign-in remains pending. The last verified 13 pending
+reports and 43 credits could not be refreshed. No upload or new report.

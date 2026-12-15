@@ -112,11 +112,11 @@ def mirrored_offsets(offsets):
     return np.vstack((offsets,offsets*[1,-1]+[0,3970]))
 
 
-def window_masks(offsets, widths=False, continuous=False, pitch=5):
+def window_masks(offsets, widths=False, continuous=False, pitch=5, center=(-1000,1985)):
     """Full 80 µm spots inside a 4.5 mm field for each shift used by read_spots."""
     axis = np.arange(-50,50+pitch,pitch)
     shifts = np.array([(x,z) for x in axis for z in axis])
-    relative = mirrored_offsets(offsets)-[-1000,1985]
+    relative = mirrored_offsets(offsets)-center
     masks = []
     for _ in range(4):
         centers = relative[None,:,:]+shifts[:,None,:]
@@ -238,7 +238,20 @@ def continuous_window(result, offsets):
     return bounded
 
 
-def dense_replay(result, offsets):
+def retained_ids(rows, plan, widths, angle, width):
+    retained = set()
+    for row in rows:
+        count = 0
+        for stop in plan["schedule"]:
+            i = stop["angle_deg"]//90
+            bad = row["bad"][i]
+            count += stop["four_site"]*int(bad[:,:4].sum(axis=1).min())
+            count += stop["eight_site"]*int((bad & (widths[i][angle]<=width)).sum(axis=1).min())
+        if count>2:
+            retained.add(row["name"])
+    return retained
+
+def dense_replay(result, offsets, recenter=False):
     raw = Path("docs/physical_ai/workcell-web-400-continuous.json").read_bytes()
     prior = json.loads(raw)
     if result["sha256"]!=prior["sha256"]:
@@ -246,6 +259,27 @@ def dense_replay(result, offsets):
     widths = window_masks(offsets,continuous=True,pitch=2.5)
     rows = result["rows"]
     baseline = {r["name"] for r in rows if sum(r["minimum_outliers"])>2}
+    if recenter:
+        targets = [r for r in rows if r["name"] in baseline]
+        trials = []
+        for dx in range(-5,6):
+            for dz in range(-5,6):
+                center = [-1000+dx,1985+dz]
+                shifted = window_masks(offsets,continuous=True,pitch=2.5,center=center)
+                lost = []
+                for case in prior["cases"]:
+                    for plan in case["plans"]:
+                        seen = retained_ids(targets,plan,shifted,case["interval_deg"][1],case["sufficient_side_um"])
+                        if seen!=baseline:
+                            lost.append(dict(interval_deg=case["interval_deg"],blocked_deg=plan["blocked_deg"],
+                                             missing=sorted(baseline-seen)))
+                trials.append(dict(dx_um=dx,dz_um=dz,lost=lost))
+        passed = [t for t in trials if not t["lost"]]
+        best = min(passed,key=lambda t:t["dx_um"]**2+t["dz_um"]**2,default=None)
+        return dict(sha256=result["sha256"],reference_sha256=hashlib.sha256(raw).hexdigest(),
+                    registration_count=41**2,baseline=sorted(baseline),tested=len(trials),nearest=best,
+                    passing_offsets_um=[[t["dx_um"],t["dz_um"]] for t in passed],
+                    unshifted=next(t for t in trials if t["dx_um"]==t["dz_um"]==0))
     cases = []
     for case in prior["cases"]:
         angle = case["interval_deg"][1]
@@ -253,17 +287,7 @@ def dense_replay(result, offsets):
         plans = []
         for plan in case["plans"]:
             def retained_at(width):
-                retained = set()
-                for row in rows:
-                    count = 0
-                    for stop in plan["schedule"]:
-                        i = stop["angle_deg"]//90
-                        bad = row["bad"][i]
-                        count += stop["four_site"]*int(bad[:,:4].sum(axis=1).min())
-                        count += stop["eight_site"]*int((bad & (widths[i][angle]<=width)).sum(axis=1).min())
-                    if count>2:
-                        retained.add(row["name"])
-                return retained
+                return retained_ids(rows,plan,widths,angle,width)
 
             retained = retained_at(side)
             low,high = side,int(np.ceil(max(turn[angle].max() for turn in widths)))
@@ -314,7 +338,8 @@ def mirrored_visits(scenes, name, axis, offsets, step, bound, limit, masks=None,
                 opposite_totals=[paired[0]+paired[2],paired[1]+paired[3]])
 
 
-def study(root, step=5, turns=False, subsets=False, holdout=False, mirror=False, window=False, refit=False, resize=False, continuous=False, dense=False):
+def study(root, step=5, turns=False, subsets=False, holdout=False, mirror=False, window=False, refit=False, resize=False, continuous=False, dense=False, recenter=False):
+    dense = dense or recenter
     if dense:
         step = 2.5
     resize = resize or continuous or dense
@@ -360,7 +385,7 @@ def study(root, step=5, turns=False, subsets=False, holdout=False, mirror=False,
                for a,b in zip(rows,reference["rows"],strict=True)):
             raise ValueError("Original four-site control changed")
         if dense:
-            return dense_replay(result,offsets)
+            return dense_replay(result,offsets,recenter)
         if continuous:
             return continuous_window(result,offsets)
         if resize:
@@ -401,6 +426,7 @@ if __name__=="__main__":
     parser.add_argument("--step",type=float,choices=(2.5,5),default=5)
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--holdout",action="store_true",help="Fit on three trays and score the fourth")
+    mode.add_argument("--recenter",action="store_true",help="Shift only the mirrored window on the dense registration grid")
     mode.add_argument("--dense",action="store_true",help="Replay fixed schedules on 41 by 41 registration shifts")
     mode.add_argument("--continuous",action="store_true",help="Bound every roll within two and five degrees of 45")
     mode.add_argument("--resize",action="store_true",help="Size the square field for full recovery from 4500 um upward")

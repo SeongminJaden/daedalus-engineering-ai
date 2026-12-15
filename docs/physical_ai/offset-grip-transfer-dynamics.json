@@ -67,7 +67,13 @@
         "governing_budgets": [
           "ready"
         ],
-        "required_acceleration_rad_s2": 799.9431619954463
+        "required_acceleration_rad_s2": 799.9431619954463,
+        "inertia_capacity": {
+          "status": "feasible",
+          "maximum_equivalent_inertia_kg_m2": 8.125577301999615e-05,
+          "headroom_kg_m2": -1.8744226980003852e-05,
+          "specified_inertia_passes": false
+        }
       },
       "weakest_mechanical": {
         "index": 19,
@@ -78,7 +84,13 @@
         "governing_budgets": [
           "ready"
         ],
-        "required_acceleration_rad_s2": 754.6663953069313
+        "required_acceleration_rad_s2": 754.6663953069313,
+        "inertia_capacity": {
+          "status": "feasible",
+          "maximum_equivalent_inertia_kg_m2": 8.613077301999616e-05,
+          "headroom_kg_m2": -1.3869226980003842e-05,
+          "specified_inertia_passes": false
+        }
       }
     },
     "bounded_torque": {
@@ -90,7 +102,13 @@
         "current_rating_passes": false,
         "governing_budgets": [
           "ready"
-        ]
+        ],
+        "inertia_capacity": {
+          "status": "acceleration_limit",
+          "maximum_equivalent_inertia_kg_m2": null,
+          "headroom_kg_m2": null,
+          "specified_inertia_passes": false
+        }
       },
       "weakest_mechanical": {
         "index": 19,
@@ -101,7 +119,13 @@
         "governing_budgets": [
           "ready"
         ],
-        "required_acceleration_rad_s2": 768.8198194844384
+        "required_acceleration_rad_s2": 768.8198194844384,
+        "inertia_capacity": {
+          "status": "feasible",
+          "maximum_equivalent_inertia_kg_m2": 8.454516695939009e-05,
+          "headroom_kg_m2": -1.5454833040609914e-05,
+          "specified_inertia_passes": false
+        }
       }
     },
     "command_n": null,
@@ -175,7 +199,13 @@
         "governing_budgets": [
           "ready"
         ],
-        "required_acceleration_rad_s2": 799.9431619954463
+        "required_acceleration_rad_s2": 799.9431619954463,
+        "inertia_capacity": {
+          "status": "feasible",
+          "maximum_equivalent_inertia_kg_m2": 8.750621709845739e-05,
+          "headroom_kg_m2": -1.2493782901542617e-05,
+          "specified_inertia_passes": false
+        }
       },
       "weakest_mechanical": {
         "index": 19,
@@ -186,7 +216,13 @@
         "governing_budgets": [
           "ready"
         ],
-        "required_acceleration_rad_s2": 754.6663953069313
+        "required_acceleration_rad_s2": 754.6663953069313,
+        "inertia_capacity": {
+          "status": "feasible",
+          "maximum_equivalent_inertia_kg_m2": 9.27562170984574e-05,
+          "headroom_kg_m2": -7.2437829015426115e-06,
+          "specified_inertia_passes": false
+        }
       }
     },
     "bounded_torque": {
@@ -198,7 +234,13 @@
         "current_rating_passes": false,
         "governing_budgets": [
           "ready"
-        ]
+        ],
+        "inertia_capacity": {
+          "status": "acceleration_limit",
+          "maximum_equivalent_inertia_kg_m2": null,
+          "headroom_kg_m2": null,
+          "specified_inertia_passes": false
+        }
       },
       "weakest_mechanical": {
         "index": 19,
@@ -209,7 +251,13 @@
         "governing_budgets": [
           "ready"
         ],
-        "required_acceleration_rad_s2": 768.8198194844384
+        "required_acceleration_rad_s2": 768.8198194844384,
+        "inertia_capacity": {
+          "status": "feasible",
+          "maximum_equivalent_inertia_kg_m2": 9.104864134088163e-05,
+          "headroom_kg_m2": -8.951358659118372e-06,
+          "specified_inertia_passes": false
+        }
       }
     },
     "command_n": null,
@@ -283,7 +331,13 @@
         "governing_budgets": [
           "ready"
         ],
-        "required_acceleration_rad_s2": 799.9431619954463
+        "required_acceleration_rad_s2": 799.9431619954463,
+        "inertia_capacity": {
+          "status": "feasible",
+          "maximum_equivalent_inertia_kg_m2": 9.500674999261088e-05,
+          "headroom_kg_m2": -4.993250007389124e-06,
+          "specified_inertia_passes": false
+        }
       },
       "weakest_mechanical": {
         "index": 19,
@@ -294,7 +348,13 @@
         "governing_budgets": [
           "ready"
         ],
-        "required_acceleration_rad_s2": 754.6663953069313
+        "required_acceleration_rad_s2": 754.6663953069313,
+        "inertia_capacity": {
+          "status": "feasible",
+          "maximum_equivalent_inertia_kg_m2": 0.0001007067499926109,
+          "headroom_kg_m2": 7.067499926108925e-07,
+          "specified_inertia_passes": true
+        }
       }
     },
     "bounded_torque": {
@@ -306,7 +366,13 @@
         "current_rating_passes": false,
         "governing_budgets": [
           "ready"
-        ]
+        ],
+        "inertia_capacity": {
+          "status": "acceleration_limit",
+          "maximum_equivalent_inertia_kg_m2": null,
+          "headroom_kg_m2": null,
+          "specified_inertia_passes": false
+        }
       },
       "weakest_mechanical": {
         "index": 19,
@@ -317,7 +383,13 @@
         "governing_budgets": [
           "ready"
         ],
-        "required_acceleration_rad_s2": 768.8198194844384
+        "required_acceleration_rad_s2": 768.8198194844384,
+        "inertia_capacity": {
+          "status": "feasible",
+          "maximum_equivalent_inertia_kg_m2": 9.885281059867149e-05,
+          "headroom_kg_m2": -1.1471894013285181e-06,
+          "specified_inertia_passes": false
+        }
       }
     },
     "command_n": null,
@@ -391,7 +463,13 @@
         "governing_budgets": [
           "ready"
         ],
-        "required_acceleration_rad_s2": 799.9431619954463
+        "required_acceleration_rad_s2": 799.9431619954463,
+        "inertia_capacity": {
+          "status": "feasible",
+          "maximum_equivalent_inertia_kg_m2": 9.625683880830314e-05,
+          "headroom_kg_m2": -3.7431611916968662e-06,
+          "specified_inertia_passes": false
+        }
       },
       "weakest_mechanical": {
         "index": 19,
@@ -402,7 +480,13 @@
         "governing_budgets": [
           "ready"
         ],
-        "required_acceleration_rad_s2": 754.6663953069313
+        "required_acceleration_rad_s2": 754.6663953069313,
+        "inertia_capacity": {
+          "status": "feasible",
+          "maximum_equivalent_inertia_kg_m2": 0.00010203183880830314,
+          "headroom_kg_m2": 2.0318388083031386e-06,
+          "specified_inertia_passes": true
+        }
       }
     },
     "bounded_torque": {
@@ -414,7 +498,13 @@
         "current_rating_passes": false,
         "governing_budgets": [
           "ready"
-        ]
+        ],
+        "inertia_capacity": {
+          "status": "acceleration_limit",
+          "maximum_equivalent_inertia_kg_m2": null,
+          "headroom_kg_m2": null,
+          "specified_inertia_passes": false
+        }
       },
       "weakest_mechanical": {
         "index": 19,
@@ -425,7 +515,13 @@
         "governing_budgets": [
           "ready"
         ],
-        "required_acceleration_rad_s2": 768.8198194844384
+        "required_acceleration_rad_s2": 768.8198194844384,
+        "inertia_capacity": {
+          "status": "feasible",
+          "maximum_equivalent_inertia_kg_m2": 0.0001001535054749698,
+          "headroom_kg_m2": 1.5350547496979306e-07,
+          "specified_inertia_passes": true
+        }
       }
     },
     "command_n": 285.0,
@@ -499,7 +595,13 @@
         "governing_budgets": [
           "ready"
         ],
-        "required_acceleration_rad_s2": 799.9431619954463
+        "required_acceleration_rad_s2": 799.9431619954463,
+        "inertia_capacity": {
+          "status": "feasible",
+          "maximum_equivalent_inertia_kg_m2": 0.00010125719407107213,
+          "headroom_kg_m2": 1.2571940710721246e-06,
+          "specified_inertia_passes": true
+        }
       },
       "weakest_mechanical": {
         "index": 19,
@@ -510,7 +612,13 @@
         "governing_budgets": [
           "ready"
         ],
-        "required_acceleration_rad_s2": 754.6663953069313
+        "required_acceleration_rad_s2": 754.6663953069313,
+        "inertia_capacity": {
+          "status": "feasible",
+          "maximum_equivalent_inertia_kg_m2": 0.00010733219407107214,
+          "headroom_kg_m2": 7.332194071072137e-06,
+          "specified_inertia_passes": true
+        }
       }
     },
     "bounded_torque": {
@@ -522,7 +630,13 @@
         "current_rating_passes": false,
         "governing_budgets": [
           "ready"
-        ]
+        ],
+        "inertia_capacity": {
+          "status": "acceleration_limit",
+          "maximum_equivalent_inertia_kg_m2": null,
+          "headroom_kg_m2": null,
+          "specified_inertia_passes": false
+        }
       },
       "weakest_mechanical": {
         "index": 19,
@@ -533,7 +647,13 @@
         "governing_budgets": [
           "ready"
         ],
-        "required_acceleration_rad_s2": 768.8198194844384
+        "required_acceleration_rad_s2": 768.8198194844384,
+        "inertia_capacity": {
+          "status": "feasible",
+          "maximum_equivalent_inertia_kg_m2": 0.00010535628498016304,
+          "headroom_kg_m2": 5.356284980163038e-06,
+          "specified_inertia_passes": true
+        }
       }
     },
     "command_n": 285.0,
