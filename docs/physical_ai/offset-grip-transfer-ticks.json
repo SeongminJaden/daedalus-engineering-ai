@@ -1,0 +1,287 @@
+{
+  "phase": "Approach starts on tick zero. Readiness is observed on the first tick at or after completion.",
+  "cases": [
+    {
+      "command_n": 285.0,
+      "grid_step_n_s": 1,
+      "controller_delay_s": 0.003,
+      "deadline_s": 1.354,
+      "requested_reserve_s": 0.0001,
+      "rate_cap_n_s": null,
+      "selected_rate_n_s": 1004,
+      "minimum_passing": {
+        "rate_n_s": 1004,
+        "corners": [
+          {
+            "od_m": 0.017992,
+            "id_m": 0.0116,
+            "ready_s": 1.3538230066625367,
+            "deadline_margin_s": 0.0001,
+            "passes": true,
+            "tick_index": 13539,
+            "observed_ready_s": 1.3539
+          },
+          {
+            "od_m": 0.017992,
+            "id_m": 0.0118,
+            "ready_s": 1.3537905222315103,
+            "deadline_margin_s": 0.0002,
+            "passes": true,
+            "tick_index": 13538,
+            "observed_ready_s": 1.3538
+          },
+          {
+            "od_m": 0.018032,
+            "id_m": 0.0116,
+            "ready_s": 1.3538467096070839,
+            "deadline_margin_s": 0.0001,
+            "passes": true,
+            "tick_index": 13539,
+            "observed_ready_s": 1.3539
+          },
+          {
+            "od_m": 0.018032,
+            "id_m": 0.0118,
+            "ready_s": 1.3538142251760574,
+            "deadline_margin_s": 0.0001,
+            "passes": true,
+            "tick_index": 13539,
+            "observed_ready_s": 1.3539
+          }
+        ],
+        "passes": true
+      },
+      "lower_neighbor": {
+        "rate_n_s": 1003,
+        "corners": [
+          {
+            "od_m": 0.017992,
+            "id_m": 0.0116,
+            "ready_s": 1.3541088809002606,
+            "deadline_margin_s": -0.0002,
+            "passes": false,
+            "tick_index": 13542,
+            "observed_ready_s": 1.3542
+          },
+          {
+            "od_m": 0.017992,
+            "id_m": 0.0118,
+            "ready_s": 1.3540763964692342,
+            "deadline_margin_s": -0.0001,
+            "passes": false,
+            "tick_index": 13541,
+            "observed_ready_s": 1.3541
+          },
+          {
+            "od_m": 0.018032,
+            "id_m": 0.0116,
+            "ready_s": 1.3541325838448077,
+            "deadline_margin_s": -0.0002,
+            "passes": false,
+            "tick_index": 13542,
+            "observed_ready_s": 1.3542
+          },
+          {
+            "od_m": 0.018032,
+            "id_m": 0.0118,
+            "ready_s": 1.3541000994137813,
+            "deadline_margin_s": -0.0002,
+            "passes": false,
+            "tick_index": 13542,
+            "observed_ready_s": 1.3542
+          }
+        ],
+        "passes": false
+      },
+      "tick_period_us": 100
+    },
+    {
+      "command_n": 285.0,
+      "grid_step_n_s": 1,
+      "controller_delay_s": 0.003,
+      "deadline_s": 1.354,
+      "requested_reserve_s": 0.0001,
+      "rate_cap_n_s": null,
+      "selected_rate_n_s": 1006,
+      "minimum_passing": {
+        "rate_n_s": 1006,
+        "corners": [
+          {
+            "od_m": 0.017992,
+            "id_m": 0.0116,
+            "ready_s": 1.3532529632024233,
+            "deadline_margin_s": 0.0005,
+            "passes": true,
+            "tick_index": 2707,
+            "observed_ready_s": 1.3535
+          },
+          {
+            "od_m": 0.017992,
+            "id_m": 0.0118,
+            "ready_s": 1.3532204787713968,
+            "deadline_margin_s": 0.0005,
+            "passes": true,
+            "tick_index": 2707,
+            "observed_ready_s": 1.3535
+          },
+          {
+            "od_m": 0.018032,
+            "id_m": 0.0116,
+            "ready_s": 1.3532766661469704,
+            "deadline_margin_s": 0.0005,
+            "passes": true,
+            "tick_index": 2707,
+            "observed_ready_s": 1.3535
+          },
+          {
+            "od_m": 0.018032,
+            "id_m": 0.0118,
+            "ready_s": 1.3532441817159442,
+            "deadline_margin_s": 0.0005,
+            "passes": true,
+            "tick_index": 2707,
+            "observed_ready_s": 1.3535
+          }
+        ],
+        "passes": true
+      },
+      "lower_neighbor": {
+        "rate_n_s": 1005,
+        "corners": [
+          {
+            "od_m": 0.017992,
+            "id_m": 0.0116,
+            "ready_s": 1.3535377013287684,
+            "deadline_margin_s": 0.0,
+            "passes": false,
+            "tick_index": 2708,
+            "observed_ready_s": 1.354
+          },
+          {
+            "od_m": 0.017992,
+            "id_m": 0.0118,
+            "ready_s": 1.353505216897742,
+            "deadline_margin_s": 0.0,
+            "passes": false,
+            "tick_index": 2708,
+            "observed_ready_s": 1.354
+          },
+          {
+            "od_m": 0.018032,
+            "id_m": 0.0116,
+            "ready_s": 1.3535614042733157,
+            "deadline_margin_s": 0.0,
+            "passes": false,
+            "tick_index": 2708,
+            "observed_ready_s": 1.354
+          },
+          {
+            "od_m": 0.018032,
+            "id_m": 0.0118,
+            "ready_s": 1.3535289198422893,
+            "deadline_margin_s": 0.0,
+            "passes": false,
+            "tick_index": 2708,
+            "observed_ready_s": 1.354
+          }
+        ],
+        "passes": false
+      },
+      "tick_period_us": 500
+    },
+    {
+      "command_n": 285.0,
+      "grid_step_n_s": 1,
+      "controller_delay_s": 0.003,
+      "deadline_s": 1.354,
+      "requested_reserve_s": 0.0001,
+      "rate_cap_n_s": null,
+      "selected_rate_n_s": 1007,
+      "minimum_passing": {
+        "rate_n_s": 1007,
+        "corners": [
+          {
+            "od_m": 0.017992,
+            "id_m": 0.0116,
+            "ready_s": 1.3529687905937073,
+            "deadline_margin_s": 0.001,
+            "passes": true,
+            "tick_index": 1353,
+            "observed_ready_s": 1.353
+          },
+          {
+            "od_m": 0.017992,
+            "id_m": 0.0118,
+            "ready_s": 1.352936306162681,
+            "deadline_margin_s": 0.001,
+            "passes": true,
+            "tick_index": 1353,
+            "observed_ready_s": 1.353
+          },
+          {
+            "od_m": 0.018032,
+            "id_m": 0.0116,
+            "ready_s": 1.3529924935382547,
+            "deadline_margin_s": 0.001,
+            "passes": true,
+            "tick_index": 1353,
+            "observed_ready_s": 1.353
+          },
+          {
+            "od_m": 0.018032,
+            "id_m": 0.0118,
+            "ready_s": 1.3529600091072282,
+            "deadline_margin_s": 0.001,
+            "passes": true,
+            "tick_index": 1353,
+            "observed_ready_s": 1.353
+          }
+        ],
+        "passes": true
+      },
+      "lower_neighbor": {
+        "rate_n_s": 1006,
+        "corners": [
+          {
+            "od_m": 0.017992,
+            "id_m": 0.0116,
+            "ready_s": 1.3532529632024233,
+            "deadline_margin_s": 0.0,
+            "passes": false,
+            "tick_index": 1354,
+            "observed_ready_s": 1.354
+          },
+          {
+            "od_m": 0.017992,
+            "id_m": 0.0118,
+            "ready_s": 1.3532204787713968,
+            "deadline_margin_s": 0.0,
+            "passes": false,
+            "tick_index": 1354,
+            "observed_ready_s": 1.354
+          },
+          {
+            "od_m": 0.018032,
+            "id_m": 0.0116,
+            "ready_s": 1.3532766661469704,
+            "deadline_margin_s": 0.0,
+            "passes": false,
+            "tick_index": 1354,
+            "observed_ready_s": 1.354
+          },
+          {
+            "od_m": 0.018032,
+            "id_m": 0.0118,
+            "ready_s": 1.3532441817159442,
+            "deadline_margin_s": 0.0,
+            "passes": false,
+            "tick_index": 1354,
+            "observed_ready_s": 1.354
+          }
+        ],
+        "passes": false
+      },
+      "tick_period_us": 1000
+    }
+  ]
+}

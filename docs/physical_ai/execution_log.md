@@ -13666,3 +13666,22 @@ whether revised site selection can retain the original field size.
 The public guide was checked on 2026-12-15. Sign-in still prevents
 refreshing the last confirmed 13 pending reports and 43 credits.
 No upload or report was made. Check replies before any service retest.
+
+### Sampling the pickup ready signal
+
+The controller observes completion on the first tick at or after
+modeled readiness. Approach begins at tick zero. At 285 N per jaw
+and 3 ms delay, 100, 500 and 1000 µs periods required 1004, 1006 and
+1007 N/s respectively to retain the 100 µs reserve. The next lower
+integer setting failed the reserved deadline in each study. Only the
+final signal is sampled. Asynchronous starts and jitter remain open.
+
+Run `python -m scripts.check_transfer_holding --ticks` for the
+[corner replays](offset-grip-transfer-ticks.json).
+
+WEB job 400 [moving fields](pai-2-compression.md#moving-the-field-between-visits)
+retained all 13 targets with 16 visits at the original 4.5 mm side.
+Compare repositioning costs before selecting this schedule.
+The public guide was checked on 2026-12-15. Sign-in still blocks
+verification of the last confirmed 13 pending reports and 43 credits.
+No upload or new report. Check organizer replies before service retests.

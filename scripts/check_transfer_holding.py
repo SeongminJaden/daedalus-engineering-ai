@@ -202,7 +202,7 @@ def delay_budget_study(data):
                 delay_budgets=budgets,trials=trials)
 
 
-def rate_grid_study(data, rate_cap_n_s=None):
+def rate_grid_study(data, rate_cap_n_s=None, *, tick_period_us=None):
     """Select a whole-N/s rate with 100 µs reserved at a 3 ms controller delay."""
     from fractions import Fraction
     import math
@@ -210,6 +210,9 @@ def rate_grid_study(data, rate_cap_n_s=None):
 
     if rate_cap_n_s is not None and (not math.isfinite(rate_cap_n_s) or rate_cap_n_s<0):
         raise ValueError("The nominal ramp cap must be finite and nonnegative")
+    if tick_period_us is not None and (type(tick_period_us) is not int or tick_period_us<=0):
+        raise ValueError("Tick period must be a positive integer in microseconds")
+    period = Fraction(tick_period_us,1_000_000) if tick_period_us else None
     timing = redesign_timing_study(data)
     archive = json.loads((data/"offset-grip-transfer-shaft.json").read_text())
     drive = archive[0]["inputs"]["opposed_screw_drive"]
@@ -226,10 +229,17 @@ def rate_grid_study(data, rate_cap_n_s=None):
             shaft.update(outer_diameter_m=row["od_m"],inner_diameter_m=row["id_m"])
             motion = _screw_free_approach(drive,timing["command_n"])
             ready = motion["force_buildup"]["worst_case"]["minimum_ready_time_s"]
-            margin = deadline-Fraction(ready) if ready is not None else None
+            observed = Fraction(ready) if ready is not None else None
+            tick_index = None
+            if period and observed is not None:
+                tick_index = math.ceil(observed/period)
+                observed = tick_index*period
+            margin = deadline-observed if observed is not None else None
             points.append(dict(od_m=row["od_m"],id_m=row["id_m"],ready_s=ready,
                 deadline_margin_s=float(margin) if margin is not None else None,
                 passes=motion["passes"] and margin is not None and margin>=reserve))
+            if period:
+                points[-1].update(tick_index=tick_index,observed_ready_s=float(observed) if observed is not None else None)
         return dict(rate_n_s=rate,corners=points,passes=all(p["passes"] for p in points))
     # Bracket the fixed transfer study, then bisect the integer grid.
     high = math.ceil(buildup["mean_preload_ramp_n_s"])
@@ -244,10 +254,13 @@ def rate_grid_study(data, rate_cap_n_s=None):
             high = middle
         else:
             low = middle
-    return dict(command_n=timing["command_n"],grid_step_n_s=1,controller_delay_s=buildup["controller_delay_s"],
+    result = dict(command_n=timing["command_n"],grid_step_n_s=1,controller_delay_s=buildup["controller_delay_s"],
                 deadline_s=float(deadline),requested_reserve_s=float(reserve),rate_cap_n_s=rate_cap_n_s,
                 selected_rate_n_s=high if rate_cap_n_s is None or high<=rate_cap_n_s else None,
                 minimum_passing=replay(high),lower_neighbor=replay(low))
+    if period:
+        result["tick_period_us"] = tick_period_us
+    return result
 
 
 def bore_limits(data,outer_um=0):
@@ -268,11 +281,14 @@ def bore_limits(data,outer_um=0):
     return rows
 
 
-def study(data, *, rate_grid=False, rate_cap_n_s=None, delay_budget=False, redesign_timing=False, redesign=False, reserve=False, shortfall=False, supports=False, diameters=False, outer_um=0, tolerance=False, tolerance_um=0, bores=(0,8,11,12,14), bending=False, torsion=False, placement=False, capacity=False, acceleration=False, timed=False, speed=False, rotor=False, envelopes=False, rms=False, cycle=False, release=False, pickup=False, grasp=False, contacts=False, pads=False, pressure=False, preload_range=False, tracking=False, grid=False, jaw_limit=False, screw=False, approach=False, ready=False, select=False, uncertainty=False, dynamics=False, components=False, shaft=False):
+def study(data, *, ticks=False, rate_grid=False, rate_cap_n_s=None, delay_budget=False, redesign_timing=False, redesign=False, reserve=False, shortfall=False, supports=False, diameters=False, outer_um=0, tolerance=False, tolerance_um=0, bores=(0,8,11,12,14), bending=False, torsion=False, placement=False, capacity=False, acceleration=False, timed=False, speed=False, rotor=False, envelopes=False, rms=False, cycle=False, release=False, pickup=False, grasp=False, contacts=False, pads=False, pressure=False, preload_range=False, tracking=False, grid=False, jaw_limit=False, screw=False, approach=False, ready=False, select=False, uncertainty=False, dynamics=False, components=False, shaft=False):
+    if ticks:
+        return dict(phase="Approach starts on tick zero. Readiness is observed on the first tick at or after completion.",
+                    cases=[rate_grid_study(data,rate_cap_n_s,tick_period_us=p) for p in (100,500,1000)])
     if rate_grid:
         return rate_grid_study(data,rate_cap_n_s)
     if rate_cap_n_s is not None:
-        raise ValueError("--rate-cap-n-s requires --rate-grid")
+        raise ValueError("--rate-cap-n-s requires --rate-grid or --ticks")
     if delay_budget:
         return delay_budget_study(data)
     if redesign_timing:
@@ -601,8 +617,9 @@ if __name__=="__main__":
     import argparse
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--ticks",action="store_true",help="Select whole-N/s ramp settings with tick-sampled readiness")
     mode.add_argument("--rate-grid",action="store_true",help="Select the minimum integer ramp meeting the reserved pickup deadline")
-    parser.add_argument("--rate-cap-n-s",type=float,help="Optional available nominal ramp cap for --rate-grid (N/s)")
+    parser.add_argument("--rate-cap-n-s",type=float,help="Optional available nominal ramp cap for --rate-grid or --ticks (N/s)")
     mode.add_argument("--delay-budget",action="store_true",help="Size transfer controller delay and force ramp at fixed command")
     mode.add_argument("--redesign-timing",action="store_true",help="Replay the original transfer command at redesigned shaft diameter corners")
     mode.add_argument("--redesign",action="store_true",help="Select the smallest structural OD on the transfer shaft design grid")

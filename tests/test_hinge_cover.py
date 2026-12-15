@@ -981,3 +981,25 @@ def test_all_fields_share_the_drift_budget():
         assert set(row["unconfirmed"])==set(row["corner_counterexamples"])
         for key in ("corner_counterexamples","smaller_side_counterexamples"):
             assert row[key] and all(sum(sorted(v)[:3])<=2 for v in row[key].values())
+
+
+def test_split_centers_keep_one_fault_domain_per_direction():
+    import hashlib
+    import json
+    from itertools import combinations
+    from scripts.check_fifth_field import split_fields
+
+    field = (np.zeros((1,2)),{"part":np.ones((441,1),dtype=bool)})
+    empty = (field[0],{"part":np.zeros((441,1),dtype=bool)})
+    angles = [0,90,180,270,292.5]
+    # One outlier at every visit needs five distinct angles with one visit each.
+    assert split_fields([field]*5,angles,0)["visits"]==5
+    assert split_fields([field]*2+[empty]*3,angles,0)["status"]=="infeasible"
+    data = REFERENCE.parent
+    report = json.loads((data/"workcell-web-400-split.json").read_text())
+    assert report["control_sha256"]==hashlib.sha256((data/"workcell-web-400-diagonal.json").read_bytes()).hexdigest()
+    for case in report["cases"]:
+        assert sum(map(sum,case["counts"]))==case["visits"]==16
+        assert len(case["directional_totals"])==13
+        for counts in case["directional_totals"].values():
+            assert all(sum(group)>2 for group in combinations(counts,3))

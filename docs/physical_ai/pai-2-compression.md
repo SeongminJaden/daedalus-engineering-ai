@@ -4883,6 +4883,41 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Moving the field between visits
+
+A 4.5 mm square field can retain the 13 target confirmations if the
+field center moves between exposures. We kept the eight mesh sampling
+sites at each angle and translated the field along the local tangent.
+Positive offsets follow increasing azimuth. Each exposure allows
+200 µm of additional drift per world axis and independent registration
+on the original 441-point grid. The same schedule passed at roll
+error bounds of 0°, ±2° and ±5° about the nominal rolls below.
+
+| Direction | Nominal roll | Visits at −1 mm | At center | At +1 mm |
+| ---: | ---: | ---: | ---: | ---: |
+| 0° | 45° | 3 | 0 | 0 |
+| 90° | 45° | 1 | 0 | 1 |
+| 180° | 45° | 3 | 0 | 2 |
+| 270° | 45° | 1 | 0 | 2 |
+| 292.5° | 67.5° | 0 | 3 | 0 |
+
+The integer program minimizes visits across 15 angle and offset
+combinations. It counts only sites that fit throughout each allowed
+field motion. All offsets at one direction share the same potential
+fault. For each target, every three-direction subset must retain at
+least three outliers before two individual dropouts. Three repetitions
+of any one combination saturate every constraint it can help meet.
+
+The minimum under this conservative visibility rule is 16 visits,
+up from 14 in the [fixed-center schedule](#centering-all-five-fields).
+At ±5° that schedule required a 5.391 mm field. The comparison excludes
+repositioning time and assumes the sensor can move its field relative
+to the sampling sites. Neither capability nor cycle time was measured.
+
+Run `python -m scripts.check_fifth_field --split` on the archived
+job 400 scene pair for the [counts and target evidence](workcell-web-400-split.json).
+Adding `--step 2.5` reproduced the schedule and per-part totals.
+
 ### Centering all five fields
 
 The [557 µm allowance](#centering-the-fifth-field) applies only to the

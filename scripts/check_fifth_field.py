@@ -124,7 +124,41 @@ def schedule_bound(fields,counts,fifth_roll,radius):
                 unconfirmed=list(evaluate(high)),corner_counterexamples=evaluate(high,True))
 
 
-def study(root,step=5,drift=False,schedule=False):
+def split_fields(fields,angles,radius):
+    """Fit a shared schedule with up to three field centers per direction."""
+    from itertools import combinations
+    from scipy.optimize import Bounds,LinearConstraint,milp
+
+    names = list(fields[0][1])
+    offsets = (-1000,0,1000)
+    columns = []
+    for (points,hits),angle in zip(fields,angles,strict=True):
+        roll = (angle+45)%90
+        tangent = np.array([-np.sin(np.deg2rad(angle)),np.cos(np.deg2rad(angle))])
+        for delta in offsets:
+            visible = field_widths(points-delta*tangent,roll,radius,200)<=4500
+            columns.append([int((hits[name]&visible).sum(axis=1).min()) for name in names])
+    minima = np.array(columns).T
+    # One faulty angle and one surviving positive angle may be discarded.
+    # Every other triple must withstand two additional missing readings.
+    triples = list(combinations(range(5),3))
+    matrix = np.vstack([minima*np.repeat([a in group for a in range(5)],3) for group in triples])
+    solution = milp(np.ones(15),integrality=1,bounds=Bounds(0,3),
+                    constraints=LinearConstraint(matrix,3,np.inf),options={"time_limit":10,"mip_rel_gap":0.})
+    if solution.status==2:
+        return dict(radius_deg=radius,status="infeasible")
+    if not solution.success:
+        raise ValueError(solution.message)
+    counts = np.rint(solution.x).astype(int)
+    totals = (minima*counts).reshape(len(names),5,3).sum(axis=2)
+    if not all(protected_by_votes(row,2) for row in totals):
+        raise ValueError("Rounded solution lost coverage")
+    return dict(radius_deg=radius,status="optimal",offsets_um=list(offsets),
+                visits=int(counts.sum()),counts=counts.reshape(5,3).tolist(),
+                directional_totals=dict(zip(names,totals.tolist())))
+
+
+def study(root,step=5,drift=False,schedule=False,split=False):
     data = Path("docs/physical_ai")
     raw = (data/"workcell-web-400-diagonal.json").read_bytes()
     prior = json.loads(raw)
@@ -142,10 +176,14 @@ def study(root,step=5,drift=False,schedule=False):
     angle = plan["angles_deg"][-1]
     reference = {r["name"]:r["diagonal"][prior["angles_deg"].index(angle)] for r in prior["rows"]}
     relative,outliers = inspect_direction(scenes,prior,angle,reference,step)
-    if schedule:
+    if schedule or split:
         fields = [inspect_direction(scenes,prior,a,{k:v[i] for k,v in cardinal.items()},step)
                   for i,a in enumerate(plan["angles_deg"][:-1])]
         fields.append((relative,outliers))
+        if split:
+            return dict(control_sha256=hashlib.sha256(raw).hexdigest(),step_um=step,side_um=4500,
+                        drift_um=200,angles_deg=plan["angles_deg"],
+                        cases=[split_fields(fields,plan["angles_deg"],r) for r in (0,2,5)])
         return dict(control_sha256=hashlib.sha256(raw).hexdigest(),step_um=step,side_um=4500,
                     plan=plan,cases=[schedule_bound(fields,plan["counts"],roll,radius)
                                     for roll,radius in ((45,0),(67.5,0),(67.5,2),(67.5,5))])
@@ -182,6 +220,7 @@ if __name__=="__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--step",type=float,choices=(2.5,5),default=5)
     mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--split",action="store_true",help="Fit alternate field centers for all five directions")
     mode.add_argument("--schedule",action="store_true",help="Apply centering and roll errors at all five directions")
     mode.add_argument("--drift",action="store_true",help="Bound fifth field centering error per world axis")
     print(json.dumps(study(Path("artifacts/beta/complex-workcell-001"),**vars(parser.parse_args())),indent=2))

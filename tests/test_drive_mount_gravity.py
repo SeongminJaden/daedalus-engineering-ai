@@ -2806,3 +2806,25 @@ def test_transfer_rate_grid_reserve_and_cap():
     assert rate_grid_study(data,1004)["selected_rate_n_s"] == 1004
     with pytest.raises(ValueError):
         rate_grid_study(data,float("nan"))
+
+
+def test_transfer_ticks_replay_all_corners_and_previous_integer_rate():
+    import json
+    from fractions import Fraction
+    from pathlib import Path
+    from scripts.check_transfer_holding import study
+
+    data = Path(__file__).resolve().parents[1]/"docs/physical_ai"
+    result = study(data,ticks=True)
+    assert result == json.loads((data/"offset-grip-transfer-ticks.json").read_text())
+    for case,expected in zip(result["cases"],(1004,1006,1007),strict=True):
+        assert case["selected_rate_n_s"] == expected
+        period = Fraction(case["tick_period_us"],10**6)
+        for key,rate in (("minimum_passing",expected),("lower_neighbor",expected-1)):
+            grid = case[key]
+            assert grid["rate_n_s"] == rate and len(grid["corners"]) == 4
+            for corner in grid["corners"]:
+                tick = corner["tick_index"]
+                assert (tick-1)*period < Fraction(corner["ready_s"]) <= tick*period
+                assert corner["passes"] == (tick*period <= Fraction("1.3539"))
+            assert grid["passes"] == (rate == expected)
