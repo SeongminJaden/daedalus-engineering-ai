@@ -2784,3 +2784,25 @@ def test_transfer_delay_budget_and_ramp_replay():
         expected = 285 / (.99*(1.354-1.0141148491700442-.05-trial["controller_delay_s"]))
         assert trial["minimum_common_nominal_ramp_n_s"] == pytest.approx(expected,rel=1e-12)
         assert len(trial["corners"]) == 4 and all(c["replay_passes"] for c in trial["corners"])
+
+
+def test_transfer_rate_grid_reserve_and_cap():
+    import json
+    from pathlib import Path
+    from scripts.check_transfer_holding import rate_grid_study
+
+    data = Path(__file__).resolve().parents[1]/"docs/physical_ai"
+    result = rate_grid_study(data)
+    assert result == json.loads((data/"offset-grip-transfer-rate-grid.json").read_text())
+    assert result["selected_rate_n_s"] == 1004
+    for name,index in (("minimum_passing",1004),("lower_neighbor",1003)):
+        row = result[name]
+        assert len(row["corners"]) == 4 and row["rate_n_s"] == index
+        for point in row["corners"]:
+            assert point["passes"] == (point["ready_s"] <= 1.3539)
+    worst = min(result["minimum_passing"]["corners"],key=lambda c:c["deadline_margin_s"])
+    assert worst["deadline_margin_s"] == pytest.approx(.000153290393)
+    assert rate_grid_study(data,1003.99)["selected_rate_n_s"] is None
+    assert rate_grid_study(data,1004)["selected_rate_n_s"] == 1004
+    with pytest.raises(ValueError):
+        rate_grid_study(data,float("nan"))

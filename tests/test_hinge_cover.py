@@ -960,3 +960,24 @@ def test_fifth_field_drift_bounds_and_common_shift_witnesses():
         for w in case["witnesses"].values():
             assert max(map(abs,w["field_shift_um"]))==case["last_confirmed_um"]+1
             assert w["reliable"]<w["required"]
+
+
+def test_all_fields_share_the_drift_budget():
+    import json
+    from scripts.check_fifth_field import schedule_bound
+
+    # A single centered spot at 45 degrees needs 2 sqrt(2) times the
+    # sum of 40 µm half-spot, 50 µm registration and the drift allowance.
+    field = (np.zeros((1,2)),{"part":np.ones((441,1),dtype=bool)})
+    result = schedule_bound([field]*5,[1]*5,45,0)
+    assert result["last_confirmed_um"]==int(2250/np.sqrt(2)-90)
+    assert result["side_for_200um_drift_um"]==int(np.ceil(2*np.sqrt(2)*290))
+    assert result["corner_counterexamples"]["part"]==[0]*5
+    data = REFERENCE.parent
+    report = json.loads((data/"workcell-web-400-schedule-drift.json").read_text())
+    assert [r["last_confirmed_um"] for r in report["cases"]]==[8,8,None,None]
+    assert [r["side_for_200um_drift_um"] for r in report["cases"]]==[5042,5042,5186,5391]
+    for row in report["cases"]:
+        assert set(row["unconfirmed"])==set(row["corner_counterexamples"])
+        for key in ("corner_counterexamples","smaller_side_counterexamples"):
+            assert row[key] and all(sum(sorted(v)[:3])<=2 for v in row[key].values())

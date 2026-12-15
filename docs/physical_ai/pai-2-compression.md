@@ -4883,6 +4883,43 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Centering all five fields
+
+The [557 µm allowance](#centering-the-fifth-field) applies only to the
+last direction. We replayed the 14 visits with independent field shifts
+along world X and Z at every visit. At the four cardinal directions
+the nominal field roll was 45°. The 4.5 mm square fields kept all 13
+target confirmations through 8 µm per axis at nominal roll. At 9 µm,
+six targets could lose confirmation. Changing the last roll alone
+did not improve the bound.
+
+| Fifth roll | Roll error at every visit | Drift at 4.5 mm | Minimum field side for 200 µm drift |
+| --- | ---: | ---: | ---: |
+| 45° | 0° | 8 µm | 5.042 mm |
+| 67.5° | 0° | 8 µm | 5.042 mm |
+| 67.5° | ±2° | Fails at zero | 5.186 mm |
+| 67.5° | ±5° | Fails at zero | 5.391 mm |
+
+We searched in whole micrometres. Each lower bound on coverage counts
+only spots fully visible throughout the allowed field motion at each
+sampled registration. We multiplied per-visit minima by the repeat
+counts, dropped the two largest directional totals and required more
+than two remaining outliers. This retains the persistent direction
+fault and two missing readings from the earlier experiment.
+
+For every failing boundary we also found individual counterexamples
+using a common field translation for all spots in each exposure, with
+roll at its center or endpoints. For example, at 9 µm and a 45° fifth
+roll, bushing-1-4 can yield directional totals of (6, 0, 0, 0, 3).
+One faulty direction can suppress one of the two positive directions.
+The remaining direction alone cannot confirm the discrepancy.
+
+Run `python -m scripts.check_fifth_field --schedule` for the
+[boundary cases and counterexamples](workcell-web-400-schedule-drift.json).
+Adding `--step 2.5` reproduced all results. The 200 µm requirement is
+illustrative. Field drift changes visibility only. The placement grid
+and the sampled mesh coordinates are unchanged.
+
 ### Centering the fifth field
 
 We translated the 4.5 mm field relative to the sampled spots at

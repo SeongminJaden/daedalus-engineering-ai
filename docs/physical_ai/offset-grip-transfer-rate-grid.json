@@ -1,0 +1,77 @@
+{
+  "command_n": 285.0,
+  "grid_step_n_s": 1,
+  "controller_delay_s": 0.003,
+  "deadline_s": 1.354,
+  "requested_reserve_s": 0.0001,
+  "rate_cap_n_s": null,
+  "selected_rate_n_s": 1004,
+  "minimum_passing": {
+    "rate_n_s": 1004,
+    "corners": [
+      {
+        "od_m": 0.017992,
+        "id_m": 0.0116,
+        "ready_s": 1.3538230066625367,
+        "deadline_margin_s": 0.00017699333746325685,
+        "passes": true
+      },
+      {
+        "od_m": 0.017992,
+        "id_m": 0.0118,
+        "ready_s": 1.3537905222315103,
+        "deadline_margin_s": 0.0002094777684896929,
+        "passes": true
+      },
+      {
+        "od_m": 0.018032,
+        "id_m": 0.0116,
+        "ready_s": 1.3538467096070839,
+        "deadline_margin_s": 0.00015329039291613533,
+        "passes": true
+      },
+      {
+        "od_m": 0.018032,
+        "id_m": 0.0118,
+        "ready_s": 1.3538142251760574,
+        "deadline_margin_s": 0.00018577482394257138,
+        "passes": true
+      }
+    ],
+    "passes": true
+  },
+  "lower_neighbor": {
+    "rate_n_s": 1003,
+    "corners": [
+      {
+        "od_m": 0.017992,
+        "id_m": 0.0116,
+        "ready_s": 1.3541088809002606,
+        "deadline_margin_s": -0.00010888090026060305,
+        "passes": false
+      },
+      {
+        "od_m": 0.017992,
+        "id_m": 0.0118,
+        "ready_s": 1.3540763964692342,
+        "deadline_margin_s": -7.639646923416699e-05,
+        "passes": false
+      },
+      {
+        "od_m": 0.018032,
+        "id_m": 0.0116,
+        "ready_s": 1.3541325838448077,
+        "deadline_margin_s": -0.00013258384480772456,
+        "passes": false
+      },
+      {
+        "od_m": 0.018032,
+        "id_m": 0.0118,
+        "ready_s": 1.3541000994137813,
+        "deadline_margin_s": -0.00010009941378128851,
+        "passes": false
+      }
+    ],
+    "passes": false
+  }
+}

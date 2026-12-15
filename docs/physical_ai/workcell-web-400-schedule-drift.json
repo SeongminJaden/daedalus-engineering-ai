@@ -1,0 +1,396 @@
+{
+  "control_sha256": "7d8cd463731f2d7ccfc451f9afe947e39ad2958d6ede85adaabe66fa87300bbb",
+  "step_um": 5,
+  "side_um": 4500,
+  "plan": {
+    "angles_deg": [
+      0,
+      90,
+      180,
+      270,
+      292.5
+    ],
+    "counts": [
+      3,
+      2,
+      3,
+      3,
+      3
+    ],
+    "readings": 112
+  },
+  "cases": [
+    {
+      "fifth_roll_deg": 45,
+      "all_roll_radius_deg": 0,
+      "side_for_200um_drift_um": 5042,
+      "smaller_side_counterexamples": {
+        "bushing-1-4": [
+          6,
+          0,
+          0,
+          0,
+          3
+        ],
+        "bushing-2-1": [
+          0,
+          2,
+          3,
+          0,
+          0
+        ],
+        "bushing-2-6": [
+          0,
+          0,
+          0,
+          3,
+          3
+        ],
+        "bushing-3-3": [
+          3,
+          2,
+          0,
+          3,
+          0
+        ],
+        "bushing-3-4": [
+          0,
+          2,
+          3,
+          6,
+          0
+        ],
+        "bushing-3-6": [
+          6,
+          6,
+          0,
+          0,
+          0
+        ]
+      },
+      "last_confirmed_um": 8,
+      "first_unconfirmed_um": 9,
+      "unconfirmed": [
+        "bushing-1-4",
+        "bushing-2-1",
+        "bushing-2-6",
+        "bushing-3-3",
+        "bushing-3-4",
+        "bushing-3-6"
+      ],
+      "corner_counterexamples": {
+        "bushing-1-4": [
+          6,
+          0,
+          0,
+          0,
+          3
+        ],
+        "bushing-2-1": [
+          0,
+          2,
+          3,
+          0,
+          0
+        ],
+        "bushing-2-6": [
+          0,
+          0,
+          0,
+          3,
+          3
+        ],
+        "bushing-3-3": [
+          3,
+          2,
+          0,
+          3,
+          0
+        ],
+        "bushing-3-4": [
+          0,
+          2,
+          3,
+          6,
+          0
+        ],
+        "bushing-3-6": [
+          6,
+          6,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "fifth_roll_deg": 67.5,
+      "all_roll_radius_deg": 0,
+      "side_for_200um_drift_um": 5042,
+      "smaller_side_counterexamples": {
+        "bushing-1-4": [
+          6,
+          0,
+          0,
+          0,
+          3
+        ],
+        "bushing-2-1": [
+          0,
+          2,
+          3,
+          0,
+          0
+        ],
+        "bushing-2-6": [
+          0,
+          0,
+          0,
+          3,
+          6
+        ],
+        "bushing-3-3": [
+          3,
+          2,
+          0,
+          3,
+          0
+        ],
+        "bushing-3-4": [
+          0,
+          2,
+          3,
+          6,
+          0
+        ],
+        "bushing-3-6": [
+          6,
+          6,
+          0,
+          0,
+          0
+        ]
+      },
+      "last_confirmed_um": 8,
+      "first_unconfirmed_um": 9,
+      "unconfirmed": [
+        "bushing-1-4",
+        "bushing-2-1",
+        "bushing-2-6",
+        "bushing-3-3",
+        "bushing-3-4",
+        "bushing-3-6"
+      ],
+      "corner_counterexamples": {
+        "bushing-1-4": [
+          6,
+          0,
+          0,
+          0,
+          3
+        ],
+        "bushing-2-1": [
+          0,
+          2,
+          3,
+          0,
+          0
+        ],
+        "bushing-2-6": [
+          0,
+          0,
+          0,
+          3,
+          6
+        ],
+        "bushing-3-3": [
+          3,
+          2,
+          0,
+          3,
+          0
+        ],
+        "bushing-3-4": [
+          0,
+          2,
+          3,
+          6,
+          0
+        ],
+        "bushing-3-6": [
+          6,
+          6,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "fifth_roll_deg": 67.5,
+      "all_roll_radius_deg": 2,
+      "side_for_200um_drift_um": 5186,
+      "smaller_side_counterexamples": {
+        "bushing-1-4": [
+          9,
+          0,
+          0,
+          0,
+          3
+        ],
+        "bushing-3-6": [
+          9,
+          6,
+          0,
+          0,
+          0
+        ]
+      },
+      "last_confirmed_um": null,
+      "first_unconfirmed_um": 0,
+      "unconfirmed": [
+        "bushing-1-4",
+        "bushing-1-6",
+        "bushing-2-1",
+        "bushing-2-6",
+        "bushing-3-3",
+        "bushing-3-4",
+        "bushing-3-6"
+      ],
+      "corner_counterexamples": {
+        "bushing-1-4": [
+          6,
+          0,
+          0,
+          0,
+          3
+        ],
+        "bushing-1-6": [
+          9,
+          0,
+          0,
+          0,
+          6
+        ],
+        "bushing-2-1": [
+          0,
+          2,
+          3,
+          0,
+          0
+        ],
+        "bushing-2-6": [
+          0,
+          0,
+          0,
+          3,
+          3
+        ],
+        "bushing-3-3": [
+          3,
+          2,
+          0,
+          3,
+          0
+        ],
+        "bushing-3-4": [
+          0,
+          2,
+          3,
+          6,
+          0
+        ],
+        "bushing-3-6": [
+          6,
+          6,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "fifth_roll_deg": 67.5,
+      "all_roll_radius_deg": 5,
+      "side_for_200um_drift_um": 5391,
+      "smaller_side_counterexamples": {
+        "bushing-1-4": [
+          9,
+          0,
+          0,
+          0,
+          3
+        ],
+        "bushing-3-6": [
+          9,
+          6,
+          0,
+          0,
+          0
+        ]
+      },
+      "last_confirmed_um": null,
+      "first_unconfirmed_um": 0,
+      "unconfirmed": [
+        "bushing-1-4",
+        "bushing-1-6",
+        "bushing-2-1",
+        "bushing-2-6",
+        "bushing-3-3",
+        "bushing-3-4",
+        "bushing-3-6"
+      ],
+      "corner_counterexamples": {
+        "bushing-1-4": [
+          3,
+          0,
+          0,
+          0,
+          3
+        ],
+        "bushing-1-6": [
+          9,
+          0,
+          0,
+          0,
+          3
+        ],
+        "bushing-2-1": [
+          0,
+          2,
+          3,
+          0,
+          0
+        ],
+        "bushing-2-6": [
+          0,
+          0,
+          0,
+          3,
+          3
+        ],
+        "bushing-3-3": [
+          3,
+          2,
+          0,
+          3,
+          0
+        ],
+        "bushing-3-4": [
+          0,
+          2,
+          3,
+          6,
+          0
+        ],
+        "bushing-3-6": [
+          6,
+          4,
+          0,
+          0,
+          0
+        ]
+      }
+    }
+  ]
+}

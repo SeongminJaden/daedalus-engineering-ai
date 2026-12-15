@@ -13645,3 +13645,24 @@ bound to the full schedule. The public guide was checked on 2026-12-15.
 Sign-in still prevents verification of replies and balance. The last
 confirmed state was 13 pending reports and 43 credits. No upload or
 new report. Review replies before any service retest.
+
+### Pickup deadline on a discrete controller grid
+
+We assumed a 1 N/s command increment, 3 ms delay, 1% force ramp
+shortfall and 100 µs timing reserve at 285 N per jaw. At 1003 N/s all
+four diameter corners missed the 1.354 s deadline. At 1004 N/s the
+slowest pickup retained 153.290 µs, including the specified reserve.
+A lower controller cap leaves no qualifying command on this grid.
+The actual command resolution and ramp capability require measurement.
+
+Run `python -m scripts.check_transfer_holding --rate-grid` for the
+[comparison](offset-grip-transfer-rate-grid.json). Add
+`--rate-cap-n-s 1003` to reproduce the infeasible selection.
+
+The offline WEB job 400 [five-direction study](pai-2-compression.md#centering-all-five-fields)
+found an 8 µm per-axis limit at nominal roll. A wider field restored
+the 13 confirmations under the illustrative 200 µm bound. Next check
+whether revised site selection can retain the original field size.
+The public guide was checked on 2026-12-15. Sign-in still prevents
+refreshing the last confirmed 13 pending reports and 43 credits.
+No upload or report was made. Check replies before any service retest.
