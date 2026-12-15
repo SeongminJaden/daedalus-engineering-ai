@@ -481,30 +481,35 @@ def transverse_study(data):
                 tracking_tolerance_n=structure["tracking_tolerance_n"],commands=commands)
 
 
+def _overload_stock(source, original, bending, tolerance_um, od_um):
+    from projects.manipulator.drive_mount_gravity import _shaft_mass_properties
+
+    stock = dict(original,static_bending=bending,outer_diameter_m=od_um/1e6,
+                 outer_diameter_limits_m=[(od_um+d)/1e6 for d in (-tolerance_um,tolerance_um)])
+    loads = []
+    for command in source["commands"]:
+        for endpoint in command["tracking_endpoints"]:
+            spec = dict(stock,static_torsion=dict(stock["static_torsion"],torque_nm=endpoint["shaft_torque_nm"]))
+            result = _shaft_mass_properties(spec)
+            corners = result["diameter_tolerance"]["corners"]
+            margins = {name:v["static_bending"]["support_stiffness_tolerance"]["deflection_margin_m"]
+                       for name,v in corners.items()}
+            loads.append(dict(command_n=command["command_n"],actual_preload_n=endpoint["actual_preload_n"],
+                              worst_deflection_margin_m=min(margins.values()),worst_corner=min(margins,key=margins.get),
+                              passes=result["diameter_tolerance"]["structural_passes"] and endpoint["motor_passes"]))
+    return dict(nominal_od_um=od_um,stock_inputs=stock,nominal_mass_kg=result["mass_kg"],
+                load_cases=loads,passes=all(r["passes"] for r in loads))
+
+
 def overload_study(data):
     """Resize the annulus for a 105 N midspan point load, then replay the stock timing."""
-    from projects.manipulator.drive_mount_gravity import _shaft_mass_properties
 
     source = command_structure_study(data)
     original = source["stock_inputs"]
     bending = dict(original["static_bending"],center_load_n=105)
     tolerance_um = round((original["outer_diameter_limits_m"][1]-original["outer_diameter_m"])*1e6)
     def evaluate(od_um):
-        stock = dict(original,static_bending=bending,outer_diameter_m=od_um/1e6,
-                     outer_diameter_limits_m=[(od_um+d)/1e6 for d in (-tolerance_um,tolerance_um)])
-        loads = []
-        for command in source["commands"]:
-            for endpoint in command["tracking_endpoints"]:
-                spec = dict(stock,static_torsion=dict(stock["static_torsion"],torque_nm=endpoint["shaft_torque_nm"]))
-                result = _shaft_mass_properties(spec)
-                corners = result["diameter_tolerance"]["corners"]
-                margins = {name:v["static_bending"]["support_stiffness_tolerance"]["deflection_margin_m"]
-                           for name,v in corners.items()}
-                loads.append(dict(command_n=command["command_n"],actual_preload_n=endpoint["actual_preload_n"],
-                                  worst_deflection_margin_m=min(margins.values()),worst_corner=min(margins,key=margins.get),
-                                  passes=result["diameter_tolerance"]["structural_passes"] and endpoint["motor_passes"]))
-        return dict(nominal_od_um=od_um,stock_inputs=stock,nominal_mass_kg=result["mass_kg"],
-                    load_cases=loads,passes=all(r["passes"] for r in loads))
+        return _overload_stock(source,original,bending,tolerance_um,od_um)
     lo = round(original["outer_diameter_m"]*1e6)
     hi = 19000
     baseline = evaluate(lo)
@@ -525,6 +530,57 @@ def overload_study(data):
                 timing=timing["cases"])
 
 
+def lightweight_study(data):
+    """Compare the first passing OD at each illustrative bore on a bounded design grid."""
+    from projects.manipulator.drive_mount_gravity import _shaft_mass_properties
+
+    source = command_structure_study(data)
+    base = source["stock_inputs"]
+    bending = dict(base["static_bending"],center_load_n=105)
+    rows = []
+    bores = list(range(11700,15701,500))
+    for bore in bores:
+        original = dict(base,inner_diameter_m=bore/1e6,inner_diameter_limits_m=[(bore+d)/1e6 for d in (-100,100)])
+        def evaluate(od):
+            return _overload_stock(source,original,bending,20,od)
+        low,high = 18011,20500
+        if not evaluate(high)["passes"]:
+            rows.append(dict(bore_um=bore,status="no_structural_stock"))
+            continue
+        while high-low>1:
+            mid = (low+high)//2
+            if evaluate(mid)["passes"]:
+                high = mid
+            else:
+                low = mid
+        model = evaluate(high)
+        stock = model["stock_inputs"]
+        inertia_corner = dict(stock,outer_diameter_m=stock["outer_diameter_limits_m"][1],
+                              inner_diameter_m=stock["inner_diameter_limits_m"][0])
+        inertia_corner.pop("outer_diameter_limits_m")
+        inertia_corner.pop("inner_diameter_limits_m")
+        inertia = _shaft_mass_properties(inertia_corner)["axial_inertia_kg_m2"]
+        window = command_window_study(data,stock=stock)
+        timing, = [c for c in window["cases"] if c["nominal_rate_n_s"]==1070]
+        rows.append(dict(bore_um=bore,minimum_structural_od_um=high,
+                         previous_od_fails=not evaluate(low)["passes"] if low>=18012 else None,
+                         nominal_mass_kg=model["nominal_mass_kg"],worst_shaft_inertia_kg_m2=inertia,
+                         worst_reserved_margin_s=min(r["worst_corner"]["reserved_margin_s"] for r in timing["commands_checked"]),
+                         feasible_commands_n=timing["feasible_commands_n"],
+                         status="qualified" if timing["feasible_commands_n"]==window["allowed_mechanical_commands_n"] else "timing_failed"))
+    eligible = [r for r in rows if r["status"]=="qualified"]
+    # Larger OD at the same bore increases both objectives and slows the capped approach.
+    frontier = [r for r in eligible if not any(
+        q["nominal_mass_kg"]<=r["nominal_mass_kg"] and q["worst_shaft_inertia_kg_m2"]<=r["worst_shaft_inertia_kg_m2"]
+        and (q["nominal_mass_kg"]<r["nominal_mass_kg"] or q["worst_shaft_inertia_kg_m2"]<r["worst_shaft_inertia_kg_m2"])
+        for q in eligible)]
+    return dict(center_load_n=105,nominal_od_grid_um=[18012,20500,1],nominal_bores_um=bores,outer_tolerance_um=20,
+                inner_tolerance_um=100,nominal_rate_n_s=1070,period_us=1000,jitter_us=50,maximum_skips=1,
+                rows=rows,pareto_bores_um=[r["bore_um"] for r in frontier],
+                minimum_mass_bore_um=min(eligible,key=lambda r:r["nominal_mass_kg"])["bore_um"] if eligible else None,
+                minimum_inertia_bore_um=min(eligible,key=lambda r:r["worst_shaft_inertia_kg_m2"])["bore_um"] if eligible else None)
+
+
 def bore_limits(data,outer_um=0):
     rows = []
     for case in study(data,shaft=True,bores=(11.5,11.6,11.7,11.8,11.9),tolerance_um=100,outer_um=outer_um):
@@ -543,7 +599,11 @@ def bore_limits(data,outer_um=0):
     return rows
 
 
-def study(data, *, overload=False, transverse=False, command_structure=False, command_window=False, period_budget=False, jitter=False, phase=False, ticks=False, rate_grid=False, rate_cap_n_s=None, delay_budget=False, redesign_timing=False, redesign=False, reserve=False, shortfall=False, supports=False, diameters=False, outer_um=0, tolerance=False, tolerance_um=0, bores=(0,8,11,12,14), bending=False, torsion=False, placement=False, capacity=False, acceleration=False, timed=False, speed=False, rotor=False, envelopes=False, rms=False, cycle=False, release=False, pickup=False, grasp=False, contacts=False, pads=False, pressure=False, preload_range=False, tracking=False, grid=False, jaw_limit=False, screw=False, approach=False, ready=False, select=False, uncertainty=False, dynamics=False, components=False, shaft=False):
+def study(data, *, lightweight=False, overload=False, transverse=False, command_structure=False, command_window=False, period_budget=False, jitter=False, phase=False, ticks=False, rate_grid=False, rate_cap_n_s=None, delay_budget=False, redesign_timing=False, redesign=False, reserve=False, shortfall=False, supports=False, diameters=False, outer_um=0, tolerance=False, tolerance_um=0, bores=(0,8,11,12,14), bending=False, torsion=False, placement=False, capacity=False, acceleration=False, timed=False, speed=False, rotor=False, envelopes=False, rms=False, cycle=False, release=False, pickup=False, grasp=False, contacts=False, pads=False, pressure=False, preload_range=False, tracking=False, grid=False, jaw_limit=False, screw=False, approach=False, ready=False, select=False, uncertainty=False, dynamics=False, components=False, shaft=False):
+    if lightweight:
+        if rate_cap_n_s is not None:
+            raise ValueError("--lightweight uses the documented 1070 N/s ramp")
+        return lightweight_study(data)
     if overload:
         if rate_cap_n_s is not None:
             raise ValueError("--overload uses the documented transfer settings")
@@ -908,6 +968,7 @@ if __name__=="__main__":
     import argparse
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--lightweight",action="store_true",help="Compare qualified transfer shaft bore and OD candidates by mass and inertia")
     mode.add_argument("--overload",action="store_true",help="Resize the stock under 105 N transverse load and replay pickup timing")
     mode.add_argument("--transverse",action="store_true",help="Bracket allowable static midspan load for each grip command")
     mode.add_argument("--command-structure",action="store_true",help="Intersect transfer timing with command-specific shaft loading")

@@ -1,0 +1,498 @@
+{
+  "tilt_sha256": "ad17defe1058050f740f2d10bb594ea0d589e827def2854bb6658386605ed0f3",
+  "control_sha256": "7d8cd463731f2d7ccfc451f9afe947e39ad2958d6ede85adaabe66fa87300bbb",
+  "step_um": 5,
+  "field_side_um": 4500,
+  "roll_radius_deg": 5,
+  "stops": 8,
+  "lateral_um": 200,
+  "allowance_um": 75.0,
+  "cases": [
+    {
+      "tilt_deg": 0.5,
+      "standoff_um": 783,
+      "results": {
+        "workcell.glb": {
+          "original": {
+            "near": {
+              "distance_um": 685.6132631229914,
+              "name": "bushing-0-2",
+              "angle_deg": 292.5,
+              "offset_um": -250,
+              "shift_um": [
+                50,
+                50
+              ],
+              "site": 5,
+              "height_um": 0.00047683712534052347,
+              "relative_um": [
+                2114.870755162726,
+                905.2974713359763
+              ]
+            },
+            "far": {
+              "distance_um": 880.3857832027579,
+              "name": "bushing-0-2",
+              "angle_deg": 292.5,
+              "offset_um": -250,
+              "shift_um": [
+                50,
+                50
+              ],
+              "site": 5,
+              "height_um": 0.00047683712534052347,
+              "relative_um": [
+                2114.870755162726,
+                905.2974713359763
+              ]
+            },
+            "range_um": [
+              685,
+              881
+            ]
+          },
+          "additional": {
+            "near": {
+              "distance_um": 685.6132631229914,
+              "name": "bushing-0-0",
+              "angle_deg": 292.5,
+              "offset_um": -250,
+              "shift_um": [
+                50,
+                50
+              ],
+              "site": 5,
+              "height_um": 0.00047683712534052347,
+              "relative_um": [
+                2114.870755162726,
+                905.2974713359763
+              ]
+            },
+            "far": {
+              "distance_um": 880.3857832027579,
+              "name": "bushing-0-0",
+              "angle_deg": 292.5,
+              "offset_um": -250,
+              "shift_um": [
+                50,
+                50
+              ],
+              "site": 5,
+              "height_um": 0.00047683712534052347,
+              "relative_um": [
+                2114.870755162726,
+                905.2974713359763
+              ]
+            },
+            "range_um": [
+              685,
+              881
+            ]
+          }
+        },
+        "decoded.glb": {
+          "original": {
+            "near": {
+              "distance_um": 214.74569949376473,
+              "name": "bushing-3-4",
+              "angle_deg": 270,
+              "offset_um": 250,
+              "shift_um": [
+                50,
+                -50
+              ],
+              "site": 2,
+              "height_um": 480.9722610519524,
+              "relative_um": [
+                -1185.0,
+                -50.00000000000182
+              ]
+            },
+            "far": {
+              "distance_um": 1364.8981703999239,
+              "name": "bushing-1-4",
+              "angle_deg": 0,
+              "offset_um": -750,
+              "shift_um": [
+                50,
+                50
+              ],
+              "site": 3,
+              "height_um": -490.61671391370504,
+              "relative_um": [
+                1050.0000000000018,
+                -1185.0
+              ]
+            },
+            "range_um": [
+              214,
+              1365
+            ]
+          },
+          "additional": {
+            "near": {
+              "distance_um": 273.6485082890846,
+              "name": "bushing-3-5",
+              "angle_deg": 292.5,
+              "offset_um": -250,
+              "shift_um": [
+                50,
+                50
+              ],
+              "site": 3,
+              "height_um": 415.0383795316861,
+              "relative_um": [
+                -1170.2475565419918,
+                -1537.8352876647205
+              ]
+            },
+            "far": {
+              "distance_um": 1335.8515480383458,
+              "name": "bushing-0-5",
+              "angle_deg": 270,
+              "offset_um": 250,
+              "shift_um": [
+                -45,
+                40
+              ],
+              "site": 7,
+              "height_um": -458.49894393547066,
+              "relative_um": [
+                1689.9999999999998,
+                -960.0000000000018
+              ]
+            },
+            "range_um": [
+              273,
+              1336
+            ]
+          }
+        }
+      }
+    },
+    {
+      "tilt_deg": 1,
+      "standoff_um": 832,
+      "results": {
+        "workcell.glb": {
+          "original": {
+            "near": {
+              "distance_um": 712.2235930279058,
+              "name": "bushing-0-2",
+              "angle_deg": 292.5,
+              "offset_um": -250,
+              "shift_um": [
+                50,
+                50
+              ],
+              "site": 5,
+              "height_um": 0.00047683712534052347,
+              "relative_um": [
+                2114.870755162726,
+                905.2974713359763
+              ]
+            },
+            "far": {
+              "distance_um": 951.7754532978435,
+              "name": "bushing-0-2",
+              "angle_deg": 292.5,
+              "offset_um": -250,
+              "shift_um": [
+                50,
+                50
+              ],
+              "site": 5,
+              "height_um": 0.00047683712534052347,
+              "relative_um": [
+                2114.870755162726,
+                905.2974713359763
+              ]
+            },
+            "range_um": [
+              712,
+              952
+            ]
+          },
+          "additional": {
+            "near": {
+              "distance_um": 712.2235930279058,
+              "name": "bushing-0-0",
+              "angle_deg": 292.5,
+              "offset_um": -250,
+              "shift_um": [
+                50,
+                50
+              ],
+              "site": 5,
+              "height_um": 0.00047683712534052347,
+              "relative_um": [
+                2114.870755162726,
+                905.2974713359763
+              ]
+            },
+            "far": {
+              "distance_um": 951.7754532978435,
+              "name": "bushing-0-0",
+              "angle_deg": 292.5,
+              "offset_um": -250,
+              "shift_um": [
+                50,
+                50
+              ],
+              "site": 5,
+              "height_um": 0.00047683712534052347,
+              "relative_um": [
+                2114.870755162726,
+                905.2974713359763
+              ]
+            },
+            "range_um": [
+              712,
+              952
+            ]
+          }
+        },
+        "decoded.glb": {
+          "original": {
+            "near": {
+              "distance_um": 251.46178914043662,
+              "name": "bushing-3-4",
+              "angle_deg": 270,
+              "offset_um": 250,
+              "shift_um": [
+                50,
+                -50
+              ],
+              "site": 2,
+              "height_um": 480.9722610519524,
+              "relative_um": [
+                -1185.0,
+                -50.00000000000182
+              ]
+            },
+            "far": {
+              "distance_um": 1430.1821070085612,
+              "name": "bushing-1-4",
+              "angle_deg": 0,
+              "offset_um": -750,
+              "shift_um": [
+                50,
+                50
+              ],
+              "site": 3,
+              "height_um": -490.61671391370504,
+              "relative_um": [
+                1050.0000000000018,
+                -1185.0
+              ]
+            },
+            "range_um": [
+              251,
+              1431
+            ]
+          },
+          "additional": {
+            "near": {
+              "distance_um": 303.33245418125523,
+              "name": "bushing-3-5",
+              "angle_deg": 292.5,
+              "offset_um": -250,
+              "shift_um": [
+                50,
+                50
+              ],
+              "site": 3,
+              "height_um": 415.0383795316861,
+              "relative_um": [
+                -1170.2475565419918,
+                -1537.8352876647205
+              ]
+            },
+            "far": {
+              "distance_um": 1404.2071000855483,
+              "name": "bushing-0-5",
+              "angle_deg": 270,
+              "offset_um": 250,
+              "shift_um": [
+                -45,
+                40
+              ],
+              "site": 7,
+              "height_um": -458.49894393547066,
+              "relative_um": [
+                1689.9999999999998,
+                -960.0000000000018
+              ]
+            },
+            "range_um": [
+              303,
+              1405
+            ]
+          }
+        }
+      }
+    },
+    {
+      "tilt_deg": 2,
+      "standoff_um": 931,
+      "results": {
+        "workcell.glb": {
+          "original": {
+            "near": {
+              "distance_um": 766.4203699799988,
+              "name": "bushing-0-2",
+              "angle_deg": 292.5,
+              "offset_um": -250,
+              "shift_um": [
+                50,
+                50
+              ],
+              "site": 5,
+              "height_um": 0.00047683712534052347,
+              "relative_um": [
+                2114.870755162726,
+                905.2974713359763
+              ]
+            },
+            "far": {
+              "distance_um": 1095.5786763457504,
+              "name": "bushing-0-2",
+              "angle_deg": 292.5,
+              "offset_um": -250,
+              "shift_um": [
+                50,
+                50
+              ],
+              "site": 5,
+              "height_um": 0.00047683712534052347,
+              "relative_um": [
+                2114.870755162726,
+                905.2974713359763
+              ]
+            },
+            "range_um": [
+              766,
+              1096
+            ]
+          },
+          "additional": {
+            "near": {
+              "distance_um": 766.4203699799988,
+              "name": "bushing-0-0",
+              "angle_deg": 292.5,
+              "offset_um": -250,
+              "shift_um": [
+                50,
+                50
+              ],
+              "site": 5,
+              "height_um": 0.00047683712534052347,
+              "relative_um": [
+                2114.870755162726,
+                905.2974713359763
+              ]
+            },
+            "far": {
+              "distance_um": 1095.5786763457504,
+              "name": "bushing-0-0",
+              "angle_deg": 292.5,
+              "offset_um": -250,
+              "shift_um": [
+                50,
+                50
+              ],
+              "site": 5,
+              "height_um": 0.00047683712534052347,
+              "relative_um": [
+                2114.870755162726,
+                905.2974713359763
+              ]
+            },
+            "range_um": [
+              766,
+              1096
+            ]
+          }
+        },
+        "decoded.glb": {
+          "original": {
+            "near": {
+              "distance_um": 325.88086529817525,
+              "name": "bushing-3-4",
+              "angle_deg": 270,
+              "offset_um": 250,
+              "shift_um": [
+                50,
+                -50
+              ],
+              "site": 2,
+              "height_um": 480.9722610519524,
+              "relative_um": [
+                -1185.0,
+                -50.00000000000182
+              ]
+            },
+            "far": {
+              "distance_um": 1561.7673501531171,
+              "name": "bushing-1-4",
+              "angle_deg": 0,
+              "offset_um": -750,
+              "shift_um": [
+                50,
+                50
+              ],
+              "site": 3,
+              "height_um": -490.61671391370504,
+              "relative_um": [
+                1050.0000000000018,
+                -1185.0
+              ]
+            },
+            "range_um": [
+              325,
+              1562
+            ]
+          },
+          "additional": {
+            "near": {
+              "distance_um": 363.6439450835428,
+              "name": "bushing-3-5",
+              "angle_deg": 292.5,
+              "offset_um": -250,
+              "shift_um": [
+                50,
+                30
+              ],
+              "site": 3,
+              "height_um": 414.52453557030157,
+              "relative_um": [
+                -1170.2475565419918,
+                -1557.8352876647205
+              ]
+            },
+            "far": {
+              "distance_um": 1541.9388505715253,
+              "name": "bushing-0-5",
+              "angle_deg": 270,
+              "offset_um": 250,
+              "shift_um": [
+                -45,
+                40
+              ],
+              "site": 7,
+              "height_um": -458.49894393547066,
+              "relative_um": [
+                1689.9999999999998,
+                -960.0000000000018
+              ]
+            },
+            "range_um": [
+              363,
+              1542
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

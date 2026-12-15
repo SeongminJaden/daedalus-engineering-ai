@@ -13827,3 +13827,22 @@ range at the raised height. The public guide was checked on 2026-12-15.
 Sign-in still blocks verification of the last confirmed 13 pending
 reports and 43 credits. No upload or new report. Review replies
 before any service retest.
+
+### Mass and inertia at nine bore sizes
+
+Under 105 N transverse load the lightest qualifying grid point had
+19.765 mm OD and 15.700 mm bore. It saved 61.567 g relative to the
+18.193 × 11.700 mm design, while increasing maximum shaft inertia
+by 2.26%. At 1070 N/s both grip commands passed. Minimum timing
+margin beyond the reserve fell from 1.370 to 1.317 ms. The larger
+diameter requires a separate fit check at bearings and couplings.
+These are calculated properties of idealized annular sections.
+
+Run `python -m scripts.check_transfer_holding --lightweight` for
+the [mass and inertia trade-off](offset-grip-transfer-lightweight.json).
+
+The offline WEB job 400 [raised head range](pai-2-compression.md#vertical-ranging-at-the-raised-head)
+used fixed vertical rays. Check tilted ray directions next. The
+public guide was checked on 2026-12-15. Sign-in still blocks
+verification of the last confirmed 13 pending reports and 43 credits.
+No upload or new report. Review replies before any service retest.

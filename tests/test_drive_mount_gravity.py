@@ -3001,3 +3001,24 @@ def test_transfer_overload_resizes_section_and_replays_its_inertia():
             assert cmd["worst_corner"]["od_m"] == .018213 and cmd["worst_corner"]["id_m"] == .0116
     old = json.loads((data/"offset-grip-transfer-command-window.json").read_text())
     assert old["cases"][0]["feasible_commands_n"] == [285]
+
+
+def test_lightweight_transfer_frontier_has_analytic_mass_and_worst_inertia():
+    import json
+    import math
+    from pathlib import Path
+    from scripts.check_transfer_holding import lightweight_study
+
+    data = Path(__file__).resolve().parents[1]/"docs/physical_ai"
+    report = lightweight_study(data)
+    assert report == json.loads((data/"offset-grip-transfer-lightweight.json").read_text())
+    assert report["minimum_mass_bore_um"] == 15700 and report["minimum_inertia_bore_um"] == 11700
+    rows = report["rows"]
+    for r in rows:
+        d,b = r["minimum_structural_od_um"]/1e6,r["bore_um"]/1e6
+        assert r["nominal_mass_kg"] == pytest.approx(7850*.2*math.pi*(d*d-b*b)/4)
+        assert r["worst_shaft_inertia_kg_m2"] == pytest.approx(7850*.2*math.pi*((d+.00002)**4-(b-.0001)**4)/32)
+        assert r["previous_od_fails"] and r["feasible_commands_n"] == [285,300]
+    assert all(a["nominal_mass_kg"]>b["nominal_mass_kg"] and a["worst_shaft_inertia_kg_m2"]<b["worst_shaft_inertia_kg_m2"]
+               for a,b in zip(rows,rows[1:]))
+    assert report["pareto_bores_um"] == [r["bore_um"] for r in rows]

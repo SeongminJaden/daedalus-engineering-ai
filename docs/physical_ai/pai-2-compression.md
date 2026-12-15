@@ -4883,6 +4883,36 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Vertical ranging at the raised head
+
+We replayed the [three sufficient lifts](#tilt-of-the-inspection-head)
+at all 36 bushing positions. The four routes use eight distinct
+combinations of direction and field offset. For each combination
+we kept the 80 µm spots fully contained in the projected 4.5 mm
+square throughout ±5° roll variation and ±200 µm field translation
+per axis. The test uses 441 registration shifts per direction.
+
+| Tilt limit | Lift | Source range | Export range |
+| ---: | ---: | ---: | ---: |
+| 0.5° | 533 µm | 685–881 µm | 214–1365 µm |
+| 1° | 582 µm | 712–952 µm | 251–1431 µm |
+| 2° | 681 µm | 766–1096 µm | 325–1562 µm |
+
+For a spot at horizontal distance r from the underside pivot, the
+plane height varies by at most r tan θ. We maximized r over the
+lateral error box, then added ±50 µm vertical error and ±25 µm
+measurement error. The range uses mean surface heights and rounds
+outward to whole micrometres. At 2° the closest export reading came
+from bushing-3-4 and the farthest from bushing-1-4. The additional
+23 bushings fit within 363–1542 µm.
+
+Run `python -m scripts.check_tilt_range` for the [extrema and spot
+coordinates](workcell-web-400-tilt-range.json). The 2.5 µm integration
+step reproduced the rounded ranges at 5 µm. This geometric model
+keeps world-vertical sampling rays and a fixed projected field.
+A lens that tilts with the housing can change ray direction, focus
+and spot size. Its usable range requires optical calibration.
+
 ### Tilt of the inspection head
 
 We rotated the 8 mm square underside about its center around any

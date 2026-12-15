@@ -1164,3 +1164,28 @@ def test_tilt_bounds_cover_rotated_square_and_replay_vertex():
         assert abs(gap-case["witness_gap_at_483_um"])<1e-8
         assert gap<100 and case["witness_minimum_lift_um"]<=case["common_sufficient_lift_um"]
     assert report["cases"][-1]["witness_gap_at_483_um"]<0
+
+
+def test_tilt_range_replays_extrema_and_field_masks():
+    import json
+    from itertools import product
+    from scripts.check_tilt_range import range_bounds
+    from scripts.check_fifth_field import field_widths
+
+    report = json.loads(REFERENCE.with_name("workcell-web-400-tilt-range.json").read_text())
+    assert report["stops"]==8
+    for case in report["cases"]:
+        for groups in case["results"].values():
+            for group in groups.values():
+                for label,sign in (("near",-1),("far",1)):
+                    p = group[label]
+                    xy = np.array(p["relative_um"])
+                    radius = max(np.linalg.norm(xy+d) for d in product((-200,200),repeat=2))
+                    expected = case["standoff_um"]-p["height_um"]+sign*(75+radius*np.tan(np.deg2rad(case["tilt_deg"])))
+                    assert np.isclose(expected,p["distance_um"])
+                    x,z = p["shift_um"]
+                    widths = field_widths((xy-[x,z])[None,:],(p["angle_deg"]+45)%90,5,200)
+                    assert widths[(x+50)//5*21+(z+50)//5,0]<=4500
+    assert report["cases"][-1]["results"]["decoded.glb"]["original"]["range_um"]==[325,1562]
+    low,high = range_bounds(10,np.array([300,400]),900,45,0,0)
+    np.testing.assert_allclose([low,high],[390,1390])

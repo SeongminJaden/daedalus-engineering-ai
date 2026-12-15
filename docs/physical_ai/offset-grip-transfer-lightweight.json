@@ -1,0 +1,157 @@
+{
+  "center_load_n": 105,
+  "nominal_od_grid_um": [
+    18012,
+    20500,
+    1
+  ],
+  "nominal_bores_um": [
+    11700,
+    12200,
+    12700,
+    13200,
+    13700,
+    14200,
+    14700,
+    15200,
+    15700
+  ],
+  "outer_tolerance_um": 20,
+  "inner_tolerance_um": 100,
+  "nominal_rate_n_s": 1070,
+  "period_us": 1000,
+  "jitter_us": 50,
+  "maximum_skips": 1,
+  "rows": [
+    {
+      "bore_um": 11700,
+      "minimum_structural_od_um": 18193,
+      "previous_od_fails": true,
+      "nominal_mass_kg": 0.23933402177936958,
+      "worst_shaft_inertia_kg_m2": 1.4169168377124644e-05,
+      "worst_reserved_margin_s": 0.0013700156202708354,
+      "feasible_commands_n": [
+        285,
+        300
+      ],
+      "status": "qualified"
+    },
+    {
+      "bore_um": 12200,
+      "minimum_structural_od_um": 18337,
+      "previous_od_fails": true,
+      "nominal_mass_kg": 0.23108514383379436,
+      "worst_shaft_inertia_kg_m2": 1.4198746053613017e-05,
+      "worst_reserved_margin_s": 0.001365150870848429,
+      "feasible_commands_n": [
+        285,
+        300
+      ],
+      "status": "qualified"
+    },
+    {
+      "bore_um": 12700,
+      "minimum_structural_od_um": 18496,
+      "previous_od_fails": true,
+      "nominal_mass_kg": 0.2229547976999463,
+      "worst_shaft_inertia_kg_m2": 1.4232164539573139e-05,
+      "worst_reserved_margin_s": 0.0013596544093418246,
+      "feasible_commands_n": [
+        285,
+        300
+      ],
+      "status": "qualified"
+    },
+    {
+      "bore_um": 13200,
+      "minimum_structural_od_um": 18669,
+      "previous_od_fails": true,
+      "nominal_mass_kg": 0.21491458689096676,
+      "worst_shaft_inertia_kg_m2": 1.426446462538532e-05,
+      "worst_reserved_margin_s": 0.0013543418952280935,
+      "feasible_commands_n": [
+        285,
+        300
+      ],
+      "status": "qualified"
+    },
+    {
+      "bore_um": 13700,
+      "minimum_structural_od_um": 18858,
+      "previous_od_fails": true,
+      "nominal_mass_kg": 0.20707543884433882,
+      "worst_shaft_inertia_kg_m2": 1.4303009708515603e-05,
+      "worst_reserved_margin_s": 0.00134800224339726,
+      "feasible_commands_n": [
+        285,
+        300
+      ],
+      "status": "qualified"
+    },
+    {
+      "bore_um": 14200,
+      "minimum_structural_od_um": 19062,
+      "previous_od_fails": true,
+      "nominal_mass_kg": 0.19941271548615924,
+      "worst_shaft_inertia_kg_m2": 1.434373735840129e-05,
+      "worst_reserved_margin_s": 0.001341303616771426,
+      "feasible_commands_n": [
+        285,
+        300
+      ],
+      "status": "qualified"
+    },
+    {
+      "bore_um": 14700,
+      "minimum_structural_od_um": 19282,
+      "previous_od_fails": true,
+      "nominal_mass_kg": 0.1919966071512866,
+      "worst_shaft_inertia_kg_m2": 1.4391394765763017e-05,
+      "worst_reserved_margin_s": 0.00133346522740274,
+      "feasible_commands_n": [
+        285,
+        300
+      ],
+      "status": "qualified"
+    },
+    {
+      "bore_um": 15200,
+      "minimum_structural_od_um": 19516,
+      "previous_od_fails": true,
+      "nominal_mass_kg": 0.1847568926779842,
+      "worst_shaft_inertia_kg_m2": 1.443810811621477e-05,
+      "worst_reserved_margin_s": 0.001325782110552008,
+      "feasible_commands_n": [
+        285,
+        300
+      ],
+      "status": "qualified"
+    },
+    {
+      "bore_um": 15700,
+      "minimum_structural_od_um": 19765,
+      "previous_od_fails": true,
+      "nominal_mass_kg": 0.17776655161702457,
+      "worst_shaft_inertia_kg_m2": 1.4489566283214361e-05,
+      "worst_reserved_margin_s": 0.0013173185962428431,
+      "feasible_commands_n": [
+        285,
+        300
+      ],
+      "status": "qualified"
+    }
+  ],
+  "pareto_bores_um": [
+    11700,
+    12200,
+    12700,
+    13200,
+    13700,
+    14200,
+    14700,
+    15200,
+    15700
+  ],
+  "minimum_mass_bore_um": 15700,
+  "minimum_inertia_bore_um": 11700
+}
