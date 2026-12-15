@@ -2420,3 +2420,27 @@ def test_component_inertia_reflection_matches_energy_and_scalar_inverse():
     scalar = _screw_free_approach(drive,4)
     assert scalar["minimum_time_s"]==derived["minimum_time_s"]
     assert _ready_command_selection(grid,drive,scalar)==report
+
+
+def test_uniform_screw_shaft_properties_and_explicit_inertia_replay():
+    from projects.manipulator.drive_mount_gravity import _shaft_mass_properties,_screw_free_approach
+    shaft = dict(outer_diameter_m=.02,inner_diameter_m=.01,length_m=.3,density_kg_m3=7850)
+    p = _shaft_mass_properties(shaft)
+    def solid(radius):
+        mass = math.pi*radius**2*.3*7850
+        return mass,mass*radius**2/2
+    a,b = solid(.01),solid(.005)
+    assert p["mass_kg"]==pytest.approx(a[0]-b[0])
+    assert p["axial_inertia_kg_m2"]==pytest.approx(a[1]-b[1])
+    assert _shaft_mass_properties(dict(shaft,inner_diameter_m=0))["axial_inertia_kg_m2"]==pytest.approx(a[1])
+    parts = dict(screw_shaft=shaft,moving_mass_per_jaw_kg=.2,motor_rotor_inertia_kg_m2=.00007)
+    drive = dict(lead_per_jaw_m_per_rev=.002,motor_to_screw_ratio=4,free_approach=dict(gap_reduction_m=.024,
+        time_budget_s=1.1,motor_max_speed_rad_s=200,motor_max_acceleration_rad_s2=800,
+        motor_dynamics=dict(inertia_components=parts,drag_torque_nm=.02,available_dynamic_torque_nm=.09)))
+    derived = _screw_free_approach(drive)
+    parts["screw_inertia_kg_m2"] = p["axial_inertia_kg_m2"]
+    with pytest.raises(ValueError): _screw_free_approach(drive)
+    del parts["screw_shaft"]
+    assert derived["minimum_time_s"]==_screw_free_approach(drive)["minimum_time_s"]
+    for bad in (dict(inner_diameter_m=.02),dict(inner_diameter_m=-.01),dict(length_m=0),dict(density_kg_m3=True)):
+        with pytest.raises(ValueError): _shaft_mass_properties(dict(shaft,**bad))

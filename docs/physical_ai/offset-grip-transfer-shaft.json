@@ -1,0 +1,832 @@
+[
+  {
+    "inputs": {
+      "jaw_normal_tool": [
+        0,
+        1,
+        0
+      ],
+      "friction_coefficient": 0.4,
+      "preload_per_jaw_n": 300.0,
+      "contact_spacing_m": 0.08,
+      "contact_midpoint_tool_m": [
+        -0.09949999999999999,
+        0.03555,
+        -0.00059
+      ],
+      "soft_finger_pad_radius_m": 0.017,
+      "max_mean_pad_pressure_pa": 500000.0,
+      "preload_tolerance_n": 10.0,
+      "preload_step_n": 15,
+      "max_jaw_force_n": 420,
+      "opposed_screw_drive": {
+        "lead_per_jaw_m_per_rev": 0.002,
+        "motor_to_screw_ratio": 4,
+        "closing_efficiency": 0.5,
+        "motor_torque_limit_nm": 0.11,
+        "free_approach": {
+          "gap_reduction_m": 0.024,
+          "time_budget_s": 1.05,
+          "motor_max_speed_rad_s": 200,
+          "motor_max_acceleration_rad_s2": 800,
+          "force_buildup": {
+            "mean_preload_ramp_n_s": 1000,
+            "settling_allowance_s": 0.05,
+            "ready_deadline_s": 1.354,
+            "controller_delay_s": 0.002,
+            "ramp_rate_shortfall_fraction": 0.01
+          },
+          "motor_dynamics": {
+            "drag_torque_nm": 0.02,
+            "available_dynamic_torque_nm": 0.096,
+            "inertia_components": {
+              "motor_rotor_inertia_kg_m2": 9.8e-05,
+              "moving_mass_per_jaw_kg": 0.5,
+              "screw_shaft": {
+                "outer_diameter_m": 0.018,
+                "inner_diameter_m": 0.0,
+                "length_m": 0.2,
+                "density_kg_m3": 7850
+              }
+            }
+          }
+        }
+      }
+    },
+    "dynamics": {
+      "inputs": {
+        "drag_torque_nm": 0.02,
+        "available_dynamic_torque_nm": 0.096,
+        "inertia_components": {
+          "motor_rotor_inertia_kg_m2": 9.8e-05,
+          "moving_mass_per_jaw_kg": 0.5,
+          "screw_shaft": {
+            "outer_diameter_m": 0.018,
+            "inner_diameter_m": 0.0,
+            "length_m": 0.2,
+            "density_kg_m3": 7850
+          }
+        }
+      },
+      "requested_acceleration_rad_s2": 800,
+      "effective_acceleration_rad_s2": 767.5402516967008,
+      "required_torque_at_requested_acceleration_nm": 0.09921408664314006,
+      "requested_acceleration_passes": false,
+      "equivalent_inertia_kg_m2": 9.901760830392509e-05,
+      "screw_shaft": {
+        "inputs": {
+          "outer_diameter_m": 0.018,
+          "inner_diameter_m": 0.0,
+          "length_m": 0.2,
+          "density_kg_m3": 7850
+        },
+        "mass_kg": 0.39951633775701395,
+        "axial_inertia_kg_m2": 1.6180411679159066e-05
+      },
+      "inertia_breakdown_kg_m2": {
+        "motor_rotor": 9.8e-05,
+        "reflected_screw": 1.0112757299474416e-06,
+        "reflected_jaw_pair": 6.332573977646112e-09
+      }
+    },
+    "approach_s": 1.0145548902929322,
+    "status": "no_ready_command",
+    "nominal_torque": {
+      "mechanically_preferred": {
+        "index": 20,
+        "command_n": 300.0,
+        "minimum_dynamic_motor_torque_nm": 0.0992084586798684,
+        "status": "feasible",
+        "current_rating_passes": false,
+        "governing_budgets": [
+          "ready"
+        ],
+        "required_acceleration_rad_s2": 799.9431619954463,
+        "inertia_capacity": {
+          "status": "feasible",
+          "maximum_equivalent_inertia_kg_m2": 9.500674999261088e-05,
+          "headroom_kg_m2": -4.010858311314204e-06,
+          "specified_inertia_passes": false
+        }
+      },
+      "weakest_mechanical": {
+        "index": 19,
+        "command_n": 285.0,
+        "minimum_dynamic_motor_torque_nm": 0.09472526153063682,
+        "status": "feasible",
+        "current_rating_passes": true,
+        "governing_budgets": [
+          "ready"
+        ],
+        "required_acceleration_rad_s2": 754.6663953069313,
+        "inertia_capacity": {
+          "status": "feasible",
+          "maximum_equivalent_inertia_kg_m2": 0.0001007067499926109,
+          "headroom_kg_m2": 1.6891416886858122e-06,
+          "specified_inertia_passes": true
+        }
+      }
+    },
+    "bounded_torque": {
+      "mechanically_preferred": {
+        "index": 20,
+        "command_n": 300.0,
+        "minimum_dynamic_motor_torque_nm": null,
+        "status": "acceleration_limit",
+        "current_rating_passes": false,
+        "governing_budgets": [
+          "ready"
+        ],
+        "inertia_capacity": {
+          "status": "acceleration_limit",
+          "maximum_equivalent_inertia_kg_m2": null,
+          "headroom_kg_m2": null,
+          "specified_inertia_passes": false
+        }
+      },
+      "weakest_mechanical": {
+        "index": 19,
+        "command_n": 285.0,
+        "minimum_dynamic_motor_torque_nm": 0.09612669974200452,
+        "status": "feasible",
+        "current_rating_passes": false,
+        "governing_budgets": [
+          "ready"
+        ],
+        "required_acceleration_rad_s2": 768.8198194844384,
+        "inertia_capacity": {
+          "status": "feasible",
+          "maximum_equivalent_inertia_kg_m2": 9.885281059867149e-05,
+          "headroom_kg_m2": -1.6479770525359841e-07,
+          "specified_inertia_passes": false
+        }
+      }
+    },
+    "command_n": null,
+    "ready_s": null
+  },
+  {
+    "inputs": {
+      "jaw_normal_tool": [
+        0,
+        1,
+        0
+      ],
+      "friction_coefficient": 0.4,
+      "preload_per_jaw_n": 300.0,
+      "contact_spacing_m": 0.08,
+      "contact_midpoint_tool_m": [
+        -0.09949999999999999,
+        0.03555,
+        -0.00059
+      ],
+      "soft_finger_pad_radius_m": 0.017,
+      "max_mean_pad_pressure_pa": 500000.0,
+      "preload_tolerance_n": 10.0,
+      "preload_step_n": 15,
+      "max_jaw_force_n": 420,
+      "opposed_screw_drive": {
+        "lead_per_jaw_m_per_rev": 0.002,
+        "motor_to_screw_ratio": 4,
+        "closing_efficiency": 0.5,
+        "motor_torque_limit_nm": 0.11,
+        "free_approach": {
+          "gap_reduction_m": 0.024,
+          "time_budget_s": 1.05,
+          "motor_max_speed_rad_s": 200,
+          "motor_max_acceleration_rad_s2": 800,
+          "force_buildup": {
+            "mean_preload_ramp_n_s": 1000,
+            "settling_allowance_s": 0.05,
+            "ready_deadline_s": 1.354,
+            "controller_delay_s": 0.002,
+            "ramp_rate_shortfall_fraction": 0.01
+          },
+          "motor_dynamics": {
+            "drag_torque_nm": 0.02,
+            "available_dynamic_torque_nm": 0.096,
+            "inertia_components": {
+              "motor_rotor_inertia_kg_m2": 9.8e-05,
+              "moving_mass_per_jaw_kg": 0.5,
+              "screw_shaft": {
+                "outer_diameter_m": 0.018,
+                "inner_diameter_m": 0.008,
+                "length_m": 0.2,
+                "density_kg_m3": 7850
+              }
+            }
+          }
+        }
+      }
+    },
+    "dynamics": {
+      "inputs": {
+        "drag_torque_nm": 0.02,
+        "available_dynamic_torque_nm": 0.096,
+        "inertia_components": {
+          "motor_rotor_inertia_kg_m2": 9.8e-05,
+          "moving_mass_per_jaw_kg": 0.5,
+          "screw_shaft": {
+            "outer_diameter_m": 0.018,
+            "inner_diameter_m": 0.008,
+            "length_m": 0.2,
+            "density_kg_m3": 7850
+          }
+        }
+      },
+      "requested_acceleration_rad_s2": 800,
+      "effective_acceleration_rad_s2": 767.8462375446917,
+      "required_torque_at_requested_acceleration_nm": 0.09918251992015681,
+      "requested_acceleration_passes": false,
+      "equivalent_inertia_kg_m2": 9.8978149900196e-05,
+      "screw_shaft": {
+        "inputs": {
+          "outer_diameter_m": 0.018,
+          "inner_diameter_m": 0.008,
+          "length_m": 0.2,
+          "density_kg_m3": 7850
+        },
+        "mass_kg": 0.32059953029883836,
+        "axial_inertia_kg_m2": 1.554907721949366e-05
+      },
+      "inertia_breakdown_kg_m2": {
+        "motor_rotor": 9.8e-05,
+        "reflected_screw": 9.718173262183538e-07,
+        "reflected_jaw_pair": 6.332573977646112e-09
+      }
+    },
+    "approach_s": 1.014451052388382,
+    "status": "no_ready_command",
+    "nominal_torque": {
+      "mechanically_preferred": {
+        "index": 20,
+        "command_n": 300.0,
+        "minimum_dynamic_motor_torque_nm": 0.09917689419962207,
+        "status": "feasible",
+        "current_rating_passes": false,
+        "governing_budgets": [
+          "ready"
+        ],
+        "required_acceleration_rad_s2": 799.9431619954463,
+        "inertia_capacity": {
+          "status": "feasible",
+          "maximum_equivalent_inertia_kg_m2": 9.500674999261088e-05,
+          "headroom_kg_m2": -3.9713999075851214e-06,
+          "specified_inertia_passes": false
+        }
+      },
+      "weakest_mechanical": {
+        "index": 19,
+        "command_n": 285.0,
+        "minimum_dynamic_motor_torque_nm": 0.09469548359933003,
+        "status": "feasible",
+        "current_rating_passes": true,
+        "governing_budgets": [
+          "ready"
+        ],
+        "required_acceleration_rad_s2": 754.6663953069313,
+        "inertia_capacity": {
+          "status": "feasible",
+          "maximum_equivalent_inertia_kg_m2": 0.0001007067499926109,
+          "headroom_kg_m2": 1.7286000924148951e-06,
+          "specified_inertia_passes": true
+        }
+      }
+    },
+    "bounded_torque": {
+      "mechanically_preferred": {
+        "index": 20,
+        "command_n": 300.0,
+        "minimum_dynamic_motor_torque_nm": null,
+        "status": "acceleration_limit",
+        "current_rating_passes": false,
+        "governing_budgets": [
+          "ready"
+        ],
+        "inertia_capacity": {
+          "status": "acceleration_limit",
+          "maximum_equivalent_inertia_kg_m2": null,
+          "headroom_kg_m2": null,
+          "specified_inertia_passes": false
+        }
+      },
+      "weakest_mechanical": {
+        "index": 19,
+        "command_n": 285.0,
+        "minimum_dynamic_motor_torque_nm": 0.09609636333917239,
+        "status": "feasible",
+        "current_rating_passes": false,
+        "governing_budgets": [
+          "ready"
+        ],
+        "required_acceleration_rad_s2": 768.8198194844384,
+        "inertia_capacity": {
+          "status": "feasible",
+          "maximum_equivalent_inertia_kg_m2": 9.885281059867149e-05,
+          "headroom_kg_m2": -1.2533930152451545e-07,
+          "specified_inertia_passes": false
+        }
+      }
+    },
+    "command_n": null,
+    "ready_s": null
+  },
+  {
+    "inputs": {
+      "jaw_normal_tool": [
+        0,
+        1,
+        0
+      ],
+      "friction_coefficient": 0.4,
+      "preload_per_jaw_n": 300.0,
+      "contact_spacing_m": 0.08,
+      "contact_midpoint_tool_m": [
+        -0.09949999999999999,
+        0.03555,
+        -0.00059
+      ],
+      "soft_finger_pad_radius_m": 0.017,
+      "max_mean_pad_pressure_pa": 500000.0,
+      "preload_tolerance_n": 10.0,
+      "preload_step_n": 15,
+      "max_jaw_force_n": 420,
+      "opposed_screw_drive": {
+        "lead_per_jaw_m_per_rev": 0.002,
+        "motor_to_screw_ratio": 4,
+        "closing_efficiency": 0.5,
+        "motor_torque_limit_nm": 0.11,
+        "free_approach": {
+          "gap_reduction_m": 0.024,
+          "time_budget_s": 1.05,
+          "motor_max_speed_rad_s": 200,
+          "motor_max_acceleration_rad_s2": 800,
+          "force_buildup": {
+            "mean_preload_ramp_n_s": 1000,
+            "settling_allowance_s": 0.05,
+            "ready_deadline_s": 1.354,
+            "controller_delay_s": 0.002,
+            "ramp_rate_shortfall_fraction": 0.01
+          },
+          "motor_dynamics": {
+            "drag_torque_nm": 0.02,
+            "available_dynamic_torque_nm": 0.096,
+            "inertia_components": {
+              "motor_rotor_inertia_kg_m2": 9.8e-05,
+              "moving_mass_per_jaw_kg": 0.5,
+              "screw_shaft": {
+                "outer_diameter_m": 0.018,
+                "inner_diameter_m": 0.011,
+                "length_m": 0.2,
+                "density_kg_m3": 7850
+              }
+            }
+          }
+        }
+      }
+    },
+    "dynamics": {
+      "inputs": {
+        "drag_torque_nm": 0.02,
+        "available_dynamic_torque_nm": 0.096,
+        "inertia_components": {
+          "motor_rotor_inertia_kg_m2": 9.8e-05,
+          "moving_mass_per_jaw_kg": 0.5,
+          "screw_shaft": {
+            "outer_diameter_m": 0.018,
+            "inner_diameter_m": 0.011,
+            "length_m": 0.2,
+            "density_kg_m3": 7850
+          }
+        }
+      },
+      "requested_acceleration_rad_s2": 800,
+      "effective_acceleration_rad_s2": 768.6351104412397,
+      "required_torque_at_requested_acceleration_nm": 0.09910125256325773,
+      "requested_acceleration_passes": false,
+      "equivalent_inertia_kg_m2": 9.887656570407216e-05,
+      "screw_shaft": {
+        "inputs": {
+          "outer_diameter_m": 0.018,
+          "inner_diameter_m": 0.011,
+          "length_m": 0.2,
+          "density_kg_m3": 7850
+        },
+        "mass_kg": 0.25031424865640073,
+        "axial_inertia_kg_m2": 1.3923730081512288e-05
+      },
+      "inertia_breakdown_kg_m2": {
+        "motor_rotor": 9.8e-05,
+        "reflected_screw": 8.70233130094518e-07,
+        "reflected_jaw_pair": 6.332573977646112e-09
+      }
+    },
+    "approach_s": 1.0141837255564772,
+    "status": "no_ready_command",
+    "nominal_torque": {
+      "mechanically_preferred": {
+        "index": 20,
+        "command_n": 300.0,
+        "minimum_dynamic_motor_torque_nm": 0.099095632616566,
+        "status": "feasible",
+        "current_rating_passes": false,
+        "governing_budgets": [
+          "ready"
+        ],
+        "required_acceleration_rad_s2": 799.9431619954463,
+        "inertia_capacity": {
+          "status": "feasible",
+          "maximum_equivalent_inertia_kg_m2": 9.500674999261088e-05,
+          "headroom_kg_m2": -3.869815711461281e-06,
+          "specified_inertia_passes": false
+        }
+      },
+      "weakest_mechanical": {
+        "index": 19,
+        "command_n": 285.0,
+        "minimum_dynamic_motor_torque_nm": 0.0946188214202211,
+        "status": "feasible",
+        "current_rating_passes": true,
+        "governing_budgets": [
+          "ready"
+        ],
+        "required_acceleration_rad_s2": 754.6663953069313,
+        "inertia_capacity": {
+          "status": "feasible",
+          "maximum_equivalent_inertia_kg_m2": 0.0001007067499926109,
+          "headroom_kg_m2": 1.8301842885387354e-06,
+          "specified_inertia_passes": true
+        }
+      }
+    },
+    "bounded_torque": {
+      "mechanically_preferred": {
+        "index": 20,
+        "command_n": 300.0,
+        "minimum_dynamic_motor_torque_nm": null,
+        "status": "acceleration_limit",
+        "current_rating_passes": false,
+        "governing_budgets": [
+          "ready"
+        ],
+        "inertia_capacity": {
+          "status": "acceleration_limit",
+          "maximum_equivalent_inertia_kg_m2": null,
+          "headroom_kg_m2": null,
+          "specified_inertia_passes": false
+        }
+      },
+      "weakest_mechanical": {
+        "index": 19,
+        "command_n": 285.0,
+        "minimum_dynamic_motor_torque_nm": 0.09601826339584599,
+        "status": "feasible",
+        "current_rating_passes": false,
+        "governing_budgets": [
+          "ready"
+        ],
+        "required_acceleration_rad_s2": 768.8198194844384,
+        "inertia_capacity": {
+          "status": "feasible",
+          "maximum_equivalent_inertia_kg_m2": 9.885281059867149e-05,
+          "headroom_kg_m2": -2.3755105400675145e-08,
+          "specified_inertia_passes": false
+        }
+      }
+    },
+    "command_n": null,
+    "ready_s": null
+  },
+  {
+    "inputs": {
+      "jaw_normal_tool": [
+        0,
+        1,
+        0
+      ],
+      "friction_coefficient": 0.4,
+      "preload_per_jaw_n": 300.0,
+      "contact_spacing_m": 0.08,
+      "contact_midpoint_tool_m": [
+        -0.09949999999999999,
+        0.03555,
+        -0.00059
+      ],
+      "soft_finger_pad_radius_m": 0.017,
+      "max_mean_pad_pressure_pa": 500000.0,
+      "preload_tolerance_n": 10.0,
+      "preload_step_n": 15,
+      "max_jaw_force_n": 420,
+      "opposed_screw_drive": {
+        "lead_per_jaw_m_per_rev": 0.002,
+        "motor_to_screw_ratio": 4,
+        "closing_efficiency": 0.5,
+        "motor_torque_limit_nm": 0.11,
+        "free_approach": {
+          "gap_reduction_m": 0.024,
+          "time_budget_s": 1.05,
+          "motor_max_speed_rad_s": 200,
+          "motor_max_acceleration_rad_s2": 800,
+          "force_buildup": {
+            "mean_preload_ramp_n_s": 1000,
+            "settling_allowance_s": 0.05,
+            "ready_deadline_s": 1.354,
+            "controller_delay_s": 0.002,
+            "ramp_rate_shortfall_fraction": 0.01
+          },
+          "motor_dynamics": {
+            "drag_torque_nm": 0.02,
+            "available_dynamic_torque_nm": 0.096,
+            "inertia_components": {
+              "motor_rotor_inertia_kg_m2": 9.8e-05,
+              "moving_mass_per_jaw_kg": 0.5,
+              "screw_shaft": {
+                "outer_diameter_m": 0.018,
+                "inner_diameter_m": 0.012,
+                "length_m": 0.2,
+                "density_kg_m3": 7850
+              }
+            }
+          }
+        }
+      }
+    },
+    "dynamics": {
+      "inputs": {
+        "drag_torque_nm": 0.02,
+        "available_dynamic_torque_nm": 0.096,
+        "inertia_components": {
+          "motor_rotor_inertia_kg_m2": 9.8e-05,
+          "moving_mass_per_jaw_kg": 0.5,
+          "screw_shaft": {
+            "outer_diameter_m": 0.018,
+            "inner_diameter_m": 0.012,
+            "length_m": 0.2,
+            "density_kg_m3": 7850
+          }
+        }
+      },
+      "requested_acceleration_rad_s2": 800,
+      "effective_acceleration_rad_s2": 769.0918178865131,
+      "required_torque_at_requested_acceleration_nm": 0.09905428010803727,
+      "requested_acceleration_passes": false,
+      "equivalent_inertia_kg_m2": 9.881785013504659e-05,
+      "screw_shaft": {
+        "inputs": {
+          "outer_diameter_m": 0.018,
+          "inner_diameter_m": 0.012,
+          "length_m": 0.2,
+          "density_kg_m3": 7850
+        },
+        "mass_kg": 0.22195352097611884,
+        "axial_inertia_kg_m2": 1.2984280977102951e-05
+      },
+      "inertia_breakdown_kg_m2": {
+        "motor_rotor": 9.8e-05,
+        "reflected_screw": 8.115175610689344e-07,
+        "reflected_jaw_pair": 6.332573977646112e-09
+      }
+    },
+    "approach_s": 1.0140292109011468,
+    "status": "feasible",
+    "nominal_torque": {
+      "mechanically_preferred": {
+        "index": 20,
+        "command_n": 300.0,
+        "minimum_dynamic_motor_torque_nm": 0.09904866349862132,
+        "status": "feasible",
+        "current_rating_passes": false,
+        "governing_budgets": [
+          "ready"
+        ],
+        "required_acceleration_rad_s2": 799.9431619954463,
+        "inertia_capacity": {
+          "status": "feasible",
+          "maximum_equivalent_inertia_kg_m2": 9.500674999261088e-05,
+          "headroom_kg_m2": -3.8111001424357067e-06,
+          "specified_inertia_passes": false
+        }
+      },
+      "weakest_mechanical": {
+        "index": 19,
+        "command_n": 285.0,
+        "minimum_dynamic_motor_torque_nm": 0.09457451075339618,
+        "status": "feasible",
+        "current_rating_passes": true,
+        "governing_budgets": [
+          "ready"
+        ],
+        "required_acceleration_rad_s2": 754.6663953069313,
+        "inertia_capacity": {
+          "status": "feasible",
+          "maximum_equivalent_inertia_kg_m2": 0.0001007067499926109,
+          "headroom_kg_m2": 1.88889985756431e-06,
+          "specified_inertia_passes": true
+        }
+      }
+    },
+    "bounded_torque": {
+      "mechanically_preferred": {
+        "index": 20,
+        "command_n": 300.0,
+        "minimum_dynamic_motor_torque_nm": null,
+        "status": "acceleration_limit",
+        "current_rating_passes": false,
+        "governing_budgets": [
+          "ready"
+        ],
+        "inertia_capacity": {
+          "status": "acceleration_limit",
+          "maximum_equivalent_inertia_kg_m2": null,
+          "headroom_kg_m2": null,
+          "specified_inertia_passes": false
+        }
+      },
+      "weakest_mechanical": {
+        "index": 19,
+        "command_n": 285.0,
+        "minimum_dynamic_motor_torque_nm": 0.09597312170266681,
+        "status": "feasible",
+        "current_rating_passes": true,
+        "governing_budgets": [
+          "ready"
+        ],
+        "required_acceleration_rad_s2": 768.8198194844384,
+        "inertia_capacity": {
+          "status": "feasible",
+          "maximum_equivalent_inertia_kg_m2": 9.885281059867149e-05,
+          "headroom_kg_m2": 3.4960463624899327e-08,
+          "specified_inertia_passes": true
+        }
+      }
+    },
+    "command_n": 285.0,
+    "ready_s": 1.3539079987799347
+  },
+  {
+    "inputs": {
+      "jaw_normal_tool": [
+        0,
+        1,
+        0
+      ],
+      "friction_coefficient": 0.4,
+      "preload_per_jaw_n": 300.0,
+      "contact_spacing_m": 0.08,
+      "contact_midpoint_tool_m": [
+        -0.09949999999999999,
+        0.03555,
+        -0.00059
+      ],
+      "soft_finger_pad_radius_m": 0.017,
+      "max_mean_pad_pressure_pa": 500000.0,
+      "preload_tolerance_n": 10.0,
+      "preload_step_n": 15,
+      "max_jaw_force_n": 420,
+      "opposed_screw_drive": {
+        "lead_per_jaw_m_per_rev": 0.002,
+        "motor_to_screw_ratio": 4,
+        "closing_efficiency": 0.5,
+        "motor_torque_limit_nm": 0.11,
+        "free_approach": {
+          "gap_reduction_m": 0.024,
+          "time_budget_s": 1.05,
+          "motor_max_speed_rad_s": 200,
+          "motor_max_acceleration_rad_s2": 800,
+          "force_buildup": {
+            "mean_preload_ramp_n_s": 1000,
+            "settling_allowance_s": 0.05,
+            "ready_deadline_s": 1.354,
+            "controller_delay_s": 0.002,
+            "ramp_rate_shortfall_fraction": 0.01
+          },
+          "motor_dynamics": {
+            "drag_torque_nm": 0.02,
+            "available_dynamic_torque_nm": 0.096,
+            "inertia_components": {
+              "motor_rotor_inertia_kg_m2": 9.8e-05,
+              "moving_mass_per_jaw_kg": 0.5,
+              "screw_shaft": {
+                "outer_diameter_m": 0.018,
+                "inner_diameter_m": 0.014,
+                "length_m": 0.2,
+                "density_kg_m3": 7850
+              }
+            }
+          }
+        }
+      }
+    },
+    "dynamics": {
+      "inputs": {
+        "drag_torque_nm": 0.02,
+        "available_dynamic_torque_nm": 0.096,
+        "inertia_components": {
+          "motor_rotor_inertia_kg_m2": 9.8e-05,
+          "moving_mass_per_jaw_kg": 0.5,
+          "screw_shaft": {
+            "outer_diameter_m": 0.018,
+            "inner_diameter_m": 0.014,
+            "length_m": 0.2,
+            "density_kg_m3": 7850
+          }
+        }
+      },
+      "requested_acceleration_rad_s2": 800,
+      "effective_acceleration_rad_s2": 770.4196824866369,
+      "required_torque_at_requested_acceleration_nm": 0.09891802530766027,
+      "requested_acceleration_passes": false,
+      "equivalent_inertia_kg_m2": 9.864753163457533e-05,
+      "screw_shaft": {
+        "inputs": {
+          "outer_diameter_m": 0.018,
+          "inner_diameter_m": 0.014,
+          "length_m": 0.2,
+          "density_kg_m3": 7850
+        },
+        "mass_kg": 0.15783361491635114,
+        "axial_inertia_kg_m2": 1.0259184969562824e-05
+      },
+      "inertia_breakdown_kg_m2": {
+        "motor_rotor": 9.8e-05,
+        "reflected_screw": 6.411990605976765e-07,
+        "reflected_jaw_pair": 6.332573977646112e-09
+      }
+    },
+    "approach_s": 1.0135810043209592,
+    "status": "feasible",
+    "nominal_torque": {
+      "mechanically_preferred": {
+        "index": 20,
+        "command_n": 300.0,
+        "minimum_dynamic_motor_torque_nm": 0.09891241837880801,
+        "status": "feasible",
+        "current_rating_passes": false,
+        "governing_budgets": [
+          "ready"
+        ],
+        "required_acceleration_rad_s2": 799.9431619954463,
+        "inertia_capacity": {
+          "status": "feasible",
+          "maximum_equivalent_inertia_kg_m2": 9.500674999261088e-05,
+          "headroom_kg_m2": -3.64078164196445e-06,
+          "specified_inertia_passes": false
+        }
+      },
+      "weakest_mechanical": {
+        "index": 19,
+        "command_n": 285.0,
+        "minimum_dynamic_motor_torque_nm": 0.09444597710459145,
+        "status": "feasible",
+        "current_rating_passes": true,
+        "governing_budgets": [
+          "ready"
+        ],
+        "required_acceleration_rad_s2": 754.6663953069313,
+        "inertia_capacity": {
+          "status": "feasible",
+          "maximum_equivalent_inertia_kg_m2": 0.0001007067499926109,
+          "headroom_kg_m2": 2.0592183580355665e-06,
+          "specified_inertia_passes": true
+        }
+      }
+    },
+    "bounded_torque": {
+      "mechanically_preferred": {
+        "index": 20,
+        "command_n": 300.0,
+        "minimum_dynamic_motor_torque_nm": null,
+        "status": "acceleration_limit",
+        "current_rating_passes": false,
+        "governing_budgets": [
+          "ready"
+        ],
+        "inertia_capacity": {
+          "status": "acceleration_limit",
+          "maximum_equivalent_inertia_kg_m2": null,
+          "headroom_kg_m2": null,
+          "specified_inertia_passes": false
+        }
+      },
+      "weakest_mechanical": {
+        "index": 19,
+        "command_n": 285.0,
+        "minimum_dynamic_motor_torque_nm": 0.09584217746387964,
+        "status": "feasible",
+        "current_rating_passes": true,
+        "governing_budgets": [
+          "ready"
+        ],
+        "required_acceleration_rad_s2": 768.8198194844384,
+        "inertia_capacity": {
+          "status": "feasible",
+          "maximum_equivalent_inertia_kg_m2": 9.885281059867149e-05,
+          "headroom_kg_m2": 2.0527896409615592e-07,
+          "specified_inertia_passes": true
+        }
+      }
+    },
+    "command_n": 285.0,
+    "ready_s": 1.353459792199747
+  }
+]

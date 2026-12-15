@@ -4883,6 +4883,30 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Expanding the center search
+
+The previous best center was at the edge of a ±5 µm search. We
+repeated the drift test on two grids with 5 µm spacing out to ±50 µm
+and 50 µm spacing out to ±500 µm. The union contains 873 offsets.
+We tested nearer centers first and retained only strict improvements.
+All four blockage cases and both continuous roll intervals had to
+retain the original 13 IDs at the 1,681 sampled translations.
+
+| Local shift in µm (X, Z) | Additional drift per axis |
+| --- | ---: |
+| (5, 5) | ±4 µm |
+| (50, 50) | ±49 µm |
+| (200, 250) | ±225 µm |
+| (500, 0) | ±227 µm |
+
+The last shift places the center at (−500, 1985) µm. This center
+clips some sites but retains enough reliable discrepancies for the
+frozen plans. At ±228 µm, bushing-1-6 loses its guarantee with 0°
+blocked over 40° through 50°. The best observed margin again lies on
+the search boundary. Larger offsets and intermediate translations
+remain unresolved. Run `python -m scripts.check_bushing_transfer --expand`
+for the [successive improvements](workcell-web-400-expanded.json).
+
 ### Centering margin at fixed field widths
 
 We rechecked the 42 passing local offsets with independent center

@@ -698,3 +698,22 @@ def test_center_margin_includes_all_four_independent_drift_corners():
     assert report["best"]==dict(dx_um=5,dz_um=5,margin_um=4)
     assert len(report["trials"])==42
     assert [p["missing"] for p in report["next_step_losses"]]==[["bushing-1-6"]]*2
+
+
+def test_expanded_center_search_preserves_nearer_tie_and_checks_next_drift(monkeypatch):
+    import json
+    from scripts import check_bushing_transfer as scan
+
+    data = REFERENCE.parent
+    raw = (data/"workcell-web-400-continuous.json").read_bytes()
+    prior = json.loads(raw)
+    baseline = set(json.loads((data/"workcell-web-400-recenter.json").read_text())["baseline"])
+    def mask(offsets,continuous,pitch,center,drift):
+        x,z = center[0]+1000,center[1]-1985
+        return drift<=min(15,25-abs(x-20)-abs(z))
+    monkeypatch.setattr(scan,"window_masks",mask)
+    monkeypatch.setattr(scan,"retained_ids",lambda rows,plan,widths,angle,width:baseline if widths else set())
+    result = scan.centering_margin([],[],baseline,prior,raw,expand=True)
+    assert result["tested"]==873
+    assert result["improvements"][-1]==dict(dx_um=10,dz_um=0,margin_um=15)
+    assert len(result["next_step_losses"])==8

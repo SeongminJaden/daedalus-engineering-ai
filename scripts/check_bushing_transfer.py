@@ -251,7 +251,7 @@ def retained_ids(rows, plan, widths, angle, width):
             retained.add(row["name"])
     return retained
 
-def centering_margin(rows, offsets, baseline, prior, raw):
+def centering_margin(rows, offsets, baseline, prior, raw, expand=False):
     source = Path("docs/physical_ai/workcell-web-400-recenter.json").read_bytes()
     control = json.loads(source)
     if control["reference_sha256"]!=hashlib.sha256(raw).hexdigest() or sorted(baseline)!=control["baseline"]:
@@ -267,6 +267,30 @@ def centering_margin(rows, offsets, baseline, prior, raw):
                     lost.append(dict(interval_deg=case["interval_deg"],blocked_deg=plan["blocked_deg"],
                                      missing=sorted(baseline-seen)))
         return lost
+    if expand:
+        # Visit nearer offsets first. A center must strictly improve the incumbent.
+        candidates = sorted({(x,z) for pitch in (5,50)
+                             for x in range(-10*pitch,11*pitch,pitch)
+                             for z in range(-10*pitch,11*pitch,pitch)},
+                            key=lambda v:(v[0]**2+v[1]**2,v))
+        records = []
+        margin = -1
+        for dx,dz in candidates:
+            if failures(dx,dz,margin+1):
+                continue
+            low,high = margin+1,5000
+            while high-low>1:
+                mid = (low+high)//2
+                if failures(dx,dz,mid):
+                    high = mid
+                else:
+                    low = mid
+            margin = low
+            records.append(dict(dx_um=dx,dz_um=dz,margin_um=margin))
+        best = records[-1]
+        return dict(sha256=prior["sha256"],reference_sha256=hashlib.sha256(raw).hexdigest(),
+                    tested=len(candidates),improvements=records,
+                    next_step_losses=failures(best["dx_um"],best["dz_um"],margin+1))
     trials = []
     for dx,dz in control["passing_offsets_um"]:
         for drift in range(11):
@@ -283,7 +307,7 @@ def centering_margin(rows, offsets, baseline, prior, raw):
                 trials=trials)
 
 
-def dense_replay(result, offsets, recenter=False, margin=False):
+def dense_replay(result, offsets, recenter=False, margin=False, expand=False):
     raw = Path("docs/physical_ai/workcell-web-400-continuous.json").read_bytes()
     prior = json.loads(raw)
     if result["sha256"]!=prior["sha256"]:
@@ -291,8 +315,8 @@ def dense_replay(result, offsets, recenter=False, margin=False):
     widths = window_masks(offsets,continuous=True,pitch=2.5)
     rows = result["rows"]
     baseline = {r["name"] for r in rows if sum(r["minimum_outliers"])>2}
-    if margin:
-        return centering_margin(rows,offsets,baseline,prior,raw)
+    if margin or expand:
+        return centering_margin(rows,offsets,baseline,prior,raw,expand)
     if recenter:
         targets = [r for r in rows if r["name"] in baseline]
         trials = []
@@ -372,8 +396,8 @@ def mirrored_visits(scenes, name, axis, offsets, step, bound, limit, masks=None,
                 opposite_totals=[paired[0]+paired[2],paired[1]+paired[3]])
 
 
-def study(root, step=5, turns=False, subsets=False, holdout=False, mirror=False, window=False, refit=False, resize=False, continuous=False, dense=False, recenter=False, margin=False):
-    dense = dense or recenter or margin
+def study(root, step=5, turns=False, subsets=False, holdout=False, mirror=False, window=False, refit=False, resize=False, continuous=False, dense=False, recenter=False, margin=False, expand=False):
+    dense = dense or recenter or margin or expand
     if dense:
         step = 2.5
     resize = resize or continuous or dense
@@ -419,7 +443,7 @@ def study(root, step=5, turns=False, subsets=False, holdout=False, mirror=False,
                for a,b in zip(rows,reference["rows"],strict=True)):
             raise ValueError("Original four-site control changed")
         if dense:
-            return dense_replay(result,offsets,recenter,margin)
+            return dense_replay(result,offsets,recenter,margin,expand)
         if continuous:
             return continuous_window(result,offsets)
         if resize:
@@ -460,6 +484,7 @@ if __name__=="__main__":
     parser.add_argument("--step",type=float,choices=(2.5,5),default=5)
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--holdout",action="store_true",help="Fit on three trays and score the fourth")
+    mode.add_argument("--expand",action="store_true",help="Search a wider grid of field centers for maximum drift tolerance")
     mode.add_argument("--margin",action="store_true",help="Bound independent centering drift at each passing offset")
     mode.add_argument("--recenter",action="store_true",help="Shift only the mirrored window on the dense registration grid")
     mode.add_argument("--dense",action="store_true",help="Replay fixed schedules on 41 by 41 registration shifts")

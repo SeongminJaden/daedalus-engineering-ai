@@ -1347,6 +1347,22 @@ def _worst_ramp_conditions(buildup):
     return rate,Fraction(buildup.get("controller_delay_s",0))
 
 
+def _shaft_mass_properties(shaft):
+    keys = {"outer_diameter_m","inner_diameter_m","length_m","density_kg_m3"}
+    if (not isinstance(shaft,dict) or shaft.keys()!=keys or
+            any(type(v) not in (int,float) or not math.isfinite(v) for v in shaft.values())
+            or not 0<=shaft["inner_diameter_m"]<shaft["outer_diameter_m"]
+            or shaft["length_m"]<=0 or shaft["density_kg_m3"]<=0):
+        raise ValueError("Screw shaft requires positive length, density, and outer diameter exceeding nonnegative inner diameter")
+    outer,inner = Fraction(shaft["outer_diameter_m"]),Fraction(shaft["inner_diameter_m"])
+    mass = Fraction(math.pi)*(outer**2-inner**2)*Fraction(shaft["length_m"])*Fraction(shaft["density_kg_m3"])/4
+    inertia = mass*(outer**2+inner**2)/8
+    value = float(inertia)
+    if Fraction(value)<inertia:
+        value = math.nextafter(value,math.inf)
+    return dict(inputs=shaft,mass_kg=float(mass),axial_inertia_kg_m2=value)
+
+
 def _screw_free_approach(drive,preload=None):
     spec = drive["free_approach"]
     keys = {"gap_reduction_m","time_budget_s","motor_max_speed_rad_s","motor_max_acceleration_rad_s2"}
@@ -1365,9 +1381,15 @@ def _screw_free_approach(drive,preload=None):
                 inputs.keys()-fields not in ({"equivalent_inertia_kg_m2"},{"inertia_components"}) or
                 any(type(inputs[k]) not in (int,float) or not math.isfinite(inputs[k]) or inputs[k]<0 for k in fields)):
             raise ValueError("Supply motor drag, available dynamic torque and exactly one motor-side inertia specification")
-        breakdown = None
+        breakdown = shaft = None
         if "inertia_components" in inputs:
             parts = inputs["inertia_components"]
+            if isinstance(parts,dict) and "screw_shaft" in parts:
+                if "screw_inertia_kg_m2" in parts:
+                    raise ValueError("Choose one screw inertia source")
+                shaft = _shaft_mass_properties(parts["screw_shaft"])
+                parts = {k:v for k,v in parts.items() if k!="screw_shaft"}
+                parts["screw_inertia_kg_m2"] = shaft["axial_inertia_kg_m2"]
             if (not isinstance(parts,dict) or parts.keys()!={"motor_rotor_inertia_kg_m2","screw_inertia_kg_m2","moving_mass_per_jaw_kg"} or
                     any(type(v) not in (int,float) or not math.isfinite(v) or v<0 for v in parts.values())):
                 raise ValueError("Supply nonnegative finite rotor inertia, screw inertia and mass per moving jaw")
@@ -1400,6 +1422,8 @@ def _screw_free_approach(drive,preload=None):
         dynamics = dict(inputs=inputs,requested_acceleration_rad_s2=accel,effective_acceleration_rad_s2=effective,
                         required_torque_at_requested_acceleration_nm=float(required),requested_acceleration_passes=available>=required)
         dynamics["equivalent_inertia_kg_m2"] = resolved
+        if shaft is not None:
+            dynamics["screw_shaft"] = shaft
         if breakdown is not None:
             dynamics["inertia_breakdown_kg_m2"] = breakdown
         accel = effective

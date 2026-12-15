@@ -9811,3 +9811,16 @@ The illustrative parts contribute 0.000070, 0.000015 and
 **8.5002533 × 10⁻⁵ kg·m²**. The arm's 24 mm gripper approach then takes
 **1.003983 s** rounded upward. The timing and sizing checks use this same
 equivalent inertia.
+
+#### Estimate screw inertia from a uniform shaft
+
+For the preceding component study, replace `screw_inertia_kg_m2` with
+`"screw_shaft":{"outer_diameter_m":0.02,"inner_diameter_m":0.01,"length_m":0.3,"density_kg_m3":7850}`
+inside `inertia_components`, then rerun the same command. A zero inner
+diameter represents solid stock. For a 20 mm OD shaft with a 10 mm bore,
+the 300 mm uniform section weighs **0.554884 kg** and has an axial inertia
+of **3.468024 × 10⁻⁵ kg·m²**. With the preceding rotor, jaws and 4:1
+reduction, the effective motor-side inertia is **7.217005 × 10⁻⁵ kg·m²**.
+The reported mass and inertia describe the cylindrical stock. Thread
+grooves, end machining, couplings and other rotating parts require
+measured or CAD-derived inertia for an as-built estimate.

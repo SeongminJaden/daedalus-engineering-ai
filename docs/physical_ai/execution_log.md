@@ -13318,3 +13318,28 @@ WEB job 400 [center drift study](pai-2-compression.md#centering-margin-at-fixed-
 identified one passing ±4 µm candidate on the tested grid. The public
 guide was checked. Sign-in remains pending. The last verified 13 pending
 reports and 43 credits could not be refreshed. No upload or new report.
+
+### Screw bore and pickup time
+
+We modeled [uniform shaft stock](../../core/assembly/README.md#estimate-screw-inertia-from-a-uniform-shaft)
+with 18 mm outer diameter, 200 mm length and assumed density 7850 kg/m³.
+The motor supplies 0.096 N·m during approach. Rotor inertia remains
+98 × 10⁻⁶ kg·m², with 0.5 kg per jaw and a 4:1 reduction.
+
+| Bore | Shaft mass | Axial inertia (10⁻⁶ kg·m²) | Result by 1.354 s |
+| ---: | ---: | ---: | --- |
+| Solid | 399.5 g | 16.180 | Miss |
+| 8 mm | 320.6 g | 15.549 | Miss |
+| 11 mm | 250.3 g | 13.924 | Miss |
+| 12 mm | 222.0 g | 12.984 | 285 N at 1.353908 s |
+| 14 mm | 157.8 g | 10.259 | 285 N at 1.353460 s |
+
+The 12 mm case has only 92 µs of timing margin. These are smooth
+cylinder estimates. Check thread root thickness, torsion and deflection
+before selecting a bore. Run `python -m scripts.check_transfer_holding --shaft`
+for [all five geometric inputs and timing results](offset-grip-transfer-shaft.json).
+
+WEB job 400 [expanded centering study](pai-2-compression.md#expanding-the-center-search)
+found a boundary candidate at +500 µm in X. The public guide was checked.
+Sign-in remains pending. The last verified 13 pending reports and 43
+credits could not be refreshed. No upload or new report.

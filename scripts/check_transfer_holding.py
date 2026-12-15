@@ -5,7 +5,8 @@ from pathlib import Path
 from projects.manipulator.drive_mount_gravity import drive_mount_gravity, read_bom
 
 
-def study(data, *, placement=False, capacity=False, acceleration=False, timed=False, speed=False, rotor=False, envelopes=False, rms=False, cycle=False, release=False, pickup=False, grasp=False, contacts=False, pads=False, pressure=False, preload_range=False, tracking=False, grid=False, jaw_limit=False, screw=False, approach=False, ready=False, select=False, uncertainty=False, dynamics=False, components=False):
+def study(data, *, placement=False, capacity=False, acceleration=False, timed=False, speed=False, rotor=False, envelopes=False, rms=False, cycle=False, release=False, pickup=False, grasp=False, contacts=False, pads=False, pressure=False, preload_range=False, tracking=False, grid=False, jaw_limit=False, screw=False, approach=False, ready=False, select=False, uncertainty=False, dynamics=False, components=False, shaft=False):
+    components = components or shaft
     dynamics = dynamics or components
     uncertainty = uncertainty or dynamics
     select = select or uncertainty
@@ -115,6 +116,11 @@ def study(data, *, placement=False, capacity=False, acceleration=False, timed=Fa
                                          screw_inertia_kg_m2=screw_j,moving_mass_per_jaw_kg=mass))
                                          for rotor_j,screw_j,mass in ((98e-6,16e-6,.5),(98e-6,16e-6,.25),
                                                                       (98e-6,12e-6,.5),(97e-6,16e-6,.5))]
+                            if shaft:
+                                cases = [(*base,dict(motor_rotor_inertia_kg_m2=98e-6,moving_mass_per_jaw_kg=.5,
+                                         screw_shaft=dict(outer_diameter_m=.018,inner_diameter_m=bore/1000,
+                                                          length_m=.2,density_kg_m3=7850)))
+                                         for bore in (0,8,11,12,14)]
                             for mu,radius_mm,preload,*settings in cases:
                                 spec["parallel_jaw_grasp"] = dict(jaw_normal_tool=[0,1,0],friction_coefficient=mu,
                                     preload_per_jaw_n=preload,contact_spacing_m=.08,contact_midpoint_tool_m=midpoint,
@@ -306,6 +312,7 @@ if __name__=="__main__":
     import argparse
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--shaft",action="store_true",help="Compare opposed screw bores using a smooth annular shaft")
     mode.add_argument("--components",action="store_true",help="Compare rotor, screw and jaw inertia at 0.096 Nm")
     mode.add_argument("--dynamics",action="store_true",help="Check free motion torque under inertia and drag")
     mode.add_argument("--uncertainty",action="store_true",help="Select commands under ramp shortfall and delay")
