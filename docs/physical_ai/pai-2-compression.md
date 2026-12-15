@@ -4883,6 +4883,33 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Six-stop approach across four trays
+
+Eliminating the +250 µm stop extends the last 90° feed from 1 to
+1.75 mm. The 17- and 18-exposure alternatives share this segment
+in both motion modes. At 428 µm standoff even bushing-2-8, which
+cleared the shorter move, drops to 95.611 µm normal clearance.
+
+| Mesh | Standoff (µm) | Positions below 100 µm | Positions with overlap | Minimum gap (µm) |
+| --- | ---: | ---: | ---: | ---: |
+| Source | 250 | 0 | 0 | 150.641 |
+| Source | 931 | 0 | 0 | 831.666 |
+| Decoded | 428 | 13 | 4 | −159.201 |
+| Decoded | 931 | 0 | 0 | 343.818 |
+
+At 428 µm, four of the eleven recovery targets miss the reserve.
+Two of those targets, bushing-3-4 and bushing-3-7, show overlap.
+The other two overlaps occur at bushing-1-7 and bushing-2-4.
+At the limiting bushing-3-4 pose, independent stationary checks
+every 5 µm along the feed reached −159.172 µm, within 0.029 µm of
+the continuous sweep.
+
+Retain 931 µm for the archived comparison. The [four-tray replay](workcell-web-400-recovery-approach.json)
+covers 99 fixed tilt and vertical shift combinations per position
+at each height, with tilt up to 0.5°. The result applies to this
+segment only. It does not establish clearance at the larger angles
+used for outlier counting. Run `python -m scripts.check_recovery_approach`.
+
 ### Recovering the same eleven targets
 
 At the archived 931 µm standoff, removing site 5 at the 90°/+250 µm

@@ -458,3 +458,22 @@ def test_pocket_plane_tolerance_matches_direct_inward_corner():
     for v in (-.001,float("nan")):
         with pytest.raises(ValueError):
             drawing.check_collision_fit(path,19.7,13.9,pocket_x_mm=(0,201),left_plane_tolerance_mm=v)
+
+
+def test_diameter_tolerances_and_rounded_nominal_design_boundaries():
+    data = Path(__file__).resolve().parents[1]/"docs/physical_ai"
+    path = data/"transfer-shaft-collision.urdf"
+    kwargs = dict(radial_clearance_mm=.08,housing_diameter_tolerance_mm=.02,pin_diameter_tolerance_mm=.03,
+                  pocket_x_mm=(-.2,200.2),axial_stroke_mm=(0,.01),size_end_relief=True)
+    initial = drawing.check_collision_fit(path,20,14,**kwargs)
+    design = initial["diameter_fit"]
+    h,p = design["minimum_nominal_housing_bore_mm"],design["maximum_nominal_pin_diameter_mm"]
+    exact = drawing.check_collision_fit(path,h,p,**kwargs)
+    assert exact["passes"] and exact["combined_fit_after_recommended_relief"]
+    for housing,pin,side in ((math.nextafter(h,-math.inf),p,"housing"),(h,math.nextafter(p,math.inf),"pin")):
+        failed = drawing.check_collision_fit(path,housing,pin,**kwargs)
+        assert failed["diameter_fit"]["nominal_passes"] and failed["limiting_interfaces"]==[side]
+        assert not failed["combined_fit_after_axial_translation"] and not failed["combined_fit_after_recommended_relief"]
+    for value in (-.01,float("nan"),14):
+        with pytest.raises(ValueError):
+            drawing.check_collision_fit(path,20,14,pin_diameter_tolerance_mm=value)

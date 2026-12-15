@@ -1879,3 +1879,31 @@ def test_omission_recovery_preserves_target_identity_and_charges_motion():
     for a,b in zip(capped["routes"],full["routes"],strict=True):
         assert a["travel_ms"]==b["travel_ms"]
         assert np.isclose(b["delta_ms"],40.648194)
+
+
+def test_six_stop_approach_rejects_low_standoff_across_trays():
+    import hashlib
+    import json
+    from scripts.check_recovery_approach import final_feed
+
+    data = REFERENCE.parent
+    report = json.loads((data/"workcell-web-400-recovery-approach.json").read_text())
+    for key,digest in report["inputs"].items():
+        assert hashlib.sha256((data/f"workcell-web-400-{key}.json").read_bytes()).hexdigest()==digest
+    plans = json.loads((data/"workcell-web-400-site-recovery.json").read_text())
+    for plan in plans["cases"][1:]:
+        start,end = final_feed(plan)
+        assert np.allclose(end-start,[1750,0])
+    for name,heights in report["results"].items():
+        for h in heights:
+            assert len(h["rows"])==36
+            assert all(r["poses"]==99 for r in h["rows"].values())
+            assert h["failing"]==[k for k,v in h["rows"].items() if v["min_gap_um"]<100]
+            assert h["failing_targets"]==[k for k in plans["targets"] if k in h["failing"]]
+            if name=="workcell.glb" or h["standoff_um"]==931:
+                assert not h["failing"]
+    low,high = report["results"]["decoded.glb"]
+    assert len(low["failing"])==13 and len(low["failing_targets"])==4
+    assert sum(r["min_gap_um"]<0 for r in low["rows"].values())==4
+    assert low["rows"]["bushing-2-8"]["below_reserve"]==1
+    assert np.isclose(high["rows"]["bushing-3-4"]["min_gap_um"],343.818131)

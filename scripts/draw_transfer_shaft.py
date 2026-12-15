@@ -433,7 +433,8 @@ def check_collision_fit(path, housing_bore_mm, pin_diameter_mm, radial_clearance
                         pocket_x_mm=None, end_clearance_mm=None, axial_step_mm=None, axial_uncertainty_mm=None, axial_stroke_mm=None, size_end_relief=False,
                         relief_step_mm=None, max_left_relief_mm=None, max_right_relief_mm=None,
                         left_cut_error_mm=None, right_cut_error_mm=None,
-                        left_plane_tolerance_mm=None, right_plane_tolerance_mm=None):
+                        left_plane_tolerance_mm=None, right_plane_tolerance_mm=None,
+                        housing_diameter_tolerance_mm=None, pin_diameter_tolerance_mm=None):
     """Check coaxial cylindrical counterparts against the emitted axial box compound."""
     from xml.etree import ElementTree as ET
 
@@ -441,6 +442,10 @@ def check_collision_fit(path, housing_bore_mm, pin_diameter_mm, radial_clearance
            for v in (housing_bore_mm,pin_diameter_mm,radial_clearance_mm)) or housing_bore_mm<=0 or pin_diameter_mm<=0:
         raise ValueError("Housing and pin diameters must be positive and required radial clearance nonnegative")
     from fractions import Fraction
+    diam_tolerances = (housing_diameter_tolerance_mm,pin_diameter_tolerance_mm)
+    if any(v is not None and (type(v) not in (int,float) or not math.isfinite(v) or v<0 or v>=d)
+           for v,d in zip(diam_tolerances,(housing_bore_mm,pin_diameter_mm))):
+        raise ValueError("Diameter tolerances must be finite nonnegative half-widths smaller than the nominal diameters")
     if size_end_relief and axial_stroke_mm is None:
         raise ValueError("End-stop relief sizing requires a specified axial stroke")
     plane_tolerances = (left_plane_tolerance_mm,right_plane_tolerance_mm)
@@ -519,6 +524,24 @@ def check_collision_fit(path, housing_bore_mm, pin_diameter_mm, radial_clearance
     report = dict(box_count=len(collisions),circumscribed_diameter_mm=2000*outer,open_diameter_mm=2000*inner,
                 housing_bore_mm=housing_bore_mm,pin_diameter_mm=pin_diameter_mm,required_radial_clearance_mm=radial_clearance_mm,
                 remaining_radial_margin_mm=margins,limiting_interfaces=[k for k,v in margins.items() if v==least],passes=least>=0)
+    if any(v is not None for v in diam_tolerances):
+        htol,ptol = (Fraction(v or 0) for v in diam_tolerances)
+        min_housing = Fraction(report["circumscribed_diameter_mm"])+2*Fraction(radial_clearance_mm)+htol
+        max_pin = Fraction(report["open_diameter_mm"])-2*Fraction(radial_clearance_mm)-ptol
+        worst = dict(housing=(Fraction(housing_bore_mm)-min_housing)/2,pin=(max_pin-Fraction(pin_diameter_mm))/2)
+        minimum = float(min_housing)
+        if Fraction(minimum)<min_housing:
+            minimum = math.nextafter(minimum,math.inf)
+        maximum = float(max_pin)
+        if Fraction(maximum)>max_pin:
+            maximum = math.nextafter(maximum,-math.inf)
+        report["diameter_fit"] = dict(housing_tolerance_mm=float(htol),pin_tolerance_mm=float(ptol),
+            worst_housing_bore_mm=float(Fraction(housing_bore_mm)-htol),worst_pin_diameter_mm=float(Fraction(pin_diameter_mm)+ptol),
+            nominal_margins_mm=margins,nominal_limiting_interfaces=report["limiting_interfaces"],nominal_passes=report["passes"],
+            minimum_nominal_housing_bore_mm=minimum,maximum_nominal_pin_diameter_mm=maximum if maximum>ptol else None)
+        report["remaining_radial_margin_mm"] = {k:float(v) for k,v in worst.items()}
+        report["limiting_interfaces"] = [k for k,v in worst.items() if v==min(worst.values())]
+        report["passes"] = min(worst.values())>=0
     if pocket_x_mm is not None:
         left,right = (Fraction(str(v)) for v in pocket_x_mm)
         clearance = Fraction(str(end_clearance_mm))
@@ -645,7 +668,11 @@ if __name__ == "__main__":
     parser.add_argument("--right-cut-error-mm",type=float,help="Symmetric actual relief error for a nonzero right cut")
     parser.add_argument("--left-plane-tolerance-mm",type=float,help="Symmetric left pocket plane location tolerance")
     parser.add_argument("--right-plane-tolerance-mm",type=float,help="Symmetric right pocket plane location tolerance")
+    parser.add_argument("--housing-diameter-tolerance-mm",type=float,help="Symmetric housing bore diameter half-width in mm")
+    parser.add_argument("--pin-diameter-tolerance-mm",type=float,help="Symmetric pin diameter half-width in mm")
     args = parser.parse_args()
+    if (args.housing_diameter_tolerance_mm is not None or args.pin_diameter_tolerance_mm is not None) and not args.check_collision_fit:
+        parser.error("Diameter tolerances require --check-collision-fit")
     if (args.left_plane_tolerance_mm is not None or args.right_plane_tolerance_mm is not None) and args.pocket_x_mm is None:
         parser.error("Plane location tolerances require --pocket-x-mm")
     if (args.left_cut_error_mm is not None or args.right_cut_error_mm is not None) and args.relief_step_mm is None:
@@ -682,7 +709,9 @@ if __name__ == "__main__":
                                              max_left_relief_mm=args.max_left_relief_mm,max_right_relief_mm=args.max_right_relief_mm,
                                              left_cut_error_mm=args.left_cut_error_mm,right_cut_error_mm=args.right_cut_error_mm,
                                              left_plane_tolerance_mm=args.left_plane_tolerance_mm,
-                                             right_plane_tolerance_mm=args.right_plane_tolerance_mm),indent=2,allow_nan=False))
+                                             right_plane_tolerance_mm=args.right_plane_tolerance_mm,
+                                             housing_diameter_tolerance_mm=args.housing_diameter_tolerance_mm,
+                                             pin_diameter_tolerance_mm=args.pin_diameter_tolerance_mm),indent=2,allow_nan=False))
     elif args.collision_urdf:
         export_collision_urdf(root/"docs/physical_ai",args.collision_urdf,max_error_um=args.max_diametral_error_um,
                               manufacturing_envelope=args.manufacturing_envelope,center_offset_um=args.center_offset_um or 0.,

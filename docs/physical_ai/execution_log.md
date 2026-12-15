@@ -14249,3 +14249,16 @@ restores eleven archived targets in 18 exposures. Next, replay the
 six-stop approach for clearance before applying lower working heights.
 The WEB guide was checked. Sign-in still prevents checking replies
 and balance (last confirmed 13 pending and 43 credits). No upload or report.
+
+### Mating diameter limits and six-stop approach
+
+2026-12-16 KST. The loaded fit example fails the 80 µm radial
+requirement at a 19.695 mm housing ID by 1.028 µm. With ±5 µm
+housing and ±10 µm pin diameter tolerances, nominal 19.703 mm
+and 13.906 mm respectively pass the radial screen.
+
+The [job 400 recovery approach](pai-2-compression.md#six-stop-approach-across-four-trays)
+clears all 36 positions at 931 µm for the sampled tilts through
+0.5°. Next, extend the sweep to the archived 2° envelope. WEB guide
+checked. Sign-in still prevents refreshing the last confirmed 13
+pending reports and 43 credits. No upload or report.
