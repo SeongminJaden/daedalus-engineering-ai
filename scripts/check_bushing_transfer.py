@@ -110,7 +110,7 @@ def mirrored_offsets(offsets):
     return np.vstack((offsets,offsets*[1,-1]+[0,3970]))
 
 
-def window_masks(offsets, widths=False):
+def window_masks(offsets, widths=False, continuous=False):
     """Full 80 µm spots inside a 4.5 mm field for each shift used by read_spots."""
     shifts = np.array([(x,z) for x in range(-50,51,5) for z in range(-50,51,5)])
     relative = mirrored_offsets(offsets)-[-1000,1985]
@@ -118,7 +118,14 @@ def window_masks(offsets, widths=False):
     for _ in range(4):
         centers = relative[None,:,:]+shifts[:,None,:]
         turn = {}
-        for angle in (40,43,44,45,46,47,50):
+        if continuous:
+            # Bound each spot over all rolls before choosing the useful spot.
+            # Both field axes and the error interval are symmetric about 45 degrees.
+            a,b = np.sort(np.abs(centers)+40,axis=2).transpose(2,0,1)[::-1]
+            for radius in (2,5):
+                theta = np.maximum(np.deg2rad(45-radius),np.arctan2(b,a))
+                turn[45+radius] = 2*(a*np.cos(theta)+b*np.sin(theta))
+        for angle in (() if continuous else (40,43,44,45,46,47,50)):
             c,s = np.cos(np.deg2rad(angle)),np.sin(np.deg2rad(angle))
             projected = centers @ np.array([[c,-s],[s,c]])
             side = 2*(np.abs(projected).max(axis=2)+40*(c+s))
@@ -211,6 +218,23 @@ def resize_window(result, widths):
     return dict(sha256=result["sha256"],step_um=result["step_um"],cases=cases)
 
 
+def continuous_window(result, offsets):
+    bounded = resize_window(result,window_masks(offsets,continuous=True))
+    reference = Path("docs/physical_ai/workcell-web-400-resize.json").read_bytes()
+    prior = json.loads(reference)
+    if prior["sha256"]!=result["sha256"]:
+        raise ValueError("Changed field sizing inputs")
+    for case,control in zip(bounded["cases"],prior["cases"],strict=True):
+        radius = max(case.pop("roll_deg"))-45
+        if max(control["roll_deg"])!=45+radius:
+            raise ValueError("Unexpected sampled range")
+        case["interval_deg"] = [45-radius,45+radius]
+        case["sufficient_side_um"] = case.pop("minimum_side_um")
+        case["sampled_lower_bound_um"] = control["minimum_side_um"]
+    bounded["reference_sha256"] = hashlib.sha256(reference).hexdigest()
+    return bounded
+
+
 def mirrored_visits(scenes, name, axis, offsets, step, bound, limit, masks=None, resize=False):
     """Probe reflected sites in one visit, sharing the XZ registration shift."""
     local = np.array([.017005,-.001985])
@@ -240,7 +264,8 @@ def mirrored_visits(scenes, name, axis, offsets, step, bound, limit, masks=None,
                 opposite_totals=[paired[0]+paired[2],paired[1]+paired[3]])
 
 
-def study(root, step=5, turns=False, subsets=False, holdout=False, mirror=False, window=False, refit=False, resize=False):
+def study(root, step=5, turns=False, subsets=False, holdout=False, mirror=False, window=False, refit=False, resize=False, continuous=False):
+    resize = resize or continuous
     window = window or refit
     mirror = mirror or window or resize
     subsets = subsets or holdout
@@ -282,6 +307,8 @@ def study(root, step=5, turns=False, subsets=False, holdout=False, mirror=False,
         if any(a["name"]!=b["name"] or a["minimum_outliers"]!=b["minimum_outliers"]
                for a,b in zip(rows,reference["rows"],strict=True)):
             raise ValueError("Original four-site control changed")
+        if continuous:
+            return continuous_window(result,offsets)
         if resize:
             return resize_window(result,window_masks(offsets,widths=True))
         if refit:
@@ -320,6 +347,7 @@ if __name__=="__main__":
     parser.add_argument("--step",type=float,choices=(2.5,5),default=5)
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--holdout",action="store_true",help="Fit on three trays and score the fourth")
+    mode.add_argument("--continuous",action="store_true",help="Bound every roll within two and five degrees of 45")
     mode.add_argument("--resize",action="store_true",help="Size the square field for full recovery from 4500 um upward")
     mode.add_argument("--refit",action="store_true",help="Fit shared schedules across sampled roll errors")
     mode.add_argument("--window",action="store_true",help="Discard incomplete mirrored spots at each roll and registration")

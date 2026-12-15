@@ -609,3 +609,27 @@ def test_resize_window_requires_one_surviving_spot_at_every_shift_and_roll():
     saved = json.loads(REFERENCE.with_name("workcell-web-400-resize.json").read_text())
     assert [r["minimum_side_um"] for r in saved["cases"]]==[4516,4574]
     assert all(p["retained"]==13 for r in saved["cases"] for p in r["plans"])
+
+
+def test_continuous_roll_width_bounds_intermediate_corner_projections():
+    import json
+    from scripts.check_bushing_transfer import window_masks
+
+    data = REFERENCE.parent
+    points = np.array(json.loads((data/"workcell-web-400-mirror.json").read_text())["offsets_um"])
+    bounds = window_masks(points,continuous=True)
+    sampled = window_masks(points,widths=True)
+    for turn,control in zip(bounds,sampled):
+        for radius in (2,5):
+            for angle,width in control.items():
+                if abs(angle-45)<=radius:
+                    assert np.all(width<=turn[45+radius]+1e-9)
+    # Move one test site to give a projection maximum strictly between integer rolls.
+    points[3] = [0,1000]
+    interior = window_masks(points,continuous=True)[0][47][220,3]
+    np.testing.assert_allclose(interior,2*np.hypot(1040,1025))
+    assert interior>max(v[220,3] for v in window_masks(points,widths=True)[0].values())
+    report = json.loads((data/"workcell-web-400-continuous.json").read_text())
+    for case in report["cases"]:
+        assert case["sufficient_side_um"]==case["sampled_lower_bound_um"]
+        assert all(p["retained"]==13 for p in case["plans"])

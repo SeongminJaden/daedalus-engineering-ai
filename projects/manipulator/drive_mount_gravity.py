@@ -1350,16 +1350,40 @@ def _worst_ramp_conditions(buildup):
 def _screw_free_approach(drive,preload=None):
     spec = drive["free_approach"]
     keys = {"gap_reduction_m","time_budget_s","motor_max_speed_rad_s","motor_max_acceleration_rad_s2"}
-    if (not isinstance(spec,dict) or not keys<=spec.keys() or spec.keys()-keys-{"force_buildup"}
+    if (not isinstance(spec,dict) or not keys<=spec.keys() or spec.keys()-keys-{"force_buildup","motor_dynamics"}
             or any(type(spec[k]) not in (int,float) or not math.isfinite(spec[k]) or spec[k]<0 for k in keys)):
         raise ValueError("Free approach requires nonnegative finite gap reduction, time budget, motor speed and acceleration bounds")
     gap = Fraction(spec["gap_reduction_m"])
     turns = gap/(2*Fraction(drive["lead_per_jaw_m_per_rev"]))
     travel = turns*Fraction(math.tau)*Fraction(drive["motor_to_screw_ratio"])
     speed,accel = spec["motor_max_speed_rad_s"],spec["motor_max_acceleration_rad_s2"]
+    dynamics = None
+    if "motor_dynamics" in spec:
+        inputs = spec["motor_dynamics"]
+        fields = {"equivalent_inertia_kg_m2","drag_torque_nm","available_dynamic_torque_nm"}
+        if (not isinstance(inputs,dict) or inputs.keys()!=fields or
+                any(type(v) not in (int,float) or not math.isfinite(v) or v<0 for v in inputs.values())):
+            raise ValueError("Motor dynamics requires nonnegative finite motor-side inertia, drag and available torque")
+        inertia = Fraction(inputs["equivalent_inertia_kg_m2"])
+        drag = Fraction(inputs["drag_torque_nm"])
+        available = Fraction(inputs["available_dynamic_torque_nm"])
+        required = drag+inertia*Fraction(accel)
+        cap = Fraction(accel)
+        if available<drag:
+            cap = Fraction(0)
+        elif inertia:
+            cap = min(cap,(available-drag)/inertia)
+        effective = float(cap)
+        if Fraction(effective)>cap:
+            effective = math.nextafter(effective,0.)
+        dynamics = dict(inputs=inputs,requested_acceleration_rad_s2=accel,effective_acceleration_rad_s2=effective,
+                        required_torque_at_requested_acceleration_nm=float(required),requested_acceleration_passes=available>=required)
+        accel = effective
     plan = _rest_to_rest(travel,dict(feasible=True,minimum_rad_s=-speed,maximum_rad_s=speed),(-accel,accel))
     plan.update(travel_rad=float(travel),gap_reduction_m=float(gap),screw_revolutions=float(turns),
                 time_budget_s=spec["time_budget_s"],time_margin_s=None,passes=False)
+    if dynamics is not None:
+        plan["motor_dynamics"] = dynamics
     if plan["feasible"]:
         minimum = 0.
         if plan["profile"]=="triangular":
@@ -1575,7 +1599,8 @@ def _timed_grid_selection(grid,drive,approach,worst_case):
     rate,delay = _worst_ramp_conditions(buildup) if worst_case else (Fraction(buildup["mean_preload_ramp_n_s"]),0)
     available -= delay
     travel = Fraction(spec["gap_reduction_m"])*Fraction(math.tau)*Fraction(drive["motor_to_screw_ratio"])/(2*Fraction(drive["lead_per_jaw_m_per_rev"]))
-    accel,speed = Fraction(spec["motor_max_acceleration_rad_s2"]),Fraction(spec["motor_max_speed_rad_s"])
+    accel = Fraction(approach.get("motor_dynamics",{}).get("effective_acceleration_rad_s2",spec["motor_max_acceleration_rad_s2"]))
+    speed = Fraction(spec["motor_max_speed_rad_s"])
     def reaches(index,extra_delay=0,effective_rate=rate):
         if not effective_rate and index:
             return False

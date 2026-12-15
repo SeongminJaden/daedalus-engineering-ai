@@ -9726,3 +9726,30 @@ feasible command, **254 N**, requires **990.534 N/s** rounded upward.
 The 1,000 N/s controller therefore meets the requirement for 254 N.
 The calculation uses the remaining time after approach, settling and delay.
 A failed approach budget blocks selection independently of ramp rate.
+
+#### Bound unloaded acceleration with a motor-side torque budget
+
+Add a motor-side equivalent inertia, an upper bound on drag torque, and a
+lower bound on available dynamic torque across the approach speed range.
+The symmetric profile reserves the drag allowance during acceleration and
+braking. The effective acceleration is the lesser of the requested value
+and the available torque after drag divided by equivalent inertia. Include
+rotor, reflected transmission and moving jaw inertia once in this input.
+
+```sh
+jq '.static_holding_path.parallel_jaw_grasp.opposed_screw_drive.free_approach.motor_dynamics={
+      equivalent_inertia_kg_m2:0.0001,drag_torque_nm:0.02,available_dynamic_torque_nm:0.09}' \
+  /tmp/daedalus-ready-robust.json > /tmp/daedalus-approach-inertia.json
+d=docs/physical_ai
+.venv/bin/python -m projects.manipulator.drive_mount_gravity \
+  "$d/offset-grip-flex-bom.csv" "$d/offset-grip-flex-masses.json" \
+  "$d/offset-grip-mount-poses.json" --static-loads /tmp/daedalus-approach-inertia.json \
+  | jq '.static_holding.static_holding_path.parallel_jaw_grasp.soft_finger_pad |
+        {approach:.opposed_screw_drive.free_approach,selection:.constant_preload_interval.command_tracking.command_grid.ready_selection}'
+```
+
+The illustrative values reduce acceleration from 800 to approximately
+**700 rad/s²**. The 24 mm approach now takes **1.039697 s**. It fits the
+1.1 s free-motion allowance, but no robust preload command reaches the
+1.315 s ready deadline at the specified ramp rate. The closing torque
+calculation describes the subsequent loaded phase.

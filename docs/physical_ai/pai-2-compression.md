@@ -4883,6 +4883,29 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Continuous roll under clipping
+
+The sampled angles provide a lower bound on the field needed for a
+continuous interval. We constructed a sufficient width by keeping each
+spot only if it fits at every roll in the interval. At each sampled
+registration we expanded the center offsets by the 40 µm spot half-width
+and maximized the corner projection as in the alignment analysis.
+The maximizing angle can lie between integer degrees. Different spots
+can supply the discrepancy at different registrations.
+
+| Roll interval | Sampled lower bound | Sufficient side | Baseline IDs retained |
+| --- | ---: | ---: | ---: |
+| 43° through 47° | 4.516 mm | 4.516 mm | 13 of 13 |
+| 40° through 50° | 4.574 mm | 4.574 mm | 13 of 13 |
+
+Both bounds coincide at whole-micrometer resolution. The respective
+plans use 60, 24, 36 and 48 readings per part for blockages at 0°, 90°,
+180° and 270°. The roll bound covers every intermediate angle, while
+registration remains limited to 441 sampled shifts. The 2.5 µm grid
+reproduced the 5 µm results. This geometric model excludes lens distortion.
+Run `python -m scripts.check_bushing_transfer --continuous` for the
+[interval bounds and schedules](workcell-web-400-continuous.json).
+
 ### Sizing the field for discrepancy detection
 
 We enlarged the 4.5 mm square in whole micrometers while

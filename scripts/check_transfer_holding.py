@@ -5,7 +5,8 @@ from pathlib import Path
 from projects.manipulator.drive_mount_gravity import drive_mount_gravity, read_bom
 
 
-def study(data, *, placement=False, capacity=False, acceleration=False, timed=False, speed=False, rotor=False, envelopes=False, rms=False, cycle=False, release=False, pickup=False, grasp=False, contacts=False, pads=False, pressure=False, preload_range=False, tracking=False, grid=False, jaw_limit=False, screw=False, approach=False, ready=False, select=False, uncertainty=False):
+def study(data, *, placement=False, capacity=False, acceleration=False, timed=False, speed=False, rotor=False, envelopes=False, rms=False, cycle=False, release=False, pickup=False, grasp=False, contacts=False, pads=False, pressure=False, preload_range=False, tracking=False, grid=False, jaw_limit=False, screw=False, approach=False, ready=False, select=False, uncertainty=False, dynamics=False):
+    uncertainty = uncertainty or dynamics
     select = select or uncertainty
     ready = ready or select
     approach = approach or ready
@@ -104,6 +105,9 @@ def study(data, *, placement=False, capacity=False, acceleration=False, timed=Fa
                             if uncertainty:
                                 cases = [(.4,17,300.,15,420,.110,4,.024,1000,1.05,1.354,delay,loss)
                                          for delay,loss in ((0,0),(.002,.01),(.005,.03),(.005,.04))]
+                            if dynamics:
+                                cases = [(.4,17,300.,15,420,.110,4,.024,1000,1.05,1.354,.002,.01,torque)
+                                         for torque in (.085,.090,.096,.097,.101)]
                             for mu,radius_mm,preload,*settings in cases:
                                 spec["parallel_jaw_grasp"] = dict(jaw_normal_tool=[0,1,0],friction_coefficient=mu,
                                     preload_per_jaw_n=preload,contact_spacing_m=.08,contact_midpoint_tool_m=midpoint,
@@ -134,6 +138,9 @@ def study(data, *, placement=False, capacity=False, acceleration=False, timed=Fa
                                 if uncertainty:
                                     drive["free_approach"]["force_buildup"].update(
                                         controller_delay_s=settings[8],ramp_rate_shortfall_fraction=settings[9])
+                                if dynamics:
+                                    drive["free_approach"]["motor_dynamics"] = dict(equivalent_inertia_kg_m2=.0001,
+                                        drag_torque_nm=.02,available_dynamic_torque_nm=settings[10])
                                 report = drive_mount_gravity(bom,masses,poses,static_loads=trial)["static_holding"]
                                 grasp_result = report["static_holding_path"]["parallel_jaw_grasp"]
                                 if preload_range:
@@ -152,6 +159,11 @@ def study(data, *, placement=False, capacity=False, acceleration=False, timed=Fa
                                                 grid_result = interval["command_tracking"]["command_grid"]
                                                 choice = grid_result["ready_selection"]
                                                 assert choice["specified_command_passes"]==interval["ready_and_grip_pass"]
+                                                if dynamics:
+                                                    rows.append(dict(inputs=grasp_result["inputs"],dynamics=motion["motor_dynamics"],
+                                                        approach_s=motion["minimum_time_s"],status=choice["status"],
+                                                        command_n=choice["recommended_command_n"],ready_s=choice["minimum_ready_time_s"]))
+                                                    continue
                                                 rows.append(dict(inputs=grasp_result["inputs"],
                                                     mechanical_choice_n=grid_result["recommended_command_n"],
                                                     ready_selection=choice))
@@ -281,6 +293,7 @@ if __name__=="__main__":
     import argparse
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--dynamics",action="store_true",help="Check free motion torque under inertia and drag")
     mode.add_argument("--uncertainty",action="store_true",help="Select commands under ramp shortfall and delay")
     mode.add_argument("--select",action="store_true",help="Select feasible commands as the pickup deadline changes")
     mode.add_argument("--ready",action="store_true",help="Check approach, preload ramp and settling against a pickup deadline")

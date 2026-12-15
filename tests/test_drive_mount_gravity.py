@@ -2326,3 +2326,26 @@ def test_inverse_ramp_rate_with_slow_current_rate_and_robust_boundary_replay():
         assert not _screw_free_approach(drive,row["command_n"])["force_buildup"]["worst_case"]["passes"]
     buildup["ramp_rate_shortfall_fraction"]=1.
     assert run()["minimum_nominal_ramp_rate"]["weakest_mechanical"]["status"]=="no_finite_rate"
+
+
+def test_free_approach_motor_torque_bound_flows_through_ready_grid_and_inverse():
+    from projects.manipulator.drive_mount_gravity import _screw_free_approach,_ready_command_selection,_preload_command_grid,_preload_command_range
+    grid = _preload_command_grid(_preload_command_range(2,10,0,6),2,6)
+    limits = dict(equivalent_inertia_kg_m2=.5,drag_torque_nm=.25,available_dynamic_torque_nm=.75)
+    spec = dict(gap_reduction_m=1.,time_budget_s=3.,motor_max_speed_rad_s=2.,motor_max_acceleration_rad_s2=4.,
+                motor_dynamics=limits,force_buildup=dict(mean_preload_ramp_n_s=4,settling_allowance_s=0,ready_deadline_s=3.))
+    drive = dict(lead_per_jaw_m_per_rev=math.pi,motor_to_screw_ratio=1,free_approach=spec)
+    plan = _screw_free_approach(drive,6)
+    assert plan["motor_dynamics"]["effective_acceleration_rad_s2"]==1. and plan["minimum_time_s"]==2.
+    choice = _ready_command_selection(grid,drive,plan)
+    assert choice["recommended_command_n"]==4
+    assert choice["minimum_nominal_ramp_rate"]["mechanically_preferred"]["minimum_nominal_ramp_n_s"]==6
+    assert choice["additional_controller_delay"]["weakest"]["maximum_additional_delay_s"]==.5
+    limits["available_dynamic_torque_nm"]=.25
+    assert not _screw_free_approach(drive,6)["feasible"]
+    limits["equivalent_inertia_kg_m2"]=0
+    assert _screw_free_approach(drive,6)["minimum_time_s"]==1.
+    limits["available_dynamic_torque_nm"]=.1
+    assert not _screw_free_approach(drive,6)["feasible"]
+    limits["drag_torque_nm"]=-1
+    with pytest.raises(ValueError): _screw_free_approach(drive,6)

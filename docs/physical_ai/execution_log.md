@@ -13213,3 +13213,30 @@ WEB job 400 [field sizing](pai-2-compression.md#sizing-the-field-for-discrepancy
 used the archived source and export. The public guide was checked.
 Sign-in remains pending. The last verified 13 pending reports and
 43 credits could not be refreshed. No upload or new report.
+
+### Torque-limited gripper approach
+
+For a 24 mm gap reduction we assumed 0.0001 kg·m² equivalent inertia
+at the motor shaft and reserved 0.020 N·m for drag in both directions.
+The controller requests 800 rad/s². The approach budget is 1.05 s
+and the pickup deadline is 1.354 s, including a 2 ms delay, a bounded
+990 N/s ramp and 50 ms settling. Loaded closing retains its separate
+0.110 N·m ceiling.
+
+| Available motion torque | Acceleration | Approach | Pickup result |
+| ---: | ---: | ---: | --- |
+| 0.085 N·m | 650 rad/s² | 1.061675 s | Approach over budget |
+| 0.090 N·m | 700 rad/s² | 1.039697 s | No eligible command |
+| 0.096 N·m | 760 rad/s² | 1.017140 s | No eligible command |
+| 0.097 N·m | 770 rad/s² | 1.013722 s | 285 N at 1.353601 s |
+| 0.101 N·m | 800 rad/s² | 1.003982 s | 285 N at 1.343861 s |
+
+The 0.097 N·m case leaves about 0.399 ms. Verify available torque
+over the speed range and measure drag before using this estimate.
+Run `python -m scripts.check_transfer_holding --dynamics` for the
+[five motor cases](offset-grip-transfer-dynamics.json).
+
+WEB job 400 [continuous roll bounds](pai-2-compression.md#continuous-roll-under-clipping)
+matched the sampled field limits. The public guide was checked. The
+workspace still requires sign-in. The last verified 13 pending reports
+and 43 credits could not be refreshed. No upload or new report.
