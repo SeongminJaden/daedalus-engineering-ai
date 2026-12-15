@@ -9880,3 +9880,20 @@ specified 13 MPa combined-stress and 1 mrad twist ceilings. The
 show the corresponding timing-only margin. The primary approach profile
 uses the nominal bore. The endpoint study covers the stated smooth-shaft
 cases and does not model variation in the outer diameter or thread roots.
+
+#### Screen independent outside-diameter and bore limits
+
+Add `"outer_diameter_limits_m":[0.019,0.021]` beside the preceding bore
+limits and rerun the shaft study. `diameter_tolerance.corners` reports
+four combinations, and `governing_corners` identifies all ties for the
+highest inertia and configured structural demand magnitudes. With only
+an outside-diameter range the study retains the nominal bore.
+
+At **21 mm OD and 8 mm bore** the motor-side inertia reaches its largest
+value of **7.27536 × 10⁻⁵ kg·m²**. All four values fit the 254 N command's
+bounded inertia ceiling of 8.83582 × 10⁻⁵ kg·m². At **19 mm OD and 12 mm
+bore**, the opposite corner, combined stress reaches **20.233 MPa**,
+midspan deflection magnitude **52.284 µm** and twist magnitude **3.486
+mrad**. The 13 MPa and 1 mrad limits are exceeded. The per-command
+`diameter_corner_inertia_capacity` entries cover timing at each specified
+cross section. Structural acceptance is reported separately.

@@ -767,3 +767,21 @@ def test_whole_visit_loss_charges_the_largest_contribution_once():
         assert [p["original_retained"] for p in case["plans"]]==[8,7,8,8]
         assert [p["readings"] for p in case["plans"]]==[80,40,52,56]
         assert all(p["retained"]==13 and p["best_cheaper"]==12 for p in case["plans"])
+
+
+def test_flagged_visit_retry_uses_same_angle_and_covers_two_remaining_losses():
+    import json
+    from scripts.check_bushing_transfer import lost_pass_plan
+
+    part = dict(name="a",minimum_outliers=[0,1,3,0],paired=[0,1,0,0])
+    plan = dict(blocked_deg=0,readings=16,schedule=[
+        dict(angle_deg=a,four_site=int(a!=90),eight_site=int(a==90)) for a in (90,180,270)])
+    result = lost_pass_plan([part],{"a"},plan,retry=True)
+    assert [a["retry_sites"] for a in result["actions"]]==[0,4,0]
+    assert result["worst_attempted_readings"]==20
+    report = json.loads(REFERENCE.with_name("workcell-web-400-retry.json").read_text())
+    for case in report["cases"]:
+        assert [p["worst_attempted_readings"] for p in case["plans"]]==[68,32,44,48]
+        for p in case["plans"]:
+            assert p["fixed_readings"]>p["worst_attempted_readings"]
+            assert sum(a["occurrences"]*a["lost_sites"] for a in p["actions"])==p["normal_readings"]

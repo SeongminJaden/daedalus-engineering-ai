@@ -342,7 +342,7 @@ def centering_margin(rows, offsets, baseline, prior, raw, expand=False, beyond=F
                 trials=trials)
 
 
-def lost_pass_plan(parts,baseline,plan):
+def lost_pass_plan(parts,baseline,plan,retry=False):
     """Drop one whole visit per part before charging two individual losses."""
     from itertools import product
 
@@ -355,6 +355,23 @@ def lost_pass_plan(parts,baseline,plan):
         return (counts @ hits.T-worst>2).sum(axis=1)
 
     original = np.array([[s[k] for s in plan["schedule"] for k in ("four_site","eight_site")]])
+    if retry:
+        # The missing exposure is identified before leaving its pose.
+        total = original[0] @ hits.T
+        if not (total>2).all():
+            raise ValueError("Cannot restore a guarantee absent from the baseline")
+        actions = []
+        for j in np.flatnonzero(original[0]):
+            remaining = total-hits[:,j]
+            choices = [k for k in (2*(j//2),2*(j//2)+1) if (remaining+hits[:,k]>2).all()]
+            repeat = 0 if (remaining>2).all() else (4,8)[choices[0]%2]
+            actions.append(dict(angle_deg=90*angles[j//2],lost_sites=(4,8)[j%2],
+                                occurrences=int(original[0,j]),retained_before_retry=int((remaining>2).sum()),
+                                retry_sites=repeat))
+        fixed = lost_pass_plan(parts,baseline,plan)
+        return dict(blocked_deg=plan["blocked_deg"],normal_readings=plan["readings"],
+                    worst_attempted_readings=plan["readings"]+max(a["retry_sites"] for a in actions),
+                    fixed_readings=fixed["readings"],baseline=len(targets),actions=actions)
     # Four copies of any useful pattern leave at least three after one lost pass.
     pairs = [(n,m) for n in range(5) for m in range(5) if n+m]
     options = np.array(list(product(pairs,repeat=len(angles)))).reshape(-1,2*len(angles))
@@ -370,7 +387,7 @@ def lost_pass_plan(parts,baseline,plan):
                 best_cheaper=int(scores[costs<costs[best]].max(initial=0)))
 
 
-def trimmed_plans(rows, offsets, baseline, prior, raw, outage=False):
+def trimmed_plans(rows, offsets, baseline, prior, raw, outage=False, retry=False):
     from scripts.check_three_visits import recovery
 
     source = Path("docs/physical_ai/workcell-web-400-beyond.json").read_bytes()
@@ -393,8 +410,8 @@ def trimmed_plans(rows, offsets, baseline, prior, raw, outage=False):
             for check in (frozen,plan):
                 if not baseline<=retained_ids(rows,check,widths,angle,side):
                     raise ValueError("Schedule dropped a baseline ID")
-            if outage:
-                plans.append(lost_pass_plan(parts,baseline,plan))
+            if outage or retry:
+                plans.append(lost_pass_plan(parts,baseline,plan,retry))
             else:
                 plans.append(dict(**plan,previous_readings=frozen["readings"],previous_visits=frozen["visits"]))
         cases.append(dict(interval_deg=case["interval_deg"],side_um=side,plans=plans))
@@ -403,7 +420,7 @@ def trimmed_plans(rows, offsets, baseline, prior, raw, outage=False):
                 drift_um=best["margin_um"],cases=cases)
 
 
-def dense_replay(result, offsets, recenter=False, margin=False, expand=False, beyond=False, trim=False, outage=False):
+def dense_replay(result, offsets, recenter=False, margin=False, expand=False, beyond=False, trim=False, outage=False, retry=False):
     raw = Path("docs/physical_ai/workcell-web-400-continuous.json").read_bytes()
     prior = json.loads(raw)
     if result["sha256"]!=prior["sha256"]:
@@ -411,8 +428,8 @@ def dense_replay(result, offsets, recenter=False, margin=False, expand=False, be
     widths = window_masks(offsets,continuous=True,pitch=2.5)
     rows = result["rows"]
     baseline = {r["name"] for r in rows if sum(r["minimum_outliers"])>2}
-    if trim or outage:
-        return trimmed_plans(rows,offsets,baseline,prior,raw,outage)
+    if trim or outage or retry:
+        return trimmed_plans(rows,offsets,baseline,prior,raw,outage,retry)
     if margin or expand or beyond:
         return centering_margin(rows,offsets,baseline,prior,raw,expand,beyond)
     if recenter:
@@ -494,8 +511,8 @@ def mirrored_visits(scenes, name, axis, offsets, step, bound, limit, masks=None,
                 opposite_totals=[paired[0]+paired[2],paired[1]+paired[3]])
 
 
-def study(root, step=5, turns=False, subsets=False, holdout=False, mirror=False, window=False, refit=False, resize=False, continuous=False, dense=False, recenter=False, margin=False, expand=False, beyond=False, trim=False, outage=False):
-    dense = dense or recenter or margin or expand or beyond or trim or outage
+def study(root, step=5, turns=False, subsets=False, holdout=False, mirror=False, window=False, refit=False, resize=False, continuous=False, dense=False, recenter=False, margin=False, expand=False, beyond=False, trim=False, outage=False, retry=False):
+    dense = dense or recenter or margin or expand or beyond or trim or outage or retry
     if dense:
         step = 2.5
     resize = resize or continuous or dense
@@ -541,7 +558,7 @@ def study(root, step=5, turns=False, subsets=False, holdout=False, mirror=False,
                for a,b in zip(rows,reference["rows"],strict=True)):
             raise ValueError("Original four-site control changed")
         if dense:
-            return dense_replay(result,offsets,recenter,margin,expand,beyond,trim,outage)
+            return dense_replay(result,offsets,recenter,margin,expand,beyond,trim,outage,retry)
         if continuous:
             return continuous_window(result,offsets)
         if resize:
@@ -582,6 +599,7 @@ if __name__=="__main__":
     parser.add_argument("--step",type=float,choices=(2.5,5),default=5)
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--holdout",action="store_true",help="Fit on three trays and score the fourth")
+    mode.add_argument("--retry",action="store_true",help="Select a same-pose retry after one flagged exposure loss")
     mode.add_argument("--outage",action="store_true",help="Protect against one missing visit and two additional lost readings")
     mode.add_argument("--trim",action="store_true",help="Minimize readings at the refined center under bounded drift")
     mode.add_argument("--beyond",action="store_true",help="Extend the X search and refine around the leading center")

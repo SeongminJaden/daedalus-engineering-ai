@@ -2527,3 +2527,35 @@ def test_bore_tolerance_timing_and_deflection_use_opposite_endpoints():
         assert deflection==pytest.approx(row["worst_deflection_m"],rel=1e-12)
         assert row["timing_passes"]==(inertia<=row["inertia_limit_kg_m2"])
         assert row["structural_passes"]==(deflection<=20e-6)
+
+
+def test_shaft_outer_bore_corner_controls_inertia_and_structure_at_opposite_corners():
+    from projects.manipulator.drive_mount_gravity import _shaft_mass_properties
+    base = dict(outer_diameter_m=.02,inner_diameter_m=.01,length_m=.3,density_kg_m3=7850,
+                static_torsion=dict(torque_nm=-10.,shear_modulus_pa=80e9,max_shear_stress_pa=10e6,max_twist_rad=.003),
+                static_bending=dict(center_load_n=100.,young_modulus_pa=200e9,max_stress_pa=16e6,max_deflection_m=.0001))
+    case = _shaft_mass_properties(dict(base,outer_diameter_limits_m=[.019,.021],inner_diameter_limits_m=[.008,.012]))["diameter_tolerance"]
+    for key,row in case["corners"].items():
+        od = .019 if "outer_minimum" in key else .021
+        bore = .008 if "inner_minimum" in key else .012
+        replay = _shaft_mass_properties(dict(base,outer_diameter_m=od,inner_diameter_m=bore))
+        assert row["axial_inertia_kg_m2"]==replay["axial_inertia_kg_m2"] and row["static_bending"]==replay["static_bending"]
+    for metric,keys in case["governing_corners"].items():
+        assert keys==["outer_maximum__inner_minimum" if metric=="axial_inertia_kg_m2" else "outer_minimum__inner_maximum"]
+    assert len(_shaft_mass_properties(dict(base,outer_diameter_limits_m=[.019,.021]))["diameter_tolerance"]["corners"])==2
+    with pytest.raises(ValueError): _shaft_mass_properties(dict(base,outer_diameter_limits_m=[.012,.021],inner_diameter_limits_m=[.008,.012]))
+
+
+def test_independent_diameter_limits_reduce_jointly_eligible_bores():
+    import json
+    from pathlib import Path
+    data = Path(__file__).resolve().parents[1]/"docs/physical_ai"
+    rows = json.loads((data/"offset-grip-transfer-diameters.json").read_text())
+    assert [r["combined_pass"] for r in rows]==[False,False,True,False,False]
+    for row in rows:
+        a,b = row["inputs"]["inner_diameter_limits_m"]
+        c,d = row["inputs"]["outer_diameter_limits_m"]
+        j = 98e-6+(7850*.2*math.pi*(d**4-a**4)/32)/16+(.002/(8*math.pi))**2
+        displacement = 100*.2**3/(48*200e9*math.pi*(c**4-b**4)/64)
+        assert j==pytest.approx(row["worst_inertia_kg_m2"],rel=1e-12)
+        assert displacement==pytest.approx(row["worst_deflection_m"],rel=1e-12)

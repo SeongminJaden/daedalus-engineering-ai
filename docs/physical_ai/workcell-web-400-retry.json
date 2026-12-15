@@ -1,0 +1,329 @@
+{
+  "sha256": {
+    "workcell.glb": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+    "decoded.glb": "37e6db59740c0376ad0824230ffd6ae00113530ef4f37d8edb8c2a03b02629cb"
+  },
+  "schedule_sha256": "21c77348f716367397da48a221947460c2cff3e1f77d357c33f08876e71041c4",
+  "center_sha256": "700a35e3e44f7767bdca9dbd33581c375ebff01d4075010ba0101731cb5aa523",
+  "center_um": [
+    0,
+    1985
+  ],
+  "drift_um": 453,
+  "cases": [
+    {
+      "interval_deg": [
+        43,
+        47
+      ],
+      "side_um": 4516,
+      "plans": [
+        {
+          "blocked_deg": 0,
+          "normal_readings": 60,
+          "worst_attempted_readings": 68,
+          "fixed_readings": 80,
+          "baseline": 13,
+          "actions": [
+            {
+              "angle_deg": 90,
+              "lost_sites": 8,
+              "occurrences": 1,
+              "retained_before_retry": 11,
+              "retry_sites": 8
+            },
+            {
+              "angle_deg": 180,
+              "lost_sites": 4,
+              "occurrences": 3,
+              "retained_before_retry": 12,
+              "retry_sites": 4
+            },
+            {
+              "angle_deg": 180,
+              "lost_sites": 8,
+              "occurrences": 3,
+              "retained_before_retry": 12,
+              "retry_sites": 8
+            },
+            {
+              "angle_deg": 270,
+              "lost_sites": 4,
+              "occurrences": 2,
+              "retained_before_retry": 12,
+              "retry_sites": 4
+            },
+            {
+              "angle_deg": 270,
+              "lost_sites": 8,
+              "occurrences": 1,
+              "retained_before_retry": 10,
+              "retry_sites": 8
+            }
+          ]
+        },
+        {
+          "blocked_deg": 90,
+          "normal_readings": 24,
+          "worst_attempted_readings": 32,
+          "fixed_readings": 40,
+          "baseline": 13,
+          "actions": [
+            {
+              "angle_deg": 0,
+              "lost_sites": 4,
+              "occurrences": 2,
+              "retained_before_retry": 12,
+              "retry_sites": 4
+            },
+            {
+              "angle_deg": 0,
+              "lost_sites": 8,
+              "occurrences": 1,
+              "retained_before_retry": 11,
+              "retry_sites": 8
+            },
+            {
+              "angle_deg": 180,
+              "lost_sites": 4,
+              "occurrences": 1,
+              "retained_before_retry": 10,
+              "retry_sites": 4
+            },
+            {
+              "angle_deg": 270,
+              "lost_sites": 4,
+              "occurrences": 1,
+              "retained_before_retry": 11,
+              "retry_sites": 4
+            }
+          ]
+        },
+        {
+          "blocked_deg": 180,
+          "normal_readings": 36,
+          "worst_attempted_readings": 44,
+          "fixed_readings": 52,
+          "baseline": 13,
+          "actions": [
+            {
+              "angle_deg": 0,
+              "lost_sites": 4,
+              "occurrences": 1,
+              "retained_before_retry": 11,
+              "retry_sites": 4
+            },
+            {
+              "angle_deg": 90,
+              "lost_sites": 4,
+              "occurrences": 2,
+              "retained_before_retry": 12,
+              "retry_sites": 4
+            },
+            {
+              "angle_deg": 270,
+              "lost_sites": 8,
+              "occurrences": 3,
+              "retained_before_retry": 11,
+              "retry_sites": 8
+            }
+          ]
+        },
+        {
+          "blocked_deg": 270,
+          "normal_readings": 40,
+          "worst_attempted_readings": 48,
+          "fixed_readings": 56,
+          "baseline": 13,
+          "actions": [
+            {
+              "angle_deg": 0,
+              "lost_sites": 4,
+              "occurrences": 3,
+              "retained_before_retry": 12,
+              "retry_sites": 4
+            },
+            {
+              "angle_deg": 90,
+              "lost_sites": 8,
+              "occurrences": 1,
+              "retained_before_retry": 11,
+              "retry_sites": 8
+            },
+            {
+              "angle_deg": 180,
+              "lost_sites": 4,
+              "occurrences": 1,
+              "retained_before_retry": 10,
+              "retry_sites": 4
+            },
+            {
+              "angle_deg": 180,
+              "lost_sites": 8,
+              "occurrences": 2,
+              "retained_before_retry": 11,
+              "retry_sites": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "interval_deg": [
+        40,
+        50
+      ],
+      "side_um": 4574,
+      "plans": [
+        {
+          "blocked_deg": 0,
+          "normal_readings": 60,
+          "worst_attempted_readings": 68,
+          "fixed_readings": 80,
+          "baseline": 13,
+          "actions": [
+            {
+              "angle_deg": 90,
+              "lost_sites": 8,
+              "occurrences": 1,
+              "retained_before_retry": 11,
+              "retry_sites": 8
+            },
+            {
+              "angle_deg": 180,
+              "lost_sites": 4,
+              "occurrences": 3,
+              "retained_before_retry": 12,
+              "retry_sites": 4
+            },
+            {
+              "angle_deg": 180,
+              "lost_sites": 8,
+              "occurrences": 3,
+              "retained_before_retry": 12,
+              "retry_sites": 8
+            },
+            {
+              "angle_deg": 270,
+              "lost_sites": 4,
+              "occurrences": 2,
+              "retained_before_retry": 12,
+              "retry_sites": 4
+            },
+            {
+              "angle_deg": 270,
+              "lost_sites": 8,
+              "occurrences": 1,
+              "retained_before_retry": 10,
+              "retry_sites": 8
+            }
+          ]
+        },
+        {
+          "blocked_deg": 90,
+          "normal_readings": 24,
+          "worst_attempted_readings": 32,
+          "fixed_readings": 40,
+          "baseline": 13,
+          "actions": [
+            {
+              "angle_deg": 0,
+              "lost_sites": 4,
+              "occurrences": 2,
+              "retained_before_retry": 12,
+              "retry_sites": 4
+            },
+            {
+              "angle_deg": 0,
+              "lost_sites": 8,
+              "occurrences": 1,
+              "retained_before_retry": 11,
+              "retry_sites": 8
+            },
+            {
+              "angle_deg": 180,
+              "lost_sites": 4,
+              "occurrences": 1,
+              "retained_before_retry": 10,
+              "retry_sites": 4
+            },
+            {
+              "angle_deg": 270,
+              "lost_sites": 4,
+              "occurrences": 1,
+              "retained_before_retry": 11,
+              "retry_sites": 4
+            }
+          ]
+        },
+        {
+          "blocked_deg": 180,
+          "normal_readings": 36,
+          "worst_attempted_readings": 44,
+          "fixed_readings": 52,
+          "baseline": 13,
+          "actions": [
+            {
+              "angle_deg": 0,
+              "lost_sites": 4,
+              "occurrences": 1,
+              "retained_before_retry": 11,
+              "retry_sites": 4
+            },
+            {
+              "angle_deg": 90,
+              "lost_sites": 4,
+              "occurrences": 2,
+              "retained_before_retry": 12,
+              "retry_sites": 4
+            },
+            {
+              "angle_deg": 270,
+              "lost_sites": 8,
+              "occurrences": 3,
+              "retained_before_retry": 11,
+              "retry_sites": 8
+            }
+          ]
+        },
+        {
+          "blocked_deg": 270,
+          "normal_readings": 40,
+          "worst_attempted_readings": 48,
+          "fixed_readings": 56,
+          "baseline": 13,
+          "actions": [
+            {
+              "angle_deg": 0,
+              "lost_sites": 4,
+              "occurrences": 3,
+              "retained_before_retry": 12,
+              "retry_sites": 4
+            },
+            {
+              "angle_deg": 90,
+              "lost_sites": 8,
+              "occurrences": 1,
+              "retained_before_retry": 11,
+              "retry_sites": 8
+            },
+            {
+              "angle_deg": 180,
+              "lost_sites": 4,
+              "occurrences": 1,
+              "retained_before_retry": 10,
+              "retry_sites": 4
+            },
+            {
+              "angle_deg": 180,
+              "lost_sites": 8,
+              "occurrences": 2,
+              "retained_before_retry": 11,
+              "retry_sites": 8
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -4883,6 +4883,30 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Retrying a flagged exposure
+
+Suppose the controller identifies a lost exposure before leaving the
+inspection pose. We removed each visit in turn from the shorter plans,
+then checked whether the remaining visits or a single four- or eight-site
+retry at that angle would restore all 13 target IDs. The retry must
+succeed apart from the two individual losses allowed across the sequence.
+The count includes the failed attempt.
+
+| Blocked | No outage | Worst with retry | Fixed redundancy | Saved |
+| ---: | ---: | ---: | ---: | ---: |
+| 0° | 60 | 68 | 80 | 12 |
+| 90° | 24 | 32 | 40 | 8 |
+| 180° | 36 | 44 | 52 | 8 |
+| 270° | 40 | 48 | 56 | 8 |
+
+Both roll intervals gave the same counts at ±453 µm drift and 1,681
+sampled translations. Each lost visit required repeating its original
+pattern. With 90° blocked, this saves 20% of attempted readings against
+the fixed plan. Late or silent failures invalidate this retry assumption.
+The simulation does not measure elapsed time or service credits.
+Run `python -m scripts.check_bushing_transfer --retry` for the
+[per-exposure recovery actions](workcell-web-400-retry.json).
+
 ### Loss of one complete inspection pass
 
 A lost exposure can remove four or eight readings together. We allowed

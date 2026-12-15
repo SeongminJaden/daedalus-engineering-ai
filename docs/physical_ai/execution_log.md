@@ -13426,3 +13426,30 @@ WEB job 400 [whole-pass loss study](pai-2-compression.md#loss-of-one-complete-in
 retained all baseline IDs with revised schedules. The public guide
 was checked. Sign-in remains pending. The last verified 13 pending
 reports and 43 credits could not be refreshed. No upload or new report.
+
+### Joint shaft diameter limits
+
+We added ±0.020 mm outside diameter variation to the ±0.100 mm bore
+study. The [four diameter combinations](../../core/assembly/README.md#screen-independent-outside-diameter-and-bore-limits)
+retain the same 285 N command, 1.354 s deadline and 100 N center load.
+The 18.020 mm OD and smallest bore maximize inertia. The 17.980 mm
+OD and largest bore maximize midpoint deflection.
+
+| Nominal bore | Worst motor inertia (10⁻⁶ kg·m²) | Worst deflection | Result |
+| ---: | ---: | ---: | --- |
+| 11.5 mm | 98.85941 | 19.648 µm | Timing fails |
+| 11.6 mm | 98.85362 | 19.793 µm | Timing fails |
+| 11.7 mm | 98.84768 | 19.944 µm | Pass |
+| 11.8 mm | 98.84159 | 20.101 µm | Deflection fails |
+| 11.9 mm | 98.83534 | 20.265 µm | Deflection fails |
+
+Only 11.7 mm passed among the five sampled sizes. Its deflection
+allowance is about 0.056 µm. Thread roots, support flexibility and
+variation in load and material remain unresolved. Run
+`python -m scripts.check_transfer_holding --diameters` for the
+[combined diameter checks](offset-grip-transfer-diameters.json).
+
+WEB job 400 [same-pose retry](pai-2-compression.md#retrying-a-flagged-exposure)
+reduced attempted readings under immediate outage detection. The public
+guide was checked. Sign-in remains pending. The last verified 13 pending
+reports and 43 credits could not be refreshed. No uploads or new reports.

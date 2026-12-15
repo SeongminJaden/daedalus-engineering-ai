@@ -1,0 +1,177 @@
+[
+  {
+    "inputs": {
+      "outer_diameter_m": 0.018,
+      "inner_diameter_m": 0.0115,
+      "length_m": 0.2,
+      "density_kg_m3": 7850,
+      "outer_diameter_limits_m": [
+        0.01798,
+        0.01802
+      ],
+      "inner_diameter_limits_m": [
+        0.0114,
+        0.0116
+      ],
+      "static_bending": {
+        "center_load_n": 100,
+        "young_modulus_pa": 200000000000.0,
+        "max_stress_pa": 15000000.0,
+        "max_deflection_m": 2e-05
+      },
+      "static_torsion": {
+        "torque_nm": 0.4,
+        "shear_modulus_pa": 80000000000.0,
+        "max_shear_stress_pa": 10000000.0,
+        "max_twist_rad": 0.00014
+      }
+    },
+    "command_n": 285.0,
+    "inertia_limit_kg_m2": 9.885281059867149e-05,
+    "worst_inertia_kg_m2": 9.885940608216647e-05,
+    "worst_deflection_m": 1.964788893634605e-05,
+    "timing_passes": false,
+    "structural_passes": true,
+    "combined_pass": false
+  },
+  {
+    "inputs": {
+      "outer_diameter_m": 0.018,
+      "inner_diameter_m": 0.0116,
+      "length_m": 0.2,
+      "density_kg_m3": 7850,
+      "outer_diameter_limits_m": [
+        0.01798,
+        0.01802
+      ],
+      "inner_diameter_limits_m": [
+        0.0115,
+        0.0117
+      ],
+      "static_bending": {
+        "center_load_n": 100,
+        "young_modulus_pa": 200000000000.0,
+        "max_stress_pa": 15000000.0,
+        "max_deflection_m": 2e-05
+      },
+      "static_torsion": {
+        "torque_nm": 0.4,
+        "shear_modulus_pa": 80000000000.0,
+        "max_shear_stress_pa": 10000000.0,
+        "max_twist_rad": 0.00014
+      }
+    },
+    "command_n": 285.0,
+    "inertia_limit_kg_m2": 9.885281059867149e-05,
+    "worst_inertia_kg_m2": 9.885362160252395e-05,
+    "worst_deflection_m": 1.9792772607385773e-05,
+    "timing_passes": false,
+    "structural_passes": true,
+    "combined_pass": false
+  },
+  {
+    "inputs": {
+      "outer_diameter_m": 0.018,
+      "inner_diameter_m": 0.011699999999999999,
+      "length_m": 0.2,
+      "density_kg_m3": 7850,
+      "outer_diameter_limits_m": [
+        0.01798,
+        0.01802
+      ],
+      "inner_diameter_limits_m": [
+        0.0116,
+        0.0118
+      ],
+      "static_bending": {
+        "center_load_n": 100,
+        "young_modulus_pa": 200000000000.0,
+        "max_stress_pa": 15000000.0,
+        "max_deflection_m": 2e-05
+      },
+      "static_torsion": {
+        "torque_nm": 0.4,
+        "shear_modulus_pa": 80000000000.0,
+        "max_shear_stress_pa": 10000000.0,
+        "max_twist_rad": 0.00014
+      }
+    },
+    "command_n": 285.0,
+    "inertia_limit_kg_m2": 9.885281059867149e-05,
+    "worst_inertia_kg_m2": 9.884768423890711e-05,
+    "worst_deflection_m": 1.994365689937819e-05,
+    "timing_passes": true,
+    "structural_passes": true,
+    "combined_pass": true
+  },
+  {
+    "inputs": {
+      "outer_diameter_m": 0.018,
+      "inner_diameter_m": 0.011800000000000001,
+      "length_m": 0.2,
+      "density_kg_m3": 7850,
+      "outer_diameter_limits_m": [
+        0.01798,
+        0.01802
+      ],
+      "inner_diameter_limits_m": [
+        0.0117,
+        0.0119
+      ],
+      "static_bending": {
+        "center_load_n": 100,
+        "young_modulus_pa": 200000000000.0,
+        "max_stress_pa": 15000000.0,
+        "max_deflection_m": 2e-05
+      },
+      "static_torsion": {
+        "torque_nm": 0.4,
+        "shear_modulus_pa": 80000000000.0,
+        "max_shear_stress_pa": 10000000.0,
+        "max_twist_rad": 0.00014
+      }
+    },
+    "command_n": 285.0,
+    "inertia_limit_kg_m2": 9.885281059867149e-05,
+    "worst_inertia_kg_m2": 9.884159132093763e-05,
+    "worst_deflection_m": 2.0100835282856043e-05,
+    "timing_passes": true,
+    "structural_passes": false,
+    "combined_pass": false
+  },
+  {
+    "inputs": {
+      "outer_diameter_m": 0.018,
+      "inner_diameter_m": 0.0119,
+      "length_m": 0.2,
+      "density_kg_m3": 7850,
+      "outer_diameter_limits_m": [
+        0.01798,
+        0.01802
+      ],
+      "inner_diameter_limits_m": [
+        0.0118,
+        0.012
+      ],
+      "static_bending": {
+        "center_load_n": 100,
+        "young_modulus_pa": 200000000000.0,
+        "max_stress_pa": 15000000.0,
+        "max_deflection_m": 2e-05
+      },
+      "static_torsion": {
+        "torque_nm": 0.4,
+        "shear_modulus_pa": 80000000000.0,
+        "max_shear_stress_pa": 10000000.0,
+        "max_twist_rad": 0.00014
+      }
+    },
+    "command_n": 285.0,
+    "inertia_limit_kg_m2": 9.885281059867149e-05,
+    "worst_inertia_kg_m2": 9.883534015511707e-05,
+    "worst_deflection_m": 2.026462062694012e-05,
+    "timing_passes": true,
+    "structural_passes": false,
+    "combined_pass": false
+  }
+]
