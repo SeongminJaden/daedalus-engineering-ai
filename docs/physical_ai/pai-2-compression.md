@@ -4883,6 +4883,33 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Placing nine rays for redundancy
+
+The regular grid depended on one ray near the positive X edge. We kept
+the four corners, the center and the two X edge midpoints. We moved
+the other two midpoints to (850, 25) and (925, 25) µm relative to the
+probe center. We selected these positions on the archived surfaces
+using a 10 µm translation grid. The center remained at (+5, +15) µm
+with the same +2 mm pivot displacement and 90° rotation.
+
+The revised pattern has three rays that exceed the export height gate
+even after the most favorable 25 µm depth correction at every tested
+shift. The smallest excess after correction is only 0.265 µm. Every
+source ray passes under the adverse correction.
+
+| Independent XZ shifts | Pairs | Regular protected after any two losses | Revised protected after any two losses |
+| --- | ---: | ---: | ---: |
+| 5 µm grid, ±50 µm per axis | 194,481 | 0 | 194,481 |
+| Centers of the intervening grid cells | 160,000 | 0 | 160,000 |
+
+The second grid tests positions between the first set of samples on
+the same meshes. The narrow margin and clustered rays limit the result
+to this diagnostic. A wider occlusion could remove all three readings.
+A fresh export is needed to assess generalization.
+
+Run `python -m scripts.check_hinge_scan --layout` for the
+[coordinates and per-ray extrema](hinge-web-413-layout.json).
+
 ### Independent registration and missing depth returns
 
 At the 90° stop with +2 mm pivot error, each cell received an independent

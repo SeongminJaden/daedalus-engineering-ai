@@ -1319,6 +1319,12 @@ def _sample_tether_path(arm,cases,tethers,spec):
 def _holding_assessment(arm,rows,cases,load,size_payload,com_axis,direction,box,tolerance,path_tolerance=None,capacity_sink=None):
     density = get_material(arm.material_id).density_kg_m3
     g = gravity_vector()
+    inertia_key = "payload_linear_acceleration_world_m_s2"
+    acceleration = load.get(inertia_key,[0,0,0])
+    if (not isinstance(acceleration,(list,tuple)) or len(acceleration)!=3 or
+            any(type(v) not in (int,float) or not math.isfinite(v) for v in acceleration)):
+        raise ValueError("Payload acceleration requires three finite world-frame components in m/s²")
+    effective_gravity = g-np.asarray(acceleration)
     names = [j.name for j in arm.actuated_joints()]
     fields = {"tool_mass_kg","tool_com_m","payload_kg","payload_com_m"}
     fixture_fields = {"fixture_mass_kg","fixture_com_m"}
@@ -1336,7 +1342,7 @@ def _holding_assessment(arm,rows,cases,load,size_payload,com_axis,direction,box,
         load.update(fixture_mass_kg=block["mass_kg"],fixture_com_m=block.get("com_m",block["center_m"]))
     if load.keys()&fixture_fields and not fixture_fields<=load.keys():
         raise ValueError("Supply fixture_mass_kg and fixture_com_m together")
-    if not fields<=load.keys() or load.keys()-fields-fixture_fields-{"section_overrides_m","bolt_hardware","cable_routes","cable_clearance","external_point_forces","spring_tethers","spring_tether_path","static_holding_path"}:
+    if not fields<=load.keys() or load.keys()-fields-fixture_fields-{"section_overrides_m","bolt_hardware","cable_routes","cable_clearance","external_point_forces","spring_tethers","spring_tether_path","static_holding_path",inertia_key}:
         raise ValueError("Supply both tool and payload masses and local centers")
     fixed_bodies = [("tool_nm","tool_mass_kg","tool_com_m")]
     if fixture_fields<=load.keys():
@@ -1419,7 +1425,12 @@ def _holding_assessment(arm,rows,cases,load,size_payload,com_axis,direction,box,
                     record["all_limits_pass"] = all(v["passes"] for v in limits.values())
             hardware_torque["spring_tethers"] = records
             components["tethers_nm"] = [math.fsum(r["holding_nm"][axis] for r in records.values()) for axis in names]
-        origin_torque = -position_jacobian(arm,q,point_world=tool[:3,3]).T@g
+        origin_torque = -position_jacobian(arm,q,point_world=tool[:3,3]).T@effective_gravity
+        if inertia_key in load:
+            payload_point = transform_point(tool,load["payload_com_m"])
+            jac = position_jacobian(arm,q,point_world=payload_point)
+            gravity_torque = (-jac.T@g)*load["payload_kg"]
+            acceleration_torque = (jac.T@acceleration)*load["payload_kg"]
         com = list(map(Fraction,load["payload_com_m"]))
         mass = Fraction(load["payload_kg"])
         joints = {}
@@ -1428,7 +1439,7 @@ def _holding_assessment(arm,rows,cases,load,size_payload,com_axis,direction,box,
             bias = sum(map(Fraction,contributions.values()))
             # Translating the point along a tool basis vector changes its
             # linear Jacobian column by joint_axis_world × tool_direction.
-            derivatives = [Fraction(float(-np.cross(fk.joint_axes[axis],direction)@g)) for direction in tool[:3,:3].T]
+            derivatives = [Fraction(float(-np.cross(fk.joint_axes[axis],direction)@effective_gravity)) for direction in tool[:3,:3].T]
             slope = Fraction(float(origin_torque[i]))+sum(c*d for c,d in zip(com,derivatives))
             contributions["workpiece_nm"] = float(mass*slope)
             exact = bias+slope*mass
@@ -1476,6 +1487,8 @@ def _holding_assessment(arm,rows,cases,load,size_payload,com_axis,direction,box,
                         output_headroom_nm=float(limit-abs(worst)),passes=abs(worst)<=limit,
                         continuous_output_headroom_nm=float(continuous_cap-abs(worst)) if continuous_cap is not None else None,
                         continuous_proxy_passes=abs(worst)<=continuous_cap if continuous_cap is not None else None)
+            if inertia_key in load:
+                row["workpiece_breakdown_nm"] = dict(gravity=float(gravity_torque[i]),linear_acceleration=float(acceleration_torque[i]))
             joints[axis] = row
             all_rows.append(row)
         poses[label] = dict(joints=joints,passes=all(r["passes"] for r in joints.values()))

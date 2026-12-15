@@ -9081,3 +9081,22 @@ intervals are empty. Inspect the lower and upper witnesses, constant
 overloads and missing ratings to diagnose the result. The workpiece mass
 entered for the fixed-load screen remains unchanged. No command-line mass
 sizing flag is needed for this path-specific option.
+
+#### Impose a linear acceleration load on the workpiece
+
+Set `"payload_linear_acceleration_world_m_s2":[0,2,0]` in the static load
+specification to apply a prescribed +Y acceleration of 2 m/s² to the workpiece.
+At its center of mass, effective loading is mass times gravity minus mass times
+acceleration. The holding reaction adds the signed term `Jᵀ m a`. Per-pose
+joint rows retain the total workpiece component and provide a separate
+`workpiece_breakdown_nm` for gravity and acceleration.
+
+For the nine-site, spring-free example with 20.61 kg and the same center
+tolerance, the extended shoulder's workpiece gravity contribution is
+**124.098645 N·m** and the acceleration adds **25.309080 N·m**. Peak path
+capacity falls from **20.644338 to 17.147269 kg** and the continuous holding
+proxy from **11.780615 to 9.785025 kg**. The applied acceleration is constant
+in world coordinates at every assessed pose, with no change to tool, fixture,
+housing or cable gravity. This equivalent point-load calculation excludes link
+and rotor dynamics, payload rotational inertia and trajectory-derived
+accelerations. Do not also enter the same inertial force as an external load.

@@ -5,7 +5,7 @@ from pathlib import Path
 from projects.manipulator.drive_mount_gravity import drive_mount_gravity, read_bom
 
 
-def study(data, *, placement=False, capacity=False):
+def study(data, *, placement=False, capacity=False, acceleration=False):
     def read(key):
         return json.loads((data/f"offset-grip-{key}.json").read_text())
 
@@ -27,6 +27,18 @@ def study(data, *, placement=False, capacity=False):
     ]:
         lead = dict(name="lead",point_m=[.11,y,0],anchor_world_m=anchor,
                     rest_length_m=rest,stiffness_n_m=.5,max_extension_m=.15,max_tension_n=.08)
+        if acceleration:
+            if rest!=.37:
+                continue
+            spec = dict(waypoints=route,intervals_per_segment=80,payload_com_tolerance_m=[.0004]*3,size_payload=True)
+            for vector in ([0,0,0],[0,.01,0],[0,.02,0],[0,.10,0],[0,-.10,0],[.1,0,0],[0,0,.1]):
+                trial = dict(load,payload_com_m=[-.1045,*load["payload_com_m"][1:]],spring_tethers=[lead],
+                             static_holding_path=spec,payload_linear_acceleration_world_m_s2=vector)
+                result = drive_mount_gravity(bom,masses,poses,static_loads=trial)["static_holding"]
+                path = result["static_holding_path"]
+                rows.append(dict(acceleration_world_m_s2=vector,center_m=trial["payload_com_m"],inputs=spec,
+                                 samples=path["samples_evaluated"],capacity=path["payload_capacity"]))
+            continue
         if placement or capacity:
             if rest!=.37:
                 continue
@@ -58,6 +70,7 @@ if __name__=="__main__":
     import argparse
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--acceleration",action="store_true",help="Compare prescribed payload inertial loads")
     mode.add_argument("--capacity",action="store_true",help="Compare waypoint and path payload limits")
     mode.add_argument("--placement",action="store_true",help="Screen payload placement on the 370 mm route")
     print(json.dumps(study(Path("docs/physical_ai"),**vars(parser.parse_args())),indent=2,allow_nan=False))

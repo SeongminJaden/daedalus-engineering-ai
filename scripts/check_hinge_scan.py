@@ -109,7 +109,16 @@ def independent_counts(source, exported, bound=.025):
                                                  for loss in (0,1,2)])
 
 
-def study(root, recovery=False, alignment=False, noise=False, registration=False, dropout=False):
+def inspection_layouts():
+    """Keep four corners and the center. Replace two edge midpoints."""
+    regular = np.array([(x,z) for x in (-1000,0,1000) for z in (-1000,0,1000)])
+    focused = regular.copy()
+    focused[[3,5]] = [[850,25],[925,25]]
+    return {"regular":regular,"focused":focused}
+
+
+def study(root, recovery=False, alignment=False, noise=False, registration=False, dropout=False, layout=False):
+    registration = registration or layout
     registration = registration or dropout
     noise = noise or registration
     prior = json.loads(Path("docs/physical_ai/hinge-web-413-workcell.json").read_text())
@@ -152,6 +161,19 @@ def study(root, recovery=False, alignment=False, noise=False, registration=False
             if registration:
                 shifts = np.array([(x,z) for x in range(-200,201,5) for z in range(-200,201,5)])
                 centers = centers[-1]+shifts*1e-6
+            if layout:
+                mask = np.abs(shifts-[5,15]).max(axis=1)<=50
+                # Midpoints of the 20 by 20 cells between the original sites.
+                sites = centers[mask]
+                midpoints = sites.reshape(21,21,2)[:-1,:-1].reshape(-1,2)+2.5e-6
+                scans = {}
+                for key,offsets in inspection_layouts().items():
+                    height,owners = probe(scene,np.vstack((sites,midpoints)),offsets*1e-6)
+                    if not np.isfinite(height).all() or not (owners=="bushing-1-4").all():
+                        raise ValueError("Unexpected target in layout comparison")
+                    scans[key] = (height-.787)*1000
+                samples.append(scans)
+                continue
             if dropout:
                 scans = []
                 for center in ([0,0],[5,15]):
@@ -189,6 +211,18 @@ def study(root, recovery=False, alignment=False, noise=False, registration=False
             row["first_loss_deg"] = float(np.flatnonzero(~hit)[0]/4) if not hit.all() else None
             row["missed_rays"] = int((~np.isfinite(height)).sum())
             samples.append(dict(cell=cell,hinge=hinge,**row))
+    if layout:
+        source,exported = samples
+        rows = []
+        for key,offsets in inspection_layouts().items():
+            errors = np.abs(exported[key])
+            rows.append(dict(layout=key,offsets_um=offsets.tolist(),
+                             maximum_source_error_mm=float(np.abs(source[key]).max()),
+                             minimum_export_error_mm_by_ray=errors.min(axis=0).tolist(),
+                             midpoint_counts=independent_counts(source[key][len(sites):],exported[key][len(sites):]),
+                             **independent_counts(source[key][:len(sites)],exported[key][:len(sites)])))
+        return dict(sha256=prior["sha256"],angle_deg=90,offset_mm=2,step_um=5,half_width_um=50,
+                    center_um=[5,15],depth_bound_mm=.025,rows=rows)
     if dropout:
         rows = [dict(center_um=center,side=side,**independent_counts(source,exported))
                 for (center,side,source),(_,_,exported) in zip(*samples)]
@@ -211,6 +245,7 @@ if __name__=="__main__":
     import argparse
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--layout",action="store_true",help="Compare two nine-ray layouts under dropout")
     mode.add_argument("--dropout",action="store_true",help="Compare independent shifts and missing depth returns")
     mode.add_argument("--registration",action="store_true",help="Shift the nine-ray footprint at 90 degrees")
     mode.add_argument("--noise",action="store_true",help="Bound depth errors at +2 mm pivot displacement")

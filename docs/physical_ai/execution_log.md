@@ -12510,3 +12510,36 @@ showed that one lost ray can hide the discrepancy on the original
 three-by-three grid. Retain the denser control for a revised export.
 The guide and report queue were checked. All 13 reports remained New
 without replies. No new job or report. Balance 43 credits.
+
+### Payload acceleration and elbow margin
+
+2026-12-15. We [applied a prescribed workpiece acceleration](../../core/assembly/README.md#impose-a-linear-acceleration-load-on-the-workpiece)
+at each of 161 sites on the 370 mm route. Tool X remained −104.5 mm
+with ±0.4 mm workpiece center uncertainty per axis. Positive world Y
+points upward. The elbow governed the continuous proxy in every trial.
+
+| Upward acceleration (m/s²) | Continuous proxy capacity | Margin at 20.61 kg |
+| ---: | ---: | ---: |
+| 0 | 20.63272 kg | +22.72 g |
+| 0.01 | 20.61171 kg | +1.71 g |
+| 0.02 | 20.59073 kg | −19.27 g |
+| 0.10 | 20.42445 kg | −185.55 g |
+
+The zero case reproduced the preceding interval. With only the
+workpiece force scaled, the upper mass bound scales by g/(g + a).
+This independent calculation agreed with all vertical trials and
+places the proxy crossing near 0.01081 m/s². The peak limit still
+exceeded 36 kg in every trial. The proxy crossing alone cannot
+determine allowable transient acceleration. A time history of joint
+motion, link and rotor inertia, and thermal duty are still required.
+
+Run `python -m scripts.check_transfer_holding --acceleration` for the
+[seven load cases](offset-grip-transfer-acceleration.json), including
+horizontal accelerations. The +Z case moved the peak constraint from
+tool roll to base yaw.
+
+WEB jobs 413 and 400 [nine-ray placement](pai-2-compression.md#placing-nine-rays-for-redundancy)
+retained three diagnostic rays on both sampled grids. Retest on a
+revised export before generalizing. The guide and queue were reviewed.
+All 13 reports remained New without replies. No new job or report.
+Balance 43 credits.

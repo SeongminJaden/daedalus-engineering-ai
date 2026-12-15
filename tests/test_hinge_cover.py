@@ -171,3 +171,22 @@ def test_independent_translations_and_missing_rays_match_exhaustive_subsets():
                        and all(np.abs(e[list(k)]).max()-.025>.5 for k in subsets)
                        for s in source for e in export)
         assert count==expected
+
+
+def test_focused_layout_keeps_nine_rays_and_three_independent_witnesses():
+    import json
+    from scripts.check_hinge_scan import inspection_layouts
+
+    layouts = inspection_layouts()
+    regular,focused = layouts["regular"],layouts["focused"]
+    assert len(np.unique(focused,axis=0))==9
+    assert np.count_nonzero((regular!=focused).any(axis=1))==2
+    assert np.all(np.abs(focused)<=1000)
+    report = json.loads(REFERENCE.with_name("hinge-web-413-layout.json").read_text())
+    for row in report["rows"]:
+        assert row["offsets_um"]==layouts[row["layout"]].tolist()
+        assert row["maximum_source_error_mm"]+report["depth_bound_mm"]<=.5
+        count = sum(v-report["depth_bound_mm"]>.5 for v in row["minimum_export_error_mm_by_ray"])
+        assert count==(3 if row["layout"]=="focused" else 1)
+        for grid in (row,row["midpoint_counts"]):
+            assert grid["protected_pairs_by_missing_rays"]==[grid["pairs"] if count>loss else 0 for loss in range(3)]

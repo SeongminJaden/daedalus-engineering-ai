@@ -1665,3 +1665,40 @@ def test_path_payload_interval_intersects_explicit_pose_center_corners_and_repla
     proxy=run(active,center,static_holding_path=path)["static_holding_path"]["payload_capacity"]["continuous_proxy"]
     assert proxy["status"]=="unassessed" and proxy["missing_ratings"][0]["joint"]==names[0]
     with pytest.raises(ValueError): run(active,center,static_holding_path=dict(path,size_payload=1))
+
+
+def test_workpiece_linear_acceleration_equivalent_world_force_and_path_mass_scaling():
+    from core.assembly import gravity_vector
+    rows,masses,names=study_inputs()
+    for row in rows:
+        row.update(ratio=10.,blocked_output_transfer_factor=.5,motor_torque_rating_nm=40.,
+                   output_torque_rating_nm=150.,motor_continuous_torque_nm=20.)
+    poses={"a":[0,-.3,.4,.2,0,0],"b":[.4,.3,-.4,-.3,.2,.4]}
+    c=[.05,.03,-.02]; mass=2.
+    base=dict(tool_mass_kg=.3,tool_com_m=[.02,0,0],payload_kg=mass,payload_com_m=c,
+              static_holding_path=dict(waypoints=["a","b"],intervals_per_segment=2,size_payload=True,payload_com_tolerance_m=[.003]*3))
+    def run(**patch):
+        return drive_mount_gravity(rows,masses,poses,static_loads=dict(base,**patch),size_static_payload=True)["static_holding"]
+    acceleration=[1.5,-.3,2.]
+    loaded=run(payload_linear_acceleration_world_m_s2=acceleration)
+    replay=run(external_point_forces=[dict(name="inertial",force_frame="world",point_m=c,force_n=[-mass*v for v in acceleration])])
+    for label in poses:
+        for axis in names:
+            row=loaded["poses"][label]["joints"][axis]
+            equivalent=replay["poses"][label]["joints"][axis]
+            assert row["signed_holding_nm"]==pytest.approx(equivalent["signed_holding_nm"],abs=1e-12)
+            assert row["workpiece_breakdown_nm"]["linear_acceleration"]==pytest.approx(equivalent["components_nm"]["external_forces_nm"],abs=1e-12)
+            assert sum(row["workpiece_breakdown_nm"].values())==pytest.approx(row["components_nm"]["workpiece_nm"],abs=1e-12)
+    baseline=run()
+    doubled=run(payload_linear_acceleration_world_m_s2=(-gravity_vector()).tolist())
+    zero=run(payload_linear_acceleration_world_m_s2=[0,0,0])
+    for mode in ("peak","continuous_proxy"):
+        capacity=baseline["static_holding_path"]["payload_capacity"][mode]["maximum_payload_kg"]
+        assert doubled["static_holding_path"]["payload_capacity"][mode]["maximum_payload_kg"]==pytest.approx(capacity/2)
+        assert zero["static_holding_path"]["payload_capacity"][mode]["maximum_payload_kg"]==capacity
+    freefall=run(payload_linear_acceleration_world_m_s2=gravity_vector().tolist())
+    assert freefall["static_holding_path"]["payload_capacity"]["peak"]["maximum_payload_kg"] is None
+    assert freefall["static_holding_path"]["payload_capacity"]["peak"]["status"]=="feasible"
+    for bad in (None,[1,2],[0,float("nan"),0],[False,0,0]):
+        with pytest.raises(ValueError,match="Payload acceleration"):
+            run(payload_linear_acceleration_world_m_s2=bad)
