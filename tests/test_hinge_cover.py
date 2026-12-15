@@ -462,3 +462,24 @@ def test_recovery_passes_keep_original_ids_and_bound_shorter_schedules():
             best = max(len(target)-len(missing(angles+list(extra)))
                        for extra in combinations_with_replacement(angles,visits-4))
             assert best==case["best_shorter"]<case["recovered_total"]
+
+
+def test_mixed_pass_recovery_replays_every_original_two_loss_id():
+    import json
+    from scripts.check_three_visits import study
+
+    data = REFERENCE.parent
+    report = study(data,recover=True)
+    assert report==json.loads((data/"workcell-web-400-mixed-passes.json").read_text())
+    rows = json.loads((data/"workcell-web-400-mirror.json").read_text())["rows"]
+    targets = [r for r in rows if sum(r["minimum_outliers"])>=3]
+    assert len(targets)==13
+    assert [r["readings"] for r in report["cases"]]==[44,20,36,32]
+    for case in report["cases"]:
+        plan = case["schedule"]
+        assert {r["angle_deg"] for r in plan}=={0,90,180,270}-{case["blocked_deg"]}
+        assert case["best_cheaper"]<13==case["retained"]
+        assert sum(4*r["four_site"]+8*r["eight_site"] for r in plan)==case["readings"]
+        for part in targets:
+            assert sum(r["four_site"]*part["minimum_outliers"][r["angle_deg"]//90]+
+                       r["eight_site"]*part["paired"][r["angle_deg"]//90] for r in plan)>2

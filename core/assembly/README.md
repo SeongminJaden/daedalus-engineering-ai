@@ -9554,3 +9554,38 @@ has no setting in this interval. With a 370 N ceiling even the specified
 setpoint fails. Increasing pad radius cannot repair that force overload.
 This check models the normal contact reactions. Linkage transmission and
 actuator current limits require their own analysis.
+
+#### Size a motor for one opposed-thread closing screw
+
+Model one motor rotating a screw with right- and left-hand threads of
+equal lead. Enter jaw travel per revolution of the screw, motor revolutions
+per screw revolution, the overall forward closing efficiency and the motor's
+available steady closing torque. One screw revolution advances both jaws,
+so the gap closes by twice the entered lead.
+
+```sh
+jq '.static_holding_path.parallel_jaw_grasp.opposed_screw_drive={
+      lead_per_jaw_m_per_rev:0.002,motor_to_screw_ratio:4,
+      closing_efficiency:0.5,motor_torque_limit_nm:0.09}' \
+  /tmp/daedalus-pad-grid.json > /tmp/daedalus-pad-screw.json
+d=docs/physical_ai
+.venv/bin/python -m projects.manipulator.drive_mount_gravity \
+  "$d/offset-grip-flex-bom.csv" "$d/offset-grip-flex-masses.json" \
+  "$d/offset-grip-mount-poses.json" --static-loads /tmp/daedalus-pad-screw.json \
+  | jq '.static_holding.static_holding_path.parallel_jaw_grasp.soft_finger_pad |
+        {opposed_screw_drive,constant_preload_interval}'
+```
+
+At a mean preload of 270 N per jaw the two reactions sum to 540 N.
+A 2 mm lead, 4:1 reduction and 50% aggregate closing efficiency require
+**0.085944 N·m** at the motor. The 0.09 N·m motor ceiling permits a
+maximum mean preload of **282.743339 N**. The 270 N setpoint passes at
+nominal force. The available range of 248.081541–282.743339 N cannot
+accommodate the specified ±20 N error. The inverse bound enters the
+command and grid checks alongside the pressure and per-jaw force limits.
+
+The shaft torque equals the sum of the normal reactions times the per-jaw
+lead divided by `2π × reduction × closing efficiency`. This virtual-work
+calculation models slow forward closure under the specified load. Starting
+friction, acceleration, reverse efficiency, self-locking, holding current
+and heating need separate data.

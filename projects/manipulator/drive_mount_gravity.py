@@ -1333,7 +1333,7 @@ def _payload_point_acceleration(fk,names,point,qd,qdd):
 
 def _parallel_jaw_inputs(spec):
     fields = {"jaw_normal_tool","friction_coefficient"}
-    if not isinstance(spec,dict) or not fields<=spec.keys() or spec.keys()-fields-{"preload_per_jaw_n","contact_spacing_m","contact_midpoint_tool_m","soft_finger_pad_radius_m","max_mean_pad_pressure_pa","preload_tolerance_n","preload_step_n","max_jaw_force_n"}:
+    if not isinstance(spec,dict) or not fields<=spec.keys() or spec.keys()-fields-{"preload_per_jaw_n","contact_spacing_m","contact_midpoint_tool_m","soft_finger_pad_radius_m","max_mean_pad_pressure_pa","preload_tolerance_n","preload_step_n","max_jaw_force_n","opposed_screw_drive"}:
         raise ValueError("Specify a jaw normal, friction coefficient and optional mean preload per jaw")
     normal,mu = spec["jaw_normal_tool"],spec["friction_coefficient"]
     if (not isinstance(normal,(tuple,list)) or len(normal)!=3
@@ -1372,7 +1372,27 @@ def _parallel_jaw_inputs(spec):
     if "max_jaw_force_n" in spec and (pressure is None or type(max_force) not in (float,int)
             or not math.isfinite(max_force) or max_force<0):
         raise ValueError("A per-jaw force ceiling requires a finite-pad pressure analysis and a finite nonnegative force")
-    return unit/np.linalg.norm(unit),mu,preload,spacing,midpoint,radius,pressure,max_force
+    screw = None
+    if "opposed_screw_drive" in spec:
+        drive = spec["opposed_screw_drive"]
+        keys = {"lead_per_jaw_m_per_rev","motor_to_screw_ratio","closing_efficiency","motor_torque_limit_nm"}
+        if (pressure is None or not isinstance(drive,dict) or drive.keys()!=keys
+                or any(type(v) not in (float,int) or not math.isfinite(v) for v in drive.values())
+                or drive["lead_per_jaw_m_per_rev"]<=0 or drive["motor_to_screw_ratio"]<=0
+                or not 0<drive["closing_efficiency"]<=1 or drive["motor_torque_limit_nm"]<0):
+            raise ValueError("Opposed screw sizing requires finite-pad pressure analysis, positive per-jaw lead and ratio, efficiency in (0,1] and nonnegative motor torque limit")
+        # One screw revolution advances each jaw by one lead. Opposing spatial forces both do closing work.
+        factor = Fraction(drive["lead_per_jaw_m_per_rev"])/(Fraction(math.tau)*Fraction(drive["motor_to_screw_ratio"])*Fraction(drive["closing_efficiency"]))
+        rating = Fraction(drive["motor_torque_limit_nm"])
+        upper = rating/(2*factor)
+        demand = 2*Fraction(preload)*factor
+        upper_float = float(upper)
+        if Fraction(upper_float)>upper:
+            upper_float = math.nextafter(upper_float,-math.inf)
+        screw = (upper,dict(inputs=drive,sum_normal_reactions_n=2*preload,
+                    required_motor_closing_torque_nm=float(demand),motor_torque_headroom_nm=float(rating-demand),
+                    maximum_mean_preload_per_jaw_n=upper_float,passes=demand<=rating))
+    return unit/np.linalg.norm(unit),mu,preload,spacing,midpoint,radius,pressure,max_force,screw
 
 
 def _preload_command_range(lower,upper,tolerance,command):
@@ -1445,7 +1465,7 @@ def _preload_command_grid(tracking,step,command):
 
 
 def _parallel_jaw_demand(force_world,rotation,jaw,payload_com=None):
-    normal,mu,preload,spacing,midpoint,radius,pressure,max_force = jaw
+    normal,mu,preload,spacing,midpoint,radius,pressure,max_force,screw = jaw
     force = rotation.T@force_world
     axial = float(normal@force)
     tangential = math.hypot(*np.cross(normal,force))
@@ -1517,6 +1537,8 @@ def _parallel_jaw_demand(force_world,rotation,jaw,payload_com=None):
                     reaction = Fraction(preload)+offsets[k]
                     margin = Fraction(max_force)-reaction
                     pad["force_by_side"][k] = dict(normal_force_n=float(reaction),headroom_n=float(margin),passes=margin>=0)
+            if screw is not None:
+                upper_bounds["screw_motor_torque"] = screw[0]
             lo,hi = max(lower_bounds.values()),min(upper_bounds.values())
             minimum,maximum = float(lo),float(hi)
             if Fraction(minimum)<lo:
@@ -1543,6 +1565,11 @@ def _parallel_jaw_demand(force_world,rotation,jaw,payload_com=None):
                 if exceeded:
                     pad.update(passes=False,status="jaw_force_exceeded",required_pad_radius_m=None,
                                governing_radius_criteria=exceeded)
+            if screw is not None and not screw[1]["passes"]:
+                if pad["required_pad_radius_m"] is not None:
+                    pad["governing_radius_criteria"] = []
+                pad["governing_radius_criteria"].append("screw_motor_torque")
+                pad.update(passes=False,status="closing_motor_torque_exceeded",required_pad_radius_m=None)
     return row
 
 
@@ -2200,6 +2227,8 @@ def _static_holding_path(arm,rows,mounts,checked,load):
             if jaw[6] is not None:
                 result["parallel_jaw_grasp"]["soft_finger_pad"]["pressure"] = dict(maximum_mean_pressure_pa=jaw[6],
                         by_side=pressure_worst,passes=all(v["passes"] for v in pressure_worst.values()) if grasp_sites else None)
+                if jaw[8] is not None:
+                    result["parallel_jaw_grasp"]["soft_finger_pad"]["opposed_screw_drive"] = dict(jaw[8][1])
                 if jaw[7] is not None:
                     force_records = {side:v[1] for side,v in force_worst.items()}
                     governing = max(force_worst.values(),key=lambda v:v[0])[1] if grasp_sites else None

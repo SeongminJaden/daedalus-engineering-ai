@@ -1,0 +1,109 @@
+{
+  "sha256": {
+    "workcell.glb": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+    "decoded.glb": "37e6db59740c0376ad0824230ffd6ae00113530ef4f37d8edb8c2a03b02629cb"
+  },
+  "mirror_report_sha256": "6cf897880095c1b6abd8c13d5b5786d52a877a6b3e3d08680fbd3c77bb329a96",
+  "cases": [
+    {
+      "blocked_deg": 0,
+      "baseline": 13,
+      "retained": 13,
+      "readings": 44,
+      "visits": 7,
+      "best_cheaper": 12,
+      "schedule": [
+        {
+          "angle_deg": 90,
+          "four_site": 0,
+          "eight_site": 1
+        },
+        {
+          "angle_deg": 180,
+          "four_site": 1,
+          "eight_site": 2
+        },
+        {
+          "angle_deg": 270,
+          "four_site": 2,
+          "eight_site": 1
+        }
+      ]
+    },
+    {
+      "blocked_deg": 90,
+      "baseline": 13,
+      "retained": 13,
+      "readings": 20,
+      "visits": 4,
+      "best_cheaper": 11,
+      "schedule": [
+        {
+          "angle_deg": 0,
+          "four_site": 1,
+          "eight_site": 1
+        },
+        {
+          "angle_deg": 180,
+          "four_site": 1,
+          "eight_site": 0
+        },
+        {
+          "angle_deg": 270,
+          "four_site": 1,
+          "eight_site": 0
+        }
+      ]
+    },
+    {
+      "blocked_deg": 180,
+      "baseline": 13,
+      "retained": 13,
+      "readings": 36,
+      "visits": 5,
+      "best_cheaper": 12,
+      "schedule": [
+        {
+          "angle_deg": 0,
+          "four_site": 0,
+          "eight_site": 1
+        },
+        {
+          "angle_deg": 90,
+          "four_site": 1,
+          "eight_site": 0
+        },
+        {
+          "angle_deg": 270,
+          "four_site": 0,
+          "eight_site": 3
+        }
+      ]
+    },
+    {
+      "blocked_deg": 270,
+      "baseline": 13,
+      "retained": 13,
+      "readings": 32,
+      "visits": 6,
+      "best_cheaper": 12,
+      "schedule": [
+        {
+          "angle_deg": 0,
+          "four_site": 1,
+          "eight_site": 1
+        },
+        {
+          "angle_deg": 90,
+          "four_site": 0,
+          "eight_site": 1
+        },
+        {
+          "angle_deg": 180,
+          "four_site": 3,
+          "eight_site": 0
+        }
+      ]
+    }
+  ]
+}

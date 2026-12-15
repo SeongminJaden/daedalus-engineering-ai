@@ -5,7 +5,8 @@ from pathlib import Path
 from projects.manipulator.drive_mount_gravity import drive_mount_gravity, read_bom
 
 
-def study(data, *, placement=False, capacity=False, acceleration=False, timed=False, speed=False, rotor=False, envelopes=False, rms=False, cycle=False, release=False, pickup=False, grasp=False, contacts=False, pads=False, pressure=False, preload_range=False, tracking=False, grid=False, jaw_limit=False):
+def study(data, *, placement=False, capacity=False, acceleration=False, timed=False, speed=False, rotor=False, envelopes=False, rms=False, cycle=False, release=False, pickup=False, grasp=False, contacts=False, pads=False, pressure=False, preload_range=False, tracking=False, grid=False, jaw_limit=False, screw=False):
+    jaw_limit = jaw_limit or screw
     grid = grid or jaw_limit
     tracking = tracking or grid
     preload_range = preload_range or tracking
@@ -84,6 +85,8 @@ def study(data, *, placement=False, capacity=False, acceleration=False, timed=Fa
                                 cases = [(.4,r,289.,step) for r,step in ((16,1),(16,5),(16,15),(17,15))]
                             if jaw_limit:
                                 cases = [(.4,17,315.,15,cap) for cap in (395,400,420,426,427,460)]
+                            if screw:
+                                cases = [(.4,17,300.,15,420,torque) for torque in (.090,.094,.096,.098,.099,.110)]
                             for mu,radius_mm,preload,*settings in cases:
                                 spec["parallel_jaw_grasp"] = dict(jaw_normal_tool=[0,1,0],friction_coefficient=mu,
                                     preload_per_jaw_n=preload,contact_spacing_m=.08,contact_midpoint_tool_m=midpoint,
@@ -96,13 +99,19 @@ def study(data, *, placement=False, capacity=False, acceleration=False, timed=Fa
                                     spec["parallel_jaw_grasp"]["preload_step_n"] = settings[0]
                                 if jaw_limit:
                                     spec["parallel_jaw_grasp"]["max_jaw_force_n"] = settings[1]
+                                if screw:
+                                    spec["parallel_jaw_grasp"]["opposed_screw_drive"] = dict(
+                                        lead_per_jaw_m_per_rev=.002,motor_to_screw_ratio=4,
+                                        closing_efficiency=.5,motor_torque_limit_nm=settings[2])
                                 report = drive_mount_gravity(bom,masses,poses,static_loads=trial)["static_holding"]
                                 grasp_result = report["static_holding_path"]["parallel_jaw_grasp"]
                                 if preload_range:
                                     pad = grasp_result["soft_finger_pad"]
                                     interval = pad["constant_preload_interval"]
                                     assert pad["passes"] == interval["specified_preload_passes"]
-                                    if jaw_limit:
+                                    if screw:
+                                        interval = dict(interval,opposed_screw_drive=pad["opposed_screw_drive"])
+                                    elif jaw_limit:
                                         interval = dict(interval,jaw_force=pad["jaw_force"])
                                     rows.append(dict(center_m=center,inputs=grasp_result["inputs"],**interval))
                                     continue
@@ -227,6 +236,7 @@ if __name__=="__main__":
     import argparse
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--screw",action="store_true",help="Size an opposed screw for the 17 mm pads")
     mode.add_argument("--jaw-limit",action="store_true",help="Compare per-jaw reaction limits at 15 N command increments")
     mode.add_argument("--grid",action="store_true",help="Select discrete jaw commands under tracking error")
     mode.add_argument("--tracking",action="store_true",help="Screen jaw commands with a 10 N tracking tolerance")

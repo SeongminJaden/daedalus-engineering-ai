@@ -4883,6 +4883,38 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Mixed probe patterns with one blocked approach
+
+The original four-site probe left two baseline bushings unresolved
+when 180° was blocked. We added a second pattern that measures those
+four sites and their reflections in a single registration. The eight
+readings share the shift within a pass. Separate passes can shift
+independently. Both patterns passed the source height gate.
+
+We required at least one visit to each accessible direction and a
+guaranteed discrepancy for each of the same 13 export bushings after
+two lost readings per part. Each cell lists the number of four-site
+and eight-site visits in that order. A dash marks the blocked direction.
+
+| Blocked | 0° | 90° | 180° | 270° | Visits | Readings per part | Most IDs at lower cost |
+| ---: | --- | --- | --- | --- | ---: | ---: | ---: |
+| 0° | — | 0, 1 | 1, 2 | 2, 1 | 7 | 44 | 12 |
+| 90° | 1, 1 | — | 1, 0 | 1, 0 | 4 | 20 | 11 |
+| 180° | 0, 1 | 1, 0 | — | 0, 3 | 5 | 36 | 12 |
+| 270° | 1, 1 | 0, 1 | 3, 0 | — | 6 | 32 | 12 |
+
+For the 180° blockage, three mirrored passes at 270° contribute at
+least three outliers for bushing-1-0 and nine for bushing-1-5.
+We minimized readings, breaking ties by visits. Each eight-site pass
+includes the original four sites, so the three strongest passes per
+angle suffice for the three-outlier threshold. A separate enumeration
+through eleven visits without an angle cap reproduced all four minima.
+
+Run `python -m scripts.check_three_visits --recover` for the
+[per-direction schedules](workcell-web-400-mixed-passes.json).
+These are retrospective schedules on the archived meshes. The wider
+field of view, fixture clearance and sensor timing remain unverified.
+
 ### Recovering the original bushing identities
 
 After one pass at each accessible direction, how many additional

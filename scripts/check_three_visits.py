@@ -1,6 +1,7 @@
 """Compare three visits at the same sixteen-reading budget on archived job 400."""
+import argparse
 import hashlib
-from itertools import permutations
+from itertools import permutations, product
 import json
 from pathlib import Path
 
@@ -20,7 +21,27 @@ def choose(parts):
     return max(permutations(range(4),2),key=lambda p:scores(parts,*p)[::-1])
 
 
-def study(data):
+def recovery(parts, blocked):
+    """Minimize readings for the original two-loss IDs, then minimize visits."""
+    angles = [i for i in range(4) if i!=blocked]
+    targets = [r for r in parts if sum(r["minimum_outliers"])>2]
+    # Three positive minima suffice. No fourth pass at an angle can add a guarantee.
+    options = [(n,m) for n in range(4) for m in range(4) if 1<=n+m<=3]
+    plans = []
+    for plan in product(options,repeat=3):
+        def hits(r):
+            return sum(n*r["minimum_outliers"][a]+m*r["paired"][a]
+                       for a,(n,m) in zip(angles,plan))
+        kept = sum(hits(r)>2 for r in targets)
+        plans.append((-kept,sum(4*n+8*m for n,m in plan),sum(n+m for n,m in plan),plan))
+    negative,readings,visits,plan = min(plans)
+    return dict(blocked_deg=90*blocked,baseline=len(targets),retained=-negative,
+                readings=readings,visits=visits,best_cheaper=max(
+                    (-k for k,c,_,_ in plans if c<readings),default=None),
+                schedule=[dict(angle_deg=90*a,four_site=n,eight_site=m) for a,(n,m) in zip(angles,plan)])
+
+
+def study(data, recover=False):
     path = data/"workcell-web-400-mirror.json"
     prior = json.loads(path.read_bytes())
     base = json.loads((data/"workcell-web-400-quarter-turns.json").read_text())
@@ -29,6 +50,13 @@ def study(data):
         r["name"]!=b["name"] or r["minimum_outliers"]!=b["minimum_outliers"]
         for r,b in zip(rows,base["rows"],strict=True)):
         raise ValueError("Four-visit control mismatch")
+    if recover:
+        if any(prior[k]!=base[k] for k in ("step_um","offsets_um")) or any(
+                len(r["paired"])!=4 or any(not s<=p<=s+4 for s,p in
+                zip(r["minimum_outliers"],r["paired"],strict=True)) for r in rows):
+            raise ValueError("Inconsistent paired control")
+        return dict(sha256=prior["sha256"],mirror_report_sha256=hashlib.sha256(path.read_bytes()).hexdigest(),
+                    cases=[recovery(rows,b) for b in range(4)])
     cases = [dict(eight_site_deg=90*p,omitted_deg=90*s,coverage=scores(rows,p,s))
              for p,s in permutations(range(4),2)]
     folds = []
@@ -45,4 +73,6 @@ def study(data):
 
 
 if __name__=="__main__":
-    print(json.dumps(study(Path("docs/physical_ai")),indent=2))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--recover",action="store_true",help="Mix four and eight sites after losing one approach")
+    print(json.dumps(study(Path("docs/physical_ai"),parser.parse_args().recover),indent=2))

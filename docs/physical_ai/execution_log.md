@@ -13027,3 +13027,37 @@ WEB job 400 [recovery passes](pai-2-compression.md#recovering-the-original-bushi
 restored every two-loss baseline ID only for a blocked 90° approach.
 The WEB guide and queue were checked. All 13 reports remained New
 without replies. No uploads or new reports. Balance 43 credits.
+
+### Opposed screw closing torque
+
+The [opposed-thread drive](../../core/assembly/README.md#size-a-motor-for-one-opposed-thread-closing-screw)
+advances each jaw 2 mm per screw revolution. We assumed four motor
+revolutions per screw turn and 50% overall closing efficiency. The
+20.61 kg example retains the 17 mm pads, 420 N individual contact
+limit, 15 N increment and ±10 N tracking error.
+
+At a mean command of 300 N the two normal reactions sum to 600 N.
+The equivalent slow closing torque is **0.095493 N·m** at nominal
+preload and **0.098676 N·m** at the upper tracking limit.
+
+| Motor limit (N·m) | 300 N nominal | 300 N with error | Command nearest allowable midpoint |
+| ---: | --- | --- | ---: |
+| 0.090 | Fail | Fail | None |
+| 0.094 | Fail | Fail | 285 N |
+| 0.096 | Pass | Fail | 285 N |
+| 0.098 | Pass | Fail | 285 N |
+| 0.099 | Pass | Pass | 285 N |
+| 0.110 | Pass | Pass | 300 N |
+
+At 0.110 N·m the individual reaction limit controls the upper bound.
+Run `python -m scripts.check_transfer_holding --screw` for the
+[six torque limits](offset-grip-transfer-screw.json). This forward
+closure estimate excludes starting torque, acceleration, backdriving,
+holding current and thermal limits. It does not establish motor sizing
+for the complete duty cycle.
+
+WEB job 400 [mixed patterns](pai-2-compression.md#mixed-probe-patterns-with-one-blocked-approach)
+recovered the 13 baseline guarantees for each single blocked direction
+in offline replay. The guide and issue queue were checked. All 13
+reports remained New without replies. No uploads or new reports.
+Balance 43 credits.

@@ -1,0 +1,752 @@
+[
+  {
+    "center_m": [
+      -0.1045,
+      0.03555,
+      -0.00059
+    ],
+    "inputs": {
+      "jaw_normal_tool": [
+        0,
+        1,
+        0
+      ],
+      "friction_coefficient": 0.4,
+      "preload_per_jaw_n": 300.0,
+      "contact_spacing_m": 0.08,
+      "contact_midpoint_tool_m": [
+        -0.09949999999999999,
+        0.03555,
+        -0.00059
+      ],
+      "soft_finger_pad_radius_m": 0.017,
+      "max_mean_pad_pressure_pa": 500000.0,
+      "preload_tolerance_n": 10.0,
+      "preload_step_n": 15,
+      "max_jaw_force_n": 420,
+      "opposed_screw_drive": {
+        "lead_per_jaw_m_per_rev": 0.002,
+        "motor_to_screw_ratio": 4,
+        "closing_efficiency": 0.5,
+        "motor_torque_limit_nm": 0.09
+      }
+    },
+    "status": "feasible",
+    "feasible": true,
+    "minimum_preload_per_jaw_n": 271.860097299962,
+    "maximum_preload_per_jaw_n": 282.74333882308133,
+    "lower_witness": {
+      "time_s": 10.0,
+      "time_fraction": 1.0,
+      "payload_acceleration_world_m_s2": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "payload_kg": 20.61,
+      "segment_index": 2,
+      "start": "primary",
+      "end": "tilted",
+      "fraction": 1.0,
+      "joint_angles_rad": [
+        0.4,
+        -0.4,
+        0.8,
+        0.7,
+        -0.6,
+        0.2
+      ],
+      "bound_n": 271.860097299962,
+      "criteria": [
+        "coupled_torsion"
+      ]
+    },
+    "upper_witness": {
+      "time_s": 3.0,
+      "time_fraction": 0.0,
+      "payload_acceleration_world_m_s2": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "payload_kg": 20.61,
+      "segment_index": 1,
+      "start": "folded",
+      "end": "primary",
+      "fraction": 0.0,
+      "joint_angles_rad": [
+        0.0,
+        0.7,
+        -1.4,
+        0.0,
+        0.7,
+        0.0
+      ],
+      "bound_n": 282.74333882308133,
+      "criteria": [
+        "screw_motor_torque"
+      ]
+    },
+    "specified_preload_passes": false,
+    "command_tracking": {
+      "tolerance_n": 10.0,
+      "minimum_command_per_jaw_n": null,
+      "maximum_command_per_jaw_n": null,
+      "midpoint_command_n": 277.3017180615217,
+      "maximum_symmetric_error_n": 5.441620761559648,
+      "specified_command_error_capacity_n": null,
+      "specified_command_passes": false,
+      "status": "infeasible_tracking",
+      "command_grid": {
+        "step_n": 15,
+        "status": "infeasible_tracking",
+        "minimum_index": null,
+        "maximum_index": null,
+        "recommended_index": null,
+        "recommended_command_n": null,
+        "recommended_command_decimal_n": null,
+        "residual_margin_n": null,
+        "specified_command_on_grid": true,
+        "specified_command_passes": false
+      }
+    },
+    "opposed_screw_drive": {
+      "inputs": {
+        "lead_per_jaw_m_per_rev": 0.002,
+        "motor_to_screw_ratio": 4,
+        "closing_efficiency": 0.5,
+        "motor_torque_limit_nm": 0.09
+      },
+      "sum_normal_reactions_n": 600.0,
+      "required_motor_closing_torque_nm": 0.09549296585513721,
+      "motor_torque_headroom_nm": -0.005492965855137211,
+      "maximum_mean_preload_per_jaw_n": 282.74333882308133,
+      "passes": false
+    }
+  },
+  {
+    "center_m": [
+      -0.1045,
+      0.03555,
+      -0.00059
+    ],
+    "inputs": {
+      "jaw_normal_tool": [
+        0,
+        1,
+        0
+      ],
+      "friction_coefficient": 0.4,
+      "preload_per_jaw_n": 300.0,
+      "contact_spacing_m": 0.08,
+      "contact_midpoint_tool_m": [
+        -0.09949999999999999,
+        0.03555,
+        -0.00059
+      ],
+      "soft_finger_pad_radius_m": 0.017,
+      "max_mean_pad_pressure_pa": 500000.0,
+      "preload_tolerance_n": 10.0,
+      "preload_step_n": 15,
+      "max_jaw_force_n": 420,
+      "opposed_screw_drive": {
+        "lead_per_jaw_m_per_rev": 0.002,
+        "motor_to_screw_ratio": 4,
+        "closing_efficiency": 0.5,
+        "motor_torque_limit_nm": 0.094
+      }
+    },
+    "status": "feasible",
+    "feasible": true,
+    "minimum_preload_per_jaw_n": 271.860097299962,
+    "maximum_preload_per_jaw_n": 295.3097094374405,
+    "lower_witness": {
+      "time_s": 10.0,
+      "time_fraction": 1.0,
+      "payload_acceleration_world_m_s2": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "payload_kg": 20.61,
+      "segment_index": 2,
+      "start": "primary",
+      "end": "tilted",
+      "fraction": 1.0,
+      "joint_angles_rad": [
+        0.4,
+        -0.4,
+        0.8,
+        0.7,
+        -0.6,
+        0.2
+      ],
+      "bound_n": 271.860097299962,
+      "criteria": [
+        "coupled_torsion"
+      ]
+    },
+    "upper_witness": {
+      "time_s": 3.0,
+      "time_fraction": 0.0,
+      "payload_acceleration_world_m_s2": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "payload_kg": 20.61,
+      "segment_index": 1,
+      "start": "folded",
+      "end": "primary",
+      "fraction": 0.0,
+      "joint_angles_rad": [
+        0.0,
+        0.7,
+        -1.4,
+        0.0,
+        0.7,
+        0.0
+      ],
+      "bound_n": 295.3097094374405,
+      "criteria": [
+        "screw_motor_torque"
+      ]
+    },
+    "specified_preload_passes": false,
+    "command_tracking": {
+      "tolerance_n": 10.0,
+      "minimum_command_per_jaw_n": 281.860097299962,
+      "maximum_command_per_jaw_n": 285.3097094374405,
+      "midpoint_command_n": 283.58490336870125,
+      "maximum_symmetric_error_n": 11.72480606873927,
+      "specified_command_error_capacity_n": null,
+      "specified_command_passes": false,
+      "status": "feasible",
+      "command_grid": {
+        "step_n": 15,
+        "status": "feasible",
+        "minimum_index": 19,
+        "maximum_index": 19,
+        "recommended_index": 19,
+        "recommended_command_n": 285.0,
+        "recommended_command_decimal_n": "285",
+        "residual_margin_n": 0.3097094374405,
+        "specified_command_on_grid": true,
+        "specified_command_passes": false
+      }
+    },
+    "opposed_screw_drive": {
+      "inputs": {
+        "lead_per_jaw_m_per_rev": 0.002,
+        "motor_to_screw_ratio": 4,
+        "closing_efficiency": 0.5,
+        "motor_torque_limit_nm": 0.094
+      },
+      "sum_normal_reactions_n": 600.0,
+      "required_motor_closing_torque_nm": 0.09549296585513721,
+      "motor_torque_headroom_nm": -0.0014929658551372069,
+      "maximum_mean_preload_per_jaw_n": 295.3097094374405,
+      "passes": false
+    }
+  },
+  {
+    "center_m": [
+      -0.1045,
+      0.03555,
+      -0.00059
+    ],
+    "inputs": {
+      "jaw_normal_tool": [
+        0,
+        1,
+        0
+      ],
+      "friction_coefficient": 0.4,
+      "preload_per_jaw_n": 300.0,
+      "contact_spacing_m": 0.08,
+      "contact_midpoint_tool_m": [
+        -0.09949999999999999,
+        0.03555,
+        -0.00059
+      ],
+      "soft_finger_pad_radius_m": 0.017,
+      "max_mean_pad_pressure_pa": 500000.0,
+      "preload_tolerance_n": 10.0,
+      "preload_step_n": 15,
+      "max_jaw_force_n": 420,
+      "opposed_screw_drive": {
+        "lead_per_jaw_m_per_rev": 0.002,
+        "motor_to_screw_ratio": 4,
+        "closing_efficiency": 0.5,
+        "motor_torque_limit_nm": 0.096
+      }
+    },
+    "status": "feasible",
+    "feasible": true,
+    "minimum_preload_per_jaw_n": 271.860097299962,
+    "maximum_preload_per_jaw_n": 301.59289474462014,
+    "lower_witness": {
+      "time_s": 10.0,
+      "time_fraction": 1.0,
+      "payload_acceleration_world_m_s2": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "payload_kg": 20.61,
+      "segment_index": 2,
+      "start": "primary",
+      "end": "tilted",
+      "fraction": 1.0,
+      "joint_angles_rad": [
+        0.4,
+        -0.4,
+        0.8,
+        0.7,
+        -0.6,
+        0.2
+      ],
+      "bound_n": 271.860097299962,
+      "criteria": [
+        "coupled_torsion"
+      ]
+    },
+    "upper_witness": {
+      "time_s": 3.0,
+      "time_fraction": 0.0,
+      "payload_acceleration_world_m_s2": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "payload_kg": 20.61,
+      "segment_index": 1,
+      "start": "folded",
+      "end": "primary",
+      "fraction": 0.0,
+      "joint_angles_rad": [
+        0.0,
+        0.7,
+        -1.4,
+        0.0,
+        0.7,
+        0.0
+      ],
+      "bound_n": 301.59289474462014,
+      "criteria": [
+        "screw_motor_torque"
+      ]
+    },
+    "specified_preload_passes": true,
+    "command_tracking": {
+      "tolerance_n": 10.0,
+      "minimum_command_per_jaw_n": 281.860097299962,
+      "maximum_command_per_jaw_n": 291.59289474462014,
+      "midpoint_command_n": 286.72649602229103,
+      "maximum_symmetric_error_n": 14.866398722329052,
+      "specified_command_error_capacity_n": 1.5928947446201391,
+      "specified_command_passes": false,
+      "status": "feasible",
+      "command_grid": {
+        "step_n": 15,
+        "status": "feasible",
+        "minimum_index": 19,
+        "maximum_index": 19,
+        "recommended_index": 19,
+        "recommended_command_n": 285.0,
+        "recommended_command_decimal_n": "285",
+        "residual_margin_n": 3.139902700038,
+        "specified_command_on_grid": true,
+        "specified_command_passes": false
+      }
+    },
+    "opposed_screw_drive": {
+      "inputs": {
+        "lead_per_jaw_m_per_rev": 0.002,
+        "motor_to_screw_ratio": 4,
+        "closing_efficiency": 0.5,
+        "motor_torque_limit_nm": 0.096
+      },
+      "sum_normal_reactions_n": 600.0,
+      "required_motor_closing_torque_nm": 0.09549296585513721,
+      "motor_torque_headroom_nm": 0.0005070341448627948,
+      "maximum_mean_preload_per_jaw_n": 301.59289474462014,
+      "passes": true
+    }
+  },
+  {
+    "center_m": [
+      -0.1045,
+      0.03555,
+      -0.00059
+    ],
+    "inputs": {
+      "jaw_normal_tool": [
+        0,
+        1,
+        0
+      ],
+      "friction_coefficient": 0.4,
+      "preload_per_jaw_n": 300.0,
+      "contact_spacing_m": 0.08,
+      "contact_midpoint_tool_m": [
+        -0.09949999999999999,
+        0.03555,
+        -0.00059
+      ],
+      "soft_finger_pad_radius_m": 0.017,
+      "max_mean_pad_pressure_pa": 500000.0,
+      "preload_tolerance_n": 10.0,
+      "preload_step_n": 15,
+      "max_jaw_force_n": 420,
+      "opposed_screw_drive": {
+        "lead_per_jaw_m_per_rev": 0.002,
+        "motor_to_screw_ratio": 4,
+        "closing_efficiency": 0.5,
+        "motor_torque_limit_nm": 0.098
+      }
+    },
+    "status": "feasible",
+    "feasible": true,
+    "minimum_preload_per_jaw_n": 271.860097299962,
+    "maximum_preload_per_jaw_n": 307.8760800517997,
+    "lower_witness": {
+      "time_s": 10.0,
+      "time_fraction": 1.0,
+      "payload_acceleration_world_m_s2": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "payload_kg": 20.61,
+      "segment_index": 2,
+      "start": "primary",
+      "end": "tilted",
+      "fraction": 1.0,
+      "joint_angles_rad": [
+        0.4,
+        -0.4,
+        0.8,
+        0.7,
+        -0.6,
+        0.2
+      ],
+      "bound_n": 271.860097299962,
+      "criteria": [
+        "coupled_torsion"
+      ]
+    },
+    "upper_witness": {
+      "time_s": 3.0,
+      "time_fraction": 0.0,
+      "payload_acceleration_world_m_s2": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "payload_kg": 20.61,
+      "segment_index": 1,
+      "start": "folded",
+      "end": "primary",
+      "fraction": 0.0,
+      "joint_angles_rad": [
+        0.0,
+        0.7,
+        -1.4,
+        0.0,
+        0.7,
+        0.0
+      ],
+      "bound_n": 307.8760800517997,
+      "criteria": [
+        "screw_motor_torque"
+      ]
+    },
+    "specified_preload_passes": true,
+    "command_tracking": {
+      "tolerance_n": 10.0,
+      "minimum_command_per_jaw_n": 281.860097299962,
+      "maximum_command_per_jaw_n": 297.8760800517997,
+      "midpoint_command_n": 289.8680886758808,
+      "maximum_symmetric_error_n": 18.007991375918834,
+      "specified_command_error_capacity_n": 7.876080051799704,
+      "specified_command_passes": false,
+      "status": "feasible",
+      "command_grid": {
+        "step_n": 15,
+        "status": "feasible",
+        "minimum_index": 19,
+        "maximum_index": 19,
+        "recommended_index": 19,
+        "recommended_command_n": 285.0,
+        "recommended_command_decimal_n": "285",
+        "residual_margin_n": 3.139902700038,
+        "specified_command_on_grid": true,
+        "specified_command_passes": false
+      }
+    },
+    "opposed_screw_drive": {
+      "inputs": {
+        "lead_per_jaw_m_per_rev": 0.002,
+        "motor_to_screw_ratio": 4,
+        "closing_efficiency": 0.5,
+        "motor_torque_limit_nm": 0.098
+      },
+      "sum_normal_reactions_n": 600.0,
+      "required_motor_closing_torque_nm": 0.09549296585513721,
+      "motor_torque_headroom_nm": 0.0025070341448627967,
+      "maximum_mean_preload_per_jaw_n": 307.8760800517997,
+      "passes": true
+    }
+  },
+  {
+    "center_m": [
+      -0.1045,
+      0.03555,
+      -0.00059
+    ],
+    "inputs": {
+      "jaw_normal_tool": [
+        0,
+        1,
+        0
+      ],
+      "friction_coefficient": 0.4,
+      "preload_per_jaw_n": 300.0,
+      "contact_spacing_m": 0.08,
+      "contact_midpoint_tool_m": [
+        -0.09949999999999999,
+        0.03555,
+        -0.00059
+      ],
+      "soft_finger_pad_radius_m": 0.017,
+      "max_mean_pad_pressure_pa": 500000.0,
+      "preload_tolerance_n": 10.0,
+      "preload_step_n": 15,
+      "max_jaw_force_n": 420,
+      "opposed_screw_drive": {
+        "lead_per_jaw_m_per_rev": 0.002,
+        "motor_to_screw_ratio": 4,
+        "closing_efficiency": 0.5,
+        "motor_torque_limit_nm": 0.099
+      }
+    },
+    "status": "feasible",
+    "feasible": true,
+    "minimum_preload_per_jaw_n": 271.860097299962,
+    "maximum_preload_per_jaw_n": 311.0176727053895,
+    "lower_witness": {
+      "time_s": 10.0,
+      "time_fraction": 1.0,
+      "payload_acceleration_world_m_s2": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "payload_kg": 20.61,
+      "segment_index": 2,
+      "start": "primary",
+      "end": "tilted",
+      "fraction": 1.0,
+      "joint_angles_rad": [
+        0.4,
+        -0.4,
+        0.8,
+        0.7,
+        -0.6,
+        0.2
+      ],
+      "bound_n": 271.860097299962,
+      "criteria": [
+        "coupled_torsion"
+      ]
+    },
+    "upper_witness": {
+      "time_s": 3.0,
+      "time_fraction": 0.0,
+      "payload_acceleration_world_m_s2": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "payload_kg": 20.61,
+      "segment_index": 1,
+      "start": "folded",
+      "end": "primary",
+      "fraction": 0.0,
+      "joint_angles_rad": [
+        0.0,
+        0.7,
+        -1.4,
+        0.0,
+        0.7,
+        0.0
+      ],
+      "bound_n": 311.0176727053895,
+      "criteria": [
+        "screw_motor_torque"
+      ]
+    },
+    "specified_preload_passes": true,
+    "command_tracking": {
+      "tolerance_n": 10.0,
+      "minimum_command_per_jaw_n": 281.860097299962,
+      "maximum_command_per_jaw_n": 301.0176727053895,
+      "midpoint_command_n": 291.43888500267576,
+      "maximum_symmetric_error_n": 19.578787702713726,
+      "specified_command_error_capacity_n": 11.017672705389487,
+      "specified_command_passes": true,
+      "status": "feasible",
+      "command_grid": {
+        "step_n": 15,
+        "status": "feasible",
+        "minimum_index": 19,
+        "maximum_index": 20,
+        "recommended_index": 19,
+        "recommended_command_n": 285.0,
+        "recommended_command_decimal_n": "285",
+        "residual_margin_n": 3.139902700038,
+        "specified_command_on_grid": true,
+        "specified_command_passes": true
+      }
+    },
+    "opposed_screw_drive": {
+      "inputs": {
+        "lead_per_jaw_m_per_rev": 0.002,
+        "motor_to_screw_ratio": 4,
+        "closing_efficiency": 0.5,
+        "motor_torque_limit_nm": 0.099
+      },
+      "sum_normal_reactions_n": 600.0,
+      "required_motor_closing_torque_nm": 0.09549296585513721,
+      "motor_torque_headroom_nm": 0.0035070341448627976,
+      "maximum_mean_preload_per_jaw_n": 311.0176727053895,
+      "passes": true
+    }
+  },
+  {
+    "center_m": [
+      -0.1045,
+      0.03555,
+      -0.00059
+    ],
+    "inputs": {
+      "jaw_normal_tool": [
+        0,
+        1,
+        0
+      ],
+      "friction_coefficient": 0.4,
+      "preload_per_jaw_n": 300.0,
+      "contact_spacing_m": 0.08,
+      "contact_midpoint_tool_m": [
+        -0.09949999999999999,
+        0.03555,
+        -0.00059
+      ],
+      "soft_finger_pad_radius_m": 0.017,
+      "max_mean_pad_pressure_pa": 500000.0,
+      "preload_tolerance_n": 10.0,
+      "preload_step_n": 15,
+      "max_jaw_force_n": 420,
+      "opposed_screw_drive": {
+        "lead_per_jaw_m_per_rev": 0.002,
+        "motor_to_screw_ratio": 4,
+        "closing_efficiency": 0.5,
+        "motor_torque_limit_nm": 0.11
+      }
+    },
+    "status": "feasible",
+    "feasible": true,
+    "minimum_preload_per_jaw_n": 271.860097299962,
+    "maximum_preload_per_jaw_n": 318.8290096971108,
+    "lower_witness": {
+      "time_s": 10.0,
+      "time_fraction": 1.0,
+      "payload_acceleration_world_m_s2": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "payload_kg": 20.61,
+      "segment_index": 2,
+      "start": "primary",
+      "end": "tilted",
+      "fraction": 1.0,
+      "joint_angles_rad": [
+        0.4,
+        -0.4,
+        0.8,
+        0.7,
+        -0.6,
+        0.2
+      ],
+      "bound_n": 271.860097299962,
+      "criteria": [
+        "coupled_torsion"
+      ]
+    },
+    "upper_witness": {
+      "time_s": 4.3,
+      "time_fraction": 0.15,
+      "payload_acceleration_world_m_s2": [
+        0.0748076159260485,
+        0.011352356876845038,
+        0.031149734342894163
+      ],
+      "payload_kg": 20.61,
+      "segment_index": 1,
+      "start": "folded",
+      "end": "primary",
+      "fraction": 0.15,
+      "joint_angles_rad": [
+        0.0,
+        0.694677625,
+        -1.38935525,
+        0.005322375,
+        0.694677625,
+        0.0079835625
+      ],
+      "bound_n": 318.8290096971108,
+      "criteria": [
+        "jaw_force_plus"
+      ]
+    },
+    "specified_preload_passes": true,
+    "command_tracking": {
+      "tolerance_n": 10.0,
+      "minimum_command_per_jaw_n": 281.860097299962,
+      "maximum_command_per_jaw_n": 308.8290096971108,
+      "midpoint_command_n": 295.34455349853636,
+      "maximum_symmetric_error_n": 23.484456198574378,
+      "specified_command_error_capacity_n": 18.82900969711079,
+      "specified_command_passes": true,
+      "status": "feasible",
+      "command_grid": {
+        "step_n": 15,
+        "status": "feasible",
+        "minimum_index": 19,
+        "maximum_index": 20,
+        "recommended_index": 20,
+        "recommended_command_n": 300.0,
+        "recommended_command_decimal_n": "300",
+        "residual_margin_n": 8.8290096971108,
+        "specified_command_on_grid": true,
+        "specified_command_passes": true
+      }
+    },
+    "opposed_screw_drive": {
+      "inputs": {
+        "lead_per_jaw_m_per_rev": 0.002,
+        "motor_to_screw_ratio": 4,
+        "closing_efficiency": 0.5,
+        "motor_torque_limit_nm": 0.11
+      },
+      "sum_normal_reactions_n": 600.0,
+      "required_motor_closing_torque_nm": 0.09549296585513721,
+      "motor_torque_headroom_nm": 0.014507034144862794,
+      "maximum_mean_preload_per_jaw_n": 345.5751918948772,
+      "passes": true
+    }
+  }
+]

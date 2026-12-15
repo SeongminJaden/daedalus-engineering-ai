@@ -2166,3 +2166,27 @@ def test_actual_jaw_force_ceiling_controls_preload_and_cannot_be_fixed_by_pad_ra
     assert _preload_command_grid(track,5,20)["maximum_index"]==3
     for cap in (True,-1.,math.inf):
         with pytest.raises(ValueError): _parallel_jaw_inputs(dict(spec,max_jaw_force_n=cap))
+
+
+def test_opposed_screw_motor_sums_both_contacts_and_bounds_steady_preload():
+    import numpy as np
+    from projects.manipulator.drive_mount_gravity import _parallel_jaw_inputs,_parallel_jaw_demand
+    drive = dict(lead_per_jaw_m_per_rev=math.tau/1024,motor_to_screw_ratio=4,closing_efficiency=.5,motor_torque_limit_nm=.125)
+    spec = dict(jaw_normal_tool=[1,0,0],friction_coefficient=.5,preload_per_jaw_n=128.,
+                contact_spacing_m=.1,contact_midpoint_tool_m=[0,0,0],soft_finger_pad_radius_m=.02,
+                max_mean_pad_pressure_pa=1e7,opposed_screw_drive=drive)
+    jaw = _parallel_jaw_inputs(spec)
+    for axial in (-12.,12.):
+        r = _parallel_jaw_demand(np.array([axial,0.,0.]),np.eye(3),jaw,[0,0,0])
+        s = jaw[8][1]
+        assert s["required_motor_closing_torque_nm"]==.125
+        assert s["passes"] and r["pad"]["passes"]
+        output_work = (r["normal_force_plus_n"]+r["normal_force_minus_n"])*drive["lead_per_jaw_m_per_rev"]
+        assert s["required_motor_closing_torque_nm"]*math.tau*4*.5==pytest.approx(output_work)
+        assert r["pad"]["preload_bounds"]["upper_criteria"]==["screw_motor_torque"]
+        assert r["pad"]["preload_bounds"]["upper_n"]==128.
+    overload = _parallel_jaw_inputs(dict(spec,preload_per_jaw_n=math.nextafter(128.,math.inf)))
+    r = _parallel_jaw_demand(np.array([12.,0.,0.]),np.eye(3),overload,[0,0,0])
+    assert r["pad"]["required_pad_radius_m"] is None and not r["pad"]["passes"]
+    for bad in (dict(closing_efficiency=0.),dict(motor_to_screw_ratio=-1.),dict(lead_per_jaw_m_per_rev=True),dict(motor_torque_limit_nm=-1.)):
+        with pytest.raises(ValueError): _parallel_jaw_inputs(dict(spec,opposed_screw_drive=dict(drive,**bad)))
