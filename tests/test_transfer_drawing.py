@@ -1030,6 +1030,12 @@ def test_offered_datum_grades_replay_at_actual_grade_and_preserve_capacity():
     assert point["datum_grade_mm"]==.5 and point["recommended_x_mm"]==forward["recommended_x_mm"]
     assert point["service_gap_verification"]==forward["service_gap_verification"]
     assert point["angular_alignment"]==forward["angular_alignment"]
+    assert "with_reserved_datum" not in report
+    for reserve,feasible in ((0.,True),(.5,True),(math.nextafter(.5,math.inf),False)):
+        rated = study(shop_datum_grades_mm=[0,9,.5],shop_grid_origin_tolerance_mm=reserve)
+        assert rated["datum_grade_frontier"]==[point]
+        assert rated["with_reserved_datum"]==dict(required_half_width_mm=reserve,feasible=feasible,
+                                                  datum_grade_frontier=[point] if feasible else [])
     assert study(shop_datum_grades_mm=[9])["datum_grade_frontier"]==[]
     assert study(shop_datum_grades_mm=[8.5])["datum_grade_frontier"][0]["datum_grade_mm"]==8.5
     with pytest.raises(ValueError):

@@ -777,6 +777,12 @@ def _shop_tolerance_pairs(shop_options,channel_options,channels,place,window,ove
     if datum_grades is not None:
         result["offered_datum_grades_mm"] = sorted(set(datum_grades))
         result["datum_grade_frontier"] = _datum_frontier(candidates,"shop_datum_grade","datum_grade_mm")
+        if origin_tolerance is not None:
+            # A point dominated before filtering cannot become optimal: its
+            # dominator supports at least as large a verified datum grade.
+            qualified = [point for point in result["datum_grade_frontier"] if point["datum_grade_mm"]>=origin_tolerance]
+            result["with_reserved_datum"] = dict(required_half_width_mm=origin_tolerance,
+                                                 feasible=bool(qualified),datum_grade_frontier=qualified)
     if size_datum or datum_grades is not None:
         result["datum_frontier"] = _datum_frontier(candidates)
     return result

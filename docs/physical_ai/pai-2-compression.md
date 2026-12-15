@@ -4883,6 +4883,39 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Start and finish synchronization
+
+On the fourth leg of the [reverse tour](#reversing-the-tied-tour),
+roll from 45° to 78.75° while translating from 270°/+250 µm to
+303.75°/+1000 µm. Translation takes 300.326 ms. Roll takes longer.
+Starting roll first and delaying translation until the two axes
+finish together reproduces the rejected forward pose. Both timing
+policies take the same total leg time.
+
+| Roll limit (°/s) | Roll duration (ms) | First unresolved lead (ms) | Lead for simultaneous finish (ms) |
+| ---: | ---: | ---: | ---: |
+| 90 | 625.000 | 236.650 | 324.674 |
+| 135 | 612.372 | 224.526 | 312.047 |
+
+At 39.5% translation, simultaneous finish restores the forward
+commanded yaw of 73.474477° by time symmetry. With the same tilt,
+shift and +2.2° error the archived source and decoded normal gaps
+are 682.994 and 99.780 µm. Retain simultaneous starts for both
+profiles at 930 µm standoff.
+
+To bound earlier leads, divide translation distance and roll angle
+into 32 intervals each. For each cell lacking a positive clearance
+bound, subtract the translation end time from the roll start time.
+The earliest such difference bounds the first potentially adverse
+roll lead. Include endpoint dwell and subdivide the earliest cells
+until the first unresolved cell has 1/512 resolution on both axes.
+Leads below 224 ms preserve the modeled reserve for both profiles
+on this leg. The unresolved thresholds are conservative bounds.
+Actual failure times and controller timing remain unmeasured.
+
+Run `python -m scripts.check_roll_launch` for the [cell indices,
+timing bounds and witness replay](workcell-web-400-roll-launch.json).
+
 ### Reversing the tied tour
 
 For the eight [affected timing scenarios](#reserve-loss-on-the-alternate-order),

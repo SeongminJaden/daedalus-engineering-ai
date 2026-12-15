@@ -14636,3 +14636,16 @@ Its decoded witness gap is 238.716 µm. Next, check sensitivity to
 relative start delay between translation and roll on the reversed leg.
 WEB guide reviewed. Sign-in prevents refreshing the last observed
 13 pending reports and 43 credits. No upload, report or credit use.
+
+### Required datum grades and roll launch timing
+
+2026-12-16 KST. Of the two static grade alternatives, the ±0.05 mm
+registration requirement retains the ±1.25/±0.25/±0.10 mm option
+at X = 92 mm. The resulting service gap is 3.100 mm.
+
+On the [job 400 reverse leg](pai-2-compression.md#start-and-finish-synchronization),
+simultaneous finishes recreate a 99.780 µm decoded gap without
+saving time. Retain simultaneous starts. Next, isolate the first
+attainable reserve violation above the conservative lead bound.
+WEB guide reviewed. Sign-in prevents refreshing the last observed
+13 pending reports and 43 credits. No upload, report or credit use.

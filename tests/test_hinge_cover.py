@@ -2772,3 +2772,37 @@ def test_reversing_fastest_tour_preserves_time_and_restores_clearance():
                     assert (filename,name)==("decoded.glb","bushing-3-4")
                     result, = row["refined"]
                     assert len(result["legs"])==6 and min(min(v.values()) for v in result["legs"])>.934
+
+
+def test_reverse_launch_lead_bounds_and_known_failure():
+    import hashlib
+    import json
+    from scripts.check_roll_launch import time_span
+    from scripts.check_return_contact import position
+    from scripts.check_field_travel import center
+
+    data = REFERENCE.parent
+    r = json.loads((data/"workcell-web-400-roll-launch.json").read_text())
+    inputs = {}
+    for key,digest in r["inputs"].items():
+        raw = (data/f"workcell-web-400-{key}.json").read_bytes()
+        assert hashlib.sha256(raw).hexdigest()==digest
+        inputs[key] = json.loads(raw)
+    assert time_span(0,32,33.75,90,360)[0]==-np.inf
+    assert time_span(31,32,33.75,90,360)[1]==np.inf
+    length = np.linalg.norm(np.subtract(center(270,250),center(303.75,1000)))
+    assert r["minimum_resolved_um"]>0
+    for row,old,reverse in zip(r["cases"],inputs["alternate-order"]["cases"],
+                               inputs["reverse-order"]["cases"],strict=True):
+        speed = row["roll_deg_s"]
+        def lead(i,j,n):
+            return 1000*(time_span(j,n,33.75,speed,360)[0]-time_span(i,n,length,50,500)[1])
+        assert row["first_unresolved_lead_ms"]==min(lead(i,j,32) for i,j in r["unresolved"])
+        refined = row["refined"]
+        assert np.isclose(lead(*refined["cell"],512),refined["lead_ms"])
+        assert row["first_unresolved_lead_ms"]<refined["lead_ms"]<row["witness_lead_ms"]
+        assert refined["lead_ms"]>224
+        t = reverse["paired"]["time_s"]+row["witness_lead_ms"]/1000
+        assert np.isclose(45+position(t,33.75,speed,360),old["witness"]["yaw_deg"])
+        assert np.isclose(row["roll_ms"]-row["move_ms"],row["witness_lead_ms"])
+        assert row["normal_gap_um"]["decoded.glb"]<100<row["normal_gap_um"]["workcell.glb"]
