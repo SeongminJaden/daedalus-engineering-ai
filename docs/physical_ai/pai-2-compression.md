@@ -4883,6 +4883,36 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Roll and centering tolerance
+
+We fixed the 4.5 mm square at the previously selected local center
+(−1.000, 1.985) mm and allowed symmetric roll error around 45°.
+The additional center uncertainty applies independently along each
+probe axis, on top of the 50 µm registration and 40 µm spot half-width.
+We kept the center fixed throughout the angular sweep.
+
+| Extra center error per axis | Largest passing roll error | First failing error |
+| ---: | ---: | ---: |
+| 0 µm | ±0.326° | ±0.327° |
+| 5 µm | ±0.134° | ±0.135° |
+| 8 µm | ±0.018° | ±0.019° |
+| 9 µm | None | 0° |
+| 10 µm | None | 0° |
+
+For each expanded spot we sorted its absolute maximum coordinate
+offsets as a ≥ b. Symmetry of the square reduces the projection to
+a cos θ + b sin θ for θ between 45° minus the error and 45°.
+The maximum occurs at atan2(b, a) clipped to that interval. We doubled
+the largest projection and searched error bounds in 0.001° increments.
+Independent corner projections reproduced both sides of the thresholds.
+
+At 10 µm additional drift and ±1° roll the required side is 4.578 mm
+rounded upward. These thresholds describe containment of the eight
+spots. Exceeding one removes the full-pattern guarantee. It does not
+predict a missed detection. Instrument drift remains unmeasured.
+Run `python -m scripts.check_three_visits --alignment` for the
+[alignment limits](workcell-web-400-probe-alignment.json).
+
 ### Rotating the sensor window
 
 The axis-aligned 6.15 mm span includes empty space beside the two

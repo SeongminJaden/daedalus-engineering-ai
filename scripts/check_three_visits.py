@@ -3,6 +3,7 @@ import argparse
 import hashlib
 from itertools import permutations, product
 import json
+import math
 from pathlib import Path
 
 
@@ -91,7 +92,45 @@ def roll_study(rows, offsets):
                 plans=[recovery(rows,b) for b in range(4)] if usable else [])
 
 
-def study(data, recover=False, field=False, roll=False):
+def swept_side(points, error_deg, drift_um):
+    """Square field at fixed center (-1000,1985), roll 45° plus or minus error."""
+    if not 0<=error_deg<=45 or drift_um<0:
+        raise ValueError("Invalid roll or centering error")
+    half = 90+drift_um
+    edge = math.radians(45-error_deg)
+    extent = 0.
+    for x,z in points:
+        # Symmetry of both field axes and the roll interval lets us fold to [0,45°].
+        a,b = sorted((abs(x+1000)+half,abs(z-1985)+half),reverse=True)
+        angle = max(edge,math.atan2(b,a))
+        extent = max(extent,a*math.cos(angle)+b*math.sin(angle))
+    return 2*extent
+
+
+def alignment_study(offsets):
+    import numpy as np
+    from scripts.check_bushing_transfer import mirrored_offsets
+
+    points = mirrored_offsets(np.array(offsets)).tolist()
+    cases = []
+    for drift in (0,5,8,9,10):
+        # Integer millidegrees. Test the immediately following setting too.
+        lo,hi = -1,45001
+        while hi-lo>1:
+            mid = (lo+hi)//2
+            if swept_side(points,mid/1000,drift)<=4500:
+                lo = mid
+            else:
+                hi = mid
+        cases.append(dict(extra_center_error_um=drift,
+                          last_fit_deg=lo/1000 if lo>=0 else None,
+                          first_miss_deg=hi/1000 if hi<=45000 else None,
+                          side_at_nominal_um=round(swept_side(points,0,drift),6),
+                          side_at_one_degree_um=round(swept_side(points,1,drift),6)))
+    return dict(field_side_um=4500,center_um=[-1000,1985],nominal_deg=45,cases=cases)
+
+
+def study(data, recover=False, field=False, roll=False, alignment=False):
     path = data/"workcell-web-400-mirror.json"
     prior = json.loads(path.read_bytes())
     base = json.loads((data/"workcell-web-400-quarter-turns.json").read_text())
@@ -100,12 +139,14 @@ def study(data, recover=False, field=False, roll=False):
         r["name"]!=b["name"] or r["minimum_outliers"]!=b["minimum_outliers"]
         for r,b in zip(rows,base["rows"],strict=True)):
         raise ValueError("Four-visit control mismatch")
-    if recover or field or roll:
+    if recover or field or roll or alignment:
         if any(prior[k]!=base[k] for k in ("step_um","offsets_um")) or any(
                 len(r["paired"])!=4 or any(not s<=p<=s+4 for s,p in
                 zip(r["minimum_outliers"],r["paired"],strict=True)) for r in rows):
             raise ValueError("Inconsistent paired control")
-        if roll or field:
+        if alignment:
+            result = alignment_study(prior["offsets_um"])
+        elif roll or field:
             result = (roll_study if roll else field_study)(rows,prior["offsets_um"])
         else:
             result = dict(cases=[recovery(rows,b) for b in range(4)])
@@ -128,6 +169,7 @@ def study(data, recover=False, field=False, roll=False):
 if __name__=="__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--alignment",action="store_true",help="Bound joint roll and field centering error")
     mode.add_argument("--roll",action="store_true",help="Check the mirrored pattern in a rotated square sensor window")
     mode.add_argument("--field",action="store_true",help="Constrain paired visits by a fixed sensor field")
     mode.add_argument("--recover",action="store_true",help="Mix four and eight sites after losing one approach")

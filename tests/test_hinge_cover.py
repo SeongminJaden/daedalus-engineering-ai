@@ -523,3 +523,30 @@ def test_sensor_roll_requires_recentring_and_keeps_quarter_turn_coverage():
     assert report["plans"]==study(data,recover=True)["cases"]
     for row in report["neighbors"]:
         assert row["side_um"]>4500
+
+
+def test_fixed_sensor_alignment_matches_corner_projection_at_roll_limits():
+    import json
+    from itertools import product
+    from scripts.check_three_visits import study, swept_side
+    from scripts.check_bushing_transfer import mirrored_offsets
+
+    data = REFERENCE.parent
+    report = study(data,alignment=True)
+    assert report==json.loads((data/"workcell-web-400-probe-alignment.json").read_text())
+    control = json.loads((data/"workcell-web-400-mirror.json").read_text())
+    points = mirrored_offsets(np.array(control["offsets_um"]))
+    for row in report["cases"]:
+        drift = row["extra_center_error_um"]
+        corners = (points[:,None,:]-report["center_um"]+
+                   (90+drift)*np.array(list(product((-1,1),repeat=2)))).reshape(-1,2)
+        for key in ("last_fit_deg","first_miss_deg"):
+            error = row[key]
+            if error is None:
+                continue
+            angles = np.deg2rad(np.linspace(45-error,45+error,51))
+            diameter = 2*np.abs(corners @ np.stack((np.cos(angles),np.sin(angles)))).max()
+            np.testing.assert_allclose(diameter,swept_side(points,error,drift),atol=1e-8,rtol=0)
+            assert (diameter<=4500)==(key=="last_fit_deg")
+    assert report["cases"][0]["last_fit_deg"]==.326
+    assert report["cases"][-1]["first_miss_deg"]==0

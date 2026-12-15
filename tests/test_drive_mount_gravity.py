@@ -2231,3 +2231,28 @@ def test_opposed_screw_ready_deadline_serial_ramp_settle_and_separate_approach_b
     assert run(gap=0.,preload=0.,rate=0.,settle=0.,deadline=0.)["force_buildup"]["passes"]
     for invalid in (-1.,True,math.nan):
         with pytest.raises(ValueError): run(rate=invalid)
+
+
+def test_ready_grid_matches_independent_forward_replay_and_approach_deadline_gate():
+    from projects.manipulator.drive_mount_gravity import _screw_free_approach,_ready_command_selection,_preload_command_grid,_preload_command_range
+    tracking = _preload_command_range(0,100,2,50)
+    grid = _preload_command_grid(tracking,2,50)
+    def run(gap,budget,deadline,rate):
+        drive = dict(lead_per_jaw_m_per_rev=math.pi,motor_to_screw_ratio=1.,free_approach=dict(gap_reduction_m=gap,
+                    time_budget_s=budget,motor_max_speed_rad_s=2,motor_max_acceleration_rad_s2=4,
+                    force_buildup=dict(mean_preload_ramp_n_s=rate,settling_allowance_s=.25,ready_deadline_s=deadline)))
+        plan = _screw_free_approach(drive,50)
+        result = _ready_command_selection(grid,drive,plan)
+        passing = [k for k in range(1,50) if plan["passes"] and _screw_free_approach(drive,2*k)["force_buildup"]["passes"]]
+        if passing:
+            assert (result["minimum_index"],result["maximum_index"])==(min(passing),max(passing))
+            desired = min(passing,key=lambda k:(abs(k-grid["recommended_index"]),k))
+            assert result["recommended_index"]==desired
+            assert result["specified_command_passes"]==(25 in passing)
+        else:
+            assert result["recommended_index"] is None and not result["specified_command_passes"]
+        return result
+    assert run(.25,.5,1.75,10)["recommended_command_n"]==10
+    assert run(3,2,6.25,10)["recommended_command_n"]==40
+    assert run(.25,.49,5,20)["status"]=="approach_budget_exceeded"
+    assert run(0,0,.25,0)["status"]=="no_ready_command"

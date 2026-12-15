@@ -5,7 +5,8 @@ from pathlib import Path
 from projects.manipulator.drive_mount_gravity import drive_mount_gravity, read_bom
 
 
-def study(data, *, placement=False, capacity=False, acceleration=False, timed=False, speed=False, rotor=False, envelopes=False, rms=False, cycle=False, release=False, pickup=False, grasp=False, contacts=False, pads=False, pressure=False, preload_range=False, tracking=False, grid=False, jaw_limit=False, screw=False, approach=False, ready=False):
+def study(data, *, placement=False, capacity=False, acceleration=False, timed=False, speed=False, rotor=False, envelopes=False, rms=False, cycle=False, release=False, pickup=False, grasp=False, contacts=False, pads=False, pressure=False, preload_range=False, tracking=False, grid=False, jaw_limit=False, screw=False, approach=False, ready=False, select=False):
+    ready = ready or select
     approach = approach or ready
     screw = screw or approach
     jaw_limit = jaw_limit or screw
@@ -95,6 +96,10 @@ def study(data, *, placement=False, capacity=False, acceleration=False, timed=Fa
                             if ready:
                                 cases = [(.4,17,p,15,420,.110,4,.024,rate)
                                          for p,rate in ((270,1000),(285,1000),(300,1000),(300,1013),(300,1014))]
+                            if select:
+                                cases = [(.4,17,300.,15,420,.110,4,.024,1000,budget,deadline)
+                                         for budget,deadline in ((1.05,1.338),(1.05,1.339),(1.05,1.35),
+                                                                 (1.05,1.354),(1.,1.354))]
                             for mu,radius_mm,preload,*settings in cases:
                                 spec["parallel_jaw_grasp"] = dict(jaw_normal_tool=[0,1,0],friction_coefficient=mu,
                                     preload_per_jaw_n=preload,contact_spacing_m=.08,contact_midpoint_tool_m=midpoint,
@@ -119,6 +124,9 @@ def study(data, *, placement=False, capacity=False, acceleration=False, timed=Fa
                                 if ready:
                                     drive["free_approach"]["force_buildup"] = dict(
                                         mean_preload_ramp_n_s=settings[5],settling_allowance_s=.05,ready_deadline_s=1.35)
+                                if select:
+                                    drive["free_approach"]["time_budget_s"] = settings[6]
+                                    drive["free_approach"]["force_buildup"]["ready_deadline_s"] = settings[7]
                                 report = drive_mount_gravity(bom,masses,poses,static_loads=trial)["static_holding"]
                                 grasp_result = report["static_holding_path"]["parallel_jaw_grasp"]
                                 if preload_range:
@@ -132,6 +140,14 @@ def study(data, *, placement=False, capacity=False, acceleration=False, timed=Fa
                                             interval["ready_and_grip_pass"] = (motion["passes"] and
                                                 motion["force_buildup"]["passes"] and
                                                 interval["command_tracking"]["command_grid"]["specified_command_passes"])
+                                            if select:
+                                                grid_result = interval["command_tracking"]["command_grid"]
+                                                choice = grid_result["ready_selection"]
+                                                assert choice["specified_command_passes"]==interval["ready_and_grip_pass"]
+                                                rows.append(dict(inputs=grasp_result["inputs"],
+                                                    mechanical_choice_n=grid_result["recommended_command_n"],
+                                                    ready_selection=choice))
+                                                continue
                                     elif jaw_limit:
                                         interval = dict(interval,jaw_force=pad["jaw_force"])
                                     rows.append(dict(center_m=center,inputs=grasp_result["inputs"],**interval))
@@ -257,6 +273,7 @@ if __name__=="__main__":
     import argparse
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--select",action="store_true",help="Select feasible commands as the pickup deadline changes")
     mode.add_argument("--ready",action="store_true",help="Check approach, preload ramp and settling against a pickup deadline")
     mode.add_argument("--approach",action="store_true",help="Compare screw reductions against approach time and force constraints")
     mode.add_argument("--screw",action="store_true",help="Size an opposed screw for the 17 mm pads")

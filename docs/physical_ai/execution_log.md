@@ -13117,3 +13117,32 @@ WEB job 400 [sensor roll](pai-2-compression.md#rotating-the-sensor-window)
 retained the mixed schedules within a recentered 4.5 mm square at 45°.
 The guide and report queue were checked. All 13 reports remained New
 without replies. No uploads or new reports. Balance 43 credits.
+
+### Choosing a command under two deadlines
+
+The [command selector](../../core/assembly/README.md#select-a-preload-command-that-also-meets-the-timing-requirements)
+checks approach duration and total pickup time before choosing the
+available command nearest the mechanical midpoint. The 20.61 kg case
+uses 17 mm pads, 15 N increments, ±10 N tracking error and a 4:1 drive.
+The mechanical checks admit 285 and 300 N. The timing model assumes
+1000 N/s per jaw and 50 ms settling after the 24 mm approach.
+
+| Approach budget | Ready deadline | Eligible commands | Selected |
+| ---: | ---: | --- | ---: |
+| 1.05 s | 1.338 s | None | — |
+| 1.05 s | 1.339 s | 285 N | 285 N |
+| 1.05 s | 1.350 s | 285 N | 285 N |
+| 1.05 s | 1.354 s | 285, 300 N | 300 N |
+| 1.00 s | 1.354 s | None | — |
+
+The last case fails because the approach alone takes 1.003982 s.
+At 1.354 s the 300 N option has only 18 µs of timing margin. The
+selector prioritizes mechanical margin among passing settings. Add a
+measured timing allowance before applying the result to hardware.
+Run `python -m scripts.check_transfer_holding --select` for the
+[five deadline checks](offset-grip-transfer-select.json).
+
+WEB job 400 [alignment bounds](pai-2-compression.md#roll-and-centering-tolerance)
+used the archived pattern. The WEB guide and issue queue were checked.
+All 13 reports remained New without replies. No upload or new report.
+Balance 43 credits.

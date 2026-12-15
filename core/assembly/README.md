@@ -9646,3 +9646,34 @@ is still exceeded, and the screw torque rating still limits tracking
 headroom. The ramp rate and settling allowance require measured
 force-versus-time data for the actual controller, part and pads. This
 estimate covers the timing sequence only.
+
+#### Select a preload command that also meets the timing requirements
+
+When the screw drive has a force-buildup deadline and the controller uses
+a preload grid, `command_grid.ready_selection` intersects the tracking-safe
+commands with both timing requirements. The earliest ready time includes
+the minimum free approach, a ramp to the chosen command, and settling.
+Among commands satisfying both deadlines, the report selects the one
+nearest the original mechanical interval midpoint, choosing the smaller
+index at a tie.
+
+```sh
+jq '.static_holding_path.parallel_jaw_grasp |= (
+    .preload_tolerance_n=5 |
+    .opposed_screw_drive.free_approach.time_budget_s=1.1 |
+    .opposed_screw_drive.free_approach.force_buildup.ready_deadline_s=1.315)' \
+  /tmp/daedalus-screw-ready.json > /tmp/daedalus-ready-grid.json
+d=docs/physical_ai
+.venv/bin/python -m projects.manipulator.drive_mount_gravity \
+  "$d/offset-grip-flex-bom.csv" "$d/offset-grip-flex-masses.json" \
+  "$d/offset-grip-mount-poses.json" --static-loads /tmp/daedalus-ready-grid.json \
+  | jq '.static_holding.static_holding_path.parallel_jaw_grasp.soft_finger_pad.constant_preload_interval.command_tracking.command_grid'
+```
+
+With ±5 N tracking error and 2 N increments, indices 127–138 meet the
+mechanical constraints. The 1.315 s ready deadline admits indices
+**127–130**. The mechanical preference was 266 N. The timing-qualified
+choice is **260 N** (index 130), ready after **1.313983 s** rounded upward.
+The originally specified 270 N misses this deadline. Reinstating the
+0.75 s approach budget leaves the joint selection empty at every preload.
+The ramp model uses a command setpoint and the specified ramp rate.

@@ -1331,6 +1331,16 @@ def _payload_point_acceleration(fk,names,point,qd,qdd):
     return linear
 
 
+def _approach_fits(remaining,profile,travel,speed,accel):
+    if remaining<0:
+        return False
+    if profile=="triangular":
+        return remaining**2>=4*travel/Fraction(accel)
+    if profile=="trapezoidal":
+        return remaining>=travel/Fraction(speed)+Fraction(speed)/Fraction(accel)
+    return True
+
+
 def _screw_free_approach(drive,preload=None):
     spec = drive["free_approach"]
     keys = {"gap_reduction_m","time_budget_s","motor_max_speed_rad_s","motor_max_acceleration_rad_s2"}
@@ -1373,10 +1383,7 @@ def _screw_free_approach(drive,preload=None):
             tail = ramp+Fraction(buildup["settling_allowance_s"])
             # Compare the triangular motion's squared duration exactly before rounding the total.
             def enough(total):
-                remaining = Fraction(total)-tail
-                if plan["profile"]=="triangular":
-                    return remaining>=0 and remaining**2>=4*travel/Fraction(accel)
-                return remaining>=(exact if plan["profile"]=="trapezoidal" else 0)
+                return _approach_fits(Fraction(total)-tail,plan["profile"],travel,speed,accel)
             time = float(Fraction(minimum)+tail)
             while not enough(time):
                 time = math.nextafter(time,math.inf)
@@ -1490,6 +1497,13 @@ def _preload_command_range(lower,upper,tolerance,command):
     return out
 
 
+def _grid_setting(index,step):
+    decimal_step = Decimal(str(step))
+    with localcontext() as context:
+        context.prec = len(str(index))+len(decimal_step.as_tuple().digits)
+        return str(index*decimal_step)
+
+
 def _preload_command_grid(tracking,step,command):
     spacing = Fraction(str(step))
     requested = Fraction(str(command))/spacing
@@ -1512,14 +1526,53 @@ def _preload_command_grid(tracking,step,command):
     base = math.floor(target)
     index = min(last,max(first,base+int(target-base>Fraction(1,2))))
     exact = index*spacing
-    # Keep the controller setting lossless even when more digits are needed than float provides.
-    decimal_step = Decimal(str(step))
-    with localcontext() as context:
-        context.prec = len(str(index))+len(decimal_step.as_tuple().digits)
-        setting = str(index*decimal_step)
     out.update(minimum_index=first,maximum_index=last,recommended_index=index,
-               recommended_command_n=float(exact),recommended_command_decimal_n=setting,
+               recommended_command_n=float(exact),recommended_command_decimal_n=_grid_setting(index,step),
                residual_margin_n=float(min(exact-low,high-exact)),specified_command_passes=on_grid and first<=requested<=last)
+    return out
+
+
+def _ready_command_selection(grid,drive,approach):
+    out = dict(status=grid["status"],approach_budget_passes=approach["passes"],minimum_index=None,
+               maximum_index=None,recommended_index=None,recommended_command_n=None,recommended_command_decimal_n=None,
+               minimum_ready_time_s=None,specified_command_passes=None if grid["status"]=="unassessed" else False)
+    if grid["status"]!="feasible":
+        return out
+    if not approach["passes"]:
+        out["status"] = "approach_budget_exceeded" if approach["feasible"] else "approach_infeasible"
+        return out
+    step = Fraction(str(grid["step_n"]))
+    spec = drive["free_approach"]
+    buildup = spec["force_buildup"]
+    available = Fraction(buildup["ready_deadline_s"])-Fraction(buildup["settling_allowance_s"])
+    rate = Fraction(buildup["mean_preload_ramp_n_s"])
+    travel = Fraction(spec["gap_reduction_m"])*Fraction(math.tau)*Fraction(drive["motor_to_screw_ratio"])/(2*Fraction(drive["lead_per_jaw_m_per_rev"]))
+    accel,speed = Fraction(spec["motor_max_acceleration_rad_s2"]),Fraction(spec["motor_max_speed_rad_s"])
+    def reaches(index):
+        if not rate and index:
+            return False
+        remaining = available-(index*step/rate if rate else 0)
+        return _approach_fits(remaining,approach["profile"],travel,speed,accel)
+    first,last = grid["minimum_index"],grid["maximum_index"]
+    if not reaches(first):
+        out["status"] = "no_ready_command"
+        return out
+    # All earlier indices take no longer to build force; search indices without enumerating the grid.
+    low,high = first,last
+    while low<high:
+        middle = (low+high+1)//2
+        if reaches(middle):
+            low = middle
+        else:
+            high = middle-1
+    index = min(grid["recommended_index"],low)
+    command = index*step
+    ready = _screw_free_approach(drive,command)["force_buildup"]
+    requested = Fraction(str(approach["force_buildup"]["target_mean_preload_per_jaw_n"]))/step
+    out.update(status="feasible",minimum_index=first,maximum_index=low,recommended_index=index,
+               recommended_command_n=float(command),recommended_command_decimal_n=_grid_setting(index,grid["step_n"]),
+               minimum_ready_time_s=ready["minimum_ready_time_s"],
+               specified_command_passes=grid["specified_command_passes"] and requested<=low)
     return out
 
 
@@ -2308,6 +2361,12 @@ def _static_holding_path(arm,rows,mounts,checked,load):
                     if "preload_step_n" in spec["parallel_jaw_grasp"]:
                         tracking = interval["command_tracking"]
                         tracking["command_grid"] = _preload_command_grid(tracking,spec["parallel_jaw_grasp"]["preload_step_n"],jaw[2])
+                        if jaw[8] is not None:
+                            drive = jaw[8][1]
+                            approach = drive.get("free_approach",{})
+                            if "force_buildup" in approach:
+                                grid = tracking["command_grid"]
+                                grid["ready_selection"] = _ready_command_selection(grid,drive["inputs"],approach)
     result["samples_evaluated"] += len(events)
     for waypoint,(kind,pre) in events.items():
         result[f"payload_{kind}"] = dict(waypoint_index=waypoint,waypoint=path[waypoint],
