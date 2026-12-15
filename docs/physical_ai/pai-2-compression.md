@@ -4883,6 +4883,34 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Two opposed visits with mirrored sites
+
+We kept 16 readings per bushing and compared four visits with two.
+Each paired visit adds a reflection of the four original sites about
+the radial line through the bushing axis. All eight spots share the
+same registration shift within a visit. The opposite visit has an
+independent shift. The 80 µm spots, 200 µm height gate and ±25 µm
+depth bound are unchanged. Every source shift passed.
+
+| Visits | No loss | One loss | Two losses |
+| --- | ---: | ---: | ---: |
+| Four original directions | 23 | 19 | 13 |
+| 0° and 180° | 24 | 16 | 10 |
+| 90° and 270° | 28 | 18 | 11 |
+
+Counts are bushings out of 36 retaining a discrepancy for every sampled
+registration under a shared loss budget. With no loss the second pair
+adds seven detections and drops two relative to four visits. Under
+two losses it gains two and drops four. The 90° and 270° pair is a
+candidate for intact scans. Retain four visits for the two-loss
+comparison. Fewer visits require a wider instantaneous field of view.
+Neither travel time nor sensor reach was measured.
+
+Run `python -m scripts.check_bushing_transfer --mirror` for the
+[per-part comparison](workcell-web-400-mirror.json). The original four
+sites reproduced all archived visit minima. Halving the integration
+step to 2.5 µm reproduced both paired results for every bushing.
+
 ### Testing site selection on excluded trays
 
 We repeated the subset search four times. Each fit used 27 bushings

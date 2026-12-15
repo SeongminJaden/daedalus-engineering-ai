@@ -1,0 +1,687 @@
+[
+  {
+    "center_m": [
+      -0.1045,
+      0.03555,
+      -0.00059
+    ],
+    "inputs": {
+      "jaw_normal_tool": [
+        0,
+        1,
+        0
+      ],
+      "friction_coefficient": 0.4,
+      "preload_per_jaw_n": 300.0,
+      "contact_spacing_m": 0.08,
+      "contact_midpoint_tool_m": [
+        -0.1045,
+        0.03555,
+        -0.00059
+      ]
+    },
+    "jaw_normal_tool_unit": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "loaded_samples_assessed": 161,
+    "worst_demand": {
+      "force_tool_n": [
+        -15.435682499128312,
+        134.90116192270165,
+        -149.7127659275899
+      ],
+      "signed_normal_force_n": 134.90116192270165,
+      "tangential_force_n": 150.5063871598253,
+      "required_preload_per_jaw_n": 255.58356491113244,
+      "required_moment_tool_nm": [
+        -0.0,
+        0.0,
+        0.0
+      ],
+      "tangential_force_plus_tool_n": [
+        -7.717841249564156,
+        0.0,
+        -74.85638296379496
+      ],
+      "tangential_force_minus_tool_n": [
+        -7.717841249564156,
+        0.0,
+        -74.85638296379496
+      ],
+      "unresisted_torsion_nm": 0.0,
+      "roundoff_guard_nm": 0.0,
+      "moment_passes": true,
+      "normal_force_plus_n": 367.45058096135085,
+      "normal_force_minus_n": 232.54941903864918,
+      "headroom_n": 44.41643508886756,
+      "passes": true,
+      "friction_passes": true,
+      "time_s": 10.0,
+      "time_fraction": 1.0,
+      "payload_acceleration_world_m_s2": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "payload_kg": 20.61,
+      "segment_index": 2,
+      "start": "primary",
+      "end": "tilted",
+      "fraction": 1.0,
+      "joint_angles_rad": [
+        0.4,
+        -0.4,
+        0.8,
+        0.7,
+        -0.6,
+        0.2
+      ]
+    },
+    "passes": true,
+    "worst_torsion": {
+      "force_tool_n": [
+        0.0,
+        202.11505649999998,
+        0.0
+      ],
+      "signed_normal_force_n": 202.11505649999998,
+      "tangential_force_n": 0.0,
+      "required_preload_per_jaw_n": 101.05752824999999,
+      "required_moment_tool_nm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "tangential_force_plus_tool_n": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "tangential_force_minus_tool_n": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "unresisted_torsion_nm": 0.0,
+      "roundoff_guard_nm": 0.0,
+      "moment_passes": true,
+      "normal_force_plus_n": 401.05752825,
+      "normal_force_minus_n": 198.94247175,
+      "headroom_n": 198.94247175,
+      "passes": true,
+      "friction_passes": true,
+      "time_s": 3.0,
+      "time_fraction": 0.0,
+      "payload_acceleration_world_m_s2": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "payload_kg": 20.61,
+      "segment_index": 1,
+      "start": "folded",
+      "end": "primary",
+      "fraction": 0.0,
+      "joint_angles_rad": [
+        0.0,
+        0.7,
+        -1.4,
+        0.0,
+        0.7,
+        0.0
+      ]
+    },
+    "friction_passes": true,
+    "moment_passes": true
+  },
+  {
+    "center_m": [
+      -0.1045,
+      0.03555,
+      -0.00059
+    ],
+    "inputs": {
+      "jaw_normal_tool": [
+        0,
+        1,
+        0
+      ],
+      "friction_coefficient": 0.4,
+      "preload_per_jaw_n": 300.0,
+      "contact_spacing_m": 0.08,
+      "contact_midpoint_tool_m": [
+        -0.1045,
+        0.05055,
+        -0.00059
+      ]
+    },
+    "jaw_normal_tool_unit": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "loaded_samples_assessed": 161,
+    "worst_demand": {
+      "force_tool_n": [
+        -15.435682499128312,
+        134.90116192270165,
+        -149.7127659275899
+      ],
+      "signed_normal_force_n": 134.90116192270165,
+      "tangential_force_n": 150.5063871598253,
+      "required_preload_per_jaw_n": 191.23227196959883,
+      "required_moment_tool_nm": [
+        2.2456914889138484,
+        0.0,
+        -0.23153523748692467
+      ],
+      "tangential_force_plus_tool_n": [
+        -10.612031718150714,
+        0.0,
+        -102.92752657521805
+      ],
+      "tangential_force_minus_tool_n": [
+        -4.823650780977598,
+        0.0,
+        -46.78523935237185
+      ],
+      "unresisted_torsion_nm": 0.0,
+      "roundoff_guard_nm": 2.1541707777572584e-14,
+      "moment_passes": true,
+      "normal_force_plus_n": 367.45058096135085,
+      "normal_force_minus_n": 232.54941903864918,
+      "headroom_n": 108.76772803040117,
+      "passes": true,
+      "friction_passes": true,
+      "time_s": 10.0,
+      "time_fraction": 1.0,
+      "payload_acceleration_world_m_s2": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "payload_kg": 20.61,
+      "segment_index": 2,
+      "start": "primary",
+      "end": "tilted",
+      "fraction": 1.0,
+      "joint_angles_rad": [
+        0.4,
+        -0.4,
+        0.8,
+        0.7,
+        -0.6,
+        0.2
+      ]
+    },
+    "passes": true,
+    "worst_torsion": {
+      "force_tool_n": [
+        0.0,
+        202.11505649999998,
+        0.0
+      ],
+      "signed_normal_force_n": 202.11505649999998,
+      "tangential_force_n": 0.0,
+      "required_preload_per_jaw_n": 101.05752824999999,
+      "required_moment_tool_nm": [
+        -0.0,
+        0.0,
+        0.0
+      ],
+      "tangential_force_plus_tool_n": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "tangential_force_minus_tool_n": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "unresisted_torsion_nm": 0.0,
+      "roundoff_guard_nm": 2.154170777757258e-14,
+      "moment_passes": true,
+      "normal_force_plus_n": 401.05752825,
+      "normal_force_minus_n": 198.94247175,
+      "headroom_n": 198.94247175,
+      "passes": true,
+      "friction_passes": true,
+      "time_s": 3.0,
+      "time_fraction": 0.0,
+      "payload_acceleration_world_m_s2": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "payload_kg": 20.61,
+      "segment_index": 1,
+      "start": "folded",
+      "end": "primary",
+      "fraction": 0.0,
+      "joint_angles_rad": [
+        0.0,
+        0.7,
+        -1.4,
+        0.0,
+        0.7,
+        0.0
+      ]
+    },
+    "friction_passes": true,
+    "moment_passes": true
+  },
+  {
+    "center_m": [
+      -0.1045,
+      0.03555,
+      -0.00059
+    ],
+    "inputs": {
+      "jaw_normal_tool": [
+        0,
+        1,
+        0
+      ],
+      "friction_coefficient": 0.4,
+      "preload_per_jaw_n": 300.0,
+      "contact_spacing_m": 0.08,
+      "contact_midpoint_tool_m": [
+        -0.1045,
+        0.02055,
+        -0.00059
+      ]
+    },
+    "jaw_normal_tool_unit": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "loaded_samples_assessed": 161,
+    "worst_demand": {
+      "force_tool_n": [
+        -15.435682499128312,
+        134.90116192270165,
+        -149.7127659275899
+      ],
+      "signed_normal_force_n": 134.90116192270165,
+      "tangential_force_n": 150.5063871598253,
+      "required_preload_per_jaw_n": 326.13343389230045,
+      "required_moment_tool_nm": [
+        -2.2456914889138484,
+        0.0,
+        0.23153523748692467
+      ],
+      "tangential_force_plus_tool_n": [
+        -4.823650780977598,
+        0.0,
+        -46.78523935237185
+      ],
+      "tangential_force_minus_tool_n": [
+        -10.612031718150714,
+        0.0,
+        -102.92752657521805
+      ],
+      "unresisted_torsion_nm": 0.0,
+      "roundoff_guard_nm": 2.1541707777572584e-14,
+      "moment_passes": true,
+      "normal_force_plus_n": 367.45058096135085,
+      "normal_force_minus_n": 232.54941903864918,
+      "headroom_n": -26.133433892300445,
+      "passes": false,
+      "friction_passes": false,
+      "time_s": 10.0,
+      "time_fraction": 1.0,
+      "payload_acceleration_world_m_s2": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "payload_kg": 20.61,
+      "segment_index": 2,
+      "start": "primary",
+      "end": "tilted",
+      "fraction": 1.0,
+      "joint_angles_rad": [
+        0.4,
+        -0.4,
+        0.8,
+        0.7,
+        -0.6,
+        0.2
+      ]
+    },
+    "passes": false,
+    "worst_torsion": {
+      "force_tool_n": [
+        0.0,
+        202.11505649999998,
+        0.0
+      ],
+      "signed_normal_force_n": 202.11505649999998,
+      "tangential_force_n": 0.0,
+      "required_preload_per_jaw_n": 101.05752824999999,
+      "required_moment_tool_nm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "tangential_force_plus_tool_n": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "tangential_force_minus_tool_n": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "unresisted_torsion_nm": 0.0,
+      "roundoff_guard_nm": 2.154170777757258e-14,
+      "moment_passes": true,
+      "normal_force_plus_n": 401.05752825,
+      "normal_force_minus_n": 198.94247175,
+      "headroom_n": 198.94247175,
+      "passes": true,
+      "friction_passes": true,
+      "time_s": 3.0,
+      "time_fraction": 0.0,
+      "payload_acceleration_world_m_s2": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "payload_kg": 20.61,
+      "segment_index": 1,
+      "start": "folded",
+      "end": "primary",
+      "fraction": 0.0,
+      "joint_angles_rad": [
+        0.0,
+        0.7,
+        -1.4,
+        0.0,
+        0.7,
+        0.0
+      ]
+    },
+    "friction_passes": false,
+    "moment_passes": true
+  },
+  {
+    "center_m": [
+      -0.1045,
+      0.03555,
+      -0.00059
+    ],
+    "inputs": {
+      "jaw_normal_tool": [
+        0,
+        1,
+        0
+      ],
+      "friction_coefficient": 0.4,
+      "preload_per_jaw_n": 300.0,
+      "contact_spacing_m": 0.14,
+      "contact_midpoint_tool_m": [
+        -0.1045,
+        0.02055,
+        -0.00059
+      ]
+    },
+    "jaw_normal_tool_unit": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "loaded_samples_assessed": 161,
+    "worst_demand": {
+      "force_tool_n": [
+        -15.435682499128312,
+        134.90116192270165,
+        -149.7127659275899
+      ],
+      "signed_normal_force_n": 134.90116192270165,
+      "tangential_force_n": 150.5063871598253,
+      "required_preload_per_jaw_n": 295.8977757575142,
+      "required_moment_tool_nm": [
+        -2.2456914889138484,
+        0.0,
+        0.23153523748692467
+      ],
+      "tangential_force_plus_tool_n": [
+        -6.064018124657551,
+        0.0,
+        -58.81572947155318
+      ],
+      "tangential_force_minus_tool_n": [
+        -9.371664374470761,
+        0.0,
+        -90.89703645603673
+      ],
+      "unresisted_torsion_nm": 0.0,
+      "roundoff_guard_nm": 2.1541707777572584e-14,
+      "moment_passes": true,
+      "normal_force_plus_n": 367.45058096135085,
+      "normal_force_minus_n": 232.54941903864918,
+      "headroom_n": 4.102224242485818,
+      "passes": true,
+      "friction_passes": true,
+      "time_s": 10.0,
+      "time_fraction": 1.0,
+      "payload_acceleration_world_m_s2": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "payload_kg": 20.61,
+      "segment_index": 2,
+      "start": "primary",
+      "end": "tilted",
+      "fraction": 1.0,
+      "joint_angles_rad": [
+        0.4,
+        -0.4,
+        0.8,
+        0.7,
+        -0.6,
+        0.2
+      ]
+    },
+    "passes": true,
+    "worst_torsion": {
+      "force_tool_n": [
+        0.0,
+        202.11505649999998,
+        0.0
+      ],
+      "signed_normal_force_n": 202.11505649999998,
+      "tangential_force_n": 0.0,
+      "required_preload_per_jaw_n": 101.05752824999999,
+      "required_moment_tool_nm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "tangential_force_plus_tool_n": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "tangential_force_minus_tool_n": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "unresisted_torsion_nm": 0.0,
+      "roundoff_guard_nm": 2.154170777757258e-14,
+      "moment_passes": true,
+      "normal_force_plus_n": 401.05752825,
+      "normal_force_minus_n": 198.94247175,
+      "headroom_n": 198.94247175,
+      "passes": true,
+      "friction_passes": true,
+      "time_s": 3.0,
+      "time_fraction": 0.0,
+      "payload_acceleration_world_m_s2": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "payload_kg": 20.61,
+      "segment_index": 1,
+      "start": "folded",
+      "end": "primary",
+      "fraction": 0.0,
+      "joint_angles_rad": [
+        0.0,
+        0.7,
+        -1.4,
+        0.0,
+        0.7,
+        0.0
+      ]
+    },
+    "friction_passes": true,
+    "moment_passes": true
+  },
+  {
+    "center_m": [
+      -0.1045,
+      0.03555,
+      -0.00059
+    ],
+    "inputs": {
+      "jaw_normal_tool": [
+        0,
+        1,
+        0
+      ],
+      "friction_coefficient": 0.4,
+      "preload_per_jaw_n": 300.0,
+      "contact_spacing_m": 0.08,
+      "contact_midpoint_tool_m": [
+        -0.09949999999999999,
+        0.03555,
+        -0.00059
+      ]
+    },
+    "jaw_normal_tool_unit": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "loaded_samples_assessed": 161,
+    "worst_demand": {
+      "force_tool_n": [
+        -15.435682499128312,
+        134.90116192270165,
+        -149.7127659275899
+      ],
+      "signed_normal_force_n": 134.90116192270165,
+      "tangential_force_n": 150.5063871598253,
+      "required_preload_per_jaw_n": 254.60003871651858,
+      "required_moment_tool_nm": [
+        -0.0,
+        -0.7485638296379502,
+        -0.6745058096135088
+      ],
+      "tangential_force_plus_tool_n": [
+        -16.149163869733016,
+        0.0,
+        -74.85638296379496
+      ],
+      "tangential_force_minus_tool_n": [
+        0.7134813706047041,
+        0.0,
+        -74.85638296379496
+      ],
+      "unresisted_torsion_nm": -0.7485638296379502,
+      "roundoff_guard_nm": 7.180569259190868e-15,
+      "moment_passes": false,
+      "normal_force_plus_n": 367.45058096135085,
+      "normal_force_minus_n": 232.54941903864918,
+      "headroom_n": 45.39996128348142,
+      "passes": false,
+      "friction_passes": true,
+      "time_s": 10.0,
+      "time_fraction": 1.0,
+      "payload_acceleration_world_m_s2": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "payload_kg": 20.61,
+      "segment_index": 2,
+      "start": "primary",
+      "end": "tilted",
+      "fraction": 1.0,
+      "joint_angles_rad": [
+        0.4,
+        -0.4,
+        0.8,
+        0.7,
+        -0.6,
+        0.2
+      ]
+    },
+    "passes": false,
+    "worst_torsion": {
+      "force_tool_n": [
+        -15.435682499128312,
+        134.90116192270165,
+        -149.7127659275899
+      ],
+      "signed_normal_force_n": 134.90116192270165,
+      "tangential_force_n": 150.5063871598253,
+      "required_preload_per_jaw_n": 254.60003871651858,
+      "required_moment_tool_nm": [
+        -0.0,
+        -0.7485638296379502,
+        -0.6745058096135088
+      ],
+      "tangential_force_plus_tool_n": [
+        -16.149163869733016,
+        0.0,
+        -74.85638296379496
+      ],
+      "tangential_force_minus_tool_n": [
+        0.7134813706047041,
+        0.0,
+        -74.85638296379496
+      ],
+      "unresisted_torsion_nm": -0.7485638296379502,
+      "roundoff_guard_nm": 7.180569259190868e-15,
+      "moment_passes": false,
+      "normal_force_plus_n": 367.45058096135085,
+      "normal_force_minus_n": 232.54941903864918,
+      "headroom_n": 45.39996128348142,
+      "passes": false,
+      "friction_passes": true,
+      "time_s": 10.0,
+      "time_fraction": 1.0,
+      "payload_acceleration_world_m_s2": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "payload_kg": 20.61,
+      "segment_index": 2,
+      "start": "primary",
+      "end": "tilted",
+      "fraction": 1.0,
+      "joint_angles_rad": [
+        0.4,
+        -0.4,
+        0.8,
+        0.7,
+        -0.6,
+        0.2
+      ]
+    },
+    "friction_passes": true,
+    "moment_passes": false
+  }
+]

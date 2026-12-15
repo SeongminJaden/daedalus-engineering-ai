@@ -5,7 +5,8 @@ from pathlib import Path
 from projects.manipulator.drive_mount_gravity import drive_mount_gravity, read_bom
 
 
-def study(data, *, placement=False, capacity=False, acceleration=False, timed=False, speed=False, rotor=False, envelopes=False, rms=False, cycle=False, release=False, pickup=False, grasp=False):
+def study(data, *, placement=False, capacity=False, acceleration=False, timed=False, speed=False, rotor=False, envelopes=False, rms=False, cycle=False, release=False, pickup=False, grasp=False, contacts=False):
+    grasp = grasp or contacts
     pickup = pickup or grasp
     release = release or pickup
     cycle = cycle or release
@@ -62,6 +63,15 @@ def study(data, *, placement=False, capacity=False, acceleration=False, timed=Fa
                                  static_holding_path=spec)
                     if grasp:
                         if pre!=1:
+                            continue
+                        if contacts:
+                            for spacing,dx,dy in [(.08,0,0),(.08,0,.015),(.08,0,-.015),(.14,0,-.015),(.08,.005,0)]:
+                                center = trial["payload_com_m"]
+                                midpoint = [center[0]+dx,center[1]+dy,center[2]]
+                                spec["parallel_jaw_grasp"] = dict(jaw_normal_tool=[0,1,0],friction_coefficient=.4,
+                                    preload_per_jaw_n=300.,contact_spacing_m=spacing,contact_midpoint_tool_m=midpoint)
+                                report = drive_mount_gravity(bom,masses,poses,static_loads=trial)["static_holding"]
+                                rows.append(dict(center_m=center,**report["static_holding_path"]["parallel_jaw_grasp"]))
                             continue
                         for normal in ([0,1,0],[0,0,1]):
                             for mu in (.3,.4,.6):
@@ -172,6 +182,7 @@ if __name__=="__main__":
     import argparse
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--contacts",action="store_true",help="Compare jaw spacing and contact offsets")
     mode.add_argument("--grasp",action="store_true",help="Screen jaw preload for the timed pickup and release")
     mode.add_argument("--pickup",action="store_true",help="Compare pickup timing on a closed pick-and-place cycle")
     mode.add_argument("--release",action="store_true",help="Release the workpiece during a two-second hold")

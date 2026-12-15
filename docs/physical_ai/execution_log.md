@@ -12829,3 +12829,36 @@ reduced the 14-reading two-loss count from 13 to eight. Retain the
 16-reading control for a revised export. The guide and report list
 were reviewed. All 13 reports remained New without replies. No new
 job or report. Balance 43 credits.
+
+### Contact spacing and grasp offset
+
+2026-12-15. We [resolved the two contact reactions](../../core/assembly/README.md#resolve-contact-forces-for-an-eccentric-workpiece-center)
+during the same 20.61 kg cycle. Two ideal point contacts close along
+tool Y. Offsets below move the contact midpoint relative to the fixed
+workpiece center. We assumed friction coefficient 0.4 and 300 N mean
+preload per jaw. Each case evaluates 161 loaded samples.
+
+| Spacing | Midpoint offset | Required preload per jaw | Friction | Axial moment |
+| ---: | --- | ---: | --- | --- |
+| 80 mm | Centered | 255.58 N | Pass | Pass |
+| 80 mm | Y +15 mm | 191.23 N | Pass | Pass |
+| 80 mm | Y −15 mm | 326.13 N | Fail | Pass |
+| 140 mm | Y −15 mm | 295.90 N | Pass | Pass |
+| 80 mm | X +5 mm | 254.60 N | Pass | Fail |
+
+Moving the midpoint 5 mm along X leaves 45.40 N friction headroom
+but requires −0.74856 N·m about the jaw axis at 10 s. Two point
+contacts cannot supply that moment. Increasing the assumed spacing
+for the negative Y offset restores just 4.10 N of preload margin.
+The model does not establish whether the workpiece admits that span
+or whether a finite pad can resist torsion. Rotational inertia,
+compliance and contact transients are excluded.
+
+Run `python -m scripts.check_transfer_holding --contacts` for the
+[contact forces and separate limiting samples](offset-grip-transfer-contacts.json).
+
+WEB job 400 [mirrored sites](pai-2-compression.md#two-opposed-visits-with-mirrored-sites)
+increased intact coverage with two visits but lost coverage under
+dropout. Recheck both layouts on a revised export. The guide and
+queue were reviewed. All 13 reports remained New without replies.
+No upload or new report. Balance 43 credits.

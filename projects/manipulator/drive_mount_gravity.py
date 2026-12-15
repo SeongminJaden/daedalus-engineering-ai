@@ -1332,7 +1332,7 @@ def _payload_point_acceleration(fk,names,point,qd,qdd):
 
 def _parallel_jaw_inputs(spec):
     fields = {"jaw_normal_tool","friction_coefficient"}
-    if not isinstance(spec,dict) or not fields<=spec.keys() or spec.keys()-fields-{"preload_per_jaw_n"}:
+    if not isinstance(spec,dict) or not fields<=spec.keys() or spec.keys()-fields-{"preload_per_jaw_n","contact_spacing_m","contact_midpoint_tool_m"}:
         raise ValueError("Specify a jaw normal, friction coefficient and optional mean preload per jaw")
     normal,mu = spec["jaw_normal_tool"],spec["friction_coefficient"]
     if (not isinstance(normal,(tuple,list)) or len(normal)!=3
@@ -1344,20 +1344,44 @@ def _parallel_jaw_inputs(spec):
     if "preload_per_jaw_n" in spec and (type(preload) not in (int,float) or not math.isfinite(preload) or preload<0):
         raise ValueError("Jaw preload must be finite and nonnegative")
     unit = np.array(normal,dtype=float)/max(map(abs,normal))
-    return unit/np.linalg.norm(unit),mu,preload
+    spacing = spec.get("contact_spacing_m")
+    midpoint = spec.get("contact_midpoint_tool_m")
+    if "contact_spacing_m" in spec or "contact_midpoint_tool_m" in spec:
+        if (type(spacing) not in (int,float) or not math.isfinite(spacing) or spacing<=0
+                or not isinstance(midpoint,(list,tuple)) or len(midpoint)!=3
+                or any(type(x) not in (int,float) or not math.isfinite(x) for x in midpoint)):
+            raise ValueError("Supply positive contact spacing and three finite tool-frame midpoint coordinates")
+    return unit/np.linalg.norm(unit),mu,preload,spacing,midpoint
 
 
-def _parallel_jaw_demand(force_world,rotation,jaw):
-    normal,mu,preload = jaw
+def _parallel_jaw_demand(force_world,rotation,jaw,payload_com=None):
+    normal,mu,preload,spacing,midpoint = jaw
     force = rotation.T@force_world
     axial = float(normal@force)
     tangential = math.hypot(*np.cross(normal,force))
     required = .5*(abs(axial)+tangential/mu)
     row = dict(force_tool_n=force.tolist(),signed_normal_force_n=axial,tangential_force_n=tangential,
                tangential_force_per_jaw_n=tangential/2,required_preload_per_jaw_n=required)
+    if spacing is not None:
+        lever = np.asarray(payload_com)-midpoint
+        moment = np.cross(lever,force)
+        twist = float(normal@moment)
+        # Only the projection along the contact line is outside the two-point wrench space.
+        guard = 32*np.finfo(float).eps*math.hypot(*lever)*math.hypot(*force)
+        half_tangent = (force-axial*normal)/2
+        couple = np.cross(normal,moment)/spacing
+        plus,minus = half_tangent+couple,half_tangent-couple
+        required = max(math.hypot(*plus)/mu-axial/2,math.hypot(*minus)/mu+axial/2)
+        del row["tangential_force_per_jaw_n"]
+        row.update(required_preload_per_jaw_n=required,required_moment_tool_nm=moment.tolist(),
+                   tangential_force_plus_tool_n=plus.tolist(),tangential_force_minus_tool_n=minus.tolist(),
+                   unresisted_torsion_nm=twist,roundoff_guard_nm=float(guard),moment_passes=bool(abs(twist)<=guard))
     if preload is not None:
         row.update(normal_force_plus_n=preload+axial/2,normal_force_minus_n=preload-axial/2,
                    headroom_n=preload-required,passes=preload>=required)
+    if spacing is not None:
+        row["friction_passes"] = row.get("passes")
+        row["passes"] = row["friction_passes"] if row["moment_passes"] else False
     return row
 
 
@@ -1543,7 +1567,7 @@ def _holding_assessment(arm,rows,cases,load,size_payload,com_axis,direction,box,
         poses[label] = dict(joints=joints,passes=all(r["passes"] for r in joints.values()))
         poses[label].update(hardware_torque)
         if jaw is not None and load["payload_kg"]>0:
-            poses[label]["jaw_demand"] = _parallel_jaw_demand(-load["payload_kg"]*effective_gravity,tool[:3,:3],jaw)
+            poses[label]["jaw_demand"] = _parallel_jaw_demand(-load["payload_kg"]*effective_gravity,tool[:3,:3],jaw,load["payload_com_m"])
         if motion is not None:
             poses[label]["payload_acceleration_world_m_s2"] = acceleration.tolist()
     worst = max(all_rows,key=lambda r:(r["utilization"] is None and not r["passes"],r["utilization"] or 0.))
@@ -1760,6 +1784,8 @@ def _static_holding_path(arm,rows,mounts,checked,load):
             raise ValueError("Timed payload acceleration requires a fixed center and excludes prescribed acceleration")
     jaw = None
     grasp_worst = None
+    torsion_worst = None
+    all_moments_pass = True
     grasp_sites = 0
     if "parallel_jaw_grasp" in spec:
         if durations is None:
@@ -1856,10 +1882,15 @@ def _static_holding_path(arm,rows,mounts,checked,load):
                 if "jaw_demand" in record:
                     grasp_sites += 1
                     point = record["jaw_demand"]
+                    witness = dict(**point,**timing,segment_index=index,start=start,end=end,
+                                   fraction=time_fraction,joint_angles_rad=samples[label])
+                    witness["payload_kg"] = segment_loads["payload_kg"]
                     if grasp_worst is None or point["required_preload_per_jaw_n"]>grasp_worst["required_preload_per_jaw_n"]:
-                        grasp_worst = dict(**point,**timing,segment_index=index,start=start,end=end,
-                                           fraction=time_fraction,joint_angles_rad=samples[label])
-                        grasp_worst["payload_kg"] = segment_loads["payload_kg"]
+                        grasp_worst = witness
+                    if "moment_passes" in point:
+                        all_moments_pass &= point["moment_passes"]
+                        if torsion_worst is None or abs(point["unresisted_torsion_nm"])>abs(torsion_worst["unresisted_torsion_nm"]):
+                            torsion_worst = witness
                 for axis,r in record["joints"].items():
                     if axis in inertias:
                         drive = drive_rows[axis]
@@ -1964,6 +1995,10 @@ def _static_holding_path(arm,rows,mounts,checked,load):
         result["parallel_jaw_grasp"] = dict(inputs=spec["parallel_jaw_grasp"],jaw_normal_tool_unit=jaw[0].tolist(),
                 loaded_samples_assessed=grasp_sites,worst_demand=grasp_worst,
                 passes=grasp_worst.get("passes") if grasp_worst is not None else None)
+        if jaw[3] is not None:
+            friction = grasp_worst["friction_passes"] if grasp_sites else None
+            result["parallel_jaw_grasp"].update(worst_torsion=torsion_worst,friction_passes=friction,
+                    moment_passes=all_moments_pass if grasp_sites else None,passes=friction if all_moments_pass else False)
     result["samples_evaluated"] += len(events)
     for waypoint,(kind,pre) in events.items():
         result[f"payload_{kind}"] = dict(waypoint_index=waypoint,waypoint=path[waypoint],

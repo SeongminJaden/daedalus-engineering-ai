@@ -1,0 +1,741 @@
+{
+  "sha256": {
+    "workcell.glb": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+    "decoded.glb": "37e6db59740c0376ad0824230ffd6ae00113530ef4f37d8edb8c2a03b02629cb"
+  },
+  "step_um": 5,
+  "offsets_um": [
+    [
+      -1000,
+      -1000
+    ],
+    [
+      -1000,
+      0
+    ],
+    [
+      -1000,
+      1000
+    ],
+    [
+      0,
+      0
+    ]
+  ],
+  "rows": [
+    {
+      "name": "bushing-0-0",
+      "minimum_outliers": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "paired": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "opposite_totals": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "bushing-0-1",
+      "minimum_outliers": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "paired": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "opposite_totals": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "bushing-0-2",
+      "minimum_outliers": [
+        3,
+        0,
+        0,
+        1
+      ],
+      "paired": [
+        4,
+        0,
+        0,
+        1
+      ],
+      "opposite_totals": [
+        4,
+        1
+      ]
+    },
+    {
+      "name": "bushing-0-3",
+      "minimum_outliers": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "paired": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "opposite_totals": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "bushing-0-4",
+      "minimum_outliers": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "paired": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "opposite_totals": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "bushing-0-5",
+      "minimum_outliers": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "paired": [
+        0,
+        0,
+        0,
+        2
+      ],
+      "opposite_totals": [
+        0,
+        2
+      ]
+    },
+    {
+      "name": "bushing-0-6",
+      "minimum_outliers": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "paired": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "opposite_totals": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "bushing-0-7",
+      "minimum_outliers": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "paired": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "opposite_totals": [
+        0,
+        1
+      ]
+    },
+    {
+      "name": "bushing-0-8",
+      "minimum_outliers": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "paired": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "opposite_totals": [
+        0,
+        1
+      ]
+    },
+    {
+      "name": "bushing-1-0",
+      "minimum_outliers": [
+        0,
+        0,
+        3,
+        0
+      ],
+      "paired": [
+        0,
+        0,
+        3,
+        1
+      ],
+      "opposite_totals": [
+        3,
+        1
+      ]
+    },
+    {
+      "name": "bushing-1-1",
+      "minimum_outliers": [
+        0,
+        0,
+        2,
+        0
+      ],
+      "paired": [
+        0,
+        0,
+        2,
+        1
+      ],
+      "opposite_totals": [
+        2,
+        1
+      ]
+    },
+    {
+      "name": "bushing-1-2",
+      "minimum_outliers": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "paired": [
+        2,
+        0,
+        0,
+        1
+      ],
+      "opposite_totals": [
+        2,
+        1
+      ]
+    },
+    {
+      "name": "bushing-1-3",
+      "minimum_outliers": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "paired": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "opposite_totals": [
+        0,
+        1
+      ]
+    },
+    {
+      "name": "bushing-1-4",
+      "minimum_outliers": [
+        3,
+        0,
+        1,
+        0
+      ],
+      "paired": [
+        3,
+        0,
+        1,
+        0
+      ],
+      "opposite_totals": [
+        4,
+        0
+      ]
+    },
+    {
+      "name": "bushing-1-5",
+      "minimum_outliers": [
+        0,
+        0,
+        3,
+        0
+      ],
+      "paired": [
+        0,
+        0,
+        3,
+        3
+      ],
+      "opposite_totals": [
+        3,
+        3
+      ]
+    },
+    {
+      "name": "bushing-1-6",
+      "minimum_outliers": [
+        3,
+        0,
+        0,
+        0
+      ],
+      "paired": [
+        3,
+        0,
+        2,
+        0
+      ],
+      "opposite_totals": [
+        5,
+        0
+      ]
+    },
+    {
+      "name": "bushing-1-7",
+      "minimum_outliers": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "paired": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "opposite_totals": [
+        0,
+        2
+      ]
+    },
+    {
+      "name": "bushing-1-8",
+      "minimum_outliers": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "paired": [
+        0,
+        0,
+        0,
+        4
+      ],
+      "opposite_totals": [
+        0,
+        4
+      ]
+    },
+    {
+      "name": "bushing-2-0",
+      "minimum_outliers": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "paired": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "opposite_totals": [
+        1,
+        0
+      ]
+    },
+    {
+      "name": "bushing-2-1",
+      "minimum_outliers": [
+        1,
+        3,
+        1,
+        0
+      ],
+      "paired": [
+        1,
+        3,
+        2,
+        0
+      ],
+      "opposite_totals": [
+        3,
+        3
+      ]
+    },
+    {
+      "name": "bushing-2-2",
+      "minimum_outliers": [
+        0,
+        2,
+        0,
+        0
+      ],
+      "paired": [
+        1,
+        2,
+        0,
+        0
+      ],
+      "opposite_totals": [
+        1,
+        2
+      ]
+    },
+    {
+      "name": "bushing-2-3",
+      "minimum_outliers": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "paired": [
+        3,
+        1,
+        0,
+        0
+      ],
+      "opposite_totals": [
+        3,
+        1
+      ]
+    },
+    {
+      "name": "bushing-2-4",
+      "minimum_outliers": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "paired": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "opposite_totals": [
+        1,
+        2
+      ]
+    },
+    {
+      "name": "bushing-2-5",
+      "minimum_outliers": [
+        3,
+        0,
+        1,
+        0
+      ],
+      "paired": [
+        6,
+        0,
+        1,
+        3
+      ],
+      "opposite_totals": [
+        7,
+        3
+      ]
+    },
+    {
+      "name": "bushing-2-6",
+      "minimum_outliers": [
+        0,
+        0,
+        1,
+        3
+      ],
+      "paired": [
+        0,
+        0,
+        1,
+        3
+      ],
+      "opposite_totals": [
+        1,
+        3
+      ]
+    },
+    {
+      "name": "bushing-2-7",
+      "minimum_outliers": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "paired": [
+        0,
+        1,
+        1,
+        0
+      ],
+      "opposite_totals": [
+        1,
+        1
+      ]
+    },
+    {
+      "name": "bushing-2-8",
+      "minimum_outliers": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "paired": [
+        1,
+        0,
+        0,
+        2
+      ],
+      "opposite_totals": [
+        1,
+        2
+      ]
+    },
+    {
+      "name": "bushing-3-0",
+      "minimum_outliers": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "paired": [
+        1,
+        0,
+        1,
+        2
+      ],
+      "opposite_totals": [
+        2,
+        2
+      ]
+    },
+    {
+      "name": "bushing-3-1",
+      "minimum_outliers": [
+        1,
+        0,
+        0,
+        1
+      ],
+      "paired": [
+        1,
+        0,
+        0,
+        3
+      ],
+      "opposite_totals": [
+        1,
+        3
+      ]
+    },
+    {
+      "name": "bushing-3-2",
+      "minimum_outliers": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "paired": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "opposite_totals": [
+        0,
+        2
+      ]
+    },
+    {
+      "name": "bushing-3-3",
+      "minimum_outliers": [
+        1,
+        2,
+        0,
+        0
+      ],
+      "paired": [
+        2,
+        2,
+        0,
+        1
+      ],
+      "opposite_totals": [
+        2,
+        3
+      ]
+    },
+    {
+      "name": "bushing-3-4",
+      "minimum_outliers": [
+        0,
+        0,
+        0,
+        3
+      ],
+      "paired": [
+        0,
+        3,
+        1,
+        3
+      ],
+      "opposite_totals": [
+        1,
+        6
+      ]
+    },
+    {
+      "name": "bushing-3-5",
+      "minimum_outliers": [
+        2,
+        0,
+        0,
+        0
+      ],
+      "paired": [
+        2,
+        1,
+        0,
+        0
+      ],
+      "opposite_totals": [
+        2,
+        1
+      ]
+    },
+    {
+      "name": "bushing-3-6",
+      "minimum_outliers": [
+        0,
+        2,
+        1,
+        0
+      ],
+      "paired": [
+        4,
+        3,
+        1,
+        0
+      ],
+      "opposite_totals": [
+        5,
+        3
+      ]
+    },
+    {
+      "name": "bushing-3-7",
+      "minimum_outliers": [
+        2,
+        1,
+        0,
+        0
+      ],
+      "paired": [
+        3,
+        4,
+        0,
+        1
+      ],
+      "opposite_totals": [
+        3,
+        5
+      ]
+    },
+    {
+      "name": "bushing-3-8",
+      "minimum_outliers": [
+        1,
+        0,
+        0,
+        3
+      ],
+      "paired": [
+        2,
+        0,
+        0,
+        3
+      ],
+      "opposite_totals": [
+        2,
+        3
+      ]
+    }
+  ],
+  "opposite_angles_deg": [
+    [
+      0,
+      180
+    ],
+    [
+      90,
+      270
+    ]
+  ],
+  "depth_bound_mm": 0.025,
+  "height_gate_mm": 0.2,
+  "reflected_offsets_um": [
+    [
+      -1000,
+      4970
+    ],
+    [
+      -1000,
+      3970
+    ],
+    [
+      -1000,
+      2970
+    ],
+    [
+      0,
+      3970
+    ]
+  ]
+}

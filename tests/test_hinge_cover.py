@@ -339,3 +339,22 @@ def test_held_out_tray_cannot_choose_a_training_tie():
     assert left["covered"]==right["covered"]==[0,0,0]
     assert left["held_out"]!=right["held_out"]
     assert left["min_two_loss"]==0 and left["max_two_loss"]==1
+
+
+def test_mirrored_sites_share_registration_and_rotate_as_one(monkeypatch):
+    from scripts import check_bushing_transfer as scan
+
+    patterns = []
+    def sample(scene,name,center,offsets,step):
+        if scene=="source":
+            patterns.append(center+offsets*1e-6)
+            return np.zeros((2,8))
+        # One of two blocks always detects the discrepancy, but which one depends on registration.
+        return np.repeat(np.array([[.3,0],[0,.3]]),4,axis=1)
+
+    monkeypatch.setattr(scan,"read_spots",sample)
+    offsets = np.array([[-1000,-1000],[-1000,0],[-1000,1000],[0,0]])
+    result = scan.mirrored_visits(["source","export"],"part",np.zeros(2),offsets,5,.025,.2)
+    assert result["minimum_outliers"]==[0]*4 and result["opposite_totals"]==[8,8]
+    np.testing.assert_allclose(patterns[0][:4]*[1,-1],patterns[0][4:])
+    np.testing.assert_allclose(patterns[1],patterns[0][:,::-1]*[-1,1])

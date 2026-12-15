@@ -9350,3 +9350,37 @@ loaded release hold enter the check. An empty schedule has no grasp verdict.
 This force balance assumes two opposing parallel contacts, equal friction
 and equal tangential sharing. It excludes contact moments, workpiece rotation
 resistance, finger compliance, actuator force limits and handoff transients.
+
+#### Resolve contact forces for an eccentric workpiece center
+
+Specify two opposing point contacts by their tool-frame midpoint and
+spacing along the jaw normal. The following example uses an 80 mm span
+and moves the midpoint 20 mm along tool Z.
+
+```sh
+jq '.static_holding_path.parallel_jaw_grasp +=
+    {contact_spacing_m:0.08,contact_midpoint_tool_m:[0,0,0.02]}' \
+    /tmp/daedalus-jaw.json > /tmp/daedalus-contact-eccentric.json
+d=docs/physical_ai
+.venv/bin/python -m projects.manipulator.drive_mount_gravity \
+  "$d/offset-grip-flex-bom.csv" "$d/offset-grip-flex-masses.json" \
+  "$d/offset-grip-mount-poses.json" --static-loads /tmp/daedalus-contact-eccentric.json \
+  | jq '.static_holding.static_holding_path.parallel_jaw_grasp |
+      {friction_passes,moment_passes,passes,worst_demand,worst_torsion}'
+```
+
+At each loaded sample the resultant force at the payload center requires
+a moment about the contact midpoint. The two tangential forces sum to
+the resultant tangential force. Their difference balances the moment
+perpendicular to the contact line. The plus-normal jaw acts from the
+negative end of the line. The minus-normal jaw acts from the positive end.
+Each tangential force must fit its own Coulomb friction limit with the
+available compressive reaction at that contact.
+
+For the 20.61 kg transfer, the friction calculation requires **248.081541
+N per jaw** at 3.5 s. The supplied 300 N passes that check. At 4.0 s the
+resultant force requires **−0.085400 N·m** about the contact line, which
+ideal point contacts cannot transmit. The overall grasp therefore fails.
+The axial moment check allows only floating-point roundoff proportional to
+the force and lever length. Payload rotational inertia and any frictional
+torsion capacity from finite contact patches require separate models.

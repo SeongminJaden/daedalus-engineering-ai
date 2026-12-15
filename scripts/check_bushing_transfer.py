@@ -106,7 +106,26 @@ def quarter_turns(scenes, name, axis, offsets, step, bound, limit, tables=None):
     return dict(name=name,minimum_outliers=visits,total=sum(visits))
 
 
-def study(root, step=5, turns=False, subsets=False, holdout=False):
+def mirrored_visits(scenes, name, axis, offsets, step, bound, limit):
+    """Probe reflected sites in one visit, sharing the XZ registration shift."""
+    local = np.array([.017005,-.001985])
+    mirror = offsets*[1,-1]+[0,3970]
+    pattern = np.vstack((offsets,mirror))
+    original,paired = [],[]
+    for _ in range(4):
+        source,export = [read_spots(scene,name,axis+local,pattern,step) for scene in scenes]
+        if (np.abs(source)+bound>limit).any():
+            raise ValueError(f"Source outside height gate at {name}")
+        bad = np.abs(export)-bound>limit
+        original.append(int(bad[:,:4].sum(axis=1).min()))
+        paired.append(int(bad.sum(axis=1).min()))
+        local = local[::-1]*[-1,1]
+        pattern = pattern[:,::-1]*[-1,1]
+    return dict(name=name,minimum_outliers=original,paired=paired,
+                opposite_totals=[paired[0]+paired[2],paired[1]+paired[3]])
+
+
+def study(root, step=5, turns=False, subsets=False, holdout=False, mirror=False):
     subsets = subsets or holdout
     turns = turns or subsets
     tables = [] if subsets else None
@@ -125,6 +144,9 @@ def study(root, step=5, turns=False, subsets=False, holdout=False):
         for j in range(9):
             name = f"bushing-{tray}-{j}"
             axis = np.array([x+(j%3-1)*.07,-.62-(j//3-1)*.07])
+            if mirror:
+                rows.append(mirrored_visits(scenes,name,axis,offsets,step,prior["depth_bound_mm"],chosen["height_gate_mm"]))
+                continue
             if turns:
                 rows.append(quarter_turns(scenes,name,axis,offsets,step,prior["depth_bound_mm"],chosen["height_gate_mm"],tables))
                 continue
@@ -137,6 +159,14 @@ def study(root, step=5, turns=False, subsets=False, holdout=False):
             rows.append(dict(name=name,source_passes=int(passed.sum()),min_outliers=int(outliers.min()),
                              protected_pairs=[int(passed.sum())*int((outliers>k).sum()) for k in range(3)]))
     result = dict(sha256=hashes,step_um=step,offsets_um=offsets.tolist(),rows=rows)
+    if mirror:
+        reference = json.loads(Path("docs/physical_ai/workcell-web-400-quarter-turns.json").read_text())
+        if any(a["name"]!=b["name"] or a["minimum_outliers"]!=b["minimum_outliers"]
+               for a,b in zip(rows,reference["rows"],strict=True)):
+            raise ValueError("Original four-site control changed")
+        result.update(opposite_angles_deg=[[0,180],[90,270]],depth_bound_mm=prior["depth_bound_mm"],
+                      height_gate_mm=chosen["height_gate_mm"],reflected_offsets_um=(offsets*[1,-1]+[0,3970]).tolist())
+        return result
     if turns:
         baseline = json.loads(Path("docs/physical_ai/workcell-web-400-flat-transfer.json").read_text())
         expected = {r["name"]:r["min_outliers"] for r in baseline["rows"]}
@@ -164,7 +194,9 @@ if __name__=="__main__":
     import argparse
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--step",type=float,choices=(2.5,5),default=5)
-    parser.add_argument("--holdout",action="store_true",help="Fit on three trays and score the fourth")
-    parser.add_argument("--subsets",action="store_true",help="Minimize readings while preserving all coverage levels")
-    parser.add_argument("--turns",action="store_true",help="Rotate the same four sites around each bushing")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--holdout",action="store_true",help="Fit on three trays and score the fourth")
+    mode.add_argument("--mirror",action="store_true",help="Compare two opposed eight-site visits")
+    mode.add_argument("--subsets",action="store_true",help="Minimize readings while preserving all coverage levels")
+    mode.add_argument("--turns",action="store_true",help="Rotate the same four sites around each bushing")
     print(json.dumps(study(Path("artifacts/beta/complex-workcell-001"),**vars(parser.parse_args())),indent=2))

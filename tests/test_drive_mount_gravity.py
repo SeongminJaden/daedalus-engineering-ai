@@ -2007,3 +2007,30 @@ def test_grasp_screen_only_assesses_payload_between_handoffs():
     assert a["time_s"]==pytest.approx(.6+b["time_s"] if b["fraction"]>0 else .3)
     assert run(0,**motion)["passes"] is None
     with pytest.raises(ValueError): run(2,waypoints=["a","b"])
+
+
+def test_separated_jaws_reconstruct_wrench_and_expose_unresisted_twist():
+    import numpy as np
+    from projects.manipulator.drive_mount_gravity import _parallel_jaw_inputs,_parallel_jaw_demand
+    spec = dict(jaw_normal_tool=[1,0,0],friction_coefficient=.5,preload_per_jaw_n=22.,
+                contact_spacing_m=.2,contact_midpoint_tool_m=[0,0,0])
+    force = np.array([6.,8.,0.])
+    def run(center):
+        return _parallel_jaw_demand(force,np.eye(3),_parallel_jaw_inputs(spec),center)
+    r = run([.05,0,0])
+    # A positive z moment requires greater +y load at the positive-x contact (minus-normal jaw).
+    assert r["tangential_force_plus_tool_n"]==pytest.approx([0,2.,0])
+    assert r["tangential_force_minus_tool_n"]==pytest.approx([0,6.,0])
+    assert r["required_preload_per_jaw_n"]==15 and r["passes"]
+    r = run([.05,0,.02])
+    fplus = np.asarray(r["tangential_force_plus_tool_n"])+np.array([r["normal_force_plus_n"],0,0])
+    fminus = np.asarray(r["tangential_force_minus_tool_n"])-np.array([r["normal_force_minus_n"],0,0])
+    moment = np.cross([-.1,0,0],fplus)+np.cross([.1,0,0],fminus)
+    assert fplus+fminus==pytest.approx(force)
+    assert np.asarray(r["required_moment_tool_nm"])-moment==pytest.approx([-.16,0,0])
+    assert r["unresisted_torsion_nm"]==pytest.approx(-.16)
+    assert r["friction_passes"] and not r["moment_passes"] and not r["passes"]
+    del spec["preload_per_jaw_n"]
+    assert run([0,0,0])["passes"] is None and run([.05,0,.02])["passes"] is False
+    for change in (dict(contact_spacing_m=0.),dict(contact_midpoint_tool_m=[0,0]),dict(contact_spacing_m=None)):
+        with pytest.raises(ValueError): _parallel_jaw_inputs(dict(spec,**change))
