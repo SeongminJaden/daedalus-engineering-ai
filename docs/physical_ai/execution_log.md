@@ -13788,3 +13788,21 @@ accepting a lift allowance. The public guide was checked on 2026-12-15.
 Sign-in still blocks verification of the last confirmed 13 pending
 reports and 43 credits. No upload or new report. Review organizer
 replies before service retests.
+
+### Transverse load capacity at the selected grip commands
+
+At both 285 and 300 N per jaw, the 18.012 mm shaft passed at a
+100.026259 N transverse center load. At the next 1 µN grid point,
+span displacement exceeded the 19.940 µm budget at 17.992 mm OD,
+11.800 mm bore and 798 MN/m right support stiffness. The 0.026259 N
+headroom above 100 N warrants a load uncertainty study. Numerical
+resolution does not establish physical accuracy.
+
+Run `python -m scripts.check_transfer_holding --transverse` for the
+[force brackets and failure criteria](offset-grip-transfer-transverse.json).
+
+The offline WEB job 400 [lateral housing sweep](pai-2-compression.md#lateral-housing-error-across-four-trays)
+extended clearance checks to all 36 bushings. Housing tilt remains
+unmodeled. The public guide was checked on 2026-12-15. Sign-in still
+blocks verification of the last confirmed 13 pending reports and 43
+credits. No upload or new report. Review replies before service retests.

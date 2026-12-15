@@ -1,0 +1,269 @@
+{
+  "load_grid_step_n": 1e-06,
+  "nominal_od_m": 0.018012,
+  "tracking_tolerance_n": 10.0,
+  "commands": [
+    {
+      "command_n": 285,
+      "maximum_passing": {
+        "load_n": 100.026259,
+        "passes": true,
+        "corners_by_preload": [
+          {
+            "actual_preload_n": 275.0,
+            "corner": "outer_minimum__inner_minimum",
+            "deflection_margin_m": 2.939282131199812e-07,
+            "failed_criteria": [],
+            "passes": true
+          },
+          {
+            "actual_preload_n": 275.0,
+            "corner": "outer_minimum__inner_maximum",
+            "deflection_margin_m": 1.3761798447239216e-13,
+            "failed_criteria": [],
+            "passes": true
+          },
+          {
+            "actual_preload_n": 275.0,
+            "corner": "outer_maximum__inner_minimum",
+            "deflection_margin_m": 5.029737645999353e-07,
+            "failed_criteria": [],
+            "passes": true
+          },
+          {
+            "actual_preload_n": 275.0,
+            "corner": "outer_maximum__inner_maximum",
+            "deflection_margin_m": 2.153313934780243e-07,
+            "failed_criteria": [],
+            "passes": true
+          },
+          {
+            "actual_preload_n": 295.0,
+            "corner": "outer_minimum__inner_minimum",
+            "deflection_margin_m": 2.939282131199812e-07,
+            "failed_criteria": [],
+            "passes": true
+          },
+          {
+            "actual_preload_n": 295.0,
+            "corner": "outer_minimum__inner_maximum",
+            "deflection_margin_m": 1.3761798447239216e-13,
+            "failed_criteria": [],
+            "passes": true
+          },
+          {
+            "actual_preload_n": 295.0,
+            "corner": "outer_maximum__inner_minimum",
+            "deflection_margin_m": 5.029737645999353e-07,
+            "failed_criteria": [],
+            "passes": true
+          },
+          {
+            "actual_preload_n": 295.0,
+            "corner": "outer_maximum__inner_maximum",
+            "deflection_margin_m": 2.153313934780243e-07,
+            "failed_criteria": [],
+            "passes": true
+          }
+        ]
+      },
+      "first_failing": {
+        "load_n": 100.02626,
+        "passes": false,
+        "corners_by_preload": [
+          {
+            "actual_preload_n": 275.0,
+            "corner": "outer_minimum__inner_minimum",
+            "deflection_margin_m": 2.93928016710842e-07,
+            "failed_criteria": [],
+            "passes": true
+          },
+          {
+            "actual_preload_n": 275.0,
+            "corner": "outer_minimum__inner_maximum",
+            "deflection_margin_m": -6.172966451141627e-14,
+            "failed_criteria": [
+              "minimum_support_stiffness_span_displacement"
+            ],
+            "passes": false
+          },
+          {
+            "actual_preload_n": 275.0,
+            "corner": "outer_maximum__inner_minimum",
+            "deflection_margin_m": 5.029735702807042e-07,
+            "failed_criteria": [],
+            "passes": true
+          },
+          {
+            "actual_preload_n": 275.0,
+            "corner": "outer_maximum__inner_maximum",
+            "deflection_margin_m": 2.153311962831231e-07,
+            "failed_criteria": [],
+            "passes": true
+          },
+          {
+            "actual_preload_n": 295.0,
+            "corner": "outer_minimum__inner_minimum",
+            "deflection_margin_m": 2.93928016710842e-07,
+            "failed_criteria": [],
+            "passes": true
+          },
+          {
+            "actual_preload_n": 295.0,
+            "corner": "outer_minimum__inner_maximum",
+            "deflection_margin_m": -6.172966451141627e-14,
+            "failed_criteria": [
+              "minimum_support_stiffness_span_displacement"
+            ],
+            "passes": false
+          },
+          {
+            "actual_preload_n": 295.0,
+            "corner": "outer_maximum__inner_minimum",
+            "deflection_margin_m": 5.029735702807042e-07,
+            "failed_criteria": [],
+            "passes": true
+          },
+          {
+            "actual_preload_n": 295.0,
+            "corner": "outer_maximum__inner_maximum",
+            "deflection_margin_m": 2.153311962831231e-07,
+            "failed_criteria": [],
+            "passes": true
+          }
+        ]
+      }
+    },
+    {
+      "command_n": 300,
+      "maximum_passing": {
+        "load_n": 100.026259,
+        "passes": true,
+        "corners_by_preload": [
+          {
+            "actual_preload_n": 290.0,
+            "corner": "outer_minimum__inner_minimum",
+            "deflection_margin_m": 2.939282131199812e-07,
+            "failed_criteria": [],
+            "passes": true
+          },
+          {
+            "actual_preload_n": 290.0,
+            "corner": "outer_minimum__inner_maximum",
+            "deflection_margin_m": 1.3761798447239216e-13,
+            "failed_criteria": [],
+            "passes": true
+          },
+          {
+            "actual_preload_n": 290.0,
+            "corner": "outer_maximum__inner_minimum",
+            "deflection_margin_m": 5.029737645999353e-07,
+            "failed_criteria": [],
+            "passes": true
+          },
+          {
+            "actual_preload_n": 290.0,
+            "corner": "outer_maximum__inner_maximum",
+            "deflection_margin_m": 2.153313934780243e-07,
+            "failed_criteria": [],
+            "passes": true
+          },
+          {
+            "actual_preload_n": 310.0,
+            "corner": "outer_minimum__inner_minimum",
+            "deflection_margin_m": 2.939282131199812e-07,
+            "failed_criteria": [],
+            "passes": true
+          },
+          {
+            "actual_preload_n": 310.0,
+            "corner": "outer_minimum__inner_maximum",
+            "deflection_margin_m": 1.3761798447239216e-13,
+            "failed_criteria": [],
+            "passes": true
+          },
+          {
+            "actual_preload_n": 310.0,
+            "corner": "outer_maximum__inner_minimum",
+            "deflection_margin_m": 5.029737645999353e-07,
+            "failed_criteria": [],
+            "passes": true
+          },
+          {
+            "actual_preload_n": 310.0,
+            "corner": "outer_maximum__inner_maximum",
+            "deflection_margin_m": 2.153313934780243e-07,
+            "failed_criteria": [],
+            "passes": true
+          }
+        ]
+      },
+      "first_failing": {
+        "load_n": 100.02626,
+        "passes": false,
+        "corners_by_preload": [
+          {
+            "actual_preload_n": 290.0,
+            "corner": "outer_minimum__inner_minimum",
+            "deflection_margin_m": 2.93928016710842e-07,
+            "failed_criteria": [],
+            "passes": true
+          },
+          {
+            "actual_preload_n": 290.0,
+            "corner": "outer_minimum__inner_maximum",
+            "deflection_margin_m": -6.172966451141627e-14,
+            "failed_criteria": [
+              "minimum_support_stiffness_span_displacement"
+            ],
+            "passes": false
+          },
+          {
+            "actual_preload_n": 290.0,
+            "corner": "outer_maximum__inner_minimum",
+            "deflection_margin_m": 5.029735702807042e-07,
+            "failed_criteria": [],
+            "passes": true
+          },
+          {
+            "actual_preload_n": 290.0,
+            "corner": "outer_maximum__inner_maximum",
+            "deflection_margin_m": 2.153311962831231e-07,
+            "failed_criteria": [],
+            "passes": true
+          },
+          {
+            "actual_preload_n": 310.0,
+            "corner": "outer_minimum__inner_minimum",
+            "deflection_margin_m": 2.93928016710842e-07,
+            "failed_criteria": [],
+            "passes": true
+          },
+          {
+            "actual_preload_n": 310.0,
+            "corner": "outer_minimum__inner_maximum",
+            "deflection_margin_m": -6.172966451141627e-14,
+            "failed_criteria": [
+              "minimum_support_stiffness_span_displacement"
+            ],
+            "passes": false
+          },
+          {
+            "actual_preload_n": 310.0,
+            "corner": "outer_maximum__inner_minimum",
+            "deflection_margin_m": 5.029735702807042e-07,
+            "failed_criteria": [],
+            "passes": true
+          },
+          {
+            "actual_preload_n": 310.0,
+            "corner": "outer_maximum__inner_maximum",
+            "deflection_margin_m": 2.153311962831231e-07,
+            "failed_criteria": [],
+            "passes": true
+          }
+        ]
+      }
+    }
+  ]
+}

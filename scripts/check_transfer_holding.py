@@ -437,6 +437,47 @@ def command_structure_study(data):
                 screw_inputs=drive,tracking_tolerance_n=error,commands=commands,cases=cases)
 
 
+def transverse_study(data):
+    """Bracket the permissible nonnegative transverse load on a 1 µN grid."""
+    from projects.manipulator.drive_mount_gravity import _shaft_mass_properties
+
+    structure = command_structure_study(data)
+    stock = structure["stock_inputs"]
+    commands = []
+    for command in structure["commands"]:
+        def replay(micronewtons):
+            force = micronewtons/1e6
+            rows = []
+            for endpoint in command["tracking_endpoints"]:
+                torsion = dict(stock["static_torsion"],torque_nm=endpoint["shaft_torque_nm"])
+                bending = dict(stock["static_bending"],center_load_n=force)
+                result = _shaft_mass_properties(dict(stock,static_torsion=torsion,static_bending=bending))
+                for name,c in result["diameter_tolerance"]["corners"].items():
+                    b = c["static_bending"]
+                    checks = dict(shaft_shear=c["static_torsion"]["shear_passes"],shaft_twist=c["static_torsion"]["twist_passes"],
+                                  combined_midspan_stress=b["stress_passes"],nominal_span_displacement=b["deflection_passes"],
+                                  minimum_support_stiffness_span_displacement=b["support_stiffness_tolerance"]["passes"])
+                    checks.update({side+"_reaction":v["passes"] for side,v in b["supports"].items()})
+                    rows.append(dict(actual_preload_n=endpoint["actual_preload_n"],corner=name,
+                                     deflection_margin_m=b["support_stiffness_tolerance"]["deflection_margin_m"],
+                                     failed_criteria=[k for k,ok in checks.items() if not ok],passes=c["structural_passes"]))
+            return dict(load_n=force,passes=all(r["passes"] for r in rows),corners_by_preload=rows)
+        # Each support carries half the center load, so this upper bracket necessarily fails.
+        caps = stock["static_bending"]["supports"]
+        low,high = 0,int(2*min(caps["left_max_reaction_n"],caps["right_max_reaction_n"])*1e6)+1
+        if not replay(low)["passes"] or replay(high)["passes"]:
+            raise ValueError("Transfer load capacity does not have the expected passing and failing brackets")
+        while high-low>1:
+            mid = (high+low)//2
+            if replay(mid)["passes"]:
+                low = mid
+            else:
+                high = mid
+        commands.append(dict(command_n=command["command_n"],maximum_passing=replay(low),first_failing=replay(high)))
+    return dict(load_grid_step_n=1e-6,nominal_od_m=stock["outer_diameter_m"],
+                tracking_tolerance_n=structure["tracking_tolerance_n"],commands=commands)
+
+
 def bore_limits(data,outer_um=0):
     rows = []
     for case in study(data,shaft=True,bores=(11.5,11.6,11.7,11.8,11.9),tolerance_um=100,outer_um=outer_um):
@@ -455,7 +496,11 @@ def bore_limits(data,outer_um=0):
     return rows
 
 
-def study(data, *, command_structure=False, command_window=False, period_budget=False, jitter=False, phase=False, ticks=False, rate_grid=False, rate_cap_n_s=None, delay_budget=False, redesign_timing=False, redesign=False, reserve=False, shortfall=False, supports=False, diameters=False, outer_um=0, tolerance=False, tolerance_um=0, bores=(0,8,11,12,14), bending=False, torsion=False, placement=False, capacity=False, acceleration=False, timed=False, speed=False, rotor=False, envelopes=False, rms=False, cycle=False, release=False, pickup=False, grasp=False, contacts=False, pads=False, pressure=False, preload_range=False, tracking=False, grid=False, jaw_limit=False, screw=False, approach=False, ready=False, select=False, uncertainty=False, dynamics=False, components=False, shaft=False):
+def study(data, *, transverse=False, command_structure=False, command_window=False, period_budget=False, jitter=False, phase=False, ticks=False, rate_grid=False, rate_cap_n_s=None, delay_budget=False, redesign_timing=False, redesign=False, reserve=False, shortfall=False, supports=False, diameters=False, outer_um=0, tolerance=False, tolerance_um=0, bores=(0,8,11,12,14), bending=False, torsion=False, placement=False, capacity=False, acceleration=False, timed=False, speed=False, rotor=False, envelopes=False, rms=False, cycle=False, release=False, pickup=False, grasp=False, contacts=False, pads=False, pressure=False, preload_range=False, tracking=False, grid=False, jaw_limit=False, screw=False, approach=False, ready=False, select=False, uncertainty=False, dynamics=False, components=False, shaft=False):
+    if transverse:
+        if rate_cap_n_s is not None:
+            raise ValueError("--transverse is a static load study")
+        return transverse_study(data)
     if command_structure:
         if rate_cap_n_s is not None:
             raise ValueError("--command-structure replays its documented rate settings")
@@ -812,6 +857,7 @@ if __name__=="__main__":
     import argparse
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--transverse",action="store_true",help="Bracket allowable static midspan load for each grip command")
     mode.add_argument("--command-structure",action="store_true",help="Intersect transfer timing with command-specific shaft loading")
     mode.add_argument("--command-window",action="store_true",help="Intersect transfer mechanical commands with controller timing")
     mode.add_argument("--period-budget",action="store_true",help="Find the longest guaranteed controller period under a ramp cap")

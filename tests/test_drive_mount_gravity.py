@@ -2955,3 +2955,25 @@ def test_transfer_command_structure_tracks_closing_torque_and_fixed_bending():
             margins.append(peak["deflection_margin_m"])
     assert max(margins) == min(margins) and min(margins)>0
     assert [c["combined_commands_n"] for c in out["cases"]] == [[285],[],[285],[285,300]]
+
+
+def test_transverse_capacity_bracket_and_governing_stiffness():
+    import json
+    from pathlib import Path
+    from scripts.check_transfer_holding import transverse_study
+
+    data = Path(__file__).resolve().parents[1]/"docs/physical_ai"
+    out = transverse_study(data)
+    assert out == json.loads((data/"offset-grip-transfer-transverse.json").read_text())
+    # Effective deflection budget divided by independently archived per-newton compliance.
+    source = json.loads((data/"offset-grip-transfer-command-structure.json").read_text())
+    for command,reference in zip(out["commands"],source["commands"],strict=True):
+        margin = min(c["deflection_margin_m"] for c in reference["tracking_endpoints"][0]["corners"])
+        capacity = 100*(20e-6-60e-9)/(20e-6-60e-9-margin)
+        ok,fail = command["maximum_passing"],command["first_failing"]
+        assert ok["load_n"] <= capacity < fail["load_n"]
+        assert fail["load_n"]-ok["load_n"] == pytest.approx(out["load_grid_step_n"])
+        assert ok["passes"] and not fail["passes"] and len(ok["corners_by_preload"]) == 8
+        witnesses = [c for c in fail["corners_by_preload"] if not c["passes"]]
+        assert len(witnesses) == 2 and all(c["corner"]=="outer_minimum__inner_maximum" for c in witnesses)
+        assert all(c["failed_criteria"]==["minimum_support_stiffness_span_displacement"] for c in witnesses)

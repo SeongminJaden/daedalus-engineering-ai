@@ -1113,3 +1113,25 @@ def test_common_head_lift_and_spot_range():
         low,high = result["range_um"]
         assert low<=733-result["highest"]["height_um"]-75<low+1
         assert high-1<733-result["lowest"]["height_um"]+75<=high
+
+
+def test_lateral_sweep_covers_diagonal_offset_and_all_trays():
+    import json
+    from scripts.check_field_clearance import swept_peak
+
+    tri = np.array([[[5.1,1.,4.1],[5.15,2.,4.11],[5.11,3.,4.15]]])
+    a,b = np.array([-1.,0.]),np.array([1.,0.])
+    assert swept_peak(tri,a,b)==-np.inf
+    assert swept_peak(tri,a,b,4.2)==swept_peak(tri,a+.2,b+.2)==3.
+    report = json.loads(REFERENCE.with_name("workcell-web-400-lateral.json").read_text())
+    assert report["common_lift_um"]==483
+    for mesh in ("workcell.glb","decoded.glb"):
+        def gaps(error):
+            return {k:v for c in report["cases"] if c["mesh"]==mesh and c["lateral_um"]==error
+                    for k,v in c["worst_gap_before_lift_um"].items()}
+        base,expanded = gaps(0),gaps(200)
+        assert len(base)==len(expanded)==36
+        assert all(base[k]>=expanded[k] for k in base)
+        assert min(expanded.values())+483-50>=100
+    assert min(expanded.values())+482-50<100
+    assert sum(base[k]>expanded[k] for k in base)==4

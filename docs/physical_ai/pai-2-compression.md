@@ -4883,6 +4883,35 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Lateral housing error across four trays
+
+We froze the four inspection routes and the [483 µm lift](#head-lift-and-ranging-requirements)
+before adding the other 23 bushings. The 8 mm square housing may
+translate by ±200 µm independently along world X and Z. The union
+of all translated footprints is an 8.4 mm square. Sweeping that
+square along each leg covers every permitted lateral displacement
+without sampling a finite list of error directions.
+
+| Exported bushing | Loss of minimum vertical gap (µm) |
+| --- | ---: |
+| bushing-0-1 | 3.314 |
+| bushing-1-8 | 19.702 |
+| bushing-2-2 | 2.909 |
+| bushing-2-3 | 9.395 |
+
+Only these four minima changed at the recorded precision. All four
+belong to the additional set. The limiting export position remained
+bushing-3-4. With 50 µm of downward error, the common lift leaves
+100.126 µm there. Reducing lift to 482 µm leaves 99.126 µm. On the
+source, all 36 positions meet the 100 µm requirement without lifting.
+
+Run `python -m scripts.check_field_clearance --lateral` for
+[per-position gaps and lift bounds](workcell-web-400-lateral.json).
+The nominal replay reproduced all 13 prior clearance records.
+This geometric test covers vertical clearance along the local routes.
+It excludes inter-tray moves, housing tilt and detection performance
+on the additional parts.
+
 ### Head lift and ranging requirements
 
 We retained the [8 mm swept housing](#clearance-between-inspection-stops)
