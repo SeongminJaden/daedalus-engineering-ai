@@ -2902,3 +2902,33 @@ def test_tighter_yaw_tracking_delays_but_does_not_remove_launch_loss():
     import pytest
     with pytest.raises(ValueError):
         refine_lead(None,None,None,None,None,[],32,yaw_error=5.1)
+
+
+def test_tilted_corner_envelope_contains_actual_near_contact_and_resolves_49():
+    import hashlib
+    import json
+    from scripts.check_launch_corner import corner_envelope,high_vertices
+
+    data = REFERENCE.parent
+    report = json.loads((data/"workcell-web-400-launch-corner.json").read_text())
+    for key,digest in report["inputs"].items():
+        assert hashlib.sha256((data/f"workcell-web-400-{key}.json").read_bytes()).hexdigest()==digest
+    assert [(r["speed_deg_s"],r["budget_deg"],r["resolved"]) for r in report["cases"]]==[
+        (s,e,e<5) for s in (90,135) for e in (4.5,4.9,5)]
+    tri = np.array([[[0.,1.,0.],[2.,-1.,0.],[0.,-1.,2.]]])
+    assert set(map(tuple,high_vertices(tri,0)))=={(0.,0.),(1.,0.),(0.,1.)}
+    peak = json.loads((data/"workcell-web-400-route-witness.json").read_text())["vertex_um"][1]
+    inner,scale,pad = corner_envelope(peak)
+    assert np.allclose([inner,scale,pad],report["envelope"])
+    tested = 0
+    for theta in np.deg2rad([1.998,1.999,2.]):
+        for angle in np.deg2rad(np.linspace(41,49,17)):
+            direction = np.array([np.cos(angle),np.sin(angle)])
+            for point in np.array([[4000,4000],[3997,3999],[3992,4000],[3990,3990]]):
+                proj = point@direction
+                height = 880-proj*np.sin(theta)-100*np.cos(theta)
+                if height<=peak:
+                    tested += 1
+                    actual = point-direction*(proj*(1-np.cos(theta))+100*np.sin(theta))
+                    assert sum(point)>=4000+inner and np.linalg.norm(actual-scale*point)<=pad
+    assert tested>10

@@ -14691,3 +14691,15 @@ as roll lead grows. Next, determine whether the ±4.9° case at the
 previous leads can be resolved by tighter corner bounds. WEB guide
 checked. Sign-in prevents refreshing the last observed 13 pending
 reports and 43 credits. No upload, report or credit use.
+
+### Drawing changes and corner enclosure
+
+2026-12-16 KST. For the ±1.40/±0.40 mm pair, one edit tightens
+the bracket by 0.20 mm. Two edits reduce the total tightening to
+0.16 mm and leave a 3.010 mm static service gap.
+
+The [job 400 corner enclosure](pai-2-compression.md#resolving-the-49-degree-tracking-case)
+resolves the ±4.9° budget at both prior leads. Next, locate the
+remaining transition between 4.9° and 5° at the fixed leads.
+WEB guide checked. Sign-in prevents refreshing the last observed
+13 pending reports and 43 credits. No upload, report or credit use.

@@ -1,0 +1,62 @@
+{
+  "inputs": {
+    "launch-tracking": "a7a3ccfdab0c2d1b7b6b4b0f36244d46e04882c15602b3989de09437ab2e94b8",
+    "launch-witness": "47874771fbad1192ab1c12b05eeb5696af9142b2c4d3957a87335c5a21bd35b4",
+    "diagonal": "7d8cd463731f2d7ccfc451f9afe947e39ad2958d6ede85adaabe66fa87300bbb"
+  },
+  "envelope": [
+    3990.4818034063537,
+    0.9987738852496374,
+    0.37641869214637097
+  ],
+  "cases": [
+    {
+      "speed_deg_s": 90,
+      "budget_deg": 4.5,
+      "resolved": true,
+      "cells": 288
+    },
+    {
+      "speed_deg_s": 90,
+      "budget_deg": 4.9,
+      "resolved": true,
+      "cells": 586
+    },
+    {
+      "speed_deg_s": 90,
+      "budget_deg": 5,
+      "resolved": false,
+      "box": [
+        0.1279930817202133,
+        0.12799337974343716,
+        4.9999237060546875,
+        5
+      ],
+      "peak_um": 582.6542227604212
+    },
+    {
+      "speed_deg_s": 135,
+      "budget_deg": 4.5,
+      "resolved": true,
+      "cells": 292
+    },
+    {
+      "speed_deg_s": 135,
+      "budget_deg": 4.9,
+      "resolved": true,
+      "cells": 574
+    },
+    {
+      "speed_deg_s": 135,
+      "budget_deg": 5,
+      "resolved": false,
+      "box": [
+        0.12799323709876861,
+        0.1279935291007006,
+        4.9999237060546875,
+        5
+      ],
+      "peak_um": 582.6542227604212
+    }
+  ]
+}

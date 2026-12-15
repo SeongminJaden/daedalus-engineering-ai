@@ -1074,9 +1074,14 @@ def test_single_tolerance_recovery_retains_exact_decimal_ties_and_fixed_grade():
         checked.append((s,c,g))
         return dict(feasible=True,datum_grade_mm=g)
     drawing._grade_alternatives(rows,verify,.05)
-    assert set(checked)=={(1.2,.5,.05),(1.3,.4,.05)}
+    assert set(checked)=={(1.2,.5,.05),(1.3,.4,.05),(1.25,.48,.05)}
+    objectives = failed["recovery_objectives"]
+    assert objectives["fewest_edits"]==1 and len(objectives["fewest_edit_options"])==2
+    assert objectives["minimum_total_tightening_mm"]==.07 and objectives["tightening_saved_mm"]==.03
+    assert [v["drawing_edits"] for v in objectives["minimum_total_options"]]==[2]
     assert [v["tightening_mm"] for v in failed["nearest_single_changes"]]==[.1,.1]
     drawing._grade_alternatives(rows,verify,.06)
+    assert "recovery_objectives" not in failed
     assert failed["recovery_status"]=="grade_below_requested_datum_reserve" and not failed["nearest_single_changes"]
 
 
@@ -1096,3 +1101,15 @@ def test_joint_tolerance_recovery_prefers_minimum_sum_and_replays_ties():
     assert [p["total_tightening_mm"] for p in fail["nearest_joint_changes"]]==[.3,.3]
     drawing._grade_alternatives(rows[:3],verify,.05)
     assert not fail["nearest_joint_changes"] and fail["joint_recovery_status"]=="no_joint_offered_change"
+
+
+def test_tied_recovery_cost_retains_single_and_double_drawing_edits():
+    def row(s,c,cap):
+        return dict(shop_tolerance_mm=s,common_channel_tolerance_mm=c,grid_origin_sizing=dict(feasible=True,maximum_total_datum_tolerance_mm=cap))
+    rows = [row(1.4,.4,.01),row(1.2,.4,.05),row(1.3,.3,.05)]
+    failed = rows[0]["first_rejected_datum_grade"] = dict(datum_grade_mm=.05)
+    drawing._grade_alternatives(rows,lambda *args:dict(feasible=True),.05)
+    decision = failed["recovery_objectives"]
+    assert decision["tightening_saved_mm"]==0 and decision["minimum_total_tightening_mm"]==.2
+    assert [r["drawing_edits"] for r in decision["minimum_total_options"]]==[1,2]
+    assert len(decision["fewest_edit_options"])==1

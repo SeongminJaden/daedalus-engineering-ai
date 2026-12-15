@@ -4883,6 +4883,36 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Resolving the 4.9 degree tracking case
+
+The previous launch bounds left ±4.9° unresolved. With the same
+±200 µm lateral drift and 2° tilt limit, the entire reversed fourth
+leg retains the 100 µm normal reserve at the two fixed leads below.
+
+| Roll limit (°/s) | Lead (ms, rounded) | Time and yaw cells resolved at ±4.9° |
+| ---: | ---: | ---: |
+| 90 | 253.964 | 586 |
+| 135 | 241.337 | 574 |
+
+We split the relevant mesh heights into 16 bands. Within each band
+the upper height sets the minimum radial projection needed to reach
+the mesh. At the highest vertex, each absolute corner coordinate
+must reach at least 3990.482 µm (rounded). The necessary tilt also
+constrains the direction of horizontal displacement. A radial scale
+of 0.998774 and a residual enclosure of 0.377 µm describe the highest
+band, with full precision used in the calculation.
+
+For each band, clip triangles at its lower height and retain all
+higher points. Subdivide time and yaw until the projected corner
+regions and mesh separate on at least one axis per corner. Include
+the initial roll and the stationary endpoint. The ±5° control remains
+unresolved by this enclosure and has a [known failing pose](#bounding-the-first-reserve-loss).
+This result concerns the specified leads and geometry. It does not
+set a controller tolerance for other launch offsets.
+
+Run `python -m scripts.check_launch_corner` for the [band enclosure
+and control results](workcell-web-400-launch-corner.json).
+
 ### Yaw tracking and launch lead
 
 At ±4.5° tracking error, the entire fourth leg retains the 100 µm

@@ -724,6 +724,8 @@ def _grade_alternatives(rows,verify,reserve):
         rejected = row.get("first_rejected_datum_grade")
         if rejected is None:
             continue
+        for key in ("recovery_objectives","nearest_joint_changes","joint_recovery_status"):
+            rejected.pop(key,None)
         grade = rejected["datum_grade_mm"]
         choices = []
         shop,channel = row["shop_tolerance_mm"],row["common_channel_tolerance_mm"]
@@ -753,7 +755,7 @@ def _grade_alternatives(rows,verify,reserve):
             rejected["recovery_status"] = "grade_below_requested_datum_reserve"
         else:
             rejected["recovery_status"] = "feasible" if alternatives else "no_single_offered_change"
-        if rejected["recovery_status"]=="no_single_offered_change":
+        if rejected["recovery_status"]!="grade_below_requested_datum_reserve":
             best_cost = None
             pairs = []
             for alt in rows:
@@ -768,14 +770,34 @@ def _grade_alternatives(rows,verify,reserve):
                 if cost==best_cost:
                     pairs.append((s,c,ds,dc))
             joint = []
+            # With an available single edit, a more costly joint alternative
+            # cannot win either objective.
+            if best is not None and best_cost is not None and best_cost>best:
+                pairs = []
             for s,c,ds,dc in pairs:
                 evidence = verify(s,c,grade)
                 if not evidence["feasible"]:
                     raise ArithmeticError("Joint tolerance change failed forward verification")
                 joint.append(dict(shop_tolerance_mm=s,common_channel_tolerance_mm=c,shop_tightening_mm=float(ds),
                                   channel_tightening_mm=float(dc),total_tightening_mm=float(ds+dc),verified_grade=evidence))
-            rejected["nearest_joint_changes"] = joint
-            rejected["joint_recovery_status"] = "feasible" if joint else "no_joint_offered_change"
+            if not alternatives:
+                rejected["nearest_joint_changes"] = joint
+                rejected["joint_recovery_status"] = "feasible" if joint else "no_joint_offered_change"
+            fewest = alternatives or joint
+            costs = [c for c in (best,best_cost) if c is not None]
+            if costs:
+                minimum = min(costs)
+                min_options = (alternatives if best==minimum else [])+(joint if best_cost==minimum else [])
+                fewest_cost = best if alternatives else best_cost
+                def compact(option):
+                    return dict(shop_tolerance_mm=option["shop_tolerance_mm"],
+                                common_channel_tolerance_mm=option["common_channel_tolerance_mm"],
+                                drawing_edits=1 if "changed_tolerance" in option else 2,
+                                verified_grade=option["verified_grade"])
+                rejected["recovery_objectives"] = dict(fewest_edits=1 if alternatives else 2,
+                    fewest_edit_total_tightening_mm=float(fewest_cost),fewest_edit_options=list(map(compact,fewest)),
+                    minimum_total_tightening_mm=float(minimum),minimum_total_options=list(map(compact,min_options)),
+                    tightening_saved_mm=float(fewest_cost-minimum))
 
 
 def _shop_tolerance_pairs(shop_options,channel_options,channels,place,window,overhangs,required,alignment,size_margin=False,angular_headroom=None,origin_tolerance=None,size_datum=False,datum_grades=None):
