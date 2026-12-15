@@ -3328,6 +3328,34 @@ equilibrium calculations at selected angles. A useful next control is
 to test whether the roller carrying the peak distinguishes the two
 geometries in the 281 cases where the sizing decision agrees.
 
+#### Which roller carries the largest reaction?
+
+We retained the 281 settings on the opposite grid where both static
+models placed at most 40% of the load on any one roller. At 214 settings
+the peak moved from the center to the left, and at 64 it moved from the
+center to the right. The other three peaks stayed on the left.
+
+For an independent error bound ε on each force channel, a roller can
+tie for first if its deficit from the highest reading is at most 2ε.
+For each candidate roller we took the larger of the source and decoded
+deficits. Half the smallest such value gives the first error at which
+the two models can share a peak location. At ±0.05% of total load,
+the possible peak locations remained disjoint in all 278 changed cases.
+This does not guarantee a unique choice between the two outer rollers.
+
+The smallest positive overlap threshold was 0.05873% at shifts
+(1.5°, 15.75°), center angle 22.645° and relative stiffness
+(0.99, 1.10, 0.99). The source center carried 34.945% against
+34.828% on the left. The decoded left carried 39.892% against
+39.798% on the right. These comparisons condition on the nominal
+40% screen. A noisy reading could also change membership in that set.
+
+Run `python -m scripts.check_peak_stiffness --leaders` for the
+[transition counts and limiting vectors](workcell-web-400-leaders-13.json).
+Matrix rows denote source and columns denote WEB, both ordered left,
+center, right. This offline result motivates checking bearing-specific
+loads when a single upper bound gives the same decision.
+
 #### Which roller profiles reproduce the high central load?
 
 We evaluated all eight combinations of source and WEB roller profiles

@@ -1119,3 +1119,33 @@ def test_tapped_member_limits_inverse_length_and_endpoint_replay():
                   dict(usable_thread_start_limits_m=[.0005,.0057]),dict(blind_hole_depth_limits_m=[.007,.006])):
         with pytest.raises(ValueError):
             run(**patch)
+
+
+def test_tapped_member_rear_wall_independent_drill_point_limits_and_deeper_cut_replay():
+    from fractions import Fraction
+    from projects.manipulator.drive_mount_gravity import _blind_bolt
+    wall=dict(member_thickness_limits_m=[.0091,.0093],drill_point_extension_limits_m=[.0008,.0009],min_remaining_wall_m=.0015)
+    spec=dict(underhead_length_limits_m=[.0159,.0161],usable_thread_start_limits_m=[.00045,.00055],
+              usable_thread_end_limits_m=[.0057,.0059],blind_hole_depth_limits_m=[.0064,.0066],
+              min_engagement_m=.0045,min_bottom_clearance_m=.0004,tip_thread_runout_m=.0004,rear_wall=wall)
+    def run(**patch):
+        return _blind_bolt(dict(spec,**patch),Fraction("0.01001"),Fraction("0.01036"),True)
+    original=run()
+    rear=original["rear_wall"]
+    assert rear["minimum_remaining_wall_m"]==.0016 and rear["maximum_remaining_wall_m"]==.0021
+    assert rear["depth_increase_range_m"]==[.00009,.0001] and not original["passes"]
+    for deeper in rear["depth_increase_range_m"]:
+        shifted=[float(Fraction(str(v))+Fraction(str(deeper))) for v in spec["blind_hole_depth_limits_m"]]
+        assert run(blind_hole_depth_limits_m=shifted)["passes"]
+    assert not run(blind_hole_depth_limits_m=[.006489,.006689])["bottom_clearance_passes"]
+    cut_too_deep=run(blind_hole_depth_limits_m=[.006501,.006701])
+    assert cut_too_deep["bolt_only_passes"] and not cut_too_deep["passes"]
+    assert cut_too_deep["sizing_status"]=="insufficient_rear_wall" and cut_too_deep["feasible_underhead_length_range_m"] is None
+    assert cut_too_deep["rear_wall"]["depth_increase_range_m"] is None
+    thread_limited=run(min_engagement_m=.006)["rear_wall"]
+    assert thread_limited["depth_change_can_meet_bottom_and_wall"] and not thread_limited["depth_change_can_meet_bolt_and_wall"]
+    no_wall=run(rear_wall=dict(wall,min_remaining_wall_m=0,member_thickness_limits_m=[.0075,.009]))
+    assert no_wall["rear_wall"]["wall_margin_m"]==0 and not no_wall["rear_wall"]["passes"]
+    for patch in (dict(member_thickness_limits_m=[0,.009]),dict(drill_point_extension_limits_m=[.002,0]),dict(min_remaining_wall_m=-.001)):
+        with pytest.raises(ValueError):
+            run(rear_wall=dict(wall,**patch))

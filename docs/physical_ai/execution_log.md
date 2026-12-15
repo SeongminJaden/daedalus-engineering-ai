@@ -11993,3 +11993,36 @@ preserved the direction of the peak change in 6,561 matched simulations.
 Both profiles stayed within the illustrative 40% bound in 281 settings.
 Guide and queue checked. All 13 reports remained New without replies.
 No uploads or submissions. Balance remained 43 credits.
+
+### Rear wall behind the gripper tap
+
+Assume 7.90–8.10 mm of material at the tapped member, a drill point
+extending 0.68–0.72 mm beyond the effective bottom, and 1.00 mm of
+required wall. The deepest original hole leaves 7.90 − 6.10 − 0.72
+= 1.08 mm. Shifting both depth limits by 0.10 mm leaves only 0.98 mm.
+This rules out the previous deeper trial under these assumptions.
+
+| Recess (mm) | Shift needed for 16 mm bolt (mm) | Maximum shift (mm) | Minimum bolt gap at +0.075 mm |
+| ---: | ---: | ---: | ---: |
+| 0.250 | 0.065 | 0.080 | 0.510 mm |
+| 0.275 | 0.090 | 0.080 | 0.485 mm |
+
+The 0.250 mm recess allows a 15 µm interval of depth adjustments.
+At +0.075 mm only 5 µm of wall margin remains. With the 0.275 mm recess
+no depth shift alone meets both requirements. A 15.8 mm trial bolt
+retains the original wall and meets the axial requirements at either
+recess. Verify stock dimensions, tool geometry and hardware availability
+before selecting a cut. This calculation assumes unchanged usable thread
+limits and does not establish strength.
+
+Run `python -m scripts.check_gripper_bolts --rear-wall` for the
+[trial results](offset-grip-rear-wall.json). The [assembly example](../../core/assembly/README.md#can-the-blind-hole-be-drilled-deeper)
+describes the inputs. Independent arithmetic checked bottom and wall
+clearances at 1,536 dimensional corners. Next assess how bolt mass
+and its position affect the gripper load model.
+
+WEB job 400 [peak location](pai-2-compression.md#which-roller-carries-the-largest-reaction)
+changed in 278 of 281 simulated cases where both shapes met the 40%
+criterion. The guide and report queue were checked. All 13 reports
+remained New without replies. Balance remained 43 credits with no new
+service runs or reports.

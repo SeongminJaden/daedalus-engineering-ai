@@ -1818,6 +1818,31 @@ def test_restoring_right_roller_relocates_ambiguous_settings():
         assert 0<row["minimum_delta"]<=row["maximum_delta"]
         assert row["decreases"]==row["reverse"]==row["both_over"]==0
 
+    leaders = read("leaders-13")
+    assert leaders["count"]==sum(81-r["crossings"] for r in opposite)
+    assert leaders["nominal_transitions"]==[[3,0,0],[214,0,64],[0,0,0]]
+    assert leaders["disjoint"]==278
+    for key,limit in [("limiting","first_overlap"),("weakest_change","first_positive"),("strongest","last_overlap")]:
+        row = leaders[key]
+        a = forces(row,"SSS",row["ratios"])
+        b = forces(row,"WWW",row["ratios"])
+        assert a==pytest.approx(row["source"],abs=1e-9)
+        assert b==pytest.approx(row["web"],abs=1e-9)
+        threshold = min(max(max(a)-x,max(b)-y)/2 for x,y in zip(a,b))
+        assert threshold==pytest.approx(leaders[limit],abs=1e-9)
+
+
+def test_possible_roller_leaders_include_exact_ties():
+    from scripts.check_peak_stiffness import leader_summary
+
+    a = np.array([[[[.375,.3125,.3125],[.5,.25,.25]]]])
+    b = a[..., [1,0,2]]
+    def check(error):
+        return leader_summary(a,b,[[0,0]],[0],[(1,1,1)]*2,error)
+    assert check(.03125)["count"]==1
+    assert check(.03125)["disjoint"]==0
+    assert check(.03124)["disjoint"]==1
+
 
 def test_peak_threshold_counts_strict_crossings_in_both_directions():
     from scripts.check_roller_swaps import compare_peaks

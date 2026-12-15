@@ -8,7 +8,34 @@ import numpy as np
 from scripts.check_force_channels import force_grid, scaled_forces
 
 
-def study(data,*,local=False,opposite=False):
+def leader_summary(a,b,phases,angles,ratios,epsilon):
+    """Possible largest channels with independent bounded readout errors."""
+    selected = (a.max(axis=-1)<=.4)&(b.max(axis=-1)<=.4)
+    x,y = a[selected],b[selected]
+    if not len(x):
+        raise ValueError("No matched cases within the peak limit")
+    indices = np.argwhere(selected)
+    def witness(i):
+        p,t,k = indices[i]
+        return dict(phase_deg=phases[p],angle_deg=angles[t],ratios=ratios[k],
+                    source=x[i].tolist(),web=y[i].tolist())
+    # A common leader must be close enough to the maximum in both vectors.
+    gaps = np.maximum(x.max(axis=1,keepdims=True)-x,y.max(axis=1,keepdims=True)-y)
+    threshold = gaps.min(axis=1)/2
+    table = np.zeros((3,3),dtype=int)
+    np.add.at(table,(x.argmax(axis=1),y.argmax(axis=1)),1)
+    different = np.flatnonzero(threshold>0)
+    weakest = different[threshold[different].argmin()] if len(different) else None
+    return dict(count=len(x),nominal_transitions=table.tolist(),channel_error=epsilon,
+                disjoint=int((threshold>epsilon).sum()),first_overlap=threshold.min(),
+                first_positive=None if weakest is None else threshold[weakest],
+                weakest_change=None if weakest is None else witness(weakest),
+                limiting=witness(threshold.argmin()),last_overlap=threshold.max(),
+                strongest=witness(threshold.argmax()))
+
+
+def study(data,*,local=False,opposite=False,leaders=False):
+    opposite = opposite or leaders
     local = local or opposite
     def read(key):
         return json.loads((data/f"workcell-web-400-{key}.json").read_text())
@@ -27,6 +54,15 @@ def study(data,*,local=False,opposite=False):
     _,ticks,loads = force_grid(data,ratios,(command,None),center=prior["center"],
                                phase_pairs=phases,evaluate=solve,tick_indices=[0,25,50] if local else None)
     angles = ticks[0]/1000
+    if leaders:
+        a,b = (loads[key][:,0] for key in ("source","decoded"))
+        archive = read("opposite-peak-13")
+        for i,row in enumerate(archive["rows"]):
+            count = int(((a[i].max(axis=-1)<=.4)&(b[i].max(axis=-1)<=.4)).sum())
+            if row["phase_deg"]!=phases[i] or count!=archive["per_phase"]-row["crossings"]-row["reverse"]-row["both_over"]:
+                raise ValueError("Changed phase controls")
+        return dict(job=prior["job"],center=prior["center"],
+                    **leader_summary(a,b,phases,angles,ratios,read("phase-locked-13")["channel_error"]))
     if local:
         rows = []
         for i,phase in enumerate(phases):
@@ -71,4 +107,5 @@ if __name__=="__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--local",action="store_true",help="Vary neighbor phases at three center angles")
     parser.add_argument("--opposite",action="store_true",help="Center the local grid on the opposite neighbor shifts")
+    parser.add_argument("--leaders",action="store_true",help="Compare busiest rollers below the bound on the opposite grid")
     print(json.dumps(study(Path("docs/physical_ai"),**vars(parser.parse_args())),indent=2,allow_nan=False))

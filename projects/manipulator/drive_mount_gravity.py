@@ -534,18 +534,28 @@ def _head_envelope(block,holes,spec,errors,shank,plate):
                 **_circular_face_envelope(block,holes,head,radial_float,errors,"head"))
 
 
+def _inward_decimal_window(lower,upper,*,open_upper=False):
+    # Forward checks parse printed numbers as decimal inputs.
+    l,h = float(lower),float(upper)
+    if Fraction(str(l))<lower:
+        l = math.nextafter(l,math.inf)
+    if Fraction(str(h))>upper or (open_upper and Fraction(str(h))==upper):
+        h = math.nextafter(h,-math.inf)
+    return [l,h] if l<=h else None
+
+
 def _blind_bolt(spec,stack_min,stack_max,seat_exists):
     required = {"underhead_length_limits_m","min_engagement_m","min_bottom_clearance_m"}
     dimensions = ("usable_thread_start","usable_thread_end","blind_hole_depth")
-    optional = {name+suffix for name in dimensions for suffix in ("_m","_limits_m")}|{"tip_thread_runout_m"}
+    optional = {name+suffix for name in dimensions for suffix in ("_m","_limits_m")}|{"tip_thread_runout_m","rear_wall"}
     if not isinstance(spec,dict) or not required<=spec.keys() or spec.keys()-required-optional:
         raise ValueError("Blind bolt requires length limits, usable thread interval, blind depth and both minimum margins")
     def length(v):
         if type(v) not in (int,float) or not math.isfinite(v) or v<0:
             raise ValueError("Blind bolt dimensions must be finite nonnegative lengths")
         return Fraction(str(v))
-    def limits(key):
-        v = spec[key]
+    def limits(key,source=spec):
+        v = source[key]
         if not isinstance(v,(list,tuple)) or len(v)!=2:
             raise ValueError(f"{key} requires two limits")
         left,right = map(length,v)
@@ -569,8 +579,26 @@ def _blind_bolt(spec,stack_min,stack_max,seat_exists):
     min_engagement,min_clearance = [length(spec[k]) for k in ("min_engagement_m","min_bottom_clearance_m")]
     if low<=0 or runout>low or start_max>=end_min or end_max>depth_min:
         raise ValueError("Bolt and tapped-member dimensions must be physically ordered across all supplied limits")
+    rear = None
+    if "rear_wall" in spec:
+        wall = spec["rear_wall"]
+        if not isinstance(wall,dict) or set(wall)!={"member_thickness_limits_m","drill_point_extension_limits_m","min_remaining_wall_m"}:
+            raise ValueError("Rear wall requires tapped-member thickness limits, drill point extension limits and minimum wall")
+        member_min,member_max = limits("member_thickness_limits_m",wall)
+        point_min,point_max = limits("drill_point_extension_limits_m",wall)
+        needed_wall = length(wall["min_remaining_wall_m"])
+        if member_min<=0:
+            raise ValueError("Tapped member thickness must be positive")
+        remaining = member_min-depth_max-point_max
+        wall_margin = remaining-needed_wall
+        rear = dict(inputs=wall,minimum_remaining_wall_m=float(remaining),
+                    maximum_remaining_wall_m=float(member_max-depth_min-point_min),wall_margin_m=float(wall_margin),
+                    passes=remaining>0 and wall_margin>=0)
     if not seat_exists:
-        return dict(inputs=spec,assessed=False,passes=False,feasible_underhead_length_range_m=None,sizing_status="unassessed")
+        result = dict(inputs=spec,assessed=False,passes=False,feasible_underhead_length_range_m=None,sizing_status="unassessed")
+        if rear is not None:
+            result["rear_wall"] = rear
+        return result
     short,deep = low-stack_max,high-stack_min
     engaged = max(0,min(end_min,short-runout)-start_max)
     most_engaged = max(0,min(end_max,deep-runout)-start_min)
@@ -583,18 +611,9 @@ def _blind_bolt(spec,stack_min,stack_max,seat_exists):
     elif lower>upper or upper<=0:
         status = "no_length_meets_both_limits"
     else:
-        # The API parses source numbers via their decimal representation.
-        # Round recommendations inward under that same convention.
-        l,h = float(lower),float(upper)
-        if Fraction(str(l))<lower:
-            l = math.nextafter(l,math.inf)
-        if Fraction(str(h))>upper:
-            h = math.nextafter(h,-math.inf)
-        if l<=h and h>0:
-            window,status = [l,h],"feasible"
-        else:
-            status = "no_representable_length"
-    return dict(inputs=spec,assessed=True,min_tip_reach_m=float(short),max_tip_reach_m=float(deep),
+        window = _inward_decimal_window(lower,upper)
+        status = "feasible" if window else "no_representable_length"
+    result = dict(inputs=spec,assessed=True,min_tip_reach_m=float(short),max_tip_reach_m=float(deep),
                 minimum_engagement_m=float(engaged),maximum_engagement_m=float(most_engaged),
                 minimum_bottom_clearance_m=float(clearance),maximum_bottom_clearance_m=float(depth_max-short),
                 feasible_underhead_length_range_m=window,sizing_status=status,
@@ -602,6 +621,19 @@ def _blind_bolt(spec,stack_min,stack_max,seat_exists):
                 engagement_margin_m=float(engaged-min_engagement),bottom_clearance_margin_m=float(clearance-min_clearance),
                 engagement_passes=engaged>=min_engagement,bottom_clearance_passes=clearance>=min_clearance,
                 passes=engaged>=min_engagement and clearance>=min_clearance)
+    if rear is not None:
+        required_increase = max(0,min_clearance-clearance)
+        increases = _inward_decimal_window(required_increase,wall_margin,open_upper=needed_wall==0)
+        rear.update(required_depth_increase_m=float(required_increase),depth_increase_range_m=increases,
+                    depth_change_can_meet_bottom_and_wall=increases is not None,
+                    deeper_cut_available=increases is not None and increases[1]>0,
+                    depth_change_can_meet_bolt_and_wall=increases is not None and result["engagement_passes"])
+        result.update(rear_wall=rear,bolt_only_passes=result["passes"],bolt_only_sizing_status=status,
+                      bolt_only_feasible_underhead_length_range_m=window)
+        if not rear["passes"]:
+            result.update(passes=False,sizing_status="insufficient_rear_wall",feasible_underhead_length_range_m=None,
+                          minimum_length_inclusive=None)
+    return result
 
 
 def _pocket_axial(block, spec):

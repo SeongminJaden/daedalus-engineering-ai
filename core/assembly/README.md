@@ -8709,3 +8709,35 @@ overlap, changing bolt length cannot recover the design. `sizing_status`
 distinguishes that case from conflicting length bounds. Zero requested overlap
 provides no engagement guarantee. If the returned lower bound is zero, only
 positive bolt lengths are admissible.
+
+#### Can the blind hole be drilled deeper?
+
+Add `rear_wall` to the toleranced bolt specification. The tapped member is
+separate from the fixture plate. Measure its thickness from the tapped
+entrance to the rear surface along the hole axis. Specify how far the drill
+apex extends past the effective bottom used for bolt-tip clearance.
+
+```json
+{
+  "member_thickness_limits_m": [0.0091, 0.0093],
+  "drill_point_extension_limits_m": [0.0008, 0.0009],
+  "min_remaining_wall_m": 0.0015
+}
+```
+
+The preceding 6.4–6.6 mm effective depth leaves **1.60–2.10 mm** of
+material beneath the apex. The wall requirement leaves 0.10 mm available
+for a deeper cut, while the original bolt needs at least 0.09 mm more bottom
+clearance. The admissible increase is **0.09–0.10 mm**, applied equally to
+both effective depth limits. Replaying 6.49–6.69 mm gives the required
+0.40 mm bottom gap. Replaying 6.50–6.70 mm leaves exactly 1.50 mm of wall.
+A larger increase violates the wall requirement.
+
+The proposed adjustment retains the same depth tolerance width, drill-point
+extension and usable female thread interval. A thread-engagement deficit
+therefore remains even if the deeper hole clears the tip. A nonpositive
+remaining wall denotes breakthrough. When the wall check fails, the result
+retains the bolt-only sizing evidence separately. This axial material
+thickness is a geometric check. Strength, breakthrough near side features
+and the effects of tool geometry on usable tapping depth require separate
+evidence.
