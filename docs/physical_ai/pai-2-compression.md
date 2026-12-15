@@ -4883,6 +4883,34 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Twenty exposures at six fixed stops
+
+We allocated twenty exposures across all six stops, requiring at least
+one visit per stop. Of 11,628 allocations, 21 confirm all eleven decoded
+targets at zero shared height bias. Only the original allocation reaches
+both limits of the interval containing zero. It uses two exposures at
+each 90° stop and four at each remaining stop.
+
+| First loss (µm, rounded) | Target | Directions with surviving readings |
+| ---: | --- | --- |
+| −9.438886 | bushing-2-5 | 0°, 270° |
+| +2.647032 | bushing-2-1 | 90°, 180° |
+
+The decision discards the two strongest directions. At either threshold
+this removes every remaining reading on the affected target. Four visits
+at every stop give the same limits. Further repeats cannot improve a
+four-reading threshold at these fixed positions.
+
+For each target, evaluate the minimum counts at zero, both domain ends
+and every signed threshold. At a threshold, equality excludes a reading,
+so neither neighboring open interval has fewer readings at that stop.
+The regression enumerates all allocations without capping repeats and
+checks every three-direction subset. The result applies to the sampled
+poses and the fixed geometry at 930 µm standoff.
+
+Run `python -m scripts.check_shared_height --allocations` for the
+[per-stop threshold counts and allocation comparison](workcell-web-400-bias-allocations.json).
+
 ### Thresholds between integer bias samples
 
 Starting at zero shared height bias, the first decoded confirmation

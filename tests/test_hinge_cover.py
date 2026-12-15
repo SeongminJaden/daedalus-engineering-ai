@@ -2465,3 +2465,40 @@ def test_continuous_bias_intervals_match_every_integer_replay():
     assert all(not any(a<=0<=b for a,b in v) for v in decoded.values())
     assert min((a,k) for k,v in decoded.items() for a,b in v if a>0)==(2.6470316638776694,"bushing-2-1")
     assert max((b,k) for k,v in decoded.items() for a,b in v if b<0)==(-9.438886274198467,"bushing-2-5")
+
+
+def test_twenty_exposures_at_six_stops_against_uncapped_direction_triples():
+    import hashlib
+    import json
+    from itertools import combinations
+    from scripts.check_shared_height import allocation_study
+
+    data = REFERENCE.parent
+    r = json.loads((data/"workcell-web-400-bias-allocations.json").read_text())
+    for key,digest in r["inputs"].items():
+        assert hashlib.sha256((data/f"workcell-web-400-{key}.json").read_bytes()).hexdigest()==digest
+    assert r["allocations"]==11628 and len(r["events"])==11
+    assert allocation_study(r["stops"],r["counts"],r["events"])=={k:v for k,v in r.items() if k!="inputs"}
+    choices = np.array([np.diff((0,*c,20)) for c in combinations(range(1,20),5)])
+    assert r["stops"]==[[90,-750],[90,1000],[180,-750],[270,250],[292.5,-250],[0,-1000]]
+    limits = np.full((len(choices),2),np.inf)
+    for rows in r["events"].values():
+        for b,v in rows:
+            hits = choices*v
+            directions = [hits[:,0]+hits[:,1],*hits[:,2:].T]
+            failed = np.minimum.reduce([a+c+d for a,c,d in combinations(directions,3)])<4
+            if b<=0:
+                limits[failed,0] = np.minimum(limits[failed,0],-b)
+            if b>=0:
+                limits[failed,1] = np.minimum(limits[failed,1],b)
+    assert (limits[:,0]>0).sum()==r["passing_zero"]
+    for entry in r["frontier"]:
+        pair = entry["loss_magnitudes_um"]
+        assert (limits==pair).all(axis=1).sum()==entry["allocations"]
+        assert not ((limits>=pair).all(axis=1)&(limits>pair).any(axis=1)).any()
+    assert r["passing_zero"]==21
+    assert r["original"]==r["saturated"]
+    assert r["frontier"]==[dict(loss_magnitudes_um=r["original"],allocations=1,example=r["counts"])]
+    for name,bias in (("bushing-2-1",r["original"][1]),("bushing-2-5",-r["original"][0])):
+        v = dict(r["events"][name])[bias]
+        assert len({stop[0] for stop,hits in zip(r["stops"],v) if hits})==2

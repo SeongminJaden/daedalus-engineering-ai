@@ -859,3 +859,23 @@ def test_additional_shop_margin_reselects_mount_and_preserves_primary_frontier()
     assert replay(.5,100)["with_additional_margin"]["frontier"]==[]
     with pytest.raises(ValueError):
         replay(.5,-1)
+
+
+def test_extra_margin_design_compares_all_mounts_and_replays_boundaries():
+    path = Path(__file__).resolve().parents[1]/"docs/physical_ai/transfer-shaft-collision.urdf"
+    spec = dict(mating_axis_pivot_x_mm=100,pocket_x_mm=(-1,201),housing_axis_tilt_deg=0,pin_axis_tilt_deg=0,
+                mating_pivot_window_mm=(80,120),size_mating_pivot_interval=True,pivot_grid_step_mm=5,
+                pivot_keepouts_mm=[(102,106)],pivot_shop_tolerances_mm=[1,10],
+                pivot_channel_shop_tolerances_mm=[.5],size_shop_additional_margin=True)
+    def report(base):
+        fit = drawing.check_collision_fit(path,20,13,.08,pivot_service_clearance_mm=base,**spec)
+        return fit["mating_axis_tilt"]["pivot_design"]["placement"]["joint_shop_tolerance_comparison"]["candidates"]
+    chosen,missing = report(.5)
+    assert chosen["recommended_x_mm"]==100
+    sizing = chosen["additional_margin_sizing"]
+    assert sizing["governing_x_mm"]==90
+    assert sizing["maximum_gap_mm"]==9 and sizing["maximum_extra_margin_mm"]==8.5
+    assert sizing["limiting_boundaries"]==["window_left"] and sizing["replay_count"]==1 and sizing["next_count"]==0
+    assert missing["additional_margin_sizing"]["maximum_extra_margin_mm"] is None
+    fail = report(9.25)[0]["additional_margin_sizing"]
+    assert not fail["feasible"] and fail["base_shortfall_mm"]==.25

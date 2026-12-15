@@ -14510,3 +14510,17 @@ poses. Next, assess whether reallocating the twenty exposures widens
 the bias interval without moving the stops. WEB guide checked.
 Sign-in still prevents refreshing the last observed 13 pending reports
 and 43 credits. No upload, report or credit use.
+
+### Maximum extra clearance and fixed-stop exposure limits
+
+2026-12-16 KST. Searching the permitted grid at each offered tolerance
+pair gives maximum additional margins of 0.049 and 0.099 mm for the
+two original frontier pairs. Both are limited by the channel at
+X = 92 mm mounting position in the static model.
+
+The [job 400 allocation study](pai-2-compression.md#twenty-exposures-at-six-fixed-stops)
+finds only one of 11,628 allocations reaches both nearest bias limits.
+Repeats cannot extend either limit. Next, screen a new viewing direction
+for both limiting bushings before increasing exposure count. WEB guide
+checked. Sign-in prevents refreshing the last observed 13 pending reports
+and 43 credits. No upload, report or credit use.
