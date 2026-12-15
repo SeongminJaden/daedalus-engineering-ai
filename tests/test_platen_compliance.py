@@ -1983,3 +1983,26 @@ def test_confirmation_under_angle_and_gain_errors_wraps_over_turn():
         shares = readings[:,2]/readings.sum(axis=1)
         assert row["protected_ticks"]==sum(all(shares[(i+j)%len(loads)]>.5 for j in range(-2,3))
                                             for i in range(len(loads)))
+
+
+def test_angular_average_preserves_load_and_wraps_across_zero():
+    import json
+    from pathlib import Path
+    from scripts.check_platen_turn import angular_average
+
+    loads = np.random.default_rng(400).dirichlet([1,2,3],size=120)
+    for ticks in (0,1,10,50):
+        avg = angular_average(loads,ticks)
+        assert avg.sum(axis=1)==pytest.approx(np.ones(len(loads)))
+        assert avg.mean(axis=0)==pytest.approx(loads.mean(axis=0))
+        if ticks:
+            window = loads[np.arange(-ticks,ticks+1)]
+            assert avg[0]==pytest.approx(((window[1:]+window[:-1])/2).mean(axis=0))
+    folder = Path(__file__).resolve().parents[1]/"docs/physical_ai"
+    result = json.loads((folder/"workcell-web-400-platen-averaging-13.json").read_text())
+    baseline = json.loads((folder/"workcell-web-400-platen-confirmation-13.json").read_text())
+    for key in ("source","web"):
+        rows = result[key]["averaging"]
+        assert rows[0]["peak"]==pytest.approx(baseline[key]["peak_loads"][2])
+        assert rows[0]["misses_at_half_degree"]==baseline[key]["confirmation"][-1]["counts"][0]["misses"]
+        assert all(r["protected_ticks"]<=r["majority_ticks"] for r in rows)

@@ -6,7 +6,7 @@ from pathlib import Path
 from projects.manipulator.drive_mount_gravity import drive_mount_gravity,read_bom
 
 
-def study(data):
+def study(data,*,frames=False):
     def read(key):
         return json.loads((data/f"offset-grip-{key}.json").read_text())
 
@@ -23,7 +23,10 @@ def study(data):
         candidate = max((r for r in routes if r[side]),key=lambda r:r["reserve_lower_g"])
         y = candidate["y_mm"]/1000
         probe = (-.860,-.859) if y<0 else (.043,.044)
-        for force in sorted((-1.,-.5,-.1,0.,.1,.5,1.,*probe)):
+        tests = [(f,"tool") for f in sorted((-1.,-.5,-.1,0.,.1,.5,1.,*probe))]
+        if frames:
+            tests = list(product((-.5,-.1,.06,.1,.5),("tool","world")))
+        for force,frame in tests:
             cases = []
             for shift in product(*zip(*limits)):
                 def moved(point):
@@ -31,7 +34,7 @@ def study(data):
                 cable = dict(name="harness",linear_density_kg_m=install["linear_density_kg_m"],
                              bend_radii_m=install["bend_radii_m"],
                              points_m=list(map(moved,[[.02,0,0],[.02,y,0],[.20,y,0],[.20,0,0]])))
-                pull = dict(name="tether",point_m=moved([.11,y,0]),force_n=[0,0,force])
+                pull = dict(name="tether",point_m=moved([.11,y,0]),force_n=[0,0,force],force_frame=frame)
                 trial = dict(load,cable_routes=[cable])
                 if force:
                     trial["external_point_forces"] = [pull]
@@ -45,8 +48,13 @@ def study(data):
                                   joint=w["joint"],pose=w["pose"],
                                   reserve_g=1000*(cap["maximum_payload_kg"]-load["payload_kg"])))
             rows.append(min(cases,key=lambda r:r["reserve_g"]))
+            if frames:
+                rows[-1].update(force_frame=frame,maximum_corner_reserve_g=max(r["reserve_g"] for r in cases))
     return dict(payload_kg=load["payload_kg"],rows=rows)
 
 
 if __name__=="__main__":
-    print(json.dumps(study(Path("docs/physical_ai")),indent=2,allow_nan=False))
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--frames",action="store_true",help="Compare tool-following and world-fixed Z forces")
+    print(json.dumps(study(Path("docs/physical_ai"),**vars(parser.parse_args())),indent=2,allow_nan=False))

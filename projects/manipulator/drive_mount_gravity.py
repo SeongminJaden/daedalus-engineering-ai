@@ -1217,8 +1217,11 @@ def _external_forces(items):
         raise ValueError("External point forces must be a list")
     names = set()
     for item in items:
-        if not isinstance(item,dict) or set(item)!={"name","point_m","force_n"}:
+        required = {"name","point_m","force_n"}
+        if not isinstance(item,dict) or not required<=item.keys() or item.keys()-required-{"force_frame"}:
             raise ValueError("Each external point force requires name, point_m and force_n")
+        if item.get("force_frame","tool") not in ("tool","world"):
+            raise ValueError("External force_frame must be tool or world")
         name = item["name"]
         if not isinstance(name,str) or not name.strip() or name in names:
             raise ValueError("External force names must be nonempty and unique")
@@ -1303,7 +1306,9 @@ def _holding_assessment(arm,rows,cases,load,size_payload,com_axis,direction,box,
             world = {}
             for item in forces:
                 point = transform_point(tool,item["point_m"])
-                applied = tool[:3,:3]@np.asarray(item["force_n"])
+                applied = np.asarray(item["force_n"],dtype=float)
+                if item.get("force_frame","tool")=="tool":
+                    applied = tool[:3,:3]@applied
                 reaction = -position_jacobian(arm,q,point_world=point).T@applied
                 torques[item["name"]] = dict(zip(names,map(float,reaction)))
                 world[item["name"]] = dict(point_m=point.tolist(),force_n=applied.tolist())

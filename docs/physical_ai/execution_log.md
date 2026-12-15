@@ -12264,3 +12264,38 @@ WEB job 400 [consecutive readings](pai-2-compression.md#confirming-a-majority-wi
 showed why a single-reading schedule can miss a repeated observation.
 The WEB guide and 13 New reports were checked. No replies, uploads
 or submissions. Balance remained 43 credits.
+
+### Force direction at a moving clamp
+
+Keep the force application point on the tool and specify the vector
+in either the tool or the world frame. The two load cases share a
+numerical vector at extension. As the wrist turns, the tool-frame
+force follows the clamp and the world-frame force retains its direction.
+The example uses Z in each frame. Gravity in this model acts along −Y.
+
+| Offset | Applied Z force | Tool-frame reserve | World-frame reserve |
+| --- | ---: | ---: | ---: |
+| +55 mm | +0.06 N | −3.52 g | +2.70 g |
+| +55 mm | +0.10 N | −12.07 g | −1.69 g |
+| −63.335 mm | −0.50 N | +88.00 g | +145.72 g |
+| −63.335 mm | +0.50 N | +245.60 g | +245.60 g |
+
+Each reserve is the minimum over eight installation corners at the
+20.61 kg workpiece load with ±0.4 mm placement uncertainty. In the
+first row the tilted wrist reaction from the pull changes from
+−3.330 to −1.712 mN·m. That difference reverses the continuous torque
+proxy decision. In the last row the extended elbow governs both cases.
+A tether routed to a fixed anchor may change direction with pose.
+Both directions here are prescribed scenarios.
+
+Run `python -m scripts.check_harness_pull --frames` for the
+[twenty comparisons](offset-grip-force-frames.json). The [force frame example](../../core/assembly/README.md#hold-the-applied-force-direction-fixed-in-the-world)
+specifies the input. Eight shared tool-frame cases reproduced the
+earlier study. A world-fixed force equal to the weight of a point mass
+also reproduced its joint moments and capacity bounds.
+
+WEB job 400 [angular averaging](pai-2-compression.md#angular-averaging-before-confirmation)
+showed that a 3° window could hide three consecutive majority readings
+at every tested start. The guide and queue were checked. All 13 reports
+remained New without replies. No uploads or submissions. Balance
+remained 43 credits.

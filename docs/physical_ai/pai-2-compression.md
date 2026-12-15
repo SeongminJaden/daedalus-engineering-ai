@@ -3566,6 +3566,36 @@ Run `python -m scripts.check_platen_turn --confirmation` for the
 The model treats independent angular errors as possible at each
 observation. It excludes sensor latency and dynamic response.
 
+#### Angular averaging before confirmation
+
+We averaged the three force channels over centered angular windows
+before applying gain and testing for a right-roller majority. The
+trapezoidal integral uses the periodic 0.05° grid. Readouts are spaced
+0.5° apart with ten distinct starts. The peak column assumes unit
+gain. The final column allows ±1% gain and independent ±0.10° errors
+in readout position.
+
+| Window | Peak right share | Nominal ticks above 50% | Starts that could miss three consecutive hits |
+| ---: | ---: | ---: | ---: |
+| 0° | 51.847% | 51 | 0 / 10 |
+| 1° | 51.227% | 51 | 1 / 10 |
+| 2° | 50.926% | 51 | 0 / 10 |
+| 2.5° | 50.779% | 50 | 4 / 10 |
+| 3° | 50.632% | 50 | 10 / 10 |
+| 4° | 50.326% | 42 | 10 / 10 |
+
+At 3° averaging, 18 consecutive-grid positions remained protected
+in total. Three readings spaced by ten ticks require a span of 21
+ticks including both ends. No tested start retained that sequence.
+At 4° the adverse calibration alone can suppress the majority.
+The nonmonotone counts at 1° and 2° caution against treating one
+passing width as a bound for all narrower windows.
+
+Run `python -m scripts.check_platen_turn --averaging` to replay the
+[window sweep](workcell-web-400-platen-averaging-13.json). The windows
+describe filtering of a static angular trace. Sensor response and
+the dynamics of a moving platen remain unmeasured.
+
 #### Which roller profiles reproduce the high central load?
 
 We evaluated all eight combinations of source and WEB roller profiles

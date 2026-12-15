@@ -1432,3 +1432,38 @@ def test_external_point_force_input_validation_and_zero():
                     [dict(item,force_n=[0,0,float("nan")])],[dict(item,name=" ")],[dict(item,frame="world")]):
         with pytest.raises(ValueError):
             _external_forces(invalid)
+
+
+def test_world_force_at_tool_point_matches_gravity_mass_and_capacity_at_all_poses():
+    from core.assembly import gravity_vector
+    rows,masses,names=study_inputs()
+    for row in rows:
+        row.update(ratio=10.,blocked_output_transfer_factor=.5,motor_torque_rating_nm=40.,
+                   output_torque_rating_nm=150.,motor_continuous_torque_nm=20.)
+    base=dict(tool_mass_kg=.12,tool_com_m=[.01,0,0],payload_kg=1.,payload_com_m=[.05,.01,-.03])
+    point=[.08,.03,.02]
+    force=(gravity_vector()*.4).tolist()
+    item=dict(name="weight",point_m=point,force_n=force)
+    poses={"home":[0]*6,"tilted":[.4,-.6,.3,.7,.9,-.5]}
+    def run(**patch):
+        return drive_mount_gravity(rows,masses,poses,static_loads=dict(base,**patch),size_static_payload=True,
+                                   size_payload_com_direction=[1,2,0])["static_holding"]
+    world=run(external_point_forces=[dict(item,force_frame="world")])
+    weight=run(fixture_mass_kg=.4,fixture_com_m=point)
+    tool=run(external_point_forces=[dict(item,force_frame="tool")])
+    implicit=run(external_point_forces=[item])
+    for pose in poses:
+        applied=world["poses"][pose]["external_forces_world"]["weight"]
+        assert applied["force_n"]==force
+        assert applied["point_m"]==tool["poses"][pose]["external_forces_world"]["weight"]["point_m"]
+        for axis in names:
+            torque=world["poses"][pose]["external_force_holding_nm"]["weight"][axis]
+            assert torque==pytest.approx(weight["poses"][pose]["joints"][axis]["components_nm"]["fixture_nm"])
+        assert implicit["poses"][pose]==tool["poses"][pose]
+    assert tool["poses"]["tilted"]["external_forces_world"]["weight"]["force_n"]!=pytest.approx(force)
+    for mode in ("peak","continuous_proxy"):
+        for kind,field in [("payload_capacity","maximum_payload_kg"),("payload_com_direction_capacity","maximum_distance_m")]:
+            assert world[kind][mode][field]==pytest.approx(weight[kind][mode][field])
+    for invalid in (None,False,"base","WORLD"):
+        with pytest.raises(ValueError,match="force_frame"):
+            run(external_point_forces=[dict(item,force_frame=invalid)])

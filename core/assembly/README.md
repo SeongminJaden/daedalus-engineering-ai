@@ -8906,7 +8906,7 @@ This test measures routing geometry, not connector retention or cable strain.
 
 #### Apply a connector pull to the tool
 
-Add `external_point_forces` to the static loads. Both `point_m` and
+Add `external_point_forces` to the static loads. By default both `point_m` and
 `force_n` are expressed in tool coordinates. The force is exerted **by
 the environment on the tool**. The joint holding demand opposes that load.
 
@@ -8930,5 +8930,31 @@ and evaluates the signed holding reaction with the point Jacobian. Each pose
 records the applied world coordinates and each named force's signed joint
 reactions. The combined component enters the holding and payload capacity
 checks. This is a prescribed static force that rotates with the tool. Cable
-tension is not inferred from route geometry, and a world-fixed force requires
-a different loading specification.
+tension must be supplied independently of route geometry.
+
+#### Hold the applied force direction fixed in the world
+
+Set `force_frame` on each force to `world` for a laboratory-frame load.
+Omitting the field or setting it to `tool` rotates the vector with the tool.
+The application point always uses tool coordinates and follows the flange.
+For a direct comparison, repeat the preceding command after changing only
+the force frame.
+
+```sh
+jq '.external_point_forces[0].force_frame="world"' /tmp/daedalus-connector-point.json \
+  > /tmp/daedalus-world-pull.json
+d=docs/physical_ai
+.venv/bin/python -m projects.manipulator.drive_mount_gravity \
+  "$d/offset-grip-flex-bom.csv" "$d/offset-grip-flex-masses.json" \
+  "$d/offset-grip-mount-poses.json" --static-loads /tmp/daedalus-world-pull.json \
+  --size-static-payload | jq '.static_holding | {tilted:.poses.tilted.external_forces_world,
+    capacity:.payload_capacity.peak.maximum_payload_kg}'
+```
+
+Both 1 N loads produce **+0.684 N·m** at the extended shoulder. In the
+tilted pose, holding −Y fixed in the world increases the shoulder contribution
+from **+0.427746 to +0.645151 N·m** and changes the tool-roll contribution
+from **−0.020000 to −0.035571 N·m**. The peak workpiece capacity over the
+same pose set changes from **21.242584 to 21.207444 kg**. A world-frame force
+of mass times gravity at a tool point gives the same static holding moment as
+that point mass. Choose one representation for a given physical load.

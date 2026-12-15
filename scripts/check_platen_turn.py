@@ -47,7 +47,30 @@ def confirmation_counts(loads,step):
     return rows
 
 
-def study(data,*,schedule=False,confirmation=False):
+def angular_average(loads,half_ticks):
+    """Centered trapezoidal average on a periodic, evenly spaced angle grid."""
+    if half_ticks==0:
+        return loads
+    result = (np.roll(loads,half_ticks,axis=0)+np.roll(loads,-half_ticks,axis=0))/2
+    for shift in range(1-half_ticks,half_ticks):
+        result += np.roll(loads,shift,axis=0)
+    return result/(2*half_ticks)
+
+
+def averaging_counts(loads,step):
+    rows = []
+    for width in (0.,.5,1.,1.5,2.,2.5,3.,4.,5.):
+        smoothed = angular_average(loads,round(width/(2*step)))
+        adverse = confirmation_counts(smoothed,step)[-1]
+        rows.append(dict(width_deg=width,peak=smoothed[:,2].max(),
+                         majority_ticks=int((smoothed[:,2]>.5).sum()),
+                         protected_ticks=adverse["protected_ticks"],
+                         misses_at_half_degree=adverse["counts"][0]["misses"]))
+    return rows
+
+
+def study(data,*,schedule=False,confirmation=False,averaging=False):
+    schedule = schedule or averaging
     schedule = schedule or confirmation
     def read(key):
         return json.loads((data/f"workcell-web-400-{key}.json").read_text())
@@ -103,6 +126,8 @@ def study(data,*,schedule=False,confirmation=False):
                               right_share=[forces(lo)[2],forces(hi)[2]]))
         report[label] = dict(adjacent_gap_lower_mm=floor-max(tops),majority_count=int((right>.5).sum()),
                              peak_deg=angles[peak]%360,peak_loads=loads[peak].tolist(),transitions=edges)
+        if averaging:
+            report[label]["averaging"] = averaging_counts(loads,step)
         if confirmation:
             report[label]["confirmation"] = confirmation_counts(loads,step)
             report[label]["maximum_favorable_share"] = (right*1.01/(right*1.01+.99*loads[:,:2].sum(axis=1))).max()
@@ -117,4 +142,5 @@ if __name__=="__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--schedule",action="store_true",help="Check inspection pitches on a 0.05 degree grid")
     parser.add_argument("--confirmation",action="store_true",help="Require consecutive hits under gain and angular errors")
+    parser.add_argument("--averaging",action="store_true",help="Check centered angular averaging before the majority test")
     print(json.dumps(study(Path("docs/physical_ai"),**vars(parser.parse_args())),indent=2,allow_nan=False))
