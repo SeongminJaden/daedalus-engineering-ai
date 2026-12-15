@@ -14581,3 +14581,17 @@ stops. Next, check how axis speed and settling assumptions affect the
 choice between this route and the five-stop plan. WEB guide reviewed.
 Sign-in prevents refreshing the last observed 13 pending reports and
 43 credits. No upload, report or credit use.
+
+### Reserved mounting datum error and schedule sensitivity
+
+2026-12-16 KST. With ±0.05 mm grid origin error reserved, the
+±1.25/±0.40 mm combination misses the required gap by 0.001 mm.
+At X = 92 mm, ±1.25/±0.25 mm retains 0.149 mm above 3.001 mm
+and meets the additional 0.0001° angular requirement.
+
+The [job 400 timing sweep](pai-2-compression.md#route-choice-under-motion-and-settling-uncertainty)
+finds a 13.949442 ms settling crossover at baseline speed. Next,
+verify the fixed five-stop circuit's clearance across the sampled
+motion profiles. WEB guide checked. Sign-in prevents refreshing the
+last observed 13 pending reports and 43 credits. No upload, report
+or credit use.

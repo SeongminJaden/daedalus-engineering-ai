@@ -950,3 +950,26 @@ def test_grid_origin_allowance_preserves_index_and_original_channel_side():
     open_gap = drawing._mount_origin_allowance(Fraction(10),0,(0,100),(0,0),[(Fraction(11),Fraction(12))],
                                                Fraction(0),alignment,0)
     assert open_gap["sides"]["positive"]["maximum_shift_magnitude_mm"]==math.nextafter(1.,0.)
+
+
+def test_shop_grid_origin_reserve_matches_total_error_and_preserves_component_witness():
+    path = Path(__file__).resolve().parents[1]/"docs/physical_ai/transfer-shaft-collision.urdf"
+    spec = dict(mating_axis_pivot_x_mm=100,pocket_x_mm=(-1,201),housing_axis_tilt_deg=0,pin_axis_tilt_deg=0,
+                mating_pivot_window_mm=(90,110),size_mating_pivot_interval=True,pivot_grid_step_mm=100,
+                pivot_keepouts_mm=[(106,110)],pivot_channel_shop_tolerances_mm=[.25],
+                size_shop_additional_margin=True,shop_angular_headroom_deg=.01,pivot_service_clearance_mm=.5)
+    def row(shop,origin):
+        r = drawing.check_collision_fit(path,20,13,.08,pivot_shop_tolerances_mm=[shop],shop_grid_origin_tolerance_mm=origin,**spec)
+        return r["mating_axis_tilt"]["pivot_design"]["placement"]["joint_shop_tolerance_comparison"]["candidates"][0]
+    reserved = row(1.25,.25)
+    total = row(1.5,None)
+    assert reserved["shop_tolerance_mm"]==1.25 and reserved["total_pivot_error_mm"]==1.5
+    assert reserved["angular_alignment"]==total["angular_alignment"]
+    for record in (reserved,reserved["additional_margin_sizing"]["with_angular_headroom"]):
+        witness = record["service_gap_verification"]["witnesses"][0]
+        assert witness["location_error_mm"]==1.5 and witness["grid_origin_shift_mm"]==.25
+        assert witness["shop_installation_error_mm"]==1.25
+    assert reserved["additional_margin_sizing"]["maximum_extra_margin_mm"]==total["additional_margin_sizing"]["maximum_extra_margin_mm"]
+    assert row(1.25,0)["angular_alignment"]==row(1.25,None)["angular_alignment"]
+    with pytest.raises(ValueError):
+        row(1,-1)

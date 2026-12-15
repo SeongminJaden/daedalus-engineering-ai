@@ -4883,6 +4883,38 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Route choice under motion and settling uncertainty
+
+The [3.949 ms advantage](#travel-at-equal-error-tolerance) of six
+stops depends on settling. At 100 mm/s, 1000 mm/s², 90°/s and
+360°/s², both schedules take equal time at 13.949442 ms of
+settling per stop. Increasing the baseline wait from 10 to 15 ms
+makes the five-stop circuit faster by 1.051 ms.
+
+We reoptimized all concurrent stop orders at linear speeds of
+50, 100 and 150 mm/s, accelerations of 500, 1000 and 1500 mm/s²
+and roll speeds of 45, 90 and 135°/s. Exposure time stayed at
+85 ms and roll acceleration at 360°/s². Each active set uses the
+smallest exposure count that retained the previous error tolerance.
+
+| Settling per stop (ms) | Five stops fastest | Six stops fastest |
+| ---: | ---: | ---: |
+| 5 | 9 | 18 |
+| 10 | 12 | 15 |
+| 15 | 15 | 12 |
+| 20 | 15 | 12 |
+
+For a fixed order, the largest time penalty relative to the best
+order in each of the 108 scenarios was 37.005 ms for the original
+five-stop circuit and 65.096 ms for the six-stop circuit. Of these
+two, the five-stop order limits the worst modeled delay. The grid
+does not describe a probability distribution. These are timing
+comparisons only. The changed speed profiles and alternative orders
+still require clearance checks.
+
+Run `python -m scripts.check_schedule_sensitivity` for the
+[orders, crossover times and fixed-route penalties](workcell-web-400-schedule-sensitivity.json).
+
 ### Travel at equal error tolerance
 
 The five-stop circuit is fastest among the twelve twenty-exposure

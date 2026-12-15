@@ -2645,3 +2645,34 @@ def test_schedule_travel_at_equal_robustness_and_fewer_exposures():
                 item = modes[mode]
                 if item["any_yaw_margin_um"]<0:
                     assert next(x["margin_um"] for x in item["refined"] if x["sequence"]==seq)>.934
+
+
+def test_schedule_sensitivity_against_direct_tours_and_break_even():
+    import hashlib
+    import json
+    from scripts.check_field_travel import closed_route
+
+    data = REFERENCE.parent
+    report = json.loads((data/"workcell-web-400-schedule-sensitivity.json").read_text())
+    for key,digest in report["inputs"].items():
+        assert hashlib.sha256((data/f"workcell-web-400-{key}.json").read_bytes()).hexdigest()==digest
+    prior = json.loads((data/"workcell-web-400-schedule-travel.json").read_text())
+    cases = report["cases"]
+    assert len(cases)==27
+    for case in cases:
+        for winner in case["winners"]:
+            n = len(case["paths"][winner["path_index"]]["order"])
+            assert (n==5)==(winner["settle_ms"]>=case["five_stop_break_even_ms"])
+            assert min(winner["fixed_penalty_ms"].values())>=0
+    for case in (cases[0],cases[13],cases[-1]):
+        settings = dict(roll_speed_deg_s=case["roll_speed_deg_s"],roll_acceleration_deg_s2=360,
+                        settle_ms=0,concurrent=True)
+        for path in case["paths"]:
+            groups = [[((*prior["stops"][i],1),)] for i in path["order"]]
+            check = closed_route(groups,case["speed_mm_s"],case["acceleration_mm_s2"],settings)
+            assert abs(check["travel_ms"]-path["motion_ms"])<1e-5
+    assert cases[13]["five_stop_break_even_ms"]==13.949442
+    assert cases[13]["winners"][1]["total_ms"]==4024.56525
+    assert cases[13]["winners"][2]["fixed_penalty_ms"]["6"]==1.050558
+    assert [max(w["fixed_penalty_ms"][k] for c in cases for w in c["winners"])
+            for k in ("5","6")]==[37.005107,65.095813]
