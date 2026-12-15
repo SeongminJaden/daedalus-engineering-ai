@@ -2256,3 +2256,31 @@ def test_ready_grid_matches_independent_forward_replay_and_approach_deadline_gat
     assert run(3,2,6.25,10)["recommended_command_n"]==40
     assert run(.25,.49,5,20)["status"]=="approach_budget_exceeded"
     assert run(0,0,.25,0)["status"]=="no_ready_command"
+
+
+def test_ready_selection_uses_delay_and_ramp_shortfall_without_altering_nominal():
+    from projects.manipulator.drive_mount_gravity import _screw_free_approach,_ready_command_selection,_preload_command_grid,_preload_command_range
+    grid = _preload_command_grid(_preload_command_range(0,20,0,10),2,10)
+    spec = dict(gap_reduction_m=0,time_budget_s=0,motor_max_speed_rad_s=0,motor_max_acceleration_rad_s2=0,
+                force_buildup=dict(mean_preload_ramp_n_s=10,settling_allowance_s=0,ready_deadline_s=1.,
+                                   controller_delay_s=.25,ramp_rate_shortfall_fraction=.2))
+    drive = dict(lead_per_jaw_m_per_rev=.002,motor_to_screw_ratio=2,free_approach=spec)
+    def evaluate():
+        approach = _screw_free_approach(drive,10)
+        return approach["force_buildup"],_ready_command_selection(grid,drive,approach)
+    ready,choices = evaluate()
+    assert ready["passes"] and not ready["worst_case"]["passes"]
+    assert choices["nominal_selection"]["recommended_index"]==5
+    # Binary float 0.2 slightly exceeds exactly 1/5. At 6 N the exact worst deadline is just above 1 second.
+    assert choices["maximum_index"]==2 and choices["minimum_ready_time_s"]==pytest.approx(.75)
+    for k in range(11):
+        actual = _screw_free_approach(drive,2*k)["force_buildup"]["worst_case"]
+        assert actual["passes"]==(k<=choices["maximum_index"])
+    spec["force_buildup"]["ramp_rate_shortfall_fraction"]=1.
+    ready,choices = evaluate()
+    assert ready["worst_case"]["status"]=="preload_ramp_unavailable" and choices["maximum_index"]==0
+    spec["force_buildup"].update(controller_delay_s=0,ramp_rate_shortfall_fraction=0)
+    assert evaluate()[1]["maximum_index"]==5
+    for bad in (dict(controller_delay_s=-1),dict(ramp_rate_shortfall_fraction=1.01),dict(controller_delay_s=True)):
+        with pytest.raises(ValueError):
+            _screw_free_approach(dict(drive,free_approach=dict(spec,force_buildup=dict(spec["force_buildup"],**bad))),10)

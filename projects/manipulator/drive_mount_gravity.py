@@ -1341,6 +1341,11 @@ def _approach_fits(remaining,profile,travel,speed,accel):
     return True
 
 
+def _worst_ramp_conditions(buildup):
+    rate = Fraction(buildup["mean_preload_ramp_n_s"])*(1-Fraction(buildup.get("ramp_rate_shortfall_fraction",0)))
+    return rate,Fraction(buildup.get("controller_delay_s",0))
+
+
 def _screw_free_approach(drive,preload=None):
     spec = drive["free_approach"]
     keys = {"gap_reduction_m","time_budget_s","motor_max_speed_rad_s","motor_max_acceleration_rad_s2"}
@@ -1368,29 +1373,39 @@ def _screw_free_approach(drive,preload=None):
     if "force_buildup" in spec:
         buildup = spec["force_buildup"]
         keys = {"mean_preload_ramp_n_s","settling_allowance_s","ready_deadline_s"}
-        if (preload is None or not isinstance(buildup,dict) or buildup.keys()!=keys
+        if (preload is None or not isinstance(buildup,dict) or not keys<=buildup.keys()
+                or buildup.keys()-keys-{"controller_delay_s","ramp_rate_shortfall_fraction"}
                 or any(type(v) not in (float,int) or not math.isfinite(v) or v<0 for v in buildup.values())):
             raise ValueError("Force buildup requires a specified preload and nonnegative finite ramp rate, settling time and ready deadline")
-        rate = buildup["mean_preload_ramp_n_s"]
-        ramp = Fraction(preload)/Fraction(rate) if rate else (None if preload else Fraction(0))
-        deadline = buildup["ready_deadline_s"]
-        ready = dict(target_mean_preload_per_jaw_n=preload,ramp_time_s=float(ramp) if ramp is not None else None,
-                     settling_allowance_s=buildup["settling_allowance_s"],ready_deadline_s=deadline,
-                     minimum_ready_time_s=None,time_margin_s=None,passes=False)
-        if not plan["feasible"] or ramp is None:
-            ready["status"] = "approach_infeasible" if not plan["feasible"] else "preload_ramp_unavailable"
-        else:
-            tail = ramp+Fraction(buildup["settling_allowance_s"])
-            # Compare the triangular motion's squared duration exactly before rounding the total.
-            def enough(total):
-                return _approach_fits(Fraction(total)-tail,plan["profile"],travel,speed,accel)
-            time = float(Fraction(minimum)+tail)
-            while not enough(time):
-                time = math.nextafter(time,math.inf)
-            while enough(math.nextafter(time,-math.inf)):
-                time = math.nextafter(time,-math.inf)
-            ready.update(minimum_ready_time_s=time,time_margin_s=deadline-time,passes=deadline>=time,
-                         status="within_deadline" if deadline>=time else "deadline_exceeded")
+        if buildup.get("ramp_rate_shortfall_fraction",0)>1:
+            raise ValueError("Ramp rate shortfall fraction must lie in [0,1]")
+        def check(rate,delay):
+            ramp = Fraction(preload)/Fraction(rate) if rate else (None if preload else Fraction(0))
+            deadline = buildup["ready_deadline_s"]
+            ready = dict(target_mean_preload_per_jaw_n=preload,ramp_time_s=float(ramp) if ramp is not None else None,
+                         settling_allowance_s=buildup["settling_allowance_s"],ready_deadline_s=deadline,
+                         minimum_ready_time_s=None,time_margin_s=None,passes=False)
+            if not plan["feasible"] or ramp is None:
+                ready["status"] = "approach_infeasible" if not plan["feasible"] else "preload_ramp_unavailable"
+            else:
+                tail = ramp+Fraction(buildup["settling_allowance_s"])+delay
+                # Compare the triangular motion's squared duration exactly before rounding the total.
+                def enough(total):
+                    return _approach_fits(Fraction(total)-tail,plan["profile"],travel,speed,accel)
+                time = float(Fraction(minimum)+tail)
+                while not enough(time):
+                    time = math.nextafter(time,math.inf)
+                while enough(math.nextafter(time,-math.inf)):
+                    time = math.nextafter(time,-math.inf)
+                ready.update(minimum_ready_time_s=time,time_margin_s=deadline-time,passes=deadline>=time,
+                             status="within_deadline" if deadline>=time else "deadline_exceeded")
+            return ready
+        rate = Fraction(buildup["mean_preload_ramp_n_s"])
+        ready = check(rate,0)
+        if {"controller_delay_s","ramp_rate_shortfall_fraction"} & buildup.keys():
+            worst_rate,delay = _worst_ramp_conditions(buildup)
+            ready["worst_case"] = dict(**check(worst_rate,delay),controller_delay_s=float(delay),
+                                       effective_mean_preload_ramp_n_s=float(worst_rate))
         plan["force_buildup"] = ready
     return plan
 
@@ -1533,6 +1548,15 @@ def _preload_command_grid(tracking,step,command):
 
 
 def _ready_command_selection(grid,drive,approach):
+    nominal = _timed_grid_selection(grid,drive,approach,False)
+    if "worst_case" not in approach["force_buildup"]:
+        return nominal
+    worst = _timed_grid_selection(grid,drive,approach,True)
+    worst["nominal_selection"] = nominal
+    return worst
+
+
+def _timed_grid_selection(grid,drive,approach,worst_case):
     out = dict(status=grid["status"],approach_budget_passes=approach["passes"],minimum_index=None,
                maximum_index=None,recommended_index=None,recommended_command_n=None,recommended_command_decimal_n=None,
                minimum_ready_time_s=None,specified_command_passes=None if grid["status"]=="unassessed" else False)
@@ -1545,7 +1569,8 @@ def _ready_command_selection(grid,drive,approach):
     spec = drive["free_approach"]
     buildup = spec["force_buildup"]
     available = Fraction(buildup["ready_deadline_s"])-Fraction(buildup["settling_allowance_s"])
-    rate = Fraction(buildup["mean_preload_ramp_n_s"])
+    rate,delay = _worst_ramp_conditions(buildup) if worst_case else (Fraction(buildup["mean_preload_ramp_n_s"]),0)
+    available -= delay
     travel = Fraction(spec["gap_reduction_m"])*Fraction(math.tau)*Fraction(drive["motor_to_screw_ratio"])/(2*Fraction(drive["lead_per_jaw_m_per_rev"]))
     accel,speed = Fraction(spec["motor_max_acceleration_rad_s2"]),Fraction(spec["motor_max_speed_rad_s"])
     def reaches(index):
@@ -1568,6 +1593,9 @@ def _ready_command_selection(grid,drive,approach):
     index = min(grid["recommended_index"],low)
     command = index*step
     ready = _screw_free_approach(drive,command)["force_buildup"]
+    if worst_case:
+        out["nominal_ready_time_at_recommended_command_s"] = ready["minimum_ready_time_s"]
+        ready = ready["worst_case"]
     requested = Fraction(str(approach["force_buildup"]["target_mean_preload_per_jaw_n"]))/step
     out.update(status="feasible",minimum_index=first,maximum_index=low,recommended_index=index,
                recommended_command_n=float(command),recommended_command_decimal_n=_grid_setting(index,grid["step_n"]),

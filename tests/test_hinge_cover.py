@@ -550,3 +550,29 @@ def test_fixed_sensor_alignment_matches_corner_projection_at_roll_limits():
             assert (diameter<=4500)==(key=="last_fit_deg")
     assert report["cases"][0]["last_fit_deg"]==.326
     assert report["cases"][-1]["first_miss_deg"]==0
+
+
+def test_sensor_window_masks_use_the_same_shift_as_the_depth_sample():
+    import json
+    from itertools import product
+    from scripts.check_bushing_transfer import window_masks, mirrored_offsets
+
+    data = REFERENCE.parent
+    offsets = np.array(json.loads((data/"workcell-web-400-mirror.json").read_text())["offsets_um"])
+    relative = mirrored_offsets(offsets)-[-1000,1985]
+    corners = np.array(list(product((-40,40),repeat=2)))
+    shifts = np.array(list(product(range(-50,51,5),repeat=2)))
+    for turn in window_masks(offsets):
+        assert turn[45].all()
+        for angle in (44,46):
+            theta = np.deg2rad(angle)
+            points = shifts[:,None,None,:]+relative[None,:,None,:]+corners
+            rotated = (points[...,0]+1j*points[...,1])*np.exp(-1j*theta)
+            valid = (np.maximum(abs(rotated.real),abs(rotated.imag))<=2250).all(axis=2)
+            np.testing.assert_array_equal(turn[angle],valid)
+            assert valid.all(axis=1).sum()==381
+        relative = relative[:,::-1]*[-1,1]
+    cases = json.loads((data/"workcell-web-400-window.json").read_text())["cases"]
+    assert all(p["retained"]==13 for p in cases[3]["plans"])
+    assert cases[2]["plans"][2]["lost"]==[]
+    assert cases[4]["plans"][2]["lost"]==["bushing-1-4"]

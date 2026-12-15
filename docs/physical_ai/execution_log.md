@@ -13146,3 +13146,28 @@ WEB job 400 [alignment bounds](pai-2-compression.md#roll-and-centering-tolerance
 used the archived pattern. The WEB guide and issue queue were checked.
 All 13 reports remained New without replies. No upload or new report.
 Balance 43 credits.
+
+### Pickup timing under controller uncertainty
+
+The 20.61 kg transfer uses a 1.354 s deadline, a 1000 N/s nominal
+ramp and 50 ms settling. We applied the [delay and ramp bounds](../../core/assembly/README.md#account-for-controller-delay-and-a-slower-preload-ramp)
+together after the 24 mm approach. The 15 N grid permits 285 and
+300 N under the mechanical constraints.
+
+| Maximum delay | Ramp shortfall | Selected command | Worst ready time |
+| ---: | ---: | ---: | ---: |
+| 0 ms | 0% | 300 N | 1.353982 s |
+| 2 ms | 1% | 285 N | 1.343861 s |
+| 5 ms | 3% | 285 N | 1.352797 s |
+| 5 ms | 4% | None | — |
+
+The nominal 300 N command has only 18 µs of margin. At 5 ms delay
+and 4% shortfall even 285 N takes 1.355857 s. Measure latency and
+force ramps under load before using these assumed bounds. Run
+`python -m scripts.check_transfer_holding --uncertainty` for the
+[nominal and bounded selections](offset-grip-transfer-uncertainty.json).
+
+WEB job 400 [clipped spot replay](pai-2-compression.md#clipped-spots-and-bushing-identity)
+matched at both integration resolutions. The WEB guide and queue
+were checked. All 13 reports remained New without replies. No upload
+or new report. Balance 43 credits.

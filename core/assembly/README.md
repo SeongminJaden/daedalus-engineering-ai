@@ -9677,3 +9677,29 @@ choice is **260 N** (index 130), ready after **1.313983 s** rounded upward.
 The originally specified 270 N misses this deadline. Reinstating the
 0.75 s approach budget leaves the joint selection empty at every preload.
 The ramp model uses a command setpoint and the specified ramp rate.
+
+#### Account for controller delay and a slower preload ramp
+
+A loaded controller can start its force ramp late and build force more
+slowly than the nominal rate. Supply an upper bound on the added serial
+delay and a fractional shortfall from the nominal ramp rate. The timing
+screen applies both at once. With either input, the command recommendation
+uses the worst case and retains the nominal selection for comparison.
+
+```sh
+jq '.static_holding_path.parallel_jaw_grasp.opposed_screw_drive.free_approach.force_buildup +=
+    {controller_delay_s:0.002,ramp_rate_shortfall_fraction:0.01}' \
+  /tmp/daedalus-ready-grid.json > /tmp/daedalus-ready-robust.json
+d=docs/physical_ai
+.venv/bin/python -m projects.manipulator.drive_mount_gravity \
+  "$d/offset-grip-flex-bom.csv" "$d/offset-grip-flex-masses.json" \
+  "$d/offset-grip-mount-poses.json" --static-loads /tmp/daedalus-ready-robust.json \
+  | jq '.static_holding.static_holding_path.parallel_jaw_grasp.soft_finger_pad.constant_preload_interval.command_tracking.command_grid.ready_selection'
+```
+
+With 2 ms additional delay and a 1% shortfall, the worst-case rate is
+990 N/s. For the 1.315 s deadline the remaining grid commands are **254
+and 256 N**. At the recommended 256 N the nominal ready time is 1.309982 s
+and the worst-case time is **1.314568 s**. The nominal-only recommendation
+was 260 N. These are assumed bounds on the force-control phase. The free
+approach has its own speed, acceleration and deadline check.

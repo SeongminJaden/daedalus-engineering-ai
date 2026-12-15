@@ -110,31 +110,83 @@ def mirrored_offsets(offsets):
     return np.vstack((offsets,offsets*[1,-1]+[0,3970]))
 
 
-def mirrored_visits(scenes, name, axis, offsets, step, bound, limit):
+def window_masks(offsets):
+    """Full 80 µm spots inside a 4.5 mm field for each shift used by read_spots."""
+    shifts = np.array([(x,z) for x in range(-50,51,5) for z in range(-50,51,5)])
+    relative = mirrored_offsets(offsets)-[-1000,1985]
+    masks = []
+    for _ in range(4):
+        centers = relative[None,:,:]+shifts[:,None,:]
+        turn = {}
+        for angle in (40,43,44,45,46,47,50):
+            c,s = np.cos(np.deg2rad(angle)),np.sin(np.deg2rad(angle))
+            projected = centers @ np.array([[c,-s],[s,c]])
+            turn[angle] = np.abs(projected).max(axis=2)+40*(c+s)<=2250
+        masks.append(turn)
+        relative = relative[:,::-1]*[-1,1]
+    return masks
+
+
+def window_report(result, masks):
+    path = Path("docs/physical_ai/workcell-web-400-probe-roll.json")
+    raw = path.read_bytes()
+    reference = json.loads(raw)
+    if result["sha256"]!=reference["sha256"]:
+        raise ValueError("Schedule input mismatch")
+    targets = [r for r in result["rows"] if sum(r["minimum_outliers"])>2]
+    cases = []
+    for angle,mask in masks[0].items():
+        plans = []
+        for plan in reference["plans"]:
+            missed = []
+            for row in targets:
+                hits = 0
+                for stop in plan["schedule"]:
+                    i = stop["angle_deg"]//90
+                    hits += stop["four_site"]*row["minimum_outliers"][i]
+                    hits += stop["eight_site"]*row["visible"][angle][i]
+                if hits<=2:
+                    missed.append(row["name"])
+            plans.append(dict(blocked_deg=plan["blocked_deg"],retained=len(targets)-len(missed),lost=missed))
+        cases.append(dict(roll_deg=angle,complete_shifts=int(mask.all(axis=1).sum()),
+                          minimum_sites=int(mask.sum(axis=1).min()),plans=plans))
+    return dict(sha256=result["sha256"],schedule_sha256=hashlib.sha256(raw).hexdigest(),
+                step_um=result["step_um"],baseline=len(targets),cases=cases)
+
+
+def mirrored_visits(scenes, name, axis, offsets, step, bound, limit, masks=None):
     """Probe reflected sites in one visit, sharing the XZ registration shift."""
     local = np.array([.017005,-.001985])
     pattern = mirrored_offsets(offsets)
     original,paired = [],[]
-    for _ in range(4):
+    visible = {}
+    for i in range(4):
         source,export = [read_spots(scene,name,axis+local,pattern,step) for scene in scenes]
         if (np.abs(source)+bound>limit).any():
             raise ValueError(f"Source outside height gate at {name}")
         bad = np.abs(export)-bound>limit
         original.append(int(bad[:,:4].sum(axis=1).min()))
         paired.append(int(bad.sum(axis=1).min()))
+        if masks is not None:
+            for angle,mask in masks[i].items():
+                visible.setdefault(angle,[]).append(int((bad & mask).sum(axis=1).min()))
         local = local[::-1]*[-1,1]
         pattern = pattern[:,::-1]*[-1,1]
-    return dict(name=name,minimum_outliers=original,paired=paired,
+    if masks is not None and visible[45]!=paired:
+        raise ValueError("Nominal roll dropped sites")
+    return dict(name=name,minimum_outliers=original,paired=paired,**({"visible":visible} if masks is not None else {}),
                 opposite_totals=[paired[0]+paired[2],paired[1]+paired[3]])
 
 
-def study(root, step=5, turns=False, subsets=False, holdout=False, mirror=False):
+def study(root, step=5, turns=False, subsets=False, holdout=False, mirror=False, window=False):
+    mirror = mirror or window
     subsets = subsets or holdout
     turns = turns or subsets
     tables = [] if subsets else None
     prior = json.loads(Path("docs/physical_ai/hinge-web-413-flat.json").read_text())
     chosen = next(r for r in prior["rows"] if r["strip_width_um"]==450 and r["step_um"]==step)
     offsets = np.array(prior["offsets_um"])[chosen["indices"]]
+    masks = window_masks(offsets) if window else None
     hashes,scenes = {},[]
     for filename in ("workcell.glb","decoded.glb"):
         path = root/filename
@@ -148,7 +200,7 @@ def study(root, step=5, turns=False, subsets=False, holdout=False, mirror=False)
             name = f"bushing-{tray}-{j}"
             axis = np.array([x+(j%3-1)*.07,-.62-(j//3-1)*.07])
             if mirror:
-                rows.append(mirrored_visits(scenes,name,axis,offsets,step,prior["depth_bound_mm"],chosen["height_gate_mm"]))
+                rows.append(mirrored_visits(scenes,name,axis,offsets,step,prior["depth_bound_mm"],chosen["height_gate_mm"],masks))
                 continue
             if turns:
                 rows.append(quarter_turns(scenes,name,axis,offsets,step,prior["depth_bound_mm"],chosen["height_gate_mm"],tables))
@@ -167,6 +219,8 @@ def study(root, step=5, turns=False, subsets=False, holdout=False, mirror=False)
         if any(a["name"]!=b["name"] or a["minimum_outliers"]!=b["minimum_outliers"]
                for a,b in zip(rows,reference["rows"],strict=True)):
             raise ValueError("Original four-site control changed")
+        if window:
+            return window_report(result,masks)
         result.update(opposite_angles_deg=[[0,180],[90,270]],depth_bound_mm=prior["depth_bound_mm"],
                       height_gate_mm=chosen["height_gate_mm"],reflected_offsets_um=(offsets*[1,-1]+[0,3970]).tolist())
         return result
@@ -199,6 +253,7 @@ if __name__=="__main__":
     parser.add_argument("--step",type=float,choices=(2.5,5),default=5)
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--holdout",action="store_true",help="Fit on three trays and score the fourth")
+    mode.add_argument("--window",action="store_true",help="Discard incomplete mirrored spots at each roll and registration")
     mode.add_argument("--mirror",action="store_true",help="Compare two opposed eight-site visits")
     mode.add_argument("--subsets",action="store_true",help="Minimize readings while preserving all coverage levels")
     mode.add_argument("--turns",action="store_true",help="Rotate the same four sites around each bushing")

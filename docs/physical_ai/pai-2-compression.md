@@ -4883,6 +4883,36 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Clipped spots and bushing identity
+
+We replayed the archived source and decoded meshes at seven roll angles
+with the mixed schedules held fixed. For each of 441 registration shifts
+we discarded any 80 µm square spot extending outside the 4.5 mm field
+on an eight-site visit. We counted reliable height discrepancies at
+that same shift before minimizing across shifts. Four-site visits kept
+their original placement. Up to two additional readings could disappear
+per part across the sequence.
+
+| Roll | Shifts with all eight spots | Blocked 0° | Blocked 90° | Blocked 180° | Blocked 270° |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 40° | 0 | 10 | 11 | 12 | 11 |
+| 43° | 115 | 10 | 11 | 12 | 11 |
+| 44° | 381 | 11 | 12 | 13 | 11 |
+| 45° | 441 | 13 | 13 | 13 | 13 |
+| 46° | 381 | 11 | 12 | 12 | 11 |
+| 47° | 115 | 11 | 12 | 12 | 11 |
+| 50° | 0 | 11 | 12 | 12 | 11 |
+
+The last four columns count retained guarantees among the original
+13 IDs. With 180° blocked, bushing-1-4 lost its guarantee at 46° and
+retained it at 44°. Equal numbers of complete registrations can conceal
+different part outcomes. This is a simulated rejection rule for partial
+spots. Actual sensor behavior remains unmeasured.
+
+Run `python -m scripts.check_bushing_transfer --window` with the archived
+GLBs for [the affected IDs](workcell-web-400-window.json). Halving the
+integration step from 5 to 2.5 µm reproduced every case.
+
 ### Roll and centering tolerance
 
 We fixed the 4.5 mm square at the previously selected local center
