@@ -11826,3 +11826,34 @@ found 19 ambiguous differential readings at equal settings in 4,770
 simulations. The guide and report queue were checked on 15 December.
 All 13 reports remained New without replies. No uploads or reports
 were submitted. Balance remained 43 credits.
+
+### Washer opening and pocket selection
+
+Allowing a 3.180–3.220 mm washer ID changes the previous choice. With a
+3.100 mm maximum bore the radial support budget falls from 50 to 40 µm.
+At 8.035 mm the possible center displacement is 42.5 µm, leaving a
+2.5 µm deficit. Retaining ±0.010 mm pocket and OD tolerances and 15 µm
+radial registration error gives the following limits for nominal pocket
+diameter P in µm.
+
+- Minimum insertion clearance equals (P − 8020) / 2.
+- Minimum inner support equals (8030 − P) / 2.
+
+Both margins are positive only inside 8.020–8.030 mm. At **8.025 mm**
+each is 2.5 µm. The nearest plate edge clears by 0.6175 mm and the
+neighboring washers by 5.735 mm. STEP reimport verified five solids,
+nominal mass 100.27643 g and center of mass. Static reserve remains
+101.96689 g without bolts. Mass uses nominal IDs. The assumed limits
+have no shop measurements behind them. Check achievable registration
+and include pocket floor geometry before specifying a machining tolerance.
+
+Run `python -m scripts.check_washer_location --inner-limits --step candidate.step`
+for the [seven sizes](offset-grip-pocket-id.json). The [assembly example](../../core/assembly/README.md#include-washer-inner-diameter-limits)
+explains why the smallest opening governs support and the largest
+governs available lateral travel.
+
+WEB job 400 [individual substitutions](pai-2-compression.md#individual-roller-substitutions)
+removed the initial 19 overlaps with a source right roller and revealed
+1,958 elsewhere. These are simulated readout comparisons. The WEB guide
+and queue were checked again. All 13 reports remained New without replies.
+No new service runs or reports. Balance remained 43 credits.

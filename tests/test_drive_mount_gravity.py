@@ -965,3 +965,39 @@ def test_pocket_washer_fits_support_and_diameter_coupled_sweep():
                 dict(washer_outer_diameter_limits_m=[.0061,.007]),dict(washer_outer_diameter_limits_m=[.0036,.006])):
         with pytest.raises(ValueError):
             run(**bad)
+
+
+def test_pocket_id_limits_replay_support_passage_and_edge_at_correct_id():
+    from projects.manipulator.drive_mount_gravity import _fastener_fit
+    holes=[dict(center_yz_m=[.014,z],diameter_m=.003) for z in [-.01,.01]]
+    block=dict(dimensions_m=[.01,.1,.036],center_m=[.005,-.032,0])
+    spec=dict(shank_diameter_m=.0028,plate_min_diameter_m=.003,flange_min_diameter_m=.003,
+              plate_position_tolerance_yz_m=[.00005]*2,flange_position_tolerance_yz_m=[0,0],
+              flange_centers_yz_m=[h["center_yz_m"] for h in holes])
+    pocket=dict(pocket_diameter_limits_m=[.00606,.00610],washer_outer_diameter_limits_m=[.00598,.00602],
+                max_pocket_offset_from_bore_m=.00004)
+    def run(nominal=.0036,**overrides):
+        limits=dict(plate_max_diameter_m=.0032,min_shank_diameter_m=.0027,pocket=dict(pocket,**overrides))
+        fixture=dict(block,washers_x=dict(outer_diameter_m=.006,inner_diameter_m=nominal))
+        return _fastener_fit(holes,dict(spec,washer_seating_envelope=limits),fixture_block=fixture)["washer_seating_envelope"]["pocket_washer"]
+    assert run()==run(washer_inner_diameter_limits_m=[.0036,.0036])
+    ranged=run(washer_inner_diameter_limits_m=[.0035,.0037])
+    assert ranged["passes"] and ranged["minimum_inner_support_margin_m"]==pytest.approx(.00005)
+    assert ranged["minimum_plate_bore_containment_margin_m"]==pytest.approx(.00015)
+    assert ranged["maximum_shank_radial_margin_m"]==pytest.approx(.00035)
+    # Loosen the pocket so that ID-dependent shank float controls outer sweep.
+    loose=dict(pocket_diameter_limits_m=[.009,.010])
+    ranged=run(washer_inner_diameter_limits_m=[.0035,.0037],**loose)
+    lower=run(.0035,**loose)
+    upper=run(.0037,**loose)
+    assert ranged["minimum_inner_support_margin_m"]==lower["minimum_inner_support_margin_m"]
+    assert ranged["minimum_edge_margin_m"]==upper["minimum_edge_margin_m"]<lower["minimum_edge_margin_m"]
+    assert ranged["minimum_pair_margin_m"]==upper["minimum_pair_margin_m"]
+    assert ranged["support_center_offset_m"]<ranged["outer_sweep_center_offset_m"]
+    undersized=run(washer_inner_diameter_limits_m=[.0026,.0037])
+    assert not undersized["passes"] and not undersized["minimum_shank_fits_all_washer_ids"]
+    assert undersized["support_washer_inner_diameter_m"]==.0027
+    assert undersized["passage_washer_inner_diameter_m"]==.0026
+    for bad in ([],[.004,.005],[.0037,.0035],[.0036,.00598],[0,.0037]):
+        with pytest.raises(ValueError):
+            run(washer_inner_diameter_limits_m=bad)

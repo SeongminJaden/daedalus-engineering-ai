@@ -8582,3 +8582,22 @@ With no fitting combination, seating geometry is unassessed. This projected
 check assumes a circular pocket that constrains the washer at its outer
 diameter and leaves a flat bearing face. Pocket depth, fillets, material
 removal, press fit, and changes to assembly mass require separate modeling.
+
+#### Include washer inner-diameter limits
+
+Add `"washer_inner_diameter_limits_m":[0.0035,0.0037]` to the pocket object
+in the preceding command. The nominal 3.6 mm ID remains the mass-model
+dimension. The 3.5 mm minimum ID reduces the full-support margin from 0.100
+to **0.050 mm**. Before shank insertion the same washer opening clears the
+minimum 3.0 mm plate bore by **0.150 mm** and the maximum 3.2 mm bore by
+**0.050 mm** at the pocket's full offset. The maximum 2.8 mm shank has
+0.350 mm of radial clearance when centered in the smallest opening.
+
+The maximum 3.7 mm ID allows the greatest lateral float. For the 6.06–6.10 mm
+pocket the pocket wall still sets the outer travel, giving **0.860 mm edge
+margin** and **13.720 mm neighbor margin**. A looser pocket can make these
+margins sensitive to maximum ID. The report records the IDs and center
+offsets used for inner support and outer sweep. If the washer range includes
+IDs smaller than the minimum shank, the design fails and the seating
+measurements apply only to insertable combinations. Independent ID and OD
+limits must leave positive washer material at every size combination.

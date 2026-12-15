@@ -3168,6 +3168,44 @@ Counts describe sampled settings and have no frequency interpretation
 for a production line. Next isolate which profile changes drive the
 19 overlaps by exchanging one roller at a time.
 
+#### Individual roller substitutions
+
+Only two neighbor phase pairs contributed to the 19 overlapping
+readings, (7.5°, 2°) and (−14.75°, −1.75°). For each of those 19
+settings we solved static equilibrium again with every combination of
+source and WEB profiles. Axes, angles, spring constants and total
+force stayed fixed. The comparator always used three source rollers.
+
+| Source profiles restored in the WEB group | Overlaps among the original 19 |
+| --- | ---: |
+| None | 19 |
+| Left | 18 |
+| Middle | 19 |
+| Right | 0 |
+| Left and middle | 0 |
+| Left and right | 19 |
+| Middle and right | 0 |
+| All three | 19 |
+
+Restoring the right profile raised the threshold for these 19 cases
+to 0.09627–0.12508% of W₀, above the assumed ±0.05% per channel.
+Repeating this substitution across all 4,770 matched settings produced
+981 overlaps in the low window and 977 in the high window, spanning
+109 phase pairs. None coincided with the initial 19. The closest
+approach occurred at 22.690° with shifts (−14.75°, −1.75°).
+
+This reversal limits what a selected set of ambiguous readings can
+establish. Equal readings are expected for identical profiles, and
+agreement can also result from cancellation across rollers. An overlap
+alone does not measure mesh fidelity or predict a handling failure.
+A useful next control would compare the peak reaction on each roller
+against the source at identical settings.
+
+Run `python -m scripts.check_roller_swaps` to replay the [substitutions](workcell-web-400-swaps-13.json).
+The three letters encode left, middle and right in that order. S denotes
+source and W denotes decoded WEB geometry. Mixed groups exist only in
+this offline calculation.
+
 #### Which roller profiles reproduce the high central load?
 
 We evaluated all eight combinations of source and WEB roller profiles

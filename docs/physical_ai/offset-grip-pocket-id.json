@@ -1,0 +1,84 @@
+{
+  "pocket_diameter_m": 0.008025000000000001,
+  "depth_m": 0.0003,
+  "removed_g": 0.1409774191684693,
+  "assembly_g": 100.27642931795066,
+  "com_m": [
+    0.005148042193439877,
+    -0.031705359291556545,
+    0.00014978909901522776
+  ],
+  "reserve_g": 101.96689277456272,
+  "rows": [
+    {
+      "offset_mm": 0.034999999999999996,
+      "edge_mm": 0.62,
+      "inner_mm": 0.005,
+      "neighbor_mm": 5.74,
+      "seated": true,
+      "preserves_passage": true,
+      "diameter_mm": 8.02,
+      "fit_mm": 0.0
+    },
+    {
+      "offset_mm": 0.0375,
+      "edge_mm": 0.6174999999999999,
+      "inner_mm": 0.0025,
+      "neighbor_mm": 5.734999999999999,
+      "seated": true,
+      "preserves_passage": true,
+      "diameter_mm": 8.025,
+      "fit_mm": 0.0025
+    },
+    {
+      "offset_mm": 0.04,
+      "edge_mm": 0.615,
+      "inner_mm": 0.0,
+      "neighbor_mm": 5.7299999999999995,
+      "seated": true,
+      "preserves_passage": true,
+      "diameter_mm": 8.03,
+      "fit_mm": 0.005
+    },
+    {
+      "offset_mm": 0.0425,
+      "edge_mm": 0.6124999999999999,
+      "inner_mm": -0.0025,
+      "neighbor_mm": 5.725,
+      "seated": false,
+      "preserves_passage": true,
+      "diameter_mm": 8.035,
+      "fit_mm": 0.007500000000000001
+    },
+    {
+      "offset_mm": 0.045000000000000005,
+      "edge_mm": 0.61,
+      "inner_mm": -0.005,
+      "neighbor_mm": 5.720000000000001,
+      "seated": false,
+      "preserves_passage": true,
+      "diameter_mm": 8.04,
+      "fit_mm": 0.01
+    },
+    {
+      "offset_mm": 0.05,
+      "edge_mm": 0.605,
+      "inner_mm": -0.01,
+      "neighbor_mm": 5.71,
+      "seated": false,
+      "preserves_passage": true,
+      "diameter_mm": 8.05,
+      "fit_mm": 0.015000000000000001
+    },
+    {
+      "offset_mm": 0.055,
+      "edge_mm": 0.6,
+      "inner_mm": -0.015000000000000001,
+      "neighbor_mm": 5.7,
+      "seated": false,
+      "preserves_passage": true,
+      "diameter_mm": 8.06,
+      "fit_mm": 0.02
+    }
+  ]
+}

@@ -1733,3 +1733,38 @@ def test_locked_roller_group_distinguishes_absolute_and_relative_readings():
             threshold = abs(delta).max()/2 if mode=="absolute" else errors(delta)[mode]
             assert threshold==pytest.approx(w["error"],abs=1e-12)
             assert (threshold<=record["channel_error"])==(w["matches"]>0)
+
+
+def test_restoring_right_roller_relocates_ambiguous_settings():
+    import json
+    from pathlib import Path
+
+    data = Path(__file__).resolve().parents[1]/"docs/physical_ai"
+    def read(name):
+        return json.loads((data/f"workcell-web-400-{name}.json").read_text())
+    record = read("swaps-13")
+    rows = record["rows"]
+    assert len({(*r["phase_deg"],r["angle_deg"]) for r in rows})==len(rows)==19
+    assert record["overlaps"]=={k:sum(r["errors"][k]<=record["channel_error"] for r in rows)
+                                 for k in rows[0]["errors"]}
+    assert record["overlaps"]["WWS"]==0
+    control = record["right_restored"]
+    assert control["by_window"]==[981,977]
+    hulls,plan = read("roller-hulls"),read("phase-readback")
+    axes = np.array(read("roller-width")["axes_xy_m"])
+    base = next(r["base_offsets_deg"] for r in plan["results"] if r["center"]==13)
+    settings = plan["settings"]
+    for row in [*rows,control["minimum"]]:
+        left,right = row["phase_deg"]
+        def forces(mask):
+            lanes = []
+            for k,(m,shift) in enumerate(zip(mask,(left,0,right))):
+                profile = hulls["source" if m=="S" else "decoded"]["xy_mm"][12+k]
+                theta = np.radians(row["angle_deg"]+base[k]+shift)
+                z = np.array(profile) @ np.array([1,1j])*np.exp(1j*theta)
+                lanes.append(np.column_stack((z.real,z.imag))+1000*(axes[12+k]-axes[13]))
+            return np.array(reactions(lanes,settings["travel_mm"],stiffness_ratios=settings["stiffness_ratios"])["shares"])
+        reference = forces("SSS")
+        for mask,value in (row["errors"] if "errors" in row else {"WWS":row["error"]}).items():
+            delta = forces(mask)-reference
+            assert (max(delta)-min(delta))/4==pytest.approx(value,abs=1e-10)

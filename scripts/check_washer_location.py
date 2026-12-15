@@ -9,7 +9,8 @@ from projects.manipulator.drive_mount_gravity import drive_mount_gravity,read_bo
 from scripts.check_plate_washers import export_stack
 
 
-def study(data,step=None,*,tolerances=False):
+def study(data,step=None,*,tolerances=False,inner_limits=False):
+    tolerances = tolerances or inner_limits
     def read(key):
         return json.loads((data/f"offset-grip-{key}.json").read_text())
 
@@ -30,6 +31,8 @@ def study(data,step=None,*,tolerances=False):
 
     rows = []
     candidates = (8.02,8.03,8.035,8.04,8.05,8.06) if tolerances else (.025,.045,.050,.060)
+    if inner_limits:
+        candidates = sorted((*candidates,8.025))
     for value in candidates:
         spec = dict(plate_max_diameter_m=.0031,min_shank_diameter_m=.0024)
         if tolerances:
@@ -37,6 +40,8 @@ def study(data,step=None,*,tolerances=False):
             spec["pocket"] = dict(pocket_diameter_limits_m=limits,
                                   washer_outer_diameter_limits_m=[.00799,.00801],
                                   max_pocket_offset_from_bore_m=.000015)
+            if inner_limits:
+                spec["pocket"]["washer_inner_diameter_limits_m"] = [.00318,.00322]
         else:
             spec["max_washer_offset_from_bore_m"] = value/1000
         fit = dict(correction["fit"],washer_seating_envelope=spec,
@@ -80,4 +85,5 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--step",type=Path,help="Export and verify the pocketed plate and washers")
     parser.add_argument("--tolerances",action="store_true",help="Compare six recess sizes with diameter tolerances")
+    parser.add_argument("--inner-limits",action="store_true",help="Include pocket and OD tolerances plus 3.18 to 3.22 mm ID")
     print(json.dumps(study(Path("docs/physical_ai"),**vars(parser.parse_args())),indent=2,allow_nan=False))
