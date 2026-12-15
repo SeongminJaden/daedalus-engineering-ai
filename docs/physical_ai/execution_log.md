@@ -13625,3 +13625,23 @@ drift is the next control. The public WEB guide was checked on
 2026-12-15. Sign-in still blocks verification of organizer replies
 and credits. The last confirmed counts were 13 pending reports and
 43 credits. No upload or report. Review replies before service retests.
+
+### Controller delay and force ramp requirements
+
+At 285 N per jaw, a nominal ramp of 1000 N/s with 1% shortfall
+allows 2.00636295 ms total controller delay on the redesigned shaft.
+At 2.010 ms one of four diameter combinations missed the 1.354 s
+deadline. At 2.100 and 3.000 ms all four missed it. The corresponding
+minimum nominal ramps, rounded upward to 0.001 N/s, were 1000.013,
+1000.326 and 1003.464 N/s. These are timing requirements. Hardware
+ramp capability and command resolution remain unmeasured.
+
+Run `python -m scripts.check_transfer_holding --delay-budget` for the
+[boundary checks and corner replays](offset-grip-transfer-delay.json).
+
+WEB job 400 [fifth field drift](pai-2-compression.md#centering-the-fifth-field)
+was evaluated offline. Test the cardinal fields before extending the
+bound to the full schedule. The public guide was checked on 2026-12-15.
+Sign-in still prevents verification of replies and balance. The last
+confirmed state was 13 pending reports and 43 credits. No upload or
+new report. Review replies before any service retest.

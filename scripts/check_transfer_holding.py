@@ -142,6 +142,66 @@ def redesign_timing_study(data):
                 command_n=command,inertia_limit_kg_m2=inertia_limit,baseline=cases[0],redesign=cases[1])
 
 
+def delay_budget_study(data):
+    """Hold the grasp command fixed while varying controller delay and ramp rate."""
+    import math
+    from projects.manipulator.drive_mount_gravity import _screw_free_approach, _timed_grid_selection
+
+    timing = redesign_timing_study(data)
+    archive = json.loads((data/"offset-grip-transfer-shaft.json").read_text())
+    drive = archive[0]["inputs"]["opposed_screw_drive"]
+    approach = drive["free_approach"]
+    buildup = approach["force_buildup"]
+    original_delay = buildup["controller_delay_s"]
+    original_rate = buildup["mean_preload_ramp_n_s"]
+    command = timing["command_n"]
+    step = archive[0]["inputs"]["preload_step_n"]
+    index = int(command/step)
+    assert index*step == command
+    fixed = dict(status="feasible",step_n=step,minimum_index=index,maximum_index=index,
+                 recommended_index=index,specified_command_passes=True)
+    shaft = approach["motor_dynamics"]["inertia_components"]["screw_shaft"]
+    budgets = []
+    trials = []
+    for delay in (0,original_delay,.002010,.002100,.003):
+        corners = []
+        for row in timing["redesign"]["corners"]:
+            shaft.update(outer_diameter_m=row["od_m"],inner_diameter_m=row["id_m"])
+            buildup.update(controller_delay_s=delay,mean_preload_ramp_n_s=original_rate)
+            motion = _screw_free_approach(drive,command)
+            choice = _timed_grid_selection(fixed,drive,motion,True)
+            evidence = dict(od_m=row["od_m"],id_m=row["id_m"])
+            if delay == 0:
+                limit = choice["additional_controller_delay"]["chosen"]["maximum_additional_delay_s"]
+                for test_delay in (limit,math.nextafter(limit,math.inf)):
+                    buildup["controller_delay_s"] = test_delay
+                    verdict = _screw_free_approach(drive,command)["force_buildup"]["worst_case"]["passes"]
+                    if verdict != (test_delay == limit):
+                        raise ValueError("Controller delay boundary did not replay")
+                budgets.append(dict(**evidence,maximum_controller_delay_s=limit))
+                continue
+            rate = choice["minimum_nominal_ramp_rate"]["mechanically_preferred"]["minimum_nominal_ramp_n_s"]
+            current = motion["force_buildup"]["worst_case"]
+            corners.append(dict(**evidence,minimum_nominal_ramp_n_s=rate,
+                                original_rate_passes=current["passes"],original_rate_margin_s=current["time_margin_s"]))
+        if corners:
+            witness = max(corners,key=lambda row:row["minimum_nominal_ramp_n_s"])
+            required = witness["minimum_nominal_ramp_n_s"]
+            for row in corners:
+                shaft.update(outer_diameter_m=row["od_m"],inner_diameter_m=row["id_m"])
+                buildup["mean_preload_ramp_n_s"] = required
+                replay = _screw_free_approach(drive,command)["force_buildup"]["worst_case"]
+                row.update(replay_passes=replay["passes"],replay_margin_s=replay["time_margin_s"])
+            trials.append(dict(controller_delay_s=delay,minimum_common_nominal_ramp_n_s=required,
+                               original_rate_passes=all(c["original_rate_passes"] for c in corners),
+                               common_rate_passes=all(c["replay_passes"] for c in corners),corners=corners))
+    worst = min(budgets,key=lambda row:row["maximum_controller_delay_s"])
+    return dict(command_n=command,ready_deadline_s=buildup["ready_deadline_s"],original_delay_s=original_delay,
+                original_nominal_ramp_n_s=original_rate,shortfall_fraction=buildup["ramp_rate_shortfall_fraction"],
+                governing_corner=worst,remaining_delay_s=worst["maximum_controller_delay_s"]-original_delay,
+                delay_budgets=budgets,trials=trials)
+
+
 def bore_limits(data,outer_um=0):
     rows = []
     for case in study(data,shaft=True,bores=(11.5,11.6,11.7,11.8,11.9),tolerance_um=100,outer_um=outer_um):
@@ -160,7 +220,9 @@ def bore_limits(data,outer_um=0):
     return rows
 
 
-def study(data, *, redesign_timing=False, redesign=False, reserve=False, shortfall=False, supports=False, diameters=False, outer_um=0, tolerance=False, tolerance_um=0, bores=(0,8,11,12,14), bending=False, torsion=False, placement=False, capacity=False, acceleration=False, timed=False, speed=False, rotor=False, envelopes=False, rms=False, cycle=False, release=False, pickup=False, grasp=False, contacts=False, pads=False, pressure=False, preload_range=False, tracking=False, grid=False, jaw_limit=False, screw=False, approach=False, ready=False, select=False, uncertainty=False, dynamics=False, components=False, shaft=False):
+def study(data, *, delay_budget=False, redesign_timing=False, redesign=False, reserve=False, shortfall=False, supports=False, diameters=False, outer_um=0, tolerance=False, tolerance_um=0, bores=(0,8,11,12,14), bending=False, torsion=False, placement=False, capacity=False, acceleration=False, timed=False, speed=False, rotor=False, envelopes=False, rms=False, cycle=False, release=False, pickup=False, grasp=False, contacts=False, pads=False, pressure=False, preload_range=False, tracking=False, grid=False, jaw_limit=False, screw=False, approach=False, ready=False, select=False, uncertainty=False, dynamics=False, components=False, shaft=False):
+    if delay_budget:
+        return delay_budget_study(data)
     if redesign_timing:
         return redesign_timing_study(data)
     if redesign:
@@ -487,6 +549,7 @@ if __name__=="__main__":
     import argparse
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--delay-budget",action="store_true",help="Size transfer controller delay and force ramp at fixed command")
     mode.add_argument("--redesign-timing",action="store_true",help="Replay the original transfer command at redesigned shaft diameter corners")
     mode.add_argument("--redesign",action="store_true",help="Select the smallest structural OD on the transfer shaft design grid")
     mode.add_argument("--reserve",action="store_true",help="Size supports with an explicit displacement allowance")

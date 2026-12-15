@@ -4883,6 +4883,35 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Centering the fifth field
+
+We translated the 4.5 mm field relative to the sampled spots at
+292.5°. The four cardinal fields remained fixed. An independent
+bound on each world X and Z coordinate expands the square footprint
+of each spot by that bound on every side. This models uncertainty
+in the field boundary. The probe samples the same mesh locations
+and retains the original 441 registration shifts.
+
+| Fifth field roll | All 13 confirmed (µm per axis) | First counterexample (µm per axis) |
+| --- | ---: | ---: |
+| 45° | 204 | 205 |
+| 67.5° | 557 | 558 |
+| 67.5° ± 2° | 512 | 513 |
+| 67.5° ± 5° | 450 | 451 |
+
+We searched whole micrometres using the [field containment test](#field-clipping-at-the-fifth-direction).
+The lower bounds retain enough reliable spots throughout the drift
+box and roll interval. For the adjacent failing values we moved the
+entire field together. For example, at 62.5° roll, a (+451, +451) µm
+field displacement and (−50, −50) µm registration leave bushing-2-6
+with zero reliable visible outliers at the fifth angle. It needs one
+to preserve confirmation under the persistent fault and dropout model.
+
+Run `python -m scripts.check_fifth_field --drift` on the archived job
+400 meshes for the [bounds and counterexamples](workcell-web-400-fifth-drift.json).
+Adding `--step 2.5` reproduced the same results. These bounds apply to
+the fifth field alone. No physical camera drift was measured.
+
 ### Field clipping at the fifth direction
 
 Does the [14-visit schedule](#a-fifth-bushing-inspection-direction)

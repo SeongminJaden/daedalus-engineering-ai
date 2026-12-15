@@ -936,3 +936,27 @@ def test_fifth_field_widths_match_direct_corner_projection():
     assert report["control_sha256"]==hashlib.sha256((data/"workcell-web-400-diagonal.json").read_bytes()).hexdigest()
     assert [c["minimum_visible"] for c in report["cases"]]==[5,8,6,4]
     assert all(c["confirmation_side_um"]<4500 and c["protected"]==13 for c in report["cases"])
+
+
+def test_fifth_field_drift_bounds_and_common_shift_witnesses():
+    import json
+    from scripts.check_fifth_field import drift_bound,field_widths
+
+    # At zero roll a single site at x=2000 uses 50 registration and 40 half-spot.
+    hits = {"part":np.ones((441,1),dtype=bool)}
+    bound = drift_bound(np.array([[2000.,0.]]),0,0,hits,{"part":1})
+    assert (bound["last_confirmed_um"],bound["first_unconfirmed_um"])==(160,161)
+    assert bound["witnesses"]["part"]["reliable"]==0
+    points = np.array([[100.,-600.],[400.,900.]])
+    expanded = field_widths(points,67.5,5,450)
+    direct = np.maximum.reduce([field_widths(points-[x,z],67.5,5)
+                                for x in (-450,450) for z in (-450,450)])
+    np.testing.assert_allclose(expanded,direct)
+    data = REFERENCE.parent
+    result = json.loads((data/"workcell-web-400-fifth-drift.json").read_text())
+    assert [c["last_confirmed_um"] for c in result["cases"]]==[204,557,512,450]
+    for case in result["cases"]:
+        assert set(case["witnesses"])==set(case["unconfirmed"])
+        for w in case["witnesses"].values():
+            assert max(map(abs,w["field_shift_um"]))==case["last_confirmed_um"]+1
+            assert w["reliable"]<w["required"]

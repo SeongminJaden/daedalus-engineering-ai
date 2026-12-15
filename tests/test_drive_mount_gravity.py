@@ -2766,3 +2766,21 @@ def test_transfer_redesign_timing_uses_fixed_command_and_governing_inertia():
         assert worst["inertia_margin_kg_m2"] > 0
     assert not out["baseline"]["combined_pass"] and out["redesign"]["combined_pass"]
     assert out["redesign"]["worst_ready_corner"]["bounded_ready_margin_s"] == pytest.approx(6.36295117e-6)
+
+
+def test_transfer_delay_budget_and_ramp_replay():
+    import json
+    from pathlib import Path
+    from scripts.check_transfer_holding import delay_budget_study
+
+    data = Path(__file__).resolve().parents[1]/"docs/physical_ai"
+    result = delay_budget_study(data)
+    assert result == json.loads((data/"offset-grip-transfer-delay.json").read_text())
+    corner = result["governing_corner"]
+    assert (corner["od_m"],corner["id_m"]) == (.018032,.0116)
+    assert result["remaining_delay_s"] == pytest.approx(6.362951168e-6)
+    assert [t["original_rate_passes"] for t in result["trials"]] == [True,False,False,False]
+    for trial in result["trials"]:
+        expected = 285 / (.99*(1.354-1.0141148491700442-.05-trial["controller_delay_s"]))
+        assert trial["minimum_common_nominal_ramp_n_s"] == pytest.approx(expected,rel=1e-12)
+        assert len(trial["corners"]) == 4 and all(c["replay_passes"] for c in trial["corners"])

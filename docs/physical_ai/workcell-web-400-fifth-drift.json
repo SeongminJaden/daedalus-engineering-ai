@@ -1,0 +1,146 @@
+{
+  "control_sha256": "7d8cd463731f2d7ccfc451f9afe947e39ad2958d6ede85adaabe66fa87300bbb",
+  "step_um": 5,
+  "side_um": 4500,
+  "angle_deg": 292.5,
+  "cases": [
+    {
+      "roll_deg": 45,
+      "radius_deg": 0,
+      "last_confirmed_um": 204,
+      "first_unconfirmed_um": 205,
+      "unconfirmed": [
+        "bushing-2-6"
+      ],
+      "witnesses": {
+        "bushing-2-6": {
+          "roll_deg": 45,
+          "field_shift_um": [
+            205,
+            205
+          ],
+          "registration_um": [
+            -50,
+            -50
+          ],
+          "reliable": 0,
+          "required": 1
+        }
+      }
+    },
+    {
+      "roll_deg": 67.5,
+      "radius_deg": 0,
+      "last_confirmed_um": 557,
+      "first_unconfirmed_um": 558,
+      "unconfirmed": [
+        "bushing-1-6",
+        "bushing-2-6"
+      ],
+      "witnesses": {
+        "bushing-1-6": {
+          "roll_deg": 67.5,
+          "field_shift_um": [
+            -558,
+            -558
+          ],
+          "registration_um": [
+            50,
+            50
+          ],
+          "reliable": 0,
+          "required": 1
+        },
+        "bushing-2-6": {
+          "roll_deg": 67.5,
+          "field_shift_um": [
+            558,
+            558
+          ],
+          "registration_um": [
+            -50,
+            -50
+          ],
+          "reliable": 0,
+          "required": 1
+        }
+      }
+    },
+    {
+      "roll_deg": 67.5,
+      "radius_deg": 2,
+      "last_confirmed_um": 512,
+      "first_unconfirmed_um": 513,
+      "unconfirmed": [
+        "bushing-1-6",
+        "bushing-2-6"
+      ],
+      "witnesses": {
+        "bushing-1-6": {
+          "roll_deg": 65.5,
+          "field_shift_um": [
+            -513,
+            -513
+          ],
+          "registration_um": [
+            50,
+            50
+          ],
+          "reliable": 0,
+          "required": 1
+        },
+        "bushing-2-6": {
+          "roll_deg": 65.5,
+          "field_shift_um": [
+            513,
+            513
+          ],
+          "registration_um": [
+            -50,
+            -50
+          ],
+          "reliable": 0,
+          "required": 1
+        }
+      }
+    },
+    {
+      "roll_deg": 67.5,
+      "radius_deg": 5,
+      "last_confirmed_um": 450,
+      "first_unconfirmed_um": 451,
+      "unconfirmed": [
+        "bushing-1-6",
+        "bushing-2-6"
+      ],
+      "witnesses": {
+        "bushing-1-6": {
+          "roll_deg": 62.5,
+          "field_shift_um": [
+            -451,
+            -451
+          ],
+          "registration_um": [
+            50,
+            50
+          ],
+          "reliable": 0,
+          "required": 1
+        },
+        "bushing-2-6": {
+          "roll_deg": 62.5,
+          "field_shift_um": [
+            451,
+            451
+          ],
+          "registration_um": [
+            -50,
+            -50
+          ],
+          "reliable": 0,
+          "required": 1
+        }
+      }
+    }
+  ]
+}

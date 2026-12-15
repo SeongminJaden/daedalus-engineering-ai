@@ -11,11 +11,15 @@ from scripts.check_bushing_transfer import mirrored_offsets, read_spots, window_
 from scripts.check_probe_order import protected_by_votes
 
 
-def field_widths(points,roll,radius):
+def field_widths(points,roll,radius,drift=0):
     """Minimum square sides containing each world-aligned spot over a roll interval."""
     shifts = np.arange(-50,51,5)
     centers = points + np.array([(x,z) for x in shifts for z in shifts])[:,None,:]
-    corners = centers[:,:,None,:]+np.array([[-40,-40],[-40,40],[40,-40],[40,40]])
+    # A world-axis drift box expands the spot by its half-width on each side.
+    corners = centers[:,:,None,:]+(40+drift)*np.array([[-1,-1],[-1,1],[1,-1],[1,1]])
+    if radius==0 and roll%90==0:
+        # Preserve exact contact at the field edge for axis-aligned boxes.
+        return 2*np.abs(corners).max(axis=(2,3))
     x,z = corners.transpose(3,0,1,2)
     # The square repeats every quarter turn. Find the nearest field axis
     # and subtract the rotation available to bring it toward this corner.
@@ -23,7 +27,41 @@ def field_widths(points,roll,radius):
     return 2*(np.hypot(x,z)*np.cos(np.maximum(0,gap-np.deg2rad(radius)))).max(axis=2)
 
 
-def study(root,step=5):
+def drift_bound(relative,roll,radius,outliers,required):
+    """Find adjacent whole-micrometre budgets for a common subset of visible sites."""
+    def missing(drift):
+        visible = field_widths(relative,roll,radius,drift)<=4500
+        return [name for name,hits in outliers.items()
+                if (hits & visible).sum(axis=1).min()<required[name]]
+
+    low,high = 0,2251
+    if missing(low) or not missing(high):
+        raise ValueError("Expected a passing control and a failing oversized drift")
+    while high-low>1:
+        mid = (low+high)//2
+        if missing(mid):
+            high = mid
+        else:
+            low = mid
+    # One field displacement affects all sites together. Seek a single
+    # feasible clipping pattern before calling a lost guarantee a failure.
+    lost = missing(high)
+    witnesses = {}
+    for theta in sorted({roll-radius,roll,roll+radius}):
+        for dx,dz in ((-high,-high),(-high,high),(high,-high),(high,high)):
+            visible = field_widths(relative-[dx,dz],theta,0)<=4500
+            for name in lost:
+                retained = (outliers[name] & visible).sum(axis=1)
+                i = int(retained.argmin())
+                if retained[i]<required[name] and name not in witnesses:
+                    witnesses[name] = dict(roll_deg=theta,field_shift_um=[dx,dz],
+                        registration_um=[5*(i//21)-50,5*(i%21)-50],
+                        reliable=int(retained[i]),required=required[name])
+    return dict(roll_deg=roll,radius_deg=radius,last_confirmed_um=low,
+                first_unconfirmed_um=high,unconfirmed=lost,witnesses=witnesses)
+
+
+def study(root,step=5,drift=False):
     data = Path("docs/physical_ai")
     raw = (data/"workcell-web-400-diagonal.json").read_bytes()
     prior = json.loads(raw)
@@ -60,14 +98,20 @@ def study(root,step=5):
             raise ValueError("Unclipped control changed")
         outliers[name] = hits
 
+    required = {}
+    for name in outliers:
+        fixed = [n*v for n,v in zip(plan["counts"][:-1],cardinal[name],strict=True)]
+        required[name] = next(k for k in range(9) if protected_by_votes(fixed+[plan["counts"][-1]*k],2))
     cases = []
     for roll,radius in ((45,0),(67.5,0),(67.5,2),(67.5,5)):
+        if drift:
+            cases.append(drift_bound(relative,roll,radius,outliers,required))
+            continue
         widths = field_widths(relative,roll,radius)
         visible = widths<=4500
         needed = {}
         for name,hits in outliers.items():
-            fixed = [n*v for n,v in zip(plan["counts"][:-1],cardinal[name],strict=True)]
-            k = next(k for k in range(9) if protected_by_votes(fixed+[plan["counts"][-1]*k],2))
+            k = required[name]
             # For every shift retain the k easiest reliable spots to fit.
             needed[name] = float(np.sort(np.where(hits,widths,np.inf),axis=1)[:,k-1].max()) if k else 0.
         threshold = max(needed.values())
@@ -85,4 +129,5 @@ def study(root,step=5):
 if __name__=="__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--step",type=float,choices=(2.5,5),default=5)
-    print(json.dumps(study(Path("artifacts/beta/complex-workcell-001"),parser.parse_args().step),indent=2))
+    parser.add_argument("--drift",action="store_true",help="Bound fifth field centering error per world axis")
+    print(json.dumps(study(Path("artifacts/beta/complex-workcell-001"),**vars(parser.parse_args())),indent=2))
