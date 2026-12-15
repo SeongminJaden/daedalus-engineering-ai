@@ -4883,6 +4883,39 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Five stops with twenty exposures
+
+Adding the 303.75° candidate to the six-stop catalog lets the
+inspection omit both 292.5°/−250 µm and 90°/+1000 µm. Four visits
+at each of five remaining stops retain all eleven decoded targets
+under 10 µm independent spot errors at a physical standoff of 930 µm.
+
+| Direction | Tangential offset (µm) | Exposures |
+| --- | ---: | ---: |
+| 0° | −1000 | 4 |
+| 90° | −750 | 4 |
+| 180° | −750 | 4 |
+| 270° | +250 | 4 |
+| 303.75° | +1000 | 4 |
+
+We enumerated 2,415 twenty-exposure allocations with zero to four
+visits per stop. A fifth repeat cannot improve the four-reading test.
+Moving surplus visits to stops below four therefore preserves coverage.
+Twelve allocations attain the maximum error boundary. We selected a
+solution with the fewest active stops. All eleven retain four or more
+readings after removing the strongest two directions for errors strictly
+below 13.457714 µm (rounded). At the boundary bushing-3-6 loses
+confirmation and no allocation retains more than ten targets.
+
+Grouping 292.5° and 303.75° under a common fault gives the same best
+limit. The selected plan uses only one of those directions. The new
+view uses isolated mesh readings on all eleven parts. The source
+passes the 175 µm control. Scene occlusion, travel time and clearance
+on the new route remain unverified.
+
+Run `python -m scripts.check_sixth_schedule` for the [per-target
+rank minima and both fault models](workcell-web-400-sixth-schedule.json).
+
 ### Screening a sixth inspection direction
 
 We searched for one new direction with a reliable reading on both

@@ -890,3 +890,21 @@ def test_extra_margin_design_compares_all_mounts_and_replays_boundaries():
     assert missing["additional_margin_sizing"]["maximum_extra_margin_mm"] is None
     fail = report(9.25)[0]["additional_margin_sizing"]
     assert not fail["feasible"] and fail["base_shortfall_mm"]==.25
+
+
+def test_shop_angular_margin_qualifies_both_interfaces_at_service_feasible_mount():
+    path = Path(__file__).resolve().parents[1]/"docs/physical_ai/transfer-shaft-collision.urdf"
+    spec = dict(mating_axis_pivot_x_mm=100,pocket_x_mm=(-1,201),housing_axis_tilt_deg=0,pin_axis_tilt_deg=0,
+                mating_pivot_window_mm=(90,110),size_mating_pivot_interval=True,pivot_grid_step_mm=100,
+                pivot_keepouts_mm=[(105,109)],pivot_shop_tolerances_mm=[1,2],pivot_channel_shop_tolerances_mm=[1,2])
+    def run(**params):
+        return drawing.check_collision_fit(path,20,13,.08,**spec,**params)["mating_axis_tilt"]["pivot_design"]["placement"]["joint_shop_tolerance_comparison"]
+    baseline = run()
+    row = next(r for r in baseline["candidates"] if r["shop_tolerance_mm"]==1 and r["available_count"])
+    boundary = row["angular_alignment"]["minimum_headroom_deg"]
+    qualified = run(shop_angular_headroom_deg=boundary,shop_additional_service_margin_mm=1)
+    assert [(r["shop_tolerance_mm"],r["common_channel_tolerance_mm"]) for r in qualified["with_angular_headroom"]["frontier"]]==[(1,2)]
+    assert qualified["with_additional_margin"]["with_angular_headroom"]["frontier"]
+    assert not run(shop_angular_headroom_deg=math.nextafter(boundary,math.inf))["with_angular_headroom"]["frontier"]
+    with pytest.raises(ValueError):
+        run(shop_angular_headroom_deg=-1)

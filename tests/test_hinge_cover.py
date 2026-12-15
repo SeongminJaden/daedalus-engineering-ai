@@ -2527,3 +2527,41 @@ def test_new_direction_screen_never_improves_on_its_level_control():
     assert len(eligible)==63 and (floors>235).sum()==54
     assert report["eligible"][floors.argmax()]==[303.75,1000]
     assert 341.674<floors.max()<341.675
+
+
+def test_sixth_direction_schedule_replays_every_pair_of_lost_directions():
+    import hashlib
+    import json
+    from itertools import combinations
+
+    data = REFERENCE.parent
+    r = json.loads((data/"workcell-web-400-sixth-schedule.json").read_text())
+    inputs = {}
+    for key,digest in r["inputs"].items():
+        raw = (data/f"workcell-web-400-{key}.json").read_bytes()
+        assert hashlib.sha256(raw).hexdigest()==digest
+        inputs[key] = json.loads(raw)
+    assert [a for a,x in r["stops"]]==[90,90,180,270,292.5,0,303.75]
+    assert all(max(v)<175 for v in r["rank_floors_um"]["workcell.glb"].values())
+    refs = inputs["remaining-occlusion"]["views"]+[inputs["relocated-occlusion"]]
+    plans = np.indices((5,)*7).reshape(7,-1).T
+    plans = plans[plans.sum(axis=1)==20]
+    for mode in ("separate","pooled"):
+        case = r[mode]
+        assert len(plans)==case["plans"]==2415
+        limit = 225+case["exclusive_error_um"]
+        for gate,key in ((np.nextafter(limit,-np.inf),None),(limit,"best_at_limit"),(235,"best_at_10_um")):
+            covered = np.zeros(len(plans),int)
+            for name,last in r["rank_floors_um"]["decoded.glb"].items():
+                ranks = [ref["results"]["decoded.glb"][name]["floor_um"] for ref in refs]+[last]
+                hits = plans*[sum(x>gate for x in row) for row in ranks]
+                groups = [hits[:,0]+hits[:,1],*hits[:,2:].T]
+                if mode=="pooled":
+                    groups[3] += groups.pop()
+                worst = np.minimum.reduce([sum(group) for group in combinations(groups,len(groups)-2)])
+                covered += worst>=4
+            if key:
+                assert covered.max()==case[key]
+            else:
+                assert (covered==11).sum()==case["optimal_count"]
+                assert covered[(plans==case["counts"]).all(axis=1)].item()==11

@@ -14538,3 +14538,17 @@ evaluate 303.75°/+1000 µm across all eleven targets at a fixed
 twenty-exposure budget. WEB guide reviewed. Sign-in prevents
 refreshing the last observed 13 pending reports and 43 credits.
 No upload, report or credit use.
+
+### Joint angular requirement and five-stop candidate
+
+2026-12-16 KST. Requiring 0.0001° extra headroom at both interfaces
+leaves ±1.25/±0.40 mm bracket/channel tolerances on the static
+frontier at a 3.001 mm service gap. At 3.076 mm the corresponding
+pair is ±1.25/±0.25 mm. Both select X = 92 mm.
+
+The [job 400 five-stop study](pai-2-compression.md#five-stops-with-twenty-exposures)
+retains all eleven targets under 10 µm independent error with twenty
+exposures. Next, check the new 303.75° stop for full-scene occlusion
+and replan the closed route before using these timings. WEB guide
+checked. Sign-in prevents refreshing the last observed 13 pending
+reports and 43 credits. No upload, report or credit use.

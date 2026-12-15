@@ -549,15 +549,17 @@ def _swept_channels(channels,tolerances):
     return swept
 
 
-def _shop_tolerance_pairs(shop_options,channel_options,channels,place,window,overhangs,required,alignment,size_margin=False):
+def _shop_tolerance_pairs(shop_options,channel_options,channels,place,window,overhangs,required,alignment,size_margin=False,angular_headroom=None):
     from fractions import Fraction
 
     candidates,frontier = [],[]
     best_shop = -1
+    angular_frontier = []
+    previous_angular_shop = -1
     for channel in sorted(set(channel_options),reverse=True):
         channel_errors = [channel]*len(channels)
         swept = _swept_channels(channels,channel_errors)
-        best = None
+        best = angular_best = None
         for shop in sorted(set(shop_options)):
             replay = place(shop,lambda length: None,service_sizing=size_margin,channels=swept,clearance=required)
             grid = replay["grid"]
@@ -591,12 +593,27 @@ def _shop_tolerance_pairs(shop_options,channel_options,channels,place,window,ove
                 row["angular_alignment"] = alignment(coordinate,shop)
                 row["service_gap_verification"] = _shop_gap_verification(coordinate,
                     shop,window,overhangs,swept,required,channel_errors)
+                if angular_headroom is not None:
+                    # The selected grid point minimizes worst lever among all service-feasible
+                    # positions. Both angular limits decrease monotonically with that lever.
+                    margins = row["angular_alignment"]["interfaces"]
+                    row["meets_angular_headroom"] = all(
+                        Fraction(v["maximum_supported_deg"])-Fraction(v["required_deg"])>=Fraction(angular_headroom)
+                        for v in margins.values())
+                    if row["meets_angular_headroom"]:
+                        angular_best = row
                 best = row
         # At smaller channel allowance, a row must improve on all previous shop allowances.
         if best is not None and best["shop_tolerance_mm"]>best_shop:
             frontier.append(best)
             best_shop = best["shop_tolerance_mm"]
-    return dict(candidates=candidates,frontier=frontier)
+        if angular_best is not None and angular_best["shop_tolerance_mm"]>previous_angular_shop:
+            angular_frontier.append(angular_best)
+            previous_angular_shop = angular_best["shop_tolerance_mm"]
+    result = dict(candidates=candidates,frontier=frontier)
+    if angular_headroom is not None:
+        result["with_angular_headroom"] = dict(required_additional_deg=angular_headroom,frontier=angular_frontier)
+    return result
 
 
 def _shop_channel_sizing(x,tolerance,window,overhangs,channels,required):
@@ -779,7 +796,8 @@ def check_collision_fit(path, housing_bore_mm, pin_diameter_mm, radial_clearance
                         pivot_location_tolerance_mm=None, pivot_grid_step_mm=None, pivot_grid_origin_mm=None, pivot_keepouts_mm=None, pivot_keepout_tolerances_mm=None,
                         pivot_bracket_overhangs_mm=None, pivot_overhang_oversize_mm=None, pivot_service_clearance_mm=None, size_pivot_service_clearance=False,
                         size_pivot_location_tolerance=False, pivot_shop_tolerances_mm=None, size_shop_keepout_tolerances=False,
-                        pivot_channel_shop_tolerances_mm=None, shop_additional_service_margin_mm=None, size_shop_additional_margin=False):
+                        pivot_channel_shop_tolerances_mm=None, shop_additional_service_margin_mm=None, size_shop_additional_margin=False,
+                        shop_angular_headroom_deg=None):
     """Check coaxial cylindrical counterparts against the emitted axial box compound."""
     from xml.etree import ElementTree as ET
 
@@ -798,6 +816,10 @@ def check_collision_fit(path, housing_bore_mm, pin_diameter_mm, radial_clearance
         raise ValueError("Specify two ordered finite pivot mounting window coordinates")
     if size_mating_pivot_interval and (not has_window or any(v is None for v in angles)):
         raise ValueError("Pivot interval sizing requires a mounting window and both required tilt magnitudes")
+    if shop_angular_headroom_deg is not None and (pivot_channel_shop_tolerances_mm is None or
+            type(shop_angular_headroom_deg) not in (int,float) or not math.isfinite(shop_angular_headroom_deg) or
+            shop_angular_headroom_deg<0):
+        raise ValueError("Specify finite nonnegative angular headroom with a joint shop tolerance comparison")
     if size_shop_additional_margin and pivot_channel_shop_tolerances_mm is None:
         raise ValueError("Additional margin sizing requires a joint tolerance comparison")
     if shop_additional_service_margin_mm is not None and (
@@ -1112,7 +1134,7 @@ def check_collision_fit(path, housing_bore_mm, pin_diameter_mm, radial_clearance
                                     return alignment_at_lever(reach(x)+Fraction(str(shop)))
                                 placed["joint_shop_tolerance_comparison"] = _shop_tolerance_pairs(
                                     pivot_shop_tolerances_mm,pivot_channel_shop_tolerances_mm,pivot_keepouts_mm,place,
-                                    mating_pivot_window_mm,actual_overhangs,pivot_service_clearance_mm,alignment,size_shop_additional_margin)
+                                    mating_pivot_window_mm,actual_overhangs,pivot_service_clearance_mm,alignment,size_shop_additional_margin,shop_angular_headroom_deg)
                                 if shop_additional_service_margin_mm is not None:
                                     base = Fraction(str(pivot_service_clearance_mm or 0))
                                     extra = Fraction(str(shop_additional_service_margin_mm))
@@ -1121,7 +1143,7 @@ def check_collision_fit(path, housing_bore_mm, pin_diameter_mm, radial_clearance
                                     if target>Fraction(sys.float_info.max):
                                         raise ValueError("Combined shop service clearance exceeds the representable range")
                                     comparison = _shop_tolerance_pairs(pivot_shop_tolerances_mm,pivot_channel_shop_tolerances_mm,
-                                        pivot_keepouts_mm,place,mating_pivot_window_mm,actual_overhangs,target,alignment)
+                                        pivot_keepouts_mm,place,mating_pivot_window_mm,actual_overhangs,target,alignment,angular_headroom=shop_angular_headroom_deg)
                                     comparison.update(base_service_clearance_mm=float(base),
                                         additional_margin_mm=float(extra),total_required_clearance_mm=float(target))
                                     placed["joint_shop_tolerance_comparison"]["with_additional_margin"] = comparison
@@ -1278,8 +1300,9 @@ if __name__ == "__main__":
     parser.add_argument("--pivot-channel-shop-tolerances-mm",nargs="+",type=float,help="Compare each common channel half-width with every shop mounting tolerance")
     parser.add_argument("--shop-additional-service-margin-mm",type=float,help="Re-evaluate all offered tolerance pairs at an additional service margin")
     parser.add_argument("--size-shop-additional-margin",action="store_true",help="Find the maximum additional service clearance over all mounts for each offered tolerance pair")
+    parser.add_argument("--shop-angular-headroom-deg",type=float,help="Require additional tilt capacity at each mating interface on service-qualified mounts")
     args = parser.parse_args()
-    if (args.size_shop_additional_margin or args.shop_additional_service_margin_mm is not None or args.pivot_channel_shop_tolerances_mm is not None or args.size_shop_keepout_tolerances or args.pivot_shop_tolerances_mm is not None or args.size_pivot_location_tolerance or args.size_pivot_service_clearance or any(v is not None for v in (args.pivot_location_tolerance_mm,args.pivot_grid_step_mm,args.pivot_grid_origin_mm,args.pivot_keepout_tolerances_mm,args.pivot_keepouts_mm,args.pivot_bracket_overhangs_mm,args.pivot_service_clearance_mm,args.pivot_overhang_oversize_mm)) or args.size_mating_pivot_interval or args.mating_pivot_window_mm is not None or args.size_mating_axis_tilts or any(v is not None for v in (args.housing_axis_tilt_deg,args.pin_axis_tilt_deg,args.mating_axis_pivot_x_mm))) and not args.check_collision_fit:
+    if (args.shop_angular_headroom_deg is not None or args.size_shop_additional_margin or args.shop_additional_service_margin_mm is not None or args.pivot_channel_shop_tolerances_mm is not None or args.size_shop_keepout_tolerances or args.pivot_shop_tolerances_mm is not None or args.size_pivot_location_tolerance or args.size_pivot_service_clearance or any(v is not None for v in (args.pivot_location_tolerance_mm,args.pivot_grid_step_mm,args.pivot_grid_origin_mm,args.pivot_keepout_tolerances_mm,args.pivot_keepouts_mm,args.pivot_bracket_overhangs_mm,args.pivot_service_clearance_mm,args.pivot_overhang_oversize_mm)) or args.size_mating_pivot_interval or args.mating_pivot_window_mm is not None or args.size_mating_axis_tilts or any(v is not None for v in (args.housing_axis_tilt_deg,args.pin_axis_tilt_deg,args.mating_axis_pivot_x_mm))) and not args.check_collision_fit:
         parser.error("Mating-axis tilt requires --check-collision-fit")
     if (args.housing_axis_offset_mm is not None or args.pin_axis_offset_mm is not None) and not args.check_collision_fit:
         parser.error("Mating-axis offsets require --check-collision-fit")
@@ -1336,7 +1359,8 @@ if __name__ == "__main__":
                                              pivot_shop_tolerances_mm=args.pivot_shop_tolerances_mm,size_shop_keepout_tolerances=args.size_shop_keepout_tolerances,
                                              pivot_channel_shop_tolerances_mm=args.pivot_channel_shop_tolerances_mm,
                                              shop_additional_service_margin_mm=args.shop_additional_service_margin_mm,
-                                             size_shop_additional_margin=args.size_shop_additional_margin),indent=2,allow_nan=False))
+                                             size_shop_additional_margin=args.size_shop_additional_margin,
+                                             shop_angular_headroom_deg=args.shop_angular_headroom_deg),indent=2,allow_nan=False))
     elif args.collision_urdf:
         export_collision_urdf(root/"docs/physical_ai",args.collision_urdf,max_error_um=args.max_diametral_error_um,
                               manufacturing_envelope=args.manufacturing_envelope,center_offset_um=args.center_offset_um or 0.,
