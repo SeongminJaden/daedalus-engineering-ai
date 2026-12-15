@@ -4883,6 +4883,36 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Partial occlusion of depth spots
+
+We placed a vertical opaque strip at X = 1075 µm relative to the
+wider probe center. The strip translates with the probe. Each 80 µm
+square spot averages only exposed area and returns a reading when
+at least half remains visible. The model discards the masked part
+without a foreground depth return. The ±25 µm depth bound applies
+after averaging.
+
+| Strip width | Visible fraction at X = 850 and 1300 µm | Source shifts guaranteed to pass | Pairs retaining the discrepancy |
+| ---: | ---: | ---: | ---: |
+| 0 µm | 100% | 441 | 194,481 |
+| 370 µm | 100% | 441 | 194,481 |
+| 390 µm | 87.5% | 438 | 193,158 |
+| 410 µm | 75% | 427 | 188,307 |
+| 430 µm | 62.5% | 408 | 179,928 |
+| 450 µm | 50% | 387 | 170,667 |
+| 470 µm | 37.5% | 441 | 0 |
+
+At 450 µm, clipping changes the sampled surface and can move the
+source outside its acceptance band. At 470 µm the two partly exposed
+spots fall below the return threshold. Every remaining source shift
+passes, but the export no longer guarantees a detectable difference.
+Counts agree at 5 and 2.5 µm integration spacing. The table assumes
+no further missing returns.
+
+Run `python -m scripts.check_hinge_scan --partial` for the
+[visible fractions and paired counts](hinge-web-413-partial.json).
+These synthetic masks do not characterize a physical sensor.
+
 ### Finite depth sampling area
 
 We replaced each point in the wider nine-ray layout with a square

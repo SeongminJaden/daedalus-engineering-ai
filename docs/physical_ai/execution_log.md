@@ -12642,3 +12642,36 @@ found a loss of two-return redundancy at 120 µm. Preserve the point and
 finite-area controls for a revised export. The guide and queue were
 reviewed. All 13 reports remained New without replies. No new upload
 or report. Balance 43 credits.
+
+### Braking demand on the six second transfer
+
+2026-12-15. We [checked motor curves](../../core/assembly/README.md#check-operating-torque-against-the-motor-curve-at-each-timed-sample)
+at 161 samples for the fixed-center 20.61 kg transfer. The synthetic
+catalog provides running curves and 90% running efficiency. We assumed
+the same efficiency during backdrive. Five motors encounter negative
+shaft power without a catalog braking curve. The elbow has coverage
+at every sample. All six constant peak torque checks pass.
+
+| Axis | Time of largest sampled braking demand (s) | Signed speed (rad/s) | Signed motor torque (N·m) |
+| --- | ---: | ---: | ---: |
+| Base yaw | 5.100 | 1.824 | −0.03989 |
+| Shoulder | 4.200 | −20.674 | 2.12276 |
+| Wrist roll | 3.550 | 4.225 | −0.21780 |
+| Wrist pitch | 1.250 | −6.592 | 0.29499 |
+| Tool roll | 1.925 | 0.088 | −0.19082 |
+
+These are required operating points. The `peak_braking_demand` field
+retains the largest absolute braking torque even without a matching
+rating. Assuming equal driving and braking curves makes all six
+curve checks pass. Actual braking limits and thermal duty remain
+unknown. The results do not establish a safe cycle time.
+
+Run `python -m scripts.check_transfer_holding --envelopes` for the
+[three schedules and both braking assumptions](offset-grip-transfer-envelopes.json).
+The blocked-output payload calculation remains separate.
+
+WEB jobs 413 and 400 [partial masks](pai-2-compression.md#partial-occlusion-of-depth-spots)
+showed why losing part of a spot can affect even the reference mesh.
+Retain the 450 µm case for a revised export. The guide and queue were
+checked. All 13 reports remained New without replies. No new upload
+or report. Balance 43 credits.

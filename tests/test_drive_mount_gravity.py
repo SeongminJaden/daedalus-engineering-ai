@@ -1794,3 +1794,45 @@ def test_path_rotor_shaft_demand_excludes_rotor_from_gearbox_and_preserves_capac
         with pytest.raises(ValueError): assess(value)
     with pytest.raises(ValueError):
         run(dict(waypoints=["a","b"],intervals_per_segment=4,motor_rotor_inertia_kg_m2={j:0.}))
+
+
+def test_timed_curve_transfer_uses_output_power_and_curve_uses_net_motor_power():
+    from projects.manipulator.drive_mount_gravity import _timed_curve_point
+    curve = [(0,2.),(10,1.)]
+    settings = (curve,[(0,.5),(10,.3)],(.8,.6,.5))
+    # A backdriven output decelerating in the negative direction can drive the motor.
+    r = _timed_curve_point(settings,10.,-2.,-1.,5.,.2)
+    assert r["transfer_mode"]=="backdriving" and r["motor_power_mode"]=="driving"
+    assert r["load_at_motor_nm"]==pytest.approx(1.2) and r["motor_nm"]==pytest.approx(-.8)
+    assert r["passes"] and r["available_nm"]==1.5
+    r = _timed_curve_point(settings,10.,0.,-1.,5.,.2)
+    assert r["rating_curve"]=="braking" and not r["passes"] and r["available_nm"]==pytest.approx(.4)
+    r = _timed_curve_point(settings,10.,0.,0.,5.,.2)
+    assert r["rating_curve"]=="primary" and r["motor_nm"]==4. and r["transfer_mode"]=="holding"
+    assert _timed_curve_point((curve,None,(1,1,1)),10.,0.,-1.,5.,0.)["passes"] is None
+    assert _timed_curve_point(([(2,1),(10,1)],None,(1,1,1)),10.,0.,0.,5.,0.)["status"]=="outside_speed_range"
+    assert _timed_curve_point(settings,10.,0.,3.,5.,0.)["status"]=="outside_speed_range"
+
+
+def test_timed_curve_preserves_worst_covered_and_independent_peak():
+    rows,masses,names = study_inputs()
+    for row in rows:
+        row.update(ratio=10.,blocked_output_transfer_factor=.9,running_transfer_efficiency=.9,
+                   motor_torque_rating_nm=100.,output_torque_rating_nm=1000.)
+    axis = names[0]
+    p = dict(waypoints=["a","b"],intervals_per_segment=4,segment_durations_s=[1],
+             motor_rotor_inertia_kg_m2={axis:.01},motor_running_envelopes={axis:dict(motor_running_curve=[[0,2],[20,2]])})
+    load = dict(tool_mass_kg=0.,tool_com_m=[0]*3,payload_kg=0.,payload_com_m=[0]*3,static_holding_path=p)
+    def run():
+        return drive_mount_gravity(rows,masses,{"a":[0]*6,"b":[1,0,0,0,0,0]},static_loads=load)["static_holding"]["static_holding_path"]["rotor_torque"]["running_envelopes"]
+    result = run()
+    assert result["curve_passes"] is None and result["motor_peak_passes"]
+    axis_result = result["by_joint"][axis]
+    assert axis_result["peak_braking_demand"]["time_s"]==.75
+    assert axis_result["peak_braking_demand"]["motor_nm"]==pytest.approx(-.5625)
+    assert axis_result["curve"]["status"]=="missing_curve" and axis_result["curve"]["time_s"]==.75
+    assert axis_result["worst_covered"]["time_s"]==.25 and not axis_result["all_samples_covered"]
+    p["motor_running_envelopes"][axis]["motor_braking_curve"]=[[0,2],[20,2]]
+    assert run()["curve_passes"]
+    p["motor_running_envelopes"][axis]["running_transfer_efficiency"]=0.
+    with pytest.raises(ValueError): run()

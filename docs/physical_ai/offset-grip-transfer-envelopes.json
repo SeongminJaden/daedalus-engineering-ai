@@ -1,0 +1,5042 @@
+[
+  {
+    "inputs": {
+      "waypoints": [
+        "folded",
+        "primary",
+        "tilted"
+      ],
+      "intervals_per_segment": 80,
+      "segment_durations_s": [
+        1,
+        4
+      ],
+      "motor_rotor_inertia_kg_m2": {
+        "j1_base_yaw": 5e-05,
+        "j2_shoulder": 0.0005,
+        "j3_elbow": 0.0005,
+        "j4_wrist_roll": 5e-05,
+        "j5_wrist_pitch": 0.0001,
+        "j6_tool_roll": 5e-05
+      },
+      "motor_running_envelopes": {
+        "j1_base_yaw": {
+          "motor_running_curve": [
+            [
+              0,
+              0.1
+            ],
+            [
+              60,
+              0.08
+            ]
+          ],
+          "running_transfer_efficiency": 0.9
+        },
+        "j2_shoulder": {
+          "motor_running_curve": [
+            [
+              0,
+              4.5
+            ],
+            [
+              50,
+              4.2
+            ],
+            [
+              60,
+              3.6
+            ]
+          ],
+          "running_transfer_efficiency": 0.9
+        },
+        "j3_elbow": {
+          "motor_running_curve": [
+            [
+              0,
+              3.2
+            ],
+            [
+              110,
+              2.56
+            ]
+          ],
+          "running_transfer_efficiency": 0.9
+        },
+        "j4_wrist_roll": {
+          "motor_running_curve": [
+            [
+              0,
+              0.65
+            ],
+            [
+              80,
+              0.52
+            ]
+          ],
+          "running_transfer_efficiency": 0.9
+        },
+        "j5_wrist_pitch": {
+          "motor_running_curve": [
+            [
+              0,
+              1.7
+            ],
+            [
+              90,
+              1.36
+            ]
+          ],
+          "running_transfer_efficiency": 0.9
+        },
+        "j6_tool_roll": {
+          "motor_running_curve": [
+            [
+              0,
+              0.7
+            ],
+            [
+              80,
+              0.56
+            ]
+          ],
+          "running_transfer_efficiency": 0.9
+        }
+      }
+    },
+    "payload_kg": 20.61,
+    "center_m": [
+      -0.1045,
+      0.03555,
+      -0.00059
+    ],
+    "braking_assumption": "unspecified",
+    "by_joint": {
+      "j1_base_yaw": {
+        "curve": {
+          "acceleration_rad_s2": -0.027966796874999984,
+          "output_nm": -0.02333290200114903,
+          "load_at_motor_nm": -0.0010499805900517066,
+          "rotor_nm": -2.7966796874999983e-05,
+          "motor_nm": -0.0010779473869267065,
+          "transfer_mode": "backdriving",
+          "status": "missing_curve",
+          "passes": null,
+          "available_nm": null,
+          "spare_nm": null,
+          "motor_power_mode": "braking",
+          "signed_shaft_power_w": -0.0039969546965730775,
+          "shaft_speed_rad_s": 3.7079311523437504,
+          "rating_curve": "braking",
+          "time_s": 3.15,
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 0.5375,
+          "joint_angles_rad": [
+            0.22801970922851558,
+            -0.013044345764160054,
+            0.026088691528320107,
+            0.4850246365356445,
+            -0.1270542003784178,
+            0.24299507269287113
+          ]
+        },
+        "worst_covered": {
+          "acceleration_rad_s2": 0.0,
+          "output_nm": -1.1003625982473781,
+          "load_at_motor_nm": -0.06113125545818768,
+          "rotor_nm": 0.0,
+          "motor_nm": -0.06113125545818768,
+          "transfer_mode": "holding",
+          "status": "within_curve",
+          "passes": true,
+          "available_nm": 0.1,
+          "spare_nm": 0.03886874454181233,
+          "required_nm": 0.06113125545818768,
+          "motor_power_mode": "stationary",
+          "signed_shaft_power_w": -0.0,
+          "shaft_speed_rad_s": 0.0,
+          "rating_curve": "primary",
+          "time_s": 0.2,
+          "segment_index": 0,
+          "start": "folded",
+          "end": "primary",
+          "fraction": 0.2,
+          "joint_angles_rad": [
+            0.0,
+            0.6884159999999999,
+            -1.3768319999999998,
+            0.011584000000000004,
+            0.6884159999999999,
+            0.017376000000000003
+          ]
+        },
+        "all_samples_covered": false,
+        "motor_peak": {
+          "acceleration_rad_s2": 0.0,
+          "output_nm": -1.1003625982473781,
+          "load_at_motor_nm": -0.06113125545818768,
+          "rotor_nm": 0.0,
+          "motor_nm": -0.06113125545818768,
+          "transfer_mode": "holding",
+          "motor_power_mode": "stationary",
+          "signed_shaft_power_w": -0.0,
+          "shaft_speed_rad_s": 0.0,
+          "rating_curve": "primary",
+          "time_s": 0.2,
+          "segment_index": 0,
+          "start": "folded",
+          "end": "primary",
+          "fraction": 0.2,
+          "joint_angles_rad": [
+            0.0,
+            0.6884159999999999,
+            -1.3768319999999998,
+            0.011584000000000004,
+            0.6884159999999999,
+            0.017376000000000003
+          ],
+          "rating_nm": 0.1,
+          "headroom_nm": 0.03886874454181233,
+          "passes": true
+        },
+        "peak_braking_demand": {
+          "acceleration_rad_s2": -0.14385937499999998,
+          "output_nm": -0.8831455541579303,
+          "load_at_motor_nm": -0.039741549937106865,
+          "rotor_nm": -0.000143859375,
+          "motor_nm": -0.039885409312106865,
+          "transfer_mode": "backdriving",
+          "status": "missing_curve",
+          "passes": null,
+          "available_nm": null,
+          "spare_nm": null,
+          "motor_power_mode": "braking",
+          "signed_shaft_power_w": -0.07276687842805572,
+          "shaft_speed_rad_s": 1.8243984375,
+          "rating_curve": "braking",
+          "time_s": 4.1,
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 0.775,
+          "joint_angles_rad": [
+            0.3684308828125,
+            -0.32896948632812506,
+            0.6579389726562501,
+            0.660538603515625,
+            -0.5131849277343751,
+            0.20789227929687498
+          ]
+        }
+      },
+      "j2_shoulder": {
+        "curve": {
+          "acceleration_rad_s2": -0.14442187499999998,
+          "output_nm": 92.48426733801561,
+          "load_at_motor_nm": 1.664716812084281,
+          "rotor_nm": -0.0036105468749999996,
+          "motor_nm": 1.661106265209281,
+          "transfer_mode": "backdriving",
+          "status": "missing_curve",
+          "passes": null,
+          "available_nm": null,
+          "spare_nm": null,
+          "motor_power_mode": "braking",
+          "signed_shaft_power_w": -0.0759299135827963,
+          "shaft_speed_rad_s": -0.04571044921875,
+          "rating_curve": "braking",
+          "time_s": 0.0125,
+          "segment_index": 0,
+          "start": "folded",
+          "end": "primary",
+          "fraction": 0.0125,
+          "joint_angles_rad": [
+            0.0,
+            0.6999961666259766,
+            -1.3999923332519533,
+            3.833374023437501e-06,
+            0.6999961666259766,
+            5.75006103515625e-06
+          ]
+        },
+        "worst_covered": {
+          "acceleration_rad_s2": 0.0,
+          "output_nm": 110.22859479776562,
+          "load_at_motor_nm": 2.449524328839236,
+          "rotor_nm": 0.0,
+          "motor_nm": 2.449524328839236,
+          "transfer_mode": "holding",
+          "status": "within_curve",
+          "passes": true,
+          "available_nm": 4.5,
+          "spare_nm": 2.050475671160764,
+          "required_nm": 2.449524328839236,
+          "motor_power_mode": "stationary",
+          "signed_shaft_power_w": -0.0,
+          "shaft_speed_rad_s": -0.0,
+          "rating_curve": "primary",
+          "time_s": 5.0,
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 1.0,
+          "joint_angles_rad": [
+            0.4,
+            -0.4,
+            0.8,
+            0.7,
+            -0.6,
+            0.2
+          ]
+        },
+        "all_samples_covered": false,
+        "motor_peak": {
+          "acceleration_rad_s2": 0.0,
+          "output_nm": 110.22859479776562,
+          "load_at_motor_nm": 2.449524328839236,
+          "rotor_nm": 0.0,
+          "motor_nm": 2.449524328839236,
+          "transfer_mode": "holding",
+          "motor_power_mode": "stationary",
+          "signed_shaft_power_w": -0.0,
+          "shaft_speed_rad_s": -0.0,
+          "rating_curve": "primary",
+          "time_s": 5.0,
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 1.0,
+          "joint_angles_rad": [
+            0.4,
+            -0.4,
+            0.8,
+            0.7,
+            -0.6,
+            0.2
+          ],
+          "rating_nm": 4.5,
+          "headroom_nm": 2.050475671160764,
+          "passes": true
+        },
+        "peak_braking_demand": {
+          "acceleration_rad_s2": 0.08353125000000007,
+          "output_nm": 117.81507028825872,
+          "load_at_motor_nm": 2.120671265188657,
+          "rotor_nm": 0.002088281250000002,
+          "motor_nm": 2.122759546438657,
+          "transfer_mode": "backdriving",
+          "status": "missing_curve",
+          "passes": null,
+          "available_nm": null,
+          "spare_nm": null,
+          "motor_power_mode": "braking",
+          "signed_shaft_power_w": -43.88589769495487,
+          "shaft_speed_rad_s": -20.673984375,
+          "rating_curve": "braking",
+          "time_s": 3.2,
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 0.55,
+          "joint_angles_rad": [
+            0.23725075000000004,
+            -0.033814187500000065,
+            0.06762837500000013,
+            0.4965634375,
+            -0.15243956250000007,
+            0.2406873125
+          ]
+        }
+      },
+      "j3_elbow": {
+        "curve": {
+          "acceleration_rad_s2": -0.04216113281249985,
+          "output_nm": 70.17759883005836,
+          "load_at_motor_nm": 1.5595021962235192,
+          "rotor_nm": -0.0010540283203124962,
+          "motor_nm": 1.5584481679032067,
+          "transfer_mode": "motoring",
+          "status": "within_curve",
+          "passes": true,
+          "available_nm": 2.954852176846591,
+          "spare_nm": 1.3964040089433842,
+          "required_nm": 1.5584481679032067,
+          "motor_power_mode": "driving",
+          "signed_shaft_power_w": 65.66487397574666,
+          "shaft_speed_rad_s": 42.13478210449219,
+          "rating_curve": "primary",
+          "time_s": 3.05,
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 0.5125,
+          "joint_angles_rad": [
+            0.20937109448242183,
+            0.028915037414550898,
+            -0.057830074829101796,
+            0.4617138681030272,
+            -0.07577050982666,
+            0.24765722637939452
+          ]
+        },
+        "worst_covered": {
+          "acceleration_rad_s2": -0.04216113281249985,
+          "output_nm": 70.17759883005836,
+          "load_at_motor_nm": 1.5595021962235192,
+          "rotor_nm": -0.0010540283203124962,
+          "motor_nm": 1.5584481679032067,
+          "transfer_mode": "motoring",
+          "status": "within_curve",
+          "passes": true,
+          "available_nm": 2.954852176846591,
+          "spare_nm": 1.3964040089433842,
+          "required_nm": 1.5584481679032067,
+          "motor_power_mode": "driving",
+          "signed_shaft_power_w": 65.66487397574666,
+          "shaft_speed_rad_s": 42.13478210449219,
+          "rating_curve": "primary",
+          "time_s": 3.05,
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 0.5125,
+          "joint_angles_rad": [
+            0.20937109448242183,
+            0.028915037414550898,
+            -0.057830074829101796,
+            0.4617138681030272,
+            -0.07577050982666,
+            0.24765722637939452
+          ]
+        },
+        "all_samples_covered": true,
+        "motor_peak": {
+          "acceleration_rad_s2": -0.12585058593749993,
+          "output_nm": 70.31615009818368,
+          "load_at_motor_nm": 1.5625811132929708,
+          "rotor_nm": -0.0031462646484374983,
+          "motor_nm": 1.5594348486445333,
+          "transfer_mode": "motoring",
+          "motor_power_mode": "driving",
+          "signed_shaft_power_w": 65.05061687256966,
+          "shaft_speed_rad_s": 41.71422546386719,
+          "rating_curve": "primary",
+          "time_s": 3.15,
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 0.5375,
+          "joint_angles_rad": [
+            0.22801970922851558,
+            -0.013044345764160054,
+            0.026088691528320107,
+            0.4850246365356445,
+            -0.1270542003784178,
+            0.24299507269287113
+          ],
+          "rating_nm": 3.2,
+          "headroom_nm": 1.6405651513554669,
+          "passes": true
+        }
+      },
+      "j4_wrist_roll": {
+        "curve": {
+          "acceleration_rad_s2": 1.1520000000000001,
+          "output_nm": -0.057970847784066006,
+          "load_at_motor_nm": -0.0026086881502829706,
+          "rotor_nm": 0.0011520000000000002,
+          "motor_nm": -0.0014566881502829703,
+          "transfer_mode": "backdriving",
+          "status": "missing_curve",
+          "passes": null,
+          "available_nm": null,
+          "spare_nm": null,
+          "motor_power_mode": "braking",
+          "signed_shaft_power_w": -0.004474945997669287,
+          "shaft_speed_rad_s": 3.0720000000000014,
+          "rating_curve": "braking",
+          "time_s": 0.2,
+          "segment_index": 0,
+          "start": "folded",
+          "end": "primary",
+          "fraction": 0.2,
+          "joint_angles_rad": [
+            0.0,
+            0.6884159999999999,
+            -1.3768319999999998,
+            0.011584000000000004,
+            0.6884159999999999,
+            0.017376000000000003
+          ]
+        },
+        "worst_covered": {
+          "acceleration_rad_s2": -0.0,
+          "output_nm": -3.9856631301649754,
+          "load_at_motor_nm": -0.22142572945360975,
+          "rotor_nm": -0.0,
+          "motor_nm": -0.22142572945360975,
+          "transfer_mode": "holding",
+          "status": "within_curve",
+          "passes": true,
+          "available_nm": 0.65,
+          "spare_nm": 0.4285742705463903,
+          "required_nm": 0.22142572945360975,
+          "motor_power_mode": "stationary",
+          "signed_shaft_power_w": -0.0,
+          "shaft_speed_rad_s": 0.0,
+          "rating_curve": "primary",
+          "time_s": 1.0,
+          "segment_index": 0,
+          "start": "folded",
+          "end": "primary",
+          "fraction": 1.0,
+          "joint_angles_rad": [
+            0.0,
+            0.5,
+            -1.0,
+            0.2,
+            0.5,
+            0.3
+          ]
+        },
+        "all_samples_covered": false,
+        "motor_peak": {
+          "acceleration_rad_s2": -0.0,
+          "output_nm": -3.9856631301649754,
+          "load_at_motor_nm": -0.22142572945360975,
+          "rotor_nm": -0.0,
+          "motor_nm": -0.22142572945360975,
+          "transfer_mode": "holding",
+          "motor_power_mode": "stationary",
+          "signed_shaft_power_w": -0.0,
+          "shaft_speed_rad_s": 0.0,
+          "rating_curve": "primary",
+          "time_s": 1.0,
+          "segment_index": 0,
+          "start": "folded",
+          "end": "primary",
+          "fraction": 1.0,
+          "joint_angles_rad": [
+            0.0,
+            0.5,
+            -1.0,
+            0.2,
+            0.5,
+            0.3
+          ],
+          "rating_nm": 0.65,
+          "headroom_nm": 0.4285742705463903,
+          "passes": true
+        },
+        "peak_braking_demand": {
+          "acceleration_rad_s2": 0.10012939453124999,
+          "output_nm": -4.8423216098662145,
+          "load_at_motor_nm": -0.21790447244397967,
+          "rotor_nm": 0.00010012939453124999,
+          "motor_nm": -0.21780434304944843,
+          "transfer_mode": "backdriving",
+          "status": "missing_curve",
+          "passes": null,
+          "available_nm": null,
+          "spare_nm": null,
+          "motor_power_mode": "braking",
+          "signed_shaft_power_w": -0.9202024782402071,
+          "shaft_speed_rad_s": 4.224904174804688,
+          "rating_curve": "braking",
+          "time_s": 2.55,
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 0.3875,
+          "joint_angles_rad": [
+            0.11842940747070313,
+            0.23353383319091797,
+            -0.46706766638183594,
+            0.34803675933837885,
+            0.17431912945556644,
+            0.2703926481323242
+          ]
+        }
+      },
+      "j5_wrist_pitch": {
+        "curve": {
+          "acceleration_rad_s2": -0.14442187499999998,
+          "output_nm": 13.095667325574238,
+          "load_at_motor_nm": 0.2946525148254204,
+          "rotor_nm": -0.0005776875,
+          "motor_nm": 0.2940748273254204,
+          "transfer_mode": "backdriving",
+          "status": "missing_curve",
+          "passes": null,
+          "available_nm": null,
+          "spare_nm": null,
+          "motor_power_mode": "braking",
+          "signed_shaft_power_w": -0.010753833968777042,
+          "shaft_speed_rad_s": -0.036568359375,
+          "rating_curve": "braking",
+          "time_s": 0.0125,
+          "segment_index": 0,
+          "start": "folded",
+          "end": "primary",
+          "fraction": 0.0125,
+          "joint_angles_rad": [
+            0.0,
+            0.6999961666259766,
+            -1.3999923332519533,
+            3.833374023437501e-06,
+            0.6999961666259766,
+            5.75006103515625e-06
+          ]
+        },
+        "worst_covered": {
+          "acceleration_rad_s2": -0.0,
+          "output_nm": 13.118359332836636,
+          "load_at_motor_nm": 0.36439887035657326,
+          "rotor_nm": -0.0,
+          "motor_nm": 0.36439887035657326,
+          "transfer_mode": "holding",
+          "status": "within_curve",
+          "passes": true,
+          "available_nm": 1.7,
+          "spare_nm": 1.3356011296434267,
+          "required_nm": 0.36439887035657326,
+          "motor_power_mode": "stationary",
+          "signed_shaft_power_w": -0.0,
+          "shaft_speed_rad_s": -0.0,
+          "rating_curve": "primary",
+          "time_s": 0.0,
+          "segment_index": 0,
+          "start": "folded",
+          "end": "primary",
+          "fraction": 0.0,
+          "joint_angles_rad": [
+            0.0,
+            0.7,
+            -1.4,
+            0.0,
+            0.7,
+            0.0
+          ]
+        },
+        "all_samples_covered": false,
+        "motor_peak": {
+          "acceleration_rad_s2": -0.0,
+          "output_nm": 13.118359332836636,
+          "load_at_motor_nm": 0.36439887035657326,
+          "rotor_nm": -0.0,
+          "motor_nm": 0.36439887035657326,
+          "transfer_mode": "holding",
+          "motor_power_mode": "stationary",
+          "signed_shaft_power_w": -0.0,
+          "shaft_speed_rad_s": -0.0,
+          "rating_curve": "primary",
+          "time_s": 0.0,
+          "segment_index": 0,
+          "start": "folded",
+          "end": "primary",
+          "fraction": 0.0,
+          "joint_angles_rad": [
+            0.0,
+            0.7,
+            -1.4,
+            0.0,
+            0.7,
+            0.0
+          ],
+          "rating_nm": 1.7,
+          "headroom_nm": 1.3356011296434267,
+          "passes": true
+        },
+        "peak_braking_demand": {
+          "acceleration_rad_s2": 1.1408906249999997,
+          "output_nm": 13.15155182189723,
+          "load_at_motor_nm": 0.2959099159926877,
+          "rotor_nm": 0.004563562499999999,
+          "motor_nm": 0.3004734784926877,
+          "transfer_mode": "backdriving",
+          "status": "missing_curve",
+          "passes": null,
+          "available_nm": null,
+          "spare_nm": null,
+          "motor_power_mode": "braking",
+          "signed_shaft_power_w": -2.3649627812293126,
+          "shaft_speed_rad_s": -7.870787109375001,
+          "rating_curve": "braking",
+          "time_s": 0.7625,
+          "segment_index": 0,
+          "start": "folded",
+          "end": "primary",
+          "fraction": 0.7625,
+          "joint_angles_rad": [
+            0.0,
+            0.5181547481689454,
+            -1.0363094963378907,
+            0.18184525183105466,
+            0.5181547481689454,
+            0.27276787774658195
+          ]
+        }
+      },
+      "j6_tool_roll": {
+        "curve": {
+          "acceleration_rad_s2": 1.7263125000000001,
+          "output_nm": -0.045630513210826486,
+          "load_at_motor_nm": -0.0027378307926495893,
+          "rotor_nm": 0.001294734375,
+          "motor_nm": -0.0014430964176495892,
+          "transfer_mode": "backdriving",
+          "status": "missing_curve",
+          "passes": null,
+          "available_nm": null,
+          "spare_nm": null,
+          "motor_power_mode": "braking",
+          "signed_shaft_power_w": -0.005923761411423955,
+          "shaft_speed_rad_s": 4.104896484375,
+          "rating_curve": "braking",
+          "time_s": 0.225,
+          "segment_index": 0,
+          "start": "folded",
+          "end": "primary",
+          "fraction": 0.225,
+          "joint_angles_rad": [
+            0.0,
+            0.6842154414062499,
+            -1.3684308828124998,
+            0.015784558593750005,
+            0.6842154414062499,
+            0.023676837890625003
+          ]
+        },
+        "worst_covered": {
+          "acceleration_rad_s2": 0.0,
+          "output_nm": -5.231239749988226,
+          "load_at_motor_nm": -0.3874992407398686,
+          "rotor_nm": 0.0,
+          "motor_nm": -0.3874992407398686,
+          "transfer_mode": "holding",
+          "status": "within_curve",
+          "passes": true,
+          "available_nm": 0.7,
+          "spare_nm": 0.3125007592601314,
+          "required_nm": 0.3874992407398686,
+          "motor_power_mode": "stationary",
+          "signed_shaft_power_w": 0.0,
+          "shaft_speed_rad_s": -0.0,
+          "rating_curve": "primary",
+          "time_s": 5.0,
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 1.0,
+          "joint_angles_rad": [
+            0.4,
+            -0.4,
+            0.8,
+            0.7,
+            -0.6,
+            0.2
+          ]
+        },
+        "all_samples_covered": false,
+        "motor_peak": {
+          "acceleration_rad_s2": 0.0,
+          "output_nm": -5.231239749988226,
+          "load_at_motor_nm": -0.3874992407398686,
+          "rotor_nm": 0.0,
+          "motor_nm": -0.3874992407398686,
+          "transfer_mode": "holding",
+          "motor_power_mode": "stationary",
+          "signed_shaft_power_w": 0.0,
+          "shaft_speed_rad_s": -0.0,
+          "rating_curve": "primary",
+          "time_s": 5.0,
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 1.0,
+          "joint_angles_rad": [
+            0.4,
+            -0.4,
+            0.8,
+            0.7,
+            -0.6,
+            0.2
+          ],
+          "rating_nm": 0.7,
+          "headroom_nm": 0.3125007592601314,
+          "passes": true
+        },
+        "peak_braking_demand": {
+          "acceleration_rad_s2": -1.0614374999999996,
+          "output_nm": -3.1966563894590805,
+          "load_at_motor_nm": -0.19179938336754485,
+          "rotor_nm": -0.0007960781249999997,
+          "motor_nm": -0.19259546149254483,
+          "transfer_mode": "backdriving",
+          "status": "missing_curve",
+          "passes": null,
+          "available_nm": null,
+          "spare_nm": null,
+          "motor_power_mode": "braking",
+          "signed_shaft_power_w": -0.12513702028972726,
+          "shaft_speed_rad_s": 0.6497402343749994,
+          "rating_curve": "braking",
+          "time_s": 0.925,
+          "segment_index": 0,
+          "start": "folded",
+          "end": "primary",
+          "fraction": 0.925,
+          "joint_angles_rad": [
+            0.0,
+            0.5007516757812498,
+            -1.0015033515624996,
+            0.19924832421875016,
+            0.5007516757812498,
+            0.29887248632812524
+          ]
+        }
+      }
+    },
+    "curve_passes": null,
+    "motor_peak_passes": true
+  },
+  {
+    "inputs": {
+      "waypoints": [
+        "folded",
+        "primary",
+        "tilted"
+      ],
+      "intervals_per_segment": 80,
+      "segment_durations_s": [
+        1,
+        4
+      ],
+      "motor_rotor_inertia_kg_m2": {
+        "j1_base_yaw": 5e-05,
+        "j2_shoulder": 0.0005,
+        "j3_elbow": 0.0005,
+        "j4_wrist_roll": 5e-05,
+        "j5_wrist_pitch": 0.0001,
+        "j6_tool_roll": 5e-05
+      },
+      "motor_running_envelopes": {
+        "j1_base_yaw": {
+          "motor_running_curve": [
+            [
+              0,
+              0.1
+            ],
+            [
+              60,
+              0.08
+            ]
+          ],
+          "running_transfer_efficiency": 0.9,
+          "motor_braking_curve": [
+            [
+              0,
+              0.1
+            ],
+            [
+              60,
+              0.08
+            ]
+          ]
+        },
+        "j2_shoulder": {
+          "motor_running_curve": [
+            [
+              0,
+              4.5
+            ],
+            [
+              50,
+              4.2
+            ],
+            [
+              60,
+              3.6
+            ]
+          ],
+          "running_transfer_efficiency": 0.9,
+          "motor_braking_curve": [
+            [
+              0,
+              4.5
+            ],
+            [
+              50,
+              4.2
+            ],
+            [
+              60,
+              3.6
+            ]
+          ]
+        },
+        "j3_elbow": {
+          "motor_running_curve": [
+            [
+              0,
+              3.2
+            ],
+            [
+              110,
+              2.56
+            ]
+          ],
+          "running_transfer_efficiency": 0.9,
+          "motor_braking_curve": [
+            [
+              0,
+              3.2
+            ],
+            [
+              110,
+              2.56
+            ]
+          ]
+        },
+        "j4_wrist_roll": {
+          "motor_running_curve": [
+            [
+              0,
+              0.65
+            ],
+            [
+              80,
+              0.52
+            ]
+          ],
+          "running_transfer_efficiency": 0.9,
+          "motor_braking_curve": [
+            [
+              0,
+              0.65
+            ],
+            [
+              80,
+              0.52
+            ]
+          ]
+        },
+        "j5_wrist_pitch": {
+          "motor_running_curve": [
+            [
+              0,
+              1.7
+            ],
+            [
+              90,
+              1.36
+            ]
+          ],
+          "running_transfer_efficiency": 0.9,
+          "motor_braking_curve": [
+            [
+              0,
+              1.7
+            ],
+            [
+              90,
+              1.36
+            ]
+          ]
+        },
+        "j6_tool_roll": {
+          "motor_running_curve": [
+            [
+              0,
+              0.7
+            ],
+            [
+              80,
+              0.56
+            ]
+          ],
+          "running_transfer_efficiency": 0.9,
+          "motor_braking_curve": [
+            [
+              0,
+              0.7
+            ],
+            [
+              80,
+              0.56
+            ]
+          ]
+        }
+      }
+    },
+    "payload_kg": 20.61,
+    "center_m": [
+      -0.1045,
+      0.03555,
+      -0.00059
+    ],
+    "braking_assumption": "symmetric",
+    "by_joint": {
+      "j1_base_yaw": {
+        "curve": {
+          "acceleration_rad_s2": 0.0,
+          "output_nm": -1.1003625982473781,
+          "load_at_motor_nm": -0.06113125545818768,
+          "rotor_nm": 0.0,
+          "motor_nm": -0.06113125545818768,
+          "transfer_mode": "holding",
+          "status": "within_curve",
+          "passes": true,
+          "available_nm": 0.1,
+          "spare_nm": 0.03886874454181233,
+          "required_nm": 0.06113125545818768,
+          "motor_power_mode": "stationary",
+          "signed_shaft_power_w": -0.0,
+          "shaft_speed_rad_s": 0.0,
+          "rating_curve": "primary",
+          "time_s": 0.2,
+          "segment_index": 0,
+          "start": "folded",
+          "end": "primary",
+          "fraction": 0.2,
+          "joint_angles_rad": [
+            0.0,
+            0.6884159999999999,
+            -1.3768319999999998,
+            0.011584000000000004,
+            0.6884159999999999,
+            0.017376000000000003
+          ]
+        },
+        "worst_covered": {
+          "acceleration_rad_s2": 0.0,
+          "output_nm": -1.1003625982473781,
+          "load_at_motor_nm": -0.06113125545818768,
+          "rotor_nm": 0.0,
+          "motor_nm": -0.06113125545818768,
+          "transfer_mode": "holding",
+          "status": "within_curve",
+          "passes": true,
+          "available_nm": 0.1,
+          "spare_nm": 0.03886874454181233,
+          "required_nm": 0.06113125545818768,
+          "motor_power_mode": "stationary",
+          "signed_shaft_power_w": -0.0,
+          "shaft_speed_rad_s": 0.0,
+          "rating_curve": "primary",
+          "time_s": 0.2,
+          "segment_index": 0,
+          "start": "folded",
+          "end": "primary",
+          "fraction": 0.2,
+          "joint_angles_rad": [
+            0.0,
+            0.6884159999999999,
+            -1.3768319999999998,
+            0.011584000000000004,
+            0.6884159999999999,
+            0.017376000000000003
+          ]
+        },
+        "all_samples_covered": true,
+        "motor_peak": {
+          "acceleration_rad_s2": 0.0,
+          "output_nm": -1.1003625982473781,
+          "load_at_motor_nm": -0.06113125545818768,
+          "rotor_nm": 0.0,
+          "motor_nm": -0.06113125545818768,
+          "transfer_mode": "holding",
+          "motor_power_mode": "stationary",
+          "signed_shaft_power_w": -0.0,
+          "shaft_speed_rad_s": 0.0,
+          "rating_curve": "primary",
+          "time_s": 0.2,
+          "segment_index": 0,
+          "start": "folded",
+          "end": "primary",
+          "fraction": 0.2,
+          "joint_angles_rad": [
+            0.0,
+            0.6884159999999999,
+            -1.3768319999999998,
+            0.011584000000000004,
+            0.6884159999999999,
+            0.017376000000000003
+          ],
+          "rating_nm": 0.1,
+          "headroom_nm": 0.03886874454181233,
+          "passes": true
+        },
+        "peak_braking_demand": {
+          "acceleration_rad_s2": -0.14385937499999998,
+          "output_nm": -0.8831455541579303,
+          "load_at_motor_nm": -0.039741549937106865,
+          "rotor_nm": -0.000143859375,
+          "motor_nm": -0.039885409312106865,
+          "transfer_mode": "backdriving",
+          "status": "within_curve",
+          "passes": true,
+          "available_nm": 0.09939186718750001,
+          "spare_nm": 0.05950645787539314,
+          "required_nm": 0.039885409312106865,
+          "motor_power_mode": "braking",
+          "signed_shaft_power_w": -0.07276687842805572,
+          "shaft_speed_rad_s": 1.8243984375,
+          "rating_curve": "braking",
+          "time_s": 4.1,
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 0.775,
+          "joint_angles_rad": [
+            0.3684308828125,
+            -0.32896948632812506,
+            0.6579389726562501,
+            0.660538603515625,
+            -0.5131849277343751,
+            0.20789227929687498
+          ]
+        }
+      },
+      "j2_shoulder": {
+        "curve": {
+          "acceleration_rad_s2": 0.0,
+          "output_nm": 110.22859479776562,
+          "load_at_motor_nm": 2.449524328839236,
+          "rotor_nm": 0.0,
+          "motor_nm": 2.449524328839236,
+          "transfer_mode": "holding",
+          "status": "within_curve",
+          "passes": true,
+          "available_nm": 4.5,
+          "spare_nm": 2.050475671160764,
+          "required_nm": 2.449524328839236,
+          "motor_power_mode": "stationary",
+          "signed_shaft_power_w": -0.0,
+          "shaft_speed_rad_s": -0.0,
+          "rating_curve": "primary",
+          "time_s": 5.0,
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 1.0,
+          "joint_angles_rad": [
+            0.4,
+            -0.4,
+            0.8,
+            0.7,
+            -0.6,
+            0.2
+          ]
+        },
+        "worst_covered": {
+          "acceleration_rad_s2": 0.0,
+          "output_nm": 110.22859479776562,
+          "load_at_motor_nm": 2.449524328839236,
+          "rotor_nm": 0.0,
+          "motor_nm": 2.449524328839236,
+          "transfer_mode": "holding",
+          "status": "within_curve",
+          "passes": true,
+          "available_nm": 4.5,
+          "spare_nm": 2.050475671160764,
+          "required_nm": 2.449524328839236,
+          "motor_power_mode": "stationary",
+          "signed_shaft_power_w": -0.0,
+          "shaft_speed_rad_s": -0.0,
+          "rating_curve": "primary",
+          "time_s": 5.0,
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 1.0,
+          "joint_angles_rad": [
+            0.4,
+            -0.4,
+            0.8,
+            0.7,
+            -0.6,
+            0.2
+          ]
+        },
+        "all_samples_covered": true,
+        "motor_peak": {
+          "acceleration_rad_s2": 0.0,
+          "output_nm": 110.22859479776562,
+          "load_at_motor_nm": 2.449524328839236,
+          "rotor_nm": 0.0,
+          "motor_nm": 2.449524328839236,
+          "transfer_mode": "holding",
+          "motor_power_mode": "stationary",
+          "signed_shaft_power_w": -0.0,
+          "shaft_speed_rad_s": -0.0,
+          "rating_curve": "primary",
+          "time_s": 5.0,
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 1.0,
+          "joint_angles_rad": [
+            0.4,
+            -0.4,
+            0.8,
+            0.7,
+            -0.6,
+            0.2
+          ],
+          "rating_nm": 4.5,
+          "headroom_nm": 2.050475671160764,
+          "passes": true
+        },
+        "peak_braking_demand": {
+          "acceleration_rad_s2": 0.08353125000000007,
+          "output_nm": 117.81507028825872,
+          "load_at_motor_nm": 2.120671265188657,
+          "rotor_nm": 0.002088281250000002,
+          "motor_nm": 2.122759546438657,
+          "transfer_mode": "backdriving",
+          "status": "within_curve",
+          "passes": true,
+          "available_nm": 4.37595609375,
+          "spare_nm": 2.2531965473113433,
+          "required_nm": 2.122759546438657,
+          "motor_power_mode": "braking",
+          "signed_shaft_power_w": -43.88589769495487,
+          "shaft_speed_rad_s": -20.673984375,
+          "rating_curve": "braking",
+          "time_s": 3.2,
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 0.55,
+          "joint_angles_rad": [
+            0.23725075000000004,
+            -0.033814187500000065,
+            0.06762837500000013,
+            0.4965634375,
+            -0.15243956250000007,
+            0.2406873125
+          ]
+        }
+      },
+      "j3_elbow": {
+        "curve": {
+          "acceleration_rad_s2": -0.04216113281249985,
+          "output_nm": 70.17759883005836,
+          "load_at_motor_nm": 1.5595021962235192,
+          "rotor_nm": -0.0010540283203124962,
+          "motor_nm": 1.5584481679032067,
+          "transfer_mode": "motoring",
+          "status": "within_curve",
+          "passes": true,
+          "available_nm": 2.954852176846591,
+          "spare_nm": 1.3964040089433842,
+          "required_nm": 1.5584481679032067,
+          "motor_power_mode": "driving",
+          "signed_shaft_power_w": 65.66487397574666,
+          "shaft_speed_rad_s": 42.13478210449219,
+          "rating_curve": "primary",
+          "time_s": 3.05,
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 0.5125,
+          "joint_angles_rad": [
+            0.20937109448242183,
+            0.028915037414550898,
+            -0.057830074829101796,
+            0.4617138681030272,
+            -0.07577050982666,
+            0.24765722637939452
+          ]
+        },
+        "worst_covered": {
+          "acceleration_rad_s2": -0.04216113281249985,
+          "output_nm": 70.17759883005836,
+          "load_at_motor_nm": 1.5595021962235192,
+          "rotor_nm": -0.0010540283203124962,
+          "motor_nm": 1.5584481679032067,
+          "transfer_mode": "motoring",
+          "status": "within_curve",
+          "passes": true,
+          "available_nm": 2.954852176846591,
+          "spare_nm": 1.3964040089433842,
+          "required_nm": 1.5584481679032067,
+          "motor_power_mode": "driving",
+          "signed_shaft_power_w": 65.66487397574666,
+          "shaft_speed_rad_s": 42.13478210449219,
+          "rating_curve": "primary",
+          "time_s": 3.05,
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 0.5125,
+          "joint_angles_rad": [
+            0.20937109448242183,
+            0.028915037414550898,
+            -0.057830074829101796,
+            0.4617138681030272,
+            -0.07577050982666,
+            0.24765722637939452
+          ]
+        },
+        "all_samples_covered": true,
+        "motor_peak": {
+          "acceleration_rad_s2": -0.12585058593749993,
+          "output_nm": 70.31615009818368,
+          "load_at_motor_nm": 1.5625811132929708,
+          "rotor_nm": -0.0031462646484374983,
+          "motor_nm": 1.5594348486445333,
+          "transfer_mode": "motoring",
+          "motor_power_mode": "driving",
+          "signed_shaft_power_w": 65.05061687256966,
+          "shaft_speed_rad_s": 41.71422546386719,
+          "rating_curve": "primary",
+          "time_s": 3.15,
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 0.5375,
+          "joint_angles_rad": [
+            0.22801970922851558,
+            -0.013044345764160054,
+            0.026088691528320107,
+            0.4850246365356445,
+            -0.1270542003784178,
+            0.24299507269287113
+          ],
+          "rating_nm": 3.2,
+          "headroom_nm": 1.6405651513554669,
+          "passes": true
+        }
+      },
+      "j4_wrist_roll": {
+        "curve": {
+          "acceleration_rad_s2": 0.10012939453124999,
+          "output_nm": -4.8423216098662145,
+          "load_at_motor_nm": -0.21790447244397967,
+          "rotor_nm": 0.00010012939453124999,
+          "motor_nm": -0.21780434304944843,
+          "transfer_mode": "backdriving",
+          "status": "within_curve",
+          "passes": true,
+          "available_nm": 0.6431345307159424,
+          "spare_nm": 0.425330187666494,
+          "required_nm": 0.21780434304944843,
+          "motor_power_mode": "braking",
+          "signed_shaft_power_w": -0.9202024782402071,
+          "shaft_speed_rad_s": 4.224904174804688,
+          "rating_curve": "braking",
+          "time_s": 2.55,
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 0.3875,
+          "joint_angles_rad": [
+            0.11842940747070313,
+            0.23353383319091797,
+            -0.46706766638183594,
+            0.34803675933837885,
+            0.17431912945556644,
+            0.2703926481323242
+          ]
+        },
+        "worst_covered": {
+          "acceleration_rad_s2": 0.10012939453124999,
+          "output_nm": -4.8423216098662145,
+          "load_at_motor_nm": -0.21790447244397967,
+          "rotor_nm": 0.00010012939453124999,
+          "motor_nm": -0.21780434304944843,
+          "transfer_mode": "backdriving",
+          "status": "within_curve",
+          "passes": true,
+          "available_nm": 0.6431345307159424,
+          "spare_nm": 0.425330187666494,
+          "required_nm": 0.21780434304944843,
+          "motor_power_mode": "braking",
+          "signed_shaft_power_w": -0.9202024782402071,
+          "shaft_speed_rad_s": 4.224904174804688,
+          "rating_curve": "braking",
+          "time_s": 2.55,
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 0.3875,
+          "joint_angles_rad": [
+            0.11842940747070313,
+            0.23353383319091797,
+            -0.46706766638183594,
+            0.34803675933837885,
+            0.17431912945556644,
+            0.2703926481323242
+          ]
+        },
+        "all_samples_covered": true,
+        "motor_peak": {
+          "acceleration_rad_s2": -0.0,
+          "output_nm": -3.9856631301649754,
+          "load_at_motor_nm": -0.22142572945360975,
+          "rotor_nm": -0.0,
+          "motor_nm": -0.22142572945360975,
+          "transfer_mode": "holding",
+          "motor_power_mode": "stationary",
+          "signed_shaft_power_w": -0.0,
+          "shaft_speed_rad_s": 0.0,
+          "rating_curve": "primary",
+          "time_s": 1.0,
+          "segment_index": 0,
+          "start": "folded",
+          "end": "primary",
+          "fraction": 1.0,
+          "joint_angles_rad": [
+            0.0,
+            0.5,
+            -1.0,
+            0.2,
+            0.5,
+            0.3
+          ],
+          "rating_nm": 0.65,
+          "headroom_nm": 0.4285742705463903,
+          "passes": true
+        },
+        "peak_braking_demand": {
+          "acceleration_rad_s2": 0.10012939453124999,
+          "output_nm": -4.8423216098662145,
+          "load_at_motor_nm": -0.21790447244397967,
+          "rotor_nm": 0.00010012939453124999,
+          "motor_nm": -0.21780434304944843,
+          "transfer_mode": "backdriving",
+          "status": "within_curve",
+          "passes": true,
+          "available_nm": 0.6431345307159424,
+          "spare_nm": 0.425330187666494,
+          "required_nm": 0.21780434304944843,
+          "motor_power_mode": "braking",
+          "signed_shaft_power_w": -0.9202024782402071,
+          "shaft_speed_rad_s": 4.224904174804688,
+          "rating_curve": "braking",
+          "time_s": 2.55,
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 0.3875,
+          "joint_angles_rad": [
+            0.11842940747070313,
+            0.23353383319091797,
+            -0.46706766638183594,
+            0.34803675933837885,
+            0.17431912945556644,
+            0.2703926481323242
+          ]
+        }
+      },
+      "j5_wrist_pitch": {
+        "curve": {
+          "acceleration_rad_s2": -0.0,
+          "output_nm": 13.118359332836636,
+          "load_at_motor_nm": 0.36439887035657326,
+          "rotor_nm": -0.0,
+          "motor_nm": 0.36439887035657326,
+          "transfer_mode": "holding",
+          "status": "within_curve",
+          "passes": true,
+          "available_nm": 1.7,
+          "spare_nm": 1.3356011296434267,
+          "required_nm": 0.36439887035657326,
+          "motor_power_mode": "stationary",
+          "signed_shaft_power_w": -0.0,
+          "shaft_speed_rad_s": -0.0,
+          "rating_curve": "primary",
+          "time_s": 0.0,
+          "segment_index": 0,
+          "start": "folded",
+          "end": "primary",
+          "fraction": 0.0,
+          "joint_angles_rad": [
+            0.0,
+            0.7,
+            -1.4,
+            0.0,
+            0.7,
+            0.0
+          ]
+        },
+        "worst_covered": {
+          "acceleration_rad_s2": -0.0,
+          "output_nm": 13.118359332836636,
+          "load_at_motor_nm": 0.36439887035657326,
+          "rotor_nm": -0.0,
+          "motor_nm": 0.36439887035657326,
+          "transfer_mode": "holding",
+          "status": "within_curve",
+          "passes": true,
+          "available_nm": 1.7,
+          "spare_nm": 1.3356011296434267,
+          "required_nm": 0.36439887035657326,
+          "motor_power_mode": "stationary",
+          "signed_shaft_power_w": -0.0,
+          "shaft_speed_rad_s": -0.0,
+          "rating_curve": "primary",
+          "time_s": 0.0,
+          "segment_index": 0,
+          "start": "folded",
+          "end": "primary",
+          "fraction": 0.0,
+          "joint_angles_rad": [
+            0.0,
+            0.7,
+            -1.4,
+            0.0,
+            0.7,
+            0.0
+          ]
+        },
+        "all_samples_covered": true,
+        "motor_peak": {
+          "acceleration_rad_s2": -0.0,
+          "output_nm": 13.118359332836636,
+          "load_at_motor_nm": 0.36439887035657326,
+          "rotor_nm": -0.0,
+          "motor_nm": 0.36439887035657326,
+          "transfer_mode": "holding",
+          "motor_power_mode": "stationary",
+          "signed_shaft_power_w": -0.0,
+          "shaft_speed_rad_s": -0.0,
+          "rating_curve": "primary",
+          "time_s": 0.0,
+          "segment_index": 0,
+          "start": "folded",
+          "end": "primary",
+          "fraction": 0.0,
+          "joint_angles_rad": [
+            0.0,
+            0.7,
+            -1.4,
+            0.0,
+            0.7,
+            0.0
+          ],
+          "rating_nm": 1.7,
+          "headroom_nm": 1.3356011296434267,
+          "passes": true
+        },
+        "peak_braking_demand": {
+          "acceleration_rad_s2": 1.1408906249999997,
+          "output_nm": 13.15155182189723,
+          "load_at_motor_nm": 0.2959099159926877,
+          "rotor_nm": 0.004563562499999999,
+          "motor_nm": 0.3004734784926877,
+          "transfer_mode": "backdriving",
+          "status": "within_curve",
+          "passes": true,
+          "available_nm": 1.6702659153645834,
+          "spare_nm": 1.3697924368718957,
+          "required_nm": 0.3004734784926877,
+          "motor_power_mode": "braking",
+          "signed_shaft_power_w": -2.3649627812293126,
+          "shaft_speed_rad_s": -7.870787109375001,
+          "rating_curve": "braking",
+          "time_s": 0.7625,
+          "segment_index": 0,
+          "start": "folded",
+          "end": "primary",
+          "fraction": 0.7625,
+          "joint_angles_rad": [
+            0.0,
+            0.5181547481689454,
+            -1.0363094963378907,
+            0.18184525183105466,
+            0.5181547481689454,
+            0.27276787774658195
+          ]
+        }
+      },
+      "j6_tool_roll": {
+        "curve": {
+          "acceleration_rad_s2": 0.0,
+          "output_nm": -5.231239749988226,
+          "load_at_motor_nm": -0.3874992407398686,
+          "rotor_nm": 0.0,
+          "motor_nm": -0.3874992407398686,
+          "transfer_mode": "holding",
+          "status": "within_curve",
+          "passes": true,
+          "available_nm": 0.7,
+          "spare_nm": 0.3125007592601314,
+          "required_nm": 0.3874992407398686,
+          "motor_power_mode": "stationary",
+          "signed_shaft_power_w": 0.0,
+          "shaft_speed_rad_s": -0.0,
+          "rating_curve": "primary",
+          "time_s": 5.0,
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 1.0,
+          "joint_angles_rad": [
+            0.4,
+            -0.4,
+            0.8,
+            0.7,
+            -0.6,
+            0.2
+          ]
+        },
+        "worst_covered": {
+          "acceleration_rad_s2": 0.0,
+          "output_nm": -5.231239749988226,
+          "load_at_motor_nm": -0.3874992407398686,
+          "rotor_nm": 0.0,
+          "motor_nm": -0.3874992407398686,
+          "transfer_mode": "holding",
+          "status": "within_curve",
+          "passes": true,
+          "available_nm": 0.7,
+          "spare_nm": 0.3125007592601314,
+          "required_nm": 0.3874992407398686,
+          "motor_power_mode": "stationary",
+          "signed_shaft_power_w": 0.0,
+          "shaft_speed_rad_s": -0.0,
+          "rating_curve": "primary",
+          "time_s": 5.0,
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 1.0,
+          "joint_angles_rad": [
+            0.4,
+            -0.4,
+            0.8,
+            0.7,
+            -0.6,
+            0.2
+          ]
+        },
+        "all_samples_covered": true,
+        "motor_peak": {
+          "acceleration_rad_s2": 0.0,
+          "output_nm": -5.231239749988226,
+          "load_at_motor_nm": -0.3874992407398686,
+          "rotor_nm": 0.0,
+          "motor_nm": -0.3874992407398686,
+          "transfer_mode": "holding",
+          "motor_power_mode": "stationary",
+          "signed_shaft_power_w": 0.0,
+          "shaft_speed_rad_s": -0.0,
+          "rating_curve": "primary",
+          "time_s": 5.0,
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 1.0,
+          "joint_angles_rad": [
+            0.4,
+            -0.4,
+            0.8,
+            0.7,
+            -0.6,
+            0.2
+          ],
+          "rating_nm": 0.7,
+          "headroom_nm": 0.3125007592601314,
+          "passes": true
+        },
+        "peak_braking_demand": {
+          "acceleration_rad_s2": -1.0614374999999996,
+          "output_nm": -3.1966563894590805,
+          "load_at_motor_nm": -0.19179938336754485,
+          "rotor_nm": -0.0007960781249999997,
+          "motor_nm": -0.19259546149254483,
+          "transfer_mode": "backdriving",
+          "status": "within_curve",
+          "passes": true,
+          "available_nm": 0.6988629545898437,
+          "spare_nm": 0.5062674930972989,
+          "required_nm": 0.19259546149254483,
+          "motor_power_mode": "braking",
+          "signed_shaft_power_w": -0.12513702028972726,
+          "shaft_speed_rad_s": 0.6497402343749994,
+          "rating_curve": "braking",
+          "time_s": 0.925,
+          "segment_index": 0,
+          "start": "folded",
+          "end": "primary",
+          "fraction": 0.925,
+          "joint_angles_rad": [
+            0.0,
+            0.5007516757812498,
+            -1.0015033515624996,
+            0.19924832421875016,
+            0.5007516757812498,
+            0.29887248632812524
+          ]
+        }
+      }
+    },
+    "curve_passes": true,
+    "motor_peak_passes": true
+  },
+  {
+    "inputs": {
+      "waypoints": [
+        "folded",
+        "primary",
+        "tilted"
+      ],
+      "intervals_per_segment": 80,
+      "segment_durations_s": [
+        2,
+        4
+      ],
+      "motor_rotor_inertia_kg_m2": {
+        "j1_base_yaw": 5e-05,
+        "j2_shoulder": 0.0005,
+        "j3_elbow": 0.0005,
+        "j4_wrist_roll": 5e-05,
+        "j5_wrist_pitch": 0.0001,
+        "j6_tool_roll": 5e-05
+      },
+      "motor_running_envelopes": {
+        "j1_base_yaw": {
+          "motor_running_curve": [
+            [
+              0,
+              0.1
+            ],
+            [
+              60,
+              0.08
+            ]
+          ],
+          "running_transfer_efficiency": 0.9
+        },
+        "j2_shoulder": {
+          "motor_running_curve": [
+            [
+              0,
+              4.5
+            ],
+            [
+              50,
+              4.2
+            ],
+            [
+              60,
+              3.6
+            ]
+          ],
+          "running_transfer_efficiency": 0.9
+        },
+        "j3_elbow": {
+          "motor_running_curve": [
+            [
+              0,
+              3.2
+            ],
+            [
+              110,
+              2.56
+            ]
+          ],
+          "running_transfer_efficiency": 0.9
+        },
+        "j4_wrist_roll": {
+          "motor_running_curve": [
+            [
+              0,
+              0.65
+            ],
+            [
+              80,
+              0.52
+            ]
+          ],
+          "running_transfer_efficiency": 0.9
+        },
+        "j5_wrist_pitch": {
+          "motor_running_curve": [
+            [
+              0,
+              1.7
+            ],
+            [
+              90,
+              1.36
+            ]
+          ],
+          "running_transfer_efficiency": 0.9
+        },
+        "j6_tool_roll": {
+          "motor_running_curve": [
+            [
+              0,
+              0.7
+            ],
+            [
+              80,
+              0.56
+            ]
+          ],
+          "running_transfer_efficiency": 0.9
+        }
+      }
+    },
+    "payload_kg": 20.61,
+    "center_m": [
+      -0.1045,
+      0.03555,
+      -0.00059
+    ],
+    "braking_assumption": "unspecified",
+    "by_joint": {
+      "j1_base_yaw": {
+        "curve": {
+          "acceleration_rad_s2": -0.027966796874999984,
+          "output_nm": -0.02333290200114903,
+          "load_at_motor_nm": -0.0010499805900517066,
+          "rotor_nm": -2.7966796874999983e-05,
+          "motor_nm": -0.0010779473869267065,
+          "transfer_mode": "backdriving",
+          "status": "missing_curve",
+          "passes": null,
+          "available_nm": null,
+          "spare_nm": null,
+          "motor_power_mode": "braking",
+          "signed_shaft_power_w": -0.0039969546965730775,
+          "shaft_speed_rad_s": 3.7079311523437504,
+          "rating_curve": "braking",
+          "time_s": 4.15,
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 0.5375,
+          "joint_angles_rad": [
+            0.22801970922851558,
+            -0.013044345764160054,
+            0.026088691528320107,
+            0.4850246365356445,
+            -0.1270542003784178,
+            0.24299507269287113
+          ]
+        },
+        "worst_covered": {
+          "acceleration_rad_s2": 0.126,
+          "output_nm": 0.7404364928149189,
+          "load_at_motor_nm": 0.04113536071193993,
+          "rotor_nm": 0.000126,
+          "motor_nm": 0.041261360711939934,
+          "transfer_mode": "motoring",
+          "status": "within_curve",
+          "passes": true,
+          "available_nm": 0.09911800000000001,
+          "spare_nm": 0.05785663928806007,
+          "required_nm": 0.041261360711939934,
+          "motor_power_mode": "driving",
+          "signed_shaft_power_w": 0.10917756044379304,
+          "shaft_speed_rad_s": 2.6459999999999995,
+          "rating_curve": "primary",
+          "time_s": 3.2,
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 0.3,
+          "joint_angles_rad": [
+            0.065232,
+            0.353228,
+            -0.706456,
+            0.28154,
+            0.320612,
+            0.28369199999999994
+          ]
+        },
+        "all_samples_covered": false,
+        "motor_peak": {
+          "acceleration_rad_s2": 0.126,
+          "output_nm": 0.7404364928149189,
+          "load_at_motor_nm": 0.04113536071193993,
+          "rotor_nm": 0.000126,
+          "motor_nm": 0.041261360711939934,
+          "transfer_mode": "motoring",
+          "motor_power_mode": "driving",
+          "signed_shaft_power_w": 0.10917756044379304,
+          "shaft_speed_rad_s": 2.6459999999999995,
+          "rating_curve": "primary",
+          "time_s": 3.2,
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 0.3,
+          "joint_angles_rad": [
+            0.065232,
+            0.353228,
+            -0.706456,
+            0.28154,
+            0.320612,
+            0.28369199999999994
+          ],
+          "rating_nm": 0.1,
+          "headroom_nm": 0.05873863928806007,
+          "passes": true
+        },
+        "peak_braking_demand": {
+          "acceleration_rad_s2": -0.14385937499999998,
+          "output_nm": -0.8831455541579303,
+          "load_at_motor_nm": -0.039741549937106865,
+          "rotor_nm": -0.000143859375,
+          "motor_nm": -0.039885409312106865,
+          "transfer_mode": "backdriving",
+          "status": "missing_curve",
+          "passes": null,
+          "available_nm": null,
+          "spare_nm": null,
+          "motor_power_mode": "braking",
+          "signed_shaft_power_w": -0.07276687842805572,
+          "shaft_speed_rad_s": 1.8243984375,
+          "rating_curve": "braking",
+          "time_s": 5.1,
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 0.775,
+          "joint_angles_rad": [
+            0.3684308828125,
+            -0.32896948632812506,
+            0.6579389726562501,
+            0.660538603515625,
+            -0.5131849277343751,
+            0.20789227929687498
+          ]
+        }
+      },
+      "j2_shoulder": {
+        "curve": {
+          "acceleration_rad_s2": -0.036105468749999994,
+          "output_nm": 92.44395188282273,
+          "load_at_motor_nm": 1.6639911338908093,
+          "rotor_nm": -0.0009026367187499999,
+          "motor_nm": 1.6630884971720594,
+          "transfer_mode": "backdriving",
+          "status": "missing_curve",
+          "passes": null,
+          "available_nm": null,
+          "spare_nm": null,
+          "motor_power_mode": "braking",
+          "signed_shaft_power_w": -0.038010261148135334,
+          "shaft_speed_rad_s": -0.022855224609375,
+          "rating_curve": "braking",
+          "time_s": 0.025,
+          "segment_index": 0,
+          "start": "folded",
+          "end": "primary",
+          "fraction": 0.0125,
+          "joint_angles_rad": [
+            0.0,
+            0.6999961666259766,
+            -1.3999923332519533,
+            3.833374023437501e-06,
+            0.6999961666259766,
+            5.75006103515625e-06
+          ]
+        },
+        "worst_covered": {
+          "acceleration_rad_s2": 0.0,
+          "output_nm": 110.22859479776562,
+          "load_at_motor_nm": 2.449524328839236,
+          "rotor_nm": 0.0,
+          "motor_nm": 2.449524328839236,
+          "transfer_mode": "holding",
+          "status": "within_curve",
+          "passes": true,
+          "available_nm": 4.5,
+          "spare_nm": 2.050475671160764,
+          "required_nm": 2.449524328839236,
+          "motor_power_mode": "stationary",
+          "signed_shaft_power_w": -0.0,
+          "shaft_speed_rad_s": -0.0,
+          "rating_curve": "primary",
+          "time_s": 6.0,
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 1.0,
+          "joint_angles_rad": [
+            0.4,
+            -0.4,
+            0.8,
+            0.7,
+            -0.6,
+            0.2
+          ]
+        },
+        "all_samples_covered": false,
+        "motor_peak": {
+          "acceleration_rad_s2": 0.0,
+          "output_nm": 110.22859479776562,
+          "load_at_motor_nm": 2.449524328839236,
+          "rotor_nm": 0.0,
+          "motor_nm": 2.449524328839236,
+          "transfer_mode": "holding",
+          "motor_power_mode": "stationary",
+          "signed_shaft_power_w": -0.0,
+          "shaft_speed_rad_s": -0.0,
+          "rating_curve": "primary",
+          "time_s": 6.0,
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 1.0,
+          "joint_angles_rad": [
+            0.4,
+            -0.4,
+            0.8,
+            0.7,
+            -0.6,
+            0.2
+          ],
+          "rating_nm": 4.5,
+          "headroom_nm": 2.050475671160764,
+          "passes": true
+        },
+        "peak_braking_demand": {
+          "acceleration_rad_s2": 0.08353125000000007,
+          "output_nm": 117.81507028825872,
+          "load_at_motor_nm": 2.120671265188657,
+          "rotor_nm": 0.002088281250000002,
+          "motor_nm": 2.122759546438657,
+          "transfer_mode": "backdriving",
+          "status": "missing_curve",
+          "passes": null,
+          "available_nm": null,
+          "spare_nm": null,
+          "motor_power_mode": "braking",
+          "signed_shaft_power_w": -43.88589769495487,
+          "shaft_speed_rad_s": -20.673984375,
+          "rating_curve": "braking",
+          "time_s": 4.2,
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 0.55,
+          "joint_angles_rad": [
+            0.23725075000000004,
+            -0.033814187500000065,
+            0.06762837500000013,
+            0.4965634375,
+            -0.15243956250000007,
+            0.2406873125
+          ]
+        }
+      },
+      "j3_elbow": {
+        "curve": {
+          "acceleration_rad_s2": -0.04216113281249985,
+          "output_nm": 70.17759883005836,
+          "load_at_motor_nm": 1.5595021962235192,
+          "rotor_nm": -0.0010540283203124962,
+          "motor_nm": 1.5584481679032067,
+          "transfer_mode": "motoring",
+          "status": "within_curve",
+          "passes": true,
+          "available_nm": 2.954852176846591,
+          "spare_nm": 1.3964040089433842,
+          "required_nm": 1.5584481679032067,
+          "motor_power_mode": "driving",
+          "signed_shaft_power_w": 65.66487397574666,
+          "shaft_speed_rad_s": 42.13478210449219,
+          "rating_curve": "primary",
+          "time_s": 4.05,
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 0.5125,
+          "joint_angles_rad": [
+            0.20937109448242183,
+            0.028915037414550898,
+            -0.057830074829101796,
+            0.4617138681030272,
+            -0.07577050982666,
+            0.24765722637939452
+          ]
+        },
+        "worst_covered": {
+          "acceleration_rad_s2": -0.04216113281249985,
+          "output_nm": 70.17759883005836,
+          "load_at_motor_nm": 1.5595021962235192,
+          "rotor_nm": -0.0010540283203124962,
+          "motor_nm": 1.5584481679032067,
+          "transfer_mode": "motoring",
+          "status": "within_curve",
+          "passes": true,
+          "available_nm": 2.954852176846591,
+          "spare_nm": 1.3964040089433842,
+          "required_nm": 1.5584481679032067,
+          "motor_power_mode": "driving",
+          "signed_shaft_power_w": 65.66487397574666,
+          "shaft_speed_rad_s": 42.13478210449219,
+          "rating_curve": "primary",
+          "time_s": 4.05,
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 0.5125,
+          "joint_angles_rad": [
+            0.20937109448242183,
+            0.028915037414550898,
+            -0.057830074829101796,
+            0.4617138681030272,
+            -0.07577050982666,
+            0.24765722637939452
+          ]
+        },
+        "all_samples_covered": true,
+        "motor_peak": {
+          "acceleration_rad_s2": -0.12585058593749993,
+          "output_nm": 70.31615009818368,
+          "load_at_motor_nm": 1.5625811132929708,
+          "rotor_nm": -0.0031462646484374983,
+          "motor_nm": 1.5594348486445333,
+          "transfer_mode": "motoring",
+          "motor_power_mode": "driving",
+          "signed_shaft_power_w": 65.05061687256966,
+          "shaft_speed_rad_s": 41.71422546386719,
+          "rating_curve": "primary",
+          "time_s": 4.15,
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 0.5375,
+          "joint_angles_rad": [
+            0.22801970922851558,
+            -0.013044345764160054,
+            0.026088691528320107,
+            0.4850246365356445,
+            -0.1270542003784178,
+            0.24299507269287113
+          ],
+          "rating_nm": 3.2,
+          "headroom_nm": 1.6405651513554669,
+          "passes": true
+        }
+      },
+      "j4_wrist_roll": {
+        "curve": {
+          "acceleration_rad_s2": 0.03610546875,
+          "output_nm": -0.002093145460405226,
+          "load_at_motor_nm": -9.419154571823516e-05,
+          "rotor_nm": 3.6105468750000005e-05,
+          "motor_nm": -5.8086076968235156e-05,
+          "transfer_mode": "backdriving",
+          "status": "missing_curve",
+          "passes": null,
+          "available_nm": null,
+          "spare_nm": null,
+          "motor_power_mode": "braking",
+          "signed_shaft_power_w": -5.310281343145836e-07,
+          "shaft_speed_rad_s": 0.009142089843750001,
+          "rating_curve": "braking",
+          "time_s": 0.025,
+          "segment_index": 0,
+          "start": "folded",
+          "end": "primary",
+          "fraction": 0.0125,
+          "joint_angles_rad": [
+            0.0,
+            0.6999961666259766,
+            -1.3999923332519533,
+            3.833374023437501e-06,
+            0.6999961666259766,
+            5.75006103515625e-06
+          ]
+        },
+        "worst_covered": {
+          "acceleration_rad_s2": -0.0,
+          "output_nm": -3.9856631301649754,
+          "load_at_motor_nm": -0.22142572945360975,
+          "rotor_nm": -0.0,
+          "motor_nm": -0.22142572945360975,
+          "transfer_mode": "holding",
+          "status": "within_curve",
+          "passes": true,
+          "available_nm": 0.65,
+          "spare_nm": 0.4285742705463903,
+          "required_nm": 0.22142572945360975,
+          "motor_power_mode": "stationary",
+          "signed_shaft_power_w": -0.0,
+          "shaft_speed_rad_s": 0.0,
+          "rating_curve": "primary",
+          "time_s": 2.0,
+          "segment_index": 0,
+          "start": "folded",
+          "end": "primary",
+          "fraction": 1.0,
+          "joint_angles_rad": [
+            0.0,
+            0.5,
+            -1.0,
+            0.2,
+            0.5,
+            0.3
+          ]
+        },
+        "all_samples_covered": false,
+        "motor_peak": {
+          "acceleration_rad_s2": -0.0,
+          "output_nm": -3.9856631301649754,
+          "load_at_motor_nm": -0.22142572945360975,
+          "rotor_nm": -0.0,
+          "motor_nm": -0.22142572945360975,
+          "transfer_mode": "holding",
+          "motor_power_mode": "stationary",
+          "signed_shaft_power_w": -0.0,
+          "shaft_speed_rad_s": 0.0,
+          "rating_curve": "primary",
+          "time_s": 2.0,
+          "segment_index": 0,
+          "start": "folded",
+          "end": "primary",
+          "fraction": 1.0,
+          "joint_angles_rad": [
+            0.0,
+            0.5,
+            -1.0,
+            0.2,
+            0.5,
+            0.3
+          ],
+          "rating_nm": 0.65,
+          "headroom_nm": 0.4285742705463903,
+          "passes": true
+        },
+        "peak_braking_demand": {
+          "acceleration_rad_s2": 0.10012939453124999,
+          "output_nm": -4.8423216098662145,
+          "load_at_motor_nm": -0.21790447244397967,
+          "rotor_nm": 0.00010012939453124999,
+          "motor_nm": -0.21780434304944843,
+          "transfer_mode": "backdriving",
+          "status": "missing_curve",
+          "passes": null,
+          "available_nm": null,
+          "spare_nm": null,
+          "motor_power_mode": "braking",
+          "signed_shaft_power_w": -0.9202024782402071,
+          "shaft_speed_rad_s": 4.224904174804688,
+          "rating_curve": "braking",
+          "time_s": 3.55,
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 0.3875,
+          "joint_angles_rad": [
+            0.11842940747070313,
+            0.23353383319091797,
+            -0.46706766638183594,
+            0.34803675933837885,
+            0.17431912945556644,
+            0.2703926481323242
+          ]
+        }
+      },
+      "j5_wrist_pitch": {
+        "curve": {
+          "acceleration_rad_s2": -0.036105468749999994,
+          "output_nm": 13.112686380388219,
+          "load_at_motor_nm": 0.2950354435587349,
+          "rotor_nm": -0.000144421875,
+          "motor_nm": 0.2948910216837349,
+          "transfer_mode": "backdriving",
+          "status": "missing_curve",
+          "passes": null,
+          "available_nm": null,
+          "spare_nm": null,
+          "motor_power_mode": "braking",
+          "signed_shaft_power_w": -0.005391840428695866,
+          "shaft_speed_rad_s": -0.0182841796875,
+          "rating_curve": "braking",
+          "time_s": 0.025,
+          "segment_index": 0,
+          "start": "folded",
+          "end": "primary",
+          "fraction": 0.0125,
+          "joint_angles_rad": [
+            0.0,
+            0.6999961666259766,
+            -1.3999923332519533,
+            3.833374023437501e-06,
+            0.6999961666259766,
+            5.75006103515625e-06
+          ]
+        },
+        "worst_covered": {
+          "acceleration_rad_s2": -0.0,
+          "output_nm": 13.118359332836636,
+          "load_at_motor_nm": 0.36439887035657326,
+          "rotor_nm": -0.0,
+          "motor_nm": 0.36439887035657326,
+          "transfer_mode": "holding",
+          "status": "within_curve",
+          "passes": true,
+          "available_nm": 1.7,
+          "spare_nm": 1.3356011296434267,
+          "required_nm": 0.36439887035657326,
+          "motor_power_mode": "stationary",
+          "signed_shaft_power_w": -0.0,
+          "shaft_speed_rad_s": -0.0,
+          "rating_curve": "primary",
+          "time_s": 0.0,
+          "segment_index": 0,
+          "start": "folded",
+          "end": "primary",
+          "fraction": 0.0,
+          "joint_angles_rad": [
+            0.0,
+            0.7,
+            -1.4,
+            0.0,
+            0.7,
+            0.0
+          ]
+        },
+        "all_samples_covered": false,
+        "motor_peak": {
+          "acceleration_rad_s2": -0.0,
+          "output_nm": 13.118359332836636,
+          "load_at_motor_nm": 0.36439887035657326,
+          "rotor_nm": -0.0,
+          "motor_nm": 0.36439887035657326,
+          "transfer_mode": "holding",
+          "motor_power_mode": "stationary",
+          "signed_shaft_power_w": -0.0,
+          "shaft_speed_rad_s": -0.0,
+          "rating_curve": "primary",
+          "time_s": 0.0,
+          "segment_index": 0,
+          "start": "folded",
+          "end": "primary",
+          "fraction": 0.0,
+          "joint_angles_rad": [
+            0.0,
+            0.7,
+            -1.4,
+            0.0,
+            0.7,
+            0.0
+          ],
+          "rating_nm": 1.7,
+          "headroom_nm": 1.3356011296434267,
+          "passes": true
+        },
+        "peak_braking_demand": {
+          "acceleration_rad_s2": 0.17578124999999997,
+          "output_nm": 13.079232145380272,
+          "load_at_motor_nm": 0.29428272327105615,
+          "rotor_nm": 0.0007031249999999999,
+          "motor_nm": 0.2949858482710562,
+          "transfer_mode": "backdriving",
+          "status": "missing_curve",
+          "passes": null,
+          "available_nm": null,
+          "spare_nm": null,
+          "motor_power_mode": "braking",
+          "signed_shaft_power_w": -1.944486792802372,
+          "shaft_speed_rad_s": -6.591796874999999,
+          "rating_curve": "braking",
+          "time_s": 1.25,
+          "segment_index": 0,
+          "start": "folded",
+          "end": "primary",
+          "fraction": 0.625,
+          "joint_angles_rad": [
+            0.0,
+            0.55504150390625,
+            -1.1100830078125,
+            0.14495849609375,
+            0.55504150390625,
+            0.217437744140625
+          ]
+        }
+      },
+      "j6_tool_roll": {
+        "curve": {
+          "acceleration_rad_s2": 0.428466796875,
+          "output_nm": -0.017141543490790685,
+          "load_at_motor_nm": -0.001028492609447441,
+          "rotor_nm": 0.00032135009765625,
+          "motor_nm": -0.000707142511791191,
+          "transfer_mode": "backdriving",
+          "status": "missing_curve",
+          "passes": null,
+          "available_nm": null,
+          "spare_nm": null,
+          "motor_power_mode": "braking",
+          "signed_shaft_power_w": -0.0011077965367023027,
+          "shaft_speed_rad_s": 1.5665817260742188,
+          "rating_curve": "braking",
+          "time_s": 0.375,
+          "segment_index": 0,
+          "start": "folded",
+          "end": "primary",
+          "fraction": 0.1875,
+          "joint_angles_rad": [
+            0.0,
+            0.6902462005615234,
+            -1.3804924011230468,
+            0.009753799438476563,
+            0.6902462005615234,
+            0.014630699157714843
+          ]
+        },
+        "worst_covered": {
+          "acceleration_rad_s2": 0.0,
+          "output_nm": -5.231239749988226,
+          "load_at_motor_nm": -0.3874992407398686,
+          "rotor_nm": 0.0,
+          "motor_nm": -0.3874992407398686,
+          "transfer_mode": "holding",
+          "status": "within_curve",
+          "passes": true,
+          "available_nm": 0.7,
+          "spare_nm": 0.3125007592601314,
+          "required_nm": 0.3874992407398686,
+          "motor_power_mode": "stationary",
+          "signed_shaft_power_w": 0.0,
+          "shaft_speed_rad_s": -0.0,
+          "rating_curve": "primary",
+          "time_s": 6.0,
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 1.0,
+          "joint_angles_rad": [
+            0.4,
+            -0.4,
+            0.8,
+            0.7,
+            -0.6,
+            0.2
+          ]
+        },
+        "all_samples_covered": false,
+        "motor_peak": {
+          "acceleration_rad_s2": 0.0,
+          "output_nm": -5.231239749988226,
+          "load_at_motor_nm": -0.3874992407398686,
+          "rotor_nm": 0.0,
+          "motor_nm": -0.3874992407398686,
+          "transfer_mode": "holding",
+          "motor_power_mode": "stationary",
+          "signed_shaft_power_w": 0.0,
+          "shaft_speed_rad_s": -0.0,
+          "rating_curve": "primary",
+          "time_s": 6.0,
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 1.0,
+          "joint_angles_rad": [
+            0.4,
+            -0.4,
+            0.8,
+            0.7,
+            -0.6,
+            0.2
+          ],
+          "rating_nm": 0.7,
+          "headroom_nm": 0.3125007592601314,
+          "passes": true
+        },
+        "peak_braking_demand": {
+          "acceleration_rad_s2": -0.15024023437499992,
+          "output_nm": -3.1785320181136045,
+          "load_at_motor_nm": -0.19071192108681628,
+          "rotor_nm": -0.00011268017578124995,
+          "motor_nm": -0.19082460126259754,
+          "transfer_mode": "backdriving",
+          "status": "missing_curve",
+          "passes": null,
+          "available_nm": null,
+          "spare_nm": null,
+          "motor_power_mode": "braking",
+          "signed_shaft_power_w": -0.016780393786333208,
+          "shaft_speed_rad_s": 0.08793621826171866,
+          "rating_curve": "braking",
+          "time_s": 1.925,
+          "segment_index": 0,
+          "start": "folded",
+          "end": "primary",
+          "fraction": 0.9625,
+          "joint_angles_rad": [
+            0.0,
+            0.5000996251220703,
+            -1.0001992502441406,
+            0.19990037487792972,
+            0.5000996251220703,
+            0.29985056231689455
+          ]
+        }
+      }
+    },
+    "curve_passes": null,
+    "motor_peak_passes": true
+  },
+  {
+    "inputs": {
+      "waypoints": [
+        "folded",
+        "primary",
+        "tilted"
+      ],
+      "intervals_per_segment": 80,
+      "segment_durations_s": [
+        2,
+        4
+      ],
+      "motor_rotor_inertia_kg_m2": {
+        "j1_base_yaw": 5e-05,
+        "j2_shoulder": 0.0005,
+        "j3_elbow": 0.0005,
+        "j4_wrist_roll": 5e-05,
+        "j5_wrist_pitch": 0.0001,
+        "j6_tool_roll": 5e-05
+      },
+      "motor_running_envelopes": {
+        "j1_base_yaw": {
+          "motor_running_curve": [
+            [
+              0,
+              0.1
+            ],
+            [
+              60,
+              0.08
+            ]
+          ],
+          "running_transfer_efficiency": 0.9,
+          "motor_braking_curve": [
+            [
+              0,
+              0.1
+            ],
+            [
+              60,
+              0.08
+            ]
+          ]
+        },
+        "j2_shoulder": {
+          "motor_running_curve": [
+            [
+              0,
+              4.5
+            ],
+            [
+              50,
+              4.2
+            ],
+            [
+              60,
+              3.6
+            ]
+          ],
+          "running_transfer_efficiency": 0.9,
+          "motor_braking_curve": [
+            [
+              0,
+              4.5
+            ],
+            [
+              50,
+              4.2
+            ],
+            [
+              60,
+              3.6
+            ]
+          ]
+        },
+        "j3_elbow": {
+          "motor_running_curve": [
+            [
+              0,
+              3.2
+            ],
+            [
+              110,
+              2.56
+            ]
+          ],
+          "running_transfer_efficiency": 0.9,
+          "motor_braking_curve": [
+            [
+              0,
+              3.2
+            ],
+            [
+              110,
+              2.56
+            ]
+          ]
+        },
+        "j4_wrist_roll": {
+          "motor_running_curve": [
+            [
+              0,
+              0.65
+            ],
+            [
+              80,
+              0.52
+            ]
+          ],
+          "running_transfer_efficiency": 0.9,
+          "motor_braking_curve": [
+            [
+              0,
+              0.65
+            ],
+            [
+              80,
+              0.52
+            ]
+          ]
+        },
+        "j5_wrist_pitch": {
+          "motor_running_curve": [
+            [
+              0,
+              1.7
+            ],
+            [
+              90,
+              1.36
+            ]
+          ],
+          "running_transfer_efficiency": 0.9,
+          "motor_braking_curve": [
+            [
+              0,
+              1.7
+            ],
+            [
+              90,
+              1.36
+            ]
+          ]
+        },
+        "j6_tool_roll": {
+          "motor_running_curve": [
+            [
+              0,
+              0.7
+            ],
+            [
+              80,
+              0.56
+            ]
+          ],
+          "running_transfer_efficiency": 0.9,
+          "motor_braking_curve": [
+            [
+              0,
+              0.7
+            ],
+            [
+              80,
+              0.56
+            ]
+          ]
+        }
+      }
+    },
+    "payload_kg": 20.61,
+    "center_m": [
+      -0.1045,
+      0.03555,
+      -0.00059
+    ],
+    "braking_assumption": "symmetric",
+    "by_joint": {
+      "j1_base_yaw": {
+        "curve": {
+          "acceleration_rad_s2": 0.126,
+          "output_nm": 0.7404364928149189,
+          "load_at_motor_nm": 0.04113536071193993,
+          "rotor_nm": 0.000126,
+          "motor_nm": 0.041261360711939934,
+          "transfer_mode": "motoring",
+          "status": "within_curve",
+          "passes": true,
+          "available_nm": 0.09911800000000001,
+          "spare_nm": 0.05785663928806007,
+          "required_nm": 0.041261360711939934,
+          "motor_power_mode": "driving",
+          "signed_shaft_power_w": 0.10917756044379304,
+          "shaft_speed_rad_s": 2.6459999999999995,
+          "rating_curve": "primary",
+          "time_s": 3.2,
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 0.3,
+          "joint_angles_rad": [
+            0.065232,
+            0.353228,
+            -0.706456,
+            0.28154,
+            0.320612,
+            0.28369199999999994
+          ]
+        },
+        "worst_covered": {
+          "acceleration_rad_s2": 0.126,
+          "output_nm": 0.7404364928149189,
+          "load_at_motor_nm": 0.04113536071193993,
+          "rotor_nm": 0.000126,
+          "motor_nm": 0.041261360711939934,
+          "transfer_mode": "motoring",
+          "status": "within_curve",
+          "passes": true,
+          "available_nm": 0.09911800000000001,
+          "spare_nm": 0.05785663928806007,
+          "required_nm": 0.041261360711939934,
+          "motor_power_mode": "driving",
+          "signed_shaft_power_w": 0.10917756044379304,
+          "shaft_speed_rad_s": 2.6459999999999995,
+          "rating_curve": "primary",
+          "time_s": 3.2,
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 0.3,
+          "joint_angles_rad": [
+            0.065232,
+            0.353228,
+            -0.706456,
+            0.28154,
+            0.320612,
+            0.28369199999999994
+          ]
+        },
+        "all_samples_covered": true,
+        "motor_peak": {
+          "acceleration_rad_s2": 0.126,
+          "output_nm": 0.7404364928149189,
+          "load_at_motor_nm": 0.04113536071193993,
+          "rotor_nm": 0.000126,
+          "motor_nm": 0.041261360711939934,
+          "transfer_mode": "motoring",
+          "motor_power_mode": "driving",
+          "signed_shaft_power_w": 0.10917756044379304,
+          "shaft_speed_rad_s": 2.6459999999999995,
+          "rating_curve": "primary",
+          "time_s": 3.2,
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 0.3,
+          "joint_angles_rad": [
+            0.065232,
+            0.353228,
+            -0.706456,
+            0.28154,
+            0.320612,
+            0.28369199999999994
+          ],
+          "rating_nm": 0.1,
+          "headroom_nm": 0.05873863928806007,
+          "passes": true
+        },
+        "peak_braking_demand": {
+          "acceleration_rad_s2": -0.14385937499999998,
+          "output_nm": -0.8831455541579303,
+          "load_at_motor_nm": -0.039741549937106865,
+          "rotor_nm": -0.000143859375,
+          "motor_nm": -0.039885409312106865,
+          "transfer_mode": "backdriving",
+          "status": "within_curve",
+          "passes": true,
+          "available_nm": 0.09939186718750001,
+          "spare_nm": 0.05950645787539314,
+          "required_nm": 0.039885409312106865,
+          "motor_power_mode": "braking",
+          "signed_shaft_power_w": -0.07276687842805572,
+          "shaft_speed_rad_s": 1.8243984375,
+          "rating_curve": "braking",
+          "time_s": 5.1,
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 0.775,
+          "joint_angles_rad": [
+            0.3684308828125,
+            -0.32896948632812506,
+            0.6579389726562501,
+            0.660538603515625,
+            -0.5131849277343751,
+            0.20789227929687498
+          ]
+        }
+      },
+      "j2_shoulder": {
+        "curve": {
+          "acceleration_rad_s2": 0.0,
+          "output_nm": 110.22859479776562,
+          "load_at_motor_nm": 2.449524328839236,
+          "rotor_nm": 0.0,
+          "motor_nm": 2.449524328839236,
+          "transfer_mode": "holding",
+          "status": "within_curve",
+          "passes": true,
+          "available_nm": 4.5,
+          "spare_nm": 2.050475671160764,
+          "required_nm": 2.449524328839236,
+          "motor_power_mode": "stationary",
+          "signed_shaft_power_w": -0.0,
+          "shaft_speed_rad_s": -0.0,
+          "rating_curve": "primary",
+          "time_s": 6.0,
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 1.0,
+          "joint_angles_rad": [
+            0.4,
+            -0.4,
+            0.8,
+            0.7,
+            -0.6,
+            0.2
+          ]
+        },
+        "worst_covered": {
+          "acceleration_rad_s2": 0.0,
+          "output_nm": 110.22859479776562,
+          "load_at_motor_nm": 2.449524328839236,
+          "rotor_nm": 0.0,
+          "motor_nm": 2.449524328839236,
+          "transfer_mode": "holding",
+          "status": "within_curve",
+          "passes": true,
+          "available_nm": 4.5,
+          "spare_nm": 2.050475671160764,
+          "required_nm": 2.449524328839236,
+          "motor_power_mode": "stationary",
+          "signed_shaft_power_w": -0.0,
+          "shaft_speed_rad_s": -0.0,
+          "rating_curve": "primary",
+          "time_s": 6.0,
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 1.0,
+          "joint_angles_rad": [
+            0.4,
+            -0.4,
+            0.8,
+            0.7,
+            -0.6,
+            0.2
+          ]
+        },
+        "all_samples_covered": true,
+        "motor_peak": {
+          "acceleration_rad_s2": 0.0,
+          "output_nm": 110.22859479776562,
+          "load_at_motor_nm": 2.449524328839236,
+          "rotor_nm": 0.0,
+          "motor_nm": 2.449524328839236,
+          "transfer_mode": "holding",
+          "motor_power_mode": "stationary",
+          "signed_shaft_power_w": -0.0,
+          "shaft_speed_rad_s": -0.0,
+          "rating_curve": "primary",
+          "time_s": 6.0,
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 1.0,
+          "joint_angles_rad": [
+            0.4,
+            -0.4,
+            0.8,
+            0.7,
+            -0.6,
+            0.2
+          ],
+          "rating_nm": 4.5,
+          "headroom_nm": 2.050475671160764,
+          "passes": true
+        },
+        "peak_braking_demand": {
+          "acceleration_rad_s2": 0.08353125000000007,
+          "output_nm": 117.81507028825872,
+          "load_at_motor_nm": 2.120671265188657,
+          "rotor_nm": 0.002088281250000002,
+          "motor_nm": 2.122759546438657,
+          "transfer_mode": "backdriving",
+          "status": "within_curve",
+          "passes": true,
+          "available_nm": 4.37595609375,
+          "spare_nm": 2.2531965473113433,
+          "required_nm": 2.122759546438657,
+          "motor_power_mode": "braking",
+          "signed_shaft_power_w": -43.88589769495487,
+          "shaft_speed_rad_s": -20.673984375,
+          "rating_curve": "braking",
+          "time_s": 4.2,
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 0.55,
+          "joint_angles_rad": [
+            0.23725075000000004,
+            -0.033814187500000065,
+            0.06762837500000013,
+            0.4965634375,
+            -0.15243956250000007,
+            0.2406873125
+          ]
+        }
+      },
+      "j3_elbow": {
+        "curve": {
+          "acceleration_rad_s2": -0.04216113281249985,
+          "output_nm": 70.17759883005836,
+          "load_at_motor_nm": 1.5595021962235192,
+          "rotor_nm": -0.0010540283203124962,
+          "motor_nm": 1.5584481679032067,
+          "transfer_mode": "motoring",
+          "status": "within_curve",
+          "passes": true,
+          "available_nm": 2.954852176846591,
+          "spare_nm": 1.3964040089433842,
+          "required_nm": 1.5584481679032067,
+          "motor_power_mode": "driving",
+          "signed_shaft_power_w": 65.66487397574666,
+          "shaft_speed_rad_s": 42.13478210449219,
+          "rating_curve": "primary",
+          "time_s": 4.05,
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 0.5125,
+          "joint_angles_rad": [
+            0.20937109448242183,
+            0.028915037414550898,
+            -0.057830074829101796,
+            0.4617138681030272,
+            -0.07577050982666,
+            0.24765722637939452
+          ]
+        },
+        "worst_covered": {
+          "acceleration_rad_s2": -0.04216113281249985,
+          "output_nm": 70.17759883005836,
+          "load_at_motor_nm": 1.5595021962235192,
+          "rotor_nm": -0.0010540283203124962,
+          "motor_nm": 1.5584481679032067,
+          "transfer_mode": "motoring",
+          "status": "within_curve",
+          "passes": true,
+          "available_nm": 2.954852176846591,
+          "spare_nm": 1.3964040089433842,
+          "required_nm": 1.5584481679032067,
+          "motor_power_mode": "driving",
+          "signed_shaft_power_w": 65.66487397574666,
+          "shaft_speed_rad_s": 42.13478210449219,
+          "rating_curve": "primary",
+          "time_s": 4.05,
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 0.5125,
+          "joint_angles_rad": [
+            0.20937109448242183,
+            0.028915037414550898,
+            -0.057830074829101796,
+            0.4617138681030272,
+            -0.07577050982666,
+            0.24765722637939452
+          ]
+        },
+        "all_samples_covered": true,
+        "motor_peak": {
+          "acceleration_rad_s2": -0.12585058593749993,
+          "output_nm": 70.31615009818368,
+          "load_at_motor_nm": 1.5625811132929708,
+          "rotor_nm": -0.0031462646484374983,
+          "motor_nm": 1.5594348486445333,
+          "transfer_mode": "motoring",
+          "motor_power_mode": "driving",
+          "signed_shaft_power_w": 65.05061687256966,
+          "shaft_speed_rad_s": 41.71422546386719,
+          "rating_curve": "primary",
+          "time_s": 4.15,
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 0.5375,
+          "joint_angles_rad": [
+            0.22801970922851558,
+            -0.013044345764160054,
+            0.026088691528320107,
+            0.4850246365356445,
+            -0.1270542003784178,
+            0.24299507269287113
+          ],
+          "rating_nm": 3.2,
+          "headroom_nm": 1.6405651513554669,
+          "passes": true
+        }
+      },
+      "j4_wrist_roll": {
+        "curve": {
+          "acceleration_rad_s2": 0.10012939453124999,
+          "output_nm": -4.8423216098662145,
+          "load_at_motor_nm": -0.21790447244397967,
+          "rotor_nm": 0.00010012939453124999,
+          "motor_nm": -0.21780434304944843,
+          "transfer_mode": "backdriving",
+          "status": "within_curve",
+          "passes": true,
+          "available_nm": 0.6431345307159424,
+          "spare_nm": 0.425330187666494,
+          "required_nm": 0.21780434304944843,
+          "motor_power_mode": "braking",
+          "signed_shaft_power_w": -0.9202024782402071,
+          "shaft_speed_rad_s": 4.224904174804688,
+          "rating_curve": "braking",
+          "time_s": 3.55,
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 0.3875,
+          "joint_angles_rad": [
+            0.11842940747070313,
+            0.23353383319091797,
+            -0.46706766638183594,
+            0.34803675933837885,
+            0.17431912945556644,
+            0.2703926481323242
+          ]
+        },
+        "worst_covered": {
+          "acceleration_rad_s2": 0.10012939453124999,
+          "output_nm": -4.8423216098662145,
+          "load_at_motor_nm": -0.21790447244397967,
+          "rotor_nm": 0.00010012939453124999,
+          "motor_nm": -0.21780434304944843,
+          "transfer_mode": "backdriving",
+          "status": "within_curve",
+          "passes": true,
+          "available_nm": 0.6431345307159424,
+          "spare_nm": 0.425330187666494,
+          "required_nm": 0.21780434304944843,
+          "motor_power_mode": "braking",
+          "signed_shaft_power_w": -0.9202024782402071,
+          "shaft_speed_rad_s": 4.224904174804688,
+          "rating_curve": "braking",
+          "time_s": 3.55,
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 0.3875,
+          "joint_angles_rad": [
+            0.11842940747070313,
+            0.23353383319091797,
+            -0.46706766638183594,
+            0.34803675933837885,
+            0.17431912945556644,
+            0.2703926481323242
+          ]
+        },
+        "all_samples_covered": true,
+        "motor_peak": {
+          "acceleration_rad_s2": -0.0,
+          "output_nm": -3.9856631301649754,
+          "load_at_motor_nm": -0.22142572945360975,
+          "rotor_nm": -0.0,
+          "motor_nm": -0.22142572945360975,
+          "transfer_mode": "holding",
+          "motor_power_mode": "stationary",
+          "signed_shaft_power_w": -0.0,
+          "shaft_speed_rad_s": 0.0,
+          "rating_curve": "primary",
+          "time_s": 2.0,
+          "segment_index": 0,
+          "start": "folded",
+          "end": "primary",
+          "fraction": 1.0,
+          "joint_angles_rad": [
+            0.0,
+            0.5,
+            -1.0,
+            0.2,
+            0.5,
+            0.3
+          ],
+          "rating_nm": 0.65,
+          "headroom_nm": 0.4285742705463903,
+          "passes": true
+        },
+        "peak_braking_demand": {
+          "acceleration_rad_s2": 0.10012939453124999,
+          "output_nm": -4.8423216098662145,
+          "load_at_motor_nm": -0.21790447244397967,
+          "rotor_nm": 0.00010012939453124999,
+          "motor_nm": -0.21780434304944843,
+          "transfer_mode": "backdriving",
+          "status": "within_curve",
+          "passes": true,
+          "available_nm": 0.6431345307159424,
+          "spare_nm": 0.425330187666494,
+          "required_nm": 0.21780434304944843,
+          "motor_power_mode": "braking",
+          "signed_shaft_power_w": -0.9202024782402071,
+          "shaft_speed_rad_s": 4.224904174804688,
+          "rating_curve": "braking",
+          "time_s": 3.55,
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 0.3875,
+          "joint_angles_rad": [
+            0.11842940747070313,
+            0.23353383319091797,
+            -0.46706766638183594,
+            0.34803675933837885,
+            0.17431912945556644,
+            0.2703926481323242
+          ]
+        }
+      },
+      "j5_wrist_pitch": {
+        "curve": {
+          "acceleration_rad_s2": -0.0,
+          "output_nm": 13.118359332836636,
+          "load_at_motor_nm": 0.36439887035657326,
+          "rotor_nm": -0.0,
+          "motor_nm": 0.36439887035657326,
+          "transfer_mode": "holding",
+          "status": "within_curve",
+          "passes": true,
+          "available_nm": 1.7,
+          "spare_nm": 1.3356011296434267,
+          "required_nm": 0.36439887035657326,
+          "motor_power_mode": "stationary",
+          "signed_shaft_power_w": -0.0,
+          "shaft_speed_rad_s": -0.0,
+          "rating_curve": "primary",
+          "time_s": 0.0,
+          "segment_index": 0,
+          "start": "folded",
+          "end": "primary",
+          "fraction": 0.0,
+          "joint_angles_rad": [
+            0.0,
+            0.7,
+            -1.4,
+            0.0,
+            0.7,
+            0.0
+          ]
+        },
+        "worst_covered": {
+          "acceleration_rad_s2": -0.0,
+          "output_nm": 13.118359332836636,
+          "load_at_motor_nm": 0.36439887035657326,
+          "rotor_nm": -0.0,
+          "motor_nm": 0.36439887035657326,
+          "transfer_mode": "holding",
+          "status": "within_curve",
+          "passes": true,
+          "available_nm": 1.7,
+          "spare_nm": 1.3356011296434267,
+          "required_nm": 0.36439887035657326,
+          "motor_power_mode": "stationary",
+          "signed_shaft_power_w": -0.0,
+          "shaft_speed_rad_s": -0.0,
+          "rating_curve": "primary",
+          "time_s": 0.0,
+          "segment_index": 0,
+          "start": "folded",
+          "end": "primary",
+          "fraction": 0.0,
+          "joint_angles_rad": [
+            0.0,
+            0.7,
+            -1.4,
+            0.0,
+            0.7,
+            0.0
+          ]
+        },
+        "all_samples_covered": true,
+        "motor_peak": {
+          "acceleration_rad_s2": -0.0,
+          "output_nm": 13.118359332836636,
+          "load_at_motor_nm": 0.36439887035657326,
+          "rotor_nm": -0.0,
+          "motor_nm": 0.36439887035657326,
+          "transfer_mode": "holding",
+          "motor_power_mode": "stationary",
+          "signed_shaft_power_w": -0.0,
+          "shaft_speed_rad_s": -0.0,
+          "rating_curve": "primary",
+          "time_s": 0.0,
+          "segment_index": 0,
+          "start": "folded",
+          "end": "primary",
+          "fraction": 0.0,
+          "joint_angles_rad": [
+            0.0,
+            0.7,
+            -1.4,
+            0.0,
+            0.7,
+            0.0
+          ],
+          "rating_nm": 1.7,
+          "headroom_nm": 1.3356011296434267,
+          "passes": true
+        },
+        "peak_braking_demand": {
+          "acceleration_rad_s2": 0.17578124999999997,
+          "output_nm": 13.079232145380272,
+          "load_at_motor_nm": 0.29428272327105615,
+          "rotor_nm": 0.0007031249999999999,
+          "motor_nm": 0.2949858482710562,
+          "transfer_mode": "backdriving",
+          "status": "within_curve",
+          "passes": true,
+          "available_nm": 1.67509765625,
+          "spare_nm": 1.3801118079789438,
+          "required_nm": 0.2949858482710562,
+          "motor_power_mode": "braking",
+          "signed_shaft_power_w": -1.944486792802372,
+          "shaft_speed_rad_s": -6.591796874999999,
+          "rating_curve": "braking",
+          "time_s": 1.25,
+          "segment_index": 0,
+          "start": "folded",
+          "end": "primary",
+          "fraction": 0.625,
+          "joint_angles_rad": [
+            0.0,
+            0.55504150390625,
+            -1.1100830078125,
+            0.14495849609375,
+            0.55504150390625,
+            0.217437744140625
+          ]
+        }
+      },
+      "j6_tool_roll": {
+        "curve": {
+          "acceleration_rad_s2": 0.0,
+          "output_nm": -5.231239749988226,
+          "load_at_motor_nm": -0.3874992407398686,
+          "rotor_nm": 0.0,
+          "motor_nm": -0.3874992407398686,
+          "transfer_mode": "holding",
+          "status": "within_curve",
+          "passes": true,
+          "available_nm": 0.7,
+          "spare_nm": 0.3125007592601314,
+          "required_nm": 0.3874992407398686,
+          "motor_power_mode": "stationary",
+          "signed_shaft_power_w": 0.0,
+          "shaft_speed_rad_s": -0.0,
+          "rating_curve": "primary",
+          "time_s": 6.0,
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 1.0,
+          "joint_angles_rad": [
+            0.4,
+            -0.4,
+            0.8,
+            0.7,
+            -0.6,
+            0.2
+          ]
+        },
+        "worst_covered": {
+          "acceleration_rad_s2": 0.0,
+          "output_nm": -5.231239749988226,
+          "load_at_motor_nm": -0.3874992407398686,
+          "rotor_nm": 0.0,
+          "motor_nm": -0.3874992407398686,
+          "transfer_mode": "holding",
+          "status": "within_curve",
+          "passes": true,
+          "available_nm": 0.7,
+          "spare_nm": 0.3125007592601314,
+          "required_nm": 0.3874992407398686,
+          "motor_power_mode": "stationary",
+          "signed_shaft_power_w": 0.0,
+          "shaft_speed_rad_s": -0.0,
+          "rating_curve": "primary",
+          "time_s": 6.0,
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 1.0,
+          "joint_angles_rad": [
+            0.4,
+            -0.4,
+            0.8,
+            0.7,
+            -0.6,
+            0.2
+          ]
+        },
+        "all_samples_covered": true,
+        "motor_peak": {
+          "acceleration_rad_s2": 0.0,
+          "output_nm": -5.231239749988226,
+          "load_at_motor_nm": -0.3874992407398686,
+          "rotor_nm": 0.0,
+          "motor_nm": -0.3874992407398686,
+          "transfer_mode": "holding",
+          "motor_power_mode": "stationary",
+          "signed_shaft_power_w": 0.0,
+          "shaft_speed_rad_s": -0.0,
+          "rating_curve": "primary",
+          "time_s": 6.0,
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 1.0,
+          "joint_angles_rad": [
+            0.4,
+            -0.4,
+            0.8,
+            0.7,
+            -0.6,
+            0.2
+          ],
+          "rating_nm": 0.7,
+          "headroom_nm": 0.3125007592601314,
+          "passes": true
+        },
+        "peak_braking_demand": {
+          "acceleration_rad_s2": -0.15024023437499992,
+          "output_nm": -3.1785320181136045,
+          "load_at_motor_nm": -0.19071192108681628,
+          "rotor_nm": -0.00011268017578124995,
+          "motor_nm": -0.19082460126259754,
+          "transfer_mode": "backdriving",
+          "status": "within_curve",
+          "passes": true,
+          "available_nm": 0.699846111618042,
+          "spare_nm": 0.5090215103554444,
+          "required_nm": 0.19082460126259754,
+          "motor_power_mode": "braking",
+          "signed_shaft_power_w": -0.016780393786333208,
+          "shaft_speed_rad_s": 0.08793621826171866,
+          "rating_curve": "braking",
+          "time_s": 1.925,
+          "segment_index": 0,
+          "start": "folded",
+          "end": "primary",
+          "fraction": 0.9625,
+          "joint_angles_rad": [
+            0.0,
+            0.5000996251220703,
+            -1.0001992502441406,
+            0.19990037487792972,
+            0.5000996251220703,
+            0.29985056231689455
+          ]
+        }
+      }
+    },
+    "curve_passes": true,
+    "motor_peak_passes": true
+  },
+  {
+    "inputs": {
+      "waypoints": [
+        "folded",
+        "primary",
+        "tilted"
+      ],
+      "intervals_per_segment": 80,
+      "segment_durations_s": [
+        4,
+        4
+      ],
+      "motor_rotor_inertia_kg_m2": {
+        "j1_base_yaw": 5e-05,
+        "j2_shoulder": 0.0005,
+        "j3_elbow": 0.0005,
+        "j4_wrist_roll": 5e-05,
+        "j5_wrist_pitch": 0.0001,
+        "j6_tool_roll": 5e-05
+      },
+      "motor_running_envelopes": {
+        "j1_base_yaw": {
+          "motor_running_curve": [
+            [
+              0,
+              0.1
+            ],
+            [
+              60,
+              0.08
+            ]
+          ],
+          "running_transfer_efficiency": 0.9
+        },
+        "j2_shoulder": {
+          "motor_running_curve": [
+            [
+              0,
+              4.5
+            ],
+            [
+              50,
+              4.2
+            ],
+            [
+              60,
+              3.6
+            ]
+          ],
+          "running_transfer_efficiency": 0.9
+        },
+        "j3_elbow": {
+          "motor_running_curve": [
+            [
+              0,
+              3.2
+            ],
+            [
+              110,
+              2.56
+            ]
+          ],
+          "running_transfer_efficiency": 0.9
+        },
+        "j4_wrist_roll": {
+          "motor_running_curve": [
+            [
+              0,
+              0.65
+            ],
+            [
+              80,
+              0.52
+            ]
+          ],
+          "running_transfer_efficiency": 0.9
+        },
+        "j5_wrist_pitch": {
+          "motor_running_curve": [
+            [
+              0,
+              1.7
+            ],
+            [
+              90,
+              1.36
+            ]
+          ],
+          "running_transfer_efficiency": 0.9
+        },
+        "j6_tool_roll": {
+          "motor_running_curve": [
+            [
+              0,
+              0.7
+            ],
+            [
+              80,
+              0.56
+            ]
+          ],
+          "running_transfer_efficiency": 0.9
+        }
+      }
+    },
+    "payload_kg": 20.61,
+    "center_m": [
+      -0.1045,
+      0.03555,
+      -0.00059
+    ],
+    "braking_assumption": "unspecified",
+    "by_joint": {
+      "j1_base_yaw": {
+        "curve": {
+          "acceleration_rad_s2": -0.027966796874999984,
+          "output_nm": -0.02333290200114903,
+          "load_at_motor_nm": -0.0010499805900517066,
+          "rotor_nm": -2.7966796874999983e-05,
+          "motor_nm": -0.0010779473869267065,
+          "transfer_mode": "backdriving",
+          "status": "missing_curve",
+          "passes": null,
+          "available_nm": null,
+          "spare_nm": null,
+          "motor_power_mode": "braking",
+          "signed_shaft_power_w": -0.0039969546965730775,
+          "shaft_speed_rad_s": 3.7079311523437504,
+          "rating_curve": "braking",
+          "time_s": 6.15,
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 0.5375,
+          "joint_angles_rad": [
+            0.22801970922851558,
+            -0.013044345764160054,
+            0.026088691528320107,
+            0.4850246365356445,
+            -0.1270542003784178,
+            0.24299507269287113
+          ]
+        },
+        "worst_covered": {
+          "acceleration_rad_s2": 0.126,
+          "output_nm": 0.7404364928149189,
+          "load_at_motor_nm": 0.04113536071193993,
+          "rotor_nm": 0.000126,
+          "motor_nm": 0.041261360711939934,
+          "transfer_mode": "motoring",
+          "status": "within_curve",
+          "passes": true,
+          "available_nm": 0.09911800000000001,
+          "spare_nm": 0.05785663928806007,
+          "required_nm": 0.041261360711939934,
+          "motor_power_mode": "driving",
+          "signed_shaft_power_w": 0.10917756044379304,
+          "shaft_speed_rad_s": 2.6459999999999995,
+          "rating_curve": "primary",
+          "time_s": 5.2,
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 0.3,
+          "joint_angles_rad": [
+            0.065232,
+            0.353228,
+            -0.706456,
+            0.28154,
+            0.320612,
+            0.28369199999999994
+          ]
+        },
+        "all_samples_covered": false,
+        "motor_peak": {
+          "acceleration_rad_s2": 0.126,
+          "output_nm": 0.7404364928149189,
+          "load_at_motor_nm": 0.04113536071193993,
+          "rotor_nm": 0.000126,
+          "motor_nm": 0.041261360711939934,
+          "transfer_mode": "motoring",
+          "motor_power_mode": "driving",
+          "signed_shaft_power_w": 0.10917756044379304,
+          "shaft_speed_rad_s": 2.6459999999999995,
+          "rating_curve": "primary",
+          "time_s": 5.2,
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 0.3,
+          "joint_angles_rad": [
+            0.065232,
+            0.353228,
+            -0.706456,
+            0.28154,
+            0.320612,
+            0.28369199999999994
+          ],
+          "rating_nm": 0.1,
+          "headroom_nm": 0.05873863928806007,
+          "passes": true
+        },
+        "peak_braking_demand": {
+          "acceleration_rad_s2": -0.14385937499999998,
+          "output_nm": -0.8831455541579303,
+          "load_at_motor_nm": -0.039741549937106865,
+          "rotor_nm": -0.000143859375,
+          "motor_nm": -0.039885409312106865,
+          "transfer_mode": "backdriving",
+          "status": "missing_curve",
+          "passes": null,
+          "available_nm": null,
+          "spare_nm": null,
+          "motor_power_mode": "braking",
+          "signed_shaft_power_w": -0.07276687842805572,
+          "shaft_speed_rad_s": 1.8243984375,
+          "rating_curve": "braking",
+          "time_s": 7.1,
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 0.775,
+          "joint_angles_rad": [
+            0.3684308828125,
+            -0.32896948632812506,
+            0.6579389726562501,
+            0.660538603515625,
+            -0.5131849277343751,
+            0.20789227929687498
+          ]
+        }
+      },
+      "j2_shoulder": {
+        "curve": {
+          "acceleration_rad_s2": -0.009026367187499999,
+          "output_nm": 92.43387301902452,
+          "load_at_motor_nm": 1.6638097143424415,
+          "rotor_nm": -0.00022565917968749998,
+          "motor_nm": 1.663584055162754,
+          "transfer_mode": "backdriving",
+          "status": "missing_curve",
+          "passes": null,
+          "available_nm": null,
+          "spare_nm": null,
+          "motor_power_mode": "braking",
+          "signed_shaft_power_w": -0.019010793618659816,
+          "shaft_speed_rad_s": -0.0114276123046875,
+          "rating_curve": "braking",
+          "time_s": 0.05,
+          "segment_index": 0,
+          "start": "folded",
+          "end": "primary",
+          "fraction": 0.0125,
+          "joint_angles_rad": [
+            0.0,
+            0.6999961666259766,
+            -1.3999923332519533,
+            3.833374023437501e-06,
+            0.6999961666259766,
+            5.75006103515625e-06
+          ]
+        },
+        "worst_covered": {
+          "acceleration_rad_s2": 0.0,
+          "output_nm": 110.22859479776562,
+          "load_at_motor_nm": 2.449524328839236,
+          "rotor_nm": 0.0,
+          "motor_nm": 2.449524328839236,
+          "transfer_mode": "holding",
+          "status": "within_curve",
+          "passes": true,
+          "available_nm": 4.5,
+          "spare_nm": 2.050475671160764,
+          "required_nm": 2.449524328839236,
+          "motor_power_mode": "stationary",
+          "signed_shaft_power_w": -0.0,
+          "shaft_speed_rad_s": -0.0,
+          "rating_curve": "primary",
+          "time_s": 8.0,
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 1.0,
+          "joint_angles_rad": [
+            0.4,
+            -0.4,
+            0.8,
+            0.7,
+            -0.6,
+            0.2
+          ]
+        },
+        "all_samples_covered": false,
+        "motor_peak": {
+          "acceleration_rad_s2": 0.0,
+          "output_nm": 110.22859479776562,
+          "load_at_motor_nm": 2.449524328839236,
+          "rotor_nm": 0.0,
+          "motor_nm": 2.449524328839236,
+          "transfer_mode": "holding",
+          "motor_power_mode": "stationary",
+          "signed_shaft_power_w": -0.0,
+          "shaft_speed_rad_s": -0.0,
+          "rating_curve": "primary",
+          "time_s": 8.0,
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 1.0,
+          "joint_angles_rad": [
+            0.4,
+            -0.4,
+            0.8,
+            0.7,
+            -0.6,
+            0.2
+          ],
+          "rating_nm": 4.5,
+          "headroom_nm": 2.050475671160764,
+          "passes": true
+        },
+        "peak_braking_demand": {
+          "acceleration_rad_s2": 0.08353125000000007,
+          "output_nm": 117.81507028825872,
+          "load_at_motor_nm": 2.120671265188657,
+          "rotor_nm": 0.002088281250000002,
+          "motor_nm": 2.122759546438657,
+          "transfer_mode": "backdriving",
+          "status": "missing_curve",
+          "passes": null,
+          "available_nm": null,
+          "spare_nm": null,
+          "motor_power_mode": "braking",
+          "signed_shaft_power_w": -43.88589769495487,
+          "shaft_speed_rad_s": -20.673984375,
+          "rating_curve": "braking",
+          "time_s": 6.2,
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 0.55,
+          "joint_angles_rad": [
+            0.23725075000000004,
+            -0.033814187500000065,
+            0.06762837500000013,
+            0.4965634375,
+            -0.15243956250000007,
+            0.2406873125
+          ]
+        }
+      },
+      "j3_elbow": {
+        "curve": {
+          "acceleration_rad_s2": -0.04216113281249985,
+          "output_nm": 70.17759883005836,
+          "load_at_motor_nm": 1.5595021962235192,
+          "rotor_nm": -0.0010540283203124962,
+          "motor_nm": 1.5584481679032067,
+          "transfer_mode": "motoring",
+          "status": "within_curve",
+          "passes": true,
+          "available_nm": 2.954852176846591,
+          "spare_nm": 1.3964040089433842,
+          "required_nm": 1.5584481679032067,
+          "motor_power_mode": "driving",
+          "signed_shaft_power_w": 65.66487397574666,
+          "shaft_speed_rad_s": 42.13478210449219,
+          "rating_curve": "primary",
+          "time_s": 6.05,
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 0.5125,
+          "joint_angles_rad": [
+            0.20937109448242183,
+            0.028915037414550898,
+            -0.057830074829101796,
+            0.4617138681030272,
+            -0.07577050982666,
+            0.24765722637939452
+          ]
+        },
+        "worst_covered": {
+          "acceleration_rad_s2": -0.04216113281249985,
+          "output_nm": 70.17759883005836,
+          "load_at_motor_nm": 1.5595021962235192,
+          "rotor_nm": -0.0010540283203124962,
+          "motor_nm": 1.5584481679032067,
+          "transfer_mode": "motoring",
+          "status": "within_curve",
+          "passes": true,
+          "available_nm": 2.954852176846591,
+          "spare_nm": 1.3964040089433842,
+          "required_nm": 1.5584481679032067,
+          "motor_power_mode": "driving",
+          "signed_shaft_power_w": 65.66487397574666,
+          "shaft_speed_rad_s": 42.13478210449219,
+          "rating_curve": "primary",
+          "time_s": 6.05,
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 0.5125,
+          "joint_angles_rad": [
+            0.20937109448242183,
+            0.028915037414550898,
+            -0.057830074829101796,
+            0.4617138681030272,
+            -0.07577050982666,
+            0.24765722637939452
+          ]
+        },
+        "all_samples_covered": true,
+        "motor_peak": {
+          "acceleration_rad_s2": -0.12585058593749993,
+          "output_nm": 70.31615009818368,
+          "load_at_motor_nm": 1.5625811132929708,
+          "rotor_nm": -0.0031462646484374983,
+          "motor_nm": 1.5594348486445333,
+          "transfer_mode": "motoring",
+          "motor_power_mode": "driving",
+          "signed_shaft_power_w": 65.05061687256966,
+          "shaft_speed_rad_s": 41.71422546386719,
+          "rating_curve": "primary",
+          "time_s": 6.15,
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 0.5375,
+          "joint_angles_rad": [
+            0.22801970922851558,
+            -0.013044345764160054,
+            0.026088691528320107,
+            0.4850246365356445,
+            -0.1270542003784178,
+            0.24299507269287113
+          ],
+          "rating_nm": 3.2,
+          "headroom_nm": 1.6405651513554669,
+          "passes": true
+        }
+      },
+      "j4_wrist_roll": {
+        "curve": {
+          "acceleration_rad_s2": 0.0090263671875,
+          "output_nm": -0.006314101299157756,
+          "load_at_motor_nm": -0.000284134558462099,
+          "rotor_nm": 9.026367187500001e-06,
+          "motor_nm": -0.000275108191274599,
+          "transfer_mode": "backdriving",
+          "status": "missing_curve",
+          "passes": null,
+          "available_nm": null,
+          "spare_nm": null,
+          "motor_power_mode": "braking",
+          "signed_shaft_power_w": -1.2575319006919723e-06,
+          "shaft_speed_rad_s": 0.004571044921875001,
+          "rating_curve": "braking",
+          "time_s": 0.05,
+          "segment_index": 0,
+          "start": "folded",
+          "end": "primary",
+          "fraction": 0.0125,
+          "joint_angles_rad": [
+            0.0,
+            0.6999961666259766,
+            -1.3999923332519533,
+            3.833374023437501e-06,
+            0.6999961666259766,
+            5.75006103515625e-06
+          ]
+        },
+        "worst_covered": {
+          "acceleration_rad_s2": -0.0,
+          "output_nm": -3.9856631301649754,
+          "load_at_motor_nm": -0.22142572945360975,
+          "rotor_nm": -0.0,
+          "motor_nm": -0.22142572945360975,
+          "transfer_mode": "holding",
+          "status": "within_curve",
+          "passes": true,
+          "available_nm": 0.65,
+          "spare_nm": 0.4285742705463903,
+          "required_nm": 0.22142572945360975,
+          "motor_power_mode": "stationary",
+          "signed_shaft_power_w": -0.0,
+          "shaft_speed_rad_s": 0.0,
+          "rating_curve": "primary",
+          "time_s": 4.0,
+          "segment_index": 0,
+          "start": "folded",
+          "end": "primary",
+          "fraction": 1.0,
+          "joint_angles_rad": [
+            0.0,
+            0.5,
+            -1.0,
+            0.2,
+            0.5,
+            0.3
+          ]
+        },
+        "all_samples_covered": false,
+        "motor_peak": {
+          "acceleration_rad_s2": -0.0,
+          "output_nm": -3.9856631301649754,
+          "load_at_motor_nm": -0.22142572945360975,
+          "rotor_nm": -0.0,
+          "motor_nm": -0.22142572945360975,
+          "transfer_mode": "holding",
+          "motor_power_mode": "stationary",
+          "signed_shaft_power_w": -0.0,
+          "shaft_speed_rad_s": 0.0,
+          "rating_curve": "primary",
+          "time_s": 4.0,
+          "segment_index": 0,
+          "start": "folded",
+          "end": "primary",
+          "fraction": 1.0,
+          "joint_angles_rad": [
+            0.0,
+            0.5,
+            -1.0,
+            0.2,
+            0.5,
+            0.3
+          ],
+          "rating_nm": 0.65,
+          "headroom_nm": 0.4285742705463903,
+          "passes": true
+        },
+        "peak_braking_demand": {
+          "acceleration_rad_s2": 0.10012939453124999,
+          "output_nm": -4.8423216098662145,
+          "load_at_motor_nm": -0.21790447244397967,
+          "rotor_nm": 0.00010012939453124999,
+          "motor_nm": -0.21780434304944843,
+          "transfer_mode": "backdriving",
+          "status": "missing_curve",
+          "passes": null,
+          "available_nm": null,
+          "spare_nm": null,
+          "motor_power_mode": "braking",
+          "signed_shaft_power_w": -0.9202024782402071,
+          "shaft_speed_rad_s": 4.224904174804688,
+          "rating_curve": "braking",
+          "time_s": 5.55,
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 0.3875,
+          "joint_angles_rad": [
+            0.11842940747070313,
+            0.23353383319091797,
+            -0.46706766638183594,
+            0.34803675933837885,
+            0.17431912945556644,
+            0.2703926481323242
+          ]
+        }
+      },
+      "j5_wrist_pitch": {
+        "curve": {
+          "acceleration_rad_s2": -0.009026367187499999,
+          "output_nm": 13.116941144091712,
+          "load_at_motor_nm": 0.2951311757420635,
+          "rotor_nm": -3.610546875e-05,
+          "motor_nm": 0.2950950702733135,
+          "transfer_mode": "backdriving",
+          "status": "missing_curve",
+          "passes": null,
+          "available_nm": null,
+          "spare_nm": null,
+          "motor_power_mode": "braking",
+          "signed_shaft_power_w": -0.0026977856448863516,
+          "shaft_speed_rad_s": -0.00914208984375,
+          "rating_curve": "braking",
+          "time_s": 0.05,
+          "segment_index": 0,
+          "start": "folded",
+          "end": "primary",
+          "fraction": 0.0125,
+          "joint_angles_rad": [
+            0.0,
+            0.6999961666259766,
+            -1.3999923332519533,
+            3.833374023437501e-06,
+            0.6999961666259766,
+            5.75006103515625e-06
+          ]
+        },
+        "worst_covered": {
+          "acceleration_rad_s2": -0.0,
+          "output_nm": 13.118359332836636,
+          "load_at_motor_nm": 0.36439887035657326,
+          "rotor_nm": -0.0,
+          "motor_nm": 0.36439887035657326,
+          "transfer_mode": "holding",
+          "status": "within_curve",
+          "passes": true,
+          "available_nm": 1.7,
+          "spare_nm": 1.3356011296434267,
+          "required_nm": 0.36439887035657326,
+          "motor_power_mode": "stationary",
+          "signed_shaft_power_w": -0.0,
+          "shaft_speed_rad_s": -0.0,
+          "rating_curve": "primary",
+          "time_s": 0.0,
+          "segment_index": 0,
+          "start": "folded",
+          "end": "primary",
+          "fraction": 0.0,
+          "joint_angles_rad": [
+            0.0,
+            0.7,
+            -1.4,
+            0.0,
+            0.7,
+            0.0
+          ]
+        },
+        "all_samples_covered": false,
+        "motor_peak": {
+          "acceleration_rad_s2": -0.0,
+          "output_nm": 13.118359332836636,
+          "load_at_motor_nm": 0.36439887035657326,
+          "rotor_nm": -0.0,
+          "motor_nm": 0.36439887035657326,
+          "transfer_mode": "holding",
+          "motor_power_mode": "stationary",
+          "signed_shaft_power_w": -0.0,
+          "shaft_speed_rad_s": -0.0,
+          "rating_curve": "primary",
+          "time_s": 0.0,
+          "segment_index": 0,
+          "start": "folded",
+          "end": "primary",
+          "fraction": 0.0,
+          "joint_angles_rad": [
+            0.0,
+            0.7,
+            -1.4,
+            0.0,
+            0.7,
+            0.0
+          ],
+          "rating_nm": 1.7,
+          "headroom_nm": 1.3356011296434267,
+          "passes": true
+        },
+        "peak_braking_demand": {
+          "acceleration_rad_s2": -0.009026367187499999,
+          "output_nm": 13.116941144091712,
+          "load_at_motor_nm": 0.2951311757420635,
+          "rotor_nm": -3.610546875e-05,
+          "motor_nm": 0.2950950702733135,
+          "transfer_mode": "backdriving",
+          "status": "missing_curve",
+          "passes": null,
+          "available_nm": null,
+          "spare_nm": null,
+          "motor_power_mode": "braking",
+          "signed_shaft_power_w": -0.0026977856448863516,
+          "shaft_speed_rad_s": -0.00914208984375,
+          "rating_curve": "braking",
+          "time_s": 0.05,
+          "segment_index": 0,
+          "start": "folded",
+          "end": "primary",
+          "fraction": 0.0125,
+          "joint_angles_rad": [
+            0.0,
+            0.6999961666259766,
+            -1.3999923332519533,
+            3.833374023437501e-06,
+            0.6999961666259766,
+            5.75006103515625e-06
+          ]
+        }
+      },
+      "j6_tool_roll": {
+        "curve": {
+          "acceleration_rad_s2": 0.10557421875,
+          "output_nm": -0.008103097430449875,
+          "load_at_motor_nm": -0.0004861858458269926,
+          "rotor_nm": 7.91806640625e-05,
+          "motor_nm": -0.00040700518176449256,
+          "transfer_mode": "backdriving",
+          "status": "missing_curve",
+          "passes": null,
+          "available_nm": null,
+          "spare_nm": null,
+          "motor_power_mode": "braking",
+          "signed_shaft_power_w": -0.00028632397197834335,
+          "shaft_speed_rad_s": 0.7034897460937498,
+          "rating_curve": "braking",
+          "time_s": 0.7,
+          "segment_index": 0,
+          "start": "folded",
+          "end": "primary",
+          "fraction": 0.175,
+          "joint_angles_rad": [
+            0.0,
+            0.69189796484375,
+            -1.3837959296875,
+            0.008102035156249998,
+            0.69189796484375,
+            0.012153052734374998
+          ]
+        },
+        "worst_covered": {
+          "acceleration_rad_s2": 0.0,
+          "output_nm": -5.231239749988226,
+          "load_at_motor_nm": -0.3874992407398686,
+          "rotor_nm": 0.0,
+          "motor_nm": -0.3874992407398686,
+          "transfer_mode": "holding",
+          "status": "within_curve",
+          "passes": true,
+          "available_nm": 0.7,
+          "spare_nm": 0.3125007592601314,
+          "required_nm": 0.3874992407398686,
+          "motor_power_mode": "stationary",
+          "signed_shaft_power_w": 0.0,
+          "shaft_speed_rad_s": -0.0,
+          "rating_curve": "primary",
+          "time_s": 8.0,
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 1.0,
+          "joint_angles_rad": [
+            0.4,
+            -0.4,
+            0.8,
+            0.7,
+            -0.6,
+            0.2
+          ]
+        },
+        "all_samples_covered": false,
+        "motor_peak": {
+          "acceleration_rad_s2": 0.0,
+          "output_nm": -5.231239749988226,
+          "load_at_motor_nm": -0.3874992407398686,
+          "rotor_nm": 0.0,
+          "motor_nm": -0.3874992407398686,
+          "transfer_mode": "holding",
+          "motor_power_mode": "stationary",
+          "signed_shaft_power_w": 0.0,
+          "shaft_speed_rad_s": -0.0,
+          "rating_curve": "primary",
+          "time_s": 8.0,
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 1.0,
+          "joint_angles_rad": [
+            0.4,
+            -0.4,
+            0.8,
+            0.7,
+            -0.6,
+            0.2
+          ],
+          "rating_nm": 0.7,
+          "headroom_nm": 0.3125007592601314,
+          "passes": true
+        },
+        "peak_braking_demand": {
+          "acceleration_rad_s2": -0.02605078125000002,
+          "output_nm": -3.17576680789099,
+          "load_at_motor_nm": -0.19054600847345943,
+          "rotor_nm": -1.9538085937500014e-05,
+          "motor_nm": -0.19056554655939692,
+          "transfer_mode": "backdriving",
+          "status": "missing_curve",
+          "passes": null,
+          "available_nm": null,
+          "spare_nm": null,
+          "motor_power_mode": "braking",
+          "signed_shaft_power_w": -0.003821267236599007,
+          "shaft_speed_rad_s": 0.02005224609375003,
+          "rating_curve": "braking",
+          "time_s": 3.9,
+          "segment_index": 0,
+          "start": "folded",
+          "end": "primary",
+          "fraction": 0.975,
+          "joint_angles_rad": [
+            0.0,
+            0.5000300898437501,
+            -1.0000601796875002,
+            0.19996991015624987,
+            0.5000300898437501,
+            0.2999548652343748
+          ]
+        }
+      }
+    },
+    "curve_passes": null,
+    "motor_peak_passes": true
+  },
+  {
+    "inputs": {
+      "waypoints": [
+        "folded",
+        "primary",
+        "tilted"
+      ],
+      "intervals_per_segment": 80,
+      "segment_durations_s": [
+        4,
+        4
+      ],
+      "motor_rotor_inertia_kg_m2": {
+        "j1_base_yaw": 5e-05,
+        "j2_shoulder": 0.0005,
+        "j3_elbow": 0.0005,
+        "j4_wrist_roll": 5e-05,
+        "j5_wrist_pitch": 0.0001,
+        "j6_tool_roll": 5e-05
+      },
+      "motor_running_envelopes": {
+        "j1_base_yaw": {
+          "motor_running_curve": [
+            [
+              0,
+              0.1
+            ],
+            [
+              60,
+              0.08
+            ]
+          ],
+          "running_transfer_efficiency": 0.9,
+          "motor_braking_curve": [
+            [
+              0,
+              0.1
+            ],
+            [
+              60,
+              0.08
+            ]
+          ]
+        },
+        "j2_shoulder": {
+          "motor_running_curve": [
+            [
+              0,
+              4.5
+            ],
+            [
+              50,
+              4.2
+            ],
+            [
+              60,
+              3.6
+            ]
+          ],
+          "running_transfer_efficiency": 0.9,
+          "motor_braking_curve": [
+            [
+              0,
+              4.5
+            ],
+            [
+              50,
+              4.2
+            ],
+            [
+              60,
+              3.6
+            ]
+          ]
+        },
+        "j3_elbow": {
+          "motor_running_curve": [
+            [
+              0,
+              3.2
+            ],
+            [
+              110,
+              2.56
+            ]
+          ],
+          "running_transfer_efficiency": 0.9,
+          "motor_braking_curve": [
+            [
+              0,
+              3.2
+            ],
+            [
+              110,
+              2.56
+            ]
+          ]
+        },
+        "j4_wrist_roll": {
+          "motor_running_curve": [
+            [
+              0,
+              0.65
+            ],
+            [
+              80,
+              0.52
+            ]
+          ],
+          "running_transfer_efficiency": 0.9,
+          "motor_braking_curve": [
+            [
+              0,
+              0.65
+            ],
+            [
+              80,
+              0.52
+            ]
+          ]
+        },
+        "j5_wrist_pitch": {
+          "motor_running_curve": [
+            [
+              0,
+              1.7
+            ],
+            [
+              90,
+              1.36
+            ]
+          ],
+          "running_transfer_efficiency": 0.9,
+          "motor_braking_curve": [
+            [
+              0,
+              1.7
+            ],
+            [
+              90,
+              1.36
+            ]
+          ]
+        },
+        "j6_tool_roll": {
+          "motor_running_curve": [
+            [
+              0,
+              0.7
+            ],
+            [
+              80,
+              0.56
+            ]
+          ],
+          "running_transfer_efficiency": 0.9,
+          "motor_braking_curve": [
+            [
+              0,
+              0.7
+            ],
+            [
+              80,
+              0.56
+            ]
+          ]
+        }
+      }
+    },
+    "payload_kg": 20.61,
+    "center_m": [
+      -0.1045,
+      0.03555,
+      -0.00059
+    ],
+    "braking_assumption": "symmetric",
+    "by_joint": {
+      "j1_base_yaw": {
+        "curve": {
+          "acceleration_rad_s2": 0.126,
+          "output_nm": 0.7404364928149189,
+          "load_at_motor_nm": 0.04113536071193993,
+          "rotor_nm": 0.000126,
+          "motor_nm": 0.041261360711939934,
+          "transfer_mode": "motoring",
+          "status": "within_curve",
+          "passes": true,
+          "available_nm": 0.09911800000000001,
+          "spare_nm": 0.05785663928806007,
+          "required_nm": 0.041261360711939934,
+          "motor_power_mode": "driving",
+          "signed_shaft_power_w": 0.10917756044379304,
+          "shaft_speed_rad_s": 2.6459999999999995,
+          "rating_curve": "primary",
+          "time_s": 5.2,
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 0.3,
+          "joint_angles_rad": [
+            0.065232,
+            0.353228,
+            -0.706456,
+            0.28154,
+            0.320612,
+            0.28369199999999994
+          ]
+        },
+        "worst_covered": {
+          "acceleration_rad_s2": 0.126,
+          "output_nm": 0.7404364928149189,
+          "load_at_motor_nm": 0.04113536071193993,
+          "rotor_nm": 0.000126,
+          "motor_nm": 0.041261360711939934,
+          "transfer_mode": "motoring",
+          "status": "within_curve",
+          "passes": true,
+          "available_nm": 0.09911800000000001,
+          "spare_nm": 0.05785663928806007,
+          "required_nm": 0.041261360711939934,
+          "motor_power_mode": "driving",
+          "signed_shaft_power_w": 0.10917756044379304,
+          "shaft_speed_rad_s": 2.6459999999999995,
+          "rating_curve": "primary",
+          "time_s": 5.2,
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 0.3,
+          "joint_angles_rad": [
+            0.065232,
+            0.353228,
+            -0.706456,
+            0.28154,
+            0.320612,
+            0.28369199999999994
+          ]
+        },
+        "all_samples_covered": true,
+        "motor_peak": {
+          "acceleration_rad_s2": 0.126,
+          "output_nm": 0.7404364928149189,
+          "load_at_motor_nm": 0.04113536071193993,
+          "rotor_nm": 0.000126,
+          "motor_nm": 0.041261360711939934,
+          "transfer_mode": "motoring",
+          "motor_power_mode": "driving",
+          "signed_shaft_power_w": 0.10917756044379304,
+          "shaft_speed_rad_s": 2.6459999999999995,
+          "rating_curve": "primary",
+          "time_s": 5.2,
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 0.3,
+          "joint_angles_rad": [
+            0.065232,
+            0.353228,
+            -0.706456,
+            0.28154,
+            0.320612,
+            0.28369199999999994
+          ],
+          "rating_nm": 0.1,
+          "headroom_nm": 0.05873863928806007,
+          "passes": true
+        },
+        "peak_braking_demand": {
+          "acceleration_rad_s2": -0.14385937499999998,
+          "output_nm": -0.8831455541579303,
+          "load_at_motor_nm": -0.039741549937106865,
+          "rotor_nm": -0.000143859375,
+          "motor_nm": -0.039885409312106865,
+          "transfer_mode": "backdriving",
+          "status": "within_curve",
+          "passes": true,
+          "available_nm": 0.09939186718750001,
+          "spare_nm": 0.05950645787539314,
+          "required_nm": 0.039885409312106865,
+          "motor_power_mode": "braking",
+          "signed_shaft_power_w": -0.07276687842805572,
+          "shaft_speed_rad_s": 1.8243984375,
+          "rating_curve": "braking",
+          "time_s": 7.1,
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 0.775,
+          "joint_angles_rad": [
+            0.3684308828125,
+            -0.32896948632812506,
+            0.6579389726562501,
+            0.660538603515625,
+            -0.5131849277343751,
+            0.20789227929687498
+          ]
+        }
+      },
+      "j2_shoulder": {
+        "curve": {
+          "acceleration_rad_s2": 0.0,
+          "output_nm": 110.22859479776562,
+          "load_at_motor_nm": 2.449524328839236,
+          "rotor_nm": 0.0,
+          "motor_nm": 2.449524328839236,
+          "transfer_mode": "holding",
+          "status": "within_curve",
+          "passes": true,
+          "available_nm": 4.5,
+          "spare_nm": 2.050475671160764,
+          "required_nm": 2.449524328839236,
+          "motor_power_mode": "stationary",
+          "signed_shaft_power_w": -0.0,
+          "shaft_speed_rad_s": -0.0,
+          "rating_curve": "primary",
+          "time_s": 8.0,
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 1.0,
+          "joint_angles_rad": [
+            0.4,
+            -0.4,
+            0.8,
+            0.7,
+            -0.6,
+            0.2
+          ]
+        },
+        "worst_covered": {
+          "acceleration_rad_s2": 0.0,
+          "output_nm": 110.22859479776562,
+          "load_at_motor_nm": 2.449524328839236,
+          "rotor_nm": 0.0,
+          "motor_nm": 2.449524328839236,
+          "transfer_mode": "holding",
+          "status": "within_curve",
+          "passes": true,
+          "available_nm": 4.5,
+          "spare_nm": 2.050475671160764,
+          "required_nm": 2.449524328839236,
+          "motor_power_mode": "stationary",
+          "signed_shaft_power_w": -0.0,
+          "shaft_speed_rad_s": -0.0,
+          "rating_curve": "primary",
+          "time_s": 8.0,
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 1.0,
+          "joint_angles_rad": [
+            0.4,
+            -0.4,
+            0.8,
+            0.7,
+            -0.6,
+            0.2
+          ]
+        },
+        "all_samples_covered": true,
+        "motor_peak": {
+          "acceleration_rad_s2": 0.0,
+          "output_nm": 110.22859479776562,
+          "load_at_motor_nm": 2.449524328839236,
+          "rotor_nm": 0.0,
+          "motor_nm": 2.449524328839236,
+          "transfer_mode": "holding",
+          "motor_power_mode": "stationary",
+          "signed_shaft_power_w": -0.0,
+          "shaft_speed_rad_s": -0.0,
+          "rating_curve": "primary",
+          "time_s": 8.0,
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 1.0,
+          "joint_angles_rad": [
+            0.4,
+            -0.4,
+            0.8,
+            0.7,
+            -0.6,
+            0.2
+          ],
+          "rating_nm": 4.5,
+          "headroom_nm": 2.050475671160764,
+          "passes": true
+        },
+        "peak_braking_demand": {
+          "acceleration_rad_s2": 0.08353125000000007,
+          "output_nm": 117.81507028825872,
+          "load_at_motor_nm": 2.120671265188657,
+          "rotor_nm": 0.002088281250000002,
+          "motor_nm": 2.122759546438657,
+          "transfer_mode": "backdriving",
+          "status": "within_curve",
+          "passes": true,
+          "available_nm": 4.37595609375,
+          "spare_nm": 2.2531965473113433,
+          "required_nm": 2.122759546438657,
+          "motor_power_mode": "braking",
+          "signed_shaft_power_w": -43.88589769495487,
+          "shaft_speed_rad_s": -20.673984375,
+          "rating_curve": "braking",
+          "time_s": 6.2,
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 0.55,
+          "joint_angles_rad": [
+            0.23725075000000004,
+            -0.033814187500000065,
+            0.06762837500000013,
+            0.4965634375,
+            -0.15243956250000007,
+            0.2406873125
+          ]
+        }
+      },
+      "j3_elbow": {
+        "curve": {
+          "acceleration_rad_s2": -0.04216113281249985,
+          "output_nm": 70.17759883005836,
+          "load_at_motor_nm": 1.5595021962235192,
+          "rotor_nm": -0.0010540283203124962,
+          "motor_nm": 1.5584481679032067,
+          "transfer_mode": "motoring",
+          "status": "within_curve",
+          "passes": true,
+          "available_nm": 2.954852176846591,
+          "spare_nm": 1.3964040089433842,
+          "required_nm": 1.5584481679032067,
+          "motor_power_mode": "driving",
+          "signed_shaft_power_w": 65.66487397574666,
+          "shaft_speed_rad_s": 42.13478210449219,
+          "rating_curve": "primary",
+          "time_s": 6.05,
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 0.5125,
+          "joint_angles_rad": [
+            0.20937109448242183,
+            0.028915037414550898,
+            -0.057830074829101796,
+            0.4617138681030272,
+            -0.07577050982666,
+            0.24765722637939452
+          ]
+        },
+        "worst_covered": {
+          "acceleration_rad_s2": -0.04216113281249985,
+          "output_nm": 70.17759883005836,
+          "load_at_motor_nm": 1.5595021962235192,
+          "rotor_nm": -0.0010540283203124962,
+          "motor_nm": 1.5584481679032067,
+          "transfer_mode": "motoring",
+          "status": "within_curve",
+          "passes": true,
+          "available_nm": 2.954852176846591,
+          "spare_nm": 1.3964040089433842,
+          "required_nm": 1.5584481679032067,
+          "motor_power_mode": "driving",
+          "signed_shaft_power_w": 65.66487397574666,
+          "shaft_speed_rad_s": 42.13478210449219,
+          "rating_curve": "primary",
+          "time_s": 6.05,
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 0.5125,
+          "joint_angles_rad": [
+            0.20937109448242183,
+            0.028915037414550898,
+            -0.057830074829101796,
+            0.4617138681030272,
+            -0.07577050982666,
+            0.24765722637939452
+          ]
+        },
+        "all_samples_covered": true,
+        "motor_peak": {
+          "acceleration_rad_s2": -0.12585058593749993,
+          "output_nm": 70.31615009818368,
+          "load_at_motor_nm": 1.5625811132929708,
+          "rotor_nm": -0.0031462646484374983,
+          "motor_nm": 1.5594348486445333,
+          "transfer_mode": "motoring",
+          "motor_power_mode": "driving",
+          "signed_shaft_power_w": 65.05061687256966,
+          "shaft_speed_rad_s": 41.71422546386719,
+          "rating_curve": "primary",
+          "time_s": 6.15,
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 0.5375,
+          "joint_angles_rad": [
+            0.22801970922851558,
+            -0.013044345764160054,
+            0.026088691528320107,
+            0.4850246365356445,
+            -0.1270542003784178,
+            0.24299507269287113
+          ],
+          "rating_nm": 3.2,
+          "headroom_nm": 1.6405651513554669,
+          "passes": true
+        }
+      },
+      "j4_wrist_roll": {
+        "curve": {
+          "acceleration_rad_s2": 0.10012939453124999,
+          "output_nm": -4.8423216098662145,
+          "load_at_motor_nm": -0.21790447244397967,
+          "rotor_nm": 0.00010012939453124999,
+          "motor_nm": -0.21780434304944843,
+          "transfer_mode": "backdriving",
+          "status": "within_curve",
+          "passes": true,
+          "available_nm": 0.6431345307159424,
+          "spare_nm": 0.425330187666494,
+          "required_nm": 0.21780434304944843,
+          "motor_power_mode": "braking",
+          "signed_shaft_power_w": -0.9202024782402071,
+          "shaft_speed_rad_s": 4.224904174804688,
+          "rating_curve": "braking",
+          "time_s": 5.55,
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 0.3875,
+          "joint_angles_rad": [
+            0.11842940747070313,
+            0.23353383319091797,
+            -0.46706766638183594,
+            0.34803675933837885,
+            0.17431912945556644,
+            0.2703926481323242
+          ]
+        },
+        "worst_covered": {
+          "acceleration_rad_s2": 0.10012939453124999,
+          "output_nm": -4.8423216098662145,
+          "load_at_motor_nm": -0.21790447244397967,
+          "rotor_nm": 0.00010012939453124999,
+          "motor_nm": -0.21780434304944843,
+          "transfer_mode": "backdriving",
+          "status": "within_curve",
+          "passes": true,
+          "available_nm": 0.6431345307159424,
+          "spare_nm": 0.425330187666494,
+          "required_nm": 0.21780434304944843,
+          "motor_power_mode": "braking",
+          "signed_shaft_power_w": -0.9202024782402071,
+          "shaft_speed_rad_s": 4.224904174804688,
+          "rating_curve": "braking",
+          "time_s": 5.55,
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 0.3875,
+          "joint_angles_rad": [
+            0.11842940747070313,
+            0.23353383319091797,
+            -0.46706766638183594,
+            0.34803675933837885,
+            0.17431912945556644,
+            0.2703926481323242
+          ]
+        },
+        "all_samples_covered": true,
+        "motor_peak": {
+          "acceleration_rad_s2": -0.0,
+          "output_nm": -3.9856631301649754,
+          "load_at_motor_nm": -0.22142572945360975,
+          "rotor_nm": -0.0,
+          "motor_nm": -0.22142572945360975,
+          "transfer_mode": "holding",
+          "motor_power_mode": "stationary",
+          "signed_shaft_power_w": -0.0,
+          "shaft_speed_rad_s": 0.0,
+          "rating_curve": "primary",
+          "time_s": 4.0,
+          "segment_index": 0,
+          "start": "folded",
+          "end": "primary",
+          "fraction": 1.0,
+          "joint_angles_rad": [
+            0.0,
+            0.5,
+            -1.0,
+            0.2,
+            0.5,
+            0.3
+          ],
+          "rating_nm": 0.65,
+          "headroom_nm": 0.4285742705463903,
+          "passes": true
+        },
+        "peak_braking_demand": {
+          "acceleration_rad_s2": 0.10012939453124999,
+          "output_nm": -4.8423216098662145,
+          "load_at_motor_nm": -0.21790447244397967,
+          "rotor_nm": 0.00010012939453124999,
+          "motor_nm": -0.21780434304944843,
+          "transfer_mode": "backdriving",
+          "status": "within_curve",
+          "passes": true,
+          "available_nm": 0.6431345307159424,
+          "spare_nm": 0.425330187666494,
+          "required_nm": 0.21780434304944843,
+          "motor_power_mode": "braking",
+          "signed_shaft_power_w": -0.9202024782402071,
+          "shaft_speed_rad_s": 4.224904174804688,
+          "rating_curve": "braking",
+          "time_s": 5.55,
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 0.3875,
+          "joint_angles_rad": [
+            0.11842940747070313,
+            0.23353383319091797,
+            -0.46706766638183594,
+            0.34803675933837885,
+            0.17431912945556644,
+            0.2703926481323242
+          ]
+        }
+      },
+      "j5_wrist_pitch": {
+        "curve": {
+          "acceleration_rad_s2": -0.0,
+          "output_nm": 13.118359332836636,
+          "load_at_motor_nm": 0.36439887035657326,
+          "rotor_nm": -0.0,
+          "motor_nm": 0.36439887035657326,
+          "transfer_mode": "holding",
+          "status": "within_curve",
+          "passes": true,
+          "available_nm": 1.7,
+          "spare_nm": 1.3356011296434267,
+          "required_nm": 0.36439887035657326,
+          "motor_power_mode": "stationary",
+          "signed_shaft_power_w": -0.0,
+          "shaft_speed_rad_s": -0.0,
+          "rating_curve": "primary",
+          "time_s": 0.0,
+          "segment_index": 0,
+          "start": "folded",
+          "end": "primary",
+          "fraction": 0.0,
+          "joint_angles_rad": [
+            0.0,
+            0.7,
+            -1.4,
+            0.0,
+            0.7,
+            0.0
+          ]
+        },
+        "worst_covered": {
+          "acceleration_rad_s2": -0.0,
+          "output_nm": 13.118359332836636,
+          "load_at_motor_nm": 0.36439887035657326,
+          "rotor_nm": -0.0,
+          "motor_nm": 0.36439887035657326,
+          "transfer_mode": "holding",
+          "status": "within_curve",
+          "passes": true,
+          "available_nm": 1.7,
+          "spare_nm": 1.3356011296434267,
+          "required_nm": 0.36439887035657326,
+          "motor_power_mode": "stationary",
+          "signed_shaft_power_w": -0.0,
+          "shaft_speed_rad_s": -0.0,
+          "rating_curve": "primary",
+          "time_s": 0.0,
+          "segment_index": 0,
+          "start": "folded",
+          "end": "primary",
+          "fraction": 0.0,
+          "joint_angles_rad": [
+            0.0,
+            0.7,
+            -1.4,
+            0.0,
+            0.7,
+            0.0
+          ]
+        },
+        "all_samples_covered": true,
+        "motor_peak": {
+          "acceleration_rad_s2": -0.0,
+          "output_nm": 13.118359332836636,
+          "load_at_motor_nm": 0.36439887035657326,
+          "rotor_nm": -0.0,
+          "motor_nm": 0.36439887035657326,
+          "transfer_mode": "holding",
+          "motor_power_mode": "stationary",
+          "signed_shaft_power_w": -0.0,
+          "shaft_speed_rad_s": -0.0,
+          "rating_curve": "primary",
+          "time_s": 0.0,
+          "segment_index": 0,
+          "start": "folded",
+          "end": "primary",
+          "fraction": 0.0,
+          "joint_angles_rad": [
+            0.0,
+            0.7,
+            -1.4,
+            0.0,
+            0.7,
+            0.0
+          ],
+          "rating_nm": 1.7,
+          "headroom_nm": 1.3356011296434267,
+          "passes": true
+        },
+        "peak_braking_demand": {
+          "acceleration_rad_s2": -0.009026367187499999,
+          "output_nm": 13.116941144091712,
+          "load_at_motor_nm": 0.2951311757420635,
+          "rotor_nm": -3.610546875e-05,
+          "motor_nm": 0.2950950702733135,
+          "transfer_mode": "backdriving",
+          "status": "within_curve",
+          "passes": true,
+          "available_nm": 1.6999654632161458,
+          "spare_nm": 1.4048703929428323,
+          "required_nm": 0.2950950702733135,
+          "motor_power_mode": "braking",
+          "signed_shaft_power_w": -0.0026977856448863516,
+          "shaft_speed_rad_s": -0.00914208984375,
+          "rating_curve": "braking",
+          "time_s": 0.05,
+          "segment_index": 0,
+          "start": "folded",
+          "end": "primary",
+          "fraction": 0.0125,
+          "joint_angles_rad": [
+            0.0,
+            0.6999961666259766,
+            -1.3999923332519533,
+            3.833374023437501e-06,
+            0.6999961666259766,
+            5.75006103515625e-06
+          ]
+        }
+      },
+      "j6_tool_roll": {
+        "curve": {
+          "acceleration_rad_s2": 0.0,
+          "output_nm": -5.231239749988226,
+          "load_at_motor_nm": -0.3874992407398686,
+          "rotor_nm": 0.0,
+          "motor_nm": -0.3874992407398686,
+          "transfer_mode": "holding",
+          "status": "within_curve",
+          "passes": true,
+          "available_nm": 0.7,
+          "spare_nm": 0.3125007592601314,
+          "required_nm": 0.3874992407398686,
+          "motor_power_mode": "stationary",
+          "signed_shaft_power_w": 0.0,
+          "shaft_speed_rad_s": -0.0,
+          "rating_curve": "primary",
+          "time_s": 8.0,
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 1.0,
+          "joint_angles_rad": [
+            0.4,
+            -0.4,
+            0.8,
+            0.7,
+            -0.6,
+            0.2
+          ]
+        },
+        "worst_covered": {
+          "acceleration_rad_s2": 0.0,
+          "output_nm": -5.231239749988226,
+          "load_at_motor_nm": -0.3874992407398686,
+          "rotor_nm": 0.0,
+          "motor_nm": -0.3874992407398686,
+          "transfer_mode": "holding",
+          "status": "within_curve",
+          "passes": true,
+          "available_nm": 0.7,
+          "spare_nm": 0.3125007592601314,
+          "required_nm": 0.3874992407398686,
+          "motor_power_mode": "stationary",
+          "signed_shaft_power_w": 0.0,
+          "shaft_speed_rad_s": -0.0,
+          "rating_curve": "primary",
+          "time_s": 8.0,
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 1.0,
+          "joint_angles_rad": [
+            0.4,
+            -0.4,
+            0.8,
+            0.7,
+            -0.6,
+            0.2
+          ]
+        },
+        "all_samples_covered": true,
+        "motor_peak": {
+          "acceleration_rad_s2": 0.0,
+          "output_nm": -5.231239749988226,
+          "load_at_motor_nm": -0.3874992407398686,
+          "rotor_nm": 0.0,
+          "motor_nm": -0.3874992407398686,
+          "transfer_mode": "holding",
+          "motor_power_mode": "stationary",
+          "signed_shaft_power_w": 0.0,
+          "shaft_speed_rad_s": -0.0,
+          "rating_curve": "primary",
+          "time_s": 8.0,
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 1.0,
+          "joint_angles_rad": [
+            0.4,
+            -0.4,
+            0.8,
+            0.7,
+            -0.6,
+            0.2
+          ],
+          "rating_nm": 0.7,
+          "headroom_nm": 0.3125007592601314,
+          "passes": true
+        },
+        "peak_braking_demand": {
+          "acceleration_rad_s2": -0.02605078125000002,
+          "output_nm": -3.17576680789099,
+          "load_at_motor_nm": -0.19054600847345943,
+          "rotor_nm": -1.9538085937500014e-05,
+          "motor_nm": -0.19056554655939692,
+          "transfer_mode": "backdriving",
+          "status": "within_curve",
+          "passes": true,
+          "available_nm": 0.6999649085693359,
+          "spare_nm": 0.509399362009939,
+          "required_nm": 0.19056554655939692,
+          "motor_power_mode": "braking",
+          "signed_shaft_power_w": -0.003821267236599007,
+          "shaft_speed_rad_s": 0.02005224609375003,
+          "rating_curve": "braking",
+          "time_s": 3.9,
+          "segment_index": 0,
+          "start": "folded",
+          "end": "primary",
+          "fraction": 0.975,
+          "joint_angles_rad": [
+            0.0,
+            0.5000300898437501,
+            -1.0000601796875002,
+            0.19996991015624987,
+            0.5000300898437501,
+            0.2999548652343748
+          ]
+        }
+      }
+    },
+    "curve_passes": true,
+    "motor_peak_passes": true
+  }
+]

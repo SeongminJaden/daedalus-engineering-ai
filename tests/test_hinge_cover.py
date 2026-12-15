@@ -230,3 +230,20 @@ def test_square_spot_integrates_adjacent_cells_without_border_padding():
         expected = np.array([[cells[i:i+w,j:j+w].mean(axis=(0,1)) for j in range(12-w)]
                              for i in range(11-w)])
         np.testing.assert_allclose(spot_average(field,radius),expected,atol=1e-14)
+
+
+def test_partial_footprint_integrates_exposed_half_and_discards_smaller_patches():
+    from scripts.check_hinge_scan import clipped_spots
+
+    offsets = np.array([[850,25],[1300,0],[0,0]])
+    x = np.arange(-130,131,2.5)
+    field = np.broadcast_to(x[:,None,None],(105,105,3))
+    for stride in (1,2):
+        result,visible = clipped_spots(field,offsets,stride,450)
+        assert visible==[.5,.5,1.]
+        # A linear depth ramp averages to the center of each visible rectangle.
+        expected = np.repeat(np.arange(-50,51,5),21)[:,None]+[-20,20,0]
+        np.testing.assert_allclose(result,expected)
+        small,visible = clipped_spots(field,offsets,stride,470)
+        assert visible==[.375,.375,1.]
+        np.testing.assert_allclose(small,expected[:,2:])

@@ -14,7 +14,8 @@ from core.assembly.payload import _rated_interval
 from .arm import Section, build_arm, starting_sections
 from .cable_bends import rounded_segments, rounded_box_clearance
 from .payload import _sample_poses, _section_changes, _unique_names, load_waypoints
-from .startup_torque import _changed_forearm_length
+from .startup_drive_catalog import _running_curve
+from .startup_torque import _changed_forearm_length, _motor_point, _shaft_curve_check
 
 
 _GEOMETRY = ("length_change_m","outer_height_m","outer_width_m","nominal_wall_m")
@@ -1655,10 +1656,48 @@ def _quintic_speed_ratings(rows,names,poses,path,durations):
     return dict(segments=segments,**{k:verdict([v[k] for v in segments]) for k in ("output_passes","motor_passes","passes")})
 
 
+def _timed_envelope_inputs(spec,inertias,by_axis):
+    settings = spec.get("motor_running_envelopes",{})
+    if "motor_running_envelopes" in spec and (not isinstance(settings,dict) or not settings or settings.keys()-inertias.keys()):
+        raise ValueError("Motor running envelopes require named axes with explicit rotor inertias")
+    result = {}
+    for axis,part in settings.items():
+        allowed = {"motor_running_curve","motor_braking_curve","running_transfer_efficiency","backdrive_transfer_efficiency"}
+        if not isinstance(part,dict) or part.keys()-allowed:
+            raise ValueError("Unexpected timed motor envelope fields")
+        primary = _running_curve(part)
+        braking = _running_curve({"motor_running_curve":part["motor_braking_curve"]}) if "motor_braking_curve" in part else None
+        drive = by_axis[axis]
+        eta = part.get("running_transfer_efficiency",drive.get("running_transfer_efficiency"))
+        back = part.get("backdrive_transfer_efficiency",eta)
+        if any(isinstance(v,bool) or v is None or v=="" or not 0<float(v)<=1 for v in (eta,back)):
+            raise ValueError("Supply running transmission efficiencies in (0,1]")
+        result[axis] = (primary,braking,(float(eta),float(back),float(drive["blocked_output_transfer_factor"])))
+    return result
+
+
+def _timed_curve_point(settings,output,alpha,speed,ratio,inertia):
+    primary,braking,transfer = settings
+    point = _motor_point(output,alpha,speed,ratio,inertia,0.,transfer)
+    power = point["motor_nm"]*ratio*speed
+    mode = "stationary" if speed==0 else "braking" if power<0 else "driving" if power>0 else "zero_torque"
+    use_braking = mode=="braking"
+    curve = braking if use_braking else primary
+    magnitude = abs(Fraction(ratio)*Fraction(speed))
+    if not curve:
+        check = dict(status="missing_curve",passes=None,available_nm=None,spare_nm=None)
+    elif magnitude<curve[0][0]:
+        check = dict(status="outside_speed_range",passes=False,available_nm=None,spare_nm=None)
+    else:
+        check,_,_ = _shaft_curve_check(curve,ratio,speed,point,0.)
+    return dict(**point,**check,motor_power_mode=mode,signed_shaft_power_w=power,
+                shaft_speed_rad_s=ratio*speed,rating_curve="braking" if use_braking else "primary")
+
+
 def _static_holding_path(arm,rows,mounts,checked,load):
     spec = load["static_holding_path"]
     required = {"waypoints","intervals_per_segment"}
-    if not isinstance(spec,dict) or not required<=spec.keys() or spec.keys()-required-{"payload_com_tolerance_m","size_payload","segment_durations_s","motor_rotor_inertia_kg_m2"}:
+    if not isinstance(spec,dict) or not required<=spec.keys() or spec.keys()-required-{"payload_com_tolerance_m","size_payload","segment_durations_s","motor_rotor_inertia_kg_m2","motor_running_envelopes"}:
         raise ValueError("Static holding path requires named waypoints and intervals per segment")
     size = spec.get("size_payload",False)
     if type(size) is not bool:
@@ -1693,6 +1732,8 @@ def _static_holding_path(arm,rows,mounts,checked,load):
         raise ValueError("Rotor inertia requires segment durations and named axes with finite nonnegative kg m²")
     rotor_peaks = {axis:{} for axis in inertias}
     drive_rows = {row["axis"]:row for row in rows}
+    envelopes = _timed_envelope_inputs(spec,inertias,drive_rows)
+    running = {axis:{} for axis in envelopes}
     axis_indices = {axis:i for i,axis in enumerate(peaks)}
     elapsed = 0.
     for index,(start,end) in enumerate(zip(path,path[1:])):
@@ -1732,6 +1773,33 @@ def _static_holding_path(arm,rows,mounts,checked,load):
                         shaft_inertia = inertias[axis]*ratio*alpha
                         output = r["signed_holding_nm"]
                         shaft_load = output/ratio
+                        if axis in envelopes:
+                            speed = float(motion[label][0][axis_indices[axis]])
+                            point = _timed_curve_point(envelopes[axis],output,alpha,speed,ratio,inertias[axis])
+                            witness = dict(**point,time_s=timing["time_s"],segment_index=index,start=start,end=end,
+                                           fraction=time_fraction,joint_angles_rad=samples[label])
+                            axis_result = running[axis]
+                            if point["motor_power_mode"]=="braking":
+                                prior = axis_result.get("peak_braking_demand")
+                                if prior is None or abs(point["motor_nm"])>abs(prior["motor_nm"]):
+                                    axis_result["peak_braking_demand"] = witness
+                            # A witnessed failure takes precedence over unknown coverage.
+                            def severity(w):
+                                return (0 if w["passes"] is False else 1 if w["passes"] is None else 2,
+                                        -math.inf if w["spare_nm"] is None else w["spare_nm"])
+                            if "curve" not in axis_result or severity(witness)<severity(axis_result["curve"]):
+                                axis_result["curve"] = witness
+                            if point["spare_nm"] is not None and (
+                                    "worst_covered" not in axis_result or point["spare_nm"]<axis_result["worst_covered"]["spare_nm"]):
+                                axis_result["worst_covered"] = witness
+                            axis_result["all_samples_covered"] = (axis_result.get("all_samples_covered",True)
+                                                                  and point["available_nm"] is not None)
+                            cap = float(drive["motor_torque_rating_nm"])
+                            spare = cap-abs(point["motor_nm"])
+                            if "motor_peak" not in axis_result or spare<axis_result["motor_peak"]["headroom_nm"]:
+                                axis_result["motor_peak"] = {k:v for k,v in witness.items()
+                                                             if k not in ("status","passes","available_nm","spare_nm","required_nm")}
+                                axis_result["motor_peak"].update(rating_nm=cap,headroom_nm=spare,passes=spare>=0)
                         for side,demand,limit in (
                                 ("motor_peak",shaft_load+shaft_inertia,float(drive["motor_torque_rating_nm"])),
                                 ("gearbox_output",output,r["gearbox_output_rating_nm"])):
@@ -1779,6 +1847,11 @@ def _static_holding_path(arm,rows,mounts,checked,load):
         result["rotor_torque"] = dict(by_joint=rotor_peaks,
                 motor_peak_passes=all(v["motor_peak"]["passes"] for v in rotor_peaks.values()),
                 gearbox_output_passes=all(v["gearbox_output"]["passes"] for v in rotor_peaks.values()))
+    if running:
+        statuses = [r["curve"]["passes"] for r in running.values()]
+        result["rotor_torque"]["running_envelopes"] = dict(by_joint=running,
+                curve_passes=False if False in statuses else None if None in statuses else True,
+                motor_peak_passes=all(r["motor_peak"]["passes"] for r in running.values()))
     if tol is not None:
         result["placement_tolerance"] = dict(half_widths_m=spec["payload_com_tolerance_m"],payload_kg=load["payload_kg"],
                                              reference_payload_com_m=load["payload_com_m"],**summary(robust))

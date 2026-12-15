@@ -9172,3 +9172,43 @@ shaft calculation assumes ideal power transfer and constant peak rating.
 Link inertia, motor torque-speed behavior, losses and upstream moving-motor
 coupling require separate checks. The path's payload-capacity results
 continue to use the blocked-transfer holding model.
+
+#### Check operating torque against the motor curve at each timed sample
+
+The Elbow Flex 50 catalog entry supplies its primary torque curve and a
+running efficiency of 0.9. The example explicitly assumes equal driving
+and braking ratings and uses the specified input inertia as shaft inertia.
+
+```sh
+d=docs/physical_ai
+jq --slurpfile catalog "$d/offset-grip-cost.json" '
+  ($catalog[0].axes.j3_elbow.drives[] | select(.name=="Elbow Flex 50")) as $m |
+  .static_holding_path={
+    waypoints:["extended","folded","tilted"],intervals_per_segment:4,
+    segment_durations_s:[2,3],motor_rotor_inertia_kg_m2:{j3_elbow:$m.input_inertia_kg_m2},
+    motor_running_envelopes:{j3_elbow:($m | {motor_running_curve,
+      running_transfer_efficiency,motor_braking_curve:.motor_running_curve})}}' \
+  "$d/offset-grip-static-loads.json" > /tmp/daedalus-elbow-running.json
+.venv/bin/python -m projects.manipulator.drive_mount_gravity \
+  "$d/offset-grip-flex-bom.csv" "$d/offset-grip-flex-masses.json" \
+  "$d/offset-grip-mount-poses.json" --static-loads /tmp/daedalus-elbow-running.json \
+  | jq '.static_holding.static_holding_path.rotor_torque.running_envelopes'
+```
+
+At 3.5 s the motor drives at **68.75 rad/s** and requires **2.050706 N·m**.
+Linear interpolation between catalog knots gives **2.800000 N·m** available.
+This is the smallest sampled curve margin, **0.749294 N·m**.
+
+Positive gearbox output power uses the running efficiency to divide load
+torque reflected to the shaft. Negative output power multiplies the
+reflected load by `backdrive_transfer_efficiency`, which defaults to the
+specified running efficiency. Stationary holding uses the BOM blocked
+transfer factor. Rotor torque is added on the shaft side. The sign of
+the *total* shaft power selects the driving or braking curve, so rotor
+acceleration can change the active curve. Stationary samples use the
+primary curve at zero speed. Removing the braking curve leaves braking
+samples unassessed. Speeds outside the supplied knots fail coverage.
+`worst_covered` retains the smallest known curve margin when the assessment
+has gaps. Shaft peak torque, ideal rotor torque and gearbox output each
+retain their separate checks. These results describe the supplied samples
+and load model. No electrical recovery or thermal capacity is inferred.

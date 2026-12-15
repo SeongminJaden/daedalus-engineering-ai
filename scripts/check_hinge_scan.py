@@ -157,7 +157,28 @@ def spot_average(depth, radius):
     return depth
 
 
-def spot_scan(scene, center, offsets):
+def clipped_spots(field, offsets, stride, strip):
+    """Average the exposed area of 80 µm spots outside an opaque vertical strip."""
+    step = 2.5*stride
+    # Field coordinates span ±130 µm. The first spot starts at −90 µm.
+    depth = field[::stride,::stride]
+    cells = (depth[:-1,:-1]+depth[1:,:-1]+depth[:-1,1:]+depth[1:,1:])/4
+    count = int(80/step)
+    starts = np.arange(21)*int(5/step)+int(40/step)
+    x = offsets[:,0,None]-40+(np.arange(count)+.5)*step
+    visible = np.abs(x-1075)>=strip/2
+    keep = visible.sum(axis=1)>=count/2
+    if not keep.any():
+        raise ValueError("All spots masked")
+    cells = cells[:,:,keep]
+    summed = np.pad(cells.cumsum(axis=1),((0,0),(1,0),(0,0)))
+    columns = (summed[:,starts+count]-summed[:,starts])/count
+    windows = np.lib.stride_tricks.sliding_window_view(columns,count,axis=0)[starts]
+    result = (windows*visible[keep]).sum(axis=-1)/visible[keep].sum(axis=1)
+    return result.reshape(441,-1),visible.mean(axis=1).tolist()
+
+
+def spot_scan(scene, center, offsets, partial=False):
     # A shared lattice around each ray supports 441 shifts and both quadrature steps.
     widths = (0,20,40,80,120,160)
     padding = max(widths)//2
@@ -169,6 +190,11 @@ def spot_scan(scene, center, offsets):
         raise ValueError("Unexpected target in sensor footprint")
     field = ((depth-.787)*1000).reshape(len(grid),len(grid),len(offsets))
     results = {}
+    if partial:
+        for strip in (0,370,390,410,430,450,470):
+            for stride in (2,1):
+                results[strip,stride*2.5] = clipped_spots(field,offsets,stride,strip)
+        return results
     for width in widths:
         for stride in (2,1):
             radius = int(width/(5*stride))
@@ -180,7 +206,8 @@ def spot_scan(scene, center, offsets):
     return results
 
 
-def study(root, recovery=False, alignment=False, noise=False, registration=False, dropout=False, layout=False, square_mask=False, rotated=False, spot=False):
+def study(root, recovery=False, alignment=False, noise=False, registration=False, dropout=False, layout=False, square_mask=False, rotated=False, spot=False, partial=False):
+    spot = spot or partial
     rotated = rotated or spot
     square_mask = square_mask or rotated
     layout = layout or square_mask
@@ -237,7 +264,7 @@ def study(root, recovery=False, alignment=False, noise=False, registration=False
                 shifts = np.array([(x,z) for x in range(-200,201,5) for z in range(-200,201,5)])
                 centers = centers[-1]+shifts*1e-6
             if spot:
-                samples.append(spot_scan(scene,centers[len(centers)//2]+np.array([5,15])*1e-6,layouts["wider"]))
+                samples.append(spot_scan(scene,centers[len(centers)//2]+np.array([5,15])*1e-6,layouts["wider"],partial))
                 continue
             if layout:
                 mask = np.abs(shifts-[5,15]).max(axis=1)<=50
@@ -289,6 +316,15 @@ def study(root, recovery=False, alignment=False, noise=False, registration=False
             row["first_loss_deg"] = float(np.flatnonzero(~hit)[0]/4) if not hit.all() else None
             row["missed_rays"] = int((~np.isfinite(height)).sum())
             samples.append(dict(cell=cell,hinge=hinge,**row))
+    if partial:
+        source,exported = samples
+        rows = []
+        for key,(values,visible) in source.items():
+            rows.append(dict(strip_width_um=key[0],step_um=key[1],visible_fractions=visible,
+                             **independent_counts(values,exported[key][0])))
+        return dict(sha256=prior["sha256"],angle_deg=90,offset_mm=2,center_um=[5,15],
+                    offsets_um=layouts["wider"].tolist(),half_width_um=50,step_um=5,depth_bound_mm=.025,
+                    spot_width_um=80,strip_center_x_um=1075,minimum_visible_fraction=.5,rows=rows)
     if spot:
         source,exported = samples
         rows = []
@@ -336,6 +372,7 @@ if __name__=="__main__":
     import argparse
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--partial",action="store_true",help="Clip finite spots with an opaque strip")
     mode.add_argument("--spot",action="store_true",help="Average depth over square sensor footprints")
     mode.add_argument("--rotated",action="store_true",help="Certify square occlusion at arbitrary rotation")
     mode.add_argument("--mask",dest="square_mask",action="store_true",help="Cover neighboring diagnostic rays with a square mask")

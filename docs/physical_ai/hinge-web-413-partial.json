@@ -1,0 +1,383 @@
+{
+  "sha256": {
+    "workcell.glb": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+    "right-hinge.glb": "2bd2790e7d389ab2ba3d3b3f2e1d3b3cb45288fd0aae8618f97b60cb43b73c05",
+    "right-hinge.low.glb": "101ac328ad75eba15d4b693e9f9f200707626f27beb7e577251d07942b081d10",
+    "decoded.glb": "37e6db59740c0376ad0824230ffd6ae00113530ef4f37d8edb8c2a03b02629cb",
+    "restored.glb": "9645f50c154c6afad3ba080a86067420d0bb3117501912b045802eaf138f909d"
+  },
+  "angle_deg": 90,
+  "offset_mm": 2,
+  "center_um": [
+    5,
+    15
+  ],
+  "offsets_um": [
+    [
+      -1000,
+      -1000
+    ],
+    [
+      -1000,
+      0
+    ],
+    [
+      -1000,
+      1000
+    ],
+    [
+      850,
+      25
+    ],
+    [
+      0,
+      0
+    ],
+    [
+      1300,
+      0
+    ],
+    [
+      1000,
+      -1000
+    ],
+    [
+      1000,
+      0
+    ],
+    [
+      1000,
+      1000
+    ]
+  ],
+  "half_width_um": 50,
+  "step_um": 5,
+  "depth_bound_mm": 0.025,
+  "spot_width_um": 80,
+  "strip_center_x_um": 1075,
+  "minimum_visible_fraction": 0.5,
+  "rows": [
+    {
+      "strip_width_um": 0,
+      "step_um": 5.0,
+      "visible_fractions": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pairs": 194481,
+      "source_passes": 441,
+      "minimum_bad_rays": 3,
+      "protected_pairs_by_missing_rays": [
+        194481,
+        194481,
+        194481
+      ]
+    },
+    {
+      "strip_width_um": 0,
+      "step_um": 2.5,
+      "visible_fractions": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pairs": 194481,
+      "source_passes": 441,
+      "minimum_bad_rays": 3,
+      "protected_pairs_by_missing_rays": [
+        194481,
+        194481,
+        194481
+      ]
+    },
+    {
+      "strip_width_um": 370,
+      "step_um": 5.0,
+      "visible_fractions": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pairs": 194481,
+      "source_passes": 441,
+      "minimum_bad_rays": 2,
+      "protected_pairs_by_missing_rays": [
+        194481,
+        194481,
+        0
+      ]
+    },
+    {
+      "strip_width_um": 370,
+      "step_um": 2.5,
+      "visible_fractions": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pairs": 194481,
+      "source_passes": 441,
+      "minimum_bad_rays": 2,
+      "protected_pairs_by_missing_rays": [
+        194481,
+        194481,
+        0
+      ]
+    },
+    {
+      "strip_width_um": 390,
+      "step_um": 5.0,
+      "visible_fractions": [
+        1.0,
+        1.0,
+        1.0,
+        0.875,
+        1.0,
+        0.875,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pairs": 194481,
+      "source_passes": 438,
+      "minimum_bad_rays": 1,
+      "protected_pairs_by_missing_rays": [
+        193158,
+        192720,
+        0
+      ]
+    },
+    {
+      "strip_width_um": 390,
+      "step_um": 2.5,
+      "visible_fractions": [
+        1.0,
+        1.0,
+        1.0,
+        0.875,
+        1.0,
+        0.875,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pairs": 194481,
+      "source_passes": 438,
+      "minimum_bad_rays": 1,
+      "protected_pairs_by_missing_rays": [
+        193158,
+        192720,
+        0
+      ]
+    },
+    {
+      "strip_width_um": 410,
+      "step_um": 5.0,
+      "visible_fractions": [
+        1.0,
+        1.0,
+        1.0,
+        0.75,
+        1.0,
+        0.75,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pairs": 194481,
+      "source_passes": 427,
+      "minimum_bad_rays": 1,
+      "protected_pairs_by_missing_rays": [
+        188307,
+        187453,
+        0
+      ]
+    },
+    {
+      "strip_width_um": 410,
+      "step_um": 2.5,
+      "visible_fractions": [
+        1.0,
+        1.0,
+        1.0,
+        0.75,
+        1.0,
+        0.75,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pairs": 194481,
+      "source_passes": 427,
+      "minimum_bad_rays": 1,
+      "protected_pairs_by_missing_rays": [
+        188307,
+        187453,
+        0
+      ]
+    },
+    {
+      "strip_width_um": 430,
+      "step_um": 5.0,
+      "visible_fractions": [
+        1.0,
+        1.0,
+        1.0,
+        0.625,
+        1.0,
+        0.625,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pairs": 194481,
+      "source_passes": 408,
+      "minimum_bad_rays": 1,
+      "protected_pairs_by_missing_rays": [
+        179928,
+        178704,
+        0
+      ]
+    },
+    {
+      "strip_width_um": 430,
+      "step_um": 2.5,
+      "visible_fractions": [
+        1.0,
+        1.0,
+        1.0,
+        0.625,
+        1.0,
+        0.625,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pairs": 194481,
+      "source_passes": 408,
+      "minimum_bad_rays": 1,
+      "protected_pairs_by_missing_rays": [
+        179928,
+        178704,
+        0
+      ]
+    },
+    {
+      "strip_width_um": 450,
+      "step_um": 5.0,
+      "visible_fractions": [
+        1.0,
+        1.0,
+        1.0,
+        0.5,
+        1.0,
+        0.5,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pairs": 194481,
+      "source_passes": 387,
+      "minimum_bad_rays": 1,
+      "protected_pairs_by_missing_rays": [
+        170667,
+        169119,
+        0
+      ]
+    },
+    {
+      "strip_width_um": 450,
+      "step_um": 2.5,
+      "visible_fractions": [
+        1.0,
+        1.0,
+        1.0,
+        0.5,
+        1.0,
+        0.5,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pairs": 194481,
+      "source_passes": 387,
+      "minimum_bad_rays": 1,
+      "protected_pairs_by_missing_rays": [
+        170667,
+        169119,
+        0
+      ]
+    },
+    {
+      "strip_width_um": 470,
+      "step_um": 5.0,
+      "visible_fractions": [
+        1.0,
+        1.0,
+        1.0,
+        0.375,
+        1.0,
+        0.375,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pairs": 194481,
+      "source_passes": 441,
+      "minimum_bad_rays": 0,
+      "protected_pairs_by_missing_rays": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "strip_width_um": 470,
+      "step_um": 2.5,
+      "visible_fractions": [
+        1.0,
+        1.0,
+        1.0,
+        0.375,
+        1.0,
+        0.375,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pairs": 194481,
+      "source_passes": 441,
+      "minimum_bad_rays": 0,
+      "protected_pairs_by_missing_rays": [
+        0,
+        0,
+        0
+      ]
+    }
+  ]
+}
