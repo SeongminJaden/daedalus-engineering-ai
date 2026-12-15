@@ -50,7 +50,7 @@ def support_study(data):
 
             bearings = dict(left_stiffness_n_m=left*1e6,right_stiffness_n_m=right*1e6,
                             left_max_reaction_n=60,right_max_reaction_n=60)
-            shaft = _shaft_mass_properties(dict(inputs,static_bending=dict(bending,supports=bearings,max_deflection_m=limit)))
+            shaft = _shaft_mass_properties(dict(inputs,static_bending=dict(bending,supports=bearings,max_deflection_m=limit,size_support_stiffness=True)))
             limits = shaft["diameter_tolerance"]
             worst = max(limits["corners"].values(),key=lambda c:c["static_bending"]["peak_span_displacement"]["absolute_upper_bound_m"])
             rows.append(dict(bore_m=inputs["inner_diameter_m"],bending=worst["static_bending"],

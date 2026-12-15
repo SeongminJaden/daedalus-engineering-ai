@@ -13507,3 +13507,25 @@ WEB job 400 [report timing](pai-2-compression.md#waiting-for-inspection-reports)
 compared one to three waits under a single flagged outage. The public
 guide was checked. Sign-in remains pending. The last verified 13 pending
 reports and 43 credits could not be refreshed. No upload or new report.
+
+### Support stiffness for a displacement limit
+
+For the 200 mm transfer shaft under a centered 100 N load, bending
+alone consumes 19.944 µm of the 20 µm allowance at the 17.98 mm
+outer diameter and 11.8 mm bore corner. Equal supports need at least
+887.421 N/µm each, rounded upward. With the original 1000 and 750 N/µm
+pair, changing only the right support requires 797.633 N/µm. Changing
+only the left requires 1086.538 N/µm. These static thresholds include
+the off-center maximum. Bearing ratings and stress remain separate checks.
+
+Use `python -m scripts.check_transfer_holding --supports` to reproduce
+the [support sizing results](offset-grip-transfer-supports.json).
+Each threshold uses the exact span test. The reported displacement
+upper bound rounds outward and may exceed the limit by one floating
+point step at equality.
+
+WEB job 400 [concurrent reporting](pai-2-compression.md#overlapping-inspection-and-reporting)
+used archived data only. The public WEB guide was checked on 2026-12-15.
+Sign-in still blocks verification of replies, job changes and balance.
+The last confirmed counts were 13 pending reports and 43 credits.
+No upload or report was submitted. Check organizer replies before retesting.

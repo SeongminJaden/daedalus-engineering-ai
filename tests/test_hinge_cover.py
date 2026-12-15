@@ -819,3 +819,17 @@ def test_wait_checkpoints_include_final_pose_and_match_single_check_control():
                 assert row["cost_before_wait"]+n*Fraction(row["wait_budget_per_check"])==plan["fixed_cost"]
         assert [min(p["choices"],key=lambda c:c["cost_before_wait"]+len(c["check_deg"]))["check_deg"]
                 for p in case["plans"]]==[[90,180,270],[180],[90,270],[180]]
+
+
+def test_overlapping_report_at_pose_boundary():
+    import json
+    from scripts.check_probe_order import late_study,pipeline_cost
+
+    order = (0,90,180)
+    plan = dict(actions=[dict(angle_deg=a,occurrences=1,lost_sites=4,retry_sites=4) for a in order])
+    # Twelve readings and four quarter-turns. A failed final pass waits, then repeats.
+    assert [pipeline_cost(plan,order,t) for t in (0,8,9)] == [32,40,41]
+    data = REFERENCE.parent
+    report = late_study(data,overlap=True)
+    assert report == json.loads((data/"workcell-web-400-overlap.json").read_text())
+    assert report["cases"][0]["plans"] == report["cases"][1]["plans"]

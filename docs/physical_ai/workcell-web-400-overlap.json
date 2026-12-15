@@ -1,0 +1,393 @@
+{
+  "sha256": {
+    "workcell.glb": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+    "decoded.glb": "37e6db59740c0376ad0824230ffd6ae00113530ef4f37d8edb8c2a03b02629cb"
+  },
+  "retry_sha256": "18f18c2d3bae20833f04e48717b2eb28d6d48e8b9ade46fead866b7b0beffc97",
+  "cases": [
+    {
+      "interval_deg": [
+        43,
+        47
+      ],
+      "plans": [
+        {
+          "blocked_deg": 0,
+          "fixed": 96,
+          "cases": [
+            {
+              "latency": 0,
+              "order_deg": [
+                90,
+                180,
+                270
+              ],
+              "overlapped": 84,
+              "serial": 84
+            },
+            {
+              "latency": 4,
+              "order_deg": [
+                90,
+                180,
+                270
+              ],
+              "overlapped": 92,
+              "serial": 96
+            },
+            {
+              "latency": 8,
+              "order_deg": [
+                90,
+                180,
+                270
+              ],
+              "overlapped": 92,
+              "serial": 100
+            },
+            {
+              "latency": 16,
+              "order_deg": [
+                90,
+                180,
+                270
+              ],
+              "overlapped": 100,
+              "serial": 108
+            }
+          ]
+        },
+        {
+          "blocked_deg": 90,
+          "fixed": 56,
+          "cases": [
+            {
+              "latency": 0,
+              "order_deg": [
+                0,
+                180,
+                270
+              ],
+              "overlapped": 48,
+              "serial": 48
+            },
+            {
+              "latency": 4,
+              "order_deg": [
+                180,
+                270,
+                0
+              ],
+              "overlapped": 52,
+              "serial": 52
+            },
+            {
+              "latency": 8,
+              "order_deg": [
+                0,
+                180,
+                270
+              ],
+              "overlapped": 56,
+              "serial": 56
+            },
+            {
+              "latency": 16,
+              "order_deg": [
+                0,
+                180,
+                270
+              ],
+              "overlapped": 60,
+              "serial": 64
+            }
+          ]
+        },
+        {
+          "blocked_deg": 180,
+          "fixed": 68,
+          "cases": [
+            {
+              "latency": 0,
+              "order_deg": [
+                0,
+                90,
+                270
+              ],
+              "overlapped": 60,
+              "serial": 60
+            },
+            {
+              "latency": 4,
+              "order_deg": [
+                0,
+                90,
+                270
+              ],
+              "overlapped": 64,
+              "serial": 68
+            },
+            {
+              "latency": 8,
+              "order_deg": [
+                0,
+                90,
+                270
+              ],
+              "overlapped": 68,
+              "serial": 72
+            },
+            {
+              "latency": 16,
+              "order_deg": [
+                0,
+                270,
+                90
+              ],
+              "overlapped": 72,
+              "serial": 80
+            }
+          ]
+        },
+        {
+          "blocked_deg": 270,
+          "fixed": 72,
+          "cases": [
+            {
+              "latency": 0,
+              "order_deg": [
+                0,
+                90,
+                180
+              ],
+              "overlapped": 64,
+              "serial": 64
+            },
+            {
+              "latency": 4,
+              "order_deg": [
+                0,
+                90,
+                180
+              ],
+              "overlapped": 68,
+              "serial": 68
+            },
+            {
+              "latency": 8,
+              "order_deg": [
+                0,
+                90,
+                180
+              ],
+              "overlapped": 72,
+              "serial": 72
+            },
+            {
+              "latency": 16,
+              "order_deg": [
+                0,
+                90,
+                180
+              ],
+              "overlapped": 80,
+              "serial": 80
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "interval_deg": [
+        40,
+        50
+      ],
+      "plans": [
+        {
+          "blocked_deg": 0,
+          "fixed": 96,
+          "cases": [
+            {
+              "latency": 0,
+              "order_deg": [
+                90,
+                180,
+                270
+              ],
+              "overlapped": 84,
+              "serial": 84
+            },
+            {
+              "latency": 4,
+              "order_deg": [
+                90,
+                180,
+                270
+              ],
+              "overlapped": 92,
+              "serial": 96
+            },
+            {
+              "latency": 8,
+              "order_deg": [
+                90,
+                180,
+                270
+              ],
+              "overlapped": 92,
+              "serial": 100
+            },
+            {
+              "latency": 16,
+              "order_deg": [
+                90,
+                180,
+                270
+              ],
+              "overlapped": 100,
+              "serial": 108
+            }
+          ]
+        },
+        {
+          "blocked_deg": 90,
+          "fixed": 56,
+          "cases": [
+            {
+              "latency": 0,
+              "order_deg": [
+                0,
+                180,
+                270
+              ],
+              "overlapped": 48,
+              "serial": 48
+            },
+            {
+              "latency": 4,
+              "order_deg": [
+                180,
+                270,
+                0
+              ],
+              "overlapped": 52,
+              "serial": 52
+            },
+            {
+              "latency": 8,
+              "order_deg": [
+                0,
+                180,
+                270
+              ],
+              "overlapped": 56,
+              "serial": 56
+            },
+            {
+              "latency": 16,
+              "order_deg": [
+                0,
+                180,
+                270
+              ],
+              "overlapped": 60,
+              "serial": 64
+            }
+          ]
+        },
+        {
+          "blocked_deg": 180,
+          "fixed": 68,
+          "cases": [
+            {
+              "latency": 0,
+              "order_deg": [
+                0,
+                90,
+                270
+              ],
+              "overlapped": 60,
+              "serial": 60
+            },
+            {
+              "latency": 4,
+              "order_deg": [
+                0,
+                90,
+                270
+              ],
+              "overlapped": 64,
+              "serial": 68
+            },
+            {
+              "latency": 8,
+              "order_deg": [
+                0,
+                90,
+                270
+              ],
+              "overlapped": 68,
+              "serial": 72
+            },
+            {
+              "latency": 16,
+              "order_deg": [
+                0,
+                270,
+                90
+              ],
+              "overlapped": 72,
+              "serial": 80
+            }
+          ]
+        },
+        {
+          "blocked_deg": 270,
+          "fixed": 72,
+          "cases": [
+            {
+              "latency": 0,
+              "order_deg": [
+                0,
+                90,
+                180
+              ],
+              "overlapped": 64,
+              "serial": 64
+            },
+            {
+              "latency": 4,
+              "order_deg": [
+                0,
+                90,
+                180
+              ],
+              "overlapped": 68,
+              "serial": 68
+            },
+            {
+              "latency": 8,
+              "order_deg": [
+                0,
+                90,
+                180
+              ],
+              "overlapped": 72,
+              "serial": 72
+            },
+            {
+              "latency": 16,
+              "order_deg": [
+                0,
+                90,
+                180
+              ],
+              "overlapped": 80,
+              "serial": 80
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

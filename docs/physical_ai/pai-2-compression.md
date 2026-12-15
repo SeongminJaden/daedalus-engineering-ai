@@ -4883,6 +4883,36 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Overlapping inspection and reporting
+
+Can the probe move while a previous exposure is being checked?
+We replayed the archived job 400 retry plans for both roll intervals.
+Each exposure yields a flag after a constant delay. The probe checks
+available flags at each pose departure, including flags arriving at
+that instant. It retries a missing exposure immediately, then resumes
+the route. At the final pose it waits for outstanding flags before
+returning home. After one flagged loss the assumed outage budget is
+exhausted, so the probe can finish without further waits.
+
+For each blocked direction we minimized the worst cost across six
+orders, including the no-loss case and every single exposure loss.
+One quarter-turn costs four reading times. The serial policy below
+charges every scheduled wait, so the difference includes the effect
+of stopping checks early.
+
+| Blocked approach | Fixed repeats | Serial checks at delay 8 | Concurrent at delay 8 | Concurrent at delay 16 |
+| --- | ---: | ---: | ---: | ---: |
+| 0° | 96 | 100 | 92 | 100 |
+| 90° | 56 | 56 | 56 | 60 |
+| 180° | 68 | 72 | 68 | 72 |
+| 270° | 72 | 72 | 72 | 80 |
+
+Both roll intervals give the same costs. At delay 16 fixed repeats
+win in every direction. The delays are illustrative sensor processing
+times. No service latency or physical probe motion was measured.
+Run `python -m scripts.check_probe_order --overlap` for the
+[orders, costs and input hashes](workcell-web-400-overlap.json).
+
 ### Waiting for inspection reports
 
 We evaluated six angular orders and four ways of grouping the

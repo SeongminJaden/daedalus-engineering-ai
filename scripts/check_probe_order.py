@@ -221,10 +221,44 @@ def late_retry(plan):
                 last_pose=best(False),after_home=best(True))
 
 
-def late_study(data,check=False):
+def pipeline_cost(plan, order, latency):
+    """Reports arrive independently after each exposure. Poll on leaving each pose."""
+    ends,events = [],[]
+    clock = previous = 0
+    for angle in order:
+        clock += 4*arc(previous,angle)
+        for action in plan["actions"]:
+            if action["angle_deg"]==angle:
+                for _ in range(action["occurrences"]):
+                    clock += action["lost_sites"]
+                    events.append((clock+latency,angle,action["retry_sites"]))
+        ends.append(clock)
+        previous = angle
+    base = clock+4*arc(previous,0)
+    worst = base+latency  # No outage: the last exposure still needs confirmation.
+    for ready,pose,retry in events:
+        i = next((i for i,end in enumerate(ends) if ready<=end),len(order)-1)
+        here,following = order[i],(order+(0,))[i+1]
+        detour = arc(here,pose)+arc(pose,following)-arc(here,following)
+        worst = max(worst,base+max(0,ready-ends[i])+retry+4*detour)
+    return worst
+
+
+def pipeline(plan):
+    angles = sorted({a["angle_deg"] for a in plan["actions"]})
+    old = checkpoints(plan)
+    cases = []
+    for latency in (0,4,8,16):
+        cost,order = min((pipeline_cost(plan,order,latency),order) for order in permutations(angles))
+        serial = min(c["cost_before_wait"]+latency*len(c["check_deg"]) for c in old["choices"])
+        cases.append(dict(latency=latency,order_deg=list(order),overlapped=cost,serial=serial))
+    return dict(blocked_deg=plan["blocked_deg"],fixed=old["fixed_cost"],cases=cases)
+
+
+def late_study(data,check=False,overlap=False):
     raw = (data/"workcell-web-400-retry.json").read_bytes()
     prior = json.loads(raw)
-    compare = checkpoints if check else late_retry
+    compare = pipeline if overlap else checkpoints if check else late_retry
     return dict(sha256=prior["sha256"],retry_sha256=hashlib.sha256(raw).hexdigest(),
                 cases=[dict(interval_deg=c["interval_deg"],plans=[compare(p) for p in c["plans"]])
                        for c in prior["cases"]])
@@ -233,6 +267,7 @@ def late_study(data,check=False):
 if __name__=="__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--overlap",action="store_true",help="Overlap exposure reporting and later visits")
     mode.add_argument("--checkpoints",action="store_true",help="Compare when to wait for outage flags")
     mode.add_argument("--late",action="store_true",help="Compare delayed retry travel with fixed redundancy")
     mode.add_argument("--recover",action="store_true",help="Bound recovery with repeated accessible passes")
@@ -241,5 +276,6 @@ if __name__=="__main__":
     mode.add_argument("--tradeoff",action="store_true",help="Compare visits and angular travel")
     args = vars(parser.parse_args())
     data = Path("docs/physical_ai")
+    overlap = args.pop("overlap")
     check,late = args.pop("checkpoints"),args.pop("late")
-    print(json.dumps(late_study(data,check) if check or late else study(data,**args),indent=2))
+    print(json.dumps(late_study(data,check,overlap) if check or late or overlap else study(data,**args),indent=2))

@@ -14,7 +14,8 @@
             "right_stiffness_n_m": 500000000.0,
             "left_max_reaction_n": 60,
             "right_max_reaction_n": 60
-          }
+          },
+          "size_support_stiffness": true
         },
         "area_moment_m4": 4.178437974227862e-09,
         "center_bending_moment_nm": 5.0,
@@ -36,6 +37,41 @@
         },
         "midpoint_deflection_margin_m": -4.3656899378190565e-08,
         "midpoint_deflection_passes": false,
+        "support_stiffness_sizing": {
+          "equal": {
+            "status": "feasible",
+            "minimum_stiffness_n_m": 887420100.2109187,
+            "witness": {
+              "position_from_left_m": 0.1,
+              "span_fraction": 0.5,
+              "signed_displacement_m": 2.0000000000000005e-05,
+              "absolute_upper_bound_m": 2.0000000000000005e-05,
+              "passes": true
+            }
+          },
+          "adjust_left_fixed_right": {
+            "status": "feasible",
+            "minimum_stiffness_n_m": 3951221364.001362,
+            "witness": {
+              "position_from_left_m": 0.10007302036523887,
+              "span_fraction": 0.5003651018261943,
+              "signed_displacement_m": 2.0000000000000005e-05,
+              "absolute_upper_bound_m": 2.0000000000000005e-05,
+              "passes": true
+            }
+          },
+          "adjust_right_fixed_left": {
+            "status": "feasible",
+            "minimum_stiffness_n_m": 3951221364.001362,
+            "witness": {
+              "position_from_left_m": 0.09992697963476115,
+              "span_fraction": 0.4996348981738057,
+              "signed_displacement_m": 2.0000000000000005e-05,
+              "absolute_upper_bound_m": 2.0000000000000005e-05,
+              "passes": true
+            }
+          }
+        },
         "supports": {
           "left": {
             "signed_reaction_on_shaft_n": -50.0,
@@ -71,7 +107,8 @@
             "right_stiffness_n_m": 800000000.0,
             "left_max_reaction_n": 60,
             "right_max_reaction_n": 60
-          }
+          },
+          "size_support_stiffness": true
         },
         "area_moment_m4": 4.178437974227862e-09,
         "center_bending_moment_nm": 5.0,
@@ -93,6 +130,41 @@
         },
         "midpoint_deflection_margin_m": -6.156899378190563e-09,
         "midpoint_deflection_passes": false,
+        "support_stiffness_sizing": {
+          "equal": {
+            "status": "feasible",
+            "minimum_stiffness_n_m": 887420100.2109187,
+            "witness": {
+              "position_from_left_m": 0.1,
+              "span_fraction": 0.5,
+              "signed_displacement_m": 2.0000000000000005e-05,
+              "absolute_upper_bound_m": 2.0000000000000005e-05,
+              "passes": true
+            }
+          },
+          "adjust_left_fixed_right": {
+            "status": "feasible",
+            "minimum_stiffness_n_m": 996302371.5667708,
+            "witness": {
+              "position_from_left_m": 0.1000102915479894,
+              "span_fraction": 0.5000514577399471,
+              "signed_displacement_m": 2.0000000000000005e-05,
+              "absolute_upper_bound_m": 2.0000000000000005e-05,
+              "passes": true
+            }
+          },
+          "adjust_right_fixed_left": {
+            "status": "feasible",
+            "minimum_stiffness_n_m": 996302371.5667708,
+            "witness": {
+              "position_from_left_m": 0.0999897084520106,
+              "span_fraction": 0.499948542260053,
+              "signed_displacement_m": 2.0000000000000005e-05,
+              "absolute_upper_bound_m": 2.0000000000000005e-05,
+              "passes": true
+            }
+          }
+        },
         "supports": {
           "left": {
             "signed_reaction_on_shaft_n": -50.0,
@@ -128,7 +200,8 @@
             "right_stiffness_n_m": 900000000.0,
             "left_max_reaction_n": 60,
             "right_max_reaction_n": 60
-          }
+          },
+          "size_support_stiffness": true
         },
         "area_moment_m4": 4.178437974227862e-09,
         "center_bending_moment_nm": 5.0,
@@ -150,6 +223,41 @@
         },
         "midpoint_deflection_margin_m": 7.875450662538813e-10,
         "midpoint_deflection_passes": true,
+        "support_stiffness_sizing": {
+          "equal": {
+            "status": "feasible",
+            "minimum_stiffness_n_m": 887420100.2109187,
+            "witness": {
+              "position_from_left_m": 0.1,
+              "span_fraction": 0.5,
+              "signed_displacement_m": 2.0000000000000005e-05,
+              "absolute_upper_bound_m": 2.0000000000000005e-05,
+              "passes": true
+            }
+          },
+          "adjust_left_fixed_right": {
+            "status": "feasible",
+            "minimum_stiffness_n_m": 875187186.6703095,
+            "witness": {
+              "position_from_left_m": 0.09999868371671543,
+              "span_fraction": 0.4999934185835771,
+              "signed_displacement_m": 2.0000000000000005e-05,
+              "absolute_upper_bound_m": 2.0000000000000005e-05,
+              "passes": true
+            }
+          },
+          "adjust_right_fixed_left": {
+            "status": "feasible",
+            "minimum_stiffness_n_m": 875187186.6703095,
+            "witness": {
+              "position_from_left_m": 0.10000131628328458,
+              "span_fraction": 0.500006581416423,
+              "signed_displacement_m": 2.0000000000000005e-05,
+              "absolute_upper_bound_m": 2.0000000000000005e-05,
+              "passes": true
+            }
+          }
+        },
         "supports": {
           "left": {
             "signed_reaction_on_shaft_n": -50.0,
@@ -185,7 +293,8 @@
             "right_stiffness_n_m": 1000000000.0,
             "left_max_reaction_n": 60,
             "right_max_reaction_n": 60
-          }
+          },
+          "size_support_stiffness": true
         },
         "area_moment_m4": 4.178437974227862e-09,
         "center_bending_moment_nm": 5.0,
@@ -207,6 +316,41 @@
         },
         "midpoint_deflection_margin_m": 6.3431006218094365e-09,
         "midpoint_deflection_passes": true,
+        "support_stiffness_sizing": {
+          "equal": {
+            "status": "feasible",
+            "minimum_stiffness_n_m": 887420100.2109187,
+            "witness": {
+              "position_from_left_m": 0.1,
+              "span_fraction": 0.5,
+              "signed_displacement_m": 2.0000000000000005e-05,
+              "absolute_upper_bound_m": 2.0000000000000005e-05,
+              "passes": true
+            }
+          },
+          "adjust_left_fixed_right": {
+            "status": "feasible",
+            "minimum_stiffness_n_m": 797632259.7181299,
+            "witness": {
+              "position_from_left_m": 0.09998939829895527,
+              "span_fraction": 0.49994699149477634,
+              "signed_displacement_m": 2.0000000000000005e-05,
+              "absolute_upper_bound_m": 2.0000000000000005e-05,
+              "passes": true
+            }
+          },
+          "adjust_right_fixed_left": {
+            "status": "feasible",
+            "minimum_stiffness_n_m": 797632259.7181299,
+            "witness": {
+              "position_from_left_m": 0.10001060170104474,
+              "span_fraction": 0.5000530085052237,
+              "signed_displacement_m": 2.0000000000000005e-05,
+              "absolute_upper_bound_m": 2.0000000000000005e-05,
+              "passes": true
+            }
+          }
+        },
         "supports": {
           "left": {
             "signed_reaction_on_shaft_n": -50.0,
@@ -242,7 +386,8 @@
             "right_stiffness_n_m": 750000000.0,
             "left_max_reaction_n": 60,
             "right_max_reaction_n": 60
-          }
+          },
+          "size_support_stiffness": true
         },
         "area_moment_m4": 4.178437974227862e-09,
         "center_bending_moment_nm": 5.0,
@@ -264,6 +409,41 @@
         },
         "midpoint_deflection_margin_m": -1.9902327115238966e-09,
         "midpoint_deflection_passes": false,
+        "support_stiffness_sizing": {
+          "equal": {
+            "status": "feasible",
+            "minimum_stiffness_n_m": 887420100.2109187,
+            "witness": {
+              "position_from_left_m": 0.1,
+              "span_fraction": 0.5,
+              "signed_displacement_m": 2.0000000000000005e-05,
+              "absolute_upper_bound_m": 2.0000000000000005e-05,
+              "passes": true
+            }
+          },
+          "adjust_left_fixed_right": {
+            "status": "feasible",
+            "minimum_stiffness_n_m": 1086537192.0328166,
+            "witness": {
+              "position_from_left_m": 0.10001725753020868,
+              "span_fraction": 0.5000862876510435,
+              "signed_displacement_m": 2.0000000000000005e-05,
+              "absolute_upper_bound_m": 2.0000000000000005e-05,
+              "passes": true
+            }
+          },
+          "adjust_right_fixed_left": {
+            "status": "feasible",
+            "minimum_stiffness_n_m": 797632259.7181299,
+            "witness": {
+              "position_from_left_m": 0.10001060170104474,
+              "span_fraction": 0.5000530085052237,
+              "signed_displacement_m": 2.0000000000000005e-05,
+              "absolute_upper_bound_m": 2.0000000000000005e-05,
+              "passes": true
+            }
+          }
+        },
         "supports": {
           "left": {
             "signed_reaction_on_shaft_n": -50.0,
@@ -299,7 +479,8 @@
             "right_stiffness_n_m": 500000.0,
             "left_max_reaction_n": 60,
             "right_max_reaction_n": 60
-          }
+          },
+          "size_support_stiffness": true
         },
         "area_moment_m4": 4.178437974227862e-09,
         "center_bending_moment_nm": 5.0,
@@ -321,6 +502,41 @@
         },
         "midpoint_deflection_margin_m": 5.056343100621812e-06,
         "midpoint_deflection_passes": true,
+        "support_stiffness_sizing": {
+          "equal": {
+            "status": "feasible",
+            "minimum_stiffness_n_m": 624560.1293223653,
+            "witness": {
+              "position_from_left_m": 0.1,
+              "span_fraction": 0.5,
+              "signed_displacement_m": 0.0001,
+              "absolute_upper_bound_m": 0.0001,
+              "passes": true
+            }
+          },
+          "adjust_left_fixed_right": {
+            "status": "feasible",
+            "minimum_stiffness_n_m": 1244740.061338739,
+            "witness": {
+              "position_from_left_m": 0.19999937830787856,
+              "span_fraction": 0.9999968915393929,
+              "signed_displacement_m": 0.0001,
+              "absolute_upper_bound_m": 0.0001,
+              "passes": true
+            }
+          },
+          "adjust_right_fixed_left": {
+            "status": "feasible",
+            "minimum_stiffness_n_m": 508563.39648924506,
+            "witness": {
+              "position_from_left_m": 0.15613022707228194,
+              "span_fraction": 0.7806511353614096,
+              "signed_displacement_m": 0.0001,
+              "absolute_upper_bound_m": 0.0001,
+              "passes": true
+            }
+          }
+        },
         "supports": {
           "left": {
             "signed_reaction_on_shaft_n": -50.0,
@@ -356,7 +572,8 @@
             "right_stiffness_n_m": 1000000.0,
             "left_max_reaction_n": 60,
             "right_max_reaction_n": 60
-          }
+          },
+          "size_support_stiffness": true
         },
         "area_moment_m4": 4.178437974227862e-09,
         "center_bending_moment_nm": 5.0,
@@ -378,6 +595,41 @@
         },
         "midpoint_deflection_margin_m": 5.056343100621812e-06,
         "midpoint_deflection_passes": true,
+        "support_stiffness_sizing": {
+          "equal": {
+            "status": "feasible",
+            "minimum_stiffness_n_m": 624560.1293223653,
+            "witness": {
+              "position_from_left_m": 0.1,
+              "span_fraction": 0.5,
+              "signed_displacement_m": 0.0001,
+              "absolute_upper_bound_m": 0.0001,
+              "passes": true
+            }
+          },
+          "adjust_left_fixed_right": {
+            "status": "feasible",
+            "minimum_stiffness_n_m": 508563.39648924506,
+            "witness": {
+              "position_from_left_m": 0.04386977292771808,
+              "span_fraction": 0.21934886463859038,
+              "signed_displacement_m": 0.0001,
+              "absolute_upper_bound_m": 0.0001,
+              "passes": true
+            }
+          },
+          "adjust_right_fixed_left": {
+            "status": "feasible",
+            "minimum_stiffness_n_m": 1244740.061338739,
+            "witness": {
+              "position_from_left_m": 6.216921214378771e-07,
+              "span_fraction": 3.1084606071893855e-06,
+              "signed_displacement_m": 0.0001,
+              "absolute_upper_bound_m": 0.0001,
+              "passes": true
+            }
+          }
+        },
         "supports": {
           "left": {
             "signed_reaction_on_shaft_n": -50.0,

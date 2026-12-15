@@ -1347,7 +1347,7 @@ def _worst_ramp_conditions(buildup):
     return rate,Fraction(buildup.get("controller_delay_s",0))
 
 
-def _span_displacement(left,right,beam_mid,span,limit):
+def _span_displacement(left,right,beam_mid,span,limit,*,verdict_only=False):
     # In each half, u is distance from its support divided by the full span.
     # Relative to the support chord the deflection is beam_mid*(3u - 4u³).
     # Displacements share the applied load's sign, so the larger settlement
@@ -1360,10 +1360,14 @@ def _span_displacement(left,right,beam_mid,span,limit):
         square = (3+(far-near)/beam_mid)/12
         if square>0:
             # At the stationary point the total displacement equals near + 8*beam_mid*u³.
-            u = Fraction(_speed_bound(square,lower=False))
             extra_sq = 64*beam_mid**2*square**3
             passes = magnitude<=limit and (limit-magnitude)**2>=extra_sq
+            if verdict_only:
+                return passes
+            u = Fraction(_speed_bound(square,lower=False))
             magnitude += Fraction(_speed_bound(extra_sq,lower=True))
+    if verdict_only:
+        return passes
     fraction = u if near==left else 1-u
     upper = float(magnitude)
     if Fraction(upper)<magnitude:
@@ -1371,6 +1375,38 @@ def _span_displacement(left,right,beam_mid,span,limit):
     signed = math.copysign(upper,beam_mid) if beam_mid else 0.
     return dict(position_from_left_m=float(span*fraction),span_fraction=float(fraction),
                 signed_displacement_m=signed,absolute_upper_bound_m=upper,passes=passes)
+
+
+def _size_shaft_supports(force,beam,span,limit,settlements,has_supports):
+    def size(fixed_left,fixed_right):
+        def settlement_pair(compliance):
+            moving = force*compliance/2
+            return (moving if fixed_left is None else fixed_left,moving if fixed_right is None else fixed_right)
+        def span_check(compliance,verdict_only=False):
+            return _span_displacement(*settlement_pair(compliance),beam,span,limit,verdict_only=verdict_only)
+        if not force:
+            return dict(status="any_positive_stiffness",minimum_stiffness_n_m=None,lower_bound_n_m=0.,
+                        witness=span_check(Fraction(0)))
+        if not span_check(Fraction(0),True):
+            return dict(status="infeasible_with_rigid_adjustable_support",minimum_stiffness_n_m=None,witness=span_check(Fraction(0)))
+        # Search positive binary64 stiffnesses. Increasing either stiffness reduces settlement everywhere.
+        low,high = 1,0x7fefffffffffffff
+        def stiffness(bits):
+            return struct.unpack(">d",struct.pack(">Q",bits))[0]
+        if not span_check(1/Fraction(stiffness(high)),True):
+            return dict(status="no_finite_representable_stiffness",minimum_stiffness_n_m=None,witness=span_check(Fraction(0)))
+        while low<high:
+            middle = (low+high)//2
+            if span_check(1/Fraction(stiffness(middle)),True):
+                high = middle
+            else:
+                low = middle+1
+        k = stiffness(low)
+        return dict(status="feasible",minimum_stiffness_n_m=k,witness=span_check(1/Fraction(k)))
+    result = dict(equal=size(None,None))
+    if has_supports:
+        result.update(adjust_left_fixed_right=size(None,settlements[1]),adjust_right_fixed_left=size(settlements[0],None))
+    return result
 
 
 def _shaft_mass_properties(shaft):
@@ -1406,7 +1442,8 @@ def _shaft_mass_properties(shaft):
     if "static_bending" in shaft:
         spec = shaft["static_bending"]
         fields = {"center_load_n","young_modulus_pa","max_stress_pa","max_deflection_m"}
-        if (not isinstance(spec,dict) or not fields<=spec.keys() or spec.keys()-fields-{"supports"}
+        if (not isinstance(spec,dict) or not fields<=spec.keys() or spec.keys()-fields-{"supports","size_support_stiffness"}
+                or type(spec.get("size_support_stiffness",False)) is not bool
                 or any(type(spec[k]) not in (int,float) or not math.isfinite(spec[k]) for k in fields)
                 or spec["young_modulus_pa"]<=0 or min(spec["max_stress_pa"],spec["max_deflection_m"])<0):
             raise ValueError("Specify a finite center load, positive Young modulus and nonnegative stress and deflection limits")
@@ -1452,6 +1489,9 @@ def _shaft_mass_properties(shaft):
                    midpoint_deflection_passes=row["deflection_passes"],deflection_passes=peak["passes"],
                    deflection_margin_m=spec["max_deflection_m"]-peak["absolute_upper_bound_m"],
                    passes=stress_ok and peak["passes"])
+        if spec.get("size_support_stiffness",False):
+            row["support_stiffness_sizing"] = _size_shaft_supports(force,beam_only,span,Fraction(spec["max_deflection_m"]),
+                                                                 settlements,bool(supports))
         if supports:
             row = result["static_bending"]
             row.update(supports=supports,signed_beam_deflection_m=float(beam_only),

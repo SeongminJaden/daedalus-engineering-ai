@@ -2619,3 +2619,21 @@ def test_peak_shaft_displacement_matches_shape_and_can_fail_with_midpoint_pass()
     assert run()["peak_span_displacement"]["span_fraction"]==1.
     b["center_load_n"]=0
     assert run()["peak_span_displacement"]["absolute_upper_bound_m"]==0.
+
+
+def test_inverse_shaft_support_stiffness_exact_boundary_and_unreachable_cases():
+    from projects.manipulator.drive_mount_gravity import _shaft_mass_properties
+    geo=dict(outer_diameter_m=.02,inner_diameter_m=.01,length_m=.3,density_kg_m3=7850)
+    spec=dict(center_load_n=-100,young_modulus_pa=200e9,max_stress_pa=50e6,max_deflection_m=.000115,
+              supports=dict(left_stiffness_n_m=1e6,right_stiffness_n_m=.5e6),size_support_stiffness=True)
+    def run(s):
+        return _shaft_mass_properties(dict(geo,static_bending=s))["static_bending"]
+    result=run(spec)
+    for key,sides in (("equal",["left","right"]),("adjust_left_fixed_right",["left"]),("adjust_right_fixed_left",["right"])):
+        k=result["support_stiffness_sizing"][key]["minimum_stiffness_n_m"]
+        for value,expected in ((k,True),(math.nextafter(k,0.),False)):
+            supports=dict(spec["supports"],**{f"{side}_stiffness_n_m":value for side in sides})
+            assert run(dict(spec,supports=supports,size_support_stiffness=False))["deflection_passes"]==expected
+    empty=run(dict(spec,max_deflection_m=1e-9))["support_stiffness_sizing"]["equal"]
+    assert empty["status"]=="infeasible_with_rigid_adjustable_support" and empty["minimum_stiffness_n_m"] is None
+    assert run(dict(spec,center_load_n=0))["support_stiffness_sizing"]["equal"]["status"]=="any_positive_stiffness"

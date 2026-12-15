@@ -9930,3 +9930,23 @@ left support. A 115 µm limit would pass at midspan and fail over the full
 span. At the 19/12 mm corner the maximum is **129.398 µm** at **176.195 mm**
 from the left support. Both full-span comparisons pass the original 150 µm
 limit. The independent reaction-rating check still fails on the right.
+
+#### Size radial supports against the full-span displacement limit
+
+Set `static_bending.size_support_stiffness` to `true` and
+`max_deflection_m` to `0.000115` in the preceding study.
+`support_stiffness_sizing.equal` sizes both supports to the same stiffness.
+With explicit supports the two additional cases hold one side at its
+specified stiffness and size the opposite side. Each candidate is checked
+against the continuous span maximum. An unattainable target carries a
+status and the displacement witness with the adjustable support made rigid.
+
+| Required support stiffness | Nominal 20/10 mm shaft | 19/12 mm corner |
+| --- | ---: | ---: |
+| Equal left and right, each | 0.651018 MN/m | 0.797249 MN/m |
+| Left, with right fixed at 0.5 MN/m | 1.067031 MN/m | 4.394993 MN/m |
+| Right, with left fixed at 1 MN/m | 0.509543 MN/m | 0.671574 MN/m |
+
+Values in the table round upward. Each bound addresses displacement only.
+Changing radial stiffness leaves the statically determinate support
+reactions and the independent shaft stress check unchanged.
