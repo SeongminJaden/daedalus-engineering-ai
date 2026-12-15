@@ -2840,3 +2840,34 @@ def test_launch_bracket_replays_vertex_and_axis_clocks():
         assert np.allclose(local,row["local_um"]) and max(abs(local[[0,2]]))<4000
         assert np.isclose(-local[1],row["normal_gap_um"]["decoded.glb"])
         assert 99.77<-local[1]<100<row["normal_gap_um"]["workcell.glb"]
+
+
+def test_launch_factor_replay_requires_all_three_errors_at_the_witness():
+    import hashlib
+    import json
+    from itertools import product
+    from scripts.check_field_travel import center
+    from scripts.check_scheduled_yaw import head_frame
+
+    data = REFERENCE.parent
+    report = json.loads((data/"workcell-web-400-launch-factors.json").read_text())
+    inputs = {}
+    for key,digest in report["inputs"].items():
+        raw = (data/f"workcell-web-400-{key}.json").read_bytes()
+        assert hashlib.sha256(raw).hexdigest()==digest
+        inputs[key] = json.loads(raw)
+    pose = inputs["launch-witness"]["cases"][0]
+    vertex = np.array(inputs["route-witness"]["vertex_um"])
+    a,b = np.array([center(270,250),center(303.75,1000)])*1000
+    for scales,row in zip(product((0,1),repeat=3),report["rows"],strict=True):
+        assert tuple(row["scales"])==scales
+        x,z = a+pose["fraction"]*(b-a)+np.array(pose["drift_um"])*scales[:2]
+        yaw = pose["yaw_deg"]-(1-scales[2])*pose["tracking_error_deg"]
+        local = (vertex-[x,880,z])@head_frame(report["normal"],yaw)
+        assert np.allclose(local,row["vertex_um"])
+        assert row["gaps_um"]["workcell.glb"]>680
+        assert (row["gaps_um"]["decoded.glb"]<100)==all(scales)
+    for axis,value in zip(("x","z","yaw"),(192.8322,196.027,4.957105)):
+        crossing = report["crossings"][axis]
+        assert crossing["pass_gap_um"]>=100>crossing["fail_gap_um"]
+        assert crossing["pass_magnitude"]<value<crossing["fail_magnitude"]

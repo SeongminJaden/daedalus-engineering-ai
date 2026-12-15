@@ -708,6 +708,53 @@ def _assess_offered_grade(shop,grade,place,swept,required,alignment,headroom,win
     return result
 
 
+def _grade_alternatives(rows,verify,reserve):
+    from fractions import Fraction
+
+    def decimal(v):
+        return Fraction(str(v))
+
+    from collections import defaultdict
+    from itertools import chain
+    by_shop,by_channel = defaultdict(list),defaultdict(list)
+    for row in rows:
+        by_shop[row["shop_tolerance_mm"]].append(row)
+        by_channel[row["common_channel_tolerance_mm"]].append(row)
+    for row in rows:
+        rejected = row.get("first_rejected_datum_grade")
+        if rejected is None:
+            continue
+        grade = rejected["datum_grade_mm"]
+        choices = []
+        shop,channel = row["shop_tolerance_mm"],row["common_channel_tolerance_mm"]
+        if reserve is None or grade>=reserve:
+            for alt in chain(by_shop[shop],by_channel[channel]):
+                other_shop,other_channel = alt["shop_tolerance_mm"],alt["common_channel_tolerance_mm"]
+                if shop==other_shop and other_channel<channel:
+                    axis,cost = "channel",decimal(channel)-decimal(other_channel)
+                elif channel==other_channel and other_shop<shop:
+                    axis,cost = "bracket",decimal(shop)-decimal(other_shop)
+                else:
+                    continue
+                cap = alt["grid_origin_sizing"]
+                if cap["feasible"] and grade<=cap["maximum_total_datum_tolerance_mm"]:
+                    choices.append((cost,axis,other_shop,other_channel))
+        best = min((item[0] for item in choices),default=None)
+        alternatives = []
+        for cost,axis,s,c in choices:
+            if cost==best:
+                evidence = verify(s,c,grade)
+                if not evidence["feasible"]:
+                    raise ArithmeticError("Alternative for rejected grade failed forward verification")
+                alternatives.append(dict(changed_tolerance=axis,tightening_mm=float(cost),shop_tolerance_mm=s,
+                                         common_channel_tolerance_mm=c,verified_grade=evidence))
+        rejected["nearest_single_changes"] = alternatives
+        if reserve is not None and grade<reserve:
+            rejected["recovery_status"] = "grade_below_requested_datum_reserve"
+        else:
+            rejected["recovery_status"] = "feasible" if alternatives else "no_single_offered_change"
+
+
 def _shop_tolerance_pairs(shop_options,channel_options,channels,place,window,overhangs,required,alignment,size_margin=False,angular_headroom=None,origin_tolerance=None,size_datum=False,datum_grades=None):
     from fractions import Fraction
 
@@ -805,6 +852,14 @@ def _shop_tolerance_pairs(shop_options,channel_options,channels,place,window,ove
         if angular_best is not None and angular_best["shop_tolerance_mm"]>previous_angular_shop:
             angular_frontier.append(angular_best)
             previous_angular_shop = angular_best["shop_tolerance_mm"]
+    if datum_grades is not None:
+        from functools import lru_cache
+        @lru_cache(maxsize=None)
+        def verify(shop,channel,grade):
+            errors = [channel]*len(channels)
+            return _assess_offered_grade(shop,grade,place,_swept_channels(channels,errors),required,alignment,
+                                         angular_headroom or 0.,window,overhangs,errors,origin_tolerance)
+        _grade_alternatives(candidates,verify,origin_tolerance)
     result = dict(candidates=candidates,frontier=frontier)
     if angular_headroom is not None:
         result["with_angular_headroom"] = dict(required_additional_deg=angular_headroom,frontier=angular_frontier)

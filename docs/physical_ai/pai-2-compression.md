@@ -4883,6 +4883,36 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Isolating the launch errors
+
+At the [early launch pose](#bounding-the-first-reserve-loss), hold
+the translation fraction, 50 µm downward shift and 2° tilt normal
+fixed. Both speed profiles reach this pose at different launch
+leads. Switch each error between zero and its witness value of
++199.977 µm along X, −199.990 µm along Z and +5° yaw (rounded).
+
+| Lateral errors applied | Decoded gap at zero yaw error (µm) | Decoded gap at +5° (µm) |
+| --- | ---: | ---: |
+| Neither | 140.118 | 113.508 |
+| X only | 140.254 | 112.590 |
+| Z only | 127.751 | 105.938 |
+| X and Z | 127.887 | 99.780 |
+
+Only the last combination misses the 100 µm reserve. The source
+gap exceeds 682 µm in all eight full-scene comparisons. With Z
+and yaw error alone the limiting vertex projects inside the head
+footprint, yet the required separation remains. Footprint overlap
+alone does not establish a clearance violation.
+
+Holding two errors at their witness values and varying the third
+gives local crossings near +192.832 µm X, −196.027 µm Z and
++4.9571° yaw. Each result brackets a change in the decision at this
+one pose. The calculation establishes neither uniqueness nor a
+trajectory-wide tolerance.
+
+Run `python -m scripts.check_launch_factors` for the [eight controls
+and local brackets](workcell-web-400-launch-factors.json).
+
 ### Bounding the first reserve loss
 
 How early can the 100 µm clearance reserve fail on the reversed

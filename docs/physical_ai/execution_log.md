@@ -14663,3 +14663,17 @@ speed. Next, separate the contributions of lateral and yaw error
 to this witness. WEB guide checked. Sign-in prevents refreshing
 the last observed 13 pending reports and 43 credits. No upload,
 report or credit use.
+
+### Single-tolerance alternatives and launch error controls
+
+2026-12-16 KST. The 105 N static example recovers the ±0.05 mm
+grade by tightening the channel alone from ±0.40 to ±0.25 mm,
+leaving 0.149 mm above the required service gap. No single offered
+change recovers the ±0.15 mm grade on the second pair.
+
+In the [job 400 paired controls](pai-2-compression.md#isolating-the-launch-errors),
+only combined X, Z and yaw error misses the reserve at the witness.
+Next, test whether reducing the yaw budget protects the entire leg
+under the same lateral drift. WEB guide reviewed. Sign-in prevents
+refreshing the last observed 13 pending reports and 43 credits.
+No upload, report or credit use.

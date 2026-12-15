@@ -1061,3 +1061,20 @@ def test_rejected_grade_reports_governing_service_and_angular_margins():
     assert angle["status"]=="insufficient_angular_headroom"
     assert min(angle["angular_margin_after_requirement_deg"].values())<0
     assert angle["service_gap_verification"]["remaining_margin_mm"]==1
+
+
+def test_single_tolerance_recovery_retains_exact_decimal_ties_and_fixed_grade():
+    def item(shop,channel,cap):
+        return dict(shop_tolerance_mm=shop,common_channel_tolerance_mm=channel,
+                    grid_origin_sizing=dict(feasible=True,maximum_total_datum_tolerance_mm=cap))
+    rows = [item(1.3,.5,.04),item(1.2,.5,.05),item(1.3,.4,.08),item(1.1,.5,.1),item(1.25,.48,.1)]
+    failed = rows[0]["first_rejected_datum_grade"] = dict(datum_grade_mm=.05)
+    checked = []
+    def verify(s,c,g):
+        checked.append((s,c,g))
+        return dict(feasible=True,datum_grade_mm=g)
+    drawing._grade_alternatives(rows,verify,.05)
+    assert set(checked)=={(1.2,.5,.05),(1.3,.4,.05)}
+    assert [v["tightening_mm"] for v in failed["nearest_single_changes"]]==[.1,.1]
+    drawing._grade_alternatives(rows,verify,.06)
+    assert failed["recovery_status"]=="grade_below_requested_datum_reserve" and not failed["nearest_single_changes"]
