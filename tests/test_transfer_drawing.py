@@ -214,3 +214,36 @@ def test_transverse_uncertainty_encloses_translated_wall_and_keeps_bore(tmp_path
         with pytest.raises(ValueError):
             drawing.export_collision_urdf(data,tmp_path/"invalid.urdf",manufacturing_envelope=True,center_offset_um=invalid)
     assert not (tmp_path/"invalid.urdf").exists()
+
+
+def test_midpoint_tilt_collision_contains_rotated_end_rings(tmp_path,monkeypatch):
+    import numpy as np
+
+    data = Path(__file__).resolve().parents[1]/"docs/physical_ai"
+    blank = drawing.selected_shaft(data)
+    monkeypatch.setattr(drawing,"selected_shaft",lambda _:blank)
+    target = tmp_path/"tilt.urdf"
+    drawing.export_collision_urdf(data,target,max_error_um=5,manufacturing_envelope=True,center_offset_um=50,tilt_deg=.05)
+    boxes = ET.parse(target).findall("link/collision")
+    widths = np.array([list(map(float,b.find("geometry/box").get("size").split())) for b in boxes])
+    centers = np.array([list(map(float,b.find("origin").get("xyz").split())) for b in boxes])
+    angle = np.array([float(b.find("origin").get("rpy").split()[0]) for b in boxes])
+    assert widths[0,0] == pytest.approx(.200016765631)
+    extended = False
+    for alpha in (0,math.radians(.025),math.radians(-.05),math.radians(.05)):
+        for x in (-.1,0,.1):
+            for radius in (.0144/2,.019212/2):
+                for phi in np.linspace(0,2*math.pi,73):
+                    y,z = radius*math.cos(phi),radius*math.sin(phi)
+                    xx = .1+x*math.cos(alpha)-y*math.sin(alpha)
+                    yy = x*math.sin(alpha)+y*math.cos(alpha)+30e-6
+                    zz = z-40e-6
+                    extended |= xx<0 or xx>.2
+                    dx,dy,dz = (np.array([xx,yy,zz])-centers).T
+                    assert np.any((abs(dx)<=widths[:,0]/2)&
+                                  (abs(dy*np.cos(angle)+dz*np.sin(angle))<=widths[:,1]/2)&
+                                  (abs(-dy*np.sin(angle)+dz*np.cos(angle))<=widths[:,2]/2))
+    assert extended
+    for invalid in (-1,90,float("nan"),float("inf"),5):
+        with pytest.raises(ValueError):
+            drawing.export_collision_urdf(data,target,tilt_deg=invalid)

@@ -1,0 +1,77 @@
+{
+  "target": "bushing-2-8",
+  "sha256": {
+    "workcell.glb": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+    "decoded.glb": "37e6db59740c0376ad0824230ffd6ae00113530ef4f37d8edb8c2a03b02629cb"
+  },
+  "route_sha256": "3abaf99b77af96014b6128dd75fe6af93744a4788ec63a144e8daaba74ec35c8",
+  "start_xz_mm": [
+    0.750000000000001,
+    16.005
+  ],
+  "end_xz_mm": [
+    16.005,
+    0.0
+  ],
+  "length_mm": 22.110518989838294,
+  "results": {
+    "workcell.glb": {
+      "entry_lift_um": 0,
+      "home_lift_um": 0,
+      "incoming_gap_um": 249.9995231628418,
+      "approach_mm": 1.0,
+      "approach_ms": 63.245553203367585,
+      "settle_ms": 10,
+      "exposure_ms": 85,
+      "cases": [
+        {
+          "peak_um": 0.0,
+          "handoff_ms": 0.0,
+          "home_reset_ms": 0.0,
+          "phase_guard_each_ms": 0,
+          "return_ms": 321.10518989838295,
+          "total_ms": 479.35074310175054,
+          "lower_um": 199.9995231628418
+        }
+      ]
+    },
+    "decoded.glb": {
+      "entry_lift_um": 136,
+      "home_lift_um": 95,
+      "incoming_gap_um": 14.999422993571187,
+      "approach_mm": 1.0,
+      "approach_ms": 63.245553203367585,
+      "settle_ms": 10,
+      "exposure_ms": 85,
+      "cases": [
+        {
+          "peak_um": 324,
+          "handoff_ms": 8.94427190999916,
+          "home_reset_ms": 8.94427190999916,
+          "phase_guard_each_ms": 5,
+          "return_ms": 348.10518989838295,
+          "total_ms": 534.2392869217489,
+          "lower_um": 100.11686875924045
+        },
+        {
+          "peak_um": 323,
+          "handoff_ms": 6.324555320336759,
+          "home_reset_ms": 6.324555320336759,
+          "phase_guard_each_ms": 5,
+          "return_ms": 350.10518989838295,
+          "total_ms": 530.9998537424241,
+          "lower_um": 100.21923214107744
+        },
+        {
+          "peak_um": 322,
+          "handoff_ms": 0.0,
+          "home_reset_ms": 0.0,
+          "phase_guard_each_ms": 5,
+          "return_ms": 353.10518989838295,
+          "total_ms": 521.3507431017506,
+          "lower_um": 100.12277721383288
+        }
+      ]
+    }
+  }
+}

@@ -197,7 +197,41 @@ def phase_study(gaps,stationary,length,endpoints,plan,limits,*,tracking=False):
     return dict(check_intervals=len(gaps),nominal=plan,cases=cases)
 
 
-def study(root,data,*,lift=False,timing=False,overlap=False,phase=False,tracking=False):
+def handoff_cost(triangles,previous,start,end,tracking,limits,settle_ms,exposure_ms):
+    """Compare the same entry and home heights for each return schedule."""
+    def gap(a,b):
+        return 250-1000*swept_peak(triangles,a,b)
+
+    def vertical(delta):
+        return 1000*rest_time(abs(delta)/1000,limits["z_speed"],limits["z_acceleration"])
+
+    loss = tracking["vertical_loss_um"]
+    incoming = gap(previous,start)
+    entry = max(0,math.ceil(100+loss-incoming))
+    home = max(0,math.ceil(100+loss-gap(end,end)))
+    distance = np.linalg.norm(start-previous)
+    approach_ms = 1000*rest_time(distance,limits["speed"],limits["acceleration"])
+    rows = []
+    for plan in tracking["frontier"]:
+        first,last = plan["endpoint_lift_um"]
+        stationary = min(gap(start,start)+min(first,entry),gap(end,end)+min(last,home))-loss
+        lower = min(incoming+entry-loss,stationary,plan["lower_um"])
+        if lower<100:
+            raise ValueError("Insufficient clearance at the handoff")
+        before,after = vertical(entry-first),vertical(last-home)
+        # Hold the final exposure clear of early lift and wait out late lowering.
+        guard = tracking["phase_error_ms"] if plan["peak_um"] else 0
+        total = approach_ms+before+settle_ms+exposure_ms+2*guard+plan["scheduled_ms"]+after
+        rows.append(dict(peak_um=plan["peak_um"],handoff_ms=before,home_reset_ms=after,
+                         phase_guard_each_ms=guard,return_ms=plan["scheduled_ms"],
+                         total_ms=total,lower_um=lower))
+    return dict(entry_lift_um=entry,home_lift_um=home,incoming_gap_um=incoming,
+                approach_mm=distance,approach_ms=approach_ms,settle_ms=settle_ms,
+                exposure_ms=exposure_ms,cases=rows)
+
+
+def study(root,data,*,lift=False,timing=False,overlap=False,phase=False,tracking=False,handoff=False):
+    tracking = tracking or handoff
     phase = phase or tracking
     prior = json.loads((data/"workcell-web-400-dropout-clearance.json").read_text())
     raw = (data/"workcell-web-400-dropout-travel.json").read_bytes()
@@ -212,6 +246,12 @@ def study(root,data,*,lift=False,timing=False,overlap=False,phase=False,tracking
     start, = {center(c["stops"][-1]["angle_deg"],c["stops"][-1]["offset_um"]) for c in plans}
     start,end = np.array(start),np.array(center(0,0))
     length = np.linalg.norm(end-start)
+    if handoff:
+        if any([s["angle_deg"] for s in c["stops"][-2:]]!=[90,90] for c in plans):
+            raise ValueError("Expected zero roll change on final approach")
+        previous, = {center(90,c["stops"][-2]["offset_um"]) for c in plans}
+        settle, = {c["settle_ms"] for c in plans}
+        exposures, = {c["stops"][-1]["exposures"] for c in plans}
     results = {}
     for filename,digest in prior["sha256"].items():
         path = root/filename
@@ -221,8 +261,9 @@ def study(root,data,*,lift=False,timing=False,overlap=False,phase=False,tracking
         # Tray 2, bushing 8, in world millimetres.
         triangles = np.concatenate([m.triangles for m in scene])*1000-[670,787,-690]
         xz = triangles[:,:,[0,2]]
-        keep = ((xz.min(axis=1)<=np.maximum(start,end)+4)&
-                (xz.max(axis=1)>=np.minimum(start,end)-4)).all(axis=1)
+        path_points = np.array([previous,start,end] if handoff else [start,end])
+        keep = ((xz.min(axis=1)<=path_points.max(axis=0)+4)&
+                (xz.max(axis=1)>=path_points.min(axis=0)-4)).all(axis=1)
         local = triangles[keep]
         if overlap or phase:
             ends = [250-1000*swept_peak(local,p,p) for p in (start,end)]
@@ -234,6 +275,9 @@ def study(root,data,*,lift=False,timing=False,overlap=False,phase=False,tracking
             if phase:
                 stationary = np.array([250-1000*swept_peak(local,p,p) for p in points])
                 results[filename] = phase_study(gaps,stationary,length,endpoints,costs[-1],limits,tracking=tracking)
+                if handoff:
+                    results[filename] = handoff_cost(local,previous,start,end,results[filename],
+                                                     limits,settle,exposures*route["exposure_ms"])
                 continue
             results[filename] = dict(endpoint_lift_um=endpoints.tolist(),
                                      limits_mm_s_and_mm_s2=limits,costs=costs)
@@ -261,11 +305,12 @@ def study(root,data,*,lift=False,timing=False,overlap=False,phase=False,tracking
 if __name__=="__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--handoff",action="store_true",help="Include final approach, exposure and home reset")
     mode.add_argument("--tracking",action="store_true",help="Combine phase and vertical tracking errors")
     mode.add_argument("--phase",action="store_true",help="Bound vertical timing errors on the return")
     mode.add_argument("--overlap",action="store_true",help="Overlap vertical and planar travel")
     mode.add_argument("--timing",action="store_true",help="Include endpoint transitions and slope changes")
     mode.add_argument("--lift",action="store_true",help="Compare fixed and local lift for a 100 µm reserve")
     args = parser.parse_args()
-    print(json.dumps(study(Path("artifacts/beta/complex-workcell-001"),Path("docs/physical_ai"),lift=args.lift,timing=args.timing,overlap=args.overlap,phase=args.phase,tracking=args.tracking),
+    print(json.dumps(study(Path("artifacts/beta/complex-workcell-001"),Path("docs/physical_ai"),lift=args.lift,timing=args.timing,overlap=args.overlap,phase=args.phase,tracking=args.tracking,handoff=args.handoff),
                      indent=2,allow_nan=False))

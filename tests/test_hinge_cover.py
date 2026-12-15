@@ -1600,3 +1600,29 @@ def test_combined_phase_and_height_tradeoff():
                        dict(speed=100,acceleration=1000,z_speed=10,z_acceleration=100),tracking=True)
     only, = flat["frontier"]
     assert only["uniform_bias_um"]==38 and only["lower_um"]==100.5
+
+
+def test_final_approach_reverses_the_return_only_ranking():
+    import json
+    from scripts.check_field_travel import rest_time
+
+    data = REFERENCE.parent
+    report = json.loads((data/"workcell-web-400-return-handoff.json").read_text())
+    prior = json.loads((data/"workcell-web-400-return-tracking.json").read_text())
+    for key in ("sha256","route_sha256","length_mm","target"):
+        assert report[key]==prior[key]
+    for name,row in report["results"].items():
+        assert row["approach_mm"]==1
+        assert np.isclose(row["approach_ms"],2000*np.sqrt(.001))
+        assert row["incoming_gap_um"]+row["entry_lift_um"]>=150
+        for case,plan in zip(row["cases"],prior["results"][name]["frontier"],strict=True):
+            first,last = plan["endpoint_lift_um"]
+            moves = abs(first-row["entry_lift_um"]),abs(last-row["home_lift_um"])
+            reset = sum(1000*rest_time(d/1000,10,100) for d in moves)
+            expected = row["approach_ms"]+95+reset+plan["scheduled_ms"]+(10 if plan["peak_um"] else 0)
+            assert np.isclose(expected,case["total_ms"])
+            assert case["lower_um"]>=100
+    a,b,c = report["results"]["decoded.glb"]["cases"]
+    assert a["return_ms"]<b["return_ms"]<c["return_ms"]
+    assert a["total_ms"]>b["total_ms"]>c["total_ms"]
+    assert np.isclose(c["total_ms"]-report["results"]["workcell.glb"]["cases"][0]["total_ms"],42)

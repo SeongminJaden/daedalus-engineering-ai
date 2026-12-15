@@ -423,6 +423,7 @@ and compare joint reactions across mounting tolerances.
 at the same tool-fixed application point.
 The [shaft collision URDF](docs/physical_ai/transfer-shaft-collision.urdf) uses
 72 overlapping boxes to preserve the bore and shares the visual OBJ below.
+Add `--midpoint-tilt-deg 0.05` to enclose tilted shaft ends in the collision model.
 Use `--center-offset-um 50` for a 50 µm radial bound on parallel shaft displacement.
 Add `--manufacturing-envelope` to cover the largest permitted OD and smallest bore.
 Use `--max-diametral-error-um 5` with `--collision-urdf` to select 140 boxes for tighter fits.
@@ -985,6 +986,7 @@ Each row describes a task check on a synthetic source asset and its downloaded G
 | [AprilTag · 398](docs/physical_ai/fiducial-web-398.json) | All four readable reference views retained ID 17. Corner RMS displacement ranged from 1.50 to 2.29 pixels. Two additional views were readable only after optimization. |
 | [Mirrored gripper jaws · 409](docs/physical_ai/mirrored-jaws-web-409.json) | An instanced right jaw reflected across X retained its handed tip after optimization. The 44 mm stem and 30 mm tip gaps survived in a two-mesh return. Removing the reflection locally opened the tip to 37 mm. [Matched controls](docs/physical_ai/mirrored-jaws-001.json). The returned tips retained the same [120 mm² of opposed, inward-facing area](docs/physical_ai/mirrored-jaws-web-409-pads.json). A 32 mm gauge reached the 30 mm shoulder on both triangle meshes; using [one convex hull per jaw](docs/physical_ai/mirrored-jaws-web-409-entry.json) predicted contact 4.286 mm earlier. A [two-box-per-jaw MuJoCo fixture](docs/physical_ai/mirrored-jaws-web-409.xml) restored the 30 mm contact transition. A 29 mm gauge [cleared at ±0.4 mm lateral offset and contacted at ±0.6 mm](docs/physical_ai/execution_log.md#web-job-409--lateral-positioning-tolerance-during-jaw-entry) on both meshes. |
 | [Hinged fixture cover · 411](docs/physical_ai/pai-2-compression.md#web-job-411--hinge-replay) | The optimizer folded the cover into its named hinge. A 90° rotation about that node reproduced the reference tip within 0.000002 mm. The cover lost its independent node name. |
+| [Final approach · 400](docs/physical_ai/pai-2-compression.md#final-approach-and-height-reset) | Matching the approach and home heights saves 12.889 ms despite a 5 ms longer return. |
 | [Combined tracking errors · 400](docs/physical_ai/pai-2-compression.md#vertical-tracking-and-phase-error) | With 50 µm downward error and ±5 ms phase shift, the 348.105 ms schedule needs a 52 µm lift bias at both endpoints and throughout the return. |
 | [Axis timing · 400](docs/physical_ai/pai-2-compression.md#vertical-phase-error) | A 40 ms early vertical move produces 18.207 µm of interference at a sampled return position. |
 | [Overlapping motion · 400](docs/physical_ai/pai-2-compression.md#overlapping-lift-and-return) | Modelled return time falls from 502.650 to 348.105 ms when vertical and planar moves overlap at bushing-2-8. |

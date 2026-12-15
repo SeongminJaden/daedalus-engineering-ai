@@ -4883,6 +4883,35 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Final approach and height reset
+
+Including the last 1 mm approach, final exposure and reset reverses
+the ordering of the three decoded return schedules at bushing-2-8.
+The lowest peak matches both endpoint heights. It avoids two short
+vertical moves and finishes 12.889 ms ahead of the fastest isolated
+return. The source completes this portion in 479.351 ms.
+
+| Peak lift (µm) | Adjustment before exposure (ms) | Return (ms) | Home reset (ms) | Total (ms) |
+| ---: | ---: | ---: | ---: | ---: |
+| 324 | 8.944 | 348.105 | 8.944 | 534.239 |
+| 323 | 6.325 | 350.105 | 6.325 | 531.000 |
+| 322 | 0 | 353.105 | 0 | 521.351 |
+
+Both seven-stop motion modes share the last two views and need no
+roll change here. The clock starts at rest after the penultimate
+exposure. The decoded approach holds 136 µm lift and ends the trial
+at home with 95 µm lift. These heights cover the 50 µm downward
+error and 100 µm reserve. Each total includes 63.246 ms of approach,
+10 ms settling and one 85 ms exposure. For the decoded return, allow
+5 ms after exposure and 5 ms at completion for the constant phase
+shift. Separate vertical adjustments start and end at rest. The
+source requires no vertical motion. The comparison assumes the
+changed standoff permits the exposure and excludes earlier legs,
+controller latency beyond the phase bound and physical measurements.
+
+Run `python -m scripts.check_return_contact --handoff` to regenerate
+the [timing and swept gap record](workcell-web-400-return-handoff.json).
+
 ### Vertical tracking and phase error
 
 At bushing-2-8, combine a downward tracking error of up to 50 µm

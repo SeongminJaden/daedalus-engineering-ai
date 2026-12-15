@@ -14119,3 +14119,17 @@ downward error and ±5 ms phase uncertainty. Next, account for
 handoff to the preceding leg at the increased endpoint height.
 WEB guide checked. Sign-in still blocks replies and credit checks
 (last confirmed 13 pending and 43 credits). No upload or report.
+
+### Midpoint tilt and final approach
+
+2026-12-16 KST. The shaft collision exporter now bounds midpoint tilt
+including end-ring protrusion. With manufacturing allowances, 50 µm
+transverse displacement and 0.05° tilt, the axial envelope spans
+200.016766 mm before box approximation. The shaft is treated as rigid.
+
+The [job 400 handoff comparison](pai-2-compression.md#final-approach-and-height-reset)
+favors the 322 µm peak across three schedules. It takes 521.351 ms
+including the final approach and home reset. Next, check the final
+view's range requirements at the changed working heights. WEB guide
+checked. Sign-in still prevents checking replies and balance (last
+confirmed 13 pending and 43 credits). No upload or report.

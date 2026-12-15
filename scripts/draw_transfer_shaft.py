@@ -155,7 +155,7 @@ def _shaft_urdf(blank, mesh_filename=None, collision_blank=None, sectors=72):
             ET.SubElement(box,"origin",xyz=f"{length/2} {center*math.cos(theta)} {center*math.sin(theta)}",
                           rpy=f"{theta} 0 0")
             geometry = ET.SubElement(box,"geometry")
-            ET.SubElement(geometry,"box",size=f"{length} {high-low} {2*tangent}")
+            ET.SubElement(geometry,"box",size=f"{collision_blank.length_mm/1000} {high-low} {2*tangent}")
     ET.indent(robot,space="  ")
     return ET.tostring(robot,encoding="unicode",xml_declaration=True)+"\n"
 
@@ -192,7 +192,7 @@ def _visual_obj(blank):
     return "\n".join(lines)+"\n"
 
 
-def export_collision_urdf(data, destination, *, max_error_um=None, manufacturing_envelope=False, center_offset_um=0.):
+def export_collision_urdf(data, destination, *, max_error_um=None, manufacturing_envelope=False, center_offset_um=0., tilt_deg=0.):
     if destination.suffix.lower()!=".urdf":
         raise ValueError("Use a .urdf destination for the collision link")
     blank = selected_shaft(data)
@@ -200,8 +200,17 @@ def export_collision_urdf(data, destination, *, max_error_um=None, manufacturing
                 if manufacturing_envelope else blank)
     if type(center_offset_um) not in (float,int) or not math.isfinite(center_offset_um) or center_offset_um<0:
         raise ValueError("Center offset must be a finite, nonnegative radial distance in µm")
+    if type(tilt_deg) not in (float,int) or not math.isfinite(tilt_deg) or not 0<=tilt_deg<90:
+        raise ValueError("Midpoint tilt must be a finite angle from zero to less than 90 degrees")
+    if tilt_deg:
+        tilt = math.radians(tilt_deg)
+        sine = math.sin(tilt)
+        # Projection of an end cross-section may extend past the nominal end plane.
+        envelope = replace(envelope,length_mm=envelope.length_mm+envelope.od_mm*sine,
+                           od_mm=envelope.od_mm+envelope.length_mm*sine,
+                           bore_mm=envelope.bore_mm*math.cos(tilt)-envelope.length_mm*sine)
     if center_offset_um>=envelope.bore_mm*500:
-        raise ValueError("Center offset consumes the entire guaranteed open bore")
+        raise ValueError("Installation allowances consume the entire guaranteed open bore")
     if center_offset_um:
         diameter_change_mm = center_offset_um/500
         envelope = replace(envelope,od_mm=envelope.od_mm+diameter_change_mm,bore_mm=envelope.bore_mm-diameter_change_mm)
@@ -279,7 +288,10 @@ if __name__ == "__main__":
     parser.add_argument("--max-diametral-error-um",type=float,help="Maximum OD growth and bore loss in µm for collision boxes")
     parser.add_argument("--manufacturing-envelope",action="store_true",help="Use maximum OD and minimum bore for collision only")
     parser.add_argument("--center-offset-um",type=float,help="Bound on rigid transverse centerline translation (radial µm)")
+    parser.add_argument("--midpoint-tilt-deg",type=float,help="Maximum rigid shaft-axis tilt about its midpoint (degrees)")
     args = parser.parse_args()
+    if args.midpoint_tilt_deg is not None and args.collision_urdf is None:
+        parser.error("--midpoint-tilt-deg requires --collision-urdf")
     if args.center_offset_um is not None and args.collision_urdf is None:
         parser.error("--center-offset-um requires --collision-urdf")
     if args.manufacturing_envelope and args.collision_urdf is None:
@@ -288,7 +300,8 @@ if __name__ == "__main__":
         parser.error("--max-diametral-error-um requires --collision-urdf")
     if args.collision_urdf:
         export_collision_urdf(root/"docs/physical_ai",args.collision_urdf,max_error_um=args.max_diametral_error_um,
-                              manufacturing_envelope=args.manufacturing_envelope,center_offset_um=args.center_offset_um or 0.)
+                              manufacturing_envelope=args.manufacturing_envelope,center_offset_um=args.center_offset_um or 0.,
+                              tilt_deg=args.midpoint_tilt_deg or 0.)
     elif args.visual_urdf:
         export_visual_urdf(root/"docs/physical_ai",args.visual_urdf)
     elif args.urdf:
