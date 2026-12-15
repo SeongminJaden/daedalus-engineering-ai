@@ -14036,3 +14036,17 @@ Next, isolate the return segment at bushing-2-8 and measure how much
 of its length intersects the decoded surface. The WEB guide was checked.
 Sign-in still prevents refreshing the last confirmed 13 pending reports
 and 43 credits. No new upload or report. Check replies before retesting.
+
+### Shaft inertia and return distance
+
+2026-12-16 KST. Exported a [single inertial link](transfer-shaft.urdf)
+from the same hollow shaft selection as the STEP model. Subtracting
+the bore cylinder independently reproduces the nominal mass and
+centered inertia tensor. The link omits visual and collision geometry.
+
+For [job 400](pai-2-compression.md#distance-in-interference), the decoded
+return crosses the nominal envelope over 91.017% of travel at bushing-2-8.
+The source clears it. Next, compare a local lift with a fixed lift
+under the same nominal height assumption. The public WEB guide was
+checked. Login is still required to refresh replies and credits
+(last confirmed 13 pending and 43 credits). No upload or new report.

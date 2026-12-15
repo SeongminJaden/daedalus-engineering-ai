@@ -1418,3 +1418,30 @@ def test_dropout_return_leg_needs_continuous_clearance():
             assert len(missed)==4+alternate
             if alternate:
                 assert missed["bushing-2-8"]==dict(leg=7,gap_um=-171.762943,stop_gap_um=2.283938)
+
+
+def test_continuous_return_clips_height_and_merges_overlaps():
+    from scripts.check_return_contact import contact_intervals
+
+    # The rising ramp reaches Y=1 at X=3. A square with half-width 1
+    # first touches it at X=2 and clears its end after X=5.
+    ramp = np.array([[2.,0,0],[4.,2,0],[4.,2,1]])
+    triangles = np.array([ramp,ramp[::-1],ramp+[4,0,0],ramp+[0,-2,0]])
+    a,b = np.array([0.,0]),np.array([10.,0])
+    assert np.allclose(contact_intervals(triangles,a,b,half=1,height=1),[[.2,.5],[.6,.9]])
+    assert np.allclose(contact_intervals(triangles,b,a,half=1,height=1),[[.1,.4],[.5,.8]])
+
+
+def test_return_contact_matches_archived_peak_and_two_separate_intervals():
+    import json
+
+    report = json.loads(REFERENCE.with_name("workcell-web-400-return-contact.json").read_text())
+    prior = json.loads(REFERENCE.with_name("workcell-web-400-dropout-clearance.json").read_text())
+    assert all(report[key]==prior[key] for key in ("route_sha256","sha256"))
+    assert report["results"]["workcell.glb"]["intervals_mm"]==[]
+    decoded = report["results"]["decoded.glb"]
+    (a,b),(c,d) = decoded["intervals_mm"]
+    assert 0<a<b<c<d<report["length_mm"]
+    assert np.isclose(b-a+d-c,decoded["contact_mm"])
+    assert np.isclose(decoded["percent"],91.016797)
+    assert decoded["min_gap_um"]==-171.762943

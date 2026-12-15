@@ -4883,6 +4883,25 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Distance in interference
+
+For the seven-stop route at bushing-2-8, the nominal 8 mm square at
+Y = 787.250 mm clears both ends of the 22.111 mm return. The decoded
+surface reaches the underside from 0.829 to 8.337 mm and again from
+8.532 to 21.148 mm, measured from the final stop. Together these
+intervals cover **20.124 mm (91.017%)** of the path. The source
+clears the entire segment by at least 249.999 µm.
+
+Run `python -m scripts.check_return_contact` with the archived meshes
+to reproduce the [intervals](workcell-web-400-return-contact.json).
+Clip each triangle at the underside height, project onto XZ and
+intersect the travel intervals permitted by each separating axis.
+Union across triangles to count overlapping patches once. Independent
+stationary triangle clipping 1 µm before and after each of the four
+boundaries confirmed all eight gap signs. This calculation excludes
+lift, drift and tilt. The percentage measures distance, not elapsed time
+or probability of physical contact.
+
 ### Return leg clearance after reallocation
 
 At nominal height, stationary checks missed interference at four of

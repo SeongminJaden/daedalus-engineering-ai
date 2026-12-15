@@ -1,4 +1,4 @@
-"""Generate a dimensioned SVG of the static transfer study's selected shaft blank."""
+"""Export the selected transfer shaft as a drawing, STEP solid or URDF inertial link."""
 import argparse
 from dataclasses import dataclass
 import math
@@ -87,6 +87,29 @@ def render_shaft(data):
 '''
 
 
+def render_urdf(data):
+    """Emit a free-standing inertial link with X along the concentric through bore."""
+    from xml.etree import ElementTree as ET
+
+    blank = selected_shaft(data)
+    length = blank.length_mm/1000
+    outer = blank.od_mm/2000
+    inner = blank.bore_mm/2000
+    mass = blank.density_kg_m3*math.pi*(outer**2-inner**2)*length
+    radial_sum = outer**2+inner**2
+    axial = mass*radial_sum/2
+    transverse = mass*(3*radial_sum+length**2)/12
+    robot = ET.Element("robot",name="transfer_shaft_blank")
+    link = ET.SubElement(robot,"link",name="transfer_shaft")
+    inertial = ET.SubElement(link,"inertial")
+    ET.SubElement(inertial,"origin",xyz=f"{length/2} 0 0",rpy="0 0 0")
+    ET.SubElement(inertial,"mass",value=str(mass))
+    ET.SubElement(inertial,"inertia",ixx=str(axial),ixy="0",ixz="0",
+                  iyy=str(transverse),iyz="0",izz=str(transverse))
+    ET.indent(robot,space="  ")
+    return ET.tostring(robot,encoding="unicode",xml_declaration=True)+"\n"
+
+
 def audit_step(path, blank):
     """Read one annular solid and check its two open ends, axial extent and volume."""
     import build123d as cad
@@ -142,8 +165,11 @@ if __name__ == "__main__":
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--output",type=Path,help="SVG destination")
     mode.add_argument("--step",type=Path,help="Export and verify nominal STEP instead of SVG")
+    mode.add_argument("--urdf",type=Path,help="Export a single inertial link in SI units")
     args = parser.parse_args()
-    if args.step:
+    if args.urdf:
+        args.urdf.write_text(render_urdf(root/"docs/physical_ai"),encoding="utf-8")
+    elif args.step:
         volume = export_shaft_step(root/"docs/physical_ai",args.step)
         print(f"Verified STEP volume {volume:.6f} mm³")
     else:

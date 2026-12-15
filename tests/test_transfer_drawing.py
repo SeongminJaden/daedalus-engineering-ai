@@ -55,3 +55,25 @@ def test_step_audit_rejects_incorrect_bore_and_closed_end(tmp_path):
     assert cad.export_step(cad.extrude(cad.Plane.YZ*cad.Circle(blank.od_mm/2),amount=blank.length_mm),closed)
     with pytest.raises(ValueError,match="annular"):
         drawing.audit_step(closed,blank)
+
+
+def test_urdf_hollow_shaft_inertial_frame_and_si_tensor():
+    data = Path(__file__).resolve().parents[1]/"docs/physical_ai"
+    text = drawing.render_urdf(data)
+    assert text == (data/"transfer-shaft.urdf").read_text()
+    robot = ET.fromstring(text)
+    link, = robot.findall("link")
+    assert robot.tag == "robot" and robot.find("joint") is None
+    assert link.find("visual") is None and link.find("collision") is None
+    origin = link.find("inertial/origin")
+    assert [float(n) for n in origin.get("xyz").split()] == [.1,0,0]
+    assert origin.get("rpy") == "0 0 0"
+    # Independent subtraction of two solid cylinders, lengths and radii in metres.
+    def cylinder(radius):
+        mass = 7850*math.pi*radius**2*.2
+        return mass,mass*radius**2/2,mass*(.2**2/12+radius**2/4)
+    outer,void = cylinder(.019192/2),cylinder(.014500/2)
+    mass,axial,transverse = (a-b for a,b in zip(outer,void,strict=True))
+    assert float(link.find("inertial/mass").get("value")) == pytest.approx(mass,rel=1e-12)
+    inertia = {k:float(v) for k,v in link.find("inertial/inertia").attrib.items()}
+    assert inertia == pytest.approx(dict(ixx=axial,iyy=transverse,izz=transverse,ixy=0,ixz=0,iyz=0),rel=1e-12)
