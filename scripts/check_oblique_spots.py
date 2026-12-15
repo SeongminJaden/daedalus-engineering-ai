@@ -16,9 +16,10 @@ from scripts.check_hinge_scan import spot_average
 from scripts.measure_roller_visibility import first_hits
 
 
-def measure(triangles,local,rot,step):
+def measure(triangles,local,rot,step,*,registration=False):
     """Head coordinates in micrometres, origin on the underside, rays along -Y."""
-    grid = np.arange(-40,40+step,step)
+    extent = 90 if registration else 40
+    grid = np.arange(-extent,extent+step,step)
     x,z = (local+np.array([(i,j) for i in grid for j in grid])[:,None,:]).transpose(2,0,1)
     tri = triangles @ rot
     uv = tri[:,:,[0,2]]
@@ -27,7 +28,9 @@ def measure(triangles,local,rot,step):
     if not np.isfinite(depth).all() or (depth>=0).any():
         raise ValueError("Expected a forward hit at every site")
     def means(values):
-        return spot_average(values.reshape(len(grid),len(grid),-1),int(40/step)).ravel()
+        field = spot_average(values.reshape(len(grid),len(grid),-1),int(40/step))
+        stride = int(5/step)
+        return field[::stride,::stride].reshape(441,-1) if registration else field.ravel()
     world = np.stack([x,depth,z],axis=-1) @ rot.T
     return means(-depth),means(world[:,:,1]),np.hypot(world[:,:,0]-x,world[:,:,2]-z).max()
 
@@ -53,7 +56,66 @@ def confirm(routes,counts,targets):
     return cases
 
 
-def study(root,data,step=5,parts=False):
+def centered_square(mask,grid):
+    """Largest complete grid square around a calibrated common offset."""
+    from scipy.ndimage import distance_transform_cdt
+
+    side = int(np.sqrt(len(grid)))
+    padded = np.pad(mask.reshape(side,side),1)
+    distance = distance_transform_cdt(padded,metric="chessboard")[1:-1,1:-1].ravel()
+    if not distance.max():
+        return None
+    best = min(grid[distance==distance.max()].tolist(),key=lambda g:(sum(v*v for v in g),g))
+    return dict(center_um=best,radius_um=5*(int(distance.max())-1))
+
+
+def registration_case(mesh,pattern,stops,routes,standoff,step,source):
+    # Bushing 1-8 is the only part whose verdict changed in the nominal study.
+    poses = [0,-2]
+    counts = {}
+    minimum = {}
+    for angle,offset in stops:
+        theta = np.deg2rad(angle)
+        c,s = np.cos(theta),np.sin(theta)
+        pivot = np.array(center(angle,offset))*1000
+        local = pattern @ np.array([[c,s],[-s,c]])-pivot
+        visible = field_widths(local,(angle+45)%90,5,200)<=4500
+        tri = mesh.triangles*1e6-[400000+pivot[0],787000+standoff,-690000+pivot[1]]
+        values = []
+        for deg in poses:
+            rot = Rotation.from_euler("x",deg,degrees=True).as_matrix()
+            _,h,_ = measure(tri,local,rot,step,registration=True)
+            absolute = abs(h+standoff)
+            if source and (absolute[visible]>175).any():
+                raise ValueError("Source height outside gate")
+            values.append(((absolute>225)&visible).sum(axis=1))
+        counts[angle,offset] = values
+        minimum[angle,offset] = np.minimum(*values)
+    shifts = np.arange(-50,51,5)
+    grid = np.array([(x,z) for x in shifts for z in shifts])
+    cases = []
+    for route in routes:
+        passes = []
+        for i in range(3):
+            by_angle = {}
+            for stop in route["stops"]:
+                a = stop["angle_deg"]
+                key = a,stop["offset_um"]
+                hits = minimum[key] if i==2 else counts[key][i]
+                by_angle[a] = by_angle.get(a,0)+stop["exposures"]*hits
+            passes.append(np.sort(list(by_angle.values()),axis=0)[:3].sum(axis=0)>2)
+        level,tilted,both = passes
+        cases.append(dict(visits=route["visits"],level=int(level.sum()),tilted=int(tilted.sum()),
+                          lost=int((level&~tilted).sum()),gained=int((~level&tilted).sum()),
+                          nominal=[bool(p[220]) for p in passes],mixed=int(both.sum()),
+                          mixed_square=centered_square(both,grid),
+                          mixed_z_by_x_um={str(x):grid[both & (grid[:,0]==x),1].tolist() for x in shifts},
+                          nearest_mixed_um=min((list(map(int,g)) for g in grid[both]),
+                              key=lambda g:(sum(v*v for v in g),g),default=None)))
+    return cases
+
+
+def study(root,data,step=5,parts=False,registration=False):
     raw = (data/"workcell-web-400-roll-travel.json").read_bytes()
     tilt = json.loads((data/"workcell-web-400-tilt.json").read_bytes())
     control = json.loads((data/"workcell-web-400-diagonal.json").read_bytes())
@@ -71,6 +133,10 @@ def study(root,data,step=5,parts=False):
         if hashlib.sha256(path.read_bytes()).hexdigest()!=digest:
             raise ValueError("Changed mesh")
         meshes = {m.metadata["name"]:m for m in trimesh.load_scene(path,process=False).dump()}
+        if registration:
+            results[filename] = registration_case(meshes["bushing-1-8"],pattern,stops,routes,standoff,step,
+                                                  filename=="workcell.glb")
+            continue
         summary,baseline = [],{}
         votes = {}
         def count(y):
@@ -131,6 +197,9 @@ def study(root,data,step=5,parts=False):
                 for row in pair:
                     del row["directional_totals"]
         results[filename] = summary
+    if registration:
+        return dict(route_sha256=tilt["route_sha256"],sha256=tilt["sha256"],step_um=step,
+                    name="bushing-1-8",standoff_um=standoff,results=results)
     if parts:
         return dict(route_sha256=tilt["route_sha256"],sha256=tilt["sha256"],step_um=step,
                     standoff_um=standoff,angles_deg=sorted(control["plan"]["best"]["angles_deg"]),
@@ -141,5 +210,7 @@ def study(root,data,step=5,parts=False):
 if __name__=="__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--step",type=float,choices=(2.5,5),default=5)
-    parser.add_argument("--parts",action="store_true",help="Compare part verdicts with one persistent fault and two missing returns")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--registration",action="store_true",help="Replay bushing 1-8 across a shared registration grid")
+    mode.add_argument("--parts",action="store_true",help="Compare part verdicts with one persistent fault and two missing returns")
     print(json.dumps(study(Path("artifacts/beta/complex-workcell-001"),Path("docs/physical_ai"),**vars(parser.parse_args())),indent=2))

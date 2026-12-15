@@ -1232,3 +1232,26 @@ def test_oblique_part_confirmation_groups_repeats_by_angle():
         for r in rows:
             assert set(report["target_ids"])<=set(r["confirmed"])
             assert set(r["changes"])==({"bushing-1-8"} if pose in ("x_minus","independent") else set())
+
+
+def test_registration_square_and_nominal_oblique_replay():
+    import json
+    from scripts.check_oblique_spots import measure
+
+    plane = np.array([[[-5000.,-931.,-5000.],[5000.,-931.,-5000.],[0.,-931.,5000.]]])
+    local = np.zeros((1,2))
+    for step in (5,2.5):
+        _,heights,_ = measure(plane,local,np.eye(3),step,registration=True)
+        assert heights.shape==(441,1)
+        np.testing.assert_allclose(heights,-931.)
+    report = json.loads(REFERENCE.with_name("workcell-web-400-oblique-registration.json").read_text())
+    for case in report["results"]["decoded.glb"]:
+        assert case["nominal"]==[True,False,False]
+        assert (case["level"],case["tilted"],case["lost"],case["gained"])==(257,83,174,0)
+        cells = {(int(x),z) for x,zs in case["mixed_z_by_x_um"].items() for z in zs}
+        assert len(cells)==case["mixed"]==83
+        def fits(x,z,r):
+            return all((x+i,z+j) in cells for i in range(-r,r+1,5) for j in range(-r,r+1,5))
+        square = case["mixed_square"]
+        assert fits(*square["center_um"],square["radius_um"])
+        assert not any(fits(x,z,square["radius_um"]+5) for x,z in cells)

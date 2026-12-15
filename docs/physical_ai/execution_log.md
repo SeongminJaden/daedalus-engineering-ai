@@ -13886,3 +13886,23 @@ sensitivity of bushing-1-8 next. The public guide was checked on
 2026-12-15. Sign-in still prevents verification of the last confirmed
 13 pending reports and 43 credits. No upload or new report.
 Review replies before any service retest.
+
+### Angular alignment of the housing and insert
+
+At the 105 N transverse load, housing and insert tilts of 0.100 and
+0.050 mrad leave the 19.062 × 14.200 mm shaft with 79.303 and 0.555 µm
+of radial margin respectively. At 0.053 mrad insert tilt no candidate
+passes. The conservative screen sums maximum bending and alignment
+losses over the 200 mm span. They can occur at different locations.
+
+Run `python -m scripts.check_transfer_holding --angle-fit` for
+[the clearance limits](offset-grip-transfer-angle-fit.json).
+The left support plane defines the offset datum. Actual alignment
+and rotating runout remain unmeasured.
+
+WEB job 400 [registration replay](pai-2-compression.md#registration-sensitivity-of-bushing-1-8)
+found a candidate (+25, −40) µm shift. Check transfer to the original
+13 targets before adopting it. The public guide was checked on
+2026-12-15. Sign-in still prevents verification of the last confirmed
+13 pending reports and 43 credits. No upload or new report.
+Review organizer replies before service retests.

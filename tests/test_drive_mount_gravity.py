@@ -3067,3 +3067,29 @@ def test_transfer_offset_fit_witnesses_and_center_offset_boundaries(monkeypatch)
     assert script.offset_fit_study(data,30,31)["selected"] is None
     with pytest.raises(ValueError):
         script.offset_fit_study(data,-1,0)
+
+
+def test_transfer_angle_fit_tilted_insert_bounds_and_zero_angle(monkeypatch):
+    import json
+    import math
+    from pathlib import Path
+    from scripts import check_transfer_holding as script
+
+    data = Path(__file__).resolve().parents[1]/"docs/physical_ai"
+    offsets = script.offset_fit_study(data)
+    monkeypatch.setattr(script,"offset_fit_study",lambda data,**kw:offsets)
+    out = script.angle_fit_study(data)
+    assert out == json.loads((data/"offset-grip-transfer-angle-fit.json").read_text())
+    pick = out["selected"]
+    assert pick["bore_um"] == 14200
+    passage = pick["interfaces"]["passage"]
+    a = .05/1000
+    assert passage["angular_loss_um"] == pytest.approx(2e5*math.tan(a)+6900*(1/math.cos(a)-1))
+    assert passage["final_margin_um"] == pytest.approx(.5552891674)
+    max_a = passage["maximum_supported_angle_mrad"]
+    assert script.angle_fit_study(data,.1,max_a)["selected"]["bore_um"]==14200
+    assert script.angle_fit_study(data,.1,max_a+1e-9)["selected"] is None
+    zero = script.angle_fit_study(data,0,0)["selected"]
+    assert zero["interfaces"]["housing"]["final_margin_um"] == offsets["selected"]["interfaces"]["housing"]["remaining_radial_margin_um"]
+    with pytest.raises(ValueError):
+        script.angle_fit_study(data,float("nan"),0)

@@ -649,6 +649,50 @@ def offset_fit_study(data, housing_offset_um=40, passage_offset_um=20, **envelop
                 candidates=rows,selected=min(passing,key=lambda r:r["nominal_mass_kg"]) if passing else None)
 
 
+def angle_fit_study(data, housing_angle_mrad=.1, passage_angle_mrad=.05, **fit_inputs):
+    """Bound mating-axis tilt from the unloaded shaft's left support datum."""
+    import math
+
+    angles = dict(housing=housing_angle_mrad,passage=passage_angle_mrad)
+    if any(type(a) not in (float,int) or not math.isfinite(a) or a<0 or a>=math.pi*500 for a in angles.values()):
+        raise ValueError("Supply finite nonnegative angular bounds below 90 degrees in mrad")
+    base = offset_fit_study(data,**fit_inputs)
+    stock = redesign_study(data)["baseline_inputs"]
+    span_um = stock["length_m"]*1e6
+    radius_um = base["envelope"]["insert_od_um"]/2
+    rows = []
+    for candidate in base["candidates"]:
+        interfaces = {}
+        for name,w in candidate["interfaces"].items():
+            def loss(mrad):
+                theta = mrad/1000
+                # sec(theta)-1 in a cancellation-resistant form.
+                extra = radius_um*2*math.sin(theta/2)**2/math.cos(theta) if name=="passage" else 0
+                return span_um*math.tan(theta)+extra
+            budget = w["remaining_radial_margin_um"]
+            maximum = None
+            if budget>=0:
+                lo,hi = 0.,math.pi*500
+                for _ in range(80):
+                    mid = (lo+hi)/2
+                    if loss(mid)<=budget:
+                        lo = mid
+                    else:
+                        hi = mid
+                maximum = lo
+            demand = loss(angles[name])
+            interfaces[name] = dict(**w,angular_loss_um=demand,maximum_supported_angle_mrad=maximum,
+                                    final_margin_um=budget-demand,angle_passes=demand<=budget)
+        least = min(w["final_margin_um"] for w in interfaces.values())
+        rows.append(dict(nominal_od_um=candidate["nominal_od_um"],bore_um=candidate["bore_um"],
+                         nominal_mass_kg=candidate["nominal_mass_kg"],interfaces=interfaces,
+                         limiting_interfaces=[k for k,w in interfaces.items() if w["final_margin_um"]==least],fits=least>=0))
+    eligible = [row for row in rows if row["fits"]]
+    return dict(span_m=stock["length_m"],datum="Left support plane of the unloaded shaft",envelope=base["envelope"],
+                center_offsets_um=base["center_offsets_um"],angles_mrad=angles,candidates=rows,
+                selected=min(eligible,key=lambda r:r["nominal_mass_kg"]) if eligible else None)
+
+
 def bore_limits(data,outer_um=0):
     rows = []
     for case in study(data,shaft=True,bores=(11.5,11.6,11.7,11.8,11.9),tolerance_um=100,outer_um=outer_um):
@@ -667,11 +711,18 @@ def bore_limits(data,outer_um=0):
     return rows
 
 
-def study(data, *, offset_fit=False, housing_offset_um=None, passage_offset_um=None, envelope_fit=False, housing_id_um=None, insert_od_um=None, housing_radial_clearance_um=None, passage_radial_clearance_um=None, lightweight=False, overload=False, transverse=False, command_structure=False, command_window=False, period_budget=False, jitter=False, phase=False, ticks=False, rate_grid=False, rate_cap_n_s=None, delay_budget=False, redesign_timing=False, redesign=False, reserve=False, shortfall=False, supports=False, diameters=False, outer_um=0, tolerance=False, tolerance_um=0, bores=(0,8,11,12,14), bending=False, torsion=False, placement=False, capacity=False, acceleration=False, timed=False, speed=False, rotor=False, envelopes=False, rms=False, cycle=False, release=False, pickup=False, grasp=False, contacts=False, pads=False, pressure=False, preload_range=False, tracking=False, grid=False, jaw_limit=False, screw=False, approach=False, ready=False, select=False, uncertainty=False, dynamics=False, components=False, shaft=False):
+def study(data, *, angle_fit=False, housing_angle_mrad=None, passage_angle_mrad=None, offset_fit=False, housing_offset_um=None, passage_offset_um=None, envelope_fit=False, housing_id_um=None, insert_od_um=None, housing_radial_clearance_um=None, passage_radial_clearance_um=None, lightweight=False, overload=False, transverse=False, command_structure=False, command_window=False, period_budget=False, jitter=False, phase=False, ticks=False, rate_grid=False, rate_cap_n_s=None, delay_budget=False, redesign_timing=False, redesign=False, reserve=False, shortfall=False, supports=False, diameters=False, outer_um=0, tolerance=False, tolerance_um=0, bores=(0,8,11,12,14), bending=False, torsion=False, placement=False, capacity=False, acceleration=False, timed=False, speed=False, rotor=False, envelopes=False, rms=False, cycle=False, release=False, pickup=False, grasp=False, contacts=False, pads=False, pressure=False, preload_range=False, tracking=False, grid=False, jaw_limit=False, screw=False, approach=False, ready=False, select=False, uncertainty=False, dynamics=False, components=False, shaft=False):
     envelope = dict(housing_id_um=housing_id_um,insert_od_um=insert_od_um,
                     housing_radial_clearance_um=housing_radial_clearance_um,passage_radial_clearance_um=passage_radial_clearance_um)
     envelope = {name:value for name,value in envelope.items() if value is not None}
     offsets = {k:v for k,v in dict(housing_offset_um=housing_offset_um,passage_offset_um=passage_offset_um).items() if v is not None}
+    angles = {k:v for k,v in dict(housing_angle_mrad=housing_angle_mrad,passage_angle_mrad=passage_angle_mrad).items() if v is not None}
+    if angle_fit:
+        if rate_cap_n_s is not None:
+            raise ValueError("--angle-fit uses the documented 1070 N/s ramp")
+        return angle_fit_study(data,**angles,**offsets,**envelope)
+    if angles:
+        raise ValueError("Angular bounds require --angle-fit")
     if offset_fit:
         if rate_cap_n_s is not None:
             raise ValueError("--offset-fit uses the documented 1070 N/s ramp")
@@ -1052,6 +1103,9 @@ if __name__=="__main__":
     import argparse
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--angle-fit",action="store_true",help="Screen independent stationary housing and insert axis tilts")
+    parser.add_argument("--housing-angle-mrad",type=float,help="Housing tilt bound from the left support datum (default 0.1 mrad)")
+    parser.add_argument("--passage-angle-mrad",type=float,help="Insert tilt bound from the left support datum (default 0.05 mrad)")
     mode.add_argument("--offset-fit",action="store_true",help="Screen shaft deflection and radial installation offsets")
     parser.add_argument("--housing-offset-um",type=int,help="Maximum radial housing center offset (default 40 µm)")
     parser.add_argument("--passage-offset-um",type=int,help="Maximum radial insert center offset (default 20 µm)")

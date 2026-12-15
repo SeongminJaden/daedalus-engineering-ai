@@ -4883,6 +4883,32 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Registration sensitivity of bushing-1-8
+
+We isolated the [part that lost confirmation under X tilt](#part-confirmation-under-oblique-rays)
+and shifted the sampling pattern in the head plane. The same XZ
+offset applies at every stop. Each axis runs from −50 to +50 µm
+in 5 µm increments. The 4.5 mm field mask is recomputed at each
+offset with the previous roll and field centering allowances.
+
+Both schedules gave identical counts under the persistent direction
+fault and two missing readings. The level head confirmed the export
+discrepancy at 257 of 441 offsets. At −2° about X, 174 of those
+confirmations disappeared and none were gained. The remaining 83
+also passed when each stop could independently use either pose.
+No source offset triggered confirmation.
+
+The nearest passing offset to nominal was (+15, −30) µm. A square
+centered at (+25, −40) µm with 10 µm half-width contained 25 passing
+grid points. No larger complete square fit the sampled set. This is
+a candidate for an independent replay on other bushings. The grid
+counts do not estimate probabilities or certify points between samples.
+
+Run `python -m scripts.check_oblique_spots --registration` for
+[the passing coordinates and paired counts](workcell-web-400-oblique-registration.json).
+Halving the integration step to 2.5 µm reproduced all recorded
+coordinates and counts.
+
 ### Part confirmation under oblique rays
 
 We grouped the [spot decisions](#rays-attached-to-the-tilted-head)
