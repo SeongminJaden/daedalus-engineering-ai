@@ -3199,3 +3199,25 @@ def test_inverse_installation_budget_scaling_and_radial_limits(monkeypatch):
     assert 3*Fraction(control["maximum"])<=7<3*Fraction(control["next_value"])
     assert script._installation_capacity(constraints[:1])["status"]=="unbounded"
     assert script._installation_capacity([("left",Fraction(-1),Fraction(0))])["status"]=="infeasible_at_zero"
+
+
+def test_transfer_robust_fit_refined_choices_and_forward_scaled_replay():
+    import json
+    from pathlib import Path
+    from scripts import check_transfer_holding as script
+
+    data = Path(__file__).resolve().parents[1]/"docs/physical_ai"
+    result = script.robust_fit_study(data)
+    assert result == json.loads((data/"offset-grip-transfer-robust-fit.json").read_text())
+    assert len(result["candidates"]) == 11
+    for scenario,bore in zip(result["scenarios"],(14550,14500,14500),strict=True):
+        pick = scenario["selected"]
+        assert pick["bore_um"] == bore and pick["timing_commands_n"] == [285,300]
+        lighter = next(c for c in result["candidates"] if c["bore_um"]==bore+50)
+        sections = script.lightweight_study(data,nominal_bores_um=[bore,lighter["bore_um"]])
+        scale = scenario["required_scale"]
+        forward = script.offset_fit_study(data,stock_study=sections,housing_offset_um=round(40*scale),
+                                          passage_offset_um=round(20*scale),span_angles={"housing":.1,"passage":.053},
+                                          runout_um={"housing":10*scale,"passage":4*scale})
+        assert [r["fits"] for r in forward["candidates"]] == [True,False]
+        assert all(r["previous_od_fails"] for r in sections["rows"])

@@ -13984,3 +13984,23 @@ can tolerate a third dropout. The public guide was checked on
 2026-12-16. Sign-in still prevents verification of the last confirmed
 13 pending reports and 43 credits. No upload or new report.
 Check organizer replies before any service retest.
+
+### Mass cost of wider installation tolerances
+
+We compared 11 bore sizes at 50 µm increments and retained the
+smallest structurally qualifying OD at each bore. At the original
+installation offsets and eccentricities, 19.214 × 14.550 mm was
+lightest at 194.179 g. Increasing all four error amplitudes by 25%
+selected 19.192 × 14.500 mm at 194.928 g. The latter tolerates a
+factor of 1.268 at fixed tilt and 105 N transverse load. Both options
+pass the 285 and 300 N command checks at 1070 N/s. This comparison
+uses illustrative installation dimensions and static clearance bounds.
+
+Run `python -m scripts.check_transfer_holding --robust-fit` for
+[the candidates and limiting interfaces](offset-grip-transfer-robust-fit.json).
+
+WEB job 400 [third dropout recovery](pai-2-compression.md#recovering-confirmations-after-three-dropouts)
+required 22 visits for all 17 targets. Compare motion costs next.
+The public guide was checked on 2026-12-16. Sign-in still blocks
+verification of the last confirmed 13 pending reports and 43 credits.
+No upload or new report. Review replies before service retests.

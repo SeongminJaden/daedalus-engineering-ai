@@ -1,0 +1,98 @@
+{
+  "control_sha256": "fad41b34ae597013d64b487aec07a9117bc95e6d1e7442e4ddec3bb15a2e6224",
+  "stops": [
+    [
+      0,
+      -750
+    ],
+    [
+      90,
+      -750
+    ],
+    [
+      90,
+      250
+    ],
+    [
+      90,
+      1000
+    ],
+    [
+      180,
+      -750
+    ],
+    [
+      180,
+      1000
+    ],
+    [
+      270,
+      250
+    ],
+    [
+      292.5,
+      -250
+    ]
+  ],
+  "original_survivors": [
+    "bushing-1-5",
+    "bushing-2-5",
+    "bushing-2-6"
+  ],
+  "visits": 22,
+  "active_stops": 6,
+  "counts": [
+    4,
+    0,
+    4,
+    0,
+    4,
+    2,
+    4,
+    4
+  ],
+  "retained_after_two_directions": {
+    "bushing-0-2": 4,
+    "bushing-1-0": 4,
+    "bushing-1-4": 4,
+    "bushing-1-5": 8,
+    "bushing-1-6": 4,
+    "bushing-1-8": 4,
+    "bushing-2-1": 4,
+    "bushing-2-5": 8,
+    "bushing-2-6": 8,
+    "bushing-3-1": 4,
+    "bushing-3-2": 4,
+    "bushing-3-3": 4,
+    "bushing-3-4": 4,
+    "bushing-3-5": 4,
+    "bushing-3-6": 4,
+    "bushing-3-7": 4,
+    "bushing-3-8": 4
+  },
+  "best_with_fewer_visits": 16,
+  "best_at_most_17": 11,
+  "capped_counts": [
+    4,
+    1,
+    1,
+    1,
+    4,
+    0,
+    4,
+    2
+  ],
+  "capped_confirmed": [
+    "bushing-0-2",
+    "bushing-1-0",
+    "bushing-1-5",
+    "bushing-2-1",
+    "bushing-2-5",
+    "bushing-2-6",
+    "bushing-3-1",
+    "bushing-3-3",
+    "bushing-3-4",
+    "bushing-3-6",
+    "bushing-3-7"
+  ]
+}

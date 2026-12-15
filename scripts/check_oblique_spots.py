@@ -210,7 +210,9 @@ def magnitude_study(meshes,pattern,stops,routes,standoff,step,source,square,targ
     for plan in plans:
         totals = plan.pop("directional_totals")
         plan["outliers_after_two_directions"] = {k:int(sum(sorted(v)[:3])) for k,v in totals.items()}
-    return dict(poses=poses,plans=plans,reductions=reductions)
+    return dict(poses=poses,plans=plans,reductions=reductions,
+                stops=[list(s) for s in stops],
+                minima={name:[limits[name,a,d] for a,d in stops] for name in sorted({key[0] for key in limits})})
 
 
 def study(root,data,step=5,parts=False,registration=False,transfer=False,independent=False,diagonal=False,magnitudes=False):

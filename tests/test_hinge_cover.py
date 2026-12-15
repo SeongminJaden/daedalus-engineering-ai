@@ -1345,6 +1345,32 @@ def test_intermediate_tilts_retain_endpoint_confirmations(monkeypatch):
         return {(0,0):[np.array([int(d!=1)]) for _,d in poses]}
     monkeypatch.setattr(scan,"registration_counts",counts)
     meshes = {f"bushing-{i}-{j}":None for i in range(4) for j in range(9)}
-    result = scan.magnitude_study(meshes,None,None,[],931,5,False,None,set())
+    result = scan.magnitude_study(meshes,None,[(0,0)],[],931,5,False,None,set())
     assert len(result["reductions"])==36
     assert all(r["before"]==1 and r["after"]==0 for r in result["reductions"])
+
+
+def test_third_dropout_replay_groups_stops_before_discarding_directions():
+    import json
+    from scripts.check_three_dropouts import study
+
+    data = REFERENCE.parent
+    report = study(data)
+    assert report==json.loads((data/"workcell-web-400-three-dropouts.json").read_text())
+    control = json.loads((data/"workcell-web-400-magnitudes.json").read_text())["results"]["decoded.glb"]
+    assert report["visits"]==22 and report["best_with_fewer_visits"]==16
+    assert report["best_at_most_17"]==11
+    for field,cap in (("counts",22),("capped_counts",17)):
+        counts = report[field]
+        assert sum(counts)==cap
+        retained = {}
+        for name in report["retained_after_two_directions"]:
+            totals = {}
+            for (angle,_),n,hits in zip(report["stops"],counts,control["minima"][name],strict=True):
+                totals[angle] = totals.get(angle,0)+n*hits
+            retained[name] = sum(sorted(totals.values())[:3])
+        if cap==22:
+            assert retained==report["retained_after_two_directions"]
+            assert min(retained.values())==4
+        else:
+            assert sorted(k for k,v in retained.items() if v>3)==report["capped_confirmed"]

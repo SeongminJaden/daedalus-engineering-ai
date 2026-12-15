@@ -1,0 +1,420 @@
+{
+  "nominal_bore_grid_um": [
+    14200,
+    14700,
+    50
+  ],
+  "nominal_od_grid_um": [
+    18012,
+    20500,
+    1
+  ],
+  "transverse_load_n": 105,
+  "baseline_center_offsets_um": {
+    "housing": 40,
+    "passage": 20
+  },
+  "baseline_radial_amplitudes_um": {
+    "housing": 10,
+    "passage": 4
+  },
+  "angles_mrad": {
+    "housing": 0.1,
+    "passage": 0.053
+  },
+  "installation_envelope": {
+    "housing_id_um": 19600,
+    "insert_od_um": 13800,
+    "housing_radial_clearance_um": 100,
+    "passage_radial_clearance_um": 100
+  },
+  "candidates": [
+    {
+      "bore_um": 14200,
+      "nominal_od_um": 19062,
+      "nominal_mass_kg": 0.19941271548615924,
+      "previous_od_fails": true,
+      "timing_commands_n": [
+        285,
+        300
+      ],
+      "timing_margin_s": 0.001341303616771426,
+      "scale_capacity": {
+        "status": "bounded",
+        "maximum": 1.0418858461477745,
+        "governing": [
+          "passage/outer_minimum__inner_minimum"
+        ],
+        "boundary_margin_um": 5.008993708092296e-15,
+        "next_value": 1.0418858461477747,
+        "next_margin_um": -3.20076810108455e-16
+      },
+      "baseline_governing_corners": {
+        "housing": "outer_maximum__inner_maximum",
+        "passage": "outer_minimum__inner_minimum"
+      }
+    },
+    {
+      "bore_um": 14250,
+      "nominal_od_um": 19084,
+      "nominal_mass_kg": 0.19869347756758643,
+      "previous_od_fails": true,
+      "timing_commands_n": [
+        285,
+        300
+      ],
+      "timing_margin_s": 0.0013400648244042952,
+      "scale_capacity": {
+        "status": "bounded",
+        "maximum": 2.08394254843545,
+        "governing": [
+          "passage/outer_minimum__inner_minimum"
+        ],
+        "boundary_margin_um": 2.9049909721669265e-15,
+        "next_value": 2.0839425484354503,
+        "next_margin_um": -7.753150064234576e-15
+      },
+      "baseline_governing_corners": {
+        "housing": "outer_maximum__inner_maximum",
+        "passage": "outer_minimum__inner_minimum"
+      }
+    },
+    {
+      "bore_um": 14300,
+      "nominal_od_um": 19105,
+      "nominal_mass_kg": 0.19792215085686582,
+      "previous_od_fails": true,
+      "timing_commands_n": [
+        285,
+        300
+      ],
+      "timing_margin_s": 0.0013396339763164218,
+      "scale_capacity": {
+        "status": "bounded",
+        "maximum": 2.138018001335762,
+        "governing": [
+          "housing/outer_maximum__inner_maximum"
+        ],
+        "boundary_margin_um": 1.502704211064909e-14,
+        "next_value": 2.1380180013357624,
+        "next_margin_um": -7.17741838185404e-15
+      },
+      "baseline_governing_corners": {
+        "housing": "outer_maximum__inner_maximum",
+        "passage": "outer_minimum__inner_minimum"
+      }
+    },
+    {
+      "bore_um": 14350,
+      "nominal_od_um": 19127,
+      "nominal_mass_kg": 0.19719291516524814,
+      "previous_od_fails": true,
+      "timing_commands_n": [
+        285,
+        300
+      ],
+      "timing_margin_s": 0.0013385956672699025,
+      "scale_capacity": {
+        "status": "bounded",
+        "maximum": 1.918085141017852,
+        "governing": [
+          "housing/outer_maximum__inner_maximum"
+        ],
+        "boundary_margin_um": 7.384717837233268e-15,
+        "next_value": 1.9180851410178523,
+        "next_margin_um": -3.7175124090182976e-15
+      },
+      "baseline_governing_corners": {
+        "housing": "outer_maximum__inner_maximum",
+        "passage": "outer_minimum__inner_minimum"
+      }
+    },
+    {
+      "bore_um": 14400,
+      "nominal_od_um": 19148,
+      "nominal_mass_kg": 0.1964114846370225,
+      "previous_od_fails": true,
+      "timing_commands_n": [
+        285,
+        300
+      ],
+      "timing_margin_s": 0.0013383720158831587,
+      "scale_capacity": {
+        "status": "bounded",
+        "maximum": 1.7080194692508268,
+        "governing": [
+          "housing/outer_maximum__inner_maximum"
+        ],
+        "boundary_margin_um": 3.9386896522053405e-15,
+        "next_value": 1.708019469250827,
+        "next_margin_um": -7.163540594046225e-15
+      },
+      "baseline_governing_corners": {
+        "housing": "outer_maximum__inner_maximum",
+        "passage": "outer_minimum__inner_minimum"
+      }
+    },
+    {
+      "bore_um": 14450,
+      "nominal_od_um": 19170,
+      "nominal_mass_kg": 0.19567225117235998,
+      "previous_od_fails": true,
+      "timing_commands_n": [
+        285,
+        300
+      ],
+      "timing_margin_s": 0.0013375380439751823,
+      "scale_capacity": {
+        "status": "bounded",
+        "maximum": 1.488052058545356,
+        "governing": [
+          "housing/outer_maximum__inner_maximum"
+        ],
+        "boundary_margin_um": 1.229485263598562e-15,
+        "next_value": 1.4880520585453563,
+        "next_margin_um": -9.872744982653003e-15
+      },
+      "baseline_governing_corners": {
+        "housing": "outer_maximum__inner_maximum",
+        "passage": "outer_minimum__inner_minimum"
+      }
+    },
+    {
+      "bore_um": 14500,
+      "nominal_od_um": 19192,
+      "nominal_mass_kg": 0.1949280459488275,
+      "previous_od_fails": true,
+      "timing_commands_n": [
+        285,
+        300
+      ],
+      "timing_margin_s": 0.0013368064613011861,
+      "scale_capacity": {
+        "status": "bounded",
+        "maximum": 1.2680673280891765,
+        "governing": [
+          "housing/outer_maximum__inner_maximum"
+        ],
+        "boundary_margin_um": 1.0576609033030593e-14,
+        "next_value": 1.2680673280891768,
+        "next_margin_um": -5.2562121322097255e-16
+      },
+      "baseline_governing_corners": {
+        "housing": "outer_maximum__inner_maximum",
+        "passage": "outer_minimum__inner_minimum"
+      }
+    },
+    {
+      "bore_um": 14550,
+      "nominal_od_um": 19214,
+      "nominal_mass_kg": 0.19417886896642508,
+      "previous_od_fails": true,
+      "timing_commands_n": [
+        285,
+        300
+      ],
+      "timing_margin_s": 0.0013361782367314874,
+      "scale_capacity": {
+        "status": "bounded",
+        "maximum": 1.0480651228064208,
+        "governing": [
+          "housing/outer_maximum__inner_maximum"
+        ],
+        "boundary_margin_um": 1.0090019098019098e-14,
+        "next_value": 1.048065122806421,
+        "next_margin_um": -1.012211148232467e-15
+      },
+      "baseline_governing_corners": {
+        "housing": "outer_maximum__inner_maximum",
+        "passage": "outer_minimum__inner_minimum"
+      }
+    },
+    {
+      "bore_um": 14600,
+      "nominal_od_um": 19237,
+      "nominal_mass_kg": 0.19347216032411144,
+      "previous_od_fails": true,
+      "timing_commands_n": [
+        285,
+        300
+      ],
+      "timing_margin_s": 0.00133493026034681,
+      "scale_capacity": {
+        "status": "bounded",
+        "maximum": 0.8181626633168564,
+        "governing": [
+          "housing/outer_maximum__inner_maximum"
+        ],
+        "boundary_margin_um": 2.680147770384167e-16,
+        "next_value": 0.8181626633168565,
+        "next_margin_um": -5.283100346087366e-15
+      },
+      "baseline_governing_corners": {
+        "housing": "outer_maximum__inner_maximum",
+        "passage": "outer_minimum__inner_minimum"
+      }
+    },
+    {
+      "bore_um": 14650,
+      "nominal_od_um": 19259,
+      "nominal_mass_kg": 0.1927130940792744,
+      "previous_od_fails": true,
+      "timing_commands_n": [
+        285,
+        300
+      ],
+      "timing_margin_s": 0.0013345091886695067,
+      "scale_capacity": {
+        "status": "bounded",
+        "maximum": 0.5981254477017623,
+        "governing": [
+          "housing/outer_maximum__inner_maximum"
+        ],
+        "boundary_margin_um": 1.429412144204889e-15,
+        "next_value": 0.5981254477017625,
+        "next_margin_um": -4.121702978920894e-15
+      },
+      "baseline_governing_corners": {
+        "housing": "outer_maximum__inner_maximum",
+        "passage": "outer_minimum__inner_minimum"
+      }
+    },
+    {
+      "bore_um": 14700,
+      "nominal_od_um": 19282,
+      "nominal_mass_kg": 0.1919966071512866,
+      "previous_od_fails": true,
+      "timing_commands_n": [
+        285,
+        300
+      ],
+      "timing_margin_s": 0.00133346522740274,
+      "scale_capacity": {
+        "status": "bounded",
+        "maximum": 0.3681884592786884,
+        "governing": [
+          "housing/outer_maximum__inner_maximum"
+        ],
+        "boundary_margin_um": 6.930220286527344e-16,
+        "next_value": 0.36818845927868843,
+        "next_margin_um": -2.082535532910157e-15
+      },
+      "baseline_governing_corners": {
+        "housing": "outer_maximum__inner_maximum",
+        "passage": "outer_minimum__inner_minimum"
+      }
+    }
+  ],
+  "scenarios": [
+    {
+      "required_scale": 1.0,
+      "passing_bores_um": [
+        14200,
+        14250,
+        14300,
+        14350,
+        14400,
+        14450,
+        14500,
+        14550
+      ],
+      "selected": {
+        "bore_um": 14550,
+        "nominal_od_um": 19214,
+        "nominal_mass_kg": 0.19417886896642508,
+        "previous_od_fails": true,
+        "timing_commands_n": [
+          285,
+          300
+        ],
+        "timing_margin_s": 0.0013361782367314874,
+        "scale_capacity": {
+          "status": "bounded",
+          "maximum": 1.0480651228064208,
+          "governing": [
+            "housing/outer_maximum__inner_maximum"
+          ],
+          "boundary_margin_um": 1.0090019098019098e-14,
+          "next_value": 1.048065122806421,
+          "next_margin_um": -1.012211148232467e-15
+        },
+        "baseline_governing_corners": {
+          "housing": "outer_maximum__inner_maximum",
+          "passage": "outer_minimum__inner_minimum"
+        }
+      }
+    },
+    {
+      "required_scale": 1.1,
+      "passing_bores_um": [
+        14250,
+        14300,
+        14350,
+        14400,
+        14450,
+        14500
+      ],
+      "selected": {
+        "bore_um": 14500,
+        "nominal_od_um": 19192,
+        "nominal_mass_kg": 0.1949280459488275,
+        "previous_od_fails": true,
+        "timing_commands_n": [
+          285,
+          300
+        ],
+        "timing_margin_s": 0.0013368064613011861,
+        "scale_capacity": {
+          "status": "bounded",
+          "maximum": 1.2680673280891765,
+          "governing": [
+            "housing/outer_maximum__inner_maximum"
+          ],
+          "boundary_margin_um": 1.0576609033030593e-14,
+          "next_value": 1.2680673280891768,
+          "next_margin_um": -5.2562121322097255e-16
+        },
+        "baseline_governing_corners": {
+          "housing": "outer_maximum__inner_maximum",
+          "passage": "outer_minimum__inner_minimum"
+        }
+      }
+    },
+    {
+      "required_scale": 1.25,
+      "passing_bores_um": [
+        14250,
+        14300,
+        14350,
+        14400,
+        14450,
+        14500
+      ],
+      "selected": {
+        "bore_um": 14500,
+        "nominal_od_um": 19192,
+        "nominal_mass_kg": 0.1949280459488275,
+        "previous_od_fails": true,
+        "timing_commands_n": [
+          285,
+          300
+        ],
+        "timing_margin_s": 0.0013368064613011861,
+        "scale_capacity": {
+          "status": "bounded",
+          "maximum": 1.2680673280891765,
+          "governing": [
+            "housing/outer_maximum__inner_maximum"
+          ],
+          "boundary_margin_um": 1.0576609033030593e-14,
+          "next_value": 1.2680673280891768,
+          "next_margin_um": -5.2562121322097255e-16
+        },
+        "baseline_governing_corners": {
+          "housing": "outer_maximum__inner_maximum",
+          "passage": "outer_minimum__inner_minimum"
+        }
+      }
+    }
+  ]
+}

@@ -530,7 +530,7 @@ def overload_study(data):
                 timing=timing["cases"])
 
 
-def lightweight_study(data):
+def lightweight_study(data, *, nominal_bores_um=None):
     """Compare the first passing OD at each illustrative bore on a bounded design grid."""
     from projects.manipulator.drive_mount_gravity import _shaft_mass_properties
 
@@ -538,7 +538,7 @@ def lightweight_study(data):
     base = source["stock_inputs"]
     bending = dict(base["static_bending"],center_load_n=105)
     rows = []
-    bores = list(range(11700,15701,500))
+    bores = list(range(11700,15701,500)) if nominal_bores_um is None else list(nominal_bores_um)
     for bore in bores:
         original = dict(base,inner_diameter_m=bore/1e6,inner_diameter_limits_m=[(bore+d)/1e6 for d in (-100,100)])
         def evaluate(od):
@@ -582,13 +582,13 @@ def lightweight_study(data):
 
 
 def envelope_fit_study(data, housing_id_um=19600, insert_od_um=13800,
-                       housing_radial_clearance_um=100, passage_radial_clearance_um=100):
+                       housing_radial_clearance_um=100, passage_radial_clearance_um=100, *, stock_study=None):
     """Filter the 105 N shaft grid against supplied worst-case concentric diameters."""
     spec = dict(housing_id_um=housing_id_um,insert_od_um=insert_od_um,
                 housing_radial_clearance_um=housing_radial_clearance_um,passage_radial_clearance_um=passage_radial_clearance_um)
     if any(type(value) is not int or value<0 for value in spec.values()) or not housing_id_um:
         raise ValueError("Supply a positive housing diameter and nonnegative insert diameter and clearances in whole µm")
-    study = lightweight_study(data)
+    study = lightweight_study(data) if stock_study is None else stock_study
     rows = []
     for candidate in study["rows"]:
         if candidate["status"]!="qualified":
@@ -800,6 +800,32 @@ def angle_fit_study(data, housing_angle_mrad=.1, passage_angle_mrad=.05, **fit_i
                 selected=min(eligible,key=lambda r:r["nominal_mass_kg"]) if eligible else None)
 
 
+def robust_fit_study(data):
+    """Rank structurally sized sections in the local bore grid at three mounting tolerances."""
+    sections = lightweight_study(data,nominal_bores_um=range(14200,14701,50))
+    fit = offset_fit_study(data,stock_study=sections,span_angles={"housing":.1,"passage":.053},
+                           runout_um={"housing":10,"passage":4})
+    catalog = {r["bore_um"]:r for r in sections["rows"]}
+    candidates = []
+    for row in fit["candidates"]:
+        section = catalog[row["bore_um"]]
+        capacity = row["installation_capacity"]["common_offset_and_amplitude_scale"]
+        candidates.append(dict(bore_um=row["bore_um"],nominal_od_um=row["nominal_od_um"],
+                               nominal_mass_kg=row["nominal_mass_kg"],previous_od_fails=section["previous_od_fails"],
+                               timing_commands_n=section["feasible_commands_n"],timing_margin_s=section["worst_reserved_margin_s"],
+                               scale_capacity=capacity,baseline_governing_corners={k:v["corner"] for k,v in row["interfaces"].items()}))
+    scenarios = []
+    for scale in (1.,1.1,1.25):
+        passing = [r for r in candidates if r["scale_capacity"]["status"]=="unbounded" or
+                   (r["scale_capacity"]["status"]=="bounded" and r["scale_capacity"]["maximum"]>=scale)]
+        choice = min(passing,key=lambda r:r["nominal_mass_kg"]) if passing else None
+        scenarios.append(dict(required_scale=scale,passing_bores_um=[r["bore_um"] for r in passing],selected=choice))
+    return dict(nominal_bore_grid_um=[14200,14700,50],nominal_od_grid_um=sections["nominal_od_grid_um"],
+                transverse_load_n=105,baseline_center_offsets_um=fit["center_offsets_um"],
+                baseline_radial_amplitudes_um={"housing":10,"passage":4},angles_mrad={"housing":.1,"passage":.053},
+                installation_envelope=fit["envelope"],candidates=candidates,scenarios=scenarios)
+
+
 def bore_limits(data,outer_um=0):
     rows = []
     for case in study(data,shaft=True,bores=(11.5,11.6,11.7,11.8,11.9),tolerance_um=100,outer_um=outer_um):
@@ -818,7 +844,7 @@ def bore_limits(data,outer_um=0):
     return rows
 
 
-def study(data, *, runout=False, od_runout_um=None, bore_runout_um=None, span_fit=False, angle_fit=False, housing_angle_mrad=None, passage_angle_mrad=None, offset_fit=False, housing_offset_um=None, passage_offset_um=None, envelope_fit=False, housing_id_um=None, insert_od_um=None, housing_radial_clearance_um=None, passage_radial_clearance_um=None, lightweight=False, overload=False, transverse=False, command_structure=False, command_window=False, period_budget=False, jitter=False, phase=False, ticks=False, rate_grid=False, rate_cap_n_s=None, delay_budget=False, redesign_timing=False, redesign=False, reserve=False, shortfall=False, supports=False, diameters=False, outer_um=0, tolerance=False, tolerance_um=0, bores=(0,8,11,12,14), bending=False, torsion=False, placement=False, capacity=False, acceleration=False, timed=False, speed=False, rotor=False, envelopes=False, rms=False, cycle=False, release=False, pickup=False, grasp=False, contacts=False, pads=False, pressure=False, preload_range=False, tracking=False, grid=False, jaw_limit=False, screw=False, approach=False, ready=False, select=False, uncertainty=False, dynamics=False, components=False, shaft=False):
+def study(data, *, robust_fit=False, runout=False, od_runout_um=None, bore_runout_um=None, span_fit=False, angle_fit=False, housing_angle_mrad=None, passage_angle_mrad=None, offset_fit=False, housing_offset_um=None, passage_offset_um=None, envelope_fit=False, housing_id_um=None, insert_od_um=None, housing_radial_clearance_um=None, passage_radial_clearance_um=None, lightweight=False, overload=False, transverse=False, command_structure=False, command_window=False, period_budget=False, jitter=False, phase=False, ticks=False, rate_grid=False, rate_cap_n_s=None, delay_budget=False, redesign_timing=False, redesign=False, reserve=False, shortfall=False, supports=False, diameters=False, outer_um=0, tolerance=False, tolerance_um=0, bores=(0,8,11,12,14), bending=False, torsion=False, placement=False, capacity=False, acceleration=False, timed=False, speed=False, rotor=False, envelopes=False, rms=False, cycle=False, release=False, pickup=False, grasp=False, contacts=False, pads=False, pressure=False, preload_range=False, tracking=False, grid=False, jaw_limit=False, screw=False, approach=False, ready=False, select=False, uncertainty=False, dynamics=False, components=False, shaft=False):
     envelope = dict(housing_id_um=housing_id_um,insert_od_um=insert_od_um,
                     housing_radial_clearance_um=housing_radial_clearance_um,passage_radial_clearance_um=passage_radial_clearance_um)
     envelope = {name:value for name,value in envelope.items() if value is not None}
@@ -827,6 +853,10 @@ def study(data, *, runout=False, od_runout_um=None, bore_runout_um=None, span_fi
     with_runout = runout or od_runout_um is not None or bore_runout_um is not None
     if with_runout and not (runout or span_fit):
         raise ValueError("Runout inputs require --runout or --span-fit")
+    if robust_fit:
+        if angles or offsets or envelope or with_runout or rate_cap_n_s is not None:
+            raise ValueError("--robust-fit uses the documented transfer and installation cases")
+        return robust_fit_study(data)
     if span_fit or runout:
         if rate_cap_n_s is not None:
             raise ValueError("--span-fit uses the documented 1070 N/s ramp")
@@ -1226,6 +1256,7 @@ if __name__=="__main__":
     import argparse
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--robust-fit",action="store_true",help="Select stock on a refined bore grid for three mounting tolerance scales")
     mode.add_argument("--runout",action="store_true",help="Replay same-position fit including pure OD and bore eccentricities")
     parser.add_argument("--od-runout-um",type=float,help="OD center radial eccentricity amplitude in µm (10 for --runout)")
     parser.add_argument("--bore-runout-um",type=float,help="Bore center radial eccentricity amplitude in µm (4 for --runout)")

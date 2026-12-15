@@ -4883,6 +4883,40 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Recovering confirmations after three dropouts
+
+We froze the 17 export IDs confirmed by the longer plan in the
+[intermediate tilt study](#intermediate-tilt-magnitudes). We increased
+the missing-reading budget from two to three per part while retaining
+one unreliable direction. Under the original schedule only three IDs
+still had a guaranteed discrepancy. The revised plans use the same
+eight available stops and the same 825 combinations per exposure.
+
+| Direction | Tangential offset (µm) | Reallocated 17 visits | Full recovery |
+| --- | ---: | ---: | ---: |
+| 0° | −750 | 4 | 4 |
+| 90° | −750 | 1 | 0 |
+| 90° | +250 | 1 | 4 |
+| 90° | +1000 | 1 | 0 |
+| 180° | −750 | 4 | 4 |
+| 180° | +1000 | 0 | 2 |
+| 270° | +250 | 4 | 4 |
+| 292.5° | −250 | 2 | 4 |
+| **Guaranteed IDs** | | **11** | **17** |
+
+We enumerated 390,625 count vectors. Each stop contributes its
+minimum reliable outlier count per exposure. Every three-direction
+subset must retain four readings. A fifth repetition of a stop
+cannot improve this binary test. At most 16 IDs qualified with
+fewer than 22 visits. Full recovery used six stops and five extra
+exposures relative to the original plan. Travel time and settling
+for the revised plans remain unmeasured.
+
+Run `python -m scripts.check_three_dropouts` on the archived
+[per-stop minima](workcell-web-400-magnitudes.json) to reproduce the
+[plans and per-part evidence](workcell-web-400-three-dropouts.json).
+These are in-sample guarantees under the discrete fault model.
+
 ### Intermediate tilt magnitudes
 
 We retained eight equally spaced horizontal axis directions from the
