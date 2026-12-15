@@ -889,3 +889,29 @@ def test_confirmation_with_persistent_direction_fault():
             # Enumerate the faulty direction and the only allowed positive direction.
             guaranteed = all(sum(hits)-hits[a]-hits[b]>2 for a,b in permutations(range(4),2))
             assert guaranteed == (row["name"] in plan["protected"])
+
+
+def test_intermediate_azimuth_reaches_all_persistent_fault_targets():
+    import hashlib
+    import json
+    from itertools import permutations
+    from scripts.check_bushing_transfer import DIAGONALS,diagonal_plan
+
+    data = REFERENCE.parent
+    raw = (data/"workcell-web-400-mirror.json").read_bytes()
+    targets = {r["name"]:r["paired"] for r in json.loads(raw)["rows"] if sum(r["minimum_outliers"])>2}
+    report = json.loads((data/"workcell-web-400-diagonal.json").read_text())
+    fine = json.loads((data/"workcell-web-400-diagonal-fine.json").read_text())
+    assert fine == dict(report,step_um=2.5)
+    assert report["mirror_sha256"] == hashlib.sha256(raw).hexdigest()
+    assert report["angles_deg"] == DIAGONALS
+    assert {r["name"] for r in report["rows"]} == targets.keys()
+    plan = diagonal_plan(report["rows"],targets)
+    assert plan == report["plan"]
+    assert plan["recoverable_by_angle"].count(13)==1
+    best = plan["best"]
+    assert best["angles_deg"] == [0,90,180,270,292.5] and best["readings"]==112
+    for row in report["rows"]:
+        values = targets[row["name"]]+[row["diagonal"][DIAGONALS.index(292.5)]]
+        hits = [k*v for k,v in zip(best["counts"],values,strict=True)]
+        assert all(sum(hits)-hits[a]-hits[b]>2 for a,b in permutations(range(5),2))

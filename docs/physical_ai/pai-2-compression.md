@@ -4883,6 +4883,39 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### A fifth bushing inspection direction
+
+We returned to both archived job 400 meshes to examine the seven
+bushings without confirmation in the [four-direction study](#when-one-direction-remains-unreliable).
+We retained all 13 original targets and tested each of 12 additional
+azimuths on a 22.5° grid. Only **292.5°** allowed confirmation for
+all 13 when added to the four cardinal directions. The next best
+single additions reached ten. This is an in-sample result on the
+selected targets, with no inference to the other 23 bushings.
+
+| Azimuth in the XZ plane | 0° | 90° | 180° | 270° | 292.5° |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Eight-site visits | 3 | 2 | 3 | 3 | 3 |
+
+The smallest qualifying schedule using only these mirrored patterns
+requires 14 visits and 112 readings per part. We enumerated zero to
+three repeats per angle. Three positive visits at an angle suffice
+to withstand the two individual losses. A faulty direction can
+suppress every repeat or falsely flag every site. We require two
+distinct positive angles and check the sum after discarding the two
+largest per-angle counts.
+
+Site centers rotate from +X toward +Z. The 80 µm square footprints
+and the 441 placement shifts stay aligned to the world axes. All
+source readings passed the 200 µm height gate with 25 µm bounded
+depth error. All 156 export minima agreed at both integration steps.
+Real sensor reach, field clipping and faults spanning adjacent
+angles remain open questions.
+
+Run `python -m scripts.check_bushing_transfer --diagonal` on the
+archived scene pair for the [5 µm control](workcell-web-400-diagonal.json).
+Add `--step 2.5` for the [refined grid](workcell-web-400-diagonal-fine.json).
+
 ### When one direction remains unreliable
 
 We allowed one unknown approach to report arbitrary heights throughout

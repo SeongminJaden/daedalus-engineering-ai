@@ -2725,3 +2725,24 @@ def test_transfer_reserve_can_require_shaft_redesign():
     designs = [r["bending"]["nominal_support_stiffness_sizing"] for r in result["rows"]]
     assert designs[2]["equal"]["status"]=="feasible"
     assert all(d["status"]=="infeasible_with_rigid_adjustable_support" for d in designs[3].values())
+
+
+def test_transfer_redesign_first_grid_passing_od_replays_governing_section():
+    import json
+    from pathlib import Path
+    from scripts.check_transfer_holding import redesign_study
+    from projects.manipulator.drive_mount_gravity import _shaft_mass_properties
+    data=Path(__file__).resolve().parents[1]/"docs/physical_ai"
+    out=redesign_study(data)
+    assert out==json.loads((data/"offset-grip-transfer-redesign.json").read_text())
+    prev,pick=out["scanned"][-2:]
+    assert pick["nominal_od_um"]==18012 and prev["nominal_od_um"]==18011
+    assert all(not row["structural_passes"] for row in out["scanned"][:-1])
+    for row in (prev,pick):
+        inputs=dict(out["baseline_inputs"])
+        inputs["outer_diameter_m"]=(row["nominal_od_um"]-20)/1e6
+        inputs["inner_diameter_m"]=inputs.pop("inner_diameter_limits_m")[1]
+        del inputs["outer_diameter_limits_m"]
+        replay=_shaft_mass_properties(inputs)["static_bending"]["support_stiffness_tolerance"]
+        assert replay["passes"]==row["structural_passes"] and replay["deflection_margin_m"]==row["deflection_margin_m"]
+    assert out["nominal_mass_increase_kg"]==pytest.approx(.000532866)

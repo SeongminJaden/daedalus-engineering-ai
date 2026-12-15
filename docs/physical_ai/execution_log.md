@@ -13589,3 +13589,21 @@ directions offline before repeating the current patterns. The public
 guide was checked on 2026-12-15. Sign-in still prevents refreshing
 the last confirmed 13 pending reports and 43 credits. No upload or
 report was submitted. Check organizer replies before service retests.
+
+### Transfer shaft diameter under a 60 nm reserve
+
+Run `python -m scripts.check_transfer_holding --redesign` for the
+[diameter search and mass comparison](offset-grip-transfer-redesign.json).
+With the same supports and manufacturing tolerances, 18.012 mm was
+the first passing nominal OD on the 1 µm grid. The 18.011 mm candidate
+missed by 0.189 nm. The selected diameter retained 5.235 nm beyond the
+reserve and added 0.533 g. These are static model results. Replay the
+drive timing at the new inertia before selecting stock.
+
+WEB job 400 [intermediate directions](pai-2-compression.md#a-fifth-bushing-inspection-direction)
+recovered confirmation for the seven previously unresolved targets
+on both integration grids. Check field clipping at 292.5° next.
+The public guide was checked on 2026-12-15. Sign-in still blocks
+reply and credit verification. The last confirmed state was 13 pending
+reports and 43 credits. No upload or new report. Review organizer
+replies before retesting the service.

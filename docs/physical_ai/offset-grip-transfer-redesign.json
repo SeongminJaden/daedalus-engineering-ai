@@ -1,0 +1,159 @@
+{
+  "control_sha256": "fa8a61d9b00e9588848d338d5358549ac72abfedae0a74948403e42842c5a238",
+  "baseline_inputs": {
+    "outer_diameter_m": 0.018,
+    "inner_diameter_m": 0.011699999999999999,
+    "length_m": 0.2,
+    "density_kg_m3": 7850,
+    "outer_diameter_limits_m": [
+      0.01798,
+      0.01802
+    ],
+    "inner_diameter_limits_m": [
+      0.0116,
+      0.0118
+    ],
+    "static_bending": {
+      "center_load_n": 100,
+      "young_modulus_pa": 200000000000.0,
+      "max_stress_pa": 15000000.0,
+      "max_deflection_m": 2e-05,
+      "supports": {
+        "left_stiffness_n_m": 1000000000.0,
+        "right_stiffness_n_m": 840000000.0,
+        "right_stiffness_shortfall_fraction": 0.05,
+        "left_max_reaction_n": 60,
+        "right_max_reaction_n": 60
+      },
+      "deflection_reserve_m": 6e-08
+    },
+    "static_torsion": {
+      "torque_nm": 0.4,
+      "shear_modulus_pa": 80000000000.0,
+      "max_shear_stress_pa": 10000000.0,
+      "max_twist_rad": 0.00014
+    }
+  },
+  "grid": {
+    "minimum_od_um": 18000,
+    "maximum_od_um": 18050,
+    "step_um": 1,
+    "od_tolerance_um": 20
+  },
+  "scanned": [
+    {
+      "nominal_od_um": 18000,
+      "nominal_mass_kg": 0.23072068505467558,
+      "worst_corner": "outer_minimum__inner_maximum",
+      "deflection_margin_m": -5.998555486519408e-08,
+      "structural_passes": false,
+      "worst_shaft_inertia_kg_m2": 1.3461626638871439e-05
+    },
+    {
+      "nominal_od_um": 18001,
+      "nominal_mass_kg": 0.23076507699194596,
+      "worst_corner": "outer_minimum__inner_maximum",
+      "deflection_margin_m": -5.453918170542126e-08,
+      "structural_passes": false,
+      "worst_shaft_inertia_kg_m2": 1.3465234585038112e-05
+    },
+    {
+      "nominal_od_um": 18002,
+      "nominal_mass_kg": 0.2308094713953666,
+      "worst_corner": "outer_minimum__inner_maximum",
+      "deflection_margin_m": -4.909487439218606e-08,
+      "structural_passes": false,
+      "worst_shaft_inertia_kg_m2": 1.3468843131878429e-05
+    },
+    {
+      "nominal_od_um": 18003,
+      "nominal_mass_kg": 0.23085386826493742,
+      "worst_corner": "outer_minimum__inner_maximum",
+      "deflection_margin_m": -4.365263187657031e-08,
+      "structural_passes": false,
+      "worst_shaft_inertia_kg_m2": 1.3472452279459041e-05
+    },
+    {
+      "nominal_od_um": 18004,
+      "nominal_mass_kg": 0.23089826760065835,
+      "worst_corner": "outer_minimum__inner_maximum",
+      "deflection_margin_m": -3.8212453110265704e-08,
+      "structural_passes": false,
+      "worst_shaft_inertia_kg_m2": 1.3476062027846605e-05
+    },
+    {
+      "nominal_od_um": 18005,
+      "nominal_mass_kg": 0.23094266940252967,
+      "worst_corner": "outer_minimum__inner_maximum",
+      "deflection_margin_m": -3.277433704571272e-08,
+      "structural_passes": false,
+      "worst_shaft_inertia_kg_m2": 1.347967237710782e-05
+    },
+    {
+      "nominal_od_um": 18006,
+      "nominal_mass_kg": 0.2309870736705512,
+      "worst_corner": "outer_minimum__inner_maximum",
+      "deflection_margin_m": -2.7338282636043003e-08,
+      "structural_passes": false,
+      "worst_shaft_inertia_kg_m2": 1.3483283327309349e-05
+    },
+    {
+      "nominal_od_um": 18007,
+      "nominal_mass_kg": 0.23103148040472285,
+      "worst_corner": "outer_minimum__inner_maximum",
+      "deflection_margin_m": -2.1904288835008237e-08,
+      "structural_passes": false,
+      "worst_shaft_inertia_kg_m2": 1.3486894878517873e-05
+    },
+    {
+      "nominal_od_um": 18008,
+      "nominal_mass_kg": 0.23107588960504488,
+      "worst_corner": "outer_minimum__inner_maximum",
+      "deflection_margin_m": -1.6472354597102102e-08,
+      "structural_passes": false,
+      "worst_shaft_inertia_kg_m2": 1.3490507030800063e-05
+    },
+    {
+      "nominal_od_um": 18009,
+      "nominal_mass_kg": 0.23112030127151711,
+      "worst_corner": "outer_minimum__inner_maximum",
+      "deflection_margin_m": -1.1042478877478965e-08,
+      "structural_passes": false,
+      "worst_shaft_inertia_kg_m2": 1.3494119784222632e-05
+    },
+    {
+      "nominal_od_um": 18010,
+      "nominal_mass_kg": 0.2311647154041396,
+      "worst_corner": "outer_minimum__inner_maximum",
+      "deflection_margin_m": -5.614660631997922e-09,
+      "structural_passes": false,
+      "worst_shaft_inertia_kg_m2": 1.349773313885226e-05
+    },
+    {
+      "nominal_od_um": 18011,
+      "nominal_mass_kg": 0.23120913200291215,
+      "worst_corner": "outer_minimum__inner_maximum",
+      "deflection_margin_m": -1.888988171482648e-10,
+      "structural_passes": false,
+      "worst_shaft_inertia_kg_m2": 1.3501347094755627e-05
+    },
+    {
+      "nominal_od_um": 18012,
+      "nominal_mass_kg": 0.2312535510678351,
+      "worst_corner": "outer_minimum__inner_maximum",
+      "deflection_margin_m": 5.234807609852269e-09,
+      "structural_passes": true,
+      "worst_shaft_inertia_kg_m2": 1.350496165199946e-05
+    }
+  ],
+  "selected": {
+    "nominal_od_um": 18012,
+    "nominal_mass_kg": 0.2312535510678351,
+    "worst_corner": "outer_minimum__inner_maximum",
+    "deflection_margin_m": 5.234807609852269e-09,
+    "structural_passes": true,
+    "worst_shaft_inertia_kg_m2": 1.350496165199946e-05
+  },
+  "nominal_mass_increase_kg": 0.000532866013159522,
+  "redesigned_drive_timing_assessed": false
+}

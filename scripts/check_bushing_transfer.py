@@ -511,7 +511,48 @@ def mirrored_visits(scenes, name, axis, offsets, step, bound, limit, masks=None,
                 opposite_totals=[paired[0]+paired[2],paired[1]+paired[3]])
 
 
-def study(root, step=5, turns=False, subsets=False, holdout=False, mirror=False, window=False, refit=False, resize=False, continuous=False, dense=False, recenter=False, margin=False, expand=False, beyond=False, trim=False, outage=False, retry=False):
+DIAGONALS = [22.5*i for i in range(16) if i%4]
+
+
+def diagonal_plan(rows,targets):
+    """Add one angle to four cardinal directions, using eight sites per visit."""
+    from itertools import product
+    from scripts.check_probe_order import protected_by_votes
+
+    counts = list(product(range(4),repeat=5))
+    coverage = []
+    plans = []
+    for i,angle in enumerate(DIAGONALS):
+        values = [targets[r["name"]]+[r["diagonal"][i]] for r in rows]
+        possible = sum(sum(v>0 for v in hits)>=3 for hits in values)
+        coverage.append(possible)
+        if possible<len(rows):
+            continue
+        for n in counts:
+            if all(protected_by_votes([v*k for v,k in zip(hits,n)],2) for hits in values):
+                plans.append((sum(n),angle,n))
+    best = None
+    if plans:
+        visits,angle,n = min(plans)
+        best = dict(angles_deg=[0,90,180,270,angle],counts=list(n),readings=8*visits)
+    return dict(recoverable_by_angle=coverage,best=best)
+
+
+def diagonal_visits(scenes,name,axis,offsets,step,bound,limit):
+    # Rotate site centers only. The spot footprint and placement grid stay world aligned.
+    local = mirrored_offsets(offsets)+[17005,-1985]
+    hits = []
+    for angle in DIAGONALS:
+        c,s = np.cos(np.deg2rad(angle)),np.sin(np.deg2rad(angle))
+        points = local @ np.array([[c,s],[-s,c]])
+        source,export = [read_spots(scene,name,axis,points,step) for scene in scenes]
+        if (np.abs(source)+bound>limit).any():
+            raise ValueError(f"Diagonal source outside height gate at {name}")
+        hits.append(int((np.abs(export)-bound>limit).sum(axis=1).min()))
+    return dict(name=name,diagonal=hits)
+
+
+def study(root, step=5, turns=False, subsets=False, holdout=False, mirror=False, window=False, refit=False, resize=False, continuous=False, dense=False, recenter=False, margin=False, expand=False, beyond=False, trim=False, outage=False, retry=False, diagonal=False):
     dense = dense or recenter or margin or expand or beyond or trim or outage or retry
     if dense:
         step = 2.5
@@ -532,11 +573,21 @@ def study(root, step=5, turns=False, subsets=False, holdout=False, mirror=False,
         if hashes[filename]!=prior["sha256"][filename]:
             raise ValueError("Changed workcell")
         scenes.append([(m.metadata["name"],m) for m in trimesh.load_scene(path,process=False).dump()])
+    if diagonal:
+        raw = Path("docs/physical_ai/workcell-web-400-mirror.json").read_bytes()
+        control = json.loads(raw)
+        if control["sha256"]!=hashes or control["offsets_um"]!=offsets.tolist():
+            raise ValueError("Mirrored control changed")
+        targets = {r["name"]:r["paired"] for r in control["rows"] if sum(r["minimum_outliers"])>2}
     rows = []
     for tray,x in enumerate((.06,.33,.60,.87)):
         for j in range(9):
             name = f"bushing-{tray}-{j}"
             axis = np.array([x+(j%3-1)*.07,-.62-(j//3-1)*.07])
+            if diagonal:
+                if name in targets:
+                    rows.append(diagonal_visits(scenes,name,axis,offsets,step,prior["depth_bound_mm"],chosen["height_gate_mm"]))
+                continue
             if mirror:
                 rows.append(mirrored_visits(scenes,name,axis,offsets,step,prior["depth_bound_mm"],chosen["height_gate_mm"],masks,resize,dense))
                 continue
@@ -552,6 +603,13 @@ def study(root, step=5, turns=False, subsets=False, holdout=False, mirror=False,
             rows.append(dict(name=name,source_passes=int(passed.sum()),min_outliers=int(outliers.min()),
                              protected_pairs=[int(passed.sum())*int((outliers>k).sum()) for k in range(3)]))
     result = dict(sha256=hashes,step_um=step,offsets_um=offsets.tolist(),rows=rows)
+    if diagonal:
+        if len(rows)!=len(targets) or not rows:
+            raise ValueError("Incomplete diagonal control")
+        result.update(mirror_sha256=hashlib.sha256(raw).hexdigest(),angles_deg=DIAGONALS,
+                      depth_bound_mm=prior["depth_bound_mm"],height_gate_mm=chosen["height_gate_mm"],
+                      plan=diagonal_plan(rows,targets))
+        return result
     if mirror:
         reference = json.loads(Path("docs/physical_ai/workcell-web-400-quarter-turns.json").read_text())
         if any(a["name"]!=b["name"] or a["minimum_outliers"]!=b["minimum_outliers"]
@@ -598,6 +656,7 @@ if __name__=="__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--step",type=float,choices=(2.5,5),default=5)
     mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--diagonal",action="store_true",help="Rotate mirrored sites to intermediate azimuths")
     mode.add_argument("--holdout",action="store_true",help="Fit on three trays and score the fourth")
     mode.add_argument("--retry",action="store_true",help="Select a same-pose retry after one flagged exposure loss")
     mode.add_argument("--outage",action="store_true",help="Protect against one missing visit and two additional lost readings")

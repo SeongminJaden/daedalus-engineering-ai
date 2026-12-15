@@ -68,6 +68,39 @@ def support_study(data,shortfall=False,reserve=False):
     return dict(control_sha256=hashlib.sha256(raw).hexdigest(),rows=rows)
 
 
+def redesign_study(data):
+    """Find the first structurally qualifying nominal OD on a 1 µm design grid."""
+    from projects.manipulator.drive_mount_gravity import _shaft_mass_properties
+
+    source = (data/"offset-grip-transfer-diameters.json").read_bytes()
+    control, = [case for case in json.loads(source) if case["combined_pass"]]
+    original = control["inputs"]
+    supports = dict(left_stiffness_n_m=1e9,right_stiffness_n_m=840e6,right_stiffness_shortfall_fraction=.05,
+                    left_max_reaction_n=60,right_max_reaction_n=60)
+    bending = dict(original["static_bending"],supports=supports,deflection_reserve_m=60e-9)
+    rows = []
+    for od_um in range(18000,18051):
+        inputs = dict(original,outer_diameter_m=od_um/1e6,outer_diameter_limits_m=[(od_um-20)/1e6,(od_um+20)/1e6],
+                      static_bending=bending)
+        result = _shaft_mass_properties(inputs)
+        corners = result["diameter_tolerance"]["corners"]
+        margins = {name:c["static_bending"]["support_stiffness_tolerance"]["deflection_margin_m"]
+                   for name,c in corners.items()}
+        witness = min(margins,key=margins.get)
+        row = dict(nominal_od_um=od_um,nominal_mass_kg=result["mass_kg"],worst_corner=witness,
+                   deflection_margin_m=margins[witness],structural_passes=result["diameter_tolerance"]["structural_passes"],
+                   worst_shaft_inertia_kg_m2=max(c["axial_inertia_kg_m2"] for c in corners.values()))
+        rows.append(row)
+        if row["structural_passes"]:
+            break
+    selected = rows[-1] if rows[-1]["structural_passes"] else None
+    return dict(control_sha256=hashlib.sha256(source).hexdigest(),baseline_inputs=dict(original,static_bending=bending),
+                grid=dict(minimum_od_um=18000,maximum_od_um=18050,step_um=1,od_tolerance_um=20),
+                scanned=rows,selected=selected,nominal_mass_increase_kg=
+                selected["nominal_mass_kg"]-rows[0]["nominal_mass_kg"] if selected else None,
+                redesigned_drive_timing_assessed=False)
+
+
 def bore_limits(data,outer_um=0):
     rows = []
     for case in study(data,shaft=True,bores=(11.5,11.6,11.7,11.8,11.9),tolerance_um=100,outer_um=outer_um):
@@ -86,7 +119,9 @@ def bore_limits(data,outer_um=0):
     return rows
 
 
-def study(data, *, reserve=False, shortfall=False, supports=False, diameters=False, outer_um=0, tolerance=False, tolerance_um=0, bores=(0,8,11,12,14), bending=False, torsion=False, placement=False, capacity=False, acceleration=False, timed=False, speed=False, rotor=False, envelopes=False, rms=False, cycle=False, release=False, pickup=False, grasp=False, contacts=False, pads=False, pressure=False, preload_range=False, tracking=False, grid=False, jaw_limit=False, screw=False, approach=False, ready=False, select=False, uncertainty=False, dynamics=False, components=False, shaft=False):
+def study(data, *, redesign=False, reserve=False, shortfall=False, supports=False, diameters=False, outer_um=0, tolerance=False, tolerance_um=0, bores=(0,8,11,12,14), bending=False, torsion=False, placement=False, capacity=False, acceleration=False, timed=False, speed=False, rotor=False, envelopes=False, rms=False, cycle=False, release=False, pickup=False, grasp=False, contacts=False, pads=False, pressure=False, preload_range=False, tracking=False, grid=False, jaw_limit=False, screw=False, approach=False, ready=False, select=False, uncertainty=False, dynamics=False, components=False, shaft=False):
+    if redesign:
+        return redesign_study(data)
     if supports or shortfall or reserve:
         return support_study(data,shortfall,reserve)
     if tolerance or diameters:
@@ -409,6 +444,7 @@ if __name__=="__main__":
     import argparse
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--redesign",action="store_true",help="Select the smallest structural OD on the transfer shaft design grid")
     mode.add_argument("--reserve",action="store_true",help="Size supports with an explicit displacement allowance")
     mode.add_argument("--shortfall",action="store_true",help="Allow a five percent shortfall in right support stiffness")
     mode.add_argument("--supports",action="store_true",help="Replay passing diameter cases with compliant supports")

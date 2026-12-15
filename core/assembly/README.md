@@ -10001,3 +10001,22 @@ peak displacement is still 152.615 µm. The effective budget is exceeded
 by **32.615 µm**. Equal nominal support ratings of at least **0.915366
 MN/m each** meet the displacement criterion. Stress and reaction checks
 retain their own limits.
+
+#### Redesign the transfer shaft for a 60 nm displacement reserve
+
+Run `.venv/bin/python -m scripts.check_transfer_holding --redesign` at the
+repository root. The study starts at 18.000 mm nominal OD and tests 1 µm
+nominal increments through 18.050 mm, retaining the ±20 µm OD tolerance
+and 11.7 mm nominal bore with ±0.1 mm bore tolerance. Nominal support
+stiffnesses are 1,000/840 MN/m with a 5% right-side shortfall. A 60 nm
+reserve leaves 19.94 µm from the 20 µm displacement allowance.
+
+**18.012 mm** is the first nominal OD on this grid that passes the four
+structural corner checks. The minimum OD and maximum bore govern
+displacement. At 18.011 mm the modeled displacement exceeds the available
+budget by 0.189 nm; at 18.012 mm it clears the budget by 5.235 nm.
+Nominal shaft mass increases **0.533 g**, to 231.254 g. These tiny margins
+are numerical differences within the specified model. The archived
+`docs/physical_ai/offset-grip-transfer-redesign.json` records the tested
+sizes and their maximum shaft inertia. Drive timing with the redesigned
+shaft requires a separate replay.
