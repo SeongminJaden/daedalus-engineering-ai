@@ -4883,6 +4883,39 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Clearance between inspection stops
+
+We checked the four [90°/s routes](#overlapping-field-motion-and-sensor-roll)
+with a hypothetical world-aligned 8 mm square housing around the
+rotating optical field. Its underside stays at Y = 787.250 mm,
+250 µm above the nominal bushing face. For each straight translation
+the swept footprint is the convex hull of the endpoint squares.
+We clipped scene triangles to the vertical prism over that hull
+and subtracted the highest remaining Y from the underside height.
+Negative values indicate intrusion into this envelope.
+
+All 13 selected source bushings retained 250 µm clearance to the
+nearest micrometre. On the export, 11 already interfered at a stop.
+The other two changed verdict during travel on all four routes.
+
+| Exported bushing | Minimum gap at stops including home | Minimum gap over complete route |
+| --- | ---: | ---: |
+| bushing-1-5 | +90.141 µm | −91.177 µm |
+| bushing-3-8 | +111.842 µm | −171.763 µm |
+
+A separate check sampled 201 centers per leg of the concurrent
+17-visit path. Original export vertices inside the square reproduced
+both negative extrema on the 270° to 180° and 180° to 90° legs,
+respectively. The largest intrusion across the selected set was
+332.874 µm on bushing-3-4. The timing comparison alone therefore
+cannot qualify either schedule for this envelope.
+
+Run `python -m scripts.check_field_clearance` on the archived job
+400 pair for [gaps, mesh hashes and zero-based leg indices](workcell-web-400-field-clearance.json).
+These are nominal geometric comparisons. They exclude housing
+rotation, mounting error and other robot links. No physical collision
+or new service run was observed.
+
 ### Overlapping field motion and sensor roll
 
 The [closed routes](#travel-between-inspection-directions) now include

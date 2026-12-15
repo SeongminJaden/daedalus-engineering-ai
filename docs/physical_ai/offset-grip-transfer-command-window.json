@@ -1,0 +1,452 @@
+{
+  "mechanical_sha256": "75394abc555f502d9a835203cbeb52ca22cd5ca05142e2e302e9feafb1230fec",
+  "mechanical_grid": {
+    "step_n": 15,
+    "status": "feasible",
+    "minimum_index": 19,
+    "maximum_index": 20,
+    "recommended_index": 20,
+    "recommended_command_n": 300.0,
+    "recommended_command_decimal_n": "300",
+    "residual_margin_n": 8.8290096971108,
+    "specified_command_on_grid": true,
+    "specified_command_passes": true
+  },
+  "allowed_mechanical_commands_n": [
+    285,
+    300
+  ],
+  "tracking_tolerance_n": 10.0,
+  "lower_mechanical_witness": {
+    "time_s": 10.0,
+    "time_fraction": 1.0,
+    "payload_acceleration_world_m_s2": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "payload_kg": 20.61,
+    "segment_index": 2,
+    "start": "primary",
+    "end": "tilted",
+    "fraction": 1.0,
+    "joint_angles_rad": [
+      0.4,
+      -0.4,
+      0.8,
+      0.7,
+      -0.6,
+      0.2
+    ],
+    "bound_n": 271.860097299962,
+    "criteria": [
+      "coupled_torsion"
+    ]
+  },
+  "upper_mechanical_witness": {
+    "time_s": 4.3,
+    "time_fraction": 0.15,
+    "payload_acceleration_world_m_s2": [
+      0.0748076159260485,
+      0.011352356876845038,
+      0.031149734342894163
+    ],
+    "payload_kg": 20.61,
+    "segment_index": 1,
+    "start": "folded",
+    "end": "primary",
+    "fraction": 0.15,
+    "joint_angles_rad": [
+      0.0,
+      0.694677625,
+      -1.38935525,
+      0.005322375,
+      0.694677625,
+      0.0079835625
+    ],
+    "bound_n": 318.8290096971108,
+    "criteria": [
+      "jaw_force_plus"
+    ]
+  },
+  "deadline_s": 1.354,
+  "reserve_s": 0.0001,
+  "controller_delay_s": 0.003,
+  "cases": [
+    {
+      "nominal_rate_n_s": 1008,
+      "period_us": 545,
+      "jitter_us": 50,
+      "maximum_skips": 1,
+      "maximum_gap_s": 0.00119,
+      "commands_checked": [
+        {
+          "command_n": 285,
+          "corners": [
+            {
+              "od_m": 0.017992,
+              "id_m": 0.0116,
+              "ready_s": 1.3526851818195325,
+              "reserved_margin_s": 2.481818046754384e-05,
+              "passes": true
+            },
+            {
+              "od_m": 0.017992,
+              "id_m": 0.0118,
+              "ready_s": 1.352652697388506,
+              "reserved_margin_s": 5.73026114939799e-05,
+              "passes": true
+            },
+            {
+              "od_m": 0.018032,
+              "id_m": 0.0116,
+              "ready_s": 1.3527088847640798,
+              "reserved_margin_s": 1.1152359202002771e-06,
+              "passes": true
+            },
+            {
+              "od_m": 0.018032,
+              "id_m": 0.0118,
+              "ready_s": 1.3526764003330534,
+              "reserved_margin_s": 3.3599666946636334e-05,
+              "passes": true
+            }
+          ],
+          "worst_corner": {
+            "od_m": 0.018032,
+            "id_m": 0.0116,
+            "ready_s": 1.3527088847640798,
+            "reserved_margin_s": 1.1152359202002771e-06,
+            "passes": true
+          },
+          "passes": true
+        },
+        {
+          "command_n": 300,
+          "corners": [
+            {
+              "od_m": 0.017992,
+              "id_m": 0.0116,
+              "ready_s": 1.3677164468507976,
+              "reserved_margin_s": -0.01500644685079763,
+              "passes": false
+            },
+            {
+              "od_m": 0.017992,
+              "id_m": 0.0118,
+              "ready_s": 1.3676839624197712,
+              "reserved_margin_s": -0.014973962419771194,
+              "passes": false
+            },
+            {
+              "od_m": 0.018032,
+              "id_m": 0.0116,
+              "ready_s": 1.3677401497953448,
+              "reserved_margin_s": -0.015030149795344751,
+              "passes": false
+            },
+            {
+              "od_m": 0.018032,
+              "id_m": 0.0118,
+              "ready_s": 1.3677076653643183,
+              "reserved_margin_s": -0.014997665364318315,
+              "passes": false
+            }
+          ],
+          "worst_corner": {
+            "od_m": 0.018032,
+            "id_m": 0.0116,
+            "ready_s": 1.3677401497953448,
+            "reserved_margin_s": -0.015030149795344751,
+            "passes": false
+          },
+          "passes": false
+        }
+      ],
+      "feasible_commands_n": [
+        285
+      ]
+    },
+    {
+      "nominal_rate_n_s": 1008,
+      "period_us": 546,
+      "jitter_us": 50,
+      "maximum_skips": 1,
+      "maximum_gap_s": 0.001192,
+      "commands_checked": [
+        {
+          "command_n": 285,
+          "corners": [
+            {
+              "od_m": 0.017992,
+              "id_m": 0.0116,
+              "ready_s": 1.3526851818195325,
+              "reserved_margin_s": 2.281818046754384e-05,
+              "passes": true
+            },
+            {
+              "od_m": 0.017992,
+              "id_m": 0.0118,
+              "ready_s": 1.352652697388506,
+              "reserved_margin_s": 5.5302611493979896e-05,
+              "passes": true
+            },
+            {
+              "od_m": 0.018032,
+              "id_m": 0.0116,
+              "ready_s": 1.3527088847640798,
+              "reserved_margin_s": -8.847640797997229e-07,
+              "passes": false
+            },
+            {
+              "od_m": 0.018032,
+              "id_m": 0.0118,
+              "ready_s": 1.3526764003330534,
+              "reserved_margin_s": 3.159966694663633e-05,
+              "passes": true
+            }
+          ],
+          "worst_corner": {
+            "od_m": 0.018032,
+            "id_m": 0.0116,
+            "ready_s": 1.3527088847640798,
+            "reserved_margin_s": -8.847640797997229e-07,
+            "passes": false
+          },
+          "passes": false
+        },
+        {
+          "command_n": 300,
+          "corners": [
+            {
+              "od_m": 0.017992,
+              "id_m": 0.0116,
+              "ready_s": 1.3677164468507976,
+              "reserved_margin_s": -0.015008446850797628,
+              "passes": false
+            },
+            {
+              "od_m": 0.017992,
+              "id_m": 0.0118,
+              "ready_s": 1.3676839624197712,
+              "reserved_margin_s": -0.014975962419771192,
+              "passes": false
+            },
+            {
+              "od_m": 0.018032,
+              "id_m": 0.0116,
+              "ready_s": 1.3677401497953448,
+              "reserved_margin_s": -0.01503214979534475,
+              "passes": false
+            },
+            {
+              "od_m": 0.018032,
+              "id_m": 0.0118,
+              "ready_s": 1.3677076653643183,
+              "reserved_margin_s": -0.014999665364318314,
+              "passes": false
+            }
+          ],
+          "worst_corner": {
+            "od_m": 0.018032,
+            "id_m": 0.0116,
+            "ready_s": 1.3677401497953448,
+            "reserved_margin_s": -0.01503214979534475,
+            "passes": false
+          },
+          "passes": false
+        }
+      ],
+      "feasible_commands_n": []
+    },
+    {
+      "nominal_rate_n_s": 1012,
+      "period_us": 1000,
+      "jitter_us": 50,
+      "maximum_skips": 1,
+      "maximum_gap_s": 0.0021,
+      "commands_checked": [
+        {
+          "command_n": 285,
+          "corners": [
+            {
+              "od_m": 0.017992,
+              "id_m": 0.0116,
+              "ready_s": 1.351556351639319,
+              "reserved_margin_s": 0.0002436483606810242,
+              "passes": true
+            },
+            {
+              "od_m": 0.017992,
+              "id_m": 0.0118,
+              "ready_s": 1.3515238672082925,
+              "reserved_margin_s": 0.0002761327917074603,
+              "passes": true
+            },
+            {
+              "od_m": 0.018032,
+              "id_m": 0.0116,
+              "ready_s": 1.351580054583866,
+              "reserved_margin_s": 0.00021994541613390268,
+              "passes": true
+            },
+            {
+              "od_m": 0.018032,
+              "id_m": 0.0118,
+              "ready_s": 1.3515475701528399,
+              "reserved_margin_s": 0.0002524298471601167,
+              "passes": true
+            }
+          ],
+          "worst_corner": {
+            "od_m": 0.018032,
+            "id_m": 0.0116,
+            "ready_s": 1.351580054583866,
+            "reserved_margin_s": 0.00021994541613390268,
+            "passes": true
+          },
+          "passes": true
+        },
+        {
+          "command_n": 300,
+          "corners": [
+            {
+              "od_m": 0.017992,
+              "id_m": 0.0116,
+              "ready_s": 1.3665282045558358,
+              "reserved_margin_s": -0.01472820455583579,
+              "passes": false
+            },
+            {
+              "od_m": 0.017992,
+              "id_m": 0.0118,
+              "ready_s": 1.3664957201248096,
+              "reserved_margin_s": -0.014695720124809577,
+              "passes": false
+            },
+            {
+              "od_m": 0.018032,
+              "id_m": 0.0116,
+              "ready_s": 1.3665519075003831,
+              "reserved_margin_s": -0.014751907500383134,
+              "passes": false
+            },
+            {
+              "od_m": 0.018032,
+              "id_m": 0.0118,
+              "ready_s": 1.3665194230693567,
+              "reserved_margin_s": -0.014719423069356698,
+              "passes": false
+            }
+          ],
+          "worst_corner": {
+            "od_m": 0.018032,
+            "id_m": 0.0116,
+            "ready_s": 1.3665519075003831,
+            "reserved_margin_s": -0.014751907500383134,
+            "passes": false
+          },
+          "passes": false
+        }
+      ],
+      "feasible_commands_n": [
+        285
+      ]
+    },
+    {
+      "nominal_rate_n_s": 1070,
+      "period_us": 1000,
+      "jitter_us": 50,
+      "maximum_skips": 1,
+      "maximum_gap_s": 0.0021,
+      "commands_checked": [
+        {
+          "command_n": 285,
+          "corners": [
+            {
+              "od_m": 0.017992,
+              "id_m": 0.0116,
+              "ready_s": 1.3361367423738968,
+              "reserved_margin_s": 0.01566325762610321,
+              "passes": true
+            },
+            {
+              "od_m": 0.017992,
+              "id_m": 0.0118,
+              "ready_s": 1.3361042579428704,
+              "reserved_margin_s": 0.015695742057129647,
+              "passes": true
+            },
+            {
+              "od_m": 0.018032,
+              "id_m": 0.0116,
+              "ready_s": 1.3361604453184441,
+              "reserved_margin_s": 0.015639554681555867,
+              "passes": true
+            },
+            {
+              "od_m": 0.018032,
+              "id_m": 0.0118,
+              "ready_s": 1.3361279608874177,
+              "reserved_margin_s": 0.015672039112582303,
+              "passes": true
+            }
+          ],
+          "worst_corner": {
+            "od_m": 0.018032,
+            "id_m": 0.0116,
+            "ready_s": 1.3361604453184441,
+            "reserved_margin_s": 0.015639554681555867,
+            "passes": true
+          },
+          "passes": true
+        },
+        {
+          "command_n": 300,
+          "corners": [
+            {
+              "od_m": 0.017992,
+              "id_m": 0.0116,
+              "ready_s": 1.3502970369080232,
+              "reserved_margin_s": 0.0015029630919768373,
+              "passes": true
+            },
+            {
+              "od_m": 0.017992,
+              "id_m": 0.0118,
+              "ready_s": 1.3502645524769967,
+              "reserved_margin_s": 0.0015354475230032734,
+              "passes": true
+            },
+            {
+              "od_m": 0.018032,
+              "id_m": 0.0116,
+              "ready_s": 1.3503207398525703,
+              "reserved_margin_s": 0.0014792601474297158,
+              "passes": true
+            },
+            {
+              "od_m": 0.018032,
+              "id_m": 0.0118,
+              "ready_s": 1.350288255421544,
+              "reserved_margin_s": 0.0015117445784559298,
+              "passes": true
+            }
+          ],
+          "worst_corner": {
+            "od_m": 0.018032,
+            "id_m": 0.0116,
+            "ready_s": 1.3503207398525703,
+            "reserved_margin_s": 0.0014792601474297158,
+            "passes": true
+          },
+          "passes": true
+        }
+      ],
+      "feasible_commands_n": [
+        285,
+        300
+      ]
+    }
+  ]
+}

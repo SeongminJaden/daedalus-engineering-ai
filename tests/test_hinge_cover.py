@@ -1069,3 +1069,25 @@ def test_roll_overlap_can_favor_a_longer_closed_path():
         assert old["distance_mm"]<new["distance_mm"]
         assert old["travel_ms"]>new["travel_ms"]
     assert serial["equal_exposure_ms"]<85<overlap["equal_exposure_ms"]
+
+
+def test_swept_clearance_finds_interior_and_edge_peaks():
+    import json
+    from scripts.check_field_clearance import swept_peak
+
+    # An isolated triangle at mid-travel misses both stops.
+    tri = np.array([[[-.1,1.,0.],[0.,3.,.1],[.1,2.,-.1]]])
+    a,b = (-3,0),(3,0)
+    assert all(swept_peak(tri,p,p,1)==-np.inf for p in (a,b))
+    assert swept_peak(tri,a,b,1)==3.
+    # None of the original vertices is in the swept box. Height equals x.
+    plane = np.array([[[-10.,-10.,-10.],[10.,10.,-10.],[0.,0.,10.]]])
+    assert np.isclose(swept_peak(plane,a,b,1),4.)
+    assert np.isclose(swept_peak(plane,b,a,1),4.)
+    report = json.loads(REFERENCE.with_name("workcell-web-400-field-clearance.json").read_text())
+    source,export = [report["results"][f] for f in ("workcell.glb","decoded.glb")]
+    assert len(source)==len(export)==13
+    for route in source[0]["gap_um"]:
+        assert all(r["gap_um"][route]>249.99 for r in source)
+        assert all(r["gap_um"][route]<0 for r in export)
+        assert [r["name"] for r in export if r["stops_only_gap_um"][route]>0]==["bushing-1-5","bushing-3-8"]

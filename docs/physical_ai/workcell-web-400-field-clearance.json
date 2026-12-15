@@ -1,0 +1,561 @@
+{
+  "route_sha256": "3fe76d43d26c8f741ecc1c1a4ef97127453b9a8a16421be97b965ae60250a8c0",
+  "sha256": {
+    "workcell.glb": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+    "decoded.glb": "37e6db59740c0376ad0824230ffd6ae00113530ef4f37d8edb8c2a03b02629cb"
+  },
+  "side_mm": 8,
+  "underside_y_mm": 787.25,
+  "results": {
+    "workcell.glb": [
+      {
+        "name": "bushing-0-2",
+        "gap_um": {
+          "serial16": 249.999523,
+          "serial17": 249.999523,
+          "concurrent16": 249.999523,
+          "concurrent17": 249.999523
+        },
+        "stops_only_gap_um": {
+          "serial16": 249.999523,
+          "serial17": 249.999523,
+          "concurrent16": 249.999523,
+          "concurrent17": 249.999523
+        },
+        "peak_leg_index": {
+          "serial16": 0,
+          "serial17": 0,
+          "concurrent16": 0,
+          "concurrent17": 0
+        }
+      },
+      {
+        "name": "bushing-1-0",
+        "gap_um": {
+          "serial16": 249.999523,
+          "serial17": 249.999523,
+          "concurrent16": 249.999523,
+          "concurrent17": 249.999523
+        },
+        "stops_only_gap_um": {
+          "serial16": 249.999523,
+          "serial17": 249.999523,
+          "concurrent16": 249.999523,
+          "concurrent17": 249.999523
+        },
+        "peak_leg_index": {
+          "serial16": 0,
+          "serial17": 0,
+          "concurrent16": 0,
+          "concurrent17": 0
+        }
+      },
+      {
+        "name": "bushing-1-4",
+        "gap_um": {
+          "serial16": 249.999523,
+          "serial17": 249.999523,
+          "concurrent16": 249.999523,
+          "concurrent17": 249.999523
+        },
+        "stops_only_gap_um": {
+          "serial16": 249.999523,
+          "serial17": 249.999523,
+          "concurrent16": 249.999523,
+          "concurrent17": 249.999523
+        },
+        "peak_leg_index": {
+          "serial16": 0,
+          "serial17": 0,
+          "concurrent16": 0,
+          "concurrent17": 0
+        }
+      },
+      {
+        "name": "bushing-1-5",
+        "gap_um": {
+          "serial16": 249.999523,
+          "serial17": 249.999523,
+          "concurrent16": 249.999523,
+          "concurrent17": 249.999523
+        },
+        "stops_only_gap_um": {
+          "serial16": 249.999523,
+          "serial17": 249.999523,
+          "concurrent16": 249.999523,
+          "concurrent17": 249.999523
+        },
+        "peak_leg_index": {
+          "serial16": 0,
+          "serial17": 0,
+          "concurrent16": 0,
+          "concurrent17": 0
+        }
+      },
+      {
+        "name": "bushing-1-6",
+        "gap_um": {
+          "serial16": 249.999523,
+          "serial17": 249.999523,
+          "concurrent16": 249.999523,
+          "concurrent17": 249.999523
+        },
+        "stops_only_gap_um": {
+          "serial16": 249.999523,
+          "serial17": 249.999523,
+          "concurrent16": 249.999523,
+          "concurrent17": 249.999523
+        },
+        "peak_leg_index": {
+          "serial16": 0,
+          "serial17": 0,
+          "concurrent16": 0,
+          "concurrent17": 0
+        }
+      },
+      {
+        "name": "bushing-2-1",
+        "gap_um": {
+          "serial16": 249.999523,
+          "serial17": 249.999523,
+          "concurrent16": 249.999523,
+          "concurrent17": 249.999523
+        },
+        "stops_only_gap_um": {
+          "serial16": 249.999523,
+          "serial17": 249.999523,
+          "concurrent16": 249.999523,
+          "concurrent17": 249.999523
+        },
+        "peak_leg_index": {
+          "serial16": 0,
+          "serial17": 0,
+          "concurrent16": 0,
+          "concurrent17": 0
+        }
+      },
+      {
+        "name": "bushing-2-5",
+        "gap_um": {
+          "serial16": 249.999523,
+          "serial17": 249.999523,
+          "concurrent16": 249.999523,
+          "concurrent17": 249.999523
+        },
+        "stops_only_gap_um": {
+          "serial16": 249.999523,
+          "serial17": 249.999523,
+          "concurrent16": 249.999523,
+          "concurrent17": 249.999523
+        },
+        "peak_leg_index": {
+          "serial16": 0,
+          "serial17": 0,
+          "concurrent16": 0,
+          "concurrent17": 0
+        }
+      },
+      {
+        "name": "bushing-2-6",
+        "gap_um": {
+          "serial16": 249.999523,
+          "serial17": 249.999523,
+          "concurrent16": 249.999523,
+          "concurrent17": 249.999523
+        },
+        "stops_only_gap_um": {
+          "serial16": 249.999523,
+          "serial17": 249.999523,
+          "concurrent16": 249.999523,
+          "concurrent17": 249.999523
+        },
+        "peak_leg_index": {
+          "serial16": 0,
+          "serial17": 0,
+          "concurrent16": 0,
+          "concurrent17": 0
+        }
+      },
+      {
+        "name": "bushing-3-3",
+        "gap_um": {
+          "serial16": 249.999523,
+          "serial17": 249.999523,
+          "concurrent16": 249.999523,
+          "concurrent17": 249.999523
+        },
+        "stops_only_gap_um": {
+          "serial16": 249.999523,
+          "serial17": 249.999523,
+          "concurrent16": 249.999523,
+          "concurrent17": 249.999523
+        },
+        "peak_leg_index": {
+          "serial16": 0,
+          "serial17": 0,
+          "concurrent16": 0,
+          "concurrent17": 0
+        }
+      },
+      {
+        "name": "bushing-3-4",
+        "gap_um": {
+          "serial16": 249.999523,
+          "serial17": 249.999523,
+          "concurrent16": 249.999523,
+          "concurrent17": 249.999523
+        },
+        "stops_only_gap_um": {
+          "serial16": 249.999523,
+          "serial17": 249.999523,
+          "concurrent16": 249.999523,
+          "concurrent17": 249.999523
+        },
+        "peak_leg_index": {
+          "serial16": 0,
+          "serial17": 0,
+          "concurrent16": 0,
+          "concurrent17": 0
+        }
+      },
+      {
+        "name": "bushing-3-6",
+        "gap_um": {
+          "serial16": 249.999523,
+          "serial17": 249.999523,
+          "concurrent16": 249.999523,
+          "concurrent17": 249.999523
+        },
+        "stops_only_gap_um": {
+          "serial16": 249.999523,
+          "serial17": 249.999523,
+          "concurrent16": 249.999523,
+          "concurrent17": 249.999523
+        },
+        "peak_leg_index": {
+          "serial16": 0,
+          "serial17": 0,
+          "concurrent16": 0,
+          "concurrent17": 0
+        }
+      },
+      {
+        "name": "bushing-3-7",
+        "gap_um": {
+          "serial16": 249.999523,
+          "serial17": 249.999523,
+          "concurrent16": 249.999523,
+          "concurrent17": 249.999523
+        },
+        "stops_only_gap_um": {
+          "serial16": 249.999523,
+          "serial17": 249.999523,
+          "concurrent16": 249.999523,
+          "concurrent17": 249.999523
+        },
+        "peak_leg_index": {
+          "serial16": 0,
+          "serial17": 0,
+          "concurrent16": 0,
+          "concurrent17": 0
+        }
+      },
+      {
+        "name": "bushing-3-8",
+        "gap_um": {
+          "serial16": 249.999523,
+          "serial17": 249.999523,
+          "concurrent16": 249.999523,
+          "concurrent17": 249.999523
+        },
+        "stops_only_gap_um": {
+          "serial16": 249.999523,
+          "serial17": 249.999523,
+          "concurrent16": 249.999523,
+          "concurrent17": 249.999523
+        },
+        "peak_leg_index": {
+          "serial16": 0,
+          "serial17": 0,
+          "concurrent16": 0,
+          "concurrent17": 0
+        }
+      }
+    ],
+    "decoded.glb": [
+      {
+        "name": "bushing-0-2",
+        "gap_um": {
+          "serial16": -91.177464,
+          "serial17": -91.177464,
+          "concurrent16": -91.177464,
+          "concurrent17": -91.177464
+        },
+        "stops_only_gap_um": {
+          "serial16": -91.177464,
+          "serial17": -91.177464,
+          "concurrent16": -91.177464,
+          "concurrent17": -91.177464
+        },
+        "peak_leg_index": {
+          "serial16": 0,
+          "serial17": 0,
+          "concurrent16": 0,
+          "concurrent17": 0
+        }
+      },
+      {
+        "name": "bushing-1-0",
+        "gap_um": {
+          "serial16": -171.762943,
+          "serial17": -171.762943,
+          "concurrent16": -171.762943,
+          "concurrent17": -171.762943
+        },
+        "stops_only_gap_um": {
+          "serial16": -171.762943,
+          "serial17": -171.762943,
+          "concurrent16": -171.762943,
+          "concurrent17": -171.762943
+        },
+        "peak_leg_index": {
+          "serial16": 1,
+          "serial17": 1,
+          "concurrent16": 1,
+          "concurrent17": 1
+        }
+      },
+      {
+        "name": "bushing-1-4",
+        "gap_um": {
+          "serial16": -171.762943,
+          "serial17": -171.762943,
+          "concurrent16": -171.762943,
+          "concurrent17": -171.762943
+        },
+        "stops_only_gap_um": {
+          "serial16": -171.762943,
+          "serial17": -171.762943,
+          "concurrent16": -171.762943,
+          "concurrent17": -171.762943
+        },
+        "peak_leg_index": {
+          "serial16": 0,
+          "serial17": 0,
+          "concurrent16": 0,
+          "concurrent17": 0
+        }
+      },
+      {
+        "name": "bushing-1-5",
+        "gap_um": {
+          "serial16": -91.177464,
+          "serial17": -91.177464,
+          "concurrent16": -91.177464,
+          "concurrent17": -91.177464
+        },
+        "stops_only_gap_um": {
+          "serial16": 90.141188,
+          "serial17": 90.141188,
+          "concurrent16": 90.141188,
+          "concurrent17": 90.141188
+        },
+        "peak_leg_index": {
+          "serial16": 3,
+          "serial17": 3,
+          "concurrent16": 3,
+          "concurrent17": 2
+        }
+      },
+      {
+        "name": "bushing-1-6",
+        "gap_um": {
+          "serial16": -171.762943,
+          "serial17": -171.762943,
+          "concurrent16": -171.762943,
+          "concurrent17": -171.762943
+        },
+        "stops_only_gap_um": {
+          "serial16": -63.455563,
+          "serial17": -63.455563,
+          "concurrent16": -63.455563,
+          "concurrent17": -63.455563
+        },
+        "peak_leg_index": {
+          "serial16": 3,
+          "serial17": 3,
+          "concurrent16": 3,
+          "concurrent17": 2
+        }
+      },
+      {
+        "name": "bushing-2-1",
+        "gap_um": {
+          "serial16": -91.177464,
+          "serial17": -91.177464,
+          "concurrent16": -91.177464,
+          "concurrent17": -91.177464
+        },
+        "stops_only_gap_um": {
+          "serial16": -55.156742,
+          "serial17": -55.156742,
+          "concurrent16": -55.156742,
+          "concurrent17": -55.156742
+        },
+        "peak_leg_index": {
+          "serial16": 3,
+          "serial17": 3,
+          "concurrent16": 3,
+          "concurrent17": 2
+        }
+      },
+      {
+        "name": "bushing-2-5",
+        "gap_um": {
+          "serial16": -171.762943,
+          "serial17": -171.762943,
+          "concurrent16": -171.762943,
+          "concurrent17": -171.762943
+        },
+        "stops_only_gap_um": {
+          "serial16": -171.762943,
+          "serial17": -171.762943,
+          "concurrent16": -171.762943,
+          "concurrent17": -171.762943
+        },
+        "peak_leg_index": {
+          "serial16": 0,
+          "serial17": 0,
+          "concurrent16": 0,
+          "concurrent17": 0
+        }
+      },
+      {
+        "name": "bushing-2-6",
+        "gap_um": {
+          "serial16": -171.762943,
+          "serial17": -171.762943,
+          "concurrent16": -171.762943,
+          "concurrent17": -171.762943
+        },
+        "stops_only_gap_um": {
+          "serial16": -171.762943,
+          "serial17": -171.762943,
+          "concurrent16": -171.762943,
+          "concurrent17": -171.762943
+        },
+        "peak_leg_index": {
+          "serial16": 1,
+          "serial17": 1,
+          "concurrent16": 3,
+          "concurrent17": 2
+        }
+      },
+      {
+        "name": "bushing-3-3",
+        "gap_um": {
+          "serial16": -91.177464,
+          "serial17": -91.177464,
+          "concurrent16": -91.177464,
+          "concurrent17": -91.177464
+        },
+        "stops_only_gap_um": {
+          "serial16": -91.177464,
+          "serial17": -91.177464,
+          "concurrent16": -91.177464,
+          "concurrent17": -91.177464
+        },
+        "peak_leg_index": {
+          "serial16": 1,
+          "serial17": 1,
+          "concurrent16": 1,
+          "concurrent17": 1
+        }
+      },
+      {
+        "name": "bushing-3-4",
+        "gap_um": {
+          "serial16": -332.874298,
+          "serial17": -332.874298,
+          "concurrent16": -332.874298,
+          "concurrent17": -332.874298
+        },
+        "stops_only_gap_um": {
+          "serial16": -332.874298,
+          "serial17": -332.874298,
+          "concurrent16": -332.874298,
+          "concurrent17": -332.874298
+        },
+        "peak_leg_index": {
+          "serial16": 2,
+          "serial17": 2,
+          "concurrent16": 1,
+          "concurrent17": 1
+        }
+      },
+      {
+        "name": "bushing-3-6",
+        "gap_um": {
+          "serial16": -252.288818,
+          "serial17": -252.288818,
+          "concurrent16": -252.288818,
+          "concurrent17": -252.288818
+        },
+        "stops_only_gap_um": {
+          "serial16": -252.288818,
+          "serial17": -252.288818,
+          "concurrent16": -252.288818,
+          "concurrent17": -252.288818
+        },
+        "peak_leg_index": {
+          "serial16": 0,
+          "serial17": 0,
+          "concurrent16": 0,
+          "concurrent17": 0
+        }
+      },
+      {
+        "name": "bushing-3-7",
+        "gap_um": {
+          "serial16": -252.288818,
+          "serial17": -252.288818,
+          "concurrent16": -252.288818,
+          "concurrent17": -252.288818
+        },
+        "stops_only_gap_um": {
+          "serial16": -252.288818,
+          "serial17": -252.288818,
+          "concurrent16": -252.288818,
+          "concurrent17": -252.288818
+        },
+        "peak_leg_index": {
+          "serial16": 5,
+          "serial17": 5,
+          "concurrent16": 5,
+          "concurrent17": 4
+        }
+      },
+      {
+        "name": "bushing-3-8",
+        "gap_um": {
+          "serial16": -171.762943,
+          "serial17": -171.762943,
+          "concurrent16": -171.762943,
+          "concurrent17": -171.762943
+        },
+        "stops_only_gap_um": {
+          "serial16": 111.841847,
+          "serial17": 111.841847,
+          "concurrent16": 111.841847,
+          "concurrent17": 111.841847
+        },
+        "peak_leg_index": {
+          "serial16": 5,
+          "serial17": 5,
+          "concurrent16": 5,
+          "concurrent17": 4
+        }
+      }
+    ]
+  }
+}

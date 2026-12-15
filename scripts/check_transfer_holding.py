@@ -346,6 +346,52 @@ def period_budget_study(data, rate_cap_n_s=None):
                 requested_reserve_s=case["requested_reserve_s"],cases=rows)
 
 
+def command_window_study(data):
+    """Replay each mechanically allowed preload against the reserved observation deadline."""
+    from fractions import Fraction
+    from projects.manipulator.drive_mount_gravity import _screw_free_approach
+
+    shaft_inputs = json.loads((data/"offset-grip-transfer-shaft.json").read_text())[0]["inputs"]
+    drive = shaft_inputs["opposed_screw_drive"]
+    mechanical = dict(shaft_inputs,opposed_screw_drive={k:v for k,v in drive.items() if k!="free_approach"})
+    source = (data/"offset-grip-transfer-screw.json").read_bytes()
+    control, = (row for row in json.loads(source) if row["inputs"]==mechanical)
+    grid = control["command_tracking"]["command_grid"]
+    commands = [i*grid["step_n"] for i in range(grid["minimum_index"],grid["maximum_index"]+1)]
+    motion = drive["free_approach"]
+    buildup = motion["force_buildup"]
+    buildup["controller_delay_s"] = .003
+    cutoff = Fraction(str(buildup["ready_deadline_s"]))-Fraction(100,1_000_000)
+    shaft = motion["motor_dynamics"]["inertia_components"]["screw_shaft"]
+    points = redesign_timing_study(data)["redesign"]["corners"]
+    cases = []
+    for rate,period_us,skips in ((1008,545,1),(1008,546,1),(1012,1000,1),(1070,1000,1)):
+        jitter_us = 50
+        gap = Fraction((1+skips)*period_us+2*jitter_us,1_000_000)
+        buildup["mean_preload_ramp_n_s"] = rate
+        commands_checked = []
+        for command in commands:
+            corners = []
+            for point in points:
+                shaft.update(outer_diameter_m=point["od_m"],inner_diameter_m=point["id_m"])
+                approach = _screw_free_approach(drive,command)
+                ready = approach["force_buildup"]["worst_case"]["minimum_ready_time_s"]
+                margin = cutoff-Fraction(ready)-gap
+                corners.append(dict(od_m=point["od_m"],id_m=point["id_m"],ready_s=ready,
+                                    reserved_margin_s=float(margin),passes=approach["passes"] and margin>=0))
+            worst = min(corners,key=lambda c:c["reserved_margin_s"])
+            commands_checked.append(dict(command_n=command,corners=corners,worst_corner=worst,
+                                         passes=all(c["passes"] for c in corners)))
+        cases.append(dict(nominal_rate_n_s=rate,period_us=period_us,jitter_us=jitter_us,maximum_skips=skips,
+                          maximum_gap_s=float(gap),commands_checked=commands_checked,
+                          feasible_commands_n=[r["command_n"] for r in commands_checked if r["passes"]]))
+    return dict(mechanical_sha256=hashlib.sha256(source).hexdigest(),mechanical_grid=grid,
+                allowed_mechanical_commands_n=commands,tracking_tolerance_n=mechanical["preload_tolerance_n"],
+                lower_mechanical_witness=control["lower_witness"],upper_mechanical_witness=control["upper_witness"],
+                deadline_s=buildup["ready_deadline_s"],reserve_s=.0001,controller_delay_s=buildup["controller_delay_s"],
+                cases=cases)
+
+
 def bore_limits(data,outer_um=0):
     rows = []
     for case in study(data,shaft=True,bores=(11.5,11.6,11.7,11.8,11.9),tolerance_um=100,outer_um=outer_um):
@@ -364,7 +410,11 @@ def bore_limits(data,outer_um=0):
     return rows
 
 
-def study(data, *, period_budget=False, jitter=False, phase=False, ticks=False, rate_grid=False, rate_cap_n_s=None, delay_budget=False, redesign_timing=False, redesign=False, reserve=False, shortfall=False, supports=False, diameters=False, outer_um=0, tolerance=False, tolerance_um=0, bores=(0,8,11,12,14), bending=False, torsion=False, placement=False, capacity=False, acceleration=False, timed=False, speed=False, rotor=False, envelopes=False, rms=False, cycle=False, release=False, pickup=False, grasp=False, contacts=False, pads=False, pressure=False, preload_range=False, tracking=False, grid=False, jaw_limit=False, screw=False, approach=False, ready=False, select=False, uncertainty=False, dynamics=False, components=False, shaft=False):
+def study(data, *, command_window=False, period_budget=False, jitter=False, phase=False, ticks=False, rate_grid=False, rate_cap_n_s=None, delay_budget=False, redesign_timing=False, redesign=False, reserve=False, shortfall=False, supports=False, diameters=False, outer_um=0, tolerance=False, tolerance_um=0, bores=(0,8,11,12,14), bending=False, torsion=False, placement=False, capacity=False, acceleration=False, timed=False, speed=False, rotor=False, envelopes=False, rms=False, cycle=False, release=False, pickup=False, grasp=False, contacts=False, pads=False, pressure=False, preload_range=False, tracking=False, grid=False, jaw_limit=False, screw=False, approach=False, ready=False, select=False, uncertainty=False, dynamics=False, components=False, shaft=False):
+    if command_window:
+        if rate_cap_n_s is not None:
+            raise ValueError("--command-window replays its documented rate settings")
+        return command_window_study(data)
     if period_budget:
         return period_budget_study(data,rate_cap_n_s)
     if jitter:
@@ -713,6 +763,7 @@ if __name__=="__main__":
     import argparse
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--command-window",action="store_true",help="Intersect transfer mechanical commands with controller timing")
     mode.add_argument("--period-budget",action="store_true",help="Find the longest guaranteed controller period under a ramp cap")
     mode.add_argument("--jitter",action="store_true",help="Screen bounded sampling jitter and a skipped readiness update")
     mode.add_argument("--phase",action="store_true",help="Select ramp settings robust to an arbitrary first readiness tick")

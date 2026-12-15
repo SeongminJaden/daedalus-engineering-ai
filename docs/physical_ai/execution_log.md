@@ -13746,3 +13746,24 @@ clearance before using the longer path. The public guide was checked
 on 2026-12-15. Sign-in still blocks verification of the last confirmed
 13 pending reports and 43 credits. No upload or new report. Check
 organizer replies before any service retest.
+
+### Mechanical and timing limits on grip commands
+
+The 15 N grid with ±10 N force tracking allows 285 and 300 N per jaw
+under the archived mechanical constraints. With ±50 µs timestamp
+errors and one missed update, the 1008 N/s ramp admits 285 N at
+545 µs and neither command at 546 µs. At a 1 ms period, 1012 N/s
+admits 285 N and 1070 N/s admits both commands. These are modeled
+requirements across four shaft corners. Hardware capability remains
+unverified.
+
+Run `python -m scripts.check_transfer_holding --command-window` for
+[the command checks and limiting corners](offset-grip-transfer-command-window.json).
+
+WEB job 400 [swept head clearance](pai-2-compression.md#clearance-between-inspection-stops)
+found two stop-only false passes on all four routes. Test a height
+adjustment and optical working distance before reusing the routes.
+This is offline evidence for an existing mesh discrepancy. The public
+guide was checked on 2026-12-15. Sign-in still blocks verification
+of the last confirmed 13 pending reports and 43 credits. No upload
+or new report. Check replies before any service retest.

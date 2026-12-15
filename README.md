@@ -421,6 +421,8 @@ for alignment, straight length before bending and installation displacement.
 and compare joint reactions across mounting tolerances.
 [Compare tool and world force directions](docs/physical_ai/execution_log.md#force-direction-at-a-moving-clamp)
 at the same tool-fixed application point.
+[Check the gripper command window](docs/physical_ai/execution_log.md#mechanical-and-timing-limits-on-grip-commands)
+against both load and sampling constraints.
 [Select a controller period](docs/physical_ai/execution_log.md#controller-period-at-a-fixed-force-ramp-cap)
 from a force ramp cap and the maximum number of missed updates.
 [Budget for a missed readiness update](docs/physical_ai/execution_log.md#bounded-controller-jitter-and-a-missed-update)
@@ -948,6 +950,7 @@ Each row describes a task check on a synthetic source asset and its downloaded G
 | [AprilTag · 398](docs/physical_ai/fiducial-web-398.json) | All four readable reference views retained ID 17. Corner RMS displacement ranged from 1.50 to 2.29 pixels. Two additional views were readable only after optimization. |
 | [Mirrored gripper jaws · 409](docs/physical_ai/mirrored-jaws-web-409.json) | An instanced right jaw reflected across X retained its handed tip after optimization. The 44 mm stem and 30 mm tip gaps survived in a two-mesh return. Removing the reflection locally opened the tip to 37 mm. [Matched controls](docs/physical_ai/mirrored-jaws-001.json). The returned tips retained the same [120 mm² of opposed, inward-facing area](docs/physical_ai/mirrored-jaws-web-409-pads.json). A 32 mm gauge reached the 30 mm shoulder on both triangle meshes; using [one convex hull per jaw](docs/physical_ai/mirrored-jaws-web-409-entry.json) predicted contact 4.286 mm earlier. A [two-box-per-jaw MuJoCo fixture](docs/physical_ai/mirrored-jaws-web-409.xml) restored the 30 mm contact transition. A 29 mm gauge [cleared at ±0.4 mm lateral offset and contacted at ±0.6 mm](docs/physical_ai/execution_log.md#web-job-409--lateral-positioning-tolerance-during-jaw-entry) on both meshes. |
 | [Hinged fixture cover · 411](docs/physical_ai/pai-2-compression.md#web-job-411--hinge-replay) | The optimizer folded the cover into its named hinge. A 90° rotation about that node reproduced the reference tip within 0.000002 mm. The cover lost its independent node name. |
+| [Swept head clearance · 400](docs/physical_ai/pai-2-compression.md#clearance-between-inspection-stops) | Two exported bushings clear the example head at every stop but interfere during travel. All 13 selected source bushings clear the sweep. |
 | [Sensor rotation and settling · 400](docs/physical_ai/pai-2-compression.md#overlapping-field-motion-and-sensor-roll) | At 85 ms per exposure and 90°/s roll speed, serial motion favors 16 visits. Concurrent motion favors 17. |
 | [Closed field routes · 400](docs/physical_ai/pai-2-compression.md#travel-between-inspection-directions) | At 100 mm/s and 1000 mm/s², the 17-visit route wins below 71.327 ms per exposure. Longer exposures favor 16 visits. |
 | [Repositioning limits · 400](docs/physical_ai/pai-2-compression.md#limiting-field-moves-within-an-inspection-direction) | Two within-direction moves preserve 16 visits. Limiting the schedule to one move requires 17 visits. |

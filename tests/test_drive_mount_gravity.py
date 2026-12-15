@@ -2906,3 +2906,24 @@ def test_period_budget_limit_next_period_and_insufficient_rate():
     assert small["modeled_rate_n_s"] == 1004
     assert [r["maximum_period_us"] for r in small["cases"]] == [53,None,None]
     assert all(r["maximum_period_us"] is None for r in period_budget_study(data,0)["cases"])
+
+
+def test_transfer_command_window_mechanical_and_sampling_intersection():
+    import json
+    from fractions import Fraction
+    from pathlib import Path
+    from scripts.check_transfer_holding import command_window_study
+
+    data = Path(__file__).resolve().parents[1]/"docs/physical_ai"
+    result = command_window_study(data)
+    assert result == json.loads((data/"offset-grip-transfer-command-window.json").read_text())
+    lo = result["lower_mechanical_witness"]["bound_n"]+result["tracking_tolerance_n"]
+    hi = result["upper_mechanical_witness"]["bound_n"]-result["tracking_tolerance_n"]
+    assert 270 < lo <= 285 < 300 <= hi < 315
+    assert [c["feasible_commands_n"] for c in result["cases"]] == [[285],[],[285],[285,300]]
+    for case in result["cases"]:
+        gap = Fraction((1+case["maximum_skips"])*case["period_us"]+2*case["jitter_us"],10**6)
+        for row in case["commands_checked"]:
+            assert len(row["corners"]) == 4
+            for corner in row["corners"]:
+                assert corner["passes"] == (Fraction(corner["ready_s"])+gap <= Fraction("1.3539"))
