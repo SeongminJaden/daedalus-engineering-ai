@@ -1276,19 +1276,31 @@ def _sample_tether_path(arm,cases,tethers,spec):
     if (not isinstance(path,list) or len(path)<2 or any(not isinstance(p,str) or p not in cases for p in path)
             or type(n) is not int or not 1<=n<=1000 or (len(path)-1)*n>10000):
         raise ValueError("Use known waypoints, 1 to 1000 intervals per segment and up to 10001 samples")
-    peaks = {}
+    peaks,holding_peaks = {},{}
+    joints = [j.name for j in arm.actuated_joints()]
     for index,(start,end) in enumerate(zip(path,path[1:])):
         a,b = (np.asarray(cases[label]["joint_angles_rad"]) for label in (start,end))
         for i in range(1 if index else 0,n+1):
             t = i/n
             q = a if i==0 else b if i==n else (1-t)*a+t*b
-            tool = forward_kinematics(arm,q).tool
+            fk = forward_kinematics(arm,q)
+            axes = np.asarray([fk.joint_axes[j] for j in joints])
+            origins = np.asarray([fk.joint_origins[j] for j in joints])
+            moments = {}
             for item in tethers:
-                point,_,length,_,extension,tension = _tether_geometry(tool,item)
+                point,delta,length,_,extension,tension = _tether_geometry(fk.tool,item)
                 name = item["name"]
+                applied = (delta/length)*tension if length else np.zeros(3)
+                moments[name] = -np.einsum("ij,ij->i",axes,np.cross(point-origins,applied))
                 if name not in peaks or length>peaks[name]["length_m"]:
                     peaks[name] = dict(segment_index=index,start=start,end=end,fraction=t,joint_angles_rad=q.tolist(),
                                        point_world_m=point.tolist(),length_m=length,tension_n=tension,extension_m=extension)
+            for axis,joint in enumerate(joints):
+                signed = math.fsum(float(v[axis]) for v in moments.values())
+                if joint not in holding_peaks or abs(signed)>holding_peaks[joint]["absolute_holding_nm"]:
+                    holding_peaks[joint] = dict(signed_holding_nm=signed,absolute_holding_nm=abs(signed),
+                            segment_index=index,start=start,end=end,fraction=t,joint_angles_rad=q.tolist(),
+                            contributions_nm={name:float(v[axis]) for name,v in moments.items()})
     verdicts = []
     for item in tethers:
         row = peaks[item["name"]]
@@ -1301,7 +1313,7 @@ def _sample_tether_path(arm,cases,tethers,spec):
         row["passes"] = all(v["passes"] for v in limits.values()) if limits else None
         if limits:
             verdicts.append(row["passes"])
-    return dict(inputs=spec,samples_evaluated=1+(len(path)-1)*n,tethers=peaks,all_limits_pass=all(verdicts) if verdicts else None)
+    return dict(inputs=spec,samples_evaluated=1+(len(path)-1)*n,tethers=peaks,peak_holding_by_joint=holding_peaks,all_limits_pass=all(verdicts) if verdicts else None)
 
 
 def _holding_assessment(arm,rows,cases,load,size_payload,com_axis,direction,box,tolerance):

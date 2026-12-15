@@ -12386,3 +12386,33 @@ restored every sampled inspection stop on both workcells. A revised
 service export remains to be checked when available. The guide and
 queue were reviewed. All 13 reports remained New without replies.
 No new job or report. Balance 43 credits.
+
+### Joint moments during a transfer
+
+2026-12-15. The [path calculation](../../core/assembly/README.md#sum-signed-tether-moments-along-the-sampled-path)
+sums signed spring moments at each configuration before selecting the
+greatest magnitude per joint. We ran each of the eight installation
+corners separately for each lead. The table shows the 350 mm lead on
+the folded-to-tilted transfer. Each row can select a different corner.
+
+| Axis | Endpoint peak (mN·m) | 201-site peak (mN·m) | Segment fraction |
+| --- | ---: | ---: | ---: |
+| Base yaw | −14.554 | −17.402 | 0.250 |
+| Shoulder | +8.535 | +11.945 | 0.440 |
+| Elbow | +13.726 | +15.352 | 0.195 |
+| Wrist pitch | +4.718 | +9.594 | 0.525 |
+
+Tension peaked at fraction 0.36. The moment arm varies along the
+path, so the wrist pitch peak came later. The 500 mm original route
+gave the same six peaks with five and 801 sites. These contributions
+exclude arm weight, workpiece gravity, acceleration and other loads.
+Full actuator sizing along the path remains open.
+
+Run `python -m scripts.check_tether_travel --moments` for the
+[per-axis results](offset-grip-travel-moments.json).
+
+WEB jobs 413 and 400 [pivot alignment](pai-2-compression.md#first-failed-inspection-after-pivot-displacement)
+changed the inspection verdict at seven of 101 synthetic offsets.
+Keep +2 mm as a comparison for a revised export. The WEB guide and
+queue were checked. All 13 issues remained New without replies.
+No new upload or report. Balance 43 credits.

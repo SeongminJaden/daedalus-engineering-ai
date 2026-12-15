@@ -1549,3 +1549,28 @@ def test_sampled_tether_path_catches_interior_peak_and_leaves_payload_study_unch
     for n,names in [(0,["left","right"]),(2,["left","missing"]),(1001,["left","right"]),(True,["left","right"])]:
         with pytest.raises(ValueError):
             run(n,names)
+
+
+def test_path_peak_tether_torque_matches_signed_same_sample_static_replays():
+    rows,masses,names=study_inputs()
+    for row in rows:
+        row.update(ratio=10.,blocked_output_transfer_factor=.5,motor_torque_rating_nm=40.,
+                   output_torque_rating_nm=150.,motor_continuous_torque_nm=20.)
+    qs=[[0,i*.15,-i*.1,0,0,0] for i in range(5)]
+    poses={str(i):q for i,q in enumerate(qs)}
+    base=dict(point_m=[.03,0,0],rest_length_m=0,stiffness_n_m=10.)
+    tethers=[dict(base,name="upper",anchor_world_m=[.63,.65,0]),dict(base,name="lower",anchor_world_m=[.63,-.35,0])]
+    load=dict(tool_mass_kg=0.,tool_com_m=[0]*3,payload_kg=0.,payload_com_m=[0]*3,spring_tethers=tethers,
+              spring_tether_path=dict(waypoints=["0","4"],intervals_per_segment=4))
+    out=drive_mount_gravity(rows,masses,poses,static_loads=load)["static_holding"]
+    shoulder=out["poses"]["0"]["spring_tethers"]
+    assert shoulder["upper"]["holding_nm"][names[1]]*shoulder["lower"]["holding_nm"][names[1]]<0
+    for joint in names:
+        rows_at_sites=[out["poses"][str(i)]["joints"][joint]["components_nm"]["tethers_nm"] for i in range(5)]
+        peak=out["spring_tether_path"]["peak_holding_by_joint"][joint]
+        site=round(4*peak["fraction"])
+        assert peak["absolute_holding_nm"]==pytest.approx(max(map(abs,rows_at_sites)),abs=1e-12)
+        assert peak["signed_holding_nm"]==pytest.approx(rows_at_sites[site],abs=1e-12)
+        assert math.fsum(peak["contributions_nm"].values())==peak["signed_holding_nm"]
+    independent=sum(max(abs(out["poses"][str(i)]["spring_tethers"][t["name"]]["holding_nm"][names[1]]) for i in range(5)) for t in tethers)
+    assert independent>out["spring_tether_path"]["peak_holding_by_joint"][names[1]]["absolute_holding_nm"]

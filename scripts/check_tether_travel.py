@@ -6,7 +6,7 @@ from pathlib import Path
 from projects.manipulator.drive_mount_gravity import drive_mount_gravity, read_bom
 
 
-def study(data):
+def study(data, *, moments=False):
     def read(key):
         return json.loads((data/f"offset-grip-{key}.json").read_text())
 
@@ -20,15 +20,27 @@ def study(data):
         (["folded","tilted"], [.20,0,-.20], .32),
         (["folded","tilted"], [.20,0,-.20], .35),
     ]:
-        for intervals in (1, 20, 100, 200):
+        for intervals in ((1, 200) if moments else (1, 20, 100, 200)):
             # Each tether is one alternative installation of the same clamp.
-            # Only geometric path results are used, never the combined forces.
+            # Evaluate one installation at a time when comparing moments.
             leads = [dict(name=str(i), point_m=[.11+x,-.063335+y,z], anchor_world_m=anchor,
                           rest_length_m=rest, stiffness_n_m=.5, max_extension_m=.15, max_tension_n=.08)
                      for i,(x,y,z) in enumerate(shifts)]
             spec = dict(waypoints=route, intervals_per_segment=intervals)
-            load = dict(read("static-loads"),spring_tethers=leads,spring_tether_path=spec)
-            result = drive_mount_gravity(bom,masses,poses,static_loads=load)["static_holding"]["spring_tether_path"]
+            def evaluate(items):
+                load = dict(read("static-loads"),spring_tethers=items,spring_tether_path=spec)
+                return drive_mount_gravity(bom,masses,poses,static_loads=load)["static_holding"]["spring_tether_path"]
+            if moments:
+                runs = [evaluate([lead]) for lead in leads]
+                worst = {}
+                for joint in runs[0]["peak_holding_by_joint"]:
+                    peaks = [r["peak_holding_by_joint"][joint] for r in runs]
+                    i = max(range(len(peaks)),key=lambda k:peaks[k]["absolute_holding_nm"])
+                    worst[joint] = dict(shift_m=shifts[i],**peaks[i])
+                rows.append(dict(**spec,anchor_world_m=anchor,rest_length_m=rest,
+                                 samples=runs[0]["samples_evaluated"],joint_peaks=worst))
+                continue
+            result = evaluate(leads)
             peaks = result["tethers"]
             key = max(peaks,key=lambda k:peaks[k]["length_m"])
             rows.append(dict(**spec,anchor_world_m=anchor,rest_length_m=rest,
@@ -38,4 +50,7 @@ def study(data):
 
 
 if __name__=="__main__":
-    print(json.dumps(study(Path("docs/physical_ai")),indent=2,allow_nan=False))
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--moments",action="store_true",help="Compare joint loads for eight separate installations")
+    print(json.dumps(study(Path("docs/physical_ai"),**vars(parser.parse_args())),indent=2,allow_nan=False))

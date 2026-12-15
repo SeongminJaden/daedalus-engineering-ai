@@ -4883,6 +4883,33 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### First failed inspection after pivot displacement
+
+We stepped the locally repaired pivot from −5 to +5 mm along X at
+0.1 mm spacing. An installation passed only if all nine rays reached
+the intended bushing within 0.5 mm of 787 mm at each of 361 angles.
+Reading outward from zero gives the following first failures.
+
+| Cell | Last passing offset | First failed offset | First failed angle | Failed stops at that offset |
+| --- | ---: | ---: | ---: | ---: |
+| Source | −3.9 mm | −4.0 mm | 89.25° | 4 |
+| Export | −3.6 mm | −3.7 mm | 88.50° | 4 |
+| Source | +2.2 mm | +2.3 mm | 87.50° | 11 |
+| Export | +1.8 mm | +1.9 mm | 79.25° | 44 |
+
+All four first failures retained nine target hits. The smallest
+height excess was only 0.083 µm. These are ideal ray comparisons
+with no sensor noise. The source alone passed at −3.7, +1.9, +2.0,
++2.1 and +2.2 mm. The export alone passed at −4.0 and −4.1 mm.
+This recovery beyond the first failure rules out a monotonic search
+for the full passing set. At +2 mm the export failed 82 stops, so a
+single end-of-travel check would not quantify the losses.
+
+Run `python -m scripts.check_hinge_scan --alignment` with the archived
+inputs for the [paired scan](hinge-web-413-alignment.json). The six
+overlapping zero and ±5 mm controls reproduced the earlier stop counts.
+The sampled transitions are specific to the synthetic inspection mount.
+
 ### Restoring the inspection pivot from a retained design frame
 
 For job 413 the original CAD frame gives an explicit correction. Place a

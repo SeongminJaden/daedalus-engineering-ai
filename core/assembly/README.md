@@ -9010,3 +9010,17 @@ named-pose verdict. A run with one interval per segment checks only the
 waypoints. Finer grids can expose an interior overload. A passing sample
 set provides no bound between sampled configurations. The path check sizes
 neither actuator torque nor payload between the original named poses.
+
+#### Sum signed tether moments along the sampled path
+
+Read `spring_tether_path.peak_holding_by_joint` in the preceding path
+report. At each joint configuration the solver projects every tether's
+moment about each joint axis, sums the signed holding reactions and then
+compares magnitudes across samples. Each joint retains its governing
+configuration and the individual signed contributions there. Opposing
+pulls can cancel. Equal absolute peaks retain the first sampled witness.
+
+In the 41-point offset-grip run the return spring's shoulder contribution
+peaks at **+1.955862 N·m** at the tilted endpoint. This field measures the
+sampled tether contribution. Arm weight, other external loads, acceleration
+and actuator ratings need their own checks.

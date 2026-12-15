@@ -103,3 +103,20 @@ def test_restored_hinge_scan_passes_both_cells_but_shifted_datum_loses_readings(
             assert row["all_target"]==row["accepted"]==361
         else:
             assert row["accepted"]<361
+
+
+def test_alignment_scan_keeps_first_failure_even_if_larger_offset_recovers():
+    import json
+    from scripts.check_hinge_scan import alignment_limits
+
+    report = json.loads(REFERENCE.with_name("hinge-web-413-alignment.json").read_text())
+    rows = report["samples"]
+    assert len(rows)==202
+    limits = alignment_limits(rows[::-1])
+    assert limits==report["limits"]
+    assert [r["last_initial_pass_mm"] for r in limits]==[-3.9,2.2,-3.6,1.8]
+    assert all(r["first_failure"]["target_hits"]==9 for r in limits)
+    cells = [{r["offset_mm"] for r in rows if r["cell"]==cell and not r["failed_stops"]}
+             for cell in ("workcell.glb","decoded.glb")]
+    assert cells[0]-cells[1]=={-3.7,1.9,2.,2.1,2.2}
+    assert cells[1]-cells[0]=={-4.,-4.1}

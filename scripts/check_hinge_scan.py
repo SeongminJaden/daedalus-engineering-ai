@@ -31,7 +31,23 @@ def classify(height, owners):
                 wrong_parts=sorted(set(owners[wrong].ravel())-{"bushing-1-4"}))
 
 
-def study(root, recovery=False):
+def alignment_limits(samples):
+    """First failed installation in each direction, ordered by displacement."""
+    rows = []
+    for cell in ("workcell.glb", "decoded.glb"):
+        for sign in (-1,1):
+            runs = sorted((r for r in samples if r["cell"]==cell and sign*r["offset_mm"]>=0),
+                          key=lambda r:abs(r["offset_mm"]))
+            if runs[0]["offset_mm"]!=0 or runs[0]["first_failure_deg"] is not None:
+                raise ValueError("Expected a passing restored pivot")
+            index = next((i for i,r in enumerate(runs) if r["first_failure_deg"] is not None),None)
+            rows.append(dict(cell=cell,direction=sign,
+                             last_initial_pass_mm=runs[index-1 if index else -1]["offset_mm"],
+                             first_failure=runs[index] if index else None))
+    return rows
+
+
+def study(root, recovery=False, alignment=False):
     prior = json.loads(Path("docs/physical_ai/hinge-web-413-workcell.json").read_text())
     def checked(folder, name):
         path = root/folder/name
@@ -42,7 +58,7 @@ def study(root, recovery=False):
     angles = np.deg2rad(np.linspace(0, 90, 361))
     hinges = ["right-hinge.glb", "right-hinge.low.glb"]
     paths = [track(checked("hinge-datum-001", name), angles) for name in hinges]
-    if recovery:
+    if recovery or alignment:
         from tempfile import TemporaryDirectory
         from scripts.restore_hinge_datum import restore
 
@@ -58,13 +74,15 @@ def study(root, recovery=False):
         # Pivot translation d changes the rotated point by (I-R)d.
         displacement = np.column_stack((1-np.cos(angles), -np.sin(angles)))
         errors = (0, -5, 5, -10, 10, -20, 20)
-        hinges = [f"CAD {d:+d} mm" for d in errors]
+        if alignment:
+            errors = [i/10 for i in range(-50,51)]
+        hinges = [f"CAD {d:+} mm" for d in errors]
         paths = [corrected + displacement*d/1000 for d in errors]
     grid = np.array([(x,z) for x in (-1,0,1) for z in (-1,0,1)])*.001
     samples = []
     for cell in ("workcell.glb", "decoded.glb"):
         scene = trimesh.load_scene(checked("complex-workcell-001", cell), process=False)
-        for hinge, centers in zip(hinges, paths):
+        for index,(hinge, centers) in enumerate(zip(hinges, paths)):
             x,z = (centers[:,None,:]+grid).transpose(2,0,1)
             parts = []
             for mesh in scene.dump():
@@ -79,14 +97,27 @@ def study(root, recovery=False):
             row["best_neighbor_error_mm"] = float(error[neighbor].min()) if neighbor.any() else None
             row["closed_error_mm"] = float(error[0])
             hit = (owners=="bushing-1-4").all(axis=1)
+            if alignment:
+                failures = np.flatnonzero(~hit | (error>.5))
+                first = int(failures[0]) if len(failures) else None
+                samples.append(dict(cell=cell,offset_mm=errors[index],failed_stops=len(failures),
+                                    first_failure_deg=first/4 if first is not None else None,
+                                    target_hits=int((owners[first]=="bushing-1-4").sum()) if first is not None else None,
+                                    max_error_mm=float(error[first]) if first is not None else None))
+                continue
             row["first_loss_deg"] = float(np.flatnonzero(~hit)[0]/4) if not hit.all() else None
             row["missed_rays"] = int((~np.isfinite(height)).sum())
             samples.append(dict(cell=cell,hinge=hinge,**row))
+    if alignment:
+        return dict(sha256=prior["sha256"],step_deg=.25,stops=len(angles),offset_step_mm=.1,
+                    limits=alignment_limits(samples),samples=samples)
     return dict(sha256=prior["sha256"],step_deg=.25,stops=len(angles),samples=samples)
 
 
 if __name__=="__main__":
     import argparse
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--recovery",action="store_true",help="Rebase the hinge and perturb its X datum")
-    print(json.dumps(study(Path("artifacts/beta"),parser.parse_args().recovery),indent=2,allow_nan=False))
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--alignment",action="store_true",help="Scan axial pivot errors in 0.1 mm steps")
+    mode.add_argument("--recovery",action="store_true",help="Rebase the hinge and perturb its X datum")
+    print(json.dumps(study(Path("artifacts/beta"),**vars(parser.parse_args())),indent=2,allow_nan=False))

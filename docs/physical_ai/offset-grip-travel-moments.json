@@ -1,0 +1,968 @@
+[
+  {
+    "waypoints": [
+      "extended",
+      "folded",
+      "primary",
+      "tilted",
+      "extended"
+    ],
+    "intervals_per_segment": 1,
+    "anchor_world_m": [
+      0.6,
+      0.2,
+      0.25
+    ],
+    "rest_length_m": 0.5,
+    "samples": 5,
+    "joint_peaks": {
+      "j1_base_yaw": {
+        "shift_m": [
+          0.0005,
+          -0.0005,
+          -0.0005
+        ],
+        "signed_holding_nm": 0.039499064730862204,
+        "absolute_holding_nm": 0.039499064730862204,
+        "segment_index": 2,
+        "start": "primary",
+        "end": "tilted",
+        "fraction": 1.0,
+        "joint_angles_rad": [
+          0.4,
+          -0.4,
+          0.8,
+          0.7,
+          -0.6,
+          0.2
+        ],
+        "contributions_nm": {
+          "4": 0.039499064730862204
+        }
+      },
+      "j2_shoulder": {
+        "shift_m": [
+          0.0005,
+          -0.0005,
+          0.0005
+        ],
+        "signed_holding_nm": -0.005549636082213521,
+        "absolute_holding_nm": 0.005549636082213521,
+        "segment_index": 2,
+        "start": "primary",
+        "end": "tilted",
+        "fraction": 1.0,
+        "joint_angles_rad": [
+          0.4,
+          -0.4,
+          0.8,
+          0.7,
+          -0.6,
+          0.2
+        ],
+        "contributions_nm": {
+          "5": -0.005549636082213521
+        }
+      },
+      "j3_elbow": {
+        "shift_m": [
+          0.0005,
+          -0.0005,
+          0.0005
+        ],
+        "signed_holding_nm": -0.0052876444817423615,
+        "absolute_holding_nm": 0.0052876444817423615,
+        "segment_index": 2,
+        "start": "primary",
+        "end": "tilted",
+        "fraction": 1.0,
+        "joint_angles_rad": [
+          0.4,
+          -0.4,
+          0.8,
+          0.7,
+          -0.6,
+          0.2
+        ],
+        "contributions_nm": {
+          "5": -0.0052876444817423615
+        }
+      },
+      "j4_wrist_roll": {
+        "shift_m": [
+          0.0005,
+          -0.0005,
+          0.0005
+        ],
+        "signed_holding_nm": 0.0074216404300391356,
+        "absolute_holding_nm": 0.0074216404300391356,
+        "segment_index": 2,
+        "start": "primary",
+        "end": "tilted",
+        "fraction": 1.0,
+        "joint_angles_rad": [
+          0.4,
+          -0.4,
+          0.8,
+          0.7,
+          -0.6,
+          0.2
+        ],
+        "contributions_nm": {
+          "5": 0.0074216404300391356
+        }
+      },
+      "j5_wrist_pitch": {
+        "shift_m": [
+          0.0005,
+          -0.0005,
+          -0.0005
+        ],
+        "signed_holding_nm": -0.007498333733580807,
+        "absolute_holding_nm": 0.007498333733580807,
+        "segment_index": 2,
+        "start": "primary",
+        "end": "tilted",
+        "fraction": 1.0,
+        "joint_angles_rad": [
+          0.4,
+          -0.4,
+          0.8,
+          0.7,
+          -0.6,
+          0.2
+        ],
+        "contributions_nm": {
+          "4": -0.007498333733580807
+        }
+      },
+      "j6_tool_roll": {
+        "shift_m": [
+          0.0005,
+          -0.0005,
+          0.0005
+        ],
+        "signed_holding_nm": 0.002017305426770733,
+        "absolute_holding_nm": 0.002017305426770733,
+        "segment_index": 2,
+        "start": "primary",
+        "end": "tilted",
+        "fraction": 1.0,
+        "joint_angles_rad": [
+          0.4,
+          -0.4,
+          0.8,
+          0.7,
+          -0.6,
+          0.2
+        ],
+        "contributions_nm": {
+          "5": 0.002017305426770733
+        }
+      }
+    }
+  },
+  {
+    "waypoints": [
+      "extended",
+      "folded",
+      "primary",
+      "tilted",
+      "extended"
+    ],
+    "intervals_per_segment": 200,
+    "anchor_world_m": [
+      0.6,
+      0.2,
+      0.25
+    ],
+    "rest_length_m": 0.5,
+    "samples": 801,
+    "joint_peaks": {
+      "j1_base_yaw": {
+        "shift_m": [
+          0.0005,
+          -0.0005,
+          -0.0005
+        ],
+        "signed_holding_nm": 0.039499064730862204,
+        "absolute_holding_nm": 0.039499064730862204,
+        "segment_index": 2,
+        "start": "primary",
+        "end": "tilted",
+        "fraction": 1.0,
+        "joint_angles_rad": [
+          0.4,
+          -0.4,
+          0.8,
+          0.7,
+          -0.6,
+          0.2
+        ],
+        "contributions_nm": {
+          "4": 0.039499064730862204
+        }
+      },
+      "j2_shoulder": {
+        "shift_m": [
+          0.0005,
+          -0.0005,
+          0.0005
+        ],
+        "signed_holding_nm": -0.005549636082213521,
+        "absolute_holding_nm": 0.005549636082213521,
+        "segment_index": 2,
+        "start": "primary",
+        "end": "tilted",
+        "fraction": 1.0,
+        "joint_angles_rad": [
+          0.4,
+          -0.4,
+          0.8,
+          0.7,
+          -0.6,
+          0.2
+        ],
+        "contributions_nm": {
+          "5": -0.005549636082213521
+        }
+      },
+      "j3_elbow": {
+        "shift_m": [
+          0.0005,
+          -0.0005,
+          0.0005
+        ],
+        "signed_holding_nm": -0.0052876444817423615,
+        "absolute_holding_nm": 0.0052876444817423615,
+        "segment_index": 2,
+        "start": "primary",
+        "end": "tilted",
+        "fraction": 1.0,
+        "joint_angles_rad": [
+          0.4,
+          -0.4,
+          0.8,
+          0.7,
+          -0.6,
+          0.2
+        ],
+        "contributions_nm": {
+          "5": -0.0052876444817423615
+        }
+      },
+      "j4_wrist_roll": {
+        "shift_m": [
+          0.0005,
+          -0.0005,
+          0.0005
+        ],
+        "signed_holding_nm": 0.0074216404300391356,
+        "absolute_holding_nm": 0.0074216404300391356,
+        "segment_index": 2,
+        "start": "primary",
+        "end": "tilted",
+        "fraction": 1.0,
+        "joint_angles_rad": [
+          0.4,
+          -0.4,
+          0.8,
+          0.7,
+          -0.6,
+          0.2
+        ],
+        "contributions_nm": {
+          "5": 0.0074216404300391356
+        }
+      },
+      "j5_wrist_pitch": {
+        "shift_m": [
+          0.0005,
+          -0.0005,
+          -0.0005
+        ],
+        "signed_holding_nm": -0.007498333733580807,
+        "absolute_holding_nm": 0.007498333733580807,
+        "segment_index": 2,
+        "start": "primary",
+        "end": "tilted",
+        "fraction": 1.0,
+        "joint_angles_rad": [
+          0.4,
+          -0.4,
+          0.8,
+          0.7,
+          -0.6,
+          0.2
+        ],
+        "contributions_nm": {
+          "4": -0.007498333733580807
+        }
+      },
+      "j6_tool_roll": {
+        "shift_m": [
+          0.0005,
+          -0.0005,
+          0.0005
+        ],
+        "signed_holding_nm": 0.002017305426770733,
+        "absolute_holding_nm": 0.002017305426770733,
+        "segment_index": 2,
+        "start": "primary",
+        "end": "tilted",
+        "fraction": 1.0,
+        "joint_angles_rad": [
+          0.4,
+          -0.4,
+          0.8,
+          0.7,
+          -0.6,
+          0.2
+        ],
+        "contributions_nm": {
+          "5": 0.002017305426770733
+        }
+      }
+    }
+  },
+  {
+    "waypoints": [
+      "folded",
+      "tilted"
+    ],
+    "intervals_per_segment": 1,
+    "anchor_world_m": [
+      0.2,
+      0,
+      -0.2
+    ],
+    "rest_length_m": 0.32,
+    "samples": 2,
+    "joint_peaks": {
+      "j1_base_yaw": {
+        "shift_m": [
+          0.0005,
+          0.0005,
+          0.0005
+        ],
+        "signed_holding_nm": -0.018541707544552942,
+        "absolute_holding_nm": 0.018541707544552942,
+        "segment_index": 0,
+        "start": "folded",
+        "end": "tilted",
+        "fraction": 0.0,
+        "joint_angles_rad": [
+          0.0,
+          0.7,
+          -1.4,
+          0.0,
+          0.7,
+          0.0
+        ],
+        "contributions_nm": {
+          "7": -0.018541707544552942
+        }
+      },
+      "j2_shoulder": {
+        "shift_m": [
+          0.0005,
+          0.0005,
+          0.0005
+        ],
+        "signed_holding_nm": 0.010874379057704546,
+        "absolute_holding_nm": 0.010874379057704546,
+        "segment_index": 0,
+        "start": "folded",
+        "end": "tilted",
+        "fraction": 0.0,
+        "joint_angles_rad": [
+          0.0,
+          0.7,
+          -1.4,
+          0.0,
+          0.7,
+          0.0
+        ],
+        "contributions_nm": {
+          "7": 0.010874379057704546
+        }
+      },
+      "j3_elbow": {
+        "shift_m": [
+          0.0005,
+          0.0005,
+          0.0005
+        ],
+        "signed_holding_nm": 0.017487616405993053,
+        "absolute_holding_nm": 0.017487616405993053,
+        "segment_index": 0,
+        "start": "folded",
+        "end": "tilted",
+        "fraction": 0.0,
+        "joint_angles_rad": [
+          0.0,
+          0.7,
+          -1.4,
+          0.0,
+          0.7,
+          0.0
+        ],
+        "contributions_nm": {
+          "7": 0.017487616405993053
+        }
+      },
+      "j4_wrist_roll": {
+        "shift_m": [
+          0.0005,
+          0.0005,
+          -0.0005
+        ],
+        "signed_holding_nm": 0.0038553957724047115,
+        "absolute_holding_nm": 0.0038553957724047115,
+        "segment_index": 0,
+        "start": "folded",
+        "end": "tilted",
+        "fraction": 0.0,
+        "joint_angles_rad": [
+          0.0,
+          0.7,
+          -1.4,
+          0.0,
+          0.7,
+          0.0
+        ],
+        "contributions_nm": {
+          "6": 0.0038553957724047115
+        }
+      },
+      "j5_wrist_pitch": {
+        "shift_m": [
+          0.0005,
+          0.0005,
+          -0.0005
+        ],
+        "signed_holding_nm": 0.006538050003363176,
+        "absolute_holding_nm": 0.006538050003363176,
+        "segment_index": 0,
+        "start": "folded",
+        "end": "tilted",
+        "fraction": 1.0,
+        "joint_angles_rad": [
+          0.4,
+          -0.4,
+          0.8,
+          0.7,
+          -0.6,
+          0.2
+        ],
+        "contributions_nm": {
+          "6": 0.006538050003363176
+        }
+      },
+      "j6_tool_roll": {
+        "shift_m": [
+          0.0005,
+          -0.0005,
+          0.0005
+        ],
+        "signed_holding_nm": -0.0019452655989757675,
+        "absolute_holding_nm": 0.0019452655989757675,
+        "segment_index": 0,
+        "start": "folded",
+        "end": "tilted",
+        "fraction": 0.0,
+        "joint_angles_rad": [
+          0.0,
+          0.7,
+          -1.4,
+          0.0,
+          0.7,
+          0.0
+        ],
+        "contributions_nm": {
+          "5": -0.0019452655989757675
+        }
+      }
+    }
+  },
+  {
+    "waypoints": [
+      "folded",
+      "tilted"
+    ],
+    "intervals_per_segment": 200,
+    "anchor_world_m": [
+      0.2,
+      0,
+      -0.2
+    ],
+    "rest_length_m": 0.32,
+    "samples": 201,
+    "joint_peaks": {
+      "j1_base_yaw": {
+        "shift_m": [
+          0.0005,
+          0.0005,
+          0.0005
+        ],
+        "signed_holding_nm": -0.02111685921146258,
+        "absolute_holding_nm": 0.02111685921146258,
+        "segment_index": 0,
+        "start": "folded",
+        "end": "tilted",
+        "fraction": 0.235,
+        "joint_angles_rad": [
+          0.094,
+          0.4415,
+          -0.883,
+          0.16449999999999998,
+          0.39449999999999996,
+          0.047
+        ],
+        "contributions_nm": {
+          "7": -0.02111685921146258
+        }
+      },
+      "j2_shoulder": {
+        "shift_m": [
+          0.0005,
+          0.0005,
+          -0.0005
+        ],
+        "signed_holding_nm": 0.014469923308014634,
+        "absolute_holding_nm": 0.014469923308014634,
+        "segment_index": 0,
+        "start": "folded",
+        "end": "tilted",
+        "fraction": 0.46,
+        "joint_angles_rad": [
+          0.18400000000000002,
+          0.19399999999999998,
+          -0.38799999999999996,
+          0.322,
+          0.10199999999999998,
+          0.09200000000000001
+        ],
+        "contributions_nm": {
+          "6": 0.014469923308014634
+        }
+      },
+      "j3_elbow": {
+        "shift_m": [
+          0.0005,
+          0.0005,
+          0.0005
+        ],
+        "signed_holding_nm": 0.018748838569371703,
+        "absolute_holding_nm": 0.018748838569371703,
+        "segment_index": 0,
+        "start": "folded",
+        "end": "tilted",
+        "fraction": 0.165,
+        "joint_angles_rad": [
+          0.066,
+          0.5185,
+          -1.037,
+          0.11549999999999999,
+          0.48549999999999993,
+          0.033
+        ],
+        "contributions_nm": {
+          "7": 0.018748838569371703
+        }
+      },
+      "j4_wrist_roll": {
+        "shift_m": [
+          0.0005,
+          0.0005,
+          -0.0005
+        ],
+        "signed_holding_nm": 0.0038553957724047115,
+        "absolute_holding_nm": 0.0038553957724047115,
+        "segment_index": 0,
+        "start": "folded",
+        "end": "tilted",
+        "fraction": 0.0,
+        "joint_angles_rad": [
+          0.0,
+          0.7,
+          -1.4,
+          0.0,
+          0.7,
+          0.0
+        ],
+        "contributions_nm": {
+          "6": 0.0038553957724047115
+        }
+      },
+      "j5_wrist_pitch": {
+        "shift_m": [
+          0.0005,
+          -0.0005,
+          0.0005
+        ],
+        "signed_holding_nm": 0.01171325258047554,
+        "absolute_holding_nm": 0.01171325258047554,
+        "segment_index": 0,
+        "start": "folded",
+        "end": "tilted",
+        "fraction": 0.55,
+        "joint_angles_rad": [
+          0.22000000000000003,
+          0.09499999999999992,
+          -0.18999999999999984,
+          0.385,
+          -0.015000000000000069,
+          0.11000000000000001
+        ],
+        "contributions_nm": {
+          "5": 0.01171325258047554
+        }
+      },
+      "j6_tool_roll": {
+        "shift_m": [
+          0.0005,
+          -0.0005,
+          0.0005
+        ],
+        "signed_holding_nm": -0.0019452655989757675,
+        "absolute_holding_nm": 0.0019452655989757675,
+        "segment_index": 0,
+        "start": "folded",
+        "end": "tilted",
+        "fraction": 0.0,
+        "joint_angles_rad": [
+          0.0,
+          0.7,
+          -1.4,
+          0.0,
+          0.7,
+          0.0
+        ],
+        "contributions_nm": {
+          "5": -0.0019452655989757675
+        }
+      }
+    }
+  },
+  {
+    "waypoints": [
+      "folded",
+      "tilted"
+    ],
+    "intervals_per_segment": 1,
+    "anchor_world_m": [
+      0.2,
+      0,
+      -0.2
+    ],
+    "rest_length_m": 0.35,
+    "samples": 2,
+    "joint_peaks": {
+      "j1_base_yaw": {
+        "shift_m": [
+          0.0005,
+          0.0005,
+          0.0005
+        ],
+        "signed_holding_nm": -0.014553507417788892,
+        "absolute_holding_nm": 0.014553507417788892,
+        "segment_index": 0,
+        "start": "folded",
+        "end": "tilted",
+        "fraction": 0.0,
+        "joint_angles_rad": [
+          0.0,
+          0.7,
+          -1.4,
+          0.0,
+          0.7,
+          0.0
+        ],
+        "contributions_nm": {
+          "7": -0.014553507417788892
+        }
+      },
+      "j2_shoulder": {
+        "shift_m": [
+          0.0005,
+          0.0005,
+          0.0005
+        ],
+        "signed_holding_nm": 0.008535371184119662,
+        "absolute_holding_nm": 0.008535371184119662,
+        "segment_index": 0,
+        "start": "folded",
+        "end": "tilted",
+        "fraction": 0.0,
+        "joint_angles_rad": [
+          0.0,
+          0.7,
+          -1.4,
+          0.0,
+          0.7,
+          0.0
+        ],
+        "contributions_nm": {
+          "7": 0.008535371184119662
+        }
+      },
+      "j3_elbow": {
+        "shift_m": [
+          0.0005,
+          0.0005,
+          0.0005
+        ],
+        "signed_holding_nm": 0.013726144394874448,
+        "absolute_holding_nm": 0.013726144394874448,
+        "segment_index": 0,
+        "start": "folded",
+        "end": "tilted",
+        "fraction": 0.0,
+        "joint_angles_rad": [
+          0.0,
+          0.7,
+          -1.4,
+          0.0,
+          0.7,
+          0.0
+        ],
+        "contributions_nm": {
+          "7": 0.013726144394874448
+        }
+      },
+      "j4_wrist_roll": {
+        "shift_m": [
+          0.0005,
+          0.0005,
+          -0.0005
+        ],
+        "signed_holding_nm": 0.0030235279591320947,
+        "absolute_holding_nm": 0.0030235279591320947,
+        "segment_index": 0,
+        "start": "folded",
+        "end": "tilted",
+        "fraction": 0.0,
+        "joint_angles_rad": [
+          0.0,
+          0.7,
+          -1.4,
+          0.0,
+          0.7,
+          0.0
+        ],
+        "contributions_nm": {
+          "6": 0.0030235279591320947
+        }
+      },
+      "j5_wrist_pitch": {
+        "shift_m": [
+          0.0005,
+          -0.0005,
+          0.0005
+        ],
+        "signed_holding_nm": 0.00471763348083706,
+        "absolute_holding_nm": 0.00471763348083706,
+        "segment_index": 0,
+        "start": "folded",
+        "end": "tilted",
+        "fraction": 0.0,
+        "joint_angles_rad": [
+          0.0,
+          0.7,
+          -1.4,
+          0.0,
+          0.7,
+          0.0
+        ],
+        "contributions_nm": {
+          "5": 0.00471763348083706
+        }
+      },
+      "j6_tool_roll": {
+        "shift_m": [
+          0.0005,
+          -0.0005,
+          0.0005
+        ],
+        "signed_holding_nm": -0.0015265249719961327,
+        "absolute_holding_nm": 0.0015265249719961327,
+        "segment_index": 0,
+        "start": "folded",
+        "end": "tilted",
+        "fraction": 0.0,
+        "joint_angles_rad": [
+          0.0,
+          0.7,
+          -1.4,
+          0.0,
+          0.7,
+          0.0
+        ],
+        "contributions_nm": {
+          "5": -0.0015265249719961327
+        }
+      }
+    }
+  },
+  {
+    "waypoints": [
+      "folded",
+      "tilted"
+    ],
+    "intervals_per_segment": 200,
+    "anchor_world_m": [
+      0.2,
+      0,
+      -0.2
+    ],
+    "rest_length_m": 0.35,
+    "samples": 201,
+    "joint_peaks": {
+      "j1_base_yaw": {
+        "shift_m": [
+          0.0005,
+          0.0005,
+          0.0005
+        ],
+        "signed_holding_nm": -0.017401887417124978,
+        "absolute_holding_nm": 0.017401887417124978,
+        "segment_index": 0,
+        "start": "folded",
+        "end": "tilted",
+        "fraction": 0.25,
+        "joint_angles_rad": [
+          0.1,
+          0.42499999999999993,
+          -0.8499999999999999,
+          0.175,
+          0.3749999999999999,
+          0.05
+        ],
+        "contributions_nm": {
+          "7": -0.017401887417124978
+        }
+      },
+      "j2_shoulder": {
+        "shift_m": [
+          0.0005,
+          0.0005,
+          -0.0005
+        ],
+        "signed_holding_nm": 0.011944610228618032,
+        "absolute_holding_nm": 0.011944610228618032,
+        "segment_index": 0,
+        "start": "folded",
+        "end": "tilted",
+        "fraction": 0.44,
+        "joint_angles_rad": [
+          0.17600000000000002,
+          0.216,
+          -0.432,
+          0.308,
+          0.128,
+          0.08800000000000001
+        ],
+        "contributions_nm": {
+          "6": 0.011944610228618032
+        }
+      },
+      "j3_elbow": {
+        "shift_m": [
+          0.0005,
+          0.0005,
+          0.0005
+        ],
+        "signed_holding_nm": 0.015352445764044459,
+        "absolute_holding_nm": 0.015352445764044459,
+        "segment_index": 0,
+        "start": "folded",
+        "end": "tilted",
+        "fraction": 0.195,
+        "joint_angles_rad": [
+          0.07800000000000001,
+          0.4854999999999999,
+          -0.9709999999999998,
+          0.13649999999999998,
+          0.4464999999999999,
+          0.03900000000000001
+        ],
+        "contributions_nm": {
+          "7": 0.015352445764044459
+        }
+      },
+      "j4_wrist_roll": {
+        "shift_m": [
+          0.0005,
+          0.0005,
+          -0.0005
+        ],
+        "signed_holding_nm": 0.0030235279591320947,
+        "absolute_holding_nm": 0.0030235279591320947,
+        "segment_index": 0,
+        "start": "folded",
+        "end": "tilted",
+        "fraction": 0.0,
+        "joint_angles_rad": [
+          0.0,
+          0.7,
+          -1.4,
+          0.0,
+          0.7,
+          0.0
+        ],
+        "contributions_nm": {
+          "6": 0.0030235279591320947
+        }
+      },
+      "j5_wrist_pitch": {
+        "shift_m": [
+          0.0005,
+          -0.0005,
+          0.0005
+        ],
+        "signed_holding_nm": 0.009594120613462594,
+        "absolute_holding_nm": 0.009594120613462594,
+        "segment_index": 0,
+        "start": "folded",
+        "end": "tilted",
+        "fraction": 0.525,
+        "joint_angles_rad": [
+          0.21000000000000002,
+          0.12249999999999994,
+          -0.24499999999999988,
+          0.3675,
+          0.01749999999999996,
+          0.10500000000000001
+        ],
+        "contributions_nm": {
+          "5": 0.009594120613462594
+        }
+      },
+      "j6_tool_roll": {
+        "shift_m": [
+          0.0005,
+          -0.0005,
+          0.0005
+        ],
+        "signed_holding_nm": -0.0015309484082552188,
+        "absolute_holding_nm": 0.0015309484082552188,
+        "segment_index": 0,
+        "start": "folded",
+        "end": "tilted",
+        "fraction": 0.025,
+        "joint_angles_rad": [
+          0.010000000000000002,
+          0.6725,
+          -1.345,
+          0.017499999999999998,
+          0.6675,
+          0.005000000000000001
+        ],
+        "contributions_nm": {
+          "5": -0.0015309484082552188
+        }
+      }
+    }
+  }
+]
