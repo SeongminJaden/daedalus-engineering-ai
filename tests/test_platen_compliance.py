@@ -1964,3 +1964,22 @@ def test_turn_schedule_wraps_independent_angle_errors():
     shares[[-2,-1,0,1,2]] = .51
     trial = schedules(shares,.05)[0]
     assert trial["misses"]==5 and trial["possible_misses"]==9
+
+
+def test_confirmation_under_angle_and_gain_errors_wraps_over_turn():
+    from scripts.check_platen_turn import confirmation_counts
+
+    # Two consecutive protected observations across the zero-angle boundary.
+    loads = np.tile([.3,.3,.4],(7200,1))
+    for center in (-10,0):
+        loads[np.arange(center-2,center+3)] = [.25,.248,.502]
+    rows = confirmation_counts(loads,.05)
+    assert rows[0]["counts"][0]["misses"]==[9,9,10]
+    assert rows[1]["counts"][0]["misses"]==[10,10,10]
+    # A single common gain triple realizes the adverse normalized share.
+    for row in rows:
+        e = row["gain_error"]
+        readings = loads*[1+e,1+e,1-e]
+        shares = readings[:,2]/readings.sum(axis=1)
+        assert row["protected_ticks"]==sum(all(shares[(i+j)%len(loads)]>.5 for j in range(-2,3))
+                                            for i in range(len(loads)))

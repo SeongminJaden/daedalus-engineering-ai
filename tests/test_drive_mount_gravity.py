@@ -1384,3 +1384,51 @@ def test_endpoint_without_straight_after_full_trim_and_sharp_reversal():
     assert full["angle_passes"] and not full["passes"] and full["straight_lead_m"]==0
     reverse=record([[0,0,0],[.01,0,0],[.005,0,0]],[0])
     assert reverse["passes"] and reverse["straight_lead_m"]==.01
+
+
+def test_tool_point_force_matches_virtual_work_at_two_poses_and_updates_static_capacity():
+    import numpy as np
+    from core.assembly import forward_kinematics,transform_point
+    from projects.manipulator.drive_mount_gravity import _arm_and_parts
+    rows,masses,names=study_inputs()
+    for row in rows:
+        row.update(ratio=10.,blocked_output_transfer_factor=.5,motor_torque_rating_nm=40.,
+                   output_torque_rating_nm=150.,motor_continuous_torque_nm=20.)
+    arm,_,_=_arm_and_parts(rows,None)
+    poses={"home":[0]*6,"bent":[.25,.4,-.5,.6,.3,.25]}
+    base=dict(tool_mass_kg=.1,tool_com_m=[.01,0,0],payload_kg=2.,payload_com_m=[.04,.03,-.02])
+    item=dict(name="pull",point_m=[.08,.03,.02],force_n=[1,-2,3])
+    def run(items,payload=2.):
+        return drive_mount_gravity(rows,masses,poses,static_loads=dict(base,payload_kg=payload,external_point_forces=items),
+                                   size_static_payload=True)["static_holding"]
+    out=run([item]); bare=run([])
+    for label,q in poses.items():
+        tool=forward_kinematics(arm,q).tool
+        force=tool[:3,:3]@item["force_n"]
+        assert out["poses"][label]["external_forces_world"]["pull"]["force_n"]==pytest.approx(force)
+        for i,axis in enumerate(names):
+            plus,minus=np.array(q,dtype=float),np.array(q,dtype=float)
+            plus[i]+=1e-6; minus[i]-=1e-6
+            p=transform_point(forward_kinematics(arm,plus).tool,item["point_m"])
+            m=transform_point(forward_kinematics(arm,minus).tool,item["point_m"])
+            # Applied world force is held constant in this virtual displacement.
+            expected=-np.dot(force,p-m)/2e-6
+            row=out["poses"][label]["joints"][axis]
+            assert row["components_nm"]["external_forces_nm"]==pytest.approx(expected,abs=1e-8)
+            assert row["signed_holding_nm"]-bare["poses"][label]["joints"][axis]["signed_holding_nm"]==pytest.approx(expected,abs=1e-8)
+    maximum=out["payload_capacity"]["peak"]["maximum_payload_kg"]
+    assert maximum!=pytest.approx(bare["payload_capacity"]["peak"]["maximum_payload_kg"])
+    assert run([item],maximum-.00001)["all_peak_checks_pass"]
+    assert not run([item],maximum+.00001)["all_peak_checks_pass"]
+    balanced=run([item,dict(item,name="reverse",force_n=[-1,2,-3])])
+    assert balanced["payload_capacity"]["peak"]["maximum_payload_kg"]==bare["payload_capacity"]["peak"]["maximum_payload_kg"]
+
+
+def test_external_point_force_input_validation_and_zero():
+    from projects.manipulator.drive_mount_gravity import _external_forces
+    item=dict(name="pull",point_m=[.01,0,0],force_n=[0,0,0])
+    assert _external_forces([item])==[item] and _external_forces([])==[]
+    for invalid in (None,[item,item],[dict(item,point_m=[0,0])],[dict(item,force_n=[True,0,0])],
+                    [dict(item,force_n=[0,0,float("nan")])],[dict(item,name=" ")],[dict(item,frame="world")]):
+        with pytest.raises(ValueError):
+            _external_forces(invalid)

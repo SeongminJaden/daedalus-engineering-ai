@@ -24,7 +24,31 @@ def schedules(right,step):
     return rows
 
 
-def study(data,*,schedule=False):
+def confirmation_counts(loads,step):
+    """Missed majority alarms for one to three consecutive readings, including wrap."""
+    right = loads[:,2]
+    others = loads[:,:2].sum(axis=1)
+    rows = []
+    for error in (0.,.005,.01):
+        # A common adverse calibration is attainable throughout the whole turn.
+        high = right*(1-error)>others*(1+error)
+        protected = np.logical_and.reduce([np.roll(high,i) for i in range(-2,3)])
+        counts = []
+        for pitch in (.5,1,1.5,2,2.5,3):
+            stride = round(pitch/step)
+            hit = protected.reshape(-1,stride)
+            run = hit.copy()
+            misses = []
+            for lag in range(3):
+                run &= np.roll(hit,lag,axis=0)
+                misses.append(int((~run.any(axis=0)).sum()))
+            counts.append(dict(pitch_deg=pitch,starts=stride,misses=misses))
+        rows.append(dict(gain_error=error,protected_ticks=int(protected.sum()),counts=counts))
+    return rows
+
+
+def study(data,*,schedule=False,confirmation=False):
+    schedule = schedule or confirmation
     def read(key):
         return json.loads((data/f"workcell-web-400-{key}.json").read_text())
 
@@ -79,6 +103,9 @@ def study(data,*,schedule=False):
                               right_share=[forces(lo)[2],forces(hi)[2]]))
         report[label] = dict(adjacent_gap_lower_mm=floor-max(tops),majority_count=int((right>.5).sum()),
                              peak_deg=angles[peak]%360,peak_loads=loads[peak].tolist(),transitions=edges)
+        if confirmation:
+            report[label]["confirmation"] = confirmation_counts(loads,step)
+            report[label]["maximum_favorable_share"] = (right*1.01/(right*1.01+.99*loads[:,:2].sum(axis=1))).max()
     if schedule:
         report["readback_error_deg"] = 2*step
         report["web"]["schedules"] = schedules(right,step)
@@ -89,4 +116,5 @@ if __name__=="__main__":
     import argparse
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--schedule",action="store_true",help="Check inspection pitches on a 0.05 degree grid")
+    parser.add_argument("--confirmation",action="store_true",help="Require consecutive hits under gain and angular errors")
     print(json.dumps(study(Path("docs/physical_ai"),**vars(parser.parse_args())),indent=2,allow_nan=False))

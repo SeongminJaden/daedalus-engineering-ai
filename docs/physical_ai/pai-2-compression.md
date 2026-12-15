@@ -3537,6 +3537,35 @@ It supplies no guarantee for moving hardware or other platen shifts.
 Run `python -m scripts.check_platen_turn --schedule` for the
 [sampled peaks, brackets and schedules](workcell-web-400-platen-schedule-13.json).
 
+#### Confirming a majority with consecutive readings
+
+How does requiring a second or third observation change the inspection
+pitch? On the same +9 mm turn, reduce right-channel gain by e and raise
+both other gains by e. This fixed calibration minimizes the right share
+at every angle. A reading is protected if the right channel still
+exceeds the sum of the others at all five allowed angle ticks. We
+count successive protected observations cyclically across the turn.
+
+| Pitch | Starts | Possible misses with one reading | Two consecutive | Three consecutive |
+| --- | ---: | ---: | ---: | ---: |
+| 0.5° | 10 | 0 | 0 | 0 |
+| 1° | 20 | 0 | 10 | 20 |
+| 1.5° | 30 | 0 | 30 | 30 |
+| 2° | 40 | 10 | 40 | 40 |
+
+The table uses ±1% independent channel gain and ±0.10° independent
+angular error. The protected set shrank from 47 ticks at unit gain
+to 39 at ±0.5% and 30 at ±1%. At 2° spacing even unit gain permits
+33 of 40 starts to miss a two-reading confirmation. At 0.5° spacing
+three observations survived all sampled starts at every tested gain
+bound. The most favorable ±1% calibration on the source shape reached
+only 46.05% on this grid.
+
+Run `python -m scripts.check_platen_turn --confirmation` for the
+[confirmation counts](workcell-web-400-platen-confirmation-13.json).
+The model treats independent angular errors as possible at each
+observation. It excludes sensor latency and dynamic response.
+
 #### Which roller profiles reproduce the high central load?
 
 We evaluated all eight combinations of source and WEB roller profiles

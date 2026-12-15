@@ -12231,3 +12231,36 @@ WEB job 400 [angular inspection](pai-2-compression.md#angular-inspection-schedul
 found no misses at the 2° pitch on the tested grid. Guide and queue
 checked. All 13 reports remained New without replies. No uploads or
 submissions. Balance remained 43 credits.
+
+### External pull at the harness clamp
+
+Take the route with the highest installed reserve for each connector
+direction. An external tether applies a signed tool-Z force to a rigid
+clamp at X = 110 mm on the middle run. The clamp moves with the harness
+through the eight ±0.5 mm installation corners. Cable weight is included
+once. The tether force is a prescribed load independent of that weight.
+The workpiece remains 20.61 kg with ±0.4 mm placement uncertainty.
+
+| Offset | Reserve at −0.5 N | No pull | Reserve at +0.5 N |
+| --- | ---: | ---: | ---: |
+| −63.335 mm | +88.00 g | +208.89 g | +245.60 g |
+| +55 mm | +116.06 g | +9.29 g | −97.48 g |
+
+At −63.335 mm the tilted wrist roll reaches its continuous torque proxy
+between −0.859 and −0.860 N. At +0.5 N the extended elbow governs.
+On the +55 mm route the wrist limit falls between +0.043 and +0.044 N.
+Both routes exceed the static proxy for one direction of a 1 N load.
+The large difference in sensitivity makes the direction of an external
+pull relevant to routing. These forces are hypothetical. Measure the
+tether load vector and account for clamp mass before hardware selection.
+
+Run `python -m scripts.check_harness_pull` for the [18 signed load cases](offset-grip-harness-pull.json).
+The [point force interface](../../core/assembly/README.md#apply-a-connector-pull-to-the-tool)
+reports each holding reaction. All 18 wrist contributions agree with
+the negative product of the shifted Y coordinate and applied Z force.
+A separate finite-difference virtual-work test checks all six axes.
+
+WEB job 400 [consecutive readings](pai-2-compression.md#confirming-a-majority-with-consecutive-readings)
+showed why a single-reading schedule can miss a repeated observation.
+The WEB guide and 13 New reports were checked. No replies, uploads
+or submissions. Balance remained 43 credits.

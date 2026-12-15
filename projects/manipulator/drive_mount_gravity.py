@@ -1212,6 +1212,25 @@ def _cable_clearance(routes,spec):
     return result
 
 
+def _external_forces(items):
+    if not isinstance(items,list):
+        raise ValueError("External point forces must be a list")
+    names = set()
+    for item in items:
+        if not isinstance(item,dict) or set(item)!={"name","point_m","force_n"}:
+            raise ValueError("Each external point force requires name, point_m and force_n")
+        name = item["name"]
+        if not isinstance(name,str) or not name.strip() or name in names:
+            raise ValueError("External force names must be nonempty and unique")
+        names.add(name)
+        for key in ("point_m","force_n"):
+            vector = item[key]
+            if (not isinstance(vector,(list,tuple)) or len(vector)!=3
+                    or any(type(v) not in (int,float) or not math.isfinite(v) for v in vector)):
+                raise ValueError("External point force requires finite tool-frame XYZ coordinates and force components")
+    return items
+
+
 def _holding_assessment(arm,rows,cases,load,size_payload,com_axis,direction,box,tolerance):
     density = get_material(arm.material_id).density_kg_m3
     g = gravity_vector()
@@ -1222,6 +1241,7 @@ def _holding_assessment(arm,rows,cases,load,size_payload,com_axis,direction,box,
     block = None
     bolts = _bolt_hardware(load["bolt_hardware"]) if "bolt_hardware" in load else None
     cables = _cable_routes(load["cable_routes"]) if "cable_routes" in load else None
+    forces = _external_forces(load["external_point_forces"]) if "external_point_forces" in load else None
     if "fixture_block" in load:
         if fixture_fields&load.keys():
             raise ValueError("Choose either fixture_block or measured fixture mass and center")
@@ -1230,7 +1250,7 @@ def _holding_assessment(arm,rows,cases,load,size_payload,com_axis,direction,box,
         load.update(fixture_mass_kg=block["mass_kg"],fixture_com_m=block.get("com_m",block["center_m"]))
     if load.keys()&fixture_fields and not fixture_fields<=load.keys():
         raise ValueError("Supply fixture_mass_kg and fixture_com_m together")
-    if not fields<=load.keys() or load.keys()-fields-fixture_fields-{"section_overrides_m","bolt_hardware","cable_routes","cable_clearance"}:
+    if not fields<=load.keys() or load.keys()-fields-fixture_fields-{"section_overrides_m","bolt_hardware","cable_routes","cable_clearance","external_point_forces"}:
         raise ValueError("Supply both tool and payload masses and local centers")
     fixed_bodies = [("tool_nm","tool_mass_kg","tool_com_m")]
     if fixture_fields<=load.keys():
@@ -1278,6 +1298,17 @@ def _holding_assessment(arm,rows,cases,load,size_payload,com_axis,direction,box,
                 torques[item["name"]] = dict(zip(names,map(float,vector)))
             components[component] = [math.fsum(t[axis] for t in torques.values()) for axis in names]
             hardware_torque[field] = torques
+        if forces is not None:
+            torques = {}
+            world = {}
+            for item in forces:
+                point = transform_point(tool,item["point_m"])
+                applied = tool[:3,:3]@np.asarray(item["force_n"])
+                reaction = -position_jacobian(arm,q,point_world=point).T@applied
+                torques[item["name"]] = dict(zip(names,map(float,reaction)))
+                world[item["name"]] = dict(point_m=point.tolist(),force_n=applied.tolist())
+            components["external_forces_nm"] = [math.fsum(t[axis] for t in torques.values()) for axis in names]
+            hardware_torque.update(external_force_holding_nm=torques,external_forces_world=world)
         origin_torque = -position_jacobian(arm,q,point_world=tool[:3,3]).T@g
         com = list(map(Fraction,load["payload_com_m"]))
         mass = Fraction(load["payload_kg"])

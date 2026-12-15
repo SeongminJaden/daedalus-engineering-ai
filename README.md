@@ -417,6 +417,8 @@ and recompute length, center of mass, clearance and wrist load.
 in both the clearance and payload checks.
 [Check both cable exits](docs/physical_ai/execution_log.md#connector-exit-and-straight-lead)
 for alignment, straight length before bending and installation displacement.
+[Apply external loads at a harness clamp](docs/physical_ai/execution_log.md#external-pull-at-the-harness-clamp)
+and compare joint reactions across mounting tolerances.
 [Translation and rotation trade-off](docs/physical_ai/execution_log.md#sizing-grasp-rotation).
 
 [Project website](https://SeongminJaden.github.io/daedalus-engineering-ai/) · [한국어 소개](KR.md) · [Physical AI development plan](docs/physical_ai/README.md)
@@ -882,6 +884,7 @@ Each row describes a task check on a synthetic source asset and its downloaded G
 | [Phase uncertainty · 400](docs/physical_ai/pai-2-compression.md#phase-uncertainty-with-a-middle-sensor) | A middle and right sensor pair first admitted ambiguity at ±2.5° neighbor phase uncertainty. All three sensors retained separation on the tested grid. |
 | [Unequal phase errors · 400](docs/physical_ai/pai-2-compression.md#different-phase-error-limits-on-each-side) | At 1° and 3° phase error limits, swapping the more precise side changed whether the middle and right force readings could distinguish the profiles. |
 | [Phase and load uncertainty · 400](docs/physical_ai/pai-2-compression.md#independent-loads-and-unequal-phase-errors) | Left and middle force readings separated the sampled cases at both phase allocations across nine load pairs. Middle and right did so only with tighter left phase bounds. |
+| [Consecutive readings · 400](docs/physical_ai/pai-2-compression.md#confirming-a-majority-with-consecutive-readings) | At ±1% gain and ±0.10° angle error, 0.5° spacing detected three successive majority readings at all ten sampled starts. |
 | [Angular inspection schedule · 400](docs/physical_ai/pai-2-compression.md#angular-inspection-schedule) | A 5° inspection missed the majority load in 49 of 100 starts. A 2° inspection detected it at every sampled start under ±0.10° error. |
 | [Right roller over one turn · 400](docs/physical_ai/pai-2-compression.md#right-roller-majority-over-one-turn) | At +9 mm the right roller carried more than half the load at 10 of 1,440 sampled angles on the WEB profile and none on the source. |
 | [Platen offset · 400](docs/physical_ai/pai-2-compression.md#translating-the-loaded-platen) | At a +9 mm offset, the largest paired increase in peak load share was 11.46 percentage points. |

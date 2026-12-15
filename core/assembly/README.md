@@ -8903,3 +8903,32 @@ witness uses one allowed shift and remains separate from obstacle witnesses.
 Either endpoint may be checked independently. Use an empty obstacle list
 for connector-only checks, which do not require cable radius or box clearance.
 This test measures routing geometry, not connector retention or cable strain.
+
+#### Apply a connector pull to the tool
+
+Add `external_point_forces` to the static loads. Both `point_m` and
+`force_n` are expressed in tool coordinates. The force is exerted **by
+the environment on the tool**. The joint holding demand opposes that load.
+
+```sh
+jq '.external_point_forces=[{name:"strain_relief",point_m:[.08,.03,.02],force_n:[0,-1,0]}]' \
+  /tmp/daedalus-cable-loads.json > /tmp/daedalus-connector-point.json
+d=docs/physical_ai
+.venv/bin/python -m projects.manipulator.drive_mount_gravity \
+  "$d/offset-grip-flex-bom.csv" "$d/offset-grip-flex-masses.json" \
+  "$d/offset-grip-mount-poses.json" --static-loads /tmp/daedalus-connector-point.json \
+  --size-static-payload | jq '.static_holding | {reactions:.poses.extended.external_force_holding_nm,
+    capacity:.payload_capacity.peak.maximum_payload_kg}'
+```
+
+The illustrative 1 N pull requires **+0.684 N·m** at the extended shoulder
+and **+0.579825 N·m** in the folded pose. At the tilted pose it adds
+**−0.020 N·m** to the governing tool-roll holding torque. The peak workpiece
+capacity falls from **21.287720 to 21.242584 kg** across the sampled poses.
+The model transforms both the application point and direction at each pose
+and evaluates the signed holding reaction with the point Jacobian. Each pose
+records the applied world coordinates and each named force's signed joint
+reactions. The combined component enters the holding and payload capacity
+checks. This is a prescribed static force that rotates with the tool. Cable
+tension is not inferred from route geometry, and a world-fixed force requires
+a different loading specification.

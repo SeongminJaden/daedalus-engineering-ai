@@ -1,0 +1,498 @@
+{
+  "job": 400,
+  "center": 13,
+  "shift_mm": 9,
+  "phase_deg": [
+    0.25,
+    14.75
+  ],
+  "origin_deg": 22.67,
+  "step_deg": 0.05,
+  "count": 7200,
+  "source": {
+    "adjacent_gap_lower_mm": 3.622772810731842,
+    "majority_count": 0,
+    "peak_deg": 81.82000000000001,
+    "peak_loads": [
+      0.22812836079619817,
+      0.31633248801188,
+      0.455539151191928
+    ],
+    "transitions": [],
+    "confirmation": [
+      {
+        "gain_error": 0.0,
+        "protected_ticks": 0,
+        "counts": [
+          {
+            "pitch_deg": 0.5,
+            "starts": 10,
+            "misses": [
+              10,
+              10,
+              10
+            ]
+          },
+          {
+            "pitch_deg": 1,
+            "starts": 20,
+            "misses": [
+              20,
+              20,
+              20
+            ]
+          },
+          {
+            "pitch_deg": 1.5,
+            "starts": 30,
+            "misses": [
+              30,
+              30,
+              30
+            ]
+          },
+          {
+            "pitch_deg": 2,
+            "starts": 40,
+            "misses": [
+              40,
+              40,
+              40
+            ]
+          },
+          {
+            "pitch_deg": 2.5,
+            "starts": 50,
+            "misses": [
+              50,
+              50,
+              50
+            ]
+          },
+          {
+            "pitch_deg": 3,
+            "starts": 60,
+            "misses": [
+              60,
+              60,
+              60
+            ]
+          }
+        ]
+      },
+      {
+        "gain_error": 0.005,
+        "protected_ticks": 0,
+        "counts": [
+          {
+            "pitch_deg": 0.5,
+            "starts": 10,
+            "misses": [
+              10,
+              10,
+              10
+            ]
+          },
+          {
+            "pitch_deg": 1,
+            "starts": 20,
+            "misses": [
+              20,
+              20,
+              20
+            ]
+          },
+          {
+            "pitch_deg": 1.5,
+            "starts": 30,
+            "misses": [
+              30,
+              30,
+              30
+            ]
+          },
+          {
+            "pitch_deg": 2,
+            "starts": 40,
+            "misses": [
+              40,
+              40,
+              40
+            ]
+          },
+          {
+            "pitch_deg": 2.5,
+            "starts": 50,
+            "misses": [
+              50,
+              50,
+              50
+            ]
+          },
+          {
+            "pitch_deg": 3,
+            "starts": 60,
+            "misses": [
+              60,
+              60,
+              60
+            ]
+          }
+        ]
+      },
+      {
+        "gain_error": 0.01,
+        "protected_ticks": 0,
+        "counts": [
+          {
+            "pitch_deg": 0.5,
+            "starts": 10,
+            "misses": [
+              10,
+              10,
+              10
+            ]
+          },
+          {
+            "pitch_deg": 1,
+            "starts": 20,
+            "misses": [
+              20,
+              20,
+              20
+            ]
+          },
+          {
+            "pitch_deg": 1.5,
+            "starts": 30,
+            "misses": [
+              30,
+              30,
+              30
+            ]
+          },
+          {
+            "pitch_deg": 2,
+            "starts": 40,
+            "misses": [
+              40,
+              40,
+              40
+            ]
+          },
+          {
+            "pitch_deg": 2.5,
+            "starts": 50,
+            "misses": [
+              50,
+              50,
+              50
+            ]
+          },
+          {
+            "pitch_deg": 3,
+            "starts": 60,
+            "misses": [
+              60,
+              60,
+              60
+            ]
+          }
+        ]
+      }
+    ],
+    "maximum_favorable_share": 0.46050403070553864
+  },
+  "web": {
+    "adjacent_gap_lower_mm": 3.2461562431376976,
+    "majority_count": 51,
+    "peak_deg": 22.02000000000004,
+    "peak_loads": [
+      0.3262430650686122,
+      0.15529032026639786,
+      0.5184666146649961
+    ],
+    "transitions": [
+      {
+        "entering": false,
+        "bracket_deg": [
+          23.05782806396485,
+          23.057828826904302
+        ],
+        "right_share": [
+          0.5000000028615303,
+          0.49999999510302434
+        ]
+      },
+      {
+        "entering": true,
+        "bracket_deg": [
+          20.481873626709046,
+          20.48187438964851
+        ],
+        "right_share": [
+          0.49999999281140417,
+          0.5000000031808127
+        ]
+      }
+    ],
+    "confirmation": [
+      {
+        "gain_error": 0.0,
+        "protected_ticks": 47,
+        "counts": [
+          {
+            "pitch_deg": 0.5,
+            "starts": 10,
+            "misses": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "pitch_deg": 1,
+            "starts": 20,
+            "misses": [
+              0,
+              0,
+              13
+            ]
+          },
+          {
+            "pitch_deg": 1.5,
+            "starts": 30,
+            "misses": [
+              0,
+              13,
+              30
+            ]
+          },
+          {
+            "pitch_deg": 2,
+            "starts": 40,
+            "misses": [
+              0,
+              33,
+              40
+            ]
+          },
+          {
+            "pitch_deg": 2.5,
+            "starts": 50,
+            "misses": [
+              3,
+              50,
+              50
+            ]
+          },
+          {
+            "pitch_deg": 3,
+            "starts": 60,
+            "misses": [
+              13,
+              60,
+              60
+            ]
+          }
+        ]
+      },
+      {
+        "gain_error": 0.005,
+        "protected_ticks": 39,
+        "counts": [
+          {
+            "pitch_deg": 0.5,
+            "starts": 10,
+            "misses": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "pitch_deg": 1,
+            "starts": 20,
+            "misses": [
+              0,
+              1,
+              20
+            ]
+          },
+          {
+            "pitch_deg": 1.5,
+            "starts": 30,
+            "misses": [
+              0,
+              21,
+              30
+            ]
+          },
+          {
+            "pitch_deg": 2,
+            "starts": 40,
+            "misses": [
+              1,
+              40,
+              40
+            ]
+          },
+          {
+            "pitch_deg": 2.5,
+            "starts": 50,
+            "misses": [
+              11,
+              50,
+              50
+            ]
+          },
+          {
+            "pitch_deg": 3,
+            "starts": 60,
+            "misses": [
+              21,
+              60,
+              60
+            ]
+          }
+        ]
+      },
+      {
+        "gain_error": 0.01,
+        "protected_ticks": 30,
+        "counts": [
+          {
+            "pitch_deg": 0.5,
+            "starts": 10,
+            "misses": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "pitch_deg": 1,
+            "starts": 20,
+            "misses": [
+              0,
+              10,
+              20
+            ]
+          },
+          {
+            "pitch_deg": 1.5,
+            "starts": 30,
+            "misses": [
+              0,
+              30,
+              30
+            ]
+          },
+          {
+            "pitch_deg": 2,
+            "starts": 40,
+            "misses": [
+              10,
+              40,
+              40
+            ]
+          },
+          {
+            "pitch_deg": 2.5,
+            "starts": 50,
+            "misses": [
+              20,
+              50,
+              50
+            ]
+          },
+          {
+            "pitch_deg": 3,
+            "starts": 60,
+            "misses": [
+              30,
+              60,
+              60
+            ]
+          }
+        ]
+      }
+    ],
+    "maximum_favorable_share": 0.523457950886196,
+    "schedules": [
+      {
+        "pitch_deg": 0.5,
+        "observations": 720,
+        "starts": 10,
+        "misses": 0,
+        "possible_misses": 0,
+        "worst_start_offset_deg": 0.4,
+        "lowest_peak": 0.5118029873358553
+      },
+      {
+        "pitch_deg": 1,
+        "observations": 360,
+        "starts": 20,
+        "misses": 0,
+        "possible_misses": 0,
+        "worst_start_offset_deg": 0.6000000000000001,
+        "lowest_peak": 0.5079917443005924
+      },
+      {
+        "pitch_deg": 2,
+        "observations": 180,
+        "starts": 40,
+        "misses": 0,
+        "possible_misses": 0,
+        "worst_start_offset_deg": 0.05,
+        "lowest_peak": 0.5034291110282455
+      },
+      {
+        "pitch_deg": 2.5,
+        "observations": 144,
+        "starts": 50,
+        "misses": 0,
+        "possible_misses": 3,
+        "worst_start_offset_deg": 0.35000000000000003,
+        "lowest_peak": 0.5005180098040599
+      },
+      {
+        "pitch_deg": 3,
+        "observations": 120,
+        "starts": 60,
+        "misses": 9,
+        "possible_misses": 13,
+        "worst_start_offset_deg": 0.65,
+        "lowest_peak": 0.49780031076603015
+      },
+      {
+        "pitch_deg": 4,
+        "observations": 90,
+        "starts": 80,
+        "misses": 29,
+        "possible_misses": 33,
+        "worst_start_offset_deg": 1.1500000000000001,
+        "lowest_peak": 0.4910026323438852
+      },
+      {
+        "pitch_deg": 5,
+        "observations": 72,
+        "starts": 100,
+        "misses": 49,
+        "possible_misses": 53,
+        "worst_start_offset_deg": 1.75,
+        "lowest_peak": 0.48556120857391183
+      },
+      {
+        "pitch_deg": 10,
+        "observations": 36,
+        "starts": 200,
+        "misses": 149,
+        "possible_misses": 153,
+        "worst_start_offset_deg": 4.800000000000001,
+        "lowest_peak": 0.4592348757964872
+      }
+    ]
+  },
+  "readback_error_deg": 0.1
+}
