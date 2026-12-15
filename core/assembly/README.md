@@ -9913,3 +9913,20 @@ by 5 N, independently of shaft diameter. Omit a side's rating to report
 its reaction without a rating verdict. Supports are ideal bilateral linear
 springs with freely rotating ends. Under unequal settlement the midpoint
 need not be the point of maximum absolute displacement along the shaft.
+
+#### Locate peak displacement between compliant supports
+
+The displacement limit now covers the full span. Read
+`static_bending.peak_span_displacement` for the position measured from the
+left support and a conservative magnitude bound. The midpoint value and its
+separate pass flag remain available. The model adds the straight line
+between the support settlements to the simply supported beam's cubic
+deflection on each half-span. It checks the extrema of this shape,
+including a support endpoint when it governs.
+
+For the preceding nominal shaft, the midpoint moves **113.197 µm** in
+magnitude, but the maximum is **116.165 µm** at **187.383 mm** from the
+left support. A 115 µm limit would pass at midspan and fail over the full
+span. At the 19/12 mm corner the maximum is **129.398 µm** at **176.195 mm**
+from the left support. Both full-span comparisons pass the original 150 µm
+limit. The independent reaction-rating check still fails on the right.

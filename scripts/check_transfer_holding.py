@@ -45,12 +45,14 @@ def support_study(data):
             continue
         inputs = case["inputs"]
         bending = inputs["static_bending"]
-        for left,right in ((500,500),(800,800),(900,900),(1000,1000),(1000,750)):
+        for left,right,limit in [(k,h,20e-6) for k,h in ((500,500),(800,800),(900,900),(1000,1000),(1000,750))]+[
+                (1,.5,100e-6),(.5,1,100e-6)]:
+
             bearings = dict(left_stiffness_n_m=left*1e6,right_stiffness_n_m=right*1e6,
                             left_max_reaction_n=60,right_max_reaction_n=60)
-            shaft = _shaft_mass_properties(dict(inputs,static_bending=dict(bending,supports=bearings)))
+            shaft = _shaft_mass_properties(dict(inputs,static_bending=dict(bending,supports=bearings,max_deflection_m=limit)))
             limits = shaft["diameter_tolerance"]
-            worst = max(limits["corners"].values(),key=lambda c:abs(c["static_bending"]["signed_center_deflection_m"]))
+            worst = max(limits["corners"].values(),key=lambda c:c["static_bending"]["peak_span_displacement"]["absolute_upper_bound_m"])
             rows.append(dict(bore_m=inputs["inner_diameter_m"],bending=worst["static_bending"],
                              command_n=case["command_n"],combined_pass=limits["structural_passes"]))
     return dict(control_sha256=hashlib.sha256(raw).hexdigest(),rows=rows)

@@ -13482,3 +13482,28 @@ WEB job 400 [delayed retry comparison](pai-2-compression.md#when-the-outage-flag
 found a sensitivity to flag timing. The public guide was checked.
 Sign-in remains pending. The last verified 13 pending reports and
 43 credits could not be refreshed. No upload or new report.
+
+### Off-center displacement under unequal settlement
+
+The [full-span check](../../core/assembly/README.md#locate-peak-displacement-between-compliant-supports)
+adds the linear support settlement profile to the elastic beam curve
+and checks the maximum magnitude. The original five support cases
+retain their verdicts. We added two deliberately compliant examples
+with a separate 100 µm displacement limit to test midpoint screening.
+Both use the 200 mm span, 100 N center load and worst structural
+diameters of 17.980 mm outside and 11.800 mm inside.
+
+| Left / right stiffness (N/µm) | Midpoint | Peak | Distance from left |
+| --- | ---: | ---: | ---: |
+| 1 / 0.5 | 94.944 µm | 101.328 µm | 159.465 mm |
+| 0.5 / 1 | 94.944 µm | 101.328 µm | 40.535 mm |
+
+Both cases exceed the example limit away from midspan. Swapping
+the supports mirrors the peak location. These are static estimates
+with linear springs. Run `python -m scripts.check_transfer_holding --supports`
+for the [midpoint and full-span verdicts](offset-grip-transfer-supports.json).
+
+WEB job 400 [report timing](pai-2-compression.md#waiting-for-inspection-reports)
+compared one to three waits under a single flagged outage. The public
+guide was checked. Sign-in remains pending. The last verified 13 pending
+reports and 43 credits could not be refreshed. No upload or new report.

@@ -4883,6 +4883,34 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Waiting for inspection reports
+
+We evaluated six angular orders and four ways of grouping the
+three inspection poses. At each scheduled check the probe waits
+for all outstanding exposure reports. The last pose always includes
+a check. We charge every scheduled wait, even following a retry.
+If one exposure is missing, the probe revisits its pose before
+continuing to the next pose or home. A quarter-turn costs four
+reading times. We used the largest combined reading and travel
+cost over the possible outages.
+
+| Blocked | One check | Two checks | Three checks | Fixed cost | Best checks at one reading time per wait |
+| ---: | ---: | ---: | ---: | ---: | --- |
+| 0° | 92 | 92 | 84 | 96 | 90°, 180°, 270° |
+| 90° | 48 | 48 | 48 | 56 | 180° |
+| 180° | 64 | 60 | 60 | 68 | 90°, 270° |
+| 270° | 64 | 64 | 64 | 72 | 180° |
+
+The first three costs exclude waiting. Add the number of checks
+times the wait per check. The fixed plan needs no outage feedback.
+With 0° blocked, three checks break even at four reading times each.
+With 90° or 270° blocked, one final check breaks even at eight.
+With 180° blocked, two checks break even at four. The prices assume
+a fixed wait independent of batch size. No hardware latency was measured.
+
+Run `python -m scripts.check_probe_order --checkpoints` for
+[orders, checks and break-even waits](workcell-web-400-checkpoints.json).
+
 ### When the outage flag arrives late
 
 We grouped exposures by angle, enumerated all six orders of the three

@@ -24,9 +24,18 @@
         "stress_margin_pa": 4216604.115778048,
         "stress_passes": true,
         "signed_center_deflection_m": 2.0043656899378193e-05,
-        "deflection_margin_m": -4.3656899378190565e-08,
+        "deflection_margin_m": -4.365689937819485e-08,
         "deflection_passes": false,
         "passes": false,
+        "peak_span_displacement": {
+          "position_from_left_m": 0.1,
+          "span_fraction": 0.5,
+          "signed_displacement_m": 2.0043656899378196e-05,
+          "absolute_upper_bound_m": 2.0043656899378196e-05,
+          "passes": false
+        },
+        "midpoint_deflection_margin_m": -4.3656899378190565e-08,
+        "midpoint_deflection_passes": false,
         "supports": {
           "left": {
             "signed_reaction_on_shaft_n": -50.0,
@@ -72,9 +81,18 @@
         "stress_margin_pa": 4216604.115778048,
         "stress_passes": true,
         "signed_center_deflection_m": 2.0006156899378192e-05,
-        "deflection_margin_m": -6.156899378190563e-09,
+        "deflection_margin_m": -6.156899378193935e-09,
         "deflection_passes": false,
         "passes": false,
+        "peak_span_displacement": {
+          "position_from_left_m": 0.1,
+          "span_fraction": 0.5,
+          "signed_displacement_m": 2.0006156899378196e-05,
+          "absolute_upper_bound_m": 2.0006156899378196e-05,
+          "passes": false
+        },
+        "midpoint_deflection_margin_m": -6.156899378190563e-09,
+        "midpoint_deflection_passes": false,
         "supports": {
           "left": {
             "signed_reaction_on_shaft_n": -50.0,
@@ -120,9 +138,18 @@
         "stress_margin_pa": 4216604.115778048,
         "stress_passes": true,
         "signed_center_deflection_m": 1.999921245493375e-05,
-        "deflection_margin_m": 7.875450662538813e-10,
+        "deflection_margin_m": 7.87545066249925e-10,
         "deflection_passes": true,
         "passes": true,
+        "peak_span_displacement": {
+          "position_from_left_m": 0.1,
+          "span_fraction": 0.5,
+          "signed_displacement_m": 1.9999212454933752e-05,
+          "absolute_upper_bound_m": 1.9999212454933752e-05,
+          "passes": true
+        },
+        "midpoint_deflection_margin_m": 7.875450662538813e-10,
+        "midpoint_deflection_passes": true,
         "supports": {
           "left": {
             "signed_reaction_on_shaft_n": -50.0,
@@ -168,9 +195,18 @@
         "stress_margin_pa": 4216604.115778048,
         "stress_passes": true,
         "signed_center_deflection_m": 1.9993656899378192e-05,
-        "deflection_margin_m": 6.3431006218094365e-09,
+        "deflection_margin_m": 6.3431006218063685e-09,
         "deflection_passes": true,
         "passes": true,
+        "peak_span_displacement": {
+          "position_from_left_m": 0.1,
+          "span_fraction": 0.5,
+          "signed_displacement_m": 1.9993656899378195e-05,
+          "absolute_upper_bound_m": 1.9993656899378195e-05,
+          "passes": true
+        },
+        "midpoint_deflection_margin_m": 6.3431006218094365e-09,
+        "midpoint_deflection_passes": true,
         "supports": {
           "left": {
             "signed_reaction_on_shaft_n": -50.0,
@@ -216,9 +252,18 @@
         "stress_margin_pa": 4216604.115778048,
         "stress_passes": true,
         "signed_center_deflection_m": 2.0001990232711527e-05,
-        "deflection_margin_m": -1.9902327115238966e-09,
+        "deflection_margin_m": -1.990813077080598e-09,
         "deflection_passes": false,
         "passes": false,
+        "peak_span_displacement": {
+          "position_from_left_m": 0.10001392909667944,
+          "span_fraction": 0.5000696454833972,
+          "signed_displacement_m": 2.0001990813077082e-05,
+          "absolute_upper_bound_m": 2.0001990813077082e-05,
+          "passes": false
+        },
+        "midpoint_deflection_margin_m": -1.9902327115238966e-09,
+        "midpoint_deflection_passes": false,
         "supports": {
           "left": {
             "signed_reaction_on_shaft_n": -50.0,
@@ -237,6 +282,120 @@
         },
         "signed_beam_deflection_m": 1.994365689937819e-05,
         "signed_center_settlement_m": 5.833333333333333e-08
+      },
+      "command_n": 285.0,
+      "combined_pass": false
+    },
+    {
+      "bore_m": 0.011699999999999999,
+      "bending": {
+        "inputs": {
+          "center_load_n": 100,
+          "young_modulus_pa": 200000000000.0,
+          "max_stress_pa": 15000000.0,
+          "max_deflection_m": 0.0001,
+          "supports": {
+            "left_stiffness_n_m": 1000000.0,
+            "right_stiffness_n_m": 500000.0,
+            "left_max_reaction_n": 60,
+            "right_max_reaction_n": 60
+          }
+        },
+        "area_moment_m4": 4.178437974227862e-09,
+        "center_bending_moment_nm": 5.0,
+        "peak_bending_stress_pa": 10757608.531524595,
+        "stress_criterion": "von_mises",
+        "governing_stress_pa": 10783395.884221952,
+        "stress_margin_pa": 4216604.115778048,
+        "stress_passes": true,
+        "signed_center_deflection_m": 9.49436568993782e-05,
+        "deflection_margin_m": -1.328343280887926e-06,
+        "deflection_passes": false,
+        "passes": false,
+        "peak_span_displacement": {
+          "position_from_left_m": 0.15946453341153854,
+          "span_fraction": 0.7973226670576926,
+          "signed_displacement_m": 0.00010132834328088793,
+          "absolute_upper_bound_m": 0.00010132834328088793,
+          "passes": false
+        },
+        "midpoint_deflection_margin_m": 5.056343100621812e-06,
+        "midpoint_deflection_passes": true,
+        "supports": {
+          "left": {
+            "signed_reaction_on_shaft_n": -50.0,
+            "signed_settlement_m": 5e-05,
+            "max_reaction_n": 60,
+            "reaction_margin_n": 10.0,
+            "passes": true
+          },
+          "right": {
+            "signed_reaction_on_shaft_n": -50.0,
+            "signed_settlement_m": 0.0001,
+            "max_reaction_n": 60,
+            "reaction_margin_n": 10.0,
+            "passes": true
+          }
+        },
+        "signed_beam_deflection_m": 1.994365689937819e-05,
+        "signed_center_settlement_m": 7.5e-05
+      },
+      "command_n": 285.0,
+      "combined_pass": false
+    },
+    {
+      "bore_m": 0.011699999999999999,
+      "bending": {
+        "inputs": {
+          "center_load_n": 100,
+          "young_modulus_pa": 200000000000.0,
+          "max_stress_pa": 15000000.0,
+          "max_deflection_m": 0.0001,
+          "supports": {
+            "left_stiffness_n_m": 500000.0,
+            "right_stiffness_n_m": 1000000.0,
+            "left_max_reaction_n": 60,
+            "right_max_reaction_n": 60
+          }
+        },
+        "area_moment_m4": 4.178437974227862e-09,
+        "center_bending_moment_nm": 5.0,
+        "peak_bending_stress_pa": 10757608.531524595,
+        "stress_criterion": "von_mises",
+        "governing_stress_pa": 10783395.884221952,
+        "stress_margin_pa": 4216604.115778048,
+        "stress_passes": true,
+        "signed_center_deflection_m": 9.49436568993782e-05,
+        "deflection_margin_m": -1.328343280887926e-06,
+        "deflection_passes": false,
+        "passes": false,
+        "peak_span_displacement": {
+          "position_from_left_m": 0.04053546658846147,
+          "span_fraction": 0.20267733294230736,
+          "signed_displacement_m": 0.00010132834328088793,
+          "absolute_upper_bound_m": 0.00010132834328088793,
+          "passes": false
+        },
+        "midpoint_deflection_margin_m": 5.056343100621812e-06,
+        "midpoint_deflection_passes": true,
+        "supports": {
+          "left": {
+            "signed_reaction_on_shaft_n": -50.0,
+            "signed_settlement_m": 0.0001,
+            "max_reaction_n": 60,
+            "reaction_margin_n": 10.0,
+            "passes": true
+          },
+          "right": {
+            "signed_reaction_on_shaft_n": -50.0,
+            "signed_settlement_m": 5e-05,
+            "max_reaction_n": 60,
+            "reaction_margin_n": 10.0,
+            "passes": true
+          }
+        },
+        "signed_beam_deflection_m": 1.994365689937819e-05,
+        "signed_center_settlement_m": 7.5e-05
       },
       "command_n": 285.0,
       "combined_pass": false

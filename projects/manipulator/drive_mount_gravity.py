@@ -1347,6 +1347,32 @@ def _worst_ramp_conditions(buildup):
     return rate,Fraction(buildup.get("controller_delay_s",0))
 
 
+def _span_displacement(left,right,beam_mid,span,limit):
+    # In each half, u is distance from its support divided by the full span.
+    # Relative to the support chord the deflection is beam_mid*(3u - 4u³).
+    # Displacements share the applied load's sign, so the larger settlement
+    # side contains a global maximum of the magnitude.
+    near,far = (left,right) if abs(left)>=abs(right) else (right,left)
+    u = Fraction(0)
+    magnitude = abs(near)
+    passes = magnitude<=limit
+    if beam_mid:
+        square = (3+(far-near)/beam_mid)/12
+        if square>0:
+            # At the stationary point the total displacement equals near + 8*beam_mid*u³.
+            u = Fraction(_speed_bound(square,lower=False))
+            extra_sq = 64*beam_mid**2*square**3
+            passes = magnitude<=limit and (limit-magnitude)**2>=extra_sq
+            magnitude += Fraction(_speed_bound(extra_sq,lower=True))
+    fraction = u if near==left else 1-u
+    upper = float(magnitude)
+    if Fraction(upper)<magnitude:
+        upper = math.nextafter(upper,math.inf)
+    signed = math.copysign(upper,beam_mid) if beam_mid else 0.
+    return dict(position_from_left_m=float(span*fraction),span_fraction=float(fraction),
+                signed_displacement_m=signed,absolute_upper_bound_m=upper,passes=passes)
+
+
 def _shaft_mass_properties(shaft):
     keys = {"outer_diameter_m","inner_diameter_m","length_m","density_kg_m3"}
     if (not isinstance(shaft,dict) or not keys<=shaft.keys() or shaft.keys()-keys-{"static_torsion","static_bending","inner_diameter_limits_m","outer_diameter_limits_m"} or
@@ -1391,6 +1417,7 @@ def _shaft_mass_properties(shaft):
         deflection = force*span**3/(48*Fraction(spec["young_modulus_pa"])*second)
         beam_only = deflection
         supports = {}
+        settlements = [Fraction(0),Fraction(0)]
         if "supports" in spec:
             bearings = spec["supports"]
             stiffnesses = {"left_stiffness_n_m","right_stiffness_n_m"}
@@ -1399,8 +1426,9 @@ def _shaft_mass_properties(shaft):
                     or any(type(v) not in (int,float) or not math.isfinite(v) or v<0 for v in bearings.values())
                     or any(bearings[k]==0 for k in stiffnesses)):
                 raise ValueError("Supply positive stiffness for both supports and optional nonnegative side reaction limits")
-            for side in ("left","right"):
+            for side_index,side in enumerate(("left","right")):
                 settlement = force/(2*Fraction(bearings[f"{side}_stiffness_n_m"]))
+                settlements[side_index] = settlement
                 deflection += settlement/2
                 cap = bearings.get(f"{side}_max_reaction_n")
                 margin = Fraction(cap)-abs(force)/2 if cap is not None else None
@@ -1418,6 +1446,12 @@ def _shaft_mass_properties(shaft):
                 governing_stress_pa=equivalent,stress_margin_pa=float(limit)-equivalent,stress_passes=stress_ok,
                 signed_center_deflection_m=float(deflection),deflection_margin_m=float(displacement_margin),
                 deflection_passes=displacement_margin>=0,passes=stress_ok and displacement_margin>=0)
+        peak = _span_displacement(*settlements,beam_only,span,Fraction(spec["max_deflection_m"]))
+        row = result["static_bending"]
+        row.update(peak_span_displacement=peak,midpoint_deflection_margin_m=row["deflection_margin_m"],
+                   midpoint_deflection_passes=row["deflection_passes"],deflection_passes=peak["passes"],
+                   deflection_margin_m=spec["max_deflection_m"]-peak["absolute_upper_bound_m"],
+                   passes=stress_ok and peak["passes"])
         if supports:
             row = result["static_bending"]
             row.update(supports=supports,signed_beam_deflection_m=float(beam_only),
@@ -1459,6 +1493,9 @@ def _shaft_mass_properties(shaft):
                 values = {k:abs(v[path[0]] if len(path)==1 else v[path[0]][path[1]]) for k,v in cases.items()}
                 peak = max(values.values())
                 governing[metric] = [k for k,v in values.items() if v==peak]
+            if "static_bending" in shaft:
+                spans = {k:v["static_bending"]["peak_span_displacement"]["absolute_upper_bound_m"] for k,v in cases.items()}
+                governing["peak_span_displacement_m"] = [k for k,v in spans.items() if v==max(spans.values())]
             result["diameter_tolerance"] = dict(corners=cases,governing_corners=governing,structural_passes=passed)
         else:
             result["bore_tolerance"] = dict(endpoints=cases,structural_passes=passed)

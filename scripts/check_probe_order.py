@@ -152,11 +152,42 @@ def study(data, tradeoff=False, held_out=False, blocked=False, recover=False):
                 worst_cases=report)
 
 
+def arc(a,b):
+    gap = abs(a-b)//90
+    return min(gap,4-gap)
+
+
+def checkpoints(plan):
+    """Wait for a report at each selected group end, including the final pose."""
+    actions = plan["actions"]
+    angles = sorted({a["angle_deg"] for a in actions})
+    if len(angles)!=3 or plan["blocked_deg"] in angles:
+        raise ValueError("Expected three accessible poses")
+    routes = []
+    for order in permutations(angles):
+        path = order+(0,)
+        turns = sum(arc(a,b) for a,b in zip((0,)+order,path))
+        for mask in range(4):
+            stops = [i for i in range(3) if i==2 or mask & (1<<i)]
+            costs = []
+            for action in actions:
+                pose = action["angle_deg"]
+                end = next(i for i in stops if i>=order.index(pose))
+                a,b = path[end:end+2]
+                extra = arc(a,pose)+arc(pose,b)-arc(a,b)
+                costs.append(plan["normal_readings"]+action["retry_sites"]+4*(turns+extra))
+            routes.append((max(costs),order,tuple(order[i] for i in stops)))
+    fixed = late_retry(plan)["fixed_cost_at_four"]
+    choices = []
+    for n in range(1,4):
+        cost,order,stops = min(r for r in routes if len(r[2])==n)
+        choices.append(dict(order_deg=list(order),check_deg=list(stops),cost_before_wait=cost,
+                            wait_budget_per_check=str(Fraction(fixed-cost,n))))
+    return dict(blocked_deg=plan["blocked_deg"],fixed_cost=fixed,choices=choices)
+
+
 def late_retry(plan):
     """One flagged pass, reported at the last pose or after returning to zero."""
-    def arc(a,b):
-        gap = abs(a-b)//90
-        return min(gap,4-gap)
 
     actions = plan["actions"]
     angles = sorted({a["angle_deg"] for a in actions})
@@ -190,17 +221,19 @@ def late_retry(plan):
                 last_pose=best(False),after_home=best(True))
 
 
-def late_study(data):
+def late_study(data,check=False):
     raw = (data/"workcell-web-400-retry.json").read_bytes()
     prior = json.loads(raw)
+    compare = checkpoints if check else late_retry
     return dict(sha256=prior["sha256"],retry_sha256=hashlib.sha256(raw).hexdigest(),
-                cases=[dict(interval_deg=c["interval_deg"],plans=[late_retry(p) for p in c["plans"]])
+                cases=[dict(interval_deg=c["interval_deg"],plans=[compare(p) for p in c["plans"]])
                        for c in prior["cases"]])
 
 
 if __name__=="__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--checkpoints",action="store_true",help="Compare when to wait for outage flags")
     mode.add_argument("--late",action="store_true",help="Compare delayed retry travel with fixed redundancy")
     mode.add_argument("--recover",action="store_true",help="Bound recovery with repeated accessible passes")
     mode.add_argument("--blocked",action="store_true",help="Replace one unavailable inspection direction")
@@ -208,4 +241,5 @@ if __name__=="__main__":
     mode.add_argument("--tradeoff",action="store_true",help="Compare visits and angular travel")
     args = vars(parser.parse_args())
     data = Path("docs/physical_ai")
-    print(json.dumps(late_study(data) if args.pop("late") else study(data,**args),indent=2))
+    check,late = args.pop("checkpoints"),args.pop("late")
+    print(json.dumps(late_study(data,check) if check or late else study(data,**args),indent=2))

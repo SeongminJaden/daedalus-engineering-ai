@@ -2592,5 +2592,30 @@ def test_support_study_preserves_beam_displacement_across_mounts():
     data = Path(__file__).resolve().parents[1]/"docs/physical_ai"
     result = support_study(data)
     assert result==json.loads((data/"offset-grip-transfer-supports.json").read_text())
-    assert [r["combined_pass"] for r in result["rows"]]==[False,False,True,True,False]
+    assert [r["combined_pass"] for r in result["rows"]]==[False,False,True,True,False,False,False]
+    pair = [r["bending"] for r in result["rows"][-2:]]
+    assert all(p["midpoint_deflection_passes"] and not p["deflection_passes"] for p in pair)
+    assert sum(p["peak_span_displacement"]["span_fraction"] for p in pair)==pytest.approx(1.)
     assert len({r["bending"]["signed_beam_deflection_m"] for r in result["rows"]})==1
+
+
+def test_peak_shaft_displacement_matches_shape_and_can_fail_with_midpoint_pass():
+    from projects.manipulator.drive_mount_gravity import _shaft_mass_properties
+    geometry = dict(outer_diameter_m=.02,inner_diameter_m=.01,length_m=.3,density_kg_m3=7850)
+    b = dict(center_load_n=-100,young_modulus_pa=200e9,max_stress_pa=20e6,max_deflection_m=.000115,
+             supports=dict(left_stiffness_n_m=1e6,right_stiffness_n_m=.5e6))
+    def run():
+        return _shaft_mass_properties(dict(geometry,static_bending=b))["static_bending"]
+    row=run()
+    peak=row["peak_span_displacement"]
+    def shape(x):
+        u=min(x,1-x)
+        return -50e-6*(1-x)-100e-6*x+row["signed_beam_deflection_m"]*(3*u-4*u**3)
+    x=peak["span_fraction"]
+    assert .5<x<1 and shape(x)==pytest.approx(peak["signed_displacement_m"])
+    assert peak["absolute_upper_bound_m"]>=max(abs(shape(i/1000)) for i in range(1001))
+    assert row["midpoint_deflection_passes"] and not row["deflection_passes"]
+    b["supports"]["right_stiffness_n_m"]=100.
+    assert run()["peak_span_displacement"]["span_fraction"]==1.
+    b["center_load_n"]=0
+    assert run()["peak_span_displacement"]["absolute_upper_bound_m"]==0.

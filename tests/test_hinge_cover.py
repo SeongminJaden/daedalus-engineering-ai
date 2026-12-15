@@ -801,3 +801,21 @@ def test_late_retry_charges_return_trip_and_preserves_angle_specific_cost():
         # With 90 blocked, a 180 degree retry needs four extra quarter turns but only four readings.
         assert plans[1]["after_home"]["worst_cost_at_four"]==24+4+8*4
         assert plans[1]["last_pose"]["peak_turns"]==4
+
+
+def test_wait_checkpoints_include_final_pose_and_match_single_check_control():
+    import json
+    from fractions import Fraction
+    from scripts.check_probe_order import late_study
+
+    data = REFERENCE.parent
+    report = late_study(data,check=True)
+    assert report==json.loads((data/"workcell-web-400-checkpoints.json").read_text())
+    for case,prior in zip(report["cases"],late_study(data)["cases"],strict=True):
+        for plan,old in zip(case["plans"],prior["plans"],strict=True):
+            assert plan["choices"][0]["cost_before_wait"]==old["last_pose"]["worst_cost_at_four"]
+            for n,row in enumerate(plan["choices"],1):
+                assert len(row["check_deg"])==n and row["check_deg"][-1]==row["order_deg"][-1]
+                assert row["cost_before_wait"]+n*Fraction(row["wait_budget_per_check"])==plan["fixed_cost"]
+        assert [min(p["choices"],key=lambda c:c["cost_before_wait"]+len(c["check_deg"]))["check_deg"]
+                for p in case["plans"]]==[[90,180,270],[180],[90,270],[180]]

@@ -1,0 +1,385 @@
+{
+  "sha256": {
+    "workcell.glb": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+    "decoded.glb": "37e6db59740c0376ad0824230ffd6ae00113530ef4f37d8edb8c2a03b02629cb"
+  },
+  "retry_sha256": "18f18c2d3bae20833f04e48717b2eb28d6d48e8b9ade46fead866b7b0beffc97",
+  "cases": [
+    {
+      "interval_deg": [
+        43,
+        47
+      ],
+      "plans": [
+        {
+          "blocked_deg": 0,
+          "fixed_cost": 96,
+          "choices": [
+            {
+              "order_deg": [
+                90,
+                180,
+                270
+              ],
+              "check_deg": [
+                270
+              ],
+              "cost_before_wait": 92,
+              "wait_budget_per_check": "4"
+            },
+            {
+              "order_deg": [
+                90,
+                180,
+                270
+              ],
+              "check_deg": [
+                90,
+                270
+              ],
+              "cost_before_wait": 92,
+              "wait_budget_per_check": "2"
+            },
+            {
+              "order_deg": [
+                90,
+                180,
+                270
+              ],
+              "check_deg": [
+                90,
+                180,
+                270
+              ],
+              "cost_before_wait": 84,
+              "wait_budget_per_check": "4"
+            }
+          ]
+        },
+        {
+          "blocked_deg": 90,
+          "fixed_cost": 56,
+          "choices": [
+            {
+              "order_deg": [
+                0,
+                270,
+                180
+              ],
+              "check_deg": [
+                180
+              ],
+              "cost_before_wait": 48,
+              "wait_budget_per_check": "8"
+            },
+            {
+              "order_deg": [
+                0,
+                270,
+                180
+              ],
+              "check_deg": [
+                0,
+                180
+              ],
+              "cost_before_wait": 48,
+              "wait_budget_per_check": "4"
+            },
+            {
+              "order_deg": [
+                0,
+                180,
+                270
+              ],
+              "check_deg": [
+                0,
+                180,
+                270
+              ],
+              "cost_before_wait": 48,
+              "wait_budget_per_check": "8/3"
+            }
+          ]
+        },
+        {
+          "blocked_deg": 180,
+          "fixed_cost": 68,
+          "choices": [
+            {
+              "order_deg": [
+                0,
+                90,
+                270
+              ],
+              "check_deg": [
+                270
+              ],
+              "cost_before_wait": 64,
+              "wait_budget_per_check": "4"
+            },
+            {
+              "order_deg": [
+                0,
+                90,
+                270
+              ],
+              "check_deg": [
+                90,
+                270
+              ],
+              "cost_before_wait": 60,
+              "wait_budget_per_check": "4"
+            },
+            {
+              "order_deg": [
+                0,
+                90,
+                270
+              ],
+              "check_deg": [
+                0,
+                90,
+                270
+              ],
+              "cost_before_wait": 60,
+              "wait_budget_per_check": "8/3"
+            }
+          ]
+        },
+        {
+          "blocked_deg": 270,
+          "fixed_cost": 72,
+          "choices": [
+            {
+              "order_deg": [
+                0,
+                90,
+                180
+              ],
+              "check_deg": [
+                180
+              ],
+              "cost_before_wait": 64,
+              "wait_budget_per_check": "8"
+            },
+            {
+              "order_deg": [
+                0,
+                90,
+                180
+              ],
+              "check_deg": [
+                0,
+                180
+              ],
+              "cost_before_wait": 64,
+              "wait_budget_per_check": "4"
+            },
+            {
+              "order_deg": [
+                0,
+                90,
+                180
+              ],
+              "check_deg": [
+                0,
+                90,
+                180
+              ],
+              "cost_before_wait": 64,
+              "wait_budget_per_check": "8/3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "interval_deg": [
+        40,
+        50
+      ],
+      "plans": [
+        {
+          "blocked_deg": 0,
+          "fixed_cost": 96,
+          "choices": [
+            {
+              "order_deg": [
+                90,
+                180,
+                270
+              ],
+              "check_deg": [
+                270
+              ],
+              "cost_before_wait": 92,
+              "wait_budget_per_check": "4"
+            },
+            {
+              "order_deg": [
+                90,
+                180,
+                270
+              ],
+              "check_deg": [
+                90,
+                270
+              ],
+              "cost_before_wait": 92,
+              "wait_budget_per_check": "2"
+            },
+            {
+              "order_deg": [
+                90,
+                180,
+                270
+              ],
+              "check_deg": [
+                90,
+                180,
+                270
+              ],
+              "cost_before_wait": 84,
+              "wait_budget_per_check": "4"
+            }
+          ]
+        },
+        {
+          "blocked_deg": 90,
+          "fixed_cost": 56,
+          "choices": [
+            {
+              "order_deg": [
+                0,
+                270,
+                180
+              ],
+              "check_deg": [
+                180
+              ],
+              "cost_before_wait": 48,
+              "wait_budget_per_check": "8"
+            },
+            {
+              "order_deg": [
+                0,
+                270,
+                180
+              ],
+              "check_deg": [
+                0,
+                180
+              ],
+              "cost_before_wait": 48,
+              "wait_budget_per_check": "4"
+            },
+            {
+              "order_deg": [
+                0,
+                180,
+                270
+              ],
+              "check_deg": [
+                0,
+                180,
+                270
+              ],
+              "cost_before_wait": 48,
+              "wait_budget_per_check": "8/3"
+            }
+          ]
+        },
+        {
+          "blocked_deg": 180,
+          "fixed_cost": 68,
+          "choices": [
+            {
+              "order_deg": [
+                0,
+                90,
+                270
+              ],
+              "check_deg": [
+                270
+              ],
+              "cost_before_wait": 64,
+              "wait_budget_per_check": "4"
+            },
+            {
+              "order_deg": [
+                0,
+                90,
+                270
+              ],
+              "check_deg": [
+                90,
+                270
+              ],
+              "cost_before_wait": 60,
+              "wait_budget_per_check": "4"
+            },
+            {
+              "order_deg": [
+                0,
+                90,
+                270
+              ],
+              "check_deg": [
+                0,
+                90,
+                270
+              ],
+              "cost_before_wait": 60,
+              "wait_budget_per_check": "8/3"
+            }
+          ]
+        },
+        {
+          "blocked_deg": 270,
+          "fixed_cost": 72,
+          "choices": [
+            {
+              "order_deg": [
+                0,
+                90,
+                180
+              ],
+              "check_deg": [
+                180
+              ],
+              "cost_before_wait": 64,
+              "wait_budget_per_check": "8"
+            },
+            {
+              "order_deg": [
+                0,
+                90,
+                180
+              ],
+              "check_deg": [
+                0,
+                180
+              ],
+              "cost_before_wait": 64,
+              "wait_budget_per_check": "4"
+            },
+            {
+              "order_deg": [
+                0,
+                90,
+                180
+              ],
+              "check_deg": [
+                0,
+                90,
+                180
+              ],
+              "cost_before_wait": 64,
+              "wait_budget_per_check": "8/3"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
