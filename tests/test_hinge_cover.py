@@ -2676,3 +2676,30 @@ def test_schedule_sensitivity_against_direct_tours_and_break_even():
     assert cases[13]["winners"][2]["fixed_penalty_ms"]["6"]==1.050558
     assert [max(w["fixed_penalty_ms"][k] for c in cases for w in c["winners"])
             for k in ("5","6")]==[37.005107,65.095813]
+
+
+def test_fixed_route_clearance_across_all_motion_profiles():
+    import hashlib
+    import json
+    from itertools import product
+
+    data = REFERENCE.parent
+    r = json.loads((data/"workcell-web-400-profile-clearance.json").read_text())
+    inputs = {}
+    for key,digest in r["inputs"].items():
+        raw = (data/f"workcell-web-400-{key}.json").read_bytes()
+        assert hashlib.sha256(raw).hexdigest()==digest
+        inputs[key] = json.loads(raw)
+    assert r["target"]=="bushing-3-4" and r["standoff_um"]==930
+    for n,plan in ((5,inputs["five-stop"]),(6,inputs["schedule-travel"]["clearance"])):
+        record = r["results"][str(n)]
+        assert record["source_min_um"]>582 and record["other_decoded_min_um"]>80
+        assert all(len(sites)==36 for sites in plan["results"].values())
+        baseline, = plan["results"]["decoded.glb"][r["target"]]["concurrent"]["refined"]
+        profiles = {(c["speed_mm_s"],c["acceleration_mm_s2"],c["roll_speed_deg_s"]):c for c in record["cases"]}
+        assert set(profiles)==set(product((50,100,150),(500,1000,1500),(45,90,135)))
+        assert profiles[100,1000,90]["leg_margins_um"]==[min(leg.values()) for leg in baseline["legs"]]
+        for row in profiles.values():
+            legs = row["leg_margins_um"]
+            assert len(legs)==n+1 and row["minimum_um"]==min(legs)
+            assert .934<row["minimum_um"]<.935

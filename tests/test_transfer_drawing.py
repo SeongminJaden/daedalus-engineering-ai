@@ -973,3 +973,23 @@ def test_shop_grid_origin_reserve_matches_total_error_and_preserves_component_wi
     assert row(1.25,0)["angular_alignment"]==row(1.25,None)["angular_alignment"]
     with pytest.raises(ValueError):
         row(1,-1)
+
+
+def test_shop_datum_capacity_reselects_mount_and_replays_next_error():
+    path = Path(__file__).resolve().parents[1]/"docs/physical_ai/transfer-shaft-collision.urdf"
+    spec = dict(mating_axis_pivot_x_mm=100,pocket_x_mm=(-1,201),housing_axis_tilt_deg=0,pin_axis_tilt_deg=0,
+                mating_pivot_window_mm=(80,120),size_mating_pivot_interval=True,pivot_grid_step_mm=5,
+                pivot_keepouts_mm=[(102,106)],pivot_shop_tolerances_mm=[1],pivot_channel_shop_tolerances_mm=[.5],
+                shop_angular_headroom_deg=.001,pivot_service_clearance_mm=.5)
+    def candidate(datum,inverse=False):
+        r = drawing.check_collision_fit(path,20,13,.08,**spec,shop_grid_origin_tolerance_mm=datum,
+                                       size_shop_grid_origin_tolerance=inverse)
+        return r["mating_axis_tilt"]["pivot_design"]["placement"]["joint_shop_tolerance_comparison"]["candidates"][0]
+    row = candidate(0,True)
+    assert row["recommended_x_mm"]==100
+    sizing = row["grid_origin_sizing"]
+    assert sizing["recommended_x_mm"]==90 and sizing["maximum_total_datum_tolerance_mm"]==8.5
+    passing = candidate(8.5)
+    assert passing["meets_angular_headroom"] and passing["service_gap_verification"]==sizing["service_gap_verification"]
+    assert candidate(sizing["next_tolerance_mm"])["available_count"]==0
+    assert candidate(9,True)["grid_origin_sizing"]==sizing

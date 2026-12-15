@@ -14595,3 +14595,18 @@ verify the fixed five-stop circuit's clearance across the sampled
 motion profiles. WEB guide checked. Sign-in prevents refreshing the
 last observed 13 pending reports and 43 credits. No upload, report
 or credit use.
+
+### Total datum allowance and concurrent profile clearance
+
+2026-12-16 KST. At X = 92 mm with 0.0001° extra angular headroom
+and a 3.001 mm service gap, the static model permits ±0.049 mm
+total datum error for the ±1.25/±0.40 mm pair and ±0.123053 mm
+for ±1.25/±0.25 mm. Clearance limits the former and housing
+alignment the latter.
+
+The [job 400 profile sweep](pai-2-compression.md#clearance-under-changing-axis-speeds)
+retains 0.934 µm beyond the reserve for both fixed orders across
+27 profiles each. Next, test the alternative orders selected by
+the timing sweep before treating their modeled gains as feasible.
+WEB guide reviewed. Sign-in prevents refreshing the last observed
+13 pending reports and 43 credits. No upload, report or credit use.

@@ -4883,6 +4883,33 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Clearance under changing axis speeds
+
+For the original five-stop and six-stop orders, we varied the
+concurrent translation and roll profiles over the [timing grid](#route-choice-under-motion-and-settling-uncertainty).
+Settling adds dwell at a stationary endpoint. Its four durations
+therefore share one geometric test per profile. The 27 profiles
+per order cover the 108 timing scenarios for that order.
+
+On both routes the archived arbitrary-yaw sweep applies to all
+36 source positions and 35 decoded positions because the path
+segments are unchanged. At bushing-3-4 on the decoded mesh, we
+recomputed the coupled translation and rotation at each profile.
+Each moving phase uses 32 subintervals with ±5° yaw tracking
+error, up to 2° tilt, ±200 µm lateral drift per axis and 50 µm
+downward error.
+
+Both orders retain a lower bound of 0.934 µm of vertical margin
+beyond the 100 µm normal reserve at 930 µm standoff. The common
+bound comes from the geometric enclosure. It does not imply
+identical physical gaps at different speeds. The model excludes
+speed-dependent vibration, deflection and tracking errors beyond
+the prescribed bounds. Alternative visit orders require their own
+sweeps.
+
+Run `python -m scripts.check_profile_clearance` for the
+[profile and leg margins](workcell-web-400-profile-clearance.json).
+
 ### Route choice under motion and settling uncertainty
 
 The [3.949 ms advantage](#travel-at-equal-error-tolerance) of six
@@ -4909,8 +4936,8 @@ order in each of the 108 scenarios was 37.005 ms for the original
 five-stop circuit and 65.096 ms for the six-stop circuit. Of these
 two, the five-stop order limits the worst modeled delay. The grid
 does not describe a probability distribution. These are timing
-comparisons only. The changed speed profiles and alternative orders
-still require clearance checks.
+comparisons only. The [clearance study](#clearance-under-changing-axis-speeds)
+covers the two original orders.
 
 Run `python -m scripts.check_schedule_sensitivity` for the
 [orders, crossover times and fixed-route penalties](workcell-web-400-schedule-sensitivity.json).
