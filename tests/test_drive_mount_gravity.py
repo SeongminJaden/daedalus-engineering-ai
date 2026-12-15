@@ -2190,3 +2190,25 @@ def test_opposed_screw_motor_sums_both_contacts_and_bounds_steady_preload():
     assert r["pad"]["required_pad_radius_m"] is None and not r["pad"]["passes"]
     for bad in (dict(closing_efficiency=0.),dict(motor_to_screw_ratio=-1.),dict(lead_per_jaw_m_per_rev=True),dict(motor_torque_limit_nm=-1.)):
         with pytest.raises(ValueError): _parallel_jaw_inputs(dict(spec,opposed_screw_drive=dict(drive,**bad)))
+
+
+def test_opposed_screw_rest_to_rest_gap_timing_shape_boundary_and_disabled_axes():
+    from projects.manipulator.drive_mount_gravity import _screw_free_approach
+    def run(gap,budget,speed=2.,accel=4.):
+        return _screw_free_approach(dict(lead_per_jaw_m_per_rev=math.pi,motor_to_screw_ratio=1.,
+                free_approach=dict(gap_reduction_m=gap,time_budget_s=budget,motor_max_speed_rad_s=speed,
+                                   motor_max_acceleration_rad_s2=accel)))
+    tri = run(.25,.5)
+    assert tri["profile"]=="triangular" and tri["passes"] and tri["peak_speed_rad_s"]==1.
+    switch = run(1.,1.)
+    assert switch["profile"]=="triangular" and switch["cruise_time_s"]==0. and switch["passes"]
+    trap = run(3.,2.)
+    assert trap["profile"]=="trapezoidal" and trap["passes"] and trap["acceleration_time_s"]==.5
+    assert trap["cruise_time_s"]==1. and trap["minimum_time_s"]==2.
+    assert not run(3.,math.nextafter(2.,0.))["passes"]
+    assert run(0.,0.,0.,0.)["passes"] and not run(1.,100.,0.,4.)["feasible"]
+    assert not run(1.,100.,2.,0.)["passes"]
+    t = run(.3,2.)["minimum_time_s"]
+    assert run(.3,t)["passes"] and not run(.3,math.nextafter(t,0.))["passes"]
+    for bad in (-.1,True,math.inf):
+        with pytest.raises(ValueError): run(bad,1.)

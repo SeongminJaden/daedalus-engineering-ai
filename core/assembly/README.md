@@ -9589,3 +9589,32 @@ lead divided by `2π × reduction × closing efficiency`. This virtual-work
 calculation models slow forward closure under the specified load. Starting
 friction, acceleration, reverse efficiency, self-locking, holding current
 and heating need separate data.
+
+#### Time the unloaded approach to the workpiece
+
+A symmetric opposed screw closes the jaw gap by twice the per-jaw travel.
+The approach starts and ends at zero motor speed. Supply the available
+motor speed and equal acceleration/deceleration limits for this unloaded
+move, together with its time budget.
+
+```sh
+jq '.static_holding_path.parallel_jaw_grasp.opposed_screw_drive.free_approach={
+      gap_reduction_m:0.024,time_budget_s:0.75,motor_max_speed_rad_s:200,
+      motor_max_acceleration_rad_s2:800}' \
+  /tmp/daedalus-pad-screw.json > /tmp/daedalus-screw-approach.json
+d=docs/physical_ai
+.venv/bin/python -m projects.manipulator.drive_mount_gravity \
+  "$d/offset-grip-flex-bom.csv" "$d/offset-grip-flex-masses.json" \
+  "$d/offset-grip-mount-poses.json" --static-loads /tmp/daedalus-screw-approach.json \
+  | jq '.static_holding.static_holding_path.parallel_jaw_grasp.soft_finger_pad.opposed_screw_drive |
+        {loaded_torque_passes:.passes,free_approach}'
+```
+
+A 24 mm gap reduction with 2 mm lead per jaw requires **6 screw revolutions**
+and **24 motor revolutions** at 4:1 reduction. The motor accelerates for
+0.25 s, cruises for 0.503982 s at 200 rad/s, and decelerates for 0.25 s.
+The minimum time of **1.003983 s** (rounded upward) exceeds the 0.75 s
+budget by approximately 0.254 s. Shorter strokes can use a triangular
+speed profile. The acceleration limit is a supplied free-motion capability.
+The calculation excludes contact dynamics, preload buildup, jerk, and
+controller latency. The caller allocates this time in the handling schedule.

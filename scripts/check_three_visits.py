@@ -21,7 +21,7 @@ def choose(parts):
     return max(permutations(range(4),2),key=lambda p:scores(parts,*p)[::-1])
 
 
-def recovery(parts, blocked):
+def recovery(parts, blocked, wide_angles=range(4)):
     """Minimize readings for the original two-loss IDs, then minimize visits."""
     angles = [i for i in range(4) if i!=blocked]
     targets = [r for r in parts if sum(r["minimum_outliers"])>2]
@@ -29,6 +29,8 @@ def recovery(parts, blocked):
     options = [(n,m) for n in range(4) for m in range(4) if 1<=n+m<=3]
     plans = []
     for plan in product(options,repeat=3):
+        if any(m and a not in wide_angles for a,(_,m) in zip(angles,plan)):
+            continue
         def hits(r):
             return sum(n*r["minimum_outliers"][a]+m*r["paired"][a]
                        for a,(n,m) in zip(angles,plan))
@@ -41,7 +43,29 @@ def recovery(parts, blocked):
                 schedule=[dict(angle_deg=90*a,four_site=n,eight_site=m) for a,(n,m) in zip(angles,plan)])
 
 
-def study(data, recover=False):
+def field_study(rows, offsets):
+    import numpy as np
+    from scripts.check_bushing_transfer import mirrored_offsets
+
+    # Axis-aligned sensor, recentered on the pattern. Include the full swept spot.
+    spots = np.array(offsets)
+    def span(pattern):
+        return (np.ptp(pattern,axis=0)+2*(40+50)).tolist()
+    narrow,wide = span(spots),span(mirrored_offsets(spots))
+    cases = []
+    for width,height in ((6400,2400),(2400,6400),(6400,6400),(6000,6000)):
+        def fits(size,i):
+            x,z = size if i%2==0 else size[::-1]
+            return x<=width and z<=height
+        if not all(fits(narrow,i) for i in range(4)):
+            raise ValueError("The four-site control must fit every direction")
+        angles = [i for i in range(4) if fits(wide,i)]
+        cases.append(dict(field_um=[width,height],paired_deg=[90*i for i in angles],
+                          plans=[recovery(rows,b,angles) for b in range(4)]))
+    return dict(four_site_um=narrow,eight_site_um=wide,cases=cases)
+
+
+def study(data, recover=False, field=False):
     path = data/"workcell-web-400-mirror.json"
     prior = json.loads(path.read_bytes())
     base = json.loads((data/"workcell-web-400-quarter-turns.json").read_text())
@@ -50,13 +74,13 @@ def study(data, recover=False):
         r["name"]!=b["name"] or r["minimum_outliers"]!=b["minimum_outliers"]
         for r,b in zip(rows,base["rows"],strict=True)):
         raise ValueError("Four-visit control mismatch")
-    if recover:
+    if recover or field:
         if any(prior[k]!=base[k] for k in ("step_um","offsets_um")) or any(
                 len(r["paired"])!=4 or any(not s<=p<=s+4 for s,p in
                 zip(r["minimum_outliers"],r["paired"],strict=True)) for r in rows):
             raise ValueError("Inconsistent paired control")
-        return dict(sha256=prior["sha256"],mirror_report_sha256=hashlib.sha256(path.read_bytes()).hexdigest(),
-                    cases=[recovery(rows,b) for b in range(4)])
+        result = field_study(rows,prior["offsets_um"]) if field else dict(cases=[recovery(rows,b) for b in range(4)])
+        return dict(sha256=prior["sha256"],mirror_report_sha256=hashlib.sha256(path.read_bytes()).hexdigest(),**result)
     cases = [dict(eight_site_deg=90*p,omitted_deg=90*s,coverage=scores(rows,p,s))
              for p,s in permutations(range(4),2)]
     folds = []
@@ -74,5 +98,7 @@ def study(data, recover=False):
 
 if __name__=="__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--recover",action="store_true",help="Mix four and eight sites after losing one approach")
-    print(json.dumps(study(Path("docs/physical_ai"),parser.parse_args().recover),indent=2))
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--field",action="store_true",help="Constrain paired visits by a fixed sensor field")
+    mode.add_argument("--recover",action="store_true",help="Mix four and eight sites after losing one approach")
+    print(json.dumps(study(Path("docs/physical_ai"),**vars(parser.parse_args())),indent=2))

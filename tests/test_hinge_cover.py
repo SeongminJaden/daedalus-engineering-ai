@@ -483,3 +483,25 @@ def test_mixed_pass_recovery_replays_every_original_two_loss_id():
         for part in targets:
             assert sum(r["four_site"]*part["minimum_outliers"][r["angle_deg"]//90]+
                        r["eight_site"]*part["paired"][r["angle_deg"]//90] for r in plan)>2
+
+
+def test_probe_window_respects_rotated_spots_and_reproduces_controls():
+    import json
+    from scripts.check_three_visits import study
+    from scripts.check_probe_order import study as four_only
+
+    data = REFERENCE.parent
+    report = study(data,field=True)
+    assert report==json.loads((data/"workcell-web-400-probe-field.json").read_text())
+    assert report["four_site_um"]==[1180,2180]
+    assert report["eight_site_um"]==[1180,6150]
+    landscape,portrait,large,small = report["cases"]
+    assert landscape["paired_deg"]==[90,270] and portrait["paired_deg"]==[0,180]
+    assert large["plans"]==study(data,recover=True)["cases"]
+    baseline = four_only(data,recover=True)["worst_cases"][-4:]
+    assert [(p["retained"],p["visits"]) for p in small["plans"]]==[
+        (p["recovered_total"],p["minimum_visits"]) for p in baseline]
+    for case in report["cases"]:
+        for plan in case["plans"]:
+            for stop in plan["schedule"]:
+                assert not stop["eight_site"] or stop["angle_deg"] in case["paired_deg"]

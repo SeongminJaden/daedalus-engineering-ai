@@ -4883,6 +4883,37 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Sensor field for mirrored sites
+
+How much of the inspection plane must a single exposure cover?
+We assumed an axis-aligned rectangular field with fixed orientation,
+recentered on each nominal pattern. Each edge needs 40 µm for half
+the square spot and 50 µm for registration relative to the window.
+The four-site envelope at 0° is 1.18 × 2.18 mm. Reflection expands
+the second dimension to 6.15 mm. A quarter turn swaps the dimensions.
+
+We restricted the mixed-pattern search below to passes that fit in
+full. Each cell gives the number of original IDs retained out of 13
+and the required readings per part in parentheses. The two-reading
+loss budget applies across the entire sequence.
+
+| Field X × Z (mm) | Blocked 0° | Blocked 90° | Blocked 180° | Blocked 270° |
+| --- | ---: | ---: | ---: | ---: |
+| 6.4 × 2.4 | 12 (36) | 13 (28) | 13 (36) | 13 (32) |
+| 2.4 × 6.4 | 13 (44) | 13 (20) | 11 (16) | 13 (40) |
+| 6.4 × 6.4 | 13 (44) | 13 (20) | 13 (36) | 13 (32) |
+| 6 × 6 | 12 (36) | 13 (28) | 11 (16) | 12 (28) |
+
+For a known obstruction, the rectangular field can recover all 13
+IDs by selecting its orientation before the run. Neither fixed
+orientation works for every obstruction. The smaller square admits
+only the four-site pattern. We excluded partial spots, stitching,
+lens distortion and physical clearance. The field dimensions describe
+the object plane, with no assumed focal length or working distance.
+
+Run `python -m scripts.check_three_visits --field` for
+[window dimensions and feasible schedules](workcell-web-400-probe-field.json).
+
 ### Mixed probe patterns with one blocked approach
 
 The original four-site probe left two baseline bushings unresolved

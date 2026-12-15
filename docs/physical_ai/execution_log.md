@@ -13061,3 +13061,31 @@ recovered the 13 baseline guarantees for each single blocked direction
 in offline replay. The guide and issue queue were checked. All 13
 reports remained New without replies. No uploads or new reports.
 Balance 43 credits.
+
+### Gripper approach time and reduction
+
+We compared four reductions for a 24 mm [free approach](../../core/assembly/README.md#time-the-unloaded-approach-to-the-workpiece)
+with an illustrative 1.05 s deadline, 200 rad/s speed ceiling and
+800 rad/s² acceleration and braking limits. At contact, a separate
+slow closure must support the 300 N command with ±10 N error, 420 N
+individual jaw limit, 17 mm pads and 0.110 N·m available motor torque.
+The opposed screw has 2 mm lead per jaw and 50% forward efficiency.
+
+| Reduction | Minimum approach (s) | Nominal closing torque (N·m) | Limiting result |
+| ---: | ---: | ---: | --- |
+| 3:1 | 0.8155 | 0.12732 | Exceeds torque |
+| 4:1 | 1.0040 | 0.09549 | Passes both |
+| 5:1 | 1.1925 | 0.07639 | Misses deadline |
+| 6:1 | 1.3810 | 0.06366 | Misses deadline |
+
+The 4:1 case leaves 46 ms before the approach deadline. A 6 mm
+control at the same reduction reaches only 173.66 rad/s and stops
+after 0.4342 s. These are kinematic bounds under assumed motor limits.
+Contact settling, force buildup and thermal duty remain unmeasured.
+Run `python -m scripts.check_transfer_holding --approach` for the
+[five profiles and load checks](offset-grip-transfer-approach.json).
+
+WEB job 400 [sensor field replay](pai-2-compression.md#sensor-field-for-mirrored-sites)
+identified the 6.15 mm long-axis requirement for complete mirrored
+passes. The WEB guide and queue were checked. All 13 reports remained
+New without replies. No upload or new report. Balance 43 credits.

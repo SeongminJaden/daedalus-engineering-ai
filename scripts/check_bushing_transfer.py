@@ -106,11 +106,14 @@ def quarter_turns(scenes, name, axis, offsets, step, bound, limit, tables=None):
     return dict(name=name,minimum_outliers=visits,total=sum(visits))
 
 
+def mirrored_offsets(offsets):
+    return np.vstack((offsets,offsets*[1,-1]+[0,3970]))
+
+
 def mirrored_visits(scenes, name, axis, offsets, step, bound, limit):
     """Probe reflected sites in one visit, sharing the XZ registration shift."""
     local = np.array([.017005,-.001985])
-    mirror = offsets*[1,-1]+[0,3970]
-    pattern = np.vstack((offsets,mirror))
+    pattern = mirrored_offsets(offsets)
     original,paired = [],[]
     for _ in range(4):
         source,export = [read_spots(scene,name,axis+local,pattern,step) for scene in scenes]

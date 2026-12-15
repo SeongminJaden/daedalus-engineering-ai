@@ -16,7 +16,7 @@ from .arm import Section, build_arm, starting_sections
 from .cable_bends import rounded_segments, rounded_box_clearance
 from .payload import _sample_poses, _section_changes, _unique_names, load_waypoints
 from .startup_drive_catalog import _running_curve
-from .startup_torque import _changed_forearm_length, _motor_point, _shaft_curve_check
+from .startup_torque import _changed_forearm_length, _motor_point, _shaft_curve_check, _rest_to_rest, _speed_bound
 
 
 _GEOMETRY = ("length_change_m","outer_height_m","outer_width_m","nominal_wall_m")
@@ -1331,6 +1331,33 @@ def _payload_point_acceleration(fk,names,point,qd,qdd):
     return linear
 
 
+def _screw_free_approach(drive):
+    spec = drive["free_approach"]
+    keys = {"gap_reduction_m","time_budget_s","motor_max_speed_rad_s","motor_max_acceleration_rad_s2"}
+    if (not isinstance(spec,dict) or spec.keys()!=keys
+            or any(type(x) not in (int,float) or not math.isfinite(x) or x<0 for x in spec.values())):
+        raise ValueError("Free approach requires nonnegative finite gap reduction, time budget, motor speed and acceleration bounds")
+    gap = Fraction(spec["gap_reduction_m"])
+    turns = gap/(2*Fraction(drive["lead_per_jaw_m_per_rev"]))
+    travel = turns*Fraction(math.tau)*Fraction(drive["motor_to_screw_ratio"])
+    speed,accel = spec["motor_max_speed_rad_s"],spec["motor_max_acceleration_rad_s2"]
+    plan = _rest_to_rest(travel,dict(feasible=True,minimum_rad_s=-speed,maximum_rad_s=speed),(-accel,accel))
+    plan.update(travel_rad=float(travel),gap_reduction_m=float(gap),screw_revolutions=float(turns),
+                time_budget_s=spec["time_budget_s"],time_margin_s=None,passes=False)
+    if plan["feasible"]:
+        minimum = 0.
+        if plan["profile"]=="triangular":
+            minimum = _speed_bound(4*travel/Fraction(accel),lower=True)
+        elif plan["profile"]=="trapezoidal":
+            exact = travel/Fraction(speed)+Fraction(speed)/Fraction(accel)
+            minimum = float(exact)
+            if Fraction(minimum)<exact:
+                minimum = math.nextafter(minimum,math.inf)
+        plan.update(minimum_time_s=minimum,time_margin_s=spec["time_budget_s"]-minimum,
+                    passes=spec["time_budget_s"]>=minimum)
+    return plan
+
+
 def _parallel_jaw_inputs(spec):
     fields = {"jaw_normal_tool","friction_coefficient"}
     if not isinstance(spec,dict) or not fields<=spec.keys() or spec.keys()-fields-{"preload_per_jaw_n","contact_spacing_m","contact_midpoint_tool_m","soft_finger_pad_radius_m","max_mean_pad_pressure_pa","preload_tolerance_n","preload_step_n","max_jaw_force_n","opposed_screw_drive"}:
@@ -1376,8 +1403,8 @@ def _parallel_jaw_inputs(spec):
     if "opposed_screw_drive" in spec:
         drive = spec["opposed_screw_drive"]
         keys = {"lead_per_jaw_m_per_rev","motor_to_screw_ratio","closing_efficiency","motor_torque_limit_nm"}
-        if (pressure is None or not isinstance(drive,dict) or drive.keys()!=keys
-                or any(type(v) not in (float,int) or not math.isfinite(v) for v in drive.values())
+        if (pressure is None or not isinstance(drive,dict) or not keys<=drive.keys() or drive.keys()-keys-{"free_approach"}
+                or any(type(drive[k]) not in (float,int) or not math.isfinite(drive[k]) for k in keys)
                 or drive["lead_per_jaw_m_per_rev"]<=0 or drive["motor_to_screw_ratio"]<=0
                 or not 0<drive["closing_efficiency"]<=1 or drive["motor_torque_limit_nm"]<0):
             raise ValueError("Opposed screw sizing requires finite-pad pressure analysis, positive per-jaw lead and ratio, efficiency in (0,1] and nonnegative motor torque limit")
@@ -1392,6 +1419,8 @@ def _parallel_jaw_inputs(spec):
         screw = (upper,dict(inputs=drive,sum_normal_reactions_n=2*preload,
                     required_motor_closing_torque_nm=float(demand),motor_torque_headroom_nm=float(rating-demand),
                     maximum_mean_preload_per_jaw_n=upper_float,passes=demand<=rating))
+        if "free_approach" in drive:
+            screw[1]["free_approach"] = _screw_free_approach(drive)
     return unit/np.linalg.norm(unit),mu,preload,spacing,midpoint,radius,pressure,max_force,screw
 
 
