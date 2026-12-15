@@ -262,18 +262,23 @@ def export_collision_urdf(data, destination, *, max_error_um=None, manufacturing
     destination.write_text(_shaft_urdf(blank,mesh.name,collision_blank=envelope,sectors=sectors),encoding="utf-8")
 
 
-def _axial_positioning(low, high, step_mm, uncertainty_mm):
+def _axial_positioning(low, high, step_mm, uncertainty_mm, stroke_mm=None):
     from fractions import Fraction
 
     uncertainty = Fraction(str(uncertainty_mm or 0))
-    left,right = low+uncertainty,high-uncertainty
+    start,end = (Fraction(str(v)) for v in (stroke_mm or (0,0)))
+    left,right = low+uncertainty-start,high-uncertainty-end
     result = dict(position_uncertainty_mm=float(uncertainty),step_mm=step_mm,
                   robust_command_interval_mm=[float(left),float(right)] if left<=right else None,
                   zero_command_passes=left<=0<=right,feasible=False)
+    if stroke_mm is not None:
+        result["stroke_offsets_mm"] = list(stroke_mm)
     if low>high:
         return dict(result,status="pocket_too_short")
-    if left>right:
+    if high-low<2*uncertainty:
         return dict(result,status="uncertainty_exceeds_pocket")
+    if left>right:
+        return dict(result,status="stroke_exceeds_available_travel")
     middle = (left+right)/2
     command = middle
     if step_mm is not None:
@@ -285,13 +290,17 @@ def _axial_positioning(low, high, step_mm, uncertainty_mm):
         index = min(last,max(first,math.ceil(middle/step-Fraction(1,2))))
         command = index*step
         result.update(first_grid_index=first,last_grid_index=last,grid_count=last-first+1,recommended_index=index)
+    if stroke_mm is not None:
+        result["actual_translation_range_mm"] = [float(command+start-uncertainty),float(command+end+uncertainty)]
+        margins = dict(minimum_stroke_left=command-left,maximum_stroke_right=right-command)
+        result["limiting_endpoints"] = [key for key,value in margins.items() if value==min(margins.values())]
     return dict(result,status="feasible",feasible=True,recommended_command_mm=float(command),
                 recommended_command_exact_mm=str(command),worst_left_margin_mm=float(command-left),
                 worst_right_margin_mm=float(right-command),worst_end_margin_mm=float(min(command-left,right-command)))
 
 
 def check_collision_fit(path, housing_bore_mm, pin_diameter_mm, radial_clearance_mm=0., *,
-                        pocket_x_mm=None, end_clearance_mm=None, axial_step_mm=None, axial_uncertainty_mm=None):
+                        pocket_x_mm=None, end_clearance_mm=None, axial_step_mm=None, axial_uncertainty_mm=None, axial_stroke_mm=None):
     """Check coaxial cylindrical counterparts against the emitted axial box compound."""
     from xml.etree import ElementTree as ET
 
@@ -299,7 +308,11 @@ def check_collision_fit(path, housing_bore_mm, pin_diameter_mm, radial_clearance
            for v in (housing_bore_mm,pin_diameter_mm,radial_clearance_mm)) or housing_bore_mm<=0 or pin_diameter_mm<=0:
         raise ValueError("Housing and pin diameters must be positive and required radial clearance nonnegative")
     from fractions import Fraction
-    positioning = axial_step_mm is not None or axial_uncertainty_mm is not None
+    positioning = axial_step_mm is not None or axial_uncertainty_mm is not None or axial_stroke_mm is not None
+    if axial_stroke_mm is not None and (
+            not isinstance(axial_stroke_mm,(tuple,list)) or len(axial_stroke_mm)!=2 or
+            any(type(v) not in (int,float) or not math.isfinite(v) for v in axial_stroke_mm) or axial_stroke_mm[0]>axial_stroke_mm[1]):
+        raise ValueError("Supply two finite ordered stroke offsets in mm relative to the command")
     if axial_step_mm is not None and (type(axial_step_mm) not in (int,float) or not math.isfinite(axial_step_mm) or axial_step_mm<=0):
         raise ValueError("Axial step must be positive and finite")
     if axial_uncertainty_mm is not None and (type(axial_uncertainty_mm) not in (int,float) or not math.isfinite(axial_uncertainty_mm) or axial_uncertainty_mm<0):
@@ -370,7 +383,7 @@ def check_collision_fit(path, housing_bore_mm, pin_diameter_mm, radial_clearance
         report["passes"] = report["radial_passes"] and nominal
         report["combined_fit_after_axial_translation"] = report["radial_passes"] and feasible
         if positioning:
-            commands = _axial_positioning(low,high,axial_step_mm,axial_uncertainty_mm)
+            commands = _axial_positioning(low,high,axial_step_mm,axial_uncertainty_mm,axial_stroke_mm)
             report["axial_pocket"]["positioning"] = commands
             report["passes"] = report["radial_passes"] and commands["zero_command_passes"]
             report["combined_fit_after_axial_translation"] = report["radial_passes"] and commands["feasible"]
@@ -448,8 +461,9 @@ if __name__ == "__main__":
     parser.add_argument("--end-clearance-mm",type=float,help="Required clearance at each pocket end")
     parser.add_argument("--axial-step-mm",type=float,help="Optional zero-origin signed command grid step")
     parser.add_argument("--axial-uncertainty-mm",type=float,help="Symmetric error bound on actual axial position")
+    parser.add_argument("--axial-stroke-mm",type=float,nargs=2,metavar=("MIN","MAX"),help="Signed stroke offsets relative to the axial command in mm")
     args = parser.parse_args()
-    if (args.axial_step_mm is not None or args.axial_uncertainty_mm is not None) and args.pocket_x_mm is None:
+    if (args.axial_step_mm is not None or args.axial_uncertainty_mm is not None or args.axial_stroke_mm is not None) and args.pocket_x_mm is None:
         parser.error("Axial command settings require --pocket-x-mm")
     if args.end_clearance_mm is not None and args.pocket_x_mm is None:
         parser.error("--end-clearance-mm requires --pocket-x-mm")
@@ -472,7 +486,7 @@ if __name__ == "__main__":
         print(json.dumps(check_collision_fit(args.check_collision_fit,args.housing_bore_mm,args.pin_diameter_mm,
                                              args.radial_clearance_mm or 0.,pocket_x_mm=args.pocket_x_mm,
                                              end_clearance_mm=args.end_clearance_mm,axial_step_mm=args.axial_step_mm,
-                                             axial_uncertainty_mm=args.axial_uncertainty_mm),indent=2,allow_nan=False))
+                                             axial_uncertainty_mm=args.axial_uncertainty_mm,axial_stroke_mm=args.axial_stroke_mm),indent=2,allow_nan=False))
     elif args.collision_urdf:
         export_collision_urdf(root/"docs/physical_ai",args.collision_urdf,max_error_um=args.max_diametral_error_um,
                               manufacturing_envelope=args.manufacturing_envelope,center_offset_um=args.center_offset_um or 0.,

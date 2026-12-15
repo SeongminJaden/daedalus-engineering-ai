@@ -1738,3 +1738,37 @@ def test_final_handoff_tilt_loses_reserve_without_contact():
         assert level["min_normal_gap_um"]>=100
         assert all(c["poses"]==24 and c["min_normal_gap_um"]>0 for c in tilted)
         assert all(c["below_reserve"]==(4 if name=="decoded.glb" else 0) for c in tilted)
+
+
+def test_whole_micrometre_correction_on_flat_surface():
+    from scripts.check_handoff_range import tilt_cases
+
+    plane = np.array([[[-20000,0,-20000],[30000,0,-20000],[-20000,0,30000]]])
+    report = tilt_cases(plane,[np.zeros(2)],50,151,50,25,correct=True)
+    for c in report["cases"]:
+        angle = np.deg2rad(c["tilt_deg"])
+        expected = max(0,np.ceil(100*np.cos(angle)+4000*np.sqrt(2)*np.sin(angle)-101))
+        assert c["minimum_lift_um"]==expected
+    assert report["fixed_lift_um"]==49
+
+
+def test_handoff_correction_clears_all_poses_and_extends_sensor_range():
+    import json
+
+    data = REFERENCE.parent
+    report = json.loads((data/"workcell-web-400-handoff-correction.json").read_text())
+    prior = json.loads((data/"workcell-web-400-handoff-tilt.json").read_text())
+    assert report["inputs"]==prior["inputs"]
+    assert report["fixed_common_um"]==report["adaptive_common_um"]==[154,541]
+    for name,result in report["results"].items():
+        assert result["tilt_cases"]==prior["results"][name]["tilt_cases"]
+        correction = result["correction"]
+        expected = [0,3,7,18,36] if name=="decoded.glb" else [0]*5
+        assert [c["minimum_lift_um"] for c in correction["cases"]]==expected
+        assert correction["fixed_lift_um"]==max(expected)
+        for case in correction["cases"]:
+            if case["minimum_lift_um"]:
+                assert case["previous_gap_um"]<100
+            for key in ("fixed","adaptive"):
+                assert case[key]["min_normal_gap_um"]>=100
+                assert case[key]["below_reserve"]==0

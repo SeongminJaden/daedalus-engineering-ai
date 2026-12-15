@@ -4883,6 +4883,34 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Vertical correction for tilted exposures
+
+At bushing-2-8 a single **36 µm** vertical correction on the decoded
+mesh restores the 100 µm normal clearance target in all 99 sampled
+poses. The source requires no correction. The combined ray range
+increases from 154–505 µm to **154–541 µm**. Adjusting the lift for
+each tilt reduces the movement at smaller angles but does not reduce
+the overall range requirement.
+
+| Tilt | Smallest passing lift (µm) | Minimum gap after lift (µm) | Ray range after lift (µm) |
+| ---: | ---: | ---: | ---: |
+| 0° | 0 | 100.999 | 257–489 |
+| 0.05° | 3 | 100.340 | 258–494 |
+| 0.10° | 7 | 100.681 | 261–499 |
+| 0.25° | 18 | 100.704 | 268–515 |
+| 0.50° | 36 | 100.409 | 278–541 |
+
+Each row uses the angle-specific lift. Starting at the previously
+selected exposure heights, increase world Y in 1 µm steps and
+recompute the projected footprint. At 0.5°, 35 µm leaves only
+99.409 µm. Reclip the registered ray footprints at the passing
+heights and include the same depth allowance. The test covers
+stationary exposures only. Approach and return timing at the new
+heights have not been established.
+
+Run `python -m scripts.check_handoff_range --correct` to reproduce
+the [fixed and angle-specific corrections](workcell-web-400-handoff-correction.json).
+
 ### Head tilt at the final exposure
 
 At bushing-2-8 the fastest decoded handoff leaves just under 101 µm

@@ -14184,3 +14184,16 @@ reduced the minimum decoded clearance to 64.404 µm at 0.5°. Next,
 size the lift correction and recheck the ray interval after moving
 the head. WEB guide reviewed. Sign-in still blocks refreshing the
 last confirmed 13 pending reports and 43 credits. No upload or report.
+
+### Axial stroke feasibility and exposure correction
+
+2026-12-16 KST. With −5 to +10 µm relative travel and ±5 µm error,
+only the +10 µm shaft command meets the loaded example's 80 µm end
+clearance on the 10 µm grid. At maximum travel the right end governs
+with 3.735 µm of excess clearance.
+
+The [job 400 exposure correction](pai-2-compression.md#vertical-correction-for-tilted-exposures)
+needs 36 µm of additional lift for the decoded pose set. Next, check
+the corrected final approach under the same tilt conditions. WEB
+guide reviewed. Sign-in still blocks refreshing the last confirmed
+13 pending reports and 43 credits. No upload or new report.

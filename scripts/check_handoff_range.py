@@ -1,4 +1,4 @@
-"""Level-head range budget for the final job 400 reallocated exposure."""
+"""Inspection head range budget for the final job 400 reallocated exposure."""
 import argparse
 import hashlib
 import json
@@ -65,37 +65,64 @@ def continuous_extrema(triangles,center,half):
     return dict(min_um=float(heights.min()),max_um=float(heights.max()),patches=len(patches))
 
 
-def tilt_cases(triangles,sites,half,standoff,error,depth_error):
+def tilt_cases(triangles,sites,half,standoff,error,depth_error,*,correct=False):
     """Evaluate the underside and ray lengths in the rigid head frame."""
     # Bound the rotation of every vertex before culling distant triangles.
     angles = (0,.05,.1,.25,.5)
+    max_lift = 64 if correct else 0
     centered = triangles-[0,standoff,0]
-    reach = np.linalg.norm(centered,axis=2).max()+error
+    reach = np.linalg.norm(centered,axis=2).max()+error+max_lift
     pad = 2*reach*math.sin(math.radians(max(angles))/2)
     xz = centered[:,:,[0,2]]
     keep = ((xz.min(axis=1)<=4000+pad)&(xz.max(axis=1)>=-4000-pad)).all(axis=1)
     nearby = centered[keep]
-    cases = []
-    for angle in angles:
+    def evaluate(angle,lift,with_range):
         gaps,depths = [],[]
         for axis in (range(0,360,45) if angle else [0]):
             rot = pose_matrix(axis,angle)
             for shift in (-error,0,error):
-                local = (nearby-[0,shift,0])@rot
+                local = (nearby-[0,shift+lift,0])@rot
                 gap = -swept_peak(local,np.zeros(2),np.zeros(2),half=4000)
                 gaps.append((gap,axis,shift))
-                for site in sites:
-                    patch = continuous_extrema(local,site,half)
-                    depths.extend([-patch["max_um"],-patch["min_um"]])
+                if with_range:
+                    for site in sites:
+                        patch = continuous_extrema(local,site,half)
+                        depths.extend([-patch["max_um"],-patch["min_um"]])
         gap,axis,shift = min(gaps)
-        cases.append(dict(tilt_deg=angle,poses=len(gaps),min_normal_gap_um=gap,
-                          limiting_axis_deg=axis,limiting_shift_um=shift,
-                          below_reserve=sum(g<100 for g,_,_ in gaps),
-                          range_um=[math.floor(min(depths)-depth_error),math.ceil(max(depths)+depth_error)]))
-    return cases
+        row = dict(tilt_deg=angle,poses=len(gaps),min_normal_gap_um=gap,
+                   limiting_axis_deg=axis,limiting_shift_um=shift,
+                   below_reserve=sum(g<100 for g,_,_ in gaps))
+        if with_range:
+            row["range_um"] = [math.floor(min(depths)-depth_error),math.ceil(max(depths)+depth_error)]
+        return row
+
+    if correct:
+        # Raising the head changes the projected footprint. Reclip even at
+        # intermediate lifts instead of assuming clearance increases linearly.
+        best = {}
+        for lift in range(max_lift+1):
+            trial = [evaluate(angle,lift,False) for angle in angles]
+            for row in trial:
+                if not row["below_reserve"]:
+                    best.setdefault(row["tilt_deg"],lift)
+            if all(not r["below_reserve"] for r in trial):
+                break
+        else:
+            raise ValueError("No passing lift in the tested range")
+        cases = []
+        for angle in angles:
+            first = best[angle]
+            adaptive = evaluate(angle,first,True)
+            fixed = evaluate(angle,lift,True)
+            previous = evaluate(angle,first-1,False)["min_normal_gap_um"] if first else None
+            cases.append(dict(tilt_deg=angle,minimum_lift_um=first,previous_gap_um=previous,
+                              adaptive=adaptive,fixed=fixed))
+        return dict(fixed_lift_um=lift,cases=cases)
+    return [evaluate(angle,0,True) for angle in angles]
 
 
-def study(root,data,*,rays=False,continuous=False,tilt=False):
+def study(root,data,*,rays=False,continuous=False,tilt=False,correct=False):
+    tilt = tilt or correct
     continuous = continuous or tilt
     rays = rays or continuous
     raw = {k:(data/f"workcell-web-400-{k}.json").read_bytes()
@@ -176,6 +203,9 @@ def study(root,data,*,rays=False,continuous=False,tilt=False):
             results[filename]["tested_standoff_um"] = selected["standoff_um"]
             results[filename]["tilt_cases"] = tilt_cases(relative,sites,40+radius,
                 selected["standoff_um"],t["vertical_loss_um"],1000*control["depth_bound_mm"])
+            if correct:
+                results[filename]["correction"] = tilt_cases(relative,sites,40+radius,
+                    selected["standoff_um"],t["vertical_loss_um"],1000*control["depth_bound_mm"],correct=True)
     ranges = [c["required_um"] for r in results.values() for c in r["cases"]]
     report = dict(inputs={k:hashlib.sha256(v).hexdigest() for k,v in raw.items()},
                 target=handoff["target"],registrations=len(visible),visible_pairs=int(visible.sum()),
@@ -185,15 +215,20 @@ def study(root,data,*,rays=False,continuous=False,tilt=False):
         report["level_common_um"] = report.pop("common_um")
         spans = [c["range_um"] for r in results.values() for c in r["tilt_cases"]]
         report["tested_common_um"] = [min(x for x,y in spans),max(y for x,y in spans)]
+    if correct:
+        for strategy in ("adaptive","fixed"):
+            spans = [c[strategy]["range_um"] for r in results.values() for c in r["correction"]["cases"]]
+            report[strategy+"_common_um"] = [min(x for x,y in spans),max(y for x,y in spans)]
     return report
 
 
 if __name__=="__main__":
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--correct",action="store_true",help="Size whole-micrometre vertical corrections")
     parser.add_argument("--tilt",action="store_true",help="Check the fastest handoff at small head tilts")
     parser.add_argument("--continuous",action="store_true",help="Clip full spot footprints against the scene")
     parser.add_argument("--rays",action="store_true",help="Check individual rays in the full scene")
     args = parser.parse_args()
     print(json.dumps(study(Path("artifacts/beta/complex-workcell-001"),Path("docs/physical_ai"),
-                           rays=args.rays,continuous=args.continuous,tilt=args.tilt),
+                           rays=args.rays,continuous=args.continuous,tilt=args.tilt,correct=args.correct),
                      indent=2,allow_nan=False))

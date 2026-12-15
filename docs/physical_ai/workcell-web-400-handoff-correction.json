@@ -1,0 +1,616 @@
+{
+  "inputs": {
+    "return-handoff": "b6be6e6e8e1ab1c736dcbe2db0fbc12a21addbc3c41c45ab90fb546c2c8c9409",
+    "return-tracking": "f2aee89c2021954c16789a4ccd22c7ec05d19b977f8c7af3c3d65604df86cbd6",
+    "diagonal": "7d8cd463731f2d7ccfc451f9afe947e39ad2958d6ede85adaabe66fa87300bbb",
+    "magnitudes": "fad41b34ae597013d64b487aec07a9117bc95e6d1e7442e4ddec3bb15a2e6224"
+  },
+  "target": "bushing-2-8",
+  "registrations": 25,
+  "visible_pairs": 125,
+  "site_indices": [
+    0,
+    1,
+    2,
+    3,
+    6
+  ],
+  "results": {
+    "workcell.glb": {
+      "cases": [
+        {
+          "peak_um": 0.0,
+          "standoff_um": 250.0,
+          "required_um": [
+            174,
+            325
+          ],
+          "mean_required_um": [
+            174,
+            325
+          ]
+        }
+      ],
+      "allowance_um": 75.0,
+      "max_step_difference_um": 0.0,
+      "ray_extrema": [
+        {
+          "step_um": 5,
+          "min_um": 0.00047683712534052347,
+          "max_um": 0.00047683712534052347,
+          "samples_per_spot": 289
+        },
+        {
+          "step_um": 2.5,
+          "min_um": 0.00047683712534052347,
+          "max_um": 0.00047683712534052347,
+          "samples_per_spot": 1089
+        },
+        {
+          "step_um": 1.25,
+          "min_um": 0.00047683712534052347,
+          "max_um": 0.00047683712534052347,
+          "samples_per_spot": 4225
+        }
+      ],
+      "continuous_sites": [
+        {
+          "min_um": 0.000476837158203125,
+          "max_um": 0.000476837158203125,
+          "patches": 2
+        },
+        {
+          "min_um": 0.000476837158203125,
+          "max_um": 0.000476837158203125,
+          "patches": 1
+        },
+        {
+          "min_um": 0.000476837158203125,
+          "max_um": 0.000476837158203125,
+          "patches": 1
+        },
+        {
+          "min_um": 0.000476837158203125,
+          "max_um": 0.000476837158203125,
+          "patches": 1
+        },
+        {
+          "min_um": 0.000476837158203125,
+          "max_um": 0.000476837158203125,
+          "patches": 2
+        }
+      ],
+      "tested_standoff_um": 250.0,
+      "tilt_cases": [
+        {
+          "tilt_deg": 0,
+          "poses": 3,
+          "min_normal_gap_um": 199.9995231628418,
+          "limiting_axis_deg": 0,
+          "limiting_shift_um": -50,
+          "below_reserve": 0,
+          "range_um": [
+            174,
+            325
+          ]
+        },
+        {
+          "tilt_deg": 0.05,
+          "poses": 24,
+          "min_normal_gap_um": 195.063061465956,
+          "limiting_axis_deg": 135,
+          "limiting_shift_um": -50,
+          "below_reserve": 0,
+          "range_um": [
+            172,
+            328
+          ]
+        },
+        {
+          "tilt_deg": 0.1,
+          "poses": 24,
+          "min_normal_gap_um": 190.12674455896865,
+          "limiting_axis_deg": 135,
+          "limiting_shift_um": -50,
+          "below_reserve": 0,
+          "range_um": [
+            170,
+            330
+          ]
+        },
+        {
+          "tilt_deg": 0.25,
+          "poses": 24,
+          "min_normal_gap_um": 175.3185874001675,
+          "limiting_axis_deg": 135,
+          "limiting_shift_um": -50,
+          "below_reserve": 0,
+          "range_um": [
+            164,
+            336
+          ]
+        },
+        {
+          "tilt_deg": 0.5,
+          "poses": 24,
+          "min_normal_gap_um": 150.64051967491991,
+          "limiting_axis_deg": 225,
+          "limiting_shift_um": -50,
+          "below_reserve": 0,
+          "range_um": [
+            154,
+            346
+          ]
+        }
+      ],
+      "correction": {
+        "fixed_lift_um": 0,
+        "cases": [
+          {
+            "tilt_deg": 0,
+            "minimum_lift_um": 0,
+            "previous_gap_um": null,
+            "adaptive": {
+              "tilt_deg": 0,
+              "poses": 3,
+              "min_normal_gap_um": 199.9995231628418,
+              "limiting_axis_deg": 0,
+              "limiting_shift_um": -50,
+              "below_reserve": 0,
+              "range_um": [
+                174,
+                325
+              ]
+            },
+            "fixed": {
+              "tilt_deg": 0,
+              "poses": 3,
+              "min_normal_gap_um": 199.9995231628418,
+              "limiting_axis_deg": 0,
+              "limiting_shift_um": -50,
+              "below_reserve": 0,
+              "range_um": [
+                174,
+                325
+              ]
+            }
+          },
+          {
+            "tilt_deg": 0.05,
+            "minimum_lift_um": 0,
+            "previous_gap_um": null,
+            "adaptive": {
+              "tilt_deg": 0.05,
+              "poses": 24,
+              "min_normal_gap_um": 195.063061465956,
+              "limiting_axis_deg": 135,
+              "limiting_shift_um": -50,
+              "below_reserve": 0,
+              "range_um": [
+                172,
+                328
+              ]
+            },
+            "fixed": {
+              "tilt_deg": 0.05,
+              "poses": 24,
+              "min_normal_gap_um": 195.063061465956,
+              "limiting_axis_deg": 135,
+              "limiting_shift_um": -50,
+              "below_reserve": 0,
+              "range_um": [
+                172,
+                328
+              ]
+            }
+          },
+          {
+            "tilt_deg": 0.1,
+            "minimum_lift_um": 0,
+            "previous_gap_um": null,
+            "adaptive": {
+              "tilt_deg": 0.1,
+              "poses": 24,
+              "min_normal_gap_um": 190.12674455896865,
+              "limiting_axis_deg": 135,
+              "limiting_shift_um": -50,
+              "below_reserve": 0,
+              "range_um": [
+                170,
+                330
+              ]
+            },
+            "fixed": {
+              "tilt_deg": 0.1,
+              "poses": 24,
+              "min_normal_gap_um": 190.12674455896865,
+              "limiting_axis_deg": 135,
+              "limiting_shift_um": -50,
+              "below_reserve": 0,
+              "range_um": [
+                170,
+                330
+              ]
+            }
+          },
+          {
+            "tilt_deg": 0.25,
+            "minimum_lift_um": 0,
+            "previous_gap_um": null,
+            "adaptive": {
+              "tilt_deg": 0.25,
+              "poses": 24,
+              "min_normal_gap_um": 175.3185874001675,
+              "limiting_axis_deg": 135,
+              "limiting_shift_um": -50,
+              "below_reserve": 0,
+              "range_um": [
+                164,
+                336
+              ]
+            },
+            "fixed": {
+              "tilt_deg": 0.25,
+              "poses": 24,
+              "min_normal_gap_um": 175.3185874001675,
+              "limiting_axis_deg": 135,
+              "limiting_shift_um": -50,
+              "below_reserve": 0,
+              "range_um": [
+                164,
+                336
+              ]
+            }
+          },
+          {
+            "tilt_deg": 0.5,
+            "minimum_lift_um": 0,
+            "previous_gap_um": null,
+            "adaptive": {
+              "tilt_deg": 0.5,
+              "poses": 24,
+              "min_normal_gap_um": 150.64051967491991,
+              "limiting_axis_deg": 225,
+              "limiting_shift_um": -50,
+              "below_reserve": 0,
+              "range_um": [
+                154,
+                346
+              ]
+            },
+            "fixed": {
+              "tilt_deg": 0.5,
+              "poses": 24,
+              "min_normal_gap_um": 150.64051967491991,
+              "limiting_axis_deg": 225,
+              "limiting_shift_um": -50,
+              "below_reserve": 0,
+              "range_um": [
+                154,
+                346
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "decoded.glb": {
+      "cases": [
+        {
+          "peak_um": 324,
+          "standoff_um": 388.0,
+          "required_um": [
+            259,
+            491
+          ],
+          "mean_required_um": [
+            261,
+            489
+          ]
+        },
+        {
+          "peak_um": 323,
+          "standoff_um": 387.0,
+          "required_um": [
+            258,
+            490
+          ],
+          "mean_required_um": [
+            260,
+            488
+          ]
+        },
+        {
+          "peak_um": 322,
+          "standoff_um": 386.0,
+          "required_um": [
+            257,
+            489
+          ],
+          "mean_required_um": [
+            259,
+            487
+          ]
+        }
+      ],
+      "allowance_um": 75.0,
+      "max_step_difference_um": 0.001041810778474428,
+      "ray_extrema": [
+        {
+          "step_um": 5,
+          "min_um": -27.75546073763291,
+          "max_um": 53.84591291379692,
+          "samples_per_spot": 289
+        },
+        {
+          "step_um": 2.5,
+          "min_um": -27.75546073763291,
+          "max_um": 53.84591291379692,
+          "samples_per_spot": 1089
+        },
+        {
+          "step_um": 1.25,
+          "min_um": -27.75546073763291,
+          "max_um": 53.84591291379692,
+          "samples_per_spot": 4225
+        }
+      ],
+      "continuous_sites": [
+        {
+          "min_um": 29.405178090958742,
+          "max_um": 45.44015063327391,
+          "patches": 2
+        },
+        {
+          "min_um": 12.98478237418498,
+          "max_um": 17.946453657159246,
+          "patches": 1
+        },
+        {
+          "min_um": -0.732471198827227,
+          "max_um": 4.2292000841470525,
+          "patches": 1
+        },
+        {
+          "min_um": 48.8842416309154,
+          "max_um": 53.84591291388965,
+          "patches": 1
+        },
+        {
+          "min_um": -27.755460737661252,
+          "max_um": -22.793789454686987,
+          "patches": 1
+        }
+      ],
+      "tested_standoff_um": 386.0,
+      "tilt_cases": [
+        {
+          "tilt_deg": 0,
+          "poses": 3,
+          "min_normal_gap_um": 100.99942299357116,
+          "limiting_axis_deg": 0,
+          "limiting_shift_um": -50,
+          "below_reserve": 0,
+          "range_um": [
+            257,
+            489
+          ]
+        },
+        {
+          "tilt_deg": 0.05,
+          "poses": 24,
+          "min_normal_gap_um": 97.34024274741131,
+          "limiting_axis_deg": 225,
+          "limiting_shift_um": -50,
+          "below_reserve": 4,
+          "range_um": [
+            255,
+            491
+          ]
+        },
+        {
+          "tilt_deg": 0.1,
+          "poses": 24,
+          "min_normal_gap_um": 93.68098287042494,
+          "limiting_axis_deg": 225,
+          "limiting_shift_um": -50,
+          "below_reserve": 4,
+          "range_um": [
+            254,
+            492
+          ]
+        },
+        {
+          "tilt_deg": 0.25,
+          "poses": 24,
+          "min_normal_gap_um": 82.70272402455348,
+          "limiting_axis_deg": 225,
+          "limiting_shift_um": -50,
+          "below_reserve": 4,
+          "range_um": [
+            250,
+            497
+          ]
+        },
+        {
+          "tilt_deg": 0.5,
+          "poses": 24,
+          "min_normal_gap_um": 64.40401998757986,
+          "limiting_axis_deg": 225,
+          "limiting_shift_um": -50,
+          "below_reserve": 4,
+          "range_um": [
+            242,
+            505
+          ]
+        }
+      ],
+      "correction": {
+        "fixed_lift_um": 36,
+        "cases": [
+          {
+            "tilt_deg": 0,
+            "minimum_lift_um": 0,
+            "previous_gap_um": null,
+            "adaptive": {
+              "tilt_deg": 0,
+              "poses": 3,
+              "min_normal_gap_um": 100.99942299357116,
+              "limiting_axis_deg": 0,
+              "limiting_shift_um": -50,
+              "below_reserve": 0,
+              "range_um": [
+                257,
+                489
+              ]
+            },
+            "fixed": {
+              "tilt_deg": 0,
+              "poses": 3,
+              "min_normal_gap_um": 136.99942299357116,
+              "limiting_axis_deg": 0,
+              "limiting_shift_um": -50,
+              "below_reserve": 0,
+              "range_um": [
+                293,
+                525
+              ]
+            }
+          },
+          {
+            "tilt_deg": 0.05,
+            "minimum_lift_um": 3,
+            "previous_gap_um": 99.3402733667851,
+            "adaptive": {
+              "tilt_deg": 0.05,
+              "poses": 24,
+              "min_normal_gap_um": 100.340288676472,
+              "limiting_axis_deg": 225,
+              "limiting_shift_um": -50,
+              "below_reserve": 0,
+              "range_um": [
+                258,
+                494
+              ]
+            },
+            "fixed": {
+              "tilt_deg": 0.05,
+              "poses": 24,
+              "min_normal_gap_um": 133.34079389613947,
+              "limiting_axis_deg": 225,
+              "limiting_shift_um": -50,
+              "below_reserve": 0,
+              "range_um": [
+                291,
+                527
+              ]
+            }
+          },
+          {
+            "tilt_deg": 0.1,
+            "minimum_lift_um": 7,
+            "previous_gap_um": 99.68116521869621,
+            "adaptive": {
+              "tilt_deg": 0.1,
+              "poses": 24,
+              "min_normal_gap_um": 100.68119561007475,
+              "limiting_axis_deg": 225,
+              "limiting_shift_um": -50,
+              "below_reserve": 0,
+              "range_um": [
+                261,
+                499
+              ]
+            },
+            "fixed": {
+              "tilt_deg": 0.1,
+              "poses": 24,
+              "min_normal_gap_um": 129.68207696005243,
+              "limiting_axis_deg": 225,
+              "limiting_shift_um": -50,
+              "below_reserve": 0,
+              "range_um": [
+                290,
+                528
+              ]
+            }
+          },
+          {
+            "tilt_deg": 0.25,
+            "minimum_lift_um": 18,
+            "previous_gap_um": 99.70398658698883,
+            "adaptive": {
+              "tilt_deg": 0.25,
+              "poses": 24,
+              "min_normal_gap_um": 100.70406085536739,
+              "limiting_axis_deg": 225,
+              "limiting_shift_um": -50,
+              "below_reserve": 0,
+              "range_um": [
+                268,
+                515
+              ]
+            },
+            "fixed": {
+              "tilt_deg": 0.25,
+              "poses": 24,
+              "min_normal_gap_um": 118.70539768618127,
+              "limiting_axis_deg": 225,
+              "limiting_shift_um": -50,
+              "below_reserve": 0,
+              "range_um": [
+                286,
+                533
+              ]
+            }
+          },
+          {
+            "tilt_deg": 0.5,
+            "minimum_lift_um": 36,
+            "previous_gap_um": 99.40901924101968,
+            "adaptive": {
+              "tilt_deg": 0.5,
+              "poses": 24,
+              "min_normal_gap_um": 100.40916207683227,
+              "limiting_axis_deg": 225,
+              "limiting_shift_um": -50,
+              "below_reserve": 0,
+              "range_um": [
+                278,
+                541
+              ]
+            },
+            "fixed": {
+              "tilt_deg": 0.5,
+              "poses": 24,
+              "min_normal_gap_um": 100.40916207683227,
+              "limiting_axis_deg": 225,
+              "limiting_shift_um": -50,
+              "below_reserve": 0,
+              "range_um": [
+                278,
+                541
+              ]
+            }
+          }
+        ]
+      }
+    }
+  },
+  "level_common_um": [
+    174,
+    491
+  ],
+  "tested_common_um": [
+    154,
+    505
+  ],
+  "adaptive_common_um": [
+    154,
+    541
+  ],
+  "fixed_common_um": [
+    154,
+    541
+  ]
+}

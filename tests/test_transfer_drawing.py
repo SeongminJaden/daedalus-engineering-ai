@@ -345,3 +345,21 @@ def test_axial_grid_tracking_selection_and_distinct_infeasibility():
         check(-.1,200.12,step=0)
     with pytest.raises(ValueError):
         check(-.1,200.12,error=float("nan"))
+
+
+def test_axial_stroke_grid_and_end_witnesses():
+    path = Path(__file__).resolve().parents[1]/"docs/physical_ai/transfer-shaft-collision.urdf"
+    def replay(stroke,step=.01):
+        return drawing.check_collision_fit(path,21,13,pocket_x_mm=(-.1,200.12),end_clearance_mm=.08,
+            axial_step_mm=step,axial_uncertainty_mm=.005,axial_stroke_mm=stroke)["axial_pocket"]["positioning"]
+    moving = replay((-.005,.020))
+    assert moving["recommended_command_mm"] == 0.
+    assert moving["actual_translation_range_mm"] == [-.010,.025]
+    assert moving["limiting_endpoints"] == ["minimum_stroke_left"]
+    assert moving["worst_end_margin_mm"] == pytest.approx(.010)
+    assert replay((0,.06))["status"]=="stroke_exceeds_available_travel"
+    assert replay((.001,.051))["status"]=="no_grid_position"
+    assert replay((.01,.01))["recommended_command_mm"] == 0.
+    for invalid in ((2,1),(0,float("nan"))):
+        with pytest.raises(ValueError):
+            replay(invalid)
