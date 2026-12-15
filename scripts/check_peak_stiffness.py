@@ -8,7 +8,8 @@ import numpy as np
 from scripts.check_force_channels import force_grid, scaled_forces
 
 
-def study(data,*,local=False):
+def study(data,*,local=False,opposite=False):
+    local = local or opposite
     def read(key):
         return json.loads((data/f"workcell-web-400-{key}.json").read_text())
 
@@ -20,7 +21,7 @@ def study(data,*,local=False):
         return [scaled_forces(lanes,dict(settings,stiffness_ratios=k),1.) for k in levels]
 
     command = read("roller-persistence")["command_deg"]
-    phases = [case["phase_deg"]]
+    phases = [[-v for v in case["phase_deg"]] if opposite else case["phase_deg"]]
     if local:
         phases = [[x+dx,y+dy] for x,y in phases for dx,dy in product((i/4 for i in range(-4,5)),repeat=2)]
     _,ticks,loads = force_grid(data,ratios,(command,None),center=prior["center"],
@@ -36,6 +37,9 @@ def study(data,*,local=False):
                              crossings=int(((a<=.4)&(b>.4)).sum()),reverse=int(((a>.4)&(b<=.4)).sum()),
                              minimum_delta=b[j,k]-a[j,k],angle_deg=angles[j],ratios=ratios[k],
                              source=source[j,k].tolist(),web=web[j,k].tolist()))
+            if opposite:
+                rows[-1].update(decreases=int((b<a).sum()),both_over=int(((a>.4)&(b>.4)).sum()),
+                                maximum_delta=(b-a).max())
         return dict(job=prior["job"],center=prior["center"],angles_deg=angles.tolist(),
                     per_phase=len(angles)*len(ratios),rows=rows)
     a,b = (loads[key][0,0] for key in ("source","decoded"))
@@ -66,4 +70,5 @@ if __name__=="__main__":
     import argparse
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--local",action="store_true",help="Vary neighbor phases at three center angles")
-    print(json.dumps(study(Path("docs/physical_ai"),local=parser.parse_args().local),indent=2,allow_nan=False))
+    parser.add_argument("--opposite",action="store_true",help="Center the local grid on the opposite neighbor shifts")
+    print(json.dumps(study(Path("docs/physical_ai"),**vars(parser.parse_args())),indent=2,allow_nan=False))

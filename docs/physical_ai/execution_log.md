@@ -11962,3 +11962,34 @@ found a higher simulated peak in all 6,561 settings, with 24 remaining
 below the illustrative 40% threshold on both shapes. Guide and queue
 checked. All 13 reports remained New without replies. No uploads or
 reports submitted. Balance remained 43 credits.
+
+### Bolt length under tap depth variation
+
+The previous 16 mm candidate loses its clearance margin when effective
+blind depth varies from 5.9 to 6.1 mm. Assume usable thread starts at
+0.2–0.4 mm and ends at 5.4–5.6 mm. Retain the previous 4.0 mm overlap,
+0.5 mm bottom clearance, 0.3 mm tip runout and ±0.1 mm bolt tolerance.
+
+| Recess (mm) | Allowed actual length (mm) | Minimum gap at 16 mm | Minimum gap at 15.8 mm |
+| ---: | ---: | ---: | ---: |
+| 0.250 | 15.565–16.035 | 0.435 mm | 0.635 mm |
+| 0.275 | 15.540–16.010 | 0.410 mm | 0.610 mm |
+
+Intersecting the two actual length intervals and allowing for bolt
+tolerance leaves **15.665–15.910 mm nominal**. A 15.8 mm trial gives
+at least 4.135 mm usable overlap across the two cuts. Availability is
+unverified. Keeping the 16 mm length and moving the effective bottom
+to 6.1 ±0.1 mm gives 0.535 and 0.510 mm minimum gaps with unchanged
+thread limits. Check the material remaining behind the hole before
+adopting a deeper cut. Neither calculation establishes thread strength.
+
+Run `python -m scripts.check_gripper_bolts --tap-limits` for the
+[trial dimensions](offset-grip-tap-limits.json) and see the
+[assembly interface](../../core/assembly/README.md#size-bolt-length-for-drawing-limits-on-the-tapped-member).
+A separate integer calculation replayed 1,280 tolerance corners.
+
+WEB job 400 [opposite neighbor shifts](pai-2-compression.md#reversing-the-neighbor-shifts)
+preserved the direction of the peak change in 6,561 matched simulations.
+Both profiles stayed within the illustrative 40% bound in 281 settings.
+Guide and queue checked. All 13 reports remained New without replies.
+No uploads or submissions. Balance remained 43 credits.

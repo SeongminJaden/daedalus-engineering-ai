@@ -1806,6 +1806,18 @@ def test_restoring_right_roller_relocates_ambiguous_settings():
         if abs(left+.5)<=.5 and abs(right+15)<=.5:
             assert row["crossings"]==local["per_phase"]==81
 
+    opposite = read("opposite-peak-13")["rows"]
+    assert {tuple(r["phase_deg"]) for r in opposite}=={tuple(-v for v in r["phase_deg"]) for r in rows}
+    assert sum(r["crossings"] for r in opposite)==6280
+    for row in opposite:
+        a = forces(row,"SSS",row["ratios"])
+        b = forces(row,"WWW",row["ratios"])
+        assert a==pytest.approx(row["source"],abs=1e-9)
+        assert b==pytest.approx(row["web"],abs=1e-9)
+        assert max(b)-max(a)==pytest.approx(row["minimum_delta"],abs=1e-9)
+        assert 0<row["minimum_delta"]<=row["maximum_delta"]
+        assert row["decreases"]==row["reverse"]==row["both_over"]==0
+
 
 def test_peak_threshold_counts_strict_crossings_in_both_directions():
     from scripts.check_roller_swaps import compare_peaks

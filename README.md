@@ -401,6 +401,8 @@ against remaining plate thickness and installed washer height.
 when dimensioning the assembly from the back of the gripper.
 [Select an underhead length](docs/physical_ai/execution_log.md#blind-bolt-length-for-the-offset-gripper)
 by checking usable thread overlap and clearance to the blind bottom.
+[Calculate admissible bolt lengths](docs/physical_ai/execution_log.md#bolt-length-under-tap-depth-variation)
+from the assembly stack and tapped member tolerances.
 [Translation and rotation trade-off](docs/physical_ai/execution_log.md#sizing-grasp-rotation).
 
 [Project website](https://SeongminJaden.github.io/daedalus-engineering-ai/) · [한국어 소개](KR.md) · [Physical AI development plan](docs/physical_ai/README.md)
@@ -866,6 +868,7 @@ Each row describes a task check on a synthetic source asset and its downloaded G
 | [Phase uncertainty · 400](docs/physical_ai/pai-2-compression.md#phase-uncertainty-with-a-middle-sensor) | A middle and right sensor pair first admitted ambiguity at ±2.5° neighbor phase uncertainty. All three sensors retained separation on the tested grid. |
 | [Unequal phase errors · 400](docs/physical_ai/pai-2-compression.md#different-phase-error-limits-on-each-side) | At 1° and 3° phase error limits, swapping the more precise side changed whether the middle and right force readings could distinguish the profiles. |
 | [Phase and load uncertainty · 400](docs/physical_ai/pai-2-compression.md#independent-loads-and-unequal-phase-errors) | Left and middle force readings separated the sampled cases at both phase allocations across nine load pairs. Middle and right did so only with tighter left phase bounds. |
+| [Opposite neighbor shifts · 400](docs/physical_ai/pai-2-compression.md#reversing-the-neighbor-shifts) | The simulated peak increased in all 6,561 matched cases. Every phase pair included at least one setting where both profiles met the 40% criterion. |
 | [Neighbor phase sensitivity · 400](docs/physical_ai/pai-2-compression.md#neighbor-phase-sensitivity-of-the-peak-load) | Of 6,561 matched static cases, 6,537 crossed the illustrative 40% peak share threshold. Both shapes stayed within the bound in 24 cases. |
 | [Unequal roller stiffness · 400](docs/physical_ai/pai-2-compression.md#unequal-stiffness-at-the-peak-increase) | At one selected phase pair the source peak stayed below 38.39% and the WEB peak above 40.28% across 1,377 simulated combinations. |
 | [Peak roller loads · 400](docs/physical_ai/pai-2-compression.md#peak-reactions-at-matched-settings) | In the largest simulated increase the busiest roller carried 34.00% of the applied load with source geometry and 42.35% with WEB geometry. |

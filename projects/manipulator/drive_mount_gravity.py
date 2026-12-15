@@ -535,33 +535,70 @@ def _head_envelope(block,holes,spec,errors,shank,plate):
 
 
 def _blind_bolt(spec,stack_min,stack_max,seat_exists):
-    required = {"underhead_length_limits_m","usable_thread_start_m","usable_thread_end_m",
-                "blind_hole_depth_m","min_engagement_m","min_bottom_clearance_m"}
-    if not isinstance(spec,dict) or not required<=spec.keys() or spec.keys()-required-{"tip_thread_runout_m"}:
+    required = {"underhead_length_limits_m","min_engagement_m","min_bottom_clearance_m"}
+    dimensions = ("usable_thread_start","usable_thread_end","blind_hole_depth")
+    optional = {name+suffix for name in dimensions for suffix in ("_m","_limits_m")}|{"tip_thread_runout_m"}
+    if not isinstance(spec,dict) or not required<=spec.keys() or spec.keys()-required-optional:
         raise ValueError("Blind bolt requires length limits, usable thread interval, blind depth and both minimum margins")
     def length(v):
         if type(v) not in (int,float) or not math.isfinite(v) or v<0:
             raise ValueError("Blind bolt dimensions must be finite nonnegative lengths")
         return Fraction(str(v))
-    limits = spec["underhead_length_limits_m"]
-    if not isinstance(limits,(list,tuple)) or len(limits)!=2:
-        raise ValueError("Bolt underhead length requires two limits")
-    low,high = map(length,limits)
-    start,end,depth = [length(spec[k]) for k in ("usable_thread_start_m","usable_thread_end_m","blind_hole_depth_m")]
+    def limits(key):
+        v = spec[key]
+        if not isinstance(v,(list,tuple)) or len(v)!=2:
+            raise ValueError(f"{key} requires two limits")
+        left,right = map(length,v)
+        if left>right:
+            raise ValueError(f"{key} requires ordered limits")
+        return left,right
+    def dimension(name):
+        scalar,range_key = name+"_m",name+"_limits_m"
+        if range_key not in spec:
+            if scalar not in spec:
+                raise ValueError(f"Supply {scalar} or {range_key}")
+            value = length(spec[scalar])
+            return value,value
+        a,b = limits(range_key)
+        if scalar in spec and not a<=length(spec[scalar])<=b:
+            raise ValueError(f"{range_key} must include the nominal dimension")
+        return a,b
+    low,high = limits("underhead_length_limits_m")
+    (start_min,start_max),(end_min,end_max),(depth_min,depth_max) = map(dimension,dimensions)
     runout = length(spec.get("tip_thread_runout_m",0))
     min_engagement,min_clearance = [length(spec[k]) for k in ("min_engagement_m","min_bottom_clearance_m")]
-    if not 0<low<=high or runout>low or not start<end<=depth:
-        raise ValueError("Bolt lengths must be ordered and positive; usable thread and runout must fit their parts")
+    if low<=0 or runout>low or start_max>=end_min or end_max>depth_min:
+        raise ValueError("Bolt and tapped-member dimensions must be physically ordered across all supplied limits")
     if not seat_exists:
-        return dict(inputs=spec,assessed=False,passes=False)
+        return dict(inputs=spec,assessed=False,passes=False,feasible_underhead_length_range_m=None,sizing_status="unassessed")
     short,deep = low-stack_max,high-stack_min
-    def engagement(reach):
-        return max(0,min(end,reach-runout)-start)
-    engaged = engagement(short)
-    clearance = depth-deep
+    engaged = max(0,min(end_min,short-runout)-start_max)
+    most_engaged = max(0,min(end_max,deep-runout)-start_min)
+    clearance = depth_min-deep
+    lower = stack_max+start_max+min_engagement+runout if min_engagement else runout
+    upper = stack_min+depth_min-min_clearance
+    window = None
+    if end_min-start_max<min_engagement:
+        status = "insufficient_usable_thread"
+    elif lower>upper or upper<=0:
+        status = "no_length_meets_both_limits"
+    else:
+        # The API parses source numbers via their decimal representation.
+        # Round recommendations inward under that same convention.
+        l,h = float(lower),float(upper)
+        if Fraction(str(l))<lower:
+            l = math.nextafter(l,math.inf)
+        if Fraction(str(h))>upper:
+            h = math.nextafter(h,-math.inf)
+        if l<=h and h>0:
+            window,status = [l,h],"feasible"
+        else:
+            status = "no_representable_length"
     return dict(inputs=spec,assessed=True,min_tip_reach_m=float(short),max_tip_reach_m=float(deep),
-                minimum_engagement_m=float(engaged),maximum_engagement_m=float(engagement(deep)),
-                minimum_bottom_clearance_m=float(clearance),maximum_bottom_clearance_m=float(depth-short),
+                minimum_engagement_m=float(engaged),maximum_engagement_m=float(most_engaged),
+                minimum_bottom_clearance_m=float(clearance),maximum_bottom_clearance_m=float(depth_max-short),
+                feasible_underhead_length_range_m=window,sizing_status=status,
+                minimum_length_inclusive=lower>0 if window is not None else None,
                 engagement_margin_m=float(engaged-min_engagement),bottom_clearance_margin_m=float(clearance-min_clearance),
                 engagement_passes=engaged>=min_engagement,bottom_clearance_passes=clearance>=min_clearance,
                 passes=engaged>=min_engagement and clearance>=min_clearance)

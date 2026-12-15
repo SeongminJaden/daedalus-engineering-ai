@@ -8684,3 +8684,28 @@ tip runout, a head seated flat on the washer, and no gap between members. It
 does not evaluate pitch compatibility, a partially threaded shoulder, preload,
 thread stripping or vibration resistance. Bolt measurements describe the
 intended seated pose even when bottoming would prevent seating.
+
+#### Size bolt length for drawing limits on the tapped member
+
+Inside `axial.bolt`, add `usable_thread_start_limits_m: [0.00045, 0.00055]`,
+`usable_thread_end_limits_m: [0.0057, 0.0059]` and
+`blind_hole_depth_limits_m: [0.0064, 0.0066]` to the preceding example.
+Each pair can replace its scalar dimension or enclose a supplied nominal
+value. These are independent effective depths measured inward from the same
+tapped-member entrance.
+
+The 15.90–16.10 mm bolt range now gives at least **4.59 mm of usable overlap**
+but only **0.31 mm bottom clearance**, short of the 0.40 mm requirement.
+The output `feasible_underhead_length_range_m` is **15.81–16.01 mm**.
+Rerunning the command with that pair as `underhead_length_limits_m` meets
+both requirements at equality. A purchased bolt's entire underhead length
+tolerance must lie in this interval.
+
+For positive required overlap, the lower length bound adds maximum stack,
+latest usable thread start, required overlap and tip runout. The upper bound
+adds minimum stack to shallowest bottom depth and subtracts required clearance.
+If the shortest usable female thread span cannot supply the requested
+overlap, changing bolt length cannot recover the design. `sizing_status`
+distinguishes that case from conflicting length bounds. Zero requested overlap
+provides no engagement guarantee. If the returned lower bound is zero, only
+positive bolt lengths are admissible.

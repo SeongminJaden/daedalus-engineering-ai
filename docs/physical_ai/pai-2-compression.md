@@ -3303,6 +3303,31 @@ The grid is centered on a previously selected extreme. Its counts
 cannot estimate prevalence across the workcell. A separate phase
 region would test whether the direction of the effect transfers.
 
+#### Reversing the neighbor shifts
+
+We reversed the signs of the two neighbor shifts and retained the
+center angles, 27 stiffness triples and ±1° grid. The two grids share
+no phase pair. Roller profiles and their positions stayed fixed.
+
+| Grid center | WEB alone above 40% | Both within 40% | Phase pairs crossing at all 81 settings |
+| --- | ---: | ---: | ---: |
+| (−0.5°, −15°) | 6,537 | 24 | 70 / 81 |
+| (+0.5°, +15°) | 6,280 | 281 | 0 / 81 |
+
+At every matched setting on the second grid the decoded peak exceeded
+the source peak. The smallest increase was 0.115 percentage points at
+(+0.25°, +14.75°), center 22.695° and stiffness ratios (0.99, 1.21, 0.99).
+The peak moved from the middle roller (39.466%) to the left (39.581%).
+Across different settings the ranges overlapped. The lowest WEB peak
+was 39.146% and the highest source peak was 39.466%. A single peak
+threshold therefore cannot separate the profiles when settings vary.
+
+Run `python -m scripts.check_peak_stiffness --opposite` for the
+[second grid](workcell-web-400-opposite-peak-13.json). These are static
+equilibrium calculations at selected angles. A useful next control is
+to test whether the roller carrying the peak distinguishes the two
+geometries in the 281 cases where the sizing decision agrees.
+
 #### Which roller profiles reproduce the high central load?
 
 We evaluated all eight combinations of source and WEB roller profiles

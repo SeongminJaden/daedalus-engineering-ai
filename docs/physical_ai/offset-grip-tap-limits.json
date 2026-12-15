@@ -1,0 +1,165 @@
+{
+  "tapped": {
+    "usable_thread_start_m": 0.0003,
+    "usable_thread_end_m": 0.0055,
+    "blind_hole_depth_m": 0.006,
+    "tip_thread_runout_m": 0.0003,
+    "min_engagement_m": 0.004,
+    "min_bottom_clearance_m": 0.0005,
+    "usable_thread_start_limits_m": [
+      0.0002,
+      0.0004
+    ],
+    "usable_thread_end_limits_m": [
+      0.0054,
+      0.0056
+    ],
+    "blind_hole_depth_limits_m": [
+      0.0059,
+      0.0061
+    ]
+  },
+  "length_tolerance_mm": 0.1,
+  "rows": [
+    {
+      "depth_mm": 0.25,
+      "length_mm": 15,
+      "stack_mm": [
+        10.635,
+        10.865
+      ],
+      "min_engagement_mm": 3.335,
+      "min_clearance_mm": 1.435,
+      "passes": false,
+      "actual_length_mm": [
+        15.565,
+        16.035
+      ]
+    },
+    {
+      "depth_mm": 0.25,
+      "length_mm": 15.8,
+      "stack_mm": [
+        10.635,
+        10.865
+      ],
+      "min_engagement_mm": 4.135,
+      "min_clearance_mm": 0.635,
+      "passes": true,
+      "actual_length_mm": [
+        15.565,
+        16.035
+      ]
+    },
+    {
+      "depth_mm": 0.25,
+      "length_mm": 16,
+      "stack_mm": [
+        10.635,
+        10.865
+      ],
+      "min_engagement_mm": 4.335,
+      "min_clearance_mm": 0.435,
+      "passes": false,
+      "actual_length_mm": [
+        15.565,
+        16.035
+      ],
+      "deeper_trial": {
+        "depth_limits_mm": [
+          6.0,
+          6.2
+        ],
+        "passes": true,
+        "min_clearance_mm": 0.535
+      }
+    },
+    {
+      "depth_mm": 0.25,
+      "length_mm": 17,
+      "stack_mm": [
+        10.635,
+        10.865
+      ],
+      "min_engagement_mm": 5.0,
+      "min_clearance_mm": -0.565,
+      "passes": false,
+      "actual_length_mm": [
+        15.565,
+        16.035
+      ]
+    },
+    {
+      "depth_mm": 0.275,
+      "length_mm": 15,
+      "stack_mm": [
+        10.61,
+        10.84
+      ],
+      "min_engagement_mm": 3.3600000000000003,
+      "min_clearance_mm": 1.41,
+      "passes": false,
+      "actual_length_mm": [
+        15.54,
+        16.01
+      ]
+    },
+    {
+      "depth_mm": 0.275,
+      "length_mm": 15.8,
+      "stack_mm": [
+        10.61,
+        10.84
+      ],
+      "min_engagement_mm": 4.159999999999999,
+      "min_clearance_mm": 0.61,
+      "passes": true,
+      "actual_length_mm": [
+        15.54,
+        16.01
+      ]
+    },
+    {
+      "depth_mm": 0.275,
+      "length_mm": 16,
+      "stack_mm": [
+        10.61,
+        10.84
+      ],
+      "min_engagement_mm": 4.36,
+      "min_clearance_mm": 0.41,
+      "passes": false,
+      "actual_length_mm": [
+        15.54,
+        16.01
+      ],
+      "deeper_trial": {
+        "depth_limits_mm": [
+          6.0,
+          6.2
+        ],
+        "passes": true,
+        "min_clearance_mm": 0.51
+      }
+    },
+    {
+      "depth_mm": 0.275,
+      "length_mm": 17,
+      "stack_mm": [
+        10.61,
+        10.84
+      ],
+      "min_engagement_mm": 5.0,
+      "min_clearance_mm": -0.5900000000000001,
+      "passes": false,
+      "actual_length_mm": [
+        15.54,
+        16.01
+      ]
+    }
+  ],
+  "common_nominal_mm": [
+    15.665,
+    15.91
+  ]
+}
