@@ -262,13 +262,26 @@ def export_collision_urdf(data, destination, *, max_error_um=None, manufacturing
     destination.write_text(_shaft_urdf(blank,mesh.name,collision_blank=envelope,sectors=sectors),encoding="utf-8")
 
 
-def check_collision_fit(path, housing_bore_mm, pin_diameter_mm, radial_clearance_mm=0.):
+def check_collision_fit(path, housing_bore_mm, pin_diameter_mm, radial_clearance_mm=0., *,
+                        pocket_x_mm=None, end_clearance_mm=None):
     """Check coaxial cylindrical counterparts against the emitted axial box compound."""
     from xml.etree import ElementTree as ET
 
     if any(type(v) not in (float,int) or not math.isfinite(v) or v<0
            for v in (housing_bore_mm,pin_diameter_mm,radial_clearance_mm)) or housing_bore_mm<=0 or pin_diameter_mm<=0:
         raise ValueError("Housing and pin diameters must be positive and required radial clearance nonnegative")
+    from fractions import Fraction
+    if pocket_x_mm is None and end_clearance_mm is not None:
+        raise ValueError("End clearance requires a pocket")
+    if pocket_x_mm is not None:
+        if (not isinstance(pocket_x_mm,(tuple,list)) or len(pocket_x_mm)!=2 or
+                any(type(v) not in (int,float) or not math.isfinite(v) for v in pocket_x_mm) or pocket_x_mm[0]>=pocket_x_mm[1]):
+            raise ValueError("Supply two ordered finite pocket end-plane coordinates in mm")
+        if end_clearance_mm is None:
+            end_clearance_mm = 0.
+        if type(end_clearance_mm) not in (int,float) or not math.isfinite(end_clearance_mm) or end_clearance_mm<0:
+            raise ValueError("Required end clearance must be finite and nonnegative")
+    starts,ends = [],[]
     root = ET.parse(path).getroot()
     links = root.findall("link")
     if root.tag!="robot" or len(links)!=1 or root.find("joint") is not None:
@@ -288,6 +301,11 @@ def check_collision_fit(path, housing_bore_mm, pin_diameter_mm, radial_clearance
         if (any(len(a)!=3 for a in (xyz,rpy,size)) or not all(map(math.isfinite,xyz+rpy+size))
                 or min(size)<=0 or rpy[1:]!=(0.,0.)):
             raise ValueError("Expected finite positive boxes with longitudinal axes parallel to X")
+        if pocket_x_mm is not None:
+            center = Fraction(origin.get("xyz").split()[0])*1000
+            half_length = Fraction(box.get("size").split()[0])*500
+            starts.append(center-half_length)
+            ends.append(center+half_length)
         # Transform the YZ center into the box frame. Nearest and farthest
         # radii on an axis-aligned rectangle follow from its two intervals.
         c,sine = math.cos(rpy[0]),math.sin(rpy[0])
@@ -298,9 +316,27 @@ def check_collision_fit(path, housing_bore_mm, pin_diameter_mm, radial_clearance
     margins = dict(housing=housing_bore_mm/2-1000*outer-radial_clearance_mm,
                    pin=1000*inner-pin_diameter_mm/2-radial_clearance_mm)
     least = min(margins.values())
-    return dict(box_count=len(collisions),circumscribed_diameter_mm=2000*outer,open_diameter_mm=2000*inner,
+    report = dict(box_count=len(collisions),circumscribed_diameter_mm=2000*outer,open_diameter_mm=2000*inner,
                 housing_bore_mm=housing_bore_mm,pin_diameter_mm=pin_diameter_mm,required_radial_clearance_mm=radial_clearance_mm,
                 remaining_radial_margin_mm=margins,limiting_interfaces=[k for k,v in margins.items() if v==least],passes=least>=0)
+    if pocket_x_mm is not None:
+        left,right = (Fraction(str(v)) for v in pocket_x_mm)
+        clearance = Fraction(str(end_clearance_mm))
+        first,last = min(starts),max(ends)
+        gaps = (first-left,right-last)
+        low,high = clearance-gaps[0],gaps[1]-clearance
+        feasible = low<=high
+        nominal = low<=0<=high
+        report["axial_pocket"] = dict(pocket_x_mm=list(pocket_x_mm),shaft_x_mm=[float(first),float(last)],
+            required_end_clearance_mm=end_clearance_mm,left_gap_mm=float(gaps[0]),right_gap_mm=float(gaps[1]),
+            left_margin_mm=float(gaps[0]-clearance),right_margin_mm=float(gaps[1]-clearance),
+            translation_interval_exact_mm=[str(low),str(high)] if feasible else None,
+            translation_interval_mm=[float(low),float(high)] if feasible else None,
+            feasible=feasible,nominal_position_passes=nominal)
+        report["radial_passes"] = report["passes"]
+        report["passes"] = report["radial_passes"] and nominal
+        report["combined_fit_after_axial_translation"] = report["radial_passes"] and feasible
+    return report
 
 
 def audit_step(path, blank):
@@ -370,10 +406,14 @@ if __name__ == "__main__":
     parser.add_argument("--housing-bore-mm",type=float)
     parser.add_argument("--pin-diameter-mm",type=float)
     parser.add_argument("--radial-clearance-mm",type=float)
+    parser.add_argument("--pocket-x-mm",type=float,nargs=2,metavar=("LEFT","RIGHT"),help="Pocket plane coordinates along link X in mm")
+    parser.add_argument("--end-clearance-mm",type=float,help="Required clearance at each pocket end")
     args = parser.parse_args()
+    if args.end_clearance_mm is not None and args.pocket_x_mm is None:
+        parser.error("--end-clearance-mm requires --pocket-x-mm")
     if args.check_collision_fit and (args.housing_bore_mm is None or args.pin_diameter_mm is None):
         parser.error("--check-collision-fit requires --housing-bore-mm and --pin-diameter-mm")
-    if not args.check_collision_fit and any(v is not None for v in (args.housing_bore_mm,args.pin_diameter_mm,args.radial_clearance_mm)):
+    if not args.check_collision_fit and any(v is not None for v in (args.housing_bore_mm,args.pin_diameter_mm,args.radial_clearance_mm,args.pocket_x_mm,args.end_clearance_mm)):
         parser.error("Fit dimensions require --check-collision-fit")
     if args.static_bow and args.collision_urdf is None:
         parser.error("--static-bow requires --collision-urdf")
@@ -388,7 +428,8 @@ if __name__ == "__main__":
     if args.check_collision_fit:
         import json
         print(json.dumps(check_collision_fit(args.check_collision_fit,args.housing_bore_mm,args.pin_diameter_mm,
-                                             args.radial_clearance_mm or 0.),indent=2,allow_nan=False))
+                                             args.radial_clearance_mm or 0.,pocket_x_mm=args.pocket_x_mm,
+                                             end_clearance_mm=args.end_clearance_mm),indent=2,allow_nan=False))
     elif args.collision_urdf:
         export_collision_urdf(root/"docs/physical_ai",args.collision_urdf,max_error_um=args.max_diametral_error_um,
                               manufacturing_envelope=args.manufacturing_envelope,center_offset_um=args.center_offset_um or 0.,

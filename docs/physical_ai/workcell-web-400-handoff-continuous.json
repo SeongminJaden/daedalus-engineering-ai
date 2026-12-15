@@ -1,0 +1,178 @@
+{
+  "inputs": {
+    "return-handoff": "b6be6e6e8e1ab1c736dcbe2db0fbc12a21addbc3c41c45ab90fb546c2c8c9409",
+    "return-tracking": "f2aee89c2021954c16789a4ccd22c7ec05d19b977f8c7af3c3d65604df86cbd6",
+    "diagonal": "7d8cd463731f2d7ccfc451f9afe947e39ad2958d6ede85adaabe66fa87300bbb",
+    "magnitudes": "fad41b34ae597013d64b487aec07a9117bc95e6d1e7442e4ddec3bb15a2e6224"
+  },
+  "target": "bushing-2-8",
+  "registrations": 25,
+  "visible_pairs": 125,
+  "site_indices": [
+    0,
+    1,
+    2,
+    3,
+    6
+  ],
+  "common_um": [
+    174,
+    491
+  ],
+  "results": {
+    "workcell.glb": {
+      "cases": [
+        {
+          "peak_um": 0.0,
+          "standoff_um": 250.0,
+          "required_um": [
+            174,
+            325
+          ],
+          "mean_required_um": [
+            174,
+            325
+          ]
+        }
+      ],
+      "allowance_um": 75.0,
+      "max_step_difference_um": 0.0,
+      "ray_extrema": [
+        {
+          "step_um": 5,
+          "min_um": 0.00047683712534052347,
+          "max_um": 0.00047683712534052347,
+          "samples_per_spot": 289
+        },
+        {
+          "step_um": 2.5,
+          "min_um": 0.00047683712534052347,
+          "max_um": 0.00047683712534052347,
+          "samples_per_spot": 1089
+        },
+        {
+          "step_um": 1.25,
+          "min_um": 0.00047683712534052347,
+          "max_um": 0.00047683712534052347,
+          "samples_per_spot": 4225
+        }
+      ],
+      "continuous_sites": [
+        {
+          "min_um": 0.000476837158203125,
+          "max_um": 0.000476837158203125,
+          "patches": 2
+        },
+        {
+          "min_um": 0.000476837158203125,
+          "max_um": 0.000476837158203125,
+          "patches": 1
+        },
+        {
+          "min_um": 0.000476837158203125,
+          "max_um": 0.000476837158203125,
+          "patches": 1
+        },
+        {
+          "min_um": 0.000476837158203125,
+          "max_um": 0.000476837158203125,
+          "patches": 1
+        },
+        {
+          "min_um": 0.000476837158203125,
+          "max_um": 0.000476837158203125,
+          "patches": 2
+        }
+      ]
+    },
+    "decoded.glb": {
+      "cases": [
+        {
+          "peak_um": 324,
+          "standoff_um": 388.0,
+          "required_um": [
+            259,
+            491
+          ],
+          "mean_required_um": [
+            261,
+            489
+          ]
+        },
+        {
+          "peak_um": 323,
+          "standoff_um": 387.0,
+          "required_um": [
+            258,
+            490
+          ],
+          "mean_required_um": [
+            260,
+            488
+          ]
+        },
+        {
+          "peak_um": 322,
+          "standoff_um": 386.0,
+          "required_um": [
+            257,
+            489
+          ],
+          "mean_required_um": [
+            259,
+            487
+          ]
+        }
+      ],
+      "allowance_um": 75.0,
+      "max_step_difference_um": 0.001041810778474428,
+      "ray_extrema": [
+        {
+          "step_um": 5,
+          "min_um": -27.75546073763291,
+          "max_um": 53.84591291379692,
+          "samples_per_spot": 289
+        },
+        {
+          "step_um": 2.5,
+          "min_um": -27.75546073763291,
+          "max_um": 53.84591291379692,
+          "samples_per_spot": 1089
+        },
+        {
+          "step_um": 1.25,
+          "min_um": -27.75546073763291,
+          "max_um": 53.84591291379692,
+          "samples_per_spot": 4225
+        }
+      ],
+      "continuous_sites": [
+        {
+          "min_um": 29.405178090958742,
+          "max_um": 45.44015063327391,
+          "patches": 2
+        },
+        {
+          "min_um": 12.98478237418498,
+          "max_um": 17.946453657159246,
+          "patches": 1
+        },
+        {
+          "min_um": -0.732471198827227,
+          "max_um": 4.2292000841470525,
+          "patches": 1
+        },
+        {
+          "min_um": 48.8842416309154,
+          "max_um": 53.84591291388965,
+          "patches": 1
+        },
+        {
+          "min_um": -27.755460737661252,
+          "max_um": -22.793789454686987,
+          "patches": 1
+        }
+      ]
+    }
+  }
+}

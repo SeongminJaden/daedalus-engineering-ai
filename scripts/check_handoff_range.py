@@ -9,6 +9,7 @@ import numpy as np
 import trimesh
 
 from scripts.check_bushing_transfer import mirrored_offsets, ray_heights
+from scripts.check_field_clearance import clip_xz
 from scripts.check_fifth_field import field_widths
 from scripts.check_oblique_spots import measure
 
@@ -30,7 +31,42 @@ def ray_extrema(field,step,visible):
                 samples_per_spot=width**2)
 
 
-def study(root,data,*,rays=False):
+def continuous_extrema(triangles,center,half):
+    """Check one complete top sheet over the square before using vertex heights."""
+    uv = triangles[:,:,[0,2]]
+    keep = ((uv.min(axis=1)<=center+half)&(uv.max(axis=1)>=center-half)).all(axis=1)
+    faces = [(1,0,-half),(-1,0,-half),(0,1,-half),(0,-1,-half)]
+    patches = []
+    area = 0.
+    for tri in triangles[keep]-[center[0],0,center[1]]:
+        poly = np.array(clip_xz(tri,faces))
+        # Workcell base and underside lie below the -1 mm separation plane.
+        if not len(poly) or poly[:,1].max() < -1000:
+            continue
+        xz = poly[:,[0,2]]
+        x,z = xz.T
+        size = abs(x@np.roll(z,1)-z@np.roll(x,1))/2
+        if size<1e-9 or poly[:,1].min()<=-1000:
+            raise ValueError("Ambiguous upper surface")
+        for prior in patches:
+            other = prior[:,[0,2]]
+            edges = np.vstack([a-np.roll(a,1,axis=0) for a in (xz,other)])
+            axes = edges[:,::-1]*[-1,1]
+            axes = axes[np.linalg.norm(axes,axis=1)>1e-9]
+            axes /= np.linalg.norm(axes,axis=1)[:,None]
+            a,b = xz@axes.T,other@axes.T
+            if not np.any((a.max(axis=0)<=b.min(axis=0)+1e-8)|(b.max(axis=0)<=a.min(axis=0)+1e-8)):
+                raise ValueError("Overlapping top sheets")
+        area += size
+        patches.append(poly)
+    if not math.isclose(area,4*half**2,rel_tol=1e-9):
+        raise ValueError("Incomplete projected coverage")
+    heights = np.concatenate(patches)[:,1]
+    return dict(min_um=float(heights.min()),max_um=float(heights.max()),patches=len(patches))
+
+
+def study(root,data,*,rays=False,continuous=False):
+    rays = rays or continuous
     raw = {k:(data/f"workcell-web-400-{k}.json").read_bytes()
            for k in ("return-handoff","return-tracking","diagonal","magnitudes")}
     handoff,tracking,control,poses = map(json.loads,raw.values())
@@ -76,6 +112,13 @@ def study(root,data,*,rays=False):
                                     (local+pivot)[active],step)*1000
                 extrema.append(ray_extrema(field,step,all_visible[:,active]&keep[:,None]))
             limits = np.array([extrema[-1]["min_um"],extrema[-1]["max_um"]])
+        if continuous:
+            if not visible[:,active].all():
+                raise ValueError("Require complete registered squares for each selected site")
+            triangles = np.concatenate([m.triangles for m in scene])*1e6-[670000,787000,-690000]
+            patches = [continuous_extrema(triangles,pt,40+radius)
+                       for pt in (local+pivot)[active]+[dx,dz]]
+            limits = np.array([min(p["min_um"] for p in patches),max(p["max_um"] for p in patches)])
         t = tracking["results"][filename]
         allowance = t["vertical_loss_um"]+1000*control["depth_bound_mm"]
         rows = []
@@ -92,6 +135,8 @@ def study(root,data,*,rays=False):
                                  max_step_difference_um=float(abs(samples[0]-samples[1]).max()))
         if rays:
             results[filename]["ray_extrema"] = extrema
+        if continuous:
+            results[filename]["continuous_sites"] = patches
     ranges = [c["required_um"] for r in results.values() for c in r["cases"]]
     return dict(inputs={k:hashlib.sha256(v).hexdigest() for k,v in raw.items()},
                 target=handoff["target"],registrations=len(visible),visible_pairs=int(visible.sum()),
@@ -101,7 +146,9 @@ def study(root,data,*,rays=False):
 
 if __name__=="__main__":
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--continuous",action="store_true",help="Clip full spot footprints against the scene")
     parser.add_argument("--rays",action="store_true",help="Check individual rays in the full scene")
+    args = parser.parse_args()
     print(json.dumps(study(Path("artifacts/beta/complex-workcell-001"),Path("docs/physical_ai"),
-                           rays=parser.parse_args().rays),
+                           rays=args.rays,continuous=args.continuous),
                      indent=2,allow_nan=False))

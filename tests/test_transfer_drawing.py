@@ -308,3 +308,21 @@ def test_collision_fit_uses_off_center_box_geometry(tmp_path):
     path.write_text(path.read_text().replace('rpy="0 0 0"','rpy="0 .1 0"'))
     with pytest.raises(ValueError):
         drawing.check_collision_fit(path,30,1)
+
+
+def test_axial_pocket_reposition_touch_and_infeasible_cases():
+    data = Path(__file__).resolve().parents[1]/"docs/physical_ai"
+    path = data/"transfer-shaft-collision.urdf"
+    def check(pocket,clearance=.1,housing=21.):
+        return drawing.check_collision_fit(path,housing,13.,.05,pocket_x_mm=pocket,end_clearance_mm=clearance)
+    fit = check((-.1,200.1))
+    axial = fit["axial_pocket"]
+    assert fit["passes"] and axial["translation_interval_mm"]==[0,0]
+    shift = check((.9,201.1))
+    assert shift["axial_pocket"]["translation_interval_mm"] == [1,1]
+    assert shift["combined_fit_after_axial_translation"] and not shift["passes"]
+    assert not check((.9,201.09))["axial_pocket"]["feasible"]
+    assert not check((.9,201.1),housing=18)["combined_fit_after_axial_translation"]
+    for pocket,clearance in (((2,1),0),((0,float("nan")),0),((0,201),-.1),(None,.1)):
+        with pytest.raises(ValueError):
+            check(pocket,clearance)

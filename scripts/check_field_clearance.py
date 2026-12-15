@@ -12,6 +12,25 @@ import trimesh
 from scripts.check_field_travel import center
 
 
+def clip_xz(tri,faces):
+    poly = list(tri)
+    for a,b,c in faces:
+        if not poly:
+            break
+        clipped = []
+        prev = poly[-1]
+        d = a*prev[0]+b*prev[2]+c
+        for point in poly:
+            e = a*point[0]+b*point[2]+c
+            if (d<=0)!=(e<=0):
+                clipped.append(prev+(point-prev)*(d/(d-e)))
+            if e<=0:
+                clipped.append(point)
+            prev,d = point,e
+        poly = clipped
+    return poly
+
+
 def swept_peak(triangles,start,end,half=4.):
     """Clip world-space triangles to the convex sweep in XZ and maximize Y."""
     square = np.array([[-half,-half],[-half,half],[half,-half],[half,half]])
@@ -23,21 +42,7 @@ def swept_peak(triangles,start,end,half=4.):
     partial = (~inside.all(axis=1) & (distances.min(axis=1)<=1e-10).all(axis=1)
                & (triangles[:,:,1].max(axis=1)>best))
     for tri in triangles[partial]:
-        poly = list(tri)
-        for a,b,c in faces:
-            if not poly:
-                break
-            clipped = []
-            prev = poly[-1]
-            d = a*prev[0]+b*prev[2]+c
-            for point in poly:
-                e = a*point[0]+b*point[2]+c
-                if (d<=0)!=(e<=0):
-                    clipped.append(prev+(point-prev)*(d/(d-e)))
-                if e<=0:
-                    clipped.append(point)
-                prev,d = point,e
-            poly = clipped
+        poly = clip_xz(tri,faces)
         if poly:
             best = max(best,max(p[1] for p in poly))
     return float(best)

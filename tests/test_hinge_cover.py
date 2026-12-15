@@ -1679,3 +1679,35 @@ def test_final_exposure_individual_ray_range_contains_spot_means():
             low,high = prior["required_um"]
             assert case["mean_required_um"]==[low,high]
             assert case["required_um"]==[low-margin,high+margin]
+
+
+def test_continuous_spot_finds_interior_peak_and_rejects_ambiguous_coverage():
+    import pytest
+    from scripts.check_handoff_range import continuous_extrema
+
+    corners = np.array([[-2,0,-2],[2,0,-2],[2,0,2],[-2,0,2]])
+    peak = [.13,8,.27]
+    fan = np.array([[corner,corners[(i+1)%4],peak] for i,corner in enumerate(corners)])
+    center = np.zeros(2)
+    assert continuous_extrema(fan,center,1)["max_um"]==8
+    with pytest.raises(ValueError,match="Incomplete"):
+        continuous_extrema(fan[:-1],center,1)
+    with pytest.raises(ValueError,match="Overlapping"):
+        continuous_extrema(fan[[0,1,2,0]],center,1)
+
+
+def test_continuous_handoff_agrees_with_sampled_extremes():
+    import json
+
+    data = REFERENCE.parent
+    report = json.loads((data/"workcell-web-400-handoff-continuous.json").read_text())
+    prior = json.loads((data/"workcell-web-400-handoff-rays.json").read_text())
+    assert report["inputs"]==prior["inputs"]
+    assert report["common_um"]==prior["common_um"]==[174,491]
+    for name,row in report["results"].items():
+        sites = row["continuous_sites"]
+        fine = prior["results"][name]["ray_extrema"][-1]
+        assert len(sites)==5
+        assert abs(min(s["min_um"] for s in sites)-fine["min_um"])<1e-6
+        assert abs(max(s["max_um"] for s in sites)-fine["max_um"])<1e-6
+        assert row["cases"]==prior["results"][name]["cases"]

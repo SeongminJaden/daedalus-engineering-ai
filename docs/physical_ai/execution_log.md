@@ -14159,3 +14159,16 @@ requires a common 174 to 491 µm interval. Next, test for extrema between
 rays by clipping projected surface triangles at the spot boundaries.
 The guide was checked. WEB sign-in still blocks refreshing the last
 confirmed 13 pending reports and 43 credits. No upload or new report.
+
+### Shaft end clearance and continuous spot coverage
+
+2026-12-16 KST. The loaded fit example with end planes at −0.100
+and 200.120 mm permits −8.735 to +28.735 µm axial displacement
+after reserving 80 µm at each end (rounded). The check separates
+nominal placement from feasibility after repositioning.
+
+[Clipping the job 400 spot footprints](pai-2-compression.md#continuous-spot-coverage)
+confirmed the 174 to 491 µm interval. Next, test range sensitivity
+to small head tilt while checking underside clearance. WEB guide
+reviewed. Sign-in still blocks verification of the last confirmed
+13 pending reports and 43 credits. No upload or new report.

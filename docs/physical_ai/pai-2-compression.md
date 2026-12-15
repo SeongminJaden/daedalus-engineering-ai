@@ -4883,6 +4883,28 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Continuous spot coverage
+
+For the final level exposure, the [clipped surface heights](workcell-web-400-handoff-continuous.json)
+on the decoded mesh span −27.755 to +53.846 µm relative to the nominal
+face. The resulting range remains **174 to 491 µm** across the source
+and three decoded schedules. The finest sampled rays captured both
+global extrema within 0.000001 µm of the clipping calculation. This
+agreement describes numerical replay of the archived meshes.
+
+Each 80 µm square sweeps a 100 µm square over the calibrated ±10 µm
+registration window. All five selected sites remain visible at every
+grid offset. Clip full-scene triangles to each square and discard
+lower layers wholly below the −1 mm separation plane. Check that the
+remaining projected polygons cover the square without overlapping
+interiors. On each planar patch height is affine, so its extrema occur
+at clipped vertices. Tests include an interior peak and reject missing
+or overlapping surface patches. The result is specific to this level
+pose and the five selected sites.
+
+Run `python -m scripts.check_handoff_range --continuous` for the
+coverage checks, sampled controls and depth intervals.
+
 ### Individual rays at the final exposure
 
 The fastest decoded handoff requires **257 to 489 µm** for the sampled
