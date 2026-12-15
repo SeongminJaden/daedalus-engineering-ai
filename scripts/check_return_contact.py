@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 import json
+import math
 from pathlib import Path
 
 import numpy as np
@@ -93,7 +94,54 @@ def transition_cost(profile,length,endpoints,speed,acceleration,z_speed,z_accele
                 vertical_travel_um=float(changes.sum()+np.abs(dz).sum()))
 
 
-def study(root,data,*,lift=False,timing=False):
+def reach_time(x,distance,speed,acceleration):
+    """Inverse of the symmetric rest-to-rest position law."""
+    if not 0<=x<=distance:
+        raise ValueError("Position outside the move")
+    near = min(x,distance-x)
+    ramp = speed**2/(2*acceleration)
+    t = math.sqrt(2*near/acceleration) if near<=ramp else (near+ramp)/speed
+    return t if x<=distance/2 else rest_time(distance,speed,acceleration)-t
+
+
+def position(t,distance,speed,acceleration):
+    total = rest_time(distance,speed,acceleration)
+    near = max(0,min(t,total-t))
+    x = .5*acceleration*near**2 if near<=speed/acceleration else speed*(near-speed/(2*acceleration))
+    return x if t<=total/2 else distance-x
+
+
+def overlap_cost(gaps,length,endpoints,speed,acceleration,z_speed,z_acceleration):
+    """Overlap vertical transitions with uninterrupted planar travel."""
+    planar = rest_time(length,speed,acceleration)
+    required = np.maximum(0,100-np.asarray(gaps))
+    peak = max(*endpoints,math.ceil(required.max()))
+    times = np.array([reach_time(x,length,speed,acceleration)
+                      for x in np.linspace(0,length,len(gaps)+1)])
+    vertical = z_speed,z_acceleration
+    durations = [rest_time((peak-h)/1000,*vertical) for h in endpoints]
+    if sum(durations)>planar:
+        raise ValueError("Insufficient planar duration for independent vertical ramps")
+    # At the left boundary the rising ramp must already cover the entire
+    # interval. Apply the same test backwards to the falling ramp.
+    bounds = []
+    delays = []
+    for base,order in zip(endpoints,(1,-1)):
+        distance = (peak-base)/1000
+        elapsed = times[:-1] if order==1 else planar-times[1:][::-1]
+        needs = [reach_time(max(0,h-base)/1000,distance,*vertical) for h in required[::order]]
+        delay = math.ceil(1000*max(0,max(needs-elapsed)))
+        delays.append(delay)
+        heights = [base+1000*position(t+delay/1000,distance,*vertical) for t in elapsed]
+        bounds.append(heights[::order])
+    lower = np.min(gaps+np.minimum(*bounds))
+    if lower<100-1e-8:
+        raise ValueError("Return violates the clearance reserve")
+    return dict(segments=len(gaps),peak_um=peak,lead_ms=delays[0],tail_ms=delays[1],
+                planar_ms=1000*planar,total_ms=1000*planar+sum(delays),lower_gap_um=lower)
+
+
+def study(root,data,*,lift=False,timing=False,overlap=False):
     prior = json.loads((data/"workcell-web-400-dropout-clearance.json").read_text())
     raw = (data/"workcell-web-400-dropout-travel.json").read_bytes()
     route = json.loads(raw)
@@ -119,6 +167,16 @@ def study(root,data,*,lift=False,timing=False):
         keep = ((xz.min(axis=1)<=np.maximum(start,end)+4)&
                 (xz.max(axis=1)>=np.minimum(start,end)-4)).all(axis=1)
         local = triangles[keep]
+        if overlap:
+            ends = [250-1000*swept_peak(local,p,p) for p in (start,end)]
+            endpoints = np.maximum(0,np.ceil(100-np.array(ends)))
+            points = np.linspace(start,end,257)
+            gaps = np.array([250-1000*swept_peak(local,a,b) for a,b in zip(points,points[1:])])
+            costs = [overlap_cost(gaps.reshape(n,-1).min(axis=1),length,endpoints,**limits)
+                     for n in (16,64,256)]
+            results[filename] = dict(endpoint_lift_um=endpoints.tolist(),
+                                     limits_mm_s_and_mm_s2=limits,costs=costs)
+            continue
         if lift or timing:
             profiles = [lift_profile(local,start,end,n,slope)
                         for n,slope in ((1,None),(16,None),(16,10),(32,10))]
@@ -142,8 +200,9 @@ def study(root,data,*,lift=False,timing=False):
 if __name__=="__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--overlap",action="store_true",help="Overlap vertical and planar travel")
     mode.add_argument("--timing",action="store_true",help="Include endpoint transitions and slope changes")
     mode.add_argument("--lift",action="store_true",help="Compare fixed and local lift for a 100 µm reserve")
     args = parser.parse_args()
-    print(json.dumps(study(Path("artifacts/beta/complex-workcell-001"),Path("docs/physical_ai"),lift=args.lift,timing=args.timing),
+    print(json.dumps(study(Path("artifacts/beta/complex-workcell-001"),Path("docs/physical_ai"),lift=args.lift,timing=args.timing,overlap=args.overlap),
                      indent=2,allow_nan=False))

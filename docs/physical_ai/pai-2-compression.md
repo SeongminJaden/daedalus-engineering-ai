@@ -4883,6 +4883,34 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Overlapping lift and return
+
+At bushing-2-8 the decoded return can start 4 ms after lift begins
+and finish 23 ms before lowering ends. Under the same axis limits
+and endpoint reserve as the sequential trial, total time falls from
+502.650 to **348.105 ms** (30.75%). The original mesh still needs
+321.105 ms. The decoded plan reaches 272 µm lift and retains at least
+100.122 µm of nominal clearance in the 256-interval calculation.
+
+| Equal distance intervals | Lead (ms) | Tail (ms) | Total (ms) |
+| ---: | ---: | ---: | ---: |
+| 16 | 22 | 65 | 408.105 |
+| 64 | 11 | 24 | 356.105 |
+| 256 | 4 | 23 | 348.105 |
+
+The horizontal move runs uninterrupted. For each interval, compute
+the maximum surface height swept by the square. The ascending ramp
+must cover it at interval entry and the descending ramp at exit.
+Invert each rest-to-rest motion law, round the required lead and tail
+up to whole milliseconds and check the resulting positions against
+the swept heights. Finer intervals reduce conservatism without adding
+controller stops. These are sufficient timings for nominal geometry.
+The calculation omits jerk limits, alignment error and tracking lag.
+No hardware timing or global optimum is claimed.
+
+Run `python -m scripts.check_return_contact --overlap` to regenerate
+the [timing bounds](workcell-web-400-return-overlap.json).
+
 ### Return time with endpoint transitions
 
 At bushing-2-8 the decoded surface leaves 14.999 and 55.600 µm at the

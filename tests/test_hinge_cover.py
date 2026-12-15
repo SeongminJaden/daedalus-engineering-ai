@@ -1508,3 +1508,38 @@ def test_return_profiles_share_endpoint_reserve_and_travel():
             assert cost["vertical_travel_um"]==(413 if mesh=="decoded.glb" else 0)
     fixed,free,coarse,fine = timing["results"]["decoded.glb"]["costs"]
     assert fixed["total_ms"]<coarse["total_ms"]<fine["total_ms"]<free["total_ms"]
+
+
+def test_overlap_inverse_motion_and_clearance_for_interior_peak():
+    from scripts.check_return_contact import overlap_cost, position, reach_time
+
+    for distance in (0.,.25,1.,5.):
+        for x in np.linspace(0,distance,41):
+            t = reach_time(x,distance,10,100)
+            assert np.isclose(position(t,distance,10,100),x)
+    # Both endpoint intervals require full lift even though the endpoints clear.
+    cost = overlap_cost(np.array([0.,200.,0.]),20,[0.,0.],100,1000,10,100)
+    assert cost["lead_ms"]==cost["tail_ms"]==64
+    assert cost["lower_gap_um"]==100
+    assert np.isclose(cost["total_ms"],428)
+
+
+def test_overlapping_return_matches_endpoint_and_motion_limits():
+    import json
+
+    data = REFERENCE.parent
+    report = json.loads((data/"workcell-web-400-return-overlap.json").read_text())
+    prior = json.loads((data/"workcell-web-400-return-timing.json").read_text())
+    for key in ("sha256","route_sha256","length_mm","target"):
+        assert report[key]==prior[key]
+    for name,mesh in report["results"].items():
+        control = prior["results"][name]
+        for key in ("endpoint_lift_um","limits_mm_s_and_mm_s2"):
+            assert mesh[key]==control[key]
+        last = control["costs"][0]["total_ms"]
+        for row in mesh["costs"]:
+            assert row["lower_gap_um"]>=100
+            assert row["planar_ms"]<=row["total_ms"]<=last
+            last = row["total_ms"]
+    fine = report["results"]["decoded.glb"]["costs"][-1]
+    assert (fine["lead_ms"],fine["tail_ms"],fine["peak_um"])==(4,23,272)

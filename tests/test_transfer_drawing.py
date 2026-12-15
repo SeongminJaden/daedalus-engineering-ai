@@ -145,3 +145,23 @@ def test_annular_collision_boxes_cover_wedges_preserve_lumen(tmp_path):
         center = math.hypot(cy,cz)
         assert 2*(inner-(center-height/2)) < 13.802e-6
         assert 2*(math.hypot(center+height/2,width/2)-outer) < 18.251e-6
+
+
+def test_requested_collision_accuracy_and_minimum_count(tmp_path):
+    data = Path(__file__).resolve().parents[1]/"docs/physical_ai"
+    blank = drawing.selected_shaft(data)
+    target = tmp_path/"fine.urdf"
+    drawing.export_collision_urdf(data,target,max_error_um=5)
+    boxes = ET.parse(target).findall("link/collision")
+    assert len(boxes) == 140
+    for box in boxes:
+        _,cy,cz = map(float,box.find("origin").get("xyz").split())
+        _,height,width = map(float,box.find("geometry/box").get("size").split())
+        center = math.hypot(cy,cz)
+        assert 2e6*(math.hypot(center+height/2,width/2)-blank.od_mm/2000) < 5
+        assert 2e6*(blank.bore_mm/2000-center+height/2) < 5
+    assert 2e6*(blank.od_mm/2000)*(math.sqrt(1+math.sin(math.pi/136)**2)-1)>5
+    assert drawing.collision_sector_count(blank,100000)==4
+    for invalid in (0,-1,float("nan"),float("inf"),1e-12,True):
+        with pytest.raises(ValueError):
+            drawing.collision_sector_count(blank,invalid)

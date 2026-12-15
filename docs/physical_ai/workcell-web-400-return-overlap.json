@@ -1,0 +1,101 @@
+{
+  "target": "bushing-2-8",
+  "sha256": {
+    "workcell.glb": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+    "decoded.glb": "37e6db59740c0376ad0824230ffd6ae00113530ef4f37d8edb8c2a03b02629cb"
+  },
+  "route_sha256": "3abaf99b77af96014b6128dd75fe6af93744a4788ec63a144e8daaba74ec35c8",
+  "start_xz_mm": [
+    0.750000000000001,
+    16.005
+  ],
+  "end_xz_mm": [
+    16.005,
+    0.0
+  ],
+  "length_mm": 22.110518989838294,
+  "results": {
+    "workcell.glb": {
+      "endpoint_lift_um": [
+        0.0,
+        0.0
+      ],
+      "limits_mm_s_and_mm_s2": {
+        "speed": 100,
+        "acceleration": 1000,
+        "z_speed": 10,
+        "z_acceleration": 100
+      },
+      "costs": [
+        {
+          "segments": 16,
+          "peak_um": 0.0,
+          "lead_ms": 0,
+          "tail_ms": 0,
+          "planar_ms": 321.10518989838295,
+          "total_ms": 321.10518989838295,
+          "lower_gap_um": 249.9995231628418
+        },
+        {
+          "segments": 64,
+          "peak_um": 0.0,
+          "lead_ms": 0,
+          "tail_ms": 0,
+          "planar_ms": 321.10518989838295,
+          "total_ms": 321.10518989838295,
+          "lower_gap_um": 249.9995231628418
+        },
+        {
+          "segments": 256,
+          "peak_um": 0.0,
+          "lead_ms": 0,
+          "tail_ms": 0,
+          "planar_ms": 321.10518989838295,
+          "total_ms": 321.10518989838295,
+          "lower_gap_um": 249.9995231628418
+        }
+      ]
+    },
+    "decoded.glb": {
+      "endpoint_lift_um": [
+        86.0,
+        45.0
+      ],
+      "limits_mm_s_and_mm_s2": {
+        "speed": 100,
+        "acceleration": 1000,
+        "z_speed": 10,
+        "z_acceleration": 100
+      },
+      "costs": [
+        {
+          "segments": 16,
+          "peak_um": 272,
+          "lead_ms": 22,
+          "tail_ms": 65,
+          "planar_ms": 321.10518989838295,
+          "total_ms": 408.10518989838295,
+          "lower_gap_um": 100.19646678362307
+        },
+        {
+          "segments": 64,
+          "peak_um": 272,
+          "lead_ms": 11,
+          "tail_ms": 24,
+          "planar_ms": 321.10518989838295,
+          "total_ms": 356.10518989838295,
+          "lower_gap_um": 100.08518583971266
+        },
+        {
+          "segments": 256,
+          "peak_um": 272,
+          "lead_ms": 4,
+          "tail_ms": 23,
+          "planar_ms": 321.10518989838295,
+          "total_ms": 348.10518989838295,
+          "lower_gap_um": 100.12277721383288
+        }
+      ]
+    }
+  }
+}

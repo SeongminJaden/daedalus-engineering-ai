@@ -14078,3 +14078,16 @@ profile. Next, evaluate whether a continuous ramp can remove the
 intermediate stops while preserving the reserve. The WEB guide was
 reviewed. Sign-in still prevents checking replies and balance (last
 confirmed 13 pending and 43 credits). No upload or report.
+
+### Collision accuracy and overlapping return motion
+
+2026-12-16 KST. The collision exporter accepts a maximum diametral
+error. The 5 µm example selects 140 boxes, with 4.831 µm OD growth
+and 3.651 µm loss of open bore diameter. The default remains 72 boxes.
+
+For the [job 400 return](pai-2-compression.md#overlapping-lift-and-return),
+overlap reduces nominal time by 154.544 ms. The 4 ms lead and 23 ms
+tail leave little clearance margin. Next, bound sensitivity to relative
+axis timing errors. WEB guide checked. Sign-in still blocks a refresh
+of the last confirmed 13 pending reports and 43 credits. No upload
+or new report.

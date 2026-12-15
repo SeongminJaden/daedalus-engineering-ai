@@ -93,7 +93,31 @@ def render_urdf(data):
     return _shaft_urdf(blank)
 
 
-def _shaft_urdf(blank, mesh_filename=None, collision=False):
+_BOX_PAD_M = 1e-12
+_MAX_COLLISION_SECTORS = 4096
+
+
+def _diametral_errors_um(blank, sectors):
+    outer,bore = blank.od_mm/2000,blank.bore_mm/2000
+    half = math.pi/sectors
+    tangential = outer*math.sin(half)+_BOX_PAD_M
+    # Rationalized radius difference avoids cancellation for very fine sectors.
+    far = math.hypot(outer+_BOX_PAD_M,tangential)
+    outer_growth = (_BOX_PAD_M*(2*outer+_BOX_PAD_M)+tangential**2)/(far+outer)
+    bore_loss = 2*bore*math.sin(half/2)**2+_BOX_PAD_M
+    return 2e6*outer_growth,2e6*bore_loss
+
+
+def collision_sector_count(blank, max_error_um):
+    if type(max_error_um) not in (int,float) or not math.isfinite(max_error_um) or max_error_um<=0:
+        raise ValueError("Maximum diametral error must be finite and positive in µm")
+    for sectors in range(4,_MAX_COLLISION_SECTORS+1,4):
+        if max(_diametral_errors_um(blank,sectors)) <= max_error_um:
+            return sectors
+    raise ValueError(f"Requested accuracy exceeds the {_MAX_COLLISION_SECTORS}-box export limit")
+
+
+def _shaft_urdf(blank, mesh_filename=None, collision=False, sectors=72):
     from xml.etree import ElementTree as ET
 
     length = blank.length_mm/1000
@@ -115,11 +139,10 @@ def _shaft_urdf(blank, mesh_filename=None, collision=False):
         geometry = ET.SubElement(visual,"geometry")
         ET.SubElement(geometry,"mesh",filename=mesh_filename)
     if collision:
-        sectors = 72
         half = math.pi/sectors
         # A wedge has radial projection [inner*cos(half), outer] and tangential
         # projection within ±outer*sin(half). Pad for floating-point transforms.
-        guard = 1e-12
+        guard = _BOX_PAD_M
         low,high = inner*math.cos(half)-guard,outer+guard
         tangent = outer*math.sin(half)+guard
         center = (low+high)/2
@@ -166,10 +189,11 @@ def _visual_obj(blank):
     return "\n".join(lines)+"\n"
 
 
-def export_collision_urdf(data, destination):
+def export_collision_urdf(data, destination, *, max_error_um=None):
     if destination.suffix.lower()!=".urdf":
         raise ValueError("Use a .urdf destination for the collision link")
     blank = selected_shaft(data)
+    sectors = 72 if max_error_um is None else collision_sector_count(blank,max_error_um)
     mesh = destination.with_name("transfer-shaft-visual.obj")
     content = _visual_obj(blank)
     if mesh.exists():
@@ -177,7 +201,7 @@ def export_collision_urdf(data, destination):
             raise ValueError("Existing visual OBJ differs from the selected shaft")
     else:
         mesh.write_text(content,encoding="ascii")
-    destination.write_text(_shaft_urdf(blank,mesh.name,collision=True),encoding="utf-8")
+    destination.write_text(_shaft_urdf(blank,mesh.name,collision=True,sectors=sectors),encoding="utf-8")
 
 
 def audit_step(path, blank):
@@ -238,9 +262,12 @@ if __name__ == "__main__":
     mode.add_argument("--urdf",type=Path,help="Export a single inertial link in SI units")
     mode.add_argument("--visual-urdf",type=Path,help="Export a visual URDF and adjacent bore-preserving OBJ in metres")
     mode.add_argument("--collision-urdf",type=Path,help="Export an annular box-compound collision link and reference the visual OBJ")
+    parser.add_argument("--max-diametral-error-um",type=float,help="Maximum OD growth and bore loss in µm for collision boxes")
     args = parser.parse_args()
+    if args.max_diametral_error_um is not None and args.collision_urdf is None:
+        parser.error("--max-diametral-error-um requires --collision-urdf")
     if args.collision_urdf:
-        export_collision_urdf(root/"docs/physical_ai",args.collision_urdf)
+        export_collision_urdf(root/"docs/physical_ai",args.collision_urdf,max_error_um=args.max_diametral_error_um)
     elif args.visual_urdf:
         export_visual_urdf(root/"docs/physical_ai",args.visual_urdf)
     elif args.urdf:
