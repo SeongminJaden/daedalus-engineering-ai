@@ -1570,3 +1570,33 @@ def test_constant_phase_shift_bounds_and_padding():
                        dict(peak_um=0,lead_ms=0,tail_ms=0,total_ms=200),
                        dict(speed=100,acceleration=1000,z_speed=10,z_acceleration=100))
     assert all(c["protected_lower_um"]==200 and c["scheduled_ms"]==200 for c in flat["cases"])
+
+
+def test_combined_phase_and_height_tradeoff():
+    import json
+    from scripts.check_return_contact import phase_study
+
+    data = REFERENCE.parent
+    report = json.loads((data/"workcell-web-400-return-tracking.json").read_text())
+    prior = json.loads((data/"workcell-web-400-return-phase.json").read_text())
+    for key in ("sha256","route_sha256","length_mm","target"):
+        assert report[key]==prior[key]
+    for name,mesh in report["results"].items():
+        control = prior["results"][name]
+        assert mesh["nominal"]==control["nominal"]
+        assert mesh["combinations"]==36
+        case, = [c for c in control["cases"] if c["error_ms"]==mesh["phase_error_ms"]]
+        expected = min(s["lower_um"] for s in case["unprotected"])-mesh["vertical_loss_um"]
+        assert np.isclose(mesh["frontier"][0]["lower_before_bias_um"],expected)
+        for row in mesh["frontier"]:
+            assert row["lower_um"]>=100
+            if row["uniform_bias_um"]:
+                assert row["lower_um"]-1<100
+    rows = report["results"]["decoded.glb"]["frontier"]
+    assert [(r["lead_pad_ms"],r["tail_pad_ms"],r["peak_um"]) for r in rows]==[
+        (0,0,324),(0,2,323),(0,5,322)]
+    flat = phase_study(np.full(2,112.5),np.full(3,112.5),10,np.zeros(2),
+                       dict(peak_um=0,lead_ms=0,tail_ms=0,total_ms=200),
+                       dict(speed=100,acceleration=1000,z_speed=10,z_acceleration=100),tracking=True)
+    only, = flat["frontier"]
+    assert only["uniform_bias_um"]==38 and only["lower_um"]==100.5

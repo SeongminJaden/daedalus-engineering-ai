@@ -14105,3 +14105,17 @@ to both lead and tail covers a constant ±5 ms shift in this model.
 Next, combine timing uncertainty with vertical tracking error. WEB
 guide reviewed. Sign-in still prevents refreshing the last confirmed
 13 pending reports and 43 credits. No upload or report.
+
+### Parallel shaft displacement and combined tracking error
+
+2026-12-16 KST. The shaft collision export accepts a transverse
+centerline bound. At 50 µm with diameter tolerances, the swept
+annulus spans 19.312 mm OD and 14.300 mm bore before approximation.
+The example excludes tilt and bending.
+
+For the [job 400 return](pai-2-compression.md#vertical-tracking-and-phase-error),
+a 52 µm lift bias preserves the 348.105 ms schedule under 50 µm
+downward error and ±5 ms phase uncertainty. Next, account for
+handoff to the preceding leg at the increased endpoint height.
+WEB guide checked. Sign-in still blocks replies and credit checks
+(last confirmed 13 pending and 43 credits). No upload or report.

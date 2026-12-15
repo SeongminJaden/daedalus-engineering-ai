@@ -188,3 +188,29 @@ def test_manufacturing_collision_envelope_has_nominal_visual_and_inertia(tmp_pat
         assert center+dy/2 >= outer and dz/2 >= outer*math.sin(h)
         assert (math.hypot(center+dy/2,dz/2)-outer)*2e6 <= 4.833
         assert (bore-(center-dy/2))*2e6 <= 4.833
+
+
+def test_transverse_uncertainty_encloses_translated_wall_and_keeps_bore(tmp_path,monkeypatch):
+    data = Path(__file__).resolve().parents[1]/"docs/physical_ai"
+    blank = drawing.selected_shaft(data)
+    monkeypatch.setattr(drawing,"selected_shaft",lambda _:blank)
+    target = tmp_path/"translated.urdf"
+    drawing.export_collision_urdf(data,target,manufacturing_envelope=True,center_offset_um=50,max_error_um=5)
+    link = ET.parse(target).getroot().find("link")
+    boxes = link.findall("collision")
+    assert len(boxes)==140
+    R,r = .019212/2+50e-6,.014400/2-50e-6
+    for box in boxes:
+        _,cy,cz = map(float,box.find("origin").get("xyz").split())
+        length,dy,dz = map(float,box.find("geometry/box").get("size").split())
+        center = math.hypot(cy,cz)
+        assert length==.2
+        assert center+dy/2 >= R and dz/2 >= R*math.sin(math.pi/140)
+        assert center-dy/2 <= r*math.cos(math.pi/140)
+        assert 2e6*(r-center+dy/2) < 5
+        assert 2e6*(math.hypot(center+dy/2,dz/2)-R) < 5
+    assert link.find("inertial/mass").get("value") == ET.parse(data/"transfer-shaft.urdf").find("link/inertial/mass").get("value")
+    for invalid in (-1,float("inf"),float("nan"),True,7200,7201):
+        with pytest.raises(ValueError):
+            drawing.export_collision_urdf(data,tmp_path/"invalid.urdf",manufacturing_envelope=True,center_offset_um=invalid)
+    assert not (tmp_path/"invalid.urdf").exists()

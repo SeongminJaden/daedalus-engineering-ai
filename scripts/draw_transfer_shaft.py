@@ -192,15 +192,22 @@ def _visual_obj(blank):
     return "\n".join(lines)+"\n"
 
 
-def export_collision_urdf(data, destination, *, max_error_um=None, manufacturing_envelope=False):
+def export_collision_urdf(data, destination, *, max_error_um=None, manufacturing_envelope=False, center_offset_um=0.):
     if destination.suffix.lower()!=".urdf":
         raise ValueError("Use a .urdf destination for the collision link")
     blank = selected_shaft(data)
     envelope = (replace(blank,od_mm=blank.od_mm+blank.od_tolerance_mm,bore_mm=blank.bore_mm-blank.bore_tolerance_mm)
                 if manufacturing_envelope else blank)
-    if envelope.bore_mm<=0:
-        raise ValueError("Minimum manufactured bore must be positive")
+    if type(center_offset_um) not in (float,int) or not math.isfinite(center_offset_um) or center_offset_um<0:
+        raise ValueError("Center offset must be a finite, nonnegative radial distance in µm")
+    if center_offset_um>=envelope.bore_mm*500:
+        raise ValueError("Center offset consumes the entire guaranteed open bore")
+    if center_offset_um:
+        diameter_change_mm = center_offset_um/500
+        envelope = replace(envelope,od_mm=envelope.od_mm+diameter_change_mm,bore_mm=envelope.bore_mm-diameter_change_mm)
     sectors = 72 if max_error_um is None else collision_sector_count(envelope,max_error_um)
+    if envelope.bore_mm/2000*math.cos(math.pi/sectors)<=_BOX_PAD_M:
+        raise ValueError("Remaining bore is below collision box padding resolution")
     mesh = destination.with_name("transfer-shaft-visual.obj")
     content = _visual_obj(blank)
     if mesh.exists():
@@ -271,14 +278,17 @@ if __name__ == "__main__":
     mode.add_argument("--collision-urdf",type=Path,help="Export an annular box-compound collision link and reference the visual OBJ")
     parser.add_argument("--max-diametral-error-um",type=float,help="Maximum OD growth and bore loss in µm for collision boxes")
     parser.add_argument("--manufacturing-envelope",action="store_true",help="Use maximum OD and minimum bore for collision only")
+    parser.add_argument("--center-offset-um",type=float,help="Bound on rigid transverse centerline translation (radial µm)")
     args = parser.parse_args()
+    if args.center_offset_um is not None and args.collision_urdf is None:
+        parser.error("--center-offset-um requires --collision-urdf")
     if args.manufacturing_envelope and args.collision_urdf is None:
         parser.error("--manufacturing-envelope requires --collision-urdf")
     if args.max_diametral_error_um is not None and args.collision_urdf is None:
         parser.error("--max-diametral-error-um requires --collision-urdf")
     if args.collision_urdf:
         export_collision_urdf(root/"docs/physical_ai",args.collision_urdf,max_error_um=args.max_diametral_error_um,
-                              manufacturing_envelope=args.manufacturing_envelope)
+                              manufacturing_envelope=args.manufacturing_envelope,center_offset_um=args.center_offset_um or 0.)
     elif args.visual_urdf:
         export_visual_urdf(root/"docs/physical_ai",args.visual_urdf)
     elif args.urdf:

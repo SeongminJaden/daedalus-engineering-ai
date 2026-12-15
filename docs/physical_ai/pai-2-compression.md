@@ -4883,6 +4883,31 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Vertical tracking and phase error
+
+At bushing-2-8, combine a downward tracking error of up to 50 µm
+with a constant vertical phase shift of up to 5 ms in either direction.
+The source retains over 199.999 µm clearance without a lift.
+The decoded return has a lower gap bound of 48.116 µm before correction.
+
+| Extra tail (ms) | Uniform lift bias (µm) | Start / end lift (µm) | Peak lift (µm) | Scheduled return (ms) |
+| ---: | ---: | ---: | ---: | ---: |
+| 0 | 52 | 138 / 97 | 324 | 348.105 |
+| 2 | 51 | 137 / 96 | 323 | 350.105 |
+| 5 | 50 | 136 / 95 | 322 | 353.105 |
+
+The [trade-off calculation](workcell-web-400-return-tracking.json)
+checks all 36 combinations of extra lead and tail from 0 to 5 ms
+in whole milliseconds. For each pair, take the smaller swept bound
+at the two extreme shifts, subtract 50 µm and round the required
+uniform lift up to the next micrometre to retain 100 µm clearance.
+The table keeps the lowest peaks for a given duration and excludes
+slower choices with no peak reduction. All three retain the original
+4 ms lead. Shifting the entire trajectory preserves the vertical
+motion law but requires different handoff heights. The schedule
+excludes transitions to adjacent legs, tilt and lateral error.
+Run `python -m scripts.check_return_contact --tracking` to reproduce.
+
 ### Vertical phase error
 
 Shift the entire vertical profile relative to horizontal motion on
