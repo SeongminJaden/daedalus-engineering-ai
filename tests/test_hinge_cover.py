@@ -2281,3 +2281,28 @@ def test_height_budget_matches_fourth_reading_in_every_direction_triple():
     parts = report["results"]["decoded.glb"]
     assert min(parts,key=lambda k:parts[k]["exclusive_error_um"])=="bushing-2-6"
     assert .782<parts["bushing-2-6"]["exclusive_error_um"]<.783
+
+
+def test_height_recovery_replaces_one_stop_and_covers_all_directions():
+    import hashlib
+    import json
+
+    data = REFERENCE.parent
+    report = json.loads((data/"workcell-web-400-height-recovery.json").read_text())
+    for key,digest in report["inputs"].items():
+        assert hashlib.sha256((data/f"workcell-web-400-{key}.json").read_bytes()).hexdigest()==digest
+    assert report["optimistic_retained"]==0 and report["unused"]==[[90,250],[180,1000]]
+    assert [s for s,v in zip(report["candidates"],report["screen"],strict=True) if max(v)>227]==[[0,-1000]]
+    plan, = report["plans"]
+    assert plan["counts"]==[0,2,2,4,4,4,4] and plan["active_stops"]==6
+    assert all(max(v[0])<175 for v in report["results"]["workcell.glb"].values())
+    # Independently sum by direction, then discard the strongest two.
+    choices = np.indices((5,)*7,dtype=np.int16).reshape(7,-1).T
+    confirmed = np.zeros(len(choices),dtype=int)
+    for name,base in report["minima"].items():
+        ranks, = report["results"]["decoded.glb"][name]
+        hits = choices*(base+[sum(x>227 for x in ranks)])
+        totals = np.stack((hits[:,0]+hits[:,6],hits[:,1]+hits[:,2],*hits[:,3:6].T),axis=1)
+        confirmed += np.sort(totals,axis=1)[:,:3].sum(axis=1)>=4
+    assert confirmed[(choices==plan["counts"]).all(axis=1)].item()==11
+    assert confirmed[choices.sum(axis=1)<20].max()==plan["best_with_fewer_visits"]==10

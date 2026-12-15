@@ -4883,6 +4883,40 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Relocating the zero-degree stop
+
+At 2 µm independent residual height error, bushing-2-1 has reliable
+readings only at 90° and 180°. Both unused stops in the archived
+eight-stop plan share those directions. Even perfect observations
+there leave zero readings after the two strongest directions are
+discarded.
+
+At 0°, screen the eight remaining offsets on a 250 µm grid from
+−1000 to +1000 µm. Only −1000 µm clears the strict 227 µm gate.
+Its worst leading departure is 227.647 µm across the sampled yaw,
+tilt and registration combinations. Replay that stop on all eleven
+source and decoded parts at 930 µm standoff. The source contributes
+no reliable outliers.
+
+| Direction | Offset (µm) | Exposures |
+| ---: | ---: | ---: |
+| 0° | −1000 | 4 |
+| 90° | −750 | 2 |
+| 90° | +1000 | 2 |
+| 180° | −750 | 4 |
+| 270° | +250 | 4 |
+| 292.5° | −250 | 4 |
+
+Among 78,125 allocations over the original six stops and the new
+candidate, fewer than twenty exposures confirm at most ten targets.
+Replacing the −750 µm stop at 0° retains four readings per target
+after direction loss. The exposure count matches the 1 µm plan.
+The new approach and return paths still require clearance checks.
+This is an offline sampling result for the archived meshes.
+
+Run `python -m scripts.check_height_recovery` for the [screen and
+exposure allocation](workcell-web-400-height-recovery.json).
+
 ### Residual height error across six stops
 
 The 18-exposure schedule retains all eleven targets for independent

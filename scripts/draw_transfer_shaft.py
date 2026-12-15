@@ -591,7 +591,7 @@ def _pivot_placement(interval,xmin,xmax,pivot_location_tolerance_mm,pivot_grid_s
     left_over,right_over = (Fraction(str(v)) for v in (overhangs or (0,0)))
     window_left,window_right = (Fraction(str(v)) for v in window)
     if bracket:
-        placed["bracket"] = dict(overhangs_mm=list(overhangs or (0,0)),physical_window_mm=list(window))
+        placed["bracket"] = dict(overhangs_mm=[float(v) for v in overhangs or (0,0)],physical_window_mm=list(window))
         if service_clearance_mm is not None:
             placed["bracket"]["required_service_clearance_mm"] = service_clearance_mm
     if interval is not None:
@@ -672,7 +672,7 @@ def check_collision_fit(path, housing_bore_mm, pin_diameter_mm, radial_clearance
                         housing_axis_tilt_deg=None, pin_axis_tilt_deg=None, mating_axis_pivot_x_mm=None, size_mating_axis_tilts=False,
                         mating_pivot_window_mm=None, size_mating_pivot_interval=False,
                         pivot_location_tolerance_mm=None, pivot_grid_step_mm=None, pivot_grid_origin_mm=None, pivot_keepouts_mm=None,
-                        pivot_bracket_overhangs_mm=None, pivot_service_clearance_mm=None, size_pivot_service_clearance=False,
+                        pivot_bracket_overhangs_mm=None, pivot_overhang_oversize_mm=None, pivot_service_clearance_mm=None, size_pivot_service_clearance=False,
                         size_pivot_location_tolerance=False, pivot_shop_tolerances_mm=None):
     """Check coaxial cylindrical counterparts against the emitted axial box compound."""
     from xml.etree import ElementTree as ET
@@ -709,6 +709,17 @@ def check_collision_fit(path, housing_bore_mm, pin_diameter_mm, radial_clearance
             not isinstance(pivot_bracket_overhangs_mm,(list,tuple)) or len(pivot_bracket_overhangs_mm)!=2 or
             any(type(v) not in (int,float) or not math.isfinite(v) or v<0 for v in pivot_bracket_overhangs_mm)):
         raise ValueError("Supply finite nonnegative left and right bracket overhangs")
+    actual_overhangs = pivot_bracket_overhangs_mm
+    if pivot_overhang_oversize_mm is not None:
+        if (pivot_bracket_overhangs_mm is None or not isinstance(pivot_overhang_oversize_mm,(list,tuple)) or
+                len(pivot_overhang_oversize_mm)!=2 or any(type(v) not in (int,float) or not math.isfinite(v) or v<0
+                                                         for v in pivot_overhang_oversize_mm)):
+            raise ValueError("Specify nominal bracket overhangs and two finite nonnegative outward manufacturing allowances")
+        actual_overhangs = [Fraction(str(v))+Fraction(str(extra))
+                            for v,extra in zip(pivot_bracket_overhangs_mm,pivot_overhang_oversize_mm)]
+        import sys
+        if any(v>Fraction(sys.float_info.max) for v in actual_overhangs):
+            raise ValueError("Maximum manufactured bracket overhang exceeds the representable range")
     if pivot_keepouts_mm is not None:
         if pivot_grid_step_mm is None or not isinstance(pivot_keepouts_mm,(list,tuple)):
             raise ValueError("Pivot keep-outs require a grid and a sequence of closed axial intervals")
@@ -926,9 +937,13 @@ def check_collision_fit(path, housing_bore_mm, pin_diameter_mm, radial_clearance
                         if placement:
                             def place(tolerance,angle_sizing,service_sizing=False):
                                 return _pivot_placement(interval,xmin,xmax,tolerance,pivot_grid_step_mm,pivot_grid_origin_mm,
-                                    angle_sizing,pivot_keepouts_mm,mating_pivot_window_mm,pivot_bracket_overhangs_mm,
+                                    angle_sizing,pivot_keepouts_mm,mating_pivot_window_mm,actual_overhangs,
                                     pivot_service_clearance_mm,service_sizing)
                             placed = place(pivot_location_tolerance_mm,size_at,size_pivot_service_clearance)
+                            if pivot_overhang_oversize_mm is not None:
+                                placed["bracket"].update(nominal_overhangs_mm=list(pivot_bracket_overhangs_mm),
+                                    manufacturing_oversize_mm=list(pivot_overhang_oversize_mm),
+                                    maximum_overhangs_mm=[float(v) for v in actual_overhangs])
                             report["mating_axis_tilt"]["pivot_design"]["placement"] = placed
                             if pivot_shop_tolerances_mm is not None:
                                 candidates = []
@@ -945,7 +960,7 @@ def check_collision_fit(path, housing_bore_mm, pin_diameter_mm, radial_clearance
                                         chosen_x = Fraction(grid["recommended_x_exact_mm"])
                                 if selected is not None:
                                     selected["service_gap_verification"] = _shop_gap_verification(chosen_x,
-                                        selected["tolerance_mm"],mating_pivot_window_mm,pivot_bracket_overhangs_mm,
+                                        selected["tolerance_mm"],mating_pivot_window_mm,actual_overhangs,
                                         pivot_keepouts_mm,pivot_service_clearance_mm)
                                 placed["shop_tolerance_selection"] = dict(selected=selected,candidates=candidates)
                             if size_pivot_location_tolerance:
@@ -1094,8 +1109,10 @@ if __name__ == "__main__":
     parser.add_argument("--size-pivot-service-clearance",action="store_true",help="Maximize bracket clearance on the specified mounting grid")
     parser.add_argument("--size-pivot-location-tolerance",action="store_true",help="Size maximum symmetric axial mounting error at the required service clearance")
     parser.add_argument("--pivot-shop-tolerances-mm",nargs="+",type=float,help="Available symmetric mounting tolerance half-widths in mm")
+    parser.add_argument("--pivot-overhang-oversize-mm",type=float,nargs=2,metavar=("LEFT","RIGHT"),
+                        help="Independent outward manufacturing allowances beyond nominal bracket overhangs")
     args = parser.parse_args()
-    if (args.pivot_shop_tolerances_mm is not None or args.size_pivot_location_tolerance or args.size_pivot_service_clearance or any(v is not None for v in (args.pivot_location_tolerance_mm,args.pivot_grid_step_mm,args.pivot_grid_origin_mm,args.pivot_keepouts_mm,args.pivot_bracket_overhangs_mm,args.pivot_service_clearance_mm)) or args.size_mating_pivot_interval or args.mating_pivot_window_mm is not None or args.size_mating_axis_tilts or any(v is not None for v in (args.housing_axis_tilt_deg,args.pin_axis_tilt_deg,args.mating_axis_pivot_x_mm))) and not args.check_collision_fit:
+    if (args.pivot_shop_tolerances_mm is not None or args.size_pivot_location_tolerance or args.size_pivot_service_clearance or any(v is not None for v in (args.pivot_location_tolerance_mm,args.pivot_grid_step_mm,args.pivot_grid_origin_mm,args.pivot_keepouts_mm,args.pivot_bracket_overhangs_mm,args.pivot_service_clearance_mm,args.pivot_overhang_oversize_mm)) or args.size_mating_pivot_interval or args.mating_pivot_window_mm is not None or args.size_mating_axis_tilts or any(v is not None for v in (args.housing_axis_tilt_deg,args.pin_axis_tilt_deg,args.mating_axis_pivot_x_mm))) and not args.check_collision_fit:
         parser.error("Mating-axis tilt requires --check-collision-fit")
     if (args.housing_axis_offset_mm is not None or args.pin_axis_offset_mm is not None) and not args.check_collision_fit:
         parser.error("Mating-axis offsets require --check-collision-fit")
@@ -1146,7 +1163,7 @@ if __name__ == "__main__":
                                              mating_pivot_window_mm=args.mating_pivot_window_mm,size_mating_pivot_interval=args.size_mating_pivot_interval,
                                              pivot_location_tolerance_mm=args.pivot_location_tolerance_mm,pivot_grid_step_mm=args.pivot_grid_step_mm,
                                              pivot_grid_origin_mm=args.pivot_grid_origin_mm,pivot_keepouts_mm=args.pivot_keepouts_mm,
-                                             pivot_bracket_overhangs_mm=args.pivot_bracket_overhangs_mm,
+                                             pivot_bracket_overhangs_mm=args.pivot_bracket_overhangs_mm,pivot_overhang_oversize_mm=args.pivot_overhang_oversize_mm,
                                              pivot_service_clearance_mm=args.pivot_service_clearance_mm,size_pivot_service_clearance=args.size_pivot_service_clearance,
                                              size_pivot_location_tolerance=args.size_pivot_location_tolerance,
                                              pivot_shop_tolerances_mm=args.pivot_shop_tolerances_mm),indent=2,allow_nan=False))

@@ -743,3 +743,25 @@ def test_shop_clearance_witnesses_identify_both_directions_and_zero():
         dict(boundary="keepout_1",location_error_mm=-1,actual_pivot_x_mm=9,bracket_extent_mm=[7,12]),
         dict(boundary="keepout_0",location_error_mm=1,actual_pivot_x_mm=11,bracket_extent_mm=[9,14])]
     assert len(verify(0)["witnesses"])==2
+
+
+def test_bracket_shop_selection_with_independent_manufacturing_overhangs():
+    path = Path(__file__).resolve().parents[1]/"docs/physical_ai/transfer-shaft-collision.urdf"
+    spec = dict(mating_axis_pivot_x_mm=100,pocket_x_mm=(-1,201),housing_axis_tilt_deg=0,pin_axis_tilt_deg=0,
+                mating_pivot_window_mm=(90,110),size_mating_pivot_interval=True,pivot_grid_step_mm=100,
+                pivot_keepouts_mm=[(105,106)],pivot_service_clearance_mm=1,pivot_shop_tolerances_mm=[2,2.5,3],
+                size_pivot_location_tolerance=True,size_pivot_service_clearance=True)
+    def study(overhangs,oversize=None):
+        fit = drawing.check_collision_fit(path,20,13,.08,**spec,pivot_bracket_overhangs_mm=overhangs,pivot_overhang_oversize_mm=oversize)
+        return fit["mating_axis_tilt"]["pivot_design"]["placement"]
+    robust = study((1,1),(.2,.3))
+    replay = study((1.2,1.3))
+    for field in ("shop_tolerance_selection","location_tolerance_sizing","service_clearance_sizing"):
+        assert robust[field]==replay[field]
+    assert robust["bracket"]["maximum_overhangs_mm"]==[1.2,1.3]
+    selected = robust["shop_tolerance_selection"]["selected"]
+    assert selected["tolerance_mm"]==2.5 and selected["service_gap_verification"]["minimum_gap_mm"]==1.2
+    assert study((1,1),(0,0))["shop_tolerance_selection"]==study((1,1))["shop_tolerance_selection"]
+    for bad in ((-.1,0),(0,float("nan")),(.1,)):
+        with pytest.raises(ValueError):
+            study((1,1),bad)

@@ -14430,3 +14430,17 @@ the current six stops cannot confirm bushing-2-1. Next, test whether
 one of the two unused stops restores coverage. WEB guide checked.
 Sign-in still blocks a refresh of the last observed 13 pending
 reports and 43 credits. No upload, report or credit use.
+
+### Bracket manufacturing allowances and inspection stop relocation
+
+2026-12-16 KST. Adding 0.1 mm left and 0.3 mm right to the nominal
+bracket overhangs reduces the selected placement tolerance to ±1.5 mm.
+At X = 92 mm the static model leaves 0.199 mm above the service minimum.
+
+The [job 400 offset screen](pai-2-compression.md#relocating-the-zero-degree-stop)
+restores all eleven decoded confirmations at 2 µm independent residual
+error by moving the 0° stop from −750 to −1000 µm. Next, check travel
+and clearance at the changed stop before adopting the schedule.
+WEB guide checked. Sign-in prevents checking replies and refreshing
+the last observed 13 pending reports and 43 credits. No upload,
+report or credit use.
