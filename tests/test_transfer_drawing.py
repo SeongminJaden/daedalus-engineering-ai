@@ -789,3 +789,24 @@ def test_shop_selection_for_independently_translating_channel_boundaries():
     for invalid in ([1],[1,-1],[0,float("nan")]):
         with pytest.raises(ValueError):
             study(nominal,invalid)
+
+
+def test_selected_mount_channel_tolerance_sizing_replays_opposite_sides():
+    path = Path(__file__).resolve().parents[1]/"docs/physical_ai/transfer-shaft-collision.urdf"
+    spec = dict(mating_axis_pivot_x_mm=100,pocket_x_mm=(-1,201),housing_axis_tilt_deg=0,pin_axis_tilt_deg=0,
+                mating_pivot_window_mm=(90,110),size_mating_pivot_interval=True,pivot_grid_step_mm=100,
+                pivot_bracket_overhangs_mm=(1,2),pivot_shop_tolerances_mm=[1],pivot_keepouts_mm=[(107,109),(91,95)])
+    def run(errors,clearance):
+        fit = drawing.check_collision_fit(path,20,13,.08,**spec,pivot_keepout_tolerances_mm=errors,
+                                         pivot_service_clearance_mm=clearance,size_shop_keepout_tolerances=True)
+        return fit["mating_axis_tilt"]["pivot_design"]["placement"]["shop_tolerance_selection"]["selected"]
+    for reserve in (0,1):
+        sizing = run([0,0],reserve)["keepout_tolerance_sizing"]
+        bounds = [s["maximum_symmetric_error_mm"] for s in sizing]
+        assert bounds==([math.nextafter(4.,0),math.nextafter(3.,0)] if reserve==0 else [3,2])
+        assert [s["limiting_channel_edge"] for s in sizing]==["left","right"]
+        assert run(bounds,reserve) is not None
+        for i,s in enumerate(sizing):
+            failed = bounds.copy()
+            failed[i] = s["next_error_mm"]
+            assert s["replay_passes"] and not s["next_passes"] and run(failed,reserve) is None

@@ -14458,3 +14458,15 @@ full-scene occlusion at the new stop against the isolated-target
 readings. WEB guide reviewed. Sign-in prevents refreshing the last
 observed 13 pending reports and 43 credits. No upload, report or
 credit use.
+
+### Channel tolerance limits and first returns
+
+2026-12-16 KST. At X = 92 mm with ±1.25 mm mounting tolerance,
+the static model allows ±0.449 mm channel translation. The worst
+gap equals the 3.001 mm requirement with no additional margin.
+
+The [job 400 scene comparison](pai-2-compression.md#first-returns-at-the-relocated-stop)
+found no changed depths in 11,205,810 paired rays. Next, verify
+the remaining five stops under the same scene comparison. WEB guide
+reviewed. Sign-in prevents refreshing the last observed 13 pending
+reports and 43 credits. No upload, report or credit use.

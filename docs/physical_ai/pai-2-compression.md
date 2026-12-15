@@ -4883,6 +4883,34 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### First returns at the relocated stop
+
+At the 0°/−1000 µm stop, does surrounding geometry obscure any of the
+eleven bushings? For each mesh, compare the first intersection on the
+isolated part with the first intersection in its own complete scene.
+The comparison holds physical standoff at 930 µm. It does not compare
+source depths directly with decoded depths.
+
+| Scene | Paired rays | Changed depths | Maximum isolated depth (µm) |
+| --- | ---: | ---: | ---: |
+| Source | 5,602,905 | 0 | 1003.062 |
+| Decoded | 5,602,905 | 0 | 1326.335 |
+
+Seven yaw errors and 33 tilt poses each use five sites with a 21 × 21
+ray grid per site. Overlapping spot windows share rays. The maximum
+radial offset was 2076.355 µm. For each pose, the radial offset and
+isolated depth bound the length from the head center to any first
+return. The entire segment lies inside the 6000 µm half-width cube
+used to select candidate scene triangles.
+
+Recomputing the 25 registration offsets from the scene rays changes
+the archived rank minima by less than 10⁻⁹ µm. This rules out a change
+in the sampled depth decision from occlusion at this stop. It leaves
+the other five stops and physical sensor behavior untested here.
+
+Run `python -m scripts.check_relocated_occlusion` for the [depth
+and rank comparisons](workcell-web-400-relocated-occlusion.json).
+
 ### Closed circuit after stop relocation
 
 The new −1000 µm offset changes the first two legs of the closed

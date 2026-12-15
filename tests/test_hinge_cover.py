@@ -2340,3 +2340,30 @@ def test_relocated_closed_circuit_clearance_and_timing():
                         assert sequences["translate_first"]["margin_um"]<0
                 else:
                     assert row["any_yaw_margin_um"]>80
+
+
+def test_relocated_occlusion_detects_front_surface_and_preserves_archived_ranks():
+    import hashlib
+    import json
+    from scripts.check_relocated_occlusion import cast
+
+    x = z = np.array([[0.]])
+    surface = np.array([[[-2.,-10.,-2.],[2.,-10.,-2.],[0.,-10.,2.]]])
+    assert cast(surface,np.eye(3),x,z).item()==-10
+    for layers in ((surface,surface+[0,3,0]),(surface+[0,3,0],surface)):
+        assert cast(np.concatenate(layers),np.eye(3),x,z).item()==-7
+    data = REFERENCE.parent
+    report = json.loads((data/"workcell-web-400-relocated-occlusion.json").read_text())
+    for key,digest in report["inputs"].items():
+        assert hashlib.sha256((data/f"workcell-web-400-{key}.json").read_bytes()).hexdigest()==digest
+    prior = json.loads((data/"workcell-web-400-height-recovery.json").read_text())
+    assert report["site_ids"]==[0,1,2,3,6]
+    assert set(report["results"])=={"workcell.glb","decoded.glb"}
+    for filename,parts in report["results"].items():
+        assert len(parts)==11 and set(parts)==set(prior["results"][filename])
+        for name,row in parts.items():
+            assert row["rays"]==7*33*21*21*5
+            assert np.hypot(report["max_radius_um"],row["far_um"])<6000
+            assert row["changed"]==0 and row["max_delta_um"]==0
+            expected, = prior["results"][filename][name]
+            assert np.allclose(row["floor_um"],expected,atol=1e-9,rtol=0)
