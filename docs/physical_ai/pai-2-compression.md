@@ -4883,6 +4883,31 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### When earlier reports increase travel
+
+In the archived job 400 plans, we allowed each inspection flag to
+arrive independently after zero to nine integer reading times.
+Only the lost exposure can trigger a retry. Sweeping its delay covers
+every detour under the single-loss assumption. Without a loss, setting
+all delays to the upper bound maximizes the final wait.
+
+With 90° blocked, the best immediate polling route costs at most 56
+reading times, equal to fixed repeats. Holding each flag until nine
+reading times after its exposure gives a worst cost of 53 on the
+0° → 270° → 180° → home route. The result holds in both roll intervals.
+
+The last exposure at 0° takes eight readings. If lost, its flag can
+arrive during the next four units of travel and four readings at 270°.
+An immediate retry then adds two quarter-turns to the route. Releasing
+the flag one unit later moves the retry to the return journey from
+180°, when the probe already travels to 0°. The upper delay alone
+would underestimate the cost of immediate polling.
+
+This is a discrete scheduling simulation with a known delay bound.
+The other three blocked directions showed no benefit at nine units.
+Run `python -m scripts.check_probe_order --jitter` for
+[route costs at five delay bounds](workcell-web-400-report-jitter.json).
+
 ### Overlapping inspection and reporting
 
 Can the probe move while a previous exposure is being checked?

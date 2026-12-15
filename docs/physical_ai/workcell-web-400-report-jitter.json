@@ -1,0 +1,1185 @@
+{
+  "sha256": {
+    "workcell.glb": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+    "decoded.glb": "37e6db59740c0376ad0824230ffd6ae00113530ef4f37d8edb8c2a03b02629cb"
+  },
+  "retry_sha256": "18f18c2d3bae20833f04e48717b2eb28d6d48e8b9ade46fead866b7b0beffc97",
+  "cases": [
+    {
+      "interval_deg": [
+        43,
+        47
+      ],
+      "plans": [
+        {
+          "blocked_deg": 0,
+          "fixed": 96,
+          "cases": [
+            {
+              "max_delay": 4,
+              "immediate": 92,
+              "order_deg": [
+                90,
+                180,
+                270
+              ],
+              "held": 92,
+              "held_order_deg": [
+                90,
+                180,
+                270
+              ],
+              "unbuffered_costs_on_held_route": [
+                84,
+                92,
+                92,
+                92,
+                92
+              ]
+            },
+            {
+              "max_delay": 8,
+              "immediate": 92,
+              "order_deg": [
+                90,
+                180,
+                270
+              ],
+              "held": 92,
+              "held_order_deg": [
+                90,
+                180,
+                270
+              ],
+              "unbuffered_costs_on_held_route": [
+                84,
+                92,
+                92,
+                92,
+                92,
+                92,
+                92,
+                92,
+                92
+              ]
+            },
+            {
+              "max_delay": 9,
+              "immediate": 93,
+              "order_deg": [
+                90,
+                180,
+                270
+              ],
+              "held": 93,
+              "held_order_deg": [
+                90,
+                180,
+                270
+              ],
+              "unbuffered_costs_on_held_route": [
+                84,
+                92,
+                92,
+                92,
+                92,
+                92,
+                92,
+                92,
+                92,
+                93
+              ]
+            },
+            {
+              "max_delay": 12,
+              "immediate": 96,
+              "order_deg": [
+                90,
+                180,
+                270
+              ],
+              "held": 96,
+              "held_order_deg": [
+                90,
+                180,
+                270
+              ],
+              "unbuffered_costs_on_held_route": [
+                84,
+                92,
+                92,
+                92,
+                92,
+                92,
+                92,
+                92,
+                92,
+                93,
+                94,
+                95,
+                96
+              ]
+            },
+            {
+              "max_delay": 16,
+              "immediate": 100,
+              "order_deg": [
+                90,
+                180,
+                270
+              ],
+              "held": 100,
+              "held_order_deg": [
+                90,
+                180,
+                270
+              ],
+              "unbuffered_costs_on_held_route": [
+                84,
+                92,
+                92,
+                92,
+                92,
+                92,
+                92,
+                92,
+                92,
+                93,
+                94,
+                95,
+                96,
+                97,
+                98,
+                99,
+                100
+              ]
+            }
+          ]
+        },
+        {
+          "blocked_deg": 90,
+          "fixed": 56,
+          "cases": [
+            {
+              "max_delay": 4,
+              "immediate": 52,
+              "order_deg": [
+                180,
+                270,
+                0
+              ],
+              "held": 52,
+              "held_order_deg": [
+                180,
+                270,
+                0
+              ],
+              "unbuffered_costs_on_held_route": [
+                48,
+                52,
+                52,
+                52,
+                52
+              ]
+            },
+            {
+              "max_delay": 8,
+              "immediate": 56,
+              "order_deg": [
+                0,
+                180,
+                270
+              ],
+              "held": 56,
+              "held_order_deg": [
+                0,
+                180,
+                270
+              ],
+              "unbuffered_costs_on_held_route": [
+                48,
+                56,
+                56,
+                56,
+                56,
+                56,
+                56,
+                56,
+                56
+              ]
+            },
+            {
+              "max_delay": 9,
+              "immediate": 56,
+              "order_deg": [
+                0,
+                180,
+                270
+              ],
+              "held": 53,
+              "held_order_deg": [
+                0,
+                270,
+                180
+              ],
+              "unbuffered_costs_on_held_route": [
+                48,
+                56,
+                56,
+                56,
+                56,
+                56,
+                56,
+                56,
+                56,
+                53
+              ]
+            },
+            {
+              "max_delay": 12,
+              "immediate": 56,
+              "order_deg": [
+                0,
+                180,
+                270
+              ],
+              "held": 56,
+              "held_order_deg": [
+                0,
+                180,
+                270
+              ],
+              "unbuffered_costs_on_held_route": [
+                48,
+                56,
+                56,
+                56,
+                56,
+                56,
+                56,
+                56,
+                56,
+                56,
+                56,
+                56,
+                56
+              ]
+            },
+            {
+              "max_delay": 16,
+              "immediate": 60,
+              "order_deg": [
+                0,
+                180,
+                270
+              ],
+              "held": 60,
+              "held_order_deg": [
+                0,
+                180,
+                270
+              ],
+              "unbuffered_costs_on_held_route": [
+                48,
+                56,
+                56,
+                56,
+                56,
+                56,
+                56,
+                56,
+                56,
+                56,
+                56,
+                56,
+                56,
+                57,
+                58,
+                59,
+                60
+              ]
+            }
+          ]
+        },
+        {
+          "blocked_deg": 180,
+          "fixed": 68,
+          "cases": [
+            {
+              "max_delay": 4,
+              "immediate": 64,
+              "order_deg": [
+                0,
+                90,
+                270
+              ],
+              "held": 64,
+              "held_order_deg": [
+                0,
+                90,
+                270
+              ],
+              "unbuffered_costs_on_held_route": [
+                60,
+                64,
+                64,
+                64,
+                64
+              ]
+            },
+            {
+              "max_delay": 8,
+              "immediate": 68,
+              "order_deg": [
+                0,
+                90,
+                270
+              ],
+              "held": 68,
+              "held_order_deg": [
+                0,
+                90,
+                270
+              ],
+              "unbuffered_costs_on_held_route": [
+                60,
+                64,
+                64,
+                64,
+                64,
+                65,
+                66,
+                67,
+                68
+              ]
+            },
+            {
+              "max_delay": 9,
+              "immediate": 68,
+              "order_deg": [
+                0,
+                270,
+                90
+              ],
+              "held": 68,
+              "held_order_deg": [
+                0,
+                270,
+                90
+              ],
+              "unbuffered_costs_on_held_route": [
+                60,
+                68,
+                68,
+                68,
+                68,
+                68,
+                68,
+                68,
+                68,
+                68
+              ]
+            },
+            {
+              "max_delay": 12,
+              "immediate": 68,
+              "order_deg": [
+                0,
+                270,
+                90
+              ],
+              "held": 68,
+              "held_order_deg": [
+                0,
+                270,
+                90
+              ],
+              "unbuffered_costs_on_held_route": [
+                60,
+                68,
+                68,
+                68,
+                68,
+                68,
+                68,
+                68,
+                68,
+                68,
+                68,
+                68,
+                68
+              ]
+            },
+            {
+              "max_delay": 16,
+              "immediate": 72,
+              "order_deg": [
+                0,
+                270,
+                90
+              ],
+              "held": 72,
+              "held_order_deg": [
+                0,
+                270,
+                90
+              ],
+              "unbuffered_costs_on_held_route": [
+                60,
+                68,
+                68,
+                68,
+                68,
+                68,
+                68,
+                68,
+                68,
+                68,
+                68,
+                68,
+                68,
+                69,
+                70,
+                71,
+                72
+              ]
+            }
+          ]
+        },
+        {
+          "blocked_deg": 270,
+          "fixed": 72,
+          "cases": [
+            {
+              "max_delay": 4,
+              "immediate": 68,
+              "order_deg": [
+                0,
+                90,
+                180
+              ],
+              "held": 68,
+              "held_order_deg": [
+                0,
+                90,
+                180
+              ],
+              "unbuffered_costs_on_held_route": [
+                64,
+                68,
+                68,
+                68,
+                68
+              ]
+            },
+            {
+              "max_delay": 8,
+              "immediate": 72,
+              "order_deg": [
+                0,
+                90,
+                180
+              ],
+              "held": 72,
+              "held_order_deg": [
+                0,
+                90,
+                180
+              ],
+              "unbuffered_costs_on_held_route": [
+                64,
+                68,
+                68,
+                68,
+                68,
+                69,
+                70,
+                71,
+                72
+              ]
+            },
+            {
+              "max_delay": 9,
+              "immediate": 72,
+              "order_deg": [
+                180,
+                90,
+                0
+              ],
+              "held": 72,
+              "held_order_deg": [
+                180,
+                90,
+                0
+              ],
+              "unbuffered_costs_on_held_route": [
+                64,
+                72,
+                72,
+                72,
+                72,
+                72,
+                72,
+                72,
+                72,
+                72
+              ]
+            },
+            {
+              "max_delay": 12,
+              "immediate": 72,
+              "order_deg": [
+                180,
+                90,
+                0
+              ],
+              "held": 72,
+              "held_order_deg": [
+                180,
+                90,
+                0
+              ],
+              "unbuffered_costs_on_held_route": [
+                64,
+                72,
+                72,
+                72,
+                72,
+                72,
+                72,
+                72,
+                72,
+                72,
+                72,
+                72,
+                72
+              ]
+            },
+            {
+              "max_delay": 16,
+              "immediate": 80,
+              "order_deg": [
+                0,
+                90,
+                180
+              ],
+              "held": 80,
+              "held_order_deg": [
+                0,
+                90,
+                180
+              ],
+              "unbuffered_costs_on_held_route": [
+                64,
+                68,
+                68,
+                68,
+                68,
+                69,
+                70,
+                71,
+                72,
+                73,
+                74,
+                75,
+                76,
+                77,
+                78,
+                79,
+                80
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "interval_deg": [
+        40,
+        50
+      ],
+      "plans": [
+        {
+          "blocked_deg": 0,
+          "fixed": 96,
+          "cases": [
+            {
+              "max_delay": 4,
+              "immediate": 92,
+              "order_deg": [
+                90,
+                180,
+                270
+              ],
+              "held": 92,
+              "held_order_deg": [
+                90,
+                180,
+                270
+              ],
+              "unbuffered_costs_on_held_route": [
+                84,
+                92,
+                92,
+                92,
+                92
+              ]
+            },
+            {
+              "max_delay": 8,
+              "immediate": 92,
+              "order_deg": [
+                90,
+                180,
+                270
+              ],
+              "held": 92,
+              "held_order_deg": [
+                90,
+                180,
+                270
+              ],
+              "unbuffered_costs_on_held_route": [
+                84,
+                92,
+                92,
+                92,
+                92,
+                92,
+                92,
+                92,
+                92
+              ]
+            },
+            {
+              "max_delay": 9,
+              "immediate": 93,
+              "order_deg": [
+                90,
+                180,
+                270
+              ],
+              "held": 93,
+              "held_order_deg": [
+                90,
+                180,
+                270
+              ],
+              "unbuffered_costs_on_held_route": [
+                84,
+                92,
+                92,
+                92,
+                92,
+                92,
+                92,
+                92,
+                92,
+                93
+              ]
+            },
+            {
+              "max_delay": 12,
+              "immediate": 96,
+              "order_deg": [
+                90,
+                180,
+                270
+              ],
+              "held": 96,
+              "held_order_deg": [
+                90,
+                180,
+                270
+              ],
+              "unbuffered_costs_on_held_route": [
+                84,
+                92,
+                92,
+                92,
+                92,
+                92,
+                92,
+                92,
+                92,
+                93,
+                94,
+                95,
+                96
+              ]
+            },
+            {
+              "max_delay": 16,
+              "immediate": 100,
+              "order_deg": [
+                90,
+                180,
+                270
+              ],
+              "held": 100,
+              "held_order_deg": [
+                90,
+                180,
+                270
+              ],
+              "unbuffered_costs_on_held_route": [
+                84,
+                92,
+                92,
+                92,
+                92,
+                92,
+                92,
+                92,
+                92,
+                93,
+                94,
+                95,
+                96,
+                97,
+                98,
+                99,
+                100
+              ]
+            }
+          ]
+        },
+        {
+          "blocked_deg": 90,
+          "fixed": 56,
+          "cases": [
+            {
+              "max_delay": 4,
+              "immediate": 52,
+              "order_deg": [
+                180,
+                270,
+                0
+              ],
+              "held": 52,
+              "held_order_deg": [
+                180,
+                270,
+                0
+              ],
+              "unbuffered_costs_on_held_route": [
+                48,
+                52,
+                52,
+                52,
+                52
+              ]
+            },
+            {
+              "max_delay": 8,
+              "immediate": 56,
+              "order_deg": [
+                0,
+                180,
+                270
+              ],
+              "held": 56,
+              "held_order_deg": [
+                0,
+                180,
+                270
+              ],
+              "unbuffered_costs_on_held_route": [
+                48,
+                56,
+                56,
+                56,
+                56,
+                56,
+                56,
+                56,
+                56
+              ]
+            },
+            {
+              "max_delay": 9,
+              "immediate": 56,
+              "order_deg": [
+                0,
+                180,
+                270
+              ],
+              "held": 53,
+              "held_order_deg": [
+                0,
+                270,
+                180
+              ],
+              "unbuffered_costs_on_held_route": [
+                48,
+                56,
+                56,
+                56,
+                56,
+                56,
+                56,
+                56,
+                56,
+                53
+              ]
+            },
+            {
+              "max_delay": 12,
+              "immediate": 56,
+              "order_deg": [
+                0,
+                180,
+                270
+              ],
+              "held": 56,
+              "held_order_deg": [
+                0,
+                180,
+                270
+              ],
+              "unbuffered_costs_on_held_route": [
+                48,
+                56,
+                56,
+                56,
+                56,
+                56,
+                56,
+                56,
+                56,
+                56,
+                56,
+                56,
+                56
+              ]
+            },
+            {
+              "max_delay": 16,
+              "immediate": 60,
+              "order_deg": [
+                0,
+                180,
+                270
+              ],
+              "held": 60,
+              "held_order_deg": [
+                0,
+                180,
+                270
+              ],
+              "unbuffered_costs_on_held_route": [
+                48,
+                56,
+                56,
+                56,
+                56,
+                56,
+                56,
+                56,
+                56,
+                56,
+                56,
+                56,
+                56,
+                57,
+                58,
+                59,
+                60
+              ]
+            }
+          ]
+        },
+        {
+          "blocked_deg": 180,
+          "fixed": 68,
+          "cases": [
+            {
+              "max_delay": 4,
+              "immediate": 64,
+              "order_deg": [
+                0,
+                90,
+                270
+              ],
+              "held": 64,
+              "held_order_deg": [
+                0,
+                90,
+                270
+              ],
+              "unbuffered_costs_on_held_route": [
+                60,
+                64,
+                64,
+                64,
+                64
+              ]
+            },
+            {
+              "max_delay": 8,
+              "immediate": 68,
+              "order_deg": [
+                0,
+                90,
+                270
+              ],
+              "held": 68,
+              "held_order_deg": [
+                0,
+                90,
+                270
+              ],
+              "unbuffered_costs_on_held_route": [
+                60,
+                64,
+                64,
+                64,
+                64,
+                65,
+                66,
+                67,
+                68
+              ]
+            },
+            {
+              "max_delay": 9,
+              "immediate": 68,
+              "order_deg": [
+                0,
+                270,
+                90
+              ],
+              "held": 68,
+              "held_order_deg": [
+                0,
+                270,
+                90
+              ],
+              "unbuffered_costs_on_held_route": [
+                60,
+                68,
+                68,
+                68,
+                68,
+                68,
+                68,
+                68,
+                68,
+                68
+              ]
+            },
+            {
+              "max_delay": 12,
+              "immediate": 68,
+              "order_deg": [
+                0,
+                270,
+                90
+              ],
+              "held": 68,
+              "held_order_deg": [
+                0,
+                270,
+                90
+              ],
+              "unbuffered_costs_on_held_route": [
+                60,
+                68,
+                68,
+                68,
+                68,
+                68,
+                68,
+                68,
+                68,
+                68,
+                68,
+                68,
+                68
+              ]
+            },
+            {
+              "max_delay": 16,
+              "immediate": 72,
+              "order_deg": [
+                0,
+                270,
+                90
+              ],
+              "held": 72,
+              "held_order_deg": [
+                0,
+                270,
+                90
+              ],
+              "unbuffered_costs_on_held_route": [
+                60,
+                68,
+                68,
+                68,
+                68,
+                68,
+                68,
+                68,
+                68,
+                68,
+                68,
+                68,
+                68,
+                69,
+                70,
+                71,
+                72
+              ]
+            }
+          ]
+        },
+        {
+          "blocked_deg": 270,
+          "fixed": 72,
+          "cases": [
+            {
+              "max_delay": 4,
+              "immediate": 68,
+              "order_deg": [
+                0,
+                90,
+                180
+              ],
+              "held": 68,
+              "held_order_deg": [
+                0,
+                90,
+                180
+              ],
+              "unbuffered_costs_on_held_route": [
+                64,
+                68,
+                68,
+                68,
+                68
+              ]
+            },
+            {
+              "max_delay": 8,
+              "immediate": 72,
+              "order_deg": [
+                0,
+                90,
+                180
+              ],
+              "held": 72,
+              "held_order_deg": [
+                0,
+                90,
+                180
+              ],
+              "unbuffered_costs_on_held_route": [
+                64,
+                68,
+                68,
+                68,
+                68,
+                69,
+                70,
+                71,
+                72
+              ]
+            },
+            {
+              "max_delay": 9,
+              "immediate": 72,
+              "order_deg": [
+                180,
+                90,
+                0
+              ],
+              "held": 72,
+              "held_order_deg": [
+                180,
+                90,
+                0
+              ],
+              "unbuffered_costs_on_held_route": [
+                64,
+                72,
+                72,
+                72,
+                72,
+                72,
+                72,
+                72,
+                72,
+                72
+              ]
+            },
+            {
+              "max_delay": 12,
+              "immediate": 72,
+              "order_deg": [
+                180,
+                90,
+                0
+              ],
+              "held": 72,
+              "held_order_deg": [
+                180,
+                90,
+                0
+              ],
+              "unbuffered_costs_on_held_route": [
+                64,
+                72,
+                72,
+                72,
+                72,
+                72,
+                72,
+                72,
+                72,
+                72,
+                72,
+                72,
+                72
+              ]
+            },
+            {
+              "max_delay": 16,
+              "immediate": 80,
+              "order_deg": [
+                0,
+                90,
+                180
+              ],
+              "held": 80,
+              "held_order_deg": [
+                0,
+                90,
+                180
+              ],
+              "unbuffered_costs_on_held_route": [
+                64,
+                68,
+                68,
+                68,
+                68,
+                69,
+                70,
+                71,
+                72,
+                73,
+                74,
+                75,
+                76,
+                77,
+                78,
+                79,
+                80
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

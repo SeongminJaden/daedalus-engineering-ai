@@ -1459,10 +1459,11 @@ def _shaft_mass_properties(shaft):
             bearings = spec["supports"]
             stiffnesses = {"left_stiffness_n_m","right_stiffness_n_m"}
             ratings = {"left_max_reaction_n","right_max_reaction_n"}
-            if (not isinstance(bearings,dict) or not stiffnesses<=bearings.keys() or bearings.keys()-stiffnesses-ratings
+            errors = {"left_stiffness_shortfall_fraction","right_stiffness_shortfall_fraction"}
+            if (not isinstance(bearings,dict) or not stiffnesses<=bearings.keys() or bearings.keys()-stiffnesses-ratings-errors
                     or any(type(v) not in (int,float) or not math.isfinite(v) or v<0 for v in bearings.values())
-                    or any(bearings[k]==0 for k in stiffnesses)):
-                raise ValueError("Supply positive stiffness for both supports and optional nonnegative side reaction limits")
+                    or any(bearings[k]==0 for k in stiffnesses) or any(bearings[k]>=1 for k in errors & bearings.keys())):
+                raise ValueError("Supply positive support stiffnesses, nonnegative reaction limits, and fractional stiffness shortfalls in [0,1)")
             for side_index,side in enumerate(("left","right")):
                 settlement = force/(2*Fraction(bearings[f"{side}_stiffness_n_m"]))
                 settlements[side_index] = settlement
@@ -1497,6 +1498,17 @@ def _shaft_mass_properties(shaft):
             row.update(supports=supports,signed_beam_deflection_m=float(beam_only),
                        signed_center_settlement_m=float(deflection-beam_only))
             row["passes"] = row["passes"] and all(v["passes"] is not False for v in supports.values())
+            if errors & bearings.keys():
+                minimum = {}
+                for side in ("left","right"):
+                    shortfall = Fraction(bearings.get(f"{side}_stiffness_shortfall_fraction",0))
+                    minimum[side] = Fraction(bearings[f"{side}_stiffness_n_m"])*(1-shortfall)
+                worst = _span_displacement(force/(2*minimum["left"]),force/(2*minimum["right"]),
+                                           beam_only,span,Fraction(spec["max_deflection_m"]))
+                row["support_stiffness_tolerance"] = dict(minimum_stiffness_n_m={k:float(v) for k,v in minimum.items()},
+                        peak_span_displacement=worst,deflection_margin_m=spec["max_deflection_m"]-worst["absolute_upper_bound_m"],
+                        passes=worst["passes"])
+                row["passes"] = row["passes"] and worst["passes"]
     dimensions = {}
     for axis in ("inner","outer"):
         nominal = shaft[f"{axis}_diameter_m"]
@@ -1536,6 +1548,10 @@ def _shaft_mass_properties(shaft):
             if "static_bending" in shaft:
                 spans = {k:v["static_bending"]["peak_span_displacement"]["absolute_upper_bound_m"] for k,v in cases.items()}
                 governing["peak_span_displacement_m"] = [k for k,v in spans.items() if v==max(spans.values())]
+                if "support_stiffness_tolerance" in result["static_bending"]:
+                    values = {k:v["static_bending"]["support_stiffness_tolerance"]["peak_span_displacement"]["absolute_upper_bound_m"]
+                              for k,v in cases.items()}
+                    governing["support_tolerance_peak_span_displacement_m"] = [k for k,v in values.items() if v==max(values.values())]
             result["diameter_tolerance"] = dict(corners=cases,governing_corners=governing,structural_passes=passed)
         else:
             result["bore_tolerance"] = dict(endpoints=cases,structural_passes=passed)

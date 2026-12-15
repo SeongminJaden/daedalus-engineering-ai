@@ -255,10 +255,27 @@ def pipeline(plan):
     return dict(blocked_deg=plan["blocked_deg"],fixed=old["fixed_cost"],cases=cases)
 
 
-def late_study(data,check=False,overlap=False):
+def report_jitter(plan):
+    """Compare immediate polling with holding flags until a fixed release time."""
+    angles = sorted({a["angle_deg"] for a in plan["actions"]})
+    costs = {order:[pipeline_cost(plan,order,t) for t in range(17)]
+             for order in permutations(angles)}
+    # Only one flag can trigger a detour. Its delay alone controls the retry.
+    # With no outage, the latest possible completion uses the maximum delay.
+    cases = []
+    for bound in (4,8,9,12,16):
+        held,route = min((v[bound],o) for o,v in costs.items())
+        immediate,order = min((max(v[:bound+1]),o) for o,v in costs.items())
+        cases.append(dict(max_delay=bound,immediate=immediate,order_deg=list(order),
+                          held=held,held_order_deg=list(route),
+                          unbuffered_costs_on_held_route=costs[route][:bound+1]))
+    return dict(blocked_deg=plan["blocked_deg"],fixed=late_retry(plan)["fixed_cost_at_four"],cases=cases)
+
+
+def late_study(data,check=False,overlap=False,jitter=False):
     raw = (data/"workcell-web-400-retry.json").read_bytes()
     prior = json.loads(raw)
-    compare = pipeline if overlap else checkpoints if check else late_retry
+    compare = report_jitter if jitter else pipeline if overlap else checkpoints if check else late_retry
     return dict(sha256=prior["sha256"],retry_sha256=hashlib.sha256(raw).hexdigest(),
                 cases=[dict(interval_deg=c["interval_deg"],plans=[compare(p) for p in c["plans"]])
                        for c in prior["cases"]])
@@ -267,6 +284,7 @@ def late_study(data,check=False,overlap=False):
 if __name__=="__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--jitter",action="store_true",help="Bound the effect of variable report delays")
     mode.add_argument("--overlap",action="store_true",help="Overlap exposure reporting and later visits")
     mode.add_argument("--checkpoints",action="store_true",help="Compare when to wait for outage flags")
     mode.add_argument("--late",action="store_true",help="Compare delayed retry travel with fixed redundancy")
@@ -276,6 +294,6 @@ if __name__=="__main__":
     mode.add_argument("--tradeoff",action="store_true",help="Compare visits and angular travel")
     args = vars(parser.parse_args())
     data = Path("docs/physical_ai")
-    overlap = args.pop("overlap")
+    jitter,overlap = args.pop("jitter"),args.pop("overlap")
     check,late = args.pop("checkpoints"),args.pop("late")
-    print(json.dumps(late_study(data,check,overlap) if check or late or overlap else study(data,**args),indent=2))
+    print(json.dumps(late_study(data,check,overlap,jitter) if check or late or overlap or jitter else study(data,**args),indent=2))

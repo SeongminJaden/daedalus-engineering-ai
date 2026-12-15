@@ -13529,3 +13529,25 @@ used archived data only. The public WEB guide was checked on 2026-12-15.
 Sign-in still blocks verification of replies, job changes and balance.
 The last confirmed counts were 13 pending reports and 43 credits.
 No upload or report was submitted. Check organizer replies before retesting.
+
+### Right support selection under stiffness variation
+
+The transfer shaft study kept the left support at 1000 N/µm and
+allowed the right support to fall 5% below its specified stiffness.
+All three candidates passed at nominal stiffness across the diameter
+corners. At the minimum stiffness, 798 and 839 N/µm exceeded the
+20 µm displacement limit by 1.635 and 0.023 nm respectively. The
+840 N/µm candidate retained only 0.014 nm of calculated margin.
+This locates the mathematical threshold. Physical selection requires
+a separate allowance for model error and measured support variation.
+
+Run `python -m scripts.check_transfer_holding --shortfall` for the
+[static comparison](offset-grip-transfer-shortfall.json). Inverse
+sizing still returns the required effective stiffness. Apply the
+specified shortfall when selecting a nominal rating.
+
+WEB job 400 [variable inspection delays](pai-2-compression.md#when-earlier-reports-increase-travel)
+used archived plans. The guide was checked on 2026-12-15. The workspace
+still required sign-in. The last verified 13 pending reports and 43
+credits remain unconfirmed this cycle. No upload or report was submitted.
+Review organizer replies before any service retest.

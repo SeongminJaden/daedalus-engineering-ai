@@ -9950,3 +9950,21 @@ status and the displacement witness with the adjustable support made rigid.
 Values in the table round upward. Each bound addresses displacement only.
 Changing radial stiffness leaves the statically determinate support
 reactions and the independent shaft stress check unchanged.
+
+#### Allow for support stiffness below nominal
+
+Set `static_bending.max_deflection_m` to `0.000135`. In the preceding
+`supports` object set `left_stiffness_shortfall_fraction` to `0.125`
+and `right_stiffness_shortfall_fraction` to `0.25`. Rerun the shaft study
+and inspect `static_bending.support_stiffness_tolerance` at nominal geometry
+and at each specified diameter corner. An omitted side's shortfall is zero.
+
+For a single transverse center load, reducing either support stiffness adds
+settlement in the load direction throughout the span. The full-span maximum
+therefore occurs at the two minimum stiffnesses, here 0.875 MN/m on the
+left and 0.375 MN/m on the right. For the nominal shaft the resulting peak
+is **140.743 µm**, exceeding the 135 µm limit despite a nominal-stiffness
+peak of 116.165 µm. At the 19/12 mm diameter corner the peak reaches
+**152.615 µm** at 192.433 mm from the left support. These fractional bounds
+are specified design inputs. They do not change the statically determinate
+reactions or the shaft stress calculation.

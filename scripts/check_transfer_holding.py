@@ -35,7 +35,7 @@ def shaft_screen(data, bending=False):
     return dict(timing_control_sha256=hashlib.sha256(raw).hexdigest(),rows=rows)
 
 
-def support_study(data):
+def support_study(data,shortfall=False):
     from projects.manipulator.drive_mount_gravity import _shaft_mass_properties
 
     raw = (data/"offset-grip-transfer-diameters.json").read_bytes()
@@ -45,12 +45,18 @@ def support_study(data):
             continue
         inputs = case["inputs"]
         bending = inputs["static_bending"]
-        for left,right,limit in [(k,h,20e-6) for k,h in ((500,500),(800,800),(900,900),(1000,1000),(1000,750))]+[
-                (1,.5,100e-6),(.5,1,100e-6)]:
+        pairs = [(k,h,20e-6) for k,h in ((500,500),(800,800),(900,900),(1000,1000),(1000,750))]+[
+                (1,.5,100e-6),(.5,1,100e-6)]
+        if shortfall:
+            pairs = [(1000,k,20e-6) for k in (798,839,840)]
+        for left,right,limit in pairs:
 
             bearings = dict(left_stiffness_n_m=left*1e6,right_stiffness_n_m=right*1e6,
                             left_max_reaction_n=60,right_max_reaction_n=60)
-            shaft = _shaft_mass_properties(dict(inputs,static_bending=dict(bending,supports=bearings,max_deflection_m=limit,size_support_stiffness=True)))
+            if shortfall:
+                bearings["right_stiffness_shortfall_fraction"] = .05
+            spec = dict(bending,supports=bearings,max_deflection_m=limit,size_support_stiffness=not shortfall)
+            shaft = _shaft_mass_properties(dict(inputs,static_bending=spec))
             limits = shaft["diameter_tolerance"]
             worst = max(limits["corners"].values(),key=lambda c:c["static_bending"]["peak_span_displacement"]["absolute_upper_bound_m"])
             rows.append(dict(bore_m=inputs["inner_diameter_m"],bending=worst["static_bending"],
@@ -76,9 +82,9 @@ def bore_limits(data,outer_um=0):
     return rows
 
 
-def study(data, *, supports=False, diameters=False, outer_um=0, tolerance=False, tolerance_um=0, bores=(0,8,11,12,14), bending=False, torsion=False, placement=False, capacity=False, acceleration=False, timed=False, speed=False, rotor=False, envelopes=False, rms=False, cycle=False, release=False, pickup=False, grasp=False, contacts=False, pads=False, pressure=False, preload_range=False, tracking=False, grid=False, jaw_limit=False, screw=False, approach=False, ready=False, select=False, uncertainty=False, dynamics=False, components=False, shaft=False):
-    if supports:
-        return support_study(data)
+def study(data, *, shortfall=False, supports=False, diameters=False, outer_um=0, tolerance=False, tolerance_um=0, bores=(0,8,11,12,14), bending=False, torsion=False, placement=False, capacity=False, acceleration=False, timed=False, speed=False, rotor=False, envelopes=False, rms=False, cycle=False, release=False, pickup=False, grasp=False, contacts=False, pads=False, pressure=False, preload_range=False, tracking=False, grid=False, jaw_limit=False, screw=False, approach=False, ready=False, select=False, uncertainty=False, dynamics=False, components=False, shaft=False):
+    if supports or shortfall:
+        return support_study(data,shortfall)
     if tolerance or diameters:
         return bore_limits(data,20 if diameters else 0)
     if torsion or bending:
@@ -399,6 +405,7 @@ if __name__=="__main__":
     import argparse
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--shortfall",action="store_true",help="Allow a five percent shortfall in right support stiffness")
     mode.add_argument("--supports",action="store_true",help="Replay passing diameter cases with compliant supports")
     mode.add_argument("--diameters",action="store_true",help="Combine ±20 µm outside diameter and ±100 µm bore tolerances")
     mode.add_argument("--tolerance",action="store_true",help="Check the 285 N command with ±100 µm bore limits")

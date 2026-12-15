@@ -833,3 +833,17 @@ def test_overlapping_report_at_pose_boundary():
     report = late_study(data,overlap=True)
     assert report == json.loads((data/"workcell-web-400-overlap.json").read_text())
     assert report["cases"][0]["plans"] == report["cases"][1]["plans"]
+
+
+def test_report_jitter_can_cost_more_than_the_maximum_delay():
+    import json
+    from scripts.check_probe_order import late_study
+
+    data = REFERENCE.parent
+    result = late_study(data,jitter=True)
+    assert result == json.loads((data/"workcell-web-400-report-jitter.json").read_text())
+    for case in result["cases"]:
+        plan = next(p for p in case["plans"] if p["blocked_deg"]==90)
+        row = next(r for r in plan["cases"] if r["max_delay"]==9)
+        assert row["unbuffered_costs_on_held_route"] == [48]+[56]*8+[53]
+        assert (row["immediate"],row["held"],plan["fixed"]) == (56,53,56)

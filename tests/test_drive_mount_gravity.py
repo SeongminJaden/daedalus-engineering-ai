@@ -2637,3 +2637,38 @@ def test_inverse_shaft_support_stiffness_exact_boundary_and_unreachable_cases():
     empty=run(dict(spec,max_deflection_m=1e-9))["support_stiffness_sizing"]["equal"]
     assert empty["status"]=="infeasible_with_rigid_adjustable_support" and empty["minimum_stiffness_n_m"] is None
     assert run(dict(spec,center_load_n=0))["support_stiffness_sizing"]["equal"]["status"]=="any_positive_stiffness"
+
+
+def test_support_stiffness_shortfall_replays_minima_including_diameter_corners():
+    from projects.manipulator.drive_mount_gravity import _shaft_mass_properties
+    shaft=dict(outer_diameter_m=.02,inner_diameter_m=.01,length_m=.3,density_kg_m3=7850,
+               outer_diameter_limits_m=[.019,.021],inner_diameter_limits_m=[.008,.012])
+    s=dict(left_stiffness_n_m=1e6,right_stiffness_n_m=.5e6)
+    b=dict(center_load_n=-100,young_modulus_pa=200e9,max_stress_pa=50e6,max_deflection_m=.000135,supports=s)
+    def run():
+        return _shaft_mass_properties(dict(shaft,static_bending=b))["diameter_tolerance"]
+    s.update(left_stiffness_shortfall_fraction=.125,right_stiffness_shortfall_fraction=.25)
+    result=run()
+    assert not result["structural_passes"]
+    assert result["governing_corners"]["support_tolerance_peak_span_displacement_m"]==["outer_minimum__inner_maximum"]
+    s.clear()
+    s.update(left_stiffness_n_m=875000.,right_stiffness_n_m=375000.)
+    for key,case in run()["corners"].items():
+        robust=result["corners"][key]["static_bending"]["support_stiffness_tolerance"]
+        assert robust["peak_span_displacement"]==case["static_bending"]["peak_span_displacement"]
+        assert robust["passes"]==case["structural_passes"]
+    for bad in (-.1,1.,True):
+        s["left_stiffness_shortfall_fraction"]=bad
+        with pytest.raises(ValueError): run()
+
+
+def test_right_support_selection_under_five_percent_shortfall():
+    import json
+    from pathlib import Path
+    from scripts.check_transfer_holding import support_study
+
+    data = Path(__file__).resolve().parents[1]/"docs/physical_ai"
+    result = support_study(data,shortfall=True)
+    assert result == json.loads((data/"offset-grip-transfer-shortfall.json").read_text())
+    assert all(r["bending"]["deflection_passes"] for r in result["rows"])
+    assert [r["combined_pass"] for r in result["rows"]] == [False,False,True]
