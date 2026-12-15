@@ -3450,6 +3450,37 @@ Per-setting bounds exclude invariant decisions before the sweep.
 A regression compares that reduction with direct evaluation of
 all calibration triples on a smaller control.
 
+#### Translating the loaded platen
+
+We moved the platen and its central load together from −10 to +10 mm
+in 1 mm increments. Positive shifts move the load toward roller 14.
+Rollers 12–14 stayed in place. Each shift used the same 81 opposite
+phase pairs, 22.670° center angle, 1.4 mm reference travel and three
+equal stiffness ratios of 1.1.
+
+Of 1,701 matched settings, 1,132 exceeded the illustrative 40% peak
+share only with WEB geometry. Both shapes exceeded it in the remaining
+569. Every sampled offset from −3 through +5 mm gave different
+decisions for all 81 phase pairs. At −8 through −10 mm, both shapes
+exceeded the bound at every phase pair.
+
+At +9 mm and shifts (0.25°, 14.75°) the right roller carried 38.937%
+of the load with the source profile and 50.394% with the decoded
+profile. This 11.456 percentage point increase was the largest
+paired change. The smallest increase was 4.945 points at −1 mm.
+
+We checked the three-roller assumption at the edges of the translated
+150 mm platen. The central crown height less full-load spring travel
+and the maximum permitted pitch drop bounds platen height from below.
+A circle enclosing each adjacent profile bounds its height inside
+the swept footprint from above. The resulting lower clearance bounds
+were 2.305 mm for source and 1.983 mm for decoded geometry. This
+static check excludes acceleration and impact during transfer.
+
+Run `python -m scripts.check_platen_offset` for the [offset sweep](workcell-web-400-platen-offset-13.json).
+The +9 mm example motivates checking how long the right roller
+carries a majority as the center angle changes.
+
 #### Which roller profiles reproduce the high central load?
 
 We evaluated all eight combinations of source and WEB roller profiles

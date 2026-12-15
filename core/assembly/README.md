@@ -8830,3 +8830,26 @@ A cable is modeled as a union of straight, constant-radius capsules. Negative
 surface clearance indicates overlap. When the centerline enters a box its
 distance to the solid is zero. This signed clearance is not a penetration-depth
 measurement. The independent gravity verdict and route geometry stay unchanged.
+
+#### Trim a cable corner to its circular bend radius
+
+Add `"bend_radii_m":[0.010]` to the 80 mm × 30 mm sensor route above.
+Supply one radius for each interior vertex, using zero to retain a sharp
+corner. The 10 mm quarter-turn consumes 10 mm of each adjacent straight
+and adds **15.707963 mm** of arc. The routed length is **105.707963 mm**,
+mass **8.456637 g**, and center **(49.660946, 4.323985, 0) mm**. Gravity
+uses the centroid of uniform mass integrated around the circular arc.
+The segment report records tangent endpoints, trim, sweep and length.
+On a shared straight the two neighboring trims must fit together. A
+positive-radius reversal cannot be constructed from these tangent fillets.
+
+For a rounded route, `cable_clearance` reports lower and upper bounds on the
+centerline-to-box distance. Circular pieces are subdivided into chords
+sweeping at most π/32 each. Subtracting the maximum chord-to-arc deviation
+from a chord's box distance gives a conservative lower bound. A point on the
+actual arc gives a witness and an upper bound. Numerical padding is included.
+A `clear` result meets the requested margin throughout the route. A
+`violation` has a point below the requested clearance. An `inconclusive`
+result can occur at tangency. On the previous clamp example the 3 mm nominal
+threshold is inconclusive, while 2.9 mm is clear. All points and boxes must
+remain rigidly fixed to the tool.

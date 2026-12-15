@@ -12124,3 +12124,40 @@ WEB job 400 [fixed calibration](pai-2-compression.md#one-calibration-for-the-ent
 changed at most 95 decisions on the sampled gain grid. Guide and queue
 checked. All 13 reports remained New without replies. No submissions
 or service runs. Balance remained 43 credits.
+
+### Rounded harness routes
+
+Apply two 40 mm centerline bends to each previous route. The radius
+is an example input. Each quarter turn replaces 80 mm of straight
+cable with an arc of length 20π mm. Together they remove 34.336 mm
+and 10.301 g at 300 g/m. Integrating the arc centroids changes the
+wrist moment as well as the cable mass.
+
+Of 50 offsets, 29 violated the geometric requirement and 20 cleared
+both obstacles. Twelve also passed the static payload screen, at
+−63 mm and +50 through +60 mm in 1 mm increments. At −64 mm the
+conservative clearance calculation was inconclusive. Independent
+geometry places the straight run exactly 6 mm from the rail, leaving
+zero extra margin after the 4 mm radius and 2 mm clearance allowance.
+We excluded that boundary case from the twelve.
+
+| Offset | Rounded length | Cable mass | Static reserve | Extra clearance lower bound |
+| ---: | ---: | ---: | ---: | ---: |
+| −63 mm | 271.664 mm | 81.499 g | 210.29 g | 0.405 mm |
+| +50 mm | 245.664 mm | 73.699 g | 21.84 g | 0.405 mm |
+| +60 mm | 265.664 mm | 79.699 g | 0.40 g | 9.740 mm |
+
+The −63 mm route now reaches the tilted wrist roll limit first.
+Its sharp-corner predecessor was limited by the extended elbow.
+At −62 mm the housing corner intrudes into the required clearance.
+Check bend and placement tolerances before fixing a routing drawing.
+
+Run `python -m scripts.check_gripper_cables --rounded` for the [rounded sweep](offset-grip-rounded.json).
+The [assembly example](../../core/assembly/README.md#trim-a-cable-corner-to-its-circular-bend-radius)
+describes chord bounds and arc integration. Closed-form distances to
+the housing corner and rail checked all 50 clearance bounds.
+
+WEB job 400 [platen translation](pai-2-compression.md#translating-the-loaded-platen)
+produced a 50.394% right-roller reaction in one simulated case.
+Guide and queue checked. All 13 reports remained New without replies.
+No uploads or submissions. Balance remained 43 credits.

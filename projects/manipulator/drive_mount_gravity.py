@@ -12,6 +12,7 @@ from core.assembly import forward_kinematics, gravity_vector, joint_torques, pos
 from core.materials import get_material
 from core.assembly.payload import _rated_interval
 from .arm import Section, build_arm, starting_sections
+from .cable_bends import rounded_segments, rounded_box_clearance
 from .payload import _sample_poses, _section_changes, _unique_names, load_waypoints
 from .startup_torque import _changed_forearm_length
 
@@ -983,7 +984,8 @@ def _cable_routes(routes):
     names = set()
     items = []
     for route in routes:
-        if not isinstance(route,dict) or set(route)!={"name","linear_density_kg_m","points_m"}:
+        required = {"name","linear_density_kg_m","points_m"}
+        if not isinstance(route,dict) or not required<=route.keys() or route.keys()-required-{"bend_radii_m"}:
             raise ValueError("Each cable route requires name, linear_density_kg_m and points_m")
         name,density,points = route["name"],route["linear_density_kg_m"],route["points_m"]
         if not isinstance(name,str) or not name.strip() or name in names:
@@ -995,14 +997,17 @@ def _cable_routes(routes):
                 any(not isinstance(p,(list,tuple)) or len(p)!=3 or
                     any(type(v) not in (int,float) or not math.isfinite(v) for v in p) for p in points)):
             raise ValueError("A cable route needs at least two finite tool-frame XYZ points")
-        segments = []
-        for a,b in zip(points,points[1:]):
-            length = math.dist(a,b)
-            mass = length*density
-            if not math.isfinite(mass) or mass<=0:
-                raise ValueError("Each cable segment must have distinct endpoints and finite positive mass")
-            midpoint = [float((Fraction(str(x))+Fraction(str(y)))/2) for x,y in zip(a,b)]
-            segments.append(dict(length_m=length,mass_kg=mass,com_m=midpoint))
+        if "bend_radii_m" in route:
+            segments = rounded_segments(points,route["bend_radii_m"],density)
+        else:
+            segments = []
+            for a,b in zip(points,points[1:]):
+                length = math.dist(a,b)
+                mass = length*density
+                if not math.isfinite(mass) or mass<=0:
+                    raise ValueError("Each cable segment must have distinct endpoints and finite positive mass")
+                midpoint = [float((Fraction(str(x))+Fraction(str(y)))/2) for x,y in zip(a,b)]
+                segments.append(dict(length_m=length,mass_kg=mass,com_m=midpoint))
         mass,center = _mass_center(segments)
         items.append(dict(**route,segments=segments,length_m=math.fsum(seg["length_m"] for seg in segments),
                           mass_kg=mass,com_m=center))
@@ -1076,6 +1081,10 @@ def _cable_clearance(routes,spec):
         radius,clearance = (Fraction(str(limits[k])) for k in ("radius_m","min_clearance_m"))
         points = [[Fraction(str(v)) for v in p] for p in by_name[name]["points_m"]]
         for obstacle,(lo,hi) in boxes.items():
+            if "bend_radii_m" in by_name[name] and any(by_name[name]["bend_radii_m"]):
+                result = rounded_box_clearance(by_name[name],lo,hi,radius,clearance,_segment_box_distance)
+                results.append(dict(route=name,obstacle=obstacle,**result))
+                continue
             checks = (_segment_box_distance(a,b,lo,hi) for a,b in zip(points,points[1:]))
             index,(squared,t,p,q) = min(enumerate(checks),key=lambda pair:pair[1][0])
             distance = math.hypot(*(float(x-y) for x,y in zip(p,q)))

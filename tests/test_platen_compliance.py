@@ -1761,7 +1761,7 @@ def test_restoring_right_roller_relocates_ambiguous_settings():
             profile = hulls["source" if m=="S" else "decoded"]["xy_mm"][12+k]
             theta = np.radians(row["angle_deg"]+base[k]+shift)
             z = np.array(profile) @ np.array([1,1j])*np.exp(1j*theta)
-            lanes.append(np.column_stack((z.real,z.imag))+1000*(axes[12+k]-axes[13]))
+            lanes.append(np.column_stack((z.real,z.imag))+1000*(axes[12+k]-axes[13])-[row.get("shift_mm",0),0])
         return np.array(reactions(lanes,settings["travel_mm"],stiffness_ratios=ratios)["shares"])
 
     for row in [*rows,control["minimum"]]:
@@ -1817,6 +1817,16 @@ def test_restoring_right_roller_relocates_ambiguous_settings():
         assert max(b)-max(a)==pytest.approx(row["minimum_delta"],abs=1e-9)
         assert 0<row["minimum_delta"]<=row["maximum_delta"]
         assert row["decreases"]==row["reverse"]==row["both_over"]==0
+
+    offset = read("platen-offset-13")
+    assert min(offset["adjacent_clearance_lower_mm"].values())>1.98
+    assert sum(r["web_only"] for r in offset["rows"])==1132
+    for key in ("smallest_change","largest_change"):
+        case = dict(offset[key],angle_deg=offset["angle_deg"])
+        a,b = forces(case,"SSS"),forces(case,"WWW")
+        assert a==pytest.approx(case["source"],abs=1e-9)
+        assert b==pytest.approx(case["web"],abs=1e-9)
+        assert max(b)-max(a)==pytest.approx(case["delta"],abs=1e-9)
 
     leaders = read("leaders-13")
     assert leaders["count"]==sum(81-r["crossings"] for r in opposite)

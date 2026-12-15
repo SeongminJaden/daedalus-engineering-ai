@@ -1267,3 +1267,46 @@ def test_cable_polyline_box_crossing_and_validation():
                   dict(obstacles=[]),dict(obstacles=[box,box]),dict(obstacles=[dict(box,dimensions_m=[0,2,2])])):
         with pytest.raises(ValueError):
             _cable_clearance(routes,dict(spec,**patch))
+
+
+def test_quarter_bend_analytic_length_centroid_and_shared_trim_budget():
+    from projects.manipulator.drive_mount_gravity import _cable_routes
+    route=dict(name="s",linear_density_kg_m=.08,points_m=[[0,0,0],[.08,0,0],[.08,.03,0]],bend_radii_m=[.01])
+    result=_cable_routes([route])
+    straight,arc,last=result["items"][0]["segments"]
+    assert [p["length_m"] for p in (straight,arc,last)]==pytest.approx([.07,.01*math.pi/2,.02])
+    expected=[.07+.02/math.pi,.01-.02/math.pi,0]
+    assert arc["com_m"]==pytest.approx(expected)
+    assert result["total_mass_kg"]==pytest.approx(.08*(.09+.01*math.pi/2))
+    rotated=dict(route,points_m=[[0,0,0],[0,.08,0],[0,.08,-.03]])
+    assert _cable_routes([rotated])["com_m"]==pytest.approx([0,result["com_m"][0],-result["com_m"][1]])
+    zig=dict(route,points_m=[[0,0,0],[.02,0,0],[.02,.01,0],[.04,.01,0]])
+    assert len(_cable_routes([dict(zig,bend_radii_m=[.005,.005])])["items"][0]["segments"])==4
+    for bad in [dict(zig,bend_radii_m=[.006,.005]),dict(route,bend_radii_m=[-.01]),dict(route,bend_radii_m=[]),
+                dict(route,points_m=[[0,0,0],[.08,0,0],[0,0,0]])]:
+        with pytest.raises(ValueError):
+            _cable_routes([bad])
+
+
+def test_rounded_arc_box_clearance_controls_actual_arc_and_removed_corner():
+    from projects.manipulator.drive_mount_gravity import _cable_routes,_cable_clearance
+    route=dict(name="s",linear_density_kg_m=.08,points_m=[[0,0,0],[.08,0,0],[.08,.03,0]],bend_radii_m=[.01])
+    study=_cable_routes([route])
+    def check(c,size=.00002,target=.001):
+        return _cable_clearance(study,dict(routes={"s":dict(radius_m=.0001,min_clearance_m=target)},
+                                          obstacles=[dict(name="b",center_m=c,dimensions_m=[size]*3)]))["governing_pair"]
+    assert check([.08,0,0])["status"]=="clear"
+    angle=.7
+    crossing=[.07+.01*math.sin(angle),.01-.01*math.cos(angle),0]
+    hit=check(crossing)
+    assert hit["status"]=="violation" and hit["piece_index"]==1
+    # Clip a single close arc using an independent dense point scan.
+    c=[.082,-.002,.001]
+    row=check(c)
+    samples=[]
+    for i in range(501):
+        t=math.pi/2*i/500
+        p=[.07+.01*math.sin(t),.01-.01*math.cos(t),0]
+        samples.append(math.hypot(*(max(0,abs(v-w)-.00001) for v,w in zip(p,c))))
+    assert row["centerline_distance_lower_m"]<=min(samples)
+    assert abs(row["centerline_distance_upper_m"]-min(samples))<1e-6
