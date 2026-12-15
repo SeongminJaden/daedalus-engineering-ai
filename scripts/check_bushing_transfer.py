@@ -41,15 +41,20 @@ def subset_minima(outliers):
     return (outliers @ choices.T).min(axis=0)
 
 
-def optimize(tables):
+def optimize(tables, held_out=None):
     """Exhaust all subsets of 16 readings, allowing independent shifts by visit."""
     ids = np.arange(65536)
     masks = (ids[:,None] >> (4*np.arange(4))) & 15
     costs = np.array([i.bit_count() for i in range(16)])[masks].sum(axis=1)
-    counts = np.zeros((len(ids),3),dtype=int)
-    for table in tables:
-        reliable = np.asarray(table)[np.arange(4),masks].sum(axis=1)
-        counts += reliable[:,None]>np.arange(3)
+    def coverage(parts):
+        counts = np.zeros((len(ids),3),dtype=int)
+        for table in parts:
+            reliable = np.asarray(table)[np.arange(4),masks].sum(axis=1)
+            counts += reliable[:,None]>np.arange(3)
+        return counts
+
+    counts = coverage(tables)
+    test = coverage(held_out) if held_out is not None else None
     rows = []
     for cost in range(17):
         possible = np.flatnonzero(costs==cost)
@@ -57,6 +62,10 @@ def optimize(tables):
         rows.append(dict(readings=cost,covered=counts[best].tolist(),
                          sites_by_turn=[[j for j in range(4) if mask & (1<<j)] for mask in masks[best]],
                          preserves_all=int((counts[possible]==counts[-1]).all(axis=1).sum())))
+        if held_out is not None:
+            ties = possible[(counts[possible]==counts[best]).all(axis=1)]
+            rows[-1].update(held_out=test[best].tolist(),tied_plans=len(ties),
+                            min_two_loss=int(test[ties,2].min()),max_two_loss=int(test[ties,2].max()))
     return rows
 
 
@@ -97,7 +106,8 @@ def quarter_turns(scenes, name, axis, offsets, step, bound, limit, tables=None):
     return dict(name=name,minimum_outliers=visits,total=sum(visits))
 
 
-def study(root, step=5, turns=False, subsets=False):
+def study(root, step=5, turns=False, subsets=False, holdout=False):
+    subsets = subsets or holdout
     turns = turns or subsets
     tables = [] if subsets else None
     prior = json.loads(Path("docs/physical_ai/hinge-web-413-flat.json").read_text())
@@ -139,6 +149,13 @@ def study(root, step=5, turns=False, subsets=False):
         if rows!=archived["rows"]:
             raise ValueError("Changed four-visit control")
         result["frontier"] = optimize(tables)
+        if holdout:
+            result["folds"] = []
+            for tray in range(4):
+                start = 9*tray
+                plans = optimize(tables[:start]+tables[start+9:],tables[start:start+9])
+                result["folds"].append(dict(held_out_tray=tray,plans=plans))
+            return result
         result["individual"] = {r["name"]:individual_plan(t) for r,t in zip(rows,tables)}
     return result
 
@@ -147,6 +164,7 @@ if __name__=="__main__":
     import argparse
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--step",type=float,choices=(2.5,5),default=5)
+    parser.add_argument("--holdout",action="store_true",help="Fit on three trays and score the fourth")
     parser.add_argument("--subsets",action="store_true",help="Minimize readings while preserving all coverage levels")
     parser.add_argument("--turns",action="store_true",help="Rotate the same four sites around each bushing")
     print(json.dumps(study(Path("artifacts/beta/complex-workcell-001"),**vars(parser.parse_args())),indent=2))

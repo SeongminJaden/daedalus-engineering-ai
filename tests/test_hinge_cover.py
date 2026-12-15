@@ -325,3 +325,17 @@ def test_subset_search_respects_shared_registration_and_site_cost():
     rows = optimize([table])
     assert rows[3]["covered"]==[1,1,0]
     assert rows[4]["covered"]==[1,1,1] and rows[4]["preserves_all"]==1
+
+
+def test_held_out_tray_cannot_choose_a_training_tie():
+    from scripts.check_bushing_transfer import optimize,subset_minima
+    blank = subset_minima(np.zeros((1,4),dtype=bool))
+    first = subset_minima(np.array([[1,0,0,0]],dtype=bool))
+    last = subset_minima(np.array([[0,0,0,1]],dtype=bool))
+    training = [[blank]*4]
+    left = optimize(training,[[first]*4])[3]
+    right = optimize(training,[[last]*4])[3]
+    assert left["sites_by_turn"]==right["sites_by_turn"]
+    assert left["covered"]==right["covered"]==[0,0,0]
+    assert left["held_out"]!=right["held_out"]
+    assert left["min_two_loss"]==0 and left["max_two_loss"]==1

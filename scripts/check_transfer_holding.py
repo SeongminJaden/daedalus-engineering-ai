@@ -5,7 +5,8 @@ from pathlib import Path
 from projects.manipulator.drive_mount_gravity import drive_mount_gravity, read_bom
 
 
-def study(data, *, placement=False, capacity=False, acceleration=False, timed=False, speed=False, rotor=False, envelopes=False, rms=False, cycle=False, release=False, pickup=False):
+def study(data, *, placement=False, capacity=False, acceleration=False, timed=False, speed=False, rotor=False, envelopes=False, rms=False, cycle=False, release=False, pickup=False, grasp=False):
+    pickup = pickup or grasp
     release = release or pickup
     cycle = cycle or release
     rms = rms or cycle
@@ -59,6 +60,16 @@ def study(data, *, placement=False, capacity=False, acceleration=False, timed=Fa
                                     payload_release=dict(waypoint_index=3,pre_release_dwell_s=1,post_release_dwell_s=1))
                     trial = dict(load,payload_com_m=[-.1045,*load["payload_com_m"][1:]],spring_tethers=[lead],
                                  static_holding_path=spec)
+                    if grasp:
+                        if pre!=1:
+                            continue
+                        for normal in ([0,1,0],[0,0,1]):
+                            for mu in (.3,.4,.6):
+                                spec["parallel_jaw_grasp"] = dict(jaw_normal_tool=normal,friction_coefficient=mu,
+                                                                 preload_per_jaw_n=300.)
+                                report = drive_mount_gravity(bom,masses,poses,static_loads=trial)["static_holding"]
+                                rows.append(report["static_holding_path"]["parallel_jaw_grasp"])
+                        continue
                     path = drive_mount_gravity(bom,masses,poses,static_loads=trial)["static_holding"]["static_holding_path"]
                     running = path["rotor_torque"]["running_envelopes"]
                     rows.append(dict(waypoints=spec["waypoints"],motion_s=spec["segment_durations_s"],dwell_s=spec["waypoint_dwell_s"],
@@ -161,6 +172,7 @@ if __name__=="__main__":
     import argparse
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--grasp",action="store_true",help="Screen jaw preload for the timed pickup and release")
     mode.add_argument("--pickup",action="store_true",help="Compare pickup timing on a closed pick-and-place cycle")
     mode.add_argument("--release",action="store_true",help="Release the workpiece during a two-second hold")
     mode.add_argument("--cycle",action="store_true",help="Compare loaded return and dwell schedules")

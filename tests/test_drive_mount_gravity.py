@@ -1964,3 +1964,46 @@ def test_pickup_transfer_release_matches_three_independent_mass_cases():
     for bad in (2,3,True,0):
         with pytest.raises(ValueError): run(20.,**dict(path,payload_pickup=dict(pickup,waypoint_index=bad)))
     with pytest.raises(ValueError): run(20.,**{k:v for k,v in path.items() if k!="payload_release"})
+
+
+def test_jaw_preload_resolves_rotated_normal_imbalance_and_equal_friction():
+    import numpy as np
+    from projects.manipulator.drive_mount_gravity import _parallel_jaw_demand, _parallel_jaw_inputs
+    rot = np.array([[0.,-1.,0.],[1.,0.,0.],[0.,0.,1.]])
+    def run(normal,preload):
+        jaw = _parallel_jaw_inputs(dict(jaw_normal_tool=normal,friction_coefficient=.5,preload_per_jaw_n=preload))
+        return _parallel_jaw_demand(np.array([-8.,6.,0.]),rot,jaw)
+    r = run([3,0,0],11.)
+    assert r["force_tool_n"]==pytest.approx([6,8,0])
+    assert r["required_preload_per_jaw_n"]==11. and r["passes"]
+    assert (r["normal_force_plus_n"],r["normal_force_minus_n"])==(14.,8.)
+    flipped = run([-1,0,0],11.)
+    assert (flipped["normal_force_plus_n"],flipped["normal_force_minus_n"])==(8.,14.)
+    assert not run([3,0,0],math.nextafter(11.,0.))["passes"]
+    for bad in (dict(jaw_normal_tool=[0]*3),dict(friction_coefficient=0.),dict(preload_per_jaw_n=-1.)):
+        with pytest.raises(ValueError):
+            _parallel_jaw_inputs(dict(dict(jaw_normal_tool=[1,0,0],friction_coefficient=.4),**bad))
+
+
+def test_grasp_screen_only_assesses_payload_between_handoffs():
+    rows,masses,names = study_inputs()
+    for r in rows:
+        r.update(ratio=10.,blocked_output_transfer_factor=.9,motor_torque_rating_nm=10.,output_torque_rating_nm=100.)
+    poses = {"a":[0]*6,"b":[0,.3,-.7,0,.1,0],"c":[0,-.5,.2,0,.3,0]}
+    jaw = dict(jaw_normal_tool=[1,0,0],friction_coefficient=.4,preload_per_jaw_n=5.)
+    def run(kg,**path):
+        load = dict(payload_kg=kg,payload_com_m=[.06,.1,.01],tool_mass_kg=1.,tool_com_m=[0,0,0],
+                    static_holding_path=dict(parallel_jaw_grasp=jaw,intervals_per_segment=4,**path))
+        return drive_mount_gravity(rows,masses,poses,static_loads=load)["static_holding"]["static_holding_path"]["parallel_jaw_grasp"]
+    motion = dict(waypoints=["a","b","c","a"],segment_durations_s=[.1,1.5,.1],
+                  payload_pickup=dict(waypoint_index=1,pre_pickup_dwell_s=.2,post_pickup_dwell_s=.3),
+                  payload_release=dict(waypoint_index=2,pre_release_dwell_s=.1,post_release_dwell_s=.2))
+    joined = run(4,**motion)
+    transfer = run(4,waypoints=["b","c"],segment_durations_s=[1.5])
+    assert joined["loaded_samples_assessed"]==5 and not joined["passes"]
+    a,b = joined["worst_demand"],transfer["worst_demand"]
+    assert a["segment_index"]==1 and a["payload_kg"]==4.
+    assert a["required_preload_per_jaw_n"]==b["required_preload_per_jaw_n"]
+    assert a["time_s"]==pytest.approx(.6+b["time_s"] if b["fraction"]>0 else .3)
+    assert run(0,**motion)["passes"] is None
+    with pytest.raises(ValueError): run(2,waypoints=["a","b"])

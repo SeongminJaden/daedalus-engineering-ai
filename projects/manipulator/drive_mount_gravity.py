@@ -1330,7 +1330,38 @@ def _payload_point_acceleration(fk,names,point,qd,qdd):
     return linear
 
 
-def _holding_assessment(arm,rows,cases,load,size_payload,com_axis,direction,box,tolerance,path_tolerance=None,capacity_sink=None,motion=None):
+def _parallel_jaw_inputs(spec):
+    fields = {"jaw_normal_tool","friction_coefficient"}
+    if not isinstance(spec,dict) or not fields<=spec.keys() or spec.keys()-fields-{"preload_per_jaw_n"}:
+        raise ValueError("Specify a jaw normal, friction coefficient and optional mean preload per jaw")
+    normal,mu = spec["jaw_normal_tool"],spec["friction_coefficient"]
+    if (not isinstance(normal,(tuple,list)) or len(normal)!=3
+            or any(type(x) not in (int,float) or not math.isfinite(x) for x in normal) or not any(normal)):
+        raise ValueError("Supply a finite nonzero jaw closing direction in tool coordinates")
+    if type(mu) not in (int,float) or not math.isfinite(mu) or mu<=0:
+        raise ValueError("Jaw friction coefficient must be finite and positive")
+    preload = spec.get("preload_per_jaw_n")
+    if "preload_per_jaw_n" in spec and (type(preload) not in (int,float) or not math.isfinite(preload) or preload<0):
+        raise ValueError("Jaw preload must be finite and nonnegative")
+    unit = np.array(normal,dtype=float)/max(map(abs,normal))
+    return unit/np.linalg.norm(unit),mu,preload
+
+
+def _parallel_jaw_demand(force_world,rotation,jaw):
+    normal,mu,preload = jaw
+    force = rotation.T@force_world
+    axial = float(normal@force)
+    tangential = math.hypot(*np.cross(normal,force))
+    required = .5*(abs(axial)+tangential/mu)
+    row = dict(force_tool_n=force.tolist(),signed_normal_force_n=axial,tangential_force_n=tangential,
+               tangential_force_per_jaw_n=tangential/2,required_preload_per_jaw_n=required)
+    if preload is not None:
+        row.update(normal_force_plus_n=preload+axial/2,normal_force_minus_n=preload-axial/2,
+                   headroom_n=preload-required,passes=preload>=required)
+    return row
+
+
+def _holding_assessment(arm,rows,cases,load,size_payload,com_axis,direction,box,tolerance,path_tolerance=None,capacity_sink=None,motion=None,jaw=None):
     density = get_material(arm.material_id).density_kg_m3
     g = gravity_vector()
     inertia_key = "payload_linear_acceleration_world_m_s2"
@@ -1511,6 +1542,8 @@ def _holding_assessment(arm,rows,cases,load,size_payload,com_axis,direction,box,
             all_rows.append(row)
         poses[label] = dict(joints=joints,passes=all(r["passes"] for r in joints.values()))
         poses[label].update(hardware_torque)
+        if jaw is not None and load["payload_kg"]>0:
+            poses[label]["jaw_demand"] = _parallel_jaw_demand(-load["payload_kg"]*effective_gravity,tool[:3,:3],jaw)
         if motion is not None:
             poses[label]["payload_acceleration_world_m_s2"] = acceleration.tolist()
     worst = max(all_rows,key=lambda r:(r["utilization"] is None and not r["passes"],r["utilization"] or 0.))
@@ -1697,7 +1730,7 @@ def _timed_curve_point(settings,output,alpha,speed,ratio,inertia):
 def _static_holding_path(arm,rows,mounts,checked,load):
     spec = load["static_holding_path"]
     required = {"waypoints","intervals_per_segment"}
-    if not isinstance(spec,dict) or not required<=spec.keys() or spec.keys()-required-{"payload_com_tolerance_m","size_payload","segment_durations_s","motor_rotor_inertia_kg_m2","motor_running_envelopes","waypoint_dwell_s","payload_pickup","payload_release"}:
+    if not isinstance(spec,dict) or not required<=spec.keys() or spec.keys()-required-{"payload_com_tolerance_m","size_payload","segment_durations_s","motor_rotor_inertia_kg_m2","motor_running_envelopes","waypoint_dwell_s","payload_pickup","payload_release","parallel_jaw_grasp"}:
         raise ValueError("Static holding path requires named waypoints and intervals per segment")
     size = spec.get("size_payload",False)
     if type(size) is not bool:
@@ -1725,6 +1758,13 @@ def _static_holding_path(arm,rows,mounts,checked,load):
             raise ValueError("Provide one positive finite duration per segment")
         if "payload_linear_acceleration_world_m_s2" in load or (tol is not None and any(tol)):
             raise ValueError("Timed payload acceleration requires a fixed center and excludes prescribed acceleration")
+    jaw = None
+    grasp_worst = None
+    grasp_sites = 0
+    if "parallel_jaw_grasp" in spec:
+        if durations is None:
+            raise ValueError("Timed parallel-jaw grasp assessment requires segment durations")
+        jaw = _parallel_jaw_inputs(spec["parallel_jaw_grasp"])
     dwells = spec.get("waypoint_dwell_s",[0]*len(path))
     if "waypoint_dwell_s" in spec and (
             durations is None or not isinstance(dwells,(list,tuple)) or len(dwells)!=len(path)
@@ -1798,7 +1838,7 @@ def _static_holding_path(arm,rows,mounts,checked,load):
                 if size:
                     sites[label] = dict(segment_index=index,start=start,end=end,fraction=t,joint_angles_rad=samples[label])
             poses = _mount_cases(arm,mounts,samples)
-            study = _holding_assessment(arm,rows,poses,segment_loads,False,None,None,None,None,tol,(modes,gradients) if size else None,motion if durations is not None else None)
+            study = _holding_assessment(arm,rows,poses,segment_loads,False,None,None,None,None,tol,(modes,gradients) if size else None,motion if durations is not None else None,jaw)
             for label,record in study["poses"].items():
                 timing = {}
                 if durations is not None:
@@ -1813,6 +1853,13 @@ def _static_holding_path(arm,rows,mounts,checked,load):
                         timing["payload_kg"] = segment_loads["payload_kg"]
                     if size:
                         sites[label].update(timing)
+                if "jaw_demand" in record:
+                    grasp_sites += 1
+                    point = record["jaw_demand"]
+                    if grasp_worst is None or point["required_preload_per_jaw_n"]>grasp_worst["required_preload_per_jaw_n"]:
+                        grasp_worst = dict(**point,**timing,segment_index=index,start=start,end=end,
+                                           fraction=time_fraction,joint_angles_rad=samples[label])
+                        grasp_worst["payload_kg"] = segment_loads["payload_kg"]
                 for axis,r in record["joints"].items():
                     if axis in inertias:
                         drive = drive_rows[axis]
@@ -1913,6 +1960,10 @@ def _static_holding_path(arm,rows,mounts,checked,load):
                     all_peak_checks_pass=all(p["peak"]["passes"] for p in peaks.values()),
                     all_continuous_proxy_checks_pass=continuous)
     result = dict(inputs=spec,samples_evaluated=(len(path)-1)*n+1,**summary(peaks))
+    if jaw is not None:
+        result["parallel_jaw_grasp"] = dict(inputs=spec["parallel_jaw_grasp"],jaw_normal_tool_unit=jaw[0].tolist(),
+                loaded_samples_assessed=grasp_sites,worst_demand=grasp_worst,
+                passes=grasp_worst.get("passes") if grasp_worst is not None else None)
     result["samples_evaluated"] += len(events)
     for waypoint,(kind,pre) in events.items():
         result[f"payload_{kind}"] = dict(waypoint_index=waypoint,waypoint=path[waypoint],

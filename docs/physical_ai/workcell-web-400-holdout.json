@@ -1,0 +1,3162 @@
+{
+  "sha256": {
+    "workcell.glb": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+    "decoded.glb": "37e6db59740c0376ad0824230ffd6ae00113530ef4f37d8edb8c2a03b02629cb"
+  },
+  "step_um": 5,
+  "offsets_um": [
+    [
+      -1000,
+      -1000
+    ],
+    [
+      -1000,
+      0
+    ],
+    [
+      -1000,
+      1000
+    ],
+    [
+      0,
+      0
+    ]
+  ],
+  "rows": [
+    {
+      "name": "bushing-0-0",
+      "minimum_outliers": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "total": 0
+    },
+    {
+      "name": "bushing-0-1",
+      "minimum_outliers": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "total": 0
+    },
+    {
+      "name": "bushing-0-2",
+      "minimum_outliers": [
+        3,
+        0,
+        0,
+        1
+      ],
+      "total": 4
+    },
+    {
+      "name": "bushing-0-3",
+      "minimum_outliers": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "total": 0
+    },
+    {
+      "name": "bushing-0-4",
+      "minimum_outliers": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "total": 0
+    },
+    {
+      "name": "bushing-0-5",
+      "minimum_outliers": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "total": 0
+    },
+    {
+      "name": "bushing-0-6",
+      "minimum_outliers": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "total": 0
+    },
+    {
+      "name": "bushing-0-7",
+      "minimum_outliers": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "total": 1
+    },
+    {
+      "name": "bushing-0-8",
+      "minimum_outliers": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "total": 0
+    },
+    {
+      "name": "bushing-1-0",
+      "minimum_outliers": [
+        0,
+        0,
+        3,
+        0
+      ],
+      "total": 3
+    },
+    {
+      "name": "bushing-1-1",
+      "minimum_outliers": [
+        0,
+        0,
+        2,
+        0
+      ],
+      "total": 2
+    },
+    {
+      "name": "bushing-1-2",
+      "minimum_outliers": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "total": 0
+    },
+    {
+      "name": "bushing-1-3",
+      "minimum_outliers": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "total": 0
+    },
+    {
+      "name": "bushing-1-4",
+      "minimum_outliers": [
+        3,
+        0,
+        1,
+        0
+      ],
+      "total": 4
+    },
+    {
+      "name": "bushing-1-5",
+      "minimum_outliers": [
+        0,
+        0,
+        3,
+        0
+      ],
+      "total": 3
+    },
+    {
+      "name": "bushing-1-6",
+      "minimum_outliers": [
+        3,
+        0,
+        0,
+        0
+      ],
+      "total": 3
+    },
+    {
+      "name": "bushing-1-7",
+      "minimum_outliers": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "total": 0
+    },
+    {
+      "name": "bushing-1-8",
+      "minimum_outliers": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "total": 1
+    },
+    {
+      "name": "bushing-2-0",
+      "minimum_outliers": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "total": 0
+    },
+    {
+      "name": "bushing-2-1",
+      "minimum_outliers": [
+        1,
+        3,
+        1,
+        0
+      ],
+      "total": 5
+    },
+    {
+      "name": "bushing-2-2",
+      "minimum_outliers": [
+        0,
+        2,
+        0,
+        0
+      ],
+      "total": 2
+    },
+    {
+      "name": "bushing-2-3",
+      "minimum_outliers": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "total": 1
+    },
+    {
+      "name": "bushing-2-4",
+      "minimum_outliers": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "total": 2
+    },
+    {
+      "name": "bushing-2-5",
+      "minimum_outliers": [
+        3,
+        0,
+        1,
+        0
+      ],
+      "total": 4
+    },
+    {
+      "name": "bushing-2-6",
+      "minimum_outliers": [
+        0,
+        0,
+        1,
+        3
+      ],
+      "total": 4
+    },
+    {
+      "name": "bushing-2-7",
+      "minimum_outliers": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "total": 1
+    },
+    {
+      "name": "bushing-2-8",
+      "minimum_outliers": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "total": 0
+    },
+    {
+      "name": "bushing-3-0",
+      "minimum_outliers": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "total": 2
+    },
+    {
+      "name": "bushing-3-1",
+      "minimum_outliers": [
+        1,
+        0,
+        0,
+        1
+      ],
+      "total": 2
+    },
+    {
+      "name": "bushing-3-2",
+      "minimum_outliers": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "total": 0
+    },
+    {
+      "name": "bushing-3-3",
+      "minimum_outliers": [
+        1,
+        2,
+        0,
+        0
+      ],
+      "total": 3
+    },
+    {
+      "name": "bushing-3-4",
+      "minimum_outliers": [
+        0,
+        0,
+        0,
+        3
+      ],
+      "total": 3
+    },
+    {
+      "name": "bushing-3-5",
+      "minimum_outliers": [
+        2,
+        0,
+        0,
+        0
+      ],
+      "total": 2
+    },
+    {
+      "name": "bushing-3-6",
+      "minimum_outliers": [
+        0,
+        2,
+        1,
+        0
+      ],
+      "total": 3
+    },
+    {
+      "name": "bushing-3-7",
+      "minimum_outliers": [
+        2,
+        1,
+        0,
+        0
+      ],
+      "total": 3
+    },
+    {
+      "name": "bushing-3-8",
+      "minimum_outliers": [
+        1,
+        0,
+        0,
+        3
+      ],
+      "total": 4
+    }
+  ],
+  "angles_deg": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "depth_bound_mm": 0.025,
+  "height_gate_mm": 0.2,
+  "frontier": [
+    {
+      "readings": 0,
+      "covered": [
+        0,
+        0,
+        0
+      ],
+      "sites_by_turn": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "preserves_all": 0
+    },
+    {
+      "readings": 1,
+      "covered": [
+        7,
+        0,
+        0
+      ],
+      "sites_by_turn": [
+        [
+          3
+        ],
+        [],
+        [],
+        []
+      ],
+      "preserves_all": 0
+    },
+    {
+      "readings": 2,
+      "covered": [
+        7,
+        6,
+        0
+      ],
+      "sites_by_turn": [
+        [
+          1,
+          3
+        ],
+        [],
+        [],
+        []
+      ],
+      "preserves_all": 0
+    },
+    {
+      "readings": 3,
+      "covered": [
+        10,
+        6,
+        3
+      ],
+      "sites_by_turn": [
+        [
+          1,
+          2,
+          3
+        ],
+        [],
+        [],
+        []
+      ],
+      "preserves_all": 0
+    },
+    {
+      "readings": 4,
+      "covered": [
+        10,
+        7,
+        4
+      ],
+      "sites_by_turn": [
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          0
+        ],
+        [],
+        []
+      ],
+      "preserves_all": 0
+    },
+    {
+      "readings": 5,
+      "covered": [
+        14,
+        7,
+        5
+      ],
+      "sites_by_turn": [
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          0
+        ],
+        [
+          2
+        ],
+        []
+      ],
+      "preserves_all": 0
+    },
+    {
+      "readings": 6,
+      "covered": [
+        15,
+        8,
+        6
+      ],
+      "sites_by_turn": [
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0
+        ],
+        []
+      ],
+      "preserves_all": 0
+    },
+    {
+      "readings": 7,
+      "covered": [
+        15,
+        9,
+        7
+      ],
+      "sites_by_turn": [
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          2,
+          3
+        ],
+        [
+          0
+        ],
+        []
+      ],
+      "preserves_all": 0
+    },
+    {
+      "readings": 8,
+      "covered": [
+        18,
+        10,
+        8
+      ],
+      "sites_by_turn": [
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          0
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        []
+      ],
+      "preserves_all": 0
+    },
+    {
+      "readings": 9,
+      "covered": [
+        20,
+        14,
+        8
+      ],
+      "sites_by_turn": [
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          0
+        ],
+        [
+          0,
+          2,
+          3
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "preserves_all": 0
+    },
+    {
+      "readings": 10,
+      "covered": [
+        20,
+        14,
+        10
+      ],
+      "sites_by_turn": [
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          0
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "preserves_all": 0
+    },
+    {
+      "readings": 11,
+      "covered": [
+        20,
+        14,
+        11
+      ],
+      "sites_by_turn": [
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          0
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      "preserves_all": 0
+    },
+    {
+      "readings": 12,
+      "covered": [
+        22,
+        16,
+        11
+      ],
+      "sites_by_turn": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "preserves_all": 0
+    },
+    {
+      "readings": 13,
+      "covered": [
+        22,
+        16,
+        12
+      ],
+      "sites_by_turn": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "preserves_all": 0
+    },
+    {
+      "readings": 14,
+      "covered": [
+        22,
+        16,
+        13
+      ],
+      "sites_by_turn": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      "preserves_all": 0
+    },
+    {
+      "readings": 15,
+      "covered": [
+        23,
+        18,
+        13
+      ],
+      "sites_by_turn": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ]
+      ],
+      "preserves_all": 0
+    },
+    {
+      "readings": 16,
+      "covered": [
+        23,
+        19,
+        13
+      ],
+      "sites_by_turn": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ]
+      ],
+      "preserves_all": 1
+    }
+  ],
+  "folds": [
+    {
+      "held_out_tray": 0,
+      "plans": [
+        {
+          "readings": 0,
+          "covered": [
+            0,
+            0,
+            0
+          ],
+          "sites_by_turn": [
+            [],
+            [],
+            [],
+            []
+          ],
+          "preserves_all": 0,
+          "held_out": [
+            0,
+            0,
+            0
+          ],
+          "tied_plans": 1,
+          "min_two_loss": 0,
+          "max_two_loss": 0
+        },
+        {
+          "readings": 1,
+          "covered": [
+            6,
+            0,
+            0
+          ],
+          "sites_by_turn": [
+            [
+              3
+            ],
+            [],
+            [],
+            []
+          ],
+          "preserves_all": 0,
+          "held_out": [
+            1,
+            0,
+            0
+          ],
+          "tied_plans": 2,
+          "min_two_loss": 0,
+          "max_two_loss": 0
+        },
+        {
+          "readings": 2,
+          "covered": [
+            6,
+            5,
+            0
+          ],
+          "sites_by_turn": [
+            [
+              1,
+              3
+            ],
+            [],
+            [],
+            []
+          ],
+          "preserves_all": 0,
+          "held_out": [
+            1,
+            1,
+            0
+          ],
+          "tied_plans": 1,
+          "min_two_loss": 0,
+          "max_two_loss": 0
+        },
+        {
+          "readings": 3,
+          "covered": [
+            9,
+            5,
+            2
+          ],
+          "sites_by_turn": [
+            [
+              1,
+              2,
+              3
+            ],
+            [],
+            [],
+            []
+          ],
+          "preserves_all": 0,
+          "held_out": [
+            1,
+            1,
+            1
+          ],
+          "tied_plans": 1,
+          "min_two_loss": 1,
+          "max_two_loss": 1
+        },
+        {
+          "readings": 4,
+          "covered": [
+            10,
+            6,
+            3
+          ],
+          "sites_by_turn": [
+            [
+              1,
+              3
+            ],
+            [
+              0
+            ],
+            [
+              2
+            ],
+            []
+          ],
+          "preserves_all": 0,
+          "held_out": [
+            1,
+            1,
+            0
+          ],
+          "tied_plans": 1,
+          "min_two_loss": 0,
+          "max_two_loss": 0
+        },
+        {
+          "readings": 5,
+          "covered": [
+            13,
+            6,
+            4
+          ],
+          "sites_by_turn": [
+            [
+              1,
+              2,
+              3
+            ],
+            [
+              0
+            ],
+            [
+              2
+            ],
+            []
+          ],
+          "preserves_all": 0,
+          "held_out": [
+            1,
+            1,
+            1
+          ],
+          "tied_plans": 2,
+          "min_two_loss": 0,
+          "max_two_loss": 1
+        },
+        {
+          "readings": 6,
+          "covered": [
+            14,
+            7,
+            5
+          ],
+          "sites_by_turn": [
+            [
+              1,
+              2,
+              3
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              0
+            ],
+            []
+          ],
+          "preserves_all": 0,
+          "held_out": [
+            1,
+            1,
+            1
+          ],
+          "tied_plans": 1,
+          "min_two_loss": 1,
+          "max_two_loss": 1
+        },
+        {
+          "readings": 7,
+          "covered": [
+            14,
+            9,
+            6
+          ],
+          "sites_by_turn": [
+            [
+              1,
+              3
+            ],
+            [
+              0
+            ],
+            [
+              0,
+              1,
+              2,
+              3
+            ],
+            []
+          ],
+          "preserves_all": 0,
+          "held_out": [
+            1,
+            1,
+            0
+          ],
+          "tied_plans": 1,
+          "min_two_loss": 0,
+          "max_two_loss": 0
+        },
+        {
+          "readings": 8,
+          "covered": [
+            17,
+            9,
+            7
+          ],
+          "sites_by_turn": [
+            [
+              1,
+              2,
+              3
+            ],
+            [
+              0
+            ],
+            [
+              0,
+              1,
+              2,
+              3
+            ],
+            []
+          ],
+          "preserves_all": 0,
+          "held_out": [
+            1,
+            1,
+            1
+          ],
+          "tied_plans": 1,
+          "min_two_loss": 1,
+          "max_two_loss": 1
+        },
+        {
+          "readings": 9,
+          "covered": [
+            19,
+            13,
+            7
+          ],
+          "sites_by_turn": [
+            [
+              1,
+              2,
+              3
+            ],
+            [
+              0
+            ],
+            [
+              0,
+              2,
+              3
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "preserves_all": 0,
+          "held_out": [
+            1,
+            1,
+            1
+          ],
+          "tied_plans": 4,
+          "min_two_loss": 1,
+          "max_two_loss": 1
+        },
+        {
+          "readings": 10,
+          "covered": [
+            19,
+            13,
+            9
+          ],
+          "sites_by_turn": [
+            [
+              1,
+              2,
+              3
+            ],
+            [
+              0
+            ],
+            [
+              0,
+              1,
+              2,
+              3
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "preserves_all": 0,
+          "held_out": [
+            1,
+            1,
+            1
+          ],
+          "tied_plans": 2,
+          "min_two_loss": 1,
+          "max_two_loss": 1
+        },
+        {
+          "readings": 11,
+          "covered": [
+            18,
+            13,
+            10
+          ],
+          "sites_by_turn": [
+            [
+              1,
+              2,
+              3
+            ],
+            [
+              0
+            ],
+            [
+              0,
+              1,
+              2,
+              3
+            ],
+            [
+              1,
+              2,
+              3
+            ]
+          ],
+          "preserves_all": 0,
+          "held_out": [
+            2,
+            1,
+            1
+          ],
+          "tied_plans": 1,
+          "min_two_loss": 1,
+          "max_two_loss": 1
+        },
+        {
+          "readings": 12,
+          "covered": [
+            21,
+            15,
+            10
+          ],
+          "sites_by_turn": [
+            [
+              0,
+              1,
+              2,
+              3
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              0,
+              1,
+              2,
+              3
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "preserves_all": 0,
+          "held_out": [
+            1,
+            1,
+            1
+          ],
+          "tied_plans": 4,
+          "min_two_loss": 1,
+          "max_two_loss": 1
+        },
+        {
+          "readings": 13,
+          "covered": [
+            21,
+            15,
+            11
+          ],
+          "sites_by_turn": [
+            [
+              0,
+              1,
+              2,
+              3
+            ],
+            [
+              0,
+              2,
+              3
+            ],
+            [
+              0,
+              1,
+              2,
+              3
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "preserves_all": 0,
+          "held_out": [
+            1,
+            1,
+            1
+          ],
+          "tied_plans": 2,
+          "min_two_loss": 1,
+          "max_two_loss": 1
+        },
+        {
+          "readings": 14,
+          "covered": [
+            20,
+            15,
+            12
+          ],
+          "sites_by_turn": [
+            [
+              0,
+              1,
+              2,
+              3
+            ],
+            [
+              0,
+              2,
+              3
+            ],
+            [
+              0,
+              1,
+              2,
+              3
+            ],
+            [
+              1,
+              2,
+              3
+            ]
+          ],
+          "preserves_all": 0,
+          "held_out": [
+            2,
+            1,
+            1
+          ],
+          "tied_plans": 1,
+          "min_two_loss": 1,
+          "max_two_loss": 1
+        },
+        {
+          "readings": 15,
+          "covered": [
+            21,
+            17,
+            12
+          ],
+          "sites_by_turn": [
+            [
+              0,
+              1,
+              2,
+              3
+            ],
+            [
+              0,
+              2,
+              3
+            ],
+            [
+              0,
+              1,
+              2,
+              3
+            ],
+            [
+              0,
+              1,
+              2,
+              3
+            ]
+          ],
+          "preserves_all": 0,
+          "held_out": [
+            2,
+            1,
+            1
+          ],
+          "tied_plans": 1,
+          "min_two_loss": 1,
+          "max_two_loss": 1
+        },
+        {
+          "readings": 16,
+          "covered": [
+            21,
+            18,
+            12
+          ],
+          "sites_by_turn": [
+            [
+              0,
+              1,
+              2,
+              3
+            ],
+            [
+              0,
+              1,
+              2,
+              3
+            ],
+            [
+              0,
+              1,
+              2,
+              3
+            ],
+            [
+              0,
+              1,
+              2,
+              3
+            ]
+          ],
+          "preserves_all": 1,
+          "held_out": [
+            2,
+            1,
+            1
+          ],
+          "tied_plans": 1,
+          "min_two_loss": 1,
+          "max_two_loss": 1
+        }
+      ]
+    },
+    {
+      "held_out_tray": 1,
+      "plans": [
+        {
+          "readings": 0,
+          "covered": [
+            0,
+            0,
+            0
+          ],
+          "sites_by_turn": [
+            [],
+            [],
+            [],
+            []
+          ],
+          "preserves_all": 0,
+          "held_out": [
+            0,
+            0,
+            0
+          ],
+          "tied_plans": 1,
+          "min_two_loss": 0,
+          "max_two_loss": 0
+        },
+        {
+          "readings": 1,
+          "covered": [
+            5,
+            0,
+            0
+          ],
+          "sites_by_turn": [
+            [
+              2
+            ],
+            [],
+            [],
+            []
+          ],
+          "preserves_all": 0,
+          "held_out": [
+            1,
+            0,
+            0
+          ],
+          "tied_plans": 2,
+          "min_two_loss": 0,
+          "max_two_loss": 0
+        },
+        {
+          "readings": 2,
+          "covered": [
+            5,
+            4,
+            0
+          ],
+          "sites_by_turn": [
+            [
+              1,
+              3
+            ],
+            [],
+            [],
+            []
+          ],
+          "preserves_all": 0,
+          "held_out": [
+            2,
+            2,
+            0
+          ],
+          "tied_plans": 1,
+          "min_two_loss": 0,
+          "max_two_loss": 0
+        },
+        {
+          "readings": 3,
+          "covered": [
+            8,
+            4,
+            2
+          ],
+          "sites_by_turn": [
+            [
+              1,
+              2,
+              3
+            ],
+            [],
+            [],
+            []
+          ],
+          "preserves_all": 0,
+          "held_out": [
+            2,
+            2,
+            1
+          ],
+          "tied_plans": 1,
+          "min_two_loss": 1,
+          "max_two_loss": 1
+        },
+        {
+          "readings": 4,
+          "covered": [
+            8,
+            5,
+            3
+          ],
+          "sites_by_turn": [
+            [
+              1,
+              2,
+              3
+            ],
+            [
+              0
+            ],
+            [],
+            []
+          ],
+          "preserves_all": 0,
+          "held_out": [
+            2,
+            2,
+            1
+          ],
+          "tied_plans": 1,
+          "min_two_loss": 1,
+          "max_two_loss": 1
+        },
+        {
+          "readings": 5,
+          "covered": [
+            9,
+            6,
+            4
+          ],
+          "sites_by_turn": [
+            [
+              1,
+              3
+            ],
+            [
+              0
+            ],
+            [
+              2
+            ],
+            [
+              2
+            ]
+          ],
+          "preserves_all": 0,
+          "held_out": [
+            4,
+            2,
+            0
+          ],
+          "tied_plans": 1,
+          "min_two_loss": 0,
+          "max_two_loss": 0
+        },
+        {
+          "readings": 6,
+          "covered": [
+            11,
+            8,
+            4
+          ],
+          "sites_by_turn": [
+            [
+              1,
+              2,
+              3
+            ],
+            [
+              0
+            ],
+            [
+              2
+            ],
+            [
+              0
+            ]
+          ],
+          "preserves_all": 0,
+          "held_out": [
+            5,
+            2,
+            1
+          ],
+          "tied_plans": 4,
+          "min_two_loss": 1,
+          "max_two_loss": 1
+        },
+        {
+          "readings": 7,
+          "covered": [
+            12,
+            10,
+            5
+          ],
+          "sites_by_turn": [
+            [
+              1,
+              3
+            ],
+            [],
+            [
+              2
+            ],
+            [
+              0,
+              1,
+              2,
+              3
+            ]
+          ],
+          "preserves_all": 0,
+          "held_out": [
+            5,
+            2,
+            0
+          ],
+          "tied_plans": 1,
+          "min_two_loss": 0,
+          "max_two_loss": 0
+        },
+        {
+          "readings": 8,
+          "covered": [
+            12,
+            10,
+            7
+          ],
+          "sites_by_turn": [
+            [
+              1,
+              3
+            ],
+            [
+              0
+            ],
+            [
+              2
+            ],
+            [
+              0,
+              1,
+              2,
+              3
+            ]
+          ],
+          "preserves_all": 0,
+          "held_out": [
+            5,
+            2,
+            0
+          ],
+          "tied_plans": 1,
+          "min_two_loss": 0,
+          "max_two_loss": 0
+        },
+        {
+          "readings": 9,
+          "covered": [
+            13,
+            11,
+            7
+          ],
+          "sites_by_turn": [
+            [
+              1,
+              2,
+              3
+            ],
+            [
+              0
+            ],
+            [
+              2
+            ],
+            [
+              0,
+              1,
+              2,
+              3
+            ]
+          ],
+          "preserves_all": 0,
+          "held_out": [
+            5,
+            2,
+            1
+          ],
+          "tied_plans": 1,
+          "min_two_loss": 1,
+          "max_two_loss": 1
+        },
+        {
+          "readings": 10,
+          "covered": [
+            16,
+            12,
+            7
+          ],
+          "sites_by_turn": [
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              1,
+              2,
+              3
+            ]
+          ],
+          "preserves_all": 0,
+          "held_out": [
+            6,
+            2,
+            1
+          ],
+          "tied_plans": 1,
+          "min_two_loss": 1,
+          "max_two_loss": 1
+        },
+        {
+          "readings": 11,
+          "covered": [
+            16,
+            12,
+            8
+          ],
+          "sites_by_turn": [
+            [
+              0,
+              1,
+              3
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              1,
+              2,
+              3
+            ]
+          ],
+          "preserves_all": 0,
+          "held_out": [
+            6,
+            2,
+            1
+          ],
+          "tied_plans": 2,
+          "min_two_loss": 1,
+          "max_two_loss": 1
+        },
+        {
+          "readings": 12,
+          "covered": [
+            16,
+            12,
+            9
+          ],
+          "sites_by_turn": [
+            [
+              0,
+              1,
+              3
+            ],
+            [
+              0,
+              2,
+              3
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              1,
+              2,
+              3
+            ]
+          ],
+          "preserves_all": 0,
+          "held_out": [
+            6,
+            2,
+            1
+          ],
+          "tied_plans": 1,
+          "min_two_loss": 1,
+          "max_two_loss": 1
+        },
+        {
+          "readings": 13,
+          "covered": [
+            17,
+            13,
+            9
+          ],
+          "sites_by_turn": [
+            [
+              0,
+              1,
+              2,
+              3
+            ],
+            [
+              0,
+              2,
+              3
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              1,
+              2,
+              3
+            ]
+          ],
+          "preserves_all": 0,
+          "held_out": [
+            6,
+            2,
+            2
+          ],
+          "tied_plans": 1,
+          "min_two_loss": 2,
+          "max_two_loss": 2
+        },
+        {
+          "readings": 14,
+          "covered": [
+            17,
+            14,
+            9
+          ],
+          "sites_by_turn": [
+            [
+              0,
+              1,
+              2,
+              3
+            ],
+            [
+              0,
+              1,
+              2,
+              3
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              1,
+              2,
+              3
+            ]
+          ],
+          "preserves_all": 1,
+          "held_out": [
+            6,
+            2,
+            2
+          ],
+          "tied_plans": 1,
+          "min_two_loss": 2,
+          "max_two_loss": 2
+        },
+        {
+          "readings": 15,
+          "covered": [
+            17,
+            14,
+            9
+          ],
+          "sites_by_turn": [
+            [
+              0,
+              1,
+              2,
+              3
+            ],
+            [
+              0,
+              1,
+              2,
+              3
+            ],
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              0,
+              1,
+              2,
+              3
+            ]
+          ],
+          "preserves_all": 2,
+          "held_out": [
+            6,
+            4,
+            2
+          ],
+          "tied_plans": 2,
+          "min_two_loss": 2,
+          "max_two_loss": 2
+        },
+        {
+          "readings": 16,
+          "covered": [
+            17,
+            14,
+            9
+          ],
+          "sites_by_turn": [
+            [
+              0,
+              1,
+              2,
+              3
+            ],
+            [
+              0,
+              1,
+              2,
+              3
+            ],
+            [
+              0,
+              1,
+              2,
+              3
+            ],
+            [
+              0,
+              1,
+              2,
+              3
+            ]
+          ],
+          "preserves_all": 1,
+          "held_out": [
+            6,
+            5,
+            4
+          ],
+          "tied_plans": 1,
+          "min_two_loss": 4,
+          "max_two_loss": 4
+        }
+      ]
+    },
+    {
+      "held_out_tray": 2,
+      "plans": [
+        {
+          "readings": 0,
+          "covered": [
+            0,
+            0,
+            0
+          ],
+          "sites_by_turn": [
+            [],
+            [],
+            [],
+            []
+          ],
+          "preserves_all": 0,
+          "held_out": [
+            0,
+            0,
+            0
+          ],
+          "tied_plans": 1,
+          "min_two_loss": 0,
+          "max_two_loss": 0
+        },
+        {
+          "readings": 1,
+          "covered": [
+            5,
+            0,
+            0
+          ],
+          "sites_by_turn": [
+            [
+              1
+            ],
+            [],
+            [],
+            []
+          ],
+          "preserves_all": 0,
+          "held_out": [
+            1,
+            0,
+            0
+          ],
+          "tied_plans": 2,
+          "min_two_loss": 0,
+          "max_two_loss": 0
+        },
+        {
+          "readings": 2,
+          "covered": [
+            5,
+            5,
+            0
+          ],
+          "sites_by_turn": [
+            [
+              1,
+              3
+            ],
+            [],
+            [],
+            []
+          ],
+          "preserves_all": 0,
+          "held_out": [
+            2,
+            1,
+            0
+          ],
+          "tied_plans": 1,
+          "min_two_loss": 0,
+          "max_two_loss": 0
+        },
+        {
+          "readings": 3,
+          "covered": [
+            7,
+            5,
+            2
+          ],
+          "sites_by_turn": [
+            [
+              1,
+              2,
+              3
+            ],
+            [],
+            [],
+            []
+          ],
+          "preserves_all": 0,
+          "held_out": [
+            3,
+            1,
+            1
+          ],
+          "tied_plans": 1,
+          "min_two_loss": 1,
+          "max_two_loss": 1
+        },
+        {
+          "readings": 4,
+          "covered": [
+            9,
+            5,
+            3
+          ],
+          "sites_by_turn": [
+            [
+              1,
+              2,
+              3
+            ],
+            [],
+            [
+              0
+            ],
+            []
+          ],
+          "preserves_all": 0,
+          "held_out": [
+            4,
+            1,
+            1
+          ],
+          "tied_plans": 1,
+          "min_two_loss": 1,
+          "max_two_loss": 1
+        },
+        {
+          "readings": 5,
+          "covered": [
+            9,
+            5,
+            4
+          ],
+          "sites_by_turn": [
+            [
+              1,
+              2,
+              3
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ],
+            []
+          ],
+          "preserves_all": 0,
+          "held_out": [
+            4,
+            2,
+            1
+          ],
+          "tied_plans": 1,
+          "min_two_loss": 1,
+          "max_two_loss": 1
+        },
+        {
+          "readings": 6,
+          "covered": [
+            12,
+            7,
+            4
+          ],
+          "sites_by_turn": [
+            [
+              1,
+              2,
+              3
+            ],
+            [],
+            [
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "preserves_all": 0,
+          "held_out": [
+            5,
+            2,
+            1
+          ],
+          "tied_plans": 2,
+          "min_two_loss": 1,
+          "max_two_loss": 1
+        },
+        {
+          "readings": 7,
+          "covered": [
+            12,
+            8,
+            5
+          ],
+          "sites_by_turn": [
+            [
+              1,
+              2,
+              3
+            ],
+            [],
+            [
+              0,
+              1,
+              2,
+              3
+            ],
+            []
+          ],
+          "preserves_all": 0,
+          "held_out": [
+            6,
+            2,
+            1
+          ],
+          "tied_plans": 1,
+          "min_two_loss": 1,
+          "max_two_loss": 1
+        },
+        {
+          "readings": 8,
+          "covered": [
+            12,
+            8,
+            6
+          ],
+          "sites_by_turn": [
+            [
+              1,
+              2,
+              3
+            ],
+            [
+              0
+            ],
+            [
+              0,
+              1,
+              2,
+              3
+            ],
+            []
+          ],
+          "preserves_all": 0,
+          "held_out": [
+            6,
+            2,
+            2
+          ],
+          "tied_plans": 1,
+          "min_two_loss": 2,
+          "max_two_loss": 2
+        },
+        {
+          "readings": 9,
+          "covered": [
+            14,
+            11,
+            6
+          ],
+          "sites_by_turn": [
+            [
+              1,
+              2,
+              3
+            ],
+            [],
+            [
+              0,
+              1,
+              2,
+              3
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "preserves_all": 0,
+          "held_out": [
+            6,
+            3,
+            2
+          ],
+          "tied_plans": 2,
+          "min_two_loss": 2,
+          "max_two_loss": 2
+        },
+        {
+          "readings": 10,
+          "covered": [
+            14,
+            11,
+            7
+          ],
+          "sites_by_turn": [
+            [
+              1,
+              2,
+              3
+            ],
+            [
+              0
+            ],
+            [
+              0,
+              1,
+              2,
+              3
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "preserves_all": 0,
+          "held_out": [
+            6,
+            3,
+            3
+          ],
+          "tied_plans": 2,
+          "min_two_loss": 3,
+          "max_two_loss": 3
+        },
+        {
+          "readings": 11,
+          "covered": [
+            14,
+            10,
+            8
+          ],
+          "sites_by_turn": [
+            [
+              1,
+              2,
+              3
+            ],
+            [
+              0
+            ],
+            [
+              0,
+              1,
+              2,
+              3
+            ],
+            [
+              1,
+              2,
+              3
+            ]
+          ],
+          "preserves_all": 0,
+          "held_out": [
+            6,
+            4,
+            3
+          ],
+          "tied_plans": 1,
+          "min_two_loss": 3,
+          "max_two_loss": 3
+        },
+        {
+          "readings": 12,
+          "covered": [
+            15,
+            13,
+            8
+          ],
+          "sites_by_turn": [
+            [
+              0,
+              1,
+              2,
+              3
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              0,
+              1,
+              2,
+              3
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "preserves_all": 0,
+          "held_out": [
+            7,
+            3,
+            3
+          ],
+          "tied_plans": 4,
+          "min_two_loss": 3,
+          "max_two_loss": 3
+        },
+        {
+          "readings": 13,
+          "covered": [
+            15,
+            13,
+            9
+          ],
+          "sites_by_turn": [
+            [
+              0,
+              1,
+              2,
+              3
+            ],
+            [
+              0,
+              2,
+              3
+            ],
+            [
+              0,
+              1,
+              2,
+              3
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "preserves_all": 0,
+          "held_out": [
+            7,
+            3,
+            3
+          ],
+          "tied_plans": 2,
+          "min_two_loss": 3,
+          "max_two_loss": 3
+        },
+        {
+          "readings": 14,
+          "covered": [
+            15,
+            12,
+            10
+          ],
+          "sites_by_turn": [
+            [
+              0,
+              1,
+              2,
+              3
+            ],
+            [
+              0,
+              2,
+              3
+            ],
+            [
+              0,
+              1,
+              2,
+              3
+            ],
+            [
+              1,
+              2,
+              3
+            ]
+          ],
+          "preserves_all": 0,
+          "held_out": [
+            7,
+            4,
+            3
+          ],
+          "tied_plans": 1,
+          "min_two_loss": 3,
+          "max_two_loss": 3
+        },
+        {
+          "readings": 15,
+          "covered": [
+            16,
+            14,
+            10
+          ],
+          "sites_by_turn": [
+            [
+              0,
+              1,
+              2,
+              3
+            ],
+            [
+              0,
+              2,
+              3
+            ],
+            [
+              0,
+              1,
+              2,
+              3
+            ],
+            [
+              0,
+              1,
+              2,
+              3
+            ]
+          ],
+          "preserves_all": 1,
+          "held_out": [
+            7,
+            4,
+            3
+          ],
+          "tied_plans": 1,
+          "min_two_loss": 3,
+          "max_two_loss": 3
+        },
+        {
+          "readings": 16,
+          "covered": [
+            16,
+            14,
+            10
+          ],
+          "sites_by_turn": [
+            [
+              0,
+              1,
+              2,
+              3
+            ],
+            [
+              0,
+              1,
+              2,
+              3
+            ],
+            [
+              0,
+              1,
+              2,
+              3
+            ],
+            [
+              0,
+              1,
+              2,
+              3
+            ]
+          ],
+          "preserves_all": 1,
+          "held_out": [
+            7,
+            5,
+            3
+          ],
+          "tied_plans": 1,
+          "min_two_loss": 3,
+          "max_two_loss": 3
+        }
+      ]
+    },
+    {
+      "held_out_tray": 3,
+      "plans": [
+        {
+          "readings": 0,
+          "covered": [
+            0,
+            0,
+            0
+          ],
+          "sites_by_turn": [
+            [],
+            [],
+            [],
+            []
+          ],
+          "preserves_all": 0,
+          "held_out": [
+            0,
+            0,
+            0
+          ],
+          "tied_plans": 1,
+          "min_two_loss": 0,
+          "max_two_loss": 0
+        },
+        {
+          "readings": 1,
+          "covered": [
+            5,
+            0,
+            0
+          ],
+          "sites_by_turn": [
+            [
+              3
+            ],
+            [],
+            [],
+            []
+          ],
+          "preserves_all": 0,
+          "held_out": [
+            2,
+            0,
+            0
+          ],
+          "tied_plans": 2,
+          "min_two_loss": 0,
+          "max_two_loss": 0
+        },
+        {
+          "readings": 2,
+          "covered": [
+            5,
+            4,
+            0
+          ],
+          "sites_by_turn": [
+            [
+              1,
+              3
+            ],
+            [],
+            [],
+            []
+          ],
+          "preserves_all": 0,
+          "held_out": [
+            2,
+            2,
+            0
+          ],
+          "tied_plans": 1,
+          "min_two_loss": 0,
+          "max_two_loss": 0
+        },
+        {
+          "readings": 3,
+          "covered": [
+            6,
+            4,
+            3
+          ],
+          "sites_by_turn": [
+            [
+              1,
+              2,
+              3
+            ],
+            [],
+            [],
+            []
+          ],
+          "preserves_all": 0,
+          "held_out": [
+            4,
+            2,
+            0
+          ],
+          "tied_plans": 1,
+          "min_two_loss": 0,
+          "max_two_loss": 0
+        },
+        {
+          "readings": 4,
+          "covered": [
+            8,
+            4,
+            4
+          ],
+          "sites_by_turn": [
+            [
+              1,
+              2,
+              3
+            ],
+            [],
+            [
+              0
+            ],
+            []
+          ],
+          "preserves_all": 0,
+          "held_out": [
+            5,
+            2,
+            0
+          ],
+          "tied_plans": 1,
+          "min_two_loss": 0,
+          "max_two_loss": 0
+        },
+        {
+          "readings": 5,
+          "covered": [
+            7,
+            6,
+            4
+          ],
+          "sites_by_turn": [
+            [
+              1,
+              2,
+              3
+            ],
+            [
+              1,
+              3
+            ],
+            [],
+            []
+          ],
+          "preserves_all": 0,
+          "held_out": [
+            6,
+            2,
+            0
+          ],
+          "tied_plans": 1,
+          "min_two_loss": 0,
+          "max_two_loss": 0
+        },
+        {
+          "readings": 6,
+          "covered": [
+            11,
+            6,
+            5
+          ],
+          "sites_by_turn": [
+            [
+              1,
+              2,
+              3
+            ],
+            [],
+            [
+              0,
+              1,
+              3
+            ],
+            []
+          ],
+          "preserves_all": 0,
+          "held_out": [
+            5,
+            2,
+            0
+          ],
+          "tied_plans": 1,
+          "min_two_loss": 0,
+          "max_two_loss": 0
+        },
+        {
+          "readings": 7,
+          "covered": [
+            12,
+            8,
+            6
+          ],
+          "sites_by_turn": [
+            [
+              1,
+              2,
+              3
+            ],
+            [],
+            [
+              0,
+              1,
+              2,
+              3
+            ],
+            []
+          ],
+          "preserves_all": 0,
+          "held_out": [
+            6,
+            2,
+            0
+          ],
+          "tied_plans": 1,
+          "min_two_loss": 0,
+          "max_two_loss": 0
+        },
+        {
+          "readings": 8,
+          "covered": [
+            13,
+            8,
+            7
+          ],
+          "sites_by_turn": [
+            [
+              1,
+              2,
+              3
+            ],
+            [
+              1
+            ],
+            [
+              0,
+              1,
+              2,
+              3
+            ],
+            []
+          ],
+          "preserves_all": 0,
+          "held_out": [
+            6,
+            2,
+            0
+          ],
+          "tied_plans": 2,
+          "min_two_loss": 0,
+          "max_two_loss": 0
+        },
+        {
+          "readings": 9,
+          "covered": [
+            14,
+            9,
+            7
+          ],
+          "sites_by_turn": [
+            [
+              1,
+              2,
+              3
+            ],
+            [
+              1
+            ],
+            [
+              0,
+              1,
+              2,
+              3
+            ],
+            [
+              0
+            ]
+          ],
+          "preserves_all": 0,
+          "held_out": [
+            6,
+            5,
+            0
+          ],
+          "tied_plans": 4,
+          "min_two_loss": 0,
+          "max_two_loss": 0
+        },
+        {
+          "readings": 10,
+          "covered": [
+            14,
+            9,
+            8
+          ],
+          "sites_by_turn": [
+            [
+              1,
+              2,
+              3
+            ],
+            [
+              1
+            ],
+            [
+              0,
+              1,
+              2,
+              3
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "preserves_all": 0,
+          "held_out": [
+            7,
+            5,
+            1
+          ],
+          "tied_plans": 4,
+          "min_two_loss": 1,
+          "max_two_loss": 1
+        },
+        {
+          "readings": 11,
+          "covered": [
+            15,
+            10,
+            8
+          ],
+          "sites_by_turn": [
+            [
+              1,
+              2,
+              3
+            ],
+            [
+              1
+            ],
+            [
+              0,
+              1,
+              2,
+              3
+            ],
+            [
+              0,
+              1,
+              2
+            ]
+          ],
+          "preserves_all": 0,
+          "held_out": [
+            7,
+            6,
+            1
+          ],
+          "tied_plans": 4,
+          "min_two_loss": 1,
+          "max_two_loss": 1
+        },
+        {
+          "readings": 12,
+          "covered": [
+            15,
+            11,
+            8
+          ],
+          "sites_by_turn": [
+            [
+              1,
+              2,
+              3
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              0,
+              1,
+              2,
+              3
+            ],
+            [
+              0,
+              1,
+              2
+            ]
+          ],
+          "preserves_all": 2,
+          "held_out": [
+            8,
+            7,
+            1
+          ],
+          "tied_plans": 2,
+          "min_two_loss": 1,
+          "max_two_loss": 1
+        },
+        {
+          "readings": 13,
+          "covered": [
+            15,
+            11,
+            8
+          ],
+          "sites_by_turn": [
+            [
+              0,
+              1,
+              2,
+              3
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              0,
+              1,
+              2,
+              3
+            ],
+            [
+              0,
+              1,
+              2
+            ]
+          ],
+          "preserves_all": 7,
+          "held_out": [
+            8,
+            8,
+            1
+          ],
+          "tied_plans": 7,
+          "min_two_loss": 1,
+          "max_two_loss": 2
+        },
+        {
+          "readings": 14,
+          "covered": [
+            15,
+            11,
+            8
+          ],
+          "sites_by_turn": [
+            [
+              0,
+              1,
+              2,
+              3
+            ],
+            [
+              0,
+              1,
+              3
+            ],
+            [
+              0,
+              1,
+              2,
+              3
+            ],
+            [
+              0,
+              1,
+              2
+            ]
+          ],
+          "preserves_all": 9,
+          "held_out": [
+            8,
+            8,
+            2
+          ],
+          "tied_plans": 9,
+          "min_two_loss": 2,
+          "max_two_loss": 3
+        },
+        {
+          "readings": 15,
+          "covered": [
+            15,
+            11,
+            8
+          ],
+          "sites_by_turn": [
+            [
+              0,
+              1,
+              2,
+              3
+            ],
+            [
+              0,
+              1,
+              2,
+              3
+            ],
+            [
+              0,
+              1,
+              2,
+              3
+            ],
+            [
+              0,
+              1,
+              2
+            ]
+          ],
+          "preserves_all": 5,
+          "held_out": [
+            8,
+            8,
+            4
+          ],
+          "tied_plans": 5,
+          "min_two_loss": 3,
+          "max_two_loss": 4
+        },
+        {
+          "readings": 16,
+          "covered": [
+            15,
+            11,
+            8
+          ],
+          "sites_by_turn": [
+            [
+              0,
+              1,
+              2,
+              3
+            ],
+            [
+              0,
+              1,
+              2,
+              3
+            ],
+            [
+              0,
+              1,
+              2,
+              3
+            ],
+            [
+              0,
+              1,
+              2,
+              3
+            ]
+          ],
+          "preserves_all": 1,
+          "held_out": [
+            8,
+            8,
+            5
+          ],
+          "tied_plans": 1,
+          "min_two_loss": 5,
+          "max_two_loss": 5
+        }
+      ]
+    }
+  ]
+}

@@ -4883,6 +4883,34 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Testing site selection on excluded trays
+
+We repeated the subset search four times. Each fit used 27 bushings
+on three trays. We scored the chosen sites on the nine bushings of
+the remaining tray. As before, the search prioritizes two lost returns,
+then one, then zero. Equal scores select the lowest integer mask.
+The excluded tray never breaks a tie.
+
+| Readings | Two losses, fit on all 36 | Excluded trays, no loss | One loss | Two losses |
+| ---: | ---: | ---: | ---: | ---: |
+| 12 | 11 | 22 | 13 | 6 |
+| 14 | 13 | 23 | 15 | 8 |
+| 15 | 13 | 23 | 17 | 10 |
+| 16 | 13 | 23 | 19 | 13 |
+
+For 14 readings, trays 0 through 3 contributed 1, 2, 3 and 2
+two-loss detections. Even choosing the most favorable tied plan after
+seeing the excluded tray would only raise the total to nine. Retain
+all 16 readings for the common comparison. The 14-reading result on
+the full set describes the calibration meshes.
+
+Run `python -m scripts.check_bushing_transfer --holdout` for the
+[four fits and tie ranges](workcell-web-400-holdout.json). Halving
+the integration step to 2.5 µm reproduced the plans and counts.
+This checks subset selection within a single export. The original
+candidate sites and height gate were already developed on that export,
+so the test does not establish performance on new scenes.
+
 ### Reducing the number of inspection sites
 
 We evaluated all 65,536 subsets of the four readings at each of four

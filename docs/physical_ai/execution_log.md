@@ -12800,3 +12800,32 @@ preserved the two-loss count with 14 readings. A revised export is
 needed to test transfer. The guide and report queue were checked.
 All 13 issues remained New with no reply. No upload or report.
 Balance 43 credits.
+
+### Grip preload during the closed cycle
+
+2026-12-15. We [screened two jaw orientations](../../core/assembly/README.md#size-parallel-jaw-preload-for-the-workpiece-transfer)
+for the 16 s cycle with pickup at 3 s and release at 11 s. We used
+the 20.61 kg workpiece, 370 mm lead and fixed center from the prior
+transfer. The 161 loaded samples include the holds at both ends.
+We assumed equal tangential load sharing and 300 N mean preload per jaw.
+
+| Friction coefficient | Required preload, tool Y | Required preload, tool Z |
+| ---: | ---: | ---: |
+| 0.3 | 318.29 N | 351.39 N |
+| 0.4 | 255.58 N | 271.91 N |
+| 0.6 | 192.87 N | 196.64 N |
+
+At 0.4 the Y orientation reached its largest demand at 10 s and Z at
+5.35 s. Both exceeded the available preload at 0.3. These coefficients
+are illustrative. Contact moments, grasp geometry, pad compliance,
+actuator limits and pickup impacts remain unverified. The comparison
+screens translational force balance only.
+
+Run `python -m scripts.check_transfer_holding --grasp` for the
+[force components and limiting samples](offset-grip-transfer-grasp.json).
+
+WEB job 400 [tray holdout](pai-2-compression.md#testing-site-selection-on-excluded-trays)
+reduced the 14-reading two-loss count from 13 to eight. Retain the
+16-reading control for a revised export. The guide and report list
+were reviewed. All 13 reports remained New without replies. No new
+job or report. Balance 43 credits.

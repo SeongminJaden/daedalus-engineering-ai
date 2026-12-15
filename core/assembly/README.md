@@ -9316,3 +9316,37 @@ sides of each transfer enter the peak checks and each hold contributes
 at its own load state. The model assumes the workpiece is supported
 externally before pickup and after release. Grasp transients require a
 separate contact model.
+
+#### Size parallel-jaw preload for the workpiece transfer
+
+Add `parallel_jaw_grasp` to the timed pickup schedule. Specify the closing
+axis in tool coordinates, a coefficient of static friction at each contact
+and, optionally, the available mean normal preload per jaw. The values
+below are illustrative design inputs.
+
+```sh
+jq '.static_holding_path.parallel_jaw_grasp={jaw_normal_tool:[0,1,0],
+  friction_coefficient:0.4,preload_per_jaw_n:300}' \
+  /tmp/daedalus-elbow-pickup.json > /tmp/daedalus-jaw.json
+d=docs/physical_ai
+.venv/bin/python -m projects.manipulator.drive_mount_gravity \
+  "$d/offset-grip-flex-bom.csv" "$d/offset-grip-flex-masses.json" \
+  "$d/offset-grip-mount-poses.json" --static-loads /tmp/daedalus-jaw.json \
+  | jq '.static_holding.static_holding_path.parallel_jaw_grasp'
+```
+
+The gripper supplies the resultant force `m(a − g)` at the workpiece
+center. Let `D` be its signed projection onto the jaw normal and `T`
+the magnitude of its tangential component. Equal tangential sharing assigns
+`T/2` to each jaw. At mean preload `P` the opposing compressive reactions
+are `P + D/2` and `P − D/2`. The smaller reaction controls Coulomb slip,
+giving a required mean preload of `|D|/2 + T/(2 μ)` per jaw.
+
+Across five loaded samples, peak demand is **106.909374 N per jaw** at
+4.0 s. The signed normal component is +203.143746 N and the tangential
+component is 4.270001 N. With 300 N mean preload the two modeled normal
+forces are 401.571873 N and 198.428127 N. Both the loaded pickup hold and
+loaded release hold enter the check. An empty schedule has no grasp verdict.
+This force balance assumes two opposing parallel contacts, equal friction
+and equal tangential sharing. It excludes contact moments, workpiece rotation
+resistance, finger compliance, actuator force limits and handoff transients.
