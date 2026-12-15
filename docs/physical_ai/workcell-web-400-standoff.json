@@ -1,0 +1,75 @@
+{
+  "clearance_sha256": "dc431f937b73b1b29f21205cfd7b5db2fa9014d86a09f23396cfc33a0f9e574e",
+  "spot_control_sha256": "7d8cd463731f2d7ccfc451f9afe947e39ad2958d6ede85adaabe66fa87300bbb",
+  "step_um": 5,
+  "vertical_error_um": 50,
+  "reserve_um": 100,
+  "common_lift_um": 483,
+  "nominal_standoff_um": 733.0,
+  "results": {
+    "workcell.glb": {
+      "lift_um": 0,
+      "limiting_target": "bushing-0-2",
+      "route": "concurrent16",
+      "guaranteed_gap_um": 199.9995225,
+      "previous_gap_um": null,
+      "highest": {
+        "name": "bushing-0-2",
+        "angle_deg": 0,
+        "site": 0,
+        "shift_um": [
+          -50,
+          -50
+        ],
+        "height_um": 0.00047683712534052347
+      },
+      "lowest": {
+        "name": "bushing-0-2",
+        "angle_deg": 0,
+        "site": 0,
+        "shift_um": [
+          -50,
+          -50
+        ],
+        "height_um": 0.00047683712534052347
+      },
+      "common_lift_gap_um": 682.9995225,
+      "range_um": [
+        657,
+        808
+      ]
+    },
+    "decoded.glb": {
+      "lift_um": 483,
+      "limiting_target": "bushing-3-4",
+      "route": "concurrent16",
+      "guaranteed_gap_um": 100.12570149999999,
+      "previous_gap_um": 99.12570149999999,
+      "highest": {
+        "name": "bushing-3-4",
+        "angle_deg": 270,
+        "site": 2,
+        "shift_um": [
+          50,
+          -50
+        ],
+        "height_um": 480.9722610519524
+      },
+      "lowest": {
+        "name": "bushing-1-4",
+        "angle_deg": 0,
+        "site": 3,
+        "shift_um": [
+          50,
+          50
+        ],
+        "height_um": -490.61671391370504
+      },
+      "common_lift_gap_um": 100.12570149999999,
+      "range_um": [
+        177,
+        1299
+      ]
+    }
+  }
+}

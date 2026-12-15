@@ -1,0 +1,294 @@
+{
+  "stock_inputs": {
+    "outer_diameter_m": 0.018012,
+    "inner_diameter_m": 0.011699999999999999,
+    "length_m": 0.2,
+    "density_kg_m3": 7850,
+    "outer_diameter_limits_m": [
+      0.017992,
+      0.018032
+    ],
+    "inner_diameter_limits_m": [
+      0.0116,
+      0.0118
+    ],
+    "static_bending": {
+      "center_load_n": 100,
+      "young_modulus_pa": 200000000000.0,
+      "max_stress_pa": 15000000.0,
+      "max_deflection_m": 2e-05,
+      "supports": {
+        "left_stiffness_n_m": 1000000000.0,
+        "right_stiffness_n_m": 840000000.0,
+        "right_stiffness_shortfall_fraction": 0.05,
+        "left_max_reaction_n": 60,
+        "right_max_reaction_n": 60
+      },
+      "deflection_reserve_m": 6e-08
+    },
+    "static_torsion": {
+      "torque_nm": 0.4,
+      "shear_modulus_pa": 80000000000.0,
+      "max_shear_stress_pa": 10000000.0,
+      "max_twist_rad": 0.00014
+    }
+  },
+  "archived_reference_torque_nm": 0.4,
+  "screw_inputs": {
+    "lead_per_jaw_m_per_rev": 0.002,
+    "motor_to_screw_ratio": 4,
+    "closing_efficiency": 0.5,
+    "motor_torque_limit_nm": 0.11
+  },
+  "tracking_tolerance_n": 10.0,
+  "commands": [
+    {
+      "command_n": 285,
+      "tracking_endpoints": [
+        {
+          "actual_preload_n": 275.0,
+          "motor_torque_nm": 0.08753521870054244,
+          "shaft_torque_nm": 0.35014087480216977,
+          "motor_passes": true,
+          "structure_passes": true,
+          "corners": [
+            {
+              "corner": "outer_minimum__inner_minimum",
+              "shear_pa": 370133.0760673278,
+              "twist_rad": 0.00010286045911164067,
+              "twist_margin_rad": 3.7139540888359314e-05,
+              "combined_stress_pa": 10590397.89889187,
+              "stress_margin_pa": 4409602.10110813,
+              "deflection_margin_m": 2.9908572080055577e-07,
+              "passes": true
+            },
+            {
+              "corner": "outer_minimum__inner_maximum",
+              "shear_pa": 375686.62447489344,
+              "twist_rad": 0.00010440379737519271,
+              "twist_margin_rad": 3.559620262480727e-05,
+              "combined_stress_pa": 10749298.281456381,
+              "stress_margin_pa": 4250701.718543619,
+              "deflection_margin_m": 5.234807609852269e-09,
+              "passes": true
+            },
+            {
+              "corner": "outer_maximum__inner_minimum",
+              "shear_pa": 366997.4212030356,
+              "twist_rad": 0.00010176281643828629,
+              "twist_margin_rad": 3.82371835617137e-05,
+              "combined_stress_pa": 10500679.268394742,
+              "stress_margin_pa": 4499320.731605258,
+              "deflection_margin_m": 5.08076393419787e-07,
+              "passes": true
+            },
+            {
+              "corner": "outer_maximum__inner_maximum",
+              "shear_pa": 372444.2886578667,
+              "twist_rad": 0.0001032731501380509,
+              "twist_margin_rad": 3.6726849861949085e-05,
+              "combined_stress_pa": 10656527.252212035,
+              "stress_margin_pa": 4343472.747787965,
+              "deflection_margin_m": 2.2050953447936491e-07,
+              "passes": true
+            }
+          ]
+        },
+        {
+          "actual_preload_n": 295.0,
+          "motor_torque_nm": 0.09390141642421826,
+          "shaft_torque_nm": 0.37560566569687304,
+          "motor_passes": true,
+          "structure_passes": true,
+          "corners": [
+            {
+              "corner": "outer_minimum__inner_minimum",
+              "shear_pa": 397051.84523586073,
+              "twist_rad": 0.00011034121977430545,
+              "twist_margin_rad": 2.9658780225694534e-05,
+              "combined_stress_pa": 10593322.551412836,
+              "stress_margin_pa": 4406677.448587164,
+              "deflection_margin_m": 2.9908572080055577e-07,
+              "passes": true
+            },
+            {
+              "corner": "outer_minimum__inner_maximum",
+              "shear_pa": 403009.28807306755,
+              "twist_rad": 0.00011199680082066128,
+              "twist_margin_rad": 2.8003199179338705e-05,
+              "combined_stress_pa": 10752266.816030588,
+              "stress_margin_pa": 4247733.183969412,
+              "deflection_margin_m": 5.234807609852269e-09,
+              "passes": true
+            },
+            {
+              "corner": "outer_maximum__inner_minimum",
+              "shear_pa": 393688.1427450746,
+              "twist_rad": 0.00010916374854288893,
+              "twist_margin_rad": 3.0836251457111055e-05,
+              "combined_stress_pa": 10503579.144148927,
+              "stress_margin_pa": 4496420.855851073,
+              "deflection_margin_m": 5.08076393419787e-07,
+              "passes": true
+            },
+            {
+              "corner": "outer_maximum__inner_maximum",
+              "shear_pa": 399531.1460148025,
+              "twist_rad": 0.00011078392469354552,
+              "twist_margin_rad": 2.9216075306454472e-05,
+              "combined_stress_pa": 10659470.167066649,
+              "stress_margin_pa": 4340529.832933351,
+              "deflection_margin_m": 2.2050953447936491e-07,
+              "passes": true
+            }
+          ]
+        }
+      ],
+      "passes": true
+    },
+    {
+      "command_n": 300,
+      "tracking_endpoints": [
+        {
+          "actual_preload_n": 290.0,
+          "motor_torque_nm": 0.0923098669932993,
+          "shaft_torque_nm": 0.3692394679731972,
+          "motor_passes": true,
+          "structure_passes": true,
+          "corners": [
+            {
+              "corner": "outer_minimum__inner_minimum",
+              "shear_pa": 390322.15294372744,
+              "twist_rad": 0.00010847102960863924,
+              "twist_margin_rad": 3.152897039136074e-05,
+              "combined_stress_pa": 10592572.224162176,
+              "stress_margin_pa": 4407427.775837824,
+              "deflection_margin_m": 2.9908572080055577e-07,
+              "passes": true
+            },
+            {
+              "corner": "outer_minimum__inner_maximum",
+              "shear_pa": 396178.622173524,
+              "twist_rad": 0.00011009854995929413,
+              "twist_margin_rad": 2.990145004070586e-05,
+              "combined_stress_pa": 10751505.23072444,
+              "stress_margin_pa": 4248494.769275559,
+              "deflection_margin_m": 5.234807609852269e-09,
+              "passes": true
+            },
+            {
+              "corner": "outer_maximum__inner_minimum",
+              "shear_pa": 387015.46235956484,
+              "twist_rad": 0.00010731351551673826,
+              "twist_margin_rad": 3.268648448326173e-05,
+              "combined_stress_pa": 10502835.173442563,
+              "stress_margin_pa": 4497164.826557437,
+              "deflection_margin_m": 5.08076393419787e-07,
+              "passes": true
+            },
+            {
+              "corner": "outer_maximum__inner_maximum",
+              "shear_pa": 392759.4316755685,
+              "twist_rad": 0.00010890623105467185,
+              "twist_margin_rad": 3.1093768945328135e-05,
+              "combined_stress_pa": 10658715.154566545,
+              "stress_margin_pa": 4341284.845433455,
+              "deflection_margin_m": 2.2050953447936491e-07,
+              "passes": true
+            }
+          ]
+        },
+        {
+          "actual_preload_n": 310.0,
+          "motor_torque_nm": 0.09867606471697511,
+          "shaft_torque_nm": 0.39470425886790045,
+          "motor_passes": true,
+          "structure_passes": true,
+          "corners": [
+            {
+              "corner": "outer_minimum__inner_minimum",
+              "shear_pa": 417240.9221122604,
+              "twist_rad": 0.00011595179027130403,
+              "twist_margin_rad": 2.404820972869596e-05,
+              "combined_stress_pa": 10595650.151647676,
+              "stress_margin_pa": 4404349.848352324,
+              "deflection_margin_m": 2.9908572080055577e-07,
+              "passes": true
+            },
+            {
+              "corner": "outer_minimum__inner_maximum",
+              "shear_pa": 423501.28577169805,
+              "twist_rad": 0.0001176915534047627,
+              "twist_margin_rad": 2.2308446595237297e-05,
+              "combined_stress_pa": 10754629.340030456,
+              "stress_margin_pa": 4245370.659969544,
+              "deflection_margin_m": 5.234807609852269e-09,
+              "passes": true
+            },
+            {
+              "corner": "outer_maximum__inner_minimum",
+              "shear_pa": 413706.1839016038,
+              "twist_rad": 0.0001147144476213409,
+              "twist_margin_rad": 2.5285552378659085e-05,
+              "combined_stress_pa": 10505887.025662392,
+              "stress_margin_pa": 4494112.974337608,
+              "deflection_margin_m": 5.08076393419787e-07,
+              "passes": true
+            },
+            {
+              "corner": "outer_maximum__inner_maximum",
+              "shear_pa": 419846.2890325043,
+              "twist_rad": 0.00011641700561016646,
+              "twist_margin_rad": 2.3582994389833522e-05,
+              "combined_stress_pa": 10661812.301476672,
+              "stress_margin_pa": 4338187.698523328,
+              "deflection_margin_m": 2.2050953447936491e-07,
+              "passes": true
+            }
+          ]
+        }
+      ],
+      "passes": true
+    }
+  ],
+  "cases": [
+    {
+      "nominal_rate_n_s": 1008,
+      "period_us": 545,
+      "timing_commands_n": [
+        285
+      ],
+      "combined_commands_n": [
+        285
+      ]
+    },
+    {
+      "nominal_rate_n_s": 1008,
+      "period_us": 546,
+      "timing_commands_n": [],
+      "combined_commands_n": []
+    },
+    {
+      "nominal_rate_n_s": 1012,
+      "period_us": 1000,
+      "timing_commands_n": [
+        285
+      ],
+      "combined_commands_n": [
+        285
+      ]
+    },
+    {
+      "nominal_rate_n_s": 1070,
+      "period_us": 1000,
+      "timing_commands_n": [
+        285,
+        300
+      ],
+      "combined_commands_n": [
+        285,
+        300
+      ]
+    }
+  ]
+}

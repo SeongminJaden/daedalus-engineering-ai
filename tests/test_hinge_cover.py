@@ -1091,3 +1091,25 @@ def test_swept_clearance_finds_interior_and_edge_peaks():
         assert all(r["gap_um"][route]>249.99 for r in source)
         assert all(r["gap_um"][route]<0 for r in export)
         assert [r["name"] for r in export if r["stops_only_gap_um"][route]>0]==["bushing-1-5","bushing-3-8"]
+
+
+def test_common_head_lift_and_spot_range():
+    import hashlib
+    import json
+    from scripts.check_field_standoff import lift_budget
+
+    data = REFERENCE.parent
+    raw = (data/"workcell-web-400-field-clearance.json").read_bytes()
+    report = json.loads((data/"workcell-web-400-standoff.json").read_text())
+    assert report["clearance_sha256"]==hashlib.sha256(raw).hexdigest()
+    for name,rows in json.loads(raw)["results"].items():
+        result = report["results"][name]
+        assert lift_budget(rows,100,50)["lift_um"]==result["lift_um"]
+        gaps = [g for r in rows for g in r["gap_um"].values()]
+        assert min(gaps)+report["common_lift_um"]-50>=100
+        if name=="decoded.glb":
+            assert min(gaps)+report["common_lift_um"]-51<100
+            assert result["range_um"]==[177,1299]
+        low,high = result["range_um"]
+        assert low<=733-result["highest"]["height_um"]-75<low+1
+        assert high-1<733-result["lowest"]["height_um"]+75<=high

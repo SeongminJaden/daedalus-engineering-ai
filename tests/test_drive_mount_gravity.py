@@ -2927,3 +2927,31 @@ def test_transfer_command_window_mechanical_and_sampling_intersection():
             assert len(row["corners"]) == 4
             for corner in row["corners"]:
                 assert corner["passes"] == (Fraction(corner["ready_s"])+gap <= Fraction("1.3539"))
+
+
+def test_transfer_command_structure_tracks_closing_torque_and_fixed_bending():
+    import json
+    import math
+    from pathlib import Path
+    from scripts.check_transfer_holding import command_structure_study
+
+    data = Path(__file__).resolve().parents[1]/"docs/physical_ai"
+    out = command_structure_study(data)
+    assert out == json.loads((data/"offset-grip-transfer-command-structure.json").read_text())
+    assert out["archived_reference_torque_nm"] == .4
+    diameter,bore = .017992,.0118
+    polar = math.pi*(diameter**4-bore**4)/32
+    stress = (100*.2/4)*(diameter/2)/(polar/2)
+    margins = []
+    for cmd in out["commands"]:
+        for endpoint in cmd["tracking_endpoints"]:
+            torque = 2*endpoint["actual_preload_n"]*.002/(2*math.pi*.5)
+            assert endpoint["shaft_torque_nm"] == pytest.approx(torque)
+            assert endpoint["motor_torque_nm"] == pytest.approx(torque/4)
+            peak = max(endpoint["corners"],key=lambda c:c["combined_stress_pa"])
+            assert peak["twist_rad"] == pytest.approx(.2*torque/(80e9*polar))
+            shear = torque*(diameter/2)/polar
+            assert peak["combined_stress_pa"] == pytest.approx(math.hypot(stress,math.sqrt(3)*shear))
+            margins.append(peak["deflection_margin_m"])
+    assert max(margins) == min(margins) and min(margins)>0
+    assert [c["combined_commands_n"] for c in out["cases"]] == [[285],[],[285],[285,300]]

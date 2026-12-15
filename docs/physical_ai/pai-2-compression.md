@@ -4883,6 +4883,39 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Head lift and ranging requirements
+
+We retained the [8 mm swept housing](#clearance-between-inspection-stops)
+and required a 100 µm vertical gap under ±50 µm mounting error.
+The source required no change. On the export the limiting bushing,
+bushing-3-4, had 332.874 µm of intrusion. A common lift of **483 µm**
+leaves at least 100.125 µm across the four routes. At 482 µm the
+minimum drops to 99.126 µm. These illustrative margins apply to
+nominal lateral paths only.
+
+At the new underside height of 787.733 mm we calculated the range
+from that plane to each mean spot height. The replay covers all
+eight candidate sites, five directions, 441 registration shifts
+and 13 target bushings per mesh, including sites later excluded by
+field clipping. Bounds include ±50 µm mounting error and ±25 µm
+depth error, rounded outward to whole micrometres.
+
+| Mesh | Nearest reported distance | Farthest reported distance |
+| --- | ---: | ---: |
+| Source | 657 µm | 808 µm |
+| Job 400 export | 177 µm | 1299 µm |
+
+The nearest export reading came from bushing-3-4 at 270° and the
+farthest from bushing-1-4 at 0°. The 2.5 µm integration replay changed
+the lowest mean by less than 0.026 µm and preserved both rounded
+intervals. These intervals specify a ranging requirement relative
+to the housing. Lens offset, focus and field coverage at the raised
+height require a calibrated sensor model.
+
+Run `python -m scripts.check_field_standoff` on the archived mesh
+pair for [clearance and spot witnesses](workcell-web-400-standoff.json).
+Use `--step 2.5` for the refined integration.
+
 ### Clearance between inspection stops
 
 We checked the four [90°/s routes](#overlapping-field-motion-and-sensor-roll)

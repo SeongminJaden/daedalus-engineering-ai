@@ -13767,3 +13767,24 @@ This is offline evidence for an existing mesh discrepancy. The public
 guide was checked on 2026-12-15. Sign-in still blocks verification
 of the last confirmed 13 pending reports and 43 credits. No upload
 or new report. Check replies before any service retest.
+
+### Shaft stress at the command tracking limits
+
+With ±10 N tracking error, 285 and 300 N commands produce peak shaft
+torques of 0.375606 and 0.394704 N·m in the closing model. Both pass
+the static checks at all four diameter corners under a fixed 100 N
+transverse load. At 300 N, peak combined stress reaches 10.755 MPa
+and twist reaches 117.692 µrad. Thread roots and transient loads
+remain outside this smooth-shaft model.
+
+Run `python -m scripts.check_transfer_holding --command-structure`
+for the [joint structural and timing verdicts](offset-grip-transfer-command-structure.json).
+At a 1 ms period with ±50 µs jitter and one skipped update, 1012 N/s
+admits 285 N only. At 1070 N/s both commands qualify.
+
+WEB job 400 [lift and range](pai-2-compression.md#head-lift-and-ranging-requirements)
+used archived geometry. Next test lateral placement error before
+accepting a lift allowance. The public guide was checked on 2026-12-15.
+Sign-in still blocks verification of the last confirmed 13 pending
+reports and 43 credits. No upload or new report. Review organizer
+replies before service retests.

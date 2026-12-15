@@ -392,6 +392,51 @@ def command_window_study(data):
                 cases=cases)
 
 
+def command_structure_study(data):
+    """Apply closing torque at preload tracking endpoints to the selected stock."""
+    from projects.manipulator.drive_mount_gravity import _parallel_jaw_inputs, _shaft_mass_properties
+
+    window = command_window_study(data)
+    design = redesign_study(data)
+    raw = json.loads((data/"offset-grip-transfer-shaft.json").read_text())[0]["inputs"]
+    drive = {k:v for k,v in raw["opposed_screw_drive"].items() if k!="free_approach"}
+    stock = dict(design["baseline_inputs"])
+    nominal_um = design["selected"]["nominal_od_um"]
+    tolerance_um = design["grid"]["od_tolerance_um"]
+    stock.update(outer_diameter_m=nominal_um/1e6,
+                 outer_diameter_limits_m=[(nominal_um+d)/1e6 for d in (-tolerance_um,tolerance_um)])
+    commands = []
+    error = window["tracking_tolerance_n"]
+    for command in window["allowed_mechanical_commands_n"]:
+        loads = []
+        for actual in (command-error,command+error):
+            inputs = dict(raw,opposed_screw_drive=drive,preload_per_jaw_n=actual)
+            closing = _parallel_jaw_inputs(inputs)[-1][1]
+            motor_nm = closing["required_motor_closing_torque_nm"]
+            shaft_nm = motor_nm*drive["motor_to_screw_ratio"]
+            torsion = dict(stock["static_torsion"],torque_nm=shaft_nm)
+            result = _shaft_mass_properties(dict(stock,static_torsion=torsion))["diameter_tolerance"]
+            corners = []
+            for name,point in result["corners"].items():
+                bend = point["static_bending"]
+                twist = point["static_torsion"]
+                support = bend["support_stiffness_tolerance"]
+                corners.append(dict(corner=name,shear_pa=twist["peak_shear_stress_pa"],twist_rad=twist["signed_twist_rad"],
+                                    twist_margin_rad=twist["twist_margin_rad"],combined_stress_pa=bend["governing_stress_pa"],
+                                    stress_margin_pa=bend["stress_margin_pa"],deflection_margin_m=support["deflection_margin_m"],
+                                    passes=point["structural_passes"]))
+            loads.append(dict(actual_preload_n=actual,motor_torque_nm=motor_nm,shaft_torque_nm=shaft_nm,
+                              motor_passes=closing["passes"],structure_passes=result["structural_passes"],corners=corners))
+        commands.append(dict(command_n=command,tracking_endpoints=loads,
+                             passes=all(r["structure_passes"] and r["motor_passes"] for r in loads)))
+    qualified = {c["command_n"] for c in commands if c["passes"]}
+    cases = [dict(nominal_rate_n_s=c["nominal_rate_n_s"],period_us=c["period_us"],
+                  timing_commands_n=c["feasible_commands_n"],
+                  combined_commands_n=[n for n in c["feasible_commands_n"] if n in qualified]) for c in window["cases"]]
+    return dict(stock_inputs=stock,archived_reference_torque_nm=stock["static_torsion"]["torque_nm"],
+                screw_inputs=drive,tracking_tolerance_n=error,commands=commands,cases=cases)
+
+
 def bore_limits(data,outer_um=0):
     rows = []
     for case in study(data,shaft=True,bores=(11.5,11.6,11.7,11.8,11.9),tolerance_um=100,outer_um=outer_um):
@@ -410,7 +455,11 @@ def bore_limits(data,outer_um=0):
     return rows
 
 
-def study(data, *, command_window=False, period_budget=False, jitter=False, phase=False, ticks=False, rate_grid=False, rate_cap_n_s=None, delay_budget=False, redesign_timing=False, redesign=False, reserve=False, shortfall=False, supports=False, diameters=False, outer_um=0, tolerance=False, tolerance_um=0, bores=(0,8,11,12,14), bending=False, torsion=False, placement=False, capacity=False, acceleration=False, timed=False, speed=False, rotor=False, envelopes=False, rms=False, cycle=False, release=False, pickup=False, grasp=False, contacts=False, pads=False, pressure=False, preload_range=False, tracking=False, grid=False, jaw_limit=False, screw=False, approach=False, ready=False, select=False, uncertainty=False, dynamics=False, components=False, shaft=False):
+def study(data, *, command_structure=False, command_window=False, period_budget=False, jitter=False, phase=False, ticks=False, rate_grid=False, rate_cap_n_s=None, delay_budget=False, redesign_timing=False, redesign=False, reserve=False, shortfall=False, supports=False, diameters=False, outer_um=0, tolerance=False, tolerance_um=0, bores=(0,8,11,12,14), bending=False, torsion=False, placement=False, capacity=False, acceleration=False, timed=False, speed=False, rotor=False, envelopes=False, rms=False, cycle=False, release=False, pickup=False, grasp=False, contacts=False, pads=False, pressure=False, preload_range=False, tracking=False, grid=False, jaw_limit=False, screw=False, approach=False, ready=False, select=False, uncertainty=False, dynamics=False, components=False, shaft=False):
+    if command_structure:
+        if rate_cap_n_s is not None:
+            raise ValueError("--command-structure replays its documented rate settings")
+        return command_structure_study(data)
     if command_window:
         if rate_cap_n_s is not None:
             raise ValueError("--command-window replays its documented rate settings")
@@ -763,6 +812,7 @@ if __name__=="__main__":
     import argparse
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--command-structure",action="store_true",help="Intersect transfer timing with command-specific shaft loading")
     mode.add_argument("--command-window",action="store_true",help="Intersect transfer mechanical commands with controller timing")
     mode.add_argument("--period-budget",action="store_true",help="Find the longest guaranteed controller period under a ramp cap")
     mode.add_argument("--jitter",action="store_true",help="Screen bounded sampling jitter and a skipped readiness update")
