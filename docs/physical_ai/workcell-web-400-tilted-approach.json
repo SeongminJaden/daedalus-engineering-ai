@@ -1,0 +1,128 @@
+{
+  "inputs": {
+    "handoff-correction": "1d809580e1dab97667576f3bd27e6e7cd9181d635fb3447316162670fe88b7e8",
+    "return-handoff": "b6be6e6e8e1ab1c736dcbe2db0fbc12a21addbc3c41c45ab90fb546c2c8c9409",
+    "dropout-travel": "3abaf99b77af96014b6128dd75fe6af93744a4788ec63a144e8daaba74ec35c8"
+  },
+  "target": "bushing-2-8",
+  "travel_xz_um": [
+    1000.0,
+    0.0
+  ],
+  "results": {
+    "workcell.glb": {
+      "standoff_um": 250.0,
+      "cases": [
+        {
+          "tilt_deg": 0,
+          "poses": 3,
+          "min_gap_um": 199.9995231628418,
+          "axis_deg": 0,
+          "shift_um": -50,
+          "final_gap_same_pose_um": 199.9995231628418,
+          "below_reserve": 0
+        },
+        {
+          "tilt_deg": 0.05,
+          "poses": 24,
+          "min_gap_um": 195.063061465956,
+          "axis_deg": 135,
+          "shift_um": -50,
+          "final_gap_same_pose_um": 195.063061465956,
+          "below_reserve": 0
+        },
+        {
+          "tilt_deg": 0.1,
+          "poses": 24,
+          "min_gap_um": 190.12674455896862,
+          "axis_deg": 225,
+          "shift_um": -50,
+          "final_gap_same_pose_um": 190.12674455896865,
+          "below_reserve": 0
+        },
+        {
+          "tilt_deg": 0.25,
+          "poses": 24,
+          "min_gap_um": 175.31858740016747,
+          "axis_deg": 135,
+          "shift_um": -50,
+          "final_gap_same_pose_um": 175.3185874001675,
+          "below_reserve": 0
+        },
+        {
+          "tilt_deg": 0.5,
+          "poses": 24,
+          "min_gap_um": 150.64051967491991,
+          "axis_deg": 135,
+          "shift_um": -50,
+          "final_gap_same_pose_um": 150.64051967491991,
+          "below_reserve": 0
+        }
+      ],
+      "extra_lift_um": 0,
+      "min_gap_by_extra_um": [
+        150.64051967491991
+      ]
+    },
+    "decoded.glb": {
+      "standoff_um": 422.0,
+      "cases": [
+        {
+          "tilt_deg": 0,
+          "poses": 3,
+          "min_gap_um": 136.99942299357122,
+          "axis_deg": 0,
+          "shift_um": -50,
+          "final_gap_same_pose_um": 136.99942299357122,
+          "below_reserve": 0
+        },
+        {
+          "tilt_deg": 0.05,
+          "poses": 24,
+          "min_gap_um": 132.72372205868282,
+          "axis_deg": 225,
+          "shift_um": -50,
+          "final_gap_same_pose_um": 133.34079389613953,
+          "below_reserve": 0
+        },
+        {
+          "tilt_deg": 0.1,
+          "poses": 24,
+          "min_gap_um": 128.44792374375783,
+          "axis_deg": 225,
+          "shift_um": -50,
+          "final_gap_same_pose_um": 129.68207696005246,
+          "below_reserve": 0
+        },
+        {
+          "tilt_deg": 0.25,
+          "poses": 24,
+          "min_gap_um": 115.61994284580544,
+          "axis_deg": 225,
+          "shift_um": -50,
+          "final_gap_same_pose_um": 118.70539768618133,
+          "below_reserve": 0
+        },
+        {
+          "tilt_deg": 0.5,
+          "poses": 24,
+          "min_gap_um": 94.23801146962245,
+          "axis_deg": 225,
+          "shift_um": -50,
+          "final_gap_same_pose_um": 100.4091620768323,
+          "below_reserve": 1
+        }
+      ],
+      "extra_lift_um": 6,
+      "min_gap_by_extra_um": [
+        94.23801146962245,
+        95.23815430543502,
+        96.23829714124759,
+        97.23843997706015,
+        98.23858281287272,
+        99.23872564868529,
+        100.23886848449786
+      ]
+    }
+  }
+}

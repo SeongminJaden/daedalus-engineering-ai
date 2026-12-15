@@ -299,8 +299,32 @@ def _axial_positioning(low, high, step_mm, uncertainty_mm, stroke_mm=None):
                 worst_right_margin_mm=float(right-command),worst_end_margin_mm=float(min(command-left,right-command)))
 
 
+def _end_stop_relief(low, high, step_mm, uncertainty_mm, stroke_mm):
+    """Minimize nonnegative outward relief on one or both ends at a realizable command."""
+    from fractions import Fraction
+
+    error = Fraction(str(uncertainty_mm or 0))
+    start,end = (Fraction(str(v)) for v in stroke_mm)
+    left,right = low+error-start,high-error-end
+    middle = (left+right)/2
+    step = Fraction(str(step_mm)) if step_mm is not None else None
+    command = middle if step is None else step*math.ceil(middle/step-Fraction(1,2))
+    def alternative(position):
+        l,r = max(Fraction(0),left-position),max(Fraction(0),position-right)
+        return dict(command_mm=float(position),left_outward_mm=float(l),right_outward_mm=float(r),total_mm=float(l+r),
+                    exact_mm=dict(command=str(position),left_outward=str(l),right_outward=str(r),total=str(l+r)))
+    # Required total relief is flat between the bounds and grows linearly outside.
+    # Closest to the midpoint minimizes total, then the larger individual cut.
+    split = alternative(command)
+    if left<=command<=right:
+        return dict(left_only=split,right_only=split,minimum_total=split)
+    left_only = step*math.floor(right/step) if step else right
+    right_only = step*math.ceil(left/step) if step else left
+    return dict(left_only=alternative(left_only),right_only=alternative(right_only),minimum_total=split)
+
+
 def check_collision_fit(path, housing_bore_mm, pin_diameter_mm, radial_clearance_mm=0., *,
-                        pocket_x_mm=None, end_clearance_mm=None, axial_step_mm=None, axial_uncertainty_mm=None, axial_stroke_mm=None):
+                        pocket_x_mm=None, end_clearance_mm=None, axial_step_mm=None, axial_uncertainty_mm=None, axial_stroke_mm=None, size_end_relief=False):
     """Check coaxial cylindrical counterparts against the emitted axial box compound."""
     from xml.etree import ElementTree as ET
 
@@ -308,6 +332,8 @@ def check_collision_fit(path, housing_bore_mm, pin_diameter_mm, radial_clearance
            for v in (housing_bore_mm,pin_diameter_mm,radial_clearance_mm)) or housing_bore_mm<=0 or pin_diameter_mm<=0:
         raise ValueError("Housing and pin diameters must be positive and required radial clearance nonnegative")
     from fractions import Fraction
+    if size_end_relief and axial_stroke_mm is None:
+        raise ValueError("End-stop relief sizing requires a specified axial stroke")
     positioning = axial_step_mm is not None or axial_uncertainty_mm is not None or axial_stroke_mm is not None
     if axial_stroke_mm is not None and (
             not isinstance(axial_stroke_mm,(tuple,list)) or len(axial_stroke_mm)!=2 or
@@ -385,6 +411,9 @@ def check_collision_fit(path, housing_bore_mm, pin_diameter_mm, radial_clearance
         if positioning:
             commands = _axial_positioning(low,high,axial_step_mm,axial_uncertainty_mm,axial_stroke_mm)
             report["axial_pocket"]["positioning"] = commands
+            if size_end_relief:
+                report["axial_pocket"]["relief_options"] = _end_stop_relief(low,high,axial_step_mm,axial_uncertainty_mm,axial_stroke_mm)
+                report["combined_fit_after_recommended_relief"] = report["radial_passes"]
             report["passes"] = report["radial_passes"] and commands["zero_command_passes"]
             report["combined_fit_after_axial_translation"] = report["radial_passes"] and commands["feasible"]
     return report
@@ -462,7 +491,10 @@ if __name__ == "__main__":
     parser.add_argument("--axial-step-mm",type=float,help="Optional zero-origin signed command grid step")
     parser.add_argument("--axial-uncertainty-mm",type=float,help="Symmetric error bound on actual axial position")
     parser.add_argument("--axial-stroke-mm",type=float,nargs=2,metavar=("MIN","MAX"),help="Signed stroke offsets relative to the axial command in mm")
+    parser.add_argument("--size-end-relief",action="store_true",help="Size left-only, right-only and minimum-total outward end-stop adjustments")
     args = parser.parse_args()
+    if args.size_end_relief and args.axial_stroke_mm is None:
+        parser.error("--size-end-relief requires --axial-stroke-mm")
     if (args.axial_step_mm is not None or args.axial_uncertainty_mm is not None or args.axial_stroke_mm is not None) and args.pocket_x_mm is None:
         parser.error("Axial command settings require --pocket-x-mm")
     if args.end_clearance_mm is not None and args.pocket_x_mm is None:
@@ -486,7 +518,8 @@ if __name__ == "__main__":
         print(json.dumps(check_collision_fit(args.check_collision_fit,args.housing_bore_mm,args.pin_diameter_mm,
                                              args.radial_clearance_mm or 0.,pocket_x_mm=args.pocket_x_mm,
                                              end_clearance_mm=args.end_clearance_mm,axial_step_mm=args.axial_step_mm,
-                                             axial_uncertainty_mm=args.axial_uncertainty_mm,axial_stroke_mm=args.axial_stroke_mm),indent=2,allow_nan=False))
+                                             axial_uncertainty_mm=args.axial_uncertainty_mm,axial_stroke_mm=args.axial_stroke_mm,
+                                             size_end_relief=args.size_end_relief),indent=2,allow_nan=False))
     elif args.collision_urdf:
         export_collision_urdf(root/"docs/physical_ai",args.collision_urdf,max_error_um=args.max_diametral_error_um,
                               manufacturing_envelope=args.manufacturing_envelope,center_offset_um=args.center_offset_um or 0.,

@@ -4883,6 +4883,30 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Tilted final approach
+
+The 36 µm exposure correction leaves one of 99 decoded approach
+conditions below the 100 µm target. With 0.5° tilt about the 225°
+axis and a −50 µm vertical error, clearance is **94.238 µm** at the
+start of the 1 mm move and 100.409 µm at the final view. No contact
+occurs. The source passes at its original 250 µm standoff.
+
+Raising the decoded approach from 422 to **428 µm** gives a minimum
+normal gap of 100.239 µm. An additional 5 µm instead of 6 leaves
+99.239 µm. The total correction from the 386 µm level plan is 42 µm.
+
+Hold orientation and vertical error constant throughout each move.
+In head coordinates, the relative translation of a triangle sweeps
+a triangular prism. Clip both end faces and the three side faces
+against the square footprint to obtain the highest point along the
+head normal. This includes the normal component of travel induced by
+tilt. Independent stationary clips at 101 positions reproduced the
+limiting start gap at 422, 427 and 428 µm. The test excludes changes
+in orientation during travel and earlier approach segments.
+
+Run `python -m scripts.check_tilted_approach` to regenerate the
+[clearance and lift sweep](workcell-web-400-tilted-approach.json).
+
 ### Vertical correction for tilted exposures
 
 At bushing-2-8 a single **36 µm** vertical correction on the decoded

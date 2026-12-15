@@ -14197,3 +14197,16 @@ needs 36 µm of additional lift for the decoded pose set. Next, check
 the corrected final approach under the same tilt conditions. WEB
 guide reviewed. Sign-in still blocks refreshing the last confirmed
 13 pending reports and 43 credits. No upload or new report.
+
+### End-stop sizing and corrected approach
+
+2026-12-16 KST. For a −20 to +30 µm relative stroke, the loaded
+example needs 22.531 µm total outward end-stop adjustment at the
+zero command, compared with 26.265 µm for either one-sided option.
+These are rounded geometric limits. Radial fit is checked separately.
+
+The [job 400 tilted approach](pai-2-compression.md#tilted-final-approach)
+requires 428 µm decoded standoff across 99 tested conditions. Next,
+check the preceding exposure and the sensor range at this height.
+The WEB guide was reviewed. Sign-in still blocks verification of
+the last confirmed 13 pending reports and 43 credits. No upload or report.

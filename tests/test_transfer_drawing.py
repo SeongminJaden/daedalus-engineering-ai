@@ -363,3 +363,27 @@ def test_axial_stroke_grid_and_end_witnesses():
     for invalid in ((2,1),(0,float("nan"))):
         with pytest.raises(ValueError):
             replay(invalid)
+
+
+def test_inverse_end_relief_exact_replay_and_grid_minimum():
+    from fractions import Fraction
+    path = Path(__file__).resolve().parents[1]/"docs/physical_ai/transfer-shaft-collision.urdf"
+    def run(housing=21):
+        return drawing.check_collision_fit(path,housing,13,pocket_x_mm=(-.1,200.12),end_clearance_mm=.08,
+            axial_step_mm=.01,axial_uncertainty_mm=.005,axial_stroke_mm=(-.03,.04),size_end_relief=True)
+    result = run()
+    assert not result["combined_fit_after_axial_translation"] and result["combined_fit_after_recommended_relief"]
+    assert not run(18)["combined_fit_after_recommended_relief"]
+    opts = result["axial_pocket"]["relief_options"]
+    for name,opt in opts.items():
+        x,l,r = (Fraction(opt["exact_mm"][k]) for k in ("command","left_outward","right_outward"))
+        assert x%Fraction(".01")==0
+        assert x-Fraction(".035") >= Fraction("-.020")-l
+        assert x+Fraction(".045") <= Fraction(".040")+r
+        assert name!="left_only" or r==0
+        assert name!="right_only" or l==0
+    costs = [max(0,.015-i*.01)+max(0,i*.01+.005) for i in range(-10,11)]
+    assert opts["minimum_total"]["total_mm"] == pytest.approx(min(costs))
+    miss = drawing._end_stop_relief(Fraction(".003"),Fraction(".004"),.01,0,(0,0))
+    assert miss["minimum_total"]["left_outward_mm"]==.003
+    assert miss["right_only"]["right_outward_mm"]==.006

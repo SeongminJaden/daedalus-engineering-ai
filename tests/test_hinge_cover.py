@@ -1772,3 +1772,32 @@ def test_handoff_correction_clears_all_poses_and_extends_sensor_range():
             for key in ("fixed","adaptive"):
                 assert case[key]["min_normal_gap_um"]>=100
                 assert case[key]["below_reserve"]==0
+
+
+def test_tilted_approach_catches_midstroke_peak_with_normal_motion():
+    from scripts.check_tilted_approach import approach_gap
+
+    # The patch clears the footprint at both ends. Its last point leaves
+    # at travel fraction 3.1/4 as the surface rises one unit.
+    patch = np.array([[[-2.,-5.,0.],[-2.1,-5.,.2],[-2.,-5.,-.2]]])
+    delta = np.array([4.,1.,0.])
+    assert np.isclose(approach_gap(patch,delta,1),5-3.1/4)
+    assert np.isclose(approach_gap(patch+delta,-delta,1),5-3.1/4)
+
+
+def test_tilted_approach_requires_more_lift_than_final_exposure():
+    import hashlib
+    import json
+
+    data = REFERENCE.parent
+    report = json.loads((data/"workcell-web-400-tilted-approach.json").read_text())
+    for key,digest in report["inputs"].items():
+        assert hashlib.sha256((data/f"workcell-web-400-{key}.json").read_bytes()).hexdigest()==digest
+    assert report["results"]["workcell.glb"]["extra_lift_um"]==0
+    decoded = report["results"]["decoded.glb"]
+    assert sum(c["poses"] for c in decoded["cases"])==99
+    assert sum(c["below_reserve"] for c in decoded["cases"])==1
+    witness = decoded["cases"][-1]
+    assert witness["min_gap_um"]<100<witness["final_gap_same_pose_um"]
+    assert decoded["extra_lift_um"]==6
+    assert max(decoded["min_gap_by_extra_um"][:-1])<100<=decoded["min_gap_by_extra_um"][-1]
