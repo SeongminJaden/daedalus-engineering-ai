@@ -1,0 +1,114 @@
+{
+  "sha256": {
+    "workcell.glb": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+    "decoded.glb": "37e6db59740c0376ad0824230ffd6ae00113530ef4f37d8edb8c2a03b02629cb"
+  },
+  "control_sha256": "b476ef08e1ecb032f6b83b959c83009bf699a71377df7dcd18372775d2943b7b",
+  "angles_deg": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "cases": [
+    {
+      "losses": 0,
+      "targets": [
+        "bushing-0-2",
+        "bushing-0-7",
+        "bushing-1-0",
+        "bushing-1-1",
+        "bushing-1-4",
+        "bushing-1-5",
+        "bushing-1-6",
+        "bushing-1-8",
+        "bushing-2-1",
+        "bushing-2-2",
+        "bushing-2-3",
+        "bushing-2-4",
+        "bushing-2-5",
+        "bushing-2-6",
+        "bushing-2-7",
+        "bushing-3-0",
+        "bushing-3-1",
+        "bushing-3-3",
+        "bushing-3-4",
+        "bushing-3-5",
+        "bushing-3-6",
+        "bushing-3-7",
+        "bushing-3-8"
+      ],
+      "retained_at_four": [
+        "bushing-2-1"
+      ],
+      "visits": 12,
+      "counts": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "best_shorter": 22
+    },
+    {
+      "losses": 1,
+      "targets": [
+        "bushing-0-2",
+        "bushing-1-0",
+        "bushing-1-1",
+        "bushing-1-4",
+        "bushing-1-5",
+        "bushing-1-6",
+        "bushing-2-1",
+        "bushing-2-2",
+        "bushing-2-4",
+        "bushing-2-5",
+        "bushing-2-6",
+        "bushing-3-0",
+        "bushing-3-1",
+        "bushing-3-3",
+        "bushing-3-4",
+        "bushing-3-5",
+        "bushing-3-6",
+        "bushing-3-7",
+        "bushing-3-8"
+      ],
+      "retained_at_four": [],
+      "visits": 12,
+      "counts": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "best_shorter": 18
+    },
+    {
+      "losses": 2,
+      "targets": [
+        "bushing-0-2",
+        "bushing-1-0",
+        "bushing-1-4",
+        "bushing-1-5",
+        "bushing-1-6",
+        "bushing-2-1",
+        "bushing-2-5",
+        "bushing-2-6",
+        "bushing-3-3",
+        "bushing-3-4",
+        "bushing-3-6",
+        "bushing-3-7",
+        "bushing-3-8"
+      ],
+      "retained_at_four": [],
+      "visits": 11,
+      "counts": [
+        3,
+        2,
+        3,
+        3
+      ],
+      "best_shorter": 12
+    }
+  ]
+}

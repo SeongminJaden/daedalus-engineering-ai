@@ -847,3 +847,22 @@ def test_report_jitter_can_cost_more_than_the_maximum_delay():
         row = next(r for r in plan["cases"] if r["max_delay"]==9)
         assert row["unbuffered_costs_on_held_route"] == [48]+[56]*8+[53]
         assert (row["immediate"],row["held"],plan["fixed"]) == (56,53,56)
+
+
+def test_corrupt_visit_and_two_positive_exposures():
+    import json
+    from itertools import combinations,product
+    from scripts.check_probe_order import protected_by_votes,study
+
+    for values in product(range(5),repeat=4):
+        hits = [i for i,n in enumerate(values) for _ in range(n)]
+        for losses in range(3):
+            # After individual deletions, one arbitrary exposure can still disappear.
+            survives = all(len(set(hits[i] for i in range(len(hits)) if i not in lost))>=3
+                           for lost in combinations(range(len(hits)),min(len(hits),losses)))
+            assert protected_by_votes(values,losses)==survives
+    data = REFERENCE.parent
+    result = study(data,corrupt=True)
+    assert result == json.loads((data/"workcell-web-400-corrupt.json").read_text())
+    last = result["cases"][-1]
+    assert (len(last["targets"]),last["visits"],last["best_shorter"]) == (13,11,12)

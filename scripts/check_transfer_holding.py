@@ -55,7 +55,7 @@ def support_study(data,shortfall=False):
                             left_max_reaction_n=60,right_max_reaction_n=60)
             if shortfall:
                 bearings["right_stiffness_shortfall_fraction"] = .05
-            spec = dict(bending,supports=bearings,max_deflection_m=limit,size_support_stiffness=not shortfall)
+            spec = dict(bending,supports=bearings,max_deflection_m=limit,size_support_stiffness=True)
             shaft = _shaft_mass_properties(dict(inputs,static_bending=spec))
             limits = shaft["diameter_tolerance"]
             worst = max(limits["corners"].values(),key=lambda c:c["static_bending"]["peak_span_displacement"]["absolute_upper_bound_m"])

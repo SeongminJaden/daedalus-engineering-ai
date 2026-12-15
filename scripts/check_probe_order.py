@@ -114,13 +114,42 @@ def recovery(parts, losses, blocked):
                 best_shorter=shorter,visits_deg=[90*i for i,n in zip(angles,counts) for _ in range(n)])
 
 
-def study(data, tradeoff=False, held_out=False, blocked=False, recover=False):
+def protected_by_votes(values,losses):
+    # One visit can be erased by corruption. Another may remain positive
+    # without triggering a two-visit alarm. Suppress the rest with dropouts.
+    return sum(sorted(values)[:-2])>losses
+
+
+def corrupt_visit(parts):
+    """Require two distinct positive exposures to reject a single false frame."""
+    cases = []
+    for losses in range(3):
+        targets = [r for r in parts if r["total"]>losses]
+        def retained(counts):
+            return [r["name"] for r in targets if protected_by_votes(
+                [v for v,n in zip(r["minimum_outliers"],counts) for _ in range(n)],losses)]
+        initial = retained((1,1,1,1))
+        # At most two visits are discarded. Every positive visit adds at least one.
+        plans = []
+        for counts in product(range(losses+4),repeat=4):
+            plans.append((sum(counts),len(retained(counts)),counts))
+        visits,_,best = min(p for p in plans if p[1]==len(targets))
+        cases.append(dict(losses=losses,targets=[r["name"] for r in targets],
+                          retained_at_four=initial,visits=visits,counts=list(best),
+                          best_shorter=max(n for v,n,_ in plans if v<visits)))
+    return cases
+
+
+def study(data, tradeoff=False, held_out=False, blocked=False, recover=False, corrupt=False):
     path = data/"workcell-web-400-quarter-turns.json"
     raw = path.read_bytes()
     prior = json.loads(raw)
     parts = prior["rows"]
     if len(parts)!=36 or any(sum(r["minimum_outliers"])!=r["total"] for r in parts):
         raise ValueError("Expected the complete four-visit control")
+    if corrupt:
+        return dict(sha256=prior["sha256"],control_sha256=hashlib.sha256(raw).hexdigest(),
+                    angles_deg=[0,90,180,270],cases=corrupt_visit(parts))
     report = []
     for losses in range(3):
         if recover:
@@ -288,6 +317,7 @@ if __name__=="__main__":
     mode.add_argument("--overlap",action="store_true",help="Overlap exposure reporting and later visits")
     mode.add_argument("--checkpoints",action="store_true",help="Compare when to wait for outage flags")
     mode.add_argument("--late",action="store_true",help="Compare delayed retry travel with fixed redundancy")
+    mode.add_argument("--corrupt",action="store_true",help="Reject a single unflagged corrupt exposure")
     mode.add_argument("--recover",action="store_true",help="Bound recovery with repeated accessible passes")
     mode.add_argument("--blocked",action="store_true",help="Replace one unavailable inspection direction")
     mode.add_argument("--held-out",action="store_true",help="Test closed routes on unseen trays")

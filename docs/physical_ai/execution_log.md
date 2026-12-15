@@ -13551,3 +13551,20 @@ used archived plans. The guide was checked on 2026-12-15. The workspace
 still required sign-in. The last verified 13 pending reports and 43
 credits remain unconfirmed this cycle. No upload or report was submitted.
 Review organizer replies before any service retest.
+
+### Nominal ratings under unequal stiffness losses
+
+Run `python -m scripts.check_transfer_holding --shortfall` and compare
+the nominal and effective requirements in the [transfer study](offset-grip-transfer-shortfall.json).
+With the left support fixed at 1000 N/µm and 5% right-side shortfall,
+the right support needs a nominal 839.613 N/µm to achieve 797.633 N/µm
+at the limiting diameter corner. Both figures round upward independently.
+The solver includes the fixed side's shortfall when specified.
+The 20 µm displacement threshold includes no practical design margin.
+
+The archived WEB job 400 [corrupt exposure study](pai-2-compression.md#rejecting-a-single-corrupt-exposure)
+compared two-visit confirmation against a single unflagged fault.
+The public guide was checked on 2026-12-15. Sign-in still blocks
+organizer replies and balance verification. The last verified state
+was 13 pending reports and 43 credits. No upload or report was made.
+Review replies before retesting the service.

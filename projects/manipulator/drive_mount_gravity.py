@@ -1377,11 +1377,12 @@ def _span_displacement(left,right,beam_mid,span,limit,*,verdict_only=False):
                 signed_displacement_m=signed,absolute_upper_bound_m=upper,passes=passes)
 
 
-def _size_shaft_supports(force,beam,span,limit,settlements,has_supports):
+def _size_shaft_supports(force,beam,span,limit,settlements,has_supports,retention=(1,1)):
     def size(fixed_left,fixed_right):
         def settlement_pair(compliance):
             moving = force*compliance/2
-            return (moving if fixed_left is None else fixed_left,moving if fixed_right is None else fixed_right)
+            return ((moving if fixed_left is None else fixed_left)/retention[0],
+                    (moving if fixed_right is None else fixed_right)/retention[1])
         def span_check(compliance,verdict_only=False):
             return _span_displacement(*settlement_pair(compliance),beam,span,limit,verdict_only=verdict_only)
         if not force:
@@ -1503,6 +1504,19 @@ def _shaft_mass_properties(shaft):
                 for side in ("left","right"):
                     shortfall = Fraction(bearings.get(f"{side}_stiffness_shortfall_fraction",0))
                     minimum[side] = Fraction(bearings[f"{side}_stiffness_n_m"])*(1-shortfall)
+                if spec.get("size_support_stiffness",False):
+                    sides = ("left","right")
+                    retention = [minimum[k]/Fraction(bearings[f"{k}_stiffness_n_m"]) for k in sides]
+                    designs = _size_shaft_supports(force,beam_only,span,Fraction(spec["max_deflection_m"]),
+                                                   settlements,True,retention)
+                    adjustable = {"equal":sides,"adjust_left_fixed_right":("left",),"adjust_right_fixed_left":("right",)}
+                    for name,design in designs.items():
+                        k = design.pop("minimum_stiffness_n_m")
+                        design["minimum_nominal_stiffness_n_m"] = k
+                        design["effective_stiffness_n_m"] = None if k is None else {
+                            side:float(Fraction(k)*retention[i] if side in adjustable[name] else minimum[side])
+                            for i,side in enumerate(sides)}
+                    row["nominal_support_stiffness_sizing"] = designs
                 worst = _span_displacement(force/(2*minimum["left"]),force/(2*minimum["right"]),
                                            beam_only,span,Fraction(spec["max_deflection_m"]))
                 row["support_stiffness_tolerance"] = dict(minimum_stiffness_n_m={k:float(v) for k,v in minimum.items()},

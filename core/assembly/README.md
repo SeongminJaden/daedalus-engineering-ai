@@ -9968,3 +9968,20 @@ peak of 116.165 µm. At the 19/12 mm diameter corner the peak reaches
 **152.615 µm** at 192.433 mm from the left support. These fractional bounds
 are specified design inputs. They do not change the statically determinate
 reactions or the shaft stress calculation.
+
+#### Specify nominal support ratings with unequal stiffness shortfalls
+
+Enable `static_bending.size_support_stiffness` in the preceding 135 µm
+tolerance study. Read `nominal_support_stiffness_sizing` for nominal ratings.
+For equal nominal supports, the left and right achieved stiffnesses can
+differ because their shortfalls are 12.5% and 25%. When one nominal
+rating stays fixed, its own shortfall applies during the inverse check.
+
+At nominal shaft geometry the minimum equal nominal rating is **0.641124
+MN/m** on each side. At the 19/12 mm corner it rises to **0.749587 MN/m**.
+Alternatively, keeping the left nominal rating at 1 MN/m requires at least
+**0.637907 MN/m** nominal on the right at that corner. Keeping the right
+nominal rating at 0.5 MN/m makes the 135 µm target unattainable there
+even with an ideally rigid left support. Values are rounded upward.
+These requirements cover displacement; use the separate reaction and
+stress verdicts when qualifying the assembly.

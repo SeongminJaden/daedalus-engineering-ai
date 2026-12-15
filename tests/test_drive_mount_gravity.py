@@ -2672,3 +2672,20 @@ def test_right_support_selection_under_five_percent_shortfall():
     assert result == json.loads((data/"offset-grip-transfer-shortfall.json").read_text())
     assert all(r["bending"]["deflection_passes"] for r in result["rows"])
     assert [r["combined_pass"] for r in result["rows"]] == [False,False,True]
+
+
+def test_nominal_support_sizing_replays_both_shortfalls_at_float_boundaries():
+    from projects.manipulator.drive_mount_gravity import _shaft_mass_properties
+    shaft=dict(outer_diameter_m=.02,inner_diameter_m=.01,length_m=.3,density_kg_m3=7850)
+    supports=dict(left_stiffness_n_m=1e6,right_stiffness_n_m=.5e6,left_stiffness_shortfall_fraction=.125,
+                  right_stiffness_shortfall_fraction=.25)
+    spec=dict(center_load_n=-100,young_modulus_pa=200e9,max_stress_pa=30e6,max_deflection_m=.000135,supports=supports)
+    def run(**opts):
+        return _shaft_mass_properties(dict(shaft,static_bending=dict(spec,**opts)))["static_bending"]
+    row=run(size_support_stiffness=True)
+    for name,sides in (("equal",("left","right")),("adjust_left_fixed_right",("left",)),("adjust_right_fixed_left",("right",))):
+        k=row["nominal_support_stiffness_sizing"][name]["minimum_nominal_stiffness_n_m"]
+        for value,passed in ((k,True),(math.nextafter(k,0.),False)):
+            updated=dict(supports,**{f"{side}_stiffness_n_m":value for side in sides})
+            assert run(supports=updated)["support_stiffness_tolerance"]["passes"] is passed
+    assert row["support_stiffness_sizing"]["equal"]["minimum_stiffness_n_m"]<row["nominal_support_stiffness_sizing"]["equal"]["minimum_nominal_stiffness_n_m"]

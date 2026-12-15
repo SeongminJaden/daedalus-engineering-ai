@@ -4883,6 +4883,36 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Rejecting a single corrupt exposure
+
+A probe can return plausible but wrong heights without flagging a
+failure. We allowed one entire four-site exposure per bushing to return
+arbitrary values. An alarm now requires at least one outlier in each of
+two separate exposures. All clean source visits passed the original
+200 µm gate under the [quarter-turn controls](#four-inspection-directions-per-bushing).
+A single corrupt exposure therefore cannot trigger a source alarm.
+
+For each exported bushing, remove the largest guaranteed outlier count
+because corruption can hide that visit. Set aside the next largest
+because one positive visit alone cannot trigger the alarm. Detection
+is guaranteed exactly when the remaining sum exceeds the individual
+dropout budget. This assumes independent placement at each exposure
+over the archived shift grid and a depth error bounded by 25 µm for
+uncorrupted readings.
+
+| Individual dropouts | Original target IDs | Still guaranteed at four visits | Minimum visits for all targets | Counts at 0°, 90°, 180°, 270° |
+| ---: | ---: | ---: | ---: | --- |
+| 0 | 23 | 1 | 12 | 3, 3, 3, 3 |
+| 1 | 19 | 0 | 12 | 3, 3, 3, 3 |
+| 2 | 13 | 0 | 11 | 3, 2, 3, 3 |
+
+The target set shrinks as losses increase. With two dropouts, ten
+visits protect at most 12 of the 13 original IDs. Eleven visits cost
+44 readings per part. A persistent sensor fault could affect several
+exposures and falls outside this model. No sensor fault was observed
+in the service. Run `python -m scripts.check_probe_order --corrupt`
+for [target IDs, plans and control hashes](workcell-web-400-corrupt.json).
+
 ### When earlier reports increase travel
 
 In the archived job 400 plans, we allowed each inspection flag to
