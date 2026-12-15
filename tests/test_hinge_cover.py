@@ -2163,3 +2163,25 @@ def test_yaw_error_witness_within_drift_budget_misses_reserve_only_at_930():
         assert np.isclose(-local[1],row["gap_um"],atol=1e-7,rtol=0)
     bounds = report["results"]["decoded.glb"]["bounds"]
     assert max(r["error_deg"] for r in bounds if r["margin_um"]>=0)==.025
+
+
+def test_rotation_order_replays_yaw_error_and_preserves_slab():
+    import hashlib
+    import json
+
+    data = REFERENCE.parent
+    report = json.loads((data/"workcell-web-400-yaw-budget.json").read_text())
+    for key,digest in report["inputs"].items():
+        assert hashlib.sha256((data/f"workcell-web-400-{key}.json").read_bytes()).hexdigest()==digest
+    prior = json.loads((data/"workcell-web-400-yaw-error.json").read_text())
+    for mesh,rows in report["results"].items():
+        paired = report["same_position"][mesh]
+        original = prior["results"][mesh]["witness"][0]["gap_um"]
+        assert np.isclose(paired["translate_first"]["normal_gap_um"],original)
+        assert paired["rotate_first"]["normal_gap_um"]>230
+        assert len(rows)==9
+        for row in rows:
+            assert len(row["legs"])==7 and row["drift_um"]==200
+            assert row["yaw_error_deg"] in (.15,1,5)
+            missed = [i for i,leg in enumerate(row["legs"]) if min(leg.values())<0]
+            assert missed==([2] if mesh=="decoded.glb" and row["sequence"]=="translate_first" else [])

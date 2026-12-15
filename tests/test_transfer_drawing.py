@@ -661,3 +661,31 @@ def test_bracket_service_gap_equal_at_window_and_keepout_and_adjacent_rejection(
     for bad in (-1,float("nan")):
         with pytest.raises(ValueError):
             study(bad)
+
+
+def test_inverse_grid_service_clearance_matches_exhaustive_design_and_replays():
+    path = Path(__file__).resolve().parents[1]/"docs/physical_ai/transfer-shaft-collision.urdf"
+    spec = dict(mating_axis_pivot_x_mm=20,pocket_x_mm=(-1,201),housing_axis_tilt_deg=0,pin_axis_tilt_deg=0,
+                mating_pivot_window_mm=(75,125),size_mating_pivot_interval=True,pivot_grid_step_mm=2,
+                pivot_location_tolerance_mm=1,pivot_bracket_overhangs_mm=(1,3),size_pivot_service_clearance=True)
+    for obstacles in ([],[(96,101),(99,104),(107,107)],[(75,125)],[(78,78),(83,125)]):
+        def study(reserve):
+            result = drawing.check_collision_fit(path,20,13,.08,pivot_keepouts_mm=obstacles,pivot_service_clearance_mm=reserve,**spec)
+            return result["mating_axis_tilt"]["pivot_design"]["placement"]
+        inverse = study(100)["service_clearance_sizing"]
+        options = []
+        for x in range(76,126,2):
+            a,b = x-2,x+4
+            if a<75 or b>125 or any(a<=hi and b>=lo for lo,hi in obstacles):
+                continue
+            gap = min([a-75,125-b]+[max(lo-b,a-hi) for lo,hi in obstacles])
+            options.append((gap,-abs(x-100),-x))
+        assert inverse["feasible"]==bool(options)
+        if options:
+            gap,_,minus_x = max(options)
+            assert inverse["maximum_service_clearance_mm"]==gap and inverse["recommended_x_mm"]==-minus_x
+            assert study(gap)["grid"]["count"]>0
+            assert study(math.nextafter(gap,math.inf))["grid"]["count"]==0
+    tiny_step = spec|dict(pivot_grid_step_mm=1e-14)
+    result = drawing.check_collision_fit(path,20,13,.08,**tiny_step)
+    assert result["mating_axis_tilt"]["pivot_design"]["placement"]["service_clearance_sizing"]["maximum_service_clearance_mm"]==22

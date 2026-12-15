@@ -29,7 +29,7 @@ def yaw_half_width(span_deg):
     return 4000*(math.cos(angle)+math.sin(angle))
 
 
-def slab_margin(near,p,q,y,z,drift,corner=50):
+def slab_margin(near,p,q,y,z,drift,corner=50,*,yaw_error=0):
     """Lower vertical separation below a 100 µm normal slab at arbitrary tilts through 2°."""
     tilt = math.radians(2)
     radius = 4000*math.sqrt(2)
@@ -42,7 +42,9 @@ def slab_margin(near,p,q,y,z,drift,corner=50):
     peak = swept_peak(near,start,end,half=radius+pad)
     lower = p[1]-100-interior*math.sin(tilt)-peak
     # Enclose each rotated corner by its midpoint square plus the yaw arc chord.
-    half = corner/math.sqrt(2)+pad+2*radius*math.sin(math.radians(abs(z-y))/4)
+    # Include bounded tracking error at both ends of the yaw interval.
+    span = abs(z-y)+2*yaw_error
+    half = corner/math.sqrt(2)+pad+2*radius*math.sin(math.radians(span)/4)
     for i in (-1,1):
         for j in (-1,1):
             offset = (4000-corner/2)*np.array([i*c-j*s,i*s+j*c])
@@ -51,7 +53,7 @@ def slab_margin(near,p,q,y,z,drift,corner=50):
     return float(lower)
 
 
-def concurrent_bounds(near,a,b,normal,height,first,last,route,motion,divisions,*,drift=None):
+def concurrent_bounds(near,a,b,normal,height,first,last,route,motion,divisions,*,drift=None,yaw_error=0):
     """Enclose each monotone rotation interval and sweep it along the whole subleg."""
     distance = np.linalg.norm(b-a)/1000
     linear = motion["speed_mm_s"],motion["acceleration_mm_s2"]
@@ -75,7 +77,7 @@ def concurrent_bounds(near,a,b,normal,height,first,last,route,motion,divisions,*
             p,y = pose(t)
             q,z = pose(u)
             if drift is not None:
-                gaps.append(slab_margin(near,p,q,y,z,drift))
+                gaps.append(slab_margin(near,p,q,y,z,drift,yaw_error=yaw_error))
                 continue
             frame = head_frame(normal,(y+z)/2)
             gaps.append(approach_gap((near-q)@frame,(q-p)@frame,half=yaw_half_width(z-y)))
@@ -95,7 +97,7 @@ def concurrent_bounds(near,a,b,normal,height,first,last,route,motion,divisions,*
     return dict(divisions=divisions,phases=phases)
 
 
-def scheduled_circuit(triangles,points,route,motion,drift,divisions=32):
+def scheduled_circuit(triangles,points,route,motion,drift,divisions=32,*,yaw_error=0):
     """Test full travel and stationary rotations at the limiting bushing."""
     rolls = [45]+[(s["angle_deg"]+45)%90 for s in route["stops"]]+[45]
     uv = triangles[:,:,[0,2]]
@@ -108,14 +110,14 @@ def scheduled_circuit(triangles,points,route,motion,drift,divisions=32):
             near = triangles[keep]
             p,q = (np.array([x,880,z]) for x,z in (a,b))
             if route["concurrent"] and first!=last:
-                bounds = concurrent_bounds(near,a,b,None,880,first,last,route,motion,divisions,drift=drift)
+                bounds = concurrent_bounds(near,a,b,None,880,first,last,route,motion,divisions,drift=drift,yaw_error=yaw_error)
                 phases = {r["phase"]:r["margin_um"] for r in bounds["phases"]}
             else:
                 yaw,pivot = (first,q) if sequence=="translate_first" else (last,p)
-                phases = {"translation":slab_margin(near,p,q,yaw,yaw,drift)}
+                phases = {"translation":slab_margin(near,p,q,yaw,yaw,drift,yaw_error=yaw_error)}
                 if first!=last:
                     angles = np.linspace(first,last,divisions+1)
-                    phases["stationary_roll"] = min(slab_margin(near,pivot,pivot,y,z,drift)
+                    phases["stationary_roll"] = min(slab_margin(near,pivot,pivot,y,z,drift,yaw_error=yaw_error)
                                                     for y,z in zip(angles,angles[1:]))
             legs.append(phases)
         cases.append(dict(sequence=sequence,drift_um=drift,legs=legs,
@@ -123,7 +125,7 @@ def scheduled_circuit(triangles,points,route,motion,drift,divisions=32):
     return cases
 
 
-def study(root,data,*,bound=False,slab=False,circuit=False):
+def study(root,data,*,bound=False,slab=False,circuit=False,yaw_budget=False):
     bound = bound or slab
     keys = ("route-witness","recovery-routes","site-recovery","dropout-travel","diagonal")
     raw = {k:(data/f"workcell-web-400-{k}.json").read_bytes() for k in keys}
@@ -133,6 +135,13 @@ def study(root,data,*,bound=False,slab=False,circuit=False):
                        (recovery,"dropout-travel"),(closed,"diagonal")):
         if parent["inputs"][key]!=hashes[key]:
             raise ValueError("Changed reference")
+    if yaw_budget:
+        raw_error = (data/"workcell-web-400-yaw-error.json").read_bytes()
+        hashes["yaw-error"] = hashlib.sha256(raw_error).hexdigest()
+        error_pose = json.loads(raw_error)
+        if any(error_pose["inputs"][k]!=hashes[k] for k in ("route-witness","recovery-routes","diagonal","site-recovery")):
+            raise ValueError("Changed yaw witness")
+        replay = {}
     normal = np.array(witness["frame"])[:,1]
     vertex = np.array(witness["vertex_um"])
     free = head_frame(normal,0).T@np.array(witness["frame"])
@@ -148,6 +157,27 @@ def study(root,data,*,bound=False,slab=False,circuit=False):
         rows = []
         for route in recovery["cases"][-1]["routes"]:
             mode = "concurrent" if route["concurrent"] else "serial"
+            if yaw_budget:
+                points = np.array(closed["paths_um"][mode])
+                if not route["concurrent"]:
+                    a,b = points[2:4]
+                    x,z = a+error_pose["fraction"]*(b-a)+error_pose["drift_um"]
+                    keep = ((uv.min(axis=1)<=[x+6000,z+6000])&(uv.max(axis=1)>=[x-6000,z-6000])).all(axis=1)
+                    local = triangles[keep]-[x,880,z]
+                    fixed_normal = np.array(error_pose["frame"])[:,1]
+                    comparison = {}
+                    for label,stop in zip(("translate_first","rotate_first"),route["stops"][1:3],strict=True):
+                        yaw = (stop["angle_deg"]+45)%90+.15
+                        frame = head_frame(fixed_normal,yaw)
+                        gap = -swept_peak(local@frame,np.zeros(2),np.zeros(2),4000)
+                        comparison[label] = dict(yaw_deg=yaw,normal_gap_um=gap)
+                    if abs(comparison["translate_first"]["normal_gap_um"]-error_pose["results"][filename]["witness"][0]["gap_um"])>1e-6:
+                        raise ValueError("Yaw witness failed to replay")
+                    replay[filename] = comparison
+                for error in (.15,1,5):
+                    for row in scheduled_circuit(triangles,points,route,motion,200,yaw_error=error):
+                        rows.append(dict(yaw_error_deg=error,**row))
+                continue
             if circuit:
                 points = np.array(closed["paths_um"][mode])
                 for drift in (0,100,200):
@@ -192,6 +222,9 @@ def study(root,data,*,bound=False,slab=False,circuit=False):
                     row["continuous_min_um"] = approach_gap((near-pivot)@frame,delta)
                 rows.append(row)
         results[filename] = rows
+    if yaw_budget:
+        return dict(inputs=hashes,target=witness["target"],divisions=32,standoff_um=930,
+                    same_position=replay,results=results)
     if circuit:
         return dict(inputs=hashes,target=witness["target"],divisions=32,standoff_um=930,results=results)
     if slab:
@@ -205,10 +238,11 @@ def study(root,data,*,bound=False,slab=False,circuit=False):
 if __name__=="__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--yaw-budget",action="store_true",help="Compare motion orders with bounded yaw error")
     mode.add_argument("--circuit",action="store_true",help="Compare scheduled motion orders over all seven legs")
     mode.add_argument("--slab",action="store_true",help="Bound the clearance slab for all tilt directions and drift")
     mode.add_argument("--bound",action="store_true",help="Enclose simultaneous motion and remaining rotation")
     args = parser.parse_args()
     print(json.dumps(study(Path("artifacts/beta/complex-workcell-001"),Path("docs/physical_ai"),
-                           bound=args.bound,slab=args.slab,circuit=args.circuit),
+                           bound=args.bound,slab=args.slab,circuit=args.circuit,yaw_budget=args.yaw_budget),
                      indent=2,allow_nan=False))

@@ -4883,6 +4883,32 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Motion order under yaw error
+
+At 930 µm standoff, reverse the order of the two serial moves at
+bushing-3-4. Hold the position, tilt normal and offsets from the
+third-leg replay below fixed. Both commands have +0.15° tracking error.
+
+| Sequence | Actual yaw | Source normal gap (µm) | Decoded normal gap (µm) |
+| --- | ---: | ---: | ---: |
+| Translate first | 67.65° | 682.994 | 99.801 |
+| Rotate first | 45.15° | 698.031 | 230.984 |
+
+The first sequence misses the 100 µm reserve without contact.
+To check the rest of the circuit, expand each of 32 rotation intervals
+at both ends by the yaw allowance before bounding corner travel.
+Allow ±200 µm lateral drift per axis, 50 µm downward error and up
+to 2° tilt in any direction. At ±0.15°, ±1° and ±5°, the decoded
+rotate-first and concurrent paths each retain at least 0.934 µm
+of vertical margin beyond the normal reserve across seven legs.
+Only leg three of the translate-first path loses the bound. The
+source passes all three sequences.
+
+Reproduce the [offline comparison](workcell-web-400-yaw-budget.json)
+with `python -m scripts.check_scheduled_yaw --yaw-budget` and the
+archived job 400 meshes. Retain 931 µm for arbitrary yaw. The 930 µm
+model does not establish sensor performance or hardware clearance.
+
 ### Yaw error on the translate-first leg
 
 The 930 µm result for exactly commanded yaw is sensitive to tracking

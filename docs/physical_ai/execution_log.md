@@ -14376,3 +14376,17 @@ budget. Retain the 931 µm arbitrary-yaw control. Next, check whether
 rotation before translation is less sensitive to the same errors.
 WEB guide reviewed. Sign-in still blocks refreshing the last confirmed
 13 pending reports and 43 credits. No upload or report.
+
+### Maximum service gap and motion order
+
+2026-12-16 KST. The shaft drawing now sizes symmetric service access
+on the tilt-qualified mounting grid. The 105 N example returns 3 mm
+at X = 92 mm with the cable channel limiting. The 3.001 mm request
+still fails. This is a static design calculation.
+
+The [offline job 400 comparison](pai-2-compression.md#motion-order-under-yaw-error)
+raises the decoded third-leg gap from 99.801 to 230.984 µm by rotating
+first. Next, check outlier confirmation under yaw error before adopting
+the 930 µm route. WEB guide reviewed. Sign-in prevents checking replies
+and refreshing the last observed 13 pending reports and 43 credits.
+No upload, credit use or report. Six regression suites passed (431 tests).
