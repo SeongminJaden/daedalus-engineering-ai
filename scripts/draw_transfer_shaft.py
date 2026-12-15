@@ -432,7 +432,8 @@ def _toleranced_relief(low,high,command_step,error,stroke,increment,caps,cut_err
 def check_collision_fit(path, housing_bore_mm, pin_diameter_mm, radial_clearance_mm=0., *,
                         pocket_x_mm=None, end_clearance_mm=None, axial_step_mm=None, axial_uncertainty_mm=None, axial_stroke_mm=None, size_end_relief=False,
                         relief_step_mm=None, max_left_relief_mm=None, max_right_relief_mm=None,
-                        left_cut_error_mm=None, right_cut_error_mm=None):
+                        left_cut_error_mm=None, right_cut_error_mm=None,
+                        left_plane_tolerance_mm=None, right_plane_tolerance_mm=None):
     """Check coaxial cylindrical counterparts against the emitted axial box compound."""
     from xml.etree import ElementTree as ET
 
@@ -442,6 +443,12 @@ def check_collision_fit(path, housing_bore_mm, pin_diameter_mm, radial_clearance
     from fractions import Fraction
     if size_end_relief and axial_stroke_mm is None:
         raise ValueError("End-stop relief sizing requires a specified axial stroke")
+    plane_tolerances = (left_plane_tolerance_mm,right_plane_tolerance_mm)
+    has_plane_tol = any(v is not None for v in plane_tolerances)
+    if has_plane_tol and pocket_x_mm is None:
+        raise ValueError("End-plane location tolerances require a pocket")
+    if any(v is not None and (type(v) not in (int,float) or not math.isfinite(v) or v<0) for v in plane_tolerances):
+        raise ValueError("End-plane location tolerances must be finite and nonnegative")
     cut_errors = (left_cut_error_mm,right_cut_error_mm)
     if any(v is not None for v in cut_errors) and relief_step_mm is None:
         raise ValueError("Machining uncertainty requires a relief increment")
@@ -516,7 +523,9 @@ def check_collision_fit(path, housing_bore_mm, pin_diameter_mm, radial_clearance
         left,right = (Fraction(str(v)) for v in pocket_x_mm)
         clearance = Fraction(str(end_clearance_mm))
         first,last = min(starts),max(ends)
-        gaps = (first-left,right-last)
+        nominal_gaps = (first-left,right-last)
+        tol_left,tol_right = (Fraction(str(v or 0)) for v in plane_tolerances)
+        gaps = (nominal_gaps[0]-tol_left,nominal_gaps[1]-tol_right)
         low,high = clearance-gaps[0],gaps[1]-clearance
         feasible = low<=high
         nominal = low<=0<=high
@@ -526,6 +535,12 @@ def check_collision_fit(path, housing_bore_mm, pin_diameter_mm, radial_clearance
             translation_interval_exact_mm=[str(low),str(high)] if feasible else None,
             translation_interval_mm=[float(low),float(high)] if feasible else None,
             feasible=feasible,nominal_position_passes=nominal)
+        if has_plane_tol:
+            report["axial_pocket"]["plane_location"] = dict(
+                left_tolerance_mm=float(tol_left),right_tolerance_mm=float(tol_right),
+                worst_inward_plane_mm=[float(left+tol_left),float(right-tol_right)],
+                nominal_gaps_mm=[float(v) for v in nominal_gaps],nominal_gaps_exact_mm=[str(v) for v in nominal_gaps],
+                worst_inward_gaps_mm=[float(v) for v in gaps],worst_inward_gaps_exact_mm=[str(v) for v in gaps])
         report["radial_passes"] = report["passes"]
         report["passes"] = report["radial_passes"] and nominal
         report["combined_fit_after_axial_translation"] = report["radial_passes"] and feasible
@@ -628,7 +643,11 @@ if __name__ == "__main__":
     parser.add_argument("--max-right-relief-mm",type=float,help="Optional right outward machining cap")
     parser.add_argument("--left-cut-error-mm",type=float,help="Symmetric actual relief error for a nonzero left cut")
     parser.add_argument("--right-cut-error-mm",type=float,help="Symmetric actual relief error for a nonzero right cut")
+    parser.add_argument("--left-plane-tolerance-mm",type=float,help="Symmetric left pocket plane location tolerance")
+    parser.add_argument("--right-plane-tolerance-mm",type=float,help="Symmetric right pocket plane location tolerance")
     args = parser.parse_args()
+    if (args.left_plane_tolerance_mm is not None or args.right_plane_tolerance_mm is not None) and args.pocket_x_mm is None:
+        parser.error("Plane location tolerances require --pocket-x-mm")
     if (args.left_cut_error_mm is not None or args.right_cut_error_mm is not None) and args.relief_step_mm is None:
         parser.error("Machining uncertainty requires --relief-step-mm")
     if any(v is not None for v in (args.relief_step_mm,args.max_left_relief_mm,args.max_right_relief_mm)) and not args.size_end_relief:
@@ -661,7 +680,9 @@ if __name__ == "__main__":
                                              axial_uncertainty_mm=args.axial_uncertainty_mm,axial_stroke_mm=args.axial_stroke_mm,
                                              size_end_relief=args.size_end_relief,relief_step_mm=args.relief_step_mm,
                                              max_left_relief_mm=args.max_left_relief_mm,max_right_relief_mm=args.max_right_relief_mm,
-                                             left_cut_error_mm=args.left_cut_error_mm,right_cut_error_mm=args.right_cut_error_mm),indent=2,allow_nan=False))
+                                             left_cut_error_mm=args.left_cut_error_mm,right_cut_error_mm=args.right_cut_error_mm,
+                                             left_plane_tolerance_mm=args.left_plane_tolerance_mm,
+                                             right_plane_tolerance_mm=args.right_plane_tolerance_mm),indent=2,allow_nan=False))
     elif args.collision_urdf:
         export_collision_urdf(root/"docs/physical_ai",args.collision_urdf,max_error_um=args.max_diametral_error_um,
                               manufacturing_envelope=args.manufacturing_envelope,center_offset_um=args.center_offset_um or 0.,

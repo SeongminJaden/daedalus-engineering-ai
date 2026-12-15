@@ -4883,6 +4883,35 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Recovering the same eleven targets
+
+At the archived 931 µm standoff, removing site 5 at the 90°/+250 µm
+view leaves nine of the original eleven confirmations. Reallocating
+17 exposures recovers at most ten. The selected 17-exposure schedule
+restores bushing-2-6 and bushing-3-4 but loses bushing-2-1.
+**Eighteen exposures** suffice for all eleven under the same direction
+fault and three missing readings.
+
+| Plan after omission | Exposures | Stops | Original IDs retained | Concurrent motion and exposure (ms) |
+| --- | ---: | ---: | ---: | ---: |
+| Unchanged | 17 | 7 | 9 | 3642.175 |
+| Reallocated | 17 | 6 | 10 | 3597.824 |
+| Full recovery of eleven | 18 | 6 | 11 | 3682.824 |
+
+The search covers eight stops with zero to four exposures each.
+More repeats cannot improve the four-reading threshold. Independent
+enumeration by direction found no complete recovery among 37,080
+allocations costing 17 and two among 34,000 costing 18. The selected
+six-stop solution skips +250 µm and takes two exposures each at
+−750 and +1000 µm in the 90° direction. Removing a stop saves
+44.352 ms of modeled travel, offsetting part of the 85 ms exposure.
+The net cost is 40.648 ms in both serial and concurrent modes.
+The timing excludes vertical transitions. Clearance and lower-height
+performance require a separate replay of this changed path.
+
+Run `python -m scripts.check_site_recovery` for the [allocations,
+per-target scores and routes](workcell-web-400-site-recovery.json).
+
 ### Omitting the far-range site
 
 Keep site 5 in the general inspection pattern. Removing it at the

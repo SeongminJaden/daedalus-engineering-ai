@@ -439,3 +439,22 @@ def test_toleranced_relief_matches_exhaustive_active_and_uncut_ends():
         with pytest.raises(ValueError):
             drawing.check_collision_fit(path,20,14,pocket_x_mm=(0,201),size_end_relief=True,
                                         axial_stroke_mm=(0,0),relief_step_mm=.005,left_cut_error_mm=invalid)
+
+
+def test_pocket_plane_tolerance_matches_direct_inward_corner():
+    from fractions import Fraction
+    path = Path(__file__).resolve().parents[1]/"docs/physical_ai/transfer-shaft-collision.urdf"
+    spec = dict(end_clearance_mm=.08,axial_step_mm=.01,axial_uncertainty_mm=.005,
+                axial_stroke_mm=(-.02,.03),size_end_relief=True,relief_step_mm=.005,
+                left_cut_error_mm=.002,right_cut_error_mm=.001,max_left_relief_mm=.027,max_right_relief_mm=.016)
+    model = drawing.check_collision_fit(path,19.7,13.9,pocket_x_mm=(-.1,200.12),
+                                        left_plane_tolerance_mm=.003,right_plane_tolerance_mm=.004,**spec)
+    direct = drawing.check_collision_fit(path,19.7,13.9,pocket_x_mm=(-.097,200.116),**spec)
+    for field in ("positioning","relief_options","quantized_relief","translation_interval_exact_mm","nominal_position_passes"):
+        assert model["axial_pocket"][field]==direct["axial_pocket"][field]
+    plane = model["axial_pocket"]["plane_location"]
+    assert list(map(Fraction,plane["nominal_gaps_exact_mm"]))==[Fraction(".1"),Fraction(".12")]
+    assert list(map(Fraction,plane["worst_inward_gaps_exact_mm"]))==[Fraction(".097"),Fraction(".116")]
+    for v in (-.001,float("nan")):
+        with pytest.raises(ValueError):
+            drawing.check_collision_fit(path,19.7,13.9,pocket_x_mm=(0,201),left_plane_tolerance_mm=v)

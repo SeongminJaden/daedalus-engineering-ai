@@ -14236,3 +14236,16 @@ Next, check whether reallocating the same 17 exposures can restore
 them without site 5 at that stop. WEB guide reviewed. Sign-in still
 blocks refreshing the last confirmed 13 pending reports and 43 credits.
 No new upload or report.
+
+### Pocket plane location and exposure reallocation
+
+2026-12-16 KST. Original end-plane tolerances of 3 and 4 µm reduce
+the loaded example's worst gaps to 85.735 and 104.735 µm. With 5 µm
+machining increments and no separate cut errors or caps, the example
+requires 35 µm total relief for the specified stroke.
+
+The [job 400 reallocation](pai-2-compression.md#recovering-the-same-eleven-targets)
+restores eleven archived targets in 18 exposures. Next, replay the
+six-stop approach for clearance before applying lower working heights.
+The WEB guide was checked. Sign-in still prevents checking replies
+and balance (last confirmed 13 pending and 43 credits). No upload or report.

@@ -423,6 +423,7 @@ and compare joint reactions across mounting tolerances.
 at the same tool-fixed application point.
 The [shaft collision URDF](docs/physical_ai/transfer-shaft-collision.urdf) uses
 72 overlapping boxes to preserve the bore and shares the visual OBJ below.
+Specify `--left-plane-tolerance-mm` and `--right-plane-tolerance-mm` to include original end-stop location errors.
 Set `--left-cut-error-mm` and `--right-cut-error-mm` to check both undercut and overcut.
 Specify `--relief-step-mm` and per-end limits to size adjustments on the available machining grid.
 Use `--size-end-relief` with a requested stroke to compare one-sided and split end-stop adjustments.
@@ -994,6 +995,7 @@ Each row describes a task check on a synthetic source asset and its downloaded G
 | [AprilTag · 398](docs/physical_ai/fiducial-web-398.json) | All four readable reference views retained ID 17. Corner RMS displacement ranged from 1.50 to 2.29 pixels. Two additional views were readable only after optimization. |
 | [Mirrored gripper jaws · 409](docs/physical_ai/mirrored-jaws-web-409.json) | An instanced right jaw reflected across X retained its handed tip after optimization. The 44 mm stem and 30 mm tip gaps survived in a two-mesh return. Removing the reflection locally opened the tip to 37 mm. [Matched controls](docs/physical_ai/mirrored-jaws-001.json). The returned tips retained the same [120 mm² of opposed, inward-facing area](docs/physical_ai/mirrored-jaws-web-409-pads.json). A 32 mm gauge reached the 30 mm shoulder on both triangle meshes; using [one convex hull per jaw](docs/physical_ai/mirrored-jaws-web-409-entry.json) predicted contact 4.286 mm earlier. A [two-box-per-jaw MuJoCo fixture](docs/physical_ai/mirrored-jaws-web-409.xml) restored the 30 mm contact transition. A 29 mm gauge [cleared at ±0.4 mm lateral offset and contacted at ±0.6 mm](docs/physical_ai/execution_log.md#web-job-409--lateral-positioning-tolerance-during-jaw-entry) on both meshes. |
 | [Hinged fixture cover · 411](docs/physical_ai/pai-2-compression.md#web-job-411--hinge-replay) | The optimizer folded the cover into its named hinge. A 90° rotation about that node reproduced the reference tip within 0.000002 mm. The cover lost its independent node name. |
+| [Exposure reallocation · 400](docs/physical_ai/pai-2-compression.md#recovering-the-same-eleven-targets) | Without site 5 at one view, 17 exposures retain at most 10 of 11 targets. An 18-exposure plan recovers all 11 in six stops. |
 | [Site omission · 400](docs/physical_ai/pai-2-compression.md#omitting-the-far-range-site) | Removing site 5 at one view reduces robust confirmations from 11 to 9 in the 17-visit plan. |
 | [Paired exposures · 400](docs/physical_ai/pai-2-compression.md#range-across-the-final-two-exposures) | The penultimate view requires 560 µm of far range, 13 µm beyond the final view at the corrected height. |
 | [Tilted approach · 400](docs/physical_ai/pai-2-compression.md#tilted-final-approach) | The final exposure clears the 100 µm target, but the preceding 1 mm approach needs 6 µm of additional lift. |

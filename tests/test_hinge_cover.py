@@ -1856,3 +1856,26 @@ def test_penultimate_site_omission_loses_two_robust_confirmations():
     before,after = report["results"]["decoded.glb"]["confirmed"]
     assert before==plan["capped_confirmed"]
     assert set(before)-set(after)=={"bushing-2-6","bushing-3-4"}
+
+
+def test_omission_recovery_preserves_target_identity_and_charges_motion():
+    import json
+    from scripts.check_site_recovery import study
+
+    data = REFERENCE.parent
+    report = study(data)
+    assert report==json.loads((data/"workcell-web-400-site-recovery.json").read_text())
+    assert report["best_at_most_17"]==10 and report["minimum_visits"]==18
+    old,capped,full = report["cases"]
+    assert old["missing"]==["bushing-2-6","bushing-3-4"]
+    assert capped["missing"]==["bushing-2-1"] and not full["missing"]
+    assert len(full["retained"])==11 and min(full["retained"].values())==4
+    for case in (capped,full):
+        for route in case["routes"]:
+            assert len(route["stops"])==6
+            assert sum(s["exposures"] for s in route["stops"])==case["visits"]
+            assert all((s["angle_deg"],s["offset_um"])!=(90,250) for s in route["stops"])
+            assert np.isclose(route["total_ms"],route["travel_ms"]+85*case["visits"])
+    for a,b in zip(capped["routes"],full["routes"],strict=True):
+        assert a["travel_ms"]==b["travel_ms"]
+        assert np.isclose(b["delta_ms"],40.648194)
