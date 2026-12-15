@@ -2883,3 +2883,26 @@ def test_transfer_jitter_gaps_skipped_update_and_inverse_boundary():
                     assert witness["previous_update_s"] < row["ready_s"] <= witness["next_update_s"]
                     assert witness["next_update_s"] > 1.3539
                     assert witness["next_update_s"]-witness["previous_update_s"] == pytest.approx(float(gap))
+
+
+def test_period_budget_limit_next_period_and_insufficient_rate():
+    import json
+    from fractions import Fraction
+    from pathlib import Path
+    from scripts.check_transfer_holding import period_budget_study
+
+    data = Path(__file__).resolve().parents[1]/"docs/physical_ai"
+    out = period_budget_study(data)
+    assert out == json.loads((data/"offset-grip-transfer-period.json").read_text())
+    for case,period in zip(out["cases"],(1191,1091,545),strict=True):
+        assert case["maximum_period_us"] == period
+        for replay in (case["selected"],case["next_period"]):
+            assert len(replay["corners"]) == 4
+            gap = Fraction(replay["period_us"]*(1+case["max_consecutive_misses"])+2*case["timestamp_jitter_us"],10**6)
+            for row in replay["corners"]:
+                assert row["passes"] == (Fraction(row["ready_s"])+gap<=Fraction("1.3539"))
+            assert replay["passes"] == (replay["period_us"] == period)
+    small = period_budget_study(data,1004.9)
+    assert small["modeled_rate_n_s"] == 1004
+    assert [r["maximum_period_us"] for r in small["cases"]] == [53,None,None]
+    assert all(r["maximum_period_us"] is None for r in period_budget_study(data,0)["cases"])

@@ -4883,6 +4883,39 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Overlapping field motion and sensor roll
+
+The [closed routes](#travel-between-inspection-directions) now include
+rotation from 45° to 67.5° at the fifth direction and back to 45°.
+We allowed 10 ms of settling after arrival at each new exposure
+center. Repeated exposures there incur no additional wait. The return
+home includes rotation and translation without a settling wait.
+
+The field moves at up to 100 mm/s with 1000 mm/s² acceleration.
+At 90°/s and 360°/s² each 22.5° rotation takes 500 ms. At 180°/s
+and 1440°/s² it takes 250 ms. Serial motion adds the two durations
+on each leg. Concurrent motion waits for the slower axis. We
+reoptimized the route order for each of the six saved schedules.
+
+| Motion | Roll speed | 16 visits (ms) | 17 visits (ms) | Equal-cost exposure (ms) |
+| --- | ---: | ---: | ---: | ---: |
+| Serial | 90°/s | 2673.891 | 2592.564 | 81.327 |
+| Serial | 180°/s | 2173.891 | 2092.564 | 81.327 |
+| Concurrent | 90°/s | 2246.490 | 2158.261 | 88.228 |
+| Concurrent | 180°/s | 1772.175 | 1690.848 | 81.327 |
+
+The route times exclude exposures. At 90°/s the fastest concurrent
+17-visit route travels 117.967 mm compared with 92.495 mm for serial
+motion. Placing the fifth direction last allows two long translations
+to overlap the two rotations. At 85 ms per exposure the 16-visit plan
+wins by 3.673 ms in serial operation. The 17-visit plan wins by
+3.228 ms in concurrent operation.
+
+Run `python -m scripts.check_field_travel --roll` for the [ordered stops
+and modeled times](workcell-web-400-roll-travel.json). Straight-line
+paths have no collision checks. Simultaneous actuation, speeds and
+settling times are assumptions requiring hardware validation.
+
 ### Travel between inspection directions
 
 We compared the six feasible [field schedules](#limiting-field-moves-within-an-inspection-direction)

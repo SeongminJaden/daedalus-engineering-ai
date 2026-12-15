@@ -1,0 +1,235 @@
+{
+  "rate_cap_n_s": 1008,
+  "modeled_rate_n_s": 1008,
+  "command_n": 285.0,
+  "controller_delay_s": 0.003,
+  "deadline_s": 1.354,
+  "requested_reserve_s": 0.0001,
+  "cases": [
+    {
+      "timestamp_jitter_us": 0,
+      "max_consecutive_misses": 0,
+      "maximum_period_us": 1191,
+      "selected": {
+        "period_us": 1191,
+        "maximum_gap_s": 0.001191,
+        "corners": [
+          {
+            "od_m": 0.017992,
+            "id_m": 0.0116,
+            "ready_s": 1.3526851818195325,
+            "reserve_margin_s": 2.381818046754384e-05,
+            "passes": true
+          },
+          {
+            "od_m": 0.017992,
+            "id_m": 0.0118,
+            "ready_s": 1.352652697388506,
+            "reserve_margin_s": 5.630261149397989e-05,
+            "passes": true
+          },
+          {
+            "od_m": 0.018032,
+            "id_m": 0.0116,
+            "ready_s": 1.3527088847640798,
+            "reserve_margin_s": 1.1523592020027706e-07,
+            "passes": true
+          },
+          {
+            "od_m": 0.018032,
+            "id_m": 0.0118,
+            "ready_s": 1.3526764003330534,
+            "reserve_margin_s": 3.259966694663633e-05,
+            "passes": true
+          }
+        ],
+        "passes": true
+      },
+      "next_period": {
+        "period_us": 1192,
+        "maximum_gap_s": 0.001192,
+        "corners": [
+          {
+            "od_m": 0.017992,
+            "id_m": 0.0116,
+            "ready_s": 1.3526851818195325,
+            "reserve_margin_s": 2.281818046754384e-05,
+            "passes": true
+          },
+          {
+            "od_m": 0.017992,
+            "id_m": 0.0118,
+            "ready_s": 1.352652697388506,
+            "reserve_margin_s": 5.5302611493979896e-05,
+            "passes": true
+          },
+          {
+            "od_m": 0.018032,
+            "id_m": 0.0116,
+            "ready_s": 1.3527088847640798,
+            "reserve_margin_s": -8.847640797997229e-07,
+            "passes": false
+          },
+          {
+            "od_m": 0.018032,
+            "id_m": 0.0118,
+            "ready_s": 1.3526764003330534,
+            "reserve_margin_s": 3.159966694663633e-05,
+            "passes": true
+          }
+        ],
+        "passes": false
+      }
+    },
+    {
+      "timestamp_jitter_us": 50,
+      "max_consecutive_misses": 0,
+      "maximum_period_us": 1091,
+      "selected": {
+        "period_us": 1091,
+        "maximum_gap_s": 0.001191,
+        "corners": [
+          {
+            "od_m": 0.017992,
+            "id_m": 0.0116,
+            "ready_s": 1.3526851818195325,
+            "reserve_margin_s": 2.381818046754384e-05,
+            "passes": true
+          },
+          {
+            "od_m": 0.017992,
+            "id_m": 0.0118,
+            "ready_s": 1.352652697388506,
+            "reserve_margin_s": 5.630261149397989e-05,
+            "passes": true
+          },
+          {
+            "od_m": 0.018032,
+            "id_m": 0.0116,
+            "ready_s": 1.3527088847640798,
+            "reserve_margin_s": 1.1523592020027706e-07,
+            "passes": true
+          },
+          {
+            "od_m": 0.018032,
+            "id_m": 0.0118,
+            "ready_s": 1.3526764003330534,
+            "reserve_margin_s": 3.259966694663633e-05,
+            "passes": true
+          }
+        ],
+        "passes": true
+      },
+      "next_period": {
+        "period_us": 1092,
+        "maximum_gap_s": 0.001192,
+        "corners": [
+          {
+            "od_m": 0.017992,
+            "id_m": 0.0116,
+            "ready_s": 1.3526851818195325,
+            "reserve_margin_s": 2.281818046754384e-05,
+            "passes": true
+          },
+          {
+            "od_m": 0.017992,
+            "id_m": 0.0118,
+            "ready_s": 1.352652697388506,
+            "reserve_margin_s": 5.5302611493979896e-05,
+            "passes": true
+          },
+          {
+            "od_m": 0.018032,
+            "id_m": 0.0116,
+            "ready_s": 1.3527088847640798,
+            "reserve_margin_s": -8.847640797997229e-07,
+            "passes": false
+          },
+          {
+            "od_m": 0.018032,
+            "id_m": 0.0118,
+            "ready_s": 1.3526764003330534,
+            "reserve_margin_s": 3.159966694663633e-05,
+            "passes": true
+          }
+        ],
+        "passes": false
+      }
+    },
+    {
+      "timestamp_jitter_us": 50,
+      "max_consecutive_misses": 1,
+      "maximum_period_us": 545,
+      "selected": {
+        "period_us": 545,
+        "maximum_gap_s": 0.00119,
+        "corners": [
+          {
+            "od_m": 0.017992,
+            "id_m": 0.0116,
+            "ready_s": 1.3526851818195325,
+            "reserve_margin_s": 2.481818046754384e-05,
+            "passes": true
+          },
+          {
+            "od_m": 0.017992,
+            "id_m": 0.0118,
+            "ready_s": 1.352652697388506,
+            "reserve_margin_s": 5.73026114939799e-05,
+            "passes": true
+          },
+          {
+            "od_m": 0.018032,
+            "id_m": 0.0116,
+            "ready_s": 1.3527088847640798,
+            "reserve_margin_s": 1.1152359202002771e-06,
+            "passes": true
+          },
+          {
+            "od_m": 0.018032,
+            "id_m": 0.0118,
+            "ready_s": 1.3526764003330534,
+            "reserve_margin_s": 3.3599666946636334e-05,
+            "passes": true
+          }
+        ],
+        "passes": true
+      },
+      "next_period": {
+        "period_us": 546,
+        "maximum_gap_s": 0.001192,
+        "corners": [
+          {
+            "od_m": 0.017992,
+            "id_m": 0.0116,
+            "ready_s": 1.3526851818195325,
+            "reserve_margin_s": 2.281818046754384e-05,
+            "passes": true
+          },
+          {
+            "od_m": 0.017992,
+            "id_m": 0.0118,
+            "ready_s": 1.352652697388506,
+            "reserve_margin_s": 5.5302611493979896e-05,
+            "passes": true
+          },
+          {
+            "od_m": 0.018032,
+            "id_m": 0.0116,
+            "ready_s": 1.3527088847640798,
+            "reserve_margin_s": -8.847640797997229e-07,
+            "passes": false
+          },
+          {
+            "od_m": 0.018032,
+            "id_m": 0.0118,
+            "ready_s": 1.3526764003330534,
+            "reserve_margin_s": 3.159966694663633e-05,
+            "passes": true
+          }
+        ],
+        "passes": false
+      }
+    }
+  ]
+}

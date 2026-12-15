@@ -1049,3 +1049,23 @@ def test_closed_field_travel_and_exposure_crossover():
     for exposure,expected in ((50,17),(100,16)):
         best = min(routes,key=lambda r:r["travel_ms"]+exposure*r["visits"])
         assert best["visits"]==expected
+
+
+def test_roll_overlap_can_favor_a_longer_closed_path():
+    import json
+    from scripts.check_field_travel import motion_time,study
+
+    opts = dict(roll_speed_deg_s=90,roll_acceleration_deg_s2=360,settle_ms=10)
+    # One center, three exposures, two 0.5 s rotations and one settling wait.
+    args = ([(292.5,0,3)],[10,10],100,1000)
+    assert np.isclose(motion_time(*args,**opts,concurrent=False),1.41)
+    assert np.isclose(motion_time(*args,**opts,concurrent=True),1.01)
+    assert motion_time([(0,0,2)],[0,0],100,1000,**opts,concurrent=True)==0
+    data = REFERENCE.parent
+    report = study(data,roll=True)
+    assert report==json.loads((data/"workcell-web-400-roll-travel.json").read_text())
+    serial,_,overlap,_ = report["cases"]
+    for old,new in zip(serial["routes"],overlap["routes"],strict=True):
+        assert old["distance_mm"]<new["distance_mm"]
+        assert old["travel_ms"]>new["travel_ms"]
+    assert serial["equal_exposure_ms"]<85<overlap["equal_exposure_ms"]

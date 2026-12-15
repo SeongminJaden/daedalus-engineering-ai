@@ -1,0 +1,381 @@
+{
+  "control_sha256": "588fe002ff2184a840e29dced6390010665b72a635b9c78b608e856f8ed70121",
+  "cases": [
+    {
+      "roll_speed_deg_s": 90,
+      "roll_acceleration_deg_s2": 360.0,
+      "settle_ms": 10,
+      "concurrent": false,
+      "speed_mm_s": 100,
+      "acceleration_mm_s2": 1000,
+      "routes": [
+        {
+          "pitch_um": 250,
+          "move_cap": 2,
+          "visits": 16,
+          "travel_ms": 2673.891177,
+          "distance_mm": 93.011524,
+          "stops": [
+            {
+              "angle_deg": 0,
+              "offset_um": -750,
+              "exposures": 3
+            },
+            {
+              "angle_deg": 292.5,
+              "offset_um": -250,
+              "exposures": 3
+            },
+            {
+              "angle_deg": 270,
+              "offset_um": 250,
+              "exposures": 3
+            },
+            {
+              "angle_deg": 180,
+              "offset_um": 1000,
+              "exposures": 2
+            },
+            {
+              "angle_deg": 180,
+              "offset_um": -750,
+              "exposures": 3
+            },
+            {
+              "angle_deg": 90,
+              "offset_um": 1000,
+              "exposures": 1
+            },
+            {
+              "angle_deg": 90,
+              "offset_um": -750,
+              "exposures": 1
+            }
+          ]
+        },
+        {
+          "pitch_um": 250,
+          "move_cap": 1,
+          "visits": 17,
+          "travel_ms": 2592.563981,
+          "distance_mm": 92.495405,
+          "stops": [
+            {
+              "angle_deg": 0,
+              "offset_um": -750,
+              "exposures": 3
+            },
+            {
+              "angle_deg": 292.5,
+              "offset_um": -250,
+              "exposures": 3
+            },
+            {
+              "angle_deg": 270,
+              "offset_um": 250,
+              "exposures": 3
+            },
+            {
+              "angle_deg": 180,
+              "offset_um": 1000,
+              "exposures": 2
+            },
+            {
+              "angle_deg": 180,
+              "offset_um": -750,
+              "exposures": 3
+            },
+            {
+              "angle_deg": 90,
+              "offset_um": 250,
+              "exposures": 3
+            }
+          ]
+        }
+      ],
+      "equal_exposure_ms": 81.327196
+    },
+    {
+      "roll_speed_deg_s": 180,
+      "roll_acceleration_deg_s2": 1440.0,
+      "settle_ms": 10,
+      "concurrent": false,
+      "speed_mm_s": 100,
+      "acceleration_mm_s2": 1000,
+      "routes": [
+        {
+          "pitch_um": 250,
+          "move_cap": 2,
+          "visits": 16,
+          "travel_ms": 2173.891177,
+          "distance_mm": 93.011524,
+          "stops": [
+            {
+              "angle_deg": 0,
+              "offset_um": -750,
+              "exposures": 3
+            },
+            {
+              "angle_deg": 292.5,
+              "offset_um": -250,
+              "exposures": 3
+            },
+            {
+              "angle_deg": 270,
+              "offset_um": 250,
+              "exposures": 3
+            },
+            {
+              "angle_deg": 180,
+              "offset_um": 1000,
+              "exposures": 2
+            },
+            {
+              "angle_deg": 180,
+              "offset_um": -750,
+              "exposures": 3
+            },
+            {
+              "angle_deg": 90,
+              "offset_um": 1000,
+              "exposures": 1
+            },
+            {
+              "angle_deg": 90,
+              "offset_um": -750,
+              "exposures": 1
+            }
+          ]
+        },
+        {
+          "pitch_um": 250,
+          "move_cap": 1,
+          "visits": 17,
+          "travel_ms": 2092.563981,
+          "distance_mm": 92.495405,
+          "stops": [
+            {
+              "angle_deg": 0,
+              "offset_um": -750,
+              "exposures": 3
+            },
+            {
+              "angle_deg": 292.5,
+              "offset_um": -250,
+              "exposures": 3
+            },
+            {
+              "angle_deg": 270,
+              "offset_um": 250,
+              "exposures": 3
+            },
+            {
+              "angle_deg": 180,
+              "offset_um": 1000,
+              "exposures": 2
+            },
+            {
+              "angle_deg": 180,
+              "offset_um": -750,
+              "exposures": 3
+            },
+            {
+              "angle_deg": 90,
+              "offset_um": 250,
+              "exposures": 3
+            }
+          ]
+        }
+      ],
+      "equal_exposure_ms": 81.327196
+    },
+    {
+      "roll_speed_deg_s": 90,
+      "roll_acceleration_deg_s2": 360.0,
+      "settle_ms": 10,
+      "concurrent": true,
+      "speed_mm_s": 100,
+      "acceleration_mm_s2": 1000,
+      "routes": [
+        {
+          "pitch_um": 250,
+          "move_cap": 2,
+          "visits": 16,
+          "travel_ms": 2246.489579,
+          "distance_mm": 101.37136,
+          "stops": [
+            {
+              "angle_deg": 0,
+              "offset_um": -750,
+              "exposures": 3
+            },
+            {
+              "angle_deg": 270,
+              "offset_um": 250,
+              "exposures": 3
+            },
+            {
+              "angle_deg": 292.5,
+              "offset_um": -250,
+              "exposures": 3
+            },
+            {
+              "angle_deg": 180,
+              "offset_um": 1000,
+              "exposures": 2
+            },
+            {
+              "angle_deg": 180,
+              "offset_um": -750,
+              "exposures": 3
+            },
+            {
+              "angle_deg": 90,
+              "offset_um": 1000,
+              "exposures": 1
+            },
+            {
+              "angle_deg": 90,
+              "offset_um": -750,
+              "exposures": 1
+            }
+          ]
+        },
+        {
+          "pitch_um": 250,
+          "move_cap": 1,
+          "visits": 17,
+          "travel_ms": 2158.261116,
+          "distance_mm": 117.966974,
+          "stops": [
+            {
+              "angle_deg": 0,
+              "offset_um": -750,
+              "exposures": 3
+            },
+            {
+              "angle_deg": 270,
+              "offset_um": 250,
+              "exposures": 3
+            },
+            {
+              "angle_deg": 180,
+              "offset_um": 1000,
+              "exposures": 2
+            },
+            {
+              "angle_deg": 180,
+              "offset_um": -750,
+              "exposures": 3
+            },
+            {
+              "angle_deg": 90,
+              "offset_um": 250,
+              "exposures": 3
+            },
+            {
+              "angle_deg": 292.5,
+              "offset_um": -250,
+              "exposures": 3
+            }
+          ]
+        }
+      ],
+      "equal_exposure_ms": 88.228463
+    },
+    {
+      "roll_speed_deg_s": 180,
+      "roll_acceleration_deg_s2": 1440.0,
+      "settle_ms": 10,
+      "concurrent": true,
+      "speed_mm_s": 100,
+      "acceleration_mm_s2": 1000,
+      "routes": [
+        {
+          "pitch_um": 250,
+          "move_cap": 2,
+          "visits": 16,
+          "travel_ms": 1772.175013,
+          "distance_mm": 93.011524,
+          "stops": [
+            {
+              "angle_deg": 0,
+              "offset_um": -750,
+              "exposures": 3
+            },
+            {
+              "angle_deg": 292.5,
+              "offset_um": -250,
+              "exposures": 3
+            },
+            {
+              "angle_deg": 270,
+              "offset_um": 250,
+              "exposures": 3
+            },
+            {
+              "angle_deg": 180,
+              "offset_um": 1000,
+              "exposures": 2
+            },
+            {
+              "angle_deg": 180,
+              "offset_um": -750,
+              "exposures": 3
+            },
+            {
+              "angle_deg": 90,
+              "offset_um": 1000,
+              "exposures": 1
+            },
+            {
+              "angle_deg": 90,
+              "offset_um": -750,
+              "exposures": 1
+            }
+          ]
+        },
+        {
+          "pitch_um": 250,
+          "move_cap": 1,
+          "visits": 17,
+          "travel_ms": 1690.847818,
+          "distance_mm": 92.495405,
+          "stops": [
+            {
+              "angle_deg": 0,
+              "offset_um": -750,
+              "exposures": 3
+            },
+            {
+              "angle_deg": 292.5,
+              "offset_um": -250,
+              "exposures": 3
+            },
+            {
+              "angle_deg": 270,
+              "offset_um": 250,
+              "exposures": 3
+            },
+            {
+              "angle_deg": 180,
+              "offset_um": 1000,
+              "exposures": 2
+            },
+            {
+              "angle_deg": 180,
+              "offset_um": -750,
+              "exposures": 3
+            },
+            {
+              "angle_deg": 90,
+              "offset_um": 250,
+              "exposures": 3
+            }
+          ]
+        }
+      ],
+      "equal_exposure_ms": 81.327195
+    }
+  ]
+}

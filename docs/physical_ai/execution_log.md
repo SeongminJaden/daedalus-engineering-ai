@@ -13726,3 +13726,23 @@ control should account for sensor roll and settling. The public guide
 was checked on 2026-12-15. Sign-in still blocks verification of the
 last confirmed 13 pending reports and 43 credits. No upload or new
 report. Check organizer replies before service retests.
+
+### Controller period at a fixed force ramp cap
+
+For the 285 N pickup with 100 µs reserve and a 1008 N/s nominal cap,
+the maximum integer sampling period is 1191 µs with ideal timestamps.
+Independent ±50 µs timestamp errors reduce this to 1091 µs. Allowing
+one skipped update reduces it to 545 µs. The next integer period
+fails at the limiting shaft corner in each case. These calculations
+assume arbitrary initial phase and sample only final readiness.
+
+Run `python -m scripts.check_transfer_holding --period-budget` for the
+[boundary replays](offset-grip-transfer-period.json). A 1004 N/s cap
+admits no positive period with that timestamp error.
+
+The offline WEB job 400 [sensor roll study](pai-2-compression.md#overlapping-field-motion-and-sensor-roll)
+found a route preference reversal at 85 ms per exposure. Check swept
+clearance before using the longer path. The public guide was checked
+on 2026-12-15. Sign-in still blocks verification of the last confirmed
+13 pending reports and 43 credits. No upload or new report. Check
+organizer replies before any service retest.
