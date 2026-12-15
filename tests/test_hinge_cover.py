@@ -1445,3 +1445,33 @@ def test_return_contact_matches_archived_peak_and_two_separate_intervals():
     assert np.isclose(b-a+d-c,decoded["contact_mm"])
     assert np.isclose(decoded["percent"],91.016797)
     assert decoded["min_gap_um"]==-171.762943
+
+
+def test_local_lift_propagates_an_interior_peak_in_both_directions():
+    from scripts.check_return_contact import lift_profile
+
+    floor = [[-20.,0,-20],[40.,0,-20],[-20.,0,40]]
+    peak = [[9.9,.4,0],[10.,.4,1],[10.1,.4,0]]
+    triangles = np.array([floor,peak])
+    profile = lift_profile(triangles,np.array([0.,0]),np.array([20.,0]),4,10)
+    assert profile["lift_um"]==[200,250,250,250,200]
+    assert profile["lower_gap_um"]==100
+
+
+def test_return_lift_distance_average_and_slope():
+    import json
+
+    report = json.loads(REFERENCE.with_name("workcell-web-400-return-lift.json").read_text())
+    control = json.loads(REFERENCE.with_name("workcell-web-400-return-contact.json").read_text())
+    for key in ("route_sha256","sha256","target","length_mm"):
+        assert report[key]==control[key]
+    assert all(max(row["lift_um"])==0 for row in report["results"]["workcell.glb"])
+    fixed,free,limited,fine = report["results"]["decoded.glb"]
+    assert fixed["lift_um"]==[272,272]
+    assert free["mean_um"]<fine["mean_um"]<limited["mean_um"]<fixed["mean_um"]
+    for row in (fixed,free,limited,fine):
+        assert row["lower_gap_um"]>=row["reserve_um"]==100
+        v = np.array(row["lift_um"])
+        assert np.isclose(row["mean_um"],np.mean((v[1:]+v[:-1])/2))
+        if row["slope_limit_um_mm"]:
+            assert max(abs(np.diff(v)))*row["segments"]/report["length_mm"]<=10+1e-10

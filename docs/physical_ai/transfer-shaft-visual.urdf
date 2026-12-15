@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot name="transfer_shaft_blank">
+  <link name="transfer_shaft">
+    <inertial>
+      <origin xyz="0.1 0 0" rpy="0 0 0" />
+      <mass value="0.19492804594882754" />
+      <inertia ixx="1.409775338737453e-05" ixy="0" ixz="0" iyy="0.0006568090298564459" iyz="0" izz="0.0006568090298564459" />
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="transfer-shaft-visual.obj" />
+      </geometry>
+    </visual>
+  </link>
+</robot>

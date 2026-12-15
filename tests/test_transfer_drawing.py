@@ -77,3 +77,40 @@ def test_urdf_hollow_shaft_inertial_frame_and_si_tensor():
     assert float(link.find("inertial/mass").get("value")) == pytest.approx(mass,rel=1e-12)
     inertia = {k:float(v) for k,v in link.find("inertial/inertia").attrib.items()}
     assert inertia == pytest.approx(dict(ixx=axial,iyy=transverse,izz=transverse,ixy=0,ixz=0,iyz=0),rel=1e-12)
+
+
+def test_visual_urdf_resolves_watertight_tube_in_metres(tmp_path):
+    import numpy as np
+    import trimesh
+
+    data = Path(__file__).resolve().parents[1]/"docs/physical_ai"
+    urdf = tmp_path/"transfer-shaft-visual.urdf"
+    drawing.export_visual_urdf(data,urdf)
+    assert urdf.read_bytes() == (data/urdf.name).read_bytes()
+    link = ET.parse(urdf).getroot().find("link")
+    original = ET.parse(data/"transfer-shaft.urdf").getroot().find("link")
+    assert link.find("inertial/inertia").attrib == original.find("inertial/inertia").attrib
+    assert link.find("collision") is None
+    reference = link.find("visual/geometry/mesh")
+    assert reference.attrib == {"filename":"transfer-shaft-visual.obj"}
+    obj = urdf.parent/reference.get("filename")
+    assert obj.read_bytes() == (data/obj.name).read_bytes()
+    mesh = trimesh.load_mesh(obj)
+    assert mesh.is_watertight and mesh.is_winding_consistent and mesh.is_volume
+    assert mesh.body_count == 1 and mesh.euler_number == 0
+    assert mesh.bounds == pytest.approx(np.array([[0,-.009596,-.009596],[.2,.009596,.009596]]))
+    # Intersect every longitudinal triangle edge with the transverse midplane.
+    section = []
+    for triangle in mesh.triangles:
+        for a,b in zip(triangle,np.roll(triangle,-1,axis=0),strict=True):
+            if min(a[0],b[0])<.1<max(a[0],b[0]):
+                section.append(np.linalg.norm((a[1:]+b[1:])/2))
+    radial = np.array(section)
+    for group,radius in ((radial[radial<.008],.00725),(radial[radial>=.008],.009596)):
+        assert group.max() == pytest.approx(radius,abs=1e-12)
+        assert group.min() >= radius-10e-6
+    # A cap spanning the axis would intersect a straight axial ray.
+    for triangle in mesh.triangles:
+        yz = triangle[:,1:]
+        cross = yz[:,0]*np.roll(yz[:,1],-1)-yz[:,1]*np.roll(yz[:,0],-1)
+        assert not (np.all(cross>0) or np.all(cross<0))

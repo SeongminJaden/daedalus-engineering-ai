@@ -1,4 +1,5 @@
 """Continuous underside interference on the seventh return leg of job 400."""
+import argparse
 import hashlib
 import json
 from pathlib import Path
@@ -51,7 +52,27 @@ def contact_intervals(triangles,start,end,*,half=4.,height=.25):
     return merged
 
 
-def study(root,data):
+def lift_profile(triangles,start,end,segments,slope=None,reserve_um=100):
+    """Bound the required lift on each segment by its highest swept point."""
+    points = np.linspace(start,end,segments+1)
+    step_mm = np.linalg.norm(end-start)/segments
+    gaps = np.array([250-1000*swept_peak(triangles,a,b) for a,b in zip(points,points[1:])])
+    required = np.maximum(0,np.ceil(reserve_um-gaps))
+    # Each endpoint covers both adjacent segments, including between-node peaks.
+    nodes = np.maximum(np.r_[0,required],np.r_[required,0])
+    if slope is not None:
+        limit = slope*step_mm
+        for view in (nodes,nodes[::-1]):
+            for i in range(1,len(view)):
+                view[i] = max(view[i],view[i-1]-limit)
+    low = np.minimum(nodes[:-1],nodes[1:])
+    return dict(segments=segments,reserve_um=reserve_um,slope_limit_um_mm=slope,
+                lift_um=nodes.tolist(),mean_um=float(np.mean((nodes[:-1]+nodes[1:])/2)),
+                internal_vertical_travel_um=float(np.abs(np.diff(nodes)).sum()),
+                lower_gap_um=float((gaps+low).min()))
+
+
+def study(root,data,*,lift=False):
     prior = json.loads((data/"workcell-web-400-dropout-clearance.json").read_text())
     raw = (data/"workcell-web-400-dropout-travel.json").read_bytes()
     if hashlib.sha256(raw).hexdigest()!=prior["route_sha256"]:
@@ -74,6 +95,10 @@ def study(root,data):
         keep = ((xz.min(axis=1)<=np.maximum(start,end)+4)&
                 (xz.max(axis=1)>=np.minimum(start,end)-4)).all(axis=1)
         local = triangles[keep]
+        if lift:
+            results[filename] = [lift_profile(local,start,end,n,slope)
+                                 for n,slope in ((1,None),(16,None),(16,10),(32,10))]
+            continue
         intervals = contact_intervals(local,start,end)
         fraction = sum(b-a for a,b in intervals)
         results[filename] = dict(intervals_mm=(np.array(intervals)*length).tolist(),
@@ -84,5 +109,8 @@ def study(root,data):
 
 
 if __name__=="__main__":
-    print(json.dumps(study(Path("artifacts/beta/complex-workcell-001"),Path("docs/physical_ai")),
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--lift",action="store_true",help="Compare fixed and local lift for a 100 µm reserve")
+    args = parser.parse_args()
+    print(json.dumps(study(Path("artifacts/beta/complex-workcell-001"),Path("docs/physical_ai"),lift=args.lift),
                      indent=2,allow_nan=False))

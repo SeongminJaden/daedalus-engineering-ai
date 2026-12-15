@@ -4883,6 +4883,32 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Fixed and local return lift
+
+For the nominal 22.111 mm return at bushing-2-8, a fixed 272 µm lift
+keeps the 8 mm square at least 100.237 µm above the decoded surface.
+The original mesh clears the 100 µm reserve without lifting.
+The table compares [decoded profiles](workcell-web-400-return-lift.json)
+at the same starting datum of Y = 787.250 mm.
+
+| Segments | Slope ceiling (µm/mm) | Distance-weighted mean lift (µm) | Peak lift (µm) | Vertical travel within leg (µm) |
+| ---: | ---: | ---: | ---: | ---: |
+| 1 | Fixed | 272 | 272 | 0 |
+| 16 | Unrestricted | 214 | 272 | 208 |
+| 16 | 10 | 250.408 | 272 | 110.553 |
+| 32 | 10 | 249.868 | 272 | 117.462 |
+
+Each endpoint covers the tallest point swept across either adjacent
+segment. Forward and backward passes raise nodes to enforce an illustrative
+1% slope ceiling. Linear interpolation therefore preserves the reserve
+between nodes. The 32-segment profile saves 8.14% in mean lift while
+adding 117.462 µm of vertical motion within the return. The fixed
+profile needs no vertical motion during the leg. This comparison excludes
+entry and exit transitions, positioning error, tilt and drive dynamics.
+No cycle time or energy saving follows from the mean height alone.
+
+Run `python -m scripts.check_return_contact --lift` on the archived pair.
+
 ### Distance in interference
 
 For the seven-stop route at bushing-2-8, the nominal 8 mm square at

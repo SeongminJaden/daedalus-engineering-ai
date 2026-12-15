@@ -89,9 +89,13 @@ def render_shaft(data):
 
 def render_urdf(data):
     """Emit a free-standing inertial link with X along the concentric through bore."""
+    blank = selected_shaft(data)
+    return _shaft_urdf(blank)
+
+
+def _shaft_urdf(blank, mesh_filename=None):
     from xml.etree import ElementTree as ET
 
-    blank = selected_shaft(data)
     length = blank.length_mm/1000
     outer = blank.od_mm/2000
     inner = blank.bore_mm/2000
@@ -106,8 +110,40 @@ def render_urdf(data):
     ET.SubElement(inertial,"mass",value=str(mass))
     ET.SubElement(inertial,"inertia",ixx=str(axial),ixy="0",ixz="0",
                   iyy=str(transverse),iyz="0",izz=str(transverse))
+    if mesh_filename is not None:
+        visual = ET.SubElement(link,"visual")
+        geometry = ET.SubElement(visual,"geometry")
+        ET.SubElement(geometry,"mesh",filename=mesh_filename)
     ET.indent(robot,space="  ")
     return ET.tostring(robot,encoding="unicode",xml_declaration=True)+"\n"
+
+
+def export_visual_urdf(data, destination):
+    """Triangulate four concentric rings with a maximum 10 µm radial chord error."""
+    if destination.suffix.lower()!=".urdf":
+        raise ValueError("Use a .urdf destination for the visual link")
+    blank = selected_shaft(data)
+    outer,bore = blank.od_mm/2000,blank.bore_mm/2000
+    # Rounding the segment count up to a multiple of four preserves the OD extrema.
+    sectors = 4*math.ceil(math.pi/(4*math.acos(1-10e-6/outer)))
+    mesh = destination.with_suffix(".obj")
+    lines = ["# Transfer shaft blank. Coordinates in metres, +X from left end.",
+             "o transfer_shaft"]
+    for x,radius in ((0,outer),(blank.length_mm/1000,outer),(0,bore),(blank.length_mm/1000,bore)):
+        for i in range(sectors):
+            theta = i*math.tau/sectors
+            lines.append(f"v {x:.12f} {radius*math.cos(theta):.12f} {radius*math.sin(theta):.12f}")
+    for i in range(sectors):
+        j = (i+1)%sectors
+        # Outer wall, bore wall, left end annulus and right end annulus.
+        for quad in ((i,j,sectors+j,sectors+i),
+                     (2*sectors+i,3*sectors+i,3*sectors+j,2*sectors+j),
+                     (i,2*sectors+i,2*sectors+j,j),
+                     (sectors+i,sectors+j,3*sectors+j,3*sectors+i)):
+            a,b,c,d = (k+1 for k in quad)
+            lines.extend((f"f {a} {b} {c}",f"f {a} {c} {d}"))
+    mesh.write_text("\n".join(lines)+"\n",encoding="ascii")
+    destination.write_text(_shaft_urdf(blank,mesh.name),encoding="utf-8")
 
 
 def audit_step(path, blank):
@@ -166,8 +202,11 @@ if __name__ == "__main__":
     mode.add_argument("--output",type=Path,help="SVG destination")
     mode.add_argument("--step",type=Path,help="Export and verify nominal STEP instead of SVG")
     mode.add_argument("--urdf",type=Path,help="Export a single inertial link in SI units")
+    mode.add_argument("--visual-urdf",type=Path,help="Export a visual URDF and adjacent bore-preserving OBJ in metres")
     args = parser.parse_args()
-    if args.urdf:
+    if args.visual_urdf:
+        export_visual_urdf(root/"docs/physical_ai",args.visual_urdf)
+    elif args.urdf:
         args.urdf.write_text(render_urdf(root/"docs/physical_ai"),encoding="utf-8")
     elif args.step:
         volume = export_shaft_step(root/"docs/physical_ai",args.step)

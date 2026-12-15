@@ -14050,3 +14050,16 @@ The source clears it. Next, compare a local lift with a fixed lift
 under the same nominal height assumption. The public WEB guide was
 checked. Login is still required to refresh replies and credits
 (last confirmed 13 pending and 43 credits). No upload or new report.
+
+### Hollow shaft visualization and local return lift
+
+2026-12-16 KST. The [visual URDF](transfer-shaft-visual.urdf) references
+an adjacent [OBJ](transfer-shaft-visual.obj) with an open bore, 576
+triangles and less than 10 µm radial chord error. The analytical inertia
+is unchanged. No collision shape or hardware validation is implied.
+
+The [offline job 400 comparison](pai-2-compression.md#fixed-and-local-return-lift)
+found that local lift reduces mean height but preserves the peak demand
+of 272 µm. Next, evaluate transition costs including both endpoints.
+The WEB guide was reviewed. Sign-in still blocks checking responses and
+balance (last confirmed 13 pending and 43 credits). No upload or report.
