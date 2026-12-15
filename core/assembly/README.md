@@ -9753,3 +9753,21 @@ The illustrative values reduce acceleration from 800 to approximately
 1.1 s free-motion allowance, but no robust preload command reaches the
 1.315 s ready deadline at the specified ramp rate. The closing torque
 calculation describes the subsequent loaded phase.
+
+#### Determine the motor torque needed for pickup
+
+The same `ready_selection.minimum_dynamic_motor_torque` report solves for
+the minimum motor-side torque at the mechanically preferred and lowest
+admissible grid commands. It deducts buildup, delay and settling from the
+ready deadline and applies the separate free-approach budget. The shorter
+time sets the acceleration requirement. The inversion uses the appropriate
+triangular or speed-limited trapezoidal motion profile and preserves the
+specified motor speed and acceleration limits.
+
+At **254 N**, the example requires **0.097816 N·m** nominally and
+**0.099223 N·m** with the bounded ramp shortfall and delay (rounded
+upward). The latter corresponds to **792.229476 rad/s²**, governed by
+the ready deadline. At the preferred **266 N** even the requested
+800 rad/s² acceleration limit is insufficient. A torque increase alone
+cannot qualify that command. These are free-motion dynamic ratings. The
+loaded screw closing torque is assessed separately.

@@ -11,7 +11,7 @@ from scripts.check_hinge_scan import spot_average
 from scripts.measure_roller_visibility import first_hits
 
 
-def read_spots(meshes, name, center, offsets, step):
+def read_spots(meshes, name, center, offsets, step, dense=False):
     # Include the ±50 µm shift and 40 µm half spot around each fixed site.
     axis = np.arange(-90,90+step,step)
     grid = np.array([(x,z) for x in axis for z in axis])
@@ -31,6 +31,8 @@ def read_spots(meshes, name, center, offsets, step):
         raise ValueError(f"Unexpected first hit at {name}")
     field = ((depth-.787)*1000).reshape(len(axis),len(axis),len(offsets))
     averaged = spot_average(field,int(40/step))
+    if dense:
+        return averaged.reshape(-1,len(offsets))
     stride = int(5/step)
     return averaged[::stride,::stride].reshape(441,len(offsets))
 
@@ -110,9 +112,10 @@ def mirrored_offsets(offsets):
     return np.vstack((offsets,offsets*[1,-1]+[0,3970]))
 
 
-def window_masks(offsets, widths=False, continuous=False):
+def window_masks(offsets, widths=False, continuous=False, pitch=5):
     """Full 80 µm spots inside a 4.5 mm field for each shift used by read_spots."""
-    shifts = np.array([(x,z) for x in range(-50,51,5) for z in range(-50,51,5)])
+    axis = np.arange(-50,50+pitch,pitch)
+    shifts = np.array([(x,z) for x in axis for z in axis])
     relative = mirrored_offsets(offsets)-[-1000,1985]
     masks = []
     for _ in range(4):
@@ -235,7 +238,53 @@ def continuous_window(result, offsets):
     return bounded
 
 
-def mirrored_visits(scenes, name, axis, offsets, step, bound, limit, masks=None, resize=False):
+def dense_replay(result, offsets):
+    raw = Path("docs/physical_ai/workcell-web-400-continuous.json").read_bytes()
+    prior = json.loads(raw)
+    if result["sha256"]!=prior["sha256"]:
+        raise ValueError("Changed workcell")
+    widths = window_masks(offsets,continuous=True,pitch=2.5)
+    rows = result["rows"]
+    baseline = {r["name"] for r in rows if sum(r["minimum_outliers"])>2}
+    cases = []
+    for case in prior["cases"]:
+        angle = case["interval_deg"][1]
+        side = case["sufficient_side_um"]
+        plans = []
+        for plan in case["plans"]:
+            def retained_at(width):
+                retained = set()
+                for row in rows:
+                    count = 0
+                    for stop in plan["schedule"]:
+                        i = stop["angle_deg"]//90
+                        bad = row["bad"][i]
+                        count += stop["four_site"]*int(bad[:,:4].sum(axis=1).min())
+                        count += stop["eight_site"]*int((bad & (widths[i][angle]<=width)).sum(axis=1).min())
+                    if count>2:
+                        retained.add(row["name"])
+                return retained
+
+            retained = retained_at(side)
+            low,high = side,int(np.ceil(max(turn[angle].max() for turn in widths)))
+            if not baseline<=retained_at(high):
+                high = None
+            else:
+                while low<high:
+                    mid = (low+high)//2
+                    if baseline<=retained_at(mid):
+                        high = mid
+                    else:
+                        low = mid+1
+            plans.append(dict(blocked_deg=plan["blocked_deg"],retained=len(retained & baseline),
+                              lost=sorted(baseline-retained),additional=sorted(retained-baseline),
+                              restored_side_um=high))
+        cases.append(dict(interval_deg=case["interval_deg"],side_um=side,plans=plans))
+    return dict(sha256=result["sha256"],reference_sha256=hashlib.sha256(raw).hexdigest(),
+                step_um=result["step_um"],registration_count=41**2,baseline=sorted(baseline),cases=cases)
+
+
+def mirrored_visits(scenes, name, axis, offsets, step, bound, limit, masks=None, resize=False, dense=False):
     """Probe reflected sites in one visit, sharing the XZ registration shift."""
     local = np.array([.017005,-.001985])
     pattern = mirrored_offsets(offsets)
@@ -243,11 +292,12 @@ def mirrored_visits(scenes, name, axis, offsets, step, bound, limit, masks=None,
     visible = {}
     samples = []
     for i in range(4):
-        source,export = [read_spots(scene,name,axis+local,pattern,step) for scene in scenes]
+        source,export = [read_spots(scene,name,axis+local,pattern,step,dense=dense) for scene in scenes]
         if (np.abs(source)+bound>limit).any():
             raise ValueError(f"Source outside height gate at {name}")
         bad = np.abs(export)-bound>limit
-        original.append(int(bad[:,:4].sum(axis=1).min()))
+        control = bad.reshape(41,41,8)[::2,::2].reshape(-1,8) if dense else bad
+        original.append(int(control[:,:4].sum(axis=1).min()))
         paired.append(int(bad.sum(axis=1).min()))
         if resize:
             samples.append(bad)
@@ -264,8 +314,10 @@ def mirrored_visits(scenes, name, axis, offsets, step, bound, limit, masks=None,
                 opposite_totals=[paired[0]+paired[2],paired[1]+paired[3]])
 
 
-def study(root, step=5, turns=False, subsets=False, holdout=False, mirror=False, window=False, refit=False, resize=False, continuous=False):
-    resize = resize or continuous
+def study(root, step=5, turns=False, subsets=False, holdout=False, mirror=False, window=False, refit=False, resize=False, continuous=False, dense=False):
+    if dense:
+        step = 2.5
+    resize = resize or continuous or dense
     window = window or refit
     mirror = mirror or window or resize
     subsets = subsets or holdout
@@ -288,7 +340,7 @@ def study(root, step=5, turns=False, subsets=False, holdout=False, mirror=False,
             name = f"bushing-{tray}-{j}"
             axis = np.array([x+(j%3-1)*.07,-.62-(j//3-1)*.07])
             if mirror:
-                rows.append(mirrored_visits(scenes,name,axis,offsets,step,prior["depth_bound_mm"],chosen["height_gate_mm"],masks,resize))
+                rows.append(mirrored_visits(scenes,name,axis,offsets,step,prior["depth_bound_mm"],chosen["height_gate_mm"],masks,resize,dense))
                 continue
             if turns:
                 rows.append(quarter_turns(scenes,name,axis,offsets,step,prior["depth_bound_mm"],chosen["height_gate_mm"],tables))
@@ -307,6 +359,8 @@ def study(root, step=5, turns=False, subsets=False, holdout=False, mirror=False,
         if any(a["name"]!=b["name"] or a["minimum_outliers"]!=b["minimum_outliers"]
                for a,b in zip(rows,reference["rows"],strict=True)):
             raise ValueError("Original four-site control changed")
+        if dense:
+            return dense_replay(result,offsets)
         if continuous:
             return continuous_window(result,offsets)
         if resize:
@@ -347,6 +401,7 @@ if __name__=="__main__":
     parser.add_argument("--step",type=float,choices=(2.5,5),default=5)
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--holdout",action="store_true",help="Fit on three trays and score the fourth")
+    mode.add_argument("--dense",action="store_true",help="Replay fixed schedules on 41 by 41 registration shifts")
     mode.add_argument("--continuous",action="store_true",help="Bound every roll within two and five degrees of 45")
     mode.add_argument("--resize",action="store_true",help="Size the square field for full recovery from 4500 um upward")
     mode.add_argument("--refit",action="store_true",help="Fit shared schedules across sampled roll errors")

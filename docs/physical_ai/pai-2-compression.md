@@ -4883,6 +4883,29 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Replaying frozen plans at 1681 registrations
+
+We held the archived mixed inspection plans fixed and halved the spacing
+between registration samples from 5 to 2.5 µm in both axes. This gives
+1,681 shifts over the same ±50 µm range. The spot integration step
+remained 2.5 µm. Every other row and column reproduced the original
+four-site minima. We retained the original 13 target IDs.
+
+| Continuous roll | Original side | IDs retained with 0° blocked | Restored side |
+| --- | ---: | ---: | ---: |
+| 43° through 47° | 4.516 mm | 12 | 4.519 mm |
+| 40° through 50° | 4.574 mm | 12 | 4.577 mm |
+
+Both plans lost the guarantee for bushing-1-6. For the other three
+blockages the original sides retained all 13 guarantees. We searched
+whole-micrometer increments from each original side while keeping the
+schedule and center fixed. The restored sides cover the finer samples
+under the conservative continuous-roll test. Intermediate translations
+remain unverified. A lost guarantee does not establish a physical miss.
+
+Run `python -m scripts.check_bushing_transfer --dense` for the
+[frozen schedule hash, target IDs and field widths](workcell-web-400-dense.json).
+
 ### Continuous roll under clipping
 
 The sampled angles provide a lower bound on the field needed for a

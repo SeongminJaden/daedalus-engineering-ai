@@ -57,6 +57,53 @@
     },
     "approach_s": 1.0616745445538582,
     "status": "approach_budget_exceeded",
+    "nominal_torque": {
+      "mechanically_preferred": {
+        "index": 20,
+        "command_n": 300.0,
+        "minimum_dynamic_motor_torque_nm": 0.09999431619954464,
+        "status": "feasible",
+        "current_rating_passes": false,
+        "governing_budgets": [
+          "ready"
+        ],
+        "required_acceleration_rad_s2": 799.9431619954463
+      },
+      "weakest_mechanical": {
+        "index": 19,
+        "command_n": 285.0,
+        "minimum_dynamic_motor_torque_nm": 0.09546663953069315,
+        "status": "feasible",
+        "current_rating_passes": false,
+        "governing_budgets": [
+          "ready"
+        ],
+        "required_acceleration_rad_s2": 754.6663953069313
+      }
+    },
+    "bounded_torque": {
+      "mechanically_preferred": {
+        "index": 20,
+        "command_n": 300.0,
+        "minimum_dynamic_motor_torque_nm": null,
+        "status": "acceleration_limit",
+        "current_rating_passes": false,
+        "governing_budgets": [
+          "ready"
+        ]
+      },
+      "weakest_mechanical": {
+        "index": 19,
+        "command_n": 285.0,
+        "minimum_dynamic_motor_torque_nm": 0.09688198194844386,
+        "status": "feasible",
+        "current_rating_passes": false,
+        "governing_budgets": [
+          "ready"
+        ],
+        "required_acceleration_rad_s2": 768.8198194844384
+      }
+    },
     "command_n": null,
     "ready_s": null
   },
@@ -118,6 +165,53 @@
     },
     "approach_s": 1.0396965225758361,
     "status": "no_ready_command",
+    "nominal_torque": {
+      "mechanically_preferred": {
+        "index": 20,
+        "command_n": 300.0,
+        "minimum_dynamic_motor_torque_nm": 0.09999431619954464,
+        "status": "feasible",
+        "current_rating_passes": false,
+        "governing_budgets": [
+          "ready"
+        ],
+        "required_acceleration_rad_s2": 799.9431619954463
+      },
+      "weakest_mechanical": {
+        "index": 19,
+        "command_n": 285.0,
+        "minimum_dynamic_motor_torque_nm": 0.09546663953069315,
+        "status": "feasible",
+        "current_rating_passes": false,
+        "governing_budgets": [
+          "ready"
+        ],
+        "required_acceleration_rad_s2": 754.6663953069313
+      }
+    },
+    "bounded_torque": {
+      "mechanically_preferred": {
+        "index": 20,
+        "command_n": 300.0,
+        "minimum_dynamic_motor_torque_nm": null,
+        "status": "acceleration_limit",
+        "current_rating_passes": false,
+        "governing_budgets": [
+          "ready"
+        ]
+      },
+      "weakest_mechanical": {
+        "index": 19,
+        "command_n": 285.0,
+        "minimum_dynamic_motor_torque_nm": 0.09688198194844386,
+        "status": "feasible",
+        "current_rating_passes": false,
+        "governing_budgets": [
+          "ready"
+        ],
+        "required_acceleration_rad_s2": 768.8198194844384
+      }
+    },
     "command_n": null,
     "ready_s": null
   },
@@ -179,6 +273,53 @@
     },
     "approach_s": 1.0171401315983926,
     "status": "no_ready_command",
+    "nominal_torque": {
+      "mechanically_preferred": {
+        "index": 20,
+        "command_n": 300.0,
+        "minimum_dynamic_motor_torque_nm": 0.09999431619954464,
+        "status": "feasible",
+        "current_rating_passes": false,
+        "governing_budgets": [
+          "ready"
+        ],
+        "required_acceleration_rad_s2": 799.9431619954463
+      },
+      "weakest_mechanical": {
+        "index": 19,
+        "command_n": 285.0,
+        "minimum_dynamic_motor_torque_nm": 0.09546663953069315,
+        "status": "feasible",
+        "current_rating_passes": true,
+        "governing_budgets": [
+          "ready"
+        ],
+        "required_acceleration_rad_s2": 754.6663953069313
+      }
+    },
+    "bounded_torque": {
+      "mechanically_preferred": {
+        "index": 20,
+        "command_n": 300.0,
+        "minimum_dynamic_motor_torque_nm": null,
+        "status": "acceleration_limit",
+        "current_rating_passes": false,
+        "governing_budgets": [
+          "ready"
+        ]
+      },
+      "weakest_mechanical": {
+        "index": 19,
+        "command_n": 285.0,
+        "minimum_dynamic_motor_torque_nm": 0.09688198194844386,
+        "status": "feasible",
+        "current_rating_passes": false,
+        "governing_budgets": [
+          "ready"
+        ],
+        "required_acceleration_rad_s2": 768.8198194844384
+      }
+    },
     "command_n": null,
     "ready_s": null
   },
@@ -240,6 +381,53 @@
     },
     "approach_s": 1.0137224966018101,
     "status": "feasible",
+    "nominal_torque": {
+      "mechanically_preferred": {
+        "index": 20,
+        "command_n": 300.0,
+        "minimum_dynamic_motor_torque_nm": 0.09999431619954464,
+        "status": "feasible",
+        "current_rating_passes": false,
+        "governing_budgets": [
+          "ready"
+        ],
+        "required_acceleration_rad_s2": 799.9431619954463
+      },
+      "weakest_mechanical": {
+        "index": 19,
+        "command_n": 285.0,
+        "minimum_dynamic_motor_torque_nm": 0.09546663953069315,
+        "status": "feasible",
+        "current_rating_passes": true,
+        "governing_budgets": [
+          "ready"
+        ],
+        "required_acceleration_rad_s2": 754.6663953069313
+      }
+    },
+    "bounded_torque": {
+      "mechanically_preferred": {
+        "index": 20,
+        "command_n": 300.0,
+        "minimum_dynamic_motor_torque_nm": null,
+        "status": "acceleration_limit",
+        "current_rating_passes": false,
+        "governing_budgets": [
+          "ready"
+        ]
+      },
+      "weakest_mechanical": {
+        "index": 19,
+        "command_n": 285.0,
+        "minimum_dynamic_motor_torque_nm": 0.09688198194844386,
+        "status": "feasible",
+        "current_rating_passes": true,
+        "governing_budgets": [
+          "ready"
+        ],
+        "required_acceleration_rad_s2": 768.8198194844384
+      }
+    },
     "command_n": 285.0,
     "ready_s": 1.353601284480598
   },
@@ -301,6 +489,53 @@
     },
     "approach_s": 1.0039822368615505,
     "status": "feasible",
+    "nominal_torque": {
+      "mechanically_preferred": {
+        "index": 20,
+        "command_n": 300.0,
+        "minimum_dynamic_motor_torque_nm": 0.09999431619954464,
+        "status": "feasible",
+        "current_rating_passes": true,
+        "governing_budgets": [
+          "ready"
+        ],
+        "required_acceleration_rad_s2": 799.9431619954463
+      },
+      "weakest_mechanical": {
+        "index": 19,
+        "command_n": 285.0,
+        "minimum_dynamic_motor_torque_nm": 0.09546663953069315,
+        "status": "feasible",
+        "current_rating_passes": true,
+        "governing_budgets": [
+          "ready"
+        ],
+        "required_acceleration_rad_s2": 754.6663953069313
+      }
+    },
+    "bounded_torque": {
+      "mechanically_preferred": {
+        "index": 20,
+        "command_n": 300.0,
+        "minimum_dynamic_motor_torque_nm": null,
+        "status": "acceleration_limit",
+        "current_rating_passes": false,
+        "governing_budgets": [
+          "ready"
+        ]
+      },
+      "weakest_mechanical": {
+        "index": 19,
+        "command_n": 285.0,
+        "minimum_dynamic_motor_torque_nm": 0.09688198194844386,
+        "status": "feasible",
+        "current_rating_passes": true,
+        "governing_budgets": [
+          "ready"
+        ],
+        "required_acceleration_rad_s2": 768.8198194844384
+      }
+    },
     "command_n": 285.0,
     "ready_s": 1.3438610247403384
   }

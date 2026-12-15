@@ -162,6 +162,8 @@ def study(data, *, placement=False, capacity=False, acceleration=False, timed=Fa
                                                 if dynamics:
                                                     rows.append(dict(inputs=grasp_result["inputs"],dynamics=motion["motor_dynamics"],
                                                         approach_s=motion["minimum_time_s"],status=choice["status"],
+                                                        nominal_torque=choice["nominal_selection"]["minimum_dynamic_motor_torque"],
+                                                        bounded_torque=choice["minimum_dynamic_motor_torque"],
                                                         command_n=choice["recommended_command_n"],ready_s=choice["minimum_ready_time_s"]))
                                                     continue
                                                 rows.append(dict(inputs=grasp_result["inputs"],

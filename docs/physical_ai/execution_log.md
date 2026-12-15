@@ -13240,3 +13240,27 @@ WEB job 400 [continuous roll bounds](pai-2-compression.md#continuous-roll-under-
 matched the sampled field limits. The public guide was checked. The
 workspace still requires sign-in. The last verified 13 pending reports
 and 43 credits could not be refreshed. No upload or new report.
+
+### Motor torque required by the pickup deadline
+
+The [inverse approach calculation](../../core/assembly/README.md#determine-the-motor-torque-needed-for-pickup)
+uses the 24 mm stroke, 1.05 s approach allowance and 1.354 s pickup
+deadline. The assumed dynamic torque must be available throughout
+the motion. Results round upward to six decimal places.
+
+| Command | Nominal torque | With 2 ms delay and 1% ramp shortfall |
+| ---: | ---: | ---: |
+| 285 N | 0.095467 N·m | 0.096882 N·m |
+| 300 N | 0.099995 N·m | Exceeds acceleration limit |
+
+At 285 N the bounded case needs 768.82 rad/s². At 300 N the
+800 rad/s² cap prevents timely pickup even with more torque. The
+0.110 N·m loaded closing check remains separate. Confirm the motor
+curve and actual inertia before hardware selection. Run
+`python -m scripts.check_transfer_holding --dynamics` for the
+[forward and inverse motor checks](offset-grip-transfer-dynamics.json).
+
+WEB job 400 [denser registration replay](pai-2-compression.md#replaying-frozen-plans-at-1681-registrations)
+required 3 µm more field width with 0° blocked. The public guide was
+checked. Sign-in remains pending. The last verified 13 pending reports
+and 43 credits could not be refreshed. No upload or new report.

@@ -1589,9 +1589,6 @@ def _timed_grid_selection(grid,drive,approach,worst_case):
     out["minimum_nominal_ramp_rate"] = dict(mechanically_preferred=None,weakest_mechanical=None)
     if grid["status"]!="feasible":
         return out
-    if not approach["passes"]:
-        out["status"] = "approach_budget_exceeded" if approach["feasible"] else "approach_infeasible"
-        return out
     step = Fraction(str(grid["step_n"]))
     spec = drive["free_approach"]
     buildup = spec["force_buildup"]
@@ -1601,6 +1598,47 @@ def _timed_grid_selection(grid,drive,approach,worst_case):
     travel = Fraction(spec["gap_reduction_m"])*Fraction(math.tau)*Fraction(drive["motor_to_screw_ratio"])/(2*Fraction(drive["lead_per_jaw_m_per_rev"]))
     accel = Fraction(approach.get("motor_dynamics",{}).get("effective_acceleration_rad_s2",spec["motor_max_acceleration_rad_s2"]))
     speed = Fraction(spec["motor_max_speed_rad_s"])
+    if "motor_dynamics" in spec:
+        dynamics = spec["motor_dynamics"]
+        def torque_requirement(index):
+            command = index*step
+            item = dict(index=index,command_n=float(command),minimum_dynamic_motor_torque_nm=None,
+                        status="ramp_unavailable",current_rating_passes=False)
+            if not rate and command:
+                return item
+            remaining = available-(command/rate if command else 0)
+            budget = Fraction(spec["time_budget_s"])
+            duration = min(budget,remaining)
+            item["governing_budgets"] = [k for k,v in (("approach",budget),("ready",remaining)) if v==duration]
+            if duration<0 or (travel and not duration):
+                return dict(item,status="insufficient_time")
+            if travel and speed*duration<=travel:
+                return dict(item,status="speed_limit")
+            required_accel = Fraction(0)
+            if travel:
+                if 2*travel<=speed*duration:
+                    required_accel = 4*travel/duration**2
+                else:
+                    required_accel = speed**2/(speed*duration-travel)
+            if required_accel>Fraction(spec["motor_max_acceleration_rad_s2"]):
+                return dict(item,status="acceleration_limit")
+            acceleration = float(required_accel)
+            if Fraction(acceleration)<required_accel:
+                acceleration = math.nextafter(acceleration,math.inf)
+            torque = (Fraction(dynamics["drag_torque_nm"])+Fraction(dynamics["equivalent_inertia_kg_m2"])*Fraction(acceleration)
+                      if travel else Fraction(0))
+            minimum = float(torque)
+            if Fraction(minimum)<torque:
+                minimum = math.nextafter(minimum,math.inf)
+            return dict(item,status="feasible",minimum_dynamic_motor_torque_nm=minimum,
+                        required_acceleration_rad_s2=acceleration,current_rating_passes=dynamics["available_dynamic_torque_nm"]>=minimum)
+        target,weak = grid["recommended_index"],grid["minimum_index"]
+        recommendation = torque_requirement(target)
+        out["minimum_dynamic_motor_torque"] = dict(mechanically_preferred=recommendation,
+                weakest_mechanical=recommendation if weak==target else torque_requirement(weak))
+    if not approach["passes"]:
+        out["status"] = "approach_budget_exceeded" if approach["feasible"] else "approach_infeasible"
+        return out
     def reaches(index,extra_delay=0,effective_rate=rate):
         if not effective_rate and index:
             return False

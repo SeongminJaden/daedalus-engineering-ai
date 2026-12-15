@@ -1,0 +1,170 @@
+{
+  "sha256": {
+    "workcell.glb": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+    "decoded.glb": "37e6db59740c0376ad0824230ffd6ae00113530ef4f37d8edb8c2a03b02629cb"
+  },
+  "reference_sha256": "21c77348f716367397da48a221947460c2cff3e1f77d357c33f08876e71041c4",
+  "step_um": 2.5,
+  "registration_count": 1681,
+  "baseline": [
+    "bushing-0-2",
+    "bushing-1-0",
+    "bushing-1-4",
+    "bushing-1-5",
+    "bushing-1-6",
+    "bushing-2-1",
+    "bushing-2-5",
+    "bushing-2-6",
+    "bushing-3-3",
+    "bushing-3-4",
+    "bushing-3-6",
+    "bushing-3-7",
+    "bushing-3-8"
+  ],
+  "cases": [
+    {
+      "interval_deg": [
+        43,
+        47
+      ],
+      "side_um": 4516,
+      "plans": [
+        {
+          "blocked_deg": 0,
+          "retained": 12,
+          "lost": [
+            "bushing-1-6"
+          ],
+          "additional": [
+            "bushing-0-7",
+            "bushing-1-1",
+            "bushing-1-8",
+            "bushing-2-0",
+            "bushing-2-4",
+            "bushing-2-7",
+            "bushing-3-0",
+            "bushing-3-1"
+          ],
+          "restored_side_um": 4519
+        },
+        {
+          "blocked_deg": 90,
+          "retained": 13,
+          "lost": [],
+          "additional": [
+            "bushing-2-3",
+            "bushing-3-0",
+            "bushing-3-1",
+            "bushing-3-5"
+          ],
+          "restored_side_um": 4516
+        },
+        {
+          "blocked_deg": 180,
+          "retained": 13,
+          "lost": [],
+          "additional": [
+            "bushing-0-5",
+            "bushing-0-7",
+            "bushing-1-2",
+            "bushing-1-3",
+            "bushing-1-8",
+            "bushing-2-2",
+            "bushing-2-4",
+            "bushing-2-8",
+            "bushing-3-1",
+            "bushing-3-2"
+          ],
+          "restored_side_um": 4516
+        },
+        {
+          "blocked_deg": 270,
+          "retained": 13,
+          "lost": [],
+          "additional": [
+            "bushing-1-1",
+            "bushing-2-3",
+            "bushing-2-4",
+            "bushing-2-7",
+            "bushing-3-0",
+            "bushing-3-1",
+            "bushing-3-5"
+          ],
+          "restored_side_um": 4516
+        }
+      ]
+    },
+    {
+      "interval_deg": [
+        40,
+        50
+      ],
+      "side_um": 4574,
+      "plans": [
+        {
+          "blocked_deg": 0,
+          "retained": 12,
+          "lost": [
+            "bushing-1-6"
+          ],
+          "additional": [
+            "bushing-0-7",
+            "bushing-1-1",
+            "bushing-1-8",
+            "bushing-2-0",
+            "bushing-2-4",
+            "bushing-2-7",
+            "bushing-3-0",
+            "bushing-3-1"
+          ],
+          "restored_side_um": 4577
+        },
+        {
+          "blocked_deg": 90,
+          "retained": 13,
+          "lost": [],
+          "additional": [
+            "bushing-2-3",
+            "bushing-3-0",
+            "bushing-3-1",
+            "bushing-3-5"
+          ],
+          "restored_side_um": 4574
+        },
+        {
+          "blocked_deg": 180,
+          "retained": 13,
+          "lost": [],
+          "additional": [
+            "bushing-0-5",
+            "bushing-0-7",
+            "bushing-1-2",
+            "bushing-1-3",
+            "bushing-1-8",
+            "bushing-2-2",
+            "bushing-2-4",
+            "bushing-2-8",
+            "bushing-3-1",
+            "bushing-3-2"
+          ],
+          "restored_side_um": 4574
+        },
+        {
+          "blocked_deg": 270,
+          "retained": 13,
+          "lost": [],
+          "additional": [
+            "bushing-1-1",
+            "bushing-2-3",
+            "bushing-2-4",
+            "bushing-2-7",
+            "bushing-3-0",
+            "bushing-3-1",
+            "bushing-3-5"
+          ],
+          "restored_side_um": 4574
+        }
+      ]
+    }
+  ]
+}

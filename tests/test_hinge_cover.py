@@ -345,7 +345,7 @@ def test_mirrored_sites_share_registration_and_rotate_as_one(monkeypatch):
     from scripts import check_bushing_transfer as scan
 
     patterns = []
-    def sample(scene,name,center,offsets,step):
+    def sample(scene,name,center,offsets,step,dense=False):
         if scene=="source":
             patterns.append(center+offsets*1e-6)
             return np.zeros((2,8))
@@ -633,3 +633,27 @@ def test_continuous_roll_width_bounds_intermediate_corner_projections():
     for case in report["cases"]:
         assert case["sufficient_side_um"]==case["sampled_lower_bound_um"]
         assert all(p["retained"]==13 for p in case["plans"])
+
+
+def test_dense_registration_contains_every_original_shift_and_changes_field_limit():
+    import json
+    import hashlib
+    from scripts.check_bushing_transfer import window_masks
+
+    data = REFERENCE.parent
+    offsets = np.array(json.loads((data/"workcell-web-400-mirror.json").read_text())["offsets_um"])
+    coarse = window_masks(offsets,continuous=True)
+    dense = window_masks(offsets,continuous=True,pitch=2.5)
+    for original,refined in zip(coarse,dense):
+        for angle in original:
+            subset = refined[angle].reshape(41,41,8)[::2,::2].reshape(441,8)
+            np.testing.assert_array_equal(subset,original[angle])
+    report = json.loads((data/"workcell-web-400-dense.json").read_text())
+    prior = (data/"workcell-web-400-continuous.json").read_bytes()
+    assert report["reference_sha256"]==hashlib.sha256(prior).hexdigest()
+    assert len(report["baseline"])==13
+    for case in report["cases"]:
+        for plan in case["plans"]:
+            blocked = plan["blocked_deg"]==0
+            assert plan["lost"]==(["bushing-1-6"] if blocked else [])
+            assert plan["restored_side_um"]==case["side_um"]+(3 if blocked else 0)
