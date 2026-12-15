@@ -14444,3 +14444,17 @@ and clearance at the changed stop before adopting the schedule.
 WEB guide checked. Sign-in prevents checking replies and refreshing
 the last observed 13 pending reports and 43 credits. No upload,
 report or credit use.
+
+### Channel installation tolerances and relocated circuit
+
+2026-12-16 KST. With ±0.25 mm channel movement, the static model
+selects ±1.25 mm mounting tolerance at X = 92 mm. The limiting
+bracket and channel edges are 96.55 and 99.75 mm, leaving 3.2 mm.
+
+The [relocated job 400 circuit](pai-2-compression.md#closed-circuit-after-stop-relocation)
+retains the reserve at 36 positions with simultaneous starts and
+adds 6.742 ms per position at equal exposure count. Next, check
+full-scene occlusion at the new stop against the isolated-target
+readings. WEB guide reviewed. Sign-in prevents refreshing the last
+observed 13 pending reports and 43 credits. No upload, report or
+credit use.

@@ -4883,6 +4883,35 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Closed circuit after stop relocation
+
+The new −1000 µm offset changes the first two legs of the closed
+inspection path. We reoptimized both routes with stops in the same
+direction grouped together. Modeled times include settling and twenty
+85 ms exposures per position. They exclude vertical transitions and
+travel between bushings. The comparison holds exposure count fixed.
+
+| Motion | Distance (mm) | Circuit (ms) | Change from −750 µm (ms) |
+| --- | ---: | ---: | ---: |
+| Rotate first | 92.531 | 4298.896 | +6.446 |
+| Simultaneous start | 100.676 | 3859.565 | +6.742 |
+
+At 930 µm standoff, sweep the complete scene over all seven legs
+at each of 36 positions. Allow 2° tilt, ±200 µm lateral drift per
+axis and 50 µm downward error. For arbitrary yaw the source retains
+at least 582.578 µm of vertical margin beyond the 100 µm normal
+reserve. The decoded scene retains at least 80.289 µm at 35 positions.
+
+At bushing-3-4, the arbitrary-yaw lower bound is −0.296 µm.
+Subdividing each rotation into 32 intervals with ±5° tracking error
+gives a lower bound of +0.934 µm for both rows above. Translating
+first still fails to establish the reserve. Keep 931 µm as the
+arbitrary-yaw control. This geometric calculation provides no
+hardware validation or guarantee of detection during motion.
+
+Run `python -m scripts.check_relocated_route` for the [routes,
+per-position margins and limiting phases](workcell-web-400-relocated-route.json).
+
 ### Relocating the zero-degree stop
 
 At 2 µm independent residual height error, bushing-2-1 has reliable

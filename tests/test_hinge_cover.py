@@ -2306,3 +2306,37 @@ def test_height_recovery_replaces_one_stop_and_covers_all_directions():
         confirmed += np.sort(totals,axis=1)[:,:3].sum(axis=1)>=4
     assert confirmed[(choices==plan["counts"]).all(axis=1)].item()==11
     assert confirmed[choices.sum(axis=1)<20].max()==plan["best_with_fewer_visits"]==10
+
+
+def test_relocated_closed_circuit_clearance_and_timing():
+    import hashlib
+    import json
+    from scripts.check_relocated_route import reroute
+
+    data = REFERENCE.parent
+    report = json.loads((data/"workcell-web-400-relocated-route.json").read_text())
+    inputs = {}
+    for key,digest in report["inputs"].items():
+        raw = (data/f"workcell-web-400-{key}.json").read_bytes()
+        assert hashlib.sha256(raw).hexdigest()==digest
+        inputs[key] = json.loads(raw)
+    assert reroute(inputs["height-recovery"],inputs["site-recovery"],inputs["dropout-travel"])==report["routes"]
+    for route in report["routes"]:
+        assert route["stops"][0]==dict(angle_deg=0,offset_um=-1000,exposures=4)
+        assert sum(s["exposures"] for s in route["stops"])==20
+        assert 6<route["same_count_delta_ms"]<7
+        assert np.isclose(route["total_ms"],route["travel_ms"]+20*85)
+    for filename,sites in report["results"].items():
+        assert len(sites)==36
+        for name,modes in sites.items():
+            for mode,row in modes.items():
+                if filename=="decoded.glb" and name=="bushing-3-4":
+                    assert -1<row["any_yaw_margin_um"]<0
+                    sequences = {r["sequence"]:r for r in row["refined"]}
+                    key = "simultaneous_start" if mode=="concurrent" else "rotate_first"
+                    legs = sequences[key]["legs"]
+                    assert len(legs)==7 and .934<min(min(t.values()) for t in legs)<.935
+                    if mode=="serial":
+                        assert sequences["translate_first"]["margin_um"]<0
+                else:
+                    assert row["any_yaw_margin_um"]>80

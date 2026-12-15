@@ -765,3 +765,27 @@ def test_bracket_shop_selection_with_independent_manufacturing_overhangs():
     for bad in ((-.1,0),(0,float("nan")),(.1,)):
         with pytest.raises(ValueError):
             study((1,1),bad)
+
+
+def test_shop_selection_for_independently_translating_channel_boundaries():
+    path = Path(__file__).resolve().parents[1]/"docs/physical_ai/transfer-shaft-collision.urdf"
+    spec = dict(mating_axis_pivot_x_mm=100,pocket_x_mm=(-1,201),housing_axis_tilt_deg=0,pin_axis_tilt_deg=0,
+                mating_pivot_window_mm=(80,120),size_mating_pivot_interval=True,pivot_grid_step_mm=100,
+                pivot_bracket_overhangs_mm=(1,1),pivot_service_clearance_mm=1,pivot_shop_tolerances_mm=[1,2,3],
+                size_pivot_location_tolerance=True,size_pivot_service_clearance=True)
+    def study(pairs,errors):
+        fit = drawing.check_collision_fit(path,20,13,.08,**spec,pivot_keepouts_mm=pairs,pivot_keepout_tolerances_mm=errors)
+        return fit["mating_axis_tilt"]["pivot_design"]["placement"]
+    nominal = [(105,106),(92,95)]
+    robust = study(nominal,[1,1])
+    direct = study([(104,107),(91,96)],None)
+    assert robust["location_tolerance_sizing"]==direct["location_tolerance_sizing"]
+    assert robust["service_clearance_sizing"]==direct["service_clearance_sizing"]
+    selected = robust["shop_tolerance_selection"]["selected"]
+    assert selected["tolerance_mm"]==2
+    witnesses = selected["service_gap_verification"]["witnesses"]
+    assert [(w["keepout_location_error_mm"],w["actual_keepout_extent_mm"]) for w in witnesses]==[(1,[93,96]),(-1,[104,105])]
+    assert study(nominal,[0,0])["shop_tolerance_selection"]["selected"]["tolerance_mm"]==3
+    for invalid in ([1],[1,-1],[0,float("nan")]):
+        with pytest.raises(ValueError):
+            study(nominal,invalid)
