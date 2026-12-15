@@ -218,3 +218,15 @@ def test_rotated_mask_bound_requires_attainable_diagonal():
     assert diagonal_square(np.array([[0,0],[3,4],[2,2]]))==pytest.approx(5/np.sqrt(2))
     with pytest.raises(ValueError,match="not certified"):
         diagonal_square(np.array([[0,0],[10,0],[5,8]]))
+
+
+def test_square_spot_integrates_adjacent_cells_without_border_padding():
+    from scripts.check_hinge_scan import spot_average
+    field = np.random.default_rng(413).normal(size=(11,12,9))
+    cells = (field[1:,1:]+field[1:,:-1]+field[:-1,1:]+field[:-1,:-1])/4
+    np.testing.assert_array_equal(spot_average(field,0),field)
+    for radius in (1,2,4):
+        w = radius*2
+        expected = np.array([[cells[i:i+w,j:j+w].mean(axis=(0,1)) for j in range(12-w)]
+                             for i in range(11-w)])
+        np.testing.assert_allclose(spot_average(field,radius),expected,atol=1e-14)

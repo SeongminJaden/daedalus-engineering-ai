@@ -1658,7 +1658,7 @@ def _quintic_speed_ratings(rows,names,poses,path,durations):
 def _static_holding_path(arm,rows,mounts,checked,load):
     spec = load["static_holding_path"]
     required = {"waypoints","intervals_per_segment"}
-    if not isinstance(spec,dict) or not required<=spec.keys() or spec.keys()-required-{"payload_com_tolerance_m","size_payload","segment_durations_s"}:
+    if not isinstance(spec,dict) or not required<=spec.keys() or spec.keys()-required-{"payload_com_tolerance_m","size_payload","segment_durations_s","motor_rotor_inertia_kg_m2"}:
         raise ValueError("Static holding path requires named waypoints and intervals per segment")
     size = spec.get("size_payload",False)
     if type(size) is not bool:
@@ -1686,6 +1686,14 @@ def _static_holding_path(arm,rows,mounts,checked,load):
             raise ValueError("Provide one positive finite duration per segment")
         if "payload_linear_acceleration_world_m_s2" in load or (tol is not None and any(tol)):
             raise ValueError("Timed payload acceleration requires a fixed center and excludes prescribed acceleration")
+    inertias = spec.get("motor_rotor_inertia_kg_m2",{})
+    if "motor_rotor_inertia_kg_m2" in spec and (
+            durations is None or not isinstance(inertias,dict) or not inertias or inertias.keys()-peaks.keys()
+            or any(type(v) not in (float,int) or not math.isfinite(v) or v<0 for v in inertias.values())):
+        raise ValueError("Rotor inertia requires segment durations and named axes with finite nonnegative kg m²")
+    rotor_peaks = {axis:{} for axis in inertias}
+    drive_rows = {row["axis"]:row for row in rows}
+    axis_indices = {axis:i for i,axis in enumerate(peaks)}
     elapsed = 0.
     for index,(start,end) in enumerate(zip(path,path[1:])):
         a,b = np.array(checked[start]),np.array(checked[end])
@@ -1717,6 +1725,25 @@ def _static_holding_path(arm,rows,mounts,checked,load):
                     if size:
                         sites[label].update(timing)
                 for axis,r in record["joints"].items():
+                    if axis in inertias:
+                        drive = drive_rows[axis]
+                        ratio = float(drive["ratio"])
+                        alpha = float(motion[label][1][axis_indices[axis]])
+                        shaft_inertia = inertias[axis]*ratio*alpha
+                        output = r["signed_holding_nm"]
+                        shaft_load = output/ratio
+                        for side,demand,limit in (
+                                ("motor_peak",shaft_load+shaft_inertia,float(drive["motor_torque_rating_nm"])),
+                                ("gearbox_output",output,r["gearbox_output_rating_nm"])):
+                            margin = limit-abs(demand)
+                            previous = rotor_peaks[axis].get(side)
+                            if previous is None or margin<previous["headroom_nm"]:
+                                rotor_peaks[axis][side] = dict(segment_index=index,start=start,end=end,
+                                        time_s=timing["time_s"],fraction=time_fraction,joint_angles_rad=samples[label],
+                                        joint_acceleration_rad_s2=alpha,gearbox_output_load_nm=output,
+                                        ideal_motor_load_nm=shaft_load,motor_rotor_torque_nm=shaft_inertia,
+                                        output_equivalent_rotor_torque_nm=ratio*shaft_inertia,signed_demand_nm=demand,
+                                        rating_nm=limit,headroom_nm=margin,passes=margin>=0)
                     variants = [(peaks,r)]
                     if tol is not None:
                         variants.append((robust,{**r,**r["placement"]}))
@@ -1748,6 +1775,10 @@ def _static_holding_path(arm,rows,mounts,checked,load):
     result = dict(inputs=spec,samples_evaluated=(len(path)-1)*n+1,**summary(peaks))
     if durations is not None:
         result["speed_ratings"] = _quintic_speed_ratings(rows,list(peaks),checked,path,durations)
+    if rotor_peaks:
+        result["rotor_torque"] = dict(by_joint=rotor_peaks,
+                motor_peak_passes=all(v["motor_peak"]["passes"] for v in rotor_peaks.values()),
+                gearbox_output_passes=all(v["gearbox_output"]["passes"] for v in rotor_peaks.values()))
     if tol is not None:
         result["placement_tolerance"] = dict(half_widths_m=spec["payload_com_tolerance_m"],payload_kg=load["payload_kg"],
                                              reference_payload_com_m=load["payload_com_m"],**summary(robust))

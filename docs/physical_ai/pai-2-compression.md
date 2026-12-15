@@ -4883,6 +4883,30 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Finite depth sampling area
+
+We replaced each point in the wider nine-ray layout with a square
+of uniform sensitivity. We averaged signed surface height over each
+square before applying the ±25 µm error bound. All integration sites
+hit the intended bushing. Independent XZ shifts on the two cells
+give 441 × 441 pairs at the 90° stop with the +2 mm pivot error.
+
+| Square side | Minimum reliable export outliers | Pairs protected after any two losses |
+| ---: | ---: | ---: |
+| Point, 20, 40 or 80 µm | 3 | 194,481 |
+| 120 µm | 2 | 193,599 |
+| 160 µm | 1 | 187,866 |
+
+At 160 µm, 193,158 pairs remained protected after any one loss.
+Integration steps of 5 and 2.5 µm gave identical counts at every
+tested width. A cell-by-cell trapezoidal sum checked the separable
+integration on a random field. These discrete trials do not locate
+an exact transition width. The model excludes optical blur beyond
+the square, partial occlusion and sensor-specific depth processing.
+
+Run `python -m scripts.check_hinge_scan --spot` for the
+[spot widths and integration checks](hinge-web-413-spot.json).
+
 ### Rotation of the occluding square
 
 The axis-aligned mask overstated resistance to occlusion. At each of

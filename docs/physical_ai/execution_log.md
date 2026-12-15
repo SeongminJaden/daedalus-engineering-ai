@@ -12610,3 +12610,35 @@ exposed an orientation dependence in the prior 300 µm result. Compare
 the wider pattern on a revised export. The guide and report queue were
 reviewed. All 13 reports remained New without replies. No new submission
 or upload. Balance 43 credits.
+
+### Motor inertia on the six second transfer
+
+2026-12-15. We [separated rotor torque and gearbox output](../../core/assembly/README.md#separate-sampled-motor-rotor-torque-from-gearbox-output-load)
+for the 20.61 kg workpiece, fixed center and 370 mm lead. Each BOM
+drive name and ratio selected a record in the synthetic cost catalog.
+We treated its input inertia as a lumped motor-side inertia. The
+comparison uses 161 time samples and an ideal reduction.
+
+| Axis | Peak motor demand without rotor (N·m) | With input inertia (N·m) | Peak rating (N·m) |
+| --- | ---: | ---: | ---: |
+| Shoulder | 2.356323 | 2.358390 | 4.5 |
+| Elbow | 1.406978 | 1.403177 | 3.2 |
+| Base yaw, signed | −0.044157 | −0.044301 | 0.1 |
+
+All six motor and gearbox peak checks passed for the 2 + 4 s transfer.
+At 4.15 s the elbow was decelerating. Its rotor supplied a signed
+−0.003146 N·m term against 1.406323 N·m of load at the motor shaft.
+The two peak columns select their own times. All 18 gearbox peaks
+were unchanged across paired cases for three schedules.
+
+Run `python -m scripts.check_transfer_holding --rotor` for the
+[paired drive reports](offset-grip-transfer-rotor.json). The separate
+ideal shaft check leaves the earlier holding capacity unchanged.
+It does not validate the 25 g proxy reserve under running losses,
+motor torque-speed curves, moving link inertia or thermal duty.
+
+WEB jobs 413 and 400 [finite spot analysis](pai-2-compression.md#finite-depth-sampling-area)
+found a loss of two-return redundancy at 120 µm. Preserve the point and
+finite-area controls for a revised export. The guide and queue were
+reviewed. All 13 reports remained New without replies. No new upload
+or report. Balance 43 credits.

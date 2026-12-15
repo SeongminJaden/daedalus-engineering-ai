@@ -145,7 +145,43 @@ def mask_widths(source, exported, offsets, bound=.025, *, rotated=False):
                 protected_shifts={str(w):sum(v>w for v in widths) for w in (100,150,200,300,400)})
 
 
-def study(root, recovery=False, alignment=False, noise=False, registration=False, dropout=False, layout=False, square_mask=False, rotated=False):
+def spot_average(depth, radius):
+    """Separable trapezoidal integral over square spots, with no padding."""
+    if not radius:
+        return depth
+    weights = np.ones(2*radius+1)
+    weights[[0,-1]] = .5
+    for axis in (0,1):
+        windows = np.lib.stride_tricks.sliding_window_view(depth,len(weights),axis=axis)
+        depth = windows @ (weights/(2*radius))
+    return depth
+
+
+def spot_scan(scene, center, offsets):
+    # A shared lattice around each ray supports 441 shifts and both quadrature steps.
+    widths = (0,20,40,80,120,160)
+    padding = max(widths)//2
+    extent = 50+padding
+    grid = np.arange(-extent,extent+1,2.5)
+    sites = center+np.array([(x,z) for x in grid for z in grid])*1e-6
+    depth,owners = probe(scene,sites,offsets*1e-6)
+    if not np.isfinite(depth).all() or not (owners=="bushing-1-4").all():
+        raise ValueError("Unexpected target in sensor footprint")
+    field = ((depth-.787)*1000).reshape(len(grid),len(grid),len(offsets))
+    results = {}
+    for width in widths:
+        for stride in (2,1):
+            radius = int(width/(5*stride))
+            averaged = spot_average(field[::stride,::stride],radius)
+            step = stride*2.5
+            start = int(padding/step)-radius
+            selection = slice(start,start+int(100/step)+1,int(5/step))
+            results[width,step] = averaged[selection,selection].reshape(441,len(offsets))
+    return results
+
+
+def study(root, recovery=False, alignment=False, noise=False, registration=False, dropout=False, layout=False, square_mask=False, rotated=False, spot=False):
+    rotated = rotated or spot
     square_mask = square_mask or rotated
     layout = layout or square_mask
     layouts = inspection_layouts()
@@ -200,6 +236,9 @@ def study(root, recovery=False, alignment=False, noise=False, registration=False
             if registration:
                 shifts = np.array([(x,z) for x in range(-200,201,5) for z in range(-200,201,5)])
                 centers = centers[-1]+shifts*1e-6
+            if spot:
+                samples.append(spot_scan(scene,centers[len(centers)//2]+np.array([5,15])*1e-6,layouts["wider"]))
+                continue
             if layout:
                 mask = np.abs(shifts-[5,15]).max(axis=1)<=50
                 # Midpoints of the 20 by 20 cells between the original sites.
@@ -250,6 +289,14 @@ def study(root, recovery=False, alignment=False, noise=False, registration=False
             row["first_loss_deg"] = float(np.flatnonzero(~hit)[0]/4) if not hit.all() else None
             row["missed_rays"] = int((~np.isfinite(height)).sum())
             samples.append(dict(cell=cell,hinge=hinge,**row))
+    if spot:
+        source,exported = samples
+        rows = []
+        for key,values in source.items():
+            rows.append(dict(width_um=key[0],step_um=key[1],source_max_mm=float(np.abs(values).max()),
+                             **independent_counts(values,exported[key])))
+        return dict(sha256=prior["sha256"],angle_deg=90,offset_mm=2,center_um=[5,15],
+                    offsets_um=layouts["wider"].tolist(),half_width_um=50,step_um=5,depth_bound_mm=.025,rows=rows)
     if layout:
         source,exported = samples
         rows = []
@@ -289,6 +336,7 @@ if __name__=="__main__":
     import argparse
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--spot",action="store_true",help="Average depth over square sensor footprints")
     mode.add_argument("--rotated",action="store_true",help="Certify square occlusion at arbitrary rotation")
     mode.add_argument("--mask",dest="square_mask",action="store_true",help="Cover neighboring diagnostic rays with a square mask")
     mode.add_argument("--layout",action="store_true",help="Compare two nine-ray layouts under dropout")

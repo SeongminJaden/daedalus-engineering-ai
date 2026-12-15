@@ -5,7 +5,7 @@ from pathlib import Path
 from projects.manipulator.drive_mount_gravity import drive_mount_gravity, read_bom
 
 
-def study(data, *, placement=False, capacity=False, acceleration=False, timed=False, speed=False):
+def study(data, *, placement=False, capacity=False, acceleration=False, timed=False, speed=False, rotor=False):
     def read(key):
         return json.loads((data/f"offset-grip-{key}.json").read_text())
 
@@ -27,6 +27,26 @@ def study(data, *, placement=False, capacity=False, acceleration=False, timed=Fa
     ]:
         lead = dict(name="lead",point_m=[.11,y,0],anchor_world_m=anchor,
                     rest_length_m=rest,stiffness_n_m=.5,max_extension_m=.15,max_tension_n=.08)
+        if rotor and rest==.37:
+            catalog = read("cost")["axes"]
+            inertias = {}
+            for row in bom:
+                axis = row["axis"]
+                drive, = [d for d in catalog[axis]["drives"] if d["name"]==row["drive"]
+                          and d["ratio"]==float(row["ratio"])]
+                inertias[axis] = drive["input_inertia_kg_m2"]
+            for first in (1,2,4):
+                for factor in (0,1):
+                    spec = dict(waypoints=route,intervals_per_segment=80,segment_durations_s=[first,4],
+                                motor_rotor_inertia_kg_m2={k:factor*v for k,v in inertias.items()})
+                    trial = dict(load,payload_com_m=[-.1045,*load["payload_com_m"][1:]],spring_tethers=[lead],
+                                 static_holding_path=spec)
+                    path = drive_mount_gravity(bom,masses,poses,static_loads=trial)["static_holding"]["static_holding_path"]
+                    rows.append(dict(inputs=spec,payload_kg=trial["payload_kg"],center_m=trial["payload_com_m"],
+                                     **path["rotor_torque"]))
+            continue
+        if rotor:
+            continue
         if timed or speed:
             if rest!=.37:
                 continue
@@ -90,6 +110,7 @@ if __name__=="__main__":
     import argparse
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--rotor",action="store_true",help="Compare ideal motor loads with catalog input inertia")
     mode.add_argument("--speed",action="store_true",help="Compare motor and gearbox speeds with payload screens")
     mode.add_argument("--timed",action="store_true",help="Derive payload acceleration from timed joint motion")
     mode.add_argument("--acceleration",action="store_true",help="Compare prescribed payload inertial loads")

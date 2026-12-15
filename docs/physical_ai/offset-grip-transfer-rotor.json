@@ -1,0 +1,1994 @@
+[
+  {
+    "inputs": {
+      "waypoints": [
+        "folded",
+        "primary",
+        "tilted"
+      ],
+      "intervals_per_segment": 80,
+      "segment_durations_s": [
+        1,
+        4
+      ],
+      "motor_rotor_inertia_kg_m2": {
+        "j1_base_yaw": 0.0,
+        "j2_shoulder": 0.0,
+        "j3_elbow": 0.0,
+        "j4_wrist_roll": 0.0,
+        "j5_wrist_pitch": 0.0,
+        "j6_tool_roll": 0.0
+      }
+    },
+    "payload_kg": 20.61,
+    "center_m": [
+      -0.1045,
+      0.03555,
+      -0.00059
+    ],
+    "by_joint": {
+      "j1_base_yaw": {
+        "motor_peak": {
+          "segment_index": 0,
+          "start": "folded",
+          "end": "primary",
+          "time_s": 0.2,
+          "fraction": 0.2,
+          "joint_angles_rad": [
+            0.0,
+            0.6884159999999999,
+            -1.3768319999999998,
+            0.011584000000000004,
+            0.6884159999999999,
+            0.017376000000000003
+          ],
+          "joint_acceleration_rad_s2": 0.0,
+          "gearbox_output_load_nm": -1.1003625982473781,
+          "ideal_motor_load_nm": -0.05501812991236891,
+          "motor_rotor_torque_nm": 0.0,
+          "output_equivalent_rotor_torque_nm": 0.0,
+          "signed_demand_nm": -0.05501812991236891,
+          "rating_nm": 0.1,
+          "headroom_nm": 0.0449818700876311,
+          "passes": true
+        },
+        "gearbox_output": {
+          "segment_index": 0,
+          "start": "folded",
+          "end": "primary",
+          "time_s": 0.2,
+          "fraction": 0.2,
+          "joint_angles_rad": [
+            0.0,
+            0.6884159999999999,
+            -1.3768319999999998,
+            0.011584000000000004,
+            0.6884159999999999,
+            0.017376000000000003
+          ],
+          "joint_acceleration_rad_s2": 0.0,
+          "gearbox_output_load_nm": -1.1003625982473781,
+          "ideal_motor_load_nm": -0.05501812991236891,
+          "motor_rotor_torque_nm": 0.0,
+          "output_equivalent_rotor_torque_nm": 0.0,
+          "signed_demand_nm": -1.1003625982473781,
+          "rating_nm": 2.0,
+          "headroom_nm": 0.8996374017526219,
+          "passes": true
+        }
+      },
+      "j2_shoulder": {
+        "motor_peak": {
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "time_s": 3.15,
+          "fraction": 0.5375,
+          "joint_angles_rad": [
+            0.22801970922851558,
+            -0.013044345764160054,
+            0.026088691528320107,
+            0.4850246365356445,
+            -0.1270542003784178,
+            0.24299507269287113
+          ],
+          "joint_acceleration_rad_s2": 0.06292529296874996,
+          "gearbox_output_load_nm": 117.81613479317616,
+          "ideal_motor_load_nm": 2.3563226958635233,
+          "motor_rotor_torque_nm": 0.0,
+          "output_equivalent_rotor_torque_nm": 0.0,
+          "signed_demand_nm": 2.3563226958635233,
+          "rating_nm": 4.5,
+          "headroom_nm": 2.1436773041364767,
+          "passes": true
+        },
+        "gearbox_output": {
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "time_s": 3.15,
+          "fraction": 0.5375,
+          "joint_angles_rad": [
+            0.22801970922851558,
+            -0.013044345764160054,
+            0.026088691528320107,
+            0.4850246365356445,
+            -0.1270542003784178,
+            0.24299507269287113
+          ],
+          "joint_acceleration_rad_s2": 0.06292529296874996,
+          "gearbox_output_load_nm": 117.81613479317616,
+          "ideal_motor_load_nm": 2.3563226958635233,
+          "motor_rotor_torque_nm": 0.0,
+          "output_equivalent_rotor_torque_nm": 0.0,
+          "signed_demand_nm": 117.81613479317616,
+          "rating_nm": 200.0,
+          "headroom_nm": 82.18386520682384,
+          "passes": true
+        }
+      },
+      "j3_elbow": {
+        "motor_peak": {
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "time_s": 3.25,
+          "fraction": 0.5625,
+          "joint_angles_rad": [
+            0.24638900756835938,
+            -0.0543752670288086,
+            0.1087505340576172,
+            0.5079862594604492,
+            -0.17756977081298825,
+            0.23840274810791015
+          ],
+          "joint_acceleration_rad_s2": -0.2076416015625,
+          "gearbox_output_load_nm": 70.34888040181694,
+          "ideal_motor_load_nm": 1.4069776080363388,
+          "motor_rotor_torque_nm": -0.0,
+          "output_equivalent_rotor_torque_nm": -0.0,
+          "signed_demand_nm": 1.4069776080363388,
+          "rating_nm": 3.2,
+          "headroom_nm": 1.7930223919636614,
+          "passes": true
+        },
+        "gearbox_output": {
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "time_s": 3.25,
+          "fraction": 0.5625,
+          "joint_angles_rad": [
+            0.24638900756835938,
+            -0.0543752670288086,
+            0.1087505340576172,
+            0.5079862594604492,
+            -0.17756977081298825,
+            0.23840274810791015
+          ],
+          "joint_acceleration_rad_s2": -0.2076416015625,
+          "gearbox_output_load_nm": 70.34888040181694,
+          "ideal_motor_load_nm": 1.4069776080363388,
+          "motor_rotor_torque_nm": -0.0,
+          "output_equivalent_rotor_torque_nm": -0.0,
+          "signed_demand_nm": 70.34888040181694,
+          "rating_nm": 145.0,
+          "headroom_nm": 74.65111959818306,
+          "passes": true
+        }
+      },
+      "j4_wrist_roll": {
+        "motor_peak": {
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "time_s": 2.55,
+          "fraction": 0.3875,
+          "joint_angles_rad": [
+            0.11842940747070313,
+            0.23353383319091797,
+            -0.46706766638183594,
+            0.34803675933837885,
+            0.17431912945556644,
+            0.2703926481323242
+          ],
+          "joint_acceleration_rad_s2": 0.10012939453124999,
+          "gearbox_output_load_nm": -4.8423216098662145,
+          "ideal_motor_load_nm": -0.24211608049331074,
+          "motor_rotor_torque_nm": 0.0,
+          "output_equivalent_rotor_torque_nm": 0.0,
+          "signed_demand_nm": -0.24211608049331074,
+          "rating_nm": 0.65,
+          "headroom_nm": 0.4078839195066893,
+          "passes": true
+        },
+        "gearbox_output": {
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "time_s": 2.55,
+          "fraction": 0.3875,
+          "joint_angles_rad": [
+            0.11842940747070313,
+            0.23353383319091797,
+            -0.46706766638183594,
+            0.34803675933837885,
+            0.17431912945556644,
+            0.2703926481323242
+          ],
+          "joint_acceleration_rad_s2": 0.10012939453124999,
+          "gearbox_output_load_nm": -4.8423216098662145,
+          "ideal_motor_load_nm": -0.24211608049331074,
+          "motor_rotor_torque_nm": 0.0,
+          "output_equivalent_rotor_torque_nm": 0.0,
+          "signed_demand_nm": -4.8423216098662145,
+          "rating_nm": 15.0,
+          "headroom_nm": 10.157678390133785,
+          "passes": true
+        }
+      },
+      "j5_wrist_pitch": {
+        "motor_peak": {
+          "segment_index": 0,
+          "start": "folded",
+          "end": "primary",
+          "time_s": 0.6875,
+          "fraction": 0.6875,
+          "joint_angles_rad": [
+            0.0,
+            0.5360012054443359,
+            -1.0720024108886719,
+            0.16399879455566407,
+            0.5360012054443359,
+            0.24599819183349608
+          ],
+          "joint_acceleration_rad_s2": 0.9667968749999998,
+          "gearbox_output_load_nm": 13.159892577526909,
+          "ideal_motor_load_nm": 0.3289973144381727,
+          "motor_rotor_torque_nm": 0.0,
+          "output_equivalent_rotor_torque_nm": 0.0,
+          "signed_demand_nm": 0.3289973144381727,
+          "rating_nm": 1.7,
+          "headroom_nm": 1.3710026855618271,
+          "passes": true
+        },
+        "gearbox_output": {
+          "segment_index": 0,
+          "start": "folded",
+          "end": "primary",
+          "time_s": 0.6875,
+          "fraction": 0.6875,
+          "joint_angles_rad": [
+            0.0,
+            0.5360012054443359,
+            -1.0720024108886719,
+            0.16399879455566407,
+            0.5360012054443359,
+            0.24599819183349608
+          ],
+          "joint_acceleration_rad_s2": 0.9667968749999998,
+          "gearbox_output_load_nm": 13.159892577526909,
+          "ideal_motor_load_nm": 0.3289973144381727,
+          "motor_rotor_torque_nm": 0.0,
+          "output_equivalent_rotor_torque_nm": 0.0,
+          "signed_demand_nm": 13.159892577526909,
+          "rating_nm": 69.0,
+          "headroom_nm": 55.84010742247309,
+          "passes": true
+        }
+      },
+      "j6_tool_roll": {
+        "motor_peak": {
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "time_s": 5.0,
+          "fraction": 1.0,
+          "joint_angles_rad": [
+            0.4,
+            -0.4,
+            0.8,
+            0.7,
+            -0.6,
+            0.2
+          ],
+          "joint_acceleration_rad_s2": 0.0,
+          "gearbox_output_load_nm": -5.231239749988226,
+          "ideal_motor_load_nm": -0.3487493166658817,
+          "motor_rotor_torque_nm": 0.0,
+          "output_equivalent_rotor_torque_nm": 0.0,
+          "signed_demand_nm": -0.3487493166658817,
+          "rating_nm": 0.7,
+          "headroom_nm": 0.35125068333411824,
+          "passes": true
+        },
+        "gearbox_output": {
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "time_s": 5.0,
+          "fraction": 1.0,
+          "joint_angles_rad": [
+            0.4,
+            -0.4,
+            0.8,
+            0.7,
+            -0.6,
+            0.2
+          ],
+          "joint_acceleration_rad_s2": 0.0,
+          "gearbox_output_load_nm": -5.231239749988226,
+          "ideal_motor_load_nm": -0.3487493166658817,
+          "motor_rotor_torque_nm": 0.0,
+          "output_equivalent_rotor_torque_nm": 0.0,
+          "signed_demand_nm": -5.231239749988226,
+          "rating_nm": 15.0,
+          "headroom_nm": 9.768760250011773,
+          "passes": true
+        }
+      }
+    },
+    "motor_peak_passes": true,
+    "gearbox_output_passes": true
+  },
+  {
+    "inputs": {
+      "waypoints": [
+        "folded",
+        "primary",
+        "tilted"
+      ],
+      "intervals_per_segment": 80,
+      "segment_durations_s": [
+        1,
+        4
+      ],
+      "motor_rotor_inertia_kg_m2": {
+        "j1_base_yaw": 5e-05,
+        "j2_shoulder": 0.0005,
+        "j3_elbow": 0.0005,
+        "j4_wrist_roll": 5e-05,
+        "j5_wrist_pitch": 0.0001,
+        "j6_tool_roll": 5e-05
+      }
+    },
+    "payload_kg": 20.61,
+    "center_m": [
+      -0.1045,
+      0.03555,
+      -0.00059
+    ],
+    "by_joint": {
+      "j1_base_yaw": {
+        "motor_peak": {
+          "segment_index": 0,
+          "start": "folded",
+          "end": "primary",
+          "time_s": 0.2,
+          "fraction": 0.2,
+          "joint_angles_rad": [
+            0.0,
+            0.6884159999999999,
+            -1.3768319999999998,
+            0.011584000000000004,
+            0.6884159999999999,
+            0.017376000000000003
+          ],
+          "joint_acceleration_rad_s2": 0.0,
+          "gearbox_output_load_nm": -1.1003625982473781,
+          "ideal_motor_load_nm": -0.05501812991236891,
+          "motor_rotor_torque_nm": 0.0,
+          "output_equivalent_rotor_torque_nm": 0.0,
+          "signed_demand_nm": -0.05501812991236891,
+          "rating_nm": 0.1,
+          "headroom_nm": 0.0449818700876311,
+          "passes": true
+        },
+        "gearbox_output": {
+          "segment_index": 0,
+          "start": "folded",
+          "end": "primary",
+          "time_s": 0.2,
+          "fraction": 0.2,
+          "joint_angles_rad": [
+            0.0,
+            0.6884159999999999,
+            -1.3768319999999998,
+            0.011584000000000004,
+            0.6884159999999999,
+            0.017376000000000003
+          ],
+          "joint_acceleration_rad_s2": 0.0,
+          "gearbox_output_load_nm": -1.1003625982473781,
+          "ideal_motor_load_nm": -0.05501812991236891,
+          "motor_rotor_torque_nm": 0.0,
+          "output_equivalent_rotor_torque_nm": 0.0,
+          "signed_demand_nm": -1.1003625982473781,
+          "rating_nm": 2.0,
+          "headroom_nm": 0.8996374017526219,
+          "passes": true
+        }
+      },
+      "j2_shoulder": {
+        "motor_peak": {
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "time_s": 3.2,
+          "fraction": 0.55,
+          "joint_angles_rad": [
+            0.23725075000000004,
+            -0.033814187500000065,
+            0.06762837500000013,
+            0.4965634375,
+            -0.15243956250000007,
+            0.2406873125
+          ],
+          "joint_acceleration_rad_s2": 0.08353125000000007,
+          "gearbox_output_load_nm": 117.81507028825872,
+          "ideal_motor_load_nm": 2.3563014057651746,
+          "motor_rotor_torque_nm": 0.002088281250000002,
+          "output_equivalent_rotor_torque_nm": 0.1044140625000001,
+          "signed_demand_nm": 2.3583896870151744,
+          "rating_nm": 4.5,
+          "headroom_nm": 2.1416103129848256,
+          "passes": true
+        },
+        "gearbox_output": {
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "time_s": 3.15,
+          "fraction": 0.5375,
+          "joint_angles_rad": [
+            0.22801970922851558,
+            -0.013044345764160054,
+            0.026088691528320107,
+            0.4850246365356445,
+            -0.1270542003784178,
+            0.24299507269287113
+          ],
+          "joint_acceleration_rad_s2": 0.06292529296874996,
+          "gearbox_output_load_nm": 117.81613479317616,
+          "ideal_motor_load_nm": 2.3563226958635233,
+          "motor_rotor_torque_nm": 0.0015731323242187492,
+          "output_equivalent_rotor_torque_nm": 0.07865661621093746,
+          "signed_demand_nm": 117.81613479317616,
+          "rating_nm": 200.0,
+          "headroom_nm": 82.18386520682384,
+          "passes": true
+        }
+      },
+      "j3_elbow": {
+        "motor_peak": {
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "time_s": 3.15,
+          "fraction": 0.5375,
+          "joint_angles_rad": [
+            0.22801970922851558,
+            -0.013044345764160054,
+            0.026088691528320107,
+            0.4850246365356445,
+            -0.1270542003784178,
+            0.24299507269287113
+          ],
+          "joint_acceleration_rad_s2": -0.12585058593749993,
+          "gearbox_output_load_nm": 70.31615009818368,
+          "ideal_motor_load_nm": 1.4063230019636737,
+          "motor_rotor_torque_nm": -0.0031462646484374983,
+          "output_equivalent_rotor_torque_nm": -0.15731323242187492,
+          "signed_demand_nm": 1.4031767373152362,
+          "rating_nm": 3.2,
+          "headroom_nm": 1.796823262684764,
+          "passes": true
+        },
+        "gearbox_output": {
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "time_s": 3.25,
+          "fraction": 0.5625,
+          "joint_angles_rad": [
+            0.24638900756835938,
+            -0.0543752670288086,
+            0.1087505340576172,
+            0.5079862594604492,
+            -0.17756977081298825,
+            0.23840274810791015
+          ],
+          "joint_acceleration_rad_s2": -0.2076416015625,
+          "gearbox_output_load_nm": 70.34888040181694,
+          "ideal_motor_load_nm": 1.4069776080363388,
+          "motor_rotor_torque_nm": -0.005191040039062501,
+          "output_equivalent_rotor_torque_nm": -0.25955200195312506,
+          "signed_demand_nm": 70.34888040181694,
+          "rating_nm": 145.0,
+          "headroom_nm": 74.65111959818306,
+          "passes": true
+        }
+      },
+      "j4_wrist_roll": {
+        "motor_peak": {
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "time_s": 2.55,
+          "fraction": 0.3875,
+          "joint_angles_rad": [
+            0.11842940747070313,
+            0.23353383319091797,
+            -0.46706766638183594,
+            0.34803675933837885,
+            0.17431912945556644,
+            0.2703926481323242
+          ],
+          "joint_acceleration_rad_s2": 0.10012939453124999,
+          "gearbox_output_load_nm": -4.8423216098662145,
+          "ideal_motor_load_nm": -0.24211608049331074,
+          "motor_rotor_torque_nm": 0.00010012939453124999,
+          "output_equivalent_rotor_torque_nm": 0.0020025878906249996,
+          "signed_demand_nm": -0.2420159510987795,
+          "rating_nm": 0.65,
+          "headroom_nm": 0.40798404890122053,
+          "passes": true
+        },
+        "gearbox_output": {
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "time_s": 2.55,
+          "fraction": 0.3875,
+          "joint_angles_rad": [
+            0.11842940747070313,
+            0.23353383319091797,
+            -0.46706766638183594,
+            0.34803675933837885,
+            0.17431912945556644,
+            0.2703926481323242
+          ],
+          "joint_acceleration_rad_s2": 0.10012939453124999,
+          "gearbox_output_load_nm": -4.8423216098662145,
+          "ideal_motor_load_nm": -0.24211608049331074,
+          "motor_rotor_torque_nm": 0.00010012939453124999,
+          "output_equivalent_rotor_torque_nm": 0.0020025878906249996,
+          "signed_demand_nm": -4.8423216098662145,
+          "rating_nm": 15.0,
+          "headroom_nm": 10.157678390133785,
+          "passes": true
+        }
+      },
+      "j5_wrist_pitch": {
+        "motor_peak": {
+          "segment_index": 0,
+          "start": "folded",
+          "end": "primary",
+          "time_s": 0.75,
+          "fraction": 0.75,
+          "joint_angles_rad": [
+            0.0,
+            0.520703125,
+            -1.04140625,
+            0.17929687500000002,
+            0.520703125,
+            0.2689453125
+          ],
+          "joint_acceleration_rad_s2": 1.1249999999999998,
+          "gearbox_output_load_nm": 13.154154721954269,
+          "ideal_motor_load_nm": 0.32885386804885675,
+          "motor_rotor_torque_nm": 0.004499999999999999,
+          "output_equivalent_rotor_torque_nm": 0.17999999999999994,
+          "signed_demand_nm": 0.33335386804885675,
+          "rating_nm": 1.7,
+          "headroom_nm": 1.3666461319511432,
+          "passes": true
+        },
+        "gearbox_output": {
+          "segment_index": 0,
+          "start": "folded",
+          "end": "primary",
+          "time_s": 0.6875,
+          "fraction": 0.6875,
+          "joint_angles_rad": [
+            0.0,
+            0.5360012054443359,
+            -1.0720024108886719,
+            0.16399879455566407,
+            0.5360012054443359,
+            0.24599819183349608
+          ],
+          "joint_acceleration_rad_s2": 0.9667968749999998,
+          "gearbox_output_load_nm": 13.159892577526909,
+          "ideal_motor_load_nm": 0.3289973144381727,
+          "motor_rotor_torque_nm": 0.003867187499999999,
+          "output_equivalent_rotor_torque_nm": 0.15468749999999998,
+          "signed_demand_nm": 13.159892577526909,
+          "rating_nm": 69.0,
+          "headroom_nm": 55.84010742247309,
+          "passes": true
+        }
+      },
+      "j6_tool_roll": {
+        "motor_peak": {
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "time_s": 5.0,
+          "fraction": 1.0,
+          "joint_angles_rad": [
+            0.4,
+            -0.4,
+            0.8,
+            0.7,
+            -0.6,
+            0.2
+          ],
+          "joint_acceleration_rad_s2": 0.0,
+          "gearbox_output_load_nm": -5.231239749988226,
+          "ideal_motor_load_nm": -0.3487493166658817,
+          "motor_rotor_torque_nm": 0.0,
+          "output_equivalent_rotor_torque_nm": 0.0,
+          "signed_demand_nm": -0.3487493166658817,
+          "rating_nm": 0.7,
+          "headroom_nm": 0.35125068333411824,
+          "passes": true
+        },
+        "gearbox_output": {
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "time_s": 5.0,
+          "fraction": 1.0,
+          "joint_angles_rad": [
+            0.4,
+            -0.4,
+            0.8,
+            0.7,
+            -0.6,
+            0.2
+          ],
+          "joint_acceleration_rad_s2": 0.0,
+          "gearbox_output_load_nm": -5.231239749988226,
+          "ideal_motor_load_nm": -0.3487493166658817,
+          "motor_rotor_torque_nm": 0.0,
+          "output_equivalent_rotor_torque_nm": 0.0,
+          "signed_demand_nm": -5.231239749988226,
+          "rating_nm": 15.0,
+          "headroom_nm": 9.768760250011773,
+          "passes": true
+        }
+      }
+    },
+    "motor_peak_passes": true,
+    "gearbox_output_passes": true
+  },
+  {
+    "inputs": {
+      "waypoints": [
+        "folded",
+        "primary",
+        "tilted"
+      ],
+      "intervals_per_segment": 80,
+      "segment_durations_s": [
+        2,
+        4
+      ],
+      "motor_rotor_inertia_kg_m2": {
+        "j1_base_yaw": 0.0,
+        "j2_shoulder": 0.0,
+        "j3_elbow": 0.0,
+        "j4_wrist_roll": 0.0,
+        "j5_wrist_pitch": 0.0,
+        "j6_tool_roll": 0.0
+      }
+    },
+    "payload_kg": 20.61,
+    "center_m": [
+      -0.1045,
+      0.03555,
+      -0.00059
+    ],
+    "by_joint": {
+      "j1_base_yaw": {
+        "motor_peak": {
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "time_s": 5.1,
+          "fraction": 0.775,
+          "joint_angles_rad": [
+            0.3684308828125,
+            -0.32896948632812506,
+            0.6579389726562501,
+            0.660538603515625,
+            -0.5131849277343751,
+            0.20789227929687498
+          ],
+          "joint_acceleration_rad_s2": -0.14385937499999998,
+          "gearbox_output_load_nm": -0.8831455541579303,
+          "ideal_motor_load_nm": -0.044157277707896514,
+          "motor_rotor_torque_nm": -0.0,
+          "output_equivalent_rotor_torque_nm": -0.0,
+          "signed_demand_nm": -0.044157277707896514,
+          "rating_nm": 0.1,
+          "headroom_nm": 0.05584272229210349,
+          "passes": true
+        },
+        "gearbox_output": {
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "time_s": 5.1,
+          "fraction": 0.775,
+          "joint_angles_rad": [
+            0.3684308828125,
+            -0.32896948632812506,
+            0.6579389726562501,
+            0.660538603515625,
+            -0.5131849277343751,
+            0.20789227929687498
+          ],
+          "joint_acceleration_rad_s2": -0.14385937499999998,
+          "gearbox_output_load_nm": -0.8831455541579303,
+          "ideal_motor_load_nm": -0.044157277707896514,
+          "motor_rotor_torque_nm": -0.0,
+          "output_equivalent_rotor_torque_nm": -0.0,
+          "signed_demand_nm": -0.8831455541579303,
+          "rating_nm": 2.0,
+          "headroom_nm": 1.1168544458420697,
+          "passes": true
+        }
+      },
+      "j2_shoulder": {
+        "motor_peak": {
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "time_s": 4.15,
+          "fraction": 0.5375,
+          "joint_angles_rad": [
+            0.22801970922851558,
+            -0.013044345764160054,
+            0.026088691528320107,
+            0.4850246365356445,
+            -0.1270542003784178,
+            0.24299507269287113
+          ],
+          "joint_acceleration_rad_s2": 0.06292529296874996,
+          "gearbox_output_load_nm": 117.81613479317616,
+          "ideal_motor_load_nm": 2.3563226958635233,
+          "motor_rotor_torque_nm": 0.0,
+          "output_equivalent_rotor_torque_nm": 0.0,
+          "signed_demand_nm": 2.3563226958635233,
+          "rating_nm": 4.5,
+          "headroom_nm": 2.1436773041364767,
+          "passes": true
+        },
+        "gearbox_output": {
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "time_s": 4.15,
+          "fraction": 0.5375,
+          "joint_angles_rad": [
+            0.22801970922851558,
+            -0.013044345764160054,
+            0.026088691528320107,
+            0.4850246365356445,
+            -0.1270542003784178,
+            0.24299507269287113
+          ],
+          "joint_acceleration_rad_s2": 0.06292529296874996,
+          "gearbox_output_load_nm": 117.81613479317616,
+          "ideal_motor_load_nm": 2.3563226958635233,
+          "motor_rotor_torque_nm": 0.0,
+          "output_equivalent_rotor_torque_nm": 0.0,
+          "signed_demand_nm": 117.81613479317616,
+          "rating_nm": 200.0,
+          "headroom_nm": 82.18386520682384,
+          "passes": true
+        }
+      },
+      "j3_elbow": {
+        "motor_peak": {
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "time_s": 4.25,
+          "fraction": 0.5625,
+          "joint_angles_rad": [
+            0.24638900756835938,
+            -0.0543752670288086,
+            0.1087505340576172,
+            0.5079862594604492,
+            -0.17756977081298825,
+            0.23840274810791015
+          ],
+          "joint_acceleration_rad_s2": -0.2076416015625,
+          "gearbox_output_load_nm": 70.34888040181694,
+          "ideal_motor_load_nm": 1.4069776080363388,
+          "motor_rotor_torque_nm": -0.0,
+          "output_equivalent_rotor_torque_nm": -0.0,
+          "signed_demand_nm": 1.4069776080363388,
+          "rating_nm": 3.2,
+          "headroom_nm": 1.7930223919636614,
+          "passes": true
+        },
+        "gearbox_output": {
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "time_s": 4.25,
+          "fraction": 0.5625,
+          "joint_angles_rad": [
+            0.24638900756835938,
+            -0.0543752670288086,
+            0.1087505340576172,
+            0.5079862594604492,
+            -0.17756977081298825,
+            0.23840274810791015
+          ],
+          "joint_acceleration_rad_s2": -0.2076416015625,
+          "gearbox_output_load_nm": 70.34888040181694,
+          "ideal_motor_load_nm": 1.4069776080363388,
+          "motor_rotor_torque_nm": -0.0,
+          "output_equivalent_rotor_torque_nm": -0.0,
+          "signed_demand_nm": 70.34888040181694,
+          "rating_nm": 145.0,
+          "headroom_nm": 74.65111959818306,
+          "passes": true
+        }
+      },
+      "j4_wrist_roll": {
+        "motor_peak": {
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "time_s": 3.55,
+          "fraction": 0.3875,
+          "joint_angles_rad": [
+            0.11842940747070313,
+            0.23353383319091797,
+            -0.46706766638183594,
+            0.34803675933837885,
+            0.17431912945556644,
+            0.2703926481323242
+          ],
+          "joint_acceleration_rad_s2": 0.10012939453124999,
+          "gearbox_output_load_nm": -4.8423216098662145,
+          "ideal_motor_load_nm": -0.24211608049331074,
+          "motor_rotor_torque_nm": 0.0,
+          "output_equivalent_rotor_torque_nm": 0.0,
+          "signed_demand_nm": -0.24211608049331074,
+          "rating_nm": 0.65,
+          "headroom_nm": 0.4078839195066893,
+          "passes": true
+        },
+        "gearbox_output": {
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "time_s": 3.55,
+          "fraction": 0.3875,
+          "joint_angles_rad": [
+            0.11842940747070313,
+            0.23353383319091797,
+            -0.46706766638183594,
+            0.34803675933837885,
+            0.17431912945556644,
+            0.2703926481323242
+          ],
+          "joint_acceleration_rad_s2": 0.10012939453124999,
+          "gearbox_output_load_nm": -4.8423216098662145,
+          "ideal_motor_load_nm": -0.24211608049331074,
+          "motor_rotor_torque_nm": 0.0,
+          "output_equivalent_rotor_torque_nm": 0.0,
+          "signed_demand_nm": -4.8423216098662145,
+          "rating_nm": 15.0,
+          "headroom_nm": 10.157678390133785,
+          "passes": true
+        }
+      },
+      "j5_wrist_pitch": {
+        "motor_peak": {
+          "segment_index": 0,
+          "start": "folded",
+          "end": "primary",
+          "time_s": 0.0,
+          "fraction": 0.0,
+          "joint_angles_rad": [
+            0.0,
+            0.7,
+            -1.4,
+            0.0,
+            0.7,
+            0.0
+          ],
+          "joint_acceleration_rad_s2": -0.0,
+          "gearbox_output_load_nm": 13.118359332836636,
+          "ideal_motor_load_nm": 0.3279589833209159,
+          "motor_rotor_torque_nm": -0.0,
+          "output_equivalent_rotor_torque_nm": -0.0,
+          "signed_demand_nm": 0.3279589833209159,
+          "rating_nm": 1.7,
+          "headroom_nm": 1.3720410166790842,
+          "passes": true
+        },
+        "gearbox_output": {
+          "segment_index": 0,
+          "start": "folded",
+          "end": "primary",
+          "time_s": 0.0,
+          "fraction": 0.0,
+          "joint_angles_rad": [
+            0.0,
+            0.7,
+            -1.4,
+            0.0,
+            0.7,
+            0.0
+          ],
+          "joint_acceleration_rad_s2": -0.0,
+          "gearbox_output_load_nm": 13.118359332836636,
+          "ideal_motor_load_nm": 0.3279589833209159,
+          "motor_rotor_torque_nm": -0.0,
+          "output_equivalent_rotor_torque_nm": -0.0,
+          "signed_demand_nm": 13.118359332836636,
+          "rating_nm": 69.0,
+          "headroom_nm": 55.88164066716337,
+          "passes": true
+        }
+      },
+      "j6_tool_roll": {
+        "motor_peak": {
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "time_s": 6.0,
+          "fraction": 1.0,
+          "joint_angles_rad": [
+            0.4,
+            -0.4,
+            0.8,
+            0.7,
+            -0.6,
+            0.2
+          ],
+          "joint_acceleration_rad_s2": 0.0,
+          "gearbox_output_load_nm": -5.231239749988226,
+          "ideal_motor_load_nm": -0.3487493166658817,
+          "motor_rotor_torque_nm": 0.0,
+          "output_equivalent_rotor_torque_nm": 0.0,
+          "signed_demand_nm": -0.3487493166658817,
+          "rating_nm": 0.7,
+          "headroom_nm": 0.35125068333411824,
+          "passes": true
+        },
+        "gearbox_output": {
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "time_s": 6.0,
+          "fraction": 1.0,
+          "joint_angles_rad": [
+            0.4,
+            -0.4,
+            0.8,
+            0.7,
+            -0.6,
+            0.2
+          ],
+          "joint_acceleration_rad_s2": 0.0,
+          "gearbox_output_load_nm": -5.231239749988226,
+          "ideal_motor_load_nm": -0.3487493166658817,
+          "motor_rotor_torque_nm": 0.0,
+          "output_equivalent_rotor_torque_nm": 0.0,
+          "signed_demand_nm": -5.231239749988226,
+          "rating_nm": 15.0,
+          "headroom_nm": 9.768760250011773,
+          "passes": true
+        }
+      }
+    },
+    "motor_peak_passes": true,
+    "gearbox_output_passes": true
+  },
+  {
+    "inputs": {
+      "waypoints": [
+        "folded",
+        "primary",
+        "tilted"
+      ],
+      "intervals_per_segment": 80,
+      "segment_durations_s": [
+        2,
+        4
+      ],
+      "motor_rotor_inertia_kg_m2": {
+        "j1_base_yaw": 5e-05,
+        "j2_shoulder": 0.0005,
+        "j3_elbow": 0.0005,
+        "j4_wrist_roll": 5e-05,
+        "j5_wrist_pitch": 0.0001,
+        "j6_tool_roll": 5e-05
+      }
+    },
+    "payload_kg": 20.61,
+    "center_m": [
+      -0.1045,
+      0.03555,
+      -0.00059
+    ],
+    "by_joint": {
+      "j1_base_yaw": {
+        "motor_peak": {
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "time_s": 5.1,
+          "fraction": 0.775,
+          "joint_angles_rad": [
+            0.3684308828125,
+            -0.32896948632812506,
+            0.6579389726562501,
+            0.660538603515625,
+            -0.5131849277343751,
+            0.20789227929687498
+          ],
+          "joint_acceleration_rad_s2": -0.14385937499999998,
+          "gearbox_output_load_nm": -0.8831455541579303,
+          "ideal_motor_load_nm": -0.044157277707896514,
+          "motor_rotor_torque_nm": -0.000143859375,
+          "output_equivalent_rotor_torque_nm": -0.0028771875,
+          "signed_demand_nm": -0.04430113708289651,
+          "rating_nm": 0.1,
+          "headroom_nm": 0.05569886291710349,
+          "passes": true
+        },
+        "gearbox_output": {
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "time_s": 5.1,
+          "fraction": 0.775,
+          "joint_angles_rad": [
+            0.3684308828125,
+            -0.32896948632812506,
+            0.6579389726562501,
+            0.660538603515625,
+            -0.5131849277343751,
+            0.20789227929687498
+          ],
+          "joint_acceleration_rad_s2": -0.14385937499999998,
+          "gearbox_output_load_nm": -0.8831455541579303,
+          "ideal_motor_load_nm": -0.044157277707896514,
+          "motor_rotor_torque_nm": -0.000143859375,
+          "output_equivalent_rotor_torque_nm": -0.0028771875,
+          "signed_demand_nm": -0.8831455541579303,
+          "rating_nm": 2.0,
+          "headroom_nm": 1.1168544458420697,
+          "passes": true
+        }
+      },
+      "j2_shoulder": {
+        "motor_peak": {
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "time_s": 4.2,
+          "fraction": 0.55,
+          "joint_angles_rad": [
+            0.23725075000000004,
+            -0.033814187500000065,
+            0.06762837500000013,
+            0.4965634375,
+            -0.15243956250000007,
+            0.2406873125
+          ],
+          "joint_acceleration_rad_s2": 0.08353125000000007,
+          "gearbox_output_load_nm": 117.81507028825872,
+          "ideal_motor_load_nm": 2.3563014057651746,
+          "motor_rotor_torque_nm": 0.002088281250000002,
+          "output_equivalent_rotor_torque_nm": 0.1044140625000001,
+          "signed_demand_nm": 2.3583896870151744,
+          "rating_nm": 4.5,
+          "headroom_nm": 2.1416103129848256,
+          "passes": true
+        },
+        "gearbox_output": {
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "time_s": 4.15,
+          "fraction": 0.5375,
+          "joint_angles_rad": [
+            0.22801970922851558,
+            -0.013044345764160054,
+            0.026088691528320107,
+            0.4850246365356445,
+            -0.1270542003784178,
+            0.24299507269287113
+          ],
+          "joint_acceleration_rad_s2": 0.06292529296874996,
+          "gearbox_output_load_nm": 117.81613479317616,
+          "ideal_motor_load_nm": 2.3563226958635233,
+          "motor_rotor_torque_nm": 0.0015731323242187492,
+          "output_equivalent_rotor_torque_nm": 0.07865661621093746,
+          "signed_demand_nm": 117.81613479317616,
+          "rating_nm": 200.0,
+          "headroom_nm": 82.18386520682384,
+          "passes": true
+        }
+      },
+      "j3_elbow": {
+        "motor_peak": {
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "time_s": 4.15,
+          "fraction": 0.5375,
+          "joint_angles_rad": [
+            0.22801970922851558,
+            -0.013044345764160054,
+            0.026088691528320107,
+            0.4850246365356445,
+            -0.1270542003784178,
+            0.24299507269287113
+          ],
+          "joint_acceleration_rad_s2": -0.12585058593749993,
+          "gearbox_output_load_nm": 70.31615009818368,
+          "ideal_motor_load_nm": 1.4063230019636737,
+          "motor_rotor_torque_nm": -0.0031462646484374983,
+          "output_equivalent_rotor_torque_nm": -0.15731323242187492,
+          "signed_demand_nm": 1.4031767373152362,
+          "rating_nm": 3.2,
+          "headroom_nm": 1.796823262684764,
+          "passes": true
+        },
+        "gearbox_output": {
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "time_s": 4.25,
+          "fraction": 0.5625,
+          "joint_angles_rad": [
+            0.24638900756835938,
+            -0.0543752670288086,
+            0.1087505340576172,
+            0.5079862594604492,
+            -0.17756977081298825,
+            0.23840274810791015
+          ],
+          "joint_acceleration_rad_s2": -0.2076416015625,
+          "gearbox_output_load_nm": 70.34888040181694,
+          "ideal_motor_load_nm": 1.4069776080363388,
+          "motor_rotor_torque_nm": -0.005191040039062501,
+          "output_equivalent_rotor_torque_nm": -0.25955200195312506,
+          "signed_demand_nm": 70.34888040181694,
+          "rating_nm": 145.0,
+          "headroom_nm": 74.65111959818306,
+          "passes": true
+        }
+      },
+      "j4_wrist_roll": {
+        "motor_peak": {
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "time_s": 3.55,
+          "fraction": 0.3875,
+          "joint_angles_rad": [
+            0.11842940747070313,
+            0.23353383319091797,
+            -0.46706766638183594,
+            0.34803675933837885,
+            0.17431912945556644,
+            0.2703926481323242
+          ],
+          "joint_acceleration_rad_s2": 0.10012939453124999,
+          "gearbox_output_load_nm": -4.8423216098662145,
+          "ideal_motor_load_nm": -0.24211608049331074,
+          "motor_rotor_torque_nm": 0.00010012939453124999,
+          "output_equivalent_rotor_torque_nm": 0.0020025878906249996,
+          "signed_demand_nm": -0.2420159510987795,
+          "rating_nm": 0.65,
+          "headroom_nm": 0.40798404890122053,
+          "passes": true
+        },
+        "gearbox_output": {
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "time_s": 3.55,
+          "fraction": 0.3875,
+          "joint_angles_rad": [
+            0.11842940747070313,
+            0.23353383319091797,
+            -0.46706766638183594,
+            0.34803675933837885,
+            0.17431912945556644,
+            0.2703926481323242
+          ],
+          "joint_acceleration_rad_s2": 0.10012939453124999,
+          "gearbox_output_load_nm": -4.8423216098662145,
+          "ideal_motor_load_nm": -0.24211608049331074,
+          "motor_rotor_torque_nm": 0.00010012939453124999,
+          "output_equivalent_rotor_torque_nm": 0.0020025878906249996,
+          "signed_demand_nm": -4.8423216098662145,
+          "rating_nm": 15.0,
+          "headroom_nm": 10.157678390133785,
+          "passes": true
+        }
+      },
+      "j5_wrist_pitch": {
+        "motor_peak": {
+          "segment_index": 0,
+          "start": "folded",
+          "end": "primary",
+          "time_s": 0.0,
+          "fraction": 0.0,
+          "joint_angles_rad": [
+            0.0,
+            0.7,
+            -1.4,
+            0.0,
+            0.7,
+            0.0
+          ],
+          "joint_acceleration_rad_s2": -0.0,
+          "gearbox_output_load_nm": 13.118359332836636,
+          "ideal_motor_load_nm": 0.3279589833209159,
+          "motor_rotor_torque_nm": -0.0,
+          "output_equivalent_rotor_torque_nm": -0.0,
+          "signed_demand_nm": 0.3279589833209159,
+          "rating_nm": 1.7,
+          "headroom_nm": 1.3720410166790842,
+          "passes": true
+        },
+        "gearbox_output": {
+          "segment_index": 0,
+          "start": "folded",
+          "end": "primary",
+          "time_s": 0.0,
+          "fraction": 0.0,
+          "joint_angles_rad": [
+            0.0,
+            0.7,
+            -1.4,
+            0.0,
+            0.7,
+            0.0
+          ],
+          "joint_acceleration_rad_s2": -0.0,
+          "gearbox_output_load_nm": 13.118359332836636,
+          "ideal_motor_load_nm": 0.3279589833209159,
+          "motor_rotor_torque_nm": -0.0,
+          "output_equivalent_rotor_torque_nm": -0.0,
+          "signed_demand_nm": 13.118359332836636,
+          "rating_nm": 69.0,
+          "headroom_nm": 55.88164066716337,
+          "passes": true
+        }
+      },
+      "j6_tool_roll": {
+        "motor_peak": {
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "time_s": 6.0,
+          "fraction": 1.0,
+          "joint_angles_rad": [
+            0.4,
+            -0.4,
+            0.8,
+            0.7,
+            -0.6,
+            0.2
+          ],
+          "joint_acceleration_rad_s2": 0.0,
+          "gearbox_output_load_nm": -5.231239749988226,
+          "ideal_motor_load_nm": -0.3487493166658817,
+          "motor_rotor_torque_nm": 0.0,
+          "output_equivalent_rotor_torque_nm": 0.0,
+          "signed_demand_nm": -0.3487493166658817,
+          "rating_nm": 0.7,
+          "headroom_nm": 0.35125068333411824,
+          "passes": true
+        },
+        "gearbox_output": {
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "time_s": 6.0,
+          "fraction": 1.0,
+          "joint_angles_rad": [
+            0.4,
+            -0.4,
+            0.8,
+            0.7,
+            -0.6,
+            0.2
+          ],
+          "joint_acceleration_rad_s2": 0.0,
+          "gearbox_output_load_nm": -5.231239749988226,
+          "ideal_motor_load_nm": -0.3487493166658817,
+          "motor_rotor_torque_nm": 0.0,
+          "output_equivalent_rotor_torque_nm": 0.0,
+          "signed_demand_nm": -5.231239749988226,
+          "rating_nm": 15.0,
+          "headroom_nm": 9.768760250011773,
+          "passes": true
+        }
+      }
+    },
+    "motor_peak_passes": true,
+    "gearbox_output_passes": true
+  },
+  {
+    "inputs": {
+      "waypoints": [
+        "folded",
+        "primary",
+        "tilted"
+      ],
+      "intervals_per_segment": 80,
+      "segment_durations_s": [
+        4,
+        4
+      ],
+      "motor_rotor_inertia_kg_m2": {
+        "j1_base_yaw": 0.0,
+        "j2_shoulder": 0.0,
+        "j3_elbow": 0.0,
+        "j4_wrist_roll": 0.0,
+        "j5_wrist_pitch": 0.0,
+        "j6_tool_roll": 0.0
+      }
+    },
+    "payload_kg": 20.61,
+    "center_m": [
+      -0.1045,
+      0.03555,
+      -0.00059
+    ],
+    "by_joint": {
+      "j1_base_yaw": {
+        "motor_peak": {
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "time_s": 7.1,
+          "fraction": 0.775,
+          "joint_angles_rad": [
+            0.3684308828125,
+            -0.32896948632812506,
+            0.6579389726562501,
+            0.660538603515625,
+            -0.5131849277343751,
+            0.20789227929687498
+          ],
+          "joint_acceleration_rad_s2": -0.14385937499999998,
+          "gearbox_output_load_nm": -0.8831455541579303,
+          "ideal_motor_load_nm": -0.044157277707896514,
+          "motor_rotor_torque_nm": -0.0,
+          "output_equivalent_rotor_torque_nm": -0.0,
+          "signed_demand_nm": -0.044157277707896514,
+          "rating_nm": 0.1,
+          "headroom_nm": 0.05584272229210349,
+          "passes": true
+        },
+        "gearbox_output": {
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "time_s": 7.1,
+          "fraction": 0.775,
+          "joint_angles_rad": [
+            0.3684308828125,
+            -0.32896948632812506,
+            0.6579389726562501,
+            0.660538603515625,
+            -0.5131849277343751,
+            0.20789227929687498
+          ],
+          "joint_acceleration_rad_s2": -0.14385937499999998,
+          "gearbox_output_load_nm": -0.8831455541579303,
+          "ideal_motor_load_nm": -0.044157277707896514,
+          "motor_rotor_torque_nm": -0.0,
+          "output_equivalent_rotor_torque_nm": -0.0,
+          "signed_demand_nm": -0.8831455541579303,
+          "rating_nm": 2.0,
+          "headroom_nm": 1.1168544458420697,
+          "passes": true
+        }
+      },
+      "j2_shoulder": {
+        "motor_peak": {
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "time_s": 6.15,
+          "fraction": 0.5375,
+          "joint_angles_rad": [
+            0.22801970922851558,
+            -0.013044345764160054,
+            0.026088691528320107,
+            0.4850246365356445,
+            -0.1270542003784178,
+            0.24299507269287113
+          ],
+          "joint_acceleration_rad_s2": 0.06292529296874996,
+          "gearbox_output_load_nm": 117.81613479317616,
+          "ideal_motor_load_nm": 2.3563226958635233,
+          "motor_rotor_torque_nm": 0.0,
+          "output_equivalent_rotor_torque_nm": 0.0,
+          "signed_demand_nm": 2.3563226958635233,
+          "rating_nm": 4.5,
+          "headroom_nm": 2.1436773041364767,
+          "passes": true
+        },
+        "gearbox_output": {
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "time_s": 6.15,
+          "fraction": 0.5375,
+          "joint_angles_rad": [
+            0.22801970922851558,
+            -0.013044345764160054,
+            0.026088691528320107,
+            0.4850246365356445,
+            -0.1270542003784178,
+            0.24299507269287113
+          ],
+          "joint_acceleration_rad_s2": 0.06292529296874996,
+          "gearbox_output_load_nm": 117.81613479317616,
+          "ideal_motor_load_nm": 2.3563226958635233,
+          "motor_rotor_torque_nm": 0.0,
+          "output_equivalent_rotor_torque_nm": 0.0,
+          "signed_demand_nm": 117.81613479317616,
+          "rating_nm": 200.0,
+          "headroom_nm": 82.18386520682384,
+          "passes": true
+        }
+      },
+      "j3_elbow": {
+        "motor_peak": {
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "time_s": 6.25,
+          "fraction": 0.5625,
+          "joint_angles_rad": [
+            0.24638900756835938,
+            -0.0543752670288086,
+            0.1087505340576172,
+            0.5079862594604492,
+            -0.17756977081298825,
+            0.23840274810791015
+          ],
+          "joint_acceleration_rad_s2": -0.2076416015625,
+          "gearbox_output_load_nm": 70.34888040181694,
+          "ideal_motor_load_nm": 1.4069776080363388,
+          "motor_rotor_torque_nm": -0.0,
+          "output_equivalent_rotor_torque_nm": -0.0,
+          "signed_demand_nm": 1.4069776080363388,
+          "rating_nm": 3.2,
+          "headroom_nm": 1.7930223919636614,
+          "passes": true
+        },
+        "gearbox_output": {
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "time_s": 6.25,
+          "fraction": 0.5625,
+          "joint_angles_rad": [
+            0.24638900756835938,
+            -0.0543752670288086,
+            0.1087505340576172,
+            0.5079862594604492,
+            -0.17756977081298825,
+            0.23840274810791015
+          ],
+          "joint_acceleration_rad_s2": -0.2076416015625,
+          "gearbox_output_load_nm": 70.34888040181694,
+          "ideal_motor_load_nm": 1.4069776080363388,
+          "motor_rotor_torque_nm": -0.0,
+          "output_equivalent_rotor_torque_nm": -0.0,
+          "signed_demand_nm": 70.34888040181694,
+          "rating_nm": 145.0,
+          "headroom_nm": 74.65111959818306,
+          "passes": true
+        }
+      },
+      "j4_wrist_roll": {
+        "motor_peak": {
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "time_s": 5.55,
+          "fraction": 0.3875,
+          "joint_angles_rad": [
+            0.11842940747070313,
+            0.23353383319091797,
+            -0.46706766638183594,
+            0.34803675933837885,
+            0.17431912945556644,
+            0.2703926481323242
+          ],
+          "joint_acceleration_rad_s2": 0.10012939453124999,
+          "gearbox_output_load_nm": -4.8423216098662145,
+          "ideal_motor_load_nm": -0.24211608049331074,
+          "motor_rotor_torque_nm": 0.0,
+          "output_equivalent_rotor_torque_nm": 0.0,
+          "signed_demand_nm": -0.24211608049331074,
+          "rating_nm": 0.65,
+          "headroom_nm": 0.4078839195066893,
+          "passes": true
+        },
+        "gearbox_output": {
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "time_s": 5.55,
+          "fraction": 0.3875,
+          "joint_angles_rad": [
+            0.11842940747070313,
+            0.23353383319091797,
+            -0.46706766638183594,
+            0.34803675933837885,
+            0.17431912945556644,
+            0.2703926481323242
+          ],
+          "joint_acceleration_rad_s2": 0.10012939453124999,
+          "gearbox_output_load_nm": -4.8423216098662145,
+          "ideal_motor_load_nm": -0.24211608049331074,
+          "motor_rotor_torque_nm": 0.0,
+          "output_equivalent_rotor_torque_nm": 0.0,
+          "signed_demand_nm": -4.8423216098662145,
+          "rating_nm": 15.0,
+          "headroom_nm": 10.157678390133785,
+          "passes": true
+        }
+      },
+      "j5_wrist_pitch": {
+        "motor_peak": {
+          "segment_index": 0,
+          "start": "folded",
+          "end": "primary",
+          "time_s": 0.0,
+          "fraction": 0.0,
+          "joint_angles_rad": [
+            0.0,
+            0.7,
+            -1.4,
+            0.0,
+            0.7,
+            0.0
+          ],
+          "joint_acceleration_rad_s2": -0.0,
+          "gearbox_output_load_nm": 13.118359332836636,
+          "ideal_motor_load_nm": 0.3279589833209159,
+          "motor_rotor_torque_nm": -0.0,
+          "output_equivalent_rotor_torque_nm": -0.0,
+          "signed_demand_nm": 0.3279589833209159,
+          "rating_nm": 1.7,
+          "headroom_nm": 1.3720410166790842,
+          "passes": true
+        },
+        "gearbox_output": {
+          "segment_index": 0,
+          "start": "folded",
+          "end": "primary",
+          "time_s": 0.0,
+          "fraction": 0.0,
+          "joint_angles_rad": [
+            0.0,
+            0.7,
+            -1.4,
+            0.0,
+            0.7,
+            0.0
+          ],
+          "joint_acceleration_rad_s2": -0.0,
+          "gearbox_output_load_nm": 13.118359332836636,
+          "ideal_motor_load_nm": 0.3279589833209159,
+          "motor_rotor_torque_nm": -0.0,
+          "output_equivalent_rotor_torque_nm": -0.0,
+          "signed_demand_nm": 13.118359332836636,
+          "rating_nm": 69.0,
+          "headroom_nm": 55.88164066716337,
+          "passes": true
+        }
+      },
+      "j6_tool_roll": {
+        "motor_peak": {
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "time_s": 8.0,
+          "fraction": 1.0,
+          "joint_angles_rad": [
+            0.4,
+            -0.4,
+            0.8,
+            0.7,
+            -0.6,
+            0.2
+          ],
+          "joint_acceleration_rad_s2": 0.0,
+          "gearbox_output_load_nm": -5.231239749988226,
+          "ideal_motor_load_nm": -0.3487493166658817,
+          "motor_rotor_torque_nm": 0.0,
+          "output_equivalent_rotor_torque_nm": 0.0,
+          "signed_demand_nm": -0.3487493166658817,
+          "rating_nm": 0.7,
+          "headroom_nm": 0.35125068333411824,
+          "passes": true
+        },
+        "gearbox_output": {
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "time_s": 8.0,
+          "fraction": 1.0,
+          "joint_angles_rad": [
+            0.4,
+            -0.4,
+            0.8,
+            0.7,
+            -0.6,
+            0.2
+          ],
+          "joint_acceleration_rad_s2": 0.0,
+          "gearbox_output_load_nm": -5.231239749988226,
+          "ideal_motor_load_nm": -0.3487493166658817,
+          "motor_rotor_torque_nm": 0.0,
+          "output_equivalent_rotor_torque_nm": 0.0,
+          "signed_demand_nm": -5.231239749988226,
+          "rating_nm": 15.0,
+          "headroom_nm": 9.768760250011773,
+          "passes": true
+        }
+      }
+    },
+    "motor_peak_passes": true,
+    "gearbox_output_passes": true
+  },
+  {
+    "inputs": {
+      "waypoints": [
+        "folded",
+        "primary",
+        "tilted"
+      ],
+      "intervals_per_segment": 80,
+      "segment_durations_s": [
+        4,
+        4
+      ],
+      "motor_rotor_inertia_kg_m2": {
+        "j1_base_yaw": 5e-05,
+        "j2_shoulder": 0.0005,
+        "j3_elbow": 0.0005,
+        "j4_wrist_roll": 5e-05,
+        "j5_wrist_pitch": 0.0001,
+        "j6_tool_roll": 5e-05
+      }
+    },
+    "payload_kg": 20.61,
+    "center_m": [
+      -0.1045,
+      0.03555,
+      -0.00059
+    ],
+    "by_joint": {
+      "j1_base_yaw": {
+        "motor_peak": {
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "time_s": 7.1,
+          "fraction": 0.775,
+          "joint_angles_rad": [
+            0.3684308828125,
+            -0.32896948632812506,
+            0.6579389726562501,
+            0.660538603515625,
+            -0.5131849277343751,
+            0.20789227929687498
+          ],
+          "joint_acceleration_rad_s2": -0.14385937499999998,
+          "gearbox_output_load_nm": -0.8831455541579303,
+          "ideal_motor_load_nm": -0.044157277707896514,
+          "motor_rotor_torque_nm": -0.000143859375,
+          "output_equivalent_rotor_torque_nm": -0.0028771875,
+          "signed_demand_nm": -0.04430113708289651,
+          "rating_nm": 0.1,
+          "headroom_nm": 0.05569886291710349,
+          "passes": true
+        },
+        "gearbox_output": {
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "time_s": 7.1,
+          "fraction": 0.775,
+          "joint_angles_rad": [
+            0.3684308828125,
+            -0.32896948632812506,
+            0.6579389726562501,
+            0.660538603515625,
+            -0.5131849277343751,
+            0.20789227929687498
+          ],
+          "joint_acceleration_rad_s2": -0.14385937499999998,
+          "gearbox_output_load_nm": -0.8831455541579303,
+          "ideal_motor_load_nm": -0.044157277707896514,
+          "motor_rotor_torque_nm": -0.000143859375,
+          "output_equivalent_rotor_torque_nm": -0.0028771875,
+          "signed_demand_nm": -0.8831455541579303,
+          "rating_nm": 2.0,
+          "headroom_nm": 1.1168544458420697,
+          "passes": true
+        }
+      },
+      "j2_shoulder": {
+        "motor_peak": {
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "time_s": 6.2,
+          "fraction": 0.55,
+          "joint_angles_rad": [
+            0.23725075000000004,
+            -0.033814187500000065,
+            0.06762837500000013,
+            0.4965634375,
+            -0.15243956250000007,
+            0.2406873125
+          ],
+          "joint_acceleration_rad_s2": 0.08353125000000007,
+          "gearbox_output_load_nm": 117.81507028825872,
+          "ideal_motor_load_nm": 2.3563014057651746,
+          "motor_rotor_torque_nm": 0.002088281250000002,
+          "output_equivalent_rotor_torque_nm": 0.1044140625000001,
+          "signed_demand_nm": 2.3583896870151744,
+          "rating_nm": 4.5,
+          "headroom_nm": 2.1416103129848256,
+          "passes": true
+        },
+        "gearbox_output": {
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "time_s": 6.15,
+          "fraction": 0.5375,
+          "joint_angles_rad": [
+            0.22801970922851558,
+            -0.013044345764160054,
+            0.026088691528320107,
+            0.4850246365356445,
+            -0.1270542003784178,
+            0.24299507269287113
+          ],
+          "joint_acceleration_rad_s2": 0.06292529296874996,
+          "gearbox_output_load_nm": 117.81613479317616,
+          "ideal_motor_load_nm": 2.3563226958635233,
+          "motor_rotor_torque_nm": 0.0015731323242187492,
+          "output_equivalent_rotor_torque_nm": 0.07865661621093746,
+          "signed_demand_nm": 117.81613479317616,
+          "rating_nm": 200.0,
+          "headroom_nm": 82.18386520682384,
+          "passes": true
+        }
+      },
+      "j3_elbow": {
+        "motor_peak": {
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "time_s": 6.15,
+          "fraction": 0.5375,
+          "joint_angles_rad": [
+            0.22801970922851558,
+            -0.013044345764160054,
+            0.026088691528320107,
+            0.4850246365356445,
+            -0.1270542003784178,
+            0.24299507269287113
+          ],
+          "joint_acceleration_rad_s2": -0.12585058593749993,
+          "gearbox_output_load_nm": 70.31615009818368,
+          "ideal_motor_load_nm": 1.4063230019636737,
+          "motor_rotor_torque_nm": -0.0031462646484374983,
+          "output_equivalent_rotor_torque_nm": -0.15731323242187492,
+          "signed_demand_nm": 1.4031767373152362,
+          "rating_nm": 3.2,
+          "headroom_nm": 1.796823262684764,
+          "passes": true
+        },
+        "gearbox_output": {
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "time_s": 6.25,
+          "fraction": 0.5625,
+          "joint_angles_rad": [
+            0.24638900756835938,
+            -0.0543752670288086,
+            0.1087505340576172,
+            0.5079862594604492,
+            -0.17756977081298825,
+            0.23840274810791015
+          ],
+          "joint_acceleration_rad_s2": -0.2076416015625,
+          "gearbox_output_load_nm": 70.34888040181694,
+          "ideal_motor_load_nm": 1.4069776080363388,
+          "motor_rotor_torque_nm": -0.005191040039062501,
+          "output_equivalent_rotor_torque_nm": -0.25955200195312506,
+          "signed_demand_nm": 70.34888040181694,
+          "rating_nm": 145.0,
+          "headroom_nm": 74.65111959818306,
+          "passes": true
+        }
+      },
+      "j4_wrist_roll": {
+        "motor_peak": {
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "time_s": 5.55,
+          "fraction": 0.3875,
+          "joint_angles_rad": [
+            0.11842940747070313,
+            0.23353383319091797,
+            -0.46706766638183594,
+            0.34803675933837885,
+            0.17431912945556644,
+            0.2703926481323242
+          ],
+          "joint_acceleration_rad_s2": 0.10012939453124999,
+          "gearbox_output_load_nm": -4.8423216098662145,
+          "ideal_motor_load_nm": -0.24211608049331074,
+          "motor_rotor_torque_nm": 0.00010012939453124999,
+          "output_equivalent_rotor_torque_nm": 0.0020025878906249996,
+          "signed_demand_nm": -0.2420159510987795,
+          "rating_nm": 0.65,
+          "headroom_nm": 0.40798404890122053,
+          "passes": true
+        },
+        "gearbox_output": {
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "time_s": 5.55,
+          "fraction": 0.3875,
+          "joint_angles_rad": [
+            0.11842940747070313,
+            0.23353383319091797,
+            -0.46706766638183594,
+            0.34803675933837885,
+            0.17431912945556644,
+            0.2703926481323242
+          ],
+          "joint_acceleration_rad_s2": 0.10012939453124999,
+          "gearbox_output_load_nm": -4.8423216098662145,
+          "ideal_motor_load_nm": -0.24211608049331074,
+          "motor_rotor_torque_nm": 0.00010012939453124999,
+          "output_equivalent_rotor_torque_nm": 0.0020025878906249996,
+          "signed_demand_nm": -4.8423216098662145,
+          "rating_nm": 15.0,
+          "headroom_nm": 10.157678390133785,
+          "passes": true
+        }
+      },
+      "j5_wrist_pitch": {
+        "motor_peak": {
+          "segment_index": 0,
+          "start": "folded",
+          "end": "primary",
+          "time_s": 0.0,
+          "fraction": 0.0,
+          "joint_angles_rad": [
+            0.0,
+            0.7,
+            -1.4,
+            0.0,
+            0.7,
+            0.0
+          ],
+          "joint_acceleration_rad_s2": -0.0,
+          "gearbox_output_load_nm": 13.118359332836636,
+          "ideal_motor_load_nm": 0.3279589833209159,
+          "motor_rotor_torque_nm": -0.0,
+          "output_equivalent_rotor_torque_nm": -0.0,
+          "signed_demand_nm": 0.3279589833209159,
+          "rating_nm": 1.7,
+          "headroom_nm": 1.3720410166790842,
+          "passes": true
+        },
+        "gearbox_output": {
+          "segment_index": 0,
+          "start": "folded",
+          "end": "primary",
+          "time_s": 0.0,
+          "fraction": 0.0,
+          "joint_angles_rad": [
+            0.0,
+            0.7,
+            -1.4,
+            0.0,
+            0.7,
+            0.0
+          ],
+          "joint_acceleration_rad_s2": -0.0,
+          "gearbox_output_load_nm": 13.118359332836636,
+          "ideal_motor_load_nm": 0.3279589833209159,
+          "motor_rotor_torque_nm": -0.0,
+          "output_equivalent_rotor_torque_nm": -0.0,
+          "signed_demand_nm": 13.118359332836636,
+          "rating_nm": 69.0,
+          "headroom_nm": 55.88164066716337,
+          "passes": true
+        }
+      },
+      "j6_tool_roll": {
+        "motor_peak": {
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "time_s": 8.0,
+          "fraction": 1.0,
+          "joint_angles_rad": [
+            0.4,
+            -0.4,
+            0.8,
+            0.7,
+            -0.6,
+            0.2
+          ],
+          "joint_acceleration_rad_s2": 0.0,
+          "gearbox_output_load_nm": -5.231239749988226,
+          "ideal_motor_load_nm": -0.3487493166658817,
+          "motor_rotor_torque_nm": 0.0,
+          "output_equivalent_rotor_torque_nm": 0.0,
+          "signed_demand_nm": -0.3487493166658817,
+          "rating_nm": 0.7,
+          "headroom_nm": 0.35125068333411824,
+          "passes": true
+        },
+        "gearbox_output": {
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "time_s": 8.0,
+          "fraction": 1.0,
+          "joint_angles_rad": [
+            0.4,
+            -0.4,
+            0.8,
+            0.7,
+            -0.6,
+            0.2
+          ],
+          "joint_acceleration_rad_s2": 0.0,
+          "gearbox_output_load_nm": -5.231239749988226,
+          "ideal_motor_load_nm": -0.3487493166658817,
+          "motor_rotor_torque_nm": 0.0,
+          "output_equivalent_rotor_torque_nm": 0.0,
+          "signed_demand_nm": -5.231239749988226,
+          "rating_nm": 15.0,
+          "headroom_nm": 9.768760250011773,
+          "passes": true
+        }
+      }
+    },
+    "motor_peak_passes": true,
+    "gearbox_output_passes": true
+  }
+]

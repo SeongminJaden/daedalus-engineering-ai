@@ -1767,3 +1767,30 @@ def test_exact_quintic_output_motor_speed_bounds_ties_reverse_missing_and_zero()
     assert not blocked["passes"] and blocked["minimum_duration_status"]=="infeasible"
     rows[1]["output_speed_rating_rad_s"]=-1
     with pytest.raises(ValueError): run(1)
+
+
+def test_path_rotor_shaft_demand_excludes_rotor_from_gearbox_and_preserves_capacity():
+    rows,masses,names = study_inputs()
+    for row in rows:
+        row.update(ratio=10.,blocked_output_transfer_factor=.5,motor_torque_rating_nm=.1,output_torque_rating_nm=10.)
+    path = dict(waypoints=["a","b"],intervals_per_segment=4,segment_durations_s=[1.])
+    loads = dict(tool_mass_kg=0.,tool_com_m=[0]*3,payload_kg=0.,payload_com_m=[0]*3)
+    def run(p):
+        return drive_mount_gravity(rows,masses,{"a":[0]*6,"b":[1,0,0,0,0,0]},
+                static_loads=dict(loads,static_holding_path=p))["static_holding"]["static_holding_path"]
+    def assess(value):
+        return run(dict(path,motor_rotor_inertia_kg_m2=value))["rotor_torque"]
+    j = names[0]
+    r = assess({j:.01})
+    motor = r["by_joint"][j]["motor_peak"]
+    assert not r["motor_peak_passes"] and r["gearbox_output_passes"]
+    assert motor["time_s"]==.25 and motor["joint_acceleration_rad_s2"]==5.625
+    assert motor["signed_demand_nm"]==pytest.approx(.5625)
+    assert motor["output_equivalent_rotor_torque_nm"]==pytest.approx(5.625)
+    assert r["by_joint"][j]["gearbox_output"]["signed_demand_nm"]==0.
+    assert assess({j:0.})["motor_peak_passes"]
+    assert "rotor_torque" not in run(path)
+    for value in ({j:-.1},{"absent":1.},{},None,{j:True}):
+        with pytest.raises(ValueError): assess(value)
+    with pytest.raises(ValueError):
+        run(dict(waypoints=["a","b"],intervals_per_segment=4,motor_rotor_inertia_kg_m2={j:0.}))

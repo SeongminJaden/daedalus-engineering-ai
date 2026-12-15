@@ -1,0 +1,214 @@
+{
+  "sha256": {
+    "workcell.glb": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+    "right-hinge.glb": "2bd2790e7d389ab2ba3d3b3f2e1d3b3cb45288fd0aae8618f97b60cb43b73c05",
+    "right-hinge.low.glb": "101ac328ad75eba15d4b693e9f9f200707626f27beb7e577251d07942b081d10",
+    "decoded.glb": "37e6db59740c0376ad0824230ffd6ae00113530ef4f37d8edb8c2a03b02629cb",
+    "restored.glb": "9645f50c154c6afad3ba080a86067420d0bb3117501912b045802eaf138f909d"
+  },
+  "angle_deg": 90,
+  "offset_mm": 2,
+  "center_um": [
+    5,
+    15
+  ],
+  "offsets_um": [
+    [
+      -1000,
+      -1000
+    ],
+    [
+      -1000,
+      0
+    ],
+    [
+      -1000,
+      1000
+    ],
+    [
+      850,
+      25
+    ],
+    [
+      0,
+      0
+    ],
+    [
+      1300,
+      0
+    ],
+    [
+      1000,
+      -1000
+    ],
+    [
+      1000,
+      0
+    ],
+    [
+      1000,
+      1000
+    ]
+  ],
+  "half_width_um": 50,
+  "step_um": 5,
+  "depth_bound_mm": 0.025,
+  "rows": [
+    {
+      "width_um": 0,
+      "step_um": 5.0,
+      "source_max_mm": 0.4716254965709821,
+      "pairs": 194481,
+      "source_passes": 441,
+      "minimum_bad_rays": 3,
+      "protected_pairs_by_missing_rays": [
+        194481,
+        194481,
+        194481
+      ]
+    },
+    {
+      "width_um": 0,
+      "step_um": 2.5,
+      "source_max_mm": 0.4716254965709821,
+      "pairs": 194481,
+      "source_passes": 441,
+      "minimum_bad_rays": 3,
+      "protected_pairs_by_missing_rays": [
+        194481,
+        194481,
+        194481
+      ]
+    },
+    {
+      "width_um": 20,
+      "step_um": 5.0,
+      "source_max_mm": 0.471625496570963,
+      "pairs": 194481,
+      "source_passes": 441,
+      "minimum_bad_rays": 3,
+      "protected_pairs_by_missing_rays": [
+        194481,
+        194481,
+        194481
+      ]
+    },
+    {
+      "width_um": 20,
+      "step_um": 2.5,
+      "source_max_mm": 0.47162549657095304,
+      "pairs": 194481,
+      "source_passes": 441,
+      "minimum_bad_rays": 3,
+      "protected_pairs_by_missing_rays": [
+        194481,
+        194481,
+        194481
+      ]
+    },
+    {
+      "width_um": 40,
+      "step_um": 5.0,
+      "source_max_mm": 0.47162549657095165,
+      "pairs": 194481,
+      "source_passes": 441,
+      "minimum_bad_rays": 3,
+      "protected_pairs_by_missing_rays": [
+        194481,
+        194481,
+        194481
+      ]
+    },
+    {
+      "width_um": 40,
+      "step_um": 2.5,
+      "source_max_mm": 0.4716254965709513,
+      "pairs": 194481,
+      "source_passes": 441,
+      "minimum_bad_rays": 3,
+      "protected_pairs_by_missing_rays": [
+        194481,
+        194481,
+        194481
+      ]
+    },
+    {
+      "width_um": 80,
+      "step_um": 5.0,
+      "source_max_mm": 0.47162549657095265,
+      "pairs": 194481,
+      "source_passes": 441,
+      "minimum_bad_rays": 3,
+      "protected_pairs_by_missing_rays": [
+        194481,
+        194481,
+        194481
+      ]
+    },
+    {
+      "width_um": 80,
+      "step_um": 2.5,
+      "source_max_mm": 0.47162549657095204,
+      "pairs": 194481,
+      "source_passes": 441,
+      "minimum_bad_rays": 3,
+      "protected_pairs_by_missing_rays": [
+        194481,
+        194481,
+        194481
+      ]
+    },
+    {
+      "width_um": 120,
+      "step_um": 5.0,
+      "source_max_mm": 0.4716254965709525,
+      "pairs": 194481,
+      "source_passes": 441,
+      "minimum_bad_rays": 2,
+      "protected_pairs_by_missing_rays": [
+        194481,
+        194481,
+        193599
+      ]
+    },
+    {
+      "width_um": 120,
+      "step_um": 2.5,
+      "source_max_mm": 0.4716254965709511,
+      "pairs": 194481,
+      "source_passes": 441,
+      "minimum_bad_rays": 2,
+      "protected_pairs_by_missing_rays": [
+        194481,
+        194481,
+        193599
+      ]
+    },
+    {
+      "width_um": 160,
+      "step_um": 5.0,
+      "source_max_mm": 0.47162549657095176,
+      "pairs": 194481,
+      "source_passes": 441,
+      "minimum_bad_rays": 1,
+      "protected_pairs_by_missing_rays": [
+        194481,
+        193158,
+        187866
+      ]
+    },
+    {
+      "width_um": 160,
+      "step_um": 2.5,
+      "source_max_mm": 0.47162549657095115,
+      "pairs": 194481,
+      "source_passes": 441,
+      "minimum_bad_rays": 1,
+      "protected_pairs_by_missing_rays": [
+        194481,
+        193158,
+        187866
+      ]
+    }
+  ]
+}

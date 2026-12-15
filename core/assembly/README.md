@@ -9140,3 +9140,35 @@ leave the full duration bound unassessed. A known overload still fails its
 speed check. A zero rating on a moving shaft precludes any finite travel
 time. Peak motor speed here is a kinematic result without a loaded motor
 torque-speed curve.
+
+#### Separate sampled motor rotor torque from gearbox output load
+
+Supply shaft inertia in kg·m² for each axis to assess. This example uses an
+illustrative 0.018 kg·m² elbow rotor to exercise the motor rating.
+
+```sh
+d=docs/physical_ai
+jq '.static_holding_path={waypoints:["extended","folded","tilted"],
+  intervals_per_segment:4,segment_durations_s:[2,3],
+  motor_rotor_inertia_kg_m2:{j3_elbow:0.018}}' "$d/offset-grip-static-loads.json" \
+  > /tmp/daedalus-elbow-rotor.json
+.venv/bin/python -m projects.manipulator.drive_mount_gravity \
+  "$d/offset-grip-flex-bom.csv" "$d/offset-grip-flex-masses.json" \
+  "$d/offset-grip-mount-poses.json" --static-loads /tmp/daedalus-elbow-rotor.json \
+  | jq '.static_holding.static_holding_path.rotor_torque'
+```
+
+With a positive ideal reduction ratio `N`, joint acceleration `α` produces
+motor torque `J N α`. The motor shaft supplies this plus the signed modeled
+output load divided by `N`. At 1.5 s the elbow requests **3.409807 N·m**,
+including **1.771875 N·m** of rotor torque, exceeding its 3.2 N·m peak
+rating. The gearbox transmits the downstream load alone. Its largest sampled
+demand is **92.281752 N·m** at 3.5 s against 145 N·m. The report includes
+`J N² α` as an output-equivalent inertia term for comparison.
+
+These witnesses cover the supplied time samples and named rotors. The load
+model includes workpiece linear inertia and configured holding loads. The
+shaft calculation assumes ideal power transfer and constant peak rating.
+Link inertia, motor torque-speed behavior, losses and upstream moving-motor
+coupling require separate checks. The path's payload-capacity results
+continue to use the blocked-transfer holding model.
