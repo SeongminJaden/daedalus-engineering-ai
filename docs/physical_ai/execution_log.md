@@ -12998,3 +12998,32 @@ WEB job 400 [blocked approach replay](pai-2-compression.md#one-unavailable-inspe
 showed why a future retest must compare part identities. The guide
 and queue were checked. All 13 reports remained New without replies.
 No upload or new report. Balance 43 credits.
+
+### Individual jaw reaction limits
+
+The offset transfer of 20.61 kg uses 17 mm pads and a mean command
+of 315 N per jaw. At 4.3 s the positive-normal reaction reaches
+416.171 N. With ±10 N tracking error that contact can see 426.171 N.
+We applied a [per-contact force ceiling](../../core/assembly/README.md#limit-the-actual-reaction-on-either-jaw)
+before selecting a multiple of 15 N nearest the allowable midpoint.
+
+| Assumed ceiling | 315 N nominal | 315 N including error | Selected command |
+| ---: | --- | --- | ---: |
+| 395 N | Fail | Fail | None |
+| 400 N | Fail | Fail | 285 N |
+| 420 N | Pass | Fail | 300 N |
+| 426 N | Pass | Fail | 300 N |
+| 427 N | Pass | Pass | 300 N |
+| 460 N | Pass | Pass | 315 N |
+
+At 427 N the original setting has only 0.829 N of reaction headroom
+after tracking error. At 460 N the assumed 0.5 MPa pressure ceiling
+governs instead. These sampled reaction limits exclude linkage losses,
+motor current and thermal duty. Check those against the selected drive
+before hardware use. Run `python -m scripts.check_transfer_holding --jaw-limit`
+for the [six rating cases and witnesses](offset-grip-transfer-jaw-limit.json).
+
+WEB job 400 [recovery passes](pai-2-compression.md#recovering-the-original-bushing-identities)
+restored every two-loss baseline ID only for a blocked 90° approach.
+The WEB guide and queue were checked. All 13 reports remained New
+without replies. No uploads or new reports. Balance 43 credits.

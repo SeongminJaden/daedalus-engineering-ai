@@ -436,3 +436,29 @@ def test_blocked_direction_preserves_part_identity_under_shared_losses():
     assert first["still_missing"]==["bushing-3-3","bushing-3-6"]
     assert first["retained"]==11 and len(first["additional"])==2
     assert second["retained"]==10 and len(second["additional"])==3
+
+
+def test_recovery_passes_keep_original_ids_and_bound_shorter_schedules():
+    import json
+    from itertools import combinations_with_replacement
+    from scripts.check_probe_order import study
+
+    data = REFERENCE.parent
+    report = study(data,recover=True)
+    assert report==json.loads((data/"workcell-web-400-recovery-passes.json").read_text())
+    rows = json.loads((data/"workcell-web-400-quarter-turns.json").read_text())["rows"]
+    for case in report["worst_cases"]:
+        loss = case["losses"]
+        target = [r for r in rows if r["total"]>loss]
+        angles = sorted({0,90,180,270}-{case["blocked_deg"]})
+        def missing(plan):
+            return sorted(r["name"] for r in target if
+                          sum(r["minimum_outliers"][a//90] for a in plan)<=loss)
+        assert set(case["visits_deg"])==set(angles)
+        assert missing(case["visits_deg"])==case["unreachable"]==missing(angles*(loss+1))
+        visits = case["minimum_visits"]
+        assert visits==len(case["visits_deg"])
+        if visits>3:
+            best = max(len(target)-len(missing(angles+list(extra)))
+                       for extra in combinations_with_replacement(angles,visits-4))
+            assert best==case["best_shorter"]<case["recovered_total"]

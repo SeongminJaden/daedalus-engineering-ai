@@ -9526,3 +9526,31 @@ round-trip decimal representations of the numerical step, specified command
 and published inward-rounded bounds. The report preserves the recommended
 setting as an integer index and an exact decimal string. A supplied command
 such as `0.30000000000000004` is off a `0.1` grid.
+
+#### Limit the actual reaction on either jaw
+
+Set `parallel_jaw_grasp.max_jaw_force_n` to the maximum allowed compressive
+normal reaction on **each** contact. A mean preload command of 270 N can
+produce a substantially higher reaction on one side when the payload
+requires force along the closing axis. The rating applies to each actual
+reaction before the tracking tolerance and controller grid are evaluated.
+
+```sh
+jq '.static_holding_path.parallel_jaw_grasp.max_jaw_force_n=390' \
+  /tmp/daedalus-pad-grid.json > /tmp/daedalus-pad-force.json
+d=docs/physical_ai
+.venv/bin/python -m projects.manipulator.drive_mount_gravity \
+  "$d/offset-grip-flex-bom.csv" "$d/offset-grip-flex-masses.json" \
+  "$d/offset-grip-mount-poses.json" --static-loads /tmp/daedalus-pad-force.json \
+  | jq '.static_holding.static_holding_path.parallel_jaw_grasp.soft_finger_pad |
+      {jaw_force,interval:.constant_preload_interval}'
+```
+
+At the 270 N setpoint the positive-normal jaw reaches **371.571873 N**
+at 4.0 s. A 390 N ceiling passes for this setpoint and limits the achieved
+mean preload to **288.428127 N**. Allowing ±20 N tracking error leaves
+commands between approximately 268.081541 and 268.428127 N. A 2 N grid
+has no setting in this interval. With a 370 N ceiling even the specified
+setpoint fails. Increasing pad radius cannot repair that force overload.
+This check models the normal contact reactions. Linkage transmission and
+actuator current limits require their own analysis.

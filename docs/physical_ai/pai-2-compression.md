@@ -4883,6 +4883,36 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Recovering the original bushing identities
+
+After one pass at each accessible direction, how many additional
+passes recover the original guarantees? We applied a common schedule
+to all 36 bushings, scoring only the 13 baseline IDs with guaranteed
+discrepancies under two lost readings per part. Each pass takes four
+readings with independent adverse registration. The loss budget stays
+fixed across the entire sequence.
+
+| Blocked | Pass counts at 0°, 90°, 180°, 270° | Visits per part | Baseline IDs retained | Best with one fewer visit |
+| ---: | --- | ---: | ---: | ---: |
+| 0° | 0, 3, 3, 3 | 9 | 12 | 11 |
+| 90° | 3, 0, 3, 1 | 7 | 13 | 12 |
+| 180° | 1, 2, 0, 1 | 4 | 11 | 10 |
+| 270° | 3, 1, 3, 0 | 7 | 12 | 11 |
+
+Three visits at an angle with a positive minimum already guarantee a
+surviving discrepancy. A zero minimum can recur on every visit. Thus
+enumerating one to three passes per accessible angle exhausts the useful
+counts. With 90° blocked the minimum complete schedule needs 28 readings
+per part, up from 16. With 180° blocked, neither bushing-1-0 nor
+bushing-1-5 has a positive minimum at any accessible angle. Repeating
+those angles cannot restore either guarantee. A different probe pattern
+would need a separate control.
+
+Run `python -m scripts.check_probe_order --recover` for the
+[minimum schedules and unresolved IDs](workcell-web-400-recovery-passes.json).
+This offline bound does not cover persistent failures of individual
+sensor channels or a loss budget that grows with the number of passes.
+
 ### One unavailable inspection direction
 
 A fixture may prevent one approach throughout a tray. We removed one

@@ -1,0 +1,233 @@
+{
+  "sha256": {
+    "workcell.glb": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+    "decoded.glb": "37e6db59740c0376ad0824230ffd6ae00113530ef4f37d8edb8c2a03b02629cb"
+  },
+  "control_sha256": "b476ef08e1ecb032f6b83b959c83009bf699a71377df7dcd18372775d2943b7b",
+  "worst_cases": [
+    {
+      "losses": 0,
+      "blocked_deg": 0,
+      "baseline": 23,
+      "unreachable": [
+        "bushing-1-6",
+        "bushing-2-3",
+        "bushing-3-5"
+      ],
+      "recovered_total": 20,
+      "minimum_visits": 3,
+      "best_shorter": null,
+      "visits_deg": [
+        90,
+        180,
+        270
+      ]
+    },
+    {
+      "losses": 0,
+      "blocked_deg": 90,
+      "baseline": 23,
+      "unreachable": [
+        "bushing-2-2"
+      ],
+      "recovered_total": 22,
+      "minimum_visits": 3,
+      "best_shorter": null,
+      "visits_deg": [
+        0,
+        180,
+        270
+      ]
+    },
+    {
+      "losses": 0,
+      "blocked_deg": 180,
+      "baseline": 23,
+      "unreachable": [
+        "bushing-1-0",
+        "bushing-1-1",
+        "bushing-1-5",
+        "bushing-2-7"
+      ],
+      "recovered_total": 19,
+      "minimum_visits": 3,
+      "best_shorter": null,
+      "visits_deg": [
+        0,
+        90,
+        270
+      ]
+    },
+    {
+      "losses": 0,
+      "blocked_deg": 270,
+      "baseline": 23,
+      "unreachable": [
+        "bushing-0-7",
+        "bushing-1-8",
+        "bushing-3-4"
+      ],
+      "recovered_total": 20,
+      "minimum_visits": 3,
+      "best_shorter": null,
+      "visits_deg": [
+        0,
+        90,
+        180
+      ]
+    },
+    {
+      "losses": 1,
+      "blocked_deg": 0,
+      "baseline": 19,
+      "unreachable": [
+        "bushing-1-6",
+        "bushing-3-5"
+      ],
+      "recovered_total": 17,
+      "minimum_visits": 6,
+      "best_shorter": 16,
+      "visits_deg": [
+        90,
+        90,
+        180,
+        180,
+        270,
+        270
+      ]
+    },
+    {
+      "losses": 1,
+      "blocked_deg": 90,
+      "baseline": 19,
+      "unreachable": [
+        "bushing-2-2"
+      ],
+      "recovered_total": 18,
+      "minimum_visits": 5,
+      "best_shorter": 17,
+      "visits_deg": [
+        0,
+        0,
+        180,
+        180,
+        270
+      ]
+    },
+    {
+      "losses": 1,
+      "blocked_deg": 180,
+      "baseline": 19,
+      "unreachable": [
+        "bushing-1-0",
+        "bushing-1-1",
+        "bushing-1-5"
+      ],
+      "recovered_total": 16,
+      "minimum_visits": 4,
+      "best_shorter": 14,
+      "visits_deg": [
+        0,
+        90,
+        270,
+        270
+      ]
+    },
+    {
+      "losses": 1,
+      "blocked_deg": 270,
+      "baseline": 19,
+      "unreachable": [
+        "bushing-3-4"
+      ],
+      "recovered_total": 18,
+      "minimum_visits": 5,
+      "best_shorter": 16,
+      "visits_deg": [
+        0,
+        0,
+        90,
+        180,
+        180
+      ]
+    },
+    {
+      "losses": 2,
+      "blocked_deg": 0,
+      "baseline": 13,
+      "unreachable": [
+        "bushing-1-6"
+      ],
+      "recovered_total": 12,
+      "minimum_visits": 9,
+      "best_shorter": 11,
+      "visits_deg": [
+        90,
+        90,
+        90,
+        180,
+        180,
+        180,
+        270,
+        270,
+        270
+      ]
+    },
+    {
+      "losses": 2,
+      "blocked_deg": 90,
+      "baseline": 13,
+      "unreachable": [],
+      "recovered_total": 13,
+      "minimum_visits": 7,
+      "best_shorter": 12,
+      "visits_deg": [
+        0,
+        0,
+        0,
+        180,
+        180,
+        180,
+        270
+      ]
+    },
+    {
+      "losses": 2,
+      "blocked_deg": 180,
+      "baseline": 13,
+      "unreachable": [
+        "bushing-1-0",
+        "bushing-1-5"
+      ],
+      "recovered_total": 11,
+      "minimum_visits": 4,
+      "best_shorter": 10,
+      "visits_deg": [
+        0,
+        90,
+        90,
+        270
+      ]
+    },
+    {
+      "losses": 2,
+      "blocked_deg": 270,
+      "baseline": 13,
+      "unreachable": [
+        "bushing-3-4"
+      ],
+      "recovered_total": 12,
+      "minimum_visits": 7,
+      "best_shorter": 11,
+      "visits_deg": [
+        0,
+        0,
+        0,
+        90,
+        180,
+        180,
+        180
+      ]
+    }
+  ]
+}

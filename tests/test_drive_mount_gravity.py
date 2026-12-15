@@ -2144,3 +2144,25 @@ def test_preload_controller_decimal_grid_selects_midpoint_or_lower_tie():
     assert run(4,2,0,1,3)["status"]=="infeasible_preload"
     assert run(None,None,0,1,3)["specified_command_passes"] is None
     assert run(1,2,0,1e-18,1)["maximum_index"]==2*10**18
+
+
+def test_actual_jaw_force_ceiling_controls_preload_and_cannot_be_fixed_by_pad_radius():
+    import numpy as np
+    from projects.manipulator.drive_mount_gravity import _parallel_jaw_demand,_parallel_jaw_inputs,_preload_command_range,_preload_command_grid
+    spec = dict(jaw_normal_tool=[1,0,0],friction_coefficient=.5,preload_per_jaw_n=20,
+                contact_spacing_m=.1,contact_midpoint_tool_m=[0,0,0],soft_finger_pad_radius_m=.02,
+                max_mean_pad_pressure_pa=1e7,max_jaw_force_n=24.)
+    def run(force,**change):
+        return _parallel_jaw_demand(np.array([force,0.,0.]),np.eye(3),_parallel_jaw_inputs(dict(spec,**change)),[0,0,0])["pad"]
+    r = run(8.)
+    assert r["passes"] and r["force_by_side"]["plus"]["headroom_n"]==0.
+    bounds = r["preload_bounds"]
+    assert bounds["upper_n"]==20 and bounds["upper_criteria"]==["jaw_force_plus"]
+    assert run(-8.)["preload_bounds"]["upper_criteria"]==["jaw_force_minus"]
+    r = run(8.,max_jaw_force_n=math.nextafter(24.,0.),soft_finger_pad_radius_m=.2)
+    assert not r["passes"] and r["required_pad_radius_m"] is None and r["status"]=="jaw_force_exceeded"
+    track = _preload_command_range(bounds["lower_n"],bounds["upper_n"],2,20)
+    assert track["maximum_command_per_jaw_n"]==18.
+    assert _preload_command_grid(track,5,20)["maximum_index"]==3
+    for cap in (True,-1.,math.inf):
+        with pytest.raises(ValueError): _parallel_jaw_inputs(dict(spec,max_jaw_force_n=cap))

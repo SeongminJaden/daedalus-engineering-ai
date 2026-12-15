@@ -1,0 +1,1142 @@
+[
+  {
+    "center_m": [
+      -0.1045,
+      0.03555,
+      -0.00059
+    ],
+    "inputs": {
+      "jaw_normal_tool": [
+        0,
+        1,
+        0
+      ],
+      "friction_coefficient": 0.4,
+      "preload_per_jaw_n": 315.0,
+      "contact_spacing_m": 0.08,
+      "contact_midpoint_tool_m": [
+        -0.09949999999999999,
+        0.03555,
+        -0.00059
+      ],
+      "soft_finger_pad_radius_m": 0.017,
+      "max_mean_pad_pressure_pa": 500000.0,
+      "preload_tolerance_n": 10.0,
+      "preload_step_n": 15,
+      "max_jaw_force_n": 395
+    },
+    "status": "feasible",
+    "feasible": true,
+    "minimum_preload_per_jaw_n": 271.860097299962,
+    "maximum_preload_per_jaw_n": 293.8290096971108,
+    "lower_witness": {
+      "time_s": 10.0,
+      "time_fraction": 1.0,
+      "payload_acceleration_world_m_s2": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "payload_kg": 20.61,
+      "segment_index": 2,
+      "start": "primary",
+      "end": "tilted",
+      "fraction": 1.0,
+      "joint_angles_rad": [
+        0.4,
+        -0.4,
+        0.8,
+        0.7,
+        -0.6,
+        0.2
+      ],
+      "bound_n": 271.860097299962,
+      "criteria": [
+        "coupled_torsion"
+      ]
+    },
+    "upper_witness": {
+      "time_s": 4.3,
+      "time_fraction": 0.15,
+      "payload_acceleration_world_m_s2": [
+        0.0748076159260485,
+        0.011352356876845038,
+        0.031149734342894163
+      ],
+      "payload_kg": 20.61,
+      "segment_index": 1,
+      "start": "folded",
+      "end": "primary",
+      "fraction": 0.15,
+      "joint_angles_rad": [
+        0.0,
+        0.694677625,
+        -1.38935525,
+        0.005322375,
+        0.694677625,
+        0.0079835625
+      ],
+      "bound_n": 293.8290096971108,
+      "criteria": [
+        "jaw_force_plus"
+      ]
+    },
+    "specified_preload_passes": false,
+    "command_tracking": {
+      "tolerance_n": 10.0,
+      "minimum_command_per_jaw_n": 281.860097299962,
+      "maximum_command_per_jaw_n": 283.8290096971108,
+      "midpoint_command_n": 282.84455349853636,
+      "maximum_symmetric_error_n": 10.984456198574378,
+      "specified_command_error_capacity_n": null,
+      "specified_command_passes": false,
+      "status": "feasible",
+      "command_grid": {
+        "step_n": 15,
+        "status": "no_grid_command",
+        "minimum_index": null,
+        "maximum_index": null,
+        "recommended_index": null,
+        "recommended_command_n": null,
+        "recommended_command_decimal_n": null,
+        "residual_margin_n": null,
+        "specified_command_on_grid": true,
+        "specified_command_passes": false
+      }
+    },
+    "jaw_force": {
+      "max_jaw_force_n": 395,
+      "by_side": {
+        "plus": {
+          "normal_force_n": 416.17099030288915,
+          "headroom_n": -21.170990302889166,
+          "passes": false,
+          "side": "plus",
+          "time_s": 4.3,
+          "time_fraction": 0.15,
+          "payload_acceleration_world_m_s2": [
+            0.0748076159260485,
+            0.011352356876845038,
+            0.031149734342894163
+          ],
+          "payload_kg": 20.61,
+          "segment_index": 1,
+          "start": "folded",
+          "end": "primary",
+          "fraction": 0.15,
+          "joint_angles_rad": [
+            0.0,
+            0.694677625,
+            -1.38935525,
+            0.005322375,
+            0.694677625,
+            0.0079835625
+          ]
+        },
+        "minus": {
+          "normal_force_n": 247.54941903864918,
+          "headroom_n": 147.45058096135082,
+          "passes": true,
+          "side": "minus",
+          "time_s": 10.0,
+          "time_fraction": 1.0,
+          "payload_acceleration_world_m_s2": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "payload_kg": 20.61,
+          "segment_index": 2,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 1.0,
+          "joint_angles_rad": [
+            0.4,
+            -0.4,
+            0.8,
+            0.7,
+            -0.6,
+            0.2
+          ]
+        }
+      },
+      "governing_witness": {
+        "normal_force_n": 416.17099030288915,
+        "headroom_n": -21.170990302889166,
+        "passes": false,
+        "side": "plus",
+        "time_s": 4.3,
+        "time_fraction": 0.15,
+        "payload_acceleration_world_m_s2": [
+          0.0748076159260485,
+          0.011352356876845038,
+          0.031149734342894163
+        ],
+        "payload_kg": 20.61,
+        "segment_index": 1,
+        "start": "folded",
+        "end": "primary",
+        "fraction": 0.15,
+        "joint_angles_rad": [
+          0.0,
+          0.694677625,
+          -1.38935525,
+          0.005322375,
+          0.694677625,
+          0.0079835625
+        ]
+      },
+      "passes": false
+    }
+  },
+  {
+    "center_m": [
+      -0.1045,
+      0.03555,
+      -0.00059
+    ],
+    "inputs": {
+      "jaw_normal_tool": [
+        0,
+        1,
+        0
+      ],
+      "friction_coefficient": 0.4,
+      "preload_per_jaw_n": 315.0,
+      "contact_spacing_m": 0.08,
+      "contact_midpoint_tool_m": [
+        -0.09949999999999999,
+        0.03555,
+        -0.00059
+      ],
+      "soft_finger_pad_radius_m": 0.017,
+      "max_mean_pad_pressure_pa": 500000.0,
+      "preload_tolerance_n": 10.0,
+      "preload_step_n": 15,
+      "max_jaw_force_n": 400
+    },
+    "status": "feasible",
+    "feasible": true,
+    "minimum_preload_per_jaw_n": 271.860097299962,
+    "maximum_preload_per_jaw_n": 298.8290096971108,
+    "lower_witness": {
+      "time_s": 10.0,
+      "time_fraction": 1.0,
+      "payload_acceleration_world_m_s2": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "payload_kg": 20.61,
+      "segment_index": 2,
+      "start": "primary",
+      "end": "tilted",
+      "fraction": 1.0,
+      "joint_angles_rad": [
+        0.4,
+        -0.4,
+        0.8,
+        0.7,
+        -0.6,
+        0.2
+      ],
+      "bound_n": 271.860097299962,
+      "criteria": [
+        "coupled_torsion"
+      ]
+    },
+    "upper_witness": {
+      "time_s": 4.3,
+      "time_fraction": 0.15,
+      "payload_acceleration_world_m_s2": [
+        0.0748076159260485,
+        0.011352356876845038,
+        0.031149734342894163
+      ],
+      "payload_kg": 20.61,
+      "segment_index": 1,
+      "start": "folded",
+      "end": "primary",
+      "fraction": 0.15,
+      "joint_angles_rad": [
+        0.0,
+        0.694677625,
+        -1.38935525,
+        0.005322375,
+        0.694677625,
+        0.0079835625
+      ],
+      "bound_n": 298.8290096971108,
+      "criteria": [
+        "jaw_force_plus"
+      ]
+    },
+    "specified_preload_passes": false,
+    "command_tracking": {
+      "tolerance_n": 10.0,
+      "minimum_command_per_jaw_n": 281.860097299962,
+      "maximum_command_per_jaw_n": 288.8290096971108,
+      "midpoint_command_n": 285.34455349853636,
+      "maximum_symmetric_error_n": 13.484456198574378,
+      "specified_command_error_capacity_n": null,
+      "specified_command_passes": false,
+      "status": "feasible",
+      "command_grid": {
+        "step_n": 15,
+        "status": "feasible",
+        "minimum_index": 19,
+        "maximum_index": 19,
+        "recommended_index": 19,
+        "recommended_command_n": 285.0,
+        "recommended_command_decimal_n": "285",
+        "residual_margin_n": 3.139902700038,
+        "specified_command_on_grid": true,
+        "specified_command_passes": false
+      }
+    },
+    "jaw_force": {
+      "max_jaw_force_n": 400,
+      "by_side": {
+        "plus": {
+          "normal_force_n": 416.17099030288915,
+          "headroom_n": -16.170990302889166,
+          "passes": false,
+          "side": "plus",
+          "time_s": 4.3,
+          "time_fraction": 0.15,
+          "payload_acceleration_world_m_s2": [
+            0.0748076159260485,
+            0.011352356876845038,
+            0.031149734342894163
+          ],
+          "payload_kg": 20.61,
+          "segment_index": 1,
+          "start": "folded",
+          "end": "primary",
+          "fraction": 0.15,
+          "joint_angles_rad": [
+            0.0,
+            0.694677625,
+            -1.38935525,
+            0.005322375,
+            0.694677625,
+            0.0079835625
+          ]
+        },
+        "minus": {
+          "normal_force_n": 247.54941903864918,
+          "headroom_n": 152.45058096135082,
+          "passes": true,
+          "side": "minus",
+          "time_s": 10.0,
+          "time_fraction": 1.0,
+          "payload_acceleration_world_m_s2": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "payload_kg": 20.61,
+          "segment_index": 2,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 1.0,
+          "joint_angles_rad": [
+            0.4,
+            -0.4,
+            0.8,
+            0.7,
+            -0.6,
+            0.2
+          ]
+        }
+      },
+      "governing_witness": {
+        "normal_force_n": 416.17099030288915,
+        "headroom_n": -16.170990302889166,
+        "passes": false,
+        "side": "plus",
+        "time_s": 4.3,
+        "time_fraction": 0.15,
+        "payload_acceleration_world_m_s2": [
+          0.0748076159260485,
+          0.011352356876845038,
+          0.031149734342894163
+        ],
+        "payload_kg": 20.61,
+        "segment_index": 1,
+        "start": "folded",
+        "end": "primary",
+        "fraction": 0.15,
+        "joint_angles_rad": [
+          0.0,
+          0.694677625,
+          -1.38935525,
+          0.005322375,
+          0.694677625,
+          0.0079835625
+        ]
+      },
+      "passes": false
+    }
+  },
+  {
+    "center_m": [
+      -0.1045,
+      0.03555,
+      -0.00059
+    ],
+    "inputs": {
+      "jaw_normal_tool": [
+        0,
+        1,
+        0
+      ],
+      "friction_coefficient": 0.4,
+      "preload_per_jaw_n": 315.0,
+      "contact_spacing_m": 0.08,
+      "contact_midpoint_tool_m": [
+        -0.09949999999999999,
+        0.03555,
+        -0.00059
+      ],
+      "soft_finger_pad_radius_m": 0.017,
+      "max_mean_pad_pressure_pa": 500000.0,
+      "preload_tolerance_n": 10.0,
+      "preload_step_n": 15,
+      "max_jaw_force_n": 420
+    },
+    "status": "feasible",
+    "feasible": true,
+    "minimum_preload_per_jaw_n": 271.860097299962,
+    "maximum_preload_per_jaw_n": 318.8290096971108,
+    "lower_witness": {
+      "time_s": 10.0,
+      "time_fraction": 1.0,
+      "payload_acceleration_world_m_s2": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "payload_kg": 20.61,
+      "segment_index": 2,
+      "start": "primary",
+      "end": "tilted",
+      "fraction": 1.0,
+      "joint_angles_rad": [
+        0.4,
+        -0.4,
+        0.8,
+        0.7,
+        -0.6,
+        0.2
+      ],
+      "bound_n": 271.860097299962,
+      "criteria": [
+        "coupled_torsion"
+      ]
+    },
+    "upper_witness": {
+      "time_s": 4.3,
+      "time_fraction": 0.15,
+      "payload_acceleration_world_m_s2": [
+        0.0748076159260485,
+        0.011352356876845038,
+        0.031149734342894163
+      ],
+      "payload_kg": 20.61,
+      "segment_index": 1,
+      "start": "folded",
+      "end": "primary",
+      "fraction": 0.15,
+      "joint_angles_rad": [
+        0.0,
+        0.694677625,
+        -1.38935525,
+        0.005322375,
+        0.694677625,
+        0.0079835625
+      ],
+      "bound_n": 318.8290096971108,
+      "criteria": [
+        "jaw_force_plus"
+      ]
+    },
+    "specified_preload_passes": true,
+    "command_tracking": {
+      "tolerance_n": 10.0,
+      "minimum_command_per_jaw_n": 281.860097299962,
+      "maximum_command_per_jaw_n": 308.8290096971108,
+      "midpoint_command_n": 295.34455349853636,
+      "maximum_symmetric_error_n": 23.484456198574378,
+      "specified_command_error_capacity_n": 3.8290096971107914,
+      "specified_command_passes": false,
+      "status": "feasible",
+      "command_grid": {
+        "step_n": 15,
+        "status": "feasible",
+        "minimum_index": 19,
+        "maximum_index": 20,
+        "recommended_index": 20,
+        "recommended_command_n": 300.0,
+        "recommended_command_decimal_n": "300",
+        "residual_margin_n": 8.8290096971108,
+        "specified_command_on_grid": true,
+        "specified_command_passes": false
+      }
+    },
+    "jaw_force": {
+      "max_jaw_force_n": 420,
+      "by_side": {
+        "plus": {
+          "normal_force_n": 416.17099030288915,
+          "headroom_n": 3.829009697110834,
+          "passes": true,
+          "side": "plus",
+          "time_s": 4.3,
+          "time_fraction": 0.15,
+          "payload_acceleration_world_m_s2": [
+            0.0748076159260485,
+            0.011352356876845038,
+            0.031149734342894163
+          ],
+          "payload_kg": 20.61,
+          "segment_index": 1,
+          "start": "folded",
+          "end": "primary",
+          "fraction": 0.15,
+          "joint_angles_rad": [
+            0.0,
+            0.694677625,
+            -1.38935525,
+            0.005322375,
+            0.694677625,
+            0.0079835625
+          ]
+        },
+        "minus": {
+          "normal_force_n": 247.54941903864918,
+          "headroom_n": 172.45058096135082,
+          "passes": true,
+          "side": "minus",
+          "time_s": 10.0,
+          "time_fraction": 1.0,
+          "payload_acceleration_world_m_s2": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "payload_kg": 20.61,
+          "segment_index": 2,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 1.0,
+          "joint_angles_rad": [
+            0.4,
+            -0.4,
+            0.8,
+            0.7,
+            -0.6,
+            0.2
+          ]
+        }
+      },
+      "governing_witness": {
+        "normal_force_n": 416.17099030288915,
+        "headroom_n": 3.829009697110834,
+        "passes": true,
+        "side": "plus",
+        "time_s": 4.3,
+        "time_fraction": 0.15,
+        "payload_acceleration_world_m_s2": [
+          0.0748076159260485,
+          0.011352356876845038,
+          0.031149734342894163
+        ],
+        "payload_kg": 20.61,
+        "segment_index": 1,
+        "start": "folded",
+        "end": "primary",
+        "fraction": 0.15,
+        "joint_angles_rad": [
+          0.0,
+          0.694677625,
+          -1.38935525,
+          0.005322375,
+          0.694677625,
+          0.0079835625
+        ]
+      },
+      "passes": true
+    }
+  },
+  {
+    "center_m": [
+      -0.1045,
+      0.03555,
+      -0.00059
+    ],
+    "inputs": {
+      "jaw_normal_tool": [
+        0,
+        1,
+        0
+      ],
+      "friction_coefficient": 0.4,
+      "preload_per_jaw_n": 315.0,
+      "contact_spacing_m": 0.08,
+      "contact_midpoint_tool_m": [
+        -0.09949999999999999,
+        0.03555,
+        -0.00059
+      ],
+      "soft_finger_pad_radius_m": 0.017,
+      "max_mean_pad_pressure_pa": 500000.0,
+      "preload_tolerance_n": 10.0,
+      "preload_step_n": 15,
+      "max_jaw_force_n": 426
+    },
+    "status": "feasible",
+    "feasible": true,
+    "minimum_preload_per_jaw_n": 271.860097299962,
+    "maximum_preload_per_jaw_n": 324.8290096971108,
+    "lower_witness": {
+      "time_s": 10.0,
+      "time_fraction": 1.0,
+      "payload_acceleration_world_m_s2": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "payload_kg": 20.61,
+      "segment_index": 2,
+      "start": "primary",
+      "end": "tilted",
+      "fraction": 1.0,
+      "joint_angles_rad": [
+        0.4,
+        -0.4,
+        0.8,
+        0.7,
+        -0.6,
+        0.2
+      ],
+      "bound_n": 271.860097299962,
+      "criteria": [
+        "coupled_torsion"
+      ]
+    },
+    "upper_witness": {
+      "time_s": 4.3,
+      "time_fraction": 0.15,
+      "payload_acceleration_world_m_s2": [
+        0.0748076159260485,
+        0.011352356876845038,
+        0.031149734342894163
+      ],
+      "payload_kg": 20.61,
+      "segment_index": 1,
+      "start": "folded",
+      "end": "primary",
+      "fraction": 0.15,
+      "joint_angles_rad": [
+        0.0,
+        0.694677625,
+        -1.38935525,
+        0.005322375,
+        0.694677625,
+        0.0079835625
+      ],
+      "bound_n": 324.8290096971108,
+      "criteria": [
+        "jaw_force_plus"
+      ]
+    },
+    "specified_preload_passes": true,
+    "command_tracking": {
+      "tolerance_n": 10.0,
+      "minimum_command_per_jaw_n": 281.860097299962,
+      "maximum_command_per_jaw_n": 314.8290096971108,
+      "midpoint_command_n": 298.34455349853636,
+      "maximum_symmetric_error_n": 26.484456198574378,
+      "specified_command_error_capacity_n": 9.829009697110791,
+      "specified_command_passes": false,
+      "status": "feasible",
+      "command_grid": {
+        "step_n": 15,
+        "status": "feasible",
+        "minimum_index": 19,
+        "maximum_index": 20,
+        "recommended_index": 20,
+        "recommended_command_n": 300.0,
+        "recommended_command_decimal_n": "300",
+        "residual_margin_n": 14.8290096971108,
+        "specified_command_on_grid": true,
+        "specified_command_passes": false
+      }
+    },
+    "jaw_force": {
+      "max_jaw_force_n": 426,
+      "by_side": {
+        "plus": {
+          "normal_force_n": 416.17099030288915,
+          "headroom_n": 9.829009697110834,
+          "passes": true,
+          "side": "plus",
+          "time_s": 4.3,
+          "time_fraction": 0.15,
+          "payload_acceleration_world_m_s2": [
+            0.0748076159260485,
+            0.011352356876845038,
+            0.031149734342894163
+          ],
+          "payload_kg": 20.61,
+          "segment_index": 1,
+          "start": "folded",
+          "end": "primary",
+          "fraction": 0.15,
+          "joint_angles_rad": [
+            0.0,
+            0.694677625,
+            -1.38935525,
+            0.005322375,
+            0.694677625,
+            0.0079835625
+          ]
+        },
+        "minus": {
+          "normal_force_n": 247.54941903864918,
+          "headroom_n": 178.45058096135082,
+          "passes": true,
+          "side": "minus",
+          "time_s": 10.0,
+          "time_fraction": 1.0,
+          "payload_acceleration_world_m_s2": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "payload_kg": 20.61,
+          "segment_index": 2,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 1.0,
+          "joint_angles_rad": [
+            0.4,
+            -0.4,
+            0.8,
+            0.7,
+            -0.6,
+            0.2
+          ]
+        }
+      },
+      "governing_witness": {
+        "normal_force_n": 416.17099030288915,
+        "headroom_n": 9.829009697110834,
+        "passes": true,
+        "side": "plus",
+        "time_s": 4.3,
+        "time_fraction": 0.15,
+        "payload_acceleration_world_m_s2": [
+          0.0748076159260485,
+          0.011352356876845038,
+          0.031149734342894163
+        ],
+        "payload_kg": 20.61,
+        "segment_index": 1,
+        "start": "folded",
+        "end": "primary",
+        "fraction": 0.15,
+        "joint_angles_rad": [
+          0.0,
+          0.694677625,
+          -1.38935525,
+          0.005322375,
+          0.694677625,
+          0.0079835625
+        ]
+      },
+      "passes": true
+    }
+  },
+  {
+    "center_m": [
+      -0.1045,
+      0.03555,
+      -0.00059
+    ],
+    "inputs": {
+      "jaw_normal_tool": [
+        0,
+        1,
+        0
+      ],
+      "friction_coefficient": 0.4,
+      "preload_per_jaw_n": 315.0,
+      "contact_spacing_m": 0.08,
+      "contact_midpoint_tool_m": [
+        -0.09949999999999999,
+        0.03555,
+        -0.00059
+      ],
+      "soft_finger_pad_radius_m": 0.017,
+      "max_mean_pad_pressure_pa": 500000.0,
+      "preload_tolerance_n": 10.0,
+      "preload_step_n": 15,
+      "max_jaw_force_n": 427
+    },
+    "status": "feasible",
+    "feasible": true,
+    "minimum_preload_per_jaw_n": 271.860097299962,
+    "maximum_preload_per_jaw_n": 325.8290096971108,
+    "lower_witness": {
+      "time_s": 10.0,
+      "time_fraction": 1.0,
+      "payload_acceleration_world_m_s2": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "payload_kg": 20.61,
+      "segment_index": 2,
+      "start": "primary",
+      "end": "tilted",
+      "fraction": 1.0,
+      "joint_angles_rad": [
+        0.4,
+        -0.4,
+        0.8,
+        0.7,
+        -0.6,
+        0.2
+      ],
+      "bound_n": 271.860097299962,
+      "criteria": [
+        "coupled_torsion"
+      ]
+    },
+    "upper_witness": {
+      "time_s": 4.3,
+      "time_fraction": 0.15,
+      "payload_acceleration_world_m_s2": [
+        0.0748076159260485,
+        0.011352356876845038,
+        0.031149734342894163
+      ],
+      "payload_kg": 20.61,
+      "segment_index": 1,
+      "start": "folded",
+      "end": "primary",
+      "fraction": 0.15,
+      "joint_angles_rad": [
+        0.0,
+        0.694677625,
+        -1.38935525,
+        0.005322375,
+        0.694677625,
+        0.0079835625
+      ],
+      "bound_n": 325.8290096971108,
+      "criteria": [
+        "jaw_force_plus"
+      ]
+    },
+    "specified_preload_passes": true,
+    "command_tracking": {
+      "tolerance_n": 10.0,
+      "minimum_command_per_jaw_n": 281.860097299962,
+      "maximum_command_per_jaw_n": 315.8290096971108,
+      "midpoint_command_n": 298.84455349853636,
+      "maximum_symmetric_error_n": 26.984456198574378,
+      "specified_command_error_capacity_n": 10.829009697110791,
+      "specified_command_passes": true,
+      "status": "feasible",
+      "command_grid": {
+        "step_n": 15,
+        "status": "feasible",
+        "minimum_index": 19,
+        "maximum_index": 21,
+        "recommended_index": 20,
+        "recommended_command_n": 300.0,
+        "recommended_command_decimal_n": "300",
+        "residual_margin_n": 15.8290096971108,
+        "specified_command_on_grid": true,
+        "specified_command_passes": true
+      }
+    },
+    "jaw_force": {
+      "max_jaw_force_n": 427,
+      "by_side": {
+        "plus": {
+          "normal_force_n": 416.17099030288915,
+          "headroom_n": 10.829009697110834,
+          "passes": true,
+          "side": "plus",
+          "time_s": 4.3,
+          "time_fraction": 0.15,
+          "payload_acceleration_world_m_s2": [
+            0.0748076159260485,
+            0.011352356876845038,
+            0.031149734342894163
+          ],
+          "payload_kg": 20.61,
+          "segment_index": 1,
+          "start": "folded",
+          "end": "primary",
+          "fraction": 0.15,
+          "joint_angles_rad": [
+            0.0,
+            0.694677625,
+            -1.38935525,
+            0.005322375,
+            0.694677625,
+            0.0079835625
+          ]
+        },
+        "minus": {
+          "normal_force_n": 247.54941903864918,
+          "headroom_n": 179.45058096135082,
+          "passes": true,
+          "side": "minus",
+          "time_s": 10.0,
+          "time_fraction": 1.0,
+          "payload_acceleration_world_m_s2": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "payload_kg": 20.61,
+          "segment_index": 2,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 1.0,
+          "joint_angles_rad": [
+            0.4,
+            -0.4,
+            0.8,
+            0.7,
+            -0.6,
+            0.2
+          ]
+        }
+      },
+      "governing_witness": {
+        "normal_force_n": 416.17099030288915,
+        "headroom_n": 10.829009697110834,
+        "passes": true,
+        "side": "plus",
+        "time_s": 4.3,
+        "time_fraction": 0.15,
+        "payload_acceleration_world_m_s2": [
+          0.0748076159260485,
+          0.011352356876845038,
+          0.031149734342894163
+        ],
+        "payload_kg": 20.61,
+        "segment_index": 1,
+        "start": "folded",
+        "end": "primary",
+        "fraction": 0.15,
+        "joint_angles_rad": [
+          0.0,
+          0.694677625,
+          -1.38935525,
+          0.005322375,
+          0.694677625,
+          0.0079835625
+        ]
+      },
+      "passes": true
+    }
+  },
+  {
+    "center_m": [
+      -0.1045,
+      0.03555,
+      -0.00059
+    ],
+    "inputs": {
+      "jaw_normal_tool": [
+        0,
+        1,
+        0
+      ],
+      "friction_coefficient": 0.4,
+      "preload_per_jaw_n": 315.0,
+      "contact_spacing_m": 0.08,
+      "contact_midpoint_tool_m": [
+        -0.09949999999999999,
+        0.03555,
+        -0.00059
+      ],
+      "soft_finger_pad_radius_m": 0.017,
+      "max_mean_pad_pressure_pa": 500000.0,
+      "preload_tolerance_n": 10.0,
+      "preload_step_n": 15,
+      "max_jaw_force_n": 460
+    },
+    "status": "feasible",
+    "feasible": true,
+    "minimum_preload_per_jaw_n": 271.860097299962,
+    "maximum_preload_per_jaw_n": 352.78914814083595,
+    "lower_witness": {
+      "time_s": 10.0,
+      "time_fraction": 1.0,
+      "payload_acceleration_world_m_s2": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "payload_kg": 20.61,
+      "segment_index": 2,
+      "start": "primary",
+      "end": "tilted",
+      "fraction": 1.0,
+      "joint_angles_rad": [
+        0.4,
+        -0.4,
+        0.8,
+        0.7,
+        -0.6,
+        0.2
+      ],
+      "bound_n": 271.860097299962,
+      "criteria": [
+        "coupled_torsion"
+      ]
+    },
+    "upper_witness": {
+      "time_s": 4.3,
+      "time_fraction": 0.15,
+      "payload_acceleration_world_m_s2": [
+        0.0748076159260485,
+        0.011352356876845038,
+        0.031149734342894163
+      ],
+      "payload_kg": 20.61,
+      "segment_index": 1,
+      "start": "folded",
+      "end": "primary",
+      "fraction": 0.15,
+      "joint_angles_rad": [
+        0.0,
+        0.694677625,
+        -1.38935525,
+        0.005322375,
+        0.694677625,
+        0.0079835625
+      ],
+      "bound_n": 352.78914814083595,
+      "criteria": [
+        "pressure_plus"
+      ]
+    },
+    "specified_preload_passes": true,
+    "command_tracking": {
+      "tolerance_n": 10.0,
+      "minimum_command_per_jaw_n": 281.860097299962,
+      "maximum_command_per_jaw_n": 342.78914814083595,
+      "midpoint_command_n": 312.32462272039896,
+      "maximum_symmetric_error_n": 40.464525420436985,
+      "specified_command_error_capacity_n": 37.78914814083595,
+      "specified_command_passes": true,
+      "status": "feasible",
+      "command_grid": {
+        "step_n": 15,
+        "status": "feasible",
+        "minimum_index": 19,
+        "maximum_index": 22,
+        "recommended_index": 21,
+        "recommended_command_n": 315.0,
+        "recommended_command_decimal_n": "315",
+        "residual_margin_n": 27.78914814083595,
+        "specified_command_on_grid": true,
+        "specified_command_passes": true
+      }
+    },
+    "jaw_force": {
+      "max_jaw_force_n": 460,
+      "by_side": {
+        "plus": {
+          "normal_force_n": 416.17099030288915,
+          "headroom_n": 43.829009697110834,
+          "passes": true,
+          "side": "plus",
+          "time_s": 4.3,
+          "time_fraction": 0.15,
+          "payload_acceleration_world_m_s2": [
+            0.0748076159260485,
+            0.011352356876845038,
+            0.031149734342894163
+          ],
+          "payload_kg": 20.61,
+          "segment_index": 1,
+          "start": "folded",
+          "end": "primary",
+          "fraction": 0.15,
+          "joint_angles_rad": [
+            0.0,
+            0.694677625,
+            -1.38935525,
+            0.005322375,
+            0.694677625,
+            0.0079835625
+          ]
+        },
+        "minus": {
+          "normal_force_n": 247.54941903864918,
+          "headroom_n": 212.45058096135082,
+          "passes": true,
+          "side": "minus",
+          "time_s": 10.0,
+          "time_fraction": 1.0,
+          "payload_acceleration_world_m_s2": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "payload_kg": 20.61,
+          "segment_index": 2,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 1.0,
+          "joint_angles_rad": [
+            0.4,
+            -0.4,
+            0.8,
+            0.7,
+            -0.6,
+            0.2
+          ]
+        }
+      },
+      "governing_witness": {
+        "normal_force_n": 416.17099030288915,
+        "headroom_n": 43.829009697110834,
+        "passes": true,
+        "side": "plus",
+        "time_s": 4.3,
+        "time_fraction": 0.15,
+        "payload_acceleration_world_m_s2": [
+          0.0748076159260485,
+          0.011352356876845038,
+          0.031149734342894163
+        ],
+        "payload_kg": 20.61,
+        "segment_index": 1,
+        "start": "folded",
+        "end": "primary",
+        "fraction": 0.15,
+        "joint_angles_rad": [
+          0.0,
+          0.694677625,
+          -1.38935525,
+          0.005322375,
+          0.694677625,
+          0.0079835625
+        ]
+      },
+      "passes": true
+    }
+  }
+]

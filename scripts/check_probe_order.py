@@ -2,7 +2,7 @@
 import argparse
 from fractions import Fraction
 import hashlib
-from itertools import permutations
+from itertools import permutations, product
 import json
 from pathlib import Path
 
@@ -95,7 +95,26 @@ def blocked_direction(parts, losses, blocked):
                 lost=sorted(baseline-remaining),choices=choices)
 
 
-def study(data, tradeoff=False, held_out=False, blocked=False):
+def recovery(parts, losses, blocked):
+    """Minimize added passes after one visit to each reachable direction."""
+    angles = [i for i in range(4) if i!=blocked]
+    baseline = {r["name"]:[r["minimum_outliers"][i] for i in angles]
+                for r in parts if r["total"]>losses}
+    unreachable = sorted(name for name,v in baseline.items() if not any(v))
+    # More than losses + 1 visits at one angle cannot improve a binary verdict.
+    plans = []
+    for counts in product(range(1,losses+2),repeat=3):
+        retained = sum(sum(n*m for n,m in zip(counts,v))>losses for v in baseline.values())
+        plans.append((sum(counts),-retained,counts))
+    target = len(baseline)-len(unreachable)
+    visits,_,counts = min(plan for plan in plans if -plan[1]==target)
+    shorter = max((-n for cost,n,_ in plans if cost<visits),default=None)
+    return dict(losses=losses,blocked_deg=90*blocked,baseline=len(baseline),
+                unreachable=unreachable,recovered_total=target,minimum_visits=visits,
+                best_shorter=shorter,visits_deg=[90*i for i,n in zip(angles,counts) for _ in range(n)])
+
+
+def study(data, tradeoff=False, held_out=False, blocked=False, recover=False):
     path = data/"workcell-web-400-quarter-turns.json"
     raw = path.read_bytes()
     prior = json.loads(raw)
@@ -104,6 +123,9 @@ def study(data, tradeoff=False, held_out=False, blocked=False):
         raise ValueError("Expected the complete four-visit control")
     report = []
     for losses in range(3):
+        if recover:
+            report.extend(recovery(parts,losses,b) for b in range(4))
+            continue
         if blocked:
             report.extend(blocked_direction(parts,losses,b) for b in range(4))
             continue
@@ -133,6 +155,7 @@ def study(data, tradeoff=False, held_out=False, blocked=False):
 if __name__=="__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--recover",action="store_true",help="Bound recovery with repeated accessible passes")
     mode.add_argument("--blocked",action="store_true",help="Replace one unavailable inspection direction")
     mode.add_argument("--held-out",action="store_true",help="Test closed routes on unseen trays")
     mode.add_argument("--tradeoff",action="store_true",help="Compare visits and angular travel")

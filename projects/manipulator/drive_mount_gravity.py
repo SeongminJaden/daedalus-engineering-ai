@@ -1333,7 +1333,7 @@ def _payload_point_acceleration(fk,names,point,qd,qdd):
 
 def _parallel_jaw_inputs(spec):
     fields = {"jaw_normal_tool","friction_coefficient"}
-    if not isinstance(spec,dict) or not fields<=spec.keys() or spec.keys()-fields-{"preload_per_jaw_n","contact_spacing_m","contact_midpoint_tool_m","soft_finger_pad_radius_m","max_mean_pad_pressure_pa","preload_tolerance_n","preload_step_n"}:
+    if not isinstance(spec,dict) or not fields<=spec.keys() or spec.keys()-fields-{"preload_per_jaw_n","contact_spacing_m","contact_midpoint_tool_m","soft_finger_pad_radius_m","max_mean_pad_pressure_pa","preload_tolerance_n","preload_step_n","max_jaw_force_n"}:
         raise ValueError("Specify a jaw normal, friction coefficient and optional mean preload per jaw")
     normal,mu = spec["jaw_normal_tool"],spec["friction_coefficient"]
     if (not isinstance(normal,(tuple,list)) or len(normal)!=3
@@ -1368,7 +1368,11 @@ def _parallel_jaw_inputs(spec):
         step = spec["preload_step_n"]
         if pressure is None or type(step) not in (int,float) or not math.isfinite(step) or step<=0:
             raise ValueError("A preload command step requires a finite-pad pressure ceiling and a positive finite step")
-    return unit/np.linalg.norm(unit),mu,preload,spacing,midpoint,radius,pressure
+    max_force = spec.get("max_jaw_force_n")
+    if "max_jaw_force_n" in spec and (pressure is None or type(max_force) not in (float,int)
+            or not math.isfinite(max_force) or max_force<0):
+        raise ValueError("A per-jaw force ceiling requires a finite-pad pressure analysis and a finite nonnegative force")
+    return unit/np.linalg.norm(unit),mu,preload,spacing,midpoint,radius,pressure,max_force
 
 
 def _preload_command_range(lower,upper,tolerance,command):
@@ -1441,7 +1445,7 @@ def _preload_command_grid(tracking,step,command):
 
 
 def _parallel_jaw_demand(force_world,rotation,jaw,payload_com=None):
-    normal,mu,preload,spacing,midpoint,radius,pressure = jaw
+    normal,mu,preload,spacing,midpoint,radius,pressure,max_force = jaw
     force = rotation.T@force_world
     axial = float(normal@force)
     tangential = math.hypot(*np.cross(normal,force))
@@ -1506,6 +1510,13 @@ def _parallel_jaw_demand(force_world,rotation,jaw,payload_com=None):
             lower_bounds["coupled_torsion"] = (sum(shears.values())+3*twist_demand/(2*Fraction(radius)))/(2*Fraction(mu))
             pressure_force = Fraction(pressure)*Fraction(math.pi)*Fraction(radius)**2
             upper_bounds = {f"pressure_{k}":pressure_force-offsets[k] for k in offsets}
+            if max_force is not None:
+                upper_bounds.update({f"jaw_force_{k}":Fraction(max_force)-offsets[k] for k in offsets})
+                pad["force_by_side"] = {}
+                for k in offsets:
+                    reaction = Fraction(preload)+offsets[k]
+                    margin = Fraction(max_force)-reaction
+                    pad["force_by_side"][k] = dict(normal_force_n=float(reaction),headroom_n=float(margin),passes=margin>=0)
             lo,hi = max(lower_bounds.values()),min(upper_bounds.values())
             minimum,maximum = float(lo),float(hi)
             if Fraction(minimum)<lo:
@@ -1527,6 +1538,11 @@ def _parallel_jaw_demand(force_world,rotation,jaw,payload_com=None):
                 if pad["passes"]:
                     pad["status"] = "mean_pressure_exceeded"
                 pad["passes"] = False
+            if max_force is not None:
+                exceeded = [f"jaw_force_{k}" for k,v in pad["force_by_side"].items() if not v["passes"]]
+                if exceeded:
+                    pad.update(passes=False,status="jaw_force_exceeded",required_pad_radius_m=None,
+                               governing_radius_criteria=exceeded)
     return row
 
 
@@ -1932,6 +1948,7 @@ def _static_holding_path(arm,rows,mounts,checked,load):
     torsion_worst = None
     pad_worst = least_pad_margin = None
     pressure_worst = {}
+    force_worst = {}
     preload_lo = preload_hi = None
     largest_radius = -1.
     all_moments_pass = True
@@ -2059,6 +2076,12 @@ def _static_holding_path(arm,rows,mounts,checked,load):
                             if side not in pressure_worst or normal_load>pressure_worst[side]["normal_force_n"]:
                                 pressure_worst[side] = dict(**reading,normal_force_n=normal_load,**timing,
                                         segment_index=index,fraction=time_fraction,start=start,end=end,joint_angles_rad=samples[label])
+                        for side,reading in pad.get("force_by_side",{}).items():
+                            # Either side has constant preload plus half the signed axial force.
+                            axial_contribution = point["signed_normal_force_n"] if side=="plus" else -point["signed_normal_force_n"]
+                            if side not in force_worst or axial_contribution>force_worst[side][0]:
+                                force_worst[side] = (axial_contribution,dict(**reading,side=side,**timing,
+                                        segment_index=index,start=start,end=end,fraction=time_fraction,joint_angles_rad=samples[label]))
                         margin = pad["torsion_margin_nm"]
                         if margin is not None and (least_pad_margin is None or margin<least_pad_margin["pad"]["torsion_margin_nm"]):
                             least_pad_margin = witness
@@ -2177,6 +2200,11 @@ def _static_holding_path(arm,rows,mounts,checked,load):
             if jaw[6] is not None:
                 result["parallel_jaw_grasp"]["soft_finger_pad"]["pressure"] = dict(maximum_mean_pressure_pa=jaw[6],
                         by_side=pressure_worst,passes=all(v["passes"] for v in pressure_worst.values()) if grasp_sites else None)
+                if jaw[7] is not None:
+                    force_records = {side:v[1] for side,v in force_worst.items()}
+                    governing = max(force_worst.values(),key=lambda v:v[0])[1] if grasp_sites else None
+                    result["parallel_jaw_grasp"]["soft_finger_pad"]["jaw_force"] = dict(max_jaw_force_n=jaw[7],
+                            by_side=force_records,governing_witness=governing,passes=governing["passes"] if grasp_sites else None)
                 lower = preload_lo["bound_n"] if grasp_sites else None
                 upper = preload_hi["bound_n"] if grasp_sites else None
                 feasible = lower<=upper if grasp_sites else None
