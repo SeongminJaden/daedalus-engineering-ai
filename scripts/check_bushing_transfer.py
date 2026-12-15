@@ -342,7 +342,37 @@ def centering_margin(rows, offsets, baseline, prior, raw, expand=False, beyond=F
                 trials=trials)
 
 
-def dense_replay(result, offsets, recenter=False, margin=False, expand=False, beyond=False):
+def trimmed_plans(rows, offsets, baseline, prior, raw):
+    from scripts.check_three_visits import recovery
+
+    source = Path("docs/physical_ai/workcell-web-400-beyond.json").read_bytes()
+    archive = json.loads(source)
+    if archive["sha256"]!=prior["sha256"]:
+        raise ValueError("Changed center search inputs")
+    best = archive["best"]
+    center = [-1000+best["dx_um"],1985+best["dz_um"]]
+    widths = window_masks(offsets,continuous=True,pitch=2.5,center=center,drift=best["margin_um"])
+    cases = []
+    for case in prior["cases"]:
+        angle = case["interval_deg"][1]
+        side = case["sufficient_side_um"]
+        parts = [dict(name=r["name"],minimum_outliers=[int(b[:,:4].sum(axis=1).min()) for b in r["bad"]],
+                      paired=[int((b & (widths[i][angle]<=side)).sum(axis=1).min())
+                              for i,b in enumerate(r["bad"])]) for r in rows]
+        plans = []
+        for frozen in case["plans"]:
+            plan = recovery(parts,frozen["blocked_deg"]//90,clipped=True,target_ids=baseline)
+            for check in (frozen,plan):
+                if not baseline<=retained_ids(rows,check,widths,angle,side):
+                    raise ValueError("Schedule dropped a baseline ID")
+            plans.append(dict(**plan,previous_readings=frozen["readings"],previous_visits=frozen["visits"]))
+        cases.append(dict(interval_deg=case["interval_deg"],side_um=side,plans=plans))
+    return dict(sha256=prior["sha256"],schedule_sha256=hashlib.sha256(raw).hexdigest(),
+                center_sha256=hashlib.sha256(source).hexdigest(),center_um=center,
+                drift_um=best["margin_um"],cases=cases)
+
+
+def dense_replay(result, offsets, recenter=False, margin=False, expand=False, beyond=False, trim=False):
     raw = Path("docs/physical_ai/workcell-web-400-continuous.json").read_bytes()
     prior = json.loads(raw)
     if result["sha256"]!=prior["sha256"]:
@@ -350,6 +380,8 @@ def dense_replay(result, offsets, recenter=False, margin=False, expand=False, be
     widths = window_masks(offsets,continuous=True,pitch=2.5)
     rows = result["rows"]
     baseline = {r["name"] for r in rows if sum(r["minimum_outliers"])>2}
+    if trim:
+        return trimmed_plans(rows,offsets,baseline,prior,raw)
     if margin or expand or beyond:
         return centering_margin(rows,offsets,baseline,prior,raw,expand,beyond)
     if recenter:
@@ -431,8 +463,8 @@ def mirrored_visits(scenes, name, axis, offsets, step, bound, limit, masks=None,
                 opposite_totals=[paired[0]+paired[2],paired[1]+paired[3]])
 
 
-def study(root, step=5, turns=False, subsets=False, holdout=False, mirror=False, window=False, refit=False, resize=False, continuous=False, dense=False, recenter=False, margin=False, expand=False, beyond=False):
-    dense = dense or recenter or margin or expand or beyond
+def study(root, step=5, turns=False, subsets=False, holdout=False, mirror=False, window=False, refit=False, resize=False, continuous=False, dense=False, recenter=False, margin=False, expand=False, beyond=False, trim=False):
+    dense = dense or recenter or margin or expand or beyond or trim
     if dense:
         step = 2.5
     resize = resize or continuous or dense
@@ -478,7 +510,7 @@ def study(root, step=5, turns=False, subsets=False, holdout=False, mirror=False,
                for a,b in zip(rows,reference["rows"],strict=True)):
             raise ValueError("Original four-site control changed")
         if dense:
-            return dense_replay(result,offsets,recenter,margin,expand,beyond)
+            return dense_replay(result,offsets,recenter,margin,expand,beyond,trim)
         if continuous:
             return continuous_window(result,offsets)
         if resize:
@@ -519,6 +551,7 @@ if __name__=="__main__":
     parser.add_argument("--step",type=float,choices=(2.5,5),default=5)
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--holdout",action="store_true",help="Fit on three trays and score the fourth")
+    mode.add_argument("--trim",action="store_true",help="Minimize readings at the refined center under bounded drift")
     mode.add_argument("--beyond",action="store_true",help="Extend the X search and refine around the leading center")
     mode.add_argument("--expand",action="store_true",help="Search a wider grid of field centers for maximum drift tolerance")
     mode.add_argument("--margin",action="store_true",help="Bound independent centering drift at each passing offset")

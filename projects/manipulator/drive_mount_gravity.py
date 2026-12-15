@@ -1349,7 +1349,7 @@ def _worst_ramp_conditions(buildup):
 
 def _shaft_mass_properties(shaft):
     keys = {"outer_diameter_m","inner_diameter_m","length_m","density_kg_m3"}
-    if (not isinstance(shaft,dict) or not keys<=shaft.keys() or shaft.keys()-keys-{"static_torsion"} or
+    if (not isinstance(shaft,dict) or not keys<=shaft.keys() or shaft.keys()-keys-{"static_torsion","static_bending"} or
             any(type(shaft[k]) not in (int,float) or not math.isfinite(shaft[k]) for k in keys)
             or not 0<=shaft["inner_diameter_m"]<shaft["outer_diameter_m"]
             or shaft["length_m"]<=0 or shaft["density_kg_m3"]<=0):
@@ -1377,6 +1377,29 @@ def _shaft_mass_properties(shaft):
         result["static_torsion"] = dict(inputs=spec,polar_area_moment_m4=float(polar),peak_shear_stress_pa=float(stress),
                 signed_twist_rad=float(twist),shear_stress_margin_pa=float(stress_margin),twist_margin_rad=float(twist_margin),
                 shear_passes=stress_margin>=0,twist_passes=twist_margin>=0,passes=stress_margin>=0 and twist_margin>=0)
+    if "static_bending" in shaft:
+        spec = shaft["static_bending"]
+        fields = {"center_load_n","young_modulus_pa","max_stress_pa","max_deflection_m"}
+        if (not isinstance(spec,dict) or spec.keys()!=fields
+                or any(type(v) not in (int,float) or not math.isfinite(v) for v in spec.values())
+                or spec["young_modulus_pa"]<=0 or min(spec["max_stress_pa"],spec["max_deflection_m"])<0):
+            raise ValueError("Specify a finite center load, positive Young modulus and nonnegative stress and deflection limits")
+        second = Fraction(math.pi)*(outer**4-inner**4)/64
+        span,force = Fraction(shaft["length_m"]),Fraction(spec["center_load_n"])
+        moment = force*span/4
+        normal = abs(moment)*outer/(2*second)
+        deflection = force*span**3/(48*Fraction(spec["young_modulus_pa"])*second)
+        combined = "static_torsion" in shaft
+        vm_squared = normal**2+3*stress**2 if combined else normal**2
+        limit = Fraction(spec["max_stress_pa"])
+        stress_ok = vm_squared<=limit**2
+        displacement_margin = Fraction(spec["max_deflection_m"])-abs(deflection)
+        equivalent = _speed_bound(vm_squared,lower=True)
+        result["static_bending"] = dict(inputs=spec,area_moment_m4=float(second),center_bending_moment_nm=float(moment),
+                peak_bending_stress_pa=float(normal),stress_criterion="von_mises" if combined else "bending",
+                governing_stress_pa=equivalent,stress_margin_pa=float(limit)-equivalent,stress_passes=stress_ok,
+                signed_center_deflection_m=float(deflection),deflection_margin_m=float(displacement_margin),
+                deflection_passes=displacement_margin>=0,passes=stress_ok and displacement_margin>=0)
     return result
 
 

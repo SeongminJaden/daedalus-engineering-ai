@@ -6,27 +6,38 @@ from pathlib import Path
 from projects.manipulator.drive_mount_gravity import drive_mount_gravity, read_bom
 
 
-def shaft_screen(data):
+def shaft_screen(data, bending=False):
     from projects.manipulator.drive_mount_gravity import _shaft_mass_properties
 
     raw = (data/"offset-grip-transfer-shaft.json").read_bytes()
     load = dict(torque_nm=.4,shear_modulus_pa=80e9,max_shear_stress_pa=10e6,max_twist_rad=.00014)
     rows = []
-    for case in json.loads(raw):
+    cases = json.loads(raw)
+    if bending:
+        cases.extend(study(data,shaft=True,bores=(11.4,11.6,11.8,11.9)))
+        cases.sort(key=lambda c:c["dynamics"]["screw_shaft"]["inputs"]["inner_diameter_m"])
+    for case in cases:
         shaft = case["dynamics"]["screw_shaft"]
-        result = _shaft_mass_properties(dict(shaft["inputs"],static_torsion=load))
+        inputs = dict(shaft["inputs"],static_torsion=load)
+        if bending:
+            inputs["static_bending"] = dict(center_load_n=100,young_modulus_pa=200e9,
+                                            max_stress_pa=15e6,max_deflection_m=20e-6)
+        result = _shaft_mass_properties(inputs)
         if result["axial_inertia_kg_m2"]!=shaft["axial_inertia_kg_m2"]:
             raise ValueError("Shaft inertia differs from the timing control")
         torsion = result["static_torsion"]
         rows.append(dict(bore_mm=1000*shaft["inputs"]["inner_diameter_m"],ready_s=case["ready_s"],
                          command_n=case["command_n"],torsion=torsion,
                          combined_pass=case["status"]=="feasible" and torsion["passes"]))
+        if bending:
+            rows[-1]["bending"] = result["static_bending"]
+            rows[-1]["combined_pass"] &= result["static_bending"]["passes"]
     return dict(timing_control_sha256=hashlib.sha256(raw).hexdigest(),rows=rows)
 
 
-def study(data, *, torsion=False, placement=False, capacity=False, acceleration=False, timed=False, speed=False, rotor=False, envelopes=False, rms=False, cycle=False, release=False, pickup=False, grasp=False, contacts=False, pads=False, pressure=False, preload_range=False, tracking=False, grid=False, jaw_limit=False, screw=False, approach=False, ready=False, select=False, uncertainty=False, dynamics=False, components=False, shaft=False):
-    if torsion:
-        return shaft_screen(data)
+def study(data, *, bores=(0,8,11,12,14), bending=False, torsion=False, placement=False, capacity=False, acceleration=False, timed=False, speed=False, rotor=False, envelopes=False, rms=False, cycle=False, release=False, pickup=False, grasp=False, contacts=False, pads=False, pressure=False, preload_range=False, tracking=False, grid=False, jaw_limit=False, screw=False, approach=False, ready=False, select=False, uncertainty=False, dynamics=False, components=False, shaft=False):
+    if torsion or bending:
+        return shaft_screen(data,bending)
     components = components or shaft
     dynamics = dynamics or components
     uncertainty = uncertainty or dynamics
@@ -141,7 +152,7 @@ def study(data, *, torsion=False, placement=False, capacity=False, acceleration=
                                 cases = [(*base,dict(motor_rotor_inertia_kg_m2=98e-6,moving_mass_per_jaw_kg=.5,
                                          screw_shaft=dict(outer_diameter_m=.018,inner_diameter_m=bore/1000,
                                                           length_m=.2,density_kg_m3=7850)))
-                                         for bore in (0,8,11,12,14)]
+                                         for bore in bores]
                             for mu,radius_mm,preload,*settings in cases:
                                 spec["parallel_jaw_grasp"] = dict(jaw_normal_tool=[0,1,0],friction_coefficient=mu,
                                     preload_per_jaw_n=preload,contact_spacing_m=.08,contact_midpoint_tool_m=midpoint,
@@ -333,6 +344,7 @@ if __name__=="__main__":
     import argparse
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--bending",action="store_true",help="Combine shaft bending, torsion and pickup timing")
     mode.add_argument("--torsion",action="store_true",help="Check static torsion against the archived shaft timing study")
     mode.add_argument("--shaft",action="store_true",help="Compare opposed screw bores using a smooth annular shaft")
     mode.add_argument("--components",action="store_true",help="Compare rotor, screw and jaw inertia at 0.096 Nm")

@@ -4883,6 +4883,30 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Reducing readings at the refined center
+
+At the refined local center (0, 1985) µm we held the additional drift
+bound at ±453 µm per axis. We minimized readings and then visits for
+each blockage, requiring at least one visit per accessible direction.
+All schedules had to retain the original 13 IDs under two lost returns
+per part at 1,681 sampled translations. We replayed both the archived
+and selected schedules against the same masked depth samples.
+
+| Blocked | Previous readings | New readings | Previous visits | New visits |
+| ---: | ---: | ---: | ---: | ---: |
+| 0° | 60 | 60 | 10 | 10 |
+| 90° | 24 | 24 | 5 | 5 |
+| 180° | 36 | 36 | 6 | 6 |
+| 270° | 48 | 40 | 9 | 7 |
+
+Both roll intervals gave the same counts. With 270° blocked, use
+three four-site passes at 0°, one mirrored pass at 90°, then one
+four-site and two mirrored passes at 180°. Every cheaper plan in
+the search retained at most 12 IDs. Across 36 bushings this saves
+288 readings before early stopping. Actual cycle time is unmeasured.
+Run `python -m scripts.check_bushing_transfer --trim` for the
+[plans and input hashes](workcell-web-400-trim.json).
+
 ### Refining the center beyond the original boundary
 
 The previous search stopped at +500 µm in X. We extended the X

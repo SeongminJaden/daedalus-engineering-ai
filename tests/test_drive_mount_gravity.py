@@ -2474,3 +2474,24 @@ def test_shaft_screen_preserves_independent_timing_and_twist_failures():
     assert [r["bore_mm"] for r in rows if r["combined_pass"]]==[12]
     assert rows[2]["ready_s"] is None and rows[2]["torsion"]["passes"]
     assert rows[-1]["ready_s"]<1.354 and not rows[-1]["torsion"]["twist_passes"]
+
+
+def test_shaft_center_bending_and_combined_surface_stress():
+    from projects.manipulator.drive_mount_gravity import _shaft_mass_properties
+    geometry = dict(outer_diameter_m=.02,inner_diameter_m=.01,length_m=.3,density_kg_m3=7850)
+    bending = dict(center_load_n=-100,young_modulus_pa=200e9,max_stress_pa=13e6,max_deflection_m=.00015)
+    def run(**options):
+        return _shaft_mass_properties(dict(geometry,static_bending=bending,**options))["static_bending"]
+    row=run()
+    inertia=math.pi*(.01**4-.005**4)/4
+    assert row["signed_center_deflection_m"]==pytest.approx(-100*.3**3/(48*200e9*inertia))
+    assert row["peak_bending_stress_pa"]==pytest.approx(7.5*.01/inertia)
+    assert row["passes"] and row["stress_criterion"]=="bending"
+    torsion=dict(torque_nm=10,shear_modulus_pa=80e9,max_shear_stress_pa=10e6,max_twist_rad=.01)
+    both=run(static_torsion=torsion)
+    assert both["governing_stress_pa"]==pytest.approx(math.hypot(row["peak_bending_stress_pa"],math.sqrt(3)*10*.01/(2*inertia)))
+    assert not both["stress_passes"] and both["deflection_passes"]
+    bending["max_deflection_m"]=0.
+    assert not run()["passes"]
+    bending["young_modulus_pa"]=-1
+    with pytest.raises(ValueError): run()

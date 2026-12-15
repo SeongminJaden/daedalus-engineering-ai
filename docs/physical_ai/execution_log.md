@@ -13370,3 +13370,31 @@ identified an interior candidate with ±453 µm modeled drift allowance.
 The public guide was checked. Sign-in remains pending. The last verified
 13 pending reports and 43 credits could not be refreshed. No upload or
 new report.
+
+### Shaft bending under a center load
+
+We added a [simply supported span](../../core/assembly/README.md#check-transverse-bending-at-the-shaft-midpoint)
+with an illustrative 100 N midpoint load and 200 GPa Young modulus.
+The previous 0.4 N·m torsion case remains active. We imposed a 15 MPa
+outer-fiber von Mises limit and 20 µm midpoint deflection limit on
+the 200 mm span. The torque and transverse load are independent test
+inputs. All five original bores failed at least one screen, prompting
+four additional timing calculations between 11 and 12 mm.
+
+| Bore | Equivalent stress | Deflection | Pickup margin | Result |
+| ---: | ---: | ---: | ---: | --- |
+| 11.4 mm | 10.432 MPa | 19.273 µm | — | No timely command |
+| 11.6 mm | 10.578 MPa | 19.543 µm | 25 µs | Pass |
+| 11.8 mm | 10.737 MPa | 19.835 µm | 58 µs | Pass |
+| 11.9 mm | 10.821 MPa | 19.991 µm | 75 µs | Pass |
+| 12.0 mm | 10.908 MPa | 20.153 µm | 92 µs | Excess deflection |
+
+All passing cases used 285 N. The narrow margins warrant checks of bore
+tolerance, bearing compliance, thread geometry and actual response time.
+Run `python -m scripts.check_transfer_holding --bending` for the
+[nine sampled cases](offset-grip-transfer-bending.json).
+
+WEB job 400 [revised inspection plans](pai-2-compression.md#reducing-readings-at-the-refined-center)
+saved eight readings per part with 270° blocked. The public guide was
+checked. Sign-in remains pending. The last verified 13 pending reports
+and 43 credits could not be refreshed. No upload or new report.

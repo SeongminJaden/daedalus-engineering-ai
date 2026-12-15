@@ -736,3 +736,17 @@ def test_extended_search_refines_off_grid_center_and_verifies_failure(monkeypatc
     assert result["coarse_center_um"]==[1000,0]
     assert result["best"]==dict(dx_um=1015,dz_um=-10,margin_um=500)
     assert result["tested"]==873 and len(result["next_step_losses"])==8
+
+
+def test_trim_keeps_original_targets_even_when_dense_four_site_minima_drop():
+    import json
+    from scripts.check_three_visits import recovery
+
+    part = dict(name="target",minimum_outliers=[0]*4,paired=[0,1,0,0])
+    r = recovery([part],0,clipped=True,target_ids={"target"})
+    assert r["retained"]==1 and r["readings"]==32 and r["best_cheaper"]==0
+    report = json.loads(REFERENCE.with_name("workcell-web-400-trim.json").read_text())
+    for case in report["cases"]:
+        assert [p["readings"] for p in case["plans"]]==[60,24,36,40]
+        assert all(p["retained"]==13 and p["best_cheaper"]==12 for p in case["plans"])
+        assert case["plans"][3]["previous_visits"]==9 and case["plans"][3]["visits"]==7

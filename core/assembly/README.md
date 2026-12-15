@@ -9841,3 +9841,21 @@ For the 20 mm OD, 10 mm bore and 300 mm span, −10 N·m gives
 supplies the shaft torque independently of the motor timing calculation.
 This linear elastic circular-section model excludes thread roots,
 stress concentrations, combined loading and fatigue.
+
+#### Check transverse bending at the shaft midpoint
+
+In the same `screw_shaft` object, add
+`"static_bending":{"center_load_n":-100,"young_modulus_pa":200000000000,"max_stress_pa":13000000,"max_deflection_m":0.00015}`.
+The model uses the shaft length as the distance between ideal simple end
+supports. A signed central point load F gives midpoint moment FL/4 and
+deflection FL³/(48EI), with I half the polar area moment. When constant
+torsion is supplied, the stress check evaluates von Mises stress at the
+midspan outer fiber using the local bending normal stress and torsional
+shear. Without torsion it checks the absolute bending stress.
+
+The example deflects **−38.197 µm** against a 150 µm limit. Bending
+alone gives **10.186 MPa**. With the previous −10 N·m torque the equivalent
+stress rises to **15.559 MPa**, exceeding the 13 MPa ceiling. The
+small-deflection beam screen excludes thread-root stress concentration,
+bearing compliance, transverse shear stress and deformation, and local
+contact stress at the load and supports.

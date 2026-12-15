@@ -1,0 +1,374 @@
+{
+  "timing_control_sha256": "e4dca377946bd0b31ba1e92023e36a47e868d1ccdfdbd5d91f1a32bfc3b62253",
+  "rows": [
+    {
+      "bore_mm": 0.0,
+      "ready_s": null,
+      "command_n": null,
+      "torsion": {
+        "inputs": {
+          "torque_nm": 0.4,
+          "shear_modulus_pa": 80000000000.0,
+          "max_shear_stress_pa": 10000000.0,
+          "max_twist_rad": 0.00014
+        },
+        "polar_area_moment_m4": 1.0305994700101313e-08,
+        "peak_shear_stress_pa": 349311.2605583438,
+        "signed_twist_rad": 9.703090571065106e-05,
+        "shear_stress_margin_pa": 9650688.739441656,
+        "twist_margin_rad": 4.296909428934893e-05,
+        "shear_passes": true,
+        "twist_passes": true,
+        "passes": true
+      },
+      "combined_pass": false,
+      "bending": {
+        "inputs": {
+          "center_load_n": 100,
+          "young_modulus_pa": 200000000000.0,
+          "max_stress_pa": 15000000.0,
+          "max_deflection_m": 2e-05
+        },
+        "area_moment_m4": 5.152997350050656e-09,
+        "center_bending_moment_nm": 5.0,
+        "peak_bending_stress_pa": 8732781.513958594,
+        "stress_criterion": "von_mises",
+        "governing_stress_pa": 8753715.099361844,
+        "stress_margin_pa": 6246284.900638156,
+        "stress_passes": true,
+        "signed_center_deflection_m": 1.6171817618441845e-05,
+        "deflection_margin_m": 3.828182381558157e-06,
+        "deflection_passes": true,
+        "passes": true
+      }
+    },
+    {
+      "bore_mm": 8.0,
+      "ready_s": null,
+      "command_n": null,
+      "torsion": {
+        "inputs": {
+          "torque_nm": 0.4,
+          "shear_modulus_pa": 80000000000.0,
+          "max_shear_stress_pa": 10000000.0,
+          "max_twist_rad": 0.00014
+        },
+        "polar_area_moment_m4": 9.90387084044182e-09,
+        "peak_shear_stress_pa": 363494.2395754629,
+        "signed_twist_rad": 0.00010097062210429526,
+        "shear_stress_margin_pa": 9636505.760424538,
+        "twist_margin_rad": 3.902937789570472e-05,
+        "shear_passes": true,
+        "twist_passes": true,
+        "passes": true
+      },
+      "combined_pass": false,
+      "bending": {
+        "inputs": {
+          "center_load_n": 100,
+          "young_modulus_pa": 200000000000.0,
+          "max_stress_pa": 15000000.0,
+          "max_deflection_m": 2e-05
+        },
+        "area_moment_m4": 4.95193542022091e-09,
+        "center_bending_moment_nm": 5.0,
+        "peak_bending_stress_pa": 9087355.989386573,
+        "stress_criterion": "von_mises",
+        "governing_stress_pa": 9109139.534799851,
+        "stress_margin_pa": 5890860.4652001485,
+        "stress_passes": true,
+        "signed_center_deflection_m": 1.6828437017382543e-05,
+        "deflection_margin_m": 3.1715629826174565e-06,
+        "deflection_passes": true,
+        "passes": true
+      }
+    },
+    {
+      "bore_mm": 11.0,
+      "ready_s": null,
+      "command_n": null,
+      "torsion": {
+        "inputs": {
+          "torque_nm": 0.4,
+          "shear_modulus_pa": 80000000000.0,
+          "max_shear_stress_pa": 10000000.0,
+          "max_twist_rad": 0.00014
+        },
+        "polar_area_moment_m4": 8.868617886313558e-09,
+        "peak_shear_stress_pa": 405925.7086220479,
+        "signed_twist_rad": 0.00011275714128390221,
+        "shear_stress_margin_pa": 9594074.291377952,
+        "twist_margin_rad": 2.7242858716097776e-05,
+        "shear_passes": true,
+        "twist_passes": true,
+        "passes": true
+      },
+      "combined_pass": false,
+      "bending": {
+        "inputs": {
+          "center_load_n": 100,
+          "young_modulus_pa": 200000000000.0,
+          "max_stress_pa": 15000000.0,
+          "max_deflection_m": 2e-05
+        },
+        "area_moment_m4": 4.434308943156779e-09,
+        "center_bending_moment_nm": 5.0,
+        "peak_bending_stress_pa": 10148142.715551198,
+        "stress_criterion": "von_mises",
+        "governing_stress_pa": 10172469.101351736,
+        "stress_margin_pa": 4827530.898648264,
+        "stress_passes": true,
+        "signed_center_deflection_m": 1.879285688065037e-05,
+        "deflection_margin_m": 1.2071431193496322e-06,
+        "deflection_passes": true,
+        "passes": true
+      }
+    },
+    {
+      "bore_mm": 11.4,
+      "ready_s": null,
+      "command_n": null,
+      "torsion": {
+        "inputs": {
+          "torque_nm": 0.4,
+          "shear_modulus_pa": 80000000000.0,
+          "max_shear_stress_pa": 10000000.0,
+          "max_twist_rad": 0.00014
+        },
+        "polar_area_moment_m4": 8.647861940456988e-09,
+        "peak_shear_stress_pa": 416287.86684928986,
+        "signed_twist_rad": 0.0001156355185692472,
+        "shear_stress_margin_pa": 9583712.13315071,
+        "twist_margin_rad": 2.4364481430752786e-05,
+        "shear_passes": true,
+        "twist_passes": true,
+        "passes": true
+      },
+      "combined_pass": false,
+      "bending": {
+        "inputs": {
+          "center_load_n": 100,
+          "young_modulus_pa": 200000000000.0,
+          "max_stress_pa": 15000000.0,
+          "max_deflection_m": 2e-05
+        },
+        "area_moment_m4": 4.323930970228494e-09,
+        "center_bending_moment_nm": 5.0,
+        "peak_bending_stress_pa": 10407196.671232246,
+        "stress_criterion": "von_mises",
+        "governing_stress_pa": 10432144.042236254,
+        "stress_margin_pa": 4567855.957763746,
+        "stress_passes": true,
+        "signed_center_deflection_m": 1.9272586428207868e-05,
+        "deflection_margin_m": 7.274135717921337e-07,
+        "deflection_passes": true,
+        "passes": true
+      }
+    },
+    {
+      "bore_mm": 11.6,
+      "ready_s": 1.353974662065669,
+      "command_n": 285.0,
+      "torsion": {
+        "inputs": {
+          "torque_nm": 0.4,
+          "shear_modulus_pa": 80000000000.0,
+          "max_shear_stress_pa": 10000000.0,
+          "max_twist_rad": 0.00014
+        },
+        "polar_area_moment_m4": 8.5284036652024e-09,
+        "peak_shear_stress_pa": 422118.8561569527,
+        "signed_twist_rad": 0.00011725523782137577,
+        "shear_stress_margin_pa": 9577881.143843047,
+        "twist_margin_rad": 2.2744762178624224e-05,
+        "shear_passes": true,
+        "twist_passes": true,
+        "passes": true
+      },
+      "combined_pass": true,
+      "bending": {
+        "inputs": {
+          "center_load_n": 100,
+          "young_modulus_pa": 200000000000.0,
+          "max_stress_pa": 15000000.0,
+          "max_deflection_m": 2e-05
+        },
+        "area_moment_m4": 4.2642018326012e-09,
+        "center_bending_moment_nm": 5.0,
+        "peak_bending_stress_pa": 10552971.403923817,
+        "stress_criterion": "von_mises",
+        "governing_stress_pa": 10578268.215459637,
+        "stress_margin_pa": 4421731.784540363,
+        "stress_passes": true,
+        "signed_center_deflection_m": 1.9542539636895963e-05,
+        "deflection_margin_m": 4.5746036310403985e-07,
+        "deflection_passes": true,
+        "passes": true
+      }
+    },
+    {
+      "bore_mm": 11.8,
+      "ready_s": 1.3539421776346425,
+      "command_n": 285.0,
+      "torsion": {
+        "inputs": {
+          "torque_nm": 0.4,
+          "shear_modulus_pa": 80000000000.0,
+          "max_shear_stress_pa": 10000000.0,
+          "max_twist_rad": 0.00014
+        },
+        "polar_area_moment_m4": 8.402604085176538e-09,
+        "peak_shear_stress_pa": 428438.60825847345,
+        "signed_twist_rad": 0.00011901072451624264,
+        "shear_stress_margin_pa": 9571561.391741527,
+        "twist_margin_rad": 2.0989275483757342e-05,
+        "shear_passes": true,
+        "twist_passes": true,
+        "passes": true
+      },
+      "combined_pass": true,
+      "bending": {
+        "inputs": {
+          "center_load_n": 100,
+          "young_modulus_pa": 200000000000.0,
+          "max_stress_pa": 15000000.0,
+          "max_deflection_m": 2e-05
+        },
+        "area_moment_m4": 4.201302042588269e-09,
+        "center_bending_moment_nm": 5.0,
+        "peak_bending_stress_pa": 10710965.206461838,
+        "stress_criterion": "von_mises",
+        "governing_stress_pa": 10736640.749190385,
+        "stress_margin_pa": 4263359.2508096155,
+        "stress_passes": true,
+        "signed_center_deflection_m": 1.9835120752707108e-05,
+        "deflection_margin_m": 1.6487924729289298e-07,
+        "deflection_passes": true,
+        "passes": true
+      }
+    },
+    {
+      "bore_mm": 11.9,
+      "ready_s": 1.353925303607563,
+      "command_n": 285.0,
+      "torsion": {
+        "inputs": {
+          "torque_nm": 0.4,
+          "shear_modulus_pa": 80000000000.0,
+          "max_shear_stress_pa": 10000000.0,
+          "max_twist_rad": 0.00014
+        },
+        "polar_area_moment_m4": 8.3372575344477e-09,
+        "peak_shear_stress_pa": 431796.6651654453,
+        "signed_twist_rad": 0.0001199435181015126,
+        "shear_stress_margin_pa": 9568203.334834555,
+        "twist_margin_rad": 2.005648189848738e-05,
+        "shear_passes": true,
+        "twist_passes": true,
+        "passes": true
+      },
+      "combined_pass": true,
+      "bending": {
+        "inputs": {
+          "center_load_n": 100,
+          "young_modulus_pa": 200000000000.0,
+          "max_stress_pa": 15000000.0,
+          "max_deflection_m": 2e-05
+        },
+        "area_moment_m4": 4.16862876722385e-09,
+        "center_bending_moment_nm": 5.0,
+        "peak_bending_stress_pa": 10794916.629136134,
+        "stress_criterion": "von_mises",
+        "governing_stress_pa": 10820793.414077539,
+        "stress_margin_pa": 4179206.585922461,
+        "stress_passes": true,
+        "signed_center_deflection_m": 1.99905863502521e-05,
+        "deflection_margin_m": 9.413649747899374e-09,
+        "deflection_passes": true,
+        "passes": true
+      }
+    },
+    {
+      "bore_mm": 12.0,
+      "ready_s": 1.3539079987799347,
+      "command_n": 285.0,
+      "torsion": {
+        "inputs": {
+          "torque_nm": 0.4,
+          "shear_modulus_pa": 80000000000.0,
+          "max_shear_stress_pa": 10000000.0,
+          "max_twist_rad": 0.00014
+        },
+        "polar_area_moment_m4": 8.270242660575126e-09,
+        "peak_shear_stress_pa": 435295.5708496285,
+        "signed_twist_rad": 0.00012091543634711903,
+        "shear_stress_margin_pa": 9564704.42915037,
+        "twist_margin_rad": 1.9084563652880957e-05,
+        "shear_passes": true,
+        "twist_passes": true,
+        "passes": true
+      },
+      "combined_pass": false,
+      "bending": {
+        "inputs": {
+          "center_load_n": 100,
+          "young_modulus_pa": 200000000000.0,
+          "max_stress_pa": 15000000.0,
+          "max_deflection_m": 2e-05
+        },
+        "area_moment_m4": 4.135121330287563e-09,
+        "center_bending_moment_nm": 5.0,
+        "peak_bending_stress_pa": 10882389.271240711,
+        "stress_criterion": "von_mises",
+        "governing_stress_pa": 10908475.739204763,
+        "stress_margin_pa": 4091524.2607952375,
+        "stress_passes": true,
+        "signed_center_deflection_m": 2.015257272451984e-05,
+        "deflection_margin_m": -1.5257272451983776e-07,
+        "deflection_passes": false,
+        "passes": false
+      }
+    },
+    {
+      "bore_mm": 14.0,
+      "ready_s": 1.353459792199747,
+      "command_n": 285.0,
+      "torsion": {
+        "inputs": {
+          "torque_nm": 0.4,
+          "shear_modulus_pa": 80000000000.0,
+          "max_shear_stress_pa": 10000000.0,
+          "max_twist_rad": 0.00014
+        },
+        "polar_area_moment_m4": 6.5345127194667664e-09,
+        "peak_shear_stress_pa": 550920.9568565611,
+        "signed_twist_rad": 0.00015303359912682255,
+        "shear_stress_margin_pa": 9449079.043143438,
+        "twist_margin_rad": -1.3033599126822554e-05,
+        "shear_passes": true,
+        "twist_passes": false,
+        "passes": false
+      },
+      "combined_pass": false,
+      "bending": {
+        "inputs": {
+          "center_load_n": 100,
+          "young_modulus_pa": 200000000000.0,
+          "max_stress_pa": 15000000.0,
+          "max_deflection_m": 2e-05
+        },
+        "area_moment_m4": 3.2672563597333832e-09,
+        "center_bending_moment_nm": 5.0,
+        "peak_bending_stress_pa": 13773023.921414027,
+        "stress_criterion": "von_mises",
+        "governing_stress_pa": 13806039.607431028,
+        "stress_margin_pa": 1193960.392568972,
+        "stress_passes": true,
+        "signed_center_deflection_m": 2.5505599854470424e-05,
+        "deflection_margin_m": -5.5055998544704234e-06,
+        "deflection_passes": false,
+        "passes": false
+      }
+    }
+  ]
+}
