@@ -1380,8 +1380,8 @@ def _shaft_mass_properties(shaft):
     if "static_bending" in shaft:
         spec = shaft["static_bending"]
         fields = {"center_load_n","young_modulus_pa","max_stress_pa","max_deflection_m"}
-        if (not isinstance(spec,dict) or spec.keys()!=fields
-                or any(type(v) not in (int,float) or not math.isfinite(v) for v in spec.values())
+        if (not isinstance(spec,dict) or not fields<=spec.keys() or spec.keys()-fields-{"supports"}
+                or any(type(spec[k]) not in (int,float) or not math.isfinite(spec[k]) for k in fields)
                 or spec["young_modulus_pa"]<=0 or min(spec["max_stress_pa"],spec["max_deflection_m"])<0):
             raise ValueError("Specify a finite center load, positive Young modulus and nonnegative stress and deflection limits")
         second = Fraction(math.pi)*(outer**4-inner**4)/64
@@ -1389,6 +1389,24 @@ def _shaft_mass_properties(shaft):
         moment = force*span/4
         normal = abs(moment)*outer/(2*second)
         deflection = force*span**3/(48*Fraction(spec["young_modulus_pa"])*second)
+        beam_only = deflection
+        supports = {}
+        if "supports" in spec:
+            bearings = spec["supports"]
+            stiffnesses = {"left_stiffness_n_m","right_stiffness_n_m"}
+            ratings = {"left_max_reaction_n","right_max_reaction_n"}
+            if (not isinstance(bearings,dict) or not stiffnesses<=bearings.keys() or bearings.keys()-stiffnesses-ratings
+                    or any(type(v) not in (int,float) or not math.isfinite(v) or v<0 for v in bearings.values())
+                    or any(bearings[k]==0 for k in stiffnesses)):
+                raise ValueError("Supply positive stiffness for both supports and optional nonnegative side reaction limits")
+            for side in ("left","right"):
+                settlement = force/(2*Fraction(bearings[f"{side}_stiffness_n_m"]))
+                deflection += settlement/2
+                cap = bearings.get(f"{side}_max_reaction_n")
+                margin = Fraction(cap)-abs(force)/2 if cap is not None else None
+                supports[side] = dict(signed_reaction_on_shaft_n=float(-force/2),signed_settlement_m=float(settlement),
+                        max_reaction_n=cap,reaction_margin_n=None if margin is None else float(margin),
+                        passes=None if margin is None else margin>=0)
         combined = "static_torsion" in shaft
         vm_squared = normal**2+3*stress**2 if combined else normal**2
         limit = Fraction(spec["max_stress_pa"])
@@ -1400,6 +1418,11 @@ def _shaft_mass_properties(shaft):
                 governing_stress_pa=equivalent,stress_margin_pa=float(limit)-equivalent,stress_passes=stress_ok,
                 signed_center_deflection_m=float(deflection),deflection_margin_m=float(displacement_margin),
                 deflection_passes=displacement_margin>=0,passes=stress_ok and displacement_margin>=0)
+        if supports:
+            row = result["static_bending"]
+            row.update(supports=supports,signed_beam_deflection_m=float(beam_only),
+                       signed_center_settlement_m=float(deflection-beam_only))
+            row["passes"] = row["passes"] and all(v["passes"] is not False for v in supports.values())
     dimensions = {}
     for axis in ("inner","outer"):
         nominal = shaft[f"{axis}_diameter_m"]

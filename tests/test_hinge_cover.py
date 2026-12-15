@@ -785,3 +785,19 @@ def test_flagged_visit_retry_uses_same_angle_and_covers_two_remaining_losses():
         for p in case["plans"]:
             assert p["fixed_readings"]>p["worst_attempted_readings"]
             assert sum(a["occurrences"]*a["lost_sites"] for a in p["actions"])==p["normal_readings"]
+
+
+def test_late_retry_charges_return_trip_and_preserves_angle_specific_cost():
+    import json
+    from scripts.check_probe_order import late_study
+
+    data = REFERENCE.parent
+    report = late_study(data)
+    assert report==json.loads((data/"workcell-web-400-late.json").read_text())
+    for case in report["cases"]:
+        plans = case["plans"]
+        assert [p["after_home"]["break_even"] for p in plans]==["3","3","4","2"]
+        assert all(p["last_pose"]["worst_cost_at_four"]<p["fixed_cost_at_four"] for p in plans)
+        # With 90 blocked, a 180 degree retry needs four extra quarter turns but only four readings.
+        assert plans[1]["after_home"]["worst_cost_at_four"]==24+4+8*4
+        assert plans[1]["last_pose"]["peak_turns"]==4

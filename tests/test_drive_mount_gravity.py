@@ -2559,3 +2559,38 @@ def test_independent_diameter_limits_reduce_jointly_eligible_bores():
         displacement = 100*.2**3/(48*200e9*math.pi*(c**4-b**4)/64)
         assert j==pytest.approx(row["worst_inertia_kg_m2"],rel=1e-12)
         assert displacement==pytest.approx(row["worst_deflection_m"],rel=1e-12)
+
+
+def test_compliant_shafts_supports_static_equilibrium_and_corner_displacement():
+    from projects.manipulator.drive_mount_gravity import _shaft_mass_properties
+    geometry=dict(outer_diameter_m=.02,inner_diameter_m=.01,length_m=.3,density_kg_m3=7850,
+                  outer_diameter_limits_m=[.019,.021],inner_diameter_limits_m=[.008,.012])
+    bending=dict(center_load_n=-100.,young_modulus_pa=200e9,max_stress_pa=50e6,max_deflection_m=.0001)
+    def run():
+        return _shaft_mass_properties(dict(geometry,static_bending=bending))
+    base=run()
+    bending["supports"]=dict(left_stiffness_n_m=1e6,right_stiffness_n_m=5e5,left_max_reaction_n=50,right_max_reaction_n=49)
+    out=run()
+    for key,case in out["diameter_tolerance"]["corners"].items():
+        b=case["static_bending"]
+        assert b["center_bending_moment_nm"]==base["diameter_tolerance"]["corners"][key]["static_bending"]["center_bending_moment_nm"]
+        assert b["signed_center_settlement_m"]==pytest.approx(-75e-6)
+        assert b["signed_center_deflection_m"]==pytest.approx(b["signed_beam_deflection_m"]-75e-6)
+        assert b["supports"]["left"]["signed_reaction_on_shaft_n"]==50 and b["supports"]["left"]["passes"]
+        assert not b["supports"]["right"]["passes"] and not case["structural_passes"]
+    bending["center_load_n"]=100.
+    assert run()["static_bending"]["signed_center_settlement_m"]==pytest.approx(75e-6)
+    bending["supports"]["right_stiffness_n_m"]=0.
+    with pytest.raises(ValueError): run()
+
+
+def test_support_study_preserves_beam_displacement_across_mounts():
+    import json
+    from pathlib import Path
+    from scripts.check_transfer_holding import support_study
+
+    data = Path(__file__).resolve().parents[1]/"docs/physical_ai"
+    result = support_study(data)
+    assert result==json.loads((data/"offset-grip-transfer-supports.json").read_text())
+    assert [r["combined_pass"] for r in result["rows"]]==[False,False,True,True,False]
+    assert len({r["bending"]["signed_beam_deflection_m"] for r in result["rows"]})==1

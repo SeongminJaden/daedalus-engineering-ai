@@ -9897,3 +9897,19 @@ midspan deflection magnitude **52.284 µm** and twist magnitude **3.486
 mrad**. The 13 MPa and 1 mrad limits are exceeded. The per-command
 `diameter_corner_inertia_capacity` entries cover timing at each specified
 cross section. Structural acceptance is reported separately.
+
+#### Include radial support compliance
+
+Add `"supports":{"left_stiffness_n_m":1000000,"right_stiffness_n_m":500000,"left_max_reaction_n":60,"right_max_reaction_n":45}`
+inside `static_bending` and repeat the preceding shaft study. For the
+central −100 N load each support exerts +50 N on the shaft by equilibrium.
+The support displacements are −50 µm and −100 µm. The midpoint of the
+support line settles by −75 µm, which adds to the beam's elastic deflection.
+The nominal assembly moves **−113.197 µm** at midspan. The 19/12 mm
+corner reaches **−127.284 µm**.
+
+The left support meets its 60 N rating. The right exceeds its 45 N rating
+by 5 N, independently of shaft diameter. Omit a side's rating to report
+its reaction without a rating verdict. Supports are ideal bilateral linear
+springs with freely rotating ends. Under unequal settlement the midpoint
+need not be the point of maximum absolute displacement along the shaft.

@@ -4883,6 +4883,33 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### When the outage flag arrives late
+
+We grouped exposures by angle, enumerated all six orders of the three
+accessible angles, and started and ended at 0°. A blocked direction
+prevents inspection there but permits transit. Each route uses shortest
+arcs. We priced one quarter-turn at four readings and minimized the
+worst total across single lost exposures. The retry repeats the lost
+pattern. The flag arrives either at the last inspection pose or only
+after returning home. Fixed redundancy takes four quarter-turns.
+
+| Blocked | Fixed cost | Flag at final pose | Flag at home | Home retry break-even cost per quarter-turn |
+| ---: | ---: | ---: | ---: | ---: |
+| 0° | 96 | 92 | 100 | 3 |
+| 90° | 56 | 48 | 60 | 3 |
+| 180° | 68 | 64 | 68 | 4 |
+| 270° | 72 | 64 | 80 | 2 |
+
+Costs are reading equivalents. At 90° blockage the longest return trip
+repeats a four-site pass at 180°. Combining that trip with an eight-site
+retry would overstate cost. Checking before leaving the final pose
+preserves savings in all four cases at this price. Both roll intervals
+gave identical results. We excluded translation, processing latency and
+acceleration. No timing data were measured.
+
+Run `python -m scripts.check_probe_order --late` for the
+[orders and break-even ratios](workcell-web-400-late.json).
+
 ### Retrying a flagged exposure
 
 Suppose the controller identifies a lost exposure before leaving the

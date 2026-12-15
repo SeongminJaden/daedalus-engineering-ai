@@ -13453,3 +13453,32 @@ WEB job 400 [same-pose retry](pai-2-compression.md#retrying-a-flagged-exposure)
 reduced attempted readings under immediate outage detection. The public
 guide was checked. Sign-in remains pending. The last verified 13 pending
 reports and 43 credits could not be refreshed. No uploads or new reports.
+
+### Support compliance at the selected bore
+
+We replayed the 11.7 mm bore at 285 N using two independent linear
+supports under a 100 N central load. The 17.980 mm OD and 11.800 mm
+bore produce 19.943657 µm of beam deflection. Each support carries
+50 N against an assumed 60 N limit. The midpoint also moves by the
+average settlement of the supports. The 20 µm limit applies to total
+midpoint displacement relative to the mount.
+
+| Left stiffness (N/µm) | Right stiffness (N/µm) | Total displacement (µm) | Result |
+| ---: | ---: | ---: | --- |
+| 500 | 500 | 20.043657 | Fail |
+| 800 | 800 | 20.006157 | Fail |
+| 900 | 900 | 19.999212 | Pass |
+| 1000 | 1000 | 19.993657 | Pass |
+| 1000 | 750 | 20.001990 | Fail |
+
+At 900 N/µm the computed margin is below one nanometer. This example
+shows sensitivity to mounting assumptions. Measure installed compliance
+before selecting bearings. The replay keeps timing and mass unchanged
+and does not assess off-center peak displacement. Run
+`python -m scripts.check_transfer_holding --supports` for the
+[reactions and settlements](offset-grip-transfer-supports.json).
+
+WEB job 400 [delayed retry comparison](pai-2-compression.md#when-the-outage-flag-arrives-late)
+found a sensitivity to flag timing. The public guide was checked.
+Sign-in remains pending. The last verified 13 pending reports and
+43 credits could not be refreshed. No upload or new report.

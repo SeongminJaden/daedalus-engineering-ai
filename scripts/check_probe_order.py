@@ -152,11 +152,60 @@ def study(data, tradeoff=False, held_out=False, blocked=False, recover=False):
                 worst_cases=report)
 
 
+def late_retry(plan):
+    """One flagged pass, reported at the last pose or after returning to zero."""
+    def arc(a,b):
+        gap = abs(a-b)//90
+        return min(gap,4-gap)
+
+    actions = plan["actions"]
+    angles = sorted({a["angle_deg"] for a in actions})
+    if len(angles)!=3 or plan["blocked_deg"] in angles:
+        raise ValueError("Expected three accessible poses")
+    routes = []
+    for order in permutations(angles):
+        turns = sum(arc(a,b) for a,b in zip((0,)+order,order+(0,)))
+        routes.append((turns,order))
+    base = min(routes)[0]
+    def evaluate(route,home):
+        turns,order = route
+        end = 0 if home else order[-1]
+        events = []
+        for a in actions:
+            pose = a["angle_deg"]
+            extra = arc(end,pose)+arc(pose,0)-arc(end,0)
+            reads = plan["normal_readings"]+a["retry_sites"]
+            excess = turns+extra-base
+            saved = plan["fixed_readings"]-reads
+            events.append((excess,saved))
+        ratios = [Fraction(saved,extra) for extra,saved in events if extra]
+        return dict(order_deg=list(order),peak_turns=base+max(e for e,_ in events),
+                    break_even=str(min(ratios)) if ratios else None,
+                    worst_cost_at_four=max(plan["fixed_readings"]-saved+4*(base+e) for e,saved in events))
+    def best(home):
+        return min((evaluate(r,home) for r in routes),
+                   key=lambda r:(r["worst_cost_at_four"],r["peak_turns"],r["order_deg"]))
+    return dict(blocked_deg=plan["blocked_deg"],fixed_turns=base,
+                fixed_cost_at_four=plan["fixed_readings"]+4*base,
+                last_pose=best(False),after_home=best(True))
+
+
+def late_study(data):
+    raw = (data/"workcell-web-400-retry.json").read_bytes()
+    prior = json.loads(raw)
+    return dict(sha256=prior["sha256"],retry_sha256=hashlib.sha256(raw).hexdigest(),
+                cases=[dict(interval_deg=c["interval_deg"],plans=[late_retry(p) for p in c["plans"]])
+                       for c in prior["cases"]])
+
+
 if __name__=="__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--late",action="store_true",help="Compare delayed retry travel with fixed redundancy")
     mode.add_argument("--recover",action="store_true",help="Bound recovery with repeated accessible passes")
     mode.add_argument("--blocked",action="store_true",help="Replace one unavailable inspection direction")
     mode.add_argument("--held-out",action="store_true",help="Test closed routes on unseen trays")
     mode.add_argument("--tradeoff",action="store_true",help="Compare visits and angular travel")
-    print(json.dumps(study(Path("docs/physical_ai"),**vars(parser.parse_args())),indent=2))
+    args = vars(parser.parse_args())
+    data = Path("docs/physical_ai")
+    print(json.dumps(late_study(data) if args.pop("late") else study(data,**args),indent=2))
