@@ -14315,3 +14315,15 @@ bound the concurrent third leg between samples and during the
 remaining rotation. WEB guide reviewed. Chrome reconnected but
 sign-in still prevents checking the last confirmed 13 pending
 reports and 43 credits. No upload or report.
+
+### Common mounting interval and continuous roll
+
+2026-12-16 KST. For the loaded example with both mating-axis tilt
+requirements set to 0.003°, the housing governs the common pivot
+interval from 86.948 to 113.052 mm, rounded inward.
+
+The [continuous third-leg comparison](pai-2-compression.md#continuous-simultaneous-motion-and-residual-roll)
+bounds the decoded minimum above 152.802 µm. Next, vary the tilt
+direction and lateral drift before reducing the whole-route allowance.
+The WEB guide was checked. Sign-in still blocks refreshing the last
+confirmed 13 pending reports and 43 credits. No upload or report.

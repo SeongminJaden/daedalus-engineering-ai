@@ -555,3 +555,25 @@ def test_mating_axis_pivot_window_and_direct_replay(window,chosen):
     for bad in ((3,2),(0,float("nan")),(1,)):
         with pytest.raises(ValueError):
             drawing.check_collision_fit(path,20,13,mating_axis_pivot_x_mm=100,mating_pivot_window_mm=bad)
+
+
+def test_required_tilt_pivot_interval_replays_and_flags_blockers():
+    path = Path(__file__).resolve().parents[1]/"docs/physical_ai/transfer-shaft-collision.urdf"
+    spec = dict(pocket_x_mm=(-1,201),axial_stroke_mm=(-.1,.1),axial_uncertainty_mm=.05,
+                housing_diameter_tolerance_mm=.005,pin_axis_offset_mm=.002,housing_axis_tilt_deg=.1,pin_axis_tilt_deg=.1)
+    def study(h,p,**changes):
+        settings = dict(spec,**changes)
+        result = drawing.check_collision_fit(path,h,p,.08,mating_pivot_window_mm=(-200,400),
+                                            mating_axis_pivot_x_mm=20,size_mating_pivot_interval=True,**settings)
+        return result["mating_axis_tilt"]["pivot_design"]["required_tilt_interval"]
+    fit = study(20.2,13.6)
+    assert fit["feasible"]
+    for side,data in fit["interfaces"].items():
+        left,right = data["interval_mm"]
+        for x in (left,right,math.nextafter(left,-math.inf),math.nextafter(right,math.inf)):
+            replay = drawing.check_collision_fit(path,20.2,13.6,.08,mating_axis_pivot_x_mm=x,**spec)
+            assert (replay["remaining_radial_margin_mm"][side]>=0)==(left<=x<=right)
+    assert study(10,13.6)["blocking_interfaces"]==["housing"]
+    assert study(20.2,13.6,housing_axis_tilt_deg=0,pin_axis_tilt_deg=0)["interval_mm"]==[-200,400]
+    with pytest.raises(ValueError):
+        drawing.check_collision_fit(path,20,13,size_mating_pivot_interval=True)

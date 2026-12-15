@@ -4883,6 +4883,32 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Continuous simultaneous motion and residual roll
+
+For the same fixed tilt and 930 µm standoff, the decoded minimum
+during translation lies between **152.802 and 152.840 µm**. The earlier
+201-position sample returned 153.040 µm. After translation stops,
+the remaining rotation maintains at least 376.784 µm clearance.
+
+| Phase | Duration (ms) | Lower bound (µm) | Attainable upper bound (µm) |
+| --- | ---: | ---: | ---: |
+| Translation with roll | 151.716 | 152.802 | 152.840 |
+| Roll at the destination | 348.284 | 376.784 | 376.872 |
+
+Split each phase into 128 equal time intervals. In the frame at
+the midpoint of each yaw span, enclose the rotating square by a
+square of half-width 4 mm times the sum of the sine and cosine
+of half the span. Sweep this larger footprint along the entire
+linear subsegment. The normal remains fixed. This decoupling
+bounds the minimum from below. Evaluating actual poses at interval
+boundaries and inside the limiting interval gives an upper bound.
+The values in the table are rounded outward.
+
+The result covers one tilt direction and no lateral drift. Retain
+the 931 µm allowance for the general case. Run
+`python -m scripts.check_scheduled_yaw --bound` for the
+[32- and 128-interval comparison](workcell-web-400-scheduled-bounds.json).
+
 ### Scheduled yaw at the corner pose
 
 The earlier 99.801 µm gap at 930 µm standoff requires 70.088°

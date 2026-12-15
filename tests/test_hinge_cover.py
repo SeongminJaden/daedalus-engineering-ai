@@ -2026,3 +2026,34 @@ def test_scheduled_roll_excludes_free_yaw_corner_at_the_witness():
         assert observed["gap_um"]>100>witness["results"]["decoded.glb"][0]["normal_gap_um"]
         if row["sequence"]!="simultaneous_start":
             assert 100<row["continuous_min_um"]<=row["sampled_minimum"]["gap_um"]
+
+
+def test_yaw_enclosure_contains_rotated_corners_and_caps_at_circumradius():
+    from scripts.check_scheduled_yaw import yaw_half_width
+
+    for span in (0,1,-22.5,90,170):
+        angles = np.deg2rad(np.linspace(-span/2,span/2,101))
+        corners = 4000*(abs(np.cos(angles))+abs(np.sin(angles)))
+        assert corners.max()<=yaw_half_width(span)+1e-9
+    assert np.isclose(yaw_half_width(180),4000*np.sqrt(2))
+
+
+def test_concurrent_bounds_include_residual_roll_and_tighten_sampled_minimum():
+    import hashlib
+    import json
+
+    data = REFERENCE.parent
+    report = json.loads((data/"workcell-web-400-scheduled-bounds.json").read_text())
+    prior = json.loads((data/"workcell-web-400-scheduled-yaw.json").read_text())
+    assert report["inputs"]==prior["inputs"]
+    for name,digest in report["inputs"].items():
+        assert hashlib.sha256((data/f"workcell-web-400-{name}.json").read_bytes()).hexdigest()==digest
+    for coarse,fine in report["results"].values():
+        assert [r["phase"] for r in fine["phases"]]==["translation","remaining_roll"]
+        assert np.isclose(sum(r["duration_ms"] for r in fine["phases"]),500)
+        for a,b in zip(coarse["phases"],fine["phases"],strict=True):
+            assert 100<a["lower_um"]<=b["lower_um"]<=b["upper_um"]
+    move,roll = report["results"]["decoded.glb"][-1]["phases"]
+    assert move["upper_um"]-move["lower_um"]<.04
+    assert move["upper_um"]<prior["results"]["decoded.glb"][-1]["sampled_minimum"]["gap_um"]
+    assert roll["lower_um"]>376

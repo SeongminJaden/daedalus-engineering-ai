@@ -1,0 +1,121 @@
+{
+  "inputs": {
+    "route-witness": "778db9f49045a33d3b0d46c96157242549533a774c6f2fa794dc5d1be86cb837",
+    "recovery-routes": "ee125a3d0d0fa023a638720ce37a4b7f7eb87e93b57e37d25024c016f7d1111a",
+    "site-recovery": "5ca7de9373ea1235070b74178902e2e57281c1830d4d86292b1c1df179638f0e",
+    "dropout-travel": "3abaf99b77af96014b6128dd75fe6af93744a4788ec63a144e8daaba74ec35c8",
+    "diagonal": "7d8cd463731f2d7ccfc451f9afe947e39ad2958d6ede85adaabe66fa87300bbb"
+  },
+  "standoff_um": 930,
+  "normal": [
+    -0.03160706460195851,
+    0.9993908270190958,
+    -0.01479757876598391
+  ],
+  "results": {
+    "workcell.glb": [
+      {
+        "divisions": 32,
+        "phases": [
+          {
+            "phase": "translation",
+            "duration_ms": 151.7161635098206,
+            "lower_um": 695.7943539494281,
+            "upper_um": 696.0464020264458,
+            "limiting_ms": [
+              146.97503340013873,
+              151.7161635098206
+            ]
+          },
+          {
+            "phase": "remaining_roll",
+            "duration_ms": 348.28383649017934,
+            "lower_um": 682.8774122498999,
+            "upper_um": 683.1956596708613,
+            "limiting_ms": [
+              412.9290408774552,
+              423.8129107677733
+            ]
+          }
+        ]
+      },
+      {
+        "divisions": 128,
+        "phases": [
+          {
+            "phase": "translation",
+            "duration_ms": 151.7161635098206,
+            "lower_um": 695.982401117019,
+            "upper_um": 696.0464020264458,
+            "limiting_ms": [
+              150.53088098240013,
+              151.7161635098206
+            ]
+          },
+          {
+            "phase": "remaining_roll",
+            "duration_ms": 348.28383649017934,
+            "lower_um": 683.1710508582481,
+            "upper_um": 683.1956596708613,
+            "limiting_ms": [
+              470.0693578016252,
+              472.79032527420475
+            ]
+          }
+        ]
+      }
+    ],
+    "decoded.glb": [
+      {
+        "divisions": 32,
+        "phases": [
+          {
+            "phase": "translation",
+            "duration_ms": 151.7161635098206,
+            "lower_um": 152.7125445887644,
+            "upper_um": 152.88438059456948,
+            "limiting_ms": [
+              66.37582153554652,
+              71.11695164522841
+            ]
+          },
+          {
+            "phase": "remaining_roll",
+            "duration_ms": 348.28383649017934,
+            "lower_um": 375.5886269966804,
+            "upper_um": 376.87156168370404,
+            "limiting_ms": [
+              434.69678065809137,
+              445.58065054840944
+            ]
+          }
+        ]
+      },
+      {
+        "divisions": 128,
+        "phases": [
+          {
+            "phase": "translation",
+            "duration_ms": 151.7161635098206,
+            "lower_um": 152.80283306511393,
+            "upper_um": 152.8399290780108,
+            "limiting_ms": [
+              69.93166911780794,
+              71.11695164522841
+            ]
+          },
+          {
+            "phase": "remaining_roll",
+            "duration_ms": 348.28383649017934,
+            "lower_um": 376.78482958424814,
+            "upper_um": 376.87156168370404,
+            "limiting_ms": [
+              480.95322769194325,
+              483.6741951645228
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
