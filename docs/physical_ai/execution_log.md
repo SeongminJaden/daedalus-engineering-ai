@@ -11924,3 +11924,41 @@ preserved the simulated 40% crossing for 1,377 settings at one phase
 pair. The WEB guide and queue were checked. All 13 reports remained
 New without replies. No uploads or new submissions. Balance remained
 43 credits.
+
+### Blind bolt length for the offset gripper
+
+Consider an alternative tapped member flush against the rear of the
+gripper plate. The existing clearance flange supplies no thread data.
+For this axial study assume 6.0 mm effective blind depth, usable thread
+from 0.3 to 5.5 mm, 0.3 mm tip runout and ±0.1 mm underhead length
+variation. Require at least 4.0 mm usable overlap and 0.5 mm clearance.
+The shortest bolt with the tallest stack governs engagement. The
+longest bolt with the shortest stack governs bottom clearance.
+
+| Pocket depth (mm) | Underhead length (mm) | Minimum overlap (mm) | Minimum bottom gap (mm) |
+| ---: | ---: | ---: | ---: |
+| 0.250 | 15 | 3.435 | 1.535 |
+| 0.250 | 16 | 4.435 | 0.535 |
+| 0.250 | 17 | 5.200 | −0.465 |
+| 0.275 | 15 | 3.460 | 1.510 |
+| 0.275 | 16 | 4.460 | 0.510 |
+| 0.275 | 17 | 5.200 | −0.490 |
+
+Only 16 mm passed among the five integer lengths from 14 to 18 mm.
+The 0.250 mm pocket retains 35 µm above the bottom gap requirement
+and 25 µm above the minimum floor thickness. The deeper cut leaves
+10 µm and zero respectively. Negative gaps indicate interference at
+the intended seated position. The results assume fully threaded bolts.
+Thread strength, alignment of the tapped member and preload remain
+unverified. Next include tapped depth variation before choosing hardware.
+
+Run `python -m scripts.check_gripper_bolts` for the [ten combinations](offset-grip-bolt-reach.json).
+The [assembly example](../../core/assembly/README.md#bolt-engagement-and-blind-hole-bottom-clearance)
+documents the inputs. Independent integer arithmetic checked 160
+length, stock, depth and washer thickness corners.
+
+WEB job 400 [local phase study](pai-2-compression.md#neighbor-phase-sensitivity-of-the-peak-load)
+found a higher simulated peak in all 6,561 settings, with 24 remaining
+below the illustrative 40% threshold on both shapes. Guide and queue
+checked. All 13 reports remained New without replies. No uploads or
+reports submitted. Balance remained 43 credits.

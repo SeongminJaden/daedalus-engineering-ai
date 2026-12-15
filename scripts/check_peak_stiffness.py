@@ -8,7 +8,7 @@ import numpy as np
 from scripts.check_force_channels import force_grid, scaled_forces
 
 
-def study(data):
+def study(data,*,local=False):
     def read(key):
         return json.loads((data/f"workcell-web-400-{key}.json").read_text())
 
@@ -20,9 +20,24 @@ def study(data):
         return [scaled_forces(lanes,dict(settings,stiffness_ratios=k),1.) for k in levels]
 
     command = read("roller-persistence")["command_deg"]
+    phases = [case["phase_deg"]]
+    if local:
+        phases = [[x+dx,y+dy] for x,y in phases for dx,dy in product((i/4 for i in range(-4,5)),repeat=2)]
     _,ticks,loads = force_grid(data,ratios,(command,None),center=prior["center"],
-                               phase_pairs=[case["phase_deg"]],evaluate=solve)
+                               phase_pairs=phases,evaluate=solve,tick_indices=[0,25,50] if local else None)
     angles = ticks[0]/1000
+    if local:
+        rows = []
+        for i,phase in enumerate(phases):
+            source,web = (loads[key][i,0] for key in ("source","decoded"))
+            a,b = source.max(axis=-1),web.max(axis=-1)
+            j,k = np.unravel_index((b-a).argmin(),a.shape)
+            rows.append(dict(phase_deg=phase,max_source=a.max(),min_web=b.min(),
+                             crossings=int(((a<=.4)&(b>.4)).sum()),reverse=int(((a>.4)&(b<=.4)).sum()),
+                             minimum_delta=b[j,k]-a[j,k],angle_deg=angles[j],ratios=ratios[k],
+                             source=source[j,k].tolist(),web=web[j,k].tolist()))
+        return dict(job=prior["job"],center=prior["center"],angles_deg=angles.tolist(),
+                    per_phase=len(angles)*len(ratios),rows=rows)
     a,b = (loads[key][0,0] for key in ("source","decoded"))
     for values,key in ((a,"source"),(b,"candidate")):
         np.testing.assert_allclose(values[angles==case["angle_deg"],ratios.index((1.1,)*3)][0],
@@ -48,4 +63,7 @@ def study(data):
 
 
 if __name__=="__main__":
-    print(json.dumps(study(Path("docs/physical_ai")),indent=2,allow_nan=False))
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--local",action="store_true",help="Vary neighbor phases at three center angles")
+    print(json.dumps(study(Path("docs/physical_ai"),local=parser.parse_args().local),indent=2,allow_nan=False))

@@ -3275,6 +3275,34 @@ pair. It gives no bound between sampled stiffness levels or at other
 neighbor phases. Next vary those phases locally to measure how far
 the 40% crossing persists.
 
+#### Neighbor phase sensitivity of the peak load
+
+Each neighbor varied independently by up to 1° around the selected
+(−0.5°, −15°) pair in 0.25° steps. We retained all 27 stiffness triples
+and sampled three center angles, 22.645°, 22.670° and 22.695°.
+The 40% criterion concerns the largest reaction on any one roller
+divided by the total applied force.
+
+| Phase grid | Matched settings | WEB alone above 40% | Both at or below 40% |
+| --- | ---: | ---: | ---: |
+| Inner ±0.5° grid | 2,025 | 2,025 | 0 |
+| Remaining grid | 4,536 | 4,512 | 24 |
+
+The largest source share was 39.465% and the smallest WEB share was
+39.738% across the entire grid. The smallest **paired** increase was
+0.609 percentage points at shifts (0°, −15.25°), center 22.695° and
+relative stiffness (0.99, 1.21, 0.99). The center roller carried
+39.465% in the source model. The left roller carried 40.146% in the
+decoded model. A larger peak therefore persisted even where the
+illustrative sizing decision remained unchanged.
+
+Run `python -m scripts.check_peak_stiffness --local` to reproduce the
+[81 phase pairs](workcell-web-400-local-peak-13.json). Each row gives
+the least increase at that phase pair and the paired force vectors.
+The grid is centered on a previously selected extreme. Its counts
+cannot estimate prevalence across the workcell. A separate phase
+region would test whether the direction of the effect transfers.
+
 #### Which roller profiles reproduce the high central load?
 
 We evaluated all eight combinations of source and WEB roller profiles

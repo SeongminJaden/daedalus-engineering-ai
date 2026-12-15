@@ -1065,3 +1065,30 @@ def test_axial_plate_thickness_limits_match_all_eight_corner_replays():
     for invalid in ([0,.01],[.00991,.01],[.0098,.00989],[.01,.0098],[.0098,float("inf")]):
         with pytest.raises(ValueError):
             _pocket_axial(block,dict(inputs,plate_thickness_limits_m=invalid))
+
+
+def test_blind_bolt_governing_stack_corners_distinct_bottom_and_engagement():
+    from projects.manipulator.drive_mount_gravity import _pocket_axial
+    block=dict(dimensions_m=[.0099,.05,.05],washers_x=dict(thickness_m=.0008))
+    axial=dict(pocket_depth_limits_m=[.00048,.00055],washer_thickness_limits_m=[.00076,.00084],
+               plate_thickness_limits_m=[.0098,.0100])
+    bolt=dict(underhead_length_limits_m=[.0159,.0161],usable_thread_start_m=.0005,usable_thread_end_m=.0058,
+              blind_hole_depth_m=.0065,min_engagement_m=.00464,min_bottom_clearance_m=.00041,tip_thread_runout_m=.0004)
+    def run(**changes): return _pocket_axial(block,dict(axial,bolt=dict(bolt,**changes)))
+    hit=run()
+    assert hit["passes"] and hit["bolt"]["engagement_margin_m"]==hit["bolt"]["bottom_clearance_margin_m"]==0
+    assert hit["bolt"]["min_tip_reach_m"]==.00554 and hit["bolt"]["max_tip_reach_m"]==.00609
+    assert hit["bolt"]["maximum_engagement_m"]==.00519
+    bottom=run(blind_hole_depth_m=.006)
+    assert bottom["stack_geometry_passes"] and not bottom["passes"] and bottom["bolt"]["engagement_passes"]
+    assert bottom["bolt"]["minimum_bottom_clearance_m"]==-.00009
+    short=run(underhead_length_limits_m=[.007,.008])
+    assert not short["passes"] and short["bolt"]["maximum_engagement_m"]==0 and short["bolt"]["bottom_clearance_passes"]
+    capped=run(usable_thread_end_m=.004,tip_thread_runout_m=0,min_engagement_m=.0035)
+    assert capped["bolt"]["minimum_engagement_m"]==capped["bolt"]["maximum_engagement_m"]==.0035
+    invalid=_pocket_axial(block,dict(axial,pocket_depth_limits_m=[.010,.012],bolt=bolt))
+    assert not invalid["bolt"]["assessed"] and not invalid["passes"]
+    for patch in (dict(underhead_length_limits_m=[.016,.015]),dict(tip_thread_runout_m=.016),
+                  dict(usable_thread_end_m=.0066),dict(usable_thread_start_m=.0058),dict(min_bottom_clearance_m=-.001)):
+        with pytest.raises(ValueError):
+            run(**patch)

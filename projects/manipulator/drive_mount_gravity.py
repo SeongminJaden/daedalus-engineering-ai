@@ -534,10 +534,43 @@ def _head_envelope(block,holes,spec,errors,shank,plate):
                 **_circular_face_envelope(block,holes,head,radial_float,errors,"head"))
 
 
+def _blind_bolt(spec,stack_min,stack_max,seat_exists):
+    required = {"underhead_length_limits_m","usable_thread_start_m","usable_thread_end_m",
+                "blind_hole_depth_m","min_engagement_m","min_bottom_clearance_m"}
+    if not isinstance(spec,dict) or not required<=spec.keys() or spec.keys()-required-{"tip_thread_runout_m"}:
+        raise ValueError("Blind bolt requires length limits, usable thread interval, blind depth and both minimum margins")
+    def length(v):
+        if type(v) not in (int,float) or not math.isfinite(v) or v<0:
+            raise ValueError("Blind bolt dimensions must be finite nonnegative lengths")
+        return Fraction(str(v))
+    limits = spec["underhead_length_limits_m"]
+    if not isinstance(limits,(list,tuple)) or len(limits)!=2:
+        raise ValueError("Bolt underhead length requires two limits")
+    low,high = map(length,limits)
+    start,end,depth = [length(spec[k]) for k in ("usable_thread_start_m","usable_thread_end_m","blind_hole_depth_m")]
+    runout = length(spec.get("tip_thread_runout_m",0))
+    min_engagement,min_clearance = [length(spec[k]) for k in ("min_engagement_m","min_bottom_clearance_m")]
+    if not 0<low<=high or runout>low or not start<end<=depth:
+        raise ValueError("Bolt lengths must be ordered and positive; usable thread and runout must fit their parts")
+    if not seat_exists:
+        return dict(inputs=spec,assessed=False,passes=False)
+    short,deep = low-stack_max,high-stack_min
+    def engagement(reach):
+        return max(0,min(end,reach-runout)-start)
+    engaged = engagement(short)
+    clearance = depth-deep
+    return dict(inputs=spec,assessed=True,min_tip_reach_m=float(short),max_tip_reach_m=float(deep),
+                minimum_engagement_m=float(engaged),maximum_engagement_m=float(engagement(deep)),
+                minimum_bottom_clearance_m=float(clearance),maximum_bottom_clearance_m=float(depth-short),
+                engagement_margin_m=float(engaged-min_engagement),bottom_clearance_margin_m=float(clearance-min_clearance),
+                engagement_passes=engaged>=min_engagement,bottom_clearance_passes=clearance>=min_clearance,
+                passes=engaged>=min_engagement and clearance>=min_clearance)
+
+
 def _pocket_axial(block, spec):
     required = {"pocket_depth_limits_m","washer_thickness_limits_m"}
     requirements = {"min_remaining_floor_m","min_washer_projection_m"}
-    optional = requirements|{"plate_thickness_limits_m"}
+    optional = requirements|{"plate_thickness_limits_m","bolt"}
     if not isinstance(spec,dict) or not required<=spec.keys() or spec.keys()-required-optional:
         raise ValueError("Axial pocket check requires pocket depth and washer thickness limits")
     def numeric(v):
@@ -564,7 +597,7 @@ def _pocket_axial(block, spec):
     projection = tl-dh
     floor_margin = floor-Fraction(str(spec["min_remaining_floor_m"])) if "min_remaining_floor_m" in spec else None
     projection_margin = projection-Fraction(str(spec["min_washer_projection_m"])) if "min_washer_projection_m" in spec else None
-    return dict(inputs=spec,plate_thickness_m=float(plate),plate_thickness_limits_m=[float(pl),float(ph)],
+    result = dict(inputs=spec,plate_thickness_m=float(plate),plate_thickness_limits_m=[float(pl),float(ph)],
                 minimum_remaining_floor_m=float(floor),maximum_remaining_floor_m=float(thickest_floor),
                 rear_datum_to_washer_top_min_m=float(floor+tl),rear_datum_to_washer_top_max_m=float(thickest_floor+th),
                 minimum_washer_projection_m=float(projection),
@@ -572,6 +605,11 @@ def _pocket_axial(block, spec):
                 floor_present_at_all_limits=floor>0,floor_margin_m=float(floor_margin) if floor_margin is not None else None,
                 projection_margin_m=float(projection_margin) if projection_margin is not None else None,
                 passes=dl>0 and floor>0 and all(v>=0 for v in (floor_margin,projection_margin) if v is not None))
+    if "bolt" in spec:
+        result["stack_geometry_passes"] = result["passes"]
+        result["bolt"] = _blind_bolt(spec["bolt"],floor+tl,thickest_floor+th,dl>0 and floor>0)
+        result["passes"] = result["passes"] and result["bolt"]["passes"]
+    return result
 
 
 def _washer_seating_envelope(block,holes,spec,errors,shank,plate,head_spec):

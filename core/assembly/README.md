@@ -8648,3 +8648,39 @@ toward the mounting face. Each limit combines the corresponding floor and
 washer thickness at the same corner of the tolerance box. The result applies
 to flat, parallel faces with independent dimensional limits on either mounting
 side. Omitting the plate limits uses nominal thickness for both endpoints.
+
+#### Bolt engagement and blind-hole bottom clearance
+
+A fully threaded bolt seated on the washer can be screened from the same
+stack dimensions. The washer supports the underside of the bolt head. The
+entrance to the tapped member is flush with the rear plate face. Add this
+`bolt` object inside `pocket.axial` and read the separate `axial.bolt` result.
+
+```json
+{
+  "underhead_length_limits_m": [0.0159, 0.0161],
+  "usable_thread_start_m": 0.0005,
+  "usable_thread_end_m": 0.0058,
+  "blind_hole_depth_m": 0.0065,
+  "tip_thread_runout_m": 0.0004,
+  "min_engagement_m": 0.0045,
+  "min_bottom_clearance_m": 0.0004
+}
+```
+
+With a 10.01–10.36 mm rear-datum stack, the tip reaches **5.54–6.09 mm**
+past the tapped-member entrance. Excluding the first 0.50 mm of the female
+thread and the last 0.40 mm at the bolt tip leaves **4.64–5.19 mm** of usable
+axial thread overlap. The shortest bolt and tallest stack govern the minimum
+overlap. The longest bolt and shortest stack leave **0.41 mm** to the blind
+bottom, only **0.01 mm** above the requirement. Reducing effective bottom
+depth to 6.00 mm yields **0.09 mm of tip interference** at the intended
+seated position. The stack and bolt verdicts are reported independently.
+
+Use effective depths for the chosen bolt tip, drill bottom and thread finish.
+The optional tip runout defaults to zero. This geometric calculation assumes
+compatible, coaxial threads extending from under the head to the specified
+tip runout, a head seated flat on the washer, and no gap between members. It
+does not evaluate pitch compatibility, a partially threaded shoulder, preload,
+thread stripping or vibration resistance. Bolt measurements describe the
+intended seated pose even when bottoming would prevent seating.
