@@ -14091,3 +14091,17 @@ tail leave little clearance margin. Next, bound sensitivity to relative
 axis timing errors. WEB guide checked. Sign-in still blocks a refresh
 of the last confirmed 13 pending reports and 43 credits. No upload
 or new report.
+
+### Diameter tolerances and relative axis timing
+
+2026-12-16 KST. The shaft collision exporter can now enclose a
+19.212 mm OD and 14.400 mm bore with a 5 µm diametral approximation
+budget. It uses 140 boxes while retaining nominal visual and inertial
+properties. This covers diameter tolerances only.
+
+The [job 400 phase study](pai-2-compression.md#vertical-phase-error)
+found a negative sampled gap with 40 ms vertical advance. Adding 5 ms
+to both lead and tail covers a constant ±5 ms shift in this model.
+Next, combine timing uncertainty with vertical tracking error. WEB
+guide reviewed. Sign-in still prevents refreshing the last confirmed
+13 pending reports and 43 credits. No upload or report.

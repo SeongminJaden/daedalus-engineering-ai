@@ -165,3 +165,26 @@ def test_requested_collision_accuracy_and_minimum_count(tmp_path):
     for invalid in (0,-1,float("nan"),float("inf"),1e-12,True):
         with pytest.raises(ValueError):
             drawing.collision_sector_count(blank,invalid)
+
+
+def test_manufacturing_collision_envelope_has_nominal_visual_and_inertia(tmp_path):
+    data = Path(__file__).resolve().parents[1]/"docs/physical_ai"
+    target = tmp_path/"material.urdf"
+    # At 4.833 µm the nominal OD admits 140 boxes but the manufactured OD needs 144.
+    drawing.export_collision_urdf(data,target,max_error_um=4.833,manufacturing_envelope=True)
+    link = ET.parse(target).getroot().find("link")
+    nominal = ET.parse(data/"transfer-shaft-collision.urdf").getroot().find("link")
+    assert ET.tostring(link.find("inertial")) == ET.tostring(nominal.find("inertial"))
+    assert (tmp_path/link.find("visual/geometry/mesh").get("filename")).read_bytes() == (data/"transfer-shaft-visual.obj").read_bytes()
+    boxes = link.findall("collision")
+    assert len(boxes) == 144
+    outer,bore = .019212/2,.0144/2
+    h = math.pi/len(boxes)
+    for box in boxes:
+        _,cy,cz = map(float,box.find("origin").get("xyz").split())
+        _,dy,dz = map(float,box.find("geometry/box").get("size").split())
+        center = math.hypot(cy,cz)
+        assert center-dy/2 <= bore*math.cos(h)
+        assert center+dy/2 >= outer and dz/2 >= outer*math.sin(h)
+        assert (math.hypot(center+dy/2,dz/2)-outer)*2e6 <= 4.833
+        assert (bore-(center-dy/2))*2e6 <= 4.833

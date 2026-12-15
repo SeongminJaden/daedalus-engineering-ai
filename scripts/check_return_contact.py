@@ -141,7 +141,42 @@ def overlap_cost(gaps,length,endpoints,speed,acceleration,z_speed,z_acceleration
                 planar_ms=1000*planar,total_ms=1000*planar+sum(delays),lower_gap_um=lower)
 
 
-def study(root,data,*,lift=False,timing=False,overlap=False):
+def phase_study(gaps,stationary,length,endpoints,plan,limits):
+    """Bound a constant vertical phase shift. Positive means vertical motion starts late."""
+    distances = np.linspace(0,length,len(stationary))
+    t = np.array([reach_time(x,length,limits["speed"],limits["acceleration"]) for x in distances])
+    peak = plan["peak_um"]
+    vertical = limits["z_speed"],limits["z_acceleration"]
+
+    def evaluate(shift,pad):
+        up = t+(plan["lead_ms"]+pad-shift)/1000
+        down = t[-1]-t+(plan["tail_ms"]+pad+shift)/1000
+        heights = [np.array([base+1000*position(x,(peak-base)/1000,*vertical) for x in times])
+                   for base,times in zip(endpoints,(up,down))]
+        # The minimum of rising and falling ramps has no interior minimum.
+        lift = np.minimum(*heights)
+        samples = stationary+lift
+        i = int(np.argmin(samples))
+        return dict(shift_ms=shift,lower_um=float(min(gaps+np.minimum(lift[:-1],lift[1:]))),
+                    sampled_um=float(samples[i]),sample_mm=float(distances[i]))
+
+    cases = []
+    for error in (0,1,2,5,10,20,40):
+        extremes = sorted({-error,error})
+        raw = [evaluate(x,0) for x in extremes]
+        # At any position one of the two extreme shifts gives the lowest lift.
+        pad = 0
+        while min(evaluate(x,pad)["lower_um"] for x in extremes)<100-1e-8:
+            pad += 1
+            if pad>error:
+                raise ValueError("Symmetric padding failed to recover the nominal bound")
+        cases.append(dict(error_ms=error,unprotected=raw,pad_each_ms=pad,
+                          protected_lower_um=min(evaluate(x,pad)["lower_um"] for x in extremes),
+                          scheduled_ms=plan["total_ms"]+2*pad))
+    return dict(check_intervals=len(gaps),nominal=plan,cases=cases)
+
+
+def study(root,data,*,lift=False,timing=False,overlap=False,phase=False):
     prior = json.loads((data/"workcell-web-400-dropout-clearance.json").read_text())
     raw = (data/"workcell-web-400-dropout-travel.json").read_bytes()
     route = json.loads(raw)
@@ -167,13 +202,17 @@ def study(root,data,*,lift=False,timing=False,overlap=False):
         keep = ((xz.min(axis=1)<=np.maximum(start,end)+4)&
                 (xz.max(axis=1)>=np.minimum(start,end)-4)).all(axis=1)
         local = triangles[keep]
-        if overlap:
+        if overlap or phase:
             ends = [250-1000*swept_peak(local,p,p) for p in (start,end)]
             endpoints = np.maximum(0,np.ceil(100-np.array(ends)))
-            points = np.linspace(start,end,257)
+            points = np.linspace(start,end,1025 if phase else 257)
             gaps = np.array([250-1000*swept_peak(local,a,b) for a,b in zip(points,points[1:])])
             costs = [overlap_cost(gaps.reshape(n,-1).min(axis=1),length,endpoints,**limits)
                      for n in (16,64,256)]
+            if phase:
+                stationary = np.array([250-1000*swept_peak(local,p,p) for p in points])
+                results[filename] = phase_study(gaps,stationary,length,endpoints,costs[-1],limits)
+                continue
             results[filename] = dict(endpoint_lift_um=endpoints.tolist(),
                                      limits_mm_s_and_mm_s2=limits,costs=costs)
             continue
@@ -200,9 +239,10 @@ def study(root,data,*,lift=False,timing=False,overlap=False):
 if __name__=="__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--phase",action="store_true",help="Bound vertical timing errors on the return")
     mode.add_argument("--overlap",action="store_true",help="Overlap vertical and planar travel")
     mode.add_argument("--timing",action="store_true",help="Include endpoint transitions and slope changes")
     mode.add_argument("--lift",action="store_true",help="Compare fixed and local lift for a 100 µm reserve")
     args = parser.parse_args()
-    print(json.dumps(study(Path("artifacts/beta/complex-workcell-001"),Path("docs/physical_ai"),lift=args.lift,timing=args.timing,overlap=args.overlap),
+    print(json.dumps(study(Path("artifacts/beta/complex-workcell-001"),Path("docs/physical_ai"),lift=args.lift,timing=args.timing,overlap=args.overlap,phase=args.phase),
                      indent=2,allow_nan=False))

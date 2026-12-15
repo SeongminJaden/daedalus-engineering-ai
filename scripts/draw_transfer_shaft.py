@@ -1,6 +1,6 @@
 """Export the selected transfer shaft as a drawing, STEP solid or URDF inertial link."""
 import argparse
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 import math
 from pathlib import Path
 
@@ -117,7 +117,7 @@ def collision_sector_count(blank, max_error_um):
     raise ValueError(f"Requested accuracy exceeds the {_MAX_COLLISION_SECTORS}-box export limit")
 
 
-def _shaft_urdf(blank, mesh_filename=None, collision=False, sectors=72):
+def _shaft_urdf(blank, mesh_filename=None, collision_blank=None, sectors=72):
     from xml.etree import ElementTree as ET
 
     length = blank.length_mm/1000
@@ -138,7 +138,10 @@ def _shaft_urdf(blank, mesh_filename=None, collision=False, sectors=72):
         visual = ET.SubElement(link,"visual")
         geometry = ET.SubElement(visual,"geometry")
         ET.SubElement(geometry,"mesh",filename=mesh_filename)
-    if collision:
+    if collision_blank is not None:
+        outer,inner = collision_blank.od_mm/2000,collision_blank.bore_mm/2000
+        if collision_blank != blank:
+            link.append(ET.Comment(f" Collision envelope: OD {collision_blank.od_mm:.3f} mm, bore {collision_blank.bore_mm:.3f} mm. Visual and inertia are nominal. "))
         half = math.pi/sectors
         # A wedge has radial projection [inner*cos(half), outer] and tangential
         # projection within ±outer*sin(half). Pad for floating-point transforms.
@@ -189,11 +192,15 @@ def _visual_obj(blank):
     return "\n".join(lines)+"\n"
 
 
-def export_collision_urdf(data, destination, *, max_error_um=None):
+def export_collision_urdf(data, destination, *, max_error_um=None, manufacturing_envelope=False):
     if destination.suffix.lower()!=".urdf":
         raise ValueError("Use a .urdf destination for the collision link")
     blank = selected_shaft(data)
-    sectors = 72 if max_error_um is None else collision_sector_count(blank,max_error_um)
+    envelope = (replace(blank,od_mm=blank.od_mm+blank.od_tolerance_mm,bore_mm=blank.bore_mm-blank.bore_tolerance_mm)
+                if manufacturing_envelope else blank)
+    if envelope.bore_mm<=0:
+        raise ValueError("Minimum manufactured bore must be positive")
+    sectors = 72 if max_error_um is None else collision_sector_count(envelope,max_error_um)
     mesh = destination.with_name("transfer-shaft-visual.obj")
     content = _visual_obj(blank)
     if mesh.exists():
@@ -201,7 +208,7 @@ def export_collision_urdf(data, destination, *, max_error_um=None):
             raise ValueError("Existing visual OBJ differs from the selected shaft")
     else:
         mesh.write_text(content,encoding="ascii")
-    destination.write_text(_shaft_urdf(blank,mesh.name,collision=True,sectors=sectors),encoding="utf-8")
+    destination.write_text(_shaft_urdf(blank,mesh.name,collision_blank=envelope,sectors=sectors),encoding="utf-8")
 
 
 def audit_step(path, blank):
@@ -263,11 +270,15 @@ if __name__ == "__main__":
     mode.add_argument("--visual-urdf",type=Path,help="Export a visual URDF and adjacent bore-preserving OBJ in metres")
     mode.add_argument("--collision-urdf",type=Path,help="Export an annular box-compound collision link and reference the visual OBJ")
     parser.add_argument("--max-diametral-error-um",type=float,help="Maximum OD growth and bore loss in µm for collision boxes")
+    parser.add_argument("--manufacturing-envelope",action="store_true",help="Use maximum OD and minimum bore for collision only")
     args = parser.parse_args()
+    if args.manufacturing_envelope and args.collision_urdf is None:
+        parser.error("--manufacturing-envelope requires --collision-urdf")
     if args.max_diametral_error_um is not None and args.collision_urdf is None:
         parser.error("--max-diametral-error-um requires --collision-urdf")
     if args.collision_urdf:
-        export_collision_urdf(root/"docs/physical_ai",args.collision_urdf,max_error_um=args.max_diametral_error_um)
+        export_collision_urdf(root/"docs/physical_ai",args.collision_urdf,max_error_um=args.max_diametral_error_um,
+                              manufacturing_envelope=args.manufacturing_envelope)
     elif args.visual_urdf:
         export_visual_urdf(root/"docs/physical_ai",args.visual_urdf)
     elif args.urdf:

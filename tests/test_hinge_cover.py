@@ -1543,3 +1543,30 @@ def test_overlapping_return_matches_endpoint_and_motion_limits():
             last = row["total_ms"]
     fine = report["results"]["decoded.glb"]["costs"][-1]
     assert (fine["lead_ms"],fine["tail_ms"],fine["peak_um"])==(4,23,272)
+
+
+def test_constant_phase_shift_bounds_and_padding():
+    import json
+    from scripts.check_return_contact import phase_study
+
+    data = REFERENCE.parent
+    report = json.loads((data/"workcell-web-400-return-phase.json").read_text())
+    prior = json.loads((data/"workcell-web-400-return-overlap.json").read_text())
+    for key in ("sha256","route_sha256","length_mm","target"):
+        assert report[key]==prior[key]
+    for name,mesh in report["results"].items():
+        assert mesh["nominal"]==prior["results"][name]["costs"][-1]
+        for case in mesh["cases"]:
+            assert case["protected_lower_um"]>=100
+            assert case["pad_each_ms"]==(case["error_ms"] if name=="decoded.glb" else 0)
+            for sample in case["unprotected"]:
+                assert sample["lower_um"]<=sample["sampled_um"]+1e-8
+    cases = report["results"]["decoded.glb"]["cases"]
+    early,late = cases[1]["unprotected"]
+    assert early["shift_ms"]==-1 and 99.99<early["sampled_um"]<100<late["lower_um"]
+    assert cases[-1]["unprotected"][0]["sampled_um"]<0
+    # An empty path with no vertical motion cannot be sensitive to phase.
+    flat = phase_study(np.array([200.,200.]),np.full(3,200.),10,[0.,0.],
+                       dict(peak_um=0,lead_ms=0,tail_ms=0,total_ms=200),
+                       dict(speed=100,acceleration=1000,z_speed=10,z_acceleration=100))
+    assert all(c["protected_lower_um"]==200 and c["scheduled_ms"]==200 for c in flat["cases"])

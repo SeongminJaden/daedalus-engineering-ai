@@ -4883,6 +4883,33 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Vertical phase error
+
+Shift the entire vertical profile relative to horizontal motion on
+the decoded bushing-2-8 return. A 1 ms advance leaves a sampled gap of
+99.9934 µm at 19.584 mm. This small deficit relative to the nominal
+100 µm target lies below practical measurement precision for this
+study. At a 40 ms advance, the mesh overlaps the underside by 18.207 µm
+at 20.815 mm. Delaying the vertical move by 40 ms instead leaves a
+sampled 86.686 µm. The source requires no lift and is insensitive to
+this shift.
+
+To cover a constant offset of either sign up to 5 ms, extend both
+the lead and tail by 5 ms. The command window grows from 348.105
+to 358.105 ms. The lower gap bound recovers to 100.122 µm. This
+window describes the schedule and excludes additional completion
+latency from a delayed controller.
+
+The [phase study](workcell-web-400-return-phase.json) reuses the
+256-interval plan and checks 1,024 intervals. For each interval,
+subtract the swept peak from the smaller endpoint height. The
+single rise and fall make this conservative in both position and
+phase, so only the two extreme offsets need checking. Separate
+stationary samples establish specific interference witnesses.
+The calculation assumes a constant time shift and nominal geometry.
+It excludes time-varying lag, tilt and positioning errors.
+Run `python -m scripts.check_return_contact --phase` to reproduce it.
+
 ### Overlapping lift and return
 
 At bushing-2-8 the decoded return can start 4 ms after lift begins
