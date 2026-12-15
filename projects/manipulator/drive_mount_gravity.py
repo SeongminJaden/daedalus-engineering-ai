@@ -1562,6 +1562,7 @@ def _timed_grid_selection(grid,drive,approach,worst_case):
                maximum_index=None,recommended_index=None,recommended_command_n=None,recommended_command_decimal_n=None,
                minimum_ready_time_s=None,specified_command_passes=None if grid["status"]=="unassessed" else False)
     out["additional_controller_delay"] = dict(chosen=None,weakest=None)
+    out["minimum_nominal_ramp_rate"] = dict(mechanically_preferred=None,weakest_mechanical=None)
     if grid["status"]!="feasible":
         return out
     if not approach["passes"]:
@@ -1575,12 +1576,35 @@ def _timed_grid_selection(grid,drive,approach,worst_case):
     available -= delay
     travel = Fraction(spec["gap_reduction_m"])*Fraction(math.tau)*Fraction(drive["motor_to_screw_ratio"])/(2*Fraction(drive["lead_per_jaw_m_per_rev"]))
     accel,speed = Fraction(spec["motor_max_acceleration_rad_s2"]),Fraction(spec["motor_max_speed_rad_s"])
-    def reaches(index,extra_delay=0):
-        if not rate and index:
+    def reaches(index,extra_delay=0,effective_rate=rate):
+        if not effective_rate and index:
             return False
-        remaining = available-extra_delay-(index*step/rate if rate else 0)
+        remaining = available-extra_delay-(index*step/effective_rate if effective_rate else 0)
         return _approach_fits(remaining,approach["profile"],travel,speed,accel)
     first,last = grid["minimum_index"],grid["maximum_index"]
+    retention = 1-Fraction(buildup.get("ramp_rate_shortfall_fraction",0)) if worst_case else 1
+    def minimum_rate(candidate):
+        item = dict(index=candidate,command_n=float(candidate*step),status="no_finite_rate",
+                    minimum_nominal_ramp_n_s=None,current_rate_passes=reaches(candidate))
+        # Find the first finite binary64 nominal rate satisfying the exact motion-time predicate.
+        left,right = 0,0x7fefffffffffffff
+        def fits_bits(bits):
+            value = struct.unpack(">d",struct.pack(">Q",bits))[0]
+            return reaches(candidate,effective_rate=Fraction(value)*retention)
+        if not fits_bits(right):
+            return item
+        while left<right:
+            middle = (left+right)//2
+            if fits_bits(middle):
+                right = middle
+            else:
+                left = middle+1
+        item.update(status="feasible",minimum_nominal_ramp_n_s=struct.unpack(">d",struct.pack(">Q",left))[0])
+        return item
+    preferred = grid["recommended_index"]
+    target = minimum_rate(preferred)
+    out["minimum_nominal_ramp_rate"] = dict(mechanically_preferred=target,
+            weakest_mechanical=target if preferred==first else minimum_rate(first))
     if not reaches(first):
         out["status"] = "no_ready_command"
         return out

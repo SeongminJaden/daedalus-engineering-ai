@@ -2302,3 +2302,27 @@ def test_additional_controller_delay_at_chosen_and_weakest_grid_commands():
     assert selection()["chosen"]["maximum_additional_delay_s"]==0.
     spec["time_budget_s"]=0.
     assert selection()==dict(chosen=None,weakest=None)
+
+
+def test_inverse_ramp_rate_with_slow_current_rate_and_robust_boundary_replay():
+    from projects.manipulator.drive_mount_gravity import _ready_command_selection,_screw_free_approach,_preload_command_range,_preload_command_grid
+    grid = _preload_command_grid(_preload_command_range(2,10,0,6),2,6)
+    buildup = dict(mean_preload_ramp_n_s=1,settling_allowance_s=.25,controller_delay_s=.25,
+                   ramp_rate_shortfall_fraction=.25,ready_deadline_s=2.)
+    drive = dict(lead_per_jaw_m_per_rev=math.pi,motor_to_screw_ratio=1.,free_approach=dict(gap_reduction_m=1,
+               time_budget_s=1.,motor_max_speed_rad_s=2.,motor_max_acceleration_rad_s2=4.,force_buildup=buildup))
+    def run():
+        return _ready_command_selection(grid,drive,_screw_free_approach(drive,6))
+    selection = run()
+    assert selection["status"]=="no_ready_command"
+    limits = selection["minimum_nominal_ramp_rate"]
+    assert limits["mechanically_preferred"]["minimum_nominal_ramp_n_s"]==16.
+    for row in limits.values():
+        assert not row["current_rate_passes"]
+        rate = row["minimum_nominal_ramp_n_s"]
+        buildup["mean_preload_ramp_n_s"]=rate
+        assert _screw_free_approach(drive,row["command_n"])["force_buildup"]["worst_case"]["passes"]
+        buildup["mean_preload_ramp_n_s"]=math.nextafter(rate,0.)
+        assert not _screw_free_approach(drive,row["command_n"])["force_buildup"]["worst_case"]["passes"]
+    buildup["ramp_rate_shortfall_fraction"]=1.
+    assert run()["minimum_nominal_ramp_rate"]["weakest_mechanical"]["status"]=="no_finite_rate"

@@ -13189,3 +13189,27 @@ WEB job 400 [roll uncertainty](pai-2-compression.md#refitting-inspection-plans-f
 used the archived meshes. The public WEB guide was checked. Reports
 required sign-in. The last verified 13 pending reports and 43 credits
 could not be refreshed. No upload or new report. Recheck after login.
+
+### Minimum nominal force ramp
+
+For the 20.61 kg transfer, the selector now calculates the nominal
+ramp required to reach each mechanical target by 1.354 s, even when
+the installed rate fails. The table rounds requirements upward to
+whole N/s per jaw. Delay and shortfall are illustrative bounds.
+
+| Delay | Shortfall | Preferred 300 N | Lowest feasible 285 N |
+| ---: | ---: | ---: | ---: |
+| 0 ms | 0% | 1000 N/s | 950 N/s |
+| 2 ms | 1% | 1017 N/s | 966 N/s |
+| 5 ms | 3% | 1049 N/s | 996 N/s |
+| 5 ms | 4% | 1060 N/s | 1007 N/s |
+
+At 5 ms and 4% shortfall the assumed 1000 N/s fails both settings.
+Check the actual force response and settling under load before hardware
+use. Run `python -m scripts.check_transfer_holding --uncertainty` for
+[the inverse rate and delay bounds](offset-grip-transfer-uncertainty.json).
+
+WEB job 400 [field sizing](pai-2-compression.md#sizing-the-field-for-discrepancy-detection)
+used the archived source and export. The public guide was checked.
+Sign-in remains pending. The last verified 13 pending reports and
+43 credits could not be refreshed. No upload or new report.

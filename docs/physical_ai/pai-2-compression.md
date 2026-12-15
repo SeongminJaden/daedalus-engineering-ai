@@ -4883,6 +4883,33 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Sizing the field for discrepancy detection
+
+We enlarged the 4.5 mm square in whole micrometers while
+retaining the shifted center from the roll study. The target was a
+guaranteed discrepancy on the original 13 bushings after two lost
+readings. We kept the four-site visits and refitted the mixed schedules.
+
+| Sampled rolls | Minimum side | Readings per part with 0°, 90°, 180°, 270° blocked respectively |
+| --- | ---: | --- |
+| 43°, 44°, 45°, 46°, 47° | 4.516 mm | 60, 24, 36, 48 |
+| Add 40° and 50° | 4.574 mm | 60, 24, 36, 48 |
+
+Three repeats suffice if one accessible pass guarantees at least
+one reliable outlier. When every four-site alternative has zero
+minimum, we find the smallest window containing any reliable spot
+at each registration and roll. We take the worst such width for
+each accessible angle and choose the best angle for that part.
+The largest part requirement determines the common width.
+
+With 0° blocked, bushing-1-6 sets both limits at the 180° pass.
+Reducing either side by 1 µm leaves zero guaranteed outliers on
+every accessible pass for that ID. The 2.5 µm integration grid
+reproduced both thresholds and all schedules from the 5 µm grid.
+This offline result covers only the listed angles and sampled shifts.
+Run `python -m scripts.check_bushing_transfer --resize` for the
+[limiting parts and schedules](workcell-web-400-resize.json).
+
 ### Refitting inspection plans for roll uncertainty
 
 We chose one schedule per blocked direction for all 36 bushings.

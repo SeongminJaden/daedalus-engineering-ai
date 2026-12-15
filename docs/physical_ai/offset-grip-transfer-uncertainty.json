@@ -62,6 +62,22 @@
           "maximum_additional_delay_s": 0.015017763138449741
         }
       },
+      "minimum_nominal_ramp_rate": {
+        "mechanically_preferred": {
+          "index": 20,
+          "command_n": 300.0,
+          "status": "feasible",
+          "minimum_nominal_ramp_n_s": 999.9407930441721,
+          "current_rate_passes": true
+        },
+        "weakest_mechanical": {
+          "index": 19,
+          "command_n": 285.0,
+          "status": "feasible",
+          "minimum_nominal_ramp_n_s": 949.9437533919635,
+          "current_rate_passes": true
+        }
+      },
       "nominal_ready_time_at_recommended_command_s": 1.3539822368615504,
       "nominal_selection": {
         "status": "feasible",
@@ -83,6 +99,22 @@
             "index": 19,
             "command_n": 285.0,
             "maximum_additional_delay_s": 0.015017763138449741
+          }
+        },
+        "minimum_nominal_ramp_rate": {
+          "mechanically_preferred": {
+            "index": 20,
+            "command_n": 300.0,
+            "status": "feasible",
+            "minimum_nominal_ramp_n_s": 999.9407930441721,
+            "current_rate_passes": true
+          },
+          "weakest_mechanical": {
+            "index": 19,
+            "command_n": 285.0,
+            "status": "feasible",
+            "minimum_nominal_ramp_n_s": 949.9437533919635,
+            "current_rate_passes": true
           }
         }
       }
@@ -151,6 +183,22 @@
           "maximum_additional_delay_s": 0.010138975259661861
         }
       },
+      "minimum_nominal_ramp_rate": {
+        "mechanically_preferred": {
+          "index": 20,
+          "command_n": 300.0,
+          "status": "feasible",
+          "minimum_nominal_ramp_n_s": 1016.8196010837268,
+          "current_rate_passes": false
+        },
+        "weakest_mechanical": {
+          "index": 19,
+          "command_n": 285.0,
+          "status": "feasible",
+          "minimum_nominal_ramp_n_s": 965.9786210295405,
+          "current_rate_passes": true
+        }
+      },
       "nominal_ready_time_at_recommended_command_s": 1.3389822368615505,
       "nominal_selection": {
         "status": "feasible",
@@ -172,6 +220,22 @@
             "index": 19,
             "command_n": 285.0,
             "maximum_additional_delay_s": 0.015017763138449741
+          }
+        },
+        "minimum_nominal_ramp_rate": {
+          "mechanically_preferred": {
+            "index": 20,
+            "command_n": 300.0,
+            "status": "feasible",
+            "minimum_nominal_ramp_n_s": 999.9407930441721,
+            "current_rate_passes": true
+          },
+          "weakest_mechanical": {
+            "index": 19,
+            "command_n": 285.0,
+            "status": "feasible",
+            "minimum_nominal_ramp_n_s": 949.9437533919635,
+            "current_rate_passes": true
           }
         }
       }
@@ -240,6 +304,22 @@
           "maximum_additional_delay_s": 0.0012033301487590201
         }
       },
+      "minimum_nominal_ramp_rate": {
+        "mechanically_preferred": {
+          "index": 20,
+          "command_n": 300.0,
+          "status": "feasible",
+          "minimum_nominal_ramp_n_s": 1048.3380635298283,
+          "current_rate_passes": false
+        },
+        "weakest_mechanical": {
+          "index": 19,
+          "command_n": 285.0,
+          "status": "feasible",
+          "minimum_nominal_ramp_n_s": 995.9211603533367,
+          "current_rate_passes": true
+        }
+      },
       "nominal_ready_time_at_recommended_command_s": 1.3389822368615505,
       "nominal_selection": {
         "status": "feasible",
@@ -261,6 +341,22 @@
             "index": 19,
             "command_n": 285.0,
             "maximum_additional_delay_s": 0.015017763138449741
+          }
+        },
+        "minimum_nominal_ramp_rate": {
+          "mechanically_preferred": {
+            "index": 20,
+            "command_n": 300.0,
+            "status": "feasible",
+            "minimum_nominal_ramp_n_s": 999.9407930441721,
+            "current_rate_passes": true
+          },
+          "weakest_mechanical": {
+            "index": 19,
+            "command_n": 285.0,
+            "status": "feasible",
+            "minimum_nominal_ramp_n_s": 949.9437533919635,
+            "current_rate_passes": true
           }
         }
       }
@@ -321,6 +417,22 @@
         "chosen": null,
         "weakest": null
       },
+      "minimum_nominal_ramp_rate": {
+        "mechanically_preferred": {
+          "index": 20,
+          "command_n": 300.0,
+          "status": "feasible",
+          "minimum_nominal_ramp_n_s": 1059.2582516915973,
+          "current_rate_passes": false
+        },
+        "weakest_mechanical": {
+          "index": 19,
+          "command_n": 285.0,
+          "status": "feasible",
+          "minimum_nominal_ramp_n_s": 1006.2953391070174,
+          "current_rate_passes": false
+        }
+      },
       "nominal_selection": {
         "status": "feasible",
         "approach_budget_passes": true,
@@ -341,6 +453,22 @@
             "index": 19,
             "command_n": 285.0,
             "maximum_additional_delay_s": 0.015017763138449741
+          }
+        },
+        "minimum_nominal_ramp_rate": {
+          "mechanically_preferred": {
+            "index": 20,
+            "command_n": 300.0,
+            "status": "feasible",
+            "minimum_nominal_ramp_n_s": 999.9407930441721,
+            "current_rate_passes": true
+          },
+          "weakest_mechanical": {
+            "index": 19,
+            "command_n": 285.0,
+            "status": "feasible",
+            "minimum_nominal_ramp_n_s": 949.9437533919635,
+            "current_rate_passes": true
           }
         }
       }

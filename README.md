@@ -421,6 +421,8 @@ for alignment, straight length before bending and installation displacement.
 and compare joint reactions across mounting tolerances.
 [Compare tool and world force directions](docs/physical_ai/execution_log.md#force-direction-at-a-moving-clamp)
 at the same tool-fixed application point.
+[Size the controller force ramp](docs/physical_ai/execution_log.md#minimum-nominal-force-ramp)
+for the preferred and lowest feasible jaw commands.
 [Compare remaining delay allowances](docs/physical_ai/execution_log.md#remaining-delay-at-two-grip-settings)
 at the selected and lowest feasible jaw settings.
 [Allow for controller delay and force ramp variation](docs/physical_ai/execution_log.md#pickup-timing-under-controller-uncertainty)
@@ -900,6 +902,7 @@ Each row describes a task check on a synthetic source asset and its downloaded G
 | [AprilTag · 398](docs/physical_ai/fiducial-web-398.json) | All four readable reference views retained ID 17. Corner RMS displacement ranged from 1.50 to 2.29 pixels. Two additional views were readable only after optimization. |
 | [Mirrored gripper jaws · 409](docs/physical_ai/mirrored-jaws-web-409.json) | An instanced right jaw reflected across X retained its handed tip after optimization. The 44 mm stem and 30 mm tip gaps survived in a two-mesh return. Removing the reflection locally opened the tip to 37 mm. [Matched controls](docs/physical_ai/mirrored-jaws-001.json). The returned tips retained the same [120 mm² of opposed, inward-facing area](docs/physical_ai/mirrored-jaws-web-409-pads.json). A 32 mm gauge reached the 30 mm shoulder on both triangle meshes; using [one convex hull per jaw](docs/physical_ai/mirrored-jaws-web-409-entry.json) predicted contact 4.286 mm earlier. A [two-box-per-jaw MuJoCo fixture](docs/physical_ai/mirrored-jaws-web-409.xml) restored the 30 mm contact transition. A 29 mm gauge [cleared at ±0.4 mm lateral offset and contacted at ±0.6 mm](docs/physical_ai/execution_log.md#web-job-409--lateral-positioning-tolerance-during-jaw-entry) on both meshes. |
 | [Hinged fixture cover · 411](docs/physical_ai/pai-2-compression.md#web-job-411--hinge-replay) | The optimizer folded the cover into its named hinge. A 90° rotation about that node reproduced the reference tip within 0.000002 mm. The cover lost its independent node name. |
+| [Field sizing · 400](docs/physical_ai/pai-2-compression.md#sizing-the-field-for-discrepancy-detection) | A 4.516 mm square restored all 13 baseline IDs for each blocked direction at five sampled rolls from 43° to 47°. |
 | [Roll uncertainty · 400](docs/physical_ai/pai-2-compression.md#refitting-inspection-plans-for-roll-uncertainty) | At 44°, 45° and 46°, revised schedules preserve the 13 baseline IDs for each single blocked direction. |
 | [Clipped spots · 400](docs/physical_ai/pai-2-compression.md#clipped-spots-and-bushing-identity) | At 44° and 46° the same number of registrations retained all spots, yet the 180° blockage yielded different bushing guarantees. |
 | [Sensor alignment · 400](docs/physical_ai/pai-2-compression.md#roll-and-centering-tolerance) | In a 4.5 mm square, 5 µm of extra centering error per axis reduces the roll allowance from ±0.326° to ±0.134°. |

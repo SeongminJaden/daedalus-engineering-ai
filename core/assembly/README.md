@@ -9711,3 +9711,18 @@ is **0.431904 ms** rounded downward. Selecting the lowest feasible command,
 254 N, increases it to **2.452106 ms**. Both assume the bounded 990 N/s
 ramp. Each increment is rounded inward against the original deadline check.
 An empty grid or a missed approach budget leaves both witnesses empty.
+
+#### Size the ramp-rate requirement for a controller upgrade
+
+Read `ready_selection.minimum_nominal_ramp_rate` from the bounded-delay
+example above. It solves for the smallest nominal force ramp rate that
+meets the deadline after the specified shortfall and delay. The two target
+commands come from the mechanical grid before the current timing gate, so
+the rate can be sized even when the installed controller is too slow.
+
+At 2 ms delay and 1% shortfall, the mechanically preferred **266 N**
+requires at least **1,037.330 N/s** rounded upward. The weakest mechanically
+feasible command, **254 N**, requires **990.534 N/s** rounded upward.
+The 1,000 N/s controller therefore meets the requirement for 254 N.
+The calculation uses the remaining time after approach, settling and delay.
+A failed approach budget blocks selection independently of ramp rate.

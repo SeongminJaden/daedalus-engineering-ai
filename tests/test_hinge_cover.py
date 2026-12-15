@@ -591,3 +591,21 @@ def test_refit_keeps_one_schedule_across_sampled_roll_errors():
     assert [p["readings"] for p in saved["cases"][1]["plans"]]==[60,24,36,36]
     assert all(p["retained"]==13 for p in saved["cases"][1]["plans"])
     assert saved["cases"][2]["plans"][0]["lost"]==["bushing-1-6"]
+
+
+def test_resize_window_requires_one_surviving_spot_at_every_shift_and_roll():
+    import json
+    from scripts.check_bushing_transfer import resize_window
+
+    # Each shift has a different reliable spot, and the blocked direction cannot help.
+    row = dict(name="part",minimum_outliers=[3,0,0,0],bad=[np.eye(2,dtype=bool)]*4)
+    widths = [{45:np.full((2,2),side),43:np.array([[side,1],[1,side+.2]])}
+              for side in (1000,4550,4600,4700)]
+    result = resize_window(dict(rows=[row],sha256={},step_um=5),widths)
+    case = result["cases"][0]
+    assert case["minimum_side_um"]==4551
+    assert case["requirements"][0]["repeat_deg"]==90
+    assert case["plans"][0]["retained"]==1
+    saved = json.loads(REFERENCE.with_name("workcell-web-400-resize.json").read_text())
+    assert [r["minimum_side_um"] for r in saved["cases"]]==[4516,4574]
+    assert all(p["retained"]==13 for r in saved["cases"] for p in r["plans"])

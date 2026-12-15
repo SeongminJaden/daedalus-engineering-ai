@@ -110,7 +110,7 @@ def mirrored_offsets(offsets):
     return np.vstack((offsets,offsets*[1,-1]+[0,3970]))
 
 
-def window_masks(offsets):
+def window_masks(offsets, widths=False):
     """Full 80 µm spots inside a 4.5 mm field for each shift used by read_spots."""
     shifts = np.array([(x,z) for x in range(-50,51,5) for z in range(-50,51,5)])
     relative = mirrored_offsets(offsets)-[-1000,1985]
@@ -121,17 +121,18 @@ def window_masks(offsets):
         for angle in (40,43,44,45,46,47,50):
             c,s = np.cos(np.deg2rad(angle)),np.sin(np.deg2rad(angle))
             projected = centers @ np.array([[c,-s],[s,c]])
-            turn[angle] = np.abs(projected).max(axis=2)+40*(c+s)<=2250
+            side = 2*(np.abs(projected).max(axis=2)+40*(c+s))
+            turn[angle] = side if widths else side<=4500
         masks.append(turn)
         relative = relative[:,::-1]*[-1,1]
     return masks
 
 
-def refit_window(result):
+def refit_window(result,radii=(0,1,2,5)):
     from scripts.check_three_visits import recovery
 
     cases = []
-    for radius in (0,1,2,5):
+    for radius in radii:
         angles = sorted(a for a in result["rows"][0]["visible"] if abs(a-45)<=radius)
         # Allow the roll to change independently between mirrored passes.
         rows = [dict(r,paired=[min(r["visible"][a][i] for a in angles) for i in range(4)])
@@ -179,12 +180,44 @@ def window_report(result, masks):
                 step_um=result["step_um"],baseline=len(targets),cases=cases)
 
 
-def mirrored_visits(scenes, name, axis, offsets, step, bound, limit, masks=None):
+def resize_window(result, widths):
+    import math
+    cases = []
+    for radius in (2,5):
+        angles = [a for a in widths[0] if abs(a-45)<=radius]
+        requirements = []
+        for row in result["rows"]:
+            singles = row["minimum_outliers"]
+            if sum(singles)<=2:
+                continue
+            for blocked in range(4):
+                if sum(singles)>singles[blocked]:
+                    continue
+                # Three repeats suffice once one reliable spot survives every shift and roll.
+                candidates = {}
+                for i,bad in enumerate(row["bad"]):
+                    if i!=blocked:
+                        candidates[i] = max(np.where(bad,widths[i][a],np.inf).min(axis=1).max() for a in angles)
+                best = min(candidates,key=candidates.get)
+                requirements.append(dict(name=row["name"],blocked_deg=90*blocked,repeat_deg=90*best,
+                                         side_um=math.ceil(candidates[best])))
+        side = max(4500,max(r["side_um"] for r in requirements))
+        rows = [dict(r,visible={a:[int((bad & (widths[i][a]<=side)).sum(axis=1).min())
+                                    for i,bad in enumerate(r["bad"])] for a in angles})
+                for r in result["rows"]]
+        plans = refit_window(dict(result,rows=rows),[radius])["cases"][0]["plans"]
+        assert all(not p["lost"] for p in plans)
+        cases.append(dict(roll_deg=angles,minimum_side_um=side,requirements=requirements,plans=plans))
+    return dict(sha256=result["sha256"],step_um=result["step_um"],cases=cases)
+
+
+def mirrored_visits(scenes, name, axis, offsets, step, bound, limit, masks=None, resize=False):
     """Probe reflected sites in one visit, sharing the XZ registration shift."""
     local = np.array([.017005,-.001985])
     pattern = mirrored_offsets(offsets)
     original,paired = [],[]
     visible = {}
+    samples = []
     for i in range(4):
         source,export = [read_spots(scene,name,axis+local,pattern,step) for scene in scenes]
         if (np.abs(source)+bound>limit).any():
@@ -192,6 +225,8 @@ def mirrored_visits(scenes, name, axis, offsets, step, bound, limit, masks=None)
         bad = np.abs(export)-bound>limit
         original.append(int(bad[:,:4].sum(axis=1).min()))
         paired.append(int(bad.sum(axis=1).min()))
+        if resize:
+            samples.append(bad)
         if masks is not None:
             for angle,mask in masks[i].items():
                 visible.setdefault(angle,[]).append(int((bad & mask).sum(axis=1).min()))
@@ -199,13 +234,15 @@ def mirrored_visits(scenes, name, axis, offsets, step, bound, limit, masks=None)
         pattern = pattern[:,::-1]*[-1,1]
     if masks is not None and visible[45]!=paired:
         raise ValueError("Nominal roll dropped sites")
+    if resize:
+        return dict(name=name,minimum_outliers=original,bad=samples)
     return dict(name=name,minimum_outliers=original,paired=paired,**({"visible":visible} if masks is not None else {}),
                 opposite_totals=[paired[0]+paired[2],paired[1]+paired[3]])
 
 
-def study(root, step=5, turns=False, subsets=False, holdout=False, mirror=False, window=False, refit=False):
+def study(root, step=5, turns=False, subsets=False, holdout=False, mirror=False, window=False, refit=False, resize=False):
     window = window or refit
-    mirror = mirror or window
+    mirror = mirror or window or resize
     subsets = subsets or holdout
     turns = turns or subsets
     tables = [] if subsets else None
@@ -226,7 +263,7 @@ def study(root, step=5, turns=False, subsets=False, holdout=False, mirror=False,
             name = f"bushing-{tray}-{j}"
             axis = np.array([x+(j%3-1)*.07,-.62-(j//3-1)*.07])
             if mirror:
-                rows.append(mirrored_visits(scenes,name,axis,offsets,step,prior["depth_bound_mm"],chosen["height_gate_mm"],masks))
+                rows.append(mirrored_visits(scenes,name,axis,offsets,step,prior["depth_bound_mm"],chosen["height_gate_mm"],masks,resize))
                 continue
             if turns:
                 rows.append(quarter_turns(scenes,name,axis,offsets,step,prior["depth_bound_mm"],chosen["height_gate_mm"],tables))
@@ -245,6 +282,8 @@ def study(root, step=5, turns=False, subsets=False, holdout=False, mirror=False,
         if any(a["name"]!=b["name"] or a["minimum_outliers"]!=b["minimum_outliers"]
                for a,b in zip(rows,reference["rows"],strict=True)):
             raise ValueError("Original four-site control changed")
+        if resize:
+            return resize_window(result,window_masks(offsets,widths=True))
         if refit:
             return refit_window(result)
         if window:
@@ -281,6 +320,7 @@ if __name__=="__main__":
     parser.add_argument("--step",type=float,choices=(2.5,5),default=5)
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--holdout",action="store_true",help="Fit on three trays and score the fourth")
+    mode.add_argument("--resize",action="store_true",help="Size the square field for full recovery from 4500 um upward")
     mode.add_argument("--refit",action="store_true",help="Fit shared schedules across sampled roll errors")
     mode.add_argument("--window",action="store_true",help="Discard incomplete mirrored spots at each roll and registration")
     mode.add_argument("--mirror",action="store_true",help="Compare two opposed eight-site visits")
