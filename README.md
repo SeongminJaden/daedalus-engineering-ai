@@ -397,6 +397,8 @@ by balancing insertion clearance against bore support.
 to check how the smallest opening changes the selected recess.
 [Check recess depth](docs/physical_ai/execution_log.md#washer-projection-and-pocket-floor)
 against remaining plate thickness and installed washer height.
+[Allow for plate thickness variation](docs/physical_ai/execution_log.md#plate-thickness-and-washer-height)
+when dimensioning the assembly from the back of the gripper.
 [Translation and rotation trade-off](docs/physical_ai/execution_log.md#sizing-grasp-rotation).
 
 [Project website](https://SeongminJaden.github.io/daedalus-engineering-ai/) · [한국어 소개](KR.md) · [Physical AI development plan](docs/physical_ai/README.md)
@@ -862,6 +864,7 @@ Each row describes a task check on a synthetic source asset and its downloaded G
 | [Phase uncertainty · 400](docs/physical_ai/pai-2-compression.md#phase-uncertainty-with-a-middle-sensor) | A middle and right sensor pair first admitted ambiguity at ±2.5° neighbor phase uncertainty. All three sensors retained separation on the tested grid. |
 | [Unequal phase errors · 400](docs/physical_ai/pai-2-compression.md#different-phase-error-limits-on-each-side) | At 1° and 3° phase error limits, swapping the more precise side changed whether the middle and right force readings could distinguish the profiles. |
 | [Phase and load uncertainty · 400](docs/physical_ai/pai-2-compression.md#independent-loads-and-unequal-phase-errors) | Left and middle force readings separated the sampled cases at both phase allocations across nine load pairs. Middle and right did so only with tighter left phase bounds. |
+| [Unequal roller stiffness · 400](docs/physical_ai/pai-2-compression.md#unequal-stiffness-at-the-peak-increase) | At one selected phase pair the source peak stayed below 38.39% and the WEB peak above 40.28% across 1,377 simulated combinations. |
 | [Peak roller loads · 400](docs/physical_ai/pai-2-compression.md#peak-reactions-at-matched-settings) | In the largest simulated increase the busiest roller carried 34.00% of the applied load with source geometry and 42.35% with WEB geometry. |
 | [Individual roller substitutions · 400](docs/physical_ai/pai-2-compression.md#individual-roller-substitutions) | Restoring the right profile removed all 19 original overlaps but introduced 1,958 elsewhere in the same simulated grid. |
 | [Adjacent roller group · 400](docs/physical_ai/pai-2-compression.md#moving-the-sensors-one-roller) | At equal settings, all force differences overlapped in 19 of 4,770 simulated cases. Calibrated absolute readings separated all 4,770 at the assumed error. |

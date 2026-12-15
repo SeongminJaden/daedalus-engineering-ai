@@ -1041,3 +1041,27 @@ def test_axial_rejection_preserves_radial_pass_and_unmodified_washer_mass():
     result=run(axial=dict(pocket_depth_limits_m=[.0006,.0007],washer_thickness_limits_m=[.0008,.0008],min_washer_projection_m=.0002))
     assert result["radial_passes"] and not result["passes"]
     assert result["axial"]["projection_margin_m"]==-.0001 and block["mass_kg"]==mass
+
+
+def test_axial_plate_thickness_limits_match_all_eight_corner_replays():
+    from itertools import product
+    from projects.manipulator.drive_mount_gravity import _pocket_axial
+    block=dict(dimensions_m=[.0099,.05,.05],washers_x=dict(thickness_m=.0008))
+    inputs=dict(pocket_depth_limits_m=[.00048,.00055],washer_thickness_limits_m=[.00076,.00084],
+                min_remaining_floor_m=.00930,min_washer_projection_m=.0002)
+    fixed=_pocket_axial(block,inputs)
+    zero=_pocket_axial(block,dict(inputs,plate_thickness_limits_m=[.0099]*2))
+    assert all(zero[key]==value for key,value in fixed.items() if key!="inputs")
+    limits=[.0098,.010]
+    result=_pocket_axial(block,dict(inputs,plate_thickness_limits_m=limits))
+    corners=list(product(limits,inputs["pocket_depth_limits_m"],inputs["washer_thickness_limits_m"]))
+    assert result["minimum_remaining_floor_m"]==pytest.approx(min(p-d for p,d,t in corners))
+    assert result["maximum_remaining_floor_m"]==pytest.approx(max(p-d for p,d,t in corners))
+    assert result["rear_datum_to_washer_top_min_m"]==pytest.approx(min(p-d+t for p,d,t in corners))
+    assert result["rear_datum_to_washer_top_max_m"]==pytest.approx(max(p-d+t for p,d,t in corners))
+    assert result["minimum_washer_projection_m"]==fixed["minimum_washer_projection_m"]
+    assert not result["passes"] and result["floor_margin_m"]==pytest.approx(-.00005)
+    assert _pocket_axial(block,dict(inputs,plate_thickness_limits_m=limits,min_remaining_floor_m=.00925))["passes"]
+    for invalid in ([0,.01],[.00991,.01],[.0098,.00989],[.01,.0098],[.0098,float("inf")]):
+        with pytest.raises(ValueError):
+            _pocket_axial(block,dict(inputs,plate_thickness_limits_m=invalid))

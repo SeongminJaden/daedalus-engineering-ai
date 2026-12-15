@@ -8632,3 +8632,19 @@ seated washer. It evaluates the floor thickness adjacent to the central bore.
 Nominal fixture weight and washer centers still describe the surface-mounted
 assembly. Pocket machining, altered gravity moments, floor strength and
 preload require additional modeling.
+
+#### Dimension the stack from the rear face of a toleranced plate
+
+Add `"plate_thickness_limits_m":[0.0098,0.0100]` to the preceding `axial`
+object. Keep the original 9.90 mm dimension in the fixture block as the
+nominal mass-model thickness. Across these stock limits the floor ranges from
+**9.25 to 9.52 mm**. The 9.30 mm floor requirement fails by **0.05 mm** at
+9.80 mm plate thickness and 0.55 mm pocket depth. The front-face projection
+range remains 0.21 to 0.36 mm.
+
+A dimension from the opposite plate face includes thickness variation.
+The washer top lies **10.01 to 10.36 mm** from that rear datum, measured
+toward the mounting face. Each limit combines the corresponding floor and
+washer thickness at the same corner of the tolerance box. The result applies
+to flat, parallel faces with independent dimensional limits on either mounting
+side. Omitting the plate limits uses nominal thickness for both endpoints.

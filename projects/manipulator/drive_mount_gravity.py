@@ -536,7 +536,8 @@ def _head_envelope(block,holes,spec,errors,shank,plate):
 
 def _pocket_axial(block, spec):
     required = {"pocket_depth_limits_m","washer_thickness_limits_m"}
-    optional = {"min_remaining_floor_m","min_washer_projection_m"}
+    requirements = {"min_remaining_floor_m","min_washer_projection_m"}
+    optional = requirements|{"plate_thickness_limits_m"}
     if not isinstance(spec,dict) or not required<=spec.keys() or spec.keys()-required-optional:
         raise ValueError("Axial pocket check requires pocket depth and washer thickness limits")
     def numeric(v):
@@ -544,23 +545,29 @@ def _pocket_axial(block, spec):
     def interval(key):
         v = spec[key]
         if not isinstance(v,(list,tuple)) or len(v)!=2 or not all(numeric(x) for x in v) or not 0<=v[0]<=v[1]:
-            raise ValueError("Pocket depth and washer thickness limits must be ordered finite nonnegative lengths")
+            raise ValueError("Axial dimension limits must be ordered finite nonnegative lengths")
         return tuple(Fraction(str(x)) for x in v)
     dl,dh = interval("pocket_depth_limits_m")
     tl,th = interval("washer_thickness_limits_m")
     nominal = Fraction(str(block["washers_x"]["thickness_m"]))
     if tl<=0 or not tl<=nominal<=th:
         raise ValueError("Washer thickness limits must be positive and contain nominal thickness")
-    for key in optional&spec.keys():
+    for key in requirements&spec.keys():
         if not numeric(spec[key]) or (key=="min_remaining_floor_m" and spec[key]<0):
             raise ValueError("Axial requirements must be finite and minimum floor must be nonnegative")
     plate = Fraction(str(block["dimensions_m"][0]))
-    floor = plate-dh
+    pl,ph = interval("plate_thickness_limits_m") if "plate_thickness_limits_m" in spec else (plate,plate)
+    if pl<=0 or not pl<=plate<=ph:
+        raise ValueError("Plate thickness limits must be positive and contain the nominal plate thickness")
+    floor = pl-dh
+    thickest_floor = ph-dl
     projection = tl-dh
     floor_margin = floor-Fraction(str(spec["min_remaining_floor_m"])) if "min_remaining_floor_m" in spec else None
     projection_margin = projection-Fraction(str(spec["min_washer_projection_m"])) if "min_washer_projection_m" in spec else None
-    return dict(inputs=spec,plate_thickness_m=float(plate),minimum_remaining_floor_m=float(floor),
-                maximum_remaining_floor_m=float(plate-dl),minimum_washer_projection_m=float(projection),
+    return dict(inputs=spec,plate_thickness_m=float(plate),plate_thickness_limits_m=[float(pl),float(ph)],
+                minimum_remaining_floor_m=float(floor),maximum_remaining_floor_m=float(thickest_floor),
+                rear_datum_to_washer_top_min_m=float(floor+tl),rear_datum_to_washer_top_max_m=float(thickest_floor+th),
+                minimum_washer_projection_m=float(projection),
                 maximum_washer_projection_m=float(th-dl),positive_pocket_depth_at_all_limits=dl>0,
                 floor_present_at_all_limits=floor>0,floor_margin_m=float(floor_margin) if floor_margin is not None else None,
                 projection_margin_m=float(projection_margin) if projection_margin is not None else None,

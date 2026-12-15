@@ -3247,6 +3247,34 @@ Run `python -m scripts.check_roller_swaps --peaks` for the
 The regression replays each extreme with a second profile rotation
 calculation and the same static equilibrium solver.
 
+#### Unequal stiffness at the peak increase
+
+We fixed the neighbor shifts at (−0.5°, −15°), the phase pair with
+the largest increase in the preceding study. The center angle varied
+from 22.645° to 22.695° in 0.001° steps, including the gap between
+the earlier windows. Each support independently took 0.99, 1.10 or
+1.21 times the reference stiffness. Reference travel remained 1.4 mm.
+
+| Paired peak change | Angle | Relative stiffness, left to right | Source peak | WEB peak |
+| --- | ---: | --- | ---: | ---: |
+| Smallest | 22.695° | 0.99, 1.21, 0.99 | 38.385% | 40.286% |
+| Largest | 22.645° | 1.21, 1.21, 1.21 | 33.985% | 43.166% |
+
+All 27 stiffness triples at all 51 angles crossed the illustrative
+40% bound in the same direction. The lowest WEB peak exceeded the
+highest source peak by 1.901 percentage points. Both extrema occurred
+at the same setting, so allowing different stiffness triples for the
+two geometries gave the same minimum gap. At this setting the center
+roller carried the largest source reaction and the left roller carried
+the largest WEB reaction.
+
+Run `python -m scripts.check_peak_stiffness` for the [per-triple bounds
+and limiting cases](workcell-web-400-peak-stiffness-13.json).
+This is a static sensitivity check at a deliberately selected phase
+pair. It gives no bound between sampled stiffness levels or at other
+neighbor phases. Next vary those phases locally to measure how far
+the 40% crossing persists.
+
 #### Which roller profiles reproduce the high central load?
 
 We evaluated all eight combinations of source and WEB roller profiles

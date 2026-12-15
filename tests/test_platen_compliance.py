@@ -1754,7 +1754,7 @@ def test_restoring_right_roller_relocates_ambiguous_settings():
     axes = np.array(read("roller-width")["axes_xy_m"])
     base = next(r["base_offsets_deg"] for r in plan["results"] if r["center"]==13)
     settings = plan["settings"]
-    def forces(row,mask):
+    def forces(row,mask,ratios=settings["stiffness_ratios"]):
         left,right = row["phase_deg"]
         lanes = []
         for k,(m,shift) in enumerate(zip(mask,(left,0,right))):
@@ -1762,7 +1762,7 @@ def test_restoring_right_roller_relocates_ambiguous_settings():
             theta = np.radians(row["angle_deg"]+base[k]+shift)
             z = np.array(profile) @ np.array([1,1j])*np.exp(1j*theta)
             lanes.append(np.column_stack((z.real,z.imag))+1000*(axes[12+k]-axes[13]))
-        return np.array(reactions(lanes,settings["travel_mm"],stiffness_ratios=settings["stiffness_ratios"])["shares"])
+        return np.array(reactions(lanes,settings["travel_mm"],stiffness_ratios=ratios)["shares"])
 
     for row in [*rows,control["minimum"]]:
         reference = forces(row,"SSS")
@@ -1778,6 +1778,18 @@ def test_restoring_right_roller_relocates_ambiguous_settings():
             metric = ["left","middle","right","peak"].index(row["metric"])
             delta = max(b)-max(a) if metric==3 else b[metric]-a[metric]
             assert delta==pytest.approx(row["delta"],abs=1e-9)
+
+    sweep = read("peak-stiffness-13")
+    assert len({tuple(r["ratios"]) for r in sweep["rows"]})==27
+    assert sum(r["web_only_over_40"] for r in sweep["rows"])==sweep["matched_count"]==1377
+    assert sweep["max_source"]<.4<sweep["min_web"]
+    for key in ("minimum","maximum","independent_minimum"):
+        witness = dict(sweep[key],phase_deg=sweep["phase_deg"])
+        a = forces(witness,"SSS",witness["source_k"])
+        b = forces(witness,"WWW",witness["web_k"])
+        assert a==pytest.approx(witness["source"],abs=1e-9)
+        assert b==pytest.approx(witness["web"],abs=1e-9)
+        assert max(b)-max(a)==pytest.approx(witness["delta"],abs=1e-9)
 
 
 def test_peak_threshold_counts_strict_crossings_in_both_directions():

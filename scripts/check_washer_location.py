@@ -9,7 +9,8 @@ from projects.manipulator.drive_mount_gravity import drive_mount_gravity,read_bo
 from scripts.check_plate_washers import export_stack
 
 
-def study(data,step=None,*,tolerances=False,inner_limits=False,depth_study=False):
+def study(data,step=None,*,tolerances=False,inner_limits=False,depth_study=False,plate_limits=False):
+    depth_study = depth_study or plate_limits
     inner_limits = inner_limits or depth_study
     tolerances = tolerances or inner_limits
     def read(key):
@@ -50,6 +51,8 @@ def study(data,step=None,*,tolerances=False,inner_limits=False,depth_study=False
                 spec["pocket"]["axial"] = dict(pocket_depth_limits_m=[round((value+d)/1000,9) for d in (-.025,.025)],
                                                washer_thickness_limits_m=[.00076,.00084],
                                                min_remaining_floor_m=.00985,min_washer_projection_m=.00045)
+                if plate_limits:
+                    spec["pocket"]["axial"]["plate_thickness_limits_m"] = [.01015,.01025]
         else:
             spec["max_washer_offset_from_bore_m"] = value/1000
         fit = dict(correction["fit"],washer_seating_envelope=spec,
@@ -66,6 +69,8 @@ def study(data,step=None,*,tolerances=False,inner_limits=False,depth_study=False
             a = w["axial"]
             row.update(depth_mm=value,floor_mm=a["minimum_remaining_floor_m"]*1000,
                        projection_mm=a["minimum_washer_projection_m"]*1000,radial_passes=w["radial_passes"])
+            if plate_limits:
+                row["rear_to_top_mm"] = [a[f"rear_datum_to_washer_top_{k}_m"]*1000 for k in ("min","max")]
         rows.append(row)
 
     # The generic block describes uncut stock. Subtract the nominal pocket
@@ -102,4 +107,5 @@ if __name__ == "__main__":
     parser.add_argument("--tolerances",action="store_true",help="Compare six recess sizes with diameter tolerances")
     parser.add_argument("--inner-limits",action="store_true",help="Include pocket and OD tolerances plus 3.18 to 3.22 mm ID")
     parser.add_argument("--depth-study",action="store_true",help="Select deepest passing nominal recess at 8.025 mm diameter")
+    parser.add_argument("--plate-limits",action="store_true",help="Repeat depth study at 10.15 to 10.25 mm stock thickness")
     print(json.dumps(study(Path("docs/physical_ai"),**vars(parser.parse_args())),indent=2,allow_nan=False))

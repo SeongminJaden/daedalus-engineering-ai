@@ -11892,3 +11892,35 @@ WEB job 400 [matched peak reactions](pai-2-compression.md#peak-reactions-at-matc
 increased by up to 8.349 percentage points in the static model.
 The guide and issue queue were checked. All 13 reports remained New
 without replies. No service runs or submissions. Balance remained 43 credits.
+
+### Plate thickness and washer height
+
+Allow 10.150–10.250 mm stock for the nominal 10.200 mm plate. Retain the
+previous ±0.025 mm depth tolerance, 0.760–0.840 mm washer thickness,
+9.850 mm minimum floor and 0.450 mm minimum projection. The thinnest
+plate with the deepest cut now sets the depth limit. At the previous
+0.285 mm nominal depth the floor falls to 9.840 mm.
+
+| Nominal depth (mm) | Minimum floor (mm) | Minimum projection (mm) | Washer top from rear face (mm) |
+| ---: | ---: | ---: | ---: |
+| 0.250 | 9.875 | 0.485 | 10.635–10.865 |
+| 0.275 | 9.850 | 0.460 | 10.610–10.840 |
+| 0.285 | 9.840 | 0.450 | 10.600–10.830 |
+
+The deepest passing cut, **0.275 mm**, leaves zero extra floor thickness.
+The 0.250 mm option retains 25 µm. A separate corner enumeration checked
+all eight combinations at each of six depths. The limiting design
+reimported as five STEP solids with a nominal combined mass of 100.28818 g.
+The static payload reserve of 101.96689 g excludes bolts and uses nominal
+dimensions. These assumed stock limits need shop verification. Next
+check fastener engagement across the rear-face height interval.
+
+Run `python -m scripts.check_washer_location --plate-limits --step candidate.step`
+for the [six depths](offset-grip-plate-limits.json). See the
+[assembly inputs](../../core/assembly/README.md#dimension-the-stack-from-the-rear-face-of-a-toleranced-plate).
+
+WEB job 400 [unequal support stiffness](pai-2-compression.md#unequal-stiffness-at-the-peak-increase)
+preserved the simulated 40% crossing for 1,377 settings at one phase
+pair. The WEB guide and queue were checked. All 13 reports remained
+New without replies. No uploads or new submissions. Balance remained
+43 credits.

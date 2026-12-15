@@ -1,0 +1,122 @@
+{
+  "pocket_diameter_m": 0.008025000000000001,
+  "depth_m": 0.000275,
+  "removed_g": 0.1292293009044302,
+  "assembly_g": 100.28817743621468,
+  "com_m": [
+    0.0051488647177213055,
+    -0.03170164521159136,
+    0.0001497715521807466
+  ],
+  "reserve_g": 101.96689277456272,
+  "rows": [
+    {
+      "offset_mm": 0.0375,
+      "edge_mm": 0.6174999999999999,
+      "inner_mm": 0.0025,
+      "neighbor_mm": 5.734999999999999,
+      "seated": true,
+      "preserves_passage": true,
+      "diameter_mm": 8.025,
+      "fit_mm": 0.0025,
+      "depth_mm": 0.25,
+      "floor_mm": 9.875,
+      "projection_mm": 0.48500000000000004,
+      "radial_passes": true,
+      "rear_to_top_mm": [
+        10.635,
+        10.865
+      ]
+    },
+    {
+      "offset_mm": 0.0375,
+      "edge_mm": 0.6174999999999999,
+      "inner_mm": 0.0025,
+      "neighbor_mm": 5.734999999999999,
+      "seated": true,
+      "preserves_passage": true,
+      "diameter_mm": 8.025,
+      "fit_mm": 0.0025,
+      "depth_mm": 0.275,
+      "floor_mm": 9.85,
+      "projection_mm": 0.46,
+      "radial_passes": true,
+      "rear_to_top_mm": [
+        10.61,
+        10.84
+      ]
+    },
+    {
+      "offset_mm": 0.0375,
+      "edge_mm": 0.6174999999999999,
+      "inner_mm": 0.0025,
+      "neighbor_mm": 5.734999999999999,
+      "seated": false,
+      "preserves_passage": true,
+      "diameter_mm": 8.025,
+      "fit_mm": 0.0025,
+      "depth_mm": 0.285,
+      "floor_mm": 9.84,
+      "projection_mm": 0.45,
+      "radial_passes": true,
+      "rear_to_top_mm": [
+        10.6,
+        10.83
+      ]
+    },
+    {
+      "offset_mm": 0.0375,
+      "edge_mm": 0.6174999999999999,
+      "inner_mm": 0.0025,
+      "neighbor_mm": 5.734999999999999,
+      "seated": false,
+      "preserves_passage": true,
+      "diameter_mm": 8.025,
+      "fit_mm": 0.0025,
+      "depth_mm": 0.3,
+      "floor_mm": 9.825000000000001,
+      "projection_mm": 0.435,
+      "radial_passes": true,
+      "rear_to_top_mm": [
+        10.585,
+        10.815
+      ]
+    },
+    {
+      "offset_mm": 0.0375,
+      "edge_mm": 0.6174999999999999,
+      "inner_mm": 0.0025,
+      "neighbor_mm": 5.734999999999999,
+      "seated": false,
+      "preserves_passage": true,
+      "diameter_mm": 8.025,
+      "fit_mm": 0.0025,
+      "depth_mm": 0.325,
+      "floor_mm": 9.799999999999999,
+      "projection_mm": 0.41,
+      "radial_passes": true,
+      "rear_to_top_mm": [
+        10.56,
+        10.79
+      ]
+    },
+    {
+      "offset_mm": 0.0375,
+      "edge_mm": 0.6174999999999999,
+      "inner_mm": 0.0025,
+      "neighbor_mm": 5.734999999999999,
+      "seated": false,
+      "preserves_passage": true,
+      "diameter_mm": 8.025,
+      "fit_mm": 0.0025,
+      "depth_mm": 0.35,
+      "floor_mm": 9.775,
+      "projection_mm": 0.38499999999999995,
+      "radial_passes": true,
+      "rear_to_top_mm": [
+        10.534999999999998,
+        10.765
+      ]
+    }
+  ]
+}
