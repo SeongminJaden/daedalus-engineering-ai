@@ -496,3 +496,24 @@ def test_mating_axis_offsets_apply_once_to_each_interface_and_inverse():
     for value in (float("inf"),-.01):
         with pytest.raises(ValueError):
             drawing.check_collision_fit(path,20,14,housing_axis_offset_mm=value)
+
+
+def test_tilted_mating_axes_include_projected_pin_and_stroked_box_extents():
+    path = Path(__file__).resolve().parents[1]/"docs/physical_ai/transfer-shaft-collision.urdf"
+    settings = dict(pocket_x_mm=(0,200),axial_stroke_mm=(-1,2),axial_uncertainty_mm=.25,
+                    size_end_relief=True,housing_axis_tilt_deg=.1,pin_axis_tilt_deg=.2,mating_axis_pivot_x_mm=0)
+    fit = drawing.check_collision_fit(path,21,12,.08,**settings)
+    tilt = fit["mating_axis_tilt"]
+    lever = tilt["maximum_axial_lever_mm"]
+    assert tilt["swept_x_mm"][1]>=202.25 and lever==max(map(abs,tilt["swept_x_mm"]))
+    h = fit["diameter_fit"]["minimum_nominal_housing_bore_mm"]
+    p = fit["diameter_fit"]["maximum_nominal_pin_diameter_mm"]
+    assert h==pytest.approx(fit["circumscribed_diameter_mm"]+2*(.08+lever*math.tan(math.radians(.1))))
+    assert p==pytest.approx((fit["open_diameter_mm"]-2*(.08+lever*math.tan(math.radians(.2))))*math.cos(math.radians(.2)))
+    assert drawing.check_collision_fit(path,h,p,.08,**settings)["combined_fit_after_recommended_relief"]
+    assert not drawing.check_collision_fit(path,h,math.nextafter(p,math.inf),.08,**settings)["combined_fit_after_recommended_relief"]
+    for invalid in (dict(pin_axis_tilt_deg=.1),dict(mating_axis_pivot_x_mm=0),
+                    dict(mating_axis_pivot_x_mm=0,housing_axis_tilt_deg=90),
+                    dict(mating_axis_pivot_x_mm=float("nan"),pin_axis_tilt_deg=0)):
+        with pytest.raises(ValueError):
+            drawing.check_collision_fit(path,21,12,**invalid)

@@ -435,7 +435,8 @@ def check_collision_fit(path, housing_bore_mm, pin_diameter_mm, radial_clearance
                         left_cut_error_mm=None, right_cut_error_mm=None,
                         left_plane_tolerance_mm=None, right_plane_tolerance_mm=None,
                         housing_diameter_tolerance_mm=None, pin_diameter_tolerance_mm=None,
-                        housing_axis_offset_mm=None, pin_axis_offset_mm=None):
+                        housing_axis_offset_mm=None, pin_axis_offset_mm=None,
+                        housing_axis_tilt_deg=None, pin_axis_tilt_deg=None, mating_axis_pivot_x_mm=None):
     """Check coaxial cylindrical counterparts against the emitted axial box compound."""
     from xml.etree import ElementTree as ET
 
@@ -446,6 +447,13 @@ def check_collision_fit(path, housing_bore_mm, pin_diameter_mm, radial_clearance
     mate_offsets = (housing_axis_offset_mm,pin_axis_offset_mm)
     if any(v is not None and (type(v) not in (int,float) or not math.isfinite(v) or v<0) for v in mate_offsets):
         raise ValueError("Mating-axis offsets must be finite nonnegative radial bounds")
+    angles = (housing_axis_tilt_deg,pin_axis_tilt_deg)
+    tilted = any(v is not None for v in angles)
+    if any(v is not None and (type(v) not in (int,float) or not math.isfinite(v) or not 0<=v<90) for v in angles):
+        raise ValueError("Mating-axis tilt bounds must be finite degrees in [0,90)")
+    if tilted != (mating_axis_pivot_x_mm is not None) or (tilted and
+            (type(mating_axis_pivot_x_mm) not in (int,float) or not math.isfinite(mating_axis_pivot_x_mm))):
+        raise ValueError("Specify a finite mating axis pivot X together with the tilt bounds")
     diam_tolerances = (housing_diameter_tolerance_mm,pin_diameter_tolerance_mm)
     if any(v is not None and (type(v) not in (int,float) or not math.isfinite(v) or v<0 or v>=d)
            for v,d in zip(diam_tolerances,(housing_bore_mm,pin_diameter_mm))):
@@ -510,7 +518,7 @@ def check_collision_fit(path, housing_bore_mm, pin_diameter_mm, radial_clearance
         if (any(len(a)!=3 for a in (xyz,rpy,size)) or not all(map(math.isfinite,xyz+rpy+size))
                 or min(size)<=0 or rpy[1:]!=(0.,0.)):
             raise ValueError("Expected finite positive boxes with longitudinal axes parallel to X")
-        if pocket_x_mm is not None:
+        if pocket_x_mm is not None or tilted:
             center = Fraction(origin.get("xyz").split()[0])*1000
             half_length = Fraction(box.get("size").split()[0])*500
             starts.append(center-half_length)
@@ -528,29 +536,6 @@ def check_collision_fit(path, housing_bore_mm, pin_diameter_mm, radial_clearance
     report = dict(box_count=len(collisions),circumscribed_diameter_mm=2000*outer,open_diameter_mm=2000*inner,
                 housing_bore_mm=housing_bore_mm,pin_diameter_mm=pin_diameter_mm,required_radial_clearance_mm=radial_clearance_mm,
                 remaining_radial_margin_mm=margins,limiting_interfaces=[k for k,v in margins.items() if v==least],passes=least>=0)
-    if any(v is not None for v in diam_tolerances+mate_offsets):
-        htol,ptol = (Fraction(v or 0) for v in diam_tolerances)
-        hoff,poff = (Fraction(v or 0) for v in mate_offsets)
-        min_housing = Fraction(report["circumscribed_diameter_mm"])+2*(Fraction(radial_clearance_mm)+hoff)+htol
-        max_pin = Fraction(report["open_diameter_mm"])-2*(Fraction(radial_clearance_mm)+poff)-ptol
-        worst = dict(housing=(Fraction(housing_bore_mm)-min_housing)/2,pin=(max_pin-Fraction(pin_diameter_mm))/2)
-        minimum = float(min_housing)
-        if Fraction(minimum)<min_housing:
-            minimum = math.nextafter(minimum,math.inf)
-        maximum = float(max_pin)
-        if Fraction(maximum)>max_pin:
-            maximum = math.nextafter(maximum,-math.inf)
-        report["diameter_fit"] = dict(housing_tolerance_mm=float(htol),pin_tolerance_mm=float(ptol),
-            worst_housing_bore_mm=float(Fraction(housing_bore_mm)-htol),worst_pin_diameter_mm=float(Fraction(pin_diameter_mm)+ptol),
-            nominal_margins_mm=margins,nominal_limiting_interfaces=report["limiting_interfaces"],nominal_passes=report["passes"],
-            minimum_nominal_housing_bore_mm=minimum,maximum_nominal_pin_diameter_mm=maximum if maximum>ptol else None)
-        if any(v is not None for v in mate_offsets):
-            report["diameter_fit"]["mating_axis_offset_bounds_mm"] = dict(housing=float(hoff),pin=float(poff))
-            report["diameter_fit"]["concentric_worst_diameter_margins_mm"] = dict(housing=float(worst["housing"]+hoff),
-                                                                                   pin=float(worst["pin"]+poff))
-        report["remaining_radial_margin_mm"] = {k:float(v) for k,v in worst.items()}
-        report["limiting_interfaces"] = [k for k,v in worst.items() if v==min(worst.values())]
-        report["passes"] = min(worst.values())>=0
     if pocket_x_mm is not None:
         left,right = (Fraction(str(v)) for v in pocket_x_mm)
         clearance = Fraction(str(end_clearance_mm))
@@ -573,15 +558,11 @@ def check_collision_fit(path, housing_bore_mm, pin_diameter_mm, radial_clearance
                 worst_inward_plane_mm=[float(left+tol_left),float(right-tol_right)],
                 nominal_gaps_mm=[float(v) for v in nominal_gaps],nominal_gaps_exact_mm=[str(v) for v in nominal_gaps],
                 worst_inward_gaps_mm=[float(v) for v in gaps],worst_inward_gaps_exact_mm=[str(v) for v in gaps])
-        report["radial_passes"] = report["passes"]
-        report["passes"] = report["radial_passes"] and nominal
-        report["combined_fit_after_axial_translation"] = report["radial_passes"] and feasible
         if positioning:
             commands = _axial_positioning(low,high,axial_step_mm,axial_uncertainty_mm,axial_stroke_mm)
             report["axial_pocket"]["positioning"] = commands
             if size_end_relief:
                 report["axial_pocket"]["relief_options"] = _end_stop_relief(low,high,axial_step_mm,axial_uncertainty_mm,axial_stroke_mm)
-                report["combined_fit_after_recommended_relief"] = report["radial_passes"]
                 if relief_step_mm is not None:
                     inputs = (low,high,axial_step_mm,axial_uncertainty_mm,axial_stroke_mm,relief_step_mm,caps)
                     if any(v is not None for v in cut_errors):
@@ -591,9 +572,68 @@ def check_collision_fit(path, housing_bore_mm, pin_diameter_mm, radial_clearance
                         quantized = _quantized_relief(*inputs)
                     quantized.update(step_mm=relief_step_mm,max_left_mm=caps[0],max_right_mm=caps[1])
                     report["axial_pocket"]["quantized_relief"] = quantized
-                    report["combined_fit_after_recommended_relief"] = report["radial_passes"] and quantized["feasible"]
-            report["passes"] = report["radial_passes"] and commands["zero_command_passes"]
-            report["combined_fit_after_axial_translation"] = report["radial_passes"] and commands["feasible"]
+    if tilted or any(v is not None for v in diam_tolerances+mate_offsets):
+        htol,ptol = (Fraction(v or 0) for v in diam_tolerances)
+        hoff,poff = (Fraction(v or 0) for v in mate_offsets)
+        housing_drift,pin_drift = Fraction(0),Fraction(0)
+        cos_pin = Fraction(1)
+        if tilted:
+            # Cover the zero command, every original feasible axial translation,
+            # and the full stroke at each proposed command after machining.
+            error = Fraction(str(axial_uncertainty_mm or 0))
+            start,end = (Fraction(str(v)) for v in (axial_stroke_mm or (0,0)))
+            positions = [start-error,end+error]
+            pocket = report.get("axial_pocket",{})
+            positions.extend(Fraction(v) for v in pocket.get("translation_interval_exact_mm") or ())
+            alternatives = list(pocket.get("relief_options",{}).values())
+            if pocket.get("quantized_relief",{}).get("feasible"):
+                alternatives.append(pocket["quantized_relief"])
+            for option in alternatives:
+                x = Fraction(option["exact_mm"]["command"])
+                positions.extend((x+start-error,x+end+error))
+            xmin,xmax = min(starts)+min(positions),max(ends)+max(positions)
+            pivot = Fraction(str(mating_axis_pivot_x_mm))
+            lever = max(abs(xmin-pivot),abs(xmax-pivot))
+            def drift(degrees):
+                if not degrees or not lever:
+                    return Fraction(0)
+                return lever*Fraction(math.nextafter(math.tan(math.radians(degrees)),math.inf))
+            housing_drift,pin_drift = map(drift,angles)
+            if pin_axis_tilt_deg:
+                cos_pin = Fraction(math.nextafter(math.cos(math.radians(pin_axis_tilt_deg)),0.))
+            report["mating_axis_tilt"] = dict(pivot_x_mm=mating_axis_pivot_x_mm,
+                housing_deg=housing_axis_tilt_deg or 0.,pin_deg=pin_axis_tilt_deg or 0.,
+                swept_x_mm=[float(xmin),float(xmax)],maximum_axial_lever_mm=float(lever),
+                housing_axis_drift_mm=float(housing_drift),pin_axis_drift_mm=float(pin_drift))
+        min_housing = Fraction(report["circumscribed_diameter_mm"])+2*(Fraction(radial_clearance_mm)+hoff+housing_drift)+htol
+        max_pin = (Fraction(report["open_diameter_mm"])-2*(Fraction(radial_clearance_mm)+poff+pin_drift))*cos_pin-ptol
+        worst = dict(housing=(Fraction(housing_bore_mm)-min_housing)/2,pin=(max_pin-Fraction(pin_diameter_mm))/(2*cos_pin))
+        minimum = float(min_housing)
+        if Fraction(minimum)<min_housing:
+            minimum = math.nextafter(minimum,math.inf)
+        maximum = float(max_pin)
+        if Fraction(maximum)>max_pin:
+            maximum = math.nextafter(maximum,-math.inf)
+        report["diameter_fit"] = dict(housing_tolerance_mm=float(htol),pin_tolerance_mm=float(ptol),
+            worst_housing_bore_mm=float(Fraction(housing_bore_mm)-htol),worst_pin_diameter_mm=float(Fraction(pin_diameter_mm)+ptol),
+            nominal_margins_mm=margins,nominal_limiting_interfaces=[k for k,v in margins.items() if v==least],nominal_passes=least>=0,
+            minimum_nominal_housing_bore_mm=minimum,maximum_nominal_pin_diameter_mm=maximum if maximum>ptol else None)
+        if any(v is not None for v in mate_offsets):
+            report["diameter_fit"]["mating_axis_offset_bounds_mm"] = dict(housing=float(hoff),pin=float(poff))
+            report["diameter_fit"]["concentric_worst_diameter_margins_mm"] = dict(
+                housing=float((Fraction(housing_bore_mm)-htol-Fraction(report["circumscribed_diameter_mm"]))/2-Fraction(radial_clearance_mm)),
+                pin=float((Fraction(report["open_diameter_mm"])-Fraction(pin_diameter_mm)-ptol)/2-Fraction(radial_clearance_mm)))
+        report["remaining_radial_margin_mm"] = {k:float(v) for k,v in worst.items()}
+        report["limiting_interfaces"] = [k for k,v in worst.items() if v==min(worst.values())]
+        report["passes"] = min(worst.values())>=0
+    if pocket_x_mm is not None:
+        radial_pass = report["radial_passes"] = report["passes"]
+        pocket = report["axial_pocket"]
+        position = pocket.get("positioning",{})
+        report["passes"] = radial_pass and position.get("zero_command_passes",pocket["nominal_position_passes"])
+        report["combined_fit_after_axial_translation"] = radial_pass and position.get("feasible",pocket["feasible"])
+        if size_end_relief:
+            report["combined_fit_after_recommended_relief"] = radial_pass and pocket.get("quantized_relief",{}).get("feasible",True)
     return report
 
 
@@ -681,7 +721,12 @@ if __name__ == "__main__":
     parser.add_argument("--pin-diameter-tolerance-mm",type=float,help="Symmetric pin diameter half-width in mm")
     parser.add_argument("--housing-axis-offset-mm",type=float,help="Independent housing-axis radial offset from the URDF link datum")
     parser.add_argument("--pin-axis-offset-mm",type=float,help="Independent pin-axis radial offset from the URDF link datum")
+    parser.add_argument("--housing-axis-tilt-deg",type=float)
+    parser.add_argument("--pin-axis-tilt-deg",type=float)
+    parser.add_argument("--mating-axis-pivot-x-mm",type=float,help="Common X datum for independently tilted mating axes")
     args = parser.parse_args()
+    if any(v is not None for v in (args.housing_axis_tilt_deg,args.pin_axis_tilt_deg,args.mating_axis_pivot_x_mm)) and not args.check_collision_fit:
+        parser.error("Mating-axis tilt requires --check-collision-fit")
     if (args.housing_axis_offset_mm is not None or args.pin_axis_offset_mm is not None) and not args.check_collision_fit:
         parser.error("Mating-axis offsets require --check-collision-fit")
     if (args.housing_diameter_tolerance_mm is not None or args.pin_diameter_tolerance_mm is not None) and not args.check_collision_fit:
@@ -725,7 +770,9 @@ if __name__ == "__main__":
                                              right_plane_tolerance_mm=args.right_plane_tolerance_mm,
                                              housing_diameter_tolerance_mm=args.housing_diameter_tolerance_mm,
                                              pin_diameter_tolerance_mm=args.pin_diameter_tolerance_mm,
-                                             housing_axis_offset_mm=args.housing_axis_offset_mm,pin_axis_offset_mm=args.pin_axis_offset_mm),indent=2,allow_nan=False))
+                                             housing_axis_offset_mm=args.housing_axis_offset_mm,pin_axis_offset_mm=args.pin_axis_offset_mm,
+                                             housing_axis_tilt_deg=args.housing_axis_tilt_deg,pin_axis_tilt_deg=args.pin_axis_tilt_deg,
+                                             mating_axis_pivot_x_mm=args.mating_axis_pivot_x_mm),indent=2,allow_nan=False))
     elif args.collision_urdf:
         export_collision_urdf(root/"docs/physical_ai",args.collision_urdf,max_error_um=args.max_diametral_error_um,
                               manufacturing_envelope=args.manufacturing_envelope,center_offset_um=args.center_offset_um or 0.,

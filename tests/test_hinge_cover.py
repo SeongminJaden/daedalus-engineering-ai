@@ -1938,3 +1938,40 @@ def test_six_stop_approach_covers_archived_tilt_and_continuous_drift():
         assert required==(850 if filename=="decoded.glb" else 348)
     decoded = report["results"]["decoded.glb"][0]["rows"]
     assert min(decoded,key=lambda k:decoded[k]["min_gap_um"])=="bushing-3-4"
+
+
+def test_free_yaw_contains_corner_outside_aligned_square():
+    from scripts.check_recovery_approach import reserve_bound
+
+    floor = [[-20000,0,-20000],[30000,0,-20000],[-20000,0,30000]]
+    ridge = [[0,600,5500],[1,600,5500],[0,600,5501]]
+    mesh = np.array([floor,ridge])
+    travel = np.array([1750.,0.,0.])
+    assert reserve_bound(mesh,travel,931)["peak_um"]==0
+    assert reserve_bound(mesh,travel,931,free_yaw=True)["margin_um"]<0
+
+
+def test_recovery_circuit_closes_and_checks_every_leg_in_both_orders():
+    import hashlib
+    import json
+    from scripts.check_recovery_routes import paths
+
+    data = REFERENCE.parent
+    report = json.loads((data/"workcell-web-400-recovery-routes.json").read_text())
+    for key,digest in report["inputs"].items():
+        assert hashlib.sha256((data/f"workcell-web-400-{key}.json").read_bytes()).hexdigest()==digest
+    recovery = json.loads((data/"workcell-web-400-site-recovery.json").read_text())
+    for plan in recovery["cases"][1:]:
+        for mode,points in paths(plan).items():
+            assert np.allclose(points,report["paths_um"][mode])
+            assert np.array_equal(points[0],points[-1])
+    for mesh,modes in report["results"].items():
+        for row in modes.values():
+            legs = np.array(row["leg_maxima_um"])
+            sites = np.array(list(row["site_maxima_um"].values()))
+            assert legs.shape==(7,2) and sites.shape==(36,2)
+            assert np.all(legs[:,1]>=legs[:,0]) and np.all(sites[:,1]>=sites[:,0])
+            assert legs.max()==sites.max()==(931 if mesh=="decoded.glb" else 348)
+            if mesh=="decoded.glb":
+                assert row["limiting_sites"]==["bushing-3-4"]
+                assert legs[5].tolist()==[850,850]

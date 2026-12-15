@@ -4883,6 +4883,36 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Complete six-stop circuits
+
+Keep 931 µm standoff for the full decoded circuits. The final feed
+alone gives a sufficient height of 850 µm, but earlier legs cross a
+higher feature at bushing-3-4. Both schedules share a limiting surface
+height of 582.874 µm above the datum. At 931 µm the conservative bound
+has **0.704 µm** remaining after reserving 100 µm clearance. This is
+a model allowance, not a measured hardware margin.
+
+The [closed-path replay](workcell-web-400-recovery-routes.json) checks
+seven straight legs per position, including departure and return,
+across 36 positions. The 17- and 18-exposure alternatives have
+identical paths for each motion order. The table gives sufficient
+whole-micrometre heights for the decoded mesh, maximized across trays.
+Every source leg gives 348 µm.
+
+| Motion and underside orientation | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Serial, aligned | 850 | 850 | 931 | 931 | 850 | 850 | 850 |
+| Serial, arbitrary yaw | 850 | 850 | 931 | 931 | 850 | 850 | 850 |
+| Concurrent, aligned | 850 | 931 | 931 | 910 | 850 | 850 | 850 |
+| Concurrent, arbitrary yaw | 850 | 931 | 931 | 931 | 850 | 850 | 850 |
+
+For arbitrary yaw, enclose the underside in a square whose half-width
+is the original circumradius. Apply the same 2° tilt, 200 µm lateral
+drift per axis, 50 µm vertical error and projected normal reserve as
+in the final-feed check. The bound covers rotations at the stops.
+It excludes fixtures beyond the archived scene, the rest of the robot
+and changes in measurement quality. Run `python -m scripts.check_recovery_routes`.
+
 ### Six-stop approach through two degrees
 
 At the archived 931 µm standoff, all 36 positions clear the 100 µm

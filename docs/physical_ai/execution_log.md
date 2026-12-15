@@ -14275,3 +14275,16 @@ passes at 931 µm. Next, check the other segments of both motion
 orders against the continuous clearance bound. WEB guide reviewed.
 Sign-in still blocks refreshing the last confirmed 13 pending
 reports and 43 credits. No upload or report.
+
+### Mating-axis tilt and closed circuits
+
+2026-12-16 KST. The loaded shaft fit example with 0.002° housing tilt,
+0.003° pin tilt and a 100 mm pivot gives an axial lever of 101 mm.
+This example isolates angular error on the mating parts. The pocket
+end planes remain perpendicular to the shaft datum.
+
+The [job 400 closed circuits](pai-2-compression.md#complete-six-stop-circuits)
+leave 0.704 µm beyond the modeled reserve at 931 µm. Next, isolate
+the limiting feature and compare the conservative estimate with a
+realizable tilted pose. Guide checked. WEB login still blocks a refresh
+of the last confirmed 13 pending reports and 43 credits. No upload or report.

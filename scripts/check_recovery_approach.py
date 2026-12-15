@@ -40,10 +40,11 @@ def feed_minimum(triangles,travel,standoff,angles):
                 poses=len(gaps),below_reserve=sum(g<100 for g,*_ in gaps))
 
 
-def reserve_bound(triangles,travel,standoff,tilt_deg=2,drift_um=200,reserve_um=100):
+def reserve_bound(triangles,travel,standoff,tilt_deg=2,drift_um=200,reserve_um=100,*,free_yaw=False):
     """Enclose the tilted underside and the complete normal clearance slab."""
     pad,drop = tilt_envelope(tilt_deg)
-    half = 4000+pad+drift_um+reserve_um*math.sin(math.radians(tilt_deg))
+    footprint = 4000*math.sqrt(2) if free_yaw else 4000+pad
+    half = footprint+drift_um+reserve_um*math.sin(math.radians(tilt_deg))
     peak = swept_peak(triangles,-travel[[0,2]],np.zeros(2),half=half)
     # Bottom of the slab can be at most reserve_um below the lowest corner.
     required = peak+drop+50+reserve_um

@@ -10120,3 +10120,14 @@ Add `--housing-diameter-tolerance-mm 0.005 --pin-diameter-tolerance-mm 0.010` to
 For independently located parallel mating axes, add `--housing-axis-offset-mm 0.003 --pin-axis-offset-mm 0.002` to the loaded diameter-tolerance check. Each value is the maximum radial distance of that mating axis from the URDF link datum, in any transverse direction. Housing displacement consumes only the housing radial margin, and pin displacement only the bore margin. The model already includes shaft motion specified during collision export (for example, `--center-offset-um 50`). Enter only additional mating-axis displacement here. Duplicating a shared shaft-to-mate measurement would count it twice.
 
 With 19.703 ± 0.005 mm housing, 13.906 ± 0.010 mm pin and 80 µm required clearance, the worst concentric margins are +0.472 and +0.155 µm. Independent axis offsets of 3 and 2 µm change them to **−2.528 and −1.845 µm**. Using 19.709 mm nominal housing and 13.902 mm nominal pin satisfies both requirements. This radial model covers parallel axis offsets over the full occupied length.
+
+### Tilted housing and pin axes during axial travel
+
+Generate the loaded collision shaft, then check two independently inclined, axially long cylindrical mates. Both angles are maximum magnitudes about the specified X datum. The radial axis offsets, if supplied, apply at that datum.
+
+```sh
+python -m scripts.draw_transfer_shaft --collision-urdf /tmp/loaded-shaft.urdf --manufacturing-envelope --center-offset-um 50 --midpoint-tilt-deg .05 --max-diametral-error-um 5 --static-bow
+python -m scripts.draw_transfer_shaft --check-collision-fit /tmp/loaded-shaft.urdf --housing-bore-mm 19.72 --pin-diameter-mm 13.89 --radial-clearance-mm .08 --housing-axis-tilt-deg .002 --pin-axis-tilt-deg .003 --mating-axis-pivot-x-mm 100 --pocket-x-mm -1 201 --axial-stroke-mm -.1 .1 --axial-uncertainty-mm .05
+```
+
+The 101 mm maximum lever includes every translation allowed by the original pocket, the zero command with its stroke and error, and each proposed relief command with the same stroke and error. The common radial sizing bounds cover this entire envelope. A design limited to a shorter travel can have more clearance. With the stated 80 µm clearance in planes normal to shaft X, the housing requires at least 19.704108 mm nominal bore and the pin permits up to 13.905732 mm nominal diameter (rounded inward here). At lever length *L* the axis shifts by at most *L* tan θ. The housing ellipse contains its nominal circular section, while the pin ellipse has maximum radius *r*/cos θ. The pocket end planes stay perpendicular to X. Check finite ends, tilted end stops and insertion separately. Axial relief also requires a passing radial check.
