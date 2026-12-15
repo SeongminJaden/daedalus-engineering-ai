@@ -4883,6 +4883,34 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Head tilt at the final exposure
+
+At bushing-2-8 the fastest decoded handoff leaves just under 101 µm
+normal clearance at level with 50 µm downward error. The smallest
+tilt tested, 0.05°, reduces this to 97.340 µm. Four of 24 decoded
+poses fall below the 100 µm reserve at each nonzero tilt. None
+intersects the surface. All source poses retain the reserve.
+
+| Tilt | Minimum source gap (µm) | Minimum decoded gap (µm) | Decoded ray range (µm) |
+| ---: | ---: | ---: | ---: |
+| 0° | 200.000 | 100.999 | 257 to 489 |
+| 0.05° | 195.063 | 97.340 | 255 to 491 |
+| 0.10° | 190.127 | 93.681 | 254 to 492 |
+| 0.25° | 175.319 | 82.703 | 250 to 497 |
+| 0.50° | 150.641 | 64.404 | 242 to 505 |
+
+Use the corresponding exposure heights of 250 µm on the source
+and 386 µm on the export. Rotate the head about its underside center
+on eight horizontal axes at 45° increments. For each orientation,
+test vertical shifts of −50, 0 and +50 µm. In head coordinates,
+clip the scene against the 8 mm square underside and the five
+registered spot footprints. Including ±25 µm depth error yields a
+common 154 to 505 µm ray interval over these sampled poses. This
+stationary check excludes intermediate orientations and motion.
+
+Run `python -m scripts.check_handoff_range --tilt` to reproduce
+the [clearance and ray bounds](workcell-web-400-handoff-tilt.json).
+
 ### Continuous spot coverage
 
 For the final level exposure, the [clipped surface heights](workcell-web-400-handoff-continuous.json)

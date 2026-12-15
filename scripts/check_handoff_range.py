@@ -9,9 +9,9 @@ import numpy as np
 import trimesh
 
 from scripts.check_bushing_transfer import mirrored_offsets, ray_heights
-from scripts.check_field_clearance import clip_xz
+from scripts.check_field_clearance import clip_xz, swept_peak
 from scripts.check_fifth_field import field_widths
-from scripts.check_oblique_spots import measure
+from scripts.check_oblique_spots import measure, pose_matrix
 
 
 def range_budget(means,standoff,allowance):
@@ -65,7 +65,38 @@ def continuous_extrema(triangles,center,half):
     return dict(min_um=float(heights.min()),max_um=float(heights.max()),patches=len(patches))
 
 
-def study(root,data,*,rays=False,continuous=False):
+def tilt_cases(triangles,sites,half,standoff,error,depth_error):
+    """Evaluate the underside and ray lengths in the rigid head frame."""
+    # Bound the rotation of every vertex before culling distant triangles.
+    angles = (0,.05,.1,.25,.5)
+    centered = triangles-[0,standoff,0]
+    reach = np.linalg.norm(centered,axis=2).max()+error
+    pad = 2*reach*math.sin(math.radians(max(angles))/2)
+    xz = centered[:,:,[0,2]]
+    keep = ((xz.min(axis=1)<=4000+pad)&(xz.max(axis=1)>=-4000-pad)).all(axis=1)
+    nearby = centered[keep]
+    cases = []
+    for angle in angles:
+        gaps,depths = [],[]
+        for axis in (range(0,360,45) if angle else [0]):
+            rot = pose_matrix(axis,angle)
+            for shift in (-error,0,error):
+                local = (nearby-[0,shift,0])@rot
+                gap = -swept_peak(local,np.zeros(2),np.zeros(2),half=4000)
+                gaps.append((gap,axis,shift))
+                for site in sites:
+                    patch = continuous_extrema(local,site,half)
+                    depths.extend([-patch["max_um"],-patch["min_um"]])
+        gap,axis,shift = min(gaps)
+        cases.append(dict(tilt_deg=angle,poses=len(gaps),min_normal_gap_um=gap,
+                          limiting_axis_deg=axis,limiting_shift_um=shift,
+                          below_reserve=sum(g<100 for g,_,_ in gaps),
+                          range_um=[math.floor(min(depths)-depth_error),math.ceil(max(depths)+depth_error)]))
+    return cases
+
+
+def study(root,data,*,rays=False,continuous=False,tilt=False):
+    continuous = continuous or tilt
     rays = rays or continuous
     raw = {k:(data/f"workcell-web-400-{k}.json").read_bytes()
            for k in ("return-handoff","return-tracking","diagonal","magnitudes")}
@@ -137,18 +168,32 @@ def study(root,data,*,rays=False,continuous=False):
             results[filename]["ray_extrema"] = extrema
         if continuous:
             results[filename]["continuous_sites"] = patches
+        if tilt:
+            fastest = min(handoff["results"][filename]["cases"],key=lambda c:c["total_ms"])
+            selected, = [c for c in rows if c["peak_um"]==fastest["peak_um"]]
+            relative = triangles-[pivot[0],0,pivot[1]]
+            sites = local[active]+[dx,dz]
+            results[filename]["tested_standoff_um"] = selected["standoff_um"]
+            results[filename]["tilt_cases"] = tilt_cases(relative,sites,40+radius,
+                selected["standoff_um"],t["vertical_loss_um"],1000*control["depth_bound_mm"])
     ranges = [c["required_um"] for r in results.values() for c in r["cases"]]
-    return dict(inputs={k:hashlib.sha256(v).hexdigest() for k,v in raw.items()},
+    report = dict(inputs={k:hashlib.sha256(v).hexdigest() for k,v in raw.items()},
                 target=handoff["target"],registrations=len(visible),visible_pairs=int(visible.sum()),
                 site_indices=np.flatnonzero(active).tolist(),common_um=[min(x for x,y in ranges),max(y for x,y in ranges)],
                 results=results)
+    if tilt:
+        report["level_common_um"] = report.pop("common_um")
+        spans = [c["range_um"] for r in results.values() for c in r["tilt_cases"]]
+        report["tested_common_um"] = [min(x for x,y in spans),max(y for x,y in spans)]
+    return report
 
 
 if __name__=="__main__":
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--tilt",action="store_true",help="Check the fastest handoff at small head tilts")
     parser.add_argument("--continuous",action="store_true",help="Clip full spot footprints against the scene")
     parser.add_argument("--rays",action="store_true",help="Check individual rays in the full scene")
     args = parser.parse_args()
     print(json.dumps(study(Path("artifacts/beta/complex-workcell-001"),Path("docs/physical_ai"),
-                           rays=args.rays,continuous=args.continuous),
+                           rays=args.rays,continuous=args.continuous,tilt=args.tilt),
                      indent=2,allow_nan=False))

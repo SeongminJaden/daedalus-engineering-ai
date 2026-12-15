@@ -262,8 +262,36 @@ def export_collision_urdf(data, destination, *, max_error_um=None, manufacturing
     destination.write_text(_shaft_urdf(blank,mesh.name,collision_blank=envelope,sectors=sectors),encoding="utf-8")
 
 
+def _axial_positioning(low, high, step_mm, uncertainty_mm):
+    from fractions import Fraction
+
+    uncertainty = Fraction(str(uncertainty_mm or 0))
+    left,right = low+uncertainty,high-uncertainty
+    result = dict(position_uncertainty_mm=float(uncertainty),step_mm=step_mm,
+                  robust_command_interval_mm=[float(left),float(right)] if left<=right else None,
+                  zero_command_passes=left<=0<=right,feasible=False)
+    if low>high:
+        return dict(result,status="pocket_too_short")
+    if left>right:
+        return dict(result,status="uncertainty_exceeds_pocket")
+    middle = (left+right)/2
+    command = middle
+    if step_mm is not None:
+        step = Fraction(str(step_mm))
+        first,last = math.ceil(left/step),math.floor(right/step)
+        if first>last:
+            return dict(result,status="no_grid_position",grid_count=0)
+        # On an exact midpoint tie choose the smaller signed index.
+        index = min(last,max(first,math.ceil(middle/step-Fraction(1,2))))
+        command = index*step
+        result.update(first_grid_index=first,last_grid_index=last,grid_count=last-first+1,recommended_index=index)
+    return dict(result,status="feasible",feasible=True,recommended_command_mm=float(command),
+                recommended_command_exact_mm=str(command),worst_left_margin_mm=float(command-left),
+                worst_right_margin_mm=float(right-command),worst_end_margin_mm=float(min(command-left,right-command)))
+
+
 def check_collision_fit(path, housing_bore_mm, pin_diameter_mm, radial_clearance_mm=0., *,
-                        pocket_x_mm=None, end_clearance_mm=None):
+                        pocket_x_mm=None, end_clearance_mm=None, axial_step_mm=None, axial_uncertainty_mm=None):
     """Check coaxial cylindrical counterparts against the emitted axial box compound."""
     from xml.etree import ElementTree as ET
 
@@ -271,8 +299,13 @@ def check_collision_fit(path, housing_bore_mm, pin_diameter_mm, radial_clearance
            for v in (housing_bore_mm,pin_diameter_mm,radial_clearance_mm)) or housing_bore_mm<=0 or pin_diameter_mm<=0:
         raise ValueError("Housing and pin diameters must be positive and required radial clearance nonnegative")
     from fractions import Fraction
-    if pocket_x_mm is None and end_clearance_mm is not None:
-        raise ValueError("End clearance requires a pocket")
+    positioning = axial_step_mm is not None or axial_uncertainty_mm is not None
+    if axial_step_mm is not None and (type(axial_step_mm) not in (int,float) or not math.isfinite(axial_step_mm) or axial_step_mm<=0):
+        raise ValueError("Axial step must be positive and finite")
+    if axial_uncertainty_mm is not None and (type(axial_uncertainty_mm) not in (int,float) or not math.isfinite(axial_uncertainty_mm) or axial_uncertainty_mm<0):
+        raise ValueError("Axial uncertainty must be nonnegative and finite")
+    if pocket_x_mm is None and (end_clearance_mm is not None or positioning):
+        raise ValueError("Axial positioning and end clearance require a pocket")
     if pocket_x_mm is not None:
         if (not isinstance(pocket_x_mm,(tuple,list)) or len(pocket_x_mm)!=2 or
                 any(type(v) not in (int,float) or not math.isfinite(v) for v in pocket_x_mm) or pocket_x_mm[0]>=pocket_x_mm[1]):
@@ -336,6 +369,11 @@ def check_collision_fit(path, housing_bore_mm, pin_diameter_mm, radial_clearance
         report["radial_passes"] = report["passes"]
         report["passes"] = report["radial_passes"] and nominal
         report["combined_fit_after_axial_translation"] = report["radial_passes"] and feasible
+        if positioning:
+            commands = _axial_positioning(low,high,axial_step_mm,axial_uncertainty_mm)
+            report["axial_pocket"]["positioning"] = commands
+            report["passes"] = report["radial_passes"] and commands["zero_command_passes"]
+            report["combined_fit_after_axial_translation"] = report["radial_passes"] and commands["feasible"]
     return report
 
 
@@ -408,7 +446,11 @@ if __name__ == "__main__":
     parser.add_argument("--radial-clearance-mm",type=float)
     parser.add_argument("--pocket-x-mm",type=float,nargs=2,metavar=("LEFT","RIGHT"),help="Pocket plane coordinates along link X in mm")
     parser.add_argument("--end-clearance-mm",type=float,help="Required clearance at each pocket end")
+    parser.add_argument("--axial-step-mm",type=float,help="Optional zero-origin signed command grid step")
+    parser.add_argument("--axial-uncertainty-mm",type=float,help="Symmetric error bound on actual axial position")
     args = parser.parse_args()
+    if (args.axial_step_mm is not None or args.axial_uncertainty_mm is not None) and args.pocket_x_mm is None:
+        parser.error("Axial command settings require --pocket-x-mm")
     if args.end_clearance_mm is not None and args.pocket_x_mm is None:
         parser.error("--end-clearance-mm requires --pocket-x-mm")
     if args.check_collision_fit and (args.housing_bore_mm is None or args.pin_diameter_mm is None):
@@ -429,7 +471,8 @@ if __name__ == "__main__":
         import json
         print(json.dumps(check_collision_fit(args.check_collision_fit,args.housing_bore_mm,args.pin_diameter_mm,
                                              args.radial_clearance_mm or 0.,pocket_x_mm=args.pocket_x_mm,
-                                             end_clearance_mm=args.end_clearance_mm),indent=2,allow_nan=False))
+                                             end_clearance_mm=args.end_clearance_mm,axial_step_mm=args.axial_step_mm,
+                                             axial_uncertainty_mm=args.axial_uncertainty_mm),indent=2,allow_nan=False))
     elif args.collision_urdf:
         export_collision_urdf(root/"docs/physical_ai",args.collision_urdf,max_error_um=args.max_diametral_error_um,
                               manufacturing_envelope=args.manufacturing_envelope,center_offset_um=args.center_offset_um or 0.,

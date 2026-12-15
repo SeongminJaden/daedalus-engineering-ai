@@ -1711,3 +1711,30 @@ def test_continuous_handoff_agrees_with_sampled_extremes():
         assert abs(min(s["min_um"] for s in sites)-fine["min_um"])<1e-6
         assert abs(max(s["max_um"] for s in sites)-fine["max_um"])<1e-6
         assert row["cases"]==prior["results"][name]["cases"]
+
+
+def test_tilt_clearance_matches_an_infinite_plane_at_the_low_corner():
+    from scripts.check_handoff_range import tilt_cases
+
+    plane = np.array([[[-20000,0,-20000],[30000,0,-20000],[-20000,0,30000]]])
+    for case in tilt_cases(plane,[np.zeros(2)],50,250,50,25):
+        theta = np.deg2rad(case["tilt_deg"])
+        expected = (200-4000*np.sqrt(2)*np.sin(theta))/np.cos(theta)
+        assert np.isclose(case["min_normal_gap_um"],expected,atol=1e-8,rtol=0)
+        assert case["below_reserve"]==0
+
+
+def test_final_handoff_tilt_loses_reserve_without_contact():
+    import json
+
+    report = json.loads(REFERENCE.with_name("workcell-web-400-handoff-tilt.json").read_text())
+    prior = json.loads(REFERENCE.with_name("workcell-web-400-handoff-continuous.json").read_text())
+    assert report["inputs"]==prior["inputs"]
+    assert report["level_common_um"]==prior["common_um"]
+    assert report["tested_common_um"]==[154,505]
+    for name,row in report["results"].items():
+        level,*tilted = row["tilt_cases"]
+        assert level["range_um"]==row["cases"][-1]["required_um"]
+        assert level["min_normal_gap_um"]>=100
+        assert all(c["poses"]==24 and c["min_normal_gap_um"]>0 for c in tilted)
+        assert all(c["below_reserve"]==(4 if name=="decoded.glb" else 0) for c in tilted)

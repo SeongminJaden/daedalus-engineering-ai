@@ -326,3 +326,22 @@ def test_axial_pocket_reposition_touch_and_infeasible_cases():
     for pocket,clearance in (((2,1),0),((0,float("nan")),0),((0,201),-.1),(None,.1)):
         with pytest.raises(ValueError):
             check(pocket,clearance)
+
+
+def test_axial_grid_tracking_selection_and_distinct_infeasibility():
+    path = Path(__file__).resolve().parents[1]/"docs/physical_ai/transfer-shaft-collision.urdf"
+    def check(left,right,step=.01,error=.005):
+        return drawing.check_collision_fit(path,21,13,pocket_x_mm=[left,right],end_clearance_mm=.08,
+                                          axial_step_mm=step,axial_uncertainty_mm=error)["axial_pocket"]["positioning"]
+    report = check(-.1,200.12)
+    assert report["first_grid_index"]==-1 and report["last_grid_index"]==3
+    assert report["recommended_command_mm"]==.01 and report["worst_end_margin_mm"]==.025
+    assert check(-.081,200.081)["status"]=="uncertainty_exceeds_pocket"
+    assert check(-.077,200.084,error=0)["status"]=="no_grid_position"
+    assert check(-.07,200.07)["status"]=="pocket_too_short"
+    tie = check(-.11,200.10,step=.01,error=0)
+    assert tie["recommended_command_mm"]==-.01
+    with pytest.raises(ValueError):
+        check(-.1,200.12,step=0)
+    with pytest.raises(ValueError):
+        check(-.1,200.12,error=float("nan"))

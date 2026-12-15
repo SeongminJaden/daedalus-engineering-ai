@@ -14172,3 +14172,15 @@ confirmed the 174 to 491 µm interval. Next, test range sensitivity
 to small head tilt while checking underside clearance. WEB guide
 reviewed. Sign-in still blocks verification of the last confirmed
 13 pending reports and 43 credits. No upload or new report.
+
+### Discrete shaft positioning and exposure tilt
+
+2026-12-16 KST. The loaded shaft fit example admits 0, +10 and
++20 µm commands on a 10 µm grid with ±5 µm uncertainty. The +10 µm
+command retains 13.735 µm beyond the required clearance at each end.
+
+[Job 400 exposure tilt](pai-2-compression.md#head-tilt-at-the-final-exposure)
+reduced the minimum decoded clearance to 64.404 µm at 0.5°. Next,
+size the lift correction and recheck the ray interval after moving
+the head. WEB guide reviewed. Sign-in still blocks refreshing the
+last confirmed 13 pending reports and 43 credits. No upload or report.
