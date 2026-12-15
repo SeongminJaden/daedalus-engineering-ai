@@ -9420,3 +9420,30 @@ margin is **0.086772 N·m**. The ideal point-contact model still reports
 an unsupported torsion. Actual contact area, pressure distribution and
 friction under the intended preload need measurement. This screen omits
 pad deformation, detachment, transient grip forces and body rotational inertia.
+
+#### Limit mean contact pressure on each pad
+
+For the previous 2 mm pads, impose an illustrative 20 MPa mean-pressure
+ceiling. Use an allowable established for the actual part and pad material
+when interpreting this screen.
+
+```sh
+jq '.static_holding_path.parallel_jaw_grasp.max_mean_pad_pressure_pa=20000000' \
+  /tmp/daedalus-finite-pad.json > /tmp/daedalus-pad-pressure.json
+d=docs/physical_ai
+.venv/bin/python -m projects.manipulator.drive_mount_gravity \
+  "$d/offset-grip-flex-bom.csv" "$d/offset-grip-flex-masses.json" \
+  "$d/offset-grip-mount-poses.json" --static-loads /tmp/daedalus-pad-pressure.json \
+  | jq '.static_holding.static_holding_path.parallel_jaw_grasp.soft_finger_pad |
+        {passes,required_pad_radius_m,pressure}'
+```
+
+The positive-normal jaw reaches **31.9561 MPa at 4.0 s**. The opposing jaw
+reaches **15.8767 MPa at 3.0 s**. Each pressure is its compressive normal
+reaction divided by the full circular contact area. At 300 N mean preload
+the pressure criterion increases the minimum common effective radius from
+0.992032 mm for torsion alone to **2.528086 mm** rounded upward. The
+reported radius covers both jaws and all loaded samples. A tangential
+overload or positive torsion demand with zero friction reserve leaves the
+required radius undefined. Mean pressure assumes full contact and excludes
+local edge pressure and material deformation.

@@ -2058,3 +2058,27 @@ def test_soft_pad_shared_friction_budget_radius_replay_and_saturation():
     assert run([0,0,0],preload_per_jaw_n=9)["pad"]["status"]=="tangential_or_normal_overload"
     for change in (dict(soft_finger_pad_radius_m=0),dict(soft_finger_pad_radius_m=math.inf),dict(preload_per_jaw_n=None)):
         with pytest.raises(ValueError): _parallel_jaw_inputs(dict(spec,**change))
+
+
+def test_soft_pad_pressure_per_side_governs_radius_and_preserves_impossible_grasp():
+    import numpy as np
+    from projects.manipulator.drive_mount_gravity import _parallel_jaw_demand,_parallel_jaw_inputs
+    spec = dict(jaw_normal_tool=[1,0,0],friction_coefficient=.5,preload_per_jaw_n=20,
+                contact_spacing_m=.1,contact_midpoint_tool_m=[0,0,0],soft_finger_pad_radius_m=.02,
+                max_mean_pad_pressure_pa=1e4)
+    def run(force,**change):
+        return _parallel_jaw_demand(np.asarray(force,dtype=float),np.eye(3),
+                                    _parallel_jaw_inputs(dict(spec,**change)),[0,0,0])["pad"]
+    r = run([8,0,0])
+    assert r["status"]=="mean_pressure_exceeded" and not r["passes"]
+    assert r["pressure_by_side"]["plus"]["mean_pressure_pa"]==pytest.approx(24/(math.pi*.02**2))
+    assert r["pressure_by_side"]["minus"]["mean_pressure_pa"]==pytest.approx(16/(math.pi*.02**2))
+    assert r["governing_radius_criteria"]==["pressure_plus"]
+    assert run([-8,0,0])["governing_radius_criteria"]==["pressure_minus"]
+    assert set(run([0,0,0])["governing_radius_criteria"])=={"pressure_minus","pressure_plus"}
+    radius = r["required_pad_radius_m"]
+    assert run([8,0,0],soft_finger_pad_radius_m=radius)["passes"]
+    assert not run([8,0,0],soft_finger_pad_radius_m=math.nextafter(radius,0.))["passes"]
+    assert run([0,60,0])["required_pad_radius_m"] is None
+    for value in (0,True,-1,math.nan):
+        with pytest.raises(ValueError): _parallel_jaw_inputs(dict(spec,max_mean_pad_pressure_pa=value))

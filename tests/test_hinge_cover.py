@@ -373,3 +373,12 @@ def test_three_visit_plan_replaces_one_visit_without_double_counting():
     rows = json.loads(REFERENCE.with_name("workcell-web-400-three-visits.json").read_text())
     assert len(rows["cases"])==12
     assert rows["held_out_total"]==[23,17,10]
+
+
+def test_probe_order_consumes_one_loss_budget_and_counts_only_travel_before_stop():
+    from scripts.check_probe_order import evaluate
+    parts = [{"minimum_outliers":v} for v in ([1,0,2,0],[0,0,0,0],[3,0,0,0])]
+    result = evaluate(parts,(0,2,3,1),2)
+    assert result["stop_histogram"]==[1,1,0,1]
+    assert result["visits"]==7 and result["quarter_turns"]==7
+    assert evaluate(parts,(0,2,3,1),0)["visits"]==6

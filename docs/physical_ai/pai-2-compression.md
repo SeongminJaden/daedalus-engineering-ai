@@ -4883,6 +4883,36 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Stopping after the first height discrepancy
+
+For a binary comparison we can stop inspecting each part after one
+reading exceeds the height gate. Otherwise we visit all four directions.
+The source passed all sampled shifts. With independent registration by
+visit, the worst-case stopping visit is the first prefix whose cumulative
+minimum export outlier count exceeds the part's loss budget. If no prefix
+qualifies we charge all four visits. An incomplete scan cannot localize
+every affected region.
+
+| Lost readings per part | Protected parts | Original visits | Best fitted visits | Excluded-tray visits |
+| ---: | ---: | ---: | ---: | ---: |
+| 0 | 23 | 100 | 92 | 96 |
+| 1 | 19 | 115 | 112 | 118 |
+| 2 | 13 | 123 | 123 | 129 |
+
+Each count covers 36 parts with four readings per visit. Exhaustive
+inspection costs 144 visits. We compared all 24 direction orders and
+used ascending angle order to break ties. With no loss, the fitted
+sequence 0°, 180°, 270°, 90° saved eight visits but required 95
+quarter-turns of travel between visits compared with 64 in the original
+sequence. Entry and exit travel are excluded. With two losses the
+original order already minimizes visits. Fitting on three trays and
+testing the fourth increased the total to 129. Keep the original order
+for a future two-loss comparison.
+
+Run `python -m scripts.check_probe_order` for [visit counts, travel
+and folds](workcell-web-400-probe-order.json). This replay uses the
+archived four-direction minima. Actual acquisition times are unknown.
+
 ### Three visits at a fixed reading budget
 
 We compared all twelve ways to omit one direction and double the

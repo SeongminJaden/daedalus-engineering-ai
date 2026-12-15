@@ -1,0 +1,333 @@
+{
+  "sha256": {
+    "workcell.glb": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+    "decoded.glb": "37e6db59740c0376ad0824230ffd6ae00113530ef4f37d8edb8c2a03b02629cb"
+  },
+  "control_sha256": "b476ef08e1ecb032f6b83b959c83009bf699a71377df7dcd18372775d2943b7b",
+  "worst_cases": [
+    {
+      "losses": 0,
+      "protected": 23,
+      "original": {
+        "quarter_turns": 64,
+        "angles_deg": [
+          0,
+          90,
+          180,
+          270
+        ],
+        "visits": 100,
+        "stop_histogram": [
+          11,
+          2,
+          7,
+          16
+        ]
+      },
+      "optimized": {
+        "quarter_turns": 95,
+        "angles_deg": [
+          0,
+          180,
+          270,
+          90
+        ],
+        "visits": 92,
+        "stop_histogram": [
+          11,
+          8,
+          3,
+          14
+        ]
+      },
+      "excluded_visits": 96,
+      "excluded_quarter_turns": 103,
+      "folds": [
+        {
+          "tray": 0,
+          "quarter_turns": 40,
+          "angles_deg": [
+            180,
+            0,
+            270,
+            90
+          ],
+          "visits": 33,
+          "stop_histogram": [
+            0,
+            1,
+            1,
+            7
+          ]
+        },
+        {
+          "tray": 1,
+          "quarter_turns": 24,
+          "angles_deg": [
+            0,
+            180,
+            270,
+            90
+          ],
+          "visits": 23,
+          "stop_histogram": [
+            2,
+            3,
+            1,
+            3
+          ]
+        },
+        {
+          "tray": 2,
+          "quarter_turns": 21,
+          "angles_deg": [
+            0,
+            180,
+            270,
+            90
+          ],
+          "visits": 21,
+          "stop_histogram": [
+            3,
+            3,
+            0,
+            3
+          ]
+        },
+        {
+          "tray": 3,
+          "quarter_turns": 18,
+          "angles_deg": [
+            180,
+            0,
+            270,
+            90
+          ],
+          "visits": 19,
+          "stop_histogram": [
+            2,
+            5,
+            1,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "losses": 1,
+      "protected": 19,
+      "original": {
+        "quarter_turns": 79,
+        "angles_deg": [
+          0,
+          90,
+          180,
+          270
+        ],
+        "visits": 115,
+        "stop_histogram": [
+          6,
+          4,
+          3,
+          23
+        ]
+      },
+      "optimized": {
+        "quarter_turns": 126,
+        "angles_deg": [
+          0,
+          180,
+          270,
+          90
+        ],
+        "visits": 112,
+        "stop_histogram": [
+          6,
+          4,
+          6,
+          20
+        ]
+      },
+      "excluded_visits": 118,
+      "excluded_quarter_turns": 128,
+      "folds": [
+        {
+          "tray": 0,
+          "quarter_turns": 40,
+          "angles_deg": [
+            0,
+            180,
+            270,
+            90
+          ],
+          "visits": 33,
+          "stop_histogram": [
+            1,
+            0,
+            0,
+            8
+          ]
+        },
+        {
+          "tray": 1,
+          "quarter_turns": 28,
+          "angles_deg": [
+            0,
+            90,
+            270,
+            180
+          ],
+          "visits": 30,
+          "stop_histogram": [
+            2,
+            0,
+            0,
+            7
+          ]
+        },
+        {
+          "tray": 2,
+          "quarter_turns": 33,
+          "angles_deg": [
+            0,
+            180,
+            270,
+            90
+          ],
+          "visits": 29,
+          "stop_histogram": [
+            1,
+            1,
+            2,
+            5
+          ]
+        },
+        {
+          "tray": 3,
+          "quarter_turns": 27,
+          "angles_deg": [
+            0,
+            180,
+            270,
+            90
+          ],
+          "visits": 26,
+          "stop_histogram": [
+            2,
+            0,
+            4,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "losses": 2,
+      "protected": 13,
+      "original": {
+        "quarter_turns": 87,
+        "angles_deg": [
+          0,
+          90,
+          180,
+          270
+        ],
+        "visits": 123,
+        "stop_histogram": [
+          4,
+          3,
+          3,
+          26
+        ]
+      },
+      "optimized": {
+        "quarter_turns": 87,
+        "angles_deg": [
+          0,
+          90,
+          180,
+          270
+        ],
+        "visits": 123,
+        "stop_histogram": [
+          4,
+          3,
+          3,
+          26
+        ]
+      },
+      "excluded_visits": 129,
+      "excluded_quarter_turns": 108,
+      "folds": [
+        {
+          "tray": 0,
+          "quarter_turns": 24,
+          "angles_deg": [
+            0,
+            90,
+            180,
+            270
+          ],
+          "visits": 33,
+          "stop_histogram": [
+            1,
+            0,
+            0,
+            8
+          ]
+        },
+        {
+          "tray": 1,
+          "quarter_turns": 23,
+          "angles_deg": [
+            270,
+            0,
+            90,
+            180
+          ],
+          "visits": 32,
+          "stop_histogram": [
+            0,
+            2,
+            0,
+            7
+          ]
+        },
+        {
+          "tray": 2,
+          "quarter_turns": 22,
+          "angles_deg": [
+            0,
+            90,
+            180,
+            270
+          ],
+          "visits": 31,
+          "stop_histogram": [
+            1,
+            1,
+            0,
+            7
+          ]
+        },
+        {
+          "tray": 3,
+          "quarter_turns": 39,
+          "angles_deg": [
+            0,
+            180,
+            90,
+            270
+          ],
+          "visits": 33,
+          "stop_histogram": [
+            0,
+            0,
+            3,
+            6
+          ]
+        }
+      ]
+    }
+  ]
+}

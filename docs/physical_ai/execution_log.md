@@ -12893,3 +12893,35 @@ WEB job 400 [three-visit comparison](pai-2-compression.md#three-visits-at-a-fixe
 favored keeping the four-visit control after excluding each tray.
 The guide and report queue were checked. All 13 issues remained New
 without replies. No new upload or report. Balance 43 credits.
+
+### Mean pressure and preload selection
+
+2026-12-15. We [bounded the mean pressure at each pad](../../core/assembly/README.md#limit-mean-contact-pressure-on-each-pad)
+for the 20.61 kg eccentric transfer. We retained the +5 mm X offset,
+80 mm contact spacing and friction coefficient 0.4. The assumed
+0.5 MPa mean pressure limit illustrates the calculation. It is not a
+measured material rating.
+
+| Mean preload per jaw | Effective radius | Required common radius | Governing result |
+| ---: | ---: | ---: | --- |
+| 250 N | 16 mm | No feasible radius | Force overload |
+| 275 N | 16 mm | 16.378 mm | Insufficient torsion capacity |
+| 300 N | 16 mm | 15.982 mm | Pass |
+| 325 N | 16 mm | 16.472 mm | Excess pressure |
+| 350 N | 16 mm | 16.948 mm | Excess pressure |
+| 300 N | 15 mm | 15.982 mm | Excess pressure |
+
+Required radii are rounded upward to 0.001 mm. The original 15 mm
+candidate passed the torsion screen but reached 0.56754 MPa. At
+16 mm and 300 N the positive-normal jaw reached 0.49882 MPa at
+4.3 s. The small remaining margin depends on full circular contact.
+Check actual contact area, material limits and edge pressure before
+selecting a pad.
+
+Run `python -m scripts.check_transfer_holding --pressure` for
+[per-side pressure and radius witnesses](offset-grip-transfer-pressure.json).
+
+WEB job 400 [early stopping](pai-2-compression.md#stopping-after-the-first-height-discrepancy)
+retained binary coverage while reducing the worst-case visit count.
+The guide and report queue were checked. All 13 reports remained
+New without replies. No upload or report. Balance 43 credits.
