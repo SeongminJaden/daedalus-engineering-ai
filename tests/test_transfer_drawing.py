@@ -810,3 +810,22 @@ def test_selected_mount_channel_tolerance_sizing_replays_opposite_sides():
             failed = bounds.copy()
             failed[i] = s["next_error_mm"]
             assert s["replay_passes"] and not s["next_passes"] and run(failed,reserve) is None
+
+
+def test_common_channel_shop_frontier_matches_independent_pair_trials():
+    path = Path(__file__).resolve().parents[1]/"docs/physical_ai/transfer-shaft-collision.urdf"
+    spec = dict(mating_axis_pivot_x_mm=100,pocket_x_mm=(-1,201),housing_axis_tilt_deg=0,pin_axis_tilt_deg=0,
+                mating_pivot_window_mm=(90,110),size_mating_pivot_interval=True,pivot_grid_step_mm=100,
+                pivot_bracket_overhangs_mm=(1,1),pivot_service_clearance_mm=1,pivot_keepouts_mm=[(105,110),(91,94)])
+    def study(**options):
+        return drawing.check_collision_fit(path,20,13,.08,**spec,**options)["mating_axis_tilt"]["pivot_design"]["placement"]
+    report = study(pivot_shop_tolerances_mm=[1,2,3,1],pivot_channel_shop_tolerances_mm=[0,1,2,4,1])
+    pairs = report["joint_shop_tolerance_comparison"]
+    assert len(pairs["candidates"])==12
+    for row in pairs["candidates"]:
+        direct = study(pivot_location_tolerance_mm=row["shop_tolerance_mm"],pivot_keepout_tolerances_mm=[row["common_channel_tolerance_mm"]]*2)
+        assert (row["status"],row["available_count"])==(direct["status"],direct["grid"]["count"])
+    assert [(r["shop_tolerance_mm"],r["common_channel_tolerance_mm"]) for r in pairs["frontier"]]==[(1,2),(2,1),(3,0)]
+    assert study(pivot_shop_tolerances_mm=[4],pivot_channel_shop_tolerances_mm=[1])["joint_shop_tolerance_comparison"]["frontier"]==[]
+    with pytest.raises(ValueError):
+        study(pivot_shop_tolerances_mm=[1],pivot_channel_shop_tolerances_mm=[float("inf")])

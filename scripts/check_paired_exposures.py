@@ -11,13 +11,13 @@ from scripts.check_fifth_field import field_widths
 from scripts.check_handoff_range import tilt_cases
 
 
-def exposure_sites(pattern,pivot,square):
+def exposure_sites(pattern,pivot,square,*,roll=45):
     """Select sites retained for every offset on the calibrated grid."""
     local = pattern-pivot
     axis = np.arange(-50,51,5)
     shifts = np.array([(x,z) for x in axis for z in axis])
     include = np.abs(shifts-square["center_um"]).max(axis=1)<=square["radius_um"]
-    visible = field_widths(local,45,5,200)[include]<=4500
+    visible = field_widths(local,roll,5,200)[include]<=4500
     active = visible.all(axis=0)
     if not active.any() or not np.array_equal(active,visible.any(axis=0)):
         raise ValueError("Expected a stable nonempty set of visible sites")

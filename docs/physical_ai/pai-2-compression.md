@@ -4883,6 +4883,35 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Scene occlusion across the six-stop circuit
+
+We extended the [relocated stop comparison](#first-returns-at-the-relocated-stop)
+to the other five active views. Each ray compares the complete scene
+against the isolated bushing from the same mesh. The counts include
+the source and decoded scenes. Repeated exposures reuse the same rays.
+
+| Direction | Offset (µm) | Paired rays |
+| --- | ---: | ---: |
+| 0° | −1000 | 11,205,810 |
+| 90° | −750 | 11,205,810 |
+| 90° | +1000 | 11,205,810 |
+| 180° | −750 | 11,205,810 |
+| 270° | +250 | 8,964,648 |
+| 292.5° | −250 | 8,964,648 |
+
+No first-return depth changed across 62,752,536 comparisons.
+At 2 µm independent residual height error, each of the eleven decoded
+targets retains four readings after removing the two strongest
+directions. The source retains zero. Surrounding geometry therefore
+does not explain the sampled discrepancy at these stops. This result
+covers the modeled rays at 930 µm standoff. It excludes motion blur,
+optical material response and physical sensor noise.
+
+Run `python -m scripts.check_relocated_occlusion --remaining` for the
+[five additional views](workcell-web-400-remaining-occlusion.json).
+The six-stop regression combines these results with the archived
+0° view and recomputes the decision from the scene ranks.
+
 ### First returns at the relocated stop
 
 At the 0°/−1000 µm stop, does surrounding geometry obscure any of the
@@ -4905,8 +4934,7 @@ used to select candidate scene triangles.
 
 Recomputing the 25 registration offsets from the scene rays changes
 the archived rank minima by less than 10⁻⁹ µm. This rules out a change
-in the sampled depth decision from occlusion at this stop. It leaves
-the other five stops and physical sensor behavior untested here.
+in the sampled depth decision from occlusion at this stop. The six-stop comparison above extends this test to the full schedule.
 
 Run `python -m scripts.check_relocated_occlusion` for the [depth
 and rank comparisons](workcell-web-400-relocated-occlusion.json).

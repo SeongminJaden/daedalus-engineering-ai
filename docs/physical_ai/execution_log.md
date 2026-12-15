@@ -14470,3 +14470,16 @@ found no changed depths in 11,205,810 paired rays. Next, verify
 the remaining five stops under the same scene comparison. WEB guide
 reviewed. Sign-in prevents refreshing the last observed 13 pending
 reports and 43 credits. No upload, report or credit use.
+
+### Joint shop tolerances and six-stop scene comparison
+
+2026-12-16 KST. Comparing 16 tolerance pairs leaves two nondominated
+bracket/channel choices at X = 92 mm. The static model accepts
+±1.25/±0.4 mm and ±1.5/±0.1 mm. No cost ordering is assumed.
+
+The [job 400 six-stop comparison](pai-2-compression.md#scene-occlusion-across-the-six-stop-circuit)
+found zero depth changes from surrounding geometry across 62,752,536
+paired rays. Next, isolate the effects of shared height bias versus
+independent errors on the six-stop decision. WEB guide checked.
+Sign-in prevents refreshing the last observed 13 pending reports
+and 43 credits. No upload, report or credit use.

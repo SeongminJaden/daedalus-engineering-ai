@@ -2367,3 +2367,33 @@ def test_relocated_occlusion_detects_front_surface_and_preserves_archived_ranks(
             assert row["changed"]==0 and row["max_delta_um"]==0
             expected, = prior["results"][filename][name]
             assert np.allclose(row["floor_um"],expected,atol=1e-9,rtol=0)
+
+
+def test_six_stop_full_scene_decisions_after_direction_loss():
+    import hashlib
+    import json
+    from scripts.check_site_omission import retained
+
+    data = REFERENCE.parent
+    def read(key):
+        return json.loads((data/f"workcell-web-400-{key}.json").read_text())
+    report = read("remaining-occlusion")
+    for key,digest in report["inputs"].items():
+        assert hashlib.sha256((data/f"workcell-web-400-{key}.json").read_bytes()).hexdigest()==digest
+    plan = read("height-recovery")
+    choice, = plan["plans"]
+    views = report["views"]+[dict(stop=choice["stop"],**read("relocated-occlusion"))]
+    stops = [s for s,n in zip(plan["stops"]+[choice["stop"]],choice["counts"],strict=True) if n]
+    assert [v["stop"] for v in views]==stops
+    counts = [n for n in choice["counts"] if n]
+    for filename in ("workcell.glb","decoded.glb"):
+        for name in plan["minima"]:
+            minima = []
+            for view in views:
+                row = view["results"][filename][name]
+                assert row["rays"]==7*33*21*21*len(view["site_ids"])
+                assert np.hypot(view["max_radius_um"],row["far_um"])<6000
+                assert row["changed"]==0 and row["max_delta_um"]==0
+                assert row["rank_delta_um"]<1e-9
+                minima.append(sum(x>227 for x in row["floor_um"]))
+            assert retained(minima,stops,counts)==(0 if filename=="workcell.glb" else 4)
