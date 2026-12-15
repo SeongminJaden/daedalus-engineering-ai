@@ -1,0 +1,927 @@
+{
+  "inputs": {
+    "paired-exposures": "1c466246af1a68330d62b2532667683a38d778d6f13f43f70ab8c74573d4f392",
+    "diagonal": "7d8cd463731f2d7ccfc451f9afe947e39ad2958d6ede85adaabe66fa87300bbb",
+    "magnitudes": "fad41b34ae597013d64b487aec07a9117bc95e6d1e7442e4ddec3bb15a2e6224",
+    "three-dropouts": "ae9e609bf11f09d7a36a96f4f55db821dcd37d92dac3fb2818989a0dc3f59211",
+    "tilt": "ad17defe1058050f740f2d10bb594ea0d589e827def2854bb6658386605ed0f3"
+  },
+  "threshold_um": 225.0,
+  "archive_standoff_um": 931,
+  "site_ids": [
+    1,
+    2,
+    5,
+    6
+  ],
+  "results": {
+    "workcell.glb": {
+      "local_combinations": 2475,
+      "local_site_hits": 0,
+      "local_peak_abs_um": 0.0004768371582599684,
+      "rows": [
+        {
+          "name": "bushing-0-0",
+          "stop_minima": [
+            0,
+            0
+          ],
+          "retained": [
+            0,
+            0
+          ],
+          "site_hits": 0
+        },
+        {
+          "name": "bushing-0-1",
+          "stop_minima": [
+            0,
+            0
+          ],
+          "retained": [
+            0,
+            0
+          ],
+          "site_hits": 0
+        },
+        {
+          "name": "bushing-0-2",
+          "stop_minima": [
+            0,
+            0
+          ],
+          "retained": [
+            0,
+            0
+          ],
+          "site_hits": 0
+        },
+        {
+          "name": "bushing-0-3",
+          "stop_minima": [
+            0,
+            0
+          ],
+          "retained": [
+            0,
+            0
+          ],
+          "site_hits": 0
+        },
+        {
+          "name": "bushing-0-4",
+          "stop_minima": [
+            0,
+            0
+          ],
+          "retained": [
+            0,
+            0
+          ],
+          "site_hits": 0
+        },
+        {
+          "name": "bushing-0-5",
+          "stop_minima": [
+            0,
+            0
+          ],
+          "retained": [
+            0,
+            0
+          ],
+          "site_hits": 0
+        },
+        {
+          "name": "bushing-0-6",
+          "stop_minima": [
+            0,
+            0
+          ],
+          "retained": [
+            0,
+            0
+          ],
+          "site_hits": 0
+        },
+        {
+          "name": "bushing-0-7",
+          "stop_minima": [
+            0,
+            0
+          ],
+          "retained": [
+            0,
+            0
+          ],
+          "site_hits": 0
+        },
+        {
+          "name": "bushing-0-8",
+          "stop_minima": [
+            0,
+            0
+          ],
+          "retained": [
+            0,
+            0
+          ],
+          "site_hits": 0
+        },
+        {
+          "name": "bushing-1-0",
+          "stop_minima": [
+            0,
+            0
+          ],
+          "retained": [
+            0,
+            0
+          ],
+          "site_hits": 0
+        },
+        {
+          "name": "bushing-1-1",
+          "stop_minima": [
+            0,
+            0
+          ],
+          "retained": [
+            0,
+            0
+          ],
+          "site_hits": 0
+        },
+        {
+          "name": "bushing-1-2",
+          "stop_minima": [
+            0,
+            0
+          ],
+          "retained": [
+            0,
+            0
+          ],
+          "site_hits": 0
+        },
+        {
+          "name": "bushing-1-3",
+          "stop_minima": [
+            0,
+            0
+          ],
+          "retained": [
+            0,
+            0
+          ],
+          "site_hits": 0
+        },
+        {
+          "name": "bushing-1-4",
+          "stop_minima": [
+            0,
+            0
+          ],
+          "retained": [
+            0,
+            0
+          ],
+          "site_hits": 0
+        },
+        {
+          "name": "bushing-1-5",
+          "stop_minima": [
+            0,
+            0
+          ],
+          "retained": [
+            0,
+            0
+          ],
+          "site_hits": 0
+        },
+        {
+          "name": "bushing-1-6",
+          "stop_minima": [
+            0,
+            0
+          ],
+          "retained": [
+            0,
+            0
+          ],
+          "site_hits": 0
+        },
+        {
+          "name": "bushing-1-7",
+          "stop_minima": [
+            0,
+            0
+          ],
+          "retained": [
+            0,
+            0
+          ],
+          "site_hits": 0
+        },
+        {
+          "name": "bushing-1-8",
+          "stop_minima": [
+            0,
+            0
+          ],
+          "retained": [
+            0,
+            0
+          ],
+          "site_hits": 0
+        },
+        {
+          "name": "bushing-2-0",
+          "stop_minima": [
+            0,
+            0
+          ],
+          "retained": [
+            0,
+            0
+          ],
+          "site_hits": 0
+        },
+        {
+          "name": "bushing-2-1",
+          "stop_minima": [
+            0,
+            0
+          ],
+          "retained": [
+            0,
+            0
+          ],
+          "site_hits": 0
+        },
+        {
+          "name": "bushing-2-2",
+          "stop_minima": [
+            0,
+            0
+          ],
+          "retained": [
+            0,
+            0
+          ],
+          "site_hits": 0
+        },
+        {
+          "name": "bushing-2-3",
+          "stop_minima": [
+            0,
+            0
+          ],
+          "retained": [
+            0,
+            0
+          ],
+          "site_hits": 0
+        },
+        {
+          "name": "bushing-2-4",
+          "stop_minima": [
+            0,
+            0
+          ],
+          "retained": [
+            0,
+            0
+          ],
+          "site_hits": 0
+        },
+        {
+          "name": "bushing-2-5",
+          "stop_minima": [
+            0,
+            0
+          ],
+          "retained": [
+            0,
+            0
+          ],
+          "site_hits": 0
+        },
+        {
+          "name": "bushing-2-6",
+          "stop_minima": [
+            0,
+            0
+          ],
+          "retained": [
+            0,
+            0
+          ],
+          "site_hits": 0
+        },
+        {
+          "name": "bushing-2-7",
+          "stop_minima": [
+            0,
+            0
+          ],
+          "retained": [
+            0,
+            0
+          ],
+          "site_hits": 0
+        },
+        {
+          "name": "bushing-2-8",
+          "stop_minima": [
+            0,
+            0
+          ],
+          "retained": [
+            0,
+            0
+          ],
+          "site_hits": 0
+        },
+        {
+          "name": "bushing-3-0",
+          "stop_minima": [
+            0,
+            0
+          ],
+          "retained": [
+            0,
+            0
+          ],
+          "site_hits": 0
+        },
+        {
+          "name": "bushing-3-1",
+          "stop_minima": [
+            0,
+            0
+          ],
+          "retained": [
+            0,
+            0
+          ],
+          "site_hits": 0
+        },
+        {
+          "name": "bushing-3-2",
+          "stop_minima": [
+            0,
+            0
+          ],
+          "retained": [
+            0,
+            0
+          ],
+          "site_hits": 0
+        },
+        {
+          "name": "bushing-3-3",
+          "stop_minima": [
+            0,
+            0
+          ],
+          "retained": [
+            0,
+            0
+          ],
+          "site_hits": 0
+        },
+        {
+          "name": "bushing-3-4",
+          "stop_minima": [
+            0,
+            0
+          ],
+          "retained": [
+            0,
+            0
+          ],
+          "site_hits": 0
+        },
+        {
+          "name": "bushing-3-5",
+          "stop_minima": [
+            0,
+            0
+          ],
+          "retained": [
+            0,
+            0
+          ],
+          "site_hits": 0
+        },
+        {
+          "name": "bushing-3-6",
+          "stop_minima": [
+            0,
+            0
+          ],
+          "retained": [
+            0,
+            0
+          ],
+          "site_hits": 0
+        },
+        {
+          "name": "bushing-3-7",
+          "stop_minima": [
+            0,
+            0
+          ],
+          "retained": [
+            0,
+            0
+          ],
+          "site_hits": 0
+        },
+        {
+          "name": "bushing-3-8",
+          "stop_minima": [
+            0,
+            0
+          ],
+          "retained": [
+            0,
+            0
+          ],
+          "site_hits": 0
+        }
+      ],
+      "confirmed": [
+        [],
+        []
+      ]
+    },
+    "decoded.glb": {
+      "local_combinations": 2475,
+      "local_site_hits": 0,
+      "local_peak_abs_um": 39.65028872053881,
+      "rows": [
+        {
+          "name": "bushing-0-0",
+          "stop_minima": [
+            0,
+            0
+          ],
+          "retained": [
+            0,
+            0
+          ],
+          "site_hits": 0
+        },
+        {
+          "name": "bushing-0-1",
+          "stop_minima": [
+            0,
+            0
+          ],
+          "retained": [
+            0,
+            0
+          ],
+          "site_hits": 0
+        },
+        {
+          "name": "bushing-0-2",
+          "stop_minima": [
+            0,
+            0
+          ],
+          "retained": [
+            4,
+            4
+          ],
+          "site_hits": 0
+        },
+        {
+          "name": "bushing-0-3",
+          "stop_minima": [
+            0,
+            0
+          ],
+          "retained": [
+            0,
+            0
+          ],
+          "site_hits": 0
+        },
+        {
+          "name": "bushing-0-4",
+          "stop_minima": [
+            0,
+            0
+          ],
+          "retained": [
+            0,
+            0
+          ],
+          "site_hits": 0
+        },
+        {
+          "name": "bushing-0-5",
+          "stop_minima": [
+            0,
+            0
+          ],
+          "retained": [
+            0,
+            0
+          ],
+          "site_hits": 0
+        },
+        {
+          "name": "bushing-0-6",
+          "stop_minima": [
+            0,
+            0
+          ],
+          "retained": [
+            0,
+            0
+          ],
+          "site_hits": 0
+        },
+        {
+          "name": "bushing-0-7",
+          "stop_minima": [
+            0,
+            0
+          ],
+          "retained": [
+            0,
+            0
+          ],
+          "site_hits": 0
+        },
+        {
+          "name": "bushing-0-8",
+          "stop_minima": [
+            0,
+            0
+          ],
+          "retained": [
+            0,
+            0
+          ],
+          "site_hits": 0
+        },
+        {
+          "name": "bushing-1-0",
+          "stop_minima": [
+            0,
+            0
+          ],
+          "retained": [
+            4,
+            4
+          ],
+          "site_hits": 0
+        },
+        {
+          "name": "bushing-1-1",
+          "stop_minima": [
+            0,
+            0
+          ],
+          "retained": [
+            0,
+            0
+          ],
+          "site_hits": 0
+        },
+        {
+          "name": "bushing-1-2",
+          "stop_minima": [
+            0,
+            0
+          ],
+          "retained": [
+            0,
+            0
+          ],
+          "site_hits": 0
+        },
+        {
+          "name": "bushing-1-3",
+          "stop_minima": [
+            0,
+            0
+          ],
+          "retained": [
+            0,
+            0
+          ],
+          "site_hits": 0
+        },
+        {
+          "name": "bushing-1-4",
+          "stop_minima": [
+            0,
+            0
+          ],
+          "retained": [
+            2,
+            2
+          ],
+          "site_hits": 0
+        },
+        {
+          "name": "bushing-1-5",
+          "stop_minima": [
+            0,
+            0
+          ],
+          "retained": [
+            4,
+            4
+          ],
+          "site_hits": 0
+        },
+        {
+          "name": "bushing-1-6",
+          "stop_minima": [
+            0,
+            0
+          ],
+          "retained": [
+            0,
+            0
+          ],
+          "site_hits": 0
+        },
+        {
+          "name": "bushing-1-7",
+          "stop_minima": [
+            0,
+            0
+          ],
+          "retained": [
+            0,
+            0
+          ],
+          "site_hits": 0
+        },
+        {
+          "name": "bushing-1-8",
+          "stop_minima": [
+            0,
+            0
+          ],
+          "retained": [
+            2,
+            2
+          ],
+          "site_hits": 0
+        },
+        {
+          "name": "bushing-2-0",
+          "stop_minima": [
+            0,
+            0
+          ],
+          "retained": [
+            0,
+            0
+          ],
+          "site_hits": 0
+        },
+        {
+          "name": "bushing-2-1",
+          "stop_minima": [
+            1,
+            1
+          ],
+          "retained": [
+            4,
+            4
+          ],
+          "site_hits": 0
+        },
+        {
+          "name": "bushing-2-2",
+          "stop_minima": [
+            1,
+            1
+          ],
+          "retained": [
+            0,
+            0
+          ],
+          "site_hits": 0
+        },
+        {
+          "name": "bushing-2-3",
+          "stop_minima": [
+            0,
+            0
+          ],
+          "retained": [
+            1,
+            1
+          ],
+          "site_hits": 0
+        },
+        {
+          "name": "bushing-2-4",
+          "stop_minima": [
+            0,
+            0
+          ],
+          "retained": [
+            1,
+            1
+          ],
+          "site_hits": 0
+        },
+        {
+          "name": "bushing-2-5",
+          "stop_minima": [
+            0,
+            0
+          ],
+          "retained": [
+            8,
+            8
+          ],
+          "site_hits": 0
+        },
+        {
+          "name": "bushing-2-6",
+          "stop_minima": [
+            1,
+            0
+          ],
+          "retained": [
+            4,
+            3
+          ],
+          "site_hits": 825
+        },
+        {
+          "name": "bushing-2-7",
+          "stop_minima": [
+            0,
+            0
+          ],
+          "retained": [
+            1,
+            1
+          ],
+          "site_hits": 0
+        },
+        {
+          "name": "bushing-2-8",
+          "stop_minima": [
+            0,
+            0
+          ],
+          "retained": [
+            0,
+            0
+          ],
+          "site_hits": 0
+        },
+        {
+          "name": "bushing-3-0",
+          "stop_minima": [
+            0,
+            0
+          ],
+          "retained": [
+            0,
+            0
+          ],
+          "site_hits": 0
+        },
+        {
+          "name": "bushing-3-1",
+          "stop_minima": [
+            0,
+            0
+          ],
+          "retained": [
+            4,
+            4
+          ],
+          "site_hits": 0
+        },
+        {
+          "name": "bushing-3-2",
+          "stop_minima": [
+            1,
+            1
+          ],
+          "retained": [
+            2,
+            2
+          ],
+          "site_hits": 0
+        },
+        {
+          "name": "bushing-3-3",
+          "stop_minima": [
+            1,
+            1
+          ],
+          "retained": [
+            4,
+            4
+          ],
+          "site_hits": 0
+        },
+        {
+          "name": "bushing-3-4",
+          "stop_minima": [
+            1,
+            0
+          ],
+          "retained": [
+            4,
+            3
+          ],
+          "site_hits": 825
+        },
+        {
+          "name": "bushing-3-5",
+          "stop_minima": [
+            1,
+            1
+          ],
+          "retained": [
+            3,
+            3
+          ],
+          "site_hits": 0
+        },
+        {
+          "name": "bushing-3-6",
+          "stop_minima": [
+            2,
+            1
+          ],
+          "retained": [
+            4,
+            4
+          ],
+          "site_hits": 825
+        },
+        {
+          "name": "bushing-3-7",
+          "stop_minima": [
+            2,
+            1
+          ],
+          "retained": [
+            4,
+            4
+          ],
+          "site_hits": 825
+        },
+        {
+          "name": "bushing-3-8",
+          "stop_minima": [
+            0,
+            0
+          ],
+          "retained": [
+            2,
+            2
+          ],
+          "site_hits": 0
+        }
+      ],
+      "confirmed": [
+        [
+          "bushing-0-2",
+          "bushing-1-0",
+          "bushing-1-5",
+          "bushing-2-1",
+          "bushing-2-5",
+          "bushing-2-6",
+          "bushing-3-1",
+          "bushing-3-3",
+          "bushing-3-4",
+          "bushing-3-6",
+          "bushing-3-7"
+        ],
+        [
+          "bushing-0-2",
+          "bushing-1-0",
+          "bushing-1-5",
+          "bushing-2-1",
+          "bushing-2-5",
+          "bushing-3-1",
+          "bushing-3-3",
+          "bushing-3-6",
+          "bushing-3-7"
+        ]
+      ]
+    }
+  }
+}

@@ -1831,3 +1831,28 @@ def test_paired_exposures_isolate_the_extra_site_and_replay_clearance():
     assert previous["shared_range_um"]==[314,538]
     assert previous["range_um"]==[314,560]
     assert final["range_um"]==[284,547]
+
+
+def test_penultimate_site_omission_loses_two_robust_confirmations():
+    import hashlib
+    import json
+    from scripts.check_site_omission import retained
+
+    data = REFERENCE.parent
+    report = json.loads((data/"workcell-web-400-site-omission.json").read_text())
+    for key,digest in report["inputs"].items():
+        assert hashlib.sha256((data/f"workcell-web-400-{key}.json").read_bytes()).hexdigest()==digest
+    plan = json.loads((data/"workcell-web-400-three-dropouts.json").read_text())
+    archive = json.loads((data/"workcell-web-400-magnitudes.json").read_text())
+    assert report["threshold_um"]==225 and report["archive_standoff_um"]==931
+    for name,r in report["results"].items():
+        assert r["local_combinations"]==2475 and r["local_site_hits"]==0
+        for row in r["rows"]:
+            minima = archive["results"][name]["minima"][row["name"]].copy()
+            for i,n in enumerate(row["stop_minima"]):
+                minima[plan["stops"].index([90,250])] = n
+                assert retained(minima,plan["stops"],plan["capped_counts"])==row["retained"][i]
+    assert report["results"]["workcell.glb"]["confirmed"]==[[],[]]
+    before,after = report["results"]["decoded.glb"]["confirmed"]
+    assert before==plan["capped_confirmed"]
+    assert set(before)-set(after)=={"bushing-2-6","bushing-3-4"}

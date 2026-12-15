@@ -417,3 +417,25 @@ def test_quantized_end_relief_loaded_caps(tmp_path):
     assert out["combined_fit_after_recommended_relief"] and (cut["left_steps"],cut["right_steps"],cut["command_mm"])==(4,2,0.)
     failure = drawing.check_collision_fit(path,19.7,13.9,.08,max_left_relief_mm=.015,**kwargs)
     assert not failure["combined_fit_after_recommended_relief"]
+
+
+def test_toleranced_relief_matches_exhaustive_active_and_uncut_ends():
+    from fractions import Fraction
+    from itertools import product
+
+    for l,r,g,q,cl,cr,el,er in product((-2,4),(-1,3),(2,3),(2,4),(0,7),(2,9),(0,3),(0,1)):
+        out = drawing._toleranced_relief(Fraction(l),Fraction(r),g,0,(0,0),q,(cl,cr),(el,er))
+        choices = [(a+b,a,x) for a in range(0,cl+1,q) for b in range(0,cr+1,q)
+                   if (not a or a+el<=cl) and (not b or b+er<=cr)
+                   for x in range(-24,25) if x%g==0 and
+                   l-max(0,a-el)<=x<=r+max(0,b-er)]
+        assert out["feasible"] == bool(choices)
+        if choices:
+            assert (out["total_mm"],out["left_outward_mm"],out["command_mm"])==min(choices)
+            if out["left_steps"]==0:
+                assert out["actual_left_range_mm"]==[0,0]
+    path = Path(__file__).resolve().parents[1]/"docs/physical_ai/transfer-shaft-collision.urdf"
+    for invalid in (-.001,float("inf")):
+        with pytest.raises(ValueError):
+            drawing.check_collision_fit(path,20,14,pocket_x_mm=(0,201),size_end_relief=True,
+                                        axial_stroke_mm=(0,0),relief_step_mm=.005,left_cut_error_mm=invalid)

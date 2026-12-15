@@ -4883,6 +4883,32 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Omitting the far-range site
+
+Keep site 5 in the general inspection pattern. Removing it at the
+90° view with +250 µm offset reduces robust confirmations from
+**11 to 9** on the decoded mesh. The source has zero confirmations
+with either pattern. The [per-part comparison](workcell-web-400-site-omission.json)
+separates two experiments.
+
+At bushing-2-8 alone, site 5 sets the far range at the penultimate
+view. Its maximum absolute decoded spot-mean departure was 39.650 µm
+over 99 poses and 25 registration offsets at the corrected 428 µm
+standoff. None of the 2,475 combinations exceeded the 225 µm
+reliable-outlier threshold. Here the simulated world height is known.
+
+For transfer across 36 bushings, replay the archived 931 µm standoff
+with 33 orientations and 25 offsets. The full pattern reproduces
+every archived minimum at this view. Recompute the same view without
+site 5 and leave all other stops unchanged. In the 17-visit plan,
+bushing-2-6 and bushing-3-4 each retain three instead of four reliable
+readings after removing the two strongest directions. Three missing
+readings can now erase all remaining evidence. Bushing-3-6 and
+bushing-3-7 also lose one local hit but retain four overall. These
+counts do not establish transfer at the lower standoff.
+
+Run `python -m scripts.check_site_omission` with the archived meshes.
+
 ### Range across the final two exposures
 
 With the decoded approach held at 428 µm standoff, the penultimate

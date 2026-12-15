@@ -395,9 +395,44 @@ def _quantized_relief(low,high,command_step,error,stroke,increment,caps):
                 exact_mm=dict(command=str(x),left_outward=str(l),right_outward=str(r),total=str(l+r)))
 
 
+def _toleranced_relief(low,high,command_step,error,stroke,increment,caps,cut_errors):
+    """Separate uncut ends (zero error) from positive grid cuts with bounded error."""
+    from fractions import Fraction
+    from itertools import product
+
+    q = Fraction(str(increment))
+    tolerances = [Fraction(str(v or 0)) for v in cut_errors]
+    options = []
+    for active in product((False,True),repeat=2):
+        u = [t if on else Fraction(0) for t,on in zip(tolerances,active)]
+        # A positive cut no larger than its uncertainty guarantees no relief;
+        # leaving that end untouched always costs less.
+        initial = [(t//q+1)*q if on else Fraction(0) for t,on in zip(u,active)]
+        room = [(None if cap is None else Fraction(str(cap))-cut-t) if on else Fraction(0)
+                for cap,cut,t,on in zip(caps,initial,u,active)]
+        if any(v is not None and v<0 for v in room):
+            continue
+        out = _quantized_relief(low-initial[0]+u[0],high+initial[1]-u[1],command_step,error,stroke,increment,room)
+        if not out["feasible"]:
+            continue
+        left = initial[0]+out["left_steps"]*q
+        right = initial[1]+out["right_steps"]*q
+        command = Fraction(out["exact_mm"]["command"])
+        options.append((left+right,left,command,right,u))
+    if not options:
+        return dict(status="no_capped_solution",feasible=False)
+    total,left,command,right,u = min(options,key=lambda row:row[:3])
+    return dict(status="feasible",feasible=True,command_mm=float(command),left_outward_mm=float(left),
+                right_outward_mm=float(right),total_mm=float(total),left_steps=int(left/q),right_steps=int(right/q),
+                actual_left_range_mm=[float(left-u[0]),float(left+u[0])],
+                actual_right_range_mm=[float(right-u[1]),float(right+u[1])],
+                exact_mm=dict(command=str(command),left_outward=str(left),right_outward=str(right),total=str(total)))
+
+
 def check_collision_fit(path, housing_bore_mm, pin_diameter_mm, radial_clearance_mm=0., *,
                         pocket_x_mm=None, end_clearance_mm=None, axial_step_mm=None, axial_uncertainty_mm=None, axial_stroke_mm=None, size_end_relief=False,
-                        relief_step_mm=None, max_left_relief_mm=None, max_right_relief_mm=None):
+                        relief_step_mm=None, max_left_relief_mm=None, max_right_relief_mm=None,
+                        left_cut_error_mm=None, right_cut_error_mm=None):
     """Check coaxial cylindrical counterparts against the emitted axial box compound."""
     from xml.etree import ElementTree as ET
 
@@ -407,6 +442,11 @@ def check_collision_fit(path, housing_bore_mm, pin_diameter_mm, radial_clearance
     from fractions import Fraction
     if size_end_relief and axial_stroke_mm is None:
         raise ValueError("End-stop relief sizing requires a specified axial stroke")
+    cut_errors = (left_cut_error_mm,right_cut_error_mm)
+    if any(v is not None for v in cut_errors) and relief_step_mm is None:
+        raise ValueError("Machining uncertainty requires a relief increment")
+    if any(v is not None and (type(v) not in (int,float) or not math.isfinite(v) or v<0) for v in cut_errors):
+        raise ValueError("Machining uncertainty must be finite and nonnegative")
     caps = (max_left_relief_mm,max_right_relief_mm)
     if any(v is not None for v in caps) and relief_step_mm is None:
         raise ValueError("Relief caps require a relief step")
@@ -496,7 +536,12 @@ def check_collision_fit(path, housing_bore_mm, pin_diameter_mm, radial_clearance
                 report["axial_pocket"]["relief_options"] = _end_stop_relief(low,high,axial_step_mm,axial_uncertainty_mm,axial_stroke_mm)
                 report["combined_fit_after_recommended_relief"] = report["radial_passes"]
                 if relief_step_mm is not None:
-                    quantized = _quantized_relief(low,high,axial_step_mm,axial_uncertainty_mm,axial_stroke_mm,relief_step_mm,caps)
+                    inputs = (low,high,axial_step_mm,axial_uncertainty_mm,axial_stroke_mm,relief_step_mm,caps)
+                    if any(v is not None for v in cut_errors):
+                        quantized = _toleranced_relief(*inputs,cut_errors)
+                        quantized.update(left_cut_error_mm=left_cut_error_mm or 0.,right_cut_error_mm=right_cut_error_mm or 0.)
+                    else:
+                        quantized = _quantized_relief(*inputs)
                     quantized.update(step_mm=relief_step_mm,max_left_mm=caps[0],max_right_mm=caps[1])
                     report["axial_pocket"]["quantized_relief"] = quantized
                     report["combined_fit_after_recommended_relief"] = report["radial_passes"] and quantized["feasible"]
@@ -581,7 +626,11 @@ if __name__ == "__main__":
     parser.add_argument("--relief-step-mm",type=float,help="Outward end-stop machining increment")
     parser.add_argument("--max-left-relief-mm",type=float,help="Optional left outward machining cap")
     parser.add_argument("--max-right-relief-mm",type=float,help="Optional right outward machining cap")
+    parser.add_argument("--left-cut-error-mm",type=float,help="Symmetric actual relief error for a nonzero left cut")
+    parser.add_argument("--right-cut-error-mm",type=float,help="Symmetric actual relief error for a nonzero right cut")
     args = parser.parse_args()
+    if (args.left_cut_error_mm is not None or args.right_cut_error_mm is not None) and args.relief_step_mm is None:
+        parser.error("Machining uncertainty requires --relief-step-mm")
     if any(v is not None for v in (args.relief_step_mm,args.max_left_relief_mm,args.max_right_relief_mm)) and not args.size_end_relief:
         parser.error("Machining options require --size-end-relief")
     if args.size_end_relief and args.axial_stroke_mm is None:
@@ -611,7 +660,8 @@ if __name__ == "__main__":
                                              end_clearance_mm=args.end_clearance_mm,axial_step_mm=args.axial_step_mm,
                                              axial_uncertainty_mm=args.axial_uncertainty_mm,axial_stroke_mm=args.axial_stroke_mm,
                                              size_end_relief=args.size_end_relief,relief_step_mm=args.relief_step_mm,
-                                             max_left_relief_mm=args.max_left_relief_mm,max_right_relief_mm=args.max_right_relief_mm),indent=2,allow_nan=False))
+                                             max_left_relief_mm=args.max_left_relief_mm,max_right_relief_mm=args.max_right_relief_mm,
+                                             left_cut_error_mm=args.left_cut_error_mm,right_cut_error_mm=args.right_cut_error_mm),indent=2,allow_nan=False))
     elif args.collision_urdf:
         export_collision_urdf(root/"docs/physical_ai",args.collision_urdf,max_error_um=args.max_diametral_error_um,
                               manufacturing_envelope=args.manufacturing_envelope,center_offset_um=args.center_offset_um or 0.,

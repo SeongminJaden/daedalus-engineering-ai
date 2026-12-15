@@ -14222,3 +14222,17 @@ require 154 to 560 µm across the tested poses. Site 5 controls the
 far limit. Next, quantify the effect of omitting it on reliable
 outlier counts. WEB guide checked. Sign-in still prevents refreshing
 the last confirmed 13 pending reports and 43 credits. No upload or report.
+
+### Machining uncertainty and range-limiting site
+
+2026-12-16 KST. The loaded shaft example now accounts for independent
+±2 and ±1 µm end-cut errors. The 20 and 10 µm commanded cuts retain
+the required stroke at minimum removal and meet the 22 and 11 µm
+limits at maximum removal. Uncut ends have zero removal uncertainty.
+
+The [site omission study](pai-2-compression.md#omitting-the-far-range-site)
+lost two of eleven decoded confirmations at the archived height.
+Next, check whether reallocating the same 17 exposures can restore
+them without site 5 at that stop. WEB guide reviewed. Sign-in still
+blocks refreshing the last confirmed 13 pending reports and 43 credits.
+No new upload or report.
