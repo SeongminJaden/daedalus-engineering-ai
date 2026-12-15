@@ -1360,11 +1360,32 @@ def _screw_free_approach(drive,preload=None):
     dynamics = None
     if "motor_dynamics" in spec:
         inputs = spec["motor_dynamics"]
-        fields = {"equivalent_inertia_kg_m2","drag_torque_nm","available_dynamic_torque_nm"}
-        if (not isinstance(inputs,dict) or inputs.keys()!=fields or
-                any(type(v) not in (int,float) or not math.isfinite(v) or v<0 for v in inputs.values())):
-            raise ValueError("Motor dynamics requires nonnegative finite motor-side inertia, drag and available torque")
-        inertia = Fraction(inputs["equivalent_inertia_kg_m2"])
+        fields = {"drag_torque_nm","available_dynamic_torque_nm"}
+        if (not isinstance(inputs,dict) or not fields<=inputs.keys() or
+                inputs.keys()-fields not in ({"equivalent_inertia_kg_m2"},{"inertia_components"}) or
+                any(type(inputs[k]) not in (int,float) or not math.isfinite(inputs[k]) or inputs[k]<0 for k in fields)):
+            raise ValueError("Supply motor drag, available dynamic torque and exactly one motor-side inertia specification")
+        breakdown = None
+        if "inertia_components" in inputs:
+            parts = inputs["inertia_components"]
+            if (not isinstance(parts,dict) or parts.keys()!={"motor_rotor_inertia_kg_m2","screw_inertia_kg_m2","moving_mass_per_jaw_kg"} or
+                    any(type(v) not in (int,float) or not math.isfinite(v) or v<0 for v in parts.values())):
+                raise ValueError("Supply nonnegative finite rotor inertia, screw inertia and mass per moving jaw")
+            ratio = Fraction(drive["motor_to_screw_ratio"])
+            stroke = Fraction(drive["lead_per_jaw_m_per_rev"])/(Fraction(math.tau)*ratio)
+            contributions = dict(motor_rotor=Fraction(parts["motor_rotor_inertia_kg_m2"]),
+                                 reflected_screw=Fraction(parts["screw_inertia_kg_m2"])/ratio**2,
+                                 reflected_jaw_pair=2*Fraction(parts["moving_mass_per_jaw_kg"])*stroke**2)
+            exact_inertia = sum(contributions.values())
+            resolved = float(exact_inertia)
+            if Fraction(resolved)<exact_inertia:
+                resolved = math.nextafter(resolved,math.inf)
+            breakdown = {k:float(v) for k,v in contributions.items()}
+        else:
+            resolved = inputs["equivalent_inertia_kg_m2"]
+            if type(resolved) not in (int,float) or not math.isfinite(resolved) or resolved<0:
+                raise ValueError("Equivalent motor-side inertia must be finite and nonnegative")
+        inertia = Fraction(resolved)
         drag = Fraction(inputs["drag_torque_nm"])
         available = Fraction(inputs["available_dynamic_torque_nm"])
         required = drag+inertia*Fraction(accel)
@@ -1378,6 +1399,9 @@ def _screw_free_approach(drive,preload=None):
             effective = math.nextafter(effective,0.)
         dynamics = dict(inputs=inputs,requested_acceleration_rad_s2=accel,effective_acceleration_rad_s2=effective,
                         required_torque_at_requested_acceleration_nm=float(required),requested_acceleration_passes=available>=required)
+        dynamics["equivalent_inertia_kg_m2"] = resolved
+        if breakdown is not None:
+            dynamics["inertia_breakdown_kg_m2"] = breakdown
         accel = effective
     plan = _rest_to_rest(travel,dict(feasible=True,minimum_rad_s=-speed,maximum_rad_s=speed),(-accel,accel))
     plan.update(travel_rad=float(travel),gap_reduction_m=float(gap),screw_revolutions=float(turns),
@@ -1620,7 +1644,7 @@ def _timed_grid_selection(grid,drive,approach,worst_case):
     accel = Fraction(approach.get("motor_dynamics",{}).get("effective_acceleration_rad_s2",spec["motor_max_acceleration_rad_s2"]))
     speed = Fraction(spec["motor_max_speed_rad_s"])
     if "motor_dynamics" in spec:
-        dynamics = spec["motor_dynamics"]
+        dynamics = dict(spec["motor_dynamics"],equivalent_inertia_kg_m2=approach["motor_dynamics"]["equivalent_inertia_kg_m2"])
         def torque_requirement(index):
             command = index*step
             item = dict(index=index,command_n=float(command),minimum_dynamic_motor_torque_nm=None,

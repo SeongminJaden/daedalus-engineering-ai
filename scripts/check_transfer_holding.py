@@ -5,7 +5,8 @@ from pathlib import Path
 from projects.manipulator.drive_mount_gravity import drive_mount_gravity, read_bom
 
 
-def study(data, *, placement=False, capacity=False, acceleration=False, timed=False, speed=False, rotor=False, envelopes=False, rms=False, cycle=False, release=False, pickup=False, grasp=False, contacts=False, pads=False, pressure=False, preload_range=False, tracking=False, grid=False, jaw_limit=False, screw=False, approach=False, ready=False, select=False, uncertainty=False, dynamics=False):
+def study(data, *, placement=False, capacity=False, acceleration=False, timed=False, speed=False, rotor=False, envelopes=False, rms=False, cycle=False, release=False, pickup=False, grasp=False, contacts=False, pads=False, pressure=False, preload_range=False, tracking=False, grid=False, jaw_limit=False, screw=False, approach=False, ready=False, select=False, uncertainty=False, dynamics=False, components=False):
+    dynamics = dynamics or components
     uncertainty = uncertainty or dynamics
     select = select or uncertainty
     ready = ready or select
@@ -108,6 +109,12 @@ def study(data, *, placement=False, capacity=False, acceleration=False, timed=Fa
                             if dynamics:
                                 cases = [(.4,17,300.,15,420,.110,4,.024,1000,1.05,1.354,.002,.01,torque)
                                          for torque in (.085,.090,.096,.097,.101)]
+                            if components:
+                                base = next(case for case in cases if case[-1]==.096)
+                                cases = [(*base,dict(motor_rotor_inertia_kg_m2=rotor_j,
+                                         screw_inertia_kg_m2=screw_j,moving_mass_per_jaw_kg=mass))
+                                         for rotor_j,screw_j,mass in ((98e-6,16e-6,.5),(98e-6,16e-6,.25),
+                                                                      (98e-6,12e-6,.5),(97e-6,16e-6,.5))]
                             for mu,radius_mm,preload,*settings in cases:
                                 spec["parallel_jaw_grasp"] = dict(jaw_normal_tool=[0,1,0],friction_coefficient=mu,
                                     preload_per_jaw_n=preload,contact_spacing_m=.08,contact_midpoint_tool_m=midpoint,
@@ -141,6 +148,10 @@ def study(data, *, placement=False, capacity=False, acceleration=False, timed=Fa
                                 if dynamics:
                                     drive["free_approach"]["motor_dynamics"] = dict(equivalent_inertia_kg_m2=.0001,
                                         drag_torque_nm=.02,available_dynamic_torque_nm=settings[10])
+                                if components:
+                                    motor = drive["free_approach"]["motor_dynamics"]
+                                    del motor["equivalent_inertia_kg_m2"]
+                                    motor["inertia_components"] = settings[11]
                                 report = drive_mount_gravity(bom,masses,poses,static_loads=trial)["static_holding"]
                                 grasp_result = report["static_holding_path"]["parallel_jaw_grasp"]
                                 if preload_range:
@@ -295,6 +306,7 @@ if __name__=="__main__":
     import argparse
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--components",action="store_true",help="Compare rotor, screw and jaw inertia at 0.096 Nm")
     mode.add_argument("--dynamics",action="store_true",help="Check free motion torque under inertia and drag")
     mode.add_argument("--uncertainty",action="store_true",help="Select commands under ramp shortfall and delay")
     mode.add_argument("--select",action="store_true",help="Select feasible commands as the pickup deadline changes")

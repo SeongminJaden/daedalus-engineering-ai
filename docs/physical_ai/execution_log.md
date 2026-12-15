@@ -13291,3 +13291,30 @@ WEB job 400 [field recentering](pai-2-compression.md#recentering-the-mirrored-fi
 recovered the missing guarantee on the dense grid. The public guide
 was checked. Sign-in remains pending. The last verified 13 pending
 reports and 43 credits could not be refreshed. No upload or new report.
+
+### Rotor, screw and jaw contributions
+
+We compared illustrative changes at 0.096 N·m available dynamic torque,
+4:1 reduction and 2 mm lead per jaw. The 1.354 s pickup deadline
+includes 2 ms delay and a 1% ramp shortfall. Rotor and screw entries
+are shaft inertias in units of 10⁻⁶ kg·m². The equivalent column uses
+the same units at the motor shaft.
+
+| Rotor | Screw | Mass per jaw | Equivalent | Result |
+| ---: | ---: | ---: | ---: | --- |
+| 98 | 16 | 0.50 kg | 99.0063 | Misses deadline |
+| 98 | 16 | 0.25 kg | 99.0032 | Misses deadline |
+| 98 | 12 | 0.50 kg | 98.7563 | 285 N at 1.353746 s |
+| 97 | 16 | 0.50 kg | 98.0063 | 285 N at 1.351772 s |
+
+Halving jaw mass saves only 0.00317 in these units because the lead
+and reduction limit jaw velocity per motor revolution. Reducing screw
+inertia by a quarter saves 0.25. Drag and torque were held fixed to
+isolate inertia. Verify those assumptions and the screw stiffness
+before changing parts. Run `python -m scripts.check_transfer_holding --components`
+for the [component breakdown and timing](offset-grip-transfer-components.json).
+
+WEB job 400 [center drift study](pai-2-compression.md#centering-margin-at-fixed-field-widths)
+identified one passing ±4 µm candidate on the tested grid. The public
+guide was checked. Sign-in remains pending. The last verified 13 pending
+reports and 43 credits could not be refreshed. No upload or new report.

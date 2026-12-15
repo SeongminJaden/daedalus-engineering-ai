@@ -4883,6 +4883,31 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Centering margin at fixed field widths
+
+We rechecked the 42 passing local offsets with independent center
+drift along both axes. Each spot had to fit throughout the drift box
+and continuous roll interval before it could count at a given sampled
+registration. We enlarged the 40 µm spot half-width by the drift bound
+and checked this projection against the four extreme center offsets.
+
+| Additional drift per axis | Passing centers |
+| ---: | ---: |
+| ±1 µm | 26 |
+| ±2 µm | 14 |
+| ±3 µm | 6 |
+| ±4 µm | 1 |
+| ±5 µm | 0 |
+
+The sole ±4 µm candidate shifts both axes by +5 µm, giving a local
+center of (−995, 1990) µm. It retains all 13 target IDs across the
+1,681 sampled translations and four single blockages at the original
+4.516 and 4.574 mm widths. At ±5 µm the conservative test loses the
+guarantee for bushing-1-6 with 0° blocked at both widths. The selected
+offset lies at the search boundary. Larger offsets remain untested.
+Run `python -m scripts.check_bushing_transfer --margin` for the
+[per-center drift limits](workcell-web-400-centering-margin.json).
+
 ### Recentering the mirrored field
 
 Can a change in field placement recover bushing-1-6 without changing

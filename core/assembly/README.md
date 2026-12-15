@@ -9782,3 +9782,32 @@ with 0.02 N·m drag permits **8.99562 × 10⁻⁵ kg·m²** nominally or
 rounded downward). Relative to the specified 10⁻⁴ kg·m², the bounded case
 requires an inertia reduction of approximately **11.64%**. For the 266 N
 command, reducing inertia alone cannot overcome the 800 rad/s² cap.
+
+#### Derive motor-side inertia from drive components
+
+As an alternative to a measured equivalent inertia, specify motor rotor
+inertia, screw inertia about its axis and translating mass per jaw. With
+reduction N (motor revolutions per screw revolution), lead L per jaw,
+and equal jaw masses m, the kinetic-energy equivalent is
+`Jrotor + Jscrew/N² + 2m(L/(2πN))²`. This uses ideal velocity ratios.
+Closing efficiency applies to loaded forward work, while free-motion
+losses enter the separate motor-side drag allowance. Include other moving
+components in the measured equivalent if their inertia is material.
+
+```sh
+jq '.static_holding_path.parallel_jaw_grasp.opposed_screw_drive.free_approach.motor_dynamics |=
+    (del(.equivalent_inertia_kg_m2) | .inertia_components={motor_rotor_inertia_kg_m2:0.00007,
+      screw_inertia_kg_m2:0.00024,moving_mass_per_jaw_kg:0.2})' \
+    /tmp/daedalus-approach-inertia.json > /tmp/daedalus-drive-components.json
+d=docs/physical_ai
+.venv/bin/python -m projects.manipulator.drive_mount_gravity \
+  "$d/offset-grip-flex-bom.csv" "$d/offset-grip-flex-masses.json" \
+  "$d/offset-grip-mount-poses.json" --static-loads /tmp/daedalus-drive-components.json \
+  | jq '.static_holding.static_holding_path.parallel_jaw_grasp.soft_finger_pad.opposed_screw_drive.free_approach.motor_dynamics'
+```
+
+The illustrative parts contribute 0.000070, 0.000015 and
+0.000000002533 kg·m² respectively. Their combined motor-side inertia is
+**8.5002533 × 10⁻⁵ kg·m²**. The arm's 24 mm gripper approach then takes
+**1.003983 s** rounded upward. The timing and sizing checks use this same
+equivalent inertia.

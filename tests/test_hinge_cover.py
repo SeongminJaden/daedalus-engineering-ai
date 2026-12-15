@@ -678,3 +678,23 @@ def test_recenter_keeps_dense_control_and_checks_all_blockages():
     widths = [{47:np.array([[5,0],[0,6]])}]
     assert not retained_ids(rows,plan,widths,47,5)
     assert retained_ids(rows,plan,widths,47,6)=={"part"}
+
+
+def test_center_margin_includes_all_four_independent_drift_corners():
+    import json
+    from itertools import product
+    from scripts.check_bushing_transfer import window_masks
+
+    data = REFERENCE.parent
+    offsets = np.array(json.loads((data/"workcell-web-400-mirror.json").read_text())["offsets_um"])
+    center = np.array([-995,1990])
+    envelope = window_masks(offsets,continuous=True,center=center,drift=4)
+    explicit = [window_masks(offsets,continuous=True,center=center+delta)
+                for delta in product((-4,4),repeat=2)]
+    for i,turn in enumerate(envelope):
+        for angle,widths in turn.items():
+            np.testing.assert_allclose(widths,np.maximum.reduce([c[i][angle] for c in explicit]))
+    report = json.loads((data/"workcell-web-400-centering-margin.json").read_text())
+    assert report["best"]==dict(dx_um=5,dz_um=5,margin_um=4)
+    assert len(report["trials"])==42
+    assert [p["missing"] for p in report["next_step_losses"]]==[["bushing-1-6"]]*2

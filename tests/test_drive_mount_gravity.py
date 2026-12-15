@@ -2399,3 +2399,24 @@ def test_approach_inertia_capacity_rounds_down_and_replays_both_deadlines():
     assert capacity()["status"]=="drag_exceeds_rating"
     spec["gap_reduction_m"]=0.
     assert capacity()["status"]=="unbounded"
+
+
+def test_component_inertia_reflection_matches_energy_and_scalar_inverse():
+    from projects.manipulator.drive_mount_gravity import _screw_free_approach,_ready_command_selection,_preload_command_grid,_preload_command_range
+    parts = dict(motor_rotor_inertia_kg_m2=.125,screw_inertia_kg_m2=.75,moving_mass_per_jaw_kg=.5)
+    dynamics = dict(inertia_components=parts,drag_torque_nm=.1,available_dynamic_torque_nm=1.)
+    spec = dict(gap_reduction_m=.5,time_budget_s=3.,motor_max_speed_rad_s=2.,motor_max_acceleration_rad_s2=5.,
+                motor_dynamics=dynamics,force_buildup=dict(mean_preload_ramp_n_s=10.,settling_allowance_s=.1,ready_deadline_s=3.))
+    drive = dict(lead_per_jaw_m_per_rev=math.pi,motor_to_screw_ratio=2.,free_approach=spec)
+    grid = _preload_command_grid(_preload_command_range(2,10,0,4),2,4)
+    derived = _screw_free_approach(drive,4)
+    j = derived["motor_dynamics"]["equivalent_inertia_kg_m2"]
+    # At 4 rad/s motor speed the screw rotates at 2 rad/s and each jaw travels at 1 m/s.
+    assert .5*j*4**2==.5*.125*4**2+.5*.75*2**2+2*.5*.5*1**2
+    report = _ready_command_selection(grid,drive,derived)
+    dynamics["equivalent_inertia_kg_m2"] = j
+    with pytest.raises(ValueError): _screw_free_approach(drive,4)
+    del dynamics["inertia_components"]
+    scalar = _screw_free_approach(drive,4)
+    assert scalar["minimum_time_s"]==derived["minimum_time_s"]
+    assert _ready_command_selection(grid,drive,scalar)==report
