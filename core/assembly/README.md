@@ -9230,3 +9230,29 @@ A missing torque-speed curve still allows a shaft-demand estimate. A missing
 continuous torque rating leaves the RMS verdict unassessed. This comparison
 covers the specified moves without additional dwell. Motor temperature also
 depends on cooling, speed, repetition and initial thermal conditions.
+
+#### Include loaded holds at repeated waypoints
+
+Set `waypoint_dwell_s` to one nonnegative time per visit, including the first
+and last waypoint. For the preceding Elbow Flex 50 load case, retain the
+2 s and 3 s segment durations and use a return move to extension.
+
+```sh
+jq '.static_holding_path.waypoints=["extended","folded","extended"] |
+    .static_holding_path.waypoint_dwell_s=[0.5,1,2]' \
+    /tmp/daedalus-elbow-running.json > /tmp/daedalus-elbow-holds.json
+d=docs/physical_ai
+.venv/bin/python -m projects.manipulator.drive_mount_gravity \
+  "$d/offset-grip-flex-bom.csv" "$d/offset-grip-flex-masses.json" \
+  "$d/offset-grip-mount-poses.json" --static-loads /tmp/daedalus-elbow-holds.json \
+  | jq '.static_holding.static_holding_path.rotor_torque.running_envelopes.by_joint.j3_elbow.rms'
+```
+
+The elbow holds **2.040064 N·m** at extension and **1.747775 N·m** when
+folded. Over 8.5 s, motion contributes 16.652039 (N·m)²·s and stationary
+holds contribute 13.459375 (N·m)²·s. The combined RMS is **1.882158 N·m**
+against the 1.565 N·m continuous rating. At each stop the model retains
+the applied loads and uses the BOM blocked torque transfer factor. The
+initial and final extension holds last 0.5 s and 2 s respectively. Witness
+times include preceding holds. The dwell ledger records arrival and
+departure for each visit.

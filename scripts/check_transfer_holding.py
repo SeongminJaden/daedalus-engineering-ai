@@ -5,7 +5,8 @@ from pathlib import Path
 from projects.manipulator.drive_mount_gravity import drive_mount_gravity, read_bom
 
 
-def study(data, *, placement=False, capacity=False, acceleration=False, timed=False, speed=False, rotor=False, envelopes=False, rms=False):
+def study(data, *, placement=False, capacity=False, acceleration=False, timed=False, speed=False, rotor=False, envelopes=False, rms=False, cycle=False):
+    rms = rms or cycle
     envelopes = envelopes or rms
     rotor = rotor or envelopes
     def read(key):
@@ -39,6 +40,20 @@ def study(data, *, placement=False, capacity=False, acceleration=False, timed=Fa
                 inertias[axis] = drive["input_inertia_kg_m2"]
                 curves[axis] = dict(motor_running_curve=drive["motor_running_curve"],
                                     running_transfer_efficiency=drive["running_transfer_efficiency"])
+            if cycle:
+                for dwell in ([0,0,0,0,0],[0,0,2,0,0],[0,0,0,0,2],[0,0,2,0,2]):
+                    spec = dict(waypoints=route+route[-2::-1],intervals_per_segment=80,
+                                segment_durations_s=[2,4,4,2],waypoint_dwell_s=dwell,
+                                motor_rotor_inertia_kg_m2=inertias,motor_running_envelopes=curves)
+                    trial = dict(load,payload_com_m=[-.1045,*load["payload_com_m"][1:]],spring_tethers=[lead],
+                                 static_holding_path=spec)
+                    path = drive_mount_gravity(bom,masses,poses,static_loads=trial)["static_holding"]["static_holding_path"]
+                    running = path["rotor_torque"]["running_envelopes"]
+                    rows.append(dict(waypoints=spec["waypoints"],motion_s=spec["segment_durations_s"],dwell_s=dwell,
+                                     speed_pass=path["speed_ratings"]["passes"],curve_passes=running["curve_passes"],
+                                     continuous_rms_passes=running["continuous_rms_passes"],
+                                     by_joint={axis:v["rms"] for axis,v in running["by_joint"].items()}))
+                continue
             for first in (1,2,4):
                 for factor,n in ([(0,40),(0,80),(0,160)] if rms else [(0,80),(1,80)]):
                     spec = dict(waypoints=route,intervals_per_segment=n,segment_durations_s=[first,4],
@@ -129,6 +144,7 @@ if __name__=="__main__":
     import argparse
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--cycle",action="store_true",help="Compare loaded return and dwell schedules")
     mode.add_argument("--rms",action="store_true",help="Compare transfer RMS torque against motor ratings")
     mode.add_argument("--envelopes",action="store_true",help="Check running curves and separate braking assumptions")
     mode.add_argument("--rotor",action="store_true",help="Compare ideal motor loads with catalog input inertia")

@@ -1862,3 +1862,36 @@ def test_timed_rotor_rms_weights_squared_shaft_torque_by_each_segment_duration()
     rows[0]["motor_continuous_torque_nm"] = .25
     result = run()
     assert result["continuous_rms_passes"] and result["curve_passes"] is None
+
+
+def test_loaded_dwell_by_waypoint_occurrence_and_elapsed_witnesses():
+    rows,masses,names = study_inputs()
+    for row in rows:
+        row.update(ratio=10.,blocked_output_transfer_factor=.8,running_transfer_efficiency=.9,
+                   motor_torque_rating_nm=100.,output_torque_rating_nm=1000.,motor_continuous_torque_nm=10.)
+    axis = names[1]
+    path = dict(waypoints=["a","b","a"],intervals_per_segment=4,segment_durations_s=[1.,2.],
+                motor_rotor_inertia_kg_m2={axis:.001},motor_running_envelopes={axis:{}})
+    loads = dict(tool_mass_kg=.2,tool_com_m=[.02,0,0],payload_kg=10.,payload_com_m=[.08,.01,0])
+    poses = {"a":[0]*6,"b":[0,.8,-.7,0,.2,0]}
+    def run(p):
+        return drive_mount_gravity(rows,masses,poses,static_loads=dict(loads,static_holding_path=p))["static_holding"]
+    def axis_rms(report):
+        return report["static_holding_path"]["rotor_torque"]["running_envelopes"]["by_joint"][axis]["rms"]
+    ref = run(path)
+    out = run(dict(path,waypoint_dwell_s=[.5,1.,2.]))
+    r = axis_rms(out)
+    shaft = [ref["poses"][k]["joints"][axis]["signed_motor_holding_nm"] for k in path["waypoints"]]
+    expected = sum(t*q*q for t,q in zip([.5,1.,2.],shaft))
+    assert [x["signed_motor_torque_nm"] for x in r["dwells"]]==pytest.approx(shaft)
+    assert [x["arrival_s"] for x in r["dwells"]]==[0,1.5,4.5]
+    assert [x["departure_s"] for x in r["dwells"]]==[.5,2.5,6.5]
+    assert [x["waypoint_index"] for x in r["dwells"]]==[0,1,2]
+    assert r["dwell_squared_torque_nm2_s"]==pytest.approx(expected)
+    assert r["motion_squared_torque_nm2_s"]==axis_rms(ref)["integrated_squared_torque_nm2_s"]
+    assert r["rms_motor_torque_nm"]==pytest.approx(math.sqrt((expected+r["motion_squared_torque_nm2_s"])/6.5))
+    assert [s["peak_time_s"] for s in out["static_holding_path"]["speed_ratings"]["segments"]]==[1,3.5]
+    for invalid in ([1.],None,[0,False,1],[0,-1,0],[0,math.inf,0]):
+        with pytest.raises(ValueError): run(dict(path,waypoint_dwell_s=invalid))
+    with pytest.raises(ValueError):
+        run(dict(waypoints=["a","b"],intervals_per_segment=2,waypoint_dwell_s=[0,1]))

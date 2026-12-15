@@ -260,3 +260,31 @@ def test_flat_reference_keeps_original_indices_after_missing_and_partial_returns
     assert result["protected_pairs_by_missing_rays"]==[4,2,0]
     assert result["all_returns_passes_at_200um"]==0
     assert result["all_returns_passes_at_500um"]==2
+
+
+def test_transferred_probe_uses_world_height_and_checks_occluders():
+    import pytest
+    from scripts.check_bushing_transfer import read_spots
+
+    face = trimesh.creation.box(extents=[.01,.002,.01])
+    face.apply_translation([.33,.786,-.62])
+    center = np.array([.33,-.62])
+    offsets = np.array([[-1000,-1000],[0,0]])
+    sites = read_spots([("face",face)],"face",center,offsets,5)
+    assert sites.shape==(441,2)
+    np.testing.assert_allclose(sites,0,atol=1e-10)
+    cover = face.copy().apply_translation([0,.01,0])
+    with pytest.raises(ValueError,match="Unexpected first hit"):
+        read_spots([("face",face),("cover",cover)],"face",center,offsets,5)
+
+
+def test_transferred_inspection_matches_original_control_and_distinguishes_other_parts():
+    import json
+    report = json.loads(REFERENCE.with_name("workcell-web-400-flat-transfer.json").read_text())
+    original = json.loads(REFERENCE.with_name("hinge-web-413-flat.json").read_text())
+    case = next(r for r in original["rows"] if r["strip_width_um"]==450 and r["step_um"]==5)
+    rows = {r["name"]:r for r in report["rows"]}
+    assert len(rows)==36
+    assert rows["bushing-1-4"]["protected_pairs"]==case["protected_pairs_by_missing_rays"]
+    assert all(r["source_passes"]==441 for r in rows.values())
+    assert [sum(r["min_outliers"]>k for r in rows.values()) for k in range(3)]==[11,6,4]

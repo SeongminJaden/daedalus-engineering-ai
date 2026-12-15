@@ -4883,6 +4883,33 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Transferring four inspection sites across the workcell
+
+We froze the four intact sites from the 450 µm strip study and
+translated the probe to the 36 authored bushing axes in job 400.
+The probe center stays at (+17.005, −1.985) mm in XZ relative to each
+axis. The four sites retain their offsets and the 200 µm height gate.
+The calculation checks first-hit ownership across the workcell and
+integrates 80 µm square spots. All 441 source shifts passed at every
+bushing. The 25 µm depth bound applies independently to each return.
+
+| Additional missing returns | Bushings protected at all 194,481 shift pairs | Some pairs | No pairs |
+| ---: | ---: | ---: | ---: |
+| 0 | 11 | 2 | 23 |
+| 1 | 6 | 0 | 30 |
+| 2 | 4 | 0 | 32 |
+
+Only bushing-0-2, bushing-1-4, bushing-1-6 and bushing-2-5 retained
+three outliers at every shift. Excluding the calibration bushing
+1-4 leaves 3 of 35. The probe detects a local change in the inspected
+surface. A missed discrepancy cannot establish that the rest of a
+bushing retained its geometry. All sites come from one export.
+
+Run `python -m scripts.check_bushing_transfer` for the
+[per-part results](workcell-web-400-flat-transfer.json). Repeating
+with `--step 2.5` reproduced every count from the 5 µm integration.
+The calibration row matched the preceding inspection exactly.
+
 ### Selecting intact sites on the reference surface
 
 Could the earlier reference failures be avoided by excluding partly

@@ -12707,3 +12707,34 @@ recovered the reference at 450 µm strip width. Preserve the original
 criterion and the diagnostic for a revised export. The guide and report
 queue were checked. All 13 reports remained New without replies. No
 submission or upload. Balance 43 credits.
+
+### Loaded round trip and dwell location
+
+2026-12-15. We [assigned holds by waypoint occurrence](../../core/assembly/README.md#include-loaded-holds-at-repeated-waypoints)
+on folded → primary → tilted → primary → folded. The four legs take
+2, 4, 4 and 2 seconds. We assumed the 20.61 kg workpiece remains
+attached on the return. Each leg uses 80 time intervals.
+
+| Dwell | Total duration | Elbow motor RMS | Fraction of continuous rating |
+| --- | ---: | ---: | ---: |
+| None | 12 s | 1.30543 N·m | 83.41% |
+| Tilted, 2 s | 14 s | 1.33109 N·m | 85.05% |
+| Final folded, 2 s | 14 s | 1.29767 N·m | 82.92% |
+| Both, 2 s each | 16 s | 1.32124 N·m | 84.42% |
+
+With equal total duration, holding at the tilted position increased
+elbow RMS by 0.03343 N·m relative to the folded hold. Motion integrals
+were identical across schedules. Each hold contributes its squared
+stationary motor torque times elapsed hold duration. All six RMS and
+speed checks passed. Missing braking curves still leave the complete
+drive assessment open. This calculation excludes heat transfer, link
+inertia and unloading at the destination.
+
+Run `python -m scripts.check_transfer_holding --cycle` for the
+[per-visit times and motor loads](offset-grip-transfer-cycle.json).
+
+WEB job 400 [transfer across bushings](pai-2-compression.md#transferring-four-inspection-sites-across-the-workcell)
+found that only three of 35 other bushings reproduced the original
+two-loss guarantee. Evaluate additional inspection locations before
+generalizing. The WEB guide and queue were checked. All 13 issues
+remained New without replies. No new upload or report. Balance 43 credits.
