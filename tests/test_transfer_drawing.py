@@ -928,3 +928,25 @@ def test_angle_constrained_gap_sizing_finds_a_different_optimal_grid_point():
     assert limited["service_gap_verification"]["minimum_gap_mm"]==5.5
     assert limited["angular_alignment"]["minimum_headroom_deg"]==threshold
     assert not limited["next_passes"] and limited["next_extra_mm"]==math.nextafter(5.,math.inf)
+
+
+def test_grid_origin_allowance_preserves_index_and_original_channel_side():
+    from fractions import Fraction
+    def alignment(x,shop):
+        maximum = float(12-abs(x-Fraction(10))-Fraction(str(shop)))
+        return {"interfaces":{side:{"maximum_supported_deg":maximum,"required_deg":0}
+                              for side in ("housing","pin")}}
+    result = drawing._mount_origin_allowance(Fraction(10),1,(0,20),(1,2),[(Fraction(15),Fraction(16))],
+                                             Fraction(2),alignment,10)
+    assert result["maximum_symmetric_error_mm"]==0
+    neg,pos = result["sides"]["negative"],result["sides"]["positive"]
+    # As in the forward angular evaluator the maximum angle is a rounded binary64 result.
+    for distance,expected in ((neg["maximum_shift_magnitude_mm"],True),(neg["next_magnitude_mm"],False)):
+        limit = alignment(Fraction(10)-Fraction(str(distance)),1)["interfaces"]["pin"]["maximum_supported_deg"]
+        assert (limit>=10)==expected
+    assert neg["next_blockers"]==["housing","pin"]
+    assert pos["maximum_shift_magnitude_mm"]==0 and pos["next_blockers"]==["keepout_0"]
+    # Moving beyond the far side of the channel cannot restore a continuous allowance.
+    open_gap = drawing._mount_origin_allowance(Fraction(10),0,(0,100),(0,0),[(Fraction(11),Fraction(12))],
+                                               Fraction(0),alignment,0)
+    assert open_gap["sides"]["positive"]["maximum_shift_magnitude_mm"]==math.nextafter(1.,0.)

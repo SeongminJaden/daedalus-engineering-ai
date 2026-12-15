@@ -14567,3 +14567,17 @@ reserve across 36 positions with simultaneous starts. It costs
 equally robust allocations before selecting a route. WEB guide checked.
 Sign-in prevents refreshing the last observed 13 pending reports and
 43 credits. No upload, report or credit use.
+
+### Mounting datum shift and travel at equal robustness
+
+2026-12-16 KST. With the full 3.050 mm gap requested at X = 92 mm,
+the static bracket model permits a 0.123053 mm negative grid origin
+shift. The positive limit is zero because the channel gap is binding.
+The mounting error allowance remains independent of this datum shift.
+
+The [job 400 travel comparison](pai-2-compression.md#travel-at-equal-error-tolerance)
+finds a 3.949 ms modeled advantage for nineteen exposures across six
+stops. Next, check how axis speed and settling assumptions affect the
+choice between this route and the five-stop plan. WEB guide reviewed.
+Sign-in prevents refreshing the last observed 13 pending reports and
+43 credits. No upload, report or credit use.

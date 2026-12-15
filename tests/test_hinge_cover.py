@@ -2605,3 +2605,43 @@ def test_five_stop_scene_depth_clearance_and_cycle_cost():
                         assert cases["translate_first"]["margin_um"]<0
                 else:
                     assert row["any_yaw_margin_um"]>80
+
+
+def test_schedule_travel_at_equal_robustness_and_fewer_exposures():
+    import hashlib
+    import json
+    import math
+    from scripts.check_field_travel import center,motion_time
+
+    data = REFERENCE.parent
+    r = json.loads((data/"workcell-web-400-schedule-travel.json").read_text())
+    sources = {}
+    for key,digest in r["inputs"].items():
+        raw = (data/f"workcell-web-400-{key}.json").read_bytes()
+        assert hashlib.sha256(raw).hexdigest()==digest
+        sources[key] = json.loads(raw)
+    assert sorted(sum(a["counts"]) for a in r["allocations"])==[19]*3+[20]*12
+    motion = sources["dropout-travel"]
+    for row in r["allocations"]:
+        route = r["routes"][row["route_index"]]
+        assert route["active"]==[i for i,n in enumerate(row["counts"]) if n]
+        assert route["orders"]==math.factorial(len(route["active"]))
+        for mode,path in route["modes"].items():
+            assert sorted(path["order"])==route["active"]
+            stops = [(*r["stops"][i],row["counts"][i]) for i in path["order"]]
+            points = [center(0,0)]+[center(a,x) for a,x,n in stops]+[center(0,0)]
+            legs = [math.dist(a,b) for a,b in zip(points,points[1:])]
+            travel = motion_time(stops,legs,motion["speed_mm_s"],motion["acceleration_mm_s2"],
+                                 roll_speed_deg_s=90,roll_acceleration_deg_s2=360,settle_ms=10,
+                                 concurrent=mode=="concurrent")
+            assert abs(path["total_ms"]-travel*1000-sum(row["counts"])*85)<1e-6
+    assert r["best"]["counts"]==[2,1,4,4,0,4,4]
+    fastest = min(t["modes"]["concurrent"]["total_ms"] for t in r["routes"])
+    assert fastest==r["routes"][r["best"]["route_index"]]["modes"]["concurrent"]["total_ms"]==4024.56525
+    for parts in r["clearance"]["results"].values():
+        assert len(parts)==36
+        for modes in parts.values():
+            for mode,seq in (("serial","rotate_first"),("concurrent","simultaneous_start")):
+                item = modes[mode]
+                if item["any_yaw_margin_um"]<0:
+                    assert next(x["margin_um"] for x in item["refined"] if x["sequence"]==seq)>.934

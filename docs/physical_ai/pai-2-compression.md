@@ -4883,6 +4883,37 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Travel at equal error tolerance
+
+The five-stop circuit is fastest among the twelve twenty-exposure
+allocations that reach the 13.457714 µm error boundary (rounded,
+exclusive). Three nineteen-exposure allocations also reach that
+boundary. None with fewer exposures do. Both direction fault models
+give the same set. We enumerated zero to four visits per stop and
+every order of active stops, including nonadjacent 90° views.
+Repeated exposures at a stop share a settling period. A fifth repeat
+can be removed without affecting the four-reading threshold.
+
+| Best concurrent plan | Motion and settling (ms) | Exposure (ms) | Total (ms) |
+| --- | ---: | ---: | ---: |
+| Five stops, twenty exposures | 2328.515 | 1700 | 4028.515 |
+| Six stops, nineteen exposures | 2409.565 | 1615 | 4024.565 |
+
+The faster model starts at home and visits 0°/−1000, 270°/+250,
+303.75°/+1000, 180°/−750, 90°/+1000 and 90°/−750 µm before returning.
+The first four stops receive four exposures each, followed by one
+and two. The new route retains the 100 µm reserve at all 36 positions
+with simultaneous starts or rotation first under the prior 930 µm
+model. The lowest additional vertical margin is 0.934 µm.
+
+The extra stop costs 81.050558 ms. With an 85 ms exposure, the
+predicted advantage is only 3.949442 ms per position. An additional
+settling delay of that magnitude would erase it. No hardware timing
+was measured.
+
+Run `python -m scripts.check_schedule_travel` for the [allocations,
+orders and clearance bounds](workcell-web-400-schedule-travel.json).
+
 ### Five-stop scene and travel check
 
 The 303.75°/+1000 µm view preserves the isolated-part depth and

@@ -574,6 +574,37 @@ def _aligned_margin_sizing(place,alignment,shop,swept,required,headroom):
     return optimum
 
 
+def _mount_origin_allowance(x,shop,window,overhangs,swept,clearance,alignment,headroom):
+    """Translate the selected mounting index continuously within its original free span."""
+    from fractions import Fraction
+
+    wl,wr = (Fraction(str(v)) for v in window)
+    a,b = (Fraction(str(v)) for v in (overhangs or (0,0)))
+    t = Fraction(str(shop))
+    left,right = x-a-t,x+b+t
+    # Keep the bracket on its original side of every channel, including at zero reserve.
+    def blockers(shift):
+        margins = {"window_left":left+shift-wl,"window_right":wr-right-shift}
+        failed = [name for name,value in margins.items() if value<clearance]
+        for i,(lo,hi) in enumerate(swept):
+            gap = lo-right-shift if right<lo else left+shift-hi
+            if gap<=0 or gap<clearance:
+                failed.append(f"keepout_{i}")
+        if not failed:
+            bounds = alignment(x+shift,shop)["interfaces"]
+            failed.extend(side for side,v in bounds.items() if
+                          Fraction(v["maximum_supported_deg"])-Fraction(v["required_deg"])<Fraction(headroom))
+        return failed
+    sides = {}
+    for label,sign in (("negative",-1),("positive",1)):
+        def failures(value):
+            return blockers(sign*Fraction(str(value)))
+        limit,nxt = _last_passing_float(lambda value: not failures(value),math.inf)
+        sides[label] = dict(maximum_shift_magnitude_mm=limit,next_magnitude_mm=nxt if math.isfinite(nxt) else None,
+                            next_blockers=failures(nxt) if math.isfinite(nxt) else [])
+    return dict(sides=sides,maximum_symmetric_error_mm=min(v["maximum_shift_magnitude_mm"] for v in sides.values()))
+
+
 def _meets_angular_headroom(alignment,headroom):
     from fractions import Fraction
 
@@ -624,6 +655,10 @@ def _shop_tolerance_pairs(shop_options,channel_options,channels,place,window,ove
                     if constrained["feasible"]:
                         constrained["service_gap_verification"] = _shop_gap_verification(
                             Fraction(constrained["recommended_x_exact_mm"]),shop,window,overhangs,swept,required,channel_errors)
+                        constrained["grid_origin_allowance"] = _mount_origin_allowance(
+                            Fraction(constrained["recommended_x_exact_mm"]),shop,window,overhangs,swept,
+                            Fraction(str(required or 0))+Fraction(str(constrained["maximum_extra_margin_mm"])),
+                            alignment,angular_headroom)
                     sizing["with_angular_headroom"] = constrained
             candidates.append(row)
             if grid["count"]:
