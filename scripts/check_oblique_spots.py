@@ -77,7 +77,7 @@ def pose_matrix(axis,deg):
     return Rotation.from_rotvec(np.deg2rad(deg)*np.array([np.cos(a),0,np.sin(a)])).as_matrix()
 
 
-def registration_counts(mesh,pattern,stops,standoff,step,source,part,poses,square=None):
+def registration_counts(mesh,pattern,stops,standoff,step,source,part,poses,square=None,*,yaw_error=0):
     tray,j = map(int,(part or "bushing-1-8").split("-")[1:])
     x = (60+270*tray+(j%3-1)*70)*1000
     z = (-620-(j//3-1)*70)*1000
@@ -103,6 +103,8 @@ def registration_counts(mesh,pattern,stops,standoff,step,source,part,poses,squar
         values = []
         for axis,deg in poses:
             rot = pose_matrix(axis,deg)
+            if yaw_error:
+                rot = rot @ pose_matrix("y",-yaw_error)
             _,h,_ = measure(tri,local,rot,step,registration=True,radius=radius)
             absolute = abs(h+standoff)
             if source and (absolute[visible]>175).any():

@@ -14390,3 +14390,17 @@ first. Next, check outlier confirmation under yaw error before adopting
 the 930 µm route. WEB guide reviewed. Sign-in prevents checking replies
 and refreshing the last observed 13 pending reports and 43 credits.
 No upload, credit use or report. Six regression suites passed (431 tests).
+
+### Pivot placement tolerance and yaw-dependent inspection
+
+2026-12-16 KST. At X = 92 mm the static mounting model accepts
+±1.999 mm for a 3.001 mm service gap. The next larger binary64
+input fails. The original ±2 mm specification remains infeasible.
+
+The [job 400 six-stop replay](pai-2-compression.md#inspection-readings-under-yaw-error)
+retains all eleven decoded targets at 930 µm over seven sampled yaw
+errors. Bushing-2-5 loses four readings at −1° and −5°. Next, isolate
+the affected 180° view and test vertical shifts before revising the
+931 µm control. WEB guide reviewed. Sign-in still blocks checking
+replies and refreshing the last observed 13 pending reports and
+43 credits. No upload, report or credit use.

@@ -4883,6 +4883,28 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Inspection readings under yaw error
+
+We replayed the [18-exposure schedule](#recovering-the-same-eleven-targets)
+at 930 µm on the same eleven bushings. At each of six stops, rotate the
+ray pattern about the head center before applying tilt. Keep the original
+field mask and test yaw errors of 0°, ±0.15°, ±1° and ±5°. For each
+error take the minimum count of absolute spot-mean departures above
+225 µm over 33 orientations and 25 registration offsets.
+
+At bushing-2-5 the 180° view at −750 µm drops from two reliable
+outliers per exposure to one at −1° and −5°. Four repeats turn this
+loss into a change from eight to four readings after removing the two
+strongest directions. Positive errors at the same magnitudes preserve
+eight. Taking the worst sampled error independently at each stop
+leaves exactly four readings on every decoded target. A fourth missing
+reading would exhaust this margin. The source has no reliable outliers.
+
+Run `python -m scripts.check_yaw_readings` for the [per-stop counts](workcell-web-400-yaw-readings.json).
+This offline ray model assumes known height and fixed standoff. It
+samples yaw at stops only. It provides no continuous yaw guarantee,
+full-scene occlusion test or physical sensor measurement.
+
 ### Motion order under yaw error
 
 At 930 µm standoff, reverse the order of the two serial moves at

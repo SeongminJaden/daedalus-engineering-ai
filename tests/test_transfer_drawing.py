@@ -689,3 +689,21 @@ def test_inverse_grid_service_clearance_matches_exhaustive_design_and_replays():
     tiny_step = spec|dict(pivot_grid_step_mm=1e-14)
     result = drawing.check_collision_fit(path,20,13,.08,**tiny_step)
     assert result["mating_axis_tilt"]["pivot_design"]["placement"]["service_clearance_sizing"]["maximum_service_clearance_mm"]==22
+
+
+def test_maximum_mounting_tolerance_replays_closed_and_open_limits():
+    path = Path(__file__).resolve().parents[1]/"docs/physical_ai/transfer-shaft-collision.urdf"
+    common = dict(mating_axis_pivot_x_mm=100,pocket_x_mm=(-1,201),housing_axis_tilt_deg=0,pin_axis_tilt_deg=0,
+                  mating_pivot_window_mm=(90,110),size_mating_pivot_interval=True,pivot_grid_step_mm=100,
+                  pivot_keepouts_mm=[(105,106)],pivot_bracket_overhangs_mm=(1,1))
+    def study(gap,error):
+        fit = drawing.check_collision_fit(path,20,13,.08,pivot_location_tolerance_mm=error,pivot_service_clearance_mm=gap,
+                                         size_pivot_location_tolerance=True,**common)
+        return fit["mating_axis_tilt"]["pivot_design"]["placement"]
+    for gap,limit in ((0,math.nextafter(4.,0.)),(.125,3.875)):
+        sizing = study(gap,6)["location_tolerance_sizing"]
+        assert sizing["maximum_tolerance_mm"]==limit and sizing["recommended_x_mm"]==100
+        assert study(gap,limit)["status"]=="feasible"
+        assert sizing["next_failing_mm"]==math.nextafter(limit,math.inf)
+        assert study(gap,sizing["next_failing_mm"])["status"]==sizing["next_status"]!="feasible"
+    assert study(10,0)["location_tolerance_sizing"]["maximum_tolerance_mm"] is None

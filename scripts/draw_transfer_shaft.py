@@ -429,30 +429,33 @@ def _toleranced_relief(low,high,command_step,error,stroke,increment,caps,cut_err
                 exact_mm=dict(command=str(command),left_outward=str(left),right_outward=str(right),total=str(total)))
 
 
-def _largest_passing_tilt(margin):
-    """Bisect the ordered positive binary64 angle encodings, replay both sides."""
+def _last_passing_float(passes, exclusive_end):
+    """Find adjacent binary64 values bracketing a monotone nonnegative threshold."""
     import struct
 
-    def degrees(bits):
+    def value(bits):
         return struct.unpack(">d",bits.to_bytes(8,"big"))[0]
 
+    low,high = 0,int.from_bytes(struct.pack(">d",exclusive_end),"big")
+    while high-low>1:
+        mid = (low+high)//2
+        if passes(value(mid)):
+            low = mid
+        else:
+            high = mid
+    return value(low),value(high)
+
+
+def _largest_passing_tilt(margin):
     zero_margin = margin(0.)
     result = dict(zero_tilt_passes=zero_margin>=0,zero_tilt_margin_mm=float(zero_margin),
                   maximum_supported_deg=None,next_failing_deg=None)
     if zero_margin<0:
         return result
-    # 90 degrees is an exclusive sentinel. Nonnegative binary64 values
-    # are ordered by their unsigned integer encodings.
-    low,high = 0,int.from_bytes(struct.pack(">d",90.),"big")
-    while high-low>1:
-        mid = (low+high)//2
-        if margin(degrees(mid))>=0:
-            low = mid
-        else:
-            high = mid
-    result.update(maximum_supported_deg=degrees(low),threshold_margin_mm=float(margin(degrees(low))))
-    if degrees(high)<90.:
-        result.update(next_failing_deg=degrees(high),next_margin_mm=float(margin(degrees(high))))
+    low,high = _last_passing_float(lambda angle: margin(angle)>=0,90.)
+    result.update(maximum_supported_deg=low,threshold_margin_mm=float(margin(low)))
+    if high<90.:
+        result.update(next_failing_deg=high,next_margin_mm=float(margin(high)))
     return result
 
 
@@ -648,7 +651,8 @@ def check_collision_fit(path, housing_bore_mm, pin_diameter_mm, radial_clearance
                         housing_axis_tilt_deg=None, pin_axis_tilt_deg=None, mating_axis_pivot_x_mm=None, size_mating_axis_tilts=False,
                         mating_pivot_window_mm=None, size_mating_pivot_interval=False,
                         pivot_location_tolerance_mm=None, pivot_grid_step_mm=None, pivot_grid_origin_mm=None, pivot_keepouts_mm=None,
-                        pivot_bracket_overhangs_mm=None, pivot_service_clearance_mm=None, size_pivot_service_clearance=False):
+                        pivot_bracket_overhangs_mm=None, pivot_service_clearance_mm=None, size_pivot_service_clearance=False,
+                        size_pivot_location_tolerance=False):
     """Check coaxial cylindrical counterparts against the emitted axial box compound."""
     from xml.etree import ElementTree as ET
 
@@ -667,6 +671,8 @@ def check_collision_fit(path, housing_bore_mm, pin_diameter_mm, radial_clearance
         raise ValueError("Specify two ordered finite pivot mounting window coordinates")
     if size_mating_pivot_interval and (not has_window or any(v is None for v in angles)):
         raise ValueError("Pivot interval sizing requires a mounting window and both required tilt magnitudes")
+    if size_pivot_location_tolerance and pivot_grid_step_mm is None:
+        raise ValueError("Location tolerance sizing requires a mounting grid")
     if size_pivot_service_clearance and pivot_grid_step_mm is None:
         raise ValueError("Pivot service clearance sizing requires a mounting grid")
     if pivot_service_clearance_mm is not None and (
@@ -891,9 +897,25 @@ def check_collision_fit(path, housing_bore_mm, pin_diameter_mm, radial_clearance
                         report["mating_axis_tilt"]["pivot_design"]["required_tilt_interval"] = dict(
                             feasible=not blockers,interval_mm=interval,blocking_interfaces=blockers,interfaces=sides)
                         if placement:
-                            report["mating_axis_tilt"]["pivot_design"]["placement"] = _pivot_placement(
-                                interval,xmin,xmax,pivot_location_tolerance_mm,pivot_grid_step_mm,pivot_grid_origin_mm,size_at,pivot_keepouts_mm,
-                                mating_pivot_window_mm,pivot_bracket_overhangs_mm,pivot_service_clearance_mm,size_pivot_service_clearance)
+                            def place(tolerance,angle_sizing,service_sizing=False):
+                                return _pivot_placement(interval,xmin,xmax,tolerance,pivot_grid_step_mm,pivot_grid_origin_mm,
+                                    angle_sizing,pivot_keepouts_mm,mating_pivot_window_mm,pivot_bracket_overhangs_mm,
+                                    pivot_service_clearance_mm,service_sizing)
+                            placed = place(pivot_location_tolerance_mm,size_at,size_pivot_service_clearance)
+                            report["mating_axis_tilt"]["pivot_design"]["placement"] = placed
+                            if size_pivot_location_tolerance:
+                                def trial(tolerance):
+                                    return place(tolerance,lambda length: None)
+                                zero = trial(0.)
+                                sizing = dict(zero_tolerance_status=zero["status"],maximum_tolerance_mm=None)
+                                if zero["status"]=="feasible":
+                                    limit,nxt = _last_passing_float(lambda t: trial(t)["status"]=="feasible",math.inf)
+                                    witness = trial(limit)["grid"]
+                                    sizing.update(maximum_tolerance_mm=limit,recommended_index=witness["recommended_index"],
+                                        recommended_x_mm=witness["recommended_x_mm"],recommended_x_exact_mm=witness["recommended_x_exact_mm"],
+                                        next_failing_mm=nxt if math.isfinite(nxt) else None,
+                                        next_status=trial(nxt)["status"] if math.isfinite(nxt) else None)
+                                placed["location_tolerance_sizing"] = sizing
         min_housing = Fraction(report["circumscribed_diameter_mm"])+2*(Fraction(radial_clearance_mm)+hoff+housing_drift)+htol
         max_pin = (Fraction(report["open_diameter_mm"])-2*(Fraction(radial_clearance_mm)+poff+pin_drift))*cos_pin-ptol
         worst = dict(housing=(Fraction(housing_bore_mm)-min_housing)/2,pin=(max_pin-Fraction(pin_diameter_mm))/(2*cos_pin))
@@ -1025,8 +1047,9 @@ if __name__ == "__main__":
                         help="Bracket extent toward decreasing and increasing X from the pivot")
     parser.add_argument("--pivot-service-clearance-mm",type=float,help="Minimum physical gap to both mounting window ends and every keep-out")
     parser.add_argument("--size-pivot-service-clearance",action="store_true",help="Maximize bracket clearance on the specified mounting grid")
+    parser.add_argument("--size-pivot-location-tolerance",action="store_true",help="Size maximum symmetric axial mounting error at the required service clearance")
     args = parser.parse_args()
-    if (args.size_pivot_service_clearance or any(v is not None for v in (args.pivot_location_tolerance_mm,args.pivot_grid_step_mm,args.pivot_grid_origin_mm,args.pivot_keepouts_mm,args.pivot_bracket_overhangs_mm,args.pivot_service_clearance_mm)) or args.size_mating_pivot_interval or args.mating_pivot_window_mm is not None or args.size_mating_axis_tilts or any(v is not None for v in (args.housing_axis_tilt_deg,args.pin_axis_tilt_deg,args.mating_axis_pivot_x_mm))) and not args.check_collision_fit:
+    if (args.size_pivot_location_tolerance or args.size_pivot_service_clearance or any(v is not None for v in (args.pivot_location_tolerance_mm,args.pivot_grid_step_mm,args.pivot_grid_origin_mm,args.pivot_keepouts_mm,args.pivot_bracket_overhangs_mm,args.pivot_service_clearance_mm)) or args.size_mating_pivot_interval or args.mating_pivot_window_mm is not None or args.size_mating_axis_tilts or any(v is not None for v in (args.housing_axis_tilt_deg,args.pin_axis_tilt_deg,args.mating_axis_pivot_x_mm))) and not args.check_collision_fit:
         parser.error("Mating-axis tilt requires --check-collision-fit")
     if (args.housing_axis_offset_mm is not None or args.pin_axis_offset_mm is not None) and not args.check_collision_fit:
         parser.error("Mating-axis offsets require --check-collision-fit")
@@ -1078,7 +1101,8 @@ if __name__ == "__main__":
                                              pivot_location_tolerance_mm=args.pivot_location_tolerance_mm,pivot_grid_step_mm=args.pivot_grid_step_mm,
                                              pivot_grid_origin_mm=args.pivot_grid_origin_mm,pivot_keepouts_mm=args.pivot_keepouts_mm,
                                              pivot_bracket_overhangs_mm=args.pivot_bracket_overhangs_mm,
-                                             pivot_service_clearance_mm=args.pivot_service_clearance_mm,size_pivot_service_clearance=args.size_pivot_service_clearance),indent=2,allow_nan=False))
+                                             pivot_service_clearance_mm=args.pivot_service_clearance_mm,size_pivot_service_clearance=args.size_pivot_service_clearance,
+                                             size_pivot_location_tolerance=args.size_pivot_location_tolerance),indent=2,allow_nan=False))
     elif args.collision_urdf:
         export_collision_urdf(root/"docs/physical_ai",args.collision_urdf,max_error_um=args.max_diametral_error_um,
                               manufacturing_envelope=args.manufacturing_envelope,center_offset_um=args.center_offset_um or 0.,

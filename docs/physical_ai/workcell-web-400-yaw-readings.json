@@ -1,0 +1,1954 @@
+{
+  "inputs": {
+    "site-recovery": "5ca7de9373ea1235070b74178902e2e57281c1830d4d86292b1c1df179638f0e",
+    "magnitudes": "fad41b34ae597013d64b487aec07a9117bc95e6d1e7442e4ddec3bb15a2e6224",
+    "diagonal": "7d8cd463731f2d7ccfc451f9afe947e39ad2958d6ede85adaabe66fa87300bbb",
+    "yaw-budget": "113360a6e4670cb15ce3bf175e9c96b38f9ac1e3d85dff95a6903e0bc19ceda4"
+  },
+  "targets": [
+    "bushing-0-2",
+    "bushing-1-0",
+    "bushing-1-5",
+    "bushing-2-1",
+    "bushing-2-5",
+    "bushing-2-6",
+    "bushing-3-1",
+    "bushing-3-3",
+    "bushing-3-4",
+    "bushing-3-6",
+    "bushing-3-7"
+  ],
+  "standoff_um": 930,
+  "stops": [
+    [
+      0,
+      -750
+    ],
+    [
+      90,
+      -750
+    ],
+    [
+      90,
+      1000
+    ],
+    [
+      180,
+      -750
+    ],
+    [
+      270,
+      250
+    ],
+    [
+      292.5,
+      -250
+    ]
+  ],
+  "counts": [
+    4,
+    2,
+    2,
+    4,
+    4,
+    2
+  ],
+  "results": {
+    "workcell.glb": {
+      "bushing-0-2": [
+        {
+          "error_deg": 0,
+          "minima": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "retained": 0
+        },
+        {
+          "error_deg": -0.15,
+          "minima": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "retained": 0
+        },
+        {
+          "error_deg": 0.15,
+          "minima": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "retained": 0
+        },
+        {
+          "error_deg": -1,
+          "minima": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "retained": 0
+        },
+        {
+          "error_deg": 1,
+          "minima": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "retained": 0
+        },
+        {
+          "error_deg": -5,
+          "minima": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "retained": 0
+        },
+        {
+          "error_deg": 5,
+          "minima": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "retained": 0
+        }
+      ],
+      "bushing-1-0": [
+        {
+          "error_deg": 0,
+          "minima": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "retained": 0
+        },
+        {
+          "error_deg": -0.15,
+          "minima": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "retained": 0
+        },
+        {
+          "error_deg": 0.15,
+          "minima": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "retained": 0
+        },
+        {
+          "error_deg": -1,
+          "minima": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "retained": 0
+        },
+        {
+          "error_deg": 1,
+          "minima": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "retained": 0
+        },
+        {
+          "error_deg": -5,
+          "minima": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "retained": 0
+        },
+        {
+          "error_deg": 5,
+          "minima": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "retained": 0
+        }
+      ],
+      "bushing-1-5": [
+        {
+          "error_deg": 0,
+          "minima": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "retained": 0
+        },
+        {
+          "error_deg": -0.15,
+          "minima": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "retained": 0
+        },
+        {
+          "error_deg": 0.15,
+          "minima": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "retained": 0
+        },
+        {
+          "error_deg": -1,
+          "minima": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "retained": 0
+        },
+        {
+          "error_deg": 1,
+          "minima": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "retained": 0
+        },
+        {
+          "error_deg": -5,
+          "minima": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "retained": 0
+        },
+        {
+          "error_deg": 5,
+          "minima": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "retained": 0
+        }
+      ],
+      "bushing-2-1": [
+        {
+          "error_deg": 0,
+          "minima": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "retained": 0
+        },
+        {
+          "error_deg": -0.15,
+          "minima": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "retained": 0
+        },
+        {
+          "error_deg": 0.15,
+          "minima": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "retained": 0
+        },
+        {
+          "error_deg": -1,
+          "minima": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "retained": 0
+        },
+        {
+          "error_deg": 1,
+          "minima": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "retained": 0
+        },
+        {
+          "error_deg": -5,
+          "minima": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "retained": 0
+        },
+        {
+          "error_deg": 5,
+          "minima": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "retained": 0
+        }
+      ],
+      "bushing-2-5": [
+        {
+          "error_deg": 0,
+          "minima": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "retained": 0
+        },
+        {
+          "error_deg": -0.15,
+          "minima": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "retained": 0
+        },
+        {
+          "error_deg": 0.15,
+          "minima": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "retained": 0
+        },
+        {
+          "error_deg": -1,
+          "minima": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "retained": 0
+        },
+        {
+          "error_deg": 1,
+          "minima": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "retained": 0
+        },
+        {
+          "error_deg": -5,
+          "minima": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "retained": 0
+        },
+        {
+          "error_deg": 5,
+          "minima": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "retained": 0
+        }
+      ],
+      "bushing-2-6": [
+        {
+          "error_deg": 0,
+          "minima": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "retained": 0
+        },
+        {
+          "error_deg": -0.15,
+          "minima": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "retained": 0
+        },
+        {
+          "error_deg": 0.15,
+          "minima": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "retained": 0
+        },
+        {
+          "error_deg": -1,
+          "minima": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "retained": 0
+        },
+        {
+          "error_deg": 1,
+          "minima": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "retained": 0
+        },
+        {
+          "error_deg": -5,
+          "minima": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "retained": 0
+        },
+        {
+          "error_deg": 5,
+          "minima": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "retained": 0
+        }
+      ],
+      "bushing-3-1": [
+        {
+          "error_deg": 0,
+          "minima": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "retained": 0
+        },
+        {
+          "error_deg": -0.15,
+          "minima": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "retained": 0
+        },
+        {
+          "error_deg": 0.15,
+          "minima": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "retained": 0
+        },
+        {
+          "error_deg": -1,
+          "minima": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "retained": 0
+        },
+        {
+          "error_deg": 1,
+          "minima": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "retained": 0
+        },
+        {
+          "error_deg": -5,
+          "minima": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "retained": 0
+        },
+        {
+          "error_deg": 5,
+          "minima": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "retained": 0
+        }
+      ],
+      "bushing-3-3": [
+        {
+          "error_deg": 0,
+          "minima": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "retained": 0
+        },
+        {
+          "error_deg": -0.15,
+          "minima": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "retained": 0
+        },
+        {
+          "error_deg": 0.15,
+          "minima": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "retained": 0
+        },
+        {
+          "error_deg": -1,
+          "minima": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "retained": 0
+        },
+        {
+          "error_deg": 1,
+          "minima": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "retained": 0
+        },
+        {
+          "error_deg": -5,
+          "minima": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "retained": 0
+        },
+        {
+          "error_deg": 5,
+          "minima": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "retained": 0
+        }
+      ],
+      "bushing-3-4": [
+        {
+          "error_deg": 0,
+          "minima": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "retained": 0
+        },
+        {
+          "error_deg": -0.15,
+          "minima": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "retained": 0
+        },
+        {
+          "error_deg": 0.15,
+          "minima": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "retained": 0
+        },
+        {
+          "error_deg": -1,
+          "minima": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "retained": 0
+        },
+        {
+          "error_deg": 1,
+          "minima": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "retained": 0
+        },
+        {
+          "error_deg": -5,
+          "minima": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "retained": 0
+        },
+        {
+          "error_deg": 5,
+          "minima": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "retained": 0
+        }
+      ],
+      "bushing-3-6": [
+        {
+          "error_deg": 0,
+          "minima": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "retained": 0
+        },
+        {
+          "error_deg": -0.15,
+          "minima": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "retained": 0
+        },
+        {
+          "error_deg": 0.15,
+          "minima": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "retained": 0
+        },
+        {
+          "error_deg": -1,
+          "minima": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "retained": 0
+        },
+        {
+          "error_deg": 1,
+          "minima": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "retained": 0
+        },
+        {
+          "error_deg": -5,
+          "minima": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "retained": 0
+        },
+        {
+          "error_deg": 5,
+          "minima": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "retained": 0
+        }
+      ],
+      "bushing-3-7": [
+        {
+          "error_deg": 0,
+          "minima": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "retained": 0
+        },
+        {
+          "error_deg": -0.15,
+          "minima": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "retained": 0
+        },
+        {
+          "error_deg": 0.15,
+          "minima": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "retained": 0
+        },
+        {
+          "error_deg": -1,
+          "minima": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "retained": 0
+        },
+        {
+          "error_deg": 1,
+          "minima": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "retained": 0
+        },
+        {
+          "error_deg": -5,
+          "minima": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "retained": 0
+        },
+        {
+          "error_deg": 5,
+          "minima": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "retained": 0
+        }
+      ]
+    },
+    "decoded.glb": {
+      "bushing-0-2": [
+        {
+          "error_deg": 0,
+          "minima": [
+            3,
+            0,
+            0,
+            0,
+            1,
+            2
+          ],
+          "retained": 4
+        },
+        {
+          "error_deg": -0.15,
+          "minima": [
+            3,
+            0,
+            0,
+            0,
+            1,
+            2
+          ],
+          "retained": 4
+        },
+        {
+          "error_deg": 0.15,
+          "minima": [
+            3,
+            0,
+            0,
+            0,
+            1,
+            2
+          ],
+          "retained": 4
+        },
+        {
+          "error_deg": -1,
+          "minima": [
+            3,
+            0,
+            0,
+            0,
+            1,
+            2
+          ],
+          "retained": 4
+        },
+        {
+          "error_deg": 1,
+          "minima": [
+            3,
+            0,
+            0,
+            0,
+            1,
+            2
+          ],
+          "retained": 4
+        },
+        {
+          "error_deg": -5,
+          "minima": [
+            3,
+            0,
+            0,
+            0,
+            1,
+            2
+          ],
+          "retained": 4
+        },
+        {
+          "error_deg": 5,
+          "minima": [
+            3,
+            0,
+            0,
+            0,
+            1,
+            2
+          ],
+          "retained": 4
+        }
+      ],
+      "bushing-1-0": [
+        {
+          "error_deg": 0,
+          "minima": [
+            0,
+            0,
+            0,
+            3,
+            1,
+            2
+          ],
+          "retained": 4
+        },
+        {
+          "error_deg": -0.15,
+          "minima": [
+            0,
+            0,
+            0,
+            3,
+            1,
+            2
+          ],
+          "retained": 4
+        },
+        {
+          "error_deg": 0.15,
+          "minima": [
+            0,
+            0,
+            0,
+            3,
+            1,
+            2
+          ],
+          "retained": 4
+        },
+        {
+          "error_deg": -1,
+          "minima": [
+            0,
+            0,
+            0,
+            3,
+            1,
+            2
+          ],
+          "retained": 4
+        },
+        {
+          "error_deg": 1,
+          "minima": [
+            0,
+            0,
+            0,
+            3,
+            1,
+            2
+          ],
+          "retained": 4
+        },
+        {
+          "error_deg": -5,
+          "minima": [
+            0,
+            0,
+            0,
+            3,
+            1,
+            2
+          ],
+          "retained": 4
+        },
+        {
+          "error_deg": 5,
+          "minima": [
+            0,
+            0,
+            0,
+            3,
+            1,
+            2
+          ],
+          "retained": 4
+        }
+      ],
+      "bushing-1-5": [
+        {
+          "error_deg": 0,
+          "minima": [
+            0,
+            0,
+            0,
+            3,
+            2,
+            2
+          ],
+          "retained": 4
+        },
+        {
+          "error_deg": -0.15,
+          "minima": [
+            0,
+            0,
+            0,
+            3,
+            2,
+            2
+          ],
+          "retained": 4
+        },
+        {
+          "error_deg": 0.15,
+          "minima": [
+            0,
+            0,
+            0,
+            3,
+            2,
+            2
+          ],
+          "retained": 4
+        },
+        {
+          "error_deg": -1,
+          "minima": [
+            0,
+            0,
+            0,
+            3,
+            2,
+            2
+          ],
+          "retained": 4
+        },
+        {
+          "error_deg": 1,
+          "minima": [
+            0,
+            0,
+            0,
+            3,
+            2,
+            2
+          ],
+          "retained": 4
+        },
+        {
+          "error_deg": -5,
+          "minima": [
+            0,
+            0,
+            0,
+            3,
+            2,
+            2
+          ],
+          "retained": 4
+        },
+        {
+          "error_deg": 5,
+          "minima": [
+            0,
+            0,
+            0,
+            3,
+            2,
+            2
+          ],
+          "retained": 4
+        }
+      ],
+      "bushing-2-1": [
+        {
+          "error_deg": 0,
+          "minima": [
+            1,
+            3,
+            0,
+            1,
+            0,
+            0
+          ],
+          "retained": 4
+        },
+        {
+          "error_deg": -0.15,
+          "minima": [
+            1,
+            3,
+            0,
+            1,
+            0,
+            0
+          ],
+          "retained": 4
+        },
+        {
+          "error_deg": 0.15,
+          "minima": [
+            1,
+            3,
+            0,
+            1,
+            0,
+            0
+          ],
+          "retained": 4
+        },
+        {
+          "error_deg": -1,
+          "minima": [
+            1,
+            3,
+            0,
+            1,
+            0,
+            0
+          ],
+          "retained": 4
+        },
+        {
+          "error_deg": 1,
+          "minima": [
+            1,
+            3,
+            0,
+            1,
+            0,
+            0
+          ],
+          "retained": 4
+        },
+        {
+          "error_deg": -5,
+          "minima": [
+            1,
+            2,
+            0,
+            1,
+            0,
+            0
+          ],
+          "retained": 4
+        },
+        {
+          "error_deg": 5,
+          "minima": [
+            1,
+            3,
+            0,
+            1,
+            0,
+            0
+          ],
+          "retained": 4
+        }
+      ],
+      "bushing-2-5": [
+        {
+          "error_deg": 0,
+          "minima": [
+            3,
+            0,
+            0,
+            2,
+            2,
+            0
+          ],
+          "retained": 8
+        },
+        {
+          "error_deg": -0.15,
+          "minima": [
+            3,
+            0,
+            0,
+            2,
+            2,
+            0
+          ],
+          "retained": 8
+        },
+        {
+          "error_deg": 0.15,
+          "minima": [
+            3,
+            0,
+            0,
+            2,
+            2,
+            0
+          ],
+          "retained": 8
+        },
+        {
+          "error_deg": -1,
+          "minima": [
+            3,
+            0,
+            0,
+            1,
+            2,
+            0
+          ],
+          "retained": 4
+        },
+        {
+          "error_deg": 1,
+          "minima": [
+            3,
+            0,
+            0,
+            2,
+            2,
+            0
+          ],
+          "retained": 8
+        },
+        {
+          "error_deg": -5,
+          "minima": [
+            3,
+            0,
+            0,
+            1,
+            2,
+            0
+          ],
+          "retained": 4
+        },
+        {
+          "error_deg": 5,
+          "minima": [
+            3,
+            0,
+            0,
+            2,
+            2,
+            0
+          ],
+          "retained": 8
+        }
+      ],
+      "bushing-2-6": [
+        {
+          "error_deg": 0,
+          "minima": [
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "retained": 4
+        },
+        {
+          "error_deg": -0.15,
+          "minima": [
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "retained": 4
+        },
+        {
+          "error_deg": 0.15,
+          "minima": [
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "retained": 4
+        },
+        {
+          "error_deg": -1,
+          "minima": [
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "retained": 4
+        },
+        {
+          "error_deg": 1,
+          "minima": [
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "retained": 4
+        },
+        {
+          "error_deg": -5,
+          "minima": [
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "retained": 4
+        },
+        {
+          "error_deg": 5,
+          "minima": [
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "retained": 4
+        }
+      ],
+      "bushing-3-1": [
+        {
+          "error_deg": 0,
+          "minima": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            2
+          ],
+          "retained": 4
+        },
+        {
+          "error_deg": -0.15,
+          "minima": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            2
+          ],
+          "retained": 4
+        },
+        {
+          "error_deg": 0.15,
+          "minima": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            2
+          ],
+          "retained": 4
+        },
+        {
+          "error_deg": -1,
+          "minima": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            2
+          ],
+          "retained": 4
+        },
+        {
+          "error_deg": 1,
+          "minima": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            2
+          ],
+          "retained": 4
+        },
+        {
+          "error_deg": -5,
+          "minima": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            2
+          ],
+          "retained": 4
+        },
+        {
+          "error_deg": 5,
+          "minima": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            2
+          ],
+          "retained": 4
+        }
+      ],
+      "bushing-3-3": [
+        {
+          "error_deg": 0,
+          "minima": [
+            2,
+            2,
+            1,
+            0,
+            1,
+            0
+          ],
+          "retained": 4
+        },
+        {
+          "error_deg": -0.15,
+          "minima": [
+            2,
+            2,
+            1,
+            0,
+            1,
+            0
+          ],
+          "retained": 4
+        },
+        {
+          "error_deg": 0.15,
+          "minima": [
+            2,
+            2,
+            1,
+            0,
+            1,
+            0
+          ],
+          "retained": 4
+        },
+        {
+          "error_deg": -1,
+          "minima": [
+            2,
+            2,
+            1,
+            0,
+            1,
+            0
+          ],
+          "retained": 4
+        },
+        {
+          "error_deg": 1,
+          "minima": [
+            2,
+            2,
+            1,
+            0,
+            1,
+            0
+          ],
+          "retained": 4
+        },
+        {
+          "error_deg": -5,
+          "minima": [
+            2,
+            2,
+            1,
+            0,
+            1,
+            0
+          ],
+          "retained": 4
+        },
+        {
+          "error_deg": 5,
+          "minima": [
+            2,
+            2,
+            1,
+            0,
+            1,
+            0
+          ],
+          "retained": 4
+        }
+      ],
+      "bushing-3-4": [
+        {
+          "error_deg": 0,
+          "minima": [
+            0,
+            0,
+            3,
+            1,
+            2,
+            0
+          ],
+          "retained": 4
+        },
+        {
+          "error_deg": -0.15,
+          "minima": [
+            0,
+            0,
+            3,
+            1,
+            2,
+            0
+          ],
+          "retained": 4
+        },
+        {
+          "error_deg": 0.15,
+          "minima": [
+            0,
+            0,
+            3,
+            1,
+            2,
+            0
+          ],
+          "retained": 4
+        },
+        {
+          "error_deg": -1,
+          "minima": [
+            0,
+            0,
+            3,
+            1,
+            2,
+            0
+          ],
+          "retained": 4
+        },
+        {
+          "error_deg": 1,
+          "minima": [
+            0,
+            0,
+            3,
+            1,
+            2,
+            0
+          ],
+          "retained": 4
+        },
+        {
+          "error_deg": -5,
+          "minima": [
+            0,
+            0,
+            3,
+            1,
+            2,
+            0
+          ],
+          "retained": 4
+        },
+        {
+          "error_deg": 5,
+          "minima": [
+            0,
+            0,
+            3,
+            1,
+            2,
+            0
+          ],
+          "retained": 4
+        }
+      ],
+      "bushing-3-6": [
+        {
+          "error_deg": 0,
+          "minima": [
+            1,
+            2,
+            2,
+            1,
+            0,
+            0
+          ],
+          "retained": 4
+        },
+        {
+          "error_deg": -0.15,
+          "minima": [
+            1,
+            2,
+            2,
+            1,
+            0,
+            0
+          ],
+          "retained": 4
+        },
+        {
+          "error_deg": 0.15,
+          "minima": [
+            1,
+            2,
+            2,
+            1,
+            0,
+            0
+          ],
+          "retained": 4
+        },
+        {
+          "error_deg": -1,
+          "minima": [
+            1,
+            2,
+            2,
+            1,
+            0,
+            0
+          ],
+          "retained": 4
+        },
+        {
+          "error_deg": 1,
+          "minima": [
+            1,
+            2,
+            2,
+            1,
+            0,
+            0
+          ],
+          "retained": 4
+        },
+        {
+          "error_deg": -5,
+          "minima": [
+            1,
+            1,
+            3,
+            1,
+            0,
+            0
+          ],
+          "retained": 4
+        },
+        {
+          "error_deg": 5,
+          "minima": [
+            1,
+            2,
+            2,
+            1,
+            0,
+            0
+          ],
+          "retained": 4
+        }
+      ],
+      "bushing-3-7": [
+        {
+          "error_deg": 0,
+          "minima": [
+            1,
+            2,
+            3,
+            0,
+            1,
+            0
+          ],
+          "retained": 4
+        },
+        {
+          "error_deg": -0.15,
+          "minima": [
+            1,
+            2,
+            3,
+            0,
+            1,
+            0
+          ],
+          "retained": 4
+        },
+        {
+          "error_deg": 0.15,
+          "minima": [
+            1,
+            2,
+            3,
+            0,
+            1,
+            0
+          ],
+          "retained": 4
+        },
+        {
+          "error_deg": -1,
+          "minima": [
+            1,
+            2,
+            3,
+            0,
+            1,
+            0
+          ],
+          "retained": 4
+        },
+        {
+          "error_deg": 1,
+          "minima": [
+            1,
+            2,
+            3,
+            0,
+            1,
+            0
+          ],
+          "retained": 4
+        },
+        {
+          "error_deg": -5,
+          "minima": [
+            1,
+            2,
+            3,
+            0,
+            1,
+            0
+          ],
+          "retained": 4
+        },
+        {
+          "error_deg": 5,
+          "minima": [
+            2,
+            2,
+            3,
+            0,
+            1,
+            1
+          ],
+          "retained": 6
+        }
+      ]
+    }
+  }
+}

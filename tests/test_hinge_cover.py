@@ -2185,3 +2185,35 @@ def test_rotation_order_replays_yaw_error_and_preserves_slab():
             assert row["yaw_error_deg"] in (.15,1,5)
             missed = [i for i,leg in enumerate(row["legs"]) if min(leg.values())<0]
             assert missed==([2] if mesh=="decoded.glb" and row["sequence"]=="translate_first" else [])
+
+
+def test_yaw_readings_reproduce_direction_loss_and_mesh_control():
+    import hashlib
+    import json
+    from itertools import combinations
+
+    data = REFERENCE.parent
+    report = json.loads((data/"workcell-web-400-yaw-readings.json").read_text())
+    for key,digest in report["inputs"].items():
+        assert hashlib.sha256((data/f"workcell-web-400-{key}.json").read_bytes()).hexdigest()==digest
+    plan = json.loads((data/"workcell-web-400-site-recovery.json").read_text())
+    assert report["targets"]==plan["targets"] and report["standoff_um"]==930
+    assert sum(report["counts"])==18 and len(report["stops"])==6
+    for filename,parts in report["results"].items():
+        assert set(parts)==set(plan["targets"])
+        for part,rows in parts.items():
+            assert [r["error_deg"] for r in rows]==[0,-.15,.15,-1,1,-5,5]
+            for row in rows:
+                totals = {}
+                for (angle,_),hits,n in zip(report["stops"],row["minima"],report["counts"],strict=True):
+                    totals[angle] = totals.get(angle,0)+hits*n
+                assert len(totals)==5 and row["retained"]==min(map(sum,combinations(totals.values(),3)))
+                if filename=="workcell.glb":
+                    assert not any(row["minima"])
+            if filename=="decoded.glb":
+                from scripts.check_site_omission import retained
+
+                worst = [min(v) for v in zip(*(r["minima"] for r in rows),strict=True)]
+                assert retained(worst,report["stops"],report["counts"])==4
+                if part=="bushing-2-5":
+                    assert [r["retained"] for r in rows]==[8,8,8,4,8,4,8]
