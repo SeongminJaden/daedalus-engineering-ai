@@ -825,6 +825,15 @@ def test_common_channel_shop_frontier_matches_independent_pair_trials():
     for row in pairs["candidates"]:
         direct = study(pivot_location_tolerance_mm=row["shop_tolerance_mm"],pivot_keepout_tolerances_mm=[row["common_channel_tolerance_mm"]]*2)
         assert (row["status"],row["available_count"])==(direct["status"],direct["grid"]["count"])
+        if row["available_count"]:
+            evidence = row["service_gap_verification"]
+            # Fixed grid point 100 mm. Right channel at 105 mm is the closer side.
+            assert evidence["minimum_gap_mm"]==4-row["shop_tolerance_mm"]-row["common_channel_tolerance_mm"]
+            assert evidence["remaining_margin_mm"]==evidence["minimum_gap_mm"]-1
+            assert [(w["boundary"],w["location_error_mm"],w["keepout_location_error_mm"])
+                    for w in evidence["witnesses"]]==[("keepout_0",row["shop_tolerance_mm"],-row["common_channel_tolerance_mm"])]
+        else:
+            assert "service_gap_verification" not in row
     assert [(r["shop_tolerance_mm"],r["common_channel_tolerance_mm"]) for r in pairs["frontier"]]==[(1,2),(2,1),(3,0)]
     assert study(pivot_shop_tolerances_mm=[4],pivot_channel_shop_tolerances_mm=[1])["joint_shop_tolerance_comparison"]["frontier"]==[]
     with pytest.raises(ValueError):

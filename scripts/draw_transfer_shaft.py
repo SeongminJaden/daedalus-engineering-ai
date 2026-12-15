@@ -549,11 +549,14 @@ def _swept_channels(channels,tolerances):
     return swept
 
 
-def _shop_tolerance_pairs(shop_options,channel_options,channels,place):
+def _shop_tolerance_pairs(shop_options,channel_options,channels,place,window,overhangs,required):
+    from fractions import Fraction
+
     candidates,frontier = [],[]
     best_shop = -1
     for channel in sorted(set(channel_options),reverse=True):
-        swept = _swept_channels(channels,[channel]*len(channels))
+        channel_errors = [channel]*len(channels)
+        swept = _swept_channels(channels,channel_errors)
         best = None
         for shop in sorted(set(shop_options)):
             replay = place(shop,lambda length: None,channels=swept)
@@ -562,6 +565,8 @@ def _shop_tolerance_pairs(shop_options,channel_options,channels,place):
                        available_count=grid["count"],recommended_x_mm=grid.get("recommended_x_mm"))
             candidates.append(row)
             if grid["count"]:
+                row["service_gap_verification"] = _shop_gap_verification(Fraction(grid["recommended_x_exact_mm"]),
+                    shop,window,overhangs,swept,required,channel_errors)
                 best = row
         # At smaller channel allowance, a row must improve on all previous shop allowances.
         if best is not None and best["shop_tolerance_mm"]>best_shop:
@@ -1062,7 +1067,8 @@ def check_collision_fit(path, housing_bore_mm, pin_diameter_mm, radial_clearance
                                 placed["shop_tolerance_selection"] = dict(selected=selected,candidates=candidates)
                             if pivot_channel_shop_tolerances_mm is not None:
                                 placed["joint_shop_tolerance_comparison"] = _shop_tolerance_pairs(
-                                    pivot_shop_tolerances_mm,pivot_channel_shop_tolerances_mm,pivot_keepouts_mm,place)
+                                    pivot_shop_tolerances_mm,pivot_channel_shop_tolerances_mm,pivot_keepouts_mm,place,
+                                    mating_pivot_window_mm,actual_overhangs,pivot_service_clearance_mm)
                             if size_pivot_location_tolerance:
                                 def trial(tolerance):
                                     return place(tolerance,lambda length: None)

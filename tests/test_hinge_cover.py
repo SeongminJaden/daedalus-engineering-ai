@@ -2397,3 +2397,37 @@ def test_six_stop_full_scene_decisions_after_direction_loss():
                 assert row["rank_delta_um"]<1e-9
                 minima.append(sum(x>227 for x in row["floor_um"]))
             assert retained(minima,stops,counts)==(0 if filename=="workcell.glb" else 4)
+
+
+def test_shared_bias_preserves_sign_and_bounds_independent_spot_errors():
+    import hashlib
+    import json
+    from scripts.check_shared_height import scores
+
+    # Opposite signs cannot both be suppressed by one shared shift.
+    stops = [(a,0) for a in (0,90,180)]
+    views = [np.array([[226.,-226.]])]*3
+    assert scores(views,stops,[4]*3,[-1,0,1])==[4,8,4]
+    data = REFERENCE.parent
+    report = json.loads((data/"workcell-web-400-shared-height.json").read_text())
+    for key,digest in report["inputs"].items():
+        assert hashlib.sha256((data/f"workcell-web-400-{key}.json").read_bytes()).hexdigest()==digest
+    assert report["bias_um"]==list(range(-50,51)) and report["error_um"]==list(range(51))
+    for filename,parts in report["results"].items():
+        assert len(parts)==11
+        for row in parts.values():
+            shared,independent = row["shared"],row["independent"]
+            assert len(shared)==101 and len(independent)==51
+            assert independent==sorted(independent,reverse=True)
+            assert shared[50]==independent[0]
+            for e,v in enumerate(independent):
+                assert v<=min(shared[50-e:51+e])
+            if filename=="workcell.glb":
+                assert not any(shared)
+            else:
+                assert independent[2]==4
+    parts = report["results"]["decoded.glb"]
+    assert [name for name,v in parts.items() if v["shared"][53]<4]==["bushing-2-1"]
+    assert all(v["shared"][47]>=4 for v in parts.values())
+    assert parts["bushing-2-5"]["shared"][35]<4<=parts["bushing-2-5"]["shared"][30]
+    assert sum(v["independent"][25]>=4 for v in parts.values())==4

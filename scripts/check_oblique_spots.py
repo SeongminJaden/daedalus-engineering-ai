@@ -110,7 +110,8 @@ def registration_counts(mesh,pattern,stops,standoff,step,source,part,poses,squar
             if source and (absolute[visible]>175).any():
                 raise ValueError("Source height outside gate")
             if return_departures:
-                values.append(np.where(visible,absolute,0.))
+                departures = h+standoff if return_departures=="signed" else absolute
+                values.append(np.where(visible,departures,0.))
             else:
                 values.append(((absolute>225)&visible).sum(axis=1))
         counts[angle,offset] = values

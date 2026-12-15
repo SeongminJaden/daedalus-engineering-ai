@@ -4883,6 +4883,38 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Shared height bias across six stops
+
+Keep the 930 µm physical standoff and the twenty-exposure schedule
+fixed. Add one common bias to every signed spot mean before applying
+the strict 225 µm absolute departure gate. A positive bias raises the
+reconstructed world height. Independently varying errors can instead
+move each reading toward zero. The table counts decoded bushings
+retaining at least four readings after discarding two directions.
+
+| Error magnitude (µm) | Negative shared bias | Positive shared bias | Independent errors up to this magnitude |
+| ---: | ---: | ---: | ---: |
+| 2 | 11 | 11 | 11 |
+| 3 | 11 | 10 | 10 |
+| 10 | 10 | 10 | 9 |
+| 15 | 9 | 9 | 7 |
+| 20 | 10 | 8 | 6 |
+| 25 | 10 | 6 | 4 |
+| 50 | 10 | 3 | 1 |
+
+At +3 µm, bushing-2-1 is the first loss on the positive integer grid.
+A fixed bias can also restore a previously lost decision. Bushing-2-5
+fails at −15 µm and passes at −20 µm. Endpoints alone therefore do
+not establish performance throughout a calibration interval. No source
+target qualifies at any sampled bias.
+
+Run `python -m scripts.check_shared_height` for the [per-target
+scores](workcell-web-400-shared-height.json). The replay uses signed
+isolated-part heights after checking the full-scene depth comparisons
+and matching the archived absolute rank minima. The 101 shared biases
+use 1 µm spacing. The calculation holds geometry fixed. Actual sensor
+calibration remains unmeasured.
+
 ### Scene occlusion across the six-stop circuit
 
 We extended the [relocated stop comparison](#first-returns-at-the-relocated-stop)

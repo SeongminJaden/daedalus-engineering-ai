@@ -14483,3 +14483,16 @@ paired rays. Next, isolate the effects of shared height bias versus
 independent errors on the six-stop decision. WEB guide checked.
 Sign-in prevents refreshing the last observed 13 pending reports
 and 43 credits. No upload, report or credit use.
+
+### Service margins and signed reconstruction bias
+
+2026-12-16 KST. The two nondominated bracket/channel tolerance
+pairs leave 0.049 and 0.099 mm above the required service gap.
+The left channel edge limits both in the static assembly model.
+
+The [job 400 bias replay](pai-2-compression.md#shared-height-bias-across-six-stops)
+loses one target at +3 µm and none at −3 µm. A shared bias can
+restore confirmations as its magnitude grows. Next, locate the
+first losses between integer samples using signed threshold events.
+WEB guide reviewed. Sign-in prevents refreshing the last observed
+13 pending reports and 43 credits. No upload, report or credit use.
