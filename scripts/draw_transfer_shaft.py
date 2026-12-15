@@ -463,7 +463,8 @@ def check_collision_fit(path, housing_bore_mm, pin_diameter_mm, radial_clearance
                         left_plane_tolerance_mm=None, right_plane_tolerance_mm=None,
                         housing_diameter_tolerance_mm=None, pin_diameter_tolerance_mm=None,
                         housing_axis_offset_mm=None, pin_axis_offset_mm=None,
-                        housing_axis_tilt_deg=None, pin_axis_tilt_deg=None, mating_axis_pivot_x_mm=None, size_mating_axis_tilts=False):
+                        housing_axis_tilt_deg=None, pin_axis_tilt_deg=None, mating_axis_pivot_x_mm=None, size_mating_axis_tilts=False,
+                        mating_pivot_window_mm=None):
     """Check coaxial cylindrical counterparts against the emitted axial box compound."""
     from xml.etree import ElementTree as ET
 
@@ -475,7 +476,12 @@ def check_collision_fit(path, housing_bore_mm, pin_diameter_mm, radial_clearance
     if any(v is not None and (type(v) not in (int,float) or not math.isfinite(v) or v<0) for v in mate_offsets):
         raise ValueError("Mating-axis offsets must be finite nonnegative radial bounds")
     angles = (housing_axis_tilt_deg,pin_axis_tilt_deg)
-    tilted = size_mating_axis_tilts or any(v is not None for v in angles)
+    has_window = mating_pivot_window_mm is not None
+    if has_window and (not isinstance(mating_pivot_window_mm,(list,tuple)) or len(mating_pivot_window_mm)!=2 or
+            any(type(v) not in (int,float) or not math.isfinite(v) for v in mating_pivot_window_mm) or
+            mating_pivot_window_mm[0]>mating_pivot_window_mm[1]):
+        raise ValueError("Specify two ordered finite pivot mounting window coordinates")
+    tilted = has_window or size_mating_axis_tilts or any(v is not None for v in angles)
     if any(v is not None and (type(v) not in (int,float) or not math.isfinite(v) or not 0<=v<90) for v in angles):
         raise ValueError("Mating-axis tilt bounds must be finite degrees in [0,90)")
     if tilted != (mating_axis_pivot_x_mm is not None) or (tilted and
@@ -621,10 +627,10 @@ def check_collision_fit(path, housing_bore_mm, pin_diameter_mm, radial_clearance
             xmin,xmax = min(starts)+min(positions),max(ends)+max(positions)
             pivot = Fraction(str(mating_axis_pivot_x_mm))
             lever = max(abs(xmin-pivot),abs(xmax-pivot))
-            def drift(degrees):
-                if not degrees or not lever:
+            def drift(degrees,length=lever):
+                if not degrees or not length:
                     return Fraction(0)
-                return lever*Fraction(math.nextafter(math.tan(math.radians(degrees)),math.inf))
+                return length*Fraction(math.nextafter(math.tan(math.radians(degrees)),math.inf))
             housing_drift,pin_drift = map(drift,angles)
             def cosine(degrees):
                 return Fraction(math.nextafter(math.cos(math.radians(degrees)),0.)) if degrees else Fraction(1)
@@ -633,14 +639,26 @@ def check_collision_fit(path, housing_bore_mm, pin_diameter_mm, radial_clearance
                 housing_deg=housing_axis_tilt_deg or 0.,pin_deg=pin_axis_tilt_deg or 0.,
                 swept_x_mm=[float(xmin),float(xmax)],maximum_axial_lever_mm=float(lever),
                 housing_axis_drift_mm=float(housing_drift),pin_axis_drift_mm=float(pin_drift))
-            if size_mating_axis_tilts:
+            if size_mating_axis_tilts or has_window:
                 housing_gap = (Fraction(housing_bore_mm)-htol-Fraction(report["circumscribed_diameter_mm"]))/2
                 open_radius = Fraction(report["open_diameter_mm"])/2
                 pin_radius = (Fraction(pin_diameter_mm)+ptol)/2
                 clearance = Fraction(radial_clearance_mm)
-                report["mating_axis_tilt"]["sizing"] = {
-                    "housing":_largest_passing_tilt(lambda angle: housing_gap-clearance-hoff-drift(angle)),
-                    "pin":_largest_passing_tilt(lambda angle: open_radius-clearance-poff-drift(angle)-pin_radius/cosine(angle))}
+                def size_at(length):
+                    return dict(housing=_largest_passing_tilt(lambda angle: housing_gap-clearance-hoff-drift(angle,length)),
+                                pin=_largest_passing_tilt(lambda angle: open_radius-clearance-poff-drift(angle,length)-pin_radius/cosine(angle)))
+                report["mating_axis_tilt"]["sizing"] = size_at(lever)
+                if has_window:
+                    left,right = (Fraction(str(v)) for v in mating_pivot_window_mm)
+                    midpoint = (xmin+xmax)/2
+                    best = min(max(midpoint,left),right)
+                    # Replay the reported coordinate using the same decimal input convention.
+                    chosen = Fraction(str(float(best)))
+                    chosen_lever = max(abs(xmin-chosen),abs(xmax-chosen))
+                    report["mating_axis_tilt"]["pivot_design"] = dict(
+                        mounting_window_mm=list(mating_pivot_window_mm),swept_midpoint_x_mm=float(midpoint),
+                        recommended_pivot_x_mm=float(chosen),maximum_axial_lever_mm=float(chosen_lever),
+                        lever_reduction_mm=float(lever-chosen_lever),sizing=size_at(chosen_lever))
         min_housing = Fraction(report["circumscribed_diameter_mm"])+2*(Fraction(radial_clearance_mm)+hoff+housing_drift)+htol
         max_pin = (Fraction(report["open_diameter_mm"])-2*(Fraction(radial_clearance_mm)+poff+pin_drift))*cos_pin-ptol
         worst = dict(housing=(Fraction(housing_bore_mm)-min_housing)/2,pin=(max_pin-Fraction(pin_diameter_mm))/(2*cos_pin))
@@ -761,8 +779,9 @@ if __name__ == "__main__":
     parser.add_argument("--pin-axis-tilt-deg",type=float)
     parser.add_argument("--mating-axis-pivot-x-mm",type=float,help="Common X datum for independently tilted mating axes")
     parser.add_argument("--size-mating-axis-tilts",action="store_true",help="Size both independent tilt limits at the specified pivot")
+    parser.add_argument("--mating-pivot-window-mm",nargs=2,type=float,metavar=("LEFT","RIGHT"),help="Compare the supplied pivot to the best common pivot in this axial mounting window")
     args = parser.parse_args()
-    if (args.size_mating_axis_tilts or any(v is not None for v in (args.housing_axis_tilt_deg,args.pin_axis_tilt_deg,args.mating_axis_pivot_x_mm))) and not args.check_collision_fit:
+    if (args.mating_pivot_window_mm is not None or args.size_mating_axis_tilts or any(v is not None for v in (args.housing_axis_tilt_deg,args.pin_axis_tilt_deg,args.mating_axis_pivot_x_mm))) and not args.check_collision_fit:
         parser.error("Mating-axis tilt requires --check-collision-fit")
     if (args.housing_axis_offset_mm is not None or args.pin_axis_offset_mm is not None) and not args.check_collision_fit:
         parser.error("Mating-axis offsets require --check-collision-fit")
@@ -809,7 +828,8 @@ if __name__ == "__main__":
                                              pin_diameter_tolerance_mm=args.pin_diameter_tolerance_mm,
                                              housing_axis_offset_mm=args.housing_axis_offset_mm,pin_axis_offset_mm=args.pin_axis_offset_mm,
                                              housing_axis_tilt_deg=args.housing_axis_tilt_deg,pin_axis_tilt_deg=args.pin_axis_tilt_deg,
-                                             mating_axis_pivot_x_mm=args.mating_axis_pivot_x_mm,size_mating_axis_tilts=args.size_mating_axis_tilts),indent=2,allow_nan=False))
+                                             mating_axis_pivot_x_mm=args.mating_axis_pivot_x_mm,size_mating_axis_tilts=args.size_mating_axis_tilts,
+                                             mating_pivot_window_mm=args.mating_pivot_window_mm),indent=2,allow_nan=False))
     elif args.collision_urdf:
         export_collision_urdf(root/"docs/physical_ai",args.collision_urdf,max_error_um=args.max_diametral_error_um,
                               manufacturing_envelope=args.manufacturing_envelope,center_offset_um=args.center_offset_um or 0.,

@@ -2003,3 +2003,26 @@ def test_arbitrary_yaw_witness_straddles_clearance_threshold():
     low,high = report["results"]["decoded.glb"]
     assert low["normal_gap_um"]<100<high["normal_gap_um"]
     assert all(c["normal_gap_um"]>680 for c in report["results"]["workcell.glb"])
+
+
+def test_scheduled_roll_excludes_free_yaw_corner_at_the_witness():
+    import hashlib
+    import json
+    from scripts.check_scheduled_yaw import head_frame
+
+    data = REFERENCE.parent
+    report = json.loads((data/"workcell-web-400-scheduled-yaw.json").read_text())
+    for name,digest in report["inputs"].items():
+        assert hashlib.sha256((data/f"workcell-web-400-{name}.json").read_bytes()).hexdigest()==digest
+    witness = json.loads((data/"workcell-web-400-route-witness.json").read_text())
+    frame = np.array(witness["frame"])
+    rebuilt = head_frame(frame[:,1],report["free_yaw_deg"])
+    assert np.allclose(abs(frame.T@rebuilt).sum(axis=0),1)
+    assert report["free_yaw_deg"]>67.5
+    for row in report["results"]["decoded.glb"]:
+        observed = row["witness"]
+        assert 45<=observed["yaw_deg"]<=67.5
+        assert observed["decoded_vertex_outside_um"]>0
+        assert observed["gap_um"]>100>witness["results"]["decoded.glb"][0]["normal_gap_um"]
+        if row["sequence"]!="simultaneous_start":
+            assert 100<row["continuous_min_um"]<=row["sampled_minimum"]["gap_um"]

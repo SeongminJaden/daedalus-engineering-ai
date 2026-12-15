@@ -1,0 +1,112 @@
+{
+  "inputs": {
+    "route-witness": "778db9f49045a33d3b0d46c96157242549533a774c6f2fa794dc5d1be86cb837",
+    "recovery-routes": "ee125a3d0d0fa023a638720ce37a4b7f7eb87e93b57e37d25024c016f7d1111a",
+    "site-recovery": "5ca7de9373ea1235070b74178902e2e57281c1830d4d86292b1c1df179638f0e",
+    "dropout-travel": "3abaf99b77af96014b6128dd75fe6af93744a4788ec63a144e8daaba74ec35c8",
+    "diagonal": "7d8cd463731f2d7ccfc451f9afe947e39ad2958d6ede85adaabe66fa87300bbb"
+  },
+  "free_yaw_deg": 70.08773142174599,
+  "standoff_um": 930,
+  "samples": 201,
+  "results": {
+    "workcell.glb": [
+      {
+        "sequence": "translate_first",
+        "witness": {
+          "fraction": 0.29197841525532897,
+          "yaw_deg": 67.5,
+          "gap_um": 683.1956596708613,
+          "decoded_vertex_outside_um": 175.75328545540833
+        },
+        "sampled_minimum": {
+          "fraction": 0.0,
+          "yaw_deg": 67.5,
+          "gap_um": 683.1956596708613,
+          "decoded_vertex_outside_um": 1210.970701607759
+        },
+        "continuous_min_um": 683.1956596708615
+      },
+      {
+        "sequence": "rotate_first",
+        "witness": {
+          "fraction": 0.29197841525532897,
+          "yaw_deg": 45,
+          "gap_um": 701.6303797251829,
+          "decoded_vertex_outside_um": 1317.6874399439312
+        },
+        "sampled_minimum": {
+          "fraction": 0.9550000000000001,
+          "yaw_deg": 45,
+          "gap_um": 701.6303797251827,
+          "decoded_vertex_outside_um": -1852.5163832148905
+        },
+        "continuous_min_um": 701.6303797251827
+      },
+      {
+        "sequence": "simultaneous_start",
+        "witness": {
+          "fraction": 0.708021584744671,
+          "yaw_deg": 46.58195165080213,
+          "gap_um": 699.3862596208143,
+          "decoded_vertex_outside_um": 1262.4827601647776
+        },
+        "sampled_minimum": {
+          "fraction": 1.0,
+          "yaw_deg": 49.143202968624955,
+          "gap_um": 696.0464020264458,
+          "decoded_vertex_outside_um": 2489.6325725953056
+        }
+      }
+    ],
+    "decoded.glb": [
+      {
+        "sequence": "translate_first",
+        "witness": {
+          "fraction": 0.29197841525532897,
+          "yaw_deg": 67.5,
+          "gap_um": 114.38059103234838,
+          "decoded_vertex_outside_um": 175.75328545540833
+        },
+        "sampled_minimum": {
+          "fraction": 0.34500000000000003,
+          "yaw_deg": 67.5,
+          "gap_um": 110.66934485726557,
+          "decoded_vertex_outside_um": 6.376504718296019
+        },
+        "continuous_min_um": 110.5296280752888
+      },
+      {
+        "sequence": "rotate_first",
+        "witness": {
+          "fraction": 0.29197841525532897,
+          "yaw_deg": 45,
+          "gap_um": 243.85185386114176,
+          "decoded_vertex_outside_um": 1317.6874399439312
+        },
+        "sampled_minimum": {
+          "fraction": 0.5700000000000001,
+          "yaw_deg": 45,
+          "gap_um": 154.01510908786054,
+          "decoded_vertex_outside_um": -11.658558976528639
+        },
+        "continuous_min_um": 153.5396456033085
+      },
+      {
+        "sequence": "simultaneous_start",
+        "witness": {
+          "fraction": 0.708021584744671,
+          "yaw_deg": 46.58195165080213,
+          "gap_um": 234.05238646925142,
+          "decoded_vertex_outside_um": 1262.4827601647776
+        },
+        "sampled_minimum": {
+          "fraction": 0.435,
+          "yaw_deg": 45.90114664567593,
+          "gap_um": 153.04011536994668,
+          "decoded_vertex_outside_um": -4.819920141623697
+        }
+      }
+    ]
+  }
+}

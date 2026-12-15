@@ -423,6 +423,7 @@ and compare joint reactions across mounting tolerances.
 at the same tool-fixed application point.
 The [shaft collision URDF](docs/physical_ai/transfer-shaft-collision.urdf) uses
 72 overlapping boxes to preserve the bore and shares the visual OBJ below.
+Compare the installed pivot with the best location inside `--mating-pivot-window-mm LEFT RIGHT`.
 Use `--size-mating-axis-tilts` to compute independent housing and pin angle limits at a given pivot.
 Specify mating-axis tilts and a common axial pivot to check radial clearance across the swept shaft length.
 Include independent parallel mating-axis offsets with `--housing-axis-offset-mm` and `--pin-axis-offset-mm`.
@@ -999,6 +1000,7 @@ Each row describes a task check on a synthetic source asset and its downloaded G
 | [AprilTag · 398](docs/physical_ai/fiducial-web-398.json) | All four readable reference views retained ID 17. Corner RMS displacement ranged from 1.50 to 2.29 pixels. Two additional views were readable only after optimization. |
 | [Mirrored gripper jaws · 409](docs/physical_ai/mirrored-jaws-web-409.json) | An instanced right jaw reflected across X retained its handed tip after optimization. The 44 mm stem and 30 mm tip gaps survived in a two-mesh return. Removing the reflection locally opened the tip to 37 mm. [Matched controls](docs/physical_ai/mirrored-jaws-001.json). The returned tips retained the same [120 mm² of opposed, inward-facing area](docs/physical_ai/mirrored-jaws-web-409-pads.json). A 32 mm gauge reached the 30 mm shoulder on both triangle meshes; using [one convex hull per jaw](docs/physical_ai/mirrored-jaws-web-409-entry.json) predicted contact 4.286 mm earlier. A [two-box-per-jaw MuJoCo fixture](docs/physical_ai/mirrored-jaws-web-409.xml) restored the 30 mm contact transition. A 29 mm gauge [cleared at ±0.4 mm lateral offset and contacted at ±0.6 mm](docs/physical_ai/execution_log.md#web-job-409--lateral-positioning-tolerance-during-jaw-entry) on both meshes. |
 | [Hinged fixture cover · 411](docs/physical_ai/pai-2-compression.md#web-job-411--hinge-replay) | The optimizer folded the cover into its named hinge. A 90° rotation about that node reproduced the reference tip within 0.000002 mm. The cover lost its independent node name. |
+| [Scheduled yaw · 400](docs/physical_ai/pai-2-compression.md#scheduled-yaw-at-the-corner-pose) | The 70.088° free-yaw pose falls outside the 45° to 67.5° schedule. The same location clears the reserve in all three timing cases. |
 | [Clearance threshold · 400](docs/physical_ai/pai-2-compression.md#corner-pose-at-the-clearance-threshold) | A free-yaw pose at bushing-3-4 leaves 99.801 µm at 930 µm standoff and 100.801 µm at 931 µm. |
 | [Closed circuits · 400](docs/physical_ai/pai-2-compression.md#complete-six-stop-circuits) | Both motion orders require 931 µm under the conservative model. The final approach alone gives 850 µm. |
 | [Approach through 2° · 400](docs/physical_ai/pai-2-compression.md#six-stop-approach-through-two-degrees) | At 931 µm standoff, the minimum sampled decoded gap is 239.259 µm. A separate continuous bound covers ±200 µm lateral error per axis. |

@@ -538,3 +538,20 @@ def test_independent_mating_tilt_sizing_replays_both_rounded_boundaries():
     assert failed["mating_axis_tilt"]["sizing"]["pin"]==sizing["pin"]
     with pytest.raises(ValueError):
         drawing.check_collision_fit(path,20,13,size_mating_axis_tilts=True)
+
+
+@pytest.mark.parametrize(("window","chosen"), [((75,90),90),((75,125),100),((120,130),120),((150,150),150)])
+def test_mating_axis_pivot_window_and_direct_replay(window,chosen):
+    path = Path(__file__).resolve().parents[1]/"docs/physical_ai/transfer-shaft-collision.urdf"
+    spec = dict(pocket_x_mm=(-1,201),axial_stroke_mm=(-.1,.1),axial_uncertainty_mm=.05,
+                housing_diameter_tolerance_mm=.005,pin_axis_offset_mm=.002)
+    fit = drawing.check_collision_fit(path,20,13,.08,mating_axis_pivot_x_mm=100,mating_pivot_window_mm=window,**spec)
+    base = fit["mating_axis_tilt"]
+    design = base["pivot_design"]
+    assert design["recommended_pivot_x_mm"]==chosen
+    assert design["lever_reduction_mm"]==-abs(100-chosen)
+    replay = drawing.check_collision_fit(path,20,13,.08,mating_axis_pivot_x_mm=chosen,size_mating_axis_tilts=True,**spec)
+    assert replay["mating_axis_tilt"]["sizing"]==design["sizing"]
+    for bad in ((3,2),(0,float("nan")),(1,)):
+        with pytest.raises(ValueError):
+            drawing.check_collision_fit(path,20,13,mating_axis_pivot_x_mm=100,mating_pivot_window_mm=bad)

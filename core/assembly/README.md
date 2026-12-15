@@ -10139,3 +10139,7 @@ python -m scripts.draw_transfer_shaft --check-collision-fit /tmp/loaded-shaft.ur
 ```
 
 The housing permits 0.00338768° and the pin 0.00349148° (rounded down). At zero tilt the respective clearance margins are 5.972 and 6.155 µm. Each result under `mating_axis_tilt.sizing` gives the largest passing floating-point angle and the next angle that fails the same clearance calculation. A null maximum with a negative zero-tilt margin identifies an interface requiring more radial space even when aligned. These limits apply to the stated cylindrical geometry, envelope and travel.
+
+### Choosing a common mounting datum
+
+On the loaded-shaft sizing command above, replace `--mating-axis-pivot-x-mm 100` with `--mating-axis-pivot-x-mm 20 --mating-pivot-window-mm 75 90`. For a swept extent from −1 to 201 mm, the unconstrained midpoint is 100 mm. The closest permitted mounting location is 90 mm. Moving the datum there shortens the maximum lever from 181 to 111 mm and increases the housing/pin angle limits from 0.00189036°/0.00194829° to 0.00308249°/0.00317693° (rounded down). The comparison assumes the specified radial offset tolerances can be held physically at the new mounting datum. Redefining coordinates alone leaves the installed geometry unchanged. The original fit verdict still describes the supplied 20 mm pivot.

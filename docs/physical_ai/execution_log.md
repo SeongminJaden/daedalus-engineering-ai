@@ -14301,3 +14301,17 @@ misses the reserve at 930 µm. Next, constrain yaw to the scheduled
 motion and compare both orders. WEB guide checked. Sign-in still
 prevents refreshing the last confirmed 13 pending reports and 43
 credits. No upload or report.
+
+### Pivot placement and scheduled yaw
+
+2026-12-16 KST. Moving the mounting datum from X = 20 to 90 mm
+inside the 75 to 90 mm design window reduces the limiting lever
+from 181 to 111 mm. The design assumes unchanged offset capability
+at the new physical mount.
+
+The [job 400 scheduled yaw comparison](pai-2-compression.md#scheduled-yaw-at-the-corner-pose)
+did not reproduce the free-yaw deficit at the same point. Next,
+bound the concurrent third leg between samples and during the
+remaining rotation. WEB guide reviewed. Chrome reconnected but
+sign-in still prevents checking the last confirmed 13 pending
+reports and 43 credits. No upload or report.

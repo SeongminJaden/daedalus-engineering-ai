@@ -4883,6 +4883,32 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Scheduled yaw at the corner pose
+
+The earlier 99.801 µm gap at 930 µm standoff requires 70.088°
+of in-plane rotation modulo 90°. The third leg commands 45° to
+67.5°. Holding the same 2° tilt direction, −50 µm vertical error
+and zero lateral error, the limiting decoded vertex falls outside
+the footprint at the original witness position in all three cases.
+
+| Sequence | Yaw at witness | Gap there (µm) | Minimum during translation (µm) |
+| --- | ---: | ---: | ---: |
+| Translate first | 67.500° | 114.381 | 110.530 |
+| Rotate first | 45.000° | 243.852 | 153.540 |
+| Simultaneous start | 46.582° | 234.052 | 153.040 sampled |
+
+The timing model specifies a sum for serial motion without prescribing
+which axis starts first. Evaluate both orders. For simultaneous motion
+start both rest-to-rest profiles together at their specified axis limits.
+Assume the square underside follows the optical roll. Fixed-yaw
+translations use continuous triangle sweeps. The concurrent replay
+uses 201 equally spaced translation positions. It excludes rotation
+at rest, other tilt directions and lateral drift. Retain the 931 µm
+whole-route bound until these conditions have been checked.
+
+Run `python -m scripts.check_scheduled_yaw` for the [source and
+decoded pose comparison](workcell-web-400-scheduled-yaw.json).
+
 ### Corner pose at the clearance threshold
 
 On the third leg of both six-stop circuits, a pose within the
