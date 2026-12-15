@@ -3481,6 +3481,33 @@ Run `python -m scripts.check_platen_offset` for the [offset sweep](workcell-web-
 The +9 mm example motivates checking how long the right roller
 carries a majority as the center angle changes.
 
+#### Right roller majority over one turn
+
+At the +9 mm case above, we kept the neighbor shifts at (0.25°, 14.75°)
+and advanced all three rollers together in 0.25° steps starting at
+22.670°. Each angle is a separate static equilibrium.
+
+| Profile | Sampled peak on right | Angle | Samples above 50% |
+| --- | ---: | ---: | ---: |
+| Source | 45.484% | 81.67° | 0 / 1,440 |
+| WEB | 51.699% | 21.92° | 10 / 1,440 |
+
+The WEB sweep found two changes across the 50% threshold. Sixteen
+bisections of each sampled bracket put entry near 20.48187° and exit
+near 23.05783°. The resulting interval spans approximately **2.576°**.
+A coarse angular grid may miss additional narrow excursions. This
+calculation makes no prediction about impact forces or time under load.
+
+A disk centered on the middle axis and inscribed in the convex hull
+provides a lower bound on crown height at any angle. Combining this with
+the full-load compression and pitch bounds leaves at least 3.62 mm
+above the adjacent rollers for source geometry and 3.24 mm for WEB.
+
+Run `python -m scripts.check_platen_turn` for the [peak reactions and crossing brackets](workcell-web-400-platen-turn-13.json).
+The regression replays the extrema and both sides of each bracket
+with a second rotation calculation. Next vary the starting angle
+to quantify the effect of a coarser inspection schedule.
+
 #### Which roller profiles reproduce the high central load?
 
 We evaluated all eight combinations of source and WEB roller profiles

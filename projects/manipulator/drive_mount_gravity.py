@@ -1075,27 +1075,64 @@ def _cable_clearance(routes,spec):
         boxes[name] = ([c-h for c,h in zip(center,half)],[c+h for c,h in zip(center,half)])
     results = []
     for name,limits in requirements.items():
-        if (not isinstance(limits,dict) or set(limits)!={"radius_m","min_clearance_m"}
-                or not all(number(v) for v in limits.values()) or limits["radius_m"]<=0 or limits["min_clearance_m"]<0):
+        required = {"radius_m","min_clearance_m"}
+        if (not isinstance(limits,dict) or not required<=limits.keys() or limits.keys()-required-{"translation_limits_m"}
+                or not all(number(limits[k]) for k in required) or limits["radius_m"]<=0 or limits["min_clearance_m"]<0):
             raise ValueError("Cable clearance requires positive radius and nonnegative clearance")
         radius,clearance = (Fraction(str(limits[k])) for k in ("radius_m","min_clearance_m"))
         points = [[Fraction(str(v)) for v in p] for p in by_name[name]["points_m"]]
-        for obstacle,(lo,hi) in boxes.items():
-            if "bend_radii_m" in by_name[name] and any(by_name[name]["bend_radii_m"]):
-                result = rounded_box_clearance(by_name[name],lo,hi,radius,clearance,_segment_box_distance)
-                results.append(dict(route=name,obstacle=obstacle,**result))
-                continue
+        translation = None
+        if "translation_limits_m" in limits:
+            bounds = limits["translation_limits_m"]
+            if (not isinstance(bounds,(list,tuple)) or len(bounds)!=2 or
+                    not all(isinstance(v,(list,tuple)) and len(v)==3 and all(number(x) for x in v) for v in bounds)
+                    or any(a>b for a,b in zip(*bounds))):
+                raise ValueError("Cable translation requires ordered finite lower and upper tool-frame XYZ vectors")
+            translation = [[Fraction(str(x)) for x in row] for row in bounds]
+
+        def measure(lo,hi):
+            if any(by_name[name].get("bend_radii_m",[])):
+                return rounded_box_clearance(by_name[name],lo,hi,radius,clearance,_segment_box_distance)
             checks = (_segment_box_distance(a,b,lo,hi) for a,b in zip(points,points[1:]))
             index,(squared,t,p,q) = min(enumerate(checks),key=lambda pair:pair[1][0])
             distance = math.hypot(*(float(x-y) for x,y in zip(p,q)))
             def margin(threshold):
                 return float((squared-threshold**2)/(Fraction.from_float(distance)+threshold))
-            results.append(dict(route=name,obstacle=obstacle,segment_index=index,segment_fraction=float(t),
-                                centerline_point_m=list(map(float,p)),box_point_m=list(map(float,q)),
-                                centerline_distance_m=distance,surface_clearance_m=margin(radius),
-                                margin_m=margin(radius+clearance),passes=squared>=(radius+clearance)**2))
-    return dict(inputs=spec,pairs=results,governing_pair=min(results,key=lambda r:r["margin_m"]),
-                passes=all(row["passes"] for row in results))
+            return dict(segment_index=index,segment_fraction=float(t),
+                        centerline_point_m=list(map(float,p)),box_point_m=list(map(float,q)),
+                        centerline_distance_m=distance,surface_clearance_m=margin(radius),
+                        margin_m=margin(radius+clearance),passes=squared>=(radius+clearance)**2)
+
+        for obstacle,(lo,hi) in boxes.items():
+            row = dict(route=name,obstacle=obstacle,**measure(lo,hi))
+            if translation is not None:
+                tlo,thi = translation
+                expanded_lo = [v-t for v,t in zip(lo,thi)]
+                expanded_hi = [v-t for v,t in zip(hi,tlo)]
+                installed = measure(expanded_lo,expanded_hi)
+                # A nearest point q in the expanded box is b-t for some
+                # physical box point b and allowed common translation t.
+                # Select the feasible t closest to zero on each coordinate.
+                original = installed["centerline_point_m"]
+                p = [Fraction(str(v)) for v in original]
+                q = [max(l,min(x,h)) for x,l,h in zip(p,expanded_lo,expanded_hi)]
+                shift = [max(max(tlow,l-y),min(0,min(thigh,h-y)))
+                         for y,l,h,tlow,thigh in zip(q,lo,hi,tlo,thi)]
+                installed.update(route=name,obstacle=obstacle,nominal_centerline_point_m=original,
+                                 translation_witness_m=list(map(float,shift)),
+                                 centerline_point_m=[float(x+t) for x,t in zip(p,shift)],
+                                 box_point_m=[float(y+t) for y,t in zip(q,shift)])
+                installed.setdefault("status","clear" if installed["passes"] else "violation")
+                row["installation"] = installed
+            results.append(row)
+    nominal_pass = all(row["passes"] for row in results)
+    result = dict(inputs=spec,pairs=results,governing_pair=min(results,key=lambda r:r["margin_m"]),passes=nominal_pass)
+    if any("installation" in row for row in results):
+        assessed = [row.get("installation",row) for row in results]
+        installed_pass = all(row["passes"] for row in assessed)
+        result.update(nominal_passes=nominal_pass,installation_passes=installed_pass,passes=installed_pass,
+                      governing_installed_pair=min(assessed,key=lambda r:r["margin_m"]))
+    return result
 
 
 def _holding_assessment(arm,rows,cases,load,size_payload,com_axis,direction,box,tolerance):

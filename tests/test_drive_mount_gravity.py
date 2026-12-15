@@ -1310,3 +1310,42 @@ def test_rounded_arc_box_clearance_controls_actual_arc_and_removed_corner():
         samples.append(math.hypot(*(max(0,abs(v-w)-.00001) for v,w in zip(p,c))))
     assert row["centerline_distance_lower_m"]<=min(samples)
     assert abs(row["centerline_distance_upper_m"]-min(samples))<1e-6
+
+
+def test_cable_installation_shift_finds_interior_violation_and_replays_physical_box():
+    from projects.manipulator.drive_mount_gravity import _cable_routes,_cable_clearance
+    route=dict(name="a",linear_density_kg_m=.1,points_m=[[-1,0,0],[1,0,0]])
+    box=dict(name="clamp",center_m=[.2,.05,0],dimensions_m=[.02]*3)
+    def run(bounds,points=None):
+        routes=_cable_routes([dict(route,points_m=points or route["points_m"])])
+        limits=dict(radius_m=.003,min_clearance_m=.001)
+        if bounds is not None: limits["translation_limits_m"]=bounds
+        return _cable_clearance(routes,dict(routes={"a":limits},obstacles=[box]))
+    for y in (-.2,.2):
+        assert run([[0,y,0],[0,y,0]])["passes"]
+    study=run([[0,-.2,0],[0,.2,0]])
+    robust=study["governing_installed_pair"]
+    assert study["nominal_passes"] and not study["installation_passes"]
+    assert robust["translation_witness_m"][1]==pytest.approx(.04)
+    assert robust["centerline_point_m"]==pytest.approx(robust["box_point_m"])
+    shifted=[[a+t for a,t in zip(p,robust["translation_witness_m"])] for p in route["points_m"]]
+    assert run(None,shifted)["governing_pair"]["surface_clearance_m"]==robust["surface_clearance_m"]
+    zero=run([[0]*3,[0]*3])
+    assert zero["passes"] and zero["governing_installed_pair"]["margin_m"]==zero["governing_pair"]["margin_m"]
+    for bad in (None,[0,1],[[0,0,0],[0,-1,0]],[[0,0,0],[0,0,float("inf")]]):
+        if bad is not None:
+            with pytest.raises(ValueError): run(bad)
+
+
+def test_rounded_cable_installation_expanded_box_recovers_true_arc_witness():
+    from projects.manipulator.drive_mount_gravity import _cable_routes,_cable_clearance
+    route=dict(name="s",linear_density_kg_m=.1,points_m=[[0,0,0],[.08,0,0],[.08,.03,0]],bend_radii_m=[.01])
+    center=[.07+.01/math.sqrt(2),.01-.01/math.sqrt(2),.003]
+    box=dict(name="b",center_m=center,dimensions_m=[.0002]*3)
+    limits=dict(radius_m=.001,min_clearance_m=.001,translation_limits_m=[[0,0,0],[0,0,.0015]])
+    study=_cable_clearance(_cable_routes([route]),dict(routes={"s":limits},obstacles=[box]))
+    hit=study["governing_installed_pair"]
+    assert study["nominal_passes"] and not study["passes"] and hit["status"]=="violation" and hit["piece_index"]==1
+    assert hit["translation_witness_m"]==pytest.approx([0,0,.0015])
+    assert hit["box_point_m"][2]==pytest.approx(.0029)
+    assert math.dist(hit["centerline_point_m"],hit["box_point_m"])<=hit["centerline_distance_upper_m"]

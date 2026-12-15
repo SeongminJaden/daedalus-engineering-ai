@@ -12161,3 +12161,41 @@ WEB job 400 [platen translation](pai-2-compression.md#translating-the-loaded-pla
 produced a 50.394% right-roller reaction in one simulated case.
 Guide and queue checked. All 13 reports remained New without replies.
 No uploads or submissions. Balance remained 43 credits.
+
+### Harness installation tolerance
+
+Allow a common rigid translation of the entire rounded harness by
+±0.5 mm independently in X, Y and Z relative to the fixed boxes.
+The connector locations move with the harness. Expand the obstacle
+boxes for the clearance calculation. At fixed pose each gravity moment
+is affine in translation, so the design script evaluates all eight
+translation corners for payload capacity, retaining ±0.4 mm workpiece
+placement uncertainty.
+
+Nine of the twelve previous candidates passed, from +51 to +59 mm.
+At −63 and +50 mm a permitted shift violates housing clearance.
+At +60 mm the minimum static reserve falls to −1.72 g.
+
+Four additional negative offsets tested the narrow gap beside the
+rail. For offset magnitude h in mm the housing margin near the bend
+is 34 − hypot(10.5, 95.5 − h), and the rail margin is 63.5 − h.
+Equating them gives h ≈ 63.335 mm. Independent distances checked
+the conservative chord bounds at all sixteen offsets.
+
+| Offset | Lower bound on extra clearance | Minimum static reserve | Result |
+| ---: | ---: | ---: | --- |
+| −63.250 mm | 0.002 mm | 208.69 g | Pass |
+| −63.335 mm | 0.081 mm | 208.89 g | Pass |
+| −63.500 mm | −0.048 mm | 209.26 g | Inconclusive at rail tangency |
+| −63.750 mm | −0.298 mm | 209.83 g | Rail violation |
+
+Run `python -m scripts.check_gripper_cables --installation` for the
+[combined study](offset-grip-installation.json). The [assembly interface](../../core/assembly/README.md#cable-installation-displacement-relative-to-fixed-boxes)
+reports nominal and installed clearance separately. These offsets are
+model inputs. The small margins require physical checks of the actual
+cable diameter, bend radius and connector constraints.
+
+WEB job 400 [full-turn check](pai-2-compression.md#right-roller-majority-over-one-turn)
+found a right-roller majority over about 2.576° in the static WEB model.
+All 13 reports remained New without replies after the guide and queue
+review. No uploads or submissions. Balance remained 43 credits.

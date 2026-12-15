@@ -1828,6 +1828,19 @@ def test_restoring_right_roller_relocates_ambiguous_settings():
         assert b==pytest.approx(case["web"],abs=1e-9)
         assert max(b)-max(a)==pytest.approx(case["delta"],abs=1e-9)
 
+    turn = read("platen-turn-13")
+    assert turn["phase_deg"]==offset["largest_change"]["phase_deg"]
+    assert turn["source"]["majority_count"]==0 and turn["web"]["majority_count"]==10
+    for label,mask in [("source","SSS"),("web","WWW")]:
+        result = turn[label]
+        assert result["adjacent_gap_lower_mm"]>3
+        assert forces(dict(turn,angle_deg=result["peak_deg"]),mask)==pytest.approx(result["peak_loads"],abs=1e-9)
+        for edge in result["transitions"]:
+            shares = [forces(dict(turn,angle_deg=t),mask)[2] for t in edge["bracket_deg"]]
+            assert shares==pytest.approx(edge["right_share"],abs=1e-9)
+            assert (shares[0]>.5)!=(shares[1]>.5)
+            assert (shares[1]>.5)==edge["entering"]
+
     leaders = read("leaders-13")
     assert leaders["count"]==sum(81-r["crossings"] for r in opposite)
     assert leaders["nominal_transitions"]==[[3,0,0],[214,0,64],[0,0,0]]

@@ -8853,3 +8853,26 @@ A `clear` result meets the requested margin throughout the route. A
 result can occur at tangency. On the previous clamp example the 3 mm nominal
 threshold is inconclusive, while 2.9 mm is clear. All points and boxes must
 remain rigidly fixed to the tool.
+
+#### Cable installation displacement relative to fixed boxes
+
+Inside `cable_clearance.routes.sensor`, set
+`"translation_limits_m":[[-0.0005,-0.001,-0.0002],[0.0005,0.001,0.0002]]`
+and repeat the cable clearance command. The two vectors are inclusive lower
+and upper bounds on a **single rigid translation** in tool XYZ. They may be
+asymmetric. The static gravity calculation keeps the specified nominal route.
+
+On the straight 80 mm sensor run, the 3 mm nominal surface gap passes. An
+allowed shift of **(+0.5, +1.0, 0) mm** brings the cable center to (35, 1, 0)
+mm at a box face point (35, 5, 0) mm, leaving only **2 mm surface clearance**.
+The result fails the 3 mm requirement by 1 mm. Read `nominal_passes` and
+`installation_passes` separately. The top-level verdict covers the specified
+installation bounds, using nominal geometry for any routes with no bounds.
+
+For a fixed box [L,H] and translation interval [A,B], the union of boxes
+seen by the unshifted route is [L−B,H−A]. This covers interior translations
+that a test of only the eight extreme offsets can miss. Rounded routes retain
+the chord-deviation clearance bounds. The installed witness identifies an
+allowed translation, a physical cable point and a point on the original box.
+Different route/box pairs may reach their minimum at different translations.
+This check excludes cable rotation, deformation and independent vertex motion.

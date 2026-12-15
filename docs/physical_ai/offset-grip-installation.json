@@ -1,0 +1,362 @@
+{
+  "payload_kg": 20.61,
+  "linear_density_kg_m": 0.3,
+  "cable_clearance": {
+    "routes": {
+      "harness": {
+        "radius_m": 0.004,
+        "min_clearance_m": 0.002,
+        "translation_limits_m": [
+          [
+            -0.0005,
+            -0.0005,
+            -0.0005
+          ],
+          [
+            0.0005,
+            0.0005,
+            0.0005
+          ]
+        ]
+      }
+    },
+    "obstacles": [
+      {
+        "name": "housing",
+        "center_m": [
+          0.11,
+          -0.0065,
+          0
+        ],
+        "dimensions_m": [
+          0.12,
+          0.097,
+          0.04
+        ]
+      },
+      {
+        "name": "rail",
+        "center_m": [
+          0.11,
+          -0.075,
+          0
+        ],
+        "dimensions_m": [
+          0.12,
+          0.01,
+          0.04
+        ]
+      }
+    ]
+  },
+  "bend_radii_m": [
+    0.04,
+    0.04
+  ],
+  "rows": [
+    {
+      "y_mm": -63.0,
+      "obstacle": "housing",
+      "margin_mm": -0.2338890826562509,
+      "reserve_g": 208.12786619830703,
+      "limiting_joint": "j6_tool_roll",
+      "limiting_pose": "tilted",
+      "passes": false,
+      "length_mm": 271.66370614359175,
+      "mass_g": 81.49911184307753,
+      "geometry": "violation",
+      "nominal_reserve_g": 210.29304844131502,
+      "nominal_margin_mm": 0.405327876631373,
+      "load_shift_m": [
+        -0.0005,
+        0.0005,
+        0.0005
+      ]
+    },
+    {
+      "y_mm": 50.0,
+      "obstacle": "housing",
+      "margin_mm": -0.23388908265624658,
+      "reserve_g": 19.877924100047295,
+      "limiting_joint": "j6_tool_roll",
+      "limiting_pose": "tilted",
+      "passes": false,
+      "length_mm": 245.66370614359175,
+      "mass_g": 73.69911184307752,
+      "geometry": "violation",
+      "nominal_reserve_g": 21.835884189172816,
+      "nominal_margin_mm": 0.405327876631373,
+      "load_shift_m": [
+        -0.0005,
+        0.0005,
+        0.0005
+      ]
+    },
+    {
+      "y_mm": 51.0,
+      "obstacle": "housing",
+      "margin_mm": 0.7076549825267677,
+      "reserve_g": 17.793744717195636,
+      "limiting_joint": "j6_tool_roll",
+      "limiting_pose": "tilted",
+      "passes": true,
+      "length_mm": 247.66370614359172,
+      "mass_g": 74.29911184307753,
+      "geometry": "clear",
+      "nominal_reserve_g": 19.767644972006337,
+      "nominal_margin_mm": 1.3468719418143846,
+      "load_shift_m": [
+        -0.0005,
+        0.0005,
+        0.0005
+      ]
+    },
+    {
+      "y_mm": 52.0,
+      "obstacle": "housing",
+      "margin_mm": 1.6491990477097889,
+      "reserve_g": 15.692795625909639,
+      "limiting_joint": "j6_tool_roll",
+      "limiting_pose": "tilted",
+      "passes": true,
+      "length_mm": 249.66370614359172,
+      "mass_g": 74.89911184307753,
+      "geometry": "clear",
+      "nominal_reserve_g": 17.682636046401967,
+      "nominal_margin_mm": 2.2884160069974078,
+      "load_shift_m": [
+        -0.0005,
+        0.0005,
+        0.0005
+      ]
+    },
+    {
+      "y_mm": 53.0,
+      "obstacle": "housing",
+      "margin_mm": 2.590743112892809,
+      "reserve_g": 13.575076826182197,
+      "limiting_joint": "j6_tool_roll",
+      "limiting_pose": "tilted",
+      "passes": true,
+      "length_mm": 251.66370614359172,
+      "mass_g": 75.49911184307751,
+      "geometry": "clear",
+      "nominal_reserve_g": 15.580857412359705,
+      "nominal_margin_mm": 3.229960072180434,
+      "load_shift_m": [
+        -0.0005,
+        0.0005,
+        0.0005
+      ]
+    },
+    {
+      "y_mm": 54.0,
+      "obstacle": "housing",
+      "margin_mm": 3.5322871780758303,
+      "reserve_g": 11.440588318016864,
+      "limiting_joint": "j6_tool_roll",
+      "limiting_pose": "tilted",
+      "passes": true,
+      "length_mm": 253.66370614359172,
+      "mass_g": 76.09911184307752,
+      "geometry": "clear",
+      "nominal_reserve_g": 13.462309069876,
+      "nominal_margin_mm": 4.171504137363448,
+      "load_shift_m": [
+        -0.0005,
+        0.0005,
+        0.0005
+      ]
+    },
+    {
+      "y_mm": 55.0,
+      "obstacle": "housing",
+      "margin_mm": 4.473831243258852,
+      "reserve_g": 9.28933010141364,
+      "limiting_joint": "j6_tool_roll",
+      "limiting_pose": "tilted",
+      "passes": true,
+      "length_mm": 255.66370614359175,
+      "mass_g": 76.69911184307753,
+      "geometry": "clear",
+      "nominal_reserve_g": 11.326991018954402,
+      "nominal_margin_mm": 5.113048202546475,
+      "load_shift_m": [
+        -0.0005,
+        0.0005,
+        0.0005
+      ]
+    },
+    {
+      "y_mm": 56.0,
+      "obstacle": "housing",
+      "margin_mm": 5.415375308441869,
+      "reserve_g": 7.121302176368971,
+      "limiting_joint": "j6_tool_roll",
+      "limiting_pose": "tilted",
+      "passes": true,
+      "length_mm": 257.66370614359175,
+      "mass_g": 77.29911184307753,
+      "geometry": "clear",
+      "nominal_reserve_g": 9.174903259594913,
+      "nominal_margin_mm": 6.054592267729496,
+      "load_shift_m": [
+        -0.0005,
+        0.0005,
+        0.0005
+      ]
+    },
+    {
+      "y_mm": 57.0,
+      "obstacle": "housing",
+      "margin_mm": 6.3569193736248994,
+      "reserve_g": 4.936504542889963,
+      "limiting_joint": "j6_tool_roll",
+      "limiting_pose": "tilted",
+      "passes": true,
+      "length_mm": 259.66370614359175,
+      "mass_g": 77.89911184307753,
+      "geometry": "clear",
+      "nominal_reserve_g": 7.006045791801085,
+      "nominal_margin_mm": 6.996136332912512,
+      "load_shift_m": [
+        -0.0005,
+        0.0005,
+        0.0005
+      ]
+    },
+    {
+      "y_mm": 58.0,
+      "obstacle": "housing",
+      "margin_mm": 7.266570333867911,
+      "reserve_g": 2.7349372009730644,
+      "limiting_joint": "j6_tool_roll",
+      "limiting_pose": "tilted",
+      "passes": true,
+      "length_mm": 261.66370614359175,
+      "mass_g": 78.49911184307751,
+      "geometry": "clear",
+      "nominal_reserve_g": 4.8204186155658135,
+      "nominal_margin_mm": 7.932342527144778,
+      "load_shift_m": [
+        -0.0005,
+        0.0005,
+        0.0005
+      ]
+    },
+    {
+      "y_mm": 59.0,
+      "obstacle": "housing",
+      "margin_mm": 8.170559626991354,
+      "reserve_g": 0.5166001506147211,
+      "limiting_joint": "j6_tool_roll",
+      "limiting_pose": "tilted",
+      "passes": true,
+      "length_mm": 263.66370614359175,
+      "mass_g": 79.09911184307752,
+      "geometry": "clear",
+      "nominal_reserve_g": 2.61802173089265,
+      "nominal_margin_mm": 8.83633182026821,
+      "load_shift_m": [
+        -0.0005,
+        0.0005,
+        0.0005
+      ]
+    },
+    {
+      "y_mm": 60.0,
+      "obstacle": "housing",
+      "margin_mm": 9.074548920114795,
+      "reserve_g": -1.718506608177961,
+      "limiting_joint": "j6_tool_roll",
+      "limiting_pose": "tilted",
+      "passes": false,
+      "length_mm": 265.66370614359175,
+      "mass_g": 79.69911184307753,
+      "geometry": "clear",
+      "nominal_reserve_g": 0.3988551377780425,
+      "nominal_margin_mm": 9.740321113391659,
+      "load_shift_m": [
+        -0.0005,
+        0.0005,
+        0.0005
+      ]
+    },
+    {
+      "y_mm": -63.25,
+      "obstacle": "housing",
+      "margin_mm": 0.0014969336395087227,
+      "reserve_g": 208.69387035343578,
+      "limiting_joint": "j6_tool_roll",
+      "limiting_pose": "tilted",
+      "passes": true,
+      "length_mm": 272.16370614359175,
+      "mass_g": 81.64911184307752,
+      "geometry": "clear",
+      "nominal_reserve_g": 210.86303763786418,
+      "nominal_margin_mm": 0.6407138929271309,
+      "load_shift_m": [
+        -0.0005,
+        0.0005,
+        0.0005
+      ]
+    },
+    {
+      "y_mm": -63.335,
+      "obstacle": "housing",
+      "margin_mm": 0.0815281791800666,
+      "reserve_g": 208.8865505249018,
+      "limiting_joint": "j6_tool_roll",
+      "limiting_pose": "tilted",
+      "passes": true,
+      "length_mm": 272.33370614359177,
+      "mass_g": 81.70011184307754,
+      "geometry": "clear",
+      "nominal_reserve_g": 211.0570727234169,
+      "nominal_margin_mm": 0.6168182482033475,
+      "load_shift_m": [
+        -0.0005,
+        0.0005,
+        0.0005
+      ]
+    },
+    {
+      "y_mm": -63.5,
+      "obstacle": "rail",
+      "margin_mm": -0.04818175179665141,
+      "reserve_g": 209.2609226153428,
+      "limiting_joint": "j6_tool_roll",
+      "limiting_pose": "tilted",
+      "passes": false,
+      "length_mm": 272.66370614359175,
+      "mass_g": 81.79911184307753,
+      "geometry": "inconclusive",
+      "nominal_reserve_g": 211.4340749411916,
+      "nominal_margin_mm": 0.45181824820334904,
+      "load_shift_m": [
+        -0.0005,
+        0.0005,
+        0.0005
+      ]
+    },
+    {
+      "y_mm": -63.75,
+      "obstacle": "rail",
+      "margin_mm": -0.29818175179665163,
+      "reserve_g": 209.82902298402806,
+      "limiting_joint": "j6_tool_roll",
+      "limiting_pose": "tilted",
+      "passes": false,
+      "length_mm": 273.16370614359175,
+      "mass_g": 81.94911184307753,
+      "geometry": "violation",
+      "nominal_reserve_g": 212.00616035129727,
+      "nominal_margin_mm": 0.20181824820334882,
+      "load_shift_m": [
+        -0.0005,
+        0.0005,
+        0.0005
+      ]
+    }
+  ]
+}
