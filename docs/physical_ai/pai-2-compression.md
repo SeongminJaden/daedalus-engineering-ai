@@ -4883,6 +4883,32 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Corner pose at the clearance threshold
+
+On the third leg of both six-stop circuits, a pose within the
+arbitrary-yaw envelope violates the 100 µm reserve at 930 µm
+standoff. Increasing standoff to 931 µm restores the reserve in
+this pose and meets the earlier whole-route bound.
+
+| Standoff (µm) | Source normal gap (µm) | Decoded normal gap (µm) |
+| ---: | ---: | ---: |
+| 930 | 682.994 | 99.801 |
+| 931 | 683.995 | 100.801 |
+
+The highest bushing-3-4 vertex stands 582.874 µm above the nominal
+face. Set the head 50 µm low, tilt the underside 2° toward this
+vertex and align its downhill diagonal with the vertex. At 931 µm
+the projected vertex lies 1 µm inside the diagonal tip. The pivot
+lies 29.198% along the serial leg and 70.802% along the reversed
+concurrent leg. Reclip both scenes after lowering the head 1 µm
+without changing its orientation or lateral position.
+
+The [pose record](workcell-web-400-route-witness.json) stores the
+frame and pivot for independent replay. The constructed yaw need
+not coincide with the commanded optical roll. The deficit denotes
+a missed clearance target, with positive separation in both cases.
+Run `python -m scripts.check_route_witness` to reproduce the comparison.
+
 ### Complete six-stop circuits
 
 Keep 931 µm standoff for the full decoded circuits. The final feed

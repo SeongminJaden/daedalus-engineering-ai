@@ -10131,3 +10131,11 @@ python -m scripts.draw_transfer_shaft --check-collision-fit /tmp/loaded-shaft.ur
 ```
 
 The 101 mm maximum lever includes every translation allowed by the original pocket, the zero command with its stroke and error, and each proposed relief command with the same stroke and error. The common radial sizing bounds cover this entire envelope. A design limited to a shorter travel can have more clearance. With the stated 80 µm clearance in planes normal to shaft X, the housing requires at least 19.704108 mm nominal bore and the pin permits up to 13.905732 mm nominal diameter (rounded inward here). At lever length *L* the axis shifts by at most *L* tan θ. The housing ellipse contains its nominal circular section, while the pin ellipse has maximum radius *r*/cos θ. The pocket end planes stay perpendicular to X. Check finite ends, tilted end stops and insertion separately. Axial relief also requires a passing radial check.
+
+Use the same loaded shaft and pocket to size the two installation angles independently. Here the bore and pin also have diameter tolerances and offsets at the 100 mm pivot.
+
+```sh
+python -m scripts.draw_transfer_shaft --check-collision-fit /tmp/loaded-shaft.urdf --housing-bore-mm 19.72 --pin-diameter-mm 13.89 --radial-clearance-mm .08 --housing-axis-offset-mm .003 --pin-axis-offset-mm .002 --housing-diameter-tolerance-mm .005 --pin-diameter-tolerance-mm .01 --mating-axis-pivot-x-mm 100 --size-mating-axis-tilts --pocket-x-mm -1 201 --axial-stroke-mm -.1 .1 --axial-uncertainty-mm .05
+```
+
+The housing permits 0.00338768° and the pin 0.00349148° (rounded down). At zero tilt the respective clearance margins are 5.972 and 6.155 µm. Each result under `mating_axis_tilt.sizing` gives the largest passing floating-point angle and the next angle that fails the same clearance calculation. A null maximum with a negative zero-tilt margin identifies an interface requiring more radial space even when aligned. These limits apply to the stated cylindrical geometry, envelope and travel.

@@ -429,6 +429,33 @@ def _toleranced_relief(low,high,command_step,error,stroke,increment,caps,cut_err
                 exact_mm=dict(command=str(command),left_outward=str(left),right_outward=str(right),total=str(total)))
 
 
+def _largest_passing_tilt(margin):
+    """Bisect the ordered positive binary64 angle encodings, replay both sides."""
+    import struct
+
+    def degrees(bits):
+        return struct.unpack(">d",bits.to_bytes(8,"big"))[0]
+
+    zero_margin = margin(0.)
+    result = dict(zero_tilt_passes=zero_margin>=0,zero_tilt_margin_mm=float(zero_margin),
+                  maximum_supported_deg=None,next_failing_deg=None)
+    if zero_margin<0:
+        return result
+    # 90 degrees is an exclusive sentinel. Nonnegative binary64 values
+    # are ordered by their unsigned integer encodings.
+    low,high = 0,int.from_bytes(struct.pack(">d",90.),"big")
+    while high-low>1:
+        mid = (low+high)//2
+        if margin(degrees(mid))>=0:
+            low = mid
+        else:
+            high = mid
+    result.update(maximum_supported_deg=degrees(low),threshold_margin_mm=float(margin(degrees(low))))
+    if degrees(high)<90.:
+        result.update(next_failing_deg=degrees(high),next_margin_mm=float(margin(degrees(high))))
+    return result
+
+
 def check_collision_fit(path, housing_bore_mm, pin_diameter_mm, radial_clearance_mm=0., *,
                         pocket_x_mm=None, end_clearance_mm=None, axial_step_mm=None, axial_uncertainty_mm=None, axial_stroke_mm=None, size_end_relief=False,
                         relief_step_mm=None, max_left_relief_mm=None, max_right_relief_mm=None,
@@ -436,7 +463,7 @@ def check_collision_fit(path, housing_bore_mm, pin_diameter_mm, radial_clearance
                         left_plane_tolerance_mm=None, right_plane_tolerance_mm=None,
                         housing_diameter_tolerance_mm=None, pin_diameter_tolerance_mm=None,
                         housing_axis_offset_mm=None, pin_axis_offset_mm=None,
-                        housing_axis_tilt_deg=None, pin_axis_tilt_deg=None, mating_axis_pivot_x_mm=None):
+                        housing_axis_tilt_deg=None, pin_axis_tilt_deg=None, mating_axis_pivot_x_mm=None, size_mating_axis_tilts=False):
     """Check coaxial cylindrical counterparts against the emitted axial box compound."""
     from xml.etree import ElementTree as ET
 
@@ -448,7 +475,7 @@ def check_collision_fit(path, housing_bore_mm, pin_diameter_mm, radial_clearance
     if any(v is not None and (type(v) not in (int,float) or not math.isfinite(v) or v<0) for v in mate_offsets):
         raise ValueError("Mating-axis offsets must be finite nonnegative radial bounds")
     angles = (housing_axis_tilt_deg,pin_axis_tilt_deg)
-    tilted = any(v is not None for v in angles)
+    tilted = size_mating_axis_tilts or any(v is not None for v in angles)
     if any(v is not None and (type(v) not in (int,float) or not math.isfinite(v) or not 0<=v<90) for v in angles):
         raise ValueError("Mating-axis tilt bounds must be finite degrees in [0,90)")
     if tilted != (mating_axis_pivot_x_mm is not None) or (tilted and
@@ -599,12 +626,21 @@ def check_collision_fit(path, housing_bore_mm, pin_diameter_mm, radial_clearance
                     return Fraction(0)
                 return lever*Fraction(math.nextafter(math.tan(math.radians(degrees)),math.inf))
             housing_drift,pin_drift = map(drift,angles)
-            if pin_axis_tilt_deg:
-                cos_pin = Fraction(math.nextafter(math.cos(math.radians(pin_axis_tilt_deg)),0.))
+            def cosine(degrees):
+                return Fraction(math.nextafter(math.cos(math.radians(degrees)),0.)) if degrees else Fraction(1)
+            cos_pin = cosine(pin_axis_tilt_deg)
             report["mating_axis_tilt"] = dict(pivot_x_mm=mating_axis_pivot_x_mm,
                 housing_deg=housing_axis_tilt_deg or 0.,pin_deg=pin_axis_tilt_deg or 0.,
                 swept_x_mm=[float(xmin),float(xmax)],maximum_axial_lever_mm=float(lever),
                 housing_axis_drift_mm=float(housing_drift),pin_axis_drift_mm=float(pin_drift))
+            if size_mating_axis_tilts:
+                housing_gap = (Fraction(housing_bore_mm)-htol-Fraction(report["circumscribed_diameter_mm"]))/2
+                open_radius = Fraction(report["open_diameter_mm"])/2
+                pin_radius = (Fraction(pin_diameter_mm)+ptol)/2
+                clearance = Fraction(radial_clearance_mm)
+                report["mating_axis_tilt"]["sizing"] = {
+                    "housing":_largest_passing_tilt(lambda angle: housing_gap-clearance-hoff-drift(angle)),
+                    "pin":_largest_passing_tilt(lambda angle: open_radius-clearance-poff-drift(angle)-pin_radius/cosine(angle))}
         min_housing = Fraction(report["circumscribed_diameter_mm"])+2*(Fraction(radial_clearance_mm)+hoff+housing_drift)+htol
         max_pin = (Fraction(report["open_diameter_mm"])-2*(Fraction(radial_clearance_mm)+poff+pin_drift))*cos_pin-ptol
         worst = dict(housing=(Fraction(housing_bore_mm)-min_housing)/2,pin=(max_pin-Fraction(pin_diameter_mm))/(2*cos_pin))
@@ -724,8 +760,9 @@ if __name__ == "__main__":
     parser.add_argument("--housing-axis-tilt-deg",type=float)
     parser.add_argument("--pin-axis-tilt-deg",type=float)
     parser.add_argument("--mating-axis-pivot-x-mm",type=float,help="Common X datum for independently tilted mating axes")
+    parser.add_argument("--size-mating-axis-tilts",action="store_true",help="Size both independent tilt limits at the specified pivot")
     args = parser.parse_args()
-    if any(v is not None for v in (args.housing_axis_tilt_deg,args.pin_axis_tilt_deg,args.mating_axis_pivot_x_mm)) and not args.check_collision_fit:
+    if (args.size_mating_axis_tilts or any(v is not None for v in (args.housing_axis_tilt_deg,args.pin_axis_tilt_deg,args.mating_axis_pivot_x_mm))) and not args.check_collision_fit:
         parser.error("Mating-axis tilt requires --check-collision-fit")
     if (args.housing_axis_offset_mm is not None or args.pin_axis_offset_mm is not None) and not args.check_collision_fit:
         parser.error("Mating-axis offsets require --check-collision-fit")
@@ -772,7 +809,7 @@ if __name__ == "__main__":
                                              pin_diameter_tolerance_mm=args.pin_diameter_tolerance_mm,
                                              housing_axis_offset_mm=args.housing_axis_offset_mm,pin_axis_offset_mm=args.pin_axis_offset_mm,
                                              housing_axis_tilt_deg=args.housing_axis_tilt_deg,pin_axis_tilt_deg=args.pin_axis_tilt_deg,
-                                             mating_axis_pivot_x_mm=args.mating_axis_pivot_x_mm),indent=2,allow_nan=False))
+                                             mating_axis_pivot_x_mm=args.mating_axis_pivot_x_mm,size_mating_axis_tilts=args.size_mating_axis_tilts),indent=2,allow_nan=False))
     elif args.collision_urdf:
         export_collision_urdf(root/"docs/physical_ai",args.collision_urdf,max_error_um=args.max_diametral_error_um,
                               manufacturing_envelope=args.manufacturing_envelope,center_offset_um=args.center_offset_um or 0.,

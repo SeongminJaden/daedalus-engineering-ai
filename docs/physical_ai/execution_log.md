@@ -14288,3 +14288,16 @@ leave 0.704 µm beyond the modeled reserve at 931 µm. Next, isolate
 the limiting feature and compare the conservative estimate with a
 realizable tilted pose. Guide checked. WEB login still blocks a refresh
 of the last confirmed 13 pending reports and 43 credits. No upload or report.
+
+### Angular limits and a limiting inspection pose
+
+2026-12-16 KST. The loaded example with a 101 mm lever and independent
+diameter and center tolerances permits 0.00338768° housing and
+0.00349148° pin tilt, rounded down. The solver replays each threshold
+and its next larger floating-point value.
+
+The [job 400 corner pose](pai-2-compression.md#corner-pose-at-the-clearance-threshold)
+misses the reserve at 930 µm. Next, constrain yaw to the scheduled
+motion and compare both orders. WEB guide checked. Sign-in still
+prevents refreshing the last confirmed 13 pending reports and 43
+credits. No upload or report.

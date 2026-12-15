@@ -1975,3 +1975,31 @@ def test_recovery_circuit_closes_and_checks_every_leg_in_both_orders():
             if mesh=="decoded.glb":
                 assert row["limiting_sites"]==["bushing-3-4"]
                 assert legs[5].tolist()==[850,850]
+
+
+def test_arbitrary_yaw_witness_straddles_clearance_threshold():
+    import hashlib
+    import json
+    from scripts.check_route_witness import corner_pose
+
+    data = REFERENCE.parent
+    report = json.loads((data/"workcell-web-400-route-witness.json").read_text())
+    raw = (data/"workcell-web-400-recovery-routes.json").read_bytes()
+    assert hashlib.sha256(raw).hexdigest()==report["inputs"]["recovery-routes"]
+    routes = json.loads(raw)
+    vertex = np.array(report["vertex_um"])
+    for mode,path in routes["paths_um"].items():
+        a,b = np.array(path[2:4])
+        pivot,frame,t = corner_pose(a,b,vertex,881)
+        assert 0<t<1 and np.isclose(t,report[mode+"_fraction"])
+        assert np.allclose(pivot,report["pivot_at_931_um"])
+        assert np.allclose(frame,report["frame"])
+        assert np.allclose(frame.T@frame,np.eye(3)) and np.isclose(np.linalg.det(frame),1)
+        assert np.isclose(frame[1,1],np.cos(np.deg2rad(2)))
+        for case in report["results"]["decoded.glb"]:
+            local = (vertex-pivot+[0,931-case["standoff_um"],0])@frame
+            assert max(abs(local[[0,2]]))<4000
+            assert np.isclose(-local[1],case["normal_gap_um"],atol=1e-7,rtol=0)
+    low,high = report["results"]["decoded.glb"]
+    assert low["normal_gap_um"]<100<high["normal_gap_um"]
+    assert all(c["normal_gap_um"]>680 for c in report["results"]["workcell.glb"])

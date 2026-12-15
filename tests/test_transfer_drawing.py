@@ -517,3 +517,24 @@ def test_tilted_mating_axes_include_projected_pin_and_stroked_box_extents():
                     dict(mating_axis_pivot_x_mm=float("nan"),pin_axis_tilt_deg=0)):
         with pytest.raises(ValueError):
             drawing.check_collision_fit(path,21,12,**invalid)
+
+
+def test_independent_mating_tilt_sizing_replays_both_rounded_boundaries():
+    path = Path(__file__).resolve().parents[1]/"docs/physical_ai/transfer-shaft-collision.urdf"
+    spec = dict(mating_axis_pivot_x_mm=17.,pocket_x_mm=(-2,202),axial_stroke_mm=(-4,3),
+                axial_uncertainty_mm=.25,housing_diameter_tolerance_mm=.01,pin_axis_offset_mm=.05)
+    fit = drawing.check_collision_fit(path,20,13,.08,size_mating_axis_tilts=True,**spec)
+    sizing = fit["mating_axis_tilt"]["sizing"]
+    for side,case in sizing.items():
+        limit = case["maximum_supported_deg"]
+        assert case["zero_tilt_passes"] and limit>0
+        assert math.nextafter(limit,math.inf)==case["next_failing_deg"]
+        for angle,key in ((limit,"threshold_margin_mm"),(case["next_failing_deg"],"next_margin_mm")):
+            replay = drawing.check_collision_fit(path,20,13,.08,**spec,**{side+"_axis_tilt_deg":angle})
+            assert replay["remaining_radial_margin_mm"][side]==case[key]
+        assert case["threshold_margin_mm"]>=0>case["next_margin_mm"]
+    failed = drawing.check_collision_fit(path,10,13,.08,size_mating_axis_tilts=True,**spec)
+    assert failed["mating_axis_tilt"]["sizing"]["housing"]["maximum_supported_deg"] is None
+    assert failed["mating_axis_tilt"]["sizing"]["pin"]==sizing["pin"]
+    with pytest.raises(ValueError):
+        drawing.check_collision_fit(path,20,13,size_mating_axis_tilts=True)
