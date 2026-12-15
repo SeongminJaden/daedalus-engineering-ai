@@ -2977,3 +2977,27 @@ def test_transverse_capacity_bracket_and_governing_stiffness():
         witnesses = [c for c in fail["corners_by_preload"] if not c["passes"]]
         assert len(witnesses) == 2 and all(c["corner"]=="outer_minimum__inner_maximum" for c in witnesses)
         assert all(c["failed_criteria"]==["minimum_support_stiffness_span_displacement"] for c in witnesses)
+
+
+def test_transfer_overload_resizes_section_and_replays_its_inertia():
+    import json
+    import math
+    from pathlib import Path
+    from scripts.check_transfer_holding import overload_study
+
+    data = Path(__file__).resolve().parents[1]/"docs/physical_ai"
+    out = overload_study(data)
+    assert out == json.loads((data/"offset-grip-transfer-overload.json").read_text())
+    small,selected = out["lower_neighbor"],out["selected"]
+    assert (small["nominal_od_um"],selected["nominal_od_um"]) == (18192,18193)
+    assert all(not row["passes"] for row in small["load_cases"])
+    assert all(row["passes"] for row in selected["load_cases"])
+    delta = math.pi/4*(.018193**2-.018012**2)*.2*7850
+    assert out["nominal_mass_penalty_kg"] == pytest.approx(delta)
+    assert [c["feasible_commands_n"] for c in out["timing"]] == [[],[],[285],[285,300]]
+    for c in out["timing"]:
+        for cmd in c["commands_checked"]:
+            assert len(cmd["corners"]) == 4
+            assert cmd["worst_corner"]["od_m"] == .018213 and cmd["worst_corner"]["id_m"] == .0116
+    old = json.loads((data/"offset-grip-transfer-command-window.json").read_text())
+    assert old["cases"][0]["feasible_commands_n"] == [285]

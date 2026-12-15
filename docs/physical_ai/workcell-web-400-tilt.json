@@ -1,0 +1,99 @@
+{
+  "sha256": {
+    "workcell.glb": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+    "decoded.glb": "37e6db59740c0376ad0824230ffd6ae00113530ef4f37d8edb8c2a03b02629cb"
+  },
+  "route_sha256": "3fe76d43d26c8f741ecc1c1a4ef97127453b9a8a16421be97b965ae60250a8c0",
+  "lateral_um": 200,
+  "vertical_um": 50,
+  "reserve_um": 100,
+  "witness": {
+    "name": "bushing-3-4",
+    "route": "serial16",
+    "leg_index": 2,
+    "fraction": 0.5,
+    "center_xz_mm": [
+      3.0719392259377205,
+      -15.443681387967207
+    ],
+    "vertex_xyz_mm": [
+      -0.8699846267700195,
+      0.5828742980957031,
+      -17.60530948638916
+    ]
+  },
+  "cases": [
+    {
+      "tilt_deg": 0.5,
+      "projection_pad_um": 0.2153956762501755,
+      "maximum_drop_um": 49.3647394173227,
+      "lift_bounds": {
+        "workcell.glb": {
+          "lift_um": 0,
+          "limiting_target": "bushing-0-0",
+          "route": "concurrent16",
+          "guaranteed_gap_um": 150.6347830826773,
+          "previous_gap_um": null
+        },
+        "decoded.glb": {
+          "lift_um": 533,
+          "limiting_target": "bushing-3-4",
+          "route": "concurrent16",
+          "guaranteed_gap_um": 100.76096208267728,
+          "previous_gap_um": 99.76096208267728
+        }
+      },
+      "common_sufficient_lift_um": 533,
+      "witness_gap_at_483_um": 60.892243560168644,
+      "witness_minimum_lift_um": 523
+    },
+    {
+      "tilt_deg": 1,
+      "projection_pad_um": 0.8615663017863191,
+      "maximum_drop_um": 98.7257195186154,
+      "lift_bounds": {
+        "workcell.glb": {
+          "lift_um": 0,
+          "limiting_target": "bushing-0-0",
+          "route": "concurrent16",
+          "guaranteed_gap_um": 101.27380298138462,
+          "previous_gap_um": null
+        },
+        "decoded.glb": {
+          "lift_um": 582,
+          "limiting_target": "bushing-3-4",
+          "route": "concurrent16",
+          "guaranteed_gap_um": 100.3999819813846,
+          "previous_gap_um": 99.3999819813846
+        }
+      },
+      "common_sufficient_lift_um": 582,
+      "witness_gap_at_483_um": 21.652808860075112,
+      "witness_minimum_lift_um": 562
+    },
+    {
+      "tilt_deg": 2,
+      "projection_pad_um": 3.446002765704079,
+      "maximum_drop_um": 197.42136622668792,
+      "lift_bounds": {
+        "workcell.glb": {
+          "lift_um": 98,
+          "limiting_target": "bushing-0-0",
+          "route": "concurrent16",
+          "guaranteed_gap_um": 100.57815627331209,
+          "previous_gap_um": 99.57815627331209
+        },
+        "decoded.glb": {
+          "lift_um": 681,
+          "limiting_target": "bushing-3-4",
+          "route": "concurrent16",
+          "guaranteed_gap_um": 100.70433527331207,
+          "previous_gap_um": 99.70433527331207
+        }
+      },
+      "common_sufficient_lift_um": 681,
+      "witness_gap_at_483_um": -56.86791688871381,
+      "witness_minimum_lift_um": 640
+    }
+  ]
+}

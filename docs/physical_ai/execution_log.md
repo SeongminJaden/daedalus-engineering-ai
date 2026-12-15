@@ -13806,3 +13806,24 @@ extended clearance checks to all 36 bushings. Housing tilt remains
 unmodeled. The public guide was checked on 2026-12-15. Sign-in still
 blocks verification of the last confirmed 13 pending reports and 43
 credits. No upload or new report. Review replies before service retests.
+
+### Shaft redesign for a five percent load increase
+
+We increased the prescribed midspan force from 100 to 105 N. On a
+1 µm nominal grid, 18.192 mm OD missed the displacement limit by
+0.529 nm and 18.193 mm passed by 4.793 nm. The latter adds 8.080 g
+relative to 18.012 mm and reduces pickup timing margin by 109.245 µs.
+At 1008 N/s and 545 µs, 285 N no longer meets the reserved deadline.
+At 1070 N/s and 1 ms, both 285 and 300 N pass under the modeled
+jitter and missed update. The load increase is a sensitivity case.
+Hardware timing and allowable shaft envelope remain unverified.
+
+Run `python -m scripts.check_transfer_holding --overload` for the
+[structural bracket and timing replay](offset-grip-transfer-overload.json).
+
+WEB job 400 [tilt bounds](pai-2-compression.md#tilt-of-the-inspection-head)
+showed a 2° counterexample to the level-head lift. Recheck optical
+range at the raised height. The public guide was checked on 2026-12-15.
+Sign-in still blocks verification of the last confirmed 13 pending
+reports and 43 credits. No upload or new report. Review replies
+before any service retest.

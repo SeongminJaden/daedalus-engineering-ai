@@ -1135,3 +1135,32 @@ def test_lateral_sweep_covers_diagonal_offset_and_all_trays():
         assert min(expanded.values())+483-50>=100
     assert min(expanded.values())+482-50<100
     assert sum(base[k]>expanded[k] for k in base)==4
+
+
+def test_tilt_bounds_cover_rotated_square_and_replay_vertex():
+    import json
+    from scipy.spatial.transform import Rotation
+    from scripts.check_field_clearance import tilt_envelope
+
+    report = json.loads(REFERENCE.with_name("workcell-web-400-tilt.json").read_text())
+    w = report["witness"]
+    v = np.array(w["vertex_xyz_mm"])
+    delta = v[[0,2]]-w["center_xz_mm"]
+    corners = np.array([[x,0,z] for x in (-4,4) for z in (-4,4)])
+    for case in report["cases"]:
+        angle = np.deg2rad(case["tilt_deg"])
+        pad,drop = tilt_envelope(case["tilt_deg"])
+        for az in np.linspace(0,2*np.pi,33):
+            axis = np.array([np.cos(az),0,np.sin(az)])
+            change = Rotation.from_rotvec(angle*axis).apply(corners)-corners
+            assert abs(change[:,[0,2]]).max()*1000<=pad+1e-9
+            assert abs(change[:,1]).max()*1000<=drop+1e-9
+        axis = np.array([delta[1],0,-delta[0]])/np.linalg.norm(delta)
+        rotation = Rotation.from_rotvec(angle*axis)
+        normal = rotation.apply([0,1,0])
+        dy = -normal[[0,2]]@delta/normal[1]
+        assert abs(rotation.inv().apply([delta[0],dy,delta[1]])).max()<=4
+        gap = 683+1000*(dy-v[1])
+        assert abs(gap-case["witness_gap_at_483_um"])<1e-8
+        assert gap<100 and case["witness_minimum_lift_um"]<=case["common_sufficient_lift_um"]
+    assert report["cases"][-1]["witness_gap_at_483_um"]<0

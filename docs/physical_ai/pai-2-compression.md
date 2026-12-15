@@ -4883,6 +4883,37 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Tilt of the inspection head
+
+We rotated the 8 mm square underside about its center around any
+horizontal axis, retaining the [four-tray placement bounds](#lateral-housing-error-across-four-trays).
+The corner radius R is 4√2 mm. For tilt up to θ, a point can drop
+by at most R sin θ and its horizontal projection can shift by at most
+R (1 − cos θ). We added that shift to each 200 µm lateral allowance,
+repeated the four sweeps at all 36 bushings and added the maximum
+drop to the 50 µm downward error.
+
+| Tilt bound | Example gap at 483 µm lift | Necessary lift from example | Sufficient lift for all sweeps |
+| ---: | ---: | ---: | ---: |
+| 0.5° | +60.892 µm | 523 µm | 533 µm |
+| 1° | +21.653 µm | 562 µm | 582 µm |
+| 2° | −56.868 µm | 640 µm | 681 µm |
+
+All lifts are total changes from the original 787.250 mm underside
+height, on a 1 µm grid. The example uses the highest exported vertex
+of bushing-3-4 halfway along the third leg of the serial 16-visit
+route. With zero lateral offset and 50 µm downward error, the plate
+slopes toward that vertex. The vertex lies inside the projected
+footprint at each tested angle. At 2° the negative gap establishes
+interference. The sufficient bound conservatively combines the
+maximum corner drop and the highest surface point, which may occur
+at different positions. The exact minimum remains between the bounds.
+
+Run `python -m scripts.check_field_clearance --tilt` for the
+[vertex, route and sweep bounds](workcell-web-400-tilt.json).
+This calculation covers the underside only. Optical range after
+lifting and the geometry above the plate require separate checks.
+
 ### Lateral housing error across four trays
 
 We froze the four inspection routes and the [483 µm lift](#head-lift-and-ranging-requirements)

@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 import json
+import math
 from pathlib import Path
 
 import numpy as np
@@ -119,8 +120,53 @@ def lateral_study(root,data):
                 reserve_um=100,common_lift_um=max(c["lift_um"] for c in cases),cases=cases)
 
 
+def tilt_envelope(degrees):
+    """Bound the projection change and vertical drop of a center-pivoted square."""
+    theta = math.radians(degrees)
+    radius_um = 4000*math.sqrt(2)
+    return radius_um*(1-math.cos(theta)),radius_um*math.sin(theta)
+
+
+def tilt_study(root,data):
+    from scripts.check_field_standoff import lift_budget
+
+    raw = (data/"workcell-web-400-roll-travel.json").read_bytes()
+    route = json.loads(raw)["cases"][0]["routes"][0]
+    if route["visits"]!=16:
+        raise ValueError("Changed witness route")
+    stops = route["stops"]
+    # Midpoint of leg 2, counted from the initial home position.
+    midpoint = np.mean([center(s["angle_deg"],s["offset_um"]) for s in stops[1:3]],axis=0)
+    scene = trimesh.load_scene(root/"decoded.glb",process=False).dump()
+    mesh, = [m for m in scene if m.metadata["name"]=="bushing-3-4"]
+    vertices = mesh.vertices*1000-[870,787,-620]
+    vertex = vertices[vertices[:,1].argmax()]
+    delta = vertex[[0,2]]-midpoint
+    cases = []
+    for degrees in (.5,1,2):
+        expansion,drop = tilt_envelope(degrees)
+        report = study(root,data,all_parts=True,lateral_um=200+expansion)
+        bounds = {name:lift_budget(rows,100,50+drop) for name,rows in report["results"].items()}
+        # Tilt toward the vertex. Inverting the projection stretches only
+        # the downhill coordinate, which is parallel to delta by construction.
+        theta = math.radians(degrees)
+        local = delta/math.cos(theta)
+        if abs(local).max()>4:
+            raise ValueError("Witness falls outside the tilted square")
+        gap = 250+483-50-vertex[1]*1000-1000*np.linalg.norm(delta)*math.tan(theta)
+        cases.append(dict(tilt_deg=degrees,projection_pad_um=expansion,maximum_drop_um=drop,
+                          lift_bounds=bounds,common_sufficient_lift_um=max(b["lift_um"] for b in bounds.values()),
+                          witness_gap_at_483_um=float(gap),witness_minimum_lift_um=math.ceil(483+100-gap)))
+    return dict(sha256=report["sha256"],route_sha256=report["route_sha256"],lateral_um=200,
+                vertical_um=50,reserve_um=100,witness=dict(name="bushing-3-4",route="serial16",
+                leg_index=2,fraction=.5,center_xz_mm=midpoint.tolist(),vertex_xyz_mm=vertex.tolist()),cases=cases)
+
+
 if __name__=="__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--lateral",action="store_true",help="Sweep all 36 positions with independent X and Z errors")
-    run = lateral_study if parser.parse_args().lateral else study
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--tilt",action="store_true",help="Bound horizontal-axis tilt about the underside center")
+    mode.add_argument("--lateral",action="store_true",help="Sweep all 36 positions with independent X and Z errors")
+    args = parser.parse_args()
+    run = tilt_study if args.tilt else lateral_study if args.lateral else study
     print(json.dumps(run(Path("artifacts/beta/complex-workcell-001"),Path("docs/physical_ai")),indent=2,allow_nan=False))
