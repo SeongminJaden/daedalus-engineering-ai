@@ -4883,6 +4883,33 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Cycle time for third-dropout recovery
+
+We applied the [closed-route model](#overlapping-field-motion-and-sensor-roll)
+to the original plan and the two [reallocated schedules](#recovering-confirmations-after-three-dropouts).
+All return to the same home position. Each exposure takes 85 ms.
+The head translates at up to 100 mm/s with 1000 mm/s² acceleration
+and rotates at up to 90°/s with 360°/s² acceleration. Each arrival
+at a new exposure position incurs a 10 ms settling wait.
+
+| Plan | Stops | Guaranteed IDs | Serial total (ms) | Concurrent total (ms) |
+| --- | ---: | ---: | ---: | ---: |
+| Original 17 visits | 6 | 3 | 4037.564 | 3603.261 |
+| Reallocated 17 visits | 7 | 11 | 4081.801 | 3642.175 |
+| Recovery in 22 visits | 6 | 17 | 4462.564 | 4028.261 |
+
+The recovery plan repeats exposures at existing stops. Its fastest
+order matches the original for both drive modes, so the time increase
+is five exposure durations. The reallocated 17-visit plan requires
+one additional stop and costs 38.914 ms more than the original in
+concurrent operation.
+
+Run `python -m scripts.check_field_travel --dropouts` for the
+[ordered stops, times and target IDs](workcell-web-400-dropout-travel.json).
+Only the order within each saved schedule was optimized. Timing is
+per bushing and excludes inter-part travel. No physical timing or
+clearance validation of the seven-stop path was performed.
+
 ### Recovering confirmations after three dropouts
 
 We froze the 17 export IDs confirmed by the longer plan in the

@@ -41,9 +41,14 @@ def route(angles,case,speed,acceleration,motion=None):
     for angle,counts in zip(angles,case["counts"],strict=True):
         stops = [(angle,x,n) for x,n in zip(case["offsets_um"],counts,strict=True) if n]
         groups.append(list(permutations(stops)))
+    return dict(pitch_um=case["pitch_um"],move_cap=case["move_cap"],visits=case["visits"],
+                **closed_route(groups,speed,acceleration,motion))
+
+
+def closed_route(groups,speed,acceleration,motion):
     home = center(0,0)
     best = None
-    for order in permutations(range(len(angles))):
+    for order in permutations(range(len(groups))):
         for blocks in product(*(groups[i] for i in order)):
             stops = sum(blocks,())
             path = [home]+[center(a,x) for a,x,_ in stops]+[home]
@@ -54,8 +59,7 @@ def route(angles,case,speed,acceleration,motion=None):
             if best is None or candidate<best:
                 best = candidate
     duration,distance,stops = best
-    return dict(pitch_um=case["pitch_um"],move_cap=case["move_cap"],visits=case["visits"],
-                travel_ms=round(duration*1000,6),distance_mm=round(distance,6),
+    return dict(travel_ms=round(duration*1000,6),distance_mm=round(distance,6),
                 stops=[dict(angle_deg=a,offset_um=x,exposures=n) for a,x,n in stops])
 
 
@@ -87,6 +91,42 @@ def roll_study(prior):
     return cases
 
 
+def dropout_study(data):
+    raw = (data/"workcell-web-400-three-dropouts.json").read_bytes()
+    saved = json.loads(raw)
+    control = (data/"workcell-web-400-magnitudes.json").read_bytes()
+    if hashlib.sha256(control).hexdigest()!=saved["control_sha256"]:
+        raise ValueError("Changed inspection evidence")
+    prior = (data/"workcell-web-400-roll-travel.json").read_bytes()
+    original = json.loads(prior)["cases"][0]["routes"][1]
+    old = {(s["angle_deg"],s["offset_um"]):s["exposures"] for s in original["stops"]}
+    stops = saved["stops"]
+    plans = {"original":[old.get(tuple(s),0) for s in stops],
+             "reallocated":saved["capped_counts"],"recovery":saved["counts"]}
+    evidence = json.loads(control)["results"]["decoded.glb"]["minima"]
+    targets = saved["retained_after_two_directions"]
+    angles = sorted({a for a,_ in stops})
+    cases = []
+    for label,counts in plans.items():
+        groups = []
+        for a in angles:
+            active = [(a,x,n) for (angle,x),n in zip(stops,counts,strict=True) if angle==a and n]
+            groups.append(list(permutations(active)))
+        confirmed = []
+        for name in targets:
+            totals = [sum(n*v for (angle,_),n,v in zip(stops,counts,evidence[name],strict=True)
+                          if angle==a) for a in angles]
+            if protected_by_votes(totals,3):
+                confirmed.append(name)
+        for concurrent in (False,True):
+            motion = dict(roll_speed_deg_s=90,roll_acceleration_deg_s2=360,settle_ms=10,concurrent=concurrent)
+            result = closed_route(groups,100,1000,motion)
+            cases.append(dict(plan=label,confirmed=confirmed,visits=sum(counts),**motion,**result,
+                              total_ms=round(result["travel_ms"]+85*sum(counts),6)))
+    return dict(plan_sha256=hashlib.sha256(raw).hexdigest(),route_sha256=hashlib.sha256(prior).hexdigest(),
+                speed_mm_s=100,acceleration_mm_s2=1000,exposure_ms=85,cases=cases)
+
+
 def study(data,roll=False):
     raw = (data/"workcell-web-400-moves.json").read_bytes()
     prior = json.loads(raw)
@@ -96,5 +136,9 @@ def study(data,roll=False):
 
 if __name__=="__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--roll",action="store_true",help="Include sensor roll and stop settling")
-    print(json.dumps(study(Path("docs/physical_ai"),parser.parse_args().roll),indent=2))
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--dropouts",action="store_true",help="Compare recovery schedules for three lost readings")
+    mode.add_argument("--roll",action="store_true",help="Include sensor roll and stop settling")
+    args = parser.parse_args()
+    data = Path("docs/physical_ai")
+    print(json.dumps(dropout_study(data) if args.dropouts else study(data,args.roll),indent=2))

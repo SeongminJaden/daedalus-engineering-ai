@@ -1,0 +1,351 @@
+{
+  "plan_sha256": "ae9e609bf11f09d7a36a96f4f55db821dcd37d92dac3fb2818989a0dc3f59211",
+  "route_sha256": "3fe76d43d26c8f741ecc1c1a4ef97127453b9a8a16421be97b965ae60250a8c0",
+  "speed_mm_s": 100,
+  "acceleration_mm_s2": 1000,
+  "exposure_ms": 85,
+  "cases": [
+    {
+      "plan": "original",
+      "confirmed": [
+        "bushing-1-5",
+        "bushing-2-5",
+        "bushing-2-6"
+      ],
+      "visits": 17,
+      "roll_speed_deg_s": 90,
+      "roll_acceleration_deg_s2": 360,
+      "settle_ms": 10,
+      "concurrent": false,
+      "travel_ms": 2592.563981,
+      "distance_mm": 92.495405,
+      "stops": [
+        {
+          "angle_deg": 0,
+          "offset_um": -750,
+          "exposures": 3
+        },
+        {
+          "angle_deg": 292.5,
+          "offset_um": -250,
+          "exposures": 3
+        },
+        {
+          "angle_deg": 270,
+          "offset_um": 250,
+          "exposures": 3
+        },
+        {
+          "angle_deg": 180,
+          "offset_um": 1000,
+          "exposures": 2
+        },
+        {
+          "angle_deg": 180,
+          "offset_um": -750,
+          "exposures": 3
+        },
+        {
+          "angle_deg": 90,
+          "offset_um": 250,
+          "exposures": 3
+        }
+      ],
+      "total_ms": 4037.563981
+    },
+    {
+      "plan": "original",
+      "confirmed": [
+        "bushing-1-5",
+        "bushing-2-5",
+        "bushing-2-6"
+      ],
+      "visits": 17,
+      "roll_speed_deg_s": 90,
+      "roll_acceleration_deg_s2": 360,
+      "settle_ms": 10,
+      "concurrent": true,
+      "travel_ms": 2158.261116,
+      "distance_mm": 117.966974,
+      "stops": [
+        {
+          "angle_deg": 0,
+          "offset_um": -750,
+          "exposures": 3
+        },
+        {
+          "angle_deg": 270,
+          "offset_um": 250,
+          "exposures": 3
+        },
+        {
+          "angle_deg": 180,
+          "offset_um": 1000,
+          "exposures": 2
+        },
+        {
+          "angle_deg": 180,
+          "offset_um": -750,
+          "exposures": 3
+        },
+        {
+          "angle_deg": 90,
+          "offset_um": 250,
+          "exposures": 3
+        },
+        {
+          "angle_deg": 292.5,
+          "offset_um": -250,
+          "exposures": 3
+        }
+      ],
+      "total_ms": 3603.261116
+    },
+    {
+      "plan": "reallocated",
+      "confirmed": [
+        "bushing-0-2",
+        "bushing-1-0",
+        "bushing-1-5",
+        "bushing-2-1",
+        "bushing-2-5",
+        "bushing-2-6",
+        "bushing-3-1",
+        "bushing-3-3",
+        "bushing-3-4",
+        "bushing-3-6",
+        "bushing-3-7"
+      ],
+      "visits": 17,
+      "roll_speed_deg_s": 90,
+      "roll_acceleration_deg_s2": 360,
+      "settle_ms": 10,
+      "concurrent": false,
+      "travel_ms": 2636.801474,
+      "distance_mm": 92.483973,
+      "stops": [
+        {
+          "angle_deg": 0,
+          "offset_um": -750,
+          "exposures": 4
+        },
+        {
+          "angle_deg": 292.5,
+          "offset_um": -250,
+          "exposures": 2
+        },
+        {
+          "angle_deg": 270,
+          "offset_um": 250,
+          "exposures": 4
+        },
+        {
+          "angle_deg": 180,
+          "offset_um": -750,
+          "exposures": 4
+        },
+        {
+          "angle_deg": 90,
+          "offset_um": 1000,
+          "exposures": 1
+        },
+        {
+          "angle_deg": 90,
+          "offset_um": 250,
+          "exposures": 1
+        },
+        {
+          "angle_deg": 90,
+          "offset_um": -750,
+          "exposures": 1
+        }
+      ],
+      "total_ms": 4081.801474
+    },
+    {
+      "plan": "reallocated",
+      "confirmed": [
+        "bushing-0-2",
+        "bushing-1-0",
+        "bushing-1-5",
+        "bushing-2-1",
+        "bushing-2-5",
+        "bushing-2-6",
+        "bushing-3-1",
+        "bushing-3-3",
+        "bushing-3-4",
+        "bushing-3-6",
+        "bushing-3-7"
+      ],
+      "visits": 17,
+      "roll_speed_deg_s": 90,
+      "roll_acceleration_deg_s2": 360,
+      "settle_ms": 10,
+      "concurrent": true,
+      "travel_ms": 2197.175383,
+      "distance_mm": 100.598958,
+      "stops": [
+        {
+          "angle_deg": 0,
+          "offset_um": -750,
+          "exposures": 4
+        },
+        {
+          "angle_deg": 270,
+          "offset_um": 250,
+          "exposures": 4
+        },
+        {
+          "angle_deg": 292.5,
+          "offset_um": -250,
+          "exposures": 2
+        },
+        {
+          "angle_deg": 180,
+          "offset_um": -750,
+          "exposures": 4
+        },
+        {
+          "angle_deg": 90,
+          "offset_um": 1000,
+          "exposures": 1
+        },
+        {
+          "angle_deg": 90,
+          "offset_um": 250,
+          "exposures": 1
+        },
+        {
+          "angle_deg": 90,
+          "offset_um": -750,
+          "exposures": 1
+        }
+      ],
+      "total_ms": 3642.175383
+    },
+    {
+      "plan": "recovery",
+      "confirmed": [
+        "bushing-0-2",
+        "bushing-1-0",
+        "bushing-1-4",
+        "bushing-1-5",
+        "bushing-1-6",
+        "bushing-1-8",
+        "bushing-2-1",
+        "bushing-2-5",
+        "bushing-2-6",
+        "bushing-3-1",
+        "bushing-3-2",
+        "bushing-3-3",
+        "bushing-3-4",
+        "bushing-3-5",
+        "bushing-3-6",
+        "bushing-3-7",
+        "bushing-3-8"
+      ],
+      "visits": 22,
+      "roll_speed_deg_s": 90,
+      "roll_acceleration_deg_s2": 360,
+      "settle_ms": 10,
+      "concurrent": false,
+      "travel_ms": 2592.563981,
+      "distance_mm": 92.495405,
+      "stops": [
+        {
+          "angle_deg": 0,
+          "offset_um": -750,
+          "exposures": 4
+        },
+        {
+          "angle_deg": 292.5,
+          "offset_um": -250,
+          "exposures": 4
+        },
+        {
+          "angle_deg": 270,
+          "offset_um": 250,
+          "exposures": 4
+        },
+        {
+          "angle_deg": 180,
+          "offset_um": 1000,
+          "exposures": 2
+        },
+        {
+          "angle_deg": 180,
+          "offset_um": -750,
+          "exposures": 4
+        },
+        {
+          "angle_deg": 90,
+          "offset_um": 250,
+          "exposures": 4
+        }
+      ],
+      "total_ms": 4462.563981
+    },
+    {
+      "plan": "recovery",
+      "confirmed": [
+        "bushing-0-2",
+        "bushing-1-0",
+        "bushing-1-4",
+        "bushing-1-5",
+        "bushing-1-6",
+        "bushing-1-8",
+        "bushing-2-1",
+        "bushing-2-5",
+        "bushing-2-6",
+        "bushing-3-1",
+        "bushing-3-2",
+        "bushing-3-3",
+        "bushing-3-4",
+        "bushing-3-5",
+        "bushing-3-6",
+        "bushing-3-7",
+        "bushing-3-8"
+      ],
+      "visits": 22,
+      "roll_speed_deg_s": 90,
+      "roll_acceleration_deg_s2": 360,
+      "settle_ms": 10,
+      "concurrent": true,
+      "travel_ms": 2158.261116,
+      "distance_mm": 117.966974,
+      "stops": [
+        {
+          "angle_deg": 0,
+          "offset_um": -750,
+          "exposures": 4
+        },
+        {
+          "angle_deg": 270,
+          "offset_um": 250,
+          "exposures": 4
+        },
+        {
+          "angle_deg": 180,
+          "offset_um": 1000,
+          "exposures": 2
+        },
+        {
+          "angle_deg": 180,
+          "offset_um": -750,
+          "exposures": 4
+        },
+        {
+          "angle_deg": 90,
+          "offset_um": 250,
+          "exposures": 4
+        },
+        {
+          "angle_deg": 292.5,
+          "offset_um": -250,
+          "exposures": 4
+        }
+      ],
+      "total_ms": 4028.261116
+    }
+  ]
+}

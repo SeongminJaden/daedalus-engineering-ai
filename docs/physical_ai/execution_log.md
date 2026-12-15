@@ -14004,3 +14004,20 @@ required 22 visits for all 17 targets. Compare motion costs next.
 The public guide was checked on 2026-12-16. Sign-in still blocks
 verification of the last confirmed 13 pending reports and 43 credits.
 No upload or new report. Review replies before service retests.
+
+### Dimensioned shaft blank for the 105 N transfer
+
+The [research drawing](transfer-shaft.svg) shows the section selected
+with 1.25× installation offsets and eccentricities. Nominal OD is
+19.192 ± 0.020 mm, through bore 14.500 ± 0.100 mm and nominal length
+200 mm. The ideal annulus weighs 194.928 g at 7850 kg/m³.
+Run `python -m scripts.draw_transfer_shaft` to rebuild the SVG from the
+solver. The design still needs journals, threads, length tolerance,
+material grade and finish specifications before manufacturing.
+
+WEB job 400 [recovery timing](pai-2-compression.md#cycle-time-for-third-dropout-recovery)
+added 425 ms at 85 ms per exposure. Check clearance for the alternate
+seven-stop schedule next. The public guide was checked on 2026-12-16.
+Sign-in still blocks verification of the last confirmed 13 pending
+reports and 43 credits. No upload or new report. Review replies
+before service retests.

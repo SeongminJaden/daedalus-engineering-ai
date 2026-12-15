@@ -1374,3 +1374,20 @@ def test_third_dropout_replay_groups_stops_before_discarding_directions():
             assert min(retained.values())==4
         else:
             assert sorted(k for k,v in retained.items() if v>3)==report["capped_confirmed"]
+
+
+def test_dropout_recovery_adds_exposures_without_new_motion():
+    import json
+    from scripts.check_field_travel import dropout_study
+
+    data = REFERENCE.parent
+    report = dropout_study(data)
+    assert report == json.loads((data/"workcell-web-400-dropout-travel.json").read_text())
+    for concurrent in (False,True):
+        original,reallocated,recovery = [r for r in report["cases"] if r["concurrent"]==concurrent]
+        assert [len(r["confirmed"]) for r in (original,reallocated,recovery)]==[3,11,17]
+        assert [(s["angle_deg"],s["offset_um"]) for s in original["stops"]]==[
+            (s["angle_deg"],s["offset_um"]) for s in recovery["stops"]]
+        assert original["travel_ms"]==recovery["travel_ms"]<reallocated["travel_ms"]
+        assert np.isclose(recovery["total_ms"]-original["total_ms"],5*report["exposure_ms"])
+        assert sum(s["exposures"] for s in recovery["stops"])==22
