@@ -1,0 +1,119 @@
+{
+  "length_mm": 15.8,
+  "bolt_hardware": [
+    {
+      "name": "B1",
+      "mass_kg": 0.0009209529776613266,
+      "com_m": [
+        0.005926046025104601,
+        -0.014,
+        -0.007
+      ]
+    },
+    {
+      "name": "B2",
+      "mass_kg": 0.0009209529776613266,
+      "com_m": [
+        0.005926046025104601,
+        -0.014,
+        0.007
+      ]
+    },
+    {
+      "name": "B3",
+      "mass_kg": 0.0009209529776613266,
+      "com_m": [
+        0.005926046025104601,
+        0.014,
+        -0.007
+      ]
+    },
+    {
+      "name": "B4",
+      "mass_kg": 0.0009209529776613266,
+      "com_m": [
+        0.005926046025104601,
+        0.014,
+        0.007
+      ]
+    }
+  ],
+  "assembly_g": 103.97198934685998,
+  "rows": [
+    {
+      "case": "bare",
+      "reserve_g": 101.96689277456272,
+      "shoulder_limit_kg": 25.28165462881583,
+      "limiting": {
+        "offset_tool_m": [
+          -0.0004,
+          0.0004,
+          0.0004
+        ],
+        "placement_torque_support_nm_per_kg": 0.005523802578365677,
+        "joint": "j6_tool_roll",
+        "pose": "tilted",
+        "rating_side": "negative",
+        "fixed_torque_nm": -0.016956071859883293,
+        "workpiece_torque_nm_per_kg": -0.25990018021987127,
+        "output_cap_nm": 5.4,
+        "limiting_criteria": [
+          "blocked_motor_continuous_proxy"
+        ]
+      },
+      "largest_bolt_torque_nm": 0,
+      "peak_pose": null,
+      "peak_joint": null
+    },
+    {
+      "case": "at_fixture_com",
+      "reserve_g": 105.21702305165448,
+      "shoulder_limit_kg": 25.277170236643162,
+      "limiting": {
+        "offset_tool_m": [
+          -0.0004,
+          0.0004,
+          0.0004
+        ],
+        "placement_torque_support_nm_per_kg": 0.005523802578365677,
+        "joint": "j6_tool_roll",
+        "pose": "tilted",
+        "rating_side": "negative",
+        "fixed_torque_nm": -0.016111362415129,
+        "workpiece_torque_nm_per_kg": -0.25990018021987127,
+        "output_cap_nm": 5.4,
+        "limiting_criteria": [
+          "blocked_motor_continuous_proxy"
+        ]
+      },
+      "largest_bolt_torque_nm": 0.02200602299584874,
+      "peak_pose": "extended",
+      "peak_joint": "j2_shoulder"
+    },
+    {
+      "case": "installed",
+      "reserve_g": 101.96689277456272,
+      "shoulder_limit_kg": 25.27716451524077,
+      "limiting": {
+        "offset_tool_m": [
+          -0.0004,
+          0.0004,
+          0.0004
+        ],
+        "placement_torque_support_nm_per_kg": 0.005523802578365677,
+        "joint": "j6_tool_roll",
+        "pose": "tilted",
+        "rating_side": "negative",
+        "fixed_torque_nm": -0.016956071859883293,
+        "workpiece_torque_nm_per_kg": -0.25990018021987127,
+        "output_cap_nm": 5.4,
+        "limiting_criteria": [
+          "blocked_motor_continuous_proxy"
+        ]
+      },
+      "largest_bolt_torque_nm": 0.022034099334347947,
+      "peak_pose": "extended",
+      "peak_joint": "j2_shoulder"
+    }
+  ]
+}

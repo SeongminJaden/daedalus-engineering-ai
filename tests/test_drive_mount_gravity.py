@@ -1149,3 +1149,44 @@ def test_tapped_member_rear_wall_independent_drill_point_limits_and_deeper_cut_r
     for patch in (dict(member_thickness_limits_m=[0,.009]),dict(drill_point_extension_limits_m=[.002,0]),dict(min_remaining_wall_m=-.001)):
         with pytest.raises(ValueError):
             run(rear_wall=dict(wall,**patch))
+
+
+def test_individual_bolt_gravity_and_pocket_corrected_fixture_capacity_replay():
+    rows,masses,names=study_inputs()
+    for row in rows:
+        row.update(ratio=10.,blocked_output_transfer_factor=.5,motor_torque_rating_nm=40.,
+                   output_torque_rating_nm=150.,motor_continuous_torque_nm=20.)
+    poses={"extended":[0]*6,"bent":[.1,.5,-.7,.4,.3,-.1]}
+    base=dict(tool_mass_kg=.2,tool_com_m=[.01,0,0],payload_kg=1.,payload_com_m=[.025,.04,0])
+    bolts=[dict(name="left",mass_kg=.025,com_m=[.004,.03,.022]),dict(name="right",mass_kg=.075,com_m=[-.008,-.02,0])]
+    fixture=dict(fixture_mass_kg=.4,fixture_com_m=[.02,.004,-.018])
+    def run(**attachments):
+        return drive_mount_gravity(rows,masses,poses,static_loads=dict(base,**attachments),size_static_payload=True,
+                                   size_payload_com_direction=[1,-2,0],payload_com_tolerance_m=[.001]*3)["static_holding"]
+    main=run(**fixture,bolt_hardware=bolts)
+    standalone=run(**fixture)
+    com=[(.4*x+sum(b["mass_kg"]*b["com_m"][k] for b in bolts))/.5 for k,x in enumerate(fixture["fixture_com_m"])]
+    equivalent=run(fixture_mass_kg=.5,fixture_com_m=com)
+    assert main["bolt_hardware"]["total_mass_kg"]==pytest.approx(.1)
+    assert main["bolt_hardware"]["com_m"]==pytest.approx([-.005,-.0075,.0055])
+    for pose in poses:
+        for axis in names:
+            row=main["poses"][pose]["joints"][axis]
+            assert row["components_nm"]["fixture_nm"]==standalone["poses"][pose]["joints"][axis]["components_nm"]["fixture_nm"]
+            parts=main["poses"][pose]["bolt_holding_nm"]
+            assert row["components_nm"]["bolts_nm"]==pytest.approx(parts["left"][axis]+parts["right"][axis])
+            assert row["signed_holding_nm"]==pytest.approx(equivalent["poses"][pose]["joints"][axis]["signed_holding_nm"])
+    for kind,field in [("payload_capacity","maximum_payload_kg"),("payload_com_direction_capacity","maximum_distance_m")]:
+        for mode in ("peak","continuous_proxy"):
+            assert main[kind][mode][field]==pytest.approx(equivalent[kind][mode][field])
+    assert main["load"]["bolt_hardware"]==bolts
+
+
+def test_bolt_list_validation_and_empty_list():
+    from projects.manipulator.drive_mount_gravity import _bolt_hardware
+    bolt=dict(name="A",mass_kg=.01,com_m=[0,.01,0])
+    assert _bolt_hardware([])==dict(items=[],count=0,total_mass_kg=0,com_m=None)
+    for bad in (None,[bolt,bolt],[dict(bolt,name=" ")],[dict(bolt,mass_kg=0)],
+                [dict(bolt,com_m=[0,float("inf"),0])],[dict(bolt,com_m=[0,0])],[dict(bolt,axis="x")]):
+        with pytest.raises(ValueError):
+            _bolt_hardware(bad)

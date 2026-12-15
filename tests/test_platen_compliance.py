@@ -1853,3 +1853,20 @@ def test_peak_threshold_counts_strict_crossings_in_both_directions():
     assert result["thresholds"][-1]==dict(limit=.4,source_only_over=1,candidate_only_over=1)
     assert result["peak_roll_changes"]==2
     assert [r["delta"] for r in result["extrema"][-2:]]==pytest.approx([-.02,.02])
+
+
+def test_peak_screen_matches_error_box_corners():
+    from itertools import product
+    from scripts.check_peak_stiffness import screen_summary
+
+    # Dyadic limits make equality on the 40% boundary reproducible.
+    eps = 1/1024
+    peak = np.array([.4-2*eps,.4-eps,.4,.4+eps,.4+2*eps])
+    a = np.broadcast_to([.3,.38,.32],(1,1,5,3))
+    b = np.stack((peak,.7-peak,np.full(5,.3)),axis=-1)[None,None]
+    result = screen_summary(a,b,[[0,0]],[0],[(1,1,1)]*5,eps)
+    corners = np.array(list(product((-eps,eps),repeat=3)))
+    passes = (b[0,0,:,None,:]+corners).max(axis=-1)<=.4
+    assert result["guaranteed"]==dict(count=int(passes.all(axis=1).sum()),disjoint=2)
+    assert result["possible"]==dict(count=int(passes.any(axis=1).sum()),disjoint=4)
+    assert result["guaranteed_crossings"]==1

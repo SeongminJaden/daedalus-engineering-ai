@@ -34,7 +34,29 @@ def leader_summary(a,b,phases,angles,ratios,epsilon):
                 strongest=witness(threshold.argmax()))
 
 
-def study(data,*,local=False,opposite=False,leaders=False):
+def screen_summary(a,b,phases,angles,ratios,epsilon):
+    """Apply bounded errors to the 40% screen and peak locations together."""
+    left,right = a.max(axis=-1),b.max(axis=-1)
+    worst = np.maximum(left,right)
+    gaps = np.maximum(left[...,None]-a,right[...,None]-b)
+    distinct = gaps.min(axis=-1)>2*epsilon
+    def group(mask):
+        return dict(count=int(mask.sum()),disjoint=int((mask&distinct).sum()))
+    def nearest(mask):
+        if not mask.any():
+            return None
+        i,j,k = np.unravel_index(np.where(mask,abs(worst-.4),np.inf).argmin(),worst.shape)
+        return dict(phase_deg=phases[i],angle_deg=angles[j],ratios=ratios[k],
+                    source=a[i,j,k].tolist(),web=b[i,j,k].tolist())
+    return dict(channel_error=epsilon,count=int(worst.size),
+                guaranteed=group(worst+epsilon<=.4),nominal=group(worst<=.4),
+                possible=group(worst-epsilon<=.4),
+                guaranteed_crossings=int(((left+epsilon<=.4)&(right-epsilon>.4)).sum()),
+                nearest_inside=nearest(worst<=.4),nearest_outside=nearest(worst>.4))
+
+
+def study(data,*,local=False,opposite=False,leaders=False,screen=False):
+    leaders = leaders or screen
     opposite = opposite or leaders
     local = local or opposite
     def read(key):
@@ -61,8 +83,9 @@ def study(data,*,local=False,opposite=False,leaders=False):
             count = int(((a[i].max(axis=-1)<=.4)&(b[i].max(axis=-1)<=.4)).sum())
             if row["phase_deg"]!=phases[i] or count!=archive["per_phase"]-row["crossings"]-row["reverse"]-row["both_over"]:
                 raise ValueError("Changed phase controls")
+        summarize = screen_summary if screen else leader_summary
         return dict(job=prior["job"],center=prior["center"],
-                    **leader_summary(a,b,phases,angles,ratios,read("phase-locked-13")["channel_error"]))
+                    **summarize(a,b,phases,angles,ratios,read("phase-locked-13")["channel_error"]))
     if local:
         rows = []
         for i,phase in enumerate(phases):
@@ -108,4 +131,5 @@ if __name__=="__main__":
     parser.add_argument("--local",action="store_true",help="Vary neighbor phases at three center angles")
     parser.add_argument("--opposite",action="store_true",help="Center the local grid on the opposite neighbor shifts")
     parser.add_argument("--leaders",action="store_true",help="Compare busiest rollers below the bound on the opposite grid")
+    parser.add_argument("--screen",action="store_true",help="Include channel error in the 40% screen")
     print(json.dumps(study(Path("docs/physical_ai"),**vars(parser.parse_args())),indent=2,allow_nan=False))

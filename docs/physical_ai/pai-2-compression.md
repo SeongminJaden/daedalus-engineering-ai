@@ -3356,6 +3356,38 @@ Matrix rows denote source and columns denote WEB, both ordered left,
 center, right. This offline result motivates checking bearing-specific
 loads when a single upper bound gives the same decision.
 
+#### Readout error at the share limit
+
+We applied independent ±0.05% of reference force to each readout before
+testing the illustrative 40% limit. This changes the set of settings
+that qualify for the peak location comparison. The reference force is
+fixed and the readings are not renormalized.
+
+| Both profiles at or below 40% | Settings | Disjoint possible peak locations |
+| --- | ---: | ---: |
+| For every allowed error | 263 | 260 |
+| At zero error | 281 | 278 |
+| For at least one allowed error | 334 | 331 |
+
+These sets are nested. Across 6,561 matched settings the source
+remained within the bound. The decoded peak always exceeded it in
+6,227 cases. In the remaining 71 cases outside the two definite
+outcomes, error could change the decision. Of these, 18 met the
+bound at zero error and 53 exceeded it.
+
+At shifts (1°, 15°) and center 22.695° the nominal WEB peak was
+40.0000083%. Treating such a small exceedance as conclusive would
+overstate the assumed readout precision. For a nominal peak p and
+error ε, the two limiting readings are p − ε and p + ε. Whenever
+p − ε meets the bound, a candidate within 2ε of p can tie for first
+without exceeding the bound.
+
+Run `python -m scripts.check_peak_stiffness --screen` for the
+[boundary cases](workcell-web-400-screen-13.json). This sensitivity
+analysis uses the opposite phase grid and a static model. The error
+budget is hypothetical. Calibration drift shared by the channels
+would require a different error model.
+
 #### Which roller profiles reproduce the high central load?
 
 We evaluated all eight combinations of source and WEB roller profiles

@@ -946,6 +946,31 @@ def _plate_footprint(section,block,spec,outer_radius):
     return result
 
 
+def _bolt_hardware(items):
+    if not isinstance(items,list):
+        raise ValueError("Bolt hardware requires a list of named masses and tool-frame centers")
+    names = set()
+    mass = Fraction(0)
+    moments = [Fraction(0) for _ in range(3)]
+    for bolt in items:
+        if not isinstance(bolt,dict) or set(bolt)!={"name","mass_kg","com_m"}:
+            raise ValueError("Each bolt requires name, mass_kg and com_m")
+        name = bolt["name"]
+        if not isinstance(name,str) or not name.strip() or name in names:
+            raise ValueError("Bolt names must be nonempty and unique")
+        names.add(name)
+        weight,center = bolt["mass_kg"],bolt["com_m"]
+        if type(weight) not in (int,float) or not math.isfinite(weight) or weight<=0:
+            raise ValueError("Each bolt mass must be positive and finite")
+        if not isinstance(center,(tuple,list)) or len(center)!=3 or any(type(v) not in (int,float) or not math.isfinite(v) for v in center):
+            raise ValueError("Each bolt center requires three finite tool-frame coordinates")
+        w = Fraction(str(weight))
+        mass += w
+        for k,c in enumerate(center):
+            moments[k] += w*Fraction(str(c))
+    return dict(items=items,count=len(items),total_mass_kg=float(mass),com_m=[float(v/mass) for v in moments] if mass else None)
+
+
 def _holding_assessment(arm,rows,cases,load,size_payload,com_axis,direction,box,tolerance):
     density = get_material(arm.material_id).density_kg_m3
     g = gravity_vector()
@@ -954,6 +979,7 @@ def _holding_assessment(arm,rows,cases,load,size_payload,com_axis,direction,box,
     fixture_fields = {"fixture_mass_kg","fixture_com_m"}
     source_load = load
     block = None
+    bolts = _bolt_hardware(load["bolt_hardware"]) if "bolt_hardware" in load else None
     if "fixture_block" in load:
         if fixture_fields&load.keys():
             raise ValueError("Choose either fixture_block or measured fixture mass and center")
@@ -962,7 +988,7 @@ def _holding_assessment(arm,rows,cases,load,size_payload,com_axis,direction,box,
         load.update(fixture_mass_kg=block["mass_kg"],fixture_com_m=block.get("com_m",block["center_m"]))
     if load.keys()&fixture_fields and not fixture_fields<=load.keys():
         raise ValueError("Supply fixture_mass_kg and fixture_com_m together")
-    if not fields<=load.keys() or load.keys()-fields-fixture_fields-{"section_overrides_m"}:
+    if not fields<=load.keys() or load.keys()-fields-fixture_fields-{"section_overrides_m","bolt_hardware"}:
         raise ValueError("Supply both tool and payload masses and local centers")
     fixed_bodies = [("tool_nm","tool_mass_kg","tool_com_m")]
     if fixture_fields<=load.keys():
@@ -999,6 +1025,13 @@ def _holding_assessment(arm,rows,cases,load,size_payload,com_axis,direction,box,
         for component,mass_key,center_key in fixed_bodies:
             point = transform_point(tool,load[center_key])
             components[component] = (-position_jacobian(arm,q,point_world=point).T@g)*load[mass_key]
+        if bolts is not None:
+            per_bolt = {}
+            for bolt in bolts["items"]:
+                point = transform_point(tool,bolt["com_m"])
+                vector = (-position_jacobian(arm,q,point_world=point).T@g)*bolt["mass_kg"]
+                per_bolt[bolt["name"]] = dict(zip(names,map(float,vector)))
+            components["bolts_nm"] = [math.fsum(t[axis] for t in per_bolt.values()) for axis in names]
         origin_torque = -position_jacobian(arm,q,point_world=tool[:3,3]).T@g
         com = list(map(Fraction,load["payload_com_m"]))
         mass = Fraction(load["payload_kg"])
@@ -1046,6 +1079,8 @@ def _holding_assessment(arm,rows,cases,load,size_payload,com_axis,direction,box,
             joints[axis] = row
             all_rows.append(row)
         poses[label] = dict(joints=joints,passes=all(r["passes"] for r in joints.values()))
+        if bolts is not None:
+            poses[label]["bolt_holding_nm"] = per_bolt
     worst = max(all_rows,key=lambda r:(r["utilization"] is None and not r["passes"],r["utilization"] or 0.))
     least = min(all_rows,key=lambda r:r["output_headroom_nm"])
     known = [r for r in all_rows if r["continuous_proxy_passes"] is not None]
@@ -1054,6 +1089,8 @@ def _holding_assessment(arm,rows,cases,load,size_payload,com_axis,direction,box,
                 all_peak_checks_pass=all(r["passes"] for r in all_rows),highest_peak_utilization=worst,
                 least_peak_output_headroom=least,all_continuous_proxy_checks_pass=proxy,
                 least_continuous_proxy_headroom=min(known,key=lambda r:r["continuous_output_headroom_nm"],default=None))
+    if bolts is not None:
+        result["bolt_hardware"] = bolts
     if block is not None:
         result["fixture_block"] = block
     studies = []

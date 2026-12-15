@@ -8741,3 +8741,34 @@ retains the bolt-only sizing evidence separately. This axial material
 thickness is a geometric check. Strength, breakthrough near side features
 and the effects of tool geometry on usable tapping depth require separate
 evidence.
+
+#### Include installed bolt masses in static payload capacity
+
+Supply `bolt_hardware` in the static loads file. Each entry has a unique
+name, an installed mass in kg, and a tool-frame center of mass in metres.
+Use the mass of the drilled fixture and washers **before adding these bolts**.
+The following example reuses the pocket-corrected fixture mass and center in
+the saved depth study and adds four illustrative 1 g bolt point masses.
+
+```sh
+d=docs/physical_ai
+jq --slurpfile fixture "$d/offset-grip-pocket-depth.json" '
+  .fixture_mass_kg=($fixture[0].assembly_g/1000) | .fixture_com_m=$fixture[0].com_m
+  | .bolt_hardware=([[-.014,-.010],[-.014,.010],[.014,-.010],[.014,.010]]
+    | to_entries | map({name:("B"+(.key|tostring)),mass_kg:.001,com_m:([.004]+.value)}))
+' "$d/offset-grip-static-loads.json" > /tmp/daedalus-bolt-masses.json
+.venv/bin/python -m projects.manipulator.drive_mount_gravity \
+  "$d/offset-grip-flex-bom.csv" "$d/offset-grip-flex-masses.json" \
+  "$d/offset-grip-mount-poses.json" --static-loads /tmp/daedalus-bolt-masses.json \
+  --size-static-payload | jq '.static_holding | {bolt_hardware,capacity:.payload_capacity.peak.maximum_payload_kg}'
+```
+
+The four masses add **4.000 g** centered at **(4, 0, 0) mm**. At extension
+their shoulder holding contribution is **+0.023850 N·m**, alongside
+**+0.599064 N·m** from the pocket-corrected fixture. Across the supplied poses
+the calculated peak-holding workpiece capacity is **21.288310 kg**. Read each
+pose's `bolt_holding_nm` for the individual signed joint moments and the joint
+row's `components_nm.bolts_nm` for their sum. The same gravity moments enter
+the continuous holding proxy and payload-center sizing. Enter measured or CAD
+mass properties for an actual design. The bolt engagement geometry supplies
+no mass estimate, and this static calculation excludes rotational inertia.

@@ -405,6 +405,8 @@ by checking usable thread overlap and clearance to the blind bottom.
 from the assembly stack and tapped member tolerances.
 [Check the wall behind the drill point](docs/physical_ai/execution_log.md#rear-wall-behind-the-gripper-tap)
 before increasing hole depth to clear a bolt.
+[Include bolt weights in shoulder and wrist loads](docs/physical_ai/execution_log.md#installed-bolt-mass-and-joint-torque)
+using individual centers in the tool frame.
 [Translation and rotation trade-off](docs/physical_ai/execution_log.md#sizing-grasp-rotation).
 
 [Project website](https://SeongminJaden.github.io/daedalus-engineering-ai/) · [한국어 소개](KR.md) · [Physical AI development plan](docs/physical_ai/README.md)
@@ -870,6 +872,7 @@ Each row describes a task check on a synthetic source asset and its downloaded G
 | [Phase uncertainty · 400](docs/physical_ai/pai-2-compression.md#phase-uncertainty-with-a-middle-sensor) | A middle and right sensor pair first admitted ambiguity at ±2.5° neighbor phase uncertainty. All three sensors retained separation on the tested grid. |
 | [Unequal phase errors · 400](docs/physical_ai/pai-2-compression.md#different-phase-error-limits-on-each-side) | At 1° and 3° phase error limits, swapping the more precise side changed whether the middle and right force readings could distinguish the profiles. |
 | [Phase and load uncertainty · 400](docs/physical_ai/pai-2-compression.md#independent-loads-and-unequal-phase-errors) | Left and middle force readings separated the sampled cases at both phase allocations across nine load pairs. Middle and right did so only with tighter left phase bounds. |
+| [Readout uncertainty · 400](docs/physical_ai/pai-2-compression.md#readout-error-at-the-share-limit) | With ±0.05% channel error, 263 settings always met the 40% criterion on both shapes. The peak locations remained distinct in 260 of them. |
 | [Peak location · 400](docs/physical_ai/pai-2-compression.md#which-roller-carries-the-largest-reaction) | Among 281 cases where both profiles met the share limit, the peak moved from the center to an outer roller in 278 simulations. |
 | [Opposite neighbor shifts · 400](docs/physical_ai/pai-2-compression.md#reversing-the-neighbor-shifts) | The simulated peak increased in all 6,561 matched cases. Every phase pair included at least one setting where both profiles met the 40% criterion. |
 | [Neighbor phase sensitivity · 400](docs/physical_ai/pai-2-compression.md#neighbor-phase-sensitivity-of-the-peak-load) | Of 6,561 matched static cases, 6,537 crossed the illustrative 40% peak share threshold. Both shapes stayed within the bound in 24 cases. |

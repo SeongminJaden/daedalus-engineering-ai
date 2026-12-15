@@ -12026,3 +12026,35 @@ changed in 278 of 281 simulated cases where both shapes met the 40%
 criterion. The guide and report queue were checked. All 13 reports
 remained New without replies. Balance remained 43 credits with no new
 service runs or reports.
+
+### Installed bolt mass and joint torque
+
+Use the 0.275 mm pocket and the 15.8 mm bolt candidate with the original
+blind depth. Approximate each bolt by a solid 2.5 mm diameter shank and
+a 4.5 mm diameter, 2.5 mm high head at 7,850 kg/m³. Threads and sockets
+are omitted. Four bolts add 3.684 g to the 100.288 g plate and washers.
+Their combined center is (5.926, 0, 0) mm in the tool frame.
+
+| Bolt model | Added shoulder torque at extension (N·m) | Shoulder payload limit (kg) | Arm reserve (g) |
+| --- | ---: | ---: | ---: |
+| Omitted | 0 | 25.28165 | 101.967 |
+| Equal mass at fixture center | 0.022006 | 25.27717 | 105.217 |
+| Four installed centers | 0.022034 | 25.27716 | 101.967 |
+
+The shoulder limit fell by 4.49 g. The tilted wrist roll remained
+the limiting joint under the continuous torque proxy with the 20.61 kg
+payload and ±0.4 mm placement tolerance. The symmetric bolt group
+adds no net moment about that axis. Assigning all four weights to the
+offset plate center introduced an assisting moment and overstated
+the reserve by 3.25 g.
+
+Run `python -m scripts.check_gripper_bolt_mass` for the [load comparison](offset-grip-bolt-mass.json).
+The [assembly interface](../../core/assembly/README.md#include-installed-bolt-masses-in-static-payload-capacity)
+also accepts measured masses and centers. Static estimates exclude
+motion and thermal effects. Next check asymmetric hardware and cable
+loads that could shift the limiting wrist moment.
+
+WEB job 400 [readout error](pai-2-compression.md#readout-error-at-the-share-limit)
+left 71 simulated decisions sensitive to the assumed measurement error.
+Guide and queue checked. All 13 reports remained New without replies.
+No new submissions or service runs. Balance remained 43 credits.
