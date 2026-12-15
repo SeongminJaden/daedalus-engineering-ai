@@ -491,7 +491,7 @@ def _pivot_window_interval(window, best, margin):
     return dict(feasible=True,interval_mm=endpoints,best_margin_mm=float(peak))
 
 
-def _pivot_placement(interval,xmin,xmax,pivot_location_tolerance_mm,pivot_grid_step_mm,pivot_grid_origin_mm,size_at):
+def _pivot_placement(interval,xmin,xmax,pivot_location_tolerance_mm,pivot_grid_step_mm,pivot_grid_origin_mm,size_at,pivot_keepouts_mm):
     """Fit a toleranced nominal mounting coordinate to the verified interval."""
     from fractions import Fraction
 
@@ -511,17 +511,37 @@ def _pivot_placement(interval,xmin,xmax,pivot_location_tolerance_mm,pivot_grid_s
         origin = Fraction(str(pivot_grid_origin_mm or 0))
         grid = dict(step_mm=float(step),origin_mm=float(origin),count=0,index_interval=None)
         placed["grid"] = grid
+        if pivot_keepouts_mm:
+            grid.update(keepouts_mm=[list(pair) for pair in pivot_keepouts_mm],remaining_index_ranges=[])
         if placed["status"]=="feasible":
             first,last = math.ceil((lower-origin)/step),math.floor((upper-origin)/step)
             if first>last:
                 placed["status"] = "no_grid_point"
             else:
-                # A tie between adjacent mounting locations goes to smaller X.
-                index = max(first,min(last,math.ceil((midpoint-origin)/step-Fraction(1,2))))
+                ranges = []
+                cursor = first
+                for left,right in sorted(pivot_keepouts_mm or ()):
+                    lo = max(first,math.ceil((Fraction(str(left))-tolerance-origin)/step))
+                    hi = min(last,math.floor((Fraction(str(right))+tolerance-origin)/step))
+                    if hi<max(cursor,lo):
+                        continue
+                    if lo>cursor:
+                        ranges.append([cursor,lo-1])
+                    cursor = hi+1
+                if cursor<=last:
+                    ranges.append([cursor,last])
+                if pivot_keepouts_mm:
+                    grid.update(remaining_index_ranges=ranges,excluded_count=last-first+1-sum(b-a+1 for a,b in ranges))
+                if not ranges:
+                    placed["status"] = "all_grid_points_excluded"
+                    return placed
+                nearest = math.ceil((midpoint-origin)/step-Fraction(1,2))
+                available = (max(a,min(nearest,b)) for a,b in ranges)
+                index = min(available,key=lambda i:(abs(origin+i*step-midpoint),i))
                 location = origin+index*step
                 length = max(xmax-location,location-xmin)+tolerance
-                grid.update(count=last-first+1,index_interval=[first,last],
-                            coordinate_extents_mm=[float(origin+first*step),float(origin+last*step)],
+                grid.update(count=sum(b-a+1 for a,b in ranges),index_interval=ranges[0] if len(ranges)==1 else None,
+                            coordinate_extents_mm=[float(origin+ranges[0][0]*step),float(origin+ranges[-1][1]*step)],
                             recommended_index=index,recommended_x_mm=float(location),
                             recommended_x_exact_mm=str(location),worst_lever_mm=float(length),
                             worst_case_tilt_sizing=size_at(length))
@@ -537,7 +557,7 @@ def check_collision_fit(path, housing_bore_mm, pin_diameter_mm, radial_clearance
                         housing_axis_offset_mm=None, pin_axis_offset_mm=None,
                         housing_axis_tilt_deg=None, pin_axis_tilt_deg=None, mating_axis_pivot_x_mm=None, size_mating_axis_tilts=False,
                         mating_pivot_window_mm=None, size_mating_pivot_interval=False,
-                        pivot_location_tolerance_mm=None, pivot_grid_step_mm=None, pivot_grid_origin_mm=None):
+                        pivot_location_tolerance_mm=None, pivot_grid_step_mm=None, pivot_grid_origin_mm=None, pivot_keepouts_mm=None):
     """Check coaxial cylindrical counterparts against the emitted axial box compound."""
     from xml.etree import ElementTree as ET
 
@@ -556,6 +576,13 @@ def check_collision_fit(path, housing_bore_mm, pin_diameter_mm, radial_clearance
         raise ValueError("Specify two ordered finite pivot mounting window coordinates")
     if size_mating_pivot_interval and (not has_window or any(v is None for v in angles)):
         raise ValueError("Pivot interval sizing requires a mounting window and both required tilt magnitudes")
+    if pivot_keepouts_mm is not None:
+        if pivot_grid_step_mm is None or not isinstance(pivot_keepouts_mm,(list,tuple)):
+            raise ValueError("Pivot keep-outs require a grid and a sequence of closed axial intervals")
+        for pair in pivot_keepouts_mm:
+            if (not isinstance(pair,(list,tuple)) or len(pair)!=2 or
+                    any(type(v) not in (int,float) or not math.isfinite(v) for v in pair) or pair[0]>pair[1]):
+                raise ValueError("Each pivot keep-out needs two ordered finite coordinates")
     placement = any(v is not None for v in (pivot_location_tolerance_mm,pivot_grid_step_mm,pivot_grid_origin_mm))
     if placement:
         if not size_mating_pivot_interval:
@@ -765,7 +792,7 @@ def check_collision_fit(path, housing_bore_mm, pin_diameter_mm, radial_clearance
                             feasible=not blockers,interval_mm=interval,blocking_interfaces=blockers,interfaces=sides)
                         if placement:
                             report["mating_axis_tilt"]["pivot_design"]["placement"] = _pivot_placement(
-                                interval,xmin,xmax,pivot_location_tolerance_mm,pivot_grid_step_mm,pivot_grid_origin_mm,size_at)
+                                interval,xmin,xmax,pivot_location_tolerance_mm,pivot_grid_step_mm,pivot_grid_origin_mm,size_at,pivot_keepouts_mm)
         min_housing = Fraction(report["circumscribed_diameter_mm"])+2*(Fraction(radial_clearance_mm)+hoff+housing_drift)+htol
         max_pin = (Fraction(report["open_diameter_mm"])-2*(Fraction(radial_clearance_mm)+poff+pin_drift))*cos_pin-ptol
         worst = dict(housing=(Fraction(housing_bore_mm)-min_housing)/2,pin=(max_pin-Fraction(pin_diameter_mm))/(2*cos_pin))
@@ -891,8 +918,10 @@ if __name__ == "__main__":
     parser.add_argument("--pivot-location-tolerance-mm",type=float,help="Symmetric axial mounting error about the nominal pivot")
     parser.add_argument("--pivot-grid-step-mm",type=float,help="Spacing of available nominal pivot positions")
     parser.add_argument("--pivot-grid-origin-mm",type=float,help="Coordinate of grid index zero (default 0)")
+    parser.add_argument("--pivot-keepout-mm",dest="pivot_keepouts_mm",type=float,nargs=2,action="append",
+                        metavar=("LEFT","RIGHT"),help="Closed axial keep-out for actual pivot locations, repeat per exclusion")
     args = parser.parse_args()
-    if (any(v is not None for v in (args.pivot_location_tolerance_mm,args.pivot_grid_step_mm,args.pivot_grid_origin_mm)) or args.size_mating_pivot_interval or args.mating_pivot_window_mm is not None or args.size_mating_axis_tilts or any(v is not None for v in (args.housing_axis_tilt_deg,args.pin_axis_tilt_deg,args.mating_axis_pivot_x_mm))) and not args.check_collision_fit:
+    if (any(v is not None for v in (args.pivot_location_tolerance_mm,args.pivot_grid_step_mm,args.pivot_grid_origin_mm,args.pivot_keepouts_mm)) or args.size_mating_pivot_interval or args.mating_pivot_window_mm is not None or args.size_mating_axis_tilts or any(v is not None for v in (args.housing_axis_tilt_deg,args.pin_axis_tilt_deg,args.mating_axis_pivot_x_mm))) and not args.check_collision_fit:
         parser.error("Mating-axis tilt requires --check-collision-fit")
     if (args.housing_axis_offset_mm is not None or args.pin_axis_offset_mm is not None) and not args.check_collision_fit:
         parser.error("Mating-axis offsets require --check-collision-fit")
@@ -942,7 +971,7 @@ if __name__ == "__main__":
                                              mating_axis_pivot_x_mm=args.mating_axis_pivot_x_mm,size_mating_axis_tilts=args.size_mating_axis_tilts,
                                              mating_pivot_window_mm=args.mating_pivot_window_mm,size_mating_pivot_interval=args.size_mating_pivot_interval,
                                              pivot_location_tolerance_mm=args.pivot_location_tolerance_mm,pivot_grid_step_mm=args.pivot_grid_step_mm,
-                                             pivot_grid_origin_mm=args.pivot_grid_origin_mm),indent=2,allow_nan=False))
+                                             pivot_grid_origin_mm=args.pivot_grid_origin_mm,pivot_keepouts_mm=args.pivot_keepouts_mm),indent=2,allow_nan=False))
     elif args.collision_urdf:
         export_collision_urdf(root/"docs/physical_ai",args.collision_urdf,max_error_um=args.max_diametral_error_um,
                               manufacturing_envelope=args.manufacturing_envelope,center_offset_um=args.center_offset_um or 0.,

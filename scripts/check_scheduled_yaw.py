@@ -95,7 +95,35 @@ def concurrent_bounds(near,a,b,normal,height,first,last,route,motion,divisions,*
     return dict(divisions=divisions,phases=phases)
 
 
-def study(root,data,*,bound=False,slab=False):
+def scheduled_circuit(triangles,points,route,motion,drift,divisions=32):
+    """Test full travel and stationary rotations at the limiting bushing."""
+    rolls = [45]+[(s["angle_deg"]+45)%90 for s in route["stops"]]+[45]
+    uv = triangles[:,:,[0,2]]
+    lo,hi = uv.min(axis=1),uv.max(axis=1)
+    cases = []
+    for sequence in (["simultaneous_start"] if route["concurrent"] else ["translate_first","rotate_first"]):
+        legs = []
+        for a,b,first,last in zip(points[:-1],points[1:],rolls[:-1],rolls[1:],strict=True):
+            keep = ((lo<=np.maximum(a,b)+6000)&(hi>=np.minimum(a,b)-6000)).all(axis=1)
+            near = triangles[keep]
+            p,q = (np.array([x,880,z]) for x,z in (a,b))
+            if route["concurrent"] and first!=last:
+                bounds = concurrent_bounds(near,a,b,None,880,first,last,route,motion,divisions,drift=drift)
+                phases = {r["phase"]:r["margin_um"] for r in bounds["phases"]}
+            else:
+                yaw,pivot = (first,q) if sequence=="translate_first" else (last,p)
+                phases = {"translation":slab_margin(near,p,q,yaw,yaw,drift)}
+                if first!=last:
+                    angles = np.linspace(first,last,divisions+1)
+                    phases["stationary_roll"] = min(slab_margin(near,pivot,pivot,y,z,drift)
+                                                    for y,z in zip(angles,angles[1:]))
+            legs.append(phases)
+        cases.append(dict(sequence=sequence,drift_um=drift,legs=legs,
+                          margin_um=min(min(r.values()) for r in legs)))
+    return cases
+
+
+def study(root,data,*,bound=False,slab=False,circuit=False):
     bound = bound or slab
     keys = ("route-witness","recovery-routes","site-recovery","dropout-travel","diagonal")
     raw = {k:(data/f"workcell-web-400-{k}.json").read_bytes() for k in keys}
@@ -120,6 +148,11 @@ def study(root,data,*,bound=False,slab=False):
         rows = []
         for route in recovery["cases"][-1]["routes"]:
             mode = "concurrent" if route["concurrent"] else "serial"
+            if circuit:
+                points = np.array(closed["paths_um"][mode])
+                for drift in (0,100,200):
+                    rows.extend(scheduled_circuit(triangles,points,route,motion,drift))
+                continue
             if bound and not route["concurrent"]:
                 continue
             a,b = np.array(closed["paths_um"][mode][2:4])
@@ -159,6 +192,8 @@ def study(root,data,*,bound=False,slab=False):
                     row["continuous_min_um"] = approach_gap((near-pivot)@frame,delta)
                 rows.append(row)
         results[filename] = rows
+    if circuit:
+        return dict(inputs=hashes,target=witness["target"],divisions=32,standoff_um=930,results=results)
     if slab:
         return dict(inputs=hashes,standoff_um=930,reserve_um=100,tilt_limit_deg=2,
                     downward_error_um=50,corner_side_um=50,results=results)
@@ -169,9 +204,11 @@ def study(root,data,*,bound=False,slab=False):
 
 if __name__=="__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--slab",action="store_true",help="Bound the clearance slab for all tilt directions and drift")
-    parser.add_argument("--bound",action="store_true",help="Enclose simultaneous motion and remaining rotation")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--circuit",action="store_true",help="Compare scheduled motion orders over all seven legs")
+    mode.add_argument("--slab",action="store_true",help="Bound the clearance slab for all tilt directions and drift")
+    mode.add_argument("--bound",action="store_true",help="Enclose simultaneous motion and remaining rotation")
     args = parser.parse_args()
     print(json.dumps(study(Path("artifacts/beta/complex-workcell-001"),Path("docs/physical_ai"),
-                           bound=args.bound,slab=args.slab),
+                           bound=args.bound,slab=args.slab,circuit=args.circuit),
                      indent=2,allow_nan=False))

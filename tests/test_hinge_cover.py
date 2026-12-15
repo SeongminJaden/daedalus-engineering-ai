@@ -2087,3 +2087,24 @@ def test_scheduled_slab_covers_tilt_and_drift_in_both_phases():
     move,roll = report["results"]["decoded.glb"][-1]["phases"]
     assert np.isclose(move["margin_um"],.934339118)
     assert roll["margin_um"]>132
+
+
+def test_scheduled_circuit_serial_orders_differ_under_drift():
+    import json
+
+    data = REFERENCE.parent
+    report = json.loads((data/"workcell-web-400-yaw-circuit.json").read_text())
+    prior = json.loads((data/"workcell-web-400-scheduled-slab.json").read_text())
+    assert report["inputs"]==prior["inputs"]
+    for mesh,rows in report["results"].items():
+        assert len(rows)==9
+        for row in rows:
+            assert len(row["legs"])==7
+            assert row["margin_um"]==min(min(leg.values()) for leg in row["legs"])
+            if row["sequence"]=="simultaneous_start":
+                case, = [r for r in prior["results"][mesh] if r["drift_um"]==row["drift_um"]]
+                assert row["legs"][2]=={p["phase"]:p["margin_um"] for p in case["phases"]}
+            if row["margin_um"]<0:
+                assert mesh=="decoded.glb" and row["sequence"]=="translate_first" and row["drift_um"]==200
+    failed, = [r for r in report["results"]["decoded.glb"] if r["margin_um"]<0]
+    assert -1<failed["legs"][2]["translation"]<0<failed["legs"][2]["stationary_roll"]

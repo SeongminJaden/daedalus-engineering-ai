@@ -1,0 +1,558 @@
+{
+  "inputs": {
+    "route-witness": "778db9f49045a33d3b0d46c96157242549533a774c6f2fa794dc5d1be86cb837",
+    "recovery-routes": "ee125a3d0d0fa023a638720ce37a4b7f7eb87e93b57e37d25024c016f7d1111a",
+    "site-recovery": "5ca7de9373ea1235070b74178902e2e57281c1830d4d86292b1c1df179638f0e",
+    "dropout-travel": "3abaf99b77af96014b6128dd75fe6af93744a4788ec63a144e8daaba74ec35c8",
+    "diagonal": "7d8cd463731f2d7ccfc451f9afe947e39ad2958d6ede85adaabe66fa87300bbb"
+  },
+  "target": "bushing-3-4",
+  "divisions": 32,
+  "standoff_um": 930,
+  "results": {
+    "workcell.glb": [
+      {
+        "sequence": "translate_first",
+        "drift_um": 0,
+        "legs": [
+          {
+            "translation": 582.5781569361538
+          },
+          {
+            "translation": 582.5781569361538,
+            "stationary_roll": 582.5781569361538
+          },
+          {
+            "translation": 582.5781569361538,
+            "stationary_roll": 582.5781569361538
+          },
+          {
+            "translation": 582.5781569361538
+          },
+          {
+            "translation": 582.5781569361538
+          },
+          {
+            "translation": 582.5781569361538
+          },
+          {
+            "translation": 582.5781569361538
+          }
+        ],
+        "margin_um": 582.5781569361538
+      },
+      {
+        "sequence": "rotate_first",
+        "drift_um": 0,
+        "legs": [
+          {
+            "translation": 582.5781569361538
+          },
+          {
+            "translation": 582.5781569361538,
+            "stationary_roll": 582.5781569361538
+          },
+          {
+            "translation": 582.5781569361538,
+            "stationary_roll": 582.5781569361538
+          },
+          {
+            "translation": 582.5781569361538
+          },
+          {
+            "translation": 582.5781569361538
+          },
+          {
+            "translation": 582.5781569361538
+          },
+          {
+            "translation": 582.5781569361538
+          }
+        ],
+        "margin_um": 582.5781569361538
+      },
+      {
+        "sequence": "translate_first",
+        "drift_um": 100,
+        "legs": [
+          {
+            "translation": 582.5781569361538
+          },
+          {
+            "translation": 582.5781569361538,
+            "stationary_roll": 582.5781569361538
+          },
+          {
+            "translation": 582.5781569361538,
+            "stationary_roll": 582.5781569361538
+          },
+          {
+            "translation": 582.5781569361538
+          },
+          {
+            "translation": 582.5781569361538
+          },
+          {
+            "translation": 582.5781569361538
+          },
+          {
+            "translation": 582.5781569361538
+          }
+        ],
+        "margin_um": 582.5781569361538
+      },
+      {
+        "sequence": "rotate_first",
+        "drift_um": 100,
+        "legs": [
+          {
+            "translation": 582.5781569361538
+          },
+          {
+            "translation": 582.5781569361538,
+            "stationary_roll": 582.5781569361538
+          },
+          {
+            "translation": 582.5781569361538,
+            "stationary_roll": 582.5781569361538
+          },
+          {
+            "translation": 582.5781569361538
+          },
+          {
+            "translation": 582.5781569361538
+          },
+          {
+            "translation": 582.5781569361538
+          },
+          {
+            "translation": 582.5781569361538
+          }
+        ],
+        "margin_um": 582.5781569361538
+      },
+      {
+        "sequence": "translate_first",
+        "drift_um": 200,
+        "legs": [
+          {
+            "translation": 582.5781569361538
+          },
+          {
+            "translation": 582.5781569361538,
+            "stationary_roll": 582.5781569361538
+          },
+          {
+            "translation": 582.5781569361538,
+            "stationary_roll": 582.5781569361538
+          },
+          {
+            "translation": 582.5781569361538
+          },
+          {
+            "translation": 582.5781569361538
+          },
+          {
+            "translation": 582.5781569361538
+          },
+          {
+            "translation": 582.5781569361538
+          }
+        ],
+        "margin_um": 582.5781569361538
+      },
+      {
+        "sequence": "rotate_first",
+        "drift_um": 200,
+        "legs": [
+          {
+            "translation": 582.5781569361538
+          },
+          {
+            "translation": 582.5781569361538,
+            "stationary_roll": 582.5781569361538
+          },
+          {
+            "translation": 582.5781569361538,
+            "stationary_roll": 582.5781569361538
+          },
+          {
+            "translation": 582.5781569361538
+          },
+          {
+            "translation": 582.5781569361538
+          },
+          {
+            "translation": 582.5781569361538
+          },
+          {
+            "translation": 582.5781569361538
+          }
+        ],
+        "margin_um": 582.5781569361538
+      },
+      {
+        "sequence": "simultaneous_start",
+        "drift_um": 0,
+        "legs": [
+          {
+            "translation": 582.5781569361538
+          },
+          {
+            "translation": 582.5781569361538
+          },
+          {
+            "translation": 582.5781569361538,
+            "remaining_roll": 582.5781569361538
+          },
+          {
+            "translation": 582.5781569361538,
+            "remaining_roll": 582.5781569361538
+          },
+          {
+            "translation": 582.5781569361538
+          },
+          {
+            "translation": 582.5781569361538
+          },
+          {
+            "translation": 582.5781569361538
+          }
+        ],
+        "margin_um": 582.5781569361538
+      },
+      {
+        "sequence": "simultaneous_start",
+        "drift_um": 100,
+        "legs": [
+          {
+            "translation": 582.5781569361538
+          },
+          {
+            "translation": 582.5781569361538
+          },
+          {
+            "translation": 582.5781569361538,
+            "remaining_roll": 582.5781569361538
+          },
+          {
+            "translation": 582.5781569361538,
+            "remaining_roll": 582.5781569361538
+          },
+          {
+            "translation": 582.5781569361538
+          },
+          {
+            "translation": 582.5781569361538
+          },
+          {
+            "translation": 582.5781569361538
+          }
+        ],
+        "margin_um": 582.5781569361538
+      },
+      {
+        "sequence": "simultaneous_start",
+        "drift_um": 200,
+        "legs": [
+          {
+            "translation": 582.5781569361538
+          },
+          {
+            "translation": 582.5781569361538
+          },
+          {
+            "translation": 582.5781569361538,
+            "remaining_roll": 582.5781569361538
+          },
+          {
+            "translation": 582.5781569361538,
+            "remaining_roll": 582.5781569361538
+          },
+          {
+            "translation": 582.5781569361538
+          },
+          {
+            "translation": 582.5781569361538
+          },
+          {
+            "translation": 582.5781569361538
+          }
+        ],
+        "margin_um": 582.5781569361538
+      }
+    ],
+    "decoded.glb": [
+      {
+        "sequence": "translate_first",
+        "drift_um": 0,
+        "legs": [
+          {
+            "translation": 403.8021331548455
+          },
+          {
+            "translation": 161.90996306110594,
+            "stationary_roll": 161.90996306110594
+          },
+          {
+            "translation": 0.9343391179802438,
+            "stationary_roll": 0.9343391179802438
+          },
+          {
+            "translation": 0.9343391179802438
+          },
+          {
+            "translation": 81.51981885430837
+          },
+          {
+            "translation": 81.51981885430837
+          },
+          {
+            "translation": 81.51981885430837
+          }
+        ],
+        "margin_um": 0.9343391179802438
+      },
+      {
+        "sequence": "rotate_first",
+        "drift_um": 0,
+        "legs": [
+          {
+            "translation": 403.8021331548455
+          },
+          {
+            "translation": 161.90996306110594,
+            "stationary_roll": 403.8021331548455
+          },
+          {
+            "translation": 0.9343391179802438,
+            "stationary_roll": 161.90996306110594
+          },
+          {
+            "translation": 0.9343391179802438
+          },
+          {
+            "translation": 81.51981885430837
+          },
+          {
+            "translation": 81.51981885430837
+          },
+          {
+            "translation": 81.51981885430837
+          }
+        ],
+        "margin_um": 0.9343391179802438
+      },
+      {
+        "sequence": "translate_first",
+        "drift_um": 100,
+        "legs": [
+          {
+            "translation": 403.8021331548455
+          },
+          {
+            "translation": 147.2767849008086,
+            "stationary_roll": 147.2767849008086
+          },
+          {
+            "translation": 0.9343391179802438,
+            "stationary_roll": 0.9343391179802438
+          },
+          {
+            "translation": 0.9343391179802438
+          },
+          {
+            "translation": 81.51981885430837
+          },
+          {
+            "translation": 81.51981885430837
+          },
+          {
+            "translation": 81.51981885430837
+          }
+        ],
+        "margin_um": 0.9343391179802438
+      },
+      {
+        "sequence": "rotate_first",
+        "drift_um": 100,
+        "legs": [
+          {
+            "translation": 403.8021331548455
+          },
+          {
+            "translation": 147.2767849008086,
+            "stationary_roll": 403.8021331548455
+          },
+          {
+            "translation": 0.9343391179802438,
+            "stationary_roll": 147.2767849008086
+          },
+          {
+            "translation": 0.9343391179802438
+          },
+          {
+            "translation": 81.51981885430837
+          },
+          {
+            "translation": 81.51981885430837
+          },
+          {
+            "translation": 81.51981885430837
+          }
+        ],
+        "margin_um": 0.9343391179802438
+      },
+      {
+        "sequence": "translate_first",
+        "drift_um": 200,
+        "legs": [
+          {
+            "translation": 403.8021331548455
+          },
+          {
+            "translation": 132.64360674051125,
+            "stationary_roll": 132.64360674051125
+          },
+          {
+            "translation": -0.295664322391076,
+            "stationary_roll": 0.9343391179802438
+          },
+          {
+            "translation": 0.9343391179802438
+          },
+          {
+            "translation": 81.51981885430837
+          },
+          {
+            "translation": 81.51981885430837
+          },
+          {
+            "translation": 81.51981885430837
+          }
+        ],
+        "margin_um": -0.295664322391076
+      },
+      {
+        "sequence": "rotate_first",
+        "drift_um": 200,
+        "legs": [
+          {
+            "translation": 403.8021331548455
+          },
+          {
+            "translation": 132.64360674051125,
+            "stationary_roll": 403.8021331548455
+          },
+          {
+            "translation": 0.9343391179802438,
+            "stationary_roll": 132.64360674051125
+          },
+          {
+            "translation": 0.9343391179802438
+          },
+          {
+            "translation": 81.51981885430837
+          },
+          {
+            "translation": 81.51981885430837
+          },
+          {
+            "translation": 81.51981885430837
+          }
+        ],
+        "margin_um": 0.9343391179802438
+      },
+      {
+        "sequence": "simultaneous_start",
+        "drift_um": 0,
+        "legs": [
+          {
+            "translation": 403.8021331548455
+          },
+          {
+            "translation": 0.9343391179802438
+          },
+          {
+            "translation": 0.9343391179802438,
+            "remaining_roll": 161.90996306110594
+          },
+          {
+            "translation": 0.9343391179802438,
+            "remaining_roll": 242.63117368218923
+          },
+          {
+            "translation": 81.51981885430837
+          },
+          {
+            "translation": 81.51981885430837
+          },
+          {
+            "translation": 81.51981885430837
+          }
+        ],
+        "margin_um": 0.9343391179802438
+      },
+      {
+        "sequence": "simultaneous_start",
+        "drift_um": 100,
+        "legs": [
+          {
+            "translation": 403.8021331548455
+          },
+          {
+            "translation": 0.9343391179802438
+          },
+          {
+            "translation": 0.9343391179802438,
+            "remaining_roll": 147.2767849008086
+          },
+          {
+            "translation": 0.9343391179802438,
+            "remaining_roll": 242.63117368218923
+          },
+          {
+            "translation": 81.51981885430837
+          },
+          {
+            "translation": 81.51981885430837
+          },
+          {
+            "translation": 81.51981885430837
+          }
+        ],
+        "margin_um": 0.9343391179802438
+      },
+      {
+        "sequence": "simultaneous_start",
+        "drift_um": 200,
+        "legs": [
+          {
+            "translation": 403.8021331548455
+          },
+          {
+            "translation": 0.9343391179802438
+          },
+          {
+            "translation": 0.9343391179802438,
+            "remaining_roll": 132.64360674051125
+          },
+          {
+            "translation": 0.9343391179802438,
+            "remaining_roll": 242.63117368218923
+          },
+          {
+            "translation": 81.51981885430837
+          },
+          {
+            "translation": 81.51981885430837
+          },
+          {
+            "translation": 81.51981885430837
+          }
+        ],
+        "margin_um": 0.9343391179802438
+      }
+    ]
+  }
+}

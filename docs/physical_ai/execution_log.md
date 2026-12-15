@@ -14339,3 +14339,15 @@ retains 0.934 µm beyond the modeled reserve during translation.
 Next, test whether the same bound holds during the two serial orders.
 Guide checked. WEB sign-in still blocks refreshing the last confirmed
 13 pending reports and 43 credits. No upload or report.
+
+### Mounting exclusions and motion order
+
+2026-12-16 KST. A cable channel from 100 to 104 mm excludes the
+102 mm mounting point in the toleranced grid example. The remaining
+locations are 92, 97 and 107 mm. X = 97 mm minimizes the worst lever.
+
+The [job 400 circuit comparison](pai-2-compression.md#motion-order-and-drift-on-the-closed-circuit)
+leaves one unresolved translate-first leg at 930 µm. Next, tighten
+the corner enclosure or construct a feasible failing pose. WEB guide
+checked. Sign-in still blocks refreshing the last confirmed 13 pending
+reports and 43 credits. No upload or report.

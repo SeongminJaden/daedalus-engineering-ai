@@ -4883,6 +4883,34 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Motion order and drift on the closed circuit
+
+At bushing-3-4, replay all seven legs of the two archived paths
+at 930 µm. With 200 µm drift per lateral axis, the order of the
+serial commands changes the clearance conclusion. The table gives
+minimum vertical margins beyond the 100 µm normal reserve, in µm.
+
+| Scheduled motion | No drift | 100 µm drift | 200 µm drift |
+| --- | ---: | ---: | ---: |
+| Translate before rotating | 0.934 | 0.934 | −0.296 |
+| Rotate before translating | 0.934 | 0.934 | 0.934 |
+| Concurrent start | 0.934 | 0.934 | 0.934 |
+
+The unresolved case is translation on leg three at 67.5° yaw.
+A negative lower bound does not demonstrate a physical interference
+or even a reserve violation. The following rotation passes. Keep
+931 µm for a schedule that must accommodate both serial orders.
+
+Use the same corner and interior enclosures as the concurrent check.
+For a serial move, sweep the full translation at constant yaw and
+bound rotation at the stationary endpoint in 32 angular intervals.
+For concurrent motion, bound each phase in 32 time intervals.
+The model includes 2° tilt, 50 µm downward error and no extra yaw
+tracking error. Earlier unrestricted-yaw bounds cover the remaining
+35 positions at 850 µm or less. Run
+`python -m scripts.check_scheduled_yaw --circuit` for the
+[per-leg and per-phase results](workcell-web-400-yaw-circuit.json).
+
 ### Scheduled clearance with tilt and drift
 
 At 930 µm standoff the simultaneous third leg at bushing-3-4

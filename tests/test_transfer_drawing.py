@@ -599,3 +599,23 @@ def test_pivot_grid_tolerance_origin_tie_and_clearance_replay():
     for change in (dict(pivot_location_tolerance_mm=-1),dict(pivot_grid_step_mm=0),dict(pivot_grid_origin_mm=float("inf"))):
         with pytest.raises(ValueError):
             study(**change)
+
+
+def test_mounting_keepouts_split_grid_include_contact_and_merge_overlaps():
+    path = Path(__file__).resolve().parents[1]/"docs/physical_ai/transfer-shaft-collision.urdf"
+    spec = dict(mating_axis_pivot_x_mm=20,pocket_x_mm=(-1,201),housing_axis_tilt_deg=0,pin_axis_tilt_deg=0,
+                mating_pivot_window_mm=(80,120),size_mating_pivot_interval=True,
+                pivot_grid_step_mm=5,pivot_location_tolerance_mm=1)
+    def study(exclusions):
+        fit = drawing.check_collision_fit(path,20,13,.08,**spec,pivot_keepouts_mm=exclusions)
+        return fit["mating_axis_tilt"]["pivot_design"]["placement"]
+    # Nominal grid 85,90,...,115. Points at 95 and 105 touch exclusions.
+    picked = study([(102,104),(96,100),(99,103),(-1,0)])["grid"]
+    assert picked["remaining_index_ranges"]==[[17,18],[22,23]]
+    assert picked["index_interval"] is None and picked["count"]==4 and picked["excluded_count"]==3
+    assert picked["recommended_x_mm"]==90
+    assert study([(0,200)])["status"]=="all_grid_points_excluded"
+    assert study([(101.1,101.2)])["grid"]["count"]==7
+    for bad in ([(2,1)],[(0,float("inf"))],[(1,)]):
+        with pytest.raises(ValueError):
+            study(bad)
