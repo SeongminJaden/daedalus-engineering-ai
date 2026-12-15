@@ -838,3 +838,24 @@ def test_common_channel_shop_frontier_matches_independent_pair_trials():
     assert study(pivot_shop_tolerances_mm=[4],pivot_channel_shop_tolerances_mm=[1])["joint_shop_tolerance_comparison"]["frontier"]==[]
     with pytest.raises(ValueError):
         study(pivot_shop_tolerances_mm=[1],pivot_channel_shop_tolerances_mm=[float("inf")])
+
+
+def test_additional_shop_margin_reselects_mount_and_preserves_primary_frontier():
+    path = Path(__file__).resolve().parents[1]/"docs/physical_ai/transfer-shaft-collision.urdf"
+    settings = dict(mating_axis_pivot_x_mm=100,pocket_x_mm=(-1,201),housing_axis_tilt_deg=0,pin_axis_tilt_deg=0,
+                    mating_pivot_window_mm=(80,120),size_mating_pivot_interval=True,pivot_grid_step_mm=5,
+                    pivot_keepouts_mm=[(102,106)],pivot_shop_tolerances_mm=[.5,1],pivot_channel_shop_tolerances_mm=[.25,.5])
+    def replay(gap,extra=None):
+        raw = drawing.check_collision_fit(path,20,13,.08,pivot_service_clearance_mm=gap,
+                                         shop_additional_service_margin_mm=extra,**settings)
+        return raw["mating_axis_tilt"]["pivot_design"]["placement"]["joint_shop_tolerance_comparison"]
+    result = replay(.5,.001)
+    constrained = result.pop("with_additional_margin")
+    assert result==replay(.5)
+    assert constrained["frontier"]==replay(.501)["frontier"]
+    assert result["frontier"][0]["recommended_x_mm"]==100
+    assert constrained["frontier"][0]["recommended_x_mm"]==95
+    assert constrained["frontier"][0]["service_gap_verification"]["remaining_margin_mm"]==4.999
+    assert replay(.5,100)["with_additional_margin"]["frontier"]==[]
+    with pytest.raises(ValueError):
+        replay(.5,-1)

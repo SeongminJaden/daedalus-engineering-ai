@@ -2431,3 +2431,37 @@ def test_shared_bias_preserves_sign_and_bounds_independent_spot_errors():
     assert all(v["shared"][47]>=4 for v in parts.values())
     assert parts["bushing-2-5"]["shared"][35]<4<=parts["bushing-2-5"]["shared"][30]
     assert sum(v["independent"][25]>=4 for v in parts.values())==4
+
+
+def test_bias_events_include_exact_ties_and_submicron_failure_windows():
+    from scripts.check_shared_height import bias_events,scores
+
+    stops = [(a,0) for a in (0,90,180)]
+    views = [np.array([[-225.,225.]])]*3
+    assert bias_events(views,stops,[4]*3)==[[0,0]]
+    assert bias_events(views,stops,[1]*3)==[[-50,50]]
+    views = [np.array([[-225.25,224.5],[-224.,226.]])]*3
+    assert bias_events(views,stops,[4]*3)==[[-1,-1],[.25,.5]]
+    grid = np.arange(-50,50.125,.125)
+    scores_at = scores(views,stops,[4]*3,grid)
+    assert [x for x,v in zip(grid,scores_at) if v<4]==[-1,.25,.375,.5]
+
+
+def test_continuous_bias_intervals_match_every_integer_replay():
+    import hashlib
+    import json
+
+    data = REFERENCE.parent
+    report = json.loads((data/"workcell-web-400-bias-events.json").read_text())
+    for key,digest in report["inputs"].items():
+        assert hashlib.sha256((data/f"workcell-web-400-{key}.json").read_bytes()).hexdigest()==digest
+    baseline = json.loads((data/"workcell-web-400-shared-height.json").read_text())
+    intervals = report["closed_failure_intervals_um"]
+    for filename,parts in baseline["results"].items():
+        for name,row in parts.items():
+            failed = intervals[filename][name]
+            assert [any(a<=x<=b for a,b in failed) for x in baseline["bias_um"]]==[v<4 for v in row["shared"]]
+    decoded = intervals["decoded.glb"]
+    assert all(not any(a<=0<=b for a,b in v) for v in decoded.values())
+    assert min((a,k) for k,v in decoded.items() for a,b in v if a>0)==(2.6470316638776694,"bushing-2-1")
+    assert max((b,k) for k,v in decoded.items() for a,b in v if b<0)==(-9.438886274198467,"bushing-2-5")

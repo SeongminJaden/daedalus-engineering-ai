@@ -4883,6 +4883,29 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Thresholds between integer bias samples
+
+Starting at zero shared height bias, the first decoded confirmation
+lost in the positive direction is bushing-2-1 at +2.647032 µm.
+In the negative direction bushing-2-5 fails at −9.438886 µm and
+recovers below −17.386069 µm. The boundaries are rounded here.
+Equality at the computed threshold counts as a loss. The source
+has no confirmations throughout the −50 to +50 µm study domain.
+
+For each pose and registration offset, sort the signed spot means.
+With n readings, fewer than k outliers remain when at least n−k+1
+consecutive sorted readings fit inside the closed ±225 µm band
+after adding the bias. Take the union of those bias intervals
+over poses for each stop and rank. At a shared endpoint, apply
+interval starts before counting retained readings and interval
+ends afterward. This preserves losses confined to a single bias.
+
+Run `python -m scripts.check_shared_height --events` for the
+[closed failure intervals](workcell-web-400-bias-events.json).
+The sweep reproduces all 2,222 integer decisions across the two
+meshes. Only bias varies continuously. Yaw, tilt and registration
+remain sampled, and no physical sensor has been calibrated here.
+
 ### Shared height bias across six stops
 
 Keep the 930 µm physical standoff and the twenty-exposure schedule

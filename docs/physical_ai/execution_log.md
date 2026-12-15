@@ -14496,3 +14496,17 @@ restore confirmations as its magnitude grows. Next, locate the
 first losses between integer samples using signed threshold events.
 WEB guide reviewed. Sign-in prevents refreshing the last observed
 13 pending reports and 43 credits. No upload, report or credit use.
+
+### Additional service margin and continuous bias thresholds
+
+2026-12-16 KST. Adding 0.075 mm of service margin to the static
+3.001 mm requirement changes the bracket/channel frontier to
+±1.25/±0.25 and ±1.5/±0.1 mm. The two options retain 0.124 and
+0.024 mm beyond the revised requirement at X = 92 mm.
+
+The [job 400 threshold sweep](pai-2-compression.md#thresholds-between-integer-bias-samples)
+finds the nearest losses at −9.438886 and +2.647032 µm on the sampled
+poses. Next, assess whether reallocating the twenty exposures widens
+the bias interval without moving the stops. WEB guide checked.
+Sign-in still prevents refreshing the last observed 13 pending reports
+and 43 credits. No upload, report or credit use.
