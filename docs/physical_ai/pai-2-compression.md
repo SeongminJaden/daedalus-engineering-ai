@@ -4883,6 +4883,34 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Independent registration at each stop
+
+The [shared-offset replay](#transferring-the-registration-offset)
+used one registration for the entire scan. Here the offset and tilt
+can vary at each exposure. We kept all sites within an exposure
+together, counted visible reliable outliers for each offset and pose,
+and took the lowest count at that stop. We then pooled repeats by
+direction and retained the existing fault and dropout rules.
+
+At the frozen (+25, −40) µm center we tested the level head and
+±2° about X or Z separately. The largest window contained 25 grid
+points at 5 µm increments within ±10 µm per axis. This gives 125
+possible combinations per stop. Smaller windows of zero and 5 µm
+half-width and the original two-pose control gave the same part lists.
+
+Both schedules kept the original 13 targets and bushing-1-8. The
+16-visit plan confirmed 15 export discrepancies and the 17-visit
+plan confirmed 17. No source part triggered confirmation. For
+bushing-1-8 the worst directional totals were (3, 0, 0, 3, 3) for
+both plans. After setting aside the two largest counts, three remain
+against the two-return loss budget.
+
+Run `python -m scripts.check_oblique_spots --independent` for the
+[part lists and directional counts](workcell-web-400-independent.json).
+The 2.5 µm integration replay reproduced the results. These bounds
+cover the specified discrete tilts and offsets on isolated parts.
+Simultaneous rotations about both axes were excluded.
+
 ### Transferring the registration offset
 
 We froze the [square selected on bushing-1-8](#registration-sensitivity-of-bushing-1-8)

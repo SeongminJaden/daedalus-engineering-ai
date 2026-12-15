@@ -13925,3 +13925,22 @@ retained all original targets. Next vary the offset between stops.
 The public guide was checked on 2026-12-15. Sign-in still blocks
 verification of the last confirmed 13 pending reports and 43 credits.
 No upload or new report. Check replies before service retests.
+
+### Alignment limits from the combined displacement curve
+
+For the 19.062 × 14.200 mm section under 105 N transverse load, the
+limiting housing angle is approximately 0.594671 mrad at the right
+support. The insert limit is 0.0969437 mrad at 118.368 mm from the
+left support. Both results include all four diameter corners. The
+earlier separate-extrema bounds were 0.496514 and 0.0527764 mrad.
+
+Run `python -m scripts.check_transfer_holding --span-fit` to inspect
+[unrounded thresholds and adjacent failing inputs](offset-grip-transfer-span-fit.json).
+These boundaries describe a static model, with no measured assembly
+tolerances beyond the supplied assumptions.
+
+WEB job 400 [independent stop errors](pai-2-compression.md#independent-registration-at-each-stop)
+retained both part lists. Test combined-axis tilt next. The public
+guide was checked on 2026-12-15. Sign-in still prevents verification
+of the last confirmed 13 pending reports and 43 credits. No upload
+or new report. Review replies before service retests.

@@ -1278,3 +1278,26 @@ def test_registration_transfer_requires_every_offset_in_the_frozen_square():
         assert r["target_cells"]==r["window_cells"]==25
         assert set(report["targets"])<=set(r["entire_window"])
         assert set(r["entire_window"])==set(r["nominal"])|{"bushing-1-8"}
+
+
+def test_independent_stop_errors_are_stricter_than_a_shared_shift():
+    import json
+    from scripts.check_oblique_spots import confirm,stop_minima
+
+    # Either shared offset keeps three positive directions. Independent
+    # offsets can erase both complementary directions in one scan.
+    values = [[3,3],[3,3],[3,0],[0,3],[0,0]]
+    counts = {(90*i,0):[np.array(v)] for i,v in enumerate(values)}
+    routes = [dict(visits=5,stops=[dict(angle_deg=a,offset_um=d,exposures=1) for a,d in counts])]
+    for mask,expected in (([True,False],True),([False,True],True),([True,True],False)):
+        minima = stop_minima(counts,np.array(mask),1)
+        hits = {("part",a,d):v for (a,d),v in minima.items()}
+        assert bool(confirm(routes,hits,{"part"})[0]["confirmed"])==expected
+    data = REFERENCE.parent
+    report = json.loads((data/"workcell-web-400-independent.json").read_text())
+    frozen = json.loads((data/"workcell-web-400-oblique-transfer.json").read_text())
+    for mesh,cases in report["results"].items():
+        for case in cases:
+            for prior,plan in zip(frozen["results"][mesh],case["plans"],strict=True):
+                assert prior["visits"]==plan["visits"]
+                assert prior["entire_window"]==plan["confirmed"]

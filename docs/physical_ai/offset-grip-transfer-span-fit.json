@@ -27,7 +27,58 @@
           "passes": true,
           "peak_position_from_left_m": 0.11871288208540601,
           "combined_displacement_um": 30.627998984033,
-          "projected_radius_increment_um": 0.0
+          "projected_radius_increment_um": 0.0,
+          "angle_capacity": {
+            "corner": "outer_maximum__inner_minimum",
+            "maximum_mrad": 2.767163989703764,
+            "separate_maximum_mrad": 2.6688739231575154,
+            "boundary_margin_um": 4.4422798772814076e-14,
+            "boundary_position_m": 0.2,
+            "next_angle_mrad": 2.7671639897037643,
+            "next_margin_um": -6.399741847573637e-14,
+            "governing_corners": [
+              "outer_maximum__inner_minimum",
+              "outer_maximum__inner_maximum"
+            ],
+            "corner_limits": [
+              {
+                "corner": "outer_minimum__inner_minimum",
+                "maximum_mrad": 2.8671631959814587,
+                "separate_maximum_mrad": 2.7692168297369433,
+                "boundary_margin_um": 1.0038497810782587e-13,
+                "boundary_position_m": 0.2,
+                "next_angle_mrad": 2.867163195981459,
+                "next_margin_um": -8.03523914072457e-15
+              },
+              {
+                "corner": "outer_minimum__inner_maximum",
+                "maximum_mrad": 2.8671631959814587,
+                "separate_maximum_mrad": 2.7678168968872385,
+                "boundary_margin_um": 1.0038497810782587e-13,
+                "boundary_position_m": 0.2,
+                "next_angle_mrad": 2.867163195981459,
+                "next_margin_um": -8.03523914072457e-15
+              },
+              {
+                "corner": "outer_maximum__inner_minimum",
+                "maximum_mrad": 2.767163989703764,
+                "separate_maximum_mrad": 2.6702444608422864,
+                "boundary_margin_um": 4.4422798772814076e-14,
+                "boundary_position_m": 0.2,
+                "next_angle_mrad": 2.7671639897037643,
+                "next_margin_um": -6.399741847573637e-14
+              },
+              {
+                "corner": "outer_maximum__inner_maximum",
+                "maximum_mrad": 2.767163989703764,
+                "separate_maximum_mrad": 2.6688739231575154,
+                "boundary_margin_um": 4.4422798772814076e-14,
+                "boundary_position_m": 0.2,
+                "next_angle_mrad": 2.7671639897037643,
+                "next_margin_um": -6.399741847573637e-14
+              }
+            ]
+          }
         },
         "passage": {
           "corner": "outer_minimum__inner_minimum",
@@ -39,7 +90,60 @@
           "passes": false,
           "peak_position_from_left_m": 0.1094756546493364,
           "combined_displacement_um": 25.202469528324063,
-          "projected_radius_increment_um": 9.691050011342567e-06
+          "projected_radius_increment_um": 9.691050011342567e-06,
+          "angle_capacity": {
+            "corner": "outer_minimum__inner_minimum",
+            "maximum_mrad": null,
+            "separate_maximum_mrad": null,
+            "boundary_margin_um": -1239.6552183208996,
+            "boundary_position_m": 0.10001130347618754,
+            "next_angle_mrad": null,
+            "next_margin_um": null,
+            "governing_corners": [
+              "outer_minimum__inner_minimum",
+              "outer_minimum__inner_maximum",
+              "outer_maximum__inner_minimum",
+              "outer_maximum__inner_maximum"
+            ],
+            "corner_limits": [
+              {
+                "corner": "outer_minimum__inner_minimum",
+                "maximum_mrad": null,
+                "separate_maximum_mrad": null,
+                "boundary_margin_um": -1239.6552183208996,
+                "boundary_position_m": 0.10001130347618754,
+                "next_angle_mrad": null,
+                "next_margin_um": null
+              },
+              {
+                "corner": "outer_minimum__inner_maximum",
+                "maximum_mrad": null,
+                "separate_maximum_mrad": null,
+                "boundary_margin_um": -1139.9352070368604,
+                "boundary_position_m": 0.10001114423829509,
+                "next_angle_mrad": null,
+                "next_margin_um": null
+              },
+              {
+                "corner": "outer_maximum__inner_minimum",
+                "maximum_mrad": null,
+                "separate_maximum_mrad": null,
+                "boundary_margin_um": -1239.4498385351433,
+                "boundary_position_m": 0.10001142320569505,
+                "next_angle_mrad": null,
+                "next_margin_um": null
+              },
+              {
+                "corner": "outer_maximum__inner_maximum",
+                "maximum_mrad": null,
+                "separate_maximum_mrad": null,
+                "boundary_margin_um": -1139.7239480255466,
+                "boundary_position_m": 0.1000112639676119,
+                "next_angle_mrad": null,
+                "next_margin_um": null
+              }
+            ]
+          }
         }
       },
       "limiting_interfaces": [
@@ -63,7 +167,58 @@
           "passes": true,
           "peak_position_from_left_m": 0.11871760212142136,
           "combined_displacement_um": 30.623771039480047,
-          "projected_radius_increment_um": 0.0
+          "projected_radius_increment_um": 0.0,
+          "angle_capacity": {
+            "corner": "outer_maximum__inner_minimum",
+            "maximum_mrad": 2.407166403218939,
+            "separate_maximum_mrad": 2.308898391995082,
+            "boundary_margin_um": 5.97993876638725e-14,
+            "boundary_position_m": 0.2,
+            "next_angle_mrad": 2.4071664032189393,
+            "next_margin_um": -4.862082958467795e-14,
+            "governing_corners": [
+              "outer_maximum__inner_minimum",
+              "outer_maximum__inner_maximum"
+            ],
+            "corner_limits": [
+              {
+                "corner": "outer_minimum__inner_minimum",
+                "maximum_mrad": 2.5071657993702963,
+                "separate_maximum_mrad": 2.40940076830568,
+                "boundary_margin_um": 7.341349750333848e-15,
+                "boundary_position_m": 0.2,
+                "next_angle_mrad": 2.5071657993702967,
+                "next_margin_um": -1.010788674982166e-13
+              },
+              {
+                "corner": "outer_minimum__inner_maximum",
+                "maximum_mrad": 2.5071657993702963,
+                "separate_maximum_mrad": 2.407816479281617,
+                "boundary_margin_um": 7.341349750333848e-15,
+                "boundary_position_m": 0.2,
+                "next_angle_mrad": 2.5071657993702967,
+                "next_margin_um": -1.010788674982166e-13
+              },
+              {
+                "corner": "outer_maximum__inner_minimum",
+                "maximum_mrad": 2.407166403218939,
+                "separate_maximum_mrad": 2.3104486617212543,
+                "boundary_margin_um": 5.97993876638725e-14,
+                "boundary_position_m": 0.2,
+                "next_angle_mrad": 2.4071664032189393,
+                "next_margin_um": -4.862082958467795e-14
+              },
+              {
+                "corner": "outer_maximum__inner_maximum",
+                "maximum_mrad": 2.407166403218939,
+                "separate_maximum_mrad": 2.308898391995082,
+                "boundary_margin_um": 5.97993876638725e-14,
+                "boundary_position_m": 0.2,
+                "next_angle_mrad": 2.4071664032189393,
+                "next_margin_um": -4.862082958467795e-14
+              }
+            ]
+          }
         },
         "passage": {
           "corner": "outer_minimum__inner_minimum",
@@ -75,7 +230,60 @@
           "passes": false,
           "peak_position_from_left_m": 0.1094941645866166,
           "combined_displacement_um": 25.166639493053204,
-          "projected_radius_increment_um": 9.691050011342567e-06
+          "projected_radius_increment_um": 9.691050011342567e-06,
+          "angle_capacity": {
+            "corner": "outer_minimum__inner_minimum",
+            "maximum_mrad": null,
+            "separate_maximum_mrad": null,
+            "boundary_margin_um": -989.6189138645384,
+            "boundary_position_m": 0.10001132445750945,
+            "next_angle_mrad": null,
+            "next_margin_um": null,
+            "governing_corners": [
+              "outer_minimum__inner_minimum",
+              "outer_minimum__inner_maximum",
+              "outer_maximum__inner_minimum",
+              "outer_maximum__inner_maximum"
+            ],
+            "corner_limits": [
+              {
+                "corner": "outer_minimum__inner_minimum",
+                "maximum_mrad": null,
+                "separate_maximum_mrad": null,
+                "boundary_margin_um": -989.6189138645384,
+                "boundary_position_m": 0.10001132445750945,
+                "next_angle_mrad": null,
+                "next_margin_um": null
+              },
+              {
+                "corner": "outer_minimum__inner_maximum",
+                "maximum_mrad": null,
+                "separate_maximum_mrad": null,
+                "boundary_margin_um": -889.9357735075755,
+                "boundary_position_m": 0.10001114392067399,
+                "next_angle_mrad": null,
+                "next_margin_um": null
+              },
+              {
+                "corner": "outer_maximum__inner_minimum",
+                "maximum_mrad": null,
+                "separate_maximum_mrad": null,
+                "boundary_margin_um": -989.4094454156796,
+                "boundary_position_m": 0.10001144705262903,
+                "next_angle_mrad": null,
+                "next_margin_um": null
+              },
+              {
+                "corner": "outer_maximum__inner_maximum",
+                "maximum_mrad": null,
+                "separate_maximum_mrad": null,
+                "boundary_margin_um": -889.7195010149311,
+                "boundary_position_m": 0.10001126651557221,
+                "next_angle_mrad": null,
+                "next_margin_um": null
+              }
+            ]
+          }
         }
       },
       "limiting_interfaces": [
@@ -99,7 +307,58 @@
           "passes": true,
           "peak_position_from_left_m": 0.11872468888002491,
           "combined_displacement_um": 30.61742736778692,
-          "projected_radius_increment_um": 0.0
+          "projected_radius_increment_um": 0.0,
+          "angle_capacity": {
+            "corner": "outer_maximum__inner_minimum",
+            "maximum_mrad": 2.009668347099897,
+            "separate_maximum_mrad": 1.9114335299276402,
+            "boundary_margin_um": 4.063763214823268e-14,
+            "boundary_position_m": 0.2,
+            "next_angle_mrad": 2.0096683470998973,
+            "next_margin_um": -6.778258510031776e-14,
+            "governing_corners": [
+              "outer_maximum__inner_minimum",
+              "outer_maximum__inner_maximum"
+            ],
+            "corner_limits": [
+              {
+                "corner": "outer_minimum__inner_minimum",
+                "maximum_mrad": 2.109667922793881,
+                "separate_maximum_mrad": 2.012107181309229,
+                "boundary_margin_um": 4.238970285896926e-14,
+                "boundary_position_m": 0.2,
+                "next_angle_mrad": 2.1096679227938813,
+                "next_margin_um": -1.1820405765305964e-14
+              },
+              {
+                "corner": "outer_minimum__inner_maximum",
+                "maximum_mrad": 2.109667922793881,
+                "separate_maximum_mrad": 2.0103238502967242,
+                "boundary_margin_um": 4.238970285896926e-14,
+                "boundary_position_m": 0.2,
+                "next_angle_mrad": 2.1096679227938813,
+                "next_margin_um": -1.1820405765305964e-14
+              },
+              {
+                "corner": "outer_maximum__inner_minimum",
+                "maximum_mrad": 2.009668347099897,
+                "separate_maximum_mrad": 1.9131776204739892,
+                "boundary_margin_um": 4.063763214823268e-14,
+                "boundary_position_m": 0.2,
+                "next_angle_mrad": 2.0096683470998973,
+                "next_margin_um": -6.778258510031776e-14
+              },
+              {
+                "corner": "outer_maximum__inner_maximum",
+                "maximum_mrad": 2.009668347099897,
+                "separate_maximum_mrad": 1.9114335299276402,
+                "boundary_margin_um": 4.063763214823268e-14,
+                "boundary_position_m": 0.2,
+                "next_angle_mrad": 2.0096683470998973,
+                "next_margin_um": -6.778258510031776e-14
+              }
+            ]
+          }
         },
         "passage": {
           "corner": "outer_minimum__inner_minimum",
@@ -111,7 +370,60 @@
           "passes": false,
           "peak_position_from_left_m": 0.10951510113385915,
           "combined_displacement_um": 25.126282862297934,
-          "projected_radius_increment_um": 9.691050011342567e-06
+          "projected_radius_increment_um": 9.691050011342567e-06,
+          "angle_capacity": {
+            "corner": "outer_minimum__inner_minimum",
+            "maximum_mrad": null,
+            "separate_maximum_mrad": null,
+            "boundary_margin_um": -739.5780206594444,
+            "boundary_position_m": 0.10001134818426823,
+            "next_angle_mrad": null,
+            "next_margin_um": null,
+            "governing_corners": [
+              "outer_minimum__inner_minimum",
+              "outer_minimum__inner_maximum",
+              "outer_maximum__inner_minimum",
+              "outer_maximum__inner_maximum"
+            ],
+            "corner_limits": [
+              {
+                "corner": "outer_minimum__inner_minimum",
+                "maximum_mrad": null,
+                "separate_maximum_mrad": null,
+                "boundary_margin_um": -739.5780206594444,
+                "boundary_position_m": 0.10001134818426823,
+                "next_angle_mrad": null,
+                "next_margin_um": null
+              },
+              {
+                "corner": "outer_minimum__inner_maximum",
+                "maximum_mrad": null,
+                "separate_maximum_mrad": null,
+                "boundary_margin_um": -639.9346883046597,
+                "boundary_position_m": 0.100011144529165,
+                "next_angle_mrad": null,
+                "next_margin_um": null
+              },
+              {
+                "corner": "outer_maximum__inner_minimum",
+                "maximum_mrad": null,
+                "separate_maximum_mrad": null,
+                "boundary_margin_um": -739.3640090574704,
+                "boundary_position_m": 0.1000114739962137,
+                "next_angle_mrad": null,
+                "next_margin_um": null
+              },
+              {
+                "corner": "outer_maximum__inner_maximum",
+                "maximum_mrad": null,
+                "separate_maximum_mrad": null,
+                "boundary_margin_um": -639.7128284423409,
+                "boundary_position_m": 0.10001127034085422,
+                "next_angle_mrad": null,
+                "next_margin_um": null
+              }
+            ]
+          }
         }
       },
       "limiting_interfaces": [
@@ -135,7 +447,58 @@
           "passes": true,
           "peak_position_from_left_m": 0.11872659661277755,
           "combined_displacement_um": 30.615720542735954,
-          "projected_radius_increment_um": 0.0
+          "projected_radius_increment_um": 0.0,
+          "angle_capacity": {
+            "corner": "outer_maximum__inner_minimum",
+            "maximum_mrad": 1.5771697449124107,
+            "separate_maximum_mrad": 1.4789437563129595,
+            "boundary_margin_um": 2.8994168177476354e-14,
+            "boundary_position_m": 0.2,
+            "next_angle_mrad": 1.577169744912411,
+            "next_margin_um": -2.5215940446798868e-14,
+            "governing_corners": [
+              "outer_maximum__inner_minimum",
+              "outer_maximum__inner_maximum"
+            ],
+            "corner_limits": [
+              {
+                "corner": "outer_minimum__inner_minimum",
+                "maximum_mrad": 1.677169480061216,
+                "separate_maximum_mrad": 1.5798015038303994,
+                "boundary_margin_um": 3.074623888821293e-14,
+                "boundary_position_m": 0.2,
+                "next_angle_mrad": 1.6771694800612162,
+                "next_margin_um": -2.3463869736062293e-14
+              },
+              {
+                "corner": "outer_minimum__inner_maximum",
+                "maximum_mrad": 1.677169480061216,
+                "separate_maximum_mrad": 1.5778026517351116,
+                "boundary_margin_um": 3.074623888821293e-14,
+                "boundary_position_m": 0.2,
+                "next_angle_mrad": 1.6771694800612162,
+                "next_margin_um": -2.3463869736062293e-14
+              },
+              {
+                "corner": "outer_maximum__inner_minimum",
+                "maximum_mrad": 1.5771697449124107,
+                "separate_maximum_mrad": 1.4808974393232213,
+                "boundary_margin_um": 2.8994168177476354e-14,
+                "boundary_position_m": 0.2,
+                "next_angle_mrad": 1.577169744912411,
+                "next_margin_um": -2.5215940446798868e-14
+              },
+              {
+                "corner": "outer_maximum__inner_maximum",
+                "maximum_mrad": 1.5771697449124107,
+                "separate_maximum_mrad": 1.4789437563129595,
+                "boundary_margin_um": 2.8994168177476354e-14,
+                "boundary_position_m": 0.2,
+                "next_angle_mrad": 1.577169744912411,
+                "next_margin_um": -2.5215940446798868e-14
+              }
+            ]
+          }
         },
         "passage": {
           "corner": "outer_minimum__inner_minimum",
@@ -147,7 +510,60 @@
           "passes": false,
           "peak_position_from_left_m": 0.10953494062118481,
           "combined_displacement_um": 25.08820699829499,
-          "projected_radius_increment_um": 9.691050011342567e-06
+          "projected_radius_increment_um": 9.691050011342567e-06,
+          "angle_capacity": {
+            "corner": "outer_minimum__inner_minimum",
+            "maximum_mrad": null,
+            "separate_maximum_mrad": null,
+            "boundary_margin_um": -489.53943637861704,
+            "boundary_position_m": 0.10001137066270184,
+            "next_angle_mrad": null,
+            "next_margin_um": null,
+            "governing_corners": [
+              "outer_minimum__inner_minimum",
+              "outer_minimum__inner_maximum",
+              "outer_maximum__inner_minimum",
+              "outer_maximum__inner_maximum"
+            ],
+            "corner_limits": [
+              {
+                "corner": "outer_minimum__inner_minimum",
+                "maximum_mrad": null,
+                "separate_maximum_mrad": null,
+                "boundary_margin_um": -489.53943637861704,
+                "boundary_position_m": 0.10001137066270184,
+                "next_angle_mrad": null,
+                "next_margin_um": null
+              },
+              {
+                "corner": "outer_minimum__inner_maximum",
+                "maximum_mrad": null,
+                "separate_maximum_mrad": null,
+                "boundary_margin_um": -389.9392077941505,
+                "boundary_position_m": 0.10001114199545118,
+                "next_angle_mrad": null,
+                "next_margin_um": null
+              },
+              {
+                "corner": "outer_maximum__inner_minimum",
+                "maximum_mrad": null,
+                "separate_maximum_mrad": null,
+                "boundary_margin_um": -489.32029562231037,
+                "boundary_position_m": 0.10001150003809749,
+                "next_angle_mrad": null,
+                "next_margin_um": null
+              },
+              {
+                "corner": "outer_maximum__inner_maximum",
+                "maximum_mrad": null,
+                "separate_maximum_mrad": null,
+                "boundary_margin_um": -389.71103308014176,
+                "boundary_position_m": 0.10001127137055095,
+                "next_angle_mrad": null,
+                "next_margin_um": null
+              }
+            ]
+          }
         }
       },
       "limiting_interfaces": [
@@ -171,7 +587,58 @@
           "passes": true,
           "peak_position_from_left_m": 0.11873418625461704,
           "combined_displacement_um": 30.608933839432293,
-          "projected_radius_increment_um": 0.0
+          "projected_radius_increment_um": 0.0,
+          "angle_capacity": {
+            "corner": "outer_maximum__inner_minimum",
+            "maximum_mrad": 1.1046706032892324,
+            "separate_maximum_mrad": 1.0064801893815887,
+            "boundary_margin_um": 4.917594109699053e-14,
+            "boundary_position_m": 0.2,
+            "next_angle_mrad": 1.1046706032892326,
+            "next_margin_um": -5.034167527284694e-15,
+            "governing_corners": [
+              "outer_maximum__inner_minimum",
+              "outer_maximum__inner_maximum"
+            ],
+            "corner_limits": [
+              {
+                "corner": "outer_minimum__inner_minimum",
+                "maximum_mrad": 1.2046704698795536,
+                "separate_maximum_mrad": 1.1075340050224673,
+                "boundary_margin_um": 5.09280118077271e-14,
+                "boundary_position_m": 0.2,
+                "next_angle_mrad": 1.2046704698795538,
+                "next_margin_um": -3.282096816548119e-15
+              },
+              {
+                "corner": "outer_minimum__inner_maximum",
+                "maximum_mrad": 1.2046704698795536,
+                "separate_maximum_mrad": 1.1053046444702186,
+                "boundary_margin_um": 5.09280118077271e-14,
+                "boundary_position_m": 0.2,
+                "next_angle_mrad": 1.2046704698795538,
+                "next_margin_um": -3.282096816548119e-15
+              },
+              {
+                "corner": "outer_maximum__inner_minimum",
+                "maximum_mrad": 1.1046706032892324,
+                "separate_maximum_mrad": 1.0086577135313228,
+                "boundary_margin_um": 4.917594109699053e-14,
+                "boundary_position_m": 0.2,
+                "next_angle_mrad": 1.1046706032892326,
+                "next_margin_um": -5.034167527284694e-15
+              },
+              {
+                "corner": "outer_maximum__inner_maximum",
+                "maximum_mrad": 1.1046706032892324,
+                "separate_maximum_mrad": 1.0064801893815887,
+                "boundary_margin_um": 4.917594109699053e-14,
+                "boundary_position_m": 0.2,
+                "next_angle_mrad": 1.1046706032892326,
+                "next_margin_um": -5.034167527284694e-15
+              }
+            ]
+          }
         },
         "passage": {
           "corner": "outer_minimum__inner_minimum",
@@ -183,7 +650,60 @@
           "passes": false,
           "peak_position_from_left_m": 0.10955887166388215,
           "combined_displacement_um": 25.042492261538154,
-          "projected_radius_increment_um": 9.691050011342567e-06
+          "projected_radius_increment_um": 9.691050011342567e-06,
+          "angle_capacity": {
+            "corner": "outer_minimum__inner_minimum",
+            "maximum_mrad": null,
+            "separate_maximum_mrad": null,
+            "boundary_margin_um": -239.49310842638351,
+            "boundary_position_m": 0.10001139777037639,
+            "next_angle_mrad": null,
+            "next_margin_um": null,
+            "governing_corners": [
+              "outer_minimum__inner_minimum",
+              "outer_minimum__inner_maximum",
+              "outer_maximum__inner_minimum",
+              "outer_maximum__inner_maximum"
+            ],
+            "corner_limits": [
+              {
+                "corner": "outer_minimum__inner_minimum",
+                "maximum_mrad": null,
+                "separate_maximum_mrad": null,
+                "boundary_margin_um": -239.49310842638351,
+                "boundary_position_m": 0.10001139777037639,
+                "next_angle_mrad": null,
+                "next_margin_um": null
+              },
+              {
+                "corner": "outer_minimum__inner_maximum",
+                "maximum_mrad": null,
+                "separate_maximum_mrad": null,
+                "boundary_margin_um": -139.9389810826543,
+                "boundary_position_m": 0.1000111421225226,
+                "next_angle_mrad": null,
+                "next_margin_um": null
+              },
+              {
+                "corner": "outer_maximum__inner_minimum",
+                "maximum_mrad": null,
+                "separate_maximum_mrad": null,
+                "boundary_margin_um": -239.26838888046365,
+                "boundary_position_m": 0.10001153111500756,
+                "next_angle_mrad": null,
+                "next_margin_um": null
+              },
+              {
+                "corner": "outer_maximum__inner_maximum",
+                "maximum_mrad": null,
+                "separate_maximum_mrad": null,
+                "boundary_margin_um": -139.70389415253337,
+                "boundary_position_m": 0.10001127546681284,
+                "next_angle_mrad": null,
+                "next_margin_um": null
+              }
+            ]
+          }
         }
       },
       "limiting_interfaces": [
@@ -207,7 +727,58 @@
           "passes": true,
           "peak_position_from_left_m": 0.11874125159750774,
           "combined_displacement_um": 30.602621214430552,
-          "projected_radius_increment_um": 0.0
+          "projected_radius_increment_um": 0.0,
+          "angle_capacity": {
+            "corner": "outer_maximum__inner_minimum",
+            "maximum_mrad": 0.5946709825330264,
+            "separate_maximum_mrad": 0.4965136909649402,
+            "boundary_margin_um": 7.714315297668861e-15,
+            "boundary_position_m": 0.2,
+            "next_angle_mrad": 0.5946709825330265,
+            "next_margin_um": -1.939073901446875e-14,
+            "governing_corners": [
+              "outer_maximum__inner_minimum",
+              "outer_maximum__inner_maximum"
+            ],
+            "corner_limits": [
+              {
+                "corner": "outer_minimum__inner_minimum",
+                "maximum_mrad": 0.694670940889634,
+                "separate_maximum_mrad": 0.5977764178012165,
+                "boundary_margin_um": 9.466386008405436e-15,
+                "boundary_position_m": 0.2,
+                "next_angle_mrad": 0.6946709408896341,
+                "next_margin_um": -1.7638668303732175e-14
+              },
+              {
+                "corner": "outer_minimum__inner_maximum",
+                "maximum_mrad": 0.694670940889634,
+                "separate_maximum_mrad": 0.5953000154277007,
+                "boundary_margin_um": 9.466386008405436e-15,
+                "boundary_position_m": 0.2,
+                "next_angle_mrad": 0.6946709408896341,
+                "next_margin_um": -1.7638668303732175e-14
+              },
+              {
+                "corner": "outer_maximum__inner_minimum",
+                "maximum_mrad": 0.5946709825330264,
+                "separate_maximum_mrad": 0.49893072810740724,
+                "boundary_margin_um": 7.714315297668861e-15,
+                "boundary_position_m": 0.2,
+                "next_angle_mrad": 0.5946709825330265,
+                "next_margin_um": -1.939073901446875e-14
+              },
+              {
+                "corner": "outer_maximum__inner_maximum",
+                "maximum_mrad": 0.5946709825330264,
+                "separate_maximum_mrad": 0.4965136909649402,
+                "boundary_margin_um": 7.714315297668861e-15,
+                "boundary_position_m": 0.2,
+                "next_angle_mrad": 0.5946709825330265,
+                "next_margin_um": -1.939073901446875e-14
+              }
+            ]
+          }
         },
         "passage": {
           "corner": "outer_minimum__inner_minimum",
@@ -219,7 +790,57 @@
           "passes": true,
           "peak_position_from_left_m": 0.10958400526483493,
           "combined_displacement_um": 24.994730001403397,
-          "projected_radius_increment_um": 9.691050011342567e-06
+          "projected_radius_increment_um": 9.691050011342567e-06,
+          "angle_capacity": {
+            "corner": "outer_minimum__inner_minimum",
+            "maximum_mrad": 0.09694371233224751,
+            "separate_maximum_mrad": 0.0527764409073655,
+            "boundary_margin_um": 3.1631666144900372e-15,
+            "boundary_position_m": 0.11836769134877567,
+            "next_angle_mrad": 0.09694371233224752,
+            "next_margin_um": -2.2497195079074217e-16,
+            "governing_corners": [
+              "outer_minimum__inner_minimum"
+            ],
+            "corner_limits": [
+              {
+                "corner": "outer_minimum__inner_minimum",
+                "maximum_mrad": 0.09694371233224751,
+                "separate_maximum_mrad": 0.0527764409073655,
+                "boundary_margin_um": 3.1631666144900372e-15,
+                "boundary_position_m": 0.11836769134877567,
+                "next_angle_mrad": 0.09694371233224752,
+                "next_margin_um": -2.2497195079074217e-16
+              },
+              {
+                "corner": "outer_minimum__inner_maximum",
+                "maximum_mrad": 0.649663680645648,
+                "separate_maximum_mrad": 0.5502948064802574,
+                "boundary_margin_um": 1.969583350580617e-14,
+                "boundary_position_m": 0.2,
+                "next_angle_mrad": 0.6496636806456481,
+                "next_margin_um": -3.451514248020704e-14
+              },
+              {
+                "corner": "outer_maximum__inner_minimum",
+                "maximum_mrad": 0.09879322534311785,
+                "separate_maximum_mrad": 0.05393071928303235,
+                "boundary_margin_um": 1.195420986591783e-15,
+                "boundary_position_m": 0.11901077460117478,
+                "next_angle_mrad": 0.09879322534311787,
+                "next_margin_um": -2.1927175786889963e-15
+              },
+              {
+                "corner": "outer_maximum__inner_maximum",
+                "maximum_mrad": 0.649663680645648,
+                "separate_maximum_mrad": 0.5515084290628478,
+                "boundary_margin_um": 1.969583350580617e-14,
+                "boundary_position_m": 0.2,
+                "next_angle_mrad": 0.6496636806456481,
+                "next_margin_um": -3.451514248020704e-14
+              }
+            ]
+          }
         }
       },
       "limiting_interfaces": [
@@ -243,7 +864,58 @@
           "passes": false,
           "peak_position_from_left_m": 0.11875474763997712,
           "combined_displacement_um": 30.590577036065582,
-          "projected_radius_increment_um": 0.0
+          "projected_radius_increment_um": 0.0,
+          "angle_capacity": {
+            "corner": "outer_maximum__inner_minimum",
+            "maximum_mrad": null,
+            "separate_maximum_mrad": null,
+            "boundary_margin_um": -10.150414903443604,
+            "boundary_position_m": 0.1000116023753515,
+            "next_angle_mrad": null,
+            "next_margin_um": null,
+            "governing_corners": [
+              "outer_maximum__inner_minimum",
+              "outer_maximum__inner_maximum"
+            ],
+            "corner_limits": [
+              {
+                "corner": "outer_minimum__inner_minimum",
+                "maximum_mrad": 0.08889970288137888,
+                "separate_maximum_mrad": 0.048060663673529874,
+                "boundary_margin_um": 3.2181288883714743e-15,
+                "boundary_position_m": 0.11674455073468762,
+                "next_angle_mrad": 0.0888997028813789,
+                "next_margin_um": -1.700029006457271e-16
+              },
+              {
+                "corner": "outer_minimum__inner_maximum",
+                "maximum_mrad": 0.08435144661555163,
+                "separate_maximum_mrad": 0.04532201751900717,
+                "boundary_margin_um": 3.2181288883714743e-15,
+                "boundary_position_m": 0.1153325370156947,
+                "next_angle_mrad": 0.08435144661555165,
+                "next_margin_um": -1.700029006457271e-16
+              },
+              {
+                "corner": "outer_maximum__inner_minimum",
+                "maximum_mrad": null,
+                "separate_maximum_mrad": null,
+                "boundary_margin_um": -10.150414903443604,
+                "boundary_position_m": 0.1000116023753515,
+                "next_angle_mrad": null,
+                "next_margin_um": null
+              },
+              {
+                "corner": "outer_maximum__inner_maximum",
+                "maximum_mrad": null,
+                "separate_maximum_mrad": null,
+                "boundary_margin_um": -10.684583189837097,
+                "boundary_position_m": 0.10001128656222948,
+                "next_angle_mrad": null,
+                "next_margin_um": null
+              }
+            ]
+          }
         },
         "passage": {
           "corner": "outer_minimum__inner_minimum",
@@ -255,7 +927,58 @@
           "passes": true,
           "peak_position_from_left_m": 0.10961368491495317,
           "combined_displacement_um": 24.93865542142492,
-          "projected_radius_increment_um": 9.691050011342567e-06
+          "projected_radius_increment_um": 9.691050011342567e-06,
+          "angle_capacity": {
+            "corner": "outer_minimum__inner_minimum",
+            "maximum_mrad": 1.399636346211386,
+            "separate_maximum_mrad": 1.3030306376397163,
+            "boundary_margin_um": 9.069134332406747e-15,
+            "boundary_position_m": 0.2,
+            "next_angle_mrad": 1.3996363462113863,
+            "next_margin_um": -4.514270901534445e-14,
+            "governing_corners": [
+              "outer_minimum__inner_minimum",
+              "outer_maximum__inner_minimum"
+            ],
+            "corner_limits": [
+              {
+                "corner": "outer_minimum__inner_minimum",
+                "maximum_mrad": 1.399636346211386,
+                "separate_maximum_mrad": 1.3030306376397163,
+                "boundary_margin_um": 9.069134332406747e-15,
+                "boundary_position_m": 0.2,
+                "next_angle_mrad": 1.3996363462113863,
+                "next_margin_um": -4.514270901534445e-14
+              },
+              {
+                "corner": "outer_minimum__inner_maximum",
+                "maximum_mrad": 1.8996065209114048,
+                "separate_maximum_mrad": 1.8002641662100718,
+                "boundary_margin_um": 3.828708183828411e-14,
+                "boundary_position_m": 0.2,
+                "next_angle_mrad": 1.899606520911405,
+                "next_margin_um": -1.5926496232943066e-14
+              },
+              {
+                "corner": "outer_maximum__inner_minimum",
+                "maximum_mrad": 1.399636346211386,
+                "separate_maximum_mrad": 1.3042178439996561,
+                "boundary_margin_um": 9.069134332406747e-15,
+                "boundary_position_m": 0.2,
+                "next_angle_mrad": 1.3996363462113863,
+                "next_margin_um": -4.514270901534445e-14
+              },
+              {
+                "corner": "outer_maximum__inner_maximum",
+                "maximum_mrad": 1.8996065209114048,
+                "separate_maximum_mrad": 1.8015191506673078,
+                "boundary_margin_um": 3.828708183828411e-14,
+                "boundary_position_m": 0.2,
+                "next_angle_mrad": 1.899606520911405,
+                "next_margin_um": -1.5926496232943066e-14
+              }
+            ]
+          }
         }
       },
       "limiting_interfaces": [
@@ -279,7 +1002,60 @@
           "passes": false,
           "peak_position_from_left_m": 0.1187627716762632,
           "combined_displacement_um": 30.583424925739394,
-          "projected_radius_increment_um": 0.0
+          "projected_radius_increment_um": 0.0,
+          "angle_capacity": {
+            "corner": "outer_minimum__inner_minimum",
+            "maximum_mrad": null,
+            "separate_maximum_mrad": null,
+            "boundary_margin_um": -107.33336062553286,
+            "boundary_position_m": 0.1000114922423627,
+            "next_angle_mrad": null,
+            "next_margin_um": null,
+            "governing_corners": [
+              "outer_minimum__inner_minimum",
+              "outer_minimum__inner_maximum",
+              "outer_maximum__inner_minimum",
+              "outer_maximum__inner_maximum"
+            ],
+            "corner_limits": [
+              {
+                "corner": "outer_minimum__inner_minimum",
+                "maximum_mrad": null,
+                "separate_maximum_mrad": null,
+                "boundary_margin_um": -107.33336062553286,
+                "boundary_position_m": 0.1000114922423627,
+                "next_angle_mrad": null,
+                "next_margin_um": null
+              },
+              {
+                "corner": "outer_minimum__inner_maximum",
+                "maximum_mrad": null,
+                "separate_maximum_mrad": null,
+                "boundary_margin_um": -107.9372438126791,
+                "boundary_position_m": 0.10001114309635588,
+                "next_angle_mrad": null,
+                "next_margin_um": null
+              },
+              {
+                "corner": "outer_maximum__inner_minimum",
+                "maximum_mrad": null,
+                "separate_maximum_mrad": null,
+                "boundary_margin_um": -127.08864661977297,
+                "boundary_position_m": 0.1000116400379535,
+                "next_angle_mrad": null,
+                "next_margin_um": null
+              },
+              {
+                "corner": "outer_maximum__inner_maximum",
+                "maximum_mrad": null,
+                "separate_maximum_mrad": null,
+                "boundary_margin_um": -127.67705874658895,
+                "boundary_position_m": 0.1000112908914306,
+                "next_angle_mrad": null,
+                "next_margin_um": null
+              }
+            ]
+          }
         },
         "passage": {
           "corner": "outer_minimum__inner_minimum",
@@ -291,7 +1067,58 @@
           "passes": true,
           "peak_position_from_left_m": 0.1096423223679234,
           "combined_displacement_um": 24.88488236484453,
-          "projected_radius_increment_um": 9.691050011342567e-06
+          "projected_radius_increment_um": 9.691050011342567e-06,
+          "angle_capacity": {
+            "corner": "outer_minimum__inner_minimum",
+            "maximum_mrad": 2.649543755838577,
+            "separate_maximum_mrad": 2.5532151973339263,
+            "boundary_margin_um": 7.34794169954256e-14,
+            "boundary_position_m": 0.2,
+            "next_angle_mrad": 2.6495437558385775,
+            "next_margin_um": -3.49442697000768e-14,
+            "governing_corners": [
+              "outer_minimum__inner_minimum",
+              "outer_maximum__inner_minimum"
+            ],
+            "corner_limits": [
+              {
+                "corner": "outer_minimum__inner_minimum",
+                "maximum_mrad": 2.649543755838577,
+                "separate_maximum_mrad": 2.5532151973339263,
+                "boundary_margin_um": 7.34794169954256e-14,
+                "boundary_position_m": 0.2,
+                "next_angle_mrad": 2.6495437558385775,
+                "next_margin_um": -3.49442697000768e-14
+              },
+              {
+                "corner": "outer_minimum__inner_maximum",
+                "maximum_mrad": 3.149489530668134,
+                "separate_maximum_mrad": 3.050143838138794,
+                "boundary_margin_um": 5.2007009809784677e-14,
+                "boundary_position_m": 0.2,
+                "next_angle_mrad": 3.1494895306681343,
+                "next_margin_um": -5.6420146332669674e-14
+              },
+              {
+                "corner": "outer_maximum__inner_minimum",
+                "maximum_mrad": 2.649543755838577,
+                "separate_maximum_mrad": 2.554438651587778,
+                "boundary_margin_um": 7.34794169954256e-14,
+                "boundary_position_m": 0.2,
+                "next_angle_mrad": 2.6495437558385775,
+                "next_margin_um": -3.49442697000768e-14
+              },
+              {
+                "corner": "outer_maximum__inner_maximum",
+                "maximum_mrad": 3.149489530668134,
+                "separate_maximum_mrad": 3.0514446144515035,
+                "boundary_margin_um": 5.2007009809784677e-14,
+                "boundary_position_m": 0.2,
+                "next_angle_mrad": 3.1494895306681343,
+                "next_margin_um": -5.6420146332669674e-14
+              }
+            ]
+          }
         }
       },
       "limiting_interfaces": [
@@ -315,7 +1142,60 @@
           "passes": false,
           "peak_position_from_left_m": 0.1187736861732474,
           "combined_displacement_um": 30.57370686951561,
-          "projected_radius_increment_um": 0.0
+          "projected_radius_increment_um": 0.0,
+          "angle_capacity": {
+            "corner": "outer_minimum__inner_minimum",
+            "maximum_mrad": null,
+            "separate_maximum_mrad": null,
+            "boundary_margin_um": -231.77357768860756,
+            "boundary_position_m": 0.10001152800088,
+            "next_angle_mrad": null,
+            "next_margin_um": null,
+            "governing_corners": [
+              "outer_minimum__inner_minimum",
+              "outer_minimum__inner_maximum",
+              "outer_maximum__inner_minimum",
+              "outer_maximum__inner_maximum"
+            ],
+            "corner_limits": [
+              {
+                "corner": "outer_minimum__inner_minimum",
+                "maximum_mrad": null,
+                "separate_maximum_mrad": null,
+                "boundary_margin_um": -231.77357768860756,
+                "boundary_position_m": 0.10001152800088,
+                "next_angle_mrad": null,
+                "next_margin_um": null
+              },
+              {
+                "corner": "outer_minimum__inner_maximum",
+                "maximum_mrad": null,
+                "separate_maximum_mrad": null,
+                "boundary_margin_um": -232.4369611358542,
+                "boundary_position_m": 0.10001114325482754,
+                "next_angle_mrad": null,
+                "next_margin_um": null
+              },
+              {
+                "corner": "outer_maximum__inner_minimum",
+                "maximum_mrad": null,
+                "separate_maximum_mrad": null,
+                "boundary_margin_um": -251.52106535289448,
+                "boundary_position_m": 0.10001168152607652,
+                "next_angle_mrad": null,
+                "next_margin_um": null
+              },
+              {
+                "corner": "outer_maximum__inner_maximum",
+                "maximum_mrad": null,
+                "separate_maximum_mrad": null,
+                "boundary_margin_um": -252.16683425687697,
+                "boundary_position_m": 0.10001129677943331,
+                "next_angle_mrad": null,
+                "next_margin_um": null
+              }
+            ]
+          }
         },
         "passage": {
           "corner": "outer_minimum__inner_minimum",
@@ -327,7 +1207,58 @@
           "passes": true,
           "peak_position_from_left_m": 0.10967392932195831,
           "combined_displacement_um": 24.825908972651277,
-          "projected_radius_increment_um": 9.691050011342567e-06
+          "projected_radius_increment_um": 9.691050011342567e-06,
+          "angle_capacity": {
+            "corner": "outer_minimum__inner_minimum",
+            "maximum_mrad": 3.899388996845555,
+            "separate_maximum_mrad": 3.803364239410501,
+            "boundary_margin_um": 5.177802631095574e-14,
+            "boundary_position_m": 0.2,
+            "next_angle_mrad": 3.8993889968455555,
+            "next_margin_um": -5.665606872540252e-14,
+            "governing_corners": [
+              "outer_minimum__inner_minimum",
+              "outer_maximum__inner_minimum"
+            ],
+            "corner_limits": [
+              {
+                "corner": "outer_minimum__inner_minimum",
+                "maximum_mrad": 3.899388996845555,
+                "separate_maximum_mrad": 3.803364239410501,
+                "boundary_margin_um": 5.177802631095574e-14,
+                "boundary_position_m": 0.2,
+                "next_angle_mrad": 3.8993889968455555,
+                "next_margin_um": -5.665606872540252e-14
+              },
+              {
+                "corner": "outer_minimum__inner_maximum",
+                "maximum_mrad": 4.399308813346085,
+                "separate_maximum_mrad": 4.299969741882421,
+                "boundary_margin_um": 8.781170235394598e-14,
+                "boundary_position_m": 0.2,
+                "next_angle_mrad": 4.399308813346086,
+                "next_margin_um": -1.2905648771877054e-13
+              },
+              {
+                "corner": "outer_maximum__inner_minimum",
+                "maximum_mrad": 3.899388996845555,
+                "separate_maximum_mrad": 3.804626617148075,
+                "boundary_margin_um": 5.177802631095574e-14,
+                "boundary_position_m": 0.2,
+                "next_angle_mrad": 3.8993889968455555,
+                "next_margin_um": -5.665606872540252e-14
+              },
+              {
+                "corner": "outer_maximum__inner_maximum",
+                "maximum_mrad": 4.399308813346085,
+                "separate_maximum_mrad": 4.301320150934125,
+                "boundary_margin_um": 8.781170235394598e-14,
+                "boundary_position_m": 0.2,
+                "next_angle_mrad": 4.399308813346086,
+                "next_margin_um": -1.2905648771877054e-13
+              }
+            ]
+          }
         }
       },
       "limiting_interfaces": [
@@ -352,7 +1283,58 @@
         "passes": true,
         "peak_position_from_left_m": 0.11874125159750774,
         "combined_displacement_um": 30.602621214430552,
-        "projected_radius_increment_um": 0.0
+        "projected_radius_increment_um": 0.0,
+        "angle_capacity": {
+          "corner": "outer_maximum__inner_minimum",
+          "maximum_mrad": 0.5946709825330264,
+          "separate_maximum_mrad": 0.4965136909649402,
+          "boundary_margin_um": 7.714315297668861e-15,
+          "boundary_position_m": 0.2,
+          "next_angle_mrad": 0.5946709825330265,
+          "next_margin_um": -1.939073901446875e-14,
+          "governing_corners": [
+            "outer_maximum__inner_minimum",
+            "outer_maximum__inner_maximum"
+          ],
+          "corner_limits": [
+            {
+              "corner": "outer_minimum__inner_minimum",
+              "maximum_mrad": 0.694670940889634,
+              "separate_maximum_mrad": 0.5977764178012165,
+              "boundary_margin_um": 9.466386008405436e-15,
+              "boundary_position_m": 0.2,
+              "next_angle_mrad": 0.6946709408896341,
+              "next_margin_um": -1.7638668303732175e-14
+            },
+            {
+              "corner": "outer_minimum__inner_maximum",
+              "maximum_mrad": 0.694670940889634,
+              "separate_maximum_mrad": 0.5953000154277007,
+              "boundary_margin_um": 9.466386008405436e-15,
+              "boundary_position_m": 0.2,
+              "next_angle_mrad": 0.6946709408896341,
+              "next_margin_um": -1.7638668303732175e-14
+            },
+            {
+              "corner": "outer_maximum__inner_minimum",
+              "maximum_mrad": 0.5946709825330264,
+              "separate_maximum_mrad": 0.49893072810740724,
+              "boundary_margin_um": 7.714315297668861e-15,
+              "boundary_position_m": 0.2,
+              "next_angle_mrad": 0.5946709825330265,
+              "next_margin_um": -1.939073901446875e-14
+            },
+            {
+              "corner": "outer_maximum__inner_maximum",
+              "maximum_mrad": 0.5946709825330264,
+              "separate_maximum_mrad": 0.4965136909649402,
+              "boundary_margin_um": 7.714315297668861e-15,
+              "boundary_position_m": 0.2,
+              "next_angle_mrad": 0.5946709825330265,
+              "next_margin_um": -1.939073901446875e-14
+            }
+          ]
+        }
       },
       "passage": {
         "corner": "outer_minimum__inner_minimum",
@@ -364,7 +1346,57 @@
         "passes": true,
         "peak_position_from_left_m": 0.10958400526483493,
         "combined_displacement_um": 24.994730001403397,
-        "projected_radius_increment_um": 9.691050011342567e-06
+        "projected_radius_increment_um": 9.691050011342567e-06,
+        "angle_capacity": {
+          "corner": "outer_minimum__inner_minimum",
+          "maximum_mrad": 0.09694371233224751,
+          "separate_maximum_mrad": 0.0527764409073655,
+          "boundary_margin_um": 3.1631666144900372e-15,
+          "boundary_position_m": 0.11836769134877567,
+          "next_angle_mrad": 0.09694371233224752,
+          "next_margin_um": -2.2497195079074217e-16,
+          "governing_corners": [
+            "outer_minimum__inner_minimum"
+          ],
+          "corner_limits": [
+            {
+              "corner": "outer_minimum__inner_minimum",
+              "maximum_mrad": 0.09694371233224751,
+              "separate_maximum_mrad": 0.0527764409073655,
+              "boundary_margin_um": 3.1631666144900372e-15,
+              "boundary_position_m": 0.11836769134877567,
+              "next_angle_mrad": 0.09694371233224752,
+              "next_margin_um": -2.2497195079074217e-16
+            },
+            {
+              "corner": "outer_minimum__inner_maximum",
+              "maximum_mrad": 0.649663680645648,
+              "separate_maximum_mrad": 0.5502948064802574,
+              "boundary_margin_um": 1.969583350580617e-14,
+              "boundary_position_m": 0.2,
+              "next_angle_mrad": 0.6496636806456481,
+              "next_margin_um": -3.451514248020704e-14
+            },
+            {
+              "corner": "outer_maximum__inner_minimum",
+              "maximum_mrad": 0.09879322534311785,
+              "separate_maximum_mrad": 0.05393071928303235,
+              "boundary_margin_um": 1.195420986591783e-15,
+              "boundary_position_m": 0.11901077460117478,
+              "next_angle_mrad": 0.09879322534311787,
+              "next_margin_um": -2.1927175786889963e-15
+            },
+            {
+              "corner": "outer_maximum__inner_maximum",
+              "maximum_mrad": 0.649663680645648,
+              "separate_maximum_mrad": 0.5515084290628478,
+              "boundary_margin_um": 1.969583350580617e-14,
+              "boundary_position_m": 0.2,
+              "next_angle_mrad": 0.6496636806456481,
+              "next_margin_um": -3.451514248020704e-14
+            }
+          ]
+        }
       }
     },
     "limiting_interfaces": [

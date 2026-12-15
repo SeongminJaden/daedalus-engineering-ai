@@ -3118,3 +3118,26 @@ def test_transfer_span_fit_independent_shape_and_recovered_selection():
         assert max(displacement(i/2000) for i in range(2001)) <= peak+1e-12
         assert displacement(w["peak_position_from_left_m"]/.2) == pytest.approx(peak,abs=1e-10)
     assert pick["interfaces"]["passage"]["remaining_radial_margin_um"] == pytest.approx(5.00526031)
+
+
+def test_span_fit_inverse_angles_replay_selected_stock_at_boundary(monkeypatch):
+    import json
+    import math
+    from pathlib import Path
+    from scripts import check_transfer_holding as script
+
+    data = Path(__file__).resolve().parents[1]/"docs/physical_ai"
+    archive = json.loads((data/"offset-grip-transfer-span-fit.json").read_text())
+    pick = archive["selected"]
+    reference = script.envelope_fit_study(data)
+    reference["qualified_stock"] = [r for r in reference["qualified_stock"] if r["bore_um"]==pick["bore_um"]]
+    monkeypatch.setattr(script,"envelope_fit_study",lambda *args,**kwargs:reference)
+    for side in ("housing","passage"):
+        cap = pick["interfaces"][side]["angle_capacity"]
+        assert len(cap["corner_limits"])==4 and cap["maximum_mrad"]>cap["separate_maximum_mrad"]
+        assert cap["boundary_margin_um"]>=0>cap["next_margin_um"]
+        for angle,verdict in ((cap["maximum_mrad"],True),(math.nextafter(cap["maximum_mrad"],math.inf),False)):
+            angles = dict(archive["angles_mrad"])
+            angles[side] = angle
+            out = script.offset_fit_study(data,span_angles=angles)
+            assert out["candidates"][0]["interfaces"][side]["passes"] is verdict

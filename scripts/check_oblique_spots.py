@@ -69,13 +69,11 @@ def centered_square(mask,grid):
     return dict(center_um=best,radius_um=5*(int(distance.max())-1))
 
 
-def registration_case(mesh,pattern,stops,routes,standoff,step,source,*,part=None):
+def registration_counts(mesh,pattern,stops,standoff,step,source,part,poses):
     tray,j = map(int,(part or "bushing-1-8").split("-")[1:])
     x = (60+270*tray+(j%3-1)*70)*1000
     z = (-620-(j//3-1)*70)*1000
-    poses = [0,-2]
     counts = {}
-    minimum = {}
     for angle,offset in stops:
         theta = np.deg2rad(angle)
         c,s = np.cos(theta),np.sin(theta)
@@ -84,15 +82,20 @@ def registration_case(mesh,pattern,stops,routes,standoff,step,source,*,part=None
         visible = field_widths(local,(angle+45)%90,5,200)<=4500
         tri = mesh.triangles*1e6-[x+pivot[0],787000+standoff,z+pivot[1]]
         values = []
-        for deg in poses:
-            rot = Rotation.from_euler("x",deg,degrees=True).as_matrix()
+        for axis,deg in poses:
+            rot = Rotation.from_euler(axis,deg,degrees=True).as_matrix()
             _,h,_ = measure(tri,local,rot,step,registration=True)
             absolute = abs(h+standoff)
             if source and (absolute[visible]>175).any():
                 raise ValueError("Source height outside gate")
             values.append(((absolute>225)&visible).sum(axis=1))
         counts[angle,offset] = values
-        minimum[angle,offset] = np.minimum(*values)
+    return counts
+
+
+def registration_case(mesh,pattern,stops,routes,standoff,step,source,*,part=None):
+    counts = registration_counts(mesh,pattern,stops,standoff,step,source,part,[("x",0),("x",-2)])
+    minimum = {k:np.minimum(*v) for k,v in counts.items()}
     shifts = np.arange(-50,51,5)
     grid = np.array([(x,z) for x in shifts for z in shifts])
     cases = []
@@ -134,7 +137,36 @@ def transfer_summary(masks,targets,grid,center,radius):
                 missed_targets=sorted(targets-set(protected)))
 
 
-def study(root,data,step=5,parts=False,registration=False,transfer=False):
+def stop_minima(counts,window,pose_count):
+    # All sites at a stop share one shift and one pose. Only then minimize.
+    return {key:int(np.min(np.asarray(values[:pose_count])[:,window])) for key,values in counts.items()}
+
+
+def independent_study(meshes,pattern,stops,routes,standoff,step,source,grid,square,targets):
+    poses = [("x",0),("x",-2),("x",2),("z",-2),("z",2)]
+    windows = [(2,10),(5,0),(5,5),(5,10)]
+    samples = {case:{} for case in windows}
+    for tray in range(4):
+        for j in range(9):
+            name = f"bushing-{tray}-{j}"
+            counts = registration_counts(meshes[name],pattern,stops,standoff,step,source,name,poses)
+            for n,r in windows:
+                window = (np.abs(grid-square["center_um"])<=r).all(axis=1)
+                minima = stop_minima(counts,window,n)
+                samples[n,r].update({(name,a,d):v for (a,d),v in minima.items()})
+    cases = []
+    for (n,r),counts in samples.items():
+        plans = confirm(routes,counts,targets)
+        for plan in plans:
+            totals = plan.pop("directional_totals")
+            plan["calibration_counts"] = totals["bushing-1-8"]
+            plan["missed_counts"] = {k:totals[k] for k in plan["missing_targets"]}
+        cases.append(dict(poses=poses[:n],radius_um=r,plans=plans))
+    return cases
+
+
+def study(root,data,step=5,parts=False,registration=False,transfer=False,independent=False):
+    transfer = transfer or independent
     raw = (data/"workcell-web-400-roll-travel.json").read_bytes()
     tilt = json.loads((data/"workcell-web-400-tilt.json").read_bytes())
     control = json.loads((data/"workcell-web-400-diagonal.json").read_bytes())
@@ -159,6 +191,10 @@ def study(root,data,step=5,parts=False,registration=False,transfer=False):
         if hashlib.sha256(path.read_bytes()).hexdigest()!=digest:
             raise ValueError("Changed mesh")
         meshes = {m.metadata["name"]:m for m in trimesh.load_scene(path,process=False).dump()}
+        if independent:
+            results[filename] = independent_study(meshes,pattern,stops,routes,standoff,step,
+                                                 filename=="workcell.glb",grid,square,targets)
+            continue
         if transfer:
             masks = [{} for r in routes]
             for tray in range(4):
@@ -252,6 +288,7 @@ if __name__=="__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--step",type=float,choices=(2.5,5),default=5)
     mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--independent",action="store_true",help="Allow a different registration and tilt at each stop")
     mode.add_argument("--transfer",action="store_true",help="Replay the frozen registration square across all trays")
     mode.add_argument("--registration",action="store_true",help="Replay bushing 1-8 across a shared registration grid")
     mode.add_argument("--parts",action="store_true",help="Compare part verdicts with one persistent fault and two missing returns")

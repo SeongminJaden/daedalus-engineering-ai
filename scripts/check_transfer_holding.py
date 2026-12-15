@@ -605,6 +605,27 @@ def envelope_fit_study(data, housing_id_um=19600, insert_od_um=13800,
     return dict(envelope=spec,qualified_stock=rows,selected=min(passing,key=lambda r:r["nominal_mass_kg"]) if passing else None)
 
 
+def _maximum_span_angle(replay):
+    """Locate the last passing binary64 milliradian input in the modeled tilt domain."""
+    import math
+    import struct
+    upper = math.nextafter(math.pi*500,0.)
+    if replay(0.)<0:
+        return None
+    if replay(upper)>=0:
+        return upper
+    low = 0
+    high = int.from_bytes(struct.pack(">d",upper),"big")
+    while high-low>1:
+        middle = (low+high)//2
+        angle = struct.unpack(">d",middle.to_bytes(8,"big"))[0]
+        if replay(angle)>=0:
+            low = middle
+        else:
+            high = middle
+    return struct.unpack(">d",low.to_bytes(8,"big"))[0]
+
+
 def offset_fit_study(data, housing_offset_um=40, passage_offset_um=20, *, span_angles=None, **envelope):
     """Apply stationary-interface offset budgets and same-stock full-span shaft motion."""
     from fractions import Fraction
@@ -632,6 +653,7 @@ def offset_fit_study(data, housing_offset_um=40, passage_offset_um=20, *, span_a
         corners = _shaft_mass_properties(model)["diameter_tolerance"]["corners"]
         witnesses = {}
         separate_margins = []
+        limits = {"housing":[],"passage":[]}
         for name,corner in corners.items():
             section = corner["inputs"]
             actual_od = round(section["outer_diameter_m"]*1e6)
@@ -644,21 +666,34 @@ def offset_fit_study(data, housing_offset_um=40, passage_offset_um=20, *, span_a
                 margin = raw-offsets[interface]-displacement
                 evidence = {}
                 if span_angles:
-                    theta = span_angles[interface]/1000
                     span = Fraction(stock["length_m"])
                     supports = bending["supports"]
                     left = Fraction(105)/(2*Fraction(supports["left_stiffness_n_m"]))
                     right = Fraction(105)/(2*Fraction(supports["right_stiffness_n_m"])*(1-Fraction(supports["right_stiffness_shortfall_fraction"])))
                     beam = Fraction(math.nextafter(corner["static_bending"]["signed_beam_deflection_m"],math.inf))
-                    drift = span*Fraction(math.nextafter(math.tan(theta),math.inf) if theta else 0)
-                    radius_loss = (spec["insert_od_um"]*math.sin(theta/2)**2/math.cos(theta) if interface=="passage" else 0)
-                    projection = Fraction(math.nextafter(radius_loss,math.inf) if radius_loss else 0)
-                    separate_margins.append(margin-drift*1_000_000-projection)
-                    peak_at = _span_displacement(left,right+drift,beam,span,(raw-offsets[interface]-projection)/1_000_000)
-                    joint_loss = Fraction(peak_at["absolute_upper_bound_m"])*1_000_000
-                    evidence = dict(peak_position_from_left_m=peak_at["position_from_left_m"],combined_displacement_um=float(joint_loss),
-                                    projected_radius_increment_um=float(projection))
-                    margin = raw-offsets[interface]-joint_loss-projection
+                    def replay(angle):
+                        theta = angle/1000
+                        drift = span*Fraction(math.nextafter(math.tan(theta),math.inf) if theta else 0)
+                        radius_loss = (spec["insert_od_um"]*math.sin(theta/2)**2/math.cos(theta) if interface=="passage" else 0)
+                        projection = Fraction(math.nextafter(radius_loss,math.inf) if radius_loss else 0)
+                        allowed = raw-offsets[interface]-projection
+                        peak_at = _span_displacement(left,right+drift,beam,span,allowed/1_000_000)
+                        joint_loss = Fraction(peak_at["absolute_upper_bound_m"])*1_000_000
+                        return (allowed-joint_loss,allowed-displacement-drift*1_000_000,
+                                dict(peak_position_from_left_m=peak_at["position_from_left_m"],
+                                     combined_displacement_um=float(joint_loss),projected_radius_increment_um=float(projection)))
+                    margin,separate,evidence = replay(span_angles[interface])
+                    separate_margins.append(separate)
+                    maximum = _maximum_span_angle(lambda a:replay(a)[0])
+                    previous = _maximum_span_angle(lambda a:replay(a)[1])
+                    boundary = maximum if maximum is not None else 0.
+                    at,_,where = replay(boundary)
+                    following = math.nextafter(boundary,math.inf)
+                    next_margin = replay(following)[0] if maximum is not None and following<math.pi*500 else None
+                    limits[interface].append(dict(corner=name,maximum_mrad=maximum,separate_maximum_mrad=previous,
+                        boundary_margin_um=float(at),boundary_position_m=where["peak_position_from_left_m"],
+                        next_angle_mrad=following if next_margin is not None else None,
+                        next_margin_um=float(next_margin) if next_margin is not None else None))
                 if interface not in witnesses or margin<witnesses[interface][0]:
                     witnesses[interface] = (margin,dict(corner=name,actual_od_um=actual_od,actual_bore_um=actual_bore,
                         displacement_bound_um=float(displacement),permitted_center_offset_um=float(margin+offsets[interface]),
@@ -669,6 +704,12 @@ def offset_fit_study(data, housing_offset_um=40, passage_offset_um=20, *, span_a
                          limiting_interfaces=[k for k,v in witnesses.items() if v[0]==controlling],fits=controlling>=0))
         if span_angles:
             rows[-1]["separate_extrema_margin_um"] = float(min(separate_margins))
+            for side,cases in limits.items():
+                governing = min(cases,key=lambda c:-1 if c["maximum_mrad"] is None else c["maximum_mrad"])
+                separate = [c["separate_maximum_mrad"] for c in cases]
+                rows[-1]["interfaces"][side]["angle_capacity"] = dict(governing,
+                    governing_corners=[c["corner"] for c in cases if c["maximum_mrad"]==governing["maximum_mrad"]],
+                    separate_maximum_mrad=None if None in separate else min(separate),corner_limits=cases)
     passing = [r for r in rows if r["fits"]]
     return dict(envelope=spec,center_offsets_um=offsets,transverse_load_n=105,
                 concentric_selected_bore_um=reference["selected"]["bore_um"] if reference["selected"] else None,
