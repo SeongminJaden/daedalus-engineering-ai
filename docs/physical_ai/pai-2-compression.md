@@ -4883,6 +4883,34 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Yaw tracking and launch lead
+
+At ±4.5° tracking error, the entire fourth leg retains the 100 µm
+reserve at the two [previous witness leads](#bounding-the-first-reserve-loss).
+The leads were 253.964 ms at 90°/s and 241.337 ms at 135°/s.
+We kept ±200 µm lateral drift per axis, 930 µm standoff, 50 µm
+downward error and up to 2° tilt. Each row bounds the first possible
+loss by refining the unresolved cells of the wider ±5° envelope.
+
+| Roll limit (°/s) | Yaw budget (°) | First unresolved lead (ms) | Known failing lead (ms) |
+| ---: | ---: | ---: | ---: |
+| 90 | 4.9 | 251.324 | 255.107 |
+| 90 | 4.5 | 255.835 | 259.736 |
+| 90 | 0 | 314.978 | 319.927 |
+| 135 | 4.9 | 238.697 | 242.480 |
+| 135 | 4.5 | 243.208 | 247.108 |
+| 135 | 0 | 302.351 | 307.299 |
+
+The ±4.9° bounds straddle the previous leads. They leave the decision
+open there. To construct each failing case, advance the roll clock until
+the commanded angle plus tracking error reaches 73.074° at the archived
+center. Even exact yaw tracking recreates the same 99.780 µm gap with
+enough roll lead. Retain simultaneous starts in the motion model.
+
+Run `python -m scripts.check_launch_tracking` for [all seven tracking
+budgets at both rates](workcell-web-400-launch-tracking.json). The
+model holds the trajectory fixed and excludes dynamic deflection.
+
 ### Isolating the launch errors
 
 At the [early launch pose](#bounding-the-first-reserve-loss), hold

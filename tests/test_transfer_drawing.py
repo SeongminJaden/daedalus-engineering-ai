@@ -1078,3 +1078,21 @@ def test_single_tolerance_recovery_retains_exact_decimal_ties_and_fixed_grade():
     assert [v["tightening_mm"] for v in failed["nearest_single_changes"]]==[.1,.1]
     drawing._grade_alternatives(rows,verify,.06)
     assert failed["recovery_status"]=="grade_below_requested_datum_reserve" and not failed["nearest_single_changes"]
+
+
+def test_joint_tolerance_recovery_prefers_minimum_sum_and_replays_ties():
+    def item(shop,channel,cap):
+        return dict(shop_tolerance_mm=shop,common_channel_tolerance_mm=channel,
+                    grid_origin_sizing=dict(feasible=True,maximum_total_datum_tolerance_mm=cap))
+    rows = [item(1.5,.5,.03),item(1.4,.5,.04),item(1.5,.4,.04),item(1.4,.3,.05),item(1.3,.4,.06),item(1.2,.3,.07)]
+    fail = rows[0]["first_rejected_datum_grade"] = dict(datum_grade_mm=.05)
+    checked = []
+    def verify(s,c,g):
+        checked.append((s,c,g))
+        return dict(feasible=True)
+    drawing._grade_alternatives(rows,verify,.05)
+    assert not fail["nearest_single_changes"] and fail["joint_recovery_status"]=="feasible"
+    assert set(checked)=={(1.4,.3,.05),(1.3,.4,.05)}
+    assert [p["total_tightening_mm"] for p in fail["nearest_joint_changes"]]==[.3,.3]
+    drawing._grade_alternatives(rows[:3],verify,.05)
+    assert not fail["nearest_joint_changes"] and fail["joint_recovery_status"]=="no_joint_offered_change"

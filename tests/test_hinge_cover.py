@@ -2871,3 +2871,34 @@ def test_launch_factor_replay_requires_all_three_errors_at_the_witness():
         crossing = report["crossings"][axis]
         assert crossing["pass_gap_um"]>=100>crossing["fail_gap_um"]
         assert crossing["pass_magnitude"]<value<crossing["fail_magnitude"]
+
+
+def test_tighter_yaw_tracking_delays_but_does_not_remove_launch_loss():
+    import hashlib
+    import json
+    from scripts.check_field_travel import center
+    from scripts.check_return_contact import position,reach_time
+    from scripts.check_roll_launch import refine_lead
+
+    data = REFERENCE.parent
+    report = json.loads((data/"workcell-web-400-launch-tracking.json").read_text())
+    refs = {}
+    for key,digest in report["inputs"].items():
+        raw = (data/f"workcell-web-400-{key}.json").read_bytes()
+        assert hashlib.sha256(raw).hexdigest()==digest
+        refs[key] = json.loads(raw)
+    distance = np.linalg.norm(np.subtract(center(270,250),center(303.75,1000)))
+    for case,old in zip(report["cases"],refs["launch-witness"]["cases"],strict=True):
+        t = reach_time(old["fraction"]*distance,distance,50,500)
+        rows = case["rows"]
+        assert [r["yaw_budget_deg"] for r in rows]==[0,1,2,3,4,4.5,4.9]
+        assert all(r["first_unresolved_ms"]>s["first_unresolved_ms"] for r,s in zip(rows,rows[1:]))
+        for row in rows:
+            yaw = 45+position(t+row["witness_ms"]/1000,33.75,case["speed_deg_s"],360)
+            assert np.isclose(yaw+row["yaw_budget_deg"],old["yaw_deg"])
+            assert row["first_unresolved_ms"]<row["witness_ms"]
+            assert row["original_lead_protected"]==(row["first_unresolved_ms"]>case["original_lead_ms"])
+        assert rows[0]["original_lead_protected"] and not rows[-1]["original_lead_protected"]
+    import pytest
+    with pytest.raises(ValueError):
+        refine_lead(None,None,None,None,None,[],32,yaw_error=5.1)

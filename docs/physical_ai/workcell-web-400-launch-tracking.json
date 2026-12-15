@@ -1,0 +1,163 @@
+{
+  "inputs": {
+    "launch-witness": "47874771fbad1192ab1c12b05eeb5696af9142b2c4d3957a87335c5a21bd35b4",
+    "roll-launch": "48295fcfbe842fde8f503892bde6c33bd2e9cd30b57ac73ba7a24e9805aa930d",
+    "diagonal": "7d8cd463731f2d7ccfc451f9afe947e39ad2958d6ede85adaabe66fa87300bbb"
+  },
+  "drift_um": 200,
+  "divisions": 512,
+  "cases": [
+    {
+      "speed_deg_s": 90,
+      "original_lead_ms": 253.9642108365494,
+      "rows": [
+        {
+          "yaw_budget_deg": 0,
+          "first_unresolved_ms": 314.97834058382927,
+          "cell": [
+            197,
+            421
+          ],
+          "witness_ms": 319.9266622464244,
+          "original_lead_protected": true
+        },
+        {
+          "yaw_budget_deg": 1,
+          "first_unresolved_ms": 300.5064848436642,
+          "cell": [
+            197,
+            406
+          ],
+          "witness_ms": 304.91817926259665,
+          "original_lead_protected": true
+        },
+        {
+          "yaw_budget_deg": 2,
+          "first_unresolved_ms": 286.635951976705,
+          "cell": [
+            198,
+            391
+          ],
+          "witness_ms": 290.9976235815399,
+          "original_lead_protected": true
+        },
+        {
+          "yaw_budget_deg": 3,
+          "first_unresolved_ms": 273.96933835517035,
+          "cell": [
+            198,
+            376
+          ],
+          "witness_ms": 277.9579529369857,
+          "original_lead_protected": true
+        },
+        {
+          "yaw_budget_deg": 4,
+          "first_unresolved_ms": 261.9840245081905,
+          "cell": [
+            198,
+            361
+          ],
+          "witness_ms": 265.65049344093114,
+          "original_lead_protected": true
+        },
+        {
+          "yaw_budget_deg": 4.5,
+          "first_unresolved_ms": 255.83514531775154,
+          "cell": [
+            198,
+            353
+          ],
+          "witness_ms": 259.7355436029604,
+          "original_lead_protected": true
+        },
+        {
+          "yaw_budget_deg": 4.9,
+          "first_unresolved_ms": 251.3244029572551,
+          "cell": [
+            198,
+            347
+          ],
+          "witness_ms": 255.1074841020159,
+          "original_lead_protected": false
+        }
+      ]
+    },
+    {
+      "speed_deg_s": 135,
+      "original_lead_ms": 241.33664653234385,
+      "rows": [
+        {
+          "yaw_budget_deg": 0,
+          "first_unresolved_ms": 302.35077627962374,
+          "cell": [
+            197,
+            421
+          ],
+          "witness_ms": 307.2990979422189,
+          "original_lead_protected": true
+        },
+        {
+          "yaw_budget_deg": 1,
+          "first_unresolved_ms": 287.8789205394587,
+          "cell": [
+            197,
+            406
+          ],
+          "witness_ms": 292.29061495839113,
+          "original_lead_protected": true
+        },
+        {
+          "yaw_budget_deg": 2,
+          "first_unresolved_ms": 274.00838767249945,
+          "cell": [
+            198,
+            391
+          ],
+          "witness_ms": 278.3700592773344,
+          "original_lead_protected": true
+        },
+        {
+          "yaw_budget_deg": 3,
+          "first_unresolved_ms": 261.34177405096483,
+          "cell": [
+            198,
+            376
+          ],
+          "witness_ms": 265.3303886327801,
+          "original_lead_protected": true
+        },
+        {
+          "yaw_budget_deg": 4,
+          "first_unresolved_ms": 249.35646020398497,
+          "cell": [
+            198,
+            361
+          ],
+          "witness_ms": 253.02292913672565,
+          "original_lead_protected": true
+        },
+        {
+          "yaw_budget_deg": 4.5,
+          "first_unresolved_ms": 243.20758101354602,
+          "cell": [
+            198,
+            353
+          ],
+          "witness_ms": 247.1079792987548,
+          "original_lead_protected": true
+        },
+        {
+          "yaw_budget_deg": 4.9,
+          "first_unresolved_ms": 238.6968386530496,
+          "cell": [
+            198,
+            347
+          ],
+          "witness_ms": 242.4799197978104,
+          "original_lead_protected": false
+        }
+      ]
+    }
+  ]
+}

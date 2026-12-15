@@ -14677,3 +14677,17 @@ Next, test whether reducing the yaw budget protects the entire leg
 under the same lateral drift. WEB guide reviewed. Sign-in prevents
 refreshing the last observed 13 pending reports and 43 credits.
 No upload, report or credit use.
+
+### Joint tolerance recovery and yaw budget
+
+2026-12-16 KST. When one offered adjustment fails, the static
+comparison now checks pairs. Tightening ±1.50/±0.40 mm to
+±1.25/±0.25 mm restores the ±0.05 mm datum grade with a 3.150 mm gap.
+
+The [job 400 launch sweep](pai-2-compression.md#yaw-tracking-and-launch-lead)
+bounds the entire reversed leg at the earlier failing leads for
+±4.5° tracking. Even zero tracking error permits a later shortfall
+as roll lead grows. Next, determine whether the ±4.9° case at the
+previous leads can be resolved by tighter corner bounds. WEB guide
+checked. Sign-in prevents refreshing the last observed 13 pending
+reports and 43 credits. No upload, report or credit use.

@@ -19,8 +19,10 @@ def time_span(i,divisions,distance,speed,acceleration):
     return (-np.inf if i==0 else edge(i),np.inf if i+1==divisions else edge(i+1))
 
 
-def refine_lead(near,a,b,linear,angular,unresolved,divisions,*,split_yaw=False):
+def refine_lead(near,a,b,linear,angular,unresolved,divisions,*,split_yaw=False,yaw_error=5):
     """Split the earliest unresolved cells until the first one reaches 512 divisions."""
+    if not 0<=yaw_error<=5:
+        raise ValueError("Refinement must stay within the archived five-degree envelope")
     def unresolved_yaw(p,q,low,high):
         if slab_margin(near,p,q,low,high,200,corner=13)>=0:
             return False
@@ -44,8 +46,8 @@ def refine_lead(near,a,b,linear,angular,unresolved,divisions,*,split_yaw=False):
             p,q = [np.array([u,880,v]) for u,v in (a+(b-a)*x/n,a+(b-a)*(x+1)/n)]
             for y in (2*j,2*j+1):
                 low,high = 45+33.75*y/n,45+33.75*(y+1)/n
-                if slab_margin(near,p,q,low,high,200,yaw_error=5)<0:
-                    if split_yaw and not unresolved_yaw(p,q,low-5,high+5):
+                if slab_margin(near,p,q,low,high,200,yaw_error=yaw_error)<0:
+                    if split_yaw and not unresolved_yaw(p,q,low-yaw_error,high+yaw_error):
                         continue
                     push(x,y,n)
     raise ValueError("Corner witness unexpectedly excluded")

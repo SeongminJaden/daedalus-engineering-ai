@@ -753,6 +753,29 @@ def _grade_alternatives(rows,verify,reserve):
             rejected["recovery_status"] = "grade_below_requested_datum_reserve"
         else:
             rejected["recovery_status"] = "feasible" if alternatives else "no_single_offered_change"
+        if rejected["recovery_status"]=="no_single_offered_change":
+            best_cost = None
+            pairs = []
+            for alt in rows:
+                s,c = alt["shop_tolerance_mm"],alt["common_channel_tolerance_mm"]
+                cap = alt["grid_origin_sizing"]
+                if s>=shop or c>=channel or not cap["feasible"] or cap["maximum_total_datum_tolerance_mm"]<grade:
+                    continue
+                ds,dc = decimal(shop)-decimal(s),decimal(channel)-decimal(c)
+                cost = ds+dc
+                if best_cost is None or cost<best_cost:
+                    best_cost,pairs = cost,[]
+                if cost==best_cost:
+                    pairs.append((s,c,ds,dc))
+            joint = []
+            for s,c,ds,dc in pairs:
+                evidence = verify(s,c,grade)
+                if not evidence["feasible"]:
+                    raise ArithmeticError("Joint tolerance change failed forward verification")
+                joint.append(dict(shop_tolerance_mm=s,common_channel_tolerance_mm=c,shop_tightening_mm=float(ds),
+                                  channel_tightening_mm=float(dc),total_tightening_mm=float(ds+dc),verified_grade=evidence))
+            rejected["nearest_joint_changes"] = joint
+            rejected["joint_recovery_status"] = "feasible" if joint else "no_joint_offered_change"
 
 
 def _shop_tolerance_pairs(shop_options,channel_options,channels,place,window,overhangs,required,alignment,size_margin=False,angular_headroom=None,origin_tolerance=None,size_datum=False,datum_grades=None):
