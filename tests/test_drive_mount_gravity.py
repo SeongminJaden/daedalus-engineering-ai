@@ -1349,3 +1349,38 @@ def test_rounded_cable_installation_expanded_box_recovers_true_arc_witness():
     assert hit["translation_witness_m"]==pytest.approx([0,0,.0015])
     assert hit["box_point_m"][2]==pytest.approx(.0029)
     assert math.dist(hit["centerline_point_m"],hit["box_point_m"])<=hit["centerline_distance_upper_m"]
+
+
+def test_end_connectors_use_inward_tangent_trimmed_collinear_lead_and_rigid_shift():
+    from projects.manipulator.drive_mount_gravity import _cable_routes,_cable_clearance
+    cable=dict(name="s",linear_density_kg_m=.1,points_m=[[0,0,0],[.04,0,0],[.08,0,0],[.08,.03,0]],bend_radii_m=[0,.01])
+    start=dict(axis_tool=[2,0,0],max_angle_rad=0,min_straight_lead_m=.07,connector_point_m=[0,0,0],max_displacement_m=.005)
+    end=dict(axis_tool=[0,-1,0],max_angle_rad=0,min_straight_lead_m=.02)
+    def run(s=start,e=end,translation=None):
+        spec=dict(endpoints={"start":s,"end":e})
+        if translation is not None: spec["translation_limits_m"]=translation
+        return _cable_clearance(_cable_routes([cable]),dict(routes={"s":spec},obstacles=[]))
+    exact=run(translation=[[-.003,0,0],[.001,.004,0]])
+    assert exact["passes"] and exact["nominal_passes"]
+    first,last=exact["endpoints"]
+    assert [first["straight_lead_m"],last["straight_lead_m"]]==pytest.approx([.07,.02])
+    assert first["lead_margin_m"]==last["lead_margin_m"]==0
+    assert first["installation"]["displacement_m"]==.005 and first["installation"]["translation_witness_m"]==[-.003,.004,0]
+    assert not run(s=dict(start,min_straight_lead_m=.07001))["passes"]
+    assert not run(e=dict(end,axis_tool=[0,1,0]))["passes"]
+    assert not run(translation=[[0,0,0],[.003,.004,.001]])["passes"]
+    for invalid in (dict(start,axis_tool=[0,0,0]),dict(start,max_angle_rad=-1),dict(start,min_straight_lead_m=-.1),
+                    dict(axis_tool=[1,0,0],max_angle_rad=0,min_straight_lead_m=0,connector_point_m=[0,0,0])):
+        with pytest.raises(ValueError): run(s=invalid)
+
+
+def test_endpoint_without_straight_after_full_trim_and_sharp_reversal():
+    from projects.manipulator.drive_mount_gravity import _cable_routes,_cable_clearance
+    def record(points,radii):
+        routes=_cable_routes([dict(name="s",points_m=points,bend_radii_m=radii,linear_density_kg_m=.1)])
+        limit=dict(axis_tool=[1,0,0],max_angle_rad=.01,min_straight_lead_m=.001)
+        return _cable_clearance(routes,dict(routes={"s":dict(endpoints={"start":limit})},obstacles=[]))["endpoints"][0]
+    full=record([[0,0,0],[.01,0,0],[.01,.03,0]],[.01])
+    assert full["angle_passes"] and not full["passes"] and full["straight_lead_m"]==0
+    reverse=record([[0,0,0],[.01,0,0],[.005,0,0]],[0])
+    assert reverse["passes"] and reverse["straight_lead_m"]==.01

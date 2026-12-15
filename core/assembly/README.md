@@ -8876,3 +8876,30 @@ the chord-deviation clearance bounds. The installed witness identifies an
 allowed translation, a physical cable point and a point on the original box.
 Different route/box pairs may reach their minimum at different translations.
 This check excludes cable rotation, deformation and independent vertex motion.
+
+#### Verify connector exit direction, straight lead and endpoint location
+
+Add `endpoints` under the route's clearance requirements. Connector axes
+point **from the connector into the cable**. On the sensor route with its
+10 mm quarter-turn, the start axis is +X and the end axis is −Y.
+
+```json
+{
+  "start":{"axis_tool":[1,0,0],"max_angle_rad":0,"min_straight_lead_m":0.070,
+           "connector_point_m":[0,0,0],"max_displacement_m":0.001},
+  "end":{"axis_tool":[0,-1,0],"max_angle_rad":0,"min_straight_lead_m":0.020}
+}
+```
+
+The recorded leads are **70 mm at the start and 20 mm at the end**, with
+zero angular error. Forward collinear waypoints count as one continuous
+lead. A rounded turn consumes its tangent trim. A bend that begins directly
+at the connector has zero straight lead even if its initial tangent aligns.
+
+With the preceding ±0.5, ±1.0 and ±0.2 mm translation limits, the start can
+move **1.135782 mm** from its fixed connector, exceeding the 1 mm allowance.
+The common translation preserves tangent and lead length. The displacement
+witness uses one allowed shift and remains separate from obstacle witnesses.
+Either endpoint may be checked independently. Use an empty obstacle list
+for connector-only checks, which do not require cable radius or box clearance.
+This test measures routing geometry, not connector retention or cable strain.

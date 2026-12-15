@@ -1938,3 +1938,29 @@ def test_fixed_calibration_counts_match_direct_full_grid():
     assert report["maximum"]["over"]==totals.max()
     assert report["most_changes"]["changed"]==(over!=(web.max(axis=1)>.4)).sum(axis=1).max()
     assert report["calibrations"]==len(gains)==9261
+
+
+def test_turn_schedule_wraps_independent_angle_errors():
+    import json
+    from pathlib import Path
+    from scripts.check_platen_turn import schedules
+
+    path = Path(__file__).resolve().parents[1]/"docs/physical_ai/workcell-web-400-platen-schedule-13.json"
+    record = json.loads(path.read_text())
+    run = record["web"]
+    assert record["source"]["majority_count"]==0
+    assert len(run["transitions"])==2
+    exit_edge,entry = run["transitions"]
+    angles = (record["origin_deg"]+record["step_deg"]*np.arange(record["count"]))%360
+    high = (angles>entry["bracket_deg"][1])&(angles<exit_edge["bracket_deg"][0])
+    assert high.sum()==run["majority_count"]==51
+    robust = [all(high[(i+j)%len(high)] for j in range(-2,3)) for i in range(len(high))]
+    for row in run["schedules"]:
+        stride = row["starts"]
+        assert row["misses"]==sum(not any(high[i::stride]) for i in range(stride))
+        assert row["possible_misses"]==sum(not any(robust[i::stride]) for i in range(stride))
+    # A five-tick majority across the circular boundary has one protected tick.
+    shares = np.full(7200,.5)
+    shares[[-2,-1,0,1,2]] = .51
+    trial = schedules(shares,.05)[0]
+    assert trial["misses"]==5 and trial["possible_misses"]==9

@@ -1,0 +1,105 @@
+{
+  "lead_mm": 15,
+  "cone_deg": 5,
+  "rows": [
+    {
+      "y_mm": 51.0,
+      "reserve_lower_g": 17.793744717195636,
+      "lead_mm": 11.0,
+      "negative_exit": false,
+      "positive_exit": false,
+      "tight_connector": false,
+      "tight_mount": false
+    },
+    {
+      "y_mm": 52.0,
+      "reserve_lower_g": 15.692795625909639,
+      "lead_mm": 12.0,
+      "negative_exit": false,
+      "positive_exit": false,
+      "tight_connector": false,
+      "tight_mount": false
+    },
+    {
+      "y_mm": 53.0,
+      "reserve_lower_g": 13.575076826182197,
+      "lead_mm": 13.0,
+      "negative_exit": false,
+      "positive_exit": false,
+      "tight_connector": false,
+      "tight_mount": false
+    },
+    {
+      "y_mm": 54.0,
+      "reserve_lower_g": 11.440588318016864,
+      "lead_mm": 14.0,
+      "negative_exit": false,
+      "positive_exit": false,
+      "tight_connector": false,
+      "tight_mount": false
+    },
+    {
+      "y_mm": 55.0,
+      "reserve_lower_g": 9.28933010141364,
+      "lead_mm": 15.0,
+      "negative_exit": false,
+      "positive_exit": true,
+      "tight_connector": false,
+      "tight_mount": true
+    },
+    {
+      "y_mm": 56.0,
+      "reserve_lower_g": 7.121302176368971,
+      "lead_mm": 16.0,
+      "negative_exit": false,
+      "positive_exit": true,
+      "tight_connector": false,
+      "tight_mount": true
+    },
+    {
+      "y_mm": 57.0,
+      "reserve_lower_g": 4.936504542889963,
+      "lead_mm": 17.0,
+      "negative_exit": false,
+      "positive_exit": true,
+      "tight_connector": false,
+      "tight_mount": true
+    },
+    {
+      "y_mm": 58.0,
+      "reserve_lower_g": 2.7349372009730644,
+      "lead_mm": 18.0,
+      "negative_exit": false,
+      "positive_exit": true,
+      "tight_connector": false,
+      "tight_mount": true
+    },
+    {
+      "y_mm": 59.0,
+      "reserve_lower_g": 0.5166001506147211,
+      "lead_mm": 19.0,
+      "negative_exit": false,
+      "positive_exit": true,
+      "tight_connector": false,
+      "tight_mount": true
+    },
+    {
+      "y_mm": -63.25,
+      "reserve_lower_g": 208.69387035343578,
+      "lead_mm": 23.25,
+      "negative_exit": true,
+      "positive_exit": false,
+      "tight_connector": false,
+      "tight_mount": true
+    },
+    {
+      "y_mm": -63.335,
+      "reserve_lower_g": 208.8865505249018,
+      "lead_mm": 23.335,
+      "negative_exit": true,
+      "positive_exit": false,
+      "tight_connector": false,
+      "tight_mount": true
+    }
+  ]
+}

@@ -3508,6 +3508,35 @@ The regression replays the extrema and both sides of each bracket
 with a second rotation calculation. Next vary the starting angle
 to quantify the effect of a coarser inspection schedule.
 
+#### Angular inspection schedule
+
+At the +9 mm platen shift we repeated the turn on a 0.05° grid.
+The right roller carried over half the load at 51 of 7,200 angles on
+the WEB profile and none on the source. The highest sampled shares
+were 51.847% and 45.554%, respectively. The finer grid placed the
+two WEB crossings near 20.48187° and 23.05783°.
+
+For each inspection pitch we tried all distinct starting offsets on
+this grid. Each measurement could land independently up to two ticks
+either side of its nominal angle. A possible miss means that at every
+scheduled observation some allowed angle carried at most half the load.
+A fixed encoder bias would couple those choices.
+
+| Pitch | Observations per turn | Starts | Misses at zero error | Possible misses at ±0.10° |
+| ---: | ---: | ---: | ---: | ---: |
+| 1° | 360 | 20 | 0 | 0 |
+| 2° | 180 | 40 | 0 | 0 |
+| 2.5° | 144 | 50 | 0 | 3 |
+| 3° | 120 | 60 | 9 | 13 |
+| 5° | 72 | 100 | 49 | 53 |
+| 10° | 36 | 200 | 149 | 153 |
+
+For this static case 2° was the coarsest tested pitch with no possible
+misses. The result applies to this phase pair and discrete error grid.
+It supplies no guarantee for moving hardware or other platen shifts.
+Run `python -m scripts.check_platen_turn --schedule` for the
+[sampled peaks, brackets and schedules](workcell-web-400-platen-schedule-13.json).
+
 #### Which roller profiles reproduce the high central load?
 
 We evaluated all eight combinations of source and WEB roller profiles

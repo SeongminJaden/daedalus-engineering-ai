@@ -12199,3 +12199,35 @@ WEB job 400 [full-turn check](pai-2-compression.md#right-roller-majority-over-on
 found a right-roller majority over about 2.576° in the static WEB model.
 All 13 reports remained New without replies after the guide and queue
 review. No uploads or submissions. Balance remained 43 credits.
+
+### Connector exit and straight lead
+
+Recheck the eleven routes that passed the installation study.
+Both connector axes point into the cable. Compare a pair facing +Y
+with a pair facing −Y, allowing 5° error and requiring a 15 mm
+straight run at each end. The 40 mm tangent bends leave a straight
+lead equal to the absolute lateral offset minus 40 mm.
+
+| Connector direction | Passing offsets at 0.90 mm displacement allowance | Straight lead |
+| --- | --- | --- |
+| +Y | +55 through +59 mm at 1 mm increments | 15–19 mm |
+| −Y | −63.250 and −63.335 mm | 23.250 and 23.335 mm |
+
+Offsets +51 through +54 mm fail the lead requirement even with matched
+orientation. A ±0.5 mm mounting box on all three axes permits 0.866 mm
+of radial displacement. Tightening the connector allowance to 0.75 mm
+eliminates every route. Tightening the mounting box to ±0.4 mm instead
+limits the displacement to 0.693 mm and restores the seven aligned
+routes at the 0.75 mm allowance. Their earlier worst-case static
+reserves remain lower bounds for the smaller box.
+
+Run `python -m scripts.check_harness_connectors` for the [connector trials](offset-grip-connectors.json).
+The [assembly inputs](../../core/assembly/README.md#verify-connector-exit-direction-straight-lead-and-endpoint-location)
+specify the connector axes and locations. These example constraints
+need actual connector drawings. Rotation of the assembly, strain relief
+forces and retention remain unverified.
+
+WEB job 400 [angular inspection](pai-2-compression.md#angular-inspection-schedule)
+found no misses at the 2° pitch on the tested grid. Guide and queue
+checked. All 13 reports remained New without replies. No uploads or
+submissions. Balance remained 43 credits.

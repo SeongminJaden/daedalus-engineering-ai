@@ -9,7 +9,22 @@ from scripts.check_force_channels import scaled_forces
 from scripts.measure_roller_platen_pitch import HALF_LENGTH, MAX_PITCH_DEG
 
 
-def study(data):
+def schedules(right,step):
+    """Resample one turn at every grid-aligned start with two ticks of readback error."""
+    # Each scheduled observation may land independently up to two ticks away.
+    safe = np.minimum.reduce([np.roll(right,i) for i in range(-2,3)])
+    rows = []
+    for pitch in (.5,1,2,2.5,3,4,5,10):
+        stride = round(pitch/step)
+        peaks = right.reshape(-1,stride).max(axis=0)
+        protected = safe.reshape(-1,stride).max(axis=0)
+        rows.append(dict(pitch_deg=pitch,observations=len(right)//stride,starts=stride,
+                         misses=int((peaks<=.5).sum()),possible_misses=int((protected<=.5).sum()),
+                         worst_start_offset_deg=int(peaks.argmin())*step,lowest_peak=peaks.min()))
+    return rows
+
+
+def study(data,*,schedule=False):
     def read(key):
         return json.loads((data/f"workcell-web-400-{key}.json").read_text())
 
@@ -22,7 +37,7 @@ def study(data):
     base = next(r["base_offsets_deg"] for r in plan["results"] if r["center"]==center)
     offsets = np.array(base)+[case["phase_deg"][0],0,case["phase_deg"][1]]
     settings = plan["settings"]
-    step = .25
+    step = .05 if schedule else .25
     angles = origin+np.arange(0,360,step)
     report = dict(job=prior["job"],center=center,shift_mm=dx,phase_deg=case["phase_deg"],
                   origin_deg=origin,step_deg=step,count=len(angles))
@@ -64,8 +79,14 @@ def study(data):
                               right_share=[forces(lo)[2],forces(hi)[2]]))
         report[label] = dict(adjacent_gap_lower_mm=floor-max(tops),majority_count=int((right>.5).sum()),
                              peak_deg=angles[peak]%360,peak_loads=loads[peak].tolist(),transitions=edges)
+    if schedule:
+        report["readback_error_deg"] = 2*step
+        report["web"]["schedules"] = schedules(right,step)
     return report
 
 
 if __name__=="__main__":
-    print(json.dumps(study(Path("docs/physical_ai")),indent=2,allow_nan=False))
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--schedule",action="store_true",help="Check inspection pitches on a 0.05 degree grid")
+    print(json.dumps(study(Path("docs/physical_ai"),**vars(parser.parse_args())),indent=2,allow_nan=False))

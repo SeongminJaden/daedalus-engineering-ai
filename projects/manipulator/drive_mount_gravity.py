@@ -1046,6 +1046,72 @@ def _segment_box_distance(a,b,lo,hi):
     return min(evaluate(t) for t in candidates)
 
 
+def _cable_endpoints(route,requirements,translation):
+    if not isinstance(requirements,dict) or not requirements or requirements.keys()-{"start","end"}:
+        raise ValueError("Select start or end cable connectors")
+    raw = [[Fraction(str(v)) for v in p] for p in route["points_m"]]
+    trims = {s["waypoint_index"]:Fraction(str(s["trim_m"])) for s in route["segments"] if s.get("kind")=="arc"}
+    def number(v):
+        return type(v) in (float,int) and math.isfinite(v)
+    def vector(v):
+        return isinstance(v,(list,tuple)) and len(v)==3 and all(number(n) for n in v)
+    records = []
+    for label,r in requirements.items():
+        required = {"axis_tool","max_angle_rad","min_straight_lead_m"}
+        extra = {"connector_point_m","max_displacement_m"}
+        if not isinstance(r,dict) or set(r) not in (required,required|extra):
+            raise ValueError("Connector requires axis, angle, lead and optionally both anchor and displacement limit")
+        axis,limit,lead = (r[k] for k in ("axis_tool","max_angle_rad","min_straight_lead_m"))
+        if (not vector(axis) or not any(axis) or not number(limit) or not 0<=limit<=math.pi or not number(lead) or lead<0):
+            raise ValueError("Connector requires a nonzero axis, angle in [0,pi] and nonnegative lead")
+        order = list(range(len(raw))) if label=="start" else list(reversed(range(len(raw))))
+        origin = raw[order[0]]
+        tangent = [v-x for v,x in zip(raw[order[1]],origin)]
+        # Skip only exactly collinear, forward segments; a reversal ends the lead.
+        last = order[-1]
+        for a,b in zip(order[1:],order[2:]):
+            d = [x-y for x,y in zip(raw[b],raw[a])]
+            if (sum(x*y for x,y in zip(tangent,d))<=0 or
+                    any(tangent[k]*d[(k+1)%3]!=d[k]*tangent[(k+1)%3] for k in range(3))):
+                last = a
+                break
+        trim = trims.get(last,0)
+        reach2 = _squared_distance(origin,raw[last])
+        reach = Fraction.from_float(math.dist(origin,raw[last]))
+        threshold = Fraction(str(lead))+trim
+        lead_margin = (reach2-threshold**2)/(reach+threshold)
+        length = float((reach2-trim**2)/(reach+trim))
+        lead_ok = lead_margin>=0
+        direction = np.array([float(x/max(map(abs,tangent))) for x in tangent])
+        direction /= math.hypot(*direction)
+        ax = np.array(axis,dtype=float)/max(map(abs,axis))
+        ax /= math.hypot(*ax)
+        angle = math.atan2(math.hypot(*np.cross(direction,ax)),float(np.dot(direction,ax)))
+        base = dict(route=route["name"],endpoint=label,inward_tangent_tool=direction.tolist(),angle_rad=angle,
+                    angle_margin_rad=limit-angle,angle_passes=angle<=limit,straight_lead_m=length,
+                    lead_margin_m=float(lead_margin),lead_passes=lead_ok)
+        def check(bounds):
+            result = dict(**base,passes=angle<=limit and lead_ok)
+            if "connector_point_m" in r:
+                anchor,tol = r["connector_point_m"],r["max_displacement_m"]
+                if not vector(anchor) or not number(tol) or tol<0:
+                    raise ValueError("Connector position requires finite XYZ and nonnegative displacement")
+                d = [x-Fraction(str(y)) for x,y in zip(origin,anchor)]
+                low,high = bounds or ([0]*3,[0]*3)
+                t = [max((a,b),key=lambda v:abs(x+v)) for x,a,b in zip(d,low,high)]
+                dist2 = sum((x+v)**2 for x,v in zip(d,t))
+                actual = math.hypot(*(float(x+v) for x,v in zip(d,t)))
+                fits = dist2<=Fraction(str(tol))**2
+                result.update(displacement_m=actual,displacement_margin_m=tol-actual,displacement_passes=fits,
+                              translation_witness_m=list(map(float,t)),passes=result["passes"] and fits)
+            return result
+        record = check(None)
+        if translation is not None:
+            record["installation"] = check(translation)
+        records.append(record)
+    return records
+
+
 def _cable_clearance(routes,spec):
     if not routes or not isinstance(spec,dict) or set(spec)!={"routes","obstacles"}:
         raise ValueError("Cable clearance requires named routes and tool-frame box obstacles")
@@ -1053,8 +1119,8 @@ def _cable_clearance(routes,spec):
     by_name = {r["name"]:r for r in routes["items"]}
     if not isinstance(requirements,dict) or not requirements or requirements.keys()-by_name.keys():
         raise ValueError("Select at least one existing cable route for clearance")
-    if not isinstance(obstacles,list) or not obstacles:
-        raise ValueError("Cable clearance requires at least one box obstacle")
+    if not isinstance(obstacles,list):
+        raise ValueError("Cable obstacles must be a list")
     boxes = {}
     def number(v):
         return type(v) in (float,int) and math.isfinite(v)
@@ -1074,12 +1140,18 @@ def _cable_clearance(routes,spec):
         half = [Fraction(str(v))/2 for v in box["dimensions_m"]]
         boxes[name] = ([c-h for c,h in zip(center,half)],[c+h for c,h in zip(center,half)])
     results = []
+    endpoints = []
     for name,limits in requirements.items():
+        if not boxes and (not isinstance(limits,dict) or "endpoints" not in limits):
+            raise ValueError("Select at least one obstacle or endpoint per route")
         required = {"radius_m","min_clearance_m"}
-        if (not isinstance(limits,dict) or not required<=limits.keys() or limits.keys()-required-{"translation_limits_m"}
-                or not all(number(limits[k]) for k in required) or limits["radius_m"]<=0 or limits["min_clearance_m"]<0):
+        if not boxes and not required.intersection(limits):
+            required = set()
+        if (not isinstance(limits,dict) or not required<=limits.keys() or limits.keys()-required-{"translation_limits_m","endpoints"}
+                or not all(number(limits[k]) for k in required) or (required and (limits["radius_m"]<=0 or limits["min_clearance_m"]<0))):
             raise ValueError("Cable clearance requires positive radius and nonnegative clearance")
-        radius,clearance = (Fraction(str(limits[k])) for k in ("radius_m","min_clearance_m"))
+        if required:
+            radius,clearance = (Fraction(str(limits[k])) for k in ("radius_m","min_clearance_m"))
         points = [[Fraction(str(v)) for v in p] for p in by_name[name]["points_m"]]
         translation = None
         if "translation_limits_m" in limits:
@@ -1089,6 +1161,9 @@ def _cable_clearance(routes,spec):
                     or any(a>b for a,b in zip(*bounds))):
                 raise ValueError("Cable translation requires ordered finite lower and upper tool-frame XYZ vectors")
             translation = [[Fraction(str(x)) for x in row] for row in bounds]
+
+        if "endpoints" in limits:
+            endpoints.extend(_cable_endpoints(by_name[name],limits["endpoints"],translation))
 
         def measure(lo,hi):
             if any(by_name[name].get("bend_radii_m",[])):
@@ -1125,13 +1200,15 @@ def _cable_clearance(routes,spec):
                 installed.setdefault("status","clear" if installed["passes"] else "violation")
                 row["installation"] = installed
             results.append(row)
-    nominal_pass = all(row["passes"] for row in results)
-    result = dict(inputs=spec,pairs=results,governing_pair=min(results,key=lambda r:r["margin_m"]),passes=nominal_pass)
-    if any("installation" in row for row in results):
+    nominal_pass = all(row["passes"] for row in results+endpoints)
+    result = dict(inputs=spec,pairs=results,governing_pair=min(results,key=lambda r:r["margin_m"],default=None),passes=nominal_pass)
+    if endpoints:
+        result["endpoints"] = endpoints
+    if any("installation" in row for row in results+endpoints):
         assessed = [row.get("installation",row) for row in results]
-        installed_pass = all(row["passes"] for row in assessed)
+        installed_pass = all(row["passes"] for row in assessed) and all(row.get("installation",row)["passes"] for row in endpoints)
         result.update(nominal_passes=nominal_pass,installation_passes=installed_pass,passes=installed_pass,
-                      governing_installed_pair=min(assessed,key=lambda r:r["margin_m"]))
+                      governing_installed_pair=min(assessed,key=lambda r:r["margin_m"],default=None))
     return result
 
 
