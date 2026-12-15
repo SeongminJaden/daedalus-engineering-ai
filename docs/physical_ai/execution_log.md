@@ -13944,3 +13944,23 @@ retained both part lists. Test combined-axis tilt next. The public
 guide was checked on 2026-12-15. Sign-in still prevents verification
 of the last confirmed 13 pending reports and 43 credits. No upload
 or new report. Review replies before service retests.
+
+### Radial eccentricity and installation clearance
+
+With separate OD and bore center-orbit amplitudes of 10 and 4 µm,
+the 19.062 × 14.200 mm section retains 78.397 µm housing margin and
+1.005 µm passage margin under the 105 N load. The respective tilt
+limits fall to 0.544671 and 0.062101 mrad. At 5.01 µm bore amplitude
+no candidate qualifies. The model uses pure eccentricity as a static
+clearance allowance. Dynamic imbalance and actual runout require
+measurement.
+
+Run `python -m scripts.check_transfer_holding --runout` for the
+[clearance and angle bounds](offset-grip-transfer-runout.json).
+
+WEB job 400 [intermediate axes](pai-2-compression.md#tilt-about-intermediate-horizontal-axes)
+retained all prior confirmations. Check intermediate tilt magnitudes
+next. The public guide was checked on 2026-12-15. Sign-in still
+prevents verification of the last confirmed 13 pending reports and
+43 credits. No upload or new report. Check organizer replies before
+service retests.

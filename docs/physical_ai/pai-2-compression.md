@@ -4883,6 +4883,36 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Tilt about intermediate horizontal axes
+
+The [independent registration study](#independent-registration-at-each-stop)
+sampled rotations about X and Z. We kept the total tilt at 2° and
+added horizontal rotation axes at intermediate azimuths. For azimuth
+φ measured from X toward Z the unit axis is (cos φ, 0, sin φ).
+Opposite axes give opposite tilts. The final set includes the level
+head and 16 tilted poses at 22.5° azimuth increments.
+
+At each stop we allowed any of the 25 registration offsets around
+(+25, −40) µm and any of the sampled poses. The expanded set gives
+425 combinations per stop. Each exposure uses one pose and one
+offset for all its sites. Both can change at the next exposure.
+
+| Tilt directions plus level | 16 visits | 17 visits |
+| --- | ---: | ---: |
+| 4 + 1 | 15 | 17 |
+| 8 + 1 | 15 | 17 |
+| 16 + 1 | 15 | 17 |
+
+The confirmed export IDs remained identical across the three tests.
+Both schedules retained the original 13 targets and bushing-1-8.
+No source part triggered confirmation. The discrete sweep leaves
+intermediate angles and smaller nonzero tilt magnitudes untested.
+
+Run `python -m scripts.check_oblique_spots --diagonal` for the
+[axis sets and part lists](workcell-web-400-oblique-axes.json).
+Numeric axis labels are azimuths in degrees. The four cardinal
+rotations retain their signed X and Z labels. Adding `--step 2.5` reproduced the complete 5 µm result apart from the integration step itself.
+
 ### Independent registration at each stop
 
 The [shared-offset replay](#transferring-the-registration-offset)

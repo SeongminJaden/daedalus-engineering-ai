@@ -1301,3 +1301,26 @@ def test_independent_stop_errors_are_stricter_than_a_shared_shift():
             for prior,plan in zip(frozen["results"][mesh],case["plans"],strict=True):
                 assert prior["visits"]==plan["visits"]
                 assert prior["entire_window"]==plan["confirmed"]
+
+
+def test_diagonal_axes_keep_tilt_amplitude_and_replay_frozen_window():
+    import json
+    from scripts.check_oblique_spots import pose_matrix,measure
+
+    data = REFERENCE.parent
+    report = json.loads((data/"workcell-web-400-oblique-axes.json").read_text())
+    control = json.loads((data/"workcell-web-400-independent.json").read_text())
+    for mesh,cases in report["results"].items():
+        assert cases[0]==control["results"][mesh][-1]
+        assert [len(c["poses"]) for c in cases]==[5,9,17]
+        assert all(c["plans"]==cases[0]["plans"] for c in cases)
+    axes = report["results"]["decoded.glb"][-1]["poses"][1:]
+    normals = np.array([pose_matrix(a,d)[:,1] for a,d in axes])
+    np.testing.assert_allclose(normals[:,1],np.cos(np.deg2rad(2)))
+    assert len(np.unique(normals.round(8),axis=0))==16
+    # A sloped plane makes both shift axes observable in the cropped replay.
+    tri = np.array([[[-5000.,-930.,-5000.],[5000.,-900.,-5000.],[0.,-950.,5000.]]])
+    rot = pose_matrix(22.5,2)
+    full = measure(tri,np.zeros((1,2)),rot,5,registration=True)[1]
+    crop = measure(tri,np.array([[25.,-40.]]),rot,5,registration=True,radius=10)[1]
+    np.testing.assert_allclose(crop.ravel(),full.reshape(21,21)[13:18,:5].ravel(),atol=1e-10)

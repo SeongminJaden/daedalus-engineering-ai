@@ -1,0 +1,1216 @@
+{
+  "calibration_sha256": "dbec7e9fa3d19067edd19bfea47b828e7f0116984059a8bfeb81d00dd0bb488f",
+  "step_um": 5,
+  "square": {
+    "center_um": [
+      25,
+      -40
+    ],
+    "radius_um": 10
+  },
+  "targets": [
+    "bushing-0-2",
+    "bushing-1-0",
+    "bushing-1-4",
+    "bushing-1-5",
+    "bushing-1-6",
+    "bushing-2-1",
+    "bushing-2-5",
+    "bushing-2-6",
+    "bushing-3-3",
+    "bushing-3-4",
+    "bushing-3-6",
+    "bushing-3-7",
+    "bushing-3-8"
+  ],
+  "results": {
+    "workcell.glb": [
+      {
+        "poses": [
+          [
+            "x",
+            0
+          ],
+          [
+            "x",
+            -2
+          ],
+          [
+            "x",
+            2
+          ],
+          [
+            "z",
+            -2
+          ],
+          [
+            "z",
+            2
+          ]
+        ],
+        "radius_um": 10,
+        "plans": [
+          {
+            "visits": 16,
+            "confirmed": [],
+            "missing_targets": [
+              "bushing-0-2",
+              "bushing-1-0",
+              "bushing-1-4",
+              "bushing-1-5",
+              "bushing-1-6",
+              "bushing-2-1",
+              "bushing-2-5",
+              "bushing-2-6",
+              "bushing-3-3",
+              "bushing-3-4",
+              "bushing-3-6",
+              "bushing-3-7",
+              "bushing-3-8"
+            ],
+            "calibration_counts": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "missed_counts": {
+              "bushing-0-2": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "bushing-1-0": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "bushing-1-4": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "bushing-1-5": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "bushing-1-6": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "bushing-2-1": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "bushing-2-5": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "bushing-2-6": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "bushing-3-3": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "bushing-3-4": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "bushing-3-6": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "bushing-3-7": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "bushing-3-8": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "visits": 17,
+            "confirmed": [],
+            "missing_targets": [
+              "bushing-0-2",
+              "bushing-1-0",
+              "bushing-1-4",
+              "bushing-1-5",
+              "bushing-1-6",
+              "bushing-2-1",
+              "bushing-2-5",
+              "bushing-2-6",
+              "bushing-3-3",
+              "bushing-3-4",
+              "bushing-3-6",
+              "bushing-3-7",
+              "bushing-3-8"
+            ],
+            "calibration_counts": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "missed_counts": {
+              "bushing-0-2": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "bushing-1-0": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "bushing-1-4": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "bushing-1-5": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "bushing-1-6": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "bushing-2-1": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "bushing-2-5": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "bushing-2-6": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "bushing-3-3": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "bushing-3-4": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "bushing-3-6": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "bushing-3-7": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "bushing-3-8": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "poses": [
+          [
+            "x",
+            0
+          ],
+          [
+            "x",
+            -2
+          ],
+          [
+            "x",
+            2
+          ],
+          [
+            "z",
+            -2
+          ],
+          [
+            "z",
+            2
+          ],
+          [
+            45,
+            2
+          ],
+          [
+            135,
+            2
+          ],
+          [
+            225,
+            2
+          ],
+          [
+            315,
+            2
+          ]
+        ],
+        "radius_um": 10,
+        "plans": [
+          {
+            "visits": 16,
+            "confirmed": [],
+            "missing_targets": [
+              "bushing-0-2",
+              "bushing-1-0",
+              "bushing-1-4",
+              "bushing-1-5",
+              "bushing-1-6",
+              "bushing-2-1",
+              "bushing-2-5",
+              "bushing-2-6",
+              "bushing-3-3",
+              "bushing-3-4",
+              "bushing-3-6",
+              "bushing-3-7",
+              "bushing-3-8"
+            ],
+            "calibration_counts": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "missed_counts": {
+              "bushing-0-2": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "bushing-1-0": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "bushing-1-4": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "bushing-1-5": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "bushing-1-6": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "bushing-2-1": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "bushing-2-5": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "bushing-2-6": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "bushing-3-3": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "bushing-3-4": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "bushing-3-6": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "bushing-3-7": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "bushing-3-8": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "visits": 17,
+            "confirmed": [],
+            "missing_targets": [
+              "bushing-0-2",
+              "bushing-1-0",
+              "bushing-1-4",
+              "bushing-1-5",
+              "bushing-1-6",
+              "bushing-2-1",
+              "bushing-2-5",
+              "bushing-2-6",
+              "bushing-3-3",
+              "bushing-3-4",
+              "bushing-3-6",
+              "bushing-3-7",
+              "bushing-3-8"
+            ],
+            "calibration_counts": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "missed_counts": {
+              "bushing-0-2": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "bushing-1-0": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "bushing-1-4": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "bushing-1-5": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "bushing-1-6": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "bushing-2-1": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "bushing-2-5": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "bushing-2-6": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "bushing-3-3": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "bushing-3-4": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "bushing-3-6": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "bushing-3-7": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "bushing-3-8": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "poses": [
+          [
+            "x",
+            0
+          ],
+          [
+            "x",
+            -2
+          ],
+          [
+            "x",
+            2
+          ],
+          [
+            "z",
+            -2
+          ],
+          [
+            "z",
+            2
+          ],
+          [
+            45,
+            2
+          ],
+          [
+            135,
+            2
+          ],
+          [
+            225,
+            2
+          ],
+          [
+            315,
+            2
+          ],
+          [
+            22.5,
+            2
+          ],
+          [
+            67.5,
+            2
+          ],
+          [
+            112.5,
+            2
+          ],
+          [
+            157.5,
+            2
+          ],
+          [
+            202.5,
+            2
+          ],
+          [
+            247.5,
+            2
+          ],
+          [
+            292.5,
+            2
+          ],
+          [
+            337.5,
+            2
+          ]
+        ],
+        "radius_um": 10,
+        "plans": [
+          {
+            "visits": 16,
+            "confirmed": [],
+            "missing_targets": [
+              "bushing-0-2",
+              "bushing-1-0",
+              "bushing-1-4",
+              "bushing-1-5",
+              "bushing-1-6",
+              "bushing-2-1",
+              "bushing-2-5",
+              "bushing-2-6",
+              "bushing-3-3",
+              "bushing-3-4",
+              "bushing-3-6",
+              "bushing-3-7",
+              "bushing-3-8"
+            ],
+            "calibration_counts": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "missed_counts": {
+              "bushing-0-2": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "bushing-1-0": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "bushing-1-4": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "bushing-1-5": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "bushing-1-6": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "bushing-2-1": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "bushing-2-5": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "bushing-2-6": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "bushing-3-3": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "bushing-3-4": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "bushing-3-6": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "bushing-3-7": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "bushing-3-8": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          },
+          {
+            "visits": 17,
+            "confirmed": [],
+            "missing_targets": [
+              "bushing-0-2",
+              "bushing-1-0",
+              "bushing-1-4",
+              "bushing-1-5",
+              "bushing-1-6",
+              "bushing-2-1",
+              "bushing-2-5",
+              "bushing-2-6",
+              "bushing-3-3",
+              "bushing-3-4",
+              "bushing-3-6",
+              "bushing-3-7",
+              "bushing-3-8"
+            ],
+            "calibration_counts": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "missed_counts": {
+              "bushing-0-2": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "bushing-1-0": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "bushing-1-4": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "bushing-1-5": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "bushing-1-6": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "bushing-2-1": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "bushing-2-5": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "bushing-2-6": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "bushing-3-3": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "bushing-3-4": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "bushing-3-6": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "bushing-3-7": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "bushing-3-8": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "decoded.glb": [
+      {
+        "poses": [
+          [
+            "x",
+            0
+          ],
+          [
+            "x",
+            -2
+          ],
+          [
+            "x",
+            2
+          ],
+          [
+            "z",
+            -2
+          ],
+          [
+            "z",
+            2
+          ]
+        ],
+        "radius_um": 10,
+        "plans": [
+          {
+            "visits": 16,
+            "confirmed": [
+              "bushing-0-2",
+              "bushing-1-0",
+              "bushing-1-4",
+              "bushing-1-5",
+              "bushing-1-6",
+              "bushing-1-8",
+              "bushing-2-1",
+              "bushing-2-5",
+              "bushing-2-6",
+              "bushing-3-1",
+              "bushing-3-3",
+              "bushing-3-4",
+              "bushing-3-6",
+              "bushing-3-7",
+              "bushing-3-8"
+            ],
+            "missing_targets": [],
+            "calibration_counts": [
+              3,
+              0,
+              0,
+              3,
+              3
+            ],
+            "missed_counts": {}
+          },
+          {
+            "visits": 17,
+            "confirmed": [
+              "bushing-0-2",
+              "bushing-1-0",
+              "bushing-1-4",
+              "bushing-1-5",
+              "bushing-1-6",
+              "bushing-1-8",
+              "bushing-2-1",
+              "bushing-2-5",
+              "bushing-2-6",
+              "bushing-3-1",
+              "bushing-3-2",
+              "bushing-3-3",
+              "bushing-3-4",
+              "bushing-3-5",
+              "bushing-3-6",
+              "bushing-3-7",
+              "bushing-3-8"
+            ],
+            "missing_targets": [],
+            "calibration_counts": [
+              3,
+              0,
+              0,
+              3,
+              3
+            ],
+            "missed_counts": {}
+          }
+        ]
+      },
+      {
+        "poses": [
+          [
+            "x",
+            0
+          ],
+          [
+            "x",
+            -2
+          ],
+          [
+            "x",
+            2
+          ],
+          [
+            "z",
+            -2
+          ],
+          [
+            "z",
+            2
+          ],
+          [
+            45,
+            2
+          ],
+          [
+            135,
+            2
+          ],
+          [
+            225,
+            2
+          ],
+          [
+            315,
+            2
+          ]
+        ],
+        "radius_um": 10,
+        "plans": [
+          {
+            "visits": 16,
+            "confirmed": [
+              "bushing-0-2",
+              "bushing-1-0",
+              "bushing-1-4",
+              "bushing-1-5",
+              "bushing-1-6",
+              "bushing-1-8",
+              "bushing-2-1",
+              "bushing-2-5",
+              "bushing-2-6",
+              "bushing-3-1",
+              "bushing-3-3",
+              "bushing-3-4",
+              "bushing-3-6",
+              "bushing-3-7",
+              "bushing-3-8"
+            ],
+            "missing_targets": [],
+            "calibration_counts": [
+              3,
+              0,
+              0,
+              3,
+              3
+            ],
+            "missed_counts": {}
+          },
+          {
+            "visits": 17,
+            "confirmed": [
+              "bushing-0-2",
+              "bushing-1-0",
+              "bushing-1-4",
+              "bushing-1-5",
+              "bushing-1-6",
+              "bushing-1-8",
+              "bushing-2-1",
+              "bushing-2-5",
+              "bushing-2-6",
+              "bushing-3-1",
+              "bushing-3-2",
+              "bushing-3-3",
+              "bushing-3-4",
+              "bushing-3-5",
+              "bushing-3-6",
+              "bushing-3-7",
+              "bushing-3-8"
+            ],
+            "missing_targets": [],
+            "calibration_counts": [
+              3,
+              0,
+              0,
+              3,
+              3
+            ],
+            "missed_counts": {}
+          }
+        ]
+      },
+      {
+        "poses": [
+          [
+            "x",
+            0
+          ],
+          [
+            "x",
+            -2
+          ],
+          [
+            "x",
+            2
+          ],
+          [
+            "z",
+            -2
+          ],
+          [
+            "z",
+            2
+          ],
+          [
+            45,
+            2
+          ],
+          [
+            135,
+            2
+          ],
+          [
+            225,
+            2
+          ],
+          [
+            315,
+            2
+          ],
+          [
+            22.5,
+            2
+          ],
+          [
+            67.5,
+            2
+          ],
+          [
+            112.5,
+            2
+          ],
+          [
+            157.5,
+            2
+          ],
+          [
+            202.5,
+            2
+          ],
+          [
+            247.5,
+            2
+          ],
+          [
+            292.5,
+            2
+          ],
+          [
+            337.5,
+            2
+          ]
+        ],
+        "radius_um": 10,
+        "plans": [
+          {
+            "visits": 16,
+            "confirmed": [
+              "bushing-0-2",
+              "bushing-1-0",
+              "bushing-1-4",
+              "bushing-1-5",
+              "bushing-1-6",
+              "bushing-1-8",
+              "bushing-2-1",
+              "bushing-2-5",
+              "bushing-2-6",
+              "bushing-3-1",
+              "bushing-3-3",
+              "bushing-3-4",
+              "bushing-3-6",
+              "bushing-3-7",
+              "bushing-3-8"
+            ],
+            "missing_targets": [],
+            "calibration_counts": [
+              3,
+              0,
+              0,
+              3,
+              3
+            ],
+            "missed_counts": {}
+          },
+          {
+            "visits": 17,
+            "confirmed": [
+              "bushing-0-2",
+              "bushing-1-0",
+              "bushing-1-4",
+              "bushing-1-5",
+              "bushing-1-6",
+              "bushing-1-8",
+              "bushing-2-1",
+              "bushing-2-5",
+              "bushing-2-6",
+              "bushing-3-1",
+              "bushing-3-2",
+              "bushing-3-3",
+              "bushing-3-4",
+              "bushing-3-5",
+              "bushing-3-6",
+              "bushing-3-7",
+              "bushing-3-8"
+            ],
+            "missing_targets": [],
+            "calibration_counts": [
+              3,
+              0,
+              0,
+              3,
+              3
+            ],
+            "missed_counts": {}
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -626,7 +626,7 @@ def _maximum_span_angle(replay):
     return struct.unpack(">d",low.to_bytes(8,"big"))[0]
 
 
-def offset_fit_study(data, housing_offset_um=40, passage_offset_um=20, *, span_angles=None, **envelope):
+def offset_fit_study(data, housing_offset_um=40, passage_offset_um=20, *, span_angles=None, runout_um=None, **envelope):
     """Apply stationary-interface offset budgets and same-stock full-span shaft motion."""
     from fractions import Fraction
     from projects.manipulator.drive_mount_gravity import _shaft_mass_properties
@@ -637,6 +637,9 @@ def offset_fit_study(data, housing_offset_um=40, passage_offset_um=20, *, span_a
     if span_angles and any(type(a) not in (int,float) or not math.isfinite(a) or a<0 or a>=math.pi*500
                            for a in span_angles.values()):
         raise ValueError("Span tilt angles must be finite and nonnegative below 90 degrees")
+    if runout_um is not None and (runout_um.keys()!={"housing","passage"} or
+            any(type(a) not in (float,int) or not math.isfinite(a) or a<0 for a in runout_um.values())):
+        raise ValueError("Supply finite nonnegative OD and bore radial eccentricity amplitudes in µm")
     offsets = dict(housing=housing_offset_um,passage=passage_offset_um)
     if any(type(x) is not int or x<0 for x in offsets.values()):
         raise ValueError("Center offsets must be nonnegative whole µm")
@@ -663,6 +666,8 @@ def offset_fit_study(data, housing_offset_um=40, passage_offset_um=20, *, span_a
             original = dict(housing=Fraction(spec["housing_id_um"]-actual_od,2)-spec["housing_radial_clearance_um"],
                             passage=Fraction(actual_bore-spec["insert_od_um"],2)-spec["passage_radial_clearance_um"])
             for interface,raw in original.items():
+                if runout_um is not None:
+                    raw -= Fraction(runout_um[interface])
                 margin = raw-offsets[interface]-displacement
                 evidence = {}
                 if span_angles:
@@ -778,17 +783,26 @@ def bore_limits(data,outer_um=0):
     return rows
 
 
-def study(data, *, span_fit=False, angle_fit=False, housing_angle_mrad=None, passage_angle_mrad=None, offset_fit=False, housing_offset_um=None, passage_offset_um=None, envelope_fit=False, housing_id_um=None, insert_od_um=None, housing_radial_clearance_um=None, passage_radial_clearance_um=None, lightweight=False, overload=False, transverse=False, command_structure=False, command_window=False, period_budget=False, jitter=False, phase=False, ticks=False, rate_grid=False, rate_cap_n_s=None, delay_budget=False, redesign_timing=False, redesign=False, reserve=False, shortfall=False, supports=False, diameters=False, outer_um=0, tolerance=False, tolerance_um=0, bores=(0,8,11,12,14), bending=False, torsion=False, placement=False, capacity=False, acceleration=False, timed=False, speed=False, rotor=False, envelopes=False, rms=False, cycle=False, release=False, pickup=False, grasp=False, contacts=False, pads=False, pressure=False, preload_range=False, tracking=False, grid=False, jaw_limit=False, screw=False, approach=False, ready=False, select=False, uncertainty=False, dynamics=False, components=False, shaft=False):
+def study(data, *, runout=False, od_runout_um=None, bore_runout_um=None, span_fit=False, angle_fit=False, housing_angle_mrad=None, passage_angle_mrad=None, offset_fit=False, housing_offset_um=None, passage_offset_um=None, envelope_fit=False, housing_id_um=None, insert_od_um=None, housing_radial_clearance_um=None, passage_radial_clearance_um=None, lightweight=False, overload=False, transverse=False, command_structure=False, command_window=False, period_budget=False, jitter=False, phase=False, ticks=False, rate_grid=False, rate_cap_n_s=None, delay_budget=False, redesign_timing=False, redesign=False, reserve=False, shortfall=False, supports=False, diameters=False, outer_um=0, tolerance=False, tolerance_um=0, bores=(0,8,11,12,14), bending=False, torsion=False, placement=False, capacity=False, acceleration=False, timed=False, speed=False, rotor=False, envelopes=False, rms=False, cycle=False, release=False, pickup=False, grasp=False, contacts=False, pads=False, pressure=False, preload_range=False, tracking=False, grid=False, jaw_limit=False, screw=False, approach=False, ready=False, select=False, uncertainty=False, dynamics=False, components=False, shaft=False):
     envelope = dict(housing_id_um=housing_id_um,insert_od_um=insert_od_um,
                     housing_radial_clearance_um=housing_radial_clearance_um,passage_radial_clearance_um=passage_radial_clearance_um)
     envelope = {name:value for name,value in envelope.items() if value is not None}
     offsets = {k:v for k,v in dict(housing_offset_um=housing_offset_um,passage_offset_um=passage_offset_um).items() if v is not None}
     angles = {k:v for k,v in dict(housing_angle_mrad=housing_angle_mrad,passage_angle_mrad=passage_angle_mrad).items() if v is not None}
-    if span_fit:
+    with_runout = runout or od_runout_um is not None or bore_runout_um is not None
+    if with_runout and not (runout or span_fit):
+        raise ValueError("Runout inputs require --runout or --span-fit")
+    if span_fit or runout:
         if rate_cap_n_s is not None:
             raise ValueError("--span-fit uses the documented 1070 N/s ramp")
         tilts = dict(housing=angles.get("housing_angle_mrad",.1),passage=angles.get("passage_angle_mrad",.053))
-        output = offset_fit_study(data,span_angles=tilts,**offsets,**envelope)
+        amplitudes = None
+        if with_runout:
+            amplitudes = dict(housing=(10 if runout else 0) if od_runout_um is None else od_runout_um,
+                              passage=(4 if runout else 0) if bore_runout_um is None else bore_runout_um)
+        output = offset_fit_study(data,span_angles=tilts,runout_um=amplitudes,**offsets,**envelope)
+        if amplitudes is not None:
+            output["radial_eccentricity_amplitudes_um"] = amplitudes
         output.update(angles_mrad=tilts,datum="Left support plane of the unloaded shaft")
         return output
     if angle_fit:
@@ -1177,6 +1191,9 @@ if __name__=="__main__":
     import argparse
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--runout",action="store_true",help="Replay same-position fit including pure OD and bore eccentricities")
+    parser.add_argument("--od-runout-um",type=float,help="OD center radial eccentricity amplitude in µm (10 for --runout)")
+    parser.add_argument("--bore-runout-um",type=float,help="Bore center radial eccentricity amplitude in µm (4 for --runout)")
     mode.add_argument("--span-fit",action="store_true",help="Evaluate bending and mating-axis drift at the same span location")
     mode.add_argument("--angle-fit",action="store_true",help="Screen independent stationary housing and insert axis tilts")
     parser.add_argument("--housing-angle-mrad",type=float,help="Housing tilt bound from the left support datum (default 0.1 mrad)")

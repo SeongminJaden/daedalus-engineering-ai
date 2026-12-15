@@ -3141,3 +3141,31 @@ def test_span_fit_inverse_angles_replay_selected_stock_at_boundary(monkeypatch):
             angles[side] = angle
             out = script.offset_fit_study(data,span_angles=angles)
             assert out["candidates"][0]["interfaces"][side]["passes"] is verdict
+
+
+def test_transfer_runout_separate_amplitudes_and_angle_replay(monkeypatch):
+    import json
+    import math
+    from pathlib import Path
+    from scripts import check_transfer_holding as script
+
+    data = Path(__file__).resolve().parents[1]/"docs/physical_ai"
+    out = script.study(data,runout=True)
+    assert out == json.loads((data/"offset-grip-transfer-runout.json").read_text())
+    baseline = json.loads((data/"offset-grip-transfer-span-fit.json").read_text())
+    pick = out["selected"]
+    reference = script.envelope_fit_study(data)
+    reference["qualified_stock"] = [r for r in reference["qualified_stock"] if r["bore_um"]==pick["bore_um"]]
+    monkeypatch.setattr(script,"envelope_fit_study",lambda *args,**kwargs:reference)
+    for side,amplitude in (("housing",10),("passage",4)):
+        free = baseline["selected"]["interfaces"][side]
+        loaded = pick["interfaces"][side]
+        assert free["remaining_radial_margin_um"]-loaded["remaining_radial_margin_um"] == pytest.approx(amplitude)
+        maximum = loaded["angle_capacity"]["maximum_mrad"]
+        assert maximum < free["angle_capacity"]["maximum_mrad"]
+        for angle,status in ((maximum,True),(math.nextafter(maximum,math.inf),False)):
+            options = {("housing_angle_mrad" if side=="housing" else "passage_angle_mrad"):angle}
+            assert (script.study(data,runout=True,**options)["selected"] is not None) is status
+    assert script.study(data,span_fit=True,bore_runout_um=5.01)["selected"] is None
+    with pytest.raises(ValueError):
+        script.study(data,runout=True,od_runout_um=-1)

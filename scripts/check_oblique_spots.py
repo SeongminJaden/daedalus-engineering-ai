@@ -16,9 +16,9 @@ from scripts.check_hinge_scan import spot_average
 from scripts.measure_roller_visibility import first_hits
 
 
-def measure(triangles,local,rot,step,*,registration=False):
+def measure(triangles,local,rot,step,*,registration=False,radius=50):
     """Head coordinates in micrometres, origin on the underside, rays along -Y."""
-    extent = 90 if registration else 40
+    extent = 40+radius if registration else 40
     grid = np.arange(-extent,extent+step,step)
     x,z = (local+np.array([(i,j) for i in grid for j in grid])[:,None,:]).transpose(2,0,1)
     tri = triangles @ rot
@@ -30,7 +30,7 @@ def measure(triangles,local,rot,step,*,registration=False):
     def means(values):
         field = spot_average(values.reshape(len(grid),len(grid),-1),int(40/step))
         stride = int(5/step)
-        return field[::stride,::stride].reshape(441,-1) if registration else field.ravel()
+        return field[::stride,::stride].reshape(-1,len(local)) if registration else field.ravel()
     world = np.stack([x,depth,z],axis=-1) @ rot.T
     return means(-depth),means(world[:,:,1]),np.hypot(world[:,:,0]-x,world[:,:,2]-z).max()
 
@@ -69,7 +69,15 @@ def centered_square(mask,grid):
     return dict(center_um=best,radius_um=5*(int(distance.max())-1))
 
 
-def registration_counts(mesh,pattern,stops,standoff,step,source,part,poses):
+def pose_matrix(axis,deg):
+    if isinstance(axis,str):
+        return Rotation.from_euler(axis,deg,degrees=True).as_matrix()
+    # Axis azimuth in XZ. Keep the total rotation at the housing tilt limit.
+    a = np.deg2rad(axis)
+    return Rotation.from_rotvec(np.deg2rad(deg)*np.array([np.cos(a),0,np.sin(a)])).as_matrix()
+
+
+def registration_counts(mesh,pattern,stops,standoff,step,source,part,poses,square=None):
     tray,j = map(int,(part or "bushing-1-8").split("-")[1:])
     x = (60+270*tray+(j%3-1)*70)*1000
     z = (-620-(j//3-1)*70)*1000
@@ -80,11 +88,19 @@ def registration_counts(mesh,pattern,stops,standoff,step,source,part,poses):
         pivot = np.array(center(angle,offset))*1000
         local = pattern @ np.array([[c,s],[-s,c]])-pivot
         visible = field_widths(local,(angle+45)%90,5,200)<=4500
+        radius = 50
+        if square:
+            radius = square["radius_um"]
+            dx,dz = square["center_um"]
+            local = local+[dx,dz]
+            ix,iz = (dx+50)//5,(dz+50)//5
+            r = radius//5
+            visible = visible.reshape(21,21,-1)[ix-r:ix+r+1,iz-r:iz+r+1].reshape(-1,len(local))
         tri = mesh.triangles*1e6-[x+pivot[0],787000+standoff,z+pivot[1]]
         values = []
         for axis,deg in poses:
-            rot = Rotation.from_euler(axis,deg,degrees=True).as_matrix()
-            _,h,_ = measure(tri,local,rot,step,registration=True)
+            rot = pose_matrix(axis,deg)
+            _,h,_ = measure(tri,local,rot,step,registration=True,radius=radius)
             absolute = abs(h+standoff)
             if source and (absolute[visible]>175).any():
                 raise ValueError("Source height outside gate")
@@ -142,14 +158,19 @@ def stop_minima(counts,window,pose_count):
     return {key:int(np.min(np.asarray(values[:pose_count])[:,window])) for key,values in counts.items()}
 
 
-def independent_study(meshes,pattern,stops,routes,standoff,step,source,grid,square,targets):
+def independent_study(meshes,pattern,stops,routes,standoff,step,source,grid,square,targets,diagonal=False):
     poses = [("x",0),("x",-2),("x",2),("z",-2),("z",2)]
     windows = [(2,10),(5,0),(5,5),(5,10)]
+    if diagonal:
+        poses.extend((a,2) for a in range(45,360,90))
+        poses.extend((a/2,2) for a in range(45,720,90))
+        windows = [(5,10),(9,10),(17,10)]
+    grid = grid[(np.abs(grid-square["center_um"])<=square["radius_um"]).all(axis=1)]
     samples = {case:{} for case in windows}
     for tray in range(4):
         for j in range(9):
             name = f"bushing-{tray}-{j}"
-            counts = registration_counts(meshes[name],pattern,stops,standoff,step,source,name,poses)
+            counts = registration_counts(meshes[name],pattern,stops,standoff,step,source,name,poses,square)
             for n,r in windows:
                 window = (np.abs(grid-square["center_um"])<=r).all(axis=1)
                 minima = stop_minima(counts,window,n)
@@ -165,7 +186,8 @@ def independent_study(meshes,pattern,stops,routes,standoff,step,source,grid,squa
     return cases
 
 
-def study(root,data,step=5,parts=False,registration=False,transfer=False,independent=False):
+def study(root,data,step=5,parts=False,registration=False,transfer=False,independent=False,diagonal=False):
+    independent = independent or diagonal
     transfer = transfer or independent
     raw = (data/"workcell-web-400-roll-travel.json").read_bytes()
     tilt = json.loads((data/"workcell-web-400-tilt.json").read_bytes())
@@ -193,7 +215,7 @@ def study(root,data,step=5,parts=False,registration=False,transfer=False,indepen
         meshes = {m.metadata["name"]:m for m in trimesh.load_scene(path,process=False).dump()}
         if independent:
             results[filename] = independent_study(meshes,pattern,stops,routes,standoff,step,
-                                                 filename=="workcell.glb",grid,square,targets)
+                                                 filename=="workcell.glb",grid,square,targets,diagonal)
             continue
         if transfer:
             masks = [{} for r in routes]
@@ -288,6 +310,7 @@ if __name__=="__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--step",type=float,choices=(2.5,5),default=5)
     mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--diagonal",action="store_true",help="Sweep horizontal tilt axes at a fixed two-degree amplitude")
     mode.add_argument("--independent",action="store_true",help="Allow a different registration and tilt at each stop")
     mode.add_argument("--transfer",action="store_true",help="Replay the frozen registration square across all trays")
     mode.add_argument("--registration",action="store_true",help="Replay bushing 1-8 across a shared registration grid")
