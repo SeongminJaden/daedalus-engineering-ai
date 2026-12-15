@@ -262,6 +262,47 @@ def export_collision_urdf(data, destination, *, max_error_um=None, manufacturing
     destination.write_text(_shaft_urdf(blank,mesh.name,collision_blank=envelope,sectors=sectors),encoding="utf-8")
 
 
+def check_collision_fit(path, housing_bore_mm, pin_diameter_mm, radial_clearance_mm=0.):
+    """Check coaxial cylindrical counterparts against the emitted axial box compound."""
+    from xml.etree import ElementTree as ET
+
+    if any(type(v) not in (float,int) or not math.isfinite(v) or v<0
+           for v in (housing_bore_mm,pin_diameter_mm,radial_clearance_mm)) or housing_bore_mm<=0 or pin_diameter_mm<=0:
+        raise ValueError("Housing and pin diameters must be positive and required radial clearance nonnegative")
+    root = ET.parse(path).getroot()
+    links = root.findall("link")
+    if root.tag!="robot" or len(links)!=1 or root.find("joint") is not None:
+        raise ValueError("Expected a standalone shaft link")
+    collisions = links[0].findall("collision")
+    if not collisions:
+        raise ValueError("The shaft link has no collision boxes")
+    inner,outer = math.inf,0.
+    for collision in collisions:
+        origin = collision.find("origin")
+        box = collision.find("geometry/box")
+        if origin is None or box is None or len(collision.find("geometry"))!=1:
+            raise ValueError("Expected a posed box in each collision geometry")
+        xyz = tuple(map(float,origin.get("xyz","").split()))
+        rpy = tuple(map(float,origin.get("rpy","").split()))
+        size = tuple(map(float,box.get("size","").split()))
+        if (any(len(a)!=3 for a in (xyz,rpy,size)) or not all(map(math.isfinite,xyz+rpy+size))
+                or min(size)<=0 or rpy[1:]!=(0.,0.)):
+            raise ValueError("Expected finite positive boxes with longitudinal axes parallel to X")
+        # Transform the YZ center into the box frame. Nearest and farthest
+        # radii on an axis-aligned rectangle follow from its two intervals.
+        c,sine = math.cos(rpy[0]),math.sin(rpy[0])
+        y = abs(xyz[1]*c+xyz[2]*sine)
+        z = abs(-xyz[1]*sine+xyz[2]*c)
+        inner = min(inner,math.hypot(max(0.,y-size[1]/2),max(0.,z-size[2]/2)))
+        outer = max(outer,math.hypot(y+size[1]/2,z+size[2]/2))
+    margins = dict(housing=housing_bore_mm/2-1000*outer-radial_clearance_mm,
+                   pin=1000*inner-pin_diameter_mm/2-radial_clearance_mm)
+    least = min(margins.values())
+    return dict(box_count=len(collisions),circumscribed_diameter_mm=2000*outer,open_diameter_mm=2000*inner,
+                housing_bore_mm=housing_bore_mm,pin_diameter_mm=pin_diameter_mm,required_radial_clearance_mm=radial_clearance_mm,
+                remaining_radial_margin_mm=margins,limiting_interfaces=[k for k,v in margins.items() if v==least],passes=least>=0)
+
+
 def audit_step(path, blank):
     """Read one annular solid and check its two open ends, axial extent and volume."""
     import build123d as cad
@@ -325,7 +366,15 @@ if __name__ == "__main__":
     parser.add_argument("--center-offset-um",type=float,help="Bound on rigid transverse centerline translation (radial µm)")
     parser.add_argument("--midpoint-tilt-deg",type=float,help="Maximum rigid shaft-axis tilt about its midpoint (degrees)")
     parser.add_argument("--static-bow",action="store_true",help="Include the live 105 N transfer study centerline and section rotation bounds")
+    mode.add_argument("--check-collision-fit",type=Path,help="Read an emitted URDF and report concentric radial fit as JSON")
+    parser.add_argument("--housing-bore-mm",type=float)
+    parser.add_argument("--pin-diameter-mm",type=float)
+    parser.add_argument("--radial-clearance-mm",type=float)
     args = parser.parse_args()
+    if args.check_collision_fit and (args.housing_bore_mm is None or args.pin_diameter_mm is None):
+        parser.error("--check-collision-fit requires --housing-bore-mm and --pin-diameter-mm")
+    if not args.check_collision_fit and any(v is not None for v in (args.housing_bore_mm,args.pin_diameter_mm,args.radial_clearance_mm)):
+        parser.error("Fit dimensions require --check-collision-fit")
     if args.static_bow and args.collision_urdf is None:
         parser.error("--static-bow requires --collision-urdf")
     if args.midpoint_tilt_deg is not None and args.collision_urdf is None:
@@ -336,7 +385,11 @@ if __name__ == "__main__":
         parser.error("--manufacturing-envelope requires --collision-urdf")
     if args.max_diametral_error_um is not None and args.collision_urdf is None:
         parser.error("--max-diametral-error-um requires --collision-urdf")
-    if args.collision_urdf:
+    if args.check_collision_fit:
+        import json
+        print(json.dumps(check_collision_fit(args.check_collision_fit,args.housing_bore_mm,args.pin_diameter_mm,
+                                             args.radial_clearance_mm or 0.),indent=2,allow_nan=False))
+    elif args.collision_urdf:
         export_collision_urdf(root/"docs/physical_ai",args.collision_urdf,max_error_um=args.max_diametral_error_um,
                               manufacturing_envelope=args.manufacturing_envelope,center_offset_um=args.center_offset_um or 0.,
                               tilt_deg=args.midpoint_tilt_deg or 0.,static_bow=args.static_bow)

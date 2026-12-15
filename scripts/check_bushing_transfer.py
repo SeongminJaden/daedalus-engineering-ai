@@ -11,7 +11,7 @@ from scripts.check_hinge_scan import spot_average
 from scripts.measure_roller_visibility import first_hits
 
 
-def read_spots(meshes, name, center, offsets, step, dense=False):
+def ray_heights(meshes, name, center, offsets, step):
     # Include the ±50 µm shift and 40 µm half spot around each fixed site.
     axis = np.arange(-90,90+step,step)
     grid = np.array([(x,z) for x in axis for z in axis])
@@ -29,7 +29,11 @@ def read_spots(meshes, name, center, offsets, step, dense=False):
     depth,owners = first_hits(parts,1,1,x,z)
     if not (owners==name).all():
         raise ValueError(f"Unexpected first hit at {name}")
-    field = ((depth-.787)*1000).reshape(len(axis),len(axis),len(offsets))
+    return ((depth-.787)*1000).reshape(len(axis),len(axis),len(offsets))
+
+
+def read_spots(meshes, name, center, offsets, step, dense=False):
+    field = ray_heights(meshes,name,center,offsets,step)
     averaged = spot_average(field,int(40/step))
     if dense:
         return averaged.reshape(-1,len(offsets))

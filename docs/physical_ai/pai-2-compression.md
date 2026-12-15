@@ -4883,6 +4883,30 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Individual rays at the final exposure
+
+The fastest decoded handoff requires **257 to 489 µm** for the sampled
+rays, compared with 259 to 487 µm for the spot means. The common range
+across the source and three decoded schedules increases from 174 to
+489 µm for means to **174 to 491 µm** for individual rays.
+
+| Peak lift (µm) | Spot means (µm) | Individual rays (µm) |
+| ---: | ---: | ---: |
+| 0 (source) | 174 to 325 | 174 to 325 |
+| 324 | 261 to 489 | 259 to 491 |
+| 323 | 260 to 488 | 258 to 490 |
+| 322 | 259 to 487 | 257 to 489 |
+
+The full-scene first-hit check used the same 125 visible spot and
+registration pairs and the same ±75 µm combined allowance as the
+mean calculation. The height extrema agreed at 5, 2.5 and 1.25 µm
+pitch. The finest grid has 4,225 rays per square, with positions
+shared between overlapping registrations. These are sampled extrema
+for a level head. They do not bound features between rays.
+
+Run `python -m scripts.check_handoff_range --rays` to regenerate
+the [per-mesh range comparison](workcell-web-400-handoff-rays.json).
+
 ### Range at the final exposure
 
 The final 90° view at −750 µm offset on bushing-2-8 retains five

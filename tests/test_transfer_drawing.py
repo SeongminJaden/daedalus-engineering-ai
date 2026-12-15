@@ -277,3 +277,34 @@ def test_static_bow_collision_bounds_live_supported_annulus(tmp_path):
     _,cy,cz = map(float,box.find("origin").get("xyz").split())
     assert 2*(math.hypot(cy,cz)+dy/2)*1000 == pytest.approx(19.48653290304703+2e3*(
         bounds["section_point_motion_m"]+bounds["center_displacement_m"]),abs=1e-8)
+
+
+def test_loaded_collision_housing_and_pin_fit(tmp_path):
+    data = Path(__file__).resolve().parents[1]/"docs/physical_ai"
+    path = tmp_path/"fit.urdf"
+    drawing.export_collision_urdf(data,path,manufacturing_envelope=True,center_offset_um=50,
+                                  tilt_deg=.05,max_error_um=5,static_bow=True)
+    report = drawing.check_collision_fit(path,19.7,13.9,.08)
+    assert report["passes"] and report["limiting_interfaces"] == ["housing"]
+    assert report["remaining_radial_margin_mm"] == pytest.approx({"housing":.00147175688,"pin":.00815474401})
+    assert not drawing.check_collision_fit(path,19.69,13.9,.08)["passes"]
+    fail = drawing.check_collision_fit(path,19.7,13.93,.08)
+    assert not fail["passes"] and fail["limiting_interfaces"]==["pin"]
+    with pytest.raises(ValueError):
+        drawing.check_collision_fit(data/"transfer-shaft-visual.urdf",20,14,.1)
+    for diameters in ((0,14,.1),(20,float("nan"),.1),(20,14,-.1)):
+        with pytest.raises(ValueError):
+            drawing.check_collision_fit(path,*diameters)
+
+
+def test_collision_fit_uses_off_center_box_geometry(tmp_path):
+    # 2x4 mm transverse rectangle centered at Y=4 mm, Z=5 mm.
+    path = tmp_path/"box.urdf"
+    path.write_text('<robot name="r"><link name="s"><collision><origin xyz="0 .004 .005" rpy="0 0 0"/>'
+                    '<geometry><box size=".2 .002 .004"/></geometry></collision></link></robot>')
+    fit = drawing.check_collision_fit(path,30,1)
+    assert fit["open_diameter_mm"] == pytest.approx(2*math.hypot(3,3))
+    assert fit["circumscribed_diameter_mm"] == pytest.approx(2*math.hypot(5,7))
+    path.write_text(path.read_text().replace('rpy="0 0 0"','rpy="0 .1 0"'))
+    with pytest.raises(ValueError):
+        drawing.check_collision_fit(path,30,1)

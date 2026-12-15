@@ -423,6 +423,7 @@ and compare joint reactions across mounting tolerances.
 at the same tool-fixed application point.
 The [shaft collision URDF](docs/physical_ai/transfer-shaft-collision.urdf) uses
 72 overlapping boxes to preserve the bore and shares the visual OBJ below.
+Run `--check-collision-fit` on an exported shaft to check radial margins against a housing and pin.
 Include `--static-bow` for the 105 N midspan load, support settlement and section rotation.
 Add `--midpoint-tilt-deg 0.05` to enclose tilted shaft ends in the collision model.
 Use `--center-offset-um 50` for a 50 µm radial bound on parallel shaft displacement.
@@ -987,6 +988,7 @@ Each row describes a task check on a synthetic source asset and its downloaded G
 | [AprilTag · 398](docs/physical_ai/fiducial-web-398.json) | All four readable reference views retained ID 17. Corner RMS displacement ranged from 1.50 to 2.29 pixels. Two additional views were readable only after optimization. |
 | [Mirrored gripper jaws · 409](docs/physical_ai/mirrored-jaws-web-409.json) | An instanced right jaw reflected across X retained its handed tip after optimization. The 44 mm stem and 30 mm tip gaps survived in a two-mesh return. Removing the reflection locally opened the tip to 37 mm. [Matched controls](docs/physical_ai/mirrored-jaws-001.json). The returned tips retained the same [120 mm² of opposed, inward-facing area](docs/physical_ai/mirrored-jaws-web-409-pads.json). A 32 mm gauge reached the 30 mm shoulder on both triangle meshes; using [one convex hull per jaw](docs/physical_ai/mirrored-jaws-web-409-entry.json) predicted contact 4.286 mm earlier. A [two-box-per-jaw MuJoCo fixture](docs/physical_ai/mirrored-jaws-web-409.xml) restored the 30 mm contact transition. A 29 mm gauge [cleared at ±0.4 mm lateral offset and contacted at ±0.6 mm](docs/physical_ai/execution_log.md#web-job-409--lateral-positioning-tolerance-during-jaw-entry) on both meshes. |
 | [Hinged fixture cover · 411](docs/physical_ai/pai-2-compression.md#web-job-411--hinge-replay) | The optimizer folded the cover into its named hinge. A 90° rotation about that node reproduced the reference tip within 0.000002 mm. The cover lost its independent node name. |
+| [Individual rays · 400](docs/physical_ai/pai-2-compression.md#individual-rays-at-the-final-exposure) | The decoded exposure requires 2 µm more range at each end than the spot means suggest. |
 | [Final exposure · 400](docs/physical_ai/pai-2-compression.md#range-at-the-final-exposure) | The level inspection head needs a common spot-mean range of 174 to 489 µm across the source and three decoded schedules. |
 | [Final approach · 400](docs/physical_ai/pai-2-compression.md#final-approach-and-height-reset) | Matching the approach and home heights saves 12.889 ms despite a 5 ms longer return. |
 | [Combined tracking errors · 400](docs/physical_ai/pai-2-compression.md#vertical-tracking-and-phase-error) | With 50 µm downward error and ±5 ms phase shift, the 348.105 ms schedule needs a 52 µm lift bias at both endpoints and throughout the return. |

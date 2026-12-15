@@ -1644,3 +1644,38 @@ def test_handoff_range_rounds_outward_and_tracks_exposure_height():
     assert decoded["max_step_difference_um"]<.002
     assert [c["required_um"] for c in decoded["cases"]]==[[261,489],[260,488],[259,487]]
     assert all(c["standoff_um"]==c["peak_um"]+64 for c in decoded["cases"])
+
+
+def test_ray_extrema_ignore_unselected_shifts_and_sites():
+    from scripts.check_handoff_range import ray_extrema
+
+    field = np.zeros((37,37,2))
+    field[0,0,0] = 100
+    field[36,36,1] = -500
+    field[20,20,1] = -3
+    field[36,36,0] = 4
+    visible = np.zeros((441,2),dtype=bool)
+    visible[-1,0] = True
+    visible[10*21+10,1] = True
+    result = ray_extrema(field,5,visible)
+    assert result==dict(min_um=-3,max_um=4,step_um=5,samples_per_spot=289)
+
+
+def test_final_exposure_individual_ray_range_contains_spot_means():
+    import json
+
+    data = REFERENCE.parent
+    report = json.loads((data/"workcell-web-400-handoff-rays.json").read_text())
+    control = json.loads((data/"workcell-web-400-handoff-range.json").read_text())
+    assert report["inputs"]==control["inputs"]
+    assert report["common_um"]==[174,491]
+    for name,result in report["results"].items():
+        extrema = result["ray_extrema"]
+        assert [row["samples_per_spot"] for row in extrema]==[289,1089,4225]
+        assert all(row["min_um"]==extrema[0]["min_um"] and row["max_um"]==extrema[0]["max_um"]
+                   for row in extrema)
+        margin = 2 if name=="decoded.glb" else 0
+        for case,prior in zip(result["cases"],control["results"][name]["cases"],strict=True):
+            low,high = prior["required_um"]
+            assert case["mean_required_um"]==[low,high]
+            assert case["required_um"]==[low-margin,high+margin]

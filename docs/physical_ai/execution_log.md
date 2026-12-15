@@ -14145,3 +14145,17 @@ requires a common 174 to 489 µm spot-mean interval at level. Next,
 check individual ray extrema and compare with the mean bounds. WEB
 guide checked. Login still blocks refreshing the last confirmed 13
 pending reports and 43 credits. No upload or report.
+
+### Radial fit from collision boxes and individual ray range
+
+2026-12-16 KST. The loaded shaft fit example leaves 1.472 µm at the
+housing and 8.155 µm at the pin after an 80 µm radial reserve. This
+checks straight concentric interfaces against the exported boxes.
+The housing fails at 19.690 mm ID and the pin fails at 13.930 mm OD
+when each is changed independently.
+
+The [job 400 ray study](pai-2-compression.md#individual-rays-at-the-final-exposure)
+requires a common 174 to 491 µm interval. Next, test for extrema between
+rays by clipping projected surface triangles at the spot boundaries.
+The guide was checked. WEB sign-in still blocks refreshing the last
+confirmed 13 pending reports and 43 credits. No upload or new report.
