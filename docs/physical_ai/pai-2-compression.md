@@ -4883,6 +4883,32 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Return time with endpoint transitions
+
+At bushing-2-8 the decoded surface leaves 14.999 and 55.600 µm at the
+return endpoints before lift. Start at 86 µm lift and finish at 45 µm
+to retain the 100 µm reserve. The source needs no lift and takes
+321.105 ms in this motion model.
+
+| Decoded profile | Straight runs | Entry (ms) | Return (ms) | Exit (ms) | Total (ms) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Fixed | 1 | 86.255 | 321.105 | 95.289 | 502.650 |
+| 16 segments, unrestricted slope | 5 | 31.623 | 600.862 | 84.853 | 717.337 |
+| 16 segments, 1% slope limit | 3 | 59.755 | 481.607 | 92.343 | 633.705 |
+| 32 segments, 1% slope limit | 3 | 59.755 | 491.407 | 90.834 | 641.996 |
+
+Each profile rises to 272 µm and descends once, giving 413 µm of total
+vertical travel. The local profiles shorten the endpoint moves but
+require stops at changes in slope. The fixed lift therefore minimizes
+time among these four profiles. The model merges collinear segments,
+synchronizes vertical and planar progress and assumes rest at each turn.
+Planar limits are 100 mm/s and 1000 mm/s². Illustrative vertical limits
+are 10 mm/s and 100 mm/s². Times exclude roll, settling, jerk limits
+and controller blending. No machine timing was measured.
+
+Run `python -m scripts.check_return_contact --timing` to reproduce the
+[endpoint and timing record](workcell-web-400-return-timing.json).
+
 ### Fixed and local return lift
 
 For the nominal 22.111 mm return at bushing-2-8, a fixed 272 µm lift

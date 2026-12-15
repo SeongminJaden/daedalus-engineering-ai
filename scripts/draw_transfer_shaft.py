@@ -93,7 +93,7 @@ def render_urdf(data):
     return _shaft_urdf(blank)
 
 
-def _shaft_urdf(blank, mesh_filename=None):
+def _shaft_urdf(blank, mesh_filename=None, collision=False):
     from xml.etree import ElementTree as ET
 
     length = blank.length_mm/1000
@@ -114,6 +114,22 @@ def _shaft_urdf(blank, mesh_filename=None):
         visual = ET.SubElement(link,"visual")
         geometry = ET.SubElement(visual,"geometry")
         ET.SubElement(geometry,"mesh",filename=mesh_filename)
+    if collision:
+        sectors = 72
+        half = math.pi/sectors
+        # A wedge has radial projection [inner*cos(half), outer] and tangential
+        # projection within ±outer*sin(half). Pad for floating-point transforms.
+        guard = 1e-12
+        low,high = inner*math.cos(half)-guard,outer+guard
+        tangent = outer*math.sin(half)+guard
+        center = (low+high)/2
+        for i in range(sectors):
+            theta = i*math.tau/sectors
+            box = ET.SubElement(link,"collision",name=f"annulus_{i:02d}")
+            ET.SubElement(box,"origin",xyz=f"{length/2} {center*math.cos(theta)} {center*math.sin(theta)}",
+                          rpy=f"{theta} 0 0")
+            geometry = ET.SubElement(box,"geometry")
+            ET.SubElement(geometry,"box",size=f"{length} {high-low} {2*tangent}")
     ET.indent(robot,space="  ")
     return ET.tostring(robot,encoding="unicode",xml_declaration=True)+"\n"
 
@@ -123,10 +139,15 @@ def export_visual_urdf(data, destination):
     if destination.suffix.lower()!=".urdf":
         raise ValueError("Use a .urdf destination for the visual link")
     blank = selected_shaft(data)
+    mesh = destination.with_suffix(".obj")
+    mesh.write_text(_visual_obj(blank),encoding="ascii")
+    destination.write_text(_shaft_urdf(blank,mesh.name),encoding="utf-8")
+
+
+def _visual_obj(blank):
     outer,bore = blank.od_mm/2000,blank.bore_mm/2000
     # Rounding the segment count up to a multiple of four preserves the OD extrema.
     sectors = 4*math.ceil(math.pi/(4*math.acos(1-10e-6/outer)))
-    mesh = destination.with_suffix(".obj")
     lines = ["# Transfer shaft blank. Coordinates in metres, +X from left end.",
              "o transfer_shaft"]
     for x,radius in ((0,outer),(blank.length_mm/1000,outer),(0,bore),(blank.length_mm/1000,bore)):
@@ -142,8 +163,21 @@ def export_visual_urdf(data, destination):
                      (sectors+i,sectors+j,3*sectors+j,3*sectors+i)):
             a,b,c,d = (k+1 for k in quad)
             lines.extend((f"f {a} {b} {c}",f"f {a} {c} {d}"))
-    mesh.write_text("\n".join(lines)+"\n",encoding="ascii")
-    destination.write_text(_shaft_urdf(blank,mesh.name),encoding="utf-8")
+    return "\n".join(lines)+"\n"
+
+
+def export_collision_urdf(data, destination):
+    if destination.suffix.lower()!=".urdf":
+        raise ValueError("Use a .urdf destination for the collision link")
+    blank = selected_shaft(data)
+    mesh = destination.with_name("transfer-shaft-visual.obj")
+    content = _visual_obj(blank)
+    if mesh.exists():
+        if mesh.read_text(encoding="ascii")!=content:
+            raise ValueError("Existing visual OBJ differs from the selected shaft")
+    else:
+        mesh.write_text(content,encoding="ascii")
+    destination.write_text(_shaft_urdf(blank,mesh.name,collision=True),encoding="utf-8")
 
 
 def audit_step(path, blank):
@@ -203,8 +237,11 @@ if __name__ == "__main__":
     mode.add_argument("--step",type=Path,help="Export and verify nominal STEP instead of SVG")
     mode.add_argument("--urdf",type=Path,help="Export a single inertial link in SI units")
     mode.add_argument("--visual-urdf",type=Path,help="Export a visual URDF and adjacent bore-preserving OBJ in metres")
+    mode.add_argument("--collision-urdf",type=Path,help="Export an annular box-compound collision link and reference the visual OBJ")
     args = parser.parse_args()
-    if args.visual_urdf:
+    if args.collision_urdf:
+        export_collision_urdf(root/"docs/physical_ai",args.collision_urdf)
+    elif args.visual_urdf:
         export_visual_urdf(root/"docs/physical_ai",args.visual_urdf)
     elif args.urdf:
         args.urdf.write_text(render_urdf(root/"docs/physical_ai"),encoding="utf-8")

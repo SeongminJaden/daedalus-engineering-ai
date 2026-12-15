@@ -1475,3 +1475,36 @@ def test_return_lift_distance_average_and_slope():
         assert np.isclose(row["mean_um"],np.mean((v[1:]+v[:-1])/2))
         if row["slope_limit_um_mm"]:
             assert max(abs(np.diff(v)))*row["segments"]/report["length_mm"]<=10+1e-10
+
+
+def test_return_time_includes_both_transitions_and_axis_limits():
+    from scripts.check_return_contact import transition_cost
+
+    # A continuous 1 mm ascent over 10 mm. Vertical acceleration limits
+    # the triangular move, while an intermediate collinear node adds no stop.
+    profile = dict(segments=2,slope_limit_um_mm=None,lift_um=[0,500,1000])
+    row = transition_cost(profile,10,[0,0],100,1000,10,25)
+    assert row["straight_runs"]==1
+    assert np.isclose(row["return_ms"],400)
+    assert np.isclose(row["total_ms"],800)
+    assert row["vertical_travel_um"]==2000
+
+
+def test_return_profiles_share_endpoint_reserve_and_travel():
+    import json
+    from scripts.check_return_contact import transition_cost
+
+    timing = json.loads(REFERENCE.with_name("workcell-web-400-return-timing.json").read_text())
+    lift = json.loads(REFERENCE.with_name("workcell-web-400-return-lift.json").read_text())
+    for key in ("route_sha256","sha256","target","length_mm"):
+        assert timing[key]==lift[key]
+    for mesh,row in timing["results"].items():
+        endpoints = np.maximum(0,np.ceil(100-np.array(row["endpoint_gap_um"])))
+        assert endpoints.tolist()==row["endpoint_lift_um"]
+        for profile,cost in zip(lift["results"][mesh],row["costs"],strict=True):
+            replay = transition_cost(profile,timing["length_mm"],endpoints,**row["limits_mm_s_and_mm_s2"])
+            for k,v in replay.items():
+                assert cost[k]==v or np.isclose(cost[k],v)
+            assert cost["vertical_travel_um"]==(413 if mesh=="decoded.glb" else 0)
+    fixed,free,coarse,fine = timing["results"]["decoded.glb"]["costs"]
+    assert fixed["total_ms"]<coarse["total_ms"]<fine["total_ms"]<free["total_ms"]

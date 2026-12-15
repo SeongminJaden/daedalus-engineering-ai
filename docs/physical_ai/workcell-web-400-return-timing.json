@@ -1,0 +1,135 @@
+{
+  "target": "bushing-2-8",
+  "sha256": {
+    "workcell.glb": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+    "decoded.glb": "37e6db59740c0376ad0824230ffd6ae00113530ef4f37d8edb8c2a03b02629cb"
+  },
+  "route_sha256": "3abaf99b77af96014b6128dd75fe6af93744a4788ec63a144e8daaba74ec35c8",
+  "start_xz_mm": [
+    0.750000000000001,
+    16.005
+  ],
+  "end_xz_mm": [
+    16.005,
+    0.0
+  ],
+  "length_mm": 22.110518989838294,
+  "results": {
+    "workcell.glb": {
+      "endpoint_gap_um": [
+        249.9995231628418,
+        249.9995231628418
+      ],
+      "endpoint_lift_um": [
+        0.0,
+        0.0
+      ],
+      "limits_mm_s_and_mm_s2": {
+        "speed": 100,
+        "acceleration": 1000,
+        "z_speed": 10,
+        "z_acceleration": 100
+      },
+      "costs": [
+        {
+          "segments": 1,
+          "slope_limit_um_mm": null,
+          "straight_runs": 1,
+          "entry_ms": 0.0,
+          "return_ms": 321.10518989838295,
+          "exit_ms": 0.0,
+          "total_ms": 321.10518989838295,
+          "vertical_travel_um": 0.0
+        },
+        {
+          "segments": 16,
+          "slope_limit_um_mm": null,
+          "straight_runs": 1,
+          "entry_ms": 0.0,
+          "return_ms": 321.10518989838295,
+          "exit_ms": 0.0,
+          "total_ms": 321.10518989838295,
+          "vertical_travel_um": 0.0
+        },
+        {
+          "segments": 16,
+          "slope_limit_um_mm": 10,
+          "straight_runs": 1,
+          "entry_ms": 0.0,
+          "return_ms": 321.10518989838295,
+          "exit_ms": 0.0,
+          "total_ms": 321.10518989838295,
+          "vertical_travel_um": 0.0
+        },
+        {
+          "segments": 32,
+          "slope_limit_um_mm": 10,
+          "straight_runs": 1,
+          "entry_ms": 0.0,
+          "return_ms": 321.10518989838295,
+          "exit_ms": 0.0,
+          "total_ms": 321.10518989838295,
+          "vertical_travel_um": 0.0
+        }
+      ]
+    },
+    "decoded.glb": {
+      "endpoint_gap_um": [
+        14.999422993571187,
+        55.60049809997403
+      ],
+      "endpoint_lift_um": [
+        86.0,
+        45.0
+      ],
+      "limits_mm_s_and_mm_s2": {
+        "speed": 100,
+        "acceleration": 1000,
+        "z_speed": 10,
+        "z_acceleration": 100
+      },
+      "costs": [
+        {
+          "segments": 1,
+          "slope_limit_um_mm": null,
+          "straight_runs": 1,
+          "entry_ms": 86.2554346113913,
+          "return_ms": 321.10518989838295,
+          "exit_ms": 95.28903399657277,
+          "total_ms": 502.649658506347,
+          "vertical_travel_um": 413.0
+        },
+        {
+          "segments": 16,
+          "slope_limit_um_mm": null,
+          "straight_runs": 5,
+          "entry_ms": 31.622776601683793,
+          "return_ms": 600.8616839493715,
+          "exit_ms": 84.8528137423857,
+          "total_ms": 717.3372742934409,
+          "vertical_travel_um": 413.0
+        },
+        {
+          "segments": 16,
+          "slope_limit_um_mm": 10,
+          "straight_runs": 3,
+          "entry_ms": 59.75499290250396,
+          "return_ms": 481.60702727325105,
+          "exit_ms": 92.34303993942393,
+          "total_ms": 633.7050601151789,
+          "vertical_travel_um": 413.0
+        },
+        {
+          "segments": 32,
+          "slope_limit_um_mm": 10,
+          "straight_runs": 3,
+          "entry_ms": 59.75499290250393,
+          "return_ms": 491.4068288054509,
+          "exit_ms": 90.83422008186707,
+          "total_ms": 641.9960417898218,
+          "vertical_travel_um": 413.0
+        }
+      ]
+    }
+  }
+}

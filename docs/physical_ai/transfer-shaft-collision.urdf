@@ -1,0 +1,447 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot name="transfer_shaft_blank">
+  <link name="transfer_shaft">
+    <inertial>
+      <origin xyz="0.1 0 0" rpy="0 0 0" />
+      <mass value="0.19492804594882754" />
+      <inertia ixx="1.409775338737453e-05" ixy="0" ixz="0" iyy="0.0006568090298564459" iyz="0" izz="0.0006568090298564459" />
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="transfer-shaft-visual.obj" />
+      </geometry>
+    </visual>
+    <collision name="annulus_00">
+      <origin xyz="0.1 0.008419549803234234 0.0" rpy="0.0 0 0" />
+      <geometry>
+        <box size="0.2 0.002352900395531532 0.0008371432843155285" />
+      </geometry>
+    </collision>
+    <collision name="annulus_01">
+      <origin xyz="0.1 0.008387510874301344 0.0007338121167017789" rpy="0.08726646259971647 0 0" />
+      <geometry>
+        <box size="0.2 0.002352900395531532 0.0008371432843155285" />
+      </geometry>
+    </collision>
+    <collision name="annulus_02">
+      <origin xyz="0.1 0.008291637923097485 0.0014620394801075868" rpy="0.17453292519943295 0 0" />
+      <geometry>
+        <box size="0.2 0.002352900395531532 0.0008371432843155285" />
+      </geometry>
+    </collision>
+    <collision name="annulus_03">
+      <origin xyz="0.1 0.00813266060067099 0.002179139840266201" rpy="0.2617993877991494 0 0" />
+      <geometry>
+        <box size="0.2 0.002352900395531532 0.0008371432843155285" />
+      </geometry>
+    </collision>
+    <collision name="annulus_04">
+      <origin xyz="0.1 0.007911788820438657 0.0028796556304397786" rpy="0.3490658503988659 0 0" />
+      <geometry>
+        <box size="0.2 0.002352900395531532 0.0008371432843155285" />
+      </geometry>
+    </collision>
+    <collision name="annulus_05">
+      <origin xyz="0.1 0.00763070355001408 0.0035582555024821004" rpy="0.4363323129985824 0 0" />
+      <geometry>
+        <box size="0.2 0.002352900395531532 0.0008371432843155285" />
+      </geometry>
+    </collision>
+    <collision name="annulus_06">
+      <origin xyz="0.1 0.0072915440180291195 0.004209774901617116" rpy="0.5235987755982988 0 0" />
+      <geometry>
+        <box size="0.2 0.002352900395531532 0.0008371432843155285" />
+      </geometry>
+    </collision>
+    <collision name="annulus_07">
+      <origin xyz="0.1 0.0068968914333123015 0.004829255371819243" rpy="0.6108652381980153 0 0" />
+      <geometry>
+        <box size="0.2 0.002352900395531532 0.0008371432843155285" />
+      </geometry>
+    </collision>
+    <collision name="annulus_08">
+      <origin xyz="0.1 0.00644974934033107 0.0054119822926577054" rpy="0.6981317007977318 0 0" />
+      <geometry>
+        <box size="0.2 0.002352900395531532 0.0008371432843155285" />
+      </geometry>
+    </collision>
+    <collision name="annulus_09">
+      <origin xyz="0.1 0.00595352076040479 0.005953520760404789" rpy="0.7853981633974483 0 0" />
+      <geometry>
+        <box size="0.2 0.002352900395531532 0.0008371432843155285" />
+      </geometry>
+    </collision>
+    <collision name="annulus_10">
+      <origin xyz="0.1 0.005411982292657706 0.00644974934033107" rpy="0.8726646259971648 0 0" />
+      <geometry>
+        <box size="0.2 0.002352900395531532 0.0008371432843155285" />
+      </geometry>
+    </collision>
+    <collision name="annulus_11">
+      <origin xyz="0.1 0.004829255371819244 0.006896891433312301" rpy="0.9599310885968811 0 0" />
+      <geometry>
+        <box size="0.2 0.002352900395531532 0.0008371432843155285" />
+      </geometry>
+    </collision>
+    <collision name="annulus_12">
+      <origin xyz="0.1 0.004209774901617118 0.007291544018029119" rpy="1.0471975511965976 0 0" />
+      <geometry>
+        <box size="0.2 0.002352900395531532 0.0008371432843155285" />
+      </geometry>
+    </collision>
+    <collision name="annulus_13">
+      <origin xyz="0.1 0.0035582555024821004 0.00763070355001408" rpy="1.1344640137963142 0 0" />
+      <geometry>
+        <box size="0.2 0.002352900395531532 0.0008371432843155285" />
+      </geometry>
+    </collision>
+    <collision name="annulus_14">
+      <origin xyz="0.1 0.0028796556304397794 0.007911788820438656" rpy="1.2217304763960306 0 0" />
+      <geometry>
+        <box size="0.2 0.002352900395531532 0.0008371432843155285" />
+      </geometry>
+    </collision>
+    <collision name="annulus_15">
+      <origin xyz="0.1 0.0021791398402662026 0.00813266060067099" rpy="1.308996938995747 0 0" />
+      <geometry>
+        <box size="0.2 0.002352900395531532 0.0008371432843155285" />
+      </geometry>
+    </collision>
+    <collision name="annulus_16">
+      <origin xyz="0.1 0.0014620394801075874 0.008291637923097485" rpy="1.3962634015954636 0 0" />
+      <geometry>
+        <box size="0.2 0.002352900395531532 0.0008371432843155285" />
+      </geometry>
+    </collision>
+    <collision name="annulus_17">
+      <origin xyz="0.1 0.0007338121167017786 0.008387510874301344" rpy="1.4835298641951802 0 0" />
+      <geometry>
+        <box size="0.2 0.002352900395531532 0.0008371432843155285" />
+      </geometry>
+    </collision>
+    <collision name="annulus_18">
+      <origin xyz="0.1 5.155487358396266e-19 0.008419549803234234" rpy="1.5707963267948966 0 0" />
+      <geometry>
+        <box size="0.2 0.002352900395531532 0.0008371432843155285" />
+      </geometry>
+    </collision>
+    <collision name="annulus_19">
+      <origin xyz="0.1 -0.0007338121167017776 0.008387510874301344" rpy="1.658062789394613 0 0" />
+      <geometry>
+        <box size="0.2 0.002352900395531532 0.0008371432843155285" />
+      </geometry>
+    </collision>
+    <collision name="annulus_20">
+      <origin xyz="0.1 -0.0014620394801075863 0.008291637923097485" rpy="1.7453292519943295 0 0" />
+      <geometry>
+        <box size="0.2 0.002352900395531532 0.0008371432843155285" />
+      </geometry>
+    </collision>
+    <collision name="annulus_21">
+      <origin xyz="0.1 -0.0021791398402662017 0.00813266060067099" rpy="1.8325957145940461 0 0" />
+      <geometry>
+        <box size="0.2 0.002352900395531532 0.0008371432843155285" />
+      </geometry>
+    </collision>
+    <collision name="annulus_22">
+      <origin xyz="0.1 -0.002879655630439777 0.007911788820438657" rpy="1.9198621771937623 0 0" />
+      <geometry>
+        <box size="0.2 0.002352900395531532 0.0008371432843155285" />
+      </geometry>
+    </collision>
+    <collision name="annulus_23">
+      <origin xyz="0.1 -0.003558255502482099 0.007630703550014081" rpy="2.007128639793479 0 0" />
+      <geometry>
+        <box size="0.2 0.002352900395531532 0.0008371432843155285" />
+      </geometry>
+    </collision>
+    <collision name="annulus_24">
+      <origin xyz="0.1 -0.0042097749016171155 0.0072915440180291195" rpy="2.0943951023931953 0 0" />
+      <geometry>
+        <box size="0.2 0.002352900395531532 0.0008371432843155285" />
+      </geometry>
+    </collision>
+    <collision name="annulus_25">
+      <origin xyz="0.1 -0.004829255371819244 0.006896891433312301" rpy="2.181661564992912 0 0" />
+      <geometry>
+        <box size="0.2 0.002352900395531532 0.0008371432843155285" />
+      </geometry>
+    </collision>
+    <collision name="annulus_26">
+      <origin xyz="0.1 -0.005411982292657706 0.00644974934033107" rpy="2.2689280275926285 0 0" />
+      <geometry>
+        <box size="0.2 0.002352900395531532 0.0008371432843155285" />
+      </geometry>
+    </collision>
+    <collision name="annulus_27">
+      <origin xyz="0.1 -0.005953520760404789 0.00595352076040479" rpy="2.356194490192345 0 0" />
+      <geometry>
+        <box size="0.2 0.002352900395531532 0.0008371432843155285" />
+      </geometry>
+    </collision>
+    <collision name="annulus_28">
+      <origin xyz="0.1 -0.006449749340331069 0.005411982292657707" rpy="2.443460952792061 0 0" />
+      <geometry>
+        <box size="0.2 0.002352900395531532 0.0008371432843155285" />
+      </geometry>
+    </collision>
+    <collision name="annulus_29">
+      <origin xyz="0.1 -0.006896891433312302 0.004829255371819242" rpy="2.530727415391778 0 0" />
+      <geometry>
+        <box size="0.2 0.002352900395531532 0.0008371432843155285" />
+      </geometry>
+    </collision>
+    <collision name="annulus_30">
+      <origin xyz="0.1 -0.007291544018029118 0.00420977490161712" rpy="2.617993877991494 0 0" />
+      <geometry>
+        <box size="0.2 0.002352900395531532 0.0008371432843155285" />
+      </geometry>
+    </collision>
+    <collision name="annulus_31">
+      <origin xyz="0.1 -0.00763070355001408 0.003558255502482101" rpy="2.705260340591211 0 0" />
+      <geometry>
+        <box size="0.2 0.002352900395531532 0.0008371432843155285" />
+      </geometry>
+    </collision>
+    <collision name="annulus_32">
+      <origin xyz="0.1 -0.007911788820438656 0.00287965563043978" rpy="2.792526803190927 0 0" />
+      <geometry>
+        <box size="0.2 0.002352900395531532 0.0008371432843155285" />
+      </geometry>
+    </collision>
+    <collision name="annulus_33">
+      <origin xyz="0.1 -0.00813266060067099 0.0021791398402661996" rpy="2.879793265790644 0 0" />
+      <geometry>
+        <box size="0.2 0.002352900395531532 0.0008371432843155285" />
+      </geometry>
+    </collision>
+    <collision name="annulus_34">
+      <origin xyz="0.1 -0.008291637923097485 0.0014620394801075861" rpy="2.9670597283903604 0 0" />
+      <geometry>
+        <box size="0.2 0.002352900395531532 0.0008371432843155285" />
+      </geometry>
+    </collision>
+    <collision name="annulus_35">
+      <origin xyz="0.1 -0.008387510874301344 0.0007338121167017791" rpy="3.0543261909900767 0 0" />
+      <geometry>
+        <box size="0.2 0.002352900395531532 0.0008371432843155285" />
+      </geometry>
+    </collision>
+    <collision name="annulus_36">
+      <origin xyz="0.1 -0.008419549803234234 1.0310974716792532e-18" rpy="3.141592653589793 0 0" />
+      <geometry>
+        <box size="0.2 0.002352900395531532 0.0008371432843155285" />
+      </geometry>
+    </collision>
+    <collision name="annulus_37">
+      <origin xyz="0.1 -0.008387510874301344 -0.000733812116701777" rpy="3.2288591161895095 0 0" />
+      <geometry>
+        <box size="0.2 0.002352900395531532 0.0008371432843155285" />
+      </geometry>
+    </collision>
+    <collision name="annulus_38">
+      <origin xyz="0.1 -0.008291637923097485 -0.0014620394801075842" rpy="3.316125578789226 0 0" />
+      <geometry>
+        <box size="0.2 0.002352900395531532 0.0008371432843155285" />
+      </geometry>
+    </collision>
+    <collision name="annulus_39">
+      <origin xyz="0.1 -0.008132660600670992 -0.002179139840266198" rpy="3.4033920413889422 0 0" />
+      <geometry>
+        <box size="0.2 0.002352900395531532 0.0008371432843155285" />
+      </geometry>
+    </collision>
+    <collision name="annulus_40">
+      <origin xyz="0.1 -0.007911788820438657 -0.002879655630439778" rpy="3.490658503988659 0 0" />
+      <geometry>
+        <box size="0.2 0.002352900395531532 0.0008371432843155285" />
+      </geometry>
+    </collision>
+    <collision name="annulus_41">
+      <origin xyz="0.1 -0.007630703550014083 -0.0035582555024820956" rpy="3.577924966588375 0 0" />
+      <geometry>
+        <box size="0.2 0.002352900395531532 0.0008371432843155285" />
+      </geometry>
+    </collision>
+    <collision name="annulus_42">
+      <origin xyz="0.1 -0.007291544018029119 -0.004209774901617118" rpy="3.6651914291880923 0 0" />
+      <geometry>
+        <box size="0.2 0.002352900395531532 0.0008371432843155285" />
+      </geometry>
+    </collision>
+    <collision name="annulus_43">
+      <origin xyz="0.1 -0.006896891433312304 -0.004829255371819241" rpy="3.752457891787808 0 0" />
+      <geometry>
+        <box size="0.2 0.002352900395531532 0.0008371432843155285" />
+      </geometry>
+    </collision>
+    <collision name="annulus_44">
+      <origin xyz="0.1 -0.006449749340331073 -0.005411982292657703" rpy="3.8397243543875246 0 0" />
+      <geometry>
+        <box size="0.2 0.002352900395531532 0.0008371432843155285" />
+      </geometry>
+    </collision>
+    <collision name="annulus_45">
+      <origin xyz="0.1 -0.005953520760404791 -0.005953520760404789" rpy="3.9269908169872414 0 0" />
+      <geometry>
+        <box size="0.2 0.002352900395531532 0.0008371432843155285" />
+      </geometry>
+    </collision>
+    <collision name="annulus_46">
+      <origin xyz="0.1 -0.005411982292657707 -0.006449749340331069" rpy="4.014257279586958 0 0" />
+      <geometry>
+        <box size="0.2 0.002352900395531532 0.0008371432843155285" />
+      </geometry>
+    </collision>
+    <collision name="annulus_47">
+      <origin xyz="0.1 -0.00482925537181924 -0.006896891433312305" rpy="4.101523742186675 0 0" />
+      <geometry>
+        <box size="0.2 0.002352900395531532 0.0008371432843155285" />
+      </geometry>
+    </collision>
+    <collision name="annulus_48">
+      <origin xyz="0.1 -0.004209774901617121 -0.007291544018029117" rpy="4.1887902047863905 0 0" />
+      <geometry>
+        <box size="0.2 0.002352900395531532 0.0008371432843155285" />
+      </geometry>
+    </collision>
+    <collision name="annulus_49">
+      <origin xyz="0.1 -0.0035582555024821043 -0.0076307035500140785" rpy="4.276056667386107 0 0" />
+      <geometry>
+        <box size="0.2 0.002352900395531532 0.0008371432843155285" />
+      </geometry>
+    </collision>
+    <collision name="annulus_50">
+      <origin xyz="0.1 -0.0028796556304397773 -0.007911788820438657" rpy="4.363323129985824 0 0" />
+      <geometry>
+        <box size="0.2 0.002352900395531532 0.0008371432843155285" />
+      </geometry>
+    </collision>
+    <collision name="annulus_51">
+      <origin xyz="0.1 -0.0021791398402662 -0.00813266060067099" rpy="4.4505895925855405 0 0" />
+      <geometry>
+        <box size="0.2 0.002352900395531532 0.0008371432843155285" />
+      </geometry>
+    </collision>
+    <collision name="annulus_52">
+      <origin xyz="0.1 -0.0014620394801075868 -0.008291637923097485" rpy="4.537856055185257 0 0" />
+      <geometry>
+        <box size="0.2 0.002352900395531532 0.0008371432843155285" />
+      </geometry>
+    </collision>
+    <collision name="annulus_53">
+      <origin xyz="0.1 -0.0007338121167017796 -0.008387510874301344" rpy="4.625122517784973 0 0" />
+      <geometry>
+        <box size="0.2 0.002352900395531532 0.0008371432843155285" />
+      </geometry>
+    </collision>
+    <collision name="annulus_54">
+      <origin xyz="0.1 -1.5466462075188799e-18 -0.008419549803234234" rpy="4.71238898038469 0 0" />
+      <geometry>
+        <box size="0.2 0.002352900395531532 0.0008371432843155285" />
+      </geometry>
+    </collision>
+    <collision name="annulus_55">
+      <origin xyz="0.1 0.0007338121167017765 -0.008387510874301344" rpy="4.799655442984406 0 0" />
+      <geometry>
+        <box size="0.2 0.002352900395531532 0.0008371432843155285" />
+      </geometry>
+    </collision>
+    <collision name="annulus_56">
+      <origin xyz="0.1 0.0014620394801075837 -0.008291637923097485" rpy="4.886921905584122 0 0" />
+      <geometry>
+        <box size="0.2 0.002352900395531532 0.0008371432843155285" />
+      </geometry>
+    </collision>
+    <collision name="annulus_57">
+      <origin xyz="0.1 0.0021791398402661974 -0.008132660600670992" rpy="4.974188368183839 0 0" />
+      <geometry>
+        <box size="0.2 0.002352900395531532 0.0008371432843155285" />
+      </geometry>
+    </collision>
+    <collision name="annulus_58">
+      <origin xyz="0.1 0.002879655630439781 -0.007911788820438656" rpy="5.061454830783556 0 0" />
+      <geometry>
+        <box size="0.2 0.002352900395531532 0.0008371432843155285" />
+      </geometry>
+    </collision>
+    <collision name="annulus_59">
+      <origin xyz="0.1 0.003558255502482095 -0.007630703550014083" rpy="5.148721293383272 0 0" />
+      <geometry>
+        <box size="0.2 0.002352900395531532 0.0008371432843155285" />
+      </geometry>
+    </collision>
+    <collision name="annulus_60">
+      <origin xyz="0.1 0.004209774901617112 -0.007291544018029122" rpy="5.235987755982988 0 0" />
+      <geometry>
+        <box size="0.2 0.002352900395531532 0.0008371432843155285" />
+      </geometry>
+    </collision>
+    <collision name="annulus_61">
+      <origin xyz="0.1 0.004829255371819243 -0.0068968914333123015" rpy="5.323254218582705 0 0" />
+      <geometry>
+        <box size="0.2 0.002352900395531532 0.0008371432843155285" />
+      </geometry>
+    </collision>
+    <collision name="annulus_62">
+      <origin xyz="0.1 0.0054119822926577054 -0.006449749340331071" rpy="5.410520681182422 0 0" />
+      <geometry>
+        <box size="0.2 0.002352900395531532 0.0008371432843155285" />
+      </geometry>
+    </collision>
+    <collision name="annulus_63">
+      <origin xyz="0.1 0.005953520760404787 -0.005953520760404791" rpy="5.497787143782138 0 0" />
+      <geometry>
+        <box size="0.2 0.002352900395531532 0.0008371432843155285" />
+      </geometry>
+    </collision>
+    <collision name="annulus_64">
+      <origin xyz="0.1 0.006449749340331068 -0.005411982292657708" rpy="5.585053606381854 0 0" />
+      <geometry>
+        <box size="0.2 0.002352900395531532 0.0008371432843155285" />
+      </geometry>
+    </collision>
+    <collision name="annulus_65">
+      <origin xyz="0.1 0.0068968914333123 -0.004829255371819247" rpy="5.672320068981571 0 0" />
+      <geometry>
+        <box size="0.2 0.002352900395531532 0.0008371432843155285" />
+      </geometry>
+    </collision>
+    <collision name="annulus_66">
+      <origin xyz="0.1 0.00729154401802912 -0.004209774901617115" rpy="5.759586531581288 0 0" />
+      <geometry>
+        <box size="0.2 0.002352900395531532 0.0008371432843155285" />
+      </geometry>
+    </collision>
+    <collision name="annulus_67">
+      <origin xyz="0.1 0.0076307035500140785 -0.0035582555024821047" rpy="5.8468529941810035 0 0" />
+      <geometry>
+        <box size="0.2 0.002352900395531532 0.0008371432843155285" />
+      </geometry>
+    </collision>
+    <collision name="annulus_68">
+      <origin xyz="0.1 0.007911788820438657 -0.0028796556304397777" rpy="5.934119456780721 0 0" />
+      <geometry>
+        <box size="0.2 0.002352900395531532 0.0008371432843155285" />
+      </geometry>
+    </collision>
+    <collision name="annulus_69">
+      <origin xyz="0.1 0.00813266060067099 -0.0021791398402662004" rpy="6.021385919380437 0 0" />
+      <geometry>
+        <box size="0.2 0.002352900395531532 0.0008371432843155285" />
+      </geometry>
+    </collision>
+    <collision name="annulus_70">
+      <origin xyz="0.1 0.008291637923097485 -0.0014620394801075872" rpy="6.1086523819801535 0 0" />
+      <geometry>
+        <box size="0.2 0.002352900395531532 0.0008371432843155285" />
+      </geometry>
+    </collision>
+    <collision name="annulus_71">
+      <origin xyz="0.1 0.008387510874301344 -0.0007338121167017801" rpy="6.19591884457987 0 0" />
+      <geometry>
+        <box size="0.2 0.002352900395531532 0.0008371432843155285" />
+      </geometry>
+    </collision>
+  </link>
+</robot>

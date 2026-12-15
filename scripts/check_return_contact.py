@@ -8,6 +8,7 @@ import numpy as np
 import trimesh
 
 from scripts.check_field_clearance import center, swept_peak
+from scripts.check_field_travel import rest_time
 
 
 def contact_intervals(triangles,start,end,*,half=4.,height=.25):
@@ -72,12 +73,35 @@ def lift_profile(triangles,start,end,segments,slope=None,reserve_um=100):
                 lower_gap_um=float((gaps+low).min()))
 
 
-def study(root,data,*,lift=False):
+def transition_cost(profile,length,endpoints,speed,acceleration,z_speed,z_acceleration):
+    """Stop at slope changes. Both axes follow the same normalized progress."""
+    nodes = np.asarray(profile["lift_um"])
+    dz = np.diff(nodes)
+    breaks = [0,*(np.flatnonzero(np.abs(np.diff(dz))>1e-9)+1),len(dz)]
+    travel = 0.
+    for i,j in zip(breaks,breaks[1:]):
+        dx = length*(j-i)/len(dz)
+        slope = abs(nodes[j]-nodes[i])/1000/dx
+        v = min(speed,z_speed/slope) if slope else speed
+        a = min(acceleration,z_acceleration/slope) if slope else acceleration
+        travel += rest_time(dx,v,a)
+    changes = np.abs(nodes[[0,-1]]-endpoints)
+    entry,exit_time = [rest_time(d/1000,z_speed,z_acceleration) for d in changes]
+    return dict(segments=profile["segments"],slope_limit_um_mm=profile["slope_limit_um_mm"],
+                straight_runs=len(breaks)-1,entry_ms=1000*entry,return_ms=1000*travel,
+                exit_ms=1000*exit_time,total_ms=1000*(entry+travel+exit_time),
+                vertical_travel_um=float(changes.sum()+np.abs(dz).sum()))
+
+
+def study(root,data,*,lift=False,timing=False):
     prior = json.loads((data/"workcell-web-400-dropout-clearance.json").read_text())
     raw = (data/"workcell-web-400-dropout-travel.json").read_bytes()
+    route = json.loads(raw)
+    limits = dict(speed=route["speed_mm_s"],acceleration=route["acceleration_mm_s2"],
+                  z_speed=10,z_acceleration=100)
     if hashlib.sha256(raw).hexdigest()!=prior["route_sha256"]:
         raise ValueError("Route archive changed")
-    plans = [c for c in json.loads(raw)["cases"] if c["plan"]=="reallocated"]
+    plans = [c for c in route["cases"] if c["plan"]=="reallocated"]
     if len(plans)!=2 or any(len(c["stops"])!=7 for c in plans):
         raise ValueError("Expected both seven-stop schedules")
     start, = {center(c["stops"][-1]["angle_deg"],c["stops"][-1]["offset_um"]) for c in plans}
@@ -95,9 +119,16 @@ def study(root,data,*,lift=False):
         keep = ((xz.min(axis=1)<=np.maximum(start,end)+4)&
                 (xz.max(axis=1)>=np.minimum(start,end)-4)).all(axis=1)
         local = triangles[keep]
-        if lift:
-            results[filename] = [lift_profile(local,start,end,n,slope)
-                                 for n,slope in ((1,None),(16,None),(16,10),(32,10))]
+        if lift or timing:
+            profiles = [lift_profile(local,start,end,n,slope)
+                        for n,slope in ((1,None),(16,None),(16,10),(32,10))]
+            results[filename] = profiles
+            if timing:
+                gaps = [250-1000*swept_peak(local,p,p) for p in (start,end)]
+                endpoints = np.maximum(0,np.ceil(100-np.array(gaps)))
+                costs = [transition_cost(r,length,endpoints,**limits) for r in profiles]
+                results[filename] = dict(endpoint_gap_um=gaps,endpoint_lift_um=endpoints.tolist(),
+                                         limits_mm_s_and_mm_s2=limits,costs=costs)
             continue
         intervals = contact_intervals(local,start,end)
         fraction = sum(b-a for a,b in intervals)
@@ -110,7 +141,9 @@ def study(root,data,*,lift=False):
 
 if __name__=="__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--lift",action="store_true",help="Compare fixed and local lift for a 100 µm reserve")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--timing",action="store_true",help="Include endpoint transitions and slope changes")
+    mode.add_argument("--lift",action="store_true",help="Compare fixed and local lift for a 100 µm reserve")
     args = parser.parse_args()
-    print(json.dumps(study(Path("artifacts/beta/complex-workcell-001"),Path("docs/physical_ai"),lift=args.lift),
+    print(json.dumps(study(Path("artifacts/beta/complex-workcell-001"),Path("docs/physical_ai"),lift=args.lift,timing=args.timing),
                      indent=2,allow_nan=False))

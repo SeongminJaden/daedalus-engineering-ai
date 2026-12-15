@@ -14063,3 +14063,18 @@ found that local lift reduces mean height but preserves the peak demand
 of 272 µm. Next, evaluate transition costs including both endpoints.
 The WEB guide was reviewed. Sign-in still blocks checking responses and
 balance (last confirmed 13 pending and 43 credits). No upload or report.
+
+### Compound shaft collision geometry and endpoint timing
+
+2026-12-16 KST. The [collision link](transfer-shaft-collision.urdf)
+uses 72 overlapping boxes to enclose the nominal shaft wall. The
+maximum outer diameter increase is below 18.251 µm and the guaranteed
+bore diameter reduction is below 13.802 µm. This conservative geometry
+can flag early contact. Simulator margins remain untested.
+
+The [job 400 offline timing model](pai-2-compression.md#return-time-with-endpoint-transitions)
+gives 502.650 ms for fixed lift and 633.705 ms for the quickest local
+profile. Next, evaluate whether a continuous ramp can remove the
+intermediate stops while preserving the reserve. The WEB guide was
+reviewed. Sign-in still prevents checking replies and balance (last
+confirmed 13 pending and 43 credits). No upload or report.

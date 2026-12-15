@@ -114,3 +114,34 @@ def test_visual_urdf_resolves_watertight_tube_in_metres(tmp_path):
         yz = triangle[:,1:]
         cross = yz[:,0]*np.roll(yz[:,1],-1)-yz[:,1]*np.roll(yz[:,0],-1)
         assert not (np.all(cross>0) or np.all(cross<0))
+
+
+def test_annular_collision_boxes_cover_wedges_preserve_lumen(tmp_path):
+    import numpy as np
+
+    data = Path(__file__).resolve().parents[1]/"docs/physical_ai"
+    target = tmp_path/"transfer-shaft-collision.urdf"
+    drawing.export_collision_urdf(data,target)
+    assert target.read_bytes() == (data/target.name).read_bytes()
+    link = ET.parse(target).getroot().find("link")
+    assert (tmp_path/link.find("visual/geometry/mesh").get("filename")).read_bytes() == (data/"transfer-shaft-visual.obj").read_bytes()
+    assert link.find("inertial/inertia").attrib == ET.parse(data/"transfer-shaft.urdf").getroot().find("link/inertial/inertia").attrib
+    boxes = link.findall("collision")
+    assert len(boxes) == 72
+    outer,inner = .009596,.00725
+    half = math.pi/len(boxes)
+    # Include each shared boundary and each sector center. Check five radii in every sector.
+    for i,box in enumerate(boxes):
+        cx,cy,cz = map(float,box.find("origin").get("xyz").split())
+        angle,pitch,yaw = map(float,box.find("origin").get("rpy").split())
+        length,height,width = map(float,box.find("geometry/box").get("size").split())
+        assert cx-length/2==0 and cx+length/2==.2 and pitch==yaw==0
+        assert abs(angle-i*2*half)<1e-14
+        for phi in np.linspace(angle-half,angle+half,11):
+            for radius in np.linspace(inner,outer,5):
+                dy,dz = radius*math.cos(phi)-cy,radius*math.sin(phi)-cz
+                assert abs(dy*math.cos(angle)+dz*math.sin(angle)) <= height/2
+                assert abs(-dy*math.sin(angle)+dz*math.cos(angle)) <= width/2
+        center = math.hypot(cy,cz)
+        assert 2*(inner-(center-height/2)) < 13.802e-6
+        assert 2*(math.hypot(center+height/2,width/2)-outer) < 18.251e-6
