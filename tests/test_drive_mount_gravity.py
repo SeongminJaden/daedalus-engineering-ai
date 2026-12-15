@@ -1494,3 +1494,31 @@ def test_pose_dependent_tether_replays_world_force_and_slack_capacity():
     for patch in (dict(rest_length_m=-1),dict(stiffness_n_m=0),dict(anchor_world_m=[0,0])):
         with pytest.raises(ValueError):
             run(spring_tethers=[dict(item,**patch)])
+
+
+def test_tether_design_limits_ties_unrated_and_independent_capacity():
+    rows,masses,_=study_inputs()
+    for row in rows:
+        row.update(ratio=10.,blocked_output_transfer_factor=.5,motor_torque_rating_nm=40.,
+                   output_torque_rating_nm=150.,motor_continuous_torque_nm=20.)
+    poses={"first":[0]*6,"repeat":[0]*6}
+    base=dict(tool_mass_kg=0.,tool_com_m=[0]*3,payload_kg=0.,payload_com_m=[0]*3)
+    item=dict(name="return",point_m=[0,0,0],anchor_world_m=[.7,.2,-.1],rest_length_m=.01,stiffness_n_m=5.)
+    slack=dict(item,name="loose",rest_length_m=1.)
+    def run(**limits):
+        return drive_mount_gravity(rows,masses,poses,static_loads=dict(base,spring_tethers=[dict(item,**limits),slack]),
+                                   size_static_payload=True)["static_holding"]
+    plain=run()
+    assert plain["spring_tether_limits"]["all_limits_pass"] is None
+    demand=plain["poses"]["first"]["spring_tethers"]["return"]
+    hit=run(max_tension_n=demand["tension_n"],max_extension_m=demand["extension_m"])
+    check=hit["spring_tether_limits"]
+    assert check["all_limits_pass"] and check["unrated_tethers"]==["loose"]
+    for row in check["tethers"]["return"]["criteria"].values():
+        assert row["governing_poses"]==["first","repeat"] and row["margin"]==0
+    blocked=run(max_tension_n=0,max_extension_m=1.)
+    assert not blocked["spring_tether_limits"]["all_limits_pass"]
+    assert blocked["poses"]["first"]["spring_tethers"]["return"]["limits"]["extension_m"]["passes"]
+    assert blocked["payload_capacity"]==plain["payload_capacity"]
+    for bad in (dict(max_extension_m=-1),dict(max_tension_n=float("nan")),dict(max_tension_n=False)):
+        with pytest.raises(ValueError): run(**bad)

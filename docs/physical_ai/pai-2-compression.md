@@ -4828,6 +4828,34 @@ Run from the repository root with the archived inputs:
 python -m scripts.measure_hinge_workcell artifacts/beta/hinge-datum-001 artifacts/beta/complex-workcell-001
 ```
 
+### Can height identify the inspected part?
+
+We rotated the inspection mount from 0° through 90° in 0.25° steps.
+The nine-ray grid translates with the tip and stays aligned with the
+workcell axes. A stop passes the height test when all nine surfaces lie
+within 0.5 mm of 787 mm. The independent identity test requires all nine
+rays to hit bushing-1-4, including any inner wall.
+
+| Hinge | Cell | All nine on target | Height accepted | Wrong part accepted |
+| --- | --- | ---: | ---: | ---: |
+| Source | Source | 361 | 361 | 0 |
+| Source | Job 400 | 361 | 361 | 0 |
+| Job 413 | Source | 25 | 22 | 12 |
+| Job 413 | Job 400 | 26 | 22 | 12 |
+
+With the exported hinge, every ray struck bushing-1-1 at the twelve
+false accepts, spanning sampled stops from 16° to 17.25° and 24.25°
+to 25.5°. On the source cell the best neighbor and the intended closed
+position have identical maximum absolute height error. On the exported
+cell their errors differ by 0.000682 mm. A narrower height gate has
+little separation to exploit. Check the tip trajectory against the CAD
+frame before accepting a depth reading.
+
+Run `python -m scripts.check_hinge_scan` from the repository root with
+the four archived inputs above. The [scan](hinge-web-413-scan.json)
+checks their hashes. This offline fixture combines two existing exports.
+No sensor noise, cover occlusion or physical motion was modeled.
+
 ### Restoring the inspection pivot from a retained design frame
 
 For job 413 the original CAD frame gives an explicit correction. Place a

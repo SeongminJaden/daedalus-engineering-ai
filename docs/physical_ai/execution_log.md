@@ -12329,3 +12329,29 @@ WEB job 400 [readout lag](pai-2-compression.md#rotation-direction-and-readout-la
 changed three-hit detection with rotation direction in the offline
 model. The WEB guide and report list were checked. All 13 reports
 remained New with no reply. No upload or new report. Balance 43 credits.
+
+### Spring ratings and actuator margin
+
+2026-12-15. The [static spring check](../../core/assembly/README.md#screen-the-springs-allowable-tension-and-extension)
+now evaluates each supplied tension and extension limit independently
+of motor capacity. We assumed 80 mN and 150 mm for the preceding
+0.5 N/m spring. At +55 mm clamp Y, the 400 mm free length retained
+positive actuator margin at all eight installation corners but reached
+171.37 mm extension and 85.68 mN tension. Neither rating passed there.
+
+At both exits, 500 mm was the shortest tested free length satisfying
+both spring limits and nonnegative continuous proxy reserve at every
+sampled corner. Maximum extensions were 139.86 mm at −63.335 mm Y
+and 71.37 mm at +55 mm Y. The four poses exclude intermediate travel,
+slack routing and snagging. Ratings are illustrative.
+
+Run `python -m scripts.check_harness_pull --rated` for the
+[corner comparison](offset-grip-rated.json). The shift_m field marks
+minimum actuator reserve and rating_shift_m marks peak spring demand.
+All ten actuator results reproduced the unrated sweep.
+
+WEB jobs 413 and 400 yielded [twelve wrong-part readings](pai-2-compression.md#can-height-identify-the-inspected-part)
+per cell in a synthetic inspection sweep. This extends the reported
+hinge defect. Check the trajectory on a revised export. The guide
+and report list were reviewed. All 13 reports remained New without
+replies. No new submission or upload. Balance 43 credits.

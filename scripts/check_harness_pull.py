@@ -6,7 +6,8 @@ from pathlib import Path
 from projects.manipulator.drive_mount_gravity import drive_mount_gravity,read_bom
 
 
-def study(data,*,frames=False,tethers=False):
+def study(data,*,frames=False,tethers=False,rated=False):
+    tethers = tethers or rated
     def read(key):
         return json.loads((data/f"offset-grip-{key}.json").read_text())
 
@@ -41,6 +42,8 @@ def study(data,*,frames=False,tethers=False):
                 if tethers:
                     trial["spring_tethers"] = [dict(name="lead",point_m=point,
                         anchor_world_m=[.60,.20,.25],rest_length_m=setting,stiffness_n_m=0.5)]
+                    if rated:
+                        trial["spring_tethers"][0].update(max_tension_n=.08,max_extension_m=.15)
                 elif setting:
                     trial["external_point_forces"] = [dict(name="tether",point_m=point,
                                                            force_n=[0,0,setting],force_frame=frame)]
@@ -57,12 +60,21 @@ def study(data,*,frames=False,tethers=False):
                                   reserve_g=1000*(cap["maximum_payload_kg"]-load["payload_kg"])))
                 if tethers:
                     case = cases[-1]
+                    if rated:
+                        rating = result["spring_tether_limits"]
+                        case["rated_pass"] = rating["all_limits_pass"]
+                        case["criteria"] = rating["tethers"]["lead"]["criteria"]
                     case["rest_length_m"] = setting
                     case["tension_n"] = {k:v["spring_tethers"]["lead"]["tension_n"]
                                          for k,v in result["poses"].items()}
                 else:
                     cases[-1]["force_z_n"] = setting
             rows.append(min(cases,key=lambda r:r["reserve_g"]))
+            if rated:
+                worst = max(cases,key=lambda r:max(r["tension_n"].values()))
+                rows[-1] = dict(rows[-1],rating_shift_m=worst["shift_m"],criteria=worst["criteria"],
+                                rated_pass=all(c["rated_pass"] for c in cases),
+                                corners_passing_both=sum(c["rated_pass"] and c["reserve_g"]>=0 for c in cases))
             if tethers or frames:
                 rows[-1]["maximum_corner_reserve_g"] = max(r["reserve_g"] for r in cases)
             if frames:
@@ -74,6 +86,7 @@ if __name__=="__main__":
     import argparse
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--rated",action="store_true",help="Check 80 mN tension and 150 mm extension limits")
     mode.add_argument("--tethers",action="store_true",help="Sweep free length at a fixed world anchor")
     mode.add_argument("--frames",action="store_true",help="Compare tool-following and world-fixed Z forces")
     print(json.dumps(study(Path("docs/physical_ai"),**vars(parser.parse_args())),indent=2,allow_nan=False))

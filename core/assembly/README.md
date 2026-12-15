@@ -8978,3 +8978,19 @@ extension, force and signed joint reactions under `spring_tethers`.
 At or below rest length the force is zero. The calculation assumes a direct
 line between endpoints, a fixed pose, and a massless linear spring. It
 excludes pretension, pulleys, damping, travel stops and structural deflection.
+
+#### Screen the spring's allowable tension and extension
+
+Add `"max_tension_n":2.0` and `"max_extension_m":0.040` to the preceding
+tether and rerun the static load case. Either limit may be supplied alone.
+Each pose reports demand, maximum, signed margin and pass status. The
+`static_holding.spring_tether_limits` summary identifies the governing
+sampled poses for each specified limit, including exact ties.
+
+At extension the demand is 1.000 N and 20.000 mm. In the tilted pose it
+reaches **13.459885 N** and **269.197705 mm**, exceeding the supplied limits
+by **11.459885 N** and **229.197705 mm**. The spring verdict is separate
+from joint holding and payload sizing. At a fixed pose the modeled tether
+geometry stays constant as workpiece mass varies. Unrated tethers are listed
+explicitly, and the overall design-limit verdict is null when no limits were
+specified. These results cover the supplied poses only.

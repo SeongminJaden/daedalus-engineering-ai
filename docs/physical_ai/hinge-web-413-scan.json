@@ -1,0 +1,98 @@
+{
+  "sha256": {
+    "workcell.glb": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+    "right-hinge.glb": "2bd2790e7d389ab2ba3d3b3f2e1d3b3cb45288fd0aae8618f97b60cb43b73c05",
+    "right-hinge.low.glb": "101ac328ad75eba15d4b693e9f9f200707626f27beb7e577251d07942b081d10",
+    "decoded.glb": "37e6db59740c0376ad0824230ffd6ae00113530ef4f37d8edb8c2a03b02629cb"
+  },
+  "step_deg": 0.25,
+  "stops": 361,
+  "samples": [
+    {
+      "cell": "workcell.glb",
+      "hinge": "right-hinge.glb",
+      "all_target": 361,
+      "accepted": 361,
+      "false_accepts": 0,
+      "rejected_target": 0,
+      "wrong_parts": [],
+      "neighbor_stops_deg": [],
+      "best_neighbor_error_mm": null,
+      "closed_error_mm": 4.7683712534052347e-07,
+      "first_loss_deg": null,
+      "missed_rays": 0
+    },
+    {
+      "cell": "workcell.glb",
+      "hinge": "right-hinge.low.glb",
+      "all_target": 25,
+      "accepted": 22,
+      "false_accepts": 12,
+      "rejected_target": 15,
+      "wrong_parts": [
+        "bushing-1-1"
+      ],
+      "neighbor_stops_deg": [
+        16.0,
+        16.25,
+        16.5,
+        16.75,
+        17.0,
+        17.25,
+        24.25,
+        24.5,
+        24.75,
+        25.0,
+        25.25,
+        25.5
+      ],
+      "best_neighbor_error_mm": 4.7683712534052347e-07,
+      "closed_error_mm": 4.7683712534052347e-07,
+      "first_loss_deg": 6.25,
+      "missed_rays": 0
+    },
+    {
+      "cell": "decoded.glb",
+      "hinge": "right-hinge.glb",
+      "all_target": 361,
+      "accepted": 361,
+      "false_accepts": 0,
+      "rejected_target": 0,
+      "wrong_parts": [],
+      "neighbor_stops_deg": [],
+      "best_neighbor_error_mm": null,
+      "closed_error_mm": 0.10284421216233408,
+      "first_loss_deg": null,
+      "missed_rays": 0
+    },
+    {
+      "cell": "decoded.glb",
+      "hinge": "right-hinge.low.glb",
+      "all_target": 26,
+      "accepted": 22,
+      "false_accepts": 12,
+      "rejected_target": 16,
+      "wrong_parts": [
+        "bushing-1-1"
+      ],
+      "neighbor_stops_deg": [
+        16.0,
+        16.25,
+        16.5,
+        16.75,
+        17.0,
+        17.25,
+        24.25,
+        24.5,
+        24.75,
+        25.0,
+        25.25,
+        25.5
+      ],
+      "best_neighbor_error_mm": 0.10352577721717271,
+      "closed_error_mm": 0.10284421979400715,
+      "first_loss_deg": 6.5,
+      "missed_rays": 0
+    }
+  ]
+}

@@ -49,3 +49,31 @@ def test_rotating_base_passes_cover_check_but_fails_fixed_base(tmp_path):
     errors = combined["fixed_base_corner_error_mm"]
     assert errors["0"] < .00001
     assert 283 < errors["90"] < 284
+
+
+def test_height_gate_can_pass_the_wrong_bushing():
+    from scripts.check_hinge_scan import classify, track
+
+    centers = track(REFERENCE, np.linspace(0, np.pi/2, 361))
+    np.testing.assert_allclose(centers, np.tile([.345,-.620],(361,1)), atol=1e-8, rtol=0)
+    heights = np.full((4,9),.787)
+    owners = np.full((4,9),"bushing-1-4")
+    owners[1,:] = "bushing-1-1"
+    owners[2,0] = "rail-1"
+    heights[3,0] = .786
+    assert classify(heights, owners) == dict(all_target=2,accepted=3,false_accepts=2,
+                                            rejected_target=1,wrong_parts=["bushing-1-1","rail-1"])
+
+
+def test_archived_hinge_scan_has_identical_neighbor_stops_on_both_cells():
+    import json
+
+    report = json.loads(REFERENCE.with_name("hinge-web-413-scan.json").read_text())
+    for row in report["samples"]:
+        assert row["missed_rays"] == 0
+        if row["hinge"]=="right-hinge.glb":
+            assert row["accepted"]==row["all_target"]==361
+        else:
+            assert row["neighbor_stops_deg"]==[i/4 for i in (*range(64,70),*range(97,103))]
+            assert row["false_accepts"]==12
+            assert row["accepted"]-12==row["all_target"]-row["rejected_target"]==10

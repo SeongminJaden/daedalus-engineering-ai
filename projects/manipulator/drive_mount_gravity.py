@@ -1239,7 +1239,8 @@ def _spring_tethers(items):
         raise ValueError("Spring tethers must be a list")
     names = set()
     for item in items:
-        if not isinstance(item,dict) or set(item)!={"name","point_m","anchor_world_m","rest_length_m","stiffness_n_m"}:
+        required = {"name","point_m","anchor_world_m","rest_length_m","stiffness_n_m"}
+        if not isinstance(item,dict) or not required<=item.keys() or item.keys()-required-{"max_tension_n","max_extension_m"}:
             raise ValueError("Supply tether name, attachment, world anchor, rest length and stiffness")
         name = item["name"]
         if not isinstance(name,str) or not name.strip() or name in names:
@@ -1253,6 +1254,9 @@ def _spring_tethers(items):
             v = item[key]
             if type(v) not in (int,float) or not math.isfinite(v) or v<0 or (key=="stiffness_n_m" and v==0):
                 raise ValueError("Tether rest length must be nonnegative and stiffness positive")
+        for key in ("max_tension_n","max_extension_m"):
+            if key in item and (type(item[key]) not in (int,float) or not math.isfinite(item[key]) or item[key]<0):
+                raise ValueError("Tether design limits must be finite and nonnegative")
     return items
 
 
@@ -1351,6 +1355,16 @@ def _holding_assessment(arm,rows,cases,load,size_payload,com_axis,direction,box,
                 records[item["name"]] = dict(point_world_m=point.tolist(),length_m=length,slack_m=max(0.,-stretch),
                         extension_m=max(0.,stretch),tension_n=tension,direction_world=tether_direction.tolist() if length else None,
                         force_world_n=applied.tolist(),holding_nm=dict(zip(names,map(float,reaction))))
+                record = records[item["name"]]
+                limits = {}
+                for field in ("tension_n","extension_m"):
+                    if "max_"+field in item:
+                        cap = item["max_"+field]
+                        value = record[field]
+                        limits[field] = dict(maximum=cap,demand=value,margin=cap-value,passes=value<=cap)
+                if limits:
+                    record["limits"] = limits
+                    record["all_limits_pass"] = all(v["passes"] for v in limits.values())
             hardware_torque["spring_tethers"] = records
             components["tethers_nm"] = [math.fsum(r["holding_nm"][axis] for r in records.values()) for axis in names]
         origin_torque = -position_jacobian(arm,q,point_world=tool[:3,3]).T@g
@@ -1409,6 +1423,24 @@ def _holding_assessment(arm,rows,cases,load,size_payload,com_axis,direction,box,
                 all_peak_checks_pass=all(r["passes"] for r in all_rows),highest_peak_utilization=worst,
                 least_peak_output_headroom=least,all_continuous_proxy_checks_pass=proxy,
                 least_continuous_proxy_headroom=min(known,key=lambda r:r["continuous_output_headroom_nm"],default=None))
+    if tethers is not None:
+        ratings = {}
+        unrated = []
+        for item in tethers:
+            name = item["name"]
+            criteria = {}
+            for field in ("tension_n","extension_m"):
+                if "max_"+field not in item:
+                    continue
+                rows_by_pose = {label:p["spring_tethers"][name]["limits"][field] for label,p in poses.items()}
+                worst = min(rows_by_pose.values(),key=lambda row:row["margin"])
+                criteria[field] = dict(**worst,governing_poses=[k for k,v in rows_by_pose.items() if v["margin"]==worst["margin"]])
+            if criteria:
+                ratings[name] = dict(criteria=criteria,passes=all(row["passes"] for row in criteria.values()))
+            else:
+                unrated.append(name)
+        result["spring_tether_limits"] = dict(tethers=ratings,unrated_tethers=unrated,
+                                              all_limits_pass=all(v["passes"] for v in ratings.values()) if ratings else None)
     if bolts is not None:
         result["bolt_hardware"] = bolts
     if cables is not None:
