@@ -4883,6 +4883,38 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Travel between inspection directions
+
+We compared the six feasible [field schedules](#limiting-field-moves-within-an-inspection-direction)
+on the same archived job 400 targets. For each schedule we enumerated
+all five-direction orders and all center orders within each direction.
+Exposures at a common center stay together. Routes start and end at
+the unshifted 0° center, 16.005 mm from the bushing axis.
+
+The model translates the field center along straight segments in the
+XZ plane. Each segment starts and ends at rest, with symmetric
+acceleration and braking and a 100 mm/s speed cap. Short segments
+use a triangular velocity profile. We minimized motion time for each
+archived schedule before adding a constant exposure time per visit.
+
+| Acceleration (mm/s²) | Exposure time giving equal total duration (ms) |
+| ---: | ---: |
+| 500 | 105.983 |
+| 1000 | 71.327 |
+| 2000 | 46.822 |
+
+At 1000 mm/s² the fastest 17-visit plan traveled 92.495 mm in
+1532.564 ms. The fastest 16-visit plan traveled 93.012 mm in
+1603.891 ms. Both used the 250 µm grid. At 50 ms per exposure the
+extra visit saves 21.327 ms overall. At 100 ms it costs 28.673 ms.
+The comparison covers the saved schedules only. It excludes sensor
+roll time, settling, collision checks and travel between bushings.
+
+Run `python -m scripts.check_field_travel` for the [closed routes,
+exposure counts and motion costs](workcell-web-400-travel.json).
+The drive parameters are illustrative. No service or hardware timing
+was measured.
+
 ### Limiting field moves within an inspection direction
 
 The [first 16-visit schedule](#moving-the-field-between-visits)

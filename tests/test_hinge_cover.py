@@ -1028,3 +1028,24 @@ def test_reposition_budget_counts_changes_within_each_direction():
         for row in cases[1:]:
             assert np.count_nonzero(row["counts"])-5==row["moves"]<=row["move_cap"]
             assert all(sum(sorted(v)[:3])>2 for v in row["directional_totals"].values())
+
+
+def test_closed_field_travel_and_exposure_crossover():
+    import json
+    from scripts.check_field_travel import rest_time,study
+
+    assert rest_time(0,100,1000)==0
+    assert rest_time(10,100,1000)==.2
+    assert np.isclose(rest_time(20,100,1000),.3)
+    report = study(REFERENCE.parent)
+    assert report==json.loads(REFERENCE.with_name("workcell-web-400-travel.json").read_text())
+    for case in report["cases"]:
+        for r in case["routes"]:
+            assert sum(s["exposures"] for s in r["stops"])==r["visits"]
+            centers = [16.005+0j]+[(16.005+1j*s["offset_um"]/1000)*np.exp(1j*np.deg2rad(s["angle_deg"]))
+                                   for s in r["stops"]]+[16.005+0j]
+            assert abs(sum(abs(np.diff(centers)))-r["distance_mm"])<1e-6
+    routes = report["cases"][1]["routes"]
+    for exposure,expected in ((50,17),(100,16)):
+        best = min(routes,key=lambda r:r["travel_ms"]+exposure*r["visits"])
+        assert best["visits"]==expected

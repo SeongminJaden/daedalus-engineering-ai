@@ -276,6 +276,40 @@ def rate_grid_study(data, rate_cap_n_s=None, *, tick_period_us=None, arbitrary_p
     return result
 
 
+def jitter_study(data, rate_cap_n_s=None):
+    """Perturb scheduled timestamps independently, allowing one consecutive missed update."""
+    from fractions import Fraction
+    import math
+
+    cases = []
+    period_us = 1000
+    for jitter_us,misses in ((0,0),(50,0),(50,1)):
+        gap_us = (misses+1)*period_us + 2*jitter_us
+        case = rate_grid_study(data,rate_cap_n_s,tick_period_us=gap_us,arbitrary_phase=True)
+        del case["tick_period_us"]
+        case.update(nominal_period_us=period_us,timestamp_jitter_us=jitter_us,
+                    max_consecutive_misses=misses,maximum_update_gap_us=gap_us)
+        cutoff = Fraction(str(case["deadline_s"]))-Fraction(str(case["requested_reserve_s"]))
+        for label in ("minimum_passing","lower_neighbor"):
+            grid = case[label]
+            worst = max(grid["corners"],key=lambda row:row["ready_s"])
+            allowed = cutoff-Fraction(worst["ready_s"])
+            bound = float(allowed)
+            if Fraction(bound)>allowed:
+                bound = math.nextafter(bound,-math.inf)
+            grid.update(maximum_supported_gap_s=bound,governing_od_m=worst["od_m"],governing_id_m=worst["id_m"])
+            for corner in grid["corners"]:
+                witness = corner.pop("failing_phase",None)
+                if witness:
+                    # A single local gap suffices. First sample is early, next retained sample is late.
+                    end = Fraction(witness["observed_ready_s"])
+                    start = end-Fraction(gap_us,1_000_000)
+                    corner["failing_gap"] = dict(previous_update_s=float(start),next_update_s=float(end))
+        cases.append(case)
+    return dict(model="Arbitrary phase, independent absolute timestamp errors around periodic scheduled ticks, final readiness sampling only.",
+                cases=cases)
+
+
 def bore_limits(data,outer_um=0):
     rows = []
     for case in study(data,shaft=True,bores=(11.5,11.6,11.7,11.8,11.9),tolerance_um=100,outer_um=outer_um):
@@ -294,7 +328,9 @@ def bore_limits(data,outer_um=0):
     return rows
 
 
-def study(data, *, phase=False, ticks=False, rate_grid=False, rate_cap_n_s=None, delay_budget=False, redesign_timing=False, redesign=False, reserve=False, shortfall=False, supports=False, diameters=False, outer_um=0, tolerance=False, tolerance_um=0, bores=(0,8,11,12,14), bending=False, torsion=False, placement=False, capacity=False, acceleration=False, timed=False, speed=False, rotor=False, envelopes=False, rms=False, cycle=False, release=False, pickup=False, grasp=False, contacts=False, pads=False, pressure=False, preload_range=False, tracking=False, grid=False, jaw_limit=False, screw=False, approach=False, ready=False, select=False, uncertainty=False, dynamics=False, components=False, shaft=False):
+def study(data, *, jitter=False, phase=False, ticks=False, rate_grid=False, rate_cap_n_s=None, delay_budget=False, redesign_timing=False, redesign=False, reserve=False, shortfall=False, supports=False, diameters=False, outer_um=0, tolerance=False, tolerance_um=0, bores=(0,8,11,12,14), bending=False, torsion=False, placement=False, capacity=False, acceleration=False, timed=False, speed=False, rotor=False, envelopes=False, rms=False, cycle=False, release=False, pickup=False, grasp=False, contacts=False, pads=False, pressure=False, preload_range=False, tracking=False, grid=False, jaw_limit=False, screw=False, approach=False, ready=False, select=False, uncertainty=False, dynamics=False, components=False, shaft=False):
+    if jitter:
+        return jitter_study(data,rate_cap_n_s)
     if phase:
         cases = []
         for period in (100,500,1000):
@@ -310,7 +346,7 @@ def study(data, *, phase=False, ticks=False, rate_grid=False, rate_cap_n_s=None,
     if rate_grid:
         return rate_grid_study(data,rate_cap_n_s)
     if rate_cap_n_s is not None:
-        raise ValueError("--rate-cap-n-s requires --rate-grid, --ticks or --phase")
+        raise ValueError("--rate-cap-n-s requires --rate-grid, --ticks, --phase or --jitter")
     if delay_budget:
         return delay_budget_study(data)
     if redesign_timing:
@@ -639,10 +675,11 @@ if __name__=="__main__":
     import argparse
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--jitter",action="store_true",help="Screen bounded sampling jitter and a skipped readiness update")
     mode.add_argument("--phase",action="store_true",help="Select ramp settings robust to an arbitrary first readiness tick")
     mode.add_argument("--ticks",action="store_true",help="Select whole-N/s ramp settings with tick-sampled readiness")
     mode.add_argument("--rate-grid",action="store_true",help="Select the minimum integer ramp meeting the reserved pickup deadline")
-    parser.add_argument("--rate-cap-n-s",type=float,help="Optional available nominal ramp cap for --rate-grid, --ticks or --phase (N/s)")
+    parser.add_argument("--rate-cap-n-s",type=float,help="Optional available nominal ramp cap for --rate-grid, --ticks, --phase or --jitter (N/s)")
     mode.add_argument("--delay-budget",action="store_true",help="Size transfer controller delay and force ramp at fixed command")
     mode.add_argument("--redesign-timing",action="store_true",help="Replay the original transfer command at redesigned shaft diameter corners")
     mode.add_argument("--redesign",action="store_true",help="Select the smallest structural OD on the transfer shaft design grid")

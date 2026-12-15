@@ -2856,3 +2856,30 @@ def test_transfer_arbitrary_phase_bounds_and_actual_failing_ticks():
                     index = math.ceil((ready-phase)/period)
                     assert 0 <= phase < period and index == witness["tick_index"]
                     assert phase+index*period > cutoff
+
+
+def test_transfer_jitter_gaps_skipped_update_and_inverse_boundary():
+    import json
+    import math
+    from fractions import Fraction
+    from pathlib import Path
+    from scripts.check_transfer_holding import jitter_study
+
+    data = Path(__file__).resolve().parents[1]/"docs/physical_ai"
+    result = jitter_study(data)
+    assert result == json.loads((data/"offset-grip-transfer-jitter.json").read_text())
+    for case,expected in zip(result["cases"],(1008,1008,1012),strict=True):
+        assert case["selected_rate_n_s"] == expected
+        gap = Fraction(case["maximum_update_gap_us"],10**6)
+        for label in ("minimum_passing","lower_neighbor"):
+            grid = case[label]
+            latest = max(Fraction(row["ready_s"]) for row in grid["corners"])
+            limit = grid["maximum_supported_gap_s"]
+            assert latest+Fraction(limit) <= Fraction("1.3539") < latest+Fraction(math.nextafter(limit,math.inf))
+            assert grid["passes"] == (latest+gap <= Fraction("1.3539")) == (label=="minimum_passing")
+            for row in grid["corners"]:
+                if not row["passes"]:
+                    witness = row["failing_gap"]
+                    assert witness["previous_update_s"] < row["ready_s"] <= witness["next_update_s"]
+                    assert witness["next_update_s"] > 1.3539
+                    assert witness["next_update_s"]-witness["previous_update_s"] == pytest.approx(float(gap))

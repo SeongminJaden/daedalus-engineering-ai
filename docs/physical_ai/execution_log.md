@@ -13706,3 +13706,23 @@ checked on 2026-12-15. Sign-in still blocks organizer replies and
 balance verification. The last confirmed counts were 13 pending
 reports and 43 credits. No upload or new report was made. Check
 organizer replies before any service retest.
+
+### Bounded controller jitter and a missed update
+
+For a nominal 1 ms clock with arbitrary start phase and independent
+±50 µs timestamp errors, the final readiness signal can go unobserved
+for up to 1.100 ms between consecutive updates. One missed update
+raises the bound to 2.100 ms. At 285 N per jaw, retaining 100 µs of
+pickup margin requires 1008 and 1012 N/s respectively on the integer
+grid. At 1011 N/s the maximum supported gap is only 2.038575 ms.
+Actual clock variation and controller capability remain unmeasured.
+
+Run `python -m scripts.check_transfer_holding --jitter` for the
+[corner calculations and failing gaps](offset-grip-transfer-jitter.json).
+
+WEB job 400 [field travel](pai-2-compression.md#travel-between-inspection-directions)
+compared closed routes across the five inspection angles. The next
+control should account for sensor roll and settling. The public guide
+was checked on 2026-12-15. Sign-in still blocks verification of the
+last confirmed 13 pending reports and 43 credits. No upload or new
+report. Check organizer replies before service retests.

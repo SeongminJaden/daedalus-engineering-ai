@@ -1,0 +1,338 @@
+{
+  "model": "Arbitrary phase, independent absolute timestamp errors around periodic scheduled ticks, final readiness sampling only.",
+  "cases": [
+    {
+      "command_n": 285.0,
+      "grid_step_n_s": 1,
+      "controller_delay_s": 0.003,
+      "deadline_s": 1.354,
+      "requested_reserve_s": 0.0001,
+      "rate_cap_n_s": null,
+      "selected_rate_n_s": 1008,
+      "minimum_passing": {
+        "rate_n_s": 1008,
+        "corners": [
+          {
+            "od_m": 0.017992,
+            "id_m": 0.0116,
+            "ready_s": 1.3526851818195325,
+            "deadline_margin_s": 0.0003148181804675438,
+            "passes": true,
+            "observed_ready_supremum_s": 1.3536851818195323
+          },
+          {
+            "od_m": 0.017992,
+            "id_m": 0.0118,
+            "ready_s": 1.352652697388506,
+            "deadline_margin_s": 0.00034730261149397987,
+            "passes": true,
+            "observed_ready_supremum_s": 1.353652697388506
+          },
+          {
+            "od_m": 0.018032,
+            "id_m": 0.0116,
+            "ready_s": 1.3527088847640798,
+            "deadline_margin_s": 0.00029111523592020025,
+            "passes": true,
+            "observed_ready_supremum_s": 1.3537088847640797
+          },
+          {
+            "od_m": 0.018032,
+            "id_m": 0.0118,
+            "ready_s": 1.3526764003330534,
+            "deadline_margin_s": 0.0003235996669466363,
+            "passes": true,
+            "observed_ready_supremum_s": 1.3536764003330533
+          }
+        ],
+        "passes": true,
+        "maximum_supported_gap_s": 0.0011911152359202002,
+        "governing_od_m": 0.018032,
+        "governing_id_m": 0.0116
+      },
+      "lower_neighbor": {
+        "rate_n_s": 1007,
+        "corners": [
+          {
+            "od_m": 0.017992,
+            "id_m": 0.0116,
+            "ready_s": 1.3529687905937073,
+            "deadline_margin_s": 3.1209406292662226e-05,
+            "passes": false,
+            "observed_ready_supremum_s": 1.3539687905937072,
+            "failing_gap": {
+              "previous_update_s": 1.3529343952968538,
+              "next_update_s": 1.3539343952968537
+            }
+          },
+          {
+            "od_m": 0.017992,
+            "id_m": 0.0118,
+            "ready_s": 1.352936306162681,
+            "deadline_margin_s": 6.369383731909828e-05,
+            "passes": false,
+            "observed_ready_supremum_s": 1.3539363061626808,
+            "failing_gap": {
+              "previous_update_s": 1.3529181530813406,
+              "next_update_s": 1.3539181530813404
+            }
+          },
+          {
+            "od_m": 0.018032,
+            "id_m": 0.0116,
+            "ready_s": 1.3529924935382547,
+            "deadline_margin_s": 7.50646174531866e-06,
+            "passes": false,
+            "observed_ready_supremum_s": 1.3539924935382546,
+            "failing_gap": {
+              "previous_update_s": 1.3529462467691276,
+              "next_update_s": 1.3539462467691274
+            }
+          },
+          {
+            "od_m": 0.018032,
+            "id_m": 0.0118,
+            "ready_s": 1.3529600091072282,
+            "deadline_margin_s": 3.999089277175472e-05,
+            "passes": false,
+            "observed_ready_supremum_s": 1.3539600091072281,
+            "failing_gap": {
+              "previous_update_s": 1.3529300045536143,
+              "next_update_s": 1.3539300045536142
+            }
+          }
+        ],
+        "passes": false,
+        "maximum_supported_gap_s": 0.0009075064617453186,
+        "governing_od_m": 0.018032,
+        "governing_id_m": 0.0116
+      },
+      "nominal_period_us": 1000,
+      "timestamp_jitter_us": 0,
+      "max_consecutive_misses": 0,
+      "maximum_update_gap_us": 1000
+    },
+    {
+      "command_n": 285.0,
+      "grid_step_n_s": 1,
+      "controller_delay_s": 0.003,
+      "deadline_s": 1.354,
+      "requested_reserve_s": 0.0001,
+      "rate_cap_n_s": null,
+      "selected_rate_n_s": 1008,
+      "minimum_passing": {
+        "rate_n_s": 1008,
+        "corners": [
+          {
+            "od_m": 0.017992,
+            "id_m": 0.0116,
+            "ready_s": 1.3526851818195325,
+            "deadline_margin_s": 0.00021481818046754385,
+            "passes": true,
+            "observed_ready_supremum_s": 1.3537851818195326
+          },
+          {
+            "od_m": 0.017992,
+            "id_m": 0.0118,
+            "ready_s": 1.352652697388506,
+            "deadline_margin_s": 0.0002473026114939799,
+            "passes": true,
+            "observed_ready_supremum_s": 1.3537526973885061
+          },
+          {
+            "od_m": 0.018032,
+            "id_m": 0.0116,
+            "ready_s": 1.3527088847640798,
+            "deadline_margin_s": 0.0001911152359202003,
+            "passes": true,
+            "observed_ready_supremum_s": 1.35380888476408
+          },
+          {
+            "od_m": 0.018032,
+            "id_m": 0.0118,
+            "ready_s": 1.3526764003330534,
+            "deadline_margin_s": 0.00022359966694663634,
+            "passes": true,
+            "observed_ready_supremum_s": 1.3537764003330535
+          }
+        ],
+        "passes": true,
+        "maximum_supported_gap_s": 0.0011911152359202002,
+        "governing_od_m": 0.018032,
+        "governing_id_m": 0.0116
+      },
+      "lower_neighbor": {
+        "rate_n_s": 1007,
+        "corners": [
+          {
+            "od_m": 0.017992,
+            "id_m": 0.0116,
+            "ready_s": 1.3529687905937073,
+            "deadline_margin_s": -6.879059370733778e-05,
+            "passes": false,
+            "observed_ready_supremum_s": 1.3540687905937074,
+            "failing_gap": {
+              "previous_update_s": 1.3528843952968537,
+              "next_update_s": 1.3539843952968538
+            }
+          },
+          {
+            "od_m": 0.017992,
+            "id_m": 0.0118,
+            "ready_s": 1.352936306162681,
+            "deadline_margin_s": -3.630616268090172e-05,
+            "passes": false,
+            "observed_ready_supremum_s": 1.354036306162681,
+            "failing_gap": {
+              "previous_update_s": 1.3528681530813405,
+              "next_update_s": 1.3539681530813406
+            }
+          },
+          {
+            "od_m": 0.018032,
+            "id_m": 0.0116,
+            "ready_s": 1.3529924935382547,
+            "deadline_margin_s": -9.249353825468134e-05,
+            "passes": false,
+            "observed_ready_supremum_s": 1.3540924935382548,
+            "failing_gap": {
+              "previous_update_s": 1.3528962467691272,
+              "next_update_s": 1.3539962467691273
+            }
+          },
+          {
+            "od_m": 0.018032,
+            "id_m": 0.0118,
+            "ready_s": 1.3529600091072282,
+            "deadline_margin_s": -6.0009107228245286e-05,
+            "passes": false,
+            "observed_ready_supremum_s": 1.3540600091072283,
+            "failing_gap": {
+              "previous_update_s": 1.352880004553614,
+              "next_update_s": 1.3539800045536141
+            }
+          }
+        ],
+        "passes": false,
+        "maximum_supported_gap_s": 0.0009075064617453186,
+        "governing_od_m": 0.018032,
+        "governing_id_m": 0.0116
+      },
+      "nominal_period_us": 1000,
+      "timestamp_jitter_us": 50,
+      "max_consecutive_misses": 0,
+      "maximum_update_gap_us": 1100
+    },
+    {
+      "command_n": 285.0,
+      "grid_step_n_s": 1,
+      "controller_delay_s": 0.003,
+      "deadline_s": 1.354,
+      "requested_reserve_s": 0.0001,
+      "rate_cap_n_s": null,
+      "selected_rate_n_s": 1012,
+      "minimum_passing": {
+        "rate_n_s": 1012,
+        "corners": [
+          {
+            "od_m": 0.017992,
+            "id_m": 0.0116,
+            "ready_s": 1.351556351639319,
+            "deadline_margin_s": 0.0003436483606810242,
+            "passes": true,
+            "observed_ready_supremum_s": 1.353656351639319
+          },
+          {
+            "od_m": 0.017992,
+            "id_m": 0.0118,
+            "ready_s": 1.3515238672082925,
+            "deadline_margin_s": 0.0003761327917074603,
+            "passes": true,
+            "observed_ready_supremum_s": 1.3536238672082925
+          },
+          {
+            "od_m": 0.018032,
+            "id_m": 0.0116,
+            "ready_s": 1.351580054583866,
+            "deadline_margin_s": 0.0003199454161339027,
+            "passes": true,
+            "observed_ready_supremum_s": 1.353680054583866
+          },
+          {
+            "od_m": 0.018032,
+            "id_m": 0.0118,
+            "ready_s": 1.3515475701528399,
+            "deadline_margin_s": 0.0003524298471601167,
+            "passes": true,
+            "observed_ready_supremum_s": 1.3536475701528399
+          }
+        ],
+        "passes": true,
+        "maximum_supported_gap_s": 0.0023199454161339024,
+        "governing_od_m": 0.018032,
+        "governing_id_m": 0.0116
+      },
+      "lower_neighbor": {
+        "rate_n_s": 1011,
+        "corners": [
+          {
+            "od_m": 0.017992,
+            "id_m": 0.0116,
+            "ready_s": 1.3518377217732593,
+            "deadline_margin_s": 6.22782267406624e-05,
+            "passes": false,
+            "observed_ready_supremum_s": 1.3539377217732593,
+            "failing_gap": {
+              "previous_update_s": 1.3518188608866297,
+              "next_update_s": 1.3539188608866297
+            }
+          },
+          {
+            "od_m": 0.017992,
+            "id_m": 0.0118,
+            "ready_s": 1.3518052373422331,
+            "deadline_margin_s": 9.47626577668764e-05,
+            "passes": false,
+            "observed_ready_supremum_s": 1.3539052373422331,
+            "failing_gap": {
+              "previous_update_s": 1.3518026186711165,
+              "next_update_s": 1.3539026186711165
+            }
+          },
+          {
+            "od_m": 0.018032,
+            "id_m": 0.0116,
+            "ready_s": 1.3518614247178067,
+            "deadline_margin_s": 3.8575282193318825e-05,
+            "passes": false,
+            "observed_ready_supremum_s": 1.3539614247178067,
+            "failing_gap": {
+              "previous_update_s": 1.3518307123589033,
+              "next_update_s": 1.3539307123589033
+            }
+          },
+          {
+            "od_m": 0.018032,
+            "id_m": 0.0118,
+            "ready_s": 1.3518289402867802,
+            "deadline_margin_s": 7.105971321975489e-05,
+            "passes": false,
+            "observed_ready_supremum_s": 1.3539289402867802,
+            "failing_gap": {
+              "previous_update_s": 1.35181447014339,
+              "next_update_s": 1.35391447014339
+            }
+          }
+        ],
+        "passes": false,
+        "maximum_supported_gap_s": 0.0020385752821933186,
+        "governing_od_m": 0.018032,
+        "governing_id_m": 0.0116
+      },
+      "nominal_period_us": 1000,
+      "timestamp_jitter_us": 50,
+      "max_consecutive_misses": 1,
+      "maximum_update_gap_us": 2100
+    }
+  ]
+}
