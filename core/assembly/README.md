@@ -9256,3 +9256,32 @@ the applied loads and uses the BOM blocked torque transfer factor. The
 initial and final extension holds last 0.5 s and 2 s respectively. Witness
 times include preceding holds. The dwell ledger records arrival and
 departure for each visit.
+
+#### Release the workpiece before the return stroke
+
+A single release at an intermediate waypoint removes the workpiece mass
+while retaining the tool, fixture, housing and other prescribed loads.
+Specify the visit by index. Assign its dwell through the two release fields.
+
+```sh
+jq '.static_holding_path.waypoint_dwell_s=[0.5,0,2] |
+    .static_holding_path.payload_release={waypoint_index:1,
+      pre_release_dwell_s:0.6,post_release_dwell_s:0.4}' \
+    /tmp/daedalus-elbow-holds.json > /tmp/daedalus-elbow-release.json
+d=docs/physical_ai
+.venv/bin/python -m projects.manipulator.drive_mount_gravity \
+  "$d/offset-grip-flex-bom.csv" "$d/offset-grip-flex-masses.json" \
+  "$d/offset-grip-mount-poses.json" --static-loads /tmp/daedalus-elbow-release.json \
+  | jq '.static_holding.static_holding_path |
+      {payload_release,rms:.rotor_torque.running_envelopes.by_joint.j3_elbow.rms}'
+```
+
+The 20.61 kg workpiece arrives folded at 2.5 s. A stationary handoff at
+3.1 s reduces elbow holding torque from **1.747775 to 0.121058 N·m**.
+The return starts at 3.5 s. RMS torque over the 8.5 s schedule falls to
+**1.058384 N·m**, giving 0.506616 N·m headroom against the 1.565 N·m
+continuous rating. Both one-sided torque values at handoff participate in
+the peak checks. Motion integration restarts from the released torque.
+The handoff assumes instantaneous load transfer at rest and excludes impact
+and grasp forces. Path payload sizing requires a fixed workpiece throughout
+and must be disabled for a release schedule.

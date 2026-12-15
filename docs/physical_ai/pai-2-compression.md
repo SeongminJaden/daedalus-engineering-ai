@@ -4883,6 +4883,33 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Four inspection directions per bushing
+
+We rotated the translated probe and its four selected sites around
+each authored bushing axis in 90° steps. The first visit reproduced
+all 36 prior minima. Every source shift passed the 200 µm gate at
+every visit under ±25 µm depth error. Each visit can have a different
+adverse registration. Summing the minimum number of reliable export
+outliers per visit therefore gives the minimum across the sequence.
+The loss budget applies to the entire sequence for one part.
+
+| Visits in order | Readings per part | No loss | One loss | Two losses |
+| --- | ---: | ---: | ---: | ---: |
+| 0° | 4 | 11 | 6 | 4 |
+| Add 90° | 8 | 13 | 10 | 7 |
+| Add 180° | 12 | 20 | 13 | 10 |
+| Add 270° | 16 | 23 | 19 | 13 |
+
+Entries count bushings with a guaranteed discrepancy at all tested
+registrations out of 36. Four visits still left 13 bushings without a
+guaranteed discrepancy even with every return present. This experiment
+uses the same archived meshes. It does not establish the inspection
+time, reach or clearance of a physical rotating probe.
+
+Run `python -m scripts.check_bushing_transfer --turns` for the
+[per-visit outlier counts](workcell-web-400-quarter-turns.json).
+Adding `--step 2.5` reproduced all 144 minima from the 5 µm grid.
+
 ### Transferring four inspection sites across the workcell
 
 We froze the four intact sites from the 450 µm strip study and

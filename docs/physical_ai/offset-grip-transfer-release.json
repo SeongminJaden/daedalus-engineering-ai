@@ -1,0 +1,1475 @@
+[
+  {
+    "waypoints": [
+      "folded",
+      "primary",
+      "tilted",
+      "primary",
+      "folded"
+    ],
+    "motion_s": [
+      2,
+      4,
+      4,
+      2
+    ],
+    "dwell_s": [
+      0,
+      0,
+      0,
+      0,
+      2
+    ],
+    "speed_pass": true,
+    "curve_passes": null,
+    "continuous_rms_passes": true,
+    "by_joint": {
+      "j1_base_yaw": {
+        "duration_s": 16.0,
+        "integrated_squared_torque_nm2_s": 0.0037073848513539836,
+        "motion_duration_s": 12.0,
+        "dwell_duration_s": 4.0,
+        "motion_squared_torque_nm2_s": 0.003706519948442895,
+        "dwell_squared_torque_nm2_s": 8.649029110886073e-07,
+        "dwells": [
+          {
+            "waypoint_index": 0,
+            "waypoint": "folded",
+            "arrival_s": 0.0,
+            "departure_s": 0.0,
+            "payload_kg": 20.61,
+            "duration_s": 0.0,
+            "signed_motor_torque_nm": -0.0006554570419468916,
+            "squared_torque_nm2_s": 0.0
+          },
+          {
+            "waypoint_index": 1,
+            "waypoint": "primary",
+            "arrival_s": 2.0,
+            "departure_s": 2.0,
+            "payload_kg": 20.61,
+            "duration_s": 0.0,
+            "signed_motor_torque_nm": -0.0009779735782497912,
+            "squared_torque_nm2_s": 0.0
+          },
+          {
+            "waypoint_index": 2,
+            "waypoint": "tilted",
+            "arrival_s": 6.0,
+            "departure_s": 6.0,
+            "payload_kg": 20.61,
+            "release_phase": "before_release",
+            "duration_s": 0.0,
+            "signed_motor_torque_nm": -5.317444599179602e-05,
+            "squared_torque_nm2_s": 0.0
+          },
+          {
+            "waypoint_index": 2,
+            "waypoint": "tilted",
+            "arrival_s": 6.0,
+            "departure_s": 8.0,
+            "payload_kg": 0.0,
+            "release_phase": "after_release",
+            "duration_s": 2.0,
+            "signed_motor_torque_nm": -5.317444599179602e-05,
+            "squared_torque_nm2_s": 5.655043413068864e-09
+          },
+          {
+            "waypoint_index": 3,
+            "waypoint": "primary",
+            "arrival_s": 12.0,
+            "departure_s": 12.0,
+            "payload_kg": 0.0,
+            "duration_s": 0.0,
+            "signed_motor_torque_nm": -0.0009779735782497912,
+            "squared_torque_nm2_s": 0.0
+          },
+          {
+            "waypoint_index": 4,
+            "waypoint": "folded",
+            "arrival_s": 14.0,
+            "departure_s": 16.0,
+            "payload_kg": 0.0,
+            "duration_s": 2.0,
+            "signed_motor_torque_nm": -0.0006554570419468916,
+            "squared_torque_nm2_s": 8.592478676755385e-07
+          }
+        ],
+        "rms_motor_torque_nm": 0.015222074536988182,
+        "continuous_rating_nm": 0.06,
+        "headroom_nm": 0.04477792546301182,
+        "passes": true
+      },
+      "j2_shoulder": {
+        "duration_s": 16.0,
+        "integrated_squared_torque_nm2_s": 23.57691165808759,
+        "motion_duration_s": 12.0,
+        "dwell_duration_s": 4.0,
+        "motion_squared_torque_nm2_s": 23.202848116722866,
+        "dwell_squared_torque_nm2_s": 0.3740635413647223,
+        "dwells": [
+          {
+            "waypoint_index": 0,
+            "waypoint": "folded",
+            "arrival_s": 0.0,
+            "departure_s": 0.0,
+            "payload_kg": 20.61,
+            "duration_s": 0.0,
+            "signed_motor_torque_nm": 2.0540056934302955,
+            "squared_torque_nm2_s": 0.0
+          },
+          {
+            "waypoint_index": 1,
+            "waypoint": "primary",
+            "arrival_s": 2.0,
+            "departure_s": 2.0,
+            "payload_kg": 20.61,
+            "duration_s": 0.0,
+            "signed_motor_torque_nm": 2.3079712482306793,
+            "squared_torque_nm2_s": 0.0
+          },
+          {
+            "waypoint_index": 2,
+            "waypoint": "tilted",
+            "arrival_s": 6.0,
+            "departure_s": 6.0,
+            "payload_kg": 20.61,
+            "release_phase": "before_release",
+            "duration_s": 0.0,
+            "signed_motor_torque_nm": 2.449524328839236,
+            "squared_torque_nm2_s": 0.0
+          },
+          {
+            "waypoint_index": 2,
+            "waypoint": "tilted",
+            "arrival_s": 6.0,
+            "departure_s": 8.0,
+            "payload_kg": 0.0,
+            "release_phase": "after_release",
+            "duration_s": 2.0,
+            "signed_motor_torque_nm": 0.3309253026894827,
+            "squared_torque_nm2_s": 0.21902311192025153
+          },
+          {
+            "waypoint_index": 3,
+            "waypoint": "primary",
+            "arrival_s": 12.0,
+            "departure_s": 12.0,
+            "payload_kg": 0.0,
+            "duration_s": 0.0,
+            "signed_motor_torque_nm": 0.31477112488567427,
+            "squared_torque_nm2_s": 0.0
+          },
+          {
+            "waypoint_index": 4,
+            "waypoint": "folded",
+            "arrival_s": 14.0,
+            "departure_s": 16.0,
+            "payload_kg": 0.0,
+            "duration_s": 2.0,
+            "signed_motor_torque_nm": 0.27842452248721805,
+            "squared_torque_nm2_s": 0.15504042944447077
+          }
+        ],
+        "rms_motor_torque_nm": 1.213901552281104,
+        "continuous_rating_nm": 3.1,
+        "headroom_nm": 1.886098447718896,
+        "passes": true
+      },
+      "j3_elbow": {
+        "duration_s": 16.0,
+        "integrated_squared_torque_nm2_s": 12.5003640046981,
+        "motion_duration_s": 12.0,
+        "dwell_duration_s": 4.0,
+        "motion_squared_torque_nm2_s": 12.41399002212388,
+        "dwell_squared_torque_nm2_s": 0.08637398257422092,
+        "dwells": [
+          {
+            "waypoint_index": 0,
+            "waypoint": "folded",
+            "arrival_s": 0.0,
+            "departure_s": 0.0,
+            "payload_kg": 20.61,
+            "duration_s": 0.0,
+            "signed_motor_torque_nm": 1.250077811830078,
+            "squared_torque_nm2_s": 0.0
+          },
+          {
+            "waypoint_index": 1,
+            "waypoint": "primary",
+            "arrival_s": 2.0,
+            "departure_s": 2.0,
+            "payload_kg": 20.61,
+            "duration_s": 0.0,
+            "signed_motor_torque_nm": 1.3842974510851898,
+            "squared_torque_nm2_s": 0.0
+          },
+          {
+            "waypoint_index": 2,
+            "waypoint": "tilted",
+            "arrival_s": 6.0,
+            "departure_s": 6.0,
+            "payload_kg": 20.61,
+            "release_phase": "before_release",
+            "duration_s": 0.0,
+            "signed_motor_torque_nm": 1.4757257764783582,
+            "squared_torque_nm2_s": 0.0
+          },
+          {
+            "waypoint_index": 2,
+            "waypoint": "tilted",
+            "arrival_s": 6.0,
+            "departure_s": 8.0,
+            "payload_kg": 0.0,
+            "release_phase": "after_release",
+            "duration_s": 2.0,
+            "signed_motor_torque_nm": 0.15570668179545097,
+            "squared_torque_nm2_s": 0.04848914151149964
+          },
+          {
+            "waypoint_index": 3,
+            "waypoint": "primary",
+            "arrival_s": 12.0,
+            "departure_s": 12.0,
+            "payload_kg": 0.0,
+            "duration_s": 0.0,
+            "signed_motor_torque_nm": 0.15198051212647126,
+            "squared_torque_nm2_s": 0.0
+          },
+          {
+            "waypoint_index": 4,
+            "waypoint": "folded",
+            "arrival_s": 14.0,
+            "departure_s": 16.0,
+            "payload_kg": 0.0,
+            "duration_s": 2.0,
+            "signed_motor_torque_nm": 0.13763146635621026,
+            "squared_torque_nm2_s": 0.037884841062721275
+          }
+        ],
+        "rms_motor_torque_nm": 0.8838963458990151,
+        "continuous_rating_nm": 1.565,
+        "headroom_nm": 0.6811036541009848,
+        "passes": true
+      },
+      "j4_wrist_roll": {
+        "duration_s": 16.0,
+        "integrated_squared_torque_nm2_s": 0.1274845331666433,
+        "motion_duration_s": 12.0,
+        "dwell_duration_s": 4.0,
+        "motion_squared_torque_nm2_s": 0.12597700613410073,
+        "dwell_squared_torque_nm2_s": 0.0015075270325425594,
+        "dwells": [
+          {
+            "waypoint_index": 0,
+            "waypoint": "folded",
+            "arrival_s": 0.0,
+            "departure_s": 0.0,
+            "payload_kg": 20.61,
+            "duration_s": 0.0,
+            "signed_motor_torque_nm": -0.0004249264873242812,
+            "squared_torque_nm2_s": 0.0
+          },
+          {
+            "waypoint_index": 1,
+            "waypoint": "primary",
+            "arrival_s": 2.0,
+            "departure_s": 2.0,
+            "payload_kg": 20.61,
+            "duration_s": 0.0,
+            "signed_motor_torque_nm": -0.22142572945360975,
+            "squared_torque_nm2_s": 0.0
+          },
+          {
+            "waypoint_index": 2,
+            "waypoint": "tilted",
+            "arrival_s": 6.0,
+            "departure_s": 6.0,
+            "payload_kg": 20.61,
+            "release_phase": "before_release",
+            "duration_s": 0.0,
+            "signed_motor_torque_nm": -0.004074013238394181,
+            "squared_torque_nm2_s": 0.0
+          },
+          {
+            "waypoint_index": 2,
+            "waypoint": "tilted",
+            "arrival_s": 6.0,
+            "departure_s": 8.0,
+            "payload_kg": 0.0,
+            "release_phase": "after_release",
+            "duration_s": 2.0,
+            "signed_motor_torque_nm": 0.026899858261683722,
+            "squared_torque_nm2_s": 0.001447204748997348
+          },
+          {
+            "waypoint_index": 3,
+            "waypoint": "primary",
+            "arrival_s": 12.0,
+            "departure_s": 12.0,
+            "payload_kg": 0.0,
+            "duration_s": 0.0,
+            "signed_motor_torque_nm": -0.01373175129046622,
+            "squared_torque_nm2_s": 0.0
+          },
+          {
+            "waypoint_index": 4,
+            "waypoint": "folded",
+            "arrival_s": 14.0,
+            "departure_s": 16.0,
+            "payload_kg": 0.0,
+            "duration_s": 2.0,
+            "signed_motor_torque_nm": -0.005491916038379108,
+            "squared_torque_nm2_s": 6.032228354521136e-05
+          }
+        ],
+        "rms_motor_torque_nm": 0.08926244071789212,
+        "continuous_rating_nm": 0.35,
+        "headroom_nm": 0.26073755928210784,
+        "passes": true
+      },
+      "j5_wrist_pitch": {
+        "duration_s": 16.0,
+        "integrated_squared_torque_nm2_s": 0.4969544972723388,
+        "motion_duration_s": 12.0,
+        "dwell_duration_s": 4.0,
+        "motion_squared_torque_nm2_s": 0.4896496478347157,
+        "dwell_squared_torque_nm2_s": 0.0073048494376231204,
+        "dwells": [
+          {
+            "waypoint_index": 0,
+            "waypoint": "folded",
+            "arrival_s": 0.0,
+            "departure_s": 0.0,
+            "payload_kg": 20.61,
+            "duration_s": 0.0,
+            "signed_motor_torque_nm": 0.36439887035657326,
+            "squared_torque_nm2_s": 0.0
+          },
+          {
+            "waypoint_index": 1,
+            "waypoint": "primary",
+            "arrival_s": 2.0,
+            "departure_s": 2.0,
+            "payload_kg": 20.61,
+            "duration_s": 0.0,
+            "signed_motor_torque_nm": 0.36050562373840006,
+            "squared_torque_nm2_s": 0.0
+          },
+          {
+            "waypoint_index": 2,
+            "waypoint": "tilted",
+            "arrival_s": 6.0,
+            "departure_s": 6.0,
+            "payload_kg": 20.61,
+            "release_phase": "before_release",
+            "duration_s": 0.0,
+            "signed_motor_torque_nm": 0.3069247700563485,
+            "squared_torque_nm2_s": 0.0
+          },
+          {
+            "waypoint_index": 2,
+            "waypoint": "tilted",
+            "arrival_s": 6.0,
+            "departure_s": 8.0,
+            "payload_kg": 0.0,
+            "release_phase": "after_release",
+            "duration_s": 2.0,
+            "signed_motor_torque_nm": 0.03775552607418996,
+            "squared_torque_nm2_s": 0.0028509594982776753
+          },
+          {
+            "waypoint_index": 3,
+            "waypoint": "primary",
+            "arrival_s": 12.0,
+            "departure_s": 12.0,
+            "payload_kg": 0.0,
+            "duration_s": 0.0,
+            "signed_motor_torque_nm": 0.04655963648221823,
+            "squared_torque_nm2_s": 0.0
+          },
+          {
+            "waypoint_index": 4,
+            "waypoint": "folded",
+            "arrival_s": 14.0,
+            "departure_s": 16.0,
+            "payload_kg": 0.0,
+            "duration_s": 2.0,
+            "signed_motor_torque_nm": 0.047190517794073024,
+            "squared_torque_nm2_s": 0.004453889939345445
+          }
+        ],
+        "rms_motor_torque_nm": 0.17623749907304398,
+        "continuous_rating_nm": 1.2,
+        "headroom_nm": 1.023762500926956,
+        "passes": true
+      },
+      "j6_tool_roll": {
+        "duration_s": 16.0,
+        "integrated_squared_torque_nm2_s": 0.4550219065493248,
+        "motion_duration_s": 12.0,
+        "dwell_duration_s": 4.0,
+        "motion_squared_torque_nm2_s": 0.4550204453039359,
+        "dwell_squared_torque_nm2_s": 1.4612453888604847e-06,
+        "dwells": [
+          {
+            "waypoint_index": 0,
+            "waypoint": "folded",
+            "arrival_s": 0.0,
+            "departure_s": 0.0,
+            "payload_kg": 20.61,
+            "duration_s": 0.0,
+            "signed_motor_torque_nm": 0.0087314998711667,
+            "squared_torque_nm2_s": 0.0
+          },
+          {
+            "waypoint_index": 1,
+            "waypoint": "primary",
+            "arrival_s": 2.0,
+            "departure_s": 2.0,
+            "payload_kg": 20.61,
+            "duration_s": 0.0,
+            "signed_motor_torque_nm": -0.2352172736702796,
+            "squared_torque_nm2_s": 0.0
+          },
+          {
+            "waypoint_index": 2,
+            "waypoint": "tilted",
+            "arrival_s": 6.0,
+            "departure_s": 6.0,
+            "payload_kg": 20.61,
+            "release_phase": "before_release",
+            "duration_s": 0.0,
+            "signed_motor_torque_nm": -0.3874992407398686,
+            "squared_torque_nm2_s": 0.0
+          },
+          {
+            "waypoint_index": 2,
+            "waypoint": "tilted",
+            "arrival_s": 6.0,
+            "departure_s": 8.0,
+            "payload_kg": 0.0,
+            "release_phase": "after_release",
+            "duration_s": 2.0,
+            "signed_motor_torque_nm": 0.0008486957928300113,
+            "squared_torque_nm2_s": 1.4405690975347228e-06
+          },
+          {
+            "waypoint_index": 3,
+            "waypoint": "primary",
+            "arrival_s": 12.0,
+            "departure_s": 12.0,
+            "payload_kg": 0.0,
+            "duration_s": 0.0,
+            "signed_motor_torque_nm": 0.0004508899682258933,
+            "squared_torque_nm2_s": 0.0
+          },
+          {
+            "waypoint_index": 4,
+            "waypoint": "folded",
+            "arrival_s": 14.0,
+            "departure_s": 16.0,
+            "payload_kg": 0.0,
+            "duration_s": 2.0,
+            "signed_motor_torque_nm": -0.00010167667216663251,
+            "squared_torque_nm2_s": 2.0676291325761727e-08
+          }
+        ],
+        "rms_motor_torque_nm": 0.16863827904521797,
+        "continuous_rating_nm": 0.4,
+        "headroom_nm": 0.23136172095478205,
+        "passes": true
+      }
+    },
+    "release": {
+      "waypoint_index": 2,
+      "waypoint": "tilted",
+      "time_s": 6.0,
+      "payload_before_kg": 20.61,
+      "payload_after_kg": 0.0
+    },
+    "sample_count": 322
+  },
+  {
+    "waypoints": [
+      "folded",
+      "primary",
+      "tilted",
+      "primary",
+      "folded"
+    ],
+    "motion_s": [
+      2,
+      4,
+      4,
+      2
+    ],
+    "dwell_s": [
+      0,
+      0,
+      0,
+      0,
+      2
+    ],
+    "speed_pass": true,
+    "curve_passes": null,
+    "continuous_rms_passes": true,
+    "by_joint": {
+      "j1_base_yaw": {
+        "duration_s": 16.0,
+        "integrated_squared_torque_nm2_s": 0.0037073848513539836,
+        "motion_duration_s": 12.0,
+        "dwell_duration_s": 4.0,
+        "motion_squared_torque_nm2_s": 0.003706519948442895,
+        "dwell_squared_torque_nm2_s": 8.649029110886073e-07,
+        "dwells": [
+          {
+            "waypoint_index": 0,
+            "waypoint": "folded",
+            "arrival_s": 0.0,
+            "departure_s": 0.0,
+            "payload_kg": 20.61,
+            "duration_s": 0.0,
+            "signed_motor_torque_nm": -0.0006554570419468916,
+            "squared_torque_nm2_s": 0.0
+          },
+          {
+            "waypoint_index": 1,
+            "waypoint": "primary",
+            "arrival_s": 2.0,
+            "departure_s": 2.0,
+            "payload_kg": 20.61,
+            "duration_s": 0.0,
+            "signed_motor_torque_nm": -0.0009779735782497912,
+            "squared_torque_nm2_s": 0.0
+          },
+          {
+            "waypoint_index": 2,
+            "waypoint": "tilted",
+            "arrival_s": 6.0,
+            "departure_s": 7.0,
+            "payload_kg": 20.61,
+            "release_phase": "before_release",
+            "duration_s": 1.0,
+            "signed_motor_torque_nm": -5.317444599179602e-05,
+            "squared_torque_nm2_s": 2.827521706534432e-09
+          },
+          {
+            "waypoint_index": 2,
+            "waypoint": "tilted",
+            "arrival_s": 7.0,
+            "departure_s": 8.0,
+            "payload_kg": 0.0,
+            "release_phase": "after_release",
+            "duration_s": 1.0,
+            "signed_motor_torque_nm": -5.317444599179602e-05,
+            "squared_torque_nm2_s": 2.827521706534432e-09
+          },
+          {
+            "waypoint_index": 3,
+            "waypoint": "primary",
+            "arrival_s": 12.0,
+            "departure_s": 12.0,
+            "payload_kg": 0.0,
+            "duration_s": 0.0,
+            "signed_motor_torque_nm": -0.0009779735782497912,
+            "squared_torque_nm2_s": 0.0
+          },
+          {
+            "waypoint_index": 4,
+            "waypoint": "folded",
+            "arrival_s": 14.0,
+            "departure_s": 16.0,
+            "payload_kg": 0.0,
+            "duration_s": 2.0,
+            "signed_motor_torque_nm": -0.0006554570419468916,
+            "squared_torque_nm2_s": 8.592478676755385e-07
+          }
+        ],
+        "rms_motor_torque_nm": 0.015222074536988182,
+        "continuous_rating_nm": 0.06,
+        "headroom_nm": 0.04477792546301182,
+        "passes": true
+      },
+      "j2_shoulder": {
+        "duration_s": 16.0,
+        "integrated_squared_torque_nm2_s": 29.467569539702772,
+        "motion_duration_s": 12.0,
+        "dwell_duration_s": 4.0,
+        "motion_squared_torque_nm2_s": 23.202848116722866,
+        "dwell_squared_torque_nm2_s": 6.264721422979907,
+        "dwells": [
+          {
+            "waypoint_index": 0,
+            "waypoint": "folded",
+            "arrival_s": 0.0,
+            "departure_s": 0.0,
+            "payload_kg": 20.61,
+            "duration_s": 0.0,
+            "signed_motor_torque_nm": 2.0540056934302955,
+            "squared_torque_nm2_s": 0.0
+          },
+          {
+            "waypoint_index": 1,
+            "waypoint": "primary",
+            "arrival_s": 2.0,
+            "departure_s": 2.0,
+            "payload_kg": 20.61,
+            "duration_s": 0.0,
+            "signed_motor_torque_nm": 2.3079712482306793,
+            "squared_torque_nm2_s": 0.0
+          },
+          {
+            "waypoint_index": 2,
+            "waypoint": "tilted",
+            "arrival_s": 6.0,
+            "departure_s": 7.0,
+            "payload_kg": 20.61,
+            "release_phase": "before_release",
+            "duration_s": 1.0,
+            "signed_motor_torque_nm": 2.449524328839236,
+            "squared_torque_nm2_s": 6.00016943757531
+          },
+          {
+            "waypoint_index": 2,
+            "waypoint": "tilted",
+            "arrival_s": 7.0,
+            "departure_s": 8.0,
+            "payload_kg": 0.0,
+            "release_phase": "after_release",
+            "duration_s": 1.0,
+            "signed_motor_torque_nm": 0.3309253026894827,
+            "squared_torque_nm2_s": 0.10951155596012577
+          },
+          {
+            "waypoint_index": 3,
+            "waypoint": "primary",
+            "arrival_s": 12.0,
+            "departure_s": 12.0,
+            "payload_kg": 0.0,
+            "duration_s": 0.0,
+            "signed_motor_torque_nm": 0.31477112488567427,
+            "squared_torque_nm2_s": 0.0
+          },
+          {
+            "waypoint_index": 4,
+            "waypoint": "folded",
+            "arrival_s": 14.0,
+            "departure_s": 16.0,
+            "payload_kg": 0.0,
+            "duration_s": 2.0,
+            "signed_motor_torque_nm": 0.27842452248721805,
+            "squared_torque_nm2_s": 0.15504042944447077
+          }
+        ],
+        "rms_motor_torque_nm": 1.3571009896951012,
+        "continuous_rating_nm": 3.1,
+        "headroom_nm": 1.742899010304899,
+        "passes": true
+      },
+      "j3_elbow": {
+        "duration_s": 16.0,
+        "integrated_squared_torque_nm2_s": 14.653886001305004,
+        "motion_duration_s": 12.0,
+        "dwell_duration_s": 4.0,
+        "motion_squared_torque_nm2_s": 12.41399002212388,
+        "dwell_squared_torque_nm2_s": 2.2398959791811244,
+        "dwells": [
+          {
+            "waypoint_index": 0,
+            "waypoint": "folded",
+            "arrival_s": 0.0,
+            "departure_s": 0.0,
+            "payload_kg": 20.61,
+            "duration_s": 0.0,
+            "signed_motor_torque_nm": 1.250077811830078,
+            "squared_torque_nm2_s": 0.0
+          },
+          {
+            "waypoint_index": 1,
+            "waypoint": "primary",
+            "arrival_s": 2.0,
+            "departure_s": 2.0,
+            "payload_kg": 20.61,
+            "duration_s": 0.0,
+            "signed_motor_torque_nm": 1.3842974510851898,
+            "squared_torque_nm2_s": 0.0
+          },
+          {
+            "waypoint_index": 2,
+            "waypoint": "tilted",
+            "arrival_s": 6.0,
+            "departure_s": 7.0,
+            "payload_kg": 20.61,
+            "release_phase": "before_release",
+            "duration_s": 1.0,
+            "signed_motor_torque_nm": 1.4757257764783582,
+            "squared_torque_nm2_s": 2.1777665673626534
+          },
+          {
+            "waypoint_index": 2,
+            "waypoint": "tilted",
+            "arrival_s": 7.0,
+            "departure_s": 8.0,
+            "payload_kg": 0.0,
+            "release_phase": "after_release",
+            "duration_s": 1.0,
+            "signed_motor_torque_nm": 0.15570668179545097,
+            "squared_torque_nm2_s": 0.02424457075574982
+          },
+          {
+            "waypoint_index": 3,
+            "waypoint": "primary",
+            "arrival_s": 12.0,
+            "departure_s": 12.0,
+            "payload_kg": 0.0,
+            "duration_s": 0.0,
+            "signed_motor_torque_nm": 0.15198051212647126,
+            "squared_torque_nm2_s": 0.0
+          },
+          {
+            "waypoint_index": 4,
+            "waypoint": "folded",
+            "arrival_s": 14.0,
+            "departure_s": 16.0,
+            "payload_kg": 0.0,
+            "duration_s": 2.0,
+            "signed_motor_torque_nm": 0.13763146635621026,
+            "squared_torque_nm2_s": 0.037884841062721275
+          }
+        ],
+        "rms_motor_torque_nm": 0.9570098615383035,
+        "continuous_rating_nm": 1.565,
+        "headroom_nm": 0.6079901384616965,
+        "passes": true
+      },
+      "j4_wrist_roll": {
+        "duration_s": 16.0,
+        "integrated_squared_torque_nm2_s": 0.12677752837601122,
+        "motion_duration_s": 12.0,
+        "dwell_duration_s": 4.0,
+        "motion_squared_torque_nm2_s": 0.12597700613410073,
+        "dwell_squared_torque_nm2_s": 0.0008005222419104964,
+        "dwells": [
+          {
+            "waypoint_index": 0,
+            "waypoint": "folded",
+            "arrival_s": 0.0,
+            "departure_s": 0.0,
+            "payload_kg": 20.61,
+            "duration_s": 0.0,
+            "signed_motor_torque_nm": -0.0004249264873242812,
+            "squared_torque_nm2_s": 0.0
+          },
+          {
+            "waypoint_index": 1,
+            "waypoint": "primary",
+            "arrival_s": 2.0,
+            "departure_s": 2.0,
+            "payload_kg": 20.61,
+            "duration_s": 0.0,
+            "signed_motor_torque_nm": -0.22142572945360975,
+            "squared_torque_nm2_s": 0.0
+          },
+          {
+            "waypoint_index": 2,
+            "waypoint": "tilted",
+            "arrival_s": 6.0,
+            "departure_s": 7.0,
+            "payload_kg": 20.61,
+            "release_phase": "before_release",
+            "duration_s": 1.0,
+            "signed_motor_torque_nm": -0.004074013238394181,
+            "squared_torque_nm2_s": 1.659758386661104e-05
+          },
+          {
+            "waypoint_index": 2,
+            "waypoint": "tilted",
+            "arrival_s": 7.0,
+            "departure_s": 8.0,
+            "payload_kg": 0.0,
+            "release_phase": "after_release",
+            "duration_s": 1.0,
+            "signed_motor_torque_nm": 0.026899858261683722,
+            "squared_torque_nm2_s": 0.000723602374498674
+          },
+          {
+            "waypoint_index": 3,
+            "waypoint": "primary",
+            "arrival_s": 12.0,
+            "departure_s": 12.0,
+            "payload_kg": 0.0,
+            "duration_s": 0.0,
+            "signed_motor_torque_nm": -0.01373175129046622,
+            "squared_torque_nm2_s": 0.0
+          },
+          {
+            "waypoint_index": 4,
+            "waypoint": "folded",
+            "arrival_s": 14.0,
+            "departure_s": 16.0,
+            "payload_kg": 0.0,
+            "duration_s": 2.0,
+            "signed_motor_torque_nm": -0.005491916038379108,
+            "squared_torque_nm2_s": 6.032228354521136e-05
+          }
+        ],
+        "rms_motor_torque_nm": 0.08901458039838586,
+        "continuous_rating_nm": 0.35,
+        "headroom_nm": 0.26098541960161414,
+        "passes": true
+      },
+      "j5_wrist_pitch": {
+        "duration_s": 16.0,
+        "integrated_squared_torque_nm2_s": 0.5897318319973424,
+        "motion_duration_s": 12.0,
+        "dwell_duration_s": 4.0,
+        "motion_squared_torque_nm2_s": 0.4896496478347157,
+        "dwell_squared_torque_nm2_s": 0.10008218416262668,
+        "dwells": [
+          {
+            "waypoint_index": 0,
+            "waypoint": "folded",
+            "arrival_s": 0.0,
+            "departure_s": 0.0,
+            "payload_kg": 20.61,
+            "duration_s": 0.0,
+            "signed_motor_torque_nm": 0.36439887035657326,
+            "squared_torque_nm2_s": 0.0
+          },
+          {
+            "waypoint_index": 1,
+            "waypoint": "primary",
+            "arrival_s": 2.0,
+            "departure_s": 2.0,
+            "payload_kg": 20.61,
+            "duration_s": 0.0,
+            "signed_motor_torque_nm": 0.36050562373840006,
+            "squared_torque_nm2_s": 0.0
+          },
+          {
+            "waypoint_index": 2,
+            "waypoint": "tilted",
+            "arrival_s": 6.0,
+            "departure_s": 7.0,
+            "payload_kg": 20.61,
+            "release_phase": "before_release",
+            "duration_s": 1.0,
+            "signed_motor_torque_nm": 0.3069247700563485,
+            "squared_torque_nm2_s": 0.0942028144741424
+          },
+          {
+            "waypoint_index": 2,
+            "waypoint": "tilted",
+            "arrival_s": 7.0,
+            "departure_s": 8.0,
+            "payload_kg": 0.0,
+            "release_phase": "after_release",
+            "duration_s": 1.0,
+            "signed_motor_torque_nm": 0.03775552607418996,
+            "squared_torque_nm2_s": 0.0014254797491388377
+          },
+          {
+            "waypoint_index": 3,
+            "waypoint": "primary",
+            "arrival_s": 12.0,
+            "departure_s": 12.0,
+            "payload_kg": 0.0,
+            "duration_s": 0.0,
+            "signed_motor_torque_nm": 0.04655963648221823,
+            "squared_torque_nm2_s": 0.0
+          },
+          {
+            "waypoint_index": 4,
+            "waypoint": "folded",
+            "arrival_s": 14.0,
+            "departure_s": 16.0,
+            "payload_kg": 0.0,
+            "duration_s": 2.0,
+            "signed_motor_torque_nm": 0.047190517794073024,
+            "squared_torque_nm2_s": 0.004453889939345445
+          }
+        ],
+        "rms_motor_torque_nm": 0.19198499811139905,
+        "continuous_rating_nm": 1.2,
+        "headroom_nm": 1.008015001888601,
+        "passes": true
+      },
+      "j6_tool_roll": {
+        "duration_s": 16.0,
+        "integrated_squared_torque_nm2_s": 0.6051768478387506,
+        "motion_duration_s": 12.0,
+        "dwell_duration_s": 4.0,
+        "motion_squared_torque_nm2_s": 0.4550204453039359,
+        "dwell_squared_torque_nm2_s": 0.15015640253481471,
+        "dwells": [
+          {
+            "waypoint_index": 0,
+            "waypoint": "folded",
+            "arrival_s": 0.0,
+            "departure_s": 0.0,
+            "payload_kg": 20.61,
+            "duration_s": 0.0,
+            "signed_motor_torque_nm": 0.0087314998711667,
+            "squared_torque_nm2_s": 0.0
+          },
+          {
+            "waypoint_index": 1,
+            "waypoint": "primary",
+            "arrival_s": 2.0,
+            "departure_s": 2.0,
+            "payload_kg": 20.61,
+            "duration_s": 0.0,
+            "signed_motor_torque_nm": -0.2352172736702796,
+            "squared_torque_nm2_s": 0.0
+          },
+          {
+            "waypoint_index": 2,
+            "waypoint": "tilted",
+            "arrival_s": 6.0,
+            "departure_s": 7.0,
+            "payload_kg": 20.61,
+            "release_phase": "before_release",
+            "duration_s": 1.0,
+            "signed_motor_torque_nm": -0.3874992407398686,
+            "squared_torque_nm2_s": 0.1501556615739746
+          },
+          {
+            "waypoint_index": 2,
+            "waypoint": "tilted",
+            "arrival_s": 7.0,
+            "departure_s": 8.0,
+            "payload_kg": 0.0,
+            "release_phase": "after_release",
+            "duration_s": 1.0,
+            "signed_motor_torque_nm": 0.0008486957928300113,
+            "squared_torque_nm2_s": 7.202845487673614e-07
+          },
+          {
+            "waypoint_index": 3,
+            "waypoint": "primary",
+            "arrival_s": 12.0,
+            "departure_s": 12.0,
+            "payload_kg": 0.0,
+            "duration_s": 0.0,
+            "signed_motor_torque_nm": 0.0004508899682258933,
+            "squared_torque_nm2_s": 0.0
+          },
+          {
+            "waypoint_index": 4,
+            "waypoint": "folded",
+            "arrival_s": 14.0,
+            "departure_s": 16.0,
+            "payload_kg": 0.0,
+            "duration_s": 2.0,
+            "signed_motor_torque_nm": -0.00010167667216663251,
+            "squared_torque_nm2_s": 2.0676291325761727e-08
+          }
+        ],
+        "rms_motor_torque_nm": 0.19448278327379498,
+        "continuous_rating_nm": 0.4,
+        "headroom_nm": 0.20551721672620504,
+        "passes": true
+      }
+    },
+    "release": {
+      "waypoint_index": 2,
+      "waypoint": "tilted",
+      "time_s": 7.0,
+      "payload_before_kg": 20.61,
+      "payload_after_kg": 0.0
+    },
+    "sample_count": 322
+  },
+  {
+    "waypoints": [
+      "folded",
+      "primary",
+      "tilted",
+      "primary",
+      "folded"
+    ],
+    "motion_s": [
+      2,
+      4,
+      4,
+      2
+    ],
+    "dwell_s": [
+      0,
+      0,
+      0,
+      0,
+      2
+    ],
+    "speed_pass": true,
+    "curve_passes": null,
+    "continuous_rms_passes": true,
+    "by_joint": {
+      "j1_base_yaw": {
+        "duration_s": 16.0,
+        "integrated_squared_torque_nm2_s": 0.0037073848513539836,
+        "motion_duration_s": 12.0,
+        "dwell_duration_s": 4.0,
+        "motion_squared_torque_nm2_s": 0.003706519948442895,
+        "dwell_squared_torque_nm2_s": 8.649029110886073e-07,
+        "dwells": [
+          {
+            "waypoint_index": 0,
+            "waypoint": "folded",
+            "arrival_s": 0.0,
+            "departure_s": 0.0,
+            "payload_kg": 20.61,
+            "duration_s": 0.0,
+            "signed_motor_torque_nm": -0.0006554570419468916,
+            "squared_torque_nm2_s": 0.0
+          },
+          {
+            "waypoint_index": 1,
+            "waypoint": "primary",
+            "arrival_s": 2.0,
+            "departure_s": 2.0,
+            "payload_kg": 20.61,
+            "duration_s": 0.0,
+            "signed_motor_torque_nm": -0.0009779735782497912,
+            "squared_torque_nm2_s": 0.0
+          },
+          {
+            "waypoint_index": 2,
+            "waypoint": "tilted",
+            "arrival_s": 6.0,
+            "departure_s": 8.0,
+            "payload_kg": 20.61,
+            "release_phase": "before_release",
+            "duration_s": 2.0,
+            "signed_motor_torque_nm": -5.317444599179602e-05,
+            "squared_torque_nm2_s": 5.655043413068864e-09
+          },
+          {
+            "waypoint_index": 2,
+            "waypoint": "tilted",
+            "arrival_s": 8.0,
+            "departure_s": 8.0,
+            "payload_kg": 0.0,
+            "release_phase": "after_release",
+            "duration_s": 0.0,
+            "signed_motor_torque_nm": -5.317444599179602e-05,
+            "squared_torque_nm2_s": 0.0
+          },
+          {
+            "waypoint_index": 3,
+            "waypoint": "primary",
+            "arrival_s": 12.0,
+            "departure_s": 12.0,
+            "payload_kg": 0.0,
+            "duration_s": 0.0,
+            "signed_motor_torque_nm": -0.0009779735782497912,
+            "squared_torque_nm2_s": 0.0
+          },
+          {
+            "waypoint_index": 4,
+            "waypoint": "folded",
+            "arrival_s": 14.0,
+            "departure_s": 16.0,
+            "payload_kg": 0.0,
+            "duration_s": 2.0,
+            "signed_motor_torque_nm": -0.0006554570419468916,
+            "squared_torque_nm2_s": 8.592478676755385e-07
+          }
+        ],
+        "rms_motor_torque_nm": 0.015222074536988182,
+        "continuous_rating_nm": 0.06,
+        "headroom_nm": 0.04477792546301182,
+        "passes": true
+      },
+      "j2_shoulder": {
+        "duration_s": 16.0,
+        "integrated_squared_torque_nm2_s": 35.358227421317956,
+        "motion_duration_s": 12.0,
+        "dwell_duration_s": 4.0,
+        "motion_squared_torque_nm2_s": 23.202848116722866,
+        "dwell_squared_torque_nm2_s": 12.15537930459509,
+        "dwells": [
+          {
+            "waypoint_index": 0,
+            "waypoint": "folded",
+            "arrival_s": 0.0,
+            "departure_s": 0.0,
+            "payload_kg": 20.61,
+            "duration_s": 0.0,
+            "signed_motor_torque_nm": 2.0540056934302955,
+            "squared_torque_nm2_s": 0.0
+          },
+          {
+            "waypoint_index": 1,
+            "waypoint": "primary",
+            "arrival_s": 2.0,
+            "departure_s": 2.0,
+            "payload_kg": 20.61,
+            "duration_s": 0.0,
+            "signed_motor_torque_nm": 2.3079712482306793,
+            "squared_torque_nm2_s": 0.0
+          },
+          {
+            "waypoint_index": 2,
+            "waypoint": "tilted",
+            "arrival_s": 6.0,
+            "departure_s": 8.0,
+            "payload_kg": 20.61,
+            "release_phase": "before_release",
+            "duration_s": 2.0,
+            "signed_motor_torque_nm": 2.449524328839236,
+            "squared_torque_nm2_s": 12.00033887515062
+          },
+          {
+            "waypoint_index": 2,
+            "waypoint": "tilted",
+            "arrival_s": 8.0,
+            "departure_s": 8.0,
+            "payload_kg": 0.0,
+            "release_phase": "after_release",
+            "duration_s": 0.0,
+            "signed_motor_torque_nm": 0.3309253026894827,
+            "squared_torque_nm2_s": 0.0
+          },
+          {
+            "waypoint_index": 3,
+            "waypoint": "primary",
+            "arrival_s": 12.0,
+            "departure_s": 12.0,
+            "payload_kg": 0.0,
+            "duration_s": 0.0,
+            "signed_motor_torque_nm": 0.31477112488567427,
+            "squared_torque_nm2_s": 0.0
+          },
+          {
+            "waypoint_index": 4,
+            "waypoint": "folded",
+            "arrival_s": 14.0,
+            "departure_s": 16.0,
+            "payload_kg": 0.0,
+            "duration_s": 2.0,
+            "signed_motor_torque_nm": 0.27842452248721805,
+            "squared_torque_nm2_s": 0.15504042944447077
+          }
+        ],
+        "rms_motor_torque_nm": 1.4865696128444077,
+        "continuous_rating_nm": 3.1,
+        "headroom_nm": 1.6134303871555924,
+        "passes": true
+      },
+      "j3_elbow": {
+        "duration_s": 16.0,
+        "integrated_squared_torque_nm2_s": 16.80740799791191,
+        "motion_duration_s": 12.0,
+        "dwell_duration_s": 4.0,
+        "motion_squared_torque_nm2_s": 12.41399002212388,
+        "dwell_squared_torque_nm2_s": 4.393417975788028,
+        "dwells": [
+          {
+            "waypoint_index": 0,
+            "waypoint": "folded",
+            "arrival_s": 0.0,
+            "departure_s": 0.0,
+            "payload_kg": 20.61,
+            "duration_s": 0.0,
+            "signed_motor_torque_nm": 1.250077811830078,
+            "squared_torque_nm2_s": 0.0
+          },
+          {
+            "waypoint_index": 1,
+            "waypoint": "primary",
+            "arrival_s": 2.0,
+            "departure_s": 2.0,
+            "payload_kg": 20.61,
+            "duration_s": 0.0,
+            "signed_motor_torque_nm": 1.3842974510851898,
+            "squared_torque_nm2_s": 0.0
+          },
+          {
+            "waypoint_index": 2,
+            "waypoint": "tilted",
+            "arrival_s": 6.0,
+            "departure_s": 8.0,
+            "payload_kg": 20.61,
+            "release_phase": "before_release",
+            "duration_s": 2.0,
+            "signed_motor_torque_nm": 1.4757257764783582,
+            "squared_torque_nm2_s": 4.355533134725307
+          },
+          {
+            "waypoint_index": 2,
+            "waypoint": "tilted",
+            "arrival_s": 8.0,
+            "departure_s": 8.0,
+            "payload_kg": 0.0,
+            "release_phase": "after_release",
+            "duration_s": 0.0,
+            "signed_motor_torque_nm": 0.15570668179545097,
+            "squared_torque_nm2_s": 0.0
+          },
+          {
+            "waypoint_index": 3,
+            "waypoint": "primary",
+            "arrival_s": 12.0,
+            "departure_s": 12.0,
+            "payload_kg": 0.0,
+            "duration_s": 0.0,
+            "signed_motor_torque_nm": 0.15198051212647126,
+            "squared_torque_nm2_s": 0.0
+          },
+          {
+            "waypoint_index": 4,
+            "waypoint": "folded",
+            "arrival_s": 14.0,
+            "departure_s": 16.0,
+            "payload_kg": 0.0,
+            "duration_s": 2.0,
+            "signed_motor_torque_nm": 0.13763146635621026,
+            "squared_torque_nm2_s": 0.037884841062721275
+          }
+        ],
+        "rms_motor_torque_nm": 1.0249209724995847,
+        "continuous_rating_nm": 1.565,
+        "headroom_nm": 0.5400790275004153,
+        "passes": true
+      },
+      "j4_wrist_roll": {
+        "duration_s": 16.0,
+        "integrated_squared_torque_nm2_s": 0.12607052358537918,
+        "motion_duration_s": 12.0,
+        "dwell_duration_s": 4.0,
+        "motion_squared_torque_nm2_s": 0.12597700613410073,
+        "dwell_squared_torque_nm2_s": 9.351745127843344e-05,
+        "dwells": [
+          {
+            "waypoint_index": 0,
+            "waypoint": "folded",
+            "arrival_s": 0.0,
+            "departure_s": 0.0,
+            "payload_kg": 20.61,
+            "duration_s": 0.0,
+            "signed_motor_torque_nm": -0.0004249264873242812,
+            "squared_torque_nm2_s": 0.0
+          },
+          {
+            "waypoint_index": 1,
+            "waypoint": "primary",
+            "arrival_s": 2.0,
+            "departure_s": 2.0,
+            "payload_kg": 20.61,
+            "duration_s": 0.0,
+            "signed_motor_torque_nm": -0.22142572945360975,
+            "squared_torque_nm2_s": 0.0
+          },
+          {
+            "waypoint_index": 2,
+            "waypoint": "tilted",
+            "arrival_s": 6.0,
+            "departure_s": 8.0,
+            "payload_kg": 20.61,
+            "release_phase": "before_release",
+            "duration_s": 2.0,
+            "signed_motor_torque_nm": -0.004074013238394181,
+            "squared_torque_nm2_s": 3.319516773322208e-05
+          },
+          {
+            "waypoint_index": 2,
+            "waypoint": "tilted",
+            "arrival_s": 8.0,
+            "departure_s": 8.0,
+            "payload_kg": 0.0,
+            "release_phase": "after_release",
+            "duration_s": 0.0,
+            "signed_motor_torque_nm": 0.026899858261683722,
+            "squared_torque_nm2_s": 0.0
+          },
+          {
+            "waypoint_index": 3,
+            "waypoint": "primary",
+            "arrival_s": 12.0,
+            "departure_s": 12.0,
+            "payload_kg": 0.0,
+            "duration_s": 0.0,
+            "signed_motor_torque_nm": -0.01373175129046622,
+            "squared_torque_nm2_s": 0.0
+          },
+          {
+            "waypoint_index": 4,
+            "waypoint": "folded",
+            "arrival_s": 14.0,
+            "departure_s": 16.0,
+            "payload_kg": 0.0,
+            "duration_s": 2.0,
+            "signed_motor_torque_nm": -0.005491916038379108,
+            "squared_torque_nm2_s": 6.032228354521136e-05
+          }
+        ],
+        "rms_motor_torque_nm": 0.08876602798416858,
+        "continuous_rating_nm": 0.35,
+        "headroom_nm": 0.26123397201583143,
+        "passes": true
+      },
+      "j5_wrist_pitch": {
+        "duration_s": 16.0,
+        "integrated_squared_torque_nm2_s": 0.682509166722346,
+        "motion_duration_s": 12.0,
+        "dwell_duration_s": 4.0,
+        "motion_squared_torque_nm2_s": 0.4896496478347157,
+        "dwell_squared_torque_nm2_s": 0.19285951888763023,
+        "dwells": [
+          {
+            "waypoint_index": 0,
+            "waypoint": "folded",
+            "arrival_s": 0.0,
+            "departure_s": 0.0,
+            "payload_kg": 20.61,
+            "duration_s": 0.0,
+            "signed_motor_torque_nm": 0.36439887035657326,
+            "squared_torque_nm2_s": 0.0
+          },
+          {
+            "waypoint_index": 1,
+            "waypoint": "primary",
+            "arrival_s": 2.0,
+            "departure_s": 2.0,
+            "payload_kg": 20.61,
+            "duration_s": 0.0,
+            "signed_motor_torque_nm": 0.36050562373840006,
+            "squared_torque_nm2_s": 0.0
+          },
+          {
+            "waypoint_index": 2,
+            "waypoint": "tilted",
+            "arrival_s": 6.0,
+            "departure_s": 8.0,
+            "payload_kg": 20.61,
+            "release_phase": "before_release",
+            "duration_s": 2.0,
+            "signed_motor_torque_nm": 0.3069247700563485,
+            "squared_torque_nm2_s": 0.1884056289482848
+          },
+          {
+            "waypoint_index": 2,
+            "waypoint": "tilted",
+            "arrival_s": 8.0,
+            "departure_s": 8.0,
+            "payload_kg": 0.0,
+            "release_phase": "after_release",
+            "duration_s": 0.0,
+            "signed_motor_torque_nm": 0.03775552607418996,
+            "squared_torque_nm2_s": 0.0
+          },
+          {
+            "waypoint_index": 3,
+            "waypoint": "primary",
+            "arrival_s": 12.0,
+            "departure_s": 12.0,
+            "payload_kg": 0.0,
+            "duration_s": 0.0,
+            "signed_motor_torque_nm": 0.04655963648221823,
+            "squared_torque_nm2_s": 0.0
+          },
+          {
+            "waypoint_index": 4,
+            "waypoint": "folded",
+            "arrival_s": 14.0,
+            "departure_s": 16.0,
+            "payload_kg": 0.0,
+            "duration_s": 2.0,
+            "signed_motor_torque_nm": 0.047190517794073024,
+            "squared_torque_nm2_s": 0.004453889939345445
+          }
+        ],
+        "rms_motor_torque_nm": 0.20653528250675868,
+        "continuous_rating_nm": 1.2,
+        "headroom_nm": 0.9934647174932413,
+        "passes": true
+      },
+      "j6_tool_roll": {
+        "duration_s": 16.0,
+        "integrated_squared_torque_nm2_s": 0.7553317891281764,
+        "motion_duration_s": 12.0,
+        "dwell_duration_s": 4.0,
+        "motion_squared_torque_nm2_s": 0.4550204453039359,
+        "dwell_squared_torque_nm2_s": 0.3003113438242406,
+        "dwells": [
+          {
+            "waypoint_index": 0,
+            "waypoint": "folded",
+            "arrival_s": 0.0,
+            "departure_s": 0.0,
+            "payload_kg": 20.61,
+            "duration_s": 0.0,
+            "signed_motor_torque_nm": 0.0087314998711667,
+            "squared_torque_nm2_s": 0.0
+          },
+          {
+            "waypoint_index": 1,
+            "waypoint": "primary",
+            "arrival_s": 2.0,
+            "departure_s": 2.0,
+            "payload_kg": 20.61,
+            "duration_s": 0.0,
+            "signed_motor_torque_nm": -0.2352172736702796,
+            "squared_torque_nm2_s": 0.0
+          },
+          {
+            "waypoint_index": 2,
+            "waypoint": "tilted",
+            "arrival_s": 6.0,
+            "departure_s": 8.0,
+            "payload_kg": 20.61,
+            "release_phase": "before_release",
+            "duration_s": 2.0,
+            "signed_motor_torque_nm": -0.3874992407398686,
+            "squared_torque_nm2_s": 0.3003113231479492
+          },
+          {
+            "waypoint_index": 2,
+            "waypoint": "tilted",
+            "arrival_s": 8.0,
+            "departure_s": 8.0,
+            "payload_kg": 0.0,
+            "release_phase": "after_release",
+            "duration_s": 0.0,
+            "signed_motor_torque_nm": 0.0008486957928300113,
+            "squared_torque_nm2_s": 0.0
+          },
+          {
+            "waypoint_index": 3,
+            "waypoint": "primary",
+            "arrival_s": 12.0,
+            "departure_s": 12.0,
+            "payload_kg": 0.0,
+            "duration_s": 0.0,
+            "signed_motor_torque_nm": 0.0004508899682258933,
+            "squared_torque_nm2_s": 0.0
+          },
+          {
+            "waypoint_index": 4,
+            "waypoint": "folded",
+            "arrival_s": 14.0,
+            "departure_s": 16.0,
+            "payload_kg": 0.0,
+            "duration_s": 2.0,
+            "signed_motor_torque_nm": -0.00010167667216663251,
+            "squared_torque_nm2_s": 2.0676291325761727e-08
+          }
+        ],
+        "rms_motor_torque_nm": 0.21727456551679267,
+        "continuous_rating_nm": 0.4,
+        "headroom_nm": 0.18272543448320736,
+        "passes": true
+      }
+    },
+    "release": {
+      "waypoint_index": 2,
+      "waypoint": "tilted",
+      "time_s": 8.0,
+      "payload_before_kg": 20.61,
+      "payload_after_kg": 0.0
+    },
+    "sample_count": 322
+  }
+]

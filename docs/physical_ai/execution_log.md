@@ -12738,3 +12738,35 @@ found that only three of 35 other bushings reproduced the original
 two-loss guarantee. Evaluate additional inspection locations before
 generalizing. The WEB guide and queue were checked. All 13 issues
 remained New without replies. No new upload or report. Balance 43 credits.
+
+### Loaded outbound and empty return
+
+2026-12-15. We [released the workpiece](../../core/assembly/README.md#release-the-workpiece-before-the-return-stroke)
+at the tilted stop during the 16 s cycle. Each run carries 20.61 kg
+for the first 6 s, holds for 2 s at the destination, returns over
+6 s and waits 2 s folded. Only the time of load transfer changes.
+The tool, fixture, drive housings and cable loads remain attached.
+
+| Release time | Elbow RMS | Share of continuous rating |
+| --- | ---: | ---: |
+| 6 s, on arrival | 0.88390 N·m | 56.48% |
+| 7 s, midway through hold | 0.95701 N·m | 61.15% |
+| 8 s, before return | 1.02492 N·m | 65.49% |
+| Loaded return control | 1.32124 N·m | 84.42% |
+
+The three release cases had identical motion integrals. The extra
+loaded dwell increased the squared torque integral at the tilted pose.
+All speed and RMS checks passed. The model assumes instantaneous load
+transfer at rest. It excludes release impact, gripper motion and the
+next pickup. Braking curves remain incomplete.
+
+Run `python -m scripts.check_transfer_holding --release` for the
+[split hold records](offset-grip-transfer-release.json). The
+[loaded control](offset-grip-transfer-cycle.json) uses the same
+motion and hold durations.
+
+WEB job 400 [four-direction scan](pai-2-compression.md#four-inspection-directions-per-bushing)
+raised two-loss coverage from 4 to 13 bushings. Compare the additional
+visits against a smaller site set. The guide and report list were
+checked. All 13 issues remained New without replies. No new upload
+or report. Balance 43 credits.

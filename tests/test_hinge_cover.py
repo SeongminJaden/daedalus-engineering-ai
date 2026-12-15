@@ -288,3 +288,24 @@ def test_transferred_inspection_matches_original_control_and_distinguishes_other
     assert rows["bushing-1-4"]["protected_pairs"]==case["protected_pairs_by_missing_rays"]
     assert all(r["source_passes"]==441 for r in rows.values())
     assert [sum(r["min_outliers"]>k for r in rows.values()) for k in range(3)]==[11,6,4]
+
+
+def test_quarter_turns_rotate_sites_and_allow_different_worst_shifts(monkeypatch):
+    from scripts import check_bushing_transfer as scan
+
+    positions = []
+    def sample(scene,name,center,offsets,step):
+        if scene=="source":
+            positions.append((center.copy(),offsets.copy()))
+            return np.zeros((4,4))
+        index = len(positions)-1
+        errors = np.full((4,4),.3)
+        errors[index,index:] = .1
+        return errors
+
+    monkeypatch.setattr(scan,"read_spots",sample)
+    offsets = np.array([[1,2],[3,4],[5,6],[7,8]])
+    result = scan.quarter_turns(["source","export"],"part",np.zeros(2),offsets,5,.025,.2)
+    assert result["minimum_outliers"]==[0,1,2,3] and result["total"]==6
+    np.testing.assert_allclose(positions[1][0],[.001985,.017005])
+    np.testing.assert_array_equal(positions[3][1][0],[2,-1])
