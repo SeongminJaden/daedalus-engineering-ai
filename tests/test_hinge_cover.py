@@ -717,3 +717,22 @@ def test_expanded_center_search_preserves_nearer_tie_and_checks_next_drift(monke
     assert result["tested"]==873
     assert result["improvements"][-1]==dict(dx_um=10,dz_um=0,margin_um=15)
     assert len(result["next_step_losses"])==8
+
+
+def test_extended_search_refines_off_grid_center_and_verifies_failure(monkeypatch):
+    import json
+    from scripts import check_bushing_transfer as scan
+
+    data = REFERENCE.parent
+    raw = (data/"workcell-web-400-continuous.json").read_bytes()
+    prior = json.loads(raw)
+    baseline = set(json.loads((data/"workcell-web-400-recenter.json").read_text())["baseline"])
+    def mask(offsets,continuous,pitch,center,drift):
+        x,z = center[0]+1000,center[1]-1985
+        return drift<=500-abs(x-1015)-abs(z+10)
+    monkeypatch.setattr(scan,"window_masks",mask)
+    monkeypatch.setattr(scan,"retained_ids",lambda rows,plan,widths,angle,width:baseline if widths else set())
+    result = scan.centering_margin([],[],baseline,prior,raw,beyond=True)
+    assert result["coarse_center_um"]==[1000,0]
+    assert result["best"]==dict(dx_um=1015,dz_um=-10,margin_um=500)
+    assert result["tested"]==873 and len(result["next_step_losses"])==8

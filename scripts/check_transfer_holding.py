@@ -1,11 +1,32 @@
 """Compare static drive margins at the stops and along the offset-grip transfer."""
+import hashlib
 import json
 from pathlib import Path
 
 from projects.manipulator.drive_mount_gravity import drive_mount_gravity, read_bom
 
 
-def study(data, *, placement=False, capacity=False, acceleration=False, timed=False, speed=False, rotor=False, envelopes=False, rms=False, cycle=False, release=False, pickup=False, grasp=False, contacts=False, pads=False, pressure=False, preload_range=False, tracking=False, grid=False, jaw_limit=False, screw=False, approach=False, ready=False, select=False, uncertainty=False, dynamics=False, components=False, shaft=False):
+def shaft_screen(data):
+    from projects.manipulator.drive_mount_gravity import _shaft_mass_properties
+
+    raw = (data/"offset-grip-transfer-shaft.json").read_bytes()
+    load = dict(torque_nm=.4,shear_modulus_pa=80e9,max_shear_stress_pa=10e6,max_twist_rad=.00014)
+    rows = []
+    for case in json.loads(raw):
+        shaft = case["dynamics"]["screw_shaft"]
+        result = _shaft_mass_properties(dict(shaft["inputs"],static_torsion=load))
+        if result["axial_inertia_kg_m2"]!=shaft["axial_inertia_kg_m2"]:
+            raise ValueError("Shaft inertia differs from the timing control")
+        torsion = result["static_torsion"]
+        rows.append(dict(bore_mm=1000*shaft["inputs"]["inner_diameter_m"],ready_s=case["ready_s"],
+                         command_n=case["command_n"],torsion=torsion,
+                         combined_pass=case["status"]=="feasible" and torsion["passes"]))
+    return dict(timing_control_sha256=hashlib.sha256(raw).hexdigest(),rows=rows)
+
+
+def study(data, *, torsion=False, placement=False, capacity=False, acceleration=False, timed=False, speed=False, rotor=False, envelopes=False, rms=False, cycle=False, release=False, pickup=False, grasp=False, contacts=False, pads=False, pressure=False, preload_range=False, tracking=False, grid=False, jaw_limit=False, screw=False, approach=False, ready=False, select=False, uncertainty=False, dynamics=False, components=False, shaft=False):
+    if torsion:
+        return shaft_screen(data)
     components = components or shaft
     dynamics = dynamics or components
     uncertainty = uncertainty or dynamics
@@ -312,6 +333,7 @@ if __name__=="__main__":
     import argparse
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--torsion",action="store_true",help="Check static torsion against the archived shaft timing study")
     mode.add_argument("--shaft",action="store_true",help="Compare opposed screw bores using a smooth annular shaft")
     mode.add_argument("--components",action="store_true",help="Compare rotor, screw and jaw inertia at 0.096 Nm")
     mode.add_argument("--dynamics",action="store_true",help="Check free motion torque under inertia and drag")

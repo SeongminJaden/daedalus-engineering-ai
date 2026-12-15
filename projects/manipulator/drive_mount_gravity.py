@@ -1349,8 +1349,8 @@ def _worst_ramp_conditions(buildup):
 
 def _shaft_mass_properties(shaft):
     keys = {"outer_diameter_m","inner_diameter_m","length_m","density_kg_m3"}
-    if (not isinstance(shaft,dict) or shaft.keys()!=keys or
-            any(type(v) not in (int,float) or not math.isfinite(v) for v in shaft.values())
+    if (not isinstance(shaft,dict) or not keys<=shaft.keys() or shaft.keys()-keys-{"static_torsion"} or
+            any(type(shaft[k]) not in (int,float) or not math.isfinite(shaft[k]) for k in keys)
             or not 0<=shaft["inner_diameter_m"]<shaft["outer_diameter_m"]
             or shaft["length_m"]<=0 or shaft["density_kg_m3"]<=0):
         raise ValueError("Screw shaft requires positive length, density, and outer diameter exceeding nonnegative inner diameter")
@@ -1360,7 +1360,24 @@ def _shaft_mass_properties(shaft):
     value = float(inertia)
     if Fraction(value)<inertia:
         value = math.nextafter(value,math.inf)
-    return dict(inputs=shaft,mass_kg=float(mass),axial_inertia_kg_m2=value)
+    result = dict(inputs=shaft,mass_kg=float(mass),axial_inertia_kg_m2=value)
+    if "static_torsion" in shaft:
+        spec = shaft["static_torsion"]
+        fields = {"torque_nm","shear_modulus_pa","max_shear_stress_pa","max_twist_rad"}
+        if (not isinstance(spec,dict) or spec.keys()!=fields
+                or any(type(v) not in (int,float) or not math.isfinite(v) for v in spec.values())
+                or spec["shear_modulus_pa"]<=0 or min(spec["max_shear_stress_pa"],spec["max_twist_rad"])<0):
+            raise ValueError("Specify finite shaft torque, positive shear modulus and nonnegative shear and twist limits")
+        polar = Fraction(math.pi)*(outer**4-inner**4)/32
+        torque = Fraction(spec["torque_nm"])
+        stress = abs(torque)*outer/(2*polar)
+        twist = torque*Fraction(shaft["length_m"])/(polar*Fraction(spec["shear_modulus_pa"]))
+        stress_margin = Fraction(spec["max_shear_stress_pa"])-stress
+        twist_margin = Fraction(spec["max_twist_rad"])-abs(twist)
+        result["static_torsion"] = dict(inputs=spec,polar_area_moment_m4=float(polar),peak_shear_stress_pa=float(stress),
+                signed_twist_rad=float(twist),shear_stress_margin_pa=float(stress_margin),twist_margin_rad=float(twist_margin),
+                shear_passes=stress_margin>=0,twist_passes=twist_margin>=0,passes=stress_margin>=0 and twist_margin>=0)
+    return result
 
 
 def _screw_free_approach(drive,preload=None):

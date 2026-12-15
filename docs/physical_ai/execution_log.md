@@ -13343,3 +13343,30 @@ WEB job 400 [expanded centering study](pai-2-compression.md#expanding-the-center
 found a boundary candidate at +500 µm in X. The public guide was checked.
 Sign-in remains pending. The last verified 13 pending reports and 43
 credits could not be refreshed. No upload or new report.
+
+### Shaft twist and timing tradeoff
+
+We applied an independent [static torsion check](../../core/assembly/README.md#check-static-shaft-twist-and-outer-fiber-shear)
+to the five 18 mm OD, 200 mm shaft models above. The illustrative
+load is 0.4 N·m along the full shaft with an 80 GPa shear modulus.
+We assumed ceilings of 10 MPa shear and 0.14 mrad twist.
+
+| Bore | Peak shear (MPa) | Twist (mrad) | Combined result |
+| ---: | ---: | ---: | --- |
+| Solid | 0.349 | 0.0970 | Misses pickup deadline |
+| 8 mm | 0.363 | 0.1010 | Misses pickup deadline |
+| 11 mm | 0.406 | 0.1128 | Misses pickup deadline |
+| 12 mm | 0.435 | 0.1209 | Passes both screens |
+| 14 mm | 0.551 | 0.1530 | Exceeds twist limit |
+
+The 12 mm case has only 92 µs of timing margin. The applied torque
+and limits are independent assumptions. Thread roots, bending and
+fatigue require separate checks before selecting hardware. Run
+`python -m scripts.check_transfer_holding --torsion` for the
+[static load results and timing reference](offset-grip-transfer-torsion.json).
+
+WEB job 400 [center refinement](pai-2-compression.md#refining-the-center-beyond-the-original-boundary)
+identified an interior candidate with ±453 µm modeled drift allowance.
+The public guide was checked. Sign-in remains pending. The last verified
+13 pending reports and 43 credits could not be refreshed. No upload or
+new report.

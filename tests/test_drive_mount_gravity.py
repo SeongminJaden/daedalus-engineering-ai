@@ -2444,3 +2444,33 @@ def test_uniform_screw_shaft_properties_and_explicit_inertia_replay():
     assert derived["minimum_time_s"]==_screw_free_approach(drive)["minimum_time_s"]
     for bad in (dict(inner_diameter_m=.02),dict(inner_diameter_m=-.01),dict(length_m=0),dict(density_kg_m3=True)):
         with pytest.raises(ValueError): _shaft_mass_properties(dict(shaft,**bad))
+
+
+def test_static_shaft_torsion_sign_absolute_limits_and_independent_wall_reference():
+    from projects.manipulator.drive_mount_gravity import _shaft_mass_properties
+    shaft = dict(outer_diameter_m=.02,inner_diameter_m=.01,length_m=.3,density_kg_m3=7850)
+    def run(torque,stress,twist):
+        return _shaft_mass_properties(dict(shaft,static_torsion=dict(torque_nm=torque,shear_modulus_pa=80e9,
+                                    max_shear_stress_pa=stress,max_twist_rad=twist)))["static_torsion"]
+    r=run(-10,10e6,.001)
+    polar=math.pi*(.01**4-.005**4)/2
+    assert r["peak_shear_stress_pa"]==pytest.approx(10*.01/polar)
+    assert r["signed_twist_rad"]==pytest.approx(-3/(80e9*polar))
+    assert r["shear_passes"] and not r["twist_passes"] and not r["passes"]
+    assert run(10,1e6,1)["twist_passes"] and not run(10,1e6,1)["shear_passes"]
+    assert run(0,0,0)["passes"]
+    with pytest.raises(ValueError): run(1,-1,1)
+
+
+def test_shaft_screen_preserves_independent_timing_and_twist_failures():
+    import json
+    from pathlib import Path
+    from scripts.check_transfer_holding import shaft_screen
+
+    data = Path(__file__).resolve().parents[1]/"docs/physical_ai"
+    report = shaft_screen(data)
+    assert report==json.loads((data/"offset-grip-transfer-torsion.json").read_text())
+    rows = report["rows"]
+    assert [r["bore_mm"] for r in rows if r["combined_pass"]]==[12]
+    assert rows[2]["ready_s"] is None and rows[2]["torsion"]["passes"]
+    assert rows[-1]["ready_s"]<1.354 and not rows[-1]["torsion"]["twist_passes"]

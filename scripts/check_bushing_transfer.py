@@ -251,7 +251,7 @@ def retained_ids(rows, plan, widths, angle, width):
             retained.add(row["name"])
     return retained
 
-def centering_margin(rows, offsets, baseline, prior, raw, expand=False):
+def centering_margin(rows, offsets, baseline, prior, raw, expand=False, beyond=False):
     source = Path("docs/physical_ai/workcell-web-400-recenter.json").read_bytes()
     control = json.loads(source)
     if control["reference_sha256"]!=hashlib.sha256(raw).hexdigest() or sorted(baseline)!=control["baseline"]:
@@ -267,6 +267,41 @@ def centering_margin(rows, offsets, baseline, prior, raw, expand=False):
                     lost.append(dict(interval_deg=case["interval_deg"],blocked_deg=plan["blocked_deg"],
                                      missing=sorted(baseline-seen)))
         return lost
+    if beyond:
+        # Continue from the best archived center along X, with cross-axis controls.
+        archive = Path("docs/physical_ai/workcell-web-400-expanded.json").read_bytes()
+        previous = json.loads(archive)
+        if previous["reference_sha256"]!=control["reference_sha256"]:
+            raise ValueError("Changed roll schedules")
+        start = previous["improvements"][-1]
+        best = start
+        evaluated = {}
+        def probe(x,z):
+            nonlocal best
+            if (x,z) in evaluated:
+                return
+            evaluated[x,z] = None
+            low = best["margin_um"]+1
+            if failures(x,z,low):
+                return
+            high = 5000
+            while high-low>1:
+                mid = (low+high)//2
+                if failures(x,z,mid):
+                    high = mid
+                else:
+                    low = mid
+            best = dict(dx_um=x,dz_um=z,margin_um=low)
+        for x in range(500,1501,50):
+            for z in range(-500,501,50):
+                probe(x,z)
+        cx,cz = best["dx_um"],best["dz_um"]
+        for x in range(cx-50,cx+51,5):
+            for z in range(cz-50,cz+51,5):
+                probe(x,z)
+        return dict(sha256=prior["sha256"],archive_sha256=hashlib.sha256(archive).hexdigest(),
+                    tested=len(evaluated),start=start,coarse_center_um=[cx,cz],best=best,
+                    next_step_losses=failures(best["dx_um"],best["dz_um"],best["margin_um"]+1))
     if expand:
         # Visit nearer offsets first. A center must strictly improve the incumbent.
         candidates = sorted({(x,z) for pitch in (5,50)
@@ -307,7 +342,7 @@ def centering_margin(rows, offsets, baseline, prior, raw, expand=False):
                 trials=trials)
 
 
-def dense_replay(result, offsets, recenter=False, margin=False, expand=False):
+def dense_replay(result, offsets, recenter=False, margin=False, expand=False, beyond=False):
     raw = Path("docs/physical_ai/workcell-web-400-continuous.json").read_bytes()
     prior = json.loads(raw)
     if result["sha256"]!=prior["sha256"]:
@@ -315,8 +350,8 @@ def dense_replay(result, offsets, recenter=False, margin=False, expand=False):
     widths = window_masks(offsets,continuous=True,pitch=2.5)
     rows = result["rows"]
     baseline = {r["name"] for r in rows if sum(r["minimum_outliers"])>2}
-    if margin or expand:
-        return centering_margin(rows,offsets,baseline,prior,raw,expand)
+    if margin or expand or beyond:
+        return centering_margin(rows,offsets,baseline,prior,raw,expand,beyond)
     if recenter:
         targets = [r for r in rows if r["name"] in baseline]
         trials = []
@@ -396,8 +431,8 @@ def mirrored_visits(scenes, name, axis, offsets, step, bound, limit, masks=None,
                 opposite_totals=[paired[0]+paired[2],paired[1]+paired[3]])
 
 
-def study(root, step=5, turns=False, subsets=False, holdout=False, mirror=False, window=False, refit=False, resize=False, continuous=False, dense=False, recenter=False, margin=False, expand=False):
-    dense = dense or recenter or margin or expand
+def study(root, step=5, turns=False, subsets=False, holdout=False, mirror=False, window=False, refit=False, resize=False, continuous=False, dense=False, recenter=False, margin=False, expand=False, beyond=False):
+    dense = dense or recenter or margin or expand or beyond
     if dense:
         step = 2.5
     resize = resize or continuous or dense
@@ -443,7 +478,7 @@ def study(root, step=5, turns=False, subsets=False, holdout=False, mirror=False,
                for a,b in zip(rows,reference["rows"],strict=True)):
             raise ValueError("Original four-site control changed")
         if dense:
-            return dense_replay(result,offsets,recenter,margin,expand)
+            return dense_replay(result,offsets,recenter,margin,expand,beyond)
         if continuous:
             return continuous_window(result,offsets)
         if resize:
@@ -484,6 +519,7 @@ if __name__=="__main__":
     parser.add_argument("--step",type=float,choices=(2.5,5),default=5)
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--holdout",action="store_true",help="Fit on three trays and score the fourth")
+    mode.add_argument("--beyond",action="store_true",help="Extend the X search and refine around the leading center")
     mode.add_argument("--expand",action="store_true",help="Search a wider grid of field centers for maximum drift tolerance")
     mode.add_argument("--margin",action="store_true",help="Bound independent centering drift at each passing offset")
     mode.add_argument("--recenter",action="store_true",help="Shift only the mirrored window on the dense registration grid")

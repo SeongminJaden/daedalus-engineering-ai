@@ -9824,3 +9824,20 @@ reduction, the effective motor-side inertia is **7.217005 × 10⁻⁵ kg·m²**.
 The reported mass and inertia describe the cylindrical stock. Thread
 grooves, end machining, couplings and other rotating parts require
 measured or CAD-derived inertia for an as-built estimate.
+
+#### Check static shaft twist and outer-fiber shear
+
+In the preceding `screw_shaft` object, add
+`"static_torsion":{"torque_nm":-10,"shear_modulus_pa":80000000000,"max_shear_stress_pa":10000000,"max_twist_rad":0.001}`
+and rerun the same command. The uniform shaft has polar area moment
+`π(Do⁴ − Di⁴)/32`. Under the specified constant internal torque T the
+outer-fiber shear magnitude is `|T| Do/(2J)` and the signed end-to-end
+twist is `T L/(G J)`. The result appears in
+`motor_dynamics.screw_shaft.static_torsion`.
+
+For the 20 mm OD, 10 mm bore and 300 mm span, −10 N·m gives
+**6.791 MPa** peak shear and **−2.546 mrad** twist. The illustrative
+10 MPa shear limit passes and the 1 mrad twist limit fails. The user
+supplies the shaft torque independently of the motor timing calculation.
+This linear elastic circular-section model excludes thread roots,
+stress concentrations, combined loading and fatigue.

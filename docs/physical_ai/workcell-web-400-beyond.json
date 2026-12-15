@@ -1,0 +1,65 @@
+{
+  "sha256": {
+    "workcell.glb": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+    "decoded.glb": "37e6db59740c0376ad0824230ffd6ae00113530ef4f37d8edb8c2a03b02629cb"
+  },
+  "archive_sha256": "42d4abe657af379d8aa8bcd2ebeb9ce347d724ad56e4581d3f3824640645a4f2",
+  "tested": 873,
+  "start": {
+    "dx_um": 500,
+    "dz_um": 0,
+    "margin_um": 227
+  },
+  "coarse_center_um": [
+    1000,
+    0
+  ],
+  "best": {
+    "dx_um": 1000,
+    "dz_um": 0,
+    "margin_um": 453
+  },
+  "next_step_losses": [
+    {
+      "interval_deg": [
+        40,
+        50
+      ],
+      "blocked_deg": 0,
+      "missing": [
+        "bushing-1-6"
+      ]
+    },
+    {
+      "interval_deg": [
+        40,
+        50
+      ],
+      "blocked_deg": 90,
+      "missing": [
+        "bushing-3-6"
+      ]
+    },
+    {
+      "interval_deg": [
+        40,
+        50
+      ],
+      "blocked_deg": 180,
+      "missing": [
+        "bushing-2-6",
+        "bushing-3-8"
+      ]
+    },
+    {
+      "interval_deg": [
+        40,
+        50
+      ],
+      "blocked_deg": 270,
+      "missing": [
+        "bushing-3-4"
+      ]
+    }
+  ]
+}

@@ -4883,6 +4883,26 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Refining the center beyond the original boundary
+
+The previous search stopped at +500 µm in X. We extended the X
+offset from +500 to +1500 µm with Z from −500 to +500 µm at 50 µm
+spacing. We then scanned ±50 µm around the leading candidate at
+5 µm spacing. The two grids contained 873 distinct centers.
+
+Both grids favored the shift (+1000, 0) µm, placing the mirrored
+field center at (0, 1985) µm in local coordinates. The conservative
+drift allowance increased from ±227 to ±453 µm per axis. The frozen
+plans retained all 13 IDs across 1,681 sampled translations at the
+4.516 mm and 4.574 mm fields for their respective roll intervals.
+
+At ±454 µm the 40° through 50° interval lost at least one guarantee
+for each blocked direction. The narrower interval retained all IDs.
+These are bounds for the archived geometry and rejection rule.
+The interior result does not establish a global optimum or physical
+sensor performance. Run `python -m scripts.check_bushing_transfer --beyond`
+for the [two grid winners and first failing IDs](workcell-web-400-beyond.json).
+
 ### Expanding the center search
 
 The previous best center was at the edge of a ±5 µm search. We
