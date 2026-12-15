@@ -140,3 +140,19 @@ def test_depth_margins_match_opposing_per_ray_errors():
     assert report["best_angle_deg"]==90
     assert report["source_slack_mm"]>.24
     assert .054<report["export_excess_mm"]<.055
+
+
+def test_registration_center_requires_all_441_translations_and_excludes_edges():
+    from scripts.check_hinge_scan import registration_counts
+
+    shifts = np.array([(x,z) for x in range(-75,76,5) for z in range(-75,76,5)])
+    source = np.zeros((len(shifts),9))
+    exported = source.copy()
+    square = (np.abs(shifts-[5,15])<=50).all(axis=1)
+    exported[square,0] = .54
+    rows = registration_counts(source,exported,shifts)
+    assert rows[1]["protected"]==441
+    assert rows[1]["nearest_center_for_50um_square_um"]==[5,15]
+    assert rows[2]["nearest_center_for_50um_square_um"] is None
+    exported[(shifts==[55,65]).all(axis=1),0] = 0.
+    assert registration_counts(source,exported,shifts)[1]["nearest_center_for_50um_square_um"] is None

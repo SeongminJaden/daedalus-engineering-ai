@@ -9042,3 +9042,21 @@ is reported as null. A known continuous failure still fails the overall
 proxy check. This calculation holds each sampled pose at rest. The original
 payload interval remains scoped to its named poses. Continuous path extrema,
 accelerating loads and motor temperature require separate analysis.
+
+#### Allow a box of workpiece center locations at each path sample
+
+Add `"payload_com_tolerance_m":[0.002,0.001,0.001]` inside the preceding
+`static_holding_path` specification. These are symmetric tool-frame XYZ
+half widths about the nominal workpiece center. Mass remains fixed.
+`placement_tolerance.by_joint` gives the signed torque, adverse center,
+margin and path location for each joint and rating. The nominal records
+remain available directly under `by_joint`.
+
+For the 20.61 kg workpiece the sampled shoulder peak rises from **141.776557
+to 142.216873 N·m** at the same 75% point on the folded-to-tilted segment.
+The governing center is **(12, 62, 1) mm** with **57.783127 N·m** of peak
+rating remaining. At a fixed pose each signed workpiece gravity torque is
+affine in the three center coordinates. The extremum over the entire
+placement box is therefore attained at a corner, chosen from the torque
+gradient and the sign of the total nominal demand. Different joints may
+govern at different corners. Only the specified path samples are assessed.

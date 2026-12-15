@@ -1316,7 +1316,7 @@ def _sample_tether_path(arm,cases,tethers,spec):
     return dict(inputs=spec,samples_evaluated=1+(len(path)-1)*n,tethers=peaks,peak_holding_by_joint=holding_peaks,all_limits_pass=all(verdicts) if verdicts else None)
 
 
-def _holding_assessment(arm,rows,cases,load,size_payload,com_axis,direction,box,tolerance):
+def _holding_assessment(arm,rows,cases,load,size_payload,com_axis,direction,box,tolerance,path_tolerance=None):
     density = get_material(arm.material_id).density_kg_m3
     g = gravity_vector()
     names = [j.name for j in arm.actuated_joints()]
@@ -1463,6 +1463,17 @@ def _holding_assessment(arm,rows,cases,load,size_payload,com_axis,direction,box,
                        blocked_motor_continuous_output_nm=float(continuous) if continuous is not None else None,
                        continuous_output_headroom_nm=float(min(gearbox,continuous)-required) if continuous is not None else None,
                        continuous_limiting_criteria=continuous_criteria,continuous_proxy_passes=required<=min(gearbox,continuous) if continuous is not None else None)
+            if path_tolerance is not None:
+                side = 1 if exact>=0 else -1
+                offset = [side*(1 if d>=0 else -1)*t for d,t in zip(derivatives,path_tolerance)]
+                delta = mass*sum(v*d for v,d in zip(offset,derivatives))
+                worst = exact+delta
+                continuous_cap = min(gearbox,continuous) if continuous is not None else None
+                row["placement"] = dict(signed_holding_nm=float(worst),payload_com_m=[float(c+d) for c,d in zip(com,offset)],
+                        components_nm={**contributions,"workpiece_nm":float(mass*slope+delta)},
+                        output_headroom_nm=float(limit-abs(worst)),passes=abs(worst)<=limit,
+                        continuous_output_headroom_nm=float(continuous_cap-abs(worst)) if continuous_cap is not None else None,
+                        continuous_proxy_passes=abs(worst)<=continuous_cap if continuous_cap is not None else None)
             joints[axis] = row
             all_rows.append(row)
         poses[label] = dict(joints=joints,passes=all(r["passes"] for r in joints.values()))
@@ -1552,7 +1563,8 @@ def _mount_cases(arm,mounts,checked):
 
 def _static_holding_path(arm,rows,mounts,checked,load):
     spec = load["static_holding_path"]
-    if not isinstance(spec,dict) or set(spec)!={"waypoints","intervals_per_segment"}:
+    required = {"waypoints","intervals_per_segment"}
+    if not isinstance(spec,dict) or not required<=spec.keys() or spec.keys()-required-{"payload_com_tolerance_m"}:
         raise ValueError("Static holding path requires named waypoints and intervals per segment")
     path,n = spec["waypoints"],spec["intervals_per_segment"]
     if (not isinstance(path,list) or len(path)<2 or any(not isinstance(v,str) or v not in checked for v in path)
@@ -1561,6 +1573,14 @@ def _static_holding_path(arm,rows,mounts,checked,load):
     # Geometry-only reports and named path requests need no replay per sample.
     loads = {k:v for k,v in load.items() if k not in ("static_holding_path","spring_tether_path","cable_clearance")}
     peaks = {j.name:{} for j in arm.actuated_joints()}
+    tol = None
+    robust = {axis:{} for axis in peaks}
+    if "payload_com_tolerance_m" in spec:
+        v = spec["payload_com_tolerance_m"]
+        if (not isinstance(v,(list,tuple)) or len(v)!=3 or
+                any(type(x) not in (int,float) or not math.isfinite(x) or x<0 for x in v)):
+            raise ValueError("Path payload center tolerance requires three finite nonnegative half widths")
+        tol = list(map(Fraction,v))
     for index,(start,end) in enumerate(zip(path,path[1:])):
         a,b = np.array(checked[start]),np.array(checked[end])
         for first in range(1 if index else 0,n+1,32):
@@ -1569,28 +1589,40 @@ def _static_holding_path(arm,rows,mounts,checked,load):
                 t = i/n
                 samples[str(i)] = (a if i==0 else b if i==n else (1-t)*a+t*b).tolist()
             poses = _mount_cases(arm,mounts,samples)
-            study = _holding_assessment(arm,rows,poses,loads,False,None,None,None,None)
+            study = _holding_assessment(arm,rows,poses,loads,False,None,None,None,None,tol)
             for label,record in study["poses"].items():
                 for axis,r in record["joints"].items():
-                    for mode in ("peak","continuous_proxy"):
-                        peak = mode=="peak"
-                        headroom = r["output_headroom_nm" if peak else "continuous_output_headroom_nm"]
-                        current = peaks[axis].get(mode)
-                        if headroom is None:
-                            peaks[axis][mode] = None
-                        elif current is None or headroom<current["headroom_nm"]:
-                            limit = min(r["gearbox_output_rating_nm"],r["blocked_motor_peak_output_nm" if peak else "blocked_motor_continuous_output_nm"])
-                            signed = r["signed_holding_nm"]
-                            peaks[axis][mode] = dict(segment_index=index,start=start,end=end,fraction=int(label)/n,
-                                    joint_angles_rad=samples[label],signed_holding_nm=signed,components_nm=r["components_nm"],
-                                    limit_nm=limit,headroom_nm=headroom,utilization=abs(signed)/limit if limit else None,
-                                    limiting_criteria=r["limiting_criteria" if peak else "continuous_limiting_criteria"],
-                                    passes=r["passes" if peak else "continuous_proxy_passes"])
-    rated = [p["continuous_proxy"] for p in peaks.values() if p["continuous_proxy"] is not None]
-    continuous = False if any(not r["passes"] for r in rated) else True if len(rated)==len(peaks) else None
-    return dict(inputs=spec,samples_evaluated=(len(path)-1)*n+1,by_joint=peaks,
-                all_peak_checks_pass=all(p["peak"]["passes"] for p in peaks.values()),
-                all_continuous_proxy_checks_pass=continuous)
+                    variants = [(peaks,r)]
+                    if tol is not None:
+                        variants.append((robust,{**r,**r["placement"]}))
+                    for target,r in variants:
+                        for mode in ("peak","continuous_proxy"):
+                            peak = mode=="peak"
+                            headroom = r["output_headroom_nm" if peak else "continuous_output_headroom_nm"]
+                            current = target[axis].get(mode)
+                            if headroom is None:
+                                target[axis][mode] = None
+                            elif current is None or headroom<current["headroom_nm"]:
+                                limit = min(r["gearbox_output_rating_nm"],r["blocked_motor_peak_output_nm" if peak else "blocked_motor_continuous_output_nm"])
+                                signed = r["signed_holding_nm"]
+                                target[axis][mode] = dict(segment_index=index,start=start,end=end,fraction=int(label)/n,
+                                        joint_angles_rad=samples[label],signed_holding_nm=signed,components_nm=r["components_nm"],
+                                        limit_nm=limit,headroom_nm=headroom,utilization=abs(signed)/limit if limit else None,
+                                        limiting_criteria=r["limiting_criteria" if peak else "continuous_limiting_criteria"],
+                                        passes=r["passes" if peak else "continuous_proxy_passes"])
+                                if target is robust:
+                                    target[axis][mode]["payload_com_m"] = r["payload_com_m"]
+    def summary(peaks):
+        rated = [p["continuous_proxy"] for p in peaks.values() if p["continuous_proxy"] is not None]
+        continuous = False if any(not r["passes"] for r in rated) else True if len(rated)==len(peaks) else None
+        return dict(by_joint=peaks,
+                    all_peak_checks_pass=all(p["peak"]["passes"] for p in peaks.values()),
+                    all_continuous_proxy_checks_pass=continuous)
+    result = dict(inputs=spec,samples_evaluated=(len(path)-1)*n+1,**summary(peaks))
+    if tol is not None:
+        result["placement_tolerance"] = dict(half_widths_m=spec["payload_com_tolerance_m"],payload_kg=load["payload_kg"],
+                                             reference_payload_com_m=load["payload_com_m"],**summary(robust))
+    return result
 
 
 def drive_mount_gravity(bom_rows,masses,poses,*,static_loads=None,size_static_payload=False,size_payload_com_axis=None,size_payload_com_direction=None,payload_com_box_m=None,payload_com_tolerance_m=None,check_fixture_flange=False,hole_position_tolerance_yz_m=None,hole_diameter_oversize_m=None,flange_outer_radius_m=None,flange_inner_radius_m=None,fastener_fit=None,check_plate_footprint=False):

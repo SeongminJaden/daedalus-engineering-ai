@@ -4883,6 +4883,31 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Lateral registration at the quarter turn
+
+For the +2 mm pivot at 90°, we translated the nine-ray pattern as a
+rigid unit in XZ. The same shift applies to both cells. On a 5 µm
+grid from −200 to +200 µm per axis all nine rays still reached the
+intended bushing at every site. We then varied independent depth
+errors and counted shifts where the source always passes and the
+export always fails the height gate.
+
+| Depth bound | Protected shifts in the central ±50 µm square | Nearest center protecting a full ±50 µm square |
+| ---: | ---: | --- |
+| 0 µm | 441/441 | (0, 0) µm |
+| 25 µm | 401/441 | (+5, +15) µm |
+| 50 µm | 246/441 | None within the grid |
+
+For each candidate center we required all 21 × 21 sites, including the
+boundary. We minimized Euclidean displacement from the original center.
+Direct enumeration reproduced the minimum-filter results. The adjusted
+center is a diagnostic setting selected on these exports. A revised
+export should be tested at both centers. The study excludes independent
+lateral errors between cells and positions between grid points.
+
+Run `python -m scripts.check_hinge_scan --registration` to reproduce the
+[registration counts](hinge-web-413-footprint.json).
+
 ### Depth uncertainty at the displaced pivot
 
 We held the corrected pivot at +2 mm and checked all nine ray identities

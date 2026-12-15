@@ -63,7 +63,33 @@ def depth_margins(source, exported):
                 source_errors_mm=source[best].tolist(),export_errors_mm=exported[best].tolist())
 
 
-def study(root, recovery=False, alignment=False, noise=False):
+def registration_counts(source, exported, shifts):
+    """Compare the same rigid XZ translation on the two nine-ray footprints."""
+    from scipy.ndimage import minimum_filter
+
+    radius = np.abs(shifts).max(axis=1)
+    s = np.abs(source).max(axis=1)
+    e = np.abs(exported).max(axis=1)
+    rows = []
+    for bound in (0, .025, .050):
+        protected = (s+bound<=.5) & (e-bound>.5)
+        first = int(np.flatnonzero(~protected)[radius[~protected].argmin()]) if not protected.all() else None
+        # Require every site in a ±50 µm square, including its boundary.
+        width = len(np.unique(shifts[:,0]))
+        valid = minimum_filter(protected.reshape(width,width),size=21,mode="constant",cval=0)
+        candidates = shifts[valid.ravel()]
+        nearest = candidates[np.argmin((candidates**2).sum(axis=1))].tolist() if len(candidates) else None
+        rows.append(dict(depth_bound_mm=bound,protected=int(protected.sum()),
+                         nearest_center_for_50um_square_um=nearest,
+                         first_lost_shift_um=shifts[first].tolist() if first is not None else None,
+                         square_counts=[dict(half_width_um=h,total=int((radius<=h).sum()),
+                                             protected=int((protected & (radius<=h)).sum()))
+                                        for h in (0,10,25,50,100,200)]))
+    return rows
+
+
+def study(root, recovery=False, alignment=False, noise=False, registration=False):
+    noise = noise or registration
     prior = json.loads(Path("docs/physical_ai/hinge-web-413-workcell.json").read_text())
     def checked(folder, name):
         path = root/folder/name
@@ -101,6 +127,9 @@ def study(root, recovery=False, alignment=False, noise=False):
     for cell in ("workcell.glb", "decoded.glb"):
         scene = trimesh.load_scene(checked("complex-workcell-001", cell), process=False)
         for index,(hinge, centers) in enumerate(zip(hinges, paths)):
+            if registration:
+                shifts = np.array([(x,z) for x in range(-200,201,5) for z in range(-200,201,5)])
+                centers = centers[-1]+shifts*1e-6
             x,z = (centers[:,None,:]+grid).transpose(2,0,1)
             parts = []
             for mesh in scene.dump():
@@ -131,6 +160,9 @@ def study(root, recovery=False, alignment=False, noise=False):
             row["first_loss_deg"] = float(np.flatnonzero(~hit)[0]/4) if not hit.all() else None
             row["missed_rays"] = int((~np.isfinite(height)).sum())
             samples.append(dict(cell=cell,hinge=hinge,**row))
+    if registration:
+        return dict(sha256=prior["sha256"],angle_deg=90,offset_mm=2,step_um=5,
+                    rows=registration_counts(*samples,shifts))
     if noise:
         margins = depth_margins(*samples)
         return dict(sha256=prior["sha256"],step_deg=.25,stops=len(angles),offset_mm=2,
@@ -145,6 +177,7 @@ if __name__=="__main__":
     import argparse
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--registration",action="store_true",help="Shift the nine-ray footprint at 90 degrees")
     mode.add_argument("--noise",action="store_true",help="Bound depth errors at +2 mm pivot displacement")
     mode.add_argument("--alignment",action="store_true",help="Scan axial pivot errors in 0.1 mm steps")
     mode.add_argument("--recovery",action="store_true",help="Rebase the hinge and perturb its X datum")

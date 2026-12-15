@@ -12449,3 +12449,32 @@ left five discrepancies robust to ±50 µm at fixed rays. Retain the
 90° stop for comparison after a service revision. The guide and queue
 were reviewed. All 13 issues remained New without replies. No new
 submission or upload. Balance 43 credits.
+
+### Workpiece placement during the transfer
+
+2026-12-15. We applied [tool-frame center tolerances](../../core/assembly/README.md#allow-a-box-of-workpiece-center-locations-at-each-path-sample)
+to the 20.61 kg workpiece along the 370 mm lead route via primary.
+The nominal Y and Z coordinates stayed at 35.55 and −0.59 mm.
+The model finds the worst center for each joint at each of 161 sampled
+configurations. Explicit enumeration of all eight corners on a separate
+regression case reproduced the peak and continuous proxy margins.
+
+| Nominal X | Half width on each axis | Elbow continuous proxy margin | All drive checks |
+| ---: | ---: | ---: | --- |
+| −104.0 mm | 0.2 mm | +0.01468 N·m | Pass |
+| −104.0 mm | 0.4 mm | −0.03094 N·m | Fail |
+| −104.5 mm | 0.4 mm | +0.06925 N·m | Pass |
+
+The elbow governed 61.25% from primary to tilted. At the original
+reference the adverse center (−103.6, 35.95, −0.99) mm required
+70.45594 N·m against 70.425 N·m. A 0.5 mm negative X shift restored
+the sampled margin. Check grasp geometry, acceleration and thermal
+limits before adopting that shift. The clamp installation is nominal.
+
+Run `python -m scripts.check_transfer_holding --placement` for the
+[per-joint witnesses](offset-grip-transfer-placement.json).
+
+WEB jobs 413 and 400 [registration replay](pai-2-compression.md#lateral-registration-at-the-quarter-turn)
+identified a shifted inspection center for a future export comparison.
+The guide and report list were checked. All 13 reports remained New
+without replies. No new submission or upload. Balance 43 credits.

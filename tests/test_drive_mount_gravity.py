@@ -1608,3 +1608,32 @@ def test_full_holding_path_replays_all_component_loads_and_missing_proxy():
             assert record[mode]["utilization"]==pytest.approx(abs(best["signed_holding_nm"])/record[mode]["limit_nm"])
     with pytest.raises(ValueError):
         run(static_holding_path=dict(waypoints=["a","missing"],intervals_per_segment=2))
+
+
+def test_path_payload_center_box_matches_eight_explicit_corners_and_keeps_nominal():
+    from itertools import product
+    rows,masses,names=study_inputs()
+    for row in rows:
+        row.update(ratio=10.,blocked_output_transfer_factor=.5,motor_torque_rating_nm=40.,
+                   output_torque_rating_nm=150.,motor_continuous_torque_nm=20.)
+    poses={"left":[0,-.4,.3,.2,-.1,0],"right":[.3,.4,-.3,-.2,.1,.2]}
+    path=dict(waypoints=["left","right"],intervals_per_segment=2)
+    center=[.05,.03,-.02]; widths=[.01,.008,.006]
+    def run(c,p):
+        loads=dict(tool_mass_kg=.2,tool_com_m=[.03,0,.02],payload_kg=4.,payload_com_m=c,static_holding_path=p)
+        return drive_mount_gravity(rows,masses,poses,static_loads=loads)["static_holding"]["static_holding_path"]
+    original=run(center,path)
+    robust=run(center,dict(path,payload_com_tolerance_m=widths))
+    assert robust["by_joint"]==original["by_joint"]
+    corners=[list(v) for v in product(*[(c-w,c+w) for c,w in zip(center,widths)])]
+    explicit=[run(c,path) for c in corners]
+    for axis in names:
+        for mode in ("peak","continuous_proxy"):
+            witness=robust["placement_tolerance"]["by_joint"][axis][mode]
+            worst=min(v["by_joint"][axis][mode]["headroom_nm"] for v in explicit)
+            assert witness["headroom_nm"]==pytest.approx(worst,abs=1e-12)
+            replay=explicit[corners.index(witness["payload_com_m"])]["by_joint"][axis][mode]
+            assert witness["signed_holding_nm"]==pytest.approx(replay["signed_holding_nm"],abs=1e-12)
+    for invalid in (None,[-1,0,0],[0,0],[0,0,float("nan")]):
+        with pytest.raises(ValueError):
+            run(center,dict(path,payload_com_tolerance_m=invalid))
