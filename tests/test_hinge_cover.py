@@ -2703,3 +2703,38 @@ def test_fixed_route_clearance_across_all_motion_profiles():
             legs = row["leg_margins_um"]
             assert len(legs)==n+1 and row["minimum_um"]==min(legs)
             assert .934<row["minimum_um"]<.935
+
+
+def test_alternate_winner_misses_reserve_inside_tracking_limits():
+    import hashlib
+    import json
+    from scripts.check_field_travel import center
+    from scripts.check_return_contact import position
+
+    data = REFERENCE.parent
+    r = json.loads((data/"workcell-web-400-alternate-order.json").read_text())
+    refs = {}
+    for key,digest in r["inputs"].items():
+        raw = (data/f"workcell-web-400-{key}.json").read_bytes()
+        assert hashlib.sha256(raw).hexdigest()==digest
+        refs[key] = json.loads(raw)
+    assert r["reused"]==100 and sum(len(c["winners"]) for c in r["cases"])==8
+    assert {c["roll_speed_deg_s"] for c in r["cases"]}=={90,135}
+    for c in r["cases"]:
+        w = c["witness"]
+        assert c["order"]==[5,6,3,2,0] and c["speed_mm_s"]==50 and c["acceleration_mm_s2"]==500
+        a,b = np.array([center(303.75,1000),center(270,250)])*1000
+        length = np.linalg.norm(b-a)/1000
+        f = position(w["time_s"],length,50,500)/length
+        yaw = 78.75-position(w["time_s"],33.75,c["roll_speed_deg_s"],360)
+        assert np.isclose(f,.605) and np.isclose(yaw,w["yaw_deg"])
+        assert max(map(abs,w["drift_um"]))<4 and abs(w["tracking_error_deg"])<=5
+        vertex = np.array(refs["route-witness"]["vertex_um"])
+        delta = vertex[[0,2]]-(a+f*(b-a)+w["drift_um"])
+        angle = np.deg2rad(yaw+w["tracking_error_deg"]+135)
+        assert np.allclose(delta,5649.5*np.array([np.cos(angle),np.sin(angle)]))
+        gap = (880-vertex[1])*np.cos(np.deg2rad(2))-np.linalg.norm(delta)*np.sin(np.deg2rad(2))
+        assert max(abs(np.array(w["vertex_local_um"])[[0,2]]))<4000
+        assert 99.77<gap<99.79 and np.isclose(gap,w["normal_gap_um"]["decoded.glb"])
+        assert w["normal_gap_um"]["workcell.glb"]>680
+        assert all(p["fixed_penalty_ms"]["5"]<p["fixed_penalty_ms"]["6"] for p in c["winners"])

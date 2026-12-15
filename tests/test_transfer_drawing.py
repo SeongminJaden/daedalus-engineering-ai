@@ -993,3 +993,20 @@ def test_shop_datum_capacity_reselects_mount_and_replays_next_error():
     assert passing["meets_angular_headroom"] and passing["service_gap_verification"]==sizing["service_gap_verification"]
     assert candidate(sizing["next_tolerance_mm"])["available_count"]==0
     assert candidate(9,True)["grid_origin_sizing"]==sizing
+
+
+def test_datum_frontier_matches_exhaustive_three_axis_dominance_with_ties():
+    values = [[None,0.,0.,0.],[2.,1.,.5,None],[2.,2.,0.,None]]
+    rows,points = [],[]
+    for channel,group in enumerate(values):
+        for shop,datum in enumerate(group):
+            rows.append(dict(shop_tolerance_mm=shop,common_channel_tolerance_mm=channel,
+                             grid_origin_sizing=dict(feasible=datum is not None,maximum_total_datum_tolerance_mm=datum,
+                                                     recommended_index=shop,recommended_x_mm=shop*2)))
+            if datum is not None:
+                points.append((shop,channel,datum))
+    expected = {p for p in points if not any(q!=p and all(b>=a for a,b in zip(p,q)) for q in points)}
+    result = drawing._datum_frontier(rows[::-1])
+    assert {(r["shop_tolerance_mm"],r["common_channel_tolerance_mm"],r["maximum_total_datum_tolerance_mm"]) for r in result}==expected
+    assert all(r["recommended_x_mm"]==2*r["recommended_index"] for r in result)
+    assert drawing._datum_frontier([])==[]

@@ -4883,6 +4883,33 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Reserve loss on the alternate order
+
+In 100 of 108 timing scenarios, the fastest concurrent order matches
+one of the two [fixed circuits](#clearance-under-changing-axis-speeds).
+The other eight visit 303.75° before 270° at 50 mm/s and 500 mm/s²,
+with roll speed limits of 90 or 135°/s and four settling durations.
+This order admits a violation of the 100 µm reserve at 930 µm standoff.
+
+At bushing-3-4, 171.197 ms into leg three, the head has traveled
+60.5% of the segment. Both speed limits give a commanded yaw of
+73.474477° during acceleration. Add 2.2° of tracking error, shift
+X by −2.946 µm and Z by −3.057 µm, and lower the center by 50 µm.
+Tilt the normal 2° toward the limiting vertex along the local
+negative-X, positive-Z diagonal. Its projected coordinates are
+(−3999.699, 3999.699) µm, inside the 8 mm square.
+
+The full-scene normal gap is 682.994 µm on the source and 99.780 µm
+on the decoded mesh. This is a clearance shortfall without contact.
+For these eight cases, the previously checked five-stop order visits
+270° before 303.75° and is faster than the fixed six-stop fallback.
+Its time cost relative to the rejected order is 24.378 ms at 90°/s
+and 37.005 ms at 135°/s. These comparisons use simulated geometry
+and motion. Other untested orders might also meet the reserve.
+
+Run `python -m scripts.check_alternate_order` for the [pose, scene
+gaps and affected scenarios](workcell-web-400-alternate-order.json).
+
 ### Clearance under changing axis speeds
 
 For the original five-stop and six-stop orders, we varied the

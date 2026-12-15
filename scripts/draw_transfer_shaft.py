@@ -643,6 +643,30 @@ def _size_shop_datum(shop,place,swept,required,alignment,headroom):
     return best
 
 
+def _datum_frontier(rows):
+    """Sweep the rectangular catalog from looser channel and shop tolerances."""
+    from itertools import groupby
+
+    ordered = sorted(rows,key=lambda row:(row["common_channel_tolerance_mm"],row["shop_tolerance_mm"]),reverse=True)
+    prior_by_shop = {}
+    frontier = []
+    for _,group in groupby(ordered,key=lambda row:row["common_channel_tolerance_mm"]):
+        suffix_max = -1.
+        for row in group:
+            shop = row["shop_tolerance_mm"]
+            suffix_max = max(suffix_max,prior_by_shop.get(shop,-1.))
+            sizing = row["grid_origin_sizing"]
+            if sizing["feasible"]:
+                datum = sizing["maximum_total_datum_tolerance_mm"]
+                if datum>suffix_max:
+                    frontier.append(dict(shop_tolerance_mm=shop,common_channel_tolerance_mm=row["common_channel_tolerance_mm"],
+                        maximum_total_datum_tolerance_mm=datum,recommended_x_mm=sizing["recommended_x_mm"],
+                        recommended_index=sizing["recommended_index"]))
+                prior_by_shop[shop] = max(prior_by_shop.get(shop,-1.),datum)
+                suffix_max = max(suffix_max,datum)
+    return frontier
+
+
 def _shop_tolerance_pairs(shop_options,channel_options,channels,place,window,overhangs,required,alignment,size_margin=False,angular_headroom=None,origin_tolerance=None,size_datum=False):
     from fractions import Fraction
 
@@ -729,6 +753,8 @@ def _shop_tolerance_pairs(shop_options,channel_options,channels,place,window,ove
     result = dict(candidates=candidates,frontier=frontier)
     if angular_headroom is not None:
         result["with_angular_headroom"] = dict(required_additional_deg=angular_headroom,frontier=angular_frontier)
+    if size_datum:
+        result["datum_frontier"] = _datum_frontier(candidates)
     return result
 
 

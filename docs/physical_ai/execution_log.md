@@ -14610,3 +14610,16 @@ retains 0.934 µm beyond the reserve for both fixed orders across
 the timing sweep before treating their modeled gains as feasible.
 WEB guide reviewed. Sign-in prevents refreshing the last observed
 13 pending reports and 43 credits. No upload, report or credit use.
+
+### Datum trade-offs and alternate-order clearance loss
+
+2026-12-16 KST. The static three-variable frontier retains two
+bracket/channel/datum allowances at X = 92 mm. Tightening channel
+tolerance below ±0.25 mm adds no datum capacity for the example.
+
+The [job 400 alternate order](pai-2-compression.md#reserve-loss-on-the-alternate-order)
+misses the reserve by 0.220 µm at one permitted pose in the eight
+remaining timing scenarios. Keep the fixed five-stop fallback there.
+Next, rank other feasible orders at the two affected motion profiles.
+WEB guide checked. Sign-in prevents refreshing the last observed
+13 pending reports and 43 credits. No upload, report or credit use.
