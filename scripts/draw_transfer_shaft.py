@@ -323,8 +323,81 @@ def _end_stop_relief(low, high, step_mm, uncertainty_mm, stroke_mm):
     return dict(left_only=alternative(left_only),right_only=alternative(right_only),minimum_total=split)
 
 
+def _floor_sum(n, m, a, b):
+    """Sum floor((a*i+b)/m), i=0..n-1, by Euclidean reduction."""
+    result = 0
+    while True:
+        q,a = divmod(a,m)
+        result += n*(n-1)*q//2
+        q,b = divmod(b,m)
+        result += n*q
+        y = a*n+b
+        if y<m:
+            return result
+        n,b = divmod(y,m)
+        m,a = a,m
+
+
+def _quantized_relief(low,high,command_step,error,stroke,increment,caps):
+    from fractions import Fraction
+
+    q = Fraction(str(increment))
+    g = Fraction(str(command_step)) if command_step else None
+    e = Fraction(str(error or 0))
+    left = low+e-Fraction(str(stroke[0]))
+    right = high-e-Fraction(str(stroke[1]))
+    # Each single-ended repair bounds the useful count on that end.
+    rightmost = g*math.floor(right/g) if g else right
+    leftmost = g*math.ceil(left/g) if g else left
+    maxima = [max(0,math.ceil((left-rightmost)/q)),max(0,math.ceil((leftmost-right)/q))]
+    for i,cap in enumerate(caps):
+        if cap is not None:
+            maxima[i] = min(maxima[i],Fraction(str(cap))//q)
+    if g:
+        unit = math.lcm(*(v.denominator for v in (q,g,left,right)))
+        pitch,travel,L,R = (int(v*unit) for v in (q,g,left,right))
+    def first_left_count(total):
+        first,last = max(0,total-maxima[1]),min(total,maxima[0])
+        if first>last or left>right+total*q:
+            return None
+        if not g:
+            return first
+        # For j left cuts, admissible command indices lie in
+        # [ceil((L-j*pitch)/travel), floor((R+(total-j)*pitch)/travel)].
+        def count_through(end):
+            n = end-first+1
+            return (n+_floor_sum(n,travel,-pitch,R+(total-first)*pitch)
+                    +_floor_sum(n,travel,pitch,first*pitch-L))
+        if count_through(last)==0:
+            return None
+        a,b = first,last
+        while a<b:
+            mid = (a+b)//2
+            if count_through(mid):
+                b = mid
+            else:
+                a = mid+1
+        return a
+    lo,hi = 0,sum(maxima)
+    if first_left_count(hi) is None:
+        return dict(status="no_capped_solution",feasible=False)
+    while lo<hi:
+        mid = (lo+hi)//2
+        if first_left_count(mid) is None:
+            lo = mid+1
+        else:
+            hi = mid
+    j = first_left_count(lo)
+    l,r = j*q,(lo-j)*q
+    x = g*math.ceil((left-l)/g) if g else (left-l+right+r)/2
+    return dict(status="feasible",feasible=True,command_mm=float(x),left_outward_mm=float(l),
+                right_outward_mm=float(r),total_mm=float(l+r),left_steps=j,right_steps=lo-j,
+                exact_mm=dict(command=str(x),left_outward=str(l),right_outward=str(r),total=str(l+r)))
+
+
 def check_collision_fit(path, housing_bore_mm, pin_diameter_mm, radial_clearance_mm=0., *,
-                        pocket_x_mm=None, end_clearance_mm=None, axial_step_mm=None, axial_uncertainty_mm=None, axial_stroke_mm=None, size_end_relief=False):
+                        pocket_x_mm=None, end_clearance_mm=None, axial_step_mm=None, axial_uncertainty_mm=None, axial_stroke_mm=None, size_end_relief=False,
+                        relief_step_mm=None, max_left_relief_mm=None, max_right_relief_mm=None):
     """Check coaxial cylindrical counterparts against the emitted axial box compound."""
     from xml.etree import ElementTree as ET
 
@@ -334,6 +407,14 @@ def check_collision_fit(path, housing_bore_mm, pin_diameter_mm, radial_clearance
     from fractions import Fraction
     if size_end_relief and axial_stroke_mm is None:
         raise ValueError("End-stop relief sizing requires a specified axial stroke")
+    caps = (max_left_relief_mm,max_right_relief_mm)
+    if any(v is not None for v in caps) and relief_step_mm is None:
+        raise ValueError("Relief caps require a relief step")
+    if relief_step_mm is not None and (not size_end_relief or type(relief_step_mm) not in (float,int) or
+                                     not math.isfinite(relief_step_mm) or relief_step_mm<=0):
+        raise ValueError("Specify a positive finite relief step with end-stop sizing")
+    if any(v is not None and (type(v) not in (int,float) or not math.isfinite(v) or v<0) for v in caps):
+        raise ValueError("End relief limits must be finite and nonnegative")
     positioning = axial_step_mm is not None or axial_uncertainty_mm is not None or axial_stroke_mm is not None
     if axial_stroke_mm is not None and (
             not isinstance(axial_stroke_mm,(tuple,list)) or len(axial_stroke_mm)!=2 or
@@ -414,6 +495,11 @@ def check_collision_fit(path, housing_bore_mm, pin_diameter_mm, radial_clearance
             if size_end_relief:
                 report["axial_pocket"]["relief_options"] = _end_stop_relief(low,high,axial_step_mm,axial_uncertainty_mm,axial_stroke_mm)
                 report["combined_fit_after_recommended_relief"] = report["radial_passes"]
+                if relief_step_mm is not None:
+                    quantized = _quantized_relief(low,high,axial_step_mm,axial_uncertainty_mm,axial_stroke_mm,relief_step_mm,caps)
+                    quantized.update(step_mm=relief_step_mm,max_left_mm=caps[0],max_right_mm=caps[1])
+                    report["axial_pocket"]["quantized_relief"] = quantized
+                    report["combined_fit_after_recommended_relief"] = report["radial_passes"] and quantized["feasible"]
             report["passes"] = report["radial_passes"] and commands["zero_command_passes"]
             report["combined_fit_after_axial_translation"] = report["radial_passes"] and commands["feasible"]
     return report
@@ -492,7 +578,12 @@ if __name__ == "__main__":
     parser.add_argument("--axial-uncertainty-mm",type=float,help="Symmetric error bound on actual axial position")
     parser.add_argument("--axial-stroke-mm",type=float,nargs=2,metavar=("MIN","MAX"),help="Signed stroke offsets relative to the axial command in mm")
     parser.add_argument("--size-end-relief",action="store_true",help="Size left-only, right-only and minimum-total outward end-stop adjustments")
+    parser.add_argument("--relief-step-mm",type=float,help="Outward end-stop machining increment")
+    parser.add_argument("--max-left-relief-mm",type=float,help="Optional left outward machining cap")
+    parser.add_argument("--max-right-relief-mm",type=float,help="Optional right outward machining cap")
     args = parser.parse_args()
+    if any(v is not None for v in (args.relief_step_mm,args.max_left_relief_mm,args.max_right_relief_mm)) and not args.size_end_relief:
+        parser.error("Machining options require --size-end-relief")
     if args.size_end_relief and args.axial_stroke_mm is None:
         parser.error("--size-end-relief requires --axial-stroke-mm")
     if (args.axial_step_mm is not None or args.axial_uncertainty_mm is not None or args.axial_stroke_mm is not None) and args.pocket_x_mm is None:
@@ -519,7 +610,8 @@ if __name__ == "__main__":
                                              args.radial_clearance_mm or 0.,pocket_x_mm=args.pocket_x_mm,
                                              end_clearance_mm=args.end_clearance_mm,axial_step_mm=args.axial_step_mm,
                                              axial_uncertainty_mm=args.axial_uncertainty_mm,axial_stroke_mm=args.axial_stroke_mm,
-                                             size_end_relief=args.size_end_relief),indent=2,allow_nan=False))
+                                             size_end_relief=args.size_end_relief,relief_step_mm=args.relief_step_mm,
+                                             max_left_relief_mm=args.max_left_relief_mm,max_right_relief_mm=args.max_right_relief_mm),indent=2,allow_nan=False))
     elif args.collision_urdf:
         export_collision_urdf(root/"docs/physical_ai",args.collision_urdf,max_error_um=args.max_diametral_error_um,
                               manufacturing_envelope=args.manufacturing_envelope,center_offset_um=args.center_offset_um or 0.,

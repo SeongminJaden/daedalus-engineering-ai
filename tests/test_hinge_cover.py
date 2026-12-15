@@ -1801,3 +1801,33 @@ def test_tilted_approach_requires_more_lift_than_final_exposure():
     assert witness["min_gap_um"]<100<witness["final_gap_same_pose_um"]
     assert decoded["extra_lift_um"]==6
     assert max(decoded["min_gap_by_extra_um"][:-1])<100<=decoded["min_gap_by_extra_um"][-1]
+
+
+def test_paired_exposures_isolate_the_extra_site_and_replay_clearance():
+    import hashlib
+    import json
+    from scripts.check_bushing_transfer import mirrored_offsets
+    from scripts.check_paired_exposures import exposure_sites
+
+    data = REFERENCE.parent
+    report = json.loads((data/"workcell-web-400-paired-exposures.json").read_text())
+    def read(key):
+        raw = (data/f"workcell-web-400-{key}.json").read_bytes()
+        assert hashlib.sha256(raw).hexdigest()==report["inputs"][key]
+        return json.loads(raw)
+    approach = read("tilted-approach")
+    pattern = (mirrored_offsets(np.array(read("diagonal")["offsets_um"]))+[17005,-1985])@np.array([[0,1],[-1,0]])
+    square = read("magnitudes")["square"]
+    assert report["common_um"]==[154,560]
+    for mesh,row in report["results"].items():
+        for view in row["views"]:
+            ids,_ = exposure_sites(pattern,np.array(view["pivot_xz_um"]),square)
+            assert ids==view["site_indices"]
+            assert sum(c["poses"] for c in view["cases"])==99
+            assert all(c["below_reserve"]==0 for c in view["cases"])
+            assert view["min_gap_um"]>=approach["results"][mesh]["min_gap_by_extra_um"][-1]-1e-6
+    previous,final = report["results"]["decoded.glb"]["views"]
+    assert set(previous["site_indices"])-set(final["site_indices"])=={5}
+    assert previous["shared_range_um"]==[314,538]
+    assert previous["range_um"]==[314,560]
+    assert final["range_um"]==[284,547]

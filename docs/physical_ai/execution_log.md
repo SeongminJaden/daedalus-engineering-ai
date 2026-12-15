@@ -14210,3 +14210,15 @@ requires 428 µm decoded standoff across 99 tested conditions. Next,
 check the preceding exposure and the sensor range at this height.
 The WEB guide was reviewed. Sign-in still blocks verification of
 the last confirmed 13 pending reports and 43 credits. No upload or report.
+
+### Discrete end-stop adjustments and paired exposures
+
+2026-12-16 KST. On a 5 µm machining grid the loaded stroke example
+requires 20 µm left and 10 µm right relief at zero command with
+20 and 15 µm respective caps. Two 15 µm caps leave no solution.
+
+The [job 400 paired views](pai-2-compression.md#range-across-the-final-two-exposures)
+require 154 to 560 µm across the tested poses. Site 5 controls the
+far limit. Next, quantify the effect of omitting it on reliable
+outlier counts. WEB guide checked. Sign-in still prevents refreshing
+the last confirmed 13 pending reports and 43 credits. No upload or report.

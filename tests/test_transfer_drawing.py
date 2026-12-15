@@ -387,3 +387,33 @@ def test_inverse_end_relief_exact_replay_and_grid_minimum():
     miss = drawing._end_stop_relief(Fraction(".003"),Fraction(".004"),.01,0,(0,0))
     assert miss["minimum_total"]["left_outward_mm"]==.003
     assert miss["right_only"]["right_outward_mm"]==.006
+
+
+def test_quantized_end_relief_matches_brute_force():
+    from fractions import Fraction
+    from itertools import product
+
+    for l,r,g,q,cap_l,cap_r in product((-3,2,6),(-2,1,5),(2,3),(2,5),(0,7),(3,8)):
+        out = drawing._quantized_relief(Fraction(l),Fraction(r),g,0,(0,0),q,(cap_l,cap_r))
+        possibilities = [(a+b,a,x) for a in range(0,cap_l+1,q) for b in range(0,cap_r+1,q)
+                         for x in range(-30,31) if x%g==0 and l-a<=x<=r+b]
+        assert out["feasible"] == bool(possibilities)
+        if possibilities:
+            best = min(possibilities)
+            assert (out["total_mm"],out["left_outward_mm"],out["command_mm"]) == best
+    tiny = drawing._quantized_relief(Fraction(17,1000),Fraction(-6,1000),.01,0,(0,0),1e-12,(.02,.015))
+    assert tiny["feasible"] and tiny["total_mm"] == pytest.approx(.023)
+
+
+def test_quantized_end_relief_loaded_caps(tmp_path):
+    data = Path(__file__).resolve().parents[1]/"docs/physical_ai"
+    path = tmp_path/"loaded.urdf"
+    drawing.export_collision_urdf(data,path,manufacturing_envelope=True,center_offset_um=50,
+                                  tilt_deg=.05,max_error_um=5,static_bow=True)
+    kwargs = dict(pocket_x_mm=(-.1,200.12),end_clearance_mm=.08,axial_step_mm=.01,axial_uncertainty_mm=.005,
+                  axial_stroke_mm=(-.02,.03),size_end_relief=True,relief_step_mm=.005,max_right_relief_mm=.015)
+    out = drawing.check_collision_fit(path,19.7,13.9,.08,max_left_relief_mm=.020,**kwargs)
+    cut = out["axial_pocket"]["quantized_relief"]
+    assert out["combined_fit_after_recommended_relief"] and (cut["left_steps"],cut["right_steps"],cut["command_mm"])==(4,2,0.)
+    failure = drawing.check_collision_fit(path,19.7,13.9,.08,max_left_relief_mm=.015,**kwargs)
+    assert not failure["combined_fit_after_recommended_relief"]

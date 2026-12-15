@@ -1,0 +1,380 @@
+{
+  "inputs": {
+    "tilted-approach": "9fba4786857bee464ce1ff4192202759c8be0a6fdd7439626ada0ef8760b396b",
+    "handoff-correction": "1d809580e1dab97667576f3bd27e6e7cd9181d635fb3447316162670fe88b7e8",
+    "return-handoff": "b6be6e6e8e1ab1c736dcbe2db0fbc12a21addbc3c41c45ab90fb546c2c8c9409",
+    "diagonal": "7d8cd463731f2d7ccfc451f9afe947e39ad2958d6ede85adaabe66fa87300bbb",
+    "magnitudes": "fad41b34ae597013d64b487aec07a9117bc95e6d1e7442e4ddec3bb15a2e6224"
+  },
+  "target": "bushing-2-8",
+  "results": {
+    "workcell.glb": {
+      "standoff_um": 250.0,
+      "views": [
+        {
+          "pivot_xz_um": [
+            -249.99999999999898,
+            16004.999999999998
+          ],
+          "site_indices": [
+            1,
+            2,
+            5,
+            6
+          ],
+          "min_gap_um": 150.64051967491991,
+          "range_um": [
+            154,
+            346
+          ],
+          "shared_ids": [
+            1,
+            2,
+            6
+          ],
+          "shared_range_um": [
+            154,
+            346
+          ],
+          "cases": [
+            {
+              "tilt_deg": 0,
+              "poses": 3,
+              "min_normal_gap_um": 199.9995231628418,
+              "limiting_axis_deg": 0,
+              "limiting_shift_um": -50,
+              "below_reserve": 0,
+              "range_um": [
+                174,
+                325
+              ]
+            },
+            {
+              "tilt_deg": 0.05,
+              "poses": 24,
+              "min_normal_gap_um": 195.06306146595603,
+              "limiting_axis_deg": 135,
+              "limiting_shift_um": -50,
+              "below_reserve": 0,
+              "range_um": [
+                172,
+                328
+              ]
+            },
+            {
+              "tilt_deg": 0.1,
+              "poses": 24,
+              "min_normal_gap_um": 190.12674455896865,
+              "limiting_axis_deg": 135,
+              "limiting_shift_um": -50,
+              "below_reserve": 0,
+              "range_um": [
+                170,
+                330
+              ]
+            },
+            {
+              "tilt_deg": 0.25,
+              "poses": 24,
+              "min_normal_gap_um": 175.3185874001675,
+              "limiting_axis_deg": 135,
+              "limiting_shift_um": -50,
+              "below_reserve": 0,
+              "range_um": [
+                164,
+                336
+              ]
+            },
+            {
+              "tilt_deg": 0.5,
+              "poses": 24,
+              "min_normal_gap_um": 150.64051967491991,
+              "limiting_axis_deg": 225,
+              "limiting_shift_um": -50,
+              "below_reserve": 0,
+              "range_um": [
+                154,
+                346
+              ]
+            }
+          ]
+        },
+        {
+          "pivot_xz_um": [
+            750.000000000001,
+            16004.999999999998
+          ],
+          "site_indices": [
+            0,
+            1,
+            2,
+            3,
+            6
+          ],
+          "min_gap_um": 150.64051967491991,
+          "range_um": [
+            154,
+            346
+          ],
+          "shared_ids": [
+            1,
+            2,
+            6
+          ],
+          "shared_range_um": [
+            159,
+            341
+          ],
+          "cases": [
+            {
+              "tilt_deg": 0,
+              "poses": 3,
+              "min_normal_gap_um": 199.9995231628418,
+              "limiting_axis_deg": 0,
+              "limiting_shift_um": -50,
+              "below_reserve": 0,
+              "range_um": [
+                174,
+                325
+              ]
+            },
+            {
+              "tilt_deg": 0.05,
+              "poses": 24,
+              "min_normal_gap_um": 195.063061465956,
+              "limiting_axis_deg": 135,
+              "limiting_shift_um": -50,
+              "below_reserve": 0,
+              "range_um": [
+                172,
+                328
+              ]
+            },
+            {
+              "tilt_deg": 0.1,
+              "poses": 24,
+              "min_normal_gap_um": 190.12674455896865,
+              "limiting_axis_deg": 135,
+              "limiting_shift_um": -50,
+              "below_reserve": 0,
+              "range_um": [
+                170,
+                330
+              ]
+            },
+            {
+              "tilt_deg": 0.25,
+              "poses": 24,
+              "min_normal_gap_um": 175.3185874001675,
+              "limiting_axis_deg": 135,
+              "limiting_shift_um": -50,
+              "below_reserve": 0,
+              "range_um": [
+                164,
+                336
+              ]
+            },
+            {
+              "tilt_deg": 0.5,
+              "poses": 24,
+              "min_normal_gap_um": 150.64051967491991,
+              "limiting_axis_deg": 225,
+              "limiting_shift_um": -50,
+              "below_reserve": 0,
+              "range_um": [
+                154,
+                346
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "decoded.glb": {
+      "standoff_um": 428.0,
+      "views": [
+        {
+          "pivot_xz_um": [
+            -249.99999999999898,
+            16004.999999999998
+          ],
+          "site_indices": [
+            1,
+            2,
+            5,
+            6
+          ],
+          "min_gap_um": 100.23886848449783,
+          "range_um": [
+            314,
+            560
+          ],
+          "shared_ids": [
+            1,
+            2,
+            6
+          ],
+          "shared_range_um": [
+            314,
+            538
+          ],
+          "cases": [
+            {
+              "tilt_deg": 0,
+              "poses": 3,
+              "min_normal_gap_um": 142.99942299357116,
+              "limiting_axis_deg": 0,
+              "limiting_shift_um": -50,
+              "below_reserve": 0,
+              "range_um": [
+                335,
+                545
+              ]
+            },
+            {
+              "tilt_deg": 0.05,
+              "poses": 24,
+              "min_normal_gap_um": 138.72381391680418,
+              "limiting_axis_deg": 225,
+              "limiting_shift_um": -50,
+              "below_reserve": 0,
+              "range_um": [
+                333,
+                547
+              ]
+            },
+            {
+              "tilt_deg": 0.1,
+              "poses": 24,
+              "min_normal_gap_um": 134.44810609202904,
+              "limiting_axis_deg": 225,
+              "limiting_shift_um": -50,
+              "below_reserve": 0,
+              "range_um": [
+                331,
+                548
+              ]
+            },
+            {
+              "tilt_deg": 0.25,
+              "poses": 24,
+              "min_normal_gap_um": 121.62038845607668,
+              "limiting_axis_deg": 225,
+              "limiting_shift_um": -50,
+              "below_reserve": 0,
+              "range_um": [
+                324,
+                553
+              ]
+            },
+            {
+              "tilt_deg": 0.5,
+              "poses": 24,
+              "min_normal_gap_um": 100.23886848449783,
+              "limiting_axis_deg": 225,
+              "limiting_shift_um": -50,
+              "below_reserve": 0,
+              "range_um": [
+                314,
+                560
+              ]
+            }
+          ]
+        },
+        {
+          "pivot_xz_um": [
+            750.000000000001,
+            16004.999999999998
+          ],
+          "site_indices": [
+            0,
+            1,
+            2,
+            3,
+            6
+          ],
+          "min_gap_um": 106.41001909170768,
+          "range_um": [
+            284,
+            547
+          ],
+          "shared_ids": [
+            1,
+            2,
+            6
+          ],
+          "shared_range_um": [
+            323,
+            547
+          ],
+          "cases": [
+            {
+              "tilt_deg": 0,
+              "poses": 3,
+              "min_normal_gap_um": 142.99942299357116,
+              "limiting_axis_deg": 0,
+              "limiting_shift_um": -50,
+              "below_reserve": 0,
+              "range_um": [
+                299,
+                531
+              ]
+            },
+            {
+              "tilt_deg": 0.05,
+              "poses": 24,
+              "min_normal_gap_um": 139.34088575426082,
+              "limiting_axis_deg": 225,
+              "limiting_shift_um": -50,
+              "below_reserve": 0,
+              "range_um": [
+                297,
+                533
+              ]
+            },
+            {
+              "tilt_deg": 0.1,
+              "poses": 24,
+              "min_normal_gap_um": 135.68225930832367,
+              "limiting_axis_deg": 225,
+              "limiting_shift_um": -50,
+              "below_reserve": 0,
+              "range_um": [
+                296,
+                534
+              ]
+            },
+            {
+              "tilt_deg": 0.25,
+              "poses": 24,
+              "min_normal_gap_um": 124.7058432964526,
+              "limiting_axis_deg": 225,
+              "limiting_shift_um": -50,
+              "below_reserve": 0,
+              "range_um": [
+                292,
+                539
+              ]
+            },
+            {
+              "tilt_deg": 0.5,
+              "poses": 24,
+              "min_normal_gap_um": 106.41001909170768,
+              "limiting_axis_deg": 225,
+              "limiting_shift_um": -50,
+              "below_reserve": 0,
+              "range_um": [
+                284,
+                547
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "common_um": [
+    154,
+    560
+  ]
+}

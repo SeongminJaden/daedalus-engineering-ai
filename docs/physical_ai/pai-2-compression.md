@@ -4883,6 +4883,31 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Range across the final two exposures
+
+With the decoded approach held at 428 µm standoff, the penultimate
+view sets the far range. The common interval across both views and
+meshes is **154 to 560 µm**. Checking the final view alone misses
+13 µm at the far end.
+
+| Mesh and view | Site indices | Minimum normal gap (µm) | Ray range (µm) |
+| --- | --- | ---: | ---: |
+| Source, penultimate | 1, 2, 5, 6 | 150.641 | 154–346 |
+| Source, final | 0, 1, 2, 3, 6 | 150.641 | 154–346 |
+| Decoded, penultimate | 1, 2, 5, 6 | 100.239 | 314–560 |
+| Decoded, final | 0, 1, 2, 3, 6 | 106.410 | 284–547 |
+
+The source uses its original 250 µm standoff. Each view uses the
+same 99 tilt and vertical shift combinations as the approach study.
+Each selected spot fits the field at all 25 registration offsets.
+Restricting the penultimate decoded view to shared sites 1, 2 and 6
+reduces its far requirement to 538 µm. Adding site 5 accounts for
+the remaining 22 µm. The shared-site comparison isolates the cause
+and does not establish that a reduced pattern retains detection power.
+
+Run `python -m scripts.check_paired_exposures` to regenerate the
+[view and pose records](workcell-web-400-paired-exposures.json).
+
 ### Tilted final approach
 
 The 36 µm exposure correction leaves one of 99 decoded approach
