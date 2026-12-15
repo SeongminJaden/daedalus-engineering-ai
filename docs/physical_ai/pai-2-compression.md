@@ -4883,6 +4883,32 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Yaw error on the translate-first leg
+
+The 930 µm result for exactly commanded yaw is sensitive to tracking
+error. At 31.009% of the third translation, rotate the underside
+to 67.65° instead of 67.5° and displace its center by +199.440 µm
+along X and −199.440 µm along Z. Set the center 50 µm low and tilt
+the downhill diagonal 2° toward the highest bushing-3-4 vertex.
+The [pose replay](workcell-web-400-yaw-error.json) gives the following
+normal separations.
+
+| Standoff (µm) | Source (µm) | Decoded (µm) |
+| ---: | ---: | ---: |
+| 930 | 682.994 | 99.801 |
+| 931 | 683.995 | 100.801 |
+
+The lower setting misses the 100 µm reserve without contact.
+For symmetric yaw errors up to ±0.025°, the earlier 0.09 µm
+vertical margin still holds on this leg. Expand each tile by the
+maximum chord of the yaw change at the tip radius, including the
+rotation of the projected correction. At ±0.05° the resulting bound
+is inconclusive. The +0.15° case is an explicit counterexample, not
+an estimate of the first failing angle. These are geometric tests
+of the archived meshes. Tracking errors were imposed in the model.
+
+Run `python -m scripts.check_corner_refinement --sensitivity` to replay.
+
 ### Resolving the translate-first corner
 
 The previously unresolved third leg clears the modeled 100 µm

@@ -641,3 +641,23 @@ def test_bracket_overhangs_apply_to_window_and_keepouts_only():
     assert design((0,0))["placement"]["grid"]==design(None)["placement"]["grid"]
     with pytest.raises(ValueError):
         design((-1,2))
+
+
+def test_bracket_service_gap_equal_at_window_and_keepout_and_adjacent_rejection():
+    path = Path(__file__).resolve().parents[1]/"docs/physical_ai/transfer-shaft-collision.urdf"
+    spec = dict(mating_axis_pivot_x_mm=20,pocket_x_mm=(-1,201),housing_axis_tilt_deg=0,pin_axis_tilt_deg=0,
+                mating_pivot_window_mm=(90,110),size_mating_pivot_interval=True,
+                pivot_grid_step_mm=1,pivot_location_tolerance_mm=1,pivot_keepouts_mm=[(99,100)],
+                pivot_bracket_overhangs_mm=(2,4))
+    def study(clearance):
+        result = drawing.check_collision_fit(path,20,13,.08,pivot_service_clearance_mm=clearance,**spec)
+        return result["mating_axis_tilt"]["pivot_design"]["placement"]
+    equal = study(1)
+    assert equal["grid"]["remaining_index_ranges"]==[[104,104]]
+    assert equal["bracket"]["minimum_residual_gap_mm"]==0
+    assert equal["bracket"]["limiting_boundaries"]==["window_right","keepout_0"]
+    assert study(math.nextafter(1,math.inf))["grid"]["count"]==0
+    assert study(0)["grid"]==study(None)["grid"]
+    for bad in (-1,float("nan")):
+        with pytest.raises(ValueError):
+            study(bad)

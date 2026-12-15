@@ -2134,3 +2134,32 @@ def test_corner_refinement_closes_translate_first_bound():
         assert case["interior_margin_um"]>=case["margin_um"]==.09
         assert case["conditional_corner_margin_um"]>=.09
         assert case["tiles"]*case["tile_um"]**2==4*16**2
+
+
+def test_yaw_error_witness_within_drift_budget_misses_reserve_only_at_930():
+    import hashlib
+    import json
+    import pytest
+    from scripts.check_corner_refinement import yaw_witness
+
+    data = REFERENCE.parent
+    report = json.loads((data/"workcell-web-400-yaw-error.json").read_text())
+    for key,digest in report["inputs"].items():
+        assert hashlib.sha256((data/f"workcell-web-400-{key}.json").read_bytes()).hexdigest()==digest
+    routes = json.loads((data/"workcell-web-400-recovery-routes.json").read_text())
+    vertex = np.array(json.loads((data/"workcell-web-400-route-witness.json").read_text())["vertex_um"])
+    a,b = np.array(routes["paths_um"]["serial"][2:4])
+    with pytest.raises(ValueError,match="drift"):
+        yaw_witness(a,b,vertex,67.5)
+    pivot,frame,fraction,drift = yaw_witness(a,b,vertex,67.65)
+    assert np.allclose(pivot,a+(b-a)*fraction+drift)
+    assert np.allclose(drift,report["drift_um"]) and max(abs(drift))<200
+    assert np.allclose(frame.T@frame,np.eye(3))
+    low,high = report["results"]["decoded.glb"]["witness"]
+    assert 0<low["gap_um"]<100<high["gap_um"]
+    for row in (low,high):
+        local = (vertex-[pivot[0],row["standoff_um"]-50,pivot[1]])@frame
+        assert max(abs(local[[0,2]]))<4000
+        assert np.isclose(-local[1],row["gap_um"],atol=1e-7,rtol=0)
+    bounds = report["results"]["decoded.glb"]["bounds"]
+    assert max(r["error_deg"] for r in bounds if r["margin_um"]>=0)==.025

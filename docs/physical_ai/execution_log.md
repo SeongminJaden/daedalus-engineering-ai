@@ -14363,3 +14363,16 @@ closes the scheduled translate-first case at 930 µm. Next, assess
 sensitivity to yaw tracking uncertainty. WEB guide reviewed. Sign-in
 still blocks refreshing the last confirmed 13 pending reports and
 43 credits. No upload or report.
+
+### Bracket service clearance and yaw sensitivity
+
+2026-12-16 KST. At the only remaining bracket location, X = 92 mm,
+the cable channel permits exactly 3 mm of axial access. Increasing
+the requirement to 3.001 mm excludes this location.
+
+The [job 400 yaw replay](pai-2-compression.md#yaw-error-on-the-translate-first-leg)
+finds a 930 µm reserve violation at +0.15° yaw error inside the drift
+budget. Retain the 931 µm arbitrary-yaw control. Next, check whether
+rotation before translation is less sensitive to the same errors.
+WEB guide reviewed. Sign-in still blocks refreshing the last confirmed
+13 pending reports and 43 credits. No upload or report.
