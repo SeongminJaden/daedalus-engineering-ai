@@ -10020,3 +10020,5 @@ are numerical differences within the specified model. The archived
 `docs/physical_ai/offset-grip-transfer-redesign.json` records the tested
 sizes and their maximum shaft inertia. Drive timing with the redesigned
 shaft requires a separate replay.
+
+Run `python -m scripts.check_transfer_holding --redesign-timing` to replay the 285 N per-jaw command at all four diameter corners. The 18.012 mm stock meets the modeled 1.05 s approach and 1.354 s pickup deadlines. Maximum inertia occurs at 18.032 mm OD and 11.600 mm bore. The torque-limited acceleration is 768.839 rad/s² against the requested upper limit of 800 rad/s². Free approach takes 1.014115 s. With a 990 N/s ramp, 2 ms controller delay and 50 ms settling allowance, pickup takes 1.353994 s. The remaining time falls from 13.490 µs on the original stock to 6.363 µs on the redesign. Actual controller latency and ramp variation require measurement at this scale.

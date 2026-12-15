@@ -915,3 +915,24 @@ def test_intermediate_azimuth_reaches_all_persistent_fault_targets():
         values = targets[row["name"]]+[row["diagonal"][DIAGONALS.index(292.5)]]
         hits = [k*v for k,v in zip(best["counts"],values,strict=True)]
         assert all(sum(hits)-hits[a]-hits[b]>2 for a,b in permutations(range(5),2))
+
+
+def test_fifth_field_widths_match_direct_corner_projection():
+    import hashlib
+    import json
+    from scripts.check_fifth_field import field_widths
+
+    points = np.array([[1234.,-678.],[0.,0.],[300.,2000.]])
+    for roll,radius in ((45,0),(67.5,5)):
+        widths = field_widths(points,roll,radius)
+        angles = np.deg2rad(np.linspace(roll-radius,roll+radius,1001))
+        axes = np.array([np.cos(angles),np.sin(angles)])
+        for i,shift in ((0,-50),(220,0),(440,50)):
+            corners = points[:,None,:]+shift+np.array([[-40,-40],[-40,40],[40,-40],[40,40]])
+            direct = 2*np.maximum(abs(corners@axes),abs(corners@np.array([-axes[1],axes[0]]))).max(axis=(1,2))
+            np.testing.assert_allclose(widths[i],direct,rtol=0,atol=.0001)
+    data = REFERENCE.parent
+    report = json.loads((data/"workcell-web-400-fifth-field.json").read_text())
+    assert report["control_sha256"]==hashlib.sha256((data/"workcell-web-400-diagonal.json").read_bytes()).hexdigest()
+    assert [c["minimum_visible"] for c in report["cases"]]==[5,8,6,4]
+    assert all(c["confirmation_side_um"]<4500 and c["protected"]==13 for c in report["cases"])

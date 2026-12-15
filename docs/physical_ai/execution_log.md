@@ -13607,3 +13607,21 @@ The public guide was checked on 2026-12-15. Sign-in still blocks
 reply and credit verification. The last confirmed state was 13 pending
 reports and 43 credits. No upload or new report. Review organizer
 replies before retesting the service.
+
+### Pickup timing with the resized shaft
+
+Run `python -m scripts.check_transfer_holding --redesign-timing` for
+the [four-corner replay](offset-grip-transfer-redesign-timing.json).
+At 285 N per jaw, the 18.012 mm shaft passed the structural and timing
+checks. Maximum inertia at 18.032 mm OD and 11.6 mm bore limited the
+requested 800 rad/s² to 768.839 rad/s². Worst pickup readiness was
+1.353994 s against 1.354 s. The redesign reduced modeled timing margin
+from 13.490 to 6.363 µs. Evaluate controller timing uncertainty before
+treating this as a usable margin. No hardware timing was measured.
+
+The archived WEB job 400 [field clipping study](pai-2-compression.md#field-clipping-at-the-fifth-direction)
+retained 13 confirmations at fixed 45° roll. Additional centering
+drift is the next control. The public WEB guide was checked on
+2026-12-15. Sign-in still blocks verification of organizer replies
+and credits. The last confirmed counts were 13 pending reports and
+43 credits. No upload or report. Review replies before service retests.

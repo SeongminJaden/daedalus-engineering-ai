@@ -1,0 +1,59 @@
+{
+  "control_sha256": "7d8cd463731f2d7ccfc451f9afe947e39ad2958d6ede85adaabe66fa87300bbb",
+  "step_um": 5,
+  "side_um": 4500,
+  "angle_deg": 292.5,
+  "cases": [
+    {
+      "roll_deg": 45,
+      "radius_deg": 0,
+      "full_side_um": 5770.11925,
+      "confirmation_side_um": 3922.360185,
+      "limiting_ids": [
+        "bushing-2-6"
+      ],
+      "minimum_visible": 5,
+      "protected": 13,
+      "unconfirmed": []
+    },
+    {
+      "roll_deg": 67.5,
+      "radius_deg": 0,
+      "full_side_um": 4456.608817,
+      "confirmation_side_um": 3042.395255,
+      "limiting_ids": [
+        "bushing-1-6",
+        "bushing-2-6"
+      ],
+      "minimum_visible": 8,
+      "protected": 13,
+      "unconfirmed": []
+    },
+    {
+      "roll_deg": 67.5,
+      "radius_deg": 2,
+      "full_side_um": 4604.619411,
+      "confirmation_side_um": 3141.912008,
+      "limiting_ids": [
+        "bushing-1-6",
+        "bushing-2-6"
+      ],
+      "minimum_visible": 6,
+      "protected": 13,
+      "unconfirmed": []
+    },
+    {
+      "roll_deg": 67.5,
+      "radius_deg": 5,
+      "full_side_um": 4816.062026,
+      "confirmation_side_um": 3283.97314,
+      "limiting_ids": [
+        "bushing-1-6",
+        "bushing-2-6"
+      ],
+      "minimum_visible": 4,
+      "protected": 13,
+      "unconfirmed": []
+    }
+  ]
+}

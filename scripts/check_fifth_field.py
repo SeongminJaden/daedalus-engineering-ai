@@ -1,0 +1,88 @@
+"""Check the 292.5 degree bushing inspection against a finite square field."""
+import argparse
+import hashlib
+import json
+from pathlib import Path
+
+import numpy as np
+import trimesh
+
+from scripts.check_bushing_transfer import mirrored_offsets, read_spots, window_masks
+from scripts.check_probe_order import protected_by_votes
+
+
+def field_widths(points,roll,radius):
+    """Minimum square sides containing each world-aligned spot over a roll interval."""
+    shifts = np.arange(-50,51,5)
+    centers = points + np.array([(x,z) for x in shifts for z in shifts])[:,None,:]
+    corners = centers[:,:,None,:]+np.array([[-40,-40],[-40,40],[40,-40],[40,40]])
+    x,z = corners.transpose(3,0,1,2)
+    # The square repeats every quarter turn. Find the nearest field axis
+    # and subtract the rotation available to bring it toward this corner.
+    gap = np.abs((np.arctan2(z,x)-np.deg2rad(roll)+np.pi/4)%(np.pi/2)-np.pi/4)
+    return 2*(np.hypot(x,z)*np.cos(np.maximum(0,gap-np.deg2rad(radius)))).max(axis=2)
+
+
+def study(root,step=5):
+    data = Path("docs/physical_ai")
+    raw = (data/"workcell-web-400-diagonal.json").read_bytes()
+    prior = json.loads(raw)
+    base = (data/"workcell-web-400-mirror.json").read_bytes()
+    if hashlib.sha256(base).hexdigest()!=prior["mirror_sha256"]:
+        raise ValueError("Changed cardinal control")
+    cardinal = {r["name"]:r["paired"] for r in json.loads(base)["rows"]}
+    scenes = []
+    for name in ("workcell.glb","decoded.glb"):
+        path = root/name
+        if hashlib.sha256(path.read_bytes()).hexdigest()!=prior["sha256"][name]:
+            raise ValueError("Changed workcell")
+        scenes.append([(m.metadata["name"],m) for m in trimesh.load_scene(path,process=False).dump()])
+    plan = prior["plan"]["best"]
+    angle = plan["angles_deg"][-1]
+    c,s = np.cos(np.deg2rad(angle)),np.sin(np.deg2rad(angle))
+    rotation = np.array([[c,s],[-s,c]])
+    offsets = np.array(prior["offsets_um"])
+    if not all(m[45].all() for m in window_masks(offsets)):
+        raise ValueError("Cardinal pattern clipped")
+    relative = (mirrored_offsets(offsets)-[-1000,1985]) @ rotation
+    points = (mirrored_offsets(offsets)+[17005,-1985]) @ rotation
+    outliers = {}
+    for row in prior["rows"]:
+        name = row["name"]
+        tray,j = map(int,name.split("-")[1:])
+        axis = np.array([(.06,.33,.60,.87)[tray]+(j%3-1)*.07,-.62-(j//3-1)*.07])
+        source,export = [read_spots(scene,name,axis,points,step) for scene in scenes]
+        limit,bound = prior["height_gate_mm"],prior["depth_bound_mm"]
+        if (np.abs(source)+bound>limit).any():
+            raise ValueError("Source exceeded height gate")
+        hits = np.abs(export)-bound>limit
+        if hits.sum(axis=1).min()!=row["diagonal"][prior["angles_deg"].index(angle)]:
+            raise ValueError("Unclipped control changed")
+        outliers[name] = hits
+
+    cases = []
+    for roll,radius in ((45,0),(67.5,0),(67.5,2),(67.5,5)):
+        widths = field_widths(relative,roll,radius)
+        visible = widths<=4500
+        needed = {}
+        for name,hits in outliers.items():
+            fixed = [n*v for n,v in zip(plan["counts"][:-1],cardinal[name],strict=True)]
+            k = next(k for k in range(9) if protected_by_votes(fixed+[plan["counts"][-1]*k],2))
+            # For every shift retain the k easiest reliable spots to fit.
+            needed[name] = float(np.sort(np.where(hits,widths,np.inf),axis=1)[:,k-1].max()) if k else 0.
+        threshold = max(needed.values())
+        if not np.isfinite(threshold):
+            raise ValueError("Unclipped plan fails")
+        missing = [name for name,v in needed.items() if v>4500]
+        cases.append(dict(roll_deg=roll,radius_deg=radius,full_side_um=round(float(widths.max()),6),
+                          confirmation_side_um=round(threshold,6),limiting_ids=[k for k,v in needed.items() if v==threshold],
+                          minimum_visible=int(visible.sum(axis=1).min()),protected=len(outliers)-len(missing),
+                          unconfirmed=missing))
+    return dict(control_sha256=hashlib.sha256(raw).hexdigest(),step_um=step,side_um=4500,
+                angle_deg=angle,cases=cases)
+
+
+if __name__=="__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--step",type=float,choices=(2.5,5),default=5)
+    print(json.dumps(study(Path("artifacts/beta/complex-workcell-001"),parser.parse_args().step),indent=2))

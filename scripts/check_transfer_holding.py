@@ -101,6 +101,47 @@ def redesign_study(data):
                 redesigned_drive_timing_assessed=False)
 
 
+def redesign_timing_study(data):
+    """Replay the transfer command at all four shaft diameter corners for each stock."""
+    from copy import deepcopy
+    from projects.manipulator.drive_mount_gravity import _screw_free_approach
+
+    redesign = redesign_study(data)
+    source = (data/"offset-grip-transfer-shaft.json").read_bytes()
+    records = json.loads(source)
+    drive = deepcopy(records[0]["inputs"]["opposed_screw_drive"])
+    motion = drive["free_approach"]
+    components = motion["motor_dynamics"]["inertia_components"]
+    control, = [r for r in json.loads((data/"offset-grip-transfer-diameters.json").read_bytes()) if r["combined_pass"]]
+    command = control["command_n"]
+    inertia_limit = control["inertia_limit_kg_m2"]
+    cases = []
+    for design in (redesign["scanned"][0],redesign["selected"]):
+        nominal = design["nominal_od_um"]
+        corners = []
+        for outer in (nominal-20,nominal+20):
+            for inner in redesign["baseline_inputs"]["inner_diameter_limits_m"]:
+                components["screw_shaft"].update(outer_diameter_m=outer/1e6,inner_diameter_m=inner)
+                approach = _screw_free_approach(drive,command)
+                motor = approach["motor_dynamics"]
+                buildup = approach["force_buildup"]
+                bounded = buildup["worst_case"]
+                inertia = motor["equivalent_inertia_kg_m2"]
+                corners.append(dict(od_m=outer/1e6,id_m=inner,equivalent_inertia_kg_m2=inertia,
+                    inertia_margin_kg_m2=inertia_limit-inertia,requested_acceleration_passes=motor["requested_acceleration_passes"],
+                    effective_acceleration_rad_s2=motor["effective_acceleration_rad_s2"],
+                    approach_s=approach["minimum_time_s"],approach_margin_s=approach["time_margin_s"],approach_passes=approach["passes"],
+                    nominal_ready_s=buildup["minimum_ready_time_s"],nominal_ready_margin_s=buildup["time_margin_s"],
+                    bounded_ready_s=bounded["minimum_ready_time_s"],bounded_ready_margin_s=bounded["time_margin_s"],
+                    nominal_ready_passes=buildup["passes"],bounded_ready_passes=bounded["passes"]))
+        timing_passes = all(c["approach_passes"] and c["bounded_ready_passes"] for c in corners)
+        cases.append(dict(nominal_od_um=nominal,corners=corners,worst_ready_corner=min(corners,key=lambda c:c["bounded_ready_margin_s"]),
+                          timing_passes=timing_passes,structural_passes=design["structural_passes"],
+                          combined_pass=timing_passes and design["structural_passes"]))
+    return dict(shaft_workflow_sha256=hashlib.sha256(source).hexdigest(),diameter_control_sha256=redesign["control_sha256"],
+                command_n=command,inertia_limit_kg_m2=inertia_limit,baseline=cases[0],redesign=cases[1])
+
+
 def bore_limits(data,outer_um=0):
     rows = []
     for case in study(data,shaft=True,bores=(11.5,11.6,11.7,11.8,11.9),tolerance_um=100,outer_um=outer_um):
@@ -119,7 +160,9 @@ def bore_limits(data,outer_um=0):
     return rows
 
 
-def study(data, *, redesign=False, reserve=False, shortfall=False, supports=False, diameters=False, outer_um=0, tolerance=False, tolerance_um=0, bores=(0,8,11,12,14), bending=False, torsion=False, placement=False, capacity=False, acceleration=False, timed=False, speed=False, rotor=False, envelopes=False, rms=False, cycle=False, release=False, pickup=False, grasp=False, contacts=False, pads=False, pressure=False, preload_range=False, tracking=False, grid=False, jaw_limit=False, screw=False, approach=False, ready=False, select=False, uncertainty=False, dynamics=False, components=False, shaft=False):
+def study(data, *, redesign_timing=False, redesign=False, reserve=False, shortfall=False, supports=False, diameters=False, outer_um=0, tolerance=False, tolerance_um=0, bores=(0,8,11,12,14), bending=False, torsion=False, placement=False, capacity=False, acceleration=False, timed=False, speed=False, rotor=False, envelopes=False, rms=False, cycle=False, release=False, pickup=False, grasp=False, contacts=False, pads=False, pressure=False, preload_range=False, tracking=False, grid=False, jaw_limit=False, screw=False, approach=False, ready=False, select=False, uncertainty=False, dynamics=False, components=False, shaft=False):
+    if redesign_timing:
+        return redesign_timing_study(data)
     if redesign:
         return redesign_study(data)
     if supports or shortfall or reserve:
@@ -444,6 +487,7 @@ if __name__=="__main__":
     import argparse
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--redesign-timing",action="store_true",help="Replay the original transfer command at redesigned shaft diameter corners")
     mode.add_argument("--redesign",action="store_true",help="Select the smallest structural OD on the transfer shaft design grid")
     mode.add_argument("--reserve",action="store_true",help="Size supports with an explicit displacement allowance")
     mode.add_argument("--shortfall",action="store_true",help="Allow a five percent shortfall in right support stiffness")

@@ -4883,6 +4883,41 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Field clipping at the fifth direction
+
+Does the [14-visit schedule](#a-fifth-bushing-inspection-direction)
+require a roll adjustment at 292.5°? Keeping the 4.5 mm square field
+at 45° preserved all 13 confirmations. At least five of eight sites
+remained visible at each sampled shift. Rolling the field to 67.5°
+retained all eight sites at nominal roll.
+
+| Fifth field roll | Side for all sites (mm) | Sufficient side for confirmation (mm) | Minimum sites at 4.5 mm |
+| --- | ---: | ---: | ---: |
+| 45° | 5.771 | 3.923 | 5 |
+| 67.5° | 4.457 | 3.043 | 8 |
+| 67.5° ± 2° | 4.605 | 3.142 | 6 |
+| 67.5° ± 5° | 4.817 | 3.284 | 4 |
+
+Side lengths round upward. The four cardinal visits retain their
+4.5 mm fields at 45°. At the fifth direction the field center follows
+the rotated local offset of 16.005 mm from the bushing axis. For each
+of 441 shifts we projected the corners of each 80 µm spot onto both
+field axes. The maximum projection occurs at an interval endpoint or
+when an axis aligns with the corner. A site counts only if the entire
+spot fits throughout the roll interval.
+
+For each target we found the number of guaranteed fifth-direction
+outliers needed under one persistent direction fault and two further
+dropouts. At each shift we retained that many reliable outliers with
+the smallest field requirements, then took the largest requirement
+over shifts and parts. The roll-interval test is conservative since
+it discards sites visible for only part of the interval. Sensor reach
+and additional centering drift remain untested.
+
+Run `python -m scripts.check_fifth_field` on the archived job 400
+meshes for the [field bounds and limiting IDs](workcell-web-400-fifth-field.json).
+Adding `--step 2.5` reproduced the 5 µm integration results.
+
 ### A fifth bushing inspection direction
 
 We returned to both archived job 400 meshes to examine the seven

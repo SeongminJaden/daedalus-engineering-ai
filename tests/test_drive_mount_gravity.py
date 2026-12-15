@@ -2746,3 +2746,23 @@ def test_transfer_redesign_first_grid_passing_od_replays_governing_section():
         replay=_shaft_mass_properties(inputs)["static_bending"]["support_stiffness_tolerance"]
         assert replay["passes"]==row["structural_passes"] and replay["deflection_margin_m"]==row["deflection_margin_m"]
     assert out["nominal_mass_increase_kg"]==pytest.approx(.000532866)
+
+
+def test_transfer_redesign_timing_uses_fixed_command_and_governing_inertia():
+    import json
+    from pathlib import Path
+    from scripts.check_transfer_holding import redesign_timing_study
+
+    data = Path(__file__).resolve().parents[1]/"docs/physical_ai"
+    out = redesign_timing_study(data)
+    assert out == json.loads((data/"offset-grip-transfer-redesign-timing.json").read_text())
+    assert out["command_n"] == 285
+    for design in (out["baseline"],out["redesign"]):
+        assert len(design["corners"]) == 4 and design["timing_passes"]
+        worst = design["worst_ready_corner"]
+        assert worst["id_m"] == .0116 and worst["od_m"] == (design["nominal_od_um"]+20)/1e6
+        assert not worst["requested_acceleration_passes"]
+        assert worst["bounded_ready_s"] == pytest.approx(worst["approach_s"]+285/990+.05+.002)
+        assert worst["inertia_margin_kg_m2"] > 0
+    assert not out["baseline"]["combined_pass"] and out["redesign"]["combined_pass"]
+    assert out["redesign"]["worst_ready_corner"]["bounded_ready_margin_s"] == pytest.approx(6.36295117e-6)
