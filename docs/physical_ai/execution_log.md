@@ -13568,3 +13568,24 @@ The public guide was checked on 2026-12-15. Sign-in still blocks
 organizer replies and balance verification. The last verified state
 was 13 pending reports and 43 credits. No upload or report was made.
 Review replies before retesting the service.
+
+### When support changes cannot meet the displacement budget
+
+The transfer study reserved part of the 20 µm limit for unmodeled
+effects. We kept the left support at 1000 N/µm and allowed a 5% right
+stiffness shortfall. With a 10 nm reserve the required right rating
+rose from 839.613 to 1232.995 N/µm. At 60 nm the available displacement
+fell to 19.940 µm. The shaft alone deflects 19.943657 µm at the limiting
+diameter corner, so even rigid supports cannot meet this target.
+Revisit shaft geometry, span or load before selecting supports.
+
+Run `python -m scripts.check_transfer_holding --reserve` for the
+[static comparison](offset-grip-transfer-reserve.json). These allowances
+are sensitivity inputs. No physical uncertainty was measured.
+
+WEB job 400 [persistent direction faults](pai-2-compression.md#when-one-direction-remains-unreliable)
+left seven targets without guaranteed confirmation. Test new viewing
+directions offline before repeating the current patterns. The public
+guide was checked on 2026-12-15. Sign-in still prevents refreshing
+the last confirmed 13 pending reports and 43 credits. No upload or
+report was submitted. Check organizer replies before service retests.

@@ -9985,3 +9985,19 @@ nominal rating at 0.5 MN/m makes the 135 µm target unattainable there
 even with an ideally rigid left support. Values are rounded upward.
 These requirements cover displacement; use the separate reaction and
 stress verdicts when qualifying the assembly.
+
+#### Reserve part of the displacement budget
+
+Set `static_bending.deflection_reserve_m` to `0.000015` in the preceding
+135 µm study and rerun the same command. The report shows the specified
+limit, the 15 µm design allowance and the resulting **120 µm** available
+for modeled displacement. The allowance is subtracted once before the
+midpoint, full-span and support-tolerance checks and both inverse sizing
+calculations. A reserve equal to the specified limit allows zero modeled
+displacement only.
+
+At the 19/12 mm corner with both specified stiffness shortfalls, modeled
+peak displacement is still 152.615 µm. The effective budget is exceeded
+by **32.615 µm**. Equal nominal support ratings of at least **0.915366
+MN/m each** meet the displacement criterion. Stress and reaction checks
+retain their own limits.

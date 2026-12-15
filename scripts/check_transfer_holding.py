@@ -35,7 +35,7 @@ def shaft_screen(data, bending=False):
     return dict(timing_control_sha256=hashlib.sha256(raw).hexdigest(),rows=rows)
 
 
-def support_study(data,shortfall=False):
+def support_study(data,shortfall=False,reserve=False):
     from projects.manipulator.drive_mount_gravity import _shaft_mass_properties
 
     raw = (data/"offset-grip-transfer-diameters.json").read_bytes()
@@ -45,17 +45,21 @@ def support_study(data,shortfall=False):
             continue
         inputs = case["inputs"]
         bending = inputs["static_bending"]
-        pairs = [(k,h,20e-6) for k,h in ((500,500),(800,800),(900,900),(1000,1000),(1000,750))]+[
-                (1,.5,100e-6),(.5,1,100e-6)]
-        if shortfall:
-            pairs = [(1000,k,20e-6) for k in (798,839,840)]
-        for left,right,limit in pairs:
-
+        if reserve:
+            cases = [(1000,840,20e-6,nm*1e-9) for nm in (0,10,30,60)]
+        elif shortfall:
+            cases = [(1000,k,20e-6,None) for k in (798,839,840)]
+        else:
+            cases = [(k,h,20e-6,None) for k,h in ((500,500),(800,800),(900,900),(1000,1000),(1000,750))]+[
+                (1,.5,100e-6,None),(.5,1,100e-6,None)]
+        for left,right,limit,allowance in cases:
             bearings = dict(left_stiffness_n_m=left*1e6,right_stiffness_n_m=right*1e6,
                             left_max_reaction_n=60,right_max_reaction_n=60)
-            if shortfall:
+            if shortfall or reserve:
                 bearings["right_stiffness_shortfall_fraction"] = .05
             spec = dict(bending,supports=bearings,max_deflection_m=limit,size_support_stiffness=True)
+            if allowance is not None:
+                spec["deflection_reserve_m"] = allowance
             shaft = _shaft_mass_properties(dict(inputs,static_bending=spec))
             limits = shaft["diameter_tolerance"]
             worst = max(limits["corners"].values(),key=lambda c:c["static_bending"]["peak_span_displacement"]["absolute_upper_bound_m"])
@@ -82,9 +86,9 @@ def bore_limits(data,outer_um=0):
     return rows
 
 
-def study(data, *, shortfall=False, supports=False, diameters=False, outer_um=0, tolerance=False, tolerance_um=0, bores=(0,8,11,12,14), bending=False, torsion=False, placement=False, capacity=False, acceleration=False, timed=False, speed=False, rotor=False, envelopes=False, rms=False, cycle=False, release=False, pickup=False, grasp=False, contacts=False, pads=False, pressure=False, preload_range=False, tracking=False, grid=False, jaw_limit=False, screw=False, approach=False, ready=False, select=False, uncertainty=False, dynamics=False, components=False, shaft=False):
-    if supports or shortfall:
-        return support_study(data,shortfall)
+def study(data, *, reserve=False, shortfall=False, supports=False, diameters=False, outer_um=0, tolerance=False, tolerance_um=0, bores=(0,8,11,12,14), bending=False, torsion=False, placement=False, capacity=False, acceleration=False, timed=False, speed=False, rotor=False, envelopes=False, rms=False, cycle=False, release=False, pickup=False, grasp=False, contacts=False, pads=False, pressure=False, preload_range=False, tracking=False, grid=False, jaw_limit=False, screw=False, approach=False, ready=False, select=False, uncertainty=False, dynamics=False, components=False, shaft=False):
+    if supports or shortfall or reserve:
+        return support_study(data,shortfall,reserve)
     if tolerance or diameters:
         return bore_limits(data,20 if diameters else 0)
     if torsion or bending:
@@ -405,6 +409,7 @@ if __name__=="__main__":
     import argparse
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--reserve",action="store_true",help="Size supports with an explicit displacement allowance")
     mode.add_argument("--shortfall",action="store_true",help="Allow a five percent shortfall in right support stiffness")
     mode.add_argument("--supports",action="store_true",help="Replay passing diameter cases with compliant supports")
     mode.add_argument("--diameters",action="store_true",help="Combine ±20 µm outside diameter and ±100 µm bore tolerances")

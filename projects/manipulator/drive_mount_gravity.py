@@ -1443,11 +1443,15 @@ def _shaft_mass_properties(shaft):
     if "static_bending" in shaft:
         spec = shaft["static_bending"]
         fields = {"center_load_n","young_modulus_pa","max_stress_pa","max_deflection_m"}
-        if (not isinstance(spec,dict) or not fields<=spec.keys() or spec.keys()-fields-{"supports","size_support_stiffness"}
+        if (not isinstance(spec,dict) or not fields<=spec.keys() or spec.keys()-fields-{"supports","size_support_stiffness","deflection_reserve_m"}
                 or type(spec.get("size_support_stiffness",False)) is not bool
                 or any(type(spec[k]) not in (int,float) or not math.isfinite(spec[k]) for k in fields)
                 or spec["young_modulus_pa"]<=0 or min(spec["max_stress_pa"],spec["max_deflection_m"])<0):
             raise ValueError("Specify a finite center load, positive Young modulus and nonnegative stress and deflection limits")
+        reserve = spec.get("deflection_reserve_m",0)
+        if type(reserve) not in (float,int) or not math.isfinite(reserve) or not 0<=reserve<=spec["max_deflection_m"]:
+            raise ValueError("Deflection reserve must be finite and between zero and the displacement limit")
+        deflection_budget = Fraction(spec["max_deflection_m"])-Fraction(reserve)
         second = Fraction(math.pi)*(outer**4-inner**4)/64
         span,force = Fraction(shaft["length_m"]),Fraction(spec["center_load_n"])
         moment = force*span/4
@@ -1478,21 +1482,24 @@ def _shaft_mass_properties(shaft):
         vm_squared = normal**2+3*stress**2 if combined else normal**2
         limit = Fraction(spec["max_stress_pa"])
         stress_ok = vm_squared<=limit**2
-        displacement_margin = Fraction(spec["max_deflection_m"])-abs(deflection)
+        displacement_margin = deflection_budget-abs(deflection)
         equivalent = _speed_bound(vm_squared,lower=True)
         result["static_bending"] = dict(inputs=spec,area_moment_m4=float(second),center_bending_moment_nm=float(moment),
                 peak_bending_stress_pa=float(normal),stress_criterion="von_mises" if combined else "bending",
                 governing_stress_pa=equivalent,stress_margin_pa=float(limit)-equivalent,stress_passes=stress_ok,
                 signed_center_deflection_m=float(deflection),deflection_margin_m=float(displacement_margin),
                 deflection_passes=displacement_margin>=0,passes=stress_ok and displacement_margin>=0)
-        peak = _span_displacement(*settlements,beam_only,span,Fraction(spec["max_deflection_m"]))
+        peak = _span_displacement(*settlements,beam_only,span,deflection_budget)
         row = result["static_bending"]
+        if "deflection_reserve_m" in spec:
+            row["deflection_budget"] = dict(specified_limit_m=spec["max_deflection_m"],reserve_m=reserve,
+                                            effective_limit_m=float(deflection_budget))
         row.update(peak_span_displacement=peak,midpoint_deflection_margin_m=row["deflection_margin_m"],
                    midpoint_deflection_passes=row["deflection_passes"],deflection_passes=peak["passes"],
-                   deflection_margin_m=spec["max_deflection_m"]-peak["absolute_upper_bound_m"],
+                   deflection_margin_m=float(deflection_budget-Fraction(peak["absolute_upper_bound_m"])),
                    passes=stress_ok and peak["passes"])
         if spec.get("size_support_stiffness",False):
-            row["support_stiffness_sizing"] = _size_shaft_supports(force,beam_only,span,Fraction(spec["max_deflection_m"]),
+            row["support_stiffness_sizing"] = _size_shaft_supports(force,beam_only,span,deflection_budget,
                                                                  settlements,bool(supports))
         if supports:
             row = result["static_bending"]
@@ -1507,7 +1514,7 @@ def _shaft_mass_properties(shaft):
                 if spec.get("size_support_stiffness",False):
                     sides = ("left","right")
                     retention = [minimum[k]/Fraction(bearings[f"{k}_stiffness_n_m"]) for k in sides]
-                    designs = _size_shaft_supports(force,beam_only,span,Fraction(spec["max_deflection_m"]),
+                    designs = _size_shaft_supports(force,beam_only,span,deflection_budget,
                                                    settlements,True,retention)
                     adjustable = {"equal":sides,"adjust_left_fixed_right":("left",),"adjust_right_fixed_left":("right",)}
                     for name,design in designs.items():
@@ -1518,9 +1525,9 @@ def _shaft_mass_properties(shaft):
                             for i,side in enumerate(sides)}
                     row["nominal_support_stiffness_sizing"] = designs
                 worst = _span_displacement(force/(2*minimum["left"]),force/(2*minimum["right"]),
-                                           beam_only,span,Fraction(spec["max_deflection_m"]))
+                                           beam_only,span,deflection_budget)
                 row["support_stiffness_tolerance"] = dict(minimum_stiffness_n_m={k:float(v) for k,v in minimum.items()},
-                        peak_span_displacement=worst,deflection_margin_m=spec["max_deflection_m"]-worst["absolute_upper_bound_m"],
+                        peak_span_displacement=worst,deflection_margin_m=float(deflection_budget-Fraction(worst["absolute_upper_bound_m"])),
                         passes=worst["passes"])
                 row["passes"] = row["passes"] and worst["passes"]
     dimensions = {}

@@ -130,7 +130,33 @@ def alignment_study(offsets):
     return dict(field_side_um=4500,center_um=[-1000,1985],nominal_deg=45,cases=cases)
 
 
-def study(data, recover=False, field=False, roll=False, alignment=False):
+def persistent_direction(rows):
+    """One angle may lie on every visit. Confirm only across distinct angles."""
+    from scripts.check_probe_order import protected_by_votes
+
+    targets = [r for r in rows if sum(r["minimum_outliers"])>2]
+    def solve(wide):
+        # Three positive visits at one direction already exceed the two-dropout budget.
+        options = [(n,m) for n in range(4) for m in range(4-n) if wide or not m]
+        key = "paired" if wide else "minimum_outliers"
+        possible = [r for r in targets if sum(v>0 for v in r[key])>=3]
+        plans = []
+        for plan in product(options,repeat=4):
+            readings = sum(4*n+8*m for n,m in plan)
+            visits = sum(n+m for n,m in plan)
+            retained = sum(protected_by_votes(
+                [n*r["minimum_outliers"][i]+m*r["paired"][i] for i,(n,m) in enumerate(plan)],2)
+                for r in possible)
+            plans.append((readings,visits,plan,retained))
+        cost,visits,plan,_ = min(p for p in plans if p[3]==len(possible))
+        return dict(protected=[r["name"] for r in possible],
+                    unreachable=[r["name"] for r in targets if r not in possible],
+                    readings=cost,visits=visits,counts=[list(pair) for pair in plan],
+                    best_cheaper=max((p[3] for p in plans if p[0]<cost),default=None))
+    return dict(angles_deg=[0,90,180,270],targets=len(targets),four_site=solve(False),mixed=solve(True))
+
+
+def study(data, recover=False, field=False, roll=False, alignment=False,persistent=False):
     path = data/"workcell-web-400-mirror.json"
     prior = json.loads(path.read_bytes())
     base = json.loads((data/"workcell-web-400-quarter-turns.json").read_text())
@@ -139,12 +165,15 @@ def study(data, recover=False, field=False, roll=False, alignment=False):
         r["name"]!=b["name"] or r["minimum_outliers"]!=b["minimum_outliers"]
         for r,b in zip(rows,base["rows"],strict=True)):
         raise ValueError("Four-visit control mismatch")
-    if recover or field or roll or alignment:
+    if recover or field or roll or alignment or persistent:
         if any(prior[k]!=base[k] for k in ("step_um","offsets_um")) or any(
                 len(r["paired"])!=4 or any(not s<=p<=s+4 for s,p in
                 zip(r["minimum_outliers"],r["paired"],strict=True)) for r in rows):
             raise ValueError("Inconsistent paired control")
-        if alignment:
+        if persistent:
+            result = persistent_direction(rows)
+            result["quarter_turns_sha256"] = hashlib.sha256((data/"workcell-web-400-quarter-turns.json").read_bytes()).hexdigest()
+        elif alignment:
             result = alignment_study(prior["offsets_um"])
         elif roll or field:
             result = (roll_study if roll else field_study)(rows,prior["offsets_um"])
@@ -169,6 +198,7 @@ def study(data, recover=False, field=False, roll=False, alignment=False):
 if __name__=="__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--persistent",action="store_true",help="Require confirmation across distinct directions")
     mode.add_argument("--alignment",action="store_true",help="Bound joint roll and field centering error")
     mode.add_argument("--roll",action="store_true",help="Check the mirrored pattern in a rotated square sensor window")
     mode.add_argument("--field",action="store_true",help="Constrain paired visits by a fixed sensor field")

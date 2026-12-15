@@ -866,3 +866,26 @@ def test_corrupt_visit_and_two_positive_exposures():
     assert result == json.loads((data/"workcell-web-400-corrupt.json").read_text())
     last = result["cases"][-1]
     assert (len(last["targets"]),last["visits"],last["best_shorter"]) == (13,11,12)
+
+
+def test_confirmation_with_persistent_direction_fault():
+    import json
+    from itertools import permutations
+    from scripts.check_three_visits import study
+
+    data = REFERENCE.parent
+    report = study(data,persistent=True)
+    assert report == json.loads((data/"workcell-web-400-persistent-direction.json").read_text())
+    rows = json.loads((data/"workcell-web-400-mirror.json").read_text())["rows"]
+    for key,expected in (("four_site",1),("mixed",6)):
+        plan = report[key]
+        assert len(plan["protected"])==expected
+        assert plan["best_cheaper"]==expected-1
+        for row in rows:
+            if sum(row["minimum_outliers"])<=2:
+                continue
+            hits = [n*row["minimum_outliers"][a]+m*row["paired"][a]
+                    for a,(n,m) in enumerate(plan["counts"])]
+            # Enumerate the faulty direction and the only allowed positive direction.
+            guaranteed = all(sum(hits)-hits[a]-hits[b]>2 for a,b in permutations(range(4),2))
+            assert guaranteed == (row["name"] in plan["protected"])

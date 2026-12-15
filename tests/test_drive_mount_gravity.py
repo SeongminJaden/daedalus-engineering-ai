@@ -2689,3 +2689,39 @@ def test_nominal_support_sizing_replays_both_shortfalls_at_float_boundaries():
             updated=dict(supports,**{f"{side}_stiffness_n_m":value for side in sides})
             assert run(supports=updated)["support_stiffness_tolerance"]["passes"] is passed
     assert row["support_stiffness_sizing"]["equal"]["minimum_stiffness_n_m"]<row["nominal_support_stiffness_sizing"]["equal"]["minimum_nominal_stiffness_n_m"]
+
+
+def test_shaft_deflection_reserve_matches_exact_dyadic_tighter_budget_across_corners():
+    from projects.manipulator.drive_mount_gravity import _shaft_mass_properties
+    shaft=dict(outer_diameter_m=.02,inner_diameter_m=.01,length_m=.3,density_kg_m3=7850,
+               outer_diameter_limits_m=[.019,.021],inner_diameter_limits_m=[.008,.012])
+    b=dict(center_load_n=-100.,young_modulus_pa=200e9,max_stress_pa=20e6,max_deflection_m=2**-12,
+           size_support_stiffness=True,supports=dict(left_stiffness_n_m=1e6,right_stiffness_n_m=.5e6,
+           left_stiffness_shortfall_fraction=.125,right_stiffness_shortfall_fraction=.25))
+    def cases(**opts):
+        return _shaft_mass_properties(dict(shaft,static_bending=dict(b,**opts)))["diameter_tolerance"]["corners"]
+    tight=cases(max_deflection_m=2**-13)
+    for key,v in cases(deflection_reserve_m=2**-13).items():
+        row=v["static_bending"]
+        assert row["deflection_budget"]["effective_limit_m"]==2**-13
+        for field in ("midpoint_deflection_margin_m","peak_span_displacement","deflection_margin_m","support_stiffness_tolerance",
+                      "nominal_support_stiffness_sizing","support_stiffness_sizing","passes"):
+            assert row[field]==tight[key]["static_bending"][field]
+    equal=cases(center_load_n=0,deflection_reserve_m=2**-12)
+    assert all(c["static_bending"]["deflection_passes"] for c in equal.values())
+    for bad in (-1.,True,2**-11,math.inf):
+        with pytest.raises(ValueError): cases(deflection_reserve_m=bad)
+
+
+def test_transfer_reserve_can_require_shaft_redesign():
+    import json
+    from pathlib import Path
+    from scripts.check_transfer_holding import support_study
+
+    data = Path(__file__).resolve().parents[1]/"docs/physical_ai"
+    result = support_study(data,reserve=True)
+    assert result == json.loads((data/"offset-grip-transfer-reserve.json").read_text())
+    assert [r["combined_pass"] for r in result["rows"]] == [True,False,False,False]
+    designs = [r["bending"]["nominal_support_stiffness_sizing"] for r in result["rows"]]
+    assert designs[2]["equal"]["status"]=="feasible"
+    assert all(d["status"]=="infeasible_with_rigid_adjustable_support" for d in designs[3].values())

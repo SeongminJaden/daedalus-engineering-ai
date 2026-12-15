@@ -4883,6 +4883,38 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### When one direction remains unreliable
+
+We allowed one unknown approach to report arbitrary heights throughout
+a scan, across every repeat and site pattern. We required positive
+readings from two distinct angles. This excludes a false alarm on the
+source under the [archived spot and registration assumptions](#two-opposed-visits-with-mirrored-sites).
+The export targets were the same 13 bushings identified by four
+original visits with two individual dropouts.
+
+For each part we summed guaranteed outliers by direction, removed
+the two largest sums and checked whether the remainder exceeded two.
+One direction can fail silently and one remaining direction alone
+cannot trigger confirmation. A direction with three positive visits
+already withstands both dropouts. We therefore enumerated up to
+three exposures per angle, minimizing readings first and visits second.
+
+| Available patterns | Maximum guaranteed IDs | Readings per part | Visits | Best coverage with fewer readings |
+| --- | ---: | ---: | ---: | ---: |
+| Four sites | 1 | 28 | 7 | 0 |
+| Four and eight sites | 6 | 76 | 11 | 5 |
+
+The mixed plan uses two original and one mirrored exposure at 0°,
+one of each at 90°, and three mirrored exposures each at 180° and 270°.
+Seven targets have reliable evidence at fewer than three angles even
+with mirrored sites. Repeating the same patterns cannot recover them.
+New viewing directions or site placements merit testing. This is an
+offline fault model. Sensor reach and field limits remain unverified.
+
+Run `python -m scripts.check_three_visits --persistent` for
+[part IDs, input hashes and counts](workcell-web-400-persistent-direction.json).
+Each count pair lists original and mirrored exposures in that order.
+
 ### Rejecting a single corrupt exposure
 
 A probe can return plausible but wrong heights without flagging a
