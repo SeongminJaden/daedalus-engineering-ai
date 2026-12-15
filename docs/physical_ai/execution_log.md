@@ -14417,3 +14417,16 @@ isolates a loss of both outliers at one full-scene pose when a
 height error the six-stop decision can tolerate. WEB guide checked.
 Sign-in still blocks replies and a refresh of the last observed
 13 pending reports and 43 credits. No upload, report or credit use.
+
+### Worst mounting error and six-stop height budget
+
+2026-12-16 KST. The shop selection now reports all limiting bracket
+positions. A +1.75 mm error puts the right edge at X = 96.75 mm
+and leaves 0.249 mm above the service requirement in the static model.
+
+The [job 400 offline error budget](pai-2-compression.md#residual-height-error-across-six-stops)
+requires 20 exposures at 1 µm independent residual error. At 2 µm
+the current six stops cannot confirm bushing-2-1. Next, test whether
+one of the two unused stops restores coverage. WEB guide checked.
+Sign-in still blocks a refresh of the last observed 13 pending
+reports and 43 credits. No upload, report or credit use.

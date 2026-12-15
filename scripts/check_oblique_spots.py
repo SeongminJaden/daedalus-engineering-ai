@@ -77,7 +77,7 @@ def pose_matrix(axis,deg):
     return Rotation.from_rotvec(np.deg2rad(deg)*np.array([np.cos(a),0,np.sin(a)])).as_matrix()
 
 
-def registration_counts(mesh,pattern,stops,standoff,step,source,part,poses,square=None,*,yaw_error=0):
+def registration_counts(mesh,pattern,stops,standoff,step,source,part,poses,square=None,*,yaw_error=0,return_departures=False):
     tray,j = map(int,(part or "bushing-1-8").split("-")[1:])
     x = (60+270*tray+(j%3-1)*70)*1000
     z = (-620-(j//3-1)*70)*1000
@@ -109,7 +109,10 @@ def registration_counts(mesh,pattern,stops,standoff,step,source,part,poses,squar
             absolute = abs(h+standoff)
             if source and (absolute[visible]>175).any():
                 raise ValueError("Source height outside gate")
-            values.append(((absolute>225)&visible).sum(axis=1))
+            if return_departures:
+                values.append(np.where(visible,absolute,0.))
+            else:
+                values.append(((absolute>225)&visible).sum(axis=1))
         counts[angle,offset] = values
     return counts
 

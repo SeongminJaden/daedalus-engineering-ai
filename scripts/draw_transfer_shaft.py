@@ -503,6 +503,27 @@ def _bracket_gaps(left_edge,right_edge,window_left,window_right,keepouts):
     return gaps
 
 
+def _shop_gap_verification(x,tolerance,window,overhangs,keepouts,required):
+    """A passing bracket stays on one side of every keep-out throughout its travel."""
+    from fractions import Fraction
+
+    left,right = (Fraction(str(v)) for v in window)
+    a,b = (Fraction(str(v)) for v in (overhangs or (0,0)))
+    t = Fraction(str(tolerance))
+    reserve = Fraction(str(required or 0))
+    observations = []
+    for error in sorted({-t,t}):
+        pivot = x+error
+        gaps = _bracket_gaps(pivot-a,pivot+b,left,right,keepouts)
+        observations.append((error,pivot,gaps))
+    least = min(min(gaps.values()) for _,_,gaps in observations)
+    witnesses = [dict(boundary=key,location_error_mm=float(error),actual_pivot_x_mm=float(pivot),
+                      bracket_extent_mm=[float(pivot-a),float(pivot+b)])
+                 for error,pivot,gaps in observations for key,gap in gaps.items() if gap==least]
+    return dict(minimum_gap_mm=float(least),required_service_clearance_mm=float(reserve),
+                remaining_margin_mm=float(least-reserve),witnesses=witnesses)
+
+
 def _maximum_service_gap(interval,window_left,window_right,left_over,right_over,tolerance,
                          keepouts,origin,step,midpoint):
     from fractions import Fraction
@@ -920,7 +941,12 @@ def check_collision_fit(path, housing_bore_mm, pin_diameter_mm, radial_clearance
                                                recommended_index=grid.get("recommended_index"))
                                     candidates.append(row)
                                     if grid["count"]:
-                                        selected = row
+                                        selected = dict(row)
+                                        chosen_x = Fraction(grid["recommended_x_exact_mm"])
+                                if selected is not None:
+                                    selected["service_gap_verification"] = _shop_gap_verification(chosen_x,
+                                        selected["tolerance_mm"],mating_pivot_window_mm,pivot_bracket_overhangs_mm,
+                                        pivot_keepouts_mm,pivot_service_clearance_mm)
                                 placed["shop_tolerance_selection"] = dict(selected=selected,candidates=candidates)
                             if size_pivot_location_tolerance:
                                 def trial(tolerance):

@@ -730,3 +730,16 @@ def test_pivot_shop_tolerance_selection_replays_each_distinct_option():
     for invalid in ([],[-1],[True],[float("nan")]):
         with pytest.raises(ValueError):
             placement(pivot_shop_tolerances_mm=invalid)
+
+
+def test_shop_clearance_witnesses_identify_both_directions_and_zero():
+    from fractions import Fraction
+
+    def verify(t):
+        return drawing._shop_gap_verification(Fraction(10),t,(0,20),(2,3),[(15,17),(4,6)],.25)
+    result = verify(1)
+    assert result["minimum_gap_mm"]==1 and result["remaining_margin_mm"]==.75
+    assert result["witnesses"]==[
+        dict(boundary="keepout_1",location_error_mm=-1,actual_pivot_x_mm=9,bracket_extent_mm=[7,12]),
+        dict(boundary="keepout_0",location_error_mm=1,actual_pivot_x_mm=11,bracket_extent_mm=[9,14])]
+    assert len(verify(0)["witnesses"])==2

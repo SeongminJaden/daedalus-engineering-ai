@@ -2246,3 +2246,38 @@ def test_height_reference_changes_counts_with_identical_scene_rays():
         actual = score(values-error,report["site_ids"],[[180,2]],[[35,-30]],225)
         assert actual["min_hits"]==n
         assert actual==report["results"]["decoded.glb"][2][key]
+
+
+def test_height_budget_matches_fourth_reading_in_every_direction_triple():
+    import hashlib
+    import json
+    from itertools import combinations
+    from scripts.check_height_budget import rank_floor
+
+    # Rank each exposure before minimizing. The strongest site can change.
+    assert rank_floor(np.array([[10,2],[1,9]])).tolist()==[9,1]
+    data = REFERENCE.parent
+    report = json.loads((data/"workcell-web-400-height-budget.json").read_text())
+    for key,digest in report["inputs"].items():
+        assert hashlib.sha256((data/f"workcell-web-400-{key}.json").read_bytes()).hexdigest()==digest
+    for filename,parts in report["results"].items():
+        assert len(parts)==11
+        for row in parts.values():
+            directions = {}
+            for (angle,_),n,ranks in zip(report["stops"],report["counts"],row["rank_floors_um"],strict=True):
+                directions.setdefault(angle,[]).extend(ranks*n)
+            fourth = min(sorted(a+b+c,reverse=True)[3] for a,b,c in combinations(directions.values(),3))
+            if filename=="decoded.glb":
+                assert fourth>225 and fourth-225==row["exclusive_error_um"]
+                assert row["baseline"]==4
+            else:
+                assert row["peak_um"]<=175 and row["baseline"]==0
+                assert row["exclusive_error_um"] is None
+    from scripts.check_height_budget import recovery
+    assert report["recovery"]==recovery(report)
+    plan = report["recovery"]["one_um"]
+    assert plan["counts"]==[4,2,2,4,4,4] and plan["best_with_fewer_visits"]==10
+    assert report["recovery"]["missing_at_two_um"]==["bushing-2-1"]
+    parts = report["results"]["decoded.glb"]
+    assert min(parts,key=lambda k:parts[k]["exclusive_error_um"])=="bushing-2-6"
+    assert .782<parts["bushing-2-6"]["exclusive_error_um"]<.783

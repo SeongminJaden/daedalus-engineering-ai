@@ -4883,6 +4883,35 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Residual height error across six stops
+
+The 18-exposure schedule retains all eleven targets for independent
+additive errors strictly below 0.782054 µm (rounded boundary).
+Bushing-2-6 limits the schedule. At the 90°/+1000 µm stop the
+worst sampled leading departure is 225.782054 µm against a strict
+225 µm gate. The largest sampled source departure is below 0.001 µm.
+
+At each stop, sort absolute departures within each exposure before
+minimizing each rank over seven yaw errors, 33 orientations and 25
+registration offsets. For error bound E, count ranks above 225 + E
+in micrometres. Multiply by visit counts, combine visits by direction,
+discard the two largest direction totals and require four readings
+to withstand three dropouts. Independent errors allow adverse signs
+at each spot. This models uncertainty in reconstructed height with
+the physical standoff fixed at 930 µm. A shared bias may be less
+damaging. These bounds apply only to the sampled poses.
+
+At 1 µm, enumerating all 15,625 allocations with zero to four visits
+per stop gives a minimum of **20 exposures**. Increase the
+292.5°/−250 µm stop from two to four visits and leave the other
+five unchanged. At 85 ms per exposure the modeled increment is
+170 ms with no extra travel. At 2 µm even four visits per stop
+leave bushing-2-1 unconfirmed. Further repeats cannot help because
+one surviving spot repeated four times already meets the threshold.
+
+Run `python -m scripts.check_height_budget` for the [rank minima,
+limits and reallocation](workcell-web-400-height-budget.json).
+
 ### Height reference at the 180-degree view
 
 At bushing-2-5, isolate the 180° view with −750 µm offset. For
