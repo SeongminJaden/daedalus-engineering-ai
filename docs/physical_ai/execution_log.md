@@ -12478,3 +12478,35 @@ WEB jobs 413 and 400 [registration replay](pai-2-compression.md#lateral-registra
 identified a shifted inspection center for a future export comparison.
 The guide and report list were checked. All 13 reports remained New
 without replies. No new submission or upload. Balance 43 credits.
+
+### Payload limits between waypoints
+
+2026-12-15. We [intersected the static mass intervals](../../core/assembly/README.md#size-workpiece-mass-over-the-full-sampled-path)
+for the 370 mm transfer via primary with each placement tolerance.
+The continuous holding proxy sets the following upper bounds. Each
+lower bound is zero. The reference workpiece weighs 20.61 kg.
+
+| Tool X | XYZ half width | Three waypoints | 161 sites | Sampled reserve |
+| ---: | ---: | ---: | ---: | ---: |
+| −104.0 mm | 0.2 mm | 21.04493 kg | 20.61481 kg | +4.81 g |
+| −104.0 mm | 0.4 mm | 20.82129 kg | 20.59986 kg | −10.14 g |
+| −104.5 mm | 0.4 mm | 20.82129 kg | 20.63272 kg | +22.72 g |
+
+Tool roll governs the three waypoints at the tilted endpoint. The
+elbow governs the denser path 61.25% from primary to tilted. The two
+0.4 mm cases have identical waypoint limits but opposite outcomes
+at the requested mass along the path. The shifted center leaves little
+reserve. Evaluate acceleration and thermal loads before selecting a drive.
+The static model assumes fixed hardware, nominal clamp installation and
+linear interpolation in joint space.
+
+Run `python -m scripts.check_transfer_holding --capacity` for
+[peak and continuous bounds](offset-grip-transfer-capacity.json).
+Independent corner enumeration and a replay of the limiting pose
+checked the interval calculation on a separate regression fixture.
+
+WEB jobs 413 and 400 [missing returns](pai-2-compression.md#independent-registration-and-missing-depth-returns)
+showed that one lost ray can hide the discrepancy on the original
+three-by-three grid. Retain the denser control for a revised export.
+The guide and report queue were checked. All 13 reports remained New
+without replies. No new job or report. Balance 43 credits.

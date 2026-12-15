@@ -4883,6 +4883,35 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Independent registration and missing depth returns
+
+At the 90° stop with +2 mm pivot error, each cell received an independent
+XZ shift on a 5 µm grid within ±50 µm per axis. The 441 shifts per cell
+give 194,481 pairs. We held the 2 × 2 mm footprint fixed and varied the
+number of rays. Every ray hit the intended bushing before simulated loss.
+
+A pair counts if the source passes and the export fails for every
+combination of ±25 µm depth errors and up to the specified number of
+missing rays. The gate uses all remaining returns. The source must pass
+even with no loss. For the export, more rays must exceed the gate after
+the most favorable depth correction than can be removed. This separates
+the two shift counts, whose product gives the protected pair count.
+
+| Grid at (+5, +15) µm | No loss | One loss | Two losses |
+| --- | ---: | ---: | ---: |
+| 3 × 3 | 194,481 | 0 | 0 |
+| 5 × 5 | 194,481 | 51,597 | 0 |
+| 9 × 9 | 194,481 | 128,772 | 51,597 |
+
+The original center retained 99,225 pairs at 9 × 9 with one loss.
+Even the denser scan can rely on a single ray for some shifts. A
+zero count means that an adverse missing return can hide the difference
+at every pair. These counts do not estimate dropout probabilities.
+
+Run `python -m scripts.check_hinge_scan --dropout` for the
+[two centers and three grid densities](hinge-web-413-dropout.json).
+The missing returns are simulated on archived exports.
+
 ### Lateral registration at the quarter turn
 
 For the +2 mm pivot at 90°, we translated the nine-ray pattern as a

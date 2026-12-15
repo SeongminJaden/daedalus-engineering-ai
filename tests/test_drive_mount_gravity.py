@@ -1637,3 +1637,31 @@ def test_path_payload_center_box_matches_eight_explicit_corners_and_keeps_nomina
     for invalid in (None,[-1,0,0],[0,0],[0,0,float("nan")]):
         with pytest.raises(ValueError):
             run(center,dict(path,payload_com_tolerance_m=invalid))
+
+
+def test_path_payload_interval_intersects_explicit_pose_center_corners_and_replays():
+    from itertools import product
+    rows,masses,names=study_inputs()
+    for row in rows:
+        row.update(ratio=10.,blocked_output_transfer_factor=.5,motor_torque_rating_nm=40.,
+                   output_torque_rating_nm=150.,motor_continuous_torque_nm=20.)
+    all_poses={"a":[0,-.4,0,0,0,0],"mid":[0]*6,"b":[0,.4,0,0,0,0]}
+    center=[.05,.03,.01]; widths=[.002,.001,.003]
+    def run(poses,c,**extra):
+        load=dict(tool_mass_kg=.5,tool_com_m=[.01,0,0],payload_kg=1.,payload_com_m=c,**extra)
+        return drive_mount_gravity(rows,masses,poses,static_loads=load,size_static_payload=True)["static_holding"]
+    path=dict(waypoints=["a","b"],intervals_per_segment=2,size_payload=True)
+    active={k:all_poses[k] for k in ("a","b")}
+    capacity=run(active,center,static_holding_path=dict(path,payload_com_tolerance_m=widths))["static_holding_path"]["payload_capacity"]
+    corners=[run(all_poses,list(c))["payload_capacity"] for c in product(*[(x-t,x+t) for x,t in zip(center,widths)])]
+    for mode in ("peak","continuous_proxy"):
+        entry=capacity[mode]
+        assert entry["maximum_payload_kg"]==pytest.approx(min(c[mode]["maximum_payload_kg"] for c in corners))
+        witness=entry["upper_witnesses"][0]
+        assert witness["joint"]==names[1] and witness["fraction"]==.5
+        replay=run({"w":witness["joint_angles_rad"]},witness["payload_com_m"])["payload_capacity"][mode]
+        assert entry["maximum_payload_kg"]==pytest.approx(replay["maximum_payload_kg"])
+    rows[0].pop("motor_continuous_torque_nm")
+    proxy=run(active,center,static_holding_path=path)["static_holding_path"]["payload_capacity"]["continuous_proxy"]
+    assert proxy["status"]=="unassessed" and proxy["missing_ratings"][0]["joint"]==names[0]
+    with pytest.raises(ValueError): run(active,center,static_holding_path=dict(path,size_payload=1))

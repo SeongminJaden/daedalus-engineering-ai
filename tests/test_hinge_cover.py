@@ -156,3 +156,18 @@ def test_registration_center_requires_all_441_translations_and_excludes_edges():
     assert rows[2]["nearest_center_for_50um_square_um"] is None
     exported[(shifts==[55,65]).all(axis=1),0] = 0.
     assert registration_counts(source,exported,shifts)[1]["nearest_center_for_50um_square_um"] is None
+
+
+def test_independent_translations_and_missing_rays_match_exhaustive_subsets():
+    from itertools import combinations
+    from scripts.check_hinge_scan import independent_counts
+
+    source = np.array([[.1,.2,.3],[-.49,.2,.1]])
+    export = np.array([[.6,.1,.2],[-.6,.7,.2],[.6,.7,.8]])
+    result = independent_counts(source,export)
+    for loss,count in enumerate(result["protected_pairs_by_missing_rays"]):
+        subsets = list(combinations(range(3),3-loss))
+        expected = sum(all(np.abs(s[list(k)]).max()+.025<=.5 for k in subsets)
+                       and all(np.abs(e[list(k)]).max()-.025>.5 for k in subsets)
+                       for s in source for e in export)
+        assert count==expected

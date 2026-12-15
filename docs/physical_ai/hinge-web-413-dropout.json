@@ -1,0 +1,106 @@
+{
+  "sha256": {
+    "workcell.glb": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+    "right-hinge.glb": "2bd2790e7d389ab2ba3d3b3f2e1d3b3cb45288fd0aae8618f97b60cb43b73c05",
+    "right-hinge.low.glb": "101ac328ad75eba15d4b693e9f9f200707626f27beb7e577251d07942b081d10",
+    "decoded.glb": "37e6db59740c0376ad0824230ffd6ae00113530ef4f37d8edb8c2a03b02629cb",
+    "restored.glb": "9645f50c154c6afad3ba080a86067420d0bb3117501912b045802eaf138f909d"
+  },
+  "angle_deg": 90,
+  "offset_mm": 2,
+  "step_um": 5,
+  "half_width_um": 50,
+  "depth_bound_mm": 0.025,
+  "rows": [
+    {
+      "center_um": [
+        0,
+        0
+      ],
+      "side": 3,
+      "pairs": 194481,
+      "source_passes": 441,
+      "minimum_bad_rays": 0,
+      "protected_pairs_by_missing_rays": [
+        176841,
+        0,
+        0
+      ]
+    },
+    {
+      "center_um": [
+        0,
+        0
+      ],
+      "side": 5,
+      "pairs": 194481,
+      "source_passes": 441,
+      "minimum_bad_rays": 0,
+      "protected_pairs_by_missing_rays": [
+        176841,
+        22491,
+        0
+      ]
+    },
+    {
+      "center_um": [
+        0,
+        0
+      ],
+      "side": 9,
+      "pairs": 194481,
+      "source_passes": 441,
+      "minimum_bad_rays": 0,
+      "protected_pairs_by_missing_rays": [
+        176841,
+        99225,
+        22491
+      ]
+    },
+    {
+      "center_um": [
+        5,
+        15
+      ],
+      "side": 3,
+      "pairs": 194481,
+      "source_passes": 441,
+      "minimum_bad_rays": 1,
+      "protected_pairs_by_missing_rays": [
+        194481,
+        0,
+        0
+      ]
+    },
+    {
+      "center_um": [
+        5,
+        15
+      ],
+      "side": 5,
+      "pairs": 194481,
+      "source_passes": 441,
+      "minimum_bad_rays": 1,
+      "protected_pairs_by_missing_rays": [
+        194481,
+        51597,
+        0
+      ]
+    },
+    {
+      "center_um": [
+        5,
+        15
+      ],
+      "side": 9,
+      "pairs": 194481,
+      "source_passes": 441,
+      "minimum_bad_rays": 1,
+      "protected_pairs_by_missing_rays": [
+        194481,
+        128772,
+        51597
+      ]
+    }
+  ]
+}

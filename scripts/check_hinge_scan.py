@@ -88,7 +88,29 @@ def registration_counts(source, exported, shifts):
     return rows
 
 
-def study(root, recovery=False, alignment=False, noise=False, registration=False):
+def probe(scene, centers, grid):
+    x,z = (centers[:,None,:]+grid).transpose(2,0,1)
+    parts = []
+    for mesh in scene.dump():
+        lo,hi = mesh.bounds
+        if hi[0]>=x.min() and lo[0]<=x.max() and hi[2]>=z.min() and lo[2]<=z.max():
+            parts.append((mesh.metadata["name"],mesh))
+    height,owners = first_hits(parts,1,1,x,z)
+    return height,owners
+
+
+def independent_counts(source, exported, bound=.025):
+    """Pair independent shifts. Each row contains signed depth errors in mm."""
+    source_ok = (np.abs(source).max(axis=1)+bound<=.5)
+    bad = (np.abs(exported)-bound>.5).sum(axis=1)
+    return dict(pairs=len(source)*len(exported),source_passes=int(source_ok.sum()),
+                minimum_bad_rays=int(bad.min()),
+                protected_pairs_by_missing_rays=[int(source_ok.sum())*int((bad>loss).sum())
+                                                 for loss in (0,1,2)])
+
+
+def study(root, recovery=False, alignment=False, noise=False, registration=False, dropout=False):
+    registration = registration or dropout
     noise = noise or registration
     prior = json.loads(Path("docs/physical_ai/hinge-web-413-workcell.json").read_text())
     def checked(folder, name):
@@ -130,13 +152,20 @@ def study(root, recovery=False, alignment=False, noise=False, registration=False
             if registration:
                 shifts = np.array([(x,z) for x in range(-200,201,5) for z in range(-200,201,5)])
                 centers = centers[-1]+shifts*1e-6
-            x,z = (centers[:,None,:]+grid).transpose(2,0,1)
-            parts = []
-            for mesh in scene.dump():
-                lo,hi = mesh.bounds
-                if hi[0]>=x.min() and lo[0]<=x.max() and hi[2]>=z.min() and lo[2]<=z.max():
-                    parts.append((mesh.metadata["name"],mesh))
-            height,owners = first_hits(parts,1,1,x,z)
+            if dropout:
+                scans = []
+                for center in ([0,0],[5,15]):
+                    mask = np.abs(shifts-center).max(axis=1)<=50
+                    for side in (3,5,9):
+                        axis = np.linspace(-.001,.001,side)
+                        offsets = np.array([(a,b) for a in axis for b in axis])
+                        height,owners = probe(scene,centers[mask],offsets)
+                        if not np.isfinite(height).all() or not (owners=="bushing-1-4").all():
+                            raise ValueError("Expected every ray on the inspected bushing")
+                        scans.append((center,side,(height-.787)*1000))
+                samples.append(scans)
+                continue
+            height,owners = probe(scene,centers,grid)
             if noise:
                 if not np.isfinite(height).all() or not (owners=="bushing-1-4").all():
                     raise ValueError("Expected nine bushing hits at every stop")
@@ -160,6 +189,11 @@ def study(root, recovery=False, alignment=False, noise=False, registration=False
             row["first_loss_deg"] = float(np.flatnonzero(~hit)[0]/4) if not hit.all() else None
             row["missed_rays"] = int((~np.isfinite(height)).sum())
             samples.append(dict(cell=cell,hinge=hinge,**row))
+    if dropout:
+        rows = [dict(center_um=center,side=side,**independent_counts(source,exported))
+                for (center,side,source),(_,_,exported) in zip(*samples)]
+        return dict(sha256=prior["sha256"],angle_deg=90,offset_mm=2,step_um=5,half_width_um=50,
+                    depth_bound_mm=.025,rows=rows)
     if registration:
         return dict(sha256=prior["sha256"],angle_deg=90,offset_mm=2,step_um=5,
                     rows=registration_counts(*samples,shifts))
@@ -177,6 +211,7 @@ if __name__=="__main__":
     import argparse
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--dropout",action="store_true",help="Compare independent shifts and missing depth returns")
     mode.add_argument("--registration",action="store_true",help="Shift the nine-ray footprint at 90 degrees")
     mode.add_argument("--noise",action="store_true",help="Bound depth errors at +2 mm pivot displacement")
     mode.add_argument("--alignment",action="store_true",help="Scan axial pivot errors in 0.1 mm steps")

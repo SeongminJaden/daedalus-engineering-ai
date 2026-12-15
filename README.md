@@ -421,6 +421,8 @@ for alignment, straight length before bending and installation displacement.
 and compare joint reactions across mounting tolerances.
 [Compare tool and world force directions](docs/physical_ai/execution_log.md#force-direction-at-a-moving-clamp)
 at the same tool-fixed application point.
+[Size payload over the sampled transfer](docs/physical_ai/execution_log.md#payload-limits-between-waypoints)
+and identify the joint that sets each mass bound.
 [Check workpiece placement along a path](docs/physical_ai/execution_log.md#workpiece-placement-during-the-transfer)
 and identify the governing center of mass for each drive.
 [Check total holding torque along a transfer](docs/physical_ai/execution_log.md#transfer-route-and-drive-limits)
@@ -852,6 +854,7 @@ Each row describes a task check on a synthetic source asset and its downloaded G
 | [AprilTag · 398](docs/physical_ai/fiducial-web-398.json) | All four readable reference views retained ID 17. Corner RMS displacement ranged from 1.50 to 2.29 pixels. Two additional views were readable only after optimization. |
 | [Mirrored gripper jaws · 409](docs/physical_ai/mirrored-jaws-web-409.json) | An instanced right jaw reflected across X retained its handed tip after optimization. The 44 mm stem and 30 mm tip gaps survived in a two-mesh return. Removing the reflection locally opened the tip to 37 mm. [Matched controls](docs/physical_ai/mirrored-jaws-001.json). The returned tips retained the same [120 mm² of opposed, inward-facing area](docs/physical_ai/mirrored-jaws-web-409-pads.json). A 32 mm gauge reached the 30 mm shoulder on both triangle meshes; using [one convex hull per jaw](docs/physical_ai/mirrored-jaws-web-409-entry.json) predicted contact 4.286 mm earlier. A [two-box-per-jaw MuJoCo fixture](docs/physical_ai/mirrored-jaws-web-409.xml) restored the 30 mm contact transition. A 29 mm gauge [cleared at ±0.4 mm lateral offset and contacted at ±0.6 mm](docs/physical_ai/execution_log.md#web-job-409--lateral-positioning-tolerance-during-jaw-entry) on both meshes. |
 | [Hinged fixture cover · 411](docs/physical_ai/pai-2-compression.md#web-job-411--hinge-replay) | The optimizer folded the cover into its named hinge. A 90° rotation about that node reproduced the reference tip within 0.000002 mm. The cover lost its independent node name. |
+| [Missing depth returns · 413 × 400](docs/physical_ai/pai-2-compression.md#independent-registration-and-missing-depth-returns) | At the shifted center a 9 × 9 grid retained the discrepancy in 128,772 of 194,481 shift pairs after any one lost return. A 3 × 3 grid retained none under that requirement. |
 | [Lateral registration · 413 × 400](docs/physical_ai/pai-2-compression.md#lateral-registration-at-the-quarter-turn) | Moving the probe center by (+5, +15) µm preserved the discrepancy at all 441 sampled shifts within ±50 µm per axis under ±25 µm depth error. |
 | [Depth uncertainty · 413 × 400](docs/physical_ai/pai-2-compression.md#depth-uncertainty-at-the-displaced-pivot) | At +2 mm, 67 of 82 discrepant stops still disagree for every depth perturbation up to 25 µm per ray. |
 | [Pivot alignment · 413 × 400](docs/physical_ai/pai-2-compression.md#first-failed-inspection-after-pivot-displacement) | The two cells disagreed at seven of 101 pivot offsets. At +2 mm the source passed every stop and the exported cell failed 82 of 361. |

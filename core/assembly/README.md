@@ -9060,3 +9060,24 @@ affine in the three center coordinates. The extremum over the entire
 placement box is therefore attained at a corner, chosen from the torque
 gradient and the sign of the total nominal demand. Different joints may
 govern at different corners. Only the specified path samples are assessed.
+
+#### Size workpiece mass over the full sampled path
+
+Set `"size_payload":true` inside `static_holding_path`. The reported
+`payload_capacity.peak` and `payload_capacity.continuous_proxy` intervals
+intersect all joint rating constraints at all sampled sites. The optional
+`payload_com_tolerance_m` applies over the entire mass interval. For each
+joint and pose, fixed hardware and external loads contribute a signed torque
+bias. Workpiece gravity contributes a torque proportional to mass. The two
+extreme signed slopes over the center box suffice for nonnegative mass.
+Opposing bias and gravity can impose a positive minimum admissible mass.
+
+For the nine-site example above, removing the spring tether while retaining
+the fixture, bolts, cable, and ±(2, 1, 1) mm center tolerance gives **0 to
+20.644338 kg** at peak and **0 to 11.780615 kg** under the continuous
+holding proxy. Both upper bounds are set by tool roll at the tilted endpoint
+with center **(8, 62, 1) mm**. With the example spring installed both
+intervals are empty. Inspect the lower and upper witnesses, constant
+overloads and missing ratings to diagnose the result. The workpiece mass
+entered for the fixed-load screen remains unchanged. No command-line mass
+sizing flag is needed for this path-specific option.

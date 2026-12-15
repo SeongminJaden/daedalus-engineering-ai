@@ -5,7 +5,7 @@ from pathlib import Path
 from projects.manipulator.drive_mount_gravity import drive_mount_gravity, read_bom
 
 
-def study(data, *, placement=False):
+def study(data, *, placement=False, capacity=False):
     def read(key):
         return json.loads((data/f"offset-grip-{key}.json").read_text())
 
@@ -27,13 +27,22 @@ def study(data, *, placement=False):
     ]:
         lead = dict(name="lead",point_m=[.11,y,0],anchor_world_m=anchor,
                     rest_length_m=rest,stiffness_n_m=.5,max_extension_m=.15,max_tension_n=.08)
-        if placement:
+        if placement or capacity:
             if rest!=.37:
                 continue
-            for x,half in [(-.104,.0002),(-.104,.0004),(-.1045,.0004)]:
+            cases = [(-.104,.0002),(-.104,.0004),(-.1045,.0004)]
+            for x,half in cases:
                 spec = dict(waypoints=route,intervals_per_segment=80,payload_com_tolerance_m=[half]*3)
                 trial = dict(load,payload_com_m=[x,*load["payload_com_m"][1:]],
                              spring_tethers=[lead],static_holding_path=spec)
+                if capacity:
+                    for intervals in (1,80):
+                        trial["static_holding_path"] = dict(spec,intervals_per_segment=intervals,size_payload=True)
+                        result = drive_mount_gravity(bom,masses,poses,static_loads=trial)["static_holding"]
+                        path = result["static_holding_path"]
+                        rows.append(dict(center_m=trial["payload_com_m"],inputs=path["inputs"],
+                                         samples=path["samples_evaluated"],capacity=path["payload_capacity"]))
+                    continue
                 path = drive_mount_gravity(bom,masses,poses,static_loads=trial)["static_holding"]["static_holding_path"]
                 rows.append(dict(lead=lead,inputs=spec,samples=path["samples_evaluated"],**path["placement_tolerance"]))
             continue
@@ -48,5 +57,7 @@ def study(data, *, placement=False):
 if __name__=="__main__":
     import argparse
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--placement",action="store_true",help="Screen payload placement on the 370 mm route")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--capacity",action="store_true",help="Compare waypoint and path payload limits")
+    mode.add_argument("--placement",action="store_true",help="Screen payload placement on the 370 mm route")
     print(json.dumps(study(Path("docs/physical_ai"),**vars(parser.parse_args())),indent=2,allow_nan=False))

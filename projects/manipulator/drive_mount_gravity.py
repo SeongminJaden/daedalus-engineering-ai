@@ -124,7 +124,7 @@ def _range_by_joint(rows,unit):
     return result
 
 
-def _robust_placement(reference,direction,modes,gradients,tolerance,box,*,unit,gradient_scale):
+def _robust_placement(reference,direction,modes,gradients,tolerance,box,*,unit,gradient_scale,per_joint=True):
     robust = {}
     for mode,constraints in modes.items():
         rows = {}
@@ -142,7 +142,7 @@ def _robust_placement(reference,direction,modes,gradients,tolerance,box,*,unit,g
         robust[mode] = rows
     result = dict(half_widths_tool_m=list(tolerance))
     for mode,rows in robust.items():
-        result[mode] = _range_by_joint(rows,unit) if unit=="payload_kg" else _payload_range(rows,unit=unit)
+        result[mode] = _range_by_joint(rows,unit) if unit=="payload_kg" and per_joint else _payload_range(rows,unit=unit)
     if box is not None:
         minimum = [Fraction(v)+Fraction(t) for v,t in zip(box[:3],tolerance)]
         maximum = [Fraction(v)-Fraction(t) for v,t in zip(box[3:],tolerance)]
@@ -1316,7 +1316,7 @@ def _sample_tether_path(arm,cases,tethers,spec):
     return dict(inputs=spec,samples_evaluated=1+(len(path)-1)*n,tethers=peaks,peak_holding_by_joint=holding_peaks,all_limits_pass=all(verdicts) if verdicts else None)
 
 
-def _holding_assessment(arm,rows,cases,load,size_payload,com_axis,direction,box,tolerance,path_tolerance=None):
+def _holding_assessment(arm,rows,cases,load,size_payload,com_axis,direction,box,tolerance,path_tolerance=None,capacity_sink=None):
     density = get_material(arm.material_id).density_kg_m3
     g = gravity_vector()
     names = [j.name for j in arm.actuated_joints()]
@@ -1440,7 +1440,9 @@ def _holding_assessment(arm,rows,cases,load,size_payload,com_axis,direction,box,
                                     if v==min(gearbox,continuous)] if continuous is not None else [])
             if tolerance is not None:
                 gradients[axis,label] = derivatives
-            if size_payload:
+            if capacity_sink is not None:
+                capacity_sink[1][axis,label] = derivatives
+            if size_payload or capacity_sink is not None:
                 capacity_rows["peak"][axis,label] = (bias,slope,limit,criteria)
                 capacity_rows["continuous_proxy"][axis,label] = (bias,slope,
                         min(gearbox,continuous) if continuous is not None else None,continuous_criteria)
@@ -1514,6 +1516,9 @@ def _holding_assessment(arm,rows,cases,load,size_payload,com_axis,direction,box,
         result["cable_clearance"] = _cable_clearance(cables,load["cable_clearance"])
     if block is not None:
         result["fixture_block"] = block
+    if capacity_sink is not None:
+        for mode in capacity_rows:
+            capacity_sink[0][mode].update(capacity_rows[mode])
     studies = []
     if size_payload:
         studies.append(("payload_capacity",capacity_rows,"payload_kg",{}))
@@ -1564,8 +1569,12 @@ def _mount_cases(arm,mounts,checked):
 def _static_holding_path(arm,rows,mounts,checked,load):
     spec = load["static_holding_path"]
     required = {"waypoints","intervals_per_segment"}
-    if not isinstance(spec,dict) or not required<=spec.keys() or spec.keys()-required-{"payload_com_tolerance_m"}:
+    if not isinstance(spec,dict) or not required<=spec.keys() or spec.keys()-required-{"payload_com_tolerance_m","size_payload"}:
         raise ValueError("Static holding path requires named waypoints and intervals per segment")
+    size = spec.get("size_payload",False)
+    if type(size) is not bool:
+        raise ValueError("Path size_payload must be a boolean")
+    modes,gradients,sites = {"peak":{},"continuous_proxy":{}},{},{}
     path,n = spec["waypoints"],spec["intervals_per_segment"]
     if (not isinstance(path,list) or len(path)<2 or any(not isinstance(v,str) or v not in checked for v in path)
             or type(n) is not int or n<1 or n>1000 or (len(path)-1)*n>10000):
@@ -1587,9 +1596,12 @@ def _static_holding_path(arm,rows,mounts,checked,load):
             samples = {}
             for i in range(first,min(n+1,first+32)):
                 t = i/n
-                samples[str(i)] = (a if i==0 else b if i==n else (1-t)*a+t*b).tolist()
+                label = str(index*n+i)
+                samples[label] = (a if i==0 else b if i==n else (1-t)*a+t*b).tolist()
+                if size:
+                    sites[label] = dict(segment_index=index,start=start,end=end,fraction=t,joint_angles_rad=samples[label])
             poses = _mount_cases(arm,mounts,samples)
-            study = _holding_assessment(arm,rows,poses,loads,False,None,None,None,None,tol)
+            study = _holding_assessment(arm,rows,poses,loads,False,None,None,None,None,tol,(modes,gradients) if size else None)
             for label,record in study["poses"].items():
                 for axis,r in record["joints"].items():
                     variants = [(peaks,r)]
@@ -1605,7 +1617,7 @@ def _static_holding_path(arm,rows,mounts,checked,load):
                             elif current is None or headroom<current["headroom_nm"]:
                                 limit = min(r["gearbox_output_rating_nm"],r["blocked_motor_peak_output_nm" if peak else "blocked_motor_continuous_output_nm"])
                                 signed = r["signed_holding_nm"]
-                                target[axis][mode] = dict(segment_index=index,start=start,end=end,fraction=int(label)/n,
+                                target[axis][mode] = dict(segment_index=index,start=start,end=end,fraction=(int(label)-index*n)/n,
                                         joint_angles_rad=samples[label],signed_holding_nm=signed,components_nm=r["components_nm"],
                                         limit_nm=limit,headroom_nm=headroom,utilization=abs(signed)/limit if limit else None,
                                         limiting_criteria=r["limiting_criteria" if peak else "continuous_limiting_criteria"],
@@ -1622,6 +1634,22 @@ def _static_holding_path(arm,rows,mounts,checked,load):
     if tol is not None:
         result["placement_tolerance"] = dict(half_widths_m=spec["payload_com_tolerance_m"],payload_kg=load["payload_kg"],
                                              reference_payload_com_m=load["payload_com_m"],**summary(robust))
+    if size:
+        center = load["payload_com_m"]
+        if tol is None:
+            capacity = {mode:_payload_range(constraints) for mode,constraints in modes.items()}
+        else:
+            limits = _robust_placement(center,None,modes,gradients,spec["payload_com_tolerance_m"],None,
+                                       unit="payload_kg",gradient_scale=1,per_joint=False)
+            capacity = {mode:limits[mode] for mode in modes}
+        for entry in capacity.values():
+            for field in ("lower_witnesses","upper_witnesses","constant_overloads","missing_ratings"):
+                for witness in entry[field]:
+                    witness.update(sites[witness.pop("pose")])
+                    if field!="missing_ratings":
+                        offset = witness.get("offset_tool_m",[0,0,0])
+                        witness["payload_com_m"] = [c+t for c,t in zip(center,offset)]
+        result["payload_capacity"] = capacity
     return result
 
 
