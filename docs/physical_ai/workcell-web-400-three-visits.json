@@ -1,0 +1,184 @@
+{
+  "sha256": {
+    "workcell.glb": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+    "decoded.glb": "37e6db59740c0376ad0824230ffd6ae00113530ef4f37d8edb8c2a03b02629cb"
+  },
+  "mirror_report_sha256": "6cf897880095c1b6abd8c13d5b5786d52a877a6b3e3d08680fbd3c77bb329a96",
+  "cases": [
+    {
+      "eight_site_deg": 0,
+      "omitted_deg": 90,
+      "coverage": [
+        25,
+        20,
+        13
+      ]
+    },
+    {
+      "eight_site_deg": 0,
+      "omitted_deg": 180,
+      "coverage": [
+        21,
+        17,
+        13
+      ]
+    },
+    {
+      "eight_site_deg": 0,
+      "omitted_deg": 270,
+      "coverage": [
+        22,
+        17,
+        12
+      ]
+    },
+    {
+      "eight_site_deg": 90,
+      "omitted_deg": 0,
+      "coverage": [
+        25,
+        14,
+        9
+      ]
+    },
+    {
+      "eight_site_deg": 90,
+      "omitted_deg": 180,
+      "coverage": [
+        23,
+        16,
+        12
+      ]
+    },
+    {
+      "eight_site_deg": 90,
+      "omitted_deg": 270,
+      "coverage": [
+        24,
+        17,
+        12
+      ]
+    },
+    {
+      "eight_site_deg": 180,
+      "omitted_deg": 0,
+      "coverage": [
+        22,
+        13,
+        7
+      ]
+    },
+    {
+      "eight_site_deg": 180,
+      "omitted_deg": 90,
+      "coverage": [
+        23,
+        16,
+        10
+      ]
+    },
+    {
+      "eight_site_deg": 180,
+      "omitted_deg": 270,
+      "coverage": [
+        22,
+        13,
+        10
+      ]
+    },
+    {
+      "eight_site_deg": 270,
+      "omitted_deg": 0,
+      "coverage": [
+        26,
+        18,
+        13
+      ]
+    },
+    {
+      "eight_site_deg": 270,
+      "omitted_deg": 90,
+      "coverage": [
+        28,
+        20,
+        14
+      ]
+    },
+    {
+      "eight_site_deg": 270,
+      "omitted_deg": 180,
+      "coverage": [
+        28,
+        19,
+        13
+      ]
+    }
+  ],
+  "folds": [
+    {
+      "excluded_tray": 0,
+      "eight_site_deg": 270,
+      "omitted_deg": 90,
+      "training": [
+        25,
+        18,
+        13
+      ],
+      "held_out": [
+        3,
+        2,
+        1
+      ]
+    },
+    {
+      "excluded_tray": 1,
+      "eight_site_deg": 0,
+      "omitted_deg": 180,
+      "training": [
+        17,
+        14,
+        11
+      ],
+      "held_out": [
+        4,
+        3,
+        2
+      ]
+    },
+    {
+      "excluded_tray": 2,
+      "eight_site_deg": 270,
+      "omitted_deg": 90,
+      "training": [
+        21,
+        15,
+        12
+      ],
+      "held_out": [
+        7,
+        5,
+        2
+      ]
+    },
+    {
+      "excluded_tray": 3,
+      "eight_site_deg": 270,
+      "omitted_deg": 90,
+      "training": [
+        19,
+        13,
+        9
+      ],
+      "held_out": [
+        9,
+        7,
+        5
+      ]
+    }
+  ],
+  "held_out_total": [
+    23,
+    17,
+    10
+  ]
+}

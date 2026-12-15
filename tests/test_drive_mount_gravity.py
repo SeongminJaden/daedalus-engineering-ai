@@ -2034,3 +2034,27 @@ def test_separated_jaws_reconstruct_wrench_and_expose_unresisted_twist():
     assert run([0,0,0])["passes"] is None and run([.05,0,.02])["passes"] is False
     for change in (dict(contact_spacing_m=0.),dict(contact_midpoint_tool_m=[0,0]),dict(contact_spacing_m=None)):
         with pytest.raises(ValueError): _parallel_jaw_inputs(dict(spec,**change))
+
+
+def test_soft_pad_shared_friction_budget_radius_replay_and_saturation():
+    import numpy as np
+    from projects.manipulator.drive_mount_gravity import _parallel_jaw_demand,_parallel_jaw_inputs
+    spec = dict(jaw_normal_tool=[1,0,0],friction_coefficient=.5,preload_per_jaw_n=20,
+                contact_spacing_m=.1,contact_midpoint_tool_m=[0,0,0],soft_finger_pad_radius_m=.02)
+    def run(center,**change):
+        return _parallel_jaw_demand(np.array([0.,10.,0.]),np.eye(3),_parallel_jaw_inputs(dict(spec,**change)),center)
+    r = run([0,0,.02])
+    assert r["friction_passes"] and not r["moment_passes"] and not r["pad"]["passes"]
+    pad = r["pad"]
+    assert pad["remaining_plus_n"]==pad["remaining_minus_n"]==5
+    assert pad["torsion_capacity_nm"]==pytest.approx(2*.02*10/3)
+    assert abs(r["unresisted_torsion_nm"])==pytest.approx(.2)
+    size = pad["required_pad_radius_m"]
+    assert size==pytest.approx(.03)
+    assert run([0,0,.02],soft_finger_pad_radius_m=size)["pad"]["passes"]
+    assert not run([0,0,.02],soft_finger_pad_radius_m=math.nextafter(size,0.))["pad"]["passes"]
+    assert run([0,0,.02],preload_per_jaw_n=10)["pad"]["required_pad_radius_m"] is None
+    assert run([0,0,0],preload_per_jaw_n=10)["pad"]["required_pad_radius_m"]==0.
+    assert run([0,0,0],preload_per_jaw_n=9)["pad"]["status"]=="tangential_or_normal_overload"
+    for change in (dict(soft_finger_pad_radius_m=0),dict(soft_finger_pad_radius_m=math.inf),dict(preload_per_jaw_n=None)):
+        with pytest.raises(ValueError): _parallel_jaw_inputs(dict(spec,**change))

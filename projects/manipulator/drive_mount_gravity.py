@@ -1332,7 +1332,7 @@ def _payload_point_acceleration(fk,names,point,qd,qdd):
 
 def _parallel_jaw_inputs(spec):
     fields = {"jaw_normal_tool","friction_coefficient"}
-    if not isinstance(spec,dict) or not fields<=spec.keys() or spec.keys()-fields-{"preload_per_jaw_n","contact_spacing_m","contact_midpoint_tool_m"}:
+    if not isinstance(spec,dict) or not fields<=spec.keys() or spec.keys()-fields-{"preload_per_jaw_n","contact_spacing_m","contact_midpoint_tool_m","soft_finger_pad_radius_m"}:
         raise ValueError("Specify a jaw normal, friction coefficient and optional mean preload per jaw")
     normal,mu = spec["jaw_normal_tool"],spec["friction_coefficient"]
     if (not isinstance(normal,(tuple,list)) or len(normal)!=3
@@ -1351,11 +1351,15 @@ def _parallel_jaw_inputs(spec):
                 or not isinstance(midpoint,(list,tuple)) or len(midpoint)!=3
                 or any(type(x) not in (int,float) or not math.isfinite(x) for x in midpoint)):
             raise ValueError("Supply positive contact spacing and three finite tool-frame midpoint coordinates")
-    return unit/np.linalg.norm(unit),mu,preload,spacing,midpoint
+    radius = spec.get("soft_finger_pad_radius_m")
+    if "soft_finger_pad_radius_m" in spec and (type(radius) not in (float,int) or not math.isfinite(radius)
+            or radius<=0 or spacing is None or preload is None):
+        raise ValueError("Soft-finger pads require a positive radius, contact geometry and a specified preload")
+    return unit/np.linalg.norm(unit),mu,preload,spacing,midpoint,radius
 
 
 def _parallel_jaw_demand(force_world,rotation,jaw,payload_com=None):
-    normal,mu,preload,spacing,midpoint = jaw
+    normal,mu,preload,spacing,midpoint,radius = jaw
     force = rotation.T@force_world
     axial = float(normal@force)
     tangential = math.hypot(*np.cross(normal,force))
@@ -1382,6 +1386,25 @@ def _parallel_jaw_demand(force_world,rotation,jaw,payload_com=None):
     if spacing is not None:
         row["friction_passes"] = row.get("passes")
         row["passes"] = row["friction_passes"] if row["moment_passes"] else False
+    if radius is not None:
+        reserves = [Fraction(mu)*Fraction(row[k])-Fraction(math.hypot(*t))
+                    for k,t in (("normal_force_plus_n",plus),("normal_force_minus_n",minus))]
+        twist_demand = Fraction(abs(twist))
+        feasible_force = min(reserves)>=0
+        coefficient = Fraction(2,3)*sum(reserves)
+        capacity = coefficient*Fraction(radius) if feasible_force else None
+        lower = None
+        if feasible_force and (coefficient>0 or not twist_demand):
+            exact = twist_demand/coefficient if twist_demand else Fraction(0)
+            lower = float(exact)
+            if Fraction(lower)<exact:
+                lower = math.nextafter(lower,math.inf)
+        row["pad"] = dict(status="tangential_or_normal_overload" if not feasible_force else
+                          "insufficient_torsion" if capacity<twist_demand else "passes",
+                          remaining_plus_n=float(reserves[0]),remaining_minus_n=float(reserves[1]),
+                          torsion_capacity_nm=None if capacity is None else float(capacity),
+                          torsion_margin_nm=None if capacity is None else float(capacity-twist_demand),
+                          required_pad_radius_m=lower,passes=bool(capacity is not None and capacity>=twist_demand))
     return row
 
 
@@ -1785,6 +1808,8 @@ def _static_holding_path(arm,rows,mounts,checked,load):
     jaw = None
     grasp_worst = None
     torsion_worst = None
+    pad_worst = least_pad_margin = None
+    largest_radius = -1.
     all_moments_pass = True
     grasp_sites = 0
     if "parallel_jaw_grasp" in spec:
@@ -1891,6 +1916,15 @@ def _static_holding_path(arm,rows,mounts,checked,load):
                         all_moments_pass &= point["moment_passes"]
                         if torsion_worst is None or abs(point["unresisted_torsion_nm"])>abs(torsion_worst["unresisted_torsion_nm"]):
                             torsion_worst = witness
+                    if "pad" in point:
+                        pad = point["pad"]
+                        radius = pad["required_pad_radius_m"]
+                        demand = math.inf if radius is None else radius
+                        if demand>largest_radius:
+                            largest_radius,pad_worst = demand,witness
+                        margin = pad["torsion_margin_nm"]
+                        if margin is not None and (least_pad_margin is None or margin<least_pad_margin["pad"]["torsion_margin_nm"]):
+                            least_pad_margin = witness
                 for axis,r in record["joints"].items():
                     if axis in inertias:
                         drive = drive_rows[axis]
@@ -1999,6 +2033,10 @@ def _static_holding_path(arm,rows,mounts,checked,load):
             friction = grasp_worst["friction_passes"] if grasp_sites else None
             result["parallel_jaw_grasp"].update(worst_torsion=torsion_worst,friction_passes=friction,
                     moment_passes=all_moments_pass if grasp_sites else None,passes=friction if all_moments_pass else False)
+        if jaw[5] is not None:
+            result["parallel_jaw_grasp"]["soft_finger_pad"] = dict(radius_m=jaw[5],worst_radius_demand=pad_worst,
+                    required_pad_radius_m=pad_worst["pad"]["required_pad_radius_m"] if grasp_sites else None,
+                    least_torsion_margin=least_pad_margin,passes=pad_worst["pad"]["passes"] if grasp_sites else None)
     result["samples_evaluated"] += len(events)
     for waypoint,(kind,pre) in events.items():
         result[f"payload_{kind}"] = dict(waypoint_index=waypoint,waypoint=path[waypoint],

@@ -12862,3 +12862,34 @@ increased intact coverage with two visits but lost coverage under
 dropout. Recheck both layouts on a revised export. The guide and
 queue were reviewed. All 13 reports remained New without replies.
 No upload or new report. Balance 43 credits.
+
+### Finite pads for the offset grasp
+
+2026-12-15. We [sized circular pads](../../core/assembly/README.md#size-a-circular-pad-for-combined-sliding-and-twisting-loads)
+on the 16 s cycle with 20.61 kg, 80 mm contact spacing, tool Y
+closing direction and a +5 mm tool X midpoint offset. The point
+contacts leave 0.74856 N·m of torsion unsupported at 10 s.
+We assumed uniform pressure and 300 N mean preload per jaw.
+
+| Friction coefficient | Effective radius | Minimum required radius | Result |
+| ---: | ---: | ---: | --- |
+| 0.3 | 20 mm | No feasible radius | Force overload |
+| 0.4 | 10 mm | 12.679 mm | Torsion deficit |
+| 0.4 | 15 mm | 12.679 mm | Pass |
+| 0.4 | 20 mm | 12.679 mm | Pass |
+| 0.6 | 10 mm | 5.384 mm | Pass |
+
+At 0.4, the 15 mm pads retained 0.13705 N·m of modeled torsion
+margin at the limiting sample. At 0.3 a jaw exhausted its friction
+budget under shear alone. Enlarging the pad cannot restore that
+budget at the same preload. Verify the footprint and friction at
+the specified load before choosing hardware. The model excludes
+body rotational inertia, contact transients and pad deformation.
+
+Run `python -m scripts.check_transfer_holding --pads` for the
+[radius sweep and limiting states](offset-grip-transfer-pads.json).
+
+WEB job 400 [three-visit comparison](pai-2-compression.md#three-visits-at-a-fixed-reading-budget)
+favored keeping the four-visit control after excluding each tray.
+The guide and report queue were checked. All 13 issues remained New
+without replies. No new upload or report. Balance 43 credits.

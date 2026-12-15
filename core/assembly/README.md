@@ -9384,3 +9384,39 @@ ideal point contacts cannot transmit. The overall grasp therefore fails.
 The axial moment check allows only floating-point roundoff proportional to
 the force and lever length. Payload rotational inertia and any frictional
 torsion capacity from finite contact patches require separate models.
+
+#### Size a circular pad for combined sliding and twisting loads
+
+A finite circular contact patch can carry torque about its normal. Set
+`soft_finger_pad_radius_m` to the effective contact radius on **each**
+jaw. The calculation uses the specified contact midpoint, spacing and
+mean preload. It assumes Coulomb friction and uniform normal pressure
+over two fully engaged disks.
+
+```sh
+jq '.static_holding_path.parallel_jaw_grasp.soft_finger_pad_radius_m=0.002' \
+    /tmp/daedalus-contact-eccentric.json > /tmp/daedalus-finite-pad.json
+d=docs/physical_ai
+.venv/bin/python -m projects.manipulator.drive_mount_gravity \
+  "$d/offset-grip-flex-bom.csv" "$d/offset-grip-flex-masses.json" \
+  "$d/offset-grip-mount-poses.json" --static-loads /tmp/daedalus-finite-pad.json \
+  | jq '.static_holding.static_holding_path.parallel_jaw_grasp |
+      {point_contact_passes:.passes,pads:.soft_finger_pad}'
+```
+
+Integrating circumferential friction over a uniform-pressure disk gives
+a pure twisting capacity of `2 μ N R / 3`. Each pad first allocates a
+uniform tangential traction for its required shear force. The remaining
+friction budget supports a circumferential traction, which adds a pure
+couple without changing the net force. This conservative allocation gives
+the pair a torsion capacity of `(2 R / 3) Σ (μ Nᵢ − |Tᵢ|)` when each pad
+has a nonnegative residual. A larger radius cannot repair a normal or
+tangential force overload at fixed preload.
+
+The 20.61 kg eccentric transfer requires a common effective contact
+radius of **0.992032 mm** rounded up to six decimal places. The governing
+sample occurs at 4.0 s. With a 2 mm radius the smallest modeled torsion
+margin is **0.086772 N·m**. The ideal point-contact model still reports
+an unsupported torsion. Actual contact area, pressure distribution and
+friction under the intended preload need measurement. This screen omits
+pad deformation, detachment, transient grip forces and body rotational inertia.

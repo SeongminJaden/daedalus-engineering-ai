@@ -358,3 +358,18 @@ def test_mirrored_sites_share_registration_and_rotate_as_one(monkeypatch):
     assert result["minimum_outliers"]==[0]*4 and result["opposite_totals"]==[8,8]
     np.testing.assert_allclose(patterns[0][:4]*[1,-1],patterns[0][4:])
     np.testing.assert_allclose(patterns[1],patterns[0][:,::-1]*[-1,1])
+
+
+def test_three_visit_plan_replaces_one_visit_without_double_counting():
+    import pytest
+    from scripts.check_three_visits import choose, scores
+
+    parts = [dict(minimum_outliers=[1,0,0,0],paired=[2,0,0,0])]
+    assert scores(parts,0,1)==[1,1,0]
+    assert choose(parts)==(0,1)
+    with pytest.raises(ValueError):
+        scores(parts,0,0)
+    import json
+    rows = json.loads(REFERENCE.with_name("workcell-web-400-three-visits.json").read_text())
+    assert len(rows["cases"])==12
+    assert rows["held_out_total"]==[23,17,10]

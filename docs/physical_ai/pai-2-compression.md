@@ -4883,6 +4883,35 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Three visits at a fixed reading budget
+
+We compared all twelve ways to omit one direction and double the
+number of sites at a different direction. The remaining two visits
+use four sites each. The eight-site visit uses the archived paired
+minimum so that the original and reflected readings share the same
+registration. All schedules use 16 readings per bushing.
+
+| Selection | No loss | One loss | Two losses |
+| --- | ---: | ---: | ---: |
+| Four fixed visits | 23 | 19 | 13 |
+| Three visits selected on all 36 bushings | 28 | 20 | 14 |
+| Three visits selected on the other three trays | 23 | 17 | 10 |
+
+We maximized coverage under two losses, then one, then zero. Ties
+use ascending angle order for the paired and omitted visits. On the
+full set, pairing 270° and omitting 90° gave the highest counts.
+With tray 1 excluded, pairing 0° and omitting 180° won on the other
+27 parts but covered only two of nine excluded parts under two
+losses. The fixed control covered four there. Retain the four-visit
+control when comparing future exports. Visit counts alone do not
+establish acquisition time.
+
+Run `python -m scripts.check_three_visits` for the [twelve layouts
+and excluded trays](workcell-web-400-three-visits.json). We replayed
+the archived 5 µm integration counts at 2.5 µm and independently
+summed the selected visits. All twelve coverage vectors agreed.
+The excluded trays share the same workcell and export.
+
 ### Two opposed visits with mirrored sites
 
 We kept 16 readings per bushing and compared four visits with two.

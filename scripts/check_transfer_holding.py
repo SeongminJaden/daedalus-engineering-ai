@@ -5,7 +5,8 @@ from pathlib import Path
 from projects.manipulator.drive_mount_gravity import drive_mount_gravity, read_bom
 
 
-def study(data, *, placement=False, capacity=False, acceleration=False, timed=False, speed=False, rotor=False, envelopes=False, rms=False, cycle=False, release=False, pickup=False, grasp=False, contacts=False):
+def study(data, *, placement=False, capacity=False, acceleration=False, timed=False, speed=False, rotor=False, envelopes=False, rms=False, cycle=False, release=False, pickup=False, grasp=False, contacts=False, pads=False):
+    contacts = contacts or pads
     grasp = grasp or contacts
     pickup = pickup or grasp
     release = release or pickup
@@ -63,6 +64,18 @@ def study(data, *, placement=False, capacity=False, acceleration=False, timed=Fa
                                  static_holding_path=spec)
                     if grasp:
                         if pre!=1:
+                            continue
+                        if pads:
+                            center = trial["payload_com_m"]
+                            midpoint = [center[0]+.005,*center[1:]]
+                            for mu,radius_mm in ((.3,20),(.4,10),(.4,15),(.4,20),(.6,10)):
+                                spec["parallel_jaw_grasp"] = dict(jaw_normal_tool=[0,1,0],friction_coefficient=mu,
+                                    preload_per_jaw_n=300.,contact_spacing_m=.08,contact_midpoint_tool_m=midpoint,
+                                    soft_finger_pad_radius_m=radius_mm/1000)
+                                report = drive_mount_gravity(bom,masses,poses,static_loads=trial)["static_holding"]
+                                grasp_result = report["static_holding_path"]["parallel_jaw_grasp"]
+                                rows.append(dict(center_m=center,inputs=grasp_result["inputs"],
+                                                 point_passes=grasp_result["passes"],**grasp_result["soft_finger_pad"]))
                             continue
                         if contacts:
                             for spacing,dx,dy in [(.08,0,0),(.08,0,.015),(.08,0,-.015),(.14,0,-.015),(.08,.005,0)]:
@@ -182,6 +195,7 @@ if __name__=="__main__":
     import argparse
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--pads",action="store_true",help="Compare finite circular finger pads on the eccentric grip")
     mode.add_argument("--contacts",action="store_true",help="Compare jaw spacing and contact offsets")
     mode.add_argument("--grasp",action="store_true",help="Screen jaw preload for the timed pickup and release")
     mode.add_argument("--pickup",action="store_true",help="Compare pickup timing on a closed pick-and-place cycle")
