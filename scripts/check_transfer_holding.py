@@ -5,7 +5,8 @@ from pathlib import Path
 from projects.manipulator.drive_mount_gravity import drive_mount_gravity, read_bom
 
 
-def study(data, *, placement=False, capacity=False, acceleration=False, timed=False, speed=False, rotor=False, envelopes=False, rms=False, cycle=False, release=False, pickup=False, grasp=False, contacts=False, pads=False, pressure=False):
+def study(data, *, placement=False, capacity=False, acceleration=False, timed=False, speed=False, rotor=False, envelopes=False, rms=False, cycle=False, release=False, pickup=False, grasp=False, contacts=False, pads=False, pressure=False, preload_range=False):
+    pressure = pressure or preload_range
     pads = pads or pressure
     contacts = contacts or pads
     grasp = grasp or contacts
@@ -72,6 +73,8 @@ def study(data, *, placement=False, capacity=False, acceleration=False, timed=Fa
                             cases = [(mu,r,300.) for mu,r in ((.3,20),(.4,10),(.4,15),(.4,20),(.6,10))]
                             if pressure:
                                 cases = [(.4,16,p) for p in (250,275,300,325,350)]+[(.4,15,300)]
+                            if preload_range:
+                                cases = [(.4,r,300.) for r in (14,15,15.5,16,17,20)]
                             for mu,radius_mm,preload in cases:
                                 spec["parallel_jaw_grasp"] = dict(jaw_normal_tool=[0,1,0],friction_coefficient=mu,
                                     preload_per_jaw_n=preload,contact_spacing_m=.08,contact_midpoint_tool_m=midpoint,
@@ -80,6 +83,12 @@ def study(data, *, placement=False, capacity=False, acceleration=False, timed=Fa
                                     spec["parallel_jaw_grasp"]["max_mean_pad_pressure_pa"] = 500000.
                                 report = drive_mount_gravity(bom,masses,poses,static_loads=trial)["static_holding"]
                                 grasp_result = report["static_holding_path"]["parallel_jaw_grasp"]
+                                if preload_range:
+                                    pad = grasp_result["soft_finger_pad"]
+                                    interval = pad["constant_preload_interval"]
+                                    assert pad["passes"] == interval["specified_preload_passes"]
+                                    rows.append(dict(center_m=center,inputs=grasp_result["inputs"],**interval))
+                                    continue
                                 rows.append(dict(center_m=center,inputs=grasp_result["inputs"],
                                                  point_passes=grasp_result["passes"],**grasp_result["soft_finger_pad"]))
                             continue
@@ -201,6 +210,7 @@ if __name__=="__main__":
     import argparse
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--preload",dest="preload_range",action="store_true",help="Find constant jaw preload bounds by pad radius")
     mode.add_argument("--pressure",action="store_true",help="Compare pad pressure against a hypothetical 0.5 MPa ceiling")
     mode.add_argument("--pads",action="store_true",help="Compare finite circular finger pads on the eccentric grip")
     mode.add_argument("--contacts",action="store_true",help="Compare jaw spacing and contact offsets")

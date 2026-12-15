@@ -1,0 +1,190 @@
+{
+  "sha256": {
+    "workcell.glb": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+    "decoded.glb": "37e6db59740c0376ad0824230ffd6ae00113530ef4f37d8edb8c2a03b02629cb"
+  },
+  "control_sha256": "b476ef08e1ecb032f6b83b959c83009bf699a71377df7dcd18372775d2943b7b",
+  "worst_cases": [
+    {
+      "losses": 0,
+      "free": [
+        {
+          "quarter_turns": 95,
+          "angles_deg": [
+            0,
+            180,
+            270,
+            90
+          ],
+          "visits": 92,
+          "stop_histogram": [
+            11,
+            8,
+            3,
+            14
+          ],
+          "optimal_ratio": [
+            "0",
+            "2/37"
+          ]
+        },
+        {
+          "quarter_turns": 58,
+          "angles_deg": [
+            0,
+            270,
+            180,
+            90
+          ],
+          "visits": 94,
+          "stop_histogram": [
+            11,
+            6,
+            5,
+            14
+          ],
+          "optimal_ratio": [
+            "2/37",
+            null
+          ]
+        }
+      ],
+      "home": [
+        {
+          "quarter_turns": 128,
+          "angles_deg": [
+            0,
+            180,
+            270,
+            90
+          ],
+          "visits": 92,
+          "stop_histogram": [
+            11,
+            8,
+            3,
+            14
+          ],
+          "optimal_ratio": [
+            "0",
+            "1/20"
+          ]
+        },
+        {
+          "quarter_turns": 88,
+          "angles_deg": [
+            0,
+            270,
+            180,
+            90
+          ],
+          "visits": 94,
+          "stop_histogram": [
+            11,
+            6,
+            5,
+            14
+          ],
+          "optimal_ratio": [
+            "1/20",
+            null
+          ]
+        }
+      ]
+    },
+    {
+      "losses": 1,
+      "free": [
+        {
+          "quarter_turns": 76,
+          "angles_deg": [
+            0,
+            270,
+            180,
+            90
+          ],
+          "visits": 112,
+          "stop_histogram": [
+            6,
+            4,
+            6,
+            20
+          ],
+          "optimal_ratio": [
+            "0",
+            null
+          ]
+        }
+      ],
+      "home": [
+        {
+          "quarter_turns": 112,
+          "angles_deg": [
+            0,
+            270,
+            180,
+            90
+          ],
+          "visits": 112,
+          "stop_histogram": [
+            6,
+            4,
+            6,
+            20
+          ],
+          "optimal_ratio": [
+            "0",
+            null
+          ]
+        }
+      ]
+    },
+    {
+      "losses": 2,
+      "free": [
+        {
+          "quarter_turns": 87,
+          "angles_deg": [
+            0,
+            90,
+            180,
+            270
+          ],
+          "visits": 123,
+          "stop_histogram": [
+            4,
+            3,
+            3,
+            26
+          ],
+          "optimal_ratio": [
+            "0",
+            null
+          ]
+        }
+      ],
+      "home": [
+        {
+          "quarter_turns": 122,
+          "angles_deg": [
+            0,
+            90,
+            180,
+            270
+          ],
+          "visits": 123,
+          "stop_histogram": [
+            4,
+            3,
+            3,
+            26
+          ],
+          "optimal_ratio": [
+            "0",
+            null
+          ]
+        }
+      ]
+    }
+  ]
+}

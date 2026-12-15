@@ -2082,3 +2082,25 @@ def test_soft_pad_pressure_per_side_governs_radius_and_preserves_impossible_gras
     assert run([0,60,0])["required_pad_radius_m"] is None
     for value in (0,True,-1,math.nan):
         with pytest.raises(ValueError): _parallel_jaw_inputs(dict(spec,max_mean_pad_pressure_pa=value))
+
+
+def test_constant_pad_preload_bounds_replay_torsion_pressure_and_empty_interval():
+    import numpy as np
+    from projects.manipulator.drive_mount_gravity import _parallel_jaw_demand,_parallel_jaw_inputs
+    spec = dict(jaw_normal_tool=[1,0,0],friction_coefficient=.5,preload_per_jaw_n=10,
+                contact_spacing_m=.1,contact_midpoint_tool_m=[0,0,0],soft_finger_pad_radius_m=.02,
+                max_mean_pad_pressure_pa=1e5)
+    def run(**change):
+        return _parallel_jaw_demand(np.array([0.,10.,0.]),np.eye(3),
+                                    _parallel_jaw_inputs(dict(spec,**change)),[0,0,.02])["pad"]
+    b = run()["preload_bounds"]
+    # Each contact transmits 5 N in shear. The 0.2 Nm twist needs 15 N more total friction reserve.
+    assert b["lower_n"]==pytest.approx(25.) and b["lower_criteria"]==["coupled_torsion"]
+    assert b["upper_n"]==pytest.approx(1e5*math.pi*.02**2)
+    assert set(b["upper_criteria"])=={"pressure_plus","pressure_minus"}
+    for boundary in ("lower_n","upper_n"):
+        assert run(preload_per_jaw_n=b[boundary])["passes"]
+    assert not run(preload_per_jaw_n=math.nextafter(b["lower_n"],0.))["passes"]
+    assert not run(preload_per_jaw_n=math.nextafter(b["upper_n"],math.inf))["passes"]
+    empty = run(max_mean_pad_pressure_pa=1e4)["preload_bounds"]
+    assert empty["lower_n"]>empty["upper_n"]

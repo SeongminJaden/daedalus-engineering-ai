@@ -1,4 +1,6 @@
 """Order four workcell visits to shorten positive inspections under missing returns."""
+import argparse
+from fractions import Fraction
 import hashlib
 from itertools import permutations
 import json
@@ -23,16 +25,35 @@ def best_order(parts, losses):
     return min(permutations(range(4)),key=lambda order:sum(visit_counts(parts,order,losses)))
 
 
-def evaluate(parts, order, losses):
+def evaluate(parts, order, losses, home=False):
     counts = visit_counts(parts,order,losses)
-    # Between consecutive inspections only. Entry and exit poses are unspecified.
+    # Returning to zero after a longer prefix cannot shorten the closed route.
     arcs = [min(abs(a-b),4-abs(a-b)) for a,b in zip(order,order[1:])]
     travel = sum(sum(arcs[:n-1]) for n in counts)
+    if home:
+        travel += sum(min(order[0],4-order[0])+min(order[n-1],4-order[n-1]) for n in counts)
     return dict(quarter_turns=travel,angles_deg=[90*i for i in order],visits=sum(counts),
                 stop_histogram=[counts.count(k) for k in range(1,5)])
 
 
-def study(data):
+def frontier(parts, losses, home):
+    points = {}
+    for order in permutations(range(4)):
+        result = evaluate(parts,order,losses,home)
+        points.setdefault((result["visits"],result["quarter_turns"]),result)
+    rows = []
+    for v,t in sorted(points):
+        if any(a<=v and b<=t and (a,b)!=(v,t) for a,b in points):
+            continue
+        # v + r*t <= a + r*b for every competing order at cost ratio r.
+        low = max([Fraction(0)]+[Fraction(v-a,b-t) for a,b in points if b>t])
+        high = min((Fraction(a-v,t-b) for a,b in points if b<t),default=None)
+        interval = [str(low),str(high) if high is not None else None]
+        rows.append(dict(**points[v,t],optimal_ratio=interval if high is None or low<=high else None))
+    return rows
+
+
+def study(data, tradeoff=False):
     path = data/"workcell-web-400-quarter-turns.json"
     raw = path.read_bytes()
     prior = json.loads(raw)
@@ -41,6 +62,10 @@ def study(data):
         raise ValueError("Expected the complete four-visit control")
     report = []
     for losses in range(3):
+        if tradeoff:
+            report.append(dict(losses=losses,free=frontier(parts,losses,False),
+                               home=frontier(parts,losses,True)))
+            continue
         folds = []
         for tray in range(4):
             held = [r for r in parts if r["name"].startswith(f"bushing-{tray}-")]
@@ -58,4 +83,6 @@ def study(data):
 
 
 if __name__=="__main__":
-    print(json.dumps(study(Path("docs/physical_ai")),indent=2))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--tradeoff",action="store_true",help="Compare visits and angular travel")
+    print(json.dumps(study(Path("docs/physical_ai"),parser.parse_args().tradeoff),indent=2))

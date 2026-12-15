@@ -12925,3 +12925,25 @@ WEB job 400 [early stopping](pai-2-compression.md#stopping-after-the-first-heigh
 retained binary coverage while reducing the worst-case visit count.
 The guide and report queue were checked. All 13 reports remained
 New without replies. No upload or report. Balance 43 credits.
+
+### Constant preload for the offset transfer
+
+The [constant preload calculation](../../core/assembly/README.md#select-a-constant-preload-at-a-fixed-pad-radius)
+intersects sample limits for the 20.61 kg transfer with 5 mm offset,
+80 mm jaw spacing, friction coefficient 0.4 and assumed 0.5 MPa mean
+pressure ceiling. At 15.5 mm radius the required 279.85 N exceeds
+the permitted 276.21 N. At 16 mm, torsion at 10 s sets the lower bound
+and pressure at 4.3 s sets the upper bound. Rounding inward gives
+**277.03 to 300.95 N per jaw**. The original 300 N leaves 0.95 N
+above the setpoint. A separate 289 N replay passed with at least
+11.95 N to either limit. This sampled model assumes full pad contact.
+Measure force tracking error and contact area before hardware use.
+
+Run `python -m scripts.check_transfer_holding --preload` for the
+[six radii and governing samples](offset-grip-transfer-preload.json)
+at the original 300 N setting.
+
+WEB job 400 [inspection order comparison](pai-2-compression.md#inspection-order-and-angular-travel)
+used archived results. The WEB guide and issue queue were checked.
+All 13 reports remained New without replies. No uploads or new reports.
+Balance 43 credits. Keep the two-loss baseline for a future fix check.

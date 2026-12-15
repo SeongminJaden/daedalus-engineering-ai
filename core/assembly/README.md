@@ -9447,3 +9447,30 @@ reported radius covers both jaws and all loaded samples. A tangential
 overload or positive torsion demand with zero friction reserve leaves the
 required radius undefined. Mean pressure assumes full contact and excludes
 local edge pressure and material deformation.
+
+#### Select a constant preload at a fixed pad radius
+
+The pressure-limited report also gives the interval of constant mean
+preloads that meets all sampled friction, torsion and pressure conditions.
+For each sample, each jaw's shear demand bounds preload from below.
+The two disks must also retain enough combined friction capacity for the
+torsional moment. Each jaw's normal pressure bounds preload from above.
+Intersecting these intervals retains the time and criteria governing
+each end. An empty intersection reports the conflicting bounds.
+
+With the 2 mm radius and 20 MPa cap above, friction at 3.5 s requires
+at least **248.082 N** while pressure at 4.0 s permits at most
+**149.756 N**. Changing the radius to **2.5 mm** increases the upper bound
+to **291.127 N**. A **270 N** setpoint falls inside that interval.
+
+```sh
+jq '.static_holding_path.parallel_jaw_grasp +=
+    {soft_finger_pad_radius_m:0.0025,preload_per_jaw_n:270}' \
+    /tmp/daedalus-pad-pressure.json > /tmp/daedalus-pad-setpoint.json
+d=docs/physical_ai
+.venv/bin/python -m projects.manipulator.drive_mount_gravity \
+  "$d/offset-grip-flex-bom.csv" "$d/offset-grip-flex-masses.json" \
+  "$d/offset-grip-mount-poses.json" --static-loads /tmp/daedalus-pad-setpoint.json \
+  | jq '.static_holding.static_holding_path.parallel_jaw_grasp.soft_finger_pad |
+        {passes,constant_preload_interval}'
+```

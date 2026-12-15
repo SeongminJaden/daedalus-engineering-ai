@@ -1391,8 +1391,9 @@ def _parallel_jaw_demand(force_world,rotation,jaw,payload_com=None):
         row["friction_passes"] = row.get("passes")
         row["passes"] = row["friction_passes"] if row["moment_passes"] else False
     if radius is not None:
-        reserves = [Fraction(mu)*Fraction(row[k])-Fraction(math.hypot(*t))
-                    for k,t in (("normal_force_plus_n",plus),("normal_force_minus_n",minus))]
+        offsets = {"plus":Fraction(axial)/2,"minus":-Fraction(axial)/2}
+        shears = {"plus":Fraction(math.hypot(*plus)),"minus":Fraction(math.hypot(*minus))}
+        reserves = [Fraction(mu)*(Fraction(preload)+offsets[k])-shears[k] for k in offsets]
         twist_demand = Fraction(abs(twist))
         feasible_force = min(reserves)>=0
         coefficient = Fraction(2,3)*sum(reserves)
@@ -1414,7 +1415,7 @@ def _parallel_jaw_demand(force_world,rotation,jaw,payload_com=None):
             by_side = {}
             requirements = {"torsion":lower}
             for side in ("plus","minus"):
-                compression = Fraction(max(0.,row[f"normal_force_{side}_n"]))
+                compression = max(0,Fraction(preload)+offsets[side])
                 radius_sq = compression/(Fraction(math.pi)*Fraction(pressure))
                 size = math.sqrt(radius_sq)
                 if Fraction(size)**2<radius_sq:
@@ -1423,6 +1424,19 @@ def _parallel_jaw_demand(force_world,rotation,jaw,payload_com=None):
                 by_side[side] = dict(mean_pressure_pa=float(demand),headroom_pa=float(Fraction(pressure)-demand),
                                      required_radius_m=size,passes=demand<=pressure)
                 requirements[f"pressure_{side}"] = size
+            lower_bounds = {f"friction_{k}":shears[k]/Fraction(mu)-offsets[k] for k in offsets}
+            lower_bounds["coupled_torsion"] = (sum(shears.values())+3*twist_demand/(2*Fraction(radius)))/(2*Fraction(mu))
+            pressure_force = Fraction(pressure)*Fraction(math.pi)*Fraction(radius)**2
+            upper_bounds = {f"pressure_{k}":pressure_force-offsets[k] for k in offsets}
+            lo,hi = max(lower_bounds.values()),min(upper_bounds.values())
+            minimum,maximum = float(lo),float(hi)
+            if Fraction(minimum)<lo:
+                minimum = math.nextafter(minimum,math.inf)
+            if Fraction(maximum)>hi:
+                maximum = math.nextafter(maximum,-math.inf)
+            pad["preload_bounds"] = dict(lower_n=minimum,upper_n=maximum,
+                    lower_criteria=[k for k,v in lower_bounds.items() if v==lo],
+                    upper_criteria=[k for k,v in upper_bounds.items() if v==hi])
             pad["pressure_by_side"] = by_side
             pad["required_torsion_radius_m"] = lower
             if lower is None:
@@ -1840,6 +1854,7 @@ def _static_holding_path(arm,rows,mounts,checked,load):
     torsion_worst = None
     pad_worst = least_pad_margin = None
     pressure_worst = {}
+    preload_lo = preload_hi = None
     largest_radius = -1.
     all_moments_pass = True
     grasp_sites = 0
@@ -1953,6 +1968,14 @@ def _static_holding_path(arm,rows,mounts,checked,load):
                         demand = math.inf if radius is None else radius
                         if demand>largest_radius:
                             largest_radius,pad_worst = demand,witness
+                        if "preload_bounds" in pad:
+                            bounds = pad["preload_bounds"]
+                            site = dict(**timing,segment_index=index,start=start,end=end,fraction=time_fraction,
+                                        joint_angles_rad=samples[label])
+                            if preload_lo is None or bounds["lower_n"]>preload_lo["bound_n"]:
+                                preload_lo = dict(**site,bound_n=bounds["lower_n"],criteria=bounds["lower_criteria"])
+                            if preload_hi is None or bounds["upper_n"]<preload_hi["bound_n"]:
+                                preload_hi = dict(**site,bound_n=bounds["upper_n"],criteria=bounds["upper_criteria"])
                         for side,reading in pad.get("pressure_by_side",{}).items():
                             normal_load = point[f"normal_force_{side}_n"]
                             if side not in pressure_worst or normal_load>pressure_worst[side]["normal_force_n"]:
@@ -2076,6 +2099,14 @@ def _static_holding_path(arm,rows,mounts,checked,load):
             if jaw[6] is not None:
                 result["parallel_jaw_grasp"]["soft_finger_pad"]["pressure"] = dict(maximum_mean_pressure_pa=jaw[6],
                         by_side=pressure_worst,passes=all(v["passes"] for v in pressure_worst.values()) if grasp_sites else None)
+                lower = preload_lo["bound_n"] if grasp_sites else None
+                upper = preload_hi["bound_n"] if grasp_sites else None
+                feasible = lower<=upper if grasp_sites else None
+                result["parallel_jaw_grasp"]["soft_finger_pad"]["constant_preload_interval"] = dict(
+                        status="unassessed" if not grasp_sites else "feasible" if feasible else "infeasible",
+                        feasible=feasible,minimum_preload_per_jaw_n=lower,maximum_preload_per_jaw_n=upper,
+                        lower_witness=preload_lo,upper_witness=preload_hi,
+                        specified_preload_passes=lower<=jaw[2]<=upper if grasp_sites else None)
     result["samples_evaluated"] += len(events)
     for waypoint,(kind,pre) in events.items():
         result[f"payload_{kind}"] = dict(waypoint_index=waypoint,waypoint=path[waypoint],

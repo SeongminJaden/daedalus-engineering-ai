@@ -382,3 +382,18 @@ def test_probe_order_consumes_one_loss_budget_and_counts_only_travel_before_stop
     assert result["stop_histogram"]==[1,1,0,1]
     assert result["visits"]==7 and result["quarter_turns"]==7
     assert evaluate(parts,(0,2,3,1),0)["visits"]==6
+
+
+def test_probe_travel_tradeoff_includes_return_after_early_stop():
+    import json
+    from scripts.check_probe_order import evaluate, study
+
+    parts = [{"minimum_outliers":[0,0,1,0]}]
+    assert evaluate(parts,(2,0,1,3),0,home=True)["quarter_turns"]==4
+    report = study(REFERENCE.parent,tradeoff=True)
+    assert report==json.loads(REFERENCE.with_name("workcell-web-400-probe-tradeoff.json").read_text())
+    zero,one,two = report["worst_cases"]
+    assert [r["optimal_ratio"] for r in zero["free"]]==[["0","2/37"],["2/37",None]]
+    assert [r["optimal_ratio"] for r in zero["home"]]==[["0","1/20"],["1/20",None]]
+    assert [(r["visits"],r["quarter_turns"]) for r in one["free"]]==[(112,76)]
+    assert two["free"][0]["angles_deg"]==[0,90,180,270]

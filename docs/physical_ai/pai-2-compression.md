@@ -4883,6 +4883,32 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Inspection order and angular travel
+
+We replayed all 24 orders on the 36 archived bushings with the stopping
+rule below. Let *r* be the duration of one quarter-turn divided by the
+duration of one four-reading visit. We minimize visits + *r* × quarter-turns,
+assuming constant rates and shortest arcs. A closed route starts and ends
+at 0° for each part. A free route counts only travel between visits.
+
+| Losses per part | Order in degrees | Visits | Free turns (90°) | Closed turns (90°) |
+| ---: | --- | ---: | ---: | ---: |
+| 0 | 0, 180, 270, 90 | 92 | 95 | 128 |
+| 0 | 0, 270, 180, 90 | 94 | 58 | 88 |
+| 1 | 0, 270, 180, 90 | 112 | 76 | 112 |
+| 2 | 0, 90, 180, 270 | 123 | 87 | 122 |
+
+With no losses, the second order wins above *r* = 2/37 for free routes
+and 1/20 for closed routes. At equality either order minimizes cost.
+With one loss, reversing the original sweep after 0° saves three visits
+and three free quarter-turns. With two losses, retain the original sweep.
+These are fitted costs on the archived geometry. No physical travel
+times, acceleration limits or inter-part moves were measured.
+
+Run `python -m scripts.check_probe_order --tradeoff` to reproduce the
+[nondominated orders](workcell-web-400-probe-tradeoff.json). Each cost pair
+has one representative. A null upper endpoint means unbounded.
+
 ### Stopping after the first height discrepancy
 
 For a binary comparison we can stop inspecting each part after one
