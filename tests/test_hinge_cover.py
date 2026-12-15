@@ -1189,3 +1189,25 @@ def test_tilt_range_replays_extrema_and_field_masks():
     assert report["cases"][-1]["results"]["decoded.glb"]["original"]["range_um"]==[325,1562]
     low,high = range_bounds(10,np.array([300,400]),900,45,0,0)
     np.testing.assert_allclose([low,high],[390,1390])
+
+
+def test_oblique_rays_against_level_plane_and_export_gates():
+    import json
+    from scipy.spatial.transform import Rotation
+    from scripts.check_oblique_spots import measure
+
+    plane = np.array([[[-5000.,-931.,-5000.],[5000.,-931.,-5000.],[0.,-931.,5000.]]])
+    for angle in (-2,0,2):
+        rot = Rotation.from_euler("x",angle,degrees=True).as_matrix()
+        distance,y,shift = measure(plane,np.zeros((1,2)),rot,5)
+        np.testing.assert_allclose(distance,931/np.cos(np.deg2rad(angle)))
+        np.testing.assert_allclose(y,-931)
+        assert (shift>0)==(angle!=0)
+    report = json.loads(REFERENCE.with_name("workcell-web-400-oblique.json").read_text())
+    assert [r["gate_changes"] for r in report["results"]["workcell.glb"]]==[0]*4
+    export = report["results"]["decoded.glb"]
+    assert [len(r["changes"]) for r in export]==[3,8,8,11]
+    for row in export:
+        assert row["sites"]==1332
+        for p in row["changes"]:
+            assert (abs(p["level_um"])>225)!=(abs(p["tilted_um"])>225)

@@ -4883,6 +4883,39 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Rays attached to the tilted head
+
+We rotated the ray origins and directions together about the underside
+center at the [931 µm nominal standoff](#vertical-ranging-at-the-raised-head).
+Each run starts from the same level pose. We intersected parallel rays
+with each isolated bushing in head coordinates, then transformed hits
+back to world height before averaging over 80 µm square spots. A reliable
+outlier exceeds 225 µm in absolute height, including the 25 µm depth
+allowance above the 200 µm gate.
+
+Each orientation covers 36 bushings and 37 retained stop-site pairs
+per part. We used nominal registration and retained the existing
+4.5 mm field mask with ±5° roll and 200 µm centering allowances.
+The counts compare each tilt with level readings from the same mesh.
+
+| Rotation | Export outliers lost | Export outliers gained | Largest absolute change in mean height |
+| --- | ---: | ---: | ---: |
+| X −2° | 2 | 1 | 37.704 µm |
+| X +2° | 4 | 4 | 46.213 µm |
+| Z −2° | 4 | 4 | 25.126 µm |
+| Z +2° | 4 | 7 | 40.489 µm |
+
+No source decision changed. At Z +2° the largest lateral ray shift
+on the export was 50.223 µm. The list of changed stop-site pairs
+was identical at 5 and 2.5 µm integration steps. The largest height
+change per orientation differed by at most 0.043 µm between grids.
+A changed reading does not establish a missed part. This test excludes
+neighboring occluders, optical distortion and placement errors.
+
+Run `python -m scripts.check_oblique_spots` for the [changed sites
+and range extrema](workcell-web-400-oblique.json). Add `--step 2.5`
+to repeat the integration on the finer grid.
+
 ### Vertical ranging at the raised head
 
 We replayed the [three sufficient lifts](#tilt-of-the-inspection-head)

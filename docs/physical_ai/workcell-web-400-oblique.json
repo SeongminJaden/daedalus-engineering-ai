@@ -1,0 +1,411 @@
+{
+  "route_sha256": "3fe76d43d26c8f741ecc1c1a4ef97127453b9a8a16421be97b965ae60250a8c0",
+  "sha256": {
+    "workcell.glb": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+    "decoded.glb": "37e6db59740c0376ad0824230ffd6ae00113530ef4f37d8edb8c2a03b02629cb"
+  },
+  "step_um": 5,
+  "standoff_um": 931,
+  "results": {
+    "workcell.glb": [
+      {
+        "axis": "x",
+        "tilt_deg": -2,
+        "sites": 1332,
+        "gate_changes": 0,
+        "changes": [],
+        "min_range_um": 853.5190888003352,
+        "max_range_um": 1009.6149284284478,
+        "max_ray_shift_um": 33.897933025116345,
+        "worst": {
+          "name": "bushing-0-0",
+          "angle_deg": 0,
+          "offset_um": -750,
+          "site": 0,
+          "change_um": 0.0,
+          "level_height_um": 0.000476837158203125,
+          "tilted_height_um": 0.000476837158203125
+        }
+      },
+      {
+        "axis": "x",
+        "tilt_deg": 2,
+        "sites": 1332,
+        "gate_changes": 0,
+        "changes": [],
+        "min_range_um": 853.5190888003355,
+        "max_range_um": 1009.6149284284477,
+        "max_ray_shift_um": 33.897933025116345,
+        "worst": {
+          "name": "bushing-1-7",
+          "angle_deg": 0,
+          "offset_um": -750,
+          "site": 0,
+          "change_um": 1.1368683772161603e-13,
+          "level_height_um": 0.000476837158203125,
+          "tilted_height_um": 0.00047683715808943816
+        }
+      },
+      {
+        "axis": "z",
+        "tilt_deg": -2,
+        "sites": 1332,
+        "gate_changes": 0,
+        "changes": [],
+        "min_range_um": 853.5190888003353,
+        "max_range_um": 1009.6149284284476,
+        "max_ray_shift_um": 33.897933025116345,
+        "worst": {
+          "name": "bushing-3-2",
+          "angle_deg": 90,
+          "offset_um": 250,
+          "site": 5,
+          "change_um": 1.1368683772161603e-13,
+          "level_height_um": 0.000476837158203125,
+          "tilted_height_um": 0.00047683715808943816
+        }
+      },
+      {
+        "axis": "z",
+        "tilt_deg": 2,
+        "sites": 1332,
+        "gate_changes": 0,
+        "changes": [],
+        "min_range_um": 853.519088800335,
+        "max_range_um": 1009.6149284284476,
+        "max_ray_shift_um": 33.897933025116345,
+        "worst": {
+          "name": "bushing-0-3",
+          "angle_deg": 90,
+          "offset_um": -750,
+          "site": 0,
+          "change_um": 1.1368683772161603e-13,
+          "level_height_um": 0.000476837158203125,
+          "tilted_height_um": 0.00047683715808943816
+        }
+      }
+    ],
+    "decoded.glb": [
+      {
+        "axis": "x",
+        "tilt_deg": -2,
+        "sites": 1332,
+        "gate_changes": 3,
+        "changes": [
+          {
+            "name": "bushing-1-8",
+            "angle_deg": 0,
+            "offset_um": -750,
+            "site": 6,
+            "level_um": -227.7323335362837,
+            "tilted_um": -214.90869264762523
+          },
+          {
+            "name": "bushing-3-6",
+            "angle_deg": 90,
+            "offset_um": 1000,
+            "site": 4,
+            "level_um": -224.33010474194134,
+            "tilted_um": -226.60682328050598
+          },
+          {
+            "name": "bushing-2-5",
+            "angle_deg": 180,
+            "offset_um": -750,
+            "site": 3,
+            "level_um": 226.0544158356986,
+            "tilted_um": 224.62095128570184
+          }
+        ],
+        "min_range_um": 461.0374771338923,
+        "max_range_um": 1405.9129074533516,
+        "max_ray_shift_um": 49.59829579560437,
+        "worst": {
+          "name": "bushing-2-4",
+          "angle_deg": 180,
+          "offset_um": 1000,
+          "site": 6,
+          "change_um": 37.70361410218379,
+          "level_height_um": 34.32741980383514,
+          "tilted_height_um": -3.3761942983486506
+        }
+      },
+      {
+        "axis": "x",
+        "tilt_deg": 2,
+        "sites": 1332,
+        "gate_changes": 8,
+        "changes": [
+          {
+            "name": "bushing-1-8",
+            "angle_deg": 0,
+            "offset_um": -750,
+            "site": 0,
+            "level_um": -215.4333916187661,
+            "tilted_um": -225.6338621428947
+          },
+          {
+            "name": "bushing-3-7",
+            "angle_deg": 0,
+            "offset_um": -750,
+            "site": 6,
+            "level_um": -231.7376803609934,
+            "tilted_um": -218.3950306805998
+          },
+          {
+            "name": "bushing-1-0",
+            "angle_deg": 180,
+            "offset_um": -750,
+            "site": 6,
+            "level_um": -225.3794057550774,
+            "tilted_um": -215.96966803701616
+          },
+          {
+            "name": "bushing-1-0",
+            "angle_deg": 180,
+            "offset_um": 1000,
+            "site": 6,
+            "level_um": -225.3794057550774,
+            "tilted_um": -216.21188764058888
+          },
+          {
+            "name": "bushing-3-4",
+            "angle_deg": 180,
+            "offset_um": 1000,
+            "site": 7,
+            "level_um": -225.48420048020876,
+            "tilted_um": -221.12840758542438
+          },
+          {
+            "name": "bushing-1-2",
+            "angle_deg": 270,
+            "offset_um": 250,
+            "site": 2,
+            "level_um": -224.82841021709714,
+            "tilted_um": -227.0059559420929
+          },
+          {
+            "name": "bushing-0-3",
+            "angle_deg": 292.5,
+            "offset_um": -250,
+            "site": 5,
+            "level_um": -218.71879868447218,
+            "tilted_um": -227.27493449770463
+          },
+          {
+            "name": "bushing-2-3",
+            "angle_deg": 292.5,
+            "offset_um": -250,
+            "site": 1,
+            "level_um": -223.21568206638267,
+            "tilted_um": -227.77130989630245
+          }
+        ],
+        "min_range_um": 459.10759700488586,
+        "max_range_um": 1394.1843074620601,
+        "max_ray_shift_um": 48.95992935595427,
+        "worst": {
+          "name": "bushing-2-4",
+          "angle_deg": 180,
+          "offset_um": -750,
+          "site": 6,
+          "change_um": 46.21279650549559,
+          "level_height_um": 34.32741980383514,
+          "tilted_height_um": 80.54021630933073
+        }
+      },
+      {
+        "axis": "z",
+        "tilt_deg": -2,
+        "sites": 1332,
+        "gate_changes": 8,
+        "changes": [
+          {
+            "name": "bushing-2-6",
+            "angle_deg": 90,
+            "offset_um": 250,
+            "site": 5,
+            "level_um": -230.28876308003782,
+            "tilted_um": -224.46875770564475
+          },
+          {
+            "name": "bushing-2-6",
+            "angle_deg": 90,
+            "offset_um": 1000,
+            "site": 5,
+            "level_um": -230.28876308003782,
+            "tilted_um": -224.5326995787325
+          },
+          {
+            "name": "bushing-1-0",
+            "angle_deg": 180,
+            "offset_um": -750,
+            "site": 6,
+            "level_um": -225.3794057550774,
+            "tilted_um": -224.34019532157004
+          },
+          {
+            "name": "bushing-1-0",
+            "angle_deg": 180,
+            "offset_um": 1000,
+            "site": 6,
+            "level_um": -225.3794057550774,
+            "tilted_um": -224.3401953215698
+          },
+          {
+            "name": "bushing-3-6",
+            "angle_deg": 270,
+            "offset_um": 250,
+            "site": 6,
+            "level_um": -215.5738814213962,
+            "tilted_um": -231.61284688960222
+          },
+          {
+            "name": "bushing-0-3",
+            "angle_deg": 292.5,
+            "offset_um": -250,
+            "site": 5,
+            "level_um": -218.71879868447218,
+            "tilted_um": -231.3618068135163
+          },
+          {
+            "name": "bushing-2-3",
+            "angle_deg": 292.5,
+            "offset_um": -250,
+            "site": 1,
+            "level_um": -223.21568206638267,
+            "tilted_um": -230.90093957461568
+          },
+          {
+            "name": "bushing-2-5",
+            "angle_deg": 292.5,
+            "offset_um": -250,
+            "site": 2,
+            "level_um": -223.17228767958431,
+            "tilted_um": -228.2801529260048
+          }
+        ],
+        "min_range_um": 505.482237512724,
+        "max_range_um": 1386.997978160756,
+        "max_ray_shift_um": 48.56525689698583,
+        "worst": {
+          "name": "bushing-2-5",
+          "angle_deg": 90,
+          "offset_um": -750,
+          "site": 6,
+          "change_um": 25.12582273310909,
+          "level_height_um": -212.28188569949816,
+          "tilted_height_um": -187.15606296638907
+        }
+      },
+      {
+        "axis": "z",
+        "tilt_deg": 2,
+        "sites": 1332,
+        "gate_changes": 11,
+        "changes": [
+          {
+            "name": "bushing-2-5",
+            "angle_deg": 90,
+            "offset_um": -750,
+            "site": 6,
+            "level_um": -212.28188569949816,
+            "tilted_um": -237.1769325911505
+          },
+          {
+            "name": "bushing-3-3",
+            "angle_deg": 90,
+            "offset_um": -750,
+            "site": 1,
+            "level_um": -258.1916797997212,
+            "tilted_um": -218.30579822221398
+          },
+          {
+            "name": "bushing-2-5",
+            "angle_deg": 90,
+            "offset_um": 250,
+            "site": 6,
+            "level_um": -212.28188569949816,
+            "tilted_um": -237.56735999032276
+          },
+          {
+            "name": "bushing-3-3",
+            "angle_deg": 90,
+            "offset_um": 250,
+            "site": 1,
+            "level_um": -258.1916797997212,
+            "tilted_um": -217.7031422988798
+          },
+          {
+            "name": "bushing-2-5",
+            "angle_deg": 90,
+            "offset_um": 1000,
+            "site": 6,
+            "level_um": -212.28188569949816,
+            "tilted_um": -237.8601805397027
+          },
+          {
+            "name": "bushing-3-6",
+            "angle_deg": 90,
+            "offset_um": 1000,
+            "site": 4,
+            "level_um": -224.33010474194134,
+            "tilted_um": -228.99723604906671
+          },
+          {
+            "name": "bushing-3-4",
+            "angle_deg": 180,
+            "offset_um": 1000,
+            "site": 7,
+            "level_um": -225.48420048020876,
+            "tilted_um": -224.42444951807056
+          },
+          {
+            "name": "bushing-1-1",
+            "angle_deg": 270,
+            "offset_um": 250,
+            "site": 2,
+            "level_um": 227.03154840767195,
+            "tilted_um": 224.10786839131413
+          },
+          {
+            "name": "bushing-1-2",
+            "angle_deg": 270,
+            "offset_um": 250,
+            "site": 2,
+            "level_um": -224.82841021709714,
+            "tilted_um": -227.9500168002894
+          },
+          {
+            "name": "bushing-2-8",
+            "angle_deg": 292.5,
+            "offset_um": -250,
+            "site": 2,
+            "level_um": -219.266103446731,
+            "tilted_um": -229.07006472951025
+          },
+          {
+            "name": "bushing-3-7",
+            "angle_deg": 292.5,
+            "offset_um": -250,
+            "site": 2,
+            "level_um": -219.17585400155212,
+            "tilted_um": -226.76856325258314
+          }
+        ],
+        "min_range_um": 414.88296325627215,
+        "max_range_um": 1424.0417575173362,
+        "max_ray_shift_um": 50.22334598200223,
+        "worst": {
+          "name": "bushing-3-3",
+          "angle_deg": 90,
+          "offset_um": 250,
+          "site": 1,
+          "change_um": 40.4885375008414,
+          "level_height_um": -258.1916797997212,
+          "tilted_height_um": -217.7031422988798
+        }
+      }
+    ]
+  }
+}

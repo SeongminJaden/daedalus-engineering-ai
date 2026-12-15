@@ -3022,3 +3022,24 @@ def test_lightweight_transfer_frontier_has_analytic_mass_and_worst_inertia():
     assert all(a["nominal_mass_kg"]>b["nominal_mass_kg"] and a["worst_shaft_inertia_kg_m2"]<b["worst_shaft_inertia_kg_m2"]
                for a,b in zip(rows,rows[1:]))
     assert report["pareto_bores_um"] == [r["bore_um"] for r in rows]
+
+
+def test_transfer_installation_envelope_radial_margins_and_exact_boundary(monkeypatch):
+    import json
+    from pathlib import Path
+    from scripts import check_transfer_holding as script
+
+    data = Path(__file__).resolve().parents[1]/"docs/physical_ai"
+    report = script.envelope_fit_study(data)
+    assert report == json.loads((data/"offset-grip-transfer-envelope-fit.json").read_text())
+    pick = report["selected"]
+    assert pick["bore_um"] == 14700 and pick["radial_margin_um"] == {"housing":49,"passage":300}
+    qualified = script.lightweight_study(data)
+    monkeypatch.setattr(script,"lightweight_study",lambda data:qualified)
+    exact = script.envelope_fit_study(data,19502,14400)["selected"]
+    assert exact["bore_um"] == 14700 and exact["limiting_clearances"] == ["housing","passage"]
+    assert exact["radial_margin_um"] == {"housing":0,"passage":0}
+    assert script.envelope_fit_study(data,19501,14400)["selected"] is None
+    assert script.envelope_fit_study(data,19502,14401)["selected"] is None
+    with pytest.raises(ValueError):
+        script.envelope_fit_study(data,housing_radial_clearance_um=-1)

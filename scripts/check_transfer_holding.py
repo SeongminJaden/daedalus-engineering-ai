@@ -581,6 +581,30 @@ def lightweight_study(data):
                 minimum_inertia_bore_um=min(eligible,key=lambda r:r["worst_shaft_inertia_kg_m2"])["bore_um"] if eligible else None)
 
 
+def envelope_fit_study(data, housing_id_um=19600, insert_od_um=13800,
+                       housing_radial_clearance_um=100, passage_radial_clearance_um=100):
+    """Filter the 105 N shaft grid against supplied worst-case concentric diameters."""
+    spec = dict(housing_id_um=housing_id_um,insert_od_um=insert_od_um,
+                housing_radial_clearance_um=housing_radial_clearance_um,passage_radial_clearance_um=passage_radial_clearance_um)
+    if any(type(value) is not int or value<0 for value in spec.values()) or not housing_id_um:
+        raise ValueError("Supply a positive housing diameter and nonnegative insert diameter and clearances in whole µm")
+    study = lightweight_study(data)
+    rows = []
+    for candidate in study["rows"]:
+        if candidate["status"]!="qualified":
+            continue
+        od = candidate["minimum_structural_od_um"]+study["outer_tolerance_um"]
+        bore = candidate["bore_um"]-study["inner_tolerance_um"]
+        housing = (housing_id_um-od)/2-housing_radial_clearance_um
+        passage = (bore-insert_od_um)/2-passage_radial_clearance_um
+        margins = dict(housing=housing,passage=passage)
+        rows.append(dict(**candidate,maximum_od_um=od,minimum_bore_um=bore,radial_margin_um=margins,
+                         limiting_clearances=[name for name,value in margins.items() if value==min(margins.values())],
+                         fits=min(margins.values())>=0))
+    passing = [r for r in rows if r["fits"]]
+    return dict(envelope=spec,qualified_stock=rows,selected=min(passing,key=lambda r:r["nominal_mass_kg"]) if passing else None)
+
+
 def bore_limits(data,outer_um=0):
     rows = []
     for case in study(data,shaft=True,bores=(11.5,11.6,11.7,11.8,11.9),tolerance_um=100,outer_um=outer_um):
@@ -599,7 +623,16 @@ def bore_limits(data,outer_um=0):
     return rows
 
 
-def study(data, *, lightweight=False, overload=False, transverse=False, command_structure=False, command_window=False, period_budget=False, jitter=False, phase=False, ticks=False, rate_grid=False, rate_cap_n_s=None, delay_budget=False, redesign_timing=False, redesign=False, reserve=False, shortfall=False, supports=False, diameters=False, outer_um=0, tolerance=False, tolerance_um=0, bores=(0,8,11,12,14), bending=False, torsion=False, placement=False, capacity=False, acceleration=False, timed=False, speed=False, rotor=False, envelopes=False, rms=False, cycle=False, release=False, pickup=False, grasp=False, contacts=False, pads=False, pressure=False, preload_range=False, tracking=False, grid=False, jaw_limit=False, screw=False, approach=False, ready=False, select=False, uncertainty=False, dynamics=False, components=False, shaft=False):
+def study(data, *, envelope_fit=False, housing_id_um=None, insert_od_um=None, housing_radial_clearance_um=None, passage_radial_clearance_um=None, lightweight=False, overload=False, transverse=False, command_structure=False, command_window=False, period_budget=False, jitter=False, phase=False, ticks=False, rate_grid=False, rate_cap_n_s=None, delay_budget=False, redesign_timing=False, redesign=False, reserve=False, shortfall=False, supports=False, diameters=False, outer_um=0, tolerance=False, tolerance_um=0, bores=(0,8,11,12,14), bending=False, torsion=False, placement=False, capacity=False, acceleration=False, timed=False, speed=False, rotor=False, envelopes=False, rms=False, cycle=False, release=False, pickup=False, grasp=False, contacts=False, pads=False, pressure=False, preload_range=False, tracking=False, grid=False, jaw_limit=False, screw=False, approach=False, ready=False, select=False, uncertainty=False, dynamics=False, components=False, shaft=False):
+    envelope = dict(housing_id_um=housing_id_um,insert_od_um=insert_od_um,
+                    housing_radial_clearance_um=housing_radial_clearance_um,passage_radial_clearance_um=passage_radial_clearance_um)
+    envelope = {name:value for name,value in envelope.items() if value is not None}
+    if envelope_fit:
+        if rate_cap_n_s is not None:
+            raise ValueError("--envelope-fit uses the documented 1070 N/s ramp")
+        return envelope_fit_study(data,**envelope)
+    if envelope:
+        raise ValueError("Installation dimensions require --envelope-fit")
     if lightweight:
         if rate_cap_n_s is not None:
             raise ValueError("--lightweight uses the documented 1070 N/s ramp")
@@ -968,6 +1001,11 @@ if __name__=="__main__":
     import argparse
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--envelope-fit",action="store_true",help="Choose lightest stock within a concentric housing and insert envelope")
+    parser.add_argument("--housing-id-um",type=int,help="Minimum housing ID in µm (study default 19600)")
+    parser.add_argument("--insert-od-um",type=int,help="Maximum insert OD in µm (study default 13800)")
+    parser.add_argument("--housing-radial-clearance-um",type=int,help="Required housing radial clearance in µm (default 100)")
+    parser.add_argument("--passage-radial-clearance-um",type=int,help="Required passage radial clearance in µm (default 100)")
     mode.add_argument("--lightweight",action="store_true",help="Compare qualified transfer shaft bore and OD candidates by mass and inertia")
     mode.add_argument("--overload",action="store_true",help="Resize the stock under 105 N transverse load and replay pickup timing")
     mode.add_argument("--transverse",action="store_true",help="Bracket allowable static midspan load for each grip command")

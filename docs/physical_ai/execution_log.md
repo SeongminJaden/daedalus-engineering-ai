@@ -13846,3 +13846,23 @@ used fixed vertical rays. Check tilted ray directions next. The
 public guide was checked on 2026-12-15. Sign-in still blocks
 verification of the last confirmed 13 pending reports and 43 credits.
 No upload or new report. Review replies before any service retest.
+
+### Shaft selection with housing and passage limits
+
+For an illustrative 19.600 mm minimum housing ID, 13.800 mm maximum
+insert OD and 100 µm required radial clearance at both interfaces,
+two of nine candidates fit. The lighter candidate has 19.282 mm OD,
+14.700 mm bore and 191.997 g nominal mass. After diameter tolerances
+the housing and passage retain 49 and 300 µm beyond the requirements.
+This concentric screen excludes bearing fits, runout and misalignment.
+
+Run `python -m scripts.check_transfer_holding --envelope-fit` for
+[the installation margins](offset-grip-transfer-envelope-fit.json).
+The example retains the 105 N transverse load and 1070 N/s ramp.
+
+WEB job 400 [oblique rays](pai-2-compression.md#rays-attached-to-the-tilted-head)
+changed individual export decisions. Check whether part-level
+confirmation survives those changes. The public guide was checked
+on 2026-12-15. Sign-in still blocks verification of the last confirmed
+13 pending reports and 43 credits. No upload or new report. Review
+organizer replies before service retests.
