@@ -2565,3 +2565,43 @@ def test_sixth_direction_schedule_replays_every_pair_of_lost_directions():
             else:
                 assert (covered==11).sum()==case["optimal_count"]
                 assert covered[(plans==case["counts"]).all(axis=1)].item()==11
+
+
+def test_five_stop_scene_depth_clearance_and_cycle_cost():
+    import hashlib
+    import json
+    from scripts.check_relocated_route import optimize_routes
+
+    data = REFERENCE.parent
+    report = json.loads((data/"workcell-web-400-five-stop.json").read_text())
+    inputs = {}
+    for key,digest in report["inputs"].items():
+        raw = (data/f"workcell-web-400-{key}.json").read_bytes()
+        assert hashlib.sha256(raw).hexdigest()==digest
+        inputs[key] = json.loads(raw)
+    schedule = inputs["sixth-schedule"]
+    baseline = inputs["relocated-route"]["routes"]
+    assert report["routes"]==optimize_routes(schedule["stops"],schedule["pooled"]["counts"],
+                                              baseline,inputs["dropout-travel"])
+    for old,new in zip(baseline,report["routes"],strict=True):
+        assert len(new["stops"])==5 and all(s["exposures"]==4 for s in new["stops"])
+        delta = new["total_ms"]-old["total_ms"]
+        assert 168<delta<179 and np.isclose(delta,new["same_count_delta_ms"])
+    view = report["new_view"]
+    assert view["stop"]==[303.75,1000]
+    for filename,sites in report["results"].items():
+        assert len(sites)==36 and len(view["results"][filename])==11
+        for name,row in view["results"][filename].items():
+            assert row["rays"]==509355 and row["max_delta_um"]==0
+            assert row["floor_um"]==schedule["rank_floors_um"][filename][name]
+        for name,modes in sites.items():
+            for mode,row in modes.items():
+                if filename=="decoded.glb" and name=="bushing-3-4":
+                    assert -1<row["any_yaw_margin_um"]<0
+                    cases = {r["sequence"]:r for r in row["refined"]}
+                    legs = cases["simultaneous_start" if mode=="concurrent" else "rotate_first"]["legs"]
+                    assert len(legs)==6 and .934<min(min(t.values()) for t in legs)<.935
+                    if mode=="serial":
+                        assert cases["translate_first"]["margin_um"]<0
+                else:
+                    assert row["any_yaw_margin_um"]>80

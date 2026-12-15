@@ -53,6 +53,14 @@ def study(root,data,*,remaining=False):
                 expected = {f:{name:[r["rank_floors_um"][i]] for name,r in parts.items()}
                             for f,parts in budget["results"].items()}
                 views.append((stop,expected))
+    reports = compare_views(root,views,pattern,archive,control,yaw)
+    if remaining:
+        return dict(inputs=hashes,views=reports)
+    report, = reports
+    return dict(inputs=hashes,site_ids=report["site_ids"],max_radius_um=report["max_radius_um"],results=report["results"])
+
+
+def compare_views(root,views,pattern,archive,control,yaw):
     reports = [dict(stop=stop,results={}) for stop,_ in views]
     for filename,digest in control["sha256"].items():
         path = root/filename
@@ -101,9 +109,7 @@ def study(root,data,*,remaining=False):
                 ranks = rank_floor(np.asarray(readings))
                 results[filename][name] = dict(rays=len(readings)*x.size,changed=changed,max_delta_um=maximum,
                     far_um=far,rank_delta_um=float(np.max(abs(ranks-expected))),floor_um=ranks.tolist())
-    if remaining:
-        return dict(inputs=hashes,views=reports)
-    return dict(inputs=hashes,site_ids=ids,max_radius_um=radial,results=results)
+    return reports
 
 
 if __name__=="__main__":

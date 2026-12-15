@@ -908,3 +908,23 @@ def test_shop_angular_margin_qualifies_both_interfaces_at_service_feasible_mount
     assert not run(shop_angular_headroom_deg=math.nextafter(boundary,math.inf))["with_angular_headroom"]["frontier"]
     with pytest.raises(ValueError):
         run(shop_angular_headroom_deg=-1)
+
+
+def test_angle_constrained_gap_sizing_finds_a_different_optimal_grid_point():
+    path = Path(__file__).resolve().parents[1]/"docs/physical_ai/transfer-shaft-collision.urdf"
+    spec = dict(mating_axis_pivot_x_mm=100,pocket_x_mm=(-1,201),housing_axis_tilt_deg=0,pin_axis_tilt_deg=0,
+                mating_pivot_window_mm=(80,120),size_mating_pivot_interval=True,pivot_grid_step_mm=5,
+                pivot_keepouts_mm=[(102,106)],pivot_shop_tolerances_mm=[1],pivot_channel_shop_tolerances_mm=[.5],
+                size_shop_additional_margin=True,pivot_service_clearance_mm=.5)
+    threshold = min(r["maximum_supported_deg"] for r in drawing.check_collision_fit(
+        path,20,13,.08,mating_axis_pivot_x_mm=94,size_mating_axis_tilts=True,pocket_x_mm=(-1,201)
+    )["mating_axis_tilt"]["sizing"].values())
+    result = drawing.check_collision_fit(path,20,13,.08,**spec,shop_angular_headroom_deg=threshold)
+    raw = result["mating_axis_tilt"]["pivot_design"]["placement"]["joint_shop_tolerance_comparison"]["candidates"][0]
+    sizing = raw["additional_margin_sizing"]
+    assert sizing["governing_x_mm"]==90 and sizing["maximum_extra_margin_mm"]==8.5
+    limited = sizing["with_angular_headroom"]
+    assert limited["recommended_x_mm"]==95 and limited["maximum_extra_margin_mm"]==5
+    assert limited["service_gap_verification"]["minimum_gap_mm"]==5.5
+    assert limited["angular_alignment"]["minimum_headroom_deg"]==threshold
+    assert not limited["next_passes"] and limited["next_extra_mm"]==math.nextafter(5.,math.inf)

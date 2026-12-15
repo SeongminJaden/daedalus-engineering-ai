@@ -14552,3 +14552,18 @@ exposures. Next, check the new 303.75° stop for full-scene occlusion
 and replan the closed route before using these timings. WEB guide
 checked. Sign-in prevents refreshing the last observed 13 pending
 reports and 43 credits. No upload, report or credit use.
+
+### Alignment-constrained service gap and five-stop circuit
+
+2026-12-16 KST. Requiring 0.0001° extra angular capacity at both
+interfaces leaves 0.049 mm of additional service gap at X = 92 mm
+for the ±1.25/±0.40 mm option. The static model rejects the
+±1.5/±0.1 mm pair even at the base service gap.
+
+The [job 400 five-stop circuit](pai-2-compression.md#five-stop-scene-and-travel-check)
+preserves the new view's sampled depths and the modeled clearance
+reserve across 36 positions with simultaneous starts. It costs
+168.949 ms more per position. Next, compare travel across the twelve
+equally robust allocations before selecting a route. WEB guide checked.
+Sign-in prevents refreshing the last observed 13 pending reports and
+43 credits. No upload, report or credit use.

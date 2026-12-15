@@ -4883,6 +4883,35 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Five-stop scene and travel check
+
+The 303.75°/+1000 µm view preserves the isolated-part depth and
+rank minima on both meshes. We compared 5,602,905 rays per mesh
+across eleven bushings. The other four stops reuse the verified
+[six-stop scene comparisons](#scene-occlusion-across-the-six-stop-circuit).
+
+The shorter stop list increases modeled cycle time. We enumerated
+all 120 orders per motion mode with a return to home. Both schedules
+include twenty 85 ms exposures and settling. Times exclude vertical
+approach and travel between bushings.
+
+| Motion | Path (mm) | Time per position (ms) | Change from six stops (ms) |
+| --- | ---: | ---: | ---: |
+| Rotate first | 92.456 | 4477.805 | +178.909 |
+| Simultaneous start | 106.599 | 4028.515 | +168.949 |
+
+At 930 µm standoff the [same clearance model](#closed-circuit-after-stop-relocation)
+covers all 36 positions in both rows. At bushing-3-4 both schedules
+retain 0.934 µm of vertical margin beyond the 100 µm normal reserve
+with ±5° yaw tracking error. Translating first leaves a negative lower
+bound of −0.296 µm, insufficient to certify clearance. All other
+decoded positions retain over 80 µm even under arbitrary yaw. The
+931 µm arbitrary-yaw control remains applicable. Hardware performance
+has not been measured.
+
+Run `python -m scripts.check_five_stop` for the [first returns,
+closed paths and clearance bounds](workcell-web-400-five-stop.json).
+
 ### Five stops with twenty exposures
 
 Adding the 303.75° candidate to the six-stop catalog lets the
@@ -4910,8 +4939,8 @@ confirmation and no allocation retains more than ten targets.
 Grouping 292.5° and 303.75° under a common fault gives the same best
 limit. The selected plan uses only one of those directions. The new
 view uses isolated mesh readings on all eleven parts. The source
-passes the 175 µm control. Scene occlusion, travel time and clearance
-on the new route remain unverified.
+passes the 175 µm control. The [scene and travel check](#five-stop-scene-and-travel-check)
+examines the selected route.
 
 Run `python -m scripts.check_sixth_schedule` for the [per-target
 rank minima and both fault models](workcell-web-400-sixth-schedule.json).

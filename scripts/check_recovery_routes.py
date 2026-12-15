@@ -10,14 +10,14 @@ from scripts.check_field_travel import center
 from scripts.check_recovery_approach import reserve_bound
 
 
-def paths(plan):
+def paths(plan,*,stop_count=6):
     home = center(0,0)
     routes = {}
     for r in plan["routes"]:
         points = [home]+[center(s["angle_deg"],s["offset_um"]) for s in r["stops"]]+[home]
         routes["concurrent" if r["concurrent"] else "serial"] = np.array(points)*1000
-    if set(routes)!={"serial","concurrent"} or any(len(p)!=8 for p in routes.values()):
-        raise ValueError("Expected both six-stop schedules")
+    if set(routes)!={"serial","concurrent"} or any(len(p)!=stop_count+2 for p in routes.values()):
+        raise ValueError("Expected both schedules at the specified stop count")
     return routes
 
 

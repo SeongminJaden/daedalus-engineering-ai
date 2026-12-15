@@ -549,6 +549,38 @@ def _swept_channels(channels,tolerances):
     return swept
 
 
+def _aligned_margin_sizing(place,alignment,shop,swept,required,headroom):
+    """At each clearance try the grid location giving the best angular headroom."""
+    from fractions import Fraction
+
+    base = Fraction(str(required or 0))
+    def trial(extra):
+        grid = place(shop,lambda length: None,channels=swept,clearance=base+Fraction(str(extra)))["grid"]
+        if not grid["count"]:
+            return None
+        x = Fraction(grid["recommended_x_exact_mm"])
+        verified = alignment(x,shop)
+        if not _meets_angular_headroom(verified,headroom):
+            return None
+        return dict(recommended_index=grid["recommended_index"],recommended_x_mm=float(x),
+                    recommended_x_exact_mm=str(x),angular_alignment=verified)
+    if trial(0.) is None:
+        return dict(feasible=False,maximum_extra_margin_mm=None)
+    limit,nxt = _last_passing_float(lambda extra: trial(extra) is not None,math.inf)
+    optimum = trial(limit)
+    optimum.update(feasible=True,maximum_extra_margin_mm=limit,
+                   next_extra_mm=nxt if math.isfinite(nxt) else None,
+                   next_passes=trial(nxt) is not None if math.isfinite(nxt) else None)
+    return optimum
+
+
+def _meets_angular_headroom(alignment,headroom):
+    from fractions import Fraction
+
+    return all(Fraction(v["maximum_supported_deg"])-Fraction(v["required_deg"])>=Fraction(headroom)
+               for v in alignment["interfaces"].values())
+
+
 def _shop_tolerance_pairs(shop_options,channel_options,channels,place,window,overhangs,required,alignment,size_margin=False,angular_headroom=None):
     from fractions import Fraction
 
@@ -587,6 +619,12 @@ def _shop_tolerance_pairs(shop_options,channel_options,channels,place,window,ove
                         sizing.update(feasible=True,maximum_extra_margin_mm=limit,maximum_extra_exact_mm=str(extra),
                                       replay_count=replay_extra(limit),next_extra_mm=nxt if math.isfinite(nxt) else None,
                                       next_count=replay_extra(nxt) if math.isfinite(nxt) else None)
+                if angular_headroom is not None:
+                    constrained = _aligned_margin_sizing(place,alignment,shop,swept,required,angular_headroom)
+                    if constrained["feasible"]:
+                        constrained["service_gap_verification"] = _shop_gap_verification(
+                            Fraction(constrained["recommended_x_exact_mm"]),shop,window,overhangs,swept,required,channel_errors)
+                    sizing["with_angular_headroom"] = constrained
             candidates.append(row)
             if grid["count"]:
                 coordinate = Fraction(grid["recommended_x_exact_mm"])
@@ -596,10 +634,7 @@ def _shop_tolerance_pairs(shop_options,channel_options,channels,place,window,ove
                 if angular_headroom is not None:
                     # The selected grid point minimizes worst lever among all service-feasible
                     # positions. Both angular limits decrease monotonically with that lever.
-                    margins = row["angular_alignment"]["interfaces"]
-                    row["meets_angular_headroom"] = all(
-                        Fraction(v["maximum_supported_deg"])-Fraction(v["required_deg"])>=Fraction(angular_headroom)
-                        for v in margins.values())
+                    row["meets_angular_headroom"] = _meets_angular_headroom(row["angular_alignment"],angular_headroom)
                     if row["meets_angular_headroom"]:
                         angular_best = row
                 best = row
@@ -1143,7 +1178,8 @@ def check_collision_fit(path, housing_bore_mm, pin_diameter_mm, radial_clearance
                                     if target>Fraction(sys.float_info.max):
                                         raise ValueError("Combined shop service clearance exceeds the representable range")
                                     comparison = _shop_tolerance_pairs(pivot_shop_tolerances_mm,pivot_channel_shop_tolerances_mm,
-                                        pivot_keepouts_mm,place,mating_pivot_window_mm,actual_overhangs,target,alignment,angular_headroom=shop_angular_headroom_deg)
+                                        pivot_keepouts_mm,place,mating_pivot_window_mm,actual_overhangs,target,alignment,
+                                        size_shop_additional_margin,shop_angular_headroom_deg)
                                     comparison.update(base_service_clearance_mm=float(base),
                                         additional_margin_mm=float(extra),total_required_clearance_mm=float(target))
                                     placed["joint_shop_tolerance_comparison"]["with_additional_margin"] = comparison

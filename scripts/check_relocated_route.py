@@ -16,13 +16,17 @@ from scripts.check_scheduled_yaw import scheduled_circuit
 def reroute(plan,reference,motion):
     choice, = plan["plans"]
     stops = plan["stops"]+[choice["stop"]]
-    groups = [list(permutations([(a,x,n) for (a,x),n in zip(stops,choice["counts"],strict=True)
-                                 if a==angle and n])) for angle in sorted({a for a,_ in stops})]
+    return optimize_routes(stops,choice["counts"],reference["cases"][-1]["routes"],motion)
+
+
+def optimize_routes(stops,counts,previous,motion):
+    groups = [list(permutations([(a,x,n) for (a,x),n in zip(stops,counts,strict=True)
+                                 if a==angle and n])) for angle in sorted({a for (a,_),n in zip(stops,counts,strict=True) if n})]
     routes = []
-    for old in reference["cases"][-1]["routes"]:
+    for old in previous:
         settings = {k:old[k] for k in ("roll_speed_deg_s","roll_acceleration_deg_s2","settle_ms","concurrent")}
         route = closed_route(groups,motion["speed_mm_s"],motion["acceleration_mm_s2"],settings)
-        total = route["travel_ms"]+motion["exposure_ms"]*choice["visits"]
+        total = route["travel_ms"]+motion["exposure_ms"]*sum(counts)
         routes.append(dict(**settings,**route,total_ms=round(total,6),
                            same_count_delta_ms=round(route["travel_ms"]-old["travel_ms"],6)))
     return routes
@@ -37,7 +41,11 @@ def study(root,data):
             or reference["inputs"]["dropout-travel"]!=hashes["dropout-travel"]):
         raise ValueError("Changed route controls")
     routes = reroute(plan,reference,motion)
-    points = paths(dict(routes=routes))
+    return clearance(root,hashes,routes,motion,control,archive,6)
+
+
+def clearance(root,hashes,routes,motion,control,archive,stop_count):
+    points = paths(dict(routes=routes),stop_count=stop_count)
     all_points = np.vstack(list(points.values()))
     low,high = all_points.min(axis=0)-6000,all_points.max(axis=0)+6000
     results = {}
