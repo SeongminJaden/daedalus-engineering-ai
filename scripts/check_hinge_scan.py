@@ -31,7 +31,7 @@ def classify(height, owners):
                 wrong_parts=sorted(set(owners[wrong].ravel())-{"bushing-1-4"}))
 
 
-def study(root):
+def study(root, recovery=False):
     prior = json.loads(Path("docs/physical_ai/hinge-web-413-workcell.json").read_text())
     def checked(folder, name):
         path = root/folder/name
@@ -42,6 +42,24 @@ def study(root):
     angles = np.deg2rad(np.linspace(0, 90, 361))
     hinges = ["right-hinge.glb", "right-hinge.low.glb"]
     paths = [track(checked("hinge-datum-001", name), angles) for name in hinges]
+    if recovery:
+        from tempfile import TemporaryDirectory
+        from scripts.restore_hinge_datum import restore
+
+        with TemporaryDirectory() as directory:
+            restored = Path(directory)/"restored.glb"
+            restore(*(checked("hinge-datum-001", name) for name in hinges), restored)
+            digest = hashlib.sha256(restored.read_bytes()).hexdigest()
+            expected = json.loads(Path("docs/physical_ai/hinge-web-413-restored.json").read_text())
+            if digest != expected["sha256"][restored.name]:
+                raise ValueError("Unexpected restored mesh")
+            corrected = track(restored, angles)
+        prior["sha256"][restored.name] = digest
+        # Pivot translation d changes the rotated point by (I-R)d.
+        displacement = np.column_stack((1-np.cos(angles), -np.sin(angles)))
+        errors = (0, -5, 5, -10, 10, -20, 20)
+        hinges = [f"CAD {d:+d} mm" for d in errors]
+        paths = [corrected + displacement*d/1000 for d in errors]
     grid = np.array([(x,z) for x in (-1,0,1) for z in (-1,0,1)])*.001
     samples = []
     for cell in ("workcell.glb", "decoded.glb"):
@@ -68,4 +86,7 @@ def study(root):
 
 
 if __name__=="__main__":
-    print(json.dumps(study(Path("artifacts/beta")),indent=2,allow_nan=False))
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--recovery",action="store_true",help="Rebase the hinge and perturb its X datum")
+    print(json.dumps(study(Path("artifacts/beta"),parser.parse_args().recovery),indent=2,allow_nan=False))

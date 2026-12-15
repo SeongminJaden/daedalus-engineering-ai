@@ -1,0 +1,674 @@
+[
+  {
+    "waypoints": [
+      "extended",
+      "folded",
+      "primary",
+      "tilted",
+      "extended"
+    ],
+    "intervals_per_segment": 1,
+    "anchor_world_m": [
+      0.6,
+      0.2,
+      0.25
+    ],
+    "rest_length_m": 0.5,
+    "samples": 5,
+    "passing_corners": 8,
+    "worst_shift_m": [
+      0.0005,
+      -0.0005,
+      -0.0005
+    ],
+    "peak": {
+      "segment_index": 2,
+      "start": "primary",
+      "end": "tilted",
+      "fraction": 1.0,
+      "joint_angles_rad": [
+        0.4,
+        -0.4,
+        0.8,
+        0.7,
+        -0.6,
+        0.2
+      ],
+      "point_world_m": [
+        0.5338368866770632,
+        0.10919608883433601,
+        -0.379921337082786
+      ],
+      "length_m": 0.6398623279735498,
+      "tension_n": 0.0699311639867749,
+      "extension_m": 0.1398623279735498,
+      "limits": {
+        "tension_n": {
+          "maximum": 0.08,
+          "margin": 0.0100688360132251,
+          "passes": true
+        },
+        "extension_m": {
+          "maximum": 0.15,
+          "margin": 0.01013767202645019,
+          "passes": true
+        }
+      },
+      "passes": true
+    }
+  },
+  {
+    "waypoints": [
+      "extended",
+      "folded",
+      "primary",
+      "tilted",
+      "extended"
+    ],
+    "intervals_per_segment": 20,
+    "anchor_world_m": [
+      0.6,
+      0.2,
+      0.25
+    ],
+    "rest_length_m": 0.5,
+    "samples": 81,
+    "passing_corners": 8,
+    "worst_shift_m": [
+      0.0005,
+      -0.0005,
+      -0.0005
+    ],
+    "peak": {
+      "segment_index": 2,
+      "start": "primary",
+      "end": "tilted",
+      "fraction": 1.0,
+      "joint_angles_rad": [
+        0.4,
+        -0.4,
+        0.8,
+        0.7,
+        -0.6,
+        0.2
+      ],
+      "point_world_m": [
+        0.5338368866770632,
+        0.10919608883433601,
+        -0.379921337082786
+      ],
+      "length_m": 0.6398623279735498,
+      "tension_n": 0.0699311639867749,
+      "extension_m": 0.1398623279735498,
+      "limits": {
+        "tension_n": {
+          "maximum": 0.08,
+          "margin": 0.0100688360132251,
+          "passes": true
+        },
+        "extension_m": {
+          "maximum": 0.15,
+          "margin": 0.01013767202645019,
+          "passes": true
+        }
+      },
+      "passes": true
+    }
+  },
+  {
+    "waypoints": [
+      "extended",
+      "folded",
+      "primary",
+      "tilted",
+      "extended"
+    ],
+    "intervals_per_segment": 100,
+    "anchor_world_m": [
+      0.6,
+      0.2,
+      0.25
+    ],
+    "rest_length_m": 0.5,
+    "samples": 401,
+    "passing_corners": 8,
+    "worst_shift_m": [
+      0.0005,
+      -0.0005,
+      -0.0005
+    ],
+    "peak": {
+      "segment_index": 2,
+      "start": "primary",
+      "end": "tilted",
+      "fraction": 1.0,
+      "joint_angles_rad": [
+        0.4,
+        -0.4,
+        0.8,
+        0.7,
+        -0.6,
+        0.2
+      ],
+      "point_world_m": [
+        0.5338368866770632,
+        0.10919608883433601,
+        -0.379921337082786
+      ],
+      "length_m": 0.6398623279735498,
+      "tension_n": 0.0699311639867749,
+      "extension_m": 0.1398623279735498,
+      "limits": {
+        "tension_n": {
+          "maximum": 0.08,
+          "margin": 0.0100688360132251,
+          "passes": true
+        },
+        "extension_m": {
+          "maximum": 0.15,
+          "margin": 0.01013767202645019,
+          "passes": true
+        }
+      },
+      "passes": true
+    }
+  },
+  {
+    "waypoints": [
+      "extended",
+      "folded",
+      "primary",
+      "tilted",
+      "extended"
+    ],
+    "intervals_per_segment": 200,
+    "anchor_world_m": [
+      0.6,
+      0.2,
+      0.25
+    ],
+    "rest_length_m": 0.5,
+    "samples": 801,
+    "passing_corners": 8,
+    "worst_shift_m": [
+      0.0005,
+      -0.0005,
+      -0.0005
+    ],
+    "peak": {
+      "segment_index": 2,
+      "start": "primary",
+      "end": "tilted",
+      "fraction": 1.0,
+      "joint_angles_rad": [
+        0.4,
+        -0.4,
+        0.8,
+        0.7,
+        -0.6,
+        0.2
+      ],
+      "point_world_m": [
+        0.5338368866770632,
+        0.10919608883433601,
+        -0.379921337082786
+      ],
+      "length_m": 0.6398623279735498,
+      "tension_n": 0.0699311639867749,
+      "extension_m": 0.1398623279735498,
+      "limits": {
+        "tension_n": {
+          "maximum": 0.08,
+          "margin": 0.0100688360132251,
+          "passes": true
+        },
+        "extension_m": {
+          "maximum": 0.15,
+          "margin": 0.01013767202645019,
+          "passes": true
+        }
+      },
+      "passes": true
+    }
+  },
+  {
+    "waypoints": [
+      "folded",
+      "tilted"
+    ],
+    "intervals_per_segment": 1,
+    "anchor_world_m": [
+      0.2,
+      0,
+      -0.2
+    ],
+    "rest_length_m": 0.32,
+    "samples": 2,
+    "passing_corners": 8,
+    "worst_shift_m": [
+      0.0005,
+      0.0005,
+      0.0005
+    ],
+    "peak": {
+      "segment_index": 0,
+      "start": "folded",
+      "end": "tilted",
+      "fraction": 0.0,
+      "joint_angles_rad": [
+        0.0,
+        0.7,
+        -1.4,
+        0.0,
+        0.7,
+        0.0
+      ],
+      "point_world_m": [
+        0.6103250889670284,
+        0.05049414703416222,
+        0.0005
+      ],
+      "length_m": 0.4594742512051218,
+      "tension_n": 0.0697371256025609,
+      "extension_m": 0.1394742512051218,
+      "limits": {
+        "tension_n": {
+          "maximum": 0.08,
+          "margin": 0.0102628743974391,
+          "passes": true
+        },
+        "extension_m": {
+          "maximum": 0.15,
+          "margin": 0.010525748794878192,
+          "passes": true
+        }
+      },
+      "passes": true
+    }
+  },
+  {
+    "waypoints": [
+      "folded",
+      "tilted"
+    ],
+    "intervals_per_segment": 20,
+    "anchor_world_m": [
+      0.2,
+      0,
+      -0.2
+    ],
+    "rest_length_m": 0.32,
+    "samples": 21,
+    "passing_corners": 0,
+    "worst_shift_m": [
+      0.0005,
+      0.0005,
+      0.0005
+    ],
+    "peak": {
+      "segment_index": 0,
+      "start": "folded",
+      "end": "tilted",
+      "fraction": 0.35,
+      "joint_angles_rad": [
+        0.13999999999999999,
+        0.31499999999999995,
+        -0.6299999999999999,
+        0.24499999999999997,
+        0.24499999999999997,
+        0.06999999999999999
+      ],
+      "point_world_m": [
+        0.6808095445386891,
+        0.05156856060423062,
+        -0.09853063728387665
+      ],
+      "length_m": 0.49409833650024576,
+      "tension_n": 0.08704916825012288,
+      "extension_m": 0.17409833650024575,
+      "limits": {
+        "tension_n": {
+          "maximum": 0.08,
+          "margin": -0.007049168250122875,
+          "passes": false
+        },
+        "extension_m": {
+          "maximum": 0.15,
+          "margin": -0.02409833650024576,
+          "passes": false
+        }
+      },
+      "passes": false
+    }
+  },
+  {
+    "waypoints": [
+      "folded",
+      "tilted"
+    ],
+    "intervals_per_segment": 100,
+    "anchor_world_m": [
+      0.2,
+      0,
+      -0.2
+    ],
+    "rest_length_m": 0.32,
+    "samples": 101,
+    "passing_corners": 0,
+    "worst_shift_m": [
+      0.0005,
+      0.0005,
+      0.0005
+    ],
+    "peak": {
+      "segment_index": 0,
+      "start": "folded",
+      "end": "tilted",
+      "fraction": 0.36,
+      "joint_angles_rad": [
+        0.144,
+        0.30399999999999994,
+        -0.6079999999999999,
+        0.252,
+        0.23199999999999996,
+        0.072
+      ],
+      "point_world_m": [
+        0.6816166507877708,
+        0.05179854553100589,
+        -0.10242031668107696
+      ],
+      "length_m": 0.4941249662097419,
+      "tension_n": 0.08706248310487094,
+      "extension_m": 0.17412496620974188,
+      "limits": {
+        "tension_n": {
+          "maximum": 0.08,
+          "margin": -0.00706248310487094,
+          "passes": false
+        },
+        "extension_m": {
+          "maximum": 0.15,
+          "margin": -0.024124966209741888,
+          "passes": false
+        }
+      },
+      "passes": false
+    }
+  },
+  {
+    "waypoints": [
+      "folded",
+      "tilted"
+    ],
+    "intervals_per_segment": 200,
+    "anchor_world_m": [
+      0.2,
+      0,
+      -0.2
+    ],
+    "rest_length_m": 0.32,
+    "samples": 201,
+    "passing_corners": 0,
+    "worst_shift_m": [
+      0.0005,
+      0.0005,
+      0.0005
+    ],
+    "peak": {
+      "segment_index": 0,
+      "start": "folded",
+      "end": "tilted",
+      "fraction": 0.36,
+      "joint_angles_rad": [
+        0.144,
+        0.30399999999999994,
+        -0.6079999999999999,
+        0.252,
+        0.23199999999999996,
+        0.072
+      ],
+      "point_world_m": [
+        0.6816166507877708,
+        0.05179854553100589,
+        -0.10242031668107696
+      ],
+      "length_m": 0.4941249662097419,
+      "tension_n": 0.08706248310487094,
+      "extension_m": 0.17412496620974188,
+      "limits": {
+        "tension_n": {
+          "maximum": 0.08,
+          "margin": -0.00706248310487094,
+          "passes": false
+        },
+        "extension_m": {
+          "maximum": 0.15,
+          "margin": -0.024124966209741888,
+          "passes": false
+        }
+      },
+      "passes": false
+    }
+  },
+  {
+    "waypoints": [
+      "folded",
+      "tilted"
+    ],
+    "intervals_per_segment": 1,
+    "anchor_world_m": [
+      0.2,
+      0,
+      -0.2
+    ],
+    "rest_length_m": 0.35,
+    "samples": 2,
+    "passing_corners": 8,
+    "worst_shift_m": [
+      0.0005,
+      0.0005,
+      0.0005
+    ],
+    "peak": {
+      "segment_index": 0,
+      "start": "folded",
+      "end": "tilted",
+      "fraction": 0.0,
+      "joint_angles_rad": [
+        0.0,
+        0.7,
+        -1.4,
+        0.0,
+        0.7,
+        0.0
+      ],
+      "point_world_m": [
+        0.6103250889670284,
+        0.05049414703416222,
+        0.0005
+      ],
+      "length_m": 0.4594742512051218,
+      "tension_n": 0.054737125602560915,
+      "extension_m": 0.10947425120512183,
+      "limits": {
+        "tension_n": {
+          "maximum": 0.08,
+          "margin": 0.025262874397439086,
+          "passes": true
+        },
+        "extension_m": {
+          "maximum": 0.15,
+          "margin": 0.040525748794878164,
+          "passes": true
+        }
+      },
+      "passes": true
+    }
+  },
+  {
+    "waypoints": [
+      "folded",
+      "tilted"
+    ],
+    "intervals_per_segment": 20,
+    "anchor_world_m": [
+      0.2,
+      0,
+      -0.2
+    ],
+    "rest_length_m": 0.35,
+    "samples": 21,
+    "passing_corners": 8,
+    "worst_shift_m": [
+      0.0005,
+      0.0005,
+      0.0005
+    ],
+    "peak": {
+      "segment_index": 0,
+      "start": "folded",
+      "end": "tilted",
+      "fraction": 0.35,
+      "joint_angles_rad": [
+        0.13999999999999999,
+        0.31499999999999995,
+        -0.6299999999999999,
+        0.24499999999999997,
+        0.24499999999999997,
+        0.06999999999999999
+      ],
+      "point_world_m": [
+        0.6808095445386891,
+        0.05156856060423062,
+        -0.09853063728387665
+      ],
+      "length_m": 0.49409833650024576,
+      "tension_n": 0.07204916825012289,
+      "extension_m": 0.14409833650024578,
+      "limits": {
+        "tension_n": {
+          "maximum": 0.08,
+          "margin": 0.00795083174987711,
+          "passes": true
+        },
+        "extension_m": {
+          "maximum": 0.15,
+          "margin": 0.005901663499754212,
+          "passes": true
+        }
+      },
+      "passes": true
+    }
+  },
+  {
+    "waypoints": [
+      "folded",
+      "tilted"
+    ],
+    "intervals_per_segment": 100,
+    "anchor_world_m": [
+      0.2,
+      0,
+      -0.2
+    ],
+    "rest_length_m": 0.35,
+    "samples": 101,
+    "passing_corners": 8,
+    "worst_shift_m": [
+      0.0005,
+      0.0005,
+      0.0005
+    ],
+    "peak": {
+      "segment_index": 0,
+      "start": "folded",
+      "end": "tilted",
+      "fraction": 0.36,
+      "joint_angles_rad": [
+        0.144,
+        0.30399999999999994,
+        -0.6079999999999999,
+        0.252,
+        0.23199999999999996,
+        0.072
+      ],
+      "point_world_m": [
+        0.6816166507877708,
+        0.05179854553100589,
+        -0.10242031668107696
+      ],
+      "length_m": 0.4941249662097419,
+      "tension_n": 0.07206248310487096,
+      "extension_m": 0.1441249662097419,
+      "limits": {
+        "tension_n": {
+          "maximum": 0.08,
+          "margin": 0.007937516895129046,
+          "passes": true
+        },
+        "extension_m": {
+          "maximum": 0.15,
+          "margin": 0.005875033790258083,
+          "passes": true
+        }
+      },
+      "passes": true
+    }
+  },
+  {
+    "waypoints": [
+      "folded",
+      "tilted"
+    ],
+    "intervals_per_segment": 200,
+    "anchor_world_m": [
+      0.2,
+      0,
+      -0.2
+    ],
+    "rest_length_m": 0.35,
+    "samples": 201,
+    "passing_corners": 8,
+    "worst_shift_m": [
+      0.0005,
+      0.0005,
+      0.0005
+    ],
+    "peak": {
+      "segment_index": 0,
+      "start": "folded",
+      "end": "tilted",
+      "fraction": 0.36,
+      "joint_angles_rad": [
+        0.144,
+        0.30399999999999994,
+        -0.6079999999999999,
+        0.252,
+        0.23199999999999996,
+        0.072
+      ],
+      "point_world_m": [
+        0.6816166507877708,
+        0.05179854553100589,
+        -0.10242031668107696
+      ],
+      "length_m": 0.4941249662097419,
+      "tension_n": 0.07206248310487096,
+      "extension_m": 0.1441249662097419,
+      "limits": {
+        "tension_n": {
+          "maximum": 0.08,
+          "margin": 0.007937516895129046,
+          "passes": true
+        },
+        "extension_m": {
+          "maximum": 0.15,
+          "margin": 0.005875033790258083,
+          "passes": true
+        }
+      },
+      "passes": true
+    }
+  }
+]

@@ -77,3 +77,29 @@ def test_archived_hinge_scan_has_identical_neighbor_stops_on_both_cells():
             assert row["neighbor_stops_deg"]==[i/4 for i in (*range(64,70),*range(97,103))]
             assert row["false_accepts"]==12
             assert row["accepted"]-12==row["all_target"]-row["rejected_target"]==10
+
+
+def test_pivot_displacement_matches_rebased_glb_at_intermediate_angles(tmp_path):
+    from scripts.check_hinge_scan import track
+    from scripts.prepare_hinge_datum import build
+
+    angles = np.deg2rad([0, 16.25, 45, 88.25, 90])
+    original = track(REFERENCE, angles)
+    for dx in (-.005,.02):
+        path = tmp_path/f"shift{dx}.glb"
+        path.write_bytes(build(.2+dx))
+        offset = dx*np.column_stack((1-np.cos(angles),-np.sin(angles)))
+        np.testing.assert_allclose(track(path, angles),original+offset,atol=1e-8,rtol=0)
+
+
+def test_restored_hinge_scan_passes_both_cells_but_shifted_datum_loses_readings():
+    import json
+
+    report = json.loads(REFERENCE.with_name("hinge-web-413-recovery-scan.json").read_text())
+    assert len(report["samples"])==14
+    for row in report["samples"]:
+        assert row["false_accepts"]==0
+        if row["hinge"]=="CAD +0 mm":
+            assert row["all_target"]==row["accepted"]==361
+        else:
+            assert row["accepted"]<361

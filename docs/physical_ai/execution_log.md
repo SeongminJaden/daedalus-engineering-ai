@@ -12355,3 +12355,34 @@ per cell in a synthetic inspection sweep. This extends the reported
 hinge defect. Check the trajectory on a revised export. The guide
 and report list were reviewed. All 13 reports remained New without
 replies. No new submission or upload. Balance 43 credits.
+
+### Spring travel between waypoints
+
+2026-12-15. We [interpolated joint angles](../../core/assembly/README.md#check-a-sampled-path-between-named-poses)
+at the −63.335 mm clamp exit with the preceding 80 mN and 150 mm
+limits. For the original 500 mm lead, extended → folded → primary →
+tilted → extended reached 139.86 mm extension at the tilted pose.
+All eight installation corners passed at 801 sampled configurations.
+
+For a separate folded-to-tilted transfer we moved the anchor to
+(200, 0, −200) mm. The 320 mm lead passed both endpoints at all
+eight installation corners. Every corner failed during the transfer.
+
+| Free length | Samples | Peak extension | Peak tension | Passing corners |
+| ---: | ---: | ---: | ---: | ---: |
+| 320 mm | 2 | 139.47 mm | 69.74 mN | 8/8 |
+| 320 mm | 201 | 174.12 mm | 87.06 mN | 0/8 |
+| 350 mm | 201 | 144.12 mm | 72.06 mN | 8/8 |
+
+At 100 and 200 intervals the greatest sampled span occurred 36% along
+the segment. The 350 mm candidate leaves 5.88 mm extension margin.
+Run `python -m scripts.check_tether_travel` for the [grid comparison](offset-grip-travel.json).
+The eight attachments represent alternative installations. Only their
+individual geometric demands are used. The calculation excludes
+intermediate actuator sizing, collision, slack routing and dynamics.
+
+WEB jobs 413 and 400 [local pivot recovery](pai-2-compression.md#inspection-after-local-pivot-repair)
+restored every sampled inspection stop on both workcells. A revised
+service export remains to be checked when available. The guide and
+queue were reviewed. All 13 reports remained New without replies.
+No new job or report. Balance 43 credits.

@@ -1260,6 +1260,50 @@ def _spring_tethers(items):
     return items
 
 
+def _tether_geometry(tool,item):
+    point = transform_point(tool,item["point_m"])
+    delta = np.asarray(item["anchor_world_m"])-point
+    length = math.hypot(*delta)
+    stretch = length-item["rest_length_m"]
+    extension = max(0.,stretch)
+    return point,delta,length,stretch,extension,item["stiffness_n_m"]*extension
+
+
+def _sample_tether_path(arm,cases,tethers,spec):
+    if not tethers or not isinstance(spec,dict) or set(spec)!={"waypoints","intervals_per_segment"}:
+        raise ValueError("Spring path requires tethers, ordered named waypoints and intervals per segment")
+    path,n = spec["waypoints"],spec["intervals_per_segment"]
+    if (not isinstance(path,list) or len(path)<2 or any(not isinstance(p,str) or p not in cases for p in path)
+            or type(n) is not int or not 1<=n<=1000 or (len(path)-1)*n>10000):
+        raise ValueError("Use known waypoints, 1 to 1000 intervals per segment and up to 10001 samples")
+    peaks = {}
+    for index,(start,end) in enumerate(zip(path,path[1:])):
+        a,b = (np.asarray(cases[label]["joint_angles_rad"]) for label in (start,end))
+        for i in range(1 if index else 0,n+1):
+            t = i/n
+            q = a if i==0 else b if i==n else (1-t)*a+t*b
+            tool = forward_kinematics(arm,q).tool
+            for item in tethers:
+                point,_,length,_,extension,tension = _tether_geometry(tool,item)
+                name = item["name"]
+                if name not in peaks or length>peaks[name]["length_m"]:
+                    peaks[name] = dict(segment_index=index,start=start,end=end,fraction=t,joint_angles_rad=q.tolist(),
+                                       point_world_m=point.tolist(),length_m=length,tension_n=tension,extension_m=extension)
+    verdicts = []
+    for item in tethers:
+        row = peaks[item["name"]]
+        limits = {}
+        for field in ("tension_n","extension_m"):
+            if "max_"+field in item:
+                maximum = item["max_"+field]
+                limits[field] = dict(maximum=maximum,margin=maximum-row[field],passes=row[field]<=maximum)
+        row["limits"] = limits
+        row["passes"] = all(v["passes"] for v in limits.values()) if limits else None
+        if limits:
+            verdicts.append(row["passes"])
+    return dict(inputs=spec,samples_evaluated=1+(len(path)-1)*n,tethers=peaks,all_limits_pass=all(verdicts) if verdicts else None)
+
+
 def _holding_assessment(arm,rows,cases,load,size_payload,com_axis,direction,box,tolerance):
     density = get_material(arm.material_id).density_kg_m3
     g = gravity_vector()
@@ -1280,7 +1324,7 @@ def _holding_assessment(arm,rows,cases,load,size_payload,com_axis,direction,box,
         load.update(fixture_mass_kg=block["mass_kg"],fixture_com_m=block.get("com_m",block["center_m"]))
     if load.keys()&fixture_fields and not fixture_fields<=load.keys():
         raise ValueError("Supply fixture_mass_kg and fixture_com_m together")
-    if not fields<=load.keys() or load.keys()-fields-fixture_fields-{"section_overrides_m","bolt_hardware","cable_routes","cable_clearance","external_point_forces","spring_tethers"}:
+    if not fields<=load.keys() or load.keys()-fields-fixture_fields-{"section_overrides_m","bolt_hardware","cable_routes","cable_clearance","external_point_forces","spring_tethers","spring_tether_path"}:
         raise ValueError("Supply both tool and payload masses and local centers")
     fixed_bodies = [("tool_nm","tool_mass_kg","tool_com_m")]
     if fixture_fields<=load.keys():
@@ -1344,16 +1388,12 @@ def _holding_assessment(arm,rows,cases,load,size_payload,com_axis,direction,box,
         if tethers is not None:
             records = {}
             for item in tethers:
-                point = transform_point(tool,item["point_m"])
-                delta = np.asarray(item["anchor_world_m"])-point
-                length = math.hypot(*delta)
-                stretch = length-item["rest_length_m"]
-                tension = item["stiffness_n_m"]*max(0.,stretch)
+                point,delta,length,stretch,extension,tension = _tether_geometry(tool,item)
                 tether_direction = delta/length if length else None
                 applied = tension*tether_direction if length else np.zeros(3)
                 reaction = -position_jacobian(arm,q,point_world=point).T@applied
                 records[item["name"]] = dict(point_world_m=point.tolist(),length_m=length,slack_m=max(0.,-stretch),
-                        extension_m=max(0.,stretch),tension_n=tension,direction_world=tether_direction.tolist() if length else None,
+                        extension_m=extension,tension_n=tension,direction_world=tether_direction.tolist() if length else None,
                         force_world_n=applied.tolist(),holding_nm=dict(zip(names,map(float,reaction))))
                 record = records[item["name"]]
                 limits = {}
@@ -1441,6 +1481,8 @@ def _holding_assessment(arm,rows,cases,load,size_payload,com_axis,direction,box,
                 unrated.append(name)
         result["spring_tether_limits"] = dict(tethers=ratings,unrated_tethers=unrated,
                                               all_limits_pass=all(v["passes"] for v in ratings.values()) if ratings else None)
+    if "spring_tether_path" in load:
+        result["spring_tether_path"] = _sample_tether_path(arm,cases,tethers,load["spring_tether_path"])
     if bolts is not None:
         result["bolt_hardware"] = bolts
     if cables is not None:

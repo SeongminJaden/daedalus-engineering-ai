@@ -4856,6 +4856,33 @@ the four archived inputs above. The [scan](hinge-web-413-scan.json)
 checks their hashes. This offline fixture combines two existing exports.
 No sensor noise, cover occlusion or physical motion was modeled.
 
+### Inspection after local pivot repair
+
+We rebuilt the exported hinge around the retained CAD frame, reloaded
+the GLB and verified its digest against the earlier endpoint control.
+Across 361 stops on each cell, all nine rays reached the intended
+bushing and passed the height test at every stop. This local repair
+isolates the effect of the hinge frame. The service output is unchanged.
+
+To test registration sensitivity we displaced the restored pivot along
+local X while preserving the closed pose. A displacement d moves the
+sample center by (d(1 − cos θ), −d sin θ) in workcell XZ. The grid
+orientation stays fixed. Each column counts stops out of 361.
+
+| Pivot error | Source on target | Source height pass | Export on target | Export height pass |
+| ---: | ---: | ---: | ---: | ---: |
+| −5 mm | 353 | 327 | 352 | 339 |
+| 0 mm | 361 | 361 | 361 | 361 |
+| +5 mm | 361 | 204 | 361 | 205 |
+
+No tested offset admitted a wrong part through the height gate.
+The +5 mm results distinguish a correct part from the intended surface
+height. An identity check alone would miss these deviations. The
+[full sweep](hinge-web-413-recovery-scan.json) also includes ±10 and
+±20 mm controls. Run `python -m scripts.check_hinge_scan --recovery`
+with the archived inputs. The discrete offsets do not establish a
+continuous alignment tolerance.
+
 ### Restoring the inspection pivot from a retained design frame
 
 For job 413 the original CAD frame gives an explicit correction. Place a

@@ -1522,3 +1522,30 @@ def test_tether_design_limits_ties_unrated_and_independent_capacity():
     assert blocked["payload_capacity"]==plain["payload_capacity"]
     for bad in (dict(max_extension_m=-1),dict(max_tension_n=float("nan")),dict(max_tension_n=False)):
         with pytest.raises(ValueError): run(**bad)
+
+
+def test_sampled_tether_path_catches_interior_peak_and_leaves_payload_study_unchanged():
+    rows,masses,_=study_inputs()
+    for row in rows:
+        row.update(ratio=10.,blocked_output_transfer_factor=.5,motor_torque_rating_nm=40.,
+                   output_torque_rating_nm=150.,motor_continuous_torque_nm=20.)
+    poses={"left":[-1.,0,0,0,0,0],"right":[1.,0,0,0,0,0]}
+    tether=dict(name="spring",point_m=[0,0,0],anchor_world_m=[-1.,.15,0],rest_length_m=1.,stiffness_n_m=10.,
+                max_tension_n=5.,max_extension_m=.5)
+    base=dict(tool_mass_kg=0.,tool_com_m=[0]*3,payload_kg=0.,payload_com_m=[.01,0,0],spring_tethers=[tether])
+    def run(n,waypoints):
+        return drive_mount_gravity(rows,masses,poses,size_static_payload=True,
+                static_loads=dict(base,spring_tether_path=dict(waypoints=waypoints,intervals_per_segment=n)))["static_holding"]
+    ends=run(1,["left","right"])
+    assert ends["spring_tether_path"]["all_limits_pass"] and ends["spring_tether_limits"]["all_limits_pass"]
+    result=run(4,["left","right","left"])
+    path=result["spring_tether_path"]
+    assert result["payload_capacity"]==ends["payload_capacity"] and result["spring_tether_limits"]["all_limits_pass"]
+    assert path["samples_evaluated"]==9 and not path["all_limits_pass"]
+    row=path["tethers"]["spring"]
+    assert row["fraction"]==.5 and row["joint_angles_rad"]==[0]*6 and row["segment_index"]==0
+    assert row["tension_n"]==pytest.approx(10*(math.dist(row["point_world_m"],tether["anchor_world_m"])-1))
+    assert row["limits"]["extension_m"]["margin"]<0
+    for n,names in [(0,["left","right"]),(2,["left","missing"]),(1001,["left","right"]),(True,["left","right"])]:
+        with pytest.raises(ValueError):
+            run(n,names)

@@ -8994,3 +8994,19 @@ from joint holding and payload sizing. At a fixed pose the modeled tether
 geometry stays constant as workpiece mass varies. Unrated tethers are listed
 explicitly, and the overall design-limit verdict is null when no limits were
 specified. These results cover the supplied poses only.
+
+#### Check a sampled path between named poses
+
+Add `"spring_tether_path":{"waypoints":["extended","folded","tilted"],"intervals_per_segment":20}`
+to the preceding static load file. Each joint angle is interpolated linearly
+between the named poses. Shared segment endpoints are evaluated once. The
+example evaluates **41 configurations**. Its greatest sampled return-spring
+tension is **13.459885 N** at the tilted endpoint of the second segment.
+The record includes the path fraction, joint angles, world attachment point,
+extension, tension and signed margins at that sample.
+
+Read `static_holding.spring_tether_path.all_limits_pass` separately from the
+named-pose verdict. A run with one interval per segment checks only the
+waypoints. Finer grids can expose an interior overload. A passing sample
+set provides no bound between sampled configurations. The path check sizes
+neither actuator torque nor payload between the original named poses.
