@@ -1331,11 +1331,11 @@ def _payload_point_acceleration(fk,names,point,qd,qdd):
     return linear
 
 
-def _screw_free_approach(drive):
+def _screw_free_approach(drive,preload=None):
     spec = drive["free_approach"]
     keys = {"gap_reduction_m","time_budget_s","motor_max_speed_rad_s","motor_max_acceleration_rad_s2"}
-    if (not isinstance(spec,dict) or spec.keys()!=keys
-            or any(type(x) not in (int,float) or not math.isfinite(x) or x<0 for x in spec.values())):
+    if (not isinstance(spec,dict) or not keys<=spec.keys() or spec.keys()-keys-{"force_buildup"}
+            or any(type(spec[k]) not in (int,float) or not math.isfinite(spec[k]) or spec[k]<0 for k in keys)):
         raise ValueError("Free approach requires nonnegative finite gap reduction, time budget, motor speed and acceleration bounds")
     gap = Fraction(spec["gap_reduction_m"])
     turns = gap/(2*Fraction(drive["lead_per_jaw_m_per_rev"]))
@@ -1355,6 +1355,36 @@ def _screw_free_approach(drive):
                 minimum = math.nextafter(minimum,math.inf)
         plan.update(minimum_time_s=minimum,time_margin_s=spec["time_budget_s"]-minimum,
                     passes=spec["time_budget_s"]>=minimum)
+    if "force_buildup" in spec:
+        buildup = spec["force_buildup"]
+        keys = {"mean_preload_ramp_n_s","settling_allowance_s","ready_deadline_s"}
+        if (preload is None or not isinstance(buildup,dict) or buildup.keys()!=keys
+                or any(type(v) not in (float,int) or not math.isfinite(v) or v<0 for v in buildup.values())):
+            raise ValueError("Force buildup requires a specified preload and nonnegative finite ramp rate, settling time and ready deadline")
+        rate = buildup["mean_preload_ramp_n_s"]
+        ramp = Fraction(preload)/Fraction(rate) if rate else (None if preload else Fraction(0))
+        deadline = buildup["ready_deadline_s"]
+        ready = dict(target_mean_preload_per_jaw_n=preload,ramp_time_s=float(ramp) if ramp is not None else None,
+                     settling_allowance_s=buildup["settling_allowance_s"],ready_deadline_s=deadline,
+                     minimum_ready_time_s=None,time_margin_s=None,passes=False)
+        if not plan["feasible"] or ramp is None:
+            ready["status"] = "approach_infeasible" if not plan["feasible"] else "preload_ramp_unavailable"
+        else:
+            tail = ramp+Fraction(buildup["settling_allowance_s"])
+            # Compare the triangular motion's squared duration exactly before rounding the total.
+            def enough(total):
+                remaining = Fraction(total)-tail
+                if plan["profile"]=="triangular":
+                    return remaining>=0 and remaining**2>=4*travel/Fraction(accel)
+                return remaining>=(exact if plan["profile"]=="trapezoidal" else 0)
+            time = float(Fraction(minimum)+tail)
+            while not enough(time):
+                time = math.nextafter(time,math.inf)
+            while enough(math.nextafter(time,-math.inf)):
+                time = math.nextafter(time,-math.inf)
+            ready.update(minimum_ready_time_s=time,time_margin_s=deadline-time,passes=deadline>=time,
+                         status="within_deadline" if deadline>=time else "deadline_exceeded")
+        plan["force_buildup"] = ready
     return plan
 
 
@@ -1420,7 +1450,7 @@ def _parallel_jaw_inputs(spec):
                     required_motor_closing_torque_nm=float(demand),motor_torque_headroom_nm=float(rating-demand),
                     maximum_mean_preload_per_jaw_n=upper_float,passes=demand<=rating))
         if "free_approach" in drive:
-            screw[1]["free_approach"] = _screw_free_approach(drive)
+            screw[1]["free_approach"] = _screw_free_approach(drive,preload)
     return unit/np.linalg.norm(unit),mu,preload,spacing,midpoint,radius,pressure,max_force,screw
 
 

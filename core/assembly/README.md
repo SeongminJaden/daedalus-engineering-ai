@@ -9618,3 +9618,31 @@ budget by approximately 0.254 s. Shorter strokes can use a triangular
 speed profile. The acceleration limit is a supplied free-motion capability.
 The calculation excludes contact dynamics, preload buildup, jerk, and
 controller latency. The caller allocates this time in the handling schedule.
+
+#### Estimate the time from approach start to a settled preload
+
+After the jaws stop at contact, the serial timing model raises the mean
+per-jaw preload from zero at a supplied constant rate, then waits for a
+specified settling time. The ready deadline is measured from the start
+of free approach. The following rate and settling time are illustrative.
+
+```sh
+jq '.static_holding_path.parallel_jaw_grasp.opposed_screw_drive.free_approach.force_buildup={
+      mean_preload_ramp_n_s:1000,settling_allowance_s:0.05,ready_deadline_s:1.35}' \
+  /tmp/daedalus-screw-approach.json > /tmp/daedalus-screw-ready.json
+d=docs/physical_ai
+.venv/bin/python -m projects.manipulator.drive_mount_gravity \
+  "$d/offset-grip-flex-bom.csv" "$d/offset-grip-flex-masses.json" \
+  "$d/offset-grip-mount-poses.json" --static-loads /tmp/daedalus-screw-ready.json \
+  | jq '.static_holding.static_holding_path.parallel_jaw_grasp.soft_finger_pad.opposed_screw_drive.free_approach |
+        {approach_budget_passes:.passes,force_buildup}'
+```
+
+At 1,000 N/s per jaw, reaching the commanded 270 N takes **0.270 s**.
+Combining the unloaded approach, the ramp and 0.050 s settling gives a
+minimum ready time of **1.323983 s** (rounded upward). The 1.35 s overall
+deadline has **0.026018 s** margin. The separate 0.75 s approach budget
+is still exceeded, and the screw torque rating still limits tracking
+headroom. The ramp rate and settling allowance require measured
+force-versus-time data for the actual controller, part and pads. This
+estimate covers the timing sequence only.

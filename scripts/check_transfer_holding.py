@@ -5,7 +5,8 @@ from pathlib import Path
 from projects.manipulator.drive_mount_gravity import drive_mount_gravity, read_bom
 
 
-def study(data, *, placement=False, capacity=False, acceleration=False, timed=False, speed=False, rotor=False, envelopes=False, rms=False, cycle=False, release=False, pickup=False, grasp=False, contacts=False, pads=False, pressure=False, preload_range=False, tracking=False, grid=False, jaw_limit=False, screw=False, approach=False):
+def study(data, *, placement=False, capacity=False, acceleration=False, timed=False, speed=False, rotor=False, envelopes=False, rms=False, cycle=False, release=False, pickup=False, grasp=False, contacts=False, pads=False, pressure=False, preload_range=False, tracking=False, grid=False, jaw_limit=False, screw=False, approach=False, ready=False):
+    approach = approach or ready
     screw = screw or approach
     jaw_limit = jaw_limit or screw
     grid = grid or jaw_limit
@@ -91,6 +92,9 @@ def study(data, *, placement=False, capacity=False, acceleration=False, timed=Fa
                             if approach:
                                 cases = [(.4,17,300.,15,420,.110,ratio,gap)
                                          for ratio,gap in ((3,.024),(4,.024),(5,.024),(6,.024),(4,.006))]
+                            if ready:
+                                cases = [(.4,17,p,15,420,.110,4,.024,rate)
+                                         for p,rate in ((270,1000),(285,1000),(300,1000),(300,1013),(300,1014))]
                             for mu,radius_mm,preload,*settings in cases:
                                 spec["parallel_jaw_grasp"] = dict(jaw_normal_tool=[0,1,0],friction_coefficient=mu,
                                     preload_per_jaw_n=preload,contact_spacing_m=.08,contact_midpoint_tool_m=midpoint,
@@ -112,6 +116,9 @@ def study(data, *, placement=False, capacity=False, acceleration=False, timed=Fa
                                     drive["motor_to_screw_ratio"] = settings[3]
                                     drive["free_approach"] = dict(gap_reduction_m=settings[4],time_budget_s=1.05,
                                         motor_max_speed_rad_s=200,motor_max_acceleration_rad_s2=800)
+                                if ready:
+                                    drive["free_approach"]["force_buildup"] = dict(
+                                        mean_preload_ramp_n_s=settings[5],settling_allowance_s=.05,ready_deadline_s=1.35)
                                 report = drive_mount_gravity(bom,masses,poses,static_loads=trial)["static_holding"]
                                 grasp_result = report["static_holding_path"]["parallel_jaw_grasp"]
                                 if preload_range:
@@ -120,6 +127,11 @@ def study(data, *, placement=False, capacity=False, acceleration=False, timed=Fa
                                     assert pad["passes"] == interval["specified_preload_passes"]
                                     if screw:
                                         interval = dict(interval,opposed_screw_drive=pad["opposed_screw_drive"])
+                                        if ready:
+                                            motion = pad["opposed_screw_drive"]["free_approach"]
+                                            interval["ready_and_grip_pass"] = (motion["passes"] and
+                                                motion["force_buildup"]["passes"] and
+                                                interval["command_tracking"]["command_grid"]["specified_command_passes"])
                                     elif jaw_limit:
                                         interval = dict(interval,jaw_force=pad["jaw_force"])
                                     rows.append(dict(center_m=center,inputs=grasp_result["inputs"],**interval))
@@ -245,6 +257,7 @@ if __name__=="__main__":
     import argparse
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--ready",action="store_true",help="Check approach, preload ramp and settling against a pickup deadline")
     mode.add_argument("--approach",action="store_true",help="Compare screw reductions against approach time and force constraints")
     mode.add_argument("--screw",action="store_true",help="Size an opposed screw for the 17 mm pads")
     mode.add_argument("--jaw-limit",action="store_true",help="Compare per-jaw reaction limits at 15 N command increments")

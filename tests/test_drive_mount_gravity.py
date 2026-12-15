@@ -2212,3 +2212,22 @@ def test_opposed_screw_rest_to_rest_gap_timing_shape_boundary_and_disabled_axes(
     assert run(.3,t)["passes"] and not run(.3,math.nextafter(t,0.))["passes"]
     for bad in (-.1,True,math.inf):
         with pytest.raises(ValueError): run(bad,1.)
+
+
+def test_opposed_screw_ready_deadline_serial_ramp_settle_and_separate_approach_budget():
+    from projects.manipulator.drive_mount_gravity import _screw_free_approach
+    def run(gap=1.,rate=100.,preload=20.,settle=.3,deadline=1.5,accel=4.):
+        return _screw_free_approach(dict(lead_per_jaw_m_per_rev=math.pi,motor_to_screw_ratio=1.,
+                    free_approach=dict(gap_reduction_m=gap,time_budget_s=.4,motor_max_speed_rad_s=2.,
+                        motor_max_acceleration_rad_s2=accel,force_buildup=dict(mean_preload_ramp_n_s=rate,
+                        settling_allowance_s=settle,ready_deadline_s=deadline))),preload)
+    plan = run()
+    assert not plan["passes"] and plan["force_buildup"]["passes"]
+    assert plan["force_buildup"]["minimum_ready_time_s"]==1.5
+    assert not run(deadline=math.nextafter(1.5,0.))["force_buildup"]["passes"]
+    assert run(gap=3.)["force_buildup"]["minimum_ready_time_s"]==2.5
+    assert run(rate=0.)["force_buildup"]["status"]=="preload_ramp_unavailable"
+    assert run(accel=0.)["force_buildup"]["status"]=="approach_infeasible"
+    assert run(gap=0.,preload=0.,rate=0.,settle=0.,deadline=0.)["force_buildup"]["passes"]
+    for invalid in (-1.,True,math.nan):
+        with pytest.raises(ValueError): run(rate=invalid)

@@ -4883,6 +4883,36 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Rotating the sensor window
+
+The axis-aligned 6.15 mm span includes empty space beside the two
+outermost sites. We projected the corners of all eight swept spots
+onto a square field at integer roll angles from 0° through 89°.
+The field alone rotates. Spot shapes, registrations and sampled
+locations remain fixed in the probe frame. The square repeats every
+90°, so a single roll works across the four approach directions.
+
+| Roll | Required side after recentering | Side at original center |
+| ---: | ---: | ---: |
+| 44° | 4.549 mm | 5.244 mm |
+| 45° | 4.476 mm | 5.183 mm |
+| 46° | 4.549 mm | 5.244 mm |
+
+Only 45° fit a 4.5 mm square on this grid. The center moves from
+(−0.500, 1.985) to (−1.000, 1.985) mm in local pattern coordinates.
+At 45° the extreme corner lies 2.985 + 0.090 + 0.090 mm away in
+Manhattan distance, requiring a square side of 3.165√2 mm.
+Approximately 12 µm remains per edge after including the original
+registration and spot bounds. A full degree of roll error exhausts
+that margin even with recentering.
+
+The offline model retains all 13 baseline IDs under each single blocked
+direction using the previous mixed schedules. Sensor distortion, roll
+calibration and the ability to keep the original sampling grid fixed
+under camera rotation need separate verification. Run
+`python -m scripts.check_three_visits --roll` for the
+[window and schedule checks](workcell-web-400-probe-roll.json).
+
 ### Sensor field for mirrored sites
 
 How much of the inspection plane must a single exposure cover?

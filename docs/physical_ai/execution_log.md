@@ -13089,3 +13089,31 @@ WEB job 400 [sensor field replay](pai-2-compression.md#sensor-field-for-mirrored
 identified the 6.15 mm long-axis requirement for complete mirrored
 passes. The WEB guide and queue were checked. All 13 reports remained
 New without replies. No upload or new report. Balance 43 credits.
+
+### Pickup deadline after force buildup
+
+We extended the 4:1 reduction example with a [serial preload ramp](../../core/assembly/README.md#estimate-the-time-from-approach-start-to-a-settled-preload).
+The unloaded 24 mm approach takes 1.003982 s against its 1.05 s budget.
+The jaws then build the commanded mean preload from zero and settle for
+50 ms. We assumed 1.35 s from approach start to pickup. The separate
+grip screen retains ±10 N tracking error, a 15 N increment, a 420 N
+per-contact limit and a 0.110 N·m closing torque limit.
+
+| Command | Assumed ramp | Ready time | Timing margin | Grip screen |
+| ---: | ---: | ---: | ---: | --- |
+| 270 N | 1000 N/s | 1.323982 s | +26.018 ms | Fail |
+| 285 N | 1000 N/s | 1.338982 s | +11.018 ms | Pass |
+| 300 N | 1000 N/s | 1.353982 s | −3.982 ms | Pass |
+| 300 N | 1013 N/s | 1.350132 s | −0.132 ms | Pass |
+| 300 N | 1014 N/s | 1.349840 s | +0.160 ms | Pass |
+
+At 1000 N/s only 285 N meets both checks among these commands.
+The 1014 N/s result illustrates the numerical crossover. Its small
+timing margin requires measured ramp variation and controller latency
+before hardware use. Run `python -m scripts.check_transfer_holding --ready`
+for the [combined checks](offset-grip-transfer-ready.json).
+
+WEB job 400 [sensor roll](pai-2-compression.md#rotating-the-sensor-window)
+retained the mixed schedules within a recentered 4.5 mm square at 45°.
+The guide and report queue were checked. All 13 reports remained New
+without replies. No uploads or new reports. Balance 43 credits.

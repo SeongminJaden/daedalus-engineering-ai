@@ -505,3 +505,21 @@ def test_probe_window_respects_rotated_spots_and_reproduces_controls():
         for plan in case["plans"]:
             for stop in plan["schedule"]:
                 assert not stop["eight_site"] or stop["angle_deg"] in case["paired_deg"]
+
+
+def test_sensor_roll_requires_recentring_and_keeps_quarter_turn_coverage():
+    import json
+    import math
+    from scripts.check_three_visits import study
+
+    data = REFERENCE.parent
+    report = study(data,roll=True)
+    assert report==json.loads((data/"workcell-web-400-probe-roll.json").read_text())
+    assert report["usable_deg"]==[45]
+    assert report["minimum_fixed_center_side_um"]>4500
+    assert report["best"]["center_um"]==[-1000,1985]
+    # A 45 degree square is a diamond in the pattern frame.
+    assert math.isclose(report["best"]["side_um"],(2985+90+90)*math.sqrt(2),abs_tol=1e-6)
+    assert report["plans"]==study(data,recover=True)["cases"]
+    for row in report["neighbors"]:
+        assert row["side_um"]>4500

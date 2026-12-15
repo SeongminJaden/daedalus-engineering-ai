@@ -65,7 +65,33 @@ def field_study(rows, offsets):
     return dict(four_site_um=narrow,eight_site_um=wide,cases=cases)
 
 
-def study(data, recover=False, field=False):
+def roll_study(rows, offsets):
+    import numpy as np
+    from scripts.check_bushing_transfer import mirrored_offsets
+
+    # Keep spot locations and registration axes fixed. Rotate only the sensor window.
+    points = mirrored_offsets(np.array(offsets))
+    corners = (points[:,None,:]+np.array(list(product((-90,90),repeat=2)))).reshape(-1,2)
+    center = (corners.min(axis=0)+corners.max(axis=0))/2
+    trials = []
+    for angle in range(90):
+        c,s = np.cos(np.deg2rad(angle)),np.sin(np.deg2rad(angle))
+        axes = np.array([[c,-s],[s,c]])
+        projected = corners @ axes
+        lo,hi = projected.min(axis=0),projected.max(axis=0)
+        trials.append(dict(angle_deg=angle,side_um=round(float(max(hi-lo)),6),
+                           center_um=np.round(((lo+hi)/2) @ axes.T,6).tolist(),
+                           fixed_center_side_um=round(float(2*np.abs(projected-center@axes).max()),6)))
+    best = min(trials,key=lambda r:r["side_um"])
+    side = 4500
+    usable = [r["angle_deg"] for r in trials if r["side_um"]<=side]
+    return dict(field_side_um=side,best=best,original_center_um=center.tolist(),
+                usable_deg=usable,minimum_fixed_center_side_um=min(r["fixed_center_side_um"] for r in trials),
+                neighbors=[r for r in trials if abs(r["angle_deg"]-best["angle_deg"])==1],
+                plans=[recovery(rows,b) for b in range(4)] if usable else [])
+
+
+def study(data, recover=False, field=False, roll=False):
     path = data/"workcell-web-400-mirror.json"
     prior = json.loads(path.read_bytes())
     base = json.loads((data/"workcell-web-400-quarter-turns.json").read_text())
@@ -74,12 +100,15 @@ def study(data, recover=False, field=False):
         r["name"]!=b["name"] or r["minimum_outliers"]!=b["minimum_outliers"]
         for r,b in zip(rows,base["rows"],strict=True)):
         raise ValueError("Four-visit control mismatch")
-    if recover or field:
+    if recover or field or roll:
         if any(prior[k]!=base[k] for k in ("step_um","offsets_um")) or any(
                 len(r["paired"])!=4 or any(not s<=p<=s+4 for s,p in
                 zip(r["minimum_outliers"],r["paired"],strict=True)) for r in rows):
             raise ValueError("Inconsistent paired control")
-        result = field_study(rows,prior["offsets_um"]) if field else dict(cases=[recovery(rows,b) for b in range(4)])
+        if roll or field:
+            result = (roll_study if roll else field_study)(rows,prior["offsets_um"])
+        else:
+            result = dict(cases=[recovery(rows,b) for b in range(4)])
         return dict(sha256=prior["sha256"],mirror_report_sha256=hashlib.sha256(path.read_bytes()).hexdigest(),**result)
     cases = [dict(eight_site_deg=90*p,omitted_deg=90*s,coverage=scores(rows,p,s))
              for p,s in permutations(range(4),2)]
@@ -99,6 +128,7 @@ def study(data, recover=False, field=False):
 if __name__=="__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--roll",action="store_true",help="Check the mirrored pattern in a rotated square sensor window")
     mode.add_argument("--field",action="store_true",help="Constrain paired visits by a fixed sensor field")
     mode.add_argument("--recover",action="store_true",help="Mix four and eight sites after losing one approach")
     print(json.dumps(study(Path("docs/physical_ai"),**vars(parser.parse_args())),indent=2))
