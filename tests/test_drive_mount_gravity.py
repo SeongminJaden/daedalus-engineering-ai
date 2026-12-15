@@ -1467,3 +1467,30 @@ def test_world_force_at_tool_point_matches_gravity_mass_and_capacity_at_all_pose
     for invalid in (None,False,"base","WORLD"):
         with pytest.raises(ValueError,match="force_frame"):
             run(external_point_forces=[dict(item,force_frame=invalid)])
+
+
+def test_pose_dependent_tether_replays_world_force_and_slack_capacity():
+    rows,masses,names=study_inputs()
+    for row in rows:
+        row.update(ratio=10.,blocked_output_transfer_factor=.5,motor_torque_rating_nm=40.,
+                   output_torque_rating_nm=150.,motor_continuous_torque_nm=20.)
+    base=dict(tool_mass_kg=.1,tool_com_m=[0]*3,payload_kg=2.,payload_com_m=[.04,0,0])
+    item=dict(name="pull",point_m=[.02,0,0],anchor_world_m=[.7,-.1,.03],stiffness_n_m=50,rest_length_m=.1)
+    def run(**patch):
+        return drive_mount_gravity(rows,masses,{"home":[0]*6},static_loads=dict(base,**patch),size_static_payload=True)["static_holding"]
+    out=run(spring_tethers=[item])
+    tether=out["poses"]["home"]["spring_tethers"]["pull"]
+    distance=math.dist(tether["point_world_m"],item["anchor_world_m"])
+    assert tether["tension_n"]==pytest.approx(50*(distance-.1))
+    force=[50*(distance-.1)*(b-a)/distance for a,b in zip(tether["point_world_m"],item["anchor_world_m"])]
+    replay=run(external_point_forces=[dict(name="force",point_m=item["point_m"],force_frame="world",force_n=force)])
+    assert out["payload_capacity"]["peak"]["maximum_payload_kg"]==pytest.approx(replay["payload_capacity"]["peak"]["maximum_payload_kg"])
+    for axis in names:
+        assert tether["holding_nm"][axis]==pytest.approx(replay["poses"]["home"]["external_force_holding_nm"]["force"][axis])
+    slack=run(spring_tethers=[dict(item,anchor_world_m=tether["point_world_m"])])
+    dead=slack["poses"]["home"]["spring_tethers"]["pull"]
+    assert dead["direction_world"] is None and dead["slack_m"]==.1 and dead["tension_n"]==0
+    assert slack["payload_capacity"]["peak"]==run()["payload_capacity"]["peak"]
+    for patch in (dict(rest_length_m=-1),dict(stiffness_n_m=0),dict(anchor_world_m=[0,0])):
+        with pytest.raises(ValueError):
+            run(spring_tethers=[dict(item,**patch)])

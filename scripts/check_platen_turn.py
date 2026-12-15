@@ -69,8 +69,37 @@ def averaging_counts(loads,step):
     return rows
 
 
-def study(data,*,schedule=False,confirmation=False,averaging=False):
-    schedule = schedule or averaging
+def periodic_response(loads,decay):
+    """Steady-state exponential readout with one held input per tick."""
+    if not 0 <= decay < 1:
+        raise ValueError("Decay must lie in [0, 1)")
+    weights = decay**np.arange(len(loads))
+    previous = weights @ loads[::-1] / weights.sum()
+    result = np.empty_like(loads,dtype=float)
+    for i,load in enumerate(loads):
+        previous = decay*previous+(1-decay)*load
+        result[i] = previous
+    return result
+
+
+def lag_counts(loads,step):
+    rows = []
+    for direction in (1,-1):
+        ordered = loads[::direction]
+        for tau in (0.,.25,.5,1.,2.,4.):
+            trace = periodic_response(ordered,np.exp(-step/tau) if tau else 0.)
+            adverse = confirmation_counts(trace,step)[-1]
+            shift = int(trace[:,2].argmax()-ordered[:,2].argmax())
+            n = len(trace)
+            rows.append(dict(direction=direction,time_constant_deg=tau,
+                             peak=trace[:,2].max(),peak_shift_along_travel_deg=((shift+n//2)%n-n//2)*step,
+                             protected_ticks=adverse["protected_ticks"],
+                             misses_at_half_degree=adverse["counts"][0]["misses"]))
+    return rows
+
+
+def study(data,*,schedule=False,confirmation=False,averaging=False,lag=False):
+    schedule = schedule or averaging or lag
     schedule = schedule or confirmation
     def read(key):
         return json.loads((data/f"workcell-web-400-{key}.json").read_text())
@@ -126,6 +155,8 @@ def study(data,*,schedule=False,confirmation=False,averaging=False):
                               right_share=[forces(lo)[2],forces(hi)[2]]))
         report[label] = dict(adjacent_gap_lower_mm=floor-max(tops),majority_count=int((right>.5).sum()),
                              peak_deg=angles[peak]%360,peak_loads=loads[peak].tolist(),transitions=edges)
+        if lag:
+            report[label]["lag"] = lag_counts(loads,step)
         if averaging:
             report[label]["averaging"] = averaging_counts(loads,step)
         if confirmation:
@@ -142,5 +173,6 @@ if __name__=="__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--schedule",action="store_true",help="Check inspection pitches on a 0.05 degree grid")
     parser.add_argument("--confirmation",action="store_true",help="Require consecutive hits under gain and angular errors")
+    parser.add_argument("--lag",action="store_true",help="Compare causal readout in both rotation directions")
     parser.add_argument("--averaging",action="store_true",help="Check centered angular averaging before the majority test")
     print(json.dumps(study(Path("docs/physical_ai"),**vars(parser.parse_args())),indent=2,allow_nan=False))

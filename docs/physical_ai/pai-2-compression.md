@@ -3596,6 +3596,35 @@ Run `python -m scripts.check_platen_turn --averaging` to replay the
 describe filtering of a static angular trace. Sensor response and
 the dynamics of a moving platen remain unmeasured.
 
+#### Rotation direction and readout lag
+
+Does reversing the roller change the alarm when the readout retains
+past samples? We replayed the +9 mm shift in both directions. For
+each channel the current reading is a fraction a of the previous
+reading plus (1 − a) of the current load, with a = exp(−0.05° / τ).
+Here τ is angular speed magnitude times sensor time constant. The
+input is held for one grid step. A geometric sum over the preceding
+turn initializes the periodic state and removes start-up transients.
+
+| τ | Forward peak | Reverse peak | Forward possible misses | Reverse possible misses |
+| ---: | ---: | ---: | ---: | ---: |
+| 0° | 51.847% | 51.847% | 0/10 | 0/10 |
+| 0.5° | 51.223% | 51.108% | 2/10 | 2/10 |
+| 1° | 50.677% | 50.711% | 10/10 | 8/10 |
+| 2° | 49.768% | 50.007% | 10/10 | 10/10 |
+
+Peaks use nominal gain. Misses count starts that can lose three
+consecutive majority readings under the same ±1% gain and ±0.10°
+position errors at 0.5° spacing. Forward follows increasing angle.
+At 2° the reverse peak clears half by only 0.007 percentage points.
+The source never reaches half. The 0.05° discretization and assumed
+filter limit interpretation of such a small crossing.
+
+Run `python -m scripts.check_platen_turn --lag` for the
+[direction sweep](workcell-web-400-platen-lag-13.json). These are
+filtered static equilibria. No physical sensor or rotating fixture
+was measured.
+
 #### Which roller profiles reproduce the high central load?
 
 We evaluated all eight combinations of source and WEB roller profiles

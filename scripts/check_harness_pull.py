@@ -1,4 +1,4 @@
-"""Static tool-frame load from an external tether at a harness clamp."""
+"""Compare prescribed forces and anchored spring loads at a harness clamp."""
 import json
 from itertools import product
 from pathlib import Path
@@ -6,7 +6,7 @@ from pathlib import Path
 from projects.manipulator.drive_mount_gravity import drive_mount_gravity,read_bom
 
 
-def study(data,*,frames=False):
+def study(data,*,frames=False,tethers=False):
     def read(key):
         return json.loads((data/f"offset-grip-{key}.json").read_text())
 
@@ -26,7 +26,9 @@ def study(data,*,frames=False):
         tests = [(f,"tool") for f in sorted((-1.,-.5,-.1,0.,.1,.5,1.,*probe))]
         if frames:
             tests = list(product((-.5,-.1,.06,.1,.5),("tool","world")))
-        for force,frame in tests:
+        if tethers:
+            tests = [(rest,"spring") for rest in (.20,.30,.40,.50,.60)]
+        for setting,frame in tests:
             cases = []
             for shift in product(*zip(*limits)):
                 def moved(point):
@@ -34,27 +36,44 @@ def study(data,*,frames=False):
                 cable = dict(name="harness",linear_density_kg_m=install["linear_density_kg_m"],
                              bend_radii_m=install["bend_radii_m"],
                              points_m=list(map(moved,[[.02,0,0],[.02,y,0],[.20,y,0],[.20,0,0]])))
-                pull = dict(name="tether",point_m=moved([.11,y,0]),force_n=[0,0,force],force_frame=frame)
+                point = moved([.11,y,0])
                 trial = dict(load,cable_routes=[cable])
-                if force:
-                    trial["external_point_forces"] = [pull]
+                if tethers:
+                    trial["spring_tethers"] = [dict(name="lead",point_m=point,
+                        anchor_world_m=[.60,.20,.25],rest_length_m=setting,stiffness_n_m=0.5)]
+                elif setting:
+                    trial["external_point_forces"] = [dict(name="tether",point_m=point,
+                                                           force_n=[0,0,setting],force_frame=frame)]
                 result = drive_mount_gravity(bom,masses,poses,static_loads=trial,size_static_payload=True,
                                              payload_com_tolerance_m=[.0004]*3)["static_holding"]
                 cap = result["payload_capacity"]["placement_tolerance"]["continuous_proxy"]
+                if cap["maximum_payload_kg"] is None:
+                    raise ValueError(f"No common payload for {frame=} {setting=} {shift=}")
                 w = cap["upper_witnesses"][0]
                 wrist = result["poses"]["tilted"]["joints"]["j6_tool_roll"]["components_nm"]
-                cases.append(dict(y_mm=candidate["y_mm"],force_z_n=force,shift_m=shift,
-                                  wrist_reaction_nm=wrist.get("external_forces_nm",0),
+                cases.append(dict(y_mm=candidate["y_mm"],shift_m=shift,
+                                  wrist_reaction_nm=wrist.get("tethers_nm" if tethers else "external_forces_nm",0),
                                   joint=w["joint"],pose=w["pose"],
                                   reserve_g=1000*(cap["maximum_payload_kg"]-load["payload_kg"])))
+                if tethers:
+                    case = cases[-1]
+                    case["rest_length_m"] = setting
+                    case["tension_n"] = {k:v["spring_tethers"]["lead"]["tension_n"]
+                                         for k,v in result["poses"].items()}
+                else:
+                    cases[-1]["force_z_n"] = setting
             rows.append(min(cases,key=lambda r:r["reserve_g"]))
+            if tethers or frames:
+                rows[-1]["maximum_corner_reserve_g"] = max(r["reserve_g"] for r in cases)
             if frames:
-                rows[-1].update(force_frame=frame,maximum_corner_reserve_g=max(r["reserve_g"] for r in cases))
+                rows[-1]["force_frame"] = frame
     return dict(payload_kg=load["payload_kg"],rows=rows)
 
 
 if __name__=="__main__":
     import argparse
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--frames",action="store_true",help="Compare tool-following and world-fixed Z forces")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--tethers",action="store_true",help="Sweep free length at a fixed world anchor")
+    mode.add_argument("--frames",action="store_true",help="Compare tool-following and world-fixed Z forces")
     print(json.dumps(study(Path("docs/physical_ai"),**vars(parser.parse_args())),indent=2,allow_nan=False))

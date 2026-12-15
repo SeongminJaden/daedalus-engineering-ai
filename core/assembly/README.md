@@ -8958,3 +8958,23 @@ from **−0.020000 to −0.035571 N·m**. The peak workpiece capacity over the
 same pose set changes from **21.242584 to 21.207444 kg**. A world-frame force
 of mass times gravity at a tool point gives the same static holding moment as
 that point mass. Choose one representation for a given physical load.
+
+#### Attach a tension-only spring to a fixed world anchor
+
+Add a tether to the preceding cable load case and rerun the static capacity
+command. The point is in tool coordinates and the anchor in world coordinates.
+
+```sh
+jq '.spring_tethers=[{name:"return",point_m:[.08,.03,.02],anchor_world_m:[.684,.08,.02],
+    rest_length_m:.08,stiffness_n_m:50}]' /tmp/daedalus-cable-loads.json > /tmp/daedalus-tether.json
+```
+
+The attachment lies 100 mm from the anchor at extension. The 80 mm rest
+length and 50 N/m stiffness produce **1.000 N** toward the anchor and
+**+0.684 N·m** of shoulder holding torque. The folded pose develops
+**2.095694 N**. Across the supplied poses the peak holding constraints admit
+no common payload mass for this tether. Each pose reports length, slack,
+extension, force and signed joint reactions under `spring_tethers`.
+At or below rest length the force is zero. The calculation assumes a direct
+line between endpoints, a fixed pose, and a massless linear spring. It
+excludes pretension, pulleys, damping, travel stops and structural deflection.

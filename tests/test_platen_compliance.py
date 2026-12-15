@@ -2006,3 +2006,17 @@ def test_angular_average_preserves_load_and_wraps_across_zero():
         assert rows[0]["peak"]==pytest.approx(baseline[key]["peak_loads"][2])
         assert rows[0]["misses_at_half_degree"]==baseline[key]["confirmation"][-1]["counts"][0]["misses"]
         assert all(r["protected_ticks"]<=r["majority_ticks"] for r in rows)
+
+
+def test_periodic_response_preserves_force_and_obeys_recurrence_across_seam():
+    from scripts.check_platen_turn import periodic_response
+
+    loads = np.random.default_rng(400).dirichlet([1,2,3],size=17)
+    for decay in (0.,.5,.999):
+        for trace in (loads,loads[::-1]):
+            result = periodic_response(trace,decay)
+            assert result.sum(axis=1)==pytest.approx(np.ones(len(trace)))
+            assert result.mean(axis=0)==pytest.approx(trace.mean(axis=0))
+            assert result==pytest.approx(decay*np.roll(result,1,axis=0)+(1-decay)*trace)
+    with pytest.raises(ValueError):
+        periodic_response(loads,1.)

@@ -1,0 +1,205 @@
+{
+  "payload_kg": 20.61,
+  "rows": [
+    {
+      "y_mm": -63.335,
+      "shift_m": [
+        -0.0005,
+        0.0005,
+        0.0005
+      ],
+      "wrist_reaction_nm": 0.00625397644652261,
+      "joint": "j6_tool_roll",
+      "pose": "tilted",
+      "reserve_g": 232.94954440675397,
+      "rest_length_m": 0.2,
+      "tension_n": {
+        "extended": 0.04820951152422709,
+        "folded": 0.045507050821674694,
+        "primary": 0.046431668147585814,
+        "tilted": 0.21907484395975632
+      },
+      "maximum_corner_reserve_g": 237.24235972991892
+    },
+    {
+      "y_mm": -63.335,
+      "shift_m": [
+        -0.0005,
+        0.0005,
+        0.0005
+      ],
+      "wrist_reaction_nm": 0.004826615747895008,
+      "joint": "j6_tool_roll",
+      "pose": "tilted",
+      "reserve_g": 227.45758708136776,
+      "rest_length_m": 0.3,
+      "tension_n": {
+        "extended": 0.0,
+        "folded": 0.0,
+        "primary": 0.0,
+        "tilted": 0.16907484395975633
+      },
+      "maximum_corner_reserve_g": 231.78275037473028
+    },
+    {
+      "y_mm": -63.335,
+      "shift_m": [
+        -0.0005,
+        0.0005,
+        0.0005
+      ],
+      "wrist_reaction_nm": 0.0033992550492674073,
+      "joint": "j6_tool_roll",
+      "pose": "tilted",
+      "reserve_g": 221.96562975598155,
+      "rest_length_m": 0.4,
+      "tension_n": {
+        "extended": 0.0,
+        "folded": 0.0,
+        "primary": 0.0,
+        "tilted": 0.11907484395975632
+      },
+      "maximum_corner_reserve_g": 226.32314101954165
+    },
+    {
+      "y_mm": -63.335,
+      "shift_m": [
+        -0.0005,
+        0.0005,
+        0.0005
+      ],
+      "wrist_reaction_nm": 0.0019718943506398068,
+      "joint": "j6_tool_roll",
+      "pose": "tilted",
+      "reserve_g": 216.47367243059534,
+      "rest_length_m": 0.5,
+      "tension_n": {
+        "extended": 0.0,
+        "folded": 0.0,
+        "primary": 0.0,
+        "tilted": 0.06907484395975633
+      },
+      "maximum_corner_reserve_g": 220.86353166435302
+    },
+    {
+      "y_mm": -63.335,
+      "shift_m": [
+        -0.0005,
+        0.0005,
+        0.0005
+      ],
+      "wrist_reaction_nm": 0.0005445336520122058,
+      "joint": "j6_tool_roll",
+      "pose": "tilted",
+      "reserve_g": 210.9817151052127,
+      "rest_length_m": 0.6,
+      "tension_n": {
+        "extended": 0.0,
+        "folded": 0.0,
+        "primary": 0.0,
+        "tilted": 0.019074843959756338
+      },
+      "maximum_corner_reserve_g": 215.40392230916794
+    },
+    {
+      "y_mm": 55.0,
+      "shift_m": [
+        0.0005,
+        0.0005,
+        0.0005
+      ],
+      "wrist_reaction_nm": -0.005118474590998158,
+      "joint": "j6_tool_roll",
+      "pose": "tilted",
+      "reserve_g": -10.404671598269744,
+      "rest_length_m": 0.2,
+      "tension_n": {
+        "extended": 0.03728688029087121,
+        "folded": 0.025825752070864766,
+        "primary": 0.004316272308211869,
+        "tilted": 0.1851779551119244
+      },
+      "maximum_corner_reserve_g": -6.408579502089395
+    },
+    {
+      "y_mm": 55.0,
+      "shift_m": [
+        0.0005,
+        0.0005,
+        0.0005
+      ],
+      "wrist_reaction_nm": -0.0037364324931943257,
+      "joint": "j6_tool_roll",
+      "pose": "tilted",
+      "reserve_g": -5.08708352797882,
+      "rest_length_m": 0.3,
+      "tension_n": {
+        "extended": 0.0,
+        "folded": 0.0,
+        "primary": 0.0,
+        "tilted": 0.1351779551119244
+      },
+      "maximum_corner_reserve_g": -1.07414379412063
+    },
+    {
+      "y_mm": 55.0,
+      "shift_m": [
+        0.0005,
+        0.0005,
+        0.0005
+      ],
+      "wrist_reaction_nm": -0.002354390395390493,
+      "joint": "j6_tool_roll",
+      "pose": "tilted",
+      "reserve_g": 0.23050454231210438,
+      "rest_length_m": 0.4,
+      "tension_n": {
+        "extended": 0.0,
+        "folded": 0.0,
+        "primary": 0.0,
+        "tilted": 0.08517795511192439
+      },
+      "maximum_corner_reserve_g": 4.260291913844583
+    },
+    {
+      "y_mm": 55.0,
+      "shift_m": [
+        0.0005,
+        0.0005,
+        0.0005
+      ],
+      "wrist_reaction_nm": -0.0009723482975866609,
+      "joint": "j6_tool_roll",
+      "pose": "tilted",
+      "reserve_g": 5.548092612603028,
+      "rest_length_m": 0.5,
+      "tension_n": {
+        "extended": 0.0,
+        "folded": 0.0,
+        "primary": 0.0,
+        "tilted": 0.0351779551119244
+      },
+      "maximum_corner_reserve_g": 9.594727621809795
+    },
+    {
+      "y_mm": 55.0,
+      "shift_m": [
+        -0.0005,
+        0.0005,
+        0.0005
+      ],
+      "wrist_reaction_nm": 0.0,
+      "joint": "j6_tool_roll",
+      "pose": "tilted",
+      "reserve_g": 9.28933010141364,
+      "rest_length_m": 0.6,
+      "tension_n": {
+        "extended": 0.0,
+        "folded": 0.0,
+        "primary": 0.0,
+        "tilted": 0.0
+      },
+      "maximum_corner_reserve_g": 13.364651936498717
+    }
+  ]
+}

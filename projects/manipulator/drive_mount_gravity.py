@@ -1234,6 +1234,28 @@ def _external_forces(items):
     return items
 
 
+def _spring_tethers(items):
+    if not isinstance(items,list):
+        raise ValueError("Spring tethers must be a list")
+    names = set()
+    for item in items:
+        if not isinstance(item,dict) or set(item)!={"name","point_m","anchor_world_m","rest_length_m","stiffness_n_m"}:
+            raise ValueError("Supply tether name, attachment, world anchor, rest length and stiffness")
+        name = item["name"]
+        if not isinstance(name,str) or not name.strip() or name in names:
+            raise ValueError("Spring tether names must be nonempty and unique")
+        names.add(name)
+        for key in ("point_m","anchor_world_m"):
+            v = item[key]
+            if not isinstance(v,(list,tuple)) or len(v)!=3 or any(type(x) not in (int,float) or not math.isfinite(x) for x in v):
+                raise ValueError("Tether endpoints require finite XYZ")
+        for key in ("rest_length_m","stiffness_n_m"):
+            v = item[key]
+            if type(v) not in (int,float) or not math.isfinite(v) or v<0 or (key=="stiffness_n_m" and v==0):
+                raise ValueError("Tether rest length must be nonnegative and stiffness positive")
+    return items
+
+
 def _holding_assessment(arm,rows,cases,load,size_payload,com_axis,direction,box,tolerance):
     density = get_material(arm.material_id).density_kg_m3
     g = gravity_vector()
@@ -1244,6 +1266,7 @@ def _holding_assessment(arm,rows,cases,load,size_payload,com_axis,direction,box,
     block = None
     bolts = _bolt_hardware(load["bolt_hardware"]) if "bolt_hardware" in load else None
     cables = _cable_routes(load["cable_routes"]) if "cable_routes" in load else None
+    tethers = _spring_tethers(load["spring_tethers"]) if "spring_tethers" in load else None
     forces = _external_forces(load["external_point_forces"]) if "external_point_forces" in load else None
     if "fixture_block" in load:
         if fixture_fields&load.keys():
@@ -1253,7 +1276,7 @@ def _holding_assessment(arm,rows,cases,load,size_payload,com_axis,direction,box,
         load.update(fixture_mass_kg=block["mass_kg"],fixture_com_m=block.get("com_m",block["center_m"]))
     if load.keys()&fixture_fields and not fixture_fields<=load.keys():
         raise ValueError("Supply fixture_mass_kg and fixture_com_m together")
-    if not fields<=load.keys() or load.keys()-fields-fixture_fields-{"section_overrides_m","bolt_hardware","cable_routes","cable_clearance","external_point_forces"}:
+    if not fields<=load.keys() or load.keys()-fields-fixture_fields-{"section_overrides_m","bolt_hardware","cable_routes","cable_clearance","external_point_forces","spring_tethers"}:
         raise ValueError("Supply both tool and payload masses and local centers")
     fixed_bodies = [("tool_nm","tool_mass_kg","tool_com_m")]
     if fixture_fields<=load.keys():
@@ -1314,6 +1337,22 @@ def _holding_assessment(arm,rows,cases,load,size_payload,com_axis,direction,box,
                 world[item["name"]] = dict(point_m=point.tolist(),force_n=applied.tolist())
             components["external_forces_nm"] = [math.fsum(t[axis] for t in torques.values()) for axis in names]
             hardware_torque.update(external_force_holding_nm=torques,external_forces_world=world)
+        if tethers is not None:
+            records = {}
+            for item in tethers:
+                point = transform_point(tool,item["point_m"])
+                delta = np.asarray(item["anchor_world_m"])-point
+                length = math.hypot(*delta)
+                stretch = length-item["rest_length_m"]
+                tension = item["stiffness_n_m"]*max(0.,stretch)
+                tether_direction = delta/length if length else None
+                applied = tension*tether_direction if length else np.zeros(3)
+                reaction = -position_jacobian(arm,q,point_world=point).T@applied
+                records[item["name"]] = dict(point_world_m=point.tolist(),length_m=length,slack_m=max(0.,-stretch),
+                        extension_m=max(0.,stretch),tension_n=tension,direction_world=tether_direction.tolist() if length else None,
+                        force_world_n=applied.tolist(),holding_nm=dict(zip(names,map(float,reaction))))
+            hardware_torque["spring_tethers"] = records
+            components["tethers_nm"] = [math.fsum(r["holding_nm"][axis] for r in records.values()) for axis in names]
         origin_torque = -position_jacobian(arm,q,point_world=tool[:3,3]).T@g
         com = list(map(Fraction,load["payload_com_m"]))
         mass = Fraction(load["payload_kg"])

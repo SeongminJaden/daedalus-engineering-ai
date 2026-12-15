@@ -12299,3 +12299,33 @@ showed that a 3° window could hide three consecutive majority readings
 at every tested start. The guide and queue were checked. All 13 reports
 remained New without replies. No uploads or submissions. Balance
 remained 43 credits.
+
+### Spring length at the harness clamp
+
+2026-12-15. We added a [tension-only tether](../../core/assembly/README.md#attach-a-tension-only-spring-to-a-fixed-world-anchor)
+from the moving clamp to a world anchor at (600, 200, 250) mm.
+The example assumes 0.5 N/m stiffness, a straight free span and the
+previous 20.61 kg payload with ±0.4 mm placement uncertainty.
+An initial 5 N/m trial encountered an empty common capacity interval.
+The sweep below uses a softer hypothetical spring to compare margins.
+
+| Clamp Y | Rest length | Continuous proxy reserve across eight installation corners |
+| ---: | ---: | ---: |
+| +55 mm | 300 mm | −5.09 to −1.07 g |
+| +55 mm | 400 mm | +0.23 to +4.26 g |
+| +55 mm | 600 mm | +9.29 to +13.36 g |
+| −63.335 mm | 400 mm | +221.97 to +226.32 g |
+
+At +55 mm and 400 mm the limiting corner has a slack lead in three
+poses and 0.085 N tension in the tilted pose. Tool roll governs.
+The negative exit retains more margin if connector orientation permits.
+Tension varies nonlinearly with clamp translation. Sampled corners
+cannot certify the interior, travel clearance or dynamic operation.
+
+Run `python -m scripts.check_harness_pull --tethers` for the
+[ten route and length combinations](offset-grip-tethers.json).
+
+WEB job 400 [readout lag](pai-2-compression.md#rotation-direction-and-readout-lag)
+changed three-hit detection with rotation direction in the offline
+model. The WEB guide and report list were checked. All 13 reports
+remained New with no reply. No upload or new report. Balance 43 credits.

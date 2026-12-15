@@ -421,6 +421,8 @@ for alignment, straight length before bending and installation displacement.
 and compare joint reactions across mounting tolerances.
 [Compare tool and world force directions](docs/physical_ai/execution_log.md#force-direction-at-a-moving-clamp)
 at the same tool-fixed application point.
+[Size a spring tether](docs/physical_ai/execution_log.md#spring-length-at-the-harness-clamp)
+for a moving tool and a fixed anchor.
 [Translation and rotation trade-off](docs/physical_ai/execution_log.md#sizing-grasp-rotation).
 
 [Project website](https://SeongminJaden.github.io/daedalus-engineering-ai/) · [한국어 소개](KR.md) · [Physical AI development plan](docs/physical_ai/README.md)
@@ -886,6 +888,7 @@ Each row describes a task check on a synthetic source asset and its downloaded G
 | [Phase uncertainty · 400](docs/physical_ai/pai-2-compression.md#phase-uncertainty-with-a-middle-sensor) | A middle and right sensor pair first admitted ambiguity at ±2.5° neighbor phase uncertainty. All three sensors retained separation on the tested grid. |
 | [Unequal phase errors · 400](docs/physical_ai/pai-2-compression.md#different-phase-error-limits-on-each-side) | At 1° and 3° phase error limits, swapping the more precise side changed whether the middle and right force readings could distinguish the profiles. |
 | [Phase and load uncertainty · 400](docs/physical_ai/pai-2-compression.md#independent-loads-and-unequal-phase-errors) | Left and middle force readings separated the sampled cases at both phase allocations across nine load pairs. Middle and right did so only with tighter left phase bounds. |
+| [Readout lag · 400](docs/physical_ai/pai-2-compression.md#rotation-direction-and-readout-lag) | A 1° time constant left two reverse starts and zero forward starts with guaranteed three-hit detection on the simulated grid. |
 | [Angular averaging · 400](docs/physical_ai/pai-2-compression.md#angular-averaging-before-confirmation) | With a 3° averaging window, all ten starting offsets could miss three consecutive majority readings at 0.5° spacing. |
 | [Consecutive readings · 400](docs/physical_ai/pai-2-compression.md#confirming-a-majority-with-consecutive-readings) | At ±1% gain and ±0.10° angle error, 0.5° spacing detected three successive majority readings at all ten sampled starts. |
 | [Angular inspection schedule · 400](docs/physical_ai/pai-2-compression.md#angular-inspection-schedule) | A 5° inspection missed the majority load in 49 of 100 starts. A 2° inspection detected it at every sampled start under ±0.10° error. |
