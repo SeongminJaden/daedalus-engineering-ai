@@ -4883,6 +4883,30 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Closed routes on held-out trays
+
+We selected one of 24 closed inspection orders on 27 bushings and
+scored the remaining nine. Each of the four trays served once as the
+test tray. Ties favor the lexicographically first order. We chose
+two illustrative quarter-turn costs on opposite sides of the fitted
+1/20 crossover. Entries give total cost change relative to ascending
+angle order in units of one visit. Negative values indicate savings.
+
+| Lost readings per part | Quarter-turn cost 1/40 | Quarter-turn cost 1/10 |
+| ---: | ---: | ---: |
+| 0 | +0.10 | −4.20 |
+| 1 | +3.65 | +0.20 |
+| 2 | +4.45 | 0.00 |
+
+Only the lossless 1/10 scenario improved in aggregate, from 109.6
+to 105.4 visit equivalents. Even there, tray 0 cost 0.4 more.
+Keep ascending order for the two-loss check. All trays share one
+export, so these folds cannot establish transfer to another workcell.
+No elapsed times were measured.
+
+Run `python -m scripts.check_probe_order --held-out` for the
+[per-tray orders and exact costs](workcell-web-400-held-out.json).
+
 ### Inspection order and angular travel
 
 We replayed all 24 orders on the 36 archived bushings with the stopping

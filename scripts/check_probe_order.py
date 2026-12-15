@@ -53,7 +53,29 @@ def frontier(parts, losses, home):
     return rows
 
 
-def study(data, tradeoff=False):
+def transfer(parts, losses, ratio):
+    """Fit a closed route on three trays and score only the excluded tray."""
+    def cost(row):
+        return row["visits"] + ratio*row["quarter_turns"]
+
+    folds = []
+    for tray in range(4):
+        prefix = f"bushing-{tray}-"
+        train = [row for row in parts if not row["name"].startswith(prefix)]
+        held = [row for row in parts if row["name"].startswith(prefix)]
+        if len(held)!=9:
+            raise ValueError("Incomplete tray")
+        order = min(permutations(range(4)),key=lambda o:cost(evaluate(train,o,losses,True)))
+        result = evaluate(held,order,losses,True)
+        baseline = evaluate(held,range(4),losses,True)
+        folds.append(dict(tray=tray,**result,baseline_cost=str(cost(baseline)),
+                          delta=str(cost(result)-cost(baseline))))
+    return dict(losses=losses,ratio=str(ratio),folds=folds,
+                baseline_cost=str(sum(Fraction(r["baseline_cost"]) for r in folds)),
+                delta=str(sum(Fraction(r["delta"]) for r in folds)))
+
+
+def study(data, tradeoff=False, held_out=False):
     path = data/"workcell-web-400-quarter-turns.json"
     raw = path.read_bytes()
     prior = json.loads(raw)
@@ -62,6 +84,9 @@ def study(data, tradeoff=False):
         raise ValueError("Expected the complete four-visit control")
     report = []
     for losses in range(3):
+        if held_out:
+            report.extend(transfer(parts,losses,r) for r in (Fraction(1,40),Fraction(1,10)))
+            continue
         if tradeoff:
             report.append(dict(losses=losses,free=frontier(parts,losses,False),
                                home=frontier(parts,losses,True)))
@@ -84,5 +109,7 @@ def study(data, tradeoff=False):
 
 if __name__=="__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--tradeoff",action="store_true",help="Compare visits and angular travel")
-    print(json.dumps(study(Path("docs/physical_ai"),parser.parse_args().tradeoff),indent=2))
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--held-out",action="store_true",help="Test closed routes on unseen trays")
+    mode.add_argument("--tradeoff",action="store_true",help="Compare visits and angular travel")
+    print(json.dumps(study(Path("docs/physical_ai"),**vars(parser.parse_args())),indent=2))

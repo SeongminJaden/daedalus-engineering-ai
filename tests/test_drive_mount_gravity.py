@@ -2104,3 +2104,25 @@ def test_constant_pad_preload_bounds_replay_torsion_pressure_and_empty_interval(
     assert not run(preload_per_jaw_n=math.nextafter(b["upper_n"],math.inf))["passes"]
     empty = run(max_mean_pad_pressure_pa=1e4)["preload_bounds"]
     assert empty["lower_n"]>empty["upper_n"]
+
+
+def test_preload_command_tolerance_bounds_midpoint_and_replay():
+    from fractions import Fraction
+    from projects.manipulator.drive_mount_gravity import _preload_command_range,_parallel_jaw_inputs
+    def check(lo,hi,e,c):
+        return _preload_command_range(lo,hi,e,c)
+    assert check(None,None,0,5)["status"]=="unassessed"
+    assert check(8,7,0,7)["status"]=="infeasible_preload"
+    assert check(3,7,2,5)["specified_command_passes"]
+    assert check(3,7,2,5.1)["specified_command_passes"] is False
+    assert check(3,7,2.1,5)["status"]=="infeasible_tracking"
+    assert check(3,7,0,3)["specified_command_error_capacity_n"]==0
+    r = check(1.,2.,.1,1.4)
+    assert r["midpoint_command_n"]==1.5 and r["maximum_symmetric_error_n"]==.5
+    lo,hi = r["minimum_command_per_jaw_n"],r["maximum_command_per_jaw_n"]
+    assert Fraction(lo)-Fraction(.1)>=1 and Fraction(hi)+Fraction(.1)<=2
+    assert Fraction(math.nextafter(lo,0))-Fraction(.1)<1 and Fraction(math.nextafter(hi,3))+Fraction(.1)>2
+    spec = dict(jaw_normal_tool=[1,0,0],friction_coefficient=.5,preload_per_jaw_n=20,contact_spacing_m=.1,
+                contact_midpoint_tool_m=[0,0,0],soft_finger_pad_radius_m=.02,max_mean_pad_pressure_pa=1e5)
+    for bad in (-1,True,None,math.nan):
+        with pytest.raises(ValueError): _parallel_jaw_inputs(dict(spec,preload_tolerance_n=bad))

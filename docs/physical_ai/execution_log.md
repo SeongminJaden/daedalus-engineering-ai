@@ -12947,3 +12947,28 @@ WEB job 400 [inspection order comparison](pai-2-compression.md#inspection-order-
 used archived results. The WEB guide and issue queue were checked.
 All 13 reports remained New without replies. No uploads or new reports.
 Balance 43 credits. Keep the two-loss baseline for a future fix check.
+
+### Force tracking on the offset transfer
+
+We applied a hypothetical ±10 N [tracking error](../../core/assembly/README.md#specify-a-bounded-preload-tracking-error)
+to mean preload per jaw throughout the 20.61 kg transfer. The 5 mm
+offset, friction coefficient 0.4 and assumed 0.5 MPa pressure limit
+remain fixed. The following command intervals round inward to 0.01 N.
+
+| Pad radius | Command range | Tested command | Result with error |
+| ---: | ---: | ---: | --- |
+| 15.5 mm | Empty | 289 N | Fails even at nominal force |
+| 16 mm | 287.03 to 290.95 N | 289 N | Pass |
+| 16 mm | 287.03 to 290.95 N | 300 N | Pressure limit exceeded at 310 N |
+| 17 mm | 281.87 to 342.78 N | 300 N | Pass |
+
+At 16 mm, the midpoint of 288.987 N allows approximately ±11.966 N.
+Independent jaw errors and partial contact remain untested. Measure
+tracking error before selecting a physical controller. Reproduce the
+[four commands](offset-grip-transfer-tracking.json) with
+`python -m scripts.check_transfer_holding --tracking`.
+
+WEB job 400 [held-out tray replay](pai-2-compression.md#closed-routes-on-held-out-trays)
+supports retaining the original two-loss sweep. The WEB guide and
+report queue were checked. All 13 reports remained New without replies.
+No upload or new report. Balance 43 credits.

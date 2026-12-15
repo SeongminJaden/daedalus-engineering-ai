@@ -1332,7 +1332,7 @@ def _payload_point_acceleration(fk,names,point,qd,qdd):
 
 def _parallel_jaw_inputs(spec):
     fields = {"jaw_normal_tool","friction_coefficient"}
-    if not isinstance(spec,dict) or not fields<=spec.keys() or spec.keys()-fields-{"preload_per_jaw_n","contact_spacing_m","contact_midpoint_tool_m","soft_finger_pad_radius_m","max_mean_pad_pressure_pa"}:
+    if not isinstance(spec,dict) or not fields<=spec.keys() or spec.keys()-fields-{"preload_per_jaw_n","contact_spacing_m","contact_midpoint_tool_m","soft_finger_pad_radius_m","max_mean_pad_pressure_pa","preload_tolerance_n"}:
         raise ValueError("Specify a jaw normal, friction coefficient and optional mean preload per jaw")
     normal,mu = spec["jaw_normal_tool"],spec["friction_coefficient"]
     if (not isinstance(normal,(tuple,list)) or len(normal)!=3
@@ -1359,7 +1359,47 @@ def _parallel_jaw_inputs(spec):
     if "max_mean_pad_pressure_pa" in spec and (type(pressure) not in (float,int) or not math.isfinite(pressure)
             or pressure<=0 or radius is None):
         raise ValueError("A mean pressure ceiling requires a positive finite pressure and a finite-pad assessment")
+    if "preload_tolerance_n" in spec:
+        value = spec["preload_tolerance_n"]
+        if pressure is None or type(value) not in (int,float) or not math.isfinite(value) or value<0:
+            raise ValueError("Preload tolerance requires a finite-pad pressure ceiling and a nonnegative finite error")
     return unit/np.linalg.norm(unit),mu,preload,spacing,midpoint,radius,pressure
+
+
+def _preload_command_range(lower,upper,tolerance,command):
+    out = dict(tolerance_n=tolerance,minimum_command_per_jaw_n=None,maximum_command_per_jaw_n=None,
+               midpoint_command_n=None,maximum_symmetric_error_n=None,specified_command_error_capacity_n=None,
+               specified_command_passes=None,status="unassessed")
+    if lower is None:
+        return out
+    def inward(value,up):
+        rounded = float(value)
+        if up and Fraction(rounded)<value:
+            return math.nextafter(rounded,math.inf)
+        if not up and Fraction(rounded)>value:
+            return math.nextafter(rounded,-math.inf)
+        return rounded
+    lo,hi,error = Fraction(lower),Fraction(upper),Fraction(tolerance)
+    out["specified_command_passes"] = False
+    if lo>hi:
+        out["status"] = "infeasible_preload"
+        return out
+    midpoint = float((lo+hi)/2)
+    mid = Fraction(midpoint)
+    out.update(midpoint_command_n=midpoint,maximum_symmetric_error_n=inward(min(mid-lo,hi-mid),False))
+    cmd = Fraction(command)
+    if lo<=cmd<=hi:
+        out["specified_command_error_capacity_n"] = inward(min(cmd-lo,hi-cmd),False)
+    if lo+error>hi-error:
+        out["status"] = "infeasible_tracking"
+        return out
+    low,high = inward(lo+error,True),inward(hi-error,False)
+    if low>high:
+        out["status"] = "infeasible_tracking"
+        return out
+    out.update(minimum_command_per_jaw_n=low,maximum_command_per_jaw_n=high,
+               specified_command_passes=low<=command<=high,status="feasible")
+    return out
 
 
 def _parallel_jaw_demand(force_world,rotation,jaw,payload_com=None):
@@ -2107,6 +2147,10 @@ def _static_holding_path(arm,rows,mounts,checked,load):
                         feasible=feasible,minimum_preload_per_jaw_n=lower,maximum_preload_per_jaw_n=upper,
                         lower_witness=preload_lo,upper_witness=preload_hi,
                         specified_preload_passes=lower<=jaw[2]<=upper if grasp_sites else None)
+                if "preload_tolerance_n" in spec["parallel_jaw_grasp"]:
+                    interval = result["parallel_jaw_grasp"]["soft_finger_pad"]["constant_preload_interval"]
+                    interval["command_tracking"] = _preload_command_range(lower,upper,
+                            spec["parallel_jaw_grasp"]["preload_tolerance_n"],jaw[2])
     result["samples_evaluated"] += len(events)
     for waypoint,(kind,pre) in events.items():
         result[f"payload_{kind}"] = dict(waypoint_index=waypoint,waypoint=path[waypoint],

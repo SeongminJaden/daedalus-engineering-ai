@@ -397,3 +397,21 @@ def test_probe_travel_tradeoff_includes_return_after_early_stop():
     assert [r["optimal_ratio"] for r in zero["home"]]==[["0","1/20"],["1/20",None]]
     assert [(r["visits"],r["quarter_turns"]) for r in one["free"]]==[(112,76)]
     assert two["free"][0]["angles_deg"]==[0,90,180,270]
+
+
+def test_closed_order_fit_excludes_the_scored_tray():
+    import json
+    from fractions import Fraction
+    from scripts.check_probe_order import study, transfer
+
+    data = REFERENCE.parent
+    report = study(data,held_out=True)
+    assert report==json.loads((data/"workcell-web-400-held-out.json").read_text())
+    assert [r["delta"] for r in report["worst_cases"]]==["1/10","-21/5","73/20","1/5","89/20","0"]
+    rows = json.loads((data/"workcell-web-400-quarter-turns.json").read_text())["rows"]
+    for row in rows:
+        if row["name"].startswith("bushing-3-"):
+            row["minimum_outliers"] = [1,0,0,0]
+    fold = transfer(rows,0,Fraction(1,40))["folds"][3]
+    assert fold["angles_deg"]==[180,270,0,90]
+    assert fold["visits"]==27 and fold["baseline_cost"]=="9"

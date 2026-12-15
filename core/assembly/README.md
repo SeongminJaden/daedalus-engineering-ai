@@ -9474,3 +9474,29 @@ d=docs/physical_ai
   | jq '.static_holding.static_holding_path.parallel_jaw_grasp.soft_finger_pad |
         {passes,constant_preload_interval}'
 ```
+
+#### Specify a bounded preload tracking error
+
+If the controller can deviate from its mean per-jaw command by up to
+`preload_tolerance_n` in either direction, the commanded value must sit at
+least that far from each end of the achieved-preload interval. The
+tracking report includes the midpoint, its maximum symmetric error and
+the error capacity at the specified command.
+
+```sh
+jq '.static_holding_path.parallel_jaw_grasp.preload_tolerance_n=20' \
+    /tmp/daedalus-pad-setpoint.json > /tmp/daedalus-pad-command.json
+d=docs/physical_ai
+.venv/bin/python -m projects.manipulator.drive_mount_gravity \
+  "$d/offset-grip-flex-bom.csv" "$d/offset-grip-flex-masses.json" \
+  "$d/offset-grip-mount-poses.json" --static-loads /tmp/daedalus-pad-command.json \
+  | jq '.static_holding.static_holding_path.parallel_jaw_grasp.soft_finger_pad.constant_preload_interval.command_tracking'
+```
+
+For 2.5 mm pads and a ±20 N error, **270 N** passes. The allowable command
+interval runs from approximately **268.082 to 271.127 N**. Centering the
+command at **269.604375 N** allows a symmetric error of approximately
+**21.522834 N**. At 270 N the pressure bound limits the error to
+**21.127209 N**. These margins apply to the scalar mean preload under
+the sampled load cases. Independent errors at the two contacts require a
+different contact-force model.
