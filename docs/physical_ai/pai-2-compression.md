@@ -4883,6 +4883,33 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Refitting inspection plans for roll uncertainty
+
+We chose one schedule per blocked direction for all 36 bushings.
+Each eight-site pass can take any sampled roll independently. For
+each part and direction we used the minimum reliable count over
+both registration and roll. Four-site passes retain their separate
+placement. We required one visit to each accessible direction and
+allowed two additional lost readings per part.
+
+| Sampled roll angles | Blocked 0° | Blocked 90° | Blocked 180° | Blocked 270° |
+| --- | ---: | ---: | ---: | ---: |
+| 45° | 13 (44) | 13 (20) | 13 (36) | 13 (32) |
+| 44°, 45°, 46° | 13 (60) | 13 (24) | 13 (36) | 13 (36) |
+| 43°, 44°, 45°, 46°, 47° | 12 (36) | 13 (24) | 13 (36) | 13 (48) |
+| Add 40° and 50° | 12 (36) | 13 (24) | 13 (36) | 13 (48) |
+
+Cells show the maximum retained baseline IDs and the fewest readings
+per part reaching that count. Clipping can remove original sites from
+a mirrored pass. We therefore enumerated up to three passes of each
+pattern separately per direction. With 0° blocked, adding 43° and 47°
+leaves bushing-1-6 without a guarantee even at the repetition limit.
+The 2.5 µm integration grid reproduced every 5 µm schedule.
+This is an offline fit on discrete angles and one export.
+
+Run `python -m scripts.check_bushing_transfer --refit` for
+[the schedules and unresolved IDs](workcell-web-400-refit.json).
+
 ### Clipped spots and bushing identity
 
 We replayed the archived source and decoded meshes at seven roll angles

@@ -576,3 +576,18 @@ def test_sensor_window_masks_use_the_same_shift_as_the_depth_sample():
     assert all(p["retained"]==13 for p in cases[3]["plans"])
     assert cases[2]["plans"][2]["lost"]==[]
     assert cases[4]["plans"][2]["lost"]==["bushing-1-4"]
+
+
+def test_refit_keeps_one_schedule_across_sampled_roll_errors():
+    import json
+    from scripts.check_bushing_transfer import refit_window
+
+    rows = [dict(name="part",minimum_outliers=[3,0,0,0],
+                 visible={44:[0,1,0,0],45:[0,1,1,0],46:[0,0,1,0]})]
+    cases = refit_window(dict(rows=rows,sha256={},step_um=5))["cases"]
+    assert cases[0]["plans"][0]["retained"]==1
+    assert cases[1]["plans"][0]["lost"]==["part"]
+    saved = json.loads(REFERENCE.with_name("workcell-web-400-refit.json").read_text())
+    assert [p["readings"] for p in saved["cases"][1]["plans"]]==[60,24,36,36]
+    assert all(p["retained"]==13 for p in saved["cases"][1]["plans"])
+    assert saved["cases"][2]["plans"][0]["lost"]==["bushing-1-6"]

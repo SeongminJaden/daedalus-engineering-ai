@@ -9703,3 +9703,11 @@ and 256 N**. At the recommended 256 N the nominal ready time is 1.309982 s
 and the worst-case time is **1.314568 s**. The nominal-only recommendation
 was 260 N. These are assumed bounds on the force-control phase. The free
 approach has its own speed, acceleration and deadline check.
+
+The same report's `ready_selection.additional_controller_delay` gives the
+largest extra serial controller delay that fits the ready deadline, above
+the 2 ms already budgeted. At the recommended 256 N command this allowance
+is **0.431904 ms** rounded downward. Selecting the lowest feasible command,
+254 N, increases it to **2.452106 ms**. Both assume the bounded 990 N/s
+ramp. Each increment is rounded inward against the original deadline check.
+An empty grid or a missed approach budget leaves both witnesses empty.

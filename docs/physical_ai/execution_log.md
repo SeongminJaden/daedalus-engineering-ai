@@ -13171,3 +13171,21 @@ WEB job 400 [clipped spot replay](pai-2-compression.md#clipped-spots-and-bushing
 matched at both integration resolutions. The WEB guide and queue
 were checked. All 13 reports remained New without replies. No upload
 or new report. Balance 43 credits.
+
+### Remaining delay at two grip settings
+
+For the 1.354 s pickup deadline the nominal 300 N setting permits
+17.76 µs of additional delay. The lowest feasible setting of 285 N
+permits 15.017 ms. With a 2 ms delay already included and a 1% ramp
+shortfall, only 285 N remains and permits 10.138 ms more. At 5 ms
+and 3% shortfall this falls to 1.203 ms. At 5 ms and 4% shortfall
+neither setting qualifies. Allowances are rounded down. These are
+calculated bounds for the assumed serial sequence. Measure controller
+latency before hardware use. Run
+`python -m scripts.check_transfer_holding --uncertainty` for
+[the delay limits](offset-grip-transfer-uncertainty.json).
+
+WEB job 400 [roll uncertainty](pai-2-compression.md#refitting-inspection-plans-for-roll-uncertainty)
+used the archived meshes. The public WEB guide was checked. Reports
+required sign-in. The last verified 13 pending reports and 43 credits
+could not be refreshed. No upload or new report. Recheck after login.

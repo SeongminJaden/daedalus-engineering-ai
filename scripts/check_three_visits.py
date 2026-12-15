@@ -22,12 +22,12 @@ def choose(parts):
     return max(permutations(range(4),2),key=lambda p:scores(parts,*p)[::-1])
 
 
-def recovery(parts, blocked, wide_angles=range(4)):
+def recovery(parts, blocked, wide_angles=range(4), clipped=False):
     """Minimize readings for the original two-loss IDs, then minimize visits."""
     angles = [i for i in range(4) if i!=blocked]
     targets = [r for r in parts if sum(r["minimum_outliers"])>2]
-    # Three positive minima suffice. No fourth pass at an angle can add a guarantee.
-    options = [(n,m) for n in range(4) for m in range(4) if 1<=n+m<=3]
+    # A clipped eight-site pass may lose original sites. Cap each pattern separately.
+    options = [(n,m) for n in range(4) for m in range(4) if n+m and (clipped or n+m<=3)]
     plans = []
     for plan in product(options,repeat=3):
         if any(m and a not in wide_angles for a,(_,m) in zip(angles,plan)):

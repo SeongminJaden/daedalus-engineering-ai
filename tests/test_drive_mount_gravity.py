@@ -2284,3 +2284,21 @@ def test_ready_selection_uses_delay_and_ramp_shortfall_without_altering_nominal(
     for bad in (dict(controller_delay_s=-1),dict(ramp_rate_shortfall_fraction=1.01),dict(controller_delay_s=True)):
         with pytest.raises(ValueError):
             _screw_free_approach(dict(drive,free_approach=dict(spec,force_buildup=dict(spec["force_buildup"],**bad))),10)
+
+
+def test_additional_controller_delay_at_chosen_and_weakest_grid_commands():
+    from projects.manipulator.drive_mount_gravity import _screw_free_approach,_ready_command_selection,_preload_command_grid,_preload_command_range
+    grid = _preload_command_grid(_preload_command_range(2,10,0,6),2,6)
+    spec = dict(gap_reduction_m=1,time_budget_s=1,motor_max_speed_rad_s=2,motor_max_acceleration_rad_s2=4,
+                force_buildup=dict(mean_preload_ramp_n_s=8,settling_allowance_s=.25,ready_deadline_s=4,
+                                   controller_delay_s=.25,ramp_rate_shortfall_fraction=.5))
+    drive = dict(lead_per_jaw_m_per_rev=math.pi,motor_to_screw_ratio=1,free_approach=spec)
+    def selection():
+        return _ready_command_selection(grid,drive,_screw_free_approach(drive,6))["additional_controller_delay"]
+    limits = selection()
+    assert limits["chosen"]==dict(index=3,command_n=6,maximum_additional_delay_s=1.)
+    assert limits["weakest"]==dict(index=1,command_n=2,maximum_additional_delay_s=2.)
+    spec["force_buildup"]["ready_deadline_s"]=2.
+    assert selection()["chosen"]["maximum_additional_delay_s"]==0.
+    spec["time_budget_s"]=0.
+    assert selection()==dict(chosen=None,weakest=None)

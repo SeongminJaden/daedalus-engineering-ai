@@ -50,6 +50,18 @@
       "recommended_command_decimal_n": "300",
       "minimum_ready_time_s": 1.3539822368615504,
       "specified_command_passes": true,
+      "additional_controller_delay": {
+        "chosen": {
+          "index": 20,
+          "command_n": 300.0,
+          "maximum_additional_delay_s": 1.7763138449741755e-05
+        },
+        "weakest": {
+          "index": 19,
+          "command_n": 285.0,
+          "maximum_additional_delay_s": 0.015017763138449741
+        }
+      },
       "nominal_ready_time_at_recommended_command_s": 1.3539822368615504,
       "nominal_selection": {
         "status": "feasible",
@@ -60,7 +72,19 @@
         "recommended_command_n": 300.0,
         "recommended_command_decimal_n": "300",
         "minimum_ready_time_s": 1.3539822368615504,
-        "specified_command_passes": true
+        "specified_command_passes": true,
+        "additional_controller_delay": {
+          "chosen": {
+            "index": 20,
+            "command_n": 300.0,
+            "maximum_additional_delay_s": 1.7763138449741755e-05
+          },
+          "weakest": {
+            "index": 19,
+            "command_n": 285.0,
+            "maximum_additional_delay_s": 0.015017763138449741
+          }
+        }
       }
     }
   },
@@ -115,6 +139,18 @@
       "recommended_command_decimal_n": "285",
       "minimum_ready_time_s": 1.3438610247403384,
       "specified_command_passes": false,
+      "additional_controller_delay": {
+        "chosen": {
+          "index": 19,
+          "command_n": 285.0,
+          "maximum_additional_delay_s": 0.010138975259661861
+        },
+        "weakest": {
+          "index": 19,
+          "command_n": 285.0,
+          "maximum_additional_delay_s": 0.010138975259661861
+        }
+      },
       "nominal_ready_time_at_recommended_command_s": 1.3389822368615505,
       "nominal_selection": {
         "status": "feasible",
@@ -125,7 +161,19 @@
         "recommended_command_n": 300.0,
         "recommended_command_decimal_n": "300",
         "minimum_ready_time_s": 1.3539822368615504,
-        "specified_command_passes": true
+        "specified_command_passes": true,
+        "additional_controller_delay": {
+          "chosen": {
+            "index": 20,
+            "command_n": 300.0,
+            "maximum_additional_delay_s": 1.7763138449741755e-05
+          },
+          "weakest": {
+            "index": 19,
+            "command_n": 285.0,
+            "maximum_additional_delay_s": 0.015017763138449741
+          }
+        }
       }
     }
   },
@@ -180,6 +228,18 @@
       "recommended_command_decimal_n": "285",
       "minimum_ready_time_s": 1.3527966698512413,
       "specified_command_passes": false,
+      "additional_controller_delay": {
+        "chosen": {
+          "index": 19,
+          "command_n": 285.0,
+          "maximum_additional_delay_s": 0.0012033301487590201
+        },
+        "weakest": {
+          "index": 19,
+          "command_n": 285.0,
+          "maximum_additional_delay_s": 0.0012033301487590201
+        }
+      },
       "nominal_ready_time_at_recommended_command_s": 1.3389822368615505,
       "nominal_selection": {
         "status": "feasible",
@@ -190,7 +250,19 @@
         "recommended_command_n": 300.0,
         "recommended_command_decimal_n": "300",
         "minimum_ready_time_s": 1.3539822368615504,
-        "specified_command_passes": true
+        "specified_command_passes": true,
+        "additional_controller_delay": {
+          "chosen": {
+            "index": 20,
+            "command_n": 300.0,
+            "maximum_additional_delay_s": 1.7763138449741755e-05
+          },
+          "weakest": {
+            "index": 19,
+            "command_n": 285.0,
+            "maximum_additional_delay_s": 0.015017763138449741
+          }
+        }
       }
     }
   },
@@ -245,6 +317,10 @@
       "recommended_command_decimal_n": null,
       "minimum_ready_time_s": null,
       "specified_command_passes": false,
+      "additional_controller_delay": {
+        "chosen": null,
+        "weakest": null
+      },
       "nominal_selection": {
         "status": "feasible",
         "approach_budget_passes": true,
@@ -254,7 +330,19 @@
         "recommended_command_n": 300.0,
         "recommended_command_decimal_n": "300",
         "minimum_ready_time_s": 1.3539822368615504,
-        "specified_command_passes": true
+        "specified_command_passes": true,
+        "additional_controller_delay": {
+          "chosen": {
+            "index": 20,
+            "command_n": 300.0,
+            "maximum_additional_delay_s": 1.7763138449741755e-05
+          },
+          "weakest": {
+            "index": 19,
+            "command_n": 285.0,
+            "maximum_additional_delay_s": 0.015017763138449741
+          }
+        }
       }
     }
   }

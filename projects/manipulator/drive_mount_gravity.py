@@ -5,6 +5,7 @@ from decimal import Decimal, localcontext
 from fractions import Fraction
 import json
 import math
+import struct
 from pathlib import Path
 
 import numpy as np
@@ -1560,6 +1561,7 @@ def _timed_grid_selection(grid,drive,approach,worst_case):
     out = dict(status=grid["status"],approach_budget_passes=approach["passes"],minimum_index=None,
                maximum_index=None,recommended_index=None,recommended_command_n=None,recommended_command_decimal_n=None,
                minimum_ready_time_s=None,specified_command_passes=None if grid["status"]=="unassessed" else False)
+    out["additional_controller_delay"] = dict(chosen=None,weakest=None)
     if grid["status"]!="feasible":
         return out
     if not approach["passes"]:
@@ -1573,10 +1575,10 @@ def _timed_grid_selection(grid,drive,approach,worst_case):
     available -= delay
     travel = Fraction(spec["gap_reduction_m"])*Fraction(math.tau)*Fraction(drive["motor_to_screw_ratio"])/(2*Fraction(drive["lead_per_jaw_m_per_rev"]))
     accel,speed = Fraction(spec["motor_max_acceleration_rad_s2"]),Fraction(spec["motor_max_speed_rad_s"])
-    def reaches(index):
+    def reaches(index,extra_delay=0):
         if not rate and index:
             return False
-        remaining = available-(index*step/rate if rate else 0)
+        remaining = available-extra_delay-(index*step/rate if rate else 0)
         return _approach_fits(remaining,approach["profile"],travel,speed,accel)
     first,last = grid["minimum_index"],grid["maximum_index"]
     if not reaches(first):
@@ -1591,6 +1593,22 @@ def _timed_grid_selection(grid,drive,approach,worst_case):
         else:
             high = middle-1
     index = min(grid["recommended_index"],low)
+    def delay_limit(candidate):
+        # Nonnegative IEEE binary64 values sort by their unsigned bit patterns.
+        # At most 63 predicate calls recover the last representable passing increment.
+        left = 0
+        right = struct.unpack(">Q",struct.pack(">d",abs(buildup["ready_deadline_s"])))[0]
+        while left<right:
+            middle = (left+right+1)//2
+            extra = struct.unpack(">d",struct.pack(">Q",middle))[0]
+            if reaches(candidate,Fraction(extra)):
+                left = middle
+            else:
+                right = middle-1
+        bound = struct.unpack(">d",struct.pack(">Q",left))[0]
+        return dict(index=candidate,command_n=float(candidate*step),maximum_additional_delay_s=bound)
+    chosen = delay_limit(index)
+    out["additional_controller_delay"] = dict(chosen=chosen,weakest=chosen if first==index else delay_limit(first))
     command = index*step
     ready = _screw_free_approach(drive,command)["force_buildup"]
     if worst_case:

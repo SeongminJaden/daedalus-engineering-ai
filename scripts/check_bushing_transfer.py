@@ -127,6 +127,31 @@ def window_masks(offsets):
     return masks
 
 
+def refit_window(result):
+    from scripts.check_three_visits import recovery
+
+    cases = []
+    for radius in (0,1,2,5):
+        angles = sorted(a for a in result["rows"][0]["visible"] if abs(a-45)<=radius)
+        # Allow the roll to change independently between mirrored passes.
+        rows = [dict(r,paired=[min(r["visible"][a][i] for a in angles) for i in range(4)])
+                for r in result["rows"]]
+        plans = [recovery(rows,b,clipped=True) for b in range(4)]
+        for plan in plans:
+            lost = []
+            for r in rows:
+                if sum(r["minimum_outliers"])<=2:
+                    continue
+                hits = sum(stop[key]*r[field][stop["angle_deg"]//90] for stop in plan["schedule"]
+                           for key,field in (("four_site","minimum_outliers"),("eight_site","paired")))
+                if hits<=2:
+                    lost.append(r["name"])
+            plan["lost"] = lost
+            assert len(lost)+plan["retained"]==plan["baseline"]
+        cases.append(dict(roll_deg=angles,plans=plans))
+    return dict(sha256=result["sha256"],step_um=result["step_um"],cases=cases)
+
+
 def window_report(result, masks):
     path = Path("docs/physical_ai/workcell-web-400-probe-roll.json")
     raw = path.read_bytes()
@@ -178,7 +203,8 @@ def mirrored_visits(scenes, name, axis, offsets, step, bound, limit, masks=None)
                 opposite_totals=[paired[0]+paired[2],paired[1]+paired[3]])
 
 
-def study(root, step=5, turns=False, subsets=False, holdout=False, mirror=False, window=False):
+def study(root, step=5, turns=False, subsets=False, holdout=False, mirror=False, window=False, refit=False):
+    window = window or refit
     mirror = mirror or window
     subsets = subsets or holdout
     turns = turns or subsets
@@ -219,6 +245,8 @@ def study(root, step=5, turns=False, subsets=False, holdout=False, mirror=False,
         if any(a["name"]!=b["name"] or a["minimum_outliers"]!=b["minimum_outliers"]
                for a,b in zip(rows,reference["rows"],strict=True)):
             raise ValueError("Original four-site control changed")
+        if refit:
+            return refit_window(result)
         if window:
             return window_report(result,masks)
         result.update(opposite_angles_deg=[[0,180],[90,270]],depth_bound_mm=prior["depth_bound_mm"],
@@ -253,6 +281,7 @@ if __name__=="__main__":
     parser.add_argument("--step",type=float,choices=(2.5,5),default=5)
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--holdout",action="store_true",help="Fit on three trays and score the fourth")
+    mode.add_argument("--refit",action="store_true",help="Fit shared schedules across sampled roll errors")
     mode.add_argument("--window",action="store_true",help="Discard incomplete mirrored spots at each roll and registration")
     mode.add_argument("--mirror",action="store_true",help="Compare two opposed eight-site visits")
     mode.add_argument("--subsets",action="store_true",help="Minimize readings while preserving all coverage levels")
