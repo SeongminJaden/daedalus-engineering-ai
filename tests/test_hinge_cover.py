@@ -2806,3 +2806,37 @@ def test_reverse_launch_lead_bounds_and_known_failure():
         assert np.isclose(45+position(t,33.75,speed,360),old["witness"]["yaw_deg"])
         assert np.isclose(row["roll_ms"]-row["move_ms"],row["witness_lead_ms"])
         assert row["normal_gap_um"]["decoded.glb"]<100<row["normal_gap_um"]["workcell.glb"]
+
+
+def test_launch_bracket_replays_vertex_and_axis_clocks():
+    import hashlib
+    import json
+    from scripts.check_field_travel import center
+    from scripts.check_return_contact import position,reach_time
+    from scripts.check_scheduled_yaw import head_frame
+
+    data = REFERENCE.parent
+    report = json.loads((data/"workcell-web-400-launch-witness.json").read_text())
+    inputs = {}
+    for key,digest in report["inputs"].items():
+        raw = (data/f"workcell-web-400-{key}.json").read_bytes()
+        assert hashlib.sha256(raw).hexdigest()==digest
+        inputs[key] = json.loads(raw)
+    vertex = np.array(inputs["route-witness"]["vertex_um"])
+    a,b = np.array([center(270,250),center(303.75,1000)])*1000
+    length = np.linalg.norm(b-a)/1000
+    for row,old in zip(report["cases"],inputs["roll-launch"]["cases"],strict=True):
+        bound = row["bound"]["lead_ms"]
+        assert old["refined"]["lead_ms"]<bound<row["witness_lead_ms"]<bound+3.4
+        t = reach_time(length*row["fraction"],length,50,500)
+        yaw = 45+position(t+row["witness_lead_ms"]/1000,33.75,row["speed_deg_s"],360)
+        assert np.isclose(yaw+row["tracking_error_deg"],row["yaw_deg"])
+        assert max(map(abs,row["drift_um"]))<=200 and abs(row["tracking_error_deg"])<=5
+        x,z = a+row["fraction"]*(b-a)+row["drift_um"]
+        normal = vertex-[x,vertex[1],z]
+        normal *= np.sin(np.deg2rad(2))/np.linalg.norm(normal)
+        normal[1] = np.cos(np.deg2rad(2))
+        local = (vertex-[x,880,z])@head_frame(normal,row["yaw_deg"])
+        assert np.allclose(local,row["local_um"]) and max(abs(local[[0,2]]))<4000
+        assert np.isclose(-local[1],row["normal_gap_um"]["decoded.glb"])
+        assert 99.77<-local[1]<100<row["normal_gap_um"]["workcell.glb"]

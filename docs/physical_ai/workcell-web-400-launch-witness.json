@@ -1,0 +1,66 @@
+{
+  "inputs": {
+    "roll-launch": "48295fcfbe842fde8f503892bde6c33bd2e9cd30b57ac73ba7a24e9805aa930d",
+    "route-witness": "778db9f49045a33d3b0d46c96157242549533a774c6f2fa794dc5d1be86cb837",
+    "diagonal": "7d8cd463731f2d7ccfc451f9afe947e39ad2958d6ede85adaabe66fa87300bbb"
+  },
+  "target": "bushing-3-4",
+  "cases": [
+    {
+      "speed_deg_s": 90,
+      "bound": {
+        "lead_ms": 250.5806355274547,
+        "cell": [
+          198,
+          346
+        ],
+        "divisions": 512
+      },
+      "witness_lead_ms": 253.9642108365494,
+      "fraction": 0.3868550341225729,
+      "yaw_deg": 73.074,
+      "tracking_error_deg": 5,
+      "drift_um": [
+        199.97676914767726,
+        -199.99
+      ],
+      "local_um": [
+        -3999.6986064866724,
+        -99.77999433398537,
+        3999.6986064866715
+      ],
+      "normal_gap_um": {
+        "workcell.glb": 682.9942185602147,
+        "decoded.glb": 99.77999433398537
+      }
+    },
+    {
+      "speed_deg_s": 135,
+      "bound": {
+        "lead_ms": 237.9530712232492,
+        "cell": [
+          198,
+          346
+        ],
+        "divisions": 512
+      },
+      "witness_lead_ms": 241.33664653234385,
+      "fraction": 0.3868550341225729,
+      "yaw_deg": 73.074,
+      "tracking_error_deg": 5,
+      "drift_um": [
+        199.97676914767726,
+        -199.99
+      ],
+      "local_um": [
+        -3999.6986064866724,
+        -99.77999433398537,
+        3999.6986064866715
+      ],
+      "normal_gap_um": {
+        "workcell.glb": 682.9942185602147,
+        "decoded.glb": 99.77999433398537
+      }
+    }
+  ]
+}

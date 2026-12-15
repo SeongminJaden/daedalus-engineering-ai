@@ -675,6 +675,39 @@ def _datum_frontier(rows,field="grid_origin_sizing",dimension="maximum_total_dat
     return frontier
 
 
+def _assess_offered_grade(shop,grade,place,swept,required,alignment,headroom,window,overhangs,channel_errors,reserve):
+    from fractions import Fraction
+
+    total = Fraction(str(shop))+Fraction(str(grade))
+    replay = place(total,lambda length: None,service_sizing=True,channels=swept,clearance=required)
+    grid = replay["grid"]
+    meets_gap = bool(grid["count"])
+    site = grid if meets_gap else replay["service_clearance_sizing"]
+    result = dict(feasible=False,datum_grade_mm=grade,status="no_mount_meets_gap")
+    if reserve is not None:
+        result["margin_above_reserved_datum_mm"] = float(Fraction(str(grade))-Fraction(str(reserve)))
+    if not meets_gap and not site["feasible"]:
+        result["placement_status"] = replay["status"]
+        return result
+    x = Fraction(site["recommended_x_exact_mm"])
+    angular = alignment(x,total)
+    passes = meets_gap and _meets_angular_headroom(angular,headroom)
+    status = "feasible" if passes else ("insufficient_angular_headroom" if meets_gap else "no_mount_meets_gap")
+    result.update(feasible=passes,status=status,recommended_x_mm=float(x),recommended_x_exact_mm=str(x),
+                  recommended_index=site["recommended_index"],angular_alignment=angular)
+    result["service_gap_verification"] = _shop_gap_verification(x,total,window,overhangs,swept,required,channel_errors,grade)
+    result["angular_margin_after_requirement_deg"] = {
+        side:float(Fraction(v["maximum_supported_deg"])-Fraction(v["required_deg"])-Fraction(headroom))
+        for side,v in angular["interfaces"].items()}
+    # The worst axial lever occurs at an endpoint of the combined error interval.
+    ends = [(sign,Fraction(alignment(x+sign*total,0)["worst_lever_exact_mm"])) for sign in ((-1,1) if total else (0,))]
+    longest = max(length for _,length in ends)
+    result["worst_lever_shifts"] = [dict(shop_shift_exact_mm=str(sign*Fraction(str(shop))),
+        datum_shift_exact_mm=str(sign*Fraction(str(grade))),actual_pivot_x_exact_mm=str(x+sign*total))
+        for sign,length in ends if length==longest]
+    return result
+
+
 def _shop_tolerance_pairs(shop_options,channel_options,channels,place,window,overhangs,required,alignment,size_margin=False,angular_headroom=None,origin_tolerance=None,size_datum=False,datum_grades=None):
     from fractions import Fraction
 
@@ -709,16 +742,17 @@ def _shop_tolerance_pairs(shop_options,channel_options,channels,place,window,ove
                 if datum_grades is not None:
                     offered = [v for v in datum_grades if datum["feasible"] and v<=datum["maximum_total_datum_tolerance_mm"]]
                     row["shop_datum_grade"] = dict(feasible=False,status="no_offered_grade")
+                    def assess(grade):
+                        return _assess_offered_grade(shop_option,grade,place,swept,required,alignment,angular_headroom or 0.,
+                                                     window,overhangs,channel_errors,origin_tolerance)
                     if offered:
-                        grade = max(offered)
-                        status,selection = _trial_shop_datum(shop_option,grade,place,swept,required,alignment,angular_headroom or 0.)
-                        if status!="feasible":
+                        selection = assess(max(offered))
+                        if not selection["feasible"]:
                             raise ArithmeticError("Selected datum grade failed forward verification")
-                        selection.update(feasible=True,status=status,datum_grade_mm=grade)
-                        selection["service_gap_verification"] = _shop_gap_verification(
-                            Fraction(selection["recommended_x_exact_mm"]),Fraction(str(shop_option))+Fraction(str(grade)),
-                            window,overhangs,swept,required,channel_errors,grade)
                         row["shop_datum_grade"] = selection
+                    rejected = set(datum_grades)-set(offered)
+                    if rejected:
+                        row["first_rejected_datum_grade"] = assess(min(rejected))
             if size_margin:
                 maximum = replay["service_clearance_sizing"]
                 sizing = dict(feasible=False,maximum_extra_margin_mm=None)
@@ -1310,7 +1344,7 @@ def check_collision_fit(path, housing_bore_mm, pin_diameter_mm, radial_clearance
                                         data[side] = dict(required_deg=required_angle,maximum_supported_deg=maximum,
                                                           headroom_deg=maximum-required_angle)
                                     least = min(item["headroom_deg"] for item in data.values())
-                                    return dict(worst_lever_mm=float(length),interfaces=data,minimum_headroom_deg=least,
+                                    return dict(worst_lever_mm=float(length),worst_lever_exact_mm=str(length),interfaces=data,minimum_headroom_deg=least,
                                                 limiting_interfaces=[side for side,item in data.items() if item["headroom_deg"]==least])
                                 def alignment(x,shop):
                                     return alignment_at_lever(reach(x)+Fraction(str(shop)))

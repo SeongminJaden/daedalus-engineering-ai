@@ -4883,6 +4883,36 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Bounding the first reserve loss
+
+How early can the 100 µm clearance reserve fail on the reversed
+fourth leg? We refined the [launch cells](#start-and-finish-synchronization)
+by subdividing the actual yaw interval, including ±5° tracking error,
+to at most 0.125° where needed. The geometric enclosure uses 13 µm
+corner squares. The first unresolved cell gives a lower bound. A
+feasible pose that misses the reserve gives an upper bound.
+
+| Roll limit (°/s) | Lower bound (ms) | Witness lead (ms) |
+| ---: | ---: | ---: |
+| 90 | 250.581 | 253.964 |
+| 135 | 237.953 | 241.337 |
+
+Values are rounded. Both intervals are under 3.4 ms wide. The
+calculation assumes 50 mm/s translation, 500 mm/s² acceleration,
+360°/s² angular acceleration and 930 µm standoff. It does not assume
+that every later launch offset fails.
+
+For the witness, scan actual yaw in 0.001° increments with +5°
+tracking error. Place the center 5649.5 µm horizontally from the
+limiting vertex along a square diagonal and tilt 2° toward it.
+At 38.6855% travel and 73.074° actual yaw the center offsets are
++199.977 and −199.990 µm. The center is 50 µm low. Full-scene
+normal gaps are 682.994 µm on the source and 99.780 µm on the
+decoded mesh. This is a simulated shortfall without contact.
+
+Run `python -m scripts.check_launch_witness` for the [timing
+bounds, local vertex coordinates and gaps](workcell-web-400-launch-witness.json).
+
 ### Start and finish synchronization
 
 On the fourth leg of the [reverse tour](#reversing-the-tied-tour),

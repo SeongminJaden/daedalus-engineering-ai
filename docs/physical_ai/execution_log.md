@@ -14649,3 +14649,17 @@ saving time. Retain simultaneous starts. Next, isolate the first
 attainable reserve violation above the conservative lead bound.
 WEB guide reviewed. Sign-in prevents refreshing the last observed
 13 pending reports and 43 credits. No upload, report or credit use.
+
+### Grade rejection diagnostics and first roll-lead loss
+
+2026-12-16 KST. At ±1.25/±0.40 mm, the next ±0.05 mm grade
+misses the service gap by 0.001 mm. At ±1.25/±0.25 mm, the
+±0.15 mm grade passes the gap but misses housing headroom by
+0.000000757° in the static calculation.
+
+The [job 400 lead bounds](pai-2-compression.md#bounding-the-first-reserve-loss)
+narrow the first possible shortfall to less than 3.4 ms for each
+speed. Next, separate the contributions of lateral and yaw error
+to this witness. WEB guide checked. Sign-in prevents refreshing
+the last observed 13 pending reports and 43 credits. No upload,
+report or credit use.

@@ -1040,3 +1040,24 @@ def test_offered_datum_grades_replay_at_actual_grade_and_preserve_capacity():
     assert study(shop_datum_grades_mm=[8.5])["datum_grade_frontier"][0]["datum_grade_mm"]==8.5
     with pytest.raises(ValueError):
         study(shop_datum_grades_mm=[-.1])
+
+
+def test_rejected_grade_reports_governing_service_and_angular_margins():
+    path = Path(__file__).resolve().parents[1]/"docs/physical_ai/transfer-shaft-collision.urdf"
+    spec = dict(mating_axis_pivot_x_mm=100,pocket_x_mm=(-1,201),housing_axis_tilt_deg=0,pin_axis_tilt_deg=0,
+                mating_pivot_window_mm=(80,120),size_mating_pivot_interval=True,pivot_grid_step_mm=100,
+                pivot_keepouts_mm=[(105,110)],pivot_shop_tolerances_mm=[1],pivot_channel_shop_tolerances_mm=[1],
+                pivot_service_clearance_mm=1,shop_grid_origin_tolerance_mm=.5)
+    def report(grades,headroom=0):
+        fit = drawing.check_collision_fit(path,20,13,.08,**spec,shop_datum_grades_mm=grades,shop_angular_headroom_deg=headroom)
+        return fit["mating_axis_tilt"]["pivot_design"]["placement"]["joint_shop_tolerance_comparison"]["candidates"][0]
+    first = report([.5,2.5])
+    assert first["shop_datum_grade"]["margin_above_reserved_datum_mm"]==0
+    miss = first["first_rejected_datum_grade"]
+    assert miss["status"]=="no_mount_meets_gap" and miss["service_gap_verification"]["remaining_margin_mm"]==-.5
+    assert [(w["shop_shift_exact_mm"],w["datum_shift_exact_mm"]) for w in miss["worst_lever_shifts"]]==[("-1","-5/2"),("1","5/2")]
+    threshold = first["shop_datum_grade"]["angular_alignment"]["minimum_headroom_deg"]
+    angle = report([.5,1],threshold)["first_rejected_datum_grade"]
+    assert angle["status"]=="insufficient_angular_headroom"
+    assert min(angle["angular_margin_after_requirement_deg"].values())<0
+    assert angle["service_gap_verification"]["remaining_margin_mm"]==1
