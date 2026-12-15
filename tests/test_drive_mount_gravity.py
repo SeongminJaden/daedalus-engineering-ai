@@ -1836,3 +1836,29 @@ def test_timed_curve_preserves_worst_covered_and_independent_peak():
     assert run()["curve_passes"]
     p["motor_running_envelopes"][axis]["running_transfer_efficiency"]=0.
     with pytest.raises(ValueError): run()
+
+
+def test_timed_rotor_rms_weights_squared_shaft_torque_by_each_segment_duration():
+    rows,masses,names = study_inputs()
+    for row in rows:
+        row.update(ratio=10.,blocked_output_transfer_factor=.8,running_transfer_efficiency=.75,
+                   motor_torque_rating_nm=10.,output_torque_rating_nm=1000.)
+    axis = names[0]
+    p = dict(waypoints=["a","b","a"],intervals_per_segment=4,segment_durations_s=[1.,2.],
+             motor_rotor_inertia_kg_m2={axis:.01},motor_running_envelopes={axis:{}})
+    load = dict(tool_mass_kg=0.,tool_com_m=[0]*3,payload_kg=0.,payload_com_m=[0]*3,static_holding_path=p)
+    def run():
+        return drive_mount_gravity(rows,masses,{"a":[0]*6,"b":[1,0,0,0,0,0]},static_loads=load)["static_holding"]["static_holding_path"]["rotor_torque"]["running_envelopes"]
+    # For base yaw and no applied payload the sampled motor torque is pure rotor inertia.
+    # At fractions 1/4 and 3/4 its magnitude is 0.5625 / T² and at all other sites it is zero.
+    expected_integral = 2*(.5625**2/4 + (.5625/4)**2/2)
+    result = run()
+    r = result["by_joint"][axis]["rms"]
+    assert r["duration_s"]==3. and r["integrated_squared_torque_nm2_s"]==pytest.approx(expected_integral)
+    assert r["rms_motor_torque_nm"]==pytest.approx(math.sqrt(expected_integral/3))
+    assert result["continuous_rms_passes"] is None and r["headroom_nm"] is None
+    rows[0]["motor_continuous_torque_nm"] = .24
+    assert not run()["continuous_rms_passes"]
+    rows[0]["motor_continuous_torque_nm"] = .25
+    result = run()
+    assert result["continuous_rms_passes"] and result["curve_passes"] is None

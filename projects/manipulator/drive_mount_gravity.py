@@ -1734,6 +1734,8 @@ def _static_holding_path(arm,rows,mounts,checked,load):
     drive_rows = {row["axis"]:row for row in rows}
     envelopes = _timed_envelope_inputs(spec,inertias,drive_rows)
     running = {axis:{} for axis in envelopes}
+    square_integrals = {axis:Fraction(0) for axis in envelopes}
+    last_square = {}
     axis_indices = {axis:i for i,axis in enumerate(peaks)}
     elapsed = 0.
     for index,(start,end) in enumerate(zip(path,path[1:])):
@@ -1776,6 +1778,12 @@ def _static_holding_path(arm,rows,mounts,checked,load):
                         if axis in envelopes:
                             speed = float(motion[label][0][axis_indices[axis]])
                             point = _timed_curve_point(envelopes[axis],output,alpha,speed,ratio,inertias[axis])
+                            squared = Fraction(point["motor_nm"])**2
+                            if axis in last_square:
+                                # Shared endpoint is visited once, then reused with the next segment's dt.
+                                dt = Fraction(str(durations[index]))/n
+                                square_integrals[axis] += dt*(last_square[axis]+squared)/2
+                            last_square[axis] = squared
                             witness = dict(**point,time_s=timing["time_s"],segment_index=index,start=start,end=end,
                                            fraction=time_fraction,joint_angles_rad=samples[label])
                             axis_result = running[axis]
@@ -1848,8 +1856,20 @@ def _static_holding_path(arm,rows,mounts,checked,load):
                 motor_peak_passes=all(v["motor_peak"]["passes"] for v in rotor_peaks.values()),
                 gearbox_output_passes=all(v["gearbox_output"]["passes"] for v in rotor_peaks.values()))
     if running:
+        total_time = sum(Fraction(str(t)) for t in durations)
+        for axis,entry in running.items():
+            raw = drive_rows[axis].get("motor_continuous_torque_nm")
+            rating = None if raw in ("",None) else Fraction(float(raw))
+            mean_square = square_integrals[axis]/total_time
+            rms = math.sqrt(mean_square)
+            entry["rms"] = dict(duration_s=float(total_time),integrated_squared_torque_nm2_s=float(square_integrals[axis]),
+                                rms_motor_torque_nm=rms,continuous_rating_nm=None if rating is None else float(rating),
+                                headroom_nm=None if rating is None else float(rating)-rms,
+                                passes=None if rating is None else mean_square<=rating**2)
+        continuous = [r["rms"]["passes"] for r in running.values()]
         statuses = [r["curve"]["passes"] for r in running.values()]
         result["rotor_torque"]["running_envelopes"] = dict(by_joint=running,
+                continuous_rms_passes=False if False in continuous else None if None in continuous else True,
                 curve_passes=False if False in statuses else None if None in statuses else True,
                 motor_peak_passes=all(r["motor_peak"]["passes"] for r in running.values()))
     if tol is not None:

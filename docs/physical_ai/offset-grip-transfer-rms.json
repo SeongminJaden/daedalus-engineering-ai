@@ -1,0 +1,533 @@
+[
+  {
+    "durations_s": [
+      1,
+      4
+    ],
+    "intervals_per_segment": 40,
+    "curve_passes": null,
+    "continuous_rms_passes": true,
+    "by_joint": {
+      "j1_base_yaw": {
+        "duration_s": 5.0,
+        "integrated_squared_torque_nm2_s": 0.005197992882090127,
+        "rms_motor_torque_nm": 0.03224280658407431,
+        "continuous_rating_nm": 0.06,
+        "headroom_nm": 0.02775719341592569,
+        "passes": true
+      },
+      "j2_shoulder": {
+        "duration_s": 5.0,
+        "integrated_squared_torque_nm2_s": 19.528736544789556,
+        "rms_motor_torque_nm": 1.9762963616213816,
+        "continuous_rating_nm": 3.1,
+        "headroom_nm": 1.1237036383786185,
+        "passes": true
+      },
+      "j3_elbow": {
+        "duration_s": 5.0,
+        "integrated_squared_torque_nm2_s": 10.574585395993626,
+        "rms_motor_torque_nm": 1.4542754481867337,
+        "continuous_rating_nm": 1.565,
+        "headroom_nm": 0.11072455181326624,
+        "passes": true
+      },
+      "j4_wrist_roll": {
+        "duration_s": 5.0,
+        "integrated_squared_torque_nm2_s": 0.11297980662995316,
+        "rms_motor_torque_nm": 0.15031953075362706,
+        "continuous_rating_nm": 0.35,
+        "headroom_nm": 0.19968046924637292,
+        "passes": true
+      },
+      "j5_wrist_pitch": {
+        "duration_s": 5.0,
+        "integrated_squared_torque_nm2_s": 0.393551256652298,
+        "rms_motor_torque_nm": 0.280553473210473,
+        "continuous_rating_nm": 1.2,
+        "headroom_nm": 0.9194465267895269,
+        "passes": true
+      },
+      "j6_tool_roll": {
+        "duration_s": 5.0,
+        "integrated_squared_torque_nm2_s": 0.4412540815359507,
+        "rms_motor_torque_nm": 0.2970703894823416,
+        "continuous_rating_nm": 0.4,
+        "headroom_nm": 0.10292961051765842,
+        "passes": true
+      }
+    }
+  },
+  {
+    "durations_s": [
+      1,
+      4
+    ],
+    "intervals_per_segment": 80,
+    "curve_passes": null,
+    "continuous_rms_passes": true,
+    "by_joint": {
+      "j1_base_yaw": {
+        "duration_s": 5.0,
+        "integrated_squared_torque_nm2_s": 0.005197952869637904,
+        "rms_motor_torque_nm": 0.032242682486536084,
+        "continuous_rating_nm": 0.06,
+        "headroom_nm": 0.027757317513463914,
+        "passes": true
+      },
+      "j2_shoulder": {
+        "duration_s": 5.0,
+        "integrated_squared_torque_nm2_s": 19.41083374801018,
+        "rms_motor_torque_nm": 1.970321483819845,
+        "continuous_rating_nm": 3.1,
+        "headroom_nm": 1.129678516180155,
+        "passes": true
+      },
+      "j3_elbow": {
+        "duration_s": 5.0,
+        "integrated_squared_torque_nm2_s": 10.574579520548617,
+        "rms_motor_torque_nm": 1.4542750441748367,
+        "continuous_rating_nm": 1.565,
+        "headroom_nm": 0.11072495582516328,
+        "passes": true
+      },
+      "j4_wrist_roll": {
+        "duration_s": 5.0,
+        "integrated_squared_torque_nm2_s": 0.11245545967300152,
+        "rms_motor_torque_nm": 0.14997030350906243,
+        "continuous_rating_nm": 0.35,
+        "headroom_nm": 0.20002969649093755,
+        "passes": true
+      },
+      "j5_wrist_pitch": {
+        "duration_s": 5.0,
+        "integrated_squared_torque_nm2_s": 0.39105839870128756,
+        "rms_motor_torque_nm": 0.279663511635425,
+        "continuous_rating_nm": 1.2,
+        "headroom_nm": 0.9203364883645749,
+        "passes": true
+      },
+      "j6_tool_roll": {
+        "duration_s": 5.0,
+        "integrated_squared_torque_nm2_s": 0.441132903457175,
+        "rms_motor_torque_nm": 0.2970295956490447,
+        "continuous_rating_nm": 0.4,
+        "headroom_nm": 0.10297040435095534,
+        "passes": true
+      }
+    }
+  },
+  {
+    "durations_s": [
+      1,
+      4
+    ],
+    "intervals_per_segment": 160,
+    "curve_passes": null,
+    "continuous_rms_passes": true,
+    "by_joint": {
+      "j1_base_yaw": {
+        "duration_s": 5.0,
+        "integrated_squared_torque_nm2_s": 0.005197925590211931,
+        "rms_motor_torque_nm": 0.03224259787986052,
+        "continuous_rating_nm": 0.06,
+        "headroom_nm": 0.027757402120139475,
+        "passes": true
+      },
+      "j2_shoulder": {
+        "duration_s": 5.0,
+        "integrated_squared_torque_nm2_s": 19.35188311596896,
+        "rms_motor_torque_nm": 1.9673272791261225,
+        "continuous_rating_nm": 3.1,
+        "headroom_nm": 1.1326727208738776,
+        "passes": true
+      },
+      "j3_elbow": {
+        "duration_s": 5.0,
+        "integrated_squared_torque_nm2_s": 10.57457811228817,
+        "rms_motor_torque_nm": 1.4542749473389254,
+        "continuous_rating_nm": 1.565,
+        "headroom_nm": 0.11072505266107457,
+        "passes": true
+      },
+      "j4_wrist_roll": {
+        "duration_s": 5.0,
+        "integrated_squared_torque_nm2_s": 0.1121926103120619,
+        "rms_motor_torque_nm": 0.1497949333669613,
+        "continuous_rating_nm": 0.35,
+        "headroom_nm": 0.20020506663303866,
+        "passes": true
+      },
+      "j5_wrist_pitch": {
+        "duration_s": 5.0,
+        "integrated_squared_torque_nm2_s": 0.38981217802987306,
+        "rms_motor_torque_nm": 0.2792175417232496,
+        "continuous_rating_nm": 1.2,
+        "headroom_nm": 0.9207824582767503,
+        "passes": true
+      },
+      "j6_tool_roll": {
+        "duration_s": 5.0,
+        "integrated_squared_torque_nm2_s": 0.4410728799206331,
+        "rms_motor_torque_nm": 0.2970093870303203,
+        "continuous_rating_nm": 0.4,
+        "headroom_nm": 0.1029906129696797,
+        "passes": true
+      }
+    }
+  },
+  {
+    "durations_s": [
+      2,
+      4
+    ],
+    "intervals_per_segment": 40,
+    "curve_passes": null,
+    "continuous_rms_passes": true,
+    "by_joint": {
+      "j1_base_yaw": {
+        "duration_s": 6.0,
+        "integrated_squared_torque_nm2_s": 0.003703519334660225,
+        "rms_motor_torque_nm": 0.024844581349730385,
+        "continuous_rating_nm": 0.06,
+        "headroom_nm": 0.03515541865026961,
+        "passes": true
+      },
+      "j2_shoulder": {
+        "duration_s": 6.0,
+        "integrated_squared_torque_nm2_s": 22.708651142717088,
+        "rms_motor_torque_nm": 1.9454498683987844,
+        "continuous_rating_nm": 3.1,
+        "headroom_nm": 1.1545501316012157,
+        "passes": true
+      },
+      "j3_elbow": {
+        "duration_s": 6.0,
+        "integrated_squared_torque_nm2_s": 12.318124525446162,
+        "rms_motor_torque_nm": 1.432836611146235,
+        "continuous_rating_nm": 1.565,
+        "headroom_nm": 0.132163388853765,
+        "passes": true
+      },
+      "j4_wrist_roll": {
+        "duration_s": 6.0,
+        "integrated_squared_torque_nm2_s": 0.12557234850486676,
+        "rms_motor_torque_nm": 0.14466763546422926,
+        "continuous_rating_nm": 0.35,
+        "headroom_nm": 0.20533236453577072,
+        "passes": true
+      },
+      "j5_wrist_pitch": {
+        "duration_s": 6.0,
+        "integrated_squared_torque_nm2_s": 0.4811382875438391,
+        "rms_motor_torque_nm": 0.28317788506633046,
+        "continuous_rating_nm": 1.2,
+        "headroom_nm": 0.9168221149336695,
+        "passes": true
+      },
+      "j6_tool_roll": {
+        "duration_s": 6.0,
+        "integrated_squared_torque_nm2_s": 0.455258887959817,
+        "rms_motor_torque_nm": 0.2754568592840559,
+        "continuous_rating_nm": 0.4,
+        "headroom_nm": 0.12454314071594413,
+        "passes": true
+      }
+    }
+  },
+  {
+    "durations_s": [
+      2,
+      4
+    ],
+    "intervals_per_segment": 80,
+    "curve_passes": null,
+    "continuous_rms_passes": true,
+    "by_joint": {
+      "j1_base_yaw": {
+        "duration_s": 6.0,
+        "integrated_squared_torque_nm2_s": 0.0037034720451140125,
+        "rms_motor_torque_nm": 0.024844422731316086,
+        "continuous_rating_nm": 0.06,
+        "headroom_nm": 0.035155577268683916,
+        "passes": true
+      },
+      "j2_shoulder": {
+        "duration_s": 6.0,
+        "integrated_squared_torque_nm2_s": 22.570224210395686,
+        "rms_motor_torque_nm": 1.939511287687171,
+        "continuous_rating_nm": 3.1,
+        "headroom_nm": 1.1604887123128291,
+        "passes": true
+      },
+      "j3_elbow": {
+        "duration_s": 6.0,
+        "integrated_squared_torque_nm2_s": 12.318115004078647,
+        "rms_motor_torque_nm": 1.4328360573863435,
+        "continuous_rating_nm": 1.565,
+        "headroom_nm": 0.1321639426136565,
+        "passes": true
+      },
+      "j4_wrist_roll": {
+        "duration_s": 6.0,
+        "integrated_squared_torque_nm2_s": 0.12494230501808708,
+        "rms_motor_torque_nm": 0.1443042532395165,
+        "continuous_rating_nm": 0.35,
+        "headroom_nm": 0.20569574676048347,
+        "passes": true
+      },
+      "j5_wrist_pitch": {
+        "duration_s": 6.0,
+        "integrated_squared_torque_nm2_s": 0.47808079988182184,
+        "rms_motor_torque_nm": 0.28227669637013425,
+        "continuous_rating_nm": 1.2,
+        "headroom_nm": 0.9177233036298658,
+        "passes": true
+      },
+      "j6_tool_roll": {
+        "duration_s": 6.0,
+        "integrated_squared_torque_nm2_s": 0.4550184157727236,
+        "rms_motor_torque_nm": 0.27538410017426074,
+        "continuous_rating_nm": 0.4,
+        "headroom_nm": 0.12461589982573928,
+        "passes": true
+      }
+    }
+  },
+  {
+    "durations_s": [
+      2,
+      4
+    ],
+    "intervals_per_segment": 160,
+    "curve_passes": null,
+    "continuous_rms_passes": true,
+    "by_joint": {
+      "j1_base_yaw": {
+        "duration_s": 6.0,
+        "integrated_squared_torque_nm2_s": 0.003703444980430679,
+        "rms_motor_torque_nm": 0.02484433195060354,
+        "continuous_rating_nm": 0.06,
+        "headroom_nm": 0.03515566804939646,
+        "passes": true
+      },
+      "j2_shoulder": {
+        "duration_s": 6.0,
+        "integrated_squared_torque_nm2_s": 22.50101323913318,
+        "rms_motor_torque_nm": 1.9365352754827017,
+        "continuous_rating_nm": 3.1,
+        "headroom_nm": 1.1634647245172984,
+        "passes": true
+      },
+      "j3_elbow": {
+        "duration_s": 6.0,
+        "integrated_squared_torque_nm2_s": 12.318112688531913,
+        "rms_motor_torque_nm": 1.4328359227148046,
+        "continuous_rating_nm": 1.565,
+        "headroom_nm": 0.1321640772851953,
+        "passes": true
+      },
+      "j4_wrist_roll": {
+        "duration_s": 6.0,
+        "integrated_squared_torque_nm2_s": 0.12462668586960654,
+        "rms_motor_torque_nm": 0.14412187311994348,
+        "continuous_rating_nm": 0.35,
+        "headroom_nm": 0.2058781268800565,
+        "passes": true
+      },
+      "j5_wrist_pitch": {
+        "duration_s": 6.0,
+        "integrated_squared_torque_nm2_s": 0.4765522343341063,
+        "rms_motor_torque_nm": 0.2818250740956484,
+        "continuous_rating_nm": 1.2,
+        "headroom_nm": 0.9181749259043516,
+        "passes": true
+      },
+      "j6_tool_roll": {
+        "duration_s": 6.0,
+        "integrated_squared_torque_nm2_s": 0.454898838188039,
+        "rms_motor_torque_nm": 0.27534791270561654,
+        "continuous_rating_nm": 0.4,
+        "headroom_nm": 0.12465208729438348,
+        "passes": true
+      }
+    }
+  },
+  {
+    "durations_s": [
+      4,
+      4
+    ],
+    "intervals_per_segment": 40,
+    "curve_passes": null,
+    "continuous_rms_passes": true,
+    "by_joint": {
+      "j1_base_yaw": {
+        "duration_s": 8.0,
+        "integrated_squared_torque_nm2_s": 0.0035197282746296374,
+        "rms_motor_torque_nm": 0.020975367322855272,
+        "continuous_rating_nm": 0.06,
+        "headroom_nm": 0.039024632677144726,
+        "passes": true
+      },
+      "j2_shoulder": {
+        "duration_s": 8.0,
+        "integrated_squared_torque_nm2_s": 29.07082931359274,
+        "rms_motor_torque_nm": 1.9062669446326483,
+        "continuous_rating_nm": 3.1,
+        "headroom_nm": 1.1937330553673517,
+        "passes": true
+      },
+      "j3_elbow": {
+        "duration_s": 8.0,
+        "integrated_squared_torque_nm2_s": 15.808378656491913,
+        "rms_motor_torque_nm": 1.4057195068937078,
+        "continuous_rating_nm": 1.565,
+        "headroom_nm": 0.1592804931062921,
+        "passes": true
+      },
+      "j4_wrist_roll": {
+        "duration_s": 8.0,
+        "integrated_squared_torque_nm2_s": 0.15109786898682456,
+        "rms_motor_torque_nm": 0.13743083214240198,
+        "continuous_rating_nm": 0.35,
+        "headroom_nm": 0.212569167857598,
+        "passes": true
+      },
+      "j5_wrist_pitch": {
+        "duration_s": 8.0,
+        "integrated_squared_torque_nm2_s": 0.6563046238572147,
+        "rms_motor_torque_nm": 0.28642290058958597,
+        "continuous_rating_nm": 1.2,
+        "headroom_nm": 0.913577099410414,
+        "passes": true
+      },
+      "j6_tool_roll": {
+        "duration_s": 8.0,
+        "integrated_squared_torque_nm2_s": 0.48365577679241983,
+        "rms_motor_torque_nm": 0.24587999532099492,
+        "continuous_rating_nm": 0.4,
+        "headroom_nm": 0.1541200046790051,
+        "passes": true
+      }
+    }
+  },
+  {
+    "durations_s": [
+      4,
+      4
+    ],
+    "intervals_per_segment": 80,
+    "curve_passes": null,
+    "continuous_rms_passes": true,
+    "by_joint": {
+      "j1_base_yaw": {
+        "duration_s": 8.0,
+        "integrated_squared_torque_nm2_s": 0.0035196814146951885,
+        "rms_motor_torque_nm": 0.020975227694518563,
+        "continuous_rating_nm": 0.06,
+        "headroom_nm": 0.03902477230548143,
+        "passes": true
+      },
+      "j2_shoulder": {
+        "duration_s": 8.0,
+        "integrated_squared_torque_nm2_s": 28.891364467945216,
+        "rms_motor_torque_nm": 1.9003737944133918,
+        "continuous_rating_nm": 3.1,
+        "headroom_nm": 1.1996262055866083,
+        "passes": true
+      },
+      "j3_elbow": {
+        "duration_s": 8.0,
+        "integrated_squared_torque_nm2_s": 15.808367314949638,
+        "rms_motor_torque_nm": 1.4057190026348456,
+        "continuous_rating_nm": 1.565,
+        "headroom_nm": 0.15928099736515433,
+        "passes": true
+      },
+      "j4_wrist_roll": {
+        "duration_s": 8.0,
+        "integrated_squared_torque_nm2_s": 0.15025690680565,
+        "rms_motor_torque_nm": 0.13704785058769162,
+        "continuous_rating_nm": 0.35,
+        "headroom_nm": 0.21295214941230836,
+        "passes": true
+      },
+      "j5_wrist_pitch": {
+        "duration_s": 8.0,
+        "integrated_squared_torque_nm2_s": 0.6521176960825091,
+        "rms_motor_torque_nm": 0.2855078142718928,
+        "continuous_rating_nm": 1.2,
+        "headroom_nm": 0.9144921857281072,
+        "passes": true
+      },
+      "j6_tool_roll": {
+        "duration_s": 8.0,
+        "integrated_squared_torque_nm2_s": 0.4831772710901995,
+        "rms_motor_torque_nm": 0.2457583343170175,
+        "continuous_rating_nm": 0.4,
+        "headroom_nm": 0.15424166568298253,
+        "passes": true
+      }
+    }
+  },
+  {
+    "durations_s": [
+      4,
+      4
+    ],
+    "intervals_per_segment": 160,
+    "curve_passes": null,
+    "continuous_rms_passes": true,
+    "by_joint": {
+      "j1_base_yaw": {
+        "duration_s": 8.0,
+        "integrated_squared_torque_nm2_s": 0.003519654711706758,
+        "rms_motor_torque_nm": 0.02097514812732784,
+        "continuous_rating_nm": 0.06,
+        "headroom_nm": 0.039024851872672156,
+        "passes": true
+      },
+      "j2_shoulder": {
+        "duration_s": 8.0,
+        "integrated_squared_torque_nm2_s": 28.801635407228535,
+        "rms_motor_torque_nm": 1.8974204662919516,
+        "continuous_rating_nm": 3.1,
+        "headroom_nm": 1.2025795337080485,
+        "passes": true
+      },
+      "j3_elbow": {
+        "duration_s": 8.0,
+        "integrated_squared_torque_nm2_s": 15.808364545934118,
+        "rms_motor_torque_nm": 1.405718879520996,
+        "continuous_rating_nm": 1.565,
+        "headroom_nm": 0.1592811204790039,
+        "passes": true
+      },
+      "j4_wrist_roll": {
+        "duration_s": 8.0,
+        "integrated_squared_torque_nm2_s": 0.14983586578317115,
+        "rms_motor_torque_nm": 0.13685570219357465,
+        "continuous_rating_nm": 0.35,
+        "headroom_nm": 0.21314429780642533,
+        "passes": true
+      },
+      "j5_wrist_pitch": {
+        "duration_s": 8.0,
+        "integrated_squared_torque_nm2_s": 0.6500243955215916,
+        "rms_motor_torque_nm": 0.2850492052965575,
+        "continuous_rating_nm": 1.2,
+        "headroom_nm": 0.9149507947034425,
+        "passes": true
+      },
+      "j6_tool_roll": {
+        "duration_s": 8.0,
+        "integrated_squared_torque_nm2_s": 0.4829387262267764,
+        "rms_motor_torque_nm": 0.2456976613204673,
+        "continuous_rating_nm": 0.4,
+        "headroom_nm": 0.15430233867953272,
+        "passes": true
+      }
+    }
+  }
+]

@@ -5,7 +5,8 @@ from pathlib import Path
 from projects.manipulator.drive_mount_gravity import drive_mount_gravity, read_bom
 
 
-def study(data, *, placement=False, capacity=False, acceleration=False, timed=False, speed=False, rotor=False, envelopes=False):
+def study(data, *, placement=False, capacity=False, acceleration=False, timed=False, speed=False, rotor=False, envelopes=False, rms=False):
+    envelopes = envelopes or rms
     rotor = rotor or envelopes
     def read(key):
         return json.loads((data/f"offset-grip-{key}.json").read_text())
@@ -39,8 +40,8 @@ def study(data, *, placement=False, capacity=False, acceleration=False, timed=Fa
                 curves[axis] = dict(motor_running_curve=drive["motor_running_curve"],
                                     running_transfer_efficiency=drive["running_transfer_efficiency"])
             for first in (1,2,4):
-                for factor in (0,1):
-                    spec = dict(waypoints=route,intervals_per_segment=80,segment_durations_s=[first,4],
+                for factor,n in ([(0,40),(0,80),(0,160)] if rms else [(0,80),(1,80)]):
+                    spec = dict(waypoints=route,intervals_per_segment=n,segment_durations_s=[first,4],
                                 motor_rotor_inertia_kg_m2={k:factor*v for k,v in inertias.items()})
                     if envelopes:
                         spec["motor_rotor_inertia_kg_m2"] = inertias
@@ -51,6 +52,12 @@ def study(data, *, placement=False, capacity=False, acceleration=False, timed=Fa
                                  static_holding_path=spec)
                     path = drive_mount_gravity(bom,masses,poses,static_loads=trial)["static_holding"]["static_holding_path"]
                     record = path["rotor_torque"]
+                    if rms:
+                        running = record["running_envelopes"]
+                        rows.append(dict(durations_s=spec["segment_durations_s"],intervals_per_segment=n,
+                                         curve_passes=running["curve_passes"],continuous_rms_passes=running["continuous_rms_passes"],
+                                         by_joint={axis:v["rms"] for axis,v in running["by_joint"].items()}))
+                        continue
                     if envelopes:
                         record = dict(braking_assumption="symmetric" if factor else "unspecified",
                                       **record["running_envelopes"])
@@ -122,6 +129,7 @@ if __name__=="__main__":
     import argparse
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--rms",action="store_true",help="Compare transfer RMS torque against motor ratings")
     mode.add_argument("--envelopes",action="store_true",help="Check running curves and separate braking assumptions")
     mode.add_argument("--rotor",action="store_true",help="Compare ideal motor loads with catalog input inertia")
     mode.add_argument("--speed",action="store_true",help="Compare motor and gearbox speeds with payload screens")

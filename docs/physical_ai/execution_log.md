@@ -12675,3 +12675,35 @@ showed why losing part of a spot can affect even the reference mesh.
 Retain the 450 µm case for a revised export. The guide and queue were
 checked. All 13 reports remained New without replies. No new upload
 or report. Balance 43 credits.
+
+### Time weighted motor demand
+
+2026-12-15. The [RMS motor screen](../../core/assembly/README.md#compare-sampled-shaft-rms-torque-with-the-continuous-motor-rating)
+integrates squared motor torque over the two unequal segments. We used
+the 370 mm lead, fixed workpiece center, 20.61 kg mass and efficiency
+assumptions from the braking study. No dwell or return leg was added.
+
+| Segment durations | Elbow RMS at 160 intervals per leg | Fraction of 1.565 N·m continuous rating |
+| --- | ---: | ---: |
+| 1 + 4 s | 1.454275 N·m | 92.93% |
+| 2 + 4 s | 1.432836 N·m | 91.56% |
+| 4 + 4 s | 1.405719 N·m | 89.82% |
+
+The elbow had the highest utilization in each case. All six RMS
+demands fell below their nominal continuous ratings. The six-second
+elbow estimate changed by less than 0.000001 N·m from 80 to 160
+intervals per segment. RMS measures aggregate demand. It does not
+resolve missing braking ratings, replace the instantaneous torque
+checks or predict motor temperature. The shorter five-second transfer
+still exceeds the earlier pointwise continuous proxy.
+
+Run `python -m scripts.check_transfer_holding --rms` for
+[all axes and three grid resolutions](offset-grip-transfer-rms.json).
+A repeating cycle needs a specified return path, dwell and cooling
+conditions.
+
+WEB jobs 413 and 400 [intact reference sites](pai-2-compression.md#selecting-intact-sites-on-the-reference-surface)
+recovered the reference at 450 µm strip width. Preserve the original
+criterion and the diagnostic for a revised export. The guide and report
+queue were checked. All 13 reports remained New without replies. No
+submission or upload. Balance 43 credits.

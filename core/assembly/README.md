@@ -9212,3 +9212,21 @@ samples unassessed. Speeds outside the supplied knots fail coverage.
 has gaps. Shaft peak torque, ideal rotor torque and gearbox output each
 retain their separate checks. These results describe the supplied samples
 and load model. No electrical recovery or thermal capacity is inferred.
+
+#### Compare sampled shaft RMS torque with the continuous motor rating
+
+The same Elbow Flex 50 example has a **1.836686 N·m** time-weighted RMS
+shaft demand. It exceeds the BOM continuous rating of **1.565 N·m** by
+**0.271686 N·m**, even though the sampled torque-speed checks pass.
+Read the RMS report from the preceding command with
+`jq '.static_holding.static_holding_path.rotor_torque.running_envelopes.by_joint.j3_elbow.rms'`.
+
+The calculation squares the signed, efficiency-adjusted motor torque
+including rotor inertia, integrates by the trapezoidal rule, divides by
+elapsed time and takes the square root. The two moves contribute according
+to their actual 2 s and 3 s durations. The example integrates
+16.867084 (N·m)²·s over 5 s. Refining the time grid can change this estimate.
+A missing torque-speed curve still allows a shaft-demand estimate. A missing
+continuous torque rating leaves the RMS verdict unassessed. This comparison
+covers the specified moves without additional dwell. Motor temperature also
+depends on cooling, speed, repetition and initial thermal conditions.

@@ -206,7 +206,27 @@ def spot_scan(scene, center, offsets, partial=False):
     return results
 
 
-def study(root, recovery=False, alignment=False, noise=False, registration=False, dropout=False, layout=False, square_mask=False, rotated=False, spot=False, partial=False):
+def flat_reference(source, exported, visible, baseline, bound=.025):
+    """Select flat sites on the unmasked source before comparing either scan."""
+    flat = np.abs(baseline)<=.010
+    intact = np.asarray(visible)==1
+    selected = flat[np.asarray(visible)>=.5] & intact[np.asarray(visible)>=.5]
+    if not selected.any():
+        raise ValueError("No intact reference sites")
+    reference = np.abs(source[:,selected])+bound
+    full = np.abs(source)+bound
+    candidate = np.abs(exported[:,selected])-bound
+    source_ok = (reference<=.2).all(axis=1)
+    counts = (candidate>.2).sum(axis=1)
+    return dict(indices=np.flatnonzero(flat & intact).tolist(),source_upper_mm=float(reference.max()),
+                all_returns_passes_at_200um=int((full<=.2).all(axis=1).sum()),
+                all_returns_passes_at_500um=int((full<=.5).all(axis=1).sum()),
+                minimum_outliers=int(counts.min()),source_passes=int(source_ok.sum()),
+                protected_pairs_by_missing_rays=[int(source_ok.sum())*int((counts>loss).sum()) for loss in (0,1,2)])
+
+
+def study(root, recovery=False, alignment=False, noise=False, registration=False, dropout=False, layout=False, square_mask=False, rotated=False, spot=False, partial=False, flat=False):
+    partial = partial or flat
     spot = spot or partial
     rotated = rotated or spot
     square_mask = square_mask or rotated
@@ -320,6 +340,12 @@ def study(root, recovery=False, alignment=False, noise=False, registration=False
         source,exported = samples
         rows = []
         for key,(values,visible) in source.items():
+            if flat:
+                unmasked = source[0,key[1]][0]
+                baseline = unmasked[len(unmasked)//2]
+                rows.append(dict(strip_width_um=key[0],step_um=key[1],flat_gate_mm=.010,height_gate_mm=.2,
+                                 **flat_reference(values,exported[key][0],visible,baseline)))
+                continue
             rows.append(dict(strip_width_um=key[0],step_um=key[1],visible_fractions=visible,
                              **independent_counts(values,exported[key][0])))
         return dict(sha256=prior["sha256"],angle_deg=90,offset_mm=2,center_um=[5,15],
@@ -372,6 +398,7 @@ if __name__=="__main__":
     import argparse
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--flat",action="store_true",help="Test intact sites selected on the unmasked source")
     mode.add_argument("--partial",action="store_true",help="Clip finite spots with an opaque strip")
     mode.add_argument("--spot",action="store_true",help="Average depth over square sensor footprints")
     mode.add_argument("--rotated",action="store_true",help="Certify square occlusion at arbitrary rotation")

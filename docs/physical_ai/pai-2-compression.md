@@ -4883,6 +4883,36 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Selecting intact sites on the reference surface
+
+Could the earlier reference failures be avoided by excluding partly
+visible and off-height sites? We selected sites within 10 µm of
+787 mm at the nominal registration on the unmasked source. This
+height criterion does not measure surface normals. We then excluded
+any spot with less than full visibility and used a 200 µm acceptance
+band on the remaining sites. The ±25 µm depth error and independent
+registration grids were unchanged.
+
+| Strip width | Source passes, all returns at 500 µm | All returns at 200 µm | Selected sites at 200 µm |
+| ---: | ---: | ---: | ---: |
+| 0 µm | 441 | 0 | 441 |
+| 390 µm | 438 | 0 | 441 |
+| 450 µm | 387 | 0 | 441 |
+| 470 µm | 441 | 441 | 441 |
+
+At 450 µm the four retained spots gave at least three reliable export
+outliers for every shift. All 194,481 independent shift pairs therefore
+retained the discrepancy after any two further missing readings. At
+each of the seven strip widths the same result held at both integration
+steps. Tightening the band alone failed to recover the reference.
+
+Run `python -m scripts.check_hinge_scan --flat` for the
+[site indices and threshold controls](hinge-web-413-flat.json). This
+diagnostic assumes known visibility and source registration. It uses
+the previously studied meshes and leaves the original 500 µm inspection
+criterion unchanged for prior comparisons. Test against a fresh export
+before using the selected sites elsewhere.
+
 ### Partial occlusion of depth spots
 
 We placed a vertical opaque strip at X = 1075 µm relative to the

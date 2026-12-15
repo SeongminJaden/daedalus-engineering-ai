@@ -247,3 +247,16 @@ def test_partial_footprint_integrates_exposed_half_and_discards_smaller_patches(
         small,visible = clipped_spots(field,offsets,stride,470)
         assert visible==[.375,.375,1.]
         np.testing.assert_allclose(small,expected[:,2:])
+
+
+def test_flat_reference_keeps_original_indices_after_missing_and_partial_returns():
+    from scripts.check_hinge_scan import flat_reference
+    visible = [0.,1.,.75,1.,1.]
+    baseline = [0.,0.,0.,.12,.005]
+    source = np.array([[.01,.32,.35,.01],[.02,.31,.38,.02]])
+    export = np.array([[.3,.8,.8,-.28],[.3,.8,.8,.01]])
+    result = flat_reference(source,export,visible,baseline)
+    assert result["indices"]==[1,4]
+    assert result["protected_pairs_by_missing_rays"]==[4,2,0]
+    assert result["all_returns_passes_at_200um"]==0
+    assert result["all_returns_passes_at_500um"]==2
