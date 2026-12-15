@@ -33,6 +33,7 @@ def clip_xz(tri,faces):
 
 def swept_peak(triangles,start,end,half=4.):
     """Clip world-space triangles to the convex sweep in XZ and maximize Y."""
+    triangles = np.asarray(triangles,dtype=float)
     square = np.array([[-half,-half],[-half,half],[half,-half],[half,half]])
     hull = ConvexHull(np.vstack((square+start,square+end)))
     faces = hull.equations

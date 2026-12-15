@@ -14262,3 +14262,16 @@ clears all 36 positions at 931 µm for the sampled tilts through
 0.5°. Next, extend the sweep to the archived 2° envelope. WEB guide
 checked. Sign-in still prevents refreshing the last confirmed 13
 pending reports and 43 credits. No upload or report.
+
+### Mating-axis displacement and two-degree approach
+
+2026-12-16 KST. Adding 3 µm housing and 2 µm pin radial offset
+bounds to the loaded example changes the passing nominal diameter
+pair to 19.709 and 13.902 mm on a 1 µm design grid. The offset
+bounds exclude displacement already included in the shaft geometry.
+
+The [extended job 400 sweep](pai-2-compression.md#six-stop-approach-through-two-degrees)
+passes at 931 µm. Next, check the other segments of both motion
+orders against the continuous clearance bound. WEB guide reviewed.
+Sign-in still blocks refreshing the last confirmed 13 pending
+reports and 43 credits. No upload or report.

@@ -434,7 +434,8 @@ def check_collision_fit(path, housing_bore_mm, pin_diameter_mm, radial_clearance
                         relief_step_mm=None, max_left_relief_mm=None, max_right_relief_mm=None,
                         left_cut_error_mm=None, right_cut_error_mm=None,
                         left_plane_tolerance_mm=None, right_plane_tolerance_mm=None,
-                        housing_diameter_tolerance_mm=None, pin_diameter_tolerance_mm=None):
+                        housing_diameter_tolerance_mm=None, pin_diameter_tolerance_mm=None,
+                        housing_axis_offset_mm=None, pin_axis_offset_mm=None):
     """Check coaxial cylindrical counterparts against the emitted axial box compound."""
     from xml.etree import ElementTree as ET
 
@@ -442,6 +443,9 @@ def check_collision_fit(path, housing_bore_mm, pin_diameter_mm, radial_clearance
            for v in (housing_bore_mm,pin_diameter_mm,radial_clearance_mm)) or housing_bore_mm<=0 or pin_diameter_mm<=0:
         raise ValueError("Housing and pin diameters must be positive and required radial clearance nonnegative")
     from fractions import Fraction
+    mate_offsets = (housing_axis_offset_mm,pin_axis_offset_mm)
+    if any(v is not None and (type(v) not in (int,float) or not math.isfinite(v) or v<0) for v in mate_offsets):
+        raise ValueError("Mating-axis offsets must be finite nonnegative radial bounds")
     diam_tolerances = (housing_diameter_tolerance_mm,pin_diameter_tolerance_mm)
     if any(v is not None and (type(v) not in (int,float) or not math.isfinite(v) or v<0 or v>=d)
            for v,d in zip(diam_tolerances,(housing_bore_mm,pin_diameter_mm))):
@@ -524,10 +528,11 @@ def check_collision_fit(path, housing_bore_mm, pin_diameter_mm, radial_clearance
     report = dict(box_count=len(collisions),circumscribed_diameter_mm=2000*outer,open_diameter_mm=2000*inner,
                 housing_bore_mm=housing_bore_mm,pin_diameter_mm=pin_diameter_mm,required_radial_clearance_mm=radial_clearance_mm,
                 remaining_radial_margin_mm=margins,limiting_interfaces=[k for k,v in margins.items() if v==least],passes=least>=0)
-    if any(v is not None for v in diam_tolerances):
+    if any(v is not None for v in diam_tolerances+mate_offsets):
         htol,ptol = (Fraction(v or 0) for v in diam_tolerances)
-        min_housing = Fraction(report["circumscribed_diameter_mm"])+2*Fraction(radial_clearance_mm)+htol
-        max_pin = Fraction(report["open_diameter_mm"])-2*Fraction(radial_clearance_mm)-ptol
+        hoff,poff = (Fraction(v or 0) for v in mate_offsets)
+        min_housing = Fraction(report["circumscribed_diameter_mm"])+2*(Fraction(radial_clearance_mm)+hoff)+htol
+        max_pin = Fraction(report["open_diameter_mm"])-2*(Fraction(radial_clearance_mm)+poff)-ptol
         worst = dict(housing=(Fraction(housing_bore_mm)-min_housing)/2,pin=(max_pin-Fraction(pin_diameter_mm))/2)
         minimum = float(min_housing)
         if Fraction(minimum)<min_housing:
@@ -539,6 +544,10 @@ def check_collision_fit(path, housing_bore_mm, pin_diameter_mm, radial_clearance
             worst_housing_bore_mm=float(Fraction(housing_bore_mm)-htol),worst_pin_diameter_mm=float(Fraction(pin_diameter_mm)+ptol),
             nominal_margins_mm=margins,nominal_limiting_interfaces=report["limiting_interfaces"],nominal_passes=report["passes"],
             minimum_nominal_housing_bore_mm=minimum,maximum_nominal_pin_diameter_mm=maximum if maximum>ptol else None)
+        if any(v is not None for v in mate_offsets):
+            report["diameter_fit"]["mating_axis_offset_bounds_mm"] = dict(housing=float(hoff),pin=float(poff))
+            report["diameter_fit"]["concentric_worst_diameter_margins_mm"] = dict(housing=float(worst["housing"]+hoff),
+                                                                                   pin=float(worst["pin"]+poff))
         report["remaining_radial_margin_mm"] = {k:float(v) for k,v in worst.items()}
         report["limiting_interfaces"] = [k for k,v in worst.items() if v==min(worst.values())]
         report["passes"] = min(worst.values())>=0
@@ -670,7 +679,11 @@ if __name__ == "__main__":
     parser.add_argument("--right-plane-tolerance-mm",type=float,help="Symmetric right pocket plane location tolerance")
     parser.add_argument("--housing-diameter-tolerance-mm",type=float,help="Symmetric housing bore diameter half-width in mm")
     parser.add_argument("--pin-diameter-tolerance-mm",type=float,help="Symmetric pin diameter half-width in mm")
+    parser.add_argument("--housing-axis-offset-mm",type=float,help="Independent housing-axis radial offset from the URDF link datum")
+    parser.add_argument("--pin-axis-offset-mm",type=float,help="Independent pin-axis radial offset from the URDF link datum")
     args = parser.parse_args()
+    if (args.housing_axis_offset_mm is not None or args.pin_axis_offset_mm is not None) and not args.check_collision_fit:
+        parser.error("Mating-axis offsets require --check-collision-fit")
     if (args.housing_diameter_tolerance_mm is not None or args.pin_diameter_tolerance_mm is not None) and not args.check_collision_fit:
         parser.error("Diameter tolerances require --check-collision-fit")
     if (args.left_plane_tolerance_mm is not None or args.right_plane_tolerance_mm is not None) and args.pocket_x_mm is None:
@@ -711,7 +724,8 @@ if __name__ == "__main__":
                                              left_plane_tolerance_mm=args.left_plane_tolerance_mm,
                                              right_plane_tolerance_mm=args.right_plane_tolerance_mm,
                                              housing_diameter_tolerance_mm=args.housing_diameter_tolerance_mm,
-                                             pin_diameter_tolerance_mm=args.pin_diameter_tolerance_mm),indent=2,allow_nan=False))
+                                             pin_diameter_tolerance_mm=args.pin_diameter_tolerance_mm,
+                                             housing_axis_offset_mm=args.housing_axis_offset_mm,pin_axis_offset_mm=args.pin_axis_offset_mm),indent=2,allow_nan=False))
     elif args.collision_urdf:
         export_collision_urdf(root/"docs/physical_ai",args.collision_urdf,max_error_um=args.max_diametral_error_um,
                               manufacturing_envelope=args.manufacturing_envelope,center_offset_um=args.center_offset_um or 0.,

@@ -1907,3 +1907,34 @@ def test_six_stop_approach_rejects_low_standoff_across_trays():
     assert sum(r["min_gap_um"]<0 for r in low["rows"].values())==4
     assert low["rows"]["bushing-2-8"]["below_reserve"]==1
     assert np.isclose(high["rows"]["bushing-3-4"]["min_gap_um"],343.818131)
+
+
+def test_continuous_reserve_includes_projected_clearance_slab():
+    from scripts.check_recovery_approach import reserve_bound
+
+    travel = np.array([1750.,0.,0.])
+    floor = [[-20000,0,-20000],[30000,0,-20000],[-20000,0,30000]]
+    ridge = [[4205,600,0],[4206,600,0],[4205,600,1]]
+    mesh = np.array([floor,ridge])
+    assert reserve_bound(mesh,travel,931,drift_um=0)["peak_um"]==0
+    assert reserve_bound(mesh,travel,931,reserve_um=0)["peak_um"]==0
+    assert reserve_bound(mesh,travel,931)["margin_um"]<0
+
+
+def test_six_stop_approach_covers_archived_tilt_and_continuous_drift():
+    import hashlib
+    import json
+
+    data = REFERENCE.parent
+    report = json.loads((data/"workcell-web-400-recovery-tilt.json").read_text())
+    for name,digest in report["inputs"].items():
+        assert hashlib.sha256((data/f"workcell-web-400-{name}.json").read_bytes()).hexdigest()==digest
+    for filename,(height,) in report["results"].items():
+        rows = height["rows"]
+        assert len(rows)==36 and height["standoff_um"]==931
+        assert all(r["poses"]==99 and r["below_reserve"]==0 for r in rows.values())
+        assert all(r["continuous"]["margin_um"]>0 for r in rows.values())
+        required = max(r["continuous"]["sufficient_standoff_um"] for r in rows.values())
+        assert required==(850 if filename=="decoded.glb" else 348)
+    decoded = report["results"]["decoded.glb"][0]["rows"]
+    assert min(decoded,key=lambda k:decoded[k]["min_gap_um"])=="bushing-3-4"

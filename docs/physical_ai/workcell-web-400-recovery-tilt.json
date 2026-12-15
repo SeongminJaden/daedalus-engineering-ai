@@ -1,0 +1,974 @@
+{
+  "inputs": {
+    "site-recovery": "5ca7de9373ea1235070b74178902e2e57281c1830d4d86292b1c1df179638f0e",
+    "site-omission": "e12216ceb1b3fd6bf99482c927f1ec70500fcd456fa79181654ca18ff353a970",
+    "diagonal": "7d8cd463731f2d7ccfc451f9afe947e39ad2958d6ede85adaabe66fa87300bbb",
+    "tilted-approach": "9fba4786857bee464ce1ff4192202759c8be0a6fdd7439626ada0ef8760b396b",
+    "paired-exposures": "1c466246af1a68330d62b2532667683a38d778d6f13f43f70ab8c74573d4f392",
+    "magnitudes": "fad41b34ae597013d64b487aec07a9117bc95e6d1e7442e4ddec3bb15a2e6224"
+  },
+  "start_um": [
+    -999.999999999999,
+    16004.999999999998
+  ],
+  "end_um": [
+    750.000000000001,
+    16004.999999999998
+  ],
+  "results": {
+    "workcell.glb": [
+      {
+        "standoff_um": 931,
+        "rows": {
+          "bushing-0-0": {
+            "min_gap_um": 683.9948281045133,
+            "tilt_deg": 2,
+            "axis_deg": 135,
+            "shift_um": -50,
+            "poses": 99,
+            "below_reserve": 0,
+            "continuous": {
+              "peak_um": 0.000476837158203125,
+              "margin_um": 583.5781569361538,
+              "sufficient_standoff_um": 348
+            }
+          },
+          "bushing-0-1": {
+            "min_gap_um": 683.9948281045133,
+            "tilt_deg": 2,
+            "axis_deg": 135,
+            "shift_um": -50,
+            "poses": 99,
+            "below_reserve": 0,
+            "continuous": {
+              "peak_um": 0.000476837158203125,
+              "margin_um": 583.5781569361538,
+              "sufficient_standoff_um": 348
+            }
+          },
+          "bushing-0-2": {
+            "min_gap_um": 683.9948281045133,
+            "tilt_deg": 2,
+            "axis_deg": 135,
+            "shift_um": -50,
+            "poses": 99,
+            "below_reserve": 0,
+            "continuous": {
+              "peak_um": 0.000476837158203125,
+              "margin_um": 583.5781569361538,
+              "sufficient_standoff_um": 348
+            }
+          },
+          "bushing-0-3": {
+            "min_gap_um": 683.9948281045133,
+            "tilt_deg": 2,
+            "axis_deg": 225,
+            "shift_um": -50,
+            "poses": 99,
+            "below_reserve": 0,
+            "continuous": {
+              "peak_um": 0.000476837158203125,
+              "margin_um": 583.5781569361538,
+              "sufficient_standoff_um": 348
+            }
+          },
+          "bushing-0-4": {
+            "min_gap_um": 683.9948281045133,
+            "tilt_deg": 2,
+            "axis_deg": 135,
+            "shift_um": -50,
+            "poses": 99,
+            "below_reserve": 0,
+            "continuous": {
+              "peak_um": 0.000476837158203125,
+              "margin_um": 583.5781569361538,
+              "sufficient_standoff_um": 348
+            }
+          },
+          "bushing-0-5": {
+            "min_gap_um": 683.9948281045133,
+            "tilt_deg": 2,
+            "axis_deg": 135,
+            "shift_um": -50,
+            "poses": 99,
+            "below_reserve": 0,
+            "continuous": {
+              "peak_um": 0.000476837158203125,
+              "margin_um": 583.5781569361538,
+              "sufficient_standoff_um": 348
+            }
+          },
+          "bushing-0-6": {
+            "min_gap_um": 683.9948281045133,
+            "tilt_deg": 2,
+            "axis_deg": 135,
+            "shift_um": -50,
+            "poses": 99,
+            "below_reserve": 0,
+            "continuous": {
+              "peak_um": 0.000476837158203125,
+              "margin_um": 583.5781569361538,
+              "sufficient_standoff_um": 348
+            }
+          },
+          "bushing-0-7": {
+            "min_gap_um": 683.9948281045133,
+            "tilt_deg": 2,
+            "axis_deg": 135,
+            "shift_um": -50,
+            "poses": 99,
+            "below_reserve": 0,
+            "continuous": {
+              "peak_um": 0.000476837158203125,
+              "margin_um": 583.5781569361538,
+              "sufficient_standoff_um": 348
+            }
+          },
+          "bushing-0-8": {
+            "min_gap_um": 683.9948281045133,
+            "tilt_deg": 2,
+            "axis_deg": 135,
+            "shift_um": -50,
+            "poses": 99,
+            "below_reserve": 0,
+            "continuous": {
+              "peak_um": 0.000476837158203125,
+              "margin_um": 583.5781569361538,
+              "sufficient_standoff_um": 348
+            }
+          },
+          "bushing-1-0": {
+            "min_gap_um": 683.9948281045133,
+            "tilt_deg": 2,
+            "axis_deg": 135,
+            "shift_um": -50,
+            "poses": 99,
+            "below_reserve": 0,
+            "continuous": {
+              "peak_um": 0.000476837158203125,
+              "margin_um": 583.5781569361538,
+              "sufficient_standoff_um": 348
+            }
+          },
+          "bushing-1-1": {
+            "min_gap_um": 683.9948281045133,
+            "tilt_deg": 2,
+            "axis_deg": 135,
+            "shift_um": -50,
+            "poses": 99,
+            "below_reserve": 0,
+            "continuous": {
+              "peak_um": 0.000476837158203125,
+              "margin_um": 583.5781569361538,
+              "sufficient_standoff_um": 348
+            }
+          },
+          "bushing-1-2": {
+            "min_gap_um": 683.9948281045133,
+            "tilt_deg": 2,
+            "axis_deg": 135,
+            "shift_um": -50,
+            "poses": 99,
+            "below_reserve": 0,
+            "continuous": {
+              "peak_um": 0.000476837158203125,
+              "margin_um": 583.5781569361538,
+              "sufficient_standoff_um": 348
+            }
+          },
+          "bushing-1-3": {
+            "min_gap_um": 683.9948281045133,
+            "tilt_deg": 2,
+            "axis_deg": 135,
+            "shift_um": -50,
+            "poses": 99,
+            "below_reserve": 0,
+            "continuous": {
+              "peak_um": 0.000476837158203125,
+              "margin_um": 583.5781569361538,
+              "sufficient_standoff_um": 348
+            }
+          },
+          "bushing-1-4": {
+            "min_gap_um": 683.9948281045133,
+            "tilt_deg": 2,
+            "axis_deg": 135,
+            "shift_um": -50,
+            "poses": 99,
+            "below_reserve": 0,
+            "continuous": {
+              "peak_um": 0.000476837158203125,
+              "margin_um": 583.5781569361538,
+              "sufficient_standoff_um": 348
+            }
+          },
+          "bushing-1-5": {
+            "min_gap_um": 683.9948281045133,
+            "tilt_deg": 2,
+            "axis_deg": 135,
+            "shift_um": -50,
+            "poses": 99,
+            "below_reserve": 0,
+            "continuous": {
+              "peak_um": 0.000476837158203125,
+              "margin_um": 583.5781569361538,
+              "sufficient_standoff_um": 348
+            }
+          },
+          "bushing-1-6": {
+            "min_gap_um": 683.9948281045133,
+            "tilt_deg": 2,
+            "axis_deg": 135,
+            "shift_um": -50,
+            "poses": 99,
+            "below_reserve": 0,
+            "continuous": {
+              "peak_um": 0.000476837158203125,
+              "margin_um": 583.5781569361538,
+              "sufficient_standoff_um": 348
+            }
+          },
+          "bushing-1-7": {
+            "min_gap_um": 683.9948281045133,
+            "tilt_deg": 2,
+            "axis_deg": 135,
+            "shift_um": -50,
+            "poses": 99,
+            "below_reserve": 0,
+            "continuous": {
+              "peak_um": 0.000476837158203125,
+              "margin_um": 583.5781569361538,
+              "sufficient_standoff_um": 348
+            }
+          },
+          "bushing-1-8": {
+            "min_gap_um": 683.9948281045133,
+            "tilt_deg": 2,
+            "axis_deg": 135,
+            "shift_um": -50,
+            "poses": 99,
+            "below_reserve": 0,
+            "continuous": {
+              "peak_um": 0.000476837158203125,
+              "margin_um": 583.5781569361538,
+              "sufficient_standoff_um": 348
+            }
+          },
+          "bushing-2-0": {
+            "min_gap_um": 683.9948281045133,
+            "tilt_deg": 2,
+            "axis_deg": 135,
+            "shift_um": -50,
+            "poses": 99,
+            "below_reserve": 0,
+            "continuous": {
+              "peak_um": 0.000476837158203125,
+              "margin_um": 583.5781569361538,
+              "sufficient_standoff_um": 348
+            }
+          },
+          "bushing-2-1": {
+            "min_gap_um": 683.9948281045133,
+            "tilt_deg": 2,
+            "axis_deg": 135,
+            "shift_um": -50,
+            "poses": 99,
+            "below_reserve": 0,
+            "continuous": {
+              "peak_um": 0.000476837158203125,
+              "margin_um": 583.5781569361538,
+              "sufficient_standoff_um": 348
+            }
+          },
+          "bushing-2-2": {
+            "min_gap_um": 683.9948281045133,
+            "tilt_deg": 2,
+            "axis_deg": 135,
+            "shift_um": -50,
+            "poses": 99,
+            "below_reserve": 0,
+            "continuous": {
+              "peak_um": 0.000476837158203125,
+              "margin_um": 583.5781569361538,
+              "sufficient_standoff_um": 348
+            }
+          },
+          "bushing-2-3": {
+            "min_gap_um": 683.9948281045133,
+            "tilt_deg": 2,
+            "axis_deg": 135,
+            "shift_um": -50,
+            "poses": 99,
+            "below_reserve": 0,
+            "continuous": {
+              "peak_um": 0.000476837158203125,
+              "margin_um": 583.5781569361538,
+              "sufficient_standoff_um": 348
+            }
+          },
+          "bushing-2-4": {
+            "min_gap_um": 683.9948281045133,
+            "tilt_deg": 2,
+            "axis_deg": 135,
+            "shift_um": -50,
+            "poses": 99,
+            "below_reserve": 0,
+            "continuous": {
+              "peak_um": 0.000476837158203125,
+              "margin_um": 583.5781569361538,
+              "sufficient_standoff_um": 348
+            }
+          },
+          "bushing-2-5": {
+            "min_gap_um": 683.9948281045133,
+            "tilt_deg": 2,
+            "axis_deg": 225,
+            "shift_um": -50,
+            "poses": 99,
+            "below_reserve": 0,
+            "continuous": {
+              "peak_um": 0.000476837158203125,
+              "margin_um": 583.5781569361538,
+              "sufficient_standoff_um": 348
+            }
+          },
+          "bushing-2-6": {
+            "min_gap_um": 683.9948281045133,
+            "tilt_deg": 2,
+            "axis_deg": 135,
+            "shift_um": -50,
+            "poses": 99,
+            "below_reserve": 0,
+            "continuous": {
+              "peak_um": 0.000476837158203125,
+              "margin_um": 583.5781569361538,
+              "sufficient_standoff_um": 348
+            }
+          },
+          "bushing-2-7": {
+            "min_gap_um": 683.9948281045133,
+            "tilt_deg": 2,
+            "axis_deg": 135,
+            "shift_um": -50,
+            "poses": 99,
+            "below_reserve": 0,
+            "continuous": {
+              "peak_um": 0.000476837158203125,
+              "margin_um": 583.5781569361538,
+              "sufficient_standoff_um": 348
+            }
+          },
+          "bushing-2-8": {
+            "min_gap_um": 683.9948281045133,
+            "tilt_deg": 2,
+            "axis_deg": 135,
+            "shift_um": -50,
+            "poses": 99,
+            "below_reserve": 0,
+            "continuous": {
+              "peak_um": 0.000476837158203125,
+              "margin_um": 583.5781569361538,
+              "sufficient_standoff_um": 348
+            }
+          },
+          "bushing-3-0": {
+            "min_gap_um": 683.9948281045133,
+            "tilt_deg": 2,
+            "axis_deg": 135,
+            "shift_um": -50,
+            "poses": 99,
+            "below_reserve": 0,
+            "continuous": {
+              "peak_um": 0.000476837158203125,
+              "margin_um": 583.5781569361538,
+              "sufficient_standoff_um": 348
+            }
+          },
+          "bushing-3-1": {
+            "min_gap_um": 683.9948281045133,
+            "tilt_deg": 2,
+            "axis_deg": 135,
+            "shift_um": -50,
+            "poses": 99,
+            "below_reserve": 0,
+            "continuous": {
+              "peak_um": 0.000476837158203125,
+              "margin_um": 583.5781569361538,
+              "sufficient_standoff_um": 348
+            }
+          },
+          "bushing-3-2": {
+            "min_gap_um": 683.9948281045133,
+            "tilt_deg": 2,
+            "axis_deg": 135,
+            "shift_um": -50,
+            "poses": 99,
+            "below_reserve": 0,
+            "continuous": {
+              "peak_um": 0.000476837158203125,
+              "margin_um": 583.5781569361538,
+              "sufficient_standoff_um": 348
+            }
+          },
+          "bushing-3-3": {
+            "min_gap_um": 683.9948281045133,
+            "tilt_deg": 2,
+            "axis_deg": 135,
+            "shift_um": -50,
+            "poses": 99,
+            "below_reserve": 0,
+            "continuous": {
+              "peak_um": 0.000476837158203125,
+              "margin_um": 583.5781569361538,
+              "sufficient_standoff_um": 348
+            }
+          },
+          "bushing-3-4": {
+            "min_gap_um": 683.9948281045133,
+            "tilt_deg": 2,
+            "axis_deg": 225,
+            "shift_um": -50,
+            "poses": 99,
+            "below_reserve": 0,
+            "continuous": {
+              "peak_um": 0.000476837158203125,
+              "margin_um": 583.5781569361538,
+              "sufficient_standoff_um": 348
+            }
+          },
+          "bushing-3-5": {
+            "min_gap_um": 683.9948281045133,
+            "tilt_deg": 2,
+            "axis_deg": 135,
+            "shift_um": -50,
+            "poses": 99,
+            "below_reserve": 0,
+            "continuous": {
+              "peak_um": 0.000476837158203125,
+              "margin_um": 583.5781569361538,
+              "sufficient_standoff_um": 348
+            }
+          },
+          "bushing-3-6": {
+            "min_gap_um": 683.9948281045133,
+            "tilt_deg": 2,
+            "axis_deg": 135,
+            "shift_um": -50,
+            "poses": 99,
+            "below_reserve": 0,
+            "continuous": {
+              "peak_um": 0.000476837158203125,
+              "margin_um": 583.5781569361538,
+              "sufficient_standoff_um": 348
+            }
+          },
+          "bushing-3-7": {
+            "min_gap_um": 683.9948281045133,
+            "tilt_deg": 2,
+            "axis_deg": 135,
+            "shift_um": -50,
+            "poses": 99,
+            "below_reserve": 0,
+            "continuous": {
+              "peak_um": 0.000476837158203125,
+              "margin_um": 583.5781569361538,
+              "sufficient_standoff_um": 348
+            }
+          },
+          "bushing-3-8": {
+            "min_gap_um": 683.9948281045133,
+            "tilt_deg": 2,
+            "axis_deg": 135,
+            "shift_um": -50,
+            "poses": 99,
+            "below_reserve": 0,
+            "continuous": {
+              "peak_um": 0.000476837158203125,
+              "margin_um": 583.5781569361538,
+              "sufficient_standoff_um": 348
+            }
+          }
+        },
+        "failing": [],
+        "failing_targets": []
+      }
+    ],
+    "decoded.glb": [
+      {
+        "standoff_um": 931,
+        "rows": {
+          "bushing-0-0": {
+            "min_gap_um": 665.0886385708787,
+            "tilt_deg": 2,
+            "axis_deg": 225,
+            "shift_um": -50,
+            "poses": 99,
+            "below_reserve": 0,
+            "continuous": {
+              "peak_um": 18.89514923095703,
+              "margin_um": 564.683484542355,
+              "sufficient_standoff_um": 367
+            }
+          },
+          "bushing-0-1": {
+            "min_gap_um": 665.0886385708789,
+            "tilt_deg": 2,
+            "axis_deg": 135,
+            "shift_um": -50,
+            "poses": 99,
+            "below_reserve": 0,
+            "continuous": {
+              "peak_um": 18.89514923095703,
+              "margin_um": 564.683484542355,
+              "sufficient_standoff_um": 367
+            }
+          },
+          "bushing-0-2": {
+            "min_gap_um": 539.6152917731467,
+            "tilt_deg": 2,
+            "axis_deg": 90,
+            "shift_um": -50,
+            "poses": 99,
+            "below_reserve": 0,
+            "continuous": {
+              "peak_um": 208.12191523714844,
+              "margin_um": 375.45671853616363,
+              "sufficient_standoff_um": 556
+            }
+          },
+          "bushing-0-3": {
+            "min_gap_um": 665.0886385708787,
+            "tilt_deg": 2,
+            "axis_deg": 225,
+            "shift_um": -50,
+            "poses": 99,
+            "below_reserve": 0,
+            "continuous": {
+              "peak_um": 18.89514923095703,
+              "margin_um": 564.683484542355,
+              "sufficient_standoff_um": 367
+            }
+          },
+          "bushing-0-4": {
+            "min_gap_um": 665.0886385708787,
+            "tilt_deg": 2,
+            "axis_deg": 135,
+            "shift_um": -50,
+            "poses": 99,
+            "below_reserve": 0,
+            "continuous": {
+              "peak_um": 18.89514923095703,
+              "margin_um": 564.683484542355,
+              "sufficient_standoff_um": 367
+            }
+          },
+          "bushing-0-5": {
+            "min_gap_um": 615.6636711848828,
+            "tilt_deg": 2,
+            "axis_deg": 225,
+            "shift_um": -50,
+            "poses": 99,
+            "below_reserve": 0,
+            "continuous": {
+              "peak_um": 84.94570748895731,
+              "margin_um": 498.63292628435477,
+              "sufficient_standoff_um": 433
+            }
+          },
+          "bushing-0-6": {
+            "min_gap_um": 665.0886385708787,
+            "tilt_deg": 2,
+            "axis_deg": 225,
+            "shift_um": -50,
+            "poses": 99,
+            "below_reserve": 0,
+            "continuous": {
+              "peak_um": 18.89514923095703,
+              "margin_um": 564.683484542355,
+              "sufficient_standoff_um": 367
+            }
+          },
+          "bushing-0-7": {
+            "min_gap_um": 635.6277499741363,
+            "tilt_deg": 2,
+            "axis_deg": 225,
+            "shift_um": -50,
+            "poses": 99,
+            "below_reserve": 0,
+            "continuous": {
+              "peak_um": 99.48062896728516,
+              "margin_um": 484.0980048060269,
+              "sufficient_standoff_um": 447
+            }
+          },
+          "bushing-0-8": {
+            "min_gap_um": 604.7096151181806,
+            "tilt_deg": 2,
+            "axis_deg": 225,
+            "shift_um": -50,
+            "poses": 99,
+            "below_reserve": 0,
+            "continuous": {
+              "peak_um": 99.48062896728516,
+              "margin_um": 484.0980048060269,
+              "sufficient_standoff_um": 447
+            }
+          },
+          "bushing-1-0": {
+            "min_gap_um": 423.244479079118,
+            "tilt_deg": 2,
+            "axis_deg": 225,
+            "shift_um": -50,
+            "poses": 99,
+            "below_reserve": 0,
+            "continuous": {
+              "peak_um": 260.591983795166,
+              "margin_um": 322.98664997814603,
+              "sufficient_standoff_um": 609
+            }
+          },
+          "bushing-1-1": {
+            "min_gap_um": 420.4571944112962,
+            "tilt_deg": 2,
+            "axis_deg": 135,
+            "shift_um": -50,
+            "poses": 99,
+            "below_reserve": 0,
+            "continuous": {
+              "peak_um": 281.1404145282369,
+              "margin_um": 302.4382192450752,
+              "sufficient_standoff_um": 629
+            }
+          },
+          "bushing-1-2": {
+            "min_gap_um": 665.4490325078651,
+            "tilt_deg": 2,
+            "axis_deg": 180,
+            "shift_um": -50,
+            "poses": 99,
+            "below_reserve": 0,
+            "continuous": {
+              "peak_um": 82.10252628141635,
+              "margin_um": 501.47610749189573,
+              "sufficient_standoff_um": 430
+            }
+          },
+          "bushing-1-3": {
+            "min_gap_um": 550.7659685983149,
+            "tilt_deg": 2,
+            "axis_deg": 135,
+            "shift_um": -50,
+            "poses": 99,
+            "below_reserve": 0,
+            "continuous": {
+              "peak_um": 141.40558474200807,
+              "margin_um": 442.173049031304,
+              "sufficient_standoff_um": 489
+            }
+          },
+          "bushing-1-4": {
+            "min_gap_um": 382.48508806408546,
+            "tilt_deg": 2,
+            "axis_deg": 225,
+            "shift_um": -50,
+            "poses": 99,
+            "below_reserve": 0,
+            "continuous": {
+              "peak_um": 334.760705349685,
+              "margin_um": 248.8179284236271,
+              "sufficient_standoff_um": 683
+            }
+          },
+          "bushing-1-5": {
+            "min_gap_um": 581.9389341688055,
+            "tilt_deg": 2,
+            "axis_deg": 135,
+            "shift_um": -50,
+            "poses": 99,
+            "below_reserve": 0,
+            "continuous": {
+              "peak_um": 164.78494681125233,
+              "margin_um": 418.7936869620597,
+              "sufficient_standoff_um": 513
+            }
+          },
+          "bushing-1-6": {
+            "min_gap_um": 661.7726775819408,
+            "tilt_deg": 2,
+            "axis_deg": 225,
+            "shift_um": -50,
+            "poses": 99,
+            "below_reserve": 0,
+            "continuous": {
+              "peak_um": 99.48062896728516,
+              "margin_um": 484.0980048060269,
+              "sufficient_standoff_um": 447
+            }
+          },
+          "bushing-1-7": {
+            "min_gap_um": 240.58809917022455,
+            "tilt_deg": 2,
+            "axis_deg": 135,
+            "shift_um": -50,
+            "poses": 99,
+            "below_reserve": 0,
+            "continuous": {
+              "peak_um": 483.01867311176983,
+              "margin_um": 100.55996066154228,
+              "sufficient_standoff_um": 831
+            }
+          },
+          "bushing-1-8": {
+            "min_gap_um": 620.2403985000524,
+            "tilt_deg": 2,
+            "axis_deg": 45,
+            "shift_um": -50,
+            "poses": 99,
+            "below_reserve": 0,
+            "continuous": {
+              "peak_um": 180.0065040588379,
+              "margin_um": 403.57212971447416,
+              "sufficient_standoff_um": 528
+            }
+          },
+          "bushing-2-0": {
+            "min_gap_um": 503.87907923518713,
+            "tilt_deg": 2,
+            "axis_deg": 135,
+            "shift_um": -50,
+            "poses": 99,
+            "below_reserve": 0,
+            "continuous": {
+              "peak_um": 180.0065040588379,
+              "margin_um": 403.57212971447416,
+              "sufficient_standoff_um": 528
+            }
+          },
+          "bushing-2-1": {
+            "min_gap_um": 568.1768666259968,
+            "tilt_deg": 2,
+            "axis_deg": 135,
+            "shift_um": -50,
+            "poses": 99,
+            "below_reserve": 0,
+            "continuous": {
+              "peak_um": 138.08787031273198,
+              "margin_um": 445.49076346058007,
+              "sufficient_standoff_um": 486
+            }
+          },
+          "bushing-2-2": {
+            "min_gap_um": 439.2011539680508,
+            "tilt_deg": 2,
+            "axis_deg": 225,
+            "shift_um": -50,
+            "poses": 99,
+            "below_reserve": 0,
+            "continuous": {
+              "peak_um": 260.591983795166,
+              "margin_um": 322.98664997814603,
+              "sufficient_standoff_um": 609
+            }
+          },
+          "bushing-2-3": {
+            "min_gap_um": 519.5200780869126,
+            "tilt_deg": 2,
+            "axis_deg": 225,
+            "shift_um": -50,
+            "poses": 99,
+            "below_reserve": 0,
+            "continuous": {
+              "peak_um": 166.9572082064488,
+              "margin_um": 416.6214255668633,
+              "sufficient_standoff_um": 515
+            }
+          },
+          "bushing-2-4": {
+            "min_gap_um": 272.70111281384834,
+            "tilt_deg": 2,
+            "axis_deg": 225,
+            "shift_um": -50,
+            "poses": 99,
+            "below_reserve": 0,
+            "continuous": {
+              "peak_um": 467.7143877345437,
+              "margin_um": 115.86424603876833,
+              "sufficient_standoff_um": 816
+            }
+          },
+          "bushing-2-5": {
+            "min_gap_um": 589.9239296403194,
+            "tilt_deg": 2,
+            "axis_deg": 135,
+            "shift_um": -50,
+            "poses": 99,
+            "below_reserve": 0,
+            "continuous": {
+              "peak_um": 125.43781584795875,
+              "margin_um": 458.1408179253533,
+              "sufficient_standoff_um": 473
+            }
+          },
+          "bushing-2-6": {
+            "min_gap_um": 519.177984103808,
+            "tilt_deg": 2,
+            "axis_deg": 225,
+            "shift_um": -50,
+            "poses": 99,
+            "below_reserve": 0,
+            "continuous": {
+              "peak_um": 180.36418857414844,
+              "margin_um": 403.2144451991636,
+              "sufficient_standoff_um": 528
+            }
+          },
+          "bushing-2-7": {
+            "min_gap_um": 571.275379141597,
+            "tilt_deg": 2,
+            "axis_deg": 225,
+            "shift_um": -50,
+            "poses": 99,
+            "below_reserve": 0,
+            "continuous": {
+              "peak_um": 172.76543012558125,
+              "margin_um": 410.8132036477308,
+              "sufficient_standoff_um": 521
+            }
+          },
+          "bushing-2-8": {
+            "min_gap_um": 456.59699060963896,
+            "tilt_deg": 2,
+            "axis_deg": 225,
+            "shift_um": -50,
+            "poses": 99,
+            "below_reserve": 0,
+            "continuous": {
+              "peak_um": 240.17297119026642,
+              "margin_um": 343.4056625830457,
+              "sufficient_standoff_um": 588
+            }
+          },
+          "bushing-3-0": {
+            "min_gap_um": 423.2444790791179,
+            "tilt_deg": 2,
+            "axis_deg": 225,
+            "shift_um": -50,
+            "poses": 99,
+            "below_reserve": 0,
+            "continuous": {
+              "peak_um": 260.591983795166,
+              "margin_um": 322.98664997814603,
+              "sufficient_standoff_um": 609
+            }
+          },
+          "bushing-3-1": {
+            "min_gap_um": 653.151415663765,
+            "tilt_deg": 2,
+            "axis_deg": 225,
+            "shift_um": -50,
+            "poses": 99,
+            "below_reserve": 0,
+            "continuous": {
+              "peak_um": 91.10195554599571,
+              "margin_um": 492.47667822731637,
+              "sufficient_standoff_um": 439
+            }
+          },
+          "bushing-3-2": {
+            "min_gap_um": 413.2432123022628,
+            "tilt_deg": 2,
+            "axis_deg": 90,
+            "shift_um": -50,
+            "poses": 99,
+            "below_reserve": 0,
+            "continuous": {
+              "peak_um": 341.17746353149414,
+              "margin_um": 242.4011702418179,
+              "sufficient_standoff_um": 689
+            }
+          },
+          "bushing-3-3": {
+            "min_gap_um": 395.1880920972319,
+            "tilt_deg": 2,
+            "axis_deg": 225,
+            "shift_um": -50,
+            "poses": 99,
+            "below_reserve": 0,
+            "continuous": {
+              "peak_um": 301.64237797246534,
+              "margin_um": 281.93625580084677,
+              "sufficient_standoff_um": 650
+            }
+          },
+          "bushing-3-4": {
+            "min_gap_um": 239.25894491530323,
+            "tilt_deg": 2,
+            "axis_deg": 90,
+            "shift_um": -50,
+            "poses": 99,
+            "below_reserve": 0,
+            "continuous": {
+              "peak_um": 502.288818359375,
+              "margin_um": 81.28981541393705,
+              "sufficient_standoff_um": 850
+            }
+          },
+          "bushing-3-5": {
+            "min_gap_um": 394.83067522514114,
+            "tilt_deg": 2,
+            "axis_deg": 135,
+            "shift_um": -50,
+            "poses": 99,
+            "below_reserve": 0,
+            "continuous": {
+              "peak_um": 341.17746353149414,
+              "margin_um": 242.4011702418179,
+              "sufficient_standoff_um": 689
+            }
+          },
+          "bushing-3-6": {
+            "min_gap_um": 575.2826648702392,
+            "tilt_deg": 2,
+            "axis_deg": 225,
+            "shift_um": -50,
+            "poses": 99,
+            "below_reserve": 0,
+            "continuous": {
+              "peak_um": 180.0065040588379,
+              "margin_um": 403.57212971447416,
+              "sufficient_standoff_um": 528
+            }
+          },
+          "bushing-3-7": {
+            "min_gap_um": 301.4264059640286,
+            "tilt_deg": 2,
+            "axis_deg": 45,
+            "shift_um": -50,
+            "poses": 99,
+            "below_reserve": 0,
+            "continuous": {
+              "peak_um": 502.288818359375,
+              "margin_um": 81.28981541393705,
+              "sufficient_standoff_um": 850
+            }
+          },
+          "bushing-3-8": {
+            "min_gap_um": 600.8935202892374,
+            "tilt_deg": 2,
+            "axis_deg": 225,
+            "shift_um": -50,
+            "poses": 99,
+            "below_reserve": 0,
+            "continuous": {
+              "peak_um": 99.48062896728516,
+              "margin_um": 484.0980048060269,
+              "sufficient_standoff_um": 447
+            }
+          }
+        },
+        "failing": [],
+        "failing_targets": []
+      }
+    ]
+  }
+}

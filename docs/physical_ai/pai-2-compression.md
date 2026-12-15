@@ -4883,6 +4883,32 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Six-stop approach through two degrees
+
+At the archived 931 µm standoff, all 36 positions clear the 100 µm
+reserve during the 1.75 mm approach. For each mesh the replay uses
+33 head orientations at three vertical offsets per position. The
+minimum sampled gap is 683.995 µm on the source and **239.259 µm**
+on the decoded mesh. Bushing-3-4 limits the export at 2° tilt about
+the 90° axis and −50 µm vertical error. Independent clips at 1 µm
+travel increments place the minimum near 171 µm into the feed,
+within 0.009 µm of the continuous sweep.
+
+A separate conservative bound covers intermediate tilts up to 2°
+in any horizontal direction, ±200 µm lateral drift per axis and
+50 µm downward displacement. Expand the swept square by the maximum
+corner projection change, lateral drift and horizontal projection
+of the 100 µm normal reserve. Add the worst corner drop and full
+reserve to the highest surface in that footprint. Sufficient whole
+micrometre standoffs are 348 µm for the source and 850 µm for the
+export. The latter leaves 81.290 µm of vertical budget at 931 µm.
+These are sufficient geometric bounds for this feed only. Detection
+performance at reduced heights and clearance elsewhere on the route
+require separate checks.
+
+Run `python -m scripts.check_recovery_approach --extended` to reproduce
+the [pose minima and continuous bounds](workcell-web-400-recovery-tilt.json).
+
 ### Six-stop approach across four trays
 
 Eliminating the +250 µm stop extends the last 90° feed from 1 to

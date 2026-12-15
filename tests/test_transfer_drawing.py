@@ -477,3 +477,22 @@ def test_diameter_tolerances_and_rounded_nominal_design_boundaries():
     for value in (-.01,float("nan"),14):
         with pytest.raises(ValueError):
             drawing.check_collision_fit(path,20,14,pin_diameter_tolerance_mm=value)
+
+
+def test_mating_axis_offsets_apply_once_to_each_interface_and_inverse():
+    path = Path(__file__).resolve().parents[1]/"docs/physical_ai/transfer-shaft-collision.urdf"
+    settings = dict(radial_clearance_mm=.08,housing_diameter_tolerance_mm=.005,pin_diameter_tolerance_mm=.010,
+                    pocket_x_mm=(-.2,200.2),axial_stroke_mm=(0,.01),size_end_relief=True)
+    concentric = drawing.check_collision_fit(path,20,14,**settings)["diameter_fit"]
+    settings.update(housing_axis_offset_mm=.003,pin_axis_offset_mm=.002)
+    fit = drawing.check_collision_fit(path,20,14,**settings)["diameter_fit"]
+    h,p = fit["minimum_nominal_housing_bore_mm"],fit["maximum_nominal_pin_diameter_mm"]
+    assert h-concentric["minimum_nominal_housing_bore_mm"] == pytest.approx(.006)
+    assert concentric["maximum_nominal_pin_diameter_mm"]-p == pytest.approx(.004)
+    assert drawing.check_collision_fit(path,h,p,**settings)["passes"]
+    for dh,dp,side in ((math.nextafter(h,-math.inf),p,"housing"),(h,math.nextafter(p,math.inf),"pin")):
+        fail = drawing.check_collision_fit(path,dh,dp,**settings)
+        assert fail["limiting_interfaces"]==[side] and not fail["combined_fit_after_recommended_relief"]
+    for value in (float("inf"),-.01):
+        with pytest.raises(ValueError):
+            drawing.check_collision_fit(path,20,14,housing_axis_offset_mm=value)
