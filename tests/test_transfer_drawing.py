@@ -619,3 +619,25 @@ def test_mounting_keepouts_split_grid_include_contact_and_merge_overlaps():
     for bad in ([(2,1)],[(0,float("inf"))],[(1,)]):
         with pytest.raises(ValueError):
             study(bad)
+
+
+def test_bracket_overhangs_apply_to_window_and_keepouts_only():
+    path = Path(__file__).resolve().parents[1]/"docs/physical_ai/transfer-shaft-collision.urdf"
+    spec = dict(mating_axis_pivot_x_mm=20,pocket_x_mm=(-1,201),housing_axis_tilt_deg=0,pin_axis_tilt_deg=0,
+                mating_pivot_window_mm=(90,110),size_mating_pivot_interval=True,
+                pivot_grid_step_mm=1,pivot_location_tolerance_mm=1,pivot_keepouts_mm=[(99,100)])
+    def design(overhangs):
+        result = drawing.check_collision_fit(path,20,13,.08,pivot_bracket_overhangs_mm=overhangs,**spec)
+        return result["mating_axis_tilt"]["pivot_design"]
+    result = design((2,4))
+    assert result["required_tilt_interval"]==design(None)["required_tilt_interval"]
+    placed = result["placement"]
+    assert placed["grid"]["remaining_index_ranges"]==[[93,93],[104,105]]
+    assert placed["grid"]["recommended_x_mm"]==104
+    assert placed["bracket"]["actual_extent_mm"]==[101,109]
+    assert placed["bracket"]["limiting_boundaries"]==["window_right","keepout_0"]
+    assert placed["bracket"]["minimum_gap_mm"]==1
+    assert design((10,10))["placement"]["status"]=="bracket_window_infeasible"
+    assert design((0,0))["placement"]["grid"]==design(None)["placement"]["grid"]
+    with pytest.raises(ValueError):
+        design((-1,2))

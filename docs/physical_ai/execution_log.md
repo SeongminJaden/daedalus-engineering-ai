@@ -14351,3 +14351,15 @@ leaves one unresolved translate-first leg at 930 µm. Next, tighten
 the corner enclosure or construct a feasible failing pose. WEB guide
 checked. Sign-in still blocks refreshing the last confirmed 13 pending
 reports and 43 credits. No upload or report.
+
+### Bracket footprint and refined inspection corners
+
+2026-12-16 KST. Adding 1 and 3 mm bracket overhangs to the mounting
+example leaves X = 92 mm as the only feasible point. Its toleranced
+extent is 89 to 97 mm with 3 mm remaining to the cable channel.
+
+The [refined corner calculation](pai-2-compression.md#resolving-the-translate-first-corner)
+closes the scheduled translate-first case at 930 µm. Next, assess
+sensitivity to yaw tracking uncertainty. WEB guide reviewed. Sign-in
+still blocks refreshing the last confirmed 13 pending reports and
+43 credits. No upload or report.

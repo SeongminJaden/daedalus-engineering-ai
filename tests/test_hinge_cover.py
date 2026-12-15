@@ -2108,3 +2108,29 @@ def test_scheduled_circuit_serial_orders_differ_under_drift():
                 assert mesh=="decoded.glb" and row["sequence"]=="translate_first" and row["drift_um"]==200
     failed, = [r for r in report["results"]["decoded.glb"] if r["margin_um"]<0]
     assert -1<failed["legs"][2]["translation"]<0<failed["legs"][2]["stationary_roll"]
+
+
+def test_refined_corner_still_flags_a_reachable_high_point():
+    from scripts.check_corner_refinement import refine
+
+    floor = [[-20000,0,-20000],[30000,0,-20000],[-20000,0,30000]]
+    ridge = [[3995,583,3995],[3996,583,3995],[3995,583,3996]]
+    tri = np.array([floor,ridge])
+    result = refine(tri,np.zeros(2),np.zeros(2),0,drift=0,divisions=4)
+    assert result["margin_um"]<0
+
+
+def test_corner_refinement_closes_translate_first_bound():
+    import hashlib
+    import json
+
+    data = REFERENCE.parent
+    report = json.loads((data/"workcell-web-400-corner-refinement.json").read_text())
+    for key,digest in report["inputs"].items():
+        assert hashlib.sha256((data/f"workcell-web-400-{key}.json").read_bytes()).hexdigest()==digest
+    cases = report["results"]["decoded.glb"]
+    assert cases[0]["margin_um"]<0
+    for case in cases[1:]:
+        assert case["interior_margin_um"]>=case["margin_um"]==.09
+        assert case["conditional_corner_margin_um"]>=.09
+        assert case["tiles"]*case["tile_um"]**2==4*16**2

@@ -4883,6 +4883,34 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Resolving the translate-first corner
+
+The previously unresolved third leg clears the modeled 100 µm
+reserve at 930 µm with scheduled yaw fixed at 67.5°. The refined
+lower bound leaves **0.09 µm** of vertical margin at 200 µm lateral
+drift per axis. The margin is too small to justify reducing a physical
+operating height without measured tracking and geometry errors.
+The 931 µm bound still applies when yaw is unconstrained.
+
+At the lowest permitted head height of 880 µm, a point threatening
+this margin must be near a corner. Excluding four 16 µm corner squares,
+the maximum radius is the hypotenuse of 4,000 and 3,984 µm. The
+remaining interior clears by at least 0.098 µm.
+
+For a corner point let *u* denote the horizontal downhill direction,
+*r* its untilted position, θ the tilt and *d* its depth along the
+normal. Its downward displacement is (*r* · *u*) sin θ + *d* cos θ.
+To threaten the target this must exceed 880 minus the scene peak
+minus 0.09 µm. Using *d* ≤ 100 µm gives a lower bound on *r* · *u*,
+which constrains *u* to lie near the corner direction. The horizontal
+projection moves inward along *u* by (*r* · *u*)(1 − cos θ) + *d* sin θ.
+Bounding this displacement leaves less than 0.798 µm of uncertainty
+around the inward correction, before the separate lateral drift.
+
+A single square per corner remains inconclusive. Subdivisions with
+8, 4 and 2 µm sides all establish the target. Run
+`python -m scripts.check_corner_refinement` for the [clipping results](workcell-web-400-corner-refinement.json).
+
 ### Motion order and drift on the closed circuit
 
 At bushing-3-4, replay all seven legs of the two archived paths

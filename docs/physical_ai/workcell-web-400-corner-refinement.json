@@ -1,0 +1,89 @@
+{
+  "inputs": {
+    "yaw-circuit": "adb2638e0c166806d855e975050921e7e4f34e76064e55a0945b40391d1511c2",
+    "recovery-routes": "ee125a3d0d0fa023a638720ce37a4b7f7eb87e93b57e37d25024c016f7d1111a",
+    "diagonal": "7d8cd463731f2d7ccfc451f9afe947e39ad2958d6ede85adaabe66fa87300bbb",
+    "site-recovery": "5ca7de9373ea1235070b74178902e2e57281c1830d4d86292b1c1df179638f0e"
+  },
+  "target": "bushing-3-4",
+  "yaw_deg": 67.5,
+  "drift_um": 200,
+  "results": {
+    "workcell.glb": [
+      {
+        "tile_um": 16.0,
+        "tiles": 0,
+        "margin_um": 582.5781569361538
+      },
+      {
+        "tile_um": 8.0,
+        "tiles": 0,
+        "margin_um": 582.5781569361538
+      },
+      {
+        "tile_um": 4.0,
+        "tiles": 0,
+        "margin_um": 582.5781569361538
+      },
+      {
+        "tile_um": 2.0,
+        "tiles": 0,
+        "margin_um": 582.5781569361538
+      }
+    ],
+    "decoded.glb": [
+      {
+        "tile_um": 16.0,
+        "tiles": 4,
+        "interior_margin_um": 0.09878277645907474,
+        "conditional_corner_margin_um": -0.13109180486401328,
+        "limiting_outer_xz_um": [
+          -4000.0,
+          4000.0
+        ],
+        "peak_um": 582.7097255781761,
+        "margin_um": -0.13109180486401328,
+        "direction_slack_um": 0.7972570096340528
+      },
+      {
+        "tile_um": 8.0,
+        "tiles": 16,
+        "interior_margin_um": 0.09878277645907474,
+        "conditional_corner_margin_um": 0.10372996438161408,
+        "limiting_outer_xz_um": [
+          -4000.0,
+          3992.0
+        ],
+        "peak_um": 582.6722263656893,
+        "margin_um": 0.09,
+        "direction_slack_um": 0.7972570096340528
+      },
+      {
+        "tile_um": 4.0,
+        "tiles": 64,
+        "interior_margin_um": 0.09878277645907474,
+        "conditional_corner_margin_um": 0.22106663064562326,
+        "limiting_outer_xz_um": [
+          -4000.0,
+          3988.0
+        ],
+        "peak_um": 582.6534767594459,
+        "margin_um": 0.09,
+        "direction_slack_um": 0.7972570096340528
+      },
+      {
+        "tile_um": 2.0,
+        "tiles": 256,
+        "interior_margin_um": 0.09878277645907474,
+        "conditional_corner_margin_um": 0.279716376695319,
+        "limiting_outer_xz_um": [
+          -4000.0,
+          3986.0
+        ],
+        "peak_um": 582.6441019563241,
+        "margin_um": 0.09,
+        "direction_slack_um": 0.7972570096340528
+      }
+    ]
+  }
+}
