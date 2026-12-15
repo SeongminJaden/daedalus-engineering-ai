@@ -1349,7 +1349,7 @@ def _worst_ramp_conditions(buildup):
 
 def _shaft_mass_properties(shaft):
     keys = {"outer_diameter_m","inner_diameter_m","length_m","density_kg_m3"}
-    if (not isinstance(shaft,dict) or not keys<=shaft.keys() or shaft.keys()-keys-{"static_torsion","static_bending"} or
+    if (not isinstance(shaft,dict) or not keys<=shaft.keys() or shaft.keys()-keys-{"static_torsion","static_bending","inner_diameter_limits_m"} or
             any(type(shaft[k]) not in (int,float) or not math.isfinite(shaft[k]) for k in keys)
             or not 0<=shaft["inner_diameter_m"]<shaft["outer_diameter_m"]
             or shaft["length_m"]<=0 or shaft["density_kg_m3"]<=0):
@@ -1400,6 +1400,21 @@ def _shaft_mass_properties(shaft):
                 governing_stress_pa=equivalent,stress_margin_pa=float(limit)-equivalent,stress_passes=stress_ok,
                 signed_center_deflection_m=float(deflection),deflection_margin_m=float(displacement_margin),
                 deflection_passes=displacement_margin>=0,passes=stress_ok and displacement_margin>=0)
+    if "inner_diameter_limits_m" in shaft:
+        limits = shaft["inner_diameter_limits_m"]
+        if (not isinstance(limits,(tuple,list)) or len(limits)!=2 or
+                any(type(v) not in (int,float) or not math.isfinite(v) for v in limits)
+                or not 0<=limits[0]<=shaft["inner_diameter_m"]<=limits[1]<shaft["outer_diameter_m"]):
+            raise ValueError("Bore limits must contain the nominal bore and remain inside the outside diameter")
+        base = {k:v for k,v in shaft.items() if k!="inner_diameter_limits_m"}
+        endpoints = {}
+        for name,diameter in zip(("minimum","maximum"),limits):
+            case = _shaft_mass_properties(dict(base,inner_diameter_m=diameter))
+            checks = [case[k]["passes"] for k in ("static_bending","static_torsion") if k in case]
+            case["structural_passes"] = all(checks) if checks else None
+            endpoints[name] = case
+        result["bore_tolerance"] = dict(endpoints=endpoints,structural_passes=
+                all(v["structural_passes"] for v in endpoints.values()) if checks else None)
     return result
 
 
@@ -1442,6 +1457,11 @@ def _screw_free_approach(drive,preload=None):
             resolved = float(exact_inertia)
             if Fraction(resolved)<exact_inertia:
                 resolved = math.nextafter(resolved,math.inf)
+            if shaft is not None and "bore_tolerance" in shaft:
+                for case in shaft["bore_tolerance"]["endpoints"].values():
+                    total = contributions["motor_rotor"]+contributions["reflected_jaw_pair"]+Fraction(case["axial_inertia_kg_m2"])/ratio**2
+                    upper = float(total)
+                    case["equivalent_inertia_kg_m2"] = math.nextafter(upper,math.inf) if Fraction(upper)<total else upper
             breakdown = {k:float(v) for k,v in contributions.items()}
         else:
             resolved = inputs["equivalent_inertia_kg_m2"]
@@ -1746,6 +1766,13 @@ def _timed_grid_selection(grid,drive,approach,worst_case):
         for index in dict.fromkeys((target,weak)):
             row = torque_requirement(index)
             row["inertia_capacity"] = _approach_inertia_capacity(row,dynamics)
+            shaft = approach["motor_dynamics"].get("screw_shaft",{})
+            if "bore_tolerance" in shaft:
+                capacities = {}
+                for name,case in shaft["bore_tolerance"]["endpoints"].items():
+                    model = dict(dynamics,equivalent_inertia_kg_m2=case["equivalent_inertia_kg_m2"])
+                    capacities[name] = _approach_inertia_capacity(row,model)
+                row["bore_endpoint_inertia_capacity"] = capacities
             requirements[index] = row
         out["minimum_dynamic_motor_torque"] = dict(mechanically_preferred=requirements[target],
                                                   weakest_mechanical=requirements[weak])

@@ -13398,3 +13398,31 @@ WEB job 400 [revised inspection plans](pai-2-compression.md#reducing-readings-at
 saved eight readings per part with 270° blocked. The public guide was
 checked. Sign-in remains pending. The last verified 13 pending reports
 and 43 credits could not be refreshed. No upload or new report.
+
+### Bore tolerance at a fixed grip command
+
+We applied an illustrative ±0.1 mm diameter tolerance to the 18 mm OD
+shaft at 285 N. The [endpoint calculation](../../core/assembly/README.md#screen-both-ends-of-the-specified-shaft-bore-range)
+uses the smaller bore for maximum inertia and the larger bore for
+maximum deflection, twist and stress. The 1.354 s deadline permits
+98.85281 × 10⁻⁶ kg·m² at the motor. The midpoint deflection limit
+is 20 µm under the assumed 100 N transverse load.
+
+| Nominal bore | Worst inertia (10⁻⁶ kg·m²) | Worst deflection | Result |
+| ---: | ---: | ---: | --- |
+| 11.5 mm | 98.85490 | 19.543 µm | Timing fails |
+| 11.6 mm | 98.84912 | 19.686 µm | Pass |
+| 11.7 mm | 98.84318 | 19.835 µm | Pass |
+| 11.8 mm | 98.83709 | 19.991 µm | Pass |
+| 11.9 mm | 98.83084 | 20.153 µm | Deflection fails |
+
+The 11.8 mm case leaves only about 0.009 µm of deflection allowance.
+Outer diameter, support compliance, material and loading were held
+fixed. Thread geometry and actual manufacturing variation require
+independent verification. Run `python -m scripts.check_transfer_holding --tolerance`
+for the [five bore ranges](offset-grip-transfer-tolerance.json).
+
+WEB job 400 [whole-pass loss study](pai-2-compression.md#loss-of-one-complete-inspection-pass)
+retained all baseline IDs with revised schedules. The public guide
+was checked. Sign-in remains pending. The last verified 13 pending
+reports and 43 credits could not be refreshed. No upload or new report.

@@ -750,3 +750,20 @@ def test_trim_keeps_original_targets_even_when_dense_four_site_minima_drop():
         assert [p["readings"] for p in case["plans"]]==[60,24,36,40]
         assert all(p["retained"]==13 and p["best_cheaper"]==12 for p in case["plans"])
         assert case["plans"][3]["previous_visits"]==9 and case["plans"][3]["visits"]==7
+
+
+def test_whole_visit_loss_charges_the_largest_contribution_once():
+    import json
+    from scripts.check_bushing_transfer import lost_pass_plan
+
+    part = dict(name="target",minimum_outliers=[0,1,0,0],paired=[0,3,0,0])
+    plan = dict(blocked_deg=0,readings=16,schedule=[
+        dict(angle_deg=a,four_site=int(a!=90),eight_site=int(a==90)) for a in (90,180,270)])
+    r = lost_pass_plan([part],{"target"},plan)
+    assert r["original_retained"]==0 and r["retained"]==1
+    assert r["readings"]==24 and r["visits"]==4 and r["best_cheaper"]==0
+    data = json.loads(REFERENCE.with_name("workcell-web-400-outage.json").read_text())
+    for case in data["cases"]:
+        assert [p["original_retained"] for p in case["plans"]]==[8,7,8,8]
+        assert [p["readings"] for p in case["plans"]]==[80,40,52,56]
+        assert all(p["retained"]==13 and p["best_cheaper"]==12 for p in case["plans"])

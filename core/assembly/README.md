@@ -9859,3 +9859,24 @@ stress rises to **15.559 MPa**, exceeding the 13 MPa ceiling. The
 small-deflection beam screen excludes thread-root stress concentration,
 bearing compliance, transverse shear stress and deformation, and local
 contact stress at the load and supports.
+
+#### Screen both ends of the specified shaft bore range
+
+Add `"inner_diameter_limits_m":[0.008,0.012]` to the 10 mm nominal
+`screw_shaft` in the preceding bending and torsion example. Rerun the
+same command and inspect `motor_dynamics.screw_shaft.bore_tolerance`.
+Each specified bore receives a separate geometric and structural replay
+at fixed outside diameter, span, material and load.
+
+| Bore | Mass | Motor-side inertia | Von Mises stress | Twist magnitude | Midspan deflection magnitude |
+| --- | --- | --- | --- | --- | --- |
+| 8 mm | 0.62147 kg | 7.22554 × 10⁻⁵ kg·m² | 14.970 MPa | 2.450 mrad | 36.751 µm |
+| 12 mm | 0.47350 kg | 7.20149 × 10⁻⁵ kg·m² | 16.759 MPa | 2.743 mrad | 41.142 µm |
+
+At 254 N the bounded timing study permits 8.83582 × 10⁻⁵ kg·m²,
+so both end cases satisfy the inertia requirement. Each fails the
+specified 13 MPa combined-stress and 1 mrad twist ceilings. The
+`bore_endpoint_inertia_capacity` records under each inverse torque target
+show the corresponding timing-only margin. The primary approach profile
+uses the nominal bore. The endpoint study covers the stated smooth-shaft
+cases and does not model variation in the outer diameter or thread roots.

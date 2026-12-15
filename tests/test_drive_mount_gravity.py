@@ -2495,3 +2495,35 @@ def test_shaft_center_bending_and_combined_surface_stress():
     assert not run()["passes"]
     bending["young_modulus_pa"]=-1
     with pytest.raises(ValueError): run()
+
+
+def test_bore_tolerance_endpoints_replay_structure_and_shaft_mass():
+    from projects.manipulator.drive_mount_gravity import _shaft_mass_properties
+    shaft = dict(outer_diameter_m=.02,inner_diameter_m=.01,length_m=.3,density_kg_m3=7850,
+                 static_bending=dict(center_load_n=-100,young_modulus_pa=200e9,max_stress_pa=10.3e6,max_deflection_m=.00015),
+                 static_torsion=dict(torque_nm=0,shear_modulus_pa=80e9,max_shear_stress_pa=1e6,max_twist_rad=.01))
+    report = _shaft_mass_properties(dict(shaft,inner_diameter_limits_m=[.008,.012]))["bore_tolerance"]
+    assert not report["structural_passes"]
+    for key,d,passed in (("minimum",.008,True),("maximum",.012,False)):
+        expected = _shaft_mass_properties(dict(shaft,inner_diameter_m=d))
+        case = report["endpoints"][key]
+        assert {k:case[k] for k in expected}==expected and case["structural_passes"] is passed
+    lo,hi = report["endpoints"].values()
+    assert lo["axial_inertia_kg_m2"]>hi["axial_inertia_kg_m2"] and lo["mass_kg"]>hi["mass_kg"]
+    for bounds in ([.011,.012],[0,.02],[False,.01],[.012,.008]):
+        with pytest.raises(ValueError): _shaft_mass_properties(dict(shaft,inner_diameter_limits_m=bounds))
+
+
+def test_bore_tolerance_timing_and_deflection_use_opposite_endpoints():
+    import json
+    from pathlib import Path
+    rows = json.loads((Path(__file__).resolve().parents[1]/"docs/physical_ai/offset-grip-transfer-tolerance.json").read_text())
+    assert [r["combined_pass"] for r in rows]==[False,True,True,True,False]
+    for row in rows:
+        lo,hi = row["inputs"]["inner_diameter_limits_m"]
+        inertia = 98e-6+(7850*.2*math.pi*(.018**4-lo**4)/32)/16+(.002/(8*math.pi))**2
+        deflection = 100*.2**3/(48*200e9*math.pi*(.018**4-hi**4)/64)
+        assert inertia==pytest.approx(row["worst_inertia_kg_m2"],rel=1e-12)
+        assert deflection==pytest.approx(row["worst_deflection_m"],rel=1e-12)
+        assert row["timing_passes"]==(inertia<=row["inertia_limit_kg_m2"])
+        assert row["structural_passes"]==(deflection<=20e-6)

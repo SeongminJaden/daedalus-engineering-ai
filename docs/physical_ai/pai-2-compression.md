@@ -4883,6 +4883,31 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Loss of one complete inspection pass
+
+A lost exposure can remove four or eight readings together. We allowed
+one entire pass to disappear per part in addition to two individual
+readings. For each bushing we subtracted the largest single contribution
+from the sum of guaranteed discrepancies. Three remaining discrepancies
+suffice. We searched up to four repeats per pattern per accessible
+angle. Four repeats of a useful pattern leave three after one loss.
+
+| Blocked | Original IDs retained | Original readings | Revised readings | Revised visits |
+| ---: | ---: | ---: | ---: | ---: |
+| 0° | 8 | 60 | 80 | 13 |
+| 90° | 7 | 24 | 40 | 8 |
+| 180° | 8 | 36 | 52 | 9 |
+| 270° | 8 | 40 | 56 | 9 |
+
+The revised plans retain all 13 baseline IDs. Every cheaper plan in
+the search retains at most 12. Both continuous roll intervals produced
+the same counts with ±453 µm drift and 1,681 sampled translations.
+These are offline guarantees for the archived geometry. The loss model
+does not estimate how often a sensor drops an exposure.
+
+Run `python -m scripts.check_bushing_transfer --outage` for the
+[per-direction visit counts](workcell-web-400-outage.json).
+
 ### Reducing readings at the refined center
 
 At the refined local center (0, 1985) µm we held the additional drift
