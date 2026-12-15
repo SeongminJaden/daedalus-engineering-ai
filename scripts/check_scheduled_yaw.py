@@ -29,7 +29,29 @@ def yaw_half_width(span_deg):
     return 4000*(math.cos(angle)+math.sin(angle))
 
 
-def concurrent_bounds(near,a,b,normal,height,first,last,route,motion,divisions):
+def slab_margin(near,p,q,y,z,drift,corner=50):
+    """Lower vertical separation below a 100 µm normal slab at arbitrary tilts through 2°."""
+    tilt = math.radians(2)
+    radius = 4000*math.sqrt(2)
+    pad = drift+radius*(1-math.cos(tilt))+100*math.sin(tilt)
+    angle = math.radians((y+z)/2)
+    c,s = math.cos(angle),math.sin(angle)
+    start,end = p[[0,2]],q[[0,2]]
+    # Outside the four corner squares, at least one coordinate is <= 4000-corner.
+    interior = math.hypot(4000,4000-corner)
+    peak = swept_peak(near,start,end,half=radius+pad)
+    lower = p[1]-100-interior*math.sin(tilt)-peak
+    # Enclose each rotated corner by its midpoint square plus the yaw arc chord.
+    half = corner/math.sqrt(2)+pad+2*radius*math.sin(math.radians(abs(z-y))/4)
+    for i in (-1,1):
+        for j in (-1,1):
+            offset = (4000-corner/2)*np.array([i*c-j*s,i*s+j*c])
+            high = swept_peak(near,start+offset,end+offset,half=half)
+            lower = min(lower,p[1]-100-radius*math.sin(tilt)-high)
+    return float(lower)
+
+
+def concurrent_bounds(near,a,b,normal,height,first,last,route,motion,divisions,*,drift=None):
     """Enclose each monotone rotation interval and sweep it along the whole subleg."""
     distance = np.linalg.norm(b-a)/1000
     linear = motion["speed_mm_s"],motion["acceleration_mm_s2"]
@@ -52,9 +74,15 @@ def concurrent_bounds(near,a,b,normal,height,first,last,route,motion,divisions):
         for t,u in zip(times,times[1:]):
             p,y = pose(t)
             q,z = pose(u)
+            if drift is not None:
+                gaps.append(slab_margin(near,p,q,y,z,drift))
+                continue
             frame = head_frame(normal,(y+z)/2)
             gaps.append(approach_gap((near-q)@frame,(q-p)@frame,half=yaw_half_width(z-y)))
         i = int(np.argmin(gaps))
+        if drift is not None:
+            phases.append(dict(phase=label,margin_um=min(gaps),limiting_ms=(times[i:i+2]*1000).tolist()))
+            continue
         # Include attainable gaps within the limiting interval to tighten the upper bound.
         for t in np.r_[times,np.linspace(times[i],times[i+1],65)[1:-1]]:
             pivot,yaw = pose(t)
@@ -62,10 +90,13 @@ def concurrent_bounds(near,a,b,normal,height,first,last,route,motion,divisions):
             samples.append(-swept_peak((near-pivot)@frame,np.zeros(2),np.zeros(2),4000))
         phases.append(dict(phase=label,duration_ms=1000*(end-start),lower_um=min(gaps),
                            upper_um=min(samples),limiting_ms=(times[i:i+2]*1000).tolist()))
+    if drift is not None:
+        return dict(divisions=divisions,drift_um=drift,phases=phases)
     return dict(divisions=divisions,phases=phases)
 
 
-def study(root,data,*,bound=False):
+def study(root,data,*,bound=False,slab=False):
+    bound = bound or slab
     keys = ("route-witness","recovery-routes","site-recovery","dropout-travel","diagonal")
     raw = {k:(data/f"workcell-web-400-{k}.json").read_bytes() for k in keys}
     witness,closed,recovery,motion,control = map(json.loads,raw.values())
@@ -95,6 +126,10 @@ def study(root,data,*,bound=False):
             near = triangles[((uv.min(axis=1)<=np.maximum(a,b)+6000)&
                               (uv.max(axis=1)>=np.minimum(a,b)-6000)).all(axis=1)]
             first,last = [(s["angle_deg"]+45)%90 for s in route["stops"][1:3]]
+            if slab:
+                rows = [concurrent_bounds(near,a,b,normal,880,first,last,route,motion,32,drift=drift)
+                        for drift in (0,100,200)]
+                continue
             if bound:
                 rows = [concurrent_bounds(near,a,b,normal,930+witness["vertical_shift_um"],
                                           first,last,route,motion,n) for n in (32,128)]
@@ -124,6 +159,9 @@ def study(root,data,*,bound=False):
                     row["continuous_min_um"] = approach_gap((near-pivot)@frame,delta)
                 rows.append(row)
         results[filename] = rows
+    if slab:
+        return dict(inputs=hashes,standoff_um=930,reserve_um=100,tilt_limit_deg=2,
+                    downward_error_um=50,corner_side_um=50,results=results)
     if bound:
         return dict(inputs=hashes,standoff_um=930,normal=normal.tolist(),results=results)
     return dict(inputs=hashes,free_yaw_deg=free_yaw,standoff_um=930,samples=201,results=results)
@@ -131,7 +169,9 @@ def study(root,data,*,bound=False):
 
 if __name__=="__main__":
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--slab",action="store_true",help="Bound the clearance slab for all tilt directions and drift")
     parser.add_argument("--bound",action="store_true",help="Enclose simultaneous motion and remaining rotation")
+    args = parser.parse_args()
     print(json.dumps(study(Path("artifacts/beta/complex-workcell-001"),Path("docs/physical_ai"),
-                           bound=parser.parse_args().bound),
+                           bound=args.bound,slab=args.slab),
                      indent=2,allow_nan=False))

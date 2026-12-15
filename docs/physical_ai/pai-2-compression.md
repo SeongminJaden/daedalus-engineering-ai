@@ -4883,6 +4883,31 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Scheduled clearance with tilt and drift
+
+At 930 µm standoff the simultaneous third leg at bushing-3-4
+retains the 100 µm normal reserve through 2° tilt in any direction.
+With 50 µm downward error and 200 µm drift per lateral axis,
+the conservative vertical margin beyond the reserve is **0.934 µm**
+during translation and **132.643 µm** during the remaining rotation.
+The source retains over 582 µm in both phases. These are lower
+bounds for the scheduled yaw profile. Keep 931 µm for the entire
+circuit pending equivalent checks on the other legs.
+
+Split each phase into 32 time intervals. Treat the four 50 µm corner
+squares separately. Outside them, the greatest radius is bounded by
+the hypotenuse of 4,000 and 3,950 µm. Enclose that region with the
+full circumradius in projection but use its smaller vertical drop.
+For each corner, sweep its midpoint-yaw location along the linear
+subsegment and expand by its half-diagonal and the maximum yaw
+chord. Add lateral drift, tilt projection and the horizontal reach
+of the normal reserve to all five footprints. The largest surface
+height under each footprint bounds the remaining vertical margin.
+The calculation assumes no additional yaw tracking error.
+
+Run `python -m scripts.check_scheduled_yaw --slab` for the
+[phase bounds at three drift limits](workcell-web-400-scheduled-slab.json).
+
 ### Continuous simultaneous motion and residual roll
 
 For the same fixed tilt and 930 µm standoff, the decoded minimum

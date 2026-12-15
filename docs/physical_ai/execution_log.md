@@ -14327,3 +14327,15 @@ bounds the decoded minimum above 152.802 µm. Next, vary the tilt
 direction and lateral drift before reducing the whole-route allowance.
 The WEB guide was checked. Sign-in still blocks refreshing the last
 confirmed 13 pending reports and 43 credits. No upload or report.
+
+### Mounting grid and scheduled clearance under drift
+
+2026-12-16 KST. With ±2 mm axial positioning error and a 5 mm mounting
+grid starting at 2 mm, the loaded example admits 92, 97, 102 and
+107 mm. The 102 mm location minimizes the worst axial lever at 105 mm.
+
+The [scheduled third leg](pai-2-compression.md#scheduled-clearance-with-tilt-and-drift)
+retains 0.934 µm beyond the modeled reserve during translation.
+Next, test whether the same bound holds during the two serial orders.
+Guide checked. WEB sign-in still blocks refreshing the last confirmed
+13 pending reports and 43 credits. No upload or report.

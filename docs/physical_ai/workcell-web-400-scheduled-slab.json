@@ -1,0 +1,152 @@
+{
+  "inputs": {
+    "route-witness": "778db9f49045a33d3b0d46c96157242549533a774c6f2fa794dc5d1be86cb837",
+    "recovery-routes": "ee125a3d0d0fa023a638720ce37a4b7f7eb87e93b57e37d25024c016f7d1111a",
+    "site-recovery": "5ca7de9373ea1235070b74178902e2e57281c1830d4d86292b1c1df179638f0e",
+    "dropout-travel": "3abaf99b77af96014b6128dd75fe6af93744a4788ec63a144e8daaba74ec35c8",
+    "diagonal": "7d8cd463731f2d7ccfc451f9afe947e39ad2958d6ede85adaabe66fa87300bbb"
+  },
+  "standoff_um": 930,
+  "reserve_um": 100,
+  "tilt_limit_deg": 2,
+  "downward_error_um": 50,
+  "corner_side_um": 50,
+  "results": {
+    "workcell.glb": [
+      {
+        "divisions": 32,
+        "drift_um": 0,
+        "phases": [
+          {
+            "phase": "translation",
+            "margin_um": 582.5781569361538,
+            "limiting_ms": [
+              0.0,
+              4.741130109681894
+            ]
+          },
+          {
+            "phase": "remaining_roll",
+            "margin_um": 582.5781569361538,
+            "limiting_ms": [
+              151.7161635098206,
+              162.60003340013873
+            ]
+          }
+        ]
+      },
+      {
+        "divisions": 32,
+        "drift_um": 100,
+        "phases": [
+          {
+            "phase": "translation",
+            "margin_um": 582.5781569361538,
+            "limiting_ms": [
+              0.0,
+              4.741130109681894
+            ]
+          },
+          {
+            "phase": "remaining_roll",
+            "margin_um": 582.5781569361538,
+            "limiting_ms": [
+              151.7161635098206,
+              162.60003340013873
+            ]
+          }
+        ]
+      },
+      {
+        "divisions": 32,
+        "drift_um": 200,
+        "phases": [
+          {
+            "phase": "translation",
+            "margin_um": 582.5781569361538,
+            "limiting_ms": [
+              0.0,
+              4.741130109681894
+            ]
+          },
+          {
+            "phase": "remaining_roll",
+            "margin_um": 582.5781569361538,
+            "limiting_ms": [
+              151.7161635098206,
+              162.60003340013873
+            ]
+          }
+        ]
+      }
+    ],
+    "decoded.glb": [
+      {
+        "divisions": 32,
+        "drift_um": 0,
+        "phases": [
+          {
+            "phase": "translation",
+            "margin_um": 0.9343391179802438,
+            "limiting_ms": [
+              0.0,
+              4.741130109681894
+            ]
+          },
+          {
+            "phase": "remaining_roll",
+            "margin_um": 161.90996306110594,
+            "limiting_ms": [
+              151.7161635098206,
+              162.60003340013873
+            ]
+          }
+        ]
+      },
+      {
+        "divisions": 32,
+        "drift_um": 100,
+        "phases": [
+          {
+            "phase": "translation",
+            "margin_um": 0.9343391179802438,
+            "limiting_ms": [
+              0.0,
+              4.741130109681894
+            ]
+          },
+          {
+            "phase": "remaining_roll",
+            "margin_um": 147.2767849008086,
+            "limiting_ms": [
+              151.7161635098206,
+              162.60003340013873
+            ]
+          }
+        ]
+      },
+      {
+        "divisions": 32,
+        "drift_um": 200,
+        "phases": [
+          {
+            "phase": "translation",
+            "margin_um": 0.9343391179802438,
+            "limiting_ms": [
+              0.0,
+              4.741130109681894
+            ]
+          },
+          {
+            "phase": "remaining_roll",
+            "margin_um": 132.64360674051125,
+            "limiting_ms": [
+              151.7161635098206,
+              162.60003340013873
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

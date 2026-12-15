@@ -2057,3 +2057,33 @@ def test_concurrent_bounds_include_residual_roll_and_tighten_sampled_minimum():
     assert move["upper_um"]-move["lower_um"]<.04
     assert move["upper_um"]<prior["results"]["decoded.glb"][-1]["sampled_minimum"]["gap_um"]
     assert roll["lower_um"]>376
+
+
+def test_corner_slab_detects_lateral_drift_near_a_rotating_tip():
+    from scripts.check_scheduled_yaw import slab_margin
+
+    floor = [[-20000,0,-20000],[30000,0,-20000],[-20000,0,30000]]
+    ridge = [[4190,583,3990],[4191,583,3990],[4190,583,3991]]
+    tri = np.array([floor,ridge])
+    p = np.array([0.,880.,0.])
+    assert slab_margin(tri,p,p,0,0,0)>0
+    assert slab_margin(tri,p,p,0,0,200)<0
+    assert slab_margin(tri,p,p,-5,5,0)<0
+
+
+def test_scheduled_slab_covers_tilt_and_drift_in_both_phases():
+    import json
+
+    data = REFERENCE.parent
+    report = json.loads((data/"workcell-web-400-scheduled-slab.json").read_text())
+    prior = json.loads((data/"workcell-web-400-scheduled-bounds.json").read_text())
+    assert report["inputs"]==prior["inputs"]
+    assert report["standoff_um"]==930 and report["reserve_um"]==100
+    for rows in report["results"].values():
+        assert [r["drift_um"] for r in rows]==[0,100,200]
+        margins = np.array([[p["margin_um"] for p in r["phases"]] for r in rows])
+        assert margins.shape==(3,2) and np.all(margins>0)
+        assert np.all(np.diff(margins,axis=0)<=1e-8)
+    move,roll = report["results"]["decoded.glb"][-1]["phases"]
+    assert np.isclose(move["margin_um"],.934339118)
+    assert roll["margin_um"]>132

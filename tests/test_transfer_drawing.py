@@ -577,3 +577,25 @@ def test_required_tilt_pivot_interval_replays_and_flags_blockers():
     assert study(20.2,13.6,housing_axis_tilt_deg=0,pin_axis_tilt_deg=0)["interval_mm"]==[-200,400]
     with pytest.raises(ValueError):
         drawing.check_collision_fit(path,20,13,size_mating_pivot_interval=True)
+
+
+def test_pivot_grid_tolerance_origin_tie_and_clearance_replay():
+    path = Path(__file__).resolve().parents[1]/"docs/physical_ai/transfer-shaft-collision.urdf"
+    spec = dict(mating_axis_pivot_x_mm=20,pocket_x_mm=(-1,201),housing_axis_tilt_deg=0.,pin_axis_tilt_deg=0.)
+    def study(**options):
+        base = dict(pivot_grid_step_mm=5,pivot_grid_origin_mm=2.5,pivot_location_tolerance_mm=2.5)
+        fit = drawing.check_collision_fit(path,20,13,.08,mating_pivot_window_mm=(95,105),
+                                         size_mating_pivot_interval=True,**spec,**(base|options))
+        return fit["mating_axis_tilt"]["pivot_design"]["placement"]
+    fit = study()
+    assert fit["robust_nominal_interval_mm"]==[97.5,102.5]
+    grid = fit["grid"]
+    assert grid["count"]==2 and grid["coordinate_extents_mm"]==[97.5,102.5]
+    assert grid["recommended_x_mm"]==97.5 and grid["index_interval"]==[19,20]
+    worst = drawing.check_collision_fit(path,20,13,.08,size_mating_axis_tilts=True,**(spec|dict(mating_axis_pivot_x_mm=95)))
+    assert grid["worst_case_tilt_sizing"]==worst["mating_axis_tilt"]["sizing"]
+    assert study(pivot_location_tolerance_mm=5)["status"]=="no_grid_point"
+    assert study(pivot_location_tolerance_mm=5.01)["status"]=="location_tolerance_infeasible"
+    for change in (dict(pivot_location_tolerance_mm=-1),dict(pivot_grid_step_mm=0),dict(pivot_grid_origin_mm=float("inf"))):
+        with pytest.raises(ValueError):
+            study(**change)
