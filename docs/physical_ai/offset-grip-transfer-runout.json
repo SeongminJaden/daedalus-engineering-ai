@@ -150,6 +150,40 @@
         "passage"
       ],
       "fits": false,
+      "installation_capacity": {
+        "radial_amplitude_um": {
+          "housing": {
+            "status": "bounded",
+            "maximum": 522.8720010159669,
+            "governing": [
+              "outer_maximum__inner_maximum"
+            ],
+            "boundary_margin_um": 7.19012523131557e-14,
+            "next_value": 522.872001015967,
+            "next_margin_um": -4.1785585408460335e-14
+          },
+          "passage": {
+            "status": "infeasible_at_zero",
+            "maximum": null,
+            "governing": [
+              "outer_minimum__inner_minimum",
+              "outer_minimum__inner_maximum",
+              "outer_maximum__inner_minimum",
+              "outer_maximum__inner_maximum"
+            ]
+          }
+        },
+        "common_offset_and_amplitude_scale": {
+          "status": "infeasible_at_zero",
+          "maximum": null,
+          "governing": [
+            "passage/outer_minimum__inner_minimum",
+            "passage/outer_minimum__inner_maximum",
+            "passage/outer_maximum__inner_minimum",
+            "passage/outer_maximum__inner_maximum"
+          ]
+        }
+      },
       "separate_extrema_margin_um": -1254.2552280218747
     },
     {
@@ -290,6 +324,40 @@
         "passage"
       ],
       "fits": false,
+      "installation_capacity": {
+        "radial_amplitude_um": {
+          "housing": {
+            "status": "bounded",
+            "maximum": 450.87622896051994,
+            "governing": [
+              "outer_maximum__inner_maximum"
+            ],
+            "boundary_margin_um": 1.4638464052030287e-14,
+            "next_value": 450.87622896052,
+            "next_margin_um": -4.220495480877773e-14
+          },
+          "passage": {
+            "status": "infeasible_at_zero",
+            "maximum": null,
+            "governing": [
+              "outer_minimum__inner_minimum",
+              "outer_minimum__inner_maximum",
+              "outer_maximum__inner_minimum",
+              "outer_maximum__inner_maximum"
+            ]
+          }
+        },
+        "common_offset_and_amplitude_scale": {
+          "status": "infeasible_at_zero",
+          "maximum": null,
+          "governing": [
+            "passage/outer_minimum__inner_minimum",
+            "passage/outer_minimum__inner_maximum",
+            "passage/outer_maximum__inner_minimum",
+            "passage/outer_maximum__inner_maximum"
+          ]
+        }
+      },
       "separate_extrema_margin_um": -1004.2189235655135
     },
     {
@@ -430,6 +498,40 @@
         "passage"
       ],
       "fits": false,
+      "installation_capacity": {
+        "radial_amplitude_um": {
+          "housing": {
+            "status": "bounded",
+            "maximum": 371.38257263221305,
+            "governing": [
+              "outer_maximum__inner_maximum"
+            ],
+            "boundary_margin_um": 2.5215940446798868e-14,
+            "next_value": 371.3825726322131,
+            "next_margin_um": -3.162747841400915e-14
+          },
+          "passage": {
+            "status": "infeasible_at_zero",
+            "maximum": null,
+            "governing": [
+              "outer_minimum__inner_minimum",
+              "outer_minimum__inner_maximum",
+              "outer_maximum__inner_minimum",
+              "outer_maximum__inner_maximum"
+            ]
+          }
+        },
+        "common_offset_and_amplitude_scale": {
+          "status": "infeasible_at_zero",
+          "maximum": null,
+          "governing": [
+            "passage/outer_minimum__inner_minimum",
+            "passage/outer_minimum__inner_maximum",
+            "passage/outer_maximum__inner_minimum",
+            "passage/outer_maximum__inner_maximum"
+          ]
+        }
+      },
       "separate_extrema_margin_um": -754.1780303604196
     },
     {
@@ -570,6 +672,40 @@
         "passage"
       ],
       "fits": false,
+      "installation_capacity": {
+        "radial_amplitude_um": {
+          "housing": {
+            "status": "bounded",
+            "maximum": 284.88427945726403,
+            "governing": [
+              "outer_maximum__inner_maximum"
+            ],
+            "boundary_margin_um": 1.6596966856408102e-14,
+            "next_value": 284.8842794572641,
+            "next_margin_um": -4.024645200439991e-14
+          },
+          "passage": {
+            "status": "infeasible_at_zero",
+            "maximum": null,
+            "governing": [
+              "outer_minimum__inner_minimum",
+              "outer_minimum__inner_maximum",
+              "outer_maximum__inner_minimum",
+              "outer_maximum__inner_maximum"
+            ]
+          }
+        },
+        "common_offset_and_amplitude_scale": {
+          "status": "infeasible_at_zero",
+          "maximum": null,
+          "governing": [
+            "passage/outer_minimum__inner_minimum",
+            "passage/outer_minimum__inner_maximum",
+            "passage/outer_maximum__inner_minimum",
+            "passage/outer_maximum__inner_maximum"
+          ]
+        }
+      },
       "separate_extrema_margin_um": -504.1394460795922
     },
     {
@@ -710,6 +846,40 @@
         "passage"
       ],
       "fits": false,
+      "installation_capacity": {
+        "radial_amplitude_um": {
+          "housing": {
+            "status": "bounded",
+            "maximum": 190.3910661605677,
+            "governing": [
+              "outer_maximum__inner_maximum"
+            ],
+            "boundary_margin_um": 5.029397037725758e-15,
+            "next_value": 190.39106616056773,
+            "next_margin_um": -2.339231239267825e-14
+          },
+          "passage": {
+            "status": "infeasible_at_zero",
+            "maximum": null,
+            "governing": [
+              "outer_minimum__inner_minimum",
+              "outer_minimum__inner_maximum",
+              "outer_maximum__inner_minimum",
+              "outer_maximum__inner_maximum"
+            ]
+          }
+        },
+        "common_offset_and_amplitude_scale": {
+          "status": "infeasible_at_zero",
+          "maximum": null,
+          "governing": [
+            "passage/outer_minimum__inner_minimum",
+            "passage/outer_minimum__inner_maximum",
+            "passage/outer_maximum__inner_minimum",
+            "passage/outer_maximum__inner_maximum"
+          ]
+        }
+      },
       "separate_extrema_margin_um": -254.09311812735865
     },
     {
@@ -847,6 +1017,40 @@
         "passage"
       ],
       "fits": true,
+      "installation_capacity": {
+        "radial_amplitude_um": {
+          "housing": {
+            "status": "bounded",
+            "maximum": 88.39737878556944,
+            "governing": [
+              "outer_maximum__inner_maximum"
+            ],
+            "boundary_margin_um": 3.3202607330196088e-15,
+            "next_value": 88.39737878556946,
+            "next_margin_um": -1.0890593982182395e-14
+          },
+          "passage": {
+            "status": "bounded",
+            "maximum": 5.005260307546592,
+            "governing": [
+              "outer_minimum__inner_minimum"
+            ],
+            "boundary_margin_um": 5.681016095916702e-16,
+            "next_value": 5.0052603075465925,
+            "next_margin_um": -3.20076810108455e-16
+          }
+        },
+        "common_offset_and_amplitude_scale": {
+          "status": "bounded",
+          "maximum": 1.0418858461477745,
+          "governing": [
+            "passage/outer_minimum__inner_minimum"
+          ],
+          "boundary_margin_um": 5.008993708092296e-15,
+          "next_value": 1.0418858461477747,
+          "next_margin_um": -3.20076810108455e-16
+        }
+      },
       "separate_extrema_margin_um": -4.044711900235098
     },
     {
@@ -987,6 +1191,40 @@
         "housing"
       ],
       "fits": false,
+      "installation_capacity": {
+        "radial_amplitude_um": {
+          "housing": {
+            "status": "infeasible_at_zero",
+            "maximum": null,
+            "governing": [
+              "outer_minimum__inner_minimum",
+              "outer_minimum__inner_maximum",
+              "outer_maximum__inner_minimum",
+              "outer_maximum__inner_maximum"
+            ]
+          },
+          "passage": {
+            "status": "bounded",
+            "maximum": 255.06133488752505,
+            "governing": [
+              "outer_minimum__inner_minimum"
+            ],
+            "boundary_margin_um": 2.1154932460746428e-14,
+            "next_value": 255.06133488752508,
+            "next_margin_um": -7.266776969657579e-15
+          }
+        },
+        "common_offset_and_amplitude_scale": {
+          "status": "bounded",
+          "maximum": 0.3681884592786884,
+          "governing": [
+            "housing/outer_maximum__inner_maximum"
+          ],
+          "boundary_margin_um": 6.930220286527344e-16,
+          "next_value": 0.36818845927868843,
+          "next_margin_um": -2.082535532910157e-15
+        }
+      },
       "separate_extrema_margin_um": -40.684583256503764
     },
     {
@@ -1127,6 +1365,40 @@
         "housing"
       ],
       "fits": false,
+      "installation_capacity": {
+        "radial_amplitude_um": {
+          "housing": {
+            "status": "infeasible_at_zero",
+            "maximum": null,
+            "governing": [
+              "outer_minimum__inner_minimum",
+              "outer_minimum__inner_maximum",
+              "outer_maximum__inner_minimum",
+              "outer_maximum__inner_maximum"
+            ]
+          },
+          "passage": {
+            "status": "bounded",
+            "maximum": 505.11510794410543,
+            "governing": [
+              "outer_minimum__inner_minimum"
+            ],
+            "boundary_margin_um": 2.8746299232055433e-14,
+            "next_value": 505.1151079441055,
+            "next_margin_um": -2.809711962875258e-14
+          }
+        },
+        "common_offset_and_amplitude_scale": {
+          "status": "infeasible_at_zero",
+          "maximum": null,
+          "governing": [
+            "housing/outer_minimum__inner_minimum",
+            "housing/outer_minimum__inner_maximum",
+            "housing/outer_maximum__inner_minimum",
+            "housing/outer_maximum__inner_maximum"
+          ]
+        }
+      },
       "separate_extrema_margin_um": -157.67705881325563
     },
     {
@@ -1267,6 +1539,40 @@
         "housing"
       ],
       "fits": false,
+      "installation_capacity": {
+        "radial_amplitude_um": {
+          "housing": {
+            "status": "infeasible_at_zero",
+            "maximum": null,
+            "governing": [
+              "outer_minimum__inner_minimum",
+              "outer_minimum__inner_maximum",
+              "outer_maximum__inner_minimum",
+              "outer_maximum__inner_maximum"
+            ]
+          },
+          "passage": {
+            "status": "bounded",
+            "maximum": 755.1740813362986,
+            "governing": [
+              "outer_minimum__inner_minimum"
+            ],
+            "boundary_margin_um": 8.308607843615992e-14,
+            "next_value": 755.1740813362987,
+            "next_margin_um": -3.060075928545611e-14
+          }
+        },
+        "common_offset_and_amplitude_scale": {
+          "status": "infeasible_at_zero",
+          "maximum": null,
+          "governing": [
+            "housing/outer_minimum__inner_minimum",
+            "housing/outer_minimum__inner_maximum",
+            "housing/outer_maximum__inner_minimum",
+            "housing/outer_maximum__inner_maximum"
+          ]
+        }
+      },
       "separate_extrema_margin_um": -282.16683432354364
     }
   ],
@@ -1405,6 +1711,40 @@
       "passage"
     ],
     "fits": true,
+    "installation_capacity": {
+      "radial_amplitude_um": {
+        "housing": {
+          "status": "bounded",
+          "maximum": 88.39737878556944,
+          "governing": [
+            "outer_maximum__inner_maximum"
+          ],
+          "boundary_margin_um": 3.3202607330196088e-15,
+          "next_value": 88.39737878556946,
+          "next_margin_um": -1.0890593982182395e-14
+        },
+        "passage": {
+          "status": "bounded",
+          "maximum": 5.005260307546592,
+          "governing": [
+            "outer_minimum__inner_minimum"
+          ],
+          "boundary_margin_um": 5.681016095916702e-16,
+          "next_value": 5.0052603075465925,
+          "next_margin_um": -3.20076810108455e-16
+        }
+      },
+      "common_offset_and_amplitude_scale": {
+        "status": "bounded",
+        "maximum": 1.0418858461477745,
+        "governing": [
+          "passage/outer_minimum__inner_minimum"
+        ],
+        "boundary_margin_um": 5.008993708092296e-15,
+        "next_value": 1.0418858461477747,
+        "next_margin_um": -3.20076810108455e-16
+      }
+    },
     "separate_extrema_margin_um": -4.044711900235098
   },
   "radial_eccentricity_amplitudes_um": {

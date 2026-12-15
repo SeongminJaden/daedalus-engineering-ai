@@ -96,6 +96,9 @@ def registration_counts(mesh,pattern,stops,standoff,step,source,part,poses,squar
             ix,iz = (dx+50)//5,(dz+50)//5
             r = radius//5
             visible = visible.reshape(21,21,-1)[ix-r:ix+r+1,iz-r:iz+r+1].reshape(-1,len(local))
+        if square:
+            active = visible.any(axis=0)
+            local,visible = local[active],visible[:,active]
         tri = mesh.triangles*1e6-[x+pivot[0],787000+standoff,z+pivot[1]]
         values = []
         for axis,deg in poses:
@@ -186,7 +189,32 @@ def independent_study(meshes,pattern,stops,routes,standoff,step,source,grid,squa
     return cases
 
 
-def study(root,data,step=5,parts=False,registration=False,transfer=False,independent=False,diagonal=False):
+def magnitude_study(meshes,pattern,stops,routes,standoff,step,source,square,targets):
+    poses = [(0,0)]+[(a,d) for d in (2,.5,1,1.5) for a in range(0,360,45)]
+    limits = {}
+    reductions = []
+    for tray in range(4):
+        for j in range(9):
+            name = f"bushing-{tray}-{j}"
+            counts = registration_counts(meshes[name],pattern,stops,standoff,step,source,name,poses,square)
+            for (angle,offset),values in counts.items():
+                values = np.asarray(values)
+                endpoints = values[:9].min(axis=0)
+                worst = values.min(axis=0)
+                limits[name,angle,offset] = int(worst.min())
+                if (worst<endpoints).any():
+                    reductions.append(dict(name=name,angle_deg=angle,offset_um=offset,
+                        affected_shifts=int((worst<endpoints).sum()),before=int(endpoints.min()),
+                        after=int(worst.min())))
+    plans = confirm(routes,limits,targets)
+    for plan in plans:
+        totals = plan.pop("directional_totals")
+        plan["outliers_after_two_directions"] = {k:int(sum(sorted(v)[:3])) for k,v in totals.items()}
+    return dict(poses=poses,plans=plans,reductions=reductions)
+
+
+def study(root,data,step=5,parts=False,registration=False,transfer=False,independent=False,diagonal=False,magnitudes=False):
+    independent = independent or magnitudes
     independent = independent or diagonal
     transfer = transfer or independent
     raw = (data/"workcell-web-400-roll-travel.json").read_bytes()
@@ -213,6 +241,10 @@ def study(root,data,step=5,parts=False,registration=False,transfer=False,indepen
         if hashlib.sha256(path.read_bytes()).hexdigest()!=digest:
             raise ValueError("Changed mesh")
         meshes = {m.metadata["name"]:m for m in trimesh.load_scene(path,process=False).dump()}
+        if magnitudes:
+            results[filename] = magnitude_study(meshes,pattern,stops,routes,standoff,step,
+                                                filename=="workcell.glb",square,targets)
+            continue
         if independent:
             results[filename] = independent_study(meshes,pattern,stops,routes,standoff,step,
                                                  filename=="workcell.glb",grid,square,targets,diagonal)
@@ -310,6 +342,7 @@ if __name__=="__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--step",type=float,choices=(2.5,5),default=5)
     mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--magnitudes",action="store_true",help="Check intermediate head tilt magnitudes in eight directions")
     mode.add_argument("--diagonal",action="store_true",help="Sweep horizontal tilt axes at a fixed two-degree amplitude")
     mode.add_argument("--independent",action="store_true",help="Allow a different registration and tilt at each stop")
     mode.add_argument("--transfer",action="store_true",help="Replay the frozen registration square across all trays")

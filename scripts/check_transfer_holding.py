@@ -626,6 +626,30 @@ def _maximum_span_angle(replay):
     return struct.unpack(">d",low.to_bytes(8,"big"))[0]
 
 
+def _installation_capacity(constraints):
+    """Intersect nonnegative budget - multiplier * setting >= 0 constraints."""
+    import math
+    from fractions import Fraction
+
+    impossible = [name for name,budget,_ in constraints if budget<0]
+    if impossible:
+        return dict(status="infeasible_at_zero",maximum=None,governing=impossible)
+    bounds = [(budget/multiplier,name) for name,budget,multiplier in constraints if multiplier>0]
+    if not bounds:
+        return dict(status="unbounded",maximum=None,governing=[])
+    exact = min(bound for bound,_ in bounds)
+    from sys import float_info
+    value = float(min(exact,Fraction(float_info.max)))
+    if Fraction(value)>exact:
+        value = math.nextafter(value,0.)
+    following = math.nextafter(value,math.inf)
+    def least_margin(at):
+        return min(budget-multiplier*Fraction(at) for _,budget,multiplier in constraints)
+    return dict(status="bounded",maximum=value,governing=[name for bound,name in bounds if bound==exact],
+                boundary_margin_um=float(least_margin(value)),next_value=following if math.isfinite(following) else None,
+                next_margin_um=float(least_margin(following)) if math.isfinite(following) else None)
+
+
 def offset_fit_study(data, housing_offset_um=40, passage_offset_um=20, *, span_angles=None, runout_um=None, **envelope):
     """Apply stationary-interface offset budgets and same-stock full-span shaft motion."""
     from fractions import Fraction
@@ -657,6 +681,8 @@ def offset_fit_study(data, housing_offset_um=40, passage_offset_um=20, *, span_a
         witnesses = {}
         separate_margins = []
         limits = {"housing":[],"passage":[]}
+        scale_rows = []
+        amplitude_rows = {"housing":[],"passage":[]}
         for name,corner in corners.items():
             section = corner["inputs"]
             actual_od = round(section["outer_diameter_m"]*1e6)
@@ -699,6 +725,11 @@ def offset_fit_study(data, housing_offset_um=40, passage_offset_um=20, *, span_a
                         boundary_margin_um=float(at),boundary_position_m=where["peak_position_from_left_m"],
                         next_angle_mrad=following if next_margin is not None else None,
                         next_margin_um=float(next_margin) if next_margin is not None else None))
+                if runout_um is not None:
+                    amplitude = Fraction(runout_um[interface])
+                    demand = offsets[interface]+amplitude
+                    amplitude_rows[interface].append((name,margin+amplitude,Fraction(1)))
+                    scale_rows.append((interface+"/"+name,margin+demand,demand))
                 if interface not in witnesses or margin<witnesses[interface][0]:
                     witnesses[interface] = (margin,dict(corner=name,actual_od_um=actual_od,actual_bore_um=actual_bore,
                         displacement_bound_um=float(displacement),permitted_center_offset_um=float(margin+offsets[interface]),
@@ -707,6 +738,10 @@ def offset_fit_study(data, housing_offset_um=40, passage_offset_um=20, *, span_a
         rows.append(dict(bore_um=bore,nominal_od_um=od,nominal_mass_kg=candidate["nominal_mass_kg"],
                          interfaces={k:v[1] for k,v in witnesses.items()},
                          limiting_interfaces=[k for k,v in witnesses.items() if v[0]==controlling],fits=controlling>=0))
+        if runout_um is not None:
+            rows[-1]["installation_capacity"] = dict(
+                radial_amplitude_um={side:_installation_capacity(checks) for side,checks in amplitude_rows.items()},
+                common_offset_and_amplitude_scale=_installation_capacity(scale_rows))
         if span_angles:
             rows[-1]["separate_extrema_margin_um"] = float(min(separate_margins))
             for side,cases in limits.items():

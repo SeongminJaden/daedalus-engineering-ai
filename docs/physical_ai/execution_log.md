@@ -13964,3 +13964,23 @@ next. The public guide was checked on 2026-12-15. Sign-in still
 prevents verification of the last confirmed 13 pending reports and
 43 credits. No upload or new report. Check organizer replies before
 service retests.
+
+### Joint installation tolerance
+
+With tilt and mounting offsets fixed, the selected 19.062 × 14.200 mm
+section permits radial eccentricity amplitudes of approximately
+88.397 µm on the OD and 5.005 µm on the bore. Scaling both offsets
+and both amplitudes together gives a maximum factor of 1.041885846.
+The passage at minimum OD and minimum bore governs. This factor
+applies to the declared installation errors only. Dynamic vibration
+and actual manufacturing capability remain unmeasured.
+
+Run `python -m scripts.check_transfer_holding --runout` for the
+[boundary values and adjacent failure margins](offset-grip-transfer-runout.json).
+
+WEB job 400 [intermediate tilt magnitudes](pai-2-compression.md#intermediate-tilt-magnitudes)
+preserved the endpoint results. Check whether a revised schedule
+can tolerate a third dropout. The public guide was checked on
+2026-12-16. Sign-in still prevents verification of the last confirmed
+13 pending reports and 43 credits. No upload or new report.
+Check organizer replies before any service retest.

@@ -3169,3 +3169,33 @@ def test_transfer_runout_separate_amplitudes_and_angle_replay(monkeypatch):
     assert script.study(data,span_fit=True,bore_runout_um=5.01)["selected"] is None
     with pytest.raises(ValueError):
         script.study(data,runout=True,od_runout_um=-1)
+
+
+def test_inverse_installation_budget_scaling_and_radial_limits(monkeypatch):
+    import json
+    import math
+    from fractions import Fraction
+    from pathlib import Path
+    from scripts import check_transfer_holding as script
+
+    data = Path(__file__).resolve().parents[1]/"docs/physical_ai"
+    out = json.loads((data/"offset-grip-transfer-runout.json").read_text())
+    pick = out["selected"]
+    reference = script.envelope_fit_study(data)
+    reference["qualified_stock"] = [r for r in reference["qualified_stock"] if r["bore_um"]==pick["bore_um"]]
+    monkeypatch.setattr(script,"envelope_fit_study",lambda *args,**kwargs:reference)
+    cap = pick["installation_capacity"]
+    for side,option in (("housing","od_runout_um"),("passage","bore_runout_um")):
+        bound = cap["radial_amplitude_um"][side]["maximum"]
+        for val,expected in ((bound,True),(math.nextafter(bound,math.inf),False)):
+            trial = script.study(data,runout=True,**{option:val})
+            assert trial["candidates"][0]["interfaces"][side]["passes"] == expected
+    s = cap["common_offset_and_amplitude_scale"]
+    assert s["maximum"] == pytest.approx(1.041885846) and s["boundary_margin_um"]>=0>s["next_margin_um"]
+    assert s["next_value"] == math.nextafter(s["maximum"],math.inf)
+    assert s["governing"] == ["passage/outer_minimum__inner_minimum"]
+    constraints = [("left",Fraction(8),Fraction(0)),("right",Fraction(7),Fraction(3))]
+    control = script._installation_capacity(constraints)
+    assert 3*Fraction(control["maximum"])<=7<3*Fraction(control["next_value"])
+    assert script._installation_capacity(constraints[:1])["status"]=="unbounded"
+    assert script._installation_capacity([("left",Fraction(-1),Fraction(0))])["status"]=="infeasible_at_zero"

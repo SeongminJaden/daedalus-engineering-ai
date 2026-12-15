@@ -1324,3 +1324,27 @@ def test_diagonal_axes_keep_tilt_amplitude_and_replay_frozen_window():
     full = measure(tri,np.zeros((1,2)),rot,5,registration=True)[1]
     crop = measure(tri,np.array([[25.,-40.]]),rot,5,registration=True,radius=10)[1]
     np.testing.assert_allclose(crop.ravel(),full.reshape(21,21)[13:18,:5].ravel(),atol=1e-10)
+
+
+def test_intermediate_tilts_retain_endpoint_confirmations(monkeypatch):
+    import json
+    from scripts import check_oblique_spots as scan
+
+    data = REFERENCE.parent
+    report = json.loads((data/"workcell-web-400-magnitudes.json").read_text())
+    prior = json.loads((data/"workcell-web-400-oblique-axes.json").read_text())
+    for mesh,case in report["results"].items():
+        assert len(set(map(tuple,case["poses"])))==33
+        assert not case["reductions"]
+        for new,old in zip(case["plans"],prior["results"][mesh][1]["plans"],strict=True):
+            assert new["confirmed"]==old["confirmed"]
+            assert sorted(k for k,v in new["outliers_after_two_directions"].items() if v>2)==new["confirmed"]
+
+    # A loss confined to the middle tilt must survive the reduction.
+    def counts(mesh,pattern,stops,standoff,step,source,name,poses,square):
+        return {(0,0):[np.array([int(d!=1)]) for _,d in poses]}
+    monkeypatch.setattr(scan,"registration_counts",counts)
+    meshes = {f"bushing-{i}-{j}":None for i in range(4) for j in range(9)}
+    result = scan.magnitude_study(meshes,None,None,[],931,5,False,None,set())
+    assert len(result["reductions"])==36
+    assert all(r["before"]==1 and r["after"]==0 for r in result["reductions"])

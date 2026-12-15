@@ -4883,6 +4883,35 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Intermediate tilt magnitudes
+
+We retained eight equally spaced horizontal axis directions from the
+[axis sweep](#tilt-about-intermediate-horizontal-axes). For each we
+tested 0.5°, 1°, 1.5° and 2° of head tilt. Including the level pose
+gives 33 poses at each of 25 registration offsets. Each exposure can
+take any of the 825 sampled combinations. Sites within one exposure
+share a pose and offset.
+
+For each stop and registration offset we compared the minimum reliable
+outlier count at level and 2° against the minimum including the three
+intermediate magnitudes. No minimum decreased on either mesh. The
+source produced no confirmations. The export results below retain
+the persistent direction fault and two missing readings.
+
+| Visits | Confirmed parts | Exactly three outliers after discarding two directions | Four or more |
+| ---: | ---: | ---: | ---: |
+| 16 | 15 | 12 | 3 |
+| 17 | 17 | 14 | 3 |
+
+A third missing reading can therefore remove the guarantee for 14 of
+the 17 confirmed parts in the longer plan. This is a worst-case
+sensitivity result. Actual dropout frequencies remain unknown.
+
+Run `python -m scripts.check_oblique_spots --magnitudes` for
+[part counts and pose definitions](workcell-web-400-magnitudes.json).
+The 2.5 µm replay reproduced the 5 µm results. The test covers isolated bushings and discrete poses. It does not
+certify the full continuous tilt range.
+
 ### Tilt about intermediate horizontal axes
 
 The [independent registration study](#independent-registration-at-each-stop)
