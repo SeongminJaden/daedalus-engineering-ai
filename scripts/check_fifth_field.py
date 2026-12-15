@@ -124,13 +124,13 @@ def schedule_bound(fields,counts,fifth_roll,radius):
                 unconfirmed=list(evaluate(high)),corner_counterexamples=evaluate(high,True))
 
 
-def split_fields(fields,angles,radius):
+def split_fields(fields,angles,radius,*,offsets=(-1000,0,1000),moves=None):
     """Fit a shared schedule with up to three field centers per direction."""
     from itertools import combinations
     from scipy.optimize import Bounds,LinearConstraint,milp
 
     names = list(fields[0][1])
-    offsets = (-1000,0,1000)
+    width = len(offsets)
     columns = []
     for (points,hits),angle in zip(fields,angles,strict=True):
         roll = (angle+45)%90
@@ -142,23 +142,52 @@ def split_fields(fields,angles,radius):
     # One faulty angle and one surviving positive angle may be discarded.
     # Every other triple must withstand two additional missing readings.
     triples = list(combinations(range(5),3))
-    matrix = np.vstack([minima*np.repeat([a in group for a in range(5)],3) for group in triples])
-    solution = milp(np.ones(15),integrality=1,bounds=Bounds(0,3),
-                    constraints=LinearConstraint(matrix,3,np.inf),options={"time_limit":10,"mip_rel_gap":0.})
+    matrix = np.vstack([minima*np.repeat([a in group for a in range(5)],width) for group in triples])
+    n = matrix.shape[1]
+    objective = np.ones(n)
+    constraints = [LinearConstraint(matrix,3,np.inf)]
+    bounds = Bounds(0,3)
+    if moves is not None:
+        # Keep all five angles. Group visits at each center so each active
+        # center beyond the first at an angle incurs one repositioning.
+        eye = np.eye(n)
+        directions = np.repeat(np.eye(5),width,axis=1)
+        constraints = [
+            LinearConstraint(np.pad(matrix,((0,0),(0,n))),3,np.inf),
+            LinearConstraint(np.hstack((eye,-3*eye)),-np.inf,0),
+            LinearConstraint(np.hstack((eye,-eye)),0,np.inf),
+            LinearConstraint(np.hstack((directions,np.zeros_like(directions))),1,np.inf),
+            LinearConstraint(np.r_[np.zeros(n),np.ones(n)],0,5+moves)]
+        bounds = Bounds(0,np.r_[3*np.ones(n),np.ones(n)])
+        objective = np.r_[(n+1)*np.ones(n),np.ones(n)]
+    solution = milp(objective,integrality=1,bounds=bounds,constraints=constraints,
+                    options={"time_limit":10,"mip_rel_gap":0.})
     if solution.status==2:
         return dict(radius_deg=radius,status="infeasible")
     if not solution.success:
         raise ValueError(solution.message)
-    counts = np.rint(solution.x).astype(int)
-    totals = (minima*counts).reshape(len(names),5,3).sum(axis=2)
+    counts = np.rint(solution.x[:n]).astype(int)
+    totals = (minima*counts).reshape(len(names),5,width).sum(axis=2)
     if not all(protected_by_votes(row,2) for row in totals):
         raise ValueError("Rounded solution lost coverage")
     return dict(radius_deg=radius,status="optimal",offsets_um=list(offsets),
-                visits=int(counts.sum()),counts=counts.reshape(5,3).tolist(),
+                visits=int(counts.sum()),counts=counts.reshape(5,width).tolist(),
                 directional_totals=dict(zip(names,totals.tolist())))
 
 
-def study(root,step=5,drift=False,schedule=False,split=False):
+def move_study(fields,angles):
+    cases = []
+    for pitch in (1000,250):
+        offsets = tuple(range(-1000,1001,pitch))
+        for cap in range(4):
+            row = split_fields(fields,angles,5,offsets=offsets,moves=cap)
+            if row["status"]=="optimal":
+                row["moves"] = int(np.count_nonzero(row["counts"]))-5
+            cases.append(dict(pitch_um=pitch,move_cap=cap,**row))
+    return cases
+
+
+def study(root,step=5,drift=False,schedule=False,split=False,moves=False):
     data = Path("docs/physical_ai")
     raw = (data/"workcell-web-400-diagonal.json").read_bytes()
     prior = json.loads(raw)
@@ -176,10 +205,13 @@ def study(root,step=5,drift=False,schedule=False,split=False):
     angle = plan["angles_deg"][-1]
     reference = {r["name"]:r["diagonal"][prior["angles_deg"].index(angle)] for r in prior["rows"]}
     relative,outliers = inspect_direction(scenes,prior,angle,reference,step)
-    if schedule or split:
+    if schedule or split or moves:
         fields = [inspect_direction(scenes,prior,a,{k:v[i] for k,v in cardinal.items()},step)
                   for i,a in enumerate(plan["angles_deg"][:-1])]
         fields.append((relative,outliers))
+        if moves:
+            return dict(control_sha256=hashlib.sha256(raw).hexdigest(),step_um=step,side_um=4500,
+                        drift_um=200,angles_deg=plan["angles_deg"],cases=move_study(fields,plan["angles_deg"]))
         if split:
             return dict(control_sha256=hashlib.sha256(raw).hexdigest(),step_um=step,side_um=4500,
                         drift_um=200,angles_deg=plan["angles_deg"],
@@ -220,6 +252,7 @@ if __name__=="__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--step",type=float,choices=(2.5,5),default=5)
     mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--moves",action="store_true",help="Limit center changes within the five inspection directions")
     mode.add_argument("--split",action="store_true",help="Fit alternate field centers for all five directions")
     mode.add_argument("--schedule",action="store_true",help="Apply centering and roll errors at all five directions")
     mode.add_argument("--drift",action="store_true",help="Bound fifth field centering error per world axis")

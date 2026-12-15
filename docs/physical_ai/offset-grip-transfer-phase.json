@@ -1,0 +1,321 @@
+{
+  "phase": "First tick offset is arbitrary in [0, period). The observation delay has supremum one period.",
+  "cases": [
+    {
+      "command_n": 285.0,
+      "grid_step_n_s": 1,
+      "controller_delay_s": 0.003,
+      "deadline_s": 1.354,
+      "requested_reserve_s": 0.0001,
+      "rate_cap_n_s": null,
+      "selected_rate_n_s": 1005,
+      "minimum_passing": {
+        "rate_n_s": 1005,
+        "corners": [
+          {
+            "od_m": 0.017992,
+            "id_m": 0.0116,
+            "ready_s": 1.3535377013287684,
+            "deadline_margin_s": 0.0003622986712316166,
+            "passes": true,
+            "observed_ready_supremum_s": 1.3536377013287684
+          },
+          {
+            "od_m": 0.017992,
+            "id_m": 0.0118,
+            "ready_s": 1.353505216897742,
+            "deadline_margin_s": 0.00039478310225805267,
+            "passes": true,
+            "observed_ready_supremum_s": 1.353605216897742
+          },
+          {
+            "od_m": 0.018032,
+            "id_m": 0.0116,
+            "ready_s": 1.3535614042733157,
+            "deadline_margin_s": 0.00033859572668427305,
+            "passes": true,
+            "observed_ready_supremum_s": 1.3536614042733157
+          },
+          {
+            "od_m": 0.018032,
+            "id_m": 0.0118,
+            "ready_s": 1.3535289198422893,
+            "deadline_margin_s": 0.0003710801577107091,
+            "passes": true,
+            "observed_ready_supremum_s": 1.3536289198422893
+          }
+        ],
+        "passes": true
+      },
+      "lower_neighbor": {
+        "rate_n_s": 1004,
+        "corners": [
+          {
+            "od_m": 0.017992,
+            "id_m": 0.0116,
+            "ready_s": 1.3538230066625367,
+            "deadline_margin_s": 7.699333746325686e-05,
+            "passes": false,
+            "observed_ready_supremum_s": 1.3539230066625367,
+            "failing_phase": {
+              "first_tick_offset_s": 1.1503331268371575e-05,
+              "tick_index": 13539,
+              "observed_ready_s": 1.3539115033312683
+            }
+          },
+          {
+            "od_m": 0.017992,
+            "id_m": 0.0118,
+            "ready_s": 1.3537905222315103,
+            "deadline_margin_s": 0.00010947776848969291,
+            "passes": true,
+            "observed_ready_supremum_s": 1.3538905222315103
+          },
+          {
+            "od_m": 0.018032,
+            "id_m": 0.0116,
+            "ready_s": 1.3538467096070839,
+            "deadline_margin_s": 5.329039291613533e-05,
+            "passes": false,
+            "observed_ready_supremum_s": 1.3539467096070839,
+            "failing_phase": {
+              "first_tick_offset_s": 2.3354803541932334e-05,
+              "tick_index": 13539,
+              "observed_ready_s": 1.3539233548035419
+            }
+          },
+          {
+            "od_m": 0.018032,
+            "id_m": 0.0118,
+            "ready_s": 1.3538142251760574,
+            "deadline_margin_s": 8.577482394257139e-05,
+            "passes": false,
+            "observed_ready_supremum_s": 1.3539142251760574,
+            "failing_phase": {
+              "first_tick_offset_s": 7.112588028714306e-06,
+              "tick_index": 13539,
+              "observed_ready_s": 1.3539071125880286
+            }
+          }
+        ],
+        "passes": false
+      },
+      "tick_period_us": 100,
+      "synchronized_minimum_rate_n_s": 1004
+    },
+    {
+      "command_n": 285.0,
+      "grid_step_n_s": 1,
+      "controller_delay_s": 0.003,
+      "deadline_s": 1.354,
+      "requested_reserve_s": 0.0001,
+      "rate_cap_n_s": null,
+      "selected_rate_n_s": 1006,
+      "minimum_passing": {
+        "rate_n_s": 1006,
+        "corners": [
+          {
+            "od_m": 0.017992,
+            "id_m": 0.0116,
+            "ready_s": 1.3532529632024233,
+            "deadline_margin_s": 0.00024703679757672424,
+            "passes": true,
+            "observed_ready_supremum_s": 1.3537529632024232
+          },
+          {
+            "od_m": 0.017992,
+            "id_m": 0.0118,
+            "ready_s": 1.3532204787713968,
+            "deadline_margin_s": 0.0002795212286031603,
+            "passes": true,
+            "observed_ready_supremum_s": 1.3537204787713968
+          },
+          {
+            "od_m": 0.018032,
+            "id_m": 0.0116,
+            "ready_s": 1.3532766661469704,
+            "deadline_margin_s": 0.00022333385302960275,
+            "passes": true,
+            "observed_ready_supremum_s": 1.3537766661469703
+          },
+          {
+            "od_m": 0.018032,
+            "id_m": 0.0118,
+            "ready_s": 1.3532441817159442,
+            "deadline_margin_s": 0.00025581828405581673,
+            "passes": true,
+            "observed_ready_supremum_s": 1.3537441817159441
+          }
+        ],
+        "passes": true
+      },
+      "lower_neighbor": {
+        "rate_n_s": 1005,
+        "corners": [
+          {
+            "od_m": 0.017992,
+            "id_m": 0.0116,
+            "ready_s": 1.3535377013287684,
+            "deadline_margin_s": -3.770132876838339e-05,
+            "passes": false,
+            "observed_ready_supremum_s": 1.3540377013287683,
+            "failing_phase": {
+              "first_tick_offset_s": 0.0004688506643841917,
+              "tick_index": 2707,
+              "observed_ready_s": 1.353968850664384
+            }
+          },
+          {
+            "od_m": 0.017992,
+            "id_m": 0.0118,
+            "ready_s": 1.353505216897742,
+            "deadline_margin_s": -5.216897741947335e-06,
+            "passes": false,
+            "observed_ready_supremum_s": 1.354005216897742,
+            "failing_phase": {
+              "first_tick_offset_s": 0.00045260844887097366,
+              "tick_index": 2707,
+              "observed_ready_s": 1.3539526084488709
+            }
+          },
+          {
+            "od_m": 0.018032,
+            "id_m": 0.0116,
+            "ready_s": 1.3535614042733157,
+            "deadline_margin_s": -6.140427331572695e-05,
+            "passes": false,
+            "observed_ready_supremum_s": 1.3540614042733157,
+            "failing_phase": {
+              "first_tick_offset_s": 0.00048070213665786347,
+              "tick_index": 2707,
+              "observed_ready_s": 1.3539807021366579
+            }
+          },
+          {
+            "od_m": 0.018032,
+            "id_m": 0.0118,
+            "ready_s": 1.3535289198422893,
+            "deadline_margin_s": -2.8919842289290898e-05,
+            "passes": false,
+            "observed_ready_supremum_s": 1.3540289198422892,
+            "failing_phase": {
+              "first_tick_offset_s": 0.00046445992114464544,
+              "tick_index": 2707,
+              "observed_ready_s": 1.3539644599211447
+            }
+          }
+        ],
+        "passes": false
+      },
+      "tick_period_us": 500,
+      "synchronized_minimum_rate_n_s": 1006
+    },
+    {
+      "command_n": 285.0,
+      "grid_step_n_s": 1,
+      "controller_delay_s": 0.003,
+      "deadline_s": 1.354,
+      "requested_reserve_s": 0.0001,
+      "rate_cap_n_s": null,
+      "selected_rate_n_s": 1008,
+      "minimum_passing": {
+        "rate_n_s": 1008,
+        "corners": [
+          {
+            "od_m": 0.017992,
+            "id_m": 0.0116,
+            "ready_s": 1.3526851818195325,
+            "deadline_margin_s": 0.0003148181804675438,
+            "passes": true,
+            "observed_ready_supremum_s": 1.3536851818195323
+          },
+          {
+            "od_m": 0.017992,
+            "id_m": 0.0118,
+            "ready_s": 1.352652697388506,
+            "deadline_margin_s": 0.00034730261149397987,
+            "passes": true,
+            "observed_ready_supremum_s": 1.353652697388506
+          },
+          {
+            "od_m": 0.018032,
+            "id_m": 0.0116,
+            "ready_s": 1.3527088847640798,
+            "deadline_margin_s": 0.00029111523592020025,
+            "passes": true,
+            "observed_ready_supremum_s": 1.3537088847640797
+          },
+          {
+            "od_m": 0.018032,
+            "id_m": 0.0118,
+            "ready_s": 1.3526764003330534,
+            "deadline_margin_s": 0.0003235996669466363,
+            "passes": true,
+            "observed_ready_supremum_s": 1.3536764003330533
+          }
+        ],
+        "passes": true
+      },
+      "lower_neighbor": {
+        "rate_n_s": 1007,
+        "corners": [
+          {
+            "od_m": 0.017992,
+            "id_m": 0.0116,
+            "ready_s": 1.3529687905937073,
+            "deadline_margin_s": 3.1209406292662226e-05,
+            "passes": false,
+            "observed_ready_supremum_s": 1.3539687905937072,
+            "failing_phase": {
+              "first_tick_offset_s": 0.0009343952968536689,
+              "tick_index": 1353,
+              "observed_ready_s": 1.3539343952968537
+            }
+          },
+          {
+            "od_m": 0.017992,
+            "id_m": 0.0118,
+            "ready_s": 1.352936306162681,
+            "deadline_margin_s": 6.369383731909828e-05,
+            "passes": false,
+            "observed_ready_supremum_s": 1.3539363061626808,
+            "failing_phase": {
+              "first_tick_offset_s": 0.0009181530813404509,
+              "tick_index": 1353,
+              "observed_ready_s": 1.3539181530813404
+            }
+          },
+          {
+            "od_m": 0.018032,
+            "id_m": 0.0116,
+            "ready_s": 1.3529924935382547,
+            "deadline_margin_s": 7.50646174531866e-06,
+            "passes": false,
+            "observed_ready_supremum_s": 1.3539924935382546,
+            "failing_phase": {
+              "first_tick_offset_s": 0.0009462467691273407,
+              "tick_index": 1353,
+              "observed_ready_s": 1.3539462467691274
+            }
+          },
+          {
+            "od_m": 0.018032,
+            "id_m": 0.0118,
+            "ready_s": 1.3529600091072282,
+            "deadline_margin_s": 3.999089277175472e-05,
+            "passes": false,
+            "observed_ready_supremum_s": 1.3539600091072281,
+            "failing_phase": {
+              "first_tick_offset_s": 0.0009300045536141227,
+              "tick_index": 1353,
+              "observed_ready_s": 1.3539300045536142
+            }
+          }
+        ],
+        "passes": false
+      },
+      "tick_period_us": 1000,
+      "synchronized_minimum_rate_n_s": 1007
+    }
+  ]
+}

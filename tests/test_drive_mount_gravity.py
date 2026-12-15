@@ -2828,3 +2828,31 @@ def test_transfer_ticks_replay_all_corners_and_previous_integer_rate():
                 assert (tick-1)*period < Fraction(corner["ready_s"]) <= tick*period
                 assert corner["passes"] == (tick*period <= Fraction("1.3539"))
             assert grid["passes"] == (rate == expected)
+
+
+def test_transfer_arbitrary_phase_bounds_and_actual_failing_ticks():
+    import json
+    import math
+    from fractions import Fraction
+    from pathlib import Path
+    from scripts.check_transfer_holding import study
+
+    data = Path(__file__).resolve().parents[1]/"docs/physical_ai"
+    result = study(data,phase=True)
+    assert result == json.loads((data/"offset-grip-transfer-phase.json").read_text())
+    cutoff = Fraction("1.3539")
+    for case,synced,robust in zip(result["cases"],(1004,1006,1007),(1005,1006,1008),strict=True):
+        assert case["synchronized_minimum_rate_n_s"] == synced and case["selected_rate_n_s"] == robust
+        period = Fraction(case["tick_period_us"],10**6)
+        for key in ("lower_neighbor","minimum_passing"):
+            grid = case[key]
+            assert grid["passes"] == (key == "minimum_passing") and len(grid["corners"]) == 4
+            for corner in grid["corners"]:
+                ready = Fraction(corner["ready_s"])
+                assert corner["passes"] == (ready+period <= cutoff)
+                if not corner["passes"]:
+                    witness = corner["failing_phase"]
+                    phase = Fraction(witness["first_tick_offset_s"])
+                    index = math.ceil((ready-phase)/period)
+                    assert 0 <= phase < period and index == witness["tick_index"]
+                    assert phase+index*period > cutoff

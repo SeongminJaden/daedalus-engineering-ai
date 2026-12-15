@@ -1003,3 +1003,28 @@ def test_split_centers_keep_one_fault_domain_per_direction():
         assert len(case["directional_totals"])==13
         for counts in case["directional_totals"].values():
             assert all(sum(group)>2 for group in combinations(counts,3))
+
+
+def test_reposition_budget_counts_changes_within_each_direction():
+    import json
+    from scripts.check_fifth_field import split_fields
+
+    # The first two directions support both targets. At the third, opposite
+    # sites cannot share one field. The remaining directions see no outliers.
+    names = ("left","right")
+    both = {name:np.ones((441,1),dtype=bool) for name in names}
+    common = (np.zeros((1,2)),both)
+    empty = (np.zeros((1,2)),{k:~v for k,v in both.items()})
+    opposite = (np.array([[0,-3000],[0,3000]]),
+                {k:np.tile(np.eye(2,dtype=bool)[i],(441,1)) for i,k in enumerate(names)})
+    fields = [common,common,opposite,empty,empty]
+    angles = [0,90,180,270,292.5]
+    assert split_fields(fields,angles,5,moves=0)["status"]=="infeasible"
+    assert split_fields(fields,angles,5,moves=1)["visits"]==14
+    report = json.loads(REFERENCE.with_name("workcell-web-400-moves.json").read_text())
+    for pitch in (1000,250):
+        cases = [r for r in report["cases"] if r["pitch_um"]==pitch]
+        assert [r.get("visits") for r in cases]==[None,17,16,16]
+        for row in cases[1:]:
+            assert np.count_nonzero(row["counts"])-5==row["moves"]<=row["move_cap"]
+            assert all(sum(sorted(v)[:3])>2 for v in row["directional_totals"].values())

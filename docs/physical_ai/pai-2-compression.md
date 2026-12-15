@@ -4883,6 +4883,38 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Limiting field moves within an inspection direction
+
+The [first 16-visit schedule](#moving-the-field-between-visits)
+changes field center at three angles. We grouped all exposures at
+each center and charged one move per additional center within a
+direction. The five directions remain mandatory. We excluded the
+initial setup at each angle and travel between angles.
+
+| Allowed moves | Minimum visits | Moves used |
+| ---: | ---: | ---: |
+| 0 | Infeasible | — |
+| 1 | 17 | 1 |
+| 2 | 16 | 2 |
+| 3 | 16 | 2 |
+
+The integer program minimizes visits, then active centers. Both the
+1 mm and 0.25 mm offset grids from −1 to +1 mm gave the same table.
+On the 1 mm grid, the two-move solution changes centers at 90° and
+180°. It takes all three 270° exposures at the middle position. The
+one-move solution also centers the 90° field, taking three exposures
+there instead of two. Both preserve all 13 confirmations at 200 µm
+drift per axis and ±5° roll error under the persistent fault model.
+
+With equal exposure times and identical costs for each 2 mm move,
+the 17-visit plan saves time if one move takes longer than one
+exposure. This comparison assumes the same inter-angle travel time.
+Actual positioning and settling times remain unmeasured.
+
+Run `python -m scripts.check_fifth_field --moves` on the archived job
+400 meshes for the [plans and per-direction totals](workcell-web-400-moves.json).
+The 2.5 µm integration replay reproduced the 5 µm results.
+
 ### Moving the field between visits
 
 A 4.5 mm square field can retain the 13 target confirmations if the

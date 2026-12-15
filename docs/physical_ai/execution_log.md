@@ -13685,3 +13685,24 @@ Compare repositioning costs before selecting this schedule.
 The public guide was checked on 2026-12-15. Sign-in still blocks
 verification of the last confirmed 13 pending reports and 43 credits.
 No upload or new report. Check organizer replies before service retests.
+
+### Pickup with an asynchronous controller clock
+
+At 285 N per jaw with a 3 ms delay and 100 µs timing reserve, an
+arbitrary first tick requires 1005, 1006 and 1008 N/s for periods of
+100, 500 and 1000 µs respectively. At the longest period, the prior
+1007 N/s setting misses the reserved deadline by 46.247 µs when
+the first tick occurs 946.247 µs after approach begins. The model
+assumes periodic sampling of final readiness. Clock jitter and
+physical controller response remain unmeasured.
+
+Run `python -m scripts.check_transfer_holding --phase` for the
+[phase bounds and counterexamples](offset-grip-transfer-phase.json).
+
+WEB job 400 [field repositioning](pai-2-compression.md#limiting-field-moves-within-an-inspection-direction)
+reduced within-angle moves from three to two for 16 visits. Include
+travel between angles in the next comparison. The public guide was
+checked on 2026-12-15. Sign-in still blocks organizer replies and
+balance verification. The last confirmed counts were 13 pending
+reports and 43 credits. No upload or new report was made. Check
+organizer replies before any service retest.
