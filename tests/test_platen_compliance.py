@@ -1676,7 +1676,8 @@ def test_asymmetric_phase_frontier_matches_exhaustive_pairs_and_symmetric_bounds
                 assert errors(np.subtract(p["source"],p["web"]))[mode]<=.0005
 
 
-def test_phase_load_readout_extrema_replay_at_independent_loads():
+@pytest.mark.parametrize("archive",["phase-load","phase-load-13"])
+def test_phase_load_readout_extrema_replay_at_independent_loads(archive):
     import json
     from pathlib import Path
     from scripts.check_middle_readout import errors
@@ -1685,7 +1686,7 @@ def test_phase_load_readout_extrema_replay_at_independent_loads():
         return json.loads((Path(__file__).resolve().parents[1]/"docs/physical_ai"/
                            f"workcell-web-400-{key}.json").read_text())
 
-    record = read("phase-load")
+    record = read(archive)
     plan,hulls = read("phase-readback"),read("roller-hulls")
     center = record["center"]
     base = next(r["base_offsets_deg"] for r in plan["results"] if r["center"]==center)
@@ -1708,5 +1709,27 @@ def test_phase_load_readout_extrema_replay_at_independent_loads():
                 eq = reactions(lanes,load*plan["settings"]["travel_mm"],stiffness_ratios=plan["settings"]["stiffness_ratios"])
                 assert np.array(eq["shares"])*load == pytest.approx(v["forces"],abs=1e-9)
             assert errors(np.subtract(w["web"]["forces"],w["source"]["forces"]))[mode] == pytest.approx(w["error"],abs=1e-12)
-        assert row["results"]["left_middle"]["error"] > record["channel_error"]
-        assert (row["results"]["middle_right"]["error"] > record["channel_error"]) == (bounds[0]==1)
+        if center==13:
+            assert all(w["error"]<=record["channel_error"] for w in row["results"].values())
+        else:
+            assert row["results"]["left_middle"]["error"] > record["channel_error"]
+            assert (row["results"]["middle_right"]["error"] > record["channel_error"]) == (bounds[0]==1)
+
+
+
+def test_locked_roller_group_distinguishes_absolute_and_relative_readings():
+    import json
+    from pathlib import Path
+    from scripts.check_middle_readout import errors
+
+    path = Path(__file__).resolve().parents[1]/"docs/physical_ai/workcell-web-400-phase-locked-13.json"
+    record = json.loads(path.read_text())
+    assert record["center"]==13 and record["phase_count"]==265
+    assert [r["results"]["all_pairs"]["matches"] for r in record["rows"]]==[9,10]
+    for row in record["rows"]:
+        assert row["results"]["absolute"]["matches"]==0
+        for mode,w in row["results"].items():
+            delta = np.subtract(w["web"],w["source"])
+            threshold = abs(delta).max()/2 if mode=="absolute" else errors(delta)[mode]
+            assert threshold==pytest.approx(w["error"],abs=1e-12)
+            assert (threshold<=record["channel_error"])==(w["matches"]>0)

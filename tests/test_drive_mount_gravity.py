@@ -931,3 +931,37 @@ def test_located_washer_seating_uses_actual_bore_and_preserves_free_result():
     for invalid in (-1,None,True,float("inf")):
         with pytest.raises(ValueError,match="radial offset"):
             run(dict(limits,max_washer_offset_from_bore_m=invalid))
+
+
+def test_pocket_washer_fits_support_and_diameter_coupled_sweep():
+    from projects.manipulator.drive_mount_gravity import _fastener_fit
+    holes=[dict(center_yz_m=[.014,z],diameter_m=.003) for z in [-.01,.01]]
+    block=dict(dimensions_m=[.01,.1,.036],center_m=[.005,-.032,0],washers_x=dict(outer_diameter_m=.006,inner_diameter_m=.0036))
+    base=dict(shank_diameter_m=.0028,plate_min_diameter_m=.003,flange_min_diameter_m=.003,
+              plate_position_tolerance_yz_m=[.00005,.00005],flange_position_tolerance_yz_m=[0,0],
+              flange_centers_yz_m=[h["center_yz_m"] for h in holes])
+    design=dict(pocket_diameter_limits_m=[.00606,.00610],washer_outer_diameter_limits_m=[.00598,.00602],max_pocket_offset_from_bore_m=.00004)
+    def run(**patch):
+        spec=dict(plate_max_diameter_m=.0032,min_shank_diameter_m=.0027,pocket=dict(design,**patch))
+        return _fastener_fit(holes,dict(base,washer_seating_envelope=spec),fixture_block=block)["washer_seating_envelope"]["pocket_washer"]
+    result=run()
+    assert result["passes"] and result["minimum_radial_fit_margin_m"]==pytest.approx(.00002)
+    assert result["maximum_pocket_limited_offset_m"]==pytest.approx(.0001)
+    assert result["minimum_inner_support_margin_m"]==pytest.approx(.0001)
+    assert result["minimum_edge_margin_m"]==pytest.approx(.00086)
+    assert result["minimum_pair_margin_m"]==pytest.approx(.01372)
+    assert result["outer_sweep_center_offset_m"]==pytest.approx(.00008)
+    wide=run(pocket_diameter_limits_m=[.009,.01])
+    assert wide["effective_washer_offset_m"]==pytest.approx(.0007)
+    assert not wide["full_inner_support_passes"]
+    tangent=run(pocket_diameter_limits_m=[.00602,.00610])
+    assert tangent["all_diameters_fit"] and tangent["minimum_radial_fit_margin_m"]==0
+    partial=run(pocket_diameter_limits_m=[.0059,.006])
+    assert partial["any_diameters_fit"] and not partial["passes"]
+    assert partial["outer_sweep_washer_diameter_m"]==.006
+    none=run(pocket_diameter_limits_m=[.0051,.0055])
+    assert not none["any_diameters_fit"] and not none["passes"] and "edges" not in none
+    for bad in (dict(max_pocket_offset_from_bore_m=-1),dict(pocket_diameter_limits_m=[.01,.005]),
+                dict(washer_outer_diameter_limits_m=[.0061,.007]),dict(washer_outer_diameter_limits_m=[.0036,.006])):
+        with pytest.raises(ValueError):
+            run(**bad)

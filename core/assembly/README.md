@@ -8546,3 +8546,39 @@ minimum plate bore preserves every shank path admitted by the paired-bore
 calculation. A negative containment margin leaves passage through all three
 openings unresolved. The model takes the locator bound as supplied and does
 not size the locator, credit its strength or include its mass.
+
+#### Derive the washer location bound from a circular pocket
+
+Set the pocket and washer OD limits to their finished diameters. Specify the
+maximum **radial** distance from the pocket axis to the actual plate bore
+axis. The following pocket fits the nominal 6 mm OD, 3.6 mm ID washer above.
+
+```sh
+jq '.washer_seating_envelope.pocket = {
+    pocket_diameter_limits_m:[.00606,.00610], washer_outer_diameter_limits_m:[.00598,.00602],
+    max_pocket_offset_from_bore_m:.00004}' /tmp/daedalus-located-washers.json \
+    > /tmp/daedalus-pocket-washers.json
+d=docs/physical_ai
+.venv/bin/python -m projects.manipulator.drive_mount_gravity \
+  "$d/offset-grip-flex-bom.csv" "$d/offset-grip-flex-masses.json" \
+  "$d/offset-grip-mount-poses.json" --static-loads /tmp/daedalus-located-washer-loads.json \
+  --fastener-fit /tmp/daedalus-pocket-washers.json \
+  | jq '.static_holding.fastener_fit.washer_seating_envelope.pocket_washer'
+```
+
+A 6.06 mm pocket and 6.02 mm washer leave **0.020 mm radial assembly
+clearance**. At the opposite limits the 5.98 mm washer can shift 0.060 mm in
+the 6.10 mm pocket. Adding 0.040 mm of axis offset gives a **0.100 mm**
+center bound and **0.100 mm** of full inner support margin. At 6.02 mm OD,
+the pocket limits that washer's center offset to 0.080 mm. The resulting
+edge margin is **0.860 mm** and the nearest neighbor gap is **13.720 mm**.
+Each margin uses the center travel available to the washer diameter under
+evaluation.
+
+The pocket and directly specified locator are separate design alternatives.
+If only some pocket/washer size combinations fit, the overall pocket result
+fails and the clearance diagnostics apply to the insertable combinations.
+With no fitting combination, seating geometry is unassessed. This projected
+check assumes a circular pocket that constrains the washer at its outer
+diameter and leaves a flat bearing face. Pocket depth, fillets, material
+removal, press fit, and changes to assembly mass require separate modeling.

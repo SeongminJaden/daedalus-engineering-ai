@@ -20,13 +20,14 @@ def minimum_error(source, web):
                 shared=((source[i]+web[j])/2).tolist())
 
 
-def force_grid(data, scales=(1.,), window=None, *, evaluate=None, phase_ids=None, phase_pairs=None, tick_indices=None):
+def force_grid(data, scales=(1.,), window=None, *, evaluate=None, phase_ids=None, phase_pairs=None, tick_indices=None, center=None):
     def read(name):
         return json.loads((data / f"workcell-web-400-{name}.json").read_text())
 
     prior, plan, hulls, hashes = map(read, ("phase-mixed", "phase-readback", "roller-hulls", "stiffness"))
     axes = np.asarray(read("roller-width")["axes_xy_m"])
-    center = prior["center"]
+    if center is None:
+        center = prior["center"]
     group = slice(center-1, center+2)
     phases = prior["neighbor_shifts_deg"] if phase_pairs is None else phase_pairs
     if phase_ids is not None:

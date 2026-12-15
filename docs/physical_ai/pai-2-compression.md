@@ -3132,6 +3132,42 @@ Direct matrix rotations replayed all 64 force vectors from the
 nominal and variable-load comparisons. We sampled three load levels.
 The reported minima do not bound intermediate loads or other geometries.
 
+#### Moving the sensors one roller
+
+Moving from rollers 11–13 to 12–14 changed the sensor choice. At ±0.05%
+of reference force W₀ per channel, even the three differences together
+admitted a common reading in each window with either allocation of phase
+uncertainty. The preceding left-minus-middle result applies only to
+the first group.
+
+We reused the 265 phase pairs, the 0.001° ticks in 22.645–22.653° and
+22.687–22.695°, and the two phase bounds above. Each entry below gives
+the smallest symmetric channel error allowing the reported differences
+to agree. Both allocations gave the same minima on this grid.
+
+| Window | Independent settings at W₀ | Independent settings and loads | Identical settings at W₀ | Identical settings with overlapping differences |
+| --- | ---: | ---: | ---: | ---: |
+| Low | 0.003343% | 0.002306% | 0.043177% | 9 / 2,385 |
+| High | 0.003510% | 0.002364% | 0.042359% | 10 / 2,385 |
+
+For the [matched control](workcell-web-400-phase-locked-13.json), each
+source and decoded pair shared both neighbor phases, center angle and
+nominal force. If Δ is the vector of changes in the three reactions,
+the threshold for all differences is (max Δ − min Δ) / 4. A common
+zero shift cancels. With calibrated absolute channels the threshold
+is max |Δ| / 2. Its minima were 0.050600% and 0.050326%, narrowly above
+the assumed 0.05%. Thus 19 matched comparisons lost discrimination
+when the common offset was discarded. Absolute calibration alone cannot
+resolve unknown settings. In the [independent study](workcell-web-400-phase-load-13.json)
+the low-window nominal limiting pair at 22.648° and 22.645° also admits
+overlap of absolute readings at 0.00419%.
+
+Run `python -m scripts.check_phase_load --center 13` and repeat with
+`--matched`. These are static simulations of archived job 400 profiles.
+Counts describe sampled settings and have no frequency interpretation
+for a production line. Next isolate which profile changes drive the
+19 overlaps by exchanging one roller at a time.
+
 #### Which roller profiles reproduce the high central load?
 
 We evaluated all eight combinations of source and WEB roller profiles

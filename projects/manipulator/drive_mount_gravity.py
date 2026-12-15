@@ -537,7 +537,7 @@ def _head_envelope(block,holes,spec,errors,shank,plate):
 def _washer_seating_envelope(block,holes,spec,errors,shank,plate,head_spec):
     fields = {"plate_max_diameter_m","min_shank_diameter_m"}
     locator_key = "max_washer_offset_from_bore_m"
-    if not block or "washers_x" not in block or not isinstance(spec,dict) or not fields<=spec.keys() or spec.keys()-fields-{locator_key}:
+    if not block or "washers_x" not in block or not isinstance(spec,dict) or not fields<=spec.keys() or spec.keys()-fields-{locator_key,"pocket"}:
         raise ValueError("Washer seating envelope requires fixture_block.washers_x and bore/shank diameter extrema")
     maximum,minimum = _hardware_diameter_extrema(holes,spec,shank,plate)
     if head_spec is not None and any(head_spec[k]!=spec[k] for k in fields):
@@ -551,8 +551,8 @@ def _washer_seating_envelope(block,holes,spec,errors,shank,plate,head_spec):
     total_float = shank_float+washer_float
     shank_margin = (inner-shank)/2
 
-    def seat(offset):
-        faces = _circular_face_envelope(block,holes,outer,offset,errors,"washer")
+    def seat(offset,diameter=outer,edge_offset=None):
+        faces = _circular_face_envelope(block,holes,diameter,offset if edge_offset is None else edge_offset,errors,"washer")
         # The actual opening and its center displacement share the bore error.
         support = (inner-maximum)/2-offset
         faces.update(edge_clearance_passes=all(row["passes"] for row in faces["edges"]),
@@ -564,21 +564,55 @@ def _washer_seating_envelope(block,holes,spec,errors,shank,plate,head_spec):
 
     result = dict(inputs=spec,radial_shank_float_m=float(shank_float),washer_to_shank_float_m=float(washer_float),
                   total_washer_float_m=float(total_float),**seat(total_float))
+    def passage(locator):
+        # A pre-installation check uses the independent locator allowance.
+        full = (inner-maximum)/2-locator
+        minimal = (inner-plate)/2-locator
+        return dict(full_plate_bore_containment_margin_m=float(full),contains_largest_plate_bore=full>=0,
+                    minimum_plate_bore_containment_margin_m=float(minimal),preserves_plate_flange_passage=minimal>=0 and shank<=plate)
+
     if locator_key in spec:
         value = spec[locator_key]
         if type(value) not in (int,float) or not math.isfinite(value) or value<0:
             raise ValueError("Washer location requires a finite nonnegative radial offset from the actual bore")
         locator = Fraction(str(value))
         effective = min(locator,total_float)
-        # Passage is a pre-installation question. Use the independent locator
-        # allowance, never the float derived from an already inserted shank.
-        full_clearance = (inner-maximum)/2-locator
-        passage_clearance = (inner-plate)/2-locator
         result["located_washer"] = dict(max_washer_offset_from_bore_m=value,effective_washer_offset_m=float(effective),
-                    **seat(effective),full_plate_bore_containment_margin_m=float(full_clearance),
-                    contains_largest_plate_bore=full_clearance>=0,
-                    minimum_plate_bore_containment_margin_m=float(passage_clearance),
-                    preserves_plate_flange_passage=passage_clearance>=0 and shank<=plate)
+                                        **seat(effective),**passage(locator))
+    if "pocket" in spec:
+        pocket = spec["pocket"]
+        keys = {"pocket_diameter_limits_m","washer_outer_diameter_limits_m","max_pocket_offset_from_bore_m"}
+        if not isinstance(pocket,dict) or set(pocket)!=keys:
+            raise ValueError("Pocket requires diameter limits for pocket and washer and a radial pocket offset")
+        def limits(key):
+            v = pocket[key]
+            if (not isinstance(v,(list,tuple)) or len(v)!=2 or
+                    any(type(x) not in (float,int) or not math.isfinite(x) or x<=0 for x in v) or v[0]>v[1]):
+                raise ValueError("Pocket and washer diameter limits must be ordered positive finite values")
+            return tuple(Fraction(str(x)) for x in v)
+        pl,ph = limits("pocket_diameter_limits_m")
+        wl,wh = limits("washer_outer_diameter_limits_m")
+        if not wl<=outer<=wh or wl<=inner:
+            raise ValueError("Washer limits must contain the nominal OD and exceed the washer ID")
+        error = pocket["max_pocket_offset_from_bore_m"]
+        if type(error) not in (int,float) or not math.isfinite(error) or error<0:
+            raise ValueError("Radial pocket offset must be finite and nonnegative")
+        error = Fraction(str(error))
+        fit = (pl-wh)/2
+        data = dict(minimum_radial_fit_margin_m=float(fit),all_diameters_fit=fit>=0,
+                    any_diameters_fit=ph>=wl,passes=False)
+        if ph>=wl:
+            # Smallest washer governs center offset. Largest insertable washer
+            # governs its outer sweep, min(W/2+free_float, Pmax/2+offset).
+            locator = error+(ph-wl)/2
+            effective = min(locator,total_float)
+            largest = min(wh,ph)
+            edge_offset = min(total_float,error+(ph-largest)/2)
+            data.update(**seat(effective,largest,edge_offset),**passage(locator),
+                        maximum_pocket_limited_offset_m=float(locator),effective_washer_offset_m=float(effective),
+                        outer_sweep_washer_diameter_m=float(largest),outer_sweep_center_offset_m=float(edge_offset))
+            data["passes"] = data["passes"] and data["all_diameters_fit"]
+        result["pocket_washer"] = data
     return result
 
 

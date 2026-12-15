@@ -11787,3 +11787,42 @@ retained the nominal decisions at three sampled levels. The guide and
 all 13 New reports were checked. No replies or new submissions.
 Balance remained 43 credits. Next test transfer of the sensor choice
 to a different roller group before generalizing.
+
+### Washer pocket diameter tolerances
+
+The previous 8.060 mm recess loses full support under the assumed size
+limits. For the offset gripper, allow ±0.010 mm each on pocket diameter
+and washer OD, and 0.015 mm radial pocket error relative to the actual
+bore. Hold the washer ID at 3.200 mm and limit the bore to 3.100 mm.
+The smallest recess and largest washer govern insertion. The opposite
+limits govern displacement toward the opening.
+
+| Pocket diameter (mm) | Minimum radial clearance (µm) | Minimum inner support (µm) |
+| ---: | ---: | ---: |
+| 8.020 | 0 | 15 |
+| 8.030 | 5 | 10 |
+| 8.035 | 7.5 | 7.5 |
+| 8.040 | 10 | 5 |
+| 8.050 | 15 | 0 |
+| 8.060 | 20 | −5 |
+
+At 8.035 mm the smaller of the two margins reaches its maximum.
+The washer center can move 42.5 µm from the bore. The minimum edge
+margin is 0.6125 mm and the nearest washer gap is 5.725 mm.
+The four 0.30 mm recesses remove 0.14139 g from the plate. STEP
+reimport checked the five solids, nominal mass of 100.27602 g and
+center of mass. Flex retains 101.96689 g of static payload reserve
+before bolt mass. The 7.5 µm margins require dimensional verification.
+Next include washer ID variation. Pocket floor stress and fastener
+preload remain outside this geometric calculation.
+
+Run `python -m scripts.check_washer_location --tolerances --step candidate.step`
+to reproduce the [diameter sweep](offset-grip-pocket-fit.json).
+The [assembly example](../../core/assembly/README.md#derive-the-washer-location-bound-from-a-circular-pocket)
+specifies the limits in metres.
+
+WEB job 400 [adjacent roller control](pai-2-compression.md#moving-the-sensors-one-roller)
+found 19 ambiguous differential readings at equal settings in 4,770
+simulations. The guide and report queue were checked on 15 December.
+All 13 reports remained New without replies. No uploads or reports
+were submitted. Balance remained 43 credits.
