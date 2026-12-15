@@ -13866,3 +13866,23 @@ confirmation survives those changes. The public guide was checked
 on 2026-12-15. Sign-in still blocks verification of the last confirmed
 13 pending reports and 43 credits. No upload or new report. Review
 organizer replies before service retests.
+
+### Loaded shaft fit with center offsets
+
+At 105 N transverse load, independent housing and passage offsets of
+40 and 20 µm changed the lightest qualifying section to 19.062 mm OD
+and 14.200 mm bore, weighing 199.413 g. Remaining radial allowances
+were 99.303 and 10.555 µm respectively. The previous 19.282 mm OD
+candidate missed the housing requirement by 10.685 µm. At 29 µm
+housing offset it qualified again. These examples assume stationary
+counterparts and exclude rotational runout and bearing fit classes.
+
+Run `python -m scripts.check_transfer_holding --offset-fit` for
+[loaded margins and governing corners](offset-grip-transfer-offset-fit.json).
+
+The offline WEB job 400 [part replay](pai-2-compression.md#part-confirmation-under-oblique-rays)
+lost one additional confirmation at X −2°. Check registration
+sensitivity of bushing-1-8 next. The public guide was checked on
+2026-12-15. Sign-in still prevents verification of the last confirmed
+13 pending reports and 43 credits. No upload or new report.
+Review replies before any service retest.

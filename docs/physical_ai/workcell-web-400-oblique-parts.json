@@ -1,0 +1,641 @@
+{
+  "route_sha256": "3fe76d43d26c8f741ecc1c1a4ef97127453b9a8a16421be97b965ae60250a8c0",
+  "sha256": {
+    "workcell.glb": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+    "decoded.glb": "37e6db59740c0376ad0824230ffd6ae00113530ef4f37d8edb8c2a03b02629cb"
+  },
+  "step_um": 5,
+  "standoff_um": 931,
+  "angles_deg": [
+    0,
+    90,
+    180,
+    270,
+    292.5
+  ],
+  "target_ids": [
+    "bushing-0-2",
+    "bushing-1-0",
+    "bushing-1-4",
+    "bushing-1-5",
+    "bushing-1-6",
+    "bushing-2-1",
+    "bushing-2-5",
+    "bushing-2-6",
+    "bushing-3-3",
+    "bushing-3-4",
+    "bushing-3-6",
+    "bushing-3-7",
+    "bushing-3-8"
+  ],
+  "results": {
+    "workcell.glb": {
+      "level": [
+        {
+          "visits": 16,
+          "confirmed": [],
+          "missing_targets": [
+            "bushing-0-2",
+            "bushing-1-0",
+            "bushing-1-4",
+            "bushing-1-5",
+            "bushing-1-6",
+            "bushing-2-1",
+            "bushing-2-5",
+            "bushing-2-6",
+            "bushing-3-3",
+            "bushing-3-4",
+            "bushing-3-6",
+            "bushing-3-7",
+            "bushing-3-8"
+          ],
+          "changes": {}
+        },
+        {
+          "visits": 17,
+          "confirmed": [],
+          "missing_targets": [
+            "bushing-0-2",
+            "bushing-1-0",
+            "bushing-1-4",
+            "bushing-1-5",
+            "bushing-1-6",
+            "bushing-2-1",
+            "bushing-2-5",
+            "bushing-2-6",
+            "bushing-3-3",
+            "bushing-3-4",
+            "bushing-3-6",
+            "bushing-3-7",
+            "bushing-3-8"
+          ],
+          "changes": {}
+        }
+      ],
+      "x_minus": [
+        {
+          "visits": 16,
+          "confirmed": [],
+          "missing_targets": [
+            "bushing-0-2",
+            "bushing-1-0",
+            "bushing-1-4",
+            "bushing-1-5",
+            "bushing-1-6",
+            "bushing-2-1",
+            "bushing-2-5",
+            "bushing-2-6",
+            "bushing-3-3",
+            "bushing-3-4",
+            "bushing-3-6",
+            "bushing-3-7",
+            "bushing-3-8"
+          ],
+          "changes": {}
+        },
+        {
+          "visits": 17,
+          "confirmed": [],
+          "missing_targets": [
+            "bushing-0-2",
+            "bushing-1-0",
+            "bushing-1-4",
+            "bushing-1-5",
+            "bushing-1-6",
+            "bushing-2-1",
+            "bushing-2-5",
+            "bushing-2-6",
+            "bushing-3-3",
+            "bushing-3-4",
+            "bushing-3-6",
+            "bushing-3-7",
+            "bushing-3-8"
+          ],
+          "changes": {}
+        }
+      ],
+      "x_plus": [
+        {
+          "visits": 16,
+          "confirmed": [],
+          "missing_targets": [
+            "bushing-0-2",
+            "bushing-1-0",
+            "bushing-1-4",
+            "bushing-1-5",
+            "bushing-1-6",
+            "bushing-2-1",
+            "bushing-2-5",
+            "bushing-2-6",
+            "bushing-3-3",
+            "bushing-3-4",
+            "bushing-3-6",
+            "bushing-3-7",
+            "bushing-3-8"
+          ],
+          "changes": {}
+        },
+        {
+          "visits": 17,
+          "confirmed": [],
+          "missing_targets": [
+            "bushing-0-2",
+            "bushing-1-0",
+            "bushing-1-4",
+            "bushing-1-5",
+            "bushing-1-6",
+            "bushing-2-1",
+            "bushing-2-5",
+            "bushing-2-6",
+            "bushing-3-3",
+            "bushing-3-4",
+            "bushing-3-6",
+            "bushing-3-7",
+            "bushing-3-8"
+          ],
+          "changes": {}
+        }
+      ],
+      "z_minus": [
+        {
+          "visits": 16,
+          "confirmed": [],
+          "missing_targets": [
+            "bushing-0-2",
+            "bushing-1-0",
+            "bushing-1-4",
+            "bushing-1-5",
+            "bushing-1-6",
+            "bushing-2-1",
+            "bushing-2-5",
+            "bushing-2-6",
+            "bushing-3-3",
+            "bushing-3-4",
+            "bushing-3-6",
+            "bushing-3-7",
+            "bushing-3-8"
+          ],
+          "changes": {}
+        },
+        {
+          "visits": 17,
+          "confirmed": [],
+          "missing_targets": [
+            "bushing-0-2",
+            "bushing-1-0",
+            "bushing-1-4",
+            "bushing-1-5",
+            "bushing-1-6",
+            "bushing-2-1",
+            "bushing-2-5",
+            "bushing-2-6",
+            "bushing-3-3",
+            "bushing-3-4",
+            "bushing-3-6",
+            "bushing-3-7",
+            "bushing-3-8"
+          ],
+          "changes": {}
+        }
+      ],
+      "z_plus": [
+        {
+          "visits": 16,
+          "confirmed": [],
+          "missing_targets": [
+            "bushing-0-2",
+            "bushing-1-0",
+            "bushing-1-4",
+            "bushing-1-5",
+            "bushing-1-6",
+            "bushing-2-1",
+            "bushing-2-5",
+            "bushing-2-6",
+            "bushing-3-3",
+            "bushing-3-4",
+            "bushing-3-6",
+            "bushing-3-7",
+            "bushing-3-8"
+          ],
+          "changes": {}
+        },
+        {
+          "visits": 17,
+          "confirmed": [],
+          "missing_targets": [
+            "bushing-0-2",
+            "bushing-1-0",
+            "bushing-1-4",
+            "bushing-1-5",
+            "bushing-1-6",
+            "bushing-2-1",
+            "bushing-2-5",
+            "bushing-2-6",
+            "bushing-3-3",
+            "bushing-3-4",
+            "bushing-3-6",
+            "bushing-3-7",
+            "bushing-3-8"
+          ],
+          "changes": {}
+        }
+      ],
+      "independent": [
+        {
+          "visits": 16,
+          "confirmed": [],
+          "missing_targets": [
+            "bushing-0-2",
+            "bushing-1-0",
+            "bushing-1-4",
+            "bushing-1-5",
+            "bushing-1-6",
+            "bushing-2-1",
+            "bushing-2-5",
+            "bushing-2-6",
+            "bushing-3-3",
+            "bushing-3-4",
+            "bushing-3-6",
+            "bushing-3-7",
+            "bushing-3-8"
+          ],
+          "changes": {}
+        },
+        {
+          "visits": 17,
+          "confirmed": [],
+          "missing_targets": [
+            "bushing-0-2",
+            "bushing-1-0",
+            "bushing-1-4",
+            "bushing-1-5",
+            "bushing-1-6",
+            "bushing-2-1",
+            "bushing-2-5",
+            "bushing-2-6",
+            "bushing-3-3",
+            "bushing-3-4",
+            "bushing-3-6",
+            "bushing-3-7",
+            "bushing-3-8"
+          ],
+          "changes": {}
+        }
+      ]
+    },
+    "decoded.glb": {
+      "level": [
+        {
+          "visits": 16,
+          "confirmed": [
+            "bushing-0-2",
+            "bushing-1-0",
+            "bushing-1-4",
+            "bushing-1-5",
+            "bushing-1-6",
+            "bushing-1-8",
+            "bushing-2-1",
+            "bushing-2-5",
+            "bushing-2-6",
+            "bushing-3-1",
+            "bushing-3-3",
+            "bushing-3-4",
+            "bushing-3-6",
+            "bushing-3-7",
+            "bushing-3-8"
+          ],
+          "missing_targets": [],
+          "changes": {}
+        },
+        {
+          "visits": 17,
+          "confirmed": [
+            "bushing-0-2",
+            "bushing-1-0",
+            "bushing-1-4",
+            "bushing-1-5",
+            "bushing-1-6",
+            "bushing-1-8",
+            "bushing-2-1",
+            "bushing-2-5",
+            "bushing-2-6",
+            "bushing-3-1",
+            "bushing-3-2",
+            "bushing-3-3",
+            "bushing-3-4",
+            "bushing-3-5",
+            "bushing-3-6",
+            "bushing-3-7",
+            "bushing-3-8"
+          ],
+          "missing_targets": [],
+          "changes": {}
+        }
+      ],
+      "x_minus": [
+        {
+          "visits": 16,
+          "confirmed": [
+            "bushing-0-2",
+            "bushing-1-0",
+            "bushing-1-4",
+            "bushing-1-5",
+            "bushing-1-6",
+            "bushing-2-1",
+            "bushing-2-5",
+            "bushing-2-6",
+            "bushing-3-1",
+            "bushing-3-3",
+            "bushing-3-4",
+            "bushing-3-6",
+            "bushing-3-7",
+            "bushing-3-8"
+          ],
+          "missing_targets": [],
+          "changes": {
+            "bushing-1-8": {
+              "level": [
+                3,
+                0,
+                0,
+                3,
+                3
+              ],
+              "tilted": [
+                0,
+                0,
+                0,
+                3,
+                3
+              ]
+            }
+          }
+        },
+        {
+          "visits": 17,
+          "confirmed": [
+            "bushing-0-2",
+            "bushing-1-0",
+            "bushing-1-4",
+            "bushing-1-5",
+            "bushing-1-6",
+            "bushing-2-1",
+            "bushing-2-5",
+            "bushing-2-6",
+            "bushing-3-1",
+            "bushing-3-2",
+            "bushing-3-3",
+            "bushing-3-4",
+            "bushing-3-5",
+            "bushing-3-6",
+            "bushing-3-7",
+            "bushing-3-8"
+          ],
+          "missing_targets": [],
+          "changes": {
+            "bushing-1-8": {
+              "level": [
+                3,
+                0,
+                0,
+                3,
+                3
+              ],
+              "tilted": [
+                0,
+                0,
+                0,
+                3,
+                3
+              ]
+            }
+          }
+        }
+      ],
+      "x_plus": [
+        {
+          "visits": 16,
+          "confirmed": [
+            "bushing-0-2",
+            "bushing-1-0",
+            "bushing-1-4",
+            "bushing-1-5",
+            "bushing-1-6",
+            "bushing-1-8",
+            "bushing-2-1",
+            "bushing-2-5",
+            "bushing-2-6",
+            "bushing-3-1",
+            "bushing-3-3",
+            "bushing-3-4",
+            "bushing-3-6",
+            "bushing-3-7",
+            "bushing-3-8"
+          ],
+          "missing_targets": [],
+          "changes": {}
+        },
+        {
+          "visits": 17,
+          "confirmed": [
+            "bushing-0-2",
+            "bushing-1-0",
+            "bushing-1-4",
+            "bushing-1-5",
+            "bushing-1-6",
+            "bushing-1-8",
+            "bushing-2-1",
+            "bushing-2-5",
+            "bushing-2-6",
+            "bushing-3-1",
+            "bushing-3-2",
+            "bushing-3-3",
+            "bushing-3-4",
+            "bushing-3-5",
+            "bushing-3-6",
+            "bushing-3-7",
+            "bushing-3-8"
+          ],
+          "missing_targets": [],
+          "changes": {}
+        }
+      ],
+      "z_minus": [
+        {
+          "visits": 16,
+          "confirmed": [
+            "bushing-0-2",
+            "bushing-1-0",
+            "bushing-1-4",
+            "bushing-1-5",
+            "bushing-1-6",
+            "bushing-1-8",
+            "bushing-2-1",
+            "bushing-2-5",
+            "bushing-2-6",
+            "bushing-3-1",
+            "bushing-3-3",
+            "bushing-3-4",
+            "bushing-3-6",
+            "bushing-3-7",
+            "bushing-3-8"
+          ],
+          "missing_targets": [],
+          "changes": {}
+        },
+        {
+          "visits": 17,
+          "confirmed": [
+            "bushing-0-2",
+            "bushing-1-0",
+            "bushing-1-4",
+            "bushing-1-5",
+            "bushing-1-6",
+            "bushing-1-8",
+            "bushing-2-1",
+            "bushing-2-5",
+            "bushing-2-6",
+            "bushing-3-1",
+            "bushing-3-2",
+            "bushing-3-3",
+            "bushing-3-4",
+            "bushing-3-5",
+            "bushing-3-6",
+            "bushing-3-7",
+            "bushing-3-8"
+          ],
+          "missing_targets": [],
+          "changes": {}
+        }
+      ],
+      "z_plus": [
+        {
+          "visits": 16,
+          "confirmed": [
+            "bushing-0-2",
+            "bushing-1-0",
+            "bushing-1-4",
+            "bushing-1-5",
+            "bushing-1-6",
+            "bushing-1-8",
+            "bushing-2-1",
+            "bushing-2-5",
+            "bushing-2-6",
+            "bushing-3-1",
+            "bushing-3-3",
+            "bushing-3-4",
+            "bushing-3-6",
+            "bushing-3-7",
+            "bushing-3-8"
+          ],
+          "missing_targets": [],
+          "changes": {}
+        },
+        {
+          "visits": 17,
+          "confirmed": [
+            "bushing-0-2",
+            "bushing-1-0",
+            "bushing-1-4",
+            "bushing-1-5",
+            "bushing-1-6",
+            "bushing-1-8",
+            "bushing-2-1",
+            "bushing-2-5",
+            "bushing-2-6",
+            "bushing-3-1",
+            "bushing-3-2",
+            "bushing-3-3",
+            "bushing-3-4",
+            "bushing-3-5",
+            "bushing-3-6",
+            "bushing-3-7",
+            "bushing-3-8"
+          ],
+          "missing_targets": [],
+          "changes": {}
+        }
+      ],
+      "independent": [
+        {
+          "visits": 16,
+          "confirmed": [
+            "bushing-0-2",
+            "bushing-1-0",
+            "bushing-1-4",
+            "bushing-1-5",
+            "bushing-1-6",
+            "bushing-2-1",
+            "bushing-2-5",
+            "bushing-2-6",
+            "bushing-3-1",
+            "bushing-3-3",
+            "bushing-3-4",
+            "bushing-3-6",
+            "bushing-3-7",
+            "bushing-3-8"
+          ],
+          "missing_targets": [],
+          "changes": {
+            "bushing-1-8": {
+              "level": [
+                3,
+                0,
+                0,
+                3,
+                3
+              ],
+              "tilted": [
+                0,
+                0,
+                0,
+                3,
+                3
+              ]
+            }
+          }
+        },
+        {
+          "visits": 17,
+          "confirmed": [
+            "bushing-0-2",
+            "bushing-1-0",
+            "bushing-1-4",
+            "bushing-1-5",
+            "bushing-1-6",
+            "bushing-2-1",
+            "bushing-2-5",
+            "bushing-2-6",
+            "bushing-3-1",
+            "bushing-3-2",
+            "bushing-3-3",
+            "bushing-3-4",
+            "bushing-3-5",
+            "bushing-3-6",
+            "bushing-3-7",
+            "bushing-3-8"
+          ],
+          "missing_targets": [],
+          "changes": {
+            "bushing-1-8": {
+              "level": [
+                3,
+                0,
+                0,
+                3,
+                3
+              ],
+              "tilted": [
+                0,
+                0,
+                0,
+                3,
+                3
+              ]
+            }
+          }
+        }
+      ]
+    }
+  }
+}

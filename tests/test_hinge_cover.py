@@ -1211,3 +1211,24 @@ def test_oblique_rays_against_level_plane_and_export_gates():
         assert row["sites"]==1332
         for p in row["changes"]:
             assert (abs(p["level_um"])>225)!=(abs(p["tilted_um"])>225)
+
+
+def test_oblique_part_confirmation_groups_repeats_by_angle():
+    import json
+    from scripts.check_oblique_spots import confirm
+
+    prior = json.loads(REFERENCE.with_name("workcell-web-400-roll-travel.json").read_text())
+    routes = prior["cases"][0]["routes"]
+    counts = {("part",s["angle_deg"],s["offset_um"]):int(s["angle_deg"] in (0,270,292.5))
+              for r in routes for s in r["stops"]}
+    assert all(r["confirmed"]==["part"] for r in confirm(routes,counts,{"part"}))
+    counts["part",0,-750] = 0
+    assert all(not r["confirmed"] for r in confirm(routes,counts,{"part"}))
+    report = json.loads(REFERENCE.with_name("workcell-web-400-oblique-parts.json").read_text())
+    for cases in report["results"]["workcell.glb"].values():
+        assert all(not r["confirmed"] for r in cases)
+    export = report["results"]["decoded.glb"]
+    for pose,rows in export.items():
+        for r in rows:
+            assert set(report["target_ids"])<=set(r["confirmed"])
+            assert set(r["changes"])==({"bushing-1-8"} if pose in ("x_minus","independent") else set())

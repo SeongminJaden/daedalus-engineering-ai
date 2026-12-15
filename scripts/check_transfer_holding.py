@@ -605,6 +605,50 @@ def envelope_fit_study(data, housing_id_um=19600, insert_od_um=13800,
     return dict(envelope=spec,qualified_stock=rows,selected=min(passing,key=lambda r:r["nominal_mass_kg"]) if passing else None)
 
 
+def offset_fit_study(data, housing_offset_um=40, passage_offset_um=20, **envelope):
+    """Apply stationary-interface offset budgets and same-stock full-span shaft motion."""
+    from fractions import Fraction
+    from projects.manipulator.drive_mount_gravity import _shaft_mass_properties
+
+    offsets = dict(housing=housing_offset_um,passage=passage_offset_um)
+    if any(type(x) is not int or x<0 for x in offsets.values()):
+        raise ValueError("Center offsets must be nonnegative whole µm")
+    reference = envelope_fit_study(data,**envelope)
+    spec = reference["envelope"]
+    stock = redesign_study(data)["baseline_inputs"]
+    bending = dict(stock["static_bending"],center_load_n=105)
+    rows = []
+    for candidate in reference["qualified_stock"]:
+        od,bore = candidate["minimum_structural_od_um"],candidate["bore_um"]
+        model = dict(stock,outer_diameter_m=od/1e6,inner_diameter_m=bore/1e6,static_bending=bending,
+                     outer_diameter_limits_m=[(od+d)/1e6 for d in (-20,20)],
+                     inner_diameter_limits_m=[(bore+d)/1e6 for d in (-100,100)])
+        corners = _shaft_mass_properties(model)["diameter_tolerance"]["corners"]
+        witnesses = {}
+        for name,corner in corners.items():
+            section = corner["inputs"]
+            actual_od = round(section["outer_diameter_m"]*1e6)
+            actual_bore = round(section["inner_diameter_m"]*1e6)
+            peak = corner["static_bending"]["support_stiffness_tolerance"]["peak_span_displacement"]
+            displacement = Fraction(peak["absolute_upper_bound_m"])*1_000_000
+            original = dict(housing=Fraction(spec["housing_id_um"]-actual_od,2)-spec["housing_radial_clearance_um"],
+                            passage=Fraction(actual_bore-spec["insert_od_um"],2)-spec["passage_radial_clearance_um"])
+            for interface,raw in original.items():
+                margin = raw-offsets[interface]-displacement
+                if interface not in witnesses or margin<witnesses[interface][0]:
+                    witnesses[interface] = (margin,dict(corner=name,actual_od_um=actual_od,actual_bore_um=actual_bore,
+                        displacement_bound_um=float(displacement),permitted_center_offset_um=float(raw-displacement),
+                        remaining_radial_margin_um=float(margin),passes=margin>=0))
+        controlling = min(v[0] for v in witnesses.values())
+        rows.append(dict(bore_um=bore,nominal_od_um=od,nominal_mass_kg=candidate["nominal_mass_kg"],
+                         interfaces={k:v[1] for k,v in witnesses.items()},
+                         limiting_interfaces=[k for k,v in witnesses.items() if v[0]==controlling],fits=controlling>=0))
+    passing = [r for r in rows if r["fits"]]
+    return dict(envelope=spec,center_offsets_um=offsets,transverse_load_n=105,
+                concentric_selected_bore_um=reference["selected"]["bore_um"] if reference["selected"] else None,
+                candidates=rows,selected=min(passing,key=lambda r:r["nominal_mass_kg"]) if passing else None)
+
+
 def bore_limits(data,outer_um=0):
     rows = []
     for case in study(data,shaft=True,bores=(11.5,11.6,11.7,11.8,11.9),tolerance_um=100,outer_um=outer_um):
@@ -623,16 +667,23 @@ def bore_limits(data,outer_um=0):
     return rows
 
 
-def study(data, *, envelope_fit=False, housing_id_um=None, insert_od_um=None, housing_radial_clearance_um=None, passage_radial_clearance_um=None, lightweight=False, overload=False, transverse=False, command_structure=False, command_window=False, period_budget=False, jitter=False, phase=False, ticks=False, rate_grid=False, rate_cap_n_s=None, delay_budget=False, redesign_timing=False, redesign=False, reserve=False, shortfall=False, supports=False, diameters=False, outer_um=0, tolerance=False, tolerance_um=0, bores=(0,8,11,12,14), bending=False, torsion=False, placement=False, capacity=False, acceleration=False, timed=False, speed=False, rotor=False, envelopes=False, rms=False, cycle=False, release=False, pickup=False, grasp=False, contacts=False, pads=False, pressure=False, preload_range=False, tracking=False, grid=False, jaw_limit=False, screw=False, approach=False, ready=False, select=False, uncertainty=False, dynamics=False, components=False, shaft=False):
+def study(data, *, offset_fit=False, housing_offset_um=None, passage_offset_um=None, envelope_fit=False, housing_id_um=None, insert_od_um=None, housing_radial_clearance_um=None, passage_radial_clearance_um=None, lightweight=False, overload=False, transverse=False, command_structure=False, command_window=False, period_budget=False, jitter=False, phase=False, ticks=False, rate_grid=False, rate_cap_n_s=None, delay_budget=False, redesign_timing=False, redesign=False, reserve=False, shortfall=False, supports=False, diameters=False, outer_um=0, tolerance=False, tolerance_um=0, bores=(0,8,11,12,14), bending=False, torsion=False, placement=False, capacity=False, acceleration=False, timed=False, speed=False, rotor=False, envelopes=False, rms=False, cycle=False, release=False, pickup=False, grasp=False, contacts=False, pads=False, pressure=False, preload_range=False, tracking=False, grid=False, jaw_limit=False, screw=False, approach=False, ready=False, select=False, uncertainty=False, dynamics=False, components=False, shaft=False):
     envelope = dict(housing_id_um=housing_id_um,insert_od_um=insert_od_um,
                     housing_radial_clearance_um=housing_radial_clearance_um,passage_radial_clearance_um=passage_radial_clearance_um)
     envelope = {name:value for name,value in envelope.items() if value is not None}
+    offsets = {k:v for k,v in dict(housing_offset_um=housing_offset_um,passage_offset_um=passage_offset_um).items() if v is not None}
+    if offset_fit:
+        if rate_cap_n_s is not None:
+            raise ValueError("--offset-fit uses the documented 1070 N/s ramp")
+        return offset_fit_study(data,**offsets,**envelope)
+    if offsets:
+        raise ValueError("Center offsets require --offset-fit")
     if envelope_fit:
         if rate_cap_n_s is not None:
             raise ValueError("--envelope-fit uses the documented 1070 N/s ramp")
         return envelope_fit_study(data,**envelope)
     if envelope:
-        raise ValueError("Installation dimensions require --envelope-fit")
+        raise ValueError("Installation dimensions require --envelope-fit or --offset-fit")
     if lightweight:
         if rate_cap_n_s is not None:
             raise ValueError("--lightweight uses the documented 1070 N/s ramp")
@@ -1001,6 +1052,9 @@ if __name__=="__main__":
     import argparse
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--offset-fit",action="store_true",help="Screen shaft deflection and radial installation offsets")
+    parser.add_argument("--housing-offset-um",type=int,help="Maximum radial housing center offset (default 40 µm)")
+    parser.add_argument("--passage-offset-um",type=int,help="Maximum radial insert center offset (default 20 µm)")
     mode.add_argument("--envelope-fit",action="store_true",help="Choose lightest stock within a concentric housing and insert envelope")
     parser.add_argument("--housing-id-um",type=int,help="Minimum housing ID in µm (study default 19600)")
     parser.add_argument("--insert-od-um",type=int,help="Maximum insert OD in µm (study default 13800)")

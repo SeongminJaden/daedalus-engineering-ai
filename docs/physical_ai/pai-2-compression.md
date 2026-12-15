@@ -4883,6 +4883,36 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Part confirmation under oblique rays
+
+We grouped the [spot decisions](#rays-attached-to-the-tilted-head)
+by inspection direction and credited each stop with its scheduled
+number of exposures. Repeats and offsets at one angle share a
+potential persistent fault. Every remaining three-direction subset
+must retain more than two outliers. Both schedules use the same
+nominal registration as the spot study.
+
+| Head orientation | Confirmed export discrepancies, 16 visits | Confirmed export discrepancies, 17 visits |
+| --- | ---: | ---: |
+| Level | 15 | 17 |
+| X −2° | 14 | 16 |
+| X +2°, Z −2° or Z +2° | 15 | 17 |
+| Independent choice among the five poses at each stop | 14 | 16 |
+
+The original 13 targets remained confirmed in every case. None of
+the 36 source parts triggered confirmation. The only lost export
+confirmation was bushing-1-8, outside the original target set.
+At 0° and −750 µm offset, site 6 moved from −227.732 to −214.909 µm.
+It crossed the 225 µm absolute threshold for a reliable outlier.
+The same site contributes three times. Counts at 0°, 90°, 180°,
+270° and 292.5° changed from (3, 0, 0, 3, 3) to (0, 0, 0, 3, 3).
+A single faulty direction can then leave just one positive direction.
+
+Run `python -m scripts.check_oblique_spots --parts` for the
+[part IDs and changed directional counts](workcell-web-400-oblique-parts.json).
+Adding `--step 2.5` reproduced all part decisions. These discrete
+poses do not bound intermediate tilts or registration errors.
+
 ### Rays attached to the tilted head
 
 We rotated the ray origins and directions together about the underside

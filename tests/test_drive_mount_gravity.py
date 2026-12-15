@@ -3043,3 +3043,27 @@ def test_transfer_installation_envelope_radial_margins_and_exact_boundary(monkey
     assert script.envelope_fit_study(data,19502,14401)["selected"] is None
     with pytest.raises(ValueError):
         script.envelope_fit_study(data,housing_radial_clearance_um=-1)
+
+
+def test_transfer_offset_fit_witnesses_and_center_offset_boundaries(monkeypatch):
+    import json
+    from pathlib import Path
+    from scripts import check_transfer_holding as script
+
+    data = Path(__file__).resolve().parents[1]/"docs/physical_ai"
+    reference = script.envelope_fit_study(data)
+    monkeypatch.setattr(script,"envelope_fit_study",lambda data,**kwargs:reference)
+    result = script.offset_fit_study(data)
+    assert result == json.loads((data/"offset-grip-transfer-offset-fit.json").read_text())
+    for candidate in result["candidates"]:
+        for side,w in candidate["interfaces"].items():
+            gap = (19600-w["actual_od_um"])/2 if side=="housing" else (w["actual_bore_um"]-13800)/2
+            assert w["remaining_radial_margin_um"] == pytest.approx(gap-100-result["center_offsets_um"][side]-w["displacement_bound_um"])
+    pick = result["selected"]
+    assert pick["bore_um"] == 14200 and pick["limiting_interfaces"] == ["passage"]
+    assert pick["interfaces"]["passage"]["permitted_center_offset_um"] == pytest.approx(30.5552978)
+    assert script.offset_fit_study(data,29,20)["selected"]["bore_um"] == 14700
+    assert script.offset_fit_study(data,30,30)["selected"]["bore_um"] == 14200
+    assert script.offset_fit_study(data,30,31)["selected"] is None
+    with pytest.raises(ValueError):
+        script.offset_fit_study(data,-1,0)
