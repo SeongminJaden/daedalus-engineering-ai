@@ -1,0 +1,422 @@
+[
+  {
+    "center_m": [
+      -0.1045,
+      0.03555,
+      -0.00059
+    ],
+    "inputs": {
+      "jaw_normal_tool": [
+        0,
+        1,
+        0
+      ],
+      "friction_coefficient": 0.4,
+      "preload_per_jaw_n": 289.0,
+      "contact_spacing_m": 0.08,
+      "contact_midpoint_tool_m": [
+        -0.09949999999999999,
+        0.03555,
+        -0.00059
+      ],
+      "soft_finger_pad_radius_m": 0.016,
+      "max_mean_pad_pressure_pa": 500000.0,
+      "preload_tolerance_n": 10.0,
+      "preload_step_n": 1
+    },
+    "status": "feasible",
+    "feasible": true,
+    "minimum_preload_per_jaw_n": 277.02023399323826,
+    "maximum_preload_per_jaw_n": 300.95286935660437,
+    "lower_witness": {
+      "time_s": 10.0,
+      "time_fraction": 1.0,
+      "payload_acceleration_world_m_s2": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "payload_kg": 20.61,
+      "segment_index": 2,
+      "start": "primary",
+      "end": "tilted",
+      "fraction": 1.0,
+      "joint_angles_rad": [
+        0.4,
+        -0.4,
+        0.8,
+        0.7,
+        -0.6,
+        0.2
+      ],
+      "bound_n": 277.02023399323826,
+      "criteria": [
+        "coupled_torsion"
+      ]
+    },
+    "upper_witness": {
+      "time_s": 4.3,
+      "time_fraction": 0.15,
+      "payload_acceleration_world_m_s2": [
+        0.0748076159260485,
+        0.011352356876845038,
+        0.031149734342894163
+      ],
+      "payload_kg": 20.61,
+      "segment_index": 1,
+      "start": "folded",
+      "end": "primary",
+      "fraction": 0.15,
+      "joint_angles_rad": [
+        0.0,
+        0.694677625,
+        -1.38935525,
+        0.005322375,
+        0.694677625,
+        0.0079835625
+      ],
+      "bound_n": 300.95286935660437,
+      "criteria": [
+        "pressure_plus"
+      ]
+    },
+    "specified_preload_passes": true,
+    "command_tracking": {
+      "tolerance_n": 10.0,
+      "minimum_command_per_jaw_n": 287.02023399323826,
+      "maximum_command_per_jaw_n": 290.95286935660437,
+      "midpoint_command_n": 288.9865516749213,
+      "maximum_symmetric_error_n": 11.966317681683051,
+      "specified_command_error_capacity_n": 11.952869356604367,
+      "specified_command_passes": true,
+      "status": "feasible",
+      "command_grid": {
+        "step_n": 1,
+        "status": "feasible",
+        "minimum_index": 288,
+        "maximum_index": 290,
+        "recommended_index": 289,
+        "recommended_command_n": 289.0,
+        "recommended_command_decimal_n": "289",
+        "residual_margin_n": 1.95286935660437,
+        "specified_command_on_grid": true,
+        "specified_command_passes": true
+      }
+    }
+  },
+  {
+    "center_m": [
+      -0.1045,
+      0.03555,
+      -0.00059
+    ],
+    "inputs": {
+      "jaw_normal_tool": [
+        0,
+        1,
+        0
+      ],
+      "friction_coefficient": 0.4,
+      "preload_per_jaw_n": 289.0,
+      "contact_spacing_m": 0.08,
+      "contact_midpoint_tool_m": [
+        -0.09949999999999999,
+        0.03555,
+        -0.00059
+      ],
+      "soft_finger_pad_radius_m": 0.016,
+      "max_mean_pad_pressure_pa": 500000.0,
+      "preload_tolerance_n": 10.0,
+      "preload_step_n": 5
+    },
+    "status": "feasible",
+    "feasible": true,
+    "minimum_preload_per_jaw_n": 277.02023399323826,
+    "maximum_preload_per_jaw_n": 300.95286935660437,
+    "lower_witness": {
+      "time_s": 10.0,
+      "time_fraction": 1.0,
+      "payload_acceleration_world_m_s2": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "payload_kg": 20.61,
+      "segment_index": 2,
+      "start": "primary",
+      "end": "tilted",
+      "fraction": 1.0,
+      "joint_angles_rad": [
+        0.4,
+        -0.4,
+        0.8,
+        0.7,
+        -0.6,
+        0.2
+      ],
+      "bound_n": 277.02023399323826,
+      "criteria": [
+        "coupled_torsion"
+      ]
+    },
+    "upper_witness": {
+      "time_s": 4.3,
+      "time_fraction": 0.15,
+      "payload_acceleration_world_m_s2": [
+        0.0748076159260485,
+        0.011352356876845038,
+        0.031149734342894163
+      ],
+      "payload_kg": 20.61,
+      "segment_index": 1,
+      "start": "folded",
+      "end": "primary",
+      "fraction": 0.15,
+      "joint_angles_rad": [
+        0.0,
+        0.694677625,
+        -1.38935525,
+        0.005322375,
+        0.694677625,
+        0.0079835625
+      ],
+      "bound_n": 300.95286935660437,
+      "criteria": [
+        "pressure_plus"
+      ]
+    },
+    "specified_preload_passes": true,
+    "command_tracking": {
+      "tolerance_n": 10.0,
+      "minimum_command_per_jaw_n": 287.02023399323826,
+      "maximum_command_per_jaw_n": 290.95286935660437,
+      "midpoint_command_n": 288.9865516749213,
+      "maximum_symmetric_error_n": 11.966317681683051,
+      "specified_command_error_capacity_n": 11.952869356604367,
+      "specified_command_passes": true,
+      "status": "feasible",
+      "command_grid": {
+        "step_n": 5,
+        "status": "feasible",
+        "minimum_index": 58,
+        "maximum_index": 58,
+        "recommended_index": 58,
+        "recommended_command_n": 290.0,
+        "recommended_command_decimal_n": "290",
+        "residual_margin_n": 0.95286935660437,
+        "specified_command_on_grid": false,
+        "specified_command_passes": false
+      }
+    }
+  },
+  {
+    "center_m": [
+      -0.1045,
+      0.03555,
+      -0.00059
+    ],
+    "inputs": {
+      "jaw_normal_tool": [
+        0,
+        1,
+        0
+      ],
+      "friction_coefficient": 0.4,
+      "preload_per_jaw_n": 289.0,
+      "contact_spacing_m": 0.08,
+      "contact_midpoint_tool_m": [
+        -0.09949999999999999,
+        0.03555,
+        -0.00059
+      ],
+      "soft_finger_pad_radius_m": 0.016,
+      "max_mean_pad_pressure_pa": 500000.0,
+      "preload_tolerance_n": 10.0,
+      "preload_step_n": 15
+    },
+    "status": "feasible",
+    "feasible": true,
+    "minimum_preload_per_jaw_n": 277.02023399323826,
+    "maximum_preload_per_jaw_n": 300.95286935660437,
+    "lower_witness": {
+      "time_s": 10.0,
+      "time_fraction": 1.0,
+      "payload_acceleration_world_m_s2": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "payload_kg": 20.61,
+      "segment_index": 2,
+      "start": "primary",
+      "end": "tilted",
+      "fraction": 1.0,
+      "joint_angles_rad": [
+        0.4,
+        -0.4,
+        0.8,
+        0.7,
+        -0.6,
+        0.2
+      ],
+      "bound_n": 277.02023399323826,
+      "criteria": [
+        "coupled_torsion"
+      ]
+    },
+    "upper_witness": {
+      "time_s": 4.3,
+      "time_fraction": 0.15,
+      "payload_acceleration_world_m_s2": [
+        0.0748076159260485,
+        0.011352356876845038,
+        0.031149734342894163
+      ],
+      "payload_kg": 20.61,
+      "segment_index": 1,
+      "start": "folded",
+      "end": "primary",
+      "fraction": 0.15,
+      "joint_angles_rad": [
+        0.0,
+        0.694677625,
+        -1.38935525,
+        0.005322375,
+        0.694677625,
+        0.0079835625
+      ],
+      "bound_n": 300.95286935660437,
+      "criteria": [
+        "pressure_plus"
+      ]
+    },
+    "specified_preload_passes": true,
+    "command_tracking": {
+      "tolerance_n": 10.0,
+      "minimum_command_per_jaw_n": 287.02023399323826,
+      "maximum_command_per_jaw_n": 290.95286935660437,
+      "midpoint_command_n": 288.9865516749213,
+      "maximum_symmetric_error_n": 11.966317681683051,
+      "specified_command_error_capacity_n": 11.952869356604367,
+      "specified_command_passes": true,
+      "status": "feasible",
+      "command_grid": {
+        "step_n": 15,
+        "status": "no_grid_command",
+        "minimum_index": null,
+        "maximum_index": null,
+        "recommended_index": null,
+        "recommended_command_n": null,
+        "recommended_command_decimal_n": null,
+        "residual_margin_n": null,
+        "specified_command_on_grid": false,
+        "specified_command_passes": false
+      }
+    }
+  },
+  {
+    "center_m": [
+      -0.1045,
+      0.03555,
+      -0.00059
+    ],
+    "inputs": {
+      "jaw_normal_tool": [
+        0,
+        1,
+        0
+      ],
+      "friction_coefficient": 0.4,
+      "preload_per_jaw_n": 289.0,
+      "contact_spacing_m": 0.08,
+      "contact_midpoint_tool_m": [
+        -0.09949999999999999,
+        0.03555,
+        -0.00059
+      ],
+      "soft_finger_pad_radius_m": 0.017,
+      "max_mean_pad_pressure_pa": 500000.0,
+      "preload_tolerance_n": 10.0,
+      "preload_step_n": 15
+    },
+    "status": "feasible",
+    "feasible": true,
+    "minimum_preload_per_jaw_n": 271.860097299962,
+    "maximum_preload_per_jaw_n": 352.78914814083595,
+    "lower_witness": {
+      "time_s": 10.0,
+      "time_fraction": 1.0,
+      "payload_acceleration_world_m_s2": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "payload_kg": 20.61,
+      "segment_index": 2,
+      "start": "primary",
+      "end": "tilted",
+      "fraction": 1.0,
+      "joint_angles_rad": [
+        0.4,
+        -0.4,
+        0.8,
+        0.7,
+        -0.6,
+        0.2
+      ],
+      "bound_n": 271.860097299962,
+      "criteria": [
+        "coupled_torsion"
+      ]
+    },
+    "upper_witness": {
+      "time_s": 4.3,
+      "time_fraction": 0.15,
+      "payload_acceleration_world_m_s2": [
+        0.0748076159260485,
+        0.011352356876845038,
+        0.031149734342894163
+      ],
+      "payload_kg": 20.61,
+      "segment_index": 1,
+      "start": "folded",
+      "end": "primary",
+      "fraction": 0.15,
+      "joint_angles_rad": [
+        0.0,
+        0.694677625,
+        -1.38935525,
+        0.005322375,
+        0.694677625,
+        0.0079835625
+      ],
+      "bound_n": 352.78914814083595,
+      "criteria": [
+        "pressure_plus"
+      ]
+    },
+    "specified_preload_passes": true,
+    "command_tracking": {
+      "tolerance_n": 10.0,
+      "minimum_command_per_jaw_n": 281.860097299962,
+      "maximum_command_per_jaw_n": 342.78914814083595,
+      "midpoint_command_n": 312.32462272039896,
+      "maximum_symmetric_error_n": 40.464525420436985,
+      "specified_command_error_capacity_n": 17.13990270003802,
+      "specified_command_passes": true,
+      "status": "feasible",
+      "command_grid": {
+        "step_n": 15,
+        "status": "feasible",
+        "minimum_index": 19,
+        "maximum_index": 22,
+        "recommended_index": 21,
+        "recommended_command_n": 315.0,
+        "recommended_command_decimal_n": "315",
+        "residual_margin_n": 27.78914814083595,
+        "specified_command_on_grid": false,
+        "specified_command_passes": false
+      }
+    }
+  }
+]

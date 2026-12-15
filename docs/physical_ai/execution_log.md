@@ -12972,3 +12972,29 @@ WEB job 400 [held-out tray replay](pai-2-compression.md#closed-routes-on-held-ou
 supports retaining the original two-loss sweep. The WEB guide and
 report queue were checked. All 13 reports remained New without replies.
 No upload or new report. Balance 43 credits.
+
+### Discrete gripper commands
+
+We applied [controller increments](../../core/assembly/README.md#select-a-controller-preload-increment)
+to the 20.61 kg offset transfer. The controller accepts integer multiples
+of its increment starting at zero. The calculation reserves ±10 N of
+mean preload tracking error before choosing a command per jaw.
+
+| Radius | Increment | Available commands | Selected command | Remaining margin |
+| ---: | ---: | --- | ---: | ---: |
+| 16 mm | 1 N | 288, 289, 290 N | 289 N | 1.953 N |
+| 16 mm | 5 N | 290 N | 290 N | 0.953 N |
+| 16 mm | 15 N | None | — | — |
+| 17 mm | 15 N | 285, 300, 315, 330 N | 315 N | 27.789 N |
+
+The original 289 N request passes the continuous screen in all four
+cases. Only the 1 N controller can issue it. The wider pad remains
+conditional on full contact, available space and actuator capacity.
+These figures are sampled design estimates. Reproduce the
+[controller settings](offset-grip-transfer-grid.json) with
+`python -m scripts.check_transfer_holding --grid`.
+
+WEB job 400 [blocked approach replay](pai-2-compression.md#one-unavailable-inspection-direction)
+showed why a future retest must compare part identities. The guide
+and queue were checked. All 13 reports remained New without replies.
+No upload or new report. Balance 43 credits.

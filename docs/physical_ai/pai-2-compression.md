@@ -4883,6 +4883,33 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### One unavailable inspection direction
+
+A fixture may prevent one approach throughout a tray. We removed one
+direction from the archived four-visit sequence and spent its four
+readings on a second pass at a reachable angle. Each pass contributes
+its own minimum outlier count. Up to two readings can disappear across
+all 16 observations of each bushing. The baseline guarantees a height
+discrepancy on 13 of 36 bushings at this loss level.
+
+| Unavailable | Original IDs retained in three visits | Best fourth pass for original IDs | Original IDs retained in four visits |
+| ---: | ---: | --- | ---: |
+| 0° | 7 | 90° | 8 |
+| 90° | 9 | 0° | 11 |
+| 180° | 10 | 90° | 11 |
+| 270° | 10 | Any reachable angle | 10 |
+
+With 90° unavailable, repeating 0° drops the guarantee for
+`bushing-3-3` and `bushing-3-6` while adding `bushing-3-1` and
+`bushing-3-5`. Repeating 180° also gives 13 detections but retains
+only ten original IDs. A fix comparison must match identities.
+Losing a guarantee leaves the outcome unresolved at some allowed
+registration or loss pattern. The replay assumes a blocked approach
+and does not model a physical fixture or establish probe reachability.
+
+Run `python -m scripts.check_probe_order --blocked` for the
+[part lists at zero, one and two losses](workcell-web-400-blocked.json).
+
 ### Closed routes on held-out trays
 
 We selected one of 24 closed inspection orders on 27 bushings and

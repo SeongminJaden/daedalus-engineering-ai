@@ -415,3 +415,24 @@ def test_closed_order_fit_excludes_the_scored_tray():
     fold = transfer(rows,0,Fraction(1,40))["folds"][3]
     assert fold["angles_deg"]==[180,270,0,90]
     assert fold["visits"]==27 and fold["baseline_cost"]=="9"
+
+
+def test_blocked_direction_preserves_part_identity_under_shared_losses():
+    import json
+    from scripts.check_probe_order import study
+
+    report = study(REFERENCE.parent,blocked=True)
+    assert report==json.loads(REFERENCE.with_name("workcell-web-400-blocked.json").read_text())
+    for row in report["worst_cases"]:
+        assert len(row["choices"])==3
+        for option in row["choices"]:
+            assert option["repeat_deg"]!=row["blocked_deg"]
+            assert set(option["still_missing"])<=set(row["lost"])
+            if row["losses"]==0:
+                assert option["still_missing"]==row["lost"] and not option["additional"]
+    row = report["worst_cases"][9]
+    assert (row["losses"],row["blocked_deg"],row["baseline"])==(2,90,13)
+    first,second,_ = row["choices"]
+    assert first["still_missing"]==["bushing-3-3","bushing-3-6"]
+    assert first["retained"]==11 and len(first["additional"])==2
+    assert second["retained"]==10 and len(second["additional"])==3

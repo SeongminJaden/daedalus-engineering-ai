@@ -9500,3 +9500,29 @@ command at **269.604375 N** allows a symmetric error of approximately
 **21.127209 N**. These margins apply to the scalar mean preload under
 the sampled load cases. Independent errors at the two contacts require a
 different contact-force model.
+
+#### Select a controller preload increment
+
+Set `parallel_jaw_grasp.preload_step_n` to a positive command increment.
+The controller grid starts at zero. Grid indices within the reported
+tracking-safe interval are admissible, including either endpoint. The
+recommendation is closest to the interval midpoint. An exact tie selects
+the lower index. Omitting the tracking tolerance uses a zero error bound.
+
+```sh
+jq '.static_holding_path.parallel_jaw_grasp.preload_step_n=2' \
+    /tmp/daedalus-pad-command.json > /tmp/daedalus-pad-grid.json
+d=docs/physical_ai
+.venv/bin/python -m projects.manipulator.drive_mount_gravity \
+  "$d/offset-grip-flex-bom.csv" "$d/offset-grip-flex-masses.json" \
+  "$d/offset-grip-mount-poses.json" --static-loads /tmp/daedalus-pad-grid.json \
+  | jq '.static_holding.static_holding_path.parallel_jaw_grasp.soft_finger_pad.constant_preload_interval.command_tracking.command_grid'
+```
+
+At ±20 N tracking error, index **135** is the only admissible 2 N step.
+The resulting **270 N** command leaves another **1.127209 N** to the nearest
+edge of the tracking-safe interval. Grid arithmetic uses the shortest
+round-trip decimal representations of the numerical step, specified command
+and published inward-rounded bounds. The report preserves the recommended
+setting as an integer index and an exact decimal string. A supplied command
+such as `0.30000000000000004` is off a `0.1` grid.

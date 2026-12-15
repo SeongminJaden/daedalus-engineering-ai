@@ -1,0 +1,596 @@
+{
+  "sha256": {
+    "workcell.glb": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+    "decoded.glb": "37e6db59740c0376ad0824230ffd6ae00113530ef4f37d8edb8c2a03b02629cb"
+  },
+  "control_sha256": "b476ef08e1ecb032f6b83b959c83009bf699a71377df7dcd18372775d2943b7b",
+  "worst_cases": [
+    {
+      "losses": 0,
+      "blocked_deg": 0,
+      "baseline": 23,
+      "lost": [
+        "bushing-1-6",
+        "bushing-2-3",
+        "bushing-3-5"
+      ],
+      "choices": [
+        {
+          "repeat_deg": 90,
+          "retained": 20,
+          "still_missing": [
+            "bushing-1-6",
+            "bushing-2-3",
+            "bushing-3-5"
+          ],
+          "additional": []
+        },
+        {
+          "repeat_deg": 180,
+          "retained": 20,
+          "still_missing": [
+            "bushing-1-6",
+            "bushing-2-3",
+            "bushing-3-5"
+          ],
+          "additional": []
+        },
+        {
+          "repeat_deg": 270,
+          "retained": 20,
+          "still_missing": [
+            "bushing-1-6",
+            "bushing-2-3",
+            "bushing-3-5"
+          ],
+          "additional": []
+        }
+      ]
+    },
+    {
+      "losses": 0,
+      "blocked_deg": 90,
+      "baseline": 23,
+      "lost": [
+        "bushing-2-2"
+      ],
+      "choices": [
+        {
+          "repeat_deg": 0,
+          "retained": 22,
+          "still_missing": [
+            "bushing-2-2"
+          ],
+          "additional": []
+        },
+        {
+          "repeat_deg": 180,
+          "retained": 22,
+          "still_missing": [
+            "bushing-2-2"
+          ],
+          "additional": []
+        },
+        {
+          "repeat_deg": 270,
+          "retained": 22,
+          "still_missing": [
+            "bushing-2-2"
+          ],
+          "additional": []
+        }
+      ]
+    },
+    {
+      "losses": 0,
+      "blocked_deg": 180,
+      "baseline": 23,
+      "lost": [
+        "bushing-1-0",
+        "bushing-1-1",
+        "bushing-1-5",
+        "bushing-2-7"
+      ],
+      "choices": [
+        {
+          "repeat_deg": 0,
+          "retained": 19,
+          "still_missing": [
+            "bushing-1-0",
+            "bushing-1-1",
+            "bushing-1-5",
+            "bushing-2-7"
+          ],
+          "additional": []
+        },
+        {
+          "repeat_deg": 90,
+          "retained": 19,
+          "still_missing": [
+            "bushing-1-0",
+            "bushing-1-1",
+            "bushing-1-5",
+            "bushing-2-7"
+          ],
+          "additional": []
+        },
+        {
+          "repeat_deg": 270,
+          "retained": 19,
+          "still_missing": [
+            "bushing-1-0",
+            "bushing-1-1",
+            "bushing-1-5",
+            "bushing-2-7"
+          ],
+          "additional": []
+        }
+      ]
+    },
+    {
+      "losses": 0,
+      "blocked_deg": 270,
+      "baseline": 23,
+      "lost": [
+        "bushing-0-7",
+        "bushing-1-8",
+        "bushing-3-4"
+      ],
+      "choices": [
+        {
+          "repeat_deg": 0,
+          "retained": 20,
+          "still_missing": [
+            "bushing-0-7",
+            "bushing-1-8",
+            "bushing-3-4"
+          ],
+          "additional": []
+        },
+        {
+          "repeat_deg": 90,
+          "retained": 20,
+          "still_missing": [
+            "bushing-0-7",
+            "bushing-1-8",
+            "bushing-3-4"
+          ],
+          "additional": []
+        },
+        {
+          "repeat_deg": 180,
+          "retained": 20,
+          "still_missing": [
+            "bushing-0-7",
+            "bushing-1-8",
+            "bushing-3-4"
+          ],
+          "additional": []
+        }
+      ]
+    },
+    {
+      "losses": 1,
+      "blocked_deg": 0,
+      "baseline": 19,
+      "lost": [
+        "bushing-0-2",
+        "bushing-1-4",
+        "bushing-1-6",
+        "bushing-2-5",
+        "bushing-3-1",
+        "bushing-3-5",
+        "bushing-3-7"
+      ],
+      "choices": [
+        {
+          "repeat_deg": 90,
+          "retained": 13,
+          "still_missing": [
+            "bushing-0-2",
+            "bushing-1-4",
+            "bushing-1-6",
+            "bushing-2-5",
+            "bushing-3-1",
+            "bushing-3-5"
+          ],
+          "additional": []
+        },
+        {
+          "repeat_deg": 180,
+          "retained": 14,
+          "still_missing": [
+            "bushing-0-2",
+            "bushing-1-6",
+            "bushing-3-1",
+            "bushing-3-5",
+            "bushing-3-7"
+          ],
+          "additional": [
+            "bushing-2-7"
+          ]
+        },
+        {
+          "repeat_deg": 270,
+          "retained": 14,
+          "still_missing": [
+            "bushing-1-4",
+            "bushing-1-6",
+            "bushing-2-5",
+            "bushing-3-5",
+            "bushing-3-7"
+          ],
+          "additional": [
+            "bushing-0-7",
+            "bushing-1-8"
+          ]
+        }
+      ]
+    },
+    {
+      "losses": 1,
+      "blocked_deg": 90,
+      "baseline": 19,
+      "lost": [
+        "bushing-2-2",
+        "bushing-3-3",
+        "bushing-3-6"
+      ],
+      "choices": [
+        {
+          "repeat_deg": 0,
+          "retained": 17,
+          "still_missing": [
+            "bushing-2-2",
+            "bushing-3-6"
+          ],
+          "additional": [
+            "bushing-2-3"
+          ]
+        },
+        {
+          "repeat_deg": 180,
+          "retained": 17,
+          "still_missing": [
+            "bushing-2-2",
+            "bushing-3-3"
+          ],
+          "additional": [
+            "bushing-2-7"
+          ]
+        },
+        {
+          "repeat_deg": 270,
+          "retained": 16,
+          "still_missing": [
+            "bushing-2-2",
+            "bushing-3-3",
+            "bushing-3-6"
+          ],
+          "additional": [
+            "bushing-0-7",
+            "bushing-1-8"
+          ]
+        }
+      ]
+    },
+    {
+      "losses": 1,
+      "blocked_deg": 180,
+      "baseline": 19,
+      "lost": [
+        "bushing-1-0",
+        "bushing-1-1",
+        "bushing-1-5",
+        "bushing-2-4",
+        "bushing-3-0"
+      ],
+      "choices": [
+        {
+          "repeat_deg": 0,
+          "retained": 14,
+          "still_missing": [
+            "bushing-1-0",
+            "bushing-1-1",
+            "bushing-1-5",
+            "bushing-2-4",
+            "bushing-3-0"
+          ],
+          "additional": [
+            "bushing-2-3"
+          ]
+        },
+        {
+          "repeat_deg": 90,
+          "retained": 14,
+          "still_missing": [
+            "bushing-1-0",
+            "bushing-1-1",
+            "bushing-1-5",
+            "bushing-2-4",
+            "bushing-3-0"
+          ],
+          "additional": []
+        },
+        {
+          "repeat_deg": 270,
+          "retained": 16,
+          "still_missing": [
+            "bushing-1-0",
+            "bushing-1-1",
+            "bushing-1-5"
+          ],
+          "additional": [
+            "bushing-0-7",
+            "bushing-1-8"
+          ]
+        }
+      ]
+    },
+    {
+      "losses": 1,
+      "blocked_deg": 270,
+      "baseline": 19,
+      "lost": [
+        "bushing-2-4",
+        "bushing-2-6",
+        "bushing-3-0",
+        "bushing-3-1",
+        "bushing-3-4",
+        "bushing-3-8"
+      ],
+      "choices": [
+        {
+          "repeat_deg": 0,
+          "retained": 15,
+          "still_missing": [
+            "bushing-2-4",
+            "bushing-2-6",
+            "bushing-3-0",
+            "bushing-3-4"
+          ],
+          "additional": [
+            "bushing-2-3"
+          ]
+        },
+        {
+          "repeat_deg": 90,
+          "retained": 13,
+          "still_missing": [
+            "bushing-2-4",
+            "bushing-2-6",
+            "bushing-3-0",
+            "bushing-3-1",
+            "bushing-3-4",
+            "bushing-3-8"
+          ],
+          "additional": []
+        },
+        {
+          "repeat_deg": 180,
+          "retained": 16,
+          "still_missing": [
+            "bushing-3-1",
+            "bushing-3-4",
+            "bushing-3-8"
+          ],
+          "additional": [
+            "bushing-2-7"
+          ]
+        }
+      ]
+    },
+    {
+      "losses": 2,
+      "blocked_deg": 0,
+      "baseline": 13,
+      "lost": [
+        "bushing-0-2",
+        "bushing-1-4",
+        "bushing-1-6",
+        "bushing-2-5",
+        "bushing-3-3",
+        "bushing-3-7"
+      ],
+      "choices": [
+        {
+          "repeat_deg": 90,
+          "retained": 8,
+          "still_missing": [
+            "bushing-0-2",
+            "bushing-1-4",
+            "bushing-1-6",
+            "bushing-2-5",
+            "bushing-3-7"
+          ],
+          "additional": [
+            "bushing-2-2"
+          ]
+        },
+        {
+          "repeat_deg": 180,
+          "retained": 7,
+          "still_missing": [
+            "bushing-0-2",
+            "bushing-1-4",
+            "bushing-1-6",
+            "bushing-2-5",
+            "bushing-3-3",
+            "bushing-3-7"
+          ],
+          "additional": [
+            "bushing-1-1",
+            "bushing-2-4",
+            "bushing-3-0"
+          ]
+        },
+        {
+          "repeat_deg": 270,
+          "retained": 7,
+          "still_missing": [
+            "bushing-0-2",
+            "bushing-1-4",
+            "bushing-1-6",
+            "bushing-2-5",
+            "bushing-3-3",
+            "bushing-3-7"
+          ],
+          "additional": [
+            "bushing-2-4",
+            "bushing-3-0"
+          ]
+        }
+      ]
+    },
+    {
+      "losses": 2,
+      "blocked_deg": 90,
+      "baseline": 13,
+      "lost": [
+        "bushing-2-1",
+        "bushing-3-3",
+        "bushing-3-6",
+        "bushing-3-7"
+      ],
+      "choices": [
+        {
+          "repeat_deg": 0,
+          "retained": 11,
+          "still_missing": [
+            "bushing-3-3",
+            "bushing-3-6"
+          ],
+          "additional": [
+            "bushing-3-1",
+            "bushing-3-5"
+          ]
+        },
+        {
+          "repeat_deg": 180,
+          "retained": 10,
+          "still_missing": [
+            "bushing-3-3",
+            "bushing-3-6",
+            "bushing-3-7"
+          ],
+          "additional": [
+            "bushing-1-1",
+            "bushing-2-4",
+            "bushing-3-0"
+          ]
+        },
+        {
+          "repeat_deg": 270,
+          "retained": 9,
+          "still_missing": [
+            "bushing-2-1",
+            "bushing-3-3",
+            "bushing-3-6",
+            "bushing-3-7"
+          ],
+          "additional": [
+            "bushing-2-4",
+            "bushing-3-0",
+            "bushing-3-1"
+          ]
+        }
+      ]
+    },
+    {
+      "losses": 2,
+      "blocked_deg": 180,
+      "baseline": 13,
+      "lost": [
+        "bushing-1-0",
+        "bushing-1-5",
+        "bushing-3-6"
+      ],
+      "choices": [
+        {
+          "repeat_deg": 0,
+          "retained": 10,
+          "still_missing": [
+            "bushing-1-0",
+            "bushing-1-5",
+            "bushing-3-6"
+          ],
+          "additional": [
+            "bushing-3-1",
+            "bushing-3-5"
+          ]
+        },
+        {
+          "repeat_deg": 90,
+          "retained": 11,
+          "still_missing": [
+            "bushing-1-0",
+            "bushing-1-5"
+          ],
+          "additional": [
+            "bushing-2-2"
+          ]
+        },
+        {
+          "repeat_deg": 270,
+          "retained": 10,
+          "still_missing": [
+            "bushing-1-0",
+            "bushing-1-5",
+            "bushing-3-6"
+          ],
+          "additional": [
+            "bushing-3-1"
+          ]
+        }
+      ]
+    },
+    {
+      "losses": 2,
+      "blocked_deg": 270,
+      "baseline": 13,
+      "lost": [
+        "bushing-2-6",
+        "bushing-3-4",
+        "bushing-3-8"
+      ],
+      "choices": [
+        {
+          "repeat_deg": 0,
+          "retained": 10,
+          "still_missing": [
+            "bushing-2-6",
+            "bushing-3-4",
+            "bushing-3-8"
+          ],
+          "additional": [
+            "bushing-3-5"
+          ]
+        },
+        {
+          "repeat_deg": 90,
+          "retained": 10,
+          "still_missing": [
+            "bushing-2-6",
+            "bushing-3-4",
+            "bushing-3-8"
+          ],
+          "additional": [
+            "bushing-2-2"
+          ]
+        },
+        {
+          "repeat_deg": 180,
+          "retained": 10,
+          "still_missing": [
+            "bushing-2-6",
+            "bushing-3-4",
+            "bushing-3-8"
+          ],
+          "additional": [
+            "bushing-1-1"
+          ]
+        }
+      ]
+    }
+  ]
+}

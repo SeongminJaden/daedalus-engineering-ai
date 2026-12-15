@@ -2126,3 +2126,21 @@ def test_preload_command_tolerance_bounds_midpoint_and_replay():
                 contact_midpoint_tool_m=[0,0,0],soft_finger_pad_radius_m=.02,max_mean_pad_pressure_pa=1e5)
     for bad in (-1,True,None,math.nan):
         with pytest.raises(ValueError): _parallel_jaw_inputs(dict(spec,preload_tolerance_n=bad))
+
+
+def test_preload_controller_decimal_grid_selects_midpoint_or_lower_tie():
+    from projects.manipulator.drive_mount_gravity import _preload_command_range,_preload_command_grid
+    def run(low,high,err,step,cmd):
+        return _preload_command_grid(_preload_command_range(low,high,err,cmd),step,cmd)
+    tie = run(.1,.4,0,.1,.3)
+    assert (tie["minimum_index"],tie["maximum_index"],tie["recommended_index"])==(1,4,2)
+    assert tie["specified_command_passes"] and tie["residual_margin_n"]==.1
+    assert not run(.1,.4,0,.1,.1+.2)["specified_command_on_grid"]
+    assert run(0,100,10,10,5)["specified_command_passes"] is False
+    assert run(0,100,10,10,0)["specified_command_on_grid"]
+    assert run(0,100,10,10,50)["residual_margin_n"]==40
+    assert run(0,100,10,10,50)["recommended_command_decimal_n"]=="50"
+    assert run(1,2,.5,1,1)["status"]=="no_grid_command"
+    assert run(4,2,0,1,3)["status"]=="infeasible_preload"
+    assert run(None,None,0,1,3)["specified_command_passes"] is None
+    assert run(1,2,0,1e-18,1)["maximum_index"]==2*10**18

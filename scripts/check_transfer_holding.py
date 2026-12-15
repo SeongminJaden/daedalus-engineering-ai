@@ -5,7 +5,8 @@ from pathlib import Path
 from projects.manipulator.drive_mount_gravity import drive_mount_gravity, read_bom
 
 
-def study(data, *, placement=False, capacity=False, acceleration=False, timed=False, speed=False, rotor=False, envelopes=False, rms=False, cycle=False, release=False, pickup=False, grasp=False, contacts=False, pads=False, pressure=False, preload_range=False, tracking=False):
+def study(data, *, placement=False, capacity=False, acceleration=False, timed=False, speed=False, rotor=False, envelopes=False, rms=False, cycle=False, release=False, pickup=False, grasp=False, contacts=False, pads=False, pressure=False, preload_range=False, tracking=False, grid=False):
+    tracking = tracking or grid
     preload_range = preload_range or tracking
     pressure = pressure or preload_range
     pads = pads or pressure
@@ -78,7 +79,9 @@ def study(data, *, placement=False, capacity=False, acceleration=False, timed=Fa
                                 cases = [(.4,r,300.) for r in (14,15,15.5,16,17,20)]
                             if tracking:
                                 cases = [(.4,r,p) for r,p in ((15.5,289),(16,289),(16,300),(17,300))]
-                            for mu,radius_mm,preload in cases:
+                            if grid:
+                                cases = [(.4,r,289.,step) for r,step in ((16,1),(16,5),(16,15),(17,15))]
+                            for mu,radius_mm,preload,*step in cases:
                                 spec["parallel_jaw_grasp"] = dict(jaw_normal_tool=[0,1,0],friction_coefficient=mu,
                                     preload_per_jaw_n=preload,contact_spacing_m=.08,contact_midpoint_tool_m=midpoint,
                                     soft_finger_pad_radius_m=radius_mm/1000)
@@ -86,6 +89,8 @@ def study(data, *, placement=False, capacity=False, acceleration=False, timed=Fa
                                     spec["parallel_jaw_grasp"]["max_mean_pad_pressure_pa"] = 500000.
                                 if tracking:
                                     spec["parallel_jaw_grasp"]["preload_tolerance_n"] = 10.
+                                if grid:
+                                    spec["parallel_jaw_grasp"]["preload_step_n"] = step[0]
                                 report = drive_mount_gravity(bom,masses,poses,static_loads=trial)["static_holding"]
                                 grasp_result = report["static_holding_path"]["parallel_jaw_grasp"]
                                 if preload_range:
@@ -215,6 +220,7 @@ if __name__=="__main__":
     import argparse
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--grid",action="store_true",help="Select discrete jaw commands under tracking error")
     mode.add_argument("--tracking",action="store_true",help="Screen jaw commands with a 10 N tracking tolerance")
     mode.add_argument("--preload",dest="preload_range",action="store_true",help="Find constant jaw preload bounds by pad radius")
     mode.add_argument("--pressure",action="store_true",help="Compare pad pressure against a hypothetical 0.5 MPa ceiling")

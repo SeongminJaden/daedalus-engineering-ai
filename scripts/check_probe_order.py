@@ -75,7 +75,27 @@ def transfer(parts, losses, ratio):
                 delta=str(sum(Fraction(r["delta"]) for r in folds)))
 
 
-def study(data, tradeoff=False, held_out=False):
+def blocked_direction(parts, losses, blocked):
+    """Replace an unavailable direction with a second pass at one reachable angle."""
+    baseline = {r["name"] for r in parts if r["total"]>losses}
+    def covered(repeat=None):
+        return {r["name"] for r in parts
+                if r["total"]-r["minimum_outliers"][blocked]
+                +(0 if repeat is None else r["minimum_outliers"][repeat])>losses}
+
+    remaining = covered()
+    choices = []
+    for angle in range(4):
+        if angle==blocked:
+            continue
+        restored = covered(angle)
+        choices.append(dict(repeat_deg=90*angle,retained=len(restored & baseline),
+                            still_missing=sorted(baseline-restored),additional=sorted(restored-baseline)))
+    return dict(losses=losses,blocked_deg=90*blocked,baseline=len(baseline),
+                lost=sorted(baseline-remaining),choices=choices)
+
+
+def study(data, tradeoff=False, held_out=False, blocked=False):
     path = data/"workcell-web-400-quarter-turns.json"
     raw = path.read_bytes()
     prior = json.loads(raw)
@@ -84,6 +104,9 @@ def study(data, tradeoff=False, held_out=False):
         raise ValueError("Expected the complete four-visit control")
     report = []
     for losses in range(3):
+        if blocked:
+            report.extend(blocked_direction(parts,losses,b) for b in range(4))
+            continue
         if held_out:
             report.extend(transfer(parts,losses,r) for r in (Fraction(1,40),Fraction(1,10)))
             continue
@@ -110,6 +133,7 @@ def study(data, tradeoff=False, held_out=False):
 if __name__=="__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--blocked",action="store_true",help="Replace one unavailable inspection direction")
     mode.add_argument("--held-out",action="store_true",help="Test closed routes on unseen trays")
     mode.add_argument("--tradeoff",action="store_true",help="Compare visits and angular travel")
     print(json.dumps(study(Path("docs/physical_ai"),**vars(parser.parse_args())),indent=2))

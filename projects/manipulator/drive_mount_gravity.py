@@ -1,6 +1,7 @@
 """Incremental static holding demand from drive housings fixed to the parent links."""
 import argparse
 import csv
+from decimal import Decimal, localcontext
 from fractions import Fraction
 import json
 import math
@@ -1332,7 +1333,7 @@ def _payload_point_acceleration(fk,names,point,qd,qdd):
 
 def _parallel_jaw_inputs(spec):
     fields = {"jaw_normal_tool","friction_coefficient"}
-    if not isinstance(spec,dict) or not fields<=spec.keys() or spec.keys()-fields-{"preload_per_jaw_n","contact_spacing_m","contact_midpoint_tool_m","soft_finger_pad_radius_m","max_mean_pad_pressure_pa","preload_tolerance_n"}:
+    if not isinstance(spec,dict) or not fields<=spec.keys() or spec.keys()-fields-{"preload_per_jaw_n","contact_spacing_m","contact_midpoint_tool_m","soft_finger_pad_radius_m","max_mean_pad_pressure_pa","preload_tolerance_n","preload_step_n"}:
         raise ValueError("Specify a jaw normal, friction coefficient and optional mean preload per jaw")
     normal,mu = spec["jaw_normal_tool"],spec["friction_coefficient"]
     if (not isinstance(normal,(tuple,list)) or len(normal)!=3
@@ -1363,6 +1364,10 @@ def _parallel_jaw_inputs(spec):
         value = spec["preload_tolerance_n"]
         if pressure is None or type(value) not in (int,float) or not math.isfinite(value) or value<0:
             raise ValueError("Preload tolerance requires a finite-pad pressure ceiling and a nonnegative finite error")
+    if "preload_step_n" in spec:
+        step = spec["preload_step_n"]
+        if pressure is None or type(step) not in (int,float) or not math.isfinite(step) or step<=0:
+            raise ValueError("A preload command step requires a finite-pad pressure ceiling and a positive finite step")
     return unit/np.linalg.norm(unit),mu,preload,spacing,midpoint,radius,pressure
 
 
@@ -1399,6 +1404,39 @@ def _preload_command_range(lower,upper,tolerance,command):
         return out
     out.update(minimum_command_per_jaw_n=low,maximum_command_per_jaw_n=high,
                specified_command_passes=low<=command<=high,status="feasible")
+    return out
+
+
+def _preload_command_grid(tracking,step,command):
+    spacing = Fraction(str(step))
+    requested = Fraction(str(command))/spacing
+    on_grid = requested.denominator==1
+    out = dict(step_n=step,status=tracking["status"],minimum_index=None,maximum_index=None,
+               recommended_index=None,recommended_command_n=None,recommended_command_decimal_n=None,
+               residual_margin_n=None,specified_command_on_grid=on_grid,
+               specified_command_passes=None if tracking["status"]=="unassessed" else False)
+    if tracking["status"]!="feasible":
+        return out
+    # These are already inward-rounded safe floating commands. Their serialized decimal
+    # endpoints define the controller's discrete command range, including exact equality.
+    low = Fraction(str(tracking["minimum_command_per_jaw_n"]))
+    high = Fraction(str(tracking["maximum_command_per_jaw_n"]))
+    first,last = math.ceil(low/spacing),math.floor(high/spacing)
+    if first>last:
+        out["status"] = "no_grid_command"
+        return out
+    target = (low+high)/(2*spacing)
+    base = math.floor(target)
+    index = min(last,max(first,base+int(target-base>Fraction(1,2))))
+    exact = index*spacing
+    # Keep the controller setting lossless even when more digits are needed than float provides.
+    decimal_step = Decimal(str(step))
+    with localcontext() as context:
+        context.prec = len(str(index))+len(decimal_step.as_tuple().digits)
+        setting = str(index*decimal_step)
+    out.update(minimum_index=first,maximum_index=last,recommended_index=index,
+               recommended_command_n=float(exact),recommended_command_decimal_n=setting,
+               residual_margin_n=float(min(exact-low,high-exact)),specified_command_passes=on_grid and first<=requested<=last)
     return out
 
 
@@ -2147,10 +2185,13 @@ def _static_holding_path(arm,rows,mounts,checked,load):
                         feasible=feasible,minimum_preload_per_jaw_n=lower,maximum_preload_per_jaw_n=upper,
                         lower_witness=preload_lo,upper_witness=preload_hi,
                         specified_preload_passes=lower<=jaw[2]<=upper if grasp_sites else None)
-                if "preload_tolerance_n" in spec["parallel_jaw_grasp"]:
+                if {"preload_tolerance_n","preload_step_n"} & spec["parallel_jaw_grasp"].keys():
                     interval = result["parallel_jaw_grasp"]["soft_finger_pad"]["constant_preload_interval"]
                     interval["command_tracking"] = _preload_command_range(lower,upper,
-                            spec["parallel_jaw_grasp"]["preload_tolerance_n"],jaw[2])
+                            spec["parallel_jaw_grasp"].get("preload_tolerance_n",0),jaw[2])
+                    if "preload_step_n" in spec["parallel_jaw_grasp"]:
+                        tracking = interval["command_tracking"]
+                        tracking["command_grid"] = _preload_command_grid(tracking,spec["parallel_jaw_grasp"]["preload_step_n"],jaw[2])
     result["samples_evaluated"] += len(events)
     for waypoint,(kind,pre) in events.items():
         result[f"payload_{kind}"] = dict(waypoint_index=waypoint,waypoint=path[waypoint],
