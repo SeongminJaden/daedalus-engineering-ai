@@ -1626,3 +1626,21 @@ def test_final_approach_reverses_the_return_only_ranking():
     assert a["return_ms"]<b["return_ms"]<c["return_ms"]
     assert a["total_ms"]>b["total_ms"]>c["total_ms"]
     assert np.isclose(c["total_ms"]-report["results"]["workcell.glb"]["cases"][0]["total_ms"],42)
+
+
+def test_handoff_range_rounds_outward_and_tracks_exposure_height():
+    import hashlib
+    import json
+    from scripts.check_handoff_range import range_budget
+
+    assert range_budget(np.array([-12.1,20.5]),250,75)==[154,338]
+    data = REFERENCE.parent
+    report = json.loads((data/"workcell-web-400-handoff-range.json").read_text())
+    for name,digest in report["inputs"].items():
+        assert hashlib.sha256((data/f"workcell-web-400-{name}.json").read_bytes()).hexdigest()==digest
+    assert report["visible_pairs"]==5*report["registrations"]==125
+    assert report["common_um"]==[174,489]
+    decoded = report["results"]["decoded.glb"]
+    assert decoded["max_step_difference_um"]<.002
+    assert [c["required_um"] for c in decoded["cases"]]==[[261,489],[260,488],[259,487]]
+    assert all(c["standoff_um"]==c["peak_um"]+64 for c in decoded["cases"])

@@ -247,3 +247,33 @@ def test_midpoint_tilt_collision_contains_rotated_end_rings(tmp_path,monkeypatch
     for invalid in (-1,90,float("nan"),float("inf"),5):
         with pytest.raises(ValueError):
             drawing.export_collision_urdf(data,target,tilt_deg=invalid)
+
+
+def test_static_bow_collision_bounds_live_supported_annulus(tmp_path):
+    data = Path(__file__).resolve().parents[1]/"docs/physical_ai"
+    blank = drawing.selected_shaft(data)
+    bounds = drawing.static_bow_bounds(data,blank)
+    assert bounds["load_n"]==105
+    assert bounds["center_displacement_m"] == pytest.approx(19.93858723e-6)
+    span = .2
+    I = math.pi*((.019192-.000020)**4-(.014500+.000100)**4)/64
+    beam = 105*span**3/(48*200e9*I)
+    for kr in (840e6,798e6):
+        for i in range(1001):
+            x = i/1000
+            u = min(x,1-x)
+            chord = ((1-x)/1e9+x/kr)*52.5
+            actual = chord+beam*(3*u-4*u**3)
+            slope = (52.5/kr-52.5/1e9+(1 if x<=.5 else -1)*beam*(3-12*u**2))/span
+            assert actual <= bounds["center_displacement_m"]+1e-17
+            assert abs(slope) <= bounds["slope_bound"]+1e-17
+    target = tmp_path/"loaded.urdf"
+    drawing.export_collision_urdf(data,target,static_bow=True,manufacturing_envelope=True,center_offset_um=50,tilt_deg=.05,max_error_um=5)
+    root = ET.parse(target)
+    box = root.find("link/collision")
+    length,dy,dz = map(float,box.find("geometry/box").get("size").split())
+    assert length == pytest.approx(.2000167656306667+2*(bounds["section_point_motion_m"]+
+                        bounds["center_displacement_m"]*math.sin(math.radians(.05))),rel=1e-12)
+    _,cy,cz = map(float,box.find("origin").get("xyz").split())
+    assert 2*(math.hypot(cy,cz)+dy/2)*1000 == pytest.approx(19.48653290304703+2e3*(
+        bounds["section_point_motion_m"]+bounds["center_displacement_m"]),abs=1e-8)

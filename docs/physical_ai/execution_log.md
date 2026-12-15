@@ -14133,3 +14133,15 @@ including the final approach and home reset. Next, check the final
 view's range requirements at the changed working heights. WEB guide
 checked. Sign-in still prevents checking replies and balance (last
 confirmed 13 pending and 43 credits). No upload or report.
+
+### Static shaft bow and final exposure range
+
+2026-12-16 KST. The collision URDF can include the selected shaft's
+105 N load. The centerline bound of 19.939 µm plus section rotation
+requires 22.804 µm of radial allowance in the static model.
+
+The [final exposure](pai-2-compression.md#range-at-the-final-exposure)
+requires a common 174 to 489 µm spot-mean interval at level. Next,
+check individual ray extrema and compare with the mean bounds. WEB
+guide checked. Login still blocks refreshing the last confirmed 13
+pending reports and 43 credits. No upload or report.

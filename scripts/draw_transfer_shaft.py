@@ -4,7 +4,7 @@ from dataclasses import dataclass, replace
 import math
 from pathlib import Path
 
-from scripts.check_transfer_holding import redesign_study, robust_fit_study
+from scripts.check_transfer_holding import overload_study, redesign_study, robust_fit_study
 
 
 @dataclass(frozen=True)
@@ -192,7 +192,35 @@ def _visual_obj(blank):
     return "\n".join(lines)+"\n"
 
 
-def export_collision_urdf(data, destination, *, max_error_um=None, manufacturing_envelope=False, center_offset_um=0., tilt_deg=0.):
+def static_bow_bounds(data, blank):
+    """Bound centerline displacement and section rotation for the live transfer load case."""
+    from projects.manipulator.drive_mount_gravity import _shaft_mass_properties
+
+    study = overload_study(data)
+    control = study["selected"]["stock_inputs"]
+    spec = dict(control,outer_diameter_m=blank.od_mm/1000,inner_diameter_m=blank.bore_mm/1000,
+                outer_diameter_limits_m=[(blank.od_mm+d)/1000 for d in (-blank.od_tolerance_mm,blank.od_tolerance_mm)],
+                inner_diameter_limits_m=[(blank.bore_mm+d)/1000 for d in (-blank.bore_tolerance_mm,blank.bore_tolerance_mm)])
+    corners = _shaft_mass_properties(spec)["diameter_tolerance"]["corners"]
+    length = control["length_m"]
+    displacement = slope = 0.
+    for row in corners.values():
+        bending = row["static_bending"]
+        supports = bending["support_stiffness_tolerance"]
+        displacement = max(displacement,supports["peak_span_displacement"]["absolute_upper_bound_m"])
+        # Settlement chord slope can be adverse even when only one support softens.
+        force = abs(study["center_load_n"])
+        nominal = control["static_bending"]["supports"]
+        kmin = supports["minimum_stiffness_n_m"]
+        chord = max(abs(force/(2*left)-force/(2*right)) for left in (nominal["left_stiffness_n_m"],kmin["left"])
+                    for right in (nominal["right_stiffness_n_m"],kmin["right"]))
+        slope = max(slope,(chord+3*abs(bending["signed_beam_deflection_m"]))/length)
+    radius = (blank.od_mm+blank.od_tolerance_mm)/2000
+    return dict(load_n=study["center_load_n"],center_displacement_m=displacement,slope_bound=slope,
+                section_point_motion_m=2*radius*math.sin(math.atan(slope)/2))
+
+
+def export_collision_urdf(data, destination, *, max_error_um=None, manufacturing_envelope=False, center_offset_um=0., tilt_deg=0., static_bow=False):
     if destination.suffix.lower()!=".urdf":
         raise ValueError("Use a .urdf destination for the collision link")
     blank = selected_shaft(data)
@@ -209,6 +237,13 @@ def export_collision_urdf(data, destination, *, max_error_um=None, manufacturing
         envelope = replace(envelope,length_mm=envelope.length_mm+envelope.od_mm*sine,
                            od_mm=envelope.od_mm+envelope.length_mm*sine,
                            bore_mm=envelope.bore_mm*math.cos(tilt)-envelope.length_mm*sine)
+    if static_bow:
+        bow = static_bow_bounds(data,blank)
+        center,rotation = bow["center_displacement_m"],bow["section_point_motion_m"]
+        radial_mm = 1000*(center+rotation)
+        axial_mm = 1000*(center*math.sin(math.radians(tilt_deg))+rotation)
+        envelope = replace(envelope,od_mm=envelope.od_mm+2*radial_mm,bore_mm=envelope.bore_mm-2*radial_mm,
+                           length_mm=envelope.length_mm+2*axial_mm)
     if center_offset_um>=envelope.bore_mm*500:
         raise ValueError("Installation allowances consume the entire guaranteed open bore")
     if center_offset_um:
@@ -289,7 +324,10 @@ if __name__ == "__main__":
     parser.add_argument("--manufacturing-envelope",action="store_true",help="Use maximum OD and minimum bore for collision only")
     parser.add_argument("--center-offset-um",type=float,help="Bound on rigid transverse centerline translation (radial µm)")
     parser.add_argument("--midpoint-tilt-deg",type=float,help="Maximum rigid shaft-axis tilt about its midpoint (degrees)")
+    parser.add_argument("--static-bow",action="store_true",help="Include the live 105 N transfer study centerline and section rotation bounds")
     args = parser.parse_args()
+    if args.static_bow and args.collision_urdf is None:
+        parser.error("--static-bow requires --collision-urdf")
     if args.midpoint_tilt_deg is not None and args.collision_urdf is None:
         parser.error("--midpoint-tilt-deg requires --collision-urdf")
     if args.center_offset_um is not None and args.collision_urdf is None:
@@ -301,7 +339,7 @@ if __name__ == "__main__":
     if args.collision_urdf:
         export_collision_urdf(root/"docs/physical_ai",args.collision_urdf,max_error_um=args.max_diametral_error_um,
                               manufacturing_envelope=args.manufacturing_envelope,center_offset_um=args.center_offset_um or 0.,
-                              tilt_deg=args.midpoint_tilt_deg or 0.)
+                              tilt_deg=args.midpoint_tilt_deg or 0.,static_bow=args.static_bow)
     elif args.visual_urdf:
         export_visual_urdf(root/"docs/physical_ai",args.visual_urdf)
     elif args.urdf:

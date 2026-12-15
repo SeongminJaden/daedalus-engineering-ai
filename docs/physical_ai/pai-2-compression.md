@@ -4883,6 +4883,32 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Range at the final exposure
+
+The final 90° view at −750 µm offset on bushing-2-8 retains five
+complete 80 µm spots across 25 registration offsets. For the level
+head, the required common interval is **174 to 489 µm** across all
+four cases. The fastest decoded handoff alone needs 259 to 487 µm.
+
+| Mesh | Peak lift (µm) | Exposure standoff (µm) | Spot-mean range (µm) |
+| --- | ---: | ---: | ---: |
+| Source | 0 | 250 | 174 to 325 |
+| Decoded | 324 | 388 | 261 to 489 |
+| Decoded | 323 | 387 | 260 to 488 |
+| Decoded | 322 | 386 | 259 to 487 |
+
+The 4.5 mm field uses ±5° roll uncertainty and 200 µm per-axis
+field drift for visibility. At each retained site, compute mean
+surface height at 5 and 2.5 µm sampling pitches. The largest change
+was below 0.002 µm. Full-scene first hits reproduced the isolated
+part intervals. Expand the range by ±50 µm vertical error and ±25 µm
+depth error, then round outward to whole micrometres. This is a
+sensor requirement for sampled spot means. Individual rays, tilted
+poses and actual instrument performance remain unverified.
+
+Run `python -m scripts.check_handoff_range` to regenerate the
+[range record](workcell-web-400-handoff-range.json).
+
 ### Final approach and height reset
 
 Including the last 1 mm approach, final exposure and reset reverses
