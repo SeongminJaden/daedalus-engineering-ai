@@ -190,3 +190,21 @@ def test_focused_layout_keeps_nine_rays_and_three_independent_witnesses():
         assert count==(3 if row["layout"]=="focused" else 1)
         for grid in (row,row["midpoint_counts"]):
             assert grid["protected_pairs_by_missing_rays"]==[grid["pairs"] if count>loss else 0 for loss in range(3)]
+
+
+def test_closed_square_mask_matches_explicit_placement():
+    from scripts.check_hinge_scan import inspection_layouts, mask_widths
+
+    offsets = inspection_layouts()["focused"]
+    source = np.zeros((3,9))
+    export = source.copy()
+    export[0,[3,5,7]] = .6
+    export[1,[0,1]] = -.6
+    export[2,8] = .51
+    result = mask_widths(source,export,offsets)
+    for width,count in result["protected_shifts"].items():
+        masks = [((offsets>=[x,z]) & (offsets<=[x+int(width),z+int(width)])).all(axis=1)
+                 for x in offsets[:,0] for z in offsets[:,1]]
+        assert count==sum(all((np.abs(row[~mask])>.525).any() for mask in masks) for row in export)
+    assert result["protected_shifts"]["100"]==2
+    assert result["protected_shifts"]["150"]==1

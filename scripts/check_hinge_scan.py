@@ -117,7 +117,25 @@ def inspection_layouts():
     return {"regular":regular,"focused":focused}
 
 
-def study(root, recovery=False, alignment=False, noise=False, registration=False, dropout=False, layout=False):
+def mask_widths(source, exported, offsets, bound=.025):
+    """Smallest closed axis-aligned square covering every reliable export outlier."""
+    if np.any(np.abs(source)+bound>.5):
+        raise ValueError("Source no longer passes for every depth error")
+    widths = []
+    for errors in exported:
+        points = offsets[np.abs(errors)-bound>.5]
+        widths.append(int(np.ptp(points,axis=0).max()) if len(points) else 0)
+    return dict(minimum_width_um=min(widths),maximum_width_um=max(widths),
+                protected_shifts={str(w):sum(v>w for v in widths) for w in (100,150,200,300,400)})
+
+
+def study(root, recovery=False, alignment=False, noise=False, registration=False, dropout=False, layout=False, square_mask=False):
+    layout = layout or square_mask
+    layouts = inspection_layouts()
+    if square_mask:
+        extended = layouts["focused"].copy()
+        extended[5] = [1250,0]
+        layouts["extended"] = extended
     registration = registration or layout
     registration = registration or dropout
     noise = noise or registration
@@ -167,7 +185,7 @@ def study(root, recovery=False, alignment=False, noise=False, registration=False
                 sites = centers[mask]
                 midpoints = sites.reshape(21,21,2)[:-1,:-1].reshape(-1,2)+2.5e-6
                 scans = {}
-                for key,offsets in inspection_layouts().items():
+                for key,offsets in layouts.items():
                     height,owners = probe(scene,np.vstack((sites,midpoints)),offsets*1e-6)
                     if not np.isfinite(height).all() or not (owners=="bushing-1-4").all():
                         raise ValueError("Unexpected target in layout comparison")
@@ -214,7 +232,12 @@ def study(root, recovery=False, alignment=False, noise=False, registration=False
     if layout:
         source,exported = samples
         rows = []
-        for key,offsets in inspection_layouts().items():
+        for key,offsets in layouts.items():
+            if square_mask:
+                rows.append(dict(layout=key,offsets_um=offsets.tolist(),
+                                 source_max_mm=float(np.abs(source[key]).max()),
+                                 **mask_widths(source[key],exported[key],offsets)))
+                continue
             errors = np.abs(exported[key])
             rows.append(dict(layout=key,offsets_um=offsets.tolist(),
                              maximum_source_error_mm=float(np.abs(source[key]).max()),
@@ -245,6 +268,7 @@ if __name__=="__main__":
     import argparse
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--mask",dest="square_mask",action="store_true",help="Cover neighboring diagnostic rays with a square mask")
     mode.add_argument("--layout",action="store_true",help="Compare two nine-ray layouts under dropout")
     mode.add_argument("--dropout",action="store_true",help="Compare independent shifts and missing depth returns")
     mode.add_argument("--registration",action="store_true",help="Shift the nine-ray footprint at 90 degrees")

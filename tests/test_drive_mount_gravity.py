@@ -1702,3 +1702,43 @@ def test_workpiece_linear_acceleration_equivalent_world_force_and_path_mass_scal
     for bad in (None,[1,2],[0,float("nan"),0],[False,0,0]):
         with pytest.raises(ValueError,match="Payload acceleration"):
             run(payload_linear_acceleration_world_m_s2=bad)
+
+
+def test_quintic_workpiece_acceleration_independent_fk_differences_and_capacity_replay():
+    import numpy as np
+    from core.assembly import forward_kinematics,transform_point
+    from projects.manipulator.drive_mount_gravity import _arm_and_parts,_payload_point_acceleration
+    rows,masses,names=study_inputs()
+    for row in rows:
+        row.update(ratio=10.,blocked_output_transfer_factor=.5,motor_torque_rating_nm=40.,
+                   output_torque_rating_nm=150.,motor_continuous_torque_nm=20.)
+    arm,_,_=_arm_and_parts(rows,None)
+    a=np.array([.1,-.4,.3,.7,-.3,.2]); b=np.array([-.6,.7,.1,-.4,.2,-.7])
+    center=[.08,.03,.02]; duration=1.7
+    def position(t):
+        u=t/duration
+        q=a+(b-a)*(10*u**3-15*u**4+6*u**5)
+        return transform_point(forward_kinematics(arm,q).tool,center)
+    for u in (.25,.5,.75):
+        t=u*duration; h=.0001
+        q=a+(b-a)*(10*u**3-15*u**4+6*u**5)
+        v=(b-a)*30*u*u*(1-u)**2/duration
+        acc=(b-a)*60*u*(1-u)*(1-2*u)/duration**2
+        measured=(position(t+h)-2*position(t)+position(t-h))/h**2
+        calc=_payload_point_acceleration(forward_kinematics(arm,q),names,position(t),v,acc)
+        assert calc==pytest.approx(measured,abs=2e-7)
+    base=dict(tool_mass_kg=.4,tool_com_m=[.02,0,0],payload_kg=2.,payload_com_m=center)
+    path=dict(waypoints=["a","b"],intervals_per_segment=4,segment_durations_s=[duration],size_payload=True)
+    def run(p,**extra):
+        return drive_mount_gravity(rows,masses,{"a":a.tolist(),"b":b.tolist()},static_loads=dict(base,static_holding_path=p,**extra))["static_holding"]["static_holding_path"]
+    result=run(path)
+    witness=result["payload_capacity"]["peak"]["upper_witnesses"][0]
+    replay=drive_mount_gravity(rows,masses,{"site":witness["joint_angles_rad"]},static_loads=dict(base,
+        payload_linear_acceleration_world_m_s2=witness["payload_acceleration_world_m_s2"]),size_static_payload=True)
+    assert result["payload_capacity"]["peak"]["maximum_payload_kg"]==pytest.approx(replay["static_holding"]["payload_capacity"]["peak"]["maximum_payload_kg"])
+    endpoints=run(dict(path,intervals_per_segment=1))
+    assert all(v["peak"]["payload_acceleration_world_m_s2"]==[0]*3 for v in endpoints["by_joint"].values())
+    for bad in ([],None,[0],[-.1]):
+        with pytest.raises(ValueError): run(dict(path,segment_durations_s=bad))
+    with pytest.raises(ValueError): run(dict(path,payload_com_tolerance_m=[.001,0,0]))
+    with pytest.raises(ValueError): run(path,payload_linear_acceleration_world_m_s2=[0,0,0])

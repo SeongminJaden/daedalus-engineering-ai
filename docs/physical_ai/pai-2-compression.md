@@ -4883,6 +4883,33 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Contiguous loss of inspection rays
+
+A single occlusion can remove more than two neighboring rays. We
+modeled one closed square parallel to the XZ axes. Its position is
+adversarial. At each registration we retained export rays whose
+absolute height error exceeds 0.5 mm even after a favorable 25 µm
+correction. The smallest square covering those rays has side length
+equal to the larger of their X and Z spans. One isolated ray has
+zero span. Every source ray passed with the adverse correction.
+
+| Nine-ray layout | Required square side | Shifts retaining a discrepancy under a 0.30 mm square |
+| --- | ---: | ---: |
+| Regular | 0 mm | 0/841 |
+| Focused | 0.15 mm | 0/841 |
+| Extended | 0.40 mm | 841/841 |
+
+The extended pattern moves one ray from (925, 25) to (1250, 0) µm.
+This widens the footprint from 2 to 2.25 mm while preserving its
+height. Maximum source error rises from 0.314 to 0.422 mm. The same
+widths held at the 441 shifts and 400 intervening midpoints. The
+model discards covered samples. It excludes rotated masks, occluder
+depth returns and finite sensor spot sizes.
+
+Run `python -m scripts.check_hinge_scan --mask` for the
+[layout coordinates and mask counts](hinge-web-413-mask.json).
+The pattern was selected on these archived meshes.
+
 ### Placing nine rays for redundancy
 
 The regular grid depended on one ray near the positive X edge. We kept

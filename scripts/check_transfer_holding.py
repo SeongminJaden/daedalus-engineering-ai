@@ -5,7 +5,7 @@ from pathlib import Path
 from projects.manipulator.drive_mount_gravity import drive_mount_gravity, read_bom
 
 
-def study(data, *, placement=False, capacity=False, acceleration=False):
+def study(data, *, placement=False, capacity=False, acceleration=False, timed=False):
     def read(key):
         return json.loads((data/f"offset-grip-{key}.json").read_text())
 
@@ -27,6 +27,19 @@ def study(data, *, placement=False, capacity=False, acceleration=False):
     ]:
         lead = dict(name="lead",point_m=[.11,y,0],anchor_world_m=anchor,
                     rest_length_m=rest,stiffness_n_m=.5,max_extension_m=.15,max_tension_n=.08)
+        if timed:
+            if rest!=.37:
+                continue
+            for duration in (1,2,4,8,16):
+                for n in (40,80):
+                    spec = dict(waypoints=route,intervals_per_segment=n,segment_durations_s=[duration]*2,
+                                size_payload=True)
+                    trial = dict(load,payload_com_m=[-.1045,*load["payload_com_m"][1:]],spring_tethers=[lead],
+                                 static_holding_path=spec)
+                    path = drive_mount_gravity(bom,masses,poses,static_loads=trial)["static_holding"]["static_holding_path"]
+                    rows.append(dict(center_m=trial["payload_com_m"],inputs=spec,samples=path["samples_evaluated"],
+                                     capacity=path["payload_capacity"]))
+            continue
         if acceleration:
             if rest!=.37:
                 continue
@@ -70,6 +83,7 @@ if __name__=="__main__":
     import argparse
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--timed",action="store_true",help="Derive payload acceleration from timed joint motion")
     mode.add_argument("--acceleration",action="store_true",help="Compare prescribed payload inertial loads")
     mode.add_argument("--capacity",action="store_true",help="Compare waypoint and path payload limits")
     mode.add_argument("--placement",action="store_true",help="Screen payload placement on the 370 mm route")

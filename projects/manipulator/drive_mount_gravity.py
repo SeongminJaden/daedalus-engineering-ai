@@ -1316,7 +1316,20 @@ def _sample_tether_path(arm,cases,tethers,spec):
     return dict(inputs=spec,samples_evaluated=1+(len(path)-1)*n,tethers=peaks,peak_holding_by_joint=holding_peaks,all_limits_pass=all(verdicts) if verdicts else None)
 
 
-def _holding_assessment(arm,rows,cases,load,size_payload,com_axis,direction,box,tolerance,path_tolerance=None,capacity_sink=None):
+def _payload_point_acceleration(fk,names,point,qd,qdd):
+    """Rigid serial revolute chain acceleration, resolved in world coordinates."""
+    omega,alpha,linear = np.zeros(3),np.zeros(3),np.zeros(3)
+    for i,name in enumerate(names):
+        axis = fk.joint_axes[name]
+        alpha += axis*qdd[i]+np.cross(omega,axis)*qd[i]
+        omega += axis*qd[i]
+        endpoint = fk.joint_origins[names[i+1]] if i+1<len(names) else point
+        span = endpoint-fk.joint_origins[name]
+        linear += np.cross(alpha,span)+np.cross(omega,np.cross(omega,span))
+    return linear
+
+
+def _holding_assessment(arm,rows,cases,load,size_payload,com_axis,direction,box,tolerance,path_tolerance=None,capacity_sink=None,motion=None):
     density = get_material(arm.material_id).density_kg_m3
     g = gravity_vector()
     inertia_key = "payload_linear_acceleration_world_m_s2"
@@ -1374,6 +1387,10 @@ def _holding_assessment(arm,rows,cases,load,size_payload,com_axis,direction,box,
         q = increment["joint_angles_rad"]
         fk = forward_kinematics(arm,q)
         tool = fk.tool
+        if motion is not None:
+            qd,qdd = motion[label]
+            acceleration = _payload_point_acceleration(fk,names,transform_point(tool,load["payload_com_m"]),qd,qdd)
+            effective_gravity = g-acceleration
         components = dict(link_self_weight_nm=joint_torques(arm,q,density),
                           drive_housing_nm=[increment["holding_increment_nm"][j] for j in names])
         for component,mass_key,center_key in fixed_bodies:
@@ -1426,7 +1443,7 @@ def _holding_assessment(arm,rows,cases,load,size_payload,com_axis,direction,box,
             hardware_torque["spring_tethers"] = records
             components["tethers_nm"] = [math.fsum(r["holding_nm"][axis] for r in records.values()) for axis in names]
         origin_torque = -position_jacobian(arm,q,point_world=tool[:3,3]).T@effective_gravity
-        if inertia_key in load:
+        if inertia_key in load or motion is not None:
             payload_point = transform_point(tool,load["payload_com_m"])
             jac = position_jacobian(arm,q,point_world=payload_point)
             gravity_torque = (-jac.T@g)*load["payload_kg"]
@@ -1487,12 +1504,14 @@ def _holding_assessment(arm,rows,cases,load,size_payload,com_axis,direction,box,
                         output_headroom_nm=float(limit-abs(worst)),passes=abs(worst)<=limit,
                         continuous_output_headroom_nm=float(continuous_cap-abs(worst)) if continuous_cap is not None else None,
                         continuous_proxy_passes=abs(worst)<=continuous_cap if continuous_cap is not None else None)
-            if inertia_key in load:
+            if inertia_key in load or motion is not None:
                 row["workpiece_breakdown_nm"] = dict(gravity=float(gravity_torque[i]),linear_acceleration=float(acceleration_torque[i]))
             joints[axis] = row
             all_rows.append(row)
         poses[label] = dict(joints=joints,passes=all(r["passes"] for r in joints.values()))
         poses[label].update(hardware_torque)
+        if motion is not None:
+            poses[label]["payload_acceleration_world_m_s2"] = acceleration.tolist()
     worst = max(all_rows,key=lambda r:(r["utilization"] is None and not r["passes"],r["utilization"] or 0.))
     least = min(all_rows,key=lambda r:r["output_headroom_nm"])
     known = [r for r in all_rows if r["continuous_proxy_passes"] is not None]
@@ -1582,7 +1601,7 @@ def _mount_cases(arm,mounts,checked):
 def _static_holding_path(arm,rows,mounts,checked,load):
     spec = load["static_holding_path"]
     required = {"waypoints","intervals_per_segment"}
-    if not isinstance(spec,dict) or not required<=spec.keys() or spec.keys()-required-{"payload_com_tolerance_m","size_payload"}:
+    if not isinstance(spec,dict) or not required<=spec.keys() or spec.keys()-required-{"payload_com_tolerance_m","size_payload","segment_durations_s"}:
         raise ValueError("Static holding path requires named waypoints and intervals per segment")
     size = spec.get("size_payload",False)
     if type(size) is not bool:
@@ -1603,19 +1622,43 @@ def _static_holding_path(arm,rows,mounts,checked,load):
                 any(type(x) not in (int,float) or not math.isfinite(x) or x<0 for x in v)):
             raise ValueError("Path payload center tolerance requires three finite nonnegative half widths")
         tol = list(map(Fraction,v))
+    durations = spec.get("segment_durations_s")
+    if "segment_durations_s" in spec:
+        if (not isinstance(durations,(list,tuple)) or len(durations)!=len(path)-1 or
+                any(type(t) not in (int,float) or not math.isfinite(t) or t<=0 for t in durations)):
+            raise ValueError("Provide one positive finite duration per segment")
+        if "payload_linear_acceleration_world_m_s2" in load or (tol is not None and any(tol)):
+            raise ValueError("Timed payload acceleration requires a fixed center and excludes prescribed acceleration")
+    elapsed = 0.
     for index,(start,end) in enumerate(zip(path,path[1:])):
         a,b = np.array(checked[start]),np.array(checked[end])
         for first in range(1 if index else 0,n+1,32):
-            samples = {}
+            samples,motion = {},{}
             for i in range(first,min(n+1,first+32)):
                 t = i/n
                 label = str(index*n+i)
-                samples[label] = (a if i==0 else b if i==n else (1-t)*a+t*b).tolist()
+                progress = t
+                if durations is not None:
+                    duration = durations[index]
+                    progress = t**3*(10+t*(-15+6*t))
+                    qd = (b-a)*(30*t*t*(1-t)**2)/duration
+                    qdd = (b-a)*(60*t*(1-t)*(1-2*t))/duration/duration
+                    if not np.all(np.isfinite(qd)) or not np.all(np.isfinite(qdd)):
+                        raise ValueError("Segment duration produces nonfinite motion")
+                    motion[label] = (qd,qdd)
+                samples[label] = (a if i==0 else b if i==n else (1-progress)*a+progress*b).tolist()
                 if size:
                     sites[label] = dict(segment_index=index,start=start,end=end,fraction=t,joint_angles_rad=samples[label])
             poses = _mount_cases(arm,mounts,samples)
-            study = _holding_assessment(arm,rows,poses,loads,False,None,None,None,None,tol,(modes,gradients) if size else None)
+            study = _holding_assessment(arm,rows,poses,loads,False,None,None,None,None,tol,(modes,gradients) if size else None,motion if durations is not None else None)
             for label,record in study["poses"].items():
+                timing = {}
+                if durations is not None:
+                    time_fraction = (int(label)-index*n)/n
+                    timing = dict(time_s=elapsed+durations[index]*time_fraction,time_fraction=time_fraction,
+                                  payload_acceleration_world_m_s2=record["payload_acceleration_world_m_s2"])
+                    if size:
+                        sites[label].update(timing)
                 for axis,r in record["joints"].items():
                     variants = [(peaks,r)]
                     if tol is not None:
@@ -1630,13 +1673,15 @@ def _static_holding_path(arm,rows,mounts,checked,load):
                             elif current is None or headroom<current["headroom_nm"]:
                                 limit = min(r["gearbox_output_rating_nm"],r["blocked_motor_peak_output_nm" if peak else "blocked_motor_continuous_output_nm"])
                                 signed = r["signed_holding_nm"]
-                                target[axis][mode] = dict(segment_index=index,start=start,end=end,fraction=(int(label)-index*n)/n,
+                                target[axis][mode] = dict(**timing,segment_index=index,start=start,end=end,fraction=(int(label)-index*n)/n,
                                         joint_angles_rad=samples[label],signed_holding_nm=signed,components_nm=r["components_nm"],
                                         limit_nm=limit,headroom_nm=headroom,utilization=abs(signed)/limit if limit else None,
                                         limiting_criteria=r["limiting_criteria" if peak else "continuous_limiting_criteria"],
                                         passes=r["passes" if peak else "continuous_proxy_passes"])
                                 if target is robust:
                                     target[axis][mode]["payload_com_m"] = r["payload_com_m"]
+        if durations is not None:
+            elapsed += durations[index]
     def summary(peaks):
         rated = [p["continuous_proxy"] for p in peaks.values() if p["continuous_proxy"] is not None]
         continuous = False if any(not r["passes"] for r in rated) else True if len(rated)==len(peaks) else None

@@ -9100,3 +9100,24 @@ in world coordinates at every assessed pose, with no change to tool, fixture,
 housing or cable gravity. This equivalent point-load calculation excludes link
 and rotor dynamics, payload rotational inertia and trajectory-derived
 accelerations. Do not also enter the same inertial force as an external load.
+
+#### Derive workpiece acceleration from a timed joint path
+
+Inside `static_holding_path`, set `"segment_durations_s":[2,3]` for
+extended → folded → tilted. Remove any prescribed payload acceleration
+and use a fixed payload center. Each segment follows a rest-to-rest quintic
+in joint space with zero endpoint velocity and acceleration. Samples are
+uniformly spaced in **time**. At each sample the model propagates angular
+velocity and acceleration down the serial chain to the actual tool-local
+workpiece center, including offset-dependent centripetal terms.
+
+For the spring-free example with four intervals per segment the shoulder's
+largest sampled demand is **139.782485 N·m** at **3.5 s**, when the workpiece
+acceleration is **(−0.268637, 0.029305, −0.114436) m/s²** in world axes.
+Across the nine sampled sites the peak-rating payload ceiling is
+**13.213459 kg**. Governing torque and mass-limit witnesses retain the time
+and acceleration vector for a prescribed-load replay. One interval per
+segment samples only stationary endpoints. Denser sampling is needed to
+resolve interior peaks. Forces from link and rotor acceleration remain
+outside this workpiece-only load case. A nonzero center-tolerance box would
+change both acceleration and moment arm and requires a separate model.

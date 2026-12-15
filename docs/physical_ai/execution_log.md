@@ -12543,3 +12543,36 @@ retained three diagnostic rays on both sampled grids. Retest on a
 revised export before generalizing. The guide and queue were reviewed.
 All 13 reports remained New without replies. No new job or report.
 Balance 43 credits.
+
+### Timed transfer and payload inertia
+
+2026-12-15. We [derived workpiece acceleration](../../core/assembly/README.md#derive-workpiece-acceleration-from-a-timed-joint-path)
+for the folded → primary → tilted transfer. Each segment starts and
+ends at rest and follows a quintic joint trajectory. The 370 mm lead
+and fixed workpiece center (−104.5, 35.55, −0.59) mm remain in place.
+The 161-site results below use 80 uniform time intervals per leg.
+
+| Seconds per leg | Peak ceiling (kg) | Continuous proxy (kg) | Proxy constraint |
+| ---: | ---: | ---: | --- |
+| 1 | 2.629 | 1.576 | Base yaw |
+| 2 | 10.515 | 6.304 | Base yaw |
+| 4 | 37.195 | 20.635 | Elbow |
+| 8 | 37.195 | 20.656 | Elbow |
+| 16 | 37.195 | 20.661 | Elbow |
+
+At four seconds per leg the 20.61 kg workpiece has only 25 g of
+proxy reserve. Doubling the grid from 40 to 80 intervals per leg
+reduced that reserve by 1.03 g. This comparison uses the original
+blocked-output ratings. It omits speed-dependent motor limits,
+link and rotor inertia, workpiece rotation about its center, thermal
+duty and center uncertainty. It cannot select a safe cycle time.
+
+Run `python -m scripts.check_transfer_holding --timed` for
+[time and acceleration witnesses](offset-grip-transfer-timed.json).
+A separate regression compared the analytical acceleration to second
+differences of the world position and replayed a governing load.
+
+WEB jobs 413 and 400 [contiguous dropout](pai-2-compression.md#contiguous-loss-of-inspection-rays)
+showed the cost of clustering probes. Retest the wider footprint on a
+revised export. The guide and queue were reviewed. All 13 reports
+remained New without replies. No new upload or report. Balance 43 credits.
