@@ -707,3 +707,26 @@ def test_maximum_mounting_tolerance_replays_closed_and_open_limits():
         assert sizing["next_failing_mm"]==math.nextafter(limit,math.inf)
         assert study(gap,sizing["next_failing_mm"])["status"]==sizing["next_status"]!="feasible"
     assert study(10,0)["location_tolerance_sizing"]["maximum_tolerance_mm"] is None
+
+
+def test_pivot_shop_tolerance_selection_replays_each_distinct_option():
+    path = Path(__file__).resolve().parents[1]/"docs/physical_ai/transfer-shaft-collision.urdf"
+    spec = dict(mating_axis_pivot_x_mm=100,pocket_x_mm=(-1,201),housing_axis_tilt_deg=0,pin_axis_tilt_deg=0,
+                mating_pivot_window_mm=(90,110),size_mating_pivot_interval=True,pivot_grid_step_mm=100,
+                pivot_keepouts_mm=[(105,106)],pivot_bracket_overhangs_mm=(1,1),pivot_service_clearance_mm=.125)
+    def placement(**options):
+        fit = drawing.check_collision_fit(path,20,13,.08,**spec,**options)
+        return fit["mating_axis_tilt"]["pivot_design"]["placement"]
+    report = placement(pivot_shop_tolerances_mm=[4,3.875,3.5,3.875],pivot_location_tolerance_mm=4)
+    assert report["grid"]["count"]==0
+    catalog = report["shop_tolerance_selection"]
+    assert catalog["selected"]["tolerance_mm"]==3.875
+    assert [row["tolerance_mm"] for row in catalog["candidates"]]==[3.5,3.875,4]
+    for row in catalog["candidates"]:
+        direct = placement(pivot_location_tolerance_mm=row["tolerance_mm"])
+        assert (row["status"],row["available_count"],row["recommended_x_mm"])==(
+            direct["status"],direct["grid"]["count"],direct["grid"].get("recommended_x_mm"))
+    assert placement(pivot_shop_tolerances_mm=[4,5])["shop_tolerance_selection"]["selected"] is None
+    for invalid in ([],[-1],[True],[float("nan")]):
+        with pytest.raises(ValueError):
+            placement(pivot_shop_tolerances_mm=invalid)

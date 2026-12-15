@@ -2217,3 +2217,32 @@ def test_yaw_readings_reproduce_direction_loss_and_mesh_control():
                 assert retained(worst,report["stops"],report["counts"])==4
                 if part=="bushing-2-5":
                     assert [r["retained"] for r in rows]==[8,8,8,4,8,4,8]
+
+
+def test_height_reference_changes_counts_with_identical_scene_rays():
+    import hashlib
+    import json
+    from scripts.check_yaw_height import score
+
+    data = REFERENCE.parent
+    report = json.loads((data/"workcell-web-400-yaw-height.json").read_text())
+    for key,digest in report["inputs"].items():
+        assert hashlib.sha256((data/f"workcell-web-400-{key}.json").read_bytes()).hexdigest()==digest
+    assert report["stop"]==[180,-750] and report["gate_um"]==225
+    for filename,rows in report["results"].items():
+        assert len(rows)==21
+        for row in rows:
+            if row["shift_um"]==0:
+                assert row["known"]==row["nominal"]
+            if filename=="decoded.glb":
+                assert row["known"]["site"]==3
+                assert row["known"]["min_hits"]==(1 if row["yaw_deg"] in (-1,-5) else 2)
+                if row["shift_um"]==50:
+                    assert row["nominal"]["min_hits"]==0
+            else:
+                assert row["known"]["min_hits"]==row["nominal"]["min_hits"]==0
+    values = np.array(report["full_scene_um"]["decoded.glb"])[None,None,:]
+    for key,error,n in (("known",0,2),("nominal",50,0)):
+        actual = score(values-error,report["site_ids"],[[180,2]],[[35,-30]],225)
+        assert actual["min_hits"]==n
+        assert actual==report["results"]["decoded.glb"][2][key]

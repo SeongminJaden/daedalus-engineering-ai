@@ -4883,6 +4883,37 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Height reference at the 180-degree view
+
+At bushing-2-5, isolate the 180° view with −750 µm offset. For
+each of seven yaw errors, sample 33 tilts and 25 registration
+offsets at 880, 930 and 980 µm. Compare spot means reconstructed
+with the actual head height against the same rays reconstructed
+with a fixed 930 µm reference. Count absolute departures above
+225 µm. These are simulated readings at one stop.
+
+| Height (µm) | Minimum count at zero yaw, actual reference | Fixed reference |
+| ---: | ---: | ---: |
+| 880 | 2 | 3 |
+| 930 | 2 | 2 |
+| 980 | 2 | 0 |
+
+With actual height, site 3 sets the second-largest absolute departure
+at the limiting pose. At 930 µm it falls from 225.495 µm at zero yaw
+to 224.054 µm at −1°. The count drops to one at −1° and −5° at all
+three heights. At 980 µm a fixed reference gives a minimum of zero
+at every sampled yaw. The source minimum remains zero throughout.
+
+For an independent occlusion check, repeat the 980 µm zero-yaw pose
+on the complete scene with 2° tilt about azimuth 180° and registration
+(+35, −30) µm. Sites 2 and 3 give 242.075 and 225.396 µm. Subtracting
+50 µm hides both. All five means agree with the isolated bushing to
+within 0.000001 µm on each mesh. This check covers one pose only.
+Keep the 931 µm clearance control and record actual height separately.
+
+Run `python -m scripts.check_yaw_height` for the [sampled minima and
+full-scene spot means](workcell-web-400-yaw-height.json).
+
 ### Inspection readings under yaw error
 
 We replayed the [18-exposure schedule](#recovering-the-same-eleven-targets)

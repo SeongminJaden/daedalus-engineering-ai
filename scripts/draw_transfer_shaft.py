@@ -652,7 +652,7 @@ def check_collision_fit(path, housing_bore_mm, pin_diameter_mm, radial_clearance
                         mating_pivot_window_mm=None, size_mating_pivot_interval=False,
                         pivot_location_tolerance_mm=None, pivot_grid_step_mm=None, pivot_grid_origin_mm=None, pivot_keepouts_mm=None,
                         pivot_bracket_overhangs_mm=None, pivot_service_clearance_mm=None, size_pivot_service_clearance=False,
-                        size_pivot_location_tolerance=False):
+                        size_pivot_location_tolerance=False, pivot_shop_tolerances_mm=None):
     """Check coaxial cylindrical counterparts against the emitted axial box compound."""
     from xml.etree import ElementTree as ET
 
@@ -671,6 +671,12 @@ def check_collision_fit(path, housing_bore_mm, pin_diameter_mm, radial_clearance
         raise ValueError("Specify two ordered finite pivot mounting window coordinates")
     if size_mating_pivot_interval and (not has_window or any(v is None for v in angles)):
         raise ValueError("Pivot interval sizing requires a mounting window and both required tilt magnitudes")
+    if pivot_shop_tolerances_mm is not None:
+        if (not isinstance(pivot_shop_tolerances_mm,(list,tuple)) or not pivot_shop_tolerances_mm or
+                any(type(v) not in (int,float) or not math.isfinite(v) or v<0 for v in pivot_shop_tolerances_mm)):
+            raise ValueError("Supply a nonempty list of finite nonnegative shop tolerance half-widths")
+        if pivot_grid_step_mm is None:
+            raise ValueError("Shop tolerance selection requires a mounting grid")
     if size_pivot_location_tolerance and pivot_grid_step_mm is None:
         raise ValueError("Location tolerance sizing requires a mounting grid")
     if size_pivot_service_clearance and pivot_grid_step_mm is None:
@@ -903,6 +909,19 @@ def check_collision_fit(path, housing_bore_mm, pin_diameter_mm, radial_clearance
                                     pivot_service_clearance_mm,service_sizing)
                             placed = place(pivot_location_tolerance_mm,size_at,size_pivot_service_clearance)
                             report["mating_axis_tilt"]["pivot_design"]["placement"] = placed
+                            if pivot_shop_tolerances_mm is not None:
+                                candidates = []
+                                selected = None
+                                for error in sorted(set(pivot_shop_tolerances_mm)):
+                                    replay = place(error,lambda length: None)
+                                    grid = replay["grid"]
+                                    row = dict(tolerance_mm=error,status=replay["status"],available_count=grid["count"],
+                                               recommended_x_mm=grid.get("recommended_x_mm"),
+                                               recommended_index=grid.get("recommended_index"))
+                                    candidates.append(row)
+                                    if grid["count"]:
+                                        selected = row
+                                placed["shop_tolerance_selection"] = dict(selected=selected,candidates=candidates)
                             if size_pivot_location_tolerance:
                                 def trial(tolerance):
                                     return place(tolerance,lambda length: None)
@@ -1048,8 +1067,9 @@ if __name__ == "__main__":
     parser.add_argument("--pivot-service-clearance-mm",type=float,help="Minimum physical gap to both mounting window ends and every keep-out")
     parser.add_argument("--size-pivot-service-clearance",action="store_true",help="Maximize bracket clearance on the specified mounting grid")
     parser.add_argument("--size-pivot-location-tolerance",action="store_true",help="Size maximum symmetric axial mounting error at the required service clearance")
+    parser.add_argument("--pivot-shop-tolerances-mm",nargs="+",type=float,help="Available symmetric mounting tolerance half-widths in mm")
     args = parser.parse_args()
-    if (args.size_pivot_location_tolerance or args.size_pivot_service_clearance or any(v is not None for v in (args.pivot_location_tolerance_mm,args.pivot_grid_step_mm,args.pivot_grid_origin_mm,args.pivot_keepouts_mm,args.pivot_bracket_overhangs_mm,args.pivot_service_clearance_mm)) or args.size_mating_pivot_interval or args.mating_pivot_window_mm is not None or args.size_mating_axis_tilts or any(v is not None for v in (args.housing_axis_tilt_deg,args.pin_axis_tilt_deg,args.mating_axis_pivot_x_mm))) and not args.check_collision_fit:
+    if (args.pivot_shop_tolerances_mm is not None or args.size_pivot_location_tolerance or args.size_pivot_service_clearance or any(v is not None for v in (args.pivot_location_tolerance_mm,args.pivot_grid_step_mm,args.pivot_grid_origin_mm,args.pivot_keepouts_mm,args.pivot_bracket_overhangs_mm,args.pivot_service_clearance_mm)) or args.size_mating_pivot_interval or args.mating_pivot_window_mm is not None or args.size_mating_axis_tilts or any(v is not None for v in (args.housing_axis_tilt_deg,args.pin_axis_tilt_deg,args.mating_axis_pivot_x_mm))) and not args.check_collision_fit:
         parser.error("Mating-axis tilt requires --check-collision-fit")
     if (args.housing_axis_offset_mm is not None or args.pin_axis_offset_mm is not None) and not args.check_collision_fit:
         parser.error("Mating-axis offsets require --check-collision-fit")
@@ -1102,7 +1122,8 @@ if __name__ == "__main__":
                                              pivot_grid_origin_mm=args.pivot_grid_origin_mm,pivot_keepouts_mm=args.pivot_keepouts_mm,
                                              pivot_bracket_overhangs_mm=args.pivot_bracket_overhangs_mm,
                                              pivot_service_clearance_mm=args.pivot_service_clearance_mm,size_pivot_service_clearance=args.size_pivot_service_clearance,
-                                             size_pivot_location_tolerance=args.size_pivot_location_tolerance),indent=2,allow_nan=False))
+                                             size_pivot_location_tolerance=args.size_pivot_location_tolerance,
+                                             pivot_shop_tolerances_mm=args.pivot_shop_tolerances_mm),indent=2,allow_nan=False))
     elif args.collision_urdf:
         export_collision_urdf(root/"docs/physical_ai",args.collision_urdf,max_error_um=args.max_diametral_error_um,
                               manufacturing_envelope=args.manufacturing_envelope,center_offset_um=args.center_offset_um or 0.,

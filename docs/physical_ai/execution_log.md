@@ -14404,3 +14404,16 @@ the affected 180° view and test vertical shifts before revising the
 931 µm control. WEB guide reviewed. Sign-in still blocks checking
 replies and refreshing the last observed 13 pending reports and
 43 credits. No upload, report or credit use.
+
+### Shop tolerance selection and height reference
+
+2026-12-16 KST. Of ±1.5, ±1.75 and ±2 mm, the static mounting
+model selects ±1.75 mm at X = 92 mm. The 3.25 mm worst-case
+service gap exceeds the requirement by 0.249 mm.
+
+The [job 400 height replay](pai-2-compression.md#height-reference-at-the-180-degree-view)
+isolates a loss of both outliers at one full-scene pose when a
+50 µm lift goes uncorrected. Next, quantify how much residual
+height error the six-stop decision can tolerate. WEB guide checked.
+Sign-in still blocks replies and a refresh of the last observed
+13 pending reports and 43 credits. No upload, report or credit use.
