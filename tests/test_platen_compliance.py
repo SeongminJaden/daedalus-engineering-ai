@@ -1898,3 +1898,20 @@ def test_normalized_peak_interior_gain_can_reverse_corner_decision():
                          bounds=list(zip(v*(1-e),v*(1+e))))
         assert result.success==possible
     assert all(r["always_within"]+r["always_above"]+r["uncertain"]==6561 for r in record["rows"])
+
+
+def test_fixed_calibration_counts_match_direct_full_grid():
+    from itertools import product
+    from scripts.check_peak_stiffness import fixed_gain_summary
+
+    web = np.array([[.4002,.3,.2998],[.29,.311,.399],[.39,.31,.30],[.42,.31,.27]])
+    source = np.full_like(web,1/3)
+    report = fixed_gain_summary(source,web)
+    gains = np.array(list(product(np.arange(9950,10051,5),repeat=3)))/10000
+    readings = gains[:,None,:]*web
+    over = readings.max(axis=-1)/readings.sum(axis=-1)>.4
+    totals = over.sum(axis=1)
+    assert report["minimum"]["over"]==totals.min()
+    assert report["maximum"]["over"]==totals.max()
+    assert report["most_changes"]["changed"]==(over!=(web.max(axis=1)>.4)).sum(axis=1).max()
+    assert report["calibrations"]==len(gains)==9261

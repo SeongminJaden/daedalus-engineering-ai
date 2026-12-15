@@ -1,0 +1,37 @@
+{
+  "job": 400,
+  "center": 13,
+  "error": 0.005,
+  "step": 0.0005,
+  "calibrations": 9261,
+  "settings": 6561,
+  "nominal_over": 6280,
+  "uncertain": 259,
+  "minimum": {
+    "over": 6185,
+    "changed": 95,
+    "gains": [
+      0.9955,
+      1.005,
+      0.995
+    ]
+  },
+  "maximum": {
+    "over": 6331,
+    "changed": 85,
+    "gains": [
+      1.005,
+      0.995,
+      0.995
+    ]
+  },
+  "most_changes": {
+    "over": 6185,
+    "changed": 95,
+    "gains": [
+      0.9955,
+      1.005,
+      0.995
+    ]
+  }
+}

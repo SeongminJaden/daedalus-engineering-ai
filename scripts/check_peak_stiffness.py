@@ -91,7 +91,34 @@ def gain_summary(a,b,phases,angles,ratios):
                 gains=gains.tolist(),missed=int(missed.sum())))
 
 
-def study(data,*,local=False,opposite=False,leaders=False,screen=False,gain=False):
+def fixed_gain_summary(source,web):
+    """Use one calibration for every matched setting and both geometries."""
+    error = .005
+    _,upper_source = normalized_bounds(source,error)
+    if upper_source.max()>.4:
+        raise ValueError("Source may exceed the bound")
+    lower,upper = normalized_bounds(web,error)
+    uncertain = (lower<=.4)&(upper>.4)
+    values = web[uncertain]
+    baseline = values.max(axis=1)>.4*values.sum(axis=1)
+    fixed = int((lower>.4).sum())
+    levels = np.arange(9950,10051,5)
+    gains = np.array(list(product(levels,repeat=3)))/10000
+    cases = []
+    for triple in gains:
+        v = values*triple
+        over = v.max(axis=1)>.4*v.sum(axis=1)
+        cases.append((fixed+int(over.sum()),int((over!=baseline).sum()),triple.tolist()))
+    def result(row):
+        return dict(over=row[0],changed=row[1],gains=row[2])
+    return dict(error=error,step=.0005,calibrations=len(cases),settings=int(lower.size),
+                nominal_over=fixed+int(baseline.sum()),uncertain=int(uncertain.sum()),
+                minimum=result(min(cases)),maximum=result(max(cases)),
+                most_changes=result(max(cases,key=lambda r:r[1])))
+
+
+def study(data,*,local=False,opposite=False,leaders=False,screen=False,gain=False,fixed_gain=False):
+    gain = gain or fixed_gain
     leaders = leaders or gain
     leaders = leaders or screen
     opposite = opposite or leaders
@@ -120,6 +147,8 @@ def study(data,*,local=False,opposite=False,leaders=False,screen=False,gain=Fals
             count = int(((a[i].max(axis=-1)<=.4)&(b[i].max(axis=-1)<=.4)).sum())
             if row["phase_deg"]!=phases[i] or count!=archive["per_phase"]-row["crossings"]-row["reverse"]-row["both_over"]:
                 raise ValueError("Changed phase controls")
+        if fixed_gain:
+            return dict(job=prior["job"],center=prior["center"],**fixed_gain_summary(a,b))
         if gain:
             return dict(job=prior["job"],center=prior["center"],**gain_summary(a,b,phases,angles,ratios))
         summarize = screen_summary if screen else leader_summary
@@ -172,4 +201,5 @@ if __name__=="__main__":
     parser.add_argument("--leaders",action="store_true",help="Compare busiest rollers below the bound on the opposite grid")
     parser.add_argument("--screen",action="store_true",help="Include channel error in the 40% screen")
     parser.add_argument("--gain",action="store_true",help="Normalize channels with independent multiplicative errors")
+    parser.add_argument("--fixed-gain",action="store_true",help="Use the same calibration at every setting")
     print(json.dumps(study(Path("docs/physical_ai"),**vars(parser.parse_args())),indent=2,allow_nan=False))

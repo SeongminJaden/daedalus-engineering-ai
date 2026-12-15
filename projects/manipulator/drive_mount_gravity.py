@@ -1011,6 +1011,84 @@ def _cable_routes(routes):
                 total_mass_kg=mass,com_m=center)
 
 
+def _segment_box_distance(a,b,lo,hi):
+    """Exact squared distance and earliest minimizing segment parameter."""
+    delta = [y-x for x,y in zip(a,b)]
+    breaks = {Fraction(0),Fraction(1)}
+    for x,d,left,right in zip(a,delta,lo,hi):
+        if d:
+            for face in (left,right):
+                t = (face-x)/d
+                if 0<t<1:
+                    breaks.add(t)
+    ordered = sorted(breaks)
+    candidates = set(breaks)
+    for left,right in zip(ordered,ordered[1:]):
+        midpoint = (left+right)/2
+        linear = quadratic = 0
+        for x,d,low,high in zip(a,delta,lo,hi):
+            position = x+midpoint*d
+            if position<low or position>high:
+                face = low if position<low else high
+                linear += (x-face)*d
+                quadratic += d*d
+        if quadratic and left < -linear/quadratic < right:
+            candidates.add(-linear/quadratic)
+    def evaluate(t):
+        p = [x+t*d for x,d in zip(a,delta)]
+        q = [max(left,min(x,right)) for x,left,right in zip(p,lo,hi)]
+        return _squared_distance(p,q),t,p,q
+    return min(evaluate(t) for t in candidates)
+
+
+def _cable_clearance(routes,spec):
+    if not routes or not isinstance(spec,dict) or set(spec)!={"routes","obstacles"}:
+        raise ValueError("Cable clearance requires named routes and tool-frame box obstacles")
+    requirements,obstacles = spec["routes"],spec["obstacles"]
+    by_name = {r["name"]:r for r in routes["items"]}
+    if not isinstance(requirements,dict) or not requirements or requirements.keys()-by_name.keys():
+        raise ValueError("Select at least one existing cable route for clearance")
+    if not isinstance(obstacles,list) or not obstacles:
+        raise ValueError("Cable clearance requires at least one box obstacle")
+    boxes = {}
+    def number(v):
+        return type(v) in (float,int) and math.isfinite(v)
+    for box in obstacles:
+        if not isinstance(box,dict) or set(box)!={"name","center_m","dimensions_m"}:
+            raise ValueError("Each box requires a name, center and dimensions")
+        name = box["name"]
+        if not isinstance(name,str) or not name.strip() or name in boxes:
+            raise ValueError("Obstacle names must be nonempty and unique")
+        for key in ("center_m","dimensions_m"):
+            v = box[key]
+            if not isinstance(v,(list,tuple)) or len(v)!=3 or not all(number(n) for n in v):
+                raise ValueError("Box center and dimensions require three finite coordinates")
+        if min(box["dimensions_m"])<=0:
+            raise ValueError("Box dimensions must be positive")
+        center = [Fraction(str(v)) for v in box["center_m"]]
+        half = [Fraction(str(v))/2 for v in box["dimensions_m"]]
+        boxes[name] = ([c-h for c,h in zip(center,half)],[c+h for c,h in zip(center,half)])
+    results = []
+    for name,limits in requirements.items():
+        if (not isinstance(limits,dict) or set(limits)!={"radius_m","min_clearance_m"}
+                or not all(number(v) for v in limits.values()) or limits["radius_m"]<=0 or limits["min_clearance_m"]<0):
+            raise ValueError("Cable clearance requires positive radius and nonnegative clearance")
+        radius,clearance = (Fraction(str(limits[k])) for k in ("radius_m","min_clearance_m"))
+        points = [[Fraction(str(v)) for v in p] for p in by_name[name]["points_m"]]
+        for obstacle,(lo,hi) in boxes.items():
+            checks = (_segment_box_distance(a,b,lo,hi) for a,b in zip(points,points[1:]))
+            index,(squared,t,p,q) = min(enumerate(checks),key=lambda pair:pair[1][0])
+            distance = math.hypot(*(float(x-y) for x,y in zip(p,q)))
+            def margin(threshold):
+                return float((squared-threshold**2)/(Fraction.from_float(distance)+threshold))
+            results.append(dict(route=name,obstacle=obstacle,segment_index=index,segment_fraction=float(t),
+                                centerline_point_m=list(map(float,p)),box_point_m=list(map(float,q)),
+                                centerline_distance_m=distance,surface_clearance_m=margin(radius),
+                                margin_m=margin(radius+clearance),passes=squared>=(radius+clearance)**2))
+    return dict(inputs=spec,pairs=results,governing_pair=min(results,key=lambda r:r["margin_m"]),
+                passes=all(row["passes"] for row in results))
+
+
 def _holding_assessment(arm,rows,cases,load,size_payload,com_axis,direction,box,tolerance):
     density = get_material(arm.material_id).density_kg_m3
     g = gravity_vector()
@@ -1029,7 +1107,7 @@ def _holding_assessment(arm,rows,cases,load,size_payload,com_axis,direction,box,
         load.update(fixture_mass_kg=block["mass_kg"],fixture_com_m=block.get("com_m",block["center_m"]))
     if load.keys()&fixture_fields and not fixture_fields<=load.keys():
         raise ValueError("Supply fixture_mass_kg and fixture_com_m together")
-    if not fields<=load.keys() or load.keys()-fields-fixture_fields-{"section_overrides_m","bolt_hardware","cable_routes"}:
+    if not fields<=load.keys() or load.keys()-fields-fixture_fields-{"section_overrides_m","bolt_hardware","cable_routes","cable_clearance"}:
         raise ValueError("Supply both tool and payload masses and local centers")
     fixed_bodies = [("tool_nm","tool_mass_kg","tool_com_m")]
     if fixture_fields<=load.keys():
@@ -1137,6 +1215,8 @@ def _holding_assessment(arm,rows,cases,load,size_payload,com_axis,direction,box,
         result["bolt_hardware"] = bolts
     if cables is not None:
         result["cable_routes"] = cables
+    if "cable_clearance" in load:
+        result["cable_clearance"] = _cable_clearance(cables,load["cable_clearance"])
     if block is not None:
         result["fixture_block"] = block
     studies = []

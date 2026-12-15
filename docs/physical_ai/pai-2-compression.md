@@ -3424,6 +3424,32 @@ Run `python -m scripts.check_peak_stiffness --gain` for the
 The gain ranges are illustrative. They describe per-setting uncertainty
 and give no frequency estimate for a fixed calibration across a production run.
 
+#### One calibration for the entire grid
+
+The previous 259 uncertain decisions allowed each setting to use a
+different calibration. We held each channel gain fixed across the
+entire opposite grid and both geometries. The three gains independently
+took 21 values from 0.995 to 1.005 in steps of 0.0005. The source peak
+stayed within 40% throughout, so only decoded decisions could change.
+
+| Gains, left to right | Decoded peak above 40% | Decisions changed from unit gain |
+| --- | ---: | ---: |
+| 1, 1, 1 | 6,280 | 0 |
+| 0.9955, 1.005, 0.995 | 6,185 | 95 |
+| 1.005, 0.995, 0.995 | 6,331 | 85 |
+
+The largest change count among 9,261 calibrations was 95. In the
+last row 68 settings moved above the limit and 17 moved below or
+onto it. Counting only the net increase of 51 would hide 34 changes.
+These extrema apply to sampled calibrations. No continuous optimum
+or error distribution is assumed.
+
+Run `python -m scripts.check_peak_stiffness --fixed-gain` for the
+[calibration comparison](workcell-web-400-fixed-gain-13.json).
+Per-setting bounds exclude invariant decisions before the sweep.
+A regression compares that reduction with direct evaluation of
+all calibration triples on a smaller control.
+
 #### Which roller profiles reproduce the high central load?
 
 We evaluated all eight combinations of source and WEB roller profiles

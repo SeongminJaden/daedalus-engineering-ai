@@ -8800,3 +8800,33 @@ and each joint's aggregate `cables_nm` contribution. All route vertices must
 move rigidly with the tool. Gravity from cable runs on upstream links,
 slack, sag, connector masses, and tension across joints need separate inputs
 or models.
+
+#### Check a tool-fixed route against a box
+
+Add `cable_clearance` to the static loads file. Select each assessed route
+by name and specify its outer radius and minimum surface gap. Each obstacle
+is a solid box aligned with tool XYZ. The following clamp has 10 mm sides.
+
+```sh
+jq '.cable_clearance={routes:{sensor:{radius_m:.002,min_clearance_m:.003}},
+    obstacles:[{name:"clamp",center_m:[.04,.01,0],dimensions_m:[.01,.01,.01]}]}' \
+    /tmp/daedalus-cable-loads.json > /tmp/daedalus-cable-clearance.json
+d=docs/physical_ai
+.venv/bin/python -m projects.manipulator.drive_mount_gravity \
+  "$d/offset-grip-flex-bom.csv" "$d/offset-grip-flex-masses.json" \
+  "$d/offset-grip-mount-poses.json" --static-loads /tmp/daedalus-cable-clearance.json \
+  | jq '.static_holding.cable_clearance'
+```
+
+On the 80 mm X segment, the first closest point is (35, 0, 0) mm. The box
+face at (35, 5, 0) mm leaves **3 mm clearance** after subtracting the 2 mm
+cable radius, exactly the specified minimum. Moving the box 1 mm toward the
+route leaves only 2 mm. The checker partitions each segment at box-face
+crossings and minimizes squared point-to-box distance on each interval,
+including interior closest points on oblique segments.
+
+The witness includes segment index, parameter and both tool-frame points.
+A cable is modeled as a union of straight, constant-radius capsules. Negative
+surface clearance indicates overlap. When the centerline enters a box its
+distance to the solid is zero. This signed clearance is not a penetration-depth
+measurement. The independent gravity verdict and route geometry stay unchanged.

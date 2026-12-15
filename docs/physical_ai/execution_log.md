@@ -12089,3 +12089,38 @@ WEB job 400 [normalized load shares](pai-2-compression.md#gain-errors-in-normali
 revealed 61 ambiguous settings missed by endpoint testing at ±0.5%
 gain error. The guide and all 13 New reports were checked. No replies,
 uploads or new submissions. Balance remained 43 credits.
+
+### Cable clearance and payload at fixed endpoints
+
+Keep the tool-frame endpoints at X = 20 and 200 mm on the X axis.
+Vary the lateral offset of the middle run from 44 to 68 mm on each
+side in 1 mm increments. Cable length varies with offset at 300 g/m.
+Assume a 4 mm radius and require 2 mm surface clearance. Two hypothetical
+boxes span X = 50–170 mm and Z = −20 to 20 mm. The housing occupies
+Y = −55 to 42 mm and the rail occupies Y = −80 to −70 mm.
+
+Nine of 50 offsets passed both clearance and placement-tolerant
+static capacity. On the negative side, −64 through −61 mm passed.
+On the positive side, +48 through +52 mm passed. At +53 mm the
+clearance margin is 5 mm but payload reserve is −1.58 g.
+
+| Y offset | Extra clearance | Static reserve | Limiting joint |
+| ---: | ---: | ---: | --- |
+| −62 mm | 1 mm | 227.77 g | Tilted wrist roll |
+| −63 mm | 1 mm | 228.61 g | Extended elbow |
+| +50 mm | 2 mm | 5.54 g | Tilted wrist roll |
+
+The −63 mm route has the largest sampled reserve. The rail governs
+clearance there. The polylines have sharp turns and assume rigid
+attachment. Next check bend radii and the resulting path lengths
+before treating a candidate as routable.
+
+Run `python -m scripts.check_gripper_cables --clearance` for the
+[offset comparison](offset-grip-routing.json). The [segment check](../../core/assembly/README.md#check-a-tool-fixed-route-against-a-box)
+reports the closest points. Independent face-distance calculations
+agreed for all 50 routes.
+
+WEB job 400 [fixed calibration](pai-2-compression.md#one-calibration-for-the-entire-grid)
+changed at most 95 decisions on the sampled gain grid. Guide and queue
+checked. All 13 reports remained New without replies. No submissions
+or service runs. Balance remained 43 credits.

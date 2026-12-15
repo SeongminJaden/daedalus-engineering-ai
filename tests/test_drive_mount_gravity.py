@@ -1234,3 +1234,36 @@ def test_cable_route_segmentation_invariance_and_invalid_inputs():
                     [dict(route,points_m=[[0,0,0],[0,0,0]])],[dict(route,points_m=[[0,0,0],[0,float("inf"),0]])]):
         with pytest.raises(ValueError):
             _cable_routes(invalid)
+
+
+def test_oblique_cable_box_clearance_at_interior_edge_vs_endpoints():
+    from projects.manipulator.drive_mount_gravity import _cable_clearance,_cable_routes
+    routes=_cable_routes([dict(name="sensor",linear_density_kg_m=.1,points_m=[[.02,.05,0],[.06,.02,0]])])
+    spec=dict(routes={"sensor":dict(radius_m=.003,min_clearance_m=.035)},
+              obstacles=[dict(name="box",center_m=[0,0,0],dimensions_m=[.02]*3)])
+    out=_cable_clearance(routes,spec)
+    row=out["governing_pair"]
+    assert out["passes"] and row["margin_m"]==0
+    assert row["segment_fraction"]==pytest.approx(8/25)
+    assert row["centerline_point_m"]==pytest.approx([.0328,.0404,0])
+    assert row["box_point_m"]==[.01,.01,0]
+    assert math.dist(row["centerline_point_m"],row["box_point_m"])==pytest.approx(.038)
+    assert not _cable_clearance(routes,dict(spec,routes={"sensor":dict(radius_m=.003,min_clearance_m=.0350001)}))["passes"]
+    routes["items"][0]["points_m"]=[[.02,.05,.02],[.06,.02,.02]]
+    corner=_cable_clearance(routes,spec)["governing_pair"]
+    assert corner["box_point_m"]==[.01,.01,.01]
+    assert corner["centerline_distance_m"]==pytest.approx(math.hypot(.038,.01))
+
+
+def test_cable_polyline_box_crossing_and_validation():
+    from projects.manipulator.drive_mount_gravity import _cable_clearance,_cable_routes
+    routes=_cable_routes([dict(name="s",linear_density_kg_m=1,points_m=[[2,2,0],[2,0,0],[-2,0,0]])])
+    box=dict(name="box",center_m=[0,0,0],dimensions_m=[1,1,1])
+    spec=dict(routes={"s":dict(radius_m=.02,min_clearance_m=0)},obstacles=[box])
+    hit=_cable_clearance(routes,spec)["governing_pair"]
+    assert not hit["passes"] and hit["segment_index"]==1 and hit["segment_fraction"]==.375
+    assert hit["surface_clearance_m"]==-.02 and hit["centerline_point_m"]==hit["box_point_m"]
+    for patch in (dict(routes={"bad":{}}),dict(routes={"s":dict(radius_m=0,min_clearance_m=0)}),
+                  dict(obstacles=[]),dict(obstacles=[box,box]),dict(obstacles=[dict(box,dimensions_m=[0,2,2])])):
+        with pytest.raises(ValueError):
+            _cable_clearance(routes,dict(spec,**patch))
