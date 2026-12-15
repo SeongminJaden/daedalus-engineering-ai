@@ -1,0 +1,771 @@
+{
+  "inputs": {
+    "alternate-order": "0f89ad4a242f67e9fef8c696b0bcacc86d2620a5f7bcfd77ac570109089ef7b4",
+    "schedule-travel": "5534b13d4d55136fb2ae68b8caf8e874a110073673d870ebfe4b5dcfa5900d2b",
+    "five-stop": "f87ae1749bcaa46ba2a42588b77aa314cdd5f3fdc62a01c55756512c024d6091",
+    "diagonal": "7d8cd463731f2d7ccfc451f9afe947e39ad2958d6ede85adaabe66fa87300bbb",
+    "recovery-routes": "ee125a3d0d0fa023a638720ce37a4b7f7eb87e93b57e37d25024c016f7d1111a",
+    "dropout-travel": "3abaf99b77af96014b6128dd75fe6af93744a4788ec63a144e8daaba74ec35c8",
+    "route-witness": "778db9f49045a33d3b0d46c96157242549533a774c6f2fa794dc5d1be86cb837"
+  },
+  "cases": [
+    {
+      "speed_mm_s": 50,
+      "acceleration_mm_s2": 500,
+      "roll_speed_deg_s": 90,
+      "paired": {
+        "time_s": 0.1291287102646208,
+        "yaw_deg": 48.00136028662879,
+        "tracking_error_deg": 2.2,
+        "drift_um": [
+          -2.9464822745740094,
+          -3.0566128348073107
+        ],
+        "vertex_local_um": [
+          -5331.097230761142,
+          -99.77999433398534,
+          1890.6560241444558
+        ],
+        "normal_gap_um": {
+          "workcell.glb": 702.19780452349,
+          "decoded.glb": 238.71623519311458
+        }
+      },
+      "order": [
+        0,
+        2,
+        3,
+        6,
+        5
+      ],
+      "timings": [
+        {
+          "settle_ms": 5,
+          "total_ms": 4726.725063,
+          "runner_up_ms": 4739.815769,
+          "savings_ms": 24.377543
+        },
+        {
+          "settle_ms": 10,
+          "total_ms": 4751.725063,
+          "runner_up_ms": 4766.410755,
+          "savings_ms": 24.377543
+        },
+        {
+          "settle_ms": 15,
+          "total_ms": 4776.725063,
+          "runner_up_ms": 4791.410755,
+          "savings_ms": 24.377543
+        },
+        {
+          "settle_ms": 20,
+          "total_ms": 4801.725063,
+          "runner_up_ms": 4816.410755,
+          "savings_ms": 24.377543
+        }
+      ],
+      "results": {
+        "workcell.glb": {
+          "bushing-0-0": {
+            "any_yaw_margin_um": 582.5781569361538,
+            "limiting_leg": 1
+          },
+          "bushing-0-1": {
+            "any_yaw_margin_um": 582.5781569361538,
+            "limiting_leg": 1
+          },
+          "bushing-0-2": {
+            "any_yaw_margin_um": 582.5781569361538,
+            "limiting_leg": 1
+          },
+          "bushing-0-3": {
+            "any_yaw_margin_um": 582.5781569361538,
+            "limiting_leg": 1
+          },
+          "bushing-0-4": {
+            "any_yaw_margin_um": 582.5781569361538,
+            "limiting_leg": 1
+          },
+          "bushing-0-5": {
+            "any_yaw_margin_um": 582.5781569361538,
+            "limiting_leg": 1
+          },
+          "bushing-0-6": {
+            "any_yaw_margin_um": 582.5781569361538,
+            "limiting_leg": 1
+          },
+          "bushing-0-7": {
+            "any_yaw_margin_um": 582.5781569361538,
+            "limiting_leg": 1
+          },
+          "bushing-0-8": {
+            "any_yaw_margin_um": 582.5781569361538,
+            "limiting_leg": 1
+          },
+          "bushing-1-0": {
+            "any_yaw_margin_um": 582.5781569361538,
+            "limiting_leg": 1
+          },
+          "bushing-1-1": {
+            "any_yaw_margin_um": 582.5781569361538,
+            "limiting_leg": 1
+          },
+          "bushing-1-2": {
+            "any_yaw_margin_um": 582.5781569361538,
+            "limiting_leg": 1
+          },
+          "bushing-1-3": {
+            "any_yaw_margin_um": 582.5781569361538,
+            "limiting_leg": 1
+          },
+          "bushing-1-4": {
+            "any_yaw_margin_um": 582.5781569361538,
+            "limiting_leg": 1
+          },
+          "bushing-1-5": {
+            "any_yaw_margin_um": 582.5781569361538,
+            "limiting_leg": 1
+          },
+          "bushing-1-6": {
+            "any_yaw_margin_um": 582.5781569361538,
+            "limiting_leg": 1
+          },
+          "bushing-1-7": {
+            "any_yaw_margin_um": 582.5781569361538,
+            "limiting_leg": 1
+          },
+          "bushing-1-8": {
+            "any_yaw_margin_um": 582.5781569361538,
+            "limiting_leg": 1
+          },
+          "bushing-2-0": {
+            "any_yaw_margin_um": 582.5781569361538,
+            "limiting_leg": 1
+          },
+          "bushing-2-1": {
+            "any_yaw_margin_um": 582.5781569361538,
+            "limiting_leg": 1
+          },
+          "bushing-2-2": {
+            "any_yaw_margin_um": 582.5781569361538,
+            "limiting_leg": 1
+          },
+          "bushing-2-3": {
+            "any_yaw_margin_um": 582.5781569361538,
+            "limiting_leg": 1
+          },
+          "bushing-2-4": {
+            "any_yaw_margin_um": 582.5781569361538,
+            "limiting_leg": 1
+          },
+          "bushing-2-5": {
+            "any_yaw_margin_um": 582.5781569361538,
+            "limiting_leg": 1
+          },
+          "bushing-2-6": {
+            "any_yaw_margin_um": 582.5781569361538,
+            "limiting_leg": 1
+          },
+          "bushing-2-7": {
+            "any_yaw_margin_um": 582.5781569361538,
+            "limiting_leg": 1
+          },
+          "bushing-2-8": {
+            "any_yaw_margin_um": 582.5781569361538,
+            "limiting_leg": 1
+          },
+          "bushing-3-0": {
+            "any_yaw_margin_um": 582.5781569361538,
+            "limiting_leg": 1
+          },
+          "bushing-3-1": {
+            "any_yaw_margin_um": 582.5781569361538,
+            "limiting_leg": 1
+          },
+          "bushing-3-2": {
+            "any_yaw_margin_um": 582.5781569361538,
+            "limiting_leg": 1
+          },
+          "bushing-3-3": {
+            "any_yaw_margin_um": 582.5781569361538,
+            "limiting_leg": 1
+          },
+          "bushing-3-4": {
+            "any_yaw_margin_um": 582.5781569361538,
+            "limiting_leg": 1
+          },
+          "bushing-3-5": {
+            "any_yaw_margin_um": 582.5781569361538,
+            "limiting_leg": 1
+          },
+          "bushing-3-6": {
+            "any_yaw_margin_um": 582.5781569361538,
+            "limiting_leg": 1
+          },
+          "bushing-3-7": {
+            "any_yaw_margin_um": 582.5781569361538,
+            "limiting_leg": 1
+          },
+          "bushing-3-8": {
+            "any_yaw_margin_um": 582.5781569361538,
+            "limiting_leg": 1
+          }
+        },
+        "decoded.glb": {
+          "bushing-0-0": {
+            "any_yaw_margin_um": 563.683484542355,
+            "limiting_leg": 1
+          },
+          "bushing-0-1": {
+            "any_yaw_margin_um": 483.0980048060269,
+            "limiting_leg": 3
+          },
+          "bushing-0-2": {
+            "any_yaw_margin_um": 241.4011702418179,
+            "limiting_leg": 1
+          },
+          "bushing-0-3": {
+            "any_yaw_margin_um": 483.0980048060269,
+            "limiting_leg": 2
+          },
+          "bushing-0-4": {
+            "any_yaw_margin_um": 483.0980048060269,
+            "limiting_leg": 2
+          },
+          "bushing-0-5": {
+            "any_yaw_margin_um": 402.57212971447416,
+            "limiting_leg": 1
+          },
+          "bushing-0-6": {
+            "any_yaw_margin_um": 563.683484542355,
+            "limiting_leg": 1
+          },
+          "bushing-0-7": {
+            "any_yaw_margin_um": 483.0980048060269,
+            "limiting_leg": 1
+          },
+          "bushing-0-8": {
+            "any_yaw_margin_um": 321.98664997814603,
+            "limiting_leg": 1
+          },
+          "bushing-1-0": {
+            "any_yaw_margin_um": 160.81569050548978,
+            "limiting_leg": 4
+          },
+          "bushing-1-1": {
+            "any_yaw_margin_um": 241.4011702418179,
+            "limiting_leg": 1
+          },
+          "bushing-1-2": {
+            "any_yaw_margin_um": 160.81569050548978,
+            "limiting_leg": 2
+          },
+          "bushing-1-3": {
+            "any_yaw_margin_um": 241.4011702418179,
+            "limiting_leg": 1
+          },
+          "bushing-1-4": {
+            "any_yaw_margin_um": 160.81569050548978,
+            "limiting_leg": 1
+          },
+          "bushing-1-5": {
+            "any_yaw_margin_um": 241.4011702418179,
+            "limiting_leg": 1
+          },
+          "bushing-1-6": {
+            "any_yaw_margin_um": 160.81569050548978,
+            "limiting_leg": 3
+          },
+          "bushing-1-7": {
+            "any_yaw_margin_um": 80.28981541393705,
+            "limiting_leg": 1
+          },
+          "bushing-1-8": {
+            "any_yaw_margin_um": 80.28981541393705,
+            "limiting_leg": 1
+          },
+          "bushing-2-0": {
+            "any_yaw_margin_um": 241.4011702418179,
+            "limiting_leg": 2
+          },
+          "bushing-2-1": {
+            "any_yaw_margin_um": 241.4011702418179,
+            "limiting_leg": 2
+          },
+          "bushing-2-2": {
+            "any_yaw_margin_um": 241.4011702418179,
+            "limiting_leg": 3
+          },
+          "bushing-2-3": {
+            "any_yaw_margin_um": 241.4011702418179,
+            "limiting_leg": 1
+          },
+          "bushing-2-4": {
+            "any_yaw_margin_um": 80.28981541393705,
+            "limiting_leg": 1
+          },
+          "bushing-2-5": {
+            "any_yaw_margin_um": 160.81569050548978,
+            "limiting_leg": 1
+          },
+          "bushing-2-6": {
+            "any_yaw_margin_um": 160.81569050548978,
+            "limiting_leg": 2
+          },
+          "bushing-2-7": {
+            "any_yaw_margin_um": 80.28981541393705,
+            "limiting_leg": 2
+          },
+          "bushing-2-8": {
+            "any_yaw_margin_um": 160.81569050548978,
+            "limiting_leg": 1
+          },
+          "bushing-3-0": {
+            "any_yaw_margin_um": 80.28981541393705,
+            "limiting_leg": 3
+          },
+          "bushing-3-1": {
+            "any_yaw_margin_um": 160.81569050548978,
+            "limiting_leg": 1
+          },
+          "bushing-3-2": {
+            "any_yaw_margin_um": 80.28981541393705,
+            "limiting_leg": 4
+          },
+          "bushing-3-3": {
+            "any_yaw_margin_um": 241.4011702418179,
+            "limiting_leg": 1
+          },
+          "bushing-3-4": {
+            "any_yaw_margin_um": -0.295664322391076,
+            "limiting_leg": 3,
+            "refined": [
+              {
+                "sequence": "simultaneous_start",
+                "drift_um": 200,
+                "legs": [
+                  {
+                    "translation": 81.51981885430837
+                  },
+                  {
+                    "translation": 80.28981541393705
+                  },
+                  {
+                    "translation": 0.9343391179802438
+                  },
+                  {
+                    "translation": 0.9343391179802438,
+                    "remaining_roll": 162.0456939458611
+                  },
+                  {
+                    "translation": 162.0456939458611,
+                    "remaining_roll": 402.57212971447416
+                  },
+                  {
+                    "translation": 403.8021331548455
+                  }
+                ],
+                "margin_um": 0.9343391179802438
+              }
+            ]
+          },
+          "bushing-3-5": {
+            "any_yaw_margin_um": 80.28981541393705,
+            "limiting_leg": 1
+          },
+          "bushing-3-6": {
+            "any_yaw_margin_um": 80.28981541393705,
+            "limiting_leg": 1
+          },
+          "bushing-3-7": {
+            "any_yaw_margin_um": 80.28981541393705,
+            "limiting_leg": 1
+          },
+          "bushing-3-8": {
+            "any_yaw_margin_um": 160.81569050548978,
+            "limiting_leg": 2
+          }
+        }
+      }
+    },
+    {
+      "speed_mm_s": 50,
+      "acceleration_mm_s2": 500,
+      "roll_speed_deg_s": 135,
+      "paired": {
+        "time_s": 0.1291287102646208,
+        "yaw_deg": 48.00136028662879,
+        "tracking_error_deg": 2.2,
+        "drift_um": [
+          -2.9464822745740094,
+          -3.0566128348073107
+        ],
+        "vertex_local_um": [
+          -5331.097230761142,
+          -99.77999433398534,
+          1890.6560241444558
+        ],
+        "normal_gap_um": {
+          "workcell.glb": 702.19780452349,
+          "decoded.glb": 238.71623519311458
+        }
+      },
+      "order": [
+        0,
+        2,
+        3,
+        6,
+        5
+      ],
+      "timings": [
+        {
+          "settle_ms": 5,
+          "total_ms": 4701.469935,
+          "runner_up_ms": 4714.560641,
+          "savings_ms": 37.005107
+        },
+        {
+          "settle_ms": 10,
+          "total_ms": 4726.469935,
+          "runner_up_ms": 4741.155626,
+          "savings_ms": 37.005107
+        },
+        {
+          "settle_ms": 15,
+          "total_ms": 4751.469935,
+          "runner_up_ms": 4766.155626,
+          "savings_ms": 37.005107
+        },
+        {
+          "settle_ms": 20,
+          "total_ms": 4776.469935,
+          "runner_up_ms": 4791.155626,
+          "savings_ms": 37.005107
+        }
+      ],
+      "results": {
+        "workcell.glb": {
+          "bushing-0-0": {
+            "any_yaw_margin_um": 582.5781569361538,
+            "limiting_leg": 1
+          },
+          "bushing-0-1": {
+            "any_yaw_margin_um": 582.5781569361538,
+            "limiting_leg": 1
+          },
+          "bushing-0-2": {
+            "any_yaw_margin_um": 582.5781569361538,
+            "limiting_leg": 1
+          },
+          "bushing-0-3": {
+            "any_yaw_margin_um": 582.5781569361538,
+            "limiting_leg": 1
+          },
+          "bushing-0-4": {
+            "any_yaw_margin_um": 582.5781569361538,
+            "limiting_leg": 1
+          },
+          "bushing-0-5": {
+            "any_yaw_margin_um": 582.5781569361538,
+            "limiting_leg": 1
+          },
+          "bushing-0-6": {
+            "any_yaw_margin_um": 582.5781569361538,
+            "limiting_leg": 1
+          },
+          "bushing-0-7": {
+            "any_yaw_margin_um": 582.5781569361538,
+            "limiting_leg": 1
+          },
+          "bushing-0-8": {
+            "any_yaw_margin_um": 582.5781569361538,
+            "limiting_leg": 1
+          },
+          "bushing-1-0": {
+            "any_yaw_margin_um": 582.5781569361538,
+            "limiting_leg": 1
+          },
+          "bushing-1-1": {
+            "any_yaw_margin_um": 582.5781569361538,
+            "limiting_leg": 1
+          },
+          "bushing-1-2": {
+            "any_yaw_margin_um": 582.5781569361538,
+            "limiting_leg": 1
+          },
+          "bushing-1-3": {
+            "any_yaw_margin_um": 582.5781569361538,
+            "limiting_leg": 1
+          },
+          "bushing-1-4": {
+            "any_yaw_margin_um": 582.5781569361538,
+            "limiting_leg": 1
+          },
+          "bushing-1-5": {
+            "any_yaw_margin_um": 582.5781569361538,
+            "limiting_leg": 1
+          },
+          "bushing-1-6": {
+            "any_yaw_margin_um": 582.5781569361538,
+            "limiting_leg": 1
+          },
+          "bushing-1-7": {
+            "any_yaw_margin_um": 582.5781569361538,
+            "limiting_leg": 1
+          },
+          "bushing-1-8": {
+            "any_yaw_margin_um": 582.5781569361538,
+            "limiting_leg": 1
+          },
+          "bushing-2-0": {
+            "any_yaw_margin_um": 582.5781569361538,
+            "limiting_leg": 1
+          },
+          "bushing-2-1": {
+            "any_yaw_margin_um": 582.5781569361538,
+            "limiting_leg": 1
+          },
+          "bushing-2-2": {
+            "any_yaw_margin_um": 582.5781569361538,
+            "limiting_leg": 1
+          },
+          "bushing-2-3": {
+            "any_yaw_margin_um": 582.5781569361538,
+            "limiting_leg": 1
+          },
+          "bushing-2-4": {
+            "any_yaw_margin_um": 582.5781569361538,
+            "limiting_leg": 1
+          },
+          "bushing-2-5": {
+            "any_yaw_margin_um": 582.5781569361538,
+            "limiting_leg": 1
+          },
+          "bushing-2-6": {
+            "any_yaw_margin_um": 582.5781569361538,
+            "limiting_leg": 1
+          },
+          "bushing-2-7": {
+            "any_yaw_margin_um": 582.5781569361538,
+            "limiting_leg": 1
+          },
+          "bushing-2-8": {
+            "any_yaw_margin_um": 582.5781569361538,
+            "limiting_leg": 1
+          },
+          "bushing-3-0": {
+            "any_yaw_margin_um": 582.5781569361538,
+            "limiting_leg": 1
+          },
+          "bushing-3-1": {
+            "any_yaw_margin_um": 582.5781569361538,
+            "limiting_leg": 1
+          },
+          "bushing-3-2": {
+            "any_yaw_margin_um": 582.5781569361538,
+            "limiting_leg": 1
+          },
+          "bushing-3-3": {
+            "any_yaw_margin_um": 582.5781569361538,
+            "limiting_leg": 1
+          },
+          "bushing-3-4": {
+            "any_yaw_margin_um": 582.5781569361538,
+            "limiting_leg": 1
+          },
+          "bushing-3-5": {
+            "any_yaw_margin_um": 582.5781569361538,
+            "limiting_leg": 1
+          },
+          "bushing-3-6": {
+            "any_yaw_margin_um": 582.5781569361538,
+            "limiting_leg": 1
+          },
+          "bushing-3-7": {
+            "any_yaw_margin_um": 582.5781569361538,
+            "limiting_leg": 1
+          },
+          "bushing-3-8": {
+            "any_yaw_margin_um": 582.5781569361538,
+            "limiting_leg": 1
+          }
+        },
+        "decoded.glb": {
+          "bushing-0-0": {
+            "any_yaw_margin_um": 563.683484542355,
+            "limiting_leg": 1
+          },
+          "bushing-0-1": {
+            "any_yaw_margin_um": 483.0980048060269,
+            "limiting_leg": 3
+          },
+          "bushing-0-2": {
+            "any_yaw_margin_um": 241.4011702418179,
+            "limiting_leg": 1
+          },
+          "bushing-0-3": {
+            "any_yaw_margin_um": 483.0980048060269,
+            "limiting_leg": 2
+          },
+          "bushing-0-4": {
+            "any_yaw_margin_um": 483.0980048060269,
+            "limiting_leg": 2
+          },
+          "bushing-0-5": {
+            "any_yaw_margin_um": 402.57212971447416,
+            "limiting_leg": 1
+          },
+          "bushing-0-6": {
+            "any_yaw_margin_um": 563.683484542355,
+            "limiting_leg": 1
+          },
+          "bushing-0-7": {
+            "any_yaw_margin_um": 483.0980048060269,
+            "limiting_leg": 1
+          },
+          "bushing-0-8": {
+            "any_yaw_margin_um": 321.98664997814603,
+            "limiting_leg": 1
+          },
+          "bushing-1-0": {
+            "any_yaw_margin_um": 160.81569050548978,
+            "limiting_leg": 4
+          },
+          "bushing-1-1": {
+            "any_yaw_margin_um": 241.4011702418179,
+            "limiting_leg": 1
+          },
+          "bushing-1-2": {
+            "any_yaw_margin_um": 160.81569050548978,
+            "limiting_leg": 2
+          },
+          "bushing-1-3": {
+            "any_yaw_margin_um": 241.4011702418179,
+            "limiting_leg": 1
+          },
+          "bushing-1-4": {
+            "any_yaw_margin_um": 160.81569050548978,
+            "limiting_leg": 1
+          },
+          "bushing-1-5": {
+            "any_yaw_margin_um": 241.4011702418179,
+            "limiting_leg": 1
+          },
+          "bushing-1-6": {
+            "any_yaw_margin_um": 160.81569050548978,
+            "limiting_leg": 3
+          },
+          "bushing-1-7": {
+            "any_yaw_margin_um": 80.28981541393705,
+            "limiting_leg": 1
+          },
+          "bushing-1-8": {
+            "any_yaw_margin_um": 80.28981541393705,
+            "limiting_leg": 1
+          },
+          "bushing-2-0": {
+            "any_yaw_margin_um": 241.4011702418179,
+            "limiting_leg": 2
+          },
+          "bushing-2-1": {
+            "any_yaw_margin_um": 241.4011702418179,
+            "limiting_leg": 2
+          },
+          "bushing-2-2": {
+            "any_yaw_margin_um": 241.4011702418179,
+            "limiting_leg": 3
+          },
+          "bushing-2-3": {
+            "any_yaw_margin_um": 241.4011702418179,
+            "limiting_leg": 1
+          },
+          "bushing-2-4": {
+            "any_yaw_margin_um": 80.28981541393705,
+            "limiting_leg": 1
+          },
+          "bushing-2-5": {
+            "any_yaw_margin_um": 160.81569050548978,
+            "limiting_leg": 1
+          },
+          "bushing-2-6": {
+            "any_yaw_margin_um": 160.81569050548978,
+            "limiting_leg": 2
+          },
+          "bushing-2-7": {
+            "any_yaw_margin_um": 80.28981541393705,
+            "limiting_leg": 2
+          },
+          "bushing-2-8": {
+            "any_yaw_margin_um": 160.81569050548978,
+            "limiting_leg": 1
+          },
+          "bushing-3-0": {
+            "any_yaw_margin_um": 80.28981541393705,
+            "limiting_leg": 3
+          },
+          "bushing-3-1": {
+            "any_yaw_margin_um": 160.81569050548978,
+            "limiting_leg": 1
+          },
+          "bushing-3-2": {
+            "any_yaw_margin_um": 80.28981541393705,
+            "limiting_leg": 4
+          },
+          "bushing-3-3": {
+            "any_yaw_margin_um": 241.4011702418179,
+            "limiting_leg": 1
+          },
+          "bushing-3-4": {
+            "any_yaw_margin_um": -0.295664322391076,
+            "limiting_leg": 3,
+            "refined": [
+              {
+                "sequence": "simultaneous_start",
+                "drift_um": 200,
+                "legs": [
+                  {
+                    "translation": 81.51981885430837
+                  },
+                  {
+                    "translation": 80.28981541393705
+                  },
+                  {
+                    "translation": 0.9343391179802438
+                  },
+                  {
+                    "translation": 0.9343391179802438,
+                    "remaining_roll": 162.0456939458611
+                  },
+                  {
+                    "translation": 162.0456939458611,
+                    "remaining_roll": 402.57212971447416
+                  },
+                  {
+                    "translation": 403.8021331548455
+                  }
+                ],
+                "margin_um": 0.9343391179802438
+              }
+            ]
+          },
+          "bushing-3-5": {
+            "any_yaw_margin_um": 80.28981541393705,
+            "limiting_leg": 1
+          },
+          "bushing-3-6": {
+            "any_yaw_margin_um": 80.28981541393705,
+            "limiting_leg": 1
+          },
+          "bushing-3-7": {
+            "any_yaw_margin_um": 80.28981541393705,
+            "limiting_leg": 1
+          },
+          "bushing-3-8": {
+            "any_yaw_margin_um": 160.81569050548978,
+            "limiting_leg": 2
+          }
+        }
+      }
+    }
+  ]
+}

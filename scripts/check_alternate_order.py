@@ -13,7 +13,7 @@ from scripts.check_scheduled_yaw import head_frame
 from scripts.check_field_clearance import swept_peak
 
 
-def witness(root,control,reference,route,motion):
+def witness(root,control,reference,route,motion,*,reverse=False):
     """Replay a near-corner hit on the third leg with bounded tracking error."""
     a,b = np.array([center(s["angle_deg"],s["offset_um"]) for s in route["stops"][1:3]])*1000
     distance = np.linalg.norm(b-a)/1000
@@ -28,6 +28,11 @@ def witness(root,control,reference,route,motion):
     pivot = vertex-5649.5*direction
     pivot[1] = 880
     drift = pivot[[0,2]]-(a+.605*(b-a))
+    if reverse:
+        # Same center, tilt and tracking error on the reverse segment.
+        t = reach_time(.395*distance,distance,motion["speed_mm_s"],motion["acceleration_mm_s2"])
+        yaw = 45+position(t,33.75,route["roll_speed_deg_s"],route["roll_acceleration_deg_s2"])
+        frame = head_frame(frame[:,1],yaw+2.2)
     gaps = {}
     for filename,digest in control["sha256"].items():
         path = root/filename

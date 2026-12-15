@@ -2738,3 +2738,37 @@ def test_alternate_winner_misses_reserve_inside_tracking_limits():
         assert 99.77<gap<99.79 and np.isclose(gap,w["normal_gap_um"]["decoded.glb"])
         assert w["normal_gap_um"]["workcell.glb"]>680
         assert all(p["fixed_penalty_ms"]["5"]<p["fixed_penalty_ms"]["6"] for p in c["winners"])
+
+
+def test_reversing_fastest_tour_preserves_time_and_restores_clearance():
+    import hashlib
+    import json
+    from scripts.check_reverse_order import rank_orders
+    from scripts.check_field_travel import center
+    from scripts.check_return_contact import position
+
+    data = REFERENCE.parent
+    r = json.loads((data/"workcell-web-400-reverse-order.json").read_text())
+    refs = {}
+    for key,digest in r["inputs"].items():
+        raw = (data/f"workcell-web-400-{key}.json").read_bytes()
+        assert hashlib.sha256(raw).hexdigest()==digest
+        refs[key] = json.loads(raw)
+    assert len(r["cases"])==2
+    for case,old in zip(r["cases"],refs["alternate-order"]["cases"],strict=True):
+        assert case["order"]==old["order"][::-1]==[0,2,3,6,5]
+        assert case["timings"]==rank_orders(refs["schedule-travel"],old,85)
+        assert all(row["total_ms"]<row["runner_up_ms"] for row in case["timings"])
+        pose = case["paired"]
+        distance = np.linalg.norm(np.subtract(center(270,250),center(303.75,1000)))
+        assert np.isclose(position(pose["time_s"],distance,50,500)/distance,.395)
+        assert pose["drift_um"]==old["witness"]["drift_um"]
+        assert abs(pose["vertex_local_um"][0])>4000
+        assert old["witness"]["normal_gap_um"]["decoded.glb"]<100<238<pose["normal_gap_um"]["decoded.glb"]
+        for filename,parts in case["results"].items():
+            assert len(parts)==36
+            for name,row in parts.items():
+                if row["any_yaw_margin_um"]<0:
+                    assert (filename,name)==("decoded.glb","bushing-3-4")
+                    result, = row["refined"]
+                    assert len(result["legs"])==6 and min(min(v.values()) for v in result["legs"])>.934

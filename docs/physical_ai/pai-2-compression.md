@@ -4883,6 +4883,37 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Reversing the tied tour
+
+For the eight [affected timing scenarios](#reserve-loss-on-the-alternate-order),
+two orders tie for minimum travel and exposure time. We enumerated
+every permutation of the eligible stop sets at both roll speed limits
+and four settling durations. Reversing the rejected order gives
+90°/−750, 180°/−750, 270°/+250, 303.75°/+1000 and 0°/−1000 µm.
+Each stop receives four exposures.
+
+The symmetric rest-to-rest model gives equal durations in either
+direction. The angular and linear moves finish at different times,
+so reversing the order changes the commanded yaw at a given point.
+Keep the center, tilt normal, lateral drift and +2.2° tracking error
+fixed. The same point lies 60.5% along the original segment and
+39.5% along the reverse segment.
+
+| Order | Commanded yaw (°) | Source gap (µm) | Decoded gap (µm) |
+| --- | ---: | ---: | ---: |
+| Forward | 73.474 | 682.994 | 99.780 |
+| Reverse | 48.001 | 702.198 | 238.716 |
+
+The limiting vertex now projects outside the square footprint.
+Across the complete reverse circuit, both speed profiles retain
+at least 0.934 µm of vertical margin beyond the normal reserve
+at all 36 positions. The reverse order saves 24.378 ms at 90°/s
+and 37.005 ms at 135°/s relative to the original five-stop fallback.
+These are simulated timings and geometric bounds at 930 µm standoff.
+
+Run `python -m scripts.check_reverse_order` for the [paired poses,
+timing ties and full-scene bounds](workcell-web-400-reverse-order.json).
+
 ### Reserve loss on the alternate order
 
 In 100 of 108 timing scenarios, the fastest concurrent order matches

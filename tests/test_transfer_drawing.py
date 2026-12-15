@@ -1010,3 +1010,27 @@ def test_datum_frontier_matches_exhaustive_three_axis_dominance_with_ties():
     assert {(r["shop_tolerance_mm"],r["common_channel_tolerance_mm"],r["maximum_total_datum_tolerance_mm"]) for r in result}==expected
     assert all(r["recommended_x_mm"]==2*r["recommended_index"] for r in result)
     assert drawing._datum_frontier([])==[]
+
+
+def test_offered_datum_grades_replay_at_actual_grade_and_preserve_capacity():
+    path = Path(__file__).resolve().parents[1]/"docs/physical_ai/transfer-shaft-collision.urdf"
+    common = dict(mating_axis_pivot_x_mm=100,pocket_x_mm=(-1,201),housing_axis_tilt_deg=0,pin_axis_tilt_deg=0,
+                  mating_pivot_window_mm=(80,120),size_mating_pivot_interval=True,pivot_grid_step_mm=5,
+                  pivot_keepouts_mm=[(102,106)],pivot_shop_tolerances_mm=[1],pivot_channel_shop_tolerances_mm=[.5],
+                  shop_angular_headroom_deg=.001,pivot_service_clearance_mm=.5)
+    def study(**options):
+        fit = drawing.check_collision_fit(path,20,13,.08,**common,**options)
+        return fit["mating_axis_tilt"]["pivot_design"]["placement"]["joint_shop_tolerance_comparison"]
+    baseline = study(size_shop_grid_origin_tolerance=True)
+    report = study(shop_datum_grades_mm=[0,9,.5,.5])
+    assert report["datum_frontier"]==baseline["datum_frontier"]
+    assert report["offered_datum_grades_mm"]==[0,.5,9]
+    point, = report["datum_grade_frontier"]
+    forward, = study(shop_grid_origin_tolerance_mm=.5)["candidates"]
+    assert point["datum_grade_mm"]==.5 and point["recommended_x_mm"]==forward["recommended_x_mm"]
+    assert point["service_gap_verification"]==forward["service_gap_verification"]
+    assert point["angular_alignment"]==forward["angular_alignment"]
+    assert study(shop_datum_grades_mm=[9])["datum_grade_frontier"]==[]
+    assert study(shop_datum_grades_mm=[8.5])["datum_grade_frontier"][0]["datum_grade_mm"]==8.5
+    with pytest.raises(ValueError):
+        study(shop_datum_grades_mm=[-.1])

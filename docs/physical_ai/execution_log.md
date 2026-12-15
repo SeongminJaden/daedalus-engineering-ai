@@ -14623,3 +14623,16 @@ remaining timing scenarios. Keep the fixed five-stop fallback there.
 Next, rank other feasible orders at the two affected motion profiles.
 WEB guide checked. Sign-in prevents refreshing the last observed
 13 pending reports and 43 credits. No upload, report or credit use.
+
+### Offered datum grades and direction-dependent clearance
+
+2026-12-16 KST. The static shop comparison now replays discrete
+registration grades. At X = 92 mm the 0.025 and 0.10 mm grades
+on the two respective frontier pairs give 3.025 and 3.100 mm gaps.
+
+The [job 400 reverse tour](pai-2-compression.md#reversing-the-tied-tour)
+preserves the fastest modeled time in all eight affected scenarios.
+Its decoded witness gap is 238.716 µm. Next, check sensitivity to
+relative start delay between translation and roll on the reversed leg.
+WEB guide reviewed. Sign-in prevents refreshing the last observed
+13 pending reports and 43 credits. No upload, report or credit use.
