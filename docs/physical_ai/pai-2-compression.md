@@ -4883,6 +4883,36 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Screening a sixth inspection direction
+
+We searched for one new direction with a reliable reading on both
+bushing-2-1 and bushing-2-5. The candidate grid excludes the five
+existing directions and covers 27 others at multiples of 11.25°.
+Each has nine tangential offsets from −1000 to +1000 µm at 250 µm
+spacing. Require an absolute spot mean above 235 µm to retain a
+reading above 225 µm under an independent error of up to 10 µm.
+
+At each pose and registration offset, take the largest absolute
+departure among visible spots. Minimize this value across the
+sampled conditions, then across both targets. The level, zero-yaw
+control leaves 63 of 243 candidates. With seven yaw errors, 33
+orientations and 25 registration offsets, 54 positions in nine
+directions still pass. The strongest joint result occurs at
+303.75° and +1000 µm offset at 930 µm physical standoff.
+
+| Isolated target | Minimum leading decoded departure (µm) |
+| --- | ---: |
+| bushing-2-1 | 341.674 |
+| bushing-2-5 | 347.138 |
+
+The source passes the existing 175 µm upper check at all retained
+views. This screen selects a candidate using two parts. Coverage
+of the remaining targets, independence of directional faults, scene
+occlusion and motion clearance require separate checks.
+
+Run `python -m scripts.check_sixth_direction` for the [candidate
+grid and per-target minima](workcell-web-400-sixth-direction.json).
+
 ### Twenty exposures at six fixed stops
 
 We allocated twenty exposures across all six stops, requiring at least

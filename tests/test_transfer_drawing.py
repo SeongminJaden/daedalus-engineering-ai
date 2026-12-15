@@ -873,6 +873,17 @@ def test_extra_margin_design_compares_all_mounts_and_replays_boundaries():
     chosen,missing = report(.5)
     assert chosen["recommended_x_mm"]==100
     sizing = chosen["additional_margin_sizing"]
+    recommended = chosen["angular_alignment"]
+    optimized = sizing["angular_alignment"]
+    assert recommended["worst_lever_mm"]==102 and optimized["worst_lever_mm"]==112
+    assert recommended["minimum_headroom_deg"]>optimized["minimum_headroom_deg"]
+    for x,alignment in ((100,recommended),(90,optimized)):
+        # Both extrema of this symmetric ±1 mm mounting error are physically reachable.
+        direct = [drawing.check_collision_fit(path,20,13,.08,pocket_x_mm=(-1,201),
+                  mating_axis_pivot_x_mm=x+shift,size_mating_axis_tilts=True)["mating_axis_tilt"]["sizing"]
+                  for shift in (-1,1)]
+        for side,values in alignment["interfaces"].items():
+            assert values["maximum_supported_deg"]==min(case[side]["maximum_supported_deg"] for case in direct)
     assert sizing["governing_x_mm"]==90
     assert sizing["maximum_gap_mm"]==9 and sizing["maximum_extra_margin_mm"]==8.5
     assert sizing["limiting_boundaries"]==["window_left"] and sizing["replay_count"]==1 and sizing["next_count"]==0

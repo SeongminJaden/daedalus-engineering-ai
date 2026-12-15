@@ -549,7 +549,7 @@ def _swept_channels(channels,tolerances):
     return swept
 
 
-def _shop_tolerance_pairs(shop_options,channel_options,channels,place,window,overhangs,required,size_margin=False):
+def _shop_tolerance_pairs(shop_options,channel_options,channels,place,window,overhangs,required,alignment,size_margin=False):
     from fractions import Fraction
 
     candidates,frontier = [],[]
@@ -575,6 +575,7 @@ def _shop_tolerance_pairs(shop_options,channel_options,channels,place,window,ove
                                   governing_index=maximum["recommended_index"],limiting_boundaries=maximum["limiting_boundaries"],
                                   base_shortfall_mm=float(max(0,-extra)))
                     if extra>=0:
+                        sizing["angular_alignment"] = alignment(Fraction(maximum["recommended_x_exact_mm"]),shop)
                         limit = float(extra)
                         if Fraction(str(limit))>extra:
                             limit = math.nextafter(limit,0.)
@@ -586,7 +587,9 @@ def _shop_tolerance_pairs(shop_options,channel_options,channels,place,window,ove
                                       next_count=replay_extra(nxt) if math.isfinite(nxt) else None)
             candidates.append(row)
             if grid["count"]:
-                row["service_gap_verification"] = _shop_gap_verification(Fraction(grid["recommended_x_exact_mm"]),
+                coordinate = Fraction(grid["recommended_x_exact_mm"])
+                row["angular_alignment"] = alignment(coordinate,shop)
+                row["service_gap_verification"] = _shop_gap_verification(coordinate,
                     shop,window,overhangs,swept,required,channel_errors)
                 best = row
         # At smaller channel allowance, a row must improve on all previous shop allowances.
@@ -1093,9 +1096,23 @@ def check_collision_fit(path, housing_bore_mm, pin_diameter_mm, radial_clearance
                                             pivot_keepouts_mm,pivot_service_clearance_mm)
                                 placed["shop_tolerance_selection"] = dict(selected=selected,candidates=candidates)
                             if pivot_channel_shop_tolerances_mm is not None:
+                                from functools import lru_cache
+                                @lru_cache(maxsize=None)
+                                def alignment_at_lever(length):
+                                    limits = size_at(length)
+                                    data = {}
+                                    for side,required_angle in zip(("housing","pin"),angles):
+                                        maximum = limits[side]["maximum_supported_deg"]
+                                        data[side] = dict(required_deg=required_angle,maximum_supported_deg=maximum,
+                                                          headroom_deg=maximum-required_angle)
+                                    least = min(item["headroom_deg"] for item in data.values())
+                                    return dict(worst_lever_mm=float(length),interfaces=data,minimum_headroom_deg=least,
+                                                limiting_interfaces=[side for side,item in data.items() if item["headroom_deg"]==least])
+                                def alignment(x,shop):
+                                    return alignment_at_lever(reach(x)+Fraction(str(shop)))
                                 placed["joint_shop_tolerance_comparison"] = _shop_tolerance_pairs(
                                     pivot_shop_tolerances_mm,pivot_channel_shop_tolerances_mm,pivot_keepouts_mm,place,
-                                    mating_pivot_window_mm,actual_overhangs,pivot_service_clearance_mm,size_shop_additional_margin)
+                                    mating_pivot_window_mm,actual_overhangs,pivot_service_clearance_mm,alignment,size_shop_additional_margin)
                                 if shop_additional_service_margin_mm is not None:
                                     base = Fraction(str(pivot_service_clearance_mm or 0))
                                     extra = Fraction(str(shop_additional_service_margin_mm))
@@ -1104,7 +1121,7 @@ def check_collision_fit(path, housing_bore_mm, pin_diameter_mm, radial_clearance
                                     if target>Fraction(sys.float_info.max):
                                         raise ValueError("Combined shop service clearance exceeds the representable range")
                                     comparison = _shop_tolerance_pairs(pivot_shop_tolerances_mm,pivot_channel_shop_tolerances_mm,
-                                        pivot_keepouts_mm,place,mating_pivot_window_mm,actual_overhangs,target)
+                                        pivot_keepouts_mm,place,mating_pivot_window_mm,actual_overhangs,target,alignment)
                                     comparison.update(base_service_clearance_mm=float(base),
                                         additional_margin_mm=float(extra),total_required_clearance_mm=float(target))
                                     placed["joint_shop_tolerance_comparison"]["with_additional_margin"] = comparison

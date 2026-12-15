@@ -2502,3 +2502,28 @@ def test_twenty_exposures_at_six_stops_against_uncapped_direction_triples():
     for name,bias in (("bushing-2-1",r["original"][1]),("bushing-2-5",-r["original"][0])):
         v = dict(r["events"][name])[bias]
         assert len({stop[0] for stop,hits in zip(r["stops"],v) if hits})==2
+
+
+def test_new_direction_screen_never_improves_on_its_level_control():
+    import hashlib
+    import json
+
+    data = REFERENCE.parent
+    report = json.loads((data/"workcell-web-400-sixth-direction.json").read_text())
+    for key,digest in report["inputs"].items():
+        assert hashlib.sha256((data/f"workcell-web-400-{key}.json").read_bytes()).hexdigest()==digest
+    old = json.loads((data/"workcell-web-400-bias-allocations.json").read_text())
+    directions = {a for a,_ in old["stops"]}
+    assert report["stops"]==[[a,x] for a in np.arange(0,360,11.25) if a not in directions
+                             for x in range(-1000,1001,250)]
+    eligible = [i for i,row in enumerate(report["nominal_um"]) if min(row)>235]
+    assert report["eligible"]==[report["stops"][i] for i in eligible]
+    for j,target in enumerate(report["targets"]):
+        src = report["floor_um"]["workcell.glb"][target]
+        decoded = report["floor_um"]["decoded.glb"][target]
+        assert max(src)<175
+        assert all(0<=v<=report["nominal_um"][i][j] for i,v in zip(eligible,decoded,strict=True))
+    floors = np.array([report["floor_um"]["decoded.glb"][n] for n in report["targets"]]).min(axis=0)
+    assert len(eligible)==63 and (floors>235).sum()==54
+    assert report["eligible"][floors.argmax()]==[303.75,1000]
+    assert 341.674<floors.max()<341.675

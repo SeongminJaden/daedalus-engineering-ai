@@ -14524,3 +14524,17 @@ Repeats cannot extend either limit. Next, screen a new viewing direction
 for both limiting bushings before increasing exposure count. WEB guide
 checked. Sign-in prevents refreshing the last observed 13 pending reports
 and 43 credits. No upload, report or credit use.
+
+### Angular headroom at shop mounts and a sixth direction
+
+2026-12-16 KST. At X = 92 mm the two frontier pairs have housing
+headroom of 0.00010346° and 0.00009644° above the 0.003° requirement.
+In this static model the pair with 0.050 mm more service clearance
+has less angular headroom.
+
+The [job 400 direction screen](pai-2-compression.md#screening-a-sixth-inspection-direction)
+retains 54 of 243 candidates on the two limiting bushings. Next,
+evaluate 303.75°/+1000 µm across all eleven targets at a fixed
+twenty-exposure budget. WEB guide reviewed. Sign-in prevents
+refreshing the last observed 13 pending reports and 43 credits.
+No upload, report or credit use.
