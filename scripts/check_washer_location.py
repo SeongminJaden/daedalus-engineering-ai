@@ -9,7 +9,8 @@ from projects.manipulator.drive_mount_gravity import drive_mount_gravity,read_bo
 from scripts.check_plate_washers import export_stack
 
 
-def study(data,step=None,*,tolerances=False,inner_limits=False):
+def study(data,step=None,*,tolerances=False,inner_limits=False,depth_study=False):
+    inner_limits = inner_limits or depth_study
     tolerances = tolerances or inner_limits
     def read(key):
         return json.loads((data/f"offset-grip-{key}.json").read_text())
@@ -33,15 +34,22 @@ def study(data,step=None,*,tolerances=False,inner_limits=False):
     candidates = (8.02,8.03,8.035,8.04,8.05,8.06) if tolerances else (.025,.045,.050,.060)
     if inner_limits:
         candidates = sorted((*candidates,8.025))
+    if depth_study:
+        candidates = (.25,.275,.285,.30,.325,.35)
     for value in candidates:
+        diameter_mm = 8.025 if depth_study else value
         spec = dict(plate_max_diameter_m=.0031,min_shank_diameter_m=.0024)
         if tolerances:
-            limits = [round((value+d)/1000,9) for d in (-.01,.01)]
+            limits = [round((diameter_mm+d)/1000,9) for d in (-.01,.01)]
             spec["pocket"] = dict(pocket_diameter_limits_m=limits,
                                   washer_outer_diameter_limits_m=[.00799,.00801],
                                   max_pocket_offset_from_bore_m=.000015)
             if inner_limits:
                 spec["pocket"]["washer_inner_diameter_limits_m"] = [.00318,.00322]
+            if depth_study:
+                spec["pocket"]["axial"] = dict(pocket_depth_limits_m=[round((value+d)/1000,9) for d in (-.025,.025)],
+                                               washer_thickness_limits_m=[.00076,.00084],
+                                               min_remaining_floor_m=.00985,min_washer_projection_m=.00045)
         else:
             spec["max_washer_offset_from_bore_m"] = value/1000
         fit = dict(correction["fit"],washer_seating_envelope=spec,
@@ -53,14 +61,21 @@ def study(data,step=None,*,tolerances=False,inner_limits=False):
                    neighbor_mm=w["minimum_pair_margin_m"]*1000,seated=w["passes"],
                    preserves_passage=w["preserves_plate_flange_passage"])
         if tolerances:
-            row.update(diameter_mm=value,fit_mm=w["minimum_radial_fit_margin_m"]*1000)
+            row.update(diameter_mm=diameter_mm,fit_mm=w["minimum_radial_fit_margin_m"]*1000)
+        if depth_study:
+            a = w["axial"]
+            row.update(depth_mm=value,floor_mm=a["minimum_remaining_floor_m"]*1000,
+                       projection_mm=a["minimum_washer_projection_m"]*1000,radial_passes=w["radial_passes"])
         rows.append(row)
 
     # The generic block describes uncut stock. Subtract the nominal pocket
     # annuli, then translate the four washer first moments into the recesses.
     design = r["fixture_block"]
     depth,diameter = .00030,.00806
-    if tolerances:
+    if depth_study:
+        best = max((r for r in rows if r["seated"]),key=lambda r:r["depth_mm"])
+        depth,diameter = best["depth_mm"]/1000,best["diameter_mm"]/1000
+    elif tolerances:
         best = max(rows,key=lambda row:min(row["fit_mm"],row["inner_mm"]))
         diameter = best["diameter_mm"]/1000
     removed = 0.
@@ -86,4 +101,5 @@ if __name__ == "__main__":
     parser.add_argument("--step",type=Path,help="Export and verify the pocketed plate and washers")
     parser.add_argument("--tolerances",action="store_true",help="Compare six recess sizes with diameter tolerances")
     parser.add_argument("--inner-limits",action="store_true",help="Include pocket and OD tolerances plus 3.18 to 3.22 mm ID")
+    parser.add_argument("--depth-study",action="store_true",help="Select deepest passing nominal recess at 8.025 mm diameter")
     print(json.dumps(study(Path("docs/physical_ai"),**vars(parser.parse_args())),indent=2,allow_nan=False))

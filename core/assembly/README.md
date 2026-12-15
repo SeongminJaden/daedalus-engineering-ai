@@ -8601,3 +8601,34 @@ offsets used for inner support and outer sweep. If the washer range includes
 IDs smaller than the minimum shank, the design fails and the seating
 measurements apply only to insertable combinations. Independent ID and OD
 limits must leave positive washer material at every size combination.
+
+#### Check remaining pocket floor and installed washer height
+
+Add the following `axial` object to the pocket specification. Depth is
+measured inward from the chosen plate face. Washer projection is positive
+outward and negative for a recessed washer, on either face.
+
+```json
+{
+  "pocket_depth_limits_m": [0.00048, 0.00055],
+  "washer_thickness_limits_m": [0.00076, 0.00084],
+  "min_remaining_floor_m": 0.0093,
+  "min_washer_projection_m": 0.00020
+}
+```
+
+Repeat the pocket command and inspect `pocket_washer.axial`. On the 9.90 mm
+plate the deepest pocket leaves **9.35 mm of floor**, or 0.05 mm above the
+requirement. The thinnest washer in that pocket projects **0.21 mm**, or
+0.01 mm above its requirement. The thickest washer in the shallowest pocket
+projects **0.36 mm**. Requiring 0.22 mm of projection rejects this design
+on axial geometry even though its radial checks pass.
+
+Either minimum requirement may be omitted to measure the corresponding
+dimension without a threshold. All specified depths must provide a pocket
+sidewall and retain positive plate material beneath its annular seat. The
+check assumes independent drawing limits, a flat pocket bottom and a fully
+seated washer. It evaluates the floor thickness adjacent to the central bore.
+Nominal fixture weight and washer centers still describe the surface-mounted
+assembly. Pocket machining, altered gravity moments, floor strength and
+preload require additional modeling.

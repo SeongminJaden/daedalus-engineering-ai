@@ -11857,3 +11857,38 @@ removed the initial 19 overlaps with a source right roller and revealed
 1,958 elsewhere. These are simulated readout comparisons. The WEB guide
 and queue were checked again. All 13 reports remained New without replies.
 No new service runs or reports. Balance remained 43 credits.
+
+### Washer projection and pocket floor
+
+A 0.300 mm recess in the 10.2 mm gripper plate passes the radial check
+at 8.025 mm diameter. With ±0.025 mm depth variation and 0.760–0.840 mm
+washer thickness, the minimum projection is only 0.435 mm. For this
+example we require 0.450 mm projection above the plate and 9.850 mm
+remaining material. The plate thickness is fixed.
+
+| Nominal depth (mm) | Minimum floor (mm) | Minimum projection (mm) |
+| ---: | ---: | ---: |
+| 0.250 | 9.925 | 0.485 |
+| 0.275 | 9.900 | 0.460 |
+| 0.285 | 9.890 | 0.450 |
+| 0.300 | 9.875 | 0.435 |
+| 0.325 | 9.850 | 0.410 |
+| 0.350 | 9.825 | 0.385 |
+
+The deepest passing cut is **0.285 mm**. It leaves zero projection
+margin at the tolerance corner. A 0.275 mm cut retains 10 µm.
+STEP reimport verified the five solids for the limiting cut. The
+nominal plate and washers weigh 100.28348 g after removing 0.13393 g.
+The static reserve is 101.96689 g before bolt mass. The design script
+accounts for removed material and the shift in washer centers separately
+from the [axial check](../../core/assembly/README.md#check-remaining-pocket-floor-and-installed-washer-height).
+The assumed allowances need shop data. Next include actual plate
+thickness limits. Local stress and preload remain unverified.
+
+Run `python -m scripts.check_washer_location --depth-study --step candidate.step`
+for the [depth sweep](offset-grip-pocket-depth.json).
+
+WEB job 400 [matched peak reactions](pai-2-compression.md#peak-reactions-at-matched-settings)
+increased by up to 8.349 percentage points in the static model.
+The guide and issue queue were checked. All 13 reports remained New
+without replies. No service runs or submissions. Balance remained 43 credits.

@@ -1001,3 +1001,43 @@ def test_pocket_id_limits_replay_support_passage_and_edge_at_correct_id():
     for bad in ([],[.004,.005],[.0037,.0035],[.0036,.00598],[0,.0037]):
         with pytest.raises(ValueError):
             run(washer_inner_diameter_limits_m=bad)
+
+
+def test_pocket_axial_floor_projection_and_boundary():
+    from projects.manipulator.drive_mount_gravity import _pocket_axial
+    block=dict(dimensions_m=[.0099,.05,.05],washers_x=dict(thickness_m=.0008))
+    spec=dict(pocket_depth_limits_m=[.00048,.00055],washer_thickness_limits_m=[.00076,.00084])
+    def run(**patch):
+        return _pocket_axial(block,dict(spec,**patch))
+    assert run()["floor_margin_m"] is None and run()["projection_margin_m"] is None
+    out=run(min_remaining_floor_m=.00935,min_washer_projection_m=.00021)
+    assert out["passes"] and out["projection_margin_m"]==out["floor_margin_m"]==0
+    assert out["maximum_washer_projection_m"]==.00036
+    assert not run(min_remaining_floor_m=.0093500001)["passes"]
+    assert not run(min_washer_projection_m=.0002100001)["passes"]
+    recessed=run(pocket_depth_limits_m=[.001,.0012],min_washer_projection_m=-.00044)
+    assert recessed["passes"] and recessed["minimum_washer_projection_m"]==-.00044
+    for patch in [dict(washer_thickness_limits_m=[0,.001]),dict(washer_thickness_limits_m=[.001,.002]),
+                  dict(pocket_depth_limits_m=[.002,.001]),dict(min_remaining_floor_m=-.0001),dict(min_washer_projection_m=float("inf"))]:
+        with pytest.raises(ValueError):
+            run(**patch)
+    assert not run(pocket_depth_limits_m=[.0099,.0099],min_remaining_floor_m=0)["floor_present_at_all_limits"]
+    assert not run(pocket_depth_limits_m=[0,.0005])["passes"]
+
+
+def test_axial_rejection_preserves_radial_pass_and_unmodified_washer_mass():
+    from projects.manipulator.drive_mount_gravity import _fastener_fit,_fixture_block
+    holes=[dict(center_yz_m=[0,0],diameter_m=.003)]
+    block=_fixture_block(dict(dimensions_m=[.01,.02,.02],center_m=[0,0,0],density_kg_m3=2700,through_holes_x=holes,
+                              washers_x=dict(outer_diameter_m=.006,inner_diameter_m=.0036,thickness_m=.0008,density_kg_m3=7850,face="-x")))
+    pocket=dict(pocket_diameter_limits_m=[.006,.006],washer_outer_diameter_limits_m=[.006,.006],max_pocket_offset_from_bore_m=0)
+    spec=dict(shank_diameter_m=.0028,plate_min_diameter_m=.003,flange_min_diameter_m=.003,
+              plate_position_tolerance_yz_m=[0,0],flange_position_tolerance_yz_m=[0,0],flange_centers_yz_m=[[0,0]])
+    def run(**patch):
+        limits=dict(plate_max_diameter_m=.0032,min_shank_diameter_m=.0027,pocket=dict(pocket,**patch))
+        return _fastener_fit(holes,dict(spec,washer_seating_envelope=limits),fixture_block=block)["washer_seating_envelope"]["pocket_washer"]
+    mass=block["mass_kg"]
+    assert run()["passes"]
+    result=run(axial=dict(pocket_depth_limits_m=[.0006,.0007],washer_thickness_limits_m=[.0008,.0008],min_washer_projection_m=.0002))
+    assert result["radial_passes"] and not result["passes"]
+    assert result["axial"]["projection_margin_m"]==-.0001 and block["mass_kg"]==mass

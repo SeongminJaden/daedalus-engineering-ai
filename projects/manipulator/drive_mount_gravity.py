@@ -534,6 +534,39 @@ def _head_envelope(block,holes,spec,errors,shank,plate):
                 **_circular_face_envelope(block,holes,head,radial_float,errors,"head"))
 
 
+def _pocket_axial(block, spec):
+    required = {"pocket_depth_limits_m","washer_thickness_limits_m"}
+    optional = {"min_remaining_floor_m","min_washer_projection_m"}
+    if not isinstance(spec,dict) or not required<=spec.keys() or spec.keys()-required-optional:
+        raise ValueError("Axial pocket check requires pocket depth and washer thickness limits")
+    def numeric(v):
+        return type(v) in (float,int) and math.isfinite(v)
+    def interval(key):
+        v = spec[key]
+        if not isinstance(v,(list,tuple)) or len(v)!=2 or not all(numeric(x) for x in v) or not 0<=v[0]<=v[1]:
+            raise ValueError("Pocket depth and washer thickness limits must be ordered finite nonnegative lengths")
+        return tuple(Fraction(str(x)) for x in v)
+    dl,dh = interval("pocket_depth_limits_m")
+    tl,th = interval("washer_thickness_limits_m")
+    nominal = Fraction(str(block["washers_x"]["thickness_m"]))
+    if tl<=0 or not tl<=nominal<=th:
+        raise ValueError("Washer thickness limits must be positive and contain nominal thickness")
+    for key in optional&spec.keys():
+        if not numeric(spec[key]) or (key=="min_remaining_floor_m" and spec[key]<0):
+            raise ValueError("Axial requirements must be finite and minimum floor must be nonnegative")
+    plate = Fraction(str(block["dimensions_m"][0]))
+    floor = plate-dh
+    projection = tl-dh
+    floor_margin = floor-Fraction(str(spec["min_remaining_floor_m"])) if "min_remaining_floor_m" in spec else None
+    projection_margin = projection-Fraction(str(spec["min_washer_projection_m"])) if "min_washer_projection_m" in spec else None
+    return dict(inputs=spec,plate_thickness_m=float(plate),minimum_remaining_floor_m=float(floor),
+                maximum_remaining_floor_m=float(plate-dl),minimum_washer_projection_m=float(projection),
+                maximum_washer_projection_m=float(th-dl),positive_pocket_depth_at_all_limits=dl>0,
+                floor_present_at_all_limits=floor>0,floor_margin_m=float(floor_margin) if floor_margin is not None else None,
+                projection_margin_m=float(projection_margin) if projection_margin is not None else None,
+                passes=dl>0 and floor>0 and all(v>=0 for v in (floor_margin,projection_margin) if v is not None))
+
+
 def _washer_seating_envelope(block,holes,spec,errors,shank,plate,head_spec):
     fields = {"plate_max_diameter_m","min_shank_diameter_m"}
     locator_key = "max_washer_offset_from_bore_m"
@@ -583,7 +616,7 @@ def _washer_seating_envelope(block,holes,spec,errors,shank,plate,head_spec):
         pocket = spec["pocket"]
         keys = {"pocket_diameter_limits_m","washer_outer_diameter_limits_m","max_pocket_offset_from_bore_m"}
         id_key = "washer_inner_diameter_limits_m"
-        if not isinstance(pocket,dict) or not keys<=pocket.keys() or pocket.keys()-keys-{id_key}:
+        if not isinstance(pocket,dict) or not keys<=pocket.keys() or pocket.keys()-keys-{id_key,"axial"}:
             raise ValueError("Pocket requires diameter limits for pocket and washer and a radial pocket offset")
         def limits(key):
             v = pocket[key]
@@ -627,6 +660,10 @@ def _washer_seating_envelope(block,holes,spec,errors,shank,plate,head_spec):
                         maximum_pocket_limited_offset_m=float(locator),effective_washer_offset_m=float(effective),
                         outer_sweep_washer_diameter_m=float(largest),outer_sweep_center_offset_m=float(edge_offset))
             data["passes"] = data["passes"] and data["all_diameters_fit"]
+        if "axial" in pocket:
+            data["radial_passes"] = data["passes"]
+            data["axial"] = _pocket_axial(block,pocket["axial"])
+            data["passes"] = data["radial_passes"] and data["axial"]["passes"]
         result["pocket_washer"] = data
     return result
 

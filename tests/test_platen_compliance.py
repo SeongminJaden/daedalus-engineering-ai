@@ -1754,17 +1754,38 @@ def test_restoring_right_roller_relocates_ambiguous_settings():
     axes = np.array(read("roller-width")["axes_xy_m"])
     base = next(r["base_offsets_deg"] for r in plan["results"] if r["center"]==13)
     settings = plan["settings"]
-    for row in [*rows,control["minimum"]]:
+    def forces(row,mask):
         left,right = row["phase_deg"]
-        def forces(mask):
-            lanes = []
-            for k,(m,shift) in enumerate(zip(mask,(left,0,right))):
-                profile = hulls["source" if m=="S" else "decoded"]["xy_mm"][12+k]
-                theta = np.radians(row["angle_deg"]+base[k]+shift)
-                z = np.array(profile) @ np.array([1,1j])*np.exp(1j*theta)
-                lanes.append(np.column_stack((z.real,z.imag))+1000*(axes[12+k]-axes[13]))
-            return np.array(reactions(lanes,settings["travel_mm"],stiffness_ratios=settings["stiffness_ratios"])["shares"])
-        reference = forces("SSS")
+        lanes = []
+        for k,(m,shift) in enumerate(zip(mask,(left,0,right))):
+            profile = hulls["source" if m=="S" else "decoded"]["xy_mm"][12+k]
+            theta = np.radians(row["angle_deg"]+base[k]+shift)
+            z = np.array(profile) @ np.array([1,1j])*np.exp(1j*theta)
+            lanes.append(np.column_stack((z.real,z.imag))+1000*(axes[12+k]-axes[13]))
+        return np.array(reactions(lanes,settings["travel_mm"],stiffness_ratios=settings["stiffness_ratios"])["shares"])
+
+    for row in [*rows,control["minimum"]]:
+        reference = forces(row,"SSS")
         for mask,value in (row["errors"] if "errors" in row else {"WWS":row["error"]}).items():
-            delta = forces(mask)-reference
+            delta = forces(row,mask)-reference
             assert (max(delta)-min(delta))/4==pytest.approx(value,abs=1e-10)
+
+    for mask,report in read("peaks-13")["comparisons"].items():
+        for row in report["extrema"]:
+            a,b = forces(row,"SSS"),forces(row,mask)
+            assert a==pytest.approx(row["source"],abs=1e-9)
+            assert b==pytest.approx(row["candidate"],abs=1e-9)
+            metric = ["left","middle","right","peak"].index(row["metric"])
+            delta = max(b)-max(a) if metric==3 else b[metric]-a[metric]
+            assert delta==pytest.approx(row["delta"],abs=1e-9)
+
+
+def test_peak_threshold_counts_strict_crossings_in_both_directions():
+    from scripts.check_roller_swaps import compare_peaks
+
+    a = np.array([[[.4,.3,.3],[.29,.42,.29]]])
+    b = a[:,::-1]
+    result = compare_peaks(a,b,[[0,0]],[0,1])
+    assert result["thresholds"][-1]==dict(limit=.4,source_only_over=1,candidate_only_over=1)
+    assert result["peak_roll_changes"]==2
+    assert [r["delta"] for r in result["extrema"][-2:]]==pytest.approx([-.02,.02])

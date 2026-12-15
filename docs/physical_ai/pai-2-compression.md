@@ -3206,6 +3206,47 @@ The three letters encode left, middle and right in that order. S denotes
 source and W denotes decoded WEB geometry. Mixed groups exist only in
 this offline calculation.
 
+#### Peak reactions at matched settings
+
+For each of the same 4,770 settings we compared the largest of the
+three static reactions with the source maximum at that setting.
+Rollers 12–14 shared a fixed total load. The largest increase occurred
+at 22.645° with neighbor shifts (−0.5°, −15°).
+
+| Profile set | Left | Middle | Right |
+| --- | ---: | ---: | ---: |
+| Source | 34.003% | 33.683% | 32.314% |
+| WEB | 42.351% | 16.264% | 41.385% |
+
+The two outer rollers picked up the load lost by the center support.
+Across the grid the peak changed by −0.348 to +8.349 percentage points.
+The roller carrying the highest reaction changed in 1,287 settings.
+Restoring the right profile alone reduced the largest increase to
+4.697 points and the count of changes to 675.
+
+To test sensitivity to a design criterion, we imposed three hypothetical
+upper bounds on the share carried by any one roller. Equality passed.
+Each cell counts cases exceeding the bound on just one side of a paired
+comparison. WWS uses the original right roller with two WEB rollers.
+
+| Bound | WEB alone vs source | Source alone vs WEB | WWS alone vs source | Source alone vs WWS |
+| --- | ---: | ---: | ---: | ---: |
+| 35% | 705 | 0 | 490 | 19 |
+| 37.5% | 2,119 | 0 | 1,553 | 0 |
+| 40% | 1,112 | 0 | 54 | 0 |
+
+These three bounds illustrate sensitivity to roller sizing. They have
+no measured bearing rating behind them. The phase grid samples two
+narrow windows and cannot estimate a field failure rate. The 19 source-only
+exceedances at 35% are a separate count from the earlier sensor overlaps.
+Next check whether the large peak change persists under changes in
+relative support stiffness.
+
+Run `python -m scripts.check_roller_swaps --peaks` for the
+[paired extrema and crossing counts](workcell-web-400-peaks-13.json).
+The regression replays each extreme with a second profile rotation
+calculation and the same static equilibrium solver.
+
 #### Which roller profiles reproduce the high central load?
 
 We evaluated all eight combinations of source and WEB roller profiles
