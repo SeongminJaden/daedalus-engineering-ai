@@ -4883,6 +4883,38 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Reducing the number of inspection sites
+
+We evaluated all 65,536 subsets of the four readings at each of four
+orientations. At each visit the retained sites share a registration
+error. We minimized their combined outlier count over the 441 shifts
+before summing across independently registered visits. Each budget
+prioritizes two lost returns, then one, then zero. Counts below are
+bushings out of 36 with guaranteed detection under the indicated loss.
+
+| Readings | No loss | One loss | Two losses |
+| ---: | ---: | ---: | ---: |
+| 8 | 18 | 10 | 8 |
+| 12 | 22 | 16 | 11 |
+| 14 | 22 | 16 | 13 |
+| 15 | 23 | 18 | 13 |
+| 16 | 23 | 19 | 13 |
+
+The 14-reading pattern removes site 1 at 90° and site 0 at 270°
+using zero-based indices. It still requires four visits. Only the full
+pattern retains the original coverage at all three loss levels.
+
+For comparison, separate part-specific plans reproduce the recorded
+positive guarantees with 55 readings over 29 visits. This retrospective
+lower bound assigns no readings to the 13 parts without a guaranteed
+discrepancy. It cannot serve as a general inspection plan. An empty
+plan gives no evidence of part quality.
+
+Run `python -m scripts.check_bushing_transfer --subsets` for the
+[common patterns and per-part masks](workcell-web-400-subsets.json).
+Bit j selects site j in a visit. The 2.5 µm integration grid reproduced
+both sets of decisions from the 5 µm grid on the same archived meshes.
+
 ### Four inspection directions per bushing
 
 We rotated the translated probe and its four selected sites around

@@ -9285,3 +9285,34 @@ the peak checks. Motion integration restarts from the released torque.
 The handoff assumes instantaneous load transfer at rest and excludes impact
 and grasp forces. Path payload sizing requires a fixed workpiece throughout
 and must be disabled for a release schedule.
+
+#### Model an empty approach followed by pickup, transfer and release
+
+A `payload_pickup` visit preceding the release starts the schedule empty.
+At pickup the arm assumes the configured workpiece mass and tool-local
+center. Both transitions take place at rest. Each uses its own before and
+after holds. The tool, fixture and other configured loads remain attached.
+
+```sh
+jq '.static_holding_path |= (
+    .waypoints=["tilted","extended","folded","tilted"] |
+    .segment_durations_s=[2,2,3] | .waypoint_dwell_s=[0,0,0,0] |
+    .payload_pickup={waypoint_index:1,pre_pickup_dwell_s:0.2,post_pickup_dwell_s:0.3} |
+    .payload_release.waypoint_index=2)' /tmp/daedalus-elbow-release.json \
+    > /tmp/daedalus-elbow-pickup.json
+d=docs/physical_ai
+.venv/bin/python -m projects.manipulator.drive_mount_gravity \
+  "$d/offset-grip-flex-bom.csv" "$d/offset-grip-flex-masses.json" \
+  "$d/offset-grip-mount-poses.json" --static-loads /tmp/daedalus-elbow-pickup.json \
+  | jq '.static_holding.static_holding_path |
+      {payload_pickup,payload_release,rms:.rotor_torque.running_envelopes.by_joint.j3_elbow.rms}'
+```
+
+The 20.61 kg pickup at 2.2 s raises elbow holding torque from **0.149339
+to 2.040064 N·m**. Release at 5.1 s lowers it from **1.747775 to
+0.121058 N·m**. Across the 8.5 s schedule the sampled RMS is **1.010641
+N·m**, leaving **0.554359 N·m** relative to the continuous rating. Both
+sides of each transfer enter the peak checks and each hold contributes
+at its own load state. The model assumes the workpiece is supported
+externally before pickup and after release. Grasp transients require a
+separate contact model.

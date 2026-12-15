@@ -1928,3 +1928,39 @@ def test_release_schedule_equals_loaded_and_empty_legs_with_separate_holds():
     for change in (dict(size_payload=True),dict(waypoint_dwell_s=[0,1,0]),
                    dict(payload_release=dict(switch,waypoint_index=2)),dict(payload_release=dict(switch,post_release_dwell_s=-1))):
         with pytest.raises(ValueError): run(20.,**dict(path,**change))
+
+
+def test_pickup_transfer_release_matches_three_independent_mass_cases():
+    rows,masses,names = study_inputs()
+    axis = names[2]
+    for row in rows:
+        row.update(ratio=20.,blocked_output_transfer_factor=.85,running_transfer_efficiency=.9,
+                   motor_torque_rating_nm=100.,output_torque_rating_nm=1000.,motor_continuous_torque_nm=10.)
+    base = dict(intervals_per_segment=4,motor_rotor_inertia_kg_m2={axis:.005},motor_running_envelopes={axis:{}})
+    poses = {"a":[0]*6,"b":[0,.8,-.7,0,.2,0],"c":[0,-.4,.6,0,-.2,0]}
+    def run(payload,**p):
+        load = dict(tool_mass_kg=.4,tool_com_m=[.05,0,0],payload_kg=payload,payload_com_m=[.1,0,0],
+                    static_holding_path=dict(base,**p))
+        return drive_mount_gravity(rows,masses,poses,static_loads=load)["static_holding"]["static_holding_path"]
+    def motor(out):
+        return out["rotor_torque"]["running_envelopes"]["by_joint"][axis]
+    legs = [motor(run(kg,waypoints=pts,segment_durations_s=[duration],waypoint_dwell_s=dwell))
+            for kg,pts,duration,dwell in [(0.,["a","b"],1.,[.1,.2]),(20.,["b","c"],2.,[.3,.4]),(0.,["c","a"],1.5,[.5,.6])]]
+    pickup = dict(waypoint_index=1,pre_pickup_dwell_s=.2,post_pickup_dwell_s=.3)
+    release = dict(waypoint_index=2,pre_release_dwell_s=.4,post_release_dwell_s=.5)
+    path = dict(waypoints=["a","b","c","a"],segment_durations_s=[1.,2.,1.5],waypoint_dwell_s=[.1,0,0,.6],
+                payload_pickup=pickup,payload_release=release)
+    out = run(20.,**path)
+    m = motor(out)
+    assert out["payload_pickup"]["time_s"]==1.3 and out["payload_release"]["time_s"]==4.
+    assert out["samples_evaluated"]==15
+    for key in ("motion_squared_torque_nm2_s","dwell_squared_torque_nm2_s","duration_s"):
+        assert m["rms"][key]==pytest.approx(sum(r["rms"][key] for r in legs))
+    assert m["motor_peak"]["headroom_nm"]==min(r["motor_peak"]["headroom_nm"] for r in legs)
+    assert [r["payload_kg"] for r in m["rms"]["dwells"]]==[0,0,20,20,0,0]
+    assert [r["signed_motor_torque_nm"] for r in m["rms"]["dwells"]]==pytest.approx(
+            [h["signed_motor_torque_nm"] for leg in legs for h in leg["rms"]["dwells"]])
+    assert [r["peak_time_s"] for r in out["speed_ratings"]["segments"]]==[.6,2.6,5.25]
+    for bad in (2,3,True,0):
+        with pytest.raises(ValueError): run(20.,**dict(path,payload_pickup=dict(pickup,waypoint_index=bad)))
+    with pytest.raises(ValueError): run(20.,**{k:v for k,v in path.items() if k!="payload_release"})

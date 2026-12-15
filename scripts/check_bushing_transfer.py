@@ -35,21 +35,71 @@ def read_spots(meshes, name, center, offsets, step):
     return averaged[::stride,::stride].reshape(441,len(offsets))
 
 
-def quarter_turns(scenes, name, axis, offsets, step, bound, limit):
+def subset_minima(outliers):
+    """Worst count for each subset of four readings sharing one registration."""
+    choices = (np.arange(16)[:,None] >> np.arange(4)) & 1
+    return (outliers @ choices.T).min(axis=0)
+
+
+def optimize(tables):
+    """Exhaust all subsets of 16 readings, allowing independent shifts by visit."""
+    ids = np.arange(65536)
+    masks = (ids[:,None] >> (4*np.arange(4))) & 15
+    costs = np.array([i.bit_count() for i in range(16)])[masks].sum(axis=1)
+    counts = np.zeros((len(ids),3),dtype=int)
+    for table in tables:
+        reliable = np.asarray(table)[np.arange(4),masks].sum(axis=1)
+        counts += reliable[:,None]>np.arange(3)
+    rows = []
+    for cost in range(17):
+        possible = np.flatnonzero(costs==cost)
+        best = max(possible,key=lambda i:tuple(counts[i,::-1]))
+        rows.append(dict(readings=cost,covered=counts[best].tolist(),
+                         sites_by_turn=[[j for j in range(4) if mask & (1<<j)] for mask in masks[best]],
+                         preserves_all=int((counts[possible]==counts[-1]).all(axis=1).sum())))
+    return rows
+
+
+def individual_plan(table):
+    """Minimize readings for this known part, then visits, retaining all three verdicts."""
+    target = min(3,sum(v[-1] for v in table))
+    # Dynamic program over four visits and 0, 1, 2 or at least 3 reliable outliers.
+    states = {0:(0,0,[])}
+    for visit in table:
+        updated = {}
+        for count,(cost,stops,plan) in states.items():
+            for mask,minimum in enumerate(visit):
+                total = min(target,count+int(minimum))
+                choice = (cost+mask.bit_count(),stops+int(mask!=0),plan+[mask])
+                if total not in updated or choice<updated[total]:
+                    updated[total] = choice
+        states = updated
+    cost,stops,plan = states[target]
+    return dict(readings=cost,visits=stops,required_outliers=int(target),masks=plan)
+
+
+def quarter_turns(scenes, name, axis, offsets, step, bound, limit, tables=None):
     """Independent registration at each visit, with a shared total dropout budget."""
     local = np.array([.017005,-.001985])
-    visits = []
+    visits,table = [],[]
     for _ in range(4):
         source,export = [read_spots(scene,name,axis+local,offsets,step) for scene in scenes]
         if (np.abs(source)+bound>limit).any():
             raise ValueError(f"Source outside height gate at {name}")
-        visits.append(int((np.abs(export)-bound>limit).sum(axis=1).min()))
+        bad = np.abs(export)-bound>limit
+        visits.append(int(bad.sum(axis=1).min()))
+        if tables is not None:
+            table.append(subset_minima(bad))
         local = local[::-1]*[-1,1]
         offsets = offsets[:,::-1]*[-1,1]
+    if tables is not None:
+        tables.append(table)
     return dict(name=name,minimum_outliers=visits,total=sum(visits))
 
 
-def study(root, step=5, turns=False):
+def study(root, step=5, turns=False, subsets=False):
+    turns = turns or subsets
+    tables = [] if subsets else None
     prior = json.loads(Path("docs/physical_ai/hinge-web-413-flat.json").read_text())
     chosen = next(r for r in prior["rows"] if r["strip_width_um"]==450 and r["step_um"]==step)
     offsets = np.array(prior["offsets_um"])[chosen["indices"]]
@@ -66,7 +116,7 @@ def study(root, step=5, turns=False):
             name = f"bushing-{tray}-{j}"
             axis = np.array([x+(j%3-1)*.07,-.62-(j//3-1)*.07])
             if turns:
-                rows.append(quarter_turns(scenes,name,axis,offsets,step,prior["depth_bound_mm"],chosen["height_gate_mm"]))
+                rows.append(quarter_turns(scenes,name,axis,offsets,step,prior["depth_bound_mm"],chosen["height_gate_mm"],tables))
                 continue
             center = axis+[.017005,-.001985]
             source,export = [read_spots(scene,name,center,offsets,step) for scene in scenes]
@@ -84,6 +134,12 @@ def study(root, step=5, turns=False):
             raise ValueError("First visit disagrees with archived probe")
         result.update(angles_deg=[0,90,180,270],depth_bound_mm=prior["depth_bound_mm"],
                       height_gate_mm=chosen["height_gate_mm"])
+    if subsets:
+        archived = json.loads(Path("docs/physical_ai/workcell-web-400-quarter-turns.json").read_text())
+        if rows!=archived["rows"]:
+            raise ValueError("Changed four-visit control")
+        result["frontier"] = optimize(tables)
+        result["individual"] = {r["name"]:individual_plan(t) for r,t in zip(rows,tables)}
     return result
 
 
@@ -91,5 +147,6 @@ if __name__=="__main__":
     import argparse
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--step",type=float,choices=(2.5,5),default=5)
+    parser.add_argument("--subsets",action="store_true",help="Minimize readings while preserving all coverage levels")
     parser.add_argument("--turns",action="store_true",help="Rotate the same four sites around each bushing")
     print(json.dumps(study(Path("artifacts/beta/complex-workcell-001"),**vars(parser.parse_args())),indent=2))

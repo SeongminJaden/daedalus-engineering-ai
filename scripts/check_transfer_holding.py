@@ -5,7 +5,8 @@ from pathlib import Path
 from projects.manipulator.drive_mount_gravity import drive_mount_gravity, read_bom
 
 
-def study(data, *, placement=False, capacity=False, acceleration=False, timed=False, speed=False, rotor=False, envelopes=False, rms=False, cycle=False, release=False):
+def study(data, *, placement=False, capacity=False, acceleration=False, timed=False, speed=False, rotor=False, envelopes=False, rms=False, cycle=False, release=False, pickup=False):
+    release = release or pickup
     cycle = cycle or release
     rms = rms or cycle
     envelopes = envelopes or rms
@@ -51,16 +52,24 @@ def study(data, *, placement=False, capacity=False, acceleration=False, timed=Fa
                                 motor_rotor_inertia_kg_m2=inertias,motor_running_envelopes=curves)
                     if release:
                         spec["payload_release"] = dict(waypoint_index=2,pre_release_dwell_s=pre,post_release_dwell_s=2-pre)
+                    if pickup:
+                        spec.update(waypoints=["primary","folded","primary","tilted","primary"],
+                                    segment_durations_s=[2,2,4,4],waypoint_dwell_s=[0]*5,
+                                    payload_pickup=dict(waypoint_index=1,pre_pickup_dwell_s=pre,post_pickup_dwell_s=2-pre),
+                                    payload_release=dict(waypoint_index=3,pre_release_dwell_s=1,post_release_dwell_s=1))
                     trial = dict(load,payload_com_m=[-.1045,*load["payload_com_m"][1:]],spring_tethers=[lead],
                                  static_holding_path=spec)
                     path = drive_mount_gravity(bom,masses,poses,static_loads=trial)["static_holding"]["static_holding_path"]
                     running = path["rotor_torque"]["running_envelopes"]
-                    rows.append(dict(waypoints=spec["waypoints"],motion_s=spec["segment_durations_s"],dwell_s=dwell,
+                    rows.append(dict(waypoints=spec["waypoints"],motion_s=spec["segment_durations_s"],dwell_s=spec["waypoint_dwell_s"],
                                      speed_pass=path["speed_ratings"]["passes"],curve_passes=running["curve_passes"],
                                      continuous_rms_passes=running["continuous_rms_passes"],
                                      by_joint={axis:v["rms"] for axis,v in running["by_joint"].items()}))
                     if release:
                         rows[-1].update(release=path["payload_release"],sample_count=path["samples_evaluated"])
+                    if pickup:
+                        rows[-1].update(pickup=path["payload_pickup"],motor_peak_pass=running["motor_peak_passes"],
+                                        gearbox_pass=path["rotor_torque"]["gearbox_output_passes"])
                 continue
             for first in (1,2,4):
                 for factor,n in ([(0,40),(0,80),(0,160)] if rms else [(0,80),(1,80)]):
@@ -152,6 +161,7 @@ if __name__=="__main__":
     import argparse
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--pickup",action="store_true",help="Compare pickup timing on a closed pick-and-place cycle")
     mode.add_argument("--release",action="store_true",help="Release the workpiece during a two-second hold")
     mode.add_argument("--cycle",action="store_true",help="Compare loaded return and dwell schedules")
     mode.add_argument("--rms",action="store_true",help="Compare transfer RMS torque against motor ratings")

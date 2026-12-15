@@ -12770,3 +12770,33 @@ raised two-loss coverage from 4 to 13 bushings. Compare the additional
 visits against a smaller site set. The guide and report list were
 checked. All 13 issues remained New without replies. No new upload
 or report. Balance 43 credits.
+
+### Pickup timing in a closed cycle
+
+2026-12-15. We [added a stationary pickup](../../core/assembly/README.md#model-an-empty-approach-followed-by-pickup-transfer-and-release)
+to a closed primary → folded → primary → tilted → primary path.
+The empty approach lasts 2 s. The robot holds folded for 2 s, moves
+the 20.61 kg workpiece over two legs of 2 and 4 s, holds tilted for
+2 s and returns empty over 4 s. Release occurs at 11 s in every case.
+
+| Pickup time | Seconds loaded | Elbow RMS | Fraction of continuous rating |
+| ---: | ---: | ---: | ---: |
+| 2 s | 9 | 1.05301 N·m | 67.28% |
+| 3 s | 8 | 1.00616 N·m | 64.29% |
+| 4 s | 7 | 0.95701 N·m | 61.15% |
+
+Moving the cycle boundary to the primary pose reproduced all six
+motor RMS values from the earlier 7 s release case when pickup occurred
+at 4 s. Speed, peak motor torque, gearbox and RMS checks passed in
+all three runs. Braking data remain incomplete. Pickup and release
+are instantaneous changes of supported mass at rest. Contact impulses,
+gripper closing time and grasp stability require separate checks.
+
+Run `python -m scripts.check_transfer_holding --pickup` for the
+[event times and load histories](offset-grip-transfer-pickup.json).
+
+WEB job 400 [subset search](pai-2-compression.md#reducing-the-number-of-inspection-sites)
+preserved the two-loss count with 14 readings. A revised export is
+needed to test transfer. The guide and report queue were checked.
+All 13 issues remained New with no reply. No upload or report.
+Balance 43 credits.

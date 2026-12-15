@@ -1,0 +1,1235 @@
+{
+  "sha256": {
+    "workcell.glb": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+    "decoded.glb": "37e6db59740c0376ad0824230ffd6ae00113530ef4f37d8edb8c2a03b02629cb"
+  },
+  "step_um": 5,
+  "offsets_um": [
+    [
+      -1000,
+      -1000
+    ],
+    [
+      -1000,
+      0
+    ],
+    [
+      -1000,
+      1000
+    ],
+    [
+      0,
+      0
+    ]
+  ],
+  "rows": [
+    {
+      "name": "bushing-0-0",
+      "minimum_outliers": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "total": 0
+    },
+    {
+      "name": "bushing-0-1",
+      "minimum_outliers": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "total": 0
+    },
+    {
+      "name": "bushing-0-2",
+      "minimum_outliers": [
+        3,
+        0,
+        0,
+        1
+      ],
+      "total": 4
+    },
+    {
+      "name": "bushing-0-3",
+      "minimum_outliers": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "total": 0
+    },
+    {
+      "name": "bushing-0-4",
+      "minimum_outliers": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "total": 0
+    },
+    {
+      "name": "bushing-0-5",
+      "minimum_outliers": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "total": 0
+    },
+    {
+      "name": "bushing-0-6",
+      "minimum_outliers": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "total": 0
+    },
+    {
+      "name": "bushing-0-7",
+      "minimum_outliers": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "total": 1
+    },
+    {
+      "name": "bushing-0-8",
+      "minimum_outliers": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "total": 0
+    },
+    {
+      "name": "bushing-1-0",
+      "minimum_outliers": [
+        0,
+        0,
+        3,
+        0
+      ],
+      "total": 3
+    },
+    {
+      "name": "bushing-1-1",
+      "minimum_outliers": [
+        0,
+        0,
+        2,
+        0
+      ],
+      "total": 2
+    },
+    {
+      "name": "bushing-1-2",
+      "minimum_outliers": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "total": 0
+    },
+    {
+      "name": "bushing-1-3",
+      "minimum_outliers": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "total": 0
+    },
+    {
+      "name": "bushing-1-4",
+      "minimum_outliers": [
+        3,
+        0,
+        1,
+        0
+      ],
+      "total": 4
+    },
+    {
+      "name": "bushing-1-5",
+      "minimum_outliers": [
+        0,
+        0,
+        3,
+        0
+      ],
+      "total": 3
+    },
+    {
+      "name": "bushing-1-6",
+      "minimum_outliers": [
+        3,
+        0,
+        0,
+        0
+      ],
+      "total": 3
+    },
+    {
+      "name": "bushing-1-7",
+      "minimum_outliers": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "total": 0
+    },
+    {
+      "name": "bushing-1-8",
+      "minimum_outliers": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "total": 1
+    },
+    {
+      "name": "bushing-2-0",
+      "minimum_outliers": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "total": 0
+    },
+    {
+      "name": "bushing-2-1",
+      "minimum_outliers": [
+        1,
+        3,
+        1,
+        0
+      ],
+      "total": 5
+    },
+    {
+      "name": "bushing-2-2",
+      "minimum_outliers": [
+        0,
+        2,
+        0,
+        0
+      ],
+      "total": 2
+    },
+    {
+      "name": "bushing-2-3",
+      "minimum_outliers": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "total": 1
+    },
+    {
+      "name": "bushing-2-4",
+      "minimum_outliers": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "total": 2
+    },
+    {
+      "name": "bushing-2-5",
+      "minimum_outliers": [
+        3,
+        0,
+        1,
+        0
+      ],
+      "total": 4
+    },
+    {
+      "name": "bushing-2-6",
+      "minimum_outliers": [
+        0,
+        0,
+        1,
+        3
+      ],
+      "total": 4
+    },
+    {
+      "name": "bushing-2-7",
+      "minimum_outliers": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "total": 1
+    },
+    {
+      "name": "bushing-2-8",
+      "minimum_outliers": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "total": 0
+    },
+    {
+      "name": "bushing-3-0",
+      "minimum_outliers": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "total": 2
+    },
+    {
+      "name": "bushing-3-1",
+      "minimum_outliers": [
+        1,
+        0,
+        0,
+        1
+      ],
+      "total": 2
+    },
+    {
+      "name": "bushing-3-2",
+      "minimum_outliers": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "total": 0
+    },
+    {
+      "name": "bushing-3-3",
+      "minimum_outliers": [
+        1,
+        2,
+        0,
+        0
+      ],
+      "total": 3
+    },
+    {
+      "name": "bushing-3-4",
+      "minimum_outliers": [
+        0,
+        0,
+        0,
+        3
+      ],
+      "total": 3
+    },
+    {
+      "name": "bushing-3-5",
+      "minimum_outliers": [
+        2,
+        0,
+        0,
+        0
+      ],
+      "total": 2
+    },
+    {
+      "name": "bushing-3-6",
+      "minimum_outliers": [
+        0,
+        2,
+        1,
+        0
+      ],
+      "total": 3
+    },
+    {
+      "name": "bushing-3-7",
+      "minimum_outliers": [
+        2,
+        1,
+        0,
+        0
+      ],
+      "total": 3
+    },
+    {
+      "name": "bushing-3-8",
+      "minimum_outliers": [
+        1,
+        0,
+        0,
+        3
+      ],
+      "total": 4
+    }
+  ],
+  "angles_deg": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "depth_bound_mm": 0.025,
+  "height_gate_mm": 0.2,
+  "frontier": [
+    {
+      "readings": 0,
+      "covered": [
+        0,
+        0,
+        0
+      ],
+      "sites_by_turn": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "preserves_all": 0
+    },
+    {
+      "readings": 1,
+      "covered": [
+        7,
+        0,
+        0
+      ],
+      "sites_by_turn": [
+        [
+          3
+        ],
+        [],
+        [],
+        []
+      ],
+      "preserves_all": 0
+    },
+    {
+      "readings": 2,
+      "covered": [
+        7,
+        6,
+        0
+      ],
+      "sites_by_turn": [
+        [
+          1,
+          3
+        ],
+        [],
+        [],
+        []
+      ],
+      "preserves_all": 0
+    },
+    {
+      "readings": 3,
+      "covered": [
+        10,
+        6,
+        3
+      ],
+      "sites_by_turn": [
+        [
+          1,
+          2,
+          3
+        ],
+        [],
+        [],
+        []
+      ],
+      "preserves_all": 0
+    },
+    {
+      "readings": 4,
+      "covered": [
+        10,
+        7,
+        4
+      ],
+      "sites_by_turn": [
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          0
+        ],
+        [],
+        []
+      ],
+      "preserves_all": 0
+    },
+    {
+      "readings": 5,
+      "covered": [
+        14,
+        7,
+        5
+      ],
+      "sites_by_turn": [
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          0
+        ],
+        [
+          2
+        ],
+        []
+      ],
+      "preserves_all": 0
+    },
+    {
+      "readings": 6,
+      "covered": [
+        15,
+        8,
+        6
+      ],
+      "sites_by_turn": [
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0
+        ],
+        []
+      ],
+      "preserves_all": 0
+    },
+    {
+      "readings": 7,
+      "covered": [
+        15,
+        9,
+        7
+      ],
+      "sites_by_turn": [
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          2,
+          3
+        ],
+        [
+          0
+        ],
+        []
+      ],
+      "preserves_all": 0
+    },
+    {
+      "readings": 8,
+      "covered": [
+        18,
+        10,
+        8
+      ],
+      "sites_by_turn": [
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          0
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        []
+      ],
+      "preserves_all": 0
+    },
+    {
+      "readings": 9,
+      "covered": [
+        20,
+        14,
+        8
+      ],
+      "sites_by_turn": [
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          0
+        ],
+        [
+          0,
+          2,
+          3
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "preserves_all": 0
+    },
+    {
+      "readings": 10,
+      "covered": [
+        20,
+        14,
+        10
+      ],
+      "sites_by_turn": [
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          0
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "preserves_all": 0
+    },
+    {
+      "readings": 11,
+      "covered": [
+        20,
+        14,
+        11
+      ],
+      "sites_by_turn": [
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          0
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      "preserves_all": 0
+    },
+    {
+      "readings": 12,
+      "covered": [
+        22,
+        16,
+        11
+      ],
+      "sites_by_turn": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "preserves_all": 0
+    },
+    {
+      "readings": 13,
+      "covered": [
+        22,
+        16,
+        12
+      ],
+      "sites_by_turn": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "preserves_all": 0
+    },
+    {
+      "readings": 14,
+      "covered": [
+        22,
+        16,
+        13
+      ],
+      "sites_by_turn": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      "preserves_all": 0
+    },
+    {
+      "readings": 15,
+      "covered": [
+        23,
+        18,
+        13
+      ],
+      "sites_by_turn": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ]
+      ],
+      "preserves_all": 0
+    },
+    {
+      "readings": 16,
+      "covered": [
+        23,
+        19,
+        13
+      ],
+      "sites_by_turn": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ]
+      ],
+      "preserves_all": 1
+    }
+  ],
+  "individual": {
+    "bushing-0-0": {
+      "readings": 0,
+      "visits": 0,
+      "required_outliers": 0,
+      "masks": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "bushing-0-1": {
+      "readings": 0,
+      "visits": 0,
+      "required_outliers": 0,
+      "masks": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "bushing-0-2": {
+      "readings": 3,
+      "visits": 1,
+      "required_outliers": 3,
+      "masks": [
+        14,
+        0,
+        0,
+        0
+      ]
+    },
+    "bushing-0-3": {
+      "readings": 0,
+      "visits": 0,
+      "required_outliers": 0,
+      "masks": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "bushing-0-4": {
+      "readings": 0,
+      "visits": 0,
+      "required_outliers": 0,
+      "masks": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "bushing-0-5": {
+      "readings": 0,
+      "visits": 0,
+      "required_outliers": 0,
+      "masks": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "bushing-0-6": {
+      "readings": 0,
+      "visits": 0,
+      "required_outliers": 0,
+      "masks": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "bushing-0-7": {
+      "readings": 1,
+      "visits": 1,
+      "required_outliers": 1,
+      "masks": [
+        0,
+        0,
+        0,
+        4
+      ]
+    },
+    "bushing-0-8": {
+      "readings": 0,
+      "visits": 0,
+      "required_outliers": 0,
+      "masks": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "bushing-1-0": {
+      "readings": 3,
+      "visits": 1,
+      "required_outliers": 3,
+      "masks": [
+        0,
+        0,
+        14,
+        0
+      ]
+    },
+    "bushing-1-1": {
+      "readings": 2,
+      "visits": 1,
+      "required_outliers": 2,
+      "masks": [
+        0,
+        0,
+        12,
+        0
+      ]
+    },
+    "bushing-1-2": {
+      "readings": 0,
+      "visits": 0,
+      "required_outliers": 0,
+      "masks": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "bushing-1-3": {
+      "readings": 0,
+      "visits": 0,
+      "required_outliers": 0,
+      "masks": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "bushing-1-4": {
+      "readings": 3,
+      "visits": 1,
+      "required_outliers": 3,
+      "masks": [
+        11,
+        0,
+        0,
+        0
+      ]
+    },
+    "bushing-1-5": {
+      "readings": 3,
+      "visits": 1,
+      "required_outliers": 3,
+      "masks": [
+        0,
+        0,
+        11,
+        0
+      ]
+    },
+    "bushing-1-6": {
+      "readings": 3,
+      "visits": 1,
+      "required_outliers": 3,
+      "masks": [
+        14,
+        0,
+        0,
+        0
+      ]
+    },
+    "bushing-1-7": {
+      "readings": 0,
+      "visits": 0,
+      "required_outliers": 0,
+      "masks": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "bushing-1-8": {
+      "readings": 1,
+      "visits": 1,
+      "required_outliers": 1,
+      "masks": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    "bushing-2-0": {
+      "readings": 0,
+      "visits": 0,
+      "required_outliers": 0,
+      "masks": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "bushing-2-1": {
+      "readings": 3,
+      "visits": 1,
+      "required_outliers": 3,
+      "masks": [
+        0,
+        11,
+        0,
+        0
+      ]
+    },
+    "bushing-2-2": {
+      "readings": 2,
+      "visits": 1,
+      "required_outliers": 2,
+      "masks": [
+        0,
+        10,
+        0,
+        0
+      ]
+    },
+    "bushing-2-3": {
+      "readings": 1,
+      "visits": 1,
+      "required_outliers": 1,
+      "masks": [
+        4,
+        0,
+        0,
+        0
+      ]
+    },
+    "bushing-2-4": {
+      "readings": 2,
+      "visits": 2,
+      "required_outliers": 2,
+      "masks": [
+        0,
+        0,
+        4,
+        4
+      ]
+    },
+    "bushing-2-5": {
+      "readings": 3,
+      "visits": 1,
+      "required_outliers": 3,
+      "masks": [
+        14,
+        0,
+        0,
+        0
+      ]
+    },
+    "bushing-2-6": {
+      "readings": 3,
+      "visits": 1,
+      "required_outliers": 3,
+      "masks": [
+        0,
+        0,
+        0,
+        11
+      ]
+    },
+    "bushing-2-7": {
+      "readings": 1,
+      "visits": 1,
+      "required_outliers": 1,
+      "masks": [
+        0,
+        0,
+        1,
+        0
+      ]
+    },
+    "bushing-2-8": {
+      "readings": 0,
+      "visits": 0,
+      "required_outliers": 0,
+      "masks": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "bushing-3-0": {
+      "readings": 2,
+      "visits": 2,
+      "required_outliers": 2,
+      "masks": [
+        0,
+        0,
+        4,
+        1
+      ]
+    },
+    "bushing-3-1": {
+      "readings": 2,
+      "visits": 2,
+      "required_outliers": 2,
+      "masks": [
+        4,
+        0,
+        0,
+        1
+      ]
+    },
+    "bushing-3-2": {
+      "readings": 0,
+      "visits": 0,
+      "required_outliers": 0,
+      "masks": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "bushing-3-3": {
+      "readings": 3,
+      "visits": 2,
+      "required_outliers": 3,
+      "masks": [
+        1,
+        12,
+        0,
+        0
+      ]
+    },
+    "bushing-3-4": {
+      "readings": 3,
+      "visits": 1,
+      "required_outliers": 3,
+      "masks": [
+        0,
+        0,
+        0,
+        14
+      ]
+    },
+    "bushing-3-5": {
+      "readings": 2,
+      "visits": 1,
+      "required_outliers": 2,
+      "masks": [
+        10,
+        0,
+        0,
+        0
+      ]
+    },
+    "bushing-3-6": {
+      "readings": 3,
+      "visits": 2,
+      "required_outliers": 3,
+      "masks": [
+        0,
+        12,
+        1,
+        0
+      ]
+    },
+    "bushing-3-7": {
+      "readings": 3,
+      "visits": 2,
+      "required_outliers": 3,
+      "masks": [
+        10,
+        1,
+        0,
+        0
+      ]
+    },
+    "bushing-3-8": {
+      "readings": 3,
+      "visits": 1,
+      "required_outliers": 3,
+      "masks": [
+        0,
+        0,
+        0,
+        11
+      ]
+    }
+  }
+}

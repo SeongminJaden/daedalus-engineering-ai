@@ -309,3 +309,19 @@ def test_quarter_turns_rotate_sites_and_allow_different_worst_shifts(monkeypatch
     assert result["minimum_outliers"]==[0,1,2,3] and result["total"]==6
     np.testing.assert_allclose(positions[1][0],[.001985,.017005])
     np.testing.assert_array_equal(positions[3][1][0],[2,-1])
+
+
+def test_subset_search_respects_shared_registration_and_site_cost():
+    from scripts.check_bushing_transfer import individual_plan, optimize, subset_minima
+
+    # Neither ray alone is reliable. Together at least one survives each shift.
+    paired = subset_minima(np.array([[1,0,0,0],[0,1,0,0]],dtype=bool))
+    assert paired[1]==paired[2]==0 and paired[3]==1
+    single = subset_minima(np.array([[1,0,0,0]],dtype=bool))
+    blank = subset_minima(np.zeros((1,4),dtype=bool))
+    table = [paired,single,blank,single]
+    plan = individual_plan(table)
+    assert plan==dict(readings=4,visits=3,required_outliers=3,masks=[3,1,0,1])
+    rows = optimize([table])
+    assert rows[3]["covered"]==[1,1,0]
+    assert rows[4]["covered"]==[1,1,1] and rows[4]["preserves_all"]==1

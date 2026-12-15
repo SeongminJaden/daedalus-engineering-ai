@@ -1697,7 +1697,7 @@ def _timed_curve_point(settings,output,alpha,speed,ratio,inertia):
 def _static_holding_path(arm,rows,mounts,checked,load):
     spec = load["static_holding_path"]
     required = {"waypoints","intervals_per_segment"}
-    if not isinstance(spec,dict) or not required<=spec.keys() or spec.keys()-required-{"payload_com_tolerance_m","size_payload","segment_durations_s","motor_rotor_inertia_kg_m2","motor_running_envelopes","waypoint_dwell_s","payload_release"}:
+    if not isinstance(spec,dict) or not required<=spec.keys() or spec.keys()-required-{"payload_com_tolerance_m","size_payload","segment_durations_s","motor_rotor_inertia_kg_m2","motor_running_envelopes","waypoint_dwell_s","payload_pickup","payload_release"}:
         raise ValueError("Static holding path requires named waypoints and intervals per segment")
     size = spec.get("size_payload",False)
     if type(size) is not bool:
@@ -1730,23 +1730,29 @@ def _static_holding_path(arm,rows,mounts,checked,load):
             durations is None or not isinstance(dwells,(list,tuple)) or len(dwells)!=len(path)
             or any(type(t) not in (int,float) or not math.isfinite(t) or t<0 for t in dwells)):
         raise ValueError("Timed paths require one nonnegative finite dwell per waypoint occurrence")
-    release_index = None
-    if "payload_release" in spec:
-        release = spec["payload_release"]
-        if (durations is None or size or not isinstance(release,dict)
-                or release.keys()!={"waypoint_index","pre_release_dwell_s","post_release_dwell_s"}):
-            raise ValueError("Timed payload release requires a waypoint index and two dwell durations and excludes path mass sizing")
-        release_index = release["waypoint_index"]
-        if type(release_index) is not int or not 0<release_index<len(path)-1:
-            raise ValueError("Release must be at an intermediate waypoint between loaded and empty moves")
-        if dwells[release_index]!=0:
-            raise ValueError("Specify release dwell only through pre_release_dwell_s and post_release_dwell_s")
-        holds = [release["pre_release_dwell_s"],release["post_release_dwell_s"]]
-        if any(type(t) not in (int,float) or not math.isfinite(t) or t<0 for t in holds):
-            raise ValueError("Release hold durations must be finite and nonnegative")
-        pre,post = (Fraction(str(t)) for t in holds)
-        dwells = list(dwells)
-        dwells[release_index] = pre+post
+    events = {}
+    if "payload_pickup" in spec and "payload_release" not in spec:
+        raise ValueError("A pickup requires a subsequent release waypoint")
+    dwells = list(dwells)
+    for kind in ("pickup","release"):
+        if f"payload_{kind}" not in spec:
+            continue
+        event = spec[f"payload_{kind}"]
+        before,after = f"pre_{kind}_dwell_s",f"post_{kind}_dwell_s"
+        if (durations is None or size or not isinstance(event,dict) or event.keys()!={"waypoint_index",before,after}):
+            raise ValueError(f"Timed payload {kind} requires an index and two dwell durations and excludes path mass sizing")
+        waypoint = event["waypoint_index"]
+        if type(waypoint) is not int or not 0<waypoint<len(path)-1:
+            raise ValueError(f"Payload {kind} must occur at an intermediate waypoint")
+        if events and waypoint<=max(events):
+            raise ValueError("The pickup visit must precede release")
+        if dwells[waypoint]!=0:
+            raise ValueError(f"Specify {kind} dwell only through {before} and {after}")
+        if any(type(t) not in (int,float) or not math.isfinite(t) or t<0 for t in (event[before],event[after])):
+            raise ValueError(f"Payload {kind} hold durations must be finite and nonnegative")
+        pre,post = Fraction(str(event[before])),Fraction(str(event[after]))
+        events[waypoint] = (kind,pre)
+        dwells[waypoint] = pre+post
     arrivals,departures = [],[]
     if durations is not None:
         durations = [Fraction(str(t)) for t in durations]
@@ -1768,10 +1774,13 @@ def _static_holding_path(arm,rows,mounts,checked,load):
     dwell_records = {axis:[] for axis in envelopes}
     last_square = {}
     axis_indices = {axis:i for i,axis in enumerate(peaks)}
+    loaded = "payload_pickup" not in spec
     for index,(start,end) in enumerate(zip(path,path[1:])):
         a,b = np.array(checked[start]),np.array(checked[end])
-        segment_loads = loads if release_index is None or index<release_index else dict(loads,payload_kg=0.)
-        for first in range(0 if index==0 or index==release_index else 1,n+1,32):
+        if index in events:
+            loaded = events[index][0]=="pickup"
+        segment_loads = loads if loaded else dict(loads,payload_kg=0.)
+        for first in range(0 if index==0 or index in events else 1,n+1,32):
             samples,motion = {},{}
             for i in range(first,min(n+1,first+32)):
                 t = i/n
@@ -1796,11 +1805,11 @@ def _static_holding_path(arm,rows,mounts,checked,load):
                     step = int(label)-index*n
                     time_fraction = step/n
                     sample_time = departures[index]+durations[index]*Fraction(step,n) if int(label) else arrivals[0]
-                    if release_index is not None and step==0 and index==release_index:
-                        sample_time = arrivals[index]+pre
+                    if step==0 and index in events:
+                        sample_time = arrivals[index]+events[index][1]
                     timing = dict(time_s=float(sample_time),time_fraction=time_fraction,
                                   payload_acceleration_world_m_s2=record["payload_acceleration_world_m_s2"])
-                    if release_index is not None:
+                    if events:
                         timing["payload_kg"] = segment_loads["payload_kg"]
                     if size:
                         sites[label].update(timing)
@@ -1821,19 +1830,20 @@ def _static_holding_path(arm,rows,mounts,checked,load):
                                 dt = durations[index]/n
                                 square_integrals[axis] += dt*(last_square[axis]+squared)/2
                             last_square[axis] = squared
-                            if ("waypoint_dwell_s" in spec or release_index is not None) and step in (0,n):
+                            if ("waypoint_dwell_s" in spec or events) and step in (0,n):
                                 waypoint = index+(step==n)
                                 arrival,departure = arrivals[waypoint],departures[waypoint]
                                 phase = {}
-                                if release_index is not None:
+                                if events:
                                     phase["payload_kg"] = segment_loads["payload_kg"]
-                                    if waypoint==release_index:
+                                    if waypoint in events:
+                                        kind,pre = events[waypoint]
                                         if step==n:
                                             departure = arrival+pre
-                                            phase["release_phase"] = "before_release"
+                                            phase[f"{kind}_phase"] = f"before_{kind}"
                                         else:
                                             arrival += pre
-                                            phase["release_phase"] = "after_release"
+                                            phase[f"{kind}_phase"] = f"after_{kind}"
                                 amount = squared*(departure-arrival)
                                 dwell_integrals[axis] += amount
                                 dwell_records[axis].append(dict(waypoint_index=waypoint,waypoint=path[waypoint],
@@ -1903,10 +1913,11 @@ def _static_holding_path(arm,rows,mounts,checked,load):
                     all_peak_checks_pass=all(p["peak"]["passes"] for p in peaks.values()),
                     all_continuous_proxy_checks_pass=continuous)
     result = dict(inputs=spec,samples_evaluated=(len(path)-1)*n+1,**summary(peaks))
-    if release_index is not None:
-        result["samples_evaluated"] += 1
-        result["payload_release"] = dict(waypoint_index=release_index,waypoint=path[release_index],
-                time_s=float(arrivals[release_index]+pre),payload_before_kg=loads["payload_kg"],payload_after_kg=0.)
+    result["samples_evaluated"] += len(events)
+    for waypoint,(kind,pre) in events.items():
+        result[f"payload_{kind}"] = dict(waypoint_index=waypoint,waypoint=path[waypoint],
+                time_s=float(arrivals[waypoint]+pre),payload_before_kg=loads["payload_kg"] if kind=="release" else 0.,
+                payload_after_kg=loads["payload_kg"] if kind=="pickup" else 0.)
     if durations is not None:
         result["speed_ratings"] = _quintic_speed_ratings(rows,list(peaks),checked,path,durations,departures)
     if rotor_peaks:
