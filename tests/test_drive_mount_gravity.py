@@ -1574,3 +1574,37 @@ def test_path_peak_tether_torque_matches_signed_same_sample_static_replays():
         assert math.fsum(peak["contributions_nm"].values())==peak["signed_holding_nm"]
     independent=sum(max(abs(out["poses"][str(i)]["spring_tethers"][t["name"]]["holding_nm"][names[1]]) for i in range(5)) for t in tethers)
     assert independent>out["spring_tether_path"]["peak_holding_by_joint"][names[1]]["absolute_holding_nm"]
+
+
+def test_full_holding_path_replays_all_component_loads_and_missing_proxy():
+    rows,masses,names=study_inputs()
+    for row in rows:
+        row.update(ratio=10.,blocked_output_transfer_factor=.5,motor_torque_rating_nm=40.,
+                   output_torque_rating_nm=150.,motor_continuous_torque_nm=20.)
+    rows[0].pop("motor_continuous_torque_nm")
+    masses["axes"][names[3]]["mass_kg"]=1.
+    poses={"a":[0,-.6,0,0,0,0],"mid":[0]*6,"b":[0,.6,0,0,0,0]}
+    load=dict(tool_mass_kg=.3,tool_com_m=[.1,0,0],payload_kg=2.,payload_com_m=[.08,0,0],
+              fixture_mass_kg=.5,fixture_com_m=[.01,.01,0],bolt_hardware=[dict(name="b",mass_kg=.1,com_m=[.1,0,0])],
+              cable_routes=[dict(name="wire",linear_density_kg_m=.1,points_m=[[0,0,0],[.1,0,0]])],
+              external_point_forces=[dict(name="f",point_m=[.08,0,0],force_n=[0,-1,0],force_frame="world")],
+              spring_tethers=[dict(name="slack",point_m=[0,0,0],anchor_world_m=[0,0,0],rest_length_m=1.,stiffness_n_m=5)])
+    def run(**extra):
+        return drive_mount_gravity(rows,masses,poses,static_loads=dict(load,**extra),size_static_payload=True)["static_holding"]
+    reference=run()
+    path=run(static_holding_path=dict(waypoints=["a","b","a"],intervals_per_segment=2))
+    assert path["payload_capacity"]==reference["payload_capacity"]
+    result=path["static_holding_path"]
+    assert result["samples_evaluated"]==5 and result["all_continuous_proxy_checks_pass"] is None
+    assert result["by_joint"][names[0]]["continuous_proxy"] is None
+    assert result["by_joint"][names[1]]["peak"]["fraction"]==.5
+    for axis,record in result["by_joint"].items():
+        rows_at_poses=[p["joints"][axis] for p in reference["poses"].values()]
+        for mode,slack in [("peak","output_headroom_nm"),("continuous_proxy","continuous_output_headroom_nm")]:
+            if record[mode] is None: continue
+            best=min(rows_at_poses,key=lambda r:r[slack])
+            assert record[mode]["headroom_nm"]==best[slack]
+            assert record[mode]["components_nm"]==best["components_nm"]
+            assert record[mode]["utilization"]==pytest.approx(abs(best["signed_holding_nm"])/record[mode]["limit_nm"])
+    with pytest.raises(ValueError):
+        run(static_holding_path=dict(waypoints=["a","missing"],intervals_per_segment=2))

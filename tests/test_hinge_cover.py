@@ -120,3 +120,23 @@ def test_alignment_scan_keeps_first_failure_even_if_larger_offset_recovers():
              for cell in ("workcell.glb","decoded.glb")]
     assert cells[0]-cells[1]=={-3.7,1.9,2.,2.1,2.2}
     assert cells[1]-cells[0]=={-4.,-4.1}
+
+
+def test_depth_margins_match_opposing_per_ray_errors():
+    import json
+    from scripts.check_hinge_scan import depth_margins
+
+    # Maximize the source error and minimize the export error independently.
+    source = np.array([[-.45,.2],[.4,-.4],[.3,-.48]])
+    exported = np.array([[.7,-.2],[-.55,.1],[.1,.51]])
+    for row in depth_margins(source,exported)["counts"]:
+        bound = row["bound_mm"]
+        passed = (np.abs(source)+bound<=.5).all(axis=1)
+        failed = (np.maximum(np.abs(exported)-bound,0)>.5).any(axis=1)
+        assert row["protected_stops"]==int((passed & failed).sum())
+
+    report = json.loads(REFERENCE.with_name("hinge-web-413-depth.json").read_text())
+    assert report["counts"][0]["protected_stops"]==82
+    assert report["best_angle_deg"]==90
+    assert report["source_slack_mm"]>.24
+    assert .054<report["export_excess_mm"]<.055

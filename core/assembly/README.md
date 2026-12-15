@@ -9024,3 +9024,21 @@ In the 41-point offset-grip run the return spring's shoulder contribution
 peaks at **+1.955862 N·m** at the tilted endpoint. This field measures the
 sampled tether contribution. Arm weight, other external loads, acceleration
 and actuator ratings need their own checks.
+
+#### Screen total static holding torque between named poses
+
+Add `"static_holding_path":{"waypoints":["extended","folded","tilted"],"intervals_per_segment":4}`
+to the spring-limit example. The nine sampled positions include the shared
+folded waypoint once. Every sample runs the same holding model as an explicit
+pose, including the moving drive housings, arm links, fixture, tool, workpiece,
+bolts, cables, prescribed forces and any spring tethers.
+
+The shoulder reaches **+141.776557 N·m** three quarters of the way from
+folded to tilted, using 70.89% of its 200 N·m peak output limit. Other axes
+can govern the overall verdict. Read `static_holding_path.by_joint` for
+the peak and continuous-proxy witnesses, signed component breakdowns,
+governing limits and remaining torque margins. A missing continuous rating
+is reported as null. A known continuous failure still fails the overall
+proxy check. This calculation holds each sampled pose at rest. The original
+payload interval remains scoped to its named poses. Continuous path extrema,
+accelerating loads and motor temperature require separate analysis.

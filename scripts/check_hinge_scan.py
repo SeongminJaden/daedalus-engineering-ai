@@ -47,7 +47,23 @@ def alignment_limits(samples):
     return rows
 
 
-def study(root, recovery=False, alignment=False):
+def depth_margins(source, exported):
+    """Worst-case independent depth errors at fixed, corresponding rays, in mm."""
+    slack = .5-np.abs(source).max(axis=1)
+    excess = np.abs(exported).max(axis=1)-.5
+    margin = np.minimum(slack,excess)
+    best = int(margin.argmax())
+    rows = []
+    for bound in (0,.001,.005,.010,.020,.025,.050,.100):
+        # Apply the perturbation before comparing against the inclusive height gate.
+        keep = (np.abs(source).max(axis=1)+bound<=.5) & (np.abs(exported).max(axis=1)-bound>.5)
+        rows.append(dict(bound_mm=bound,protected_stops=int(keep.sum())))
+    return dict(counts=rows,best_index=best,source_slack_mm=float(slack[best]),
+                export_excess_mm=float(excess[best]),margin_mm=float(margin[best]),
+                source_errors_mm=source[best].tolist(),export_errors_mm=exported[best].tolist())
+
+
+def study(root, recovery=False, alignment=False, noise=False):
     prior = json.loads(Path("docs/physical_ai/hinge-web-413-workcell.json").read_text())
     def checked(folder, name):
         path = root/folder/name
@@ -58,7 +74,7 @@ def study(root, recovery=False, alignment=False):
     angles = np.deg2rad(np.linspace(0, 90, 361))
     hinges = ["right-hinge.glb", "right-hinge.low.glb"]
     paths = [track(checked("hinge-datum-001", name), angles) for name in hinges]
-    if recovery or alignment:
+    if recovery or alignment or noise:
         from tempfile import TemporaryDirectory
         from scripts.restore_hinge_datum import restore
 
@@ -76,6 +92,8 @@ def study(root, recovery=False, alignment=False):
         errors = (0, -5, 5, -10, 10, -20, 20)
         if alignment:
             errors = [i/10 for i in range(-50,51)]
+        if noise:
+            errors = (2,)
         hinges = [f"CAD {d:+} mm" for d in errors]
         paths = [corrected + displacement*d/1000 for d in errors]
     grid = np.array([(x,z) for x in (-1,0,1) for z in (-1,0,1)])*.001
@@ -90,6 +108,11 @@ def study(root, recovery=False, alignment=False):
                 if hi[0]>=x.min() and lo[0]<=x.max() and hi[2]>=z.min() and lo[2]<=z.max():
                     parts.append((mesh.metadata["name"],mesh))
             height,owners = first_hits(parts,1,1,x,z)
+            if noise:
+                if not np.isfinite(height).all() or not (owners=="bushing-1-4").all():
+                    raise ValueError("Expected nine bushing hits at every stop")
+                samples.append((height-.787)*1000)
+                continue
             row = classify(height,owners)
             error = np.abs(height-.787).max(axis=1)*1000
             neighbor = (owners=="bushing-1-1").all(axis=1)
@@ -108,6 +131,10 @@ def study(root, recovery=False, alignment=False):
             row["first_loss_deg"] = float(np.flatnonzero(~hit)[0]/4) if not hit.all() else None
             row["missed_rays"] = int((~np.isfinite(height)).sum())
             samples.append(dict(cell=cell,hinge=hinge,**row))
+    if noise:
+        margins = depth_margins(*samples)
+        return dict(sha256=prior["sha256"],step_deg=.25,stops=len(angles),offset_mm=2,
+                    best_angle_deg=margins["best_index"]/4,**margins)
     if alignment:
         return dict(sha256=prior["sha256"],step_deg=.25,stops=len(angles),offset_step_mm=.1,
                     limits=alignment_limits(samples),samples=samples)
@@ -118,6 +145,7 @@ if __name__=="__main__":
     import argparse
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--noise",action="store_true",help="Bound depth errors at +2 mm pivot displacement")
     mode.add_argument("--alignment",action="store_true",help="Scan axial pivot errors in 0.1 mm steps")
     mode.add_argument("--recovery",action="store_true",help="Rebase the hinge and perturb its X datum")
     print(json.dumps(study(Path("artifacts/beta"),**vars(parser.parse_args())),indent=2,allow_nan=False))

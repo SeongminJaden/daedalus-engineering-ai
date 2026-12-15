@@ -4883,6 +4883,32 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Depth uncertainty at the displaced pivot
+
+We held the corrected pivot at +2 mm and checked all nine ray identities
+on both cells at 361 angles. Every ray reached the intended bushing.
+Let S and E denote the largest absolute deviations from 787 mm on the
+source and export respectively. For independent additive errors of at
+most b per ray, a source pass and export failure persist whenever
+S + b ≤ 0.5 mm and E − b > 0.5 mm. Equality passes the height gate.
+
+| Absolute error bound per ray | Stops guaranteed to disagree |
+| ---: | ---: |
+| 0 µm | 82 |
+| 10 µm | 77 |
+| 25 µm | 67 |
+| 50 µm | 5 |
+| 100 µm | 0 |
+
+At 90° the source had 246.621 µm of remaining margin and the export
+exceeded the limit by 54.105 µm. This stop tolerates the largest
+perturbation of any sampled pair. A zero count means a discrepancy
+can be hidden at each stop. The bounds describe hypothetical depth
+errors at fixed ray coordinates and exclude lateral registration error.
+
+Run `python -m scripts.check_hinge_scan --noise` for the
+[paired depth margins and nine-ray witness](hinge-web-413-depth.json).
+
 ### First failed inspection after pivot displacement
 
 We stepped the locally repaired pivot from −5 to +5 mm along X at

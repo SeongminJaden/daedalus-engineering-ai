@@ -12416,3 +12416,36 @@ changed the inspection verdict at seven of 101 synthetic offsets.
 Keep +2 mm as a comparison for a revised export. The WEB guide and
 queue were checked. All 13 issues remained New without replies.
 No new upload or report. Balance 43 credits.
+
+### Transfer route and drive limits
+
+2026-12-15. We [evaluated static holding torque](../../core/assembly/README.md#screen-total-static-holding-torque-between-named-poses)
+at interpolated joint configurations with a 20.61 kg workpiece. The
+model includes arm links, drive housings, tool, plate, bolts, harness
+mass and spring load. We used the nominal −63.335 mm clamp exit and
+the (200, 0, −200) mm anchor for all three transfers below.
+
+| Folded to tilted | Free length | Sites | Elbow continuous proxy margin | Greatest extension |
+| --- | ---: | ---: | ---: | ---: |
+| Direct | 350 mm | 81 | −0.01650 N·m | 143.42 mm |
+| Via primary | 350 mm | 161 | +0.05885 N·m | 159.41 mm |
+| Via primary | 370 mm | 161 | +0.06029 N·m | 139.41 mm |
+
+The direct endpoints left 3.923 N·m of elbow margin. The deficit
+occurred 66.25% along the segment. The intermediate waypoint recovered
+torque margin but exceeded the assumed 150 mm travel limit with the
+350 mm lead. At 370 mm all sampled drive and spring checks passed.
+All three routes met peak torque limits. The small continuous proxy
+margins warrant tolerance and acceleration checks before selection.
+
+Run `python -m scripts.check_transfer_holding` for the
+[load breakdowns](offset-grip-transfer-holding.json) at one, 40 and
+80 intervals per segment. The 500 mm reference cycle uses the earlier
+anchor. Each position is held at rest. No thermal model, installation
+uncertainty, collision or continuous-motion guarantee is included.
+
+WEB jobs 413 and 400 [depth uncertainty](pai-2-compression.md#depth-uncertainty-at-the-displaced-pivot)
+left five discrepancies robust to ±50 µm at fixed rays. Retain the
+90° stop for comparison after a service revision. The guide and queue
+were reviewed. All 13 issues remained New without replies. No new
+submission or upload. Balance 43 credits.

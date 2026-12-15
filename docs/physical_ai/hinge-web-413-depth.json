@@ -1,0 +1,73 @@
+{
+  "sha256": {
+    "workcell.glb": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+    "right-hinge.glb": "2bd2790e7d389ab2ba3d3b3f2e1d3b3cb45288fd0aae8618f97b60cb43b73c05",
+    "right-hinge.low.glb": "101ac328ad75eba15d4b693e9f9f200707626f27beb7e577251d07942b081d10",
+    "decoded.glb": "37e6db59740c0376ad0824230ffd6ae00113530ef4f37d8edb8c2a03b02629cb",
+    "restored.glb": "9645f50c154c6afad3ba080a86067420d0bb3117501912b045802eaf138f909d"
+  },
+  "step_deg": 0.25,
+  "stops": 361,
+  "offset_mm": 2,
+  "best_angle_deg": 90.0,
+  "counts": [
+    {
+      "bound_mm": 0,
+      "protected_stops": 82
+    },
+    {
+      "bound_mm": 0.001,
+      "protected_stops": 82
+    },
+    {
+      "bound_mm": 0.005,
+      "protected_stops": 79
+    },
+    {
+      "bound_mm": 0.01,
+      "protected_stops": 77
+    },
+    {
+      "bound_mm": 0.02,
+      "protected_stops": 70
+    },
+    {
+      "bound_mm": 0.025,
+      "protected_stops": 67
+    },
+    {
+      "bound_mm": 0.05,
+      "protected_stops": 5
+    },
+    {
+      "bound_mm": 0.1,
+      "protected_stops": 0
+    }
+  ],
+  "best_index": 360,
+  "source_slack_mm": 0.24662095230637515,
+  "export_excess_mm": 0.054105066980836725,
+  "margin_mm": 0.054105066980836725,
+  "source_errors_mm": [
+    4.7683712534052347e-07,
+    4.7683712534052347e-07,
+    4.7683712534052347e-07,
+    4.7683712534052347e-07,
+    4.7683712534052347e-07,
+    4.7683712534052347e-07,
+    -0.25337904769362485,
+    -0.11490923163137712,
+    -0.03021666131641787
+  ],
+  "export_errors_mm": [
+    0.34250745408603844,
+    -0.32786593356248783,
+    -0.003611849193618788,
+    0.23719788091058902,
+    -0.44098550027160677,
+    -0.019946668234460674,
+    -0.010267227033455839,
+    -0.5541050669808367,
+    -0.03628148727519154
+  ]
+}

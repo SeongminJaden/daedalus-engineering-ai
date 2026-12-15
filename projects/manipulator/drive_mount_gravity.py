@@ -1336,7 +1336,7 @@ def _holding_assessment(arm,rows,cases,load,size_payload,com_axis,direction,box,
         load.update(fixture_mass_kg=block["mass_kg"],fixture_com_m=block.get("com_m",block["center_m"]))
     if load.keys()&fixture_fields and not fixture_fields<=load.keys():
         raise ValueError("Supply fixture_mass_kg and fixture_com_m together")
-    if not fields<=load.keys() or load.keys()-fields-fixture_fields-{"section_overrides_m","bolt_hardware","cable_routes","cable_clearance","external_point_forces","spring_tethers","spring_tether_path"}:
+    if not fields<=load.keys() or load.keys()-fields-fixture_fields-{"section_overrides_m","bolt_hardware","cable_routes","cable_clearance","external_point_forces","spring_tethers","spring_tether_path","static_holding_path"}:
         raise ValueError("Supply both tool and payload masses and local centers")
     fixed_bodies = [("tool_nm","tool_mass_kg","tool_com_m")]
     if fixture_fields<=load.keys():
@@ -1526,6 +1526,73 @@ def _holding_assessment(arm,rows,cases,load,size_payload,com_axis,direction,box,
 
 
 
+def _mount_cases(arm,mounts,checked):
+    joints = arm.actuated_joints()
+    names = [j.name for j in joints]
+    gravity = gravity_vector()
+    cases = {}
+    for label,q in checked.items():
+        fk = forward_kinematics(arm,q)
+        total = np.zeros(len(joints))
+        contributions = {}
+        for j in joints:
+            mount = mounts[j.name]
+            local = j.origin_transform()[:3,3]+np.asarray(mount["offset_parent_m"])
+            if j.parent is None:
+                world,torque = local,np.zeros(len(joints))
+            else:
+                world = transform_point(fk.link_transforms[j.parent],local)
+                jac = position_jacobian(arm,q,point_world=world,link_name=j.parent)
+                torque = -jac.T@(mount["mass_kg"]*gravity)
+            total += torque
+            contributions[j.name] = dict(com_world_m=world.tolist(),holding_increment_nm=dict(zip(names,torque.tolist())))
+        cases[label] = dict(joint_angles_rad=q,holding_increment_nm=dict(zip(names,total.tolist())),drives=contributions)
+    return cases
+
+
+def _static_holding_path(arm,rows,mounts,checked,load):
+    spec = load["static_holding_path"]
+    if not isinstance(spec,dict) or set(spec)!={"waypoints","intervals_per_segment"}:
+        raise ValueError("Static holding path requires named waypoints and intervals per segment")
+    path,n = spec["waypoints"],spec["intervals_per_segment"]
+    if (not isinstance(path,list) or len(path)<2 or any(not isinstance(v,str) or v not in checked for v in path)
+            or type(n) is not int or n<1 or n>1000 or (len(path)-1)*n>10000):
+        raise ValueError("Static holding path needs known waypoints and 1–1000 intervals per segment, up to 10001 sites")
+    # Geometry-only reports and named path requests need no replay per sample.
+    loads = {k:v for k,v in load.items() if k not in ("static_holding_path","spring_tether_path","cable_clearance")}
+    peaks = {j.name:{} for j in arm.actuated_joints()}
+    for index,(start,end) in enumerate(zip(path,path[1:])):
+        a,b = np.array(checked[start]),np.array(checked[end])
+        for first in range(1 if index else 0,n+1,32):
+            samples = {}
+            for i in range(first,min(n+1,first+32)):
+                t = i/n
+                samples[str(i)] = (a if i==0 else b if i==n else (1-t)*a+t*b).tolist()
+            poses = _mount_cases(arm,mounts,samples)
+            study = _holding_assessment(arm,rows,poses,loads,False,None,None,None,None)
+            for label,record in study["poses"].items():
+                for axis,r in record["joints"].items():
+                    for mode in ("peak","continuous_proxy"):
+                        peak = mode=="peak"
+                        headroom = r["output_headroom_nm" if peak else "continuous_output_headroom_nm"]
+                        current = peaks[axis].get(mode)
+                        if headroom is None:
+                            peaks[axis][mode] = None
+                        elif current is None or headroom<current["headroom_nm"]:
+                            limit = min(r["gearbox_output_rating_nm"],r["blocked_motor_peak_output_nm" if peak else "blocked_motor_continuous_output_nm"])
+                            signed = r["signed_holding_nm"]
+                            peaks[axis][mode] = dict(segment_index=index,start=start,end=end,fraction=int(label)/n,
+                                    joint_angles_rad=samples[label],signed_holding_nm=signed,components_nm=r["components_nm"],
+                                    limit_nm=limit,headroom_nm=headroom,utilization=abs(signed)/limit if limit else None,
+                                    limiting_criteria=r["limiting_criteria" if peak else "continuous_limiting_criteria"],
+                                    passes=r["passes" if peak else "continuous_proxy_passes"])
+    rated = [p["continuous_proxy"] for p in peaks.values() if p["continuous_proxy"] is not None]
+    continuous = False if any(not r["passes"] for r in rated) else True if len(rated)==len(peaks) else None
+    return dict(inputs=spec,samples_evaluated=(len(path)-1)*n+1,by_joint=peaks,
+                all_peak_checks_pass=all(p["peak"]["passes"] for p in peaks.values()),
+                all_continuous_proxy_checks_pass=continuous)
+
+
 def drive_mount_gravity(bom_rows,masses,poses,*,static_loads=None,size_static_payload=False,size_payload_com_axis=None,size_payload_com_direction=None,payload_com_box_m=None,payload_com_tolerance_m=None,check_fixture_flange=False,hole_position_tolerance_yz_m=None,hole_diameter_oversize_m=None,flange_outer_radius_m=None,flange_inner_radius_m=None,fastener_fit=None,check_plate_footprint=False):
     if check_plate_footprint and fastener_fit is None:
         raise ValueError("Plate footprint check requires fastener fit")
@@ -1587,23 +1654,7 @@ def drive_mount_gravity(bom_rows,masses,poses,*,static_loads=None,size_static_pa
         mounts[j.name] = dict(drive=name,parent_link=j.parent,mass_kg=mass,offset_parent_m=list(offset))
     checked = _sample_poses(arm,poses,0)
     gravity = gravity_vector()
-    cases = {}
-    for label,q in checked.items():
-        fk = forward_kinematics(arm,q)
-        total = np.zeros(len(joints))
-        contributions = {}
-        for j in joints:
-            mount = mounts[j.name]
-            local = j.origin_transform()[:3,3]+np.asarray(mount["offset_parent_m"])
-            if j.parent is None:
-                world,torque = local,np.zeros(len(joints))
-            else:
-                world = transform_point(fk.link_transforms[j.parent],local)
-                jac = position_jacobian(arm,q,point_world=world,link_name=j.parent)
-                torque = -jac.T@(mount["mass_kg"]*gravity)
-            total += torque
-            contributions[j.name] = dict(com_world_m=world.tolist(),holding_increment_nm=dict(zip(names,torque.tolist())))
-        cases[label] = dict(joint_angles_rad=q,holding_increment_nm=dict(zip(names,total.tolist())),drives=contributions)
+    cases = _mount_cases(arm,mounts,checked)
     peaks = {}
     for name in names:
         label = max(cases,key=lambda p:abs(cases[p]["holding_increment_nm"][name]))
@@ -1617,6 +1668,8 @@ def drive_mount_gravity(bom_rows,masses,poses,*,static_loads=None,size_static_pa
                 poses=cases,peak_by_joint=peaks)
     if static_loads is not None:
         result["static_holding"] = _holding_assessment(arm,bom_rows,cases,static_loads,size_static_payload,size_payload_com_axis,direction,payload_com_box_m,payload_com_tolerance_m)
+        if "static_holding_path" in static_loads:
+            result["static_holding"]["static_holding_path"] = _static_holding_path(arm,bom_rows,mounts,checked,static_loads)
         if check_fixture_flange:
             holding = result["static_holding"]
             holes = holding.get("fixture_block",{}).get("through_holes_x")

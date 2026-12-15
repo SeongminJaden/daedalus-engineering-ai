@@ -1,0 +1,5573 @@
+[
+  {
+    "payload_kg": 20.61,
+    "lead": {
+      "name": "lead",
+      "point_m": [
+        0.11,
+        -0.063335,
+        0
+      ],
+      "anchor_world_m": [
+        0.6,
+        0.2,
+        0.25
+      ],
+      "rest_length_m": 0.5,
+      "stiffness_n_m": 0.5,
+      "max_extension_m": 0.15,
+      "max_tension_n": 0.08
+    },
+    "spring_peak": {
+      "segment_index": 2,
+      "start": "primary",
+      "end": "tilted",
+      "fraction": 1.0,
+      "joint_angles_rad": [
+        0.4,
+        -0.4,
+        0.8,
+        0.7,
+        -0.6,
+        0.2
+      ],
+      "point_world_m": [
+        0.5339714831052245,
+        0.10919763270371677,
+        -0.37906583640014835
+      ],
+      "length_m": 0.639005994866833,
+      "tension_n": 0.06950299743341648,
+      "extension_m": 0.13900599486683296,
+      "limits": {
+        "tension_n": {
+          "maximum": 0.08,
+          "margin": 0.010497002566583521,
+          "passes": true
+        },
+        "extension_m": {
+          "maximum": 0.15,
+          "margin": 0.010994005133167034,
+          "passes": true
+        }
+      },
+      "passes": true
+    },
+    "inputs": {
+      "waypoints": [
+        "extended",
+        "folded",
+        "primary",
+        "tilted",
+        "extended"
+      ],
+      "intervals_per_segment": 1
+    },
+    "samples_evaluated": 5,
+    "by_joint": {
+      "j1_base_yaw": {
+        "peak": {
+          "segment_index": 2,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 1.0,
+          "joint_angles_rad": [
+            0.4,
+            -0.4,
+            0.8,
+            0.7,
+            -0.6,
+            0.2
+          ],
+          "signed_holding_nm": 0.0392576626340134,
+          "components_nm": {
+            "link_self_weight_nm": -0.0,
+            "drive_housing_nm": 0.0,
+            "tool_nm": 0.0,
+            "fixture_nm": 0.0,
+            "bolts_nm": 0.0,
+            "cables_nm": 0.0,
+            "tethers_nm": 0.0392576626340134,
+            "workpiece_nm": 0.0
+          },
+          "limit_nm": 1.8,
+          "headroom_nm": 1.7607423373659867,
+          "utilization": 0.02180981257445189,
+          "limiting_criteria": [
+            "blocked_motor_peak"
+          ],
+          "passes": true
+        },
+        "continuous_proxy": {
+          "segment_index": 2,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 1.0,
+          "joint_angles_rad": [
+            0.4,
+            -0.4,
+            0.8,
+            0.7,
+            -0.6,
+            0.2
+          ],
+          "signed_holding_nm": 0.0392576626340134,
+          "components_nm": {
+            "link_self_weight_nm": -0.0,
+            "drive_housing_nm": 0.0,
+            "tool_nm": 0.0,
+            "fixture_nm": 0.0,
+            "bolts_nm": 0.0,
+            "cables_nm": 0.0,
+            "tethers_nm": 0.0392576626340134,
+            "workpiece_nm": 0.0
+          },
+          "limit_nm": 1.08,
+          "headroom_nm": 1.0407423373659865,
+          "utilization": 0.03634968762408648,
+          "limiting_criteria": [
+            "blocked_motor_continuous_proxy"
+          ],
+          "passes": true
+        }
+      },
+      "j2_shoulder": {
+        "peak": {
+          "segment_index": 0,
+          "start": "extended",
+          "end": "folded",
+          "fraction": 0.0,
+          "joint_angles_rad": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "signed_holding_nm": 117.08828177403913,
+          "components_nm": {
+            "link_self_weight_nm": 3.996994368969927,
+            "drive_housing_nm": 7.756381228076922,
+            "tool_nm": 3.0841914249999998,
+            "fixture_nm": 0.5990924597685284,
+            "bolts_nm": 0.022034099334347947,
+            "cables_nm": 0.5720599428894241,
+            "tethers_nm": 0.0,
+            "workpiece_nm": 101.05752824999998
+          },
+          "limit_nm": 200.0,
+          "headroom_nm": 82.91171822596087,
+          "utilization": 0.5854414088701957,
+          "limiting_criteria": [
+            "gearbox_output"
+          ],
+          "passes": true
+        },
+        "continuous_proxy": {
+          "segment_index": 0,
+          "start": "extended",
+          "end": "folded",
+          "fraction": 0.0,
+          "joint_angles_rad": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "signed_holding_nm": 117.08828177403913,
+          "components_nm": {
+            "link_self_weight_nm": 3.996994368969927,
+            "drive_housing_nm": 7.756381228076922,
+            "tool_nm": 3.0841914249999998,
+            "fixture_nm": 0.5990924597685284,
+            "bolts_nm": 0.022034099334347947,
+            "cables_nm": 0.5720599428894241,
+            "tethers_nm": 0.0,
+            "workpiece_nm": 101.05752824999998
+          },
+          "limit_nm": 139.5,
+          "headroom_nm": 22.41171822596088,
+          "utilization": 0.8393425216776998,
+          "limiting_criteria": [
+            "blocked_motor_continuous_proxy"
+          ],
+          "passes": true
+        }
+      },
+      "j3_elbow": {
+        "peak": {
+          "segment_index": 0,
+          "start": "extended",
+          "end": "folded",
+          "fraction": 0.0,
+          "joint_angles_rad": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "signed_holding_nm": 69.6034809448348,
+          "components_nm": {
+            "link_self_weight_nm": 1.5819645947303058,
+            "drive_housing_nm": 3.000608592692308,
+            "tool_nm": 2.137661110576923,
+            "fixture_nm": 0.40924085952529327,
+            "bolts_nm": 0.015060420042230793,
+            "cables_nm": 0.41739667778696676,
+            "tethers_nm": 0.0,
+            "workpiece_nm": 62.04154868948076
+          },
+          "limit_nm": 144.0,
+          "headroom_nm": 74.39651905516521,
+          "utilization": 0.4833575065613528,
+          "limiting_criteria": [
+            "blocked_motor_peak"
+          ],
+          "passes": true
+        },
+        "continuous_proxy": {
+          "segment_index": 0,
+          "start": "extended",
+          "end": "folded",
+          "fraction": 0.0,
+          "joint_angles_rad": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "signed_holding_nm": 69.6034809448348,
+          "components_nm": {
+            "link_self_weight_nm": 1.5819645947303058,
+            "drive_housing_nm": 3.000608592692308,
+            "tool_nm": 2.137661110576923,
+            "fixture_nm": 0.40924085952529327,
+            "bolts_nm": 0.015060420042230793,
+            "cables_nm": 0.41739667778696676,
+            "tethers_nm": 0.0,
+            "workpiece_nm": 62.04154868948076
+          },
+          "limit_nm": 70.425,
+          "headroom_nm": 0.8215190551652063,
+          "utilization": 0.9883348376973348,
+          "limiting_criteria": [
+            "blocked_motor_continuous_proxy"
+          ],
+          "passes": true
+        }
+      },
+      "j4_wrist_roll": {
+        "peak": {
+          "segment_index": 1,
+          "start": "folded",
+          "end": "primary",
+          "fraction": 1.0,
+          "joint_angles_rad": [
+            0.0,
+            0.5,
+            -1.0,
+            0.2,
+            0.5,
+            0.3
+          ],
+          "signed_holding_nm": -3.99630662400057,
+          "components_nm": {
+            "link_self_weight_nm": -0.014182855440290753,
+            "drive_housing_nm": -0.13273850013821537,
+            "tool_nm": -0.09782636543043215,
+            "fixture_nm": -0.0012909375409202322,
+            "bolts_nm": -0.0005040599689612479,
+            "cables_nm": -0.002825178807120855,
+            "tethers_nm": 0.0,
+            "workpiece_nm": -3.746938726674629
+          },
+          "limit_nm": 11.700000000000001,
+          "headroom_nm": 7.703693375999431,
+          "utilization": 0.3415646687179974,
+          "limiting_criteria": [
+            "blocked_motor_peak"
+          ],
+          "passes": true
+        },
+        "continuous_proxy": {
+          "segment_index": 1,
+          "start": "folded",
+          "end": "primary",
+          "fraction": 1.0,
+          "joint_angles_rad": [
+            0.0,
+            0.5,
+            -1.0,
+            0.2,
+            0.5,
+            0.3
+          ],
+          "signed_holding_nm": -3.99630662400057,
+          "components_nm": {
+            "link_self_weight_nm": -0.014182855440290753,
+            "drive_housing_nm": -0.13273850013821537,
+            "tool_nm": -0.09782636543043215,
+            "fixture_nm": -0.0012909375409202322,
+            "bolts_nm": -0.0005040599689612479,
+            "cables_nm": -0.002825178807120855,
+            "tethers_nm": 0.0,
+            "workpiece_nm": -3.746938726674629
+          },
+          "limit_nm": 6.3,
+          "headroom_nm": 2.30369337599943,
+          "utilization": 0.6343343847619952,
+          "limiting_criteria": [
+            "blocked_motor_continuous_proxy"
+          ],
+          "passes": true
+        }
+      },
+      "j5_wrist_pitch": {
+        "peak": {
+          "segment_index": 0,
+          "start": "extended",
+          "end": "folded",
+          "fraction": 1.0,
+          "joint_angles_rad": [
+            0.0,
+            0.7,
+            -1.4,
+            0.0,
+            0.7,
+            0.0
+          ],
+          "signed_holding_nm": 13.215595394488687,
+          "components_nm": {
+            "link_self_weight_nm": 0.16967728157887504,
+            "drive_housing_nm": 0.22677878124999992,
+            "tool_nm": 0.9120184499999999,
+            "fixture_nm": 0.16340592229062784,
+            "bolts_nm": 0.0060303459797742456,
+            "cables_nm": 0.21712639288940336,
+            "tethers_nm": 0.0,
+            "workpiece_nm": 11.520558220500007
+          },
+          "limit_nm": 61.2,
+          "headroom_nm": 47.984404605511315,
+          "utilization": 0.21594110121713542,
+          "limiting_criteria": [
+            "blocked_motor_peak"
+          ],
+          "passes": true
+        },
+        "continuous_proxy": {
+          "segment_index": 0,
+          "start": "extended",
+          "end": "folded",
+          "fraction": 1.0,
+          "joint_angles_rad": [
+            0.0,
+            0.7,
+            -1.4,
+            0.0,
+            0.7,
+            0.0
+          ],
+          "signed_holding_nm": 13.215595394488687,
+          "components_nm": {
+            "link_self_weight_nm": 0.16967728157887504,
+            "drive_housing_nm": 0.22677878124999992,
+            "tool_nm": 0.9120184499999999,
+            "fixture_nm": 0.16340592229062784,
+            "bolts_nm": 0.0060303459797742456,
+            "cables_nm": 0.21712639288940336,
+            "tethers_nm": 0.0,
+            "workpiece_nm": 11.520558220500007
+          },
+          "limit_nm": 43.2,
+          "headroom_nm": 29.984404605511312,
+          "utilization": 0.3059165600576085,
+          "limiting_criteria": [
+            "blocked_motor_continuous_proxy"
+          ],
+          "passes": true
+        }
+      },
+      "j6_tool_roll": {
+        "peak": {
+          "segment_index": 2,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 1.0,
+          "joint_angles_rad": [
+            0.4,
+            -0.4,
+            0.8,
+            0.7,
+            -0.6,
+            0.2
+          ],
+          "signed_holding_nm": -5.229322391758994,
+          "components_nm": {
+            "link_self_weight_nm": -9.82850216163511e-18,
+            "drive_housing_nm": 0.0,
+            "tool_nm": -0.039952460582326196,
+            "fixture_nm": 0.022996388722442914,
+            "bolts_nm": -9.283481101907132e-19,
+            "cables_nm": 0.028352557428924653,
+            "tethers_nm": 0.001978265863395583,
+            "workpiece_nm": -5.242697143191431
+          },
+          "limit_nm": 9.45,
+          "headroom_nm": 4.220677608241006,
+          "utilization": 0.5533674488633856,
+          "limiting_criteria": [
+            "blocked_motor_peak"
+          ],
+          "passes": true
+        },
+        "continuous_proxy": {
+          "segment_index": 2,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 1.0,
+          "joint_angles_rad": [
+            0.4,
+            -0.4,
+            0.8,
+            0.7,
+            -0.6,
+            0.2
+          ],
+          "signed_holding_nm": -5.229322391758994,
+          "components_nm": {
+            "link_self_weight_nm": -9.82850216163511e-18,
+            "drive_housing_nm": 0.0,
+            "tool_nm": -0.039952460582326196,
+            "fixture_nm": 0.022996388722442914,
+            "bolts_nm": -9.283481101907132e-19,
+            "cables_nm": 0.028352557428924653,
+            "tethers_nm": 0.001978265863395583,
+            "workpiece_nm": -5.242697143191431
+          },
+          "limit_nm": 5.4,
+          "headroom_nm": 0.17067760824100678,
+          "utilization": 0.9683930355109247,
+          "limiting_criteria": [
+            "blocked_motor_continuous_proxy"
+          ],
+          "passes": true
+        }
+      }
+    },
+    "all_peak_checks_pass": true,
+    "all_continuous_proxy_checks_pass": true
+  },
+  {
+    "payload_kg": 20.61,
+    "lead": {
+      "name": "lead",
+      "point_m": [
+        0.11,
+        -0.063335,
+        0
+      ],
+      "anchor_world_m": [
+        0.6,
+        0.2,
+        0.25
+      ],
+      "rest_length_m": 0.5,
+      "stiffness_n_m": 0.5,
+      "max_extension_m": 0.15,
+      "max_tension_n": 0.08
+    },
+    "spring_peak": {
+      "segment_index": 2,
+      "start": "primary",
+      "end": "tilted",
+      "fraction": 1.0,
+      "joint_angles_rad": [
+        0.4,
+        -0.4,
+        0.8,
+        0.7,
+        -0.6,
+        0.2
+      ],
+      "point_world_m": [
+        0.5339714831052245,
+        0.10919763270371677,
+        -0.37906583640014835
+      ],
+      "length_m": 0.639005994866833,
+      "tension_n": 0.06950299743341648,
+      "extension_m": 0.13900599486683296,
+      "limits": {
+        "tension_n": {
+          "maximum": 0.08,
+          "margin": 0.010497002566583521,
+          "passes": true
+        },
+        "extension_m": {
+          "maximum": 0.15,
+          "margin": 0.010994005133167034,
+          "passes": true
+        }
+      },
+      "passes": true
+    },
+    "inputs": {
+      "waypoints": [
+        "extended",
+        "folded",
+        "primary",
+        "tilted",
+        "extended"
+      ],
+      "intervals_per_segment": 40
+    },
+    "samples_evaluated": 161,
+    "by_joint": {
+      "j1_base_yaw": {
+        "peak": {
+          "segment_index": 2,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 1.0,
+          "joint_angles_rad": [
+            0.4,
+            -0.4,
+            0.8,
+            0.7,
+            -0.6,
+            0.2
+          ],
+          "signed_holding_nm": 0.0392576626340134,
+          "components_nm": {
+            "link_self_weight_nm": -0.0,
+            "drive_housing_nm": 0.0,
+            "tool_nm": 0.0,
+            "fixture_nm": 0.0,
+            "bolts_nm": 0.0,
+            "cables_nm": 0.0,
+            "tethers_nm": 0.0392576626340134,
+            "workpiece_nm": 0.0
+          },
+          "limit_nm": 1.8,
+          "headroom_nm": 1.7607423373659867,
+          "utilization": 0.02180981257445189,
+          "limiting_criteria": [
+            "blocked_motor_peak"
+          ],
+          "passes": true
+        },
+        "continuous_proxy": {
+          "segment_index": 2,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 1.0,
+          "joint_angles_rad": [
+            0.4,
+            -0.4,
+            0.8,
+            0.7,
+            -0.6,
+            0.2
+          ],
+          "signed_holding_nm": 0.0392576626340134,
+          "components_nm": {
+            "link_self_weight_nm": -0.0,
+            "drive_housing_nm": 0.0,
+            "tool_nm": 0.0,
+            "fixture_nm": 0.0,
+            "bolts_nm": 0.0,
+            "cables_nm": 0.0,
+            "tethers_nm": 0.0392576626340134,
+            "workpiece_nm": 0.0
+          },
+          "limit_nm": 1.08,
+          "headroom_nm": 1.0407423373659865,
+          "utilization": 0.03634968762408648,
+          "limiting_criteria": [
+            "blocked_motor_continuous_proxy"
+          ],
+          "passes": true
+        }
+      },
+      "j2_shoulder": {
+        "peak": {
+          "segment_index": 2,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 0.575,
+          "joint_angles_rad": [
+            0.22999999999999998,
+            -0.01749999999999996,
+            0.03499999999999992,
+            0.4875,
+            -0.13249999999999995,
+            0.2425
+          ],
+          "signed_holding_nm": 117.81553474259374,
+          "components_nm": {
+            "link_self_weight_nm": 3.9952418742356803,
+            "drive_housing_nm": 7.75848613777971,
+            "tool_nm": 3.0838090397694313,
+            "fixture_nm": 0.5943039967533966,
+            "bolts_nm": 0.02199019302072621,
+            "cables_nm": 0.5660989412867835,
+            "tethers_nm": 0.0,
+            "workpiece_nm": 101.79560455974801
+          },
+          "limit_nm": 200.0,
+          "headroom_nm": 82.18446525740626,
+          "utilization": 0.5890776737129687,
+          "limiting_criteria": [
+            "gearbox_output"
+          ],
+          "passes": true
+        },
+        "continuous_proxy": {
+          "segment_index": 2,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 0.575,
+          "joint_angles_rad": [
+            0.22999999999999998,
+            -0.01749999999999996,
+            0.03499999999999992,
+            0.4875,
+            -0.13249999999999995,
+            0.2425
+          ],
+          "signed_holding_nm": 117.81553474259374,
+          "components_nm": {
+            "link_self_weight_nm": 3.9952418742356803,
+            "drive_housing_nm": 7.75848613777971,
+            "tool_nm": 3.0838090397694313,
+            "fixture_nm": 0.5943039967533966,
+            "bolts_nm": 0.02199019302072621,
+            "cables_nm": 0.5660989412867835,
+            "tethers_nm": 0.0,
+            "workpiece_nm": 101.79560455974801
+          },
+          "limit_nm": 139.5,
+          "headroom_nm": 21.684465257406266,
+          "utilization": 0.8445558046064068,
+          "limiting_criteria": [
+            "blocked_motor_continuous_proxy"
+          ],
+          "passes": true
+        }
+      },
+      "j3_elbow": {
+        "peak": {
+          "segment_index": 2,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 0.6,
+          "joint_angles_rad": [
+            0.24,
+            -0.03999999999999998,
+            0.07999999999999996,
+            0.5,
+            -0.15999999999999998,
+            0.24
+          ],
+          "signed_holding_nm": 70.35690296378557,
+          "components_nm": {
+            "link_self_weight_nm": 1.5794823688344084,
+            "drive_housing_nm": 2.9991183899290936,
+            "tool_nm": 2.136181561269871,
+            "fixture_nm": 0.40382615405312206,
+            "bolts_nm": 0.015005127314385408,
+            "cables_nm": 0.410700759836899,
+            "tethers_nm": 0.0,
+            "workpiece_nm": 62.8125886025478
+          },
+          "limit_nm": 144.0,
+          "headroom_nm": 73.64309703621443,
+          "utilization": 0.4885896039151776,
+          "limiting_criteria": [
+            "blocked_motor_peak"
+          ],
+          "passes": true
+        },
+        "continuous_proxy": {
+          "segment_index": 2,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 0.6,
+          "joint_angles_rad": [
+            0.24,
+            -0.03999999999999998,
+            0.07999999999999996,
+            0.5,
+            -0.15999999999999998,
+            0.24
+          ],
+          "signed_holding_nm": 70.35690296378557,
+          "components_nm": {
+            "link_self_weight_nm": 1.5794823688344084,
+            "drive_housing_nm": 2.9991183899290936,
+            "tool_nm": 2.136181561269871,
+            "fixture_nm": 0.40382615405312206,
+            "bolts_nm": 0.015005127314385408,
+            "cables_nm": 0.410700759836899,
+            "tethers_nm": 0.0,
+            "workpiece_nm": 62.8125886025478
+          },
+          "limit_nm": 70.425,
+          "headroom_nm": 0.06809703621442269,
+          "utilization": 0.9990330559287977,
+          "limiting_criteria": [
+            "blocked_motor_continuous_proxy"
+          ],
+          "passes": true
+        }
+      },
+      "j4_wrist_roll": {
+        "peak": {
+          "segment_index": 2,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 0.3,
+          "joint_angles_rad": [
+            0.12,
+            0.22999999999999998,
+            -0.45999999999999996,
+            0.35,
+            0.16999999999999998,
+            0.27
+          ],
+          "signed_holding_nm": -4.795816665416933,
+          "components_nm": {
+            "link_self_weight_nm": -0.009584150784070471,
+            "drive_housing_nm": -0.13380821713128868,
+            "tool_nm": -0.08177857917650923,
+            "fixture_nm": 0.00814717906103179,
+            "bolts_nm": -0.0003406215883026331,
+            "cables_nm": 0.009212489149795373,
+            "tethers_nm": 0.0,
+            "workpiece_nm": -4.587664764947589
+          },
+          "limit_nm": 11.700000000000001,
+          "headroom_nm": 6.904183334583068,
+          "utilization": 0.40989886029204553,
+          "limiting_criteria": [
+            "blocked_motor_peak"
+          ],
+          "passes": true
+        },
+        "continuous_proxy": {
+          "segment_index": 2,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 0.3,
+          "joint_angles_rad": [
+            0.12,
+            0.22999999999999998,
+            -0.45999999999999996,
+            0.35,
+            0.16999999999999998,
+            0.27
+          ],
+          "signed_holding_nm": -4.795816665416933,
+          "components_nm": {
+            "link_self_weight_nm": -0.009584150784070471,
+            "drive_housing_nm": -0.13380821713128868,
+            "tool_nm": -0.08177857917650923,
+            "fixture_nm": 0.00814717906103179,
+            "bolts_nm": -0.0003406215883026331,
+            "cables_nm": 0.009212489149795373,
+            "tethers_nm": 0.0,
+            "workpiece_nm": -4.587664764947589
+          },
+          "limit_nm": 6.3,
+          "headroom_nm": 1.5041833345830669,
+          "utilization": 0.7612407405423705,
+          "limiting_criteria": [
+            "blocked_motor_continuous_proxy"
+          ],
+          "passes": true
+        }
+      },
+      "j5_wrist_pitch": {
+        "peak": {
+          "segment_index": 3,
+          "start": "tilted",
+          "end": "extended",
+          "fraction": 0.8,
+          "joint_angles_rad": [
+            0.07999999999999999,
+            -0.07999999999999999,
+            0.15999999999999998,
+            0.13999999999999996,
+            -0.11999999999999997,
+            0.039999999999999994
+          ],
+          "signed_holding_nm": 13.355365259070886,
+          "components_nm": {
+            "link_self_weight_nm": 0.1678986446146383,
+            "drive_housing_nm": 0.22440157954519627,
+            "tool_nm": 0.9045504850815428,
+            "fixture_nm": 0.16048336656359452,
+            "bolts_nm": 0.005967133060714266,
+            "cables_nm": 0.2133655979447808,
+            "tethers_nm": 0.0,
+            "workpiece_nm": 11.67869845226042
+          },
+          "limit_nm": 61.2,
+          "headroom_nm": 47.844634740929116,
+          "utilization": 0.21822492253383802,
+          "limiting_criteria": [
+            "blocked_motor_peak"
+          ],
+          "passes": true
+        },
+        "continuous_proxy": {
+          "segment_index": 3,
+          "start": "tilted",
+          "end": "extended",
+          "fraction": 0.8,
+          "joint_angles_rad": [
+            0.07999999999999999,
+            -0.07999999999999999,
+            0.15999999999999998,
+            0.13999999999999996,
+            -0.11999999999999997,
+            0.039999999999999994
+          ],
+          "signed_holding_nm": 13.355365259070886,
+          "components_nm": {
+            "link_self_weight_nm": 0.1678986446146383,
+            "drive_housing_nm": 0.22440157954519627,
+            "tool_nm": 0.9045504850815428,
+            "fixture_nm": 0.16048336656359452,
+            "bolts_nm": 0.005967133060714266,
+            "cables_nm": 0.2133655979447808,
+            "tethers_nm": 0.0,
+            "workpiece_nm": 11.67869845226042
+          },
+          "limit_nm": 43.2,
+          "headroom_nm": 29.844634740929113,
+          "utilization": 0.30915197358960383,
+          "limiting_criteria": [
+            "blocked_motor_continuous_proxy"
+          ],
+          "passes": true
+        }
+      },
+      "j6_tool_roll": {
+        "peak": {
+          "segment_index": 2,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 1.0,
+          "joint_angles_rad": [
+            0.4,
+            -0.4,
+            0.8,
+            0.7,
+            -0.6,
+            0.2
+          ],
+          "signed_holding_nm": -5.229322391758994,
+          "components_nm": {
+            "link_self_weight_nm": -9.82850216163511e-18,
+            "drive_housing_nm": 0.0,
+            "tool_nm": -0.039952460582326196,
+            "fixture_nm": 0.022996388722442914,
+            "bolts_nm": -9.283481101907132e-19,
+            "cables_nm": 0.028352557428924653,
+            "tethers_nm": 0.001978265863395583,
+            "workpiece_nm": -5.242697143191431
+          },
+          "limit_nm": 9.45,
+          "headroom_nm": 4.220677608241006,
+          "utilization": 0.5533674488633856,
+          "limiting_criteria": [
+            "blocked_motor_peak"
+          ],
+          "passes": true
+        },
+        "continuous_proxy": {
+          "segment_index": 2,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 1.0,
+          "joint_angles_rad": [
+            0.4,
+            -0.4,
+            0.8,
+            0.7,
+            -0.6,
+            0.2
+          ],
+          "signed_holding_nm": -5.229322391758994,
+          "components_nm": {
+            "link_self_weight_nm": -9.82850216163511e-18,
+            "drive_housing_nm": 0.0,
+            "tool_nm": -0.039952460582326196,
+            "fixture_nm": 0.022996388722442914,
+            "bolts_nm": -9.283481101907132e-19,
+            "cables_nm": 0.028352557428924653,
+            "tethers_nm": 0.001978265863395583,
+            "workpiece_nm": -5.242697143191431
+          },
+          "limit_nm": 5.4,
+          "headroom_nm": 0.17067760824100678,
+          "utilization": 0.9683930355109247,
+          "limiting_criteria": [
+            "blocked_motor_continuous_proxy"
+          ],
+          "passes": true
+        }
+      }
+    },
+    "all_peak_checks_pass": true,
+    "all_continuous_proxy_checks_pass": true
+  },
+  {
+    "payload_kg": 20.61,
+    "lead": {
+      "name": "lead",
+      "point_m": [
+        0.11,
+        -0.063335,
+        0
+      ],
+      "anchor_world_m": [
+        0.6,
+        0.2,
+        0.25
+      ],
+      "rest_length_m": 0.5,
+      "stiffness_n_m": 0.5,
+      "max_extension_m": 0.15,
+      "max_tension_n": 0.08
+    },
+    "spring_peak": {
+      "segment_index": 2,
+      "start": "primary",
+      "end": "tilted",
+      "fraction": 1.0,
+      "joint_angles_rad": [
+        0.4,
+        -0.4,
+        0.8,
+        0.7,
+        -0.6,
+        0.2
+      ],
+      "point_world_m": [
+        0.5339714831052245,
+        0.10919763270371677,
+        -0.37906583640014835
+      ],
+      "length_m": 0.639005994866833,
+      "tension_n": 0.06950299743341648,
+      "extension_m": 0.13900599486683296,
+      "limits": {
+        "tension_n": {
+          "maximum": 0.08,
+          "margin": 0.010497002566583521,
+          "passes": true
+        },
+        "extension_m": {
+          "maximum": 0.15,
+          "margin": 0.010994005133167034,
+          "passes": true
+        }
+      },
+      "passes": true
+    },
+    "inputs": {
+      "waypoints": [
+        "extended",
+        "folded",
+        "primary",
+        "tilted",
+        "extended"
+      ],
+      "intervals_per_segment": 80
+    },
+    "samples_evaluated": 321,
+    "by_joint": {
+      "j1_base_yaw": {
+        "peak": {
+          "segment_index": 2,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 1.0,
+          "joint_angles_rad": [
+            0.4,
+            -0.4,
+            0.8,
+            0.7,
+            -0.6,
+            0.2
+          ],
+          "signed_holding_nm": 0.0392576626340134,
+          "components_nm": {
+            "link_self_weight_nm": -0.0,
+            "drive_housing_nm": 0.0,
+            "tool_nm": 0.0,
+            "fixture_nm": 0.0,
+            "bolts_nm": 0.0,
+            "cables_nm": 0.0,
+            "tethers_nm": 0.0392576626340134,
+            "workpiece_nm": 0.0
+          },
+          "limit_nm": 1.8,
+          "headroom_nm": 1.7607423373659867,
+          "utilization": 0.02180981257445189,
+          "limiting_criteria": [
+            "blocked_motor_peak"
+          ],
+          "passes": true
+        },
+        "continuous_proxy": {
+          "segment_index": 2,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 1.0,
+          "joint_angles_rad": [
+            0.4,
+            -0.4,
+            0.8,
+            0.7,
+            -0.6,
+            0.2
+          ],
+          "signed_holding_nm": 0.0392576626340134,
+          "components_nm": {
+            "link_self_weight_nm": -0.0,
+            "drive_housing_nm": 0.0,
+            "tool_nm": 0.0,
+            "fixture_nm": 0.0,
+            "bolts_nm": 0.0,
+            "cables_nm": 0.0,
+            "tethers_nm": 0.0392576626340134,
+            "workpiece_nm": 0.0
+          },
+          "limit_nm": 1.08,
+          "headroom_nm": 1.0407423373659865,
+          "utilization": 0.03634968762408648,
+          "limiting_criteria": [
+            "blocked_motor_continuous_proxy"
+          ],
+          "passes": true
+        }
+      },
+      "j2_shoulder": {
+        "peak": {
+          "segment_index": 2,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 0.5875,
+          "joint_angles_rad": [
+            0.23500000000000001,
+            -0.028750000000000026,
+            0.05750000000000005,
+            0.49375,
+            -0.14625,
+            0.24125
+          ],
+          "signed_holding_nm": 117.82055361835091,
+          "components_nm": {
+            "link_self_weight_nm": 3.9941578661981807,
+            "drive_housing_nm": 7.759526121568054,
+            "tool_nm": 3.083042231943035,
+            "fixture_nm": 0.5939481463105464,
+            "bolts_nm": 0.021982888137517753,
+            "cables_nm": 0.565699466734958,
+            "tethers_nm": 0.0,
+            "workpiece_nm": 101.80219689745863
+          },
+          "limit_nm": 200.0,
+          "headroom_nm": 82.17944638164909,
+          "utilization": 0.5891027680917545,
+          "limiting_criteria": [
+            "gearbox_output"
+          ],
+          "passes": true
+        },
+        "continuous_proxy": {
+          "segment_index": 2,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 0.5875,
+          "joint_angles_rad": [
+            0.23500000000000001,
+            -0.028750000000000026,
+            0.05750000000000005,
+            0.49375,
+            -0.14625,
+            0.24125
+          ],
+          "signed_holding_nm": 117.82055361835091,
+          "components_nm": {
+            "link_self_weight_nm": 3.9941578661981807,
+            "drive_housing_nm": 7.759526121568054,
+            "tool_nm": 3.083042231943035,
+            "fixture_nm": 0.5939481463105464,
+            "bolts_nm": 0.021982888137517753,
+            "cables_nm": 0.565699466734958,
+            "tethers_nm": 0.0,
+            "workpiece_nm": 101.80219689745863
+          },
+          "limit_nm": 139.5,
+          "headroom_nm": 21.67944638164909,
+          "utilization": 0.8445917822104008,
+          "limiting_criteria": [
+            "blocked_motor_continuous_proxy"
+          ],
+          "passes": true
+        }
+      },
+      "j3_elbow": {
+        "peak": {
+          "segment_index": 2,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 0.6125,
+          "joint_angles_rad": [
+            0.24500000000000002,
+            -0.051250000000000046,
+            0.10250000000000009,
+            0.50625,
+            -0.17375000000000002,
+            0.23875
+          ],
+          "signed_holding_nm": 70.35706149009734,
+          "components_nm": {
+            "link_self_weight_nm": 1.5786502697066551,
+            "drive_housing_nm": 2.9983014025471335,
+            "tool_nm": 2.1352566051359805,
+            "fixture_nm": 0.4034345141793236,
+            "bolts_nm": 0.01499667506040257,
+            "cables_nm": 0.4102607385049155,
+            "tethers_nm": -0.00014445049134528102,
+            "workpiece_nm": 62.81630573545427
+          },
+          "limit_nm": 144.0,
+          "headroom_nm": 73.64293850990268,
+          "utilization": 0.4885907047923426,
+          "limiting_criteria": [
+            "blocked_motor_peak"
+          ],
+          "passes": true
+        },
+        "continuous_proxy": {
+          "segment_index": 2,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 0.6125,
+          "joint_angles_rad": [
+            0.24500000000000002,
+            -0.051250000000000046,
+            0.10250000000000009,
+            0.50625,
+            -0.17375000000000002,
+            0.23875
+          ],
+          "signed_holding_nm": 70.35706149009734,
+          "components_nm": {
+            "link_self_weight_nm": 1.5786502697066551,
+            "drive_housing_nm": 2.9983014025471335,
+            "tool_nm": 2.1352566051359805,
+            "fixture_nm": 0.4034345141793236,
+            "bolts_nm": 0.01499667506040257,
+            "cables_nm": 0.4102607385049155,
+            "tethers_nm": -0.00014445049134528102,
+            "workpiece_nm": 62.81630573545427
+          },
+          "limit_nm": 70.425,
+          "headroom_nm": 0.06793850990266385,
+          "utilization": 0.9990353069236398,
+          "limiting_criteria": [
+            "blocked_motor_continuous_proxy"
+          ],
+          "passes": true
+        }
+      },
+      "j4_wrist_roll": {
+        "peak": {
+          "segment_index": 2,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 0.3,
+          "joint_angles_rad": [
+            0.12,
+            0.22999999999999998,
+            -0.45999999999999996,
+            0.35,
+            0.16999999999999998,
+            0.27
+          ],
+          "signed_holding_nm": -4.795816665416933,
+          "components_nm": {
+            "link_self_weight_nm": -0.009584150784070471,
+            "drive_housing_nm": -0.13380821713128868,
+            "tool_nm": -0.08177857917650923,
+            "fixture_nm": 0.00814717906103179,
+            "bolts_nm": -0.0003406215883026331,
+            "cables_nm": 0.009212489149795373,
+            "tethers_nm": 0.0,
+            "workpiece_nm": -4.587664764947589
+          },
+          "limit_nm": 11.700000000000001,
+          "headroom_nm": 6.904183334583068,
+          "utilization": 0.40989886029204553,
+          "limiting_criteria": [
+            "blocked_motor_peak"
+          ],
+          "passes": true
+        },
+        "continuous_proxy": {
+          "segment_index": 2,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 0.3,
+          "joint_angles_rad": [
+            0.12,
+            0.22999999999999998,
+            -0.45999999999999996,
+            0.35,
+            0.16999999999999998,
+            0.27
+          ],
+          "signed_holding_nm": -4.795816665416933,
+          "components_nm": {
+            "link_self_weight_nm": -0.009584150784070471,
+            "drive_housing_nm": -0.13380821713128868,
+            "tool_nm": -0.08177857917650923,
+            "fixture_nm": 0.00814717906103179,
+            "bolts_nm": -0.0003406215883026331,
+            "cables_nm": 0.009212489149795373,
+            "tethers_nm": 0.0,
+            "workpiece_nm": -4.587664764947589
+          },
+          "limit_nm": 6.3,
+          "headroom_nm": 1.5041833345830669,
+          "utilization": 0.7612407405423705,
+          "limiting_criteria": [
+            "blocked_motor_continuous_proxy"
+          ],
+          "passes": true
+        }
+      },
+      "j5_wrist_pitch": {
+        "peak": {
+          "segment_index": 3,
+          "start": "tilted",
+          "end": "extended",
+          "fraction": 0.8125,
+          "joint_angles_rad": [
+            0.07500000000000001,
+            -0.07500000000000001,
+            0.15000000000000002,
+            0.13124999999999998,
+            -0.11249999999999999,
+            0.037500000000000006
+          ],
+          "signed_holding_nm": 13.355549352967948,
+          "components_nm": {
+            "link_self_weight_nm": 0.16811191195211164,
+            "drive_housing_nm": 0.22468661774490412,
+            "tool_nm": 0.9055733895916875,
+            "fixture_nm": 0.16076011683612673,
+            "bolts_nm": 0.00597471260123485,
+            "cables_nm": 0.213726083779742,
+            "tethers_nm": 0.0,
+            "workpiece_nm": 11.676716520462142
+          },
+          "limit_nm": 61.2,
+          "headroom_nm": 47.84445064703205,
+          "utilization": 0.21822793060405143,
+          "limiting_criteria": [
+            "blocked_motor_peak"
+          ],
+          "passes": true
+        },
+        "continuous_proxy": {
+          "segment_index": 3,
+          "start": "tilted",
+          "end": "extended",
+          "fraction": 0.8125,
+          "joint_angles_rad": [
+            0.07500000000000001,
+            -0.07500000000000001,
+            0.15000000000000002,
+            0.13124999999999998,
+            -0.11249999999999999,
+            0.037500000000000006
+          ],
+          "signed_holding_nm": 13.355549352967948,
+          "components_nm": {
+            "link_self_weight_nm": 0.16811191195211164,
+            "drive_housing_nm": 0.22468661774490412,
+            "tool_nm": 0.9055733895916875,
+            "fixture_nm": 0.16076011683612673,
+            "bolts_nm": 0.00597471260123485,
+            "cables_nm": 0.213726083779742,
+            "tethers_nm": 0.0,
+            "workpiece_nm": 11.676716520462142
+          },
+          "limit_nm": 43.2,
+          "headroom_nm": 29.84445064703205,
+          "utilization": 0.3091562350224062,
+          "limiting_criteria": [
+            "blocked_motor_continuous_proxy"
+          ],
+          "passes": true
+        }
+      },
+      "j6_tool_roll": {
+        "peak": {
+          "segment_index": 2,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 1.0,
+          "joint_angles_rad": [
+            0.4,
+            -0.4,
+            0.8,
+            0.7,
+            -0.6,
+            0.2
+          ],
+          "signed_holding_nm": -5.229322391758994,
+          "components_nm": {
+            "link_self_weight_nm": -9.82850216163511e-18,
+            "drive_housing_nm": 0.0,
+            "tool_nm": -0.039952460582326196,
+            "fixture_nm": 0.022996388722442914,
+            "bolts_nm": -9.283481101907132e-19,
+            "cables_nm": 0.028352557428924653,
+            "tethers_nm": 0.001978265863395583,
+            "workpiece_nm": -5.242697143191431
+          },
+          "limit_nm": 9.45,
+          "headroom_nm": 4.220677608241006,
+          "utilization": 0.5533674488633856,
+          "limiting_criteria": [
+            "blocked_motor_peak"
+          ],
+          "passes": true
+        },
+        "continuous_proxy": {
+          "segment_index": 2,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 1.0,
+          "joint_angles_rad": [
+            0.4,
+            -0.4,
+            0.8,
+            0.7,
+            -0.6,
+            0.2
+          ],
+          "signed_holding_nm": -5.229322391758994,
+          "components_nm": {
+            "link_self_weight_nm": -9.82850216163511e-18,
+            "drive_housing_nm": 0.0,
+            "tool_nm": -0.039952460582326196,
+            "fixture_nm": 0.022996388722442914,
+            "bolts_nm": -9.283481101907132e-19,
+            "cables_nm": 0.028352557428924653,
+            "tethers_nm": 0.001978265863395583,
+            "workpiece_nm": -5.242697143191431
+          },
+          "limit_nm": 5.4,
+          "headroom_nm": 0.17067760824100678,
+          "utilization": 0.9683930355109247,
+          "limiting_criteria": [
+            "blocked_motor_continuous_proxy"
+          ],
+          "passes": true
+        }
+      }
+    },
+    "all_peak_checks_pass": true,
+    "all_continuous_proxy_checks_pass": true
+  },
+  {
+    "payload_kg": 20.61,
+    "lead": {
+      "name": "lead",
+      "point_m": [
+        0.11,
+        -0.063335,
+        0
+      ],
+      "anchor_world_m": [
+        0.2,
+        0,
+        -0.2
+      ],
+      "rest_length_m": 0.35,
+      "stiffness_n_m": 0.5,
+      "max_extension_m": 0.15,
+      "max_tension_n": 0.08
+    },
+    "spring_peak": {
+      "segment_index": 0,
+      "start": "folded",
+      "end": "tilted",
+      "fraction": 0.0,
+      "joint_angles_rad": [
+        0.0,
+        0.7,
+        -1.4,
+        0.0,
+        0.7,
+        0.0
+      ],
+      "point_world_m": [
+        0.6098250889670285,
+        0.04999414703416222,
+        0.0
+      ],
+      "length_m": 0.4587548564151733,
+      "tension_n": 0.05437742820758665,
+      "extension_m": 0.1087548564151733,
+      "limits": {
+        "tension_n": {
+          "maximum": 0.08,
+          "margin": 0.025622571792413354,
+          "passes": true
+        },
+        "extension_m": {
+          "maximum": 0.15,
+          "margin": 0.0412451435848267,
+          "passes": true
+        }
+      },
+      "passes": true
+    },
+    "inputs": {
+      "waypoints": [
+        "folded",
+        "tilted"
+      ],
+      "intervals_per_segment": 1
+    },
+    "samples_evaluated": 2,
+    "by_joint": {
+      "j1_base_yaw": {
+        "peak": {
+          "segment_index": 0,
+          "start": "folded",
+          "end": "tilted",
+          "fraction": 0.0,
+          "joint_angles_rad": [
+            0.0,
+            0.7,
+            -1.4,
+            0.0,
+            0.7,
+            0.0
+          ],
+          "signed_holding_nm": -0.01445683660053912,
+          "components_nm": {
+            "link_self_weight_nm": -0.0,
+            "drive_housing_nm": 0.0,
+            "tool_nm": 0.0,
+            "fixture_nm": 0.0,
+            "bolts_nm": 0.0,
+            "cables_nm": 0.0,
+            "tethers_nm": -0.01445683660053912,
+            "workpiece_nm": 0.0
+          },
+          "limit_nm": 1.8,
+          "headroom_nm": 1.785543163399461,
+          "utilization": 0.0080315758891884,
+          "limiting_criteria": [
+            "blocked_motor_peak"
+          ],
+          "passes": true
+        },
+        "continuous_proxy": {
+          "segment_index": 0,
+          "start": "folded",
+          "end": "tilted",
+          "fraction": 0.0,
+          "joint_angles_rad": [
+            0.0,
+            0.7,
+            -1.4,
+            0.0,
+            0.7,
+            0.0
+          ],
+          "signed_holding_nm": -0.01445683660053912,
+          "components_nm": {
+            "link_self_weight_nm": -0.0,
+            "drive_housing_nm": 0.0,
+            "tool_nm": 0.0,
+            "fixture_nm": 0.0,
+            "bolts_nm": 0.0,
+            "cables_nm": 0.0,
+            "tethers_nm": -0.01445683660053912,
+            "workpiece_nm": 0.0
+          },
+          "limit_nm": 1.08,
+          "headroom_nm": 1.0655431633994608,
+          "utilization": 0.013385959815314,
+          "limiting_criteria": [
+            "blocked_motor_continuous_proxy"
+          ],
+          "passes": true
+        }
+      },
+      "j2_shoulder": {
+        "peak": {
+          "segment_index": 0,
+          "start": "folded",
+          "end": "tilted",
+          "fraction": 1.0,
+          "joint_angles_rad": [
+            0.4,
+            -0.4,
+            0.8,
+            0.7,
+            -0.6,
+            0.2
+          ],
+          "signed_holding_nm": 110.32457348115524,
+          "components_nm": {
+            "link_self_weight_nm": 3.6827140100069906,
+            "drive_housing_nm": 7.262004256648927,
+            "tool_nm": 2.8645702796322157,
+            "fixture_nm": 0.5430874085361063,
+            "bolts_nm": 0.020338762407572274,
+            "cables_nm": 0.5162910554721817,
+            "tethers_nm": 0.0047938076661587815,
+            "workpiece_nm": 95.43077390078508
+          },
+          "limit_nm": 200.0,
+          "headroom_nm": 89.67542651884476,
+          "utilization": 0.5516228674057762,
+          "limiting_criteria": [
+            "gearbox_output"
+          ],
+          "passes": true
+        },
+        "continuous_proxy": {
+          "segment_index": 0,
+          "start": "folded",
+          "end": "tilted",
+          "fraction": 1.0,
+          "joint_angles_rad": [
+            0.4,
+            -0.4,
+            0.8,
+            0.7,
+            -0.6,
+            0.2
+          ],
+          "signed_holding_nm": 110.32457348115524,
+          "components_nm": {
+            "link_self_weight_nm": 3.6827140100069906,
+            "drive_housing_nm": 7.262004256648927,
+            "tool_nm": 2.8645702796322157,
+            "fixture_nm": 0.5430874085361063,
+            "bolts_nm": 0.020338762407572274,
+            "cables_nm": 0.5162910554721817,
+            "tethers_nm": 0.0047938076661587815,
+            "workpiece_nm": 95.43077390078508
+          },
+          "limit_nm": 139.5,
+          "headroom_nm": 29.17542651884477,
+          "utilization": 0.7908571575710053,
+          "limiting_criteria": [
+            "blocked_motor_continuous_proxy"
+          ],
+          "passes": true
+        }
+      },
+      "j3_elbow": {
+        "peak": {
+          "segment_index": 0,
+          "start": "folded",
+          "end": "tilted",
+          "fraction": 1.0,
+          "joint_angles_rad": [
+            0.4,
+            -0.4,
+            0.8,
+            0.7,
+            -0.6,
+            0.2
+          ],
+          "signed_holding_nm": 66.50242703882631,
+          "components_nm": {
+            "link_self_weight_nm": 1.4583242855992817,
+            "drive_housing_nm": 2.7985867416912775,
+            "tool_nm": 1.9927581273758335,
+            "fixture_nm": 0.36822250490303365,
+            "bolts_nm": 0.013915578426917513,
+            "cables_nm": 0.37383675478118056,
+            "tethers_nm": 0.002106061271766141,
+            "workpiece_nm": 59.49467698477702
+          },
+          "limit_nm": 144.0,
+          "headroom_nm": 77.4975729611737,
+          "utilization": 0.46182240999184937,
+          "limiting_criteria": [
+            "blocked_motor_peak"
+          ],
+          "passes": true
+        },
+        "continuous_proxy": {
+          "segment_index": 0,
+          "start": "folded",
+          "end": "tilted",
+          "fraction": 1.0,
+          "joint_angles_rad": [
+            0.4,
+            -0.4,
+            0.8,
+            0.7,
+            -0.6,
+            0.2
+          ],
+          "signed_holding_nm": 66.50242703882631,
+          "components_nm": {
+            "link_self_weight_nm": 1.4583242855992817,
+            "drive_housing_nm": 2.7985867416912775,
+            "tool_nm": 1.9927581273758335,
+            "fixture_nm": 0.36822250490303365,
+            "bolts_nm": 0.013915578426917513,
+            "cables_nm": 0.37383675478118056,
+            "tethers_nm": 0.002106061271766141,
+            "workpiece_nm": 59.49467698477702
+          },
+          "limit_nm": 70.425,
+          "headroom_nm": 3.922572961173686,
+          "utilization": 0.9443014134018646,
+          "limiting_criteria": [
+            "blocked_motor_continuous_proxy"
+          ],
+          "passes": true
+        }
+      },
+      "j4_wrist_roll": {
+        "peak": {
+          "segment_index": 0,
+          "start": "folded",
+          "end": "tilted",
+          "fraction": 1.0,
+          "joint_angles_rad": [
+            0.4,
+            -0.4,
+            0.8,
+            0.7,
+            -0.6,
+            0.2
+          ],
+          "signed_holding_nm": -0.03950911554980035,
+          "components_nm": {
+            "link_self_weight_nm": 0.056848403962623716,
+            "drive_housing_nm": -0.017215452383303187,
+            "tool_nm": 0.27212493081135164,
+            "fixture_nm": 0.07398787727469423,
+            "bolts_nm": 0.002020397433897073,
+            "cables_nm": 0.09647397020484251,
+            "tethers_nm": -7.770784528985393e-05,
+            "workpiece_nm": -0.5236715350086165
+          },
+          "limit_nm": 11.700000000000001,
+          "headroom_nm": 11.6604908844502,
+          "utilization": 0.003376847482888918,
+          "limiting_criteria": [
+            "blocked_motor_peak"
+          ],
+          "passes": true
+        },
+        "continuous_proxy": {
+          "segment_index": 0,
+          "start": "folded",
+          "end": "tilted",
+          "fraction": 1.0,
+          "joint_angles_rad": [
+            0.4,
+            -0.4,
+            0.8,
+            0.7,
+            -0.6,
+            0.2
+          ],
+          "signed_holding_nm": -0.03950911554980035,
+          "components_nm": {
+            "link_self_weight_nm": 0.056848403962623716,
+            "drive_housing_nm": -0.017215452383303187,
+            "tool_nm": 0.27212493081135164,
+            "fixture_nm": 0.07398787727469423,
+            "bolts_nm": 0.002020397433897073,
+            "cables_nm": 0.09647397020484251,
+            "tethers_nm": -7.770784528985393e-05,
+            "workpiece_nm": -0.5236715350086165
+          },
+          "limit_nm": 6.3,
+          "headroom_nm": 6.260490884450199,
+          "utilization": 0.006271288182507992,
+          "limiting_criteria": [
+            "blocked_motor_continuous_proxy"
+          ],
+          "passes": true
+        }
+      },
+      "j5_wrist_pitch": {
+        "peak": {
+          "segment_index": 0,
+          "start": "folded",
+          "end": "tilted",
+          "fraction": 0.0,
+          "joint_angles_rad": [
+            0.0,
+            0.7,
+            -1.4,
+            0.0,
+            0.7,
+            0.0
+          ],
+          "signed_holding_nm": 13.220277989536909,
+          "components_nm": {
+            "link_self_weight_nm": 0.16967728157887504,
+            "drive_housing_nm": 0.22677878124999992,
+            "tool_nm": 0.9120184499999999,
+            "fixture_nm": 0.16340592229062784,
+            "bolts_nm": 0.0060303459797742456,
+            "cables_nm": 0.21712639288940336,
+            "tethers_nm": 0.004682595048221101,
+            "workpiece_nm": 11.520558220500007
+          },
+          "limit_nm": 61.2,
+          "headroom_nm": 47.97972201046309,
+          "utilization": 0.2160176142081194,
+          "limiting_criteria": [
+            "blocked_motor_peak"
+          ],
+          "passes": true
+        },
+        "continuous_proxy": {
+          "segment_index": 0,
+          "start": "folded",
+          "end": "tilted",
+          "fraction": 0.0,
+          "joint_angles_rad": [
+            0.0,
+            0.7,
+            -1.4,
+            0.0,
+            0.7,
+            0.0
+          ],
+          "signed_holding_nm": 13.220277989536909,
+          "components_nm": {
+            "link_self_weight_nm": 0.16967728157887504,
+            "drive_housing_nm": 0.22677878124999992,
+            "tool_nm": 0.9120184499999999,
+            "fixture_nm": 0.16340592229062784,
+            "bolts_nm": 0.0060303459797742456,
+            "cables_nm": 0.21712639288940336,
+            "tethers_nm": 0.004682595048221101,
+            "workpiece_nm": 11.520558220500007
+          },
+          "limit_nm": 43.2,
+          "headroom_nm": 29.979722010463092,
+          "utilization": 0.3060249534615025,
+          "limiting_criteria": [
+            "blocked_motor_continuous_proxy"
+          ],
+          "passes": true
+        }
+      },
+      "j6_tool_roll": {
+        "peak": {
+          "segment_index": 0,
+          "start": "folded",
+          "end": "tilted",
+          "fraction": 1.0,
+          "joint_angles_rad": [
+            0.4,
+            -0.4,
+            0.8,
+            0.7,
+            -0.6,
+            0.2
+          ],
+          "signed_holding_nm": -5.231189758912023,
+          "components_nm": {
+            "link_self_weight_nm": -9.82850216163511e-18,
+            "drive_housing_nm": 0.0,
+            "tool_nm": -0.039952460582326196,
+            "fixture_nm": 0.022996388722442914,
+            "bolts_nm": -9.283481101907132e-19,
+            "cables_nm": 0.028352557428924653,
+            "tethers_nm": 0.00011089871036677489,
+            "workpiece_nm": -5.242697143191431
+          },
+          "limit_nm": 9.45,
+          "headroom_nm": 4.2188102410879775,
+          "utilization": 0.5535650538531242,
+          "limiting_criteria": [
+            "blocked_motor_peak"
+          ],
+          "passes": true
+        },
+        "continuous_proxy": {
+          "segment_index": 0,
+          "start": "folded",
+          "end": "tilted",
+          "fraction": 1.0,
+          "joint_angles_rad": [
+            0.4,
+            -0.4,
+            0.8,
+            0.7,
+            -0.6,
+            0.2
+          ],
+          "signed_holding_nm": -5.231189758912023,
+          "components_nm": {
+            "link_self_weight_nm": -9.82850216163511e-18,
+            "drive_housing_nm": 0.0,
+            "tool_nm": -0.039952460582326196,
+            "fixture_nm": 0.022996388722442914,
+            "bolts_nm": -9.283481101907132e-19,
+            "cables_nm": 0.028352557428924653,
+            "tethers_nm": 0.00011089871036677489,
+            "workpiece_nm": -5.242697143191431
+          },
+          "limit_nm": 5.4,
+          "headroom_nm": 0.16881024108797799,
+          "utilization": 0.9687388442429671,
+          "limiting_criteria": [
+            "blocked_motor_continuous_proxy"
+          ],
+          "passes": true
+        }
+      }
+    },
+    "all_peak_checks_pass": true,
+    "all_continuous_proxy_checks_pass": true
+  },
+  {
+    "payload_kg": 20.61,
+    "lead": {
+      "name": "lead",
+      "point_m": [
+        0.11,
+        -0.063335,
+        0
+      ],
+      "anchor_world_m": [
+        0.2,
+        0,
+        -0.2
+      ],
+      "rest_length_m": 0.35,
+      "stiffness_n_m": 0.5,
+      "max_extension_m": 0.15,
+      "max_tension_n": 0.08
+    },
+    "spring_peak": {
+      "segment_index": 0,
+      "start": "folded",
+      "end": "tilted",
+      "fraction": 0.35,
+      "joint_angles_rad": [
+        0.13999999999999999,
+        0.31499999999999995,
+        -0.6299999999999999,
+        0.24499999999999997,
+        0.24499999999999997,
+        0.06999999999999999
+      ],
+      "point_world_m": [
+        0.6802368864848028,
+        0.05128017658666004,
+        -0.09911278624396244
+      ],
+      "length_m": 0.49339168370659925,
+      "tension_n": 0.07169584185329964,
+      "extension_m": 0.14339168370659927,
+      "limits": {
+        "tension_n": {
+          "maximum": 0.08,
+          "margin": 0.008304158146700366,
+          "passes": true
+        },
+        "extension_m": {
+          "maximum": 0.15,
+          "margin": 0.006608316293400723,
+          "passes": true
+        }
+      },
+      "passes": true
+    },
+    "inputs": {
+      "waypoints": [
+        "folded",
+        "tilted"
+      ],
+      "intervals_per_segment": 40
+    },
+    "samples_evaluated": 41,
+    "by_joint": {
+      "j1_base_yaw": {
+        "peak": {
+          "segment_index": 0,
+          "start": "folded",
+          "end": "tilted",
+          "fraction": 0.25,
+          "joint_angles_rad": [
+            0.1,
+            0.42499999999999993,
+            -0.8499999999999999,
+            0.175,
+            0.3749999999999999,
+            0.05
+          ],
+          "signed_holding_nm": -0.01730706600970547,
+          "components_nm": {
+            "link_self_weight_nm": -0.0,
+            "drive_housing_nm": 0.0,
+            "tool_nm": 0.0,
+            "fixture_nm": 0.0,
+            "bolts_nm": 0.0,
+            "cables_nm": 0.0,
+            "tethers_nm": -0.01730706600970547,
+            "workpiece_nm": 0.0
+          },
+          "limit_nm": 1.8,
+          "headroom_nm": 1.7826929339902946,
+          "utilization": 0.009615036672058593,
+          "limiting_criteria": [
+            "blocked_motor_peak"
+          ],
+          "passes": true
+        },
+        "continuous_proxy": {
+          "segment_index": 0,
+          "start": "folded",
+          "end": "tilted",
+          "fraction": 0.25,
+          "joint_angles_rad": [
+            0.1,
+            0.42499999999999993,
+            -0.8499999999999999,
+            0.175,
+            0.3749999999999999,
+            0.05
+          ],
+          "signed_holding_nm": -0.01730706600970547,
+          "components_nm": {
+            "link_self_weight_nm": -0.0,
+            "drive_housing_nm": 0.0,
+            "tool_nm": 0.0,
+            "fixture_nm": 0.0,
+            "bolts_nm": 0.0,
+            "cables_nm": 0.0,
+            "tethers_nm": -0.01730706600970547,
+            "workpiece_nm": 0.0
+          },
+          "limit_nm": 1.08,
+          "headroom_nm": 1.0626929339902944,
+          "utilization": 0.016025061120097654,
+          "limiting_criteria": [
+            "blocked_motor_continuous_proxy"
+          ],
+          "passes": true
+        }
+      },
+      "j2_shoulder": {
+        "peak": {
+          "segment_index": 0,
+          "start": "folded",
+          "end": "tilted",
+          "fraction": 0.65,
+          "joint_angles_rad": [
+            0.26,
+            -0.015000000000000041,
+            0.030000000000000082,
+            0.45499999999999996,
+            -0.14500000000000005,
+            0.13
+          ],
+          "signed_holding_nm": 117.91697220527047,
+          "components_nm": {
+            "link_self_weight_nm": 3.9950946351959233,
+            "drive_housing_nm": 7.75764190082829,
+            "tool_nm": 3.083110121134798,
+            "fixture_nm": 0.5935460473316923,
+            "bolts_nm": 0.021980084557871506,
+            "cables_nm": 0.5651299137404637,
+            "tethers_nm": 0.01103373158999215,
+            "workpiece_nm": 101.88943577089144
+          },
+          "limit_nm": 200.0,
+          "headroom_nm": 82.08302779472953,
+          "utilization": 0.5895848610263523,
+          "limiting_criteria": [
+            "gearbox_output"
+          ],
+          "passes": true
+        },
+        "continuous_proxy": {
+          "segment_index": 0,
+          "start": "folded",
+          "end": "tilted",
+          "fraction": 0.65,
+          "joint_angles_rad": [
+            0.26,
+            -0.015000000000000041,
+            0.030000000000000082,
+            0.45499999999999996,
+            -0.14500000000000005,
+            0.13
+          ],
+          "signed_holding_nm": 117.91697220527047,
+          "components_nm": {
+            "link_self_weight_nm": 3.9950946351959233,
+            "drive_housing_nm": 7.75764190082829,
+            "tool_nm": 3.083110121134798,
+            "fixture_nm": 0.5935460473316923,
+            "bolts_nm": 0.021980084557871506,
+            "cables_nm": 0.5651299137404637,
+            "tethers_nm": 0.01103373158999215,
+            "workpiece_nm": 101.88943577089144
+          },
+          "limit_nm": 139.5,
+          "headroom_nm": 21.583027794729542,
+          "utilization": 0.8452829548764909,
+          "limiting_criteria": [
+            "blocked_motor_continuous_proxy"
+          ],
+          "passes": true
+        }
+      },
+      "j3_elbow": {
+        "peak": {
+          "segment_index": 0,
+          "start": "folded",
+          "end": "tilted",
+          "fraction": 0.675,
+          "joint_angles_rad": [
+            0.27,
+            -0.042500000000000066,
+            0.08500000000000013,
+            0.4725,
+            -0.17750000000000007,
+            0.135
+          ],
+          "signed_holding_nm": 70.4400038077643,
+          "components_nm": {
+            "link_self_weight_nm": 1.5790060088885909,
+            "drive_housing_nm": 2.9984121263363197,
+            "tool_nm": 2.1350851208409094,
+            "fixture_nm": 0.40301703011069095,
+            "bolts_nm": 0.014992441141960453,
+            "cables_nm": 0.40968363016394044,
+            "tethers_nm": 0.008640213363264312,
+            "workpiece_nm": 62.891167236918626
+          },
+          "limit_nm": 144.0,
+          "headroom_nm": 73.5599961922357,
+          "utilization": 0.4891666931094743,
+          "limiting_criteria": [
+            "blocked_motor_peak"
+          ],
+          "passes": true
+        },
+        "continuous_proxy": {
+          "segment_index": 0,
+          "start": "folded",
+          "end": "tilted",
+          "fraction": 0.675,
+          "joint_angles_rad": [
+            0.27,
+            -0.042500000000000066,
+            0.08500000000000013,
+            0.4725,
+            -0.17750000000000007,
+            0.135
+          ],
+          "signed_holding_nm": 70.4400038077643,
+          "components_nm": {
+            "link_self_weight_nm": 1.5790060088885909,
+            "drive_housing_nm": 2.9984121263363197,
+            "tool_nm": 2.1350851208409094,
+            "fixture_nm": 0.40301703011069095,
+            "bolts_nm": 0.014992441141960453,
+            "cables_nm": 0.40968363016394044,
+            "tethers_nm": 0.008640213363264312,
+            "workpiece_nm": 62.891167236918626
+          },
+          "limit_nm": 70.425,
+          "headroom_nm": -0.015003807764305115,
+          "utilization": 1.0002130466136216,
+          "limiting_criteria": [
+            "blocked_motor_continuous_proxy"
+          ],
+          "passes": false
+        }
+      },
+      "j4_wrist_roll": {
+        "peak": {
+          "segment_index": 0,
+          "start": "folded",
+          "end": "tilted",
+          "fraction": 0.525,
+          "joint_angles_rad": [
+            0.21000000000000002,
+            0.12249999999999994,
+            -0.24499999999999988,
+            0.3675,
+            0.01749999999999996,
+            0.10500000000000001
+          ],
+          "signed_holding_nm": -3.3384046305866915,
+          "components_nm": {
+            "link_self_weight_nm": -0.0010587906233283412,
+            "drive_housing_nm": -0.12394832822312558,
+            "tool_nm": -0.030051417791662784,
+            "fixture_nm": 0.01293180533626972,
+            "bolts_nm": -3.762951480244431e-05,
+            "cables_nm": 0.015932662033654316,
+            "tethers_nm": -0.00048776281621256947,
+            "workpiece_nm": -3.2116851689874837
+          },
+          "limit_nm": 11.700000000000001,
+          "headroom_nm": 8.361595369413308,
+          "utilization": 0.2853337291099736,
+          "limiting_criteria": [
+            "blocked_motor_peak"
+          ],
+          "passes": true
+        },
+        "continuous_proxy": {
+          "segment_index": 0,
+          "start": "folded",
+          "end": "tilted",
+          "fraction": 0.525,
+          "joint_angles_rad": [
+            0.21000000000000002,
+            0.12249999999999994,
+            -0.24499999999999988,
+            0.3675,
+            0.01749999999999996,
+            0.10500000000000001
+          ],
+          "signed_holding_nm": -3.3384046305866915,
+          "components_nm": {
+            "link_self_weight_nm": -0.0010587906233283412,
+            "drive_housing_nm": -0.12394832822312558,
+            "tool_nm": -0.030051417791662784,
+            "fixture_nm": 0.01293180533626972,
+            "bolts_nm": -3.762951480244431e-05,
+            "cables_nm": 0.015932662033654316,
+            "tethers_nm": -0.00048776281621256947,
+            "workpiece_nm": -3.2116851689874837
+          },
+          "limit_nm": 6.3,
+          "headroom_nm": 2.9615953694133084,
+          "utilization": 0.5299054969185225,
+          "limiting_criteria": [
+            "blocked_motor_continuous_proxy"
+          ],
+          "passes": true
+        }
+      },
+      "j5_wrist_pitch": {
+        "peak": {
+          "segment_index": 0,
+          "start": "folded",
+          "end": "tilted",
+          "fraction": 0.25,
+          "joint_angles_rad": [
+            0.1,
+            0.42499999999999993,
+            -0.8499999999999999,
+            0.175,
+            0.3749999999999999,
+            0.05
+          ],
+          "signed_holding_nm": 13.430656151349936,
+          "components_nm": {
+            "link_self_weight_nm": 0.16726829047122788,
+            "drive_housing_nm": 0.22355909230666704,
+            "tool_nm": 0.9020369640161419,
+            "fixture_nm": 0.15937054197087167,
+            "bolts_nm": 0.00594473021727419,
+            "cables_nm": 0.21193827207743182,
+            "tethers_nm": 0.007979614518334474,
+            "workpiece_nm": 11.752558645771986
+          },
+          "limit_nm": 61.2,
+          "headroom_nm": 47.76934384865007,
+          "utilization": 0.21945516587173097,
+          "limiting_criteria": [
+            "blocked_motor_peak"
+          ],
+          "passes": true
+        },
+        "continuous_proxy": {
+          "segment_index": 0,
+          "start": "folded",
+          "end": "tilted",
+          "fraction": 0.25,
+          "joint_angles_rad": [
+            0.1,
+            0.42499999999999993,
+            -0.8499999999999999,
+            0.175,
+            0.3749999999999999,
+            0.05
+          ],
+          "signed_holding_nm": 13.430656151349936,
+          "components_nm": {
+            "link_self_weight_nm": 0.16726829047122788,
+            "drive_housing_nm": 0.22355909230666704,
+            "tool_nm": 0.9020369640161419,
+            "fixture_nm": 0.15937054197087167,
+            "bolts_nm": 0.00594473021727419,
+            "cables_nm": 0.21193827207743182,
+            "tethers_nm": 0.007979614518334474,
+            "workpiece_nm": 11.752558645771986
+          },
+          "limit_nm": 43.2,
+          "headroom_nm": 29.769343848650063,
+          "utilization": 0.3108948183182855,
+          "limiting_criteria": [
+            "blocked_motor_continuous_proxy"
+          ],
+          "passes": true
+        }
+      },
+      "j6_tool_roll": {
+        "peak": {
+          "segment_index": 0,
+          "start": "folded",
+          "end": "tilted",
+          "fraction": 1.0,
+          "joint_angles_rad": [
+            0.4,
+            -0.4,
+            0.8,
+            0.7,
+            -0.6,
+            0.2
+          ],
+          "signed_holding_nm": -5.231189758912023,
+          "components_nm": {
+            "link_self_weight_nm": -9.82850216163511e-18,
+            "drive_housing_nm": 0.0,
+            "tool_nm": -0.039952460582326196,
+            "fixture_nm": 0.022996388722442914,
+            "bolts_nm": -9.283481101907132e-19,
+            "cables_nm": 0.028352557428924653,
+            "tethers_nm": 0.00011089871036677489,
+            "workpiece_nm": -5.242697143191431
+          },
+          "limit_nm": 9.45,
+          "headroom_nm": 4.2188102410879775,
+          "utilization": 0.5535650538531242,
+          "limiting_criteria": [
+            "blocked_motor_peak"
+          ],
+          "passes": true
+        },
+        "continuous_proxy": {
+          "segment_index": 0,
+          "start": "folded",
+          "end": "tilted",
+          "fraction": 1.0,
+          "joint_angles_rad": [
+            0.4,
+            -0.4,
+            0.8,
+            0.7,
+            -0.6,
+            0.2
+          ],
+          "signed_holding_nm": -5.231189758912023,
+          "components_nm": {
+            "link_self_weight_nm": -9.82850216163511e-18,
+            "drive_housing_nm": 0.0,
+            "tool_nm": -0.039952460582326196,
+            "fixture_nm": 0.022996388722442914,
+            "bolts_nm": -9.283481101907132e-19,
+            "cables_nm": 0.028352557428924653,
+            "tethers_nm": 0.00011089871036677489,
+            "workpiece_nm": -5.242697143191431
+          },
+          "limit_nm": 5.4,
+          "headroom_nm": 0.16881024108797799,
+          "utilization": 0.9687388442429671,
+          "limiting_criteria": [
+            "blocked_motor_continuous_proxy"
+          ],
+          "passes": true
+        }
+      }
+    },
+    "all_peak_checks_pass": true,
+    "all_continuous_proxy_checks_pass": false
+  },
+  {
+    "payload_kg": 20.61,
+    "lead": {
+      "name": "lead",
+      "point_m": [
+        0.11,
+        -0.063335,
+        0
+      ],
+      "anchor_world_m": [
+        0.2,
+        0,
+        -0.2
+      ],
+      "rest_length_m": 0.35,
+      "stiffness_n_m": 0.5,
+      "max_extension_m": 0.15,
+      "max_tension_n": 0.08
+    },
+    "spring_peak": {
+      "segment_index": 0,
+      "start": "folded",
+      "end": "tilted",
+      "fraction": 0.3625,
+      "joint_angles_rad": [
+        0.145,
+        0.3012499999999999,
+        -0.6024999999999998,
+        0.25375,
+        0.22874999999999993,
+        0.0725
+      ],
+      "point_world_m": [
+        0.6812290849171397,
+        0.05157914865297698,
+        -0.10398234691642805
+      ],
+      "length_m": 0.4934179064947185,
+      "tension_n": 0.07170895324735926,
+      "extension_m": 0.14341790649471853,
+      "limits": {
+        "tension_n": {
+          "maximum": 0.08,
+          "margin": 0.008291046752640738,
+          "passes": true
+        },
+        "extension_m": {
+          "maximum": 0.15,
+          "margin": 0.006582093505281467,
+          "passes": true
+        }
+      },
+      "passes": true
+    },
+    "inputs": {
+      "waypoints": [
+        "folded",
+        "tilted"
+      ],
+      "intervals_per_segment": 80
+    },
+    "samples_evaluated": 81,
+    "by_joint": {
+      "j1_base_yaw": {
+        "peak": {
+          "segment_index": 0,
+          "start": "folded",
+          "end": "tilted",
+          "fraction": 0.25,
+          "joint_angles_rad": [
+            0.1,
+            0.42499999999999993,
+            -0.8499999999999999,
+            0.175,
+            0.3749999999999999,
+            0.05
+          ],
+          "signed_holding_nm": -0.01730706600970547,
+          "components_nm": {
+            "link_self_weight_nm": -0.0,
+            "drive_housing_nm": 0.0,
+            "tool_nm": 0.0,
+            "fixture_nm": 0.0,
+            "bolts_nm": 0.0,
+            "cables_nm": 0.0,
+            "tethers_nm": -0.01730706600970547,
+            "workpiece_nm": 0.0
+          },
+          "limit_nm": 1.8,
+          "headroom_nm": 1.7826929339902946,
+          "utilization": 0.009615036672058593,
+          "limiting_criteria": [
+            "blocked_motor_peak"
+          ],
+          "passes": true
+        },
+        "continuous_proxy": {
+          "segment_index": 0,
+          "start": "folded",
+          "end": "tilted",
+          "fraction": 0.25,
+          "joint_angles_rad": [
+            0.1,
+            0.42499999999999993,
+            -0.8499999999999999,
+            0.175,
+            0.3749999999999999,
+            0.05
+          ],
+          "signed_holding_nm": -0.01730706600970547,
+          "components_nm": {
+            "link_self_weight_nm": -0.0,
+            "drive_housing_nm": 0.0,
+            "tool_nm": 0.0,
+            "fixture_nm": 0.0,
+            "bolts_nm": 0.0,
+            "cables_nm": 0.0,
+            "tethers_nm": -0.01730706600970547,
+            "workpiece_nm": 0.0
+          },
+          "limit_nm": 1.08,
+          "headroom_nm": 1.0626929339902944,
+          "utilization": 0.016025061120097654,
+          "limiting_criteria": [
+            "blocked_motor_continuous_proxy"
+          ],
+          "passes": true
+        }
+      },
+      "j2_shoulder": {
+        "peak": {
+          "segment_index": 0,
+          "start": "folded",
+          "end": "tilted",
+          "fraction": 0.65,
+          "joint_angles_rad": [
+            0.26,
+            -0.015000000000000041,
+            0.030000000000000082,
+            0.45499999999999996,
+            -0.14500000000000005,
+            0.13
+          ],
+          "signed_holding_nm": 117.91697220527047,
+          "components_nm": {
+            "link_self_weight_nm": 3.9950946351959233,
+            "drive_housing_nm": 7.75764190082829,
+            "tool_nm": 3.083110121134798,
+            "fixture_nm": 0.5935460473316923,
+            "bolts_nm": 0.021980084557871506,
+            "cables_nm": 0.5651299137404637,
+            "tethers_nm": 0.01103373158999215,
+            "workpiece_nm": 101.88943577089144
+          },
+          "limit_nm": 200.0,
+          "headroom_nm": 82.08302779472953,
+          "utilization": 0.5895848610263523,
+          "limiting_criteria": [
+            "gearbox_output"
+          ],
+          "passes": true
+        },
+        "continuous_proxy": {
+          "segment_index": 0,
+          "start": "folded",
+          "end": "tilted",
+          "fraction": 0.65,
+          "joint_angles_rad": [
+            0.26,
+            -0.015000000000000041,
+            0.030000000000000082,
+            0.45499999999999996,
+            -0.14500000000000005,
+            0.13
+          ],
+          "signed_holding_nm": 117.91697220527047,
+          "components_nm": {
+            "link_self_weight_nm": 3.9950946351959233,
+            "drive_housing_nm": 7.75764190082829,
+            "tool_nm": 3.083110121134798,
+            "fixture_nm": 0.5935460473316923,
+            "bolts_nm": 0.021980084557871506,
+            "cables_nm": 0.5651299137404637,
+            "tethers_nm": 0.01103373158999215,
+            "workpiece_nm": 101.88943577089144
+          },
+          "limit_nm": 139.5,
+          "headroom_nm": 21.583027794729542,
+          "utilization": 0.8452829548764909,
+          "limiting_criteria": [
+            "blocked_motor_continuous_proxy"
+          ],
+          "passes": true
+        }
+      },
+      "j3_elbow": {
+        "peak": {
+          "segment_index": 0,
+          "start": "folded",
+          "end": "tilted",
+          "fraction": 0.6625,
+          "joint_angles_rad": [
+            0.265,
+            -0.028750000000000026,
+            0.05750000000000005,
+            0.46374999999999994,
+            -0.16124999999999998,
+            0.1325
+          ],
+          "signed_holding_nm": 70.44149588210747,
+          "components_nm": {
+            "link_self_weight_nm": 1.5798109824690985,
+            "drive_housing_nm": 2.9990650137515873,
+            "tool_nm": 2.1360310214265725,
+            "fixture_nm": 0.4033980439109051,
+            "bolts_nm": 0.015000891086131639,
+            "cables_nm": 0.4101136964641425,
+            "tethers_nm": 0.00891055964733393,
+            "workpiece_nm": 62.8891656733517
+          },
+          "limit_nm": 144.0,
+          "headroom_nm": 73.55850411789254,
+          "utilization": 0.48917705473685746,
+          "limiting_criteria": [
+            "blocked_motor_peak"
+          ],
+          "passes": true
+        },
+        "continuous_proxy": {
+          "segment_index": 0,
+          "start": "folded",
+          "end": "tilted",
+          "fraction": 0.6625,
+          "joint_angles_rad": [
+            0.265,
+            -0.028750000000000026,
+            0.05750000000000005,
+            0.46374999999999994,
+            -0.16124999999999998,
+            0.1325
+          ],
+          "signed_holding_nm": 70.44149588210747,
+          "components_nm": {
+            "link_self_weight_nm": 1.5798109824690985,
+            "drive_housing_nm": 2.9990650137515873,
+            "tool_nm": 2.1360310214265725,
+            "fixture_nm": 0.4033980439109051,
+            "bolts_nm": 0.015000891086131639,
+            "cables_nm": 0.4101136964641425,
+            "tethers_nm": 0.00891055964733393,
+            "workpiece_nm": 62.8891656733517
+          },
+          "limit_nm": 70.425,
+          "headroom_nm": -0.016495882107470994,
+          "utilization": 1.0002342333277596,
+          "limiting_criteria": [
+            "blocked_motor_continuous_proxy"
+          ],
+          "passes": false
+        }
+      },
+      "j4_wrist_roll": {
+        "peak": {
+          "segment_index": 0,
+          "start": "folded",
+          "end": "tilted",
+          "fraction": 0.5375,
+          "joint_angles_rad": [
+            0.215,
+            0.10874999999999999,
+            -0.21749999999999997,
+            0.37625,
+            0.0012500000000000289,
+            0.1075
+          ],
+          "signed_holding_nm": -3.3389746989781464,
+          "components_nm": {
+            "link_self_weight_nm": -7.747139613705877e-05,
+            "drive_housing_nm": -0.12241448101468748,
+            "tool_nm": -0.025354217408523973,
+            "fixture_nm": 0.014211178677334537,
+            "bolts_nm": -2.7533404466136694e-06,
+            "cables_nm": 0.017598162539789984,
+            "tethers_nm": -0.0005128633198818051,
+            "workpiece_nm": -3.2224222537155938
+          },
+          "limit_nm": 11.700000000000001,
+          "headroom_nm": 8.361025301021854,
+          "utilization": 0.28538245290411507,
+          "limiting_criteria": [
+            "blocked_motor_peak"
+          ],
+          "passes": true
+        },
+        "continuous_proxy": {
+          "segment_index": 0,
+          "start": "folded",
+          "end": "tilted",
+          "fraction": 0.5375,
+          "joint_angles_rad": [
+            0.215,
+            0.10874999999999999,
+            -0.21749999999999997,
+            0.37625,
+            0.0012500000000000289,
+            0.1075
+          ],
+          "signed_holding_nm": -3.3389746989781464,
+          "components_nm": {
+            "link_self_weight_nm": -7.747139613705877e-05,
+            "drive_housing_nm": -0.12241448101468748,
+            "tool_nm": -0.025354217408523973,
+            "fixture_nm": 0.014211178677334537,
+            "bolts_nm": -2.7533404466136694e-06,
+            "cables_nm": 0.017598162539789984,
+            "tethers_nm": -0.0005128633198818051,
+            "workpiece_nm": -3.2224222537155938
+          },
+          "limit_nm": 6.3,
+          "headroom_nm": 2.9610253010218535,
+          "utilization": 0.5299959839647852,
+          "limiting_criteria": [
+            "blocked_motor_continuous_proxy"
+          ],
+          "passes": true
+        }
+      },
+      "j5_wrist_pitch": {
+        "peak": {
+          "segment_index": 0,
+          "start": "folded",
+          "end": "tilted",
+          "fraction": 0.25,
+          "joint_angles_rad": [
+            0.1,
+            0.42499999999999993,
+            -0.8499999999999999,
+            0.175,
+            0.3749999999999999,
+            0.05
+          ],
+          "signed_holding_nm": 13.430656151349936,
+          "components_nm": {
+            "link_self_weight_nm": 0.16726829047122788,
+            "drive_housing_nm": 0.22355909230666704,
+            "tool_nm": 0.9020369640161419,
+            "fixture_nm": 0.15937054197087167,
+            "bolts_nm": 0.00594473021727419,
+            "cables_nm": 0.21193827207743182,
+            "tethers_nm": 0.007979614518334474,
+            "workpiece_nm": 11.752558645771986
+          },
+          "limit_nm": 61.2,
+          "headroom_nm": 47.76934384865007,
+          "utilization": 0.21945516587173097,
+          "limiting_criteria": [
+            "blocked_motor_peak"
+          ],
+          "passes": true
+        },
+        "continuous_proxy": {
+          "segment_index": 0,
+          "start": "folded",
+          "end": "tilted",
+          "fraction": 0.25,
+          "joint_angles_rad": [
+            0.1,
+            0.42499999999999993,
+            -0.8499999999999999,
+            0.175,
+            0.3749999999999999,
+            0.05
+          ],
+          "signed_holding_nm": 13.430656151349936,
+          "components_nm": {
+            "link_self_weight_nm": 0.16726829047122788,
+            "drive_housing_nm": 0.22355909230666704,
+            "tool_nm": 0.9020369640161419,
+            "fixture_nm": 0.15937054197087167,
+            "bolts_nm": 0.00594473021727419,
+            "cables_nm": 0.21193827207743182,
+            "tethers_nm": 0.007979614518334474,
+            "workpiece_nm": 11.752558645771986
+          },
+          "limit_nm": 43.2,
+          "headroom_nm": 29.769343848650063,
+          "utilization": 0.3108948183182855,
+          "limiting_criteria": [
+            "blocked_motor_continuous_proxy"
+          ],
+          "passes": true
+        }
+      },
+      "j6_tool_roll": {
+        "peak": {
+          "segment_index": 0,
+          "start": "folded",
+          "end": "tilted",
+          "fraction": 1.0,
+          "joint_angles_rad": [
+            0.4,
+            -0.4,
+            0.8,
+            0.7,
+            -0.6,
+            0.2
+          ],
+          "signed_holding_nm": -5.231189758912023,
+          "components_nm": {
+            "link_self_weight_nm": -9.82850216163511e-18,
+            "drive_housing_nm": 0.0,
+            "tool_nm": -0.039952460582326196,
+            "fixture_nm": 0.022996388722442914,
+            "bolts_nm": -9.283481101907132e-19,
+            "cables_nm": 0.028352557428924653,
+            "tethers_nm": 0.00011089871036677489,
+            "workpiece_nm": -5.242697143191431
+          },
+          "limit_nm": 9.45,
+          "headroom_nm": 4.2188102410879775,
+          "utilization": 0.5535650538531242,
+          "limiting_criteria": [
+            "blocked_motor_peak"
+          ],
+          "passes": true
+        },
+        "continuous_proxy": {
+          "segment_index": 0,
+          "start": "folded",
+          "end": "tilted",
+          "fraction": 1.0,
+          "joint_angles_rad": [
+            0.4,
+            -0.4,
+            0.8,
+            0.7,
+            -0.6,
+            0.2
+          ],
+          "signed_holding_nm": -5.231189758912023,
+          "components_nm": {
+            "link_self_weight_nm": -9.82850216163511e-18,
+            "drive_housing_nm": 0.0,
+            "tool_nm": -0.039952460582326196,
+            "fixture_nm": 0.022996388722442914,
+            "bolts_nm": -9.283481101907132e-19,
+            "cables_nm": 0.028352557428924653,
+            "tethers_nm": 0.00011089871036677489,
+            "workpiece_nm": -5.242697143191431
+          },
+          "limit_nm": 5.4,
+          "headroom_nm": 0.16881024108797799,
+          "utilization": 0.9687388442429671,
+          "limiting_criteria": [
+            "blocked_motor_continuous_proxy"
+          ],
+          "passes": true
+        }
+      }
+    },
+    "all_peak_checks_pass": true,
+    "all_continuous_proxy_checks_pass": false
+  },
+  {
+    "payload_kg": 20.61,
+    "lead": {
+      "name": "lead",
+      "point_m": [
+        0.11,
+        -0.063335,
+        0
+      ],
+      "anchor_world_m": [
+        0.2,
+        0,
+        -0.2
+      ],
+      "rest_length_m": 0.35,
+      "stiffness_n_m": 0.5,
+      "max_extension_m": 0.15,
+      "max_tension_n": 0.08
+    },
+    "spring_peak": {
+      "segment_index": 0,
+      "start": "folded",
+      "end": "primary",
+      "fraction": 1.0,
+      "joint_angles_rad": [
+        0.0,
+        0.5,
+        -1.0,
+        0.2,
+        0.5,
+        0.3
+      ],
+      "point_world_m": [
+        0.6608176080152353,
+        0.06412271360970703,
+        -0.0030808911860535776
+      ],
+      "length_m": 0.50521453430561,
+      "tension_n": 0.07760726715280503,
+      "extension_m": 0.15521453430561005,
+      "limits": {
+        "tension_n": {
+          "maximum": 0.08,
+          "margin": 0.0023927328471949755,
+          "passes": true
+        },
+        "extension_m": {
+          "maximum": 0.15,
+          "margin": -0.005214534305610058,
+          "passes": false
+        }
+      },
+      "passes": false
+    },
+    "inputs": {
+      "waypoints": [
+        "folded",
+        "primary",
+        "tilted"
+      ],
+      "intervals_per_segment": 1
+    },
+    "samples_evaluated": 3,
+    "by_joint": {
+      "j1_base_yaw": {
+        "peak": {
+          "segment_index": 0,
+          "start": "folded",
+          "end": "primary",
+          "fraction": 1.0,
+          "joint_angles_rad": [
+            0.0,
+            0.5,
+            -1.0,
+            0.2,
+            0.5,
+            0.3
+          ],
+          "signed_holding_nm": -0.020207316153059592,
+          "components_nm": {
+            "link_self_weight_nm": -0.0,
+            "drive_housing_nm": 0.0,
+            "tool_nm": 0.0,
+            "fixture_nm": 0.0,
+            "bolts_nm": 0.0,
+            "cables_nm": 0.0,
+            "tethers_nm": -0.020207316153059592,
+            "workpiece_nm": 0.0
+          },
+          "limit_nm": 1.8,
+          "headroom_nm": 1.7797926838469404,
+          "utilization": 0.011226286751699774,
+          "limiting_criteria": [
+            "blocked_motor_peak"
+          ],
+          "passes": true
+        },
+        "continuous_proxy": {
+          "segment_index": 0,
+          "start": "folded",
+          "end": "primary",
+          "fraction": 1.0,
+          "joint_angles_rad": [
+            0.0,
+            0.5,
+            -1.0,
+            0.2,
+            0.5,
+            0.3
+          ],
+          "signed_holding_nm": -0.020207316153059592,
+          "components_nm": {
+            "link_self_weight_nm": -0.0,
+            "drive_housing_nm": 0.0,
+            "tool_nm": 0.0,
+            "fixture_nm": 0.0,
+            "bolts_nm": 0.0,
+            "cables_nm": 0.0,
+            "tethers_nm": -0.020207316153059592,
+            "workpiece_nm": 0.0
+          },
+          "limit_nm": 1.08,
+          "headroom_nm": 1.0597926838469405,
+          "utilization": 0.018710477919499622,
+          "limiting_criteria": [
+            "blocked_motor_continuous_proxy"
+          ],
+          "passes": true
+        }
+      },
+      "j2_shoulder": {
+        "peak": {
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 1.0,
+          "joint_angles_rad": [
+            0.4,
+            -0.4,
+            0.8,
+            0.7,
+            -0.6,
+            0.2
+          ],
+          "signed_holding_nm": 110.32457348115524,
+          "components_nm": {
+            "link_self_weight_nm": 3.6827140100069906,
+            "drive_housing_nm": 7.262004256648927,
+            "tool_nm": 2.8645702796322157,
+            "fixture_nm": 0.5430874085361063,
+            "bolts_nm": 0.020338762407572274,
+            "cables_nm": 0.5162910554721817,
+            "tethers_nm": 0.0047938076661587815,
+            "workpiece_nm": 95.43077390078508
+          },
+          "limit_nm": 200.0,
+          "headroom_nm": 89.67542651884476,
+          "utilization": 0.5516228674057762,
+          "limiting_criteria": [
+            "gearbox_output"
+          ],
+          "passes": true
+        },
+        "continuous_proxy": {
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 1.0,
+          "joint_angles_rad": [
+            0.4,
+            -0.4,
+            0.8,
+            0.7,
+            -0.6,
+            0.2
+          ],
+          "signed_holding_nm": 110.32457348115524,
+          "components_nm": {
+            "link_self_weight_nm": 3.6827140100069906,
+            "drive_housing_nm": 7.262004256648927,
+            "tool_nm": 2.8645702796322157,
+            "fixture_nm": 0.5430874085361063,
+            "bolts_nm": 0.020338762407572274,
+            "cables_nm": 0.5162910554721817,
+            "tethers_nm": 0.0047938076661587815,
+            "workpiece_nm": 95.43077390078508
+          },
+          "limit_nm": 139.5,
+          "headroom_nm": 29.17542651884477,
+          "utilization": 0.7908571575710053,
+          "limiting_criteria": [
+            "blocked_motor_continuous_proxy"
+          ],
+          "passes": true
+        }
+      },
+      "j3_elbow": {
+        "peak": {
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 1.0,
+          "joint_angles_rad": [
+            0.4,
+            -0.4,
+            0.8,
+            0.7,
+            -0.6,
+            0.2
+          ],
+          "signed_holding_nm": 66.50242703882631,
+          "components_nm": {
+            "link_self_weight_nm": 1.4583242855992817,
+            "drive_housing_nm": 2.7985867416912775,
+            "tool_nm": 1.9927581273758335,
+            "fixture_nm": 0.36822250490303365,
+            "bolts_nm": 0.013915578426917513,
+            "cables_nm": 0.37383675478118056,
+            "tethers_nm": 0.002106061271766141,
+            "workpiece_nm": 59.49467698477702
+          },
+          "limit_nm": 144.0,
+          "headroom_nm": 77.4975729611737,
+          "utilization": 0.46182240999184937,
+          "limiting_criteria": [
+            "blocked_motor_peak"
+          ],
+          "passes": true
+        },
+        "continuous_proxy": {
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 1.0,
+          "joint_angles_rad": [
+            0.4,
+            -0.4,
+            0.8,
+            0.7,
+            -0.6,
+            0.2
+          ],
+          "signed_holding_nm": 66.50242703882631,
+          "components_nm": {
+            "link_self_weight_nm": 1.4583242855992817,
+            "drive_housing_nm": 2.7985867416912775,
+            "tool_nm": 1.9927581273758335,
+            "fixture_nm": 0.36822250490303365,
+            "bolts_nm": 0.013915578426917513,
+            "cables_nm": 0.37383675478118056,
+            "tethers_nm": 0.002106061271766141,
+            "workpiece_nm": 59.49467698477702
+          },
+          "limit_nm": 70.425,
+          "headroom_nm": 3.922572961173686,
+          "utilization": 0.9443014134018646,
+          "limiting_criteria": [
+            "blocked_motor_continuous_proxy"
+          ],
+          "passes": true
+        }
+      },
+      "j4_wrist_roll": {
+        "peak": {
+          "segment_index": 0,
+          "start": "folded",
+          "end": "primary",
+          "fraction": 1.0,
+          "joint_angles_rad": [
+            0.0,
+            0.5,
+            -1.0,
+            0.2,
+            0.5,
+            0.3
+          ],
+          "signed_holding_nm": -3.9937853774166676,
+          "components_nm": {
+            "link_self_weight_nm": -0.014182855440290753,
+            "drive_housing_nm": -0.13273850013821537,
+            "tool_nm": -0.09782636543043215,
+            "fixture_nm": -0.0012909375409202322,
+            "bolts_nm": -0.0005040599689612479,
+            "cables_nm": -0.002825178807120855,
+            "tethers_nm": 0.0025212465839020036,
+            "workpiece_nm": -3.746938726674629
+          },
+          "limit_nm": 11.700000000000001,
+          "headroom_nm": 7.706214622583333,
+          "utilization": 0.34134917755698013,
+          "limiting_criteria": [
+            "blocked_motor_peak"
+          ],
+          "passes": true
+        },
+        "continuous_proxy": {
+          "segment_index": 0,
+          "start": "folded",
+          "end": "primary",
+          "fraction": 1.0,
+          "joint_angles_rad": [
+            0.0,
+            0.5,
+            -1.0,
+            0.2,
+            0.5,
+            0.3
+          ],
+          "signed_holding_nm": -3.9937853774166676,
+          "components_nm": {
+            "link_self_weight_nm": -0.014182855440290753,
+            "drive_housing_nm": -0.13273850013821537,
+            "tool_nm": -0.09782636543043215,
+            "fixture_nm": -0.0012909375409202322,
+            "bolts_nm": -0.0005040599689612479,
+            "cables_nm": -0.002825178807120855,
+            "tethers_nm": 0.0025212465839020036,
+            "workpiece_nm": -3.746938726674629
+          },
+          "limit_nm": 6.3,
+          "headroom_nm": 2.3062146225833318,
+          "utilization": 0.6339341868915346,
+          "limiting_criteria": [
+            "blocked_motor_continuous_proxy"
+          ],
+          "passes": true
+        }
+      },
+      "j5_wrist_pitch": {
+        "peak": {
+          "segment_index": 0,
+          "start": "folded",
+          "end": "primary",
+          "fraction": 0.0,
+          "joint_angles_rad": [
+            0.0,
+            0.7,
+            -1.4,
+            0.0,
+            0.7,
+            0.0
+          ],
+          "signed_holding_nm": 13.220277989536909,
+          "components_nm": {
+            "link_self_weight_nm": 0.16967728157887504,
+            "drive_housing_nm": 0.22677878124999992,
+            "tool_nm": 0.9120184499999999,
+            "fixture_nm": 0.16340592229062784,
+            "bolts_nm": 0.0060303459797742456,
+            "cables_nm": 0.21712639288940336,
+            "tethers_nm": 0.004682595048221101,
+            "workpiece_nm": 11.520558220500007
+          },
+          "limit_nm": 61.2,
+          "headroom_nm": 47.97972201046309,
+          "utilization": 0.2160176142081194,
+          "limiting_criteria": [
+            "blocked_motor_peak"
+          ],
+          "passes": true
+        },
+        "continuous_proxy": {
+          "segment_index": 0,
+          "start": "folded",
+          "end": "primary",
+          "fraction": 0.0,
+          "joint_angles_rad": [
+            0.0,
+            0.7,
+            -1.4,
+            0.0,
+            0.7,
+            0.0
+          ],
+          "signed_holding_nm": 13.220277989536909,
+          "components_nm": {
+            "link_self_weight_nm": 0.16967728157887504,
+            "drive_housing_nm": 0.22677878124999992,
+            "tool_nm": 0.9120184499999999,
+            "fixture_nm": 0.16340592229062784,
+            "bolts_nm": 0.0060303459797742456,
+            "cables_nm": 0.21712639288940336,
+            "tethers_nm": 0.004682595048221101,
+            "workpiece_nm": 11.520558220500007
+          },
+          "limit_nm": 43.2,
+          "headroom_nm": 29.979722010463092,
+          "utilization": 0.3060249534615025,
+          "limiting_criteria": [
+            "blocked_motor_continuous_proxy"
+          ],
+          "passes": true
+        }
+      },
+      "j6_tool_roll": {
+        "peak": {
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 1.0,
+          "joint_angles_rad": [
+            0.4,
+            -0.4,
+            0.8,
+            0.7,
+            -0.6,
+            0.2
+          ],
+          "signed_holding_nm": -5.231189758912023,
+          "components_nm": {
+            "link_self_weight_nm": -9.82850216163511e-18,
+            "drive_housing_nm": 0.0,
+            "tool_nm": -0.039952460582326196,
+            "fixture_nm": 0.022996388722442914,
+            "bolts_nm": -9.283481101907132e-19,
+            "cables_nm": 0.028352557428924653,
+            "tethers_nm": 0.00011089871036677489,
+            "workpiece_nm": -5.242697143191431
+          },
+          "limit_nm": 9.45,
+          "headroom_nm": 4.2188102410879775,
+          "utilization": 0.5535650538531242,
+          "limiting_criteria": [
+            "blocked_motor_peak"
+          ],
+          "passes": true
+        },
+        "continuous_proxy": {
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 1.0,
+          "joint_angles_rad": [
+            0.4,
+            -0.4,
+            0.8,
+            0.7,
+            -0.6,
+            0.2
+          ],
+          "signed_holding_nm": -5.231189758912023,
+          "components_nm": {
+            "link_self_weight_nm": -9.82850216163511e-18,
+            "drive_housing_nm": 0.0,
+            "tool_nm": -0.039952460582326196,
+            "fixture_nm": 0.022996388722442914,
+            "bolts_nm": -9.283481101907132e-19,
+            "cables_nm": 0.028352557428924653,
+            "tethers_nm": 0.00011089871036677489,
+            "workpiece_nm": -5.242697143191431
+          },
+          "limit_nm": 5.4,
+          "headroom_nm": 0.16881024108797799,
+          "utilization": 0.9687388442429671,
+          "limiting_criteria": [
+            "blocked_motor_continuous_proxy"
+          ],
+          "passes": true
+        }
+      }
+    },
+    "all_peak_checks_pass": true,
+    "all_continuous_proxy_checks_pass": true
+  },
+  {
+    "payload_kg": 20.61,
+    "lead": {
+      "name": "lead",
+      "point_m": [
+        0.11,
+        -0.063335,
+        0
+      ],
+      "anchor_world_m": [
+        0.2,
+        0,
+        -0.2
+      ],
+      "rest_length_m": 0.35,
+      "stiffness_n_m": 0.5,
+      "max_extension_m": 0.15,
+      "max_tension_n": 0.08
+    },
+    "spring_peak": {
+      "segment_index": 1,
+      "start": "primary",
+      "end": "tilted",
+      "fraction": 0.15,
+      "joint_angles_rad": [
+        0.06,
+        0.365,
+        -0.73,
+        0.275,
+        0.33499999999999996,
+        0.28500000000000003
+      ],
+      "point_world_m": [
+        0.6824299529060474,
+        0.06420418865545273,
+        -0.049541704087560035
+      ],
+      "length_m": 0.5094099882321815,
+      "tension_n": 0.07970499411609078,
+      "extension_m": 0.15940998823218155,
+      "limits": {
+        "tension_n": {
+          "maximum": 0.08,
+          "margin": 0.00029500588390922455,
+          "passes": true
+        },
+        "extension_m": {
+          "maximum": 0.15,
+          "margin": -0.00940998823218156,
+          "passes": false
+        }
+      },
+      "passes": false
+    },
+    "inputs": {
+      "waypoints": [
+        "folded",
+        "primary",
+        "tilted"
+      ],
+      "intervals_per_segment": 40
+    },
+    "samples_evaluated": 81,
+    "by_joint": {
+      "j1_base_yaw": {
+        "peak": {
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 0.025,
+          "joint_angles_rad": [
+            0.010000000000000002,
+            0.4775,
+            -0.955,
+            0.2125,
+            0.4725,
+            0.2975
+          ],
+          "signed_holding_nm": -0.020235369841497826,
+          "components_nm": {
+            "link_self_weight_nm": -0.0,
+            "drive_housing_nm": 0.0,
+            "tool_nm": 0.0,
+            "fixture_nm": 0.0,
+            "bolts_nm": 0.0,
+            "cables_nm": 0.0,
+            "tethers_nm": -0.020235369841497826,
+            "workpiece_nm": 0.0
+          },
+          "limit_nm": 1.8,
+          "headroom_nm": 1.7797646301585024,
+          "utilization": 0.011241872134165458,
+          "limiting_criteria": [
+            "blocked_motor_peak"
+          ],
+          "passes": true
+        },
+        "continuous_proxy": {
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 0.025,
+          "joint_angles_rad": [
+            0.010000000000000002,
+            0.4775,
+            -0.955,
+            0.2125,
+            0.4725,
+            0.2975
+          ],
+          "signed_holding_nm": -0.020235369841497826,
+          "components_nm": {
+            "link_self_weight_nm": -0.0,
+            "drive_housing_nm": 0.0,
+            "tool_nm": 0.0,
+            "fixture_nm": 0.0,
+            "bolts_nm": 0.0,
+            "cables_nm": 0.0,
+            "tethers_nm": -0.020235369841497826,
+            "workpiece_nm": 0.0
+          },
+          "limit_nm": 1.08,
+          "headroom_nm": 1.0597646301585022,
+          "utilization": 0.01873645355694243,
+          "limiting_criteria": [
+            "blocked_motor_continuous_proxy"
+          ],
+          "passes": true
+        }
+      },
+      "j2_shoulder": {
+        "peak": {
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 0.575,
+          "joint_angles_rad": [
+            0.22999999999999998,
+            -0.01749999999999996,
+            0.03499999999999992,
+            0.4875,
+            -0.13249999999999995,
+            0.2425
+          ],
+          "signed_holding_nm": 117.82744188437455,
+          "components_nm": {
+            "link_self_weight_nm": 3.9952418742356803,
+            "drive_housing_nm": 7.75848613777971,
+            "tool_nm": 3.0838090397694313,
+            "fixture_nm": 0.5943039967533966,
+            "bolts_nm": 0.02199019302072621,
+            "cables_nm": 0.5660989412867835,
+            "tethers_nm": 0.011907141780806155,
+            "workpiece_nm": 101.79560455974801
+          },
+          "limit_nm": 200.0,
+          "headroom_nm": 82.17255811562545,
+          "utilization": 0.5891372094218728,
+          "limiting_criteria": [
+            "gearbox_output"
+          ],
+          "passes": true
+        },
+        "continuous_proxy": {
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 0.575,
+          "joint_angles_rad": [
+            0.22999999999999998,
+            -0.01749999999999996,
+            0.03499999999999992,
+            0.4875,
+            -0.13249999999999995,
+            0.2425
+          ],
+          "signed_holding_nm": 117.82744188437455,
+          "components_nm": {
+            "link_self_weight_nm": 3.9952418742356803,
+            "drive_housing_nm": 7.75848613777971,
+            "tool_nm": 3.0838090397694313,
+            "fixture_nm": 0.5943039967533966,
+            "bolts_nm": 0.02199019302072621,
+            "cables_nm": 0.5660989412867835,
+            "tethers_nm": 0.011907141780806155,
+            "workpiece_nm": 101.79560455974801
+          },
+          "limit_nm": 139.5,
+          "headroom_nm": 21.67255811562546,
+          "utilization": 0.8446411604614663,
+          "limiting_criteria": [
+            "blocked_motor_continuous_proxy"
+          ],
+          "passes": true
+        }
+      },
+      "j3_elbow": {
+        "peak": {
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 0.6,
+          "joint_angles_rad": [
+            0.24,
+            -0.03999999999999998,
+            0.07999999999999996,
+            0.5,
+            -0.15999999999999998,
+            0.24
+          ],
+          "signed_holding_nm": 70.36609666964397,
+          "components_nm": {
+            "link_self_weight_nm": 1.5794823688344084,
+            "drive_housing_nm": 2.9991183899290936,
+            "tool_nm": 2.136181561269871,
+            "fixture_nm": 0.40382615405312206,
+            "bolts_nm": 0.015005127314385408,
+            "cables_nm": 0.410700759836899,
+            "tethers_nm": 0.00919370585838642,
+            "workpiece_nm": 62.8125886025478
+          },
+          "limit_nm": 144.0,
+          "headroom_nm": 73.63390333035605,
+          "utilization": 0.4886534490947498,
+          "limiting_criteria": [
+            "blocked_motor_peak"
+          ],
+          "passes": true
+        },
+        "continuous_proxy": {
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 0.6,
+          "joint_angles_rad": [
+            0.24,
+            -0.03999999999999998,
+            0.07999999999999996,
+            0.5,
+            -0.15999999999999998,
+            0.24
+          ],
+          "signed_holding_nm": 70.36609666964397,
+          "components_nm": {
+            "link_self_weight_nm": 1.5794823688344084,
+            "drive_housing_nm": 2.9991183899290936,
+            "tool_nm": 2.136181561269871,
+            "fixture_nm": 0.40382615405312206,
+            "bolts_nm": 0.015005127314385408,
+            "cables_nm": 0.410700759836899,
+            "tethers_nm": 0.00919370585838642,
+            "workpiece_nm": 62.8125886025478
+          },
+          "limit_nm": 70.425,
+          "headroom_nm": 0.05890333035603626,
+          "utilization": 0.9991636019828749,
+          "limiting_criteria": [
+            "blocked_motor_continuous_proxy"
+          ],
+          "passes": true
+        }
+      },
+      "j4_wrist_roll": {
+        "peak": {
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 0.3,
+          "joint_angles_rad": [
+            0.12,
+            0.22999999999999998,
+            -0.45999999999999996,
+            0.35,
+            0.16999999999999998,
+            0.27
+          ],
+          "signed_holding_nm": -4.79544326613157,
+          "components_nm": {
+            "link_self_weight_nm": -0.009584150784070471,
+            "drive_housing_nm": -0.13380821713128868,
+            "tool_nm": -0.08177857917650923,
+            "fixture_nm": 0.00814717906103179,
+            "bolts_nm": -0.0003406215883026331,
+            "cables_nm": 0.009212489149795373,
+            "tethers_nm": 0.00037339928536355235,
+            "workpiece_nm": -4.587664764947589
+          },
+          "limit_nm": 11.700000000000001,
+          "headroom_nm": 6.904556733868431,
+          "utilization": 0.40986694582321104,
+          "limiting_criteria": [
+            "blocked_motor_peak"
+          ],
+          "passes": true
+        },
+        "continuous_proxy": {
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 0.3,
+          "joint_angles_rad": [
+            0.12,
+            0.22999999999999998,
+            -0.45999999999999996,
+            0.35,
+            0.16999999999999998,
+            0.27
+          ],
+          "signed_holding_nm": -4.79544326613157,
+          "components_nm": {
+            "link_self_weight_nm": -0.009584150784070471,
+            "drive_housing_nm": -0.13380821713128868,
+            "tool_nm": -0.08177857917650923,
+            "fixture_nm": 0.00814717906103179,
+            "bolts_nm": -0.0003406215883026331,
+            "cables_nm": 0.009212489149795373,
+            "tethers_nm": 0.00037339928536355235,
+            "workpiece_nm": -4.587664764947589
+          },
+          "limit_nm": 6.3,
+          "headroom_nm": 1.5045567338684303,
+          "utilization": 0.7611814708145349,
+          "limiting_criteria": [
+            "blocked_motor_continuous_proxy"
+          ],
+          "passes": true
+        }
+      },
+      "j5_wrist_pitch": {
+        "peak": {
+          "segment_index": 0,
+          "start": "folded",
+          "end": "primary",
+          "fraction": 0.025,
+          "joint_angles_rad": [
+            0.0,
+            0.695,
+            -1.39,
+            0.005000000000000001,
+            0.695,
+            0.0075
+          ],
+          "signed_holding_nm": 13.220316716868798,
+          "components_nm": {
+            "link_self_weight_nm": 0.16967603040986398,
+            "drive_housing_nm": 0.22677710902505144,
+            "tool_nm": 0.9120120565430528,
+            "fixture_nm": 0.16340452567631397,
+            "bolts_nm": 0.006030301513114091,
+            "cables_nm": 0.21712455651767504,
+            "tethers_nm": 0.004774687508806896,
+            "workpiece_nm": 11.52051744967492
+          },
+          "limit_nm": 61.2,
+          "headroom_nm": 47.9796832831312,
+          "utilization": 0.2160182470076601,
+          "limiting_criteria": [
+            "blocked_motor_peak"
+          ],
+          "passes": true
+        },
+        "continuous_proxy": {
+          "segment_index": 0,
+          "start": "folded",
+          "end": "primary",
+          "fraction": 0.025,
+          "joint_angles_rad": [
+            0.0,
+            0.695,
+            -1.39,
+            0.005000000000000001,
+            0.695,
+            0.0075
+          ],
+          "signed_holding_nm": 13.220316716868798,
+          "components_nm": {
+            "link_self_weight_nm": 0.16967603040986398,
+            "drive_housing_nm": 0.22677710902505144,
+            "tool_nm": 0.9120120565430528,
+            "fixture_nm": 0.16340452567631397,
+            "bolts_nm": 0.006030301513114091,
+            "cables_nm": 0.21712455651767504,
+            "tethers_nm": 0.004774687508806896,
+            "workpiece_nm": 11.52051744967492
+          },
+          "limit_nm": 43.2,
+          "headroom_nm": 29.9796832831312,
+          "utilization": 0.30602584992751847,
+          "limiting_criteria": [
+            "blocked_motor_continuous_proxy"
+          ],
+          "passes": true
+        }
+      },
+      "j6_tool_roll": {
+        "peak": {
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 1.0,
+          "joint_angles_rad": [
+            0.4,
+            -0.4,
+            0.8,
+            0.7,
+            -0.6,
+            0.2
+          ],
+          "signed_holding_nm": -5.231189758912023,
+          "components_nm": {
+            "link_self_weight_nm": -9.82850216163511e-18,
+            "drive_housing_nm": 0.0,
+            "tool_nm": -0.039952460582326196,
+            "fixture_nm": 0.022996388722442914,
+            "bolts_nm": -9.283481101907132e-19,
+            "cables_nm": 0.028352557428924653,
+            "tethers_nm": 0.00011089871036677489,
+            "workpiece_nm": -5.242697143191431
+          },
+          "limit_nm": 9.45,
+          "headroom_nm": 4.2188102410879775,
+          "utilization": 0.5535650538531242,
+          "limiting_criteria": [
+            "blocked_motor_peak"
+          ],
+          "passes": true
+        },
+        "continuous_proxy": {
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 1.0,
+          "joint_angles_rad": [
+            0.4,
+            -0.4,
+            0.8,
+            0.7,
+            -0.6,
+            0.2
+          ],
+          "signed_holding_nm": -5.231189758912023,
+          "components_nm": {
+            "link_self_weight_nm": -9.82850216163511e-18,
+            "drive_housing_nm": 0.0,
+            "tool_nm": -0.039952460582326196,
+            "fixture_nm": 0.022996388722442914,
+            "bolts_nm": -9.283481101907132e-19,
+            "cables_nm": 0.028352557428924653,
+            "tethers_nm": 0.00011089871036677489,
+            "workpiece_nm": -5.242697143191431
+          },
+          "limit_nm": 5.4,
+          "headroom_nm": 0.16881024108797799,
+          "utilization": 0.9687388442429671,
+          "limiting_criteria": [
+            "blocked_motor_continuous_proxy"
+          ],
+          "passes": true
+        }
+      }
+    },
+    "all_peak_checks_pass": true,
+    "all_continuous_proxy_checks_pass": true
+  },
+  {
+    "payload_kg": 20.61,
+    "lead": {
+      "name": "lead",
+      "point_m": [
+        0.11,
+        -0.063335,
+        0
+      ],
+      "anchor_world_m": [
+        0.2,
+        0,
+        -0.2
+      ],
+      "rest_length_m": 0.35,
+      "stiffness_n_m": 0.5,
+      "max_extension_m": 0.15,
+      "max_tension_n": 0.08
+    },
+    "spring_peak": {
+      "segment_index": 1,
+      "start": "primary",
+      "end": "tilted",
+      "fraction": 0.15,
+      "joint_angles_rad": [
+        0.06,
+        0.365,
+        -0.73,
+        0.275,
+        0.33499999999999996,
+        0.28500000000000003
+      ],
+      "point_world_m": [
+        0.6824299529060474,
+        0.06420418865545273,
+        -0.049541704087560035
+      ],
+      "length_m": 0.5094099882321815,
+      "tension_n": 0.07970499411609078,
+      "extension_m": 0.15940998823218155,
+      "limits": {
+        "tension_n": {
+          "maximum": 0.08,
+          "margin": 0.00029500588390922455,
+          "passes": true
+        },
+        "extension_m": {
+          "maximum": 0.15,
+          "margin": -0.00940998823218156,
+          "passes": false
+        }
+      },
+      "passes": false
+    },
+    "inputs": {
+      "waypoints": [
+        "folded",
+        "primary",
+        "tilted"
+      ],
+      "intervals_per_segment": 80
+    },
+    "samples_evaluated": 161,
+    "by_joint": {
+      "j1_base_yaw": {
+        "peak": {
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 0.025,
+          "joint_angles_rad": [
+            0.010000000000000002,
+            0.4775,
+            -0.955,
+            0.2125,
+            0.4725,
+            0.2975
+          ],
+          "signed_holding_nm": -0.020235369841497826,
+          "components_nm": {
+            "link_self_weight_nm": -0.0,
+            "drive_housing_nm": 0.0,
+            "tool_nm": 0.0,
+            "fixture_nm": 0.0,
+            "bolts_nm": 0.0,
+            "cables_nm": 0.0,
+            "tethers_nm": -0.020235369841497826,
+            "workpiece_nm": 0.0
+          },
+          "limit_nm": 1.8,
+          "headroom_nm": 1.7797646301585024,
+          "utilization": 0.011241872134165458,
+          "limiting_criteria": [
+            "blocked_motor_peak"
+          ],
+          "passes": true
+        },
+        "continuous_proxy": {
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 0.025,
+          "joint_angles_rad": [
+            0.010000000000000002,
+            0.4775,
+            -0.955,
+            0.2125,
+            0.4725,
+            0.2975
+          ],
+          "signed_holding_nm": -0.020235369841497826,
+          "components_nm": {
+            "link_self_weight_nm": -0.0,
+            "drive_housing_nm": 0.0,
+            "tool_nm": 0.0,
+            "fixture_nm": 0.0,
+            "bolts_nm": 0.0,
+            "cables_nm": 0.0,
+            "tethers_nm": -0.020235369841497826,
+            "workpiece_nm": 0.0
+          },
+          "limit_nm": 1.08,
+          "headroom_nm": 1.0597646301585022,
+          "utilization": 0.01873645355694243,
+          "limiting_criteria": [
+            "blocked_motor_continuous_proxy"
+          ],
+          "passes": true
+        }
+      },
+      "j2_shoulder": {
+        "peak": {
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 0.5875,
+          "joint_angles_rad": [
+            0.23500000000000001,
+            -0.028750000000000026,
+            0.05750000000000005,
+            0.49375,
+            -0.14625,
+            0.24125
+          ],
+          "signed_holding_nm": 117.83234527800946,
+          "components_nm": {
+            "link_self_weight_nm": 3.9941578661981807,
+            "drive_housing_nm": 7.759526121568054,
+            "tool_nm": 3.083042231943035,
+            "fixture_nm": 0.5939481463105464,
+            "bolts_nm": 0.021982888137517753,
+            "cables_nm": 0.565699466734958,
+            "tethers_nm": 0.011791659658533835,
+            "workpiece_nm": 101.80219689745863
+          },
+          "limit_nm": 200.0,
+          "headroom_nm": 82.16765472199054,
+          "utilization": 0.5891617263900473,
+          "limiting_criteria": [
+            "gearbox_output"
+          ],
+          "passes": true
+        },
+        "continuous_proxy": {
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 0.5875,
+          "joint_angles_rad": [
+            0.23500000000000001,
+            -0.028750000000000026,
+            0.05750000000000005,
+            0.49375,
+            -0.14625,
+            0.24125
+          ],
+          "signed_holding_nm": 117.83234527800946,
+          "components_nm": {
+            "link_self_weight_nm": 3.9941578661981807,
+            "drive_housing_nm": 7.759526121568054,
+            "tool_nm": 3.083042231943035,
+            "fixture_nm": 0.5939481463105464,
+            "bolts_nm": 0.021982888137517753,
+            "cables_nm": 0.565699466734958,
+            "tethers_nm": 0.011791659658533835,
+            "workpiece_nm": 101.80219689745863
+          },
+          "limit_nm": 139.5,
+          "headroom_nm": 21.667654721990555,
+          "utilization": 0.8446763102366269,
+          "limiting_criteria": [
+            "blocked_motor_continuous_proxy"
+          ],
+          "passes": true
+        }
+      },
+      "j3_elbow": {
+        "peak": {
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 0.6125,
+          "joint_angles_rad": [
+            0.24500000000000002,
+            -0.051250000000000046,
+            0.10250000000000009,
+            0.50625,
+            -0.17375000000000002,
+            0.23875
+          ],
+          "signed_holding_nm": 70.36615414660302,
+          "components_nm": {
+            "link_self_weight_nm": 1.5786502697066551,
+            "drive_housing_nm": 2.9983014025471335,
+            "tool_nm": 2.1352566051359805,
+            "fixture_nm": 0.4034345141793236,
+            "bolts_nm": 0.01499667506040257,
+            "cables_nm": 0.4102607385049155,
+            "tethers_nm": 0.008948206014337778,
+            "workpiece_nm": 62.81630573545427
+          },
+          "limit_nm": 144.0,
+          "headroom_nm": 73.63384585339699,
+          "utilization": 0.4886538482402988,
+          "limiting_criteria": [
+            "blocked_motor_peak"
+          ],
+          "passes": true
+        },
+        "continuous_proxy": {
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 0.6125,
+          "joint_angles_rad": [
+            0.24500000000000002,
+            -0.051250000000000046,
+            0.10250000000000009,
+            0.50625,
+            -0.17375000000000002,
+            0.23875
+          ],
+          "signed_holding_nm": 70.36615414660302,
+          "components_nm": {
+            "link_self_weight_nm": 1.5786502697066551,
+            "drive_housing_nm": 2.9983014025471335,
+            "tool_nm": 2.1352566051359805,
+            "fixture_nm": 0.4034345141793236,
+            "bolts_nm": 0.01499667506040257,
+            "cables_nm": 0.4102607385049155,
+            "tethers_nm": 0.008948206014337778,
+            "workpiece_nm": 62.81630573545427
+          },
+          "limit_nm": 70.425,
+          "headroom_nm": 0.05884585339698079,
+          "utilization": 0.9991644181271285,
+          "limiting_criteria": [
+            "blocked_motor_continuous_proxy"
+          ],
+          "passes": true
+        }
+      },
+      "j4_wrist_roll": {
+        "peak": {
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 0.3,
+          "joint_angles_rad": [
+            0.12,
+            0.22999999999999998,
+            -0.45999999999999996,
+            0.35,
+            0.16999999999999998,
+            0.27
+          ],
+          "signed_holding_nm": -4.79544326613157,
+          "components_nm": {
+            "link_self_weight_nm": -0.009584150784070471,
+            "drive_housing_nm": -0.13380821713128868,
+            "tool_nm": -0.08177857917650923,
+            "fixture_nm": 0.00814717906103179,
+            "bolts_nm": -0.0003406215883026331,
+            "cables_nm": 0.009212489149795373,
+            "tethers_nm": 0.00037339928536355235,
+            "workpiece_nm": -4.587664764947589
+          },
+          "limit_nm": 11.700000000000001,
+          "headroom_nm": 6.904556733868431,
+          "utilization": 0.40986694582321104,
+          "limiting_criteria": [
+            "blocked_motor_peak"
+          ],
+          "passes": true
+        },
+        "continuous_proxy": {
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 0.3,
+          "joint_angles_rad": [
+            0.12,
+            0.22999999999999998,
+            -0.45999999999999996,
+            0.35,
+            0.16999999999999998,
+            0.27
+          ],
+          "signed_holding_nm": -4.79544326613157,
+          "components_nm": {
+            "link_self_weight_nm": -0.009584150784070471,
+            "drive_housing_nm": -0.13380821713128868,
+            "tool_nm": -0.08177857917650923,
+            "fixture_nm": 0.00814717906103179,
+            "bolts_nm": -0.0003406215883026331,
+            "cables_nm": 0.009212489149795373,
+            "tethers_nm": 0.00037339928536355235,
+            "workpiece_nm": -4.587664764947589
+          },
+          "limit_nm": 6.3,
+          "headroom_nm": 1.5045567338684303,
+          "utilization": 0.7611814708145349,
+          "limiting_criteria": [
+            "blocked_motor_continuous_proxy"
+          ],
+          "passes": true
+        }
+      },
+      "j5_wrist_pitch": {
+        "peak": {
+          "segment_index": 0,
+          "start": "folded",
+          "end": "primary",
+          "fraction": 0.025,
+          "joint_angles_rad": [
+            0.0,
+            0.695,
+            -1.39,
+            0.005000000000000001,
+            0.695,
+            0.0075
+          ],
+          "signed_holding_nm": 13.220316716868798,
+          "components_nm": {
+            "link_self_weight_nm": 0.16967603040986398,
+            "drive_housing_nm": 0.22677710902505144,
+            "tool_nm": 0.9120120565430528,
+            "fixture_nm": 0.16340452567631397,
+            "bolts_nm": 0.006030301513114091,
+            "cables_nm": 0.21712455651767504,
+            "tethers_nm": 0.004774687508806896,
+            "workpiece_nm": 11.52051744967492
+          },
+          "limit_nm": 61.2,
+          "headroom_nm": 47.9796832831312,
+          "utilization": 0.2160182470076601,
+          "limiting_criteria": [
+            "blocked_motor_peak"
+          ],
+          "passes": true
+        },
+        "continuous_proxy": {
+          "segment_index": 0,
+          "start": "folded",
+          "end": "primary",
+          "fraction": 0.025,
+          "joint_angles_rad": [
+            0.0,
+            0.695,
+            -1.39,
+            0.005000000000000001,
+            0.695,
+            0.0075
+          ],
+          "signed_holding_nm": 13.220316716868798,
+          "components_nm": {
+            "link_self_weight_nm": 0.16967603040986398,
+            "drive_housing_nm": 0.22677710902505144,
+            "tool_nm": 0.9120120565430528,
+            "fixture_nm": 0.16340452567631397,
+            "bolts_nm": 0.006030301513114091,
+            "cables_nm": 0.21712455651767504,
+            "tethers_nm": 0.004774687508806896,
+            "workpiece_nm": 11.52051744967492
+          },
+          "limit_nm": 43.2,
+          "headroom_nm": 29.9796832831312,
+          "utilization": 0.30602584992751847,
+          "limiting_criteria": [
+            "blocked_motor_continuous_proxy"
+          ],
+          "passes": true
+        }
+      },
+      "j6_tool_roll": {
+        "peak": {
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 1.0,
+          "joint_angles_rad": [
+            0.4,
+            -0.4,
+            0.8,
+            0.7,
+            -0.6,
+            0.2
+          ],
+          "signed_holding_nm": -5.231189758912023,
+          "components_nm": {
+            "link_self_weight_nm": -9.82850216163511e-18,
+            "drive_housing_nm": 0.0,
+            "tool_nm": -0.039952460582326196,
+            "fixture_nm": 0.022996388722442914,
+            "bolts_nm": -9.283481101907132e-19,
+            "cables_nm": 0.028352557428924653,
+            "tethers_nm": 0.00011089871036677489,
+            "workpiece_nm": -5.242697143191431
+          },
+          "limit_nm": 9.45,
+          "headroom_nm": 4.2188102410879775,
+          "utilization": 0.5535650538531242,
+          "limiting_criteria": [
+            "blocked_motor_peak"
+          ],
+          "passes": true
+        },
+        "continuous_proxy": {
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 1.0,
+          "joint_angles_rad": [
+            0.4,
+            -0.4,
+            0.8,
+            0.7,
+            -0.6,
+            0.2
+          ],
+          "signed_holding_nm": -5.231189758912023,
+          "components_nm": {
+            "link_self_weight_nm": -9.82850216163511e-18,
+            "drive_housing_nm": 0.0,
+            "tool_nm": -0.039952460582326196,
+            "fixture_nm": 0.022996388722442914,
+            "bolts_nm": -9.283481101907132e-19,
+            "cables_nm": 0.028352557428924653,
+            "tethers_nm": 0.00011089871036677489,
+            "workpiece_nm": -5.242697143191431
+          },
+          "limit_nm": 5.4,
+          "headroom_nm": 0.16881024108797799,
+          "utilization": 0.9687388442429671,
+          "limiting_criteria": [
+            "blocked_motor_continuous_proxy"
+          ],
+          "passes": true
+        }
+      }
+    },
+    "all_peak_checks_pass": true,
+    "all_continuous_proxy_checks_pass": true
+  },
+  {
+    "payload_kg": 20.61,
+    "lead": {
+      "name": "lead",
+      "point_m": [
+        0.11,
+        -0.063335,
+        0
+      ],
+      "anchor_world_m": [
+        0.2,
+        0,
+        -0.2
+      ],
+      "rest_length_m": 0.37,
+      "stiffness_n_m": 0.5,
+      "max_extension_m": 0.15,
+      "max_tension_n": 0.08
+    },
+    "spring_peak": {
+      "segment_index": 0,
+      "start": "folded",
+      "end": "primary",
+      "fraction": 1.0,
+      "joint_angles_rad": [
+        0.0,
+        0.5,
+        -1.0,
+        0.2,
+        0.5,
+        0.3
+      ],
+      "point_world_m": [
+        0.6608176080152353,
+        0.06412271360970703,
+        -0.0030808911860535776
+      ],
+      "length_m": 0.50521453430561,
+      "tension_n": 0.06760726715280502,
+      "extension_m": 0.13521453430561003,
+      "limits": {
+        "tension_n": {
+          "maximum": 0.08,
+          "margin": 0.012392732847194984,
+          "passes": true
+        },
+        "extension_m": {
+          "maximum": 0.15,
+          "margin": 0.01478546569438996,
+          "passes": true
+        }
+      },
+      "passes": true
+    },
+    "inputs": {
+      "waypoints": [
+        "folded",
+        "primary",
+        "tilted"
+      ],
+      "intervals_per_segment": 1
+    },
+    "samples_evaluated": 3,
+    "by_joint": {
+      "j1_base_yaw": {
+        "peak": {
+          "segment_index": 0,
+          "start": "folded",
+          "end": "primary",
+          "fraction": 1.0,
+          "joint_angles_rad": [
+            0.0,
+            0.5,
+            -1.0,
+            0.2,
+            0.5,
+            0.3
+          ],
+          "signed_holding_nm": -0.017603524408496243,
+          "components_nm": {
+            "link_self_weight_nm": -0.0,
+            "drive_housing_nm": 0.0,
+            "tool_nm": 0.0,
+            "fixture_nm": 0.0,
+            "bolts_nm": 0.0,
+            "cables_nm": 0.0,
+            "tethers_nm": -0.017603524408496243,
+            "workpiece_nm": 0.0
+          },
+          "limit_nm": 1.8,
+          "headroom_nm": 1.7823964755915038,
+          "utilization": 0.009779735782497913,
+          "limiting_criteria": [
+            "blocked_motor_peak"
+          ],
+          "passes": true
+        },
+        "continuous_proxy": {
+          "segment_index": 0,
+          "start": "folded",
+          "end": "primary",
+          "fraction": 1.0,
+          "joint_angles_rad": [
+            0.0,
+            0.5,
+            -1.0,
+            0.2,
+            0.5,
+            0.3
+          ],
+          "signed_holding_nm": -0.017603524408496243,
+          "components_nm": {
+            "link_self_weight_nm": -0.0,
+            "drive_housing_nm": 0.0,
+            "tool_nm": 0.0,
+            "fixture_nm": 0.0,
+            "bolts_nm": 0.0,
+            "cables_nm": 0.0,
+            "tethers_nm": -0.017603524408496243,
+            "workpiece_nm": 0.0
+          },
+          "limit_nm": 1.08,
+          "headroom_nm": 1.0623964755915039,
+          "utilization": 0.01629955963749652,
+          "limiting_criteria": [
+            "blocked_motor_continuous_proxy"
+          ],
+          "passes": true
+        }
+      },
+      "j2_shoulder": {
+        "peak": {
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 1.0,
+          "joint_angles_rad": [
+            0.4,
+            -0.4,
+            0.8,
+            0.7,
+            -0.6,
+            0.2
+          ],
+          "signed_holding_nm": 110.32241252181181,
+          "components_nm": {
+            "link_self_weight_nm": 3.6827140100069906,
+            "drive_housing_nm": 7.262004256648927,
+            "tool_nm": 2.8645702796322157,
+            "fixture_nm": 0.5430874085361063,
+            "bolts_nm": 0.020338762407572274,
+            "cables_nm": 0.5162910554721817,
+            "tethers_nm": 0.002632848322729066,
+            "workpiece_nm": 95.43077390078508
+          },
+          "limit_nm": 200.0,
+          "headroom_nm": 89.67758747818819,
+          "utilization": 0.551612062609059,
+          "limiting_criteria": [
+            "gearbox_output"
+          ],
+          "passes": true
+        },
+        "continuous_proxy": {
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 1.0,
+          "joint_angles_rad": [
+            0.4,
+            -0.4,
+            0.8,
+            0.7,
+            -0.6,
+            0.2
+          ],
+          "signed_holding_nm": 110.32241252181181,
+          "components_nm": {
+            "link_self_weight_nm": 3.6827140100069906,
+            "drive_housing_nm": 7.262004256648927,
+            "tool_nm": 2.8645702796322157,
+            "fixture_nm": 0.5430874085361063,
+            "bolts_nm": 0.020338762407572274,
+            "cables_nm": 0.5162910554721817,
+            "tethers_nm": 0.002632848322729066,
+            "workpiece_nm": 95.43077390078508
+          },
+          "limit_nm": 139.5,
+          "headroom_nm": 29.177587478188197,
+          "utilization": 0.7908416668230237,
+          "limiting_criteria": [
+            "blocked_motor_continuous_proxy"
+          ],
+          "passes": true
+        }
+      },
+      "j3_elbow": {
+        "peak": {
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 1.0,
+          "joint_angles_rad": [
+            0.4,
+            -0.4,
+            0.8,
+            0.7,
+            -0.6,
+            0.2
+          ],
+          "signed_holding_nm": 66.50147766557231,
+          "components_nm": {
+            "link_self_weight_nm": 1.4583242855992817,
+            "drive_housing_nm": 2.7985867416912775,
+            "tool_nm": 1.9927581273758335,
+            "fixture_nm": 0.36822250490303365,
+            "bolts_nm": 0.013915578426917513,
+            "cables_nm": 0.37383675478118056,
+            "tethers_nm": 0.0011566880177688102,
+            "workpiece_nm": 59.49467698477702
+          },
+          "limit_nm": 144.0,
+          "headroom_nm": 77.49852233442769,
+          "utilization": 0.4618158171220299,
+          "limiting_criteria": [
+            "blocked_motor_peak"
+          ],
+          "passes": true
+        },
+        "continuous_proxy": {
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 1.0,
+          "joint_angles_rad": [
+            0.4,
+            -0.4,
+            0.8,
+            0.7,
+            -0.6,
+            0.2
+          ],
+          "signed_holding_nm": 66.50147766557231,
+          "components_nm": {
+            "link_self_weight_nm": 1.4583242855992817,
+            "drive_housing_nm": 2.7985867416912775,
+            "tool_nm": 1.9927581273758335,
+            "fixture_nm": 0.36822250490303365,
+            "bolts_nm": 0.013915578426917513,
+            "cables_nm": 0.37383675478118056,
+            "tethers_nm": 0.0011566880177688102,
+            "workpiece_nm": 59.49467698477702
+          },
+          "limit_nm": 70.425,
+          "headroom_nm": 3.9235223344276835,
+          "utilization": 0.9442879327734798,
+          "limiting_criteria": [
+            "blocked_motor_continuous_proxy"
+          ],
+          "passes": true
+        }
+      },
+      "j4_wrist_roll": {
+        "peak": {
+          "segment_index": 0,
+          "start": "folded",
+          "end": "primary",
+          "fraction": 1.0,
+          "joint_angles_rad": [
+            0.0,
+            0.5,
+            -1.0,
+            0.2,
+            0.5,
+            0.3
+          ],
+          "signed_holding_nm": -3.994110249903021,
+          "components_nm": {
+            "link_self_weight_nm": -0.014182855440290753,
+            "drive_housing_nm": -0.13273850013821537,
+            "tool_nm": -0.09782636543043215,
+            "fixture_nm": -0.0012909375409202322,
+            "bolts_nm": -0.0005040599689612479,
+            "cables_nm": -0.002825178807120855,
+            "tethers_nm": 0.0021963740975486585,
+            "workpiece_nm": -3.746938726674629
+          },
+          "limit_nm": 11.700000000000001,
+          "headroom_nm": 7.705889750096979,
+          "utilization": 0.3413769444361556,
+          "limiting_criteria": [
+            "blocked_motor_peak"
+          ],
+          "passes": true
+        },
+        "continuous_proxy": {
+          "segment_index": 0,
+          "start": "folded",
+          "end": "primary",
+          "fraction": 1.0,
+          "joint_angles_rad": [
+            0.0,
+            0.5,
+            -1.0,
+            0.2,
+            0.5,
+            0.3
+          ],
+          "signed_holding_nm": -3.994110249903021,
+          "components_nm": {
+            "link_self_weight_nm": -0.014182855440290753,
+            "drive_housing_nm": -0.13273850013821537,
+            "tool_nm": -0.09782636543043215,
+            "fixture_nm": -0.0012909375409202322,
+            "bolts_nm": -0.0005040599689612479,
+            "cables_nm": -0.002825178807120855,
+            "tethers_nm": 0.0021963740975486585,
+            "workpiece_nm": -3.746938726674629
+          },
+          "limit_nm": 6.3,
+          "headroom_nm": 2.3058897500969784,
+          "utilization": 0.6339857539528605,
+          "limiting_criteria": [
+            "blocked_motor_continuous_proxy"
+          ],
+          "passes": true
+        }
+      },
+      "j5_wrist_pitch": {
+        "peak": {
+          "segment_index": 0,
+          "start": "folded",
+          "end": "primary",
+          "fraction": 0.0,
+          "joint_angles_rad": [
+            0.0,
+            0.7,
+            -1.4,
+            0.0,
+            0.7,
+            0.0
+          ],
+          "signed_holding_nm": 13.219416861086636,
+          "components_nm": {
+            "link_self_weight_nm": 0.16967728157887504,
+            "drive_housing_nm": 0.22677878124999992,
+            "tool_nm": 0.9120184499999999,
+            "fixture_nm": 0.16340592229062784,
+            "bolts_nm": 0.0060303459797742456,
+            "cables_nm": 0.21712639288940336,
+            "tethers_nm": 0.0038214665979484567,
+            "workpiece_nm": 11.520558220500007
+          },
+          "limit_nm": 61.2,
+          "headroom_nm": 47.98058313891337,
+          "utilization": 0.21600354348180775,
+          "limiting_criteria": [
+            "blocked_motor_peak"
+          ],
+          "passes": true
+        },
+        "continuous_proxy": {
+          "segment_index": 0,
+          "start": "folded",
+          "end": "primary",
+          "fraction": 0.0,
+          "joint_angles_rad": [
+            0.0,
+            0.7,
+            -1.4,
+            0.0,
+            0.7,
+            0.0
+          ],
+          "signed_holding_nm": 13.219416861086636,
+          "components_nm": {
+            "link_self_weight_nm": 0.16967728157887504,
+            "drive_housing_nm": 0.22677878124999992,
+            "tool_nm": 0.9120184499999999,
+            "fixture_nm": 0.16340592229062784,
+            "bolts_nm": 0.0060303459797742456,
+            "cables_nm": 0.21712639288940336,
+            "tethers_nm": 0.0038214665979484567,
+            "workpiece_nm": 11.520558220500007
+          },
+          "limit_nm": 43.2,
+          "headroom_nm": 29.980583138913364,
+          "utilization": 0.30600501993256096,
+          "limiting_criteria": [
+            "blocked_motor_continuous_proxy"
+          ],
+          "passes": true
+        }
+      },
+      "j6_tool_roll": {
+        "peak": {
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 1.0,
+          "joint_angles_rad": [
+            0.4,
+            -0.4,
+            0.8,
+            0.7,
+            -0.6,
+            0.2
+          ],
+          "signed_holding_nm": -5.231239749988226,
+          "components_nm": {
+            "link_self_weight_nm": -9.82850216163511e-18,
+            "drive_housing_nm": 0.0,
+            "tool_nm": -0.039952460582326196,
+            "fixture_nm": 0.022996388722442914,
+            "bolts_nm": -9.283481101907132e-19,
+            "cables_nm": 0.028352557428924653,
+            "tethers_nm": 6.090763416379176e-05,
+            "workpiece_nm": -5.242697143191431
+          },
+          "limit_nm": 9.45,
+          "headroom_nm": 4.2187602500117745,
+          "utilization": 0.553570343914098,
+          "limiting_criteria": [
+            "blocked_motor_peak"
+          ],
+          "passes": true
+        },
+        "continuous_proxy": {
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 1.0,
+          "joint_angles_rad": [
+            0.4,
+            -0.4,
+            0.8,
+            0.7,
+            -0.6,
+            0.2
+          ],
+          "signed_holding_nm": -5.231239749988226,
+          "components_nm": {
+            "link_self_weight_nm": -9.82850216163511e-18,
+            "drive_housing_nm": 0.0,
+            "tool_nm": -0.039952460582326196,
+            "fixture_nm": 0.022996388722442914,
+            "bolts_nm": -9.283481101907132e-19,
+            "cables_nm": 0.028352557428924653,
+            "tethers_nm": 6.090763416379176e-05,
+            "workpiece_nm": -5.242697143191431
+          },
+          "limit_nm": 5.4,
+          "headroom_nm": 0.168760250011775,
+          "utilization": 0.9687481018496714,
+          "limiting_criteria": [
+            "blocked_motor_continuous_proxy"
+          ],
+          "passes": true
+        }
+      }
+    },
+    "all_peak_checks_pass": true,
+    "all_continuous_proxy_checks_pass": true
+  },
+  {
+    "payload_kg": 20.61,
+    "lead": {
+      "name": "lead",
+      "point_m": [
+        0.11,
+        -0.063335,
+        0
+      ],
+      "anchor_world_m": [
+        0.2,
+        0,
+        -0.2
+      ],
+      "rest_length_m": 0.37,
+      "stiffness_n_m": 0.5,
+      "max_extension_m": 0.15,
+      "max_tension_n": 0.08
+    },
+    "spring_peak": {
+      "segment_index": 1,
+      "start": "primary",
+      "end": "tilted",
+      "fraction": 0.15,
+      "joint_angles_rad": [
+        0.06,
+        0.365,
+        -0.73,
+        0.275,
+        0.33499999999999996,
+        0.28500000000000003
+      ],
+      "point_world_m": [
+        0.6824299529060474,
+        0.06420418865545273,
+        -0.049541704087560035
+      ],
+      "length_m": 0.5094099882321815,
+      "tension_n": 0.06970499411609077,
+      "extension_m": 0.13940998823218154,
+      "limits": {
+        "tension_n": {
+          "maximum": 0.08,
+          "margin": 0.010295005883909233,
+          "passes": true
+        },
+        "extension_m": {
+          "maximum": 0.15,
+          "margin": 0.010590011767818458,
+          "passes": true
+        }
+      },
+      "passes": true
+    },
+    "inputs": {
+      "waypoints": [
+        "folded",
+        "primary",
+        "tilted"
+      ],
+      "intervals_per_segment": 40
+    },
+    "samples_evaluated": 81,
+    "by_joint": {
+      "j1_base_yaw": {
+        "peak": {
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 0.05,
+          "joint_angles_rad": [
+            0.020000000000000004,
+            0.45499999999999996,
+            -0.9099999999999999,
+            0.225,
+            0.44499999999999995,
+            0.295
+          ],
+          "signed_holding_nm": -0.01765662050528334,
+          "components_nm": {
+            "link_self_weight_nm": -0.0,
+            "drive_housing_nm": 0.0,
+            "tool_nm": 0.0,
+            "fixture_nm": 0.0,
+            "bolts_nm": 0.0,
+            "cables_nm": 0.0,
+            "tethers_nm": -0.01765662050528334,
+            "workpiece_nm": 0.0
+          },
+          "limit_nm": 1.8,
+          "headroom_nm": 1.7823433794947168,
+          "utilization": 0.0098092336140463,
+          "limiting_criteria": [
+            "blocked_motor_peak"
+          ],
+          "passes": true
+        },
+        "continuous_proxy": {
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 0.05,
+          "joint_angles_rad": [
+            0.020000000000000004,
+            0.45499999999999996,
+            -0.9099999999999999,
+            0.225,
+            0.44499999999999995,
+            0.295
+          ],
+          "signed_holding_nm": -0.01765662050528334,
+          "components_nm": {
+            "link_self_weight_nm": -0.0,
+            "drive_housing_nm": 0.0,
+            "tool_nm": 0.0,
+            "fixture_nm": 0.0,
+            "bolts_nm": 0.0,
+            "cables_nm": 0.0,
+            "tethers_nm": -0.01765662050528334,
+            "workpiece_nm": 0.0
+          },
+          "limit_nm": 1.08,
+          "headroom_nm": 1.0623433794947166,
+          "utilization": 0.016348722690077165,
+          "limiting_criteria": [
+            "blocked_motor_continuous_proxy"
+          ],
+          "passes": true
+        }
+      },
+      "j2_shoulder": {
+        "peak": {
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 0.575,
+          "joint_angles_rad": [
+            0.22999999999999998,
+            -0.01749999999999996,
+            0.03499999999999992,
+            0.4875,
+            -0.13249999999999995,
+            0.2425
+          ],
+          "signed_holding_nm": 117.82560164738763,
+          "components_nm": {
+            "link_self_weight_nm": 3.9952418742356803,
+            "drive_housing_nm": 7.75848613777971,
+            "tool_nm": 3.0838090397694313,
+            "fixture_nm": 0.5943039967533966,
+            "bolts_nm": 0.02199019302072621,
+            "cables_nm": 0.5660989412867835,
+            "tethers_nm": 0.01006690479388816,
+            "workpiece_nm": 101.79560455974801
+          },
+          "limit_nm": 200.0,
+          "headroom_nm": 82.17439835261237,
+          "utilization": 0.5891280082369381,
+          "limiting_criteria": [
+            "gearbox_output"
+          ],
+          "passes": true
+        },
+        "continuous_proxy": {
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 0.575,
+          "joint_angles_rad": [
+            0.22999999999999998,
+            -0.01749999999999996,
+            0.03499999999999992,
+            0.4875,
+            -0.13249999999999995,
+            0.2425
+          ],
+          "signed_holding_nm": 117.82560164738763,
+          "components_nm": {
+            "link_self_weight_nm": 3.9952418742356803,
+            "drive_housing_nm": 7.75848613777971,
+            "tool_nm": 3.0838090397694313,
+            "fixture_nm": 0.5943039967533966,
+            "bolts_nm": 0.02199019302072621,
+            "cables_nm": 0.5660989412867835,
+            "tethers_nm": 0.01006690479388816,
+            "workpiece_nm": 101.79560455974801
+          },
+          "limit_nm": 139.5,
+          "headroom_nm": 21.67439835261238,
+          "utilization": 0.8446279687984777,
+          "limiting_criteria": [
+            "blocked_motor_continuous_proxy"
+          ],
+          "passes": true
+        }
+      },
+      "j3_elbow": {
+        "peak": {
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 0.6,
+          "joint_angles_rad": [
+            0.24,
+            -0.03999999999999998,
+            0.07999999999999996,
+            0.5,
+            -0.15999999999999998,
+            0.24
+          ],
+          "signed_holding_nm": 70.36463505238183,
+          "components_nm": {
+            "link_self_weight_nm": 1.5794823688344084,
+            "drive_housing_nm": 2.9991183899290936,
+            "tool_nm": 2.136181561269871,
+            "fixture_nm": 0.40382615405312206,
+            "bolts_nm": 0.015005127314385408,
+            "cables_nm": 0.410700759836899,
+            "tethers_nm": 0.007732088596258107,
+            "workpiece_nm": 62.8125886025478
+          },
+          "limit_nm": 144.0,
+          "headroom_nm": 73.63536494761817,
+          "utilization": 0.4886432989748738,
+          "limiting_criteria": [
+            "blocked_motor_peak"
+          ],
+          "passes": true
+        },
+        "continuous_proxy": {
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 0.6,
+          "joint_angles_rad": [
+            0.24,
+            -0.03999999999999998,
+            0.07999999999999996,
+            0.5,
+            -0.15999999999999998,
+            0.24
+          ],
+          "signed_holding_nm": 70.36463505238183,
+          "components_nm": {
+            "link_self_weight_nm": 1.5794823688344084,
+            "drive_housing_nm": 2.9991183899290936,
+            "tool_nm": 2.136181561269871,
+            "fixture_nm": 0.40382615405312206,
+            "bolts_nm": 0.015005127314385408,
+            "cables_nm": 0.410700759836899,
+            "tethers_nm": 0.007732088596258107,
+            "workpiece_nm": 62.8125886025478
+          },
+          "limit_nm": 70.425,
+          "headroom_nm": 0.06036494761816458,
+          "utilization": 0.999142847744151,
+          "limiting_criteria": [
+            "blocked_motor_continuous_proxy"
+          ],
+          "passes": true
+        }
+      },
+      "j4_wrist_roll": {
+        "peak": {
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 0.3,
+          "joint_angles_rad": [
+            0.12,
+            0.22999999999999998,
+            -0.45999999999999996,
+            0.35,
+            0.16999999999999998,
+            0.27
+          ],
+          "signed_holding_nm": -4.795491213422435,
+          "components_nm": {
+            "link_self_weight_nm": -0.009584150784070471,
+            "drive_housing_nm": -0.13380821713128868,
+            "tool_nm": -0.08177857917650923,
+            "fixture_nm": 0.00814717906103179,
+            "bolts_nm": -0.0003406215883026331,
+            "cables_nm": 0.009212489149795373,
+            "tethers_nm": 0.0003254519944983216,
+            "workpiece_nm": -4.587664764947589
+          },
+          "limit_nm": 11.700000000000001,
+          "headroom_nm": 6.904508786577566,
+          "utilization": 0.4098710438822593,
+          "limiting_criteria": [
+            "blocked_motor_peak"
+          ],
+          "passes": true
+        },
+        "continuous_proxy": {
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 0.3,
+          "joint_angles_rad": [
+            0.12,
+            0.22999999999999998,
+            -0.45999999999999996,
+            0.35,
+            0.16999999999999998,
+            0.27
+          ],
+          "signed_holding_nm": -4.795491213422435,
+          "components_nm": {
+            "link_self_weight_nm": -0.009584150784070471,
+            "drive_housing_nm": -0.13380821713128868,
+            "tool_nm": -0.08177857917650923,
+            "fixture_nm": 0.00814717906103179,
+            "bolts_nm": -0.0003406215883026331,
+            "cables_nm": 0.009212489149795373,
+            "tethers_nm": 0.0003254519944983216,
+            "workpiece_nm": -4.587664764947589
+          },
+          "limit_nm": 6.3,
+          "headroom_nm": 1.504508786577565,
+          "utilization": 0.7611890814956246,
+          "limiting_criteria": [
+            "blocked_motor_continuous_proxy"
+          ],
+          "passes": true
+        }
+      },
+      "j5_wrist_pitch": {
+        "peak": {
+          "segment_index": 0,
+          "start": "folded",
+          "end": "primary",
+          "fraction": 0.025,
+          "joint_angles_rad": [
+            0.0,
+            0.695,
+            -1.39,
+            0.005000000000000001,
+            0.695,
+            0.0075
+          ],
+          "signed_holding_nm": 13.219449504483348,
+          "components_nm": {
+            "link_self_weight_nm": 0.16967603040986398,
+            "drive_housing_nm": 0.22677710902505144,
+            "tool_nm": 0.9120120565430528,
+            "fixture_nm": 0.16340452567631397,
+            "bolts_nm": 0.006030301513114091,
+            "cables_nm": 0.21712455651767504,
+            "tethers_nm": 0.0039074751233570525,
+            "workpiece_nm": 11.52051744967492
+          },
+          "limit_nm": 61.2,
+          "headroom_nm": 47.98055049551665,
+          "utilization": 0.21600407687064294,
+          "limiting_criteria": [
+            "blocked_motor_peak"
+          ],
+          "passes": true
+        },
+        "continuous_proxy": {
+          "segment_index": 0,
+          "start": "folded",
+          "end": "primary",
+          "fraction": 0.025,
+          "joint_angles_rad": [
+            0.0,
+            0.695,
+            -1.39,
+            0.005000000000000001,
+            0.695,
+            0.0075
+          ],
+          "signed_holding_nm": 13.219449504483348,
+          "components_nm": {
+            "link_self_weight_nm": 0.16967603040986398,
+            "drive_housing_nm": 0.22677710902505144,
+            "tool_nm": 0.9120120565430528,
+            "fixture_nm": 0.16340452567631397,
+            "bolts_nm": 0.006030301513114091,
+            "cables_nm": 0.21712455651767504,
+            "tethers_nm": 0.0039074751233570525,
+            "workpiece_nm": 11.52051744967492
+          },
+          "limit_nm": 43.2,
+          "headroom_nm": 29.980550495516653,
+          "utilization": 0.30600577556674413,
+          "limiting_criteria": [
+            "blocked_motor_continuous_proxy"
+          ],
+          "passes": true
+        }
+      },
+      "j6_tool_roll": {
+        "peak": {
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 1.0,
+          "joint_angles_rad": [
+            0.4,
+            -0.4,
+            0.8,
+            0.7,
+            -0.6,
+            0.2
+          ],
+          "signed_holding_nm": -5.231239749988226,
+          "components_nm": {
+            "link_self_weight_nm": -9.82850216163511e-18,
+            "drive_housing_nm": 0.0,
+            "tool_nm": -0.039952460582326196,
+            "fixture_nm": 0.022996388722442914,
+            "bolts_nm": -9.283481101907132e-19,
+            "cables_nm": 0.028352557428924653,
+            "tethers_nm": 6.090763416379176e-05,
+            "workpiece_nm": -5.242697143191431
+          },
+          "limit_nm": 9.45,
+          "headroom_nm": 4.2187602500117745,
+          "utilization": 0.553570343914098,
+          "limiting_criteria": [
+            "blocked_motor_peak"
+          ],
+          "passes": true
+        },
+        "continuous_proxy": {
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 1.0,
+          "joint_angles_rad": [
+            0.4,
+            -0.4,
+            0.8,
+            0.7,
+            -0.6,
+            0.2
+          ],
+          "signed_holding_nm": -5.231239749988226,
+          "components_nm": {
+            "link_self_weight_nm": -9.82850216163511e-18,
+            "drive_housing_nm": 0.0,
+            "tool_nm": -0.039952460582326196,
+            "fixture_nm": 0.022996388722442914,
+            "bolts_nm": -9.283481101907132e-19,
+            "cables_nm": 0.028352557428924653,
+            "tethers_nm": 6.090763416379176e-05,
+            "workpiece_nm": -5.242697143191431
+          },
+          "limit_nm": 5.4,
+          "headroom_nm": 0.168760250011775,
+          "utilization": 0.9687481018496714,
+          "limiting_criteria": [
+            "blocked_motor_continuous_proxy"
+          ],
+          "passes": true
+        }
+      }
+    },
+    "all_peak_checks_pass": true,
+    "all_continuous_proxy_checks_pass": true
+  },
+  {
+    "payload_kg": 20.61,
+    "lead": {
+      "name": "lead",
+      "point_m": [
+        0.11,
+        -0.063335,
+        0
+      ],
+      "anchor_world_m": [
+        0.2,
+        0,
+        -0.2
+      ],
+      "rest_length_m": 0.37,
+      "stiffness_n_m": 0.5,
+      "max_extension_m": 0.15,
+      "max_tension_n": 0.08
+    },
+    "spring_peak": {
+      "segment_index": 1,
+      "start": "primary",
+      "end": "tilted",
+      "fraction": 0.15,
+      "joint_angles_rad": [
+        0.06,
+        0.365,
+        -0.73,
+        0.275,
+        0.33499999999999996,
+        0.28500000000000003
+      ],
+      "point_world_m": [
+        0.6824299529060474,
+        0.06420418865545273,
+        -0.049541704087560035
+      ],
+      "length_m": 0.5094099882321815,
+      "tension_n": 0.06970499411609077,
+      "extension_m": 0.13940998823218154,
+      "limits": {
+        "tension_n": {
+          "maximum": 0.08,
+          "margin": 0.010295005883909233,
+          "passes": true
+        },
+        "extension_m": {
+          "maximum": 0.15,
+          "margin": 0.010590011767818458,
+          "passes": true
+        }
+      },
+      "passes": true
+    },
+    "inputs": {
+      "waypoints": [
+        "folded",
+        "primary",
+        "tilted"
+      ],
+      "intervals_per_segment": 80
+    },
+    "samples_evaluated": 161,
+    "by_joint": {
+      "j1_base_yaw": {
+        "peak": {
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 0.0375,
+          "joint_angles_rad": [
+            0.015,
+            0.46625,
+            -0.9325,
+            0.21875,
+            0.45875,
+            0.29625
+          ],
+          "signed_holding_nm": -0.01765739991592958,
+          "components_nm": {
+            "link_self_weight_nm": -0.0,
+            "drive_housing_nm": 0.0,
+            "tool_nm": 0.0,
+            "fixture_nm": 0.0,
+            "bolts_nm": 0.0,
+            "cables_nm": 0.0,
+            "tethers_nm": -0.01765739991592958,
+            "workpiece_nm": 0.0
+          },
+          "limit_nm": 1.8,
+          "headroom_nm": 1.7823426000840705,
+          "utilization": 0.009809666619960878,
+          "limiting_criteria": [
+            "blocked_motor_peak"
+          ],
+          "passes": true
+        },
+        "continuous_proxy": {
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 0.0375,
+          "joint_angles_rad": [
+            0.015,
+            0.46625,
+            -0.9325,
+            0.21875,
+            0.45875,
+            0.29625
+          ],
+          "signed_holding_nm": -0.01765739991592958,
+          "components_nm": {
+            "link_self_weight_nm": -0.0,
+            "drive_housing_nm": 0.0,
+            "tool_nm": 0.0,
+            "fixture_nm": 0.0,
+            "bolts_nm": 0.0,
+            "cables_nm": 0.0,
+            "tethers_nm": -0.01765739991592958,
+            "workpiece_nm": 0.0
+          },
+          "limit_nm": 1.08,
+          "headroom_nm": 1.0623426000840703,
+          "utilization": 0.016349444366601462,
+          "limiting_criteria": [
+            "blocked_motor_continuous_proxy"
+          ],
+          "passes": true
+        }
+      },
+      "j2_shoulder": {
+        "peak": {
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 0.5875,
+          "joint_angles_rad": [
+            0.23500000000000001,
+            -0.028750000000000026,
+            0.05750000000000005,
+            0.49375,
+            -0.14625,
+            0.24125
+          ],
+          "signed_holding_nm": 117.83049748535664,
+          "components_nm": {
+            "link_self_weight_nm": 3.9941578661981807,
+            "drive_housing_nm": 7.759526121568054,
+            "tool_nm": 3.083042231943035,
+            "fixture_nm": 0.5939481463105464,
+            "bolts_nm": 0.021982888137517753,
+            "cables_nm": 0.565699466734958,
+            "tethers_nm": 0.009943867005726892,
+            "workpiece_nm": 101.80219689745863
+          },
+          "limit_nm": 200.0,
+          "headroom_nm": 82.16950251464336,
+          "utilization": 0.5891524874267833,
+          "limiting_criteria": [
+            "gearbox_output"
+          ],
+          "passes": true
+        },
+        "continuous_proxy": {
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 0.5875,
+          "joint_angles_rad": [
+            0.23500000000000001,
+            -0.028750000000000026,
+            0.05750000000000005,
+            0.49375,
+            -0.14625,
+            0.24125
+          ],
+          "signed_holding_nm": 117.83049748535664,
+          "components_nm": {
+            "link_self_weight_nm": 3.9941578661981807,
+            "drive_housing_nm": 7.759526121568054,
+            "tool_nm": 3.083042231943035,
+            "fixture_nm": 0.5939481463105464,
+            "bolts_nm": 0.021982888137517753,
+            "cables_nm": 0.565699466734958,
+            "tethers_nm": 0.009943867005726892,
+            "workpiece_nm": 101.80219689745863
+          },
+          "limit_nm": 139.5,
+          "headroom_nm": 21.669502514643362,
+          "utilization": 0.8446630644111588,
+          "limiting_criteria": [
+            "blocked_motor_continuous_proxy"
+          ],
+          "passes": true
+        }
+      },
+      "j3_elbow": {
+        "peak": {
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 0.6125,
+          "joint_angles_rad": [
+            0.24500000000000002,
+            -0.051250000000000046,
+            0.10250000000000009,
+            0.50625,
+            -0.17375000000000002,
+            0.23875
+          ],
+          "signed_holding_nm": 70.3647100199457,
+          "components_nm": {
+            "link_self_weight_nm": 1.5786502697066551,
+            "drive_housing_nm": 2.9983014025471335,
+            "tool_nm": 2.1352566051359805,
+            "fixture_nm": 0.4034345141793236,
+            "bolts_nm": 0.01499667506040257,
+            "cables_nm": 0.4102607385049155,
+            "tethers_nm": 0.007504079357027675,
+            "workpiece_nm": 62.81630573545427
+          },
+          "limit_nm": 144.0,
+          "headroom_nm": 73.63528998005431,
+          "utilization": 0.4886438195829563,
+          "limiting_criteria": [
+            "blocked_motor_peak"
+          ],
+          "passes": true
+        },
+        "continuous_proxy": {
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 0.6125,
+          "joint_angles_rad": [
+            0.24500000000000002,
+            -0.051250000000000046,
+            0.10250000000000009,
+            0.50625,
+            -0.17375000000000002,
+            0.23875
+          ],
+          "signed_holding_nm": 70.3647100199457,
+          "components_nm": {
+            "link_self_weight_nm": 1.5786502697066551,
+            "drive_housing_nm": 2.9983014025471335,
+            "tool_nm": 2.1352566051359805,
+            "fixture_nm": 0.4034345141793236,
+            "bolts_nm": 0.01499667506040257,
+            "cables_nm": 0.4102607385049155,
+            "tethers_nm": 0.007504079357027675,
+            "workpiece_nm": 62.81630573545427
+          },
+          "limit_nm": 70.425,
+          "headroom_nm": 0.0602899800542909,
+          "utilization": 0.9991439122463004,
+          "limiting_criteria": [
+            "blocked_motor_continuous_proxy"
+          ],
+          "passes": true
+        }
+      },
+      "j4_wrist_roll": {
+        "peak": {
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 0.3,
+          "joint_angles_rad": [
+            0.12,
+            0.22999999999999998,
+            -0.45999999999999996,
+            0.35,
+            0.16999999999999998,
+            0.27
+          ],
+          "signed_holding_nm": -4.795491213422435,
+          "components_nm": {
+            "link_self_weight_nm": -0.009584150784070471,
+            "drive_housing_nm": -0.13380821713128868,
+            "tool_nm": -0.08177857917650923,
+            "fixture_nm": 0.00814717906103179,
+            "bolts_nm": -0.0003406215883026331,
+            "cables_nm": 0.009212489149795373,
+            "tethers_nm": 0.0003254519944983216,
+            "workpiece_nm": -4.587664764947589
+          },
+          "limit_nm": 11.700000000000001,
+          "headroom_nm": 6.904508786577566,
+          "utilization": 0.4098710438822593,
+          "limiting_criteria": [
+            "blocked_motor_peak"
+          ],
+          "passes": true
+        },
+        "continuous_proxy": {
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 0.3,
+          "joint_angles_rad": [
+            0.12,
+            0.22999999999999998,
+            -0.45999999999999996,
+            0.35,
+            0.16999999999999998,
+            0.27
+          ],
+          "signed_holding_nm": -4.795491213422435,
+          "components_nm": {
+            "link_self_weight_nm": -0.009584150784070471,
+            "drive_housing_nm": -0.13380821713128868,
+            "tool_nm": -0.08177857917650923,
+            "fixture_nm": 0.00814717906103179,
+            "bolts_nm": -0.0003406215883026331,
+            "cables_nm": 0.009212489149795373,
+            "tethers_nm": 0.0003254519944983216,
+            "workpiece_nm": -4.587664764947589
+          },
+          "limit_nm": 6.3,
+          "headroom_nm": 1.504508786577565,
+          "utilization": 0.7611890814956246,
+          "limiting_criteria": [
+            "blocked_motor_continuous_proxy"
+          ],
+          "passes": true
+        }
+      },
+      "j5_wrist_pitch": {
+        "peak": {
+          "segment_index": 0,
+          "start": "folded",
+          "end": "primary",
+          "fraction": 0.025,
+          "joint_angles_rad": [
+            0.0,
+            0.695,
+            -1.39,
+            0.005000000000000001,
+            0.695,
+            0.0075
+          ],
+          "signed_holding_nm": 13.219449504483348,
+          "components_nm": {
+            "link_self_weight_nm": 0.16967603040986398,
+            "drive_housing_nm": 0.22677710902505144,
+            "tool_nm": 0.9120120565430528,
+            "fixture_nm": 0.16340452567631397,
+            "bolts_nm": 0.006030301513114091,
+            "cables_nm": 0.21712455651767504,
+            "tethers_nm": 0.0039074751233570525,
+            "workpiece_nm": 11.52051744967492
+          },
+          "limit_nm": 61.2,
+          "headroom_nm": 47.98055049551665,
+          "utilization": 0.21600407687064294,
+          "limiting_criteria": [
+            "blocked_motor_peak"
+          ],
+          "passes": true
+        },
+        "continuous_proxy": {
+          "segment_index": 0,
+          "start": "folded",
+          "end": "primary",
+          "fraction": 0.025,
+          "joint_angles_rad": [
+            0.0,
+            0.695,
+            -1.39,
+            0.005000000000000001,
+            0.695,
+            0.0075
+          ],
+          "signed_holding_nm": 13.219449504483348,
+          "components_nm": {
+            "link_self_weight_nm": 0.16967603040986398,
+            "drive_housing_nm": 0.22677710902505144,
+            "tool_nm": 0.9120120565430528,
+            "fixture_nm": 0.16340452567631397,
+            "bolts_nm": 0.006030301513114091,
+            "cables_nm": 0.21712455651767504,
+            "tethers_nm": 0.0039074751233570525,
+            "workpiece_nm": 11.52051744967492
+          },
+          "limit_nm": 43.2,
+          "headroom_nm": 29.980550495516653,
+          "utilization": 0.30600577556674413,
+          "limiting_criteria": [
+            "blocked_motor_continuous_proxy"
+          ],
+          "passes": true
+        }
+      },
+      "j6_tool_roll": {
+        "peak": {
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 1.0,
+          "joint_angles_rad": [
+            0.4,
+            -0.4,
+            0.8,
+            0.7,
+            -0.6,
+            0.2
+          ],
+          "signed_holding_nm": -5.231239749988226,
+          "components_nm": {
+            "link_self_weight_nm": -9.82850216163511e-18,
+            "drive_housing_nm": 0.0,
+            "tool_nm": -0.039952460582326196,
+            "fixture_nm": 0.022996388722442914,
+            "bolts_nm": -9.283481101907132e-19,
+            "cables_nm": 0.028352557428924653,
+            "tethers_nm": 6.090763416379176e-05,
+            "workpiece_nm": -5.242697143191431
+          },
+          "limit_nm": 9.45,
+          "headroom_nm": 4.2187602500117745,
+          "utilization": 0.553570343914098,
+          "limiting_criteria": [
+            "blocked_motor_peak"
+          ],
+          "passes": true
+        },
+        "continuous_proxy": {
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "fraction": 1.0,
+          "joint_angles_rad": [
+            0.4,
+            -0.4,
+            0.8,
+            0.7,
+            -0.6,
+            0.2
+          ],
+          "signed_holding_nm": -5.231239749988226,
+          "components_nm": {
+            "link_self_weight_nm": -9.82850216163511e-18,
+            "drive_housing_nm": 0.0,
+            "tool_nm": -0.039952460582326196,
+            "fixture_nm": 0.022996388722442914,
+            "bolts_nm": -9.283481101907132e-19,
+            "cables_nm": 0.028352557428924653,
+            "tethers_nm": 6.090763416379176e-05,
+            "workpiece_nm": -5.242697143191431
+          },
+          "limit_nm": 5.4,
+          "headroom_nm": 0.168760250011775,
+          "utilization": 0.9687481018496714,
+          "limiting_criteria": [
+            "blocked_motor_continuous_proxy"
+          ],
+          "passes": true
+        }
+      }
+    },
+    "all_peak_checks_pass": true,
+    "all_continuous_proxy_checks_pass": true
+  }
+]
